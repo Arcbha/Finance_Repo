@@ -1,0 +1,18 @@
+{
+  "name": "Rupee Mechanics Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [4096, 3000],
+  "portsAttributes": {
+    "4096": { "label": "OpenCode", "onAutoForward": "notify" },
+    "3000": { "label": "Remotion Studio (reel preview)", "onAutoForward": "openBrowser" }
+  },
+  "secrets": {
+    "OPENROUTER_API_KEY": { "description": "OpenRouter key — powers the director / builder / auditor models", "documentationUrl": "https://openrouter.ai/keys" },
+    "ELEVENLABS_API_KEY": { "description": "ElevenLabs key — voiceover + SFX", "documentationUrl": "https://elevenlabs.io/app/settings/api-keys" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
