@@ -1,0 +1,107 @@
+# Rupee Mechanics — reel production machine
+
+Capital-markets explainer reels (9:16, 1080×1920, 25–40s) for Indian retail investors.
+Stack: **Remotion** (React → MP4) · **ElevenLabs API** (voice + SFX, via scripts) · **FFmpeg** (mix, QA).
+Design system: `design-system/` (tokens, fonts, guidelines). Component library: `src/ds/` → read `src/ds/CATALOG.md`, never the `.tsx` files unless changing a component.
+
+## Token discipline — read protocol
+
+- **Never echo, quote or summarise a `.md` file back into chat.** Read it, apply it, say nothing about it.
+- **Grep, don't read.** For one value, grep the token. Open a whole guideline only in the phase that needs it.
+- **Read once per session.** Never re-open a file already read this session.
+- Skip `design-system/readme.md`, `design-system/components-original/`, `design-system/PRODUCTION.claude-design.md` (history only).
+- Work on **one reel folder** at a time: `reels/<slug>/`. Don't open other reels except `reels/demo-acme/Reel.tsx` as the pattern to copy.
+
+| Phase | Open only |
+| --- | --- |
+| Any reel work, first | `design-system/guidelines/error-log.md` |
+| Script | `design-system/guidelines/price-action-beat.md` (data rules), `reels/<slug>/script.md` |
+| Assets | `design-system/guidelines/visual-assets.md` |
+| Storyboard | `design-system/guidelines/pipeline-order.md`, `design-system/guidelines/motion-continuity.md` |
+| Build | `src/ds/CATALOG.md`, `reels/demo-acme/Reel.tsx`, `design-system/guidelines/canvas-backgrounds.md`, `design-system/guidelines/text-contrast.md` |
+| SFX | `design-system/guidelines/audio-and-sfx.md` (SFX + mixing sections) |
+| Audit | `reels/<slug>/qa/audit.txt` + `qa/*.jpg` only |
+
+Type in one line so you never open the type files: **Satoshi** for display, hero numerals, data labels; **Inter** for body and captions. No mono.
+
+## Reply protocol
+
+Crisp. One line per point. No preamble, no recap, no explaining the workflow back. Ask only when the answer changes the build; otherwise decide and note the choice in one clause. Never restate the brief.
+
+## Input contract (per reel)
+
+1. Screenshot(s) of the news article → `reels/<slug>/assets/` (the user drops them in).
+2. An image to feature, rendered duotone.
+Extract: company, ticker, claim, dated events, figures. **No figure goes on screen that only the screenshot asserts.**
+
+## Order of work — non-negotiable
+
+```
+npm run new -- <slug>        scaffold + rotation history
+1 SCRIPT      script.md → Status: locked
+2 VO          npm run vo -- <slug>          one continuous take → timings.json + captions.json (the clock)
+3 STORYBOARD  storyboard.md (Timings: <scriptHash>), one row per beat, Motion column filled
+4 ANIMATION   Reel.tsx — beats from timings, entries landed on words via useVoice()
+   preview    npm run studio -- <slug>      (human looks)   ·   npm run still -- <slug> <sec>  (you check one frame)
+── GATE: user green-lights the visuals ──
+5 SFX         sfx.json → npm run sfx -- <slug>
+6 MIX         npm run mix -- <slug>         → audio/master.wav (Reel.tsx plays it automatically)
+7 RENDER      npm run render -- <slug>      → out/<slug>.mp4
+8 QA+AUDIT    npm run qa -- <slug> && npm run audit -- <slug>   then /audit for the visual gates
+```
+
+**A script change after VO invalidates everything downstream.** Same turn: re-run VO, fix the storyboard rows + `Timings:` hash, re-check that beat's animation. (Beat lengths follow timings.json automatically; in-beat entries follow `useVoice()` — but re-check any hard-coded offsets.)
+
+VO before animation is cheap (≈ one script’s worth of ElevenLabs characters, ~500) and gives the real clock. `npm run vo -- <slug> --estimate` gives no-cost estimated timings for a first storyboard; the audit fails until the real take exists.
+
+## Script rules
+
+- `[beat]` markers: hook → context → **price** (mandatory for a listed company) → sowhat → end.
+- Short declarative fragments. Numbers over adjectives. Third-person reportage. No emoji.
+- `<break time="Xs" />` between clauses: 0.15–0.25 before a number · 0.3–0.45 between clauses · 0.6–0.8 between beats · 1.0–1.2 only before the single biggest number. Never two equal in a row. Max 1.2s.
+- Caption emphasis in the script: `*accent*`, `*^gain*`, `*_loss*` — one per clause. Clauses > 48 chars are auto-split into two cues.
+- Emphasise a spoken word by CAPITALS, not punctuation.
+- Pronunciation alias: `{₹3,600 Cr|3,600 crore rupees}` — captions show the left, the voice says the right. Use it for ₹/Cr/lakh figures, tickers and acronyms the voice would misread.
+
+## Data rules (price-action-beat.md is the full spec)
+
+- Every price/date: read off **NSE India** AND **Yahoo Finance** (`.NS`), both recorded in `prices.json.checks` with `nse` and `yahoo` values; they must agree within 0.1% or the number doesn't ship.
+- `prices.json` holds the plotted closes; `<PriceLine>` **computes** the % from them — never type a % by hand.
+- Window endpoints (first date + `splitDate`) must be in `checks`. Record `corporateActions`, `lastTrade`, `traded` (false → dashed blue + "?").
+- Other on-screen figures (deal size, headcount): two sources each, in notes.md.
+- You fetch the data yourself (webfetch). If a source is unreachable, say which, and ask the user to paste the two closes.
+
+## Visual rules
+
+- **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.). Record canvas/pattern/side/tickerY/backgroundMove in `reel.json`. Rotation: not the same canvas as the previous two reels; pair not repeated within five; ≥2 light and ≥2 dark per five; never three in a row on one side (`npm run new` prints history; the audit enforces it).
+- **Every frame in motion at every moment** except a ≤1.5s read-breather at its tail; ambient (drift, grain, ticker) never stops. Nothing travels upward into place.
+- **Text colour = tier** (`tier="hero|primary|secondary|tertiary|pos|neg|accent"`), never a hex. One `hero` per frame. Text over changing luminance gets a plate/scrim.
+- **Ticker**: `<TickerTape>` with symbols relevant to *this* story; `y` must differ from the last two reels; 45–110 px/s. Keep it out of the caption band (≈1320–1450px) and the content.
+- **Assets**: ≥2 real assets (person photo, company mark, counterparty mark, product, filing header). Search the web and download into `reels/<slug>/assets/` yourself (`curl -L -o`); never hotlink. Photos → `<DuotoneImage>` (tight crop, ≤3% push); logos → `<LogoPlate>` full colour, small. Every asset's source URL in notes.md. Ask the user only after searching, with a named list.
+- **Captions**: `<CaptionTrack cues={captions} accentColor={cfg.accent} …/>` mounted from the first build. `plate="light"` on white/paper/grey canvases. Accent must be ≥3:1 on the plate (audit checks).
+- **End card**: `<EndCard>` in the `end` beat. No third-party marks on it.
+- Safe zone: content inside `<Safe>` (top 250 · bottom 420 · left 70 · right 193). `<SafeZoneGuide/>` shows only in the Studio.
+
+## Remotion rules (replace the old Claude-Design export rules)
+
+- **All motion is a function of `useCurrentFrame()`** — use `enter / draw / pop / countUp / travel / breathe` from `src/ds`. **Never** CSS `animation`, `transition`, `@keyframes`, `Math.random()`, `Date.now()`. (E-013)
+- Every beat is `<Beat id="…">` so its length = the measured VO. Land entries on words: `const v = useVoice(); <HeroNumber at={v.word('₹3,600')} …/>`.
+- Assets via `staticFile('assets/…')` (components take `src="assets/…"`). Use `Img`, never `<img>`.
+- Longhand font properties only; `fontFamily` ends in a literal stack (components already do this).
+- Check your own work with `npm run still -- <slug> <sec>` and view the PNG — one frame, cheap. Don't render the full MP4 during iteration.
+
+## Audio (scripts do it — no manual downloads)
+
+- House voice: Lucan Rook — Energetic Male · Multilingual v2 · speed 1.09 · stability 0.35 · similarity 0.20 · style 0.34 · speaker boost on (set in `scripts/lib.mjs`).
+- One continuous take for the whole script (never per line). The master uses it directly: zero voice seams.
+- SFX: `sfx.json`, all four families (riser / whoosh / machine / designed one-off), no cue twice, ≥80ms off any clause start, one accent per beat, land transients on the frame motion *settles*. `npm run sfx -- <slug> --check` validates without spending credits.
+- Mix: voice −16 LUFS, SFX ducked −7 dB, room bed −31 dBFS, peak −1 dBFS. Never edit master.wav by hand.
+- If an ElevenLabs call fails, say the exact error in one line. Fallback download points: VO https://elevenlabs.io/app/flows/Mftt0A7niGRs0rMlLm1L · SFX https://elevenlabs.io/app/sound-effects (files go in `reels/<slug>/audio/` as `vo-full.mp3` / `sfx-NN-<family>.mp3`).
+
+## Trigger: "Audit before publish" (or /audit)
+
+Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug>`. Look at `qa/contact.jpg`, `qa/beat-*.jpg`, `qa/motion-*.jpg` and write `qa/audit-visual.md` with one `✓`/`✗` line per visual gate (primary motion visible in every motion strip · one hero per frame · safe zone clear · crops tight · captions centred and legible · end card clean · listen test confirmed by the user). Re-run `npm run audit`. Report the tickmark list with observed values and exactly one verdict: **READY TO PUBLISH** or **NOT READY — n blocker(s)**. Nothing else that turn. A gate you can't verify is a fail.
+
+## When something new goes wrong
+
+Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.

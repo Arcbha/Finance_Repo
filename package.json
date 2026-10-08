@@ -1,0 +1,33 @@
+{
+  "name": "rupee-mechanics-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rupee Mechanics reel production machine \u2014 Remotion + ElevenLabs + OpenCode",
+  "scripts": {
+    "new": "node scripts/new-reel.mjs",
+    "vo": "node scripts/vo.mjs",
+    "sfx": "node scripts/sfx.mjs",
+    "mix": "node scripts/mix.mjs",
+    "studio": "node scripts/remotion.mjs studio",
+    "still": "node scripts/remotion.mjs still",
+    "render": "node scripts/remotion.mjs render",
+    "qa": "node scripts/qa.mjs",
+    "audit": "node scripts/audit.mjs",
+    "typecheck": "tsc --noEmit",
+    "save": "node scripts/save.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

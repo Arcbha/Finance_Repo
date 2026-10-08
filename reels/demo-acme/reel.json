@@ -1,0 +1,15 @@
+{
+  "slug": "demo-acme",
+  "title": "Acme Motors sells its software arm (DEMO)",
+  "created": "2026-09-25",
+  "demo": true,
+  "canvas": "paper",
+  "pattern": "grid",
+  "side": "light",
+  "accent": "#7d9dff",
+  "tickerY": 262,
+  "backgroundMove": "450px heavy rule layered under the 90px hairline grid",
+  "voiceOffset": 0.35,
+  "endTail": 2.2,
+  "master": null
+}

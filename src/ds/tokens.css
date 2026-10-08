@@ -1,0 +1,27 @@
+/* Rupee Mechanics tokens for Remotion.
+   Imports the design-system token files unchanged, EXCEPT:
+   - fonts.css  → fonts are loaded by src/ds/fonts.ts (delayRender-safe)
+   - motion.css → CSS @keyframes are banned in Remotion (renders are frame-by-frame;
+                  a CSS animation runs on wall-clock time and desyncs). The easing
+                  and duration values are re-declared below; motion itself lives
+                  in src/ds/motion.ts. */
+@import '../../design-system/tokens/colors.css';
+@import '../../design-system/tokens/backgrounds.css';
+@import '../../design-system/tokens/contrast.css';
+@import '../../design-system/tokens/typography.css';
+@import '../../design-system/tokens/spacing.css';
+@import '../../design-system/tokens/effects.css';
+@import '../../design-system/tokens/depth.css';
+@import '../../design-system/tokens/safe-zone.css';
+@import '../../design-system/tokens/captions.css';
+
+:root {
+  --ease-out-quart: cubic-bezier(.165,.84,.44,1);
+  --ease-in-out-quint: cubic-bezier(.86,0,.07,1);
+  --ease-settle: cubic-bezier(.22,1,.36,1);
+  --dur-enter: 520ms;
+  --dur-value: 1400ms;
+  --breather-max: 1500ms;
+}
+
+html, body { margin: 0; padding: 0; }
