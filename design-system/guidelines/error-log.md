@@ -1,0 +1,375 @@
+# Error log — never repeat these
+
+Running record of real failures observed in production, with the fix. **Read
+this before starting any reel work.** Every entry is something that already
+went wrong once; repeating it is a regression, not a mistake.
+
+> **Pipeline note (Remotion + scripts):** E-001/E-002/E-009/E-010/E-011 were
+> Claude Design export-serializer bugs — structurally gone in Remotion, but the
+> audit still guards the equivalents (G6). E-004/E-012 are retired by
+> `npm run vo` / `npm run sfx`. E-005/E-008 are now enforced by `timings.json`
+> hashes and `npm run audit`. Keep reading them — the *reasoning* still applies.
+
+When a new failure is found, append an entry. Never delete one. Then add a
+matching checkbox to `guidelines/audit-before-publish.md` — the log is the
+reasoning, the checklist is what actually gets run. A failure recorded only
+here will eventually be missed again; that is how E-008 happened.
+
+---
+
+## E-001 · Export: gradient-clipped text renders invisible
+
+**Symptom.** Text present in the DOM and visible in the preview vanished
+entirely from the exported render. In one reel the headline number (₹1.4 lakh
+crore) exported as blank space.
+
+**Cause.** The element used a gradient fill on text:
+`background-clip: text` + `color: transparent` (or
+`-webkit-text-fill-color: transparent`). The export renderer does not support
+`background-clip: text`, so it painted transparent text over no background —
+nothing.
+
+**Rule.** **Never use `background-clip: text` anywhere in a reel.** Hero
+numbers and headlines use a solid tier colour (`--text-hero`). If a gradient
+treatment is genuinely wanted, achieve it with a duotone image behind an
+opaque mask, not with clipped text.
+
+---
+
+## E-002 · Export: `font` shorthand with a CSS variable falls back to 16px Times
+
+**Symptom.** Every text style in an exported frame reset to tiny serif —
+16px Times — despite rendering correctly in the browser.
+
+**Cause.** A `font` **shorthand** containing a CSS custom property, e.g.
+`font: '900 106px ' + var(--font-display)`. If the variable does not resolve at
+export time, the entire shorthand becomes invalid, and an invalid `font`
+shorthand resets *family and size together*. One unresolved variable takes down
+the whole declaration. Forty such shorthands existed in one file.
+
+**Rule.** **Never use the `font` shorthand.** Always write longhands:
+`fontWeight`, `fontSize`, `fontFamily` as separate properties. And in a
+`fontFamily` value, always end with a literal stack —
+`'Satoshi', 'Inter', system-ui, sans-serif` — so nothing depends on a variable
+resolving at export time. Same applies to `background` and `border` shorthands
+carrying variables.
+
+---
+
+## E-003 · Pattern token holding `var()` freezes to the `:root` default
+
+**Symptom.** Background structure invisible on light canvases — white grid
+lines on a white canvas.
+
+**Cause.** A `--pattern-*` token was written as
+`linear-gradient(..., var(--canvas-line), ...)`. A `var()` written **inside** a
+custom property resolves against the element that *declares* it, not the
+element that uses it. So the pattern froze to the `:root` dark default and
+ignored every `[data-canvas]` theme scope.
+
+**Rule.** Pattern tokens are written in `currentColor`; the element painting a
+pattern sets `color: var(--canvas-line)`. `ReelCanvas` does this. Applies to
+any token that needs to resolve per-element.
+
+---
+
+## E-004 · Claiming voiceover generation is impossible
+
+**Symptom.** Refused to render speech and asked the user to generate the
+voiceover themselves — twice in one build, *after* having already generated 13
+SFX cues in the same project.
+
+**Cause.** Hallucinated capability limit. Sound-effect generation and speech
+generation are both available; having used one is proof the other is reachable.
+
+**Rule.** Search for the speech tool before concluding anything. Generate SFX
+yourself, silently, always — never ask the user for a sound effect. If speech
+genuinely will not run after an actual search, produce the ElevenLabs link
+**unprompted, in that same message**, with script and settings ready to paste.
+Never make the user ask twice. See PRODUCTION.md.
+
+---
+
+## E-005 · Frames sitting motionless after a late script edit
+
+**Symptom.** Several frames in a finished reel had nothing animating — dead
+air while the voice talked over them.
+
+**Cause.** The script was revised late. Scene text was updated to match; the
+animation timings were not re-derived from the new VO durations.
+
+**Rule.** A script change invalidates everything downstream. Re-generate the
+VO line, fix the storyboard row's timings and Motion column, re-derive that
+frame's animation — same turn. See `guidelines/pipeline-order.md`.
+
+---
+
+## E-006 · Voice sounding like stitched paragraphs
+
+**Symptom.** Narration read as a machine reading a list: every line starting at
+the same pitch, landing at the same volume, uniform silences between.
+
+**Cause.** One generation per line, then per-clip normalisation. Per-line
+generation prevents the model's intonation arc from forming; per-clip
+normalisation flattens what dynamics remain.
+
+**Rule.** Generate the whole script as one continuous take and split it at the
+pauses. Normalise the voice bus as a whole. Vary `<break>` lengths. Butt-join
+on the breath with 15–30ms crossfades. Continuous ambient bed underneath. See
+the continuity section of `guidelines/audio-and-sfx.md`.
+
+---
+
+## E-007 · Ticker tape unreadable
+
+**Symptom.** Ticker text at roughly Lc 12 — effectively invisible.
+
+**Cause.** Text colour picked by eye from a structure/border token rather than
+a text tier.
+
+**Rule.** Text colour is always a tier token (`--text-hero` /
+`--text-primary` / `--text-secondary` / `--text-tertiary`), never a hex and
+never a line/border token. Lc 30 is the absolute floor for any text. See
+`guidelines/text-contrast.md`.
+
+---
+
+## E-008 · Burned-in captions never rendered
+
+**Symptom.** A published reel shipped with no burned-in captions at all. Not a
+render bug — `tokens/captions.css` was linked and correct, but the reel's scene
+file contained **zero caption code**. The layer was never authored.
+
+**Cause — structural, not forgetfulness.** Captions existed in the design
+system only as *tokens plus prose*: a token file, two `.md` files, and nothing
+in `components/`. Everything else mandatory on a reel is a **component you
+mount** — `ReelCanvas` is visibly wrong when absent, `SafeZoneGuide` is an
+overlay you toggle. A rule that lives purely in prose is one you can satisfy by
+remembering, which means one you can miss by not remembering.
+
+Two aggravating factors:
+
+- PRODUCTION.md put captions at **Phase 3, step 2 of 4** — a checklist item
+  late in the run. Audio arrived mid-iteration, visuals kept being revised, and
+  the wrap sequence collapsed into "render the master". Steps 1, 3 and 4 ran;
+  step 2 dropped.
+- The final design/audio/animation check audited motion continuity and cue
+  alignment — the things that had a table to fill in. Captions had no table.
+
+**Rules.**
+
+1. **Mount `CaptionTrack` on every reel, in Phase 1.** It is a component now,
+   not a guideline. Wire it with `missing` before cues exist: it renders a loud
+   `NO CAPTION TRACK` marker, so an uncaptioned frame is as obviously broken as
+   an unduotoned photo. Never add the caption layer at the end.
+2. **Captions live in the cue table in `notes.md`**, next to the SFX cue table.
+   Filling in notes surfaces the gap before render.
+3. **V2 audio and V2 captions are one item, not two.** They come from the same
+   approved script and the same `<break>` timings. Splitting them into separate
+   phases invited exactly this drop — a four-item checklist where item 2 is the
+   only silent failure.
+
+**Check before delivering:** does the reel root have a `CaptionTrack` with a
+non-empty cue list, and does the cue count match the clause count in
+`script.md`? If not, the reel is not finished.
+
+---
+
+## E-009 · Ticker moved in preview, was missing or frozen in the download
+
+**Symptom.** The ticker tape scrolled correctly in the browser preview and was
+absent — or present but motionless — in the downloaded render. Separately, the
+tape's travel direction was wrong: items drifted left-to-right instead of the
+right-to-left every financial tape reads in.
+
+**Cause, two independent faults.**
+
+1. **Direction** came from `animation-direction: reverse` on a single
+   `@keyframes rm-ticker`. Reversed animations are unreliable across
+   renderers, and the default case read backwards.
+2. **Speed** was computed as a *duration* from item count
+   (`items.length * speed / 3`), so an 8-symbol tape ran a 112-second loop —
+   perceptually frozen. Adding symbols made the tape slower, which is
+   backwards.
+3. **Export** dropped the motion entirely: a DOM serializer captures computed
+   style at one instant and does **not** run CSS animations, so any
+   `animation:`-driven element exports at its phase-0 position or, if the
+   transform never resolved, appears missing.
+
+**Rules.**
+
+1. Travel is **right-to-left** by default, via an explicit `rm-ticker-ltr`
+   keyframe. Never `animation-direction: reverse`.
+2. Speed is **px/sec** (`pxPerSec`), never a duration. 45 slow · 60 default ·
+   90 urgent · never above 110. The visible pace must not change with item
+   count.
+3. **Any animated element that must appear in an export needs a static,
+   prop-driven phase.** `TickerTape` takes `offset` (0–1) which sets a literal
+   `transform` instead of an animation. Drive it from the render clock for
+   stills and per-frame capture. This applies to every ambient animation, not
+   just the ticker: if motion lives only in a `@keyframes`, it does not exist
+   in the download.
+
+---
+
+## E-010 · Download did not match the browser preview (background colour, motion)
+
+**Symptom.** Two divergences between preview and downloaded render in the same
+reel: the background exported near-black instead of navy, and animated elements
+were missing. Both were invisible in the browser.
+
+**Cause.** The export path is a **DOM serializer**, not a screenshot. It
+resolves computed style once, and it drops things the browser resolves lazily
+or dynamically:
+
+- **CSS variables inside shorthands.** `background: var(--canvas-base)` is a
+  shorthand carrying a variable. The serializer dropped it, leaving no
+  background, so the export fell through to the page body's near-black. Same
+  fault on the vignette layer. Already the cause of E-002 (`font` shorthand)
+  and E-004 (`border` shorthand) — the shorthand-plus-variable pattern is the
+  single most repeated export bug in this project.
+- **CSS animations.** Never executed. See E-009.
+
+**Rule — the download must be pixel-identical to the browser preview.**
+
+1. **No shorthand may carry a CSS variable.** Longhands only:
+   `backgroundColor` + `backgroundImage`, not `background`;
+   `borderWidth`/`borderStyle`/`borderColor`, not `border`; font longhands,
+   never `font`. This holds even where the browser resolves it fine.
+2. **Pass literals for anything structural.** Canvas base colours, vignettes
+   and plates are passed as longhand literals through the component's `style`
+   prop, so they spread *after* the component's own defaults and win.
+3. **No conditional CSS anywhere in a reel.** No `@media` (including
+   `prefers-color-scheme`, `prefers-reduced-motion`, print, width or
+   orientation queries), no `@supports`, no `:hover`/`:focus` styling that
+   affects layout or colour, no `@container`. A reel is one fixed 1080×1920
+   canvas; anything that can resolve differently in another environment is a
+   divergence waiting to happen.
+4. **No viewport units, `vh/vw/vmin/dvh`, or percentage heights that depend on
+   an ancestor the export may size differently.** Absolute px throughout.
+5. **Every fallthrough must land on the intended colour.** Set the reel's base
+   colour on the stage *and* the body, so a dropped background can never reveal
+   a different colour. Never rely on a single layer being present.
+6. **Verify by comparing, not by trusting.** Export and open the download side
+   by side with the preview before delivering. Check the background colour,
+   every animated element's presence, and the hero number frame. Gate G6.
+
+---
+
+## E-011 · Captions exported as an unstyled line at the top of the frame
+
+**Symptom.** Captions rendered correctly in the browser preview — centred,
+470px baseline, Inter 800/58px, red accent. In the download they appeared as a
+small plain text line at the **top** of the frame, at browser-default size.
+The export-parity rules (E-010) were already written and were not enough.
+
+**Cause.** `CaptionTrack` was the one piece of mandated reel markup built on
+**CSS classes** instead of inline styles. It rendered
+`<div class="caption-layer"><p class="caption">`, and every aspect of its
+appearance — absolute positioning, the 470px baseline, 58px Inter 800,
+centring, max-width, text-shadow, accent colour — lived in
+`tokens/captions.css` rules plus `var(--caption-accent)`.
+
+The export re-renders the DOM and carries **neither external stylesheet rules
+nor unresolved custom properties**. So both elements arrived stripped: an
+unstyled `<p>` in normal document flow, which lands at the top of the frame at
+default size. Preview looked right only because the stylesheet was loaded
+there.
+
+The export-parity rule was not broken by the reel. Everything hand-written in
+the reel was already inline, which is exactly why the headlines, tickers and
+price line all exported fine. It was broken by the **design system's own
+component** — the single class-based thing the reel was required to mount.
+
+**Rules.**
+
+1. **Any component the reel is required to mount must be self-contained:
+   inline literal styles only.** No classes, no `var()`, no token indirection
+   in `CaptionTrack`, `ReelCanvas`, `TickerTape`, `DuotoneImage` — anything
+   that ships inside a render. Token files remain the **spec of record**; the
+   component mirrors those values as literals. The duplication is deliberate:
+   a token that must resolve at export time is a divergence waiting to happen.
+2. **Per-reel colour arrives as a prop, not a custom property.**
+   `accentColor="#ff3b3b"`, never `--caption-accent` set on an ancestor. An
+   inherited custom property is exactly what the export drops.
+3. **Keep the caption concept simple.** One cue list, one absolutely-positioned
+   line, every value a literal. Layers of tokens and classes are what made this
+   fail; a caption is not complicated enough to justify indirection.
+4. **When export and preview diverge, suspect the design system's own
+   components first** — not the reel. Hand-written reel markup is inline by
+   convention and rarely at fault.
+5. **Audit the export by looking at the export.** A caption at the top of the
+   frame is visible in one glance at the downloaded file. G6b exists for this;
+   it was not run.
+
+**Related deviation worth carrying forward:** re-render also exposed a stacking
+collision where two labels in one frame overlapped. Groups of labels are laid
+out as a flex column with a `gap`, never as inline siblings relying on source
+whitespace — whitespace text nodes do not survive a re-render.
+
+---
+
+## E-012 · VO flow link withheld until the user asked for it
+
+**Symptom.** The user said "render audio". No download link came back. They had
+to prompt again, and only then got:
+
+> "The VO lives on the ElevenLabs flow — that's the only download point, since
+> the sandbox can't pull the rendered mp3 into the project:
+> https://elevenlabs.io/app/flows/Mftt0A7niGRs0rMlLm1L"
+
+That message is the correct answer. It arrived one prompt late. This has
+happened more than once.
+
+**Cause.** Two faults, one of them written into PRODUCTION.md itself.
+
+1. **The instruction was self-contradictory.** Phase 2 said to hand back
+   "individual download links for each `.mp3` … **not** a link to the
+   ElevenLabs app; the actual generated files". That is impossible — the
+   sandbox cannot pull a rendered mp3 back into the project. So the documented
+   deliverable could not be produced, and the fallback (the flow link) was
+   explicitly forbidden by the same paragraph. Faced with a rule it could not
+   satisfy, the agent said nothing and waited.
+2. **The link was framed as a fallback**, conditional on generation failing
+   ("if the speech tool is not reachable … produce the link"). So the agent
+   spent the turn trying to generate, and the link never became due.
+
+**Rules.**
+
+1. **The flow links are the FIRST thing in the reply**, the moment the user
+   asks for audio in any wording — "render audio", "generate audio", "do the
+   VO", "make the SFX". Before commentary, before generating, before checking
+   whether any tool works.
+2. **Canonical links, both every time:**
+   VO — `https://elevenlabs.io/app/flows/Mftt0A7niGRs0rMlLm1L`
+   SFX — `https://elevenlabs.io/app/sound-effects`
+3. **Never promise in-project mp3 download links.** The sandbox cannot fetch
+   rendered audio. The flow page is the only download point that exists; say so
+   in one clause and move on.
+4. **The link is unconditional, not a fallback.** It does not depend on whether
+   generation succeeded, whether a tool was found, or whether the user asked
+   twice. Generation and the link are independent deliverables.
+5. **SFX gets the same treatment.** Generate what you can, and still hand the
+   sound-effects link in the same message.
+
+**Check:** did the user have to ask twice for a link? If yes, the rule was
+broken regardless of what else went right that turn.
+
+---
+
+## E-013 · Motion that isn't a function of the frame (Remotion)
+
+**Symptom (anticipated from the Claude Design → Remotion move).** An element
+animates in the Studio but renders frozen, jumps, or differs between renders —
+typically a CSS `animation`/`transition` copied from an old scene, or a
+`Math.random()` grain/jitter.
+
+**Cause.** Remotion renders frames independently and in parallel. Wall-clock
+CSS animation and unseeded randomness have no relationship to the frame
+being captured.
+
+**Rule.** Every visual value comes from `useCurrentFrame()` via the helpers in
+`src/ds/motion.ts`; randomness via `random('seed')`. `npm run audit` (G6)
+rejects `animation:`, `transition:`, `@keyframes`, `Math.random(`,
+`Date.now(` in a reel.
+

@@ -1,0 +1,37 @@
+/* Motion — keyframes and easings shared across reel scenes.
+   Keyframes must live in a stylesheet (they cannot be inline), so this is the
+   one place they are declared. Everything else about motion stays inline. */
+
+/* Ticker tape travel. The track holds items duplicated once, so -50% is a
+   seamless loop regardless of item count.
+   LTR = items travel right-to-left (enter right, exit left) — the standard
+   financial tape direction and the default. RTL is the deliberate reverse.
+   Speed is set on the component in px/sec, never as a fixed duration: a
+   duration-based tape silently slows as items are added. Neither keyframe
+   survives a DOM export — see TickerTape's `offset` prop and E-009. */
+@keyframes rm-ticker-ltr{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes rm-ticker-rtl{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+
+/* Ambient background drift. Offsets are whole multiples of the pattern cell
+   sizes so the loop seam never snaps. */
+@keyframes rm-drift-grid{from{background-position:0 0}to{background-position:0 720px}}
+@keyframes rm-drift-grid-fine{from{background-position:0 0}to{background-position:0 240px}}
+@keyframes rm-drift-dot{from{background-position:0 0}to{background-position:340px 340px}}
+@keyframes rm-drift-column{from{background-position:0 0}to{background-position:1200px 0}}
+@keyframes rm-drift-hatch{from{background-position:0 0}to{background-position:212px 212px}}
+@keyframes rm-rings-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes rm-rotate-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* Text and element entry. Never travels upward — fade + small scale-up with a
+   resolving blur. */
+@keyframes rm-enter{from{opacity:0;transform:scale(.985);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes rm-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+:root{
+--ease-out-quart:cubic-bezier(.165,.84,.44,1); /* @kind other */
+--ease-in-out-quint:cubic-bezier(.86,0,.07,1); /* @kind other */
+--ease-settle:cubic-bezier(.22,1,.36,1); /* @kind other */
+--dur-enter:520ms; /* @kind other */
+--dur-value:1400ms; /* @kind other */
+--breather-max:1500ms /* @kind other */
+}

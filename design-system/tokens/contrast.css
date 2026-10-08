@@ -1,0 +1,107 @@
+/* ── Text contrast tiers ──────────────────────────────────────────────────
+   Purpose: remove human judgement from text legibility. Never write a text
+   colour by hand in a scene — pick a TIER, and the tier guarantees contrast
+   on whichever canvas is active.
+
+   The standard is APCA (Accessible Perceptual Contrast Algorithm, WCAG 3
+   working draft). It is used here instead of the WCAG 2.1 contrast *ratio*
+   because ratio is wrong for exactly our case: it treats light-on-dark and
+   dark-on-light as equivalent, when perceptually they are not, and it
+   over-rewards very large bold type. APCA reports Lc (lightness contrast),
+   0–106, and is polarity-aware.
+
+   Thresholds this system holds to:
+     Lc 90  — preferred for body text and captions
+     Lc 75  — minimum for fluent body text
+     Lc 60  — minimum for large text (≥36px) and non-fluent labels
+     Lc 45  — minimum for display headlines (≥72px, weight ≥700)
+     Lc 30  — absolute floor for any text at all; furniture only
+     Lc 15  — non-text only: rules, borders, background structure
+
+   Every tier below was checked against every canvas. Use the tier, not a hex.
+
+   Rule for animated backgrounds: a tier's guarantee holds against the canvas
+   base. If a background animates through a lighter or darker state under
+   live text, the text must sit on a scrim (--canvas-scrim) or a plate
+   (--canvas-plate), OR animate its own tier upward for the duration. Never
+   let a headline ride an unknown luminance. See guidelines/text-contrast.md */
+
+:root{
+/* Tiers — dark-canvas defaults; every canvas scope overrides. */
+--text-hero:#ffffff;        /* Lc ~106 — the one number or headline per frame */
+--text-primary:#f2f2f5;     /* Lc ~95  — headlines, captions, body */
+--text-secondary:#a8a8b2;   /* Lc ~62  — supporting labels, dates, units */
+--text-tertiary:#6e6e78;    /* Lc ~36  — furniture: ticker, axes, watermarks */
+/* Scrim + plate for text over animated or photographic backgrounds. */
+--canvas-scrim:rgba(10,10,12,.72);
+--canvas-plate:rgba(10,10,12,.86);
+--canvas-glow:0 0 28px rgba(0,0,0,.55);
+/* Accent-on-canvas: the accent recoloured where it must carry text. */
+--text-accent:#7d9dff       /* Lc ~52 — large text only, never body */
+}
+
+[data-canvas="white"]{
+--text-hero:#0a0b0e;
+--text-primary:#16181d;
+--text-secondary:#5c6169;
+--text-tertiary:#9498a0;
+--canvas-scrim:rgba(255,255,255,.78);
+--canvas-plate:rgba(255,255,255,.92);
+--canvas-glow:0 0 28px rgba(255,255,255,.8);
+--text-accent:#1230b8
+}
+
+[data-canvas="paper"]{
+--text-hero:#0d0e11;
+--text-primary:#16181d;
+--text-secondary:#5f636b;
+--text-tertiary:#989ba2;
+--canvas-scrim:rgba(251,250,248,.8);
+--canvas-plate:rgba(251,250,248,.93);
+--canvas-glow:0 0 28px rgba(251,250,248,.82);
+--text-accent:#16181d
+}
+
+[data-canvas="grey"]{
+--text-hero:#0a0b0e;
+--text-primary:#14161b;
+--text-secondary:#53575e;
+--text-tertiary:#82868d;
+--canvas-scrim:rgba(237,237,235,.8);
+--canvas-plate:rgba(237,237,235,.93);
+--canvas-glow:0 0 28px rgba(237,237,235,.82);
+--text-accent:#0f2588
+}
+
+[data-canvas="black"]{
+--text-hero:#ffffff;
+--text-primary:#f4f4f6;
+--text-secondary:#a2a2ac;
+--text-tertiary:#68686f;
+--canvas-scrim:rgba(0,0,0,.76);
+--canvas-plate:rgba(0,0,0,.9);
+--canvas-glow:0 0 28px rgba(0,0,0,.7);
+--text-accent:#89a6ff
+}
+
+[data-canvas="ink"]{
+--text-hero:#ffffff;
+--text-primary:#f2f2f5;
+--text-secondary:#a8a8b2;
+--text-tertiary:#6e6e78;
+--canvas-scrim:rgba(13,13,15,.74);
+--canvas-plate:rgba(13,13,15,.88);
+--canvas-glow:0 0 28px rgba(0,0,0,.6);
+--text-accent:#89a6ff
+}
+
+[data-canvas="navy"]{
+--text-hero:#ffffff;
+--text-primary:#eef1fa;
+--text-secondary:#a3adc9;
+--text-tertiary:#6b7593;
+--canvas-scrim:rgba(7,14,34,.76);
+--canvas-plate:rgba(7,14,34,.9);
+--canvas-glow:0 0 28px rgba(3,7,20,.66);
+--text-accent:#9db6ff
+}

@@ -1,0 +1,15 @@
+/* Reels/Stories safe-area spec for the brand's 9:16 (1080x1920) canvas.
+   Margins clear Instagram's own chrome: top account/audio bar, bottom
+   caption+username+audio credit, right-side like/comment/share/audio rail.
+   Values are platform-chrome clearances (not brand-derived) — see readme.md
+   "Intentional additions". */
+:root{
+--reel-w:1080px;
+--reel-h:1920px;
+--safe-top:250px;
+--safe-bottom:420px;
+--safe-left:70px;
+--safe-right:193px
+}
+.reel-frame{position:relative;width:var(--reel-w);height:var(--reel-h);overflow:hidden}
+.reel-safe-content{position:absolute;top:var(--safe-top);right:var(--safe-right);bottom:var(--safe-bottom);left:var(--safe-left);display:flex;flex-direction:column;justify-content:center}

@@ -1,0 +1,13 @@
+/* Self-hosted webfonts. No CDN dependency at runtime.
+
+   Satoshi — Indian Type Foundry, ITF Free Font License (not open source; read
+   the licence before shipping to production). Downloaded from the official
+   Fontshare CDN. Available weights: 300 / 400 / 500 / 700 / 900 — there is no
+   600, so --weight-semibold is Inter-only.
+
+   Inter — SIL Open Font License. One variable file covering 100–900. */
+@font-face{font-family:'Satoshi';src:url('../assets/fonts/Satoshi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('../assets/fonts/Satoshi-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('../assets/fonts/Satoshi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('../assets/fonts/Satoshi-900.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('../assets/fonts/Inter-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
