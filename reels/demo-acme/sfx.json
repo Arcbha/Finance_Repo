@@ -4,7 +4,7 @@
   { "id": "s03", "family": "whoosh", "prompt": "fast dry whoosh left to right, airy, short", "duration": 0.7, "at": "context-0.12", "gain": -12 },
   { "id": "s04", "family": "machine", "prompt": "mechanical counter ratchet clicking quickly then locking, metallic", "duration": 1.3, "at": "word:₹3,600-0.15", "gain": -12 },
   { "id": "s05", "family": "machine", "prompt": "small servo motor whir sweeping downward in pitch, precise", "duration": 2.2, "at": "price+0.5", "gain": -14 },
-  { "id": "s06", "family": "riser", "prompt": "descending reverse riser, dark, pitch falling, tape-slowdown", "duration": 1.2, "at": "word:27%-0.7", "gain": -12 },
+  { "id": "s06", "family": "riser", "prompt": "descending reverse riser, dark, pitch falling, tape-slowdown", "duration": 1.2, "at": "word:27%-0.6", "gain": -12 },
   { "id": "s07", "family": "designed", "prompt": "vault door closing with a deep latch clunk", "duration": 1.6, "at": "sowhat+0.32", "gain": -11 },
   { "id": "s08", "family": "whoosh", "prompt": "soft wide swoosh transition, wet reverb tail", "duration": 1.2, "at": "end-0.1", "gain": -13 }
 ]

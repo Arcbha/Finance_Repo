@@ -1,34 +1,34 @@
 {
-  "source": "estimate",
+  "source": "elevenlabs",
   "scriptHash": "edb77cdfd555",
   "voiceOffset": 0.35,
-  "voiceEnd": 31.04,
-  "duration": 33.24,
+  "voiceEnd": 30.815,
+  "duration": 33.015,
   "beats": [
     {
       "id": "hook",
       "start": 0,
-      "end": 5.856
+      "end": 5.652
     },
     {
       "id": "context",
-      "start": 5.856,
-      "end": 13.603
+      "start": 5.652,
+      "end": 13.918
     },
     {
       "id": "price",
-      "start": 13.603,
-      "end": 20.987
+      "start": 13.918,
+      "end": 22.08
     },
     {
       "id": "sowhat",
-      "start": 20.987,
-      "end": 28.512
+      "start": 22.08,
+      "end": 28.953
     },
     {
       "id": "end",
-      "start": 28.512,
-      "end": 33.24
+      "start": 28.953,
+      "end": 33.015
     }
   ],
   "clauses": [
@@ -37,501 +37,502 @@
       "beat": "hook",
       "text": "Acme Motors just sold its software arm.",
       "start": 0.35,
-      "end": 2.861
+      "end": 2.486
     },
     {
       "index": 1,
       "beat": "hook",
       "text": "The buyer — *Nimbus Tech*.",
-      "start": 3.492,
-      "end": 5.187
+      "start": 3.194,
+      "end": 4.855
     },
     {
       "index": 2,
       "beat": "context",
       "text": "Nimbus pays *₹3,600 Cr* for 4,500 engineers.",
-      "start": 5.976,
-      "end": 9.096
+      "start": 5.772,
+      "end": 9.94
     },
     {
       "index": 3,
       "beat": "context",
       "text": "Then Acme signs a five-year",
-      "start": 9.574,
-      "end": 11.316
+      "start": 10.381,
+      "end": 11.96
     },
     {
       "index": 4,
       "beat": "context",
       "text": "deal to buy the work back.",
-      "start": 11.387,
-      "end": 13.034
+      "start": 12.018,
+      "end": 13.237
     },
     {
       "index": 5,
       "beat": "price",
       "text": "The market saw trouble coming.",
-      "start": 13.723,
-      "end": 15.626
+      "start": 14.038,
+      "end": 15.42
     },
     {
       "index": 6,
       "beat": "price",
       "text": "Acme is down *_27%* this year.",
-      "start": 15.881,
-      "end": 17.528
+      "start": 15.768,
+      "end": 17.823
     },
     {
       "index": 7,
       "beat": "price",
       "text": "Since the deal, it's up *^3.4%*.",
-      "start": 18.667,
-      "end": 20.384
+      "start": 18.984,
+      "end": 21.422
     },
     {
       "index": 8,
       "beat": "sowhat",
       "text": "Acme stops building software.",
-      "start": 21.107,
-      "end": 22.934
+      "start": 22.2,
+      "end": 24.035
     },
     {
       "index": 9,
       "beat": "sowhat",
       "text": "It starts *renting* it.",
-      "start": 23.305,
-      "end": 24.649
+      "start": 24.406,
+      "end": 25.393
     },
     {
       "index": 10,
       "beat": "sowhat",
       "text": "Cheaper today.",
-      "start": 25.472,
-      "end": 26.341
+      "start": 26.24,
+      "end": 27.065
     },
     {
       "index": 11,
       "beat": "sowhat",
       "text": "A dependency tomorrow.",
-      "start": 26.638,
-      "end": 28.061
+      "start": 27.401,
+      "end": 28.528
     },
     {
       "index": 12,
       "beat": "end",
       "text": "Follow for markets in under a minute.",
-      "start": 28.632,
-      "end": 31.04
+      "start": 29.073,
+      "end": 30.815
     }
   ],
   "words": [
     {
       "text": "Acme",
       "start": 0.35,
-      "end": 0.636,
+      "end": 0.605,
       "clause": 0
     },
     {
       "text": "Motors",
       "start": 0.675,
-      "end": 1.078,
+      "end": 1,
       "clause": 0
     },
     {
       "text": "just",
-      "start": 1.133,
-      "end": 1.419,
+      "start": 1.07,
+      "end": 1.267,
       "clause": 0
     },
     {
       "text": "sold",
-      "start": 1.458,
-      "end": 1.745,
+      "start": 1.302,
+      "end": 1.511,
       "clause": 0
     },
     {
       "text": "its",
-      "start": 1.784,
-      "end": 2.012,
+      "start": 1.546,
+      "end": 1.639,
       "clause": 0
     },
     {
       "text": "software",
-      "start": 2.043,
-      "end": 2.562,
+      "start": 1.662,
+      "end": 2.08,
       "clause": 0
     },
     {
       "text": "arm.",
-      "start": 2.633,
-      "end": 2.861,
+      "start": 2.126,
+      "end": 2.486,
       "clause": 0
     },
     {
       "text": "The",
-      "start": 3.492,
-      "end": 3.72,
+      "start": 3.194,
+      "end": 3.311,
       "clause": 1
     },
     {
       "text": "buyer",
-      "start": 3.751,
-      "end": 4.096,
+      "start": 3.369,
+      "end": 3.717,
       "clause": 1
     },
     {
       "text": "—",
-      "start": 4.143,
-      "end": 4.407,
+      "start": 3.914,
+      "end": 4.054,
       "clause": 1
     },
     {
       "text": "Nimbus",
-      "start": 4.443,
-      "end": 4.845,
+      "start": 4.193,
+      "end": 4.483,
       "clause": 1
     },
     {
       "text": "Tech.",
-      "start": 4.9,
-      "end": 5.187,
+      "start": 4.541,
+      "end": 4.855,
       "clause": 1
     },
     {
       "text": "Nimbus",
-      "start": 5.976,
-      "end": 6.379,
+      "start": 5.772,
+      "end": 6.074,
       "clause": 2
     },
     {
       "text": "pays",
-      "start": 6.434,
-      "end": 6.72,
+      "start": 6.132,
+      "end": 6.352,
       "clause": 2
     },
     {
       "text": "3,600",
-      "start": 6.759,
-      "end": 7.045,
+      "start": 6.457,
+      "end": 7.386,
       "clause": 2
     },
     {
       "text": "crore",
-      "start": 7.084,
-      "end": 7.429,
+      "start": 7.444,
+      "end": 7.815,
       "clause": 2
     },
     {
       "text": "rupees",
-      "start": 7.476,
-      "end": 7.879,
+      "start": 7.873,
+      "end": 8.245,
       "clause": 2
     },
     {
       "text": "for",
-      "start": 7.933,
-      "end": 8.161,
+      "start": 8.291,
+      "end": 8.396,
       "clause": 2
     },
     {
       "text": "4,500",
-      "start": 8.192,
-      "end": 8.479,
+      "start": 8.465,
+      "end": 9.185,
       "clause": 2
     },
     {
       "text": "engineers.",
-      "start": 8.518,
-      "end": 9.096,
+      "start": 9.232,
+      "end": 9.94,
       "clause": 2
     },
     {
       "text": "Then",
-      "start": 9.574,
-      "end": 9.861,
+      "start": 10.381,
+      "end": 10.602,
       "clause": 3
     },
     {
       "text": "Acme",
-      "start": 9.9,
-      "end": 10.186,
+      "start": 10.683,
+      "end": 10.962,
       "clause": 3
     },
     {
       "text": "signs",
-      "start": 10.225,
-      "end": 10.57,
+      "start": 11.031,
+      "end": 11.345,
       "clause": 3
     },
     {
       "text": "a",
-      "start": 10.617,
-      "end": 10.775,
+      "start": 11.414,
+      "end": 11.449,
       "clause": 3
     },
     {
       "text": "five-year",
-      "start": 10.797,
-      "end": 11.316,
+      "start": 11.554,
+      "end": 11.96,
       "clause": 3
     },
     {
       "text": "deal",
-      "start": 11.387,
-      "end": 11.673,
+      "start": 12.018,
+      "end": 12.204,
       "clause": 4
     },
     {
       "text": "to",
-      "start": 11.712,
-      "end": 11.882,
+      "start": 12.262,
+      "end": 12.32,
       "clause": 4
     },
     {
       "text": "buy",
-      "start": 11.905,
-      "end": 12.133,
+      "start": 12.378,
+      "end": 12.506,
       "clause": 4
     },
     {
       "text": "the",
-      "start": 12.164,
-      "end": 12.392,
+      "start": 12.552,
+      "end": 12.622,
       "clause": 4
     },
     {
       "text": "work",
-      "start": 12.423,
-      "end": 12.709,
+      "start": 12.657,
+      "end": 12.819,
       "clause": 4
     },
     {
       "text": "back.",
-      "start": 12.748,
-      "end": 13.034,
+      "start": 12.877,
+      "end": 13.237,
       "clause": 4
     },
     {
       "text": "The",
-      "start": 13.723,
-      "end": 13.951,
+      "start": 14.038,
+      "end": 14.154,
       "clause": 5
     },
     {
       "text": "market",
-      "start": 13.982,
-      "end": 14.385,
+      "start": 14.212,
+      "end": 14.503,
       "clause": 5
     },
     {
       "text": "saw",
-      "start": 14.44,
-      "end": 14.668,
+      "start": 14.549,
+      "end": 14.688,
       "clause": 5
     },
     {
       "text": "trouble",
-      "start": 14.699,
-      "end": 15.16,
+      "start": 14.746,
+      "end": 15.025,
       "clause": 5
     },
     {
       "text": "coming.",
-      "start": 15.223,
-      "end": 15.626,
+      "start": 15.071,
+      "end": 15.42,
       "clause": 5
     },
     {
       "text": "Acme",
-      "start": 15.881,
-      "end": 16.167,
+      "start": 15.768,
+      "end": 16.047,
       "clause": 6
     },
     {
       "text": "is",
-      "start": 16.206,
-      "end": 16.376,
+      "start": 16.082,
+      "end": 16.163,
       "clause": 6
     },
     {
       "text": "down",
-      "start": 16.399,
-      "end": 16.685,
+      "start": 16.221,
+      "end": 16.442,
       "clause": 6
     },
     {
       "text": "27%",
-      "start": 16.724,
-      "end": 16.894,
+      "start": 16.5,
+      "end": 17.266,
       "clause": 6
     },
     {
       "text": "this",
-      "start": 16.917,
-      "end": 17.203,
+      "start": 17.37,
+      "end": 17.487,
       "clause": 6
     },
     {
       "text": "year.",
-      "start": 17.242,
-      "end": 17.528,
+      "start": 17.533,
+      "end": 17.823,
       "clause": 6
     },
     {
       "text": "Since",
-      "start": 18.667,
-      "end": 19.012,
+      "start": 18.984,
+      "end": 19.228,
       "clause": 7
     },
     {
       "text": "the",
-      "start": 19.059,
-      "end": 19.287,
+      "start": 19.251,
+      "end": 19.321,
       "clause": 7
     },
     {
       "text": "deal,",
-      "start": 19.318,
-      "end": 19.71,
+      "start": 19.367,
+      "end": 19.692,
       "clause": 7
     },
     {
       "text": "it's",
-      "start": 19.763,
-      "end": 19.991,
+      "start": 19.762,
+      "end": 19.948,
       "clause": 7
     },
     {
       "text": "up",
-      "start": 20.022,
-      "end": 20.192,
+      "start": 19.994,
+      "end": 20.087,
       "clause": 7
     },
     {
       "text": "3.4%.",
-      "start": 20.215,
-      "end": 20.384,
+      "start": 20.192,
+      "end": 21.422,
       "clause": 7
     },
     {
       "text": "Acme",
-      "start": 21.107,
-      "end": 21.394,
+      "start": 22.2,
+      "end": 22.595,
       "clause": 8
     },
     {
       "text": "stops",
-      "start": 21.433,
-      "end": 21.777,
+      "start": 22.665,
+      "end": 22.99,
       "clause": 8
     },
     {
       "text": "building",
-      "start": 21.824,
-      "end": 22.344,
+      "start": 23.059,
+      "end": 23.396,
       "clause": 8
     },
     {
       "text": "software.",
-      "start": 22.415,
-      "end": 22.934,
+      "start": 23.454,
+      "end": 24.035,
       "clause": 8
     },
     {
       "text": "It",
-      "start": 23.305,
-      "end": 23.475,
+      "start": 24.406,
+      "end": 24.522,
       "clause": 9
     },
     {
       "text": "starts",
-      "start": 23.498,
-      "end": 23.901,
+      "start": 24.557,
+      "end": 24.824,
       "clause": 9
     },
     {
       "text": "renting",
-      "start": 23.956,
-      "end": 24.417,
+      "start": 24.882,
+      "end": 25.149,
       "clause": 9
     },
     {
       "text": "it.",
-      "start": 24.48,
-      "end": 24.649,
+      "start": 25.184,
+      "end": 25.393,
       "clause": 9
     },
     {
       "text": "Cheaper",
-      "start": 25.472,
-      "end": 25.934,
+      "start": 26.24,
+      "end": 26.554,
       "clause": 10
     },
     {
       "text": "today.",
-      "start": 25.997,
-      "end": 26.341,
+      "start": 26.6,
+      "end": 27.065,
       "clause": 10
     },
     {
       "text": "A",
-      "start": 26.638,
-      "end": 26.797,
+      "start": 27.401,
+      "end": 27.471,
       "clause": 11
     },
     {
       "text": "dependency",
-      "start": 26.818,
-      "end": 27.455,
+      "start": 27.541,
+      "end": 28.005,
       "clause": 11
     },
     {
       "text": "tomorrow.",
-      "start": 27.541,
-      "end": 28.061,
+      "start": 28.04,
+      "end": 28.528,
       "clause": 11
     },
     {
       "text": "Follow",
-      "start": 28.632,
-      "end": 29.035,
+      "start": 29.073,
+      "end": 29.364,
       "clause": 12
     },
     {
       "text": "for",
-      "start": 29.09,
-      "end": 29.318,
+      "start": 29.41,
+      "end": 29.491,
       "clause": 12
     },
     {
       "text": "markets",
-      "start": 29.349,
-      "end": 29.81,
+      "start": 29.549,
+      "end": 29.886,
       "clause": 12
     },
     {
       "text": "in",
-      "start": 29.873,
-      "end": 30.042,
+      "start": 29.909,
+      "end": 29.967,
       "clause": 12
     },
     {
       "text": "under",
-      "start": 30.066,
-      "end": 30.41,
+      "start": 30.025,
+      "end": 30.176,
       "clause": 12
     },
     {
       "text": "a",
-      "start": 30.457,
-      "end": 30.615,
+      "start": 30.223,
+      "end": 30.246,
       "clause": 12
     },
     {
       "text": "minute.",
-      "start": 30.637,
-      "end": 31.04,
+      "start": 30.292,
+      "end": 30.815,
       "clause": 12
     }
-  ]
+  ],
+  "voiceFileDuration": 30.511
 }

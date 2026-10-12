@@ -429,3 +429,30 @@ wasn't installed in the container.
 
 **Rule.** `.devcontainer/setup.sh` installs `git-lfs`. If a push fails after a
 rebuild, run `git lfs version` first.
+
+---
+
+## E-018 · OpenCode web not running after the Codespace starts
+
+**Symptom.** Port 4096 refused connections after a restart; no
+`/tmp/opencode-web.log` existed.
+
+**Cause.** `start.sh` (postStartCommand) launched `opencode web` with plain
+`nohup … &`; the process belonged to the postStart session and was killed when
+that command exited.
+
+**Rule.** Long-running services started from a devcontainer lifecycle script use
+`setsid nohup … < /dev/null &`. If 4096 is dead, run `bash .devcontainer/start.sh`.
+
+---
+
+## E-019 · VO refused: 192 kbps needs the ElevenLabs Creator tier
+
+**Symptom.** `npm run vo` → `ElevenLabs 403 … output_format_not_allowed:
+Output format 'mp3_44100_192' is only available on the Creator tier and above.`
+
+**Cause.** `vo.mjs` requested 192 kbps only and its friendly message matched
+status 400, not the 403 the API actually returns.
+
+**Rule.** `vo.mjs` now retries once at `mp3_44100_128` on an output-format
+refusal (the refused call isn't billed). SFX already use 128 kbps.

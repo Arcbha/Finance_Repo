@@ -50,16 +50,22 @@ if (estimate) {
   }
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) die('ELEVENLABS_API_KEY missing — add it to .env (see .env.example)');
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${VOICE.voiceId}/with-timestamps?output_format=mp3_44100_192`;
+  // 192kbps needs the Creator tier; lower tiers get a 403 (not billed) → retry once at 128kbps (E-019).
+  const tts = (fmt) =>
+    fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE.voiceId}/with-timestamps?output_format=${fmt}`, {
+      method: 'POST',
+      headers: { 'xi-api-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ text: parsed.ttsText, model_id: VOICE.modelId, voice_settings: VOICE.settings }),
+    });
   console.log(`→ ElevenLabs: one take, ${parsed.ttsText.length} chars, voice ${VOICE.voiceId} (${VOICE.modelId})`);
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'xi-api-key': key, 'content-type': 'application/json' },
-    body: JSON.stringify({ text: parsed.ttsText, model_id: VOICE.modelId, voice_settings: VOICE.settings }),
-  });
+  let res = await tts('mp3_44100_192');
+  let body = res.ok ? '' : await res.text();
+  if (!res.ok && /output_format/.test(body)) {
+    console.log('  (plan doesn\'t allow 192kbps — using 128kbps)');
+    res = await tts('mp3_44100_128');
+    body = res.ok ? '' : await res.text();
+  }
   if (!res.ok) {
-    const body = await res.text();
-    if (res.status === 400 && /output_format|192/.test(body)) die('Your ElevenLabs plan may not allow 192kbps. Change mp3_44100_192 → mp3_44100_128 in scripts/vo.mjs');
     if (/voice_not_found|not found/i.test(body)) die(`Voice ${VOICE.voiceId} not in your account. In ElevenLabs → Voice Library, add "Lucan Rook – Energetic Male" to My Voices, then retry.`);
     die(`ElevenLabs ${res.status}: ${body.slice(0, 400)}`);
   }
