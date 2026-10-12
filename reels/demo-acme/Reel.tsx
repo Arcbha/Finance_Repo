@@ -55,13 +55,13 @@ function Context() {
   const back = v.clause(1);
   return (
     <Safe justify="flex-start" gap={30} style={{ top: 380 }}>
-      <div style={{ display: 'flex', gap: 30, alignItems: 'flex-end' }}>
+      <div style={{ display: 'flex', gap: 26, alignItems: 'flex-end' }}>
         <div style={{ ...enter(frame, 0), flexShrink: 0 }}>
-          <DuotoneImage src="assets/rupee-note-fan.png" width={250} height={250} radius={125} focus="50% 50%" />
+          <DuotoneImage src="assets/rupee-note-fan.png" width={220} height={220} radius={110} focus="50% 50%" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <Label at={4} tier="secondary" size={24}>Nimbus pays</Label>
-          <HeroNumber at={v.word('₹3,600')} to={3600} prefix="₹" suffix=" Cr" size={150} />
+          <HeroNumber at={v.word('₹3,600')} to={3600} prefix="₹" suffix=" Cr" size={118} />
         </div>
       </div>
       <div style={{ display: 'flex', gap: 18, alignItems: 'baseline' }}>
@@ -134,7 +134,7 @@ function SoWhat() {
         style={{
           position: 'absolute',
           right: -40,
-          top: -60,
+          top: 80,
           width: 220,
           height: 220,
           borderRadius: 999,

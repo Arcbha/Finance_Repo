@@ -13,7 +13,7 @@ Import everything from `'../../src/ds'` (inside `reels/<slug>/Reel.tsx`). All mo
 | Export | Props | Notes |
 |---|---|---|
 | `<ReelCanvas>` | `canvas` white/paper/grey/black/ink/navy · `pattern` grid/grid-fine/dot/iso/rings/column/hatch · `cell` px · `layers=[{pattern, cell, strong, opacity, cycleSec}]` | Mandatory root. Drift + grain re-seed built in. `layers` = this reel's fresh background move. |
-| `<Safe justify gap style>` | | Flex column box = the safe zone. Put beat content in it. |
+| `<Safe justify gap style>` | | Flex column box = the safe zone. Put beat content in it. In Studio + `npm run still`, text/images that spill out get a red SAFE ZONE OVERFLOW tag — fix the layout. |
 | `<SafeZoneGuide/>` | | Studio-only overlay. Leave it mounted. |
 | `SAFE` | `{top:250,bottom:420,left:70,right:193,width:817}` | |
 

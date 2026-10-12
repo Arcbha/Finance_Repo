@@ -1,5 +1,5 @@
 import React from 'react';
-import { getRemotionEnvironment, Img, staticFile, useCurrentFrame } from 'remotion';
+import { continueRender, delayRender, getInputProps, getRemotionEnvironment, Img, staticFile, useCurrentFrame } from 'remotion';
 import { DuotoneImage } from './DuotoneImage';
 import { draw, enter, progress } from './motion';
 import { Label, Headline } from './Type';
@@ -9,10 +9,60 @@ import { Label, Headline } from './Type';
 
 export const SAFE = { top: 250, bottom: 420, left: 70, right: 193, width: 817, height: 1250 } as const;
 
-/** Absolute box = the safe zone. Put beat content inside it. */
+/** Absolute box = the safe zone. Put beat content inside it.
+    In the Studio and in `npm run still` frames, any text or image that spills past the
+    safe zone is outlined red with a "SAFE ZONE OVERFLOW" tag (E-014). Final renders are untouched. */
 export function Safe({ children, justify = 'center', gap = 40, style }: { children: React.ReactNode; justify?: 'flex-start' | 'center' | 'flex-end'; gap?: number; style?: React.CSSProperties }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [over, setOver] = React.useState<{ left: number; top: number; width: number; height: number }[]>([]);
+  const guides = getRemotionEnvironment().isStudio || Boolean((getInputProps() as { guides?: boolean }).guides);
+  const frame = useCurrentFrame();
+  React.useEffect(() => {
+    if (!guides) return;
+    // Measure after fonts + layout settle; hold the frame until then.
+    const handle = delayRender('safe-zone check');
+    let raf = 0;
+    const measure = () => {
+      const node = ref.current;
+      const box = node?.getBoundingClientRect();
+      const hits: { left: number; top: number; width: number; height: number }[] = [];
+      if (node && box && box.width >= 1 && node.offsetWidth >= 1) {
+        const k = box.width / node.offsetWidth; // Studio preview is scaled
+        // Real ink extents: text-node ranges (not stretched block boxes), images clipped by overflow:hidden ancestors.
+        const rects: DOMRect[] = [];
+        node.querySelectorAll<HTMLElement>('*').forEach((el) => {
+          if (el.closest('[data-safe-ignore]')) return;
+          if (el.tagName === 'IMG') {
+            let r = { left: 0, top: 0, right: 0, bottom: 0, ...el.getBoundingClientRect().toJSON() };
+            for (let a = el.parentElement; a && a !== node; a = a.parentElement) {
+              if (getComputedStyle(a).overflow === 'visible') continue;
+              const c = a.getBoundingClientRect();
+              r = { ...r, left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom) };
+            }
+            rects.push(new DOMRect(r.left, r.top, r.right - r.left, r.bottom - r.top));
+          }
+          el.childNodes.forEach((n) => {
+            if (n.nodeType !== 3 || !n.textContent?.trim()) return;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            rects.push(range.getBoundingClientRect());
+          });
+        });
+        for (const r of rects) {
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (r.left < box.left - 2 || r.right > box.right + 2 || r.top < box.top - 2 || r.bottom > box.bottom + 2)
+            hits.push({ left: (r.left - box.left) / k, top: (r.top - box.top) / k, width: r.width / k, height: r.height / k });
+        }
+      }
+      setOver((prev) => (JSON.stringify(prev) === JSON.stringify(hits) ? prev : hits));
+      continueRender(handle);
+    };
+    document.fonts.ready.then(() => { raf = requestAnimationFrame(() => requestAnimationFrame(measure)); });
+    return () => { cancelAnimationFrame(raf); continueRender(handle); };
+  }, [guides, frame]);
   return (
     <div
+      ref={ref}
       style={{
         position: 'absolute',
         top: SAFE.top,
@@ -27,6 +77,13 @@ export function Safe({ children, justify = 'center', gap = 40, style }: { childr
       }}
     >
       {children}
+      {over.map((o, i) => (
+        <div key={i} data-safe-ignore style={{ position: 'absolute', left: o.left, top: o.top, width: o.width, height: o.height, borderWidth: 4, borderStyle: 'solid', borderColor: '#ff3b3b', pointerEvents: 'none', zIndex: 1001 }}>
+          <span style={{ position: 'absolute', left: 0, top: -30, fontFamily: 'system-ui, sans-serif', fontWeight: 700, fontSize: 20, color: '#ffffff', backgroundColor: '#ff3b3b', paddingLeft: 6, paddingRight: 6, whiteSpace: 'nowrap' }}>
+            SAFE ZONE OVERFLOW
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -116,7 +173,8 @@ export function DrawnArrow({ at = 0, dur = 22, length = 360, color = 'var(--text
   const head = progress(frame, at + dur - 4, 8);
   return (
     <svg width={length + 30} height={40} style={{ overflow: 'visible' }}>
-      <line x1={0} y1={20} x2={length * p} y2={20} stroke={color} strokeWidth={thickness} strokeLinecap="round" />
+      {/* nothing before the draw starts — a zero-length round-capped line is a visible dot (E-015) */}
+      {p > 0 && <line x1={0} y1={20} x2={length * p} y2={20} stroke={color} strokeWidth={thickness} strokeLinecap="round" />}
       <polygon points={`${length},4 ${length + 28},20 ${length},36`} fill={color} style={{ opacity: head }} />
     </svg>
   );

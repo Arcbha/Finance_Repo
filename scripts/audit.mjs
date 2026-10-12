@@ -164,6 +164,12 @@ try {
   const g = gate('G5', 'Text contrast');
   const hex = [...reelSrc.matchAll(/\b(color|fill)\s*[:=]\s*\{?\s*['"](#[0-9a-f]{3,8}|rgba?\()/gi)];
   g.check(!hex.length, 'no hand-picked text colours in Reel.tsx (tiers only)', `${hex.length} literal colour(s) in Reel.tsx — use tier props / var(--text-*)`);
+  // E-016: an accent tier identical to body text makes every accent emphasis invisible.
+  const css = fs.readFileSync(path.join(ROOT, 'design-system/tokens/contrast.css'), 'utf8');
+  const scope = css.match(new RegExp(`\\[data-canvas="${cfg.canvas}"\\]\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+  const tok = (n) => scope.match(new RegExp(`--text-${n}:\\s*(#[0-9a-f]{3,8})`, 'i'))?.[1]?.toLowerCase();
+  const acc = tok('accent');
+  g.check(!!acc && acc !== tok('primary') && acc !== tok('hero'), `--text-accent ${acc} distinct from primary/hero on ${cfg.canvas}`, `--text-accent on ${cfg.canvas} is ${acc ?? 'missing'} — same as body text, accents invisible`);
   g.check(!/--green-500|--red-500/.test(reelSrc) || !['white', 'paper', 'grey'].includes(cfg.canvas), 'direction colours are canvas-tuned', 'raw --green-500/--red-500 on a light canvas');
 }
 

@@ -1,0 +1,18 @@
+@AGENTS.md
+
+## Claude Code notes
+
+- Role: engineer — setup, fixes, component and kit changes. Per-reel production runs in OpenCode (port 4096) unless the user asks for a step here.
+- Never run `/init` in OpenCode or Claude Code (it would overwrite AGENTS.md / CLAUDE.md).
+- Always ask the user before anything that spends ElevenLabs or OpenRouter credits (`npm run vo` without `--estimate`, `npm run sfx` without `--check`, any paid API call).
+- Save work with: `npm run save -- "<message>"`
+
+## Roadmap
+
+- **Phase 1 — Bring-up**
+  - [x] Demo renders (stills, MP4, QA, audit — only expected gates fail)
+  - [x] Keys and model IDs verified
+  - [x] Commands ported to Claude Code (.claude/commands)
+- **Phase 2 — Pilot reel #1:** a real news story end to end in OpenCode (/new-reel → /script → /vo → /storyboard → /build → user reviews in Remotion Studio on port 3000 → /audio → /render → /audit). Claude Code fixes whatever the OpenCode agents can't.
+- **Phase 3 — Reels 2–5:** one reel per OpenCode session. Every new failure goes into error-log.md and the audit. After reel 5: review OpenRouter spend per reel and per agent, and quality against the design system; decide on model swaps or a flat-rate coding plan.
+- **Phase 4 — Steady state:** short weekly maintenance session. Fix recurring issues, improve components, update model IDs and prices.

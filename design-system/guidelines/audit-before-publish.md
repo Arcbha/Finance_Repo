@@ -152,7 +152,9 @@ verify it.
 ## G9 · Frame & safe zone
 
 - [ ] 1080×1920 throughout.
-- [ ] All text and key elements inside the safe zone.
+- [ ] All text and key elements inside the safe zone — no `npm run still` frame
+      shows a red **SAFE ZONE OVERFLOW** tag (E-014).
+- [ ] Decorative shapes (rings, rules) clear of the ticker band and the caption band.
 - [ ] Caption baseline clear of the platform's own caption and audio strip.
 - [ ] End card carries the wordmark; no third-party marks on it.
 

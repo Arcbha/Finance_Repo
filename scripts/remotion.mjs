@@ -2,7 +2,7 @@
 // Studio (live preview with timeline scrubber) and render, one reel at a time.
 //   npm run studio -- <slug>
 //   npm run render -- <slug>            → out/<slug>.mp4 (with master.wav if mixed)
-//   npm run still  -- <slug> <seconds>  → out/<slug>-<s>s.png  (cheap single-frame check)
+//   npm run still  -- <slug> <seconds>  → out/<slug>-<s>s.png  (cheap single-frame check; safe-zone overflow outlined red)
 // Each reel folder is Remotion's public dir, so staticFile('assets/x.png') resolves inside it.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ if (mode === 'studio') {
   console.log(`\n✓ out/${slug}.mp4 — next: npm run qa -- ${slug}`);
 } else if (mode === 'still') {
   const s = Number(arg ?? 0);
-  run('npx', ['remotion', 'still', 'src/index.ts', 'Reel', `out/${slug}-${s}s.png`, pub, `--frame=${Math.round(s * FPS)}`, ...extra]);
+  run('npx', ['remotion', 'still', 'src/index.ts', 'Reel', `out/${slug}-${s}s.png`, pub, `--frame=${Math.round(s * FPS)}`, '--props={"guides":true}', ...extra]);
 } else {
   console.log('usage: node scripts/remotion.mjs studio|render|still <slug> [seconds]');
   process.exit(1);

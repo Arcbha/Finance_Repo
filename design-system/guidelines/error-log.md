@@ -373,3 +373,59 @@ being captured.
 rejects `animation:`, `transition:`, `@keyframes`, `Math.random(`,
 `Date.now(` in a reel.
 
+
+---
+
+## E-014 · Content spilling out of the safe zone, unnoticed
+
+**Symptom.** demo-acme context beat: `₹3,600 Cr` at 150px ran to x≈1040, past
+the 887px safe-zone edge, into the Instagram UI column. Nothing flagged it.
+
+**Cause.** `<Safe>` is a plain flex box; an over-wide row overflows it silently,
+and `SafeZoneGuide` only draws the zone, it doesn't test content against it.
+
+**Rule.** `<Safe>` now measures its text and images (real glyph extents) and
+outlines any spill red with **SAFE ZONE OVERFLOW**, in the Studio and in every
+`npm run still` frame (final renders untouched). A still with that tag is a fail —
+shrink the size or the row, never move the zone. Checked in
+audit-before-publish.md G9.
+
+---
+
+## E-015 · Stray dot before an arrow draws
+
+**Symptom.** A black dot sat inside the caption plate at 2s, before the hook's
+"Buyer →" arrow had started.
+
+**Cause.** `<DrawnArrow>` rendered its `<line>` at length 0 with a round cap —
+a zero-length round-capped stroke paints a dot.
+
+**Rule.** Components render nothing for a drawn element until its progress is
+> 0. Applies to any new stroke-based component (`strokeLinecap="round"`).
+
+---
+
+## E-016 · Accent emphasis invisible on the paper canvas
+
+**Symptom.** "Starts *renting*." and the "5-year contract" label rendered in
+plain ink on paper — the accent tier did nothing.
+
+**Cause.** `design-system/tokens/contrast.css` set `--text-accent:#16181d` in the
+`[data-canvas="paper"]` scope — identical to `--text-primary`.
+
+**Rule.** Every canvas scope's `--text-accent` must differ from its primary and
+hero. Paper now uses `#1230b8` (as white). `npm run audit` G5 checks the reel's
+canvas scope.
+
+---
+
+## E-017 · `npm run save` push refused by a Git LFS hook
+
+**Symptom.** Commits print "configured for Git LFS but 'git-lfs' was not found";
+`git push` (and so `npm run save`) fails with exit 2.
+
+**Cause.** The Codespace's `.git/hooks/pre-push` calls `git lfs`, but `git-lfs`
+wasn't installed in the container.
+
+**Rule.** `.devcontainer/setup.sh` installs `git-lfs`. If a push fails after a
+rebuild, run `git lfs version` first.
