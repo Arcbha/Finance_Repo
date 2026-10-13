@@ -1,7 +1,7 @@
 # Script — cxmt-memory-shock
-Status: draft
+Status: locked
 
-Story: CXMT's 4F-squared server DRAM, due end-2026, repriced US memory chips on 12 Oct.
+Story: Micron's 3.9% one-session fall, same week as CXMT's end-2026 server DRAM date.
 Source: screenshots in assets/ (Mint, 12 Oct 2026) + TrendForce/TechNode corroboration in notes.md
 Beats: hook → context → price → sowhat → end
 
@@ -12,16 +12,16 @@ Beats: hook → context → price → sowhat → end
      Short declarative fragments. Numbers over adjectives. Third-person reportage. When final: set Status: locked -->
 
 [hook]
-China's {CXMT|C X M T} puts *server* {DRAM|dee ram} on the calendar. <break time="0.2s" /> Ship date: end of *{2026|twenty twenty six}*. <break time="0.7s" />
+Micron lost *_3.9* percent in a single session. <break time="0.4s" /> The same week, China's {CXMT|C X M T} said its server {DRAM|dee ram} lands by end of *{2026|twenty twenty six}*. <break time="0.7s" />
 
 [context]
-Mass production of its *G5* line began in September. <break time="0.25s" /> The {4F-squared|four F squared} cell surfaced in Shanghai on ten October. <break time="0.65s" />
+Its *fifth generation* line entered mass production in September. <break time="0.25s" /> A *smaller* memory cell followed, shown in Shanghai on {10 Oct|tenth October}. <break time="0.65s" />
 
 [price]
-US investors read it as a *price war*. <break time="1.1s" /> Micron closed *_down 3.9_* percent on twelve October. <break time="0.2s" /> Nvidia *_1.3 lower_* at {226.32|two hundred twenty six dollars thirty two cents}. <break time="0.15s" /> Intraday low *_{224.90|two twenty four ninety}_. <break time="0.25s" /> Nasdaq *_0.4 off_* at {27,246|twenty seven thousand two hundred forty six}. <break time="0.75s" />
+On {12 Oct|twelfth October}, Micron closed *_minus 3.9*. <break time="0.2s" /> The Nasdaq, *_0.4 off*. <break time="0.35s" /> A *stock* move, not a market move. <break time="0.75s" />
 
 [sowhat]
-Memory sets the *cost* of every AI server. <break time="0.35s" /> A third supplier *_caps_* the margin pool. <break time="0.7s" />
+Memory sets the *cost* of every AI server. <break time="0.35s" /> A fourth supplier squeezes memory makers' *_margins*. <break time="0.7s" />
 
 [end]
 The test is whether the part *ships*. <break time="0.3s" /> Follow for markets in under a minute.

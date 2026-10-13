@@ -1,1 +1,721 @@
-{ "source": "none", "scriptHash": "", "voiceOffset": 0.35, "voiceEnd": 0, "duration": 3, "beats": [{ "id": "end", "start": 0, "end": 3 }], "clauses": [], "words": [] }
+{
+  "source": "elevenlabs",
+  "scriptHash": "3ae214e6e8dc",
+  "voiceOffset": 0.35,
+  "voiceEnd": 35.366,
+  "duration": 37.566,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 9.437
+    },
+    {
+      "id": "context",
+      "start": 9.437,
+      "end": 16.635
+    },
+    {
+      "id": "price",
+      "start": 16.635,
+      "end": 25.366
+    },
+    {
+      "id": "sowhat",
+      "start": 25.366,
+      "end": 31.461
+    },
+    {
+      "id": "end",
+      "start": 31.461,
+      "end": 37.566
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Micron lost *_3.9* percent in a single session.",
+      "start": 0.35,
+      "end": 3.113
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "The same week,",
+      "start": 3.612,
+      "end": 4.239
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "China's CXMT said its server DRAM",
+      "start": 4.309,
+      "end": 6.782
+    },
+    {
+      "index": 3,
+      "beat": "hook",
+      "text": "lands by end of *2026*.",
+      "start": 6.852,
+      "end": 8.802
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "Its *fifth generation* line entered",
+      "start": 9.557,
+      "end": 11.112
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "mass production in September.",
+      "start": 11.17,
+      "end": 12.471
+    },
+    {
+      "index": 6,
+      "beat": "context",
+      "text": "A *smaller* memory cell followed,",
+      "start": 12.796,
+      "end": 14.236
+    },
+    {
+      "index": 7,
+      "beat": "context",
+      "text": "shown in Shanghai on 10 Oct.",
+      "start": 14.27,
+      "end": 16.047
+    },
+    {
+      "index": 8,
+      "beat": "price",
+      "text": "On 12 Oct, Micron closed *_minus 3.9*.",
+      "start": 16.755,
+      "end": 19.832
+    },
+    {
+      "index": 9,
+      "beat": "price",
+      "text": "The Nasdaq, *_0.4 off*.",
+      "start": 20.145,
+      "end": 22.061
+    },
+    {
+      "index": 10,
+      "beat": "price",
+      "text": "A *stock* move, not a market move.",
+      "start": 22.583,
+      "end": 24.661
+    },
+    {
+      "index": 11,
+      "beat": "sowhat",
+      "text": "Memory sets the *cost* of every AI server.",
+      "start": 25.486,
+      "end": 27.657
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "A fourth supplier squeezes",
+      "start": 28.144,
+      "end": 29.422
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "memory makers' *_margins*.",
+      "start": 29.48,
+      "end": 30.722
+    },
+    {
+      "index": 14,
+      "beat": "end",
+      "text": "The test is whether the part *ships*.",
+      "start": 31.581,
+      "end": 33.23
+    },
+    {
+      "index": 15,
+      "beat": "end",
+      "text": "Follow for markets in under a minute.",
+      "start": 33.59,
+      "end": 35.366
+    }
+  ],
+  "words": [
+    {
+      "text": "Micron",
+      "start": 0.35,
+      "end": 0.71,
+      "clause": 0
+    },
+    {
+      "text": "lost",
+      "start": 0.756,
+      "end": 1.023,
+      "clause": 0
+    },
+    {
+      "text": "3.9",
+      "start": 1.163,
+      "end": 1.743,
+      "clause": 0
+    },
+    {
+      "text": "percent",
+      "start": 1.801,
+      "end": 2.126,
+      "clause": 0
+    },
+    {
+      "text": "in",
+      "start": 2.196,
+      "end": 2.3,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 2.347,
+      "end": 2.37,
+      "clause": 0
+    },
+    {
+      "text": "single",
+      "start": 2.417,
+      "end": 2.672,
+      "clause": 0
+    },
+    {
+      "text": "session.",
+      "start": 2.707,
+      "end": 3.113,
+      "clause": 0
+    },
+    {
+      "text": "The",
+      "start": 3.612,
+      "end": 3.717,
+      "clause": 1
+    },
+    {
+      "text": "same",
+      "start": 3.763,
+      "end": 3.937,
+      "clause": 1
+    },
+    {
+      "text": "week,",
+      "start": 3.961,
+      "end": 4.239,
+      "clause": 1
+    },
+    {
+      "text": "China's",
+      "start": 4.309,
+      "end": 4.715,
+      "clause": 2
+    },
+    {
+      "text": "C",
+      "start": 4.785,
+      "end": 4.89,
+      "clause": 2
+    },
+    {
+      "text": "X",
+      "start": 5.029,
+      "end": 5.133,
+      "clause": 2
+    },
+    {
+      "text": "M",
+      "start": 5.191,
+      "end": 5.273,
+      "clause": 2
+    },
+    {
+      "text": "T",
+      "start": 5.342,
+      "end": 5.424,
+      "clause": 2
+    },
+    {
+      "text": "said",
+      "start": 5.621,
+      "end": 5.83,
+      "clause": 2
+    },
+    {
+      "text": "its",
+      "start": 5.865,
+      "end": 5.969,
+      "clause": 2
+    },
+    {
+      "text": "server",
+      "start": 6.004,
+      "end": 6.283,
+      "clause": 2
+    },
+    {
+      "text": "dee",
+      "start": 6.352,
+      "end": 6.48,
+      "clause": 2
+    },
+    {
+      "text": "ram",
+      "start": 6.538,
+      "end": 6.782,
+      "clause": 2
+    },
+    {
+      "text": "lands",
+      "start": 6.852,
+      "end": 7.084,
+      "clause": 3
+    },
+    {
+      "text": "by",
+      "start": 7.142,
+      "end": 7.258,
+      "clause": 3
+    },
+    {
+      "text": "end",
+      "start": 7.328,
+      "end": 7.513,
+      "clause": 3
+    },
+    {
+      "text": "of",
+      "start": 7.56,
+      "end": 7.629,
+      "clause": 3
+    },
+    {
+      "text": "twenty",
+      "start": 7.688,
+      "end": 8.001,
+      "clause": 3
+    },
+    {
+      "text": "twenty",
+      "start": 8.047,
+      "end": 8.314,
+      "clause": 3
+    },
+    {
+      "text": "six.",
+      "start": 8.384,
+      "end": 8.802,
+      "clause": 3
+    },
+    {
+      "text": "Its",
+      "start": 9.557,
+      "end": 9.719,
+      "clause": 4
+    },
+    {
+      "text": "fifth",
+      "start": 9.766,
+      "end": 9.94,
+      "clause": 4
+    },
+    {
+      "text": "generation",
+      "start": 9.986,
+      "end": 10.462,
+      "clause": 4
+    },
+    {
+      "text": "line",
+      "start": 10.532,
+      "end": 10.799,
+      "clause": 4
+    },
+    {
+      "text": "entered",
+      "start": 10.845,
+      "end": 11.112,
+      "clause": 4
+    },
+    {
+      "text": "mass",
+      "start": 11.17,
+      "end": 11.333,
+      "clause": 5
+    },
+    {
+      "text": "production",
+      "start": 11.391,
+      "end": 11.774,
+      "clause": 5
+    },
+    {
+      "text": "in",
+      "start": 11.821,
+      "end": 11.879,
+      "clause": 5
+    },
+    {
+      "text": "September.",
+      "start": 11.925,
+      "end": 12.471,
+      "clause": 5
+    },
+    {
+      "text": "A",
+      "start": 12.796,
+      "end": 12.866,
+      "clause": 6
+    },
+    {
+      "text": "smaller",
+      "start": 12.912,
+      "end": 13.214,
+      "clause": 6
+    },
+    {
+      "text": "memory",
+      "start": 13.26,
+      "end": 13.516,
+      "clause": 6
+    },
+    {
+      "text": "cell",
+      "start": 13.562,
+      "end": 13.736,
+      "clause": 6
+    },
+    {
+      "text": "followed,",
+      "start": 13.806,
+      "end": 14.236,
+      "clause": 6
+    },
+    {
+      "text": "shown",
+      "start": 14.27,
+      "end": 14.491,
+      "clause": 7
+    },
+    {
+      "text": "in",
+      "start": 14.526,
+      "end": 14.584,
+      "clause": 7
+    },
+    {
+      "text": "Shanghai",
+      "start": 14.63,
+      "end": 15.048,
+      "clause": 7
+    },
+    {
+      "text": "on",
+      "start": 15.118,
+      "end": 15.223,
+      "clause": 7
+    },
+    {
+      "text": "tenth",
+      "start": 15.269,
+      "end": 15.49,
+      "clause": 7
+    },
+    {
+      "text": "October.",
+      "start": 15.536,
+      "end": 16.047,
+      "clause": 7
+    },
+    {
+      "text": "On",
+      "start": 16.755,
+      "end": 16.871,
+      "clause": 8
+    },
+    {
+      "text": "twelfth",
+      "start": 16.906,
+      "end": 17.15,
+      "clause": 8
+    },
+    {
+      "text": "October,",
+      "start": 17.196,
+      "end": 17.695,
+      "clause": 8
+    },
+    {
+      "text": "Micron",
+      "start": 17.777,
+      "end": 18.16,
+      "clause": 8
+    },
+    {
+      "text": "closed",
+      "start": 18.218,
+      "end": 18.589,
+      "clause": 8
+    },
+    {
+      "text": "minus",
+      "start": 18.659,
+      "end": 18.949,
+      "clause": 8
+    },
+    {
+      "text": "3.9.",
+      "start": 19.019,
+      "end": 19.832,
+      "clause": 8
+    },
+    {
+      "text": "The",
+      "start": 20.145,
+      "end": 20.25,
+      "clause": 9
+    },
+    {
+      "text": "Nasdaq,",
+      "start": 20.308,
+      "end": 20.807,
+      "clause": 9
+    },
+    {
+      "text": "0.4",
+      "start": 20.969,
+      "end": 21.631,
+      "clause": 9
+    },
+    {
+      "text": "off.",
+      "start": 21.712,
+      "end": 22.061,
+      "clause": 9
+    },
+    {
+      "text": "A",
+      "start": 22.583,
+      "end": 22.653,
+      "clause": 10
+    },
+    {
+      "text": "stock",
+      "start": 22.711,
+      "end": 22.943,
+      "clause": 10
+    },
+    {
+      "text": "move,",
+      "start": 23.001,
+      "end": 23.349,
+      "clause": 10
+    },
+    {
+      "text": "not",
+      "start": 23.698,
+      "end": 23.86,
+      "clause": 10
+    },
+    {
+      "text": "a",
+      "start": 23.895,
+      "end": 23.918,
+      "clause": 10
+    },
+    {
+      "text": "market",
+      "start": 23.965,
+      "end": 24.243,
+      "clause": 10
+    },
+    {
+      "text": "move.",
+      "start": 24.278,
+      "end": 24.661,
+      "clause": 10
+    },
+    {
+      "text": "Memory",
+      "start": 25.486,
+      "end": 25.799,
+      "clause": 11
+    },
+    {
+      "text": "sets",
+      "start": 25.846,
+      "end": 26.066,
+      "clause": 11
+    },
+    {
+      "text": "the",
+      "start": 26.101,
+      "end": 26.171,
+      "clause": 11
+    },
+    {
+      "text": "cost",
+      "start": 26.217,
+      "end": 26.484,
+      "clause": 11
+    },
+    {
+      "text": "of",
+      "start": 26.519,
+      "end": 26.577,
+      "clause": 11
+    },
+    {
+      "text": "every",
+      "start": 26.635,
+      "end": 26.856,
+      "clause": 11
+    },
+    {
+      "text": "AI",
+      "start": 26.914,
+      "end": 27.146,
+      "clause": 11
+    },
+    {
+      "text": "server.",
+      "start": 27.227,
+      "end": 27.657,
+      "clause": 11
+    },
+    {
+      "text": "A",
+      "start": 28.144,
+      "end": 28.214,
+      "clause": 12
+    },
+    {
+      "text": "fourth",
+      "start": 28.284,
+      "end": 28.504,
+      "clause": 12
+    },
+    {
+      "text": "supplier",
+      "start": 28.539,
+      "end": 28.969,
+      "clause": 12
+    },
+    {
+      "text": "squeezes",
+      "start": 29.027,
+      "end": 29.422,
+      "clause": 12
+    },
+    {
+      "text": "memory",
+      "start": 29.48,
+      "end": 29.747,
+      "clause": 13
+    },
+    {
+      "text": "makers'",
+      "start": 29.794,
+      "end": 30.107,
+      "clause": 13
+    },
+    {
+      "text": "margins.",
+      "start": 30.153,
+      "end": 30.722,
+      "clause": 13
+    },
+    {
+      "text": "The",
+      "start": 31.581,
+      "end": 31.686,
+      "clause": 14
+    },
+    {
+      "text": "test",
+      "start": 31.732,
+      "end": 31.941,
+      "clause": 14
+    },
+    {
+      "text": "is",
+      "start": 31.988,
+      "end": 32.081,
+      "clause": 14
+    },
+    {
+      "text": "whether",
+      "start": 32.15,
+      "end": 32.394,
+      "clause": 14
+    },
+    {
+      "text": "the",
+      "start": 32.429,
+      "end": 32.499,
+      "clause": 14
+    },
+    {
+      "text": "part",
+      "start": 32.522,
+      "end": 32.708,
+      "clause": 14
+    },
+    {
+      "text": "ships.",
+      "start": 32.754,
+      "end": 33.23,
+      "clause": 14
+    },
+    {
+      "text": "Follow",
+      "start": 33.59,
+      "end": 33.869,
+      "clause": 15
+    },
+    {
+      "text": "for",
+      "start": 33.915,
+      "end": 34.008,
+      "clause": 15
+    },
+    {
+      "text": "markets",
+      "start": 34.066,
+      "end": 34.414,
+      "clause": 15
+    },
+    {
+      "text": "in",
+      "start": 34.438,
+      "end": 34.507,
+      "clause": 15
+    },
+    {
+      "text": "under",
+      "start": 34.565,
+      "end": 34.728,
+      "clause": 15
+    },
+    {
+      "text": "a",
+      "start": 34.774,
+      "end": 34.809,
+      "clause": 15
+    },
+    {
+      "text": "minute.",
+      "start": 34.844,
+      "end": 35.366,
+      "clause": 15
+    }
+  ],
+  "voiceFileDuration": 35.056
+}
