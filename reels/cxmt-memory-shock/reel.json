@@ -1,6 +1,6 @@
 {
   "slug": "cxmt-memory-shock",
-  "title": "",
+  "title": "Micron -3.9% in a day, the week CXMT dated its server DRAM",
   "created": "2026-10-13",
   "demo": false,
   "canvas": "ink",
@@ -8,7 +8,7 @@
   "side": "dark",
   "accent": "#7d9dff",
   "tickerY": 280,
-  "backgroundMove": "",
+  "backgroundMove": "two grid layers on one diagonal: 72px hairline drifting down-right, 360px rule drifting up-right, 28s cycle, offsets snapped to whole multiples of both cell sizes",
   "voiceOffset": 0.35,
   "endTail": 2.2,
   "master": null

@@ -13,12 +13,13 @@ Script changed after VO? no
 <!-- The numbers themselves live in prices.json (points + checks). This section is the human-readable trail. -->
 Non-Indian listing → Source 1 = home exchange (Nasdaq API), Source 2 = Yahoo Finance chart API. Read 13 Oct 2026.
 
-MU — 1 MONTH window (14 Sep → 12 Oct 2026), reaction 12 OCT · plotted line
-  Nasdaq historical API, read 13 Oct 2026:  14 Sep close 924.03 · 9 Oct close 1,029.00 · 12 Oct close 989.04
-  Yahoo Finance chart (MU), same:           924.03 · 1,029.00 · 989.04
-  Recomputed: 12 Oct vs 9 Oct −3.883% → −3.9% · 14 Sep → 12 Oct +7.04%
+MU — plotted line, the 12 OCT session (9 Oct close → 12 Oct close)
+  Nasdaq historical API, read 13 Oct 2026:  9 Oct close 1,029.00 · 12 Oct close 989.04
+  Yahoo Finance chart (MU), same:           1,029.00 · 989.04
+  Recomputed: −3.883% → −3.9% — the on-screen hero, matching the locked script's spoken figure
   Corporate actions in window: none (Yahoo adjclose == close on every point)
-  Last trade: 12 Oct 2026 (Mon session; news traded) → solid reaction segment
+  Last trade: 12 Oct 2026 (Mon session; news traded) → solid line
+  No multi-day change is shown on screen (director's call, 13 Oct): the chart is the 12 Oct session only, so the hero equals the voice. The 2 Oct check row is retained but unused.
 
 ^IXIC (Nasdaq Composite, home exchange = Nasdaq) — 12 OCT comparison figure
   Nasdaq historical API (COMP):  9 Oct close 27,366.17 · 12 Oct close 27,245.90
@@ -40,9 +41,15 @@ Other figures on screen (deal size, headcount…):
 ## Visual assets
 | Asset file | What | Source URL | Treatment |
 |---|---|---|---|
-| (to source at asset phase) | | | |
-Searched but not found: — → asked user: no
-Third-party marks used: — (decided at asset phase)
+| assets/dram-chip.jpg | Micron DRAM die macro (the product) | https://commons.wikimedia.org/wiki/File:Logo_ns50xu_-_MT_48LC4M16A2_-_John_McMaster.jpg | duotone, neutral ink ramp; focus 50% 50%, ≤3% push; credit line "Photo: John McMaster · CC BY 4.0" |
+| assets/dram-module.jpg | DDR5 SO-DIMM module — sourced, NOT used | https://commons.wikimedia.org/wiki/File:Ramaxel_16_GB_DDR5-5600_SO-DIMM_memory_module.jpg | rejected: the retail label dominates every crop that fits the frame |
+| assets/micron-logo.png | Micron Technology mark (2024) | https://commons.wikimedia.org/wiki/File:Micron_Technology_logo_2024.svg | full colour, small, on a light LogoPlate — mark is black-on-alpha, so it needs the light plate on the ink canvas |
+| assets/cxmt-logo.png | ChangXin Memory Technologies mark | https://en.wikipedia.org/wiki/File:CXMT.svg (credit: cxmt.com) | full colour, small, on a light LogoPlate |
+Searched but not found: CXMT fab/company photo (nothing on Commons above ~600px) → not asked for; Samsung and SK Hynix marks exist but the so-what row uses typographic name plates, so they were not downloaded.
+Third-party marks used: Micron logo (PD-textlogo, trademarked) · CXMT logo (PD, trademarked) · Micron DRAM die photo (CC BY 4.0, John McMaster) — editorial identification only, never beside the wordmark.
+Ticker items (all double-checked closes): MU −3.9 · NVDA −1.3 · NASDAQ −0.4.
+Rejected: the Mint article's feature image from the supplied screenshot — rights unverifiable, not used as an asset.
+Config (reel.json): canvas ink / pattern grid / side dark / ticker y 280 / accent #7d9dff (6.9:1 on the dark caption plate) / backgroundMove = two grid layers drifting on opposing diagonals, 28s cycle. No earlier reels exist, so rotation is free; `npm run new` printed no history.
 
 ## Frames — motion audit
 | # | Beat | Primary motion | Ambient motion | Breather |
