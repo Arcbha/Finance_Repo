@@ -3,7 +3,7 @@
 
     python engine/ingest.py [--mechanical] [--force] [video.mp4 ...]
         no videos → every references/inbox/*.mp4 that has no card yet
-        writes references/cards/<id>/{metrics.json, sheet.jpg, clip.mp4, card.md} and a line in references/index.json
+        writes references/cards/<id>/{metrics.json, sheet.jpg, thumb.jpg, clip.mp4, card.md} and a line in references/index.json
     python engine/ingest.py --metrics video.mp4      print metrics only (nothing written; style-audit uses measure())
 
 Mechanical only. The card's Techniques section is written by the studier agent (/study); a card counts as
@@ -216,6 +216,13 @@ def contact_sheet(path, m, out, cols=10, max_tiles=40):
     sheet.save(out, quality=85)
 
 
+def thumbnail(path, m, out, width=360):
+    """One representative frame (the middle of the densest 5 s window) for the RM Inbox library."""
+    t = min(m["analysed_s"] - 0.1, m.get("clip_start_s", 0) + 2.5)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, t):.2f}", "-i", str(path), "-frames:v", "1",
+                    "-vf", f"scale={width}:-2", "-q:v", "5", str(out)], check=True)
+
+
 def best_clip(path, m, out, length=5.0):
     """The 5 s window with the most content events (ties → more motion), cut to 720 px wide H.264."""
     dur = m["analysed_s"]
@@ -312,6 +319,7 @@ def ingest(video, force=False):
     m["measured"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     contact_sheet(video, m, out / "sheet.jpg")
     m["clip_start_s"] = best_clip(video, m, out / "clip.mp4")
+    thumbnail(video, m, out / "thumb.jpg")
     (out / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
     if not (out / "card.md").exists() or force:
         (out / "card.md").write_text(card_md(cid, meta, m, m["clip_start_s"]))
