@@ -14,6 +14,7 @@ Anchors (all on the cut timeline, after voiceCut):
 The shot's "in" anchor searches from the previous shot's in-word; its other anchors search from its own in-word.
 Props: any string "prices:<SYMBOL>" becomes {symbol, first, last, firstDate, lastDate, pct, currency}, computed from
 prices.json and only if both sources (nse/home exchange + yahoo) agree within 0.1% on both window endpoints.
+"figures:<KEY>" becomes prices.json figures[KEY] + computed change (%) and pts, only with two sources listed.
 """
 import json, re, sys
 from pathlib import Path
@@ -128,7 +129,27 @@ def load_prices(reel):
     return out
 
 
+def load_figures(reel):
+    """Non-price figures (revenue, profit, margin…): prices.json "figures": {KEY: {value, prev?, unit, currency?, basis?, sources[≥2]}}"""
+    p = reel / "prices.json"
+    figs = json.loads(p.read_text()).get("figures", {}) if p.exists() else {}
+    out = {}
+    for k, f in figs.items():
+        if len(set(f.get("sources", []))) < 2:
+            raise CompileError(f"figures:{k} needs two independent sources (has {len(set(f.get('sources', [])))}) — the number doesn't ship")
+        r = dict(f)
+        if f.get("prev") not in (None, 0):
+            r["change"] = round((f["value"] / f["prev"] - 1) * 100, 4)
+            r["pts"] = round(f["value"] - f["prev"], 4)
+        out[k] = r
+    return out
+
+
 def fill_prices(v, prices):
+    if isinstance(v, str) and v.startswith("figures:"):
+        if v[8:] not in prices.get("__figures__", {}):
+            raise CompileError(f"{v}: no such entry in prices.json figures")
+        return prices["__figures__"][v[8:]]
     if isinstance(v, str) and v.startswith("prices:"):
         sym = v[7:]
         if sym not in prices:
@@ -156,6 +177,7 @@ def compile_reel(arg, final=False):
     man = json.loads((ENGINE / "shots.json").read_text())
     clock = Clock(timings, sl.get("voiceCut"))
     prices = load_prices(reel)
+    prices["__figures__"] = load_figures(reel)
     shots, floor = [], 0.0
     for i, s in enumerate(sl["shots"]):
         typ = s.get("type")
@@ -180,6 +202,25 @@ def compile_reel(arg, final=False):
         floor = own
         if typ == "HeadlineProof":
             props["imageW"], props["imageH"] = image_size(reel / props["image"])
+        if typ == "PhotoHero":
+            img = reel / props["image"]
+            if not img.exists():
+                raise CompileError(f"shot {i} PhotoHero: {props['image']} not found — run engine/assets.py")
+            props["imageW"], props["imageH"] = image_size(img)
+            cut = img.with_name(img.name.replace("-launch.png", "-cutout.png"))
+            if img.name.endswith("-launch.png") and cut.exists():   # sheen clipped to the subject inside the padded launch image
+                cw, ch = image_size(cut)
+                pad = (props["imageW"] - cw) // 2
+                props["mask"], props["maskBox"] = str(cut.relative_to(reel)), [pad, pad, cw, ch]
+            src = reel / "assets/sources.json"
+            if src.exists() and "tone" not in props:
+                orig = next((a for a in json.loads(src.read_text())["assets"] if a["file"] in (img.name, img.name.replace(".png", ".svg"))), {})
+                if orig.get("tone"):
+                    props["tone"] = orig["tone"]
+            if "frame" not in props:
+                props["frame"] = "logo" if img.name.startswith("logo-") else "cutout" if img.name.endswith("-launch.png") else "card"
+        if typ == "NumberStack" and not (2 <= len(props["rows"]) <= 3):
+            raise CompileError(f"shot {i} NumberStack: 2–3 rows, got {len(props['rows'])}")
         shots.append({"type": typ, "in": s.get("in"), "props": props, "at": at})
     for a, b in zip(shots, shots[1:]):
         if b["at"]["in"] < a["at"]["in"]:
