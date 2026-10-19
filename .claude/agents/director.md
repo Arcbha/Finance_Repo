@@ -1,6 +1,6 @@
 ---
 name: director
-description: Turns a news story in news/inbox/<slug> into a studio reel plan. Phase A — facts, two-source prices, script.md, assets.json, notes.md (then STOP for the editor's approval). Phase B — after the real VO take, voiceCut + shotlist.json that compiles. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
+description: Turns a news story in news/inbox/<slug> into a studio reel plan. Phase A — facts, two-source prices, script.md, assets.json, notes.md (then STOP for the editor's approval). Phase B (visual) — shotlist.json on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
 model: sonnet
 ---
@@ -30,19 +30,24 @@ Never open the journal, other reels, `engine/` code or `golden/` files.
 6. **Assets.** `studio/reels/<slug>/assets.json`: `{"article": url, "logos": [...], "photos": [{"id","query"|"person"|"url","cutout"}]}`. Choose real, fresh visuals: the company mark, a counterparty mark, a person or a product. Never reuse another reel's hero.
 7. **STOP.** Return: the narration block, one line per unsourced or uncertain item, and the planned shot per line. Do not run VO and do not write the shot list.
 
-## Phase B — shot list (after "approved" and the real take exists)
-1. Read `studio/reels/<slug>/timings.json` (`source` must be `elevenlabs`) and `captions.json`.
-2. **voiceCut.** Cut weak lines rather than pad. Keep `[[rawStart, rawEnd], …]` segments, so that the kept voice is 22–32 s and every kept line carries a shot or a figure. Record what you cut in `notes.md`.
+## Phase B — shot list
+Two variants, named by the caller:
+- **visual** (default, free): `timings.json` has `"source": "estimate"` (from `npm run vo -- <slug> --studio --estimate`). No voiceCut. If a line is weak, say so in `notes.md` and let the editor cut it from the script. Compile with `python3 engine/compile.py <slug>`. The preview it feeds is stamped as estimated.
+- **voice** (later, after the paid take): `timings.json` has `"source": "elevenlabs"`. Re-anchor the existing shot list on the real words, then **voiceCut**: cut weak lines rather than pad, keeping `[[rawStart, rawEnd], …]` segments so the kept voice is 22–32 s and every kept line carries a shot or a figure. Record cuts in `notes.md`. Compile with `--final`.
+
+1. Read `studio/reels/<slug>/timings.json` and `captions.json`.
+2. Every anchor must resolve to the **intended** word. Short words (a, the, on, in) repeat, so anchor on a distinctive word with an offset (`word:payout-0.5`), or use `#n`. After compiling, check each shot's `at.in` in `build/timeline.json` is in spoken order and in the right sentence.
 3. **shotlist.json**, following the menu in PLAYBOOK:
    - OpeningFigure first, with the hardest figure (or PhotoHero, if the hook isn't a figure).
    - HeadlineProof in every reel.
    - SearchToChart for any listed company's price beat; NumberStack for results, guidance or deal terms; Dock for competition.
    - At most one dive (HeroObject → InsideObject), and only with an object in `shots.json`.
    - EndBrand last, at `end:<last kept word>`.
-   - Every anchor is a spoken word: `word:x`, `end:x`, `words:a,b`, `#n`, `±s`. Each figure lands at the end of its spoken figure (`valueEnd`, `bar1End`, `valuesEnd`).
+   - Every anchor is a spoken word: `word:x`, `end:x`, `words:a,b`, `#n`, `±s`. Each figure lands at the end of its spoken figure (`valueEnd`, `bar1End`, `valuesEnd`, `totalEnd`).
+   - Splits (dividend per share, bonus ratio, per-holder payout) → SplitFigure. A hook figure that should hit harder → OpeningFigure `"oversize": true`.
    - A new content event at least every 1.5 s.
 4. **Missing object** → use PhotoHero with a fetched cutout, and add an object request to `studio/requests.md`. Never invent a shot type, prop or object.
-5. Run `python3 engine/compile.py <slug> --final` until it prints ✓. Fix your shot list, never the engine.
+5. Compile (visual: `python3 engine/compile.py <slug>`; voice: add `--final`) until it prints ✓. Fix your shot list, never the engine.
 
 ## Report
 - Phase A: narration · open questions · planned shots.

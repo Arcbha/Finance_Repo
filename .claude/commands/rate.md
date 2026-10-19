@@ -6,6 +6,8 @@ Arguments: $ARGUMENTS. The first word is the slug. The quoted text is the editor
 
 `studio/reels/<slug>/` must exist with an `audit/style.json`. If not, say "audit first: /critique <slug>" and stop.
 
+If published but `studio/reels/<slug>/build/timeline.json` says `"timingsSource": "estimate"`, stop: "This is a visual preview. Voice it first: /reel <slug> voice". Rating the visuals as not-published is fine.
+
 Run the **learner** agent: "/rate <slug> — notes: «<notes>» — published: yes|no".
 
 Show only its report line (journal ✓ · rating ✓ · PLAYBOOK ids changed · exemplar ✓|—) and, for each PLAYBOOK rule whose status changed, one line `<id>: <old> → <new> (<reason>)`. Add the tokens used. Then `npm run save -- "rate <slug>"`.

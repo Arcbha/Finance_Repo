@@ -42,6 +42,8 @@ window.ready = (async () => {
     const w = sc.shots.map(i => ctxs[i].mod.win);
     sc.win = [Math.min(...w.map(x => x[0])), Math.max(...w.map(x => x[1]))];
   }
+  // a render on estimated timings is a visual preview — stamp every frame so it can't be published by mistake
+  if (tl.timingsSource === 'estimate') $('stage').appendChild(E.el(`<div style="position:absolute;left:24px;top:24px;z-index:60;padding:8px 16px;border-radius:999px;background:rgba(13,18,34,.72);color:#fff;font:600 22px Inter,sans-serif;letter-spacing:.08em">PREVIEW · ESTIMATED TIMING</div>`));
   window.EVENTS = [...new Set(E.events.map(x => Math.round(x * 1000) / 1000))].sort((a, b) => a - b);
 
   window.render = t => {

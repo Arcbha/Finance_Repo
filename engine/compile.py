@@ -219,6 +219,11 @@ def compile_reel(arg, final=False):
                     props["tone"] = orig["tone"]
             if "frame" not in props:
                 props["frame"] = "logo" if img.name.startswith("logo-") else "cutout" if img.name.endswith("-launch.png") else "card"
+        if typ == "SplitFigure":
+            if not (2 <= int(props["chips"]) <= 6):
+                raise CompileError(f"shot {i} SplitFigure: chips must be 2–6, got {props['chips']}")
+            if props.get("exact") and abs(props["part"]["value"] * props["chips"] - props["total"]["value"]) > 0.01 * abs(props["total"]["value"]):
+                raise CompileError(f"shot {i} SplitFigure: {props['chips']} × {props['part']['value']} ≠ {props['total']['value']} (exact: true)")
         if typ == "NumberStack" and not (2 <= len(props["rows"]) <= 3):
             raise CompileError(f"shot {i} NumberStack: 2–3 rows, got {len(props['rows'])}")
         shots.append({"type": typ, "in": s.get("in"), "props": props, "at": at})

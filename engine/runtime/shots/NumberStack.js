@@ -8,14 +8,7 @@ E.shot('NumberStack', ctx => {
   const fromBlur = ctx.in === 'focusPull' || ctx.in === undefined;
   const rows = p.rows, n = rows.length, RH = n === 3 ? 210 : 250, top = 860 - (150 + n * RH) / 2;
   const chipAt = rows.map((_, i) => (at.chips && at.chips[i] !== undefined) ? at.chips[i] : at.valuesEnd[i] + 0.05);
-  const inr = c => c === 'INR';
-  const num = (v, c, dp) => v.toLocaleString(inr(c) ? 'en-IN' : 'en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
-  const show = (f, k) => {                         // f = resolved figure, k = count progress
-    const dp = f.dp ?? (Math.abs(f.value) < 100 ? 1 : 0);
-    const sym = inr(f.currency) ? '₹' : f.currency === 'USD' ? '$' : '';
-    const v = num(+(f.value * k).toFixed(dp), f.currency, dp);
-    return f.unit === '%' ? `${v}%` : `${sym}${v}${f.unit ? ' ' + f.unit : ''}`;
-  };
+  const show = E.figText;
   const chipText = f => f.unit === '%'
     ? `${f.pts >= 0 ? '+' : '−'}${Math.abs(f.pts).toFixed(1)} pts${f.basis ? ' ' + f.basis : ''}`
     : `${f.change >= 0 ? '+' : '−'}${Math.abs(f.change).toFixed(1)}%${f.basis ? ' ' + f.basis : ''}`;
