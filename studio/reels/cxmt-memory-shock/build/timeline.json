@@ -1,0 +1,327 @@
+{
+ "slug": "cxmt-memory-shock",
+ "duration": 28.9,
+ "voiceEnd": 27.192,
+ "timingsSource": "elevenlabs",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "in": null,
+   "props": {
+    "subject": "Micron",
+    "value": {
+     "symbol": "MU",
+     "first": 1029.0,
+     "last": 989.04,
+     "firstDate": "2026-10-09",
+     "lastDate": "2026-10-12",
+     "pct": -3.8834,
+     "currency": "USD"
+    },
+    "unit": "%",
+    "tailWords": [
+     "in a",
+     "single",
+     "session"
+    ]
+   },
+   "at": {
+    "in": 0.0,
+    "value": 0.756,
+    "valueEnd": 1.62,
+    "tail": [
+     2.196,
+     2.417,
+     2.707
+    ]
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "morph",
+   "props": {
+    "title": "Micron",
+    "sub": "MU · Nasdaq · 12 Oct",
+    "value": {
+     "symbol": "MU",
+     "first": 1029.0,
+     "last": 989.04,
+     "firstDate": "2026-10-09",
+     "lastDate": "2026-10-12",
+     "pct": -3.8834,
+     "currency": "USD"
+    }
+   },
+   "at": {
+    "in": 3.05
+   }
+  },
+  {
+   "type": "LinkLine",
+   "in": null,
+   "props": {
+    "label": "Same week"
+   },
+   "at": {
+    "in": 3.62
+   }
+  },
+  {
+   "type": "EntityCard",
+   "in": null,
+   "props": {
+    "letters": "CXMT",
+    "sub": "ChangXin Memory · China",
+    "tag": "Server DRAM"
+   },
+   "at": {
+    "in": 4.25,
+    "letters": [
+     4.785,
+     5.029,
+     5.191,
+     5.342
+    ],
+    "sub": 5.621,
+    "tag": 6.352
+   }
+  },
+  {
+   "type": "HeroObject",
+   "in": "morph",
+   "props": {
+    "object": "chip",
+    "caption": "Target launch · end of",
+    "digits": "2026"
+   },
+   "at": {
+    "in": 6.0,
+    "hero": 6.85,
+    "digits": [
+     7.688,
+     8.047,
+     8.384
+    ]
+   }
+  },
+  {
+   "type": "InsideObject",
+   "in": "dive",
+   "props": {
+    "texture": "chip",
+    "bigLabel": "G5",
+    "sub": "5th-generation line",
+    "pill": "Mass production",
+    "date": "Sep 2026",
+    "densityLabel": "Smaller cell",
+    "densitySub": "More memory on every chip"
+   },
+   "at": {
+    "in": 9.25,
+    "label": 9.566,
+    "sub": 9.786,
+    "pill": 10.45,
+    "fill": 10.65,
+    "date": 11.73,
+    "density": 12.71,
+    "densitySub": 13.6
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     186,
+     62,
+     603,
+     50
+    ],
+    "tags": [
+     "Shanghai",
+     "10 Oct"
+    ],
+    "source": "Mint · 12 Oct 2026",
+    "imageW": 746,
+    "imageH": 300
+   },
+   "at": {
+    "in": 14.0,
+    "tags": [
+     14.43,
+     15.069
+    ],
+    "highlight": 14.9
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "12 Oct · one session",
+    "query": "MU vs Nasdaq",
+    "series": [
+     {
+      "symbol": "MU",
+      "first": 1029.0,
+      "last": 989.04,
+      "firstDate": "2026-10-09",
+      "lastDate": "2026-10-12",
+      "pct": -3.8834,
+      "currency": "USD"
+     },
+     {
+      "symbol": "Nasdaq",
+      "first": 27366.17,
+      "last": 27245.9,
+      "firstDate": "2026-10-09",
+      "lastDate": "2026-10-12",
+      "pct": -0.4395,
+      "currency": "USD"
+     }
+    ],
+    "labels": [
+     "Micron",
+     "Nasdaq"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "at": {
+    "in": 15.85,
+    "query": 16.35,
+    "send": 17.327,
+    "bar1": 18.209,
+    "bar1End": 19.382,
+    "toggle": 19.858,
+    "bar2": 20.519,
+    "bar2End": 20.999,
+    "verdict": [
+     22.261,
+     23.515
+    ],
+    "strike": 23.828
+   }
+  },
+  {
+   "type": "Dock",
+   "in": "focusPull",
+   "props": {
+    "players": [
+     {
+      "name": "SAMSUNG",
+      "size": 22
+     },
+     {
+      "name": "SK hynix",
+      "size": 26
+     },
+     {
+      "name": "Micron",
+      "size": 30
+     }
+    ],
+    "newcomer": {
+     "name": "CXMT",
+     "size": 36
+    },
+    "tag": "4th supplier",
+    "metric": "Memory makers’ margins"
+   },
+   "at": {
+    "in": 24.2,
+    "newcomer": 24.754,
+    "squeeze": 25.497,
+    "metric": 25.95,
+    "drain": 26.623
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 27.2
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Micron lost *_3.9* percent in a single session.",
+   "out": 3.612
+  },
+  {
+   "in": 3.612,
+   "text": "The same week,",
+   "out": 4.309
+  },
+  {
+   "in": 4.309,
+   "text": "China's CXMT said its server DRAM",
+   "out": 6.852
+  },
+  {
+   "in": 6.852,
+   "text": "lands by end of *2026*.",
+   "out": 9.357
+  },
+  {
+   "in": 9.357,
+   "text": "Its *fifth generation* line entered",
+   "out": 10.97
+  },
+  {
+   "in": 10.97,
+   "text": "mass production in September.",
+   "out": 12.596
+  },
+  {
+   "in": 12.596,
+   "text": "A *smaller* memory cell followed,",
+   "out": 14.07
+  },
+  {
+   "in": 14.07,
+   "text": "shown in Shanghai on 10 Oct.",
+   "out": 16.305
+  },
+  {
+   "in": 16.305,
+   "text": "On 12 Oct, Micron closed *_minus 3.9*.",
+   "out": 19.695
+  },
+  {
+   "in": 19.695,
+   "text": "The Nasdaq, *_0.4 off*.",
+   "out": 22.133
+  },
+  {
+   "in": 22.133,
+   "text": "A *stock* move, not a market move.",
+   "out": 24.614
+  },
+  {
+   "in": 24.614,
+   "text": "A fourth supplier squeezes",
+   "out": 25.95
+  },
+  {
+   "in": 25.95,
+   "text": "memory makers' *_margins*.",
+   "out": 27.6
+  }
+ ]
+}

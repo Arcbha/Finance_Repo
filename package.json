@@ -16,7 +16,11 @@
     "audit": "node scripts/audit.mjs",
     "typecheck": "tsc --noEmit",
     "save": "node scripts/save.mjs",
-    "ingest": "python3 engine/ingest.py"
+    "ingest": "python3 engine/ingest.py",
+    "reel:compile": "python3 engine/compile.py",
+    "reel:stills": "python3 engine/render.py",
+    "reel:render": "python3 engine/render.py",
+    "reel:compare": "python3 engine/compare.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

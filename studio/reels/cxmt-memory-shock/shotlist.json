@@ -1,0 +1,22 @@
+{ "slug": "cxmt-memory-shock", "duration": 28.9,
+  "voiceCut": [[0, 9.25], [9.45, 16.35], [16.6, 24.9], [27.98, 30.95]],
+  "shots": [
+    { "type": "OpeningFigure", "props": { "subject": "Micron", "value": "prices:MU", "unit": "%", "tailWords": ["in a", "single", "session"] },
+      "anchors": { "in": "t:0", "value": "word:lost", "valueEnd": "end:3.9-0.123", "tail": "words:in,single,session" } },
+    { "type": "StatCard", "in": "morph", "props": { "title": "Micron", "sub": "MU · Nasdaq · 12 Oct", "value": "prices:MU" },
+      "anchors": { "in": "end:session-0.063" } },
+    { "type": "LinkLine", "props": { "label": "Same week" }, "anchors": { "in": "word:The+0.008" } },
+    { "type": "EntityCard", "props": { "letters": "CXMT", "sub": "ChangXin Memory · China", "tag": "Server DRAM" },
+      "anchors": { "in": "word:China's-0.059", "letters": "words:C,X,M,T", "sub": "word:said", "tag": "word:dee" } },
+    { "type": "HeroObject", "in": "morph", "props": { "object": "chip", "caption": "Target launch · end of", "digits": "2026" },
+      "anchors": { "in": "word:server-0.004", "hero": "word:lands-0.002", "digits": "words:twenty,twenty,six" } },
+    { "type": "InsideObject", "in": "dive", "props": { "texture": "chip", "bigLabel": "G5", "sub": "5th-generation line", "pill": "Mass production", "date": "Sep 2026", "densityLabel": "Smaller cell", "densitySub": "More memory on every chip" },
+      "anchors": { "in": "word:Its-0.107", "label": "word:fifth", "sub": "word:generation", "pill": "word:line+0.118", "fill": "word:entered+0.005", "date": "word:September+0.005", "density": "word:smaller-0.002", "densitySub": "word:followed-0.006" } },
+    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline.png", "highlight": [186, 62, 603, 50], "tags": ["Shanghai", "10 Oct"], "source": "Mint · 12 Oct 2026" },
+      "anchors": { "in": "word:shown-0.07", "tags": "words:Shanghai,tenth", "highlight": "word:on-0.018" } },
+    { "type": "SearchToChart", "in": "morph", "props": { "title": "12 Oct · one session", "query": "MU vs Nasdaq", "series": ["prices:MU", "prices:^IXIC"], "labels": ["Micron", "Nasdaq"], "verdict": ["Stock move", "Market move"] },
+      "anchors": { "in": "word:on#2-0.455", "query": "word:on+0.045", "send": "word:Micron", "bar1": "word:minus", "bar1End": "end:3.9", "toggle": "word:Nasdaq", "bar2": "word:0.4", "bar2End": "word:0.4+0.48", "verdict": ["word:stock", "word:market"], "strike": "word:move#2" } },
+    { "type": "Dock", "in": "focusPull", "props": { "players": [ { "name": "SAMSUNG", "size": 22 }, { "name": "SK hynix", "size": 26 }, { "name": "Micron", "size": 30 } ], "newcomer": { "name": "CXMT", "size": 36 }, "tag": "4th supplier", "metric": "Memory makers’ margins" },
+      "anchors": { "in": "word:fourth-0.554", "newcomer": "word:fourth", "squeeze": "word:squeezes", "metric": "word:memory", "drain": "word:margins" } },
+    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:margins+0.008" } }
+  ] }
