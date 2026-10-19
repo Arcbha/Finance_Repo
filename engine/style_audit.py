@@ -101,13 +101,23 @@ async def dom_scan(reel, times, figure_checks):
 
 
 # ------------------------------------------------------------------ figures
+def fig_digits(v):
+    """what the screen must show for a figure: a price move's |%|, or an amount's value (no thousands separators)"""
+    if "pct" in v:
+        return f"{abs(v['pct']):.1f}"
+    dp = v.get("dp", 0 if float(v["value"]).is_integer() or abs(v["value"]) >= 100 else 1)
+    return f"{v['value']:.{dp}f}"
+
+
 def figure_checks(tl):
     """Every figure with a landing time: what the screen must show, from prices.json / figures."""
     out = []
     for s in tl["shots"]:
         p, at = s["props"], s["at"]
         if s["type"] == "OpeningFigure":
-            out.append({"shot": s["type"], "t": at["valueEnd"], "digits": f"{abs(p['value']['pct']):.1f}"})
+            out.append({"shot": s["type"], "t": at["valueEnd"], "digits": fig_digits(p["value"])})
+        if s["type"] == "StatCard" and s.get("in") != "morph":
+            out.append({"shot": s["type"], "t": at["in"] + 1.1, "digits": fig_digits(p["value"])})
         if s["type"] == "SearchToChart":
             for k, ser in zip(("bar1End", "bar2End"), p["series"]):
                 out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
@@ -124,10 +134,10 @@ def figure_checks(tl):
 def spoken_number(clock, t, window=1.0):
     best = None
     for w in clock.words:
-        if re.fullmatch(r"\d+(\.\d+)?", w["w"]) and abs(w["end"] - t) <= window:
+        if re.fullmatch(r"\d[\d,]*(\.\d+)?", w["w"]) and abs(w["end"] - t) <= window:
             if best is None or abs(w["end"] - t) < abs(best["end"] - t):
                 best = w
-    return best["w"] if best else None
+    return best["w"].replace(",", "") if best else None
 
 
 # ------------------------------------------------------------------ comparison sheet
