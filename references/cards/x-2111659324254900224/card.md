@@ -21,4 +21,10 @@ Cuts at: 0.05s, 0.08s, 0.13s, 0.17s, 0.2s, 0.8s, 0.85s, 2.77s, 4.17s, 4.2s, 4.25
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Black slab glitch wipe** · 0.1s, 4.17–4.37s, 8.22–8.42s · engine: REQUEST: slab-wipe transition (an inverted black rectangle with the object recoloured purple slides across the outgoing shot in stepped jumps, ~5 frames at 60fps ≈ 0.1s, then the next slide is already in place) · F17 contradicts
+- **Headline typed on the voice** · 0.05–0.8s, 8.3–9.0s · engine: EntityCard (letters anchor) for "The Cheaper you go", letters landing one by one, ~0.5s · F19 supports
+- **Marker swipe under key words** · 8.22–8.5s · engine: HeadlineProof highlight (mint stroke drawn behind "you attract" in ~0.3s) · F23 supports
+- **Torn-paper slot reveals object** · 3.0–4.0s · engine: REQUEST: torn-edge mask on PhotoHero (banknote eyes seen through a ragged slot between "most photo" and "videographers") · F2 new
+- **Slide swap every 1–2s** · whole clip · engine: PhotoHero / HeroObject, one subject per slide, ~1.6s max gap between swaps · F16 supports
+
+Fit: opening or structure beat that names a rule or a cost ("the cheaper you go..."), and a transition idea for two-facts; note this is a three-panel (3 x 9:16) carousel showcase in a 16:9 frame, so only single-panel moves transfer.

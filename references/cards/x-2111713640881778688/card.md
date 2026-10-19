@@ -21,4 +21,9 @@ Cuts at: none
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Label pair splits around icon** · 0.4–0.55s · engine: REQUEST: flanking labels (mark centred and alone for 0.4s, then two text blocks, right- and left-aligned, appear either side of it within ~0.15s) · F2 new
+- **Hairline frame with plus marks** · 0–2.77s · engine: REQUEST: ambient hairline rectangle with + corner marks that scales out slowly (~3.5%/s, the push-in) behind the content · F13 supports
+- **Dot-glyph field over glow floor** · 0–2.77s · engine: REQUEST: dark canvas with drifting dot-glyph field and a violet glow rising from the bottom edge (same dark-blue family as our inside-object look) · V3 supports
+- **Alone, then text, then hold** · 0–2.77s · engine: HeroObject (chip) with in anchor, caption on the word; after 0.55s nothing new for 2.2s, only ambient drift · F16 contradicts
+
+Fit: product beat, a tech name plus what it does (mark centred, two-line descriptor either side); dark canvas works for the inside-object dive; monospace type in the reference does not transfer (Inter only).
