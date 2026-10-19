@@ -26,6 +26,7 @@ jobs:
         with: { python-version: '3.12' }
       - name: Tools
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
           pip install -q --upgrade yt-dlp
           git lfs install --local
           if [ -f engine/ingest.py ] && [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi

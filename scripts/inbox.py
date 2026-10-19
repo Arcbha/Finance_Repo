@@ -88,8 +88,12 @@ def process(stem: str, meta: dict, tmp: Path) -> str:
     if dst.exists():
         info = {"duplicate": True}
     else:
-        to_mp4(origin, dst)
-        info = probe(dst)
+        try:
+            to_mp4(origin, dst)
+            info = probe(dst)
+        except BaseException:
+            dst.unlink(missing_ok=True)  # never leave a half-made video behind
+            raise
     rec = {"id": vid_id, "url": meta.get("url"), "file_name": meta.get("name"), "note": meta.get("note", ""), "tags": meta.get("tags", []),
            "added": meta.get("added"), "downloaded": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queue_item": stem, **info}
     (INBOX / f"{vid_id}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
@@ -112,10 +116,14 @@ def main():
                 vid_id = process(stem, meta, Path(td))
                 done.append(vid_id)
                 print(f"✓ {stem} → references/inbox/{vid_id}.mp4")
-            except Exception as e:  # noqa: BLE001 — every failure becomes a plain-words error file
-                msg = str(e) if str(e).strip() else repr(e)
-                if "Technical detail" not in msg:
-                    msg = f"{msg}\n{UPLOAD_HINT}\n"
+            except RuntimeError as e:  # a problem with the link or file — plain words for the Status tab
+                msg = str(e) if "Technical detail" in str(e) else f"{e}\n{UPLOAD_HINT}\n"
+                (QUEUE / f"{stem}.error.txt").write_text(msg)
+                failed.append(stem)
+                print(f"✗ {stem}: {msg.splitlines()[0]}")
+            except Exception as e:  # noqa: BLE001 — the studio's own fault, not the link's
+                msg = ("The studio's download server hit a problem (not your link). Tap Retry. "
+                       f"If it fails again, ask Claude Code to fix the inbox Action.\n\nTechnical detail: {e!r}\n")
                 (QUEUE / f"{stem}.error.txt").write_text(msg)
                 failed.append(stem)
                 print(f"✗ {stem}: {msg.splitlines()[0]}")
