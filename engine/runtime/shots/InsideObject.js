@@ -6,6 +6,7 @@
 E.shot('InsideObject', ctx => {
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 5;
   const DN = at.density, PL = at.pill, FL = at.fill;
+  const SUB = at.sub ?? at.label + 0.22, DATE = at.date ?? FL + 1.0, DSUB = at.densitySub ?? DN + 0.9;   // optional anchors
   let cv, g, g5, g5l, pill, fill, ck, date, smT, smS;
   return {
     win: [T, N + 0.42],
@@ -29,12 +30,12 @@ E.shot('InsideObject', ctx => {
     render(t) {
       E.objects[p.texture].inside(g, t, { arrive: 1 - E.P(t, T, T + 0.45), sweep: E.P(t, PL + 0.15, PL + 1.85), spot: E.P(t, DN - 0.11, DN + 0.29), density: E.eIO(E.P(t, DN, DN + 0.69)) });
       const out = E.P(t, N, N + 0.4); E.css(layer, { opacity: E.P(t, T + 0.03, T + 0.17) * (1 - out), filter: `blur(${out * 18}px)` });
-      E.blurIn(g5, t, at.label, .35, 30); E.blurIn(g5l, t, at.sub, .3, 12); E.blurIn(pill, t, PL, .3, 16);
+      E.blurIn(g5, t, at.label, .35, 30); E.blurIn(g5l, t, SUB, .3, 12); E.blurIn(pill, t, PL, .3, 16);
       fill.style.width = 500 * E.eIO(E.P(t, FL, FL + 0.7)) + 'px';
       const c = E.P(t, FL + 0.7, FL + 0.95); E.css(ck, { transform: `scale(${c > 0 ? E.eBack(c) : 0})` });
-      E.css(date, { opacity: E.P(t, at.date, at.date + 0.22) });
+      E.css(date, { opacity: E.P(t, DATE, DATE + 0.22) });
       const fo = E.P(t, DN - 0.16, DN + 0.14); if (fo > 0) [g5, g5l, pill].forEach(el => E.css(el, { opacity: 1 - fo, filter: `blur(${fo * 18}px)` }));
-      E.blurIn(smT, t, DN, .35, 24); E.blurIn(smS, t, at.densitySub, .3, 12);
+      E.blurIn(smT, t, DN, .35, 24); E.blurIn(smS, t, DSUB, .3, 12);
     },
   };
 });

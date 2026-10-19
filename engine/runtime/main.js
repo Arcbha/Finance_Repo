@@ -28,7 +28,8 @@ window.ready = (async () => {
     for (const i of sc.shots) {
       const s = tl.shots[i], fac = E.shots[s.type];
       if (!fac) throw new Error('unknown shot type ' + s.type);
-      const ctx = { ...s, uid: 's' + i + '_', prev: ctxs[i - 1], next: tl.shots[i + 1], scene: sc, layer: sc.layer, cam: sc.cam, camAt: t => sc.camFn(t) };
+      const ctx = { ...s, uid: 's' + i + '_', prev: ctxs[i - 1], next: tl.shots[i + 1], scene: sc, layer: sc.layer, cam: sc.cam, camAt: t => sc.camFn(t),
+        first: sc.shots[0] === i, last: sc.shots[sc.shots.length - 1] === i };
       ctxs.push(ctx);
       const mod = ctx.mod = fac(ctx);
       mod.build && mod.build();

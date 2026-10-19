@@ -14,15 +14,15 @@ E.shot('PhotoHero', ctx => {
   const ar = p.imageW / p.imageH;
   let w = box[0], h = w / ar; if (h > box[1]) { h = box[1]; w = h * ar }
   const cx = 478, cy = frame === 'logo' ? 760 : 720, x0 = cx - w / 2, y0 = cy - h / 2;
-  const words = p.label ? p.label.split(/\s+/) : [], lt = at.label || [];
-  const sweeps = [T + 0.3, ...(at.sheen || [])].sort((a, b) => a - b).filter((s, i, a) => i === 0 || s - a[i - 1] >= 0.9).map(s => [s, s + 0.8]); // never overlap
+  const words = p.label ? p.label.split(/\s+/) : [], lt = E.arr(at.label);
+  const sweeps = [T + 0.3, ...E.arr(at.sheen)].sort((a, b) => a - b).filter((s, i, a) => i === 0 || s - a[i - 1] >= 0.9).map(s => [s, s + 0.8]); // never overlap
   const zEnd = Math.min(1.15, Math.pow(1.03, Math.max(0.5, N - T)));
   let wrap, plate, img, sheen, cap, lab, spans;
   return {
     win: [T, N + 0.42],
     keys: [[T, 478, 860, 1.0], [N, 478, 860, zEnd]],
     fast: fromBlur ? [[T, T + 0.4]] : [],
-    events: [T, ...lt, ...(at.sheen || [])],
+    events: [T, ...lt, ...E.arr(at.sheen)],
     build() {
       wrap = E.el(`<div class="abs" style="left:${x0}px;top:${y0}px;width:${w}px;height:${h}px"></div>`);
       if (frame === 'logo' && p.tone === 'light') {
@@ -39,7 +39,7 @@ E.shot('PhotoHero', ctx => {
         <div style="position:absolute;top:-20%;height:140%;width:22%;left:-40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));transform:rotate(18deg)"></div></div>`);
       wrap.appendChild(sheen);
       cap = E.el(`<div class="abs" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 60}px;text-align:center;font-size:30px;color:var(--sub);font-weight:500">${E.esc(p.caption || '')}</div>`);
-      lab = E.el(`<div class="abs d" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 104}px;text-align:center;font-weight:500;font-size:120px;letter-spacing:-.045em">${words.map(x => `<span>${E.esc(x)} </span>`).join('')}</div>`);
+      lab = E.el(`<div class="abs d" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 104}px;text-align:center;font-weight:500;font-size:${Math.min(120, Math.floor(860 / Math.max(1, (p.label || '').length * 0.52)))}px;letter-spacing:-.045em;white-space:nowrap">${words.map(x => `<span>${E.esc(x)} </span>`).join('')}</div>`);
       spans = [...lab.children];
       cam.append(wrap, cap, lab);
     },
@@ -51,7 +51,7 @@ E.shot('PhotoHero', ctx => {
       const sw = sweeps.map(([a, b]) => E.P(t, a, b)).find(v => v > 0 && v < 1);
       sheen.firstElementChild.style.left = (sw === undefined ? -40 : E.lerp(-40, 120, E.eIO(sw))) + '%';
       E.blurIn(cap, t, T + 0.35, .3, 10);
-      spans.forEach((s, i) => E.blurIn(s, t, lt[i] !== undefined ? lt[i] : T + 0.5 + i * 0.12, .25, 20));
+      spans.forEach((s, i) => E.blurIn(s, t, lt[i] ?? (lt.length ? lt[lt.length - 1] + (i - lt.length + 1) * 0.12 : T + 0.5 + i * 0.12), .25, 20));
     },
   };
 });

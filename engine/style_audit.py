@@ -112,11 +112,11 @@ def figure_checks(tl):
             for k, ser in zip(("bar1End", "bar2End"), p["series"]):
                 out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
         if s["type"] == "SplitFigure":
-            f = p["total"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+            f = p["total"]; dp = f.get("dp", 0 if float(f["value"]).is_integer() or abs(f["value"]) >= 100 else 1)
             out.append({"shot": s["type"], "t": at["totalEnd"], "digits": f"{f['value']:.{dp}f}"})
         if s["type"] == "NumberStack":
             for r, te in zip(p["rows"], at["valuesEnd"]):
-                f = r["value"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+                f = r["value"]; dp = f.get("dp", 0 if float(f["value"]).is_integer() or abs(f["value"]) >= 100 else 1)
                 out.append({"shot": s["type"], "t": te, "digits": f"{f['value']:.{dp}f}"})
     return out
 

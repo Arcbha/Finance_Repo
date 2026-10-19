@@ -13,7 +13,7 @@ E.shot('HeadlineProof', ctx => {
     win: [T, N + 0.51],
     keys: KH,
     fast: [[T, T + 0.4]],
-    events: [T, ...at.tags, at.highlight],
+    events: [T, ...E.arr(at.tags), at.highlight],
     build() {
       pinC = E.el(`<div class="abs" style="left:70px;top:478px;display:flex;gap:14px">${p.tags.map((tg, i) => i === 0
         ? `<div style="display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:#0a5cff;color:#fff;font-weight:600;font-size:28px;box-shadow:0 10px 24px rgba(10,92,255,.35)"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span>${E.esc(tg)}</div>`
@@ -35,7 +35,7 @@ E.shot('HeadlineProof', ctx => {
       const sx = E.lerp(1, 120 / c[2] / W, fl), sy = E.lerp(1, 88 / c[2] / Hh, fl);
       E.css(head, { transform: `perspective(1600px) translate(${E.lerp(0, tx - 70, fl)}px,${E.lerp(40 * (1 - e), ty - 568, fl)}px) rotateX(${E.lerp(12, 0, e)}deg) scale(${sx},${sy})`, borderRadius: E.lerp(30, 18 * W / 120, fl) + 'px' });
       head.style.opacity = fly && t > N + 0.43 ? 0 : 1;
-      pins.forEach((pn, i) => E.blurIn(pn, t, at.tags[i], .28, 12));
+      pins.forEach((pn, i) => E.blurIn(pn, t, E.arr(at.tags)[i], .28, 12));
       hl.style.width = hw * E.eOut(E.P(t, at.highlight, at.highlight + 0.65)) + 'px';
       E.css(srcL, { opacity: E.P(t, at.highlight, at.highlight + 0.2) * (1 - E.P(t, N - 0.05, N + 0.1)) });
       pinC.style.opacity = 1 - E.P(t, N - 0.05, N + 0.1);

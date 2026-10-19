@@ -224,6 +224,8 @@ def compile_reel(arg, final=False):
                 raise CompileError(f"shot {i} SplitFigure: chips must be 2–6, got {props['chips']}")
             if props.get("exact") and abs(props["part"]["value"] * props["chips"] - props["total"]["value"]) > 0.01 * abs(props["total"]["value"]):
                 raise CompileError(f"shot {i} SplitFigure: {props['chips']} × {props['part']['value']} ≠ {props['total']['value']} (exact: true)")
+        if typ == "NumberStack" and not (len(props["rows"]) == len(at["values"] if isinstance(at["values"], list) else [at["values"]]) == len(at["valuesEnd"] if isinstance(at["valuesEnd"], list) else [at["valuesEnd"]])):
+            raise CompileError(f"shot {i} NumberStack: rows, values and valuesEnd need one entry each per row ({len(props['rows'])} rows)")
         if typ == "NumberStack" and not (2 <= len(props["rows"]) <= 3):
             raise CompileError(f"shot {i} NumberStack: 2–3 rows, got {len(props['rows'])}")
         shots.append({"type": typ, "in": s.get("in"), "props": props, "at": at})
