@@ -6,13 +6,13 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "7.1%",
+   "observed": "6.8%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.35/s",
+   "observed": "0.21/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
@@ -94,8 +94,8 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 7.1,
-  "direction_reversals_per_s": 0.35,
+  "pan_frames_pct": 6.8,
+  "direction_reversals_per_s": 0.21,
   "mean_motion": 1.84,
   "still_frames_pct": 32.9,
   "hard_cuts": 0,
@@ -128,7 +128,7 @@
    10.43,
    11.2,
    12.17,
-   12.63,
+   12.67,
    13.13,
    13.5,
    14.03,
@@ -154,6 +154,6 @@
    27.77,
    28.03
   ],
-  "push_in_pct_per_s": 0.58
+  "push_in_pct_per_s": 0.42
  }
 }
