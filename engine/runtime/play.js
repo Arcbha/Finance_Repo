@@ -27,10 +27,14 @@
     } else {
       const a = ki[0], b = ki[ki.length - 1], key = toks.slice(a, b + 1).map(w => w.t + (w.sp ? ' ' : '')).join('').trim();
       const ks = Math.min(KEYMAX, Math.floor(W / Math.max(1, key.length * 0.4)));
+      const tail = toks.slice(b + 1), tailW = tail.map(w => w.t).join(' ').length * 40 * 0.5 + 16;
+      // the tail sits on the key's baseline when it fits (two lines: the cue stays under the content, top ≥ ~1300px);
+      // only a long tail drops to a third line
+      const inline = key.length * ks * 0.42 + tailW <= W;
       html = `<div style="position:absolute;${right ? 'right:0' : 'left:0'};bottom:18px;text-align:${right ? 'right' : 'left'};letter-spacing:-.02em">
         <div style="line-height:1.1;margin-bottom:-6px">${toks.slice(0, a).map(w => span(w, '', 40, 500)).join('')}</div>
-        <div class="key" style="line-height:.98">${toks.slice(a, b + 1).map(w => span(w, 'serif', ks, 400)).join('')}</div>
-        <div style="line-height:1.1;margin-top:10px;${right ? 'margin-right' : 'margin-left'}:${Math.round(ks * 1.2)}px">${toks.slice(b + 1).map(w => span(w, '', 40, 500)).join('')}</div></div>`;
+        <div class="key" style="line-height:.98;white-space:nowrap">${toks.slice(a, b + 1).map(w => span(w, 'serif', ks, 400)).join('')}${inline && tail.length ? `<span style="display:inline-block;width:14px"></span>${tail.map(w => span(w, '', 40, 500)).join('')}` : ''}</div>
+        ${inline ? '' : `<div style="line-height:1.1;margin-top:10px;${right ? 'margin-right' : 'margin-left'}:${Math.round(ks * 1.2)}px">${tail.map(w => span(w, '', 40, 500)).join('')}</div>`}</div>`;
     }
     el.innerHTML = html;
     const spans = [...el.querySelectorAll('.w')];
