@@ -92,12 +92,6 @@
    "in": 10.768,
    "out": 12.338,
    "band": false
-  },
-  {
-   "word": "Retail",
-   "in": 24.859,
-   "out": 28.502,
-   "band": false
   }
  ],
  "moves": [
@@ -110,18 +104,18 @@
   {
    "kind": "pull",
    "at": 10.768,
-   "amt": 0.2,
+   "amt": 0.4,
    "dur": 1.2
   },
   {
    "kind": "whip",
    "at": 19.097,
-   "amt": 0.6,
+   "amt": 1.2,
    "dur": 0.0
   },
   {
    "kind": "punch",
-   "at": 16.938,
+   "at": 17.197,
    "amt": 0.12,
    "dur": 0.9
   }
@@ -251,18 +245,34 @@
    }
   },
   {
-   "type": "EntityCard",
+   "type": "FieldFigure",
    "in": "focusPull",
    "props": {
-    "letters": "RIL",
-    "sub": "Reliance Industries · parent",
-    "tag": "Reserved quota"
+    "steps": [
+     {
+      "value": {
+       "value": 2500,
+       "unit": "Cr",
+       "currency": "INR",
+       "basis": "reserved for eligible Reliance Industries shareholders",
+       "sources": [
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
+        "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/",
+        "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
+       ]
+      },
+      "label": "Reserved for RIL holders"
+     }
+    ]
    },
    "at": {
     "in": 15.204,
-    "letters": 15.504,
-    "sub": 15.763,
-    "tag": 16.938
+    "values": [
+     17.197
+    ],
+    "valuesEnd": [
+     18.258
+    ]
    }
   },
   {

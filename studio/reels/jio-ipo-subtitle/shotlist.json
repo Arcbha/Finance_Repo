@@ -5,16 +5,37 @@
  "captions": {
   "style": "play",
   "ghosts": [
-   {"word": "EVER", "band": true},
-   "just",
-   "Retail"
+   {
+    "word": "EVER",
+    "band": true
+   },
+   "just"
   ]
  },
  "moves": [
-  {"kind": "punch", "at": "word:EVER", "amt": 0.14, "dur": 0.9},
-  {"kind": "pull", "at": "word:just", "amt": 0.2, "dur": 1.2},
-  {"kind": "whip", "at": "word:Since", "amt": 0.6},
-  {"kind": "punch", "at": "word:own", "amt": 0.12, "dur": 0.9}
+  {
+   "kind": "punch",
+   "at": "word:EVER",
+   "amt": 0.14,
+   "dur": 0.9
+  },
+  {
+   "kind": "pull",
+   "at": "word:just",
+   "amt": 0.4,
+   "dur": 1.2
+  },
+  {
+   "kind": "whip",
+   "at": "word:Since",
+   "amt": 1.2
+  },
+  {
+   "kind": "punch",
+   "at": "word:2,500",
+   "amt": 0.12,
+   "dur": 0.9
+  }
  ],
  "shots": [
   {
@@ -74,30 +95,48 @@
    "props": {
     "title": "One lot",
     "rows": [
-     {"label": "Shares", "value": "figures:LOT"},
-     {"label": "Minimum bid", "value": "figures:MIN_BID"}
+     {
+      "label": "Shares",
+      "value": "figures:LOT"
+     },
+     {
+      "label": "Minimum bid",
+      "value": "figures:MIN_BID"
+     }
     ],
     "sub": "at ₹1,119, top of the band"
    },
    "anchors": {
     "in": "word:One-0.1",
-    "values": ["word:12", "word:13,428"],
-    "valuesEnd": ["end:shares,", "end:rupees."]
+    "values": [
+     "word:12",
+     "word:13,428"
+    ],
+    "valuesEnd": [
+     "end:shares,",
+     "end:rupees."
+    ]
    }
   },
   {
-   "type": "EntityCard",
+   "type": "FieldFigure",
    "in": "focusPull",
    "props": {
-    "letters": "RIL",
-    "sub": "Reliance Industries · parent",
-    "tag": "Reserved quota"
+    "steps": [
+     {
+      "value": "figures:RIL_QUOTA",
+      "label": "Reserved for RIL holders"
+     }
+    ]
    },
    "anchors": {
     "in": "word:R-I-L-0.3",
-    "letters": "word:R-I-L",
-    "sub": "word:holders",
-    "tag": "word:own"
+    "values": [
+     "word:2,500"
+    ],
+    "valuesEnd": [
+     "end:rupee"
+    ]
    }
   },
   {
@@ -106,9 +145,18 @@
    "props": {
     "title": "Since the band · 14–19 Oct",
     "query": "RIL vs Nifty",
-    "series": ["prices:RELIANCE", "prices:^NSEI"],
-    "labels": ["RIL", "Nifty 50"],
-    "verdict": ["Stock move", "Market move"]
+    "series": [
+     "prices:RELIANCE",
+     "prices:^NSEI"
+    ],
+    "labels": [
+     "RIL",
+     "Nifty 50"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
    },
    "anchors": {
     "in": "word:Since-0.2",
@@ -119,7 +167,10 @@
     "toggle": "word:Nifty,",
     "bar2": "word:1.2%.",
     "bar2End": "end:1.2%.",
-    "verdict": ["end:1.2%.+0.05", "end:1.2%.+0.25"],
+    "verdict": [
+     "end:1.2%.+0.05",
+     "end:1.2%.+0.25"
+    ],
     "strike": "end:1.2%.+0.4"
    }
   },
@@ -128,13 +179,24 @@
    "in": "focusPull",
    "props": {
     "image": "assets/headline.png",
-    "highlight": [494, 350, 180, 46],
-    "tags": ["Anchors · 19 Oct", "Retail · 21–23 Oct"],
+    "highlight": [
+     494,
+     350,
+     180,
+     46
+    ],
+    "tags": [
+     "Anchors · 19 Oct",
+     "Retail · 21–23 Oct"
+    ],
     "source": "Mint · 19 Oct 2026"
    },
    "anchors": {
     "in": "word:Anchors",
-    "tags": ["word:today", "end:twenty-first"],
+    "tags": [
+     "word:today",
+     "end:twenty-first"
+    ],
     "highlight": "word:October"
    }
   },
