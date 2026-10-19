@@ -1,13 +1,27 @@
 {
  "article": "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
  "logos": [
-  "Jio",
-  "Reliance Industries"
+  "Jio"
  ],
  "photos": [
   {
-   "id": "reliance-jio-store",
-   "query": "Reliance Jio store",
+   "id": "ambani",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mukesh_Ambani_Receives_CNBC_India_Business_Award,_2007.jpg",
+   "cutout": true
+  },
+  {
+   "id": "jwc-tower",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Jio_World_Centre,_Mumbai.jpg",
+   "cutout": false
+  },
+  {
+   "id": "jwc-gate",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Jio_World_Centre_seen_from_Gate_11_entrance.jpg",
+   "cutout": false
+  },
+  {
+   "id": "jwc-square",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dhirubhai_Ambani_Square,_Mumbai.jpg",
    "cutout": false
   }
  ]

@@ -1,33 +1,13 @@
 {
  "photos": [
   {
-   "id": "dram-memory-module",
-   "query": "DRAM memory module",
-   "cutout": false
-  },
-  {
-   "id": "server-rack-data-center",
-   "query": "server rack data center",
-   "cutout": false
-  },
-  {
-   "id": "sanjay-mehrotra",
-   "person": "Sanjay Mehrotra",
+   "id": "mehrotra",
+   "url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
    "cutout": true
   },
   {
-   "id": "jensen-huang",
-   "person": "Jensen Huang",
-   "cutout": true
-  },
-  {
-   "id": "lisa-su",
-   "person": "Lisa Su",
-   "cutout": true
-  },
-  {
-   "id": "zhu-yiming",
-   "person": "Zhu Yiming",
+   "id": "huang",
+   "url": "https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
    "cutout": true
   }
  ]

@@ -1,12 +1,106 @@
 {
  "slug": "cxmt-broll",
- "assets": [],
+ "assets": [
+  {
+   "file": "photo-mehrotra.jpg",
+   "kind": "photo",
+   "id": "mehrotra",
+   "width": 2000,
+   "height": 1200,
+   "phash": "4c4c4c4c4c0f2f25",
+   "source_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
+   "page_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
+   "origin": "direct: https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-mehrotra-cutout.png",
+   "mask": "photo-mehrotra-mask.png",
+   "launch": "photo-mehrotra-launch.png",
+   "trim": [
+    398,
+    63,
+    1722,
+    1200
+   ],
+   "launch_pad": 185,
+   "sha256": "561ed42a74e325b72fbb6940d12c2453c887efb023803a92561daf9e0551fbb2",
+   "fetched": "2026-10-19T17:19:56+00:00"
+  },
+  {
+   "file": "photo-mehrotra-cutout.png",
+   "kind": "photo-cutout",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "ee31e6fe636b4ffc9a214f89f9c6fcd2e0563e86162d2ce98ee2b5b7c01a873d",
+   "fetched": "2026-10-19T17:19:56+00:00"
+  },
+  {
+   "file": "photo-mehrotra-mask.png",
+   "kind": "photo-mask",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "5aff8eae6e63f537a7e803820c1fa30d5e5375830d8a8c13f8bda189a7cec290",
+   "fetched": "2026-10-19T17:19:56+00:00"
+  },
+  {
+   "file": "photo-mehrotra-launch.png",
+   "kind": "photo-launch",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "cbcbe928d0f42522e916ae57a211b2be32fc429f7b517a035cc16cdbcfe3c3de",
+   "fetched": "2026-10-19T17:19:56+00:00"
+  },
+  {
+   "file": "photo-huang.jpg",
+   "kind": "photo",
+   "id": "huang",
+   "width": 1920,
+   "height": 1920,
+   "phash": "6f6f67e3d9c9cad0",
+   "source_url": "https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "page_url": "https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "origin": "direct: https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-huang-cutout.png",
+   "mask": "photo-huang-mask.png",
+   "launch": "photo-huang-launch.png",
+   "trim": [
+    217,
+    32,
+    1723,
+    1920
+   ],
+   "launch_pad": 264,
+   "sha256": "fa2e08f2ce6052cbf86b42e0e44f39de95059efff9741543b4d1a7f3b750d44e",
+   "fetched": "2026-10-19T17:19:59+00:00"
+  },
+  {
+   "file": "photo-huang-cutout.png",
+   "kind": "photo-cutout",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "771dca40b1db9dbfb62a16436c2d3768d681b8f2fcd995920a52df645940d02d",
+   "fetched": "2026-10-19T17:20:00+00:00"
+  },
+  {
+   "file": "photo-huang-mask.png",
+   "kind": "photo-mask",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "03e2c4912edd2063e7b3df697f902935293862bc5f91e5ecb7c9bdab5031d50c",
+   "fetched": "2026-10-19T17:20:00+00:00"
+  },
+  {
+   "file": "photo-huang-launch.png",
+   "kind": "photo-launch",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "bb206a7a4cec617bc2506f4d60ddd5a88e1e4808c845dcf8bee590ae8d154997",
+   "fetched": "2026-10-19T17:20:00+00:00"
+  }
+ ],
  "failed": [
-  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes",
-  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes",
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 18s) — run again in a few minutes",
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 17s) — run again in a few minutes",
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 17s) — run again in a few minutes",
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 17s) — run again in a few minutes"
+  "https://assets.micron.com/adobe/assets/urn:aaid:aem:0a76a234-87dd-4433-9397-82f5ba601eae/renditions/original/as/product-ddr5-macro-generic-hero-02.jpg: not an image"
  ]
 }
