@@ -88,33 +88,25 @@
    }
   },
   {
-   "type": "StatCard",
-   "in": "morph",
-   "props": {
-    "title": "On sale",
-    "value": {
-     "value": 2.9,
-     "unit": "%",
-     "basis": "computed: issue ₹30,213 Cr ÷ post-issue market cap ₹10,30,490.55 Cr = 2.93%; cross-check: public holding 33.57% → 35.52% post-issue",
-     "sources": [
-      "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
-      "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
-     ]
-    },
-    "sub": "of a ₹10.3 lakh Cr company"
-   },
-   "at": {
-    "in": 9.443
-   }
-  },
-  {
-   "type": "NumberStack",
+   "type": "FieldFigure",
    "in": "focusPull",
    "props": {
-    "title": "One lot",
-    "rows": [
+    "steps": [
      {
-      "label": "Shares",
+      "label": "On sale",
+      "value": {
+       "value": 2.9,
+       "unit": "%",
+       "basis": "computed: issue ₹30,213 Cr ÷ post-issue market cap ₹10,30,490.55 Cr = 2.93%; cross-check: public holding 33.57% → 35.52% post-issue",
+       "sources": [
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
+       ]
+      },
+      "sub": "of a ₹10.3 lakh Cr company"
+     },
+     {
+      "label": "One lot",
       "value": {
        "value": 12,
        "unit": "shares",
@@ -124,7 +116,8 @@
         "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
         "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/"
        ]
-      }
+      },
+      "sub": "at ₹1,119, top of the band"
      },
      {
       "label": "Minimum bid",
@@ -138,18 +131,20 @@
         "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
         "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
        ]
-      }
+      },
+      "sub": "12 × ₹1,119"
      }
-    ],
-    "sub": "at ₹1,119, top of the band"
+    ]
    },
    "at": {
-    "in": 10.863,
+    "in": 9.443,
     "values": [
+     9.919,
      11.801,
      12.771
     ],
     "valuesEnd": [
+     10.088,
      12.502,
      13.566
     ]
@@ -207,7 +202,7 @@
    },
    "at": {
     "in": 17.193,
-    "query": 18.043,
+    "query": 17.393,
     "send": 18.88,
     "bar1": 19.332,
     "bar1End": 19.694,

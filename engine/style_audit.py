@@ -121,6 +121,10 @@ def figure_checks(tl):
         if s["type"] == "SearchToChart":
             for k, ser in zip(("bar1End", "bar2End"), p["series"]):
                 out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
+        if s["type"] == "FieldFigure":
+            ends = at["valuesEnd"] if isinstance(at["valuesEnd"], list) else [at["valuesEnd"]]
+            for st, te in zip(p["steps"], ends):
+                out.append({"shot": s["type"], "t": te - 0.1, "digits": fig_digits(st["value"])})   # figures hand over fast here; check as each lands
         if s["type"] == "SplitFigure":
             f = p["total"]; dp = f.get("dp", 0 if float(f["value"]).is_integer() or abs(f["value"]) >= 100 else 1)
             out.append({"shot": s["type"], "t": at["totalEnd"], "digits": f"{f['value']:.{dp}f}"})

@@ -226,6 +226,21 @@
       ],
       "use": "A total that divides: dividend per share, bonus/split ratio, per-holder payout (figures:KEY total + part; 2–6 chips; exact:true checks part×chips = total)"
     },
+    "FieldFigure": {
+      "props": [
+        "steps"
+      ],
+      "optional": [
+        "texture"
+      ],
+      "anchors": [
+        "in",
+        "values",
+        "valuesEnd"
+      ],
+      "objectProp": "texture",
+      "use": "Mid-reel full-bleed blue grid interlude (golden's G5 register): 1–3 figures in turn, each counting on its word, grid tightening per figure. Use once per reel for the run of numbers that matters most; it is where most of a reel's motion energy comes from"
+    },
     "EndBrand": {
       "props": [],
       "anchors": [

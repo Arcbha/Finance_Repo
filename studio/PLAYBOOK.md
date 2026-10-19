@@ -67,6 +67,7 @@ Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4`
 | Two linked facts | StatCard + LinkLine + EntityCard |
 | Product / technology / asset | HeroObject → InsideObject (the one dive) · otherwise PhotoHero |
 | Results / guidance / deal terms | NumberStack (2–3 figures, YoY, gain/loss tone) |
+| The run of numbers that matters most (once per reel) | FieldFigure — mid-reel blue grid interlude; carries most of a reel's motion energy (jio-ipo: 1.03 → 2.23) |
 | Dividend / bonus / split / payout per holder | SplitFigure (total → share chips) |
 | Proof of news | HeadlineProof (every reel) |
 | Price vs benchmark | SearchToChart |
