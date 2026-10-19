@@ -1,0 +1,20 @@
+{ "slug": "jio-ipo", "duration": 28.0,
+  "shots": [
+    { "type": "OpeningFigure", "props": { "subject": "Jio Platforms IPO", "value": "figures:JIO_ISSUE", "oversize": true },
+      "anchors": { "in": "t:0", "value": "word:30,213", "valueEnd": "end:rupees" } },
+    { "type": "PhotoHero", "in": "focusPull", "props": { "image": "assets/logo-jio.png", "label": "Reliance's digital arm" },
+      "anchors": { "in": "word:Jio", "label": "word:public" } },
+    { "type": "Dock", "in": "focusPull", "props": { "players": [ { "name": "Paytm", "size": 22 }, { "name": "LIC", "size": 26 }, { "name": "Hyundai", "size": 30 } ], "newcomer": { "name": "Jio", "size": 36 }, "tag": "New No. 1", "metric": "Hyundai's 2024 record" },
+      "anchors": { "in": "word:India's-0.1", "newcomer": "word:EVER", "squeeze": "word:breaks", "metric": "word:Hyundai's", "drain": "end:record" } },
+    { "type": "StatCard", "in": "morph", "props": { "title": "On sale", "value": "figures:JIO_FRESH_STAKE", "sub": "of a ₹10.3 lakh Cr company" },
+      "anchors": { "in": "word:just-0.15" } },
+    { "type": "NumberStack", "in": "focusPull", "props": { "title": "One lot", "rows": [ { "label": "Shares", "value": "figures:LOT" }, { "label": "Minimum bid", "value": "figures:MIN_BID" } ], "sub": "at ₹1,119, top of the band" },
+      "anchors": { "in": "word:One-0.3", "values": ["word:12", "word:13,428"], "valuesEnd": "end:rupees" } },
+    { "type": "EntityCard", "in": "focusPull", "props": { "letters": "RIL", "sub": "Reliance Industries · parent", "tag": "₹2,500 Cr quota" },
+      "anchors": { "in": "word:R-I-L-0.3", "letters": "word:R-I-L", "sub": "word:get", "tag": "end:rupee" } },
+    { "type": "SearchToChart", "in": "morph", "props": { "title": "Since the band · 14–19 Oct", "query": "RIL vs Nifty", "series": ["prices:RELIANCE", "prices:^NSEI"], "labels": ["RIL", "Nifty 50"], "verdict": ["Stock move", "Market move"] },
+      "anchors": { "in": "word:Since-0.2", "query": "word:price", "send": "word:R-I-L", "bar1": "word:up", "bar1End": "end:2.3%.", "toggle": "word:Nifty,", "bar2": "word:1.2%.", "bar2End": "end:1.2%.", "verdict": ["end:1.2%.+0.1", "end:1.2%.+0.3"], "strike": "end:1.2%.+0.5" } },
+    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline.png", "highlight": [494, 350, 180, 46], "tags": ["Anchors · 19 Oct", "Retail · 21–23 Oct"], "source": "Mint · 19 Oct 2026" },
+      "anchors": { "in": "word:Anchors-0.1", "tags": ["word:today", "end:twenty-first"], "highlight": "word:October" } },
+    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:twenty-third" } }
+  ] }

@@ -1,0 +1,27 @@
+{
+ "slug": "jio-ipo",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1408,
+   "height": 600,
+   "source_url": "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+   "title": "Reliance Jio IPO: 'Salute Mukesh Ambani' - Ace investor Manish Chokhani on '500 mn customers, $100 bn valuation",
+   "highlight": [
+    48,
+    46,
+    1285,
+    82
+   ],
+   "licence": "screenshot of the cited article (editorial use)",
+   "sha256": "48ea4af110dff139dd69fa7ce42d4162ad65ca7f0a494c1bcd68257543d4a15f",
+   "fetched": "2026-10-19T14:53:59+00:00"
+  }
+ ],
+ "failed": [
+  "logo 'Jio': no SVG or ≥800px logo found (upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes; http://www.jio.com → [Errno 104] Connection reset by peer)",
+  "logo 'Reliance Industries': no SVG or ≥800px logo found (https://www.ril.com/: no SVG logo in the page)",
+  "person 'Mukesh Ambani': upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes"
+ ]
+}
