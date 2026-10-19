@@ -57,6 +57,7 @@ SCAN = """() => {
   for (const el of document.querySelectorAll('#stage *')) {
     const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
     if (!own) continue;
+    if (el.closest('#ghost')) continue;        // ghost words are background texture (≤30% alpha), not type
     const o = vis(el); if (o < 0.6) continue;
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > 1920 || r.right < 0 || r.left > 1080 || !r.height) continue;
     const s = getComputedStyle(el), k = el.offsetHeight ? r.height / el.offsetHeight : 1;
@@ -216,7 +217,9 @@ def audit(slug, video=None):
     check("Mean frame-to-frame motion", lo <= m["mean_motion"] <= hi, m["mean_motion"], f"{lo}–{hi} (golden {T['golden']['mean_motion']})")
     check("Hard cuts", m["hard_cuts"] <= T["hard_cuts"], f"{m['hard_cuts']}{' at ' + ', '.join(map(str, m['cut_times_s'])) if m['hard_cuts'] else ''}", str(T["hard_cuts"]))
     end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
-    ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [0.0, end]))
+    # subtitle play: an emphasised word landing large (serif) is a content event; plain caption words are not
+    keys = [w["at"] for c in tl["captions"] for w in c.get("words", []) if tl.get("captionStyle") == "play" and w.get("k") and not any(ch.isdigit() for ch in w["t"])]
+    ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [k for k in keys if k <= end] + [0.0, end]))
     gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
     g, at = max(gaps)
     check("Longest gap between content events", g <= T["max_gap_between_content_events_s"] + 1e-6, f"{g:.2f}s (from {at:.2f}s)", f"≤ {T['max_gap_between_content_events_s']}s")
@@ -224,9 +227,9 @@ def audit(slug, video=None):
     allt = [x for fr in frames.values() for x in fr]
     # subtitle play may set its emphasised word in Instrument Serif italic — captions only, never a shot
     fam = lambda x: x["fam"].split(",")[0].strip("'\" ")
-    bad_fam = sorted({fam(x) for x in allt if not (x.get("cap") and fam(x) in T["caption_fonts"])} - set(T["fonts"]))
+    bad_fam = sorted({fam(x) for x in allt if not (x.get("cap") and fam(x) in T.get("caption_fonts", []))} - set(T["fonts"]))
     used = sorted({fam(x) for x in allt})
-    check("Fonts", not bad_fam, ", ".join(bad_fam) or " + ".join(used) + (" (captions)" if len(used) > 1 else " only"), " / ".join(T["fonts"]) + " · captions may add " + " / ".join(T["caption_fonts"]))
+    check("Fonts", not bad_fam, ", ".join(bad_fam) or " + ".join(used) + (" (captions)" if len(used) > 1 else " only"), " / ".join(T["fonts"]) + " · captions may add " + " / ".join(T.get("caption_fonts", [])))
     heavy = sorted({(x["w"], x["t"]) for x in allt if x["w"] > T["max_weight"] and len(x["t"]) > 2})
     check("Weights", not heavy, f"max {max([x['w'] for x in allt if len(x['t']) > 2] or [0])}" + (f" — {heavy[0][1]!r} at {heavy[0][0]}" if heavy else ""), f"≤ {T['max_weight']} (no Black/900; ✓-style glyphs exempt)")
     small = min(allt, key=lambda x: x["px"]) if allt else {"px": 0, "t": ""}
