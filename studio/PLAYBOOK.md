@@ -1,7 +1,7 @@
 # Rupee Mechanics — Studio PLAYBOOK
 
 The studio's working memory. Per-reel agents read this file, `references/index.json` and at most 2 sheets — nothing else from memory.
-Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4` disagree, the golden reel wins.
+Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** (type, calm surfaces, motion quality, no hard cuts). For **structure and ideas** the editor's taste and retention win: golden is one way to tell a story, not the only one (editor, 2026-10-19).
 
 **Evidence tags** `[+n −m: sources]`. Sources: `G` = golden v3 · `C` = v1→v3 contrast (`golden/contrast-v1-vs-v3.jpg`, `golden/metrics.json`) · `S` = MOTION-SYSTEM spec · `<slug>` = a rated reel · `ref:<id>` = a reference card.
 **Status:** Firm = ≥2 confirmations, 0 contradictions. Provisional = 1 confirmation. Demoted = contradicted (kept one line, with the reason). Learner keeps this ≤150 lines.
@@ -9,9 +9,11 @@ Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4`
 ## Policy (owner-set — not evidence-weighted, never demoted)
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING. A stamped preview is never published.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad). Only voiced renders are published.
-- P4 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme. Golden's blue values (F4, F8, F17, F25, V3, V9) describe the **launch** theme; other themes keep the same structure with their own tokens.
-- P5 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic. The serif is allowed in captions only (F7 still holds for shots). Camera `moves` (punch / whip / pull / push) are allowed over F13's one-move-per-shot, ≤8 per reel.
-- P3 Director uses only shot types and objects that exist in `engine/`. A missing object → `PhotoHero` + an object request in `studio/requests.md`. No improvising.
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme. Golden's blue values (F4, F8, F17, F25, V3, V9) describe the **launch** theme; other themes keep the same structure with their own tokens.
+- P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic. The serif is allowed in captions only (F7 still holds for shots). Camera `moves` (punch / whip / pull / push) are allowed over F13's one-move-per-shot, ≤8 per reel.
+- P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high"). Published reel-local shots are promoted into the library by the learner.
+- P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off. B-roll (people, products, places) is part of every reel, not a garnish.
+- P11 Fresh every reel: never reuse the previous reels' signature device or shot order (the audit's Freshness check compares shot sequences); a story's variants must differ from each other as much as from other stories.
 - P4 Assets: logos SVG or ≥800px; photos ≥1200px on the short side. A fetch that fails → name it and stop. Never a placeholder.
 - P5 Fresh hero visuals every reel; never reuse a previous reel's hero asset (asset ledger enforces it).
 - P6 Every figure on screen is a `prices:` reference or has two sources in notes. Never typed.

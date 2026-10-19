@@ -241,6 +241,20 @@ def audit(slug, video=None):
             multi.append((t, [x["t"] for x in fr if x["px"] >= T["display_px"] and x["o"] > 0.95][:3]))
     check("One display size per frame", not multi, f"{len(multi)} frame(s)" + (f", first {multi[0][0]}s: {multi[0][1]}" if multi else ""), f"≤ {T['max_display_sizes_per_frame']} size ≥ {T['display_px']}px")
 
+    # freshness (P11): this reel's shot order vs every other reel's — a re-skin of an earlier reel fails
+    import difflib
+    mine = [x["type"] for x in tl["shots"]]
+    based = (json.loads((reel / "shotlist.json").read_text()).get("basedOn") if (reel / "shotlist.json").exists() else None)
+    sims = []
+    for f in sorted((ROOT / "studio/reels").glob("*/build/timeline.json")):
+        other = f.parent.parent.name
+        if other in (tl["slug"], based) or other.startswith("_"):
+            continue
+        sims.append((round(difflib.SequenceMatcher(None, mine, [x["type"] for x in json.loads(f.read_text())["shots"]]).ratio(), 2), other))
+    top = max(sims) if sims else (0, "—")
+    own = len(tl.get("localShots", []))
+    check("Freshness", top[0] <= T.get("max_sequence_similarity", 0.6), f"closest {top[1]} {top[0]} · {own} reel-own shot(s) · {len(tl.get('broll', []))} B-roll cutaway(s)", f"shot order ≤ {T.get('max_sequence_similarity', 0.6)} similar to any other reel")
+
     fig_rows = []
     for f in figs:
         sp = spoken_number(clock, f["t"])
