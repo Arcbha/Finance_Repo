@@ -1,0 +1,133 @@
+{
+ "engine": "ingest v1",
+ "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap \u22641.5s) \u2014 one reel; /consolidate refits on exemplars",
+ "duration_s": 10.7,
+ "analysed_s": 10.7,
+ "fps": 60.0,
+ "width": 1920,
+ "height": 1080,
+ "aspect": "16:9",
+ "truncated": false,
+ "pan_frames_pct": 15.0,
+ "direction_reversals_per_s": 0.37,
+ "mean_motion": 7.27,
+ "still_frames_pct": 17.0,
+ "hard_cuts": 1,
+ "cut_times_s": [
+  8.75
+ ],
+ "avg_shot_s": 5.35,
+ "content_events": 24,
+ "events_per_s": 2.24,
+ "max_gap_between_events_s": 1.32,
+ "median_gap_s": 0.37,
+ "event_times_s": [
+  0.03,
+  0.32,
+  0.52,
+  0.95,
+  1.27,
+  1.97,
+  2.35,
+  2.93,
+  3.15,
+  3.68,
+  4.03,
+  4.4,
+  4.63,
+  5.62,
+  6.2,
+  6.68,
+  6.98,
+  7.52,
+  7.98,
+  8.18,
+  8.42,
+  8.88,
+  9.12,
+  9.38
+ ],
+ "push_in_pct_per_s": -3.19,
+ "per_second": [
+  {
+   "t": 0,
+   "motion": 5.84,
+   "pan": 0.0,
+   "zoom_pct_s": -10.5,
+   "events": 4
+  },
+  {
+   "t": 1,
+   "motion": 9.72,
+   "pan": 0.02,
+   "zoom_pct_s": 24.2,
+   "events": 2
+  },
+  {
+   "t": 2,
+   "motion": 7.57,
+   "pan": 0.25,
+   "zoom_pct_s": -33.9,
+   "events": 2
+  },
+  {
+   "t": 3,
+   "motion": 2.32,
+   "pan": 0.17,
+   "zoom_pct_s": -6.5,
+   "events": 2
+  },
+  {
+   "t": 4,
+   "motion": 9.74,
+   "pan": 0.5,
+   "zoom_pct_s": -7.0,
+   "events": 3
+  },
+  {
+   "t": 5,
+   "motion": 3.48,
+   "pan": 0.27,
+   "zoom_pct_s": 23.6,
+   "events": 1
+  },
+  {
+   "t": 6,
+   "motion": 8.31,
+   "pan": 0.03,
+   "zoom_pct_s": -0.7,
+   "events": 3
+  },
+  {
+   "t": 7,
+   "motion": 18.07,
+   "pan": 0.17,
+   "zoom_pct_s": -1.6,
+   "events": 2
+  },
+  {
+   "t": 8,
+   "motion": 10.65,
+   "pan": 0.02,
+   "zoom_pct_s": -5.2,
+   "events": 3
+  },
+  {
+   "t": 9,
+   "motion": 1.96,
+   "pan": 0.18,
+   "zoom_pct_s": -3.3,
+   "events": 2
+  },
+  {
+   "t": 10,
+   "motion": 0.0,
+   "pan": 0.0,
+   "zoom_pct_s": -0.0,
+   "events": 0
+  }
+ ],
+ "sha256": "3eeac59f6b5436f99cd1bc0337467bbc1e329bed07b981cdf8ffc9edde334785",
+ "measured": "2026-10-19T08:16:58+00:00",
+ "clip_start_s": 0.0
+}
