@@ -80,14 +80,7 @@
  },
  "captionStyle": "play",
  "figureKeys": false,
- "ghosts": [
-  {
-   "word": "EVER",
-   "in": 5.351,
-   "out": 6.376,
-   "band": true
-  }
- ],
+ "ghosts": [],
  "moves": [
   {
    "kind": "punch",
@@ -110,15 +103,9 @@
   },
   {
    "kind": "punch",
-   "at": 12.771,
+   "at": 11.801,
    "amt": 0.12,
    "dur": 0.8
-  },
-  {
-   "kind": "push",
-   "at": 17.393,
-   "amt": 0.1,
-   "dur": 2.2
   },
   {
    "kind": "whip",
@@ -335,7 +322,7 @@
    },
    "at": {
     "in": 21.68,
-    "label": 22.463
+    "label": 22.204
    }
   },
   {

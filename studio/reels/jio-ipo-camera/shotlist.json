@@ -4,9 +4,7 @@
  "theme": "noir",
  "captions": {
   "style": "play",
-  "ghosts": [
-   {"word": "EVER", "band": true}
-  ]
+  "ghosts": []
  },
  "moves": [
   {"kind": "punch", "at": "word:rupees", "amt": 0.14, "dur": 0.9},
