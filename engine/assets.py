@@ -54,7 +54,7 @@ def get(url, binary=True, tries=3):
             if e.code == 429:
                 raise Fail(f"{urllib.parse.urlparse(url).netloc} is rate-limiting this machine (HTTP 429, retry after {ra}s) — run again in a few minutes") from None
             raise Fail(f"{url} → HTTP {e.code}") from None
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, OSError, __import__("http.client").client.HTTPException) as e:  # incl. dropped connections
             if i < tries - 1:
                 time.sleep(3 * (i + 1)); continue
             raise Fail(f"{url} → {getattr(e, 'reason', e)}") from None

@@ -8,7 +8,7 @@ E.shot('SplitFigure', ctx => {
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 4;
   const fromBlur = ctx.in === 'focusPull' || ctx.in === undefined;
   const n = Math.max(2, Math.min(6, p.chips || 4));
-  const ca = at.chips || [at.split + 0.2];
+  const ca = at.chips == null ? [at.split + 0.2] : E.arr(at.chips);
   const chipT = [...Array(n)].map((_, i) => ca.length >= n ? ca[i] : ca[0] + i * 0.14);
   const S = at.split, ST = at.settle;
   // the total is sized so it fits the content column even with its digits spread apart

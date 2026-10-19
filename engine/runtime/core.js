@@ -14,6 +14,8 @@ const MINUS = '−';   // minus sign for figures
 Object.assign(E, { $, clamp, lerp, P, eOut, eIO, eExpIn, eBack, css, show, AX, AY, esc });
 
 E.shot = (name, factory) => { E.shots[name] = factory };
+// list anchors (letters, digits, tags, label, values…) may come as one word or several
+E.arr = v => v == null ? [] : [].concat(v);
 E.object = (name, def) => { E.objects[name] = def };
 // html → first element
 E.el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild };
@@ -33,10 +35,12 @@ E.blurIn = (el, t, t0, d = .32, dy = 24) => { const k = eOut(P(t, t0, t0 + d)); 
 // k = count-up progress 0..1; counts towards the rounded figure so the last frame equals what is said
 E.fig = (s, k = 1, dp = 1) => (s.pct < 0 ? MINUS : s.pct > 0 ? '+' : '') + (+Math.abs(s.pct).toFixed(dp) * k).toFixed(dp) + '%';
 E.money = (v, cur) => (cur === 'INR' ? '₹' : cur === 'USD' ? '$' : '') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-E.tone = s => s.pct < 0 ? 'loss' : 'gain';
+E.tone = s => s.pct === undefined ? 'ink' : s.pct < 0 ? 'loss' : 'gain';
+// prices: refs carry pct (a move); figures: refs carry value (an amount, a share, a %)
+E.figAny = (v, k = 1) => v.pct !== undefined ? E.fig(v, k) : E.figText(v, k);
 // figures:KEY values (revenue, payout…) — ₹ with Indian grouping, $ with Western; k = count-up progress 0..1
 E.figText = (f, k = 1) => {
-  const inr = f.currency === 'INR', dp = f.dp ?? (Math.abs(f.value) < 100 ? 1 : 0);
+  const inr = f.currency === 'INR', dp = f.dp ?? (Number.isInteger(f.value) || Math.abs(f.value) >= 100 ? 0 : 1);
   const v = (+(f.value * k).toFixed(dp)).toLocaleString(inr ? 'en-IN' : 'en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
   const sym = inr ? '₹' : f.currency === 'USD' ? '$' : '';
   return f.unit === '%' ? `${v}%` : `${sym}${v}${f.unit ? ' ' + f.unit : ''}`;

@@ -1,6 +1,6 @@
 ---
 name: director
-description: Turns a news story in news/inbox/<slug> into a studio reel plan. Phase A — facts, two-source prices, script.md, assets.json, notes.md (then STOP for the editor's approval). Phase B (visual) — shotlist.json on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
+description: Turns a news story in news/inbox/<slug> into a studio reel plan. Phase A — facts, two-source prices, script.md, assets.json, notes.md (then the automatic script check). Phase B (visual) — shotlist.json on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
 model: opus
 ---
@@ -24,7 +24,7 @@ The reference cards and PLAYBOOK are the **framework**: pace (a content event ev
 - **Copy.** Card titles, tags, chips and captions are writing. Make them short, concrete and surprising.
 Explain the angle, the visual idea and the signature moment in `notes.md` in 3 lines, and show them at the gate.
 
-## Phase A — script (ends with a STOP)
+## Phase A — script
 0. **Read the article itself.** WebFetch the `url` in `meta.json`. Use the screenshots only as backup, or for the headline crop if the page is blocked. Honour the editor's `notes` in `meta.json`.
 1. **Facts.** From the screenshots: company, ticker, claim, dated events, figures. No figure goes on screen that only the screenshot asserts.
 2. **Prices.** For each listed company in a price beat: read the window endpoints (first date + reaction date) on NSE India (`.NS` on Yahoo Finance; for non-Indian listings, the home exchange) **and** Yahoo Finance, plus the benchmark (^NSEI, ^IXIC …). Write `studio/reels/<slug>/prices.json` in this shape:
@@ -37,7 +37,7 @@ Explain the angle, the visual idea and the signature moment in `notes.md` in 3 l
    - Length: 22–32 s spoken (≈ 65–95 words). The hardest figure comes in the first sentence.
    - Write each line so it can own one shot. Plan which shot each line gets; that plan goes in `notes.md`.
 6. **Assets.** `studio/reels/<slug>/assets.json`: `{"article": url, "logos": [...], "photos": [{"id","query"|"person"|"url","cutout"}]}`. Choose real, fresh visuals: the company mark, a counterparty mark, a person or a product. Never reuse another reel's hero.
-7. **STOP.** Return: the narration block, one line per unsourced or uncertain item, and the planned shot per line. Do not run VO and do not write the shot list.
+7. **Return** (the orchestrator runs `engine/script_check.py` next; there is no editor approval): the narration block, one line per unsourced or uncertain item **with the assumption you made**, and the planned shot per line. Every number the voice says must be in prices.json or listed with its source in notes.md. Don't run VO and don't write the shot list.
 
 ## Phase B — shot list
 Two variants, named by the caller:

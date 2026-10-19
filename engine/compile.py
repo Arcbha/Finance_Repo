@@ -188,7 +188,7 @@ def compile_reel(arg, final=False):
         for k in spec["props"]:
             if k not in props:
                 raise CompileError(f"shot {i} {typ}: missing prop '{k}'")
-        if "objectProp" in spec and props.get(spec["objectProp"]) not in man["objects"]:
+        if "objectProp" in spec and (spec["objectProp"] in props or spec["objectProp"] in spec["props"]) and props.get(spec["objectProp"]) not in man["objects"]:
             raise CompileError(f"shot {i} {typ}: object '{props.get(spec['objectProp'])}' not in the object library {man['objects']} — use PhotoHero + a request")
         anc = s.get("anchors", {})
         for k in spec["anchors"]:
@@ -224,6 +224,12 @@ def compile_reel(arg, final=False):
                 raise CompileError(f"shot {i} SplitFigure: chips must be 2–6, got {props['chips']}")
             if props.get("exact") and abs(props["part"]["value"] * props["chips"] - props["total"]["value"]) > 0.01 * abs(props["total"]["value"]):
                 raise CompileError(f"shot {i} SplitFigure: {props['chips']} × {props['part']['value']} ≠ {props['total']['value']} (exact: true)")
+        if typ == "FieldFigure":
+            vs = at["values"] if isinstance(at["values"], list) else [at["values"]]
+            if not (1 <= len(props["steps"]) <= 3 and len(vs) == len(props["steps"])):
+                raise CompileError(f"shot {i} FieldFigure: 1–3 steps, one values anchor per step")
+        if typ == "NumberStack" and not (len(props["rows"]) == len(at["values"] if isinstance(at["values"], list) else [at["values"]]) == len(at["valuesEnd"] if isinstance(at["valuesEnd"], list) else [at["valuesEnd"]])):
+            raise CompileError(f"shot {i} NumberStack: rows, values and valuesEnd need one entry each per row ({len(props['rows'])} rows)")
         if typ == "NumberStack" and not (2 <= len(props["rows"]) <= 3):
             raise CompileError(f"shot {i} NumberStack: 2–3 rows, got {len(props['rows'])}")
         shots.append({"type": typ, "in": s.get("in"), "props": props, "at": at})

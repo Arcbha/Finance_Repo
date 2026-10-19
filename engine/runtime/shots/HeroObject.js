@@ -9,8 +9,8 @@ E.shot('HeroObject', ctx => {
   const N = ctx.next ? ctx.next.at.in : A0 + 4, dive = ctx.next && ctx.next.in === 'dive', D = N - 0.25;
   const x0 = pr.x + pr.w - 136, y0 = pr.y + 160;
   // digits: one group per anchor, the first anchor carries the extra characters ("20" on "twenty")
-  const dg = [...(p.digits || '')], na = (at.digits || []).length, extra = Math.max(0, dg.length - na);
-  const times = []; (at.digits || []).forEach((a, i) => { const k = i === 0 ? extra + 1 : 1; for (let j = 0; j < k; j++) times.push(a + j * 0.06) });
+  const dg = [...(p.digits || '')], DG = E.arr(at.digits), na = DG.length, extra = Math.max(0, dg.length - na);
+  const times = []; DG.forEach((a, i) => { const k = i === 0 ? extra + 1 : 1; for (let j = 0; j < k; j++) times.push(a + j * 0.06) });
   const obj = E.objects[p.object].hero(ctx.uid);
   let lbl, yr, ys;
   return {

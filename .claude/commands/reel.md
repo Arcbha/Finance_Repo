@@ -1,6 +1,6 @@
 ---
-description: Studio reel — news/inbox/<slug> → script (your approval) → visual preview on free estimated timings → audit + critic. Voice comes later with "/reel <slug> voice".
-argument-hint: <slug> [approve | voice]
+description: Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. Voice comes later with "/reel <slug> voice".
+argument-hint: <slug> [voice]
 ---
 Studio reel **$1** (HTML engine; spec `golden/MOTION-SYSTEM.md`). You orchestrate: you run the agents and engine commands, and show the editor only what the gates need. Never write the script, the shot list or the critique yourself.
 
@@ -13,7 +13,7 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 | State on disk | Stage |
 |---|---|
 | no `script.md` | A |
-| `script.md` has `Status: draft` | GATE (or B if `$2` is `approve`, or the editor just wrote "approved"/"go") |
+| `script.md` has `Status: draft` | B |
 | `Status: approved`, no `timings.json` (or script newer than it) | B |
 | estimated timings, no `shotlist.json` | C |
 | `shotlist.json`, no `renders/$1.mp4` (or shotlist newer than it) | D |
@@ -22,13 +22,12 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 
 **A — plan.** `mkdir -p studio/reels/$1`. Run the **director** agent: "Phase A for $1". Then `python3 engine/assets.py $1`. If an asset fails, keep its message for the gate; never substitute.
 
-**GATE — script approval.** Show, and nothing else:
-1. The narration block from `script.md`.
-2. The director's open questions (one line each) and its planned shot per line.
-3. `studio/reels/$1/assets/contact.jpg`: view it, and send the file to the editor if this client can; otherwise give its path. List any failed fetches verbatim.
-Then stop. Edits → apply them to `script.md`, re-run assets if the asset list changed, show the gate again. "approved"/"go" → set `Status: approved` → B.
+**No approval stop.** The editor doesn't approve scripts; the checks in B do. The script is shown with the preview in F.
 
-**B — free timings.** `npm run vo -- $1 --studio --estimate`. This makes no API call and spends no credits.
+**B — free timings + script check.** `npm run vo -- $1 --studio --estimate` (no API call, no credits), then `python3 engine/script_check.py $1`.
+- ✓ → set `Status: approved` → C.
+- ✗ → send the failure lines verbatim to the **director** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
+- Assets: if `engine/assets.py` reported failures in A, re-run it here. Wikimedia rate limits clear in minutes. If a failure persists after one retry, stop and name it (never substitute).
 
 **C — shot list.** Run the **director** agent: "Phase B (visual) for $1". It must end with a ✓ from `python3 engine/compile.py $1`.
 
@@ -43,6 +42,8 @@ Then stop. Edits → apply them to `script.md`, re-run assets if the asset list 
 **F — report.**
 ```
 $1 · visual preview (estimated timing) · <duration>s · render <s>s · audit PASS|FAIL · critic <verdict> after <n> loop(s)
+script: <the narration block> · angle / visual idea / signature moment (3 lines from notes.md)
+decisions taken without you: <the director's open questions and what was assumed, one line each>
 preview: studio/reels/$1/renders/$1.mp4
 open issues: … (or none)
 tokens: director <k> · builder <k> · critic <k> · total <k>

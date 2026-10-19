@@ -7,7 +7,7 @@ Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4`
 **Status:** Firm = ≥2 confirmations, 0 contradictions. Provisional = 1 confirmation. Demoted = contradicted (kept one line, with the reason). Learner keeps this ≤150 lines.
 
 ## Policy (owner-set — not evidence-weighted, never demoted)
-- P1 Visuals first: after script approval the reel is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING. A stamped preview is never published.
+- P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING. A stamped preview is never published.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad). Only voiced renders are published.
 - P3 Director uses only shot types and objects that exist in `engine/`. A missing object → `PhotoHero` + an object request in `studio/requests.md`. No improvising.
 - P4 Assets: logos SVG or ≥800px; photos ≥1200px on the short side. A fetch that fails → name it and stop. Never a placeholder.
@@ -67,6 +67,7 @@ Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4`
 | Two linked facts | StatCard + LinkLine + EntityCard |
 | Product / technology / asset | HeroObject → InsideObject (the one dive) · otherwise PhotoHero |
 | Results / guidance / deal terms | NumberStack (2–3 figures, YoY, gain/loss tone) |
+| The run of numbers that matters most (once per reel) | FieldFigure — mid-reel blue grid interlude; carries most of a reel's motion energy (jio-ipo: 1.03 → 2.23) |
 | Dividend / bonus / split / payout per holder | SplitFigure (total → share chips) |
 | Proof of news | HeadlineProof (every reel) |
 | Price vs benchmark | SearchToChart |

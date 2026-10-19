@@ -101,22 +101,36 @@ async def dom_scan(reel, times, figure_checks):
 
 
 # ------------------------------------------------------------------ figures
+def fig_digits(v):
+    """what the screen must show for a figure: a price move's |%|, or an amount's value (no thousands separators)"""
+    if "pct" in v:
+        return f"{abs(v['pct']):.1f}"
+    dp = v.get("dp", 0 if float(v["value"]).is_integer() or abs(v["value"]) >= 100 else 1)
+    return f"{v['value']:.{dp}f}"
+
+
 def figure_checks(tl):
     """Every figure with a landing time: what the screen must show, from prices.json / figures."""
     out = []
     for s in tl["shots"]:
         p, at = s["props"], s["at"]
         if s["type"] == "OpeningFigure":
-            out.append({"shot": s["type"], "t": at["valueEnd"], "digits": f"{abs(p['value']['pct']):.1f}"})
+            out.append({"shot": s["type"], "t": at["valueEnd"], "digits": fig_digits(p["value"])})
+        if s["type"] == "StatCard" and s.get("in") != "morph":
+            out.append({"shot": s["type"], "t": at["in"] + 1.1, "digits": fig_digits(p["value"])})
         if s["type"] == "SearchToChart":
             for k, ser in zip(("bar1End", "bar2End"), p["series"]):
                 out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
+        if s["type"] == "FieldFigure":
+            ends = at["valuesEnd"] if isinstance(at["valuesEnd"], list) else [at["valuesEnd"]]
+            for st, te in zip(p["steps"], ends):
+                out.append({"shot": s["type"], "t": te - 0.1, "digits": fig_digits(st["value"])})   # figures hand over fast here; check as each lands
         if s["type"] == "SplitFigure":
-            f = p["total"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+            f = p["total"]; dp = f.get("dp", 0 if float(f["value"]).is_integer() or abs(f["value"]) >= 100 else 1)
             out.append({"shot": s["type"], "t": at["totalEnd"], "digits": f"{f['value']:.{dp}f}"})
         if s["type"] == "NumberStack":
             for r, te in zip(p["rows"], at["valuesEnd"]):
-                f = r["value"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+                f = r["value"]; dp = f.get("dp", 0 if float(f["value"]).is_integer() or abs(f["value"]) >= 100 else 1)
                 out.append({"shot": s["type"], "t": te, "digits": f"{f['value']:.{dp}f}"})
     return out
 
@@ -124,10 +138,10 @@ def figure_checks(tl):
 def spoken_number(clock, t, window=1.0):
     best = None
     for w in clock.words:
-        if re.fullmatch(r"\d+(\.\d+)?", w["w"]) and abs(w["end"] - t) <= window:
+        if re.fullmatch(r"\d[\d,]*(\.\d+)?", w["w"]) and abs(w["end"] - t) <= window:
             if best is None or abs(w["end"] - t) < abs(best["end"] - t):
                 best = w
-    return best["w"] if best else None
+    return best["w"].replace(",", "") if best else None
 
 
 # ------------------------------------------------------------------ comparison sheet
