@@ -1,0 +1,54 @@
+# RM Inbox: turns references/queue items (links or uploads) into references/inbox/<id>.mp4 via Git LFS.
+# This Action is the only path that writes videos into references/inbox (API commits bypass LFS).
+name: inbox
+on:
+  push:
+    paths: ['references/queue/**']
+  workflow_dispatch:
+concurrency:
+  group: inbox-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'          # rebase on a race must not download existing videos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # branch tip, not the triggering commit — a queued run sees later items too
+          fetch-depth: 1
+          lfs: false                    # never download existing videos; new ones are uploaded on push
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q --upgrade yt-dlp
+          git lfs install --local
+          if [ -f engine/ingest.py ] && [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
+      - name: Download / move queue items
+        env: { INBOX_DONE: /tmp/inbox-done.txt }
+        run: python scripts/inbox.py
+      - name: Measure new references (mechanical ingest — techniques wait for /study)
+        if: hashFiles('engine/ingest.py') != ''
+        run: |
+          while read -r id; do
+            [ -n "$id" ] && python engine/ingest.py --mechanical "references/inbox/$id.mp4" || echo "::warning::ingest failed for $id"
+          done < /tmp/inbox-done.txt
+      - name: Commit (LFS) and push
+        run: |
+          git config user.name  "rm-inbox[bot]"
+          git config user.email "rm-inbox-bot@users.noreply.github.com"
+          git add -A references/queue references/inbox references/cards references/index.json 2>/dev/null || git add -A references
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "inbox: $(wc -l < /tmp/inbox-done.txt | tr -d ' ') downloaded$( ls references/queue/*.error.txt >/dev/null 2>&1 && echo ', see queue errors')"
+          for i in 1 2 3 4; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            git pull -q --rebase origin ${{ github.ref_name }}
+            sleep $((i*3))
+          done
+          exit 1

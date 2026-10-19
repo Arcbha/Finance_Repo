@@ -16,3 +16,7 @@
 - **Phase 2 — Pilot reel #1:** a real news story end to end in OpenCode (/new-reel → /script → /vo → /storyboard → /build → user reviews in Remotion Studio on port 3000 → /audio → /render → /audit). Claude Code fixes whatever the OpenCode agents can't.
 - **Phase 3 — Reels 2–5:** one reel per OpenCode session. Every new failure goes into error-log.md and the audit. After reel 5: review OpenRouter spend per reel and per agent, and quality against the design system; decide on model swaps or a flat-rate coding plan.
 - **Phase 4 — Steady state:** short weekly maintenance session. Fix recurring issues, improve components, update model IDs and prices.
+
+## Studio build (in progress)
+
+Stages, in build order: 1 folders/memory ✓ → Inbox site → 4 ingest → 2 engine (CXMT acceptance: mean SSIM ≥0.95, no frame <0.85) → 2b PhotoHero + NumberStack → 5 style-audit → 3 assets → 6 agents → 7 commands. Merge to `main` after Stage 2 passes and the user has seen the sheet.
