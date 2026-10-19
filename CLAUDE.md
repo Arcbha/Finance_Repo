@@ -17,6 +17,6 @@
 - **Phase 3 — Reels 2–5:** one reel per OpenCode session. Every new failure goes into error-log.md and the audit. After reel 5: review OpenRouter spend per reel and per agent, and quality against the design system; decide on model swaps or a flat-rate coding plan.
 - **Phase 4 — Steady state:** short weekly maintenance session. Fix recurring issues, improve components, update model IDs and prices.
 
-## Studio build (in progress)
+## Studio build (complete — next: first real reel via /reel)
 
-Stages, in build order: 1 folders/memory ✓ → Inbox site ✓ → 4 ingest ✓ → 2 engine ✓ (CXMT SSIM 0.9935) → 2b PhotoHero + NumberStack ✓ → 5 style-audit ✓ → 3 assets ✓ → 6 agents ✓ (.claude/agents: studier, director, builder, critic, learner) → 7 commands. Git: the user's standing instruction (2026-10-19) — open a PR from the claude/ branch and **merge it into `main` yourself, without waiting**; the codespace, RM Inbox and the inbox Action all run from `main`.
+Stages, in build order: 1 folders/memory ✓ → Inbox site ✓ → 4 ingest ✓ → 2 engine ✓ (CXMT SSIM 0.9935) → 2b PhotoHero + NumberStack ✓ → 5 style-audit ✓ → 3 assets ✓ → 6 agents ✓ (.claude/agents: studier, director, builder, critic, learner) → 7 commands ✓ (/study /reel /critique /rate /consolidate). Git: the user's standing instruction (2026-10-19) — open a PR from the claude/ branch and **merge it into `main` yourself, without waiting**; the codespace, RM Inbox and the inbox Action all run from `main`.
