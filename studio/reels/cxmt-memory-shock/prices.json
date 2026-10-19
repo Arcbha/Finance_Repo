@@ -1,0 +1,15 @@
+{
+  "readAt": "2026-10-13",
+  "currency": "USD",
+  "corporateActions": "none in window — Yahoo adjclose equals close on every point",
+  "series": {
+    "MU":    { "display": "MU",     "points": [ { "date": "2026-10-09", "close": 1029.00 }, { "date": "2026-10-12", "close": 989.04 } ] },
+    "^IXIC": { "display": "Nasdaq", "points": [ { "date": "2026-10-09", "close": 27366.17 }, { "date": "2026-10-12", "close": 27245.90 } ] }
+  },
+  "checks": [
+    { "symbol": "MU", "date": "2026-10-09", "nse": 1029.00, "yahoo": 1029.00, "note": "nse = home exchange (Nasdaq API)" },
+    { "symbol": "MU", "date": "2026-10-12", "nse": 989.04, "yahoo": 989.04 },
+    { "symbol": "^IXIC", "date": "2026-10-09", "nse": 27366.17, "yahoo": 27366.17 },
+    { "symbol": "^IXIC", "date": "2026-10-12", "nse": 27245.90, "yahoo": 27245.90 }
+  ]
+}

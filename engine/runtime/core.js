@@ -1,0 +1,66 @@
+// Engine core: time helpers, eases, camera, blur-in, blue field, cursor, captions.
+// Every shot module (shots/*.js) registers with E.shot(); main.js builds scenes from build/timeline.json.
+'use strict';
+const E = window.E = { shots: {}, objects: {}, frame: {}, cursorSegs: [], fast: [], events: [], capModes: [] };
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, P = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3), eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eExpIn = x => x <= 0 ? 0 : Math.pow(2, 10 * x - 10);
+const eBack = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }; // single gentle overshoot
+const css = (el, o) => { for (const k in o) el.style[k] = o[k] };
+const show = (el, on) => el.style.display = on ? 'block' : 'none';
+const AX = 478, AY = 860; // optical centre
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MINUS = '−';   // minus sign for figures
+Object.assign(E, { $, clamp, lerp, P, eOut, eIO, eExpIn, eBack, css, show, AX, AY, esc });
+
+E.shot = (name, factory) => { E.shots[name] = factory };
+E.object = (name, def) => { E.objects[name] = def };
+// html → first element
+E.el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild };
+
+// one deliberate move per shot: piecewise ease-in-out between keys (zoom in log space)
+E.cam = (K, t) => {
+  if (t <= K[0][0]) return K[0].slice(1); if (t >= K[K.length - 1][0]) return K[K.length - 1].slice(1);
+  let i = 0; while (K[i + 1][0] < t) i++; const a = K[i], b = K[i + 1], u = eIO((t - a[0]) / (b[0] - a[0]));
+  return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u))];
+};
+E.setCam = (el, c) => el.style.transform = `translate(${AX}px,${AY}px) scale(${c[2]}) translate(${-c[0]}px,${-c[1]}px)`;
+E.toScr = (c, x, y) => [(x - c[0]) * c[2] + AX, (y - c[1]) * c[2] + AY];
+// element enters from soft focus
+E.blurIn = (el, t, t0, d = .32, dy = 24) => { const k = eOut(P(t, t0, t0 + d)); css(el, { opacity: k, filter: `blur(${(1 - k) * 14}px)`, transform: `translateY(${(1 - k) * dy}px)` }) };
+
+// figures — always computed from prices.json series, never typed
+// k = count-up progress 0..1; counts towards the rounded figure so the last frame equals what is said
+E.fig = (s, k = 1, dp = 1) => (s.pct < 0 ? MINUS : s.pct > 0 ? '+' : '') + (+Math.abs(s.pct).toFixed(dp) * k).toFixed(dp) + '%';
+E.money = (v, cur) => (cur === 'INR' ? '₹' : cur === 'USD' ? '$' : '') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+E.tone = s => s.pct < 0 ? 'loss' : 'gain';
+
+// ---- blue field (bookends): shots set E.frame.blue = x offset to show it this frame
+E.blueField = t => {
+  const on = E.frame.blue !== undefined && E.frame.blue !== null; show($('blue'), on); if (!on) return;
+  $('blue').style.transform = `translateX(${E.frame.blue}px)`;
+  $('bw').setAttribute('cx', 1350 + 120 * Math.sin(.4 * t)); $('bw').setAttribute('cy', 900 + 200 * Math.sin(.3 * t));
+  $('bd').setAttribute('cx', 300 + 150 * Math.sin(.35 * t + 1)); $('bd').setAttribute('cy', 1500 + 150 * Math.sin(.27 * t));
+};
+
+// ---- cursor: only where a person would actually tap. seg = [t0, t1, camFn, x0, y0, x1, y1, pressAt]
+E.cursor = t => {
+  const c = $('cursor'), r = $('ripple'); c.style.opacity = 0; r.style.opacity = 0;
+  for (const [a, b, cf, x0, y0, x1, y1, pa] of E.cursorSegs) {
+    if (t < a || t > b) continue;
+    const k = eIO(P(t, a, pa - .08)), cm = cf(t), [x, y] = E.toScr(cm, lerp(x0, x1, k), lerp(y0, y1, k));
+    css(c, { left: x + 'px', top: y + 'px', opacity: Math.min(P(t, a, a + .15), 1 - P(t, b - .15, b)), transform: `scale(${t >= pa && t < pa + .12 ? .82 : 1})` });
+    if (t >= pa && t < pa + .45) { const q = P(t, pa, pa + .45), z = 40 + q * 150; css(r, { left: (x - z / 2) + 'px', top: (y - z / 2) + 'px', width: z + 'px', height: z + 'px', opacity: (1 - q) * .8 }) }
+  }
+};
+
+// ---- captions: cues from the timeline; colour mode follows the background (shots declare blue/dark spans)
+E.captionMode = t => { for (const [a, b, m] of E.capModes) if (t >= a && t < b) return m; return 'light' };
+E.caps = t => {
+  const c = E.tl.captions.find(c => t >= c.in && t < c.out), el = $('capt'); if (!c) { el.style.opacity = 0; return } el.style.opacity = 1;
+  const mode = E.captionMode(t);
+  const col = { blue: ['#fff', '#d6e4ff', '#ffd9d6'], dark: ['#fff', '#a9c4ff', '#ff9a93'], light: ['#0d1222', '#0a5cff', '#ff3b30'] }[mode];
+  css(el, { color: col[0], textShadow: mode === 'light' ? '0 0 22px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)' : '0 2px 16px rgba(0,16,70,.35)' });
+  // *word* accent · *_word* loss · *^word* gain
+  el.innerHTML = esc(c.text).replace(/\*([\^_]?)([^*]+)\*/g, (m, f, w) => `<span style="color:${f === '_' ? col[2] : f === '^' ? (mode === 'light' ? '#1f9d6b' : '#8fe0bd') : col[1]};white-space:nowrap">${w}</span>`);
+};

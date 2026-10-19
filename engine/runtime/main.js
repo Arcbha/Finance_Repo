@@ -1,0 +1,63 @@
+// Builds scenes from build/timeline.json and exposes window.render(t), window.mb(t), window.DUR, window.EVENTS, window.ready.
+// A scene is one layer + one camera. Card-family shots (StatCard → LinkLine → EntityCard → HeroObject) continue the
+// previous scene when they come in by morph (or with no transition); everything else starts a new scene.
+'use strict';
+const JOINS = { StatCard: ['OpeningFigure'], LinkLine: ['StatCard', 'EntityCard'], EntityCard: ['LinkLine', 'StatCard'], HeroObject: ['EntityCard', 'StatCard'] };
+
+window.ready = (async () => {
+  const reel = new URLSearchParams(location.search).get('reel');
+  const tl = E.tl = await (await fetch(reel + '/build/timeline.json', { cache: 'no-store' })).json();
+  E.asset = p => reel + '/' + p;
+  window.DUR = tl.duration;
+
+  const scenes = [];
+  tl.shots.forEach((s, i) => {
+    const prev = tl.shots[i - 1];
+    const join = prev && (JOINS[s.type] || []).includes(prev.type) && (!s.in || s.in === 'morph');
+    if (!join) {
+      const layer = E.el('<div class="layer"><div class="cam"></div></div>');
+      $('scenes').appendChild(layer);
+      scenes.push({ layer, cam: layer.firstChild, shots: [], keys: [], camMods: [], fade: [] });
+    }
+    scenes[scenes.length - 1].shots.push(i);
+  });
+
+  const ctxs = [];
+  for (const sc of scenes) {
+    sc.camFn = t => { let c = sc.keys.length ? E.cam(sc.keys, t) : [478, 860, 1]; for (const m of sc.camMods) c = m(t, c); return c };
+    for (const i of sc.shots) {
+      const s = tl.shots[i], fac = E.shots[s.type];
+      if (!fac) throw new Error('unknown shot type ' + s.type);
+      const ctx = { ...s, uid: 's' + i + '_', prev: ctxs[i - 1], next: tl.shots[i + 1], scene: sc, layer: sc.layer, cam: sc.cam, camAt: t => sc.camFn(t) };
+      ctxs.push(ctx);
+      const mod = ctx.mod = fac(ctx);
+      mod.build && mod.build();
+      sc.keys.push(...(mod.keys || []));
+      sc.fade.push(...(ctx.fadeEls || []));
+      if (mod.z) sc.layer.style.zIndex = mod.z;
+      E.fast.push(...(mod.fast || [])); E.capModes.push(...(mod.capModes || [])); E.cursorSegs.push(...(mod.cursor || []));
+      E.events.push(...(mod.events || []).filter(x => typeof x === 'number'));
+    }
+    sc.keys.sort((a, b) => a[0] - b[0]);
+    const w = sc.shots.map(i => ctxs[i].mod.win);
+    sc.win = [Math.min(...w.map(x => x[0])), Math.max(...w.map(x => x[1]))];
+  }
+  window.EVENTS = [...new Set(E.events.map(x => Math.round(x * 1000) / 1000))].sort((a, b) => a - b);
+
+  window.render = t => {
+    E.frame = {};
+    for (const c of ctxs) c.mod.always && c.mod.always(t);
+    for (const sc of scenes) {
+      const on = t >= sc.win[0] && t < sc.win[1]; E.show(sc.layer, on); if (!on) continue;
+      E.setCam(sc.cam, sc.camFn(t));
+      for (const i of sc.shots) ctxs[i].mod.render(t);
+    }
+    E.blueField(t); E.cursor(t); E.caps(t);
+  };
+  window.mb = t => E.fast.some(([a, b]) => t >= a && t <= b) ? 6 : 1;
+
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.decode().catch(() => { throw new Error('image failed to load: ' + im.src) })));
+  window.render(0);
+  return true;
+})();

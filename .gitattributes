@@ -1,3 +1,4 @@
 # Reference videos live in Git LFS. Only the inbox Action writes them (API commits bypass LFS).
 references/inbox/*.mp4 filter=lfs diff=lfs merge=lfs -text
 references/cards/*/clip.mp4 filter=lfs diff=lfs merge=lfs -text
+studio/reels/*/renders/*.mp4 filter=lfs diff=lfs merge=lfs -text

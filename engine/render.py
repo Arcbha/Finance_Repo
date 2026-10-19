@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""engine/render.py — render a studio reel with headless Chromium (the golden HTML + Playwright engine).
+
+    python engine/render.py <slug> stills 3,7.5,16     → build/stills/s_03.00.png …   (fast, no motion blur)
+    python engine/render.py <slug> final [--workers N] [--fresh] [--allow-estimate]
+                                                        → build/frames/f_00000.jpg … → renders/<slug>.mp4
+
+Final renders are resumable: frames already on disk are kept, unless the timeline, engine or assets changed
+(build/frames/.key), in which case the frames are cleared. Work is split across N browser workers (default: CPU count).
+Motion blur (6 sub-frames, 0.55 shutter) only inside transition windows the shots declare.
+Visuals only — no audio is muxed.
+"""
+import argparse, asyncio, functools, hashlib, http.server, io, json, multiprocessing as mp, os, shutil, subprocess, sys, threading, time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "engine"))
+import compile as compiler  # noqa: E402
+
+FPS = 30
+SHUTTER = 0.55 / FPS  # ~200° shutter
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv.server_address[1]
+
+
+def page_url(port, reel):
+    return f"http://127.0.0.1:{port}/engine/runtime/index.html?reel=/{reel.relative_to(ROOT).as_posix()}"
+
+
+async def open_page(p, url):
+    b = await p.chromium.launch()
+    pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    await pg.goto(url)
+    try:
+        await pg.evaluate("window.ready")
+    except Exception as e:
+        raise RuntimeError(f"engine failed to start: {e} {errors}") from None
+    if errors:
+        raise RuntimeError(f"engine error: {errors}")
+    return b, pg
+
+
+async def grab(pg, t, blur=True):
+    n = int(await pg.evaluate(f"window.mb({t})")) if blur else 1
+    if n <= 1:
+        await pg.evaluate(f"window.render({t})")
+        return Image.open(io.BytesIO(await pg.screenshot(type="png"))).convert("RGB")
+    acc = None
+    for i in range(n):
+        await pg.evaluate(f"window.render({t + (i / (n - 1) - 0.5) * SHUTTER})")
+        a = np.asarray(Image.open(io.BytesIO(await pg.screenshot(type="png"))).convert("RGB"), dtype=np.float32)
+        acc = a if acc is None else acc + a
+    return Image.fromarray((acc / n).clip(0, 255).astype(np.uint8))
+
+
+def worker(args):
+    url, frames_dir, todo = args
+    from playwright.async_api import async_playwright
+
+    async def run():
+        async with async_playwright() as p:
+            b, pg = await open_page(p, url)
+            for f in todo:
+                out = frames_dir / f"f_{f:05d}.jpg"
+                if out.exists():
+                    continue
+                im = await grab(pg, f / FPS)
+                tmp = out.with_suffix(".tmp")
+                im.save(tmp, "JPEG", quality=93)
+                os.replace(tmp, out)  # atomic: a killed render never leaves a half frame
+            await b.close()
+    asyncio.run(run())
+    return len(todo)
+
+
+def content_key(reel):
+    h = hashlib.sha1()
+    for p in sorted([reel / "build/timeline.json", *(ROOT / "engine/runtime").rglob("*.js"), ROOT / "engine/runtime/index.html",
+                     *(reel / "assets").rglob("*")]):
+        if p.is_file():
+            h.update(p.name.encode()); h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def stills(reel, times, blur):
+    port = serve()
+    out = reel / "build/stills"
+    out.mkdir(parents=True, exist_ok=True)
+    from playwright.async_api import async_playwright
+
+    async def run():
+        async with async_playwright() as p:
+            b, pg = await open_page(p, page_url(port, reel))
+            paths = []
+            for t in times:
+                path = out / f"s_{t:05.2f}.png"
+                (await grab(pg, t, blur)).save(path)
+                paths.append(path)
+            await b.close()
+            return paths
+    for p in asyncio.run(run()):
+        print(p.relative_to(ROOT))
+
+
+def final(reel, tl, workers, fresh):
+    t0 = time.time()
+    frames = reel / "build/frames"
+    key = content_key(reel)
+    if fresh or not (frames / ".key").exists() or (frames / ".key").read_text() != key:
+        shutil.rmtree(frames, ignore_errors=True)
+    frames.mkdir(parents=True, exist_ok=True)
+    (frames / ".key").write_text(key)
+    for tmp in frames.glob("*.tmp"):
+        tmp.unlink()
+    total = int(round(tl["duration"] * FPS))
+    have = {int(p.stem[2:]) for p in frames.glob("f_*.jpg")}
+    todo = [f for f in range(total) if f not in have]
+    print(f"{tl['slug']}: {total} frames · {len(have)} on disk · {len(todo)} to render · {workers} workers")
+    if todo:
+        port = serve()
+        url = page_url(port, reel)
+        chunks = [todo[k::workers] for k in range(workers)]  # interleaved, so blur-heavy windows spread evenly
+        ctx = mp.get_context("spawn")
+        with ctx.Pool(workers) as pool:
+            pool.map(worker, [(url, frames, c) for c in chunks if c])
+    t1 = time.time()
+    out = reel / "renders" / f"{tl['slug']}.mp4"
+    out.parent.mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total),
+                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
+    t2 = time.time()
+    rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}
+    (reel / "build/render.json").write_text(json.dumps(rep) + "\n")
+    print(f"✓ {out.relative_to(ROOT)} · render {rep['render_s']}s + encode {rep['encode_s']}s = {rep['total_s']}s")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("mode", choices=["stills", "final"])
+    ap.add_argument("times", nargs="?", default="")
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
+    ap.add_argument("--fresh", action="store_true", help="discard frames on disk")
+    ap.add_argument("--blur", action="store_true", help="stills with motion blur")
+    ap.add_argument("--allow-estimate", action="store_true", help="final render on estimated timings (never for publishing)")
+    a = ap.parse_args()
+    try:
+        reel, tl = compiler.compile_reel(a.slug, final=a.mode == "final" and not a.allow_estimate)
+    except compiler.CompileError as e:
+        sys.exit(f"✗ {e}")
+    if a.mode == "stills":
+        stills(reel, [float(x) for x in a.times.split(",") if x], a.blur)
+    else:
+        final(reel, tl, max(1, a.workers), a.fresh)
+
+
+if __name__ == "__main__":
+    main()
