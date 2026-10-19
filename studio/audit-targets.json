@@ -1,0 +1,38 @@
+{
+ "source": "golden/metrics.json (golden v3)",
+ "pan_frames_pct_max": 25,
+ "direction_reversals_per_s_max": 1.0,
+ "mean_motion_range": [
+  2.0,
+  4.0
+ ],
+ "max_gap_between_content_events_s": 1.5,
+ "hard_cuts": 0,
+ "length_over_voice_max_s": 1.8,
+ "fonts": [
+  "Inter"
+ ],
+ "max_weight": 650,
+ "min_text_px": 20,
+ "display_px": 140,
+ "max_display_sizes_per_frame": 1,
+ "golden": {
+  "pan_frames_pct": 11,
+  "direction_reversals_per_s": 0.66,
+  "mean_motion": 2.32,
+  "duration_s": 28.9,
+  "hard_cuts": 0
+ },
+ "hard_limits": {
+  "pan_frames_pct_max": 25,
+  "direction_reversals_per_s_max": 1.0,
+  "mean_motion_range": [
+   2.0,
+   4.0
+  ],
+  "max_gap_between_content_events_s": 1.5,
+  "hard_cuts": 0,
+  "length_over_voice_max_s": 1.8
+ },
+ "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over \u00a78's 24px). display_px 140: 'one display size' = one hero size (\u00a72 hero sizes 150/170/300/330px); golden stacks a 112px entity card under a 150px figure card, so smaller display text doesn't count."
+}
