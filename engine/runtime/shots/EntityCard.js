@@ -18,7 +18,7 @@ E.shot('EntityCard', ctx => {
       card = E.el(`<div class="abs surf" style="left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px">
         <div class="abs d" style="left:42px;top:48px;font-weight:600;font-size:112px;display:flex;letter-spacing:-.03em">${groups.map(g => `<span>${E.esc(g)}</span>`).join('')}</div>
         <div class="abs" style="left:46px;top:178px;font-size:30px;color:var(--sub);font-weight:450">${E.esc(p.sub || '')}</div>
-        <div class="abs" style="left:46px;top:262px;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--blue)">${E.esc((p.tag || '').toUpperCase())}</div></div>`);
+        <div class="abs" style="left:46px;top:262px;font-weight:600;font-size:26px;letter-spacing:.12em;color:var(--accentText)">${E.esc((p.tag || '').toUpperCase())}</div></div>`);
       ls = [...card.children[0].children]; sub = card.children[1]; tag = card.children[2];
       cam.append(card);
       ctx.rect = R; ctx.camY = solo ? 860 : R.y + 140;

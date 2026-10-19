@@ -21,7 +21,7 @@ E.shot('SplitFigure', ctx => {
     return [140 + (m > 1 ? k * (560 / (m - 1)) : 280) + (up ? 0 : 60), up ? figTop - 110 - (k % 2) * 40 : figTop + FS * 1.05 + 20 + (k % 2) * 40] });
   const row = [...Array(n)].map((_, i) => { const r = Math.floor(i / per), c = i % per, cnt = Math.min(per, n - r * per);
     return [478 - (cnt * rowW + (cnt - 1) * 16) / 2 + c * (rowW + 16), 900 + r * 84] });
-  const hues = ['#0a5cff', '#1f9d6b', '#ff9f0a', '#af52de', '#ff3b30', '#5ac8fa'];
+  const hues = ['var(--accent)', '#1f9d6b', '#ff9f0a', '#af52de', '#ff3b30', '#5ac8fa'];
   let cap, fig, chips, lbl;
   return {
     win: [T, N + 0.42],
@@ -31,8 +31,8 @@ E.shot('SplitFigure', ctx => {
     build() {
       cap = E.el(`<div class="abs" style="left:0;width:956px;top:540px;text-align:center;font-size:30px;color:var(--sub);font-weight:500">${E.esc(p.caption || '')}</div>`);
       fig = E.el(`<div class="abs d" style="left:0;width:956px;top:${figTop}px;text-align:center;font-weight:500;font-size:${FS}px;white-space:nowrap"></div>`);
-      chips = chipT.map((_, i) => E.el(`<div class="abs" style="left:0;top:0;width:${rowW}px;height:64px;border-radius:32px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px 0 8px;
-        box-shadow:0 0 0 1px rgba(13,18,34,.06),0 10px 24px rgba(13,18,34,.12);font-weight:600;font-size:28px;white-space:nowrap">
+      chips = chipT.map((_, i) => E.el(`<div class="abs" style="left:0;top:0;width:${rowW}px;height:64px;border-radius:32px;background:var(--surf0);display:flex;align-items:center;gap:12px;padding:0 18px 0 8px;
+        box-shadow:0 0 0 1px rgba(var(--shadowRGB),.06),0 10px 24px rgba(var(--shadowRGB),.12);font-weight:600;font-size:28px;white-space:nowrap">
         <span style="width:48px;height:48px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff8,${hues[i % hues.length]} 70%)"></span>${E.esc(E.figText(p.part))}</div>`));
       lbl = E.el(`<div class="abs" style="left:0;width:956px;top:${900 + Math.ceil(n / per) * 84 + 10}px;text-align:center;font-size:30px;color:var(--sub);font-weight:500">${E.esc(p.partLabel || '')}</div>`);
       cam.append(cap, fig, ...chips, lbl);

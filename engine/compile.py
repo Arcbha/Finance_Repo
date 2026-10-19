@@ -168,6 +168,41 @@ def image_size(path):
         return im.size
 
 
+MOVES = {"punch": {"amt": 0.12, "dur": 0.9, "max": 0.35}, "whip": {"amt": 0.6, "dur": 0, "max": 1.2},
+         "pull": {"amt": 0.18, "dur": 1.2, "max": 0.4}, "push": {"amt": 0.08, "dur": 2.0, "max": 0.2}}
+EMPH = re.compile(r"\*([\^_]?)([^*]+)\*")
+
+
+def cue_words(c, clock):
+    """Display tokens of a caption cue → [{t, at, k, sp}]: each token lands on a spoken word inside the cue
+    (exact match first, otherwise proportionally — an alias like ₹30,213 Cr spans several spoken words). k = emphasis flag."""
+    toks, end = [], -1
+    for m in re.finditer(r"\*[\^_]?[^*]+\*|[^*\s]+", c["text"]):
+        e = EMPH.fullmatch(m.group(0))
+        if toks and m.start() == end and not e:      # punctuation glued to an emphasis ("*₹30,213 Cr*.")
+            toks[-1]["t"] += m.group(0)
+            end = m.end()
+            continue
+        end = m.end()
+        parts = (e.group(2) if e else m.group(0)).split()
+        flag = (e.group(1) or "a") if e else ""
+        for p in parts:
+            toks.append({"t": p, "k": flag, "sp": True})
+    if toks:
+        toks[-1]["sp"] = False
+    spoken = [w for w in clock.words if c["in"] - 0.05 <= w["start"] < c["out"] - 0.02]
+    n, ns, j = len(toks), len(spoken), 0
+    for i, tk in enumerate(toks):
+        hit = next((k for k in range(j, ns) if spoken[k]["w"] == norm(tk["t"])), None)
+        if hit is None:
+            hit = min(ns - 1, max(j, round(i * ns / n))) if ns else None
+        tk["at"] = spoken[hit]["start"] if hit is not None else round(c["in"] + i * 0.18, 3)
+        j = hit + 1 if hit is not None else j
+    for a, b in zip(toks, toks[1:]):          # never backwards
+        b["at"] = max(b["at"], a["at"])
+    return toks
+
+
 def compile_reel(arg, final=False):
     reel = reel_dir(arg)
     sl = json.loads((reel / "shotlist.json").read_text())
@@ -250,8 +285,54 @@ def compile_reel(arg, final=False):
     if kept:
         kept[-1]["out"] = round(end["at"]["in"] + 0.4 if end else clock.voice_end + 0.3, 3)
 
+    # theme (engine/themes.json) — every colour the shots draw comes from it
+    themes = json.loads((ENGINE / "themes.json").read_text())
+    tname = sl.get("theme", "launch")
+    if tname not in themes or tname.startswith("_"):
+        raise CompileError(f"theme '{tname}' unknown. Known: {', '.join(k for k in themes if not k.startswith('_'))}")
+    theme = {"name": tname, **themes[tname]}
+
+    # subtitle play: every cue gets its display words timed to the spoken words inside it
+    cap = sl.get("captions", {}) if isinstance(sl.get("captions"), dict) else {}
+    style = cap.get("style", "plain")
+    if style not in ("plain", "play"):
+        raise CompileError(f"captions.style '{style}' — use plain or play")
+    for c in kept:
+        c["words"] = cue_words(c, clock)
+
+    # ghost words: one huge word behind the scenes while its cue runs (max 3 per reel — they are accents, not wallpaper)
+    ghosts = []
+    for g in cap.get("ghosts", []):
+        g = {"word": g} if isinstance(g, str) else dict(g)
+        c = next((c for c in kept if any(norm(w["t"]) == norm(g["word"]) for w in c["words"])), None)
+        if not c:
+            raise CompileError(f"ghost word '{g['word']}' is not in any caption")
+        w = next(w for w in c["words"] if norm(w["t"]) == norm(g["word"]))
+        ghosts.append({"word": g.get("text", g["word"]).strip(".,!?").upper() if g.get("upper") else g.get("text", g["word"]).strip(".,!?"),
+                       "in": w["at"], "out": c["out"], "band": bool(g.get("band")), **({"y": g["y"]} if "y" in g else {})})
+    if len(ghosts) > 3:
+        raise CompileError(f"{len(ghosts)} ghost words — max 3")
+
+    # stage camera moves (punch / whip / pull / push) anchored on spoken words
+    moves = []
+    for j, m in enumerate(sl.get("moves", [])):
+        if m.get("kind") not in MOVES:
+            raise CompileError(f"move {j}: kind '{m.get('kind')}' — use {', '.join(MOVES)}")
+        at, _ = resolve(m["at"], clock, 0.0)
+        d = MOVES[m["kind"]]
+        mv = {"kind": m["kind"], "at": at, "amt": float(m.get("amt", d["amt"])), "dur": float(m.get("dur", d["dur"]))}
+        if not (0.02 <= mv["amt"] <= d["max"]):
+            raise CompileError(f"move {j} {m['kind']}: amt {mv['amt']} outside 0.02–{d['max']}")
+        for k in ("x", "y", "rot"):
+            if k in m:
+                mv[k] = m[k]
+        moves.append(mv)
+    if len(moves) > 8:
+        raise CompileError(f"{len(moves)} camera moves — max 8 (a move on every line is noise)")
+
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
-          "brand": json.loads((ENGINE / "brand.json").read_text()), "shots": shots, "captions": kept}
+          "brand": json.loads((ENGINE / "brand.json").read_text()), "theme": theme, "captionStyle": style, "figureKeys": bool(cap.get("figureKeys")), "ghosts": ghosts, "moves": moves,
+          "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")
     return reel, tl

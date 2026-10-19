@@ -41,7 +41,7 @@ def targets():
     if TARGETS.exists():
         return json.loads(TARGETS.read_text())
     g = json.loads((ROOT / "golden/metrics.json").read_text())
-    t = {"source": "golden/metrics.json (golden v3)", **HARD, "fonts": ["Inter"], "max_weight": 650,
+    t = {"source": "golden/metrics.json (golden v3)", **HARD, "fonts": ["Inter"], "caption_fonts": ["Instrument Serif"], "max_weight": 650,
          "min_text_px": 20, "display_px": 140, "max_display_sizes_per_frame": 1,
          "golden": g["golden_v3"], "hard_limits": HARD,
          "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over §8's 24px)."}
@@ -57,12 +57,13 @@ SCAN = """() => {
   for (const el of document.querySelectorAll('#stage *')) {
     const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
     if (!own) continue;
+    if (el.closest('#ghost')) continue;        // ghost words are background texture (≤30% alpha), not type
     const o = vis(el); if (o < 0.6) continue;
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > 1920 || r.right < 0 || r.left > 1080 || !r.height) continue;
     const s = getComputedStyle(el), k = el.offsetHeight ? r.height / el.offsetHeight : 1;
     const f = parseFloat(s.filter.replace(/.*blur\\(([\\d.]+)px\\).*/, '$1')) || 0;
     if (f > 2) continue;                       // mid focus-pull: not a resting frame
-    out.push({ t: own.slice(0, 40), fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2) });
+    out.push({ t: own.slice(0, 40), fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2), cap: !!el.closest('#play,#caps') });
   }
   return out;
 }"""
@@ -71,7 +72,7 @@ SCAN = """() => {
 FIGSCAN = """() => {                       // whole-element text (digits may be split into spans), captions excluded
   const out = [];
   for (const el of document.querySelectorAll('#stage *')) {
-    if (el.closest('#caps')) continue;
+    if (el.closest('#caps,#play,#ghost')) continue;
     const t = el.textContent.trim(); if (!t || t.length > 24) continue;
     let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none') { o = 0; break } o *= +s.opacity }
     if (o > 0.6) out.push(t);
@@ -216,14 +217,19 @@ def audit(slug, video=None):
     check("Mean frame-to-frame motion", lo <= m["mean_motion"] <= hi, m["mean_motion"], f"{lo}–{hi} (golden {T['golden']['mean_motion']})")
     check("Hard cuts", m["hard_cuts"] <= T["hard_cuts"], f"{m['hard_cuts']}{' at ' + ', '.join(map(str, m['cut_times_s'])) if m['hard_cuts'] else ''}", str(T["hard_cuts"]))
     end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
-    ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [0.0, end]))
+    # subtitle play: an emphasised word landing large (serif) is a content event; plain caption words are not
+    keys = [w["at"] for c in tl["captions"] for w in c.get("words", []) if tl.get("captionStyle") == "play" and w.get("k") and not any(ch.isdigit() for ch in w["t"])]
+    ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [k for k in keys if k <= end] + [0.0, end]))
     gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
     g, at = max(gaps)
     check("Longest gap between content events", g <= T["max_gap_between_content_events_s"] + 1e-6, f"{g:.2f}s (from {at:.2f}s)", f"≤ {T['max_gap_between_content_events_s']}s")
 
     allt = [x for fr in frames.values() for x in fr]
-    bad_fam = sorted({x["fam"].split(",")[0].strip("'\" ") for x in allt} - set(T["fonts"]))
-    check("Fonts", not bad_fam, ", ".join(bad_fam) or "Inter only", " / ".join(T["fonts"]))
+    # subtitle play may set its emphasised word in Instrument Serif italic — captions only, never a shot
+    fam = lambda x: x["fam"].split(",")[0].strip("'\" ")
+    bad_fam = sorted({fam(x) for x in allt if not (x.get("cap") and fam(x) in T.get("caption_fonts", []))} - set(T["fonts"]))
+    used = sorted({fam(x) for x in allt})
+    check("Fonts", not bad_fam, ", ".join(bad_fam) or " + ".join(used) + (" (captions)" if len(used) > 1 else " only"), " / ".join(T["fonts"]) + " · captions may add " + " / ".join(T.get("caption_fonts", [])))
     heavy = sorted({(x["w"], x["t"]) for x in allt if x["w"] > T["max_weight"] and len(x["t"]) > 2})
     check("Weights", not heavy, f"max {max([x['w'] for x in allt if len(x['t']) > 2] or [0])}" + (f" — {heavy[0][1]!r} at {heavy[0][0]}" if heavy else ""), f"≤ {T['max_weight']} (no Black/900; ✓-style glyphs exempt)")
     small = min(allt, key=lambda x: x["px"]) if allt else {"px": 0, "t": ""}
@@ -251,7 +257,8 @@ def audit(slug, video=None):
     rows.append({"check": "Visual comparison", "pass": None, "observed": "audit/style-sheet.jpg", "target": "critic judges: same material? same calm? one subject?"})
     res = {"slug": tl["slug"], "pass": bool(ok), "targets": T["source"], "checks": rows, "metrics": {k: v for k, v in m.items() if k != "per_second"}}
     (out / "style.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    lines = [f"STYLE AUDIT · {tl['slug']} · targets: {T['source']}"]
+    lines = [f"STYLE AUDIT · {tl['slug']} · targets: {T['source']}",
+             f"· Look: theme {tl.get('theme', {}).get('name', 'launch')} · captions {tl.get('captionStyle', 'plain')} · {len(tl.get('moves', []))} camera move(s) · {len(tl.get('ghosts', []))} ghost word(s)"]
     for r in rows:
         mark = "·" if r["pass"] is None else "✓" if r["pass"] else "✗"
         lines.append(f"{mark} {r['check']}: {r['observed']}  (target {r['target']})")

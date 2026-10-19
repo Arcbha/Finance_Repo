@@ -13,6 +13,18 @@ Format:
 ```
 
 ## Open
+### 2026-10-19 · shot · SplitFigure `chips` up to 12 (a lot that splits into its shares)
+- Needed by: jio-ipo-mix (context, "One lot: 12 shares, ₹13,428")
+- Stand-in used: NumberStack (LOT + MIN_BID rows)
+- What it should do: allow 7–12 chips (a 3×4 or 2×6 grid of small share chips) so ₹13,428 can split into 12 × ₹1,119 with `exact: true`; today compile rejects chips > 6.
+- Evidence: 1 reel (jio-ipo-mix); card x-2110086295242625024 "Total splits into share chips"
+
+### 2026-10-19 · object · ThumbRowsCounter
+- Needed by: none yet (reference technique)
+- Stand-in used: StatCard with a count
+- What it should do: a counter pill (label + count-up figure) between two thumbnail rows sliding in opposite directions; count ends on the spoken figure.
+- Evidence: 1 card (x-2112030785037594624, 4.2–5.5s)
+
 ### 2026-10-19 · shot · SlabWipe transition
 - Needed by: none yet (reference technique; F17 currently forbids hard cuts, so the director should only use it if the learner promotes it)
 - Stand-in used: focus pull / morph
@@ -26,10 +38,10 @@ Format:
 - Evidence: 1 card (x-2111659324254900224, ~3–4s)
 
 ### 2026-10-19 · shot · FlankLabel (centred mark with two flanking labels)
-- Needed by: none yet (reference technique)
+- Needed by: jio-ipo-mix (sowhat, Jio mark flanked by "Anchors · 19 Oct" | "Retail · 21–23 Oct"; stand-in PhotoHero caption + label)
 - Stand-in used: HeroObject with caption
 - What it should do: mark alone for ~0.4s, then a right-aligned and a left-aligned text block appear either side of it on the spoken words (~0.15s).
-- Evidence: 1 card (x-2111713640881778688, 0.4–0.55s)
+- Evidence: 1 card (x-2111713640881778688, 0.4–0.55s) + 1 reel (jio-ipo-mix)
 
 ### 2026-10-19 · engine · HairlineFrame backdrop
 - Needed by: none yet (reference technique)
@@ -39,5 +51,21 @@ Format:
 
 
 ## Done
+
+### 2026-10-19 · engine · Zoom punch-in / pull-out with blur, and warm canvas palette
+- Needed by: none yet (reference technique; F17 currently forbids hard cuts, F4 fixes the canvas)
+- Stand-in used: push-in (F13) + focus pull; blue-grey canvas
+- What it should do: per-shot `zoom` from/to for a punch-in or pull-out with sub-frame blur on the jump; selectable canvas palette (warm cream / espresso / burnt-orange accent) so not every reel is golden blue.
+- Evidence: 1 card (x-2112030785037594624)
+- **Done 2026-10-19**: stage `moves` punch/whip/pull/push with motion blur (play.js) + `theme` launch/ember/noir/paper (engine/themes.json).
+
+
+### 2026-10-19 · object · SubtitlePlay (two-tier caption, ghost word, word chips)
+- Needed by: none yet (reference technique)
+- Stand-in used: standard caption + chip object
+- What it should do: caption where lead words are small sans and one emphasised word is large italic serif, each landing on its spoken time (~0.2s blur-in); optional giant translucent ghost word on a colour band behind a cutout subject; optional one chip per spoken word around a framed inset.
+- Evidence: 1 card (x-2112030785037594624, 3.0–7.0s)
+- **Done 2026-10-19**: `captions.style: play` + `ghosts` (engine/runtime/play.js). Word chips not built.
+
 - 2026-10-19 · shot · SplitFigure: built (engine/runtime/shots/SplitFigure.js) — total counts, digits part on the split word, 2–6 share chips above/below, optional settle into rows; `exact: true` checks part × chips = total. Evidence: card x-2110086295242625024
 - 2026-10-19 · shot · OpeningFigure `oversize`: built — enters ~140% bleeding off both edges, eases to 300px while the figure is spoken. Evidence: card x-2110086295242625024

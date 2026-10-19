@@ -9,6 +9,8 @@ Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4`
 ## Policy (owner-set — not evidence-weighted, never demoted)
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING. A stamped preview is never published.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad). Only voiced renders are published.
+- P4 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme. Golden's blue values (F4, F8, F17, F25, V3, V9) describe the **launch** theme; other themes keep the same structure with their own tokens.
+- P5 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic. The serif is allowed in captions only (F7 still holds for shots). Camera `moves` (punch / whip / pull / push) are allowed over F13's one-move-per-shot, ≤8 per reel.
 - P3 Director uses only shot types and objects that exist in `engine/`. A missing object → `PhotoHero` + an object request in `studio/requests.md`. No improvising.
 - P4 Assets: logos SVG or ≥800px; photos ≥1200px on the short side. A fetch that fails → name it and stop. Never a placeholder.
 - P5 Fresh hero visuals every reel; never reuse a previous reel's hero asset (asset ledger enforces it).

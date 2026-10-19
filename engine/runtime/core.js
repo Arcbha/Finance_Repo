@@ -36,6 +36,8 @@ E.blurIn = (el, t, t0, d = .32, dy = 24) => { const k = eOut(P(t, t0, t0 + d)); 
 E.fig = (s, k = 1, dp = 1) => (s.pct < 0 ? MINUS : s.pct > 0 ? '+' : '') + (+Math.abs(s.pct).toFixed(dp) * k).toFixed(dp) + '%';
 E.money = (v, cur) => (cur === 'INR' ? '₹' : cur === 'USD' ? '$' : '') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 E.tone = s => s.pct === undefined ? 'ink' : s.pct < 0 ? 'loss' : 'gain';
+// theme tokens (engine/themes.json via timeline.theme); 'r,g,b' tokens as numbers
+E.rgb = k => E.T[k].split(',').map(Number);
 // prices: refs carry pct (a move); figures: refs carry value (an amount, a share, a %)
 E.figAny = (v, k = 1) => v.pct !== undefined ? E.fig(v, k) : E.figText(v, k);
 // figures:KEY values (revenue, payout…) — ₹ with Indian grouping, $ with Western; k = count-up progress 0..1
@@ -66,12 +68,15 @@ E.cursor = t => {
 };
 
 // ---- captions: cues from the timeline; colour mode follows the background (shots declare blue/dark spans)
+// style "plain" (golden): one centred line in the caption band. style "play": play.js (subtitle play).
 E.captionMode = t => { for (const [a, b, m] of E.capModes) if (t >= a && t < b) return m; return 'light' };
+// [text, accent, loss, gain] for the current background; light = the theme canvas, blue = the colour field, dark = a dark plate
+E.capCols = mode => mode === 'blue' ? E.T.capField : mode === 'dark' ? E.T.capDark : E.T.capLight;
 E.caps = t => {
+  if (E.tl.captionStyle === 'play') return E.play(t);
   const c = E.tl.captions.find(c => t >= c.in && t < c.out), el = $('capt'); if (!c) { el.style.opacity = 0; return } el.style.opacity = 1;
-  const mode = E.captionMode(t);
-  const col = { blue: ['#fff', '#d6e4ff', '#ffd9d6'], dark: ['#fff', '#a9c4ff', '#ff9a93'], light: ['#0d1222', '#0a5cff', '#ff3b30'] }[mode];
-  css(el, { color: col[0], textShadow: mode === 'light' ? '0 0 22px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)' : '0 2px 16px rgba(0,16,70,.35)' });
+  const mode = E.captionMode(t), col = E.capCols(mode);
+  css(el, { color: col[0], textShadow: mode === 'light' ? `0 0 22px rgba(${E.T.capGlow},.95),0 0 4px rgba(${E.T.capGlow},.9)` : '0 2px 16px rgba(0,16,70,.35)' });
   // *word* accent · *_word* loss · *^word* gain
-  el.innerHTML = esc(c.text).replace(/\*([\^_]?)([^*]+)\*/g, (m, f, w) => `<span style="color:${f === '_' ? col[2] : f === '^' ? (mode === 'light' ? '#1f9d6b' : '#8fe0bd') : col[1]};white-space:nowrap">${w}</span>`);
+  el.innerHTML = esc(c.text).replace(/\*([\^_]?)([^*]+)\*/g, (m, f, w) => `<span style="color:${f === '_' ? col[2] : f === '^' ? col[3] : col[1]};white-space:nowrap${!f && mode === 'light' && E.T.capMarker ? `;background:linear-gradient(transparent 55%,${E.T.accent} 55%,${E.T.accent} 92%,transparent 92%)` : ''}">${w}</span>`);
 };

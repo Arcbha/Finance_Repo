@@ -14,9 +14,9 @@ E.shot('EndBrand', ctx => {
     cursor: [[T + 0.75, T + 1.45, t => ctx.camAt(t), 600, 1320, 263, 1056, T + 1.02]],
     events: [T, T + 0.3, T + 0.55, T + 0.7, T + 1.02],
     build() {
-      wm = E.el(`<div class="abs d" style="left:138px;top:640px;color:#fff;font-weight:550;font-size:128px">${b.wordmark.map(E.esc).join('<br>')}</div>`);
-      tag = E.el(`<div class="abs" style="left:142px;top:920px;color:rgba(255,255,255,.82);font-weight:450;font-size:34px;letter-spacing:-.01em">${E.esc(b.tagline)}</div>`);
-      fol = E.el(`<div class="abs" style="left:138px;top:1010px;width:250px;height:92px;border-radius:46px;background:#fff;color:#0a5cff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:34px;box-shadow:0 14px 30px rgba(0,20,90,.25);white-space:nowrap">${E.esc(b.follow)}</div>`);
+      wm = E.el(`<div class="abs d" style="left:138px;top:640px;color:var(--onField);font-weight:550;font-size:128px">${b.wordmark.map(E.esc).join('<br>')}</div>`);
+      tag = E.el(`<div class="abs" style="left:142px;top:920px;color:rgba(var(--onFieldRGB),.82);font-weight:450;font-size:34px;letter-spacing:-.01em">${E.esc(b.tagline)}</div>`);
+      fol = E.el(`<div class="abs" style="left:138px;top:1010px;width:250px;height:92px;border-radius:46px;background:var(--onField);color:var(--field0);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:34px;box-shadow:0 14px 30px rgba(0,20,90,.25);white-space:nowrap">${E.esc(b.follow)}</div>`);
       cam.append(wm, tag, fol);
     },
     always(t) { if (t > T - 0.05) E.frame.blue = 1350 * (1 - E.eIO(E.P(t, T, T + 0.45))) },

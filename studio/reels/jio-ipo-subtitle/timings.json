@@ -1,0 +1,493 @@
+{
+  "source": "estimate",
+  "scriptHash": "e6ba07ac23b8",
+  "voiceOffset": 0.35,
+  "voiceEnd": 28.102,
+  "duration": 30.802,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 7.431
+    },
+    {
+      "id": "context",
+      "start": 7.431,
+      "end": 15.384
+    },
+    {
+      "id": "price",
+      "start": 15.384,
+      "end": 23.264
+    },
+    {
+      "id": "sowhat",
+      "start": 23.264,
+      "end": 28.602
+    },
+    {
+      "id": "end",
+      "start": 28.602,
+      "end": 30.802
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Jio *wants* ₹30,213 Cr.",
+      "start": 0.35,
+      "end": 2.187
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "Reliance's digital arm goes *public*.",
+      "start": 2.642,
+      "end": 4.81
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "India's biggest IPO, *EVER*.",
+      "start": 5.165,
+      "end": 6.812
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "It *breaks* Hyundai's 2024 record.",
+      "start": 7.551,
+      "end": 9.52
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "Yet it sells *just* 2.9% of Jio.",
+      "start": 9.925,
+      "end": 11.706
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "*One* lot: 12 shares, for ₹13,428.",
+      "start": 12.338,
+      "end": 14.799
+    },
+    {
+      "index": 6,
+      "beat": "price",
+      "text": "RIL holders get their *own* ₹2,500 Cr quota.",
+      "start": 15.504,
+      "end": 18.65
+    },
+    {
+      "index": 7,
+      "beat": "price",
+      "text": "Since the price band, RIL is *^up* 2.3%.",
+      "start": 19.097,
+      "end": 21.398
+    },
+    {
+      "index": 8,
+      "beat": "price",
+      "text": "The *Nifty*, 1.2%.",
+      "start": 21.671,
+      "end": 22.611
+    },
+    {
+      "index": 9,
+      "beat": "sowhat",
+      "text": "Anchors bid *today*.",
+      "start": 23.384,
+      "end": 24.512
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "*Retail* gets October 21 to 23.",
+      "start": 24.859,
+      "end": 28.102
+    }
+  ],
+  "words": [
+    {
+      "text": "Jio",
+      "start": 0.35,
+      "end": 0.578,
+      "clause": 0
+    },
+    {
+      "text": "wants",
+      "start": 0.609,
+      "end": 0.954,
+      "clause": 0
+    },
+    {
+      "text": "30,213",
+      "start": 1.001,
+      "end": 1.345,
+      "clause": 0
+    },
+    {
+      "text": "crore",
+      "start": 1.392,
+      "end": 1.737,
+      "clause": 0
+    },
+    {
+      "text": "rupees.",
+      "start": 1.784,
+      "end": 2.187,
+      "clause": 0
+    },
+    {
+      "text": "Reliance's",
+      "start": 2.642,
+      "end": 3.22,
+      "clause": 1
+    },
+    {
+      "text": "digital",
+      "start": 3.298,
+      "end": 3.76,
+      "clause": 1
+    },
+    {
+      "text": "arm",
+      "start": 3.823,
+      "end": 4.05,
+      "clause": 1
+    },
+    {
+      "text": "goes",
+      "start": 4.081,
+      "end": 4.368,
+      "clause": 1
+    },
+    {
+      "text": "public.",
+      "start": 4.407,
+      "end": 4.81,
+      "clause": 1
+    },
+    {
+      "text": "India's",
+      "start": 5.165,
+      "end": 5.568,
+      "clause": 2
+    },
+    {
+      "text": "biggest",
+      "start": 5.622,
+      "end": 6.084,
+      "clause": 2
+    },
+    {
+      "text": "IPO,",
+      "start": 6.147,
+      "end": 6.48,
+      "clause": 2
+    },
+    {
+      "text": "EVER.",
+      "start": 6.526,
+      "end": 6.812,
+      "clause": 2
+    },
+    {
+      "text": "It",
+      "start": 7.551,
+      "end": 7.72,
+      "clause": 3
+    },
+    {
+      "text": "breaks",
+      "start": 7.743,
+      "end": 8.146,
+      "clause": 3
+    },
+    {
+      "text": "Hyundai's",
+      "start": 8.201,
+      "end": 8.721,
+      "clause": 3
+    },
+    {
+      "text": "2024",
+      "start": 8.792,
+      "end": 9.078,
+      "clause": 3
+    },
+    {
+      "text": "record.",
+      "start": 9.117,
+      "end": 9.52,
+      "clause": 3
+    },
+    {
+      "text": "Yet",
+      "start": 9.925,
+      "end": 10.153,
+      "clause": 4
+    },
+    {
+      "text": "it",
+      "start": 10.184,
+      "end": 10.353,
+      "clause": 4
+    },
+    {
+      "text": "sells",
+      "start": 10.377,
+      "end": 10.721,
+      "clause": 4
+    },
+    {
+      "text": "just",
+      "start": 10.768,
+      "end": 11.054,
+      "clause": 4
+    },
+    {
+      "text": "2.9%",
+      "start": 11.093,
+      "end": 11.263,
+      "clause": 4
+    },
+    {
+      "text": "of",
+      "start": 11.286,
+      "end": 11.456,
+      "clause": 4
+    },
+    {
+      "text": "Jio.",
+      "start": 11.479,
+      "end": 11.706,
+      "clause": 4
+    },
+    {
+      "text": "One",
+      "start": 12.338,
+      "end": 12.565,
+      "clause": 5
+    },
+    {
+      "text": "lot:",
+      "start": 12.596,
+      "end": 12.93,
+      "clause": 5
+    },
+    {
+      "text": "12",
+      "start": 12.975,
+      "end": 13.145,
+      "clause": 5
+    },
+    {
+      "text": "shares,",
+      "start": 13.168,
+      "end": 13.677,
+      "clause": 5
+    },
+    {
+      "text": "for",
+      "start": 13.746,
+      "end": 13.974,
+      "clause": 5
+    },
+    {
+      "text": "13,428",
+      "start": 14.005,
+      "end": 14.349,
+      "clause": 5
+    },
+    {
+      "text": "rupees.",
+      "start": 14.396,
+      "end": 14.799,
+      "clause": 5
+    },
+    {
+      "text": "R-I-L",
+      "start": 15.504,
+      "end": 15.732,
+      "clause": 6
+    },
+    {
+      "text": "holders",
+      "start": 15.763,
+      "end": 16.225,
+      "clause": 6
+    },
+    {
+      "text": "get",
+      "start": 16.287,
+      "end": 16.515,
+      "clause": 6
+    },
+    {
+      "text": "their",
+      "start": 16.546,
+      "end": 16.891,
+      "clause": 6
+    },
+    {
+      "text": "own",
+      "start": 16.938,
+      "end": 17.166,
+      "clause": 6
+    },
+    {
+      "text": "2,500",
+      "start": 17.197,
+      "end": 17.483,
+      "clause": 6
+    },
+    {
+      "text": "crore",
+      "start": 17.522,
+      "end": 17.867,
+      "clause": 6
+    },
+    {
+      "text": "rupee",
+      "start": 17.914,
+      "end": 18.258,
+      "clause": 6
+    },
+    {
+      "text": "quota.",
+      "start": 18.305,
+      "end": 18.65,
+      "clause": 6
+    },
+    {
+      "text": "Since",
+      "start": 19.097,
+      "end": 19.441,
+      "clause": 7
+    },
+    {
+      "text": "the",
+      "start": 19.488,
+      "end": 19.716,
+      "clause": 7
+    },
+    {
+      "text": "price",
+      "start": 19.747,
+      "end": 20.092,
+      "clause": 7
+    },
+    {
+      "text": "band,",
+      "start": 20.139,
+      "end": 20.531,
+      "clause": 7
+    },
+    {
+      "text": "R-I-L",
+      "start": 20.584,
+      "end": 20.812,
+      "clause": 7
+    },
+    {
+      "text": "is",
+      "start": 20.843,
+      "end": 21.013,
+      "clause": 7
+    },
+    {
+      "text": "up",
+      "start": 21.036,
+      "end": 21.205,
+      "clause": 7
+    },
+    {
+      "text": "2.3%.",
+      "start": 21.228,
+      "end": 21.398,
+      "clause": 7
+    },
+    {
+      "text": "The",
+      "start": 21.671,
+      "end": 21.899,
+      "clause": 8
+    },
+    {
+      "text": "Nifty,",
+      "start": 21.93,
+      "end": 22.38,
+      "clause": 8
+    },
+    {
+      "text": "1.2%.",
+      "start": 22.441,
+      "end": 22.611,
+      "clause": 8
+    },
+    {
+      "text": "Anchors",
+      "start": 23.384,
+      "end": 23.845,
+      "clause": 9
+    },
+    {
+      "text": "bid",
+      "start": 23.908,
+      "end": 24.136,
+      "clause": 9
+    },
+    {
+      "text": "today.",
+      "start": 24.167,
+      "end": 24.512,
+      "clause": 9
+    },
+    {
+      "text": "Retail",
+      "start": 24.859,
+      "end": 25.262,
+      "clause": 10
+    },
+    {
+      "text": "gets",
+      "start": 25.317,
+      "end": 25.603,
+      "clause": 10
+    },
+    {
+      "text": "October",
+      "start": 25.642,
+      "end": 26.103,
+      "clause": 10
+    },
+    {
+      "text": "twenty-first",
+      "start": 26.166,
+      "end": 26.861,
+      "clause": 10
+    },
+    {
+      "text": "to",
+      "start": 26.956,
+      "end": 27.125,
+      "clause": 10
+    },
+    {
+      "text": "the",
+      "start": 27.148,
+      "end": 27.376,
+      "clause": 10
+    },
+    {
+      "text": "twenty-third.",
+      "start": 27.407,
+      "end": 28.102,
+      "clause": 10
+    }
+  ]
+}

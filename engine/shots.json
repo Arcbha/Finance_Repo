@@ -1,252 +1,293 @@
 {
-  "_doc": "Shot library manifest. compile.py rejects any type not listed here. A new shot type is a Claude Code job: add engine/runtime/shots/<Type>.js, a line here, and a <script> tag in engine/runtime/index.html.",
-  "objects": [
-    "chip"
-  ],
-  "shots": {
-    "OpeningFigure": {
-      "props": [
-        "subject",
-        "value"
-      ],
-      "optional": [
-        "unit",
-        "tailWords",
-        "oversize"
-      ],
-      "anchors": [
-        "in",
-        "value",
-        "valueEnd"
-      ],
-      "optionalAnchors": [
-        "tail"
-      ],
-      "use": "Hook / market move — the hardest figure, huge, in the first second"
-    },
-    "StatCard": {
-      "props": [
-        "title",
-        "value"
-      ],
-      "optional": [
-        "sub"
-      ],
-      "anchors": [
-        "in"
-      ],
-      "use": "A figure on a calm card (morph target of OpeningFigure)"
-    },
-    "LinkLine": {
-      "props": [
-        "label"
-      ],
-      "anchors": [
-        "in"
-      ],
-      "use": "Two linked facts: 'Same week', 'Because', 'Then'"
-    },
-    "EntityCard": {
-      "props": [
-        "letters"
-      ],
-      "optional": [
-        "sub",
-        "tag"
-      ],
-      "anchors": [
-        "in",
-        "letters"
-      ],
-      "optionalAnchors": [
-        "sub",
-        "tag"
-      ],
-      "use": "The second party, name typed on the voice"
-    },
-    "HeroObject": {
-      "props": [
-        "object"
-      ],
-      "optional": [
-        "caption",
-        "digits"
-      ],
-      "anchors": [
-        "in",
-        "hero"
-      ],
-      "optionalAnchors": [
-        "digits"
-      ],
-      "objectProp": "object",
-      "use": "Product / technology / asset (objects: see 'objects')"
-    },
-    "InsideObject": {
-      "props": [
-        "texture",
-        "bigLabel",
-        "pill"
-      ],
-      "optional": [
-        "sub",
-        "date",
-        "densityLabel",
-        "densitySub"
-      ],
-      "anchors": [
-        "in",
-        "label",
-        "pill",
-        "fill",
-        "density"
-      ],
-      "optionalAnchors": [
-        "sub",
-        "date",
-        "densitySub"
-      ],
-      "objectProp": "texture",
-      "use": "The one dive: inside the object"
-    },
-    "HeadlineProof": {
-      "props": [
-        "image",
-        "highlight",
-        "tags"
-      ],
-      "optional": [
-        "source"
-      ],
-      "anchors": [
-        "in",
-        "tags",
-        "highlight"
-      ],
-      "use": "Proof of news — every reel"
-    },
-    "SearchToChart": {
-      "props": [
-        "title",
-        "query",
-        "series",
-        "labels",
-        "verdict"
-      ],
-      "anchors": [
-        "in",
-        "query",
-        "send",
-        "bar1",
-        "bar1End",
-        "toggle",
-        "bar2",
-        "bar2End",
-        "verdict",
-        "strike"
-      ],
-      "use": "Price vs benchmark → verdict"
-    },
-    "Dock": {
-      "props": [
-        "players",
-        "newcomer",
-        "metric"
-      ],
-      "optional": [
-        "tag",
-        "drainTo"
-      ],
-      "anchors": [
-        "in",
-        "newcomer",
-        "squeeze",
-        "metric",
-        "drain"
-      ],
-      "use": "Market structure / competition"
-    },
-    "PhotoHero": {
-      "props": [
-        "image"
-      ],
-      "optional": [
-        "frame",
-        "caption",
-        "label",
-        "tone"
-      ],
-      "anchors": [
-        "in"
-      ],
-      "optionalAnchors": [
-        "label",
-        "sheen"
-      ],
-      "use": "Any story's hero: a real photo cutout (assets/photo-<id>-launch.png), a logo (assets/logo-<co>.png) or a framed photo; also the stand-in when an object doesn't exist"
-    },
-    "NumberStack": {
-      "props": [
-        "title",
-        "rows"
-      ],
-      "optional": [
-        "sub"
-      ],
-      "anchors": [
-        "in",
-        "values",
-        "valuesEnd"
-      ],
-      "optionalAnchors": [
-        "chips"
-      ],
-      "use": "Results / guidance / deal terms: 2–3 figures (figures:KEY), counting on their words, YoY chips"
-    },
-    "SplitFigure": {
-      "props": [
-        "total",
-        "part",
-        "chips"
-      ],
-      "optional": [
-        "caption",
-        "partLabel",
-        "exact"
-      ],
-      "anchors": [
-        "in",
-        "total",
-        "totalEnd",
-        "split",
-        "chips"
-      ],
-      "optionalAnchors": [
-        "settle"
-      ],
-      "use": "A total that divides: dividend per share, bonus/split ratio, per-holder payout (figures:KEY total + part; 2–6 chips; exact:true checks part×chips = total)"
-    },
-    "FieldFigure": {
-      "props": [
-        "steps"
-      ],
-      "optional": [
-        "texture"
-      ],
-      "anchors": [
-        "in",
-        "values",
-        "valuesEnd"
-      ],
-      "objectProp": "texture",
-      "use": "Mid-reel full-bleed blue grid interlude (golden's G5 register): 1–3 figures in turn, each counting on its word, grid tightening per figure. Use once per reel for the run of numbers that matters most; it is where most of a reel's motion energy comes from"
-    },
-    "EndBrand": {
-      "props": [],
-      "anchors": [
-        "in"
-      ],
-      "use": "End — always last"
-    }
+ "_doc": "Shot library manifest. compile.py rejects any type not listed here. A new shot type is a Claude Code job: add engine/runtime/shots/<Type>.js, a line here, and a <script> tag in engine/runtime/index.html.",
+ "objects": [
+  "chip"
+ ],
+ "reel": {
+  "theme": {
+   "values": [
+    "launch",
+    "ember",
+    "noir",
+    "paper"
+   ],
+   "default": "launch",
+   "use": "Palette for the whole reel (engine/themes.json). launch = golden blue on cool white; ember = cream / espresso / burnt orange; noir = graphite black / white / acid-lime field (dark); paper = newsprint / black ink / marigold marker. Every shot, the colour field, captions and the chip texture follow it. Pick for the story's mood; don't repeat the previous reel's theme."
+  },
+  "captions": {
+   "style": [
+    "plain",
+    "play"
+   ],
+   "optional": [
+    "ghosts",
+    "figureKeys"
+   ],
+   "use": "plain = golden: one centred line in the caption band. play = subtitle play: words land on their spoken time in the lower band (y 1236–1500), cues alternate left/right; a cue's *emphasis* splits it into a small lead-in, the emphasised words large in Instrument Serif italic, and the rest small. Figures stay small (the shot owns the figure) unless figureKeys: true. So in play mode choose the script's emphasis on the WORD that carries the feeling (biggest, EVER, just, record), not on the number. ghosts: up to 3 caption words shown huge behind the scenes for the length of their cue — \"WORD\" or {word, band: true (accent band under the captions; captions turn to field colours on it), y?, text?, upper?}."
+  },
+  "moves": {
+   "kinds": {
+    "punch": "snap in (0.2 s, motion-blurred) on a word, hold dur (0.9), ease back — amt 0.12 (max 0.35)",
+    "whip": "exponential zoom across a shot change: in over 0.22 s to the word, out over 0.32 s — amt 0.6 (max 1.2), rot° optional",
+    "pull": "snap in just before the word, slow release over dur (1.2) — a reveal — amt 0.18 (max 0.4)",
+    "push": "slow push in over dur (2.0), then release — amt 0.08 (max 0.2)"
+   },
+   "fields": [
+    "kind",
+    "at (anchor)",
+    "amt?",
+    "dur?",
+    "x?",
+    "y?",
+    "rot?"
+   ],
+   "use": "Stage camera over everything but the captions, max 8 per reel. Land punches on the words that carry the line, whips on shot changes the script turns on, one pull for a reveal. A move on every line is noise."
   }
+ },
+ "shots": {
+  "OpeningFigure": {
+   "props": [
+    "subject",
+    "value"
+   ],
+   "optional": [
+    "unit",
+    "tailWords",
+    "oversize"
+   ],
+   "anchors": [
+    "in",
+    "value",
+    "valueEnd"
+   ],
+   "optionalAnchors": [
+    "tail"
+   ],
+   "use": "Hook / market move — the hardest figure, huge, in the first second"
+  },
+  "StatCard": {
+   "props": [
+    "title",
+    "value"
+   ],
+   "optional": [
+    "sub"
+   ],
+   "anchors": [
+    "in"
+   ],
+   "use": "A figure on a calm card (morph target of OpeningFigure)"
+  },
+  "LinkLine": {
+   "props": [
+    "label"
+   ],
+   "anchors": [
+    "in"
+   ],
+   "use": "Two linked facts: 'Same week', 'Because', 'Then'"
+  },
+  "EntityCard": {
+   "props": [
+    "letters"
+   ],
+   "optional": [
+    "sub",
+    "tag"
+   ],
+   "anchors": [
+    "in",
+    "letters"
+   ],
+   "optionalAnchors": [
+    "sub",
+    "tag"
+   ],
+   "use": "The second party, name typed on the voice"
+  },
+  "HeroObject": {
+   "props": [
+    "object"
+   ],
+   "optional": [
+    "caption",
+    "digits"
+   ],
+   "anchors": [
+    "in",
+    "hero"
+   ],
+   "optionalAnchors": [
+    "digits"
+   ],
+   "objectProp": "object",
+   "use": "Product / technology / asset (objects: see 'objects')"
+  },
+  "InsideObject": {
+   "props": [
+    "texture",
+    "bigLabel",
+    "pill"
+   ],
+   "optional": [
+    "sub",
+    "date",
+    "densityLabel",
+    "densitySub"
+   ],
+   "anchors": [
+    "in",
+    "label",
+    "pill",
+    "fill",
+    "density"
+   ],
+   "optionalAnchors": [
+    "sub",
+    "date",
+    "densitySub"
+   ],
+   "objectProp": "texture",
+   "use": "The one dive: inside the object"
+  },
+  "HeadlineProof": {
+   "props": [
+    "image",
+    "highlight",
+    "tags"
+   ],
+   "optional": [
+    "source"
+   ],
+   "anchors": [
+    "in",
+    "tags",
+    "highlight"
+   ],
+   "use": "Proof of news — every reel"
+  },
+  "SearchToChart": {
+   "props": [
+    "title",
+    "query",
+    "series",
+    "labels",
+    "verdict"
+   ],
+   "anchors": [
+    "in",
+    "query",
+    "send",
+    "bar1",
+    "bar1End",
+    "toggle",
+    "bar2",
+    "bar2End",
+    "verdict",
+    "strike"
+   ],
+   "use": "Price vs benchmark → verdict"
+  },
+  "Dock": {
+   "props": [
+    "players",
+    "newcomer",
+    "metric"
+   ],
+   "optional": [
+    "tag",
+    "drainTo"
+   ],
+   "anchors": [
+    "in",
+    "newcomer",
+    "squeeze",
+    "metric",
+    "drain"
+   ],
+   "use": "Market structure / competition"
+  },
+  "PhotoHero": {
+   "props": [
+    "image"
+   ],
+   "optional": [
+    "frame",
+    "caption",
+    "label",
+    "tone"
+   ],
+   "anchors": [
+    "in"
+   ],
+   "optionalAnchors": [
+    "label",
+    "sheen"
+   ],
+   "use": "Any story's hero: a real photo cutout (assets/photo-<id>-launch.png), a logo (assets/logo-<co>.png) or a framed photo; also the stand-in when an object doesn't exist"
+  },
+  "NumberStack": {
+   "props": [
+    "title",
+    "rows"
+   ],
+   "optional": [
+    "sub"
+   ],
+   "anchors": [
+    "in",
+    "values",
+    "valuesEnd"
+   ],
+   "optionalAnchors": [
+    "chips"
+   ],
+   "use": "Results / guidance / deal terms: 2–3 figures (figures:KEY), counting on their words, YoY chips"
+  },
+  "SplitFigure": {
+   "props": [
+    "total",
+    "part",
+    "chips"
+   ],
+   "optional": [
+    "caption",
+    "partLabel",
+    "exact"
+   ],
+   "anchors": [
+    "in",
+    "total",
+    "totalEnd",
+    "split",
+    "chips"
+   ],
+   "optionalAnchors": [
+    "settle"
+   ],
+   "use": "A total that divides: dividend per share, bonus/split ratio, per-holder payout (figures:KEY total + part; 2–6 chips; exact:true checks part×chips = total)"
+  },
+  "FieldFigure": {
+   "props": [
+    "steps"
+   ],
+   "optional": [
+    "texture"
+   ],
+   "anchors": [
+    "in",
+    "values",
+    "valuesEnd"
+   ],
+   "objectProp": "texture",
+   "use": "Mid-reel full-bleed blue grid interlude (golden's G5 register): 1–3 figures in turn, each counting on its word, grid tightening per figure. Use once per reel for the run of numbers that matters most; it is where most of a reel's motion energy comes from"
+  },
+  "EndBrand": {
+   "props": [],
+   "anchors": [
+    "in"
+   ],
+   "use": "End — always last"
+  }
+ }
 }

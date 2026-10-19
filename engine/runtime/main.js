@@ -8,6 +8,12 @@ window.ready = (async () => {
   const reel = new URLSearchParams(location.search).get('reel');
   const tl = E.tl = await (await fetch(reel + '/build/timeline.json', { cache: 'no-store' })).json();
   E.asset = p => reel + '/' + p;
+  // theme: tokens → CSS custom properties (arrays become --name0, --name1 …) and E.T for canvas drawing
+  E.T = tl.theme || { name: 'launch', ...(await (await fetch('../themes.json', { cache: 'no-store' })).json()).launch };
+  for (const [k, v] of Object.entries(E.T)) {
+    if (Array.isArray(v)) v.forEach((x, i) => document.documentElement.style.setProperty(`--${k}${i}`, x));
+    else if (typeof v === 'string') document.documentElement.style.setProperty(`--${k}`, v);
+  }
   window.DUR = tl.duration;
 
   const scenes = [];
@@ -45,6 +51,8 @@ window.ready = (async () => {
   }
   // a render on estimated timings is a visual preview — stamp every frame so it can't be published by mistake
   if (tl.timingsSource === 'estimate') $('stage').appendChild(E.el(`<div style="position:absolute;left:24px;top:24px;z-index:60;padding:8px 16px;border-radius:999px;background:rgba(13,18,34,.72);color:#fff;font:600 22px Inter,sans-serif;letter-spacing:.08em">PREVIEW · ESTIMATED TIMING</div>`));
+  for (const m of tl.moves || []) { E.fast.push(...E.moveFast(m)); E.events.push(m.at) }
+  for (const g of tl.ghosts || []) { E.events.push(g.in); if (g.band) E.capModes.push([g.in - 0.1, g.out + 0.3, 'blue']) }   // captions read on the band
   window.EVENTS = [...new Set(E.events.map(x => Math.round(x * 1000) / 1000))].sort((a, b) => a - b);
 
   window.render = t => {
@@ -55,10 +63,11 @@ window.ready = (async () => {
       E.setCam(sc.cam, sc.camFn(t));
       for (const i of sc.shots) ctxs[i].mod.render(t);
     }
-    E.blueField(t); E.cursor(t); E.caps(t);
+    E.rig(t); E.ghost(t); E.blueField(t); E.cursor(t); E.caps(t);
   };
   window.mb = t => E.fast.some(([a, b]) => t >= a && t <= b) ? 6 : 1;
 
+  await document.fonts.load("italic 100px 'Instrument Serif'");   // subtitle play builds its cues lazily — load the serif up front
   await document.fonts.ready;
   await Promise.all([...document.images].map(im => im.decode().catch(() => { throw new Error('image failed to load: ' + im.src) })));
   window.render(0);

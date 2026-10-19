@@ -14,14 +14,14 @@ E.shot('FieldFigure', ctx => {
     win: [T, N + 0.42],
     keys: [[T, 478, 860, 1.0], [N + 0.4, 478, 860, 1.12]],
     fast: [[T, T + 0.35], [N, N + 0.4]],
-    capModes: [[T + 0.15, N + 0.15, 'dark']],
+    capModes: [[T + 0.15, N + 0.15, E.T.fieldCapMode || 'dark']],
     events: [T, ...VS, ...VE],
     build() {
       cv = E.el(`<canvas width="1080" height="1920" style="position:absolute;inset:0"></canvas>`); layer.insertBefore(cv, cam); g = cv.getContext('2d');
       els = steps.map(s => {
-        const lbl = E.el(`<div class="abs" style="left:0;width:956px;top:560px;text-align:center;color:rgba(255,255,255,.78);font-weight:500;font-size:38px;letter-spacing:-.01em">${E.esc(s.label || '')}</div>`);
-        const fig = E.el(`<div class="abs d" style="left:0;width:956px;top:${800 - size(s) * 0.5}px;text-align:center;color:#fff;font-weight:300;font-size:${size(s)}px;white-space:nowrap"></div>`);
-        const sub = E.el(`<div class="abs" style="left:0;width:956px;top:${800 + size(s) * 0.62}px;text-align:center;color:rgba(255,255,255,.7);font-weight:450;font-size:34px">${E.esc(s.sub || '')}</div>`);
+        const lbl = E.el(`<div class="abs" style="left:0;width:956px;top:560px;text-align:center;color:rgba(var(--onFieldRGB),.78);font-weight:500;font-size:38px;letter-spacing:-.01em">${E.esc(s.label || '')}</div>`);
+        const fig = E.el(`<div class="abs d" style="left:0;width:956px;top:${800 - size(s) * 0.5}px;text-align:center;color:var(--onField);font-weight:300;font-size:${size(s)}px;white-space:nowrap"></div>`);
+        const sub = E.el(`<div class="abs" style="left:0;width:956px;top:${800 + size(s) * 0.62}px;text-align:center;color:rgba(var(--onFieldRGB),.7);font-weight:450;font-size:34px">${E.esc(s.sub || '')}</div>`);
         cam.append(lbl, fig, sub);
         return { lbl, fig, sub };
       });
