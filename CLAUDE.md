@@ -19,4 +19,4 @@
 
 ## Studio build (in progress)
 
-Stages, in build order: 1 folders/memory ✓ → Inbox site → 4 ingest → 2 engine (CXMT acceptance: mean SSIM ≥0.95, no frame <0.85) → 2b PhotoHero + NumberStack → 5 style-audit → 3 assets → 6 agents → 7 commands. Git: the user's standing instruction (2026-10-19) — open a PR from the claude/ branch and **merge it into `main` yourself, without waiting**; the codespace, RM Inbox and the inbox Action all run from `main`.
+Stages, in build order: 1 folders/memory ✓ → Inbox site ✓ → 4 ingest ✓ → 2 engine ✓ (CXMT SSIM 0.9935) → 2b PhotoHero + NumberStack ✓ → 5 style-audit ✓ → 3 assets ✓ → 6 agents ✓ (.claude/agents: studier, director, builder, critic, learner) → 7 commands. Git: the user's standing instruction (2026-10-19) — open a PR from the claude/ branch and **merge it into `main` yourself, without waiting**; the codespace, RM Inbox and the inbox Action all run from `main`.
