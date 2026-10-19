@@ -32,6 +32,12 @@ export function die(msg) {
 
 export function reelDir(slug) {
   if (!slug) die('Pass the reel slug, e.g.  npm run vo -- hdfc-ceo');
+  // --studio: the HTML-engine studio keeps its reels in studio/reels/<slug> (same script.md / timings.json contract)
+  if (process.argv.includes('--studio')) {
+    const s = path.join(ROOT, 'studio', 'reels', slug);
+    if (!fs.existsSync(s)) die(`No studio reel folder studio/reels/${slug}`);
+    return s;
+  }
   const d = path.join(REELS, slug);
   if (!fs.existsSync(d)) die(`No reel folder reels/${slug} — create it with  npm run new -- ${slug}`);
   return d;
