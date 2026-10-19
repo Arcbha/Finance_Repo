@@ -112,3 +112,8 @@ The studio is a second production line that runs alongside the Remotion flow: an
 - Memory: `studio/PLAYBOOK.md` (rules with evidence counts), `references/index.json`, `studio/requests.md`, `studio/journal/`, `studio/exemplars/`.
 - Per-reel agents read only PLAYBOOK + references/index.json + at most 2 sheets. Never the whole journal.
 - `golden/` is read-only.
+- Engine commands (one-time setup: `npm run studio:setup`):
+  `python3 engine/assets.py <slug> --article URL --logo "Co" --photo "query" --person "Name"` → assets/ + contact.jpg ·
+  `python3 engine/compile.py <slug>` → build/timeline.json · `python3 engine/render.py <slug> stills 3,7.5` ·
+  `python3 engine/render.py <slug> final` (resumable, parallel) · `python3 engine/compare.py <mp4> <reference.mp4>`.
+- Shot types and objects: `engine/shots.json` (the only source of truth; unknown types are rejected).
