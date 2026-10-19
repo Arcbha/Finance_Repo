@@ -3,7 +3,7 @@
 name: inbox
 on:
   push:
-    paths: ['references/queue/**']
+    paths: ['references/queue/**', 'engine/ingest.py']
   workflow_dispatch:
 concurrency:
   group: inbox-${{ github.ref }}
@@ -35,10 +35,8 @@ jobs:
         run: python scripts/inbox.py
       - name: Measure new references (mechanical ingest — techniques wait for /study)
         if: hashFiles('engine/ingest.py') != ''
-        run: |
-          while read -r id; do
-            [ -n "$id" ] && python engine/ingest.py --mechanical "references/inbox/$id.mp4" || echo "::warning::ingest failed for $id"
-          done < /tmp/inbox-done.txt
+        # every inbox video without a card (new downloads + anything missed earlier); measured ones are skipped
+        run: python engine/ingest.py --mechanical || echo "::warning::ingest failed for at least one video — see log"
       - name: Commit (LFS) and push
         run: |
           git config user.name  "rm-inbox[bot]"
