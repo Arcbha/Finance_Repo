@@ -1,0 +1,5 @@
+{"reference_launch_film":{"pan_frames_pct":39,"direction_reversals_per_s":1.66,"mean_motion":3.22,"hard_cuts":0},
+ "v1_slop":{"still_frames_pct":47,"mean_motion":1.84},
+ "v2_wobbly":{"pan_frames_pct":69,"direction_reversals_per_s":1.97,"mean_motion":7.45},
+ "golden_v3":{"pan_frames_pct":11,"direction_reversals_per_s":0.66,"mean_motion":2.32,"duration_s":28.9,"hard_cuts":0},
+ "targets":{"pan_frames_pct_max":25,"direction_reversals_per_s_max":1.0,"mean_motion_range":[2.0,4.0],"max_gap_between_content_events_s":1.5,"hard_cuts":0}}

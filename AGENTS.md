@@ -105,3 +105,10 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 ## When something new goes wrong
 
 Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.
+
+## Studio pipeline (golden "Launch Language") — separate from the Remotion flow above
+
+The studio is a second production line that runs alongside the Remotion flow: an HTML + Playwright engine (`engine/`), driven by a shot list. Its spec is `golden/MOTION-SYSTEM.md`, and the golden reel wins any disagreement. Inside `studio/`, `engine/`, `references/`, `news/` and `golden/`: **Inter only**; the Satoshi, ReelCanvas and Remotion rules above don't apply.
+- Memory: `studio/PLAYBOOK.md` (rules with evidence counts), `references/index.json`, `studio/requests.md`, `studio/journal/`, `studio/exemplars/`.
+- Per-reel agents read only PLAYBOOK + references/index.json + at most 2 sheets. Never the whole journal.
+- `golden/` is read-only.

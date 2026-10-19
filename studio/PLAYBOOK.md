@@ -1,0 +1,84 @@
+# Rupee Mechanics — Studio PLAYBOOK
+
+The studio's working memory. Per-reel agents read this file, `references/index.json` and at most 2 sheets — nothing else from memory.
+Spec: `golden/MOTION-SYSTEM.md`. Where this file and `golden/golden-reel-v3.mp4` disagree, the golden reel wins.
+
+**Evidence tags** `[+n −m: sources]`. Sources: `G` = golden v3 · `C` = v1→v3 contrast (`golden/contrast-v1-vs-v3.jpg`, `golden/metrics.json`) · `S` = MOTION-SYSTEM spec · `<slug>` = a rated reel · `ref:<id>` = a reference card.
+**Status:** Firm = ≥2 confirmations, 0 contradictions. Provisional = 1 confirmation. Demoted = contradicted (kept one line, with the reason). Learner keeps this ≤150 lines.
+
+## Policy (owner-set — not evidence-weighted, never demoted)
+- P1 Final renders use real VO word timestamps. `--estimate` timings are for stills only.
+- P2 Ask once for the paid VO take, after the script is approved. Weak lines are cut from the locked take (`voiceCut`), never padded.
+- P3 Director uses only shot types and objects that exist in `engine/`. A missing object → `PhotoHero` + an object request in `studio/requests.md`. No improvising.
+- P4 Assets: logos SVG or ≥800px; photos ≥1200px on the short side. A fetch that fails → name it and stop. Never a placeholder.
+- P5 Fresh hero visuals every reel; never reuse a previous reel's hero asset (asset ledger enforces it).
+- P6 Every figure on screen is a `prices:` reference or has two sources in notes. Never typed.
+- P7 Visuals only for now — no SFX or mix work.
+
+## Firm — idea & frame
+- F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
+- F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)
+- F3 One display size per frame. `[+2: G, C]`
+- F4 Light canvas = radial `#fbfcfe → #eef0f5 → #e3e6ee` at 50% 38%. Blue field only at the bookends. `[+2: G, C]` (v1 used a blue wash behind every shot)
+- F5 Surfaces: white→`#f6f7fb` fill, five-layer soft shadow, radius 44 for cards / 30 for media / h/2 for pills. `[+2: G, S]`
+- F6 Content column x 70–887; optical centre (478, 860); captions above y 1450. `[+2: G, S]`
+
+## Firm — type
+- F7 Inter variable only. Never Satoshi, never Black/900. `[+2: G, C]` (v1's bold, all-caps labels read as "template")
+- F8 Opening figure 300px/450/−0.045em, white on blue, left-aligned at x 138. `[+2: G, S]`
+- F9 Captions 52px/600/−0.025em with **no plate**; colour switches by background (light/dark/blue). `[+2: G, C]` (v1's caption plates were rejected)
+- F10 Micro-labels 24px/600/+0.12em uppercase, used sparingly; minimum text size 24px. `[+2: G, S]`
+- F11 No centred decorative label clusters (date eyebrows, brand pills above content). `[+2: G, C]`
+
+## Firm — motion
+- F12 Every element enters with `blurIn` (0.32s, ease-out cubic, blur 14→0, rise 24→0). `[+2: G, S]`
+- F13 One deliberate camera move per shot: a 2–5%/s push-in or one eased reposition. No chasing, roll, lean, shake or tracking. `[+2: G, C]` (v2 panned on 69% of frames → "wobbly")
+- F14 Camera pan frames ≤25% (golden 11%). Direction reversals ≤1.0/s (golden 0.66). `[+2: G, C]`
+- F15 Mean frame-to-frame motion 2.0–4.0 (golden 2.3). Below 2.0 reads static (v1 1.84, 47% still frames); above 4.0 reads frantic (v2 7.45). `[+2: G, C]`
+- F16 A new content event at least every 1.5s, tied to a spoken word. The camera supports content; it never replaces it. `[+2: G, C]`
+- F17 Transitions: blue sweep (bookends only), focus pull, morph, one dive per reel. **Zero hard cuts.** `[+2: G, C]`
+- F18 Morph keeps object continuity (the figure becomes the card; the search bar becomes the chart). `[+2: G, C]` (v1 cut between unrelated cards)
+- F19 Counts land at the **end** of the spoken figure. Typed letters land on their own spoken word. `[+2: G, S]`
+- F20 Motion blur only in transitions (6 sub-frames, 0.55 shutter). `[+2: G, S]`
+- F21 At most one gentle back-ease overshoot (1.4) per confirmation. No springy wobble. `[+2: G, C]`
+
+## Firm — story
+- F22 Open on the hardest figure, in big type, in the first second. `[+2: G, C]` (v1 opened on a date and a notification card)
+- F23 Every reel has a HeadlineProof shot (a real article crop with the highlight drawn on the spoken words). `[+2: G, S]`
+- F24 Price beats are verdicts: compare against the benchmark and say stock move vs market move. `[+2: G, S]`
+- F25 Close with blue sweep → wordmark → Follow tap in ≤1.6s. `[+2: G, S]`
+- F26 Length is what the story needs, 22–32s. Voice end + ≤1.8s. `[+2: G, S]`
+
+## Provisional — 1 confirmation (needs a second reel to firm up)
+- V1 Cursor appears only where a person would really tap (search send, toggle, Follow). Press 0.82 for 0.12s, ripple 0.45s. `[+1: G]`
+- V2 Use a dive (×14 exponential zoom into a hero object) for product/technology stories, with matching texture on the far side. `[+1: G]`
+- V3 Inside-object scenes use the deep-blue radial + cells palette; captions switch to dark mode. `[+1: G]`
+- V4 Market-structure stories: Dock with a newcomer tile landing + squeeze, then a metric bar that drains to loss red. `[+1: G]`
+- V5 SearchToChart: type the query on the spoken words, tap send, morph the pill into the chart card, toggle the benchmark on its word. `[+1: G]`
+- V6 Hero object enters inside the card that introduces it, then lifts out to become the hero. `[+1: G]`
+- V7 Push-in per shot ≈7–15% total across the shot (golden: 1.0→1.11, 1.0→1.15, 1.2→1.36). `[+1: G]`
+- V8 Each script line owns one shot; ~10 shots in 29s. `[+1: G]`
+- V9 Captions: one accent word per line, in blue (`*word*`) or loss red (`*_word*`). `[+1: G]`
+
+## Story → shot menu (from §6; extend only when engine/ gains a shot)
+| Story beat | Shots |
+|---|---|
+| Hook / market move | OpeningFigure → morph StatCard |
+| Two linked facts | StatCard + LinkLine + EntityCard |
+| Product / technology / asset | HeroObject → InsideObject (the one dive) · otherwise PhotoHero |
+| Results / guidance / deal terms | NumberStack (2–3 figures, YoY, gain/loss tone) |
+| Proof of news | HeadlineProof (every reel) |
+| Price vs benchmark | SearchToChart |
+| Market structure / competition | Dock |
+| Any story's hero (person, product, plant, logo) | PhotoHero |
+| End | EndBrand |
+
+Objects available: `chip`. Anything else → PhotoHero + request (P3).
+
+## Demoted
+- (none yet)
+
+## Open questions (learner turns these into rules once reels give evidence)
+- Q1 Does a second dive-less reel hold attention as well as CXMT? (no evidence)
+- Q2 Best opening for RBI/policy stories with no single price move: rate figure or decision verb?
+- Q3 NumberStack vs SearchToChart for results reels — which reads faster?
