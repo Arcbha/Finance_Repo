@@ -1,16 +1,213 @@
 {
   "_doc": "Shot library manifest. compile.py rejects any type not listed here. A new shot type is a Claude Code job: add engine/runtime/shots/<Type>.js, a line here, and a <script> tag in engine/runtime/index.html.",
-  "objects": ["chip"],
+  "objects": [
+    "chip"
+  ],
   "shots": {
-    "OpeningFigure": { "props": ["subject", "value"], "optional": ["unit", "tailWords"], "anchors": ["in", "value", "valueEnd"], "optionalAnchors": ["tail"], "use": "Hook / market move — the hardest figure, huge, in the first second" },
-    "StatCard":      { "props": ["title", "value"], "optional": ["sub"], "anchors": ["in"], "use": "A figure on a calm card (morph target of OpeningFigure)" },
-    "LinkLine":      { "props": ["label"], "anchors": ["in"], "use": "Two linked facts: 'Same week', 'Because', 'Then'" },
-    "EntityCard":    { "props": ["letters"], "optional": ["sub", "tag"], "anchors": ["in", "letters"], "optionalAnchors": ["sub", "tag"], "use": "The second party, name typed on the voice" },
-    "HeroObject":    { "props": ["object"], "optional": ["caption", "digits"], "anchors": ["in", "hero"], "optionalAnchors": ["digits"], "objectProp": "object", "use": "Product / technology / asset (objects: see 'objects')" },
-    "InsideObject":  { "props": ["texture", "bigLabel", "pill"], "optional": ["sub", "date", "densityLabel", "densitySub"], "anchors": ["in", "label", "pill", "fill", "density"], "optionalAnchors": ["sub", "date", "densitySub"], "objectProp": "texture", "use": "The one dive: inside the object" },
-    "HeadlineProof": { "props": ["image", "highlight", "tags"], "optional": ["source"], "anchors": ["in", "tags", "highlight"], "use": "Proof of news — every reel" },
-    "SearchToChart": { "props": ["title", "query", "series", "labels", "verdict"], "anchors": ["in", "query", "send", "bar1", "bar1End", "toggle", "bar2", "bar2End", "verdict", "strike"], "use": "Price vs benchmark → verdict" },
-    "Dock":          { "props": ["players", "newcomer", "metric"], "optional": ["tag", "drainTo"], "anchors": ["in", "newcomer", "squeeze", "metric", "drain"], "use": "Market structure / competition" },
-    "EndBrand":      { "props": [], "anchors": ["in"], "use": "End — always last" }
+    "OpeningFigure": {
+      "props": [
+        "subject",
+        "value"
+      ],
+      "optional": [
+        "unit",
+        "tailWords"
+      ],
+      "anchors": [
+        "in",
+        "value",
+        "valueEnd"
+      ],
+      "optionalAnchors": [
+        "tail"
+      ],
+      "use": "Hook / market move — the hardest figure, huge, in the first second"
+    },
+    "StatCard": {
+      "props": [
+        "title",
+        "value"
+      ],
+      "optional": [
+        "sub"
+      ],
+      "anchors": [
+        "in"
+      ],
+      "use": "A figure on a calm card (morph target of OpeningFigure)"
+    },
+    "LinkLine": {
+      "props": [
+        "label"
+      ],
+      "anchors": [
+        "in"
+      ],
+      "use": "Two linked facts: 'Same week', 'Because', 'Then'"
+    },
+    "EntityCard": {
+      "props": [
+        "letters"
+      ],
+      "optional": [
+        "sub",
+        "tag"
+      ],
+      "anchors": [
+        "in",
+        "letters"
+      ],
+      "optionalAnchors": [
+        "sub",
+        "tag"
+      ],
+      "use": "The second party, name typed on the voice"
+    },
+    "HeroObject": {
+      "props": [
+        "object"
+      ],
+      "optional": [
+        "caption",
+        "digits"
+      ],
+      "anchors": [
+        "in",
+        "hero"
+      ],
+      "optionalAnchors": [
+        "digits"
+      ],
+      "objectProp": "object",
+      "use": "Product / technology / asset (objects: see 'objects')"
+    },
+    "InsideObject": {
+      "props": [
+        "texture",
+        "bigLabel",
+        "pill"
+      ],
+      "optional": [
+        "sub",
+        "date",
+        "densityLabel",
+        "densitySub"
+      ],
+      "anchors": [
+        "in",
+        "label",
+        "pill",
+        "fill",
+        "density"
+      ],
+      "optionalAnchors": [
+        "sub",
+        "date",
+        "densitySub"
+      ],
+      "objectProp": "texture",
+      "use": "The one dive: inside the object"
+    },
+    "HeadlineProof": {
+      "props": [
+        "image",
+        "highlight",
+        "tags"
+      ],
+      "optional": [
+        "source"
+      ],
+      "anchors": [
+        "in",
+        "tags",
+        "highlight"
+      ],
+      "use": "Proof of news — every reel"
+    },
+    "SearchToChart": {
+      "props": [
+        "title",
+        "query",
+        "series",
+        "labels",
+        "verdict"
+      ],
+      "anchors": [
+        "in",
+        "query",
+        "send",
+        "bar1",
+        "bar1End",
+        "toggle",
+        "bar2",
+        "bar2End",
+        "verdict",
+        "strike"
+      ],
+      "use": "Price vs benchmark → verdict"
+    },
+    "Dock": {
+      "props": [
+        "players",
+        "newcomer",
+        "metric"
+      ],
+      "optional": [
+        "tag",
+        "drainTo"
+      ],
+      "anchors": [
+        "in",
+        "newcomer",
+        "squeeze",
+        "metric",
+        "drain"
+      ],
+      "use": "Market structure / competition"
+    },
+    "PhotoHero": {
+      "props": [
+        "image"
+      ],
+      "optional": [
+        "frame",
+        "caption",
+        "label",
+        "tone"
+      ],
+      "anchors": [
+        "in"
+      ],
+      "optionalAnchors": [
+        "label",
+        "sheen"
+      ],
+      "use": "Any story's hero: a real photo cutout (assets/photo-<id>-launch.png), a logo (assets/logo-<co>.png) or a framed photo; also the stand-in when an object doesn't exist"
+    },
+    "NumberStack": {
+      "props": [
+        "title",
+        "rows"
+      ],
+      "optional": [
+        "sub"
+      ],
+      "anchors": [
+        "in",
+        "values",
+        "valuesEnd"
+      ],
+      "optionalAnchors": [
+        "chips"
+      ],
+      "use": "Results / guidance / deal terms: 2–3 figures (figures:KEY), counting on their words, YoY chips"
+    },
+    "EndBrand": {
+      "props": [],
+      "anchors": [
+        "in"
+      ],
+      "use": "End — always last"
+    }
   }
 }
