@@ -1,0 +1,323 @@
+{
+ "slug": "jio-ipo",
+ "duration": 28.0,
+ "voiceEnd": 26.398,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "in": null,
+   "props": {
+    "subject": "Jio Platforms IPO",
+    "value": {
+     "value": 30213,
+     "unit": "Cr",
+     "currency": "INR",
+     "basis": "fresh issue, 27 crore shares at the ₹1,119 cap",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+      "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+      "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/",
+      "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
+     ]
+    },
+    "oversize": true
+   },
+   "at": {
+    "in": 0.0,
+    "value": 0.35,
+    "valueEnd": 1.536
+   }
+  },
+  {
+   "type": "PhotoHero",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/logo-jio.png",
+    "label": "Reliance's digital arm",
+    "imageW": 1600,
+    "imageH": 1600,
+    "tone": "dark",
+    "frame": "logo"
+   },
+   "at": {
+    "in": 1.991,
+    "label": 3.232
+   }
+  },
+  {
+   "type": "Dock",
+   "in": "focusPull",
+   "props": {
+    "players": [
+     {
+      "name": "Paytm",
+      "size": 22
+     },
+     {
+      "name": "LIC",
+      "size": 26
+     },
+     {
+      "name": "Hyundai",
+      "size": 30
+     }
+    ],
+    "newcomer": {
+     "name": "Jio",
+     "size": 36
+    },
+    "tag": "New No. 1",
+    "metric": "Hyundai's 2024 record"
+   },
+   "at": {
+    "in": 3.89,
+    "newcomer": 5.351,
+    "squeeze": 6.569,
+    "metric": 7.027,
+    "drain": 8.345
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "morph",
+   "props": {
+    "title": "On sale",
+    "value": {
+     "value": 2.9,
+     "unit": "%",
+     "basis": "computed: issue ₹30,213 Cr ÷ post-issue market cap ₹10,30,490.55 Cr = 2.93%; cross-check: public holding 33.57% → 35.52% post-issue",
+     "sources": [
+      "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+      "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
+     ]
+    },
+    "sub": "of a ₹10.3 lakh Cr company"
+   },
+   "at": {
+    "in": 9.443
+   }
+  },
+  {
+   "type": "NumberStack",
+   "in": "focusPull",
+   "props": {
+    "title": "One lot",
+    "rows": [
+     {
+      "label": "Shares",
+      "value": {
+       "value": 12,
+       "unit": "shares",
+       "basis": "minimum bid, multiples of 12",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/"
+       ]
+      }
+     },
+     {
+      "label": "Minimum bid",
+      "value": {
+       "value": 13428,
+       "unit": "",
+       "currency": "INR",
+       "basis": "one lot, 12 × ₹1,119",
+       "sources": [
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
+        "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
+       ]
+      }
+     }
+    ],
+    "sub": "at ₹1,119, top of the band"
+   },
+   "at": {
+    "in": 10.863,
+    "values": [
+     11.801,
+     12.771
+    ],
+    "valuesEnd": [
+     12.502,
+     13.566
+    ]
+   }
+  },
+  {
+   "type": "EntityCard",
+   "in": "focusPull",
+   "props": {
+    "letters": "RIL",
+    "sub": "Reliance Industries · parent",
+    "tag": "₹2,500 Cr quota"
+   },
+   "at": {
+    "in": 13.971,
+    "letters": 14.271,
+    "sub": 15.054,
+    "tag": 16.554
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since the band · 14–19 Oct",
+    "query": "RIL vs Nifty",
+    "series": [
+     {
+      "symbol": "Reliance Industries",
+      "first": 1174.6,
+      "last": 1202.0,
+      "firstDate": "2026-10-14",
+      "lastDate": "2026-10-19",
+      "pct": 2.3327,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty 50",
+      "first": 22622.7,
+      "last": 22888.95,
+      "firstDate": "2026-10-14",
+      "lastDate": "2026-10-19",
+      "pct": 1.1769,
+      "currency": "INR"
+     }
+    ],
+    "labels": [
+     "RIL",
+     "Nifty 50"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "at": {
+    "in": 17.193,
+    "query": 18.043,
+    "send": 18.88,
+    "bar1": 19.332,
+    "bar1End": 19.694,
+    "toggle": 20.226,
+    "bar2": 20.737,
+    "bar2End": 20.907,
+    "verdict": [
+     21.007,
+     21.207
+    ],
+    "strike": 21.407
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     494,
+     350,
+     180,
+     46
+    ],
+    "tags": [
+     "Anchors · 19 Oct",
+     "Retail · 21–23 Oct"
+    ],
+    "source": "Mint · 19 Oct 2026",
+    "imageW": 1408,
+    "imageH": 600
+   },
+   "at": {
+    "in": 21.58,
+    "tags": [
+     22.463,
+     25.157
+    ],
+    "highlight": 23.938
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 26.398
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "*₹30,213 Cr*.",
+   "out": 1.991
+  },
+  {
+   "in": 1.991,
+   "text": "Jio Platforms goes public.",
+   "out": 3.99
+  },
+  {
+   "in": 3.99,
+   "text": "India's *biggest* IPO, EVER.",
+   "out": 6.376
+  },
+  {
+   "in": 6.376,
+   "text": "It breaks *_Hyundai's* 2024 record.",
+   "out": 8.75
+  },
+  {
+   "in": 8.75,
+   "text": "Yet it sells just *2.9%* of Jio.",
+   "out": 11.163
+  },
+  {
+   "in": 11.163,
+   "text": "One lot: 12 shares,",
+   "out": 12.771
+  },
+  {
+   "in": 12.771,
+   "text": "*₹13,428*.",
+   "out": 14.271
+  },
+  {
+   "in": 14.271,
+   "text": "RIL holders get a *₹2,500 Cr* quota.",
+   "out": 17.393
+  },
+  {
+   "in": 17.393,
+   "text": "Since the price band, RIL is up *^2.3%*.",
+   "out": 19.967
+  },
+  {
+   "in": 19.967,
+   "text": "The Nifty, 1.2%.",
+   "out": 21.68
+  },
+  {
+   "in": 21.68,
+   "text": "Anchors bid today.",
+   "out": 23.155
+  },
+  {
+   "in": 23.155,
+   "text": "Retail gets *October 21 to 23*.",
+   "out": 26.798
+  }
+ ]
+}
