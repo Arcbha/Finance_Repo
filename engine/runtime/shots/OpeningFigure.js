@@ -1,5 +1,6 @@
 // OpeningFigure — the hardest figure, huge, white on the blue field, in the first second; morphs into the next StatCard.
-// props: subject, value (prices ref → {pct}), unit?, tailWords[]   anchors: in, value, valueEnd, tail[]
+// props: subject, value (prices ref → {pct}), unit?, tailWords[], oversize? (enter bleeding off the frame)
+// anchors: in, value, valueEnd, tail[]
 'use strict';
 E.shot('OpeningFigure', ctx => {
   const { props: p, at, cam } = ctx, s = p.value;
@@ -34,7 +35,9 @@ E.shot('OpeningFigure', ctx => {
         opacity: ent, filter: `blur(${(1 - ent) * 14}px)`, fontWeight: Math.round(E.lerp(550, 600, m)) });
       const ne = E.eOut(E.P(t, at.value, at.value + 0.4)), cnt = E.eOut(E.P(t, at.value + 0.09, at.valueEnd));
       num.textContent = E.fig(s, cnt).replace('%', p.unit || '%');
-      E.css(num, { top: E.lerp(E.lerp(760, 690, ne), 590, m) + 'px', fontSize: E.lerp(300, 150, m) + 'px', opacity: ne, filter: `blur(${(1 - ne) * 16}px)`,
+      // oversize: the figure enters ~140% (bleeding off both edges) and eases to the house 300px while it is spoken
+      const ov = p.oversize ? E.eIO(E.P(t, at.value, at.valueEnd)) : 1;
+      E.css(num, { top: E.lerp(E.lerp(760, 690, ne), 590, m) + 'px', fontSize: E.lerp(E.lerp(420, 300, ov), 150, m) + 'px', left: E.lerp(-70, 132, ov) + 'px', opacity: ne, filter: `blur(${(1 - ne) * 16}px)`,
         color: m > 0 ? `rgb(${E.lerp(255, tone[0], m)},${E.lerp(255, tone[1], m)},${E.lerp(255, tone[2], m)})` : '#fff', fontWeight: Math.round(E.lerp(450, 500, m)) });
       words.forEach((w, i) => E.blurIn(w, t, at.tail[i], .25, 14));
       E.css(sess, { opacity: 1 - E.P(t, M - 0.05, M + 0.2) });

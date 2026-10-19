@@ -11,7 +11,8 @@
       ],
       "optional": [
         "unit",
-        "tailWords"
+        "tailWords",
+        "oversize"
       ],
       "anchors": [
         "in",
@@ -201,6 +202,29 @@
         "chips"
       ],
       "use": "Results / guidance / deal terms: 2–3 figures (figures:KEY), counting on their words, YoY chips"
+    },
+    "SplitFigure": {
+      "props": [
+        "total",
+        "part",
+        "chips"
+      ],
+      "optional": [
+        "caption",
+        "partLabel",
+        "exact"
+      ],
+      "anchors": [
+        "in",
+        "total",
+        "totalEnd",
+        "split",
+        "chips"
+      ],
+      "optionalAnchors": [
+        "settle"
+      ],
+      "use": "A total that divides: dividend per share, bonus/split ratio, per-holder payout (figures:KEY total + part; 2–6 chips; exact:true checks part×chips = total)"
     },
     "EndBrand": {
       "props": [],

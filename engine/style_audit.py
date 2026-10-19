@@ -68,6 +68,18 @@ SCAN = """() => {
 }"""
 
 
+FIGSCAN = """() => {                       // whole-element text (digits may be split into spans), captions excluded
+  const out = [];
+  for (const el of document.querySelectorAll('#stage *')) {
+    if (el.closest('#caps')) continue;
+    const t = el.textContent.trim(); if (!t || t.length > 24) continue;
+    let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none') { o = 0; break } o *= +s.opacity }
+    if (o > 0.6) out.push(t);
+  }
+  return out;
+}"""
+
+
 async def dom_scan(reel, times, figure_checks):
     from playwright.async_api import async_playwright
     port = render.serve()
@@ -81,7 +93,7 @@ async def dom_scan(reel, times, figure_checks):
         figs = []
         for fc in figure_checks:
             await pg.evaluate(f"window.render({fc['t'] + 0.15})")
-            texts = [x["t"] for x in await pg.evaluate(SCAN)]
+            texts = await pg.evaluate(FIGSCAN)
             fc["screen"] = next((x for x in texts if fc["digits"] in x.replace(",", "")), None)
             figs.append(fc)
         await b.close()
@@ -99,6 +111,9 @@ def figure_checks(tl):
         if s["type"] == "SearchToChart":
             for k, ser in zip(("bar1End", "bar2End"), p["series"]):
                 out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
+        if s["type"] == "SplitFigure":
+            f = p["total"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+            out.append({"shot": s["type"], "t": at["totalEnd"], "digits": f"{f['value']:.{dp}f}"})
         if s["type"] == "NumberStack":
             for r, te in zip(p["rows"], at["valuesEnd"]):
                 f = r["value"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)

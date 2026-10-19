@@ -13,9 +13,9 @@ You are the **builder** of the Rupee Mechanics studio. You run the engine and re
 | Step | Command | Done when |
 |---|---|---|
 | assets | `python3 engine/assets.py <slug>` | prints `0 failed`. Otherwise report the failed lines verbatim and STOP (never a placeholder) |
-| compile | `python3 engine/compile.py <slug> --final` | ✓ |
+| compile | `python3 engine/compile.py <slug>` (voice: add `--final`) | ✓ |
 | stills | `python3 engine/render.py <slug> stills <t1,t2,…>` with one time per shot, 60% into the shot (from timeline.json `at.in`) | you have viewed at most 4 stills: the opening, the busiest shot, the proof, the end |
-| final | `python3 engine/render.py <slug> final` | `renders/<slug>.mp4` written. It resumes by itself if interrupted |
+| final | visual preview: `python3 engine/render.py <slug> final --allow-estimate` (stamped PREVIEW · ESTIMATED TIMING) · voice: `python3 engine/render.py <slug> final` | `renders/<slug>.mp4` written. It resumes by itself if interrupted |
 | audit | `python3 engine/style_audit.py <slug>` | `audit/style.txt` written (pass or fail) |
 
 If a still shows something broken (missing image, text off screen, overlapping cards), fix the shot list before the final render. If the cause is in the engine, report it and stop.

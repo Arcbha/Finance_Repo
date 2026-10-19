@@ -34,6 +34,13 @@ E.blurIn = (el, t, t0, d = .32, dy = 24) => { const k = eOut(P(t, t0, t0 + d)); 
 E.fig = (s, k = 1, dp = 1) => (s.pct < 0 ? MINUS : s.pct > 0 ? '+' : '') + (+Math.abs(s.pct).toFixed(dp) * k).toFixed(dp) + '%';
 E.money = (v, cur) => (cur === 'INR' ? '₹' : cur === 'USD' ? '$' : '') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 E.tone = s => s.pct < 0 ? 'loss' : 'gain';
+// figures:KEY values (revenue, payout…) — ₹ with Indian grouping, $ with Western; k = count-up progress 0..1
+E.figText = (f, k = 1) => {
+  const inr = f.currency === 'INR', dp = f.dp ?? (Math.abs(f.value) < 100 ? 1 : 0);
+  const v = (+(f.value * k).toFixed(dp)).toLocaleString(inr ? 'en-IN' : 'en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const sym = inr ? '₹' : f.currency === 'USD' ? '$' : '';
+  return f.unit === '%' ? `${v}%` : `${sym}${v}${f.unit ? ' ' + f.unit : ''}`;
+};
 
 // ---- blue field (bookends): shots set E.frame.blue = x offset to show it this frame
 E.blueField = t => {

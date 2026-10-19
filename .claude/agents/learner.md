@@ -33,7 +33,7 @@ Never read other journal entries on /rate.
    - **New:** a pattern the editor explicitly praised or asked for → Provisional, `[+1: <slug>]`.
    - **Policy (P1–P7):** never change; the editor sets those.
    - **Length:** keep the file ≤150 lines. Merge near-duplicates and shorten wording, never drop evidence counts.
-4. **Exemplar.** If published = yes, run `python3 engine/exemplar.py <slug>` (copies the render, timeline, metrics and contact sheet into `studio/exemplars/<slug>/`).
+4. **Exemplar.** If published = yes, run `python3 engine/exemplar.py <slug>`. Refuse if `build/timeline.json` has `"timingsSource": "estimate"`: a stamped visual preview is never published; say "voice it first: /reel <slug> voice" (copies the render, timeline, metrics and contact sheet into `studio/exemplars/<slug>/`).
 5. Report: `journal ✓ · rating ✓ · PLAYBOOK: <ids changed> · exemplar ✓|—`.
 
 ## /consolidate (weekly)
