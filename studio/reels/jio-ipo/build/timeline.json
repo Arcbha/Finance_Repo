@@ -12,6 +12,74 @@
   "follow": "Follow",
   "following": "Following ✓"
  },
+ "theme": {
+  "name": "launch",
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false
+ },
+ "captionStyle": "plain",
+ "ghosts": [],
+ "moves": [],
  "shots": [
   {
    "type": "OpeningFigure",
@@ -257,62 +325,410 @@
   {
    "in": 0.35,
    "text": "*₹30,213 Cr*.",
-   "out": 1.991
+   "out": 1.991,
+   "words": [
+    {
+     "t": "₹30,213",
+     "k": "a",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Cr.",
+     "k": "a",
+     "sp": false,
+     "at": 1.133
+    }
+   ]
   },
   {
    "in": 1.991,
    "text": "Jio Platforms goes public.",
-   "out": 3.99
+   "out": 3.99,
+   "words": [
+    {
+     "t": "Jio",
+     "k": "",
+     "sp": true,
+     "at": 1.991
+    },
+    {
+     "t": "Platforms",
+     "k": "",
+     "sp": true,
+     "at": 2.25
+    },
+    {
+     "t": "goes",
+     "k": "",
+     "sp": true,
+     "at": 2.907
+    },
+    {
+     "t": "public.",
+     "k": "",
+     "sp": false,
+     "at": 3.232
+    }
+   ]
   },
   {
    "in": 3.99,
    "text": "India's *biggest* IPO, EVER.",
-   "out": 6.376
+   "out": 6.376,
+   "words": [
+    {
+     "t": "India's",
+     "k": "",
+     "sp": true,
+     "at": 3.99
+    },
+    {
+     "t": "biggest",
+     "k": "a",
+     "sp": true,
+     "at": 4.448
+    },
+    {
+     "t": "IPO,",
+     "k": "",
+     "sp": true,
+     "at": 4.972
+    },
+    {
+     "t": "EVER.",
+     "k": "",
+     "sp": false,
+     "at": 5.351
+    }
+   ]
   },
   {
    "in": 6.376,
    "text": "It breaks *_Hyundai's* 2024 record.",
-   "out": 8.75
+   "out": 8.75,
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 6.376
+    },
+    {
+     "t": "breaks",
+     "k": "",
+     "sp": true,
+     "at": 6.569
+    },
+    {
+     "t": "Hyundai's",
+     "k": "_",
+     "sp": true,
+     "at": 7.027
+    },
+    {
+     "t": "2024",
+     "k": "",
+     "sp": true,
+     "at": 7.617
+    },
+    {
+     "t": "record.",
+     "k": "",
+     "sp": false,
+     "at": 7.942
+    }
+   ]
   },
   {
    "in": 8.75,
    "text": "Yet it sells just *2.9%* of Jio.",
-   "out": 11.163
+   "out": 11.163,
+   "words": [
+    {
+     "t": "Yet",
+     "k": "",
+     "sp": true,
+     "at": 8.75
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 9.009
+    },
+    {
+     "t": "sells",
+     "k": "",
+     "sp": true,
+     "at": 9.202
+    },
+    {
+     "t": "just",
+     "k": "",
+     "sp": true,
+     "at": 9.593
+    },
+    {
+     "t": "2.9%",
+     "k": "a",
+     "sp": true,
+     "at": 9.919
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 10.111
+    },
+    {
+     "t": "Jio.",
+     "k": "",
+     "sp": false,
+     "at": 10.304
+    }
+   ]
   },
   {
    "in": 11.163,
    "text": "One lot: 12 shares,",
-   "out": 12.771
+   "out": 12.771,
+   "words": [
+    {
+     "t": "One",
+     "k": "",
+     "sp": true,
+     "at": 11.163
+    },
+    {
+     "t": "lot:",
+     "k": "",
+     "sp": true,
+     "at": 11.422
+    },
+    {
+     "t": "12",
+     "k": "",
+     "sp": true,
+     "at": 11.801
+    },
+    {
+     "t": "shares,",
+     "k": "",
+     "sp": false,
+     "at": 11.993
+    }
+   ]
   },
   {
    "in": 12.771,
    "text": "*₹13,428*.",
-   "out": 14.271
+   "out": 14.271,
+   "words": [
+    {
+     "t": "₹13,428.",
+     "k": "a",
+     "sp": false,
+     "at": 12.771
+    }
+   ]
   },
   {
    "in": 14.271,
    "text": "RIL holders get a *₹2,500 Cr* quota.",
-   "out": 17.393
+   "out": 17.393,
+   "words": [
+    {
+     "t": "RIL",
+     "k": "",
+     "sp": true,
+     "at": 14.271
+    },
+    {
+     "t": "holders",
+     "k": "",
+     "sp": true,
+     "at": 14.53
+    },
+    {
+     "t": "get",
+     "k": "",
+     "sp": true,
+     "at": 15.054
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 15.313
+    },
+    {
+     "t": "₹2,500",
+     "k": "a",
+     "sp": true,
+     "at": 15.493
+    },
+    {
+     "t": "Cr",
+     "k": "a",
+     "sp": true,
+     "at": 16.21
+    },
+    {
+     "t": "quota.",
+     "k": "",
+     "sp": false,
+     "at": 16.601
+    }
+   ]
   },
   {
    "in": 17.393,
    "text": "Since the price band, RIL is up *^2.3%*.",
-   "out": 19.967
+   "out": 19.967,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 17.393
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 17.784
+    },
+    {
+     "t": "price",
+     "k": "",
+     "sp": true,
+     "at": 18.043
+    },
+    {
+     "t": "band,",
+     "k": "",
+     "sp": true,
+     "at": 18.435
+    },
+    {
+     "t": "RIL",
+     "k": "",
+     "sp": true,
+     "at": 18.88
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 19.139
+    },
+    {
+     "t": "up",
+     "k": "",
+     "sp": true,
+     "at": 19.332
+    },
+    {
+     "t": "2.3%.",
+     "k": "^",
+     "sp": false,
+     "at": 19.524
+    }
+   ]
   },
   {
    "in": 19.967,
    "text": "The Nifty, 1.2%.",
-   "out": 21.68
+   "out": 21.68,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 19.967
+    },
+    {
+     "t": "Nifty,",
+     "k": "",
+     "sp": true,
+     "at": 20.226
+    },
+    {
+     "t": "1.2%.",
+     "k": "",
+     "sp": false,
+     "at": 20.737
+    }
+   ]
   },
   {
    "in": 21.68,
    "text": "Anchors bid today.",
-   "out": 23.155
+   "out": 23.155,
+   "words": [
+    {
+     "t": "Anchors",
+     "k": "",
+     "sp": true,
+     "at": 21.68
+    },
+    {
+     "t": "bid",
+     "k": "",
+     "sp": true,
+     "at": 22.204
+    },
+    {
+     "t": "today.",
+     "k": "",
+     "sp": false,
+     "at": 22.463
+    }
+   ]
   },
   {
    "in": 23.155,
    "text": "Retail gets *October 21 to 23*.",
-   "out": 26.798
+   "out": 26.798,
+   "words": [
+    {
+     "t": "Retail",
+     "k": "",
+     "sp": true,
+     "at": 23.155
+    },
+    {
+     "t": "gets",
+     "k": "",
+     "sp": true,
+     "at": 23.613
+    },
+    {
+     "t": "October",
+     "k": "a",
+     "sp": true,
+     "at": 23.938
+    },
+    {
+     "t": "21",
+     "k": "a",
+     "sp": true,
+     "at": 25.251
+    },
+    {
+     "t": "to",
+     "k": "a",
+     "sp": true,
+     "at": 25.444
+    },
+    {
+     "t": "23.",
+     "k": "a",
+     "sp": false,
+     "at": 25.703
+    }
+   ]
   }
  ]
 }

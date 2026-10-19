@@ -16,12 +16,12 @@ E.shot('HeadlineProof', ctx => {
     events: [T, ...E.arr(at.tags), at.highlight],
     build() {
       pinC = E.el(`<div class="abs" style="left:70px;top:478px;display:flex;gap:14px">${p.tags.map((tg, i) => i === 0
-        ? `<div style="display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:#0a5cff;color:#fff;font-weight:600;font-size:28px;box-shadow:0 10px 24px rgba(10,92,255,.35)"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span>${E.esc(tg)}</div>`
-        : `<div style="padding:14px 24px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:28px;box-shadow:0 0 0 1px rgba(13,18,34,.06),0 10px 24px rgba(13,18,34,.10)">${E.esc(tg)}</div>`).join('')}</div>`);
+        ? `<div style="display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:28px;box-shadow:0 10px 24px rgba(var(--accentRGB),.35)"><span style="width:14px;height:14px;border-radius:50%;background:var(--onAccent)"></span>${E.esc(tg)}</div>`
+        : `<div style="padding:14px 24px;border-radius:999px;background:var(--surf0);color:var(--ink);font-weight:600;font-size:28px;box-shadow:0 0 0 1px rgba(var(--shadowRGB),.06),0 10px 24px rgba(var(--shadowRGB),.10)">${E.esc(tg)}</div>`).join('')}</div>`);
       pins = [...pinC.children];
       head = E.el(`<div class="abs surf" style="left:70px;top:568px;width:${W}px;height:${Hh}px;border-radius:30px;overflow:hidden;transform-origin:0 0">
         <img src="${E.asset(p.image)}" style="position:absolute;left:0;top:0;width:${W}px;height:${Hh}px">
-        <div class="abs" style="left:${hx}px;top:${hy}px;height:${hh}px;width:0;background:rgba(10,92,255,.22);border-radius:6px;mix-blend-mode:multiply"></div></div>`);
+        <div class="abs" style="left:${hx}px;top:${hy}px;height:${hh}px;width:0;background:rgba(var(--accentRGB),.3);border-radius:6px;mix-blend-mode:multiply"></div></div>`);
       hl = head.children[1];
       srcL = E.el(`<div class="abs" style="left:72px;top:${568 + Hh + 21}px;font-size:24px;font-weight:600;letter-spacing:.1em;color:var(--sub)">${E.esc((p.source || '').toUpperCase())}</div>`);
       cam.append(pinC, head, srcL);

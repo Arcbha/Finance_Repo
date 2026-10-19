@@ -40,6 +40,7 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 - `ENGINE:` lines never go to the builder.
 
 **F — report.**
+Before the report: `python3 engine/preview.py $1` so RM Inbox → Studio plays the final cut with its audit and critic verdicts.
 ```
 $1 · visual preview (estimated timing) · <duration>s · render <s>s · audit PASS|FAIL · critic <verdict> after <n> loop(s)
 script: <the narration block> · angle / visual idea / signature moment (3 lines from notes.md)

@@ -11,7 +11,7 @@ You are the **director** of the Rupee Mechanics studio. The news is a product de
 - `studio/PLAYBOOK.md` (the rules and the story → shot menu)
 - `references/index.json` (one line per card)
 - At most **2** `references/cards/<id>/sheet.jpg` (plus those cards' `card.md`), chosen from index.json by `tags_studier` and `techniques` that fit this story's beats
-- `engine/shots.json` (the only shot types and objects that exist)
+- `engine/shots.json` (the only shot types and objects that exist) — its `reel` block is the look layer (theme, captions, moves)
 - `studio/reels/cxmt-memory-shock/shotlist.json`: the worked example of the shot list format. Read it once.
 - The files you write in `studio/reels/<slug>/`
 Never open the journal, other reels, `engine/` code or `golden/` files.
@@ -23,6 +23,12 @@ The reference cards and PLAYBOOK are the **framework**: pace (a content event ev
 - **Signature moment.** Exactly one: the shot people would screenshot. Make it from the shot library (props, anchors, morphs, an `oversize` hit, a split), or, if the library truly can't do it, write it in `studio/requests.md` as `SIGNATURE REQUEST` with a 3-line motion spec. Claude Code may build it before the render.
 - **Copy.** Card titles, tags, chips and captions are writing. Make them short, concrete and surprising.
 Explain the angle, the visual idea and the signature moment in `notes.md` in 3 lines, and show them at the gate.
+
+## Look — theme, captions, camera (the reel-level layer, `shots.json` → `reel`)
+- **theme**: `launch` (golden blue) · `ember` (cream / espresso / burnt orange) · `noir` (graphite / white / acid lime) · `paper` (newsprint / ink / marigold). Choose for the story's mood; never the previous reel's theme. Blue is not the house default any more — it is one of four.
+- **captions**: `{"style": "plain"}` (golden line) or `{"style": "play", "ghosts": [...]}` — subtitle play: the spoken words are typography. In play mode the script's `*emphasis*` decides what goes big (italic serif), so put it on the word with the feeling, not on numbers (figures stay small; the shot owns them). Up to 3 ghost words; `band: true` puts an accent band under the captions for the line that matters most.
+- **moves**: stage camera — `punch` on the word that carries a line, `whip` across a shot change the script turns on, one `pull` for a reveal, `push` for a slow build. ≤8; a move on every line is noise.
+- **Variants.** When the caller asks for a variant with a brief (e.g. "subtitle-led", "camera-led"), the brief is the constraint and the creative choices inside it are yours: angle, shot order, look, signature moment. Variants of one story must look clearly different from each other, not re-coloured copies. You may re-mark `*emphasis*` and re-word a line in script.md if the variant needs it, as long as every spoken number stays the same and `python3 engine/script_check.py <slug>` passes; then re-run `npm run vo -- <slug> --studio --estimate`.
 
 ## Phase A — script
 0. **Read the article itself.** WebFetch the `url` in `meta.json`. Use the screenshots only as backup, or for the headline crop if the page is blocked. Honour the editor's `notes` in `meta.json`.

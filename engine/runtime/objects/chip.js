@@ -31,14 +31,14 @@ E.object('chip', {
   },
   // inside the die: cells, a production sweep, then the cells shrink. a = {arrive, sweep, spot, density} in 0..1
   inside(g, t, a) {
-    const bg = g.createRadialGradient(478, 860, 80, 478, 860, 1300); bg.addColorStop(0, '#2050ec'); bg.addColorStop(.55, '#0b2496'); bg.addColorStop(1, '#040a2e');
+    const bg = g.createRadialGradient(478, 860, 80, 478, 860, 1300); const [c0, c1, c2] = E.T.cellsBg; bg.addColorStop(0, c0); bg.addColorStop(.55, c1); bg.addColorStop(1, c2);
     g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
     const s = E.lerp(64, 30, a.density), gap = s * 0.14, off = (t * 18) % s;
     const f = E.lerp(-500, 2700, a.sweep);
     for (let y = -s + ((860 - off) % s) - s; y < 1920 + s; y += s) for (let x = -s + (478 % s) - s; x < 1080 + s; x += s) {
       const d = x * .6 + (1920 - y) * .8; let al = .09 + (d < f ? .16 : 0) + .5 * Math.exp(-Math.pow((f - d) / 240, 2)) * (f > -400 && f < 2700 ? 1 : 0);
       const r = Math.hypot(x + s / 2 - 478, y + s / 2 - 760); al += a.spot * .45 * Math.exp(-Math.pow(r / 420, 2)) + a.arrive * .25;
-      g.fillStyle = `rgba(150,185,255,${E.clamp(al, 0, .85)})`; const w = s - gap;
+      g.fillStyle = `rgba(${E.T.cells},${E.clamp(al, 0, .85)})`; const w = s - gap;
       g.beginPath(); g.roundRect(x + gap / 2, y + gap / 2, w, w, w * .18); g.fill();
     }
   },

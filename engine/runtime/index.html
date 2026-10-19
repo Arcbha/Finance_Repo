@@ -3,42 +3,53 @@
 <!-- Rupee Mechanics engine: one page renders any reel from build/timeline.json (?reel=/studio/reels/<slug>). Styles are the golden v3 tokens. -->
 <style>
 @font-face{font-family:Inter;src:url(fonts/Inter-Variable.woff2);font-weight:100 900}
-:root{--ink:#0d1222;--sub:#6b7286;--blue:#0a5cff;--loss:#ff3b30;--gain:#1f9d6b;--surf:#ffffff}
+@font-face{font-family:'Instrument Serif';src:url(fonts/InstrumentSerif-Italic.ttf);font-style:italic;font-weight:400}
+/* theme tokens: main.js sets them from timeline.theme (engine/themes.json); these are launch (golden v3) */
+:root{--ink:#0d1222;--sub:#6b7286;--accent:#0a5cff;--loss:#ff3b30;--gain:#1f9d6b;--surf0:#ffffff;--surf1:#f6f7fb;--shadowRGB:13,18,34;
+  --canvas0:#fbfcfe;--canvas1:#eef0f5;--canvas2:#e3e6ee;--field0:#0a3ff0;--field1:#1f6bff;--field2:#5fa0ff;--fieldGlow:#e9f3ff;--fieldDeep:#0632d6;--accentRGB:10,92,255}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#eef0f5}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--canvas1)}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--ink);
   -webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11","tnum"}
 .abs{position:absolute}
 .layer{position:absolute;inset:0}
 .cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
-.surf{background:linear-gradient(180deg,#ffffff 0%,#f6f7fb 100%);border-radius:44px;
-  box-shadow:0 0 0 1px rgba(13,18,34,.05),0 1px 2px rgba(13,18,34,.04),0 12px 28px rgba(13,18,34,.07),0 48px 96px rgba(13,18,34,.10),inset 0 1px 0 #fff}
+.surf{background:linear-gradient(180deg,var(--surf0) 0%,var(--surf1) 100%);border-radius:44px;
+  box-shadow:0 0 0 1px rgba(var(--shadowRGB),.05),0 1px 2px rgba(var(--shadowRGB),.04),0 12px 28px rgba(var(--shadowRGB),.07),0 48px 96px rgba(var(--shadowRGB),.10),inset 0 1px 0 var(--surf0)}
 .d{letter-spacing:-.045em;line-height:.95}
 .lbl{font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
-#bgbase{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,#fbfcfe 0%,#eef0f5 55%,#e3e6ee 100%)}
+#bgbase{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,var(--canvas0) 0%,var(--canvas1) 55%,var(--canvas2) 100%)}
+#ghost{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rig{position:absolute;inset:0;transform-origin:0 0}
 #blue{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:5;display:none}
 #blueFill{position:absolute;left:-300px;top:-300px;width:1680px;height:2520px}
 #cursor{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:40;opacity:0;
-  background:radial-gradient(circle at 38% 32%,#fff,#eef2ff 70%);box-shadow:0 0 0 2.5px rgba(10,92,255,.9),0 10px 26px rgba(13,18,34,.28)}
-#ripple{position:absolute;border-radius:50%;border:3px solid rgba(10,92,255,.75);z-index:39;opacity:0}
+  background:radial-gradient(circle at 38% 32%,#fff,#eef2ff 70%);box-shadow:0 0 0 2.5px rgba(var(--accentRGB),.9),0 10px 26px rgba(13,18,34,.28)}
+#ripple{position:absolute;border-radius:50%;border:3px solid rgba(var(--accentRGB),.75);z-index:39;opacity:0}
 #caps{position:absolute;left:70px;right:193px;bottom:470px;display:flex;justify-content:center;z-index:50}
 #capt{max-width:820px;text-align:center;font-weight:600;font-size:52px;line-height:1.14;letter-spacing:-.025em}
+#play{position:absolute;left:70px;width:817px;top:1236px;height:264px;z-index:50;pointer-events:none}
+#play .w{display:inline-block;white-space:pre;will-change:transform,filter,opacity}
+.serif{font-family:'Instrument Serif',Inter,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 </style></head>
 <body><div id="stage">
 <div id="bgbase"></div>
-<div id="scenes"></div>
+<div id="ghost"></div>
+<div id="rig"><div id="scenes"></div></div>
 <div id="blue"><svg id="blueFill" viewBox="0 0 1680 2520"><defs>
-  <radialGradient id="b1" cx=".28" cy=".42" r=".75"><stop offset="0" stop-color="#0a3ff0"/><stop offset=".55" stop-color="#1f6bff"/><stop offset="1" stop-color="#5fa0ff"/></radialGradient>
-  <radialGradient id="b2"><stop offset="0" stop-color="#e9f3ff"/><stop offset="1" stop-color="#e9f3ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="b1" cx=".28" cy=".42" r=".75"><stop offset="0" style="stop-color:var(--field0)"/><stop offset=".55" style="stop-color:var(--field1)"/><stop offset="1" style="stop-color:var(--field2)"/></radialGradient>
+  <radialGradient id="b2"><stop offset="0" style="stop-color:var(--fieldGlow)"/><stop offset="1" style="stop-color:var(--fieldGlow);stop-opacity:0"/></radialGradient>
   <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter></defs>
   <rect width="1680" height="2520" fill="url(#b1)"/>
   <ellipse id="bw" cx="1350" cy="900" rx="520" ry="900" fill="url(#b2)" filter="url(#bl)"/>
-  <ellipse id="bd" cx="300" cy="1500" rx="420" ry="700" fill="#0632d6" opacity=".55" filter="url(#bl)"/>
+  <ellipse id="bd" cx="300" cy="1500" rx="420" ry="700" style="fill:var(--fieldDeep)" opacity=".55" filter="url(#bl)"/>
 </svg></div>
 <div id="ripple"></div><div id="cursor"></div>
 <div id="caps"><p id="capt"></p></div>
+<div id="play"></div>
 </div>
 <script src="core.js"></script>
+<script src="play.js"></script>
 <script src="objects/chip.js"></script>
 <script src="shots/OpeningFigure.js"></script>
 <script src="shots/StatCard.js"></script>

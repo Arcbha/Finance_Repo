@@ -27,10 +27,10 @@ E.shot('NumberStack', ctx => {
       cam.append(card, title, sub);
       els = rows.map((r, i) => {
         const y = top + 150 + i * RH;
-        const line = E.el(`<div class="abs" style="left:114px;width:729px;top:${y}px;border-top:2px solid rgba(13,18,34,.07)"></div>`);
+        const line = E.el(`<div class="abs" style="left:114px;width:729px;top:${y}px;border-top:2px solid rgba(var(--inkRGB),.09)"></div>`);
         const lbl = E.el(`<div class="abs lbl" style="left:118px;top:${y + 36}px">${E.esc(r.label)}</div>`);
         const val = E.el(`<div class="abs d" style="left:112px;top:${y + 78}px;font-weight:500;font-size:96px;white-space:nowrap">${show(r.value, 0)}</div>`);
-        const chip = E.el(`<div class="abs" style="right:${1080 - 70 - 817 + 48}px;top:${y + 100}px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:28px;white-space:nowrap;color:#fff;background:${good(r.value) ? '#1f9d6b' : '#ff3b30'};box-shadow:0 10px 24px ${good(r.value) ? 'rgba(31,157,107,.28)' : 'rgba(255,59,48,.28)'}">${E.esc(chipText(r.value))}</div>`);
+        const chip = E.el(`<div class="abs" style="right:${1080 - 70 - 817 + 48}px;top:${y + 100}px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:28px;white-space:nowrap;color:#fff;background:${good(r.value) ? 'var(--gain)' : 'var(--loss)'};box-shadow:0 10px 24px ${good(r.value) ? 'rgba(var(--gainRGB),.28)' : 'rgba(var(--lossRGB),.28)'}">${E.esc(chipText(r.value))}</div>`);
         if (r.value.change === undefined && r.value.pts === undefined) chip.style.display = 'none';
         cam.append(line, lbl, val, chip);
         return { line, lbl, val, chip };

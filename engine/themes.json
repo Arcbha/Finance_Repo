@@ -1,0 +1,259 @@
+{
+ "_doc": "Reel palettes. shotlist.json \"theme\": one of these (default launch = golden v3, pixel-identical). Every shot reads colours from these tokens; canvas = background gradient, field = the full-bleed colour field (bookends, FieldFigure), onField = text on it. RGB tokens are 'r,g,b' for rgba(). Rotation: not the same theme as the previous reel.",
+ "launch": {
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false
+ },
+ "ember": {
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false
+ },
+ "noir": {
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false
+ },
+ "paper": {
+  "label": "newsprint, black ink, marigold marker",
+  "dark": false,
+  "canvas": [
+   "#f6f2e8",
+   "#eee7d8",
+   "#e2d9c6"
+  ],
+  "ink": "#151413",
+  "inkRGB": "21,20,19",
+  "sub": "#6f685c",
+  "shadowRGB": "40,30,20",
+  "accent": "#f5b301",
+  "accentRGB": "245,179,1",
+  "accentHi": "#ffd65c",
+  "onAccent": "#151413",
+  "surf0": "#fcfaf4",
+  "surf1": "#f5f0e5",
+  "track": "#e3dccd",
+  "chip": "#efe8da",
+  "line": "#e6dfd1",
+  "gain": "#237a4b",
+  "gainRGB": "35,122,75",
+  "gainHi": "#7cc79c",
+  "loss": "#c9231a",
+  "lossRGB": "201,35,26",
+  "lossHi": "#f07a6c",
+  "field": [
+   "#e29a00",
+   "#f5b301",
+   "#ffd866"
+  ],
+  "fieldGlow": "#fff6d6",
+  "fieldDeep": "#a86d00",
+  "onField": "#151413",
+  "onFieldRGB": "21,20,19",
+  "cells": "90,60,0",
+  "cellsBg": [
+   "#f5b301",
+   "#c98a00",
+   "#5a3b00"
+  ],
+  "capGlow": "246,242,232",
+  "capField": [
+   "#151413",
+   "#151413",
+   "#9e170d",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffd65c",
+   "#ff9a8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#151413",
+  "capLight": [
+   "#151413",
+   "#151413",
+   "#c9231a",
+   "#237a4b"
+  ],
+  "capMarker": true
+ }
+}

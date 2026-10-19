@@ -146,6 +146,7 @@ def final(reel, tl, workers, fresh):
     rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}
     (reel / "build/render.json").write_text(json.dumps(rep) + "\n")
     print(f"✓ {out.relative_to(ROOT)} · render {rep['render_s']}s + encode {rep['encode_s']}s = {rep['total_s']}s")
+    subprocess.run([sys.executable, str(ROOT / "engine/preview.py"), tl["slug"]])   # phone copy for RM Inbox → Studio
 
 
 def main():
