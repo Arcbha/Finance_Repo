@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""engine/style_audit.py — measure a rendered reel against the house style (golden/MOTION-SYSTEM.md §8).
+
+    python engine/style_audit.py <slug> [--video other.mp4]     audit renders/<slug>.mp4
+    python engine/style_audit.py --calibrate                    refit targets from studio/exemplars (≥3 needed)
+
+Checks (targets: studio/audit-targets.json — seeded from golden/metrics.json, refit from exemplars, never looser than
+the hard limits):
+  camera pan frames · direction reversals · mean motion · hard cuts       measured on the video (engine/ingest.py)
+  longest gap between content events                                        resolved anchors + caption changes
+  fonts / weights / minimum text size / one display size per frame          DOM scan of the engine page
+  figures equal prices.json, and the spoken figure matches the screen      timeline + timings + DOM at each landing
+  length ≤ voice end + 1.8 s
+  visual comparison sheet                                                   audit/style-sheet.jpg (judged by the critic)
+Writes audit/style.json and audit/style.txt (one ✓/✗ line per check). Exit 1 if any check fails.
+"""
+import argparse, asyncio, json, math, re, statistics, subprocess, sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "engine"))
+import compile as compiler  # noqa: E402
+import ingest  # noqa: E402
+import render  # noqa: E402
+
+TARGETS = ROOT / "studio/audit-targets.json"
+EXEMPLARS = ROOT / "studio/exemplars"
+GOLDEN_REEL = ROOT / "studio/reels/cxmt-memory-shock"
+GOLDEN_MP4 = ROOT / "golden/golden-reel-v3.mp4"
+FONT = ROOT / "engine/runtime/fonts/Inter-Variable.woff2"
+HARD = {"pan_frames_pct_max": 25, "direction_reversals_per_s_max": 1.0, "mean_motion_range": [2.0, 4.0],
+        "max_gap_between_content_events_s": 1.5, "hard_cuts": 0, "length_over_voice_max_s": 1.8}
+# which golden shot stands in as the "same material" reference for shot types golden doesn't have
+GOLDEN_TWIN = {"PhotoHero": "HeroObject", "NumberStack": "SearchToChart"}
+
+
+def targets():
+    if TARGETS.exists():
+        return json.loads(TARGETS.read_text())
+    g = json.loads((ROOT / "golden/metrics.json").read_text())
+    t = {"source": "golden/metrics.json (golden v3)", **HARD, "fonts": ["Inter"], "max_weight": 650,
+         "min_text_px": 20, "display_px": 140, "max_display_sizes_per_frame": 1,
+         "golden": g["golden_v3"], "hard_limits": HARD,
+         "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over §8's 24px)."}
+    TARGETS.write_text(json.dumps(t, indent=1) + "\n")
+    return t
+
+
+# ------------------------------------------------------------------ DOM scan
+SCAN = """() => {
+  const out = [];
+  const vis = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return 0; o *= +s.opacity; } return o; };
+  for (const el of document.querySelectorAll('#stage *')) {
+    const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!own) continue;
+    const o = vis(el); if (o < 0.6) continue;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > 1920 || r.right < 0 || r.left > 1080 || !r.height) continue;
+    const s = getComputedStyle(el), k = el.offsetHeight ? r.height / el.offsetHeight : 1;
+    const f = parseFloat(s.filter.replace(/.*blur\\(([\\d.]+)px\\).*/, '$1')) || 0;
+    if (f > 2) continue;                       // mid focus-pull: not a resting frame
+    out.push({ t: own.slice(0, 40), fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2) });
+  }
+  return out;
+}"""
+
+
+async def dom_scan(reel, times, figure_checks):
+    from playwright.async_api import async_playwright
+    port = render.serve()
+    async with async_playwright() as p:
+        b, pg = await render.open_page(p, render.page_url(port, reel))
+        events = await pg.evaluate("window.EVENTS")
+        frames = {}
+        for t in times:
+            await pg.evaluate(f"window.render({t})")
+            frames[round(t, 2)] = await pg.evaluate(SCAN)
+        figs = []
+        for fc in figure_checks:
+            await pg.evaluate(f"window.render({fc['t'] + 0.15})")
+            texts = [x["t"] for x in await pg.evaluate(SCAN)]
+            fc["screen"] = next((x for x in texts if fc["digits"] in x.replace(",", "")), None)
+            figs.append(fc)
+        await b.close()
+    return events, frames, figs
+
+
+# ------------------------------------------------------------------ figures
+def figure_checks(tl):
+    """Every figure with a landing time: what the screen must show, from prices.json / figures."""
+    out = []
+    for s in tl["shots"]:
+        p, at = s["props"], s["at"]
+        if s["type"] == "OpeningFigure":
+            out.append({"shot": s["type"], "t": at["valueEnd"], "digits": f"{abs(p['value']['pct']):.1f}"})
+        if s["type"] == "SearchToChart":
+            for k, ser in zip(("bar1End", "bar2End"), p["series"]):
+                out.append({"shot": s["type"], "t": at[k], "digits": f"{abs(ser['pct']):.1f}"})
+        if s["type"] == "NumberStack":
+            for r, te in zip(p["rows"], at["valuesEnd"]):
+                f = r["value"]; dp = f.get("dp", 1 if abs(f["value"]) < 100 else 0)
+                out.append({"shot": s["type"], "t": te, "digits": f"{f['value']:.{dp}f}"})
+    return out
+
+
+def spoken_number(clock, t, window=1.0):
+    best = None
+    for w in clock.words:
+        if re.fullmatch(r"\d+(\.\d+)?", w["w"]) and abs(w["end"] - t) <= window:
+            if best is None or abs(w["end"] - t) < abs(best["end"] - t):
+                best = w
+    return best["w"] if best else None
+
+
+# ------------------------------------------------------------------ comparison sheet
+def frame_at(video, t, w=270, h=480):
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.3f}", "-i", str(video), "-frames:v", "1", "-vf", f"scale={w}:{h}", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
+    return Image.open(__import__("io").BytesIO(b)).convert("RGB") if b else Image.new("RGB", (w, h), (40, 40, 40))
+
+
+def shot_mid(tl, i):
+    s, nxt = tl["shots"][i], (tl["shots"][i + 1]["at"]["in"] if i + 1 < len(tl["shots"]) else tl["duration"])
+    return s["at"]["in"] + 0.6 * (nxt - s["at"]["in"])
+
+
+def font(px):
+    try:
+        return ImageFont.truetype(str(FONT), px)
+    except OSError:
+        return ImageFont.load_default(px)
+
+
+def comparison_sheet(tl, video, out):
+    gtl = json.loads((GOLDEN_REEL / "build/timeline.json").read_text())
+    ex = sorted(EXEMPLARS.glob("*/timeline.json"))[-1:] if EXEMPLARS.exists() else []
+    etl = json.loads(ex[0].read_text()) if ex else None
+    emp4 = ex[0].parent / "reel.mp4" if ex else None
+    cols = 3 if etl and emp4.exists() else 2
+    W, H, L = 270, 480, 34
+    rows = []
+    for i, s in enumerate(tl["shots"]):
+        want = GOLDEN_TWIN.get(s["type"], s["type"])
+        gi = next((k for k, g in enumerate(gtl["shots"]) if g["type"] == want), None)
+        cells = [(frame_at(GOLDEN_MP4, shot_mid(gtl, gi)) if gi is not None else Image.new("RGB", (W, H), (40, 40, 40)), f"golden · {want}")]
+        if cols == 3:
+            ei = next((k for k, g in enumerate(etl["shots"]) if g["type"] == s["type"]), None)
+            cells.append((frame_at(emp4, shot_mid(etl, ei)) if ei is not None else Image.new("RGB", (W, H), (40, 40, 40)), f"exemplar · {ex[0].parent.name}"))
+        cells.append((frame_at(video, shot_mid(tl, i)), f"this · {s['type']} @{shot_mid(tl, i):.1f}s"))
+        rows.append(cells)
+    sheet = Image.new("RGB", (cols * W * 2 + 24, math.ceil(len(rows) / 2) * (H + L) + 8), (13, 18, 34))
+    d = ImageDraw.Draw(sheet)
+    for k, cells in enumerate(rows):
+        x0, y0 = (k % 2) * (cols * W + 24), (k // 2) * (H + L)
+        for j, (im, lab) in enumerate(cells):
+            sheet.paste(im, (x0 + j * W, y0 + L))
+            d.text((x0 + j * W + 6, y0 + 8), lab[:34], font=font(14), fill="white")
+    sheet.save(out, quality=86)
+
+
+# ------------------------------------------------------------------ audit
+def audit(slug, video=None):
+    T = targets()
+    reel, tl = compiler.compile_reel(slug)
+    clock = compiler.Clock(json.loads((reel / "timings.json").read_text()), json.loads((reel / "shotlist.json").read_text()).get("voiceCut"))
+    video = Path(video) if video else reel / "renders" / f"{tl['slug']}.mp4"
+    if not video.exists():
+        sys.exit(f"✗ {video.relative_to(ROOT)} not found — run engine/render.py {slug} final first")
+    print(f"measuring {video.name} …")
+    m = ingest.measure(video)
+    figs = figure_checks(tl)
+    times = sorted(set([round(x * 0.5, 2) for x in range(int(tl["duration"] * 2))]))
+    events, frames, figs = asyncio.run(dom_scan(reel, times, figs))
+
+    rows, ok = [], True
+
+    def check(name, good, observed, target):
+        nonlocal ok
+        ok &= bool(good)
+        rows.append({"check": name, "pass": bool(good), "observed": observed, "target": target})
+
+    check("Camera pan frames", m["pan_frames_pct"] <= T["pan_frames_pct_max"], f"{m['pan_frames_pct']}%", f"≤ {T['pan_frames_pct_max']}% (golden {T['golden']['pan_frames_pct']}%)")
+    check("Direction reversals", m["direction_reversals_per_s"] <= T["direction_reversals_per_s_max"], f"{m['direction_reversals_per_s']}/s", f"≤ {T['direction_reversals_per_s_max']}/s (golden {T['golden']['direction_reversals_per_s']})")
+    lo, hi = T["mean_motion_range"]
+    check("Mean frame-to-frame motion", lo <= m["mean_motion"] <= hi, m["mean_motion"], f"{lo}–{hi} (golden {T['golden']['mean_motion']})")
+    check("Hard cuts", m["hard_cuts"] <= T["hard_cuts"], f"{m['hard_cuts']}{' at ' + ', '.join(map(str, m['cut_times_s'])) if m['hard_cuts'] else ''}", str(T["hard_cuts"]))
+    end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
+    ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [0.0, end]))
+    gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
+    g, at = max(gaps)
+    check("Longest gap between content events", g <= T["max_gap_between_content_events_s"] + 1e-6, f"{g:.2f}s (from {at:.2f}s)", f"≤ {T['max_gap_between_content_events_s']}s")
+
+    allt = [x for fr in frames.values() for x in fr]
+    bad_fam = sorted({x["fam"].split(",")[0].strip("'\" ") for x in allt} - set(T["fonts"]))
+    check("Fonts", not bad_fam, ", ".join(bad_fam) or "Inter only", " / ".join(T["fonts"]))
+    heavy = sorted({(x["w"], x["t"]) for x in allt if x["w"] > T["max_weight"] and len(x["t"]) > 2})
+    check("Weights", not heavy, f"max {max([x['w'] for x in allt if len(x['t']) > 2] or [0])}" + (f" — {heavy[0][1]!r} at {heavy[0][0]}" if heavy else ""), f"≤ {T['max_weight']} (no Black/900; ✓-style glyphs exempt)")
+    small = min(allt, key=lambda x: x["px"]) if allt else {"px": 0, "t": ""}
+    check("Minimum text size", small["px"] >= T["min_text_px"] - 0.5, f"{small['px']}px ({small['t']!r})", f"≥ {T['min_text_px']}px on screen")
+    multi = []
+    for t, fr in frames.items():
+        disp = sorted({round(x["px"] / 10) for x in fr if x["px"] >= T["display_px"] and x["o"] > 0.95})
+        if len(disp) > T["max_display_sizes_per_frame"]:
+            multi.append((t, [x["t"] for x in fr if x["px"] >= T["display_px"] and x["o"] > 0.95][:3]))
+    check("One display size per frame", not multi, f"{len(multi)} frame(s)" + (f", first {multi[0][0]}s: {multi[0][1]}" if multi else ""), f"≤ {T['max_display_sizes_per_frame']} size ≥ {T['display_px']}px")
+
+    fig_rows = []
+    for f in figs:
+        sp = spoken_number(clock, f["t"])
+        good = f["screen"] is not None and (sp is None or abs(float(sp) - float(f["digits"])) < 1e-9)
+        fig_rows.append(f"{f['shot']} @{f['t']:.2f}s: screen {f['screen']!r} · data {f['digits']} · spoken {sp or '(not digits — check by ear)'}{'' if good else '  ✗'}")
+        ok &= good
+    rows.append({"check": "Figures = prices.json, spoken = screen", "pass": all('✗' not in r for r in fig_rows), "observed": f"{len(figs)} figures", "target": "all match", "detail": fig_rows})
+    over = round(tl["duration"] - tl["voiceEnd"], 2)
+    check("Length", over <= T["length_over_voice_max_s"] + 1e-6 and abs(m["duration_s"] - tl["duration"]) < 0.1, f"{tl['duration']}s (voice end + {over}s; video {m['duration_s']}s)", f"voice end + ≤ {T['length_over_voice_max_s']}s")
+
+    out = reel / "audit"
+    out.mkdir(exist_ok=True)
+    comparison_sheet(tl, video, out / "style-sheet.jpg")
+    rows.append({"check": "Visual comparison", "pass": None, "observed": "audit/style-sheet.jpg", "target": "critic judges: same material? same calm? one subject?"})
+    res = {"slug": tl["slug"], "pass": bool(ok), "targets": T["source"], "checks": rows, "metrics": {k: v for k, v in m.items() if k != "per_second"}}
+    (out / "style.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    lines = [f"STYLE AUDIT · {tl['slug']} · targets: {T['source']}"]
+    for r in rows:
+        mark = "·" if r["pass"] is None else "✓" if r["pass"] else "✗"
+        lines.append(f"{mark} {r['check']}: {r['observed']}  (target {r['target']})")
+        lines += [f"    {d}" for d in r.get("detail", [])]
+    nfail = sum(1 for r in rows if r["pass"] is False)
+    lines.append("PASS — machine checks clean; the critic judges the sheet" if ok else f"FAIL — {nfail} check(s)")
+    (out / "style.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return ok
+
+
+def calibrate():
+    """Refit targets from published exemplars: mean ± 2σ, never looser than the hard limits."""
+    T = targets()
+    ms = [json.loads(p.read_text()) for p in sorted(EXEMPLARS.glob("*/metrics.json"))] if EXEMPLARS.exists() else []
+    if len(ms) < 3:
+        print(f"only {len(ms)} exemplar(s) — need 3; targets unchanged ({T['source']})")
+        return
+    def fit(k):
+        v = [m[k] for m in ms]
+        return statistics.mean(v), (statistics.stdev(v) if len(v) > 1 else 0)
+    mp, sp = fit("pan_frames_pct"); mr, sr = fit("direction_reversals_per_s"); mm, sm = fit("mean_motion")
+    T.update({"source": f"studio/exemplars (n={len(ms)}), clipped to hard limits",
+              "pan_frames_pct_max": round(min(HARD["pan_frames_pct_max"], mp + 2 * sp), 1),
+              "direction_reversals_per_s_max": round(min(HARD["direction_reversals_per_s_max"], mr + 2 * sr), 2),
+              "mean_motion_range": [round(max(HARD["mean_motion_range"][0], mm - 2 * sm), 2), round(min(HARD["mean_motion_range"][1], mm + 2 * sm), 2)]})
+    TARGETS.write_text(json.dumps(T, indent=1) + "\n")
+    print(json.dumps({k: T[k] for k in ("source", "pan_frames_pct_max", "direction_reversals_per_s_max", "mean_motion_range")}, indent=1))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug", nargs="?")
+    ap.add_argument("--video")
+    ap.add_argument("--calibrate", action="store_true")
+    a = ap.parse_args()
+    if a.calibrate:
+        return calibrate()
+    if not a.slug:
+        sys.exit(__doc__)
+    sys.exit(0 if audit(a.slug, a.video) else 1)
+
+
+if __name__ == "__main__":
+    main()

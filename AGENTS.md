@@ -115,5 +115,6 @@ The studio is a second production line that runs alongside the Remotion flow: an
 - Engine commands (one-time setup: `npm run studio:setup`):
   `python3 engine/assets.py <slug> --article URL --logo "Co" --photo "query" --person "Name"` → assets/ + contact.jpg ·
   `python3 engine/compile.py <slug>` → build/timeline.json · `python3 engine/render.py <slug> stills 3,7.5` ·
-  `python3 engine/render.py <slug> final` (resumable, parallel) · `python3 engine/compare.py <mp4> <reference.mp4>`.
+  `python3 engine/render.py <slug> final` (resumable, parallel) · `npm run style-audit -- <slug>` (MOTION-SYSTEM §8 → audit/style.txt + style-sheet.jpg) ·
+  `python3 engine/compare.py <mp4> <reference.mp4>`.
 - Shot types and objects: `engine/shots.json` (the only source of truth; unknown types are rejected).
