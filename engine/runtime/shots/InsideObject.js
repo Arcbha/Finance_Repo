@@ -11,7 +11,7 @@ E.shot('InsideObject', ctx => {
   return {
     win: [T, N + 0.42],
     keys: [[T, 478, 860, 1.0], [N + 0.4, 478, 860, 1.15]],
-    capModes: [[T + 0.05, N + 0.15, 'dark']],
+    capModes: [[T + 0.05, N + 0.15, E.T.fieldCapMode || 'dark']],
     events: [T, at.label, at.sub, PL, FL, FL + 0.7, at.date, DN, at.densitySub].filter(x => x !== undefined),
     build() {
       cv = E.el(`<canvas width="1080" height="1920" style="position:absolute;inset:0"></canvas>`); layer.insertBefore(cv, cam); g = cv.getContext('2d');

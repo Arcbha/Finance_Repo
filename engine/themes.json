@@ -1,5 +1,5 @@
 {
- "_doc": "Reel palettes. shotlist.json \"theme\": one of these (default launch = golden v3, pixel-identical). Every shot reads colours from these tokens; canvas = background gradient, field = the full-bleed colour field (bookends, FieldFigure), onField = text on it. RGB tokens are 'r,g,b' for rgba(). Rotation: not the same theme as the previous reel.",
+ "_doc": "Reel palettes. shotlist.json \"theme\": one of these (default launch = golden v3, pixel-identical). Every shot reads colours from these tokens; canvas = background gradient, field = the full-bleed colour field (bookends, FieldFigure), onField = text on it. RGB tokens are 'r,g,b' for rgba(). Rotation: not the same theme as the previous reel. fieldCapMode = caption palette over the full-bleed field (FieldFigure, InsideObject): dark for deep fields, blue (= capField) for light ones.",
  "launch": {
   "label": "golden blue on cool white",
   "dark": false,
@@ -62,7 +62,8 @@
    "#ff3b30",
    "#1f9d6b"
   ],
-  "capMarker": false
+  "capMarker": false,
+  "fieldCapMode": "dark"
  },
  "ember": {
   "label": "warm cream, espresso ink, burnt orange",
@@ -126,7 +127,8 @@
    "#c9331d",
    "#2c8a56"
   ],
-  "capMarker": false
+  "capMarker": false,
+  "fieldCapMode": "dark"
  },
  "noir": {
   "label": "graphite black, white ink, acid lime",
@@ -190,7 +192,8 @@
    "#ff5247",
    "#3fd98a"
   ],
-  "capMarker": false
+  "capMarker": false,
+  "fieldCapMode": "blue"
  },
  "paper": {
   "label": "newsprint, black ink, marigold marker",
@@ -254,6 +257,7 @@
    "#c9231a",
    "#237a4b"
   ],
-  "capMarker": true
+  "capMarker": true,
+  "fieldCapMode": "blue"
  }
 }

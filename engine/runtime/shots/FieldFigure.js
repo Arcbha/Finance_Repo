@@ -14,7 +14,7 @@ E.shot('FieldFigure', ctx => {
     win: [T, N + 0.42],
     keys: [[T, 478, 860, 1.0], [N + 0.4, 478, 860, 1.12]],
     fast: [[T, T + 0.35], [N, N + 0.4]],
-    capModes: [[T + 0.15, N + 0.15, 'dark']],
+    capModes: [[T + 0.15, N + 0.15, E.T.fieldCapMode || 'dark']],
     events: [T, ...VS, ...VE],
     build() {
       cv = E.el(`<canvas width="1080" height="1920" style="position:absolute;inset:0"></canvas>`); layer.insertBefore(cv, cam); g = cv.getContext('2d');

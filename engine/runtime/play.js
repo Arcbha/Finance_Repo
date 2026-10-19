@@ -30,7 +30,7 @@
       html = `<div style="position:absolute;${right ? 'right:0' : 'left:0'};bottom:18px;text-align:${right ? 'right' : 'left'};letter-spacing:-.02em">
         <div style="line-height:1.1;margin-bottom:-6px">${toks.slice(0, a).map(w => span(w, '', 40, 500)).join('')}</div>
         <div class="key" style="line-height:.98">${toks.slice(a, b + 1).map(w => span(w, 'serif', ks, 400)).join('')}</div>
-        <div style="line-height:1.1;${right ? 'margin-right' : 'margin-left'}:${Math.round(ks * 1.2)}px">${toks.slice(b + 1).map(w => span(w, '', 40, 500)).join('')}</div></div>`;
+        <div style="line-height:1.1;margin-top:10px;${right ? 'margin-right' : 'margin-left'}:${Math.round(ks * 1.2)}px">${toks.slice(b + 1).map(w => span(w, '', 40, 500)).join('')}</div></div>`;
     }
     el.innerHTML = html;
     const spans = [...el.querySelectorAll('.w')];
