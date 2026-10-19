@@ -38,7 +38,7 @@ def make(slug):
     tl = json.loads((reel / "build/timeline.json").read_text())
     audit = first(reel / "audit/style.txt", r"^(PASS|FAIL)\b", "—")
     critics = sorted((reel / "audit").glob("critic-*.md"))
-    critic = first(critics[-1], r"(PASS|FAIL|REVISE)", "—") if critics else "—"
+    critic = first(critics[-1], r"(PASS|ESCALATE|FIX|FAIL)", "—") if critics else "—"
     entry = {
         "slug": slug,
         "title": first(reel / "script.md", r"^Story:\s*(.+?)(?:\.|;|$)", slug),
