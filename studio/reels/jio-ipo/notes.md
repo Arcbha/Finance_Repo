@@ -45,3 +45,13 @@
 
 ## Assets
 - Article: Mint URL above. Logos: Jio (hero, line 2) and Reliance Industries (backup for line 7). Photo: Mukesh Ambani cutout, an alternative hero for line 2 if the editor prefers a person. The source URLs are recorded by engine/assets.py.
+
+## Phase B (visual, estimated timings)
+- Compile blocked only by the missing `assets/logo-jio.png` (shot 2, PhotoHero). Re-run `python3 engine/compile.py jio-ipo` once engine/assets.py has fetched it. A test compile without that one shot passed (8 shots, 28.0s, every at.in in spoken order); that test build was deleted.
+- HeadlineProof highlight: not the headline.json rect (first headline line, "Salute Mukesh Ambani", which is never spoken). It uses "October 21" in Mint's lead paragraph, [494, 350, 180, 46] px measured on headline.png, drawn on the spoken "October".
+- Dock metric reads "Hyundai's 2024 record" with no figure (P6: no typed number). The ₹27,870 Cr stays in prices.json and off screen.
+- StatCard has only an `in` anchor, so 2.9% lands at "just" (9.44s), 0.48s before it is spoken. Landing on the word itself would leave a 1.9s gap after the Dock drain.
+- SearchToChart: the script never says "stock move" or "market move", so the verdict and strike sit in the 0.75s break after "1.2%" (21.01 / 21.21 / 21.41). RIL +2.33% vs Nifty +1.18% means about half of the move is market. The editor should check that the verdict reads fairly.
+- HeadlineProof: the Retail tag lands at the end of "twenty-first" (25.16), which keeps every gap ≤1.5s. The tag reads "21–23 Oct", so it shows 0.5s before "twenty-third" is spoken.
+- `#n` counts occurrences after the shot's start, not from the beginning of the reel. That is why the anchors are `end:rupees` (NumberStack) and `word:R-I-L` (SearchToChart), not #2.
+- Weak lines: none need cutting at 26.4s. "Anchors bid today." is still the first cut if the real take runs long.
