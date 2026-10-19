@@ -1,0 +1,145 @@
+{
+ "slug": "jio-ipo-subtitle",
+ "duration": 29.8,
+ "theme": "ember",
+ "captions": {
+  "style": "play",
+  "ghosts": [
+   {"word": "EVER", "band": true},
+   "just",
+   "Retail"
+  ]
+ },
+ "moves": [
+  {"kind": "punch", "at": "word:EVER", "amt": 0.14, "dur": 0.9},
+  {"kind": "pull", "at": "word:just", "amt": 0.2, "dur": 1.2},
+  {"kind": "push", "at": "word:Retail", "amt": 0.08, "dur": 2.4}
+ ],
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "props": {
+    "subject": "Jio Platforms IPO",
+    "value": "figures:JIO_ISSUE"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:30,213",
+    "valueEnd": "end:rupees"
+   }
+  },
+  {
+   "type": "PhotoHero",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/logo-jio.png",
+    "label": "Jio Platforms"
+   },
+   "anchors": {
+    "in": "word:Reliance's",
+    "label": "word:public"
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "focusPull",
+   "props": {
+    "title": "The record it breaks",
+    "value": "figures:HYUNDAI_IPO",
+    "sub": "Hyundai Motor India · 2024"
+   },
+   "anchors": {
+    "in": "word:breaks"
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "morph",
+   "props": {
+    "title": "Jio on sale",
+    "value": "figures:JIO_FRESH_STAKE",
+    "sub": "of a ₹10.3 lakh Cr company"
+   },
+   "anchors": {
+    "in": "word:just-0.1"
+   }
+  },
+  {
+   "type": "NumberStack",
+   "in": "focusPull",
+   "props": {
+    "title": "One lot",
+    "rows": [
+     {"label": "Shares", "value": "figures:LOT"},
+     {"label": "Minimum bid", "value": "figures:MIN_BID"}
+    ],
+    "sub": "at ₹1,119, top of the band"
+   },
+   "anchors": {
+    "in": "word:One-0.1",
+    "values": ["word:12", "word:13,428"],
+    "valuesEnd": ["end:shares,", "end:rupees."]
+   }
+  },
+  {
+   "type": "EntityCard",
+   "in": "focusPull",
+   "props": {
+    "letters": "RIL",
+    "sub": "Reliance Industries · parent",
+    "tag": "Reserved quota"
+   },
+   "anchors": {
+    "in": "word:R-I-L-0.3",
+    "letters": "word:R-I-L",
+    "sub": "word:holders",
+    "tag": "word:own"
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since the band · 14–19 Oct",
+    "query": "RIL vs Nifty",
+    "series": ["prices:RELIANCE", "prices:^NSEI"],
+    "labels": ["RIL", "Nifty 50"],
+    "verdict": ["Stock move", "Market move"]
+   },
+   "anchors": {
+    "in": "word:Since-0.2",
+    "query": "word:Since",
+    "send": "word:R-I-L",
+    "bar1": "word:up",
+    "bar1End": "end:2.3%.",
+    "toggle": "word:Nifty,",
+    "bar2": "word:1.2%.",
+    "bar2End": "end:1.2%.",
+    "verdict": ["end:1.2%.+0.05", "end:1.2%.+0.25"],
+    "strike": "end:1.2%.+0.4"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [494, 350, 180, 46],
+    "tags": ["Anchors · 19 Oct", "Retail · 21–23 Oct"],
+    "source": "Mint · 19 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Anchors",
+    "tags": ["word:today", "end:twenty-first"],
+    "highlight": "word:October"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:twenty-third."
+   }
+  }
+ ]
+}

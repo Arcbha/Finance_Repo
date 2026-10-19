@@ -1,0 +1,142 @@
+{
+ "slug": "jio-ipo-camera",
+ "duration": 28.0,
+ "theme": "noir",
+ "captions": {
+  "style": "play",
+  "ghosts": [
+   {"word": "EVER", "band": true}
+  ]
+ },
+ "moves": [
+  {"kind": "punch", "at": "word:rupees", "amt": 0.14, "dur": 0.9},
+  {"kind": "pull", "at": "word:EVER", "amt": 0.22, "dur": 1.3},
+  {"kind": "whip", "at": "word:Yet", "amt": 0.9, "rot": 4},
+  {"kind": "punch", "at": "word:13,428", "amt": 0.12, "dur": 0.8},
+  {"kind": "push", "at": "word:Since", "amt": 0.1, "dur": 2.2},
+  {"kind": "whip", "at": "word:Anchors", "amt": 0.6}
+ ],
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "props": {
+    "subject": "Jio Platforms",
+    "value": "figures:JIO_ISSUE",
+    "tailWords": ["goes", "public"]
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:30,213",
+    "valueEnd": "end:rupees",
+    "tail": "words:goes,public"
+   }
+  },
+  {
+   "type": "Dock",
+   "in": "focusPull",
+   "props": {
+    "players": [
+     {"name": "Paytm", "size": 22},
+     {"name": "LIC", "size": 26},
+     {"name": "Hyundai", "size": 30}
+    ],
+    "newcomer": {"name": "Jio", "size": 36},
+    "tag": "New No. 1",
+    "metric": "Hyundai's 2024 record"
+   },
+   "anchors": {
+    "in": "word:India's-0.1",
+    "newcomer": "word:EVER",
+    "squeeze": "word:breaks",
+    "metric": "word:Hyundai's",
+    "drain": "end:record"
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": "focusPull",
+   "props": {
+    "steps": [
+     {"label": "Actually on sale", "value": "figures:JIO_FRESH_STAKE", "sub": "of a ₹10.3 lakh Cr company"},
+     {"label": "One lot", "value": "figures:LOT", "sub": "at the ₹1,119 cap"},
+     {"label": "Entry ticket", "value": "figures:MIN_BID", "sub": "12 × ₹1,119"}
+    ]
+   },
+   "anchors": {
+    "in": "word:Yet",
+    "values": ["word:2.9%", "word:One", "word:13,428"],
+    "valuesEnd": ["end:2.9%", "end:shares", "end:rupees"]
+   }
+  },
+  {
+   "type": "EntityCard",
+   "in": "focusPull",
+   "props": {
+    "letters": "RIL",
+    "sub": "Reliance Industries · the parent",
+    "tag": "₹2,500 Cr set aside"
+   },
+   "anchors": {
+    "in": "word:R-I-L-0.3",
+    "letters": "word:R-I-L",
+    "sub": "word:get",
+    "tag": "end:rupee"
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since the band · 14–19 Oct",
+    "query": "RIL vs Nifty",
+    "series": ["prices:RELIANCE", "prices:^NSEI"],
+    "labels": ["RIL", "Nifty 50"],
+    "verdict": ["Stock move", "Market move"]
+   },
+   "anchors": {
+    "in": "word:Since-0.2",
+    "query": "word:Since",
+    "send": "word:R-I-L",
+    "bar1": "word:up",
+    "bar1End": "end:2.3%.",
+    "toggle": "word:Nifty,",
+    "bar2": "word:1.2%.",
+    "bar2End": "end:1.2%.",
+    "verdict": ["end:1.2%.+0.1", "end:1.2%.+0.3"],
+    "strike": "end:1.2%.+0.5"
+   }
+  },
+  {
+   "type": "PhotoHero",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/logo-jio.png",
+    "label": "Anchor book opens"
+   },
+   "anchors": {
+    "in": "word:Anchors",
+    "label": "word:today"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [494, 350, 180, 46],
+    "tags": ["Opens 21 Oct", "Closes 23 Oct"],
+    "source": "Mint · 19 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Retail-0.1",
+    "highlight": "word:October",
+    "tags": ["end:twenty-first", "word:twenty-third"]
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {"in": "end:twenty-third"}
+  }
+ ]
+}

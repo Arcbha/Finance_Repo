@@ -1,0 +1,788 @@
+{
+ "slug": "jio-ipo-camera",
+ "duration": 28.0,
+ "voiceEnd": 26.398,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [
+  {
+   "word": "EVER",
+   "in": 5.351,
+   "out": 6.376,
+   "band": true
+  }
+ ],
+ "moves": [
+  {
+   "kind": "punch",
+   "at": 1.133,
+   "amt": 0.14,
+   "dur": 0.9
+  },
+  {
+   "kind": "pull",
+   "at": 5.351,
+   "amt": 0.22,
+   "dur": 1.3
+  },
+  {
+   "kind": "whip",
+   "at": 8.75,
+   "amt": 0.9,
+   "dur": 0.0,
+   "rot": 4
+  },
+  {
+   "kind": "punch",
+   "at": 12.771,
+   "amt": 0.12,
+   "dur": 0.8
+  },
+  {
+   "kind": "push",
+   "at": 17.393,
+   "amt": 0.1,
+   "dur": 2.2
+  },
+  {
+   "kind": "whip",
+   "at": 21.68,
+   "amt": 0.6,
+   "dur": 0.0
+  }
+ ],
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "in": null,
+   "props": {
+    "subject": "Jio Platforms",
+    "value": {
+     "value": 30213,
+     "unit": "Cr",
+     "currency": "INR",
+     "basis": "fresh issue, 27 crore shares at the ₹1,119 cap",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+      "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+      "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/",
+      "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
+     ]
+    },
+    "tailWords": [
+     "goes",
+     "public"
+    ]
+   },
+   "at": {
+    "in": 0.0,
+    "value": 0.35,
+    "valueEnd": 1.536,
+    "tail": [
+     2.907,
+     3.232
+    ]
+   }
+  },
+  {
+   "type": "Dock",
+   "in": "focusPull",
+   "props": {
+    "players": [
+     {
+      "name": "Paytm",
+      "size": 22
+     },
+     {
+      "name": "LIC",
+      "size": 26
+     },
+     {
+      "name": "Hyundai",
+      "size": 30
+     }
+    ],
+    "newcomer": {
+     "name": "Jio",
+     "size": 36
+    },
+    "tag": "New No. 1",
+    "metric": "Hyundai's 2024 record"
+   },
+   "at": {
+    "in": 3.89,
+    "newcomer": 5.351,
+    "squeeze": 6.569,
+    "metric": 7.027,
+    "drain": 8.345
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": "focusPull",
+   "props": {
+    "steps": [
+     {
+      "label": "Actually on sale",
+      "value": {
+       "value": 2.9,
+       "unit": "%",
+       "basis": "computed: issue ₹30,213 Cr ÷ post-issue market cap ₹10,30,490.55 Cr = 2.93%; cross-check: public holding 33.57% → 35.52% post-issue",
+       "sources": [
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
+       ]
+      },
+      "sub": "of a ₹10.3 lakh Cr company"
+     },
+     {
+      "label": "One lot",
+      "value": {
+       "value": 12,
+       "unit": "shares",
+       "basis": "minimum bid, multiples of 12",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/"
+       ]
+      },
+      "sub": "at the ₹1,119 cap"
+     },
+     {
+      "label": "Entry ticket",
+      "value": {
+       "value": 13428,
+       "unit": "",
+       "currency": "INR",
+       "basis": "one lot, 12 × ₹1,119",
+       "sources": [
+        "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
+        "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
+       ]
+      },
+      "sub": "12 × ₹1,119"
+     }
+    ]
+   },
+   "at": {
+    "in": 8.75,
+    "values": [
+     9.919,
+     11.163,
+     12.771
+    ],
+    "valuesEnd": [
+     10.088,
+     12.502,
+     13.566
+    ]
+   }
+  },
+  {
+   "type": "EntityCard",
+   "in": "focusPull",
+   "props": {
+    "letters": "RIL",
+    "sub": "Reliance Industries · the parent",
+    "tag": "₹2,500 Cr set aside"
+   },
+   "at": {
+    "in": 13.971,
+    "letters": 14.271,
+    "sub": 15.054,
+    "tag": 16.554
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since the band · 14–19 Oct",
+    "query": "RIL vs Nifty",
+    "series": [
+     {
+      "symbol": "Reliance Industries",
+      "first": 1174.6,
+      "last": 1202.0,
+      "firstDate": "2026-10-14",
+      "lastDate": "2026-10-19",
+      "pct": 2.3327,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty 50",
+      "first": 22622.7,
+      "last": 22888.95,
+      "firstDate": "2026-10-14",
+      "lastDate": "2026-10-19",
+      "pct": 1.1769,
+      "currency": "INR"
+     }
+    ],
+    "labels": [
+     "RIL",
+     "Nifty 50"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "at": {
+    "in": 17.193,
+    "query": 17.393,
+    "send": 18.88,
+    "bar1": 19.332,
+    "bar1End": 19.694,
+    "toggle": 20.226,
+    "bar2": 20.737,
+    "bar2End": 20.907,
+    "verdict": [
+     21.007,
+     21.207
+    ],
+    "strike": 21.407
+   }
+  },
+  {
+   "type": "PhotoHero",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/logo-jio.png",
+    "label": "Anchor book opens",
+    "imageW": 1600,
+    "imageH": 1600,
+    "tone": "dark",
+    "frame": "logo"
+   },
+   "at": {
+    "in": 21.68,
+    "label": 22.463
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     494,
+     350,
+     180,
+     46
+    ],
+    "tags": [
+     "Opens 21 Oct",
+     "Closes 23 Oct"
+    ],
+    "source": "Mint · 19 Oct 2026",
+    "imageW": 1408,
+    "imageH": 600
+   },
+   "at": {
+    "in": 23.055,
+    "highlight": 23.938,
+    "tags": [
+     25.157,
+     25.703
+    ]
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 26.398
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "*₹30,213 Cr*.",
+   "out": 1.991,
+   "words": [
+    {
+     "t": "₹30,213",
+     "k": "a",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Cr.",
+     "k": "a",
+     "sp": false,
+     "at": 1.133
+    }
+   ]
+  },
+  {
+   "in": 1.991,
+   "text": "Jio Platforms goes public.",
+   "out": 3.99,
+   "words": [
+    {
+     "t": "Jio",
+     "k": "",
+     "sp": true,
+     "at": 1.991
+    },
+    {
+     "t": "Platforms",
+     "k": "",
+     "sp": true,
+     "at": 2.25
+    },
+    {
+     "t": "goes",
+     "k": "",
+     "sp": true,
+     "at": 2.907
+    },
+    {
+     "t": "public.",
+     "k": "",
+     "sp": false,
+     "at": 3.232
+    }
+   ]
+  },
+  {
+   "in": 3.99,
+   "text": "India's biggest IPO, *EVER*.",
+   "out": 6.376,
+   "words": [
+    {
+     "t": "India's",
+     "k": "",
+     "sp": true,
+     "at": 3.99
+    },
+    {
+     "t": "biggest",
+     "k": "",
+     "sp": true,
+     "at": 4.448
+    },
+    {
+     "t": "IPO,",
+     "k": "",
+     "sp": true,
+     "at": 4.972
+    },
+    {
+     "t": "EVER.",
+     "k": "a",
+     "sp": false,
+     "at": 5.351
+    }
+   ]
+  },
+  {
+   "in": 6.376,
+   "text": "It breaks Hyundai's 2024 *_record*.",
+   "out": 8.75,
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 6.376
+    },
+    {
+     "t": "breaks",
+     "k": "",
+     "sp": true,
+     "at": 6.569
+    },
+    {
+     "t": "Hyundai's",
+     "k": "",
+     "sp": true,
+     "at": 7.027
+    },
+    {
+     "t": "2024",
+     "k": "",
+     "sp": true,
+     "at": 7.617
+    },
+    {
+     "t": "record.",
+     "k": "_",
+     "sp": false,
+     "at": 7.942
+    }
+   ]
+  },
+  {
+   "in": 8.75,
+   "text": "Yet it sells *just* 2.9% of Jio.",
+   "out": 11.163,
+   "words": [
+    {
+     "t": "Yet",
+     "k": "",
+     "sp": true,
+     "at": 8.75
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 9.009
+    },
+    {
+     "t": "sells",
+     "k": "",
+     "sp": true,
+     "at": 9.202
+    },
+    {
+     "t": "just",
+     "k": "a",
+     "sp": true,
+     "at": 9.593
+    },
+    {
+     "t": "2.9%",
+     "k": "",
+     "sp": true,
+     "at": 9.919
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 10.111
+    },
+    {
+     "t": "Jio.",
+     "k": "",
+     "sp": false,
+     "at": 10.304
+    }
+   ]
+  },
+  {
+   "in": 11.163,
+   "text": "One lot: 12 shares,",
+   "out": 12.771,
+   "words": [
+    {
+     "t": "One",
+     "k": "",
+     "sp": true,
+     "at": 11.163
+    },
+    {
+     "t": "lot:",
+     "k": "",
+     "sp": true,
+     "at": 11.422
+    },
+    {
+     "t": "12",
+     "k": "",
+     "sp": true,
+     "at": 11.801
+    },
+    {
+     "t": "shares,",
+     "k": "",
+     "sp": false,
+     "at": 11.993
+    }
+   ]
+  },
+  {
+   "in": 12.771,
+   "text": "*₹13,428*.",
+   "out": 14.271,
+   "words": [
+    {
+     "t": "₹13,428.",
+     "k": "a",
+     "sp": false,
+     "at": 12.771
+    }
+   ]
+  },
+  {
+   "in": 14.271,
+   "text": "RIL holders get a ₹2,500 Cr *quota*.",
+   "out": 17.393,
+   "words": [
+    {
+     "t": "RIL",
+     "k": "",
+     "sp": true,
+     "at": 14.271
+    },
+    {
+     "t": "holders",
+     "k": "",
+     "sp": true,
+     "at": 14.53
+    },
+    {
+     "t": "get",
+     "k": "",
+     "sp": true,
+     "at": 15.054
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 15.313
+    },
+    {
+     "t": "₹2,500",
+     "k": "",
+     "sp": true,
+     "at": 15.493
+    },
+    {
+     "t": "Cr",
+     "k": "",
+     "sp": true,
+     "at": 16.21
+    },
+    {
+     "t": "quota.",
+     "k": "a",
+     "sp": false,
+     "at": 16.601
+    }
+   ]
+  },
+  {
+   "in": 17.393,
+   "text": "Since the price band, RIL is *^up* 2.3%.",
+   "out": 19.967,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 17.393
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 17.784
+    },
+    {
+     "t": "price",
+     "k": "",
+     "sp": true,
+     "at": 18.043
+    },
+    {
+     "t": "band,",
+     "k": "",
+     "sp": true,
+     "at": 18.435
+    },
+    {
+     "t": "RIL",
+     "k": "",
+     "sp": true,
+     "at": 18.88
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 19.139
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 19.332
+    },
+    {
+     "t": "2.3%.",
+     "k": "",
+     "sp": false,
+     "at": 19.524
+    }
+   ]
+  },
+  {
+   "in": 19.967,
+   "text": "The Nifty, 1.2%.",
+   "out": 21.68,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 19.967
+    },
+    {
+     "t": "Nifty,",
+     "k": "",
+     "sp": true,
+     "at": 20.226
+    },
+    {
+     "t": "1.2%.",
+     "k": "",
+     "sp": false,
+     "at": 20.737
+    }
+   ]
+  },
+  {
+   "in": 21.68,
+   "text": "Anchors bid *today*.",
+   "out": 23.155,
+   "words": [
+    {
+     "t": "Anchors",
+     "k": "",
+     "sp": true,
+     "at": 21.68
+    },
+    {
+     "t": "bid",
+     "k": "",
+     "sp": true,
+     "at": 22.204
+    },
+    {
+     "t": "today.",
+     "k": "a",
+     "sp": false,
+     "at": 22.463
+    }
+   ]
+  },
+  {
+   "in": 23.155,
+   "text": "*Retail* gets October 21 to 23.",
+   "out": 26.798,
+   "words": [
+    {
+     "t": "Retail",
+     "k": "a",
+     "sp": true,
+     "at": 23.155
+    },
+    {
+     "t": "gets",
+     "k": "",
+     "sp": true,
+     "at": 23.613
+    },
+    {
+     "t": "October",
+     "k": "",
+     "sp": true,
+     "at": 23.938
+    },
+    {
+     "t": "21",
+     "k": "",
+     "sp": true,
+     "at": 25.251
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 25.444
+    },
+    {
+     "t": "23.",
+     "k": "",
+     "sp": false,
+     "at": 25.703
+    }
+   ]
+  }
+ ]
+}
