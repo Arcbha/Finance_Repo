@@ -13,7 +13,8 @@
  "moves": [
   {"kind": "punch", "at": "word:EVER", "amt": 0.14, "dur": 0.9},
   {"kind": "pull", "at": "word:just", "amt": 0.2, "dur": 1.2},
-  {"kind": "push", "at": "word:Retail", "amt": 0.08, "dur": 2.4}
+  {"kind": "whip", "at": "word:Since", "amt": 0.6},
+  {"kind": "punch", "at": "word:own", "amt": 0.12, "dur": 0.9}
  ],
  "shots": [
   {
@@ -41,15 +42,18 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "EntityCard",
    "in": "focusPull",
    "props": {
-    "title": "The record it breaks",
-    "value": "figures:HYUNDAI_IPO",
-    "sub": "Hyundai Motor India · 2024"
+    "letters": "Hyundai",
+    "sub": "Hyundai Motor India · 2024",
+    "tag": "Previous record"
    },
    "anchors": {
-    "in": "word:breaks"
+    "in": "word:breaks",
+    "letters": "word:Hyundai's",
+    "sub": "word:2024",
+    "tag": "word:record."
    }
   },
   {
