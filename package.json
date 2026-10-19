@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Rupee Mechanics reel production machine \u2014 Remotion + ElevenLabs + OpenCode",
+  "description": "Rupee Mechanics reel production machine — Remotion + ElevenLabs + OpenCode",
   "scripts": {
     "new": "node scripts/new-reel.mjs",
     "vo": "node scripts/vo.mjs",
@@ -15,7 +15,8 @@
     "qa": "node scripts/qa.mjs",
     "audit": "node scripts/audit.mjs",
     "typecheck": "tsc --noEmit",
-    "save": "node scripts/save.mjs"
+    "save": "node scripts/save.mjs",
+    "ingest": "python3 engine/ingest.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
