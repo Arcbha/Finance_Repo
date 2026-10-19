@@ -1,0 +1,5 @@
+# studio engine (codespace): render, assets. Also run once: python -m playwright install chromium
+-r requirements.txt
+playwright==1.56.0
+rembg==2.0.85
+onnxruntime>=1.18
