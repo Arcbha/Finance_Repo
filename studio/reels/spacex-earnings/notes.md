@@ -54,3 +54,9 @@ URLs: Mint https://www.livemint.com/market/stock-market-news/spacex-shares-down-
 - Lines 4+5 folded into one verdict line (SearchToChart keeps bar1 on "8.1", toggle + bar2 on "Nasdaq … 2.1"; the Nasdaq-tower cutaway sits on "Nasdaq").
 - Line 8 (12 million subscribers) dropped. The NumberStack becomes a single row ($4.3B, +66% chip), with the dish cameo moved onto "Starlink carries it". SUBSCRIBERS stays in prices.json, unspoken.
 - Hook and line 2 tightened ("SpaceX is down…", "Tonight it reports…"). The HeadlineProof Musk face now lands on "reports" instead of "Musk's".
+
+## Phase B (visual, estimate)
+- Shots: Trajectory (reel-local signature, `shots/Trajectory.js`, promotable) → HeadlineProof (+ Musk face) → StatCard (Q2 night −13.6%) → SearchToChart → NumberStack (2 rows: $4.3 bn, +66%) → FieldFigure ($18.4 bn) → EndBrand.
+- B-roll: 4 full beats (launch · Nasdaq tower · dish+launch streak → satellite train · data centre → dish → data centre) ≈ 27% + headline face.
+- Captions play, rotation serif/karaoke/wipe/chips/run (cue 3 pinned to run so the chips don't cover the chart), camera phrase at low levels, ghost band "AI". Moves: whip, punch, inset, pull, push (5).
+- Anchor note: `#n` counts the nth occurrence after the shot's `in`, which is why the verdict anchors are offsets from "Starlink".

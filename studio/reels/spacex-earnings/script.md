@@ -1,5 +1,5 @@
 # Script — spacex-earnings
-Status: draft
+Status: approved
 
 Story: SpaceX (SPCX, Nasdaq) reports its Q3 results tonight after the US close — its second report since the June IPO — with the stock 34% below its post-IPO peak.
 Theme: noir · Beats: hook → context → price → sowhat → end
