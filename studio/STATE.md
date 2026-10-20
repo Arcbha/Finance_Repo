@@ -19,12 +19,15 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 | jio-ipo (+ subtitle/camera/mix) | visual previews | mixed | early experiments; superseded by jio-ipo-netflix |
 | jio-ipo-netflix | visual preview pass 2 | motion 4.17 (only fail) | lot-tile idea, 27% B-roll |
 | spacex-earnings | **visual final, editor: "much better"** | PASS / PASS | 60% own shots, 8 new devices. Known glitch 9.9–10.1 s (T7) — fix on the voice pass. Next: `/reel spacex-earnings voice` when the editor says so |
-| eternal-q2 | in progress (director Phase A/B) | — | first reel built with all learnings; visuals only |
+| eternal-q2 | **visual final** (estimated timings) | PASS / PASS (loop 2) | reel as a delivery order (paper theme); 6 new devices, 48% own shots, 27% B-roll, gap 1.44 s. Next: editor's verdict, then `/reel eternal-q2 voice` |
 
 ## Open items
 - Phone token: needs Finance_Repo in Repository access (Contents RW, Actions R) — editor to fix on github.com.
 - Engine: style-audit figure check doesn't cover reel-local shots yet (critic checks by eye).
 - Small: GoNoGo grey dash / faint strike; 'events' captions give small words their own dot.
+- Engine: FieldFigure step change shows the new label over the old value for ~0.2 s (eternal-q2 12.75 s) — swap label + value in one move.
+- Eternal assets: Dhindsa photo 1200×900 (< P4); handover photo used twice — swap in a ≥1200 px dark-store interior when found.
+- Anchors: `word:x#n` counts from the previous anchor, not the shot start (compile error otherwise).
 
 ## Where things are
 Engine `engine/` (runtime/, compile.py, render.py, style_audit.py, preview.py, assets.py, MOTION-KIT.md, shots.json, themes.json) ·

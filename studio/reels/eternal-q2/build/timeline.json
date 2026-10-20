@@ -212,10 +212,12 @@
    "kind": "full",
    "at": [
     14.239,
+    15.242,
     16.287
    ],
    "out": 17.56,
    "images": [
+    "assets/photo-blinkit-handover.jpg",
     "assets/photo-blinkit-bag.jpg",
     "assets/photo-zomato-rider.jpg"
    ],
@@ -235,7 +237,7 @@
   {
    "kind": "cameo",
    "at": [
-    7.526
+    6.876
    ],
    "out": 8.3,
    "images": [
@@ -430,7 +432,7 @@
     "in": 8.25,
     "values": [
      9.326,
-     12.646
+     12.905
     ],
     "valuesEnd": [
      10.046,
