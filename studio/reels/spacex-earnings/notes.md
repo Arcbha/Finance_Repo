@@ -60,3 +60,9 @@ URLs: Mint https://www.livemint.com/market/stock-market-news/spacex-shares-down-
 - B-roll: 4 full beats (launch · Nasdaq tower · dish+launch streak → satellite train · data centre → dish → data centre) ≈ 27% + headline face.
 - Captions play, rotation serif/karaoke/wipe/chips/run (cue 3 pinned to run so the chips don't cover the chart), camera phrase at low levels, ghost band "AI". Moves: whip, punch, inset, pull, push (5).
 - Anchor note: `#n` counts the nth occurrence after the shot's `in`, which is why the verdict anchors are offsets from "Starlink".
+
+## Pass 2 — own vocabulary (P13), shots/Orbit.js
+- background `orbit-deck` (starfield + Earth limb that sinks as the reel climbs + altitude ladder) replaces the plain gradient.
+- texture `starlink-shells` replaces the chip-cell squares in the $18.4 bn FieldFigure.
+- captions: `telemetry` (LIVE + mission clock lower third, scrambled-readout lock-in) for 6 cues, `events` (flight-event rail) for cues 4–5; old styles kept: serif (hook only). Ghost band dropped.
+- transition `star-streak-handover`: stars pan/streak at every shot change. Promote all four if published.
