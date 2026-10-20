@@ -1,7 +1,7 @@
 {
  "slug": "bajaj-ireda-jfs-q2",
- "duration": 33.874,
- "voiceEnd": 32.094,
+ "duration": 31.57,
+ "voiceEnd": 29.79,
  "timingsSource": "estimate",
  "brand": {
   "wordmark": [
@@ -84,31 +84,37 @@
  "moves": [
   {
    "kind": "push",
-   "at": 7.382,
+   "at": 7.635,
    "amt": 0.06,
    "dur": 1.4
   },
   {
+   "kind": "push",
+   "at": 17.0,
+   "amt": 0.04,
+   "dur": 0.8
+  },
+  {
    "kind": "whip",
-   "at": 21.082,
+   "at": 18.778,
    "amt": 0.3,
    "dur": 0.0
   },
   {
    "kind": "pull",
-   "at": 25.12,
+   "at": 22.816,
    "amt": 0.15,
    "dur": 1.0
   },
   {
-   "kind": "inset",
-   "at": 27.22,
-   "amt": 0.12,
+   "kind": "push",
+   "at": 24.916,
+   "amt": 0.05,
    "dur": 1.2
   },
   {
    "kind": "punch",
-   "at": 31.749,
+   "at": 29.445,
    "amt": 0.1,
    "dur": 0.5
   },
@@ -132,25 +138,7 @@
   },
   {
    "kind": "step",
-   "at": 10.788,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "x": 454,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 13.192,
-   "amt": 0.04,
-   "lvl": 0.04,
-   "dur": 0,
-   "x": 502,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 15.231,
+   "at": 7.123,
    "amt": 0.02,
    "lvl": 0.02,
    "dur": 0,
@@ -159,7 +147,7 @@
   },
   {
    "kind": "step",
-   "at": 17.433,
+   "at": 9.528,
    "amt": 0.05,
    "lvl": 0.05,
    "dur": 0,
@@ -168,7 +156,7 @@
   },
   {
    "kind": "step",
-   "at": 19.503,
+   "at": 11.633,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -177,7 +165,16 @@
   },
   {
    "kind": "step",
-   "at": 24.469,
+   "at": 13.834,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 15.971,
    "amt": 0.02,
    "lvl": 0.02,
    "dur": 0,
@@ -186,7 +183,7 @@
   },
   {
    "kind": "step",
-   "at": 29.01,
+   "at": 22.166,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -195,9 +192,18 @@
   },
   {
    "kind": "step",
-   "at": 31.092,
-   "amt": 0.04,
-   "lvl": 0.04,
+   "at": 26.706,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 28.789,
+   "amt": 0.05,
+   "lvl": 0.05,
    "dur": 0,
    "x": 502,
    "y": 900
@@ -205,39 +211,11 @@
  ],
  "broll": [
   {
-   "kind": "cameo",
-   "at": [
-    0.409
-   ],
-   "out": 2.212,
-   "images": [
-    "assets/photo-ambani-davos.jpg"
-   ],
-   "tone": "color",
-   "name": "Mukesh Ambani",
-   "role": "Reliance · JFS was spun out of it",
-   "side": "left",
-   "y": 1180
-  },
-  {
    "kind": "full",
    "at": [
-    6.623
+    6.783
    ],
-   "out": 8.847,
-   "images": [
-    "assets/photo-banyan-roots.jpg"
-   ],
-   "tone": "color",
-   "name": "Roots",
-   "role": "the part you don't see"
-  },
-  {
-   "kind": "full",
-   "at": [
-    10.448
-   ],
-   "out": 11.6,
+   "out": 7.835,
    "images": [
     "assets/photo-sanjiv-wef.jpg"
    ],
@@ -248,9 +226,9 @@
   {
    "kind": "full",
    "at": [
-    14.85
+    10.922
    ],
-   "out": 16.114,
+   "out": 12.516,
    "images": [
     "assets/photo-solar-gujarat.jpg"
    ],
@@ -261,9 +239,22 @@
   {
    "kind": "full",
    "at": [
-    21.082
+    15.93
    ],
-   "out": 22.301,
+   "out": 16.9,
+   "images": [
+    "assets/photo-ambani-davos.jpg"
+   ],
+   "tone": "color",
+   "name": "Mukesh Ambani",
+   "role": "Reliance · spun off Jio Financial"
+  },
+  {
+   "kind": "full",
+   "at": [
+    18.373
+   ],
+   "out": 20.282,
    "images": [
     "assets/photo-bkc-night.jpg"
    ],
@@ -274,9 +265,9 @@
   {
    "kind": "full",
    "at": [
-    28.81
+    26.506
    ],
-   "out": 30.992,
+   "out": 28.789,
    "images": [
     "assets/photo-ravan-dahan.jpg"
    ],
@@ -319,7 +310,7 @@
   {
    "id": "orchard",
    "kind": "shot",
-   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline (root = loan book, fruit = profit); trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
+   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline; trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
   },
   {
    "id": "door-frame",
@@ -359,12 +350,12 @@
       "https://upstox.com/news/market-news/earnings/jio-financial-services-q2-fy-27-net-profit-declines-51-as-total-expenses-jump-to-1-166-crore-yo-y/article-201938/"
      ]
     },
-    "rootLabel": "Lending book",
+    "rootLabel": "Lending",
     "fruitLabel": "Profit"
    },
    "at": {
     "in": 0.0,
-    "root": 2.362,
+    "root": 1.332,
     "rootEnd": 4.004,
     "fruit": 5.309,
     "fruitEnd": 6.358
@@ -446,35 +437,35 @@
       }
      }
     ],
-    "rootLabel": "loan book",
-    "fruitLabel": "profit"
+    "rootLabel": "Loans",
+    "fruitLabel": "Profit"
    },
    "at": {
-    "in": 8.797,
-    "fruitKey": 9.897,
+    "in": 6.823,
+    "fruitKey": 9.528,
     "focus": [
-     10.788,
-     15.231,
-     19.503
+     7.123,
+     11.633,
+     16.23
     ],
     "roots": [
-     11.691,
-     16.134
+     7.635,
+     12.144
     ],
     "rootsEnd": [
-     12.909,
-     17.116
+     9.055,
+     13.517
     ],
     "fruits": [
-     13.584,
-     18.269
+     9.528,
+     13.834
     ],
     "fruitsEnd": [
-     14.77,
-     18.987
+     11.172,
+     15.455
     ],
-    "plunge": 19.882,
-    "plungeEnd": 20.479
+    "plunge": 17.771,
+    "plungeEnd": 18.543
    }
   },
   {
@@ -534,15 +525,15 @@
     ]
    },
    "at": {
-    "in": 22.051,
-    "bench": 22.736,
-    "benchEnd": 24.106,
+    "in": 19.748,
+    "bench": 20.432,
+    "benchEnd": 21.803,
     "marks": [
-     24.469,
-     24.689,
-     24.728
+     22.166,
+     22.386,
+     22.425
     ],
-    "verdict": 25.12
+    "verdict": 22.816
    }
   },
   {
@@ -572,15 +563,15 @@
     "imageH": 504
    },
    "at": {
-    "in": 26.028,
+    "in": 23.724,
     "faces": [
-     26.278
+     23.974
     ],
     "tags": [
-     27.81,
-     28.268
+     25.507,
+     25.965
     ],
-    "highlight": 27.22
+    "highlight": 24.916
    }
   },
   {
@@ -610,10 +601,10 @@
     ]
    },
    "at": {
-    "in": 28.71,
-    "shut": 29.6,
-    "next": 31.092,
-    "votes": 31.749
+    "in": 26.406,
+    "shut": 27.297,
+    "next": 28.789,
+    "votes": 29.445
    }
   },
   {
@@ -621,7 +612,7 @@
    "in": "sweep",
    "props": {},
    "at": {
-    "in": 32.174
+    "in": 29.87
    }
   }
  ],
@@ -698,357 +689,305 @@
   },
   {
    "in": 7.123,
-   "text": "The loan book is the *root*.",
-   "out": 9.06,
-   "words": [
-    {
-     "t": "The",
-     "k": "",
-     "sp": true,
-     "at": 7.123
-    },
-    {
-     "t": "loan",
-     "k": "",
-     "sp": true,
-     "at": 7.382
-    },
-    {
-     "t": "book",
-     "k": "",
-     "sp": true,
-     "at": 7.708
-    },
-    {
-     "t": "is",
-     "k": "",
-     "sp": true,
-     "at": 8.033
-    },
-    {
-     "t": "the",
-     "k": "",
-     "sp": true,
-     "at": 8.226
-    },
-    {
-     "t": "root.",
-     "k": "a",
-     "sp": false,
-     "at": 8.484
-    }
-   ],
-   "style": "wipe"
-  },
-  {
-   "in": 9.06,
-   "text": "Profit, the *fruit*.",
-   "out": 10.788,
-   "words": [
-    {
-     "t": "Profit,",
-     "k": "",
-     "sp": true,
-     "at": 9.06
-    },
-    {
-     "t": "the",
-     "k": "",
-     "sp": true,
-     "at": 9.638
-    },
-    {
-     "t": "fruit.",
-     "k": "a",
-     "sp": false,
-     "at": 9.897
-    }
-   ],
-   "style": "sprout"
-  },
-  {
-   "in": 10.788,
-   "text": "Bajaj: roots 26%,",
-   "out": 13.192,
+   "text": "Bajaj: loans 26%,",
+   "out": 9.528,
    "words": [
     {
      "t": "Bajaj:",
      "k": "",
      "sp": true,
-     "at": 10.788
+     "at": 7.123
     },
     {
-     "t": "roots",
+     "t": "loans",
      "k": "",
      "sp": true,
-     "at": 11.3
+     "at": 7.635
     },
     {
      "t": "26%,",
      "k": "",
      "sp": false,
-     "at": 12.348
+     "at": 8.683
     }
    ],
    "style": "wipe"
   },
   {
-   "in": 13.192,
-   "text": "fruit 29%.",
-   "out": 15.231,
+   "in": 9.528,
+   "text": "profit 29%.",
+   "out": 11.633,
    "words": [
     {
-     "t": "fruit",
+     "t": "profit",
      "k": "",
      "sp": true,
-     "at": 13.192
+     "at": 9.528
     },
     {
      "t": "29%.",
      "k": "",
      "sp": false,
-     "at": 14.307
+     "at": 10.709
     }
    ],
    "style": "sprout"
   },
   {
-   "in": 15.231,
-   "text": "IREDA: roots 15%.",
-   "out": 17.433,
+   "in": 11.633,
+   "text": "IREDA: loans 15%.",
+   "out": 13.834,
    "words": [
     {
      "t": "IREDA:",
      "k": "",
      "sp": true,
-     "at": 15.231
+     "at": 11.633
     },
     {
-     "t": "roots",
+     "t": "loans",
      "k": "",
      "sp": true,
-     "at": 15.743
+     "at": 12.144
     },
     {
      "t": "15%.",
      "k": "",
      "sp": false,
-     "at": 16.658
+     "at": 13.06
     }
    ],
    "style": "wipe"
   },
   {
-   "in": 17.433,
-   "text": "Fruit, *just* 1%.",
-   "out": 19.503,
+   "in": 13.834,
+   "text": "Profit, *just* 1%.",
+   "out": 15.971,
    "words": [
     {
-     "t": "Fruit,",
+     "t": "Profit,",
      "k": "",
      "sp": true,
-     "at": 17.433
+     "at": 13.834
     },
     {
      "t": "just",
      "k": "a",
      "sp": true,
-     "at": 17.944
+     "at": 14.412
     },
     {
      "t": "1%.",
      "k": "",
      "sp": false,
-     "at": 18.528
-    }
-   ],
-   "style": "serif"
-  },
-  {
-   "in": 19.503,
-   "text": "Jio: all *roots*.",
-   "out": 21.182,
-   "words": [
-    {
-     "t": "Jio:",
-     "k": "",
-     "sp": true,
-     "at": 19.503
-    },
-    {
-     "t": "all",
-     "k": "",
-     "sp": true,
-     "at": 19.882
-    },
-    {
-     "t": "roots.",
-     "k": "a",
-     "sp": false,
-     "at": 20.14
+     "at": 14.996
     }
    ],
    "style": "sprout"
   },
   {
-   "in": 21.182,
-   "text": "Results week: Nifty *^up* 1.2%.",
-   "out": 24.469,
+   "in": 15.971,
+   "text": "And Jio: loans up, profit *_halved*.",
+   "out": 18.878,
    "words": [
     {
-     "t": "Results",
+     "t": "And",
      "k": "",
      "sp": true,
-     "at": 21.182
+     "at": 15.971
     },
     {
-     "t": "week:",
+     "t": "Jio:",
      "k": "",
      "sp": true,
-     "at": 21.706
+     "at": 16.23
     },
     {
-     "t": "Nifty",
+     "t": "loans",
      "k": "",
      "sp": true,
-     "at": 22.151
+     "at": 16.608
     },
     {
-     "t": "up",
-     "k": "^",
-     "sp": true,
-     "at": 22.543
-    },
-    {
-     "t": "1.2%.",
-     "k": "",
-     "sp": false,
-     "at": 23.386
-    }
-   ],
-   "style": "karaoke"
-  },
-  {
-   "in": 24.469,
-   "text": "All three *_lagged*.",
-   "out": 26.178,
-   "words": [
-    {
-     "t": "All",
+     "t": "up,",
      "k": "",
      "sp": true,
-     "at": 24.469
+     "at": 17.0
     },
     {
-     "t": "three",
+     "t": "profit",
      "k": "",
      "sp": true,
-     "at": 24.728
+     "at": 17.313
     },
     {
-     "t": "lagged.",
+     "t": "halved.",
      "k": "_",
      "sp": false,
-     "at": 25.12
-    }
-   ],
-   "style": "serif"
-  },
-  {
-   "in": 26.178,
-   "text": "Bajaj and IREDA reported Monday night.",
-   "out": 29.01,
-   "words": [
-    {
-     "t": "Bajaj",
-     "k": "",
-     "sp": true,
-     "at": 26.178
-    },
-    {
-     "t": "and",
-     "k": "",
-     "sp": true,
-     "at": 26.569
-    },
-    {
-     "t": "IREDA",
-     "k": "",
-     "sp": true,
-     "at": 26.828
-    },
-    {
-     "t": "reported",
-     "k": "",
-     "sp": true,
-     "at": 27.22
-    },
-    {
-     "t": "Monday",
-     "k": "",
-     "sp": true,
-     "at": 27.81
-    },
-    {
-     "t": "night.",
-     "k": "",
-     "sp": false,
-     "at": 28.268
-    }
-   ],
-   "style": "chips"
-  },
-  {
-   "in": 29.01,
-   "text": "Dussehra shut the market.",
-   "out": 31.092,
-   "words": [
-    {
-     "t": "Dussehra",
-     "k": "",
-     "sp": true,
-     "at": 29.01
-    },
-    {
-     "t": "shut",
-     "k": "",
-     "sp": true,
-     "at": 29.6
-    },
-    {
-     "t": "the",
-     "k": "",
-     "sp": true,
-     "at": 29.925
-    },
-    {
-     "t": "market.",
-     "k": "",
-     "sp": false,
-     "at": 30.184
+     "at": 17.771
     }
    ],
    "style": "wipe"
   },
   {
-   "in": 31.092,
+   "in": 18.878,
+   "text": "Results week: Nifty *^up* 1.2%.",
+   "out": 22.166,
+   "words": [
+    {
+     "t": "Results",
+     "k": "",
+     "sp": true,
+     "at": 18.878
+    },
+    {
+     "t": "week:",
+     "k": "",
+     "sp": true,
+     "at": 19.403
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 19.848
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 20.239
+    },
+    {
+     "t": "1.2%.",
+     "k": "",
+     "sp": false,
+     "at": 21.083
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 22.166,
+   "text": "All three *_lagged*.",
+   "out": 23.874,
+   "words": [
+    {
+     "t": "All",
+     "k": "",
+     "sp": true,
+     "at": 22.166
+    },
+    {
+     "t": "three",
+     "k": "",
+     "sp": true,
+     "at": 22.425
+    },
+    {
+     "t": "lagged.",
+     "k": "_",
+     "sp": false,
+     "at": 22.816
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 23.874,
+   "text": "Bajaj and IREDA reported Monday night.",
+   "out": 26.706,
+   "words": [
+    {
+     "t": "Bajaj",
+     "k": "",
+     "sp": true,
+     "at": 23.874
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 24.266
+    },
+    {
+     "t": "IREDA",
+     "k": "",
+     "sp": true,
+     "at": 24.525
+    },
+    {
+     "t": "reported",
+     "k": "",
+     "sp": true,
+     "at": 24.916
+    },
+    {
+     "t": "Monday",
+     "k": "",
+     "sp": true,
+     "at": 25.507
+    },
+    {
+     "t": "night.",
+     "k": "",
+     "sp": false,
+     "at": 25.965
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 26.706,
+   "text": "Dussehra shut the market.",
+   "out": 28.789,
+   "words": [
+    {
+     "t": "Dussehra",
+     "k": "",
+     "sp": true,
+     "at": 26.706
+    },
+    {
+     "t": "shut",
+     "k": "",
+     "sp": true,
+     "at": 27.297
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 27.622
+    },
+    {
+     "t": "market.",
+     "k": "",
+     "sp": false,
+     "at": 27.881
+    }
+   ],
+   "style": "sprout"
+  },
+  {
+   "in": 28.789,
    "text": "*Wednesday* votes.",
-   "out": 32.574,
+   "out": 30.27,
    "words": [
     {
      "t": "Wednesday",
      "k": "a",
      "sp": true,
-     "at": 31.092
+     "at": 28.789
     },
     {
      "t": "votes.",
      "k": "",
      "sp": false,
-     "at": 31.749
+     "at": 29.445
     }
    ],
-   "style": "sprout"
+   "style": "karaoke"
   }
  ]
 }

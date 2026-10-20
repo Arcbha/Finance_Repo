@@ -46,8 +46,8 @@ E.shot('Orchard', ctx => {
         const f = E.el(`<div class="abs d" style="left:${XS[i] + 36}px;top:0;font-weight:500;font-size:72px;white-space:nowrap"></div>`);
         cam.append(nm, r, f); names.push(nm); rv.push(r); fv.push(f);
       });
-      keyRoot = E.el(`<div class="abs" style="left:70px;top:${GY + 22}px;padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:28px;white-space:nowrap">ROOT = ${E.esc(p.rootLabel)}</div>`);
-      keyFruit = E.el(`<div class="abs" style="left:70px;top:${GY - 76}px;padding:8px 16px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:600;font-size:28px;white-space:nowrap">FRUIT = ${E.esc(p.fruitLabel)}</div>`);
+      keyRoot = E.el(`<div class="abs" style="left:70px;top:${GY + 22}px;padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:28px;white-space:nowrap">${E.esc(p.rootLabel)}</div>`);
+      keyFruit = E.el(`<div class="abs" style="left:70px;top:${GY - 76}px;padding:8px 16px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:600;font-size:28px;white-space:nowrap">${E.esc(p.fruitLabel)}</div>`);
       lyTag = E.el(`<div class="abs" style="left:${XS[0] + 26}px;top:${GY + L0 - 14}px;font-size:22px;font-weight:600;letter-spacing:.08em;color:var(--sub);white-space:nowrap">LAST YEAR</div>`);
       cam.append(keyRoot, keyFruit, lyTag);
     },
@@ -58,9 +58,9 @@ E.shot('Orchard', ctx => {
       g.clearRect(0, 0, 1080, 2400);
       const acc = E.T.accentRGB, ink = E.T.inkRGB, loss = E.T.lossRGB, act = active(t);
       // the two legend keys leave once the first tree takes over
-      const kOut = E.P(t, FO[0] + 0.6, FO[0] + 0.9);
-      E.blurIn(keyRoot, t, T + 0.2, .3, 10); keyRoot.style.opacity = Math.min(+keyRoot.style.opacity, 1 - kOut);
-      E.blurIn(keyFruit, t, at.fruitKey - 0.05, .3, 10); keyFruit.style.opacity = Math.min(+keyFruit.style.opacity, 1 - kOut);
+      const kOut = E.P(t, FE[0] + 0.2, FE[0] + 0.5);
+      E.blurIn(keyRoot, t, RS[0] - 0.05, .3, 10); keyRoot.style.opacity = Math.min(+keyRoot.style.opacity, 1 - kOut);
+      E.blurIn(keyFruit, t, FS[0] - 0.05, .3, 10); keyFruit.style.opacity = Math.min(+keyFruit.style.opacity, 1 - kOut);
       E.blurIn(lyTag, t, T + 0.5, .3, 8); lyTag.style.opacity = Math.min(+lyTag.style.opacity, 1 - E.P(t, FO[1] - 0.2, FO[1]));
       trees.forEach((tr, i) => {
         const x = XS[i], R = tr.root.value / 100, F = tr.fruit.value / 100;

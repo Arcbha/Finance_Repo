@@ -48,3 +48,21 @@ shots/soil-section.js (background) · shots/sprout.js (caption) · Taproot · Or
 ## Weak spots (visual pass)
 - Estimated timings run long (31.7 s spoken). On the voice pass, cut "Results week:" if the real take is longer than 32 s.
 - HeadlineProof sits small inside the inset frame for about 1 s; that is acceptable, but the voice pass could drop the inset.
+
+## Critic loop 1
+- Removed broll[0] (Ambani cameo); Taproot anchors.root -> word:lending (root drill and +154% count start at 1.3 s).
+- HeadlineProof caption cue 11 chips -> karaoke.
+- soil-section: warm umber/ochre filled strata, adjacent-band steps >= 8% luminance, pure function of t.
+- Extra: the inset camera move (word:reported) swapped the soil for the dark theme canvas in one frame (hard cut at 27.3 once the soil was bright). Replaced with a push (amt 0.05, dur 1.2). Engine behaviour: rig background in play.js E.rig is not the reel background; worth an engine fix.
+- Audit PASS (0 hard cuts, gap 1.49 s, B-roll 26%). Critic loop 2 still to judge.
+
+## T8 rewrite
+- [context] narration now plain figures only (Bajaj loans 26 / profit 29; IREDA loans 15 / profit 1; Jio loans up, profit halved). No root/fruit words.
+- Orchard anchors moved to loans/profit/halved; "ROOT =" / "FRUIT =" pills in shots/Orchard.js now read "Loans" / "Profit"; Taproot label "Lending". Plant drawings kept.
+- Banyan-roots B-roll removed (asset left in assets/, unused). Added Muppandal wind farm cutaway (Jio line); BKC, Sanjiv, IREDA solar, Dussehra re-timed. B-roll 29%.
+- Extra push move at "up" to close a 1.54 s content gap. Caption cue styles remapped to 12 cues.
+
+## Critic loop 2
+- broll[2]: Muppandal wind swapped for assets/photo-ambani-davos.jpg (kind full, name "Mukesh Ambani", role "Reliance · spun off Jio Financial"), at word:Jio#2-0.3, out word:up-0.1 (15.93-16.90 s). Wind photo unused.
+- shots/Orchard.js: keyRoot in at roots[0]-0.05, keyFruit in at fruits[0]-0.05, both out at fruitsEnd[0]+0.2..+0.5 (pure functions of t). Stills at 8.6/10.4 s show both pills.
+- Style audit PASS: B-roll 27%, longest gap 1.49 s, 0 hard cuts.

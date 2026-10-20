@@ -13,10 +13,18 @@
     },
     render(el, t) {
       const [c0, c1, c2] = E.T.canvas, ink = E.rgb('inkRGB'), acc = E.rgb('accentRGB');
-      const bg = g.createLinearGradient(0, 0, 0, 1920);
-      bg.addColorStop(0, c0); bg.addColorStop(.45, c1); bg.addColorStop(1, c2);
-      g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
       const D = window.DUR || 34, sink = t * 7;                    // strata drift up ~7 px/s
+      // warm umber/ochre strata: filled bands, each stepping >= 8% luminance from its neighbour
+      const earth = [[46, 30, 20], [74, 50, 30], [52, 34, 22], [88, 62, 34], [60, 40, 24], [80, 55, 30]];
+      g.fillStyle = `rgb(${earth[0]})`; g.fillRect(0, 0, 1080, 1920);
+      for (let i = 0; i < 12; i++) {
+        const j = i + Math.floor(sink / 190), top = -60 + i * 190 - (sink % 190), k = j % earth.length;
+        const amp = 14 + h(j) * 22, f = .004 + h(j + 9) * .004, ph = h(j + 3) * 6.28 + t * .05;
+        g.beginPath(); g.moveTo(-10, 2000);
+        for (let x = -10; x <= 1090; x += 18) g.lineTo(x, top + Math.sin(x * f + ph) * amp + Math.sin(x * f * 2.7 + ph * 1.3) * amp * .35);
+        g.lineTo(1090, 2000); g.closePath();
+        g.fillStyle = `rgb(${earth[k]})`; g.fill();
+      }
       // strata bands: 11 wavy contour lines, each with its own thickness and phase
       for (let i = 0; i < 11; i++) {
         const base = 120 + i * 175 - (sink % 175) + (i % 2 ? 18 : 0);

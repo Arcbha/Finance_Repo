@@ -9,7 +9,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted |
 |---|---|---|---|---|---|---|---|
-| (system) | 4 | 749 | 2k | 4.17M | 289.14M | 634k | **37.30M** |
+| (system) | 4 | 759 | 2k | 4.18M | 291.20M | 641k | **37.56M** |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** |
@@ -18,13 +18,13 @@ engine, audit and rule work that every later reel reuses.
 | cxmt-broll | 6 | 134 | 0k | 497k | 11.42M | 16k | **1.84M** |
 | spacex-earnings | 7 | 206 | 0k | 1.03M | 38.69M | 34k | **5.33M** |
 | eternal-q2 | 4 | 178 | 0k | 903k | 35.44M | 18k | **4.76M** |
-| bajaj-ireda-jfs-q2 | 3 | 125 | 0k | 1.12M | 19.10M | 7k | **3.35M** |
+| bajaj-ireda-jfs-q2 | 7 | 222 | 0k | 1.65M | 28.27M | 29k | **5.04M** |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted |
 |---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 1 | 702 | 2k | 3.99M | 286.40M | 633k | **36.79M** |
+| (system) · orchestrator · claude-opus-5-5 | 1 | 712 | 2k | 4.00M | 288.46M | 640k | **37.05M** |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** |
@@ -55,16 +55,17 @@ engine, audit and rule work that every later reel reuses.
 | eternal-q2 · orchestrator · claude-opus-5-5 | 1 | 27 | 0k | 78k | 16.05M | 11k | **1.76M** |
 | eternal-q2 · critic · claude-opus-5-5 | 2 | 30 | 0k | 124k | 1.21M | 4k | **296k** |
 | bajaj-ireda-jfs-q2 · director · claude-opus-5-5 | 1 | 115 | 0k | 1.09M | 18.12M | 4k | **3.20M** |
-| bajaj-ireda-jfs-q2 · orchestrator · claude-opus-5-5 | 1 | 6 | 0k | 5k | 930k | 3k | **113k** |
-| bajaj-ireda-jfs-q2 · critic · claude-opus-5-5 | 1 | 4 | 0k | 25k | 53k | 0k | **39k** |
+| bajaj-ireda-jfs-q2 · orchestrator · claude-opus-5-5 | 1 | 45 | 0k | 41k | 8.47M | 19k | **992k** |
+| bajaj-ireda-jfs-q2 · critic · claude-opus-5-5 | 2 | 20 | 0k | 106k | 587k | 5k | **216k** |
+| bajaj-ireda-jfs-q2 · builder · claude-sonnet-5-5 | 3 | 42 | 0k | 411k | 1.10M | 2k | **632k** |
 
 ## Per area (visuals / script / vo / sfx)
 
 | area | runs | turns | input | cache write | cache read | output | weighted |
 |---|---|---|---|---|---|---|---|
 | script | 2 | 111 | 0k | 434k | 12.37M | 10k | **1.83M** |
-| system | 4 | 749 | 2k | 4.17M | 289.14M | 634k | **37.30M** |
-| visuals | 47 | 978 | 2k | 5.19M | 152.10M | 142k | **22.41M** |
+| system | 4 | 759 | 2k | 4.18M | 291.20M | 641k | **37.56M** |
+| visuals | 51 | 1075 | 2k | 5.72M | 161.27M | 164k | **24.10M** |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** |
 
 ## Per model
@@ -72,5 +73,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted |
 |---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** |
-| claude-opus-5-5 | 43 | 1777 | 4k | 9.33M | 456.20M | 790k | **61.24M** |
-| claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** |
+| claude-opus-5-5 | 44 | 1842 | 4k | 9.46M | 466.33M | 817k | **62.55M** |
+| claude-sonnet-5-5 | 5 | 62 | 0k | 487k | 1.57M | 2k | **778k** |

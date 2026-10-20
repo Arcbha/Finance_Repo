@@ -14,13 +14,11 @@ Jio Financial's lending grew {154%|a hundred fifty-four percent}. <break time="0
 Its profit *_fell* {51%|fifty-one percent}. <break time="0.7s" />
 
 [context]
-The loan book is the *root*. <break time="0.25s" />
-Profit, the *fruit*. <break time="0.5s" />
-Bajaj: roots {26%|twenty-six percent}, <break time="0.2s" />
-fruit {29%|twenty-nine percent}. <break time="0.4s" />
-{IREDA|I-REDA}: roots {15%|fifteen percent}. <break time="0.25s" />
-Fruit, *just* {1%|one percent}. <break time="0.45s" />
-Jio: all *roots*. <break time="0.65s" />
+Bajaj: loans {26%|twenty-six percent}, <break time="0.2s" />
+profit {29%|twenty-nine percent}. <break time="0.4s" />
+{IREDA|I-REDA}: loans {15%|fifteen percent}. <break time="0.25s" />
+Profit, *just* {1%|one percent}. <break time="0.45s" />
+And Jio: loans up, profit *_halved*. <break time="0.65s" />
 
 [price]
 Results week: Nifty *^up* {1.2%|one point two percent}. <break time="0.3s" />

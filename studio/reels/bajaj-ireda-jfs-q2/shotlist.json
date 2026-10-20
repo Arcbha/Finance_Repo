@@ -19,21 +19,25 @@
    "4": "wipe",
    "5": "sprout",
    "6": "wipe",
-   "7": "serif",
-   "8": "sprout",
-   "9": "karaoke",
-   "10": "serif",
-   "11": "chips",
-   "12": "wipe",
-   "13": "sprout"
+   "7": "karaoke",
+   "8": "serif",
+   "9": "wipe",
+   "10": "sprout",
+   "11": "karaoke"
   }
  },
  "moves": [
   {
    "kind": "push",
-   "at": "word:loan",
+   "at": "word:loans",
    "amt": 0.06,
    "dur": 1.4
+  },
+  {
+   "kind": "push",
+   "at": "word:up",
+   "amt": 0.04,
+   "dur": 0.8
   },
   {
    "kind": "whip",
@@ -47,9 +51,9 @@
    "dur": 1.0
   },
   {
-   "kind": "inset",
+   "kind": "push",
    "at": "word:reported",
-   "amt": 0.12,
+   "amt": 0.05,
    "dur": 1.2
   },
   {
@@ -61,33 +65,9 @@
  ],
  "broll": [
   {
-   "kind": "cameo",
-   "at": "word:Financial's-0.2",
-   "out": "word:hundred-0.15",
-   "images": [
-    "assets/photo-ambani-davos.jpg"
-   ],
-   "name": "Mukesh Ambani",
-   "role": "Reliance · JFS was spun out of it",
-   "side": "left",
-   "y": 1180,
-   "tone": "color"
-  },
-  {
-   "kind": "full",
-   "at": "word:The-0.5",
-   "out": "word:fruit-1.05",
-   "images": [
-    "assets/photo-banyan-roots.jpg"
-   ],
-   "tone": "color",
-   "name": "Roots",
-   "role": "the part you don't see"
-  },
-  {
    "kind": "full",
    "at": "word:Bajaj-0.34",
-   "out": "word:roots+0.3",
+   "out": "word:loans+0.2",
    "images": [
     "assets/photo-sanjiv-wef.jpg"
    ],
@@ -97,7 +77,7 @@
   },
   {
    "kind": "full",
-   "at": "end:twenty-nine+0.63",
+   "at": "end:twenty-nine+0.3",
    "out": "word:fifteen-0.02",
    "images": [
     "assets/photo-solar-gujarat.jpg"
@@ -108,8 +88,19 @@
   },
   {
    "kind": "full",
-   "at": "word:Results-0.1",
-   "out": "word:Nifty+0.15",
+   "at": "word:Jio#2-0.3",
+   "out": "word:up-0.1",
+   "images": [
+    "assets/photo-ambani-davos.jpg"
+   ],
+   "tone": "color",
+   "name": "Mukesh Ambani",
+   "role": "Reliance · spun off Jio Financial"
+  },
+  {
+   "kind": "full",
+   "at": "end:halved+0.2",
+   "out": "word:one#2-0.15",
    "images": [
     "assets/photo-bkc-night.jpg"
    ],
@@ -120,7 +111,7 @@
   {
    "kind": "full",
    "at": "word:Dussehra-0.2",
-   "out": "word:Wednesday-0.1",
+   "out": "word:Wednesday",
    "images": [
     "assets/photo-ravan-dahan.jpg"
    ],
@@ -136,12 +127,12 @@
     "name": "Jio Financial",
     "root": "figures:JFS_BOOK_GROWTH",
     "fruit": "figures:JFS_PAT_GROWTH",
-    "rootLabel": "Lending book",
+    "rootLabel": "Lending",
     "fruitLabel": "Profit"
    },
    "anchors": {
     "in": "t:0",
-    "root": "word:hundred",
+    "root": "word:lending",
     "rootEnd": "end:percent",
     "fruit": "word:fifty-one",
     "fruitEnd": "end:fifty-one+0.53"
@@ -167,35 +158,35 @@
       "fruit": "figures:JFS_PAT_GROWTH"
      }
     ],
-    "rootLabel": "loan book",
-    "fruitLabel": "profit"
+    "rootLabel": "Loans",
+    "fruitLabel": "Profit"
    },
    "anchors": {
-    "in": "word:fruit-1.1",
-    "fruitKey": "word:fruit",
+    "in": "word:Bajaj-0.3",
+    "fruitKey": "word:profit",
     "focus": [
      "word:Bajaj",
      "word:I-REDA",
      "word:Jio"
     ],
     "roots": [
-     "word:twenty-six",
-     "word:fifteen"
+     "word:loans",
+     "word:loans#2"
     ],
     "rootsEnd": [
-     "end:twenty-six+0.64",
+     "end:twenty-six+0.45",
      "end:fifteen+0.52"
     ],
     "fruits": [
-     "word:twenty-nine",
-     "word:one"
+     "word:profit",
+     "word:profit#2"
     ],
     "fruitsEnd": [
      "end:twenty-nine+0.55",
      "end:one+0.49"
     ],
-    "plunge": "word:all",
-    "plungeEnd": "end:all+0.37"
+    "plunge": "word:halved",
+    "plungeEnd": "end:halved+0.37"
    }
   },
   {
@@ -325,7 +316,7 @@
   {
    "id": "orchard",
    "kind": "shot",
-   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline (root = loan book, fruit = profit); trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
+   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline; trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
   },
   {
    "id": "door-frame",
