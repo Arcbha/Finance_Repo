@@ -58,7 +58,8 @@
         const at = A[Math.min(i, A.length - 1)], k = P(t, at - 0.02, at + 0.16);
         if (b.kind === 'cameo') {
           const left = (b.side || 'right') === 'left', s = eOut(P(t, at, at + 0.38));
-          css(el, { opacity: s * (1 - lift), transform: `translateX(${(left ? -1 : 1) * (1 - s + lift) * 620}px) rotate(${(left ? -1 : 1) * 2.5}deg)` });
+          // slides in once, leaves by focus-pull in place (sliding back out would reverse the motion)
+          css(el, { opacity: s * (1 - lift), filter: `blur(${lift * 14}px)`, transform: `translateX(${(left ? -1 : 1) * (1 - s) * 620}px) rotate(${(left ? -1 : 1) * 2.5}deg) scale(${1 - lift * 0.04})` });
           return;
         }
         const tilt = TILT[i % TILT.length], pop = k > 0 ? E.eBack(k) : 0;
