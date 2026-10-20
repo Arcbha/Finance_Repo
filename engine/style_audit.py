@@ -253,6 +253,19 @@ def audit(slug, video=None):
         sims.append((round(difflib.SequenceMatcher(None, mine, [x["type"] for x in json.loads(f.read_text())["shots"]]).ratio(), 2), other))
     top = max(sims) if sims else (0, "—")
     own = len(tl.get("localShots", []))
+    # B-roll share (P10): seconds covered by cutaways (B-roll items, faces lifted from a headline) over the reel's length
+    cover = sorted([(b["at"][0], b["out"]) for b in tl.get("broll", [])] +
+                   [(min(E_at), min(E_at) + 0.8) for s_ in tl["shots"] if s_["type"] == "HeadlineProof" and (E_at := [x for x in compiler.E_arr(s_["at"].get("faces"))])])
+    covered, cur = 0.0, None
+    for a_, b_ in cover:
+        if cur and a_ <= cur[1]:
+            cur = (cur[0], max(cur[1], b_))
+        else:
+            covered += (cur[1] - cur[0]) if cur else 0
+            cur = (a_, b_)
+    covered += (cur[1] - cur[0]) if cur else 0
+    share = round(100 * covered / tl["duration"])
+    check("B-roll share", share >= T.get("min_broll_pct", 25), f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"≥ {T.get('min_broll_pct', 25)}% of the reel in cutaways")
     check("Freshness", top[0] <= T.get("max_sequence_similarity", 0.6), f"closest {top[1]} {top[0]} · {own} reel-own shot(s) · {len(tl.get('broll', []))} B-roll cutaway(s)", f"shot order ≤ {T.get('max_sequence_similarity', 0.6)} similar to any other reel")
 
     fig_rows = []
