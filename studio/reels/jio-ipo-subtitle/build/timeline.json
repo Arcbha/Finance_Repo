@@ -92,12 +92,6 @@
    "in": 10.768,
    "out": 12.338,
    "band": false
-  },
-  {
-   "word": "Retail",
-   "in": 24.859,
-   "out": 28.502,
-   "band": false
   }
  ],
  "moves": [
@@ -110,16 +104,24 @@
   {
    "kind": "pull",
    "at": 10.768,
-   "amt": 0.2,
+   "amt": 0.4,
    "dur": 1.2
   },
   {
-   "kind": "push",
-   "at": 24.859,
-   "amt": 0.08,
-   "dur": 2.4
+   "kind": "whip",
+   "at": 19.097,
+   "amt": 1.2,
+   "dur": 0.0
+  },
+  {
+   "kind": "punch",
+   "at": 17.197,
+   "amt": 0.12,
+   "dur": 0.9
   }
  ],
+ "broll": [],
+ "localShots": [],
  "shots": [
   {
    "type": "OpeningFigure",
@@ -162,24 +164,18 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "EntityCard",
    "in": "focusPull",
    "props": {
-    "title": "The record it breaks",
-    "value": {
-     "value": 27870,
-     "unit": "Cr",
-     "currency": "INR",
-     "basis": "Hyundai Motor India IPO, Oct 2024, previous record",
-     "sources": [
-      "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
-      "https://bajajbroking.in/blog/hyundai-motor-ipo-set-to-open-on-october-15-2024"
-     ]
-    },
-    "sub": "Hyundai Motor India · 2024"
+    "letters": "Hyundai",
+    "sub": "Hyundai Motor India · 2024",
+    "tag": "Previous record"
    },
    "at": {
-    "in": 7.743
+    "in": 7.743,
+    "letters": 8.201,
+    "sub": 8.792,
+    "tag": 9.117
    }
   },
   {
@@ -251,18 +247,34 @@
    }
   },
   {
-   "type": "EntityCard",
+   "type": "FieldFigure",
    "in": "focusPull",
    "props": {
-    "letters": "RIL",
-    "sub": "Reliance Industries · parent",
-    "tag": "Reserved quota"
+    "steps": [
+     {
+      "value": {
+       "value": 2500,
+       "unit": "Cr",
+       "currency": "INR",
+       "basis": "reserved for eligible Reliance Industries shareholders",
+       "sources": [
+        "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
+        "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/",
+        "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
+       ]
+      },
+      "label": "Reserved for RIL holders"
+     }
+    ]
    },
    "at": {
     "in": 15.204,
-    "letters": 15.504,
-    "sub": 15.763,
-    "tag": 16.938
+    "values": [
+     17.197
+    ],
+    "valuesEnd": [
+     18.258
+    ]
    }
   },
   {

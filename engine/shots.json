@@ -1,5 +1,5 @@
 {
- "_doc": "Shot library manifest. compile.py rejects any type not listed here. A new shot type is a Claude Code job: add engine/runtime/shots/<Type>.js, a line here, and a <script> tag in engine/runtime/index.html.",
+ "_doc": "Shot library manifest. compile.py rejects any type not listed here. A new shot type is a Claude Code job: add engine/runtime/shots/<Type>.js, a line here, and a <script> tag in engine/runtime/index.html. Reel-local shots: studio/reels/<slug>/shots/<Type>.js (engine/MOTION-KIT.md) — any type not listed here that exists there is accepted for that reel.",
  "objects": [
   "chip"
  ],
@@ -42,6 +42,23 @@
     "rot?"
    ],
    "use": "Stage camera over everything but the captions, max 8 per reel. Land punches on the words that carry the line, whips on shot changes the script turns on, one pull for a reveal. A move on every line is noise."
+  },
+  "broll": {
+   "kinds": {
+    "stack": "2–5 photos land one on top of another on their words (printed-photo cards, alternating tilt)",
+    "collage": "2–4 photos pin around the frame on their words, then lift away together",
+    "cameo": "one person cutout/photo slides in from a side with a name + role tag (Vox-pop)"
+   },
+   "fields": [
+    "kind",
+    "at (one anchor, or one per image)",
+    "out? (anchor, ≤4.5 s after the first)",
+    "images [assets/…]",
+    "tone duo|mono|color",
+    "name/role/side (cameo)",
+    "y?"
+   ],
+   "use": "Cutaways over the A-roll: the shots keep running underneath, pulled out of focus. People (CEOs, founders, the analyst quoted), products, places, filings. A pattern break every 3–5 s keeps people watching. Real photos only (engine/assets.py --person/--photo/--photo-url); cutouts (-cutout.png) get a sticker outline."
   }
  },
  "shots": {

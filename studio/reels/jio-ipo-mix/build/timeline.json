@@ -85,7 +85,7 @@
    "word": "EVER",
    "in": 5.351,
    "out": 6.376,
-   "band": true
+   "band": false
   },
   {
    "word": "RETAIL",
@@ -98,13 +98,13 @@
   {
    "kind": "punch",
    "at": 5.351,
-   "amt": 0.14,
+   "amt": 0.06,
    "dur": 0.9
   },
   {
    "kind": "whip",
    "at": 8.75,
-   "amt": 0.6,
+   "amt": 0.75,
    "dur": 0.0
   },
   {
@@ -117,9 +117,11 @@
    "kind": "push",
    "at": 23.625,
    "amt": 0.08,
-   "dur": 2.0
+   "dur": 3.2
   }
  ],
+ "broll": [],
+ "localShots": [],
  "shots": [
   {
    "type": "OpeningFigure",
@@ -224,27 +226,9 @@
        ]
       },
       "sub": "of a ₹10.3 lakh Cr company"
-     }
-    ]
-   },
-   "at": {
-    "in": 8.75,
-    "values": [
-     9.919
-    ],
-    "valuesEnd": [
-     10.088
-    ]
-   }
-  },
-  {
-   "type": "NumberStack",
-   "in": "focusPull",
-   "props": {
-    "title": "One lot",
-    "rows": [
+     },
      {
-      "label": "Shares",
+      "label": "One lot",
       "value": {
        "value": 12,
        "unit": "shares",
@@ -254,7 +238,8 @@
         "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
         "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/"
        ]
-      }
+      },
+      "sub": "at ₹1,119, top of the band"
      },
      {
       "label": "Minimum bid",
@@ -268,18 +253,20 @@
         "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size",
         "https://www.etvbharat.com/en/business/jio-platforms-ipo-to-open-on-october-21-issue-size-price-band-gmp-dates-and-other-details-enn26101501665"
        ]
-      }
+      },
+      "sub": "one lot, 12 shares"
      }
-    ],
-    "sub": "at ₹1,119, top of the band"
+    ]
    },
    "at": {
-    "in": 11.063,
+    "in": 8.75,
     "values": [
+     9.919,
      11.801,
      12.771
     ],
     "valuesEnd": [
+     10.088,
      12.502,
      13.566
     ]
@@ -357,7 +344,7 @@
    "props": {
     "image": "assets/logo-jio.png",
     "caption": "Anchors bid · 19 Oct",
-    "label": "Retail · 21–23 Oct",
+    "label": "21–23 Oct",
     "imageW": 1600,
     "imageH": 1600,
     "tone": "dark",

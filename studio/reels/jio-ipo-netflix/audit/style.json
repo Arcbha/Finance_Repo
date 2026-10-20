@@ -1,0 +1,166 @@
+{
+ "slug": "jio-ipo-netflix",
+ "pass": true,
+ "targets": "golden/metrics.json (golden v3)",
+ "checks": [
+  {
+   "check": "Camera pan frames",
+   "pass": true,
+   "observed": "3.3%",
+   "target": "≤ 25% (golden 11%)"
+  },
+  {
+   "check": "Direction reversals",
+   "pass": true,
+   "observed": "0.32/s",
+   "target": "≤ 1.0/s (golden 0.66)"
+  },
+  {
+   "check": "Mean frame-to-frame motion",
+   "pass": true,
+   "observed": 2.04,
+   "target": "2.0–4.0 (golden 2.32)"
+  },
+  {
+   "check": "Hard cuts",
+   "pass": true,
+   "observed": "0",
+   "target": "0"
+  },
+  {
+   "check": "Longest gap between content events",
+   "pass": true,
+   "observed": "1.24s (from 1.99s)",
+   "target": "≤ 1.5s"
+  },
+  {
+   "check": "Fonts",
+   "pass": true,
+   "observed": "Inter only",
+   "target": "Inter · captions may add Instrument Serif"
+  },
+  {
+   "check": "Weights",
+   "pass": true,
+   "observed": "max 650",
+   "target": "≤ 650 (no Black/900; ✓-style glyphs exempt)"
+  },
+  {
+   "check": "Minimum text size",
+   "pass": true,
+   "observed": "21.6px ('One lot')",
+   "target": "≥ 20px on screen"
+  },
+  {
+   "check": "One display size per frame",
+   "pass": true,
+   "observed": "0 frame(s)",
+   "target": "≤ 1 size ≥ 140px"
+  },
+  {
+   "check": "Freshness",
+   "pass": true,
+   "observed": "closest jio-ipo-mix 0.25 · 6 reel-own shot(s) · 0 B-roll cutaway(s)",
+   "target": "shot order ≤ 0.6 similar to any other reel"
+  },
+  {
+   "check": "Figures = prices.json, spoken = screen",
+   "pass": true,
+   "observed": "0 figures",
+   "target": "all match",
+   "detail": []
+  },
+  {
+   "check": "Length",
+   "pass": true,
+   "observed": "28.098s (voice end + 1.7s; video 28.1s)",
+   "target": "voice end + ≤ 1.8s"
+  },
+  {
+   "check": "Visual comparison",
+   "pass": null,
+   "observed": "audit/style-sheet.jpg",
+   "target": "critic judges: same material? same calm? one subject?"
+  }
+ ],
+ "metrics": {
+  "engine": "ingest v1",
+  "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap ≤1.5s) — one reel; /consolidate refits on exemplars",
+  "duration_s": 28.1,
+  "analysed_s": 28.1,
+  "fps": 30.0,
+  "width": 1080,
+  "height": 1920,
+  "aspect": "9:16",
+  "truncated": false,
+  "pan_frames_pct": 3.3,
+  "direction_reversals_per_s": 0.32,
+  "mean_motion": 2.04,
+  "still_frames_pct": 19.2,
+  "hard_cuts": 0,
+  "cut_times_s": [],
+  "avg_shot_s": 28.1,
+  "content_events": 55,
+  "events_per_s": 1.96,
+  "max_gap_between_events_s": 1.3,
+  "median_gap_s": 0.42,
+  "event_times_s": [
+   0.07,
+   0.43,
+   0.73,
+   0.97,
+   1.33,
+   2.0,
+   3.3,
+   4.1,
+   4.87,
+   5.2,
+   5.5,
+   6.63,
+   6.9,
+   7.13,
+   7.4,
+   7.63,
+   8.0,
+   8.83,
+   9.3,
+   9.93,
+   10.27,
+   11.17,
+   11.5,
+   12.0,
+   12.4,
+   12.77,
+   13.37,
+   14.27,
+   14.63,
+   15.63,
+   16.1,
+   16.67,
+   17.43,
+   17.83,
+   18.6,
+   19.13,
+   19.47,
+   20.0,
+   20.53,
+   20.8,
+   21.3,
+   21.73,
+   22.27,
+   23.13,
+   23.73,
+   24.13,
+   24.5,
+   25.3,
+   25.77,
+   26.07,
+   26.47,
+   26.67,
+   27.17,
+   27.5,
+   27.73
+  ],
+  "push_in_pct_per_s": 0.53
+ }
+}

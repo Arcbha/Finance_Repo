@@ -1,21 +1,22 @@
 STYLE AUDIT · jio-ipo-subtitle · targets: golden/metrics.json (golden v3)
-· Look: theme ember · captions play · 3 camera move(s) · 3 ghost word(s)
-✓ Camera pan frames: 6.6%  (target ≤ 25% (golden 11%))
-✓ Direction reversals: 0.54/s  (target ≤ 1.0/s (golden 0.66))
-✗ Mean frame-to-frame motion: 1.28  (target 2.0–4.0 (golden 2.32))
+· Look: theme ember · captions play · 4 camera move(s) · 2 ghost word(s)
+✓ Camera pan frames: 7.4%  (target ≤ 25% (golden 11%))
+✓ Direction reversals: 0.74/s  (target ≤ 1.0/s (golden 0.66))
+✓ Mean frame-to-frame motion: 2.25  (target 2.0–4.0 (golden 2.32))
 ✓ Hard cuts: 0  (target 0)
-✗ Longest gap between content events: 2.18s (from 7.74s)  (target ≤ 1.5s)
+✗ Longest gap between content events: 1.77s (from 2.64s)  (target ≤ 1.5s)
 ✓ Fonts: Instrument Serif + Inter (captions)  (target Inter · captions may add Instrument Serif)
 ✓ Weights: max 600  (target ≤ 650 (no Black/900; ✓-style glyphs exempt))
 ✓ Minimum text size: 20px ('vs Nifty 50')  (target ≥ 20px on screen)
 ✓ One display size per frame: 0 frame(s)  (target ≤ 1 size ≥ 140px)
-✗ Figures = prices.json, spoken = screen: 6 figures  (target all match)
+✗ Freshness: closest jio-ipo 0.71 · 0 reel-own shot(s) · 0 B-roll cutaway(s)  (target shot order ≤ 0.6 similar to any other reel)
+✓ Figures = prices.json, spoken = screen: 6 figures  (target all match)
     OpeningFigure @2.19s: screen '₹30,213 Cr' · data 30213 · spoken 30213
-    StatCard @8.84s: screen '₹27,870 Cr' · data 27870 · spoken 2024  ✗
     NumberStack @13.68s: screen '12 shares' · data 12 · spoken 12
     NumberStack @14.80s: screen '₹13,428' · data 13428 · spoken 13428
+    FieldFigure @18.16s: screen '₹2,500 Cr' · data 2500 · spoken 2500
     SearchToChart @21.40s: screen '+2.3%' · data 2.3 · spoken 2.3
     SearchToChart @22.61s: screen '+1.2%' · data 1.2 · spoken 1.2
 ✓ Length: 29.8s (voice end + 1.7s; video 29.8s)  (target voice end + ≤ 1.8s)
 · Visual comparison: audit/style-sheet.jpg  (target critic judges: same material? same calm? one subject?)
-FAIL — 3 check(s)
+FAIL — 2 check(s)

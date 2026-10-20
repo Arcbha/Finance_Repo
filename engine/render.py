@@ -90,7 +90,7 @@ def worker(args):
 def content_key(reel):
     h = hashlib.sha1()
     for p in sorted([reel / "build/timeline.json", *(ROOT / "engine/runtime").rglob("*.js"), ROOT / "engine/runtime/index.html",
-                     *(reel / "assets").rglob("*")]):
+                     *(reel / "assets").rglob("*"), *(reel / "shots").glob("*.js")]):
         if p.is_file():
             h.update(p.name.encode()); h.update(p.read_bytes())
     return h.hexdigest()

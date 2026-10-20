@@ -1,0 +1,52 @@
+{
+ "slug": "jio-ipo-netflix",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1408,
+   "height": 600,
+   "source_url": "https://www.livemint.com/market/stock-market-news/reliance-jio-ipo-salute-mukesh-ambani-ace-investor-manish-chokhani-on-500-mn-customers-100-bn-valuation-11792409784245.html",
+   "title": "Reliance Jio IPO: 'Salute Mukesh Ambani' - Ace investor Manish Chokhani on '500 mn customers, $100 bn valuation",
+   "highlight": [
+    48,
+    46,
+    1285,
+    82
+   ],
+   "licence": "screenshot of the cited article (editorial use)",
+   "sha256": "48ea4af110dff139dd69fa7ce42d4162ad65ca7f0a494c1bcd68257543d4a15f",
+   "fetched": "2026-10-19T17:36:57+00:00"
+  },
+  {
+   "file": "logo-jio.svg",
+   "kind": "logo",
+   "name": "Jio",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Reliance_Jio_Logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Reliance_Jio_Logo.svg",
+   "wikipedia": "Jio",
+   "licence": "PD-textlogo, Trademarked",
+   "author": "w|Reliance Jio",
+   "sha256": "a6dd5d80b49870bb8084fcd7aaa472f86a67c4025fc7f3e1966c75147ee38165",
+   "fetched": "2026-10-19T15:07:11+00:00"
+  },
+  {
+   "file": "logo-jio.png",
+   "kind": "logo-raster",
+   "name": "Jio",
+   "format": "png",
+   "derived_from": "logo-jio.svg",
+   "width": 1600,
+   "sha256": "f9a59d56b755cb23bbad8949d8025ecbaf9f3397f76c287cc3e5267ab5dcf668",
+   "fetched": "2026-10-19T15:07:11+00:00"
+  }
+ ],
+ "failed": [
+  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes",
+  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes",
+  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes",
+  "upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes"
+ ]
+}

@@ -27,11 +27,12 @@ A visual preview carries a PREVIEW · ESTIMATED TIMING stamp and runs on estimat
    - **Same calm?** One deliberate move, nothing busy.
    - **One subject?** One thing to look at; one hero size.
 3. Look for the v1 failures in `contrast-v1-vs-v3.jpg`: caption plates, stacked clutter, template labels, no hero figure in the first second.
+4. **Then the whole reel, as a viewer** (editor, 2026-10-19: "Netflix, not Discovery"): would someone stay past 3 s, 10 s, 20 s? Name the moment you'd swipe away. Is there a pattern break (B-roll cutaway, camera move, colour field, new device) every 3–5 s? Is it a fresh idea or an earlier reel re-skinned (Freshness line in style.txt)? Golden judges the **craft** (material, calm, one subject); it does not require golden's shot order or devices.
 
 ## Fixes (at most 5, most important first)
 Each fix must be something the builder can apply without judgement:
 `- shot <i> (<Type>) · <field path, e.g. anchors.highlight or props.caption> → <new value> · because <rule id / check>`
-Allowed fields: anchors, props text, `in` transition, shot order, removing a shot, voiceCut. If the right fix needs a new shot, object or engine change, write `ENGINE: <request>` instead. Those go to the editor, not the builder.
+Allowed fields: anchors, props text, `in` transition, shot order, removing a shot, voiceCut, and the reel-level `moves`, `captions.ghosts` and `broll` entries. A defect inside a reel-local shot (`studio/reels/<slug>/shots/*.js`) → `SHOT: <Type> · <what to change>` (goes to the director, who wrote it). If the right fix needs a new shot, object or engine change, write `ENGINE: <request>` instead. Those go to the editor, not the builder.
 
 ## Loops
 - Write `studio/reels/<slug>/audit/critic-<n>.md` (n = 1 or 2) containing the verdict, the per-shot table and the fixes.

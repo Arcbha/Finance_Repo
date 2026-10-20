@@ -40,9 +40,16 @@ WAITED = [0.0]          # total seconds spent obeying Retry-After this run
 MAX_WAIT = 60
 
 
+# press sites (newsrooms, leadership pages) refuse unknown agents; Wikimedia asks for a descriptive one — so the
+# descriptive UA goes first everywhere, and a browser UA is the fallback only off Wikimedia
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
 def get(url, binary=True, tries=3):
+    wiki = re.search(r"(wikimedia|wikipedia|wikidata)\.org$", urllib.parse.urlparse(url).netloc or "")
     for i in range(tries):
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+        ua = UA if (wiki or i == 0) else BROWSER_UA
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 b = r.read()
@@ -51,6 +58,8 @@ def get(url, binary=True, tries=3):
             ra = int(e.headers.get("Retry-After") or 5 * (i + 1)) if e.code in (429, 503) else 0
             if ra and i < tries - 1 and WAITED[0] + ra <= MAX_WAIT:
                 WAITED[0] += ra; time.sleep(ra); continue
+            if e.code in (401, 403) and not wiki and i < tries - 1:
+                continue                                   # retry with the browser UA
             if e.code == 429:
                 raise Fail(f"{urllib.parse.urlparse(url).netloc} is rate-limiting this machine (HTTP 429, retry after {ra}s) — run again in a few minutes") from None
             raise Fail(f"{url} → HTTP {e.code}") from None

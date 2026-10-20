@@ -203,6 +203,64 @@ def cue_words(c, clock):
     return toks
 
 
+LOCAL = re.compile(r"^//\s*@shot\s+(\{.*\})\s*$", re.M)
+
+
+def local_shot(reel, typ):
+    """A shot written for this reel: studio/reels/<slug>/shots/<Type>.js with a `// @shot {"props": [...], "anchors": [...]}` header."""
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9]{2,40}", typ or ""):
+        return None
+    f = reel / "shots" / f"{typ}.js"
+    if not f.exists():
+        return None
+    src = f.read_text()
+    m = LOCAL.search(src)
+    if not m:
+        raise CompileError(f"{f.relative_to(ROOT)}: missing the `// @shot {{\"props\": [...], \"anchors\": [...]}}` header")
+    spec = json.loads(m.group(1))
+    if f"E.shot('{typ}'" not in src and f'E.shot("{typ}"' not in src:
+        raise CompileError(f"{f.relative_to(ROOT)}: must register E.shot('{typ}', ctx => …)")
+    for bad in ("Math.random", "Date.now", "performance.now", "requestAnimationFrame", "setTimeout", "setInterval", "@keyframes", "transition:", "animation:", "fetch(", "XMLHttpRequest"):
+        if bad in src:
+            raise CompileError(f"{f.relative_to(ROOT)}: '{bad}' is not allowed — every frame must be a pure function of t")
+    return {"props": spec.get("props", []), "anchors": spec.get("anchors", ["in"]), "local": True}
+
+
+BROLL = {"stack": (2, 5), "collage": (2, 4), "cameo": (1, 1)}
+
+
+def compile_broll(reel, items, clock):
+    out = []
+    for j, b in enumerate(items):
+        kind = b.get("kind")
+        if kind not in BROLL:
+            raise CompileError(f"broll {j}: kind '{kind}' — use {', '.join(BROLL)}")
+        imgs = b.get("images", [])
+        lo, hi = BROLL[kind]
+        if not (lo <= len(imgs) <= hi):
+            raise CompileError(f"broll {j} {kind}: {lo}–{hi} images, got {len(imgs)}")
+        for im in imgs:
+            if not (reel / im).exists():
+                raise CompileError(f"broll {j}: {im} not found — fetch it with engine/assets.py (real photos only, never a placeholder)")
+        at, _ = resolve(b["at"], clock, 0.0)
+        at = at if isinstance(at, list) else [at]
+        if kind != "cameo" and len(at) not in (1, len(imgs)):
+            raise CompileError(f"broll {j} {kind}: give one anchor, or one per image ({len(imgs)})")
+        if len(at) == 1 and len(imgs) > 1:
+            at = [round(at[0] + k * 0.22, 3) for k in range(len(imgs))]
+        end, _ = resolve(b["out"], clock, 0.0) if "out" in b else (at[-1] + 1.2, 0)
+        if end - at[0] > 4.5:
+            raise CompileError(f"broll {j}: {end - at[0]:.1f}s on screen — a cutaway is ≤ 4.5s; the A-roll carries the story")
+        item = {"kind": kind, "at": at, "out": round(end, 3), "images": imgs, "tone": b.get("tone", "duo")}
+        for k in ("name", "role", "side", "y", "names"):
+            if k in b:
+                item[k] = b[k]
+        if kind == "cameo" and not b.get("name"):
+            raise CompileError(f"broll {j} cameo: name the person (name + role tag)")
+        out.append(item)
+    return out
+
+
 def compile_reel(arg, final=False):
     reel = reel_dir(arg)
     sl = json.loads((reel / "shotlist.json").read_text())
@@ -216,9 +274,9 @@ def compile_reel(arg, final=False):
     shots, floor = [], 0.0
     for i, s in enumerate(sl["shots"]):
         typ = s.get("type")
-        spec = man["shots"].get(typ)
+        spec = man["shots"].get(typ) or local_shot(reel, typ)
         if not spec:
-            raise CompileError(f"shot {i}: unknown type '{typ}'. Known: {', '.join(man['shots'])}. A new shot type is a Claude Code job — use PhotoHero and write a request to studio/requests.md.")
+            raise CompileError(f"shot {i}: unknown type '{typ}'. Known: {', '.join(man['shots'])}, or write studio/reels/<slug>/shots/{typ}.js (engine/MOTION-KIT.md).")
         props = fill_prices(s.get("props", {}), prices)
         for k in spec["props"]:
             if k not in props:
@@ -332,7 +390,8 @@ def compile_reel(arg, final=False):
 
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
           "brand": json.loads((ENGINE / "brand.json").read_text()), "theme": theme, "captionStyle": style, "figureKeys": bool(cap.get("figureKeys")), "ghosts": ghosts, "moves": moves,
-          "shots": shots, "captions": kept}
+          "broll": compile_broll(reel, sl.get("broll", []), clock),
+          "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}), "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")
     return reel, tl

@@ -1,0 +1,137 @@
+{
+ "slug": "cxmt-broll",
+ "assets": [
+  {
+   "file": "photo-huang.jpg",
+   "kind": "photo",
+   "id": "huang",
+   "width": 1920,
+   "height": 1920,
+   "phash": "6f6f67e3d9c9cad0",
+   "source_url": "https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "page_url": "https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "origin": "direct: https://iprsoftwaremedia.com/219/files/202604/f0e9efa72f909f3f08cdd0a48ff92880/69e6b9293d633260eec67804_jensen-1920x1920/jensen-1920x1920_6a7e6ad5-c215-4503-b70d-fe6e5e9de205-prv.jpg?v=6a7e6ad5-c215-4503-b70d-fe6e5e9de205",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "cutout": "photo-huang-cutout.png",
+   "mask": "photo-huang-mask.png",
+   "launch": "photo-huang-launch.png",
+   "trim": [
+    217,
+    32,
+    1723,
+    1920
+   ],
+   "launch_pad": 264,
+   "sha256": "fa2e08f2ce6052cbf86b42e0e44f39de95059efff9741543b4d1a7f3b750d44e",
+   "fetched": "2026-10-19T17:26:30+00:00"
+  },
+  {
+   "file": "photo-huang-cutout.png",
+   "kind": "photo-cutout",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "771dca40b1db9dbfb62a16436c2d3768d681b8f2fcd995920a52df645940d02d",
+   "fetched": "2026-10-19T17:26:30+00:00"
+  },
+  {
+   "file": "photo-huang-mask.png",
+   "kind": "photo-mask",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "03e2c4912edd2063e7b3df697f902935293862bc5f91e5ecb7c9bdab5031d50c",
+   "fetched": "2026-10-19T17:26:30+00:00"
+  },
+  {
+   "file": "photo-huang-launch.png",
+   "kind": "photo-launch",
+   "id": "huang",
+   "derived_from": "photo-huang.jpg",
+   "sha256": "bb206a7a4cec617bc2506f4d60ddd5a88e1e4808c845dcf8bee590ae8d154997",
+   "fetched": "2026-10-19T17:26:30+00:00"
+  },
+  {
+   "file": "photo-kwak.jpg",
+   "kind": "photo",
+   "id": "kwak",
+   "width": 1556,
+   "height": 2108,
+   "phash": "07234b59cccccecf",
+   "source_url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/15064619/SK-hynix_Kwak-Noh-Jung_Thumbnail_02.jpg",
+   "page_url": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/15064619/SK-hynix_Kwak-Noh-Jung_Thumbnail_02.jpg",
+   "origin": "direct: https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/15064619/SK-hynix_Kwak-Noh-Jung_Thumbnail_02.jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "cutout": "photo-kwak-cutout.png",
+   "mask": "photo-kwak-mask.png",
+   "launch": "photo-kwak-launch.png",
+   "trim": [
+    131,
+    327,
+    1380,
+    1890
+   ],
+   "launch_pad": 218,
+   "sha256": "1f544238f593b29aeb6886126954f8d65d23e6f253e725f734a590076df88145",
+   "fetched": "2026-10-19T17:26:34+00:00"
+  },
+  {
+   "file": "photo-kwak-cutout.png",
+   "kind": "photo-cutout",
+   "id": "kwak",
+   "derived_from": "photo-kwak.jpg",
+   "sha256": "40bb0dbd32c24d03fe6676453292ca2e9ede21d8dbdf593bd108c22f1dffda3e",
+   "fetched": "2026-10-19T17:26:34+00:00"
+  },
+  {
+   "file": "photo-kwak-mask.png",
+   "kind": "photo-mask",
+   "id": "kwak",
+   "derived_from": "photo-kwak.jpg",
+   "sha256": "b05a931775b6f77cf5c8e72de38ff682fd363b5853030023bf69f941f175140b",
+   "fetched": "2026-10-19T17:26:34+00:00"
+  },
+  {
+   "file": "photo-kwak-launch.png",
+   "kind": "photo-launch",
+   "id": "kwak",
+   "derived_from": "photo-kwak.jpg",
+   "sha256": "f8c7069d281dfd5b58b5c0ce509026ae11201aba00df8cff6fac10cd55577f78",
+   "fetched": "2026-10-19T17:26:34+00:00"
+  },
+  {
+   "file": "photo-mehrotra.jpg",
+   "kind": "photo",
+   "id": "mehrotra",
+   "width": 2000,
+   "height": 1200,
+   "source_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
+   "page_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg",
+   "note": "fetched earlier on 2026-10-19 (copied from cxmt-memory-shock pass); re-fetch on 2026-10-19 returned HTTP 403, file kept unchanged"
+  },
+  {
+   "file": "photo-mehrotra-cutout.png",
+   "kind": "photo-cutout",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "ee31e6fe636b4ffc9a214f89f9c6fcd2e0563e86162d2ce98ee2b5b7c01a873d"
+  },
+  {
+   "file": "photo-mehrotra-mask.png",
+   "kind": "photo-mask",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "5aff8eae6e63f537a7e803820c1fa30d5e5375830d8a8c13f8bda189a7cec290"
+  },
+  {
+   "file": "photo-mehrotra-launch.png",
+   "kind": "photo-launch",
+   "id": "mehrotra",
+   "derived_from": "photo-mehrotra.jpg",
+   "sha256": "cbcbe928d0f42522e916ae57a211b2be32fc429f7b517a035cc16cdbcfe3c3de"
+  }
+ ],
+ "refetchFailed": [
+  "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg \u2192 HTTP 403"
+ ]
+}
