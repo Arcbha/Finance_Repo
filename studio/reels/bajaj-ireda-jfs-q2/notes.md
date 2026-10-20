@@ -48,3 +48,10 @@ shots/soil-section.js (background) · shots/sprout.js (caption) · Taproot · Or
 ## Weak spots (visual pass)
 - Estimated timings run long (31.7 s spoken). On the voice pass, cut "Results week:" if the real take is longer than 32 s.
 - HeadlineProof sits small inside the inset frame for about 1 s; that is acceptable, but the voice pass could drop the inset.
+
+## Critic loop 1
+- Removed broll[0] (Ambani cameo); Taproot anchors.root -> word:lending (root drill and +154% count start at 1.3 s).
+- HeadlineProof caption cue 11 chips -> karaoke.
+- soil-section: warm umber/ochre filled strata, adjacent-band steps >= 8% luminance, pure function of t.
+- Extra: the inset camera move (word:reported) swapped the soil for the dark theme canvas in one frame (hard cut at 27.3 once the soil was bright). Replaced with a push (amt 0.05, dur 1.2). Engine behaviour: rig background in play.js E.rig is not the reel background; worth an engine fix.
+- Audit PASS (0 hard cuts, gap 1.49 s, B-roll 26%). Critic loop 2 still to judge.
