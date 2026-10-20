@@ -10,14 +10,14 @@
   const items = [];
   const TILT = [-5, 4, -2.5, 6, -4];
   const toneCss = tone => tone === 'mono' ? 'grayscale(1) contrast(1.12)' : tone === 'duo' ? 'grayscale(1) contrast(1.18) brightness(1.04)' : 'none';
-  const card = (src, w, h, tone, cutout) => {
+  const card = (src, w, h, tone, cutout, name) => {
     if (cutout) return E.el(`<div class="abs" style="left:0;top:0;width:${w}px;height:${h}px">
       <img src="${E.asset(src)}" style="width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:${toneCss(tone)} drop-shadow(0 0 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 22px 30px rgba(0,0,0,.35))"></div>`);
-    return E.el(`<div class="abs" style="left:0;top:0;width:${w}px;height:${h}px;padding:14px 14px 18px;background:#fff;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 26px 50px rgba(0,0,0,.30)">
+    return E.el(`<div class="abs" style="left:0;top:0;width:${w}px;height:${h}px;padding:14px 14px ${name ? 74 : 18}px;background:#fff;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 26px 50px rgba(0,0,0,.30)">
       <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#222">
         <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${toneCss(tone)}">
         ${tone === 'duo' ? `<div style="position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:.55"></div><div style="position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen;opacity:.08"></div>` : ''}
-      </div></div>`);
+      </div>${name ? `<div style="position:absolute;left:18px;right:18px;bottom:20px;font-weight:600;font-size:30px;letter-spacing:-.01em;color:#0d1222;white-space:nowrap;overflow:hidden">${esc(name)}</div>` : ''}</div>`);
   };
 
   function build(b) {
@@ -25,7 +25,7 @@
     const it = { b, root, els: [] };
     const cut = src => /-cutout\.png$|-launch\.png$/.test(src);
     if (b.kind === 'stack') b.images.forEach((src, i) => {
-      const w = 640, h = 800, el = card(src, w, h, b.tone, cut(src));
+      const w = 640, h = 800, el = card(src, w, h, b.tone, false, (b.names || [])[i]);   // stacks are prints (a cutout reads as a hole on a card)
       css(el, { left: (540 - w / 2 + (i % 2 ? 26 : -26)) + 'px', top: ((b.y ?? 760) - h / 2 + i * 14) + 'px' }); root.append(el); it.els.push(el);
     });
     if (b.kind === 'collage') {
@@ -37,8 +37,8 @@
       const el = card(src, w, h, b.tone, cut(src));
       css(el, { left: (left ? 40 : 1080 - w - 40) + 'px', top: ((b.y ?? 1180) - h) + 'px' });
       const tag = E.el(`<div class="abs" style="${left ? 'left:70px' : 'right:193px'};top:${(b.y ?? 1180) + 8}px;text-align:${left ? 'left' : 'right'}">
-        <div style="display:inline-block;padding:10px 18px;background:var(--ink);color:var(--surf0);font-weight:600;font-size:34px;letter-spacing:-.01em;border-radius:8px">${esc(b.name || '')}</div>
-        ${b.role ? `<div style="margin-top:8px"><span style="display:inline-block;padding:6px 14px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:24px;border-radius:6px">${esc(b.role)}</span></div>` : ''}</div>`);
+        <div style="font-weight:600;font-size:46px;letter-spacing:-.02em;color:var(--ink);text-shadow:0 0 18px rgba(${E.T.capGlow},.9)">${esc(b.name || '')}</div>
+        ${b.role ? `<div style="margin-top:4px;font-weight:500;font-size:28px;color:var(--sub);text-shadow:0 0 14px rgba(${E.T.capGlow},.9)">${esc(b.role)}</div>` : ''}</div>`);
       root.append(el, tag); it.els.push(el); it.tag = tag;
     }
     $('broll').appendChild(root);
@@ -70,6 +70,7 @@
       if (it.tag) { const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` }) }
     }
     // A-roll pulls out of focus under a cutaway (one subject per frame)
+    E.frame.brollFocus = focus;                     // the cursor (a tap in the A-roll) hides under a cutaway
     css($('scenes'), { filter: focus > 0.01 ? `blur(${focus * 9}px) brightness(${1 - focus * 0.12})` : '' });
   };
 })();

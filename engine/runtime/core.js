@@ -62,7 +62,7 @@ E.cursor = t => {
   for (const [a, b, cf, x0, y0, x1, y1, pa] of E.cursorSegs) {
     if (t < a || t > b) continue;
     const k = eIO(P(t, a, pa - .08)), cm = cf(t), [x, y] = E.toScr(cm, lerp(x0, x1, k), lerp(y0, y1, k));
-    css(c, { left: x + 'px', top: y + 'px', opacity: Math.min(P(t, a, a + .15), 1 - P(t, b - .15, b)), transform: `scale(${t >= pa && t < pa + .12 ? .82 : 1})` });
+    css(c, { left: x + 'px', top: y + 'px', opacity: Math.min(P(t, a, a + .15), 1 - P(t, b - .15, b)) * (1 - (E.frame.brollFocus || 0)), transform: `scale(${t >= pa && t < pa + .12 ? .82 : 1})` });
     if (t >= pa && t < pa + .45) { const q = P(t, pa, pa + .45), z = 40 + q * 150; css(r, { left: (x - z / 2) + 'px', top: (y - z / 2) + 'px', width: z + 'px', height: z + 'px', opacity: (1 - q) * .8 }) }
   }
 };

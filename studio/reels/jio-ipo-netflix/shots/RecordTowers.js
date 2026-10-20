@@ -2,6 +2,7 @@
 // RecordTowers — the old record as a stack of lot tiles, the new issue stacking past it. Hyundai's tower stands with
 // a dashed record line at its top; Jio's tiles drop in row by row on "breaks" and the last row lands above the line on
 // "record": the old line greys out and is struck, a new accent line takes the top. Heights are to scale (figures:KEY).
+// Opens near-empty: the old tower builds from the baseline over ~0.5 s from `in`.
 // Geometry is shared with Sliver (Jio tower: 6 × 20 tiles, x 540, base 1180, pitch 38) so the next shot morphs it.
 'use strict';
 E.shot('RecordTowers', ctx => {
@@ -38,8 +39,8 @@ E.shot('RecordTowers', ctx => {
       g.globalAlpha = 0.25 * gone * E.eOut(E.P(t, T, T + 0.3)); g.fillStyle = E.T.ink; g.fillRect(120, BASE + 4, 740, 2);
       // old tower: lands fast at the shot start
       for (let j = 0; j < OT; j++) {
-        const r = Math.floor(j / COLS), t0 = T - 0.05 + 0.4 * r / (OT / COLS) + hash(j) * 0.05, a = E.P(t, t0, t0 + 0.2);
-        if (a <= 0) continue; const q = pos(XO, j), fall = (1 - a) * (1 - a) * 70;
+        const r = Math.floor(j / COLS), t0 = T + 0.06 + 0.42 * r / (OT / COLS) + hash(j) * 0.04, a = E.P(t, t0, t0 + 0.18);
+        if (a <= 0) continue; const q = pos(XO, j), fall = (1 - a) * (1 - a) * 40;
         g.globalAlpha = a * 0.34 * gone; g.fillStyle = `rgb(${ink})`;
         g.beginPath(); g.roundRect(q.x, q.y - fall, TILE, TILE, 6); g.fill();
       }
@@ -73,9 +74,6 @@ E.shot('RecordTowers', ctx => {
       figN.textContent = E.figAny(p.new, 1);
       E.css(strike, { width: `${br * 210}px` });
       E.css(tagO, { opacity: Number(tagO.style.opacity || 1) * (1 - 0.45 * br) });
-      // focus-pull the previous scene (a library shot that doesn't exit by itself) out as this one arrives
-      const pl = layer.previousElementSibling, po = E.P(t, T - 0.05, T + 0.3);
-      if (pl && t < T + 0.6) E.css(pl, { opacity: 1 - po, filter: `blur(${po * 18}px)` });
       E.css(layer, { opacity: E.eOut(E.P(t, T, T + 0.3)), filter: `blur(${(1 - E.eOut(E.P(t, T, T + 0.3))) * 14}px)` });
       [nmO, nmN, tagO, figO, strike, tagN, figN].forEach(el => E.css(el, { opacity: Number(el.style.opacity || 1) * gone }));
     },

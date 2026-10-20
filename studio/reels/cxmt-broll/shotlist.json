@@ -232,31 +232,30 @@
    "kind": "punch",
    "at": "word:stock",
    "amt": 0.12
-  },
-  {
-   "kind": "pull",
-   "at": "word:fourth",
-   "amt": 0.15,
-   "dur": 0.8
   }
  ],
  "broll": [
   {
-   "kind": "cameo",
-   "at": "word:said",
-   "out": "word:lands-0.3",
-   "images": [
-    "assets/photo-huang-cutout.png"
+   "kind": "stack",
+   "at": [
+    "word:followed",
+    "word:followed+0.28"
    ],
-   "tone": "color",
-   "name": "Jensen Huang",
-   "role": "CEO · NVIDIA",
-   "side": "left"
+   "out": "word:shown+0.2",
+   "images": [
+    "assets/photo-huang.jpg",
+    "assets/photo-kwak.jpg"
+   ],
+   "names": [
+    "Jensen Huang · NVIDIA",
+    "Kwak Noh-jung · SK hynix"
+   ],
+   "tone": "color"
   },
   {
    "kind": "cameo",
    "at": "word:twelfth",
-   "out": "word:minus",
+   "out": "word:closed",
    "images": [
     "assets/photo-mehrotra-cutout.png"
    ],
@@ -264,19 +263,6 @@
    "name": "Sanjay Mehrotra",
    "role": "CEO · Micron",
    "side": "right"
-  },
-  {
-   "kind": "collage",
-   "at": [
-    "word:supplier",
-    "word:squeezes"
-   ],
-   "out": "word:squeezes+0.35",
-   "images": [
-    "assets/headline.png",
-    "assets/photo-kwak.jpg"
-   ],
-   "tone": "duo"
   }
  ]
 }
