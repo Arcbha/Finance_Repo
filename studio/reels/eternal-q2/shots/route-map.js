@@ -23,7 +23,7 @@
       rg.addColorStop(0, T.canvas[0]); rg.addColorStop(.55, T.canvas[1]); rg.addColorStop(1, T.canvas[2]);
       g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920);
       const dx = Math.sin(t * .11) * 6, dy = -t * 1.2;                     // slow drift
-      g.save(); g.translate(dx, dy % 1920 === 0 ? 0 : dy);
+      g.save(); g.translate(dx, dy);
       const I = a => `rgba(${ink[0]},${ink[1]},${ink[2]},${a})`;
       // park blocks (soft tint)
       for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(${E.rgb('gainRGB').join(',')},.045)`; g.fillRect(60 + H(i) * 880, 120 + H(i + 9) * 1700, 90 + H(i + 3) * 120, 70 + H(i + 5) * 110) }
