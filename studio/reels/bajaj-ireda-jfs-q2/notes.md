@@ -55,3 +55,9 @@ shots/soil-section.js (background) · shots/sprout.js (caption) · Taproot · Or
 - soil-section: warm umber/ochre filled strata, adjacent-band steps >= 8% luminance, pure function of t.
 - Extra: the inset camera move (word:reported) swapped the soil for the dark theme canvas in one frame (hard cut at 27.3 once the soil was bright). Replaced with a push (amt 0.05, dur 1.2). Engine behaviour: rig background in play.js E.rig is not the reel background; worth an engine fix.
 - Audit PASS (0 hard cuts, gap 1.49 s, B-roll 26%). Critic loop 2 still to judge.
+
+## T8 rewrite
+- [context] narration now plain figures only (Bajaj loans 26 / profit 29; IREDA loans 15 / profit 1; Jio loans up, profit halved). No root/fruit words.
+- Orchard anchors moved to loans/profit/halved; "ROOT =" / "FRUIT =" pills in shots/Orchard.js now read "Loans" / "Profit"; Taproot label "Lending". Plant drawings kept.
+- Banyan-roots B-roll removed (asset left in assets/, unused). Added Muppandal wind farm cutaway (Jio line); BKC, Sanjiv, IREDA solar, Dussehra re-timed. B-roll 29%.
+- Extra push move at "up" to close a 1.54 s content gap. Caption cue styles remapped to 12 cues.

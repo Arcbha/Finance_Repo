@@ -34,6 +34,12 @@
    "dur": 1.4
   },
   {
+   "kind": "push",
+   "at": "word:up",
+   "amt": 0.04,
+   "dur": 0.8
+  },
+  {
    "kind": "whip",
    "at": "word:Results-0.1",
    "amt": 0.3
@@ -82,7 +88,7 @@
   },
   {
    "kind": "full",
-   "at": "end:one+0.45",
+   "at": "end:one+0.2",
    "out": "word:loans#3+0.05",
    "images": [
     "assets/photo-wind-muppandal.jpg"
@@ -94,7 +100,7 @@
   {
    "kind": "full",
    "at": "end:halved+0.2",
-   "out": "word:one-0.15",
+   "out": "word:one#2-0.15",
    "images": [
     "assets/photo-bkc-night.jpg"
    ],
@@ -168,7 +174,7 @@
      "word:loans#2"
     ],
     "rootsEnd": [
-     "end:twenty-six+0.64",
+     "end:twenty-six+0.45",
      "end:fifteen+0.52"
     ],
     "fruits": [
