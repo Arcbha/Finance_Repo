@@ -70,7 +70,8 @@
         if (b.kind === 'full') {
           const nx = A[i + 1] ?? out, k2 = P(t, at - 0.03, at + 0.25), gone = i < A.length - 1 ? P(t, nx, nx + 0.2) : lift;
           css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 18 + gone * 12}px)`,
-            transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.06 * P(t, at, nx + 0.2))}) translateX(${(i % 2 ? -1 : 1) * 30 * P(t, at, nx + 0.2)}px)` });
+            transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
+          if (k2 > 0.3 && gone < 0.7) E.frame.brollFull = true;   // captions read white over a photo
           return;
         }
         if (b.kind === 'cameo') {

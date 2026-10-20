@@ -35,16 +35,16 @@
   "camera": "phrase",
   "levels": [
    0,
-   0.07,
+   0.04,
    0.02,
-   0.1
+   0.05
   ]
  },
  "moves": [
   {
    "kind": "inset",
    "at": "end:rupees+0.1",
-   "amt": 0.26,
+   "amt": 0.14,
    "dur": 1.7
   },
   {
@@ -57,30 +57,24 @@
   {
    "kind": "whip",
    "at": "word:Yet",
-   "amt": 0.5
+   "amt": 0.35
   },
   {
    "kind": "pull",
    "at": "word:sells",
-   "amt": 0.18,
+   "amt": 0.06,
    "dur": 1.2
   },
   {
    "kind": "whip",
    "at": "word:One",
-   "amt": 0.6
+   "amt": 0.4
   },
   {
    "kind": "punch",
    "at": "word:quota",
    "amt": 0.14,
    "dur": 0.7
-  },
-  {
-   "kind": "inset",
-   "at": "word:Anchors",
-   "amt": 0.22,
-   "dur": 1.4
   }
  ],
  "broll": [
@@ -88,14 +82,12 @@
    "kind": "full",
    "at": [
     "end:rupees+0.1",
-    "word:Platforms",
-    "word:public"
+    "word:Platforms"
    ],
    "out": "word:India's+0.2",
    "images": [
     "assets/photo-jwc-fountain.jpg",
-    "assets/photo-jio-store.jpg",
-    "assets/photo-bse-tower.jpg"
+    "assets/photo-jio-store.jpg"
    ],
    "tone": "color",
    "focus": "50% 55%"
@@ -129,13 +121,11 @@
   {
    "kind": "full",
    "at": [
-    "word:Anchors",
-    "word:Retail"
+    "word:Anchors"
    ],
    "out": "word:October+0.2",
    "images": [
-    "assets/photo-bse-bell.jpg",
-    "assets/photo-bse-screen.jpg"
+    "assets/photo-bse-bell.jpg"
    ],
    "tone": "color",
    "focus": "55% 40%"

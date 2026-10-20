@@ -78,7 +78,7 @@
       const out = E.P(t, c.out - 0.02, c.out + 0.2), dir = i % 2 ? 1 : -1;
       const push = b.style === 'run' ? 420 : 26;           // a running line is shoved off-frame by the next one
       css(b.el, { display: 'block', opacity: 1 - out, filter: `blur(${out * 14}px)`, transform: `translateX(${dir * push * eIO(out)}px)` });
-      if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, c.in - 0.05, c.in + 0.22))})` });
+      if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, c.in - 0.05, c.in + 0.22))})` });   // width follows the reveal (set below)
       let reach = null;
       b.spans.forEach((s, j) => {
         const w = c.words[j], big = s.classList.contains('serif'), on = t >= w.at, k = eOut(P(t, w.at - 0.04, w.at + (big ? 0.3 : 0.2)));
@@ -97,6 +97,7 @@
       if (b.slash) {                                       // the slash sits at the reveal edge while words are still landing
         const last = c.words[c.words.length - 1].at, x = reach ? reach.offsetLeft + reach.offsetWidth : 0;
         css(b.slash, { left: x + 'px', opacity: t < last + 0.25 ? 1 : 1 - P(t, last + 0.25, last + 0.4) });
+        if (b.bar && reach) { const host = b.bar.parentElement; b.bar.style.right = Math.max(-18, host.offsetWidth - x - 18) + 'px'; b.bar.style.bottom = Math.max(-10, host.offsetHeight - reach.offsetTop - reach.offsetHeight - 10) + 'px' }
       }
     });
   };
