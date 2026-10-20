@@ -36,8 +36,10 @@
     if (style === 'karaoke') {
       html = `<div style="position:absolute;${side};bottom:30px;max-width:${W}px;line-height:1.3;letter-spacing:-.02em">${toks.map(w => span(w, 'kb', 52, 600, 'padding:2px 10px;margin:0 -4px;border-radius:10px;white-space:pre')).join('')}</div>`;
     } else if (style === 'wipe') {
+      // one line: the bar must never jump to a second line mid-cue (reads as a cut) — shrink the type to fit, 40px floor
+      const ws = Math.max(40, Math.min(54, Math.floor((W - 36) / Math.max(1, toks.map(w => w.t).join(' ').length * 0.52))));
       html = `<div style="position:absolute;${side};bottom:30px;max-width:${W}px"><div class="bar" style="position:absolute;inset:-10px -18px;background:var(--ink);border-radius:6px;transform-origin:${right ? '100%' : '0'} 50%"></div>
-        <div style="position:relative;line-height:1.15;letter-spacing:-.02em;color:var(--surf0)">${toks.map(w => span(w, '', 54, 650, 'white-space:pre')).join('')}</div>
+        <div style="position:relative;line-height:1.15;letter-spacing:-.02em;color:var(--surf0)">${toks.map(w => span(w, '', ws, 650, 'white-space:pre')).join('')}</div>
         <div class="slash" style="position:absolute;top:-6px;bottom:-6px;width:22px;background:#fff;transform:skewX(-22deg);border-radius:3px;opacity:0"></div></div>`;
     } else if (style === 'run') {
       html = `<div style="position:absolute;${side};bottom:40px;max-width:${W}px;line-height:1.15;letter-spacing:-.01em">${toks.map(w => span(w, '', 44, 500, 'white-space:pre')).join('')}</div>`;
