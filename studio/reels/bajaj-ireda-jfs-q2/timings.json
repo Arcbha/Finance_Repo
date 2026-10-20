@@ -1,0 +1,514 @@
+{
+  "source": "estimate",
+  "scriptHash": "e4779dd91668",
+  "voiceOffset": 0.35,
+  "voiceEnd": 32.094,
+  "duration": 34.794,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 7.003
+    },
+    {
+      "id": "context",
+      "start": 7.003,
+      "end": 21.062
+    },
+    {
+      "id": "price",
+      "start": 21.062,
+      "end": 26.058
+    },
+    {
+      "id": "sowhat",
+      "start": 26.058,
+      "end": 32.594
+    },
+    {
+      "id": "end",
+      "start": 32.594,
+      "end": 34.794
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Jio Financial's lending grew 154%.",
+      "start": 0.35,
+      "end": 4.004
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "Its profit *_fell* 51%.",
+      "start": 4.267,
+      "end": 6.361
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "The loan book is the *root*.",
+      "start": 7.123,
+      "end": 8.771
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "Profit, the *fruit*.",
+      "start": 9.06,
+      "end": 10.241
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "Bajaj: roots 26%,",
+      "start": 10.788,
+      "end": 12.915
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "fruit 29%.",
+      "start": 13.192,
+      "end": 14.768
+    },
+    {
+      "index": 6,
+      "beat": "context",
+      "text": "IREDA: roots 15%.",
+      "start": 15.231,
+      "end": 17.12
+    },
+    {
+      "index": 7,
+      "beat": "context",
+      "text": "Fruit, *just* 1%.",
+      "start": 17.433,
+      "end": 18.99
+    },
+    {
+      "index": 8,
+      "beat": "context",
+      "text": "Jio: all *roots*.",
+      "start": 19.503,
+      "end": 20.485
+    },
+    {
+      "index": 9,
+      "beat": "price",
+      "text": "Results week: Nifty *^up* 1.2%.",
+      "start": 21.182,
+      "end": 24.106
+    },
+    {
+      "index": 10,
+      "beat": "price",
+      "text": "All three *_lagged*.",
+      "start": 24.469,
+      "end": 25.523
+    },
+    {
+      "index": 11,
+      "beat": "sowhat",
+      "text": "Bajaj and IREDA reported Monday night.",
+      "start": 26.178,
+      "end": 28.613
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "Dussehra shut the market.",
+      "start": 29.01,
+      "end": 30.587
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "*Wednesday* votes.",
+      "start": 31.092,
+      "end": 32.094
+    }
+  ],
+  "words": [
+    {
+      "text": "Jio",
+      "start": 0.35,
+      "end": 0.578,
+      "clause": 0
+    },
+    {
+      "text": "Financial's",
+      "start": 0.609,
+      "end": 1.245,
+      "clause": 0
+    },
+    {
+      "text": "lending",
+      "start": 1.332,
+      "end": 1.793,
+      "clause": 0
+    },
+    {
+      "text": "grew",
+      "start": 1.856,
+      "end": 2.142,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 2.182,
+      "end": 2.34,
+      "clause": 0
+    },
+    {
+      "text": "hundred",
+      "start": 2.362,
+      "end": 2.823,
+      "clause": 0
+    },
+    {
+      "text": "fifty-four",
+      "start": 2.886,
+      "end": 3.464,
+      "clause": 0
+    },
+    {
+      "text": "percent.",
+      "start": 3.543,
+      "end": 4.004,
+      "clause": 0
+    },
+    {
+      "text": "Its",
+      "start": 4.267,
+      "end": 4.495,
+      "clause": 1
+    },
+    {
+      "text": "profit",
+      "start": 4.526,
+      "end": 4.929,
+      "clause": 1
+    },
+    {
+      "text": "fell",
+      "start": 4.984,
+      "end": 5.27,
+      "clause": 1
+    },
+    {
+      "text": "fifty-one",
+      "start": 5.309,
+      "end": 5.828,
+      "clause": 1
+    },
+    {
+      "text": "percent.",
+      "start": 5.899,
+      "end": 6.361,
+      "clause": 1
+    },
+    {
+      "text": "The",
+      "start": 7.123,
+      "end": 7.351,
+      "clause": 2
+    },
+    {
+      "text": "loan",
+      "start": 7.382,
+      "end": 7.669,
+      "clause": 2
+    },
+    {
+      "text": "book",
+      "start": 7.708,
+      "end": 7.994,
+      "clause": 2
+    },
+    {
+      "text": "is",
+      "start": 8.033,
+      "end": 8.202,
+      "clause": 2
+    },
+    {
+      "text": "the",
+      "start": 8.226,
+      "end": 8.453,
+      "clause": 2
+    },
+    {
+      "text": "root.",
+      "start": 8.484,
+      "end": 8.771,
+      "clause": 2
+    },
+    {
+      "text": "Profit,",
+      "start": 9.06,
+      "end": 9.568,
+      "clause": 3
+    },
+    {
+      "text": "the",
+      "start": 9.638,
+      "end": 9.865,
+      "clause": 3
+    },
+    {
+      "text": "fruit.",
+      "start": 9.897,
+      "end": 10.241,
+      "clause": 3
+    },
+    {
+      "text": "Bajaj:",
+      "start": 10.788,
+      "end": 11.238,
+      "clause": 4
+    },
+    {
+      "text": "roots",
+      "start": 11.3,
+      "end": 11.644,
+      "clause": 4
+    },
+    {
+      "text": "twenty-six",
+      "start": 11.691,
+      "end": 12.269,
+      "clause": 4
+    },
+    {
+      "text": "percent,",
+      "start": 12.348,
+      "end": 12.915,
+      "clause": 4
+    },
+    {
+      "text": "fruit",
+      "start": 13.192,
+      "end": 13.537,
+      "clause": 5
+    },
+    {
+      "text": "twenty-nine",
+      "start": 13.584,
+      "end": 14.22,
+      "clause": 5
+    },
+    {
+      "text": "percent.",
+      "start": 14.307,
+      "end": 14.768,
+      "clause": 5
+    },
+    {
+      "text": "I-REDA:",
+      "start": 15.231,
+      "end": 15.681,
+      "clause": 6
+    },
+    {
+      "text": "roots",
+      "start": 15.743,
+      "end": 16.087,
+      "clause": 6
+    },
+    {
+      "text": "fifteen",
+      "start": 16.134,
+      "end": 16.596,
+      "clause": 6
+    },
+    {
+      "text": "percent.",
+      "start": 16.658,
+      "end": 17.12,
+      "clause": 6
+    },
+    {
+      "text": "Fruit,",
+      "start": 17.433,
+      "end": 17.883,
+      "clause": 7
+    },
+    {
+      "text": "just",
+      "start": 17.944,
+      "end": 18.23,
+      "clause": 7
+    },
+    {
+      "text": "one",
+      "start": 18.269,
+      "end": 18.497,
+      "clause": 7
+    },
+    {
+      "text": "percent.",
+      "start": 18.528,
+      "end": 18.99,
+      "clause": 7
+    },
+    {
+      "text": "Jio:",
+      "start": 19.503,
+      "end": 19.836,
+      "clause": 8
+    },
+    {
+      "text": "all",
+      "start": 19.882,
+      "end": 20.109,
+      "clause": 8
+    },
+    {
+      "text": "roots.",
+      "start": 20.14,
+      "end": 20.485,
+      "clause": 8
+    },
+    {
+      "text": "Results",
+      "start": 21.182,
+      "end": 21.643,
+      "clause": 9
+    },
+    {
+      "text": "week:",
+      "start": 21.706,
+      "end": 22.098,
+      "clause": 9
+    },
+    {
+      "text": "Nifty",
+      "start": 22.151,
+      "end": 22.496,
+      "clause": 9
+    },
+    {
+      "text": "up",
+      "start": 22.543,
+      "end": 22.713,
+      "clause": 9
+    },
+    {
+      "text": "one",
+      "start": 22.736,
+      "end": 22.964,
+      "clause": 9
+    },
+    {
+      "text": "point",
+      "start": 22.995,
+      "end": 23.339,
+      "clause": 9
+    },
+    {
+      "text": "two",
+      "start": 23.386,
+      "end": 23.614,
+      "clause": 9
+    },
+    {
+      "text": "percent.",
+      "start": 23.645,
+      "end": 24.106,
+      "clause": 9
+    },
+    {
+      "text": "All",
+      "start": 24.469,
+      "end": 24.697,
+      "clause": 10
+    },
+    {
+      "text": "three",
+      "start": 24.728,
+      "end": 25.073,
+      "clause": 10
+    },
+    {
+      "text": "lagged.",
+      "start": 25.12,
+      "end": 25.523,
+      "clause": 10
+    },
+    {
+      "text": "Bajaj",
+      "start": 26.178,
+      "end": 26.522,
+      "clause": 11
+    },
+    {
+      "text": "and",
+      "start": 26.569,
+      "end": 26.797,
+      "clause": 11
+    },
+    {
+      "text": "I-REDA",
+      "start": 26.828,
+      "end": 27.173,
+      "clause": 11
+    },
+    {
+      "text": "reported",
+      "start": 27.22,
+      "end": 27.739,
+      "clause": 11
+    },
+    {
+      "text": "Monday",
+      "start": 27.81,
+      "end": 28.213,
+      "clause": 11
+    },
+    {
+      "text": "night.",
+      "start": 28.268,
+      "end": 28.613,
+      "clause": 11
+    },
+    {
+      "text": "Dussehra",
+      "start": 29.01,
+      "end": 29.529,
+      "clause": 12
+    },
+    {
+      "text": "shut",
+      "start": 29.6,
+      "end": 29.886,
+      "clause": 12
+    },
+    {
+      "text": "the",
+      "start": 29.925,
+      "end": 30.153,
+      "clause": 12
+    },
+    {
+      "text": "market.",
+      "start": 30.184,
+      "end": 30.587,
+      "clause": 12
+    },
+    {
+      "text": "Wednesday",
+      "start": 31.092,
+      "end": 31.67,
+      "clause": 13
+    },
+    {
+      "text": "votes.",
+      "start": 31.749,
+      "end": 32.094,
+      "clause": 13
+    }
+  ]
+}
