@@ -1,12 +1,12 @@
 {
  "slug": "spacex-earnings",
- "pass": false,
+ "pass": true,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "5.9%",
+   "observed": "5.7%",
    "target": "≤ 25% (golden 11%)"
   },
   {
@@ -29,8 +29,8 @@
   },
   {
    "check": "Longest gap between content events",
-   "pass": false,
-   "observed": "1.62s (from 27.48s)",
+   "pass": true,
+   "observed": "1.37s (from 6.28s)",
    "target": "≤ 1.5s"
   },
   {
@@ -106,7 +106,7 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 5.9,
+  "pan_frames_pct": 5.7,
   "direction_reversals_per_s": 0.48,
   "mean_motion": 3.47,
   "still_frames_pct": 20.7,
@@ -185,16 +185,16 @@
    27.53,
    28.03,
    28.37,
-   28.6,
+   28.63,
    28.87,
    29.13,
-   29.47,
+   29.43,
    29.8,
    30.17,
    30.77,
    31.0,
    31.27
   ],
-  "push_in_pct_per_s": 0.03
+  "push_in_pct_per_s": 0.01
  }
 }
