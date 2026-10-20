@@ -17,6 +17,10 @@ E.shot = (name, factory) => { E.shots[name] = factory };
 // list anchors (letters, digits, tags, label, values…) may come as one word or several
 E.arr = v => v == null ? [] : [].concat(v);
 E.object = (name, def) => { E.objects[name] = def };
+// reel-local extensions: caption styles and backgrounds a reel invents (studio/reels/<slug>/shots/*.js)
+E.capStyles = {}; E.backgrounds = {};
+E.capStyle = (name, def) => { E.capStyles[name] = def };
+E.background = (name, def) => { E.backgrounds[name] = def };
 // html → first element
 E.el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild };
 

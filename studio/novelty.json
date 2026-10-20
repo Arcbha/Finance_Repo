@@ -1,0 +1,113 @@
+{
+ "_doc": "Every visual device the studio has shown, and the reel that introduced it. P13: each reel adds ≥1 new device (shotlist.novelty) backed by its own code in studio/reels/<slug>/shots/; the audit's Novelty check enforces it and records the device here. The library is the shared vocabulary; this ledger is how 20 reels stay one studio without repeating.",
+ "devices": [
+  {
+   "id": "blue-field-sweep",
+   "kind": "background",
+   "reel": "golden",
+   "what": "full-bleed colour field that sweeps in/out at the bookends"
+  },
+  {
+   "id": "chip-cell-grid",
+   "kind": "texture",
+   "reel": "golden",
+   "what": "rounded-square cell grid inside the colour field (InsideObject/FieldFigure 'chip' texture) — the 'small squares'"
+  },
+  {
+   "id": "card-morph",
+   "kind": "transition",
+   "reel": "golden",
+   "what": "StatCard ← OpeningFigure morph; focus-pull handovers"
+  },
+  {
+   "id": "search-to-chart",
+   "kind": "shot",
+   "reel": "golden",
+   "what": "search pill types the comparison and morphs into a bar chart"
+  },
+  {
+   "id": "dock-leaderboard",
+   "kind": "shot",
+   "reel": "cxmt-memory-shock",
+   "what": "pill dock of peers, newcomer squeezes in"
+  },
+  {
+   "id": "caption-serif",
+   "kind": "caption",
+   "reel": "jio-ipo-subtitle",
+   "what": "small lead-in + italic serif key word"
+  },
+  {
+   "id": "caption-karaoke",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "accent box fills behind each spoken word"
+  },
+  {
+   "id": "caption-wipe",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "dark bar + white slash reveal"
+  },
+  {
+   "id": "caption-run",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "accumulating small words shoved off-frame"
+  },
+  {
+   "id": "caption-chips",
+   "kind": "caption",
+   "reel": "cxmt-broll",
+   "what": "each word on a scattered chip"
+  },
+  {
+   "id": "ghost-word",
+   "kind": "texture",
+   "reel": "jio-ipo-subtitle",
+   "what": "huge translucent word / accent band behind scenes"
+  },
+  {
+   "id": "phrase-reframe",
+   "kind": "camera",
+   "reel": "cxmt-broll",
+   "what": "held zoom step on every caption cue"
+  },
+  {
+   "id": "inset-frame",
+   "kind": "camera",
+   "reel": "cxmt-broll",
+   "what": "stage shrinks into a framed window"
+  },
+  {
+   "id": "broll-full",
+   "kind": "broll",
+   "reel": "cxmt-broll",
+   "what": "full-frame photo beat with slow push"
+  },
+  {
+   "id": "broll-cameo",
+   "kind": "broll",
+   "reel": "cxmt-broll",
+   "what": "cutout slides in with name tag"
+  },
+  {
+   "id": "headline-faces",
+   "kind": "shot",
+   "reel": "cxmt-broll",
+   "what": "faces rise out of the headline that names them"
+  },
+  {
+   "id": "lot-tiles",
+   "kind": "shot",
+   "reel": "jio-ipo-netflix",
+   "what": "LotWall/RecordTowers/Sliver/LotTicket/MoveSplit/BidWeek — one tile = one lot"
+  },
+  {
+   "id": "trajectory",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "share price drawn as a rocket flight path with apogee pin"
+  }
+ ]
+}

@@ -17,10 +17,16 @@ window.ready = (async () => {
   window.DUR = tl.duration;
 
   // reel-local shots (studio/reels/<slug>/shots/<Type>.js): written for this reel by the director; same contract as engine shots
-  for (const name of tl.localShots || []) await new Promise((ok, bad) => {
+  for (const name of tl.localFiles || tl.localShots || []) await new Promise((ok, bad) => {
     const s = document.createElement('script'); s.src = reel + '/shots/' + name + '.js'; s.onload = ok;
     s.onerror = () => bad(new Error('reel shot failed to load: ' + name)); document.body.appendChild(s);
   });
+
+  // reel background: a reel-local painter replaces the canvas gradient (E.background(name, {build(el), render(el, t)}))
+  if (tl.background && E.backgrounds[tl.background]) {
+    const bgEl = $('bgbase'), def = E.backgrounds[tl.background]; def.build && def.build(bgEl);
+    E.bg = t => def.render(bgEl, t);
+  }
 
   const scenes = [];
   tl.shots.forEach((s, i) => {
@@ -74,6 +80,7 @@ window.ready = (async () => {
       // library shots only know how to hand over to library shots; before a reel-local shot, focus-pull out over the window's tail
       if (sc.handoff) { const k = E.P(t, sc.win[1] - 0.42, sc.win[1]); if (k > 0) E.css(sc.layer, { opacity: String((+sc.layer.style.opacity || 1) * (1 - k)), filter: `blur(${k * 16}px)` }) }
     }
+    if (E.bg) E.bg(t);
     E.broll(t); E.rig(t); E.ghost(t); E.blueField(t); E.cursor(t); E.caps(t);
   };
   window.mb = t => E.fast.some(([a, b]) => t >= a && t <= b) ? 6 : 1;

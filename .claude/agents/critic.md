@@ -27,6 +27,7 @@ A visual preview carries a PREVIEW · ESTIMATED TIMING stamp and runs on estimat
    - **Same calm?** One deliberate move, nothing busy.
    - **One subject?** One thing to look at; one hero size.
 3. Look for the v1 failures in `contrast-v1-vs-v3.jpg`: caption plates, stacked clutter, template labels, no hero figure in the first second.
+5. **Novelty (P13):** name the new device(s) this reel adds (style.txt 'Novelty' line) and say if they read as genuinely new on screen; anything that looks like the previous reel (texture, background, caption look) is a blocker.
 4. **Then the whole reel, as a viewer** (editor, 2026-10-19: "Netflix, not Discovery"): would someone stay past 3 s, 10 s, 20 s? Name the moment you'd swipe away. Is there a pattern break (B-roll cutaway, camera move, colour field, new device) every 3–5 s? Is it a fresh idea or an earlier reel re-skinned (Freshness line in style.txt)? Golden judges the **craft** (material, calm, one subject); it does not require golden's shot order or devices.
 
 ## Fixes (at most 5, most important first)

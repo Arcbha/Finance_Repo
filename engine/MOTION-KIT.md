@@ -48,3 +48,16 @@ show it with `E.figAny(v, k)` (k = 0..1 count-up). Never type a number into a sh
 Would someone stop scrolling for this frame? Is it a new idea, or the last reel re-skinned? Does the motion carry
 meaning (a number that outgrows the frame, a queue that shrinks to one person, a chart that becomes a wall)?
 Netflix, not Discovery: a hook in the first second, a pattern break every 3–5 s, an open loop the end pays off.
+
+## Beyond shots — a reel can also invent (same folder, same rules, any file in shots/)
+```js
+// a background that replaces the canvas gradient for the whole reel (shotlist.json "background": "starfield")
+E.background('starfield', { build(el) { /* add a canvas/div into el */ }, render(el, t) { /* pure function of t */ } });
+// a texture for full-bleed shots (FieldFigure / InsideObject "texture": "orbits") — same contract as engine/runtime/objects/chip.js
+E.object('orbits', { inside(g, t, a) { /* draw on the 1080×1920 canvas g; a = {arrive, sweep, spot, density} */ } });
+// a caption style (captions.cues {"3": "telemetry"} or in captions.rotation)
+E.capStyle('telemetry', { build(c, i, el) { /* c.words = [{t, at, k}]; build DOM in el; return (t, {mode, col, glow, out}) => { … } */ } });
+```
+Every reel must add ≥ 1 device the studio has never shown (P13) and declare it in shotlist.json:
+`"novelty": [{"id": "orbit-texture", "kind": "texture|background|caption|shot|transition|camera|broll", "what": "one line"}]`.
+The audit checks the ledger (studio/novelty.json), records yours, and fails a texture/background reused from the previous reel.
