@@ -47,9 +47,9 @@
    "dur": 1.0
   },
   {
-   "kind": "inset",
+   "kind": "push",
    "at": "word:reported",
-   "amt": 0.12,
+   "amt": 0.05,
    "dur": 1.2
   },
   {
