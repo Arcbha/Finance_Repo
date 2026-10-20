@@ -204,15 +204,15 @@
    "serif"
   ],
   "cues": {
-   "0": "wipe",
+   "0": "run",
    "1": "run",
    "2": "wipe",
    "3": "run",
    "4": "karaoke",
    "5": "chips",
    "6": "wipe",
-   "7": "karaoke",
-   "8": "wipe",
+   "7": "run",
+   "8": "karaoke",
    "9": "run",
    "10": "serif",
    "12": "serif",
@@ -250,14 +250,9 @@
   },
   {
    "kind": "pull",
-   "at": "word:Nasdaq",
+   "at": "word:off",
    "amt": 0.15,
    "dur": 1.1
-  },
-  {
-   "kind": "punch",
-   "at": "word:stock",
-   "amt": 0.1
   },
   {
    "kind": "push",
@@ -271,7 +266,7 @@
    "kind": "full",
    "at": [
     "word:session-0.1",
-    "word:The",
+    "word:said-0.35",
     "word:server"
    ],
    "out": "word:lands",
