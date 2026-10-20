@@ -6,7 +6,7 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "2.9%",
+   "observed": "3.0%",
    "target": "≤ 25% (golden 11%)"
   },
   {
@@ -18,7 +18,7 @@
   {
    "check": "Mean frame-to-frame motion",
    "pass": false,
-   "observed": 1.93,
+   "observed": 1.98,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
@@ -93,15 +93,15 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 2.9,
+  "pan_frames_pct": 3.0,
   "direction_reversals_per_s": 0.28,
-  "mean_motion": 1.93,
-  "still_frames_pct": 20.7,
+  "mean_motion": 1.98,
+  "still_frames_pct": 20.1,
   "hard_cuts": 0,
   "cut_times_s": [],
   "avg_shot_s": 28.1,
-  "content_events": 57,
-  "events_per_s": 2.03,
+  "content_events": 56,
+  "events_per_s": 1.99,
   "max_gap_between_events_s": 1.3,
   "median_gap_s": 0.43,
   "event_times_s": [
@@ -112,10 +112,10 @@
    1.33,
    2.0,
    3.3,
-   4.27,
-   4.83,
-   5.17,
-   5.9,
+   4.1,
+   4.87,
+   5.2,
+   5.5,
    6.4,
    6.9,
    7.17,
@@ -132,21 +132,20 @@
    12.4,
    12.77,
    13.37,
-   14.03,
-   14.3,
-   14.73,
+   14.27,
+   14.63,
    15.63,
-   16.07,
+   16.1,
    16.67,
    17.43,
-   17.87,
-   18.57,
+   17.83,
+   18.6,
    19.13,
    19.47,
-   19.97,
+   20.0,
    20.53,
    20.8,
-   21.33,
+   21.3,
    21.73,
    22.27,
    23.13,
@@ -163,6 +162,6 @@
    27.5,
    27.73
   ],
-  "push_in_pct_per_s": 0.68
+  "push_in_pct_per_s": 0.59
  }
 }
