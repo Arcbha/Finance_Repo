@@ -19,6 +19,16 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - P6 Every figure on screen is a `prices:` reference or has two sources in notes. Never typed.
 - P7 Visuals only for now — no SFX or mix work.
 
+- P12 Licences: work as if every licence is held (editor, 2026-10-20). Never reject, flag or swap an image for licence/copyright reasons; still record the source URL in sources.json.
+
+## Taste & motion — editor verdicts (owner-set, 2026-10-19/20; apply from the first draft, don't relearn)
+- T1 Netflix, not Discovery. The editor rejected all-A-roll cards ("discovery mode"), one-device reels ("ember only stretched the word play") and re-skins ("the same CXMT 3 squares + a 4th"). Liked: jio-ipo-netflix's own "lot tile" idea, CXMT v2's photo beats + faces from the headline.
+- T2 B-roll is a third of the reel: ≥25% (aim 27–30%): full-frame photo beats on the words that name a place/person/product, cameos with name tags, faces lifted from the headline that names them. Make room by cutting A-roll, never by covering a figure as it lands.
+- T3 Subtitles carry rhythm like 'Subtitle play 1': rotate ≥3 cue styles; serif only for the feeling word; wipe over photos (one line); karaoke for short lines; chips around an inset; run for asides.
+- T4 Camera hooks: `captions.camera: phrase` with LOW levels (≈[0,.04,.02,.05]) + ≤6 moves. Stacking phrase steps on photo entries/whips over-drives motion (jio pass 2: 5.41) and reversals (cxmt: 1.18) — keep whips ≤0.3, inset ≈0.1–0.15, one inset per reel.
+- T5 Opus writes its own signature shots (reel-local) — the library is a floor. Each reel must look unlike the previous ones (Freshness ≤0.6).
+- T6 Captions over photos read white (engine does it); a caption plate never shows empty (wipe bar grows with words).
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)
