@@ -205,21 +205,6 @@
  ],
  "broll": [
   {
-   "kind": "cameo",
-   "at": [
-    0.409
-   ],
-   "out": 2.212,
-   "images": [
-    "assets/photo-ambani-davos.jpg"
-   ],
-   "tone": "color",
-   "name": "Mukesh Ambani",
-   "role": "Reliance · JFS was spun out of it",
-   "side": "left",
-   "y": 1180
-  },
-  {
    "kind": "full",
    "at": [
     6.623
@@ -364,7 +349,7 @@
    },
    "at": {
     "in": 0.0,
-    "root": 2.362,
+    "root": 1.332,
     "rootEnd": 4.004,
     "fruit": 5.309,
     "fruitEnd": 6.358
@@ -996,7 +981,7 @@
      "at": 28.268
     }
    ],
-   "style": "chips"
+   "style": "karaoke"
   },
   {
    "in": 29.01,
