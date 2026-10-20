@@ -54,6 +54,8 @@ window.ready = (async () => {
     sc.keys.sort((a, b) => a[0] - b[0]);
     const w = sc.shots.map(i => ctxs[i].mod.win);
     sc.win = [Math.min(...w.map(x => x[0])), Math.max(...w.map(x => x[1]))];
+    const last = sc.shots[sc.shots.length - 1], nx = tl.shots[last + 1];
+    sc.handoff = !!(nx && (tl.localShots || []).includes(nx.type) && !(tl.localShots || []).includes(tl.shots[last].type));
   }
   // a render on estimated timings is a visual preview — stamp every frame so it can't be published by mistake
   if (tl.timingsSource === 'estimate') $('stage').appendChild(E.el(`<div style="position:absolute;left:24px;top:24px;z-index:60;padding:8px 16px;border-radius:999px;background:rgba(13,18,34,.72);color:#fff;font:600 22px Inter,sans-serif;letter-spacing:.08em">PREVIEW · ESTIMATED TIMING</div>`));
@@ -69,6 +71,8 @@ window.ready = (async () => {
       const on = t >= sc.win[0] && t < sc.win[1]; E.show(sc.layer, on); if (!on) continue;
       E.setCam(sc.cam, sc.camFn(t));
       for (const i of sc.shots) ctxs[i].mod.render(t);
+      // library shots only know how to hand over to library shots; before a reel-local shot, focus-pull out over the window's tail
+      if (sc.handoff) { const k = E.P(t, sc.win[1] - 0.42, sc.win[1]); if (k > 0) E.css(sc.layer, { opacity: String((+sc.layer.style.opacity || 1) * (1 - k)), filter: `blur(${k * 16}px)` }) }
     }
     E.broll(t); E.rig(t); E.ghost(t); E.blueField(t); E.cursor(t); E.caps(t);
   };
