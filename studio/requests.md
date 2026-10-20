@@ -69,3 +69,7 @@ Format:
 
 - 2026-10-19 · shot · SplitFigure: built (engine/runtime/shots/SplitFigure.js) — total counts, digits part on the split word, 2–6 share chips above/below, optional settle into rows; `exact: true` checks part × chips = total. Evidence: card x-2110086295242625024
 - 2026-10-19 · shot · OpeningFigure `oversize`: built — enters ~140% bleeding off both edges, eases to 300px while the figure is spoken. Evidence: card x-2110086295242625024
+
+## jio-ipo-netflix · 2026-10-20 · chips caption overlap (engine/runtime/play.js)
+- `captions.cues {"1":"chips"}` on "Jio Platforms goes public." (4 words, during an `inset` move): the 4th chip "public." is placed over the 2nd "Platforms" (still at 3.4–3.6 s). Chip scatter needs a non-overlap pass for ≥4 words. Worked around with karaoke on that cue; chips kept on the 3-word cue "Anchors bid today."
+- assets.py: live.staticflickr.com answers urllib with HTTP 429 in bursts while curl (browser UA) gets 200 for the same URLs; fetching one --photo-url per run, 45 s apart, got all 7 through in 3 rounds.

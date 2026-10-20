@@ -12,15 +12,15 @@
   ],
   "cues": {
    "0": "wipe",
-   "1": "chips",
+   "1": "karaoke",
    "2": "serif",
-   "3": "karaoke",
+   "3": "run",
    "4": "serif",
-   "5": "run",
+   "5": "karaoke",
    "6": "wipe",
    "7": "karaoke",
-   "8": "run",
-   "9": "wipe",
+   "8": "wipe",
+   "9": "run",
    "10": "chips",
    "11": "serif"
   },
@@ -32,7 +32,13 @@
    "just",
    "Retail"
   ],
-  "camera": "phrase"
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.07,
+   0.02,
+   0.1
+  ]
  },
  "moves": [
   {
@@ -75,12 +81,6 @@
    "at": "word:Anchors",
    "amt": 0.22,
    "dur": 1.4
-  },
-  {
-   "kind": "push",
-   "at": "word:October",
-   "amt": 0.08,
-   "dur": 2.0
   }
  ],
  "broll": [
@@ -265,7 +265,7 @@
     "bar1End": "end:2.3",
     "bar2": "word:Nifty",
     "bar2End": "end:1.2",
-    "verdict": "end:1.2+0.2"
+    "verdict": "end:1.2"
    }
   },
   {

@@ -42,7 +42,10 @@
     } else if (style === 'run') {
       html = `<div style="position:absolute;${side};bottom:40px;max-width:${W}px;line-height:1.15;letter-spacing:-.01em">${toks.map(w => span(w, '', 44, 500, 'white-space:pre')).join('')}</div>`;
     } else if (style === 'chips') {
-      html = toks.map((w, j) => { const row = j % 2, x = 20 + ((j * 263 + hash(i * 31 + j) * 80) % 640), y = 60 + row * 96 + hash(j + i) * 30;
+      // flow the chips left to right (wrapping), each nudged off the baseline — scattered, never overlapping
+      let cx = 10, row = 0;
+      const pos = toks.map((w, j) => { const cw = w.t.length * 36 * 0.56 + 40; if (cx + cw > W) { cx = 10 + hash(j) * 60; row++ } const p = [cx, 40 + row * 100 + hash(j + i * 7) * 26]; cx += cw + 18 + hash(j * 3) * 40; return p });
+      html = toks.map((w, j) => { const [x, y] = pos[j];
         return `<span class="w chip" style="position:absolute;left:${x}px;top:${y}px;font-size:36px;font-weight:600;padding:6px 14px;border-radius:8px;background:var(--accent);color:var(--onAccent);white-space:nowrap;box-shadow:0 8px 18px rgba(var(--shadowRGB),.18)">${esc(w.t)}</span>` }).join('');
     } else {
       ki = keyOf(toks);

@@ -55,14 +55,98 @@
    "licence": "press / editorial use — check the source page",
    "author": "",
    "sha256": "481ce8274d7460ff58a9a23cbb721c500d64743bedcd54d6c8dc30e4d5dd1f50",
-   "fetched": "2026-10-20T04:04:03+00:00"
+   "fetched": "2026-10-20T04:08:20+00:00"
+  },
+  {
+   "file": "photo-bse-tower.jpg",
+   "kind": "photo",
+   "id": "bse-tower",
+   "width": 1536,
+   "height": 2048,
+   "phash": "6f6343c34f4d0f4e",
+   "source_url": "https://live.staticflickr.com/135/347951365_f643799684_k.jpg",
+   "page_url": "https://live.staticflickr.com/135/347951365_f643799684_k.jpg",
+   "origin": "direct: https://live.staticflickr.com/135/347951365_f643799684_k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "cdc25b2c56be5821025bb3aac7ed61d900594a868a3d92b925826e72d25d14db",
+   "fetched": "2026-10-20T04:08:25+00:00"
+  },
+  {
+   "file": "photo-bse-bell.jpg",
+   "kind": "photo",
+   "id": "bse-bell",
+   "width": 2896,
+   "height": 1944,
+   "phash": "03055967236983a7",
+   "source_url": "https://live.staticflickr.com/4145/4836882007_abab0bf03c_3k.jpg",
+   "page_url": "https://live.staticflickr.com/4145/4836882007_abab0bf03c_3k.jpg",
+   "origin": "direct: https://live.staticflickr.com/4145/4836882007_abab0bf03c_3k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "86a5ac497595f8c0a38e46ad2aae7e8f3ee6b37bd76c4560123af0ae5bd94255",
+   "fetched": "2026-10-20T04:10:35+00:00"
+  },
+  {
+   "file": "photo-bse-screen.jpg",
+   "kind": "photo",
+   "id": "bse-screen",
+   "width": 1536,
+   "height": 2048,
+   "phash": "fb30747c64c960cc",
+   "source_url": "https://live.staticflickr.com/8513/8505016169_e455c5ab1d_k.jpg",
+   "page_url": "https://live.staticflickr.com/8513/8505016169_e455c5ab1d_k.jpg",
+   "origin": "direct: https://live.staticflickr.com/8513/8505016169_e455c5ab1d_k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "00f7f24d3738f6fac522380140a041a987c61eb9da31ff310dd77fb5b97bcfdd",
+   "fetched": "2026-10-20T04:11:22+00:00"
+  },
+  {
+   "file": "photo-ambani-visit.jpg",
+   "kind": "photo",
+   "id": "ambani-visit",
+   "width": 5120,
+   "height": 3413,
+   "phash": "c7d69a9abab6abab",
+   "source_url": "https://live.staticflickr.com/3904/15044275571_778e8e4d1d_5k.jpg",
+   "page_url": "https://live.staticflickr.com/3904/15044275571_778e8e4d1d_5k.jpg",
+   "origin": "direct: https://live.staticflickr.com/3904/15044275571_778e8e4d1d_5k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "7c5f0fea8647d460dca027323494fe151bc444e1767e36c8bf36a87f2670ee96",
+   "fetched": "2026-10-20T04:13:17+00:00"
+  },
+  {
+   "file": "photo-jio-store.jpg",
+   "kind": "photo",
+   "id": "jio-store",
+   "width": 2048,
+   "height": 1536,
+   "phash": "dcd64345eea6a43e",
+   "source_url": "https://live.staticflickr.com/4636/39471168401_a78e463ceb_k.jpg",
+   "page_url": "https://live.staticflickr.com/4636/39471168401_a78e463ceb_k.jpg",
+   "origin": "direct: https://live.staticflickr.com/4636/39471168401_a78e463ceb_k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "6154463cd5b8ee7fb3d43bf47086bacdc781586db003c8a62396d3273c1fd384",
+   "fetched": "2026-10-20T04:17:17+00:00"
+  },
+  {
+   "file": "photo-dalal-street.jpg",
+   "kind": "photo",
+   "id": "dalal-street",
+   "width": 2048,
+   "height": 1536,
+   "phash": "9bbb3f5e5b6f2b33",
+   "source_url": "https://live.staticflickr.com/2374/2134072765_118f622aaf_k.jpg",
+   "page_url": "https://live.staticflickr.com/2374/2134072765_118f622aaf_k.jpg",
+   "origin": "direct: https://live.staticflickr.com/2374/2134072765_118f622aaf_k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "c064f5ac6bf47e5a73d0153c3b9f29fa77c0aa4bad8bb577c79f8ebd79779719",
+   "fetched": "2026-10-20T04:19:13+00:00"
   }
  ],
- "failed": [
-  "live.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes",
-  "live.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes",
-  "live.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 5s) — run again in a few minutes",
-  "live.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 5s) — run again in a few minutes",
-  "live.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 5s) — run again in a few minutes"
- ]
+ "failed": []
 }

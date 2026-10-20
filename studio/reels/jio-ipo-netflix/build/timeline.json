@@ -78,10 +78,35 @@
   "capMarker": false,
   "fieldCapMode": "dark"
  },
- "captionStyle": "plain",
+ "captionStyle": "play",
  "figureKeys": false,
- "ghosts": [],
+ "ghosts": [
+  {
+   "word": "EVER",
+   "in": 5.351,
+   "out": 6.376,
+   "band": true
+  },
+  {
+   "word": "just",
+   "in": 9.593,
+   "out": 11.163,
+   "band": false
+  },
+  {
+   "word": "Retail",
+   "in": 23.155,
+   "out": 26.798,
+   "band": false
+  }
+ ],
  "moves": [
+  {
+   "kind": "inset",
+   "at": 1.636,
+   "amt": 0.26,
+   "dur": 1.7
+  },
   {
    "kind": "punch",
    "at": 7.942,
@@ -97,6 +122,12 @@
    "dur": 0.0
   },
   {
+   "kind": "pull",
+   "at": 9.202,
+   "amt": 0.18,
+   "dur": 1.2
+  },
+  {
    "kind": "whip",
    "at": 11.163,
    "amt": 0.6,
@@ -109,31 +140,124 @@
    "dur": 0.7
   },
   {
-   "kind": "push",
-   "at": 23.155,
-   "amt": 0.1,
-   "dur": 2.6
+   "kind": "inset",
+   "at": 21.68,
+   "amt": 0.22,
+   "dur": 1.4
   },
   {
-   "kind": "push",
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 418,
+   "y": 900
+  },
+  {
+   "kind": "step",
    "at": 3.99,
-   "amt": 0.08,
-   "dur": 2.3
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 418,
+   "y": 900
   },
   {
-   "kind": "push",
+   "kind": "step",
+   "at": 6.376,
+   "amt": 0.1,
+   "lvl": 0.1,
+   "dur": 0,
+   "x": 538,
+   "y": 900
+  },
+  {
+   "kind": "step",
    "at": 12.771,
-   "amt": 0.08,
-   "dur": 3.0
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 418,
+   "y": 900
   },
   {
-   "kind": "push",
-   "at": 17.393,
-   "amt": 0.08,
-   "dur": 3.6
+   "kind": "step",
+   "at": 14.271,
+   "amt": 0.1,
+   "lvl": 0.1,
+   "dur": 0,
+   "x": 538,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.967,
+   "amt": 0.07,
+   "lvl": 0.07,
+   "dur": 0,
+   "x": 538,
+   "y": 900
   }
  ],
- "broll": [],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    1.636,
+    2.25,
+    3.232
+   ],
+   "out": 4.19,
+   "images": [
+    "assets/photo-jwc-fountain.jpg",
+    "assets/photo-jio-store.jpg",
+    "assets/photo-bse-tower.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 55%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    14.271
+   ],
+   "out": 15.493,
+   "images": [
+    "assets/photo-ambani-visit.jpg"
+   ],
+   "tone": "color",
+   "name": "Mukesh Ambani",
+   "role": "Chairman · Reliance Industries",
+   "focus": "44% 30%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    17.393
+   ],
+   "out": 18.88,
+   "images": [
+    "assets/photo-dalal-street.jpg"
+   ],
+   "tone": "color",
+   "focus": "45% 50%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    21.68,
+    23.155
+   ],
+   "out": 24.138,
+   "images": [
+    "assets/photo-bse-bell.jpg",
+    "assets/photo-bse-screen.jpg"
+   ],
+   "tone": "color",
+   "focus": "55% 40%"
+  }
+ ],
  "localShots": [
   "BidWeek",
   "LotTicket",
@@ -167,8 +291,8 @@
     "in": 0.0,
     "value": 0.35,
     "valueEnd": 1.536,
-    "subject": 1.991,
-    "public": 3.232
+    "subject": 0.85,
+    "public": 1.2
    }
   },
   {
@@ -191,7 +315,7 @@
     "imageH": 600
    },
    "at": {
-    "in": 3.99,
+    "in": 4.24,
     "tags": [
      4.972,
      5.351
@@ -372,12 +496,12 @@
    },
    "at": {
     "in": 17.393,
-    "dates": 18.435,
+    "dates": 18.88,
     "bar1": 18.88,
     "bar1End": 19.694,
     "bar2": 20.226,
     "bar2End": 20.907,
-    "verdict": 21.107
+    "verdict": 20.907
    }
   },
   {
@@ -424,9 +548,9 @@
    },
    "at": {
     "in": 21.68,
-    "bid": 22.204,
-    "retail": 23.155,
-    "lotIn": 23.613,
+    "bid": 24.188,
+    "retail": 24.438,
+    "lotIn": 25.444,
     "days": [
      24.462,
      25.251,
@@ -462,11 +586,11 @@
      "at": 1.133
     }
    ],
-   "style": "serif"
+   "style": "wipe"
   },
   {
    "in": 1.991,
-   "text": "Jio Platforms goes public.",
+   "text": "Jio Platforms goes *public*.",
    "out": 3.99,
    "words": [
     {
@@ -489,12 +613,12 @@
     },
     {
      "t": "public.",
-     "k": "",
+     "k": "a",
      "sp": false,
      "at": 3.232
     }
    ],
-   "style": "serif"
+   "style": "karaoke"
   },
   {
    "in": 3.99,
@@ -564,11 +688,11 @@
      "at": 7.942
     }
    ],
-   "style": "serif"
+   "style": "run"
   },
   {
    "in": 8.75,
-   "text": "Yet it sells just *2.9%* of Jio.",
+   "text": "Yet it sells *just* 2.9% of Jio.",
    "out": 11.163,
    "words": [
     {
@@ -591,13 +715,13 @@
     },
     {
      "t": "just",
-     "k": "",
+     "k": "a",
      "sp": true,
      "at": 9.593
     },
     {
      "t": "2.9%",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 9.919
     },
@@ -618,12 +742,12 @@
   },
   {
    "in": 11.163,
-   "text": "One lot: 12 shares,",
+   "text": "*One* lot: 12 shares,",
    "out": 12.771,
    "words": [
     {
      "t": "One",
-     "k": "",
+     "k": "a",
      "sp": true,
      "at": 11.163
     },
@@ -646,25 +770,25 @@
      "at": 11.993
     }
    ],
-   "style": "serif"
+   "style": "karaoke"
   },
   {
    "in": 12.771,
-   "text": "*₹13,428*.",
+   "text": "₹13,428.",
    "out": 14.271,
    "words": [
     {
      "t": "₹13,428.",
-     "k": "a",
+     "k": "",
      "sp": false,
      "at": 12.771
     }
    ],
-   "style": "serif"
+   "style": "wipe"
   },
   {
    "in": 14.271,
-   "text": "RIL holders get a *₹2,500 Cr* quota.",
+   "text": "RIL holders get a ₹2,500 Cr *quota*.",
    "out": 17.393,
    "words": [
     {
@@ -693,24 +817,24 @@
     },
     {
      "t": "₹2,500",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 15.493
     },
     {
      "t": "Cr",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 16.21
     },
     {
      "t": "quota.",
-     "k": "",
+     "k": "a",
      "sp": false,
      "at": 16.601
     }
    ],
-   "style": "serif"
+   "style": "karaoke"
   },
   {
    "in": 17.393,
@@ -766,7 +890,7 @@
      "at": 19.524
     }
    ],
-   "style": "serif"
+   "style": "wipe"
   },
   {
    "in": 19.967,
@@ -792,11 +916,11 @@
      "at": 20.737
     }
    ],
-   "style": "serif"
+   "style": "run"
   },
   {
    "in": 21.68,
-   "text": "Anchors bid today.",
+   "text": "Anchors bid *today*.",
    "out": 23.155,
    "words": [
     {
@@ -813,21 +937,21 @@
     },
     {
      "t": "today.",
-     "k": "",
+     "k": "a",
      "sp": false,
      "at": 22.463
     }
    ],
-   "style": "serif"
+   "style": "chips"
   },
   {
    "in": 23.155,
-   "text": "Retail gets *October 21 to 23*.",
+   "text": "*Retail* gets October 21 to 23.",
    "out": 26.798,
    "words": [
     {
      "t": "Retail",
-     "k": "",
+     "k": "a",
      "sp": true,
      "at": 23.155
     },
@@ -839,25 +963,25 @@
     },
     {
      "t": "October",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 23.938
     },
     {
      "t": "21",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 25.251
     },
     {
      "t": "to",
-     "k": "a",
+     "k": "",
      "sp": true,
      "at": 25.444
     },
     {
      "t": "23.",
-     "k": "a",
+     "k": "",
      "sp": false,
      "at": 25.703
     }
