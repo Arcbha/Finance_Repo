@@ -79,7 +79,7 @@
       const push = b.style === 'run' ? 420 : 26;           // a running line is shoved off-frame by the next one
       css(b.el, { display: 'block', opacity: 1 - out, filter: `blur(${out * 14}px)`, transform: `translateX(${dir * push * eIO(out)}px)` });
       if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, c.in - 0.05, c.in + 0.22))})` });   // width follows the reveal (set below)
-      let reach = null;
+      let reach = null, maxX = 0;
       b.spans.forEach((s, j) => {
         const w = c.words[j], big = s.classList.contains('serif'), on = t >= w.at, k = eOut(P(t, w.at - 0.04, w.at + (big ? 0.3 : 0.2)));
         const cur = on && t < (c.words[j + 1] ? c.words[j + 1].at : c.out), tint = w.k === '_' ? col[2] : w.k === '^' ? col[3] : w.k ? col[1] : col[0];
@@ -88,7 +88,7 @@
           css(s, { opacity: 1, color: f > .5 ? E.T.onAccent : col[0], background: `rgba(${E.T.accentRGB},${f})`, textShadow: f > .5 ? 'none' : glow(mode) });
           return;
         }
-        if (b.style === 'wipe') { css(s, { opacity: on ? 1 : 0 }); if (on) reach = s; return }
+        if (b.style === 'wipe') { css(s, { opacity: on ? 1 : 0 }); if (on) { reach = s; maxX = Math.max(maxX, s.offsetLeft + s.offsetWidth) } return }
         if (b.style === 'chips') { const p = P(t, w.at - 0.02, w.at + 0.22); css(s, { opacity: p > 0 ? 1 : 0, transform: `scale(${p > 0 ? E.eBack(p) * .25 + .75 : .75}) rotate(${(hash(j) - .5) * 8}deg)` }); return }
         css(s, { opacity: k * (big || cur || t < w.at ? 1 : b.style === 'run' ? .55 : .78), filter: `blur(${(1 - k) * (big ? 16 : 10)}px)`, transform: `scale(${lerp(big ? 1.14 : 1.06, 1, k)})`,
           color: tint, textShadow: glow(mode), transformOrigin: '0 80%' });
@@ -97,7 +97,8 @@
       if (b.slash) {                                       // the slash sits at the reveal edge while words are still landing
         const last = c.words[c.words.length - 1].at, x = reach ? reach.offsetLeft + reach.offsetWidth : 0;
         css(b.slash, { left: x + 'px', opacity: t < last + 0.25 ? 1 : 1 - P(t, last + 0.25, last + 0.4) });
-        if (b.bar && reach) { const host = b.bar.parentElement; b.bar.style.right = Math.max(-18, host.offsetWidth - x - 18) + 'px'; b.bar.style.bottom = Math.max(-10, host.offsetHeight - reach.offsetTop - reach.offsetHeight - 10) + 'px' }
+        // the bar follows the widest revealed line and the lowest one — it grows, never shrinks
+        if (b.bar && reach) { const host = b.bar.parentElement; b.bar.style.right = Math.max(-18, host.offsetWidth - maxX - 18) + 'px'; b.bar.style.bottom = Math.max(-10, host.offsetHeight - reach.offsetTop - reach.offsetHeight - 10) + 'px' }
       }
     });
   };

@@ -14,8 +14,8 @@
    "critic": "FIX",
    "mp4": "studio/previews/cxmt-broll.mp4",
    "poster": "studio/previews/cxmt-broll.jpg",
-   "mb": 2.2,
-   "rendered": "2026-10-20T04:44:10Z"
+   "mb": 2.1,
+   "rendered": "2026-10-20T05:03:15Z"
   },
   {
    "slug": "jio-ipo-netflix",
@@ -23,15 +23,15 @@
    "angle": "the biggest IPO in Indian history is a sliver. ₹30,213 Cr breaks Hyundai's record, yet it is 2.9% of Jio, and your way in is one ₹13,428 ticket.",
    "theme": "ember",
    "captions": "play",
-   "moves": 13,
+   "moves": 14,
    "duration": 28.098,
    "timing": "estimate",
-   "audit": "PASS",
-   "critic": "ESCALATE",
+   "audit": "FAIL",
+   "critic": "FIX",
    "mp4": "studio/previews/jio-ipo-netflix.mp4",
    "poster": "studio/previews/jio-ipo-netflix.jpg",
-   "mb": 3.1,
-   "rendered": "2026-10-20T04:40:00Z"
+   "mb": 2.9,
+   "rendered": "2026-10-20T05:02:19Z"
   },
   {
    "slug": "jio-ipo-mix",
