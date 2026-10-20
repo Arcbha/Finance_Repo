@@ -5,23 +5,33 @@
  ],
  "photos": [
   {
-   "id": "ambani",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mukesh_Ambani_Receives_CNBC_India_Business_Award,_2007.jpg",
-   "cutout": true
-  },
-  {
-   "id": "jwc-tower",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Jio_World_Centre,_Mumbai.jpg",
+   "id": "jwc-fountain",
+   "url": "https://live.staticflickr.com/65535/52082165481_fb372284bd_4k.jpg",
    "cutout": false
   },
   {
-   "id": "jwc-gate",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Jio_World_Centre_seen_from_Gate_11_entrance.jpg",
+   "id": "bse-tower",
+   "url": "https://live.staticflickr.com/135/347951365_f643799684_k.jpg",
    "cutout": false
   },
   {
-   "id": "jwc-square",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Dhirubhai_Ambani_Square,_Mumbai.jpg",
+   "id": "bse-bell",
+   "url": "https://live.staticflickr.com/4145/4836882007_abab0bf03c_3k.jpg",
+   "cutout": false
+  },
+  {
+   "id": "bse-screen",
+   "url": "https://live.staticflickr.com/8513/8505016169_e455c5ab1d_k.jpg",
+   "cutout": false
+  },
+  {
+   "id": "jio-store",
+   "url": "https://live.staticflickr.com/4636/39471168401_a78e463ceb_k.jpg",
+   "cutout": false
+  },
+  {
+   "id": "ambani-visit",
+   "url": "https://live.staticflickr.com/3904/15044275571_778e8e4d1d_5k.jpg",
    "cutout": false
   }
  ]

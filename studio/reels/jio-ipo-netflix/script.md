@@ -8,19 +8,19 @@ Beats: hook → context → price → sowhat → end
 
 [hook]
 *{₹30,213 Cr|30,213 crore rupees}*. <break time="0.4s" />
-Jio Platforms goes public. <break time="0.3s" />
+Jio Platforms goes *public*. <break time="0.3s" />
 India's *biggest* IPO, EVER. <break time="0.7s" />
 
 [context]
 It breaks *_Hyundai's* 2024 record. <break time="0.35s" />
-Yet it sells just *2.9%* of Jio. <break time="0.6s" />
-One lot: 12 shares, <break time="0.2s" /> *{₹13,428|13,428 rupees}*. <break time="0.65s" />
+Yet it sells *just* 2.9% of Jio. <break time="0.6s" />
+*One* lot: 12 shares, <break time="0.2s" /> {₹13,428|13,428 rupees}. <break time="0.65s" />
 
 [price]
-{RIL|R-I-L} holders get a *{₹2,500 Cr|2,500 crore rupee}* quota. <break time="0.4s" />
+{RIL|R-I-L} holders get a {₹2,500 Cr|2,500 crore rupee} *quota*. <break time="0.4s" />
 Since the price band, {RIL|R-I-L} is up *^2.3%*. <break time="0.25s" />
 The Nifty, 1.2%. <break time="0.75s" />
 
 [sowhat]
-Anchors bid today. <break time="0.3s" />
-Retail gets *{October 21 to 23|October twenty-first to the twenty-third}*.
+Anchors bid *today*. <break time="0.3s" />
+*Retail* gets {October 21 to 23|October twenty-first to the twenty-third}.
