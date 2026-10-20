@@ -81,11 +81,15 @@
       let b = built.get(i);
       if (!live) { if (b) b.el.style.display = 'none'; return }
       if (!b) built.set(i, b = build(c, i));
-      const out = E.P(t, c.out - 0.02, c.out + 0.2), dir = i % 2 ? 1 : -1;
+      // the outgoing cue has cleared by the time the next one lands (T6: never two cues on screen)
+      const nx = caps[i + 1], o1 = nx ? Math.max(c.out - 0.02 + 0.08, Math.min(c.out + 0.2, nx.in - 0.05)) : c.out + 0.2;
+      const out = E.P(t, Math.min(c.out - 0.02, o1 - 0.08), o1), dir = i % 2 ? 1 : -1;
       const push = b.style === 'run' ? 420 : 26;           // a running line is shoved off-frame by the next one
       css(b.el, { display: 'block', opacity: 1 - out, filter: `blur(${out * 14}px)`, transform: `translateX(${dir * push * eIO(out)}px)` });
       if (b.custom) { b.custom(t, { mode, col, glow: glow(mode), out }); return }
-      if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, c.in - 0.05, c.in + 0.22))})` });   // width follows the reveal (set below)
+      // the plate wipes in with the first word (never an empty plate) and after the previous cue has cleared; width follows the reveal (set below)
+      const w0 = Math.max(c.words[0].at, caps[i - 1] ? caps[i - 1].out + 0.15 : 0) - 0.05;
+      if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, w0, w0 + 0.22))})` });
       let reach = null, maxX = 0;
       b.spans.forEach((s, j) => {
         const w = c.words[j], big = s.classList.contains('serif'), on = t >= w.at, k = eOut(P(t, w.at - 0.04, w.at + (big ? 0.3 : 0.2)));
