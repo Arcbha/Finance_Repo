@@ -1,0 +1,940 @@
+{
+ "slug": "spacex-earnings",
+ "duration": 31.581,
+ "voiceEnd": 29.831,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [
+  {
+   "word": "AI",
+   "in": 26.94,
+   "out": 27.483,
+   "band": true
+  }
+ ],
+ "moves": [
+  {
+   "kind": "whip",
+   "at": 4.008,
+   "amt": 0.3,
+   "dur": 0.0
+  },
+  {
+   "kind": "punch",
+   "at": 10.96,
+   "amt": 0.12,
+   "dur": 0.9
+  },
+  {
+   "kind": "inset",
+   "at": 18.312,
+   "amt": 0.13,
+   "dur": 1.3
+  },
+  {
+   "kind": "pull",
+   "at": 24.862,
+   "amt": 0.15,
+   "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": 27.483,
+   "amt": 0.06,
+   "dur": 2.0
+  },
+  {
+   "kind": "punch",
+   "at": 9.918,
+   "amt": 0.06,
+   "dur": 0.6
+  },
+  {
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 7.647,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 12.244,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 15.743,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.919,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.754,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    7.647
+   ],
+   "out": 9.426,
+   "images": [
+    "assets/photo-launch.jpg"
+   ],
+   "tone": "color",
+   "name": "4 Aug · Q2 results night"
+  },
+  {
+   "kind": "full",
+   "at": [
+    12.244
+   ],
+   "out": 14.056,
+   "images": [
+    "assets/photo-nasdaq.jpg"
+   ],
+   "tone": "color",
+   "name": "SPCX · Nasdaq"
+  },
+  {
+   "kind": "full",
+   "at": [
+    17.962,
+    18.902
+   ],
+   "out": 19.819,
+   "images": [
+    "assets/photo-dish-launch.jpg",
+    "assets/photo-sats.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    27.483,
+    28.585
+   ],
+   "out": 29.831,
+   "images": [
+    "assets/photo-dish.jpg",
+    "assets/photo-datacentre.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "localShots": [
+  "Trajectory"
+ ],
+ "shots": [
+  {
+   "type": "Trajectory",
+   "in": null,
+   "props": {
+    "subject": "SpaceX · SPCX",
+    "path": {
+     "symbol": "SpaceX",
+     "first": 160.95,
+     "last": 147.96,
+     "firstDate": "2026-06-12",
+     "lastDate": "2026-10-19",
+     "pct": -8.0708,
+     "currency": "USD"
+    },
+    "peak": {
+     "value": 225.64,
+     "unit": "$",
+     "currency": "USD",
+     "basis": "intraday high, 16 Jun 2026 (post-IPO peak)",
+     "sources": [
+      "https://finance.yahoo.com/quote/SPCX/history/",
+      "https://www.nasdaq.com/market-activity/stocks/spcx/historical",
+      "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html"
+     ]
+    },
+    "drop": {
+     "value": -34.4,
+     "unit": "%",
+     "basis": "16 Jun intraday high $225.64 → 19 Oct close $147.96 (computed; Mint rounds to 35% and Euronews 35.3% on the 16 Oct close $146.03)",
+     "sources": [
+      "https://finance.yahoo.com/quote/SPCX/history/",
+      "https://www.nasdaq.com/market-activity/stocks/spcx/historical"
+     ]
+    },
+    "last": {
+     "value": 147.96,
+     "unit": "$",
+     "currency": "USD",
+     "basis": "close, 19 Oct 2026",
+     "sources": [
+      "https://finance.yahoo.com/quote/SPCX/history/",
+      "https://www.nasdaq.com/market-activity/stocks/spcx/historical",
+      "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html"
+     ]
+    },
+    "pad": {
+     "value": 135,
+     "unit": "$",
+     "currency": "USD",
+     "basis": "IPO offer price, 12 Jun 2026",
+     "sources": [
+      "https://teslanorth.com/2026/10/16/spacex-q3-2026-results-webcast/",
+      "https://www.t-online.de/finanzen/boerse/ticker/musks-spacex-mit-verlust-in-erstem-quartal-an-der-boerse/0DBA0800D03655FA/"
+     ]
+    },
+    "trough": {
+     "symbol": "SpaceX · day after Q2 results",
+     "first": 125.33,
+     "last": 108.27,
+     "firstDate": "2026-08-04",
+     "lastDate": "2026-08-05",
+     "pct": -13.6121,
+     "currency": "USD"
+    }
+   },
+   "at": {
+    "in": 0.0,
+    "value": 1.326,
+    "valueEnd": 2.51,
+    "apogee": 3.157
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     225,
+     127,
+     1061,
+     82
+    ],
+    "tags": [
+     "Q3 results · 20 Oct",
+     "2:00 AM IST"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-musk-cutout.png",
+      "name": "Elon Musk",
+      "role": "CEO, SpaceX"
+     }
+    ],
+    "imageW": 1408,
+    "imageH": 600
+   },
+   "at": {
+    "in": 3.958,
+    "highlight": 4.825,
+    "tags": [
+     5.661,
+     6.28
+    ],
+    "faces": [
+     5.025
+    ]
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "focusPull",
+   "props": {
+    "title": "Day after Q2 results",
+    "sub": "SPCX · 4 → 5 Aug close",
+    "value": {
+     "symbol": "SpaceX · day after Q2 results",
+     "first": 125.33,
+     "last": 108.27,
+     "firstDate": "2026-08-04",
+     "lastDate": "2026-08-05",
+     "pct": -13.6121,
+     "currency": "USD"
+    }
+   },
+   "at": {
+    "in": 8.61
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since day one · 12 Jun → 19 Oct",
+    "query": "SPCX vs Nasdaq",
+    "series": [
+     {
+      "symbol": "SpaceX",
+      "first": 160.95,
+      "last": 147.96,
+      "firstDate": "2026-06-12",
+      "lastDate": "2026-10-19",
+      "pct": -8.0708,
+      "currency": "USD"
+     },
+     {
+      "symbol": "Nasdaq Composite",
+      "first": 25888.84,
+      "last": 26430.89,
+      "firstDate": "2026-06-12",
+      "lastDate": "2026-10-19",
+      "pct": 2.0938,
+      "currency": "USD"
+     }
+    ],
+    "labels": [
+     "SpaceX",
+     "Nasdaq"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "at": {
+    "in": 12.044,
+    "query": 12.635,
+    "send": 13.273,
+    "bar1": 14.056,
+    "bar1End": 15.067,
+    "toggle": 16.002,
+    "bar2": 16.652,
+    "bar2End": 17.531,
+    "verdict": [
+     17.592,
+     17.812
+    ],
+    "strike": 18.012
+   }
+  },
+  {
+   "type": "NumberStack",
+   "in": "focusPull",
+   "props": {
+    "title": "Starlink · Q2 2026",
+    "sub": "Connectivity segment",
+    "rows": [
+     {
+      "label": "Revenue",
+      "value": {
+       "value": 4.3,
+       "prev": 2.59,
+       "unit": "bn",
+       "currency": "USD",
+       "basis": "YoY",
+       "growth": 66,
+       "note": "Connectivity segment (incl. Starlink) Q2 2026 revenue $4.291bn, +66% YoY; prev derived = 4.291/1.66",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+        "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+        "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+       ],
+       "change": 66.0232,
+       "pts": 1.71
+      }
+     },
+     {
+      "label": "Growth, year on year",
+      "value": {
+       "value": 66,
+       "unit": "%",
+       "basis": "YoY, Q2 2026 Connectivity revenue",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+        "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+        "https://www.benton.org/headlines/spacex-reports-second-quarter-2026-results"
+       ]
+      }
+     }
+    ]
+   },
+   "at": {
+    "in": 19.669,
+    "values": [
+     19.919,
+     22.189
+    ],
+    "valuesEnd": [
+     21.097,
+     23.241
+    ]
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": null,
+   "props": {
+    "steps": [
+     {
+      "value": {
+       "value": 18.4,
+       "unit": "bn",
+       "currency": "USD",
+       "basis": "Q2 2026 capital expenditure ($18.369bn), most of it AI infrastructure",
+       "sources": [
+        "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+        "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+       ]
+      },
+      "label": "Q2 spending · mostly AI"
+     }
+    ]
+   },
+   "at": {
+    "in": 23.654,
+    "values": [
+     24.862
+    ],
+    "valuesEnd": [
+     26.212
+    ]
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 29.881
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "SpaceX is down 34% from its June *peak*.",
+   "out": 4.108,
+   "words": [
+    {
+     "t": "SpaceX",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 0.808
+    },
+    {
+     "t": "down",
+     "k": "",
+     "sp": true,
+     "at": 1.001
+    },
+    {
+     "t": "34%",
+     "k": "",
+     "sp": true,
+     "at": 1.326
+    },
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 2.573
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 2.898
+    },
+    {
+     "t": "June",
+     "k": "",
+     "sp": true,
+     "at": 3.157
+    },
+    {
+     "t": "peak.",
+     "k": "a",
+     "sp": false,
+     "at": 3.483
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 4.108,
+   "text": "Tonight it reports, at 2 AM *India* time.",
+   "out": 7.647,
+   "words": [
+    {
+     "t": "Tonight",
+     "k": "",
+     "sp": true,
+     "at": 4.108
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 4.632
+    },
+    {
+     "t": "reports,",
+     "k": "",
+     "sp": true,
+     "at": 4.825
+    },
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 5.469
+    },
+    {
+     "t": "2",
+     "k": "",
+     "sp": true,
+     "at": 5.661
+    },
+    {
+     "t": "AM",
+     "k": "",
+     "sp": true,
+     "at": 6.1
+    },
+    {
+     "t": "India",
+     "k": "a",
+     "sp": true,
+     "at": 6.28
+    },
+    {
+     "t": "time.",
+     "k": "",
+     "sp": false,
+     "at": 6.672
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 7.647,
+   "text": "Last time, it fell 13.6% the *next* day.",
+   "out": 12.244,
+   "words": [
+    {
+     "t": "Last",
+     "k": "",
+     "sp": true,
+     "at": 7.647
+    },
+    {
+     "t": "time,",
+     "k": "",
+     "sp": true,
+     "at": 7.972
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 8.418
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": true,
+     "at": 8.61
+    },
+    {
+     "t": "13.6%",
+     "k": "",
+     "sp": true,
+     "at": 9.918
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 10.701
+    },
+    {
+     "t": "next",
+     "k": "a",
+     "sp": true,
+     "at": 10.96
+    },
+    {
+     "t": "day.",
+     "k": "",
+     "sp": false,
+     "at": 11.285
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 12.244,
+   "text": "Since day one: SpaceX *_down* 8.1%,",
+   "out": 15.743,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 12.244
+    },
+    {
+     "t": "day",
+     "k": "",
+     "sp": true,
+     "at": 12.635
+    },
+    {
+     "t": "one:",
+     "k": "",
+     "sp": true,
+     "at": 12.894
+    },
+    {
+     "t": "SpaceX",
+     "k": "",
+     "sp": true,
+     "at": 13.273
+    },
+    {
+     "t": "down",
+     "k": "_",
+     "sp": true,
+     "at": 13.731
+    },
+    {
+     "t": "8.1%,",
+     "k": "",
+     "sp": false,
+     "at": 15.099
+    }
+   ],
+   "style": "run"
+  },
+  {
+   "in": 15.743,
+   "text": "the Nasdaq up 2.1%.",
+   "out": 18.312,
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 15.743
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": true,
+     "at": 16.002
+    },
+    {
+     "t": "up",
+     "k": "",
+     "sp": true,
+     "at": 16.46
+    },
+    {
+     "t": "2.1%.",
+     "k": "",
+     "sp": false,
+     "at": 16.911
+    }
+   ],
+   "style": "run"
+  },
+  {
+   "in": 18.312,
+   "text": "*Starlink* carries it.",
+   "out": 19.919,
+   "words": [
+    {
+     "t": "Starlink",
+     "k": "a",
+     "sp": true,
+     "at": 18.312
+    },
+    {
+     "t": "carries",
+     "k": "",
+     "sp": true,
+     "at": 18.902
+    },
+    {
+     "t": "it.",
+     "k": "",
+     "sp": false,
+     "at": 19.426
+    }
+   ],
+   "style": "chips"
+  },
+  {
+   "in": 19.919,
+   "text": "$4.3 billion in revenue, up 66%.",
+   "out": 23.754,
+   "words": [
+    {
+     "t": "$4.3",
+     "k": "",
+     "sp": true,
+     "at": 19.919
+    },
+    {
+     "t": "billion",
+     "k": "",
+     "sp": true,
+     "at": 20.112
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 21.16
+    },
+    {
+     "t": "revenue,",
+     "k": "",
+     "sp": true,
+     "at": 21.353
+    },
+    {
+     "t": "up",
+     "k": "",
+     "sp": true,
+     "at": 21.997
+    },
+    {
+     "t": "66%.",
+     "k": "",
+     "sp": false,
+     "at": 22.78
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 23.754,
+   "text": "But spending hit $18.4 billion, mostly on *AI*.",
+   "out": 27.483,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 23.754
+    },
+    {
+     "t": "spending",
+     "k": "",
+     "sp": true,
+     "at": 24.013
+    },
+    {
+     "t": "hit",
+     "k": "",
+     "sp": true,
+     "at": 24.604
+    },
+    {
+     "t": "$18.4",
+     "k": "",
+     "sp": true,
+     "at": 24.862
+    },
+    {
+     "t": "billion,",
+     "k": "",
+     "sp": true,
+     "at": 25.121
+    },
+    {
+     "t": "mostly",
+     "k": "",
+     "sp": true,
+     "at": 26.29
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 26.748
+    },
+    {
+     "t": "AI.",
+     "k": "a",
+     "sp": false,
+     "at": 26.94
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 27.483,
+   "text": "Can the dish pay for the *data centre*?",
+   "out": 30.281,
+   "words": [
+    {
+     "t": "Can",
+     "k": "",
+     "sp": true,
+     "at": 27.483
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 27.742
+    },
+    {
+     "t": "dish",
+     "k": "",
+     "sp": true,
+     "at": 28.001
+    },
+    {
+     "t": "pay",
+     "k": "",
+     "sp": true,
+     "at": 28.326
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 28.585
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 28.844
+    },
+    {
+     "t": "data",
+     "k": "a",
+     "sp": true,
+     "at": 29.103
+    },
+    {
+     "t": "centre?",
+     "k": "a",
+     "sp": false,
+     "at": 29.428
+    }
+   ],
+   "style": "chips"
+  }
+ ]
+}

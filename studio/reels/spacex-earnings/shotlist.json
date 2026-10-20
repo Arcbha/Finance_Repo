@@ -1,0 +1,271 @@
+{
+ "slug": "spacex-earnings",
+ "theme": "noir",
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "serif",
+   "karaoke",
+   "wipe",
+   "chips",
+   "run"
+  ],
+  "cues": {
+   "3": "run",
+   "5": "chips",
+   "7": "wipe"
+  },
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ],
+  "ghosts": [
+   {
+    "word": "AI",
+    "band": true
+   }
+  ]
+ },
+ "moves": [
+  {
+   "kind": "whip",
+   "at": "word:Tonight-0.1",
+   "amt": 0.3
+  },
+  {
+   "kind": "punch",
+   "at": "word:next",
+   "amt": 0.12
+  },
+  {
+   "kind": "inset",
+   "at": "word:Starlink",
+   "amt": 0.13,
+   "dur": 1.3
+  },
+  {
+   "kind": "pull",
+   "at": "word:18.4",
+   "amt": 0.15
+  },
+  {
+   "kind": "push",
+   "at": "word:Can",
+   "amt": 0.06,
+   "dur": 2.0
+  },
+  {
+   "kind": "punch",
+   "at": "word:six",
+   "amt": 0.06,
+   "dur": 0.6
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:Last",
+   "out": "word:point-0.1",
+   "images": [
+    "assets/photo-launch.jpg"
+   ],
+   "tone": "color",
+   "name": "4 Aug · Q2 results night"
+  },
+  {
+   "kind": "full",
+   "at": "word:Since",
+   "out": "word:eight",
+   "images": [
+    "assets/photo-nasdaq.jpg"
+   ],
+   "tone": "color",
+   "name": "SPCX · Nasdaq"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Starlink-0.35",
+    "word:carries"
+   ],
+   "out": "word:4.3-0.1",
+   "images": [
+    "assets/photo-dish-launch.jpg",
+    "assets/photo-sats.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Can",
+    "word:for"
+   ],
+   "out": "end:centre",
+   "images": [
+    "assets/photo-dish.jpg",
+    "assets/photo-datacentre.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "shots": [
+  {
+   "type": "Trajectory",
+   "props": {
+    "subject": "SpaceX · SPCX",
+    "path": "prices:SPCX",
+    "peak": "figures:PEAK_HIGH",
+    "drop": "figures:DRAWDOWN",
+    "last": "figures:LAST_CLOSE",
+    "pad": "figures:IPO_PRICE",
+    "trough": "prices:SPCX_Q2"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:thirty-four",
+    "valueEnd": "end:percent",
+    "apogee": "word:June"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     225,
+     127,
+     1061,
+     82
+    ],
+    "tags": [
+     "Q3 results · 20 Oct",
+     "2:00 AM IST"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-musk-cutout.png",
+      "name": "Elon Musk",
+      "role": "CEO, SpaceX"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Tonight-0.15",
+    "highlight": "word:reports",
+    "tags": "words:two,India",
+    "faces": [
+     "word:reports+0.2"
+    ]
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "focusPull",
+   "props": {
+    "title": "Day after Q2 results",
+    "sub": "SPCX · 4 → 5 Aug close",
+    "value": "prices:SPCX_Q2"
+   },
+   "anchors": {
+    "in": "word:fell"
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "Since day one · 12 Jun → 19 Oct",
+    "query": "SPCX vs Nasdaq",
+    "series": [
+     "prices:SPCX",
+     "prices:^IXIC"
+    ],
+    "labels": [
+     "SpaceX",
+     "Nasdaq"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "anchors": {
+    "in": "word:Since-0.2",
+    "query": "word:day",
+    "send": "word:SpaceX",
+    "bar1": "word:eight",
+    "bar1End": "end:one#2",
+    "toggle": "word:Nasdaq",
+    "bar2": "word:two#1",
+    "bar2End": "end:one#3",
+    "verdict": [
+     "word:Starlink-0.72",
+     "word:Starlink-0.5"
+    ],
+    "strike": "word:Starlink-0.3"
+   }
+  },
+  {
+   "type": "NumberStack",
+   "in": "focusPull",
+   "props": {
+    "title": "Starlink · Q2 2026",
+    "sub": "Connectivity segment",
+    "rows": [
+     {
+      "label": "Revenue",
+      "value": "figures:STARLINK_REV"
+     },
+     {
+      "label": "Growth, year on year",
+      "value": "figures:STARLINK_GROWTH"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:4.3-0.25",
+    "values": [
+     "word:4.3",
+     "word:sixty-six"
+    ],
+    "valuesEnd": [
+     "end:dollars",
+     "end:percent"
+    ]
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "props": {
+    "steps": [
+     {
+      "value": "figures:CAPEX",
+      "label": "Q2 spending · mostly AI"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:But-0.1",
+    "values": [
+     "word:18.4"
+    ],
+    "valuesEnd": [
+     "end:dollars#1"
+    ]
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:centre+0.05"
+   }
+  }
+ ]
+}

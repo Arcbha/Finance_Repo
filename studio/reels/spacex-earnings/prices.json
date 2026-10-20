@@ -1,0 +1,940 @@
+{
+ "currency": "USD",
+ "exchange": "Nasdaq (NSE does not apply \u2014 US listing; the two sources are Nasdaq.com and Yahoo Finance, recorded under 'nasdaq' and 'yahoo')",
+ "series": {
+  "SPCX": {
+   "display": "SpaceX",
+   "ticker": "SPCX",
+   "exchange": "Nasdaq",
+   "note": "Closes 12 Jun (first session) to 19 Oct 2026. 16 Jun close omitted: Yahoo 211.39 vs Nasdaq 201.80 disagree.",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "close": 160.95
+    },
+    {
+     "date": "2026-06-15",
+     "close": 192.5
+    },
+    {
+     "date": "2026-06-17",
+     "close": 191.82
+    },
+    {
+     "date": "2026-06-18",
+     "close": 185.0
+    },
+    {
+     "date": "2026-06-22",
+     "close": 154.6
+    },
+    {
+     "date": "2026-06-23",
+     "close": 156.11
+    },
+    {
+     "date": "2026-06-24",
+     "close": 154.54
+    },
+    {
+     "date": "2026-06-25",
+     "close": 153.0
+    },
+    {
+     "date": "2026-06-26",
+     "close": 153.23
+    },
+    {
+     "date": "2026-06-29",
+     "close": 164.19
+    },
+    {
+     "date": "2026-06-30",
+     "close": 170.86
+    },
+    {
+     "date": "2026-07-01",
+     "close": 157.54
+    },
+    {
+     "date": "2026-07-02",
+     "close": 162.0
+    },
+    {
+     "date": "2026-07-06",
+     "close": 160.42
+    },
+    {
+     "date": "2026-07-07",
+     "close": 149.47
+    },
+    {
+     "date": "2026-07-08",
+     "close": 148.3
+    },
+    {
+     "date": "2026-07-09",
+     "close": 152.16
+    },
+    {
+     "date": "2026-07-10",
+     "close": 145.3
+    },
+    {
+     "date": "2026-07-13",
+     "close": 139.14
+    },
+    {
+     "date": "2026-07-14",
+     "close": 136.08
+    },
+    {
+     "date": "2026-07-15",
+     "close": 135.27
+    },
+    {
+     "date": "2026-07-16",
+     "close": 131.11
+    },
+    {
+     "date": "2026-07-17",
+     "close": 123.99
+    },
+    {
+     "date": "2026-07-20",
+     "close": 119.85
+    },
+    {
+     "date": "2026-07-21",
+     "close": 123.54
+    },
+    {
+     "date": "2026-07-22",
+     "close": 115.26
+    },
+    {
+     "date": "2026-07-23",
+     "close": 118.24
+    },
+    {
+     "date": "2026-07-24",
+     "close": 115.07
+    },
+    {
+     "date": "2026-07-27",
+     "close": 113.5
+    },
+    {
+     "date": "2026-07-28",
+     "close": 116.41
+    },
+    {
+     "date": "2026-07-29",
+     "close": 112.55
+    },
+    {
+     "date": "2026-07-30",
+     "close": 112.2
+    },
+    {
+     "date": "2026-07-31",
+     "close": 108.37
+    },
+    {
+     "date": "2026-08-03",
+     "close": 114.53
+    },
+    {
+     "date": "2026-08-04",
+     "close": 125.33
+    },
+    {
+     "date": "2026-08-05",
+     "close": 108.27
+    },
+    {
+     "date": "2026-08-06",
+     "close": 114.92
+    },
+    {
+     "date": "2026-08-07",
+     "close": 133.11
+    },
+    {
+     "date": "2026-08-10",
+     "close": 138.74
+    },
+    {
+     "date": "2026-08-11",
+     "close": 133.29
+    },
+    {
+     "date": "2026-08-12",
+     "close": 146.15
+    },
+    {
+     "date": "2026-08-13",
+     "close": 141.29
+    },
+    {
+     "date": "2026-08-14",
+     "close": 140.0
+    },
+    {
+     "date": "2026-08-17",
+     "close": 146.23
+    },
+    {
+     "date": "2026-08-18",
+     "close": 143.34
+    },
+    {
+     "date": "2026-08-19",
+     "close": 139.65
+    },
+    {
+     "date": "2026-08-20",
+     "close": 134.0
+    },
+    {
+     "date": "2026-08-21",
+     "close": 136.97
+    },
+    {
+     "date": "2026-08-24",
+     "close": 135.0
+    },
+    {
+     "date": "2026-08-25",
+     "close": 137.95
+    },
+    {
+     "date": "2026-08-26",
+     "close": 139.63
+    },
+    {
+     "date": "2026-08-27",
+     "close": 140.87
+    },
+    {
+     "date": "2026-08-28",
+     "close": 141.5
+    },
+    {
+     "date": "2026-08-31",
+     "close": 143.69
+    },
+    {
+     "date": "2026-09-01",
+     "close": 142.23
+    },
+    {
+     "date": "2026-09-02",
+     "close": 140.71
+    },
+    {
+     "date": "2026-09-03",
+     "close": 149.74
+    },
+    {
+     "date": "2026-09-04",
+     "close": 147.95
+    },
+    {
+     "date": "2026-09-08",
+     "close": 153.47
+    },
+    {
+     "date": "2026-09-09",
+     "close": 147.55
+    },
+    {
+     "date": "2026-09-10",
+     "close": 148.18
+    },
+    {
+     "date": "2026-09-11",
+     "close": 151.21
+    },
+    {
+     "date": "2026-09-14",
+     "close": 148.15
+    },
+    {
+     "date": "2026-09-15",
+     "close": 143.49
+    },
+    {
+     "date": "2026-09-16",
+     "close": 150.88
+    },
+    {
+     "date": "2026-09-17",
+     "close": 154.81
+    },
+    {
+     "date": "2026-09-18",
+     "close": 152.71
+    },
+    {
+     "date": "2026-09-21",
+     "close": 151.85
+    },
+    {
+     "date": "2026-09-22",
+     "close": 154.72
+    },
+    {
+     "date": "2026-09-23",
+     "close": 148.36
+    },
+    {
+     "date": "2026-09-24",
+     "close": 148.03
+    },
+    {
+     "date": "2026-09-25",
+     "close": 148.68
+    },
+    {
+     "date": "2026-09-28",
+     "close": 145.47
+    },
+    {
+     "date": "2026-09-29",
+     "close": 149.24
+    },
+    {
+     "date": "2026-09-30",
+     "close": 150.86
+    },
+    {
+     "date": "2026-10-01",
+     "close": 148.07
+    },
+    {
+     "date": "2026-10-02",
+     "close": 158.96
+    },
+    {
+     "date": "2026-10-05",
+     "close": 171.09
+    },
+    {
+     "date": "2026-10-06",
+     "close": 171.92
+    },
+    {
+     "date": "2026-10-07",
+     "close": 167.6
+    },
+    {
+     "date": "2026-10-08",
+     "close": 160.57
+    },
+    {
+     "date": "2026-10-09",
+     "close": 162.57
+    },
+    {
+     "date": "2026-10-12",
+     "close": 163.42
+    },
+    {
+     "date": "2026-10-13",
+     "close": 156.54
+    },
+    {
+     "date": "2026-10-14",
+     "close": 152.16
+    },
+    {
+     "date": "2026-10-15",
+     "close": 148.62
+    },
+    {
+     "date": "2026-10-16",
+     "close": 146.03
+    },
+    {
+     "date": "2026-10-19",
+     "close": 147.96
+    }
+   ]
+  },
+  "^IXIC": {
+   "display": "Nasdaq Composite",
+   "points": [
+    {
+     "date": "2026-06-12",
+     "close": 25888.84
+    },
+    {
+     "date": "2026-06-15",
+     "close": 26683.94
+    },
+    {
+     "date": "2026-06-16",
+     "close": 26376.34
+    },
+    {
+     "date": "2026-06-17",
+     "close": 26021.66
+    },
+    {
+     "date": "2026-06-18",
+     "close": 26517.93
+    },
+    {
+     "date": "2026-06-22",
+     "close": 26166.6
+    },
+    {
+     "date": "2026-06-23",
+     "close": 25587.04
+    },
+    {
+     "date": "2026-06-24",
+     "close": 25476.64
+    },
+    {
+     "date": "2026-06-25",
+     "close": 25358.6
+    },
+    {
+     "date": "2026-06-26",
+     "close": 25297.62
+    },
+    {
+     "date": "2026-06-29",
+     "close": 25820.14
+    },
+    {
+     "date": "2026-06-30",
+     "close": 26213.72
+    },
+    {
+     "date": "2026-07-01",
+     "close": 26040.03
+    },
+    {
+     "date": "2026-07-02",
+     "close": 25832.67
+    },
+    {
+     "date": "2026-07-06",
+     "close": 26121.16
+    },
+    {
+     "date": "2026-07-07",
+     "close": 25818.69
+    },
+    {
+     "date": "2026-07-08",
+     "close": 25870.65
+    },
+    {
+     "date": "2026-07-09",
+     "close": 26206.89
+    },
+    {
+     "date": "2026-07-10",
+     "close": 26281.61
+    },
+    {
+     "date": "2026-07-13",
+     "close": 25873.18
+    },
+    {
+     "date": "2026-07-14",
+     "close": 26107.01
+    },
+    {
+     "date": "2026-07-15",
+     "close": 26269.23
+    },
+    {
+     "date": "2026-07-16",
+     "close": 25881.95
+    },
+    {
+     "date": "2026-07-17",
+     "close": 25520.24
+    },
+    {
+     "date": "2026-07-20",
+     "close": 25508.07
+    },
+    {
+     "date": "2026-07-21",
+     "close": 25837.21
+    },
+    {
+     "date": "2026-07-22",
+     "close": 25690.9
+    },
+    {
+     "date": "2026-07-23",
+     "close": 25137.69
+    },
+    {
+     "date": "2026-07-24",
+     "close": 24975.82
+    },
+    {
+     "date": "2026-07-27",
+     "close": 24932.08
+    },
+    {
+     "date": "2026-07-28",
+     "close": 24876.91
+    },
+    {
+     "date": "2026-07-29",
+     "close": 24442.94
+    },
+    {
+     "date": "2026-07-30",
+     "close": 25122.18
+    },
+    {
+     "date": "2026-07-31",
+     "close": 25373.85
+    },
+    {
+     "date": "2026-08-03",
+     "close": 25913.9
+    },
+    {
+     "date": "2026-08-04",
+     "close": 26584.99
+    },
+    {
+     "date": "2026-08-05",
+     "close": 26363.44
+    },
+    {
+     "date": "2026-08-06",
+     "close": 26348.35
+    },
+    {
+     "date": "2026-08-07",
+     "close": 26690.62
+    },
+    {
+     "date": "2026-08-10",
+     "close": 26605.36
+    },
+    {
+     "date": "2026-08-11",
+     "close": 26445.45
+    },
+    {
+     "date": "2026-08-12",
+     "close": 26588.49
+    },
+    {
+     "date": "2026-08-13",
+     "close": 26803.03
+    },
+    {
+     "date": "2026-08-14",
+     "close": 26729.16
+    },
+    {
+     "date": "2026-08-17",
+     "close": 26644.91
+    },
+    {
+     "date": "2026-08-18",
+     "close": 26289.71
+    },
+    {
+     "date": "2026-08-19",
+     "close": 26331.09
+    },
+    {
+     "date": "2026-08-20",
+     "close": 26067.17
+    },
+    {
+     "date": "2026-08-21",
+     "close": 26180.45
+    },
+    {
+     "date": "2026-08-24",
+     "close": 25980.19
+    },
+    {
+     "date": "2026-08-25",
+     "close": 26151.3
+    },
+    {
+     "date": "2026-08-26",
+     "close": 26130.2
+    },
+    {
+     "date": "2026-08-27",
+     "close": 26541.35
+    },
+    {
+     "date": "2026-08-28",
+     "close": 26402.42
+    },
+    {
+     "date": "2026-08-31",
+     "close": 26370.89
+    },
+    {
+     "date": "2026-09-01",
+     "close": 26099.77
+    },
+    {
+     "date": "2026-09-02",
+     "close": 26217.83
+    },
+    {
+     "date": "2026-09-03",
+     "close": 26584.06
+    },
+    {
+     "date": "2026-09-04",
+     "close": 26506.99
+    },
+    {
+     "date": "2026-09-08",
+     "close": 26421.41
+    },
+    {
+     "date": "2026-09-09",
+     "close": 26253.34
+    },
+    {
+     "date": "2026-09-10",
+     "close": 26081.72
+    },
+    {
+     "date": "2026-09-11",
+     "close": 26333.04
+    },
+    {
+     "date": "2026-09-14",
+     "close": 26186.41
+    },
+    {
+     "date": "2026-09-15",
+     "close": 25981.57
+    },
+    {
+     "date": "2026-09-16",
+     "close": 25978.42
+    },
+    {
+     "date": "2026-09-17",
+     "close": 26418.3
+    },
+    {
+     "date": "2026-09-18",
+     "close": 26522.55
+    },
+    {
+     "date": "2026-09-21",
+     "close": 27122.09
+    },
+    {
+     "date": "2026-09-22",
+     "close": 27244.28
+    },
+    {
+     "date": "2026-09-23",
+     "close": 26936.04
+    },
+    {
+     "date": "2026-09-24",
+     "close": 26939.37
+    },
+    {
+     "date": "2026-09-25",
+     "close": 27068.72
+    },
+    {
+     "date": "2026-09-28",
+     "close": 26820.38
+    },
+    {
+     "date": "2026-09-29",
+     "close": 26797.54
+    },
+    {
+     "date": "2026-09-30",
+     "close": 26861.06
+    },
+    {
+     "date": "2026-10-01",
+     "close": 26871.6
+    },
+    {
+     "date": "2026-10-02",
+     "close": 27190.86
+    },
+    {
+     "date": "2026-10-05",
+     "close": 27477.31
+    },
+    {
+     "date": "2026-10-06",
+     "close": 27599.89
+    },
+    {
+     "date": "2026-10-07",
+     "close": 27538.69
+    },
+    {
+     "date": "2026-10-08",
+     "close": 27193.34
+    },
+    {
+     "date": "2026-10-09",
+     "close": 27366.17
+    },
+    {
+     "date": "2026-10-12",
+     "close": 27245.9
+    },
+    {
+     "date": "2026-10-13",
+     "close": 27204.38
+    },
+    {
+     "date": "2026-10-14",
+     "close": 26692.87
+    },
+    {
+     "date": "2026-10-15",
+     "close": 26713.03
+    },
+    {
+     "date": "2026-10-16",
+     "close": 26140.03
+    },
+    {
+     "date": "2026-10-19",
+     "close": 26430.89
+    }
+   ]
+  },
+  "SPCX_Q2": {
+   "display": "SpaceX \u00b7 day after Q2 results",
+   "note": "Q2 results released after the close on 4 Aug 2026 (t-online 4 Aug 22:54; XTB 5 Aug)",
+   "points": [
+    {
+     "date": "2026-08-04",
+     "close": 125.33
+    },
+    {
+     "date": "2026-08-05",
+     "close": 108.27
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "SPCX",
+   "date": "2026-06-12",
+   "nse": 160.95,
+   "yahoo": 160.95,
+   "nasdaq": 160.95,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  },
+  {
+   "symbol": "SPCX",
+   "date": "2026-08-04",
+   "nse": 125.33,
+   "yahoo": 125.33,
+   "nasdaq": 125.33,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  },
+  {
+   "symbol": "SPCX",
+   "date": "2026-08-05",
+   "nse": 108.27,
+   "yahoo": 108.27,
+   "nasdaq": 108.27,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  },
+  {
+   "symbol": "SPCX",
+   "date": "2026-10-19",
+   "nse": 147.96,
+   "yahoo": 147.96,
+   "nasdaq": 147.96,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  },
+  {
+   "symbol": "^IXIC",
+   "date": "2026-06-12",
+   "nse": 25888.84,
+   "yahoo": 25888.84,
+   "nasdaq": 25888.84,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/^IXIC)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/COMP/historical)"
+   ]
+  },
+  {
+   "symbol": "^IXIC",
+   "date": "2026-10-19",
+   "nse": 26430.89,
+   "yahoo": 26430.89,
+   "nasdaq": 26430.89,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/^IXIC)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/COMP/historical)"
+   ]
+  },
+  {
+   "symbol": "SPCX_Q2",
+   "date": "2026-08-04",
+   "nse": 125.33,
+   "yahoo": 125.33,
+   "nasdaq": 125.33,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  },
+  {
+   "symbol": "SPCX_Q2",
+   "date": "2026-08-05",
+   "nse": 108.27,
+   "yahoo": 108.27,
+   "nasdaq": 108.27,
+   "sources": [
+    "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart/SPCX)",
+    "Nasdaq.com historical (api.nasdaq.com/api/quote/SPCX/historical)"
+   ]
+  }
+ ],
+ "corporateActions": [],
+ "lastTrade": "2026-10-19",
+ "traded": true,
+ "figures": {
+  "PEAK_HIGH": {
+   "value": 225.64,
+   "unit": "$",
+   "currency": "USD",
+   "basis": "intraday high, 16 Jun 2026 (post-IPO peak)",
+   "sources": [
+    "https://finance.yahoo.com/quote/SPCX/history/",
+    "https://www.nasdaq.com/market-activity/stocks/spcx/historical",
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html"
+   ]
+  },
+  "LAST_CLOSE": {
+   "value": 147.96,
+   "unit": "$",
+   "currency": "USD",
+   "basis": "close, 19 Oct 2026",
+   "sources": [
+    "https://finance.yahoo.com/quote/SPCX/history/",
+    "https://www.nasdaq.com/market-activity/stocks/spcx/historical",
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html"
+   ]
+  },
+  "DRAWDOWN": {
+   "value": -34.4,
+   "unit": "%",
+   "basis": "16 Jun intraday high $225.64 \u2192 19 Oct close $147.96 (computed; Mint rounds to 35% and Euronews 35.3% on the 16 Oct close $146.03)",
+   "sources": [
+    "https://finance.yahoo.com/quote/SPCX/history/",
+    "https://www.nasdaq.com/market-activity/stocks/spcx/historical"
+   ]
+  },
+  "IPO_PRICE": {
+   "value": 135,
+   "unit": "$",
+   "currency": "USD",
+   "basis": "IPO offer price, 12 Jun 2026",
+   "sources": [
+    "https://teslanorth.com/2026/10/16/spacex-q3-2026-results-webcast/",
+    "https://www.t-online.de/finanzen/boerse/ticker/musks-spacex-mit-verlust-in-erstem-quartal-an-der-boerse/0DBA0800D03655FA/"
+   ]
+  },
+  "Q2_REACTION": {
+   "value": -13.6,
+   "unit": "%",
+   "basis": "close 4 Aug 2026 $125.33 (Q2 results after the bell) \u2192 close 5 Aug $108.27; = prices:SPCX_Q2",
+   "sources": [
+    "https://finance.yahoo.com/quote/SPCX/history/",
+    "https://www.nasdaq.com/market-activity/stocks/spcx/historical"
+   ]
+  },
+  "STARLINK_REV": {
+   "value": 4.3,
+   "prev": 2.59,
+   "unit": "bn",
+   "currency": "USD",
+   "basis": "YoY",
+   "growth": 66,
+   "note": "Connectivity segment (incl. Starlink) Q2 2026 revenue $4.291bn, +66% YoY; prev derived = 4.291/1.66",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+    "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+    "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+   ]
+  },
+  "STARLINK_GROWTH": {
+   "value": 66,
+   "unit": "%",
+   "basis": "YoY, Q2 2026 Connectivity revenue",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+    "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+    "https://www.benton.org/headlines/spacex-reports-second-quarter-2026-results"
+   ]
+  },
+  "SUBSCRIBERS": {
+   "value": 12,
+   "prev": 6,
+   "unit": "million",
+   "basis": "YoY (doubled), end of Q2 2026",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+    "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+    "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+   ]
+  },
+  "CAPEX": {
+   "value": 18.4,
+   "unit": "bn",
+   "currency": "USD",
+   "basis": "Q2 2026 capital expenditure ($18.369bn), most of it AI infrastructure",
+   "sources": [
+    "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+    "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+   ]
+  },
+  "RESULTS_IST": {
+   "value": 2,
+   "unit": "AM IST",
+   "basis": "Q3 webcast 4:30 pm ET Tue 20 Oct = 2:00 am IST Wed 21 Oct (EDT = UTC\u22124; IST = UTC+5:30)",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+    "https://teslanorth.com/2026/10/16/spacex-q3-2026-results-webcast/"
+   ]
+  }
+ }
+}
