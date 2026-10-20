@@ -6,7 +6,7 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "18.2%",
+   "observed": "16.2%",
    "target": "≤ 25% (golden 11%)"
   },
   {
@@ -18,13 +18,13 @@
   {
    "check": "Mean frame-to-frame motion",
    "pass": true,
-   "observed": 2.9,
+   "observed": 2.76,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
    "check": "Hard cuts",
-   "pass": false,
-   "observed": "1 at 25.5",
+   "pass": true,
+   "observed": "0",
    "target": "0"
   },
   {
@@ -60,7 +60,7 @@
   {
    "check": "Freshness",
    "pass": true,
-   "observed": "closest jio-ipo-mix 0.44 · 0 reel-own shot(s) · 3 B-roll cutaway(s)",
+   "observed": "closest jio-ipo-mix 0.44 · 0 reel-own shot(s) · 2 B-roll cutaway(s)",
    "target": "shot order ≤ 0.6 similar to any other reel"
   },
   {
@@ -97,19 +97,17 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 18.2,
+  "pan_frames_pct": 16.2,
   "direction_reversals_per_s": 1.11,
-  "mean_motion": 2.9,
-  "still_frames_pct": 16.7,
-  "hard_cuts": 1,
-  "cut_times_s": [
-   25.5
-  ],
-  "avg_shot_s": 14.45,
-  "content_events": 58,
-  "events_per_s": 2.01,
+  "mean_motion": 2.76,
+  "still_frames_pct": 16.3,
+  "hard_cuts": 0,
+  "cut_times_s": [],
+  "avg_shot_s": 28.9,
+  "content_events": 59,
+  "events_per_s": 2.04,
   "max_gap_between_events_s": 1.83,
-  "median_gap_s": 0.47,
+  "median_gap_s": 0.4,
   "event_times_s": [
    0.07,
    0.4,
@@ -122,12 +120,11 @@
    3.67,
    4.0,
    4.37,
-   4.63,
+   4.6,
    5.23,
-   5.77,
+   5.67,
    6.07,
    6.53,
-   6.73,
    7.17,
    7.93,
    8.47,
@@ -137,21 +134,22 @@
    9.9,
    11.03,
    11.27,
-   11.87,
+   11.97,
    12.63,
    13.0,
    13.23,
-   13.43,
-   13.73,
-   14.3,
-   14.63,
+   13.63,
+   13.9,
+   14.13,
+   14.53,
    14.93,
    16.0,
    16.3,
    16.6,
-   17.1,
+   17.37,
    17.63,
-   18.37,
+   17.97,
+   18.3,
    18.8,
    19.13,
    19.7,
@@ -159,10 +157,11 @@
    22.4,
    22.63,
    23.13,
-   23.73,
+   23.63,
    24.3,
-   24.83,
-   25.53,
+   24.8,
+   25.47,
+   25.67,
    26.07,
    26.37,
    26.83,
@@ -170,6 +169,6 @@
    27.97,
    28.37
   ],
-  "push_in_pct_per_s": -1.21
+  "push_in_pct_per_s": -0.6
  }
 }

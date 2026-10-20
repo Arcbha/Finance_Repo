@@ -53,8 +53,8 @@
   },
   {
    "check": "One display size per frame",
-   "pass": false,
-   "observed": "2 frame(s), first 0.5s: ['₹20,676', 'Cr']",
+   "pass": true,
+   "observed": "0 frame(s)",
    "target": "≤ 1 size ≥ 140px"
   },
   {
