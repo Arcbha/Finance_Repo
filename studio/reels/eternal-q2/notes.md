@@ -30,6 +30,12 @@
 - B-roll ≈ 8.0 s / 29.5 s ≈ 27%. Reel-local shots ≈ 14 s ≈ 48%. Stock cards: HeadlineProof, FieldFigure, EndBrand (FieldFigure is the only one that ran in 2 of the last 3 reels).
 - Weak line: "says Motilal Oswal" / "says HDFC Securities" are attribution tails; at the voice pass they can be trimmed if the take runs long.
 
+## Critic loop 1 (audit/critic-1.md) — applied
+- B-roll on the dark-stores line is now 3 photos (dark-store slot / bag / Zomato rider) on dark · says · Securities, closing the 2.05 s gap from 14.24 s. No Blinkit dark-store interior ≥1200 px found (ITLN's Ranchi store visit has only a GIF; Reuters/Bloomberg not reachable), so the Blinkit handover photo fills the first slot.
+- The 250 count now starts on "hundred", after the photo dissolve (T7).
+- kot ticket width now fits its cue, up to the 817 px column, and wraps between words; it never clips.
+- Dhindsa cameo now enters on "engine" (≈1.4 s on screen); no ≥1200 px source found, so the Forbes India 1200×900 original is kept.
+
 ## Novelty (shots/)
 route-map (background) · pin-drop (texture) · kot (caption style) · OrderBill · WrongWayRider · ArrivingCard (shots). All are new to studio/novelty.json; none reuse spacex-earnings' orbit-deck / starlink-shells.
 
