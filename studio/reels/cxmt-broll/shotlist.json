@@ -210,5 +210,73 @@
    }
   }
  ],
- "basedOn": "cxmt-memory-shock"
+ "basedOn": "cxmt-memory-shock",
+ "theme": "launch",
+ "captions": {
+  "style": "play",
+  "ghosts": [
+   {
+    "word": "stock",
+    "band": true
+   }
+  ]
+ },
+ "moves": [
+  {
+   "kind": "push",
+   "at": "word:smaller",
+   "amt": 0.08,
+   "dur": 1.3
+  },
+  {
+   "kind": "punch",
+   "at": "word:stock",
+   "amt": 0.12
+  },
+  {
+   "kind": "pull",
+   "at": "word:fourth",
+   "amt": 0.15,
+   "dur": 0.8
+  }
+ ],
+ "broll": [
+  {
+   "kind": "cameo",
+   "at": "word:said",
+   "out": "word:lands-0.3",
+   "images": [
+    "assets/photo-huang-cutout.png"
+   ],
+   "tone": "color",
+   "name": "Jensen Huang",
+   "role": "CEO · NVIDIA",
+   "side": "left"
+  },
+  {
+   "kind": "cameo",
+   "at": "word:twelfth",
+   "out": "word:minus",
+   "images": [
+    "assets/photo-mehrotra-cutout.png"
+   ],
+   "tone": "color",
+   "name": "Sanjay Mehrotra",
+   "role": "CEO · Micron",
+   "side": "right"
+  },
+  {
+   "kind": "collage",
+   "at": [
+    "word:supplier",
+    "word:squeezes"
+   ],
+   "out": "word:squeezes+0.35",
+   "images": [
+    "assets/headline.png",
+    "assets/photo-kwak.jpg"
+   ],
+   "tone": "duo"
+  }
+ ]
 }

@@ -9,13 +9,13 @@
 - Previous versions: the original and camera used the CXMT layout (OpeningFigure → PhotoHero → Dock with a 4th tile → StatCard → NumberStack → EntityCard → SearchToChart → HeadlineProof). The ember/subtitle version stretched word play across the whole reel. The mix version was paper. All of them were a sequence of cards ("Discovery").
 - This version has no Dock, StatCard, NumberStack, EntityCard, SearchToChart or OpeningFigure. Six reel-local shots (`shots/*.js`) carry one physical metaphor from start to finish. HeadlineProof moves up to prove the "biggest ever" claim instead of the dates. The price beat becomes a stock-vs-market split inside the stock's own bar. The end pays off the open loop (your ticket drops into the retail window).
 - Look: ember theme (the previous reel, jio-ipo-camera, was noir), **plain** captions. The shots carry the reel, not the subtitles. 5 camera moves.
-- Pattern breaks: 0 s orange field → 2 s B-roll stack (Jio World Centre) → 4 s article → 6.4 s towers → 8.8 s whip + sliver → 11.2 s whip into the ticket → 14.3 s Ambani cameo → 16.6 s stamp slam → 17.4 s verdict → 21.7 s week → 26.4 s end.
+- Pattern breaks (with B-roll, once fetched): 0 s orange field → 2 s B-roll stack (Jio World Centre) → 4 s article → 6.4 s towers → 8.8 s whip + sliver → 11.2 s whip into the ticket → 14.3 s Ambani cameo → 16.6 s stamp slam → 17.4 s verdict → 21.7 s week → 26.4 s end.
 
 ## Shot per line
 | # | Line | Shot | Anchors |
 |---|---|---|---|
 | 1 | ₹30,213 Cr. | **LotWall**: the figure oversize (2.3×) on the burnt-orange field, counting, while thousands of lot tiles ripple out; it settles to fit on "rupees" | value word:30,213 · valueEnd end:rupees |
-| 2 | Jio Platforms goes public. | B-roll `stack` over LotWall: Jio World Centre ×3 | Jio · Platforms+0.3 · public, out India's |
+| 2 | Jio Platforms goes public. | LotWall continues: the Jio logo roundel + label land on "Jio", the "Going public" pill on "public" (B-roll stack of Jio World Centre ×3 pending the fetch) | subject word:Jio · public word:public |
 | 3 | India's biggest IPO, EVER. | HeadlineProof (focusPull): highlight "making it India's largest" in Mint's standfirst, tags "Fresh issue" / "No. 1 ever" | highlight word:biggest · tags IPO, EVER |
 | 4 | It breaks Hyundai's 2024 record. | **RecordTowers**: Hyundai tower (to scale, figures:HYUNDAI_IPO) with a dashed record line; Jio's tiles stack past it, the line greys and is struck on "record" | rise breaks · old Hyundai's · record 2024 · break record |
 | 5 | Yet it sells just 2.9% of Jio. | **Sliver** (signature) + whip on "Yet" | reveal sells · value just · valueEnd end:2.9 · sub Jio |
@@ -34,7 +34,8 @@ Dates on screen: Mon 19 to Fri 23 Oct 2026 (19 Oct 2026 is a Monday), anchors 19
 
 ## B-roll / assets
 - Stack: Commons "Jio World Centre, Mumbai.jpg", "Jio World Centre seen from Gate 11 entrance.jpg", "Dhirubhai Ambani Square, Mumbai.jpg" (all 4000×3000, via --photo-url). Cameo: Commons "Mukesh Ambani Receives CNBC India Business Award, 2007.jpg" (2790×1829, cutout). The Wikidata P18 "Mukesh Ambani.jpg" is only 268×355, so it fails P4.
-- Fetch status: see the Phase B report. upload.wikimedia.org returned HTTP 429 (retry after 600 s) during this session.
+- **Fetch failed:** upload.wikimedia.org returned HTTP 429 ("retry after 600 s") on all 4 photos across 4 spaced attempts (17:00–17:50). Planned without them: `shotlist.json` has `broll: []`. LotWall carries line 2 itself (the Jio logo roundel on "Jio", a "Going public" pill on "public"), and LotTicket's dashed "reserved" outline carries the R-I-L beat. The B-roll version is saved as `shotlist.broll.json` (stack + Ambani cameo). Once `python3 engine/assets.py jio-ipo-netflix` succeeds, check that the file names match (`photo-<id>.jpg`, cutout name) and copy it over shotlist.json.
+- Jio logo: logo-jio.svg/png from the first jio-ipo fetch (sha256 matches). Its sources.json entries were restored by hand after a failed re-run had dropped them.
 - Reliance Industries logo: no SVG or ≥800 px logo exists on Wikidata or ril.com, so it was dropped (not needed).
 
 ## Engine notes for Claude Code

@@ -62,8 +62,8 @@ E.shot('MoveSplit', ctx => {
       E.blurIn(n1, t, at.bar1 - 0.1, .3, 10); E.blurIn(n2, t, at.bar2 - 0.1, .3, 10);
       E.blurIn(f1, t, at.bar1End - 0.25, .3, 10); f1.textContent = E.figAny(s1, E.eOut(E.P(t, at.bar1, at.bar1End)));
       E.blurIn(f2, t, at.bar2End - 0.25, .3, 10); f2.textContent = E.figAny(s2, E.eOut(E.P(t, at.bar2, at.bar2End)));
-      E.blurIn(v1, t, at.verdict + 0.05, .3, 10); E.blurIn(v2, t, at.verdict + 0.3, .3, 10);
-      E.css(b1, { transform: `scaleY(${vd})`, transformOrigin: 'top' }); E.css(b2, { transform: `scaleY(${E.eOut(E.P(t, at.verdict + 0.25, at.verdict + 0.6))})`, transformOrigin: 'top' });
+      E.blurIn(v1, t, at.verdict + 0.05, .3, 10); E.blurIn(v2, t, at.verdict + 0.12, .26, 10);
+      E.css(b1, { transform: `scaleY(${vd})`, transformOrigin: 'top' }); E.css(b2, { transform: `scaleY(${E.eOut(E.P(t, at.verdict + 0.1, at.verdict + 0.4))})`, transformOrigin: 'top' });
       const inn = E.eOut(E.P(t, T, T + 0.35)), out = E.P(t, N, N + 0.42);
       E.css(layer, { opacity: inn * (1 - out), filter: `blur(${(1 - inn) * 14 + out * 16}px)` });
     },

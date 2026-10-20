@@ -84,9 +84,11 @@
  "moves": [
   {
    "kind": "punch",
-   "at": 5.351,
-   "amt": 0.12,
-   "dur": 0.9
+   "at": 7.942,
+   "amt": 0.08,
+   "dur": 0.9,
+   "x": 478,
+   "y": 800
   },
   {
    "kind": "whip",
@@ -139,12 +141,16 @@
       "https://theprint.in/economy/jio-platforms-sets-ipo-price-band-at-rs-1065-1119-targets-to-raise-record-rs-30213-cr/3071966/",
       "https://www.outlookmoney.com/invest/jio-platforms-ipo-price-band-dates-valuation-lot-size"
      ]
-    }
+    },
+    "logo": "assets/logo-jio.png",
+    "tag": "Going public"
    },
    "at": {
     "in": 0.0,
     "value": 0.35,
-    "valueEnd": 1.536
+    "valueEnd": 1.536,
+    "subject": 1.991,
+    "public": 3.232
    }
   },
   {

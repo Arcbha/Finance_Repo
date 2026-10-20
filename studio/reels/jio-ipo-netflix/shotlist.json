@@ -41,12 +41,16 @@
    "type": "LotWall",
    "props": {
     "subject": "Jio Platforms IPO",
-    "value": "figures:JIO_ISSUE"
+    "value": "figures:JIO_ISSUE",
+    "logo": "assets/logo-jio.png",
+    "tag": "Going public"
    },
    "anchors": {
     "in": "t:0",
     "value": "word:30,213",
-    "valueEnd": "end:rupees"
+    "valueEnd": "end:rupees",
+    "subject": "word:Jio",
+    "public": "word:public"
    }
   },
   {
