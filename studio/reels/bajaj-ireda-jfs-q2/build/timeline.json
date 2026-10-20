@@ -1,0 +1,1054 @@
+{
+ "slug": "bajaj-ireda-jfs-q2",
+ "duration": 33.874,
+ "voiceEnd": 32.094,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "push",
+   "at": 7.382,
+   "amt": 0.06,
+   "dur": 1.4
+  },
+  {
+   "kind": "whip",
+   "at": 21.082,
+   "amt": 0.3,
+   "dur": 0.0
+  },
+  {
+   "kind": "pull",
+   "at": 25.12,
+   "amt": 0.15,
+   "dur": 1.0
+  },
+  {
+   "kind": "inset",
+   "at": 27.22,
+   "amt": 0.12,
+   "dur": 1.2
+  },
+  {
+   "kind": "punch",
+   "at": 31.749,
+   "amt": 0.1,
+   "dur": 0.5
+  },
+  {
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 4.267,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 10.788,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 13.192,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 15.231,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 17.433,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.503,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 24.469,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.01,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 31.092,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "cameo",
+   "at": [
+    0.409
+   ],
+   "out": 2.212,
+   "images": [
+    "assets/photo-ambani-davos.jpg"
+   ],
+   "tone": "color",
+   "name": "Mukesh Ambani",
+   "role": "Reliance · JFS was spun out of it",
+   "side": "left",
+   "y": 1180
+  },
+  {
+   "kind": "full",
+   "at": [
+    6.623
+   ],
+   "out": 8.847,
+   "images": [
+    "assets/photo-banyan-roots.jpg"
+   ],
+   "tone": "color",
+   "name": "Roots",
+   "role": "the part you don't see"
+  },
+  {
+   "kind": "full",
+   "at": [
+    10.448
+   ],
+   "out": 11.6,
+   "images": [
+    "assets/photo-sanjiv-wef.jpg"
+   ],
+   "tone": "color",
+   "name": "Sanjiv Bajaj",
+   "role": "Chairman, Bajaj Finserv"
+  },
+  {
+   "kind": "full",
+   "at": [
+    14.85
+   ],
+   "out": 16.114,
+   "images": [
+    "assets/photo-solar-gujarat.jpg"
+   ],
+   "tone": "color",
+   "name": "IREDA",
+   "role": "lends to solar and wind"
+  },
+  {
+   "kind": "full",
+   "at": [
+    21.082
+   ],
+   "out": 22.301,
+   "images": [
+    "assets/photo-bkc-night.jpg"
+   ],
+   "tone": "color",
+   "name": "Bandra Kurla Complex",
+   "role": "home of the NSE"
+  },
+  {
+   "kind": "full",
+   "at": [
+    28.81
+   ],
+   "out": 30.992,
+   "images": [
+    "assets/photo-ravan-dahan.jpg"
+   ],
+   "tone": "color",
+   "name": "Dussehra",
+   "role": "Tuesday 20 Oct · NSE shut"
+  }
+ ],
+ "localShots": [
+  "DoorFrame",
+  "Orchard",
+  "Taproot",
+  "VerdictDay"
+ ],
+ "localFiles": [
+  "DoorFrame",
+  "Orchard",
+  "Taproot",
+  "VerdictDay",
+  "soil-section",
+  "sprout"
+ ],
+ "background": "soil-section",
+ "novelty": [
+  {
+   "id": "soil-section",
+   "kind": "background",
+   "what": "the reel sits in a geological cross-section: wavy strata drift up as if the camera sinks, specks and pebbles ride the bands, lime root hairs creep down from the top edge with the reel's progress"
+  },
+  {
+   "id": "caption-sprout",
+   "kind": "caption",
+   "what": "a lime soil hairline under the cue; each word grows up out of it on its spoken time, the emphasised word unfurls a leaf"
+  },
+  {
+   "id": "taproot",
+   "kind": "shot",
+   "what": "hook as a cross-section of one company: lending book = a lime taproot that drills to last year's dashed depth, then races 2.5x past it as +154% counts; profit = a stem that shrinks and a fruit that turns red as -51% counts"
+  },
+  {
+   "id": "orchard",
+   "kind": "shot",
+   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline (root = loan book, fruit = profit); trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
+  },
+  {
+   "id": "door-frame",
+   "kind": "shot",
+   "what": "price verdict as pencil height-marks on a door frame: the benchmark's mark climbs while it counts, the three stocks get their marks, a dashed line from the tallest shades the gap under it"
+  },
+  {
+   "id": "verdict-day",
+   "kind": "shot",
+   "what": "open loop as a three-day planner: Monday ticked, Tuesday struck through for the holiday, Wednesday lights in the accent field and the pending names drop into it with pulsing dots"
+  }
+ ],
+ "shots": [
+  {
+   "type": "Taproot",
+   "in": null,
+   "props": {
+    "name": "Jio Financial",
+    "root": {
+     "value": 154,
+     "unit": "%",
+     "basis": "YoY",
+     "note": "lending AUM (Jio Credit gross AUM ₹37,320 Cr, +153.7%)",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+      "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/"
+     ]
+    },
+    "fruit": {
+     "value": -51,
+     "unit": "%",
+     "basis": "YoY",
+     "note": "−51.1%",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+      "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/",
+      "https://upstox.com/news/market-news/earnings/jio-financial-services-q2-fy-27-net-profit-declines-51-as-total-expenses-jump-to-1-166-crore-yo-y/article-201938/"
+     ]
+    },
+    "rootLabel": "Lending book",
+    "fruitLabel": "Profit"
+   },
+   "at": {
+    "in": 0.0,
+    "root": 2.362,
+    "rootEnd": 4.004,
+    "fruit": 5.309,
+    "fruitEnd": 6.358
+   }
+  },
+  {
+   "type": "Orchard",
+   "in": null,
+   "props": {
+    "trees": [
+     {
+      "name": "Bajaj Finance",
+      "root": {
+       "value": 26,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "AUM ₹5,84,624 Cr vs ₹4.62 lakh Cr",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+        "https://upstox.com/news/market-news/earnings/bajaj-finance-q2-results-profit-soars-29-yo-y-to-6-367-crore-nii-grows-to-13-335-crore-check-numbers/article-202104/"
+       ]
+      },
+      "fruit": {
+       "value": 29,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "28.7% exact",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+        "https://upstox.com/news/market-news/earnings/bajaj-finance-q2-results-profit-soars-29-yo-y-to-6-367-crore-nii-grows-to-13-335-crore-check-numbers/article-202104/"
+       ]
+      }
+     },
+     {
+      "name": "IREDA",
+      "root": {
+       "value": 15,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "loan book ₹93,961.30 Cr vs ₹82,012.15 Cr = +14.57%",
+       "sources": [
+        "https://indianmasterminds.com/news/ireda-q2-fy27-results-net-profit-loan-book-september-2026-243965/",
+        "https://scanx.trade/stock-market-news/companies/ireda-q2fy27-results-net-profit-up-1-yoy-554-crore/53964733"
+       ]
+      },
+      "fruit": {
+       "value": 1,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "554.26/549.00 = +0.96%",
+       "sources": [
+        "https://indianmasterminds.com/news/ireda-q2-fy27-results-net-profit-loan-book-september-2026-243965/",
+        "https://scanx.trade/stock-market-news/companies/ireda-q2fy27-results-net-profit-up-1-yoy-554-crore/53964733"
+       ]
+      }
+     },
+     {
+      "name": "Jio Financial",
+      "root": {
+       "value": 154,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "lending AUM (Jio Credit gross AUM ₹37,320 Cr, +153.7%)",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+        "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/"
+       ]
+      },
+      "fruit": {
+       "value": -51,
+       "unit": "%",
+       "basis": "YoY",
+       "note": "−51.1%",
+       "sources": [
+        "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+        "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/",
+        "https://upstox.com/news/market-news/earnings/jio-financial-services-q2-fy-27-net-profit-declines-51-as-total-expenses-jump-to-1-166-crore-yo-y/article-201938/"
+       ]
+      }
+     }
+    ],
+    "rootLabel": "loan book",
+    "fruitLabel": "profit"
+   },
+   "at": {
+    "in": 8.797,
+    "fruitKey": 9.897,
+    "focus": [
+     10.788,
+     15.231,
+     19.503
+    ],
+    "roots": [
+     11.691,
+     16.134
+    ],
+    "rootsEnd": [
+     12.909,
+     17.116
+    ],
+    "fruits": [
+     13.584,
+     18.269
+    ],
+    "fruitsEnd": [
+     14.77,
+     18.987
+    ],
+    "plunge": 19.882,
+    "plungeEnd": 20.479
+   }
+  },
+  {
+   "type": "DoorFrame",
+   "in": null,
+   "props": {
+    "title": "Results week · 14 → 19 Oct close",
+    "bench": {
+     "label": "Nifty 50",
+     "s": {
+      "symbol": "Nifty 50",
+      "first": 22622.7,
+      "last": 22888.95,
+      "firstDate": "2026-10-14",
+      "lastDate": "2026-10-19",
+      "pct": 1.1769,
+      "currency": "INR"
+     }
+    },
+    "marks": [
+     {
+      "label": "Bajaj Fin",
+      "s": {
+       "symbol": "Bajaj Finance",
+       "first": 957.0,
+       "last": 957.35,
+       "firstDate": "2026-10-14",
+       "lastDate": "2026-10-19",
+       "pct": 0.0366,
+       "currency": "INR"
+      }
+     },
+     {
+      "label": "IREDA",
+      "s": {
+       "symbol": "IREDA",
+       "first": 108.47,
+       "last": 106.54,
+       "firstDate": "2026-10-14",
+       "lastDate": "2026-10-19",
+       "pct": -1.7793,
+       "currency": "INR"
+      }
+     },
+     {
+      "label": "Jio Fin",
+      "s": {
+       "symbol": "Jio Financial",
+       "first": 219.0,
+       "last": 214.0,
+       "firstDate": "2026-10-14",
+       "lastDate": "2026-10-19",
+       "pct": -2.2831,
+       "currency": "INR"
+      }
+     }
+    ]
+   },
+   "at": {
+    "in": 22.051,
+    "bench": 22.736,
+    "benchEnd": 24.106,
+    "marks": [
+     24.469,
+     24.689,
+     24.728
+    ],
+    "verdict": 25.12
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     72,
+     392,
+     680,
+     56
+    ],
+    "tags": [
+     "Mon 19 Oct",
+     "After market"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-sanjiv-bajaj-cutout.png",
+      "name": "Sanjiv Bajaj",
+      "role": "Bajaj Finserv"
+     }
+    ],
+    "imageW": 1408,
+    "imageH": 504
+   },
+   "at": {
+    "in": 26.028,
+    "faces": [
+     26.278
+    ],
+    "tags": [
+     27.81,
+     28.268
+    ],
+    "highlight": 27.22
+   }
+  },
+  {
+   "type": "VerdictDay",
+   "in": null,
+   "props": {
+    "days": [
+     {
+      "d": "Mon 19",
+      "note": "Bajaj, IREDA report after the bell",
+      "state": "done"
+     },
+     {
+      "d": "Tue 20",
+      "note": "Dussehra · NSE shut",
+      "state": "shut"
+     },
+     {
+      "d": "Wed 21",
+      "note": "First trade on the results",
+      "state": "next"
+     }
+    ],
+    "players": [
+     "Bajaj Finance",
+     "IREDA"
+    ]
+   },
+   "at": {
+    "in": 28.71,
+    "shut": 29.6,
+    "next": 31.092,
+    "votes": 31.749
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 32.174
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Jio Financial's lending grew 154%.",
+   "out": 4.267,
+   "words": [
+    {
+     "t": "Jio",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Financial's",
+     "k": "",
+     "sp": true,
+     "at": 0.609
+    },
+    {
+     "t": "lending",
+     "k": "",
+     "sp": true,
+     "at": 1.332
+    },
+    {
+     "t": "grew",
+     "k": "",
+     "sp": true,
+     "at": 1.856
+    },
+    {
+     "t": "154%.",
+     "k": "",
+     "sp": false,
+     "at": 2.886
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 4.267,
+   "text": "Its profit *_fell* 51%.",
+   "out": 7.123,
+   "words": [
+    {
+     "t": "Its",
+     "k": "",
+     "sp": true,
+     "at": 4.267
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 4.526
+    },
+    {
+     "t": "fell",
+     "k": "_",
+     "sp": true,
+     "at": 4.984
+    },
+    {
+     "t": "51%.",
+     "k": "",
+     "sp": false,
+     "at": 5.899
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 7.123,
+   "text": "The loan book is the *root*.",
+   "out": 9.06,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 7.123
+    },
+    {
+     "t": "loan",
+     "k": "",
+     "sp": true,
+     "at": 7.382
+    },
+    {
+     "t": "book",
+     "k": "",
+     "sp": true,
+     "at": 7.708
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 8.033
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 8.226
+    },
+    {
+     "t": "root.",
+     "k": "a",
+     "sp": false,
+     "at": 8.484
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 9.06,
+   "text": "Profit, the *fruit*.",
+   "out": 10.788,
+   "words": [
+    {
+     "t": "Profit,",
+     "k": "",
+     "sp": true,
+     "at": 9.06
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 9.638
+    },
+    {
+     "t": "fruit.",
+     "k": "a",
+     "sp": false,
+     "at": 9.897
+    }
+   ],
+   "style": "sprout"
+  },
+  {
+   "in": 10.788,
+   "text": "Bajaj: roots 26%,",
+   "out": 13.192,
+   "words": [
+    {
+     "t": "Bajaj:",
+     "k": "",
+     "sp": true,
+     "at": 10.788
+    },
+    {
+     "t": "roots",
+     "k": "",
+     "sp": true,
+     "at": 11.3
+    },
+    {
+     "t": "26%,",
+     "k": "",
+     "sp": false,
+     "at": 12.348
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 13.192,
+   "text": "fruit 29%.",
+   "out": 15.231,
+   "words": [
+    {
+     "t": "fruit",
+     "k": "",
+     "sp": true,
+     "at": 13.192
+    },
+    {
+     "t": "29%.",
+     "k": "",
+     "sp": false,
+     "at": 14.307
+    }
+   ],
+   "style": "sprout"
+  },
+  {
+   "in": 15.231,
+   "text": "IREDA: roots 15%.",
+   "out": 17.433,
+   "words": [
+    {
+     "t": "IREDA:",
+     "k": "",
+     "sp": true,
+     "at": 15.231
+    },
+    {
+     "t": "roots",
+     "k": "",
+     "sp": true,
+     "at": 15.743
+    },
+    {
+     "t": "15%.",
+     "k": "",
+     "sp": false,
+     "at": 16.658
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 17.433,
+   "text": "Fruit, *just* 1%.",
+   "out": 19.503,
+   "words": [
+    {
+     "t": "Fruit,",
+     "k": "",
+     "sp": true,
+     "at": 17.433
+    },
+    {
+     "t": "just",
+     "k": "a",
+     "sp": true,
+     "at": 17.944
+    },
+    {
+     "t": "1%.",
+     "k": "",
+     "sp": false,
+     "at": 18.528
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 19.503,
+   "text": "Jio: all *roots*.",
+   "out": 21.182,
+   "words": [
+    {
+     "t": "Jio:",
+     "k": "",
+     "sp": true,
+     "at": 19.503
+    },
+    {
+     "t": "all",
+     "k": "",
+     "sp": true,
+     "at": 19.882
+    },
+    {
+     "t": "roots.",
+     "k": "a",
+     "sp": false,
+     "at": 20.14
+    }
+   ],
+   "style": "sprout"
+  },
+  {
+   "in": 21.182,
+   "text": "Results week: Nifty *^up* 1.2%.",
+   "out": 24.469,
+   "words": [
+    {
+     "t": "Results",
+     "k": "",
+     "sp": true,
+     "at": 21.182
+    },
+    {
+     "t": "week:",
+     "k": "",
+     "sp": true,
+     "at": 21.706
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 22.151
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 22.543
+    },
+    {
+     "t": "1.2%.",
+     "k": "",
+     "sp": false,
+     "at": 23.386
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 24.469,
+   "text": "All three *_lagged*.",
+   "out": 26.178,
+   "words": [
+    {
+     "t": "All",
+     "k": "",
+     "sp": true,
+     "at": 24.469
+    },
+    {
+     "t": "three",
+     "k": "",
+     "sp": true,
+     "at": 24.728
+    },
+    {
+     "t": "lagged.",
+     "k": "_",
+     "sp": false,
+     "at": 25.12
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 26.178,
+   "text": "Bajaj and IREDA reported Monday night.",
+   "out": 29.01,
+   "words": [
+    {
+     "t": "Bajaj",
+     "k": "",
+     "sp": true,
+     "at": 26.178
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 26.569
+    },
+    {
+     "t": "IREDA",
+     "k": "",
+     "sp": true,
+     "at": 26.828
+    },
+    {
+     "t": "reported",
+     "k": "",
+     "sp": true,
+     "at": 27.22
+    },
+    {
+     "t": "Monday",
+     "k": "",
+     "sp": true,
+     "at": 27.81
+    },
+    {
+     "t": "night.",
+     "k": "",
+     "sp": false,
+     "at": 28.268
+    }
+   ],
+   "style": "chips"
+  },
+  {
+   "in": 29.01,
+   "text": "Dussehra shut the market.",
+   "out": 31.092,
+   "words": [
+    {
+     "t": "Dussehra",
+     "k": "",
+     "sp": true,
+     "at": 29.01
+    },
+    {
+     "t": "shut",
+     "k": "",
+     "sp": true,
+     "at": 29.6
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 29.925
+    },
+    {
+     "t": "market.",
+     "k": "",
+     "sp": false,
+     "at": 30.184
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 31.092,
+   "text": "*Wednesday* votes.",
+   "out": 32.574,
+   "words": [
+    {
+     "t": "Wednesday",
+     "k": "a",
+     "sp": true,
+     "at": 31.092
+    },
+    {
+     "t": "votes.",
+     "k": "",
+     "sp": false,
+     "at": 31.749
+    }
+   ],
+   "style": "sprout"
+  }
+ ]
+}

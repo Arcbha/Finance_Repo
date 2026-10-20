@@ -21,6 +21,12 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 | spacex-earnings | **visual final, editor: "much better"** | PASS / PASS | 60% own shots, 8 new devices. Known glitch 9.9–10.1 s (T7) — fix on the voice pass. Next: `/reel spacex-earnings voice` when the editor says so |
 | eternal-q2 | **visual final** (estimated timings) | PASS / PASS (loop 2) | reel as a delivery order (paper theme); 6 new devices, 48% own shots, 27% B-roll, gap 1.44 s. Next: editor's verdict, then `/reel eternal-q2 voice` |
 
+| bajaj-ireda-jfs-q2 | visual preview, audit PASS | PASS / critic loop 1 running | lenders as plants (loan book = root, profit = fruit), noir, 6 new devices, 87% own shots, 31% B-roll |
+
+## Tokens and model plan
+- `python3 engine/tokens.py` → `studio/TOKENS.md` (per reel / agent / area / model). Run at the end of every reel.
+- `studio/ROADMAP-models.md`: areas Visuals → Script → VO → SFX, one at a time: Opus sets the bar → write the system → shadow run with a cheaper model → hand over. Step 0 (one reel per chat, split director, digest brief, critic scores) starts with the next reel.
+
 ## Open items
 - Phone token: needs Finance_Repo in Repository access (Contents RW, Actions R) — editor to fix on github.com.
 - Engine: style-audit figure check doesn't cover reel-local shots yet (critic checks by eye).

@@ -1,0 +1,341 @@
+{
+ "slug": "bajaj-ireda-jfs-q2",
+ "theme": "noir",
+ "background": "soil-section",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ],
+  "cues": {
+   "0": "karaoke",
+   "1": "serif",
+   "2": "wipe",
+   "3": "sprout",
+   "4": "wipe",
+   "5": "sprout",
+   "6": "wipe",
+   "7": "serif",
+   "8": "sprout",
+   "9": "karaoke",
+   "10": "serif",
+   "11": "chips",
+   "12": "wipe",
+   "13": "sprout"
+  }
+ },
+ "moves": [
+  {
+   "kind": "push",
+   "at": "word:loan",
+   "amt": 0.06,
+   "dur": 1.4
+  },
+  {
+   "kind": "whip",
+   "at": "word:Results-0.1",
+   "amt": 0.3
+  },
+  {
+   "kind": "pull",
+   "at": "word:lagged",
+   "amt": 0.15,
+   "dur": 1.0
+  },
+  {
+   "kind": "inset",
+   "at": "word:reported",
+   "amt": 0.12,
+   "dur": 1.2
+  },
+  {
+   "kind": "punch",
+   "at": "word:votes",
+   "amt": 0.1,
+   "dur": 0.5
+  }
+ ],
+ "broll": [
+  {
+   "kind": "cameo",
+   "at": "word:Financial's-0.2",
+   "out": "word:hundred-0.15",
+   "images": [
+    "assets/photo-ambani-davos.jpg"
+   ],
+   "name": "Mukesh Ambani",
+   "role": "Reliance · JFS was spun out of it",
+   "side": "left",
+   "y": 1180,
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "word:The-0.5",
+   "out": "word:fruit-1.05",
+   "images": [
+    "assets/photo-banyan-roots.jpg"
+   ],
+   "tone": "color",
+   "name": "Roots",
+   "role": "the part you don't see"
+  },
+  {
+   "kind": "full",
+   "at": "word:Bajaj-0.34",
+   "out": "word:roots+0.3",
+   "images": [
+    "assets/photo-sanjiv-wef.jpg"
+   ],
+   "tone": "color",
+   "name": "Sanjiv Bajaj",
+   "role": "Chairman, Bajaj Finserv"
+  },
+  {
+   "kind": "full",
+   "at": "end:twenty-nine+0.63",
+   "out": "word:fifteen-0.02",
+   "images": [
+    "assets/photo-solar-gujarat.jpg"
+   ],
+   "tone": "color",
+   "name": "IREDA",
+   "role": "lends to solar and wind"
+  },
+  {
+   "kind": "full",
+   "at": "word:Results-0.1",
+   "out": "word:Nifty+0.15",
+   "images": [
+    "assets/photo-bkc-night.jpg"
+   ],
+   "tone": "color",
+   "name": "Bandra Kurla Complex",
+   "role": "home of the NSE"
+  },
+  {
+   "kind": "full",
+   "at": "word:Dussehra-0.2",
+   "out": "word:Wednesday-0.1",
+   "images": [
+    "assets/photo-ravan-dahan.jpg"
+   ],
+   "tone": "color",
+   "name": "Dussehra",
+   "role": "Tuesday 20 Oct · NSE shut"
+  }
+ ],
+ "shots": [
+  {
+   "type": "Taproot",
+   "props": {
+    "name": "Jio Financial",
+    "root": "figures:JFS_BOOK_GROWTH",
+    "fruit": "figures:JFS_PAT_GROWTH",
+    "rootLabel": "Lending book",
+    "fruitLabel": "Profit"
+   },
+   "anchors": {
+    "in": "t:0",
+    "root": "word:hundred",
+    "rootEnd": "end:percent",
+    "fruit": "word:fifty-one",
+    "fruitEnd": "end:fifty-one+0.53"
+   }
+  },
+  {
+   "type": "Orchard",
+   "props": {
+    "trees": [
+     {
+      "name": "Bajaj Finance",
+      "root": "figures:BAF_AUM_GROWTH",
+      "fruit": "figures:BAF_PAT_GROWTH"
+     },
+     {
+      "name": "IREDA",
+      "root": "figures:IREDA_BOOK_GROWTH",
+      "fruit": "figures:IREDA_PAT_GROWTH"
+     },
+     {
+      "name": "Jio Financial",
+      "root": "figures:JFS_BOOK_GROWTH",
+      "fruit": "figures:JFS_PAT_GROWTH"
+     }
+    ],
+    "rootLabel": "loan book",
+    "fruitLabel": "profit"
+   },
+   "anchors": {
+    "in": "word:fruit-1.1",
+    "fruitKey": "word:fruit",
+    "focus": [
+     "word:Bajaj",
+     "word:I-REDA",
+     "word:Jio"
+    ],
+    "roots": [
+     "word:twenty-six",
+     "word:fifteen"
+    ],
+    "rootsEnd": [
+     "end:twenty-six+0.64",
+     "end:fifteen+0.52"
+    ],
+    "fruits": [
+     "word:twenty-nine",
+     "word:one"
+    ],
+    "fruitsEnd": [
+     "end:twenty-nine+0.55",
+     "end:one+0.49"
+    ],
+    "plunge": "word:all",
+    "plungeEnd": "end:all+0.37"
+   }
+  },
+  {
+   "type": "DoorFrame",
+   "props": {
+    "title": "Results week · 14 → 19 Oct close",
+    "bench": {
+     "label": "Nifty 50",
+     "s": "prices:^NSEI"
+    },
+    "marks": [
+     {
+      "label": "Bajaj Fin",
+      "s": "prices:BAJFINANCE"
+     },
+     {
+      "label": "IREDA",
+      "s": "prices:IREDA"
+     },
+     {
+      "label": "Jio Fin",
+      "s": "prices:JIOFIN"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Nifty-0.1",
+    "bench": "word:one",
+    "benchEnd": "end:percent",
+    "marks": [
+     "word:All",
+     "word:All+0.22",
+     "word:three"
+    ],
+    "verdict": "word:lagged"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     72,
+     392,
+     680,
+     56
+    ],
+    "tags": [
+     "Mon 19 Oct",
+     "After market"
+    ],
+    "source": "Mint · 20 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-sanjiv-bajaj-cutout.png",
+      "name": "Sanjiv Bajaj",
+      "role": "Bajaj Finserv"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Bajaj-0.15",
+    "faces": [
+     "word:Bajaj+0.1"
+    ],
+    "tags": "words:Monday,night",
+    "highlight": "word:reported"
+   }
+  },
+  {
+   "type": "VerdictDay",
+   "props": {
+    "days": [
+     {
+      "d": "Mon 19",
+      "note": "Bajaj, IREDA report after the bell",
+      "state": "done"
+     },
+     {
+      "d": "Tue 20",
+      "note": "Dussehra · NSE shut",
+      "state": "shut"
+     },
+     {
+      "d": "Wed 21",
+      "note": "First trade on the results",
+      "state": "next"
+     }
+    ],
+    "players": [
+     "Bajaj Finance",
+     "IREDA"
+    ]
+   },
+   "anchors": {
+    "in": "word:Dussehra-0.3",
+    "shut": "word:shut",
+    "next": "word:Wednesday",
+    "votes": "word:votes"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:votes+0.08"
+   }
+  }
+ ],
+ "novelty": [
+  {
+   "id": "soil-section",
+   "kind": "background",
+   "what": "the reel sits in a geological cross-section: wavy strata drift up as if the camera sinks, specks and pebbles ride the bands, lime root hairs creep down from the top edge with the reel's progress"
+  },
+  {
+   "id": "caption-sprout",
+   "kind": "caption",
+   "what": "a lime soil hairline under the cue; each word grows up out of it on its spoken time, the emphasised word unfurls a leaf"
+  },
+  {
+   "id": "taproot",
+   "kind": "shot",
+   "what": "hook as a cross-section of one company: lending book = a lime taproot that drills to last year's dashed depth, then races 2.5x past it as +154% counts; profit = a stem that shrinks and a fruit that turns red as -51% counts"
+  },
+  {
+   "id": "orchard",
+   "kind": "shot",
+   "what": "signature: three lenders as three plants on one ground line, each drawn against last year's dashed outline (root = loan book, fruit = profit); trees take turns on the voice, the last one's root plunges out of the frame as the camera pulls back"
+  },
+  {
+   "id": "door-frame",
+   "kind": "shot",
+   "what": "price verdict as pencil height-marks on a door frame: the benchmark's mark climbs while it counts, the three stocks get their marks, a dashed line from the tallest shades the gap under it"
+  },
+  {
+   "id": "verdict-day",
+   "kind": "shot",
+   "what": "open loop as a three-day planner: Monday ticked, Tuesday struck through for the holiday, Wednesday lights in the accent field and the pending names drop into it with pulsing dots"
+  }
+ ]
+}

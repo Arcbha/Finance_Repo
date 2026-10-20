@@ -1,0 +1,232 @@
+{
+ "currency": "INR",
+ "window": {
+  "from": "2026-10-14",
+  "to": "2026-10-19",
+  "basis": "results week: last close before JFS results (15 Oct) to last close before the article (20 Oct = Dussehra, NSE shut). Bajaj Finance and IREDA reported after the 19 Oct close — their reaction is not in this window."
+ },
+ "series": {
+  "BAJFINANCE": {
+   "display": "Bajaj Finance",
+   "symbol": "BAJFINANCE.NS",
+   "points": [
+    {
+     "date": "2026-10-14",
+     "close": 957.0
+    },
+    {
+     "date": "2026-10-19",
+     "close": 957.35
+    }
+   ]
+  },
+  "IREDA": {
+   "display": "IREDA",
+   "symbol": "IREDA.NS",
+   "points": [
+    {
+     "date": "2026-10-14",
+     "close": 108.47
+    },
+    {
+     "date": "2026-10-19",
+     "close": 106.54
+    }
+   ]
+  },
+  "JIOFIN": {
+   "display": "Jio Financial",
+   "symbol": "JIOFIN.NS",
+   "points": [
+    {
+     "date": "2026-10-14",
+     "close": 219.0
+    },
+    {
+     "date": "2026-10-19",
+     "close": 214.0
+    }
+   ]
+  },
+  "^NSEI": {
+   "display": "Nifty 50",
+   "symbol": "^NSEI",
+   "points": [
+    {
+     "date": "2026-10-14",
+     "close": 22622.7
+    },
+    {
+     "date": "2026-10-19",
+     "close": 22888.95
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "BAJFINANCE",
+   "date": "2026-10-14",
+   "nse": 957.0,
+   "yahoo": 957.0,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/BAJFINANCE.NS"
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "date": "2026-10-19",
+   "nse": 957.35,
+   "yahoo": 957.35,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/BAJFINANCE.NS"
+  },
+  {
+   "symbol": "IREDA",
+   "date": "2026-10-14",
+   "nse": 108.47,
+   "yahoo": 108.47,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/IREDA.NS"
+  },
+  {
+   "symbol": "IREDA",
+   "date": "2026-10-19",
+   "nse": 106.54,
+   "yahoo": 106.54,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/IREDA.NS"
+  },
+  {
+   "symbol": "JIOFIN",
+   "date": "2026-10-14",
+   "nse": 219.0,
+   "yahoo": 219.0,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/JIOFIN.NS"
+  },
+  {
+   "symbol": "JIOFIN",
+   "date": "2026-10-19",
+   "nse": 214.0,
+   "yahoo": 214.0,
+   "nseSource": "nseindia.com /api/historicalOR/generateSecurityWiseHistoricalData (EQ)",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/JIOFIN.NS"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-14",
+   "nse": 22622.7,
+   "yahoo": 22622.7,
+   "nseSource": "nseindia.com /api/historicalOR/indicesHistory NIFTY 50",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-19",
+   "nse": 22888.95,
+   "yahoo": 22888.95,
+   "nseSource": "nseindia.com /api/historicalOR/indicesHistory NIFTY 50",
+   "yahooSource": "query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  }
+ ],
+ "figures": {
+  "BAF_PAT": {
+   "value": 6367,
+   "prev": 4948,
+   "unit": "Cr",
+   "currency": "INR",
+   "basis": "YoY",
+   "note": "Q2 FY27 consolidated PAT (₹6,366.57 Cr vs ₹4,947.76 Cr)",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://upstox.com/news/market-news/earnings/bajaj-finance-q2-results-profit-soars-29-yo-y-to-6-367-crore-nii-grows-to-13-335-crore-check-numbers/article-202104/"
+   ]
+  },
+  "BAF_PAT_GROWTH": {
+   "value": 29,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "28.7% exact",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://upstox.com/news/market-news/earnings/bajaj-finance-q2-results-profit-soars-29-yo-y-to-6-367-crore-nii-grows-to-13-335-crore-check-numbers/article-202104/"
+   ]
+  },
+  "BAF_AUM_GROWTH": {
+   "value": 26,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "AUM ₹5,84,624 Cr vs ₹4.62 lakh Cr",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://upstox.com/news/market-news/earnings/bajaj-finance-q2-results-profit-soars-29-yo-y-to-6-367-crore-nii-grows-to-13-335-crore-check-numbers/article-202104/"
+   ]
+  },
+  "IREDA_PAT_Q2": {
+   "value": 554.26,
+   "prev": 549.0,
+   "unit": "Cr",
+   "currency": "INR",
+   "dp": 0,
+   "basis": "YoY",
+   "note": "Q2 FY27 standalone PAT. Mint's '₹891.75 Cr … from ₹95.68 Cr' is H1 (₹891.75 Cr vs ₹795.68 Cr, +12.1%) with a typo",
+   "sources": [
+    "https://indianmasterminds.com/news/ireda-q2-fy27-results-net-profit-loan-book-september-2026-243965/",
+    "https://scanx.trade/stock-market-news/companies/ireda-q2fy27-results-net-profit-up-1-yoy-554-crore/53964733"
+   ]
+  },
+  "IREDA_PAT_GROWTH": {
+   "value": 1,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "554.26/549.00 = +0.96%",
+   "sources": [
+    "https://indianmasterminds.com/news/ireda-q2-fy27-results-net-profit-loan-book-september-2026-243965/",
+    "https://scanx.trade/stock-market-news/companies/ireda-q2fy27-results-net-profit-up-1-yoy-554-crore/53964733"
+   ]
+  },
+  "IREDA_BOOK_GROWTH": {
+   "value": 15,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "loan book ₹93,961.30 Cr vs ₹82,012.15 Cr = +14.57%",
+   "sources": [
+    "https://indianmasterminds.com/news/ireda-q2-fy27-results-net-profit-loan-book-september-2026-243965/",
+    "https://scanx.trade/stock-market-news/companies/ireda-q2fy27-results-net-profit-up-1-yoy-554-crore/53964733"
+   ]
+  },
+  "JFS_PAT": {
+   "value": 340,
+   "unit": "Cr",
+   "currency": "INR",
+   "basis": "YoY",
+   "note": "Q2 FY27 consolidated PAT ₹340.44 Cr, −51.1% YoY",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/",
+    "https://inc42.com/buzz/jio-financial-services-q2-profit-halves-yoy-to-%E2%82%B9340-cr/"
+   ]
+  },
+  "JFS_PAT_GROWTH": {
+   "value": -51,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "−51.1%",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/",
+    "https://upstox.com/news/market-news/earnings/jio-financial-services-q2-fy-27-net-profit-declines-51-as-total-expenses-jump-to-1-166-crore-yo-y/article-201938/"
+   ]
+  },
+  "JFS_BOOK_GROWTH": {
+   "value": 154,
+   "unit": "%",
+   "basis": "YoY",
+   "note": "lending AUM (Jio Credit gross AUM ₹37,320 Cr, +153.7%)",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/bajaj-finance-vs-ireda-vs-reliances-jio-financial-top-financial-stock-to-buy-after-q2-results-2026-for-best-returns-11792493516210.html",
+    "https://www.kotakneo.com/news/stocks/jio-financial-services-share-price-in-focus-as-company-announces-q2-fy27-results/"
+   ]
+  }
+ }
+}
