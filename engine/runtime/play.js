@@ -164,7 +164,8 @@
     const s = Math.exp(z), x = wsum ? fx / wsum : E.AX, y = wsum ? fy / wsum : E.AY;
     const si = s * (1 - ins), r = $('rig');
     r.style.transform = si === 1 ? '' : `translate(${x}px,${y}px) scale(${si}) rotate(${rot}deg) translate(${-x}px,${-y}px)`;
-    css(r, ins > 0.001 ? { background: `radial-gradient(120% 80% at 50% 38%,var(--canvas0) 0%,var(--canvas1) 55%,var(--canvas2) 100%)`, overflow: 'hidden',
+    // a reel-local background (E.bg) keeps showing through the window — painting the theme canvas would hard-cut it
+    css(r, ins > 0.001 ? { background: E.bg ? 'transparent' : `radial-gradient(120% 80% at 50% 38%,var(--canvas0) 0%,var(--canvas1) 55%,var(--canvas2) 100%)`, overflow: 'hidden',
       borderRadius: `${(1 - (1 - ins)) * 120 + 8}px`, boxShadow: `0 0 0 ${10 / Math.max(si, .3)}px var(--surf0),0 40px 90px rgba(var(--shadowRGB),${.35 * Math.min(1, ins * 4)})` }
       : { background: '', overflow: '', borderRadius: '', boxShadow: '' });
   };
