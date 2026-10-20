@@ -6,7 +6,7 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "5.6%",
+   "observed": "6.0%",
    "target": "≤ 25% (golden 11%)"
   },
   {
@@ -18,19 +18,19 @@
   {
    "check": "Mean frame-to-frame motion",
    "pass": true,
-   "observed": 3.45,
+   "observed": 3.47,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
    "check": "Hard cuts",
-   "pass": false,
-   "observed": "1 at 10.07",
+   "pass": true,
+   "observed": "0",
    "target": "0"
   },
   {
    "check": "Longest gap between content events",
    "pass": false,
-   "observed": "1.93s (from 13.73s)",
+   "observed": "2.35s (from 8.61s)",
    "target": "≤ 1.5s"
   },
   {
@@ -47,8 +47,8 @@
   },
   {
    "check": "Minimum text size",
-   "pass": false,
-   "observed": "19.2px ('vs Nasdaq')",
+   "pass": true,
+   "observed": "21.1px ('vs Nasdaq')",
    "target": "≥ 20px on screen"
   },
   {
@@ -60,7 +60,7 @@
   {
    "check": "B-roll share",
    "pass": true,
-   "observed": "30% (9.4s of 31.581s)",
+   "observed": "27% (8.6s of 31.581s)",
    "target": "≥ 25% of the reel in cutaways"
   },
   {
@@ -75,8 +75,8 @@
    "observed": "6 figures",
    "target": "all match",
    "detail": [
-    "StatCard @10.63s: screen '−13.6%' · data 13.6 · spoken (not digits — check by ear)",
-    "SearchToChart @15.66s: screen '−8.1%' · data 8.1 · spoken (not digits — check by ear)",
+    "StatCard @9.71s: screen '−13.6%' · data 13.6 · spoken (not digits — check by ear)",
+    "SearchToChart @15.07s: screen '−8.1%' · data 8.1 · spoken (not digits — check by ear)",
     "SearchToChart @17.53s: screen '+2.1%' · data 2.1 · spoken (not digits — check by ear)",
     "NumberStack @21.10s: screen '$4.3 bn' · data 4.3 · spoken (not digits — check by ear)",
     "NumberStack @23.24s: screen '+66.0% YoY' · data 66 · spoken (not digits — check by ear)",
@@ -106,27 +106,24 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 5.6,
+  "pan_frames_pct": 6.0,
   "direction_reversals_per_s": 0.54,
-  "mean_motion": 3.45,
-  "still_frames_pct": 20.7,
-  "hard_cuts": 1,
-  "cut_times_s": [
-   10.07
-  ],
-  "avg_shot_s": 15.78,
-  "content_events": 82,
-  "events_per_s": 2.6,
-  "max_gap_between_events_s": 0.8,
+  "mean_motion": 3.47,
+  "still_frames_pct": 21.6,
+  "hard_cuts": 0,
+  "cut_times_s": [],
+  "avg_shot_s": 31.57,
+  "content_events": 76,
+  "events_per_s": 2.41,
+  "max_gap_between_events_s": 1.17,
   "median_gap_s": 0.33,
   "event_times_s": [
    0.33,
    0.77,
    1.3,
-   1.57,
-   1.8,
-   2.17,
-   2.37,
+   1.53,
+   1.87,
+   2.23,
    2.73,
    3.33,
    3.63,
@@ -134,31 +131,27 @@
    4.87,
    5.33,
    5.7,
-   6.1,
-   6.3,
+   6.13,
+   6.4,
    6.7,
    6.9,
-   7.2,
-   7.43,
+   7.13,
    7.67,
    7.97,
    8.47,
    8.73,
    8.93,
    9.63,
-   10.03,
-   10.4,
-   10.7,
+   9.9,
+   10.73,
    11.0,
-   11.3,
+   11.33,
    12.1,
    12.3,
-   12.9,
-   13.13,
-   13.83,
-   14.17,
-   14.7,
-   15.13,
+   13.17,
+   13.37,
+   14.27,
+   14.6,
    15.77,
    16.33,
    16.8,
@@ -187,11 +180,9 @@
    25.47,
    25.83,
    26.07,
-   26.33,
-   27.0,
-   27.27,
+   26.5,
+   26.73,
    27.53,
-   27.77,
    28.03,
    28.37,
    28.6,
@@ -201,8 +192,9 @@
    29.8,
    30.17,
    30.77,
-   31.07
+   31.0,
+   31.27
   ],
-  "push_in_pct_per_s": 0.13
+  "push_in_pct_per_s": 0.05
  }
 }
