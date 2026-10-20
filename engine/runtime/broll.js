@@ -86,7 +86,16 @@
         css(el, { opacity: (k > 0 ? 1 : 0) * (1 - lift), filter: `blur(${(1 - Math.min(1, k * 1.6)) * 10 + under * 1.2}px) brightness(${1 - under * 0.08})`,
           transform: `translateY(${lift * -60}px) scale(${lerp(1.12, 1, pop) * (1 - under * 0.03)}) rotate(${tilt + (1 - k) * tilt}deg)` });
       });
-      if (it.tag) { const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` }) }
+      if (it.tag) {
+        const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` });
+        // over a full-frame photo a cameo's name reads white with a dark shadow (T6); on the canvas, theme ink
+        if (b.kind === 'cameo') {
+          const onPhoto = items.some(x => x.b.kind === 'full' && t >= x.b.at[0] && t < x.b.out + 0.2);
+          const [nm, rl] = it.tag.children;
+          css(nm, { color: onPhoto ? '#fff' : 'var(--ink)', textShadow: onPhoto ? '0 2px 16px rgba(0,0,0,.55)' : `0 0 18px rgba(${E.T.capGlow},.9)` });
+          if (rl) css(rl, { color: onPhoto ? 'rgba(255,255,255,.82)' : 'var(--sub)', textShadow: onPhoto ? '0 2px 14px rgba(0,0,0,.55)' : `0 0 14px rgba(${E.T.capGlow},.9)` });
+        }
+      }
     }
     // A-roll pulls out of focus under a cutaway (one subject per frame)
     E.frame.brollFocus = focus;                     // the cursor (a tap in the A-roll) hides under a cutaway

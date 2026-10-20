@@ -5,7 +5,10 @@
 'use strict';
 E.capStyle('kot', {
   build(c, i, el) {
-    const right = i % 2 === 1, W = 640;
+    // the ticket fits its cue: as wide as the words need, up to the full content column (817), wrapping between words
+    const right = i % 2 === 1, MAXW = 805;
+    const len = c.words.map(w => w.t).join(' ').length;
+    const W = Math.min(MAXW, Math.max(380, Math.ceil(len * 46 * 0.55) + 70));
     const tone = w => w.k === '_' ? 'var(--loss)' : w.k === '^' ? 'var(--gain)' : 'var(--ink)';
     el.innerHTML = `<div class="kot" style="position:absolute;${right ? 'right:6px' : 'left:6px'};top:6px;width:${W}px">
       <div class="slot" style="position:absolute;left:-14px;right:-14px;top:0;height:14px;border-radius:7px;background:var(--ink);box-shadow:0 6px 14px rgba(var(--shadowRGB),.3)"></div>
@@ -15,7 +18,7 @@ E.capStyle('kot', {
           mask:linear-gradient(#000,#000) top/100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 12px repeat-x">
           <div style="font-size:22px;font-weight:600;letter-spacing:.14em;color:var(--sub);border-bottom:2px dashed var(--track);padding-bottom:8px;margin-bottom:10px">ORDER NOTE · ${String(i + 1).padStart(2, '0')}</div>
           <div class="txt" style="font-size:46px;font-weight:600;line-height:1.16;letter-spacing:-.02em">${c.words.map(w =>
-            `<span class="kw" style="color:${tone(w)};white-space:pre;${w.k && w.k !== '_' && w.k !== '^' ? 'background-repeat:no-repeat;background-size:0% 100%;background-image:linear-gradient(transparent 55%,rgba(var(--accentRGB),.9) 55%,rgba(var(--accentRGB),.9) 92%,transparent 92%)' : ''}">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`).join('')}</div>
+            `<span class="kw" style="color:${tone(w)};white-space:nowrap;${w.k && w.k !== '_' && w.k !== '^' ? 'background-repeat:no-repeat;background-size:0% 100%;background-image:linear-gradient(transparent 55%,rgba(var(--accentRGB),.9) 55%,rgba(var(--accentRGB),.9) 92%,transparent 92%)' : ''}">${E.esc(w.t)}</span>${w.sp ? ' ' : ''}`).join('')}</div>
         </div></div></div>`;
     const paper = el.querySelector('.paper'), body = el.querySelector('.body'), spans = [...el.querySelectorAll('.kw')];
     const t0 = c.words[0].at;

@@ -61,10 +61,12 @@
    "kind": "full",
    "at": [
     "word:dark-0.1",
+    "word:says",
     "word:Securities"
    ],
    "out": "word:This-0.1",
    "images": [
+    "assets/photo-blinkit-handover.jpg",
     "assets/photo-blinkit-bag.jpg",
     "assets/photo-zomato-rider.jpg"
    ],
@@ -81,7 +83,7 @@
   },
   {
    "kind": "cameo",
-   "at": "word:Blinkit",
+   "at": "word:engine",
    "out": "word:Order-0.05",
    "images": [
     "assets/photo-dhindsa-cutout.png"
@@ -203,7 +205,7 @@
     "in": "word:Order-0.1",
     "values": [
      "word:22.7",
-     "word:two"
+     "word:hundred"
     ],
     "valuesEnd": [
      "end:percent",
