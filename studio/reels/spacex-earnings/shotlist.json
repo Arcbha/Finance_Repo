@@ -67,17 +67,17 @@
     "assets/photo-launch.jpg"
    ],
    "tone": "color",
-   "name": "4 Aug \u00b7 Q2 results night"
+   "name": "4 Aug · Q2 results night"
   },
   {
    "kind": "full",
    "at": "word:Since",
-   "out": "end:one+0.4",
+   "out": "word:eight",
    "images": [
     "assets/photo-nasdaq.jpg"
    ],
    "tone": "color",
-   "name": "SPCX \u00b7 Nasdaq"
+   "name": "SPCX · Nasdaq"
   },
   {
    "kind": "full",
@@ -95,13 +95,11 @@
   {
    "kind": "full",
    "at": [
-    "word:mostly",
-    "word:dish",
+    "word:Can",
     "word:data"
    ],
    "out": "end:centre",
    "images": [
-    "assets/photo-datacentre.jpg",
     "assets/photo-dish.jpg",
     "assets/photo-datacentre.jpg"
    ],
@@ -112,7 +110,7 @@
   {
    "type": "Trajectory",
    "props": {
-    "subject": "SpaceX \u00b7 SPCX",
+    "subject": "SpaceX · SPCX",
     "path": "prices:SPCX",
     "peak": "figures:PEAK_HIGH",
     "drop": "figures:DRAWDOWN",
@@ -139,10 +137,10 @@
      82
     ],
     "tags": [
-     "Q3 results \u00b7 20 Oct",
+     "Q3 results · 20 Oct",
      "2:00 AM IST"
     ],
-    "source": "Mint \u00b7 20 Oct 2026",
+    "source": "Mint · 20 Oct 2026",
     "faces": [
      {
       "image": "assets/photo-musk-cutout.png",
@@ -165,18 +163,18 @@
    "in": "focusPull",
    "props": {
     "title": "Day after Q2 results",
-    "sub": "SPCX \u00b7 4 \u2192 5 Aug close",
+    "sub": "SPCX · 4 → 5 Aug close",
     "value": "prices:SPCX_Q2"
    },
    "anchors": {
-    "in": "word:point"
+    "in": "word:fell"
    }
   },
   {
    "type": "SearchToChart",
    "in": "morph",
    "props": {
-    "title": "Since day one \u00b7 12 Jun \u2192 19 Oct",
+    "title": "Since day one · 12 Jun → 19 Oct",
     "query": "SPCX vs Nasdaq",
     "series": [
      "prices:SPCX",
@@ -195,8 +193,8 @@
     "in": "word:Since-0.2",
     "query": "word:day",
     "send": "word:SpaceX",
-    "bar1": "word:down",
-    "bar1End": "end:percent#1",
+    "bar1": "word:eight",
+    "bar1End": "end:one#2",
     "toggle": "word:Nasdaq",
     "bar2": "word:two#1",
     "bar2End": "end:one#3",
@@ -211,7 +209,7 @@
    "type": "NumberStack",
    "in": "focusPull",
    "props": {
-    "title": "Starlink \u00b7 Q2 2026",
+    "title": "Starlink · Q2 2026",
     "sub": "Connectivity segment",
     "rows": [
      {
@@ -242,7 +240,7 @@
     "steps": [
      {
       "value": "figures:CAPEX",
-      "label": "Q2 spending \u00b7 mostly AI"
+      "label": "Q2 spending · mostly AI"
      }
     ]
    },

@@ -192,7 +192,7 @@
    "at": [
     12.244
    ],
-   "out": 13.628,
+   "out": 14.056,
    "images": [
     "assets/photo-nasdaq.jpg"
    ],
@@ -215,13 +215,11 @@
   {
    "kind": "full",
    "at": [
-    26.29,
-    28.001,
+    27.483,
     29.103
    ],
    "out": 29.831,
    "images": [
-    "assets/photo-datacentre.jpg",
     "assets/photo-dish.jpg",
     "assets/photo-datacentre.jpg"
    ],
@@ -359,7 +357,7 @@
     }
    },
    "at": {
-    "in": 9.526
+    "in": 8.61
    }
   },
   {
@@ -401,8 +399,8 @@
     "in": 12.044,
     "query": 12.635,
     "send": 13.273,
-    "bar1": 13.731,
-    "bar1End": 15.665,
+    "bar1": 14.056,
+    "bar1End": 15.067,
     "toggle": 16.002,
     "bar2": 16.652,
     "bar2End": 17.531,

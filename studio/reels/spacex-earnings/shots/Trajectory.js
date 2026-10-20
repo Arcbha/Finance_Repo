@@ -111,7 +111,7 @@ E.shot('Trajectory', ctx => {
       E.css(lab, { opacity: E.P(t, at.in, at.in + 0.3) });
       const fe = E.eOut(E.P(t, at.value, at.value + 0.35)), ov = E.eIO(E.P(t, at.value, at.valueEnd));
       fig.textContent = E.figAny(p.drop, E.eOut(E.P(t, at.value + 0.05, at.valueEnd)));
-      E.css(fig, { fontSize: E.lerp(330, 230, ov) + 'px', left: E.lerp(-40, 112, ov) + 'px', top: E.lerp(290, 336, ov) + 'px', opacity: fe, filter: `blur(${(1 - fe) * 16}px)` });
+      E.css(fig, { fontSize: E.lerp(250, 210, ov) + 'px', left: '112px', top: E.lerp(290, 336, ov) + 'px', opacity: fe, filter: `blur(${(1 - fe) * 16}px)` });
     },
   };
 });

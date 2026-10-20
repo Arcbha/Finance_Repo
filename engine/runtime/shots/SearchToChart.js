@@ -31,7 +31,7 @@ E.shot('SearchToChart', ctx => {
       chartC = E.el(`<div class="abs" style="left:70px;top:330px;width:817px;height:900px">
         <div class="abs" style="left:48px;top:48px;font-weight:600;font-size:${Math.min(42, Math.floor(480 / Math.max(1, p.title.length * 0.5)))}px;letter-spacing:-.025em;white-space:nowrap">${E.esc(p.title)}</div>
         <div class="abs" style="left:48px;top:106px;font-size:28px;color:var(--sub);font-weight:450">${E.esc(s1.symbol)} close ${E.money(s1.first, s1.currency)} → ${E.money(s1.last, s1.currency)}</div>
-        <div class="abs" style="right:44px;top:52px;display:flex;align-items:center;gap:14px"><span class="lbl" style="font-size:20px">vs ${E.esc(p.labels[1])}</span>
+        <div class="abs" style="right:44px;top:52px;display:flex;align-items:center;gap:14px"><span class="lbl" style="font-size:${E.T.name === 'launch' ? 20 : 22}px">vs ${E.esc(p.labels[1])}</span>
           <div style="width:92px;height:54px;border-radius:27px;background:var(--track);position:relative"><div style="position:absolute;left:4px;top:4px;width:46px;height:46px;border-radius:50%;background:var(--surf0);box-shadow:0 3px 8px rgba(0,0,0,.18)"></div></div></div>
         <div class="abs lbl" style="left:150px;top:200px;width:170px;text-align:center">${E.esc(p.labels[0])}</div>
         <div class="abs lbl" style="left:497px;top:200px;width:170px;text-align:center">${E.esc(p.labels[1])}</div>
