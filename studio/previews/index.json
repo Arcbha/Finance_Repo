@@ -2,6 +2,22 @@
  "version": 1,
  "reels": [
   {
+   "slug": "cxmt-broll",
+   "title": "Micron's 3",
+   "angle": "",
+   "theme": "launch",
+   "captions": "play",
+   "moves": 2,
+   "duration": 28.9,
+   "timing": "elevenlabs",
+   "audit": "PASS",
+   "critic": "ESCALATE",
+   "mp4": "studio/previews/cxmt-broll.mp4",
+   "poster": "studio/previews/cxmt-broll.jpg",
+   "mb": 1.7,
+   "rendered": "2026-10-20T02:34:32Z"
+  },
+  {
    "slug": "jio-ipo-netflix",
    "title": "Jio Platforms prices India's largest IPO ever (₹30,213 Cr at the ₹1,119 cap)",
    "angle": "the biggest IPO in Indian history is a sliver. ₹30,213 Cr breaks Hyundai's record, yet it is 2.9% of Jio, and your way in is one ₹13,428 ticket.",
@@ -16,22 +32,6 @@
    "poster": "studio/previews/jio-ipo-netflix.jpg",
    "mb": 1.8,
    "rendered": "2026-10-20T02:29:59Z"
-  },
-  {
-   "slug": "cxmt-broll",
-   "title": "Micron's 3",
-   "angle": "",
-   "theme": "launch",
-   "captions": "play",
-   "moves": 2,
-   "duration": 28.9,
-   "timing": "elevenlabs",
-   "audit": "FAIL",
-   "critic": "ESCALATE",
-   "mp4": "studio/previews/cxmt-broll.mp4",
-   "poster": "studio/previews/cxmt-broll.jpg",
-   "mb": 1.7,
-   "rendered": "2026-10-20T02:24:33Z"
   },
   {
    "slug": "jio-ipo-mix",
