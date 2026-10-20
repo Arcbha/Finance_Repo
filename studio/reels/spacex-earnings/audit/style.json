@@ -1,6 +1,6 @@
 {
  "slug": "spacex-earnings",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -76,9 +76,15 @@
    "target": "no texture or background reused from the previous reel"
   },
   {
+   "check": "Creativity (no stagnation)",
+   "pass": false,
+   "observed": "13% of the runtime in shots written for this reel · stale cards: SearchToChart",
+   "target": "≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels"
+  },
+  {
    "check": "Freshness",
    "pass": true,
-   "observed": "closest jio-ipo-subtitle 0.5 · 1 reel-own shot(s) · 4 B-roll cutaway(s)",
+   "observed": "closest jio-ipo-subtitle 0.5 · 0.12532852031284633 reel-own shot(s) · 4 B-roll cutaway(s)",
    "target": "shot order ≤ 0.6 similar to any other reel"
   },
   {

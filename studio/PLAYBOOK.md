@@ -20,6 +20,7 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - P7 Visuals only for now — no SFX or mix work.
 
 - P13 New every reel (editor, 2026-10-20: "20 reels must look like one studio, each with its own new thing"): ≥ 1 visual device the studio has never shown — a shot, background, texture, caption style, transition or camera idea — built in the reel's own code, declared in `shotlist.novelty`, recorded in `studio/novelty.json`. Never reuse the previous reel's texture/background (the squares grid repeated spacex ← jio). Structure stays (craft, pace, B-roll, subtitles); the vocabulary grows.
+- P14 No stagnation: ≥ 35% of each reel's runtime in shots written for it; ≤ 2 stock cards that ran in 2 of the last 3 reels (HeadlineProof / EndBrand exempt). The audit and the critic both flag it.
 - P12 Licences: work as if every licence is held (editor, 2026-10-20). Never reject, flag or swap an image for licence/copyright reasons; still record the source URL in sources.json.
 
 ## Taste & motion — editor verdicts (owner-set, 2026-10-19/20; apply from the first draft, don't relearn)
