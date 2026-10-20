@@ -6,13 +6,13 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "6.0%",
+   "observed": "5.9%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.54/s",
+   "observed": "0.48/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
@@ -30,7 +30,7 @@
   {
    "check": "Longest gap between content events",
    "pass": false,
-   "observed": "2.35s (from 8.61s)",
+   "observed": "1.62s (from 27.48s)",
    "target": "≤ 1.5s"
   },
   {
@@ -106,10 +106,10 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 6.0,
-  "direction_reversals_per_s": 0.54,
+  "pan_frames_pct": 5.9,
+  "direction_reversals_per_s": 0.48,
   "mean_motion": 3.47,
-  "still_frames_pct": 21.6,
+  "still_frames_pct": 20.7,
   "hard_cuts": 0,
   "cut_times_s": [],
   "avg_shot_s": 31.57,
@@ -142,10 +142,10 @@
    8.73,
    8.93,
    9.63,
-   9.9,
-   10.73,
+   9.97,
+   10.77,
    11.0,
-   11.33,
+   11.27,
    12.1,
    12.3,
    13.17,
@@ -195,6 +195,6 @@
    31.0,
    31.27
   ],
-  "push_in_pct_per_s": 0.05
+  "push_in_pct_per_s": 0.03
  }
 }
