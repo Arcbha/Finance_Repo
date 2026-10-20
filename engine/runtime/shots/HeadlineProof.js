@@ -31,7 +31,7 @@ E.shot('HeadlineProof', ctx => {
         const el = E.el(`<div class="abs" style="left:0;top:0;width:300px;height:420px;transform-origin:50% 100%">
           <img src="${E.asset(f.image)}" style="position:absolute;left:0;top:0;width:300px;height:360px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 20px 26px rgba(0,0,0,.3))">
           <div style="position:absolute;left:-40px;right:-40px;top:368px;text-align:center;font-weight:600;font-size:30px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap">${E.esc(f.name)}</div>
-          ${f.role ? `<div style="position:absolute;left:-40px;right:-40px;top:404px;text-align:center;font-weight:500;font-size:22px;color:var(--sub);white-space:nowrap">${E.esc(f.role)}</div>` : ''}</div>`);
+          ${f.role ? `<div style="position:absolute;left:-40px;right:-40px;top:408px;text-align:center;font-weight:500;font-size:28px;color:var(--sub);white-space:nowrap">${E.esc(f.role)}</div>` : ''}</div>`);
         cam.append(el); return el;
       });
     },
@@ -54,6 +54,7 @@ E.shot('HeadlineProof', ctx => {
         const hx0 = 70 + hx + hw / 2 - 150, hy0 = 568 + hy - 360, x1 = 478 - 150 + (i - (n - 1) / 2) * (n > 2 ? 280 : 330), y1 = 568 + Hh - 180;   // stickers over the card's lower half, under the highlighted line
         E.css(el, { opacity: k > 0 ? Math.min(1, k * 2) * (1 - E.P(t, N - 0.05, N + 0.15)) : 0,
           transform: `translate(${E.lerp(hx0, x1, k)}px,${E.lerp(hy0, y1, k)}px) scale(${E.lerp(0.25, 1, k)}) rotate(${(i % 2 ? 3 : -3) * k}deg)` });
+        [...el.children].slice(1).forEach(l => l.style.opacity = E.P(k, 0.85, 1));   // name tags only once the face has landed full size
       });
     },
   };

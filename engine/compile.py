@@ -408,7 +408,7 @@ def compile_reel(arg, final=False):
             if c["in"] - last < 0.9 or any(a <= c["in"] <= b for a, b in busy):
                 continue
             moves.append({"kind": "step", "at": c["in"], "amt": levels[k % len(levels)], "lvl": levels[k % len(levels)], "dur": 0,
-                          "x": 478 + (60 if k % 2 else -60), "y": 900})
+                          "x": 478 + (24 if k % 2 else -24), "y": 900})
             last = c["in"]
 
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
