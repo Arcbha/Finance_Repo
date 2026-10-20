@@ -69,7 +69,7 @@ E.cursor = t => {
 
 // ---- captions: cues from the timeline; colour mode follows the background (shots declare blue/dark spans)
 // style "plain" (golden): one centred line in the caption band. style "play": play.js (subtitle play).
-E.captionMode = t => { for (const [a, b, m] of E.capModes) if (t >= a && t < b) return m; return 'light' };
+E.captionMode = t => { if (E.frame.brollFull) return 'dark'; for (const [a, b, m] of E.capModes) if (t >= a && t < b) return m; return 'light' };
 // [text, accent, loss, gain] for the current background; light = the theme canvas, blue = the colour field, dark = a dark plate
 E.capCols = mode => mode === 'blue' ? E.T.capField : mode === 'dark' ? E.T.capDark : E.T.capLight;
 E.caps = t => {

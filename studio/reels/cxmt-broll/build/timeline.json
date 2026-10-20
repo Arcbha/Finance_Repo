@@ -13,70 +13,70 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "launch",
-  "label": "golden blue on cool white",
-  "dark": false,
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
   "canvas": [
-   "#fbfcfe",
-   "#eef0f5",
-   "#e3e6ee"
+   "#1b1c21",
+   "#101114",
+   "#08090a"
   ],
-  "ink": "#0d1222",
-  "inkRGB": "13,18,34",
-  "sub": "#6b7286",
-  "shadowRGB": "13,18,34",
-  "accent": "#0a5cff",
-  "accentRGB": "10,92,255",
-  "accentHi": "#5a8dff",
-  "onAccent": "#ffffff",
-  "surf0": "#ffffff",
-  "surf1": "#f6f7fb",
-  "track": "#d9dde8",
-  "chip": "#eef0f5",
-  "line": "#e1e5ee",
-  "gain": "#1f9d6b",
-  "gainRGB": "31,157,107",
-  "gainHi": "#7fd6b0",
-  "loss": "#ff3b30",
-  "lossRGB": "255,59,48",
-  "lossHi": "#ff8e88",
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
   "field": [
-   "#0a3ff0",
-   "#1f6bff",
-   "#5fa0ff"
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
   ],
-  "fieldGlow": "#e9f3ff",
-  "fieldDeep": "#0632d6",
-  "onField": "#ffffff",
-  "onFieldRGB": "255,255,255",
-  "cells": "150,185,255",
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
   "cellsBg": [
-   "#2050ec",
-   "#0b2496",
-   "#040a2e"
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
   ],
-  "capGlow": "255,255,255",
+  "capGlow": "8,9,10",
   "capField": [
-   "#ffffff",
-   "#d6e4ff",
-   "#ffd9d6",
-   "#8fe0bd"
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
   ],
   "capDark": [
    "#ffffff",
-   "#a9c4ff",
-   "#ff9a93",
-   "#8fe0bd"
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
   ],
-  "accentText": "#0a5cff",
+  "accentText": "#c4f135",
   "capLight": [
-   "#0d1222",
-   "#0a5cff",
-   "#ff3b30",
-   "#1f9d6b"
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
   ],
   "capMarker": false,
-  "fieldCapMode": "dark"
+  "fieldCapMode": "blue"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -90,25 +90,125 @@
  ],
  "moves": [
   {
-   "kind": "push",
-   "at": 12.712,
-   "amt": 0.08,
-   "dur": 1.3
-  },
-  {
    "kind": "punch",
-   "at": 22.261,
+   "at": 0.756,
    "amt": 0.12,
    "dur": 0.9
+  },
+  {
+   "kind": "inset",
+   "at": 10.97,
+   "amt": 0.24,
+   "dur": 1.4
+  },
+  {
+   "kind": "whip",
+   "at": 15.855,
+   "amt": 0.6,
+   "dur": 0.0
+  },
+  {
+   "kind": "pull",
+   "at": 21.262,
+   "amt": 0.15,
+   "dur": 1.1
+  },
+  {
+   "kind": "push",
+   "at": 24.754,
+   "amt": 0.08,
+   "dur": 2.0
+  },
+  {
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 3.612,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 6.852,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 9.357,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 14.07,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.695,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
   }
  ],
  "broll": [
   {
+   "kind": "full",
+   "at": [
+    2.607,
+    5.271,
+    6.004
+   ],
+   "out": 6.852,
+   "images": [
+    "assets/photo-mufab-v.jpg",
+    "assets/photo-cxbooth.jpg",
+    "assets/photo-racks.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    12.271
+   ],
+   "out": 13.95,
+   "images": [
+    "assets/photo-cxlpddr-v.jpg"
+   ],
+   "tone": "color",
+   "name": "CXMT",
+   "role": "ChangXin Memory · China"
+  },
+  {
    "kind": "cameo",
    "at": [
-    16.456
+    16.256
    ],
-   "out": 17.768,
+   "out": 18.018,
    "images": [
     "assets/photo-mehrotra-cutout.png"
    ],
@@ -139,7 +239,8 @@
      "in a",
      "single",
      "session"
-    ]
+    ],
+    "oversize": true
    },
    "at": {
     "in": 0.0,
@@ -153,58 +254,8 @@
    }
   },
   {
-   "type": "StatCard",
-   "in": "morph",
-   "props": {
-    "title": "Micron",
-    "sub": "MU · Nasdaq · 12 Oct",
-    "value": {
-     "symbol": "MU",
-     "first": 1029.0,
-     "last": 989.04,
-     "firstDate": "2026-10-09",
-     "lastDate": "2026-10-12",
-     "pct": -3.8834,
-     "currency": "USD"
-    }
-   },
-   "at": {
-    "in": 3.05
-   }
-  },
-  {
-   "type": "LinkLine",
-   "in": null,
-   "props": {
-    "label": "Same week"
-   },
-   "at": {
-    "in": 3.62
-   }
-  },
-  {
-   "type": "EntityCard",
-   "in": null,
-   "props": {
-    "letters": "CXMT",
-    "sub": "ChangXin Memory · China",
-    "tag": "Server DRAM"
-   },
-   "at": {
-    "in": 4.25,
-    "letters": [
-     4.785,
-     5.029,
-     5.191,
-     5.342
-    ],
-    "sub": 5.621,
-    "tag": 6.352
-   }
-  },
-  {
    "type": "HeroObject",
-   "in": "morph",
+   "in": "focusPull",
    "props": {
     "object": "chip",
     "caption": "Target launch · end of",
@@ -259,6 +310,18 @@
      "10 Oct"
     ],
     "source": "Mint · 12 Oct 2026",
+    "faces": [
+     {
+      "image": "assets/photo-huang-cutout.png",
+      "name": "Jensen Huang",
+      "role": "NVIDIA"
+     },
+     {
+      "image": "assets/photo-kwak-cutout.png",
+      "name": "Kwak Noh-jung",
+      "role": "SK hynix"
+     }
+    ],
     "imageW": 746,
     "imageH": 300
    },
@@ -268,7 +331,11 @@
      14.43,
      15.069
     ],
-    "highlight": 14.9
+    "highlight": 14.9,
+    "faces": [
+     15.069,
+     15.436
+    ]
    }
   },
   {
@@ -418,7 +485,8 @@
      "sp": false,
      "at": 2.707
     }
-   ]
+   ],
+   "style": "run"
   },
   {
    "in": 3.612,
@@ -443,7 +511,8 @@
      "sp": false,
      "at": 3.961
     }
-   ]
+   ],
+   "style": "run"
   },
   {
    "in": 4.309,
@@ -486,7 +555,8 @@
      "sp": false,
      "at": 6.352
     }
-   ]
+   ],
+   "style": "wipe"
   },
   {
    "in": 6.852,
@@ -523,7 +593,8 @@
      "sp": false,
      "at": 8.384
     }
-   ]
+   ],
+   "style": "run"
   },
   {
    "in": 9.357,
@@ -560,7 +631,8 @@
      "sp": false,
      "at": 10.645
     }
-   ]
+   ],
+   "style": "karaoke"
   },
   {
    "in": 10.97,
@@ -591,7 +663,8 @@
      "sp": false,
      "at": 11.725
     }
-   ]
+   ],
+   "style": "chips"
   },
   {
    "in": 12.596,
@@ -628,7 +701,8 @@
      "sp": false,
      "at": 13.606
     }
-   ]
+   ],
+   "style": "wipe"
   },
   {
    "in": 14.07,
@@ -671,7 +745,8 @@
      "sp": false,
      "at": 15.336
     }
-   ]
+   ],
+   "style": "run"
   },
   {
    "in": 16.305,
@@ -720,7 +795,8 @@
      "sp": false,
      "at": 18.569
     }
-   ]
+   ],
+   "style": "karaoke"
   },
   {
    "in": 19.695,
@@ -751,7 +827,8 @@
      "sp": false,
      "at": 21.262
     }
-   ]
+   ],
+   "style": "run"
   },
   {
    "in": 22.133,
@@ -800,7 +877,8 @@
      "sp": false,
      "at": 23.828
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 24.614,
@@ -831,7 +909,8 @@
      "sp": false,
      "at": 25.497
     }
-   ]
+   ],
+   "style": "karaoke"
   },
   {
    "in": 25.95,
@@ -856,7 +935,8 @@
      "sp": false,
      "at": 26.623
     }
-   ]
+   ],
+   "style": "serif"
   }
  ]
 }

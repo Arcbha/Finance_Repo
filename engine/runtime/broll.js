@@ -32,6 +32,17 @@
       const spots = [[70, 300], [500, 380], [120, 860], [520, 900]];
       b.images.forEach((src, i) => { const el = card(src, 420, 520, b.tone, cut(src)); css(el, { left: spots[i % 4][0] + 'px', top: spots[i % 4][1] + 'px' }); root.append(el); it.els.push(el) });
     }
+    if (b.kind === 'full') {                         // a full-frame photo beat: slow push across it, optional label; the A-roll waits underneath
+      b.images.forEach((src, i) => {
+        const el = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden">
+          <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${b.focus || '50% 35%'};filter:${toneCss(b.tone)}">
+          ${b.tone === 'duo' ? `<div style="position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:.5"></div>` : ''}
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)"></div></div>`);
+        root.append(el); it.els.push(el);
+      });
+      if (b.name) { const tag = E.el(`<div class="abs" style="left:70px;top:${b.y ?? 1080}px;max-width:817px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(b.name)}</div>
+        ${b.role ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(b.role)}</div>` : ''}</div>`); root.append(tag); it.tag = tag }
+    }
     if (b.kind === 'cameo') {
       const left = (b.side || 'right') === 'left', src = b.images[0], w = 560, h = 760;
       const el = card(src, w, h, b.tone, cut(src));
@@ -56,6 +67,13 @@
       focus = Math.max(focus, Math.min(eOut(P(t, a0 - 0.05, a0 + 0.25)), 1 - lift));
       it.els.forEach((el, i) => {
         const at = A[Math.min(i, A.length - 1)], k = P(t, at - 0.02, at + 0.16);
+        if (b.kind === 'full') {
+          const nx = A[i + 1] ?? out, k2 = P(t, at - 0.03, at + 0.25), gone = i < A.length - 1 ? P(t, nx, nx + 0.2) : lift;
+          css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 18 + gone * 12}px)`,
+            transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
+          if (k2 > 0.3 && gone < 0.7) E.frame.brollFull = true;   // captions read white over a photo
+          return;
+        }
         if (b.kind === 'cameo') {
           const left = (b.side || 'right') === 'left', s = eOut(P(t, at, at + 0.38));
           // slides in once, leaves by focus-pull in place (sliding back out would reverse the motion)

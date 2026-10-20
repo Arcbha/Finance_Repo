@@ -129,8 +129,99 @@
    "id": "mehrotra",
    "derived_from": "photo-mehrotra.jpg",
    "sha256": "cbcbe928d0f42522e916ae57a211b2be32fc429f7b517a035cc16cdbcfe3c3de"
+  },
+  {
+   "file": "photo-mufab.jpg",
+   "kind": "photo",
+   "id": "mufab",
+   "width": 2149,
+   "height": 1209,
+   "phash": "33189c989999dbce",
+   "source_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:5b134ee4-33f8-48e5-8506-0e7f569f1d86/renditions/original/as/location-tiachung-taiwan-site.jpg",
+   "page_url": "https://assets.micron.com/adobe/assets/urn:aaid:aem:5b134ee4-33f8-48e5-8506-0e7f569f1d86/renditions/original/as/location-tiachung-taiwan-site.jpg",
+   "origin": "direct: https://assets.micron.com/adobe/assets/urn:aaid:aem:5b134ee4-33f8-48e5-8506-0e7f569f1d86/renditions/original/as/location-tiachung-taiwan-site.jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "55a8ac443c2069eee9d09d74cf20e01e1ecd2772c32a21f236619867788a97da",
+   "fetched": "2026-10-20T04:01:29+00:00"
+  },
+  {
+   "file": "photo-cxbooth.jpg",
+   "kind": "photo",
+   "id": "cxbooth",
+   "width": 2225,
+   "height": 1246,
+   "phash": "391d64213c2b2f5e",
+   "source_url": "https://www.cxmt.com/uploadfile/2025/1123/20251123124815950.jpg",
+   "page_url": "https://www.cxmt.com/uploadfile/2025/1123/20251123124815950.jpg",
+   "origin": "direct: https://www.cxmt.com/uploadfile/2025/1123/20251123124815950.jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "a0a36b4b458dc6f87f6562b70b92b2166610383aff85af571b890d3d32548cc8",
+   "fetched": "2026-10-20T04:01:30+00:00"
+  },
+  {
+   "file": "photo-cxlpddr.jpg",
+   "kind": "photo",
+   "id": "cxlpddr",
+   "width": 5334,
+   "height": 3001,
+   "phash": "5e3f335f1f1f5e3e",
+   "source_url": "https://www.cxmt.com/uploadfile/2025/1126/20251126035228832.jpg",
+   "page_url": "https://www.cxmt.com/uploadfile/2025/1126/20251126035228832.jpg",
+   "origin": "direct: https://www.cxmt.com/uploadfile/2025/1126/20251126035228832.jpg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "f2e6d20841e5c84515843c994e90f2ae9e0b06243dcfea716bf766952aeae3a1",
+   "fetched": "2026-10-20T04:01:31+00:00"
+  },
+  {
+   "file": "photo-racks.jpg",
+   "kind": "photo",
+   "id": "racks",
+   "width": 4024,
+   "height": 6048,
+   "phash": "8c89810a08808004",
+   "source_url": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg",
+   "page_url": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg",
+   "origin": "direct: https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "",
+   "sha256": "6de95bf9f00969db4ce7d19c9c10818381b94e2537184d7c255c01209f9c8d64",
+   "fetched": "2026-10-20T04:01:33+00:00"
+  },
+  {
+   "file": "photo-mufab-v.jpg",
+   "kind": "photo-crop",
+   "id": "mufab",
+   "derived_from": "photo-mufab.jpg",
+   "crop": [
+    540,
+    0,
+    1220,
+    1209
+   ],
+   "note": "9:16 crop by director so the full-frame B-roll keeps the sign / excludes unsourced spec text",
+   "sha256": "e5de3762018ab82fe9c11e13070a02feb717521a721b67d3577801029b3b7c42",
+   "fetched": "2026-10-20T04:04:10+00:00"
+  },
+  {
+   "file": "photo-cxlpddr-v.jpg",
+   "kind": "photo-crop",
+   "id": "cxlpddr",
+   "derived_from": "photo-cxlpddr.jpg",
+   "crop": [
+    700,
+    0,
+    2388,
+    3001
+   ],
+   "note": "9:16 crop by director so the full-frame B-roll keeps the sign / excludes unsourced spec text",
+   "sha256": "c174b3b4b1f2038ede6c4cc9762acfe2fb875e89d135af198c5b4a6efdcefd36",
+   "fetched": "2026-10-20T04:04:11+00:00"
   }
  ],
+ "failed": [],
  "refetchFailed": [
   "https://assets.micron.com/adobe/assets/urn:aaid:aem:f9bfc999-93b3-4ce1-bd3d-07390e4abf05/renditions/original/as/sanjay-mehrotra-01.jpg \u2192 HTTP 403"
  ]

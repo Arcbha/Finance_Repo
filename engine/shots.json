@@ -21,16 +21,21 @@
    ],
    "optional": [
     "ghosts",
-    "figureKeys"
+    "figureKeys",
+    "rotation",
+    "cues",
+    "camera",
+    "levels"
    ],
-   "use": "plain = golden: one centred line in the caption band. play = subtitle play: words land on their spoken time in the lower band (y 1236–1500), cues alternate left/right; a cue's *emphasis* splits it into a small lead-in, the emphasised words large in Instrument Serif italic, and the rest small. Figures stay small (the shot owns the figure) unless figureKeys: true. So in play mode choose the script's emphasis on the WORD that carries the feeling (biggest, EVER, just, record), not on the number. ghosts: up to 3 caption words shown huge behind the scenes for the length of their cue — \"WORD\" or {word, band: true (accent band under the captions; captions turn to field colours on it), y?, text?, upper?}."
+   "use": "plain = golden: one centred line in the caption band. play = subtitle play: words land on their spoken time in the lower band (y 1236–1500), cues alternate left/right; a cue's *emphasis* splits it into a small lead-in, the emphasised words large in Instrument Serif italic, and the rest small. Figures stay small (the shot owns the figure) unless figureKeys: true. So in play mode choose the script's emphasis on the WORD that carries the feeling (biggest, EVER, just, record), not on the number. ghosts: up to 3 caption words shown huge behind the scenes for the length of their cue — \"WORD\" or {word, band: true (accent band under the captions; captions turn to field colours on it), y?, text?, upper?}. Cue styles (from the editor's 'Subtitle play 1' reference): serif (lead-in + italic serif key) · karaoke (accent box fills behind each word as spoken) · wipe (dark bar wipes in, a white slash reveals words on their time) · run (small words accumulate, the line is shoved off-frame by the next) · chips (each word on its own chip, scattered). captions.rotation: [styles] cycles per cue; captions.cues {\"<i>\": style} pins one. Mix at least 3 styles per reel; save serif for the lines with a feeling word. captions.camera: \"phrase\" — the stage re-frames on every new cue (held zoom levels alternating tight/wide, leaning to the cue's side), the reference's phrase cut; levels? overrides [0, .1, .03, .13]."
   },
   "moves": {
    "kinds": {
     "punch": "snap in (0.2 s, motion-blurred) on a word, hold dur (0.9), ease back — amt 0.12 (max 0.35)",
     "whip": "exponential zoom across a shot change: in over 0.22 s to the word, out over 0.32 s — amt 0.6 (max 1.2), rot° optional",
     "pull": "snap in just before the word, slow release over dur (1.2) — a reveal — amt 0.18 (max 0.4)",
-    "push": "slow push in over dur (2.0), then release — amt 0.08 (max 0.2)"
+    "push": "slow push in over dur (2.0), then release — amt 0.08 (max 0.2)",
+    "inset": "the whole stage shrinks into a framed window on the canvas (amt 0.24 = 24% smaller, max 0.4), holds dur (1.6), returns — the reference's 'video in a frame with words around it'; pair it with a chips cue"
    },
    "fields": [
     "kind",
@@ -47,7 +52,8 @@
    "kinds": {
     "stack": "2–5 photos land one on top of another on their words (printed-photo cards, alternating tilt)",
     "collage": "2–4 photos pin around the frame on their words, then lift away together",
-    "cameo": "one person cutout/photo slides in from a side with a name + role tag (Vox-pop)"
+    "cameo": "one person cutout/photo slides in from a side with a name + role tag (Vox-pop)",
+    "full": "1–4 full-frame photos, one per anchor, each with a slow push; optional name/role label — a B-roll BEAT that takes the frame (the A-roll waits underneath), the main way to reach the B-roll share"
    },
    "fields": [
     "kind",
@@ -58,7 +64,7 @@
     "name/role/side (cameo)",
     "y?"
    ],
-   "use": "Cutaways over the A-roll: the shots keep running underneath, pulled out of focus. People (CEOs, founders, the analyst quoted), products, places, filings. A pattern break every 3–5 s keeps people watching. Real photos only (engine/assets.py --person/--photo/--photo-url); cutouts (-cutout.png) get a sticker outline."
+   "use": "Cutaways over the A-roll: the shots keep running underneath, pulled out of focus. People (CEOs, founders, the analyst quoted), products, places, filings. A pattern break every 3–5 s keeps people watching. Real photos only (engine/assets.py --person/--photo/--photo-url); cutouts (-cutout.png) get a sticker outline. Target: ≥ 25% of the reel in cutaways (audit 'B-roll share'). Plan B-roll beats into the edit — shorten or drop an A-roll shot to make room — rather than laying them over a figure landing."
   }
  },
  "shots": {
@@ -174,14 +180,15 @@
     "tags"
    ],
    "optional": [
-    "source"
+    "source",
+    "faces"
    ],
    "anchors": [
     "in",
     "tags",
     "highlight"
    ],
-   "use": "Proof of news — every reel"
+   "use": "Proof of news — every reel Optional faces: the people the highlighted line names rise out of it as cutouts with name tags (anchors.faces, one word each)."
   },
   "SearchToChart": {
    "props": [

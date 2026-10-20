@@ -467,10 +467,15 @@ def main():
     if a.article: spec["article"] = a.article
     if a.headline_from: spec["headlineFrom"] = a.headline_from
     if a.logo: spec["logos"] = a.logo
+    new = []
     if a.photo or a.person or a.photo_url:
-        spec["photos"] = [{"id": slugify(q), "query": q, "cutout": slugify(q) in a.cutout} for q in a.photo] + \
-                         [{"id": slugify(n), "person": n, "cutout": True} for n in a.person] + \
-                         [{"id": slugify(u.split("=", 1)[0]), "url": u.split("=", 1)[1], "cutout": slugify(u.split("=", 1)[0]) in a.cutout} for u in a.photo_url]
+        # add / replace by id — photos fetched earlier stay in the spec and on disk (re-running never drops them)
+        new = [{"id": slugify(q), "query": q, "cutout": slugify(q) in a.cutout} for q in a.photo] + \
+              [{"id": slugify(n), "person": n, "cutout": True} for n in a.person] + \
+              [{"id": slugify(u.split("=", 1)[0]), "url": u.split("=", 1)[1], "cutout": slugify(u.split("=", 1)[0]) in a.cutout} for u in a.photo_url]
+        ids = {p["id"] for p in new}
+        spec["photos"] = [p for p in spec.get("photos", []) if p["id"] not in ids] + new
+    only_new = bool(a.photo or a.person or a.photo_url or a.logo or a.article or a.headline_from)
     if not spec:
         sys.exit("nothing to fetch — give --logo/--photo/--person/--article or write assets.json")
     reel.mkdir(parents=True, exist_ok=True)
@@ -478,10 +483,11 @@ def main():
 
     c = Ctx(reel, a.slug)
     jobs = []
-    if spec.get("headlineFrom"): jobs.append(("headline", lambda: headline_from(c, spec["headlineFrom"])))
-    elif spec.get("article"): jobs.append(("headline", lambda: fetch_headline(c, spec["article"])))
-    for n in spec.get("logos", []): jobs.append((f"logo {n}", lambda n=n: fetch_logo(c, n)))
-    for ph in spec.get("photos", []):
+    # with arguments: fetch only what was named; with none: refresh everything in assets.json
+    if a.headline_from or (not only_new and spec.get("headlineFrom")): jobs.append(("headline", lambda: headline_from(c, spec["headlineFrom"])))
+    elif a.article or (not only_new and spec.get("article")): jobs.append(("headline", lambda: fetch_headline(c, spec["article"])))
+    for n in (a.logo if only_new else spec.get("logos", [])): jobs.append((f"logo {n}", lambda n=n: fetch_logo(c, n)))
+    for ph in (new if only_new else spec.get("photos", [])):
         if "url" in ph: jobs.append((f"photo {ph['id']}", lambda ph=ph: fetch_photo_url(c, ph["url"], ph["id"], ph.get("cutout", False))))
         elif "person" in ph: jobs.append((f"person {ph['person']}", lambda ph=ph: fetch_person(c, ph["person"], ph["id"], ph.get("cutout", True))))
         else: jobs.append((f"photo {ph['query']}", lambda ph=ph: fetch_photo_search(c, ph["query"], ph["id"], ph.get("cutout", False))))
@@ -491,7 +497,11 @@ def main():
             print(f"✓ {label}")
         except Fail as e:
             c.fails.append(str(e)); print(f"✗ {e}")
-    (c.dir / "sources.json").write_text(json.dumps({"slug": a.slug, "assets": c.sources, "failed": c.fails}, indent=1, ensure_ascii=False) + "\n")
+    old_p = c.dir / "sources.json"
+    if old_p.exists():                                     # keep provenance of files this run didn't touch
+        mine = {x["file"] for x in c.sources}
+        c.sources = [x for x in json.loads(old_p.read_text()).get("assets", []) if x["file"] not in mine and (c.dir / x["file"]).exists()] + c.sources
+    old_p.write_text(json.dumps({"slug": a.slug, "assets": c.sources, "failed": c.fails}, indent=1, ensure_ascii=False) + "\n")
     contact(c)
     # ledger: photos this reel uses can't be another reel's hero
     c.ledger["entries"] = [e for e in c.ledger["entries"] if e["slug"] != a.slug] + \

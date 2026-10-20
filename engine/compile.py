@@ -27,6 +27,10 @@ class CompileError(Exception):
     pass
 
 
+def E_arr(v):
+    return [] if v is None else v if isinstance(v, list) else [v]
+
+
 def norm(w):
     return re.sub(r"^[^\w]+|[^\w]+$", "", w.lower().replace("’", "'"))
 
@@ -169,7 +173,9 @@ def image_size(path):
 
 
 MOVES = {"punch": {"amt": 0.12, "dur": 0.9, "max": 0.35}, "whip": {"amt": 0.6, "dur": 0, "max": 1.2},
-         "pull": {"amt": 0.18, "dur": 1.2, "max": 0.4}, "push": {"amt": 0.08, "dur": 2.0, "max": 0.2}}
+         "pull": {"amt": 0.18, "dur": 1.2, "max": 0.4}, "push": {"amt": 0.08, "dur": 2.0, "max": 0.2},
+         "inset": {"amt": 0.24, "dur": 1.6, "max": 0.4}}
+CAP_STYLES = ("serif", "karaoke", "wipe", "run", "chips")
 EMPH = re.compile(r"\*([\^_]?)([^*]+)\*")
 
 
@@ -226,7 +232,7 @@ def local_shot(reel, typ):
     return {"props": spec.get("props", []), "anchors": spec.get("anchors", ["in"]), "local": True}
 
 
-BROLL = {"stack": (2, 5), "collage": (2, 4), "cameo": (1, 1)}
+BROLL = {"stack": (2, 5), "collage": (2, 4), "cameo": (1, 1), "full": (1, 4)}
 
 
 def compile_broll(reel, items, clock):
@@ -252,7 +258,7 @@ def compile_broll(reel, items, clock):
         if end - at[0] > 4.5:
             raise CompileError(f"broll {j}: {end - at[0]:.1f}s on screen — a cutaway is ≤ 4.5s; the A-roll carries the story")
         item = {"kind": kind, "at": at, "out": round(end, 3), "images": imgs, "tone": b.get("tone", "duo")}
-        for k in ("name", "role", "side", "y", "names"):
+        for k in ("name", "role", "side", "y", "names", "focus"):
             if k in b:
                 item[k] = b[k]
         if kind == "cameo" and not b.get("name"):
@@ -357,6 +363,12 @@ def compile_reel(arg, final=False):
         raise CompileError(f"captions.style '{style}' — use plain or play")
     for c in kept:
         c["words"] = cue_words(c, clock)
+    # cue styles: captions.cues {"<cue index>": style} wins, else captions.rotation cycles, else serif
+    rot = cap.get("rotation") or ["serif"]
+    for k, c in enumerate(kept):
+        c["style"] = (cap.get("cues") or {}).get(str(k)) or rot[k % len(rot)]
+        if c["style"] not in CAP_STYLES:
+            raise CompileError(f"caption {k}: style '{c['style']}' — use {', '.join(CAP_STYLES)}")
 
     # ghost words: one huge word behind the scenes while its cue runs (max 3 per reel — they are accents, not wallpaper)
     ghosts = []
@@ -387,6 +399,17 @@ def compile_reel(arg, final=False):
         moves.append(mv)
     if len(moves) > 8:
         raise CompileError(f"{len(moves)} camera moves — max 8 (a move on every line is noise)")
+    # captions.camera "phrase": the stage re-frames on every new caption cue (the reference's phrase cut) — a held zoom
+    # level that alternates tight / wide and leans toward the side the cue sits on; never inside a move's own span
+    if cap.get("camera") == "phrase":
+        levels, busy = cap.get("levels", [0.0, 0.1, 0.03, 0.13]), [(m["at"] - 0.3, m["at"] + max(m["dur"], 0.5) + 0.3) for m in moves]
+        last = -9
+        for k, c in enumerate(kept):
+            if c["in"] - last < 0.9 or any(a <= c["in"] <= b for a, b in busy):
+                continue
+            moves.append({"kind": "step", "at": c["in"], "amt": levels[k % len(levels)], "lvl": levels[k % len(levels)], "dur": 0,
+                          "x": 478 + (24 if k % 2 else -24), "y": 900})
+            last = c["in"]
 
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
           "brand": json.loads((ENGINE / "brand.json").read_text()), "theme": theme, "captionStyle": style, "figureKeys": bool(cap.get("figureKeys")), "ghosts": ghosts, "moves": moves,

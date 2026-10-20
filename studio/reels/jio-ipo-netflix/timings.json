@@ -1,6 +1,6 @@
 {
   "source": "estimate",
-  "scriptHash": "4c7b8f34d979",
+  "scriptHash": "f2500e152514",
   "voiceOffset": 0.35,
   "voiceEnd": 26.398,
   "duration": 29.098,
@@ -42,7 +42,7 @@
     {
       "index": 1,
       "beat": "hook",
-      "text": "Jio Platforms goes public.",
+      "text": "Jio Platforms goes *public*.",
       "start": 1.991,
       "end": 3.635
     },
@@ -63,28 +63,28 @@
     {
       "index": 4,
       "beat": "context",
-      "text": "Yet it sells just *2.9%* of Jio.",
+      "text": "Yet it sells *just* 2.9% of Jio.",
       "start": 8.75,
       "end": 10.532
     },
     {
       "index": 5,
       "beat": "context",
-      "text": "One lot: 12 shares,",
+      "text": "*One* lot: 12 shares,",
       "start": 11.163,
       "end": 12.502
     },
     {
       "index": 6,
       "beat": "context",
-      "text": "*₹13,428*.",
+      "text": "₹13,428.",
       "start": 12.771,
       "end": 13.566
     },
     {
       "index": 7,
       "beat": "price",
-      "text": "RIL holders get a *₹2,500 Cr* quota.",
+      "text": "RIL holders get a ₹2,500 Cr *quota*.",
       "start": 14.271,
       "end": 16.946
     },
@@ -105,14 +105,14 @@
     {
       "index": 10,
       "beat": "sowhat",
-      "text": "Anchors bid today.",
+      "text": "Anchors bid *today*.",
       "start": 21.68,
       "end": 22.808
     },
     {
       "index": 11,
       "beat": "sowhat",
-      "text": "Retail gets *October 21 to 23*.",
+      "text": "*Retail* gets October 21 to 23.",
       "start": 23.155,
       "end": 26.398
     }

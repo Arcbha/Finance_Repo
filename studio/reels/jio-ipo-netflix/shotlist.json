@@ -2,58 +2,135 @@
  "slug": "jio-ipo-netflix",
  "theme": "ember",
  "captions": {
-  "style": "plain"
+  "style": "play",
+  "rotation": [
+   "wipe",
+   "chips",
+   "serif",
+   "karaoke",
+   "run"
+  ],
+  "cues": {
+   "0": "wipe",
+   "1": "karaoke",
+   "2": "serif",
+   "3": "run",
+   "4": "serif",
+   "5": "karaoke",
+   "6": "wipe",
+   "7": "karaoke",
+   "8": "wipe",
+   "9": "run",
+   "10": "chips",
+   "11": "serif"
+  },
+  "ghosts": [
+   {
+    "word": "EVER",
+    "band": true
+   },
+   "just",
+   "Retail"
+  ],
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ]
  },
  "moves": [
   {
+   "kind": "inset",
+   "at": "end:rupees+0.1",
+   "amt": 0.1,
+   "dur": 1.7
+  },
+  {
    "kind": "punch",
    "at": "word:record",
-   "amt": 0.12,
+   "amt": 0.084,
    "x": 478,
    "y": 800
   },
   {
    "kind": "whip",
    "at": "word:Yet",
-   "amt": 0.5
+   "amt": 0.245
+  },
+  {
+   "kind": "pull",
+   "at": "word:sells",
+   "amt": 0.06,
+   "dur": 1.2
   },
   {
    "kind": "whip",
    "at": "word:One",
-   "amt": 0.6
+   "amt": 0.28
   },
   {
    "kind": "punch",
    "at": "word:quota",
-   "amt": 0.14,
+   "amt": 0.098,
    "dur": 0.7
-  },
-  {
-   "kind": "push",
-   "at": "word:Retail",
-   "amt": 0.1,
-   "dur": 2.6
-  },
-  {
-   "kind": "push",
-   "at": "word:India's",
-   "amt": 0.08,
-   "dur": 2.3
-  },
-  {
-   "kind": "push",
-   "at": "word:13,428",
-   "amt": 0.08,
-   "dur": 3.0
-  },
-  {
-   "kind": "push",
-   "at": "word:Since",
-   "amt": 0.08,
-   "dur": 3.6
   }
  ],
- "broll": [],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "end:rupees+0.1",
+    "word:Platforms"
+   ],
+   "out": "word:India's+0.2",
+   "images": [
+    "assets/photo-jwc-fountain.jpg",
+    "assets/photo-jio-store.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 55%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:R-I-L"
+   ],
+   "out": "word:2,500",
+   "images": [
+    "assets/photo-ambani-visit.jpg"
+   ],
+   "tone": "color",
+   "focus": "44% 30%",
+   "name": "Mukesh Ambani",
+   "role": "Chairman · Reliance Industries"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Since"
+   ],
+   "out": "word:R-I-L#2",
+   "images": [
+    "assets/photo-dalal-street.jpg"
+   ],
+   "tone": "color",
+   "focus": "45% 50%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Anchors"
+   ],
+   "out": "word:October+0.2",
+   "images": [
+    "assets/photo-bse-bell.jpg"
+   ],
+   "tone": "color",
+   "focus": "55% 40%"
+  }
+ ],
  "shots": [
   {
    "type": "LotWall",
@@ -67,8 +144,8 @@
     "in": "t:0",
     "value": "word:30,213",
     "valueEnd": "end:rupees",
-    "subject": "word:Jio",
-    "public": "word:public"
+    "subject": "word:30,213+0.5",
+    "public": "word:30,213+0.85"
    }
   },
   {
@@ -89,7 +166,7 @@
     "source": "Mint · 19 Oct 2026"
    },
    "anchors": {
-    "in": "word:India's",
+    "in": "word:India's+0.25",
     "tags": "words:IPO,EVER",
     "highlight": "word:biggest"
    }
@@ -173,12 +250,12 @@
    },
    "anchors": {
     "in": "word:Since",
-    "dates": "word:band",
+    "dates": "word:R-I-L",
     "bar1": "word:R-I-L",
     "bar1End": "end:2.3",
     "bar2": "word:Nifty",
     "bar2End": "end:1.2",
-    "verdict": "end:1.2+0.2"
+    "verdict": "end:1.2"
    }
   },
   {
@@ -214,9 +291,9 @@
    },
    "anchors": {
     "in": "word:Anchors",
-    "bid": "word:bid",
-    "retail": "word:Retail",
-    "lotIn": "word:gets",
+    "bid": "word:October+0.25",
+    "retail": "word:October+0.5",
+    "lotIn": "word:the",
     "days": "words:twenty-first,to,twenty-third"
    }
   },
