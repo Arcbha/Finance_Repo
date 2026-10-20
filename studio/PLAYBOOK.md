@@ -31,6 +31,8 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - T5 Opus writes its own signature shots (reel-local) — the library is a floor. Each reel must look unlike the previous ones (Freshness ≤0.6).
 - T6 Captions over photos read white (engine does it); a caption plate never shows empty (wipe bar grows with words).
 
+- T7 Text never glitches (spacex-earnings 9.9–10.1 s, editor-spotted): figures and money never go through a scramble/typing effect (the telemetry caption showed "13.6%" as "ZF.C%"); a counting number or a running clock never sits inside a motion-blurred span (a punch at 'six' doubled the digits "−13.1%"/"T+20:28:08") — land counters before a punch/whip, or punch after the count settles.
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)

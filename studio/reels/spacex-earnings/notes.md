@@ -67,3 +67,6 @@ URLs: Mint https://www.livemint.com/market/stock-market-news/spacex-shares-down-
 - captions: `telemetry` (LIVE + mission clock lower third, scrambled-readout lock-in) for 6 cues, `events` (flight-event rail) for cues 4–5; old styles kept: serif (hook only). Ghost band dropped.
 - transition `star-streak-handover`: stars pan/streak at every shot change. Promote all four if published.
 - Critic p2-1 fixes: StatCard → `NextDayClock`, SearchToChart → `GoNoGo`, NumberStack → `StarlinkTrain` (all reel-local, figures via prices:/figures: refs). Telemetry scramble locks in 0.12 s. Style audit: PASS, own shots 60%.
+
+## Known issue (editor, 2026-10-20) — not re-rendered
+- 9.9–10.1 s: telemetry caption scrambles '13.6%' (shows 'ZF.C%'); punch at 'six' motion-blurs the counting −13.x% and the T+ clock (doubled digits). Fix on the voice pass: no scramble on figure tokens; move the punch after the count lands. → PLAYBOOK T7.
