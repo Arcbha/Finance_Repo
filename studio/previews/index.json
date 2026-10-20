@@ -10,12 +10,12 @@
    "moves": 12,
    "duration": 31.581,
    "timing": "estimate",
-   "audit": "PASS",
-   "critic": "ESCALATE",
+   "audit": "FAIL",
+   "critic": "FIX",
    "mp4": "studio/previews/spacex-earnings.mp4",
    "poster": "studio/previews/spacex-earnings.jpg",
    "mb": 3.1,
-   "rendered": "2026-10-20T12:01:47Z"
+   "rendered": "2026-10-20T12:20:49Z"
   },
   {
    "slug": "jio-ipo-netflix",

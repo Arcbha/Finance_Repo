@@ -132,6 +132,24 @@
    "kind": "transition",
    "reel": "spacex-earnings",
    "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  },
+  {
+   "id": "next-day-clock",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "webcast mission clock as subject: T+ clock races through results night while the reaction counts; event line flips to T+1 DAY, ladder drops a notch"
+  },
+  {
+   "id": "go-no-go-poll",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "mission-control GO/NO-GO console: stock vs index rows with status lamps, NO-GO red / GO green, losing row struck out"
+  },
+  {
+   "id": "starlink-train",
+   "kind": "shot",
+   "reel": "spacex-earnings",
+   "what": "revenue growth as a satellite train that stretches 66% past last year's ghost run on the spoken growth"
   }
  ]
 }

@@ -226,10 +226,16 @@
   }
  ],
  "localShots": [
+  "GoNoGo",
+  "NextDayClock",
+  "StarlinkTrain",
   "Trajectory"
  ],
  "localFiles": [
+  "GoNoGo",
+  "NextDayClock",
   "Orbit",
+  "StarlinkTrain",
   "Trajectory"
  ],
  "background": "orbit-deck",
@@ -258,6 +264,21 @@
    "id": "star-streak-handover",
    "kind": "transition",
    "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  },
+  {
+   "id": "next-day-clock",
+   "kind": "shot",
+   "what": "webcast mission clock as subject: T+ clock races through results night while the reaction counts; event line flips to T+1 DAY, ladder drops a notch"
+  },
+  {
+   "id": "go-no-go-poll",
+   "kind": "shot",
+   "what": "mission-control GO/NO-GO console: stock vs index rows with status lamps, NO-GO red / GO green, losing row struck out"
+  },
+  {
+   "id": "starlink-train",
+   "kind": "shot",
+   "what": "revenue growth as a satellite train that stretches 66% past last year's ghost run on the spoken growth"
   }
  ],
  "shots": [
@@ -372,11 +393,12 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "NextDayClock",
    "in": "focusPull",
    "props": {
-    "title": "Day after Q2 results",
-    "sub": "SPCX · 4 → 5 Aug close",
+    "title": "SPCX · mission clock",
+    "from": "Q2 RESULTS · 4 AUG",
+    "to": "T+1 DAY · 5 AUG CLOSE",
     "value": {
      "symbol": "SpaceX · day after Q2 results",
      "first": 125.33,
@@ -388,15 +410,18 @@
     }
    },
    "at": {
-    "in": 8.61
+    "in": 8.61,
+    "value": 8.936,
+    "valueEnd": 10.638,
+    "clock": 10.96
    }
   },
   {
-   "type": "SearchToChart",
-   "in": "morph",
+   "type": "GoNoGo",
+   "in": "focusPull",
    "props": {
-    "title": "Since day one · 12 Jun → 19 Oct",
-    "query": "SPCX vs Nasdaq",
+    "title": "GO / NO-GO POLL",
+    "sub": "Since day one · 12 Jun → 19 Oct",
     "series": [
      {
       "symbol": "SpaceX",
@@ -421,78 +446,60 @@
      "SpaceX",
      "Nasdaq"
     ],
-    "verdict": [
-     "Stock move",
-     "Market move"
+    "codes": [
+     "SPCX · NASDAQ",
+     "^IXIC · INDEX"
     ]
    },
    "at": {
     "in": 12.044,
-    "query": 12.635,
-    "send": 13.273,
-    "bar1": 14.056,
-    "bar1End": 15.067,
-    "toggle": 16.002,
-    "bar2": 16.652,
-    "bar2End": 17.531,
-    "verdict": [
-     17.592,
-     17.812
-    ],
-    "strike": 18.012
+    "row1": 14.056,
+    "row1End": 15.067,
+    "row2": 16.652,
+    "row2End": 17.531,
+    "strike": 17.681
    }
   },
   {
-   "type": "NumberStack",
+   "type": "StarlinkTrain",
    "in": "focusPull",
    "props": {
     "title": "Starlink · Q2 2026",
-    "sub": "Connectivity segment",
-    "rows": [
-     {
-      "label": "Revenue",
-      "value": {
-       "value": 4.3,
-       "prev": 2.59,
-       "unit": "bn",
-       "currency": "USD",
-       "basis": "YoY",
-       "growth": 66,
-       "note": "Connectivity segment (incl. Starlink) Q2 2026 revenue $4.291bn, +66% YoY; prev derived = 4.291/1.66",
-       "sources": [
-        "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
-        "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
-        "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
-       ],
-       "change": 66.0232,
-       "pts": 1.71
-      }
-     },
-     {
-      "label": "Growth, year on year",
-      "value": {
-       "value": 66,
-       "unit": "%",
-       "basis": "YoY, Q2 2026 Connectivity revenue",
-       "sources": [
-        "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
-        "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
-        "https://www.benton.org/headlines/spacex-reports-second-quarter-2026-results"
-       ]
-      }
-     }
-    ]
+    "sub": "Connectivity revenue",
+    "value": {
+     "value": 4.3,
+     "prev": 2.59,
+     "unit": "bn",
+     "currency": "USD",
+     "basis": "YoY",
+     "growth": 66,
+     "note": "Connectivity segment (incl. Starlink) Q2 2026 revenue $4.291bn, +66% YoY; prev derived = 4.291/1.66",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+      "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+      "https://telecomlead.com/satellite/spacex-q2-2026-revenue-jumps-92-to-7-8-bn-as-starlink-subscribers-double-to-12-mn-ai-capex-hits-15-8-bn-127124"
+     ],
+     "change": 66.0232,
+     "pts": 1.71
+    },
+    "growth": {
+     "value": 66,
+     "unit": "%",
+     "basis": "YoY, Q2 2026 Connectivity revenue",
+     "sources": [
+      "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+      "https://www.xtb.com/en/market-analysis/spacex-shares-drop-6-after-earnings-is-space-no-longer-enough-for-wall-street",
+      "https://www.benton.org/headlines/spacex-reports-second-quarter-2026-results"
+     ]
+    },
+    "ghost": "Q2 2025 RUN"
    },
    "at": {
     "in": 19.669,
-    "values": [
-     19.919,
-     22.189
-    ],
-    "valuesEnd": [
-     21.097,
-     23.241
-    ]
+    "value": 19.919,
+    "valueEnd": 21.097,
+    "grow": 22.189,
+    "growEnd": 23.241
    }
   },
   {
