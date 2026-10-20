@@ -104,10 +104,34 @@
    "what": "LotWall/RecordTowers/Sliver/LotTicket/MoveSplit/BidWeek — one tile = one lot"
   },
   {
-   "id": "trajectory",
-   "kind": "shot",
+   "id": "orbit-deck",
+   "kind": "background",
    "reel": "spacex-earnings",
-   "what": "share price drawn as a rocket flight path with apogee pin"
+   "what": "deep-space A-roll canvas: parallax starfield, an Earth limb that sinks and curves as the reel gains altitude, altitude ladder on the margin"
+  },
+  {
+   "id": "starlink-shells",
+   "kind": "texture",
+   "reel": "spacex-earnings",
+   "what": "colour-field texture: globe ringed by orbital planes with Starlink satellite trains; planes fill in as the figure lands"
+  },
+  {
+   "id": "caption-telemetry",
+   "kind": "caption",
+   "reel": "spacex-earnings",
+   "what": "webcast lower third: LIVE pip + mission clock T+mm:ss, accent rule grows with the words, each word locks in from a scrambled readout"
+  },
+  {
+   "id": "caption-events",
+   "kind": "caption",
+   "reel": "spacex-earnings",
+   "what": "flight-event rail: each word sits on a timeline dot with its T+ stamp, the dot lights and the rail fills as it is spoken"
+  },
+  {
+   "id": "star-streak-handover",
+   "kind": "transition",
+   "reel": "spacex-earnings",
+   "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
   }
  ]
 }
