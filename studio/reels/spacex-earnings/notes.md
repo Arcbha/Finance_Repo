@@ -66,3 +66,4 @@ URLs: Mint https://www.livemint.com/market/stock-market-news/spacex-shares-down-
 - texture `starlink-shells` replaces the chip-cell squares in the $18.4 bn FieldFigure.
 - captions: `telemetry` (LIVE + mission clock lower third, scrambled-readout lock-in) for 6 cues, `events` (flight-event rail) for cues 4–5; old styles kept: serif (hook only). Ghost band dropped.
 - transition `star-streak-handover`: stars pan/streak at every shot change. Promote all four if published.
+- Critic p2-1 fixes: StatCard → `NextDayClock`, SearchToChart → `GoNoGo`, NumberStack → `StarlinkTrain` (all reel-local, figures via prices:/figures: refs). Telemetry scramble locks in 0.12 s. Style audit: PASS, own shots 60%.

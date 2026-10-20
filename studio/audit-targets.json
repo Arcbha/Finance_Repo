@@ -38,5 +38,7 @@
  "caption_fonts": [
   "Instrument Serif"
  ],
- "min_broll_pct": 25
+ "min_broll_pct": 25,
+ "min_own_share": 0.35,
+ "max_stale_cards": 2
 }

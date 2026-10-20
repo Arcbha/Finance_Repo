@@ -27,6 +27,21 @@
    "id": "star-streak-handover",
    "kind": "transition",
    "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  },
+  {
+   "id": "next-day-clock",
+   "kind": "shot",
+   "what": "webcast mission clock as subject: T+ clock races through results night while the reaction counts; event line flips to T+1 DAY, ladder drops a notch"
+  },
+  {
+   "id": "go-no-go-poll",
+   "kind": "shot",
+   "what": "mission-control GO/NO-GO console: stock vs index rows with status lamps, NO-GO red / GO green, losing row struck out"
+  },
+  {
+   "id": "starlink-train",
+   "kind": "shot",
+   "what": "revenue growth as a satellite train that stretches 66% past last year's ghost run on the spoken growth"
   }
  ],
  "captions": {
@@ -183,23 +198,27 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "NextDayClock",
    "in": "focusPull",
    "props": {
-    "title": "Day after Q2 results",
-    "sub": "SPCX · 4 → 5 Aug close",
+    "title": "SPCX · mission clock",
+    "from": "Q2 RESULTS · 4 AUG",
+    "to": "T+1 DAY · 5 AUG CLOSE",
     "value": "prices:SPCX_Q2"
    },
    "anchors": {
-    "in": "word:fell"
+    "in": "word:fell",
+    "value": "word:thirteen",
+    "valueEnd": "end:percent",
+    "clock": "word:next"
    }
   },
   {
-   "type": "SearchToChart",
-   "in": "morph",
+   "type": "GoNoGo",
+   "in": "focusPull",
    "props": {
-    "title": "Since day one · 12 Jun → 19 Oct",
-    "query": "SPCX vs Nasdaq",
+    "title": "GO / NO-GO POLL",
+    "sub": "Since day one · 12 Jun → 19 Oct",
     "series": [
      "prices:SPCX",
      "prices:^IXIC"
@@ -208,54 +227,36 @@
      "SpaceX",
      "Nasdaq"
     ],
-    "verdict": [
-     "Stock move",
-     "Market move"
+    "codes": [
+     "SPCX · NASDAQ",
+     "^IXIC · INDEX"
     ]
    },
    "anchors": {
     "in": "word:Since-0.2",
-    "query": "word:day",
-    "send": "word:SpaceX",
-    "bar1": "word:eight",
-    "bar1End": "end:one#2",
-    "toggle": "word:Nasdaq",
-    "bar2": "word:two#1",
-    "bar2End": "end:one#3",
-    "verdict": [
-     "word:Starlink-0.72",
-     "word:Starlink-0.5"
-    ],
-    "strike": "word:Starlink-0.3"
+    "row1": "word:eight",
+    "row1End": "end:one#2",
+    "row2": "word:two#1",
+    "row2End": "end:one#3",
+    "strike": "end:one#3+0.15"
    }
   },
   {
-   "type": "NumberStack",
+   "type": "StarlinkTrain",
    "in": "focusPull",
    "props": {
     "title": "Starlink · Q2 2026",
-    "sub": "Connectivity segment",
-    "rows": [
-     {
-      "label": "Revenue",
-      "value": "figures:STARLINK_REV"
-     },
-     {
-      "label": "Growth, year on year",
-      "value": "figures:STARLINK_GROWTH"
-     }
-    ]
+    "sub": "Connectivity revenue",
+    "value": "figures:STARLINK_REV",
+    "growth": "figures:STARLINK_GROWTH",
+    "ghost": "Q2 2025 RUN"
    },
    "anchors": {
     "in": "word:4.3-0.25",
-    "values": [
-     "word:4.3",
-     "word:sixty-six"
-    ],
-    "valuesEnd": [
-     "end:dollars",
-     "end:percent"
-    ]
+    "value": "word:4.3",
+    "valueEnd": "end:dollars",
+    "grow": "word:sixty-six",
+    "growEnd": "end:percent"
    }
   },
   {

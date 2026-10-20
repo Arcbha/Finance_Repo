@@ -54,12 +54,15 @@
         g.fillStyle = `rgba(255,214,150,${0.18 + 0.25 * hash(i + 11)})`; g.fillRect(x, y, 2, 2);
       }
       // altitude ladder on the right margin (outside the safe zone): ticks scroll down as altitude rises
-      const step = 36, off = (t * 22 + pan * 40) % step;
+      // NextDayClock: the ladder drops a notch (altitude lost) on its clock word, the marker flashes loss red
+      let drop = 0, red = 0;
+      for (const s of (E.tl.shots || []).filter(s => s.type === 'NextDayClock')) { drop += eIO(P(t, s.at.clock, s.at.clock + 0.5)); red = Math.max(red, P(t, s.at.clock, s.at.clock + 0.15) * (1 - P(t, s.at.clock + 1.2, s.at.clock + 1.8))) }
+      const step = 36, off = ((t * 22 + pan * 40 - drop * 180) % step + step) % step;
       for (let j = -1; j < 1920 / step + 1; j++) {
-        const y = j * step + off, major = (j - Math.floor((t * 22 + pan * 40) / step)) % 5 === 0;
+        const y = j * step + off, major = ((j - Math.floor((t * 22 + pan * 40 - drop * 180) / step)) % 5 + 5) % 5 === 0;
         g.fillStyle = `rgba(${ink},${major ? 0.16 : 0.08})`; g.fillRect(1052 - (major ? 22 : 10), y, major ? 22 : 10, 2);
       }
-      g.fillStyle = `rgba(${acc},.5)`; g.beginPath(); g.moveTo(1022, 960); g.lineTo(1008, 952); g.lineTo(1008, 968); g.fill();
+      g.fillStyle = red > 0.01 ? `rgba(${E.T.lossRGB},${0.5 + 0.5 * red})` : `rgba(${acc},.5)`; g.beginPath(); g.moveTo(1022, 960); g.lineTo(1008, 952); g.lineTo(1008, 968); g.fill();
     },
   });
 
@@ -129,7 +132,7 @@
         sp.forEach((s, j) => {
           const w = c.words[j], on = t >= w.at - 0.03, life = t - (w.at - 0.03), full = w.t + (w.sp ? ' ' : '');
           if (!on) { css(s, { opacity: 0 }); return }
-          const lock = clamp(life / 0.18, 0, 1), n = w.t.length, fixed = Math.floor(lock * n + 1e-6);
+          const lock = clamp(life / 0.12, 0, 1), n = w.t.length, fixed = Math.floor(lock * n + 1e-6);
           s.textContent = lock >= 1 ? full : [...w.t].map((ch, ci) => ci < fixed || /[\s.,:;!?$%]/.test(ch) ? ch : GLYPHS[Math.floor(hash(j * 31 + ci * 7 + Math.floor(t * 40)) * GLYPHS.length)]).join('') + (w.sp ? ' ' : '');
           css(s, { opacity: 1, color: lock < 1 ? col[1] : tint(w, col), textShadow: glow });
           reach = Math.max(reach, s.offsetLeft + s.offsetWidth);
