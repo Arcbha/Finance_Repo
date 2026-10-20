@@ -1,0 +1,266 @@
+{
+ "slug": "eternal-q2",
+ "theme": "paper",
+ "background": "route-map",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ],
+  "cues": {
+   "0": "karaoke",
+   "1": "kot",
+   "2": "serif",
+   "3": "wipe",
+   "4": "kot",
+   "5": "chips",
+   "6": "wipe",
+   "7": "karaoke",
+   "8": "serif",
+   "9": "kot",
+   "10": "serif"
+  }
+ },
+ "moves": [
+  {
+   "kind": "whip",
+   "at": "word:This",
+   "amt": 0.3
+  },
+  {
+   "kind": "punch",
+   "at": "word:against",
+   "amt": 0.12,
+   "dur": 0.7
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "end:Wednesday+0.25",
+   "out": "word:Order-0.05",
+   "images": [
+    "assets/photo-blinkit-handover.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "word:says-0.05",
+   "out": "word:two-0.1",
+   "images": [
+    "assets/photo-zomato-app.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:dark-0.1",
+    "word:Securities"
+   ],
+   "out": "word:This-0.1",
+   "images": [
+    "assets/photo-blinkit-bag.jpg",
+    "assets/photo-zomato-rider.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "word:traffic-0.25",
+   "out": "word:On#2-0.05",
+   "images": [
+    "assets/photo-zomato-fleet.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "cameo",
+   "at": "word:Blinkit",
+   "out": "word:Order-0.05",
+   "images": [
+    "assets/photo-dhindsa-cutout.png"
+   ],
+   "name": "Albinder Dhindsa",
+   "role": "Group CEO, Eternal · built Blinkit",
+   "side": "right"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "route-map",
+   "kind": "background",
+   "what": "newsprint street map; a dotted delivery route from a dark-store pin to a home pin draws itself across the whole reel with a rider dot — the reel is the order in transit"
+  },
+  {
+   "id": "pin-drop",
+   "kind": "texture",
+   "what": "colour field becomes a city map; dark-store pins drop with 10-minute radius rings, doubling as the store count lands"
+  },
+  {
+   "id": "caption-kot",
+   "kind": "caption",
+   "what": "kitchen-order-ticket strip: thermal paper feeds from a printer slot, words print in on their time, marker swipe on the accent word"
+  },
+  {
+   "id": "order-bill",
+   "kind": "shot",
+   "what": "hook as a delivery bill: line items print, the TOTAL figure is too big for the paper and overflows both edges, marker loop circles it"
+  },
+  {
+   "id": "wrong-way-rider",
+   "kind": "shot",
+   "what": "price verdict as a road from above: benchmark = traffic streaming down, stock = one rider riding up against it; lane arrows light on the verdict"
+  },
+  {
+   "id": "arriving-card",
+   "kind": "shot",
+   "what": "results as an order in transit: tracker card with mini map, ETA on the date word, stepper whose last step pulses on 'deliver'; the hook's bill rides along as a torn stub"
+  }
+ ],
+ "shots": [
+  {
+   "type": "OrderBill",
+   "props": {
+    "header": "Q2 FY27 · EST.",
+    "valueLabel": "ADJ. PROFIT · YoY",
+    "items": [
+     {
+      "label": "Revenue",
+      "value": "figures:REVENUE"
+     },
+     {
+      "label": "EBITDA",
+      "value": "figures:EBITDA"
+     },
+     {
+      "label": "Adj. profit",
+      "value": "figures:ADJ_PAT"
+     }
+    ],
+    "value": "figures:ADJ_PAT_GROWTH",
+    "by": "Kotak Institutional Equities · estimate"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:351",
+    "valueEnd": "end:percent",
+    "mark": "word:That's",
+    "label": "word:profit",
+    "by": "word:Kotak"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1310,
+     82
+    ],
+    "tags": [
+     "Eternal",
+     "Results · Wed 21 Oct"
+    ],
+    "source": "Mint · 20 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:from-0.2",
+    "tags": [
+     "word:Eternal",
+     "word:Wednesday"
+    ],
+    "highlight": "word:on"
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": "focusPull",
+   "props": {
+    "texture": "pin-drop",
+    "steps": [
+     {
+      "value": "figures:BLINKIT_NOV_QOQ",
+      "label": "Blinkit order value, Q2 vs Q1",
+      "sub": "Motilal Oswal estimate"
+     },
+     {
+      "value": "figures:BLINKIT_STORES_ADD",
+      "label": "New Blinkit dark stores in Q2",
+      "sub": "HDFC Securities estimate"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Order-0.1",
+    "values": [
+     "word:22.7",
+     "word:two"
+    ],
+    "valuesEnd": [
+     "end:percent",
+     "end:fifty"
+    ]
+   }
+  },
+  {
+   "type": "WrongWayRider",
+   "props": {
+    "series": [
+     "prices:^NSEI",
+     "prices:ETERNAL"
+    ],
+    "labels": [
+     "Nifty 50",
+     "Eternal"
+    ],
+    "window": "2026 so far"
+   },
+   "anchors": {
+    "in": "word:This",
+    "card1": "word:Nifty",
+    "bar1": "word:12.4",
+    "bar1End": "end:percent",
+    "card2": "word:Eternal",
+    "bar2": "word:15.2",
+    "bar2End": "end:percent#2",
+    "verdict": "word:against"
+   }
+  },
+  {
+   "type": "ArrivingCard",
+   "props": {
+    "title": "Eternal · Q2 FY27 results",
+    "eta": "Wed · 21 Oct",
+    "steps": [
+     "Estimated",
+     "Packed",
+     "Out for delivery",
+     "Results"
+    ],
+    "value": "figures:ADJ_PAT_GROWTH",
+    "valueLabel": "The bill · Kotak est."
+   },
+   "anchors": {
+    "in": "word:On",
+    "due": "word:Wednesday",
+    "deliver": "word:deliver"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:deliver+0.05"
+   }
+  }
+ ]
+}

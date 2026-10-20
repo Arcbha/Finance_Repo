@@ -16,7 +16,7 @@ E.shot('OrderBill', ctx => {
   const plus = v => (v.value > 0 ? '+' : '');
   return {
     win: [T, N + 0.45],
-    keys: [[T, 478, 860, 1.0], [N + 0.4, 478, 840, 1.06]],
+    keys: [[T, 478, 760, 1.0], [N + 0.4, 478, 750, 1.06]],
     fast: [],
     events: [T, T + 0.12, T + 0.27, T + 0.42, at.value, at.valueEnd, at.mark, at.label, at.by],
     build() {
