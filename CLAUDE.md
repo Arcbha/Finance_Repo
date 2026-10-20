@@ -7,6 +7,10 @@
 - Always ask the user before anything that spends ElevenLabs or OpenRouter credits (`npm run vo` without `--estimate`, `npm run sfx` without `--check`, any paid API call).
 - Save work with: `npm run save -- "<message>"`
 
+## Start here (every new chat)
+
+Read `studio/STATE.md` first — current reels, standing decisions, open items. Rules and the editor's taste: `studio/PLAYBOOK.md` (P/T lines). Visual vocabulary: `studio/novelty.json`. End a working session with `/handoff` so the next chat inherits everything.
+
 ## Roadmap
 
 - **Phase 1 — Bring-up**
@@ -17,6 +21,6 @@
 - **Phase 3 — Reels 2–5:** one reel per OpenCode session. Every new failure goes into error-log.md and the audit. After reel 5: review OpenRouter spend per reel and per agent, and quality against the design system; decide on model swaps or a flat-rate coding plan.
 - **Phase 4 — Steady state:** short weekly maintenance session. Fix recurring issues, improve components, update model IDs and prices.
 
-## Studio build (complete — next: first real reel via /reel)
+## Studio build (complete — now producing reels; status in studio/STATE.md)
 
 Stages, in build order: 1 folders/memory ✓ → Inbox site ✓ → 4 ingest ✓ → 2 engine ✓ (CXMT SSIM 0.9935) → 2b PhotoHero + NumberStack ✓ → 5 style-audit ✓ → 3 assets ✓ → 6 agents ✓ (.claude/agents: studier, director, builder, critic, learner) → 7 commands ✓ (/study /reel /critique /rate /consolidate). Git: the user's standing instruction (2026-10-19) — open a PR from the claude/ branch and **merge it into `main` yourself, without waiting**; the codespace, RM Inbox and the inbox Action all run from `main`.

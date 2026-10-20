@@ -42,6 +42,7 @@ show it with `E.figAny(v, k)` (k = 0..1 count-up). Never type a number into a sh
   `transition`/`animation`/`@keyframes`, timers, `fetch`.
 - Anchors land on spoken words; figures land at the end of their spoken figure.
 - Safe zone: content inside x 70–887, y 250–1500 (captions own 1236–1500 in play mode, ~1320–1450 in plain).
+- Figures never scramble; counters/clocks never change inside a `fast` (motion-blurred) window — blur averages sub-frames and doubles the digits (PLAYBOOK T7).
 - One hero per frame; text ≥ 20 px; no hard cuts — scenes hand over by focus pull, morph, sweep, wipe or whip.
 
 ## The bar (what the critic asks)

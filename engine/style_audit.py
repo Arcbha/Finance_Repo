@@ -290,13 +290,13 @@ def audit(slug, video=None):
     # stock cards keep coming back reel after reel (HeadlineProof / EndBrand are house staples and don't count)
     loc = set(tl.get("localShots", []))
     ins = [x["at"]["in"] for x in tl["shots"]] + [tl["duration"]]
-    own = sum(ins[k + 1] - ins[k] for k, x in enumerate(tl["shots"]) if x["type"] in loc) / tl["duration"]
+    own_share = sum(ins[k + 1] - ins[k] for k, x in enumerate(tl["shots"]) if x["type"] in loc) / tl["duration"]
     STAPLE = {"HeadlineProof", "EndBrand"}
     recent = [json.loads(f.read_text()) for f in others[-3:]]
     mine_lib = {x["type"] for x in tl["shots"] if x["type"] not in loc and x["type"] not in STAPLE}
     stale = sorted(ty for ty in mine_lib if sum(ty in {y["type"] for y in r["shots"]} for r in recent) >= 2)
-    okc = own >= T.get("min_own_share", 0.35) and len(stale) <= T.get("max_stale_cards", 2)
-    check("Creativity (no stagnation)", okc, f"{own:.0%} of the runtime in shots written for this reel · stale cards: {', '.join(stale) or 'none'}",
+    okc = own_share >= T.get("min_own_share", 0.35) and len(stale) <= T.get("max_stale_cards", 2)
+    check("Creativity (no stagnation)", okc, f"{own_share:.0%} of the runtime in shots written for this reel · stale cards: {', '.join(stale) or 'none'}",
           f"≥ {T.get('min_own_share', 0.35):.0%} own shots, ≤ {T.get('max_stale_cards', 2)} stock cards that ran in 2 of the last 3 reels")
     check("Freshness", top[0] <= T.get("max_sequence_similarity", 0.6), f"closest {top[1]} {top[0]} · {own} reel-own shot(s) · {len(tl.get('broll', []))} B-roll cutaway(s)", f"shot order ≤ {T.get('max_sequence_similarity', 0.6)} similar to any other reel")
 
