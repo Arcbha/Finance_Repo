@@ -1,0 +1,188 @@
+{
+ "slug": "spacex-earnings",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1408,
+   "height": 600,
+   "source_url": "https://www.livemint.com/market/stock-market-news/spacex-shares-down-35-from-ipo-listing-peak-elon-musk-firm-to-declare-earnings-today-when-where-to-check-online-11792477309523.html",
+   "title": "SpaceX shares: Down 35% from IPO listing peak, Elon Musk firm to declare earnings today - When, where to check online",
+   "highlight": [
+    48,
+    46,
+    1289,
+    82
+   ],
+   "licence": "screenshot of the cited article (editorial use)",
+   "sha256": "84e77236049c8d2d0dd27689187336f6a5ac98e8c3ba15c0889a9813ff888692",
+   "fetched": "2026-10-20T09:03:46+00:00"
+  },
+  {
+   "file": "logo-spacex.svg",
+   "kind": "logo",
+   "name": "SpaceX",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/SpaceX_logo_black.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:SpaceX_logo_black.svg",
+   "wikipedia": "SpaceX",
+   "licence": "see file page",
+   "author": "SpaceX",
+   "sha256": "b3591eba63012760c8fef72d6387dbff3feafde97c2e6c2c6724e6e3f905d985",
+   "fetched": "2026-10-20T09:04:03+00:00"
+  },
+  {
+   "file": "logo-spacex.png",
+   "kind": "logo-raster",
+   "name": "SpaceX",
+   "format": "png",
+   "derived_from": "logo-spacex.svg",
+   "width": 1600,
+   "sha256": "c2a27bc5350ccc89fac9511e0bfbb6d417218b88cb5291c6cc19ac1934fd98e1",
+   "fetched": "2026-10-20T09:04:03+00:00"
+  },
+  {
+   "file": "photo-musk.jpg",
+   "kind": "photo",
+   "id": "musk",
+   "width": 8192,
+   "height": 5464,
+   "phash": "734b499b9dd8d9cd",
+   "source_url": "https://live.staticflickr.com/65535/54817684706_2c259fc9e3_o.jpg",
+   "page_url": "https://live.staticflickr.com/65535/54817684706_2c259fc9e3_o.jpg",
+   "origin": "direct: https://live.staticflickr.com/65535/54817684706_2c259fc9e3_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-musk-cutout.png",
+   "mask": "photo-musk-mask.png",
+   "launch": "photo-musk-launch.png",
+   "trim": [
+    129,
+    63,
+    1642,
+    1334
+   ],
+   "launch_pad": 211,
+   "sha256": "4852c05ada008075af8cd6a6f97df554aa95525664a95cadeaf601c1d79b3039",
+   "fetched": "2026-10-20T09:05:50+00:00"
+  },
+  {
+   "file": "photo-musk-cutout.png",
+   "kind": "photo-cutout",
+   "id": "musk",
+   "derived_from": "photo-musk.jpg",
+   "sha256": "8dfefe433c94a842adebeebccb5ab99fdef8d96e3e5dbe6f0eac5bdab8a28175",
+   "fetched": "2026-10-20T09:05:50+00:00"
+  },
+  {
+   "file": "photo-musk-mask.png",
+   "kind": "photo-mask",
+   "id": "musk",
+   "derived_from": "photo-musk.jpg",
+   "sha256": "8dd46a794ee7bbc71caa5072fe91c01fc4abc5ea7dcd1da80ea4079ce7e21e5e",
+   "fetched": "2026-10-20T09:05:50+00:00"
+  },
+  {
+   "file": "photo-musk-launch.png",
+   "kind": "photo-launch",
+   "id": "musk",
+   "derived_from": "photo-musk.jpg",
+   "sha256": "13af272fece7388ded141fb61b18576892fd7eadea7d4c3cad26dada7d539145",
+   "fetched": "2026-10-20T09:05:50+00:00"
+  },
+  {
+   "file": "photo-dish-launch.jpg",
+   "kind": "photo",
+   "id": "dish-launch",
+   "width": 4096,
+   "height": 2731,
+   "phash": "f8e49c70ecced8e8",
+   "source_url": "https://live.staticflickr.com/65535/52591693964_7742723333_4k.jpg",
+   "page_url": "https://live.staticflickr.com/65535/52591693964_7742723333_4k.jpg",
+   "origin": "direct: https://live.staticflickr.com/65535/52591693964_7742723333_4k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "98ed7069165dff5db3c4d6ca53ba36d48c06e509b7855c5de82e1ec4679e0604",
+   "fetched": "2026-10-20T09:05:51+00:00"
+  },
+  {
+   "file": "photo-nasdaq.jpg",
+   "kind": "photo",
+   "id": "nasdaq",
+   "width": 3168,
+   "height": 4752,
+   "phash": "c2e1d8d8d4ccc84d",
+   "source_url": "https://live.staticflickr.com/4066/4683401341_1ef5f86c9b_5k.jpg",
+   "page_url": "https://live.staticflickr.com/4066/4683401341_1ef5f86c9b_5k.jpg",
+   "origin": "direct: https://live.staticflickr.com/4066/4683401341_1ef5f86c9b_5k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "811bf34a7a9a68b1622d52ebb9e780af5c99c1b8d2b261eb6517f927d21298dc",
+   "fetched": "2026-10-20T09:06:08+00:00"
+  },
+  {
+   "file": "photo-launch.jpg",
+   "kind": "photo",
+   "id": "launch",
+   "width": 3000,
+   "height": 2000,
+   "phash": "4d4d4d0f0f0f8f4f",
+   "source_url": "https://live.staticflickr.com/65535/52807686509_ded1894abd_o.jpg",
+   "page_url": "https://live.staticflickr.com/65535/52807686509_ded1894abd_o.jpg",
+   "origin": "direct: https://live.staticflickr.com/65535/52807686509_ded1894abd_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "fabe640abc0d5e134fff928b5ce36fef9738c375cee7d55c11b30e4f7b8beb29",
+   "fetched": "2026-10-20T09:06:08+00:00"
+  },
+  {
+   "file": "photo-sats.jpg",
+   "kind": "photo",
+   "id": "sats",
+   "width": 5472,
+   "height": 3648,
+   "phash": "000188cccc4e4e0e",
+   "source_url": "https://live.staticflickr.com/65535/49824070701_d372cb6c76_o.jpg",
+   "page_url": "https://live.staticflickr.com/65535/49824070701_d372cb6c76_o.jpg",
+   "origin": "direct: https://live.staticflickr.com/65535/49824070701_d372cb6c76_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "13053d3921e97d6be690fae55f2b27e6ab8e3795a623864052780b8564b8372f",
+   "fetched": "2026-10-20T09:07:11+00:00"
+  },
+  {
+   "file": "photo-datacentre.jpg",
+   "kind": "photo",
+   "id": "datacentre",
+   "width": 4382,
+   "height": 3137,
+   "phash": "4d0d0d0d0d4d0d1d",
+   "source_url": "https://live.staticflickr.com/775/21143441424_31bc48f740_o.jpg",
+   "page_url": "https://live.staticflickr.com/775/21143441424_31bc48f740_o.jpg",
+   "origin": "direct: https://live.staticflickr.com/775/21143441424_31bc48f740_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "6ddc6f619c02535cfec0f954b360d4ab05be86c13779c170c126e93b52eaeb9e",
+   "fetched": "2026-10-20T09:08:02+00:00"
+  },
+  {
+   "file": "photo-dish.jpg",
+   "kind": "photo",
+   "id": "dish",
+   "width": 4096,
+   "height": 3072,
+   "phash": "b0c68f9d73f8aa9e",
+   "source_url": "https://live.staticflickr.com/65535/52038592788_6f60d567fd_4k.jpg",
+   "page_url": "https://live.staticflickr.com/65535/52038592788_6f60d567fd_4k.jpg",
+   "origin": "direct: https://live.staticflickr.com/65535/52038592788_6f60d567fd_4k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "7fb0b689160c8888efa35ddad87479e4e2681a8be065ba9efc5570a91e298398",
+   "fetched": "2026-10-20T09:08:02+00:00"
+  }
+ ],
+ "failed": [
+  "farm66.staticflickr.com is rate-limiting this machine (HTTP 429, retry after 15s) — run again in a few minutes"
+ ]
+}
