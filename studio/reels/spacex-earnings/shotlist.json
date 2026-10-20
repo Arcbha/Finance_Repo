@@ -1,19 +1,43 @@
 {
  "slug": "spacex-earnings",
  "theme": "noir",
+ "background": "orbit-deck",
+ "novelty": [
+  {
+   "id": "orbit-deck",
+   "kind": "background",
+   "what": "deep-space A-roll canvas: parallax starfield, an Earth limb that sinks and curves as the reel gains altitude, altitude ladder on the margin"
+  },
+  {
+   "id": "starlink-shells",
+   "kind": "texture",
+   "what": "colour-field texture: globe ringed by orbital planes with Starlink satellite trains; planes fill in as the figure lands"
+  },
+  {
+   "id": "caption-telemetry",
+   "kind": "caption",
+   "what": "webcast lower third: LIVE pip + mission clock T+mm:ss, accent rule grows with the words, each word locks in from a scrambled readout"
+  },
+  {
+   "id": "caption-events",
+   "kind": "caption",
+   "what": "flight-event rail: each word sits on a timeline dot with its T+ stamp, the dot lights and the rail fills as it is spoken"
+  },
+  {
+   "id": "star-streak-handover",
+   "kind": "transition",
+   "what": "every shot handover pans the starfield and streaks the stars sideways (warp pan behind the focus pull)"
+  }
+ ],
  "captions": {
   "style": "play",
   "rotation": [
-   "serif",
-   "karaoke",
-   "wipe",
-   "chips",
-   "run"
+   "telemetry"
   ],
   "cues": {
-   "3": "run",
-   "5": "chips",
-   "7": "wipe"
+   "0": "serif",
+   "4": "events",
+   "5": "events"
   },
   "camera": "phrase",
   "levels": [
@@ -21,12 +45,6 @@
    0.04,
    0.02,
    0.05
-  ],
-  "ghosts": [
-   {
-    "word": "AI",
-    "band": true
-   }
   ]
  },
  "moves": [
@@ -248,7 +266,8 @@
       "value": "figures:CAPEX",
       "label": "Q2 spending · mostly AI"
      }
-    ]
+    ],
+    "texture": "starlink-shells"
    },
    "anchors": {
     "in": "word:But-0.1",

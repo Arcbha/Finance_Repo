@@ -266,6 +266,26 @@ def audit(slug, video=None):
     covered += (cur[1] - cur[0]) if cur else 0
     share = round(100 * covered / tl["duration"])
     check("B-roll share", share >= T.get("min_broll_pct", 25), f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"≥ {T.get('min_broll_pct', 25)}% of the reel in cutaways")
+    # novelty (P13): ≥1 device this studio has never shown, backed by the reel's own code; and no texture/background
+    # repeated from the previous reel (the editor: "20 reels from the same studio, each with its own new thing")
+    led_p = ROOT / "studio/novelty.json"
+    led = json.loads(led_p.read_text()) if led_p.exists() else {"devices": []}
+    taken = {d["id"]: d["reel"] for d in led["devices"]}
+    nov = [n for n in tl.get("novelty", []) if taken.get(n.get("id"), tl["slug"]) == tl["slug"]]
+    backed = bool(tl.get("localFiles"))
+    check("Novelty", bool(nov) and backed, (", ".join(n["id"] for n in nov) or "none declared") + ("" if backed else " · no reel-own code"),
+          "≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/")
+    def textures(t):
+        out = {s_["props"].get("texture", "chip") for s_ in t["shots"] if s_["type"] in ("FieldFigure", "InsideObject")}
+        return out | ({"bg:" + t["background"]} if t.get("background") else set())
+    others = sorted((f for f in (ROOT / "studio/reels").glob("*/build/timeline.json") if f.parent.parent.name not in (tl["slug"], based) and not f.parent.parent.name.startswith("_")), key=lambda f: f.stat().st_mtime)
+    prev = json.loads(others[-1].read_text()) if others else None
+    rep = sorted(textures(tl) & textures(prev)) if prev else []
+    check("No repeat from the last reel", not rep, ", ".join(rep) + f" also in {prev['slug']}" if rep else f"textures/background differ from {prev['slug'] if prev else '—'}", "no texture or background reused from the previous reel")
+    if nov and backed:                                   # record this reel's devices in the ledger
+        led["devices"] = [d for d in led["devices"] if d["reel"] != tl["slug"] or d["id"] in taken and taken[d["id"]] != tl["slug"]] + \
+            [{"id": n["id"], "kind": n.get("kind", "shot"), "reel": tl["slug"], "what": n.get("what", "")} for n in nov]
+        led_p.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
     check("Freshness", top[0] <= T.get("max_sequence_similarity", 0.6), f"closest {top[1]} {top[0]} · {own} reel-own shot(s) · {len(tl.get('broll', []))} B-roll cutaway(s)", f"shot order ≤ {T.get('max_sequence_similarity', 0.6)} similar to any other reel")
 
     fig_rows = []

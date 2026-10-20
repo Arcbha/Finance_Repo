@@ -176,6 +176,15 @@ MOVES = {"punch": {"amt": 0.12, "dur": 0.9, "max": 0.35}, "whip": {"amt": 0.6, "
          "pull": {"amt": 0.18, "dur": 1.2, "max": 0.4}, "push": {"amt": 0.08, "dur": 2.0, "max": 0.2},
          "inset": {"amt": 0.24, "dur": 1.6, "max": 0.4}}
 CAP_STYLES = ("serif", "karaoke", "wipe", "run", "chips")
+
+
+def local_names(reel, kind):
+    """Names a reel registers in its own studio/reels/<slug>/shots/*.js: E.object('x'…), E.capStyle('x'…), E.background('x'…)."""
+    fn = {"object": "E.object", "caption": "E.capStyle", "background": "E.background"}[kind]
+    out = []
+    for f in sorted((reel / "shots").glob("*.js")) if (reel / "shots").exists() else []:
+        out += re.findall(re.escape(fn) + r"\(\s*['\"]([\w-]+)['\"]", f.read_text())
+    return out
 EMPH = re.compile(r"\*([\^_]?)([^*]+)\*")
 
 
@@ -287,7 +296,7 @@ def compile_reel(arg, final=False):
         for k in spec["props"]:
             if k not in props:
                 raise CompileError(f"shot {i} {typ}: missing prop '{k}'")
-        if "objectProp" in spec and (spec["objectProp"] in props or spec["objectProp"] in spec["props"]) and props.get(spec["objectProp"]) not in man["objects"]:
+        if "objectProp" in spec and (spec["objectProp"] in props or spec["objectProp"] in spec["props"]) and props.get(spec["objectProp"]) not in man["objects"] + local_names(reel, "object"):
             raise CompileError(f"shot {i} {typ}: object '{props.get(spec['objectProp'])}' not in the object library {man['objects']} — use PhotoHero + a request")
         anc = s.get("anchors", {})
         for k in spec["anchors"]:
@@ -349,6 +358,8 @@ def compile_reel(arg, final=False):
     if kept:
         kept[-1]["out"] = round(end["at"]["in"] + 0.4 if end else clock.voice_end + 0.3, 3)
 
+    if sl.get("background") and sl["background"] not in local_names(reel, "background") + ["none"]:
+        raise CompileError(f"background '{sl['background']}' — register it with E.background('{sl['background']}', …) in a reel shots/*.js file")
     # theme (engine/themes.json) — every colour the shots draw comes from it
     themes = json.loads((ENGINE / "themes.json").read_text())
     tname = sl.get("theme", "launch")
@@ -367,7 +378,7 @@ def compile_reel(arg, final=False):
     rot = cap.get("rotation") or ["serif"]
     for k, c in enumerate(kept):
         c["style"] = (cap.get("cues") or {}).get(str(k)) or rot[k % len(rot)]
-        if c["style"] not in CAP_STYLES:
+        if c["style"] not in CAP_STYLES + tuple(local_names(reel, "caption")):
             raise CompileError(f"caption {k}: style '{c['style']}' — use {', '.join(CAP_STYLES)}")
 
     # ghost words: one huge word behind the scenes while its cue runs (max 3 per reel — they are accents, not wallpaper)
@@ -414,7 +425,9 @@ def compile_reel(arg, final=False):
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
           "brand": json.loads((ENGINE / "brand.json").read_text()), "theme": theme, "captionStyle": style, "figureKeys": bool(cap.get("figureKeys")), "ghosts": ghosts, "moves": moves,
           "broll": compile_broll(reel, sl.get("broll", []), clock),
-          "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}), "shots": shots, "captions": kept}
+          "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}),
+          "localFiles": sorted(f.stem for f in (reel / "shots").glob("*.js")) if (reel / "shots").exists() else [],
+          "background": sl.get("background"), "novelty": sl.get("novelty", []), "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")
     return reel, tl

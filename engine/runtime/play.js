@@ -28,6 +28,10 @@
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) };   // deterministic jitter
 
   function build(c, i) {
+    if (E.capStyles[c.style]) {                         // a reel's own caption style: def.build(c, i, el) → render(t, {mode, col, glow})
+      const el = E.el(`<div class="abs" style="left:0;top:0;width:${W}px;height:264px"></div>`); $('play').appendChild(el);
+      return { el, spans: [], style: c.style, custom: E.capStyles[c.style].build(c, i, el) };
+    }
     const el = E.el(`<div class="abs" style="left:0;top:0;width:${W}px;height:264px"></div>`);
     const toks = c.words, style = STYLES.includes(c.style) ? c.style : 'serif', right = i % 2 === 1;
     const span = (w, cls, size, wt, extra = '') => `<span class="w ${cls}" style="font-size:${size}px;font-weight:${wt};${extra}">${esc(w.t)}${w.sp ? ' ' : ''}</span>`;
@@ -80,6 +84,7 @@
       const out = E.P(t, c.out - 0.02, c.out + 0.2), dir = i % 2 ? 1 : -1;
       const push = b.style === 'run' ? 420 : 26;           // a running line is shoved off-frame by the next one
       css(b.el, { display: 'block', opacity: 1 - out, filter: `blur(${out * 14}px)`, transform: `translateX(${dir * push * eIO(out)}px)` });
+      if (b.custom) { b.custom(t, { mode, col, glow: glow(mode), out }); return }
       if (b.bar) css(b.bar, { transform: `scaleX(${eOut(P(t, c.in - 0.05, c.in + 0.22))})` });   // width follows the reveal (set below)
       let reach = null, maxX = 0;
       b.spans.forEach((s, j) => {
