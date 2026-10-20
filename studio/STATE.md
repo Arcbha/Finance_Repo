@@ -20,7 +20,7 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 | jio-ipo-netflix | visual preview pass 2 | motion 4.17 (only fail) | lot-tile idea, 27% B-roll |
 | spacex-earnings | **visual final, editor: "much better"** | PASS / PASS | 60% own shots, 8 new devices. Known glitch 9.9–10.1 s (T7) — fix on the voice pass. Next: `/reel spacex-earnings voice` when the editor says so |
 | eternal-q2 | **visual final** (estimated timings) | PASS / PASS (loop 2) | reel as a delivery order (paper theme); 6 new devices, 48% own shots, 27% B-roll, gap 1.44 s. Next: editor's verdict, then `/reel eternal-q2 voice` |
-| bajaj-ireda-jfs-q2 | visual preview, audit PASS | PASS / critic loop 1 running | lenders as plants (loan book = root, profit = fruit), noir, 6 new devices, 87% own shots, 31% B-roll |
+| bajaj-ireda-jfs-q2 | **visual final** (estimated timings) | PASS / PASS (loop 2 + fixes) | lenders as plants, warm soil on noir; T8 born here (plain-fact narration). Fixes ran on a Sonnet builder (3 runs, 0.63M weighted) — step-0 trial. 5.0M weighted total. Minor: end-card lime = spacex. Next: editor's verdict |
 
 ## Tokens and model plan
 - `python3 engine/tokens.py` → `studio/TOKENS.md` (per reel / agent / area / model). Run at the end of every reel.

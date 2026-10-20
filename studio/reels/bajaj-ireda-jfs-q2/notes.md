@@ -61,3 +61,8 @@ shots/soil-section.js (background) · shots/sprout.js (caption) · Taproot · Or
 - Orchard anchors moved to loans/profit/halved; "ROOT =" / "FRUIT =" pills in shots/Orchard.js now read "Loans" / "Profit"; Taproot label "Lending". Plant drawings kept.
 - Banyan-roots B-roll removed (asset left in assets/, unused). Added Muppandal wind farm cutaway (Jio line); BKC, Sanjiv, IREDA solar, Dussehra re-timed. B-roll 29%.
 - Extra push move at "up" to close a 1.54 s content gap. Caption cue styles remapped to 12 cues.
+
+## Critic loop 2
+- broll[2]: Muppandal wind swapped for assets/photo-ambani-davos.jpg (kind full, name "Mukesh Ambani", role "Reliance · spun off Jio Financial"), at word:Jio#2-0.3, out word:up-0.1 (15.93-16.90 s). Wind photo unused.
+- shots/Orchard.js: keyRoot in at roots[0]-0.05, keyFruit in at fruits[0]-0.05, both out at fruitsEnd[0]+0.2..+0.5 (pure functions of t). Stills at 8.6/10.4 s show both pills.
+- Style audit PASS: B-roll 27%, longest gap 1.49 s, 0 hard cuts.
