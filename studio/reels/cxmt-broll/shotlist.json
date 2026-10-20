@@ -217,7 +217,7 @@
   "ghosts": [
    {
     "word": "stock",
-    "band": true
+    "band": false
    }
   ]
  },
@@ -235,23 +235,6 @@
   }
  ],
  "broll": [
-  {
-   "kind": "stack",
-   "at": [
-    "word:followed",
-    "word:followed+0.28"
-   ],
-   "out": "word:shown+0.2",
-   "images": [
-    "assets/photo-huang.jpg",
-    "assets/photo-kwak.jpg"
-   ],
-   "names": [
-    "Jensen Huang · NVIDIA",
-    "Kwak Noh-jung · SK hynix"
-   ],
-   "tone": "color"
-  },
   {
    "kind": "cameo",
    "at": "word:twelfth",

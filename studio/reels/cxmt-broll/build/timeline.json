@@ -85,7 +85,7 @@
    "word": "stock",
    "in": 22.261,
    "out": 24.614,
-   "band": true
+   "band": false
   }
  ],
  "moves": [
@@ -103,23 +103,6 @@
   }
  ],
  "broll": [
-  {
-   "kind": "stack",
-   "at": [
-    13.606,
-    13.886
-   ],
-   "out": 14.27,
-   "images": [
-    "assets/photo-huang.jpg",
-    "assets/photo-kwak.jpg"
-   ],
-   "tone": "color",
-   "names": [
-    "Jensen Huang · NVIDIA",
-    "Kwak Noh-jung · SK hynix"
-   ]
-  },
   {
    "kind": "cameo",
    "at": [
