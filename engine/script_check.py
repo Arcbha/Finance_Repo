@@ -11,6 +11,8 @@ Checks (needs script.md, prices.json and estimated or real timings.json):
   numbers     every number the voice says is backed: a prices/figures value or close, a computed % move,
               or listed with a source in notes.md (dates, lot sizes, years are fine there)
   emphasis    at most one *emphasis* per clause
+  stakes      STAKE: and QUESTION: lines above the narration (T15, studio/HOOKS.md); the first spoken sentence ≤ 8 words
+              and not a slide title (company + number + verb); no buy/sell calls (SEBI)
 """
 import json, re, sys
 from pathlib import Path
@@ -75,6 +77,17 @@ def check(slug):
         backed |= numbers(f.get("basis", ""))
     nt = (reel / "notes.md").read_text() if (reel / "notes.md").exists() else ""
     backed |= numbers(nt)
+    # stakes (T15): the reel answers the viewer's question about their money — written down before the narration
+    head = sc.split("## Narration", 1)[0]
+    if not re.search(r"^STAKE:\s*\S", head, re.M) or not re.search(r"^QUESTION:\s*\S", head, re.M):
+        fails.append("stakes: script.md needs `STAKE: …` and `QUESTION: …` lines above ## Narration (studio/HOOKS.md)")
+    body = re.sub(r"^\[\w+\]\s*$", "", BREAK.sub(" ", narr), flags=re.M)
+    first = re.split(r"(?<=[.?!])\s", spoken(body).replace("*", "").strip(), maxsplit=1)[0]
+    words = [w for w in re.split(r"\s+", first) if w]
+    if len(words) > 8:
+        fails.append(f"stakes: first spoken sentence has {len(words)} words (≤ 8 — the stake, fast): “{first[:70]}”")
+    if re.search(r"\b(you should (buy|sell)|buy now|sell now|must buy|must sell|go buy|book profits now)\b", spoken(body), re.I):
+        fails.append("stakes: a buy/sell call — SEBI: questions and attributed views only (studio/HOOKS.md §3)")
     unbacked = sorted(n for n in numbers(spoken(BREAK.sub(" ", narr))) if n not in backed)
     if unbacked:
         fails.append(f"numbers: said but not backed by prices.json or notes.md: {', '.join(unbacked)}")

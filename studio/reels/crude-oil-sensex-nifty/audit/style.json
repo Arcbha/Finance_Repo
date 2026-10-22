@@ -1,6 +1,6 @@
 {
  "slug": "crude-oil-sensex-nifty",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -58,6 +58,12 @@
    "target": "≤ 1 size ≥ 140px"
   },
   {
+   "check": "Safe zone (camera scale)",
+   "pass": false,
+   "observed": "24 hit(s), first 1.0s: 'Brent crude' past the right edge",
+   "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
+  },
+  {
    "check": "B-roll share",
    "pass": true,
    "observed": "28% (8.9s of 31.649s)",
@@ -68,6 +74,30 @@
    "pass": true,
    "observed": "4 photo(s)",
    "target": "≤ 4 photos, none twice (T9: a mix, not a slideshow)"
+  },
+  {
+   "check": "Photo orientation",
+   "pass": true,
+   "observed": "4 photo(s) upright in pixels, no EXIF rotation",
+   "target": "no EXIF orientation tag ≠ 1 (re-fetch with engine/assets.py, which bakes it, then check contact.jpg)"
+  },
+  {
+   "check": "Camera grammar",
+   "pass": false,
+   "observed": "v1 (set shotlist.camera: \"v2\") · 3 accent(s) · zoom-outs mid-shot at 17.0s, 23.1s · accents < 5 s apart",
+   "target": "camera v2: one zoom direction per shot, ≤ 4 accents ≥ 5 s apart (studio/CAMERA.md)"
+  },
+  {
+   "check": "Subtitle cadence",
+   "pass": false,
+   "observed": "1.94 reveals/s (58 over 29.9s)",
+   "target": "≤ 1.6 reveals/s — sense groups, not word by word (T12)"
+  },
+  {
+   "check": "Hook",
+   "pass": true,
+   "observed": "moving from frame 0 · re-hook at 3.56s",
+   "target": "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)"
   },
   {
    "check": "Signature returns",
@@ -90,7 +120,7 @@
   {
    "check": "No repeat from the last reel",
    "pass": true,
-   "observed": "textures/background differ from vodafone-idea-q2",
+   "observed": "textures/background differ from varmora-granito-q2",
    "target": "no texture or background reused from the previous reel"
   },
   {

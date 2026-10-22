@@ -44,6 +44,9 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - T13 A named sector is followed by its players (same reel: "Airline and Paint Margins … should be followed with stock names of top 2–3 players … and their stock performance"). When the script names an affected sector or industry, the next beat shows its 2–3 largest listed players by market cap with their move over the reel's window — two-source closes in prices.json like any price, % computed, never typed.
 - T14 Photos render as checked (same reel: the BSE tower showed sideways — an EXIF rotation tag Chrome obeys and the contact sheet ignored). assets.py bakes the rotation; the audit fails any tag ≠ 1 ("Photo orientation"); the director confirms every photo upright on contact.jpg.
 
+- T15 Stakes, not slides (editor, 2026-10-22: "Netflix not Discovery … not PPT presentations … there has to be stakes for the user … in first 2 seconds … a story or FOMO factor or advice factor … asking a question or making it a thriller"). Spec `studio/HOOKS.md`. Every script opens with the viewer's stake in ≤ 8 words (FOMO / fear / thriller / advice-question / contrast), a re-hook twist at 3–5 s, proof that answers or sharpens the question, an attributed turn, and a payoff that closes the loop or hands the decision back. `STAKE:` and `QUESTION:` lines head script.md. Never open on "Company + number + verb". SEBI: questions and attributed views, never buy/sell calls.
+- T16 Visual hook (same day, research in HOOKS.md): frame 0 already in motion, the stake readable muted by 0.5 s, one accent at 0.2–0.5 s; a pattern interrupt (new world / photo / scale jump) at 2.5–5 s; a new device every 5–8 s. Audit: "Hook".
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)
