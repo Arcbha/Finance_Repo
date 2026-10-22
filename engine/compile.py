@@ -185,6 +185,32 @@ def local_names(reel, kind):
     for f in sorted((reel / "shots").glob("*.js")) if (reel / "shots").exists() else []:
         out += re.findall(re.escape(fn) + r"\(\s*['\"]([\w-]+)['\"]", f.read_text())
     return out
+def chunk_reveal(toks, max_words=3, min_gap=0.5):
+    """Subtitle cadence (T12, editor 2026-10-22: word-by-word reveal "gives a nausea"): words land in sense groups,
+    not one by one. A group starts at an emphasised word (the cue's one beat, on its own spoken time) and otherwise
+    breaks at punctuation or after max_words; a lone word joins the group before it; groups closer than min_gap merge.
+    Every word in a group takes the group's first time."""
+    groups, cur = [], []
+    for tk in toks:
+        if tk["k"] and cur and not cur[-1]["k"]:
+            groups.append(cur); cur = []
+        cur.append(tk)
+        if re.search(r"[,.;:!?\u2014]$", tk["t"]) or (len(cur) >= max_words and not tk["k"]):
+            groups.append(cur); cur = []
+    if cur:
+        groups.append(cur)
+    merged = []
+    for g in groups:
+        lone = len(g) == 1 and not g[0]["k"]
+        if merged and not g[0]["k"] and (lone or g[0]["at"] - merged[-1][0]["at"] < min_gap):
+            merged[-1] += g
+        else:
+            merged.append(g)
+    for g in merged:
+        for tk in g:
+            tk["at"] = g[0]["at"]
+
+
 EMPH = re.compile(r"\*([\^_]?)([^*]+)\*")
 
 
@@ -372,8 +398,11 @@ def compile_reel(arg, final=False):
     style = cap.get("style", "plain")
     if style not in ("plain", "play"):
         raise CompileError(f"captions.style '{style}' — use plain or play")
+    camv2 = sl.get("camera") == "v2"
     for c in kept:
         c["words"] = cue_words(c, clock)
+        if camv2 or cap.get("reveal") == "chunk":
+            chunk_reveal(c["words"])
     # cue styles: captions.cues {"<cue index>": style} wins, else captions.rotation cycles, else serif
     rot = cap.get("rotation") or ["serif"]
     for k, c in enumerate(kept):
@@ -410,9 +439,46 @@ def compile_reel(arg, final=False):
         moves.append(mv)
     if len(moves) > 8:
         raise CompileError(f"{len(moves)} camera moves — max 8 (a move on every line is noise)")
+    cuts = sorted(x["at"]["in"] for x in shots)
+    if camv2:
+        # camera grammar v2 (studio/CAMERA.md): an accent is an event — ≤ 4 per reel, ≥ 5 s apart; a push or punch
+        # never eases back out inside its shot: it holds and resets under the next shot change (the cut hides it)
+        acc = sorted(m["at"] for m in moves if m["kind"] in ("punch", "pull", "whip"))
+        if len(acc) > 4:
+            raise CompileError(f"camera v2: {len(acc)} accent moves (punch/pull/whip) — max 4")
+        close = [(a, b) for a, b in zip(acc, acc[1:]) if b - a < 5.0]
+        if close:
+            raise CompileError(f"camera v2: accents at {close[0][0]:.2f}s and {close[0][1]:.2f}s are < 5 s apart")
+        for m in moves:
+            if m["kind"] in ("punch", "push"):
+                m["rel"] = next((c for c in cuts if c > m["at"] + 0.3), duration)
+            if m["kind"] == "pull":      # a reveal: the shot arrives tight under its cut, holds, then pulls out — one way
+                m["from"] = max([c for c in cuts if c <= m["at"] - 0.3] or [0.0])
+            if m["kind"] == "whip" and not any(abs(m["at"] - c) <= 0.45 for c in cuts):
+                raise CompileError(f"camera v2: whip at {m['at']:.2f}s is not on a shot change (±0.45 s) — a whip is a transition")
     # captions.camera "phrase": the stage re-frames on every new caption cue (the reference's phrase cut) — a held zoom
     # level that alternates tight / wide and leans toward the side the cue sits on; never inside a move's own span
-    if cap.get("camera") == "phrase":
+    if cap.get("camera") == "phrase" and camv2:
+        # v2 ratchet: within a shot every new phrase creeps one level further IN (slow eased dolly step, no side lean);
+        # the level resets to 0 only under a shot change. One direction per shot — never in-out-in-out.
+        levels = sorted(set(cap.get("levels", [0.0, 0.015, 0.03, 0.045])))   # a ratchet only ever creeps in
+        busy = [(m["at"] - 0.3, m.get("rel", m["at"] + max(m["dur"], 0.5)) + 0.3) for m in moves]
+        last, k_in_shot, shot_of = -9, 0, None
+        for c in kept:
+            sh = max([x for x in cuts if x <= c["in"] + 0.05] or [0])
+            if sh != shot_of:
+                if shot_of is not None:
+                    moves.append({"kind": "step", "at": sh, "amt": 0, "lvl": 0, "dur": 0, "ease": 0.45})
+                shot_of, k_in_shot = sh, 0
+                continue
+            if c["in"] - last < 1.2 or any(a <= c["in"] <= b for a, b in busy):
+                continue
+            k_in_shot += 1
+            lv = levels[min(k_in_shot, len(levels) - 1)]
+            moves.append({"kind": "step", "at": c["in"], "amt": lv, "lvl": lv, "dur": 0, "ease": 0.7, "x": 478, "y": 900})
+            last = c["in"]
+        moves.sort(key=lambda m: m["at"])
+    elif cap.get("camera") == "phrase":
         levels, busy = cap.get("levels", [0.0, 0.1, 0.03, 0.13]), [(m["at"] - 0.3, m["at"] + max(m["dur"], 0.5) + 0.3) for m in moves]
         last = -9
         for k, c in enumerate(kept):
@@ -427,7 +493,7 @@ def compile_reel(arg, final=False):
           "broll": compile_broll(reel, sl.get("broll", []), clock),
           "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}),
           "localFiles": sorted(f.stem for f in (reel / "shots").glob("*.js")) if (reel / "shots").exists() else [],
-          "background": sl.get("background"), "novelty": sl.get("novelty", []), "signature": sl.get("signature"), "shots": shots, "captions": kept}
+          "background": sl.get("background"), "novelty": sl.get("novelty", []), "signature": sl.get("signature"), "camera": "v2" if camv2 else None, "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")
     return reel, tl

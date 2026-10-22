@@ -45,5 +45,6 @@
  "max_broll_photos": 4,
  "signature_min_s": 4,
  "signature_max_s": 9,
- "min_own_caption_share": 0.6
+ "min_own_caption_share": 0.6,
+ "max_reveals_per_s": 1.6
 }
