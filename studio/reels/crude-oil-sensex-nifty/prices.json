@@ -1,0 +1,365 @@
+{
+ "currency": "INR",
+ "_note": "Yahoo Finance chart API read 2026-10-22. nseindia.com returned 403 and niftyindices.com errored: the Nifty 'nse' values are the NSE index closes from Moneycontrol's NSE feed (priceapi.moneycontrol.com, symbol in;NSX). Brent is the ICE Dec-2026 contract (the front month on 21 Oct) so both ends of the window are the same contract: 'nse' holds the ICE Futures Europe settlement (ice.com marketId 6018421), 'yahoo' is BZZ26.NYM. Yahoo's rolling BZ=F was not used (it rolls Nov\u2192Dec on 1 Oct).",
+ "series": {
+  "^NSEI": {
+   "display": "Nifty 50",
+   "symbol": "^NSEI",
+   "points": [
+    {
+     "date": "2026-08-31",
+     "close": 24080.4
+    },
+    {
+     "date": "2026-09-01",
+     "close": 24055.8
+    },
+    {
+     "date": "2026-09-02",
+     "close": 23914.45
+    },
+    {
+     "date": "2026-09-03",
+     "close": 23873.45
+    },
+    {
+     "date": "2026-09-04",
+     "close": 23897.7
+    },
+    {
+     "date": "2026-09-07",
+     "close": 23779.15
+    },
+    {
+     "date": "2026-09-08",
+     "close": 23635.1
+    },
+    {
+     "date": "2026-09-09",
+     "close": 23431.5
+    },
+    {
+     "date": "2026-09-10",
+     "close": 23477.8
+    },
+    {
+     "date": "2026-09-11",
+     "close": 23398.1
+    },
+    {
+     "date": "2026-09-15",
+     "close": 23118.6
+    },
+    {
+     "date": "2026-09-16",
+     "close": 23217.6
+    },
+    {
+     "date": "2026-09-17",
+     "close": 23270.6
+    },
+    {
+     "date": "2026-09-18",
+     "close": 23346.4
+    },
+    {
+     "date": "2026-09-21",
+     "close": 23414.3
+    },
+    {
+     "date": "2026-09-22",
+     "close": 23329.0
+    },
+    {
+     "date": "2026-09-23",
+     "close": 23446.8
+    },
+    {
+     "date": "2026-09-24",
+     "close": 23063.1
+    },
+    {
+     "date": "2026-09-25",
+     "close": 23140.5
+    },
+    {
+     "date": "2026-09-28",
+     "close": 22780.25
+    },
+    {
+     "date": "2026-09-29",
+     "close": 22716.2
+    },
+    {
+     "date": "2026-09-30",
+     "close": 22620.45
+    },
+    {
+     "date": "2026-10-01",
+     "close": 22421.95
+    },
+    {
+     "date": "2026-10-05",
+     "close": 22555.75
+    },
+    {
+     "date": "2026-10-06",
+     "close": 22776.1
+    },
+    {
+     "date": "2026-10-07",
+     "close": 22603.05
+    },
+    {
+     "date": "2026-10-08",
+     "close": 22231.8
+    },
+    {
+     "date": "2026-10-09",
+     "close": 22520.45
+    },
+    {
+     "date": "2026-10-12",
+     "close": 22363.35
+    },
+    {
+     "date": "2026-10-13",
+     "close": 22721.95
+    },
+    {
+     "date": "2026-10-14",
+     "close": 22622.7
+    },
+    {
+     "date": "2026-10-15",
+     "close": 22997.35
+    },
+    {
+     "date": "2026-10-16",
+     "close": 23146.15
+    },
+    {
+     "date": "2026-10-19",
+     "close": 22888.95
+    },
+    {
+     "date": "2026-10-21",
+     "close": 22811.35
+    }
+   ]
+  },
+  "BZ=F": {
+   "display": "Brent crude \u00b7 Dec-26",
+   "symbol": "BZZ26.NYM",
+   "currency": "USD",
+   "points": [
+    {
+     "date": "2026-08-31",
+     "close": 88.37
+    },
+    {
+     "date": "2026-09-01",
+     "close": 91.57
+    },
+    {
+     "date": "2026-09-02",
+     "close": 92.09
+    },
+    {
+     "date": "2026-09-03",
+     "close": 91.63
+    },
+    {
+     "date": "2026-09-04",
+     "close": 92.32
+    },
+    {
+     "date": "2026-09-08",
+     "close": 94.38
+    },
+    {
+     "date": "2026-09-09",
+     "close": 97.1
+    },
+    {
+     "date": "2026-09-10",
+     "close": 102.72
+    },
+    {
+     "date": "2026-09-11",
+     "close": 99.78
+    },
+    {
+     "date": "2026-09-14",
+     "close": 100.99
+    },
+    {
+     "date": "2026-09-15",
+     "close": 103.31
+    },
+    {
+     "date": "2026-09-16",
+     "close": 100.76
+    },
+    {
+     "date": "2026-09-17",
+     "close": 99.93
+    },
+    {
+     "date": "2026-09-18",
+     "close": 99.29
+    },
+    {
+     "date": "2026-09-21",
+     "close": 96.24
+    },
+    {
+     "date": "2026-09-22",
+     "close": 95.41
+    },
+    {
+     "date": "2026-09-23",
+     "close": 98.12
+    },
+    {
+     "date": "2026-09-24",
+     "close": 100.22
+    },
+    {
+     "date": "2026-09-25",
+     "close": 97.44
+    },
+    {
+     "date": "2026-09-28",
+     "close": 97.83
+    },
+    {
+     "date": "2026-09-29",
+     "close": 96.16
+    },
+    {
+     "date": "2026-09-30",
+     "close": 98.03
+    },
+    {
+     "date": "2026-10-01",
+     "close": 102.31
+    },
+    {
+     "date": "2026-10-02",
+     "close": 102.25
+    },
+    {
+     "date": "2026-10-05",
+     "close": 100.32
+    },
+    {
+     "date": "2026-10-06",
+     "close": 100.58
+    },
+    {
+     "date": "2026-10-07",
+     "close": 100.2
+    },
+    {
+     "date": "2026-10-08",
+     "close": 104.28
+    },
+    {
+     "date": "2026-10-09",
+     "close": 104.72
+    },
+    {
+     "date": "2026-10-12",
+     "close": 106.65
+    },
+    {
+     "date": "2026-10-13",
+     "close": 105.69
+    },
+    {
+     "date": "2026-10-14",
+     "close": 106.06
+    },
+    {
+     "date": "2026-10-15",
+     "close": 105.92
+    },
+    {
+     "date": "2026-10-16",
+     "close": 109.86
+    },
+    {
+     "date": "2026-10-19",
+     "close": 109.55
+    },
+    {
+     "date": "2026-10-20",
+     "close": 108.79
+    },
+    {
+     "date": "2026-10-21",
+     "close": 108.82
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "^NSEI",
+   "date": "2026-08-31",
+   "nse": 24080.4,
+   "yahoo": 24080.4,
+   "nse_via": "moneycontrol NSE feed"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-09-30",
+   "nse": 22620.45,
+   "yahoo": 22620.45,
+   "nse_via": "moneycontrol NSE feed"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-21",
+   "nse": 22811.35,
+   "yahoo": 22811.35,
+   "nse_via": "moneycontrol NSE feed"
+  },
+  {
+   "symbol": "BZ=F",
+   "date": "2026-08-31",
+   "nse": 88.37,
+   "yahoo": 88.37,
+   "nse_via": "ICE Futures Europe settlement, Brent Dec-26"
+  },
+  {
+   "symbol": "BZ=F",
+   "date": "2026-10-21",
+   "nse": 108.82,
+   "yahoo": 108.82,
+   "nse_via": "ICE Futures Europe settlement, Brent Dec-26"
+  }
+ ],
+ "figures": {
+  "BRENT": {
+   "value": 108.82,
+   "unit": "$/bbl",
+   "currency": "USD",
+   "basis": "ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
+   "sources": [
+    "https://finance.yahoo.com/quote/BZZ26.NYM/history/",
+    "https://www.ice.com/products/219/Brent-Crude-Futures/data?marketId=6018421"
+   ]
+  },
+  "MIDTERMS": {
+   "value": 3,
+   "unit": "Nov",
+   "basis": "US midterm elections, Tue 3 Nov 2026",
+   "sources": [
+    "https://www.livemint.com/market/stock-market-news/crude-oil-above-100-us-election-uncertainty-will-global-factors-keep-sensex-nifty-50-under-pressure-experts-decode-11792654365472.html",
+    "https://en.wikipedia.org/wiki/2026_United_States_elections"
+   ]
+  }
+ }
+}

@@ -1,0 +1,499 @@
+{
+  "source": "estimate",
+  "scriptHash": "cdccfc613b30",
+  "voiceOffset": 0.35,
+  "voiceEnd": 29.949,
+  "duration": 32.149,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.835
+    },
+    {
+      "id": "context",
+      "start": 5.835,
+      "end": 8.938
+    },
+    {
+      "id": "price",
+      "start": 8.938,
+      "end": 14.793
+    },
+    {
+      "id": "sowhat",
+      "start": 14.793,
+      "end": 26.957
+    },
+    {
+      "id": "end",
+      "start": 26.957,
+      "end": 32.149
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Brent: $109 a barrel.",
+      "start": 0.35,
+      "end": 3.257
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "India *pays* for every drop.",
+      "start": 3.662,
+      "end": 5.316
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "A US–Iran standoff has *choked* Hormuz.",
+      "start": 5.955,
+      "end": 8.303
+    },
+    {
+      "index": 3,
+      "beat": "price",
+      "text": "Since August, Brent is *^up* 23%.",
+      "start": 9.058,
+      "end": 12.055
+    },
+    {
+      "index": 4,
+      "beat": "price",
+      "text": "The Nifty, *_down* 5%.",
+      "start": 12.318,
+      "end": 14.2
+    },
+    {
+      "index": 5,
+      "beat": "sowhat",
+      "text": "Dearer oil hits the *rupee*,",
+      "start": 14.913,
+      "end": 16.664
+    },
+    {
+      "index": 6,
+      "beat": "sowhat",
+      "text": "and airline and paint *margins*.",
+      "start": 17.025,
+      "end": 18.92
+    },
+    {
+      "index": 7,
+      "beat": "sowhat",
+      "text": "Next trigger: the US vote on 3 November.",
+      "start": 19.733,
+      "end": 22.607
+    },
+    {
+      "index": 8,
+      "beat": "sowhat",
+      "text": "JM Financial: if Hormuz reopens,",
+      "start": 23.104,
+      "end": 25.291
+    },
+    {
+      "index": 9,
+      "beat": "sowhat",
+      "text": "crude could *cool*.",
+      "start": 25.368,
+      "end": 26.438
+    },
+    {
+      "index": 10,
+      "beat": "end",
+      "text": "Until then, Dalal Street watches the *strait*.",
+      "start": 27.077,
+      "end": 29.949
+    }
+  ],
+  "words": [
+    {
+      "text": "Brent:",
+      "start": 0.35,
+      "end": 0.8,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 0.862,
+      "end": 1.02,
+      "clause": 0
+    },
+    {
+      "text": "hundred",
+      "start": 1.042,
+      "end": 1.503,
+      "clause": 0
+    },
+    {
+      "text": "and",
+      "start": 1.566,
+      "end": 1.794,
+      "clause": 0
+    },
+    {
+      "text": "nine",
+      "start": 1.825,
+      "end": 2.111,
+      "clause": 0
+    },
+    {
+      "text": "dollars",
+      "start": 2.15,
+      "end": 2.611,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 2.674,
+      "end": 2.833,
+      "clause": 0
+    },
+    {
+      "text": "barrel.",
+      "start": 2.854,
+      "end": 3.257,
+      "clause": 0
+    },
+    {
+      "text": "India",
+      "start": 3.662,
+      "end": 4.007,
+      "clause": 1
+    },
+    {
+      "text": "pays",
+      "start": 4.054,
+      "end": 4.34,
+      "clause": 1
+    },
+    {
+      "text": "for",
+      "start": 4.379,
+      "end": 4.607,
+      "clause": 1
+    },
+    {
+      "text": "every",
+      "start": 4.638,
+      "end": 4.982,
+      "clause": 1
+    },
+    {
+      "text": "drop.",
+      "start": 5.029,
+      "end": 5.316,
+      "clause": 1
+    },
+    {
+      "text": "A",
+      "start": 5.955,
+      "end": 6.113,
+      "clause": 2
+    },
+    {
+      "text": "US–Iran",
+      "start": 6.135,
+      "end": 6.538,
+      "clause": 2
+    },
+    {
+      "text": "standoff",
+      "start": 6.592,
+      "end": 7.112,
+      "clause": 2
+    },
+    {
+      "text": "has",
+      "start": 7.183,
+      "end": 7.411,
+      "clause": 2
+    },
+    {
+      "text": "choked",
+      "start": 7.442,
+      "end": 7.845,
+      "clause": 2
+    },
+    {
+      "text": "Hormuz.",
+      "start": 7.9,
+      "end": 8.303,
+      "clause": 2
+    },
+    {
+      "text": "Since",
+      "start": 9.058,
+      "end": 9.402,
+      "clause": 3
+    },
+    {
+      "text": "August,",
+      "start": 9.449,
+      "end": 9.958,
+      "clause": 3
+    },
+    {
+      "text": "Brent",
+      "start": 10.027,
+      "end": 10.372,
+      "clause": 3
+    },
+    {
+      "text": "is",
+      "start": 10.419,
+      "end": 10.588,
+      "clause": 3
+    },
+    {
+      "text": "up",
+      "start": 10.611,
+      "end": 10.781,
+      "clause": 3
+    },
+    {
+      "text": "twenty-three",
+      "start": 10.804,
+      "end": 11.499,
+      "clause": 3
+    },
+    {
+      "text": "percent.",
+      "start": 11.593,
+      "end": 12.055,
+      "clause": 3
+    },
+    {
+      "text": "The",
+      "start": 12.318,
+      "end": 12.545,
+      "clause": 4
+    },
+    {
+      "text": "Nifty,",
+      "start": 12.576,
+      "end": 13.027,
+      "clause": 4
+    },
+    {
+      "text": "down",
+      "start": 13.088,
+      "end": 13.374,
+      "clause": 4
+    },
+    {
+      "text": "five",
+      "start": 13.413,
+      "end": 13.7,
+      "clause": 4
+    },
+    {
+      "text": "percent.",
+      "start": 13.739,
+      "end": 14.2,
+      "clause": 4
+    },
+    {
+      "text": "Dearer",
+      "start": 14.913,
+      "end": 15.316,
+      "clause": 5
+    },
+    {
+      "text": "oil",
+      "start": 15.371,
+      "end": 15.599,
+      "clause": 5
+    },
+    {
+      "text": "hits",
+      "start": 15.63,
+      "end": 15.916,
+      "clause": 5
+    },
+    {
+      "text": "the",
+      "start": 15.955,
+      "end": 16.183,
+      "clause": 5
+    },
+    {
+      "text": "rupee,",
+      "start": 16.214,
+      "end": 16.664,
+      "clause": 5
+    },
+    {
+      "text": "and",
+      "start": 17.025,
+      "end": 17.253,
+      "clause": 6
+    },
+    {
+      "text": "airline",
+      "start": 17.284,
+      "end": 17.746,
+      "clause": 6
+    },
+    {
+      "text": "and",
+      "start": 17.808,
+      "end": 18.036,
+      "clause": 6
+    },
+    {
+      "text": "paint",
+      "start": 18.067,
+      "end": 18.412,
+      "clause": 6
+    },
+    {
+      "text": "margins.",
+      "start": 18.459,
+      "end": 18.92,
+      "clause": 6
+    },
+    {
+      "text": "Next",
+      "start": 19.733,
+      "end": 20.019,
+      "clause": 7
+    },
+    {
+      "text": "trigger:",
+      "start": 20.058,
+      "end": 20.625,
+      "clause": 7
+    },
+    {
+      "text": "the",
+      "start": 20.703,
+      "end": 20.93,
+      "clause": 7
+    },
+    {
+      "text": "US",
+      "start": 20.962,
+      "end": 21.131,
+      "clause": 7
+    },
+    {
+      "text": "vote",
+      "start": 21.154,
+      "end": 21.44,
+      "clause": 7
+    },
+    {
+      "text": "on",
+      "start": 21.479,
+      "end": 21.649,
+      "clause": 7
+    },
+    {
+      "text": "November",
+      "start": 21.672,
+      "end": 22.192,
+      "clause": 7
+    },
+    {
+      "text": "third.",
+      "start": 22.263,
+      "end": 22.607,
+      "clause": 7
+    },
+    {
+      "text": "JM",
+      "start": 23.104,
+      "end": 23.274,
+      "clause": 8
+    },
+    {
+      "text": "Financial:",
+      "start": 23.297,
+      "end": 23.98,
+      "clause": 8
+    },
+    {
+      "text": "if",
+      "start": 24.074,
+      "end": 24.243,
+      "clause": 8
+    },
+    {
+      "text": "Hormuz",
+      "start": 24.266,
+      "end": 24.669,
+      "clause": 8
+    },
+    {
+      "text": "reopens,",
+      "start": 24.724,
+      "end": 25.291,
+      "clause": 8
+    },
+    {
+      "text": "crude",
+      "start": 25.368,
+      "end": 25.713,
+      "clause": 9
+    },
+    {
+      "text": "could",
+      "start": 25.76,
+      "end": 26.104,
+      "clause": 9
+    },
+    {
+      "text": "cool.",
+      "start": 26.151,
+      "end": 26.438,
+      "clause": 9
+    },
+    {
+      "text": "Until",
+      "start": 27.077,
+      "end": 27.421,
+      "clause": 10
+    },
+    {
+      "text": "then,",
+      "start": 27.468,
+      "end": 27.86,
+      "clause": 10
+    },
+    {
+      "text": "Dalal",
+      "start": 27.913,
+      "end": 28.258,
+      "clause": 10
+    },
+    {
+      "text": "Street",
+      "start": 28.305,
+      "end": 28.708,
+      "clause": 10
+    },
+    {
+      "text": "watches",
+      "start": 28.763,
+      "end": 29.224,
+      "clause": 10
+    },
+    {
+      "text": "the",
+      "start": 29.287,
+      "end": 29.515,
+      "clause": 10
+    },
+    {
+      "text": "strait.",
+      "start": 29.546,
+      "end": 29.949,
+      "clause": 10
+    }
+  ]
+}

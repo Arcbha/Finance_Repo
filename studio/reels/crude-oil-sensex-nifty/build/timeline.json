@@ -1,0 +1,790 @@
+{
+ "slug": "crude-oil-sensex-nifty",
+ "duration": 31.649,
+ "voiceEnd": 29.949,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "launch",
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "push",
+   "at": 0.35,
+   "amt": 0.06,
+   "dur": 2.2
+  },
+  {
+   "kind": "whip",
+   "at": 9.058,
+   "amt": 0.3,
+   "dur": 0.0
+  },
+  {
+   "kind": "punch",
+   "at": 20.058,
+   "amt": 0.1,
+   "dur": 0.8
+  },
+  {
+   "kind": "pull",
+   "at": 24.724,
+   "amt": 0.14,
+   "dur": 1.2
+  },
+  {
+   "kind": "step",
+   "at": 3.662,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 5.955,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 12.318,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 14.913,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 17.025,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 19.733,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.104,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 27.077,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  }
+ ],
+ "broll": [],
+ "localShots": [
+  "HormuzStrait",
+  "Scissors"
+ ],
+ "localFiles": [
+  "HormuzStrait",
+  "Scissors",
+  "ais",
+  "sea-chart"
+ ],
+ "background": "sea-chart",
+ "novelty": [
+  {
+   "id": "hormuz-strait",
+   "kind": "shot",
+   "what": "signature: a drawn sea chart of the Strait of Hormuz on the colour field; an AIS convoy sails the dashed lane, a loss-red barrier closes the neck and the convoy bunches into a queue under a red heat; on its return the barrier parts, the queue streams out and the heat cools to blue"
+  },
+  {
+   "id": "caption-ais",
+   "kind": "caption",
+   "what": "ship-tracking subtitle: words sit on a dotted track, a chevron vessel marker glides under them and each word surfaces as it passes; solid wake behind, accent wake under the feeling word, AIS ping ring on the marker"
+  },
+  {
+   "id": "sea-chart",
+   "kind": "background",
+   "what": "nautical-chart canvas: drifting lat/long graticule with + marks and breathing bathymetric isobaths round three deeps"
+  },
+  {
+   "id": "scissors-slope",
+   "kind": "shot",
+   "what": "price verdict as a two-point slope chart rebased to 100 at one hinge pin; the two blades swing apart on their counts and the gap between them shades"
+  }
+ ],
+ "signature": "HormuzStrait",
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "in": null,
+   "props": {
+    "subject": "Brent crude",
+    "value": {
+     "value": 108.82,
+     "unit": "$/bbl",
+     "currency": "USD",
+     "basis": "ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
+     "sources": [
+      "https://finance.yahoo.com/quote/BZZ26.NYM/history/",
+      "https://www.ice.com/products/219/Brent-Crude-Futures/data?marketId=6018421"
+     ]
+    },
+    "tailWords": [
+     "a barrel"
+    ],
+    "oversize": true
+   },
+   "at": {
+    "in": 0.0,
+    "value": 1.042,
+    "valueEnd": 2.611,
+    "tail": [
+     2.854
+    ]
+   }
+  },
+  {
+   "type": "HormuzStrait",
+   "in": null,
+   "props": {
+    "mode": "choke"
+   },
+   "at": {
+    "in": 5.892,
+    "name": 7.9,
+    "act": 7.442,
+    "glow": 8.2
+   }
+  },
+  {
+   "type": "Scissors",
+   "in": null,
+   "props": {
+    "series": [
+     {
+      "symbol": "Brent crude · Dec-26",
+      "first": 88.37,
+      "last": 108.82,
+      "firstDate": "2026-08-31",
+      "lastDate": "2026-10-21",
+      "pct": 23.1413,
+      "currency": "USD"
+     },
+     {
+      "symbol": "Nifty 50",
+      "first": 24080.4,
+      "last": 22811.35,
+      "firstDate": "2026-08-31",
+      "lastDate": "2026-10-21",
+      "pct": -5.2701,
+      "currency": "INR"
+     }
+    ],
+    "labels": [
+     "Brent · Dec-26",
+     "Nifty 50"
+    ],
+    "span": [
+     "31 Aug",
+     "21 Oct"
+    ]
+   },
+   "at": {
+    "in": 8.708,
+    "hinge": 9.449,
+    "a": 10.804,
+    "aEnd": 12.055,
+    "b": 13.413,
+    "bEnd": 14.2
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1007,
+     82
+    ],
+    "tags": [
+     "US midterms",
+     "3 Nov"
+    ],
+    "source": "Mint · 22 Oct 2026",
+    "imageW": 1408,
+    "imageH": 632
+   },
+   "at": {
+    "in": 19.533,
+    "tags": [
+     20.962,
+     21.672
+    ],
+    "highlight": 20.058
+   }
+  },
+  {
+   "type": "HormuzStrait",
+   "in": null,
+   "props": {
+    "mode": "open"
+   },
+   "at": {
+    "in": 23.966,
+    "name": 24.266,
+    "act": 24.724,
+    "glow": 26.151
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 29.949
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Brent: $109 a barrel.",
+   "out": 3.662,
+   "words": [
+    {
+     "t": "Brent:",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "$109",
+     "k": "",
+     "sp": true,
+     "at": 1.042
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 2.674
+    },
+    {
+     "t": "barrel.",
+     "k": "",
+     "sp": false,
+     "at": 2.854
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 3.662,
+   "text": "India *pays* for every drop.",
+   "out": 5.955,
+   "words": [
+    {
+     "t": "India",
+     "k": "",
+     "sp": true,
+     "at": 3.662
+    },
+    {
+     "t": "pays",
+     "k": "a",
+     "sp": true,
+     "at": 4.054
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 4.379
+    },
+    {
+     "t": "every",
+     "k": "",
+     "sp": true,
+     "at": 4.638
+    },
+    {
+     "t": "drop.",
+     "k": "",
+     "sp": false,
+     "at": 5.029
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 5.955,
+   "text": "A US–Iran standoff has *choked* Hormuz.",
+   "out": 9.058,
+   "words": [
+    {
+     "t": "A",
+     "k": "",
+     "sp": true,
+     "at": 5.955
+    },
+    {
+     "t": "US–Iran",
+     "k": "",
+     "sp": true,
+     "at": 6.135
+    },
+    {
+     "t": "standoff",
+     "k": "",
+     "sp": true,
+     "at": 6.592
+    },
+    {
+     "t": "has",
+     "k": "",
+     "sp": true,
+     "at": 7.183
+    },
+    {
+     "t": "choked",
+     "k": "a",
+     "sp": true,
+     "at": 7.442
+    },
+    {
+     "t": "Hormuz.",
+     "k": "",
+     "sp": false,
+     "at": 7.9
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 9.058,
+   "text": "Since August, Brent is *^up* 23%.",
+   "out": 12.318,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 9.058
+    },
+    {
+     "t": "August,",
+     "k": "",
+     "sp": true,
+     "at": 9.449
+    },
+    {
+     "t": "Brent",
+     "k": "",
+     "sp": true,
+     "at": 10.027
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 10.419
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 10.611
+    },
+    {
+     "t": "23%.",
+     "k": "",
+     "sp": false,
+     "at": 11.593
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 12.318,
+   "text": "The Nifty, *_down* 5%.",
+   "out": 14.913,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 12.318
+    },
+    {
+     "t": "Nifty,",
+     "k": "",
+     "sp": true,
+     "at": 12.576
+    },
+    {
+     "t": "down",
+     "k": "_",
+     "sp": true,
+     "at": 13.088
+    },
+    {
+     "t": "5%.",
+     "k": "",
+     "sp": false,
+     "at": 13.739
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 14.913,
+   "text": "Dearer oil hits the *rupee*,",
+   "out": 17.025,
+   "words": [
+    {
+     "t": "Dearer",
+     "k": "",
+     "sp": true,
+     "at": 14.913
+    },
+    {
+     "t": "oil",
+     "k": "",
+     "sp": true,
+     "at": 15.371
+    },
+    {
+     "t": "hits",
+     "k": "",
+     "sp": true,
+     "at": 15.63
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 15.955
+    },
+    {
+     "t": "rupee,",
+     "k": "a",
+     "sp": false,
+     "at": 16.214
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 17.025,
+   "text": "and airline and paint *margins*.",
+   "out": 19.733,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 17.025
+    },
+    {
+     "t": "airline",
+     "k": "",
+     "sp": true,
+     "at": 17.284
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 17.808
+    },
+    {
+     "t": "paint",
+     "k": "",
+     "sp": true,
+     "at": 18.067
+    },
+    {
+     "t": "margins.",
+     "k": "a",
+     "sp": false,
+     "at": 18.459
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 19.733,
+   "text": "Next trigger: the US vote on 3 November.",
+   "out": 23.104,
+   "words": [
+    {
+     "t": "Next",
+     "k": "",
+     "sp": true,
+     "at": 19.733
+    },
+    {
+     "t": "trigger:",
+     "k": "",
+     "sp": true,
+     "at": 20.058
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 20.703
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 20.962
+    },
+    {
+     "t": "vote",
+     "k": "",
+     "sp": true,
+     "at": 21.154
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 21.479
+    },
+    {
+     "t": "3",
+     "k": "",
+     "sp": true,
+     "at": 21.672
+    },
+    {
+     "t": "November.",
+     "k": "",
+     "sp": false,
+     "at": 22.263
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 23.104,
+   "text": "JM Financial: if Hormuz reopens,",
+   "out": 25.368,
+   "words": [
+    {
+     "t": "JM",
+     "k": "",
+     "sp": true,
+     "at": 23.104
+    },
+    {
+     "t": "Financial:",
+     "k": "",
+     "sp": true,
+     "at": 23.297
+    },
+    {
+     "t": "if",
+     "k": "",
+     "sp": true,
+     "at": 24.074
+    },
+    {
+     "t": "Hormuz",
+     "k": "",
+     "sp": true,
+     "at": 24.266
+    },
+    {
+     "t": "reopens,",
+     "k": "",
+     "sp": false,
+     "at": 24.724
+    }
+   ],
+   "style": "ais"
+  },
+  {
+   "in": 25.368,
+   "text": "crude could *cool*.",
+   "out": 27.077,
+   "words": [
+    {
+     "t": "crude",
+     "k": "",
+     "sp": true,
+     "at": 25.368
+    },
+    {
+     "t": "could",
+     "k": "",
+     "sp": true,
+     "at": 25.76
+    },
+    {
+     "t": "cool.",
+     "k": "a",
+     "sp": false,
+     "at": 26.151
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 27.077,
+   "text": "Until then, Dalal Street watches the *strait*.",
+   "out": 30.349,
+   "words": [
+    {
+     "t": "Until",
+     "k": "",
+     "sp": true,
+     "at": 27.077
+    },
+    {
+     "t": "then,",
+     "k": "",
+     "sp": true,
+     "at": 27.468
+    },
+    {
+     "t": "Dalal",
+     "k": "",
+     "sp": true,
+     "at": 27.913
+    },
+    {
+     "t": "Street",
+     "k": "",
+     "sp": true,
+     "at": 28.305
+    },
+    {
+     "t": "watches",
+     "k": "",
+     "sp": true,
+     "at": 28.763
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 29.287
+    },
+    {
+     "t": "strait.",
+     "k": "a",
+     "sp": false,
+     "at": 29.546
+    }
+   ],
+   "style": "ais"
+  }
+ ]
+}
