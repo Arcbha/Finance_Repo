@@ -125,21 +125,18 @@
    "dur": 1.2
   },
   {
+   "kind": "push",
+   "at": 12.576,
+   "amt": 0.04,
+   "dur": 1.0
+  },
+  {
    "kind": "step",
    "at": 3.662,
    "amt": 0.04,
    "lvl": 0.04,
    "dur": 0,
    "x": 502,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 12.318,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "x": 454,
    "y": 900
   },
   {
@@ -269,9 +266,9 @@
     "subject": "Brent crude",
     "value": {
      "value": 108.82,
-     "unit": "a barrel",
+     "unit": "",
      "currency": "USD",
-     "basis": "ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
+     "basis": "US$ per barrel · ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
      "sources": [
       "https://finance.yahoo.com/quote/BZZ26.NYM/history/",
       "https://www.ice.com/products/219/Brent-Crude-Futures/data?marketId=6018421"
@@ -280,7 +277,8 @@
     "tailWords": [
      "a barrel"
     ],
-    "oversize": true
+    "oversize": true,
+    "unit": ""
    },
    "at": {
     "in": 0.0,
@@ -465,7 +463,7 @@
      "at": 5.029
     }
    ],
-   "style": "serif"
+   "style": "ais"
   },
   {
    "in": 5.955,
@@ -623,7 +621,7 @@
      "at": 16.214
     }
    ],
-   "style": "wipe"
+   "style": "ais"
   },
   {
    "in": 17.025,
@@ -781,7 +779,7 @@
      "at": 26.151
     }
    ],
-   "style": "karaoke"
+   "style": "ais"
   },
   {
    "in": 27.077,

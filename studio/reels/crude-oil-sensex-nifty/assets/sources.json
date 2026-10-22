@@ -34,21 +34,6 @@
    "fetched": "2026-10-22T09:27:53+00:00"
   },
   {
-   "file": "photo-rupee.jpg",
-   "kind": "photo",
-   "id": "rupee",
-   "width": 2888,
-   "height": 3072,
-   "phash": "e0e8e8e8e8e8cccc",
-   "source_url": "https://live.staticflickr.com/4050/4429093323_6871f4eb9d_3k.jpg",
-   "page_url": "https://www.flickr.com/photos/coopergriggs/4429093323/",
-   "origin": "direct: https://live.staticflickr.com/4050/4429093323_6871f4eb9d_3k.jpg",
-   "licence": "press / editorial use — check the source page",
-   "author": "",
-   "sha256": "f1110252b19ccc719cd0175e0dce76bd723c4278d99cc51fab99529280075721",
-   "fetched": "2026-10-22T09:27:53+00:00"
-  },
-  {
    "file": "photo-airline.jpg",
    "kind": "photo",
    "id": "airline",
@@ -77,6 +62,21 @@
    "author": "",
    "sha256": "944440fa251bd154e1d911597cbb7340aace1ea6ebfdca1f6a590ea59348c59f",
    "fetched": "2026-10-22T09:27:53+00:00"
+  },
+  {
+   "file": "photo-rupee.jpg",
+   "kind": "photo",
+   "id": "rupee",
+   "width": 3252,
+   "height": 2420,
+   "phash": "2746073303232307",
+   "source_url": "https://live.staticflickr.com/392/31731480716_2cf25ba998_o.jpg",
+   "page_url": "https://www.flickr.com/photos/joegoaukextra3/31731480716/",
+   "origin": "direct: https://live.staticflickr.com/392/31731480716_2cf25ba998_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "e6c38cbd551d3a453ab1a03f7552ba8118e577ee4b8ee7c5e5f7267420aab57d",
+   "fetched": "2026-10-22T09:59:55+00:00"
   }
  ],
  "failed": []

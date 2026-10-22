@@ -16,24 +16,27 @@ E.shot('HormuzStrait', ctx => {
   const IRAN = [[-160, 560], [120, 600], [330, 650], [520, 700], [640, 760], [720, 742], [860, 790], [1000, 860], [1240, 930], [1240, -260], [-160, -260]];
   const ARAB = [[-160, 1260], [160, 1190], [330, 1080], [470, 960], [560, 880], [612, 862], [640, 905], [660, 1010], [720, 1130], [880, 1290], [1060, 1420], [1240, 1520], [1240, 2180], [-160, 2180]];
   const LANE = [[-60, 980], [200, 930], [420, 860], [600, 812], [700, 840], [840, 930], [1000, 1060], [1180, 1200]];
-  const NECK = [[624, 772], [604, 868]];                      // barrier across the narrows
+  const NECK = [[632, 736], [602, 892]];                     // barrier: coast to coast across the narrows (ends inside both coasts)
   // lane as arc-length table
   const seg = []; let L = 0;
   for (let k = 1; k < LANE.length; k++) { const [a, b] = [LANE[k - 1], LANE[k]], d = Math.hypot(b[0] - a[0], b[1] - a[1]); seg.push([a, b, L, d]); L += d }
   const pt = s => { const u = E.clamp(s, 0, 1) * L; for (const [a, b, l0, d] of seg) if (u <= l0 + d) { const f = (u - l0) / d; return [E.lerp(a[0], b[0], f), E.lerp(a[1], b[1], f), Math.atan2(b[1] - a[1], b[0] - a[0])] } const [a, b] = [LANE[LANE.length - 2], LANE[LANE.length - 1]]; return [b[0], b[1], Math.atan2(b[1] - a[1], b[0] - a[0])] };
-  const SB = 0.505, NS = 13, V = 0.03, GAP = 0.024;
-  const free = (i, t) => -0.25 + i * 0.07 + V * (t - T + 6);  // free-sailing position
-  const qpos = j => SB - 0.018 - j * GAP;
+  // where the lane crosses the barrier (lane fraction)
+  const SB = (() => { let best = [0.5, 1e9]; const [a, b] = NECK; for (let k = 300; k <= 700; k++) { const [x, y] = pt(k / 1000), cr = Math.abs((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])); if (cr < best[1]) best = [k / 1000, cr] } return best[0] })();
+  const NS = 16, V = 0.03, GAP = 22 / L, HEAD = SB - 20 / L;  // GAP = nose to tail (26 px hull + 4 px)
+  const free = (i, t) => -0.32 + i * 0.05 + V * (t - T + 6);  // free-sailing position
+  const qpos = j => HEAD - j * GAP;
+  const past = i => free(i, at.act) > HEAD;                     // already through the narrows when it closes
   const pos = (i, t) => {
     if (!open) {
-      const f = free(i, t), past = free(i, at.act) > SB;
-      if (past) return f;
-      const j = Array.from({ length: NS }, (_, m) => m).filter(m => free(m, at.act) <= SB && m > i).length;
-      const c = E.eIO(E.P(t, at.act, at.act + 1.4));
-      return Math.min(f, E.lerp(f, qpos(j), c), qpos(j) + (1 - c) * 0.2);
+      const f = free(i, t);
+      if (past(i)) return f + 0.8 * E.P(t, at.act - 0.3, at.act + 1.3) ** 2;   // downstream lane empties
+      let j = 0; for (let m = i + 1; m < NS; m++) if (!past(m)) j++;
+      const slot = qpos(j), c = E.eIO(E.P(t, at.act, at.act + 0.7 + 0.1 * j));
+      return Math.min(E.lerp(f, slot, c), slot);                 // never past its slot: nobody crosses the barrier
     }
-    const j = NS - 1 - i, q = qpos(j), r = E.eIO(E.P(t, at.act + j * 0.05, at.act + 0.6 + j * 0.05));
-    return q + r * V * 1.8 * Math.max(0, t - at.act - j * 0.05);
+    const j = NS - 1 - i, q = qpos(j), d = at.act + 0.1 + j * 0.06;
+    return q + V * 2.4 * Math.max(0, t - d) * E.eIO(E.P(t, d, d + 0.5));
   };
   const poly = (P) => { g.beginPath(); P.forEach(([x, y], k) => k ? g.lineTo(x + OX, y + OY) : g.moveTo(x + OX, y + OY)); g.closePath() };
   return {
@@ -68,27 +71,27 @@ E.shot('HormuzStrait', ctx => {
       g.setLineDash([10, 14]); g.lineDashOffset = -t * 18; g.strokeStyle = `rgba(${on},.38)`; g.lineWidth = 2;
       g.beginPath(); LANE.forEach(([x, y], k) => k ? g.lineTo(x + OX, y + OY) : g.moveTo(x + OX, y + OY)); g.stroke(); g.setLineDash([]);
       // heat over the queue: blooms on choke/glow, cools in open mode
-      const hq = pt(SB - 0.1);
+      const hq = pt(HEAD - 5 * GAP);
       const heat = open ? 1 - E.eIO(E.P(t, at.glow - 0.2, at.glow + 0.9)) : E.eOut(E.P(t, at.act, at.glow + 0.8));
       if (heat > 0.01) {
-        const rg = g.createRadialGradient(hq[0] + OX, hq[1] + OY, 10, hq[0] + OX, hq[1] + OY, 300);
-        rg.addColorStop(0, `rgba(${lo},${0.42 * heat})`); rg.addColorStop(1, `rgba(${lo},0)`);
+        const rg = g.createRadialGradient(hq[0] + OX, hq[1] + OY, 0, hq[0] + OX, hq[1] + OY, 420);
+        rg.addColorStop(0, `rgba(${lo},${0.78 * heat})`); rg.addColorStop(0.45, `rgba(${lo},${0.42 * heat})`); rg.addColorStop(1, `rgba(${lo},0)`);
         g.fillStyle = rg; g.fillRect(0, 0, W, H);
       }
       // barrier across the neck
       const bOn = open ? 1 - E.eIO(E.P(t, at.act - 0.05, at.act + 0.5)) : E.eOut(E.P(t, at.act - 0.1, at.act + 0.35));
       if (bOn > 0.01) {
         const [a, b] = NECK, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, sp = open ? (1 - bOn) * 40 : 0;
-        g.strokeStyle = E.T.loss; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = bOn;
+        g.strokeStyle = E.T.loss; g.lineWidth = 14; g.lineCap = 'round'; g.globalAlpha = bOn; g.shadowColor = E.T.loss; g.shadowBlur = 30;
         g.beginPath();
         g.moveTo(a[0] + OX, a[1] + OY - sp); g.lineTo(E.lerp(a[0], mx, open ? 1 : bOn) + OX, E.lerp(a[1], my, open ? 1 : bOn) + OY - sp);
         g.moveTo(b[0] + OX, b[1] + OY + sp); g.lineTo(E.lerp(b[0], mx, open ? 1 : bOn) + OX, E.lerp(b[1], my, open ? 1 : bOn) + OY + sp);
-        g.stroke(); g.globalAlpha = 1; g.lineCap = 'butt';
+        g.stroke(); g.globalAlpha = 1; g.lineCap = 'butt'; g.shadowBlur = 0;
       }
       // convoy: AIS chevrons with short wakes
       for (let i = 0; i < NS; i++) {
         const s = pos(i, t); if (s < -0.02 || s > 1.02) continue;
-        const [x, y, a] = pt(s), wk = pt(s - 0.03);
+        const [x, y, a] = pt(s), wk = pt(s - 0.012);
         g.strokeStyle = `rgba(${on},.28)`; g.lineWidth = 3; g.beginPath(); g.moveTo(wk[0] + OX, wk[1] + OY); g.lineTo(x + OX, y + OY); g.stroke();
         g.save(); g.translate(x + OX, y + OY); g.rotate(a);
         g.fillStyle = `rgba(${on},.96)`; g.beginPath(); g.moveTo(15, 0); g.lineTo(-11, -9); g.lineTo(-6, 0); g.lineTo(-11, 9); g.closePath(); g.fill();

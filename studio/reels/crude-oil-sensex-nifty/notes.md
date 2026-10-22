@@ -22,7 +22,7 @@
 | JM Financial: if Hormuz reopens, crude could cool. | HormuzStrait open (signature return) | signature |
 | Until then, Dalal Street watches the strait. | B-roll full: BSE building → EndBrand | B-roll |
 Mix (estimate 32.1 s): B-roll ≈ 8.8 s (27%, 4 photos, none twice) · signature ≈ 8.7 s · price+comparison ≈ 8.5 s · news ≈ 4.3 s.
-Captions: caption-ais on 8/11 cues (73%); serif (cue 1), wipe (cue 5, over the photo), karaoke (cue 9). No chips.
+Captions: caption-ais on all 11 cues (critic 1: no house overrides); variety inside ais — track dotted/dashed/hairline per cue, heavier wake under gain/loss words.
 
 ## Data (every spoken number)
 - 109 → figures BRENT 108.82: ICE Brent Dec-26 settlement 21 Oct 2026 (ice.com marketId 6018421) = Yahoo BZZ26.NYM 108.82.
@@ -37,4 +37,4 @@ shots/HormuzStrait.js · shots/Scissors.js · shots/sea-chart.js (E.background) 
 
 ## Assets
 Headline: Mint article (assets.py --article; the screenshot fallback includes the AI hero image the editor banned — don't use it).
-Photos (Flickr, chosen by the director): pump = flickr.com/photos/surajram/3181748892 (queue at a Chennai fuel station, night) · rupee = flickr.com/photos/coopergriggs/4429093323 (rupee notes laid out) · airline = flickr.com/photos/sri_at72/30738818914 (IndiGo-style A320 head-on at the gate) · bse = flickr.com/photos/mrfriendly/1260301956 (BSE tower, portrait). Sources in assets/sources.json.
+Photos (Flickr, chosen by the director): pump = flickr.com/photos/surajram/3181748892 (queue at a Chennai fuel station, night) · rupee = flickr.com/photos/joegoaukextra3/31731480716 (fanned current-series ₹500 notes) · airline = flickr.com/photos/sri_at72/30738818914 (IndiGo-style A320 head-on at the gate) · bse = flickr.com/photos/mrfriendly/1260301956 (BSE tower, portrait). Sources in assets/sources.json.

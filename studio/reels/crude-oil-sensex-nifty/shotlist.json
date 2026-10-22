@@ -15,11 +15,7 @@
   "rotation": [
    "ais"
   ],
-  "cues": {
-   "1": "serif",
-   "5": "wipe",
-   "9": "karaoke"
-  }
+  "cues": {}
  },
  "moves": [
   {
@@ -62,6 +58,12 @@
    "at": "word:reopens",
    "amt": 0.14,
    "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": "word:Nifty",
+   "amt": 0.04,
+   "dur": 1.0
   }
  ],
  "broll": [
@@ -130,7 +132,8 @@
     "tailWords": [
      "a barrel"
     ],
-    "oversize": true
+    "oversize": true,
+    "unit": ""
    },
    "anchors": {
     "in": "t:0",
