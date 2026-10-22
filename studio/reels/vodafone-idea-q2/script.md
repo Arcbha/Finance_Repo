@@ -1,5 +1,5 @@
 # Script — vodafone-idea-q2
-Status: draft
+Status: approved
 
 Story: Vodafone Idea's six-month round trip — ₹9.55 → ₹15.60 (7 Sep peak) → ₹11.64 — after the AGR cut, with Q2 FY27 results due mid-November and both broker targets below the peak.
 Source: Mint, Asit Manohar, 22 Oct 2026 (news/inbox/vodafone-idea-q2/01.jpg, 02.jpg) + NSE archives / Yahoo closes + Business Today 5 Oct 2026 + Free Press Journal / Analytics Insight (AGR)

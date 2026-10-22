@@ -28,3 +28,12 @@ Look: theme ember (previous reel noir); captions play, camera phrase, rotation s
 - "Q2" = Q2 FY27 (Jul–Sep 2026 quarter); results date not announced, market expects mid-November (Mint 22 Oct 2026).
 - Not used (single source): Sumeet Bagadia's stop-loss ₹10 and targets ₹14/₹16; ICICI Sec ~10 lakh subscriber adds; ₹45,000 Cr capex (two sources, but cut for length).
 - Mint article URL not found (livemint blocks search here); screenshots 01–02 stand in for it.
+
+## Phase B (visual, estimated timings)
+- Script trim for length (32.5 → 31.0 s est.): "crore rupees" → "crore", "Six months on, still up 21.9 percent" → "Six months: still up 21.9", "Both sit below" → "Both below", break 0.65 → 0.55. Spoken numbers unchanged.
+- Shots: SpeedDial (local, 0–4.8) → HeadlineProof → FieldFigure/towerwaves (AGR ₹23,649 Cr) → StatCard (−25.4% since 7 Sep) → SearchToChart (IDEA +21.9% vs Nifty −7.2%) → SignalBars (local, 22.2–31.4) → EndBrand. Reel-local share ≈ 42%.
+- B-roll (full, colour): North Block "Government of India" 7.3–10.0 · Vodafone/Idea store, New Delhi 11.8–14.2 · phone call at a market stall 20.4–23.5 · man on phone 29.4–31.3 → ≈10.1 s of 33.1 s (≈31%).
+- Photo sources (Flickr): north-block https://www.flickr.com/photos/ (id 48037456816) · Vodafone/Idea store in Zamrudpur https://www.flickr.com/photos/noahax/14553871558/ · phone-market id 26702173960 · phone-wall id 52300332786. Python urllib got HTTP 429 from live.staticflickr.com while curl got 200, so three files were curl-downloaded and ingested via assets.py from file://, then sources.json and asset-ledger.json source fields were rewritten to the Flickr URLs.
+- Not used: Abhijit Kishore (CEO) — press photos top out at 1262×710 (Outlook Business), below the 1200 px short side (P4). Vi 5G sign (Deccan Herald) only 600 px. Outlook "vodafone" lobby image is AI-generated (filename ChatGPT-Image…) — rejected.
+- Headline: assets/headline.png = 01.jpg cropped to headline + standfirst (AI hero image excluded), upscaled 2.5× (source is only 436 px wide, so it may look soft — builder to judge on the still).
+- Watch on stills: SpeedDial peak label position at the 15.60 tick; SignalBars value labels vs the inset move at "fourteen"; ghost "round trip" over HeadlineProof.

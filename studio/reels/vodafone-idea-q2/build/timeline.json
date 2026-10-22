@@ -1,0 +1,1009 @@
+{
+ "slug": "vodafone-idea-q2",
+ "duration": 33.054,
+ "voiceEnd": 31.354,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [
+  {
+   "word": "round trip",
+   "in": 6.27,
+   "out": 7.296,
+   "band": false
+  },
+  {
+   "word": "below",
+   "in": 27.195,
+   "out": 29.428,
+   "band": true
+  }
+ ],
+ "moves": [
+  {
+   "kind": "punch",
+   "at": 3.073,
+   "amt": 0.1,
+   "dur": 0.6
+  },
+  {
+   "kind": "push",
+   "at": 14.255,
+   "amt": 0.06,
+   "dur": 1.8
+  },
+  {
+   "kind": "whip",
+   "at": 16.75,
+   "amt": 0.3,
+   "dur": 0.0
+  },
+  {
+   "kind": "inset",
+   "at": 24.103,
+   "amt": 0.12,
+   "dur": 1.8
+  },
+  {
+   "kind": "pull",
+   "at": 26.87,
+   "amt": 0.16,
+   "dur": 1.2
+  },
+  {
+   "kind": "step",
+   "at": 0.35,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 1.632,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 4.897,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 7.296,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 11.741,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.63,
+   "amt": 0.04,
+   "lvl": 0.04,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 20.418,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 23.039,
+   "amt": 0.05,
+   "lvl": 0.05,
+   "dur": 0,
+   "x": 502,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.428,
+   "amt": 0.02,
+   "lvl": 0.02,
+   "dur": 0,
+   "x": 454,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    7.296
+   ],
+   "out": 9.99,
+   "images": [
+    "assets/photo-north-block.jpg"
+   ],
+   "tone": "color",
+   "name": "Government of India",
+   "role": "New Delhi"
+  },
+  {
+   "kind": "full",
+   "at": [
+    11.8
+   ],
+   "out": 14.205,
+   "images": [
+    "assets/photo-vi-idea-store.jpg"
+   ],
+   "tone": "color",
+   "name": "Vodafone Idea store",
+   "role": "New Delhi"
+  },
+  {
+   "kind": "full",
+   "at": [
+    20.368
+   ],
+   "out": 23.529,
+   "images": [
+    "assets/photo-phone-market.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    29.378
+   ],
+   "out": 31.254,
+   "images": [
+    "assets/photo-phone-wall.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "localShots": [
+  "SignalBars",
+  "SpeedDial"
+ ],
+ "localFiles": [
+  "SignalBars",
+  "SpeedDial",
+  "cell-coverage",
+  "towerwaves"
+ ],
+ "background": "cell-coverage",
+ "novelty": [
+  {
+   "id": "speed-dial",
+   "kind": "shot",
+   "what": "hook as a speed-test gauge: needle runs a test sweep, lands on each spoken close, a peak-hold tick stays at the high and the arc given back turns loss-red"
+  },
+  {
+   "id": "signal-bars",
+   "kind": "shot",
+   "what": "price levels as a phone signal icon: today + two broker targets fill on their words, the September high is the dashed fourth bar that never fills; a level line shades every gap"
+  },
+  {
+   "id": "cell-coverage",
+   "kind": "background",
+   "what": "network-planning map: faint drifting hex cells, three tower sites send coverage rings that warm each cell they cross"
+  },
+  {
+   "id": "towerwaves",
+   "kind": "texture",
+   "what": "colour field as a radio field: a lattice mast at the foot sends signal arcs that tighten as the figure lands"
+  }
+ ],
+ "shots": [
+  {
+   "type": "SpeedDial",
+   "in": null,
+   "props": {
+    "run": {
+     "symbol": "Vodafone Idea",
+     "first": 9.55,
+     "last": 15.6,
+     "firstDate": "2026-04-21",
+     "lastDate": "2026-09-07",
+     "pct": 63.3508,
+     "currency": "INR"
+    },
+    "now": {
+     "symbol": "Vodafone Idea",
+     "first": 9.55,
+     "last": 11.64,
+     "firstDate": "2026-04-21",
+     "lastDate": "2026-10-21",
+     "pct": 21.8848,
+     "currency": "INR"
+    },
+    "label": "Vodafone Idea · NSE close"
+   },
+   "at": {
+    "in": 0.0,
+    "a": 1.253,
+    "b": 2.826,
+    "c": 4.368
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     5,
+     5,
+     1078,
+     68
+    ],
+    "tags": [
+     "Mint",
+     "22 Oct"
+    ],
+    "source": "Mint · 22 Oct 2026",
+    "imageW": 1090,
+    "imageH": 462
+   },
+   "at": {
+    "in": 4.777,
+    "tags": [
+     5.879,
+     6.27
+    ],
+    "highlight": 5.487
+   }
+  },
+  {
+   "type": "FieldFigure",
+   "in": null,
+   "props": {
+    "texture": "towerwaves",
+    "steps": [
+     {
+      "value": {
+       "value": 23649,
+       "unit": "Cr",
+       "currency": "INR",
+       "basis": "DoT reassessment, 30 Apr 2026",
+       "sources": [
+        "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
+        "https://www.analyticsinsight.net/amp/story/news/vodafone-idea-receives-rs-23649-crore-agr-dues-cut-stock-to-remain-in-focus"
+       ]
+      },
+      "label": "AGR dues cut",
+      "sub": "DoT reassessment · Apr 2026"
+     }
+    ]
+   },
+   "at": {
+    "in": 9.74,
+    "values": 10.558,
+    "valuesEnd": 11.294
+   }
+  },
+  {
+   "type": "StatCard",
+   "in": "focusPull",
+   "props": {
+    "title": "Since the high",
+    "sub": "Vodafone Idea · 7 Sep → 21 Oct",
+    "value": {
+     "symbol": "Vodafone Idea",
+     "first": 15.6,
+     "last": 11.64,
+     "firstDate": "2026-09-07",
+     "lastDate": "2026-10-21",
+     "pct": -25.3846,
+     "currency": "INR"
+    }
+   },
+   "at": {
+    "in": 14.642
+   }
+  },
+  {
+   "type": "SearchToChart",
+   "in": "morph",
+   "props": {
+    "title": "21 Apr → 21 Oct · six months",
+    "query": "Vodafone Idea vs Nifty 50",
+    "series": [
+     {
+      "symbol": "Vodafone Idea",
+      "first": 9.55,
+      "last": 11.64,
+      "firstDate": "2026-04-21",
+      "lastDate": "2026-10-21",
+      "pct": 21.8848,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty 50",
+      "first": 24576.6,
+      "last": 22811.35,
+      "firstDate": "2026-04-21",
+      "lastDate": "2026-10-21",
+      "pct": -7.1826,
+      "currency": "INR"
+     }
+    ],
+    "labels": [
+     "Vodafone Idea",
+     "Nifty 50"
+    ],
+    "verdict": [
+     "Stock move",
+     "Market move"
+    ]
+   },
+   "at": {
+    "in": 16.45,
+    "query": 16.75,
+    "send": 17.587,
+    "bar1": 17.978,
+    "bar1End": 18.399,
+    "toggle": 18.889,
+    "bar2": 19.401,
+    "bar2End": 19.895,
+    "verdict": [
+     19.945,
+     20.195
+    ],
+    "strike": 20.395
+   }
+  },
+  {
+   "type": "SignalBars",
+   "in": "focusPull",
+   "props": {
+    "now": {
+     "symbol": "Vodafone Idea",
+     "first": 9.55,
+     "last": 11.64,
+     "firstDate": "2026-04-21",
+     "lastDate": "2026-10-21",
+     "pct": 21.8848,
+     "currency": "INR"
+    },
+    "peak": {
+     "symbol": "Vodafone Idea",
+     "first": 9.55,
+     "last": 15.6,
+     "firstDate": "2026-04-21",
+     "lastDate": "2026-09-07",
+     "pct": 63.3508,
+     "currency": "INR"
+    },
+    "targets": [
+     {
+      "value": {
+       "value": 14.5,
+       "unit": "₹",
+       "currency": "INR",
+       "basis": "UBS target, Neutral",
+       "sources": [
+        "https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
+        "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"
+       ],
+       "dp": 2
+      },
+      "label": "UBS"
+     },
+     {
+      "value": {
+       "value": 13,
+       "unit": "₹",
+       "currency": "INR",
+       "basis": "Centrum Broking target, Neutral",
+       "sources": [
+        "https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
+        "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"
+       ]
+      },
+      "label": "Centrum"
+     }
+    ]
+   },
+   "at": {
+    "in": 22.194,
+    "t1": 25.038,
+    "t2": 26.399,
+    "peak": 28.146,
+    "line": 28.589
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 31.354
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "₹9.55.",
+   "out": 1.632,
+   "words": [
+    {
+     "t": "₹9.55.",
+     "k": "",
+     "sp": false,
+     "at": 0.35
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 1.632,
+   "text": "Then ₹15.60.",
+   "out": 3.073,
+   "words": [
+    {
+     "t": "Then",
+     "k": "",
+     "sp": true,
+     "at": 1.632
+    },
+    {
+     "t": "₹15.60.",
+     "k": "",
+     "sp": false,
+     "at": 2.482
+    }
+   ],
+   "style": "run"
+  },
+  {
+   "in": 3.073,
+   "text": "Now ₹11.64.",
+   "out": 4.897,
+   "words": [
+    {
+     "t": "Now",
+     "k": "",
+     "sp": true,
+     "at": 3.073
+    },
+    {
+     "t": "₹11.64.",
+     "k": "",
+     "sp": false,
+     "at": 3.79
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 4.897,
+   "text": "Vodafone Idea's *round trip*.",
+   "out": 7.296,
+   "words": [
+    {
+     "t": "Vodafone",
+     "k": "",
+     "sp": true,
+     "at": 4.897
+    },
+    {
+     "t": "Idea's",
+     "k": "",
+     "sp": true,
+     "at": 5.487
+    },
+    {
+     "t": "round",
+     "k": "a",
+     "sp": true,
+     "at": 5.879
+    },
+    {
+     "t": "trip.",
+     "k": "a",
+     "sp": false,
+     "at": 6.27
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 7.296,
+   "text": "In April,",
+   "out": 8.0,
+   "words": [
+    {
+     "t": "In",
+     "k": "",
+     "sp": true,
+     "at": 7.296
+    },
+    {
+     "t": "April,",
+     "k": "",
+     "sp": false,
+     "at": 7.488
+    }
+   ],
+   "style": "run"
+  },
+  {
+   "in": 8.0,
+   "text": "the government cut its AGR bill by ₹23,649 Cr.",
+   "out": 11.741,
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 8.0
+    },
+    {
+     "t": "government",
+     "k": "",
+     "sp": true,
+     "at": 8.259
+    },
+    {
+     "t": "cut",
+     "k": "",
+     "sp": true,
+     "at": 8.982
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 9.241
+    },
+    {
+     "t": "AGR",
+     "k": "",
+     "sp": true,
+     "at": 9.68
+    },
+    {
+     "t": "bill",
+     "k": "",
+     "sp": true,
+     "at": 10.04
+    },
+    {
+     "t": "by",
+     "k": "",
+     "sp": true,
+     "at": 10.365
+    },
+    {
+     "t": "₹23,649",
+     "k": "",
+     "sp": true,
+     "at": 10.558
+    },
+    {
+     "t": "Cr.",
+     "k": "",
+     "sp": false,
+     "at": 10.949
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 11.741,
+   "text": "The stock ran to a September *peak*.",
+   "out": 14.255,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 11.741
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 12.0
+    },
+    {
+     "t": "ran",
+     "k": "",
+     "sp": true,
+     "at": 12.391
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 12.65
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 12.843
+    },
+    {
+     "t": "September",
+     "k": "",
+     "sp": true,
+     "at": 13.023
+    },
+    {
+     "t": "peak.",
+     "k": "a",
+     "sp": false,
+     "at": 13.68
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 14.255,
+   "text": "Since then, *_down* 25.4 percent.",
+   "out": 16.75,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 14.255
+    },
+    {
+     "t": "then,",
+     "k": "",
+     "sp": true,
+     "at": 14.646
+    },
+    {
+     "t": "down",
+     "k": "_",
+     "sp": true,
+     "at": 15.092
+    },
+    {
+     "t": "25.4",
+     "k": "",
+     "sp": true,
+     "at": 15.417
+    },
+    {
+     "t": "percent.",
+     "k": "",
+     "sp": false,
+     "at": 15.676
+    }
+   ],
+   "style": "run"
+  },
+  {
+   "in": 16.75,
+   "text": "Six months: still *^up* 21.9.",
+   "out": 18.63,
+   "words": [
+    {
+     "t": "Six",
+     "k": "",
+     "sp": true,
+     "at": 16.75
+    },
+    {
+     "t": "months:",
+     "k": "",
+     "sp": true,
+     "at": 17.009
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 17.587
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 17.978
+    },
+    {
+     "t": "21.9.",
+     "k": "",
+     "sp": false,
+     "at": 18.171
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 18.63,
+   "text": "The Nifty, *_down* 7.2.",
+   "out": 20.418,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 18.63
+    },
+    {
+     "t": "Nifty,",
+     "k": "",
+     "sp": true,
+     "at": 18.889
+    },
+    {
+     "t": "down",
+     "k": "_",
+     "sp": true,
+     "at": 19.401
+    },
+    {
+     "t": "7.2.",
+     "k": "",
+     "sp": false,
+     "at": 19.726
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 20.418,
+   "text": "Q2 results land by *mid-November*.",
+   "out": 23.039,
+   "words": [
+    {
+     "t": "Q2",
+     "k": "",
+     "sp": true,
+     "at": 20.418
+    },
+    {
+     "t": "results",
+     "k": "",
+     "sp": true,
+     "at": 20.857
+    },
+    {
+     "t": "land",
+     "k": "",
+     "sp": true,
+     "at": 21.382
+    },
+    {
+     "t": "by",
+     "k": "",
+     "sp": true,
+     "at": 21.707
+    },
+    {
+     "t": "mid-November.",
+     "k": "a",
+     "sp": false,
+     "at": 21.899
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 23.039,
+   "text": "UBS targets ₹14.50.",
+   "out": 25.235,
+   "words": [
+    {
+     "t": "UBS",
+     "k": "",
+     "sp": true,
+     "at": 23.039
+    },
+    {
+     "t": "targets",
+     "k": "",
+     "sp": true,
+     "at": 23.579
+    },
+    {
+     "t": "₹14.50.",
+     "k": "",
+     "sp": false,
+     "at": 24.103
+    }
+   ],
+   "style": "chips"
+  },
+  {
+   "in": 25.235,
+   "text": "Centrum, ₹13.",
+   "out": 26.87,
+   "words": [
+    {
+     "t": "Centrum,",
+     "k": "",
+     "sp": true,
+     "at": 25.235
+    },
+    {
+     "t": "₹13.",
+     "k": "",
+     "sp": false,
+     "at": 25.879
+    }
+   ],
+   "style": "chips"
+  },
+  {
+   "in": 26.87,
+   "text": "Both *below* the September high.",
+   "out": 29.428,
+   "words": [
+    {
+     "t": "Both",
+     "k": "",
+     "sp": true,
+     "at": 26.87
+    },
+    {
+     "t": "below",
+     "k": "a",
+     "sp": true,
+     "at": 27.195
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 27.587
+    },
+    {
+     "t": "September",
+     "k": "",
+     "sp": true,
+     "at": 27.846
+    },
+    {
+     "t": "high.",
+     "k": "",
+     "sp": false,
+     "at": 28.502
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 29.428,
+   "text": "November decides the *next* leg.",
+   "out": 31.754,
+   "words": [
+    {
+     "t": "November",
+     "k": "",
+     "sp": true,
+     "at": 29.428
+    },
+    {
+     "t": "decides",
+     "k": "",
+     "sp": true,
+     "at": 30.018
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 30.542
+    },
+    {
+     "t": "next",
+     "k": "a",
+     "sp": true,
+     "at": 30.801
+    },
+    {
+     "t": "leg.",
+     "k": "",
+     "sp": false,
+     "at": 31.127
+    }
+   ],
+   "style": "wipe"
+  }
+ ]
+}

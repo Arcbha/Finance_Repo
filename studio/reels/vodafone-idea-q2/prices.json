@@ -1,42 +1,201 @@
 {
  "currency": "INR",
  "series": {
-  "IDEA": {"display": "Vodafone Idea", "points": [
-   {"date": "2026-04-21", "close": 9.55}, {"date": "2026-05-21", "close": 13.62}, {"date": "2026-06-18", "close": 15.01},
-   {"date": "2026-07-21", "close": 13.49}, {"date": "2026-08-21", "close": 13.94}, {"date": "2026-09-07", "close": 15.60},
-   {"date": "2026-09-22", "close": 14.27}, {"date": "2026-10-21", "close": 11.64}]},
-  "IDEA_RUN": {"display": "Vodafone Idea", "points": [
-   {"date": "2026-04-21", "close": 9.55}, {"date": "2026-05-21", "close": 13.62}, {"date": "2026-06-18", "close": 15.01},
-   {"date": "2026-07-21", "close": 13.49}, {"date": "2026-08-21", "close": 13.94}, {"date": "2026-09-07", "close": 15.60}]},
-  "IDEA_SLIDE": {"display": "Vodafone Idea", "points": [
-   {"date": "2026-09-07", "close": 15.60}, {"date": "2026-09-22", "close": 14.27}, {"date": "2026-10-21", "close": 11.64}]},
-  "NIFTY": {"display": "Nifty 50", "points": [
-   {"date": "2026-04-21", "close": 24576.6}, {"date": "2026-09-07", "close": 23779.15}, {"date": "2026-10-21", "close": 22811.35}]}
+  "IDEA": {
+   "display": "Vodafone Idea",
+   "points": [
+    {
+     "date": "2026-04-21",
+     "close": 9.55
+    },
+    {
+     "date": "2026-05-21",
+     "close": 13.62
+    },
+    {
+     "date": "2026-06-18",
+     "close": 15.01
+    },
+    {
+     "date": "2026-07-21",
+     "close": 13.49
+    },
+    {
+     "date": "2026-08-21",
+     "close": 13.94
+    },
+    {
+     "date": "2026-09-07",
+     "close": 15.6
+    },
+    {
+     "date": "2026-09-22",
+     "close": 14.27
+    },
+    {
+     "date": "2026-10-21",
+     "close": 11.64
+    }
+   ]
+  },
+  "IDEA_RUN": {
+   "display": "Vodafone Idea",
+   "points": [
+    {
+     "date": "2026-04-21",
+     "close": 9.55
+    },
+    {
+     "date": "2026-05-21",
+     "close": 13.62
+    },
+    {
+     "date": "2026-06-18",
+     "close": 15.01
+    },
+    {
+     "date": "2026-07-21",
+     "close": 13.49
+    },
+    {
+     "date": "2026-08-21",
+     "close": 13.94
+    },
+    {
+     "date": "2026-09-07",
+     "close": 15.6
+    }
+   ]
+  },
+  "IDEA_SLIDE": {
+   "display": "Vodafone Idea",
+   "points": [
+    {
+     "date": "2026-09-07",
+     "close": 15.6
+    },
+    {
+     "date": "2026-09-22",
+     "close": 14.27
+    },
+    {
+     "date": "2026-10-21",
+     "close": 11.64
+    }
+   ]
+  },
+  "NIFTY": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2026-04-21",
+     "close": 24576.6
+    },
+    {
+     "date": "2026-09-07",
+     "close": 23779.15
+    },
+    {
+     "date": "2026-10-21",
+     "close": 22811.35
+    }
+   ]
+  }
  },
  "checks": [
-  {"symbol": "IDEA", "date": "2026-04-21", "nse": 9.55, "yahoo": 9.55},
-  {"symbol": "IDEA", "date": "2026-10-21", "nse": 11.64, "yahoo": 11.64},
-  {"symbol": "IDEA_RUN", "date": "2026-04-21", "nse": 9.55, "yahoo": 9.55},
-  {"symbol": "IDEA_RUN", "date": "2026-09-07", "nse": 15.60, "yahoo": 15.60},
-  {"symbol": "IDEA_SLIDE", "date": "2026-09-07", "nse": 15.60, "yahoo": 15.60},
-  {"symbol": "IDEA_SLIDE", "date": "2026-10-21", "nse": 11.64, "yahoo": 11.64},
-  {"symbol": "NIFTY", "date": "2026-04-21", "nse": 24576.6, "yahoo": 24576.6},
-  {"symbol": "NIFTY", "date": "2026-10-21", "nse": 22811.35, "yahoo": 22811.35}
+  {
+   "symbol": "IDEA",
+   "date": "2026-04-21",
+   "nse": 9.55,
+   "yahoo": 9.55
+  },
+  {
+   "symbol": "IDEA",
+   "date": "2026-10-21",
+   "nse": 11.64,
+   "yahoo": 11.64
+  },
+  {
+   "symbol": "IDEA_RUN",
+   "date": "2026-04-21",
+   "nse": 9.55,
+   "yahoo": 9.55
+  },
+  {
+   "symbol": "IDEA_RUN",
+   "date": "2026-09-07",
+   "nse": 15.6,
+   "yahoo": 15.6
+  },
+  {
+   "symbol": "IDEA_SLIDE",
+   "date": "2026-09-07",
+   "nse": 15.6,
+   "yahoo": 15.6
+  },
+  {
+   "symbol": "IDEA_SLIDE",
+   "date": "2026-10-21",
+   "nse": 11.64,
+   "yahoo": 11.64
+  },
+  {
+   "symbol": "NIFTY",
+   "date": "2026-04-21",
+   "nse": 24576.6,
+   "yahoo": 24576.6
+  },
+  {
+   "symbol": "NIFTY",
+   "date": "2026-10-21",
+   "nse": 22811.35,
+   "yahoo": 22811.35
+  }
  ],
  "sourcesNote": "NSE = nsearchives.nseindia.com sec_bhavdata_full_<DDMMYYYY>.csv (CLOSE_PRICE) and ind_close_all_<DDMMYYYY>.csv (Nifty 50 closing value); Yahoo = query1.finance.yahoo.com v8 chart IDEA.NS / ^NSEI daily close. Interior points are Yahoo closes (plot only).",
  "corporateActions": [],
  "figures": {
-  "AGR_CUT": {"value": 23649, "unit": "Cr", "currency": "INR", "basis": "DoT reassessment, 30 Apr 2026",
-   "sources": ["https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
-               "https://www.analyticsinsight.net/amp/story/news/vodafone-idea-receives-rs-23649-crore-agr-dues-cut-stock-to-remain-in-focus"]},
-  "AGR_DUES": {"value": 64046, "prev": 87695, "unit": "Cr", "currency": "INR", "basis": "AGR dues, final vs provisional",
-   "sources": ["https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
-               "https://www.sahi.com/news/vodafone-idea-secures-23-649-crore-relief-as-dot-lowers-agr-dues-to-64-046-crore-3338-PE1_COR"]},
-  "TGT_UBS": {"value": 14.5, "unit": "₹", "currency": "INR", "basis": "UBS target, Neutral",
-   "sources": ["https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
-               "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"]},
-  "TGT_CENTRUM": {"value": 13, "unit": "₹", "currency": "INR", "basis": "Centrum Broking target, Neutral",
-   "sources": ["https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
-               "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"]}
+  "AGR_CUT": {
+   "value": 23649,
+   "unit": "Cr",
+   "currency": "INR",
+   "basis": "DoT reassessment, 30 Apr 2026",
+   "sources": [
+    "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
+    "https://www.analyticsinsight.net/amp/story/news/vodafone-idea-receives-rs-23649-crore-agr-dues-cut-stock-to-remain-in-focus"
+   ]
+  },
+  "AGR_DUES": {
+   "value": 64046,
+   "prev": 87695,
+   "unit": "Cr",
+   "currency": "INR",
+   "basis": "AGR dues, final vs provisional",
+   "sources": [
+    "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
+    "https://www.sahi.com/news/vodafone-idea-secures-23-649-crore-relief-as-dot-lowers-agr-dues-to-64-046-crore-3338-PE1_COR"
+   ]
+  },
+  "TGT_UBS": {
+   "value": 14.5,
+   "unit": "₹",
+   "currency": "INR",
+   "basis": "UBS target, Neutral",
+   "sources": [
+    "https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
+    "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"
+   ],
+   "dp": 2
+  },
+  "TGT_CENTRUM": {
+   "value": 13,
+   "unit": "₹",
+   "currency": "INR",
+   "basis": "Centrum Broking target, Neutral",
+   "sources": [
+    "https://www.businesstoday.in/markets/stocks/story/vodafone-idea-bharti-airtel-q2-results-preview-share-price-targets-559604-2026-10-05",
+    "Mint (livemint.com), Asit Manohar, 22 Oct 2026 — news/inbox/vodafone-idea-q2/02.jpg"
+   ]
+  }
  }
 }
