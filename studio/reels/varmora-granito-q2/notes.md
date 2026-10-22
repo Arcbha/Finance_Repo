@@ -53,3 +53,16 @@ Signature: 7.5–11.1 s + 29.1–31.1 s ≈ 5.6 s, three shot types between. B-r
 
 ## Reel-local code (learner: promote if published)
 shots/TileHook.js · shots/RollerKiln.js · shots/PalletStack.js · shots/SampleBoard.js · shots/look.js (background `glaze-floor`, caption `kiln`).
+
+## Script v2 (stakes) — 2026-10-22, editor verdict T15 (old script kept as script-v1.md)
+- **Stake type: advice-question, with a fear opening.** "Small caps just lost 9% in six weeks. Time to buy?" The viewer's own small-cap money is the stake; Varmora becomes the *evidence* (one stock that beat the fall), not the headline. Matches the editor's own example for this story and Mint's "Should you buy?" framing, without a call (SEBI: question + attributed view only).
+- **Re-hook (≈4.8 s, [context]):** "Thursday, one went the other way." Proof sharpens the question (206% profit, yet below the ₹148 IPO price; tile peers down too); turn = KC Securities' ₹146 resistance (single-source, attributed by name, HOOKS §3); payoff answers the hook honestly ("One green stock isn't a small-cap bottom") and hands back the level.
+- **Rejected hooks:** (1) FOMO "A stock up 206% while the market fell. Missed it?" — 206% is profit, not price; the stock is −11% since listing, so the FOMO would mislead. (2) Thriller "₹148. Varmora has to get back above it." — a one-stock countdown, narrower stake than the small-cap question the viewer already has.
+- Dropped from v1: the Nifty "third day" line (replaced by the sharper small-cap −1.1% contrast), ₹44 Cr / ₹14.4 Cr (kept on screen-able in figures, not spoken), "since listing −11%" (still in prices.json). ₹170 not spoken (length).
+- **Shot list is now stale** (anchors on "jumped", "restarted", "clear", "Nifty" no longer spoken) — re-anchor in Phase B.
+
+### New data (two sources each, in prices.json series + checks)
+- 9%: Nifty Smallcap 250, 8 Sep 2026 close 18,527.20 (its 2-year closing high) → 22 Oct 16,856.20 = −9.0% · NSE https://nsearchives.nseindia.com/content/indices/ind_close_all_08092026.csv + ind_close_all_22102026.csv · Yahoo NIFTYSMLCAP250.NS (18,527.199 / 16,856.199). "six weeks" = 8 Sep → 22 Oct.
+- 1.1%: Nifty Smallcap 250 21 Oct 17,041.95 → 22 Oct 16,856.20 = −1.09% · NSE ind_close_all_21102026.csv / 22102026.csv (change −185.75, −1.09%) · Yahoo (17,041.949 / 16,856.199).
+- ₹146 resistance: KC Securities (Mahesh M Ojha) quoted in Mint 22 Oct — single source, spoken only attributed.
+- Context (not spoken): Nifty 50 over the same 8 Sep → 22 Oct window 23,635.10 → 22,687.65 = −4.0% (NSE ind_close_all_08092026 + Yahoo ^NSEI).
