@@ -63,7 +63,8 @@ SCAN = """() => {
     const s = getComputedStyle(el), k = el.offsetHeight ? r.height / el.offsetHeight : 1;
     const f = parseFloat(s.filter.replace(/.*blur\\(([\\d.]+)px\\).*/, '$1')) || 0;
     if (f > 2) continue;                       // mid focus-pull: not a resting frame
-    out.push({ t: own.slice(0, 40), fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2), cap: !!el.closest('#play,#caps') });
+    out.push({ t: own.slice(0, 40), fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2), cap: !!el.closest('#play,#caps'),
+      x0: Math.round(r.left), x1: Math.round(r.right), y0: Math.round(r.top), y1: Math.round(r.bottom) });
   }
   return out;
 }"""
@@ -241,6 +242,25 @@ def audit(slug, video=None):
             multi.append((t, [x["t"] for x in fr if x["px"] >= T["display_px"] and x["o"] > 0.95][:3]))
     check("One display size per frame", not multi, f"{len(multi)} frame(s)" + (f", first {multi[0][0]}s: {multi[0][1]}" if multi else ""), f"≤ {T['max_display_sizes_per_frame']} size ≥ {T['display_px']}px")
 
+    # safe zone at the camera's real scale (varmora-granito-q2: a held zoom pushed cards and figures past x 0–985 and into
+    # the caption band — only the critic's eye caught it). Bounding boxes include every transform, so this is what
+    # the viewer sees. Shot text (not captions, not the end card) must stay in x 50–907 (20 px grace) and above the caption band
+    # (y ≤ 1330); a violation counts only when the same text breaks it on two consecutive samples (not mid-slide).
+    sz_l, sz_r, band = T.get("safe_left", 70) - 20, T.get("safe_right_x", 887) + 20, T.get("caption_band_top", 1320) + 10
+    end_in = next((x["at"]["in"] for x in tl["shots"] if x["type"] == "EndBrand"), tl["duration"])
+    hits, prev = [], set()
+    for t in sorted(frames):
+        if t >= end_in:
+            break
+        cur = {(x["t"], "left" if x["x0"] < sz_l else "right" if x["x1"] > sz_r else "band") for x in frames[t]
+               if not x["cap"] and "x0" in x and not x["t"].startswith("PREVIEW") and (x["x0"] < sz_l or x["x1"] > sz_r or (x["y1"] > band and x["y0"] < 1500))}
+        hits += [(t, a, b) for a, b in cur & prev]
+        prev = cur
+    if hits:
+        print("    safe-zone hits:", sorted({(a, b) for _, a, b in hits})[:12])
+    check("Safe zone (camera scale)", not hits, f"{len(hits)} hit(s)" + (f", first {hits[0][0]}s: {hits[0][1]!r} past the {hits[0][2]} edge" if hits else " · all shot text inside x 70–887, above the caption band"),
+          "shot text inside the safe zone at the camera's real scale, out of the caption band")
+
     # freshness (P11): this reel's shot order vs every other reel's — a re-skin of an earlier reel fails
     import difflib
     mine = [x["type"] for x in tl["shots"]]
@@ -302,6 +322,13 @@ def audit(slug, video=None):
         rate = reveals / max(1.0, tl["voiceEnd"])
         check("Subtitle cadence", rate <= T.get("max_reveals_per_s", 1.6), f"{rate:.2f} reveals/s ({reveals} over {tl['voiceEnd']:.1f}s)",
               f"≤ {T.get('max_reveals_per_s', 1.6)} reveals/s — sense groups, not word by word (T12)")
+    # hook (T16, studio/HOOKS.md): frame 0 already moving (a stage move from ≤ 0.4 s, or the first shot's figure
+    # counting from ≤ 0.4 s), and a pattern interrupt — a shot change or a B-roll start — between 2.5 and 5 s
+    first = tl["shots"][0]["at"] if tl["shots"] else {}
+    moving = any(m["kind"] != "step" and m["at"] <= 0.4 for m in mv) or any(isinstance(v, (int, float)) and k != "in" and v <= 0.4 for k, v in first.items())
+    inter = [x for x in [s_["at"]["in"] for s_ in tl["shots"][1:]] + [b["at"][0] for b in tl.get("broll", [])] if 2.5 <= x <= 5.0]
+    check("Hook", moving and bool(inter), ("moving from frame 0" if moving else "static open") + " · " + (f"re-hook at {min(inter):.2f}s" if inter else "no cut/B-roll in 2.5–5 s"),
+          "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)")
     # signature shot (T9, editor 2026-10-22): the reel's own signature returns — ≥2 appearances, not back to back, 4–9 s in all
     sig = tl.get("signature")
     sig = sig.get("id") if isinstance(sig, dict) else sig

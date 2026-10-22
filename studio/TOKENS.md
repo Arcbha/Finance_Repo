@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 5 | 884 | 2k | 4.95M | 319.78M | 718k | **41.75M** | $102.85 |
+| (system) | 5 | 913 | 2k | 4.98M | 330.89M | 736k | **43.00M** | $105.63 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -21,14 +21,14 @@ engine, audit and rule work that every later reel reuses.
 | eternal-q2 | 4 | 178 | 0k | 903k | 35.44M | 18k | **4.76M** | $11.96 |
 | bajaj-ireda-jfs-q2 | 7 | 222 | 0k | 1.65M | 28.27M | 29k | **5.04M** | $13.44 |
 | vodafone-idea-q2 | 6 | 161 | 0k | 671k | 14.05M | 138k | **2.94M** | $8.41 |
-| crude-oil-sensex-nifty | 5 | 139 | 0k | 708k | 13.39M | 135k | **2.90M** | $8.33 |
-| varmora-granito-q2 | 5 | 139 | 0k | 885k | 18.64M | 194k | **3.94M** | $11.89 |
+| crude-oil-sensex-nifty | 6 | 148 | 0k | 752k | 13.67M | 146k | **3.04M** | $8.83 |
+| varmora-granito-q2 | 7 | 161 | 0k | 983k | 20.48M | 214k | **4.35M** | $12.98 |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 2 | 837 | 2k | 4.76M | 317.04M | 716k | **41.24M** | $101.57 |
+| (system) · orchestrator · claude-opus-5-5 | 2 | 866 | 2k | 4.80M | 328.16M | 735k | **42.49M** | $104.34 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -67,22 +67,23 @@ engine, audit and rule work that every later reel reuses.
 | vodafone-idea-q2 · builder · claude-sonnet-5-5 | 1 | 18 | 0k | 117k | 401k | 7k | **221k** | $0.44 |
 | vodafone-idea-q2 · critic · claude-opus-5-5 | 2 | 25 | 0k | 112k | 763k | 27k | **352k** | $1.25 |
 | vodafone-idea-q2 · learner · claude-sonnet-5-5 | 1 | 6 | 0k | 40k | 149k | 6k | **97k** | $0.19 |
-| crude-oil-sensex-nifty · director · claude-opus-5-5 | 1 | 73 | 0k | 360k | 7.81M | 96k | **1.71M** | $5.28 |
+| crude-oil-sensex-nifty · director · claude-opus-5-5 | 2 | 82 | 0k | 404k | 8.09M | 107k | **1.85M** | $5.78 |
 | crude-oil-sensex-nifty · orchestrator · claude-opus-5-5 | 1 | 20 | 0k | 28k | 4.26M | 6k | **493k** | $1.12 |
 | crude-oil-sensex-nifty · builder · claude-sonnet-5-5 | 1 | 18 | 0k | 202k | 383k | 8k | **331k** | $0.66 |
 | crude-oil-sensex-nifty · critic · claude-opus-5-5 | 2 | 28 | 0k | 118k | 937k | 25k | **364k** | $1.27 |
-| varmora-granito-q2 · director · claude-opus-5-5 | 1 | 83 | 0k | 691k | 11.38M | 143k | **2.72M** | $8.60 |
-| varmora-granito-q2 · orchestrator · claude-opus-5-5 | 1 | 18 | 0k | 26k | 5.93M | 6k | **656k** | $1.44 |
+| varmora-granito-q2 · director · claude-opus-5-5 | 2 | 96 | 0k | 742k | 11.86M | 157k | **2.90M** | $9.22 |
+| varmora-granito-q2 · orchestrator · claude-opus-5-5 | 1 | 21 | 0k | 29k | 7.14M | 6k | **783k** | $1.70 |
 | varmora-granito-q2 · builder · claude-sonnet-5-5 | 1 | 8 | 0k | 39k | 171k | 4k | **87k** | $0.17 |
 | varmora-granito-q2 · critic · claude-opus-5-5 | 2 | 30 | 0k | 129k | 1.15M | 40k | **478k** | $1.68 |
+| varmora-granito-q2 · learner · claude-sonnet-5-5 | 1 | 6 | 0k | 44k | 161k | 6k | **103k** | $0.21 |
 
 ## Per area (visuals / script / vo / sfx)
 
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| script | 2 | 111 | 0k | 434k | 12.37M | 10k | **1.83M** | $4.84 |
-| system | 5 | 884 | 2k | 4.95M | 319.78M | 718k | **41.75M** | $102.85 |
-| visuals | 67 | 1514 | 3k | 7.99M | 207.35M | 631k | **33.87M** | $88.67 |
+| script | 4 | 133 | 0k | 529k | 13.11M | 35k | **2.15M** | $5.96 |
+| system | 5 | 913 | 2k | 4.98M | 330.89M | 736k | **43.00M** | $105.63 |
+| visuals | 68 | 1523 | 3k | 8.03M | 208.72M | 638k | **34.10M** | $89.14 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
 ## Per model
@@ -90,5 +91,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** | $0.09 |
-| claude-opus-5-5 | 57 | 2356 | 5k | 12.09M | 539.89M | 1.34M | **75.78M** | $195.15 |
-| claude-sonnet-5-5 | 9 | 112 | 0k | 885k | 2.68M | 28k | **1.52M** | $3.03 |
+| claude-opus-5-5 | 59 | 2410 | 5k | 12.22M | 552.96M | 1.38M | **77.48M** | $199.31 |
+| claude-sonnet-5-5 | 10 | 118 | 0k | 929k | 2.84M | 35k | **1.62M** | $3.24 |

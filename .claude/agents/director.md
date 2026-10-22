@@ -31,6 +31,13 @@ Explain the angle, the visual idea and the signature moment in `notes.md` in 3 l
 - **moves**: stage camera — `punch` on the word that carries a line, `whip` across a shot change the script turns on, one `pull` for a reveal, `push` for a slow build. ≤8; a move on every line is noise.
 - **Variants.** When the caller asks for a variant with a brief (e.g. "subtitle-led", "camera-led"), the brief is the constraint and the creative choices inside it are yours: angle, shot order, look, signature moment. Variants of one story must look clearly different from each other, not re-coloured copies. You may re-mark `*emphasis*` and re-word a line in script.md if the variant needs it, as long as every spoken number stays the same and `python3 engine/script_check.py <slug>` passes; then re-run `npm run vo -- <slug> --studio --estimate`.
 
+## Before any script — stakes (T15, `studio/HOOKS.md`, read it once)
+These are stories for a retail investor's money, not slides. From the screenshot, find the viewer's STAKE and the one
+QUESTION the reel answers (FOMO · fear · thriller · advice-as-question · contrast). Write them as the first two lines
+of script.md (`STAKE: …` / `QUESTION: …`, not spoken). The first spoken line states the stake in ≤ 8 words; a twist
+re-hooks at 3–5 s; the payoff closes the loop or hands the decision back. Never open on "Company + number + verb".
+SEBI: no buy/sell calls — questions, consequences, analyst views attributed by name.
+
 ## Phase A — script
 0. **Read the article itself.** WebFetch the `url` in `meta.json`. Use the screenshots only as backup, or for the headline crop if the page is blocked. Honour the editor's `notes` in `meta.json`.
 1. **Facts.** From the screenshots: company, ticker, claim, dated events, figures. No figure goes on screen that only the screenshot asserts.

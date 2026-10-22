@@ -1,6 +1,6 @@
 {
  "slug": "varmora-granito-q2",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -58,6 +58,12 @@
    "target": "≤ 1 size ≥ 140px"
   },
   {
+   "check": "Safe zone (camera scale)",
+   "pass": false,
+   "observed": "7 hit(s), first 15.0s: '₹14.4 Cra year ago' past the left edge",
+   "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
+  },
+  {
    "check": "B-roll share",
    "pass": true,
    "observed": "20% (6.7s of 32.872s)",
@@ -88,6 +94,12 @@
    "target": "≤ 1.6 reveals/s — sense groups, not word by word (T12)"
   },
   {
+   "check": "Hook",
+   "pass": false,
+   "observed": "static open · re-hook at 3.49s",
+   "target": "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)"
+  },
+  {
    "check": "Signature returns",
    "pass": true,
    "observed": "RollerKiln · 2 appearance(s) · 5.6s",
@@ -108,7 +120,7 @@
   {
    "check": "No repeat from the last reel",
    "pass": true,
-   "observed": "textures/background differ from cxmt-memory-shock",
+   "observed": "textures/background differ from crude-oil-sensex-nifty",
    "target": "no texture or background reused from the previous reel"
   },
   {

@@ -83,6 +83,32 @@
      "close": 551.75
     }
    ]
+  },
+  "SMALLCAP250": {
+   "display": "Nifty Smallcap 250",
+   "points": [
+    {
+     "date": "2026-09-08",
+     "close": 18527.2
+    },
+    {
+     "date": "2026-10-22",
+     "close": 16856.2
+    }
+   ]
+  },
+  "SMALLCAP250_THU": {
+   "display": "Nifty Smallcap 250",
+   "points": [
+    {
+     "date": "2026-10-21",
+     "close": 17041.95
+    },
+    {
+     "date": "2026-10-22",
+     "close": 16856.2
+    }
+   ]
   }
  },
  "checks": [
@@ -213,6 +239,38 @@
    "yahoo": 22687.65,
    "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22102026.csv",
    "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "SMALLCAP250",
+   "date": "2026-09-08",
+   "nse": 18527.2,
+   "yahoo": 18527.2,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_08092026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYSMLCAP250.NS"
+  },
+  {
+   "symbol": "SMALLCAP250",
+   "date": "2026-10-22",
+   "nse": 16856.2,
+   "yahoo": 16856.2,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYSMLCAP250.NS"
+  },
+  {
+   "symbol": "SMALLCAP250_THU",
+   "date": "2026-10-21",
+   "nse": 17041.95,
+   "yahoo": 17041.95,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_21102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYSMLCAP250.NS"
+  },
+  {
+   "symbol": "SMALLCAP250_THU",
+   "date": "2026-10-22",
+   "nse": 16856.2,
+   "yahoo": 16856.2,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYSMLCAP250.NS"
   }
  ],
  "figures": {

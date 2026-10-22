@@ -1,549 +1,560 @@
 {
   "source": "estimate",
-  "scriptHash": "0d0cc185e490",
+  "scriptHash": "dbc3da4e6d85",
   "voiceOffset": 0.35,
-  "voiceEnd": 31.072,
-  "duration": 33.772,
+  "voiceEnd": 30.748,
+  "duration": 33.448,
   "beats": [
     {
       "id": "hook",
       "start": 0,
-      "end": 7.402
+      "end": 4.821
     },
     {
       "id": "context",
-      "start": 7.402,
-      "end": 16.575
+      "start": 4.821,
+      "end": 12.325
     },
     {
       "id": "price",
-      "start": 16.575,
-      "end": 29.002
+      "start": 12.325,
+      "end": 24.698
     },
     {
       "id": "sowhat",
-      "start": 29.002,
-      "end": 31.572
+      "start": 24.698,
+      "end": 31.248
     },
     {
       "id": "end",
-      "start": 31.572,
-      "end": 33.772
+      "start": 31.248,
+      "end": 33.448
     }
   ],
   "clauses": [
     {
       "index": 0,
       "beat": "hook",
-      "text": "Varmora Granito's profit *jumped*",
+      "text": "Small caps just *lost* 9% in six weeks.",
       "start": 0.35,
-      "end": 2.326
+      "end": 3.218
     },
     {
       "index": 1,
       "beat": "hook",
-      "text": "206% last quarter.",
-      "start": 2.38,
-      "end": 3.95
+      "text": "Time to *buy*?",
+      "start": 3.565,
+      "end": 4.31
     },
     {
       "index": 2,
-      "beat": "hook",
-      "text": "The stock trades *below* its IPO price.",
-      "start": 4.413,
-      "end": 6.775
+      "beat": "context",
+      "text": "Thursday, one went the *other* way.",
+      "start": 4.941,
+      "end": 7.115
     },
     {
       "index": 3,
       "beat": "context",
-      "text": "In March, a gas shock shut Morbi's tile plants.",
-      "start": 7.522,
-      "end": 10.568
+      "text": "Varmora Granito: up 1.7%,",
+      "start": 7.496,
+      "end": 9.616
     },
     {
       "index": 4,
       "beat": "context",
-      "text": "Then they *restarted*.",
-      "start": 11.073,
-      "end": 12.302
+      "text": "as small caps fell 1.1%.",
+      "start": 9.843,
+      "end": 11.732
     },
     {
       "index": 5,
-      "beat": "context",
-      "text": "Q2 profit: ₹44 Cr,",
-      "start": 12.631,
-      "end": 14.044
+      "beat": "price",
+      "text": "Q2 profit: up 206%,",
+      "start": 12.445,
+      "end": 14.234
     },
     {
       "index": 6,
-      "beat": "context",
-      "text": "from ₹14.4 Cr a year ago.",
-      "start": 14.305,
-      "end": 16.014
+      "beat": "price",
+      "text": "after a gas *shock* shut Morbi.",
+      "start": 14.511,
+      "end": 16.403
     },
     {
       "index": 7,
       "beat": "price",
-      "text": "Thursday, Varmora rose 1.7%",
-      "start": 16.695,
-      "end": 18.909
+      "text": "Yet it trades *below* its ₹148 IPO price.",
+      "start": 16.85,
+      "end": 19.664
     },
     {
       "index": 8,
       "beat": "price",
-      "text": "as the Nifty fell a *third* day.",
-      "start": 19.122,
-      "end": 21.09
+      "text": "Tile peers *too*:",
+      "start": 20.011,
+      "end": 21.061
     },
     {
       "index": 9,
       "beat": "price",
-      "text": "Since listing: down 11%.",
-      "start": 21.721,
-      "end": 23.736
+      "text": "Kajaria down 2.6%, Somany 10%.",
+      "start": 21.257,
+      "end": 24.055
     },
     {
       "index": 10,
-      "beat": "price",
-      "text": "Tile makers *too*:",
-      "start": 24.149,
-      "end": 25.265
+      "beat": "sowhat",
+      "text": "One green stock isn't a small-cap *bottom*.",
+      "start": 24.818,
+      "end": 27.359
     },
     {
       "index": 11,
-      "beat": "price",
-      "text": "Kajaria down 2.6%, Somany 10%.",
-      "start": 25.511,
-      "end": 28.309
-    },
-    {
-      "index": 12,
       "beat": "sowhat",
-      "text": "The line to *clear*: ₹148.",
-      "start": 29.122,
-      "end": 31.072
+      "text": "KC Securities marks *resistance* at ₹146.",
+      "start": 27.863,
+      "end": 30.748
     }
   ],
   "words": [
     {
-      "text": "Varmora",
+      "text": "Small",
       "start": 0.35,
-      "end": 0.811,
+      "end": 0.695,
       "clause": 0
     },
     {
-      "text": "Granito's",
-      "start": 0.874,
-      "end": 1.394,
+      "text": "caps",
+      "start": 0.742,
+      "end": 1.028,
       "clause": 0
     },
     {
-      "text": "profit",
-      "start": 1.465,
-      "end": 1.868,
+      "text": "just",
+      "start": 1.067,
+      "end": 1.353,
       "clause": 0
     },
     {
-      "text": "jumped",
-      "start": 1.923,
-      "end": 2.326,
+      "text": "lost",
+      "start": 1.392,
+      "end": 1.678,
       "clause": 0
     },
     {
-      "text": "206",
-      "start": 2.38,
-      "end": 2.608,
-      "clause": 1
+      "text": "9",
+      "start": 1.717,
+      "end": 1.876,
+      "clause": 0
     },
     {
       "text": "percent",
-      "start": 2.639,
-      "end": 3.101,
+      "start": 1.897,
+      "end": 2.359,
+      "clause": 0
+    },
+    {
+      "text": "in",
+      "start": 2.422,
+      "end": 2.591,
+      "clause": 0
+    },
+    {
+      "text": "six",
+      "start": 2.614,
+      "end": 2.842,
+      "clause": 0
+    },
+    {
+      "text": "weeks.",
+      "start": 2.873,
+      "end": 3.218,
+      "clause": 0
+    },
+    {
+      "text": "Time",
+      "start": 3.565,
+      "end": 3.851,
       "clause": 1
     },
     {
-      "text": "last",
-      "start": 3.164,
-      "end": 3.45,
+      "text": "to",
+      "start": 3.89,
+      "end": 4.059,
       "clause": 1
     },
     {
-      "text": "quarter.",
-      "start": 3.489,
-      "end": 3.95,
+      "text": "buy?",
+      "start": 4.083,
+      "end": 4.31,
       "clause": 1
     },
     {
-      "text": "The",
-      "start": 4.413,
-      "end": 4.641,
+      "text": "Thursday,",
+      "start": 4.941,
+      "end": 5.567,
       "clause": 2
     },
     {
-      "text": "stock",
-      "start": 4.672,
-      "end": 5.017,
+      "text": "one",
+      "start": 5.652,
+      "end": 5.88,
       "clause": 2
     },
     {
-      "text": "trades",
-      "start": 5.064,
-      "end": 5.466,
+      "text": "went",
+      "start": 5.911,
+      "end": 6.197,
       "clause": 2
     },
     {
-      "text": "below",
-      "start": 5.521,
-      "end": 5.866,
+      "text": "the",
+      "start": 6.236,
+      "end": 6.464,
       "clause": 2
     },
     {
-      "text": "its",
-      "start": 5.913,
-      "end": 6.141,
+      "text": "other",
+      "start": 6.495,
+      "end": 6.84,
       "clause": 2
     },
     {
-      "text": "IPO",
-      "start": 6.172,
-      "end": 6.4,
+      "text": "way.",
+      "start": 6.887,
+      "end": 7.115,
       "clause": 2
     },
     {
-      "text": "price.",
-      "start": 6.431,
-      "end": 6.775,
-      "clause": 2
-    },
-    {
-      "text": "In",
-      "start": 7.522,
-      "end": 7.692,
+      "text": "Varmora",
+      "start": 7.496,
+      "end": 7.957,
       "clause": 3
     },
     {
-      "text": "March,",
-      "start": 7.715,
-      "end": 8.165,
+      "text": "Granito:",
+      "start": 8.02,
+      "end": 8.587,
       "clause": 3
     },
     {
-      "text": "a",
-      "start": 8.227,
-      "end": 8.385,
+      "text": "up",
+      "start": 8.664,
+      "end": 8.833,
       "clause": 3
     },
     {
-      "text": "gas",
-      "start": 8.407,
-      "end": 8.634,
+      "text": "1.7",
+      "start": 8.857,
+      "end": 9.026,
       "clause": 3
     },
     {
-      "text": "shock",
-      "start": 8.666,
-      "end": 9.01,
+      "text": "percent,",
+      "start": 9.049,
+      "end": 9.616,
       "clause": 3
     },
     {
-      "text": "shut",
-      "start": 9.057,
-      "end": 9.343,
-      "clause": 3
-    },
-    {
-      "text": "Morbi's",
-      "start": 9.382,
-      "end": 9.785,
-      "clause": 3
-    },
-    {
-      "text": "tile",
-      "start": 9.84,
-      "end": 10.126,
-      "clause": 3
-    },
-    {
-      "text": "plants.",
-      "start": 10.165,
-      "end": 10.568,
-      "clause": 3
-    },
-    {
-      "text": "Then",
-      "start": 11.073,
-      "end": 11.36,
+      "text": "as",
+      "start": 9.843,
+      "end": 10.013,
       "clause": 4
     },
     {
-      "text": "they",
-      "start": 11.399,
-      "end": 11.685,
+      "text": "small",
+      "start": 10.036,
+      "end": 10.381,
       "clause": 4
     },
     {
-      "text": "restarted.",
-      "start": 11.724,
-      "end": 12.302,
+      "text": "caps",
+      "start": 10.428,
+      "end": 10.714,
+      "clause": 4
+    },
+    {
+      "text": "fell",
+      "start": 10.753,
+      "end": 11.039,
+      "clause": 4
+    },
+    {
+      "text": "1.1",
+      "start": 11.078,
+      "end": 11.248,
+      "clause": 4
+    },
+    {
+      "text": "percent.",
+      "start": 11.271,
+      "end": 11.732,
       "clause": 4
     },
     {
       "text": "Q2",
-      "start": 12.631,
-      "end": 12.8,
+      "start": 12.445,
+      "end": 12.614,
       "clause": 5
     },
     {
       "text": "profit:",
-      "start": 12.823,
-      "end": 13.332,
+      "start": 12.638,
+      "end": 13.146,
       "clause": 5
     },
     {
-      "text": "44",
-      "start": 13.401,
-      "end": 13.571,
+      "text": "up",
+      "start": 13.215,
+      "end": 13.385,
       "clause": 5
     },
     {
-      "text": "crore,",
-      "start": 13.594,
-      "end": 14.044,
+      "text": "206",
+      "start": 13.408,
+      "end": 13.636,
       "clause": 5
-    },
-    {
-      "text": "from",
-      "start": 14.305,
-      "end": 14.592,
-      "clause": 6
-    },
-    {
-      "text": "14.4",
-      "start": 14.631,
-      "end": 14.859,
-      "clause": 6
-    },
-    {
-      "text": "crore",
-      "start": 14.89,
-      "end": 15.234,
-      "clause": 6
-    },
-    {
-      "text": "a",
-      "start": 15.281,
-      "end": 15.44,
-      "clause": 6
-    },
-    {
-      "text": "year",
-      "start": 15.461,
-      "end": 15.747,
-      "clause": 6
-    },
-    {
-      "text": "ago.",
-      "start": 15.786,
-      "end": 16.014,
-      "clause": 6
-    },
-    {
-      "text": "Thursday,",
-      "start": 16.695,
-      "end": 17.321,
-      "clause": 7
-    },
-    {
-      "text": "Varmora",
-      "start": 17.406,
-      "end": 17.867,
-      "clause": 7
-    },
-    {
-      "text": "rose",
-      "start": 17.93,
-      "end": 18.216,
-      "clause": 7
-    },
-    {
-      "text": "1.7",
-      "start": 18.255,
-      "end": 18.425,
-      "clause": 7
-    },
-    {
-      "text": "percent",
-      "start": 18.448,
-      "end": 18.909,
-      "clause": 7
-    },
-    {
-      "text": "as",
-      "start": 19.122,
-      "end": 19.292,
-      "clause": 8
-    },
-    {
-      "text": "the",
-      "start": 19.315,
-      "end": 19.543,
-      "clause": 8
-    },
-    {
-      "text": "Nifty",
-      "start": 19.574,
-      "end": 19.918,
-      "clause": 8
-    },
-    {
-      "text": "fell",
-      "start": 19.965,
-      "end": 20.251,
-      "clause": 8
-    },
-    {
-      "text": "a",
-      "start": 20.29,
-      "end": 20.449,
-      "clause": 8
-    },
-    {
-      "text": "third",
-      "start": 20.47,
-      "end": 20.815,
-      "clause": 8
-    },
-    {
-      "text": "day.",
-      "start": 20.862,
-      "end": 21.09,
-      "clause": 8
-    },
-    {
-      "text": "Since",
-      "start": 21.721,
-      "end": 22.066,
-      "clause": 9
-    },
-    {
-      "text": "listing:",
-      "start": 22.113,
-      "end": 22.679,
-      "clause": 9
-    },
-    {
-      "text": "down",
-      "start": 22.757,
-      "end": 23.043,
-      "clause": 9
-    },
-    {
-      "text": "11",
-      "start": 23.082,
-      "end": 23.252,
-      "clause": 9
-    },
-    {
-      "text": "percent.",
-      "start": 23.275,
-      "end": 23.736,
-      "clause": 9
-    },
-    {
-      "text": "Tile",
-      "start": 24.149,
-      "end": 24.435,
-      "clause": 10
-    },
-    {
-      "text": "makers",
-      "start": 24.474,
-      "end": 24.877,
-      "clause": 10
-    },
-    {
-      "text": "too:",
-      "start": 24.932,
-      "end": 25.265,
-      "clause": 10
-    },
-    {
-      "text": "Kajaria",
-      "start": 25.511,
-      "end": 25.972,
-      "clause": 11
-    },
-    {
-      "text": "down",
-      "start": 26.035,
-      "end": 26.321,
-      "clause": 11
-    },
-    {
-      "text": "2.6",
-      "start": 26.36,
-      "end": 26.53,
-      "clause": 11
     },
     {
       "text": "percent,",
-      "start": 26.553,
-      "end": 27.12,
-      "clause": 11
+      "start": 13.667,
+      "end": 14.234,
+      "clause": 5
     },
     {
-      "text": "Somany",
-      "start": 27.197,
-      "end": 27.6,
-      "clause": 11
+      "text": "after",
+      "start": 14.511,
+      "end": 14.856,
+      "clause": 6
     },
     {
-      "text": "10",
-      "start": 27.655,
-      "end": 27.825,
-      "clause": 11
+      "text": "a",
+      "start": 14.903,
+      "end": 15.061,
+      "clause": 6
     },
     {
-      "text": "percent.",
-      "start": 27.848,
-      "end": 28.309,
-      "clause": 11
+      "text": "gas",
+      "start": 15.083,
+      "end": 15.311,
+      "clause": 6
     },
     {
-      "text": "The",
-      "start": 29.122,
-      "end": 29.35,
-      "clause": 12
+      "text": "shock",
+      "start": 15.342,
+      "end": 15.686,
+      "clause": 6
     },
     {
-      "text": "line",
-      "start": 29.381,
-      "end": 29.667,
-      "clause": 12
+      "text": "shut",
+      "start": 15.733,
+      "end": 16.019,
+      "clause": 6
     },
     {
-      "text": "to",
-      "start": 29.706,
-      "end": 29.876,
-      "clause": 12
+      "text": "Morbi.",
+      "start": 16.059,
+      "end": 16.403,
+      "clause": 6
     },
     {
-      "text": "clear:",
-      "start": 29.899,
-      "end": 30.349,
-      "clause": 12
+      "text": "Yet",
+      "start": 16.85,
+      "end": 17.078,
+      "clause": 7
+    },
+    {
+      "text": "it",
+      "start": 17.109,
+      "end": 17.279,
+      "clause": 7
+    },
+    {
+      "text": "trades",
+      "start": 17.302,
+      "end": 17.705,
+      "clause": 7
+    },
+    {
+      "text": "below",
+      "start": 17.76,
+      "end": 18.104,
+      "clause": 7
+    },
+    {
+      "text": "its",
+      "start": 18.151,
+      "end": 18.379,
+      "clause": 7
     },
     {
       "text": "148",
-      "start": 30.41,
-      "end": 30.638,
-      "clause": 12
+      "start": 18.41,
+      "end": 18.638,
+      "clause": 7
+    },
+    {
+      "text": "rupee",
+      "start": 18.669,
+      "end": 19.014,
+      "clause": 7
+    },
+    {
+      "text": "IPO",
+      "start": 19.061,
+      "end": 19.288,
+      "clause": 7
+    },
+    {
+      "text": "price.",
+      "start": 19.319,
+      "end": 19.664,
+      "clause": 7
+    },
+    {
+      "text": "Tile",
+      "start": 20.011,
+      "end": 20.297,
+      "clause": 8
+    },
+    {
+      "text": "peers",
+      "start": 20.336,
+      "end": 20.681,
+      "clause": 8
+    },
+    {
+      "text": "too:",
+      "start": 20.728,
+      "end": 21.061,
+      "clause": 8
+    },
+    {
+      "text": "Kajaria",
+      "start": 21.257,
+      "end": 21.718,
+      "clause": 9
+    },
+    {
+      "text": "down",
+      "start": 21.781,
+      "end": 22.067,
+      "clause": 9
+    },
+    {
+      "text": "2.6",
+      "start": 22.106,
+      "end": 22.276,
+      "clause": 9
+    },
+    {
+      "text": "percent,",
+      "start": 22.299,
+      "end": 22.866,
+      "clause": 9
+    },
+    {
+      "text": "Somany",
+      "start": 22.943,
+      "end": 23.346,
+      "clause": 9
+    },
+    {
+      "text": "10",
+      "start": 23.401,
+      "end": 23.57,
+      "clause": 9
+    },
+    {
+      "text": "percent.",
+      "start": 23.594,
+      "end": 24.055,
+      "clause": 9
+    },
+    {
+      "text": "One",
+      "start": 24.818,
+      "end": 25.046,
+      "clause": 10
+    },
+    {
+      "text": "green",
+      "start": 25.077,
+      "end": 25.421,
+      "clause": 10
+    },
+    {
+      "text": "stock",
+      "start": 25.468,
+      "end": 25.813,
+      "clause": 10
+    },
+    {
+      "text": "isn't",
+      "start": 25.86,
+      "end": 26.146,
+      "clause": 10
+    },
+    {
+      "text": "a",
+      "start": 26.185,
+      "end": 26.343,
+      "clause": 10
+    },
+    {
+      "text": "small-cap",
+      "start": 26.365,
+      "end": 26.885,
+      "clause": 10
+    },
+    {
+      "text": "bottom.",
+      "start": 26.956,
+      "end": 27.359,
+      "clause": 10
+    },
+    {
+      "text": "KC",
+      "start": 27.863,
+      "end": 28.033,
+      "clause": 11
+    },
+    {
+      "text": "Securities",
+      "start": 28.056,
+      "end": 28.692,
+      "clause": 11
+    },
+    {
+      "text": "marks",
+      "start": 28.779,
+      "end": 29.124,
+      "clause": 11
+    },
+    {
+      "text": "resistance",
+      "start": 29.171,
+      "end": 29.807,
+      "clause": 11
+    },
+    {
+      "text": "at",
+      "start": 29.894,
+      "end": 30.063,
+      "clause": 11
+    },
+    {
+      "text": "146",
+      "start": 30.087,
+      "end": 30.314,
+      "clause": 11
     },
     {
       "text": "rupees.",
-      "start": 30.669,
-      "end": 31.072,
-      "clause": 12
+      "start": 30.345,
+      "end": 30.748,
+      "clause": 11
     }
   ]
 }
