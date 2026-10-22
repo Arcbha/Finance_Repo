@@ -8,13 +8,13 @@ Beats: hook → context → price → sowhat → end
 ## Narration
 
 [hook]
-Varmora Granito's profit jumped {206%|206 percent} last quarter. <break time="0.4s" /> The stock trades *below* its IPO price. <break time="0.7s" />
+Varmora Granito's profit *jumped* {206%|206 percent} last quarter. <break time="0.4s" /> The stock trades *below* its IPO price. <break time="0.7s" />
 
 [context]
 In March, a gas shock shut Morbi's tile plants. <break time="0.45s" /> Then they *restarted*. <break time="0.25s" /> {Q2|Q2} profit: {₹44 Cr|44 crore}, <break time="0.2s" /> from {₹14.4 Cr|14.4 crore} a year ago. <break time="0.65s" />
 
 [price]
-Thursday, Varmora rose {1.7%|1.7 percent} <break time="0.15s" /> as the Nifty fell a *third* day. <break time="0.6s" /> Since listing: down {11%|11 percent}. <break time="0.35s" /> Tile makers *too*: <break time="0.2s" /> Kajaria down {3%|3 percent}, Somany {10%|10 percent}. <break time="0.75s" />
+Thursday, Varmora rose {1.7%|1.7 percent} <break time="0.15s" /> as the Nifty fell a *third* day. <break time="0.6s" /> Since listing: down {11%|11 percent}. <break time="0.35s" /> Tile makers *too*: <break time="0.2s" /> Kajaria down {2.6%|2.6 percent}, Somany {10%|10 percent}. <break time="0.75s" />
 
 [sowhat]
 The line to *clear*: {₹148|148 rupees}.

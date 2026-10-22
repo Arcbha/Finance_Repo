@@ -18,8 +18,8 @@ E.shot('PalletStack', ctx => {
     events: [T, V0 - 0.4, V0, VE, PV, PV + 0.8, PV + 1.6],
     build() {
       cv = E.el(`<canvas class="abs" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`); g = cv.getContext('2d');
-      lbl = E.el(`<div class="abs lbl" style="left:96px;top:300px">${E.esc(p.label)}</div>`);
-      val = E.el(`<div class="abs d" style="left:88px;top:340px;font-size:150px;font-weight:450;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:var(--ink)"></div>`);
+      lbl = E.el(`<div class="abs lbl" style="left:206px;top:300px">${E.esc(p.label)}</div>`);
+      val = E.el(`<div class="abs d" style="left:198px;top:340px;font-size:150px;font-weight:450;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:var(--ink)"></div>`);
       ghostEl = E.el(`<div class="abs" style="left:70px;width:${SX - 100}px;top:${BASE - ghostN * (TH + TG) - 8}px;text-align:right;font-size:28px;font-weight:600;line-height:1.25;color:var(--sub)"></div>`);
       cam.append(cv, lbl, val, ghostEl);
     },

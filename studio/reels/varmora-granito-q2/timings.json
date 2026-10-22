@@ -1,9 +1,9 @@
 {
   "source": "estimate",
-  "scriptHash": "98da7b5d7042",
+  "scriptHash": "0d0cc185e490",
   "voiceOffset": 0.35,
-  "voiceEnd": 31.059,
-  "duration": 33.759,
+  "voiceEnd": 31.072,
+  "duration": 33.772,
   "beats": [
     {
       "id": "hook",
@@ -18,24 +18,24 @@
     {
       "id": "price",
       "start": 16.575,
-      "end": 28.989
+      "end": 29.002
     },
     {
       "id": "sowhat",
-      "start": 28.989,
-      "end": 31.559
+      "start": 29.002,
+      "end": 31.572
     },
     {
       "id": "end",
-      "start": 31.559,
-      "end": 33.759
+      "start": 31.572,
+      "end": 33.772
     }
   ],
   "clauses": [
     {
       "index": 0,
       "beat": "hook",
-      "text": "Varmora Granito's profit jumped",
+      "text": "Varmora Granito's profit *jumped*",
       "start": 0.35,
       "end": 2.326
     },
@@ -112,16 +112,16 @@
     {
       "index": 11,
       "beat": "price",
-      "text": "Kajaria down 3%, Somany 10%.",
+      "text": "Kajaria down 2.6%, Somany 10%.",
       "start": 25.511,
-      "end": 28.296
+      "end": 28.309
     },
     {
       "index": 12,
       "beat": "sowhat",
       "text": "The line to *clear*: ₹148.",
-      "start": 29.109,
-      "end": 31.059
+      "start": 29.122,
+      "end": 31.072
     }
   ],
   "words": [
@@ -480,69 +480,69 @@
       "clause": 11
     },
     {
-      "text": "3",
+      "text": "2.6",
       "start": 26.36,
-      "end": 26.519,
+      "end": 26.53,
       "clause": 11
     },
     {
       "text": "percent,",
-      "start": 26.54,
-      "end": 27.107,
+      "start": 26.553,
+      "end": 27.12,
       "clause": 11
     },
     {
       "text": "Somany",
-      "start": 27.185,
-      "end": 27.587,
+      "start": 27.197,
+      "end": 27.6,
       "clause": 11
     },
     {
       "text": "10",
-      "start": 27.642,
-      "end": 27.812,
+      "start": 27.655,
+      "end": 27.825,
       "clause": 11
     },
     {
       "text": "percent.",
-      "start": 27.835,
-      "end": 28.296,
+      "start": 27.848,
+      "end": 28.309,
       "clause": 11
     },
     {
       "text": "The",
-      "start": 29.109,
-      "end": 29.337,
+      "start": 29.122,
+      "end": 29.35,
       "clause": 12
     },
     {
       "text": "line",
-      "start": 29.368,
-      "end": 29.654,
+      "start": 29.381,
+      "end": 29.667,
       "clause": 12
     },
     {
       "text": "to",
-      "start": 29.693,
-      "end": 29.863,
+      "start": 29.706,
+      "end": 29.876,
       "clause": 12
     },
     {
       "text": "clear:",
-      "start": 29.886,
-      "end": 30.336,
+      "start": 29.899,
+      "end": 30.349,
       "clause": 12
     },
     {
       "text": "148",
-      "start": 30.398,
-      "end": 30.625,
+      "start": 30.41,
+      "end": 30.638,
       "clause": 12
     },
     {
       "text": "rupees.",
-      "start": 30.657,
-      "end": 31.059,
+      "start": 30.669,
+      "end": 31.072,
       "clause": 12
     }
   ]

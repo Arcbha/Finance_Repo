@@ -14,7 +14,7 @@ E.shot('RollerKiln', ctx => {
   const CL = at.clear ?? CUE + 0.5, V0 = at.value ?? CL + 0.4, VE = at.valueEnd ?? V0 + 0.3;
   const KY = relit ? 944 : 700, KH = relit ? 276 : 360, RY = KY + Math.round(KH * 0.62), BURN = [];
   for (let x = 118; x <= 962; x += 84) BURN.push(x);
-  const PX = 985, GY = relit ? 640 : 470, GR = 66;                     // gas main + dial in the right margin (x > 887)
+  const PX = 815, GY = 450, GR = 60;                                    // gas main + dial (cold only), inside x 70–887
   const hex = h => { const m = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16)) };
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v * k + B[i] * (1 - k))).join(',')})` };
   const heatAt = (t, i) => relit
@@ -30,10 +30,10 @@ E.shot('RollerKiln', ctx => {
     win: [T, N + 0.45],
     keys: [[T, 478, 860, 1.0], [N, 478, 860, 1.04]],
     fast: [],
-    events: relit ? [T, TURN + 0.3, CUE, CL, V0, VE] : [T, T + 0.6, CUE, TURN, TURN + 0.7, TURN + 1.4],
+    events: relit ? [T, TURN + 0.3, TURN + 0.9, CUE, V0, CL] : [T, T + 0.6, CUE, TURN, TURN + 0.7, TURN + 1.4],
     build() {
       cv = E.el(`<canvas class="abs" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`); g = cv.getContext('2d');
-      pill = E.el(`<div class="abs" style="right:${1080 - 887}px;top:${KY - 76}px;padding:10px 20px;border-radius:999px;font-weight:600;font-size:24px;letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:12px"><span style="width:12px;height:12px;border-radius:50%;background:currentColor"></span><span></span></div>`);
+      pill = E.el(`<div class="abs" style="${relit ? `right:${1080 - 887}px;top:${KY - 76}px` : `left:96px;top:${KY - 150}px`};padding:10px 20px;border-radius:999px;font-weight:600;font-size:24px;letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:12px"><span style="width:12px;height:12px;border-radius:50%;background:currentColor"></span><span></span></div>`);
       pillTx = pill.lastElementChild;
       cam.append(cv, pill);
       if (!relit) { lbl = E.el(`<div class="abs lbl" style="left:96px;top:${KY - 64}px">${E.esc(p.label)}</div>`); cam.append(lbl) }
@@ -51,6 +51,7 @@ E.shot('RollerKiln', ctx => {
           <div class="lbl" style="position:absolute;left:30px;top:28px">${E.esc(p.priceLabel || '')}</div>
           <div style="position:absolute;left:28px;top:76px;font-size:60px;font-weight:550;letter-spacing:-.035em;white-space:nowrap;color:var(--ink)">${E.esc(E.money(last, 'INR'))}</div>
           <div style="position:absolute;left:30px;bottom:24px;font-size:26px;font-weight:500;color:var(--sub);white-space:nowrap">${E.esc(p.priceSub || '')}</div></div>`);
+        val.textContent = E.figText(lv, 1);
         cam.append(gap, tile, emit, beam, cap, val);
       }
     },
@@ -60,13 +61,14 @@ E.shot('RollerKiln', ctx => {
       const heats = BURN.map((_, i) => heatAt(t, i)), H = heats.reduce((a, b) => a + b, 0) / heats.length;
       const ink = E.T.inkRGB, acc = E.T.accentRGB;
       g.clearRect(0, 0, 1080, 1920);
-      // gas main down the right margin into the kiln roof; gas dashes flow while the burners are fed
+      // gas main (cold only): down the right of the column into the kiln roof; gas dashes flow while the burners are fed
+      if (!relit) {
       g.save(); g.lineCap = 'round';
       g.strokeStyle = `rgba(${ink},.16)`; g.lineWidth = 24;
-      g.beginPath(); g.moveTo(PX, 240); g.lineTo(PX, KY + 4); g.stroke();
+      g.beginPath(); g.moveTo(PX, 300); g.lineTo(PX, KY + 4); g.stroke();
       g.setLineDash([14, 22]); g.lineDashOffset = -t * 120;
       g.strokeStyle = `rgba(${acc},${(0.75 * H).toFixed(3)})`; g.lineWidth = 6;
-      g.beginPath(); g.moveTo(PX, 240); g.lineTo(PX, KY + 4); g.stroke();
+      g.beginPath(); g.moveTo(PX, 300); g.lineTo(PX, KY + 4); g.stroke();
       g.restore();
       // pressure dial on the main: needle follows the burners' heat
       g.beginPath(); g.arc(PX, GY, GR, 0, Math.PI * 2); g.fillStyle = E.T.surf0; g.fill();
@@ -76,6 +78,7 @@ E.shot('RollerKiln', ctx => {
       const na = Math.PI * (0.8 + 1.4 * (0.06 + 0.82 * H));
       g.beginPath(); g.moveTo(PX, GY); g.lineTo(PX + Math.cos(na) * (GR - 16), GY + Math.sin(na) * (GR - 16)); g.strokeStyle = E.T.ink; g.lineWidth = 5; g.stroke();
       g.beginPath(); g.arc(PX, GY, 8, 0, Math.PI * 2); g.fillStyle = E.T.ink; g.fill();
+      }
       // kiln body: an espresso shell running off both edges; the chamber glows with the burners
       g.fillStyle = E.T.ink; g.fillRect(-80, KY, 1240, KH);
       g.save(); g.beginPath(); g.rect(-80, KY + 34, 1240, KH - 68); g.clip();
@@ -86,7 +89,7 @@ E.shot('RollerKiln', ctx => {
       g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1.5;
       for (let y = KY + 60; y < KY + KH - 40; y += 26) { g.beginPath(); g.moveTo(-80, y); g.lineTo(1160, y); g.stroke() }
       // manifold in the roof (fed by the main) and the burners: blue gas cores, burnt-orange tips
-      g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 6; g.beginPath(); g.moveTo(90, KY + 18); g.lineTo(PX, KY + 18); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 6; g.beginPath(); g.moveTo(90, KY + 18); g.lineTo(relit ? 990 : PX, KY + 18); g.stroke();
       BURN.forEach((x, i) => {
         const h = heats[i], fl = 1 + (0.10 + 0.35 * (1 - h) * (relit ? 0 : E.P(t, CUE, CUE + 0.2))) * Math.sin(t * 26 + i * 1.9) * Math.sin(t * 9.3 + i);
         [[KY + 40, 1], [KY + KH - 40, -1]].forEach(([y0, d]) => {
@@ -118,11 +121,10 @@ E.shot('RollerKiln', ctx => {
       E.css(pill, { opacity: E.eOut(E.P(t, T + 0.25, T + 0.55)), color: on ? E.T.onAccent : E.T.surf0, background: on ? E.T.accent : E.T.loss });
       if (tile) {
         E.blurIn(tile, t, T + 0.05, .34, 0); E.blurIn(emit, t, T + 0.15, .3, 0);
-        const b = E.eIO(E.P(t, CUE, CUE + 0.55)); E.css(beam, { transform: `scaleX(${b.toFixed(3)})`, opacity: b > 0 ? 1 : 0 });
+        const b = E.eIO(E.P(t, CUE, CUE + 0.4)); E.css(beam, { transform: `scaleX(${b.toFixed(3)})`, opacity: b > 0 ? 1 : 0 });
         const gw = E.eIO(E.P(t, CL, CL + 0.6)); E.css(gap, { transform: `scaleX(${gw.toFixed(3)})`, opacity: gw > 0 ? 1 : 0 });
-        E.blurIn(cap, t, CUE + 0.2, .32, 0);
-        val.textContent = E.figText(lv, E.eOut(E.P(t, V0, VE)));
-        E.css(val, { opacity: E.eOut(E.P(t, V0 - 0.2, V0 + 0.1)) });
+        E.blurIn(cap, t, V0 - 0.05, .32, 0);
+        E.blurIn(val, t, V0, .32, 0);                       // the level figure appears whole (never counts — no false partials)
       }
     },
   };

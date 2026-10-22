@@ -12,8 +12,7 @@
   ],
   "cues": {
    "2": "wipe",
-   "4": "wipe",
-   "12": "serif"
+   "4": "wipe"
   }
  },
  "moves": [
@@ -53,7 +52,7 @@
   {
    "kind": "full",
    "at": [
-    "word:Morbi's+0.25",
+    "word:tile+0.05",
     "word:restarted"
    ],
    "out": "word:Q2-0.05",
@@ -218,7 +217,7 @@
      "word:Somany"
     ],
     "peersEnd": [
-     "end:percent#2",
+     "end:2.6",
      "word:10+0.66"
     ]
    }
@@ -240,9 +239,9 @@
    },
    "anchors": {
     "in": "word:line-0.26",
-    "cue": "word:line",
+    "cue": "word:148-0.1",
     "turn": "word:line-0.2",
-    "clear": "word:clear",
+    "clear": "end:148",
     "value": "word:148",
     "valueEnd": "end:148"
    }
