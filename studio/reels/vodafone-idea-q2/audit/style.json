@@ -1,6 +1,6 @@
 {
  "slug": "vodafone-idea-q2",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -59,9 +59,27 @@
   },
   {
    "check": "B-roll share",
-   "pass": true,
+   "pass": false,
    "observed": "31% (10.1s of 33.054s)",
-   "target": "≥ 25% of the reel in cutaways"
+   "target": "20–28% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)"
+  },
+  {
+   "check": "B-roll photos unique",
+   "pass": false,
+   "observed": "5 photo(s)",
+   "target": "≤ 4 photos, none twice (T9: a mix, not a slideshow)"
+  },
+  {
+   "check": "Signature returns",
+   "pass": false,
+   "observed": "no shotlist.signature · 0 appearance(s) · 0.0s",
+   "target": "shotlist.signature shown ≥ 2× (not adjacent), 4–9s in all"
+  },
+  {
+   "check": "Signature subtitle",
+   "pass": false,
+   "observed": "0% of cues in the reel's own caption style · chips ×2",
+   "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
   },
   {
    "check": "Novelty",
