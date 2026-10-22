@@ -1,0 +1,563 @@
+{
+  "source": "estimate",
+  "scriptHash": "b6f8f29ece29",
+  "voiceOffset": 0.35,
+  "voiceEnd": 31.354,
+  "duration": 33.554,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 7.176
+    },
+    {
+      "id": "context",
+      "start": 7.176,
+      "end": 16.63
+    },
+    {
+      "id": "price",
+      "start": 16.63,
+      "end": 20.298
+    },
+    {
+      "id": "sowhat",
+      "start": 20.298,
+      "end": 29.308
+    },
+    {
+      "id": "end",
+      "start": 29.308,
+      "end": 33.554
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "₹9.55.",
+      "start": 0.35,
+      "end": 1.253
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "Then ₹15.60.",
+      "start": 1.632,
+      "end": 2.826
+    },
+    {
+      "index": 2,
+      "beat": "hook",
+      "text": "Now ₹11.64.",
+      "start": 3.073,
+      "end": 4.368
+    },
+    {
+      "index": 3,
+      "beat": "hook",
+      "text": "Vodafone Idea's *round trip*.",
+      "start": 4.897,
+      "end": 6.557
+    },
+    {
+      "index": 4,
+      "beat": "context",
+      "text": "In April,",
+      "start": 7.296,
+      "end": 7.938
+    },
+    {
+      "index": 5,
+      "beat": "context",
+      "text": "the government cut its AGR bill by ₹23,649 Cr.",
+      "start": 8,
+      "end": 11.294
+    },
+    {
+      "index": 6,
+      "beat": "context",
+      "text": "The stock ran to a September *peak*.",
+      "start": 11.741,
+      "end": 13.966
+    },
+    {
+      "index": 7,
+      "beat": "context",
+      "text": "Since then, *_down* 25.4 percent.",
+      "start": 14.255,
+      "end": 16.137
+    },
+    {
+      "index": 8,
+      "beat": "price",
+      "text": "Six months: still *^up* 21.9.",
+      "start": 16.75,
+      "end": 18.399
+    },
+    {
+      "index": 9,
+      "beat": "price",
+      "text": "The Nifty, *_down* 7.2.",
+      "start": 18.63,
+      "end": 19.895
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "Q2 results land by *mid-November*.",
+      "start": 20.418,
+      "end": 22.594
+    },
+    {
+      "index": 11,
+      "beat": "sowhat",
+      "text": "UBS targets ₹14.50.",
+      "start": 23.039,
+      "end": 25.038
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "Centrum, ₹13.",
+      "start": 25.235,
+      "end": 26.399
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "Both *below* the September high.",
+      "start": 26.87,
+      "end": 28.789
+    },
+    {
+      "index": 14,
+      "beat": "end",
+      "text": "November decides the *next* leg.",
+      "start": 29.428,
+      "end": 31.354
+    }
+  ],
+  "words": [
+    {
+      "text": "Nine",
+      "start": 0.35,
+      "end": 0.636,
+      "clause": 0
+    },
+    {
+      "text": "fifty-five.",
+      "start": 0.675,
+      "end": 1.253,
+      "clause": 0
+    },
+    {
+      "text": "Then",
+      "start": 1.632,
+      "end": 1.918,
+      "clause": 1
+    },
+    {
+      "text": "fifteen",
+      "start": 1.957,
+      "end": 2.419,
+      "clause": 1
+    },
+    {
+      "text": "sixty.",
+      "start": 2.482,
+      "end": 2.826,
+      "clause": 1
+    },
+    {
+      "text": "Now",
+      "start": 3.073,
+      "end": 3.301,
+      "clause": 2
+    },
+    {
+      "text": "eleven",
+      "start": 3.332,
+      "end": 3.735,
+      "clause": 2
+    },
+    {
+      "text": "sixty-four.",
+      "start": 3.79,
+      "end": 4.368,
+      "clause": 2
+    },
+    {
+      "text": "Vodafone",
+      "start": 4.897,
+      "end": 5.416,
+      "clause": 3
+    },
+    {
+      "text": "Idea's",
+      "start": 5.487,
+      "end": 5.832,
+      "clause": 3
+    },
+    {
+      "text": "round",
+      "start": 5.879,
+      "end": 6.223,
+      "clause": 3
+    },
+    {
+      "text": "trip.",
+      "start": 6.27,
+      "end": 6.557,
+      "clause": 3
+    },
+    {
+      "text": "In",
+      "start": 7.296,
+      "end": 7.465,
+      "clause": 4
+    },
+    {
+      "text": "April,",
+      "start": 7.488,
+      "end": 7.938,
+      "clause": 4
+    },
+    {
+      "text": "the",
+      "start": 8,
+      "end": 8.228,
+      "clause": 5
+    },
+    {
+      "text": "government",
+      "start": 8.259,
+      "end": 8.895,
+      "clause": 5
+    },
+    {
+      "text": "cut",
+      "start": 8.982,
+      "end": 9.21,
+      "clause": 5
+    },
+    {
+      "text": "its",
+      "start": 9.241,
+      "end": 9.469,
+      "clause": 5
+    },
+    {
+      "text": "A",
+      "start": 9.5,
+      "end": 9.658,
+      "clause": 5
+    },
+    {
+      "text": "G",
+      "start": 9.68,
+      "end": 9.838,
+      "clause": 5
+    },
+    {
+      "text": "R",
+      "start": 9.86,
+      "end": 10.018,
+      "clause": 5
+    },
+    {
+      "text": "bill",
+      "start": 10.04,
+      "end": 10.326,
+      "clause": 5
+    },
+    {
+      "text": "by",
+      "start": 10.365,
+      "end": 10.534,
+      "clause": 5
+    },
+    {
+      "text": "23,649",
+      "start": 10.558,
+      "end": 10.902,
+      "clause": 5
+    },
+    {
+      "text": "crore.",
+      "start": 10.949,
+      "end": 11.294,
+      "clause": 5
+    },
+    {
+      "text": "The",
+      "start": 11.741,
+      "end": 11.969,
+      "clause": 6
+    },
+    {
+      "text": "stock",
+      "start": 12,
+      "end": 12.344,
+      "clause": 6
+    },
+    {
+      "text": "ran",
+      "start": 12.391,
+      "end": 12.619,
+      "clause": 6
+    },
+    {
+      "text": "to",
+      "start": 12.65,
+      "end": 12.82,
+      "clause": 6
+    },
+    {
+      "text": "a",
+      "start": 12.843,
+      "end": 13.001,
+      "clause": 6
+    },
+    {
+      "text": "September",
+      "start": 13.023,
+      "end": 13.601,
+      "clause": 6
+    },
+    {
+      "text": "peak.",
+      "start": 13.68,
+      "end": 13.966,
+      "clause": 6
+    },
+    {
+      "text": "Since",
+      "start": 14.255,
+      "end": 14.599,
+      "clause": 7
+    },
+    {
+      "text": "then,",
+      "start": 14.646,
+      "end": 15.038,
+      "clause": 7
+    },
+    {
+      "text": "down",
+      "start": 15.092,
+      "end": 15.378,
+      "clause": 7
+    },
+    {
+      "text": "25.4",
+      "start": 15.417,
+      "end": 15.645,
+      "clause": 7
+    },
+    {
+      "text": "percent.",
+      "start": 15.676,
+      "end": 16.137,
+      "clause": 7
+    },
+    {
+      "text": "Six",
+      "start": 16.75,
+      "end": 16.978,
+      "clause": 8
+    },
+    {
+      "text": "months:",
+      "start": 17.009,
+      "end": 17.518,
+      "clause": 8
+    },
+    {
+      "text": "still",
+      "start": 17.587,
+      "end": 17.931,
+      "clause": 8
+    },
+    {
+      "text": "up",
+      "start": 17.978,
+      "end": 18.148,
+      "clause": 8
+    },
+    {
+      "text": "21.9.",
+      "start": 18.171,
+      "end": 18.399,
+      "clause": 8
+    },
+    {
+      "text": "The",
+      "start": 18.63,
+      "end": 18.858,
+      "clause": 9
+    },
+    {
+      "text": "Nifty,",
+      "start": 18.889,
+      "end": 19.339,
+      "clause": 9
+    },
+    {
+      "text": "down",
+      "start": 19.401,
+      "end": 19.687,
+      "clause": 9
+    },
+    {
+      "text": "7.2.",
+      "start": 19.726,
+      "end": 19.895,
+      "clause": 9
+    },
+    {
+      "text": "Q",
+      "start": 20.418,
+      "end": 20.577,
+      "clause": 10
+    },
+    {
+      "text": "two",
+      "start": 20.598,
+      "end": 20.826,
+      "clause": 10
+    },
+    {
+      "text": "results",
+      "start": 20.857,
+      "end": 21.319,
+      "clause": 10
+    },
+    {
+      "text": "land",
+      "start": 21.382,
+      "end": 21.668,
+      "clause": 10
+    },
+    {
+      "text": "by",
+      "start": 21.707,
+      "end": 21.876,
+      "clause": 10
+    },
+    {
+      "text": "mid-November.",
+      "start": 21.899,
+      "end": 22.594,
+      "clause": 10
+    },
+    {
+      "text": "U",
+      "start": 23.039,
+      "end": 23.197,
+      "clause": 11
+    },
+    {
+      "text": "B",
+      "start": 23.219,
+      "end": 23.377,
+      "clause": 11
+    },
+    {
+      "text": "S",
+      "start": 23.399,
+      "end": 23.557,
+      "clause": 11
+    },
+    {
+      "text": "targets",
+      "start": 23.579,
+      "end": 24.04,
+      "clause": 11
+    },
+    {
+      "text": "fourteen",
+      "start": 24.103,
+      "end": 24.623,
+      "clause": 11
+    },
+    {
+      "text": "fifty.",
+      "start": 24.694,
+      "end": 25.038,
+      "clause": 11
+    },
+    {
+      "text": "Centrum,",
+      "start": 25.235,
+      "end": 25.802,
+      "clause": 12
+    },
+    {
+      "text": "thirteen.",
+      "start": 25.879,
+      "end": 26.399,
+      "clause": 12
+    },
+    {
+      "text": "Both",
+      "start": 26.87,
+      "end": 27.156,
+      "clause": 13
+    },
+    {
+      "text": "below",
+      "start": 27.195,
+      "end": 27.54,
+      "clause": 13
+    },
+    {
+      "text": "the",
+      "start": 27.587,
+      "end": 27.814,
+      "clause": 13
+    },
+    {
+      "text": "September",
+      "start": 27.846,
+      "end": 28.424,
+      "clause": 13
+    },
+    {
+      "text": "high.",
+      "start": 28.502,
+      "end": 28.789,
+      "clause": 13
+    },
+    {
+      "text": "November",
+      "start": 29.428,
+      "end": 29.947,
+      "clause": 14
+    },
+    {
+      "text": "decides",
+      "start": 30.018,
+      "end": 30.479,
+      "clause": 14
+    },
+    {
+      "text": "the",
+      "start": 30.542,
+      "end": 30.77,
+      "clause": 14
+    },
+    {
+      "text": "next",
+      "start": 30.801,
+      "end": 31.087,
+      "clause": 14
+    },
+    {
+      "text": "leg.",
+      "start": 31.127,
+      "end": 31.354,
+      "clause": 14
+    }
+  ]
+}

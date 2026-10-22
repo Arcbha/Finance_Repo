@@ -1,0 +1,12 @@
+{
+ "article": "",
+ "headlineFrom": "news/inbox/vodafone-idea-q2/01.jpg",
+ "logos": ["Vodafone Idea"],
+ "photos": [
+  {"id": "sanchar-bhawan", "query": "Sanchar Bhawan Department of Telecommunications New Delhi building", "cutout": false},
+  {"id": "vi-tower", "query": "Vi Vodafone Idea mobile tower India", "cutout": false},
+  {"id": "vi-store", "query": "Vi Vodafone Idea store front India", "cutout": false},
+  {"id": "abhijit-kishore", "person": "Abhijit Kishore", "query": "Abhijit Kishore Vodafone Idea CEO press photo", "cutout": true}
+ ],
+ "notes": "Article hero image is AI-generated — do not use. Wikimedia is blocked here: resolve each photo to a press/newsroom URL and fetch with --photo-url id=URL. Mint article URL not found (livemint blocked for search); headline crop comes from 01.jpg."
+}
