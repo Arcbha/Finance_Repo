@@ -28,10 +28,10 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - T1 Netflix, not Discovery. The editor rejected all-A-roll cards ("discovery mode"), one-device reels ("ember only stretched the word play") and re-skins ("the same CXMT 3 squares + a 4th"). Liked: jio-ipo-netflix's own "lot tile" idea, CXMT v2's photo beats + faces from the headline.
 - T2 B-roll is a quarter of the reel: 20–28% (vodafone-idea-q2's 31% / 5 photos read as "a bit too much and repeated", 2026-10-22), ≤ 4 photos, none twice: full-frame photo beats on the words that name a place/person/product, cameos with name tags, faces lifted from the headline that names them. Make room by cutting A-roll, never by covering a figure as it lands.
 - T3 Subtitles carry rhythm like 'Subtitle play 1' — a reference, not a template (see T10): serif only for the feeling word; wipe over photos (one line); karaoke for short lines; run for asides. Chips (zig-zag) at most once, if ever: "looks a bit cartoonish" (vodafone-idea-q2).
-- T4 Camera hooks: `captions.camera: phrase` with LOW levels (≈[0,.04,.02,.05]) + ≤6 moves. Stacking phrase steps on photo entries/whips over-drives motion (jio pass 2: 5.41) and reversals (cxmt: 1.18) — keep whips ≤0.3, inset ≈0.1–0.15, one inset per reel.
-- T5 Opus writes its own signature shots (reel-local) — the library is a floor. Each reel must look unlike the previous ones (Freshness ≤0.6).
+- T4 Camera hooks: `captions.camera: phrase` with LOW levels (≈[0,.04,.02,.05]) + ≤6 moves. Stacking phrase steps on photo entries/whips over-drives motion (jio pass 2: 5.41) and reversals (cxmt: 1.18) — keep whips ≤0.3, inset ≈0.1–0.15, one inset per reel. `[+1: vodafone-idea-q2]`
+- T5 Opus writes its own signature shots (reel-local) — the library is a floor. Each reel must look unlike the previous ones (Freshness ≤0.6). `[+1: vodafone-idea-q2]`
 - T6 Captions over photos read white (engine does it); a caption plate never shows empty (wipe bar grows with words).
-- T8 Never explain the visual metaphor — let the visuals talk (bajaj-ireda-jfs-q2, 2026-10-20: "the root / fruit context was nice unique… but saying it again and again explicitly made it look awkward… You dont have to explain the visuals, you have to make the visuals talking"). The script says the facts in plain words ("loans up 26%, profit up 29%"); the metaphor lives only in the picture. No narration line that decodes it ("X is the root"), no metaphor words repeated as labels, no B-roll photo that illustrates the metaphor itself (a banyan-roots photo) — B-roll shows the real world (people, places, products).
+- T8 Never explain the visual metaphor — let the visuals talk (bajaj-ireda-jfs-q2, 2026-10-20: "the root / fruit context was nice unique… but saying it again and again explicitly made it look awkward… You dont have to explain the visuals, you have to make the visuals talking"). The script says the facts in plain words ("loans up 26%, profit up 29%"); the metaphor lives only in the picture. No narration line that decodes it ("X is the root"), no metaphor words repeated as labels, no B-roll photo that illustrates the metaphor itself (a banyan-roots photo) — B-roll shows the real world (people, places, products). `[+1: vodafone-idea-q2]`
 
 - T7 Text never glitches (spacex-earnings 9.9–10.1 s, editor-spotted): figures and money never go through a scramble/typing effect (the telemetry caption showed "13.6%" as "ZF.C%"); a counting number or a running clock never sits inside a motion-blurred span (a punch at 'six' doubled the digits "−13.1%"/"T+20:28:08") — land counters before a punch/whip, or punch after the count settles.
 
@@ -56,20 +56,20 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 ## Firm — motion
 - F12 Every element enters with `blurIn` (0.32s, ease-out cubic, blur 14→0, rise 24→0). `[+2: G, S]`
-- F13 One deliberate camera move per shot: a 2–5%/s push-in or one eased reposition. No chasing, roll, lean, shake or tracking. `[+2: G, C]` (v2 panned on 69% of frames → "wobbly")
-- F14 Camera pan frames ≤25% (golden 11%). Direction reversals ≤1.0/s (golden 0.66). `[+2: G, C]`
-- F15 Mean frame-to-frame motion 2.0–4.0 (golden 2.3). Below 2.0 reads static (v1 1.84, 47% still frames); above 4.0 reads frantic (v2 7.45). `[+2: G, C]`
-- F16 A new content event at least every 1.5s, tied to a spoken word. The camera supports content; it never replaces it. `[+2: G, C]`
-- F17 Transitions: blue sweep (bookends only), focus pull, morph, one dive per reel. **Zero hard cuts.** `[+2: G, C]`
+- F13 One deliberate camera move per shot: a 2–5%/s push-in or one eased reposition. No chasing, roll, lean, shake or tracking. `[+3: G, C, vodafone-idea-q2]` (v2 panned on 69% of frames → "wobbly")
+- F14 Camera pan frames ≤25% (golden 11%). Direction reversals ≤1.0/s (golden 0.66). `[+3: G, C, vodafone-idea-q2]`
+- F15 Mean frame-to-frame motion 2.0–4.0 (golden 2.3). Below 2.0 reads static (v1 1.84, 47% still frames); above 4.0 reads frantic (v2 7.45). `[+3: G, C, vodafone-idea-q2]`
+- F16 A new content event at least every 1.5s, tied to a spoken word. The camera supports content; it never replaces it. `[+3: G, C, vodafone-idea-q2]`
+- F17 Transitions: blue sweep (bookends only), focus pull, morph, one dive per reel. **Zero hard cuts.** `[+3: G, C, vodafone-idea-q2]`
 - F18 Morph keeps object continuity (the figure becomes the card; the search bar becomes the chart). `[+2: G, C]` (v1 cut between unrelated cards)
 - F19 Counts land at the **end** of the spoken figure. Typed letters land on their own spoken word. `[+2: G, S]`
 - F20 Motion blur only in transitions (6 sub-frames, 0.55 shutter). `[+2: G, S]`
 - F21 At most one gentle back-ease overshoot (1.4) per confirmation. No springy wobble. `[+2: G, C]`
 
 ## Firm — story
-- F22 Open on the hardest figure, in big type, in the first second. `[+2: G, C]` (v1 opened on a date and a notification card)
-- F23 Every reel has a HeadlineProof shot (a real article crop with the highlight drawn on the spoken words). `[+2: G, S]`
-- F24 Price beats are verdicts: compare against the benchmark and say stock move vs market move. `[+2: G, S]`
+- F22 Open on the hardest figure, in big type, in the first second. `[+3: G, C, vodafone-idea-q2]` (v1 opened on a date and a notification card)
+- F23 Every reel has a HeadlineProof shot (a real article crop with the highlight drawn on the spoken words). `[+3: G, S, vodafone-idea-q2]`
+- F24 Price beats are verdicts: compare against the benchmark and say stock move vs market move. `[+3: G, S, vodafone-idea-q2]`
 - F25 Close with blue sweep → wordmark → Follow tap in ≤1.6s. `[+2: G, S]`
 - F26 Length is what the story needs, 22–32s. Voice end + ≤1.8s. `[+2: G, S]`
 
