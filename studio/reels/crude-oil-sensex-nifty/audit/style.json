@@ -6,7 +6,7 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "2.4%",
+   "observed": "2.2%",
    "target": "≤ 25% (golden 11%)"
   },
   {
@@ -137,7 +137,7 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 2.4,
+  "pan_frames_pct": 2.2,
   "direction_reversals_per_s": 0.51,
   "mean_motion": 2.4,
   "still_frames_pct": 12.1,
@@ -183,6 +183,7 @@
    16.1,
    16.33,
    17.23,
+   18.23,
    18.53,
    19.87,
    20.13,
@@ -195,8 +196,7 @@
    23.4,
    24.0,
    24.63,
-   25.13,
-   25.43,
+   25.4,
    25.67,
    26.0,
    26.5,
@@ -209,6 +209,6 @@
    30.73,
    31.07
   ],
-  "push_in_pct_per_s": -0.2
+  "push_in_pct_per_s": -0.3
  }
 }
