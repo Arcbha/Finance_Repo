@@ -1,6 +1,6 @@
 {
  "slug": "varmora-granito-q2",
- "duration": 32.822,
+ "duration": 32.872,
  "voiceEnd": 31.072,
  "timingsSource": "estimate",
  "brand": {
@@ -178,19 +178,19 @@
    "y": 900
   },
   {
-   "kind": "pull",
-   "at": 29.121,
-   "amt": 0.14,
-   "dur": 1.3,
-   "from": 19.122
-  },
-  {
    "kind": "step",
    "at": 29.121,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
    "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 29.421,
+   "amt": 0.14,
+   "dur": 1.3,
+   "from": 29.121
   }
  ],
  "broll": [
@@ -524,7 +524,7 @@
    "in": "sweep",
    "props": {},
    "at": {
-    "in": 31.122
+    "in": 31.172
    }
   }
  ],
@@ -982,7 +982,7 @@
   {
    "in": 29.122,
    "text": "The line to *clear*: ₹148.",
-   "out": 31.522,
+   "out": 31.572,
    "words": [
     {
      "t": "The",

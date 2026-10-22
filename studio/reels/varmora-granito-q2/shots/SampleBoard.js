@@ -11,7 +11,7 @@ E.shot('SampleBoard', ctx => {
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 8;
   const NF = at.nifty, NE = at.niftyEnd ?? NF + 0.8, FL = at.flip, LE = at.listingEnd ?? FL + 1.5, ROW = at.row;
   const PS = E.arr(at.peers), PE = PS.map((s, i) => E.arr(at.peersEnd)[i] ?? s + 0.9);
-  const SZ = 375, XS = [90, 512], YS = [400, 822];
+  const SZ = 360, XS = [100, 500], YS = [400, 822];
   const veins = i => [0, 1, 2].map(v => {
     const h = n => { const x = Math.sin((i * 13 + v * 5 + n) * 51.77) * 43758.5453; return x - Math.floor(x) };
     const y0 = 40 + h(1) * 300, y1 = 40 + h(2) * 300;

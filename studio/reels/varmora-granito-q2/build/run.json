@@ -1,0 +1,19 @@
+{
+ "visual": {
+  "tokens": {
+   "director": "2.72M",
+   "builder": "0.09M",
+   "critic": "0.48M",
+   "orchestrator": "0.66M",
+   "total": "3.94M",
+   "usd": 11.89
+  },
+  "date": "2026-10-22",
+  "models": {
+   "director": "opus",
+   "builder": "sonnet",
+   "critic": "opus"
+  },
+  "critic": "ESCALATE (safe zone at camera scale) \u2192 resolved by Claude Code: pull-move engine fix, SampleBoard/RollerKiln layout, re-render, audit PASS"
+ }
+}

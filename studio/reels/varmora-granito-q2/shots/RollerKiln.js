@@ -24,7 +24,7 @@ E.shot('RollerKiln', ctx => {
   const dist = t => { let s = 0; const dt = 1 / 50; for (let u = T; u < t; u += dt) s += speed(u) * dt; return s * 190 };
   // level geometry (relit): price → height, ₹120 sits on the kiln roof
   const lv = p.level, last = p.price ? p.price.last : null;
-  const yOf = v => KY - 14 - (v - 120) * 17, YL = lv ? yOf(lv.value) : 0, YP = last ? yOf(last) : 0, X0 = 150, X1 = 887;
+  const yOf = v => KY - 14 - (v - 120) * 17, YL = lv ? yOf(lv.value) : 0, YP = last ? yOf(last) : 0, X0 = 200, X1 = 860;
   let cv, g, lbl, pill, pillTx, beam, emit, cap, val, gap, tile;
   return {
     win: [T, N + 0.45],
@@ -33,14 +33,14 @@ E.shot('RollerKiln', ctx => {
     events: relit ? [T, TURN + 0.3, TURN + 0.9, CUE, V0, CL] : [T, T + 0.6, CUE, TURN, TURN + 0.7, TURN + 1.4],
     build() {
       cv = E.el(`<canvas class="abs" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`); g = cv.getContext('2d');
-      pill = E.el(`<div class="abs" style="${relit ? `right:${1080 - 887}px;top:${KY - 76}px` : `left:96px;top:${KY - 150}px`};padding:10px 20px;border-radius:999px;font-weight:600;font-size:24px;letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:12px"><span style="width:12px;height:12px;border-radius:50%;background:currentColor"></span><span></span></div>`);
+      pill = E.el(`<div class="abs" style="${relit ? `right:${1080 - 860}px;top:${KY - 76}px` : `left:96px;top:${KY - 150}px`};padding:10px 20px;border-radius:999px;font-weight:600;font-size:24px;letter-spacing:.12em;white-space:nowrap;display:flex;align-items:center;gap:12px"><span style="width:12px;height:12px;border-radius:50%;background:currentColor"></span><span></span></div>`);
       pillTx = pill.lastElementChild;
       cam.append(cv, pill);
       if (!relit) { lbl = E.el(`<div class="abs lbl" style="left:96px;top:${KY - 64}px">${E.esc(p.label)}</div>`); cam.append(lbl) }
       if (relit && lv && last != null) {
         gap = E.el(`<div class="abs" style="left:${X0}px;top:${YL}px;width:${X1 - X0}px;height:${YP - YL - 6}px;transform-origin:0 50%;
           background:repeating-linear-gradient(135deg,rgba(var(--accentRGB),.16) 0 10px,rgba(var(--accentRGB),.05) 10px 22px)"></div>`);
-        emit = E.el(`<div class="abs" style="left:70px;top:${YL - 28}px;width:66px;height:56px;border-radius:14px;background:var(--ink);box-shadow:0 10px 24px rgba(var(--shadowRGB),.22)">
+        emit = E.el(`<div class="abs" style="left:${X0 - 90}px;top:${YL - 28}px;width:66px;height:56px;border-radius:14px;background:var(--ink);box-shadow:0 10px 24px rgba(var(--shadowRGB),.22)">
           <div style="position:absolute;right:10px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--accent)"></div></div>`);
         beam = E.el(`<div class="abs" style="left:${X0}px;top:${YL - 3}px;width:${X1 - X0}px;height:6px;border-radius:3px;transform-origin:0 50%;
           background:var(--accent);box-shadow:0 0 18px rgba(var(--accentRGB),.85),0 0 46px rgba(var(--accentRGB),.45)"></div>`);

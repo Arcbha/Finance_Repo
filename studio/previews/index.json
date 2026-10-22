@@ -8,14 +8,14 @@
    "theme": "ember",
    "captions": "play",
    "moves": 13,
-   "duration": 32.822,
+   "duration": 32.872,
    "timing": "estimate",
-   "audit": "FAIL",
-   "critic": "FIX",
+   "audit": "PASS",
+   "critic": "ESCALATE",
    "mp4": "studio/previews/varmora-granito-q2.mp4",
    "poster": "studio/previews/varmora-granito-q2.jpg",
    "mb": 2.3,
-   "rendered": "2026-10-22T13:16:45Z"
+   "rendered": "2026-10-22T13:30:46Z"
   },
   {
    "slug": "crude-oil-sensex-nifty",
