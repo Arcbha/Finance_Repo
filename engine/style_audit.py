@@ -271,6 +271,20 @@ def audit(slug, video=None):
     dup = sorted({i for i in imgs if imgs.count(i) > 1})
     check("B-roll photos unique", not dup and len(imgs) <= T.get("max_broll_photos", 4), f"{len(imgs)} photo(s)" + (f" · repeated: {', '.join(dup)}" if dup else ""),
           f"≤ {T.get('max_broll_photos', 4)} photos, none twice (T9: a mix, not a slideshow)")
+    # asset orientation (crude-oil-sensex-nifty: the BSE tower rendered sideways — an EXIF orientation tag the browser
+    # obeys and the contact sheet ignored). Every photo must carry its rotation in the pixels, not in a tag.
+    from PIL import Image as _Im
+    reel_dir = ROOT / "studio/reels" / tl["slug"]
+    tagged = []
+    for i in sorted(set(imgs)):
+        try:
+            o = _Im.open(reel_dir / i).getexif().get(274, 1)
+        except Exception:
+            continue
+        if o != 1:
+            tagged.append(f"{i.split('/')[-1]} (tag {o})")
+    check("Photo orientation", not tagged, ", ".join(tagged) or f"{len(set(imgs))} photo(s) upright in pixels, no EXIF rotation",
+          "no EXIF orientation tag ≠ 1 (re-fetch with engine/assets.py, which bakes it, then check contact.jpg)")
     # signature shot (T9, editor 2026-10-22): the reel's own signature returns — ≥2 appearances, not back to back, 4–9 s in all
     sig = tl.get("signature")
     sig = sig.get("id") if isinstance(sig, dict) else sig
