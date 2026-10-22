@@ -252,6 +252,30 @@
    "kind": "shot",
    "reel": "vodafone-idea-q2",
    "what": "price verdict as a speed-test result screen: one row per test (arrow badge, label, date span, counting readout, meter); the earlier run settles back as the six-month pair lands"
+  },
+  {
+   "id": "hormuz-strait",
+   "kind": "shot",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "signature: a drawn sea chart of the Strait of Hormuz on the colour field; an AIS convoy sails the dashed lane, a loss-red barrier closes the neck and the convoy bunches into a queue under a red heat; on its return the barrier parts, the queue streams out and the heat cools to blue"
+  },
+  {
+   "id": "caption-ais",
+   "kind": "caption",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "ship-tracking subtitle: words sit on a dotted track, a chevron vessel marker glides under them and each word surfaces as it passes; solid wake behind, accent wake under the feeling word, AIS ping ring on the marker"
+  },
+  {
+   "id": "sea-chart",
+   "kind": "background",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "nautical-chart canvas: drifting lat/long graticule with + marks and breathing bathymetric isobaths round three deeps"
+  },
+  {
+   "id": "scissors-slope",
+   "kind": "shot",
+   "reel": "crude-oil-sensex-nifty",
+   "what": "price verdict as a two-point slope chart rebased to 100 at one hinge pin; the two blades swing apart on their counts and the gap between them shades"
   }
  ]
 }

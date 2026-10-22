@@ -34,11 +34,16 @@
   "hard_cuts": 0,
   "length_over_voice_max_s": 1.8
  },
- "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over \u00a78's 24px). display_px 140: 'one display size' = one hero size (\u00a72 hero sizes 150/170/300/330px); golden stacks a 112px entity card under a 150px figure card, so smaller display text doesn't count.",
+ "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over §8's 24px). display_px 140: 'one display size' = one hero size (§2 hero sizes 150/170/300/330px); golden stacks a 112px entity card under a 150px figure card, so smaller display text doesn't count.",
  "caption_fonts": [
   "Instrument Serif"
  ],
- "min_broll_pct": 25,
+ "min_broll_pct": 20,
  "min_own_share": 0.35,
- "max_stale_cards": 2
+ "max_stale_cards": 2,
+ "max_broll_pct": 28,
+ "max_broll_photos": 4,
+ "signature_min_s": 4,
+ "signature_max_s": 9,
+ "min_own_caption_share": 0.6
 }

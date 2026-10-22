@@ -427,7 +427,7 @@ def compile_reel(arg, final=False):
           "broll": compile_broll(reel, sl.get("broll", []), clock),
           "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}),
           "localFiles": sorted(f.stem for f in (reel / "shots").glob("*.js")) if (reel / "shots").exists() else [],
-          "background": sl.get("background"), "novelty": sl.get("novelty", []), "shots": shots, "captions": kept}
+          "background": sl.get("background"), "novelty": sl.get("novelty", []), "signature": sl.get("signature"), "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")
     return reel, tl

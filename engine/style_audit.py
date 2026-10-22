@@ -265,7 +265,29 @@ def audit(slug, video=None):
             cur = (a_, b_)
     covered += (cur[1] - cur[0]) if cur else 0
     share = round(100 * covered / tl["duration"])
-    check("B-roll share", share >= T.get("min_broll_pct", 25), f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"≥ {T.get('min_broll_pct', 25)}% of the reel in cutaways")
+    lo_b, hi_b = T.get("min_broll_pct", 20), T.get("max_broll_pct", 28)
+    check("B-roll share", lo_b <= share <= hi_b, f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"{lo_b}–{hi_b}% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)")
+    imgs = [i for b in tl.get("broll", []) for i in b.get("images", [])]
+    dup = sorted({i for i in imgs if imgs.count(i) > 1})
+    check("B-roll photos unique", not dup and len(imgs) <= T.get("max_broll_photos", 4), f"{len(imgs)} photo(s)" + (f" · repeated: {', '.join(dup)}" if dup else ""),
+          f"≤ {T.get('max_broll_photos', 4)} photos, none twice (T9: a mix, not a slideshow)")
+    # signature shot (T9, editor 2026-10-22): the reel's own signature returns — ≥2 appearances, not back to back, 4–9 s in all
+    sig = tl.get("signature")
+    sig = sig.get("id") if isinstance(sig, dict) else sig
+    ins_ = [x["at"]["in"] for x in tl["shots"]] + [tl["duration"]]
+    hits = [k for k, x in enumerate(tl["shots"]) if sig and (x["type"] == sig or (x.get("props") or {}).get("texture") == sig)]
+    sig_s = sum(ins_[k + 1] - ins_[k] for k in hits)
+    apart = all(b - a > 1 for a, b in zip(hits, hits[1:]))
+    check("Signature returns", bool(sig) and len(hits) >= 2 and apart and T.get("signature_min_s", 4) <= sig_s <= T.get("signature_max_s", 9),
+          f"{sig or 'no shotlist.signature'} · {len(hits)} appearance(s) · {sig_s:.1f}s" + ("" if apart else " · back to back"),
+          f"shotlist.signature shown ≥ 2× (not adjacent), {T.get('signature_min_s', 4)}–{T.get('signature_max_s', 9)}s in all")
+    # signature subtitle (T10): the reel's own caption style (E.capStyle in shots/) carries most cues; zig-zag chips at most once
+    caps_ = tl.get("captions", [])
+    if tl.get("captionStyle") == "play" and caps_:
+        own_c = sum(c.get("style") not in compiler.CAP_STYLES for c in caps_) / len(caps_)
+        chips = sum(c.get("style") == "chips" for c in caps_)
+        check("Signature subtitle", own_c >= T.get("min_own_caption_share", 0.6) and chips <= 1, f"{own_c:.0%} of cues in the reel's own caption style · chips ×{chips}",
+              f"≥ {T.get('min_own_caption_share', 0.6):.0%} of cues in a reel-own E.capStyle, chips ≤ 1")
     # novelty (P13): ≥1 device this studio has never shown, backed by the reel's own code; and no texture/background
     # repeated from the previous reel (the editor: "20 reels from the same studio, each with its own new thing")
     led_p = ROOT / "studio/novelty.json"

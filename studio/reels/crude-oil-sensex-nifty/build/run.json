@@ -1,0 +1,19 @@
+{
+ "visual": {
+  "tokens": {
+   "director": "1.71M",
+   "builder": "0.33M",
+   "critic": "0.36M",
+   "orchestrator": "0.49M",
+   "total": "2.90M",
+   "usd": 8.33
+  },
+  "date": "2026-10-22",
+  "models": {
+   "director": "opus",
+   "builder": "sonnet",
+   "critic": "opus"
+  },
+  "critic": "ESCALATE (watermark only) \u2192 resolved by Claude Code: watermark painted out, re-rendered, audit PASS"
+ }
+}

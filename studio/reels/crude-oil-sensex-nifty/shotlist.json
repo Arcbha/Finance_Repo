@@ -1,0 +1,225 @@
+{
+ "slug": "crude-oil-sensex-nifty",
+ "theme": "launch",
+ "background": "sea-chart",
+ "signature": "HormuzStrait",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ],
+  "rotation": [
+   "ais"
+  ],
+  "cues": {}
+ },
+ "moves": [
+  {
+   "kind": "push",
+   "at": "word:Brent",
+   "amt": 0.06,
+   "dur": 2.2
+  },
+  {
+   "kind": "push",
+   "at": "word:every",
+   "amt": 0.04,
+   "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": "word:watches",
+   "amt": 0.03,
+   "dur": 1.0
+  },
+  {
+   "kind": "push",
+   "at": "word:hundred+0.75",
+   "amt": 0.03,
+   "dur": 0.9
+  },
+  {
+   "kind": "whip",
+   "at": "word:Since",
+   "amt": 0.3
+  },
+  {
+   "kind": "punch",
+   "at": "word:trigger",
+   "amt": 0.1,
+   "dur": 0.8
+  },
+  {
+   "kind": "pull",
+   "at": "word:reopens",
+   "amt": 0.14,
+   "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": "word:Nifty",
+   "amt": 0.04,
+   "dur": 1.0
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:India-0.1",
+   "out": "word:standoff-0.62",
+   "images": [
+    "assets/photo-pump.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:oil-0.1",
+    "word:airline-0.1"
+   ],
+   "out": "word:Next-0.1",
+   "images": [
+    "assets/photo-rupee.jpg",
+    "assets/photo-airline.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "word:Dalal-0.1",
+   "out": "end:strait",
+   "images": [
+    "assets/photo-bse.jpg"
+   ],
+   "tone": "color",
+   "name": "Dalal Street",
+   "role": "Mumbai"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "hormuz-strait",
+   "kind": "shot",
+   "what": "signature: a drawn sea chart of the Strait of Hormuz on the colour field; an AIS convoy sails the dashed lane, a loss-red barrier closes the neck and the convoy bunches into a queue under a red heat; on its return the barrier parts, the queue streams out and the heat cools to blue"
+  },
+  {
+   "id": "caption-ais",
+   "kind": "caption",
+   "what": "ship-tracking subtitle: words sit on a dotted track, a chevron vessel marker glides under them and each word surfaces as it passes; solid wake behind, accent wake under the feeling word, AIS ping ring on the marker"
+  },
+  {
+   "id": "sea-chart",
+   "kind": "background",
+   "what": "nautical-chart canvas: drifting lat/long graticule with + marks and breathing bathymetric isobaths round three deeps"
+  },
+  {
+   "id": "scissors-slope",
+   "kind": "shot",
+   "what": "price verdict as a two-point slope chart rebased to 100 at one hinge pin; the two blades swing apart on their counts and the gap between them shades"
+  }
+ ],
+ "shots": [
+  {
+   "type": "OpeningFigure",
+   "props": {
+    "subject": "Brent crude",
+    "value": "figures:BRENT",
+    "tailWords": [
+     "a barrel"
+    ],
+    "oversize": true,
+    "unit": ""
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:hundred",
+    "valueEnd": "end:dollars",
+    "tail": "words:barrel"
+   }
+  },
+  {
+   "type": "HormuzStrait",
+   "props": {
+    "mode": "choke"
+   },
+   "anchors": {
+    "in": "word:standoff-0.7",
+    "name": "word:Hormuz",
+    "act": "word:choked",
+    "glow": "word:Hormuz+0.3"
+   }
+  },
+  {
+   "type": "Scissors",
+   "props": {
+    "series": [
+     "prices:BZ=F",
+     "prices:^NSEI"
+    ],
+    "labels": [
+     "Brent · Dec-26",
+     "Nifty 50"
+    ],
+    "span": [
+     "31 Aug",
+     "21 Oct"
+    ]
+   },
+   "anchors": {
+    "in": "word:Since-0.35",
+    "hinge": "word:August",
+    "a": "word:twenty-three",
+    "aEnd": "end:percent",
+    "b": "word:five",
+    "bEnd": "end:percent#2"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1007,
+     82
+    ],
+    "tags": [
+     "US midterms",
+     "3 Nov"
+    ],
+    "source": "Mint · 22 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Next-0.2",
+    "tags": "words:US,November",
+    "highlight": "word:trigger"
+   }
+  },
+  {
+   "type": "HormuzStrait",
+   "props": {
+    "mode": "open"
+   },
+   "anchors": {
+    "in": "word:Hormuz-0.3",
+    "name": "word:Hormuz",
+    "act": "word:reopens",
+    "glow": "word:cool"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:strait"
+   }
+  }
+ ]
+}
