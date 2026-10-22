@@ -28,9 +28,9 @@ E.shot('SpeedDial', ctx => {
     build() {
       cv = E.el('<canvas class="abs" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>'); g = cv.getContext('2d');
       lab = E.el(`<div class="abs" style="left:138px;top:330px;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)">${E.esc(p.label)}</div>`);
-      read = E.el(`<div class="abs d" style="left:${CX - 300}px;width:600px;top:${CY + 24}px;text-align:center;line-height:1;font-size:150px;font-weight:500;letter-spacing:-.045em;color:var(--ink);white-space:nowrap"></div>`);
+      read = E.el(`<div class="abs d" style="left:${CX - 300}px;width:600px;top:${CY + 34}px;text-align:center;line-height:1;font-size:116px;font-weight:500;letter-spacing:-.045em;color:var(--ink);white-space:nowrap"></div>`);
       chip = E.el(`<div class="abs" style="left:${CX - 120}px;width:240px;top:${CY + 196}px;height:56px;border-radius:28px;background:var(--surf1);box-shadow:0 2px 10px rgba(var(--shadowRGB),.08);text-align:center;line-height:56px;font-size:28px;font-weight:550;color:var(--sub)"></div>`);
-      peakLab = E.el(`<div class="abs" style="font-size:26px;font-weight:600;color:var(--accentText);white-space:nowrap"></div>`);
+      peakLab = E.el(`<div class="abs" style="left:${CX - 200}px;width:400px;top:${CY + 272}px;text-align:center;font-size:26px;font-weight:600;color:var(--accentText);white-space:nowrap"></div>`);
       cam.append(cv, lab, read, chip, peakLab);
     },
     render(t) {
@@ -67,9 +67,7 @@ E.shot('SpeedDial', ctx => {
         g.strokeStyle = `rgba(${acc},${k})`; g.lineWidth = 8; g.lineCap = 'round';
         g.beginPath(); g.moveTo(CX + c * (RAD + 28), CY + s * (RAD + 28)); g.lineTo(CX + c * (RAD + 62), CY + s * (RAD + 62)); g.stroke();
         peakLab.textContent = `${E.money(v1, 'INR')} · ${dates[1]} high`;
-        const lx = CX + c * (RAD + 92), ly = CY + s * (RAD + 92);
-        E.css(peakLab, { left: (lx - 10) + 'px', top: (ly - 18) + 'px', opacity: k, transform: 'translateX(-100%)' });
-        if (lx > CX) E.css(peakLab, { left: (lx + 10) + 'px', transform: 'none' });
+        E.css(peakLab, { opacity: k });   // under the date chip, inside the dial face: clear of the safe zone at any tick angle
       } else E.css(peakLab, { opacity: 0 });
       // needle
       const a = ang(v), c = Math.cos(a), s = Math.sin(a);

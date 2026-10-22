@@ -178,7 +178,6 @@
   },
   "TGT_UBS": {
    "value": 14.5,
-   "unit": "₹",
    "currency": "INR",
    "basis": "UBS target, Neutral",
    "sources": [
@@ -189,7 +188,6 @@
   },
   "TGT_CENTRUM": {
    "value": 13,
-   "unit": "₹",
    "currency": "INR",
    "basis": "Centrum Broking target, Neutral",
    "sources": [
