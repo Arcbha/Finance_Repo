@@ -1,6 +1,6 @@
 {
   "source": "estimate",
-  "scriptHash": "b6f8f29ece29",
+  "scriptHash": "a2c415ebb10c",
   "voiceOffset": 0.35,
   "voiceEnd": 31.354,
   "duration": 33.554,
@@ -70,7 +70,7 @@
     {
       "index": 5,
       "beat": "context",
-      "text": "the government cut its AGR bill by ₹23,649 Cr.",
+      "text": "the government *cut* its AGR bill by ₹23,649 Cr.",
       "start": 8,
       "end": 11.294
     },

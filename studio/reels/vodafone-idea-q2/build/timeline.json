@@ -635,7 +635,7 @@
   },
   {
    "in": 8.0,
-   "text": "the government cut its AGR bill by ₹23,649 Cr.",
+   "text": "the government *cut* its AGR bill by ₹23,649 Cr.",
    "out": 11.741,
    "words": [
     {
@@ -652,7 +652,7 @@
     },
     {
      "t": "cut",
-     "k": "",
+     "k": "a",
      "sp": true,
      "at": 8.982
     },

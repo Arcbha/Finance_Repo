@@ -12,7 +12,7 @@ Beats: hook → context → price → sowhat → end
 {₹9.55|Nine fifty-five}. <break time="0.3s" /> Then {₹15.60|fifteen sixty}. <break time="0.2s" /> Now {₹11.64|eleven sixty-four}. <break time="0.45s" /> Vodafone Idea's *round trip*. <break time="0.7s" />
 
 [context]
-In April, the government cut its {AGR|A G R} bill by {₹23,649 Cr|23,649 crore}. <break time="0.4s" /> The stock ran to a September *peak*. <break time="0.25s" /> Since then, *_down* 25.4 percent. <break time="0.55s" />
+In April, the government *cut* its {AGR|A G R} bill by {₹23,649 Cr|23,649 crore}. <break time="0.4s" /> The stock ran to a September *peak*. <break time="0.25s" /> Since then, *_down* 25.4 percent. <break time="0.55s" />
 
 [price]
 Six months: still *^up* 21.9. <break time="0.2s" /> The Nifty, *_down* 7.2. <break time="0.5s" />

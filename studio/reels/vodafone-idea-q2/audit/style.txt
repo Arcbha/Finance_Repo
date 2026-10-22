@@ -1,24 +1,20 @@
 STYLE AUDIT · vodafone-idea-q2 · targets: golden/metrics.json (golden v3)
-· Look: theme ember · captions play · 14 camera move(s) · 2 ghost word(s)
-✓ Camera pan frames: 3.1%  (target ≤ 25% (golden 11%))
+· Look: theme ember · captions play · 14 camera move(s) · 3 ghost word(s)
+✓ Camera pan frames: 1.8%  (target ≤ 25% (golden 11%))
 ✓ Direction reversals: 0.18/s  (target ≤ 1.0/s (golden 0.66))
 ✓ Mean frame-to-frame motion: 2.64  (target 2.0–4.0 (golden 2.32))
 ✓ Hard cuts: 0  (target 0)
-✗ Longest gap between content events: 1.88s (from 11.80s)  (target ≤ 1.5s)
+✓ Longest gap between content events: 1.48s (from 20.42s)  (target ≤ 1.5s)
 ✓ Fonts: Instrument Serif + Inter (captions)  (target Inter · captions may add Instrument Serif)
 ✓ Weights: max 650  (target ≤ 650 (no Black/900; ✓-style glyphs exempt))
 ✓ Minimum text size: 22px ('PREVIEW · ESTIMATED TIMING')  (target ≥ 20px on screen)
 ✓ One display size per frame: 0 frame(s)  (target ≤ 1 size ≥ 140px)
 ✓ B-roll share: 31% (10.1s of 33.054s)  (target ≥ 25% of the reel in cutaways)
-✓ Novelty: speed-dial, signal-bars, cell-coverage, towerwaves  (target ≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/)
+✓ Novelty: speed-dial, signal-bars, cell-coverage, towerwaves, speed-result  (target ≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/)
 ✓ No repeat from the last reel: textures/background differ from spacex-earnings  (target no texture or background reused from the previous reel)
-✓ Creativity (no stagnation): 42% of the runtime in shots written for this reel · stale cards: FieldFigure, SearchToChart  (target ≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels)
-✓ Freshness: closest jio-ipo-mix 0.53 · 2 reel-own shot(s) · 4 B-roll cutaway(s)  (target shot order ≤ 0.6 similar to any other reel)
-✓ Figures = prices.json, spoken = screen: 4 figures  (target all match)
-    FieldFigure @11.19s: screen '₹23,649 Cr' · data 23649 · spoken 23649
-    StatCard @15.74s: screen '−25.4%' · data 25.4 · spoken 25.4
-    SearchToChart @18.40s: screen '+21.9%' · data 21.9 · spoken 21.9
-    SearchToChart @19.89s: screen '−7.2%' · data 7.2 · spoken 7.2
+✓ Creativity (no stagnation): 80% of the runtime in shots written for this reel · stale cards: none  (target ≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels)
+✓ Freshness: closest eternal-q2 0.33 · 4 reel-own shot(s) · 4 B-roll cutaway(s)  (target shot order ≤ 0.6 similar to any other reel)
+✓ Figures = prices.json, spoken = screen: 0 figures  (target all match)
 ✓ Length: 33.054s (voice end + 1.7s; video 33.07s)  (target voice end + ≤ 1.8s)
 · Visual comparison: audit/style-sheet.jpg  (target critic judges: same material? same calm? one subject?)
-FAIL — 1 check(s)
+PASS — machine checks clean; the critic judges the sheet

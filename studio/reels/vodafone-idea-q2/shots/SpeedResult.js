@@ -22,9 +22,9 @@ E.shot('SpeedResult', ctx => {
         const up = r.value.pct >= 0, tone = up ? 'gain' : 'loss', y = yOf(i);
         const e = {
           badge: E.el(`<div class="abs" style="left:${X + 44}px;top:${y + 34}px;width:72px;height:72px;border-radius:36px;background:rgba(var(--${tone}RGB),.12);color:var(--${tone});text-align:center;line-height:72px;font-size:40px;font-weight:600">${up ? '↑' : '↓'}</div>`),
-          lab: E.el(`<div class="abs" style="left:${X + 140}px;top:${y + 30}px;font-size:36px;font-weight:600;color:var(--ink);white-space:nowrap">${E.esc(r.label)}</div>`),
+          lab: E.el(`<div class="abs" style="left:${X + 140}px;top:${y + 32}px;font-size:33px;font-weight:600;color:var(--ink);white-space:nowrap">${E.esc(r.label)}</div>`),
           sub: E.el(`<div class="abs" style="left:${X + 140}px;top:${y + 80}px;font-size:26px;font-weight:500;color:var(--sub);white-space:nowrap">${E.esc(d(r.value.firstDate))} → ${E.esc(d(r.value.lastDate))}</div>`),
-          val: E.el(`<div class="abs d" style="right:${1080 - X - Wd + 44}px;top:${y + 22}px;font-size:92px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--${tone});white-space:nowrap;text-align:right"></div>`),
+          val: E.el(`<div class="abs d" style="right:${1080 - X - Wd + 44}px;top:${y + 30}px;font-size:80px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--${tone});white-space:nowrap;text-align:right"></div>`),
           track: E.el(`<div class="abs" style="left:${X + 44}px;top:${y + 140}px;width:${Wd - 88}px;height:8px;border-radius:4px;background:var(--track)"></div>`),
           fill: E.el(`<div class="abs" style="left:${X + 44}px;top:${y + 140}px;width:${Wd - 88}px;height:8px;border-radius:4px;background:var(--${tone});transform-origin:left"></div>`),
           rule: i ? E.el(`<div class="abs" style="left:${X + 44}px;top:${y - 2}px;width:${Wd - 88}px;height:2px;background:var(--line)"></div>`) : null,
