@@ -89,6 +89,24 @@
    "dur": 2.2
   },
   {
+   "kind": "push",
+   "at": 4.638,
+   "amt": 0.04,
+   "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": 28.763,
+   "amt": 0.03,
+   "dur": 1.0
+  },
+  {
+   "kind": "push",
+   "at": 1.792,
+   "amt": 0.03,
+   "dur": 0.9
+  },
+  {
    "kind": "whip",
    "at": 9.058,
    "amt": 0.3,
@@ -113,15 +131,6 @@
    "lvl": 0.04,
    "dur": 0,
    "x": 502,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 5.955,
-   "amt": 0.02,
-   "lvl": 0.02,
-   "dur": 0,
-   "x": 454,
    "y": 900
   },
   {
@@ -260,7 +269,7 @@
     "subject": "Brent crude",
     "value": {
      "value": 108.82,
-     "unit": "$/bbl",
+     "unit": "a barrel",
      "currency": "USD",
      "basis": "ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
      "sources": [

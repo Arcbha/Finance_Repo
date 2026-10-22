@@ -1,6 +1,6 @@
 {
  "currency": "INR",
- "_note": "Yahoo Finance chart API read 2026-10-22. Nifty 'nse' values are NSE's official index close files (nsearchives.nseindia.com ind_close_all_DDMMYYYY.csv); Moneycontrol's NSE feed agrees too. Brent is the ICE Dec-2026 contract (the front month on 21 Oct) so both ends of the window are the same contract: 'nse' holds the ICE Futures Europe settlement (ice.com marketId 6018421), 'yahoo' is BZZ26.NYM. Yahoo's rolling BZ=F was not used (it rolls Nov\u2192Dec on 1 Oct).",
+ "_note": "Yahoo Finance chart API read 2026-10-22. Nifty 'nse' values are NSE's official index close files (nsearchives.nseindia.com ind_close_all_DDMMYYYY.csv); Moneycontrol's NSE feed agrees too. Brent is the ICE Dec-2026 contract (the front month on 21 Oct) so both ends of the window are the same contract: 'nse' holds the ICE Futures Europe settlement (ice.com marketId 6018421), 'yahoo' is BZZ26.NYM. Yahoo's rolling BZ=F was not used (it rolls Nov→Dec on 1 Oct).",
  "series": {
   "^NSEI": {
    "display": "Nifty 50",
@@ -149,7 +149,7 @@
    ]
   },
   "BZ=F": {
-   "display": "Brent crude \u00b7 Dec-26",
+   "display": "Brent crude · Dec-26",
    "symbol": "BZZ26.NYM",
    "currency": "USD",
    "points": [
@@ -344,7 +344,7 @@
  "figures": {
   "BRENT": {
    "value": 108.82,
-   "unit": "$/bbl",
+   "unit": "a barrel",
    "currency": "USD",
    "basis": "ICE Brent Dec-26 (front month) settlement, 21 Oct 2026",
    "sources": [

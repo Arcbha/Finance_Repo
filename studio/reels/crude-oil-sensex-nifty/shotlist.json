@@ -29,6 +29,24 @@
    "dur": 2.2
   },
   {
+   "kind": "push",
+   "at": "word:every",
+   "amt": 0.04,
+   "dur": 1.2
+  },
+  {
+   "kind": "push",
+   "at": "word:watches",
+   "amt": 0.03,
+   "dur": 1.0
+  },
+  {
+   "kind": "push",
+   "at": "word:hundred+0.75",
+   "amt": 0.03,
+   "dur": 0.9
+  },
+  {
    "kind": "whip",
    "at": "word:Since",
    "amt": 0.3

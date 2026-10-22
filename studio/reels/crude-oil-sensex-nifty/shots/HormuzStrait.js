@@ -48,8 +48,8 @@ E.shot('HormuzStrait', ctx => {
       g = cv.getContext('2d');
       const ml = 'font-size:26px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--onField);white-space:nowrap';
       lbl = E.el(`<div class="abs" style="left:700px;top:600px;${ml}">Strait of Hormuz</div>`);
-      lI = E.el(`<div class="abs" style="left:780px;top:420px;${ml};opacity:.6;font-size:24px">Iran</div>`);
-      lO = E.el(`<div class="abs" style="left:250px;top:1290px;${ml};opacity:.6;font-size:24px">Oman · UAE</div>`);
+      lI = E.el(`<div class="abs" style="left:780px;top:420px;${ml};opacity:.85;font-size:26px">Iran</div>`);
+      lO = E.el(`<div class="abs" style="left:340px;top:1150px;${ml};opacity:.85;font-size:26px">Oman · UAE</div>`);
       cam.append(fld, cv, lbl, lI, lO);
     },
     render(t) {
@@ -59,7 +59,7 @@ E.shot('HormuzStrait', ctx => {
       g.clearRect(0, 0, W, H);
       // land: soft fill + shallow-water halo + coastline
       [IRAN, ARAB].forEach(P => {
-        poly(P); g.fillStyle = `rgba(${on},.13)`; g.fill();
+        poly(P); g.fillStyle = `rgba(${on},.24)`; g.fill();   // land reads as land, not sea
         g.strokeStyle = `rgba(${on},.06)`; g.lineWidth = 64; g.stroke();
         g.strokeStyle = `rgba(${on},.10)`; g.lineWidth = 30; g.stroke();
         g.strokeStyle = `rgba(${on},.7)`; g.lineWidth = 2.5; g.stroke();
