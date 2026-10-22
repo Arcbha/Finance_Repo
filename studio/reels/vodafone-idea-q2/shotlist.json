@@ -1,45 +1,263 @@
-{ "slug": "vodafone-idea-q2",
-  "theme": "ember",
-  "background": "cell-coverage",
-  "captions": {
-    "style": "play",
-    "camera": "phrase",
-    "levels": [0, 0.04, 0.02, 0.05],
-    "rotation": ["karaoke", "run", "serif"],
-    "cues": { "3": "serif", "5": "wipe", "6": "wipe", "10": "serif", "11": "chips", "12": "chips", "13": "serif", "14": "wipe" },
-    "ghosts": [ { "word": "trip", "text": "round trip" }, { "word": "below", "band": true } ]
+{
+ "slug": "vodafone-idea-q2",
+ "theme": "ember",
+ "background": "cell-coverage",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "levels": [
+   0,
+   0.04,
+   0.02,
+   0.05
+  ],
+  "rotation": [
+   "karaoke",
+   "run",
+   "serif"
+  ],
+  "cues": {
+   "3": "serif",
+   "5": "wipe",
+   "6": "wipe",
+   "10": "serif",
+   "11": "chips",
+   "12": "chips",
+   "13": "serif",
+   "14": "wipe"
   },
-  "moves": [
-    { "kind": "punch", "at": "word:Now", "amt": 0.1, "dur": 0.6 },
-    { "kind": "push", "at": "word:Since", "amt": 0.06, "dur": 1.8 },
-    { "kind": "whip", "at": "word:Six", "amt": 0.3 },
-    { "kind": "inset", "at": "word:fourteen", "amt": 0.12, "dur": 1.8 },
-    { "kind": "pull", "at": "word:Both", "amt": 0.16, "dur": 1.2 }
-  ],
-  "broll": [
-    { "kind": "full", "at": "word:In", "out": "word:bill-0.05", "images": ["assets/photo-north-block.jpg"], "tone": "color", "name": "Government of India", "role": "New Delhi" },
-    { "kind": "full", "at": "word:stock-0.2", "out": "word:Since-0.05", "images": ["assets/photo-vi-idea-store.jpg"], "tone": "color", "name": "Vodafone Idea store", "role": "New Delhi" },
-    { "kind": "full", "at": "word:Q-0.05", "out": "word:targets-0.05", "images": ["assets/photo-phone-market.jpg"], "tone": "color" },
-    { "kind": "full", "at": "word:November-0.05", "out": "end:leg-0.1", "images": ["assets/photo-phone-wall.jpg"], "tone": "color" }
-  ],
-  "novelty": [
-    { "id": "speed-dial", "kind": "shot", "what": "hook as a speed-test gauge: needle runs a test sweep, lands on each spoken close, a peak-hold tick stays at the high and the arc given back turns loss-red" },
-    { "id": "signal-bars", "kind": "shot", "what": "price levels as a phone signal icon: today + two broker targets fill on their words, the September high is the dashed fourth bar that never fills; a level line shades every gap" },
-    { "id": "cell-coverage", "kind": "background", "what": "network-planning map: faint drifting hex cells, three tower sites send coverage rings that warm each cell they cross" },
-    { "id": "towerwaves", "kind": "texture", "what": "colour field as a radio field: a lattice mast at the foot sends signal arcs that tighten as the figure lands" }
-  ],
-  "shots": [
-    { "type": "SpeedDial", "props": { "run": "prices:IDEA_RUN", "now": "prices:IDEA", "label": "Vodafone Idea · NSE close" },
-      "anchors": { "in": "t:0", "a": "end:fifty-five", "b": "end:sixty", "c": "end:sixty-four" } },
-    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline.png", "highlight": [5, 5, 1078, 68], "tags": ["Mint", "22 Oct"], "source": "Mint · 22 Oct 2026" },
-      "anchors": { "in": "word:Vodafone-0.12", "tags": "words:round,trip", "highlight": "word:Idea's" } },
-    { "type": "FieldFigure", "props": { "texture": "towerwaves", "steps": [ { "value": "figures:AGR_CUT", "label": "AGR dues cut", "sub": "DoT reassessment · Apr 2026" } ] },
-      "anchors": { "in": "word:bill-0.3", "values": "word:23,649", "valuesEnd": "end:crore" } },
-    { "type": "StatCard", "in": "focusPull", "props": { "title": "Since the high", "sub": "Vodafone Idea · 7 Sep → 21 Oct", "value": "prices:IDEA_SLIDE" },
-      "anchors": { "in": "word:down-0.45" } },
-    { "type": "SearchToChart", "in": "morph", "props": { "title": "21 Apr → 21 Oct · six months", "query": "Vodafone Idea vs Nifty 50", "series": ["prices:IDEA", "prices:NIFTY"], "labels": ["Vodafone Idea", "Nifty 50"], "verdict": ["Stock move", "Market move"] },
-      "anchors": { "in": "word:Six-0.3", "query": "word:Six", "send": "word:still", "bar1": "word:up", "bar1End": "end:21.9", "toggle": "word:Nifty", "bar2": "word:down", "bar2End": "end:7.2", "verdict": ["end:7.2+0.05", "end:7.2+0.3"], "strike": "end:7.2+0.5" } },
-    { "type": "SignalBars", "in": "focusPull", "props": { "now": "prices:IDEA", "peak": "prices:IDEA_RUN", "targets": [ { "value": "figures:TGT_UBS", "label": "UBS" }, { "value": "figures:TGT_CENTRUM", "label": "Centrum" } ] },
-      "anchors": { "in": "end:mid-November-0.4", "t1": "end:fifty", "t2": "end:thirteen", "peak": "word:September+0.3", "line": "end:high-0.2" } },
-    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:leg" } }
-  ] }
+  "ghosts": [
+   {
+    "word": "trip",
+    "text": "round trip"
+   },
+   {
+    "word": "ran"
+   },
+   {
+    "word": "below"
+   }
+  ]
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:Now",
+   "amt": 0.1,
+   "dur": 0.6
+  },
+  {
+   "kind": "push",
+   "at": "word:Since",
+   "amt": 0.06,
+   "dur": 1.8
+  },
+  {
+   "kind": "inset",
+   "at": "word:fourteen",
+   "amt": 0.12,
+   "dur": 1.8
+  },
+  {
+   "kind": "pull",
+   "at": "word:Both",
+   "amt": 0.16,
+   "dur": 1.2
+  },
+  {
+   "kind": "punch",
+   "at": "word:Nifty",
+   "amt": 0.08,
+   "dur": 0.4
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:In",
+   "out": "word:bill-0.05",
+   "images": [
+    "assets/photo-north-block.jpg"
+   ],
+   "tone": "color",
+   "name": "Government of India",
+   "role": "New Delhi"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:stock-0.2",
+    "word:September"
+   ],
+   "out": "word:Since-0.05",
+   "images": [
+    "assets/photo-vi-idea-store.jpg",
+    "assets/photo-vodafone-store-street.jpg"
+   ],
+   "tone": "color",
+   "name": "Vodafone Idea store",
+   "role": "New Delhi"
+  },
+  {
+   "kind": "full",
+   "at": "word:Q-0.05",
+   "out": "word:targets-0.05",
+   "images": [
+    "assets/photo-phone-market.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": "word:November-0.05",
+   "out": "end:leg-0.1",
+   "images": [
+    "assets/photo-mast.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "speed-dial",
+   "kind": "shot",
+   "what": "hook as a speed-test gauge: needle runs a test sweep, lands on each spoken close, a peak-hold tick stays at the high and the arc given back turns loss-red"
+  },
+  {
+   "id": "signal-bars",
+   "kind": "shot",
+   "what": "price levels as a phone signal icon: today + two broker targets fill on their words, the September high is the dashed fourth bar that never fills; a level line shades every gap"
+  },
+  {
+   "id": "cell-coverage",
+   "kind": "background",
+   "what": "network-planning map: faint drifting hex cells, three tower sites send coverage rings that warm each cell they cross"
+  },
+  {
+   "id": "towerwaves",
+   "kind": "texture",
+   "what": "colour field as a radio field: a lattice mast at the foot sends signal arcs that tighten as the figure lands"
+  },
+  {
+   "id": "speed-result",
+   "kind": "shot",
+   "what": "price verdict as a speed-test result screen: one row per test (arrow badge, label, date span, counting readout, meter); the earlier run settles back as the six-month pair lands"
+  }
+ ],
+ "shots": [
+  {
+   "type": "SpeedDial",
+   "props": {
+    "run": "prices:IDEA_RUN",
+    "now": "prices:IDEA",
+    "label": "Vodafone Idea · NSE close"
+   },
+   "anchors": {
+    "in": "t:0",
+    "a": "end:fifty-five",
+    "b": "end:sixty",
+    "c": "end:sixty-four"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     5,
+     5,
+     1078,
+     68
+    ],
+    "tags": [
+     "Mint",
+     "22 Oct"
+    ],
+    "source": "Mint · 22 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Vodafone-0.12",
+    "tags": "words:round,trip",
+    "highlight": "word:Idea's"
+   }
+  },
+  {
+   "type": "AgrField",
+   "props": {
+    "value": "figures:AGR_CUT",
+    "label": "AGR dues cut · DoT, Apr 2026",
+    "dues": "figures:AGR_DUES"
+   },
+   "anchors": {
+    "in": "word:bill-0.3",
+    "value": "word:23,649",
+    "valueEnd": "end:crore"
+   }
+  },
+  {
+   "type": "SpeedResult",
+   "props": {
+    "rows": [
+     {
+      "value": "prices:IDEA_SLIDE",
+      "label": "Since the high"
+     },
+     {
+      "value": "prices:IDEA",
+      "label": "Vodafone Idea"
+     },
+     {
+      "value": "prices:NIFTY",
+      "label": "Nifty 50"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Since-0.1",
+    "values": [
+     "word:down",
+     "word:up",
+     "word:down"
+    ],
+    "valuesEnd": [
+     "end:percent",
+     "end:21.9",
+     "end:7.2"
+    ]
+   }
+  },
+  {
+   "type": "SignalBars",
+   "in": "focusPull",
+   "props": {
+    "now": "prices:IDEA",
+    "peak": "prices:IDEA_RUN",
+    "targets": [
+     {
+      "value": "figures:TGT_UBS",
+      "label": "UBS"
+     },
+     {
+      "value": "figures:TGT_CENTRUM",
+      "label": "Centrum"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "end:mid-November-0.4",
+    "t1": "end:fifty",
+    "t2": "end:thirteen",
+    "peak": "word:September+0.3",
+    "line": "end:high-0.2"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:leg"
+   }
+  }
+ ]
+}

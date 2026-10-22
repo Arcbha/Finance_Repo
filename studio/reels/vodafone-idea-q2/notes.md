@@ -37,3 +37,9 @@ Look: theme ember (previous reel noir); captions play, camera phrase, rotation s
 - Not used: Abhijit Kishore (CEO) — press photos top out at 1262×710 (Outlook Business), below the 1200 px short side (P4). Vi 5G sign (Deccan Herald) only 600 px. Outlook "vodafone" lobby image is AI-generated (filename ChatGPT-Image…) — rejected.
 - Headline: assets/headline.png = 01.jpg cropped to headline + standfirst (AI hero image excluded), upscaled 2.5× (source is only 436 px wide, so it may look soft — builder to judge on the still).
 - Watch on stills: SpeedDial peak label position at the 15.60 tick; SignalBars value labels vs the inset move at "fourteen"; ghost "round trip" over HeadlineProof.
+
+## Critic loop 1 (director items)
+- FieldFigure → AgrField (local, towerwaves texture): ₹23,649 Cr counts on its words, then "₹87,695 Cr → ₹64,046 Cr" (figures:AGR_DUES) with the old bill struck.
+- StatCard + SearchToChart → SpeedResult (local): speed-test result rows — "Since the high" −25.4% (IDEA_SLIDE), then "Vodafone Idea" +21.9% vs "Nifty 50" −7.2%, all computed from prices.json; plain labels, no verdict chips. Whip on "Six" dropped (no shot change there); punch 0.08 on "Nifty" (snap before the Nifty count starts on "down").
+- broll[3] phone-wall → photo-mast (red/white lattice telecom mast, portrait, Flickr 31622977571). broll[1] gets a second photo on "September": Vodafone Store street front with auto-rickshaws (Flickr 16112985239) — fills the 11.8 s gap with a real event. Both curl → file:// → assets.py (urllib 429), sources rewritten to the Flickr URLs.
+- Ghosts: + "ran"; "below" band removed. SpeedDial: "₹15.60 · 7 Sep high" label now appears only once the needle leaves the high.

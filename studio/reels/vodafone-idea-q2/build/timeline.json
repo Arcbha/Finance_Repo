@@ -88,10 +88,16 @@
    "band": false
   },
   {
+   "word": "ran",
+   "in": 12.391,
+   "out": 14.255,
+   "band": false
+  },
+  {
    "word": "below",
    "in": 27.195,
    "out": 29.428,
-   "band": true
+   "band": false
   }
  ],
  "moves": [
@@ -108,12 +114,6 @@
    "dur": 1.8
   },
   {
-   "kind": "whip",
-   "at": 16.75,
-   "amt": 0.3,
-   "dur": 0.0
-  },
-  {
    "kind": "inset",
    "at": 24.103,
    "amt": 0.12,
@@ -124,6 +124,12 @@
    "at": 26.87,
    "amt": 0.16,
    "dur": 1.2
+  },
+  {
+   "kind": "punch",
+   "at": 18.889,
+   "amt": 0.08,
+   "dur": 0.4
   },
   {
    "kind": "step",
@@ -172,11 +178,11 @@
   },
   {
    "kind": "step",
-   "at": 18.63,
-   "amt": 0.04,
-   "lvl": 0.04,
+   "at": 16.75,
+   "amt": 0,
+   "lvl": 0,
    "dur": 0,
-   "x": 502,
+   "x": 454,
    "y": 900
   },
   {
@@ -224,11 +230,13 @@
   {
    "kind": "full",
    "at": [
-    11.8
+    11.8,
+    13.023
    ],
    "out": 14.205,
    "images": [
-    "assets/photo-vi-idea-store.jpg"
+    "assets/photo-vi-idea-store.jpg",
+    "assets/photo-vodafone-store-street.jpg"
    ],
    "tone": "color",
    "name": "Vodafone Idea store",
@@ -252,18 +260,22 @@
    ],
    "out": 31.254,
    "images": [
-    "assets/photo-phone-wall.jpg"
+    "assets/photo-mast.jpg"
    ],
    "tone": "color"
   }
  ],
  "localShots": [
-  "SignalBars",
-  "SpeedDial"
- ],
- "localFiles": [
+  "AgrField",
   "SignalBars",
   "SpeedDial",
+  "SpeedResult"
+ ],
+ "localFiles": [
+  "AgrField",
+  "SignalBars",
+  "SpeedDial",
+  "SpeedResult",
   "cell-coverage",
   "towerwaves"
  ],
@@ -288,6 +300,11 @@
    "id": "towerwaves",
    "kind": "texture",
    "what": "colour field as a radio field: a lattice mast at the foot sends signal arcs that tighten as the figure lands"
+  },
+  {
+   "id": "speed-result",
+   "kind": "shot",
+   "what": "price verdict as a speed-test result screen: one row per test (arrow badge, label, date span, counting readout, meter); the earlier run settles back as the six-month pair lands"
   }
  ],
  "shots": [
@@ -351,102 +368,95 @@
    }
   },
   {
-   "type": "FieldFigure",
+   "type": "AgrField",
    "in": null,
    "props": {
-    "texture": "towerwaves",
-    "steps": [
-     {
-      "value": {
-       "value": 23649,
-       "unit": "Cr",
-       "currency": "INR",
-       "basis": "DoT reassessment, 30 Apr 2026",
-       "sources": [
-        "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
-        "https://www.analyticsinsight.net/amp/story/news/vodafone-idea-receives-rs-23649-crore-agr-dues-cut-stock-to-remain-in-focus"
-       ]
-      },
-      "label": "AGR dues cut",
-      "sub": "DoT reassessment · Apr 2026"
-     }
-    ]
-   },
-   "at": {
-    "in": 9.74,
-    "values": 10.558,
-    "valuesEnd": 11.294
-   }
-  },
-  {
-   "type": "StatCard",
-   "in": "focusPull",
-   "props": {
-    "title": "Since the high",
-    "sub": "Vodafone Idea · 7 Sep → 21 Oct",
     "value": {
-     "symbol": "Vodafone Idea",
-     "first": 15.6,
-     "last": 11.64,
-     "firstDate": "2026-09-07",
-     "lastDate": "2026-10-21",
-     "pct": -25.3846,
-     "currency": "INR"
+     "value": 23649,
+     "unit": "Cr",
+     "currency": "INR",
+     "basis": "DoT reassessment, 30 Apr 2026",
+     "sources": [
+      "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
+      "https://www.analyticsinsight.net/amp/story/news/vodafone-idea-receives-rs-23649-crore-agr-dues-cut-stock-to-remain-in-focus"
+     ]
+    },
+    "label": "AGR dues cut · DoT, Apr 2026",
+    "dues": {
+     "value": 64046,
+     "prev": 87695,
+     "unit": "Cr",
+     "currency": "INR",
+     "basis": "AGR dues, final vs provisional",
+     "sources": [
+      "https://www.freepressjournal.in/amp/business/vodafone-gets-rs-23649-crore-relief-on-agr-dues-to-pay-rs-64046-crore-after-dot-reassessment",
+      "https://www.sahi.com/news/vodafone-idea-secures-23-649-crore-relief-as-dot-lowers-agr-dues-to-64-046-crore-3338-PE1_COR"
+     ],
+     "change": -26.9673,
+     "pts": -23649
     }
    },
    "at": {
-    "in": 14.642
+    "in": 9.74,
+    "value": 10.558,
+    "valueEnd": 11.294
    }
   },
   {
-   "type": "SearchToChart",
-   "in": "morph",
+   "type": "SpeedResult",
+   "in": null,
    "props": {
-    "title": "21 Apr → 21 Oct · six months",
-    "query": "Vodafone Idea vs Nifty 50",
-    "series": [
+    "rows": [
      {
-      "symbol": "Vodafone Idea",
-      "first": 9.55,
-      "last": 11.64,
-      "firstDate": "2026-04-21",
-      "lastDate": "2026-10-21",
-      "pct": 21.8848,
-      "currency": "INR"
+      "value": {
+       "symbol": "Vodafone Idea",
+       "first": 15.6,
+       "last": 11.64,
+       "firstDate": "2026-09-07",
+       "lastDate": "2026-10-21",
+       "pct": -25.3846,
+       "currency": "INR"
+      },
+      "label": "Since the high"
      },
      {
-      "symbol": "Nifty 50",
-      "first": 24576.6,
-      "last": 22811.35,
-      "firstDate": "2026-04-21",
-      "lastDate": "2026-10-21",
-      "pct": -7.1826,
-      "currency": "INR"
+      "value": {
+       "symbol": "Vodafone Idea",
+       "first": 9.55,
+       "last": 11.64,
+       "firstDate": "2026-04-21",
+       "lastDate": "2026-10-21",
+       "pct": 21.8848,
+       "currency": "INR"
+      },
+      "label": "Vodafone Idea"
+     },
+     {
+      "value": {
+       "symbol": "Nifty 50",
+       "first": 24576.6,
+       "last": 22811.35,
+       "firstDate": "2026-04-21",
+       "lastDate": "2026-10-21",
+       "pct": -7.1826,
+       "currency": "INR"
+      },
+      "label": "Nifty 50"
      }
-    ],
-    "labels": [
-     "Vodafone Idea",
-     "Nifty 50"
-    ],
-    "verdict": [
-     "Stock move",
-     "Market move"
     ]
    },
    "at": {
-    "in": 16.45,
-    "query": 16.75,
-    "send": 17.587,
-    "bar1": 17.978,
-    "bar1End": 18.399,
-    "toggle": 18.889,
-    "bar2": 19.401,
-    "bar2End": 19.895,
-    "verdict": [
-     19.945,
-     20.195
+    "in": 14.155,
+    "values": [
+     15.092,
+     17.978,
+     19.401
     ],
-    "strike": 20.395
+    "valuesEnd": [
+     16.137,
+     18.399,
+     19.895
+    ]
    }
   },
   {

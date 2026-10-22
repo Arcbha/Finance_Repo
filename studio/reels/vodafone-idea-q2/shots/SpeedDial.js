@@ -67,7 +67,7 @@ E.shot('SpeedDial', ctx => {
         g.strokeStyle = `rgba(${acc},${k})`; g.lineWidth = 8; g.lineCap = 'round';
         g.beginPath(); g.moveTo(CX + c * (RAD + 28), CY + s * (RAD + 28)); g.lineTo(CX + c * (RAD + 62), CY + s * (RAD + 62)); g.stroke();
         peakLab.textContent = `${E.money(v1, 'INR')} · ${dates[1]} high`;
-        E.css(peakLab, { opacity: k });   // under the date chip, inside the dial face: clear of the safe zone at any tick angle
+        E.css(peakLab, { opacity: E.eOut(E.P(t, LAND[2] - TRAV[2] + 0.1, LAND[2] - TRAV[2] + 0.45)) });   // only once the needle leaves the high (no double ₹15.60)   // under the date chip, inside the dial face: clear of the safe zone at any tick angle
       } else E.css(peakLab, { opacity: 0 });
       // needle
       const a = ang(v), c = Math.cos(a), s = Math.sin(a);
