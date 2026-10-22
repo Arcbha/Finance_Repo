@@ -1,5 +1,5 @@
 # Script — crude-oil-sensex-nifty
-Status: draft
+Status: approved
 
 Story: Brent near $109 and a choked Strait of Hormuz keep the Nifty under pressure; the 3 November US vote is the next trigger.
 Source: news/inbox/crude-oil-sensex-nifty/01–04.jpg + https://www.livemint.com/market/stock-market-news/crude-oil-above-100-us-election-uncertainty-will-global-factors-keep-sensex-nifty-50-under-pressure-experts-decode-11792654365472.html

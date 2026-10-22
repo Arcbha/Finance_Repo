@@ -1,6 +1,6 @@
 {
  "currency": "INR",
- "_note": "Yahoo Finance chart API read 2026-10-22. nseindia.com returned 403 and niftyindices.com errored: the Nifty 'nse' values are the NSE index closes from Moneycontrol's NSE feed (priceapi.moneycontrol.com, symbol in;NSX). Brent is the ICE Dec-2026 contract (the front month on 21 Oct) so both ends of the window are the same contract: 'nse' holds the ICE Futures Europe settlement (ice.com marketId 6018421), 'yahoo' is BZZ26.NYM. Yahoo's rolling BZ=F was not used (it rolls Nov\u2192Dec on 1 Oct).",
+ "_note": "Yahoo Finance chart API read 2026-10-22. Nifty 'nse' values are NSE's official index close files (nsearchives.nseindia.com ind_close_all_DDMMYYYY.csv); Moneycontrol's NSE feed agrees too. Brent is the ICE Dec-2026 contract (the front month on 21 Oct) so both ends of the window are the same contract: 'nse' holds the ICE Futures Europe settlement (ice.com marketId 6018421), 'yahoo' is BZZ26.NYM. Yahoo's rolling BZ=F was not used (it rolls Nov\u2192Dec on 1 Oct).",
  "series": {
   "^NSEI": {
    "display": "Nifty 50",
@@ -310,21 +310,21 @@
    "date": "2026-08-31",
    "nse": 24080.4,
    "yahoo": 24080.4,
-   "nse_via": "moneycontrol NSE feed"
+   "nse_via": "nsearchives.nseindia.com/content/indices/ind_close_all_31082026.csv"
   },
   {
    "symbol": "^NSEI",
    "date": "2026-09-30",
    "nse": 22620.45,
    "yahoo": 22620.45,
-   "nse_via": "moneycontrol NSE feed"
+   "nse_via": "nsearchives.nseindia.com/content/indices/ind_close_all_30092026.csv"
   },
   {
    "symbol": "^NSEI",
    "date": "2026-10-21",
    "nse": 22811.35,
    "yahoo": 22811.35,
-   "nse_via": "moneycontrol NSE feed"
+   "nse_via": "nsearchives.nseindia.com/content/indices/ind_close_all_21102026.csv"
   },
   {
    "symbol": "BZ=F",

@@ -27,7 +27,7 @@ Captions: caption-ais on 8/11 cues (73%); serif (cue 1), wipe (cue 5, over the p
 ## Data (every spoken number)
 - 109 → figures BRENT 108.82: ICE Brent Dec-26 settlement 21 Oct 2026 (ice.com marketId 6018421) = Yahoo BZZ26.NYM 108.82.
 - 23 → prices BZ=F (Brent Dec-26) 88.37 (31 Aug) → 108.82 (21 Oct) = +23.14%; ICE and Yahoo agree on both ends.
-- 5 → prices ^NSEI 24,080.40 (31 Aug) → 22,811.35 (21 Oct) = −5.27%; Yahoo ^NSEI and Moneycontrol's NSE feed agree (nseindia.com 403, niftyindices API error).
+- 5 → prices ^NSEI 24,080.40 (31 Aug) → 22,811.35 (21 Oct) = −5.27%; Yahoo ^NSEI and NSE archives (ind_close_all_DDMMYYYY.csv) agree exactly.
 - 3 November → figures MIDTERMS: Mint + https://en.wikipedia.org/wiki/2026_United_States_elections
 - "sharpest monthly decline in September" not spoken as a number (cut for length); Yahoo shows Nifty −6.06% in Sep.
 - JM Financial's "$80 Brent" is Mint-only (no second source found) → not spoken; the line says "crude could cool".
@@ -37,4 +37,4 @@ shots/HormuzStrait.js · shots/Scissors.js · shots/sea-chart.js (E.background) 
 
 ## Assets
 Headline: Mint article (assets.py --article; the screenshot fallback includes the AI hero image the editor banned — don't use it).
-Photos to fetch (builder, `engine/assets.py --photo-url id=URL`): pump, rupee, airline, bse — queries in assets.json. Sources go in assets/sources.json.
+Photos (Flickr, chosen by the director): pump = flickr.com/photos/surajram/3181748892 (queue at a Chennai fuel station, night) · rupee = flickr.com/photos/coopergriggs/4429093323 (rupee notes laid out) · airline = flickr.com/photos/sri_at72/30738818914 (IndiGo-style A320 head-on at the gate) · bse = flickr.com/photos/mrfriendly/1260301956 (BSE tower, portrait). Sources in assets/sources.json.

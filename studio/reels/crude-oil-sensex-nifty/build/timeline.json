@@ -179,7 +179,45 @@
    "y": 900
   }
  ],
- "broll": [],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    3.562
+   ],
+   "out": 5.972,
+   "images": [
+    "assets/photo-pump.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    15.271,
+    17.184
+   ],
+   "out": 19.633,
+   "images": [
+    "assets/photo-rupee.jpg",
+    "assets/photo-airline.jpg"
+   ],
+   "tone": "color"
+  },
+  {
+   "kind": "full",
+   "at": [
+    27.813
+   ],
+   "out": 29.949,
+   "images": [
+    "assets/photo-bse.jpg"
+   ],
+   "tone": "color",
+   "name": "Dalal Street",
+   "role": "Mumbai"
+  }
+ ],
  "localShots": [
   "HormuzStrait",
   "Scissors"
