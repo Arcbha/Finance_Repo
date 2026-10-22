@@ -453,7 +453,11 @@ def compile_reel(arg, final=False):
             if m["kind"] in ("punch", "push"):
                 m["rel"] = next((c for c in cuts if c > m["at"] + 0.3), duration)
             if m["kind"] == "pull":      # a reveal: the shot arrives tight under its cut, holds, then pulls out — one way
-                m["from"] = max([c for c in cuts if c <= m["at"] - 0.3] or [0.0])
+                # the pull belongs to the shot it opens when a cut is near (varmora: a pull 0.26 s before the cut was
+                # held tight across the whole previous shot and pushed it out of the safe zone)
+                near = [c for c in cuts if -0.3 <= c - m["at"] <= 0.6]
+                m["from"] = near[0] if near else max([c for c in cuts if c <= m["at"] - 0.3] or [0.0])
+                m["at"] = max(m["at"], m["from"] + 0.3)
             if m["kind"] == "whip" and not any(abs(m["at"] - c) <= 0.45 for c in cuts):
                 raise CompileError(f"camera v2: whip at {m['at']:.2f}s is not on a shot change (±0.45 s) — a whip is a transition")
     # captions.camera "phrase": the stage re-frames on every new caption cue (the reference's phrase cut) — a held zoom

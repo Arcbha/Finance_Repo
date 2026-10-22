@@ -1,0 +1,258 @@
+{
+ "currency": "INR",
+ "window": {
+  "first": "2026-09-29",
+  "last": "2026-10-22",
+  "note": "listing day close → 22 Oct close (final on NSE bhavcopy)"
+ },
+ "series": {
+  "VARMORA": {
+   "display": "Varmora Granito",
+   "points": [
+    {
+     "date": "2026-09-29",
+     "close": 152.19
+    },
+    {
+     "date": "2026-10-22",
+     "close": 135.12
+    }
+   ]
+  },
+  "VARMORA_THU": {
+   "display": "Varmora Granito",
+   "points": [
+    {
+     "date": "2026-10-21",
+     "close": 132.87
+    },
+    {
+     "date": "2026-10-22",
+     "close": 135.12
+    }
+   ]
+  },
+  "^NSEI": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2026-09-29",
+     "close": 22716.2
+    },
+    {
+     "date": "2026-10-22",
+     "close": 22687.65
+    }
+   ]
+  },
+  "NIFTY_THU": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2026-10-21",
+     "close": 22811.35
+    },
+    {
+     "date": "2026-10-22",
+     "close": 22687.65
+    }
+   ]
+  },
+  "KAJARIACER": {
+   "display": "Kajaria",
+   "points": [
+    {
+     "date": "2026-09-29",
+     "close": 1190.5
+    },
+    {
+     "date": "2026-10-22",
+     "close": 1159.6
+    }
+   ]
+  },
+  "SOMANYCERA": {
+   "display": "Somany",
+   "points": [
+    {
+     "date": "2026-09-29",
+     "close": 613.85
+    },
+    {
+     "date": "2026-10-22",
+     "close": 551.75
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "VARMORA",
+   "date": "2026-09-29",
+   "nse": 152.19,
+   "yahoo": 152.19,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_29092026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/VARMORA.NS"
+  },
+  {
+   "symbol": "VARMORA",
+   "date": "2026-10-21",
+   "nse": 132.87,
+   "yahoo": 132.87,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_21102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/VARMORA.NS"
+  },
+  {
+   "symbol": "VARMORA",
+   "date": "2026-10-22",
+   "nse": 135.12,
+   "yahoo": 135.12,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/VARMORA.NS"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-09-29",
+   "nse": 22716.2,
+   "yahoo": 22716.2,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_29092026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-16",
+   "nse": 23146.15,
+   "yahoo": 23146.15,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_16102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-19",
+   "nse": 22888.95,
+   "yahoo": 22888.95,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_19102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-21",
+   "nse": 22811.35,
+   "yahoo": 22811.35,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_21102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "^NSEI",
+   "date": "2026-10-22",
+   "nse": 22687.65,
+   "yahoo": 22687.65,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "KAJARIACER",
+   "date": "2026-09-29",
+   "nse": 1190.5,
+   "yahoo": 1190.5,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_29092026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/KAJARIACER.NS"
+  },
+  {
+   "symbol": "KAJARIACER",
+   "date": "2026-10-22",
+   "nse": 1159.6,
+   "yahoo": 1159.6,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/KAJARIACER.NS"
+  },
+  {
+   "symbol": "SOMANYCERA",
+   "date": "2026-09-29",
+   "nse": 613.85,
+   "yahoo": 613.85,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_29092026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOMANYCERA.NS"
+  },
+  {
+   "symbol": "SOMANYCERA",
+   "date": "2026-10-22",
+   "nse": 551.75,
+   "yahoo": 551.75,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/SOMANYCERA.NS"
+  },
+  {
+   "symbol": "VARMORA_THU",
+   "date": "2026-10-21",
+   "nse": 132.87,
+   "yahoo": 132.87,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_21102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/VARMORA.NS"
+  },
+  {
+   "symbol": "VARMORA_THU",
+   "date": "2026-10-22",
+   "nse": 135.12,
+   "yahoo": 135.12,
+   "nseSource": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/VARMORA.NS"
+  },
+  {
+   "symbol": "NIFTY_THU",
+   "date": "2026-10-21",
+   "nse": 22811.35,
+   "yahoo": 22811.35,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_21102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  },
+  {
+   "symbol": "NIFTY_THU",
+   "date": "2026-10-22",
+   "nse": 22687.65,
+   "yahoo": 22687.65,
+   "nseSource": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22102026.csv",
+   "yahooSource": "https://query1.finance.yahoo.com/v8/finance/chart/^NSEI"
+  }
+ ],
+ "figures": {
+  "Q2_PAT": {
+   "value": 44,
+   "prev": 14.4,
+   "unit": "Cr",
+   "currency": "INR",
+   "basis": "YoY",
+   "label": "Q2 FY27 profit after tax",
+   "sources": [
+    "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+    "https://www.livemint.com/market/stock-market-news/smallcap-stock-shows-resilience-against-stock-market-crash-experts-hint-at-strong-q2-results-2026-should-you-buy-11792668429342.html",
+    "https://univest.in/blogs/varmora-granito-q2-results-fy27-pat-44-crore"
+   ]
+  },
+  "Q2_PAT_GROWTH": {
+   "value": 206,
+   "unit": "%",
+   "basis": "YoY",
+   "label": "Q2 FY27 PAT growth (₹440 mn vs ₹144 mn)",
+   "sources": [
+    "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+    "https://www.livemint.com/market/stock-market-news/smallcap-stock-shows-resilience-against-stock-market-crash-experts-hint-at-strong-q2-results-2026-should-you-buy-11792668429342.html",
+    "https://univest.in/blogs/varmora-granito-q2-results-fy27-pat-44-crore"
+   ]
+  },
+  "IPO_PRICE": {
+   "value": 148,
+   "unit": "",
+   "currency": "INR",
+   "label": "IPO issue price per share",
+   "sources": [
+    "https://nsearchives.nseindia.com/corporate/VARMORA_19102026231606_Press_release__1_.pdf",
+    "https://www.5paisa.com/blog/varmora-granito-ipo-listing",
+    "https://groww.in/blog/varmora-granito-shares-list-at-4-7-percent-premium-on-nse"
+   ]
+  }
+ },
+ "corporateActions": [],
+ "lastTrade": "2026-10-22",
+ "traded": true
+}
