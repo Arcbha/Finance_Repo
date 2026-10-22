@@ -135,6 +135,10 @@
   // ---- stage camera: zoom about a focal point, summed in log space so moves can overlap
   const zoomOf = (m, t) => {
     const a = m.at, amt = Math.log(1 + m.amt);
+    // camera v2 (studio/CAMERA.md): m.rel = the next shot change — a punch / push holds until then and resets under the cut
+    if (m.rel !== undefined && m.kind === 'punch') return amt * eOut(P(t, a, a + 0.22)) * (1 - eIO(P(t, m.rel - 0.05, m.rel + 0.4)));
+    if (m.from !== undefined && m.kind === 'pull') return amt * (t < a ? eOut(P(t, m.from - 0.4, m.from + 0.05)) : 1 - eIO(P(t, a, a + m.dur)));
+    if (m.rel !== undefined && m.kind === 'push') return amt * eIO(P(t, a, a + m.dur)) * (1 - eIO(P(t, m.rel - 0.05, m.rel + 0.4)));
     if (m.kind === 'punch') return amt * eOut(P(t, a, a + 0.2)) * (1 - eIO(P(t, a + 0.2 + m.dur, a + 0.9 + m.dur)));
     if (m.kind === 'whip') return amt * (t < a ? eExpIn(P(t, a - 0.22, a)) : 1 - eOut(P(t, a, a + 0.32)));
     if (m.kind === 'pull') return amt * (t < a ? eOut(P(t, a - 0.2, a)) : 1 - eIO(P(t, a, a + m.dur)));
@@ -146,12 +150,13 @@
     let z = 0, x = E.AX, y = E.AY;
     for (let k = 0; k < S.length; k++) {
       if (t < S[k].at) break;
-      const prev = k ? S[k - 1] : { lvl: 0 }, e = eOut(P(t, S[k].at, S[k].at + 0.14));
+      // v2 steps carry an ease (a slow dolly creep, sine in-out); v1 phrase cuts snap in 0.14 s
+      const prev = k ? S[k - 1] : { lvl: 0 }, e = S[k].ease ? eIO(P(t, S[k].at, S[k].at + S[k].ease)) : eOut(P(t, S[k].at, S[k].at + 0.14));
       z = lerp(Math.log(1 + prev.lvl), Math.log(1 + S[k].lvl), e); x = S[k].x ?? E.AX; y = S[k].y ?? E.AY;
     }
     return [z, x, y];
   };
-  E.moveFast = m => m.kind === 'step' ? [[m.at, m.at + 0.14]] : m.kind === 'punch' ? [[m.at, m.at + 0.2]] : m.kind === 'whip' ? [[m.at - 0.22, m.at + 0.32]] : m.kind === 'pull' ? [[m.at - 0.2, m.at + 0.1]] : [];
+  E.moveFast = m => m.kind === 'step' ? (m.ease ? [] : [[m.at, m.at + 0.14]]) : m.kind === 'punch' ? [[m.at, m.at + 0.2]] : m.kind === 'whip' ? [[m.at - 0.22, m.at + 0.32]] : m.kind === 'pull' ? [[m.at - 0.2, m.at + 0.1]] : [];
   E.rig = t => {
     const M = E.tl.moves || []; if (!M.length) return;
     let z = 0, fx = 0, fy = 0, wsum = 0, rot = 0;

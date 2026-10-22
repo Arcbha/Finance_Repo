@@ -14,7 +14,7 @@ E.shot('MyShot', ctx => {
   let a, b;
   return {
     win: [T, N + 0.45],                                 // when this scene's layer is visible (overlap the next shot's entry)
-    keys: [[T, 478, 860, 1.0], [N, 478, 860, 1.08]],    // camera keys [t, x, y, zoom] — one deliberate move per shot
+    keys: [[T, 478, 860, 1.0], [N, 478, 860, 1.08]],    // camera keys [t, x, y, zoom] — one deliberate move per shot; zoom monotonic (never in then out — studio/CAMERA.md)
     fast: [[T, T + 0.35]],                              // spans rendered with motion blur (fast moves only)
     events: [T, at.land],                               // content events (the audit wants one every ≤ 1.5 s)
     capModes: [[T, N, 'blue']],                         // optional: caption palette while you own a full-bleed colour field

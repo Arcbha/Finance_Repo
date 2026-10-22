@@ -21,7 +21,7 @@ import argparse, hashlib, html, io, json, re, sys, time, urllib.parse, urllib.re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "studio/asset-ledger.json"
@@ -277,8 +277,15 @@ def take_photo(c, pid, filename, origin, cut, direct_url=None):
         return f"{filename or url}: already used in {used['slug']} ({used['file']})"
     ext = "png" if (im.format or "").upper() == "PNG" else "jpg"
     f = f"photo-{pid}.{ext}"
-    if ext == "jpg" and (im.format or "").upper() != "JPEG":
-        im.convert("RGB").save(c.dir / f, quality=92)
+    # EXIF orientation (crude-oil-sensex-nifty, BSE tower shown sideways): Chrome rotates by the tag, PIL doesn't, so the
+    # contact sheet and the render disagreed. Bake the rotation into the pixels and drop the tag — what contact.jpg
+    # shows is then exactly what renders. Tags can be wrong: check the photo is upright on contact.jpg.
+    orient = im.getexif().get(274, 1)
+    if orient != 1:
+        im = ImageOps.exif_transpose(im)
+        print(f"  ⚠ photo-{pid}: EXIF orientation {orient} baked into the pixels — check it is upright on contact.jpg")
+    if orient != 1 or (ext == "jpg" and (im.format or "JPEG").upper() != "JPEG"):
+        (im.convert("RGB").save(c.dir / f, quality=92) if ext == "jpg" else im.save(c.dir / f))
     else:
         (c.dir / f).write_bytes(data)
     extra = {}
@@ -436,7 +443,7 @@ def contact(c):
         y += hh
     for k, s in enumerate(tiles):
         x0, y0 = (k % cols) * tw, y + (k // cols) * (th + lab)
-        im = Image.open(c.dir / s["file"]).convert("RGBA")
+        im = ImageOps.exif_transpose(Image.open(c.dir / s["file"])).convert("RGBA")   # as the browser shows it
         im.thumbnail((tw - 24, th - 24))
         orig = next((o for o in c.sources if o["file"] == s.get("derived_from")), s)
         bg = checker(tw - 8, th - 8) if orig.get("tone") != "light" else Image.new("RGB", (tw - 8, th - 8), (13, 18, 34))

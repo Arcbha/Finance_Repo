@@ -58,7 +58,7 @@
 
   E.broll = t => {
     const B = E.tl.broll || []; if (!B.length) return;
-    if (!items.length) B.forEach(b => items.push(build(b)));
+    if (!items.length) { let n = 0; B.forEach(b => { const it = build(b); it.idx = n; n += b.images.length; items.push(it) }) }
     let focus = 0;
     for (const it of items) {
       const { b } = it, A = b.at, a0 = A[0], out = b.out;
@@ -69,6 +69,13 @@
         const at = A[Math.min(i, A.length - 1)], k = P(t, at - 0.02, at + 0.16);
         if (b.kind === 'full') {
           const nx = A[i + 1] ?? out, k2 = P(t, at - 0.03, at + 0.25), gone = i < A.length - 1 ? P(t, nx, nx + 0.2) : lift;
+          if (E.tl.camera === 'v2') {
+            // camera v2 (studio/CAMERA.md): one Ken Burns direction for the whole hold — photos alternate push-in /
+            // pull-out across the reel; the entry is a focus pull (blur + fade), never a scale snap that then reverses
+            const n = it.idx + i, d = eIO(P(t, at - 0.03, nx + 0.45)), sc = n % 2 ? lerp(1.07, 1.0, d) : lerp(1.0, 1.06, d);
+            css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 16 + gone * 12}px)`,
+              transform: `scale(${sc}) translateX(${(n % 2 ? -1 : 1) * 14 * d}px)` });
+          } else
           css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 18 + gone * 12}px)`,
             transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
           if (k2 > 0.3 && gone < 0.7) E.frame.brollFull = true;   // captions read white over a photo

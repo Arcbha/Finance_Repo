@@ -271,6 +271,37 @@ def audit(slug, video=None):
     dup = sorted({i for i in imgs if imgs.count(i) > 1})
     check("B-roll photos unique", not dup and len(imgs) <= T.get("max_broll_photos", 4), f"{len(imgs)} photo(s)" + (f" · repeated: {', '.join(dup)}" if dup else ""),
           f"≤ {T.get('max_broll_photos', 4)} photos, none twice (T9: a mix, not a slideshow)")
+    # asset orientation (crude-oil-sensex-nifty: the BSE tower rendered sideways — an EXIF orientation tag the browser
+    # obeys and the contact sheet ignored). Every photo must carry its rotation in the pixels, not in a tag.
+    from PIL import Image as _Im
+    reel_dir = ROOT / "studio/reels" / tl["slug"]
+    tagged = []
+    for i in sorted(set(imgs)):
+        try:
+            o = _Im.open(reel_dir / i).getexif().get(274, 1)
+        except Exception:
+            continue
+        if o != 1:
+            tagged.append(f"{i.split('/')[-1]} (tag {o})")
+    check("Photo orientation", not tagged, ", ".join(tagged) or f"{len(set(imgs))} photo(s) upright in pixels, no EXIF rotation",
+          "no EXIF orientation tag ≠ 1 (re-fetch with engine/assets.py, which bakes it, then check contact.jpg)")
+    # camera grammar (T11, editor 2026-10-22: "each image keeps getting in and out … robotic"): studio/CAMERA.md v2 —
+    # one zoom direction per shot (phrase steps only creep in, reset under a cut), accents ≤ 4 and ≥ 5 s apart
+    mv = tl.get("moves", [])
+    st = [m for m in mv if m["kind"] == "step"]
+    cuts_ = [x["at"]["in"] for x in tl["shots"]]
+    backs = [m["at"] for p_, m in zip(st, st[1:]) if m["lvl"] < p_["lvl"] - 1e-6 and not any(abs(m["at"] - c) < 0.5 for c in cuts_)]
+    acc = sorted(m["at"] for m in mv if m["kind"] in ("punch", "pull", "whip"))
+    tight = [b - a for a, b in zip(acc, acc[1:]) if b - a < 5]
+    okcam = tl.get("camera") == "v2" and not backs and len(acc) <= 4 and not tight
+    check("Camera grammar", okcam, f"{'v2' if tl.get('camera') == 'v2' else 'v1 (set shotlist.camera: \"v2\")'} · {len(acc)} accent(s)" + (f" · zoom-outs mid-shot at {', '.join(f'{x:.1f}s' for x in backs)}" if backs else "") + (" · accents < 5 s apart" if tight else ""),
+          "camera v2: one zoom direction per shot, ≤ 4 accents ≥ 5 s apart (studio/CAMERA.md)")
+    # subtitle cadence (T12: word-by-word reveal "gives a nausea"): distinct reveal moments per second of voice
+    if tl.get("captionStyle") == "play" and caps_ if (caps_ := tl.get("captions", [])) else False:
+        reveals = len({round(w["at"], 2) for c in caps_ for w in c.get("words", [])})
+        rate = reveals / max(1.0, tl["voiceEnd"])
+        check("Subtitle cadence", rate <= T.get("max_reveals_per_s", 1.6), f"{rate:.2f} reveals/s ({reveals} over {tl['voiceEnd']:.1f}s)",
+              f"≤ {T.get('max_reveals_per_s', 1.6)} reveals/s — sense groups, not word by word (T12)")
     # signature shot (T9, editor 2026-10-22): the reel's own signature returns — ≥2 appearances, not back to back, 4–9 s in all
     sig = tl.get("signature")
     sig = sig.get("id") if isinstance(sig, dict) else sig
