@@ -56,10 +56,13 @@
     build(c, i, el) {
       const right = i % 2 === 1, toks = c.words || [];
       const box = E.el(`<div style="position:absolute;${right ? 'right:0;text-align:right' : 'left:0;text-align:left'};bottom:46px;max-width:817px;line-height:1.14;letter-spacing:-.022em"></div>`);
+      // over a full-frame photo the cue sits on a dark glaze plate that grows with the words (never empty)
+      const plate = E.el(`<div style="position:absolute;left:0;top:-14px;bottom:-44px;width:0;border-radius:14px;background:rgba(24,12,6,.66);box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0"></div>`);
+      box.appendChild(plate);
       const spans = toks.map(w => {
         const s = document.createElement('span');
         s.textContent = w.t + (w.sp ? ' ' : '');
-        s.style.cssText = `display:inline-block;white-space:pre;font-size:${w.k ? 62 : 52}px;font-weight:${w.k ? 650 : 600};opacity:0`;
+        s.style.cssText = `position:relative;display:inline-block;white-space:pre;font-size:${w.k ? 62 : 52}px;font-weight:${w.k ? 650 : 600};opacity:0`;
         box.appendChild(s); return s;
       });
       const heat = E.el(`<div style="position:absolute;left:0;bottom:-12px;height:4px;width:0;border-radius:2px"></div>`);
@@ -84,6 +87,8 @@
         const cold = light ? `rgba(${E.T.inkRGB},.22)` : 'rgba(255,255,255,.32)';
         const left = spans.length ? Math.min(...spans.map(s => s.offsetLeft)) : 0;
         E.css(heat, { left: left + 'px', width: Math.max(0, reach - left) + 'px', background: `linear-gradient(90deg, ${cold}, rgba(${E.T.accentRGB},.95))`, boxShadow: `0 0 12px rgba(${E.T.accentRGB},.55)` });
+        const bf = Math.min(1, Number(E.frame.brollFull) || 0);
+        E.css(plate, { left: (left - 24) + 'px', width: Math.max(0, reach - left + 48) + 'px', opacity: reach > 0 ? bf.toFixed(3) : 0 });
         const rc = light ? `rgba(${E.T.inkRGB},.30)` : 'rgba(255,255,255,.40)';
         E.css(rail, {
           opacity: (E.eOut(E.P(t, t0 - 0.1, t0 + 0.3)) * 0.9).toFixed(3),

@@ -16,7 +16,7 @@
    ],
    "licence": "screenshot of the cited article (editorial use)",
    "sha256": "d8bd5d0582503c0921beeafb4035969d112cb2e98008797f559dfb30e367210b",
-   "fetched": "2026-10-22T12:38:20+00:00"
+   "fetched": "2026-10-22T12:54:41+00:00"
   },
   {
    "file": "photo-interior.jpg",
@@ -31,7 +31,7 @@
    "licence": "press / editorial use — check the source page",
    "author": "",
    "sha256": "a09a87fa0eba2ec964c7bbd1bfc0433008911a60fcdf8dd50897d6a7b8de3655",
-   "fetched": "2026-10-22T12:38:20+00:00"
+   "fetched": "2026-10-22T12:54:42+00:00"
   },
   {
    "file": "photo-gas.jpg",
@@ -46,7 +46,7 @@
    "licence": "press / editorial use — check the source page",
    "author": "",
    "sha256": "06f3bedda2ab2c056275586502e714bcebcce00f405231a673cadd959e5659d2",
-   "fetched": "2026-10-22T12:38:24+00:00"
+   "fetched": "2026-10-22T12:54:42+00:00"
   },
   {
    "file": "photo-plant.jpg",
@@ -61,7 +61,22 @@
    "licence": "press / editorial use — check the source page",
    "author": "",
    "sha256": "8b5d98b5e0183f2c3f2e41719debb7d01dbdaa6bb1b827d251feb74a2da66082",
-   "fetched": "2026-10-22T12:38:24+00:00"
+   "fetched": "2026-10-22T12:54:43+00:00"
+  },
+  {
+   "file": "photo-bathware.jpg",
+   "kind": "photo",
+   "id": "bathware",
+   "width": 3072,
+   "height": 2047,
+   "phash": "fcfcfcfcdcf4c416",
+   "source_url": "https://cdn.varmora.com/payload-media/responsive/bathware-product-category-3072x2047.webp",
+   "page_url": "https://cdn.varmora.com/payload-media/responsive/bathware-product-category-3072x2047.webp",
+   "origin": "direct: https://cdn.varmora.com/payload-media/responsive/bathware-product-category-3072x2047.webp",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "061a993ff3cfc63d0f8345f96756ada62ae92f2f17245a3c784d05eb84c9c874",
+   "fetched": "2026-10-22T12:54:43+00:00"
   }
  ],
  "failed": []

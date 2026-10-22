@@ -35,7 +35,7 @@ E.shot('SampleBoard', ctx => {
     win: [T, N + 0.45],
     keys: [[T, 478, 800, 1.0], [N, 478, 800, 1.045]],
     fast: [],
-    events: [T, NF, NE, FL, FL + 0.6, LE, ROW, ...PS, ...PE],
+    events: [T, NF, NE, FL, FL + 0.9, Math.max(FL + 0.45, LE - 0.95), LE, ROW, ...PS, ...PE],
     build() {
       title = E.el(`<div class="abs lbl" style="left:94px;top:330px;white-space:nowrap"></div>`);
       slots = PS.map((_, i) => E.el(`<div class="abs" style="left:${XS[i]}px;top:${YS[1]}px;width:${SZ}px;height:${SZ}px;border-radius:14px;border:3px dashed rgba(var(--inkRGB),.22)"></div>`));
@@ -56,8 +56,12 @@ E.shot('SampleBoard', ctx => {
         el.querySelector('.sb').textContent = back ? q.sub[1] : q.sub[0];
         // front: the one-day move (the stock's was just said, so it settles fast; the benchmark counts to its word)
         const kd = i === 0 ? E.eOut(E.P(t, T + 0.1, T + 0.5)) : E.eOut(E.P(t, NF + 0.1, NE));
-        const ks = i === 0 ? E.eOut(E.P(t, FL + 0.3, LE)) : E.eOut(E.P(t, FL + 0.4, FL + 0.9));
+        // back: the stock's since-listing move counts over its spoken figure and settles exactly on LE; it stays hidden
+        // until its count starts (no '0.0%' standing after the flip); the benchmark settles before the stock's count
+        const S0 = Math.max(FL + 0.45, LE - 0.95);
+        const ks = i === 0 ? (t >= LE ? 1 : E.eOut(E.P(t, S0, LE))) : (t >= FL + 0.9 ? 1 : E.eOut(E.P(t, FL + 0.4, FL + 0.9)));
         paint(el, back ? q.since : q.day, back ? ks : kd);
+        el.querySelector('.v').style.opacity = back && i === 0 ? E.eOut(E.P(t, S0 - 0.12, S0 + 0.12)).toFixed(3) : 1;
         const sx = Math.abs(Math.cos(Math.PI * f));
         el.style.transform = `${el.style.transform || ''}`.replace(/scaleX\([^)]*\)/, '') + ` scaleX(${sx.toFixed(3)})`;
       });

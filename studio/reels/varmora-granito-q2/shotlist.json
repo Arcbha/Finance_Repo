@@ -1,43 +1,258 @@
-{ "slug": "varmora-granito-q2",
-  "theme": "ember",
-  "background": "glaze-floor",
-  "camera": "v2",
-  "signature": "RollerKiln",
-  "captions": { "style": "play", "camera": "phrase", "rotation": ["kiln"], "cues": { "2": "wipe", "4": "wipe", "12": "serif" } },
-  "moves": [
-    { "kind": "pull", "at": "word:Q2", "amt": 0.14, "dur": 1.3 },
-    { "kind": "whip", "at": "word:as", "amt": 0.25 },
-    { "kind": "punch", "at": "word:too", "amt": 0.07 }
+{
+ "slug": "varmora-granito-q2",
+ "theme": "ember",
+ "background": "glaze-floor",
+ "camera": "v2",
+ "signature": "RollerKiln",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "kiln"
   ],
-  "broll": [
-    { "kind": "full", "at": "word:quarter", "out": "word:In-0.05", "images": ["assets/photo-interior.jpg"], "tone": "color", "name": "Varmora Granito", "role": "Tiles · listed 29 Sep" },
-    { "kind": "full", "at": ["word:Morbi's+0.25", "word:restarted"], "out": "word:Q2-0.05", "images": ["assets/photo-gas.jpg", "assets/photo-plant.jpg"], "tone": "color" }
-  ],
-  "novelty": [
-    { "id": "roller-kiln", "kind": "shot", "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; cold: burners gutter out and the line coasts to a stop; return: burners re-ignite left→right and fired tiles drop onto a pallet stack that climbs past last year's dashed stack as the profit counts" },
-    { "id": "caption-kiln", "kind": "caption", "what": "kiln-cooling subtitle: sense groups roll in from the left along a conveyor of turning roller dots, arrive burnt-orange hot and cool to ink in ~0.8 s; a heat line under the words is hot at the newest word, cooled behind; the feeling word keeps some heat" },
-    { "id": "glaze-floor", "kind": "background", "what": "large-format vitrified-tile floor from above: hairline grout, faint marble veins, slow diagonal drift, a broad specular sheen raking across the glaze every 9 s" },
-    { "id": "tile-hook", "kind": "shot", "what": "hook figure fired onto a tile: a glazed slab rolls in on rollers still glowing from the kiln, the figure climbs from the first second and lands on its word, a gloss sweep crosses as it cools" },
-    { "id": "sample-board", "kind": "shot", "what": "price verdict + sector as a showroom sample board: stock and benchmark tiles flip from the one-day move to the since-listing move, peers drop into dashed slots; glaze tinted by the move" },
-    { "id": "laser-level", "kind": "shot", "what": "open-loop payoff as a tiler's laser level set at the IPO price: the beam fires across the column above the stock's close and the gap shades in" }
-  ],
-  "shots": [
-    { "type": "TileHook", "props": { "value": "figures:Q2_PAT_GROWTH", "label": "Varmora Granito · Q2 profit", "sub": "year on year" },
-      "anchors": { "in": "t:0", "value": "word:206", "valueEnd": "end:percent#1" } },
-    { "type": "RollerKiln", "props": { "state": "cold", "label": "Morbi · roller kiln", "status": ["FIRING", "GAS CUT"] },
-      "anchors": { "in": "word:In", "cue": "word:gas", "turn": "word:shut" } },
-    { "type": "RollerKiln", "props": { "state": "relit", "label": "Morbi · roller kiln", "status": ["FIRING", "GAS CUT"], "value": "figures:Q2_PAT", "valueLabel": "Q2 profit", "prevLabel": "a year ago" },
-      "anchors": { "in": "word:Q2", "cue": "word:Q2", "turn": "word:Q2+0.1", "value": "word:44", "valueEnd": "end:crore#1", "prev": "word:from" } },
-    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline.png", "highlight": [48, 46, 1236, 82], "tags": ["Mint · 22 Oct", "Thursday"], "source": "Mint · 22 Oct 2026" },
-      "anchors": { "in": "word:Thursday", "tags": ["word:Thursday+0.2", "word:Varmora"], "highlight": "word:rose" } },
-    { "type": "SampleBoard", "props": {
-        "titles": ["One session · 22 Oct", "Since listing · 29 Sep"],
-        "pair": [ { "label": "Varmora", "day": "prices:VARMORA_THU", "since": "prices:VARMORA", "sub": ["Thursday", "Since 29 Sep"] },
-                  { "label": "Nifty 50", "day": "prices:NIFTY_THU", "since": "prices:^NSEI", "sub": ["Thursday", "Since 29 Sep"] } ],
-        "peers": [ { "label": "Kajaria", "value": "prices:KAJARIACER", "sub": "Tiles · since 29 Sep" },
-                   { "label": "Somany", "value": "prices:SOMANYCERA", "sub": "Tiles · since 29 Sep" } ] },
-      "anchors": { "in": "word:as", "nifty": "word:Nifty", "niftyEnd": "end:day", "flip": "word:Since", "listingEnd": "end:percent#1", "row": "word:makers-0.32", "peers": ["word:Kajaria", "word:Somany"], "peersEnd": ["end:percent#2", "word:10+0.66"] } },
-    { "type": "IssueLine", "props": { "price": "prices:VARMORA", "level": "figures:IPO_PRICE", "label": "IPO price", "priceLabel": "Varmora", "priceSub": "Close · 22 Oct" },
-      "anchors": { "in": "word:line-0.26", "line": "word:line", "clear": "word:clear", "value": "word:148", "valueEnd": "end:148" } },
-    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:rupees+0.05" } }
-  ] }
+  "cues": {
+   "2": "wipe",
+   "4": "wipe",
+   "12": "serif"
+  }
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:Q2+0.1",
+   "amt": 0.06
+  },
+  {
+   "kind": "whip",
+   "at": "word:as",
+   "amt": 0.25
+  },
+  {
+   "kind": "pull",
+   "at": "word:line-0.26",
+   "amt": 0.14,
+   "dur": 1.3
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "word:quarter",
+    "word:IPO"
+   ],
+   "out": "word:In-0.05",
+   "images": [
+    "assets/photo-interior.jpg",
+    "assets/photo-bathware.jpg"
+   ],
+   "tone": "color",
+   "name": "Varmora Granito",
+   "role": "Tiles & bathware · listed 29 Sep"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Morbi's+0.25",
+    "word:restarted"
+   ],
+   "out": "word:Q2-0.05",
+   "images": [
+    "assets/photo-gas.jpg",
+    "assets/photo-plant.jpg"
+   ],
+   "tone": "color"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "roller-kiln",
+   "kind": "shot",
+   "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial in the margin, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; early: the burners gutter out and the line coasts to a stop; return (payoff): the kiln fires again left→right while a tiler's laser level is set at the IPO price above it, the stock's close on a tile below and the gap shading in"
+  },
+  {
+   "id": "caption-kiln",
+   "kind": "caption",
+   "what": "kiln-cooling subtitle: sense groups roll in from the left along a conveyor of turning roller dots, arrive burnt-orange hot and cool to ink in ~0.8 s; a heat line under the words is hot at the newest word, cooled behind; the feeling word keeps some heat"
+  },
+  {
+   "id": "glaze-floor",
+   "kind": "background",
+   "what": "large-format vitrified-tile floor from above: hairline grout, faint marble veins, slow diagonal drift, a broad specular sheen raking across the glaze every 9 s"
+  },
+  {
+   "id": "tile-hook",
+   "kind": "shot",
+   "what": "hook figure fired onto a tile: a glazed slab rolls in on rollers still glowing from the kiln, the figure climbs from the first second and lands on its word, a gloss sweep crosses as it cools"
+  },
+  {
+   "id": "sample-board",
+   "kind": "shot",
+   "what": "price verdict + sector as a showroom sample board: stock and benchmark tiles flip from the one-day move to the since-listing move, peers drop into dashed slots; glaze tinted by the move"
+  },
+  {
+   "id": "pallet-stack",
+   "kind": "shot",
+   "what": "quarter profit as fired tiles dropping onto a pallet; the stack finishes as the figure lands and stands past last year's dashed stack, a gloss pass runs up it"
+  }
+ ],
+ "shots": [
+  {
+   "type": "TileHook",
+   "props": {
+    "value": "figures:Q2_PAT_GROWTH",
+    "label": "Varmora Granito · Q2 profit",
+    "sub": "year on year"
+   },
+   "anchors": {
+    "in": "t:0",
+    "value": "word:206",
+    "valueEnd": "end:percent#1"
+   }
+  },
+  {
+   "type": "RollerKiln",
+   "props": {
+    "state": "cold",
+    "label": "Morbi · roller kiln",
+    "status": [
+     "FIRING",
+     "GAS CUT"
+    ]
+   },
+   "anchors": {
+    "in": "word:In",
+    "cue": "word:gas",
+    "turn": "word:shut"
+   }
+  },
+  {
+   "type": "PalletStack",
+   "props": {
+    "value": "figures:Q2_PAT",
+    "label": "Q2 profit",
+    "prevLabel": "a year ago"
+   },
+   "anchors": {
+    "in": "word:Then",
+    "value": "word:44",
+    "valueEnd": "end:crore#1",
+    "prev": "word:from"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1236,
+     82
+    ],
+    "tags": [
+     "Mint · 22 Oct",
+     "Thursday"
+    ],
+    "source": "Mint · 22 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Thursday",
+    "tags": [
+     "word:Thursday+0.2",
+     "word:Varmora"
+    ],
+    "highlight": "word:rose"
+   }
+  },
+  {
+   "type": "SampleBoard",
+   "props": {
+    "titles": [
+     "One session · 22 Oct",
+     "Since listing · 29 Sep"
+    ],
+    "pair": [
+     {
+      "label": "Varmora",
+      "day": "prices:VARMORA_THU",
+      "since": "prices:VARMORA",
+      "sub": [
+       "Thursday",
+       "Since 29 Sep"
+      ]
+     },
+     {
+      "label": "Nifty 50",
+      "day": "prices:NIFTY_THU",
+      "since": "prices:^NSEI",
+      "sub": [
+       "Thursday",
+       "Since 29 Sep"
+      ]
+     }
+    ],
+    "peers": [
+     {
+      "label": "Kajaria",
+      "value": "prices:KAJARIACER",
+      "sub": "Tiles · since 29 Sep"
+     },
+     {
+      "label": "Somany",
+      "value": "prices:SOMANYCERA",
+      "sub": "Tiles · since 29 Sep"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:as",
+    "nifty": "word:Nifty",
+    "niftyEnd": "end:day",
+    "flip": "word:Since",
+    "listingEnd": "end:percent#1",
+    "row": "word:makers-0.32",
+    "peers": [
+     "word:Kajaria",
+     "word:Somany"
+    ],
+    "peersEnd": [
+     "end:percent#2",
+     "word:10+0.66"
+    ]
+   }
+  },
+  {
+   "type": "RollerKiln",
+   "props": {
+    "state": "relit",
+    "label": "Morbi · roller kiln",
+    "status": [
+     "FIRING",
+     "GAS CUT"
+    ],
+    "level": "figures:IPO_PRICE",
+    "price": "prices:VARMORA",
+    "levelLabel": "IPO price",
+    "priceLabel": "Varmora",
+    "priceSub": "Close · 22 Oct"
+   },
+   "anchors": {
+    "in": "word:line-0.26",
+    "cue": "word:line",
+    "turn": "word:line-0.2",
+    "clear": "word:clear",
+    "value": "word:148",
+    "valueEnd": "end:148"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:rupees+0.05"
+   }
+  }
+ ]
+}

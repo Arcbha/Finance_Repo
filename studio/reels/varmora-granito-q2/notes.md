@@ -11,18 +11,19 @@
 - Camera punch on THE word, held (CAMERA.md tiers; T11): punch on "too", pull-reveal on the kiln return, whip on Headline→Board. 3 accents, ≥5 s apart.
 - Oversized figure / one hero per frame → TileHook's +206% fills the tile (F22, F3).
 
-## Shot plan (estimated timings)
+## Shot plan (estimated timings) — rev 2 after audit (signature adjacency, event gap, kiln layout)
 | line | shot |
 |---|---|
-| Varmora Granito's profit jumped 206% last quarter. | TileHook — glazed tile slides in on rollers, +206% counts to the end of "percent" (0–3.7) |
-| The stock trades below its IPO price. | B-roll full: Varmora product interior (3.7–7.5) |
-| In March, a gas shock shut Morbi's tile plants. | RollerKiln cold (7.5–9.4) → B-roll pair: gas cylinders @Morbi's |
-| Then they restarted. | B-roll pair 2nd photo: Morbi loading bay @restarted (→12.6) |
-| Q2 profit: ₹44 Cr, from ₹14.4 Cr a year ago. | RollerKiln relit + pallet stack vs last year's dashed stack (12.6–16.7) |
-| Thursday, Varmora rose 1.7% | HeadlineProof (Mint headline, highlight on "rose") |
-| as the Nifty fell a third day. Since listing: down 11%. Tile makers too: Kajaria down 3%, Somany 10%. | SampleBoard — 2×2 showroom tiles: Varmora/Nifty Thursday, flip to since-listing, Kajaria + Somany drop in (T13) |
-| The line to clear: ₹148. | IssueLine — laser level at the IPO price, today's close below, gap shaded (payoff of the hook's open loop) |
+| Varmora Granito's profit jumped 206% last quarter. | TileHook — +206% lands at end of "percent" (0–3.5) |
+| The stock trades below its IPO price. | B-roll pair: Varmora interior @quarter, Varmora bathware @IPO (3.5–7.5) |
+| In March, a gas shock shut Morbi's tile plants. | RollerKiln cold (7.5) — burners gutter out on "shut" → B-roll gas cylinders @Morbi's |
+| Then they restarted. | B-roll 2nd photo: Morbi loading bay @restarted (over PalletStack's entry) |
+| Q2 profit: ₹44 Cr, from ₹14.4 Cr a year ago. | PalletStack — tiles drop onto a pallet past last year's dashed stack (punch on Q2) |
+| Thursday, Varmora rose 1.7% | HeadlineProof |
+| as the Nifty fell a third day … Kajaria down 3%, Somany 10%. | SampleBoard (whip in); since-listing count runs over "down 11%", settles on its end |
+| The line to clear: ₹148. | RollerKiln RETURN (pull reveal): kiln fires again below, laser level at the IPO price, close ₹135.12 under it, gap shades |
 | — | EndBrand |
+Signature: 7.5–11.1 s + 29.1–31.1 s ≈ 5.6 s, three shot types between. B-roll 21.1%, 4 photos.
 
 ## Numbers spoken → source (two each)
 - 206% (Q2 PAT YoY, ₹440 mn vs ₹144 mn): company press release (NSE filing 19 Oct) · Mint 22 Oct · univest.in (205.7%) → prices.json figures.Q2_PAT_GROWTH
@@ -45,9 +46,10 @@
 - headline.png — livemint.com article (Playwright crop)
 - photo-interior.jpg — https://cdn.varmora.com/payload-media/responsive/pigmenta-maroon-3072x2047.webp (Varmora product shot)
 - photo-gas.jpg — https://cms.thewire.in/wp-content/uploads/2026/03/PTI03_10_2026_000423B.jpg (PTI)
+- photo-bathware.jpg — https://cdn.varmora.com/payload-media/responsive/bathware-product-category-3072x2047.webp (Varmora product shot)
 - photo-plant.jpg — https://www.aljazeera.com/wp-content/uploads/2026/04/SUM_8809-1776682488.jpg (Al Jazeera, Morbi)
 - No logo: Wikipedia has no page; varmora.com serves no SVG/≥800px mark. Not needed by any shot.
 - All four upright on assets/contact.jpg; EXIF orientation 1/none (T14).
 
 ## Reel-local code (learner: promote if published)
-shots/TileHook.js · shots/RollerKiln.js · shots/SampleBoard.js · shots/IssueLine.js · shots/look.js (background `glaze-floor`, caption `kiln`).
+shots/TileHook.js · shots/RollerKiln.js · shots/PalletStack.js · shots/SampleBoard.js · shots/look.js (background `glaze-floor`, caption `kiln`).

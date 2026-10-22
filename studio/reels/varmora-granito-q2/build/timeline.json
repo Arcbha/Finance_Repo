@@ -113,37 +113,17 @@
   {
    "kind": "step",
    "at": 11.073,
-   "amt": 0.015,
-   "lvl": 0.015,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "pull",
-   "at": 12.631,
-   "amt": 0.14,
-   "dur": 1.3,
-   "from": 7.522
-  },
-  {
-   "kind": "step",
-   "at": 12.631,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
    "ease": 0.45
   },
   {
-   "kind": "step",
-   "at": 14.305,
-   "amt": 0.015,
-   "lvl": 0.015,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
+   "kind": "punch",
+   "at": 12.731,
+   "amt": 0.06,
+   "dur": 0.9,
+   "rel": 16.695
   },
   {
    "kind": "step",
@@ -188,11 +168,21 @@
    "y": 900
   },
   {
-   "kind": "punch",
-   "at": 24.932,
-   "amt": 0.07,
-   "dur": 0.9,
-   "rel": 29.108
+   "kind": "step",
+   "at": 25.511,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "pull",
+   "at": 29.108,
+   "amt": 0.14,
+   "dur": 1.3,
+   "from": 19.122
   },
   {
    "kind": "step",
@@ -207,15 +197,17 @@
   {
    "kind": "full",
    "at": [
-    3.489
+    3.489,
+    6.172
    ],
    "out": 7.472,
    "images": [
-    "assets/photo-interior.jpg"
+    "assets/photo-interior.jpg",
+    "assets/photo-bathware.jpg"
    ],
    "tone": "color",
    "name": "Varmora Granito",
-   "role": "Tiles · listed 29 Sep"
+   "role": "Tiles & bathware · listed 29 Sep"
   },
   {
    "kind": "full",
@@ -232,13 +224,13 @@
   }
  ],
  "localShots": [
-  "IssueLine",
+  "PalletStack",
   "RollerKiln",
   "SampleBoard",
   "TileHook"
  ],
  "localFiles": [
-  "IssueLine",
+  "PalletStack",
   "RollerKiln",
   "SampleBoard",
   "TileHook",
@@ -249,7 +241,7 @@
   {
    "id": "roller-kiln",
    "kind": "shot",
-   "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; cold: burners gutter out and the line coasts to a stop; return: burners re-ignite left→right and fired tiles drop onto a pallet stack that climbs past last year's dashed stack as the profit counts"
+   "what": "signature: a Morbi roller kiln in cross-section — gas main + pressure dial in the margin, blue-cored burners above and below turning rollers, tiles glowing through the fire zone; early: the burners gutter out and the line coasts to a stop; return (payoff): the kiln fires again left→right while a tiler's laser level is set at the IPO price above it, the stock's close on a tile below and the gap shading in"
   },
   {
    "id": "caption-kiln",
@@ -272,9 +264,9 @@
    "what": "price verdict + sector as a showroom sample board: stock and benchmark tiles flip from the one-day move to the since-listing move, peers drop into dashed slots; glaze tinted by the move"
   },
   {
-   "id": "laser-level",
+   "id": "pallet-stack",
    "kind": "shot",
-   "what": "open-loop payoff as a tiler's laser level set at the IPO price: the beam fires across the column above the stock's close and the gap shades in"
+   "what": "quarter profit as fired tiles dropping onto a pallet; the stack finishes as the figure lands and stands past last year's dashed stack, a gloss pass runs up it"
   }
  ],
  "signature": "RollerKiln",
@@ -322,15 +314,9 @@
    }
   },
   {
-   "type": "RollerKiln",
+   "type": "PalletStack",
    "in": null,
    "props": {
-    "state": "relit",
-    "label": "Morbi · roller kiln",
-    "status": [
-     "FIRING",
-     "GAS CUT"
-    ],
     "value": {
      "value": 44,
      "prev": 14.4,
@@ -346,13 +332,11 @@
      "change": 205.5556,
      "pts": 29.6
     },
-    "valueLabel": "Q2 profit",
+    "label": "Q2 profit",
     "prevLabel": "a year ago"
    },
    "at": {
-    "in": 12.631,
-    "cue": 12.631,
-    "turn": 12.731,
+    "in": 11.073,
     "value": 13.401,
     "valueEnd": 14.044,
     "prev": 14.305
@@ -493,18 +477,15 @@
    }
   },
   {
-   "type": "IssueLine",
+   "type": "RollerKiln",
    "in": null,
    "props": {
-    "price": {
-     "symbol": "Varmora Granito",
-     "first": 152.19,
-     "last": 135.12,
-     "firstDate": "2026-09-29",
-     "lastDate": "2026-10-22",
-     "pct": -11.2162,
-     "currency": "INR"
-    },
+    "state": "relit",
+    "label": "Morbi · roller kiln",
+    "status": [
+     "FIRING",
+     "GAS CUT"
+    ],
     "level": {
      "value": 148,
      "unit": "",
@@ -516,13 +497,23 @@
       "https://groww.in/blog/varmora-granito-shares-list-at-4-7-percent-premium-on-nse"
      ]
     },
-    "label": "IPO price",
+    "price": {
+     "symbol": "Varmora Granito",
+     "first": 152.19,
+     "last": 135.12,
+     "firstDate": "2026-09-29",
+     "lastDate": "2026-10-22",
+     "pct": -11.2162,
+     "currency": "INR"
+    },
+    "levelLabel": "IPO price",
     "priceLabel": "Varmora",
     "priceSub": "Close · 22 Oct"
    },
    "at": {
     "in": 29.108,
-    "line": 29.368,
+    "cue": 29.368,
+    "turn": 29.168,
     "clear": 29.886,
     "value": 30.398,
     "valueEnd": 30.625
