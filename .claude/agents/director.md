@@ -31,6 +31,12 @@ Explain the angle, the visual idea and the signature moment in `notes.md` in 3 l
 - **moves**: stage camera — `punch` on the word that carries a line, `whip` across a shot change the script turns on, one `pull` for a reveal, `push` for a slow build. ≤8; a move on every line is noise.
 - **Variants.** When the caller asks for a variant with a brief (e.g. "subtitle-led", "camera-led"), the brief is the constraint and the creative choices inside it are yours: angle, shot order, look, signature moment. Variants of one story must look clearly different from each other, not re-coloured copies. You may re-mark `*emphasis*` and re-word a line in script.md if the variant needs it, as long as every spoken number stays the same and `python3 engine/script_check.py <slug>` passes; then re-run `npm run vo -- <slug> --studio --estimate`.
 
+## Before any visuals — Netflix, not Discovery (T17, `studio/NETFLIX.md`, read it once)
+A world, not a canvas: full-bleed, deep light, a palette graded for THIS story and unlike the last 3 reels (no cream /
+beige / paper twice in three). The signature is a full-frame set piece you'd pause on, not a diagram on paper; the
+signature subtitle is title design that lives in the scene. Data cards are props inside the world. The audit measures
+it on the render (cinema ≥ 1.75, ≤ 50 % flat-canvas seconds, signature cinema ≥ 2.2, ground Δ ≥ 25).
+
 ## Before any script — stakes (T15, `studio/HOOKS.md`, read it once)
 These are stories for a retail investor's money, not slides. From the screenshot, find the viewer's STAKE and the one
 QUESTION the reel answers (FOMO · fear · thriller · advice-as-question · contrast). Write them as the first two lines

@@ -1,6 +1,6 @@
 {
  "slug": "ai-credit-spreads",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -122,6 +122,24 @@
    "pass": true,
    "observed": "textures/background differ from crude-oil-sensex-nifty",
    "target": "no texture or background reused from the previous reel"
+  },
+  {
+   "check": "Cinematic (Netflix, not Discovery)",
+   "pass": false,
+   "observed": "cinema 1.39 · depth 59 · colour 0.20 · 71% of seconds are a flat canvas with cards",
+   "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
+  },
+  {
+   "check": "Look differs from the last 3 reels",
+   "pass": false,
+   "observed": "varmora-granito-q2 Δ14, crude-oil-sensex-nifty Δ77",
+   "target": "mean frame colour ≥ 25 away from each of the last 3 reels (beige after beige reads as one reel)"
+  },
+  {
+   "check": "Signature is a set piece",
+   "pass": false,
+   "observed": "signature cinema 0.65 (reel 1.39)",
+   "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
    "check": "Creativity (no stagnation)",

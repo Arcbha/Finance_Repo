@@ -46,5 +46,9 @@
  "signature_min_s": 4,
  "signature_max_s": 9,
  "min_own_caption_share": 0.6,
- "max_reveals_per_s": 1.6
+ "max_reveals_per_s": 1.6,
+ "min_cinema": 1.75,
+ "max_slide_share": 0.5,
+ "min_ground_distance": 25,
+ "min_signature_cinema": 2.2
 }

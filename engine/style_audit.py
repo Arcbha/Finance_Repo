@@ -377,6 +377,53 @@ def audit(slug, video=None):
         led["devices"] = [d for d in led["devices"] if d["reel"] != tl["slug"] or d["id"] in taken and taken[d["id"]] != tl["slug"]] + \
             [{"id": n["id"], "kind": n.get("kind", "shot"), "reel": tl["slug"], "what": n.get("what", "")} for n in nov]
         led_p.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+    # Netflix vs Discovery (T17, studio/NETFLIX.md — editor 2026-10-23: "the beige background is similar to last time …
+    # it didn't look like Netflix vs Discovery"). Measured on the rendered frames, 1 per second, 108×192:
+    #   flat  = share of the frame within ±14 of its median colour (a canvas with cards floating on it)
+    #   depth = p10–p90 luminance spread (deep shadow + light, not evenly lit)
+    #   sat   = mean saturation (a graded palette, not paper)
+    #   cinema = depth/90 + sat/0.45 + (1 − share of seconds that are > 55 % flat) — calibrated on the editor's verdicts:
+    #   bajaj 3.2 · spacex 2.3 · crude 2.3 vs ai-credit-spreads (beige) 1.4 · jio-ipo ("discovery mode") 1.1
+    def cine(path, t0=None, t1=None):
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", "fps=1,scale=108:192", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                             capture_output=True).stdout
+        F = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108, 3).astype(float)[:, 8:]
+        if t0 is not None:
+            F = F[int(t0):max(int(t0) + 1, int(t1))]
+        if not len(F):
+            return None
+        flat = np.array([(np.abs(f - np.median(f.reshape(-1, 3), 0)).max(2) < 14).mean() for f in F])
+        L = F @ [0.299, 0.587, 0.114]
+        depth = float(np.mean([np.percentile(x, 90) - np.percentile(x, 10) for x in L]))
+        sat = float(np.mean((F.max(3) - F.min(3)) / (F.max(3) + 1e-3)))
+        slide = float((flat > 0.55).mean())
+        return {"depth": depth, "sat": sat, "slide": slide, "cinema": depth / 90 + sat / 0.45 + (1 - slide), "col": F.reshape(-1, 3).mean(0)}
+    mp4_ = ROOT / "studio/reels" / tl["slug"] / "renders" / f"{tl['slug']}.mp4"
+    cm = cine(mp4_) if mp4_.exists() else None
+    if cm:
+        check("Cinematic (Netflix, not Discovery)", cm["cinema"] >= T.get("min_cinema", 1.75) and cm["slide"] <= T.get("max_slide_share", 0.5),
+              f"cinema {cm['cinema']:.2f} · depth {cm['depth']:.0f} · colour {cm['sat']:.2f} · {cm['slide']:.0%} of seconds are a flat canvas with cards",
+              f"cinema ≥ {T.get('min_cinema', 1.75)} and ≤ {T.get('max_slide_share', 0.5):.0%} slide-like seconds (studio/NETFLIX.md)")
+        prev3 = []
+        for f in others[-3:]:
+            m4 = f.parent.parent / "renders" / f"{f.parent.parent.name}.mp4"
+            if m4.exists() and m4.stat().st_size > 10000:
+                c3 = cine(m4)
+                if c3:
+                    prev3.append((f.parent.parent.name, float(np.linalg.norm(c3["col"] - cm["col"]))))
+        same = [(n, d) for n, d in prev3 if d < T.get("min_ground_distance", 25)]
+        check("Look differs from the last 3 reels", not same, ", ".join(f"{n} Δ{d:.0f}" for n, d in prev3) or "no earlier renders",
+              f"mean frame colour ≥ {T.get('min_ground_distance', 25)} away from each of the last 3 reels (beige after beige reads as one reel)")
+        sg = tl.get("signature")
+        sg = sg.get("id") if isinstance(sg, dict) else sg
+        hs = [k for k, x in enumerate(tl["shots"]) if sg and (x["type"] == sg or (x.get("props") or {}).get("texture") == sg)]
+        if hs:
+            ins2 = [x["at"]["in"] for x in tl["shots"]] + [tl["duration"]]
+            sc_ = [cine(mp4_, ins2[k] + 0.4, ins2[k + 1]) for k in hs]
+            sc_ = [x for x in sc_ if x]
+            sv = float(np.mean([x["cinema"] for x in sc_])) if sc_ else 0
+            check("Signature is a set piece", sv >= T.get("min_signature_cinema", 2.2), f"signature cinema {sv:.2f} (reel {cm['cinema']:.2f})",
+                  f"the signature's own frames score ≥ {T.get('min_signature_cinema', 2.2)} — a full-frame world with depth, not a diagram on paper")
     # creativity stagnation: how much of the reel is the studio's stock cards vs shots written for it, and which
     # stock cards keep coming back reel after reel (HeadlineProof / EndBrand are house staples and don't count)
     loc = set(tl.get("localShots", []))
