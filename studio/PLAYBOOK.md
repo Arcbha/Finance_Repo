@@ -49,6 +49,8 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 - T17 Netflix, not Discovery — measured (ai-credit-spreads, 2026-10-23: "the beige background is similar to last time … signature shot and signature subtitle were not that enticing … didn't look like Netflix vs Discovery"). Spec `studio/NETFLIX.md`: a world, not a canvas (≤ 50 % flat-canvas seconds), deep light and a graded palette (cinema ≥ 1.75), a new ground every reel (Δ ≥ 25 from the last 3), the signature a full-frame set piece (cinema ≥ 2.2), the subtitle as title design. Audit: "Cinematic", "Look differs", "Signature is a set piece".
 
+- T18 End card and name tags read on any world (ai-credit-spreads, 2026-10-23: "fix the tagline and name tags"). Dark themes (`endField: canvas`, e.g. noir) keep the end card in the reel's world with a soft falloff behind the wordmark; B-roll name tags sit in the upper third on a scrim, and drop the name (keep the role) while the caption already says it. Engine does it under camera v2.
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)
