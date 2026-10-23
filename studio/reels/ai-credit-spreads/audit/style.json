@@ -12,7 +12,7 @@
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.62/s",
+   "observed": "0.56/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
@@ -108,7 +108,7 @@
   {
    "check": "Signature subtitle",
    "pass": true,
-   "observed": "85% of cues in the reel's own caption style · chips ×0",
+   "observed": "92% of cues in the reel's own caption style · chips ×0",
    "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
   },
   {
@@ -166,7 +166,7 @@
   "aspect": "9:16",
   "truncated": false,
   "pan_frames_pct": 6.0,
-  "direction_reversals_per_s": 0.62,
+  "direction_reversals_per_s": 0.56,
   "mean_motion": 2.74,
   "still_frames_pct": 24.9,
   "hard_cuts": 0,
@@ -214,9 +214,9 @@
    20.57,
    21.1,
    21.9,
-   22.17,
-   23.17,
-   23.47,
+   22.13,
+   23.23,
+   23.57,
    24.13,
    24.4,
    24.97,
@@ -242,6 +242,6 @@
    33.27,
    33.5
   ],
-  "push_in_pct_per_s": 1.14
+  "push_in_pct_per_s": 1.13
  }
 }
