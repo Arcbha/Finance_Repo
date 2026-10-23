@@ -123,8 +123,8 @@
    },
    "anchors": {
     "in": "t:0",
-    "value": "word:fifteen",
-    "valueEnd": "end:percent",
+    "value": "t:0",
+    "valueEnd": "word:fifteen",
     "bench": "word:this"
    }
   },
@@ -211,7 +211,7 @@
    "anchors": {
     "in": "word:parabolic+0.3",
     "quake": "word:parabolic+0.3",
-    "side": "word:side",
+    "side": "word:picked",
     "calm": "word:haven't"
    }
   },
