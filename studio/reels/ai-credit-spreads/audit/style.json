@@ -6,19 +6,19 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "2.1%",
+   "observed": "2.2%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.15/s",
+   "observed": "0.24/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
    "check": "Mean frame-to-frame motion",
    "pass": true,
-   "observed": 3.17,
+   "observed": 3.11,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
@@ -108,7 +108,7 @@
   {
    "check": "Signature subtitle",
    "pass": true,
-   "observed": "92% of cues in the reel's own caption style · chips ×0",
+   "observed": "100% of cues in the reel's own caption style · chips ×0",
    "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
   },
   {
@@ -126,19 +126,19 @@
   {
    "check": "Cinematic (Netflix, not Discovery)",
    "pass": true,
-   "observed": "cinema 3.27 · depth 95 · colour 0.55 · 0% of seconds are a flat canvas with cards",
+   "observed": "cinema 3.24 · depth 96 · colour 0.53 · 0% of seconds are a flat canvas with cards",
    "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
   },
   {
    "check": "Look differs from the last 3 reels",
    "pass": true,
-   "observed": "varmora-granito-q2 Δ215, crude-oil-sensex-nifty Δ192",
+   "observed": "varmora-granito-q2 Δ224, crude-oil-sensex-nifty Δ200",
    "target": "mean frame colour ≥ 25 away from each of the last 3 reels (beige after beige reads as one reel)"
   },
   {
    "check": "Signature is a set piece",
    "pass": true,
-   "observed": "signature cinema 3.31 (reel 3.27)",
+   "observed": "signature cinema 3.31 (reel 3.24)",
    "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
@@ -183,15 +183,15 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 2.1,
-  "direction_reversals_per_s": 0.15,
-  "mean_motion": 3.17,
-  "still_frames_pct": 0.6,
+  "pan_frames_pct": 2.2,
+  "direction_reversals_per_s": 0.24,
+  "mean_motion": 3.11,
+  "still_frames_pct": 0.0,
   "hard_cuts": 0,
   "cut_times_s": [],
   "avg_shot_s": 33.8,
-  "content_events": 95,
-  "events_per_s": 2.81,
+  "content_events": 92,
+  "events_per_s": 2.72,
   "max_gap_between_events_s": 1.3,
   "median_gap_s": 0.3,
   "event_times_s": [
@@ -238,7 +238,7 @@
    14.13,
    14.57,
    14.8,
-   15.2,
+   15.17,
    15.4,
    15.8,
    16.03,
@@ -261,22 +261,19 @@
    21.1,
    21.47,
    21.9,
-   22.13,
-   23.23,
+   23.2,
    23.5,
    23.87,
    24.17,
-   24.4,
-   24.97,
-   25.43,
-   26.0,
+   25.1,
+   25.97,
    26.5,
    26.83,
-   27.37,
+   27.2,
    27.93,
    28.17,
    28.43,
-   28.67,
+   28.73,
    28.97,
    29.23,
    29.6,
@@ -286,11 +283,11 @@
    31.07,
    31.6,
    32.07,
-   32.33,
+   32.57,
    33.0,
-   33.27,
-   33.5
+   33.2,
+   33.53
   ],
-  "push_in_pct_per_s": 0.09
+  "push_in_pct_per_s": 0.08
  }
 }

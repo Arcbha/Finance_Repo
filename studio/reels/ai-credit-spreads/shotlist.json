@@ -10,9 +10,7 @@
   "rotation": [
    "floorlight"
   ],
-  "cues": {
-   "9": "serif"
-  }
+  "cues": {}
  },
  "moves": [
   {
@@ -193,7 +191,7 @@
    },
    "anchors": {
     "in": "end:spending-0.1",
-    "board": "word:Nasdaq",
+    "board": "word:Thursday",
     "shock": "word:two",
     "shockEnd": "end:percent",
     "rows": [

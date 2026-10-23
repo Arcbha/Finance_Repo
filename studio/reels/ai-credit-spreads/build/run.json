@@ -15,5 +15,14 @@
    "critic": "opus"
   },
   "critic": "PASS after 2 loops"
+ },
+ "visual_redo": {
+  "date": "2026-10-23",
+  "why": "editor: beige, signature/subtitle not enticing, not Netflix",
+  "cinema": {
+   "before": 1.39,
+   "after": 3.24
+  },
+  "critic": "PASS after 2 redo loops"
  }
 }

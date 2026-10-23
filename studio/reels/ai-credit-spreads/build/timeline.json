@@ -76,7 +76,8 @@
    "#3fd98a"
   ],
   "capMarker": false,
-  "fieldCapMode": "blue"
+  "fieldCapMode": "blue",
+  "endField": "canvas"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -551,7 +552,7 @@
    },
    "at": {
     "in": 13.311,
-    "board": 15.051,
+    "board": 14.082,
     "shock": 15.834,
     "shockEnd": 17.205,
     "rows": [
@@ -996,7 +997,7 @@
      "at": 26.004
     }
    ],
-   "style": "serif"
+   "style": "floorlight"
   },
   {
    "in": 27.161,

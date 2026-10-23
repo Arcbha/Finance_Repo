@@ -40,9 +40,10 @@
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)"></div></div>`);
         root.append(el); it.els.push(el);
       });
+      // camera v2: the tag sits in the upper third, clear of the caption band (it read as one block with the caption)
       // name / role may be arrays (one per image of a pair): each photo then carries its own tag. Camera v2 insets the
       // tag 30 px so it stays in the safe zone under the stage's phrase steps.
-      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? 1080}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
+      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? (E.tl.camera === 'v2' ? 300 : 1080)}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
         ${rl ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(rl)}</div>` : ''}</div>`);
       if (Array.isArray(b.name)) { it.tags = b.name.map((nm, i) => { const tg = tagOf(nm, Array.isArray(b.role) ? b.role[i] : b.role); root.append(tg); return tg }) }
       else if (b.name) { const tag = tagOf(b.name, b.role); root.append(tag); it.tag = tag }
