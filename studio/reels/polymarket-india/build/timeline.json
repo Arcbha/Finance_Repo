@@ -1,0 +1,913 @@
+{
+ "slug": "polymarket-india",
+ "duration": 33.621,
+ "voiceEnd": 31.921,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "punch",
+   "at": 0.35,
+   "amt": 0.06,
+   "dur": 0.9,
+   "rel": 4.033
+  },
+  {
+   "kind": "step",
+   "at": 4.033,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 7.221,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "punch",
+   "at": 9.505,
+   "amt": 0.07,
+   "dur": 0.9,
+   "rel": 13.262
+  },
+  {
+   "kind": "step",
+   "at": 13.262,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 17.334,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "whip",
+   "at": 20.943,
+   "amt": 0.25,
+   "dur": 0.0
+  },
+  {
+   "kind": "step",
+   "at": 20.943,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 24.29,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 25.557,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 28.104,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 28.404,
+   "amt": 0.16,
+   "dur": 1.4,
+   "from": 28.104
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    10.129
+   ],
+   "out": 13.262,
+   "images": [
+    "assets/photo-wankhede.jpg"
+   ],
+   "tone": "color",
+   "name": "Wankhede Stadium",
+   "role": "Mumbai"
+  },
+  {
+   "kind": "cameo",
+   "at": [
+    21.393
+   ],
+   "out": 23.782,
+   "images": [
+    "assets/photo-coplan-cutout.png"
+   ],
+   "tone": "color",
+   "name": "Shayne Coplan",
+   "role": "Founder & CEO, Polymarket",
+   "side": "right"
+  },
+  {
+   "kind": "full",
+   "at": [
+    25.407
+   ],
+   "out": 28.104,
+   "images": [
+    "assets/photo-popup.jpg"
+   ],
+   "tone": "color",
+   "name": "Polymarket",
+   "role": "Pop-up bar"
+  }
+ ],
+ "localShots": [
+  "BreakerPanel",
+  "FloodlitBowl",
+  "PocketMarket",
+  "RollerShutters"
+ ],
+ "localFiles": [
+  "BreakerPanel",
+  "FloodlitBowl",
+  "PocketMarket",
+  "RollerShutters",
+  "world"
+ ],
+ "background": "floodlit-haze",
+ "novelty": [
+  {
+   "id": "floodlit-bowl",
+   "kind": "shot",
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight towers throw cones through haze, the stands a constellation of phone screens, a giant screen; the towers die bank by bank and the phones stay lit; the return is the dark bowl revealed by a pull"
+  },
+  {
+   "id": "caption-sodium",
+   "kind": "caption",
+   "what": "title-design subtitle: each sense group strikes like a stadium lamp (ember red → amber → white-hot) with a halo behind the italic key word, a soft cast shadow below and a filament rule that warms with the first word"
+  },
+  {
+   "id": "floodlit-haze",
+   "kind": "background",
+   "what": "violet night ground: two floodlight beams raking slowly through haze with motes in the light, a magenta rim of distant stands breathing at the foot"
+  },
+  {
+   "id": "pocket-market",
+   "kind": "shot",
+   "what": "hook as a phone held up in the stands: a cricket market (no numbers, a breathing probability bar), a thumb tap, the USDC pay row, then a steel roller shutter drops over the screen with a lock"
+  },
+  {
+   "id": "breaker-panel",
+   "kind": "shot",
+   "what": "the crackdown as the ground's lighting panel: four breakers trip on their words (lever throws, spark, pilot lamp dies) and the control room loses light with each"
+  },
+  {
+   "id": "roller-shutters",
+   "kind": "shot",
+   "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  }
+ ],
+ "signature": "FloodlitBowl",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "PocketMarket",
+   "in": null,
+   "props": {
+    "tag": "CRICKET",
+    "question": "Will India win the final?",
+    "pay": "Pay with USDC",
+    "block": "Blocked in India"
+   },
+   "at": {
+    "in": 0.0,
+    "market": 0.802,
+    "pay": 1.326,
+    "shut": 2.608,
+    "block": 3.457
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1159,
+     82
+    ],
+    "tags": [
+     "@Polymarket on X",
+     "Withheld in India"
+    ],
+    "source": "Mint · 23 Oct 2026",
+    "imageW": 1408,
+    "imageH": 424,
+    "dark": false
+   },
+   "at": {
+    "in": 4.033,
+    "tags": [
+     5.072,
+     5.896
+    ],
+    "highlight": 5.252
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "in": null,
+   "props": {
+    "phase": "lit",
+    "screen": "polymarket.com"
+   },
+   "at": {
+    "in": 7.221,
+    "board": 7.746,
+    "cut": 9.505
+   }
+  },
+  {
+   "type": "BreakerPanel",
+   "in": null,
+   "props": {
+    "plate": "Online Gaming Act · India",
+    "breakers": [
+     {
+      "big": "1 May",
+      "small": "Rules in force"
+     },
+     {
+      "big": "Money games",
+      "small": "Banned"
+     },
+     {
+      "big": "Polymarket",
+      "small": "Listed by MeitY"
+     },
+     {
+      "big": "69A",
+      "small": "IT Act block"
+     }
+    ]
+   },
+   "at": {
+    "in": 13.262,
+    "trips": [
+     14.747,
+     16.626,
+     18.125,
+     19.756
+    ],
+    "warns": [
+     15.126,
+     17.334,
+     18.84
+    ]
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "in": null,
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "India not on its own block list"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "at": {
+    "in": 20.943,
+    "leftOn": 22.125,
+    "leftTag": 23.432,
+    "rightOn": 24.29,
+    "rightShut": 24.748
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "in": null,
+   "props": {
+    "phase": "dark",
+    "screen": "polymarket.com",
+    "screenSub": "Live outside India"
+   },
+   "at": {
+    "in": 28.104,
+    "board": 29.096,
+    "cut": 29.987
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 31.921
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Bet on cricket offshore?",
+   "out": 2.216,
+   "words": [
+    {
+     "t": "Bet",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "cricket",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "offshore?",
+     "k": "",
+     "sp": false,
+     "at": 0.35
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 2.216,
+   "text": "India shut another *door*.",
+   "out": 4.283,
+   "words": [
+    {
+     "t": "India",
+     "k": "",
+     "sp": true,
+     "at": 2.216
+    },
+    {
+     "t": "shut",
+     "k": "",
+     "sp": true,
+     "at": 2.216
+    },
+    {
+     "t": "another",
+     "k": "",
+     "sp": true,
+     "at": 2.216
+    },
+    {
+     "t": "door.",
+     "k": "a",
+     "sp": false,
+     "at": 3.457
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 4.283,
+   "text": "Polymarket's X account: *withheld* in India.",
+   "out": 7.421,
+   "words": [
+    {
+     "t": "Polymarket's",
+     "k": "",
+     "sp": true,
+     "at": 4.283
+    },
+    {
+     "t": "X",
+     "k": "",
+     "sp": true,
+     "at": 4.283
+    },
+    {
+     "t": "account:",
+     "k": "",
+     "sp": true,
+     "at": 4.283
+    },
+    {
+     "t": "withheld",
+     "k": "a",
+     "sp": true,
+     "at": 5.896
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 5.896
+    },
+    {
+     "t": "India.",
+     "k": "",
+     "sp": false,
+     "at": 5.896
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 7.421,
+   "text": "Five months after its site went *dark*.",
+   "out": 10.23,
+   "words": [
+    {
+     "t": "Five",
+     "k": "",
+     "sp": true,
+     "at": 7.421
+    },
+    {
+     "t": "months",
+     "k": "",
+     "sp": true,
+     "at": 7.421
+    },
+    {
+     "t": "after",
+     "k": "",
+     "sp": true,
+     "at": 7.421
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 8.596
+    },
+    {
+     "t": "site",
+     "k": "",
+     "sp": true,
+     "at": 8.596
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 8.596
+    },
+    {
+     "t": "dark.",
+     "k": "a",
+     "sp": false,
+     "at": 9.505
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 10.23,
+   "text": "Its Indian bets?",
+   "out": 11.472,
+   "words": [
+    {
+     "t": "Its",
+     "k": "",
+     "sp": true,
+     "at": 10.23
+    },
+    {
+     "t": "Indian",
+     "k": "",
+     "sp": true,
+     "at": 10.23
+    },
+    {
+     "t": "bets?",
+     "k": "",
+     "sp": false,
+     "at": 10.23
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 11.472,
+   "text": "Elections and *cricket*.",
+   "out": 13.512,
+   "words": [
+    {
+     "t": "Elections",
+     "k": "",
+     "sp": true,
+     "at": 11.472
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 11.472
+    },
+    {
+     "t": "cricket.",
+     "k": "a",
+     "sp": false,
+     "at": 12.388
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 13.512,
+   "text": "Since 1 May, online money games are *banned*.",
+   "out": 17.334,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 13.512
+    },
+    {
+     "t": "1",
+     "k": "",
+     "sp": true,
+     "at": 13.512
+    },
+    {
+     "t": "May,",
+     "k": "",
+     "sp": true,
+     "at": 13.512
+    },
+    {
+     "t": "online",
+     "k": "",
+     "sp": true,
+     "at": 15.126
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": true,
+     "at": 15.126
+    },
+    {
+     "t": "games",
+     "k": "",
+     "sp": true,
+     "at": 15.126
+    },
+    {
+     "t": "are",
+     "k": "",
+     "sp": true,
+     "at": 15.126
+    },
+    {
+     "t": "banned.",
+     "k": "a",
+     "sp": false,
+     "at": 16.626
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 17.334,
+   "text": "MeitY lists Polymarket under Section 69A.",
+   "out": 21.143,
+   "words": [
+    {
+     "t": "MeitY",
+     "k": "",
+     "sp": true,
+     "at": 17.334
+    },
+    {
+     "t": "lists",
+     "k": "",
+     "sp": true,
+     "at": 17.334
+    },
+    {
+     "t": "Polymarket",
+     "k": "",
+     "sp": true,
+     "at": 17.334
+    },
+    {
+     "t": "under",
+     "k": "",
+     "sp": true,
+     "at": 18.84
+    },
+    {
+     "t": "Section",
+     "k": "",
+     "sp": true,
+     "at": 18.84
+    },
+    {
+     "t": "69A.",
+     "k": "",
+     "sp": false,
+     "at": 20.413
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 21.143,
+   "text": "But Polymarket never blocked India *itself*.",
+   "out": 24.29,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 21.143
+    },
+    {
+     "t": "Polymarket",
+     "k": "",
+     "sp": true,
+     "at": 21.143
+    },
+    {
+     "t": "never",
+     "k": "",
+     "sp": true,
+     "at": 21.143
+    },
+    {
+     "t": "blocked",
+     "k": "",
+     "sp": true,
+     "at": 22.516
+    },
+    {
+     "t": "India",
+     "k": "",
+     "sp": true,
+     "at": 22.516
+    },
+    {
+     "t": "itself.",
+     "k": "a",
+     "sp": false,
+     "at": 23.432
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 24.29,
+   "text": "Kalshi *did*.",
+   "out": 25.557,
+   "words": [
+    {
+     "t": "Kalshi",
+     "k": "",
+     "sp": true,
+     "at": 24.29
+    },
+    {
+     "t": "did.",
+     "k": "a",
+     "sp": false,
+     "at": 24.748
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 25.557,
+   "text": "Users slip in on VPNs and USDC.",
+   "out": 28.313,
+   "words": [
+    {
+     "t": "Users",
+     "k": "",
+     "sp": true,
+     "at": 25.557
+    },
+    {
+     "t": "slip",
+     "k": "",
+     "sp": true,
+     "at": 25.557
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 25.557
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 26.466
+    },
+    {
+     "t": "VPNs",
+     "k": "",
+     "sp": true,
+     "at": 26.466
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 26.466
+    },
+    {
+     "t": "USDC.",
+     "k": "",
+     "sp": false,
+     "at": 26.466
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 28.313,
+   "text": "Money stuck offshore —",
+   "out": 29.987,
+   "words": [
+    {
+     "t": "Money",
+     "k": "",
+     "sp": true,
+     "at": 28.313
+    },
+    {
+     "t": "stuck",
+     "k": "",
+     "sp": true,
+     "at": 28.313
+    },
+    {
+     "t": "offshore",
+     "k": "",
+     "sp": true,
+     "at": 28.313
+    },
+    {
+     "t": "—",
+     "k": "",
+     "sp": false,
+     "at": 28.313
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 29.987,
+   "text": "which Indian rule *protects* it?",
+   "out": 32.321,
+   "words": [
+    {
+     "t": "which",
+     "k": "",
+     "sp": true,
+     "at": 29.987
+    },
+    {
+     "t": "Indian",
+     "k": "",
+     "sp": true,
+     "at": 29.987
+    },
+    {
+     "t": "rule",
+     "k": "",
+     "sp": true,
+     "at": 29.987
+    },
+    {
+     "t": "protects",
+     "k": "a",
+     "sp": true,
+     "at": 31.161
+    },
+    {
+     "t": "it?",
+     "k": "",
+     "sp": false,
+     "at": 31.161
+    }
+   ],
+   "style": "sodium"
+  }
+ ]
+}
