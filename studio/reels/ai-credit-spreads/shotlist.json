@@ -37,13 +37,13 @@
   {
    "kind": "full",
    "at": "word:fear-0.12",
-   "out": "word:Thursday-0.12",
+   "out": "end:spending+0.3",
    "images": [
     "assets/photo-fairwater.jpg"
    ],
    "tone": "color",
    "name": "Microsoft Fairwater",
-   "role": "AI datacentre \u00b7 Wisconsin"
+   "role": "AI datacentre · Wisconsin"
   },
   {
    "kind": "full",
@@ -71,7 +71,7 @@
   {
    "id": "seismograph-drum",
    "kind": "shot",
-   "what": "signature: a drum seismograph on the paper \u2014 brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
+   "what": "signature: a drum seismograph on the paper — brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
   },
   {
    "id": "caption-seismo",
@@ -99,7 +99,7 @@
    "type": "RallyTape",
    "props": {
     "title": "Your IT stocks",
-    "label": "Nifty IT \u00b7 October",
+    "label": "Nifty IT · October",
     "value": "prices:^CNXIT",
     "bench": "prices:^NSEI",
     "from": "30 Sep",
@@ -132,7 +132,7 @@
    "type": "Seismograph",
    "props": {
     "title": "Global credit spreads",
-    "sub": "Bond markets \u00b7 Asia open, 23 Oct",
+    "sub": "Bond markets · Asia open, 23 Oct",
     "mode": "quake"
    },
    "anchors": {
@@ -146,16 +146,16 @@
    "props": {
     "image": "assets/headline.png",
     "highlight": [
-     59,
-     137,
-     1167,
-     85
+     52,
+     132,
+     1180,
+     108
     ],
     "tags": [
      "Bloomberg",
      "23 Oct"
     ],
-    "source": "Bloomberg \u00b7 23 Oct 2026"
+    "source": "Bloomberg · 23 Oct 2026"
    },
    "anchors": {
     "in": "word:Its-0.12",
@@ -167,8 +167,8 @@
    "type": "PlayersBoard",
    "props": {
     "shock": "prices:^IXIC",
-    "shockLabel": "Nasdaq \u00b7 Thu 22 Oct",
-    "title": "Indian IT \u00b7 October so far",
+    "shockLabel": "Nasdaq · Thu 22 Oct",
+    "title": "Indian IT · October so far",
     "rows": [
      {
       "name": "TCS",
@@ -189,7 +189,7 @@
     }
    },
    "anchors": {
-    "in": "word:Thursday-0.12",
+    "in": "end:spending+0.3",
     "shock": "word:two",
     "shockEnd": "word:six+0.72",
     "rows": [

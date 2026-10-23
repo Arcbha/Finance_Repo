@@ -336,6 +336,9 @@ def compile_reel(arg, final=False):
         floor = own
         if typ == "HeadlineProof":
             props["imageW"], props["imageH"] = image_size(reel / props["image"])
+            if sl.get("camera") == "v2":       # a dark article crop needs a light highlight (multiply on black is invisible)
+                from PIL import Image as _Im, ImageStat as _St
+                props["dark"] = _St.Stat(_Im.open(reel / props["image"]).convert("L")).mean[0] < 110
         if typ == "PhotoHero":
             img = reel / props["image"]
             if not img.exists():

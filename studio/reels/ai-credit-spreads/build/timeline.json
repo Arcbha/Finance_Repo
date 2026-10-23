@@ -126,7 +126,7 @@
   },
   {
    "kind": "step",
-   "at": 13.962,
+   "at": 13.711,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -201,7 +201,7 @@
    "at": [
     11.344
    ],
-   "out": 13.962,
+   "out": 13.711,
    "images": [
     "assets/photo-fairwater.jpg"
    ],
@@ -455,10 +455,10 @@
    "props": {
     "image": "assets/headline.png",
     "highlight": [
-     59,
-     137,
-     1167,
-     85
+     52,
+     132,
+     1180,
+     108
     ],
     "tags": [
      "Bloomberg",
@@ -466,7 +466,8 @@
     ],
     "source": "Bloomberg · 23 Oct 2026",
     "imageW": 1408,
-    "imageH": 489
+    "imageH": 489,
+    "dark": true
    },
    "at": {
     "in": 7.202,
@@ -544,7 +545,7 @@
     }
    },
    "at": {
-    "in": 13.962,
+    "in": 13.711,
     "shock": 15.834,
     "shockEnd": 17.205,
     "rows": [

@@ -1,0 +1,246 @@
+{
+ "slug": "ai-credit-spreads",
+ "pass": false,
+ "targets": "golden/metrics.json (golden v3)",
+ "checks": [
+  {
+   "check": "Camera pan frames",
+   "pass": true,
+   "observed": "6.0%",
+   "target": "≤ 25% (golden 11%)"
+  },
+  {
+   "check": "Direction reversals",
+   "pass": true,
+   "observed": "0.41/s",
+   "target": "≤ 1.0/s (golden 0.66)"
+  },
+  {
+   "check": "Mean frame-to-frame motion",
+   "pass": true,
+   "observed": 2.71,
+   "target": "2.0–4.0 (golden 2.32)"
+  },
+  {
+   "check": "Hard cuts",
+   "pass": true,
+   "observed": "0",
+   "target": "0"
+  },
+  {
+   "check": "Longest gap between content events",
+   "pass": false,
+   "observed": "1.94s (from 27.16s)",
+   "target": "≤ 1.5s"
+  },
+  {
+   "check": "Fonts",
+   "pass": true,
+   "observed": "Instrument Serif + Inter (captions)",
+   "target": "Inter · captions may add Instrument Serif"
+  },
+  {
+   "check": "Weights",
+   "pass": true,
+   "observed": "max 650",
+   "target": "≤ 650 (no Black/900; ✓-style glyphs exempt)"
+  },
+  {
+   "check": "Minimum text size",
+   "pass": true,
+   "observed": "22px ('PREVIEW · ESTIMATED TIMING')",
+   "target": "≥ 20px on screen"
+  },
+  {
+   "check": "One display size per frame",
+   "pass": true,
+   "observed": "0 frame(s)",
+   "target": "≤ 1 size ≥ 140px"
+  },
+  {
+   "check": "Safe zone (camera scale)",
+   "pass": true,
+   "observed": "0 hit(s) · all shot text inside x 70–887, above the caption band",
+   "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
+  },
+  {
+   "check": "B-roll share",
+   "pass": true,
+   "observed": "20% (6.8s of 33.812s)",
+   "target": "20–28% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)"
+  },
+  {
+   "check": "B-roll photos unique",
+   "pass": true,
+   "observed": "3 photo(s)",
+   "target": "≤ 4 photos, none twice (T9: a mix, not a slideshow)"
+  },
+  {
+   "check": "Photo orientation",
+   "pass": true,
+   "observed": "3 photo(s) upright in pixels, no EXIF rotation",
+   "target": "no EXIF orientation tag ≠ 1 (re-fetch with engine/assets.py, which bakes it, then check contact.jpg)"
+  },
+  {
+   "check": "Camera grammar",
+   "pass": true,
+   "observed": "v2 · 3 accent(s)",
+   "target": "camera v2: one zoom direction per shot, ≤ 4 accents ≥ 5 s apart (studio/CAMERA.md)"
+  },
+  {
+   "check": "Subtitle cadence",
+   "pass": true,
+   "observed": "0.87 reveals/s (28 over 32.1s)",
+   "target": "≤ 1.6 reveals/s — sense groups, not word by word (T12)"
+  },
+  {
+   "check": "Hook",
+   "pass": true,
+   "observed": "moving from frame 0 · re-hook at 4.46s",
+   "target": "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)"
+  },
+  {
+   "check": "Signature returns",
+   "pass": true,
+   "observed": "Seismograph · 2 appearance(s) · 8.6s",
+   "target": "shotlist.signature shown ≥ 2× (not adjacent), 4–9s in all"
+  },
+  {
+   "check": "Signature subtitle",
+   "pass": true,
+   "observed": "85% of cues in the reel's own caption style · chips ×0",
+   "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
+  },
+  {
+   "check": "Novelty",
+   "pass": true,
+   "observed": "seismograph-drum, caption-seismo, guilloche-certificate, rally-tape, players-board",
+   "target": "≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/"
+  },
+  {
+   "check": "No repeat from the last reel",
+   "pass": true,
+   "observed": "textures/background differ from crude-oil-sensex-nifty",
+   "target": "no texture or background reused from the previous reel"
+  },
+  {
+   "check": "Creativity (no stagnation)",
+   "pass": true,
+   "observed": "76% of the runtime in shots written for this reel · stale cards: none",
+   "target": "≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels"
+  },
+  {
+   "check": "Freshness",
+   "pass": true,
+   "observed": "closest vodafone-idea-q2 0.33 · 3 reel-own shot(s) · 2 B-roll cutaway(s)",
+   "target": "shot order ≤ 0.6 similar to any other reel"
+  },
+  {
+   "check": "Figures = prices.json, spoken = screen",
+   "pass": true,
+   "observed": "0 figures",
+   "target": "all match",
+   "detail": []
+  },
+  {
+   "check": "Length",
+   "pass": true,
+   "observed": "33.812s (voice end + 1.7s; video 33.8s)",
+   "target": "voice end + ≤ 1.8s"
+  },
+  {
+   "check": "Visual comparison",
+   "pass": null,
+   "observed": "audit/style-sheet.jpg",
+   "target": "critic judges: same material? same calm? one subject?"
+  }
+ ],
+ "metrics": {
+  "engine": "ingest v1",
+  "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap ≤1.5s) — one reel; /consolidate refits on exemplars",
+  "duration_s": 33.8,
+  "analysed_s": 33.8,
+  "fps": 30.0,
+  "width": 1080,
+  "height": 1920,
+  "aspect": "9:16",
+  "truncated": false,
+  "pan_frames_pct": 6.0,
+  "direction_reversals_per_s": 0.41,
+  "mean_motion": 2.71,
+  "still_frames_pct": 27.4,
+  "hard_cuts": 0,
+  "cut_times_s": [],
+  "avg_shot_s": 33.8,
+  "content_events": 63,
+  "events_per_s": 1.86,
+  "max_gap_between_events_s": 1.67,
+  "median_gap_s": 0.42,
+  "event_times_s": [
+   0.13,
+   0.4,
+   1.07,
+   1.33,
+   1.9,
+   2.27,
+   2.67,
+   2.93,
+   3.17,
+   4.47,
+   4.83,
+   5.33,
+   5.67,
+   6.2,
+   6.97,
+   7.33,
+   8.17,
+   9.83,
+   10.13,
+   11.37,
+   11.63,
+   11.97,
+   12.77,
+   13.93,
+   14.87,
+   15.6,
+   16.03,
+   16.37,
+   17.6,
+   17.97,
+   18.4,
+   18.9,
+   19.57,
+   19.83,
+   21.1,
+   21.9,
+   22.13,
+   23.17,
+   23.47,
+   24.13,
+   24.4,
+   24.97,
+   25.43,
+   26.0,
+   26.8,
+   27.13,
+   27.77,
+   28.03,
+   28.43,
+   28.83,
+   29.23,
+   29.47,
+   29.7,
+   29.93,
+   30.5,
+   31.0,
+   31.23,
+   31.67,
+   31.93,
+   32.4,
+   33.0,
+   33.23,
+   33.5
+  ],
+  "push_in_pct_per_s": 1.03
+ }
+}
