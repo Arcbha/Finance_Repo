@@ -314,34 +314,40 @@
    "what": "price verdict as a two-point slope chart rebased to 100 at one hinge pin; the two blades swing apart on their counts and the gap between them shades"
   },
   {
-   "id": "seismograph-drum",
+   "id": "alarm-hall",
    "kind": "shot",
    "reel": "ai-credit-spreads",
-   "what": "signature: a drum seismograph on the paper — brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
+   "what": "signature set piece: full-frame AI-datacentre cold aisle in one-point perspective (racks, haze, LED streaks on a polished floor, one red beacon); on the twist the tubes cut, the beacon spins and every LED flips green→red in a cascade rushing at the camera while it dollies down the aisle; returns as the split aisle (left wall red, right wall green, hanging signs) with a line of light running down the floor to the viewer's feet"
   },
   {
-   "id": "caption-seismo",
+   "id": "caption-floorlight",
    "kind": "caption",
    "reel": "ai-credit-spreads",
-   "what": "seismograph subtitle: each sense group lands on a live hairline trace, a marigold stylus dot rides at the end of the last word, the emphasised word is recorded as one damped tremor that settles and stays drawn"
+   "what": "title-design subtitle: large type standing on the hall floor, lit from above by the scene's light (green calm, red alarm, each side of the split lights its own cue), mirrored reflection fading into the floor, groups track in from a wide stretch with one specular sheen crossing the letters"
   },
   {
-   "id": "guilloche-certificate",
+   "id": "hall-bokeh",
    "kind": "background",
    "reel": "ai-credit-spreads",
-   "what": "bond-certificate canvas: faint engraved guilloche rosettes (hypotrochoid lathe rings) turning very slowly, wavy security borders down both edges"
+   "what": "the reel's ground is the datacentre aisle out of focus: LED bokeh and haze whose light follows the story (green → alarm red → split), so every card hangs inside the world"
   },
   {
-   "id": "rally-tape",
+   "id": "rack-screen",
    "kind": "shot",
    "reel": "ai-credit-spreads",
-   "what": "hook as a chart-paper strip already recording at frame 0: the sector's closes draw with an ink pen while the move counts up; the benchmark lies flat underneath as a dashed line"
+   "what": "hook as a macro on a server rack's built-in status display: the move counts on the glass, the sector path lights an LED matrix column by column, blinking servers above and below, screen spill on the rack posts, aisle bokeh behind"
   },
   {
-   "id": "players-board",
+   "id": "blade-rack",
    "kind": "shot",
    "reel": "ai-credit-spreads",
-   "what": "comparison as a station log: the shock reading (one-session loss with a tremor glyph) above, the sector's top three players' bars counting on their names, the benchmark as a faint last row"
+   "what": "comparison as a rack in the alarm: a ceiling-hung dot-matrix board throws red light down while each player's server blade slides out on its name with a green LED meter filling to its move; benchmark the dim last blade"
+  },
+  {
+   "id": "dolly-through",
+   "kind": "camera",
+   "reel": "ai-credit-spreads",
+   "what": "camera travel through 3D space inside the set (perspective re-projected each frame: forward surge on the twist, backward reveal on the payoff) instead of a 2D zoom"
   }
  ]
 }

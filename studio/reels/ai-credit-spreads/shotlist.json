@@ -1,18 +1,16 @@
 {
  "slug": "ai-credit-spreads",
- "theme": "paper",
+ "theme": "noir",
  "camera": "v2",
- "background": "guilloche",
- "signature": "Seismograph",
+ "background": "hall-bokeh",
+ "signature": "AlarmHall",
  "captions": {
   "style": "play",
   "camera": "phrase",
   "rotation": [
-   "seismo"
+   "floorlight"
   ],
-  "cues": {
-   "9": "serif"
-  }
+  "cues": {}
  },
  "moves": [
   {
@@ -35,7 +33,7 @@
  "broll": [
   {
    "kind": "full",
-   "at": "end:Bloomberg+0.25",
+   "at": "end:Bloomberg+0.1",
    "out": "end:spending-0.1",
    "images": [
     "assets/photo-fairwater.jpg"
@@ -68,34 +66,39 @@
  ],
  "novelty": [
   {
-   "id": "seismograph-drum",
+   "id": "alarm-hall",
    "kind": "shot",
-   "what": "signature: a drum seismograph on the paper — brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
+   "what": "signature set piece: full-frame AI-datacentre cold aisle in one-point perspective (racks, haze, LED streaks on a polished floor, one red beacon); on the twist the tubes cut, the beacon spins and every LED flips green→red in a cascade rushing at the camera while it dollies down the aisle; returns as the split aisle (left wall red, right wall green, hanging signs) with a line of light running down the floor to the viewer's feet"
   },
   {
-   "id": "caption-seismo",
+   "id": "caption-floorlight",
    "kind": "caption",
-   "what": "seismograph subtitle: each sense group lands on a live hairline trace, a marigold stylus dot rides at the end of the last word, the emphasised word is recorded as one damped tremor that settles and stays drawn"
+   "what": "title-design subtitle: large type standing on the hall floor, lit from above by the scene's light (green calm, red alarm, each side of the split lights its own cue), mirrored reflection fading into the floor, groups track in from a wide stretch with one specular sheen crossing the letters"
   },
   {
-   "id": "guilloche-certificate",
+   "id": "hall-bokeh",
    "kind": "background",
-   "what": "bond-certificate canvas: faint engraved guilloche rosettes (hypotrochoid lathe rings) turning very slowly, wavy security borders down both edges"
+   "what": "the reel's ground is the datacentre aisle out of focus: LED bokeh and haze whose light follows the story (green → alarm red → split), so every card hangs inside the world"
   },
   {
-   "id": "rally-tape",
+   "id": "rack-screen",
    "kind": "shot",
-   "what": "hook as a chart-paper strip already recording at frame 0: the sector's closes draw with an ink pen while the move counts up; the benchmark lies flat underneath as a dashed line"
+   "what": "hook as a macro on a server rack's built-in status display: the move counts on the glass, the sector path lights an LED matrix column by column, blinking servers above and below, screen spill on the rack posts, aisle bokeh behind"
   },
   {
-   "id": "players-board",
+   "id": "blade-rack",
    "kind": "shot",
-   "what": "comparison as a station log: the shock reading (one-session loss with a tremor glyph) above, the sector's top three players' bars counting on their names, the benchmark as a faint last row"
+   "what": "comparison as a rack in the alarm: a ceiling-hung dot-matrix board throws red light down while each player's server blade slides out on its name with a green LED meter filling to its move; benchmark the dim last blade"
+  },
+  {
+   "id": "dolly-through",
+   "kind": "camera",
+   "what": "camera travel through 3D space inside the set (perspective re-projected each frame: forward surge on the twist, backward reveal on the payoff) instead of a 2D zoom"
   }
  ],
  "shots": [
   {
-   "type": "RallyTape",
+   "type": "RackScreen",
    "props": {
     "title": "Your IT stocks",
     "label": "Nifty IT · October",
@@ -124,18 +127,17 @@
     "in": "t:0",
     "value": "t:0",
     "valueEnd": "word:fifteen",
-    "bench": "word:eight"
+    "bench": "word:this"
    }
   },
   {
-   "type": "Seismograph",
+   "type": "AlarmHall",
    "props": {
-    "title": "Global credit spreads",
-    "sub": "Bond markets · Asia open, 23 Oct",
-    "mode": "quake"
+    "mode": "alarm"
    },
    "anchors": {
     "in": "word:But-0.08",
+    "beacon": "word:bond",
     "quake": "word:ran"
    }
   },
@@ -163,7 +165,7 @@
    }
   },
   {
-   "type": "PlayersBoard",
+   "type": "BladeRack",
    "props": {
     "shock": "prices:^IXIC",
     "shockLabel": "Nasdaq · Thu 22 Oct",
@@ -189,8 +191,9 @@
    },
    "anchors": {
     "in": "end:spending-0.1",
+    "board": "word:Thursday",
     "shock": "word:two",
-    "shockEnd": "word:six+0.72",
+    "shockEnd": "end:percent",
     "rows": [
      "word:T",
      "word:Infosys",
@@ -200,18 +203,22 @@
    }
   },
   {
-   "type": "Seismograph",
+   "type": "AlarmHall",
    "props": {
-    "title": "Global credit spreads",
-    "sub": "Nifty IT vs global credit",
-    "mode": "duel",
-    "calmLabel": "Nifty IT"
+    "mode": "split",
+    "left": "BONDS",
+    "leftSub": "RISK-OFF",
+    "right": "NIFTY IT · OCT",
+    "rightValue": "prices:^CNXIT"
    },
    "anchors": {
     "in": "word:parabolic+0.3",
-    "quake": "word:parabolic+0.3",
-    "side": "word:picked",
-    "calm": "word:haven't"
+    "signL": "word:bond",
+    "pick": "word:picked",
+    "side": "word:side",
+    "signR": "word:Your",
+    "calm": "word:haven't",
+    "you": "word:you"
    }
   },
   {

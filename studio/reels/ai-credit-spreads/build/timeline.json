@@ -13,70 +13,71 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "paper",
-  "label": "newsprint, black ink, marigold marker",
-  "dark": false,
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
   "canvas": [
-   "#f6f2e8",
-   "#eee7d8",
-   "#e2d9c6"
+   "#1b1c21",
+   "#101114",
+   "#08090a"
   ],
-  "ink": "#151413",
-  "inkRGB": "21,20,19",
-  "sub": "#6f685c",
-  "shadowRGB": "40,30,20",
-  "accent": "#f5b301",
-  "accentRGB": "245,179,1",
-  "accentHi": "#ffd65c",
-  "onAccent": "#151413",
-  "surf0": "#fcfaf4",
-  "surf1": "#f5f0e5",
-  "track": "#e3dccd",
-  "chip": "#efe8da",
-  "line": "#e6dfd1",
-  "gain": "#237a4b",
-  "gainRGB": "35,122,75",
-  "gainHi": "#7cc79c",
-  "loss": "#c9231a",
-  "lossRGB": "201,35,26",
-  "lossHi": "#f07a6c",
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
   "field": [
-   "#e29a00",
-   "#f5b301",
-   "#ffd866"
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
   ],
-  "fieldGlow": "#fff6d6",
-  "fieldDeep": "#a86d00",
-  "onField": "#151413",
-  "onFieldRGB": "21,20,19",
-  "cells": "90,60,0",
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
   "cellsBg": [
-   "#f5b301",
-   "#c98a00",
-   "#5a3b00"
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
   ],
-  "capGlow": "246,242,232",
+  "capGlow": "8,9,10",
   "capField": [
-   "#151413",
-   "#151413",
-   "#9e170d",
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
    "#0d5a32"
   ],
   "capDark": [
    "#ffffff",
-   "#ffd65c",
-   "#ff9a8a",
-   "#a6e3bf"
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
   ],
-  "accentText": "#151413",
+  "accentText": "#c4f135",
   "capLight": [
-   "#151413",
-   "#151413",
-   "#c9231a",
-   "#237a4b"
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
   ],
-  "capMarker": true,
-  "fieldCapMode": "blue"
+  "capMarker": false,
+  "fieldCapMode": "blue",
+  "endField": "canvas"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -199,7 +200,7 @@
   {
    "kind": "full",
    "at": [
-    10.926
+    10.776
    ],
    "out": 13.311,
    "images": [
@@ -232,50 +233,56 @@
   }
  ],
  "localShots": [
-  "PlayersBoard",
-  "RallyTape",
-  "Seismograph"
+  "AlarmHall",
+  "BladeRack",
+  "RackScreen"
  ],
  "localFiles": [
-  "PlayersBoard",
-  "RallyTape",
-  "Seismograph",
-  "caption-seismo",
-  "guilloche"
+  "AlarmHall",
+  "BladeRack",
+  "RackScreen",
+  "caption-floorlight",
+  "hall",
+  "hall-bg"
  ],
- "background": "guilloche",
+ "background": "hall-bokeh",
  "novelty": [
   {
-   "id": "seismograph-drum",
+   "id": "alarm-hall",
    "kind": "shot",
-   "what": "signature: a drum seismograph on the paper — brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
+   "what": "signature set piece: full-frame AI-datacentre cold aisle in one-point perspective (racks, haze, LED streaks on a polished floor, one red beacon); on the twist the tubes cut, the beacon spins and every LED flips green→red in a cascade rushing at the camera while it dollies down the aisle; returns as the split aisle (left wall red, right wall green, hanging signs) with a line of light running down the floor to the viewer's feet"
   },
   {
-   "id": "caption-seismo",
+   "id": "caption-floorlight",
    "kind": "caption",
-   "what": "seismograph subtitle: each sense group lands on a live hairline trace, a marigold stylus dot rides at the end of the last word, the emphasised word is recorded as one damped tremor that settles and stays drawn"
+   "what": "title-design subtitle: large type standing on the hall floor, lit from above by the scene's light (green calm, red alarm, each side of the split lights its own cue), mirrored reflection fading into the floor, groups track in from a wide stretch with one specular sheen crossing the letters"
   },
   {
-   "id": "guilloche-certificate",
+   "id": "hall-bokeh",
    "kind": "background",
-   "what": "bond-certificate canvas: faint engraved guilloche rosettes (hypotrochoid lathe rings) turning very slowly, wavy security borders down both edges"
+   "what": "the reel's ground is the datacentre aisle out of focus: LED bokeh and haze whose light follows the story (green → alarm red → split), so every card hangs inside the world"
   },
   {
-   "id": "rally-tape",
+   "id": "rack-screen",
    "kind": "shot",
-   "what": "hook as a chart-paper strip already recording at frame 0: the sector's closes draw with an ink pen while the move counts up; the benchmark lies flat underneath as a dashed line"
+   "what": "hook as a macro on a server rack's built-in status display: the move counts on the glass, the sector path lights an LED matrix column by column, blinking servers above and below, screen spill on the rack posts, aisle bokeh behind"
   },
   {
-   "id": "players-board",
+   "id": "blade-rack",
    "kind": "shot",
-   "what": "comparison as a station log: the shock reading (one-session loss with a tremor glyph) above, the sector's top three players' bars counting on their names, the benchmark as a faint last row"
+   "what": "comparison as a rack in the alarm: a ceiling-hung dot-matrix board throws red light down while each player's server blade slides out on its name with a green LED meter filling to its move; benchmark the dim last blade"
+  },
+  {
+   "id": "dolly-through",
+   "kind": "camera",
+   "what": "camera travel through 3D space inside the set (perspective re-projected each frame: forward surge on the twist, backward reveal on the payoff) instead of a 2D zoom"
   }
  ],
- "signature": "Seismograph",
+ "signature": "AlarmHall",
  "camera": "v2",
  "shots": [
   {
-   "type": "RallyTape",
+   "type": "RackScreen",
    "in": null,
    "props": {
     "title": "Your IT stocks",
@@ -433,19 +440,18 @@
     "in": 0.0,
     "value": 0.0,
     "valueEnd": 1.638,
-    "bench": 2.554
+    "bench": 3.47
    }
   },
   {
-   "type": "Seismograph",
+   "type": "AlarmHall",
    "in": null,
    "props": {
-    "title": "Global credit spreads",
-    "sub": "Bond markets · Asia open, 23 Oct",
-    "mode": "quake"
+    "mode": "alarm"
    },
    "at": {
     "in": 4.457,
+    "beacon": 5.055,
     "quake": 6.163
    }
   },
@@ -479,7 +485,7 @@
    }
   },
   {
-   "type": "PlayersBoard",
+   "type": "BladeRack",
    "in": null,
    "props": {
     "shock": {
@@ -546,6 +552,7 @@
    },
    "at": {
     "in": 13.311,
+    "board": 14.082,
     "shock": 15.834,
     "shockEnd": 17.205,
     "rows": [
@@ -557,19 +564,31 @@
    }
   },
   {
-   "type": "Seismograph",
+   "type": "AlarmHall",
    "in": null,
    "props": {
-    "title": "Global credit spreads",
-    "sub": "Nifty IT vs global credit",
-    "mode": "duel",
-    "calmLabel": "Nifty IT"
+    "mode": "split",
+    "left": "BONDS",
+    "leftSub": "RISK-OFF",
+    "right": "NIFTY IT · OCT",
+    "rightValue": {
+     "symbol": "Nifty IT",
+     "first": 27704.8,
+     "last": 32081.25,
+     "firstDate": "2026-09-30",
+     "lastDate": "2026-10-22",
+     "pct": 15.7967,
+     "currency": "INR"
+    }
    },
    "at": {
     "in": 26.304,
-    "quake": 26.304,
-    "side": 28.462,
-    "calm": 30.701
+    "signL": 27.42,
+    "pick": 28.462,
+    "side": 29.1,
+    "signR": 29.725,
+    "calm": 30.701,
+    "you": 31.884
    }
   },
   {
@@ -630,7 +649,7 @@
      "at": 3.47
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 4.537,
@@ -686,7 +705,7 @@
      "at": 6.163
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 7.322,
@@ -736,7 +755,7 @@
      "at": 8.63
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 9.773,
@@ -756,7 +775,7 @@
      "at": 9.773
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 11.205,
@@ -794,7 +813,7 @@
      "at": 11.909
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 14.082,
@@ -832,7 +851,7 @@
      "at": 15.509
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 17.568,
@@ -852,7 +871,7 @@
      "at": 17.568
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 18.872,
@@ -890,7 +909,7 @@
      "at": 21.045
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 21.936,
@@ -934,7 +953,7 @@
      "at": 23.484
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 24.191,
@@ -978,7 +997,7 @@
      "at": 26.004
     }
    ],
-   "style": "serif"
+   "style": "floorlight"
   },
   {
    "in": 27.161,
@@ -1028,7 +1047,7 @@
      "at": 29.1
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 29.725,
@@ -1060,7 +1079,7 @@
      "at": 29.725
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   },
   {
    "in": 31.559,
@@ -1080,7 +1099,7 @@
      "at": 31.884
     }
    ],
-   "style": "seismo"
+   "style": "floorlight"
   }
  ]
 }
