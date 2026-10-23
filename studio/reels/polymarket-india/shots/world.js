@@ -70,46 +70,50 @@
     },
   });
 
-  // ── signature subtitle: `sodium` — each sense group strikes like a stadium lamp: ember-red glow → amber → white-hot,
-  //    a halo blooms behind the key word (italic serif), the type casts a soft shadow downward as if lit from above,
-  //    and a filament rule under the line warms with the first word.
+  // ── signature subtitle: `sodium` — floodlight title design. The cue stands on the pitch: the line leans back in
+  //    perspective (rotateX) like letters painted on the turf, the key phrase twice the size, lit in floodlight colour
+  //    (amber → white-hot gradient, never darker than amber), a halo blooming behind it and a long cast shadow thrown
+  //    forward onto the grass by the lamps behind. Each sense group strikes on its word: amber first, then the light
+  //    climbs to white as the lamp warms.
   E.capStyle('sodium', {
     build(c, i, el) {
-      const toks = c.words, keyN = toks.filter(w => w.k && !/\d/.test(w.t)).length;
-      const len = toks.map(w => w.t).join(' ').length;
-      const base = len > 34 ? 50 : len > 22 ? 56 : 62, key = Math.min(118, Math.round(base * 1.85));
+      const toks = c.words, isKey = w => !!w.k;
+      const hasKey = toks.some(isKey), len = toks.map(w => w.t).join(' ').length;
+      const keyLen = toks.filter(isKey).map(w => w.t).join(' ').length;
+      const base = hasKey ? (len > 30 ? 46 : 52) : (len > 30 ? 54 : 62);
+      const key = Math.min(150, Math.floor(780 / Math.max(4, keyLen * 0.6)), base * 2.2);
       const right = i % 2 === 1;
-      const box = E.el(`<div style="position:absolute;${right ? 'right:6px;text-align:right' : 'left:6px;text-align:left'};bottom:34px;max-width:800px;line-height:1.04;letter-spacing:-.02em"></div>`);
-      const spans = toks.map(w => {
-        const isKey = w.k && !/\d/.test(w.t);
-        const s = E.el(`<span style="position:relative;display:inline-block;white-space:pre;${isKey
-          ? `font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:${key}px;letter-spacing:-.01em;padding:0 .06em`
-          : `font-family:Inter,sans-serif;font-weight:620;font-size:${base}px`}">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`);
-        if (isKey) {
-          const halo = E.el(`<span style="position:absolute;left:-30%;top:-40%;width:160%;height:180%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,179,71,.55),rgba(255,120,40,.18) 55%,rgba(255,120,40,0));z-index:-1;opacity:0"></span>`);
+      const stage = E.el(`<div style="position:absolute;left:0;right:0;bottom:0;height:264px;perspective:900px;perspective-origin:50% 0%"></div>`);
+      const mk = shadow => E.el(`<div style="position:absolute;${right ? 'right:8px;text-align:right' : 'left:8px;text-align:left'};bottom:${shadow ? -18 : 28}px;max-width:800px;line-height:.98;letter-spacing:-.025em;transform-origin:50% 100%;${shadow
+        ? 'transform:rotateX(62deg) scaleY(-.9) skewX(-14deg);filter:blur(9px);opacity:.4;color:rgba(6,2,20,.95)'
+        : 'transform:rotateX(16deg)'}"></div>`);
+      const shadow = mk(true), line = mk(false);
+      const build = (box, sh) => toks.map(w => {
+        const k = isKey(w);
+        const s = E.el(`<span style="position:relative;display:inline-block;white-space:pre;font-family:Inter,sans-serif;font-weight:${k ? 650 : 600};font-size:${k ? key : base}px;${k ? 'letter-spacing:-.035em' : ''}">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`);
+        if (k && !sh) {
+          const halo = E.el(`<span style="position:absolute;left:-35%;top:-55%;width:170%;height:210%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,196,110,.62),rgba(255,140,60,.24) 50%,rgba(255,140,60,0));z-index:-1;opacity:0"></span>`);
           s.appendChild(halo); s._halo = halo;
         }
-        s._key = isKey; box.appendChild(s); return s;
+        s._key = k; box.appendChild(s); return s;
       });
-      const fil = E.el(`<div style="position:absolute;${right ? 'right:6px' : 'left:6px'};bottom:18px;height:3px;width:${Math.min(780, 120 + len * 15)}px;border-radius:3px;transform-origin:${right ? '100%' : '0'} 50%;background:linear-gradient(90deg,rgba(255,227,180,.9),rgba(255,179,71,.6),rgba(255,120,40,0));transform:scaleX(0)"></div>`);
-      el.append(box, fil);
-      const lerpC = (a, b, k) => a.map((x, j) => Math.round(E.lerp(x, b[j], k)));
-      const EMB = [150, 40, 12], AMB = [255, 179, 71], HOT = [255, 246, 230];
+      const spans = build(line, false), shs = build(shadow, true);
+      stage.append(shadow, line); el.append(stage);
+      const AMB = [255, 184, 82], HOT = [255, 246, 228], WARM = [255, 236, 214];
       return (t, o) => {
-        const k0 = E.eOut(E.P(t, toks[0].at - 0.05, toks[0].at + 0.5));
-        E.css(fil, { transform: `scaleX(${k0})`, opacity: 0.25 + 0.75 * k0 });
         spans.forEach((s, j) => {
-          const w = toks[j], st = E.P(t, w.at - 0.04, w.at + 0.45);       // the strike: 0 → 1 over 0.49 s
-          if (st <= 0) { E.css(s, { opacity: 0 }); return }
-          const a = E.P(st, 0, 0.3), b = E.P(st, 0.3, 1);
-          const col = st < 0.3 ? lerpC(EMB, AMB, E.eOut(a)) : lerpC(AMB, s._key ? AMB.map((x, n) => Math.round(E.lerp(x, HOT[n], 0.35))) : HOT, E.eIO(b));
-          const flare = Math.max(0, 1 - Math.abs(st - 0.3) / 0.3);           // the strike's flash, peaks a third of the way
-          E.css(s, {
-            opacity: Math.min(1, st * 3), color: `rgb(${col})`,
-            filter: `blur(${(1 - Math.min(1, st * 2.4)) * 6}px)`,
-            textShadow: `0 0 ${10 + flare * 26}px rgba(255,150,60,${0.35 + flare * 0.5}), 0 14px 22px rgba(4,0,10,.72), 0 2px 3px rgba(4,0,10,.6)`,
-          });
-          if (s._halo) E.css(s._halo, { opacity: E.eOut(st) * (0.75 + 0.25 * Math.sin(t * 3.1)) });
+          const w = toks[j], st = E.P(t, w.at - 0.04, w.at + 0.5);
+          if (st <= 0) { E.css(s, { opacity: 0 }); E.css(shs[j], { opacity: 0 }); return }
+          const kk = E.eIO(E.P(st, 0.12, 1)), tgt = s._key ? HOT : WARM;
+          const col = AMB.map((x, n) => Math.round(E.lerp(x, tgt[n], s._key ? kk * 0.55 : kk)));
+          const flare = Math.max(0, 1 - Math.abs(st - 0.22) / 0.3);
+          const a = Math.min(1, st * 4);
+          E.css(s, { opacity: a, color: `rgb(${col})`, filter: `blur(${(1 - Math.min(1, st * 3)) * 5}px)`,
+            textShadow: s._key
+              ? `0 0 ${16 + flare * 30}px rgba(255,170,70,${0.55 + flare * 0.4}), 0 0 60px rgba(255,150,60,.35), 0 4px 6px rgba(6,2,20,.7)`
+              : `0 0 ${8 + flare * 16}px rgba(255,170,70,${0.3 + flare * 0.4}), 0 3px 5px rgba(6,2,20,.8), 0 0 18px rgba(6,2,20,.55)` });
+          E.css(shs[j], { opacity: a * 0.8 });
+          if (s._halo) E.css(s._halo, { opacity: E.eOut(st) * (0.8 + 0.2 * Math.sin(t * 2.6)) });
         });
       };
     },

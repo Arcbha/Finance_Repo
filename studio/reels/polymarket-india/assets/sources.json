@@ -26,7 +26,7 @@
    "tone": "dark",
    "source_url": "https://polymarket.com (inline header SVG)",
    "page_url": "https://polymarket.com",
-   "licence": "trademark \u2014 editorial use",
+   "licence": "trademark — editorial use",
    "wikipedia": "Polymarket",
    "sha256": "3a2fa17a43aad5f3b1c806685e42ad687ff9f6d404e025667ac0dbffc4deb5eb",
    "fetched": "2026-10-23T06:55:16+00:00"
@@ -75,7 +75,7 @@
    "source_url": "https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
    "page_url": "https://www.flickr.com/photos/haddadmedia/54479645814/",
    "origin": "direct: https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
-   "licence": "press / editorial use \u2014 check the source page",
+   "licence": "press / editorial use — check the source page",
    "author": "",
    "cutout": "photo-coplan-cutout.png",
    "mask": "photo-coplan-mask.png",
@@ -124,26 +124,11 @@
    "source_url": "https://live.staticflickr.com/8473/8383297422_e2bf7e6bab_o.jpg",
    "page_url": "https://www.flickr.com/photos/kushmehta08/8383297422/",
    "origin": "direct: https://live.staticflickr.com/8473/8383297422_e2bf7e6bab_o.jpg",
-   "licence": "press / editorial use \u2014 check the source page",
+   "licence": "press / editorial use — check the source page",
    "author": "",
    "sha256": "a1dd2d91ad7af2faddf3b63fce8b817e8219d9f6aaf634a10b8d81ccaddaeb7b",
    "fetched": "2026-10-23T06:56:45+00:00",
    "note": "letterbox bars cropped by director"
-  },
-  {
-   "file": "photo-popup.jpg",
-   "kind": "photo",
-   "id": "popup",
-   "width": 4897,
-   "height": 3672,
-   "phash": "b72f291913935b99",
-   "source_url": "https://live.staticflickr.com/65535/55164127775_fe2951cb93_o.jpg",
-   "page_url": "https://www.flickr.com/photos/joeflood/55164127775/",
-   "origin": "direct: https://live.staticflickr.com/65535/55164127775_fe2951cb93_o.jpg",
-   "licence": "press / editorial use \u2014 check the source page",
-   "author": "",
-   "sha256": "3a1a1c52d5a9425239877419557133df83a9d28070e198372c0c72bf2a92f13c",
-   "fetched": "2026-10-23T06:56:45+00:00"
   },
   {
    "file": "photo-coplan-portrait.jpg",
@@ -151,11 +136,26 @@
    "derived_from": "photo-coplan.jpg",
    "source_url": "https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
    "page_url": "https://www.flickr.com/photos/haddadmedia/54479645814/",
-   "licence": "press / editorial use \u2014 check the source page",
+   "licence": "press / editorial use — check the source page",
    "width": 1300,
    "height": 1750,
    "note": "portrait crop by director (cutout kept a photographer and tent fringe)",
    "sha256": "e8f43cf12eeceb704b19ceafb3f2f15f55559a0f4d7d0b84305009d4971d2c14"
+  },
+  {
+   "file": "photo-fans.jpg",
+   "kind": "photo",
+   "id": "fans",
+   "width": 3072,
+   "height": 2304,
+   "phash": "0f8f272094256068",
+   "source_url": "https://live.staticflickr.com/7735/18117927509_302b007b10_3k.jpg",
+   "page_url": "https://www.flickr.com/photos/gsurya/18117927509/",
+   "origin": "direct: https://live.staticflickr.com/7735/18117927509_302b007b10_3k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "gsurya (Flickr) — Wankhede, IPL CSK vs MI, 2015",
+   "sha256": "2dd9600a7e6b4de9adac899abea189e0f30648c328f37164461a91c30f67901d",
+   "fetched": "2026-10-23T14:07:41+00:00"
   }
  ],
  "failed": []

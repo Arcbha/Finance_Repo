@@ -36,7 +36,7 @@ Recent reels: vodafone $8.2 · crude $8.3 · varmora $11.9 · ai-credit $9.6 + r
 - crude + varmora: script v2 needs a visual re-plan (director Phase B), then render/audit/critic.
 - Engine: HeadlineProof (library) tag ~25 px past the left margin in v1 reels; safe-zone audit now catches it.
 - Engine: FieldFigure step label swap (~0.2 s); GoNoGo grey dash; anchors `word:x#n` count from the previous anchor.
-- Look-differs uses mean frame colour; two dark reels of different hue can still read close (polymarket vs ai-credit needed a violet push to clear Δ 25). Consider a hue-histogram check if it misfires.
+- Look-differs: light reels compare mean colour (Δ ≥ 25); two dark reels compare hue mix (distance ≥ 0.35) — added 23 Oct after polymarket (violet) vs ai-credit (red/green) read Δ21 on the mean.
 
 ## Where things are
 Engine `engine/` (compile.py, render.py, style_audit.py, script_check.py, assets.py, tokens.py, runtime/: play.js camera+captions, broll.js, main.js, shots/) ·

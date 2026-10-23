@@ -397,7 +397,11 @@ def audit(slug, video=None):
         depth = float(np.mean([np.percentile(x, 90) - np.percentile(x, 10) for x in L]))
         sat = float(np.mean((F.max(3) - F.min(3)) / (F.max(3) + 1e-3)))
         slide = float((flat > 0.55).mean())
-        return {"depth": depth, "sat": sat, "slide": slide, "cinema": depth / 90 + sat / 0.45 + (1 - slide), "col": F.reshape(-1, 3).mean(0)}
+        px = F.reshape(-1, 3) / 255; mx, mn = px.max(1), px.min(1); dd = mx - mn + 1e-6; r_, g_, b_ = px.T
+        hue = np.where(mx == r_, ((g_ - b_) / dd) % 6, np.where(mx == g_, (b_ - r_) / dd + 2, (r_ - g_) / dd + 4)) / 6
+        hh = np.histogram(hue, bins=12, range=(0, 1), weights=dd * mx)[0]
+        return {"depth": depth, "sat": sat, "slide": slide, "cinema": depth / 90 + sat / 0.45 + (1 - slide), "col": F.reshape(-1, 3).mean(0),
+                "hue": hh / max(hh.sum(), 1e-9), "lum": float(L.mean())}
     mp4_ = ROOT / "studio/reels" / tl["slug"] / "renders" / f"{tl['slug']}.mp4"
     cm = cine(mp4_) if mp4_.exists() else None
     if cm:
@@ -410,10 +414,13 @@ def audit(slug, video=None):
             if m4.exists() and m4.stat().st_size > 10000:
                 c3 = cine(m4)
                 if c3:
-                    prev3.append((f.parent.parent.name, float(np.linalg.norm(c3["col"] - cm["col"]))))
-        same = [(n, d) for n, d in prev3 if d < T.get("min_ground_distance", 25)]
-        check("Look differs from the last 3 reels", not same, ", ".join(f"{n} Δ{d:.0f}" for n, d in prev3) or "no earlier renders",
-              f"mean frame colour ≥ {T.get('min_ground_distance', 25)} away from each of the last 3 reels (beige after beige reads as one reel)")
+                    # two dark reels share a near-black mean whatever their light: compare their hue mix instead
+                    dark2 = cm["lum"] < 100 and c3["lum"] < 100
+                    hd = float(1 - np.minimum(c3["hue"], cm["hue"]).sum())
+                    prev3.append((f.parent.parent.name, float(np.linalg.norm(c3["col"] - cm["col"])), hd, dark2))
+        same = [x for x in prev3 if (x[2] < T.get("min_hue_distance", 0.35) if x[3] else x[1] < T.get("min_ground_distance", 25))]
+        check("Look differs from the last 3 reels", not same, ", ".join(f"{n} " + (f"hue {h:.2f}" if dk else f"Δ{d:.0f}") for n, d, h, dk in prev3) or "no earlier renders",
+              f"each of the last 3 reels: mean colour Δ ≥ {T.get('min_ground_distance', 25)}, or for two dark reels a hue-mix distance ≥ {T.get('min_hue_distance', 0.35)} (beige after beige, or red-noir after red-noir, reads as one reel)")
         sg = tl.get("signature")
         sg = sg.get("id") if isinstance(sg, dict) else sg
         hs = [k for k, x in enumerate(tl["shots"]) if sg and (x["type"] == sg or (x.get("props") or {}).get("texture") == sg)]

@@ -32,6 +32,6 @@ jio-ipo "discovery mode" 1.1).
 ## What the audit measures (engine/style_audit.py, rendered frames at 1 fps)
 - **Cinematic (Netflix, not Discovery):** cinema = depth/90 + saturation/0.45 + (1 − slide share) ≥ 1.75, and slide
   share ≤ 50 % (a "slide" second = > 55 % of the frame within ±14 of its median colour).
-- **Look differs from the last 3 reels:** mean frame colour Δ ≥ 25 from each.
+- **Look differs from the last 3 reels:** mean frame colour Δ ≥ 25 from each; when both reels are dark (mean luminance < 100), their hue mix must differ by ≥ 0.35 instead.
 - **Signature is a set piece:** the signature shots' own frames score cinema ≥ 2.2.
 The critic judges the rest of the table on the sheet (rubric item 11).

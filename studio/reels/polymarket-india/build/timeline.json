@@ -110,11 +110,11 @@
    "at": 9.505,
    "amt": 0.07,
    "dur": 0.9,
-   "rel": 10.129
+   "rel": 10.847
   },
   {
    "kind": "step",
-   "at": 10.129,
+   "at": 10.847,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -122,7 +122,7 @@
   },
   {
    "kind": "step",
-   "at": 11.472,
+   "at": 13.512,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -132,19 +132,9 @@
   },
   {
    "kind": "step",
-   "at": 13.512,
+   "at": 17.334,
    "amt": 0.03,
    "lvl": 0.03,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 17.334,
-   "amt": 0.045,
-   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -193,20 +183,23 @@
    "ease": 0.45
   },
   {
-   "kind": "pull",
-   "at": 28.404,
-   "amt": 0.16,
-   "dur": 1.4,
-   "from": 28.104
+   "kind": "step",
+   "at": 29.987,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    10.129
+    10.847
    ],
-   "out": 13.262,
+   "out": 13.712,
    "images": [
     "assets/photo-wankhede.jpg"
    ],
@@ -217,9 +210,9 @@
   {
    "kind": "cameo",
    "at": [
-    21.393
+    21.043
    ],
-   "out": 23.782,
+   "out": 22.466,
    "images": [
     "assets/photo-coplan-portrait.jpg"
    ],
@@ -235,11 +228,11 @@
    ],
    "out": 28.104,
    "images": [
-    "assets/photo-popup.jpg"
+    "assets/photo-fans.jpg"
    ],
    "tone": "color",
-   "name": "Polymarket",
-   "role": "Pop-up bar"
+   "name": "IPL crowd",
+   "role": "Wankhede, Mumbai"
   }
  ],
  "localShots": [
@@ -260,12 +253,12 @@
   {
    "id": "floodlit-bowl",
    "kind": "shot",
-   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight towers throw cones through haze, the stands a constellation of phone screens, a giant screen; the towers die bank by bank and the phones stay lit; the return is the dark bowl revealed by a pull"
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight banks die one by one on the spoken words while the stands stay a constellation of phone screens; the return pulls back out of the near stand through raised phones to the dark bowl"
   },
   {
    "id": "caption-sodium",
    "kind": "caption",
-   "what": "title-design subtitle: each sense group strikes like a stadium lamp (ember red → amber → white-hot) with a halo behind the italic key word, a soft cast shadow below and a filament rule that warms with the first word"
+   "what": "floodlight title design: the cue stands on the pitch in perspective, the key phrase twice the size lit amber→white-hot with a halo behind it and a long cast shadow thrown forward onto the grass; each sense group strikes like a lamp warming"
   },
   {
    "id": "floodlit-haze",
@@ -347,7 +340,13 @@
    "at": {
     "in": 7.221,
     "board": 7.746,
-    "cut": 9.505
+    "cut": 9.505,
+    "cuts": [
+     8.854,
+     9.18,
+     9.505,
+     9.805
+    ]
    }
   },
   {
@@ -375,7 +374,7 @@
     ]
    },
    "at": {
-    "in": 10.129,
+    "in": 10.847,
     "trips": [
      14.747,
      16.626,
@@ -405,7 +404,7 @@
    },
    "at": {
     "in": 20.943,
-    "leftOn": 22.125,
+    "leftOn": 22.666,
     "leftTag": 23.432,
     "rightOn": 24.29,
     "rightShut": 24.748
@@ -617,7 +616,7 @@
      "at": 10.23
     }
    ],
-   "style": "serif"
+   "style": "sodium"
   },
   {
    "in": 11.472,

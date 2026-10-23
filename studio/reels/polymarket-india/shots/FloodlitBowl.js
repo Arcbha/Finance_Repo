@@ -1,4 +1,5 @@
-// @shot {"props": ["phase", "screen"], "optional": ["screenSub", "logo"], "anchors": ["in", "board", "cut"]}
+// @shot {"props": ["phase", "screen"], "optional": ["screenSub", "logo"], "anchors": ["in", "board", "cut"], "optionalAnchors": ["cuts"]}
+// cuts (lit phase): one anchor per tower bank, killed in that order — far left, far right, near left, near right.
 // FloodlitBowl — signature set piece: a cricket ground at night seen from the upper tier. Four floodlight towers throw
 // cones through haze onto the oval; the stands are a constellation of crowd and phone screens; a giant screen hangs
 // over the far stand. phase "lit": lights on, the camera pushes in; on `cut` the towers die bank by bank and the screen
@@ -22,14 +23,16 @@ E.shot('FloodlitBowl', ctx => {
     [40, 70, 300, 1.25, [260, 980]], [1040, 1010, 300, 1.25, [100, 820]],
     [250, 260, 640, 0.7, [380, 900]], [830, 820, 640, 0.7, [180, 700]],
   ];
-  const cutAt = k => at.cut + k * 0.14;                     // towers die one after another
+  const order = [2, 3, 0, 1], cl = at.cuts && at.cuts.length ? at.cuts : null;
+  const cutAt = k => cl ? cl[Math.min(cl.length - 1, order.indexOf(k))] : at.cut + k * 0.14;   // banks die one by one on their words
+  const lastCut = cl ? Math.max(...cl) : at.cut + 0.42;
   let g, scr, txt, sub, strike, logo;
   const sx = 478, sy = 760;                                  // the giant screen (world coords)
   return {
     win: [T - 0.05, N + 0.45],
-    keys: dark0 ? [[T, 430, 940, 1.0], [N, 520, 880, 1.05]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
+    keys: dark0 ? [[T, 470, 1620, 1.75], [T + (N - T) * 0.55, 478, 1180, 1.22], [N, 486, 900, 1.0]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
     fast: [],
-    events: [T, at.board, at.cut, ...(dark0 ? [] : [at.cut + 0.42])],
+    events: [T, at.board, at.cut, ...(cl || []), ...(dark0 ? [] : [lastCut + 0.3])],
     capModes: [[T, N, 'dark']],
     build() {
       const c = W.canvas(); E.css(c, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' });
@@ -78,9 +81,9 @@ E.shot('FloodlitBowl', ctx => {
         if (d.ph) {
           const tw = 0.4 + 0.6 * Math.sin(t * (2.2 + H(d.seed) * 4.5) + d.seed) ** 2;
           const wv = dark0 ? Math.max(0, 1 - Math.abs((d.x / 1080) - wave * 1.3 + 0.15) * 5) : 0;
-          const a = (dark0 ? 0.7 + 0.3 * wv : 0.5 + 0.4 * (1 - L)) * tw;
+          const a = Math.min(1, (dark0 ? 0.9 + 0.4 * wv : 0.55 + 0.45 * (1 - L)) * tw);
           g.fillStyle = W.rgba(H(d.seed * 9) > 0.82 ? PAL.sodiumHi : PAL.phone, a);
-          g.fillRect(d.x, d.y, d.s, d.s * 1.3);
+          g.fillRect(d.x, d.y, d.s * (dark0 ? 1.5 : 1.2), d.s * (dark0 ? 2 : 1.6));
           if (d.s > 3.2 || (dark0 && H(d.seed * 2) > 0.7)) W.bloom(g, d.x, d.y, d.s * 6, H(d.seed * 9) > 0.5 ? PAL.phone : PAL.sodium, a * (dark0 ? 0.3 : 0.18));
         } else if (L > 0.02) {
           g.fillStyle = `rgba(190,190,255,${0.45 * L * (0.6 + H(d.seed) * 0.4)})`; g.fillRect(d.x, d.y, d.s, d.s);
@@ -113,18 +116,40 @@ E.shot('FloodlitBowl', ctx => {
       // depth: the near stand's dark lip at the foot + vignette
       const lip = g.createLinearGradient(0, 1500, 0, 2080); lip.addColorStop(0, 'rgba(6,3,12,0)'); lip.addColorStop(1, 'rgba(6,3,12,.9)');
       g.fillStyle = lip; g.fillRect(-ox, 1500, 1320, 600);
+      // the near stand: rows of heads in silhouette, phones held up — the constellation in the foreground
+      for (let r = 0; r < 6; r++) {
+        const ry0 = 1560 + r * 115, hr0 = 22 + r * 7, step = 64 + r * 16;
+        for (let x0 = -100 + (r % 2) * step / 2; x0 < 1200; x0 += step) {
+          const id = r * 97 + Math.round(x0), sway = Math.sin(t * 1.3 + id) * 4;
+          const x = x0 + (H(id * 2.3) - 0.5) * step * 0.7, ry = ry0 + (H(id * 4.1) - 0.5) * 34, hr = hr0 * (0.78 + H(id * 6.7) * 0.45);
+          g.fillStyle = '#07040f'; g.beginPath(); g.ellipse(x + sway, ry, hr, hr * 1.15, 0, 0, 6.283); g.fill();
+          g.fillRect(x + sway - hr * 1.6, ry + hr * 0.8, hr * 3.2, 140);
+          const hasP = H(id * 1.7) > (dark0 ? 0.42 : 0.68);
+          if (hasP) {
+            const px = x + sway + (H(id) - 0.5) * hr * 2.2, py = ry - hr * (1.4 + H(id * 3) * 0.8), pw = 10 + r * 3.2, phh = pw * 1.75;
+            const tw = 0.75 + 0.25 * Math.sin(t * (2 + H(id) * 3) + id);
+            g.globalCompositeOperation = 'lighter';
+            W.bloom(g, px, py, pw * 4.5, H(id * 5) > 0.75 ? PAL.sodium : PAL.phone, (dark0 ? 0.55 : 0.35) * tw);
+            g.fillStyle = W.rgba(PAL.phone, (dark0 ? 0.95 : 0.8) * tw); g.fillRect(px - pw / 2, py - phh / 2, pw, phh);
+            g.globalCompositeOperation = 'source-over';
+          } else {
+            g.strokeStyle = W.rgba(dark0 ? PAL.cool : PAL.sodium, dark0 ? 0.25 : 0.4 * L + 0.1); g.lineWidth = 2;
+            g.beginPath(); g.ellipse(x + sway, ry, hr, hr * 1.15, 0, 3.6, 5.8); g.stroke();
+          }
+        }
+      }
       const v = g.createRadialGradient(500, 900, 420, 540, 960, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,16,.55)');
       g.fillStyle = v; g.fillRect(-ox, -oy, 1320, 2240);
       // the screen: lit → struck through on cut (lit phase); dark → relights on board (dark phase)
       const on = dark0 ? 0.5 + 0.5 * E.eOut(E.P(t, at.board - 0.08, at.board + 0.35)) * (t < at.board + 0.12 ? 0.6 + 0.4 * Math.sin(t * 70) : 1) : 1;
-      const off = dark0 ? 0 : E.P(t, at.cut + 0.42, at.cut + 0.7);
+      const off = dark0 ? 0 : E.P(t, lastCut + 0.3, lastCut + 0.58);
       W.xfade(ctx.layer, t, T, N);
       const ent = E.eOut(E.P(t, T - 0.05, T + 0.45));
       E.css(scr, { opacity: ent, filter: `blur(${(1 - ent) * 12}px)` });
       E.css(logo, { opacity: (dark0 ? on : 1 - off * 0.7) });
       E.css(txt, { opacity: dark0 ? on : 1 - off * 0.55, textShadow: `0 0 18px rgba(255,179,71,${0.5 * (dark0 ? on : 1 - off)})` });
       E.css(sub, { opacity: dark0 ? E.eOut(E.P(t, at.board + 0.3, at.board + 0.6)) : 0 });
-      E.css(strike, { transform: `scaleX(${dark0 ? 0 : E.eOut(E.P(t, at.cut + 0.42, at.cut + 0.72))})` });
+      E.css(strike, { transform: `scaleX(${dark0 ? 0 : E.eOut(E.P(t, lastCut + 0.3, lastCut + 0.6))})` });
       E.css(scr, { boxShadow: `0 0 0 2px rgba(255,179,71,${0.18 * (dark0 ? on : 1)}),0 0 ${60 * (dark0 ? on : 1 - off * 0.6)}px rgba(255,179,71,${0.35 * (dark0 ? on : 1 - off * 0.6)}),0 30px 80px rgba(0,0,0,.7)` });
     },
   };

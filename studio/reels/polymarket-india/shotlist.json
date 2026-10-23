@@ -9,10 +9,7 @@
   "camera": "phrase",
   "rotation": [
    "sodium"
-  ],
-  "cues": {
-   "4": "serif"
-  }
+  ]
  },
  "moves": [
   {
@@ -29,21 +26,15 @@
    "kind": "whip",
    "at": "word:But-0.2",
    "amt": 0.25
-  },
-  {
-   "kind": "pull",
-   "at": "word:stuck-0.6",
-   "amt": 0.16,
-   "dur": 1.4
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    "word:Indian-0.36"
+    "word:bets-0.1"
    ],
-   "out": "word:Since-0.25",
+   "out": "word:Since+0.2",
    "images": [
     "assets/photo-wankhede.jpg"
    ],
@@ -54,9 +45,9 @@
   {
    "kind": "cameo",
    "at": [
-    "word:But+0.25"
+    "word:But-0.1"
    ],
-   "out": "word:itself+0.35",
+   "out": "word:blocked-0.05",
    "images": [
     "assets/photo-coplan-portrait.jpg"
    ],
@@ -72,23 +63,23 @@
    ],
    "out": "word:stuck-0.6",
    "images": [
-    "assets/photo-popup.jpg"
+    "assets/photo-fans.jpg"
    ],
    "tone": "color",
-   "name": "Polymarket",
-   "role": "Pop-up bar"
+   "name": "IPL crowd",
+   "role": "Wankhede, Mumbai"
   }
  ],
  "novelty": [
   {
    "id": "floodlit-bowl",
    "kind": "shot",
-   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight towers throw cones through haze, the stands a constellation of phone screens, a giant screen; the towers die bank by bank and the phones stay lit; the return is the dark bowl revealed by a pull"
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight banks die one by one on the spoken words while the stands stay a constellation of phone screens; the return pulls back out of the near stand through raised phones to the dark bowl"
   },
   {
    "id": "caption-sodium",
    "kind": "caption",
-   "what": "title-design subtitle: each sense group strikes like a stadium lamp (ember red → amber → white-hot) with a halo behind the italic key word, a soft cast shadow below and a filament rule that warms with the first word"
+   "what": "floodlight title design: the cue stands on the pitch in perspective, the key phrase twice the size lit amber→white-hot with a halo behind it and a long cast shadow thrown forward onto the grass; each sense group strikes like a lamp warming"
   },
   {
    "id": "floodlit-haze",
@@ -160,7 +151,13 @@
    "anchors": {
     "in": "word:Five-0.2",
     "board": "word:months",
-    "cut": "word:dark"
+    "cut": "word:dark",
+    "cuts": [
+     "word:site",
+     "word:went",
+     "word:dark",
+     "word:dark+0.3"
+    ]
    }
   },
   {
@@ -187,7 +184,7 @@
     ]
    },
    "anchors": {
-    "in": "word:Indian-0.36",
+    "in": "word:bets-0.1",
     "trips": [
      "word:May",
      "word:banned",
@@ -216,7 +213,7 @@
    },
    "anchors": {
     "in": "word:But-0.2",
-    "leftOn": "word:never",
+    "leftOn": "word:blocked+0.15",
     "leftTag": "word:itself",
     "rightOn": "word:Kalshi",
     "rightShut": "word:did"
