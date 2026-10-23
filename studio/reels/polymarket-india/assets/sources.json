@@ -1,0 +1,162 @@
+{
+ "slug": "polymarket-india",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1408,
+   "height": 424,
+   "source_url": "https://www.livemint.com/companies/news/polymarket-blocked-in-india-what-the-prediction-market-does-why-it-was-banned-and-what-went-wrong-11792725722366.html",
+   "title": "Polymarket blocked in India: What the prediction market does, why it was banned and what went wrong",
+   "highlight": [
+    48,
+    46,
+    1159,
+    82
+   ],
+   "licence": "screenshot of the cited article (editorial use)",
+   "sha256": "1fc71696ee584079b7cc7aeb64b5c74aab96a6b426f6ac6e3100ea74c88e5a28",
+   "fetched": "2026-10-23T06:55:14+00:00"
+  },
+  {
+   "file": "logo-polymarket.svg",
+   "kind": "logo",
+   "name": "Polymarket",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://polymarket.com (inline header SVG)",
+   "page_url": "https://polymarket.com",
+   "licence": "trademark — editorial use",
+   "wikipedia": "Polymarket",
+   "sha256": "3a2fa17a43aad5f3b1c806685e42ad687ff9f6d404e025667ac0dbffc4deb5eb",
+   "fetched": "2026-10-23T06:55:16+00:00"
+  },
+  {
+   "file": "logo-polymarket.png",
+   "kind": "logo-raster",
+   "name": "Polymarket",
+   "format": "png",
+   "derived_from": "logo-polymarket.svg",
+   "width": 1600,
+   "sha256": "cffc38128b5982cf5d59b6caa155b249a2f5c70e5f177f52a3e9216942e71553",
+   "fetched": "2026-10-23T06:55:16+00:00"
+  },
+  {
+   "file": "logo-kalshi.svg",
+   "kind": "logo",
+   "name": "Kalshi",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Kalshi-logo-2026.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Kalshi-logo-2026.svg",
+   "wikipedia": "Kalshi",
+   "licence": "see file page",
+   "author": "",
+   "sha256": "f57196a116616fe7e51f548bbfca3fcb878221c90d17ad470b183b0703ed824d",
+   "fetched": "2026-10-23T06:56:02+00:00"
+  },
+  {
+   "file": "logo-kalshi.png",
+   "kind": "logo-raster",
+   "name": "Kalshi",
+   "format": "png",
+   "derived_from": "logo-kalshi.svg",
+   "width": 1600,
+   "sha256": "ed8f9ba2fb795af74faa179a32ee5b5a6b88dd1fbbafc3a03074b3dbacf3487b",
+   "fetched": "2026-10-23T06:56:02+00:00"
+  },
+  {
+   "file": "photo-coplan.jpg",
+   "kind": "photo",
+   "id": "coplan",
+   "width": 5000,
+   "height": 3333,
+   "phash": "26239ada1f2e2737",
+   "source_url": "https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
+   "page_url": "https://www.flickr.com/photos/haddadmedia/54479645814/",
+   "origin": "direct: https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-coplan-cutout.png",
+   "mask": "photo-coplan-mask.png",
+   "launch": "photo-coplan-launch.png",
+   "trim": [
+    262,
+    58,
+    1427,
+    1333
+   ],
+   "launch_pad": 178,
+   "sha256": "9f34b3145f3bff11421340514e1b9d4cdd0ae2160e51f4b67a6d08051bad7c2c",
+   "fetched": "2026-10-23T06:56:44+00:00"
+  },
+  {
+   "file": "photo-coplan-cutout.png",
+   "kind": "photo-cutout",
+   "id": "coplan",
+   "derived_from": "photo-coplan.jpg",
+   "sha256": "7c20061841d826e5883b73a03dcd976d9c9bb21984c6e15e1a84e56061721bcd",
+   "fetched": "2026-10-23T06:56:44+00:00"
+  },
+  {
+   "file": "photo-coplan-mask.png",
+   "kind": "photo-mask",
+   "id": "coplan",
+   "derived_from": "photo-coplan.jpg",
+   "sha256": "299ec01624954fe61aea9746d1a4b54813fb808203c4cc4e9bfa3c79c1711fd5",
+   "fetched": "2026-10-23T06:56:44+00:00"
+  },
+  {
+   "file": "photo-coplan-launch.png",
+   "kind": "photo-launch",
+   "id": "coplan",
+   "derived_from": "photo-coplan.jpg",
+   "sha256": "c7a37882e7aefae7b75b5dba55244dcaff619a4c1e6f22f6d2166247a91e9bfb",
+   "fetched": "2026-10-23T06:56:44+00:00"
+  },
+  {
+   "file": "photo-wankhede.jpg",
+   "kind": "photo",
+   "id": "wankhede",
+   "width": 3264,
+   "height": 2003,
+   "phash": "79e06b33036c0696",
+   "source_url": "https://live.staticflickr.com/8473/8383297422_e2bf7e6bab_o.jpg",
+   "page_url": "https://www.flickr.com/photos/kushmehta08/8383297422/",
+   "origin": "direct: https://live.staticflickr.com/8473/8383297422_e2bf7e6bab_o.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "a1dd2d91ad7af2faddf3b63fce8b817e8219d9f6aaf634a10b8d81ccaddaeb7b",
+   "fetched": "2026-10-23T06:56:45+00:00",
+   "note": "letterbox bars cropped by director"
+  },
+  {
+   "file": "photo-coplan-portrait.jpg",
+   "kind": "photo",
+   "derived_from": "photo-coplan.jpg",
+   "source_url": "https://live.staticflickr.com/65535/54479645814_97d6a11037_o.jpg",
+   "page_url": "https://www.flickr.com/photos/haddadmedia/54479645814/",
+   "licence": "press / editorial use — check the source page",
+   "width": 1300,
+   "height": 1750,
+   "note": "portrait crop by director (cutout kept a photographer and tent fringe)",
+   "sha256": "e8f43cf12eeceb704b19ceafb3f2f15f55559a0f4d7d0b84305009d4971d2c14"
+  },
+  {
+   "file": "photo-fans.jpg",
+   "kind": "photo",
+   "id": "fans",
+   "width": 3072,
+   "height": 2304,
+   "phash": "0f8f272094256068",
+   "source_url": "https://live.staticflickr.com/7735/18117927509_302b007b10_3k.jpg",
+   "page_url": "https://www.flickr.com/photos/gsurya/18117927509/",
+   "origin": "direct: https://live.staticflickr.com/7735/18117927509_302b007b10_3k.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "gsurya (Flickr) — Wankhede, IPL CSK vs MI, 2015",
+   "sha256": "2dd9600a7e6b4de9adac899abea189e0f30648c328f37164461a91c30f67901d",
+   "fetched": "2026-10-23T14:07:41+00:00"
+  }
+ ],
+ "failed": []
+}

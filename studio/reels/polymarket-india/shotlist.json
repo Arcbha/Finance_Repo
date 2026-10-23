@@ -1,0 +1,243 @@
+{
+ "slug": "polymarket-india",
+ "theme": "ember",
+ "background": "floodlit-haze",
+ "camera": "v2",
+ "signature": "FloodlitBowl",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "sodium"
+  ]
+ },
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:Bet",
+   "amt": 0.06
+  },
+  {
+   "kind": "punch",
+   "at": "word:dark",
+   "amt": 0.07
+  },
+  {
+   "kind": "whip",
+   "at": "word:But-0.2",
+   "amt": 0.25
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    "word:bets-0.1"
+   ],
+   "out": "word:Since+0.2",
+   "images": [
+    "assets/photo-wankhede.jpg"
+   ],
+   "tone": "color",
+   "name": "Wankhede Stadium",
+   "role": "Mumbai"
+  },
+  {
+   "kind": "cameo",
+   "at": [
+    "word:But-0.1"
+   ],
+   "out": "word:blocked-0.05",
+   "images": [
+    "assets/photo-coplan-portrait.jpg"
+   ],
+   "tone": "color",
+   "name": "Shayne Coplan",
+   "role": "Founder & CEO, Polymarket",
+   "side": "right"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Users-0.15"
+   ],
+   "out": "word:stuck-0.6",
+   "images": [
+    "assets/photo-fans.jpg"
+   ],
+   "tone": "color",
+   "name": "IPL crowd",
+   "role": "Wankhede, Mumbai"
+  }
+ ],
+ "novelty": [
+  {
+   "id": "floodlit-bowl",
+   "kind": "shot",
+   "what": "signature set piece: a cricket ground at night from the upper tier — four floodlight banks die one by one on the spoken words while the stands stay a constellation of phone screens; the return pulls back out of the near stand through raised phones to the dark bowl"
+  },
+  {
+   "id": "caption-sodium",
+   "kind": "caption",
+   "what": "signature subtitle: each phrase strikes at amber and warms to white-hot like a stadium lamp; the key phrase twice the size with an amber halo; no rule, no serif"
+  },
+  {
+   "id": "floodlit-haze",
+   "kind": "background",
+   "what": "violet night ground: two floodlight beams raking slowly through haze with motes in the light, a magenta rim of distant stands breathing at the foot"
+  },
+  {
+   "id": "pocket-market",
+   "kind": "shot",
+   "what": "hook as a phone held up in the stands: a cricket market (no numbers, a breathing probability bar), a thumb tap, the USDC pay row, then a steel roller shutter drops over the screen with a lock"
+  },
+  {
+   "id": "breaker-panel",
+   "kind": "shot",
+   "what": "the crackdown as the ground's lighting panel: four breakers trip on their words (lever throws, spark, pilot lamp dies) and the control room loses light with each"
+  },
+  {
+   "id": "roller-shutters",
+   "kind": "shot",
+   "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  }
+ ],
+ "shots": [
+  {
+   "type": "PocketMarket",
+   "props": {
+    "tag": "CRICKET",
+    "question": "Will India win the final?",
+    "pay": "Pay with USDC",
+    "block": "Blocked in India"
+   },
+   "anchors": {
+    "in": "t:0",
+    "market": "word:cricket",
+    "pay": "word:offshore",
+    "shut": "word:shut",
+    "block": "word:door"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     46,
+     1159,
+     82
+    ],
+    "tags": [
+     "@Polymarket on X",
+     "Withheld in India"
+    ],
+    "source": "Mint · 23 Oct 2026"
+   },
+   "anchors": {
+    "in": "word:Polymarket's-0.25",
+    "tags": "words:X,withheld",
+    "highlight": "word:account"
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "props": {
+    "phase": "lit",
+    "screen": "polymarket.com"
+   },
+   "anchors": {
+    "in": "word:Five-0.2",
+    "board": "word:months",
+    "cut": "word:dark",
+    "cuts": [
+     "word:site",
+     "word:went",
+     "word:dark",
+     "word:dark+0.3"
+    ]
+   }
+  },
+  {
+   "type": "BreakerPanel",
+   "props": {
+    "plate": "Online Gaming Act · India",
+    "breakers": [
+     {
+      "big": "1 May",
+      "small": "Rules in force"
+     },
+     {
+      "big": "Money games",
+      "small": "Banned"
+     },
+     {
+      "big": "Polymarket",
+      "small": "Listed by MeitY"
+     },
+     {
+      "big": "69A",
+      "small": "IT Act block"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:bets-0.1",
+    "trips": [
+     "word:May",
+     "word:banned",
+     "word:lists+0.4",
+     "word:sixty-nine"
+    ],
+    "warns": [
+     "word:online",
+     "word:MeitY",
+     "word:under"
+    ]
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "India not on its own block list"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "anchors": {
+    "in": "word:But-0.2",
+    "leftOn": "word:blocked+0.15",
+    "leftTag": "word:itself",
+    "rightOn": "word:Kalshi",
+    "rightShut": "word:did"
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "props": {
+    "phase": "dark",
+    "screen": "polymarket.com",
+    "screenSub": "Live outside India"
+   },
+   "anchors": {
+    "in": "word:stuck-0.6",
+    "board": "word:offshore",
+    "cut": "word:which"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:it"
+   }
+  }
+ ]
+}

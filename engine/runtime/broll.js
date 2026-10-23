@@ -43,7 +43,8 @@
       // camera v2: the tag sits in the upper third, clear of the caption band (it read as one block with the caption)
       // name / role may be arrays (one per image of a pair): each photo then carries its own tag. Camera v2 insets the
       // tag 30 px so it stays in the safe zone under the stage's phrase steps.
-      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? (E.tl.camera === 'v2' ? 300 : 1080)}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
+      // v2: a soft dark scrim behind the tag (a white logo or sky behind it ate the role line — ai-credit-spreads)
+      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? (E.tl.camera === 'v2' ? 300 : 1080)}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px;${E.tl.camera === 'v2' ? 'padding:14px 22px 16px;margin:-14px -22px;border-radius:16px;background:radial-gradient(120% 140% at 30% 50%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 70%,rgba(0,0,0,0) 100%)' : ''}"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
         ${rl ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(rl)}</div>` : ''}</div>`);
       if (Array.isArray(b.name)) { it.tags = b.name.map((nm, i) => { const tg = tagOf(nm, Array.isArray(b.role) ? b.role[i] : b.role); root.append(tg); return tg }) }
       else if (b.name) { const tag = tagOf(b.name, b.role); root.append(tag); it.tag = tag }
@@ -98,12 +99,16 @@
         css(el, { opacity: (k > 0 ? 1 : 0) * (1 - lift), filter: `blur(${(1 - Math.min(1, k * 1.6)) * 10 + under * 1.2}px) brightness(${1 - under * 0.08})`,
           transform: `translateY(${lift * -60}px) scale(${lerp(1.12, 1, pop) * (1 - under * 0.03)}) rotate(${tilt + (1 - k) * tilt}deg)` });
       });
+      // v2: no name tag while the caption already says the name ("Ken Griffin" tag over "Ken Griffin warns")
+      const said = nm => E.tl.camera === 'v2' && (E.tl.captions || []).some(c => t >= c.in && t < c.out && c.words.map(w => w.t).join(' ').toLowerCase().includes(String(nm).toLowerCase().split(' ').pop()));
       if (it.tags) it.tags.forEach((tg, i) => {
         const at = A[Math.min(i, A.length - 1)], nx = A[i + 1] ?? out + 0.4, s = eOut(P(t, at + 0.2, at + 0.5)) * (1 - P(t, nx - 0.05, nx + 0.15));
-        css(tg, { opacity: s * (1 - lift), transform: `translateY(${(1 - eOut(P(t, at + 0.2, at + 0.5))) * 16}px)` });
+        if (tg.firstElementChild) tg.firstElementChild.style.display = said(b.name[i]) ? 'none' : '';   // keep the role, drop the repeated name
+        css(tg, { opacity: s * (1 - (E.tl.camera === 'v2' ? P(t, out - 0.2, out + 0.02) : lift)), transform: `translateY(${(1 - eOut(P(t, at + 0.2, at + 0.5))) * 16}px)` });
       });
       if (it.tag) {
-        const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` });
+        const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); if (b.kind === 'full' && it.tag.firstElementChild) it.tag.firstElementChild.style.display = said(b.name) ? 'none' : '';
+        css(it.tag, { opacity: s * (1 - (E.tl.camera === 'v2' ? P(t, out - 0.2, out + 0.02) : lift)), transform: `translateY(${(1 - s) * 16}px)` });
         // over a full-frame photo a cameo's name reads white with a dark shadow (T6); on the canvas, theme ink
         if (b.kind === 'cameo') {
           const onPhoto = items.some(x => x.b.kind === 'full' && t >= x.b.at[0] && t < x.b.out + 0.2);
