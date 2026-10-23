@@ -1,0 +1,1085 @@
+{
+ "slug": "ai-credit-spreads",
+ "duration": 33.812,
+ "voiceEnd": 32.112,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "paper",
+  "label": "newsprint, black ink, marigold marker",
+  "dark": false,
+  "canvas": [
+   "#f6f2e8",
+   "#eee7d8",
+   "#e2d9c6"
+  ],
+  "ink": "#151413",
+  "inkRGB": "21,20,19",
+  "sub": "#6f685c",
+  "shadowRGB": "40,30,20",
+  "accent": "#f5b301",
+  "accentRGB": "245,179,1",
+  "accentHi": "#ffd65c",
+  "onAccent": "#151413",
+  "surf0": "#fcfaf4",
+  "surf1": "#f5f0e5",
+  "track": "#e3dccd",
+  "chip": "#efe8da",
+  "line": "#e6dfd1",
+  "gain": "#237a4b",
+  "gainRGB": "35,122,75",
+  "gainHi": "#7cc79c",
+  "loss": "#c9231a",
+  "lossRGB": "201,35,26",
+  "lossHi": "#f07a6c",
+  "field": [
+   "#e29a00",
+   "#f5b301",
+   "#ffd866"
+  ],
+  "fieldGlow": "#fff6d6",
+  "fieldDeep": "#a86d00",
+  "onField": "#151413",
+  "onFieldRGB": "21,20,19",
+  "cells": "90,60,0",
+  "cellsBg": [
+   "#f5b301",
+   "#c98a00",
+   "#5a3b00"
+  ],
+  "capGlow": "246,242,232",
+  "capField": [
+   "#151413",
+   "#151413",
+   "#9e170d",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffd65c",
+   "#ff9a8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#151413",
+  "capLight": [
+   "#151413",
+   "#151413",
+   "#c9231a",
+   "#237a4b"
+  ],
+  "capMarker": true,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "whip",
+   "at": 4.457,
+   "amt": 0.28,
+   "dur": 0.0
+  },
+  {
+   "kind": "step",
+   "at": 4.457,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 7.202,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 9.773,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 11.205,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 13.962,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 17.568,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.872,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "punch",
+   "at": 21.045,
+   "amt": 0.07,
+   "dur": 0.9,
+   "rel": 26.304
+  },
+  {
+   "kind": "step",
+   "at": 26.304,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 26.604,
+   "amt": 0.14,
+   "dur": 1.3,
+   "from": 26.304
+  },
+  {
+   "kind": "step",
+   "at": 29.725,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 31.559,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    11.344
+   ],
+   "out": 13.962,
+   "images": [
+    "assets/photo-fairwater.jpg"
+   ],
+   "tone": "color",
+   "name": "Microsoft Fairwater",
+   "role": "AI datacentre · Wisconsin"
+  },
+  {
+   "kind": "full",
+   "at": [
+    21.856,
+    24.111
+   ],
+   "out": 26.304,
+   "images": [
+    "assets/photo-griffin.jpg",
+    "assets/photo-gray.jpg"
+   ],
+   "tone": "color",
+   "name": [
+    "Ken Griffin",
+    "Jon Gray"
+   ],
+   "role": [
+    "Citadel",
+    "Blackstone"
+   ]
+  }
+ ],
+ "localShots": [
+  "PlayersBoard",
+  "RallyTape",
+  "Seismograph"
+ ],
+ "localFiles": [
+  "PlayersBoard",
+  "RallyTape",
+  "Seismograph",
+  "caption-seismo",
+  "guilloche"
+ ],
+ "background": "guilloche",
+ "novelty": [
+  {
+   "id": "seismograph-drum",
+   "kind": "shot",
+   "what": "signature: a drum seismograph on the paper — brass roller, chart paper feeding down, an ink stylus that throws a tremor on the twist word; returns as a two-pen duel (calm Nifty IT pen beside the shaking credit pen) with a marigold rule dropping between them"
+  },
+  {
+   "id": "caption-seismo",
+   "kind": "caption",
+   "what": "seismograph subtitle: each sense group lands on a live hairline trace, a marigold stylus dot rides at the end of the last word, the emphasised word is recorded as one damped tremor that settles and stays drawn"
+  },
+  {
+   "id": "guilloche-certificate",
+   "kind": "background",
+   "what": "bond-certificate canvas: faint engraved guilloche rosettes (hypotrochoid lathe rings) turning very slowly, wavy security borders down both edges"
+  },
+  {
+   "id": "rally-tape",
+   "kind": "shot",
+   "what": "hook as a chart-paper strip already recording at frame 0: the sector's closes draw with an ink pen while the move counts up; the benchmark lies flat underneath as a dashed line"
+  },
+  {
+   "id": "players-board",
+   "kind": "shot",
+   "what": "comparison as a station log: the shock reading (one-session loss with a tremor glyph) above, the sector's top three players' bars counting on their names, the benchmark as a faint last row"
+  }
+ ],
+ "signature": "Seismograph",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "RallyTape",
+   "in": null,
+   "props": {
+    "title": "Your IT stocks",
+    "label": "Nifty IT · October",
+    "value": {
+     "symbol": "Nifty IT",
+     "first": 27704.8,
+     "last": 32081.25,
+     "firstDate": "2026-09-30",
+     "lastDate": "2026-10-22",
+     "pct": 15.7967,
+     "currency": "INR"
+    },
+    "bench": {
+     "symbol": "Nifty 50",
+     "first": 22620.45,
+     "last": 22687.65,
+     "firstDate": "2026-09-30",
+     "lastDate": "2026-10-22",
+     "pct": 0.2971,
+     "currency": "INR"
+    },
+    "from": "30 Sep",
+    "to": "22 Oct",
+    "path": [
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 28304.7,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-01",
+      "pct": 2.1653,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 28301.65,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-05",
+      "pct": 2.1543,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 28136.05,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-06",
+      "pct": 1.5566,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 27757.8,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-07",
+      "pct": 0.1913,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 27736.6,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-08",
+      "pct": 0.1148,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 28574.9,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-09",
+      "pct": 3.1406,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 28349.6,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-12",
+      "pct": 2.3274,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 29830.1,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-13",
+      "pct": 7.6712,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 30171.0,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-14",
+      "pct": 8.9017,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 30719.8,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-15",
+      "pct": 10.8826,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 31924.1,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-16",
+      "pct": 15.2295,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 31516.3,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-19",
+      "pct": 13.7575,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 32422.5,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-21",
+      "pct": 17.0285,
+      "currency": "INR"
+     },
+     {
+      "symbol": "Nifty IT",
+      "first": 27704.8,
+      "last": 32081.25,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-22",
+      "pct": 15.7967,
+      "currency": "INR"
+     }
+    ]
+   },
+   "at": {
+    "in": 0.0,
+    "value": 1.638,
+    "valueEnd": 3.407,
+    "bench": 3.47
+   }
+  },
+  {
+   "type": "Seismograph",
+   "in": null,
+   "props": {
+    "title": "Global credit spreads",
+    "sub": "Bond markets · Asia open, 23 Oct",
+    "mode": "quake"
+   },
+   "at": {
+    "in": 4.457,
+    "quake": 6.163
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     59,
+     137,
+     1167,
+     85
+    ],
+    "tags": [
+     "Bloomberg",
+     "23 Oct"
+    ],
+    "source": "Bloomberg · 23 Oct 2026",
+    "imageW": 1408,
+    "imageH": 489
+   },
+   "at": {
+    "in": 7.202,
+    "highlight": 8.106,
+    "tags": [
+     9.773,
+     10.098
+    ]
+   }
+  },
+  {
+   "type": "PlayersBoard",
+   "in": null,
+   "props": {
+    "shock": {
+     "symbol": "Nasdaq",
+     "first": 26702.86,
+     "last": 26008.86,
+     "firstDate": "2026-10-21",
+     "lastDate": "2026-10-22",
+     "pct": -2.599,
+     "currency": "USD"
+    },
+    "shockLabel": "Nasdaq · Thu 22 Oct",
+    "title": "Indian IT · October so far",
+    "rows": [
+     {
+      "name": "TCS",
+      "value": {
+       "symbol": "TCS",
+       "first": 2050.6,
+       "last": 2506.9,
+       "firstDate": "2026-09-30",
+       "lastDate": "2026-10-22",
+       "pct": 22.252,
+       "currency": "INR"
+      }
+     },
+     {
+      "name": "Infosys",
+      "value": {
+       "symbol": "Infosys",
+       "first": 994.1,
+       "last": 1153.35,
+       "firstDate": "2026-09-30",
+       "lastDate": "2026-10-22",
+       "pct": 16.0195,
+       "currency": "INR"
+      }
+     },
+     {
+      "name": "HCLTech",
+      "value": {
+       "symbol": "HCLTech",
+       "first": 1230.0,
+       "last": 1421.7,
+       "firstDate": "2026-09-30",
+       "lastDate": "2026-10-22",
+       "pct": 15.5854,
+       "currency": "INR"
+      }
+     }
+    ],
+    "bench": {
+     "name": "Nifty 50",
+     "value": {
+      "symbol": "Nifty 50",
+      "first": 22620.45,
+      "last": 22687.65,
+      "firstDate": "2026-09-30",
+      "lastDate": "2026-10-22",
+      "pct": 0.2971,
+      "currency": "INR"
+     }
+    }
+   },
+   "at": {
+    "in": 13.962,
+    "shock": 15.834,
+    "shockEnd": 17.205,
+    "rows": [
+     17.568,
+     18.228,
+     19.412
+    ],
+    "bench": 20.454
+   }
+  },
+  {
+   "type": "Seismograph",
+   "in": null,
+   "props": {
+    "title": "Global credit spreads",
+    "sub": "Nifty IT vs global credit",
+    "mode": "duel",
+    "calmLabel": "Nifty IT"
+   },
+   "at": {
+    "in": 26.304,
+    "quake": 26.304,
+    "side": 29.1,
+    "calm": 30.701
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 32.112
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Your IT stocks: *^up* 15.8% this month.",
+   "out": 4.537,
+   "words": [
+    {
+     "t": "Your",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "IT",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "stocks:",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "up",
+     "k": "^",
+     "sp": true,
+     "at": 1.446
+    },
+    {
+     "t": "15.8%",
+     "k": "",
+     "sp": true,
+     "at": 1.446
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 1.446
+    },
+    {
+     "t": "month.",
+     "k": "",
+     "sp": false,
+     "at": 1.446
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 4.537,
+   "text": "But the bond market just *ran* for cover.",
+   "out": 7.322,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 4.537
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 4.537
+    },
+    {
+     "t": "bond",
+     "k": "",
+     "sp": true,
+     "at": 4.537
+    },
+    {
+     "t": "market",
+     "k": "",
+     "sp": true,
+     "at": 5.38
+    },
+    {
+     "t": "just",
+     "k": "",
+     "sp": true,
+     "at": 5.38
+    },
+    {
+     "t": "ran",
+     "k": "a",
+     "sp": true,
+     "at": 6.163
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 6.163
+    },
+    {
+     "t": "cover.",
+     "k": "",
+     "sp": false,
+     "at": 6.163
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 7.322,
+   "text": "Its biggest risk-off in over a year,",
+   "out": 9.773,
+   "words": [
+    {
+     "t": "Its",
+     "k": "",
+     "sp": true,
+     "at": 7.322
+    },
+    {
+     "t": "biggest",
+     "k": "",
+     "sp": true,
+     "at": 7.322
+    },
+    {
+     "t": "risk-off",
+     "k": "",
+     "sp": true,
+     "at": 7.322
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 8.63
+    },
+    {
+     "t": "over",
+     "k": "",
+     "sp": true,
+     "at": 8.63
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 8.63
+    },
+    {
+     "t": "year,",
+     "k": "",
+     "sp": false,
+     "at": 8.63
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 9.773,
+   "text": "says Bloomberg.",
+   "out": 11.205,
+   "words": [
+    {
+     "t": "says",
+     "k": "",
+     "sp": true,
+     "at": 9.773
+    },
+    {
+     "t": "Bloomberg.",
+     "k": "",
+     "sp": false,
+     "at": 9.773
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 11.205,
+   "text": "The fear: *debt*-fuelled AI spending.",
+   "out": 14.082,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 11.205
+    },
+    {
+     "t": "fear:",
+     "k": "",
+     "sp": true,
+     "at": 11.205
+    },
+    {
+     "t": "debt-fuelled",
+     "k": "a",
+     "sp": true,
+     "at": 11.909
+    },
+    {
+     "t": "AI",
+     "k": "",
+     "sp": true,
+     "at": 11.909
+    },
+    {
+     "t": "spending.",
+     "k": "",
+     "sp": false,
+     "at": 11.909
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 14.082,
+   "text": "Thursday, the Nasdaq *_fell* 2.6%.",
+   "out": 17.568,
+   "words": [
+    {
+     "t": "Thursday,",
+     "k": "",
+     "sp": true,
+     "at": 14.082
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 14.792
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": true,
+     "at": 14.792
+    },
+    {
+     "t": "fell",
+     "k": "_",
+     "sp": true,
+     "at": 15.509
+    },
+    {
+     "t": "2.6%.",
+     "k": "",
+     "sp": false,
+     "at": 15.509
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 17.568,
+   "text": "TCS, Infosys,",
+   "out": 18.872,
+   "words": [
+    {
+     "t": "TCS,",
+     "k": "",
+     "sp": true,
+     "at": 17.568
+    },
+    {
+     "t": "Infosys,",
+     "k": "",
+     "sp": false,
+     "at": 17.568
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 18.872,
+   "text": "HCLTech still hold October's *^gains*.",
+   "out": 21.936,
+   "words": [
+    {
+     "t": "HCLTech",
+     "k": "",
+     "sp": true,
+     "at": 18.872
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 18.872
+    },
+    {
+     "t": "hold",
+     "k": "",
+     "sp": true,
+     "at": 18.872
+    },
+    {
+     "t": "October's",
+     "k": "",
+     "sp": true,
+     "at": 18.872
+    },
+    {
+     "t": "gains.",
+     "k": "^",
+     "sp": false,
+     "at": 21.045
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 21.936,
+   "text": "Ken Griffin warns of a *bubble*.",
+   "out": 24.191,
+   "words": [
+    {
+     "t": "Ken",
+     "k": "",
+     "sp": true,
+     "at": 21.936
+    },
+    {
+     "t": "Griffin",
+     "k": "",
+     "sp": true,
+     "at": 21.936
+    },
+    {
+     "t": "warns",
+     "k": "",
+     "sp": true,
+     "at": 21.936
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 23.111
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 23.111
+    },
+    {
+     "t": "bubble.",
+     "k": "a",
+     "sp": false,
+     "at": 23.484
+    }
+   ],
+   "style": "wipe"
+  },
+  {
+   "in": 24.191,
+   "text": "Jon Gray: demand is almost *parabolic*.",
+   "out": 27.161,
+   "words": [
+    {
+     "t": "Jon",
+     "k": "",
+     "sp": true,
+     "at": 24.191
+    },
+    {
+     "t": "Gray:",
+     "k": "",
+     "sp": true,
+     "at": 24.191
+    },
+    {
+     "t": "demand",
+     "k": "",
+     "sp": true,
+     "at": 24.896
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 24.896
+    },
+    {
+     "t": "almost",
+     "k": "",
+     "sp": true,
+     "at": 24.896
+    },
+    {
+     "t": "parabolic.",
+     "k": "a",
+     "sp": false,
+     "at": 26.004
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 27.161,
+   "text": "The bond market has picked a *side*.",
+   "out": 29.725,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 27.161
+    },
+    {
+     "t": "bond",
+     "k": "",
+     "sp": true,
+     "at": 27.161
+    },
+    {
+     "t": "market",
+     "k": "",
+     "sp": true,
+     "at": 27.161
+    },
+    {
+     "t": "has",
+     "k": "",
+     "sp": true,
+     "at": 28.203
+    },
+    {
+     "t": "picked",
+     "k": "",
+     "sp": true,
+     "at": 28.203
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 28.203
+    },
+    {
+     "t": "side.",
+     "k": "a",
+     "sp": false,
+     "at": 29.1
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 29.725,
+   "text": "Your IT stocks haven't.",
+   "out": 31.559,
+   "words": [
+    {
+     "t": "Your",
+     "k": "",
+     "sp": true,
+     "at": 29.725
+    },
+    {
+     "t": "IT",
+     "k": "",
+     "sp": true,
+     "at": 29.725
+    },
+    {
+     "t": "stocks",
+     "k": "",
+     "sp": true,
+     "at": 29.725
+    },
+    {
+     "t": "haven't.",
+     "k": "",
+     "sp": false,
+     "at": 29.725
+    }
+   ],
+   "style": "seismo"
+  },
+  {
+   "in": 31.559,
+   "text": "Have *you*?",
+   "out": 32.512,
+   "words": [
+    {
+     "t": "Have",
+     "k": "",
+     "sp": true,
+     "at": 31.559
+    },
+    {
+     "t": "you?",
+     "k": "a",
+     "sp": false,
+     "at": 31.884
+    }
+   ],
+   "style": "seismo"
+  }
+ ]
+}

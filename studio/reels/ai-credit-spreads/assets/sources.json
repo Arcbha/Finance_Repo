@@ -1,0 +1,65 @@
+{
+ "slug": "ai-credit-spreads",
+ "assets": [
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1408,
+   "height": 489,
+   "source_url": "user screenshot: news/inbox/ai-credit-spreads/01.jpg",
+   "licence": "screenshot supplied by the editor",
+   "sha256": "0c868f4bcaa64c6bf9d6fc8b8c22cc175a94376565c54a23c900e131f201814d",
+   "fetched": "2026-10-23T03:05:12+00:00",
+   "note": "director crop of 01.jpg (headline + byline), resized to 1408 wide; article URL not found online"
+  },
+  {
+   "file": "photo-fairwater.jpg",
+   "kind": "photo",
+   "id": "fairwater",
+   "width": 1920,
+   "height": 1280,
+   "phash": "f8319bc33e966232",
+   "source_url": "https://msblogs.thesourcemediaassets.com/2025/09/OMB-Datacenter-Hero-9_18_25.jpg",
+   "page_url": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+   "origin": "press photo via --photo-url (downloaded with browser UA + referer, cropped locally)",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "Microsoft",
+   "sha256": "3cb6cd49c81ef678c8a724883b379fa8d60ddfbe77fce15e21156c3f4303d84c",
+   "fetched": "2026-10-23T03:05:12+00:00",
+   "note": "Microsoft Fairwater AI datacentre, Wisconsin (Microsoft blog, 18 Sep 2025)"
+  },
+  {
+   "file": "photo-griffin.jpg",
+   "kind": "photo",
+   "id": "griffin",
+   "width": 2560,
+   "height": 2560,
+   "phash": "4c8e96a697438393",
+   "source_url": "https://live.staticflickr.com/65535/40777520133_03f4335111_o.jpg",
+   "page_url": "https://www.flickr.com/photos/milkeninstitute/40777520133/",
+   "origin": "press photo via --photo-url (downloaded with browser UA + referer, cropped locally)",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "Milken Institute (Flickr)",
+   "sha256": "c21b451f89de78a8cf4055656b096a35de7f032588662c514f02d66aa633ad95",
+   "fetched": "2026-10-23T03:05:12+00:00",
+   "note": "Ken Griffin, Citadel \u2014 Milken Institute Global Conference; square crop on subject"
+  },
+  {
+   "file": "photo-gray.jpg",
+   "kind": "photo",
+   "id": "gray",
+   "width": 1290,
+   "height": 1333,
+   "phash": "89999989a9a9b292",
+   "source_url": "https://live.staticflickr.com/65535/55247965827_e3067aaa2e_o.jpg",
+   "page_url": "https://www.flickr.com/photos/milkeninstitute/55247965827/",
+   "origin": "press photo via --photo-url (downloaded with browser UA + referer, cropped locally)",
+   "licence": "press / editorial use \u2014 check the source page",
+   "author": "Milken Institute (Flickr)",
+   "sha256": "7ce1f18c871974e63c160d9d4e32e1143e40673ed5a750ceda1183ac7289e3f5",
+   "fetched": "2026-10-23T03:05:12+00:00",
+   "note": "Jon Gray, Blackstone President & COO \u2014 Milken Institute Global Conference 2026; crop on subject"
+  }
+ ],
+ "failed": []
+}
