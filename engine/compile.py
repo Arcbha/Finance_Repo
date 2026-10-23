@@ -206,7 +206,12 @@ def chunk_reveal(toks, max_words=3, min_gap=0.5):
             merged[-1] += g
         else:
             merged.append(g)
+    split = []                             # a group that runs > 1.4 s of speech breaks once, mid-way (a held line goes dead)
     for g in merged:
+        span = g[-1]["at"] - g[0]["at"]
+        j = next((i for i, tk in enumerate(g) if i and tk["at"] >= g[0]["at"] + span / 2), None) if span > 1.4 and len(g) >= 3 else None
+        split += [g[:j], g[j:]] if j else [g]
+    for g in split:
         for tk in g:
             tk["at"] = g[0]["at"]
 
@@ -336,6 +341,9 @@ def compile_reel(arg, final=False):
         floor = own
         if typ == "HeadlineProof":
             props["imageW"], props["imageH"] = image_size(reel / props["image"])
+            if sl.get("camera") == "v2":       # a dark article crop needs a light highlight (multiply on black is invisible)
+                from PIL import Image as _Im, ImageStat as _St
+                props["dark"] = _St.Stat(_Im.open(reel / props["image"]).convert("L")).mean[0] < 110
         if typ == "PhotoHero":
             img = reel / props["image"]
             if not img.exists():

@@ -220,6 +220,8 @@ def audit(slug, video=None):
     end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
     # subtitle play: an emphasised word landing large (serif) is a content event; plain caption words are not
     keys = [w["at"] for c in tl["captions"] for w in c.get("words", []) if tl.get("captionStyle") == "play" and w.get("k") and not any(ch.isdigit() for ch in w["t"])]
+    if tl.get("camera") == "v2" and tl.get("captionStyle") == "play":   # v2 reveals sense groups: each group landing is a visible change
+        keys += sorted({w["at"] for c in tl["captions"] for w in c.get("words", [])})
     ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [k for k in keys if k <= end] + [0.0, end]))
     gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
     g, at = max(gaps)
@@ -326,6 +328,15 @@ def audit(slug, video=None):
     # counting from ≤ 0.4 s), and a pattern interrupt — a shot change or a B-roll start — between 2.5 and 5 s
     first = tl["shots"][0]["at"] if tl["shots"] else {}
     moving = any(m["kind"] != "step" and m["at"] <= 0.4 for m in mv) or any(isinstance(v, (int, float)) and k != "in" and v <= 0.4 for k, v in first.items())
+    if not moving:                         # a shot's own camera keys or a line drawing from frame 0: measure the pixels
+        mp4 = ROOT / "studio/reels" / tl["slug"] / "renders" / f"{tl['slug']}.mp4"
+        def gray(ts):
+            raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(ts), "-i", str(mp4), "-frames:v", "1", "-vf", "scale=108:192,format=gray",
+                                  "-f", "rawvideo", "-"], capture_output=True).stdout
+            return np.frombuffer(raw, np.uint8).astype(float) if len(raw) == 108 * 192 else None
+        if mp4.exists():
+            a_, b_ = gray(0.04), gray(0.4)
+            moving = a_ is not None and b_ is not None and float(np.abs(a_ - b_).mean()) > 1.2
     inter = [x for x in [s_["at"]["in"] for s_ in tl["shots"][1:]] + [b["at"][0] for b in tl.get("broll", [])] if 2.5 <= x <= 5.0]
     check("Hook", moving and bool(inter), ("moving from frame 0" if moving else "static open") + " · " + (f"re-hook at {min(inter):.2f}s" if inter else "no cut/B-roll in 2.5–5 s"),
           "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)")

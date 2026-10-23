@@ -40,8 +40,12 @@
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)"></div></div>`);
         root.append(el); it.els.push(el);
       });
-      if (b.name) { const tag = E.el(`<div class="abs" style="left:70px;top:${b.y ?? 1080}px;max-width:817px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(b.name)}</div>
-        ${b.role ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(b.role)}</div>` : ''}</div>`); root.append(tag); it.tag = tag }
+      // name / role may be arrays (one per image of a pair): each photo then carries its own tag. Camera v2 insets the
+      // tag 30 px so it stays in the safe zone under the stage's phrase steps.
+      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? 1080}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
+        ${rl ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(rl)}</div>` : ''}</div>`);
+      if (Array.isArray(b.name)) { it.tags = b.name.map((nm, i) => { const tg = tagOf(nm, Array.isArray(b.role) ? b.role[i] : b.role); root.append(tg); return tg }) }
+      else if (b.name) { const tag = tagOf(b.name, b.role); root.append(tag); it.tag = tag }
     }
     if (b.kind === 'cameo') {
       const left = (b.side || 'right') === 'left', src = b.images[0], w = 560, h = 760;
@@ -92,6 +96,10 @@
         const under = A.slice(i + 1).filter(x => t >= x).length;
         css(el, { opacity: (k > 0 ? 1 : 0) * (1 - lift), filter: `blur(${(1 - Math.min(1, k * 1.6)) * 10 + under * 1.2}px) brightness(${1 - under * 0.08})`,
           transform: `translateY(${lift * -60}px) scale(${lerp(1.12, 1, pop) * (1 - under * 0.03)}) rotate(${tilt + (1 - k) * tilt}deg)` });
+      });
+      if (it.tags) it.tags.forEach((tg, i) => {
+        const at = A[Math.min(i, A.length - 1)], nx = A[i + 1] ?? out + 0.4, s = eOut(P(t, at + 0.2, at + 0.5)) * (1 - P(t, nx - 0.05, nx + 0.15));
+        css(tg, { opacity: s * (1 - lift), transform: `translateY(${(1 - eOut(P(t, at + 0.2, at + 0.5))) * 16}px)` });
       });
       if (it.tag) {
         const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` });

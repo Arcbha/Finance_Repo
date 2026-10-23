@@ -70,11 +70,17 @@ window.ready = (async () => {
   for (const g of tl.ghosts || []) { E.events.push(g.in); if (g.band) E.capModes.push([g.in - 0.1, g.out + 0.3, 'blue']) }   // captions read on the band
   window.EVENTS = [...new Set(E.events.map(x => Math.round(x * 1000) / 1000))].sort((a, b) => a - b);
 
+  // camera v2: a full-frame B-roll that ends on a shot change hands straight to the new shot — the scene it covered is
+  // gone once the photo starts to lift (ai-credit-spreads: the old card faded behind the new one, two cards stacked)
+  const covered = E.tl.camera === 'v2' ? (tl.broll || []).filter(b => b.kind === 'full').flatMap(b => {
+    const cut = tl.shots.find(x => Math.abs(x.at.in - b.out) < 0.15 && x.at.in > b.at[0]); if (!cut) return [];
+    return scenes.filter(sc => sc.win[0] < b.at[0] && sc.win[1] > b.out && !sc.shots.some(i => tl.shots[i].at.in >= b.out - 0.15)).map(sc => ({ sc, from: b.out - 0.02 }));
+  }) : [];
   window.render = t => {
     E.frame = {};
     for (const c of ctxs) c.mod.always && c.mod.always(t);
     for (const sc of scenes) {
-      const on = t >= sc.win[0] && t < sc.win[1]; E.show(sc.layer, on); if (!on) continue;
+      const on = t >= sc.win[0] && t < sc.win[1] && !covered.some(c => c.sc === sc && t >= c.from); E.show(sc.layer, on); if (!on) continue;
       E.setCam(sc.cam, sc.camFn(t));
       for (const i of sc.shots) ctxs[i].mod.render(t);
       // library shots only know how to hand over to library shots; before a reel-local shot, focus-pull out over the window's tail

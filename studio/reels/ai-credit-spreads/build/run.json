@@ -1,0 +1,19 @@
+{
+ "visual": {
+  "tokens": {
+   "director": "1.75M",
+   "builder": "0.12M",
+   "critic": "0.44M",
+   "orchestrator": "1.14M",
+   "total": "3.45M",
+   "usd": 9.64
+  },
+  "date": "2026-10-23",
+  "models": {
+   "director": "opus",
+   "builder": "sonnet",
+   "critic": "opus"
+  },
+  "critic": "PASS after 2 loops"
+ }
+}

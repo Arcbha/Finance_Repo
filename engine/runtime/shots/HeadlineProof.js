@@ -7,8 +7,10 @@
 E.shot('HeadlineProof', ctx => {
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 2.5;
   const fly = ctx.next && ctx.next.type === 'SearchToChart' && ctx.next.in === 'morph';
-  const W = 817, sc = W / p.imageW, Hh = Math.round(p.imageH * sc), [hx, hy, hw, hh] = p.highlight.map(v => v * sc);
-  const KH = [[T, 478, 760, 1.0], [N - 0.05, 478, 760, 1.1]];
+  const W = E.tl.camera === 'v2' ? 787 : 817, sc = W / p.imageW, Hh = Math.round(p.imageH * sc), [hx, hy, hw, hh] = p.highlight.map(v => v * sc);
+  // camera v2: a gentler push and a 30 px inset so the card and its source line stay inside the safe zone at full zoom
+  const v2 = E.tl.camera === 'v2', L = v2 ? 100 : 70;
+  const KH = [[T, 478, 760, 1.0], [N - 0.05, 478, 760, v2 ? 1.05 : 1.1]];
   let pinC, pins, head, hl, srcL, faceEls = [];
   const FA = E.arr(at.faces), faces = p.faces || [];
   return {
@@ -17,15 +19,15 @@ E.shot('HeadlineProof', ctx => {
     fast: [[T, T + 0.4]],
     events: [T, ...E.arr(at.tags), at.highlight, ...FA],
     build() {
-      pinC = E.el(`<div class="abs" style="left:70px;top:478px;display:flex;gap:14px">${p.tags.map((tg, i) => i === 0
+      pinC = E.el(`<div class="abs" style="left:${L}px;top:478px;display:flex;gap:14px">${p.tags.map((tg, i) => i === 0
         ? `<div style="display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--onAccent);font-weight:600;font-size:28px;box-shadow:0 10px 24px rgba(var(--accentRGB),.35)"><span style="width:14px;height:14px;border-radius:50%;background:var(--onAccent)"></span>${E.esc(tg)}</div>`
         : `<div style="padding:14px 24px;border-radius:999px;background:var(--surf0);color:var(--ink);font-weight:600;font-size:28px;box-shadow:0 0 0 1px rgba(var(--shadowRGB),.06),0 10px 24px rgba(var(--shadowRGB),.10)">${E.esc(tg)}</div>`).join('')}</div>`);
       pins = [...pinC.children];
-      head = E.el(`<div class="abs surf" style="left:70px;top:568px;width:${W}px;height:${Hh}px;border-radius:30px;overflow:hidden;transform-origin:0 0">
+      head = E.el(`<div class="abs surf" style="left:${L}px;top:568px;width:${W}px;height:${Hh}px;border-radius:30px;overflow:hidden;transform-origin:0 0">
         <img src="${E.asset(p.image)}" style="position:absolute;left:0;top:0;width:${W}px;height:${Hh}px">
-        <div class="abs" style="left:${hx}px;top:${hy}px;height:${hh}px;width:0;background:rgba(var(--accentRGB),.3);border-radius:6px;mix-blend-mode:multiply"></div></div>`);
+        <div class="abs" style="left:${hx}px;top:${hy}px;height:${hh}px;width:0;background:rgba(var(--accentRGB),${p.dark ? .42 : .3});border-radius:6px;mix-blend-mode:${p.dark ? 'screen' : 'multiply'}"></div></div>`);
       hl = head.children[1];
-      srcL = E.el(`<div class="abs" style="left:72px;top:${568 + Hh + 21}px;font-size:24px;font-weight:600;letter-spacing:.1em;color:var(--sub)">${E.esc((p.source || '').toUpperCase())}</div>`);
+      srcL = E.el(`<div class="abs" style="left:${L + 2}px;top:${568 + Hh + 21}px;font-size:24px;font-weight:600;letter-spacing:.1em;color:var(--sub)">${E.esc((p.source || '').toUpperCase())}</div>`);
       cam.append(pinC, head, srcL);
       faceEls = faces.map((f, i) => {
         const el = E.el(`<div class="abs" style="left:0;top:0;width:300px;height:420px;transform-origin:50% 100%">
