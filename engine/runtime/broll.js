@@ -104,11 +104,11 @@
       if (it.tags) it.tags.forEach((tg, i) => {
         const at = A[Math.min(i, A.length - 1)], nx = A[i + 1] ?? out + 0.4, s = eOut(P(t, at + 0.2, at + 0.5)) * (1 - P(t, nx - 0.05, nx + 0.15));
         if (tg.firstElementChild) tg.firstElementChild.style.display = said(b.name[i]) ? 'none' : '';   // keep the role, drop the repeated name
-        css(tg, { opacity: s * (1 - lift), transform: `translateY(${(1 - eOut(P(t, at + 0.2, at + 0.5))) * 16}px)` });
+        css(tg, { opacity: s * (1 - (E.tl.camera === 'v2' ? P(t, out - 0.2, out + 0.02) : lift)), transform: `translateY(${(1 - eOut(P(t, at + 0.2, at + 0.5))) * 16}px)` });
       });
       if (it.tag) {
         const s = eOut(P(t, a0 + 0.2, a0 + 0.5)); if (b.kind === 'full' && it.tag.firstElementChild) it.tag.firstElementChild.style.display = said(b.name) ? 'none' : '';
-        css(it.tag, { opacity: s * (1 - lift), transform: `translateY(${(1 - s) * 16}px)` });
+        css(it.tag, { opacity: s * (1 - (E.tl.camera === 'v2' ? P(t, out - 0.2, out + 0.02) : lift)), transform: `translateY(${(1 - s) * 16}px)` });
         // over a full-frame photo a cameo's name reads white with a dark shadow (T6); on the canvas, theme ink
         if (b.kind === 'cameo') {
           const onPhoto = items.some(x => x.b.kind === 'full' && t >= x.b.at[0] && t < x.b.out + 0.2);

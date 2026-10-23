@@ -26,10 +26,10 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 | crude-oil-sensex-nifty | visual + **script v2** | v1 PASS | script v2 ("Own a Nifty fund? Down 5%…") not yet re-planned → visuals stale; next: Phase B on v2 |
 | varmora-granito-q2 | visual signed off + **script v2** | PASS / ESC→fixed | script v2 ("Small caps just lost 9%… Time to buy?") → visuals stale; next: Phase B on v2 |
 | ai-credit-spreads | **visual redo final** (noir datacentre, AlarmHall, floorlight) | PASS / PASS | cinema 1.39 → 3.24; end card + tags fixed; voice when asked |
-| polymarket-india | visual preview | PASS / (critic running at handoff) | floodlit-stadium world (violet + sodium), FloodlitBowl signature, sodium subtitle; Coplan cameo photo has a small photographer in the background |
+| polymarket-india | **visual final** (violet stadium night, FloodlitBowl, sodium title subtitle) | PASS / ESC→fixed | cinema 2.90; Coplan cameo photo has a small photographer behind; fans photo screen shows a 2015 score; voice when asked |
 
 ## Cost (list price, studio/TOKENS.md)
-Recent reels: vodafone $8.2 · crude $8.3 · varmora $11.9 · ai-credit $9.6 + redo $4.5 · polymarket see TOKENS.md. Director is ⅔ of every reel; fix rounds on a resumed director get expensive as its context grows — prefer Claude Code for mechanical fixes. `studio/BRIEF.md` (one-page digest for the director) still not built.
+Recent reels: vodafone $8.2 · crude $8.3 · varmora $11.9 · ai-credit $14.2 (incl. redo) · polymarket $17.7. Director is ⅔ of every reel. Lesson: a resumed director at 200k+ context costs ~$2–3 per fix round — for later rounds spawn a fresh director with a tight brief, and let Claude Code do mechanical fixes (anchors, layout, colours) itself. `studio/BRIEF.md` (one-page digest for the director) still not built.
 
 ## Open items
 - Phone token (RM Inbox 403): editor edits the `rm-inbox` token → Repository access: add Arcbha/Finance_Repo; Contents RW, Actions R. Not confirmed.

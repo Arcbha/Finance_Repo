@@ -30,7 +30,7 @@ E.shot('FloodlitBowl', ctx => {
   const sx = 478, sy = 760;                                  // the giant screen (world coords)
   return {
     win: [T - 0.05, N + 0.45],
-    keys: dark0 ? [[T, 470, 1620, 1.75], [T + (N - T) * 0.55, 478, 1180, 1.22], [N, 486, 900, 1.0]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
+    keys: dark0 ? [[T, 470, 1480, 1.75], [T + (N - T) * 0.55, 478, 1180, 1.22], [N, 486, 900, 1.0]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
     fast: [],
     events: [T, at.board, at.cut, ...(cl || []), ...(dark0 ? [] : [lastCut + 0.3])],
     capModes: [[T, N, 'dark']],
