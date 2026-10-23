@@ -36,8 +36,8 @@
  "broll": [
   {
    "kind": "full",
-   "at": "word:fear-0.12",
-   "out": "end:spending+0.3",
+   "at": "end:Bloomberg+0.25",
+   "out": "end:spending-0.1",
    "images": [
     "assets/photo-fairwater.jpg"
    ],
@@ -125,7 +125,7 @@
     "in": "t:0",
     "value": "t:0",
     "valueEnd": "word:fifteen",
-    "bench": "word:this"
+    "bench": "word:eight"
    }
   },
   {
@@ -189,7 +189,7 @@
     }
    },
    "anchors": {
-    "in": "end:spending+0.3",
+    "in": "end:spending-0.1",
     "shock": "word:two",
     "shockEnd": "word:six+0.72",
     "rows": [

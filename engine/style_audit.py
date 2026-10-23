@@ -220,6 +220,8 @@ def audit(slug, video=None):
     end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
     # subtitle play: an emphasised word landing large (serif) is a content event; plain caption words are not
     keys = [w["at"] for c in tl["captions"] for w in c.get("words", []) if tl.get("captionStyle") == "play" and w.get("k") and not any(ch.isdigit() for ch in w["t"])]
+    if tl.get("camera") == "v2" and tl.get("captionStyle") == "play":   # v2 reveals sense groups: each group landing is a visible change
+        keys += sorted({w["at"] for c in tl["captions"] for w in c.get("words", [])})
     ev = sorted(set([e for e in events if 0 <= e <= end] + [c["in"] for c in tl["captions"] if c["in"] <= end] + [k for k in keys if k <= end] + [0.0, end]))
     gaps = [(b - a, a) for a, b in zip(ev, ev[1:])]
     g, at = max(gaps)

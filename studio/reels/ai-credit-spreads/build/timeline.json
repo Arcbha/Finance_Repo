@@ -126,7 +126,7 @@
   },
   {
    "kind": "step",
-   "at": 13.711,
+   "at": 13.311,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -199,9 +199,9 @@
   {
    "kind": "full",
    "at": [
-    11.344
+    10.926
    ],
-   "out": 13.711,
+   "out": 13.311,
    "images": [
     "assets/photo-fairwater.jpg"
    ],
@@ -433,7 +433,7 @@
     "in": 0.0,
     "value": 0.0,
     "valueEnd": 1.638,
-    "bench": 3.47
+    "bench": 2.554
    }
   },
   {
@@ -545,7 +545,7 @@
     }
    },
    "at": {
-    "in": 13.711,
+    "in": 13.311,
     "shock": 15.834,
     "shockEnd": 17.205,
     "rows": [
@@ -621,13 +621,13 @@
      "t": "this",
      "k": "",
      "sp": true,
-     "at": 1.446
+     "at": 3.47
     },
     {
      "t": "month.",
      "k": "",
      "sp": false,
-     "at": 1.446
+     "at": 3.47
     }
    ],
    "style": "seismo"
@@ -869,19 +869,19 @@
      "t": "still",
      "k": "",
      "sp": true,
-     "at": 18.872
+     "at": 19.737
     },
     {
      "t": "hold",
      "k": "",
      "sp": true,
-     "at": 18.872
+     "at": 19.737
     },
     {
      "t": "October's",
      "k": "",
      "sp": true,
-     "at": 18.872
+     "at": 19.737
     },
     {
      "t": "gains.",
