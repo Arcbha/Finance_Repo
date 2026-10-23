@@ -13,7 +13,7 @@ E.shot('RollerShutters', ctx => {
   const slats = 'repeating-linear-gradient(180deg,#4a4352 0 22px,#2e2836 22px 25px,#5a5262 25px 27px)';
   return {
     win: [T - 0.05, N + 0.45],
-    keys: [[T, 478, 870, 1.0], [N, 478, 860, 1.06]],
+    keys: [[T, 470, 900, 1.0], [N, 486, 830, 1.05]],
     fast: [],
     events: [T, at.leftOn, at.leftTag, at.rightOn, at.rightShut],
     capModes: [[T, N, 'dark']],
@@ -40,25 +40,27 @@ E.shot('RollerShutters', ctx => {
     render(t) {
       // the wall at night: brick courses in violet dark, two lamps on brackets, light pooling on the concourse
       g.setTransform(1, 0, 0, 1, 120, 160); g.globalCompositeOperation = 'source-over';
-      const wall = g.createLinearGradient(0, 0, 0, 1920); wall.addColorStop(0, '#120a1d'); wall.addColorStop(0.62, '#20132f'); wall.addColorStop(0.63, '#140c1c'); wall.addColorStop(1, '#2a1638');
+      const wall = g.createLinearGradient(0, 0, 0, 1920); wall.addColorStop(0, '#13103a'); wall.addColorStop(0.62, '#241c54'); wall.addColorStop(0.63, '#161236'); wall.addColorStop(1, '#2e2066');
       g.fillStyle = wall; g.fillRect(-120, -160, 1320, 2240);
       g.strokeStyle = 'rgba(255,220,180,.04)'; g.lineWidth = 2;
       for (let y = 0; y < 1190; y += 46) { g.beginPath(); g.moveTo(-120, y); g.lineTo(1200, y); g.stroke(); for (let x = (y / 46) % 2 ? 0 : 60; x < 1200; x += 120) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 46); g.stroke() } }
       g.globalCompositeOperation = 'lighter';
       const lampL = 1, lampR = 0.35 + 0.65 * E.eOut(E.P(t, at.rightOn - 0.1, at.rightOn + 0.2)) * (t < at.rightOn + 0.15 && t > at.rightOn - 0.1 ? 0.5 + 0.5 * Math.sin(t * 80) : 1);
       [[G[0].x + GW / 2, lampL], [G[1].x + GW / 2, lampR]].forEach(([x, l], i) => {
-        W.bloom(g, x, 300, 340, PAL.sodium, 0.5 * l); W.bloom(g, x, 300, 70, PAL.hot, 0.8 * l);
-        W.cone(g, x, 300, x - 300, x + 300, 1500, PAL.sodium, 0.14 * l); W.motes(g, x, 300, x - 300, x + 300, 1500, t, 30, 300 + i * 50, 0.45 * l);
+        W.bloom(g, x, 300, 340, PAL.sodium, 0.36 * l); W.bloom(g, x, 300, 70, PAL.hot, 0.8 * l);
+        W.cone(g, x, 300, x - 300, x + 300, 1500, PAL.sodium, 0.14 * l); W.motes(g, x, 300, x - 300, x + 300, 1500, t, 50, 300 + i * 50, 0.55 * l);
         W.bloom(g, x, 1240, 300, PAL.sodium, 0.22 * l);
       });
+      W.bloom(g, 540 + Math.sin(t * 0.6) * 300, 1500, 700, PAL.rim, 0.34); W.bloom(g, 540, -100, 800, PAL.cool, 0.2);
       // light spilling out of an open gate onto the concourse
       const spill = 1 - E.P(t, at.rightShut, at.rightShut + 0.3);
       W.bloom(g, G[0].x + GW / 2, 1200, 330, PAL.sodiumHi, 0.32);
       W.bloom(g, G[1].x + GW / 2, 1200, 330, PAL.sodiumHi, 0.32 * spill);
       g.globalCompositeOperation = 'source-over';
       g.fillStyle = 'rgba(4,2,8,.55)'; g.fillRect(-120, 1190, 1320, 900);
-      const v = g.createRadialGradient(480, 820, 380, 520, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(2,0,6,.66)');
+      const v = g.createRadialGradient(480, 820, 380, 520, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,16,.55)');
       g.fillStyle = v; g.fillRect(-120, -160, 1320, 2240);
+      W.xfade(ctx.layer, t, T, N);
       const [L, R] = els, ent = E.eOut(E.P(t, T - 0.05, T + 0.4));
       els.forEach(o => E.css(o.el, { opacity: ent, filter: `blur(${(1 - ent) * 12}px)` }));
       E.css(L.sign, { boxShadow: `0 0 40px rgba(255,179,71,${0.25 + 0.35 * E.eOut(E.P(t, at.leftOn, at.leftOn + 0.3))})` });

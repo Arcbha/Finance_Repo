@@ -4,8 +4,8 @@
 (() => {
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) };
   const PAL = {
-    night0: '#07040f', night1: '#160b2a', night2: '#2c1548', haze: '#4a2163', rim: '#7a3a78',
-    sodium: '#ffb347', sodiumHi: '#ffe3b4', hot: '#fff5e4', emberDeep: '#8a2a0c', phone: '#d8e6ff',
+    night0: '#0b0a24', night1: '#1c1650', night2: '#36237a', haze: '#52309a', rim: '#9a5ae0',
+    sodium: '#ffb347', sodiumHi: '#ffe3b4', hot: '#fff5e4', emberDeep: '#8a2a0c', phone: '#cfe2ff', cool: '#6f8cff',
   };
   const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})` };
   // soft light: additive radial bloom
@@ -23,15 +23,20 @@
   // dust / moths drifting through a cone (deterministic)
   const motes = (g, x, y, x0, x1, y1, t, n, seed, a) => {
     for (let i = 0; i < n; i++) {
-      const u = (hash(seed + i) + t * (0.018 + hash(seed + i * 3) * 0.03)) % 1, v = hash(seed + i * 7);
+      const u = (hash(seed + i) + t * (0.05 + hash(seed + i * 3) * 0.07)) % 1, v = hash(seed + i * 7);
       const py = y + (y1 - y) * u, half = ((x1 - x0) / 2) * u + 10, cx = x + (((x0 + x1) / 2) - x) * u;
-      const px = cx + (v * 2 - 1) * half * 0.9 + Math.sin(t * 0.9 + i) * 6;
+      const px = cx + (v * 2 - 1) * half * 0.9 + Math.sin(t * 1.7 + i) * 16;
       const tw = 0.45 + 0.55 * Math.sin(t * (1.3 + hash(seed + i * 5) * 2) + i * 2.1) ** 2;
       g.fillStyle = rgba(PAL.sodiumHi, a * tw * (1 - u * 0.6)); g.beginPath(); g.arc(px, py, 1.2 + hash(seed + i * 11) * 1.8, 0, 6.283); g.fill();
     }
   };
+  // scene hand-over: focus-pull in at T, focus-pull out over the next shot's entry (no hard cuts)
+  const xfade = (layer, t, T, N, noIn) => {
+    const k = noIn ? 1 : E.eOut(E.P(t, T - 0.05, T + 0.4)), o = E.eIO(E.P(t, N - 0.02, N + 0.42));
+    E.css(layer, { opacity: String(Math.max(0, k * (1 - o))), filter: `blur(${(1 - k) * 14 + o * 18}px)` });
+  };
   const canvas = () => E.el(`<canvas width="1080" height="1920" class="abs" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
-  E.PMW = { hash, PAL, rgba, bloom, cone, motes, canvas };
+  E.PMW = { hash, PAL, rgba, bloom, cone, motes, canvas, xfade };
 
   // ── background: floodlit haze — violet night, two floodlight beams raking slowly through haze, motes in the light,
   //    a magenta rim of distant stands at the foot. Replaces the theme canvas for the whole reel.
@@ -43,22 +48,24 @@
       sky.addColorStop(0, PAL.night0); sky.addColorStop(0.45, PAL.night1); sky.addColorStop(0.82, PAL.night2); sky.addColorStop(1, PAL.haze);
       g.globalCompositeOperation = 'source-over'; g.fillStyle = sky; g.fillRect(0, 0, 1080, 1920);
       g.globalCompositeOperation = 'lighter';
-      const sw = Math.sin(t * 0.22) * 70;
-      bloom(g, -60, 120, 760, PAL.sodium, 0.34);
-      bloom(g, 1160, 260, 620, PAL.rim, 0.28);
-      cone(g, -40, 110, 380 + sw, 1020 + sw, 1920, PAL.sodium, 0.13);
-      cone(g, 1120, 250, 60 - sw, 560 - sw, 1920, PAL.sodiumHi, 0.07);
-      motes(g, -40, 110, 380 + sw, 1020 + sw, 1920, t, 70, 11, 0.55);
+      const sw = Math.sin(t * 0.55) * 140 + Math.sin(t * 1.3) * 30;
+      bloom(g, -60, 120, 640, PAL.sodium, 0.2);
+      bloom(g, 1160, 260, 780, PAL.rim, 0.42);
+      bloom(g, 540 + Math.sin(t * 0.4) * 200, 900, 700, PAL.cool, 0.16);
+      cone(g, -40, 110, 380 + sw, 1020 + sw, 1920, PAL.sodium, 0.09);
+      cone(g, 1120, 250, 60 - sw, 560 - sw, 1920, PAL.phone, 0.12);
+      motes(g, -40, 110, 380 + sw, 1020 + sw, 1920, t, 90, 11, 0.6);
+      motes(g, 1120, 250, 60 - sw, 560 - sw, 1920, t, 70, 23, 0.5);
       // distant stands: a rim of tiny lights along the foot, breathing
       for (let i = 0; i < 160; i++) {
         const x = hash(i * 13) * 1080, y = 1690 + hash(i * 17) * 150 + Math.sin(x / 140) * 26;
         const a = 0.15 + 0.35 * Math.sin(t * (0.8 + hash(i) * 1.6) + i) ** 2;
         g.fillStyle = rgba(hash(i * 5) > 0.7 ? PAL.phone : PAL.sodiumHi, a); g.fillRect(x, y, 2.2, 2.2);
       }
-      bloom(g, 540, 2050, 900, PAL.rim, 0.22);
+      bloom(g, 540, 2050, 1000, PAL.rim, 0.36);
       g.globalCompositeOperation = 'source-over';
       const v = g.createRadialGradient(520, 860, 380, 540, 960, 1250);
-      v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(3,1,8,.62)');
+      v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(3,2,14,.48)');
       g.fillStyle = v; g.fillRect(0, 0, 1080, 1920);
     },
   });

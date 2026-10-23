@@ -27,5 +27,5 @@ But Polymarket never blocked India *itself*. <break time="0.4s" />
 Kalshi *did*. <break time="0.55s" />
 
 [sowhat]
-Users slip in on VPNs and {USDC|U S D C}. <break time="0.35s" />
+Users slip in on VPNs and *{USDC|U S D C}*. <break time="0.35s" />
 Money stuck offshore — which Indian rule *protects* it?

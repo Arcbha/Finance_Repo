@@ -10,13 +10,13 @@ E.shot('PocketMarket', ctx => {
   let g, phone, bar, yes, ripple, payRow, shutter, lock, slats;
   return {
     win: [T - 1, N + 0.45],
-    keys: [[T, 478, 800, 1.0], [N, 478, 780, 1.1]],         // the frame-0 push, held to the cut
+    keys: [[T, 478, 820, 1.0], [N, 500, 700, 1.07]],         // the frame-0 push, held to the cut
     fast: [],
     events: [T, at.market, at.pay, at.shut, at.block],
     capModes: [[T - 1, N, 'dark']],
     build() {
       const c = W.canvas(); E.css(c, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' }); c.width = 1320; c.height = 2240; g = c.getContext('2d');
-      phone = E.el(`<div class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:78px;background:linear-gradient(160deg,#2a2233,#0b0810 40%,#140e1c);box-shadow:inset 0 0 0 3px rgba(255,190,110,.35),0 50px 120px rgba(0,0,0,.75),0 0 140px rgba(150,170,255,.18);transform:rotate(-5deg);transform-origin:50% 60%">
+      phone = E.el(`<div class="abs" style="left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:78px;background:linear-gradient(160deg,#2a2233,#0b0810 40%,#140e1c);box-shadow:inset 0 0 0 3px rgba(255,190,110,.35),0 50px 120px rgba(0,0,0,.75),0 0 140px rgba(150,170,255,.18);transform:rotate(-5deg) scale(.86);transform-origin:50% 12%">
         <div class="scr abs" style="left:18px;top:18px;right:18px;bottom:18px;border-radius:62px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1d1630,#0c0916 70%)">
           <div class="abs" style="left:0;right:0;top:22px;text-align:center"><div style="display:inline-block;width:150px;height:34px;border-radius:20px;background:#000"></div></div>
           <img class="abs" src="${E.asset('assets/logo-polymarket.png')}" style="left:44px;top:100px;width:220px;filter:brightness(0) invert(1);opacity:.92">
@@ -41,16 +41,18 @@ E.shot('PocketMarket', ctx => {
     render(t) {
       // the stands behind: big out-of-focus floodlight bokeh + phone dots, warm upper-left, violet below
       g.setTransform(1, 0, 0, 1, 120, 160); g.globalCompositeOperation = 'source-over';
-      const sky = g.createLinearGradient(0, -160, 0, 2080); sky.addColorStop(0, '#120a20'); sky.addColorStop(0.5, '#24123c'); sky.addColorStop(1, '#3d1b4f');
+      const sky = g.createLinearGradient(0, -160, 0, 2080); sky.addColorStop(0, '#100d2e'); sky.addColorStop(0.5, '#241a5e'); sky.addColorStop(1, '#3c2486');
       g.fillStyle = sky; g.fillRect(-120, -160, 1320, 2240);
       g.globalCompositeOperation = 'lighter';
-      W.bloom(g, 80, 160, 520, PAL.sodium, 0.55); W.bloom(g, 1000, 120, 420, PAL.sodiumHi, 0.32);
+      W.bloom(g, 80, 160, 520, PAL.sodium, 0.34); W.bloom(g, 1000, 120, 520, PAL.rim, 0.42); W.bloom(g, 540, 1500, 700, PAL.cool, 0.22);
       for (let i = 0; i < 46; i++) {
-        const x = H(i * 3) * 1200 - 60, y = 980 + H(i * 5) * 900, r = 26 + H(i * 7) * 60, dr = Math.sin(t * 0.6 + i) * 8;
-        W.bloom(g, x + dr, y, r, H(i * 11) > 0.6 ? PAL.phone : PAL.sodium, 0.18 + 0.12 * Math.sin(t * 1.4 + i) ** 2);
+        const x = H(i * 3) * 1200 - 60 - t * (14 + H(i) * 20), y = 980 + H(i * 5) * 900 + Math.sin(t * 0.9 + i) * 14, r = 26 + H(i * 7) * 60, dr = Math.sin(t * 1.1 + i) * 18;
+        W.bloom(g, x + dr, y, r, H(i * 11) > 0.3 ? PAL.phone : PAL.sodium, 0.18 + 0.16 * Math.sin(t * 2.4 + i) ** 2);
       }
-      for (let i = 0; i < 14; i++) W.bloom(g, H(i * 13) * 1080, 60 + H(i * 17) * 360, 40 + H(i) * 50, PAL.hot, 0.22);
+      for (let i = 0; i < 14; i++) W.bloom(g, H(i * 13) * 1080 + Math.sin(t * 0.8 + i) * 20, 60 + H(i * 17) * 360, 40 + H(i) * 50, i % 3 ? PAL.phone : PAL.hot, 0.22 + 0.1 * Math.sin(t * 3 + i) ** 2);
+      W.motes(g, 80, 160, 300, 1100, 1900, t, 60, 5, 0.5);
       g.globalCompositeOperation = 'source-over';
+      W.xfade(ctx.layer, t, T, N, true);
       const ent = E.eOut(E.P(t, T - 0.2, T + 0.3));
       E.css(phone, { opacity: Math.max(0.0001, ent) });
       E.css(bar, { width: `${58 + 6 * Math.sin(t * 1.7) + 4 * Math.sin(t * 3.1)}%` });

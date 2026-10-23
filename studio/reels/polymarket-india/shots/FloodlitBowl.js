@@ -14,7 +14,7 @@ E.shot('FloodlitBowl', ctx => {
   for (let i = 0; i < 2600; i++) {
     const th = H(i * 3.1) * 6.283, r = 1.08 + Math.pow(H(i * 7.7), 0.8) * 0.95;
     const x = CX + Math.cos(th) * RX * r * 1.12, y = CY + Math.sin(th) * RY * r * (Math.sin(th) > 0 ? 2.6 : 1.55) - (r - 1) * 120;
-    if (y < 860 || x < -20 || x > 1100) continue;
+    if (y < 700 || x < -20 || x > 1100) continue;
     const near = E.clamp((y - 900) / 900, 0, 1);
     crowd.push({ x, y, s: 1.8 + near * 3.8, ph: H(i * 5.3) > (dark0 ? 0.45 : 0.6), seed: i });
   }
@@ -27,7 +27,7 @@ E.shot('FloodlitBowl', ctx => {
   const sx = 478, sy = 760;                                  // the giant screen (world coords)
   return {
     win: [T - 0.05, N + 0.45],
-    keys: dark0 ? [[T, 478, 900, 1.0], [N, 478, 900, 1.03]] : [[T, 478, 880, 1.0], [N, 478, 860, 1.07]],
+    keys: dark0 ? [[T, 430, 940, 1.0], [N, 520, 880, 1.05]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
     fast: [],
     events: [T, at.board, at.cut, ...(dark0 ? [] : [at.cut + 0.42])],
     capModes: [[T, N, 'dark']],
@@ -53,13 +53,13 @@ E.shot('FloodlitBowl', ctx => {
       const L = lv.reduce((a, b) => a + b, 0) / 4;
       // sky + far haze
       const sky = g.createLinearGradient(0, -160, 0, 2080);
-      sky.addColorStop(0, PAL.night0); sky.addColorStop(0.32, PAL.night1); sky.addColorStop(0.55, E.lerp(0, 1, L) > 0.5 ? '#3a1c58' : PAL.night2); sky.addColorStop(1, '#0a0614');
+      sky.addColorStop(0, PAL.night0); sky.addColorStop(0.32, PAL.night1); sky.addColorStop(0.55, L > 0.5 ? '#40308a' : PAL.night2); sky.addColorStop(1, '#120c34');
       g.fillStyle = sky; g.fillRect(-ox, -oy, 1320, 2240);
       // the oval: grass under sodium light, mown bands, the pitch strip
       g.save(); g.beginPath(); g.ellipse(CX, CY, RX, RY, 0, 0, 6.283); g.clip();
       const gr = g.createRadialGradient(CX, CY - 30, 40, CX, CY, RX);
-      gr.addColorStop(0, `rgb(${Math.round(E.lerp(26, 120, L))},${Math.round(E.lerp(20, 112, L))},${Math.round(E.lerp(40, 62, L))})`);
-      gr.addColorStop(1, `rgb(${Math.round(E.lerp(14, 52, L))},${Math.round(E.lerp(10, 40, L))},${Math.round(E.lerp(28, 58, L))})`);
+      gr.addColorStop(0, `rgb(${Math.round(E.lerp(30, 86, L))},${Math.round(E.lerp(26, 112, L))},${Math.round(E.lerp(70, 128, L))})`);
+      gr.addColorStop(1, `rgb(${Math.round(E.lerp(18, 44, L))},${Math.round(E.lerp(14, 44, L))},${Math.round(E.lerp(50, 96, L))})`);
       g.fillStyle = gr; g.fillRect(CX - RX, CY - RY, RX * 2, RY * 2);
       for (let b = -6; b <= 6; b += 2) { g.fillStyle = `rgba(255,230,170,${0.035 * L})`; g.fillRect(CX + b * 48 - 24, CY - RY, 48, RY * 2) }
       g.restore();
@@ -76,18 +76,18 @@ E.shot('FloodlitBowl', ctx => {
       const wave = dark0 ? E.P(t, at.cut - 0.1, at.cut + 1.2) : 0;
       for (const d of crowd) {
         if (d.ph) {
-          const tw = 0.55 + 0.45 * Math.sin(t * (1.1 + H(d.seed) * 2.2) + d.seed) ** 2;
+          const tw = 0.4 + 0.6 * Math.sin(t * (2.2 + H(d.seed) * 4.5) + d.seed) ** 2;
           const wv = dark0 ? Math.max(0, 1 - Math.abs((d.x / 1080) - wave * 1.3 + 0.15) * 5) : 0;
           const a = (dark0 ? 0.7 + 0.3 * wv : 0.5 + 0.4 * (1 - L)) * tw;
           g.fillStyle = W.rgba(H(d.seed * 9) > 0.82 ? PAL.sodiumHi : PAL.phone, a);
           g.fillRect(d.x, d.y, d.s, d.s * 1.3);
           if (d.s > 3.2 || (dark0 && H(d.seed * 2) > 0.7)) W.bloom(g, d.x, d.y, d.s * 6, H(d.seed * 9) > 0.5 ? PAL.phone : PAL.sodium, a * (dark0 ? 0.3 : 0.18));
         } else if (L > 0.02) {
-          g.fillStyle = `rgba(255,200,150,${0.42 * L * (0.6 + H(d.seed) * 0.4)})`; g.fillRect(d.x, d.y, d.s, d.s);
+          g.fillStyle = `rgba(190,190,255,${0.45 * L * (0.6 + H(d.seed) * 0.4)})`; g.fillRect(d.x, d.y, d.s, d.s);
         }
       }
       g.globalCompositeOperation = 'lighter';
-      W.bloom(g, CX, CY - RY - 60, 820, PAL.rim, 0.26 + 0.1 * (1 - L));
+      W.bloom(g, CX, CY - RY - 60, 900, PAL.rim, 0.4 + 0.12 * (1 - L)); W.bloom(g, CX + Math.sin(t * 0.7) * 260, CY + 300, 600, PAL.cool, 0.18);
       W.bloom(g, 478, 760, 560, PAL.sodium, dark0 ? 0.3 + 0.25 * E.eOut(E.P(t, at.board, at.board + 0.5)) : 0.18 * L);
       if (dark0) W.bloom(g, 478, 760, 200, PAL.hot, 0.35);
       // towers: lattice mast, bank of lamps, bloom, cone, motes
@@ -104,20 +104,21 @@ E.shot('FloodlitBowl', ctx => {
           g.fillStyle = l > 0.05 ? W.rgba(PAL.hot, 0.25 + 0.75 * l) : 'rgba(80,50,40,.5)'; g.fillRect(lx, ly, 17 * s, 15 * s);
         }
         if (l > 0.01) {
-          W.bloom(g, x, y, 300 * s, PAL.sodium, 0.55 * l); W.bloom(g, x, y, 110 * s, PAL.hot, 0.6 * l);
-          W.cone(g, x, y, f0, f1, CY + RY * 0.6, PAL.sodium, 0.2 * l);
-          W.motes(g, x, y, f0, f1, CY + RY * 0.6, t, 26, 40 + k * 97, 0.5 * l);
+          W.bloom(g, x, y, 300 * s, PAL.sodium, 0.36 * l); W.bloom(g, x, y, 120 * s, PAL.hot, 0.65 * l);
+          W.cone(g, x, y, f0, f1, CY + RY * 0.6, PAL.phone, 0.16 * l);
+          W.motes(g, x, y, f0, f1, CY + RY * 0.6, t, 40, 40 + k * 97, 0.6 * l);
         }
       });
       g.globalCompositeOperation = 'source-over';
       // depth: the near stand's dark lip at the foot + vignette
       const lip = g.createLinearGradient(0, 1500, 0, 2080); lip.addColorStop(0, 'rgba(6,3,12,0)'); lip.addColorStop(1, 'rgba(6,3,12,.9)');
       g.fillStyle = lip; g.fillRect(-ox, 1500, 1320, 600);
-      const v = g.createRadialGradient(500, 900, 420, 540, 960, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(2,0,6,.66)');
+      const v = g.createRadialGradient(500, 900, 420, 540, 960, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,16,.55)');
       g.fillStyle = v; g.fillRect(-ox, -oy, 1320, 2240);
       // the screen: lit → struck through on cut (lit phase); dark → relights on board (dark phase)
       const on = dark0 ? 0.5 + 0.5 * E.eOut(E.P(t, at.board - 0.08, at.board + 0.35)) * (t < at.board + 0.12 ? 0.6 + 0.4 * Math.sin(t * 70) : 1) : 1;
       const off = dark0 ? 0 : E.P(t, at.cut + 0.42, at.cut + 0.7);
+      W.xfade(ctx.layer, t, T, N);
       const ent = E.eOut(E.P(t, T - 0.05, T + 0.45));
       E.css(scr, { opacity: ent, filter: `blur(${(1 - ent) * 12}px)` });
       E.css(logo, { opacity: (dark0 ? on : 1 - off * 0.7) });
