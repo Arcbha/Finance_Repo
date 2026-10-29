@@ -41,7 +41,9 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
    sentence framing consisting of short words … that's not how proper reels/YouTubers speak"). Subject + verb +
    object, the way you'd say it out loud: "So people are getting around it with a VPN and paying in USDC instead of
    rupees." — not "So the rupees slip in by VPN, as USDC." Fragments ("Now the good news." / "Kalshi did.") are
-   telegram-speak: at most ONE punch fragment in a reel, and only right after a long build. Rhythm (law 2) comes from
+   telegram-speak: at most ONE punch fragment in a reel, and only right after a long build. Every jargon term (USDC,
+   69A, AGR, NII) gets a plain-words gloss the first time it's spoken ("USDC, a crypto coin tied to the US dollar"),
+   or it's cut. Rhythm (law 2) comes from
    varying full sentences, not from chopping them.
 6. **Hook — say the plot, show the plot.** The first line is punchy AND tells what the reel is about: the subject (the
    company / the rule / the market) and why it touches the viewer, in plain words a stranger gets in one listen

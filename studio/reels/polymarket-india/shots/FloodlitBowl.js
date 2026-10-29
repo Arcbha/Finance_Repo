@@ -1,5 +1,8 @@
-// @shot {"props": ["phase", "screen"], "optional": ["screenSub", "logo"], "anchors": ["in", "board", "cut"], "optionalAnchors": ["cuts"]}
+// @shot {"props": ["phase", "screen"], "optional": ["screenSub", "logo", "lines"], "anchors": ["in", "board", "cut"], "optionalAnchors": ["cuts", "lines"]}
 // cuts (lit phase): one anchor per tower bank, killed in that order — far left, far right, near left, near right.
+// lit phase: screenSub burns under the struck line once the last bank dies.
+// cuts (dark phase): extra waves of phone light across the stands, one per anchor.
+// lines (dark phase): screen lines, one anchor each — line 0 alone, then line 1 replaces it and line 2 stacks under line 1.
 // FloodlitBowl — signature set piece: a cricket ground at night seen from the upper tier. Four floodlight towers throw
 // cones through haze onto the oval; the stands are a constellation of crowd and phone screens; a giant screen hangs
 // over the far stand. phase "lit": lights on, the camera pushes in; on `cut` the towers die bank by bank and the screen
@@ -26,13 +29,14 @@ E.shot('FloodlitBowl', ctx => {
   const order = [2, 3, 0, 1], cl = at.cuts && at.cuts.length ? at.cuts : null;
   const cutAt = k => cl ? cl[Math.min(cl.length - 1, order.indexOf(k))] : at.cut + k * 0.14;   // banks die one by one on their words
   const lastCut = cl ? Math.max(...cl) : at.cut + 0.42;
-  let g, scr, txt, sub, strike, logo;
+  let g, scr, txt, sub, strike, logo, rows = [];
+  const LN = dark0 && p.lines && at.lines ? p.lines.map((s_, i) => [s_, at.lines[i]]) : null;
   const sx = 478, sy = 760;                                  // the giant screen (world coords)
   return {
     win: [T - 0.05, N + 0.45],
-    keys: dark0 ? [[T, 470, 1480, 1.75], [T + (N - T) * 0.55, 478, 1180, 1.22], [N, 486, 900, 1.0]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
+    keys: LN ? [[T, 478, 1000, 1.45], [LN[1][1], 478, 990, 1.4], [N, 486, 900, 1.0]] : dark0 ? [[T, 470, 1480, 1.75], [T + (N - T) * 0.55, 478, 1180, 1.22], [N, 486, 900, 1.0]] : [[T, 440, 920, 1.0], [N, 500, 820, 1.12]],
     fast: [],
-    events: [T, at.board, at.cut, ...(cl || []), ...(dark0 ? [] : [lastCut + 0.3])],
+    events: [T, at.board, at.cut, ...(cl || []), ...(dark0 ? [] : [lastCut + 0.3, lastCut + 0.4]), ...(LN ? LN.map(l => l[1]) : [])],
     capModes: [[T, N, 'dark']],
     build() {
       const c = W.canvas(); E.css(c, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' });
@@ -44,6 +48,10 @@ E.shot('FloodlitBowl', ctx => {
       sub = E.el(`<div class="abs" style="left:0;width:520px;top:214px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${PAL.sodium}">${E.esc(p.screenSub || '')}</div>`);
       strike = E.el(`<div class="abs" style="left:70px;top:176px;width:380px;height:5px;border-radius:3px;background:${PAL.sodium};transform-origin:0 50%;transform:scaleX(0)"></div>`);
       scr.append(logo, txt, sub, strike);
+      if (LN) {
+        E.css(logo, { left: '175px', top: '26px', width: '170px' }); E.css(txt, { display: 'none' });
+        rows = LN.map(([s_], i) => { const r = E.el(`<div class="abs" style="left:0;width:520px;top:${i === 0 ? 140 : i === 1 ? 110 : 180}px;text-align:center;font-size:${i === 0 ? 40 : 44}px;font-weight:${i === 2 ? 650 : 600};letter-spacing:-.01em;color:${i === 2 ? PAL.sodium : '#fff6e6'};opacity:0">${E.esc(s_)}</div>`); scr.append(r); return r });
+      }
       cam.append(c, scr);
     },
     render(t) {
@@ -76,7 +84,7 @@ E.shot('FloodlitBowl', ctx => {
       }
       // crowd + phones
       g.globalCompositeOperation = 'lighter';
-      const wave = dark0 ? E.P(t, at.cut - 0.1, at.cut + 1.2) : 0;
+      const wv0 = [at.cut, ...(cl || [])].filter(w => t >= w - 0.1).pop(), wave = dark0 && wv0 !== undefined ? E.P(t, wv0 - 0.1, wv0 + 1.2) : 0;   // dark: cuts = extra phone waves
       for (const d of crowd) {
         if (d.ph) {
           const tw = 0.4 + 0.6 * Math.sin(t * (2.2 + H(d.seed) * 4.5) + d.seed) ** 2;
@@ -148,7 +156,11 @@ E.shot('FloodlitBowl', ctx => {
       E.css(scr, { opacity: ent, filter: `blur(${(1 - ent) * 12}px)` });
       E.css(logo, { opacity: (dark0 ? on : 1 - off * 0.7) });
       E.css(txt, { opacity: dark0 ? on : 1 - off * 0.55, textShadow: `0 0 18px rgba(255,179,71,${0.5 * (dark0 ? on : 1 - off)})` });
-      E.css(sub, { opacity: dark0 ? E.eOut(E.P(t, at.board + 0.3, at.board + 0.6)) : 0 });
+      E.css(sub, { opacity: LN ? 0 : dark0 ? E.eOut(E.P(t, at.board + 0.3, at.board + 0.6)) : E.eOut(E.P(t, lastCut + 0.35, lastCut + 0.65)) });
+      rows.forEach((r, i) => {                                // the screen's lines: scan on at their word (LED wipe), line 0 gives way to line 1
+        const k = E.eOut(E.P(t, LN[i][1] - 0.04, LN[i][1] + 0.3)), gone = i === 0 && LN[1] ? E.P(t, LN[1][1] - 0.12, LN[1][1] + 0.05) : 0;
+        E.css(r, { opacity: k * (1 - gone), clipPath: `inset(0 ${(1 - k) * 100}% 0 0)`, textShadow: `0 0 ${18 + 16 * Math.sin(Math.PI * E.P(t, LN[i][1], LN[i][1] + 0.5))}px rgba(255,179,71,.6)` });
+      });
       E.css(strike, { transform: `scaleX(${dark0 ? 0 : E.eOut(E.P(t, lastCut + 0.3, lastCut + 0.6))})` });
       E.css(scr, { boxShadow: `0 0 0 2px rgba(255,179,71,${0.18 * (dark0 ? on : 1)}),0 0 ${60 * (dark0 ? on : 1 - off * 0.6)}px rgba(255,179,71,${0.35 * (dark0 ? on : 1 - off * 0.6)}),0 30px 80px rgba(0,0,0,.7)` });
     },

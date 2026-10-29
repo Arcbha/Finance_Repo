@@ -19,7 +19,7 @@ Beats: hook → context → proof → turn → sowhat (payoff) → end (CTA)
    **BUT**
 3. But Polymarket never blocked India, unlike its rival Kalshi.
    **THEREFORE**
-4. So people use a VPN and turn their rupees into USDC.
+4. So people are now using a VPN and turning their money into USDC, a crypto coin tied to the US dollar.
    **BUT** (head fake — "the good news")
 5. The good news is, IT minister Ashwini Vaishnaw says players are victims, won't be penalised.
    **BUT**
@@ -40,8 +40,8 @@ Links: 3 BUT · 4 THEREFORE · 0 "and then". Spoken turns: "but" ×4 (hook, neve
 | On 'X account' the Mint headline drops onto the big screen; on 'disappeared' the near-stand phones show a greyed card — "@Polymarket on X · Withheld in India". | **VO:** "and last week even its X account disappeared." |
 | Focus-pull to two gates in the stadium wall: India's hazard tape across Polymarket's gate, but its own shutter stays UP on 'never' — "Still open to India". | **VO:** "But Polymarket never blocked India," |
 | Right gate: Kalshi's sign lights on 'Kalshi' and its shutter rolls DOWN — "Kalshi · India restricted". | **VO:** "unlike its rival Kalshi." |
-| Under the stand, the dark service tunnel: "VPN" lights on the arch on 'VPN'. | **VO:** "So people use a VPN" |
-| A rupee note drops in on 'rupees' and rolls out the far end as a blue coin on 'USDC' — "₹ → USDC". | **VO:** "and turn their rupees into USDC." |
+| Under the stand, the dark service tunnel: "VPN" lights on the arch on 'VPN'. | **VO:** "So people are now using a VPN" |
+| A rupee note drops in on 'money' and rolls out the far end as a blue coin on 'USDC' — "₹ → USDC · a crypto dollar". | **VO:** "and turning their money into USDC, a crypto coin tied to the US dollar." |
 | The stadium big screen flips to a bright green card on 'good' — "GOOD NEWS?" (the one warm, hopeful frame — the head fake). | **VO:** "The good news is," |
 | B-roll, full frame: Ashwini Vaishnaw — "IT Minister, India". | **VO:** "IT minister Ashwini Vaishnaw says players are victims," |
 | Burned quote lands on 'penalised': "Players are victims, won't be penalised". | **VO:** "won't be penalised." |
@@ -61,7 +61,7 @@ Its website went *dark* in May, <break time="0.3s" /> and last week even its X a
 
 [proof]
 But Polymarket never blocked *India*, <break time="0.2s" /> unlike its rival *Kalshi*. <break time="0.35s" />
-So people use a *VPN* <break time="0.15s" /> and turn their rupees into *{USDC|U S D C}*. <break time="0.6s" />
+So people are now using a *VPN* <break time="0.15s" /> and turning their money into *{USDC|U S D C}*, <break time="0.2s" /> a crypto coin tied to the US dollar. <break time="0.6s" />
 
 [turn]
 The *good* news is, <break time="0.2s" /> IT minister {Ashwini Vaishnaw|Ashwini Vaishnav} says players are *victims*, <break time="0.15s" /> won't be penalised. <break time="0.4s" />

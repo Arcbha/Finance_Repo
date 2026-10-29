@@ -20,7 +20,7 @@ spoken word. Many small reversals with the same ease and the same length = a mac
 4. **Intensity tiers** (scale change):
    | tier | move | size | time | how often |
    |---|---|---|---|---|
-   | ambient | shot drift / photo Ken Burns | 1–3 % (photos 6–7 %) | whole shot | always |
+   | ambient | shot drift / photo Ken Burns | 1–3 % (photos 8–9 %) | whole shot | always |
    | build | push | 3–6 % | 1.2–3 s, then holds | ≤ 1 per shot |
    | phrase | ratchet step | +1.5 % per phrase (0 → 1.5 → 3 → 4.5) | 0.7 s creep | each new phrase in a shot |
    | accent | punch | 6–12 % | 0.22 s in, held to the cut | ≤ 2 per reel |
@@ -28,7 +28,7 @@ spoken word. Many small reversals with the same ease and the same length = a mac
    | transition | whip | ≤ 0.3 | across a shot change only | ≤ 2 per reel |
    Accents (punch / pull / whip) ≤ 4 per reel and ≥ 5 s apart. Counters land BEFORE an accent, never under one (T7).
 5. **Photos: one Ken Burns each.** A photo enters by focus pull (blur → sharp, fade), then moves one way for its whole
-   hold — photos alternate push-in (100 → 106 %) and pull-out (107 → 100 %) across the reel, with a 14 px drift.
+   hold — photos alternate push-in (100 → 108 %) and pull-out (109 → 100 %) across the reel, with a 20 px drift.
    No scale snap on entry. Reel-local shots follow the same law: a shot's `keys` zoom is monotonic.
 
 ## Where
