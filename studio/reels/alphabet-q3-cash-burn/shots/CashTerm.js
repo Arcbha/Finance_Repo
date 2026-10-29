@@ -23,8 +23,9 @@ E.shot('CashTerm', ctx => {
         <div class="abs fillb" style="left:${X0}px;top:${RY - 3}px;width:0;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accentHi));box-shadow:0 0 18px rgba(var(--accentRGB),.8)"></div>
         ${ticks}${yrs}
         <div class="abs dot" style="left:${X0 - 14}px;top:${RY - 14}px;width:28px;height:28px;border-radius:50%;background:var(--accentHi);box-shadow:0 0 24px rgba(var(--accentRGB),1)"></div>
-        <div class="abs lab" style="left:${X0}px;top:${RY - 96}px;width:720px;font-weight:600;font-size:34px;letter-spacing:-.01em;color:var(--surf0)">${esc(p.listing.replace('{y}', y0))}</div></div>`);
-      fillB = rail.querySelector('.fillb'); dot = rail.querySelector('.dot'); lab = rail.querySelector('.lab');
+        </div>`);
+      lab = E.el(`<div class="abs" style="left:${X0}px;top:${RY - 96}px;width:720px;font-weight:600;font-size:34px;letter-spacing:-.01em;color:var(--surf0)">${esc(p.listing.replace('{y}', y0))}</div>`);
+      fillB = rail.querySelector('.fillb'); dot = rail.querySelector('.dot');
       tm = E.el(`<div class="abs" style="left:110px;top:640px;width:740px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.6))">
         <div style="font-weight:650;font-size:72px;line-height:1;white-space:nowrap;letter-spacing:-.02em;text-transform:uppercase;background-image:linear-gradient(0deg,var(--accentHi),var(--surf0) 60%);-webkit-background-clip:text;background-clip:text;color:transparent">${esc(p.term)}</div></div>`);
       head = tm.firstElementChild;
@@ -32,7 +33,7 @@ E.shot('CashTerm', ctx => {
       rows = p.parts.map((s, i) => E.el(`<div class="abs" style="left:110px;top:${760 + i * 96}px;width:740px;display:flex;align-items:baseline;gap:22px">
         <div style="width:44px;text-align:center;font-weight:600;font-size:52px;color:var(--accentHi)">${op[i]}</div>
         <div style="font-weight:600;font-size:46px;letter-spacing:-.02em;color:${tone[i]};${i === 2 ? 'padding-bottom:6px;box-shadow:inset 0 -5px 0 rgba(var(--accentRGB),.85)' : ''}">${esc(s)}</div></div>`));
-      cam.append(rail, tm, ...rows);
+      cam.append(rail, lab, tm, ...rows);
     },
     render(t) {
       const ex = P(t, N, N + 0.45); css(ctx.layer, { opacity: 1 - ex, filter: `blur(${ex * 16}px)` });

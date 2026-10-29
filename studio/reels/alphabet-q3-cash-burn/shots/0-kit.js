@@ -122,7 +122,7 @@
       <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero + 24}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--lossHi);opacity:.85">BELOW ZERO</div>
       <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero - 62}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--gainHi);opacity:.85">SPARE</div>
       ${Array.from({ length: 13 }, (_, k) => { const y = G.y0 + 30 + k * (h - 60) / 12; return `<div class="abs" style="left:${G.x1 + 6}px;top:${y}px;width:${k % 3 ? 10 : 18}px;height:2px;background:rgba(var(--accentRGB),.6)"></div>` }).join('')}
-      <div class="abs" style="left:40px;top:${G.y0 - 66}px;width:400px;text-align:center;white-space:nowrap;font-weight:600;font-size:24px;letter-spacing:.12em;color:var(--surf0)">GOOGLE’S SPARE CASH</div>
+      <div class="abs" style="left:${(G.x0 + G.x1) / 2 - 120}px;top:${G.y0 - 92}px;width:240px;text-align:center;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:.12em;color:var(--surf0)">GOOGLE’S<br>SPARE CASH</div>
       ${logo ? `<img class="abs" src="${E.asset(logo)}" style="left:${(G.x0 + G.x1) / 2 - 42}px;top:${G.y0 - 24}px;width:84px;height:auto;opacity:.95">` : ''}
     </div>`);
     const halo = el.children[0], liq = el.querySelector('.liq'), bub = el.querySelector('.bub');

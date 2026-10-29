@@ -15,7 +15,7 @@ E.shot('QuarterWell', ctx => {
     win: [T, N + 0.45],
     keys: [[T, 478, 860, 1.0], [N, 478, 880, 1.04]],
     capModes: [[T, N, 'dark']],
-    events: [T, T + 0.35, at.zero, at.q2, at.q2 + 0.1, at.q3, at.hero, at.hero + 0.4],
+    events: [T, T + 0.35, at.zero, at.q2, at.q2 + 0.1, at.q3, at.q3 + 0.9, at.q3 + 1.7, at.hero, at.hero + 0.4],
     build() {
       hd = E.el(`<div class="abs" style="left:110px;top:282px;width:740px">
         <div style="font-weight:650;font-size:52px;letter-spacing:-.01em;text-transform:uppercase;color:var(--surf0)">${esc(p.header)}</div>
