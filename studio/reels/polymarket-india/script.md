@@ -19,8 +19,7 @@ Beats: hook → context (re-hook) → proof → turn → sowhat (payoff) → end
 | Focus-pull to two gates in the stadium wall. Polymarket's gate: India's hazard tape across it ("Blocked by India"), but its own shutter stays UP, light spilling out — on 'India': "India: not on its own block list". | **VO:** "Polymarket never blocked India." |
 | Right gate: Kalshi's sign lights on 'Kalshi'; its own shutter rolls DOWN on 'did' — stencil "India · restricted". | **VO:** "Rival Kalshi did." |
 | The ground's lighting panel. Breaker 1 trips on 'May' — "1 May · Rules in force"; breaker 2 on 'banned' — "Money games · Banned". | **VO:** "Since 1 May, money games are banned." |
-| Breaker 3 trips on 'Polymarket' — "Polymarket · Named by MeitY"; breaker 4 on 'sixty-nine' — "69A · IT Act block". The control room goes dark. | **VO:** "MeitY named Polymarket under Section 69A." |
-| SIGNATURE: the floodlit ground from the upper tier; the floodlight banks die one by one on 'website / went / dark / May'; the big screen strikes "polymarket.com" through. The phones in the stands stay lit. | **VO:** "The website went dark in May." |
+| SIGNATURE: the floodlit ground from the upper tier; the floodlight banks die one by one on 'website / went / dark / May'; the big screen strikes "polymarket.com" through. The phones in the stands stay lit. | **VO:** "Polymarket's site went dark three weeks later." |
 | Mint headline proof; the highlight sweeps the headline; tags "@Polymarket on X" · "Withheld in India". | **VO:** "Last week, its X account was withheld." |
 | Under the stand: the bank turnstile. A rupee note slides up to it; the turnstile locks red on 'process' — "Banks: barred". | **VO:** "Banks can't process bets." |
 | Beside it, a dark service tunnel ("VPN" lit on the arch on 'VPN'); the note drops in and rolls out the far end as a blue coin on 'USDC' — "USDC". | **VO:** "Users slip in by VPN, with USDC." |
@@ -44,8 +43,8 @@ Rival Kalshi *did*. <break time="0.6s" />
 
 [proof]
 Since {1 May|the first of May}, money games are *banned*. <break time="0.25s" />
-MeitY named Polymarket under Section {69A|sixty-nine A}. <break time="0.3s" />
-The website went *dark* in May. <break time="0.2s" />
+
+Polymarket's site went *dark* three weeks later. <break time="0.2s" />
 Last week, its X account was *withheld*. <break time="0.55s" />
 
 [turn]

@@ -1,9 +1,9 @@
 {
   "source": "estimate",
-  "scriptHash": "e32b0b3083c6",
+  "scriptHash": "14b9ea5583de",
   "voiceOffset": 0.35,
-  "voiceEnd": 45.913,
-  "duration": 48.113,
+  "voiceEnd": 43.409,
+  "duration": 45.609,
   "beats": [
     {
       "id": "hook",
@@ -18,22 +18,22 @@
     {
       "id": "proof",
       "start": 10.332,
-      "end": 22.472
+      "end": 19.968
     },
     {
       "id": "turn",
-      "start": 22.472,
-      "end": 35.844
+      "start": 19.968,
+      "end": 33.34
     },
     {
       "id": "sowhat",
-      "start": 35.844,
-      "end": 42.645
+      "start": 33.34,
+      "end": 40.141
     },
     {
       "id": "end",
-      "start": 42.645,
-      "end": 48.113
+      "start": 40.141,
+      "end": 45.609
     }
   ],
   "clauses": [
@@ -82,121 +82,114 @@
     {
       "index": 6,
       "beat": "proof",
-      "text": "MeitY named Polymarket under Section 69A.",
+      "text": "Polymarket's site went *dark* three weeks later.",
       "start": 13.815,
-      "end": 17.053
+      "end": 16.708
     },
     {
       "index": 7,
       "beat": "proof",
-      "text": "The website went *dark* in May.",
-      "start": 17.374,
-      "end": 19.228
+      "text": "Last week, its X account was *withheld*.",
+      "start": 16.955,
+      "end": 19.467
     },
     {
       "index": 8,
-      "beat": "proof",
-      "text": "Last week, its X account was *withheld*.",
-      "start": 19.459,
-      "end": 21.972
+      "beat": "turn",
+      "text": "Banks can't process bets.",
+      "start": 20.088,
+      "end": 21.616
     },
     {
       "index": 9,
       "beat": "turn",
-      "text": "Banks can't process bets.",
-      "start": 22.592,
-      "end": 24.12
+      "text": "Users slip in by VPN,",
+      "start": 21.905,
+      "end": 23.34
     },
     {
       "index": 10,
       "beat": "turn",
-      "text": "Users slip in by VPN,",
-      "start": 24.409,
-      "end": 25.844
+      "text": "with *USDC*.",
+      "start": 23.536,
+      "end": 24.559
     },
     {
       "index": 11,
       "beat": "turn",
-      "text": "with *USDC*.",
-      "start": 26.04,
-      "end": 27.063
+      "text": "Ashwini Vaishnaw:",
+      "start": 24.981,
+      "end": 26.13
     },
     {
       "index": 12,
       "beat": "turn",
-      "text": "Ashwini Vaishnaw:",
-      "start": 27.485,
-      "end": 28.634
+      "text": "players are *victims*,",
+      "start": 26.416,
+      "end": 27.766
     },
     {
       "index": 13,
       "beat": "turn",
-      "text": "players are *victims*,",
-      "start": 28.92,
-      "end": 30.27
+      "text": "won't be penalised.",
+      "start": 27.993,
+      "end": 29.089
     },
     {
       "index": 14,
       "beat": "turn",
-      "text": "won't be penalised.",
-      "start": 30.497,
-      "end": 31.593
+      "text": "Priyank Kharge",
+      "start": 29.518,
+      "end": 30.445
     },
     {
       "index": 15,
       "beat": "turn",
-      "text": "Priyank Kharge",
-      "start": 32.022,
-      "end": 32.949
+      "text": "warned:",
+      "start": 30.65,
+      "end": 31.158
     },
     {
       "index": 16,
       "beat": "turn",
-      "text": "warned:",
-      "start": 33.154,
-      "end": 33.662
+      "text": "players will go *offshore*.",
+      "start": 31.428,
+      "end": 32.989
     },
     {
       "index": 17,
-      "beat": "turn",
-      "text": "players will go *offshore*.",
-      "start": 33.932,
-      "end": 35.493
+      "beat": "sowhat",
+      "text": "Who protects your money there?",
+      "start": 33.46,
+      "end": 35.371
     },
     {
       "index": 18,
       "beat": "sowhat",
-      "text": "Who protects your money there?",
-      "start": 35.964,
-      "end": 37.875
+      "text": "Polymarket's rules let you in.",
+      "start": 35.718,
+      "end": 37.586
     },
     {
       "index": 19,
       "beat": "sowhat",
-      "text": "Polymarket's rules let you in.",
-      "start": 38.222,
-      "end": 40.09
+      "text": "No Indian rule comes *with* you.",
+      "start": 37.809,
+      "end": 39.73
     },
     {
       "index": 20,
-      "beat": "sowhat",
-      "text": "No Indian rule comes *with* you.",
-      "start": 40.314,
-      "end": 42.234
+      "beat": "end",
+      "text": "Would you keep money on it?",
+      "start": 40.261,
+      "end": 41.99
     },
     {
       "index": 21,
       "beat": "end",
-      "text": "Would you keep money on it?",
-      "start": 42.765,
-      "end": 44.495
-    },
-    {
-      "index": 22,
-      "beat": "end",
       "text": "Comment *yes* or no.",
-      "start": 44.768,
-      "end": 45.913
+      "start": 42.264,
+      "end": 43.409
     }
   ],
   "words": [
@@ -369,454 +362,418 @@
       "clause": 5
     },
     {
-      "text": "MeitY",
+      "text": "Polymarket's",
       "start": 13.815,
-      "end": 14.16,
+      "end": 14.51,
       "clause": 6
     },
     {
-      "text": "named",
-      "start": 14.207,
-      "end": 14.552,
+      "text": "site",
+      "start": 14.605,
+      "end": 14.891,
       "clause": 6
-    },
-    {
-      "text": "Polymarket",
-      "start": 14.599,
-      "end": 15.235,
-      "clause": 6
-    },
-    {
-      "text": "under",
-      "start": 15.322,
-      "end": 15.666,
-      "clause": 6
-    },
-    {
-      "text": "Section",
-      "start": 15.713,
-      "end": 16.174,
-      "clause": 6
-    },
-    {
-      "text": "sixty-nine",
-      "start": 16.237,
-      "end": 16.815,
-      "clause": 6
-    },
-    {
-      "text": "A.",
-      "start": 16.894,
-      "end": 17.053,
-      "clause": 6
-    },
-    {
-      "text": "The",
-      "start": 17.374,
-      "end": 17.602,
-      "clause": 7
-    },
-    {
-      "text": "website",
-      "start": 17.633,
-      "end": 18.094,
-      "clause": 7
     },
     {
       "text": "went",
-      "start": 18.157,
-      "end": 18.444,
-      "clause": 7
+      "start": 14.93,
+      "end": 15.216,
+      "clause": 6
     },
     {
       "text": "dark",
-      "start": 18.483,
-      "end": 18.769,
-      "clause": 7
+      "start": 15.255,
+      "end": 15.542,
+      "clause": 6
     },
     {
-      "text": "in",
-      "start": 18.808,
-      "end": 18.977,
-      "clause": 7
+      "text": "three",
+      "start": 15.581,
+      "end": 15.925,
+      "clause": 6
     },
     {
-      "text": "May.",
-      "start": 19,
-      "end": 19.228,
-      "clause": 7
+      "text": "weeks",
+      "start": 15.972,
+      "end": 16.317,
+      "clause": 6
+    },
+    {
+      "text": "later.",
+      "start": 16.364,
+      "end": 16.708,
+      "clause": 6
     },
     {
       "text": "Last",
-      "start": 19.459,
-      "end": 19.746,
-      "clause": 8
+      "start": 16.955,
+      "end": 17.242,
+      "clause": 7
     },
     {
       "text": "week,",
-      "start": 19.785,
-      "end": 20.176,
-      "clause": 8
+      "start": 17.281,
+      "end": 17.672,
+      "clause": 7
     },
     {
       "text": "its",
-      "start": 20.23,
-      "end": 20.458,
-      "clause": 8
+      "start": 17.726,
+      "end": 17.954,
+      "clause": 7
     },
     {
       "text": "X",
-      "start": 20.489,
-      "end": 20.647,
-      "clause": 8
+      "start": 17.985,
+      "end": 18.143,
+      "clause": 7
     },
     {
       "text": "account",
-      "start": 20.669,
-      "end": 21.13,
-      "clause": 8
+      "start": 18.165,
+      "end": 18.626,
+      "clause": 7
     },
     {
       "text": "was",
-      "start": 21.193,
-      "end": 21.421,
-      "clause": 8
+      "start": 18.689,
+      "end": 18.917,
+      "clause": 7
     },
     {
       "text": "withheld.",
-      "start": 21.452,
-      "end": 21.972,
-      "clause": 8
+      "start": 18.948,
+      "end": 19.467,
+      "clause": 7
     },
     {
       "text": "Banks",
-      "start": 22.592,
-      "end": 22.937,
-      "clause": 9
+      "start": 20.088,
+      "end": 20.433,
+      "clause": 8
     },
     {
       "text": "can't",
-      "start": 22.984,
-      "end": 23.27,
-      "clause": 9
+      "start": 20.48,
+      "end": 20.766,
+      "clause": 8
     },
     {
       "text": "process",
-      "start": 23.309,
-      "end": 23.771,
-      "clause": 9
+      "start": 20.805,
+      "end": 21.266,
+      "clause": 8
     },
     {
       "text": "bets.",
-      "start": 23.834,
-      "end": 24.12,
-      "clause": 9
+      "start": 21.329,
+      "end": 21.616,
+      "clause": 8
     },
     {
       "text": "Users",
-      "start": 24.409,
-      "end": 24.753,
-      "clause": 10
+      "start": 21.905,
+      "end": 22.249,
+      "clause": 9
     },
     {
       "text": "slip",
-      "start": 24.8,
-      "end": 25.087,
-      "clause": 10
+      "start": 22.296,
+      "end": 22.582,
+      "clause": 9
     },
     {
       "text": "in",
-      "start": 25.126,
-      "end": 25.295,
-      "clause": 10
+      "start": 22.621,
+      "end": 22.791,
+      "clause": 9
     },
     {
       "text": "by",
-      "start": 25.318,
-      "end": 25.488,
-      "clause": 10
+      "start": 22.814,
+      "end": 22.984,
+      "clause": 9
     },
     {
       "text": "VPN,",
-      "start": 25.511,
-      "end": 25.844,
+      "start": 23.007,
+      "end": 23.34,
+      "clause": 9
+    },
+    {
+      "text": "with",
+      "start": 23.536,
+      "end": 23.822,
       "clause": 10
     },
     {
-      "text": "with",
-      "start": 26.04,
-      "end": 26.326,
-      "clause": 11
-    },
-    {
       "text": "U",
-      "start": 26.365,
-      "end": 26.523,
-      "clause": 11
+      "start": 23.861,
+      "end": 24.019,
+      "clause": 10
     },
     {
       "text": "S",
-      "start": 26.545,
-      "end": 26.703,
-      "clause": 11
+      "start": 24.041,
+      "end": 24.199,
+      "clause": 10
     },
     {
       "text": "D",
-      "start": 26.725,
-      "end": 26.883,
-      "clause": 11
+      "start": 24.221,
+      "end": 24.379,
+      "clause": 10
     },
     {
       "text": "C.",
-      "start": 26.905,
-      "end": 27.063,
-      "clause": 11
+      "start": 24.401,
+      "end": 24.559,
+      "clause": 10
     },
     {
       "text": "Ashwini",
-      "start": 27.485,
-      "end": 27.946,
-      "clause": 12
+      "start": 24.981,
+      "end": 25.442,
+      "clause": 11
     },
     {
       "text": "Vaishnav:",
-      "start": 28.009,
-      "end": 28.634,
+      "start": 25.505,
+      "end": 26.13,
+      "clause": 11
+    },
+    {
+      "text": "players",
+      "start": 26.416,
+      "end": 26.877,
       "clause": 12
     },
     {
-      "text": "players",
-      "start": 28.92,
-      "end": 29.381,
-      "clause": 13
-    },
-    {
       "text": "are",
-      "start": 29.444,
-      "end": 29.672,
-      "clause": 13
+      "start": 26.94,
+      "end": 27.168,
+      "clause": 12
     },
     {
       "text": "victims,",
-      "start": 29.703,
-      "end": 30.27,
-      "clause": 13
+      "start": 27.199,
+      "end": 27.766,
+      "clause": 12
     },
     {
       "text": "won't",
-      "start": 30.497,
-      "end": 30.783,
-      "clause": 14
+      "start": 27.993,
+      "end": 28.279,
+      "clause": 13
     },
     {
       "text": "be",
-      "start": 30.822,
-      "end": 30.992,
-      "clause": 14
+      "start": 28.318,
+      "end": 28.488,
+      "clause": 13
     },
     {
       "text": "penalised.",
-      "start": 31.015,
-      "end": 31.593,
-      "clause": 14
+      "start": 28.511,
+      "end": 29.089,
+      "clause": 13
     },
     {
       "text": "Priyank",
-      "start": 32.022,
-      "end": 32.483,
-      "clause": 15
+      "start": 29.518,
+      "end": 29.979,
+      "clause": 14
     },
     {
       "text": "Kharge",
-      "start": 32.546,
-      "end": 32.949,
-      "clause": 15
+      "start": 30.042,
+      "end": 30.445,
+      "clause": 14
     },
     {
       "text": "warned:",
-      "start": 33.154,
-      "end": 33.662,
-      "clause": 16
+      "start": 30.65,
+      "end": 31.158,
+      "clause": 15
     },
     {
       "text": "players",
-      "start": 33.932,
-      "end": 34.393,
-      "clause": 17
+      "start": 31.428,
+      "end": 31.889,
+      "clause": 16
     },
     {
       "text": "will",
-      "start": 34.456,
-      "end": 34.742,
-      "clause": 17
+      "start": 31.952,
+      "end": 32.238,
+      "clause": 16
     },
     {
       "text": "go",
-      "start": 34.781,
-      "end": 34.951,
-      "clause": 17
+      "start": 32.277,
+      "end": 32.446,
+      "clause": 16
     },
     {
       "text": "offshore.",
-      "start": 34.974,
-      "end": 35.493,
-      "clause": 17
+      "start": 32.47,
+      "end": 32.989,
+      "clause": 16
     },
     {
       "text": "Who",
-      "start": 35.964,
-      "end": 36.192,
-      "clause": 18
+      "start": 33.46,
+      "end": 33.688,
+      "clause": 17
     },
     {
       "text": "protects",
-      "start": 36.223,
-      "end": 36.743,
-      "clause": 18
+      "start": 33.719,
+      "end": 34.239,
+      "clause": 17
     },
     {
       "text": "your",
-      "start": 36.814,
-      "end": 37.1,
-      "clause": 18
+      "start": 34.31,
+      "end": 34.596,
+      "clause": 17
     },
     {
       "text": "money",
-      "start": 37.139,
-      "end": 37.484,
-      "clause": 18
+      "start": 34.635,
+      "end": 34.979,
+      "clause": 17
     },
     {
       "text": "there?",
-      "start": 37.531,
-      "end": 37.875,
-      "clause": 18
+      "start": 35.026,
+      "end": 35.371,
+      "clause": 17
     },
     {
       "text": "Polymarket's",
-      "start": 38.222,
-      "end": 38.917,
-      "clause": 19
+      "start": 35.718,
+      "end": 36.413,
+      "clause": 18
     },
     {
       "text": "rules",
-      "start": 39.012,
-      "end": 39.356,
-      "clause": 19
+      "start": 36.507,
+      "end": 36.852,
+      "clause": 18
     },
     {
       "text": "let",
-      "start": 39.403,
-      "end": 39.631,
-      "clause": 19
+      "start": 36.899,
+      "end": 37.127,
+      "clause": 18
     },
     {
       "text": "you",
-      "start": 39.662,
-      "end": 39.89,
-      "clause": 19
+      "start": 37.158,
+      "end": 37.386,
+      "clause": 18
     },
     {
       "text": "in.",
-      "start": 39.921,
-      "end": 40.09,
-      "clause": 19
+      "start": 37.417,
+      "end": 37.586,
+      "clause": 18
     },
     {
       "text": "No",
-      "start": 40.314,
-      "end": 40.483,
-      "clause": 20
+      "start": 37.809,
+      "end": 37.979,
+      "clause": 19
     },
     {
       "text": "Indian",
-      "start": 40.506,
-      "end": 40.909,
-      "clause": 20
+      "start": 38.002,
+      "end": 38.405,
+      "clause": 19
     },
     {
       "text": "rule",
-      "start": 40.964,
-      "end": 41.25,
-      "clause": 20
+      "start": 38.46,
+      "end": 38.746,
+      "clause": 19
     },
     {
       "text": "comes",
-      "start": 41.289,
-      "end": 41.634,
-      "clause": 20
+      "start": 38.785,
+      "end": 39.13,
+      "clause": 19
     },
     {
       "text": "with",
-      "start": 41.681,
-      "end": 41.967,
-      "clause": 20
+      "start": 39.177,
+      "end": 39.463,
+      "clause": 19
     },
     {
       "text": "you.",
-      "start": 42.006,
-      "end": 42.234,
-      "clause": 20
+      "start": 39.502,
+      "end": 39.73,
+      "clause": 19
     },
     {
       "text": "Would",
-      "start": 42.765,
-      "end": 43.11,
-      "clause": 21
+      "start": 40.261,
+      "end": 40.606,
+      "clause": 20
     },
     {
       "text": "you",
-      "start": 43.157,
-      "end": 43.385,
-      "clause": 21
+      "start": 40.653,
+      "end": 40.88,
+      "clause": 20
     },
     {
       "text": "keep",
-      "start": 43.416,
-      "end": 43.702,
-      "clause": 21
+      "start": 40.911,
+      "end": 41.198,
+      "clause": 20
     },
     {
       "text": "money",
-      "start": 43.741,
-      "end": 44.085,
-      "clause": 21
+      "start": 41.237,
+      "end": 41.581,
+      "clause": 20
     },
     {
       "text": "on",
-      "start": 44.132,
-      "end": 44.302,
-      "clause": 21
+      "start": 41.628,
+      "end": 41.798,
+      "clause": 20
     },
     {
       "text": "it?",
-      "start": 44.325,
-      "end": 44.495,
-      "clause": 21
+      "start": 41.821,
+      "end": 41.99,
+      "clause": 20
     },
     {
       "text": "Comment",
-      "start": 44.768,
-      "end": 45.229,
-      "clause": 22
+      "start": 42.264,
+      "end": 42.725,
+      "clause": 21
     },
     {
       "text": "yes",
-      "start": 45.292,
-      "end": 45.52,
-      "clause": 22
+      "start": 42.788,
+      "end": 43.016,
+      "clause": 21
     },
     {
       "text": "or",
-      "start": 45.551,
-      "end": 45.72,
-      "clause": 22
+      "start": 43.047,
+      "end": 43.216,
+      "clause": 21
     },
     {
       "text": "no.",
-      "start": 45.743,
-      "end": 45.913,
-      "clause": 22
+      "start": 43.239,
+      "end": 43.409,
+      "clause": 21
     }
   ]
 }

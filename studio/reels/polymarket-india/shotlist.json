@@ -58,13 +58,11 @@
   {
    "kind": "full",
    "at": [
-    "word:go-0.1",
-    "word:Who-0.25"
+    "word:go-0.1"
    ],
    "out": "word:money#2",
    "images": [
-    "assets/photo-fans.jpg",
-    "assets/photo-wankhede.jpg"
+    "assets/photo-fans.jpg"
    ],
    "tone": "color",
    "name": "IPL crowd",
@@ -136,7 +134,7 @@
     "left": {
      "logo": "assets/logo-polymarket.png",
      "tape": "Blocked by India",
-     "tag": "India not on its own block list"
+     "tag": "Still open to India"
     },
     "right": {
      "logo": "assets/logo-kalshi.png",
@@ -163,14 +161,6 @@
      {
       "big": "Money games",
       "small": "Banned"
-     },
-     {
-      "big": "Polymarket",
-      "small": "Named by MeitY"
-     },
-     {
-      "big": "69A",
-      "small": "IT Act block"
      }
     ]
    },
@@ -178,14 +168,10 @@
     "in": "word:Since-0.2",
     "trips": [
      "word:May",
-     "word:banned",
-     "word:Polymarket",
-     "word:sixty-nine"
+     "word:banned"
     ],
     "warns": [
-     "word:money",
-     "word:MeitY",
-     "word:under"
+     "word:money"
     ]
    }
   },
@@ -196,14 +182,14 @@
     "screen": "polymarket.com"
    },
    "anchors": {
-    "in": "word:website-0.35",
-    "board": "word:website",
+    "in": "word:site-0.6",
+    "board": "word:site",
     "cut": "word:dark",
     "cuts": [
-     "word:website",
+     "word:site",
      "word:went",
      "word:dark",
-     "word:May"
+     "word:later"
     ]
    }
   },
@@ -273,7 +259,7 @@
     "hit": "word:money",
     "ask": "word:Comment",
     "yes": "word:yes",
-    "no": "word:no-0.35"
+    "no": "word:no"
    }
   },
   {

@@ -45,7 +45,9 @@ E.shot('RollerShutters', ctx => {
       g.strokeStyle = 'rgba(255,220,180,.04)'; g.lineWidth = 2;
       for (let y = 0; y < 1190; y += 46) { g.beginPath(); g.moveTo(-120, y); g.lineTo(1200, y); g.stroke(); for (let x = (y / 46) % 2 ? 0 : 60; x < 1200; x += 120) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 46); g.stroke() } }
       g.globalCompositeOperation = 'lighter';
-      const lampL = 1, lampR = 0.35 + 0.65 * E.eOut(E.P(t, at.rightOn - 0.1, at.rightOn + 0.2)) * (t < at.rightOn + 0.15 && t > at.rightOn - 0.1 ? 0.5 + 0.5 * Math.sin(t * 80) : 1);
+      // Polymarket's open gate is the lit one (the twist: it still lets India in); Kalshi's stays dim, flickers on, then dies
+      const kL = E.eOut(E.P(t, at.leftOn, at.leftOn + 0.4)), shutK = E.P(t, at.rightShut, at.rightShut + 0.4);
+      const lampL = 1 + 0.7 * kL, lampR = (0.18 + 0.4 * E.eOut(E.P(t, at.rightOn - 0.1, at.rightOn + 0.2)) * (t < at.rightOn + 0.15 && t > at.rightOn - 0.1 ? 0.5 + 0.5 * Math.sin(t * 80) : 1)) * (1 - 0.85 * shutK);
       [[G[0].x + GW / 2, lampL], [G[1].x + GW / 2, lampR]].forEach(([x, l], i) => {
         W.bloom(g, x, 300, 340, PAL.sodium, 0.36 * l); W.bloom(g, x, 300, 70, PAL.hot, 0.8 * l);
         W.cone(g, x, 300, x - 300, x + 300, 1500, PAL.sodium, 0.14 * l); W.motes(g, x, 300, x - 300, x + 300, 1500, t, 50, 300 + i * 50, 0.55 * l);
@@ -54,8 +56,8 @@ E.shot('RollerShutters', ctx => {
       W.bloom(g, 540 + Math.sin(t * 0.6) * 300, 1500, 700, PAL.rim, 0.34); W.bloom(g, 540, -100, 800, PAL.cool, 0.2);
       // light spilling out of an open gate onto the concourse
       const spill = 1 - E.P(t, at.rightShut, at.rightShut + 0.3);
-      W.bloom(g, G[0].x + GW / 2, 1200, 330, PAL.sodiumHi, 0.32);
-      W.bloom(g, G[1].x + GW / 2, 1200, 330, PAL.sodiumHi, 0.32 * spill);
+      W.bloom(g, G[0].x + GW / 2, 1200, 380, PAL.sodiumHi, 0.32 + 0.4 * kL);
+      W.bloom(g, G[1].x + GW / 2, 1200, 330, PAL.sodiumHi, 0.14 * spill);
       g.globalCompositeOperation = 'source-over';
       g.fillStyle = 'rgba(4,2,8,.55)'; g.fillRect(-120, 1190, 1320, 900);
       const v = g.createRadialGradient(480, 820, 380, 520, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,16,.55)');
