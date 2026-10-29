@@ -408,6 +408,17 @@
     "stockanalysis.com NSE:MON100 holdings (weights per 100)",
     "sharpely.in MON100 portfolio 30 Sep 2026 (weights per 100)"
    ]
+  },
+  "googl_intraday_low_usd": {
+   "value": 280.36,
+   "prev": 324.89,
+   "currency": "USD",
+   "unit": "",
+   "basis": "29 Oct 2026 intraday low vs 28 Oct close (market open at fetch); change computed by compile = the H2 hero",
+   "sources": [
+    "Nasdaq.com quote (api.nasdaq.com): previous close $324.89, day low $280.36 (checks: GOOGL 2026-10-29 intraday_low)",
+    "Yahoo Finance GOOGL chart meta: chartPreviousClose 324.89, regularMarketDayLow 280.36"
+   ]
   }
  }
 }
