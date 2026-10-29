@@ -20,16 +20,16 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 | render exists, fewer than 2 `audit/critic-*.md` and the last verdict isn't PASS/ESCALATE | E |
 | otherwise | F |
 
-**A — plan.** `mkdir -p studio/reels/$1`. Run the **director** agent: "Phase A for $1". Then `python3 engine/assets.py $1`. If an asset fails, keep its message for the gate; never substitute.
+**A — story.** `mkdir -p studio/reels/$1`. Run the **storyteller** agent: "Phase A for $1" (facts, two-source data, script by `.claude/skills/reel-script/SKILL.md`). The game is made on the script.
 
 **No approval stop.** The editor doesn't approve scripts; the checks in B do. The script is shown with the preview in F.
 
 **B — free timings + script check.** `npm run vo -- $1 --studio --estimate` (no API call, no credits), then `python3 engine/script_check.py $1`.
 - ✓ → set `Status: approved` → C.
-- ✗ → send the failure lines verbatim to the **director** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
+- ✗ → send the failure lines verbatim to the **storyteller** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
 - Assets: if `engine/assets.py` reported failures in A, re-run it here. Wikimedia rate limits clear in minutes. If a failure persists after one retry, stop and name it (never substitute).
 
-**C — shot list.** Run the **director** agent: "Phase B (visual) for $1". It must end with a ✓ from `python3 engine/compile.py $1`.
+**C — shot list.** Run the **director** agent: "Phase B (visual) for $1" (assets.json + fetch first, then the shot list from the storyteller's AV table). It must end with a ✓ from `python3 engine/compile.py $1`. Script problems the critic finds go to the **storyteller**, visual ones to the director.
 
 **D — build.** Run the **builder** agent: "build $1 (visual preview)". It runs stills → `render.py $1 final --allow-estimate` → style audit. Every frame is stamped PREVIEW · ESTIMATED TIMING.
 
@@ -48,7 +48,7 @@ script: <the narration block> · angle / visual idea / signature moment (3 lines
 decisions taken without you: <the director's open questions and what was assumed, one line each>
 preview: studio/reels/$1/renders/$1.mp4
 open issues: … (or none)
-tokens: director <k> · builder <k> · critic <k> · total <k>
+tokens: storyteller <k> · director <k> · builder <k> · critic <k> · total <k>
 ```
 Send the preview if this client can, otherwise give the path. Write the token counts to `build/run.json` (`{"visual": {"tokens": {...}, "date": …}}`). Then `npm run save -- "reel $1: visual preview"`. Last line: `Visuals OK? Voice later: /reel $1 voice · or rate the visuals: /rate $1 "notes" not-published`.
 

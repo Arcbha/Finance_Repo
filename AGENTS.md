@@ -57,7 +57,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 ## Script rules
 
 - `[beat]` markers: hook → context → **price** (mandatory for a listed company) → sowhat → end.
-- Short declarative fragments. Numbers over adjectives. Third-person reportage. No emoji.
+- Rhythm, not fragments: mix short punches, medium fact lines and one long builder (studio T20). Numbers over adjectives. Talk to one friend ("you"), not third-person reportage. No emoji.
 - `<break time="Xs" />` between clauses: 0.15–0.25 before a number · 0.3–0.45 between clauses · 0.6–0.8 between beats · 1.0–1.2 only before the single biggest number. Never two equal in a row. Max 1.2s.
 - Caption emphasis in the script: `*accent*`, `*^gain*`, `*_loss*` — one per clause. Clauses > 48 chars are auto-split into two cues.
 - Emphasise a spoken word by CAPITALS, not punctuation.

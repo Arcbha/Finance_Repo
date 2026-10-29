@@ -53,6 +53,8 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 - T19 Scripts by the house skill (editor, 2026-10-29: "the script is still off … create your own video script skill … so that we bring further for analysis and keep improving … not make AI slop … only Insta Reels of 30–60 secs and TikTok-level concepts"). `.claude/skills/reel-script/SKILL.md`: brief (STAKE / QUESTION / ANGLE / AUDIENCE / CTA), 3 hook options, HOOK → RE-HOOK → PROOF → TURN → PAYOFF → one CTA, an AV VIDEO|AUDIO table, banned slop phrases, a self-score. Feedback → `studio/script-lab.md`.
 
+- T20 The six storytelling laws, every financial-news script (editor, 2026-10-29: "every time we do something with financial news we must follow the principles of this video … the game is made on script and not on edit … tight Netflix-type script, else it's boring"). From "How to become a master storyteller": (1) the dance — BUT / THEREFORE between beats, never AND THEN; (2) rhythm — jagged sentence lengths, one long builder; (3) tone — a voice note to one close friend; (4) direction — write the last line first, it loops to line 1; (5) story lens — a category of one; (6) hook — name the plot and show it. Owned by the **storyteller** agent; checklist in `.claude/skills/reel-script/SKILL.md`; `script_check` enforces the mechanics.
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)

@@ -3,10 +3,10 @@ name: reel-script
 description: Write the script for a Rupee Mechanics reel — a 30–60 s Instagram Reel / TikTok on Indian markets news for retail investors. Stakes-first, spoken, AV two-column (VIDEO | AUDIO) plus the engine's narration block; no AI slop. Use for every studio reel script (director Phase A), every script rewrite, and when the editor asks for a script.
 ---
 
-# Reel Script — Rupee Mechanics house skill (v1, 2026-10-29)
+# Reel Script — Rupee Mechanics house skill (v2, 2026-10-29)
 
-Built from three script skills the editor shared (youtube-script-writer, Video Script Writing, video-script) and
-cut down to what we make: **Instagram Reels / TikTok, 30–60 s, finance news for Indian retail investors.**
+Built from three script skills the editor shared (youtube-script-writer, Video Script Writing, video-script) and the
+storytelling talk "How to become a master storyteller" (Callaway — 1B+ short-form views), cut down to what we make: **Instagram Reels / TikTok, 30–60 s, finance news for Indian retail investors.**
 Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-lab.md`; this file improves from it.
 
 ## Core principles
@@ -17,6 +17,39 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 5. **Quotes are the source's words** — a minister's line is quoted as said ("players are victims, won't be penalised"), never sharpened.
 6. **Facts are sacred.** Every spoken or on-screen number has two sources (P6). No buy/sell calls — we're not a
    SEBI-registered adviser; questions, consequences and views attributed by name only.
+
+## The six storytelling laws (editor, 2026-10-29: "every time we do something with financial news we must follow
+## the principles of this video" — the game is made on the script, not the edit)
+1. **The dance — BUT / THEREFORE, never AND THEN.** A story is context → conflict → context → conflict. Write the beats
+   as one line each, then put a word between every pair: if it's "and then", the beat is a list item — cut it or turn it.
+   Every link must be **but** (a conflict opens a loop) or **therefore / so** (a consequence closes one). Aim for ≥ 3
+   "but" turns in 45 s (the reference reel had four in its first 30 s). Head fakes keep it moving: "It's even worse…".
+2. **Rhythm — write music, not a drum machine.** Vary sentence length: short. Medium ones that carry a fact. And now and
+   then, once the viewer is rested, one long sentence that builds and builds toward the line that matters. Write one
+   sentence per line; the right edge must look jagged. Three sentences of the same length in a row = monotone = swipe.
+   (Our old "short declarative fragments" rule made every reel a stuck record — fragments are the spice, not the meal.)
+3. **Tone — one close friend.** Write it like a voice note to one friend who trades on their phone: "you", "your",
+   contractions, plain words, present tense. Not a newsreader, not a press release. If a line sounds like a headline,
+   say it the way you'd text it.
+4. **Direction — write the last line first.** Decide the "last dab": the line so good that if someone heard only that,
+   they'd send the reel to a friend. Short-form loops, so the last line should set up the first one on replay. Write
+   line 1 and the last line, leave space, then fill the dance in between.
+5. **Story lens — be a category of one.** Everyone covers the headline (the naked beam). Name the common lens, the less
+   common one, and pick the least common lens only we'd take — the money, the incentive, the person who pays. Write it
+   in the brief: `LENS: common → ours`.
+6. **Hook — say the plot, show the plot.** The first line is punchy AND tells what the reel is about ("Your cricket bet
+   still goes through. That's the problem." — not "wait till you see this"). And show while you tell: the first frame is
+   a visual that confirms the line before the ear catches up (the strawberry on screen).
+
+## Every-time checklist (the storyteller ticks these in notes.md before handing over)
+- [ ] LENS written: the common angle everyone will run, and our category-of-one angle
+- [ ] Last line written first; it's shareable on its own and loops into line 1
+- [ ] Beats listed one per line with BUT / THEREFORE between each; zero "and then" links; ≥ 3 "but" turns
+- [ ] Jagged edge: sentence lengths vary (some ≤ 4 words, some 8–12, at least one ≥ 14); never 3 alike in a row
+- [ ] Voice-note test: read it as if to one friend — no headline-speak, no press-release words
+- [ ] Hook names the plot and the first frame shows it (muted-readable by 0.5 s)
+- [ ] Stakes (T15), ≤ 3 proof beats, quotes in the source's words, two-source facts, no buy/sell call
+- [ ] One CTA that grows from the last line (a stance, a save, a follow — not a generic "follow for more")
 
 ## Format math (30–60 s)
 | | target |
@@ -33,6 +66,8 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 STAKE: <what the viewer could gain, lose or miss — in their money>
 QUESTION: <the one question the reel answers>
 ANGLE: FOMO | fear | thriller | advice-question | contrast | explainer-with-stakes
+LENS: <the common lens everyone will run> → <our category-of-one lens>
+LAST LINE: <the last dab — written first>
 AUDIENCE: <who exactly — e.g. "a 28-year-old with a Nifty SIP who's heard of Polymarket">
 CTA: <the one thing they do after — comment a stance, save, follow for X>
 ```
@@ -46,7 +81,8 @@ Find the stake by asking of the screenshot: who wins, who loses, what does a ret
 | Contrast / contradiction | A, but B | "Profit up 206%. Stock below its IPO price." |
 | Thriller / countdown | a line, a date, a clock | "3 November. One vote decides your oil bill." |
 | Pattern interrupt (visual + line) | something unexpected on screen | phone screen locks on "Blocked in India" + "Your bet didn't leave India. Your money did." |
-Rules: ≤ 8 words for the first spoken sentence; it must work with zero context; it must match the first frame.
+Rules: ≤ 8 words for the first spoken sentence; it names the plot (never an opaque "wait till you see this"); it must
+work with zero context; the first frame SHOWS what it says.
 Never open on "Company + number + verb" ("Varmora's profit jumped 206%") — that's a slide title.
 
 ## Step 3 — Shape (30–60 s)
@@ -59,7 +95,8 @@ TURN        ~70 %    the attributed view or the reveal that decides it ("KC Secu
 PAYOFF      last 5 s answer the opening question honestly, or hand the decision back — with the one level/date to watch
 CTA         last 2 s ONE ask: "Would you still use it? Comment yes or no." / "Follow before the 3 Nov vote."
 ```
-Pattern interrupt every 8–10 s in the words too: a question, a short punch line after a long one, a number that flips.
+Between every two beats: BUT (conflict) or THEREFORE (consequence) — never AND THEN (law 1). Pattern interrupt every
+8–10 s in the words too: a question, a short punch after a long build, a number that flips.
 
 ## Step 4 — Write the AV script (in script.md, section `## AV script`)
 One row = one beat (shot or thought changes). Two columns, nothing ambiguous:
@@ -93,13 +130,17 @@ Slop test: if a line could appear in any finance reel about any company, rewrite
 | Stake: is it the viewer's money, said plainly? | |
 | Specific: every line has this story's noun or number | |
 | Flow: each line earns the next (no swappable lines) | |
-| Spoken: reads aloud without stumbling | |
+| Spoken: reads aloud without stumbling; voice-note-to-a-friend tone | |
+| Dance: every beat linked by BUT / THEREFORE | |
+| Rhythm: jagged edge, one long builder | |
+| Lens: a category of one | |
+| Last line: shareable alone, loops to line 1 | |
 | Slop-free | |
 | Payoff closes the QUESTION | |
 | One natural CTA | |
 Anything under 4 → rewrite that part before `script_check`. Mechanical checks: `python3 engine/script_check.py <slug>`
-(stakes lines, CTA line, first sentence ≤ 8 words, 30–60 s, 75–150 words, AV rows ≥ 1 per 3 s, banned phrases, no
-buy/sell calls, two-source numbers).
+(stakes lines, LENS + LAST LINE, CTA line, first sentence ≤ 8 words and not opaque, 30–60 s, 75–150 words, AV rows ≥ 1
+per 3 s, banned phrases, ≥ 3 but/so-type turns and no "and then", jagged rhythm, no buy/sell calls, two-source numbers).
 
 ## Step 7 — Learn
 After the editor reacts, add a dated entry to `studio/script-lab.md`: the line they disliked, what they wanted,

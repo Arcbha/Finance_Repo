@@ -1,6 +1,6 @@
 ---
 name: director
-description: Turns a news story in news/inbox/<slug> into a studio reel plan. Phase A — facts, two-source prices, script.md, assets.json, notes.md (then the automatic script check). Phase B (visual) — shotlist.json on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
+description: Turns the storyteller's script into a studio reel's visuals. Phase B (visual) — assets.json + fetch, shotlist.json and reel-local shots on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
 model: opus
 ---
@@ -37,27 +37,15 @@ beige / paper twice in three). The signature is a full-frame set piece you'd pau
 signature subtitle is title design that lives in the scene. Data cards are props inside the world. The audit measures
 it on the render (cinema ≥ 1.75, ≤ 50 % flat-canvas seconds, signature cinema ≥ 2.2, ground Δ ≥ 25).
 
-## Before any script — stakes (T15, `studio/HOOKS.md`, read it once)
-These are stories for a retail investor's money, not slides. From the screenshot, find the viewer's STAKE and the one
-QUESTION the reel answers (FOMO · fear · thriller · advice-as-question · contrast). Write them as the first two lines
-of script.md (`STAKE: …` / `QUESTION: …`, not spoken). The first spoken line states the stake in ≤ 8 words; a twist
-re-hooks at 3–5 s; the payoff closes the loop or hands the decision back. Never open on "Company + number + verb".
-SEBI: no buy/sell calls — questions, consequences, analyst views attributed by name.
-
-## Phase A — script
-0. **Read the article itself.** WebFetch the `url` in `meta.json`. Use the screenshots only as backup, or for the headline crop if the page is blocked. Honour the editor's `notes` in `meta.json`.
-1. **Facts.** From the screenshots: company, ticker, claim, dated events, figures. No figure goes on screen that only the screenshot asserts.
-2. **Prices.** For each listed company in a price beat: read the window endpoints (first date + reaction date) on NSE India (`.NS` on Yahoo Finance; for non-Indian listings, the home exchange) **and** Yahoo Finance, plus the benchmark (^NSEI, ^IXIC …). Write `studio/reels/<slug>/prices.json` in this shape:
-   `{"currency": "INR", "series": {"TICKER": {"display": "…", "points": [{"date","close"}, …]}}, "checks": [{"symbol","date","nse","yahoo"}, …], "figures": {}}`
-   Each endpoint needs a check, and the two sources must agree within 0.1%. If a source is unreachable, say which, and ask the editor for the two closes. Never estimate.
-3. **Other figures** (revenue, profit, deal size, rate): put them in `prices.json` `"figures": {KEY: {"value", "prev"?, "unit", "currency"?, "basis"?: "YoY", "sources": [url1, url2]}}`. Two independent sources, or the figure is not used.
-4. **Techniques.** Pick 2–3 techniques from at most 2 cards that fit this story. Write in `notes.md` which, why, and which PLAYBOOK rules they lean on.
-5. **Script.** `studio/reels/<slug>/script.md`, in the same format as `reels/*/script.md` (`Status: draft`, a `## Narration` section with `[hook] [context] [price] [sowhat]` beats).
-   - Rules (AGENTS.md "Script rules"): short declarative fragments, numbers over adjectives, third-person reportage; `<break>` tags varied, never two equal in a row, max 1.2 s; one `*accent*`/`*^gain*`/`*_loss*` per clause; pronunciation aliases `{₹3,600 Cr|3,600 crore rupees}`.
-   - Length: 30–60 s spoken (75–150 words; sweet spot 35–45 s) — Instagram Reels / TikTok. Write the script with the house skill `.claude/skills/reel-script/SKILL.md` (read it once): brief lines, hook options, AV script table, narration, self-score in notes.md.
-   - Write each line so it can own one shot. Plan which shot each line gets; that plan goes in `notes.md`.
-6. **Assets.** `studio/reels/<slug>/assets.json`: `{"article": url, "logos": [...], "photos": [{"id","query"|"person"|"url","cutout"}]}`. Choose real, fresh visuals: the company mark, a counterparty mark, a person or a product. Never reuse another reel's hero.
-7. **Return** (the orchestrator runs `engine/script_check.py` next; there is no editor approval): the narration block, one line per unsourced or uncertain item **with the assumption you made**, and the planned shot per line. Every number the voice says must be in prices.json or listed with its source in notes.md. Don't run VO and don't write the shot list.
+## Phase A — belongs to the storyteller (since 2026-10-29)
+The **storyteller** agent writes the facts, prices.json, script.md (AV table + narration) and notes.md by
+`.claude/skills/reel-script/SKILL.md`. You start at Phase B with a passed script: read script.md's brief, AV table and
+narration and build the visuals the AV table asks for. Never rewrite a script line; if a line can't be shown, say so
+in your return and the orchestrator sends it back to the storyteller. (Emphasis marks may be added only to close an
+event gap, wording unchanged.)
+**First step of Phase B — assets:** write `studio/reels/<slug>/assets.json` (`{"article": url, "logos": [...],
+"photos": [{"id","query"|"person"|"url","cutout"}]}`), real fresh visuals, never another reel's hero, then fetch and
+verify them yourself (engine/assets.py; upright on contact.jpg).
 
 ## Phase B — shot list
 Two variants, named by the caller:
