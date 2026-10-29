@@ -101,3 +101,11 @@ One entry per editor reaction: the line, what they wanted, the rule it implies. 
 ## 2026-10-20 · bajaj-ireda-jfs-q2
 - Editor: "saying it [the root/fruit metaphor] again and again explicitly made it look awkward … you have to make the
   visuals talking." Rule: T8 — never explain the visual metaphor.
+
+## 2026-10-29 · alphabet-q3-cash-burn (critic loop 1)
+- Critic: the burned-in answer "YOU DO." claimed more than the evidence (a 6% fund holding is exposure, not proof the
+  fund pays). Rule: the on-screen payoff says no more than the spoken last line ("Shareholders. You're one.").
+- Critic: a price hero with no benchmark can't tell "market day" from "stock day". Rule: every price beat ships with a
+  two-source benchmark series in prices.json, on the same basis as the hero (low vs low, close vs close), unspoken.
+- Critic: "independent tech analyst" was unsupported; he writes for InvestorPlace. Rule: a person's tag names the
+  employer/outlet the sources give, and script, notes and screen say the same words.

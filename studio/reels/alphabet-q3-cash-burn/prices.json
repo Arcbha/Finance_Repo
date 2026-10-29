@@ -1,6 +1,6 @@
 {
  "currency": "USD",
- "note": "Alphabet is listed on Nasdaq, not NSE: the exchange source is Nasdaq.com (api.nasdaq.com historical + quote, the listing exchange) in the 'nasdaq' field; the 'nse' field repeats the Nasdaq value because engine/compile.py requires a number there. Yahoo Finance = GOOGL (no .NS listing). All 22 closes agree to <=0.002%.",
+ "note": "Alphabet is listed on Nasdaq, not NSE: the exchange source is Nasdaq.com (api.nasdaq.com historical + quote, the listing exchange) in the 'nasdaq' field; the 'nse' field repeats the Nasdaq value because engine/compile.py requires a number there. Yahoo Finance = GOOGL (no .NS listing). All 22 closes agree to <=0.002%. NDX (benchmark): Nasdaq.com api.nasdaq.com historical (assetclass=index) and Yahoo Finance ^NDX history agree on all 22 closes (max diff 0.0007%, 6 Oct 31,224.69 vs 31,224.47).",
  "series": {
   "GOOGL": {
    "display": "Alphabet (owns Google) · Nasdaq · US$",
@@ -100,18 +100,150 @@
     "prevClose": 324.89,
     "asOf": "2026-10-29 13:41 ET",
     "close": null,
-    "status": "market still open at fetch (17:41 UTC); the 29 Oct close is PENDING — re-pull both sources after 20:00 UTC"
+    "status": "re-checked 19:22 UTC: market still open (close 16:00 ET = 20:00 UTC), so the 29 Oct close is still PENDING; day low 280.36 unchanged on Yahoo and stockanalysis.com. Re-pull both sources after 20:00 UTC.",
+    "recheck": {
+     "asOf": "2026-10-29 15:22 ET (19:22 UTC), market open",
+     "yahoo": {
+      "last": 282.53,
+      "pct": -13.04,
+      "dayLow": 280.36,
+      "prevClose": 324.89
+     },
+     "stockanalysis": {
+      "last": 282.59,
+      "pct": -13.02,
+      "dayLow": 280.36,
+      "prevClose": 324.89
+     }
+    }
+   }
+  },
+  "NDX": {
+   "display": "Nasdaq 100 · index (the benchmark)",
+   "role": "benchmark for GOOGL",
+   "points": [
+    {
+     "date": "2026-09-29",
+     "close": 30339.33
+    },
+    {
+     "date": "2026-09-30",
+     "close": 30408.5
+    },
+    {
+     "date": "2026-10-01",
+     "close": 30501.56
+    },
+    {
+     "date": "2026-10-02",
+     "close": 30807.93
+    },
+    {
+     "date": "2026-10-05",
+     "close": 31076.44
+    },
+    {
+     "date": "2026-10-06",
+     "close": 31224.69
+    },
+    {
+     "date": "2026-10-07",
+     "close": 31160.08
+    },
+    {
+     "date": "2026-10-08",
+     "close": 30725.81
+    },
+    {
+     "date": "2026-10-09",
+     "close": 30883.15
+    },
+    {
+     "date": "2026-10-12",
+     "close": 30664.7
+    },
+    {
+     "date": "2026-10-13",
+     "close": 30569.48
+    },
+    {
+     "date": "2026-10-14",
+     "close": 29950.82
+    },
+    {
+     "date": "2026-10-15",
+     "close": 29935.59
+    },
+    {
+     "date": "2026-10-16",
+     "close": 29187.55
+    },
+    {
+     "date": "2026-10-19",
+     "close": 29529.34
+    },
+    {
+     "date": "2026-10-20",
+     "close": 29490.28
+    },
+    {
+     "date": "2026-10-21",
+     "close": 29822.52
+    },
+    {
+     "date": "2026-10-22",
+     "close": 28958.69
+    },
+    {
+     "date": "2026-10-23",
+     "close": 28957.53
+    },
+    {
+     "date": "2026-10-26",
+     "close": 29273.4
+    },
+    {
+     "date": "2026-10-27",
+     "close": 29651.44
+    },
+    {
+     "date": "2026-10-28",
+     "close": 29813.16
+    }
+   ],
+   "intraday": {
+    "date": "2026-10-29",
+    "low": 29257.05,
+    "prevClose": 29813.16,
+    "asOf": "2026-10-29 15:21 ET (19:21 UTC)",
+    "live": {
+     "yahoo": {
+      "value": 29320.82,
+      "pct": -1.65,
+      "asOf": "15:21:30 ET"
+     },
+     "investing": {
+      "value": 29292.1,
+      "pct": -1.75,
+      "asOf": "15:16:22"
+     }
+    },
+    "close": null,
+    "status": "market open at fetch; live values move minute to minute (the two live reads 5 min apart differ by 0.1 pt of %), so the benchmark uses the day LOW, the same basis as the GOOGL hero. Re-pull the close after 20:00 UTC."
    }
   }
  },
  "lastTrade": {
-  "GOOGL": "2026-10-29 (intraday)"
+  "GOOGL": "2026-10-29 (intraday)",
+  "NDX": "2026-10-29 (intraday)"
  },
  "traded": {
-  "GOOGL": true
+  "GOOGL": true,
+  "NDX": true
  },
  "corporateActions": {
-  "GOOGL": "none in window"
+  "GOOGL": "none in window",
+  "NDX": "n/a (index)"
  },
  "checks": [
   {
@@ -322,6 +454,215 @@
    "diff_pct": 0.0,
    "as_of": "2026-10-29 13:41 ET, market open",
    "exchange": "NASDAQ (api.nasdaq.com) — Alphabet is not NSE-listed; the nse field carries the listing-exchange value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-09-29",
+   "nse": 30339.33,
+   "nasdaq": 30339.33,
+   "yahoo": 30339.33,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-09-30",
+   "nse": 30408.5,
+   "nasdaq": 30408.5,
+   "yahoo": 30408.5,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-01",
+   "nse": 30501.56,
+   "nasdaq": 30501.56,
+   "yahoo": 30501.56,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-02",
+   "nse": 30807.93,
+   "nasdaq": 30807.93,
+   "yahoo": 30807.93,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-05",
+   "nse": 31076.44,
+   "nasdaq": 31076.44,
+   "yahoo": 31076.44,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-06",
+   "nse": 31224.69,
+   "nasdaq": 31224.69,
+   "yahoo": 31224.47,
+   "diff_pct": 0.0007,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-07",
+   "nse": 31160.08,
+   "nasdaq": 31160.08,
+   "yahoo": 31160.08,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-08",
+   "nse": 30725.81,
+   "nasdaq": 30725.81,
+   "yahoo": 30725.81,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-09",
+   "nse": 30883.15,
+   "nasdaq": 30883.15,
+   "yahoo": 30883.15,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-12",
+   "nse": 30664.7,
+   "nasdaq": 30664.7,
+   "yahoo": 30664.7,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-13",
+   "nse": 30569.48,
+   "nasdaq": 30569.48,
+   "yahoo": 30569.48,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-14",
+   "nse": 29950.82,
+   "nasdaq": 29950.82,
+   "yahoo": 29950.82,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-15",
+   "nse": 29935.59,
+   "nasdaq": 29935.59,
+   "yahoo": 29935.6,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-16",
+   "nse": 29187.55,
+   "nasdaq": 29187.55,
+   "yahoo": 29187.55,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-19",
+   "nse": 29529.34,
+   "nasdaq": 29529.34,
+   "yahoo": 29529.35,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-20",
+   "nse": 29490.28,
+   "nasdaq": 29490.28,
+   "yahoo": 29490.28,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-21",
+   "nse": 29822.52,
+   "nasdaq": 29822.52,
+   "yahoo": 29822.52,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-22",
+   "nse": 28958.69,
+   "nasdaq": 28958.69,
+   "yahoo": 28958.69,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-23",
+   "nse": 28957.53,
+   "nasdaq": 28957.53,
+   "yahoo": 28957.53,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-26",
+   "nse": 29273.4,
+   "nasdaq": 29273.4,
+   "yahoo": 29273.4,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-27",
+   "nse": 29651.44,
+   "nasdaq": 29651.44,
+   "yahoo": 29651.44,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-28",
+   "nse": 29813.16,
+   "nasdaq": 29813.16,
+   "yahoo": 29813.16,
+   "diff_pct": 0.0,
+   "exchange": "Nasdaq-100 index (^NDX): Nasdaq.com api.nasdaq.com historical, assetclass=index; the nse field carries the Nasdaq value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-29",
+   "field": "intraday_low",
+   "nse": 29257.05,
+   "investing": 29257.05,
+   "yahoo": 29257.05,
+   "diff_pct": 0.0,
+   "as_of": "2026-10-29 15:16-15:21 ET, market open",
+   "exchange": "second source here is Investing.com (day's range low); Nasdaq.com api returned 503 to the fetch at 19:22 UTC; the nse field carries the Investing.com value because the compiler requires it"
   }
  ],
  "figures": {
@@ -419,6 +760,21 @@
     "Nasdaq.com quote (api.nasdaq.com): previous close $324.89, day low $280.36 (checks: GOOGL 2026-10-29 intraday_low)",
     "Yahoo Finance GOOGL chart meta: chartPreviousClose 324.89, regularMarketDayLow 280.36"
    ]
+  },
+  "ndx_intraday_low": {
+   "value": 29257.05,
+   "prev": 29813.16,
+   "unit": "",
+   "currency": "",
+   "basis": "Nasdaq 100 on 29 Oct 2026 at its day low vs the 28 Oct close: same basis as googl_intraday_low_usd (stock low vs index low); change computed by compile (≈ -1.87%) = the 'Nasdaq 100, same day' tag",
+   "sources": [
+    "Yahoo Finance ^NDX history + quote 2026-10-29 15:21 ET: prev close 29,813.16 (28 Oct row), 29 Oct low 29,257.05",
+    "Investing.com Nasdaq 100 2026-10-29 15:16: previous close 29,813.16, day's range 29,257.05-29,517.80; 28 Oct close also = Nasdaq.com historical 29,813.16"
+   ],
+   "display": "Nasdaq 100, same day: −1.9% at its low"
   }
+ },
+ "benchmark": {
+  "GOOGL": "NDX"
  }
 }

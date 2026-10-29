@@ -1,4 +1,4 @@
-# alphabet-q3-cash-burn — script v1
+# alphabet-q3-cash-burn — script v1.1 (critic loop 1: Lango tag, benchmark, final-frame answer; narration unchanged)
 
 Status: approved
 
@@ -34,7 +34,7 @@ CTA: Would you fund Google's AI? Comment yes or no.
 
 ## AV script
 Heroes (V10): **H1 −$9.1 billion** (row 8) · **H2 −13.7%** (row 10, computed by the price line from the two-source $324.89 close and $280.36 low) · **H3 ₹6 of every ₹100** (row 16). No hero is spoken: the VO line around each one is a complete sentence without the figure ("the hole got even deeper" · "investors dumped Alphabet" · "If you own a Nasdaq 100 fund from India"), so the caption is the hero's subtitle and never repeats it. Muted viewers read the number in the hero; listeners hear the meaning.
-Loop (V11): frame 0 = Google's cash gauge draining below zero + an empty pipe to "YOUR NASDAQ 100 FUND?" + "WHO PAYS?". Final frame (rows 17–18) = the same gauge in the same framing, the pipe now lit and carrying ₹ from "YOUR NASDAQ 100 FUND" into it, the burned-in line answering frame 0: "WHO PAYS? YOU DO."
+Loop (V11): frame 0 = Google's cash gauge draining below zero + an empty pipe to "YOUR NASDAQ 100 FUND?" + "WHO PAYS?". Final frame (rows 17–18) = the same gauge in the same framing, the pipe now lit and carrying ₹ from "YOUR NASDAQ 100 FUND" into it, the burned-in line answering frame 0: "WHO PAYS? / SHAREHOLDERS. YOU'RE ONE." (matches the spoken last line; a 6% holding is exposure, not proof the fund pays, so the screen claims no more than the VO)
 
 | VIDEO | AUDIO |
 |---|---|
@@ -46,16 +46,16 @@ Loop (V11): frame 0 = Google's cash gauge draining below zero + an empty pipe to
 | 6 · The second-last bar drops under the line; label "Apr–Jun 2026 · first time ever below zero" | **VO:** "But last quarter it did," |
 | 7 · Camera follows the last bar down; label "Jul–Sep 2026" | **VO:** "and this quarter the hole got even" |
 | 8 · **HERO H1** lands on 'deeper': "−$9.1 billion", sub-label "free cash flow, Jul–Sep 2026 · its deepest ever". Caption = "deeper." only | **VO:** "deeper." |
-| 9 · Cut to the price line, 29 Sep → 28 Oct, drawing; tag "Alphabet · the company that owns Google · Nasdaq, US$" + date tag "Thu 29 Oct · the day after its results" | **VO:** "So on Thursday," |
-| 10 · **HERO H2** on 'dumped': the line falls off a cliff to Thursday's low, "−13.7%", sub-label "Wed close $324.89 → Thu low $280.36". Caption carries no number | **VO:** "investors dumped Alphabet, the company that owns Google." |
+| 9 · Cut to the price line, 29 Sep → 28 Oct, drawing all 22 two-source closes (the real month: up to $353.78 on 13 Oct, down to $316.80 on 26 Oct); tag "Alphabet · the company that owns Google · Nasdaq, US$" + date tag "Thu 29 Oct · the day after its results" | **VO:** "So on Thursday," |
+| 10 · **HERO H2** on 'dumped': the line falls off a cliff to Thursday's low, "−13.7%", sub-label "Wed close $324.89 → Thu low $280.36"; one pale benchmark tag under it, "Nasdaq 100, same day: −1.9% at its low" (figures:ndx_intraday_low, computed, unspoken — stock day vs market day). Caption carries no number | **VO:** "investors dumped Alphabet, the company that owns Google." |
 | 11 · Real data-centre photo (Google), slow push; burned-in: "2027 · Alphabet expects spending to 'increase significantly'" | **VO:** "But Google plans to spend even more next year," |
 | 12 · Two-line ledger: "Buybacks — using spare cash to buy its own shares back from the market" · "2025: yes → 2026: none" (strike lands on 'stopped') | **VO:** "so it's stopped buying back shares" |
 | 13 · Ledger flips: "Now: selling new shares to investors" — share certificates stack into the gauge | **VO:** "and started selling new ones." |
-| 14 · Name card: "Luke Lango · independent tech analyst (quoted by Fortune)" | **VO:** "Analyst Luke Lango calls that paying for AI" |
+| 14 · Name card: "Luke Lango · tech-stock analyst at InvestorPlace (quoted by Fortune)" | **VO:** "Analyst Luke Lango calls that paying for AI" |
 | 15 · Quote card in his words: "…with shareholders' money instead of its own cash" | **VO:** "with shareholders' money instead of its own cash." |
 | 16 · The pipe from row 2 returns; the fund card fills: "Nasdaq 100 fund · the 100 biggest Nasdaq companies, sold by Indian fund houses" and **HERO H3** "₹6 of every ₹100" → sub-label "is in Alphabet (30 Sep 2026)". Caption carries no number | **VO:** "If you own a Nasdaq 100 fund from India," |
-| 17 · Final frame = frame 0's framing: the same gauge, now fed through the lit pipe by ₹ coins from "YOUR NASDAQ 100 FUND". Burned-in answers frame 0's "WHO PAYS?": "WHO PAYS? YOU DO." | **VO:** "you're one of those shareholders." |
-| 18 · Same final frame holds; CTA burned in under it: "Would you fund Google's AI? YES / NO" | **VO:** "Would you fund Google's AI? Comment yes or no." |
+| 17 · Final frame = frame 0's framing: the same gauge, now fed through the lit pipe by ₹ coins from "YOUR NASDAQ 100 FUND". Burned-in answers frame 0's "WHO PAYS?": "WHO PAYS? / SHAREHOLDERS. YOU'RE ONE." On 'shareholders' the level rises back through ZERO, fed by the coins. Frame = gauge + ₹6 hero + fund card only | **VO:** "you're one of those shareholders." |
+| 18 · Same final frame holds; no YES/NO pills — the CTA is the caption only ("Would you fund Google's AI? Comment yes or no.") | **VO:** "Would you fund Google's AI? Comment yes or no." |
 
 ## Narration
 [hook] Google is *burning* cash on AI, <break time="0.35s" /> and your Nasdaq fund may be *paying* for it. <break time="0.7s" />
