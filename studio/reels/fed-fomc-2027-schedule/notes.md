@@ -61,3 +61,26 @@ naming the sector would trigger T13 players and a 4th proof beat.
 | Slop-free | 5 |
 | Payoff closes the QUESTION | 4 |
 | One natural CTA | 4 |
+
+## Director — Phase B visual (2026-10-29)
+- **Angle:** their calendar vs yours — the Fed redraws 2027, but the date that moves your SIP is 9 December.
+- **Visual idea:** two worlds — the Fed's calendar as a cold marble hall at night (federal blue, brass) and your tear-off desk calendar under a warm lamp; every subtitle is a leaf torn off that same calendar.
+- **Signature:** MeetingHall — eight backlit 2027 meeting panels in one-point perspective, dolly toward autumn, an undated STRATEGY ONLY panel drops into the aisle (6.8–11.3 s); returns as the hall backing away, small and far, on "So Warsh's calendar changes in 2027" (40.0–42.8 s, stage pull). 7.25 s in all.
+
+Look: theme launch (blue accent) on a reel-local dark ground `fed-night`; signature subtitle `caption-leaf` on 17/20 cues (serif 7, 12 · karaoke 14); camera v2, accents: punch "right", punch "since" (after the count lands), pull "So". Ghost: PAPERWORK.
+B-roll (3 photos, 11.2 s ≈ 23 %): Warsh at the 28 Oct presser (0–4.0) · Warsh close-up + "Fed Chair" (14.2–18.7) · Fed facade, Washington (32.9–35.6). All upright on contact.jpg.
+Reel-local (promote if published): shots/MeetingHall.js, DeskCalendar.js, OutflowRiver.js, NiftyWire.js, VoteTable.js; shots/world.js (background fed-night + capStyle caption-leaf + E.fed helpers).
+
+Assets (assets/sources.json):
+- photo-warsh-presser.jpg — Reuters via PBS NewsHour, 28 Oct 2026: https://d3i6fh83elv35t.cloudfront.net/static/2026/10/2026-10-28T184639Z_1108790862_RC2ICOAAERPP_RTRMADP_3_USA-FED.jpg
+- photo-warsh-close.jpg — Getty Images via Fortune (June 2026 presser): https://fortune.com/img-assets/wp-content/uploads/2026/06/GettyImages-2282087955.jpg
+- photo-fed-facade.jpg — Reuters via PBS NewsHour, Eccles Building: https://d3i6fh83elv35t.cloudfront.net/static/2026/09/2026-09-24T100032Z_1301780329_RC2TTGADXOV0_RTRMADP_3_USA-FED-INFLATION.jpg
+- headline.png — editor's screenshot 01.jpg, cropped y 400–1150 (livemint.com blocked to the fetcher).
+
+Departures from the AV table (director's calls, no script change):
+- "Hard cut to Mumbai / NSE" (He's right): no Mumbai photo ≥ 1200 px found (NSE press images 900 px; the BSE frame shows a 2021 Sensex ticker with old figures) → the OutflowRiver world carries the cut; "INDIAN STOCKS" is the warm source pool.
+- "Phone" SIP / calendar → a desk tear-off calendar (the last reel opened on a phone).
+- "Rate step" lives inside OutflowRiver on "rates / rose"; the 16 Sep hike is also the plumb line on the Nifty wire.
+- "NOT 2027" beat → Fed facade B-roll (2.7 s) before the vote table.
+- Cook / Hammack: names on the vote table only (no Hammack photo found; one face for two dissenters would be lopsided). Seat positions are illustrative.
+Assumptions: the bracket "ONE OF THESE · NOT NAMED YET" spans SEP/OCT/DEC 2027 (the only meetings in "next fall"); the STRATEGY ONLY panel carries no date. 9 Dec shown as the date with "decision ≈ 12:30 am IST, 10 Dec" small. WEDNESDAY = 9 Dec 2026. NiftyWire / DeskCalendar `points` are prices.json closes copied for the wire's shape only; the on-screen % is computed (prices:NIFTY50 → −12.2 %).
