@@ -299,11 +299,11 @@
     "no": "No"
    },
    "anchors": {
-    "in": "word:Would-0.2",
+    "in": "end:either+0.05",
     "hit": "word:keep",
     "ask": "word:Comment",
     "yes": "word:yes",
-    "no": "word:no",
+    "no": "word:no-0.25",
     "logo": "word:keep+0.91"
    }
   },

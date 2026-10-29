@@ -23,8 +23,8 @@ E.shot('LoneStand', ctx => {
           <div class="abs" style="left:14px;right:14px;top:114px;height:30px;border-radius:8px;background:rgba(170,150,255,.1)"></div>
           <div class="slip abs" style="left:10px;right:10px;top:168px;height:66px;border-radius:14px;background:#1fbf6a;box-shadow:0 0 30px rgba(31,191,106,.7);display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:650;line-height:1.05;color:#03210f">${E.esc(p.slip)}</div>
         </div></div>`);
-      l1 = E.el(`<div class="abs" style="left:178px;width:600px;top:560px;text-align:center;font-size:46px;font-weight:600;letter-spacing:-.01em;color:#fff6e6;text-shadow:0 0 22px rgba(255,179,71,.65);opacity:0">${E.esc(p.line1)}</div>`);
-      l2 = E.el(`<div class="abs" style="left:178px;width:600px;top:618px;text-align:center;font-size:46px;font-weight:650;letter-spacing:-.01em;color:${PAL.sodium};text-shadow:0 0 26px rgba(255,179,71,.8);opacity:0">${E.esc(p.line2)}</div>`);
+      l1 = E.el(`<div class="abs" style="left:268px;width:420px;top:560px;text-align:center;font-size:46px;font-weight:600;letter-spacing:-.01em;color:#fff6e6;text-shadow:0 0 22px rgba(255,179,71,.65);opacity:0">${E.esc(p.line1)}</div>`);
+      l2 = E.el(`<div class="abs" style="left:268px;width:420px;top:618px;text-align:center;font-size:46px;font-weight:650;letter-spacing:-.01em;color:${PAL.sodium};text-shadow:0 0 26px rgba(255,179,71,.8);opacity:0">${E.esc(p.line2)}</div>`);
       cam.append(c, phone, l1, l2);
       slip = phone.querySelector('.slip');
     },

@@ -194,6 +194,8 @@ def chunk_reveal(toks, max_words=3, min_gap=0.5):
     for tk in toks:
         if tk["k"] and cur and not cur[-1]["k"]:
             groups.append(cur); cur = []
+        if cur and tk["at"] - cur[0]["at"] > 0.9:           # a group never waits > 0.9 s of speech to reveal (long names)
+            groups.append(cur); cur = []
         cur.append(tk)
         if re.search(r"[,.;:!?\u2014]$", tk["t"]) or (len(cur) >= max_words and not tk["k"]):
             groups.append(cur); cur = []
@@ -202,7 +204,7 @@ def chunk_reveal(toks, max_words=3, min_gap=0.5):
     merged = []
     for g in groups:
         lone = len(g) == 1 and not g[0]["k"]
-        if merged and not g[0]["k"] and (lone or g[0]["at"] - merged[-1][0]["at"] < min_gap):
+        if merged and not g[0]["k"] and ((lone and g[0]["at"] - merged[-1][0]["at"] < 1.0) or g[0]["at"] - merged[-1][0]["at"] < min_gap):
             merged[-1] += g
         else:
             merged.append(g)
