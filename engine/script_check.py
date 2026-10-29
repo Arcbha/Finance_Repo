@@ -13,6 +13,8 @@ Checks (needs script.md, prices.json and estimated or real timings.json):
   emphasis    at most one *emphasis* per clause
   stakes      STAKE: and QUESTION: lines above the narration (T15, studio/HOOKS.md); the first spoken sentence ≤ 8 words
               and not a slide title (company + number + verb); no buy/sell calls (SEBI)
+  story       the six storytelling laws (T20): LENS + LAST LINE in the brief; ≥ 3 but/so-type turns, no "and then";
+              a jagged rhythm (one sentence ≥ 12 words, lengths vary, never 3 alike in a row); a hook that names the plot
   reel-script .claude/skills/reel-script/SKILL.md: a CTA: line, an ## AV script table (≥ 1 row per 3 s of voice),
               75–150 spoken words, none of the banned AI-slop phrases
 """
@@ -108,6 +110,25 @@ def check(slug):
     hit = [x for x in SLOP if x in low]
     if hit:
         fails.append(f"reel-script: AI-slop phrase(s): {', '.join(hit)} — rewrite with this story's noun and number")
+    # storytelling laws (T20, editor 2026-10-29 — "How to become a master storyteller"): the dance, rhythm, direction, lens, hook
+    for key in ("LENS", "LAST LINE"):
+        if not re.search(rf"^{key}:\s*\S", head, re.M):
+            fails.append(f"story: a `{key}: …` line in the brief (the skill's law {'5' if key == 'LENS' else '4'})")
+    flat = re.sub(r"\s+", " ", spoken(body).replace("*", "")).strip()
+    sents = [x for x in re.split(r"(?<=[.?!])\s+", flat) if re.search(r"\w", x)]
+    lens = [len([w for w in x.split() if re.search(r"\w", w)]) for x in sents]
+    turns = len(re.findall(r"\b(but|yet|so|therefore|instead|that's why|which means|until)\b", flat.lower()))
+    if re.search(r"\band then\b", flat.lower()):
+        fails.append("story: 'and then' links beats — use BUT (conflict) or THEREFORE/SO (consequence) (law 1, the dance)")
+    if turns < 3:
+        fails.append(f"story: {turns} but/so-type turns — the dance needs ≥ 3 (context → conflict → context …)")
+    if lens:
+        runs = [i for i in range(len(lens) - 2) if max(lens[i:i + 3]) - min(lens[i:i + 3]) <= 1]
+        if max(lens) < 12 or runs:
+            fails.append(f"story: rhythm — sentence lengths {lens}; need one builder ≥ 12 words and never 3 alike in a row (law 2, jagged edge)"
+                         + (f"; flat run starts at sentence {runs[0] + 1}" if runs else ""))
+    if re.search(r"wait till you see|wait until you see|you won't believe|you're never going to believe|watch this|guess what", (sents[0] if sents else "").lower()):
+        fails.append("story: the hook is opaque — name the plot in line one (law 6)")
     unbacked = sorted(n for n in numbers(spoken(BREAK.sub(" ", narr))) if n not in backed)
     if unbacked:
         fails.append(f"numbers: said but not backed by prices.json or notes.md: {', '.join(unbacked)}")
