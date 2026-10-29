@@ -78,9 +78,9 @@
           if (E.tl.camera === 'v2') {
             // camera v2 (studio/CAMERA.md): one Ken Burns direction for the whole hold — photos alternate push-in /
             // pull-out across the reel; the entry is a focus pull (blur + fade), never a scale snap that then reverses
-            const n = it.idx + i, d = eIO(P(t, at - 0.03, nx + 0.45)), sc = n % 2 ? lerp(1.07, 1.0, d) : lerp(1.0, 1.06, d);
+            const n = it.idx + i, d = eIO(P(t, at - 0.03, nx + 0.45)), sc = n % 2 ? lerp(1.09, 1.0, d) : lerp(1.0, 1.08, d);
             css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 16 + gone * 12}px)`,
-              transform: `scale(${sc}) translateX(${(n % 2 ? -1 : 1) * 14 * d}px)` });
+              transform: `scale(${sc}) translateX(${(n % 2 ? -1 : 1) * 20 * d}px)` });
           } else
           css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 18 + gone * 12}px)`,
             transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
