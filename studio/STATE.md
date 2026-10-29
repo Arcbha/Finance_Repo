@@ -34,6 +34,7 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 Recent reels: vodafone $8.2 · crude $8.3 · varmora $11.9 · ai-credit $14.2 (incl. redo) · polymarket $17.7. Director is ⅔ of every reel. Lesson: a resumed director at 200k+ context costs ~$2–3 per fix round — for later rounds spawn a fresh director with a tight brief, and let Claude Code do mechanical fixes (anchors, layout, colours) itself. `studio/BRIEF.md` (one-page digest for the director) still not built.
 
 ## Open items
+- polymarket-india: quote-card holds fixed in shotlist, not re-rendered (T22; B-roll now 4 photos, 20.0 % — thin, re-check at the voice pass).
 - Phone token (RM Inbox 403): editor edits the `rm-inbox` token → Repository access: add Arcbha/Finance_Repo; Contents RW, Actions R. Not confirmed.
 - crude + varmora: script v2 needs a visual re-plan (director Phase B), then render/audit/critic.
 - Engine: HeadlineProof (library) tag ~25 px past the left margin in v1 reels; safe-zone audit now catches it.
