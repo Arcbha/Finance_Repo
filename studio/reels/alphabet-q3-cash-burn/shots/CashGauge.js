@@ -1,12 +1,15 @@
 // @shot {"props": ["mode"], "anchors": ["in"]}
-// CashGauge — the reel's signature set piece. Google's spare cash as a lit sight glass in a boiler room.
+// CashGauge — the reel's signature set piece. Google's cash left over after spending, as a lit sight glass in a boiler room.
 //   mode "open"  (frame 0): tight on the glass; the green level drains through the drawn ZERO into red while
 //                           "GOOGLE IS BURNING / CASH ON AI" is lit from below. Push in (the only move from frame 0).
-//   mode "close" (the payoff): arrives on the same tight framing, "WHO PAYS? YOU DO." answers frame 0's question,
-//                           then pulls back: the pipe from YOUR NASDAQ 100 FUND is lit and ₹ coins run into the glass;
-//                           the share of the fund that is Alphabet lands; the CTA asks for a vote.
-// props: mode, title[2] (open) · answer[2], share (figures), per (figures), shareSub, fund[3], cta, vote[2] (close), logo
-// anchors: in · close: share, cta, vote (optional)
+//   mode "close" (the payoff): arrives on the same tight framing, "WHO PAYS? / SHAREHOLDERS. / YOU'RE ONE." answers
+//                           frame 0's question, then pulls back: the pipe from YOUR NASDAQ 100 FUND is lit and ₹ coins
+//                           run into the glass; on 'shareholders' the red level rises back through ZERO into green, fed
+//                           by the coins (frame 0's drain answered); the share of the fund that is Alphabet lands.
+//                           Frame = gauge + ₹ share + fund card; the CTA lives in the captions only.
+// props: mode, title[2] (open) · answer[2] (answer[1] split on '. ' into two lines), share (figures), per (figures),
+//        shareSub [line1, line2], fund[3] (close), logo
+// anchors: in · close: rise (level starts climbing, SHAREHOLDERS lands), share, green (LEFT OVER lights), glow (top-up)
 'use strict';
 E.shot('CashGauge', ctx => {
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 3;
@@ -14,13 +17,13 @@ E.shot('CashGauge', ctx => {
   const TIGHT = [240, 845, open ? 1.1 : 1.14];
   const keys = open ? [[T, ...TIGHT], [N, 240, 845, 1.14]]
     : [[T, ...TIGHT], [T + 0.35, ...TIGHT], [T + 1.6, 478, 860, 1.0], [N, 478, 862, 0.985]];
-  let gk, ttl, l1, l2, pipe, card, fundEls, hero, h1, h2, h3, cta, ctaQ, chips, coins;
+  let gk, ttl, l1, l2, pipe, card, fundEls, hero, h1, h2, h3, coins, a1, a2, zup, zdn;
   const glowText = (hot) => `background-image:linear-gradient(0deg,${hot ? 'var(--lossHi)' : 'var(--accentHi)'} 0%,${hot ? 'var(--accentHi)' : 'var(--surf0)'} 55%,var(--surf0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent`;
   return {
     win: [T, N + (open ? 0.3 : 0.45)],
     keys,
     capModes: [[T, N, 'dark']],
-    events: open ? [T, T + 0.2, T + 1.4] : [T, T + 0.25, T + 1.0, T + 1.6, at.share, at.share + 0.4, at.cta, at.vote].filter(x => x !== undefined),
+    events: open ? [T, T + 0.2, T + 1.4] : [T, T + 0.25, T + 1.0, T + 1.6, at.rise, at.rise + 0.35, at.share, at.share + 0.4, at.green, at.glow].filter(x => x !== undefined),
     build() {
       gk = E.gaugeKit(ctx.uid, p.logo);
       cam.append(gk.el);
@@ -47,17 +50,16 @@ E.shot('CashGauge', ctx => {
       hero = E.el(`<div class="abs" style="left:500px;top:478px;width:350px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.6))">
         <div class="d" style="font-weight:600;font-size:176px;${glowText(false)}">₹${esc(p.share.value)}</div>
         <div style="margin-top:4px;font-weight:600;font-size:46px;letter-spacing:-.02em;color:var(--surf0)">of every ₹${esc(p.per.value)}</div>
-        <div style="margin-top:6px;font-weight:500;font-size:23px;color:var(--accentHi)">${esc(p.shareSub)}</div></div>`);
+        <div style="margin-top:6px;font-weight:500;font-size:23px;line-height:1.3;color:var(--accentHi);white-space:nowrap">${esc(p.shareSub[0])}<br>${esc(p.shareSub[1])}</div></div>`);
       [h1, h2, h3] = hero.children;
       coins = Array.from({ length: 6 }, () => E.el(`<div class="abs" style="left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accentHi),var(--accent) 60%,var(--fieldDeep));box-shadow:0 0 18px rgba(var(--accentRGB),.9);display:flex;align-items:center;justify-content:center;font-weight:650;font-size:24px;color:var(--surf0)">₹</div>`));
       cam.append(pipe, ...coins, card, hero);
-      ttl = E.el(`<div class="abs" style="left:110px;top:262px;width:740px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6));font-weight:650;font-size:64px;line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap">
-        <span style="${glowText(false)}">${esc(p.answer[0])}</span> <span class="yd" style="${glowText(true)}">${esc(p.answer[1])}</span></div>`);
-      cta = E.el(`<div class="abs" style="left:110px;top:352px;width:740px">
-        <div style="font-weight:600;font-size:40px;letter-spacing:-.02em;color:var(--surf0)">${esc(p.cta)}</div></div>`);
-      ctaQ = cta.firstElementChild;
-      chips = E.el(`<div class="abs" style="left:520px;top:412px;display:flex;gap:18px">${p.vote.map((v, i) => `<div style="padding:10px 30px;border-radius:999px;font-weight:650;font-size:28px;letter-spacing:.08em;${i ? 'background:rgba(var(--shadowRGB),.7);color:var(--surf0);box-shadow:inset 0 0 0 2px rgba(255,250,243,.5)' : 'background:var(--accent);color:var(--onAccent)'}">${esc(v)}</div>`).join('')}</div>`);
-      layer.append(ttl, cta, chips);
+      const [b1, b2] = String(p.answer[1]).split(/(?<=\.)\s+/);
+      ttl = E.el(`<div class="abs" style="left:110px;top:262px;width:740px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6));font-weight:650;font-size:58px;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap">
+        <div style="${glowText(false)}">${esc(p.answer[0])}</div><div class="a1" style="${glowText(true)}">${esc(b1)}</div><div class="a2" style="text-align:right;padding-right:12px;${glowText(false)}">${esc(b2 || '')}</div></div>`);
+      a1 = ttl.querySelector('.a1'); a2 = ttl.querySelector('.a2');
+      zup = gk.el.querySelector('.zup'); zdn = gk.el.querySelector('.zdn');
+      layer.append(ttl);
     },
     render(t) {
       const ex = P(t, N, N + (open ? 0.3 : 0.45));
@@ -70,24 +72,25 @@ E.shot('CashGauge', ctx => {
         gk.el.style.opacity = t < N ? 1 : 0;   // FundPipe redraws the same glass in the same place: no double image
         return;
       }
-      // payoff: the hole fills a little with shareholders' money, still below zero
-      const fill = eOut(P(t, T + 1.4, N)), lv = lerp(-0.78, -0.5, fill);
-      gk.set(t, lv, lerp(.8, .45, fill));
+      // payoff: on 'shareholders' the hole fills with their money and climbs back through ZERO into green (frame 0 answered)
+      const R = at.rise ?? T + 1.2, G1 = at.green ?? R + 1.7;
+      const fill = eIO(P(t, R + 0.15, G1)), top = 0.1 * eOut(P(t, at.glow ?? G1 + 2, (at.glow ?? G1 + 2) + 0.8));
+      const lv = lerp(-0.78, 0.42, fill) + top;
+      gk.set(t, lv, Math.max(0, .8 * (1 - fill * 1.6)));
+      const lit = eOut(P(lv, 0, 0.25));
+      css(zup, { opacity: .55 + .45 * lit, textShadow: lit ? `0 0 ${14 + 6 * Math.sin(t * 4)}px rgba(var(--gainRGB),${.9 * lit})` : 'none' });
+      css(zdn, { opacity: .85 - .5 * lit });
       const a = eOut(P(t, T, T + 0.3)), y = eOut(P(t, T + 0.22, T + 0.55));
       css(ttl, { opacity: a, filter: `blur(${(1 - a) * 12}px) drop-shadow(0 4px 18px rgba(0,0,0,.6))` });
-      ttl.querySelector('.yd').style.opacity = y;
+      E.blurIn(a1, t, R, .34, 0); E.blurIn(a2, t, R + 0.35, .32, 0);
       const wide = P(t, T + 1.25, T + 1.6);           // the right-hand column only exists once the frame has opened
       css(pipe, { opacity: wide }); css(card, { opacity: wide });
       pipe.querySelector('.flow').setAttribute('opacity', String(wide * (.35 + .25 * Math.sin(t * 6))));
       coins.forEach((c, i) => {
-        const s = T + 1.5 + i * 0.42, u = ((t - s) % 2.52 + 2.52) % 2.52 / 0.95, on = t >= s && u <= 1;
+        const s = T + 1.3 + i * 0.42, u = ((t - s) % 2.52 + 2.52) % 2.52 / 0.95, on = t >= s && u <= 1;
         css(c, { left: lerp(500, G.x1 + 10, eIO(Math.min(1, u))) + 'px', top: G.pipeY + 'px', opacity: on ? Math.min(1, u * 6, (1 - u) * 6) * wide : 0 });
       });
       E.blurIn(h1, t, at.share, .36, 0); E.blurIn(h2, t, at.share + 0.15, .32, 0); E.blurIn(h3, t, at.share + 0.3, .32, 0);
-      E.blurIn(ctaQ, t, at.cta, .32, 0);
-      const ch = [...chips.children];
-      ch.forEach((c, i) => { E.blurIn(c, t, at.vote + i * 0.12, .3, 0) });
-      if (ch[0]) ch[0].style.boxShadow = t >= at.vote + 0.5 ? `0 0 ${18 + 10 * Math.sin(t * 5)}px rgba(var(--accentRGB),.8)` : 'none';
     },
   };
 });

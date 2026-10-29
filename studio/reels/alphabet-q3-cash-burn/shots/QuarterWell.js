@@ -33,7 +33,7 @@ E.shot('QuarterWell', ctx => {
         <div style="font-weight:600;font-size:56px;letter-spacing:-.02em;color:var(--surf0)">billion</div></div>
         <div style="margin-top:14px;display:flex;gap:16px;align-items:baseline"><span style="font-weight:600;font-size:28px;color:rgba(255,250,243,.75)">${esc(p.q3[0])}</span><span style="font-weight:650;font-size:34px;color:var(--lossHi)">${esc(p.heroSub)}</span></div></div>`);
       hv = hero.querySelector('.d'); hs = hero.children[1];
-      note = E.el(`<div class="abs" style="left:110px;top:1188px;width:740px;font-weight:500;font-size:20px;color:rgba(255,250,243,.5)">${esc(p.note)}</div>`);
+      note = E.el(`<div class="abs" style="left:110px;top:1180px;width:740px;font-weight:500;font-size:24px;line-height:1.25;color:rgba(255,250,243,.7)">${String(p.note).split(' · ').map(x => `<span>${esc(x)}</span>`).join('<span> · </span>')}</div>`);   // one span per phrase: each reads on its own
       cam.append(hd, ...bars, line, zl, q2l, hero, note);
     },
     render(t) {

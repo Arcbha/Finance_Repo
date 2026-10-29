@@ -282,7 +282,7 @@
    "at": [
     10.599
    ],
-   "out": 13.121,
+   "out": 13.421,
    "images": [
     "assets/photo-mayes-aisle.jpg"
    ],
@@ -293,7 +293,7 @@
   {
    "kind": "full",
    "at": [
-    16.364
+    16.214
    ],
    "out": 20.049,
    "images": [
@@ -306,9 +306,9 @@
   {
    "kind": "full",
    "at": [
-    25.985
+    26.685
    ],
-   "out": 30.445,
+   "out": 30.805,
    "images": [
     "assets/photo-new-albany-aerial.jpg"
    ],
@@ -328,6 +328,7 @@
  ],
  "localFiles": [
   "0-kit",
+  "0-series",
   "AnalystNote",
   "BuybackLedger",
   "CashGauge",
@@ -341,7 +342,7 @@
   {
    "id": "cash-gauge",
    "kind": "shot",
-   "what": "signature set piece: Google's spare cash as a lit sight glass in a boiler room — the green level drains through a drawn ZERO into red at frame 0; it returns as the payoff, fed by ₹ coins through a copper pipe from YOUR NASDAQ 100 FUND"
+   "what": "signature set piece: Google's cash left over after spending as a lit sight glass in a boiler room — the green level drains through a drawn ZERO into red at frame 0; it returns as the payoff, fed by ₹ coins through a copper pipe from YOUR NASDAQ 100 FUND and the level climbs back through ZERO into green"
   },
   {
    "id": "caption-stencil",
@@ -465,7 +466,7 @@
      "display": "−$9.1 billion"
     },
     "heroSub": "its deepest hole ever",
-    "note": "red bars drawn to scale"
+    "note": "one lamp per quarter · green lamps not to scale · red bars to scale with each other"
    },
    "at": {
     "in": 13.121,
@@ -540,6 +541,25 @@
      "day after results",
      "Wed close",
      "Thu low"
+    ],
+    "sym": "GOOGL",
+    "bench": {
+     "value": 29257.05,
+     "prev": 29813.16,
+     "unit": "",
+     "currency": "",
+     "basis": "Nasdaq 100 on 29 Oct 2026 at its day low vs the 28 Oct close: same basis as googl_intraday_low_usd (stock low vs index low); change computed by compile (≈ -1.87%) = the 'Nasdaq 100, same day' tag",
+     "sources": [
+      "Yahoo Finance ^NDX history + quote 2026-10-29 15:21 ET: prev close 29,813.16 (28 Oct row), 29 Oct low 29,257.05",
+      "Investing.com Nasdaq 100 2026-10-29 15:16: previous close 29,813.16, day's range 29,257.05-29,517.80; 28 Oct close also = Nasdaq.com historical 29,813.16"
+     ],
+     "display": "Nasdaq 100, same day: −1.9% at its low",
+     "change": -1.8653,
+     "pts": -556.11
+    },
+    "benchLabel": [
+     "Nasdaq 100, same day:",
+     "at its low"
     ]
    },
    "at": {
@@ -632,7 +652,7 @@
     "mode": "close",
     "answer": [
      "Who pays?",
-     "You do."
+     "Shareholders. You're one."
     ],
     "share": {
      "value": 6,
@@ -649,24 +669,23 @@
       "sharpely.in MON100 portfolio 30 Sep 2026 (weights per 100)"
      ]
     },
-    "shareSub": "of your fund is in Alphabet · 30 Sep 2026",
+    "shareSub": [
+     "of your fund is in Alphabet",
+     "as of 30 Sep 2026"
+    ],
     "fund": [
      "YOUR NASDAQ 100 FUND",
      "the 100 biggest Nasdaq companies",
      "bought through Indian fund houses"
     ],
-    "cta": "Would you fund Google's AI?",
-    "vote": [
-     "YES",
-     "NO"
-    ],
     "logo": "assets/logo-google.svg"
    },
    "at": {
     "in": 45.132,
+    "rise": 46.366,
     "share": 46.816,
-    "cta": 48.021,
-    "vote": 50.114
+    "green": 48.021,
+    "glow": 50.114
    }
   },
   {

@@ -3,7 +3,7 @@
 //                               rising embers, haze. Every colour comes from the ember theme tokens.
 //   capStyle  'stencil'       : each sense group is sprayed on through a stencil (a bridge gap cuts every letter),
 //                               overspray haze, the type lit from below by the furnace.
-//   E.gaugeKit                : Google's spare-cash sight glass (CashGauge + FundPipe draw the same object).
+//   E.gaugeKit                : Google's cash-left-over-after-spending sight glass (CashGauge + FundPipe draw the same object).
 'use strict';
 (() => {
   const { P, eOut, eIO, lerp, clamp, css, esc } = E;
@@ -119,10 +119,10 @@
       <div class="abs" style="left:${G.x0 - 16}px;top:${G.y1 - 4}px;width:${w + 32}px;height:34px;border-radius:12px;background:linear-gradient(180deg,var(--accentHi),var(--accent) 45%,var(--fieldDeep));box-shadow:0 10px 24px rgba(0,0,0,.5)"></div>
       <div class="abs" style="left:${G.x0 - 22}px;top:${G.zero - 2}px;width:${w + 44}px;height:4px;background:var(--surf0);box-shadow:0 0 14px rgba(255,255,255,.6)"></div>
       <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero - 16}px;font-weight:650;font-size:26px;letter-spacing:.14em;color:var(--surf0)">ZERO</div>
-      <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero + 24}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--lossHi);opacity:.85">BELOW ZERO</div>
-      <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero - 62}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--gainHi);opacity:.85">SPARE</div>
+      <div class="abs zdn" style="left:${G.x1 + 30}px;top:${G.zero + 24}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--lossHi);opacity:.85">OVERSPENT</div>
+      <div class="abs zup" style="left:${G.x1 + 30}px;top:${G.zero - 62}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--gainHi);opacity:.85">LEFT OVER</div>
       ${Array.from({ length: 13 }, (_, k) => { const y = G.y0 + 30 + k * (h - 60) / 12; return `<div class="abs" style="left:${G.x1 + 6}px;top:${y}px;width:${k % 3 ? 10 : 18}px;height:2px;background:rgba(var(--accentRGB),.6)"></div>` }).join('')}
-      <div class="abs" style="left:${(G.x0 + G.x1) / 2 - 120}px;top:${G.y0 - 92}px;width:240px;text-align:center;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:.12em;color:var(--surf0)">GOOGLE’S<br>SPARE CASH</div>
+      <div class="abs" style="left:${(G.x0 + G.x1) / 2 - 170}px;top:${G.y0 - 100}px;width:340px;text-align:center;white-space:nowrap;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:.1em;color:var(--surf0)">CASH LEFT OVER<br>AFTER SPENDING</div>
       ${logo ? `<img class="abs" src="${E.asset(logo)}" style="left:${(G.x0 + G.x1) / 2 - 42}px;top:${G.y0 - 24}px;width:84px;height:auto;opacity:.95">` : ''}
     </div>`);
     const halo = el.children[0], liq = el.querySelector('.liq'), bub = el.querySelector('.bub');

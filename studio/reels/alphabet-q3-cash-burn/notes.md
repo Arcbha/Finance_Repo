@@ -70,8 +70,8 @@
 
 # Director — Phase B (visual, estimated timings, 2026-10-29)
 - **Angle:** Google's cash machine now runs below zero and refills with shareholders' money — and an Indian Nasdaq 100 SIP is one of the pipes feeding it.
-- **Visual idea:** one object carries it: Google's spare cash as a lit sight glass in a dark boiler room (theme ember, own ground `boiler-room`); 22 years of quarters become a row of green lamps above the same ZERO, the cliff is the price, the pipe is your fund.
-- **Signature:** `CashGauge` — frame 0 (0–2.7 s: the level drains through ZERO into red, "GOOGLE IS BURNING CASH ON AI") and the payoff (45.1–51.3 s: same glass, same tight framing, "WHO PAYS? YOU DO.", pull-back reveals ₹ coins running in from YOUR NASDAQ 100 FUND + ₹6 of every ₹100 + CTA) = 8.8 s.
+- **Visual idea:** one object carries it: Google's cash left over after spending, as a lit sight glass in a dark boiler room (theme ember, own ground `boiler-room`); 22 years of quarters become a row of green lamps above the same ZERO, the cliff is the price, the pipe is your fund.
+- **Signature:** `CashGauge` — frame 0 (0–2.7 s: the level drains through ZERO into red, "GOOGLE IS BURNING CASH ON AI") and the payoff (45.1–51.3 s: same glass, same tight framing, "WHO PAYS? / SHAREHOLDERS. / YOU'RE ONE.", pull-back reveals ₹ coins running in from YOUR NASDAQ 100 FUND, on 'shareholders' the level climbs back through ZERO into green, + ₹6 of every ₹100; CTA in captions only) = 8.8 s.
 
 ## Shots (all reel-local except HeadlineProof / EndBrand)
 CashGauge(open) → FundPipe(ask, pull reveal, "WHO PAYS?") → CashTerm (year rail since 2004 + FREE CASH FLOW written as a sum) → QuarterWell (lamps, ZERO, two red quarters to scale, H1) → HeadlineProof (Fortune, 28 Oct) → PriceCliff (H2 computed from the 28 Oct close and the 29 Oct low) → BuybackLedger (2025 YES → 2026 NONE; NEW SHARES, certificates drop) → AnalystNote (Lango + his words) → FundPipe(fill) → CashGauge(close) → EndBrand.
@@ -81,8 +81,8 @@ CashGauge(open) → FundPipe(ask, pull reveal, "WHO PAYS?") → CashTerm (year r
 
 ## V10–V12 on screen
 - V10: H1 −$9.1 billion (caption "deeper."), H2 −13.7% (captions "So on Thursday… / the company that owns Google."), H3 ₹6 of every ₹100 lands only at 46.8 s, after the "Nasdaq 100 fund" cue has ended (caption "you're one of those shareholders."). Years on screen stay < 140 px.
-- V11: the hook question ("YOUR NASDAQ 100 FUND?" + "WHO PAYS?") returns at 42 s as "YOUR NASDAQ 100 FUND" and is answered on the frame-0 glass: "WHO PAYS? YOU DO.", coins flowing, level rising but still below zero.
-- V12: gauge labelled "GOOGLE'S SPARE CASH" with SPARE / ZERO / BELOW ZERO; term shown as a sum; quarters dated (Apr–Jun / Jul–Sep 2026, "first time ever", "its deepest hole ever"); "Alphabet · the company that owns Google"; "Thu 29 Oct · day after results"; buybacks / new shares each with one plain line; Lango "tech-stock analyst · InvestorPlace, quoted by Fortune"; fund card "the 100 biggest Nasdaq companies · bought through Indian fund houses"; every photo tagged with place + why.
+- V11: the hook question ("YOUR NASDAQ 100 FUND?" + "WHO PAYS?") returns at 42 s as "YOUR NASDAQ 100 FUND" and is answered on the frame-0 glass: "WHO PAYS? / SHAREHOLDERS. / YOU'RE ONE.", coins flowing, the level rising through ZERO into green on 'shareholders' (critic 1).
+- V12: gauge labelled "CASH LEFT OVER AFTER SPENDING" with LEFT OVER / ZERO / OVERSPENT (critic 1: "spare cash below zero" read as Google out of cash); term shown as a sum; quarters dated (Apr–Jun / Jul–Sep 2026, "first time ever", "its deepest hole ever"); "Alphabet · the company that owns Google"; "Thu 29 Oct · day after results"; buybacks / new shares each with one plain line; Lango "tech-stock analyst · InvestorPlace, quoted by Fortune"; fund card "the 100 biggest Nasdaq companies · bought through Indian fund houses"; every photo tagged with place + why.
 
 ## Director's changes / assumptions
 - Added `figures.googl_intraday_low_usd` (280.36, prev 324.89; same Nasdaq.com + Yahoo values already in checks) so H2 is computed, not typed. Re-pull after the close as the storyteller notes.
@@ -91,3 +91,4 @@ CashGauge(open) → FundPipe(ask, pull reveal, "WHO PAYS?") → CashTerm (year r
 - Positive quarter lamps are all one height (they say "above zero", not size; no two-source quarterly series); the two red bars are to scale with each other (−5.9 / −9.1, 8-K). Footnote on screen: "red bars drawn to scale".
 - No benchmark comparison in the price beat (F24): the AV doesn't ask for one and there is no two-source Nasdaq-100 series in prices.json — flag for the storyteller if the editor wants it.
 - No photo of Lango (largest found 384 px < 1200 px); no 2004 IPO photo ≥ 1200 px reachable.
+- Critic 1 fixes (director): gauge wording (all four appearances via the shared gaugeKit); close frame = gauge + ₹6 + fund card, vote pills and on-frame CTA removed, level rises through ZERO to green on 'shareholders'; PriceCliff ridge = all 22 GOOGL closes (read from prices.json in the shot, endpoints checked against compile) + pale "Nasdaq 100, same day: −1.9% at its low" from figures:ndx_intraday_low (computed, unspoken); QuarterWell note "one lamp per quarter · green lamps not to scale · red bars to scale with each other" 24 px / 70%; ₹6 sub split "of your fund is in Alphabet / as of 30 Sep 2026" (no wrap).
