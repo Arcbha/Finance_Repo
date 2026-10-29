@@ -3,6 +3,13 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · polymarket-india v5 → editor
+- "So people use a VPN and turn their rupees into USDC." → editor: "So people are now using VPN and turning their
+  wallet or capital into US dollars…" — present-continuous, said the way people talk, and jargon explained.
+- Fixed: "So people are now using a VPN and turning their money into USDC, a crypto coin tied to the US dollar."
+  (Kept USDC for accuracy — it's a dollar stablecoin, not dollars — and said what it is in plain words.)
+- Rule: every jargon term (USDC, 69A, AGR, NII…) gets a plain-words gloss the first time it's spoken, or is cut.
+
 ## 2026-10-29 · polymarket-india v4 → v5 (T21 / law 7 applied)
 - Hook now: "India banned Polymarket, but if you still bet on cricket there, your money's on its own." (16 words —
   subject, who, stake in one sentence; "on its own" is the open loop the last line closes).
