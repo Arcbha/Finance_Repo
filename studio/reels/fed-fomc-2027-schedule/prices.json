@@ -1,0 +1,243 @@
+{
+ "currency": "INR",
+ "series": {
+  "NIFTY50": {
+   "display": "Nifty 50",
+   "yahoo": "^NSEI",
+   "nse": "Nifty 50 (ind_close_all)",
+   "traded": true,
+   "lastTrade": "2026-10-29",
+   "corporateActions": [],
+   "splitDate": "2026-09-16",
+   "splitNote": "close before the Fed's 16 Sep 2026 hike (announced after the Indian close)",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 26129.6
+    },
+    {
+     "date": "2026-01-30",
+     "close": 25320.65
+    },
+    {
+     "date": "2026-02-27",
+     "close": 25178.65
+    },
+    {
+     "date": "2026-03-30",
+     "close": 22331.4
+    },
+    {
+     "date": "2026-04-30",
+     "close": 23997.55
+    },
+    {
+     "date": "2026-05-29",
+     "close": 23547.75
+    },
+    {
+     "date": "2026-06-30",
+     "close": 23865.75
+    },
+    {
+     "date": "2026-07-31",
+     "close": 24383.6
+    },
+    {
+     "date": "2026-08-31",
+     "close": 24080.4
+    },
+    {
+     "date": "2026-09-16",
+     "close": 23217.6
+    },
+    {
+     "date": "2026-09-30",
+     "close": 22620.45
+    },
+    {
+     "date": "2026-10-29",
+     "close": 22936.75
+    }
+   ],
+   "source_note": "NSE: nsearchives.nseindia.com/content/indices/ind_close_all_DDMMYYYY.csv (Nifty 50 Closing Index Value) · Yahoo: query1.finance.yahoo.com/v8/finance/chart/%5ENSEI daily close"
+  }
+ },
+ "window": {
+  "from": "2025-12-31",
+  "to": "2026-10-29",
+  "note": "2026 year to date; spoken as 'down 12 percent since January' (computed -12.22%)"
+ },
+ "checks": [
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-31",
+   "nse": 26129.6,
+   "yahoo": 26129.6,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-30",
+   "nse": 25320.65,
+   "yahoo": 25320.65,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-27",
+   "nse": 25178.65,
+   "yahoo": 25178.65,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-30",
+   "nse": 22331.4,
+   "yahoo": 22331.4,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-30",
+   "nse": 23997.55,
+   "yahoo": 23997.55,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-29",
+   "nse": 23547.75,
+   "yahoo": 23547.75,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-30",
+   "nse": 23865.75,
+   "yahoo": 23865.75,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-31",
+   "nse": 24383.6,
+   "yahoo": 24383.6,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-31",
+   "nse": 24080.4,
+   "yahoo": 24080.4,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-16",
+   "nse": 23217.6,
+   "yahoo": 23217.6,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-30",
+   "nse": 22620.45,
+   "yahoo": 22620.45,
+   "diffPct": 0.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-29",
+   "nse": 22936.75,
+   "yahoo": 22936.75,
+   "diffPct": 0.0
+  }
+ ],
+ "figures": {
+  "fpi_outflow_2026_lakh_crore": {
+   "display": "over ₹3 lakh crore",
+   "sources": [
+    "Free Press Journal, 11 Oct 2026 (NSDL data): ₹3.04 lakh crore YTD, 'beyond Rs 3 lakh crore' — https://www.freepressjournal.in/business/fpis-dump-44166-crore-in-october-2026-equity-outflows-cross-3-lakh-crore",
+    "Swarajya, 18 Oct 2026: 'cumulative FPI outflows from Indian equities in 2026 to Rs 3.12 lakh crore' — https://swarajyamag.com/economy/foreign-investors-withdraw-rs-52100-crore-from-indian-equities-in-october-so-far-taking-2026-outflows-to-rs-312-lakh-crore",
+    "Angel One, 13 Oct 2026: ₹3.08 trillion in first nine months (Business Standard) — https://www.angelone.in/news/economy/fpi-selling-reaches-3-08-trillion-in-cy26-as-october-2026-outflows-cross-47-000-crore"
+   ],
+   "text": "FPI net equity outflow 2026 YTD > ₹3 lakh crore",
+   "value": 3,
+   "unit": "₹ lakh crore (YTD 3.04–3.12)"
+  },
+  "fed_hike_sep_2026_upper": {
+   "display": "US rates rose",
+   "sources": [
+    "Federal Reserve statement 16 Sep 2026 — https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+    "Free Press Journal 11 Oct 2026 and Angel One 13 Oct 2026 (US 10-yr > 5.2% as outflow driver); Swarajya 18 Oct 2026 (Fed hike expectations, US yields)"
+   ],
+   "text": "Fed +25 bp to 3.75–4.00% on 16 Sep 2026; US 10-yr above 5.2% (Oct) — cited as an FPI-outflow driver",
+   "value": 4,
+   "unit": "% upper bound after 16 Sep hike (3.75–4.00)"
+  },
+  "fed_meetings_per_year": {
+   "display": "one of eight meetings, no rate vote, from next autumn",
+   "sources": [
+    "Federal Reserve, Chairman Warsh press conference opening statement, 28 Oct 2026 (preliminary transcript) — https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+    "CNN live coverage, 28 Oct 2026 — https://www.cnn.com/2026/10/28/business/live-news/federal-reserve-interest-rate-october",
+    "Mint (A Ksheerasagar), 29 Oct 2026 — screenshots 02–03"
+   ],
+   "text": "2027: 8 meetings, one strategy-only (no fed funds vote, no statement); 2028: two strategy, six policy",
+   "value": 8,
+   "unit": "meetings"
+  },
+  "strategy_meeting_year": {
+   "display": "one of eight meetings, no rate vote, from next autumn",
+   "sources": [
+    "Federal Reserve, Chairman Warsh press conference opening statement, 28 Oct 2026 (preliminary transcript) — https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+    "CNN live coverage, 28 Oct 2026 — https://www.cnn.com/2026/10/28/business/live-news/federal-reserve-interest-rate-october",
+    "Mint (A Ksheerasagar), 29 Oct 2026 — screenshots 02–03"
+   ],
+   "text": "2027: 8 meetings, one strategy-only (no fed funds vote, no statement); 2028: two strategy, six policy",
+   "value": 2027,
+   "unit": "year of first strategy-only meeting"
+  },
+  "strategy_meetings_2028": {
+   "display": "one of eight meetings, no rate vote, from next autumn",
+   "sources": [
+    "Federal Reserve, Chairman Warsh press conference opening statement, 28 Oct 2026 (preliminary transcript) — https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+    "CNN live coverage, 28 Oct 2026 — https://www.cnn.com/2026/10/28/business/live-news/federal-reserve-interest-rate-october",
+    "Mint (A Ksheerasagar), 29 Oct 2026 — screenshots 02–03"
+   ],
+   "text": "2027: 8 meetings, one strategy-only (no fed funds vote, no statement); 2028: two strategy, six policy",
+   "value": 2,
+   "unit": "strategy meetings in 2028"
+  },
+  "oct_dissents": {
+   "display": "October: held 3.75–4%, 10–2; Cook and Hammack wanted a ¼-pt hike",
+   "sources": [
+    "Federal Reserve statement 28 Oct 2026 — https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "CNN live coverage 28 Oct 2026 ('Two dissents: Fed Governor Lisa Cook and Cleveland Fed President Beth Hammack both opted for a quarter-point rate hike')"
+   ],
+   "text": "10–2; dissents Lisa D. Cook, Beth M. Hammack preferring +25 bp",
+   "value": 2,
+   "unit": "officials who wanted a hike (10–2)"
+  },
+  "next_vote_day": {
+   "display": "9 December",
+   "sources": [
+    "Federal Reserve FOMC calendar (updated 28 Oct 2026) — https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "fedratecalc.com FOMC schedule ('The next FOMC meeting is December 8–9, 2026 … decision on Wednesday, December 9, 2026 at 2:00 pm ET') — https://fedratecalc.com/fomc-meeting-schedule/ ; also thriveinmarkets.com/calendar/dates/fomc-2026/"
+   ],
+   "text": "FOMC 8–9 Dec 2026 (decision 9 Dec, 2:00 pm ET = 00:30 IST 10 Dec)",
+   "value": 9,
+   "unit": "December 2026"
+  }
+ },
+ "quotes": {
+  "warsh_admin_detail": {
+   "display": "“more than some administrative detail” — Kevin Warsh",
+   "sources": [
+    "Federal Reserve press conference transcript, 28 Oct 2026, p.3",
+    "Mint, 29 Oct 2026 — screenshot 04"
+   ],
+   "text": "I believe the setting of the meeting schedule and agenda is more than some administrative detail."
+  }
+ }
+}

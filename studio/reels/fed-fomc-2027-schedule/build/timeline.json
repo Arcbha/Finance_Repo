@@ -1,0 +1,1493 @@
+{
+ "slug": "fed-fomc-2027-schedule",
+ "duration": 48.254,
+ "voiceEnd": 47.882,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "launch",
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [
+  {
+   "word": "PAPERWORK",
+   "in": 12.488,
+   "out": 13.564,
+   "band": false
+  }
+ ],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 3.923,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 7.065,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 8.293,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "punch",
+   "at": 9.727,
+   "amt": 0.07,
+   "dur": 0.9,
+   "rel": 11.512
+  },
+  {
+   "kind": "step",
+   "at": 11.512,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 13.564,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 16.166,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.963,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "punch",
+   "at": 19.222,
+   "amt": 0.07,
+   "dur": 0.9,
+   "rel": 29.188
+  },
+  {
+   "kind": "step",
+   "at": 29.188,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 30.557,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "punch",
+   "at": 31.539,
+   "amt": 0.06,
+   "dur": 0.9,
+   "rel": 35.904
+  },
+  {
+   "kind": "step",
+   "at": 35.904,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 36.938,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 40.25,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 40.55,
+   "amt": 0.1,
+   "dur": 1.4,
+   "from": 40.25
+  },
+  {
+   "kind": "step",
+   "at": 43.053,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 44.62,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 46.554,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    0.0
+   ],
+   "out": 3.923,
+   "images": [
+    "assets/photo-warsh-presser.jpg"
+   ],
+   "tone": "color",
+   "name": "Kevin Warsh",
+   "role": "Fed Chair · 28 Oct"
+  },
+  {
+   "kind": "full",
+   "at": [
+    14.474
+   ],
+   "out": 18.963,
+   "images": [
+    "assets/photo-warsh-close.jpg"
+   ],
+   "tone": "color",
+   "name": "Kevin Warsh",
+   "role": "Fed Chair",
+   "focus": "92% 30%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    33.204
+   ],
+   "out": 35.904,
+   "images": [
+    "assets/photo-fed-facade.jpg"
+   ],
+   "tone": "duo",
+   "name": "Federal Reserve",
+   "role": "Washington"
+  }
+ ],
+ "localShots": [
+  "DeskCalendar",
+  "MeetingHall",
+  "NiftyWire",
+  "OutflowRiver",
+  "VoteTable"
+ ],
+ "localFiles": [
+  "DeskCalendar",
+  "MeetingHall",
+  "NiftyWire",
+  "OutflowRiver",
+  "VoteTable",
+  "world"
+ ],
+ "background": "fed-night",
+ "novelty": [
+  {
+   "id": "fomc-hall",
+   "kind": "shot",
+   "what": "signature set piece: the Fed's 2027 calendar as a marble hall at night — eight backlit meeting panels in one-point perspective (Jan near, Dec far), floor reflections, a carved 2027 on the end wall; the camera dollies through the year toward autumn, and backs away down the aisle on the return"
+  },
+  {
+   "id": "caption-leaf",
+   "kind": "caption",
+   "what": "signature subtitle: every phrase is a tear-off calendar leaf that swings down on brass binding rings, prints its sense groups on the paper on their spoken time (feeling word in italic serif), and is torn away by the next"
+  },
+  {
+   "id": "fed-night",
+   "kind": "background",
+   "what": "Washington after hours: deep federal-blue marble ground with parallax fluted pilasters, drifting veins, motes in one cold light from above, a low brass bounce"
+  },
+  {
+   "id": "desk-calendar",
+   "kind": "shot",
+   "what": "the viewer's own tear-off desk calendar under a lamp (city bokeh, walnut desk, pen): opens on YOUR SIP with a brass FED VOTES tab, pays off when the page turns over to 9 December, circled in red"
+  },
+  {
+   "id": "outflow-river",
+   "kind": "shot",
+   "what": "foreign money as a river of sparks pouring out of a warm pool (Indian stocks) toward a cold lamp (US rates); the stream thickens as the outflow counts, the lamp shows the Fed's rate step"
+  },
+  {
+   "id": "vote-table",
+   "kind": "shot",
+   "what": "the October vote from above: the boardroom table in the dark, twelve seat lamps wake round the wood, two turn ember — HOLD 10 · HIKE 2 — and the dissenters' names print beside their seats"
+  },
+  {
+   "id": "nifty-wire",
+   "kind": "shot",
+   "what": "the index's year as a lit wire strung across the dark, a brass plumb line dropping at the Fed's hike as the wire passes it"
+  }
+ ],
+ "signature": "MeetingHall",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "DeskCalendar",
+   "in": null,
+   "props": {
+    "mode": "sip",
+    "points": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     23217.6,
+     22620.45,
+     22936.75
+    ]
+   },
+   "at": {
+    "in": 3.923,
+    "votes": 4.441,
+    "move": 4.893,
+    "your": 4.182,
+    "sip": 5.875
+   }
+  },
+  {
+   "type": "MeetingHall",
+   "in": null,
+   "props": {
+    "mode": "first",
+    "meetings": {
+     "display": "one of eight meetings, no rate vote, from next autumn",
+     "sources": [
+      "Federal Reserve, Chairman Warsh press conference opening statement, 28 Oct 2026 (preliminary transcript) — https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+      "CNN live coverage, 28 Oct 2026 — https://www.cnn.com/2026/10/28/business/live-news/federal-reserve-interest-rate-october",
+      "Mint (A Ksheerasagar), 29 Oct 2026 — screenshots 02–03"
+     ],
+     "text": "2027: 8 meetings, one strategy-only (no fed funds vote, no statement); 2028: two strategy, six policy",
+     "value": 8,
+     "unit": "meetings"
+    },
+    "autumn": [
+     5,
+     6,
+     7
+    ],
+    "dates": [
+     {
+      "m": "JAN",
+      "d": "26–27"
+     },
+     {
+      "m": "MAR",
+      "d": "16–17"
+     },
+     {
+      "m": "APR",
+      "d": "27–28"
+     },
+     {
+      "m": "JUN",
+      "d": "8–9"
+     },
+     {
+      "m": "JUL",
+      "d": "27–28"
+     },
+     {
+      "m": "SEP",
+      "d": "14–15"
+     },
+     {
+      "m": "OCT",
+      "d": "26–27"
+     },
+     {
+      "m": "DEC",
+      "d": "7–8"
+     }
+    ]
+   },
+   "at": {
+    "in": 7.065,
+    "autumn": 7.716,
+    "eight": 8.745,
+    "wont": 9.727,
+    "vote": 10.052,
+    "rates": 10.57
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": null,
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     34,
+     298,
+     800,
+     88
+    ],
+    "tags": [],
+    "source": "Mint · 29 Oct 2026",
+    "imageW": 1080,
+    "imageH": 750,
+    "dark": true
+   },
+   "at": {
+    "in": 11.512,
+    "tags": [
+     11.704,
+     12.162
+    ],
+    "highlight": 12.488
+   }
+  },
+  {
+   "type": "OutflowRiver",
+   "in": null,
+   "props": {
+    "value": {
+     "display": "over ₹3 lakh crore",
+     "sources": [
+      "Free Press Journal, 11 Oct 2026 (NSDL data): ₹3.04 lakh crore YTD, 'beyond Rs 3 lakh crore' — https://www.freepressjournal.in/business/fpis-dump-44166-crore-in-october-2026-equity-outflows-cross-3-lakh-crore",
+      "Swarajya, 18 Oct 2026: 'cumulative FPI outflows from Indian equities in 2026 to Rs 3.12 lakh crore' — https://swarajyamag.com/economy/foreign-investors-withdraw-rs-52100-crore-from-indian-equities-in-october-so-far-taking-2026-outflows-to-rs-312-lakh-crore",
+      "Angel One, 13 Oct 2026: ₹3.08 trillion in first nine months (Business Standard) — https://www.angelone.in/news/economy/fpi-selling-reaches-3-08-trillion-in-cy26-as-october-2026-outflows-cross-47-000-crore"
+     ],
+     "text": "FPI net equity outflow 2026 YTD > ₹3 lakh crore",
+     "value": 3,
+     "unit": "₹ lakh crore (YTD 3.04–3.12)"
+    },
+    "rate": "3.75–4.00%",
+    "rateFrom": "3.50–3.75%",
+    "rateDate": "16 SEP"
+   },
+   "at": {
+    "in": 18.963,
+    "right": 19.222,
+    "because": 20.134,
+    "funds": 20.658,
+    "pulled": 21.899,
+    "count": 23.357,
+    "countEnd": 25.193,
+    "stocks": 25.7,
+    "year": 26.941,
+    "rates": 27.871,
+    "rose": 28.263
+   }
+  },
+  {
+   "type": "NiftyWire",
+   "in": null,
+   "props": {
+    "value": {
+     "symbol": "Nifty 50",
+     "first": 26129.6,
+     "last": 22936.75,
+     "firstDate": "2025-12-31",
+     "lastDate": "2026-10-29",
+     "pct": -12.2193,
+     "currency": "INR"
+    },
+    "hikeDate": "2026-09-16",
+    "hikeLabel": "FED HIKE · 16 SEP",
+    "points": [
+     {
+      "date": "2025-12-31",
+      "close": 26129.6
+     },
+     {
+      "date": "2026-01-30",
+      "close": 25320.65
+     },
+     {
+      "date": "2026-02-27",
+      "close": 25178.65
+     },
+     {
+      "date": "2026-03-30",
+      "close": 22331.4
+     },
+     {
+      "date": "2026-04-30",
+      "close": 23997.55
+     },
+     {
+      "date": "2026-05-29",
+      "close": 23547.75
+     },
+     {
+      "date": "2026-06-30",
+      "close": 23865.75
+     },
+     {
+      "date": "2026-07-31",
+      "close": 24383.6
+     },
+     {
+      "date": "2026-08-31",
+      "close": 24080.4
+     },
+     {
+      "date": "2026-09-16",
+      "close": 23217.6
+     },
+     {
+      "date": "2026-09-30",
+      "close": 22620.45
+     },
+     {
+      "date": "2026-10-29",
+      "close": 22936.75
+     }
+    ]
+   },
+   "at": {
+    "in": 29.188,
+    "nifty": 29.447,
+    "draw": 30.031,
+    "value": 30.557,
+    "valueEnd": 31.476,
+    "jan": 31.93
+   }
+  },
+  {
+   "type": "VoteTable",
+   "in": null,
+   "props": {
+    "date": "28 OCT",
+    "hold": "10",
+    "hike": "2",
+    "dissent": [
+     {
+      "name": "Lisa Cook",
+      "role": "Fed Governor"
+     },
+     {
+      "name": "Beth Hammack",
+      "role": "Cleveland Fed"
+     }
+    ]
+   },
+   "at": {
+    "in": 35.904,
+    "oct": 36.094,
+    "two": 36.938,
+    "names": 37.456,
+    "wanted": 38.637,
+    "hike": 39.275
+   }
+  },
+  {
+   "type": "MeetingHall",
+   "in": null,
+   "props": {
+    "mode": "return",
+    "meetings": {
+     "display": "one of eight meetings, no rate vote, from next autumn",
+     "sources": [
+      "Federal Reserve, Chairman Warsh press conference opening statement, 28 Oct 2026 (preliminary transcript) — https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+      "CNN live coverage, 28 Oct 2026 — https://www.cnn.com/2026/10/28/business/live-news/federal-reserve-interest-rate-october",
+      "Mint (A Ksheerasagar), 29 Oct 2026 — screenshots 02–03"
+     ],
+     "text": "2027: 8 meetings, one strategy-only (no fed funds vote, no statement); 2028: two strategy, six policy",
+     "value": 8,
+     "unit": "meetings"
+    },
+    "autumn": [
+     5,
+     6,
+     7
+    ],
+    "dates": [
+     {
+      "m": "JAN",
+      "d": "26–27"
+     },
+     {
+      "m": "MAR",
+      "d": "16–17"
+     },
+     {
+      "m": "APR",
+      "d": "27–28"
+     },
+     {
+      "m": "JUN",
+      "d": "8–9"
+     },
+     {
+      "m": "JUL",
+      "d": "27–28"
+     },
+     {
+      "m": "SEP",
+      "d": "14–15"
+     },
+     {
+      "m": "OCT",
+      "d": "26–27"
+     },
+     {
+      "m": "DEC",
+      "d": "7–8"
+     }
+    ]
+   },
+   "at": {
+    "in": 40.25,
+    "warsh": 40.443,
+    "changes": 41.491,
+    "year": 42.208
+   }
+  },
+  {
+   "type": "DeskCalendar",
+   "in": null,
+   "props": {
+    "mode": "date",
+    "day": {
+     "display": "9 December",
+     "sources": [
+      "Federal Reserve FOMC calendar (updated 28 Oct 2026) — https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "fedratecalc.com FOMC schedule ('The next FOMC meeting is December 8–9, 2026 … decision on Wednesday, December 9, 2026 at 2:00 pm ET') — https://fedratecalc.com/fomc-meeting-schedule/ ; also thriveinmarkets.com/calendar/dates/fomc-2026/"
+     ],
+     "text": "FOMC 8–9 Dec 2026 (decision 9 Dec, 2:00 pm ET = 00:30 IST 10 Dec)",
+     "value": 9,
+     "unit": "December 2026"
+    },
+    "month": "DECEMBER",
+    "weekday": "WEDNESDAY",
+    "note": "decision ≈ 12:30 am IST, 10 Dec",
+    "points": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     23217.6,
+     22620.45,
+     22936.75
+    ]
+   },
+   "at": {
+    "in": 43.053,
+    "yours": 43.312,
+    "say": 44.161,
+    "day": 44.879,
+    "month": 45.463,
+    "monthEnd": 45.983
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 46.554
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Your SIP follows the US Fed's *rate votes*,",
+   "out": 3.923,
+   "words": [
+    {
+     "t": "Your",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "SIP",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "follows",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 1.739
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 1.739
+    },
+    {
+     "t": "Fed's",
+     "k": "",
+     "sp": true,
+     "at": 1.739
+    },
+    {
+     "t": "rate",
+     "k": "a",
+     "sp": true,
+     "at": 2.736
+    },
+    {
+     "t": "votes,",
+     "k": "a",
+     "sp": false,
+     "at": 2.736
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 3.923,
+   "text": "and the Fed is *changing* their calendar.",
+   "out": 7.065,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 3.923
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 3.923
+    },
+    {
+     "t": "Fed",
+     "k": "",
+     "sp": true,
+     "at": 3.923
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 3.923
+    },
+    {
+     "t": "changing",
+     "k": "a",
+     "sp": true,
+     "at": 4.893
+    },
+    {
+     "t": "their",
+     "k": "",
+     "sp": true,
+     "at": 4.893
+    },
+    {
+     "t": "calendar.",
+     "k": "",
+     "sp": false,
+     "at": 4.893
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 7.065,
+   "text": "From next autumn,",
+   "out": 8.293,
+   "words": [
+    {
+     "t": "From",
+     "k": "",
+     "sp": true,
+     "at": 7.065
+    },
+    {
+     "t": "next",
+     "k": "",
+     "sp": true,
+     "at": 7.065
+    },
+    {
+     "t": "autumn,",
+     "k": "",
+     "sp": false,
+     "at": 7.065
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 8.293,
+   "text": "one of eight meetings *won't vote* on rates.",
+   "out": 11.512,
+   "words": [
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "eight",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "meetings",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "won't",
+     "k": "a",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "vote",
+     "k": "a",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "rates.",
+     "k": "",
+     "sp": false,
+     "at": 9.727
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 11.512,
+   "text": "It sounds like *paperwork*,",
+   "out": 13.564,
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "sounds",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "like",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "paperwork,",
+     "k": "a",
+     "sp": false,
+     "at": 12.488
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 13.564,
+   "text": "but Fed Chair Kevin Warsh calls it \"more",
+   "out": 16.166,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 13.564
+    },
+    {
+     "t": "Fed",
+     "k": "",
+     "sp": true,
+     "at": 13.564
+    },
+    {
+     "t": "Chair",
+     "k": "",
+     "sp": true,
+     "at": 13.564
+    },
+    {
+     "t": "Kevin",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "Warsh",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "calls",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 15.649
+    },
+    {
+     "t": "\"more",
+     "k": "",
+     "sp": false,
+     "at": 15.649
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 16.166,
+   "text": "than some *administrative detail*.\"",
+   "out": 18.963,
+   "words": [
+    {
+     "t": "than",
+     "k": "",
+     "sp": true,
+     "at": 16.166
+    },
+    {
+     "t": "some",
+     "k": "",
+     "sp": true,
+     "at": 16.166
+    },
+    {
+     "t": "administrative",
+     "k": "a",
+     "sp": true,
+     "at": 16.817
+    },
+    {
+     "t": "detail.\"",
+     "k": "a",
+     "sp": false,
+     "at": 17.805
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 18.963,
+   "text": "He's *right*,",
+   "out": 20.134,
+   "words": [
+    {
+     "t": "He's",
+     "k": "",
+     "sp": true,
+     "at": 18.963
+    },
+    {
+     "t": "right,",
+     "k": "a",
+     "sp": false,
+     "at": 19.222
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 20.134,
+   "text": "because foreign funds have pulled",
+   "out": 23.357,
+   "words": [
+    {
+     "t": "because",
+     "k": "",
+     "sp": true,
+     "at": 20.134
+    },
+    {
+     "t": "foreign",
+     "k": "",
+     "sp": true,
+     "at": 20.134
+    },
+    {
+     "t": "funds",
+     "k": "",
+     "sp": true,
+     "at": 21.182
+    },
+    {
+     "t": "have",
+     "k": "",
+     "sp": true,
+     "at": 21.182
+    },
+    {
+     "t": "pulled",
+     "k": "",
+     "sp": false,
+     "at": 21.182
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 23.357,
+   "text": "*_over ₹3 lakh crore*",
+   "out": 25.248,
+   "words": [
+    {
+     "t": "over",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "₹3",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "lakh",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "crore",
+     "k": "_",
+     "sp": false,
+     "at": 24.399
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 25.248,
+   "text": "out of Indian stocks this year as US rates rose.",
+   "out": 29.188,
+   "words": [
+    {
+     "t": "out",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "Indian",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "stocks",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "year",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "as",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "rates",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "rose.",
+     "k": "",
+     "sp": false,
+     "at": 27.266
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 29.188,
+   "text": "The Nifty is down",
+   "out": 30.557,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "down",
+     "k": "",
+     "sp": false,
+     "at": 29.188
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 30.557,
+   "text": "*_12%* since January.",
+   "out": 33.204,
+   "words": [
+    {
+     "t": "12%",
+     "k": "_",
+     "sp": true,
+     "at": 30.557
+    },
+    {
+     "t": "since",
+     "k": "",
+     "sp": true,
+     "at": 31.539
+    },
+    {
+     "t": "January.",
+     "k": "",
+     "sp": false,
+     "at": 31.539
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 33.204,
+   "text": "But the vote to watch comes *sooner*:",
+   "out": 35.901,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "vote",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "watch",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "comes",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "sooner:",
+     "k": "a",
+     "sp": false,
+     "at": 35.023
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 35.901,
+   "text": "in October,",
+   "out": 36.938,
+   "words": [
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 35.901
+    },
+    {
+     "t": "October,",
+     "k": "",
+     "sp": false,
+     "at": 35.901
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 36.938,
+   "text": "*two* Fed officials already wanted a hike.",
+   "out": 40.25,
+   "words": [
+    {
+     "t": "two",
+     "k": "a",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "Fed",
+     "k": "",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "officials",
+     "k": "",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "already",
+     "k": "",
+     "sp": true,
+     "at": 38.113
+    },
+    {
+     "t": "wanted",
+     "k": "",
+     "sp": true,
+     "at": 38.113
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 39.095
+    },
+    {
+     "t": "hike.",
+     "k": "",
+     "sp": false,
+     "at": 39.095
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 40.25,
+   "text": "So Warsh's calendar changes in *2027*,",
+   "out": 43.053,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "Warsh's",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "calendar",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "changes",
+     "k": "",
+     "sp": true,
+     "at": 41.491
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 41.491
+    },
+    {
+     "t": "2027,",
+     "k": "a",
+     "sp": false,
+     "at": 42.208
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 43.053,
+   "text": "but yours should say",
+   "out": 44.62,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 43.053
+    },
+    {
+     "t": "yours",
+     "k": "",
+     "sp": true,
+     "at": 43.053
+    },
+    {
+     "t": "should",
+     "k": "",
+     "sp": true,
+     "at": 43.053
+    },
+    {
+     "t": "say",
+     "k": "",
+     "sp": false,
+     "at": 44.161
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 44.62,
+   "text": "*9 December*.",
+   "out": 46.554,
+   "words": [
+    {
+     "t": "9",
+     "k": "a",
+     "sp": true,
+     "at": 44.62
+    },
+    {
+     "t": "December.",
+     "k": "a",
+     "sp": false,
+     "at": 44.62
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 46.554,
+   "text": "Follow for *that* vote.",
+   "out": 46.954,
+   "words": [
+    {
+     "t": "Follow",
+     "k": "",
+     "sp": true,
+     "at": 46.554
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 46.554
+    },
+    {
+     "t": "that",
+     "k": "a",
+     "sp": true,
+     "at": 46.554
+    },
+    {
+     "t": "vote.",
+     "k": "",
+     "sp": false,
+     "at": 46.554
+    }
+   ],
+   "style": "caption-leaf"
+  }
+ ]
+}

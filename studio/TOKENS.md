@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 5 | 1096 | 2k | 8.03M | 428.68M | 877k | **57.30M** | $143.25 |
+| (system) | 6 | 1165 | 2k | 8.18M | 439.64M | 911k | **58.75M** | $146.86 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -25,12 +25,13 @@ engine, audit and rule work that every later reel reuses.
 | varmora-granito-q2 | 7 | 161 | 0k | 983k | 20.48M | 214k | **4.35M** | $12.98 |
 | ai-credit-spreads | 8 | 200 | 0k | 868k | 25.46M | 245k | **4.86M** | $14.17 |
 | polymarket-india | 12 | 370 | 1k | 2.15M | 53.12M | 480k | **10.40M** | $30.96 |
+| fed-fomc-2027-schedule | 8 | 201 | 0k | 975k | 21.49M | 245k | **4.59M** | $11.56 |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 2 | 1049 | 2k | 7.85M | 425.95M | 875k | **56.79M** | $141.96 |
+| (system) · orchestrator · claude-opus-5-5 | 3 | 1118 | 2k | 8.00M | 436.91M | 910k | **58.24M** | $145.58 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -87,20 +88,25 @@ engine, audit and rule work that every later reel reuses.
 | polymarket-india · critic · claude-opus-5-5 | 5 | 66 | 0k | 281k | 2.23M | 73k | **938k** | $3.31 |
 | polymarket-india · general-purpose · claude-opus-5-5 | 1 | 17 | 0k | 123k | 1.64M | 36k | **497k** | $1.66 |
 | polymarket-india · storyteller · claude-opus-5-5 | 1 | 21 | 0k | 83k | 1.24M | 41k | **431k** | $1.48 |
+| fed-fomc-2027-schedule · storyteller · claude-opus-5-5 | 2 | 55 | 0k | 158k | 4.19M | 54k | **887k** | $2.71 |
+| fed-fomc-2027-schedule · orchestrator · claude-opus-5-5 | 1 | 15 | 0k | 9k | 1.72M | 4k | **203k** | $0.47 |
+| fed-fomc-2027-schedule · director · claude-opus-5-5 | 1 | 94 | 0k | 482k | 14.03M | 115k | **2.58M** | $7.51 |
+| fed-fomc-2027-schedule · builder · claude-haiku-5-5 | 2 | 21 | 0k | 175k | 912k | 41k | **517k** | $0.05 |
+| fed-fomc-2027-schedule · critic · claude-sonnet-5-5 | 2 | 16 | 0k | 151k | 630k | 31k | **407k** | $0.81 |
 
 ## Per area (visuals / script / vo / sfx)
 
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| script | 4 | 133 | 0k | 529k | 13.11M | 35k | **2.15M** | $5.96 |
-| system | 5 | 1096 | 2k | 8.03M | 428.68M | 877k | **57.30M** | $143.25 |
-| visuals | 88 | 2093 | 4k | 11.05M | 287.30M | 1.36M | **49.36M** | $134.27 |
+| script | 5 | 182 | 0k | 655k | 17.18M | 85k | **2.96M** | $8.41 |
+| system | 6 | 1165 | 2k | 8.18M | 439.64M | 911k | **58.75M** | $146.86 |
+| visuals | 95 | 2245 | 5k | 11.90M | 304.72M | 1.56M | **53.14M** | $143.38 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
 ## Per model
 
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** | $0.09 |
-| claude-opus-5-5 | 78 | 3151 | 7k | 18.25M | 728.99M | 2.24M | **106.91M** | $281.83 |
-| claude-sonnet-5-5 | 11 | 130 | 0k | 971k | 3.17M | 40k | **1.73M** | $3.47 |
+| claude-haiku-5-5 | 11 | 121 | 0k | 709k | 2.96M | 45k | **1.41M** | $0.14 |
+| claude-opus-5-5 | 83 | 3384 | 7k | 19.04M | 759.90M | 2.45M | **112.03M** | $296.14 |
+| claude-sonnet-5-5 | 13 | 146 | 0k | 1.12M | 3.80M | 72k | **2.14M** | $4.28 |

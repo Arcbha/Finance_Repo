@@ -3,6 +3,16 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · fed-fomc-2027-schedule v1 (storyteller, Phase A — no editor verdict yet)
+- Non-company story: the price beat became the viewer's own index (Nifty 50, 2026 YTD −12.2%, NSE = Yahoo on all
+  12 points) next to the FPI outflow (over ₹3 lakh crore, NSDL via FPJ + Swarajya) — the Fed news is the evidence,
+  the Indian money is the stake. Rupee (no NSE spot source) and Nifty IT (would trigger T13 + a 4th proof) left out.
+- Mechanics learnt: script_check counts the `[hook]` tag as a word — keep the hook sentence ≤ 15 real words;
+  prices.json `figures` values must be numbers (quotes go in a separate key); ~101 words + 16 breaks ≈ 47 s
+  estimated, so ~95 words is the 45 s budget for full-sentence scripts.
+- Head fake that worked on paper: "It sounds like paperwork, but Warsh calls it 'more than some administrative
+  detail.'" — the source's own denial is the BUT; "He's right, because…" turns it to the viewer's money.
+
 ## 2026-10-29 · polymarket-india v5 → editor
 - "So people use a VPN and turn their rupees into USDC." → editor: "So people are now using VPN and turning their
   wallet or capital into US dollars…" — present-continuous, said the way people talk, and jargon explained.

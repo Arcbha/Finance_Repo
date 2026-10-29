@@ -456,3 +456,17 @@ status 400, not the 403 the API actually returns.
 
 **Rule.** `vo.mjs` now retries once at `mp3_44100_128` on an output-format
 refusal (the refused call isn't billed). SFX already use 128 kbps.
+
+---
+
+## E-020 · Studio: shot text placed at x 70 lands off-screen under camera accents
+
+**Symptom.** fed-fomc-2027-schedule: 94 safe-zone hits — heroes at native x 62–70 sat at screen x −27…16;
+the T16 hook check reported "no cut in 2.5–5 s" although the opening photo cut back at 3.9 s.
+
+**Cause.** A reel-local shot laid text out at the safe edge (x 70 / 887) at scale 1, but camera v2 punches
+(+0.06–0.07) and the "So" pull (+0.15) scale about the optical centre (478, 860): x′ = 478 + (x − 478)·s.
+`style_audit.py` counted B-roll starts only, not a B-roll cut back to the shot.
+
+**Rule.** Lay shot text inside x 478 − 428/s … 478 + 429/s for the shot's peak scale s (≈ 110–850 at s 1.14).
+The camera-scale safe-zone check already catches it. T16 now counts every B-roll image start and its `out`.

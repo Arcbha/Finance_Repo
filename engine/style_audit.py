@@ -374,7 +374,7 @@ def audit(slug, video=None):
         check("Subtitle cadence", rate <= T.get("max_reveals_per_s", 1.6), f"{rate:.2f} reveals/s ({reveals} over {tl['voiceEnd']:.1f}s)",
               f"≤ {T.get('max_reveals_per_s', 1.6)} reveals/s — sense groups, not word by word (T12)")
     # hook (T16, studio/HOOKS.md): frame 0 already moving (a stage move from ≤ 0.4 s, or the first shot's figure
-    # counting from ≤ 0.4 s), and a pattern interrupt — a shot change or a B-roll start — between 2.5 and 5 s
+    # counting from ≤ 0.4 s), and a pattern interrupt — a shot change, a B-roll start or a B-roll cut back — between 2.5 and 5 s
     first = tl["shots"][0]["at"] if tl["shots"] else {}
     moving = any(m["kind"] != "step" and m["at"] <= 0.4 for m in mv) or any(isinstance(v, (int, float)) and k != "in" and v <= 0.4 for k, v in first.items())
     if not moving:                         # a shot's own camera keys or a line drawing from frame 0: measure the pixels
@@ -386,7 +386,7 @@ def audit(slug, video=None):
         if mp4.exists():
             a_, b_ = gray(0.04), gray(0.4)
             moving = a_ is not None and b_ is not None and float(np.abs(a_ - b_).mean()) > 1.2
-    inter = [x for x in [s_["at"]["in"] for s_ in tl["shots"][1:]] + [b["at"][0] for b in tl.get("broll", [])] if 2.5 <= x <= 5.0]
+    inter = [x for x in [s_["at"]["in"] for s_ in tl["shots"][1:]] + [t for b in tl.get("broll", []) for t in list(b["at"]) + [b.get("out")] if t is not None] if 2.5 <= x <= 5.0]
     check("Hook", moving and bool(inter), ("moving from frame 0" if moving else "static open") + " · " + (f"re-hook at {min(inter):.2f}s" if inter else "no cut/B-roll in 2.5–5 s"),
           "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)")
     # signature shot (T9, editor 2026-10-22): the reel's own signature returns — ≥2 appearances, not back to back, 4–9 s in all
