@@ -29,8 +29,8 @@
   },
   {
    "check": "Longest gap between content events",
-   "pass": false,
-   "observed": "1.65s (from 2.32s)",
+   "pass": true,
+   "observed": "1.46s (from 21.90s)",
    "target": "≤ 1.5s"
   },
   {
@@ -60,13 +60,13 @@
   {
    "check": "Safe zone (camera scale)",
    "pass": false,
-   "observed": "94 hit(s), first 5.5s: 'FED VOTES' past the right edge",
+   "observed": "88 hit(s), first 5.5s: 'FED VOTES' past the right edge",
    "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
   },
   {
    "check": "B-roll share",
    "pass": true,
-   "observed": "23% (11.2s of 47.995s)",
+   "observed": "23% (11.1s of 48.254s)",
    "target": "20–28% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)"
   },
   {
@@ -90,13 +90,13 @@
   {
    "check": "Subtitle cadence",
    "pass": true,
-   "observed": "0.90 reveals/s (43 over 47.6s)",
+   "observed": "0.88 reveals/s (42 over 47.9s)",
    "target": "≤ 1.6 reveals/s — sense groups, not word by word (T12)"
   },
   {
    "check": "Hook",
-   "pass": false,
-   "observed": "moving from frame 0 · no cut/B-roll in 2.5–5 s",
+   "pass": true,
+   "observed": "moving from frame 0 · re-hook at 3.92s",
    "target": "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)"
   },
   {
@@ -138,13 +138,13 @@
   {
    "check": "Signature is a set piece",
    "pass": true,
-   "observed": "signature cinema 4.36 (reel 3.59)",
+   "observed": "signature cinema 4.22 (reel 3.59)",
    "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
    "check": "Creativity (no stagnation)",
    "pass": true,
-   "observed": "81% of the runtime in shots written for this reel · stale cards: none",
+   "observed": "73% of the runtime in shots written for this reel · stale cards: none",
    "target": "≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels"
   },
   {
@@ -162,8 +162,8 @@
   },
   {
    "check": "Length",
-   "pass": true,
-   "observed": "47.995s (voice end + 0.37s; video 48.0s)",
+   "pass": false,
+   "observed": "48.254s (voice end + 0.37s; video 48.0s)",
    "target": "voice end + ≤ 1.8s"
   },
   {

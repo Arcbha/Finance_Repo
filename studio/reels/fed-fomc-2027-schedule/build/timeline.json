@@ -92,12 +92,10 @@
   {
    "kind": "step",
    "at": 3.923,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "amt": 0,
+   "lvl": 0,
    "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
+   "ease": 0.45
   },
   {
    "kind": "step",
@@ -214,7 +212,7 @@
   {
    "kind": "pull",
    "at": 40.55,
-   "amt": 0.15,
+   "amt": 0.1,
    "dur": 1.4,
    "from": 40.25
   },
@@ -251,11 +249,13 @@
    "at": [
     0.0
    ],
-   "out": 4.2,
+   "out": 3.923,
    "images": [
     "assets/photo-warsh-presser.jpg"
    ],
-   "tone": "color"
+   "tone": "color",
+   "name": "Kevin Warsh",
+   "role": "Fed Chair · 28 Oct"
   },
   {
    "kind": "full",
@@ -269,7 +269,7 @@
    "tone": "color",
    "name": "Kevin Warsh",
    "role": "Fed Chair",
-   "focus": "76% 30%"
+   "focus": "92% 30%"
   },
   {
    "kind": "full",
@@ -362,11 +362,11 @@
     ]
    },
    "at": {
-    "in": 5.875,
-    "votes": 3.0,
-    "move": 4.0,
-    "your": 4.5,
-    "sip": 5.0
+    "in": 3.923,
+    "votes": 4.441,
+    "move": 4.893,
+    "your": 5.483,
+    "sip": 5.875
    }
   },
   {
@@ -445,10 +445,7 @@
      800,
      88
     ],
-    "tags": [
-     "FOMC 2027",
-     "29 Oct"
-    ],
+    "tags": [],
     "source": "Mint · 29 Oct 2026",
     "imageW": 1080,
     "imageH": 750,
