@@ -187,7 +187,7 @@ class Ctx:
 
     def used_elsewhere(self, ph):
         for e in self.ledger["entries"]:
-            if e["slug"] != self.slug and e.get("kind") == "photo" and hamming(e["phash"], ph) <= PHASH_SAME:
+            if e["slug"] != self.slug and e.get("kind") == "photo" and e.get("phash") and hamming(e["phash"], ph) <= PHASH_SAME:
                 return e
         return None
 
@@ -512,7 +512,7 @@ def main():
     contact(c)
     # ledger: photos this reel uses can't be another reel's hero
     c.ledger["entries"] = [e for e in c.ledger["entries"] if e["slug"] != a.slug] + \
-        [{"slug": a.slug, "file": s["file"], "kind": "photo", "phash": s["phash"], "source": s["source_url"]} for s in c.sources if s["kind"] == "photo"]
+        [{"slug": a.slug, "file": s["file"], "kind": "photo", "phash": s["phash"], "source": s["source_url"]} for s in c.sources if s["kind"] == "photo" and s.get("phash")]
     LEDGER.write_text(json.dumps(c.ledger, indent=1) + "\n")
     print(f"→ {(c.dir / 'contact.jpg').relative_to(ROOT)} · {len(c.sources)} files · {len(c.fails)} failed")
     if c.fails:

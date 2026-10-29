@@ -51,6 +51,8 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 - T18 End card and name tags read on any world (ai-credit-spreads, 2026-10-23: "fix the tagline and name tags"). Dark themes (`endField: canvas`, e.g. noir) keep the end card in the reel's world with a soft falloff behind the wordmark; B-roll name tags sit in the upper third on a scrim, and drop the name (keep the role) while the caption already says it. Engine does it under camera v2.
 
+- T19 Scripts by the house skill (editor, 2026-10-29: "the script is still off … create your own video script skill … so that we bring further for analysis and keep improving … not make AI slop … only Insta Reels of 30–60 secs and TikTok-level concepts"). `.claude/skills/reel-script/SKILL.md`: brief (STAKE / QUESTION / ANGLE / AUDIENCE / CTA), 3 hook options, HOOK → RE-HOOK → PROOF → TURN → PAYOFF → one CTA, an AV VIDEO|AUDIO table, banned slop phrases, a self-score. Feedback → `studio/script-lab.md`.
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)
@@ -83,7 +85,7 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - F23 Every reel has a HeadlineProof shot (a real article crop with the highlight drawn on the spoken words). `[+3: G, S, vodafone-idea-q2]`
 - F24 Price beats are verdicts: compare against the benchmark and say stock move vs market move. `[+3: G, S, vodafone-idea-q2]`
 - F25 Close with blue sweep → wordmark → Follow tap in ≤1.6s. `[+2: G, S]`
-- F26 Length is what the story needs, 22–32s. Voice end + ≤1.8s. `[+2: G, S]`
+- F26 Length 30–60 s (editor, 2026-10-29: "we need only Insta Reels of 30–60 secs and TikTok-level concepts"; was 22–32 s). Voice end + ≤1.8s. Scripts follow `.claude/skills/reel-script/SKILL.md` (T19).
 
 ## Provisional — 1 confirmation (needs a second reel to firm up)
 - V1 Cursor appears only where a person would really tap (search send, toggle, Follow). Press 0.82 for 0.12s, ripple 0.45s. `[+1: G]`

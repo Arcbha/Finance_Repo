@@ -1,0 +1,106 @@
+---
+name: reel-script
+description: Write the script for a Rupee Mechanics reel — a 30–60 s Instagram Reel / TikTok on Indian markets news for retail investors. Stakes-first, spoken, AV two-column (VIDEO | AUDIO) plus the engine's narration block; no AI slop. Use for every studio reel script (director Phase A), every script rewrite, and when the editor asks for a script.
+---
+
+# Reel Script — Rupee Mechanics house skill (v1, 2026-10-29)
+
+Built from three script skills the editor shared (youtube-script-writer, Video Script Writing, video-script) and
+cut down to what we make: **Instagram Reels / TikTok, 30–60 s, finance news for Indian retail investors.**
+Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-lab.md`; this file improves from it.
+
+## Core principles
+1. **Every second earns the next.** If a line gives the viewer no reason to watch the next one, cut it.
+2. **Their money, not the news.** The headline is evidence. The reel is about the viewer's stake (T15, HOOKS.md).
+3. **Spoken, not written.** Read it aloud. Contractions, fragments, Indian English, numbers the way people say them.
+4. **Every beat says what is seen AND heard.** The AV table leaves nothing to guess for the director or the editor.
+5. **Quotes are the source's words** — a minister's line is quoted as said ("players are victims, won't be penalised"), never sharpened.
+6. **Facts are sacred.** Every spoken or on-screen number has two sources (P6). No buy/sell calls — we're not a
+   SEBI-registered adviser; questions, consequences and views attributed by name only.
+
+## Format math (30–60 s)
+| | target |
+|---|---|
+| Length | 30–60 s spoken (sweet spot 35–45 s) |
+| Words | 75–150 spoken words (our voice ≈ 2.5 words/s incl. breaks) |
+| Hook window | the stake lands in the first 1–2 s, readable muted |
+| Visual change | every 2–3 s (one AV row ≈ one beat) |
+| Re-hook | a twist line at 3–5 s, a new "why keep watching" every 8–10 s |
+| Ideas | ONE story, 2–3 proof points (never 4 — the 4th fact is the swipe point), ONE CTA |
+
+## Step 1 — Brief (write it at the top of script.md; no approval stop)
+```
+STAKE: <what the viewer could gain, lose or miss — in their money>
+QUESTION: <the one question the reel answers>
+ANGLE: FOMO | fear | thriller | advice-question | contrast | explainer-with-stakes
+AUDIENCE: <who exactly — e.g. "a 28-year-old with a Nifty SIP who's heard of Polymarket">
+CTA: <the one thing they do after — comment a stance, save, follow for X>
+```
+Find the stake by asking of the screenshot: who wins, who loses, what does a retail investor do differently tomorrow?
+
+## Step 2 — Hook (0–2 s). Pick one formula, write 3 options, keep the strongest
+| formula | shape | finance example (good) |
+|---|---|---|
+| Direct question to their money | "Own X? Then Y." | "Own a Nifty fund? A strait in Iran just moved it." |
+| Bold specific claim | number + consequence | "₹23,649 crore. That's what the government just forgave one telecom." |
+| Contrast / contradiction | A, but B | "Profit up 206%. Stock below its IPO price." |
+| Thriller / countdown | a line, a date, a clock | "3 November. One vote decides your oil bill." |
+| Pattern interrupt (visual + line) | something unexpected on screen | phone screen locks on "Blocked in India" + "Your bet didn't leave India. Your money did." |
+Rules: ≤ 8 words for the first spoken sentence; it must work with zero context; it must match the first frame.
+Never open on "Company + number + verb" ("Varmora's profit jumped 206%") — that's a slide title.
+
+## Step 3 — Shape (30–60 s)
+```
+HOOK        0–2 s    the stake, as a question / claim / contrast (on screen, muted-readable)
+RE-HOOK     3–5 s    the twist that makes it worse / stranger ("But…", "Here's the part nobody's saying")
+PROOF       5–30 s   2–3 beats — each a fact that answers or sharpens the QUESTION, each with its own visual
+                     (open loop: tease the answer — "and the real risk isn't the ban")
+TURN        ~70 %    the attributed view or the reveal that decides it ("KC Securities says…", "Kalshi did")
+PAYOFF      last 5 s answer the opening question honestly, or hand the decision back — with the one level/date to watch
+CTA         last 2 s ONE ask: "Would you still use it? Comment yes or no." / "Follow before the 3 Nov vote."
+```
+Pattern interrupt every 8–10 s in the words too: a question, a short punch line after a long one, a number that flips.
+
+## Step 4 — Write the AV script (in script.md, section `## AV script`)
+One row = one beat (shot or thought changes). Two columns, nothing ambiguous:
+| VIDEO | AUDIO |
+|---|---|
+| What's on screen; burned-in text in quotes; sync phrases ("on 'dark' …") | `**VO:** "exact words"` · or `*Silent ~0.5 s*` · or `**SFX:** …` |
+- AUDIO is only a VO line, an explicit silence with duration, or SFX. Never "continues" / "same as above".
+- A visual change mid-line goes in the VIDEO cell of the same row with a sync phrase — never split a VO line.
+- Every number, punchline and the CTA appears as burned-in text (Reels are watched muted).
+- The VIDEO column states the shot idea, not styling — the director's shot list does the look (T17).
+
+## Step 5 — Engine narration (section `## Narration`, what the VO and compile read)
+`[hook] [context] [proof] [turn] [sowhat] [end]` beats; `<break time="Xs" />` (0.15–0.25 before a number, 0.3–0.45
+between clauses, 0.6–0.8 between beats, ≤ 1.2, never two equal in a row); one `*emphasis*` per clause on the feeling
+word; aliases `{₹3,600 Cr|3,600 crore}`, `{69A|sixty-nine A}`. The narration is the AUDIO column, word for word.
+
+## Anti-slop — banned (script_check fails on the phrases)
+Phrases: "in a world where", "here's the thing", "let's dive in", "dive deep", "buckle up", "game-changer",
+"game changer", "the catch?", "but wait", "it's not just", "not just X, but Y", "at the end of the day", "make no
+mistake", "the stakes have never been higher", "landscape", "navigate", "unlock", "delve", "in today's", "brace
+yourself", "here's why it matters", "the plot thickens", "you won't believe", "smash that like".
+Patterns to avoid: three-item lists for rhythm only; "It's not X. It's Y." more than once; rhetorical question after
+every line; adjectives instead of numbers ("massive", "huge", "staggering"); vague actors ("experts say") — name them;
+explaining the visual metaphor (T8); restating the headline; ending on a summary instead of the question.
+Slop test: if a line could appear in any finance reel about any company, rewrite it with this story's noun and number.
+
+## Step 6 — Self-score before handing over (write the table into notes.md)
+| criterion | 1–5 |
+|---|---|
+| Hook: would a muted thumb stop in 1 s? | |
+| Stake: is it the viewer's money, said plainly? | |
+| Specific: every line has this story's noun or number | |
+| Flow: each line earns the next (no swappable lines) | |
+| Spoken: reads aloud without stumbling | |
+| Slop-free | |
+| Payoff closes the QUESTION | |
+| One natural CTA | |
+Anything under 4 → rewrite that part before `script_check`. Mechanical checks: `python3 engine/script_check.py <slug>`
+(stakes lines, CTA line, first sentence ≤ 8 words, 30–60 s, 75–150 words, AV rows ≥ 1 per 3 s, banned phrases, no
+buy/sell calls, two-source numbers).
+
+## Step 7 — Learn
+After the editor reacts, add a dated entry to `studio/script-lab.md`: the line they disliked, what they wanted,
+the rule it implies. When a rule repeats twice, move it into this skill (bump the version line).

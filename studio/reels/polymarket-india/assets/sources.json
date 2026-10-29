@@ -156,6 +156,70 @@
    "author": "gsurya (Flickr) — Wankhede, IPL CSK vs MI, 2015",
    "sha256": "2dd9600a7e6b4de9adac899abea189e0f30648c328f37164461a91c30f67901d",
    "fetched": "2026-10-23T14:07:41+00:00"
+  },
+  {
+   "file": "photo-ashwini-vaishnaw.jpg",
+   "kind": "photo",
+   "id": "ashwini-vaishnaw",
+   "width": 1920,
+   "height": 2192,
+   "phash": "3ceeeab2330f9e8f",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ashwini_Vaishnaw_addressing_the_Media_after_assuming_charge_as_the_Minister_of_Railways_at_Rail_Bhavan.jpg/1920px-Ashwini_Vaishnaw_addressing_the_Media_after_assuming_charge_as_the_Minister_of_Railways_at_Rail_Bhavan.jpg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Ashwini_Vaishnaw_addressing_the_Media_after_assuming_charge_as_the_Minister_of_Railways_at_Rail_Bhavan.jpg",
+   "origin": "Wikidata P18 of Ashwini_Vaishnaw",
+   "licence": "see file page",
+   "author": "Institution: Ministry of Railways (India)",
+   "cutout": "photo-ashwini-vaishnaw-cutout.png",
+   "mask": "photo-ashwini-vaishnaw-mask.png",
+   "launch": "photo-ashwini-vaishnaw-launch.png",
+   "trim": [
+    0,
+    63,
+    1752,
+    2000
+   ],
+   "launch_pad": 271,
+   "sha256": "a367362b957ae2fd3198a63b7c24a0c3eef12ee4f02553080d21b42a223ad3e9",
+   "fetched": "2026-10-29T07:36:54+00:00"
+  },
+  {
+   "file": "photo-ashwini-vaishnaw-cutout.png",
+   "kind": "photo-cutout",
+   "id": "ashwini-vaishnaw",
+   "derived_from": "photo-ashwini-vaishnaw.jpg",
+   "sha256": "6aa117bf43cef76c1465b6ba3b83abcc0bbea2e41f6f2d63339278270f9968e8",
+   "fetched": "2026-10-29T07:36:54+00:00"
+  },
+  {
+   "file": "photo-ashwini-vaishnaw-mask.png",
+   "kind": "photo-mask",
+   "id": "ashwini-vaishnaw",
+   "derived_from": "photo-ashwini-vaishnaw.jpg",
+   "sha256": "eb8445377d189aa6ba22325de994f780ca4258a68f90f8714e5ec6c545acd2be",
+   "fetched": "2026-10-29T07:36:54+00:00"
+  },
+  {
+   "file": "photo-ashwini-vaishnaw-launch.png",
+   "kind": "photo-launch",
+   "id": "ashwini-vaishnaw",
+   "derived_from": "photo-ashwini-vaishnaw.jpg",
+   "sha256": "ed15e123985d742e086ab3f1049b8310a7f71da1a7c5dcc0fc9d3f286ec394fb",
+   "fetched": "2026-10-29T07:36:54+00:00"
+  },
+  {
+   "file": "photo-kharge.jpg",
+   "kind": "photo",
+   "id": "kharge",
+   "width": 3000,
+   "height": 1687,
+   "phash": "cc0e8232b0a8369e",
+   "source_url": "https://media.assettype.com/deccanherald%2F2024-08%2F450f451e-ae18-4f53-bba2-c057768ff276%2FMinister%20for%20Rural%20Development%2C%20Panchayati%20Raj%20and%20Information%20Technology%2C%20Priyank%20Kharge%20l?w=3000",
+   "page_url": "https://media.assettype.com/deccanherald%2F2024-08%2F450f451e-ae18-4f53-bba2-c057768ff276%2FMinister%20for%20Rural%20Development%2C%20Panchayati%20Raj%20and%20Information%20Technology%2C%20Priyank%20Kharge%20l?w=3000",
+   "origin": "direct: https://media.assettype.com/deccanherald%2F2024-08%2F450f451e-ae18-4f53-bba2-c057768ff276%2FMinister%20for%20Rural%20Development%2C%20Panchayati%20Raj%20and%20Information%20Technology%2C%20Priyank%20Kharge%20l?w=3000",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "1d99991a3c1c5c89833ded1bc6d93f93cf48c13207170064b92ac016ff9916f3",
+   "fetched": "2026-10-29T07:38:43+00:00"
   }
  ],
  "failed": []

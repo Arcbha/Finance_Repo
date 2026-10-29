@@ -7,6 +7,7 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 - **Visuals first, no VO/SFX** until the editor asks: story → stakes script (auto-checked) → visual preview on free estimated timings → audit + critic (2 loops) → editor watches. Voice (`/reel <slug> voice`, paid — ask once) only after sign-off.
 - **Merge yourself.** Every finished step: PR from the `claude/` branch → merge into `main` via GitHub MCP, no waiting.
 - **Model plan (step 0, running):** Opus director does Phase A + B and its own reel-local shots + photo choice (≤ 60 turns); Sonnet builder or Claude Code renders/audits; Opus critic ×2. Claude Code fixes mechanical/engine bugs itself between loops (cheaper than a director round).
+- **Scripts:** house skill `.claude/skills/reel-script/SKILL.md` (T19, editor 2026-10-29) — Reels/TikTok 30–60 s, brief + 3 hook options + AV table + anti-slop + self-score; every script verdict goes in `studio/script-lab.md`.
 - **Read these specs before any reel (the director does):** `studio/HOOKS.md` (stakes + hook), `studio/NETFLIX.md` (look), `studio/CAMERA.md` (camera + subtitle cadence). PLAYBOOK T9–T18 are the editor's verdicts from 2026-10-22/23.
 - **Credits:** never `npm run vo` without `--estimate`, nothing paid without asking once.
 - Reply style: crisp, plain English, the editor reads on a phone.
@@ -26,7 +27,7 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 | crude-oil-sensex-nifty | visual + **script v2** | v1 PASS | script v2 ("Own a Nifty fund? Down 5%…") not yet re-planned → visuals stale; next: Phase B on v2 |
 | varmora-granito-q2 | visual signed off + **script v2** | PASS / ESC→fixed | script v2 ("Small caps just lost 9%… Time to buy?") → visuals stale; next: Phase B on v2 |
 | ai-credit-spreads | **visual redo final** (noir datacentre, AlarmHall, floorlight) | PASS / PASS | cinema 1.39 → 3.24; end card + tags fixed; voice when asked |
-| polymarket-india | **visual final** (violet stadium night, FloodlitBowl, sodium title subtitle) | PASS / ESC→fixed | cinema 2.90; Coplan cameo photo has a small photographer behind; fans photo screen shows a 2015 score; voice when asked |
+| polymarket-india | **v3 visual** — script by the reel-script skill (43 s, CTA poll) | PASS / ESC→fixed | hook "Your cricket bet still goes through. That's the problem."; ServiceTunnel + StandsPoll new; Vaishnaw photo has a Modi poster at the edge; awaiting the editor's script verdict |
 
 ## Cost (list price, studio/TOKENS.md)
 Recent reels: vodafone $8.2 · crude $8.3 · varmora $11.9 · ai-credit $14.2 (incl. redo) · polymarket $17.7. Director is ⅔ of every reel. Lesson: a resumed director at 200k+ context costs ~$2–3 per fix round — for later rounds spawn a fresh director with a tight brief, and let Claude Code do mechanical fixes (anchors, layout, colours) itself. `studio/BRIEF.md` (one-page digest for the director) still not built.
