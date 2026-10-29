@@ -54,7 +54,7 @@ SEBI: no buy/sell calls — questions, consequences, analyst views attributed by
 4. **Techniques.** Pick 2–3 techniques from at most 2 cards that fit this story. Write in `notes.md` which, why, and which PLAYBOOK rules they lean on.
 5. **Script.** `studio/reels/<slug>/script.md`, in the same format as `reels/*/script.md` (`Status: draft`, a `## Narration` section with `[hook] [context] [price] [sowhat]` beats).
    - Rules (AGENTS.md "Script rules"): short declarative fragments, numbers over adjectives, third-person reportage; `<break>` tags varied, never two equal in a row, max 1.2 s; one `*accent*`/`*^gain*`/`*_loss*` per clause; pronunciation aliases `{₹3,600 Cr|3,600 crore rupees}`.
-   - Length: 22–32 s spoken (≈ 65–95 words). The hardest figure comes in the first sentence.
+   - Length: 30–60 s spoken (75–150 words; sweet spot 35–45 s) — Instagram Reels / TikTok. Write the script with the house skill `.claude/skills/reel-script/SKILL.md` (read it once): brief lines, hook options, AV script table, narration, self-score in notes.md.
    - Write each line so it can own one shot. Plan which shot each line gets; that plan goes in `notes.md`.
 6. **Assets.** `studio/reels/<slug>/assets.json`: `{"article": url, "logos": [...], "photos": [{"id","query"|"person"|"url","cutout"}]}`. Choose real, fresh visuals: the company mark, a counterparty mark, a person or a product. Never reuse another reel's hero.
 7. **Return** (the orchestrator runs `engine/script_check.py` next; there is no editor approval): the narration block, one line per unsourced or uncertain item **with the assumption you made**, and the planned shot per line. Every number the voice says must be in prices.json or listed with its source in notes.md. Don't run VO and don't write the shot list.
@@ -62,7 +62,7 @@ SEBI: no buy/sell calls — questions, consequences, analyst views attributed by
 ## Phase B — shot list
 Two variants, named by the caller:
 - **visual** (default, free): `timings.json` has `"source": "estimate"` (from `npm run vo -- <slug> --studio --estimate`). No voiceCut. If a line is weak, say so in `notes.md` and let the editor cut it from the script. Compile with `python3 engine/compile.py <slug>`. The preview it feeds is stamped as estimated.
-- **voice** (later, after the paid take): `timings.json` has `"source": "elevenlabs"`. Re-anchor the existing shot list on the real words, then **voiceCut**: cut weak lines rather than pad, keeping `[[rawStart, rawEnd], …]` segments so the kept voice is 22–32 s and every kept line carries a shot or a figure. Record cuts in `notes.md`. Compile with `--final`.
+- **voice** (later, after the paid take): `timings.json` has `"source": "elevenlabs"`. Re-anchor the existing shot list on the real words, then **voiceCut**: cut weak lines rather than pad, keeping `[[rawStart, rawEnd], …]` segments so the kept voice is 30–60 s and every kept line carries a shot or a figure. Record cuts in `notes.md`. Compile with `--final`.
 
 1. Read `studio/reels/<slug>/timings.json` and `captions.json`.
 2. Every anchor must resolve to the **intended** word. Short words (a, the, on, in) repeat, so anchor on a distinctive word with an offset (`word:payout-0.5`), or use `#n`. After compiling, check each shot's `at.in` in `build/timeline.json` is in spoken order and in the right sentence.

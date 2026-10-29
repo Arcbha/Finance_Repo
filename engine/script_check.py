@@ -6,13 +6,15 @@
 Checks (needs script.md, prices.json and estimated or real timings.json):
   structure   script.md has a ## Narration with [hook] … beats; Status is draft/approved/locked
   breaks      no break > 1.2 s, never two equal breaks in a row
-  length      spoken voice 22–32 s (timings.json voiceEnd − voiceOffset)
+  length      spoken voice 30–60 s (timings.json voiceEnd − voiceOffset) — Instagram Reels / TikTok (editor, 2026-10-29)
   data        prices.json passes the two-source rules (series checks agree ≤0.1 %, every figure has ≥2 sources)
   numbers     every number the voice says is backed: a prices/figures value or close, a computed % move,
               or listed with a source in notes.md (dates, lot sizes, years are fine there)
   emphasis    at most one *emphasis* per clause
   stakes      STAKE: and QUESTION: lines above the narration (T15, studio/HOOKS.md); the first spoken sentence ≤ 8 words
               and not a slide title (company + number + verb); no buy/sell calls (SEBI)
+  reel-script .claude/skills/reel-script/SKILL.md: a CTA: line, an ## AV script table (≥ 1 row per 3 s of voice),
+              75–150 spoken words, none of the banned AI-slop phrases
 """
 import json, re, sys
 from pathlib import Path
@@ -52,8 +54,8 @@ def check(slug):
     if tp.exists():
         t = json.loads(tp.read_text())
         dur = t["voiceEnd"] - t.get("voiceOffset", 0)
-        if not 22 <= dur <= 32:
-            fails.append(f"length: voice {dur:.1f}s — target 22–32s")
+        if not 30 <= dur <= 60:
+            fails.append(f"length: voice {dur:.1f}s — target 30–60s (Reels/TikTok)")
         notes.append(f"voice {dur:.1f}s ({t.get('source')})")
     else:
         fails.append("length: no timings.json yet (run npm run vo -- <slug> --studio --estimate)")
@@ -88,6 +90,24 @@ def check(slug):
         fails.append(f"stakes: first spoken sentence has {len(words)} words (≤ 8 — the stake, fast): “{first[:70]}”")
     if re.search(r"\b(you should (buy|sell)|buy now|sell now|must buy|must sell|go buy|book profits now)\b", spoken(body), re.I):
         fails.append("stakes: a buy/sell call — SEBI: questions and attributed views only (studio/HOOKS.md §3)")
+    # reel-script skill (editor, 2026-10-29): AV script, one CTA, word budget, no AI slop
+    if not re.search(r"^CTA:\s*\S", head, re.M):
+        fails.append("reel-script: a `CTA: …` line above ## Narration (one ask — .claude/skills/reel-script)")
+    av = re.search(r"^## AV script\s*$(.*?)(?=^## |\Z)", sc, re.M | re.S)
+    rows = len([l for l in (av.group(1).splitlines() if av else []) if l.startswith("|") and "VO" in l or (l.startswith("|") and "Silent" in l)])
+    if tp.exists() and rows < (dur / 3.0) - 0.5:
+        fails.append(f"reel-script: ## AV script has {rows} VIDEO|AUDIO beat rows — need ≥ {dur / 3:.0f} (a visual change every 2–3 s)")
+    words = [w for w in re.split(r"\s+", spoken(body).replace("*", "")) if re.search(r"\w", w)]
+    if not 75 <= len(words) <= 150:
+        fails.append(f"reel-script: {len(words)} spoken words — target 75–150 for 30–60 s")
+    SLOP = ["in a world where", "here's the thing", "let's dive in", "dive deep", "buckle up", "game-changer", "game changer",
+            "the catch?", "but wait", "it's not just", "at the end of the day", "make no mistake", "the stakes have never been",
+            "landscape", "navigate", "unlock", "delve", "in today's", "brace yourself", "here's why it matters",
+            "the plot thickens", "you won't believe", "smash that like"]
+    low = spoken(body).lower().replace("’", "'")
+    hit = [x for x in SLOP if x in low]
+    if hit:
+        fails.append(f"reel-script: AI-slop phrase(s): {', '.join(hit)} — rewrite with this story's noun and number")
     unbacked = sorted(n for n in numbers(spoken(BREAK.sub(" ", narr))) if n not in backed)
     if unbacked:
         fails.append(f"numbers: said but not backed by prices.json or notes.md: {', '.join(unbacked)}")
