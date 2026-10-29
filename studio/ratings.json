@@ -16,5 +16,14 @@
     "audit_pass": false,
     "critic_loops": 2,
     "render_s": 229.7
+  },
+  {
+    "slug": "fed-fomc-2027-schedule",
+    "date": "2026-10-29",
+    "published": false,
+    "notes": "What is Warsh's calendar? No context comes and the viewer is lost on what's useful about him; the hook concept wasn't followed, and the end should match/close the initial hook. What 9 Dec is (its context) is also ambiguous — both feel AI slop. Distracting to see 12% in two places: if you show the number bigger, place the text after it so it becomes the subtitle. Each frame should lead to the last frame and add some meaning to the previous one, and the hook loop should close at the final frame. These were not followed here. Don't re-render.",
+    "audit_pass": false,
+    "critic_loops": 2,
+    "render_s": 438.7
   }
 ]

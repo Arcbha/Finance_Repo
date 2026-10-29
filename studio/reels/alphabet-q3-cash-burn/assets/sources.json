@@ -1,0 +1,78 @@
+{
+ "slug": "alphabet-q3-cash-burn",
+ "assets": [
+  {
+   "file": "photo-mayes-aisle.jpg",
+   "kind": "photo",
+   "id": "mayes-aisle",
+   "width": 3000,
+   "height": 2000,
+   "phash": "92d21e929af2d6c6",
+   "source_url": "https://www.gstatic.com/marketing-cms/assets/images/47/f3/1932aaef4ed682de3f6de916c00d/mayes-county-server-aisle.jpg",
+   "page_url": "https://www.google.com/about/datacenters/gallery/",
+   "origin": "direct: https://www.gstatic.com/marketing-cms/assets/images/47/f3/1932aaef4ed682de3f6de916c00d/mayes-county-server-aisle.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "e373767100a6b3973b8659af1829ac6894897767b8281b675361ca6930c79adf",
+   "fetched": "2026-10-29T18:00:11+00:00"
+  },
+  {
+   "file": "photo-council-bluffs-hall.jpg",
+   "kind": "photo",
+   "id": "council-bluffs-hall",
+   "width": 3000,
+   "height": 2000,
+   "phash": "9b9f0fa8e00f8fd3",
+   "source_url": "https://www.gstatic.com/marketing-cms/assets/images/36/ab/712f530a4a14803d85c784ddacdd/council-bluffs-steel-beams.jpg",
+   "page_url": "https://www.google.com/about/datacenters/gallery/",
+   "origin": "direct: https://www.gstatic.com/marketing-cms/assets/images/36/ab/712f530a4a14803d85c784ddacdd/council-bluffs-steel-beams.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "25e52a282a4f529e80555f04d49a9d2b00e9097512f501bf343289c97dd88ac6",
+   "fetched": "2026-10-29T18:00:11+00:00"
+  },
+  {
+   "file": "photo-new-albany-aerial.jpg",
+   "kind": "photo",
+   "id": "new-albany-aerial",
+   "width": 3500,
+   "height": 2621,
+   "phash": "00c91b31eca78768",
+   "source_url": "https://www.gstatic.com/marketing-cms/assets/images/82/2c/3e868fdc4a34a18d28566d72d5c2/aerial-view-of-our-new-albany-data-center-campus-in-central-ohio.jpg",
+   "page_url": "https://www.google.com/about/datacenters/gallery/",
+   "origin": "direct: https://www.gstatic.com/marketing-cms/assets/images/82/2c/3e868fdc4a34a18d28566d72d5c2/aerial-view-of-our-new-albany-data-center-campus-in-central-ohio.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "9eb0c4b6197e9e12a0c84996f20b1f9b11011b67c9a491f4bf5a11bbc73a0458",
+   "fetched": "2026-10-29T18:00:12+00:00"
+  },
+  {
+   "file": "headline.png",
+   "kind": "headline",
+   "width": 1108,
+   "height": 330,
+   "source_url": "https://fortune.com/2026/10/28/alphabet-google-stock-drops-cloud-revenue-doubles-free-cash-flow-negative/",
+   "title": "Alphabet’s Google Cloud revenue doubles to $31 billion as cash flow stays deep red",
+   "highlight": [
+    48,
+    48,
+    798,
+    86
+   ],
+   "licence": "screenshot of the cited article (editorial use)",
+   "sha256": "152b03356ea6c1b351ca773f29867f29896b2e09f4eeed86a2007714518f2ba6",
+   "fetched": "2026-10-29T18:00:31+00:00"
+  },
+  {
+   "file": "logo-google.svg",
+   "kind": "logo",
+   "name": "Google",
+   "format": "svg",
+   "source_url": "https://www.gstatic.com/images/branding/googlelogo/svg/googlelogo_light_clr_74x24px.svg",
+   "page_url": "https://www.google.com/",
+   "licence": "trademark — editorial use",
+   "note": "fetched by hand: Wikimedia/Wikidata rate-limits this machine (HTTP 429), so assets.py's logo path can't run"
+  }
+ ],
+ "failed": []
+}

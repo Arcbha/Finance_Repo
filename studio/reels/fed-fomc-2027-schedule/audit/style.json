@@ -70,6 +70,12 @@
    "target": "each shot line of ≥ 3 words uncovered ≥ max(1.2 s, 0.3 s + words/3.5) (T22)"
   },
   {
+   "check": "One number, one place",
+   "pass": false,
+   "observed": "1 repeat(s), first 31.5s: hero '−12.2%' + caption '12% since January.'",
+   "target": "while a hero figure shows, the caption continues after it (V10)"
+  },
+  {
    "check": "B-roll share",
    "pass": true,
    "observed": "23% (11.1s of 48.254s)",
