@@ -51,5 +51,7 @@
  "max_slide_share": 0.5,
  "min_ground_distance": 25,
  "min_signature_cinema": 2.2,
- "min_hue_distance": 0.35
+ "min_hue_distance": 0.35,
+ "min_text_hold_s": 1.5,
+ "read_words_per_s": 3.5
 }

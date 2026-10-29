@@ -70,6 +70,21 @@ SCAN = """() => {
 }"""
 
 
+TSCAN = """() => {                         // shot text only: no captions, ghost words or B-roll name tags
+  const out = [];
+  const vis = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return 0; o *= +s.opacity; } return o; };
+  for (const el of document.querySelectorAll('#stage *')) {
+    if (el.closest('#ghost,#play,#caps,#broll')) continue;
+    const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!own || vis(el) < 0.6) continue;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > 1920 || r.right < 0 || r.left > 1080 || !r.height) continue;
+    out.push(own);
+  }
+  return out;
+}"""
+
+
 FIGSCAN = """() => {                       // whole-element text (digits may be split into spans), captions excluded
   const out = [];
   for (const el of document.querySelectorAll('#stage *')) {
@@ -82,7 +97,7 @@ FIGSCAN = """() => {                       // whole-element text (digits may be 
 }"""
 
 
-async def dom_scan(reel, times, figure_checks):
+async def dom_scan(reel, times, figure_checks, dense=()):
     from playwright.async_api import async_playwright
     port = render.serve()
     async with async_playwright() as p:
@@ -92,6 +107,10 @@ async def dom_scan(reel, times, figure_checks):
         for t in times:
             await pg.evaluate(f"window.render({t})")
             frames[round(t, 2)] = await pg.evaluate(SCAN)
+        reads = {}
+        for t in dense:
+            await pg.evaluate(f"window.render({t})")
+            reads[round(t, 2)] = await pg.evaluate(TSCAN)
         figs = []
         for fc in figure_checks:
             await pg.evaluate(f"window.render({fc['t'] + 0.15})")
@@ -99,7 +118,7 @@ async def dom_scan(reel, times, figure_checks):
             fc["screen"] = next((x for x in texts if fc["digits"] in x.replace(",", "")), None)
             figs.append(fc)
         await b.close()
-    return events, frames, figs
+    return events, frames, figs, reads
 
 
 # ------------------------------------------------------------------ figures
@@ -203,7 +222,8 @@ def audit(slug, video=None):
     m = ingest.measure(video)
     figs = figure_checks(tl)
     times = sorted(set([round(x * 0.5, 2) for x in range(int(tl["duration"] * 2))]))
-    events, frames, figs = asyncio.run(dom_scan(reel, times, figs))
+    dense = [round(x * 0.1, 2) for x in range(int(tl["duration"] * 10))]
+    events, frames, figs, reads = asyncio.run(dom_scan(reel, times, figs, dense))
 
     rows, ok = [], True
 
@@ -262,6 +282,35 @@ def audit(slug, video=None):
         print("    safe-zone hits:", sorted({(a, b) for _, a, b in hits})[:12])
     check("Safe zone (camera scale)", not hits, f"{len(hits)} hit(s)" + (f", first {hits[0][0]}s: {hits[0][1]!r} past the {hits[0][2]} edge" if hits else " · all shot text inside x 70–887, above the caption band"),
           "shot text inside the safe zone at the camera's real scale, out of the caption band")
+
+    # text holds (T22, polymarket-india: two BigScreen quote cards read for 1.0 s and 0.8 s before a B-roll photo covered
+    # them). Every shot string of ≥ 3 words must stay on screen, uncovered by a full B-roll, for ≥ max(1.5 s, 0.3 s +
+    # words / 3.5) in one run. A string that grows into a longer one (typed on) is judged on the longer one.
+    full = [(b["at"][0] + 0.15, b["out"]) for b in tl.get("broll", []) if b.get("kind", "full") == "full"]
+    seen = {}
+    for t in sorted(reads):
+        if t >= end_in or any(a_ <= t <= b_ for a_, b_ in full):
+            continue
+        for x in set(reads[t]):
+            if len(re.findall(r"[A-Za-z]{2,}", x)) >= 3:
+                seen.setdefault(x, []).append(t)
+    flashes = []
+    for x, ts in seen.items():
+        if any(y != x and y.startswith(x) for y in seen):
+            continue
+        need = max(T.get("min_text_hold_s", 1.5), 0.3 + len(x.split()) / T.get("read_words_per_s", 3.5))
+        runs, a_ = [], ts[0]
+        for p_, q_ in zip(ts, ts[1:] + [None]):
+            if q_ is None or q_ - p_ > 0.25:
+                runs.append((a_, p_ + 0.1)); a_ = q_
+        best = max(runs, key=lambda r: r[1] - r[0])
+        if best[1] - best[0] + 1e-6 < need and best[1] < end_in - 0.15:
+            flashes.append((best[0], x, best[1] - best[0], need))
+    flashes.sort()
+    check("Text holds long enough to read", not flashes, f"{len(flashes)} flash(es)" + (f", first {flashes[0][0]:.1f}s: {flashes[0][1][:40]!r} {flashes[0][2]:.1f}s < {flashes[0][3]:.1f}s" if flashes else " · every shot line readable"),
+          "each shot line of ≥ 3 words uncovered ≥ max(1.5 s, 0.3 s + words/3.5) (T22)")
+    if flashes:
+        print("    text flashes:", [(round(a, 1), t_[:30], round(d, 1)) for a, t_, d, _ in flashes][:8])
 
     # freshness (P11): this reel's shot order vs every other reel's — a re-skin of an earlier reel fails
     import difflib
