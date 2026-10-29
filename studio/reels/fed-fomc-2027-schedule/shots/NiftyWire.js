@@ -27,11 +27,11 @@ E.shot('NiftyWire', ctx => {
     capModes: [[T, N + 0.2, 'dark']],
     build() {
       [, g] = E.fed.canvas(cam);
-      title = E.el(`<div class="abs" style="left:70px;top:300px;font-weight:600;font-size:26px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.84)">NIFTY 50 · 2026</div>`);
-      figEl = E.el(`<div class="abs d" style="left:62px;top:346px;white-space:nowrap;font-weight:300;font-size:200px;color:var(--loss);text-shadow:0 8px 40px rgba(0,0,0,.55)"></div>`);
-      sub = E.el(`<div class="abs" style="left:70px;top:556px;font-weight:450;font-size:30px;color:rgba(var(--onFieldRGB),.66)">since the last close of 2025</div>`);
-      hike = E.el(`<div class="abs" style="left:${Math.min(887 - 280, hx - 140)}px;top:${Y0 - 92}px;width:280px;white-space:nowrap;text-align:center;padding:10px 0;border-radius:999px;background:rgba(214,178,106,.16);border:2px solid rgba(232,198,128,.8);font-weight:600;font-size:22px;letter-spacing:.12em;color:rgb(238,208,146)">${esc(p.hikeLabel)}</div>`);
-      jan = E.el(`<div class="abs" style="left:${X0 - 20}px;top:${pts[0][1] - 70}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:rgba(var(--onFieldRGB),.8)">31 DEC</div>`);
+      title = E.el(`<div class="abs" style="left:112px;top:300px;font-weight:600;font-size:26px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.84)">NIFTY 50 · 2026</div>`);
+      figEl = E.el(`<div class="abs d" style="left:104px;top:346px;white-space:nowrap;font-weight:300;font-size:200px;color:var(--loss);text-shadow:0 8px 40px rgba(0,0,0,.55)"></div>`);
+      sub = E.el(`<div class="abs" style="left:112px;top:556px;font-weight:450;font-size:30px;color:rgba(var(--onFieldRGB),.66)">since the last close of 2025</div>`);
+      hike = E.el(`<div class="abs" style="left:${Math.min(850 - 300, hx - 150)}px;top:${Y0 - 92}px;width:300px;white-space:nowrap;text-align:center;padding:10px 0;border-radius:999px;background:rgba(214,178,106,.16);border:2px solid rgba(232,198,128,.8);font-weight:600;font-size:22px;letter-spacing:.12em;color:rgb(238,208,146)">${esc(p.hikeLabel)}</div>`);
+      jan = E.el(`<div class="abs" style="left:${Math.max(112, X0 - 20)}px;top:${pts[0][1] - 70}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:rgba(var(--onFieldRGB),.8)">31 DEC</div>`);
       cam.append(title, figEl, sub, hike, jan);
     },
     render(t) {
@@ -58,7 +58,7 @@ E.shot('NiftyWire', ctx => {
       }
       // the brass plumb line at the Fed's hike, dropped as the wire passes it
       const hk = eOut(P(t, a + (b - a) * ((hx - X0) / (X1 - X0)) - 0.05, a + (b - a) * ((hx - X0) / (X1 - X0)) + 0.35));
-      if (hk > 0) { g.strokeStyle = `rgba(232,198,128,${.85 * hk})`; g.lineWidth = 3; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(hx, Y0 - 40); g.lineTo(hx, lerp(Y0 - 40, Y1 + 40, hk)); g.stroke(); g.setLineDash([]) }
+      if (hk > 0) { g.strokeStyle = `rgba(232,198,128,${.85 * hk})`; g.lineWidth = 3; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(hx, Y0 - 34); g.lineTo(hx, lerp(Y0 - 34, Y1 + 40, hk)); g.stroke(); g.setLineDash([]) }
       css(hike, { opacity: String(hk), filter: `blur(${(1 - hk) * 8}px)` });
       // "since January": the start point rings
       const jk = eOut(P(t, A('jan') - 0.05, A('jan') + 0.4));

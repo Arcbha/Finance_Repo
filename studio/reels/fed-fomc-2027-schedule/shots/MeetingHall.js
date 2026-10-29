@@ -12,8 +12,8 @@ E.shot('MeetingHall', ctx => {
   const { P, lerp } = E;
   const { props: p, at, cam, layer } = ctx, T = at.in, N = ctx.next ? ctx.next.at.in : T + 4, ret = p.mode === 'return';
   const { hash, glow } = E.fed;
-  const VPX = 540, VPY = 640, LV = [1.0, 1.55, 2.25, 3.1], ZEND = 4.3, ZTILE = 1.32;
-  const panels = p.dates.map((d, i) => ({ ...d, i, X: i % 2 ? 318 : -318, z: LV[i >> 1], aut: p.autumn.includes(i) }));
+  const VPX = 540, VPY = 640, LV = [1.4, 1.9, 2.5, 3.3], ZEND = 4.3, ZTILE = 1.32;
+  const panels = p.dates.map((d, i) => ({ ...d, i, X: i % 2 ? 300 : -300, z: LV[i >> 1], aut: p.autumn.includes(i) }));
   const A = k => at[k] ?? T + 1;
   let g, eyebrow, bracketLbl, tileTxt, yearLbl;
 
@@ -53,15 +53,15 @@ E.shot('MeetingHall', ctx => {
     capModes: [[T, N + 0.2, 'dark']],
     build() {
       [, g] = E.fed.canvas(cam);
-      eyebrow = E.el(`<div class="abs" style="left:70px;width:817px;top:286px;text-align:center;font-weight:600;font-size:26px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.82)">${ret ? 'WARSH’S CALENDAR' : `FOMC · 2027 · ${E.esc(String(p.meetings.value))} MEETINGS`}</div>`);
+      eyebrow = E.el(`<div class="abs" style="left:150px;width:657px;top:286px;text-align:center;font-weight:600;font-size:26px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.82)">${ret ? 'WARSH’S CALENDAR' : `FOMC · 2027 · ${E.esc(String(p.meetings.value))} MEETINGS`}</div>`);
       cam.append(eyebrow);
-      tileTxt = E.el(`<div class="abs" style="left:0;top:0;width:360px;text-align:center"></div>`);
+      tileTxt = E.el(`<div class="abs" style="left:0;top:0;width:320px;text-align:center"></div>`);
       cam.append(tileTxt);
       if (!ret) {
         bracketLbl = E.el(`<div class="abs" style="left:0;top:0;white-space:nowrap;font-weight:600;font-size:24px;letter-spacing:.14em;color:rgb(232,198,128);text-shadow:0 2px 14px rgba(0,0,0,.7)">ONE OF THESE · NOT NAMED YET</div>`);
         cam.append(bracketLbl);
       } else {
-        yearLbl = E.el(`<div class="abs" style="left:70px;width:817px;top:332px;text-align:center;font-weight:450;font-size:30px;letter-spacing:.02em;color:rgba(var(--onFieldRGB),.66)">changes from autumn 2027</div>`);
+        yearLbl = E.el(`<div class="abs" style="left:150px;width:657px;top:332px;text-align:center;font-weight:450;font-size:30px;letter-spacing:.02em;color:rgba(var(--onFieldRGB),.66)">changes from autumn 2027</div>`);
         cam.append(yearLbl);
       }
     },
@@ -81,7 +81,7 @@ E.shot('MeetingHall', ctx => {
       // end wall with the year carved in it
       { const [x, y, s] = proj(0, 0, ZEND, d), w = 1500 * s, h = 1180 * s;
         g.fillStyle = 'rgba(16,32,58,.9)'; g.fillRect(x - w / 2, y + 540 * s - h, w, h);
-        const lit = ret ? E.eOut(P(t, A('year') - 0.1, A('year') + 0.6)) : 0.25;
+        const lit = ret ? E.eOut(P(t, A('year') - 0.1, A('year') + 0.6)) : 0.25 * (1 - 0.85 * E.eOut(P(t, A('wont') - 0.05, A('wont') + 0.4)));   // the carved year steps back while the bracket speaks
         g.font = `300 ${300 * s}px Inter`; g.textAlign = 'center'; g.letterSpacing = `${-9 * s}px`;
         glow(g, x, y - 40 * s, 420 * s, '232,198,128', .28 * lit);
         g.strokeStyle = `rgba(232,198,128,${.22 + .6 * lit})`; g.lineWidth = Math.max(1, 3 * s); g.strokeText('2027', x, y + 60 * s);
@@ -94,13 +94,13 @@ E.shot('MeetingHall', ctx => {
         if (q.zz - d < 0.3) continue;
         if (q.tile) {
           const k = ret ? 1 : E.eOut(P(t, A('vote') - 0.05, A('vote') + 0.45));
-          const [x, yb, s] = proj(0, 400 - (1 - k) * 160, ZTILE, d), w = 360 * s, h = 300 * s;
+          const [x, yb, s] = proj(0, 400 - (1 - k) * 160, ZTILE, d), w = 320 * s, h = 300 * s;
           g.globalAlpha = k;
           slab(t, x, yb, w, h, s, .95, 1, ret ? 0 : 1 - E.P(t, A('rates'), A('rates') + 0.3), []);
           g.globalAlpha = 1;
           const sc = s;
-          E.css(tileTxt, { left: `${x - 180}px`, top: `${yb - h + 84 * sc}px`, opacity: String(k * E.clamp((sc - 0.62) / 0.25)), transform: `scale(${Math.max(1, sc)})`, transformOrigin: '50% 0' });
-          tileTxt.innerHTML = `<div style="font-weight:650;font-size:34px;letter-spacing:.12em;color:rgb(20,24,36)">STRATEGY ONLY</div>
+          E.css(tileTxt, { left: `${x - 160}px`, top: `${yb - h + 84 * sc}px`, opacity: String(k * E.clamp((sc - 0.8) / 0.15)), transform: `scale(${sc})`, transformOrigin: '50% 0' });
+          tileTxt.innerHTML = `<div style="font-weight:650;font-size:29px;letter-spacing:.08em;color:rgb(20,24,36)">STRATEGY ONLY</div>
             <div style="margin-top:14px;font-weight:500;font-size:26px;letter-spacing:.02em;color:rgba(20,24,36,${ret ? 1 : E.eOut(P(t, A('rates') - 0.05, A('rates') + 0.3))})">no rate vote · no statement</div>`;
           continue;
         }
@@ -108,14 +108,14 @@ E.shot('MeetingHall', ctx => {
         const lit = ret ? 1 : 0.12 + 0.88 * E.eOut(P(t, T + 0.15 + q.i * 0.09, T + 0.5 + q.i * 0.09));
         const warm = q.aut ? (ret ? .55 : 0.75 * E.eOut(P(t, A('autumn') - 0.05, A('autumn') + 0.5))) : 0;
         const lamp = q.aut && !ret ? 1 - 0.55 * E.eOut(P(t, A('rates') - 0.05, A('rates') + 0.35)) : 1;
-        slab(t, x, yb, w, h, s, lit, warm, lamp, [[q.m, 650, 46, 128, 1], [q.d, 300, 88, 262, 1], ['RATE VOTE', 600, 22, 320, q.aut && !ret ? lamp : 0.9]]);
+        slab(t, x, yb, w, h, s, lit, warm, lamp, [[q.m, 650, 46, 128, 1], [q.d, 300, 74, 258, 1], ['RATE VOTE', 600, 22, 320, q.aut && !ret ? lamp : 0.9]]);
         if (q.aut) box = box ? [Math.min(box[0], x - w / 2), Math.min(box[1], yb - h), Math.max(box[2], x + w / 2)] : [x - w / 2, yb - h, x + w / 2];
       }
       // the brass bracket over the autumn three — the Fed hasn't said which one
       if (!ret && box) {
         const k = E.eOut(P(t, A('wont') - 0.05, A('wont') + 0.4)), y = box[1] - 26, x0 = box[0] - 8, x1 = box[2] + 8, xm = lerp(x0, x1, k);
         g.strokeStyle = `rgba(232,198,128,${.9 * k})`; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y + 18); g.lineTo(x0, y); g.lineTo(xm, y); if (k > .98) g.lineTo(x1, y + 18); g.stroke();
-        E.css(bracketLbl, { left: `${Math.min(887 - 470, Math.max(70, (x0 + x1) / 2 - 235))}px`, top: `${y - 48}px`, opacity: String(k), filter: `blur(${(1 - k) * 8}px)` });
+        E.css(bracketLbl, { left: `${Math.min(887 - 470, Math.max(70, (x0 + x1) / 2 - 235))}px`, top: `${Math.min(y - 48, 500)}px`, opacity: String(k), filter: `blur(${(1 - k) * 8}px)` });
       }
       E.fed.vignette(g, .6); E.fed.grain(g, t, .04);
       E.blurIn(eyebrow, t, ret ? A('warsh') : A('eight') - 0.05, .32, 0);

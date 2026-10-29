@@ -50,7 +50,7 @@ E.shot('DeskCalendar', ctx => {
       sipPage = pageEl(sipHTML(), 3);
       if (D) { datePage = pageEl(dateHTML(), 2); wrap.append(datePage) }
       wrap.append(sipPage, bind);
-      tab = E.el(`<div class="abs" style="left:${PX + PW - 30}px;top:${PY + 120}px;z-index:4;padding:12px 22px 12px 34px;border-radius:0 12px 12px 0;background:linear-gradient(180deg,rgb(226,190,118),rgb(186,148,78));font-weight:650;font-size:24px;letter-spacing:.12em;color:rgb(30,22,10);box-shadow:0 8px 16px rgba(0,0,0,.4)">FED VOTES</div>`);
+      tab = E.el(`<div class="abs" style="left:${PX + PW - 176}px;top:${PY + 120}px;z-index:4;padding:12px 22px 12px 34px;border-radius:0 12px 12px 0;background:linear-gradient(180deg,rgb(226,190,118),rgb(186,148,78));font-weight:650;font-size:24px;letter-spacing:.12em;color:rgb(30,22,10);box-shadow:0 8px 16px rgba(0,0,0,.4)">FED VOTES</div>`);
       wrap.append(tab);
       cam.append(wrap);
       spark = sipPage.querySelector('.spark');

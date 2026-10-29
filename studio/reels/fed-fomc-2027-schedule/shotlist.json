@@ -23,10 +23,10 @@
  "moves": [
   {"kind": "punch", "at": "word:right", "amt": 0.07},
   {"kind": "punch", "at": "word:since", "amt": 0.06},
-  {"kind": "pull", "at": "word:So", "amt": 0.15, "dur": 1.4}
+  {"kind": "pull", "at": "word:So", "amt": 0.10, "dur": 1.4}
  ],
  "broll": [
-  {"kind": "full", "at": "t:0", "out": "word:and", "images": ["assets/photo-warsh-presser.jpg"], "tone": "color"},
+  {"kind": "full", "at": "t:0", "out": "word:and", "images": ["assets/photo-warsh-presser.jpg"], "tone": "color", "name": "Kevin Warsh", "role": "Fed Chair · 28 Oct"},
   {"kind": "full", "at": "word:Kevin", "out": "word:He's", "images": ["assets/photo-warsh-close.jpg"], "tone": "color", "focus": "92% 30%", "name": "Kevin Warsh", "role": "Fed Chair"},
   {"kind": "full", "at": "word:But#2", "out": "word:October-0.19", "images": ["assets/photo-fed-facade.jpg"], "tone": "duo", "name": "Federal Reserve", "role": "Washington"}
  ],
@@ -37,7 +37,7 @@
     "dates": [{"m": "JAN", "d": "26–27"}, {"m": "MAR", "d": "16–17"}, {"m": "APR", "d": "27–28"}, {"m": "JUN", "d": "8–9"}, {"m": "JUL", "d": "27–28"}, {"m": "SEP", "d": "14–15"}, {"m": "OCT", "d": "26–27"}, {"m": "DEC", "d": "7–8"}]},
    "anchors": {"in": "word:From", "autumn": "word:autumn", "eight": "word:eight", "wont": "word:won't", "vote": "word:vote", "rates": "word:rates"}},
   {"type": "HeadlineProof", "props": {"image": "assets/headline.png", "highlight": [34, 298, 800, 88], "tags": [], "source": "Mint · 29 Oct 2026"},
-   "anchors": {"in": "word:It", "highlight": "word:paperwork"}},
+   "anchors": {"in": "word:It", "tags": "words:sounds,like", "highlight": "word:paperwork"}},
   {"type": "OutflowRiver", "props": {"value": "figures:fpi_outflow_2026_lakh_crore", "rate": "3.75–4.00%", "rateFrom": "3.50–3.75%", "rateDate": "16 SEP"},
    "anchors": {"in": "word:He's", "right": "word:right", "because": "word:because", "funds": "word:foreign", "pulled": "word:pulled", "count": "word:over", "countEnd": "end:rupees", "stocks": "word:Indian", "year": "word:year", "rates": "word:rates", "rose": "word:rose"}},
   {"type": "NiftyWire", "props": {"value": "prices:NIFTY50", "hikeDate": "2026-09-16", "hikeLabel": "FED HIKE · 16 SEP",

@@ -28,16 +28,16 @@ E.shot('OutflowRiver', ctx => {
     build() {
       [, g] = E.fed.canvas(cam);
       const lab = (x, y, txt, extra = '') => E.el(`<div class="abs" style="left:${x}px;top:${y}px;white-space:nowrap;font-weight:600;font-size:24px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.86);text-shadow:0 2px 14px rgba(0,0,0,.8);${extra}">${txt}</div>`);
-      lblSrc = lab(84, 1100, 'INDIAN STOCKS', 'color:rgb(255,206,140)');
-      lblFunds = lab(300, 920, 'FOREIGN FUNDS →');
-      eyebrow = lab(70, 300, 'PULLED OUT IN 2026 · OVER', 'font-size:26px');
-      fig = E.el(`<div class="abs" style="left:66px;top:350px;white-space:nowrap;line-height:1;color:var(--onField);text-shadow:0 6px 40px rgba(0,0,0,.6)">
+      lblSrc = lab(118, 1100, 'INDIAN STOCKS', 'color:rgb(255,206,140)');
+      lblFunds = lab(150, 880, 'FOREIGN FUNDS →');
+      eyebrow = lab(112, 300, 'PULLED OUT IN 2026 · OVER', 'font-size:26px');
+      fig = E.el(`<div class="abs" style="left:106px;top:350px;white-space:nowrap;line-height:1;color:var(--onField);text-shadow:0 6px 40px rgba(0,0,0,.6)">
         <span class="n" style="font-weight:300;font-size:210px;letter-spacing:-.05em"></span><span style="font-weight:450;font-size:64px;letter-spacing:-.02em;margin-left:18px">lakh crore</span></div>`);
-      sub = lab(70, 600, 'NET SELLING BY FOREIGN INVESTORS · NSDL', 'font-size:22px;font-weight:500;letter-spacing:.1em;color:rgba(var(--onFieldRGB),.62)');
-      ratePill = E.el(`<div class="abs" style="left:500px;top:660px;width:387px;box-sizing:border-box;padding:18px 22px;border-radius:22px;background:rgba(14,28,56,.82);border:2px solid rgba(150,195,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.5)">
-        <div style="font-weight:600;font-size:22px;letter-spacing:.14em;color:rgba(var(--onFieldRGB),.7)">US FED RATE · ${esc(p.rateDate)}</div>
-        <div class="from" style="margin-top:8px;font-weight:450;font-size:28px;color:rgba(var(--onFieldRGB),.55);text-decoration:line-through">${esc(p.rateFrom)}</div>
-        <div class="to" style="margin-top:2px;white-space:nowrap;font-weight:600;font-size:42px;letter-spacing:-.02em;color:var(--onField)">↑ ${esc(p.rate)}</div></div>`);
+      sub = lab(112, 600, 'NET SELLING BY FOREIGN INVESTORS · NSDL', 'font-size:20px;font-weight:500;letter-spacing:.1em;color:rgba(var(--onFieldRGB),.62)');
+      ratePill = E.el(`<div class="abs" style="left:478px;top:680px;width:370px;box-sizing:border-box;padding:18px 22px;border-radius:22px;background:rgba(14,28,56,.82);border:2px solid rgba(150,195,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.5)">
+        <div style="white-space:nowrap;font-weight:600;font-size:20px;letter-spacing:.12em;color:rgba(var(--onFieldRGB),.7)">US FED RATE · ${esc(p.rateDate)}</div>
+        <div class="from" style="margin-top:8px;white-space:nowrap;font-weight:450;font-size:28px;color:rgba(var(--onFieldRGB),.55);text-decoration:line-through">${esc(p.rateFrom)}</div>
+        <div class="to" style="margin-top:2px;white-space:nowrap;font-weight:600;font-size:38px;letter-spacing:-.02em;color:var(--onField)">↑ ${esc(p.rate)}</div></div>`);
       cam.append(lblSrc, lblFunds, eyebrow, fig, sub, ratePill);
     },
     render(t) {
