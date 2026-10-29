@@ -312,6 +312,24 @@ def audit(slug, video=None):
     if flashes:
         print("    text flashes:", [(round(a, 1), t_[:30], round(d, 1)) for a, t_, d, _ in flashes][:8])
 
+    # one number, one place (V10, fed-fomc-2027-schedule: hero "−12.2%" under the caption "12% since January" read as
+    # the same figure twice). While a display-size figure is on screen, the caption carries what follows it, never
+    # the figure again — compared on the integer part, so a rounded caption still counts.
+    ints = lambda s: {m.split(".")[0] for m in re.findall(r"\d[\d,]*(?:\.\d+)?", s.replace(",", "")) if len(m.split(".")[0]) >= 2}
+    dupes = []
+    for c in tl["captions"]:
+        nums = ints(re.sub(r"[*_^]", "", c["text"]))
+        if not nums:
+            continue
+        for t in sorted(frames):
+            if c["in"] <= t <= c.get("out", c["in"] + 1.5):
+                hit = next((x["t"] for x in frames[t] if not x["cap"] and x["px"] >= T["display_px"] and x["o"] > 0.5 and nums & ints(x["t"])), None)
+                if hit:
+                    dupes.append((t, hit, c["text"]))
+                    break
+    check("One number, one place", not dupes, f"{len(dupes)} repeat(s)" + (f", first {dupes[0][0]:.1f}s: hero {dupes[0][1]!r} + caption {re.sub(r'[*_^]', '', dupes[0][2])!r}" if dupes else " · no caption repeats an on-screen hero figure"),
+          "while a hero figure shows, the caption continues after it (V10)")
+
     # freshness (P11): this reel's shot order vs every other reel's — a re-skin of an earlier reel fails
     import difflib
     mine = [x["type"] for x in tl["shots"]]
