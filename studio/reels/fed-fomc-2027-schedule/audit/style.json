@@ -1,0 +1,297 @@
+{
+ "slug": "fed-fomc-2027-schedule",
+ "pass": false,
+ "targets": "golden/metrics.json (golden v3)",
+ "checks": [
+  {
+   "check": "Camera pan frames",
+   "pass": true,
+   "observed": "5.7%",
+   "target": "≤ 25% (golden 11%)"
+  },
+  {
+   "check": "Direction reversals",
+   "pass": true,
+   "observed": "0.29/s",
+   "target": "≤ 1.0/s (golden 0.66)"
+  },
+  {
+   "check": "Mean frame-to-frame motion",
+   "pass": true,
+   "observed": 2.06,
+   "target": "2.0–4.0 (golden 2.32)"
+  },
+  {
+   "check": "Hard cuts",
+   "pass": true,
+   "observed": "0",
+   "target": "0"
+  },
+  {
+   "check": "Longest gap between content events",
+   "pass": false,
+   "observed": "1.65s (from 2.32s)",
+   "target": "≤ 1.5s"
+  },
+  {
+   "check": "Fonts",
+   "pass": true,
+   "observed": "Instrument Serif + Inter (captions)",
+   "target": "Inter · captions may add Instrument Serif"
+  },
+  {
+   "check": "Weights",
+   "pass": true,
+   "observed": "max 650",
+   "target": "≤ 650 (no Black/900; ✓-style glyphs exempt)"
+  },
+  {
+   "check": "Minimum text size",
+   "pass": true,
+   "observed": "22px ('PREVIEW · ESTIMATED TIMING')",
+   "target": "≥ 20px on screen"
+  },
+  {
+   "check": "One display size per frame",
+   "pass": true,
+   "observed": "0 frame(s)",
+   "target": "≤ 1 size ≥ 140px"
+  },
+  {
+   "check": "Safe zone (camera scale)",
+   "pass": false,
+   "observed": "94 hit(s), first 5.5s: 'FED VOTES' past the right edge",
+   "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
+  },
+  {
+   "check": "B-roll share",
+   "pass": true,
+   "observed": "23% (11.2s of 47.995s)",
+   "target": "20–28% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)"
+  },
+  {
+   "check": "B-roll photos unique",
+   "pass": true,
+   "observed": "3 photo(s)",
+   "target": "≤ 4 photos, none twice (T9: a mix, not a slideshow)"
+  },
+  {
+   "check": "Photo orientation",
+   "pass": true,
+   "observed": "3 photo(s) upright in pixels, no EXIF rotation",
+   "target": "no EXIF orientation tag ≠ 1 (re-fetch with engine/assets.py, which bakes it, then check contact.jpg)"
+  },
+  {
+   "check": "Camera grammar",
+   "pass": true,
+   "observed": "v2 · 3 accent(s)",
+   "target": "camera v2: one zoom direction per shot, ≤ 4 accents ≥ 5 s apart (studio/CAMERA.md)"
+  },
+  {
+   "check": "Subtitle cadence",
+   "pass": true,
+   "observed": "0.90 reveals/s (43 over 47.6s)",
+   "target": "≤ 1.6 reveals/s — sense groups, not word by word (T12)"
+  },
+  {
+   "check": "Hook",
+   "pass": false,
+   "observed": "moving from frame 0 · no cut/B-roll in 2.5–5 s",
+   "target": "frame 0 in motion (move or count ≤ 0.4 s) + a pattern interrupt at 2.5–5 s (T16)"
+  },
+  {
+   "check": "Signature returns",
+   "pass": true,
+   "observed": "MeetingHall · 2 appearance(s) · 7.2s",
+   "target": "shotlist.signature shown ≥ 2× (not adjacent), 4–9s in all"
+  },
+  {
+   "check": "Signature subtitle",
+   "pass": true,
+   "observed": "85% of cues in the reel's own caption style · chips ×0",
+   "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
+  },
+  {
+   "check": "Novelty",
+   "pass": true,
+   "observed": "fomc-hall, caption-leaf, fed-night, desk-calendar, outflow-river, vote-table, nifty-wire",
+   "target": "≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/"
+  },
+  {
+   "check": "No repeat from the last reel",
+   "pass": true,
+   "observed": "textures/background differ from vodafone-idea-q2",
+   "target": "no texture or background reused from the previous reel"
+  },
+  {
+   "check": "Cinematic (Netflix, not Discovery)",
+   "pass": true,
+   "observed": "cinema 3.59 · depth 123 · colour 0.56 · 2% of seconds are a flat canvas with cards",
+   "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
+  },
+  {
+   "check": "Look differs from the last 3 reels",
+   "pass": true,
+   "observed": "no earlier renders",
+   "target": "each of the last 3 reels: mean colour Δ ≥ 25, or for two dark reels a hue-mix distance ≥ 0.35 (beige after beige, or red-noir after red-noir, reads as one reel)"
+  },
+  {
+   "check": "Signature is a set piece",
+   "pass": true,
+   "observed": "signature cinema 4.36 (reel 3.59)",
+   "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
+  },
+  {
+   "check": "Creativity (no stagnation)",
+   "pass": true,
+   "observed": "81% of the runtime in shots written for this reel · stale cards: none",
+   "target": "≥ 35% own shots, ≤ 2 stock cards that ran in 2 of the last 3 reels"
+  },
+  {
+   "check": "Freshness",
+   "pass": true,
+   "observed": "closest vodafone-idea-q2 0.27 · 5 reel-own shot(s) · 3 B-roll cutaway(s)",
+   "target": "shot order ≤ 0.6 similar to any other reel"
+  },
+  {
+   "check": "Figures = prices.json, spoken = screen",
+   "pass": true,
+   "observed": "0 figures",
+   "target": "all match",
+   "detail": []
+  },
+  {
+   "check": "Length",
+   "pass": true,
+   "observed": "47.995s (voice end + 0.37s; video 48.0s)",
+   "target": "voice end + ≤ 1.8s"
+  },
+  {
+   "check": "Visual comparison",
+   "pass": null,
+   "observed": "audit/style-sheet.jpg",
+   "target": "critic judges: same material? same calm? one subject?"
+  }
+ ],
+ "metrics": {
+  "engine": "ingest v1",
+  "calibration": "fit to golden v3 (pan 11%, reversals 0.66/s, mean motion 2.32, max event gap ≤1.5s) — one reel; /consolidate refits on exemplars",
+  "duration_s": 48.0,
+  "analysed_s": 48.0,
+  "fps": 30.0,
+  "width": 1080,
+  "height": 1920,
+  "aspect": "9:16",
+  "truncated": false,
+  "pan_frames_pct": 5.7,
+  "direction_reversals_per_s": 0.29,
+  "mean_motion": 2.06,
+  "still_frames_pct": 8.8,
+  "hard_cuts": 0,
+  "cut_times_s": [],
+  "avg_shot_s": 48.0,
+  "content_events": 96,
+  "events_per_s": 2.0,
+  "max_gap_between_events_s": 2.03,
+  "median_gap_s": 0.37,
+  "event_times_s": [
+   0.07,
+   0.37,
+   1.37,
+   1.9,
+   2.37,
+   4.0,
+   4.2,
+   4.77,
+   5.73,
+   6.1,
+   6.83,
+   7.1,
+   7.4,
+   7.63,
+   8.03,
+   8.4,
+   9.07,
+   9.5,
+   9.9,
+   10.2,
+   10.63,
+   11.3,
+   11.53,
+   11.97,
+   12.3,
+   13.33,
+   13.7,
+   14.23,
+   15.93,
+   16.3,
+   16.7,
+   18.73,
+   19.27,
+   19.7,
+   20.4,
+   20.6,
+   20.9,
+   21.2,
+   21.57,
+   22.13,
+   22.53,
+   22.9,
+   23.27,
+   23.6,
+   23.9,
+   24.13,
+   24.4,
+   24.77,
+   25.0,
+   25.73,
+   26.27,
+   26.63,
+   27.23,
+   27.5,
+   27.9,
+   28.27,
+   28.67,
+   28.93,
+   30.33,
+   30.7,
+   31.07,
+   31.33,
+   31.7,
+   32.97,
+   33.23,
+   33.83,
+   34.5,
+   34.9,
+   35.67,
+   35.87,
+   36.2,
+   36.67,
+   37.0,
+   37.63,
+   37.9,
+   38.2,
+   38.53,
+   39.13,
+   39.67,
+   40.03,
+   40.47,
+   41.13,
+   41.93,
+   42.2,
+   42.5,
+   42.83,
+   44.13,
+   44.37,
+   44.67,
+   45.5,
+   45.77,
+   46.3,
+   46.53,
+   47.07,
+   47.47,
+   47.77
+  ],
+  "push_in_pct_per_s": 0.36
+ }
+}
