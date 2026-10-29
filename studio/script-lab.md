@@ -3,6 +3,15 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · polymarket-india v4 → editor
+- "Your cricket bet still goes through. That's the problem." → "How does the user get hooked with this line?" A riddle
+  that hides the subject (Polymarket, the ban) doesn't hook a stranger.
+- "So the rupees slip in by VPN, as USDC. Now the good news." → "I don't want this type of sentence framing
+  consisting of short words … that's not how proper reels/YouTubers speak."
+- Rules taken (T21, skill law 7): hook = subject + stake in one full sentence (6–16 words); full spoken sentences
+  (average ≥ 8 words), at most one punch fragment per reel. The v2 skill's "jagged rhythm" had been read as "chop
+  sentences" — rhythm comes from varying full sentences.
+
 ## 2026-10-29 · polymarket-india v3 → v4 (the six storytelling laws, T20)
 - Editor: "the game is made on script and not on edit … tight Netflix-type script, else it's boring" — v3 failed the
   new checks: 0 but/so turns (a fact list linked by "and then"), 17 sentences all 3–8 words (drum machine), no LENS,

@@ -3,7 +3,7 @@ name: reel-script
 description: Write the script for a Rupee Mechanics reel — a 30–60 s Instagram Reel / TikTok on Indian markets news for retail investors. Stakes-first, spoken, AV two-column (VIDEO | AUDIO) plus the engine's narration block; no AI slop. Use for every studio reel script (director Phase A), every script rewrite, and when the editor asks for a script.
 ---
 
-# Reel Script — Rupee Mechanics house skill (v2, 2026-10-29)
+# Reel Script — Rupee Mechanics house skill (v3, 2026-10-29)
 
 Built from three script skills the editor shared (youtube-script-writer, Video Script Writing, video-script) and the
 storytelling talk "How to become a master storyteller" (Callaway — 1B+ short-form views), cut down to what we make: **Instagram Reels / TikTok, 30–60 s, finance news for Indian retail investors.**
@@ -37,8 +37,17 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 5. **Story lens — be a category of one.** Everyone covers the headline (the naked beam). Name the common lens, the less
    common one, and pick the least common lens only we'd take — the money, the incentive, the person who pays. Write it
    in the brief: `LENS: common → ours`.
-6. **Hook — say the plot, show the plot.** The first line is punchy AND tells what the reel is about ("Your cricket bet
-   still goes through. That's the problem." — not "wait till you see this"). And show while you tell: the first frame is
+7. **Speak in full sentences, like a creator talking to camera** (editor, 2026-10-29: "I don't want this type of
+   sentence framing consisting of short words … that's not how proper reels/YouTubers speak"). Subject + verb +
+   object, the way you'd say it out loud: "So people are getting around it with a VPN and paying in USDC instead of
+   rupees." — not "So the rupees slip in by VPN, as USDC." Fragments ("Now the good news." / "Kalshi did.") are
+   telegram-speak: at most ONE punch fragment in a reel, and only right after a long build. Rhythm (law 2) comes from
+   varying full sentences, not from chopping them.
+6. **Hook — say the plot, show the plot.** The first line is punchy AND tells what the reel is about: the subject (the
+   company / the rule / the market) and why it touches the viewer, in plain words a stranger gets in one listen
+   ("India banned Polymarket, but thousands of Indians are still betting on it — and that's a problem for them."). A
+   riddle line that hides the subject ("Your cricket bet still goes through. That's the problem.") is NOT a hook — the
+   viewer can't tell what the reel is about (editor, 2026-10-29: "how does the user get hooked with this line?"). And show while you tell: the first frame is
    a visual that confirms the line before the ear catches up (the strawberry on screen).
 
 ## Every-time checklist (the storyteller ticks these in notes.md before handing over)
@@ -47,7 +56,8 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 - [ ] Beats listed one per line with BUT / THEREFORE between each; zero "and then" links; ≥ 3 "but" turns
 - [ ] Jagged edge: sentence lengths vary (some ≤ 4 words, some 8–12, at least one ≥ 14); never 3 alike in a row
 - [ ] Voice-note test: read it as if to one friend — no headline-speak, no press-release words
-- [ ] Hook names the plot and the first frame shows it (muted-readable by 0.5 s)
+- [ ] Hook names the subject and the viewer's stake in one listen (no riddle line); the first frame shows it
+- [ ] Full spoken sentences — at most one punch fragment (≤ 4 words) in the whole reel
 - [ ] Stakes (T15), ≤ 3 proof beats, quotes in the source's words, two-source facts, no buy/sell call
 - [ ] One CTA that grows from the last line (a stance, a save, a follow — not a generic "follow for more")
 
@@ -77,12 +87,13 @@ Find the stake by asking of the screenshot: who wins, who loses, what does a ret
 | formula | shape | finance example (good) |
 |---|---|---|
 | Direct question to their money | "Own X? Then Y." | "Own a Nifty fund? A strait in Iran just moved it." |
-| Bold specific claim | number + consequence | "₹23,649 crore. That's what the government just forgave one telecom." |
+| Bold specific claim | number + consequence | "The government just wrote off ₹23,649 crore of one telecom's dues — here's who pays." |
 | Contrast / contradiction | A, but B | "Profit up 206%. Stock below its IPO price." |
 | Thriller / countdown | a line, a date, a clock | "3 November. One vote decides your oil bill." |
 | Pattern interrupt (visual + line) | something unexpected on screen | phone screen locks on "Blocked in India" + "Your bet didn't leave India. Your money did." |
-Rules: ≤ 8 words for the first spoken sentence; it names the plot (never an opaque "wait till you see this"); it must
-work with zero context; the first frame SHOWS what it says.
+Rules: the first sentence names the subject (company / rule / market) and the viewer's stake — a full spoken sentence,
+≤ 16 words; never a riddle or an opaque "wait till you see this"; it must work with zero context; the first frame SHOWS
+what it says.
 Never open on "Company + number + verb" ("Varmora's profit jumped 206%") — that's a slide title.
 
 ## Step 3 — Shape (30–60 s)

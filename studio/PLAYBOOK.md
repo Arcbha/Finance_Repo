@@ -55,6 +55,8 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 
 - T20 The six storytelling laws, every financial-news script (editor, 2026-10-29: "every time we do something with financial news we must follow the principles of this video … the game is made on script and not on edit … tight Netflix-type script, else it's boring"). From "How to become a master storyteller": (1) the dance — BUT / THEREFORE between beats, never AND THEN; (2) rhythm — jagged sentence lengths, one long builder; (3) tone — a voice note to one close friend; (4) direction — write the last line first, it loops to line 1; (5) story lens — a category of one; (6) hook — name the plot and show it. Owned by the **storyteller** agent; checklist in `.claude/skills/reel-script/SKILL.md`; `script_check` enforces the mechanics.
 
+- T21 Full spoken sentences, a hook that names the subject (editor, 2026-10-29, on polymarket v4: "How does the user get hooked with this line?" [Your cricket bet still goes through. That's the problem.] · "I don't want this type of sentence framing consisting of short words … that's not how proper reels/YouTubers speak"). The first line says the subject and the viewer's stake in one listen (6–16 words, no riddle); the script talks in full sentences (average ≥ 8 words, at most one ≤ 4-word punch fragment). Skill law 7; script_check enforces.
+
 ## Firm — idea & frame
 - F1 The news is a product demo: a calm, premium interface tells the story. `[+2: G, C]`
 - F2 One subject per frame, with plenty of space around it. `[+2: G, C]` (v1 stacked a card, link and second card at full weight)

@@ -88,8 +88,10 @@ def check(slug):
     body = re.sub(r"^\[\w+\]\s*$", "", BREAK.sub(" ", narr), flags=re.M)
     first = re.split(r"(?<=[.?!])\s", spoken(body).replace("*", "").strip(), maxsplit=1)[0]
     words = [w for w in re.split(r"\s+", first) if w]
-    if len(words) > 8:
-        fails.append(f"stakes: first spoken sentence has {len(words)} words (≤ 8 — the stake, fast): “{first[:70]}”")
+    if len(words) > 16:
+        fails.append(f"stakes: first spoken sentence has {len(words)} words (≤ 16 — name the subject and the stake, fast): “{first[:70]}”")
+    if len(words) < 6:
+        fails.append(f"stakes: first spoken sentence has {len(words)} words — a riddle, not a hook; name the subject and the stake (law 6)")
     if re.search(r"\b(you should (buy|sell)|buy now|sell now|must buy|must sell|go buy|book profits now)\b", spoken(body), re.I):
         fails.append("stakes: a buy/sell call — SEBI: questions and attributed views only (studio/HOOKS.md §3)")
     # reel-script skill (editor, 2026-10-29): AV script, one CTA, word budget, no AI slop
@@ -127,6 +129,11 @@ def check(slug):
         if max(lens) < 12 or runs:
             fails.append(f"story: rhythm — sentence lengths {lens}; need one builder ≥ 12 words and never 3 alike in a row (law 2, jagged edge)"
                          + (f"; flat run starts at sentence {runs[0] + 1}" if runs else ""))
+    frags = [x for x, n in list(zip(sents, lens))[:-1] if n <= 4 and not x.rstrip().endswith("?")]   # the CTA line may be short
+    if len(frags) > 1:
+        fails.append(f"story: {len(frags)} telegram fragments ({'; '.join(f[:30] for f in frags[:4])}) — speak in full sentences, at most one punch fragment (law 7)")
+    if lens and sum(lens) / len(lens) < 8:
+        fails.append(f"story: average sentence {sum(lens) / len(lens):.1f} words — reads choppy; talk in full sentences (≥ 8 on average, law 7)")
     if re.search(r"wait till you see|wait until you see|you won't believe|you're never going to believe|watch this|guess what", (sents[0] if sents else "").lower()):
         fails.append("story: the hook is opaque — name the plot in line one (law 6)")
     unbacked = sorted(n for n in numbers(spoken(BREAK.sub(" ", narr))) if n not in backed)
