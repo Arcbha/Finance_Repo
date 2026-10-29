@@ -3,6 +3,19 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · polymarket-india v4 → v5 (T21 / law 7 applied)
+- Hook now: "India banned Polymarket, but if you still bet on cricket there, your money's on its own." (16 words —
+  subject, who, stake in one sentence; "on its own" is the open loop the last line closes).
+- Every fragment rewritten as a full sentence: "Kalshi did." → "…unlike its rival Kalshi."; "So the rupees slip in by
+  VPN, as USDC." → "So people use a VPN and turn their rupees into USDC."; "Now the good news." folded into the quote line
+  ("The good news is, IT minister Ashwini Vaishnaw says…"); "That's where your money is." folded into Kharge's line.
+  Lengths 16·14·9·11·15·16·11·7·4, 103 words, 44.7 s est.; only the CTA is ≤ 4 words.
+- New lessons: (1) full sentences cost words — v4's 99 words ran 45 s with 15 sentences; v5 needs ~103 words in
+  9 sentences, so the 1 May date beat had to go to stay ≤ 45 s; budget ~105 words when writing in full sentences.
+  (2) A head fake survives the fragment ban by becoming the sentence's frame ("The good news is, <quote>") — keep
+  it before the name so the framing is ours, not the minister's. (3) Fold a punch fragment into the end of the
+  previous builder as an appositive ("…push players offshore, exactly where your money is.") instead of cutting it.
+
 ## 2026-10-29 · polymarket-india v4 → editor
 - "Your cricket bet still goes through. That's the problem." → "How does the user get hooked with this line?" A riddle
   that hides the subject (Polymarket, the ban) doesn't hook a stranger.
