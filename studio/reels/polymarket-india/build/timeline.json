@@ -1,7 +1,7 @@
 {
  "slug": "polymarket-india",
- "duration": 33.621,
- "voiceEnd": 31.921,
+ "duration": 47.613,
+ "voiceEnd": 45.913,
  "timingsSource": "estimate",
  "brand": {
   "wordmark": [
@@ -83,15 +83,25 @@
  "ghosts": [],
  "moves": [
   {
+   "kind": "step",
+   "at": 2.949,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
    "kind": "punch",
-   "at": 0.35,
+   "at": 3.6,
    "amt": 0.06,
    "dur": 0.9,
-   "rel": 4.033
+   "rel": 4.474
   },
   {
    "kind": "step",
-   "at": 4.033,
+   "at": 4.474,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -99,30 +109,7 @@
   },
   {
    "kind": "step",
-   "at": 7.221,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "ease": 0.45
-  },
-  {
-   "kind": "punch",
-   "at": 9.505,
-   "amt": 0.07,
-   "dur": 0.9,
-   "rel": 10.847
-  },
-  {
-   "kind": "step",
-   "at": 10.847,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "ease": 0.45
-  },
-  {
-   "kind": "step",
-   "at": 13.512,
+   "at": 6.413,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -132,7 +119,7 @@
   },
   {
    "kind": "step",
-   "at": 17.334,
+   "at": 8.743,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -142,13 +129,13 @@
   },
   {
    "kind": "whip",
-   "at": 20.943,
+   "at": 10.252,
    "amt": 0.25,
    "dur": 0.0
   },
   {
    "kind": "step",
-   "at": 20.943,
+   "at": 10.252,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -156,7 +143,7 @@
   },
   {
    "kind": "step",
-   "at": 24.29,
+   "at": 13.815,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -166,7 +153,48 @@
   },
   {
    "kind": "step",
-   "at": 25.557,
+   "at": 17.283,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "punch",
+   "at": 18.483,
+   "amt": 0.07,
+   "dur": 0.9,
+   "rel": 19.259
+  },
+  {
+   "kind": "step",
+   "at": 19.259,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 22.342,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 24.409,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 26.04,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -176,7 +204,67 @@
   },
   {
    "kind": "step",
-   "at": 28.104,
+   "at": 27.485,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 28.92,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 30.497,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 32.022,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 33.932,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 35.964,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 37.139,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -184,7 +272,25 @@
   },
   {
    "kind": "step",
-   "at": 29.987,
+   "at": 40.314,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 42.565,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 44.768,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -197,38 +303,39 @@
   {
    "kind": "full",
    "at": [
-    10.847
+    27.385
    ],
-   "out": 13.712,
+   "out": 31.872,
    "images": [
-    "assets/photo-wankhede.jpg"
+    "assets/photo-ashwini-vaishnaw.jpg"
    ],
    "tone": "color",
-   "name": "Wankhede Stadium",
-   "role": "Mumbai"
-  },
-  {
-   "kind": "cameo",
-   "at": [
-    21.043
-   ],
-   "out": 22.466,
-   "images": [
-    "assets/photo-coplan-portrait.jpg"
-   ],
-   "tone": "color",
-   "name": "Shayne Coplan",
-   "role": "Founder & CEO, Polymarket",
-   "side": "right"
+   "name": "Ashwini Vaishnaw",
+   "role": "IT Minister, India"
   },
   {
    "kind": "full",
    "at": [
-    25.407
+    31.922
    ],
-   "out": 28.104,
+   "out": 34.681,
    "images": [
-    "assets/photo-fans.jpg"
+    "assets/photo-kharge.jpg"
+   ],
+   "tone": "color",
+   "name": "Priyank Kharge",
+   "role": "IT Minister, Karnataka"
+  },
+  {
+   "kind": "full",
+   "at": [
+    34.681,
+    35.714
+   ],
+   "out": 37.139,
+   "images": [
+    "assets/photo-fans.jpg",
+    "assets/photo-wankhede.jpg"
    ],
    "tone": "color",
    "name": "IPL crowd",
@@ -239,13 +346,17 @@
   "BreakerPanel",
   "FloodlitBowl",
   "PocketMarket",
-  "RollerShutters"
+  "RollerShutters",
+  "ServiceTunnel",
+  "StandsPoll"
  ],
  "localFiles": [
   "BreakerPanel",
   "FloodlitBowl",
   "PocketMarket",
   "RollerShutters",
+  "ServiceTunnel",
+  "StandsPoll",
   "world"
  ],
  "background": "floodlit-haze",
@@ -279,6 +390,16 @@
    "id": "roller-shutters",
    "kind": "shot",
    "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  },
+  {
+   "id": "service-tunnel",
+   "kind": "shot",
+   "what": "the money route under the stand: a rupee note is knocked back by the bank gate as its grille drops and BARRED slaps across it, then slides into a dark service tunnel whose ribs run inward, the VPN stencil flickers on and a blue USDC coin rolls out of the dark toward camera"
+  },
+  {
+   "id": "stands-poll",
+   "kind": "shot",
+   "what": "CTA as the ground's giant LED screen: the question scans on, YES/NO drop in, and each answer lights its half of the stands as a wave of phone lights"
   }
  ],
  "signature": "FloodlitBowl",
@@ -295,10 +416,90 @@
    },
    "at": {
     "in": 0.0,
-    "market": 0.802,
-    "pay": 1.326,
-    "shut": 2.608,
-    "block": 3.457
+    "market": 1.199,
+    "pay": 2.175,
+    "shut": 3.3,
+    "block": 4.061
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "in": null,
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "India not on its own block list"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "at": {
+    "in": 4.474,
+    "leftOn": 4.966,
+    "leftTag": 7.528,
+    "rightOn": 9.135,
+    "rightShut": 9.593
+   }
+  },
+  {
+   "type": "BreakerPanel",
+   "in": null,
+   "props": {
+    "plate": "Online Gaming Act · India",
+    "breakers": [
+     {
+      "big": "1 May",
+      "small": "Rules in force"
+     },
+     {
+      "big": "Money games",
+      "small": "Banned"
+     },
+     {
+      "big": "Polymarket",
+      "small": "Named by MeitY"
+     },
+     {
+      "big": "69A",
+      "small": "IT Act block"
+     }
+    ]
+   },
+   "at": {
+    "in": 10.252,
+    "trips": [
+     11.686,
+     13.108,
+     14.599,
+     16.237
+    ],
+    "warns": [
+     12.065,
+     13.815,
+     15.322
+    ]
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "in": null,
+   "props": {
+    "phase": "lit",
+    "screen": "polymarket.com"
+   },
+   "at": {
+    "in": 17.283,
+    "board": 17.633,
+    "cut": 18.483,
+    "cuts": [
+     17.633,
+     18.157,
+     18.483,
+     19.0
+    ]
    }
   },
   {
@@ -322,92 +523,30 @@
     "dark": false
    },
    "at": {
-    "in": 4.033,
+    "in": 19.259,
+    "highlight": 19.785,
     "tags": [
-     5.072,
-     5.896
-    ],
-    "highlight": 5.252
-   }
-  },
-  {
-   "type": "FloodlitBowl",
-   "in": null,
-   "props": {
-    "phase": "lit",
-    "screen": "polymarket.com"
-   },
-   "at": {
-    "in": 7.221,
-    "board": 7.746,
-    "cut": 9.505,
-    "cuts": [
-     8.854,
-     9.18,
-     9.505,
-     9.805
+     20.489,
+     21.452
     ]
    }
   },
   {
-   "type": "BreakerPanel",
+   "type": "ServiceTunnel",
    "in": null,
    "props": {
-    "plate": "Online Gaming Act · India",
-    "breakers": [
-     {
-      "big": "1 May",
-      "small": "Rules in force"
-     },
-     {
-      "big": "Money games",
-      "small": "Banned"
-     },
-     {
-      "big": "Polymarket",
-      "small": "Listed by MeitY"
-     },
-     {
-      "big": "69A",
-      "small": "IT Act block"
-     }
-    ]
+    "gate": "Banks · UPI",
+    "barred": "Barred",
+    "tunnel": "VPN",
+    "coin": "USDC"
    },
    "at": {
-    "in": 10.847,
-    "trips": [
-     14.747,
-     16.626,
-     18.125,
-     19.756
-    ],
-    "warns": [
-     15.126,
-     17.334,
-     18.84
-    ]
-   }
-  },
-  {
-   "type": "RollerShutters",
-   "in": null,
-   "props": {
-    "left": {
-     "logo": "assets/logo-polymarket.png",
-     "tape": "Blocked by India",
-     "tag": "India not on its own block list"
-    },
-    "right": {
-     "logo": "assets/logo-kalshi.png",
-     "stencil": "India · restricted"
-    }
-   },
-   "at": {
-    "in": 20.943,
-    "leftOn": 22.666,
-    "leftTag": 23.432,
-    "rightOn": 24.29,
-    "rightShut": 24.748
+    "in": 22.342,
+    "lock": 23.309,
+    "stamp": 23.834,
+    "slip": 24.8,
+    "vpn": 25.511,
+    "coin": 26.365
    }
   },
   {
@@ -419,9 +558,26 @@
     "screenSub": "Live outside India"
    },
    "at": {
-    "in": 28.104,
-    "board": 29.096,
-    "cut": 29.987
+    "in": 37.139,
+    "board": 39.403,
+    "cut": 41.681
+   }
+  },
+  {
+   "type": "StandsPoll",
+   "in": null,
+   "props": {
+    "tag": "Your call",
+    "question": "Keep money on an app India blocked?",
+    "yes": "Yes",
+    "no": "No"
+   },
+   "at": {
+    "in": 42.565,
+    "hit": 43.741,
+    "ask": 44.768,
+    "yes": 45.292,
+    "no": 45.393
    }
   },
   {
@@ -429,24 +585,18 @@
    "in": "sweep",
    "props": {},
    "at": {
-    "in": 31.921
+    "in": 45.913
    }
   }
  ],
  "captions": [
   {
    "in": 0.35,
-   "text": "Bet on cricket offshore?",
-   "out": 2.216,
+   "text": "Your cricket bet still goes *through*.",
+   "out": 2.949,
    "words": [
     {
-     "t": "Bet",
-     "k": "",
-     "sp": true,
-     "at": 0.35
-    },
-    {
-     "t": "on",
+     "t": "Your",
      "k": "",
      "sp": true,
      "at": 0.35
@@ -458,472 +608,750 @@
      "at": 0.35
     },
     {
-     "t": "offshore?",
+     "t": "bet",
      "k": "",
-     "sp": false,
+     "sp": true,
      "at": 0.35
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 1.458
+    },
+    {
+     "t": "goes",
+     "k": "",
+     "sp": true,
+     "at": 1.458
+    },
+    {
+     "t": "through.",
+     "k": "a",
+     "sp": false,
+     "at": 2.175
     }
    ],
    "style": "sodium"
   },
   {
-   "in": 2.216,
-   "text": "India shut another *door*.",
-   "out": 4.283,
+   "in": 2.949,
+   "text": "That's the problem.",
+   "out": 4.574,
+   "words": [
+    {
+     "t": "That's",
+     "k": "",
+     "sp": true,
+     "at": 2.949
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 2.949
+    },
+    {
+     "t": "problem.",
+     "k": "",
+     "sp": false,
+     "at": 2.949
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 4.574,
+   "text": "India blocked Polymarket.",
+   "out": 6.413,
    "words": [
     {
      "t": "India",
      "k": "",
      "sp": true,
-     "at": 2.216
-    },
-    {
-     "t": "shut",
-     "k": "",
-     "sp": true,
-     "at": 2.216
-    },
-    {
-     "t": "another",
-     "k": "",
-     "sp": true,
-     "at": 2.216
-    },
-    {
-     "t": "door.",
-     "k": "a",
-     "sp": false,
-     "at": 3.457
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 4.283,
-   "text": "Polymarket's X account: *withheld* in India.",
-   "out": 7.421,
-   "words": [
-    {
-     "t": "Polymarket's",
-     "k": "",
-     "sp": true,
-     "at": 4.283
-    },
-    {
-     "t": "X",
-     "k": "",
-     "sp": true,
-     "at": 4.283
-    },
-    {
-     "t": "account:",
-     "k": "",
-     "sp": true,
-     "at": 4.283
-    },
-    {
-     "t": "withheld",
-     "k": "a",
-     "sp": true,
-     "at": 5.896
-    },
-    {
-     "t": "in",
-     "k": "",
-     "sp": true,
-     "at": 5.896
-    },
-    {
-     "t": "India.",
-     "k": "",
-     "sp": false,
-     "at": 5.896
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 7.421,
-   "text": "Five months after its site went *dark*.",
-   "out": 10.23,
-   "words": [
-    {
-     "t": "Five",
-     "k": "",
-     "sp": true,
-     "at": 7.421
-    },
-    {
-     "t": "months",
-     "k": "",
-     "sp": true,
-     "at": 7.421
-    },
-    {
-     "t": "after",
-     "k": "",
-     "sp": true,
-     "at": 7.421
-    },
-    {
-     "t": "its",
-     "k": "",
-     "sp": true,
-     "at": 8.596
-    },
-    {
-     "t": "site",
-     "k": "",
-     "sp": true,
-     "at": 8.596
-    },
-    {
-     "t": "went",
-     "k": "",
-     "sp": true,
-     "at": 8.596
-    },
-    {
-     "t": "dark.",
-     "k": "a",
-     "sp": false,
-     "at": 9.505
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 10.23,
-   "text": "Its Indian bets?",
-   "out": 11.472,
-   "words": [
-    {
-     "t": "Its",
-     "k": "",
-     "sp": true,
-     "at": 10.23
-    },
-    {
-     "t": "Indian",
-     "k": "",
-     "sp": true,
-     "at": 10.23
-    },
-    {
-     "t": "bets?",
-     "k": "",
-     "sp": false,
-     "at": 10.23
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 11.472,
-   "text": "Elections and *cricket*.",
-   "out": 13.512,
-   "words": [
-    {
-     "t": "Elections",
-     "k": "",
-     "sp": true,
-     "at": 11.472
-    },
-    {
-     "t": "and",
-     "k": "",
-     "sp": true,
-     "at": 11.472
-    },
-    {
-     "t": "cricket.",
-     "k": "a",
-     "sp": false,
-     "at": 12.388
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 13.512,
-   "text": "Since 1 May, online money games are *banned*.",
-   "out": 17.334,
-   "words": [
-    {
-     "t": "Since",
-     "k": "",
-     "sp": true,
-     "at": 13.512
-    },
-    {
-     "t": "1",
-     "k": "",
-     "sp": true,
-     "at": 13.512
-    },
-    {
-     "t": "May,",
-     "k": "",
-     "sp": true,
-     "at": 13.512
-    },
-    {
-     "t": "online",
-     "k": "",
-     "sp": true,
-     "at": 15.126
-    },
-    {
-     "t": "money",
-     "k": "",
-     "sp": true,
-     "at": 15.126
-    },
-    {
-     "t": "games",
-     "k": "",
-     "sp": true,
-     "at": 15.126
-    },
-    {
-     "t": "are",
-     "k": "",
-     "sp": true,
-     "at": 15.126
-    },
-    {
-     "t": "banned.",
-     "k": "a",
-     "sp": false,
-     "at": 16.626
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 17.334,
-   "text": "MeitY lists Polymarket under Section 69A.",
-   "out": 21.143,
-   "words": [
-    {
-     "t": "MeitY",
-     "k": "",
-     "sp": true,
-     "at": 17.334
-    },
-    {
-     "t": "lists",
-     "k": "",
-     "sp": true,
-     "at": 17.334
-    },
-    {
-     "t": "Polymarket",
-     "k": "",
-     "sp": true,
-     "at": 17.334
-    },
-    {
-     "t": "under",
-     "k": "",
-     "sp": true,
-     "at": 18.84
-    },
-    {
-     "t": "Section",
-     "k": "",
-     "sp": true,
-     "at": 18.84
-    },
-    {
-     "t": "69A.",
-     "k": "",
-     "sp": false,
-     "at": 20.413
-    }
-   ],
-   "style": "sodium"
-  },
-  {
-   "in": 21.143,
-   "text": "But Polymarket never blocked India *itself*.",
-   "out": 24.29,
-   "words": [
-    {
-     "t": "But",
-     "k": "",
-     "sp": true,
-     "at": 21.143
-    },
-    {
-     "t": "Polymarket",
-     "k": "",
-     "sp": true,
-     "at": 21.143
-    },
-    {
-     "t": "never",
-     "k": "",
-     "sp": true,
-     "at": 21.143
+     "at": 4.574
     },
     {
      "t": "blocked",
      "k": "",
      "sp": true,
-     "at": 22.516
+     "at": 4.574
     },
     {
-     "t": "India",
+     "t": "Polymarket.",
      "k": "",
-     "sp": true,
-     "at": 22.516
-    },
-    {
-     "t": "itself.",
-     "k": "a",
      "sp": false,
-     "at": 23.432
+     "at": 4.574
     }
    ],
    "style": "sodium"
   },
   {
-   "in": 24.29,
-   "text": "Kalshi *did*.",
-   "out": 25.557,
+   "in": 6.413,
+   "text": "Polymarket never blocked *India*.",
+   "out": 8.743,
    "words": [
+    {
+     "t": "Polymarket",
+     "k": "",
+     "sp": true,
+     "at": 6.413
+    },
+    {
+     "t": "never",
+     "k": "",
+     "sp": true,
+     "at": 6.413
+    },
+    {
+     "t": "blocked",
+     "k": "",
+     "sp": true,
+     "at": 6.413
+    },
+    {
+     "t": "India.",
+     "k": "a",
+     "sp": false,
+     "at": 8.052
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 8.743,
+   "text": "Rival Kalshi *did*.",
+   "out": 10.452,
+   "words": [
+    {
+     "t": "Rival",
+     "k": "",
+     "sp": true,
+     "at": 8.743
+    },
     {
      "t": "Kalshi",
      "k": "",
      "sp": true,
-     "at": 24.29
+     "at": 8.743
     },
     {
      "t": "did.",
      "k": "a",
      "sp": false,
-     "at": 24.748
+     "at": 9.593
     }
    ],
    "style": "sodium"
   },
   {
-   "in": 25.557,
-   "text": "Users slip in on VPNs and *USDC*.",
-   "out": 28.313,
+   "in": 10.452,
+   "text": "Since 1 May, money games are *banned*.",
+   "out": 13.815,
    "words": [
     {
-     "t": "Users",
+     "t": "Since",
      "k": "",
      "sp": true,
-     "at": 25.557
+     "at": 10.452
     },
     {
-     "t": "slip",
+     "t": "1",
      "k": "",
      "sp": true,
-     "at": 25.557
+     "at": 10.452
+    },
+    {
+     "t": "May,",
+     "k": "",
+     "sp": true,
+     "at": 10.452
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": true,
+     "at": 12.065
+    },
+    {
+     "t": "games",
+     "k": "",
+     "sp": true,
+     "at": 12.065
+    },
+    {
+     "t": "are",
+     "k": "",
+     "sp": true,
+     "at": 12.065
+    },
+    {
+     "t": "banned.",
+     "k": "a",
+     "sp": false,
+     "at": 13.108
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 13.815,
+   "text": "MeitY named Polymarket under Section 69A.",
+   "out": 17.374,
+   "words": [
+    {
+     "t": "MeitY",
+     "k": "",
+     "sp": true,
+     "at": 13.815
+    },
+    {
+     "t": "named",
+     "k": "",
+     "sp": true,
+     "at": 13.815
+    },
+    {
+     "t": "Polymarket",
+     "k": "",
+     "sp": true,
+     "at": 13.815
+    },
+    {
+     "t": "under",
+     "k": "",
+     "sp": true,
+     "at": 15.322
+    },
+    {
+     "t": "Section",
+     "k": "",
+     "sp": true,
+     "at": 15.322
+    },
+    {
+     "t": "69A.",
+     "k": "",
+     "sp": false,
+     "at": 16.894
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 17.374,
+   "text": "The website went *dark* in May.",
+   "out": 19.459,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 17.374
+    },
+    {
+     "t": "website",
+     "k": "",
+     "sp": true,
+     "at": 17.374
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 17.374
+    },
+    {
+     "t": "dark",
+     "k": "a",
+     "sp": true,
+     "at": 18.483
     },
     {
      "t": "in",
      "k": "",
      "sp": true,
-     "at": 25.557
+     "at": 18.483
     },
     {
-     "t": "on",
+     "t": "May.",
+     "k": "",
+     "sp": false,
+     "at": 18.483
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 19.459,
+   "text": "Last week, its X account was *withheld*.",
+   "out": 22.592,
+   "words": [
+    {
+     "t": "Last",
      "k": "",
      "sp": true,
-     "at": 26.466
+     "at": 19.459
     },
     {
-     "t": "VPNs",
+     "t": "week,",
      "k": "",
      "sp": true,
-     "at": 26.466
+     "at": 19.459
     },
     {
-     "t": "and",
+     "t": "its",
      "k": "",
      "sp": true,
-     "at": 26.466
+     "at": 20.23
+    },
+    {
+     "t": "X",
+     "k": "",
+     "sp": true,
+     "at": 20.23
+    },
+    {
+     "t": "account",
+     "k": "",
+     "sp": true,
+     "at": 20.23
+    },
+    {
+     "t": "was",
+     "k": "",
+     "sp": true,
+     "at": 20.23
+    },
+    {
+     "t": "withheld.",
+     "k": "a",
+     "sp": false,
+     "at": 21.452
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 22.592,
+   "text": "Banks can't process bets.",
+   "out": 24.409,
+   "words": [
+    {
+     "t": "Banks",
+     "k": "",
+     "sp": true,
+     "at": 22.592
+    },
+    {
+     "t": "can't",
+     "k": "",
+     "sp": true,
+     "at": 22.592
+    },
+    {
+     "t": "process",
+     "k": "",
+     "sp": true,
+     "at": 22.592
+    },
+    {
+     "t": "bets.",
+     "k": "",
+     "sp": false,
+     "at": 22.592
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 24.409,
+   "text": "Users slip in by VPN,",
+   "out": 26.04,
+   "words": [
+    {
+     "t": "Users",
+     "k": "",
+     "sp": true,
+     "at": 24.409
+    },
+    {
+     "t": "slip",
+     "k": "",
+     "sp": true,
+     "at": 24.409
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 24.409
+    },
+    {
+     "t": "by",
+     "k": "",
+     "sp": true,
+     "at": 25.318
+    },
+    {
+     "t": "VPN,",
+     "k": "",
+     "sp": false,
+     "at": 25.318
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 26.04,
+   "text": "with *USDC*.",
+   "out": 27.485,
+   "words": [
+    {
+     "t": "with",
+     "k": "",
+     "sp": true,
+     "at": 26.04
     },
     {
      "t": "USDC.",
      "k": "a",
      "sp": false,
-     "at": 27.783
+     "at": 26.545
     }
    ],
    "style": "sodium"
   },
   {
-   "in": 28.313,
-   "text": "Money stuck offshore —",
-   "out": 29.987,
+   "in": 27.485,
+   "text": "Ashwini Vaishnaw:",
+   "out": 28.92,
    "words": [
     {
-     "t": "Money",
+     "t": "Ashwini",
      "k": "",
      "sp": true,
-     "at": 28.313
+     "at": 27.485
     },
     {
-     "t": "stuck",
-     "k": "",
-     "sp": true,
-     "at": 28.313
-    },
-    {
-     "t": "offshore",
-     "k": "",
-     "sp": true,
-     "at": 28.313
-    },
-    {
-     "t": "—",
+     "t": "Vaishnaw:",
      "k": "",
      "sp": false,
-     "at": 28.313
+     "at": 27.485
     }
    ],
    "style": "sodium"
   },
   {
-   "in": 29.987,
-   "text": "which Indian rule *protects* it?",
-   "out": 32.321,
+   "in": 28.92,
+   "text": "players are *victims*,",
+   "out": 30.497,
    "words": [
     {
-     "t": "which",
+     "t": "players",
      "k": "",
      "sp": true,
-     "at": 29.987
+     "at": 28.92
+    },
+    {
+     "t": "are",
+     "k": "",
+     "sp": true,
+     "at": 28.92
+    },
+    {
+     "t": "victims,",
+     "k": "a",
+     "sp": false,
+     "at": 29.703
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 30.497,
+   "text": "won't be penalised.",
+   "out": 32.022,
+   "words": [
+    {
+     "t": "won't",
+     "k": "",
+     "sp": true,
+     "at": 30.497
+    },
+    {
+     "t": "be",
+     "k": "",
+     "sp": true,
+     "at": 30.497
+    },
+    {
+     "t": "penalised.",
+     "k": "",
+     "sp": false,
+     "at": 30.497
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 32.022,
+   "text": "Priyank Kharge",
+   "out": 33.154,
+   "words": [
+    {
+     "t": "Priyank",
+     "k": "",
+     "sp": true,
+     "at": 32.022
+    },
+    {
+     "t": "Kharge",
+     "k": "",
+     "sp": false,
+     "at": 32.022
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 33.154,
+   "text": "warned:",
+   "out": 33.932,
+   "words": [
+    {
+     "t": "warned:",
+     "k": "",
+     "sp": false,
+     "at": 33.154
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 33.932,
+   "text": "players will go *offshore*.",
+   "out": 35.964,
+   "words": [
+    {
+     "t": "players",
+     "k": "",
+     "sp": true,
+     "at": 33.932
+    },
+    {
+     "t": "will",
+     "k": "",
+     "sp": true,
+     "at": 33.932
+    },
+    {
+     "t": "go",
+     "k": "",
+     "sp": true,
+     "at": 33.932
+    },
+    {
+     "t": "offshore.",
+     "k": "a",
+     "sp": false,
+     "at": 34.974
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 35.964,
+   "text": "Who protects your money there?",
+   "out": 38.222,
+   "words": [
+    {
+     "t": "Who",
+     "k": "",
+     "sp": true,
+     "at": 35.964
+    },
+    {
+     "t": "protects",
+     "k": "",
+     "sp": true,
+     "at": 35.964
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 35.964
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": true,
+     "at": 37.139
+    },
+    {
+     "t": "there?",
+     "k": "",
+     "sp": false,
+     "at": 37.139
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 38.222,
+   "text": "Polymarket's rules let you in.",
+   "out": 40.314,
+   "words": [
+    {
+     "t": "Polymarket's",
+     "k": "",
+     "sp": true,
+     "at": 38.222
+    },
+    {
+     "t": "rules",
+     "k": "",
+     "sp": true,
+     "at": 38.222
+    },
+    {
+     "t": "let",
+     "k": "",
+     "sp": true,
+     "at": 38.222
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 39.662
+    },
+    {
+     "t": "in.",
+     "k": "",
+     "sp": false,
+     "at": 39.662
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 40.314,
+   "text": "No Indian rule comes *with* you.",
+   "out": 42.765,
+   "words": [
+    {
+     "t": "No",
+     "k": "",
+     "sp": true,
+     "at": 40.314
     },
     {
      "t": "Indian",
      "k": "",
      "sp": true,
-     "at": 29.987
+     "at": 40.314
     },
     {
      "t": "rule",
      "k": "",
      "sp": true,
-     "at": 29.987
+     "at": 40.314
     },
     {
-     "t": "protects",
+     "t": "comes",
+     "k": "",
+     "sp": true,
+     "at": 40.314
+    },
+    {
+     "t": "with",
      "k": "a",
      "sp": true,
-     "at": 31.161
+     "at": 41.681
+    },
+    {
+     "t": "you.",
+     "k": "",
+     "sp": false,
+     "at": 41.681
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 42.765,
+   "text": "Would you keep money on it?",
+   "out": 44.768,
+   "words": [
+    {
+     "t": "Would",
+     "k": "",
+     "sp": true,
+     "at": 42.765
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 42.765
+    },
+    {
+     "t": "keep",
+     "k": "",
+     "sp": true,
+     "at": 42.765
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": true,
+     "at": 43.741
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 43.741
     },
     {
      "t": "it?",
      "k": "",
      "sp": false,
-     "at": 31.161
+     "at": 43.741
+    }
+   ],
+   "style": "sodium"
+  },
+  {
+   "in": 44.768,
+   "text": "Comment *yes* or no.",
+   "out": 46.313,
+   "words": [
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 44.768
+    },
+    {
+     "t": "yes",
+     "k": "a",
+     "sp": true,
+     "at": 45.292
+    },
+    {
+     "t": "or",
+     "k": "",
+     "sp": true,
+     "at": 45.292
+    },
+    {
+     "t": "no.",
+     "k": "",
+     "sp": false,
+     "at": 45.292
     }
    ],
    "style": "sodium"

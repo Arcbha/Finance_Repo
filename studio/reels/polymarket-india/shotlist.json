@@ -14,56 +14,57 @@
  "moves": [
   {
    "kind": "punch",
-   "at": "word:Bet",
+   "at": "word:problem",
    "amt": 0.06
+  },
+  {
+   "kind": "whip",
+   "at": "word:Since-0.2",
+   "amt": 0.25
   },
   {
    "kind": "punch",
    "at": "word:dark",
    "amt": 0.07
-  },
-  {
-   "kind": "whip",
-   "at": "word:But-0.2",
-   "amt": 0.25
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    "word:bets-0.1"
+    "word:Ashwini-0.1"
    ],
-   "out": "word:Since+0.2",
+   "out": "word:Priyank-0.15",
    "images": [
-    "assets/photo-wankhede.jpg"
+    "assets/photo-ashwini-vaishnaw.jpg"
    ],
    "tone": "color",
-   "name": "Wankhede Stadium",
-   "role": "Mumbai"
-  },
-  {
-   "kind": "cameo",
-   "at": [
-    "word:But-0.1"
-   ],
-   "out": "word:blocked-0.05",
-   "images": [
-    "assets/photo-coplan-portrait.jpg"
-   ],
-   "tone": "color",
-   "name": "Shayne Coplan",
-   "role": "Founder & CEO, Polymarket",
-   "side": "right"
+   "name": "Ashwini Vaishnaw",
+   "role": "IT Minister, India"
   },
   {
    "kind": "full",
    "at": [
-    "word:Users-0.15"
+    "word:Priyank-0.1"
    ],
-   "out": "word:stuck-0.6",
+   "out": "word:go-0.1",
    "images": [
-    "assets/photo-fans.jpg"
+    "assets/photo-kharge.jpg"
+   ],
+   "tone": "color",
+   "name": "Priyank Kharge",
+   "role": "IT Minister, Karnataka"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:go-0.1",
+    "word:Who-0.25"
+   ],
+   "out": "word:money#2",
+   "images": [
+    "assets/photo-fans.jpg",
+    "assets/photo-wankhede.jpg"
    ],
    "tone": "color",
    "name": "IPL crowd",
@@ -100,6 +101,16 @@
    "id": "roller-shutters",
    "kind": "shot",
    "what": "comparison as two gates in the stadium wall: India's hazard tape across one gate whose own shutter stays up, the rival's own shutter rolling down with its stencil"
+  },
+  {
+   "id": "service-tunnel",
+   "kind": "shot",
+   "what": "the money route under the stand: a rupee note is knocked back by the bank gate as its grille drops and BARRED slaps across it, then slides into a dark service tunnel whose ribs run inward, the VPN stencil flickers on and a blue USDC coin rolls out of the dark toward camera"
+  },
+  {
+   "id": "stands-poll",
+   "kind": "shot",
+   "what": "CTA as the ground's giant LED screen: the question scans on, YES/NO drop in, and each answer lights its half of the stands as a wave of phone lights"
   }
  ],
  "shots": [
@@ -113,10 +124,87 @@
    },
    "anchors": {
     "in": "t:0",
-    "market": "word:cricket",
-    "pay": "word:offshore",
-    "shut": "word:shut",
-    "block": "word:door"
+    "market": "word:bet",
+    "pay": "word:through",
+    "shut": "word:problem-0.3",
+    "block": "end:problem"
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "India not on its own block list"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "anchors": {
+    "in": "word:India-0.1",
+    "leftOn": "word:blocked",
+    "leftTag": "word:blocked#2",
+    "rightOn": "word:Kalshi",
+    "rightShut": "word:did"
+   }
+  },
+  {
+   "type": "BreakerPanel",
+   "props": {
+    "plate": "Online Gaming Act · India",
+    "breakers": [
+     {
+      "big": "1 May",
+      "small": "Rules in force"
+     },
+     {
+      "big": "Money games",
+      "small": "Banned"
+     },
+     {
+      "big": "Polymarket",
+      "small": "Named by MeitY"
+     },
+     {
+      "big": "69A",
+      "small": "IT Act block"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Since-0.2",
+    "trips": [
+     "word:May",
+     "word:banned",
+     "word:Polymarket",
+     "word:sixty-nine"
+    ],
+    "warns": [
+     "word:money",
+     "word:MeitY",
+     "word:under"
+    ]
+   }
+  },
+  {
+   "type": "FloodlitBowl",
+   "props": {
+    "phase": "lit",
+    "screen": "polymarket.com"
+   },
+   "anchors": {
+    "in": "word:website-0.35",
+    "board": "word:website",
+    "cut": "word:dark",
+    "cuts": [
+     "word:website",
+     "word:went",
+     "word:dark",
+     "word:May"
+    ]
    }
   },
   {
@@ -137,86 +225,26 @@
     "source": "Mint · 23 Oct 2026"
    },
    "anchors": {
-    "in": "word:Polymarket's-0.25",
-    "tags": "words:X,withheld",
-    "highlight": "word:account"
+    "in": "word:Last-0.2",
+    "highlight": "word:week",
+    "tags": "words:X,withheld"
    }
   },
   {
-   "type": "FloodlitBowl",
+   "type": "ServiceTunnel",
    "props": {
-    "phase": "lit",
-    "screen": "polymarket.com"
+    "gate": "Banks · UPI",
+    "barred": "Barred",
+    "tunnel": "VPN",
+    "coin": "USDC"
    },
    "anchors": {
-    "in": "word:Five-0.2",
-    "board": "word:months",
-    "cut": "word:dark",
-    "cuts": [
-     "word:site",
-     "word:went",
-     "word:dark",
-     "word:dark+0.3"
-    ]
-   }
-  },
-  {
-   "type": "BreakerPanel",
-   "props": {
-    "plate": "Online Gaming Act · India",
-    "breakers": [
-     {
-      "big": "1 May",
-      "small": "Rules in force"
-     },
-     {
-      "big": "Money games",
-      "small": "Banned"
-     },
-     {
-      "big": "Polymarket",
-      "small": "Listed by MeitY"
-     },
-     {
-      "big": "69A",
-      "small": "IT Act block"
-     }
-    ]
-   },
-   "anchors": {
-    "in": "word:bets-0.1",
-    "trips": [
-     "word:May",
-     "word:banned",
-     "word:lists+0.4",
-     "word:sixty-nine"
-    ],
-    "warns": [
-     "word:online",
-     "word:MeitY",
-     "word:under"
-    ]
-   }
-  },
-  {
-   "type": "RollerShutters",
-   "props": {
-    "left": {
-     "logo": "assets/logo-polymarket.png",
-     "tape": "Blocked by India",
-     "tag": "India not on its own block list"
-    },
-    "right": {
-     "logo": "assets/logo-kalshi.png",
-     "stencil": "India · restricted"
-    }
-   },
-   "anchors": {
-    "in": "word:But-0.2",
-    "leftOn": "word:blocked+0.15",
-    "leftTag": "word:itself",
-    "rightOn": "word:Kalshi",
-    "rightShut": "word:did"
+    "in": "word:Banks-0.25",
+    "lock": "word:process",
+    "stamp": "word:bets",
+    "slip": "word:slip",
+    "vpn": "word:VPN",
+    "coin": "word:U"
    }
   },
   {
@@ -227,16 +255,32 @@
     "screenSub": "Live outside India"
    },
    "anchors": {
-    "in": "word:stuck-0.6",
-    "board": "word:offshore",
-    "cut": "word:which"
+    "in": "word:money",
+    "board": "word:let",
+    "cut": "word:with"
+   }
+  },
+  {
+   "type": "StandsPoll",
+   "props": {
+    "tag": "Your call",
+    "question": "Keep money on an app India blocked?",
+    "yes": "Yes",
+    "no": "No"
+   },
+   "anchors": {
+    "in": "word:Would-0.2",
+    "hit": "word:money",
+    "ask": "word:Comment",
+    "yes": "word:yes",
+    "no": "word:no-0.35"
    }
   },
   {
    "type": "EndBrand",
    "in": "sweep",
    "anchors": {
-    "in": "end:it"
+    "in": "end:no"
    }
   }
  ]

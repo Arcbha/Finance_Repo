@@ -3,19 +3,19 @@
  "reels": [
   {
    "slug": "polymarket-india",
-   "title": "Polymarket's X account withheld in India (Mint, 23 Oct 2026), five months after its website was blocked under the online gaming rules",
-   "angle": "India locked Polymarket out; Polymarket never locked India out — so the platform is still reachable on VPN + USDC, and the risk sits with the Indian user whose money is offshore with no Indian rule behind it.",
+   "title": "Polymarket's X account withheld in India (Mint, 23 Oct 2026), five months after its website was blocked under the online gaming rules (in force 1 May 2026, Section 69A IT Act)",
+   "angle": "the bet that still works is the danger — India blocked Polymarket, Polymarket never blocked India, so rupees still get in (VPN, USDC) to an app no Indian bank, regulator or rule stands behind.",
    "theme": "ember",
    "captions": "play",
-   "moves": 13,
-   "duration": 33.621,
+   "moves": 24,
+   "duration": 47.613,
    "timing": "estimate",
-   "audit": "PASS",
+   "audit": "FAIL",
    "critic": "ESCALATE",
    "mp4": "studio/previews/polymarket-india.mp4",
    "poster": "studio/previews/polymarket-india.jpg",
-   "mb": 2.7,
-   "rendered": "2026-10-23T14:26:17Z"
+   "mb": 3.6,
+   "rendered": "2026-10-29T08:09:16Z"
   },
   {
    "slug": "ai-credit-spreads",
