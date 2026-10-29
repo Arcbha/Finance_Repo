@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 5 | 988 | 2k | 5.93M | 368.82M | 789k | **48.24M** | $118.98 |
+| (system) | 5 | 1030 | 2k | 7.16M | 395.50M | 824k | **52.62M** | $131.17 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -24,13 +24,13 @@ engine, audit and rule work that every later reel reuses.
 | crude-oil-sensex-nifty | 6 | 148 | 0k | 752k | 13.67M | 146k | **3.04M** | $8.83 |
 | varmora-granito-q2 | 7 | 161 | 0k | 983k | 20.48M | 214k | **4.35M** | $12.98 |
 | ai-credit-spreads | 8 | 200 | 0k | 868k | 25.46M | 245k | **4.86M** | $14.17 |
-| polymarket-india | 4 | 176 | 0k | 1.39M | 34.58M | 193k | **6.16M** | $17.71 |
+| polymarket-india | 7 | 251 | 1k | 1.65M | 42.09M | 299k | **7.77M** | $22.67 |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 2 | 941 | 2k | 5.74M | 366.08M | 787k | **47.73M** | $117.70 |
+| (system) · orchestrator · claude-opus-5-5 | 2 | 983 | 2k | 6.97M | 392.77M | 822k | **52.11M** | $129.88 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -82,17 +82,17 @@ engine, audit and rule work that every later reel reuses.
 | ai-credit-spreads · orchestrator · claude-opus-5-5 | 1 | 25 | 0k | 42k | 11.35M | 12k | **1.25M** | $2.73 |
 | ai-credit-spreads · builder · claude-sonnet-5-5 | 1 | 12 | 0k | 42k | 334k | 6k | **115k** | $0.23 |
 | ai-credit-spreads · critic · claude-opus-5-5 | 4 | 53 | 0k | 234k | 1.88M | 55k | **755k** | $2.64 |
-| polymarket-india · director · claude-opus-5-5 | 1 | 120 | 0k | 698k | 18.92M | 147k | **3.50M** | $10.22 |
-| polymarket-india · orchestrator · claude-opus-5-5 | 1 | 27 | 0k | 569k | 14.60M | 13k | **2.24M** | $6.02 |
-| polymarket-india · critic · claude-opus-5-5 | 2 | 29 | 0k | 118k | 1.06M | 33k | **420k** | $1.47 |
+| polymarket-india · director · claude-opus-5-5 | 2 | 167 | 0k | 854k | 23.62M | 224k | **4.55M** | $13.48 |
+| polymarket-india · orchestrator · claude-opus-5-5 | 1 | 30 | 0k | 571k | 16.62M | 13k | **2.44M** | $6.44 |
+| polymarket-india · critic · claude-opus-5-5 | 4 | 54 | 0k | 229k | 1.85M | 62k | **781k** | $2.75 |
 
 ## Per area (visuals / script / vo / sfx)
 
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | script | 4 | 133 | 0k | 529k | 13.11M | 35k | **2.15M** | $5.96 |
-| system | 5 | 988 | 2k | 5.93M | 368.82M | 789k | **48.24M** | $118.98 |
-| visuals | 80 | 1899 | 4k | 10.29M | 268.76M | 1.08M | **45.12M** | $121.02 |
+| system | 5 | 1030 | 2k | 7.16M | 395.50M | 824k | **52.62M** | $131.17 |
+| visuals | 83 | 1974 | 4k | 10.55M | 276.26M | 1.18M | **46.73M** | $125.98 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
 ## Per model
@@ -100,5 +100,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** | $0.09 |
-| claude-opus-5-5 | 70 | 2849 | 6k | 15.38M | 650.59M | 1.86M | **93.61M** | $244.31 |
+| claude-opus-5-5 | 73 | 2966 | 6k | 16.88M | 684.78M | 2.00M | **99.60M** | $261.46 |
 | claude-sonnet-5-5 | 11 | 130 | 0k | 971k | 3.17M | 40k | **1.73M** | $3.47 |

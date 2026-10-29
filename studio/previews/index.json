@@ -10,12 +10,12 @@
    "moves": 23,
    "duration": 45.109,
    "timing": "estimate",
-   "audit": "FAIL",
-   "critic": "FIX",
+   "audit": "PASS",
+   "critic": "ESCALATE",
    "mp4": "studio/previews/polymarket-india.mp4",
    "poster": "studio/previews/polymarket-india.jpg",
    "mb": 3.4,
-   "rendered": "2026-10-29T08:35:51Z"
+   "rendered": "2026-10-29T08:46:36Z"
   },
   {
    "slug": "ai-credit-spreads",

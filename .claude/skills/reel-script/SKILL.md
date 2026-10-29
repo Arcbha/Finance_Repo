@@ -14,7 +14,8 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 2. **Their money, not the news.** The headline is evidence. The reel is about the viewer's stake (T15, HOOKS.md).
 3. **Spoken, not written.** Read it aloud. Contractions, fragments, Indian English, numbers the way people say them.
 4. **Every beat says what is seen AND heard.** The AV table leaves nothing to guess for the director or the editor.
-5. **Facts are sacred.** Every spoken or on-screen number has two sources (P6). No buy/sell calls — we're not a
+5. **Quotes are the source's words** — a minister's line is quoted as said ("players are victims, won't be penalised"), never sharpened.
+6. **Facts are sacred.** Every spoken or on-screen number has two sources (P6). No buy/sell calls — we're not a
    SEBI-registered adviser; questions, consequences and views attributed by name only.
 
 ## Format math (30–60 s)
@@ -25,7 +26,7 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 | Hook window | the stake lands in the first 1–2 s, readable muted |
 | Visual change | every 2–3 s (one AV row ≈ one beat) |
 | Re-hook | a twist line at 3–5 s, a new "why keep watching" every 8–10 s |
-| Ideas | ONE story, 2–3 proof points, ONE CTA |
+| Ideas | ONE story, 2–3 proof points (never 4 — the 4th fact is the swipe point), ONE CTA |
 
 ## Step 1 — Brief (write it at the top of script.md; no approval stop)
 ```

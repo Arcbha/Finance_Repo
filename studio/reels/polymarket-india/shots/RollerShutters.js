@@ -71,7 +71,9 @@ E.shot('RollerShutters', ctx => {
       E.css(R.sign, { opacity: 0.45 + 0.55 * lampR, boxShadow: `0 0 40px rgba(255,179,71,${0.3 * lampR})` });
       const d = E.P(t, at.rightShut, at.rightShut + 0.32), bounce = t > at.rightShut + 0.32 ? Math.sin(E.P(t, at.rightShut + 0.32, at.rightShut + 0.5) * Math.PI) * 0.025 : 0;
       E.css(R.shut, { transform: `scaleY(${0.06 + 0.94 * E.eExpIn(d) - bounce})` });
-      E.css(R.inner, { opacity: 1 - 0.8 * d });
+      // Kalshi's doorway stays dim until its sign lights (the eye belongs to Polymarket's open gate), then dies with the shutter
+      const rOn = E.eOut(E.P(t, at.rightOn, at.rightOn + 0.2)) * (t < at.rightOn + 0.15 && t > at.rightOn - 0.1 ? 0.5 + 0.5 * Math.sin(t * 80) : 1);
+      E.css(R.inner, { opacity: (0.2 + 0.8 * rOn) * (1 - 0.8 * d) });
       E.css(R.sten, { opacity: E.eOut(E.P(t, at.rightShut + 0.35, at.rightShut + 0.6)) });
     },
   };
