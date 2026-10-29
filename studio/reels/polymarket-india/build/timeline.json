@@ -102,7 +102,17 @@
   },
   {
    "kind": "step",
-   "at": 6.985,
+   "at": 7.026,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 7.185,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -234,7 +244,7 @@
   },
   {
    "kind": "step",
-   "at": 38.868,
+   "at": 39.197,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -273,9 +283,22 @@
   {
    "kind": "full",
    "at": [
-    26.779
+    17.336
    ],
-   "out": 31.255,
+   "out": 19.594,
+   "images": [
+    "assets/photo-fans.jpg"
+   ],
+   "tone": "color",
+   "name": "IPL crowd",
+   "role": "Phones up, Mumbai"
+  },
+  {
+   "kind": "full",
+   "at": [
+    27.3
+   ],
+   "out": 29.943,
    "images": [
     "assets/photo-ashwini-vaishnaw.jpg"
    ],
@@ -286,9 +309,9 @@
   {
    "kind": "full",
    "at": [
-    32.271
+    32.011
    ],
-   "out": 36.414,
+   "out": 35.564,
    "images": [
     "assets/photo-kharge.jpg"
    ],
@@ -299,15 +322,15 @@
   {
    "kind": "full",
    "at": [
-    37.224
+    37.584
    ],
-   "out": 38.868,
+   "out": 39.197,
    "images": [
-    "assets/photo-fans.jpg"
+    "assets/photo-wankhede.jpg"
    ],
    "tone": "color",
-   "name": "IPL crowd",
-   "role": "Wankhede, Mumbai"
+   "name": "Wankhede Stadium",
+   "role": "Mumbai"
   }
  ],
  "localShots": [
@@ -415,7 +438,7 @@
    "at": {
     "in": 4.932,
     "money": 5.407,
-    "own": 6.317
+    "own": 5.865
    }
   },
   {
@@ -427,7 +450,7 @@
     "screenSub": "Blocked · May 2026"
    },
    "at": {
-    "in": 6.985,
+    "in": 7.185,
     "board": 7.285,
     "cut": 8.134,
     "cuts": [
@@ -502,7 +525,7 @@
    "at": {
     "in": 17.336,
     "ribs": 18.612,
-    "vpn": 19.184,
+    "vpn": 19.594,
     "note": 19.852,
     "drop": 20.772,
     "coin": 21.484,
@@ -536,8 +559,8 @@
     "in": 25.474,
     "cards": [
      25.774,
-     31.255,
-     36.414
+     29.943,
+     35.564
     ]
    }
   },
@@ -554,11 +577,11 @@
     ]
    },
    "at": {
-    "in": 38.868,
-    "board": 38.868,
+    "in": 39.197,
+    "board": 39.197,
     "cut": 39.799,
     "lines": [
-     38.868,
+     39.197,
      40.709,
      42.622
     ],

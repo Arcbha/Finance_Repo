@@ -32,9 +32,22 @@
   {
    "kind": "full",
    "at": [
-    "word:minister-0.35"
+    "word:people-0.3"
    ],
-   "out": "word:penalised",
+   "out": "word:VPN+0.41",
+   "images": [
+    "assets/photo-fans.jpg"
+   ],
+   "tone": "color",
+   "name": "IPL crowd",
+   "role": "Phones up, Mumbai"
+  },
+  {
+   "kind": "full",
+   "at": [
+    "word:Ashwini-0.42"
+   ],
+   "out": "word:victims",
    "images": [
     "assets/photo-ashwini-vaishnaw.jpg"
    ],
@@ -45,9 +58,9 @@
   {
    "kind": "full",
    "at": [
-    "word:Karnataka's-0.3"
+    "word:Karnataka's-0.56"
    ],
-   "out": "word:offshore",
+   "out": "word:push",
    "images": [
     "assets/photo-kharge.jpg"
    ],
@@ -58,15 +71,15 @@
   {
    "kind": "full",
    "at": [
-    "word:exactly-0.15"
+    "word:exactly+0.21"
    ],
-   "out": "word:where+0.97",
+   "out": "word:exactly+1.823",
    "images": [
-    "assets/photo-fans.jpg"
+    "assets/photo-wankhede.jpg"
    ],
    "tone": "color",
-   "name": "IPL crowd",
-   "role": "Wankhede, Mumbai"
+   "name": "Wankhede Stadium",
+   "role": "Mumbai"
   }
  ],
  "novelty": [
@@ -149,7 +162,7 @@
    "anchors": {
     "in": "word:your-0.15",
     "money": "word:own-0.91",
-    "own": "word:own"
+    "own": "word:on"
    }
   },
   {
@@ -160,7 +173,7 @@
     "screenSub": "Blocked · May 2026"
    },
    "anchors": {
-    "in": "word:website-0.3",
+    "in": "word:website-0.1",
     "board": "word:website",
     "cut": "word:dark",
     "cuts": [
@@ -227,7 +240,7 @@
    "anchors": {
     "in": "word:people-0.3",
     "ribs": "word:using",
-    "vpn": "word:VPN",
+    "vpn": "word:VPN+0.41",
     "note": "word:turning",
     "drop": "word:turning+0.92",
     "coin": "word:U",
@@ -260,8 +273,8 @@
     "in": "word:good-0.3",
     "cards": [
      "word:good",
-     "word:penalised",
-     "word:offshore"
+     "word:victims",
+     "word:push"
     ]
    }
   },
@@ -277,11 +290,11 @@
     ]
    },
    "anchors": {
-    "in": "word:where+0.97",
-    "board": "word:where+0.97",
+    "in": "word:exactly+1.823",
+    "board": "word:exactly+1.823",
     "cut": "word:punish-0.91",
     "lines": [
-     "word:where+0.97",
+     "word:exactly+1.823",
      "word:punish",
      "word:protect"
     ],
