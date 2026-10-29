@@ -25,7 +25,7 @@ E.shot('VoteTable', ctx => {
       [, g] = E.fed.canvas(cam);
       eyebrow = E.el(`<div class="abs" style="left:126px;top:262px;font-weight:600;font-size:26px;letter-spacing:.16em;color:rgba(var(--onFieldRGB),.84)">${esc(p.date)} · FOMC RATE VOTE</div>`);
       holdEl = E.el(`<div class="abs" style="left:126px;top:304px;white-space:nowrap;font-weight:300;font-size:92px;letter-spacing:-.04em;line-height:1;color:var(--onField)">HOLD ${esc(p.hold)}</div>`);
-      hikeEl = E.el(`<div class="abs" style="left:486px;top:304px;white-space:nowrap;font-weight:300;font-size:92px;letter-spacing:-.04em;line-height:1;color:var(--loss)">HIKE ${esc(p.hike)}</div>`);
+      hikeEl = E.el(`<div class="abs" style="left:540px;top:304px;white-space:nowrap;font-weight:300;font-size:92px;letter-spacing:-.04em;line-height:1;color:var(--loss)">HIKE ${esc(p.hike)}</div>`);
       tags = p.dissent.map((d, j) => {
         const s = seats[DIS[j]], right = Math.sin(s.th) > 0;
         const el = E.el(`<div class="abs" style="${right ? `right:${1080 - (s.lx + 10)}px;text-align:right` : `left:${s.lx - 10}px`};top:${s.ly + 34}px;white-space:nowrap">

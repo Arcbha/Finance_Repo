@@ -23,7 +23,8 @@
  "moves": [
   {"kind": "punch", "at": "word:right", "amt": 0.07},
   {"kind": "punch", "at": "word:since", "amt": 0.06},
-  {"kind": "pull", "at": "word:So", "amt": 0.10, "dur": 1.4}
+  {"kind": "pull", "at": "word:So", "amt": 0.10, "dur": 1.4},
+  {"kind": "punch", "at": "word:won't", "amt": 0.07}
  ],
  "broll": [
   {"kind": "full", "at": "t:0", "out": "word:and", "images": ["assets/photo-warsh-presser.jpg"], "tone": "color", "name": "Kevin Warsh", "role": "Fed Chair · 28 Oct"},
@@ -32,7 +33,7 @@
  ],
  "shots": [
   {"type": "DeskCalendar", "props": {"mode": "sip", "points": [26129.6, 25320.65, 25178.65, 22331.4, 23997.55, 23547.75, 23865.75, 24383.6, 24080.4, 23217.6, 22620.45, 22936.75]},
-   "anchors": {"in": "word:and", "votes": "word:Fed", "move": "word:changing", "your": "word:their", "sip": "word:calendar."}},
+   "anchors": {"in": "word:and", "votes": "word:Fed", "move": "word:changing", "your": "word:the", "sip": "word:calendar."}},
   {"type": "MeetingHall", "props": {"mode": "first", "meetings": "figures:fed_meetings_per_year", "autumn": [5, 6, 7],
     "dates": [{"m": "JAN", "d": "26–27"}, {"m": "MAR", "d": "16–17"}, {"m": "APR", "d": "27–28"}, {"m": "JUN", "d": "8–9"}, {"m": "JUL", "d": "27–28"}, {"m": "SEP", "d": "14–15"}, {"m": "OCT", "d": "26–27"}, {"m": "DEC", "d": "7–8"}]},
    "anchors": {"in": "word:From", "autumn": "word:autumn", "eight": "word:eight", "wont": "word:won't", "vote": "word:vote", "rates": "word:rates"}},
