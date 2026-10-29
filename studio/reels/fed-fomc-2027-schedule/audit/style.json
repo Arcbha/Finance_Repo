@@ -64,6 +64,12 @@
    "target": "shot text inside the safe zone at the camera's real scale, out of the caption band"
   },
   {
+   "check": "Text holds long enough to read",
+   "pass": false,
+   "observed": "4 flash(es), first 9.8s: 'ONE OF THESE · NOT NAMED YET' 1.9s < 2.3s",
+   "target": "each shot line of ≥ 3 words uncovered ≥ max(1.2 s, 0.3 s + words/3.5) (T22)"
+  },
+  {
    "check": "B-roll share",
    "pass": true,
    "observed": "23% (11.1s of 48.254s)",
@@ -120,7 +126,7 @@
   {
    "check": "No repeat from the last reel",
    "pass": true,
-   "observed": "textures/background differ from vodafone-idea-q2",
+   "observed": "textures/background differ from polymarket-india",
    "target": "no texture or background reused from the previous reel"
   },
   {
