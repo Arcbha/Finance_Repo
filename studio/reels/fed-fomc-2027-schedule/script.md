@@ -1,4 +1,4 @@
-# fed-fomc-2027-schedule — script v1
+# fed-fomc-2027-schedule — script v2
 
 Status: approved
 
@@ -11,12 +11,12 @@ AUDIENCE: a 27-year-old with a Nifty index SIP who knows "the Fed" moves markets
 CTA: Follow for that vote.
 
 ## Hook options
-1. KEPT: "The US Fed is changing its rate-vote calendar, and those votes move your SIP." (14 words: subject = the Fed's rate votes, stake = your SIP, one listen; frame 0 shows Warsh at the podium over the Fed's 2027 calendar; "calendar" is the word the last line loops back to)
+1. KEPT: "Your SIP follows the US Fed's rate votes, and the Fed is changing their calendar." (15 words; v2 per critic 1, T15: the stake "Your SIP" is the first two words and the subject lands by word 8, inside 2 s; subject = the Fed's rate votes, one listen; frame 0 shows Warsh at the podium over the Fed's 2027 calendar; "calendar" is the word the last line loops back to)
 2. "From 2027, the US Fed will vote on rates one time less, and your Nifty will notice." (rejected: "will notice" is a prediction we can't back)
 3. "Foreign funds pulled ₹3 lakh crore from Indian stocks this year, and the Fed's new calendar is next." (rejected: leads with the proof number and "is next" is a riddle; ₹3 lakh crore stays as the proof beat)
 
 ## Beat chain
-1. The Fed is changing its rate-vote calendar; those votes move your SIP.
+1. Your SIP follows the Fed's rate votes; the Fed is changing their calendar.
    THEREFORE
 2. From next autumn, one of eight meetings won't vote on rates.
    BUT
@@ -31,8 +31,8 @@ CTA: Follow for that vote.
 ## AV script
 | VIDEO | AUDIO |
 |---|---|
-| Frame 0: Kevin Warsh at the Fed podium, Board of Governors seal behind (Reuters photo, duotone), the Fed's 2027 meeting calendar drawing in over it. Burned: "THE FED IS CHANGING ITS CALENDAR" | **VO:** "The US Fed is changing its rate-vote calendar," |
-| Cut to a phone: a Nifty index-fund SIP, monthly debit. Burned: "YOUR SIP" | **VO:** "and those votes move your SIP." |
+| Frame 0: Kevin Warsh at the Fed podium, Board of Governors seal behind (Reuters photo, duotone). Burned (muted-readable at 0.5 s): "YOUR SIP · FED VOTES" | **VO:** "Your SIP follows the US Fed's rate votes," |
+| Cut to the desk: a Nifty index-fund SIP debit beside the Fed's 2027 meeting calendar, drawing in. Burned: "THE FED IS CHANGING ITS CALENDAR" | **VO:** "and the Fed is changing their calendar." |
 | Eight 2027 meeting tiles from the Fed's calendar (26–27 Jan … 7–8 Dec). Burned: "FROM NEXT AUTUMN" | **VO:** "From next autumn," |
 | One autumn tile (no date marked: the Fed hasn't said which) flips to "STRATEGY ONLY · NO RATE VOTE · NO STATEMENT"; the other seven stay lit | **VO:** "one of eight meetings won't vote on rates." |
 | A rubber stamp hits the flipped tile. Burned: "PAPERWORK?" | **VO:** "It sounds like paperwork," |
@@ -49,7 +49,7 @@ CTA: Follow for that vote.
 | End card. Burned: "FOLLOW FOR THE 9 DEC VOTE" | **VO:** "Follow for that vote." |
 
 ## Narration
-[hook] The {US|U.S.} Fed is changing its *rate-vote* calendar, <break time="0.35s" /> and those votes *move* your {SIP|S I P}. <break time="0.6s" />
+[hook] Your {SIP|S I P} follows the {US|U.S.} Fed's *rate votes*, <break time="0.35s" /> and the Fed is *changing* their calendar. <break time="0.6s" />
 [context] From next autumn, one of eight meetings *won't vote* on rates. <break time="0.55s" /> It sounds like *paperwork*, <break time="0.3s" /> but Fed Chair Kevin Warsh calls it "more than some *administrative detail*." <break time="0.7s" />
 [proof] He's *right*, <break time="0.4s" /> because foreign funds have pulled <break time="1.0s" /> *_{over ₹3 lakh crore|over three lakh crore rupees}* out of Indian stocks this year as {US|U.S.} rates rose. <break time="0.6s" />
 [price] The Nifty is down <break time="0.2s" /> *_{12%|twelve percent}* since January. <break time="0.75s" />
