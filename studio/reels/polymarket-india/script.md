@@ -1,78 +1,75 @@
-# Script — polymarket-india (v4, reel-script skill v2 · six storytelling laws T20)
+# Script — polymarket-india (v5, reel-script skill v3 · storytelling laws 1–7 · T20 + T21)
 Status: approved
 
-STAKE: You bet on IPL through Polymarket — your rupees now sit offshore as USDC, on an app India has blocked, reached by VPN, with no Indian bank, regulator or rule behind them.
+STAKE: You bet on cricket through Polymarket — your rupees now sit offshore as USDC, on an app India has blocked, reached by VPN, with no Indian bank, regulator or rule behind them.
 QUESTION: India says it won't punish Polymarket bettors — so who protects the money they keep on it?
 ANGLE: contrast → thriller (head fake: the "good news" is the bad news)
 LENS: everyone runs the crackdown — "India blocks Polymarket, now its X account too" → ours: the person who pays — the law calls the bettor a victim and walks away: no punishment, no protection.
-LAST LINE: "So India won't punish you for this bet. It won't protect you either." (loops into line 1: "Your cricket bet still goes through.")
+LAST LINE: "So India won't punish you, but it won't protect you either." (loops into line 1: "India banned Polymarket, but if you still bet on cricket there, your money's on its own.")
 AUDIENCE: a 25-year-old in Pune or Indore who bets on IPL matches with friends and has heard "Polymarket still works on a VPN".
-CTA: "Would you still keep your money on Polymarket? Comment yes or no." — grows straight out of "It won't protect you either."
+CTA: "Would you still keep money on Polymarket? Comment yes or no." — grows straight out of "it won't protect you either."
 
-Story: Polymarket's X account withheld in India (Mint, 23 Oct 2026), five months after its website was blocked under the online gaming rules (in force 1 May 2026); Polymarket has not geoblocked India, Kalshi has; users get in by VPN with rupees turned into USDC; IT minister Vaishnaw: "players are victims, won't be penalised"; Karnataka's Priyank Kharge warned a ban would push players offshore.
+Story: Polymarket's X account withheld in India (Mint, 23 Oct 2026), five months after its website was blocked (DNS blocks / blocking order 21–22 May 2026); Polymarket has not geoblocked India, Kalshi has; users get in by VPN with rupees turned into USDC; IT minister Vaishnaw: "players are victims, won't be penalised"; Karnataka's Priyank Kharge warned a ban would push players offshore.
 Beats: hook → context → proof → turn → sowhat (payoff) → end (CTA)
 
 ## Beat chain (law 1 — the dance)
-1. HOOK — Your cricket bet still goes through. That's the problem.
+1. HOOK — India banned Polymarket, but if you still bet on cricket there, your money's on its own.
+   **THEREFORE** (how far the ban went)
+2. Its website went dark in May, and last week even its X account disappeared.
    **BUT**
-2. India banned money games on 1 May; Polymarket's site went dark three weeks later, and last week India pulled its X account off your feed.
+3. But Polymarket never blocked India, unlike its rival Kalshi.
+   **THEREFORE**
+4. So people use a VPN and turn their rupees into USDC.
+   **BUT** (head fake — "the good news")
+5. The good news is, IT minister Ashwini Vaishnaw says players are victims, won't be penalised.
    **BUT**
-3. Polymarket itself never blocked India. Kalshi did.
+6. But Karnataka's Priyank Kharge warned a ban would push players offshore, exactly where your money is.
    **THEREFORE**
-4. The rupees slip in by VPN, as USDC.
-   **BUT** (head fake — "Now the good news.")
-5. Ashwini Vaishnaw says players are victims, won't be penalised.
-   **BUT**
-6. Priyank Kharge warned the ban would push players offshore — that's where your money is.
+7. So India won't punish you, but it won't protect you either. (LAST LINE → loops to line 1 "your money's on its own")
    **THEREFORE**
-7. India won't punish you for this bet. It won't protect you either. (LAST LINE)
-   **THEREFORE**
-8. CTA — would you still keep your money on Polymarket? Comment yes or no.
-Links: 4 BUT · 3 THEREFORE · 0 "and then". Spoken turns: But ×2, So ×2, plus the "Now the good news" head fake.
+8. CTA — Would you still keep money on Polymarket? Comment yes or no.
+Links: 3 BUT · 4 THEREFORE · 0 "and then". Spoken turns: "but" ×4 (hook, never blocked, Kharge, last line), "so" ×2, plus the "good news" head fake.
 
 ## AV script
 | VIDEO | AUDIO |
 |---|---|
-| Frame 0, already moving: a phone held up in the night stands, a cricket market open — "Will India win the final?" under a red "Blocked in India" strip. The thumb taps YES on 'bet'; the slip goes green on 'through' — "Bet placed ✓". | **VO:** "Your cricket bet still goes through." |
-| The camera punches into the green tick on 'problem'. | **VO:** "That's the problem." |
-| Whip down to the ground's breaker panel; breaker 1 trips on 'May' — "1 May · Money games banned". | **VO:** "India banned money games on 1 May." |
-| SIGNATURE: the floodlit bowl from the upper tier; the floodlight banks die one by one on 'site / went / dark', the big screen strikes "polymarket.com" through; on 'X account' the Mint headline drops onto the big screen, and on 'feed' the phones in the near stand show a greyed "Account withheld" card — "@Polymarket on X · Withheld in India". The rest of the stands' phones stay lit. | **VO:** "Polymarket's site went dark three weeks later, and last week India pulled its X account off your feed." |
-| Focus-pull to the two gates in the stadium wall: India's hazard tape across Polymarket's gate, but its own shutter stays UP and its doorway is the lit one on 'never' — "Still open to India". | **VO:** "But Polymarket never blocked India." |
-| Right gate: Kalshi's sign lights on 'Kalshi'; its own shutter rolls DOWN on 'did' — "India · restricted". | **VO:** "Kalshi did." |
-| Under the stand, the dark service tunnel: "VPN" lights on the arch on 'VPN'; a rupee note drops in on 'rupees' and rolls out the far end as a blue coin on 'USDC' — "₹ → USDC". | **VO:** "So the rupees slip in by VPN, as USDC." |
-| NEW: the stadium big screen flips to a bright green card — "GOOD NEWS?" — the one warm, hopeful frame in the reel (the head fake). | **VO:** "Now the good news." |
-| B-roll, full frame: Ashwini Vaishnaw — "IT Minister, India"; burned quote on 'victims': "Players are victims, won't be penalised". | **VO:** "Ashwini Vaishnaw says players are victims, won't be penalised." |
-| B-roll, full frame: Priyank Kharge in the Karnataka assembly — "IT Minister, Karnataka"; on 'offshore' the burned line "Warned: a ban pushes players offshore". | **VO:** "But Priyank Kharge warned the ban would push players offshore." |
-| IPL crowd at Wankhede at night, phones up; on 'money' it focus-pulls into the drawn bowl, now dark. | **VO:** "That's where your money is." |
-| SIGNATURE RETURN: the bowl is dark, only the phones glow; the big screen lights "Won't punish you" on 'punish'; the camera starts pulling out of the near stand. | **VO:** "So India won't punish you for this bet." |
-| The pull-out keeps going until every phone is a speck; the big screen adds "Won't protect you" on 'protect'; a held beat of dark. | **VO:** "It won't protect you either." |
-| The giant screen up close: "Still keep your money on Polymarket?" — YES · NO. | **VO:** "Would you still keep your money on Polymarket?" |
+| Frame 0, already moving: a phone held up in the night stands — Polymarket's mark at the top, a red "BANNED IN INDIA" strip across its cricket market "Will India win the final?" — readable by 0.5 s; slow push in. | **VO:** "India banned Polymarket," |
+| The thumb taps YES on 'cricket'; the slip turns green — "Bet placed ✓". | **VO:** "but if you still bet on cricket there," |
+| On 'own' the camera pulls back: the lit phone is the only light in an empty stand — "Your money: on its own". | **VO:** "your money's on its own." |
+| SIGNATURE: the floodlit bowl from the upper tier; the floodlight banks die on 'dark', the big screen strikes "polymarket.com" through — "Blocked · May 2026". | **VO:** "Its website went dark in May," |
+| On 'X account' the Mint headline drops onto the big screen; on 'disappeared' the near-stand phones show a greyed card — "@Polymarket on X · Withheld in India". | **VO:** "and last week even its X account disappeared." |
+| Focus-pull to two gates in the stadium wall: India's hazard tape across Polymarket's gate, but its own shutter stays UP on 'never' — "Still open to India". | **VO:** "But Polymarket never blocked India," |
+| Right gate: Kalshi's sign lights on 'Kalshi' and its shutter rolls DOWN — "Kalshi · India restricted". | **VO:** "unlike its rival Kalshi." |
+| Under the stand, the dark service tunnel: "VPN" lights on the arch on 'VPN'. | **VO:** "So people use a VPN" |
+| A rupee note drops in on 'rupees' and rolls out the far end as a blue coin on 'USDC' — "₹ → USDC". | **VO:** "and turn their rupees into USDC." |
+| The stadium big screen flips to a bright green card on 'good' — "GOOD NEWS?" (the one warm, hopeful frame — the head fake). | **VO:** "The good news is," |
+| B-roll, full frame: Ashwini Vaishnaw — "IT Minister, India". | **VO:** "IT minister Ashwini Vaishnaw says players are victims," |
+| Burned quote lands on 'penalised': "Players are victims, won't be penalised". | **VO:** "won't be penalised." |
+| B-roll, full frame: Priyank Kharge in the Karnataka assembly — "IT Minister, Karnataka"; on 'offshore' the burned line "Warned: a ban pushes players offshore". | **VO:** "But Karnataka's Priyank Kharge warned a ban would push players offshore," |
+| IPL crowd at Wankhede at night, phones up; on 'money' it focus-pulls into the drawn bowl, now dark — "Your money: offshore". | **VO:** "exactly where your money is." |
+| SIGNATURE RETURN: the bowl is dark, only the phones glow; the big screen lights "Won't punish you" on 'punish'; the camera starts pulling out of the near stand. | **VO:** "So India won't punish you," |
+| The pull-out keeps going until every phone is a speck; the big screen adds "Won't protect you" on 'protect'; a held beat of dark. | **VO:** "but it won't protect you either." |
+| The giant screen up close: "Still keep money on Polymarket?" — YES · NO. | **VO:** "Would you still keep money on Polymarket?" |
 | YES lights on 'yes' (one half of the stands flares), NO on 'no' (the other half). Then the end brand. | **VO:** "Comment yes or no." |
 
 ## Narration
 [hook]
-Your cricket bet still goes *through*. <break time="0.3s" />
-That's the problem. <break time="0.6s" />
+India *banned* Polymarket, <break time="0.25s" /> but if you still bet on *cricket* there, <break time="0.2s" /> your money's on its *own*. <break time="0.45s" />
 
 [context]
-India banned money games on *{1 May|the first of May}*. <break time="0.35s" />
-Polymarket's site went dark three weeks later, <break time="0.25s" /> and last week India pulled its X account off your *feed*. <break time="0.65s" />
+Its website went *dark* in May, <break time="0.3s" /> and last week even its X account *disappeared*. <break time="0.6s" />
 
 [proof]
-But Polymarket never blocked *India*. <break time="0.3s" />
-Kalshi *did*. <break time="0.45s" />
-So the rupees slip in by *VPN*, <break time="0.15s" /> as *{USDC|U S D C}*. <break time="0.6s" />
+But Polymarket never blocked *India*, <break time="0.2s" /> unlike its rival *Kalshi*. <break time="0.35s" />
+So people use a *VPN* <break time="0.15s" /> and turn their rupees into *{USDC|U S D C}*. <break time="0.6s" />
 
 [turn]
-Now the *good* news. <break time="0.35s" />
-{Ashwini Vaishnaw|Ashwini Vaishnav} says players are *victims*, <break time="0.15s" /> won't be penalised. <break time="0.4s" />
-But Priyank Kharge warned the ban would push players *offshore*. <break time="0.3s" />
-That's where your *money* is. <break time="0.6s" />
+The *good* news is, <break time="0.2s" /> IT minister {Ashwini Vaishnaw|Ashwini Vaishnav} says players are *victims*, <break time="0.15s" /> won't be penalised. <break time="0.4s" />
+But Karnataka's Priyank Kharge warned a ban would push players *offshore*, <break time="0.25s" /> exactly where your *money* is. <break time="0.6s" />
 
 [sowhat]
-So India won't *punish* you for this bet. <break time="0.25s" />
-It won't *protect* you either. <break time="0.6s" />
+So India won't *punish* you, <break time="0.3s" /> but it won't *protect* you either. <break time="0.65s" />
 
 [end]
-Would you *still* keep your money on Polymarket? <break time="0.2s" />
+Would you *still* keep money on Polymarket? <break time="0.2s" />
 Comment *yes* or no.
