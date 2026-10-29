@@ -3,6 +3,24 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · alphabet-q3-cash-burn v1 (storyteller, Phase A, written to V10–V12 after the fed reel's rejection)
+- V10 (one number, one place) in the script itself: the heroes (−$9.1 billion, −13.7%, ₹6 of every ₹100) are never
+  spoken. Each VO line is a full sentence that means the number without saying it ("this quarter the hole got even
+  deeper." · "investors dumped Alphabet" · "If you own a Nasdaq 100 fund from India"), so the caption reads as the
+  hero's subtitle. A caption-empty alias `{|minus nine billion dollars}` does NOT work: the estimate put the raw braces
+  into captions.json — the alias needs a non-empty left side.
+- V11 written into the AV table: frame 0 (Google's cash gauge + an empty pipe to "YOUR NASDAQ 100 FUND?" + "WHO PAYS?")
+  and the final frame (the same gauge and framing, the pipe lit with ₹ from the fund, "WHO PAYS? YOU DO.") are one
+  device; the spoken loop runs "may be paying" → "you're one of those shareholders".
+- V12: every term is glossed where it's first heard or seen (free cash flow in the same sentence; "since it listed
+  in 2004"; "Alphabet, the company that owns Google"; quarter names as months on screen; buybacks on screen).
+- Data on the day: the US close comes after 20:00 UTC — a same-day US story can't verify "the 13% held". Say nothing
+  that depends on the close: the hero is the two-source intraday low, labelled as the low.
+- Mechanics: prices.json `figures` entries are objects `{"value": <number>, "sources": [≥ 2], "display"}`;
+  compile.py needs a number in `checks[].nse`, so for a non-NSE listing it carries the listing exchange's value
+  (Nasdaq.com) with an `exchange` note. A hook of 16 real words fails (the tag counts) — 15 max. ~95 words +
+  16 breaks ≈ 51 s estimated when the end beat holds a CTA.
+
 ## 2026-10-29 · fed-fomc-2027-schedule v1 (storyteller, Phase A — no editor verdict yet)
 - Non-company story: the price beat became the viewer's own index (Nifty 50, 2026 YTD −12.2%, NSE = Yahoo on all
   12 points) next to the FPI outflow (over ₹3 lakh crore, NSDL via FPJ + Swarajya) — the Fed news is the evidence,
