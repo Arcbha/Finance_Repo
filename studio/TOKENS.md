@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 5 | 1071 | 2k | 7.92M | 425.45M | 864k | **56.76M** | $141.77 |
+| (system) | 5 | 1074 | 2k | 7.96M | 426.37M | 865k | **56.92M** | $142.21 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -30,7 +30,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 2 | 1024 | 2k | 7.74M | 422.72M | 862k | **56.26M** | $140.49 |
+| (system) · orchestrator · claude-opus-5-5 | 2 | 1027 | 2k | 7.78M | 423.64M | 864k | **56.41M** | $140.93 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -93,7 +93,7 @@ engine, audit and rule work that every later reel reuses.
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | script | 4 | 133 | 0k | 529k | 13.11M | 35k | **2.15M** | $5.96 |
-| system | 5 | 1071 | 2k | 7.92M | 425.45M | 864k | **56.76M** | $141.77 |
+| system | 5 | 1074 | 2k | 7.96M | 426.37M | 865k | **56.92M** | $142.21 |
 | visuals | 87 | 2063 | 4k | 10.97M | 285.20M | 1.33M | **48.89M** | $132.82 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
@@ -102,5 +102,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** | $0.09 |
-| claude-opus-5-5 | 77 | 3096 | 6k | 18.05M | 723.67M | 2.19M | **105.91M** | $278.90 |
+| claude-opus-5-5 | 77 | 3099 | 6k | 18.10M | 724.59M | 2.20M | **106.06M** | $279.34 |
 | claude-sonnet-5-5 | 11 | 130 | 0k | 971k | 3.17M | 40k | **1.73M** | $3.47 |
