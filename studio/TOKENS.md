@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 6 | 1165 | 2k | 8.18M | 439.64M | 911k | **58.75M** | $146.86 |
+| (system) | 6 | 1195 | 3k | 8.39M | 446.57M | 928k | **59.79M** | $149.65 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -25,13 +25,14 @@ engine, audit and rule work that every later reel reuses.
 | varmora-granito-q2 | 7 | 161 | 0k | 983k | 20.48M | 214k | **4.35M** | $12.98 |
 | ai-credit-spreads | 8 | 200 | 0k | 868k | 25.46M | 245k | **4.86M** | $14.17 |
 | polymarket-india | 12 | 370 | 1k | 2.15M | 53.12M | 480k | **10.40M** | $30.96 |
-| fed-fomc-2027-schedule | 8 | 201 | 0k | 975k | 21.49M | 245k | **4.59M** | $11.56 |
+| fed-fomc-2027-schedule | 9 | 205 | 0k | 1.02M | 21.58M | 252k | **4.70M** | $11.77 |
+| alphabet-q3-cash-burn | 7 | 265 | 1k | 2.99M | 36.08M | 314k | **8.92M** | $27.88 |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 3 | 1118 | 2k | 8.00M | 436.91M | 910k | **58.24M** | $145.58 |
+| (system) · orchestrator · claude-opus-5-5 | 3 | 1148 | 2k | 8.21M | 443.83M | 927k | **59.28M** | $148.37 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -93,14 +94,19 @@ engine, audit and rule work that every later reel reuses.
 | fed-fomc-2027-schedule · director · claude-opus-5-5 | 1 | 94 | 0k | 482k | 14.03M | 115k | **2.58M** | $7.51 |
 | fed-fomc-2027-schedule · builder · claude-haiku-5-5 | 2 | 21 | 0k | 175k | 912k | 41k | **517k** | $0.05 |
 | fed-fomc-2027-schedule · critic · claude-sonnet-5-5 | 2 | 16 | 0k | 151k | 630k | 31k | **407k** | $0.81 |
+| fed-fomc-2027-schedule · learner · claude-sonnet-5-5 | 1 | 4 | 0k | 50k | 94k | 7k | **105k** | $0.21 |
+| alphabet-q3-cash-burn · storyteller · claude-opus-5-5 | 2 | 67 | 0k | 217k | 5.39M | 89k | **1.25M** | $3.94 |
+| alphabet-q3-cash-burn · orchestrator · claude-opus-5-5 | 1 | 13 | 0k | 18k | 3.01M | 5k | **348k** | $0.79 |
+| alphabet-q3-cash-burn · director · claude-opus-5-5 | 2 | 169 | 0k | 2.62M | 27.12M | 196k | **6.97M** | $22.45 |
+| alphabet-q3-cash-burn · critic · claude-sonnet-5-5 | 2 | 16 | 0k | 141k | 563k | 24k | **353k** | $0.71 |
 
 ## Per area (visuals / script / vo / sfx)
 
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| script | 5 | 182 | 0k | 655k | 17.18M | 85k | **2.96M** | $8.41 |
-| system | 6 | 1165 | 2k | 8.18M | 439.64M | 911k | **58.75M** | $146.86 |
-| visuals | 95 | 2245 | 5k | 11.90M | 304.72M | 1.56M | **53.14M** | $143.38 |
+| script | 6 | 226 | 0k | 819k | 21.60M | 158k | **3.97M** | $11.57 |
+| system | 6 | 1195 | 3k | 8.39M | 446.57M | 928k | **59.79M** | $149.65 |
+| visuals | 102 | 2470 | 5k | 14.78M | 336.48M | 1.80M | **61.15M** | $168.31 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
 ## Per model
@@ -108,5 +114,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 11 | 121 | 0k | 709k | 2.96M | 45k | **1.41M** | $0.14 |
-| claude-opus-5-5 | 83 | 3384 | 7k | 19.04M | 759.90M | 2.45M | **112.03M** | $296.14 |
-| claude-sonnet-5-5 | 13 | 146 | 0k | 1.12M | 3.80M | 72k | **2.14M** | $4.28 |
+| claude-opus-5-5 | 88 | 3663 | 8k | 22.11M | 802.34M | 2.75M | **121.64M** | $326.10 |
+| claude-sonnet-5-5 | 16 | 166 | 0k | 1.31M | 4.46M | 103k | **2.60M** | $5.20 |

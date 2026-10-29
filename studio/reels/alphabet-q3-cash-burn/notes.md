@@ -86,9 +86,9 @@ CashGauge(open) → FundPipe(ask, pull reveal, "WHO PAYS?") → CashTerm (year r
 
 ## Director's changes / assumptions
 - Added `figures.googl_intraday_low_usd` (280.36, prev 324.89; same Nasdaq.com + Yahoo values already in checks) so H2 is computed, not typed. Re-pull after the close as the storyteller notes.
-- Lango's role: the script says "independent tech analyst"; InvestorPlace's author page and Stansberry list him as InvestorPlace's senior / lead tech analyst — on screen "tech-stock analyst · InvestorPlace". Storyteller to confirm.
+- Lango's role: resolved in critic loop 1 — script and screen both say "tech-stock analyst at InvestorPlace (quoted by Fortune)".
 - AV row 3's year strip kept; AV row 9's price draw moved one word later ('dumped') to make room for the mandatory HeadlineProof on 'Thursday'.
 - Positive quarter lamps are all one height (they say "above zero", not size; no two-source quarterly series); the two red bars are to scale with each other (−5.9 / −9.1, 8-K). Footnote on screen: "red bars drawn to scale".
-- No benchmark comparison in the price beat (F24): the AV doesn't ask for one and there is no two-source Nasdaq-100 series in prices.json — flag for the storyteller if the editor wants it.
+- Benchmark: resolved in critic loop 1 — two-source Nasdaq 100 (^NDX) series in prices.json; pale tag "Nasdaq 100, same day: −1.9% at its low" under the price hero.
 - No photo of Lango (largest found 384 px < 1200 px); no 2004 IPO photo ≥ 1200 px reachable.
 - Critic 1 fixes (director): gauge wording (all four appearances via the shared gaugeKit); close frame = gauge + ₹6 + fund card, vote pills and on-frame CTA removed, level rises through ZERO to green on 'shareholders'; PriceCliff ridge = all 22 GOOGL closes (read from prices.json in the shot, endpoints checked against compile) + pale "Nasdaq 100, same day: −1.9% at its low" from figures:ndx_intraday_low (computed, unspoken); QuarterWell note "one lamp per quarter · green lamps not to scale · red bars to scale with each other" 24 px / 70%; ₹6 sub split "of your fund is in Alphabet / as of 30 Sep 2026" (no wrap).
