@@ -1,39 +1,39 @@
 {
   "source": "estimate",
-  "scriptHash": "14b9ea5583de",
+  "scriptHash": "b660e86056a1",
   "voiceOffset": 0.35,
-  "voiceEnd": 43.409,
-  "duration": 45.609,
+  "voiceEnd": 45.235,
+  "duration": 47.435,
   "beats": [
     {
       "id": "hook",
       "start": 0,
-      "end": 4.454
+      "end": 4.654
     },
     {
       "id": "context",
-      "start": 4.454,
-      "end": 10.332
+      "start": 4.654,
+      "end": 15.523
     },
     {
       "id": "proof",
-      "start": 10.332,
-      "end": 19.968
+      "start": 15.523,
+      "end": 22.94
     },
     {
       "id": "turn",
-      "start": 19.968,
-      "end": 33.34
+      "start": 22.94,
+      "end": 35.692
     },
     {
       "id": "sowhat",
-      "start": 33.34,
-      "end": 40.141
+      "start": 35.692,
+      "end": 40.77
     },
     {
       "id": "end",
-      "start": 40.141,
-      "end": 45.609
+      "start": 40.77,
+      "end": 47.435
     }
   ],
   "clauses": [
@@ -48,148 +48,134 @@
       "index": 1,
       "beat": "hook",
       "text": "That's the problem.",
-      "start": 2.949,
-      "end": 4.061
+      "start": 2.999,
+      "end": 4.111
     },
     {
       "index": 2,
       "beat": "context",
-      "text": "India blocked Polymarket.",
-      "start": 4.574,
-      "end": 6.126
+      "text": "India banned money games on *1 May*.",
+      "start": 4.774,
+      "end": 7.67
     },
     {
       "index": 3,
       "beat": "context",
-      "text": "Polymarket never blocked *India*.",
-      "start": 6.413,
-      "end": 8.396
+      "text": "Polymarket's site went dark three weeks later,",
+      "start": 8.051,
+      "end": 11.05
     },
     {
       "index": 4,
       "beat": "context",
-      "text": "Rival Kalshi *did*.",
-      "start": 8.743,
-      "end": 9.821
+      "text": "and last week India pulled its",
+      "start": 11.361,
+      "end": 13.348
     },
     {
       "index": 5,
-      "beat": "proof",
-      "text": "Since 1 May, money games are *banned*.",
-      "start": 10.452,
-      "end": 13.51
+      "beat": "context",
+      "text": "X account off your *feed*.",
+      "start": 13.379,
+      "end": 14.954
     },
     {
       "index": 6,
       "beat": "proof",
-      "text": "Polymarket's site went *dark* three weeks later.",
-      "start": 13.815,
-      "end": 16.708
+      "text": "But Polymarket never blocked *India*.",
+      "start": 15.643,
+      "end": 17.885
     },
     {
       "index": 7,
       "beat": "proof",
-      "text": "Last week, its X account was *withheld*.",
-      "start": 16.955,
-      "end": 19.467
+      "text": "Kalshi *did*.",
+      "start": 18.232,
+      "end": 18.918
     },
     {
       "index": 8,
-      "beat": "turn",
-      "text": "Banks can't process bets.",
-      "start": 20.088,
-      "end": 21.616
+      "beat": "proof",
+      "text": "So the rupees slip in by *VPN*,",
+      "start": 19.399,
+      "end": 21.352
     },
     {
       "index": 9,
-      "beat": "turn",
-      "text": "Users slip in by VPN,",
-      "start": 21.905,
-      "end": 23.34
+      "beat": "proof",
+      "text": "as *USDC*.",
+      "start": 21.548,
+      "end": 22.439
     },
     {
       "index": 10,
       "beat": "turn",
-      "text": "with *USDC*.",
-      "start": 23.536,
-      "end": 24.559
+      "text": "Now the *good* news.",
+      "start": 23.06,
+      "end": 24.19
     },
     {
       "index": 11,
       "beat": "turn",
-      "text": "Ashwini Vaishnaw:",
-      "start": 24.981,
-      "end": 26.13
+      "text": "Ashwini Vaishnaw says players are *victims*,",
+      "start": 24.579,
+      "end": 27.369
     },
     {
       "index": 12,
       "beat": "turn",
-      "text": "players are *victims*,",
-      "start": 26.416,
-      "end": 27.766
+      "text": "won't be penalised.",
+      "start": 27.596,
+      "end": 28.692
     },
     {
       "index": 13,
       "beat": "turn",
-      "text": "won't be penalised.",
-      "start": 27.993,
-      "end": 29.089
+      "text": "But Priyank Kharge warned the ban",
+      "start": 29.171,
+      "end": 31.356
     },
     {
       "index": 14,
       "beat": "turn",
-      "text": "Priyank Kharge",
-      "start": 29.518,
-      "end": 30.445
+      "text": "would push players *offshore*.",
+      "start": 31.388,
+      "end": 33.148
     },
     {
       "index": 15,
       "beat": "turn",
-      "text": "warned:",
-      "start": 30.65,
-      "end": 31.158
+      "text": "That's where your *money* is.",
+      "start": 33.519,
+      "end": 35.189
     },
     {
       "index": 16,
-      "beat": "turn",
-      "text": "players will go *offshore*.",
-      "start": 31.428,
-      "end": 32.989
+      "beat": "sowhat",
+      "text": "So India won't *punish* you for this bet.",
+      "start": 35.812,
+      "end": 38.25
     },
     {
       "index": 17,
       "beat": "sowhat",
-      "text": "Who protects your money there?",
-      "start": 33.46,
-      "end": 35.371
+      "text": "It won't *protect* you either.",
+      "start": 38.531,
+      "end": 40.235
     },
     {
       "index": 18,
-      "beat": "sowhat",
-      "text": "Polymarket's rules let you in.",
-      "start": 35.718,
-      "end": 37.586
+      "beat": "end",
+      "text": "Would you *still* keep your money on Polymarket?",
+      "start": 40.89,
+      "end": 43.803
     },
     {
       "index": 19,
-      "beat": "sowhat",
-      "text": "No Indian rule comes *with* you.",
-      "start": 37.809,
-      "end": 39.73
-    },
-    {
-      "index": 20,
-      "beat": "end",
-      "text": "Would you keep money on it?",
-      "start": 40.261,
-      "end": 41.99
-    },
-    {
-      "index": 21,
       "beat": "end",
       "text": "Comment *yes* or no.",
-      "start": 42.264,
-      "end": 43.409
+      "start": 44.09,
+      "end": 45.235
     }
   ],
   "words": [
@@ -231,549 +217,615 @@
     },
     {
       "text": "That's",
-      "start": 2.949,
-      "end": 3.294,
+      "start": 2.999,
+      "end": 3.344,
       "clause": 1
     },
     {
       "text": "the",
-      "start": 3.341,
-      "end": 3.569,
+      "start": 3.391,
+      "end": 3.619,
       "clause": 1
     },
     {
       "text": "problem.",
-      "start": 3.6,
-      "end": 4.061,
+      "start": 3.65,
+      "end": 4.111,
       "clause": 1
     },
     {
       "text": "India",
-      "start": 4.574,
-      "end": 4.919,
+      "start": 4.774,
+      "end": 5.119,
       "clause": 2
     },
     {
-      "text": "blocked",
-      "start": 4.966,
-      "end": 5.427,
+      "text": "banned",
+      "start": 5.166,
+      "end": 5.569,
       "clause": 2
-    },
-    {
-      "text": "Polymarket.",
-      "start": 5.49,
-      "end": 6.126,
-      "clause": 2
-    },
-    {
-      "text": "Polymarket",
-      "start": 6.413,
-      "end": 7.049,
-      "clause": 3
-    },
-    {
-      "text": "never",
-      "start": 7.136,
-      "end": 7.481,
-      "clause": 3
-    },
-    {
-      "text": "blocked",
-      "start": 7.528,
-      "end": 7.989,
-      "clause": 3
-    },
-    {
-      "text": "India.",
-      "start": 8.052,
-      "end": 8.396,
-      "clause": 3
-    },
-    {
-      "text": "Rival",
-      "start": 8.743,
-      "end": 9.088,
-      "clause": 4
-    },
-    {
-      "text": "Kalshi",
-      "start": 9.135,
-      "end": 9.538,
-      "clause": 4
-    },
-    {
-      "text": "did.",
-      "start": 9.593,
-      "end": 9.821,
-      "clause": 4
-    },
-    {
-      "text": "Since",
-      "start": 10.452,
-      "end": 10.796,
-      "clause": 5
-    },
-    {
-      "text": "the",
-      "start": 10.843,
-      "end": 11.071,
-      "clause": 5
-    },
-    {
-      "text": "first",
-      "start": 11.102,
-      "end": 11.447,
-      "clause": 5
-    },
-    {
-      "text": "of",
-      "start": 11.494,
-      "end": 11.663,
-      "clause": 5
-    },
-    {
-      "text": "May,",
-      "start": 11.686,
-      "end": 12.02,
-      "clause": 5
     },
     {
       "text": "money",
-      "start": 12.065,
-      "end": 12.41,
-      "clause": 5
+      "start": 5.624,
+      "end": 5.968,
+      "clause": 2
     },
     {
       "text": "games",
-      "start": 12.457,
-      "end": 12.802,
-      "clause": 5
+      "start": 6.015,
+      "end": 6.36,
+      "clause": 2
     },
     {
-      "text": "are",
-      "start": 12.849,
-      "end": 13.076,
-      "clause": 5
+      "text": "on",
+      "start": 6.407,
+      "end": 6.576,
+      "clause": 2
     },
     {
-      "text": "banned.",
-      "start": 13.108,
-      "end": 13.51,
-      "clause": 5
+      "text": "the",
+      "start": 6.599,
+      "end": 6.827,
+      "clause": 2
+    },
+    {
+      "text": "first",
+      "start": 6.858,
+      "end": 7.203,
+      "clause": 2
+    },
+    {
+      "text": "of",
+      "start": 7.25,
+      "end": 7.419,
+      "clause": 2
+    },
+    {
+      "text": "May.",
+      "start": 7.442,
+      "end": 7.67,
+      "clause": 2
     },
     {
       "text": "Polymarket's",
-      "start": 13.815,
-      "end": 14.51,
-      "clause": 6
+      "start": 8.051,
+      "end": 8.746,
+      "clause": 3
     },
     {
       "text": "site",
-      "start": 14.605,
-      "end": 14.891,
-      "clause": 6
+      "start": 8.841,
+      "end": 9.127,
+      "clause": 3
     },
     {
       "text": "went",
-      "start": 14.93,
-      "end": 15.216,
-      "clause": 6
+      "start": 9.166,
+      "end": 9.452,
+      "clause": 3
     },
     {
       "text": "dark",
-      "start": 15.255,
-      "end": 15.542,
-      "clause": 6
+      "start": 9.491,
+      "end": 9.778,
+      "clause": 3
     },
     {
       "text": "three",
-      "start": 15.581,
-      "end": 15.925,
-      "clause": 6
+      "start": 9.817,
+      "end": 10.161,
+      "clause": 3
     },
     {
       "text": "weeks",
-      "start": 15.972,
-      "end": 16.317,
-      "clause": 6
+      "start": 10.208,
+      "end": 10.553,
+      "clause": 3
     },
     {
-      "text": "later.",
-      "start": 16.364,
-      "end": 16.708,
-      "clause": 6
+      "text": "later,",
+      "start": 10.6,
+      "end": 11.05,
+      "clause": 3
     },
     {
-      "text": "Last",
-      "start": 16.955,
-      "end": 17.242,
-      "clause": 7
+      "text": "and",
+      "start": 11.361,
+      "end": 11.589,
+      "clause": 4
     },
     {
-      "text": "week,",
-      "start": 17.281,
-      "end": 17.672,
-      "clause": 7
+      "text": "last",
+      "start": 11.62,
+      "end": 11.906,
+      "clause": 4
+    },
+    {
+      "text": "week",
+      "start": 11.945,
+      "end": 12.232,
+      "clause": 4
+    },
+    {
+      "text": "India",
+      "start": 12.271,
+      "end": 12.615,
+      "clause": 4
+    },
+    {
+      "text": "pulled",
+      "start": 12.662,
+      "end": 13.065,
+      "clause": 4
     },
     {
       "text": "its",
-      "start": 17.726,
-      "end": 17.954,
-      "clause": 7
+      "start": 13.12,
+      "end": 13.348,
+      "clause": 4
     },
     {
       "text": "X",
-      "start": 17.985,
-      "end": 18.143,
-      "clause": 7
+      "start": 13.379,
+      "end": 13.537,
+      "clause": 5
     },
     {
       "text": "account",
-      "start": 18.165,
-      "end": 18.626,
+      "start": 13.559,
+      "end": 14.02,
+      "clause": 5
+    },
+    {
+      "text": "off",
+      "start": 14.083,
+      "end": 14.311,
+      "clause": 5
+    },
+    {
+      "text": "your",
+      "start": 14.342,
+      "end": 14.628,
+      "clause": 5
+    },
+    {
+      "text": "feed.",
+      "start": 14.667,
+      "end": 14.954,
+      "clause": 5
+    },
+    {
+      "text": "But",
+      "start": 15.643,
+      "end": 15.871,
+      "clause": 6
+    },
+    {
+      "text": "Polymarket",
+      "start": 15.902,
+      "end": 16.538,
+      "clause": 6
+    },
+    {
+      "text": "never",
+      "start": 16.625,
+      "end": 16.969,
+      "clause": 6
+    },
+    {
+      "text": "blocked",
+      "start": 17.016,
+      "end": 17.478,
+      "clause": 6
+    },
+    {
+      "text": "India.",
+      "start": 17.541,
+      "end": 17.885,
+      "clause": 6
+    },
+    {
+      "text": "Kalshi",
+      "start": 18.232,
+      "end": 18.635,
       "clause": 7
     },
     {
-      "text": "was",
-      "start": 18.689,
-      "end": 18.917,
+      "text": "did.",
+      "start": 18.69,
+      "end": 18.918,
       "clause": 7
     },
     {
-      "text": "withheld.",
-      "start": 18.948,
-      "end": 19.467,
-      "clause": 7
-    },
-    {
-      "text": "Banks",
-      "start": 20.088,
-      "end": 20.433,
+      "text": "So",
+      "start": 19.399,
+      "end": 19.568,
       "clause": 8
     },
     {
-      "text": "can't",
-      "start": 20.48,
-      "end": 20.766,
+      "text": "the",
+      "start": 19.592,
+      "end": 19.819,
       "clause": 8
     },
     {
-      "text": "process",
-      "start": 20.805,
-      "end": 21.266,
+      "text": "rupees",
+      "start": 19.85,
+      "end": 20.253,
       "clause": 8
-    },
-    {
-      "text": "bets.",
-      "start": 21.329,
-      "end": 21.616,
-      "clause": 8
-    },
-    {
-      "text": "Users",
-      "start": 21.905,
-      "end": 22.249,
-      "clause": 9
     },
     {
       "text": "slip",
-      "start": 22.296,
-      "end": 22.582,
-      "clause": 9
+      "start": 20.308,
+      "end": 20.595,
+      "clause": 8
     },
     {
       "text": "in",
-      "start": 22.621,
-      "end": 22.791,
-      "clause": 9
+      "start": 20.634,
+      "end": 20.803,
+      "clause": 8
     },
     {
       "text": "by",
-      "start": 22.814,
-      "end": 22.984,
-      "clause": 9
+      "start": 20.826,
+      "end": 20.996,
+      "clause": 8
     },
     {
       "text": "VPN,",
-      "start": 23.007,
-      "end": 23.34,
+      "start": 21.019,
+      "end": 21.352,
+      "clause": 8
+    },
+    {
+      "text": "as",
+      "start": 21.548,
+      "end": 21.717,
       "clause": 9
     },
     {
-      "text": "with",
-      "start": 23.536,
-      "end": 23.822,
-      "clause": 10
-    },
-    {
       "text": "U",
-      "start": 23.861,
-      "end": 24.019,
-      "clause": 10
+      "start": 21.74,
+      "end": 21.899,
+      "clause": 9
     },
     {
       "text": "S",
-      "start": 24.041,
-      "end": 24.199,
-      "clause": 10
+      "start": 21.92,
+      "end": 22.079,
+      "clause": 9
     },
     {
       "text": "D",
-      "start": 24.221,
-      "end": 24.379,
-      "clause": 10
+      "start": 22.1,
+      "end": 22.259,
+      "clause": 9
     },
     {
       "text": "C.",
-      "start": 24.401,
-      "end": 24.559,
+      "start": 22.28,
+      "end": 22.439,
+      "clause": 9
+    },
+    {
+      "text": "Now",
+      "start": 23.06,
+      "end": 23.288,
+      "clause": 10
+    },
+    {
+      "text": "the",
+      "start": 23.319,
+      "end": 23.547,
+      "clause": 10
+    },
+    {
+      "text": "good",
+      "start": 23.578,
+      "end": 23.865,
+      "clause": 10
+    },
+    {
+      "text": "news.",
+      "start": 23.904,
+      "end": 24.19,
       "clause": 10
     },
     {
       "text": "Ashwini",
-      "start": 24.981,
-      "end": 25.442,
+      "start": 24.579,
+      "end": 25.04,
       "clause": 11
     },
     {
-      "text": "Vaishnav:",
-      "start": 25.505,
-      "end": 26.13,
+      "text": "Vaishnav",
+      "start": 25.103,
+      "end": 25.623,
+      "clause": 11
+    },
+    {
+      "text": "says",
+      "start": 25.694,
+      "end": 25.98,
       "clause": 11
     },
     {
       "text": "players",
-      "start": 26.416,
-      "end": 26.877,
-      "clause": 12
+      "start": 26.019,
+      "end": 26.48,
+      "clause": 11
     },
     {
       "text": "are",
-      "start": 26.94,
-      "end": 27.168,
-      "clause": 12
+      "start": 26.543,
+      "end": 26.771,
+      "clause": 11
     },
     {
       "text": "victims,",
-      "start": 27.199,
-      "end": 27.766,
-      "clause": 12
+      "start": 26.802,
+      "end": 27.369,
+      "clause": 11
     },
     {
       "text": "won't",
-      "start": 27.993,
-      "end": 28.279,
-      "clause": 13
+      "start": 27.596,
+      "end": 27.882,
+      "clause": 12
     },
     {
       "text": "be",
-      "start": 28.318,
-      "end": 28.488,
-      "clause": 13
+      "start": 27.921,
+      "end": 28.091,
+      "clause": 12
     },
     {
       "text": "penalised.",
-      "start": 28.511,
-      "end": 29.089,
+      "start": 28.114,
+      "end": 28.692,
+      "clause": 12
+    },
+    {
+      "text": "But",
+      "start": 29.171,
+      "end": 29.399,
       "clause": 13
     },
     {
       "text": "Priyank",
-      "start": 29.518,
-      "end": 29.979,
-      "clause": 14
+      "start": 29.43,
+      "end": 29.891,
+      "clause": 13
     },
     {
       "text": "Kharge",
-      "start": 30.042,
-      "end": 30.445,
+      "start": 29.954,
+      "end": 30.357,
+      "clause": 13
+    },
+    {
+      "text": "warned",
+      "start": 30.412,
+      "end": 30.815,
+      "clause": 13
+    },
+    {
+      "text": "the",
+      "start": 30.87,
+      "end": 31.098,
+      "clause": 13
+    },
+    {
+      "text": "ban",
+      "start": 31.129,
+      "end": 31.356,
+      "clause": 13
+    },
+    {
+      "text": "would",
+      "start": 31.388,
+      "end": 31.732,
       "clause": 14
     },
     {
-      "text": "warned:",
-      "start": 30.65,
-      "end": 31.158,
-      "clause": 15
+      "text": "push",
+      "start": 31.779,
+      "end": 32.065,
+      "clause": 14
     },
     {
       "text": "players",
-      "start": 31.428,
-      "end": 31.889,
-      "clause": 16
-    },
-    {
-      "text": "will",
-      "start": 31.952,
-      "end": 32.238,
-      "clause": 16
-    },
-    {
-      "text": "go",
-      "start": 32.277,
-      "end": 32.446,
-      "clause": 16
+      "start": 32.104,
+      "end": 32.566,
+      "clause": 14
     },
     {
       "text": "offshore.",
-      "start": 32.47,
-      "end": 32.989,
-      "clause": 16
+      "start": 32.629,
+      "end": 33.148,
+      "clause": 14
     },
     {
-      "text": "Who",
-      "start": 33.46,
-      "end": 33.688,
-      "clause": 17
+      "text": "That's",
+      "start": 33.519,
+      "end": 33.864,
+      "clause": 15
     },
     {
-      "text": "protects",
-      "start": 33.719,
-      "end": 34.239,
-      "clause": 17
+      "text": "where",
+      "start": 33.911,
+      "end": 34.255,
+      "clause": 15
     },
     {
       "text": "your",
-      "start": 34.31,
-      "end": 34.596,
-      "clause": 17
+      "start": 34.302,
+      "end": 34.588,
+      "clause": 15
     },
     {
       "text": "money",
-      "start": 34.635,
-      "end": 34.979,
-      "clause": 17
+      "start": 34.627,
+      "end": 34.972,
+      "clause": 15
     },
     {
-      "text": "there?",
-      "start": 35.026,
-      "end": 35.371,
-      "clause": 17
+      "text": "is.",
+      "start": 35.019,
+      "end": 35.189,
+      "clause": 15
     },
     {
-      "text": "Polymarket's",
-      "start": 35.718,
-      "end": 36.413,
-      "clause": 18
+      "text": "So",
+      "start": 35.812,
+      "end": 35.981,
+      "clause": 16
     },
     {
-      "text": "rules",
-      "start": 36.507,
-      "end": 36.852,
-      "clause": 18
+      "text": "India",
+      "start": 36.004,
+      "end": 36.349,
+      "clause": 16
     },
     {
-      "text": "let",
-      "start": 36.899,
-      "end": 37.127,
-      "clause": 18
+      "text": "won't",
+      "start": 36.396,
+      "end": 36.682,
+      "clause": 16
+    },
+    {
+      "text": "punish",
+      "start": 36.721,
+      "end": 37.124,
+      "clause": 16
     },
     {
       "text": "you",
-      "start": 37.158,
-      "end": 37.386,
-      "clause": 18
+      "start": 37.179,
+      "end": 37.407,
+      "clause": 16
     },
     {
-      "text": "in.",
-      "start": 37.417,
-      "end": 37.586,
-      "clause": 18
+      "text": "for",
+      "start": 37.438,
+      "end": 37.666,
+      "clause": 16
     },
     {
-      "text": "No",
-      "start": 37.809,
-      "end": 37.979,
-      "clause": 19
+      "text": "this",
+      "start": 37.697,
+      "end": 37.983,
+      "clause": 16
     },
     {
-      "text": "Indian",
-      "start": 38.002,
-      "end": 38.405,
-      "clause": 19
+      "text": "bet.",
+      "start": 38.022,
+      "end": 38.25,
+      "clause": 16
     },
     {
-      "text": "rule",
-      "start": 38.46,
-      "end": 38.746,
-      "clause": 19
+      "text": "It",
+      "start": 38.531,
+      "end": 38.701,
+      "clause": 17
     },
     {
-      "text": "comes",
-      "start": 38.785,
-      "end": 39.13,
-      "clause": 19
+      "text": "won't",
+      "start": 38.724,
+      "end": 39.01,
+      "clause": 17
     },
     {
-      "text": "with",
-      "start": 39.177,
-      "end": 39.463,
-      "clause": 19
+      "text": "protect",
+      "start": 39.049,
+      "end": 39.51,
+      "clause": 17
     },
     {
-      "text": "you.",
-      "start": 39.502,
-      "end": 39.73,
-      "clause": 19
+      "text": "you",
+      "start": 39.573,
+      "end": 39.801,
+      "clause": 17
+    },
+    {
+      "text": "either.",
+      "start": 39.832,
+      "end": 40.235,
+      "clause": 17
     },
     {
       "text": "Would",
-      "start": 40.261,
-      "end": 40.606,
-      "clause": 20
+      "start": 40.89,
+      "end": 41.234,
+      "clause": 18
     },
     {
       "text": "you",
-      "start": 40.653,
-      "end": 40.88,
-      "clause": 20
+      "start": 41.281,
+      "end": 41.509,
+      "clause": 18
+    },
+    {
+      "text": "still",
+      "start": 41.54,
+      "end": 41.885,
+      "clause": 18
     },
     {
       "text": "keep",
-      "start": 40.911,
-      "end": 41.198,
-      "clause": 20
+      "start": 41.932,
+      "end": 42.218,
+      "clause": 18
+    },
+    {
+      "text": "your",
+      "start": 42.257,
+      "end": 42.543,
+      "clause": 18
     },
     {
       "text": "money",
-      "start": 41.237,
-      "end": 41.581,
-      "clause": 20
+      "start": 42.582,
+      "end": 42.927,
+      "clause": 18
     },
     {
       "text": "on",
-      "start": 41.628,
-      "end": 41.798,
-      "clause": 20
+      "start": 42.974,
+      "end": 43.144,
+      "clause": 18
     },
     {
-      "text": "it?",
-      "start": 41.821,
-      "end": 41.99,
-      "clause": 20
+      "text": "Polymarket?",
+      "start": 43.167,
+      "end": 43.803,
+      "clause": 18
     },
     {
       "text": "Comment",
-      "start": 42.264,
-      "end": 42.725,
-      "clause": 21
+      "start": 44.09,
+      "end": 44.551,
+      "clause": 19
     },
     {
       "text": "yes",
-      "start": 42.788,
-      "end": 43.016,
-      "clause": 21
+      "start": 44.614,
+      "end": 44.842,
+      "clause": 19
     },
     {
       "text": "or",
-      "start": 43.047,
-      "end": 43.216,
-      "clause": 21
+      "start": 44.873,
+      "end": 45.042,
+      "clause": 19
     },
     {
       "text": "no.",
-      "start": 43.239,
-      "end": 43.409,
-      "clause": 21
+      "start": 45.066,
+      "end": 45.235,
+      "clause": 19
     }
   ]
 }

@@ -3,6 +3,20 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-29 · polymarket-india v3 → v4 (the six storytelling laws, T20)
+- Editor: "the game is made on script and not on edit … tight Netflix-type script, else it's boring" — v3 failed the
+  new checks: 0 but/so turns (a fact list linked by "and then"), 17 sentences all 3–8 words (drum machine), no LENS,
+  no LAST LINE.
+- v4: last line written first — "So India won't punish you for this bet. It won't protect you either." (loops into
+  "Your cricket bet still goes through."); lens moved from the crackdown to the person who pays (the minister's
+  "players are victims, won't be penalised" turned from reassurance into the risk via a "Now the good news." head fake);
+  4 BUT + 3 THEREFORE links; lengths 6·3·7·18·5·2·9·4·9·10·5·8·5·8·4; 99 words, 44.9 s est.; cut "Banks can't
+  process bets" and "Rival" to hold 3 proof beats.
+- Rules it implies: (1) a quote that sounds like good news is the best head fake — let the BUT flip it; (2) a news
+  timeline (law date · site dark · X withheld) belongs in ONE long builder sentence that crashes into a 2–5-word
+  punch, never three short sentences in a row; (3) a pronoun in the CTA must not point at the last line's subject
+  ("Would you keep money on it?" after "It won't protect you" = India) — name the noun.
+
 ## 2026-10-29 · polymarket-india v3 (first script by the reel-script skill)
 - Hook kept (of 3): "Your cricket bet still goes through. That's the problem." — the viewer's money first, expectation flipped.
   Rejected: "India blocked Polymarket. Polymarket never blocked India." (sharp, but the viewer isn't in it → used as

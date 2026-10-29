@@ -1,32 +1,68 @@
-# polymarket-india — director notes (v3 · reel-script skill T19 · 2026-10-29)
+# polymarket-india — notes (v4 script · storyteller · reel-script skill v2 / T20 · 2026-10-29)
 
-**Angle:** the bet that still works is the danger — India blocked Polymarket, Polymarket never blocked India, so rupees still get in (VPN, USDC) to an app no Indian bank, regulator or rule stands behind.
-**Visual idea:** a cricket ground at night (what Indians bet on); the crackdown happens to the ground's own hardware — a phone shutter, the stadium gates, the lighting panel, the floodlights — while the money takes the service tunnel underneath and the phones in the stands stay lit.
-**Signature:** `FloodlitBowl` — floodlights die bank by bank on "The website went *dark* in May" (17.3–19.3 s), returns dark with only the phones lit and a pull-out reveal on "Polymarket's rules let you in. No Indian rule comes *with* you." (37.4–42.8 s) — 7.4 s total, non-adjacent.
+v3 kept as `script-v3.md` (failed T20: 0 but/so turns — a list linked by "and then"; every sentence 3–8 words; no LENS; no LAST LINE).
+**Lens:** everyone runs the crackdown ("India blocks Polymarket, now its X account too") → ours: the person who pays — the law calls the bettor a victim and walks away: no punishment, no protection.
+**Last line (written first):** "So India won't punish you for this bet. It won't protect you either." → loops into line 1 "Your cricket bet still goes through." on replay.
+**Visual idea (unchanged world):** a cricket ground at night; the crackdown hits the ground's hardware (breaker panel, floodlights, gates) while the money takes the service tunnel and the phones in the stands stay lit.
 
 ## Hook options (reel-script step 2)
-1. Contrast — "India blocked Polymarket. Polymarket never blocked India." Sharp, but the viewer isn't in it; kept as the RE-HOOK at 4.6–8 s.
-2. Direct question — "Betting on IPL over a VPN? Whose rules cover you?" Reads like an ad, puts "VPN" in the first second (could read as a how-to), two questions.
-3. **Kept** — thriller / pattern interrupt: "Your cricket bet still goes *through*. That's the problem." Their money in second 1, counter-intuitive (working = bad), 6 words, and it matches frame 0 (the thumb taps YES, the pay row goes through; the shutter slams on "blocked").
+1. Bold claim / head fake — "India won't punish you for this bet." Strong, but it gives away the turn in second 1 (the "good news" head fake has nothing left to fake) → became the payoff instead.
+2. Contrast — "Blocked in India. Your bet still goes through." Names the plot, but the viewer's money is second; and "blocked" opens two beats in a row.
+3. **Kept** — pattern interrupt / contrast: "Your cricket bet still goes through. That's the problem." Their money in second 1, counter-intuitive (working = bad), 6 words, frame 0 shows it (YES tap → green "Bet placed ✓" under a red "Blocked in India" strip); and the last line explains it on the loop.
+
+## Beat chain (law 1)
+hook (bet goes through — problem) **BUT** India banned money games 1 May, site dark 3 weeks later, X account pulled last week **BUT** Polymarket never blocked India, Kalshi did **THEREFORE** rupees slip in by VPN as USDC **BUT** (head fake "Now the good news") Vaishnaw: players are victims, won't be penalised **BUT** Kharge warned the ban would push players offshore — where your money is **THEREFORE** India won't punish you, won't protect you either **THEREFORE** CTA. 4 BUT · 3 THEREFORE · 0 "and then".
+Sentence lengths (words): 6 · 3 · 7 · 18 · 5 · 2 · 9 · 4 · 9 · 10 · 5 · 8 · 5 · 8 · 4 = 99 words, 44.9 s estimated.
+
+## Every-time checklist (reel-script v2)
+- [x] LENS written: crackdown → the person who pays (no punishment, no protection)
+- [x] Last line written first; shareable alone; loops into line 1
+- [x] Beats one per line with BUT / THEREFORE; zero "and then"; 4 "but" turns
+- [x] Jagged edge: ≤ 4 words (3, 2, 4, 4), 8–12 (9, 9, 10, 8, 8), one 18-word builder; never 3 alike in a row
+- [x] Voice-note test: "you / your", contractions, "pulled its X account off your feed", "slip in"
+- [x] Hook names the plot; frame 0 shows it (YES tap → "Bet placed ✓" under "Blocked in India") by 0.5 s
+- [x] Stakes (T15) · 3 proof beats (ban timeline · Polymarket never blocked/Kalshi did · VPN + USDC) · quotes in the source's words · two-source facts · no buy/sell call, no advice to bet or use a VPN
+- [x] One CTA that grows from the last line ("won't protect you" → "would you still keep your money on Polymarket?")
 
 ## Self-score (reel-script step 6)
 | criterion | 1–5 | note |
 |---|---|---|
-| Hook: would a muted thumb stop in 1 s? | 4 | phone with "Will India win the final?" + YES tap, burned "through." by 0.35 s |
-| Stake: is it the viewer's money, said plainly? | 5 | "your cricket bet", "your money there", "keep money on it" |
-| Specific: every line has this story's noun or number | 4 | "That's the problem." is the one generic line — kept as the 3-word punch after the hook |
-| Flow: each line earns the next | 4 | hook → contrast → Kalshi → law → dark → X → bank wall → tunnel → minister vs minister → answer → CTA |
-| Spoken: reads aloud without stumbling | 4 | short fragments; aliases for Vaishnaw / 69A / USDC |
-| Slop-free | 5 | none of the banned phrases; one "It's not X" pattern: none; named actors only |
-| Payoff closes the QUESTION | 4 | "Polymarket's rules let you in. No Indian rule comes with you." — answers whose rules |
-| One natural CTA | 5 | "Would you keep money on it? Comment yes or no." (no advice to bet / use a VPN) |
+| Hook: would a muted thumb stop in 1 s? | 4 | green "Bet placed ✓" under a red "Blocked in India" strip — the contradiction reads muted |
+| Stake: is it the viewer's money, said plainly? | 5 | "your cricket bet", "where your money is", "won't protect you" |
+| Specific: every line has this story's noun or number | 4 | "That's the problem." and "Now the good news." are deliberately bare — punch and head fake |
+| Flow: each line earns the next | 4 | each line answers or flips the last; no swappable line |
+| Spoken: voice-note-to-a-friend tone | 4 | contractions, "you"; the two minister lines are the most formal — kept for exact quotes |
+| Dance: every beat linked by BUT / THEREFORE | 5 | 4 BUT, 3 THEREFORE, head fake at 23 s |
+| Rhythm: jagged edge, one long builder | 4 | 18-word builder rolls into a 5-word punch + a 2-word punch |
+| Lens: a category of one | 4 | the victim-who's-on-his-own angle; nobody else turns the minister's reassurance into the risk |
+| Last line: shareable alone, loops to line 1 | 5 | "India won't punish you for this bet. It won't protect you either." |
+| Slop-free | 5 | no banned phrases; named actors only |
+| Payoff closes the QUESTION | 4 | who protects the money? — no one Indian; said as a consequence, not a call |
+| One natural CTA | 5 | "Would you still keep your money on Polymarket? Comment yes or no." ("still" echoes line 1) |
+
+## Assumptions / single-source items (v4)
+- "It won't protect you either" is the reel's conclusion, not a quote — drawn from two-sourced facts: Polymarket is blocked in India (offshore, outside Indian rules), banks are barred from processing such payments, players are "victims" the law won't penalise. No source says the words "won't protect".
+- Kharge is reported speech, no quote marks: "warned the ban would push players offshore" ← Business Today ("citizens will be forced to play on offshore servers") + The Week/PTI ("prohibition would drive users to unregulated offshore platforms"). On screen: "Warned: a ban pushes players offshore" (no quote marks).
+- "Pulled its X account off your feed" = account withheld in India (visible outside India) — Mint, CryptoTimes, SigmaPlay.
+- "Three weeks later" = 1 May rules → 21–22 May DNS blocks / blocking order (Mint, Crypto Briefing, nextpredict).
+- Dropped from v3: "Banks can't process bets" (kept in sources; cut to hold 3 proof beats) and "Rival".
+
+## Visuals to change for v4 (for the director — script only here; shotlist.json / shots / assets untouched)
+- PocketMarket (0–4.6 s): add a red "Blocked in India" strip above the market and turn the pay row into a green "Bet placed ✓" on 'through'; punch on 'problem' lands on the tick, not a shutter (the v3 roller-shutter slam on "India blocked Polymarket" is gone).
+- Order change: BreakerPanel now comes 3rd ("India banned money games on 1 May" — one breaker, no 69A trip), then FloodlitBowl #1 carries the whole 18-word builder (dark on 'dark', Mint/X headline onto the big screen on 'X account', a greyed "Account withheld" on near-stand phones on 'feed') — the separate HeadlineProof shot folds into the bowl.
+- RollerShutters (two gates) moves after the bowl ("But Polymarket never blocked India." / "Kalshi did.").
+- ServiceTunnel: the bank-turnstile half goes (no "Banks can't process" line); VPN arch + ₹ → USDC coin only.
+- NEW shot: "Now the good news." — big screen flips to a bright green "GOOD NEWS?" card (~1.2 s, the head fake).
+- B-roll Vaishnaw / Kharge unchanged (re-burn Kharge's line as "Warned: a ban pushes players offshore").
+- FloodlitBowl #2 (dark, phones glow, pull-out) now carries "That's where your money is." → "Won't punish you" → "Won't protect you" on the big screen.
+- StandsPoll: question becomes "Still keep your money on Polymarket?" (YES/NO unchanged).
 
 ## Techniques (2 cards, unchanged)
 - Ghost-word-on-band → the `sodium` lamp halo behind the key word (x-2112030785037594624 "Subtitle play 1") — T10, T12.
 - "Dot-glyph field over glow floor" + "alone, then text, then hold" (x-2111713640881778688) → crowd phone-dot fields (bowl, StandsPoll), the hook phone alone then the block — T16, T17.
 - Camera v2 (T11): frame-0 push on the phone, punch "problem" (3.6), whip into the panel on "Since" (10.3), punch "dark" (18.5); the bowl's return is the pull (its keys zoom 1.75 → 1.0). 3 accents, ≥ 5 s apart.
 
-## Shot plan v3 (estimated timings, compiled — voice 45.8 s est., reel 47.9 s)
+## Shot plan v3 — superseded by the v4 script, kept for the director (estimated timings, compiled — voice 45.8 s est., reel 47.9 s)
 1. 0.00 PocketMarket — "Your cricket bet still goes through. That's the problem. India blocked Polymarket." (tap "bet", pay "through", shutter starts "problem", slams "blocked" 4.97 = the interrupt)
 2. 6.54 RollerShutters — "Polymarket never blocked India. Rival Kalshi did." (tape "never", tag "India", Kalshi sign/shutter "Kalshi"/"did")
 3. 10.25 BreakerPanel (whip in) — "Since 1 May, money games are banned. MeitY named Polymarket under Section 69A." (trips May / banned / Polymarket / sixty-nine)
