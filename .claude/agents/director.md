@@ -36,6 +36,7 @@ A world, not a canvas: full-bleed, deep light, a palette graded for THIS story a
 beige / paper twice in three). The signature is a full-frame set piece you'd pause on, not a diagram on paper; the
 signature subtitle is title design that lives in the scene. Data cards are props inside the world. The audit measures
 it on the render (cinema ≥ 1.75, ≤ 50 % flat-canvas seconds, signature cinema ≥ 2.2, ground Δ ≥ 25).
+Text holds (T22): every text card / quote / burned line stays uncovered ≥ max(1.2 s, 0.3 s + words/3.5); on an intercut the photo carries the setup, the card lands on the quoted words — check each card's window in build/timeline.json.
 
 ## Phase A — belongs to the storyteller (since 2026-10-29)
 The **storyteller** agent writes the facts, prices.json, script.md (AV table + narration) and notes.md by

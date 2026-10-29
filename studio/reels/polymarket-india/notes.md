@@ -131,3 +131,5 @@ Angle: the "good news" (no punishment) is the bad news (no protection). Visual i
 10. 48.53 EndBrand
 Accents: punch 'dark' 8.13 · punch 'never' 13.90 · whip 'good' 25.47 (3, ≥ 5 s apart). B-roll 10.26 s / 50.23 s = 20.4 % (3 photos) — thin margin, re-check at the voice pass. Signature 2.57 + 5.44 = 8.0 s.
 Reel-local shots new in v5: LoneStand, BigScreen (+ RollerShutters walk-in flow, FloodlitBowl screen lines). BreakerPanel unused (file kept).
+
+- 2026-10-29 card-hold fix (T22): photo on the name, card on the quote — Vaishnaw 27.30–29.94 → card 2 on "victims" 29.94–32.01; Kharge 32.01–35.56 → card 3 on "push" 35.56–37.58; Wankhede (day) 37.58–39.20 → dark bowl; IPL crowd moved to "So people are now using a VPN" 17.34–19.59 (tunnel VPN stencil on its lift). B-roll 4 photos, 10.07 s = 20.0 %. Also: LoneStand line2 on "on", FloodlitBowl in at website−0.1 ("on its own" 0.7 → 1.3 s).

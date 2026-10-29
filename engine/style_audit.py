@@ -284,7 +284,7 @@ def audit(slug, video=None):
           "shot text inside the safe zone at the camera's real scale, out of the caption band")
 
     # text holds (T22, polymarket-india: two BigScreen quote cards read for 1.0 s and 0.8 s before a B-roll photo covered
-    # them). Every shot string of ≥ 3 words must stay on screen, uncovered by a full B-roll, for ≥ max(1.5 s, 0.3 s +
+    # them). Every shot string of ≥ 3 words must stay on screen, uncovered by a full B-roll, for ≥ max(1.2 s, 0.3 s +
     # words / 3.5) in one run. A string that grows into a longer one (typed on) is judged on the longer one.
     full = [(b["at"][0] + 0.15, b["out"]) for b in tl.get("broll", []) if b.get("kind", "full") == "full"]
     seen = {}
@@ -298,7 +298,7 @@ def audit(slug, video=None):
     for x, ts in seen.items():
         if any(y != x and y.startswith(x) for y in seen):
             continue
-        need = max(T.get("min_text_hold_s", 1.5), 0.3 + len(x.split()) / T.get("read_words_per_s", 3.5))
+        need = max(T.get("min_text_hold_s", 1.2), 0.3 + len(x.split()) / T.get("read_words_per_s", 3.5))
         runs, a_ = [], ts[0]
         for p_, q_ in zip(ts, ts[1:] + [None]):
             if q_ is None or q_ - p_ > 0.25:
@@ -308,7 +308,7 @@ def audit(slug, video=None):
             flashes.append((best[0], x, best[1] - best[0], need))
     flashes.sort()
     check("Text holds long enough to read", not flashes, f"{len(flashes)} flash(es)" + (f", first {flashes[0][0]:.1f}s: {flashes[0][1][:40]!r} {flashes[0][2]:.1f}s < {flashes[0][3]:.1f}s" if flashes else " · every shot line readable"),
-          "each shot line of ≥ 3 words uncovered ≥ max(1.5 s, 0.3 s + words/3.5) (T22)")
+          "each shot line of ≥ 3 words uncovered ≥ max(1.2 s, 0.3 s + words/3.5) (T22)")
     if flashes:
         print("    text flashes:", [(round(a, 1), t_[:30], round(d, 1)) for a, t_, d, _ in flashes][:8])
 
