@@ -1,7 +1,7 @@
 {
  "slug": "fed-fomc-2027-schedule",
- "duration": 47.995,
- "voiceEnd": 47.623,
+ "duration": 48.254,
+ "voiceEnd": 47.882,
  "timingsSource": "estimate",
  "brand": {
   "wordmark": [
@@ -83,15 +83,15 @@
  "ghosts": [
   {
    "word": "PAPERWORK",
-   "in": 12.229,
-   "out": 13.305,
+   "in": 12.488,
+   "out": 13.564,
    "band": false
   }
  ],
  "moves": [
   {
    "kind": "step",
-   "at": 3.974,
+   "at": 3.923,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -101,7 +101,7 @@
   },
   {
    "kind": "step",
-   "at": 6.806,
+   "at": 7.065,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -109,7 +109,7 @@
   },
   {
    "kind": "step",
-   "at": 8.035,
+   "at": 8.293,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -119,7 +119,7 @@
   },
   {
    "kind": "step",
-   "at": 11.253,
+   "at": 11.512,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -127,7 +127,7 @@
   },
   {
    "kind": "step",
-   "at": 13.305,
+   "at": 13.564,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -137,7 +137,7 @@
   },
   {
    "kind": "step",
-   "at": 15.907,
+   "at": 16.166,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -147,7 +147,7 @@
   },
   {
    "kind": "step",
-   "at": 18.704,
+   "at": 18.963,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -155,14 +155,14 @@
   },
   {
    "kind": "punch",
-   "at": 18.963,
+   "at": 19.222,
    "amt": 0.07,
    "dur": 0.9,
-   "rel": 28.929
+   "rel": 29.188
   },
   {
    "kind": "step",
-   "at": 28.929,
+   "at": 29.188,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -170,7 +170,7 @@
   },
   {
    "kind": "step",
-   "at": 30.298,
+   "at": 30.557,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -180,14 +180,14 @@
   },
   {
    "kind": "punch",
-   "at": 31.28,
+   "at": 31.539,
    "amt": 0.06,
    "dur": 0.9,
-   "rel": 35.645
+   "rel": 35.904
   },
   {
    "kind": "step",
-   "at": 35.645,
+   "at": 35.904,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -195,7 +195,7 @@
   },
   {
    "kind": "step",
-   "at": 36.679,
+   "at": 36.938,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -205,7 +205,7 @@
   },
   {
    "kind": "step",
-   "at": 39.991,
+   "at": 40.25,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -213,14 +213,14 @@
   },
   {
    "kind": "pull",
-   "at": 40.291,
+   "at": 40.55,
    "amt": 0.15,
    "dur": 1.4,
-   "from": 39.991
+   "from": 40.25
   },
   {
    "kind": "step",
-   "at": 42.794,
+   "at": 43.053,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -228,7 +228,7 @@
   },
   {
    "kind": "step",
-   "at": 44.361,
+   "at": 44.62,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -238,7 +238,7 @@
   },
   {
    "kind": "step",
-   "at": 46.295,
+   "at": 46.554,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -251,7 +251,7 @@
    "at": [
     0.0
    ],
-   "out": 3.974,
+   "out": 4.2,
    "images": [
     "assets/photo-warsh-presser.jpg"
    ],
@@ -260,9 +260,9 @@
   {
    "kind": "full",
    "at": [
-    14.215
+    14.474
    ],
-   "out": 18.704,
+   "out": 18.963,
    "images": [
     "assets/photo-warsh-close.jpg"
    ],
@@ -274,9 +274,9 @@
   {
    "kind": "full",
    "at": [
-    32.945
+    33.204
    ],
-   "out": 35.645,
+   "out": 35.904,
    "images": [
     "assets/photo-fed-facade.jpg"
    ],
@@ -362,11 +362,11 @@
     ]
    },
    "at": {
-    "in": 0.0,
-    "votes": 4.624,
-    "move": 5.016,
-    "your": 5.341,
-    "sip": 5.666
+    "in": 5.875,
+    "votes": 3.0,
+    "move": 4.0,
+    "your": 4.5,
+    "sip": 5.0
    }
   },
   {
@@ -426,12 +426,12 @@
     ]
    },
    "at": {
-    "in": 6.806,
-    "autumn": 7.457,
-    "eight": 8.486,
-    "wont": 9.468,
-    "vote": 9.793,
-    "rates": 10.311
+    "in": 7.065,
+    "autumn": 7.716,
+    "eight": 8.745,
+    "wont": 9.727,
+    "vote": 10.052,
+    "rates": 10.57
    }
   },
   {
@@ -455,12 +455,12 @@
     "dark": true
    },
    "at": {
-    "in": 11.253,
+    "in": 11.512,
     "tags": [
-     11.445,
-     11.903
+     11.704,
+     12.162
     ],
-    "highlight": 12.229
+    "highlight": 12.488
    }
   },
   {
@@ -483,17 +483,17 @@
     "rateDate": "16 SEP"
    },
    "at": {
-    "in": 18.704,
-    "right": 18.963,
-    "because": 19.875,
-    "funds": 20.399,
-    "pulled": 21.64,
-    "count": 23.098,
-    "countEnd": 24.934,
-    "stocks": 25.441,
-    "year": 26.682,
-    "rates": 27.612,
-    "rose": 28.004
+    "in": 18.963,
+    "right": 19.222,
+    "because": 20.134,
+    "funds": 20.658,
+    "pulled": 21.899,
+    "count": 23.357,
+    "countEnd": 25.193,
+    "stocks": 25.7,
+    "year": 26.941,
+    "rates": 27.871,
+    "rose": 28.263
    }
   },
   {
@@ -563,12 +563,12 @@
     ]
    },
    "at": {
-    "in": 28.929,
-    "nifty": 29.188,
-    "draw": 29.772,
-    "value": 30.298,
-    "valueEnd": 31.217,
-    "jan": 31.671
+    "in": 29.188,
+    "nifty": 29.447,
+    "draw": 30.031,
+    "value": 30.557,
+    "valueEnd": 31.476,
+    "jan": 31.93
    }
   },
   {
@@ -590,12 +590,12 @@
     ]
    },
    "at": {
-    "in": 35.645,
-    "oct": 35.835,
-    "two": 36.679,
-    "names": 37.197,
-    "wanted": 38.378,
-    "hike": 39.016
+    "in": 35.904,
+    "oct": 36.094,
+    "two": 36.938,
+    "names": 37.456,
+    "wanted": 38.637,
+    "hike": 39.275
    }
   },
   {
@@ -655,10 +655,10 @@
     ]
    },
    "at": {
-    "in": 39.991,
-    "warsh": 40.184,
-    "changes": 41.232,
-    "year": 41.949
+    "in": 40.25,
+    "warsh": 40.443,
+    "changes": 41.491,
+    "year": 42.208
    }
   },
   {
@@ -695,12 +695,12 @@
     ]
    },
    "at": {
-    "in": 42.794,
-    "yours": 43.053,
-    "say": 43.902,
-    "day": 44.62,
-    "month": 45.205,
-    "monthEnd": 45.724
+    "in": 43.053,
+    "yours": 43.312,
+    "say": 44.161,
+    "day": 44.879,
+    "month": 45.463,
+    "monthEnd": 45.983
    }
   },
   {
@@ -708,773 +708,779 @@
    "in": "sweep",
    "props": {},
    "at": {
-    "in": 46.295
+    "in": 46.554
    }
   }
  ],
  "captions": [
   {
    "in": 0.35,
-   "text": "The US Fed is changing its *rate-vote* calendar,",
-   "out": 3.974,
+   "text": "Your SIP follows the US Fed's *rate votes*,",
+   "out": 3.923,
    "words": [
     {
-     "t": "The",
+     "t": "Your",
      "k": "",
      "sp": true,
      "at": 0.35
     },
     {
-     "t": "US",
+     "t": "SIP",
      "k": "",
      "sp": true,
      "at": 0.35
     },
     {
-     "t": "Fed",
+     "t": "follows",
      "k": "",
      "sp": true,
      "at": 0.35
-    },
-    {
-     "t": "is",
-     "k": "",
-     "sp": true,
-     "at": 1.281
-    },
-    {
-     "t": "changing",
-     "k": "",
-     "sp": true,
-     "at": 1.281
-    },
-    {
-     "t": "its",
-     "k": "",
-     "sp": true,
-     "at": 1.281
-    },
-    {
-     "t": "rate-vote",
-     "k": "a",
-     "sp": true,
-     "at": 2.323
-    },
-    {
-     "t": "calendar,",
-     "k": "",
-     "sp": false,
-     "at": 2.323
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 3.974,
-   "text": "and those votes *move* your SIP.",
-   "out": 6.806,
-   "words": [
-    {
-     "t": "and",
-     "k": "",
-     "sp": true,
-     "at": 3.974
-    },
-    {
-     "t": "those",
-     "k": "",
-     "sp": true,
-     "at": 3.974
-    },
-    {
-     "t": "votes",
-     "k": "",
-     "sp": true,
-     "at": 3.974
-    },
-    {
-     "t": "move",
-     "k": "a",
-     "sp": true,
-     "at": 5.016
-    },
-    {
-     "t": "your",
-     "k": "",
-     "sp": true,
-     "at": 5.016
-    },
-    {
-     "t": "SIP.",
-     "k": "",
-     "sp": false,
-     "at": 6.026
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 6.806,
-   "text": "From next autumn,",
-   "out": 8.035,
-   "words": [
-    {
-     "t": "From",
-     "k": "",
-     "sp": true,
-     "at": 6.806
-    },
-    {
-     "t": "next",
-     "k": "",
-     "sp": true,
-     "at": 6.806
-    },
-    {
-     "t": "autumn,",
-     "k": "",
-     "sp": false,
-     "at": 6.806
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 8.035,
-   "text": "one of eight meetings *won't vote* on rates.",
-   "out": 11.253,
-   "words": [
-    {
-     "t": "one",
-     "k": "",
-     "sp": true,
-     "at": 8.035
-    },
-    {
-     "t": "of",
-     "k": "",
-     "sp": true,
-     "at": 8.035
-    },
-    {
-     "t": "eight",
-     "k": "",
-     "sp": true,
-     "at": 8.035
-    },
-    {
-     "t": "meetings",
-     "k": "",
-     "sp": true,
-     "at": 8.035
-    },
-    {
-     "t": "won't",
-     "k": "a",
-     "sp": true,
-     "at": 9.468
-    },
-    {
-     "t": "vote",
-     "k": "a",
-     "sp": true,
-     "at": 9.468
-    },
-    {
-     "t": "on",
-     "k": "",
-     "sp": true,
-     "at": 9.468
-    },
-    {
-     "t": "rates.",
-     "k": "",
-     "sp": false,
-     "at": 9.468
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 11.253,
-   "text": "It sounds like *paperwork*,",
-   "out": 13.305,
-   "words": [
-    {
-     "t": "It",
-     "k": "",
-     "sp": true,
-     "at": 11.253
-    },
-    {
-     "t": "sounds",
-     "k": "",
-     "sp": true,
-     "at": 11.253
-    },
-    {
-     "t": "like",
-     "k": "",
-     "sp": true,
-     "at": 11.253
-    },
-    {
-     "t": "paperwork,",
-     "k": "a",
-     "sp": false,
-     "at": 12.229
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 13.305,
-   "text": "but Fed Chair Kevin Warsh calls it \"more",
-   "out": 15.907,
-   "words": [
-    {
-     "t": "but",
-     "k": "",
-     "sp": true,
-     "at": 13.305
-    },
-    {
-     "t": "Fed",
-     "k": "",
-     "sp": true,
-     "at": 13.305
-    },
-    {
-     "t": "Chair",
-     "k": "",
-     "sp": true,
-     "at": 13.305
-    },
-    {
-     "t": "Kevin",
-     "k": "",
-     "sp": true,
-     "at": 14.215
-    },
-    {
-     "t": "Warsh",
-     "k": "",
-     "sp": true,
-     "at": 14.215
-    },
-    {
-     "t": "calls",
-     "k": "",
-     "sp": true,
-     "at": 14.215
-    },
-    {
-     "t": "it",
-     "k": "",
-     "sp": true,
-     "at": 15.39
-    },
-    {
-     "t": "\"more",
-     "k": "",
-     "sp": false,
-     "at": 15.39
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 15.907,
-   "text": "than some *administrative detail*.\"",
-   "out": 18.704,
-   "words": [
-    {
-     "t": "than",
-     "k": "",
-     "sp": true,
-     "at": 15.907
-    },
-    {
-     "t": "some",
-     "k": "",
-     "sp": true,
-     "at": 15.907
-    },
-    {
-     "t": "administrative",
-     "k": "a",
-     "sp": true,
-     "at": 16.558
-    },
-    {
-     "t": "detail.\"",
-     "k": "a",
-     "sp": false,
-     "at": 17.546
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 18.704,
-   "text": "He's *right*,",
-   "out": 19.875,
-   "words": [
-    {
-     "t": "He's",
-     "k": "",
-     "sp": true,
-     "at": 18.704
-    },
-    {
-     "t": "right,",
-     "k": "a",
-     "sp": false,
-     "at": 18.963
-    }
-   ],
-   "style": "serif"
-  },
-  {
-   "in": 19.875,
-   "text": "because foreign funds have pulled",
-   "out": 23.098,
-   "words": [
-    {
-     "t": "because",
-     "k": "",
-     "sp": true,
-     "at": 19.875
-    },
-    {
-     "t": "foreign",
-     "k": "",
-     "sp": true,
-     "at": 19.875
-    },
-    {
-     "t": "funds",
-     "k": "",
-     "sp": true,
-     "at": 20.923
-    },
-    {
-     "t": "have",
-     "k": "",
-     "sp": true,
-     "at": 20.923
-    },
-    {
-     "t": "pulled",
-     "k": "",
-     "sp": false,
-     "at": 20.923
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 23.098,
-   "text": "*_over ₹3 lakh crore*",
-   "out": 24.989,
-   "words": [
-    {
-     "t": "over",
-     "k": "_",
-     "sp": true,
-     "at": 23.098
-    },
-    {
-     "t": "₹3",
-     "k": "_",
-     "sp": true,
-     "at": 23.098
-    },
-    {
-     "t": "lakh",
-     "k": "_",
-     "sp": true,
-     "at": 23.098
-    },
-    {
-     "t": "crore",
-     "k": "_",
-     "sp": false,
-     "at": 24.14
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 24.989,
-   "text": "out of Indian stocks this year as US rates rose.",
-   "out": 28.929,
-   "words": [
-    {
-     "t": "out",
-     "k": "",
-     "sp": true,
-     "at": 24.989
-    },
-    {
-     "t": "of",
-     "k": "",
-     "sp": true,
-     "at": 24.989
-    },
-    {
-     "t": "Indian",
-     "k": "",
-     "sp": true,
-     "at": 24.989
-    },
-    {
-     "t": "stocks",
-     "k": "",
-     "sp": true,
-     "at": 25.899
-    },
-    {
-     "t": "this",
-     "k": "",
-     "sp": true,
-     "at": 25.899
-    },
-    {
-     "t": "year",
-     "k": "",
-     "sp": true,
-     "at": 25.899
-    },
-    {
-     "t": "as",
-     "k": "",
-     "sp": true,
-     "at": 27.007
-    },
-    {
-     "t": "US",
-     "k": "",
-     "sp": true,
-     "at": 27.007
-    },
-    {
-     "t": "rates",
-     "k": "",
-     "sp": true,
-     "at": 27.007
-    },
-    {
-     "t": "rose.",
-     "k": "",
-     "sp": false,
-     "at": 27.007
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 28.929,
-   "text": "The Nifty is down",
-   "out": 30.298,
-   "words": [
-    {
-     "t": "The",
-     "k": "",
-     "sp": true,
-     "at": 28.929
-    },
-    {
-     "t": "Nifty",
-     "k": "",
-     "sp": true,
-     "at": 28.929
-    },
-    {
-     "t": "is",
-     "k": "",
-     "sp": true,
-     "at": 28.929
-    },
-    {
-     "t": "down",
-     "k": "",
-     "sp": false,
-     "at": 28.929
-    }
-   ],
-   "style": "caption-leaf"
-  },
-  {
-   "in": 30.298,
-   "text": "*_12%* since January.",
-   "out": 32.945,
-   "words": [
-    {
-     "t": "12%",
-     "k": "_",
-     "sp": true,
-     "at": 30.298
-    },
-    {
-     "t": "since",
-     "k": "",
-     "sp": true,
-     "at": 31.28
-    },
-    {
-     "t": "January.",
-     "k": "",
-     "sp": false,
-     "at": 31.28
-    }
-   ],
-   "style": "serif"
-  },
-  {
-   "in": 32.945,
-   "text": "But the vote to watch comes *sooner*:",
-   "out": 35.642,
-   "words": [
-    {
-     "t": "But",
-     "k": "",
-     "sp": true,
-     "at": 32.945
     },
     {
      "t": "the",
      "k": "",
      "sp": true,
-     "at": 32.945
+     "at": 1.739
     },
     {
-     "t": "vote",
+     "t": "US",
      "k": "",
      "sp": true,
-     "at": 32.945
+     "at": 1.739
     },
     {
-     "t": "to",
+     "t": "Fed's",
      "k": "",
      "sp": true,
-     "at": 33.789
+     "at": 1.739
     },
     {
-     "t": "watch",
-     "k": "",
+     "t": "rate",
+     "k": "a",
      "sp": true,
-     "at": 33.789
+     "at": 2.736
     },
     {
-     "t": "comes",
-     "k": "",
-     "sp": true,
-     "at": 33.789
-    },
-    {
-     "t": "sooner:",
+     "t": "votes,",
      "k": "a",
      "sp": false,
-     "at": 34.764
+     "at": 2.736
     }
    ],
    "style": "caption-leaf"
   },
   {
-   "in": 35.642,
-   "text": "in October,",
-   "out": 36.679,
+   "in": 3.923,
+   "text": "and the Fed is *changing* their calendar.",
+   "out": 7.065,
    "words": [
     {
-     "t": "in",
+     "t": "and",
      "k": "",
      "sp": true,
-     "at": 35.642
+     "at": 3.923
     },
     {
-     "t": "October,",
+     "t": "the",
      "k": "",
-     "sp": false,
-     "at": 35.642
-    }
-   ],
-   "style": "karaoke"
-  },
-  {
-   "in": 36.679,
-   "text": "*two* Fed officials already wanted a hike.",
-   "out": 39.991,
-   "words": [
-    {
-     "t": "two",
-     "k": "a",
      "sp": true,
-     "at": 36.679
+     "at": 3.923
     },
     {
      "t": "Fed",
      "k": "",
      "sp": true,
-     "at": 36.679
+     "at": 3.923
     },
     {
-     "t": "officials",
+     "t": "is",
      "k": "",
      "sp": true,
-     "at": 36.679
+     "at": 3.923
     },
     {
-     "t": "already",
+     "t": "changing",
+     "k": "a",
+     "sp": true,
+     "at": 4.893
+    },
+    {
+     "t": "their",
      "k": "",
      "sp": true,
-     "at": 37.854
+     "at": 4.893
     },
     {
-     "t": "wanted",
-     "k": "",
-     "sp": true,
-     "at": 37.854
-    },
-    {
-     "t": "a",
-     "k": "",
-     "sp": true,
-     "at": 38.836
-    },
-    {
-     "t": "hike.",
+     "t": "calendar.",
      "k": "",
      "sp": false,
-     "at": 38.836
+     "at": 4.893
     }
    ],
    "style": "caption-leaf"
   },
   {
-   "in": 39.991,
-   "text": "So Warsh's calendar changes in *2027*,",
-   "out": 42.794,
+   "in": 7.065,
+   "text": "From next autumn,",
+   "out": 8.293,
    "words": [
     {
-     "t": "So",
+     "t": "From",
      "k": "",
      "sp": true,
-     "at": 39.991
+     "at": 7.065
     },
     {
-     "t": "Warsh's",
+     "t": "next",
      "k": "",
      "sp": true,
-     "at": 39.991
+     "at": 7.065
     },
     {
-     "t": "calendar",
+     "t": "autumn,",
      "k": "",
-     "sp": true,
-     "at": 39.991
-    },
-    {
-     "t": "changes",
-     "k": "",
-     "sp": true,
-     "at": 41.232
-    },
-    {
-     "t": "in",
-     "k": "",
-     "sp": true,
-     "at": 41.232
-    },
-    {
-     "t": "2027,",
-     "k": "a",
      "sp": false,
-     "at": 41.949
+     "at": 7.065
     }
    ],
    "style": "caption-leaf"
   },
   {
-   "in": 42.794,
-   "text": "but yours should say",
-   "out": 44.361,
+   "in": 8.293,
+   "text": "one of eight meetings *won't vote* on rates.",
+   "out": 11.512,
+   "words": [
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "eight",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "meetings",
+     "k": "",
+     "sp": true,
+     "at": 8.293
+    },
+    {
+     "t": "won't",
+     "k": "a",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "vote",
+     "k": "a",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 9.727
+    },
+    {
+     "t": "rates.",
+     "k": "",
+     "sp": false,
+     "at": 9.727
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 11.512,
+   "text": "It sounds like *paperwork*,",
+   "out": 13.564,
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "sounds",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "like",
+     "k": "",
+     "sp": true,
+     "at": 11.512
+    },
+    {
+     "t": "paperwork,",
+     "k": "a",
+     "sp": false,
+     "at": 12.488
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 13.564,
+   "text": "but Fed Chair Kevin Warsh calls it \"more",
+   "out": 16.166,
    "words": [
     {
      "t": "but",
      "k": "",
      "sp": true,
-     "at": 42.794
+     "at": 13.564
+    },
+    {
+     "t": "Fed",
+     "k": "",
+     "sp": true,
+     "at": 13.564
+    },
+    {
+     "t": "Chair",
+     "k": "",
+     "sp": true,
+     "at": 13.564
+    },
+    {
+     "t": "Kevin",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "Warsh",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "calls",
+     "k": "",
+     "sp": true,
+     "at": 14.474
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 15.649
+    },
+    {
+     "t": "\"more",
+     "k": "",
+     "sp": false,
+     "at": 15.649
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 16.166,
+   "text": "than some *administrative detail*.\"",
+   "out": 18.963,
+   "words": [
+    {
+     "t": "than",
+     "k": "",
+     "sp": true,
+     "at": 16.166
+    },
+    {
+     "t": "some",
+     "k": "",
+     "sp": true,
+     "at": 16.166
+    },
+    {
+     "t": "administrative",
+     "k": "a",
+     "sp": true,
+     "at": 16.817
+    },
+    {
+     "t": "detail.\"",
+     "k": "a",
+     "sp": false,
+     "at": 17.805
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 18.963,
+   "text": "He's *right*,",
+   "out": 20.134,
+   "words": [
+    {
+     "t": "He's",
+     "k": "",
+     "sp": true,
+     "at": 18.963
+    },
+    {
+     "t": "right,",
+     "k": "a",
+     "sp": false,
+     "at": 19.222
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 20.134,
+   "text": "because foreign funds have pulled",
+   "out": 23.357,
+   "words": [
+    {
+     "t": "because",
+     "k": "",
+     "sp": true,
+     "at": 20.134
+    },
+    {
+     "t": "foreign",
+     "k": "",
+     "sp": true,
+     "at": 20.134
+    },
+    {
+     "t": "funds",
+     "k": "",
+     "sp": true,
+     "at": 21.182
+    },
+    {
+     "t": "have",
+     "k": "",
+     "sp": true,
+     "at": 21.182
+    },
+    {
+     "t": "pulled",
+     "k": "",
+     "sp": false,
+     "at": 21.182
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 23.357,
+   "text": "*_over ₹3 lakh crore*",
+   "out": 25.248,
+   "words": [
+    {
+     "t": "over",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "₹3",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "lakh",
+     "k": "_",
+     "sp": true,
+     "at": 23.357
+    },
+    {
+     "t": "crore",
+     "k": "_",
+     "sp": false,
+     "at": 24.399
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 25.248,
+   "text": "out of Indian stocks this year as US rates rose.",
+   "out": 29.188,
+   "words": [
+    {
+     "t": "out",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "Indian",
+     "k": "",
+     "sp": true,
+     "at": 25.248
+    },
+    {
+     "t": "stocks",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "year",
+     "k": "",
+     "sp": true,
+     "at": 26.158
+    },
+    {
+     "t": "as",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "rates",
+     "k": "",
+     "sp": true,
+     "at": 27.266
+    },
+    {
+     "t": "rose.",
+     "k": "",
+     "sp": false,
+     "at": 27.266
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 29.188,
+   "text": "The Nifty is down",
+   "out": 30.557,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 29.188
+    },
+    {
+     "t": "down",
+     "k": "",
+     "sp": false,
+     "at": 29.188
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 30.557,
+   "text": "*_12%* since January.",
+   "out": 33.204,
+   "words": [
+    {
+     "t": "12%",
+     "k": "_",
+     "sp": true,
+     "at": 30.557
+    },
+    {
+     "t": "since",
+     "k": "",
+     "sp": true,
+     "at": 31.539
+    },
+    {
+     "t": "January.",
+     "k": "",
+     "sp": false,
+     "at": 31.539
+    }
+   ],
+   "style": "serif"
+  },
+  {
+   "in": 33.204,
+   "text": "But the vote to watch comes *sooner*:",
+   "out": 35.901,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "vote",
+     "k": "",
+     "sp": true,
+     "at": 33.204
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "watch",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "comes",
+     "k": "",
+     "sp": true,
+     "at": 34.047
+    },
+    {
+     "t": "sooner:",
+     "k": "a",
+     "sp": false,
+     "at": 35.023
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 35.901,
+   "text": "in October,",
+   "out": 36.938,
+   "words": [
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 35.901
+    },
+    {
+     "t": "October,",
+     "k": "",
+     "sp": false,
+     "at": 35.901
+    }
+   ],
+   "style": "karaoke"
+  },
+  {
+   "in": 36.938,
+   "text": "*two* Fed officials already wanted a hike.",
+   "out": 40.25,
+   "words": [
+    {
+     "t": "two",
+     "k": "a",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "Fed",
+     "k": "",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "officials",
+     "k": "",
+     "sp": true,
+     "at": 36.938
+    },
+    {
+     "t": "already",
+     "k": "",
+     "sp": true,
+     "at": 38.113
+    },
+    {
+     "t": "wanted",
+     "k": "",
+     "sp": true,
+     "at": 38.113
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 39.095
+    },
+    {
+     "t": "hike.",
+     "k": "",
+     "sp": false,
+     "at": 39.095
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 40.25,
+   "text": "So Warsh's calendar changes in *2027*,",
+   "out": 43.053,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "Warsh's",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "calendar",
+     "k": "",
+     "sp": true,
+     "at": 40.25
+    },
+    {
+     "t": "changes",
+     "k": "",
+     "sp": true,
+     "at": 41.491
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 41.491
+    },
+    {
+     "t": "2027,",
+     "k": "a",
+     "sp": false,
+     "at": 42.208
+    }
+   ],
+   "style": "caption-leaf"
+  },
+  {
+   "in": 43.053,
+   "text": "but yours should say",
+   "out": 44.62,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 43.053
     },
     {
      "t": "yours",
      "k": "",
      "sp": true,
-     "at": 42.794
+     "at": 43.053
     },
     {
      "t": "should",
      "k": "",
      "sp": true,
-     "at": 42.794
+     "at": 43.053
     },
     {
      "t": "say",
      "k": "",
      "sp": false,
-     "at": 43.902
+     "at": 44.161
     }
    ],
    "style": "caption-leaf"
   },
   {
-   "in": 44.361,
+   "in": 44.62,
    "text": "*9 December*.",
-   "out": 46.295,
+   "out": 46.554,
    "words": [
     {
      "t": "9",
      "k": "a",
      "sp": true,
-     "at": 44.361
+     "at": 44.62
     },
     {
      "t": "December.",
      "k": "a",
      "sp": false,
-     "at": 44.361
+     "at": 44.62
     }
    ],
    "style": "caption-leaf"
   },
   {
-   "in": 46.295,
+   "in": 46.554,
    "text": "Follow for *that* vote.",
-   "out": 46.695,
+   "out": 46.954,
    "words": [
     {
      "t": "Follow",
      "k": "",
      "sp": true,
-     "at": 46.295
+     "at": 46.554
     },
     {
      "t": "for",
      "k": "",
      "sp": true,
-     "at": 46.295
+     "at": 46.554
     },
     {
      "t": "that",
      "k": "a",
      "sp": true,
-     "at": 46.295
+     "at": 46.554
     },
     {
      "t": "vote.",
      "k": "",
      "sp": false,
-     "at": 46.295
+     "at": 46.554
     }
    ],
    "style": "caption-leaf"
