@@ -1,4 +1,4 @@
-// @shot {"props": ["tag", "question", "yes", "no"], "anchors": ["in", "hit", "ask", "yes", "no"]}
+// @shot {"props": ["tag", "question", "yes", "no"], "anchors": ["in", "hit", "ask", "yes", "no"], "optionalAnchors": ["logo"]}
 // StandsPoll — the CTA as the ground's giant LED screen, close, over the dark stands. The question scans onto the LED
 // face line by line on `in`; on `hit` a sodium underline sweeps under it; the two answer buttons drop in on `ask`; on `yes` the YES button lights sodium and the
 // left half of the stands flares amber (a wave of phones), on `no` NO lights white-blue and the right half answers.
@@ -12,12 +12,12 @@ E.shot('StandsPoll', ctx => {
     const r = Math.pow(H(i * 2.3), 0.7), y = 1060 + r * 980, x = -100 + H(i * 9.1) * 1280;
     dots.push({ x, y, s: 1.4 + r * 4.2, on: H(i * 4.7) > 0.35, seed: i });
   }
-  let g, scr, q, tag, by, bn, ul;
+  let g, scr, q, tag, by, bn, ul, lg;
   return {
     win: [T - 0.05, N + 0.45],
     keys: [[T, 478, 780, 1.0], [N, 478, 760, 1.05]],
     fast: [],
-    events: [T, at.hit, at.ask, at.yes, at.no],
+    events: [T, at.hit, at.ask, at.yes, at.no, ...(at.logo ? [at.logo] : [])],
     capModes: [[T, N, 'dark']],
     build() {
       const c = W.canvas(); E.css(c, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' }); c.width = 1320; c.height = 2240; g = c.getContext('2d');
@@ -27,10 +27,11 @@ E.shot('StandsPoll', ctx => {
         <div class="tag abs" style="left:44px;top:40px;padding:8px 18px;border-radius:999px;background:rgba(255,179,71,.16);color:${PAL.sodium};font-size:26px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;opacity:0">${E.esc(p.tag)}</div>
         <div class="q abs" style="left:44px;right:44px;top:120px;font-size:62px;font-weight:650;line-height:1.08;letter-spacing:-.025em;color:#fff6e6;text-shadow:0 0 22px rgba(255,200,140,.45)">${E.esc(p.question)}</div>
         <div class="ul abs" style="left:44px;top:${SH - 262}px;width:${SW - 104}px;height:8px;border-radius:4px;background:${PAL.sodium};box-shadow:0 0 24px rgba(255,179,71,.8);transform-origin:0 50%;transform:scaleX(0)"></div>
+        <img class="lg abs" src="${E.asset('assets/logo-polymarket.png')}" style="right:44px;top:40px;width:170px;filter:brightness(0) invert(1);opacity:0">
         ${btn('by', p.yes, 30)}${btn('bn', p.no, SW - 346)}
       </div>`);
       cam.append(c, scr);
-      q = scr.querySelector('.q'); tag = scr.querySelector('.tag'); by = scr.querySelector('.by'); bn = scr.querySelector('.bn'); ul = scr.querySelector('.ul');
+      q = scr.querySelector('.q'); tag = scr.querySelector('.tag'); by = scr.querySelector('.by'); bn = scr.querySelector('.bn'); ul = scr.querySelector('.ul'); lg = scr.querySelector('.lg');
     },
     render(t) {
       g.setTransform(1, 0, 0, 1, 120, 160); g.globalCompositeOperation = 'source-over';
@@ -80,6 +81,7 @@ E.shot('StandsPoll', ctx => {
       }
       W.xfade(ctx.layer, t, T, N);
       E.blurIn(tag, t, T + 0.05, 0.3, 0);
+      if (at.logo) { const k = E.eOut(E.P(t, at.logo - 0.05, at.logo + 0.3)); E.css(lg, { opacity: 0.9 * k, filter: `brightness(0) invert(1) drop-shadow(0 0 ${18 * Math.sin(Math.PI * E.P(t, at.logo, at.logo + 0.6))}px rgba(255,179,71,.9))` }) }
       const sc = E.eOut(E.P(t, T, T + 0.55));                                     // LED scan, top to bottom
       E.css(q, { clipPath: `inset(0 0 ${(1 - sc) * 100}% 0)`, opacity: Math.min(1, sc * 3) });
       E.css(ul, { transform: `scaleX(${E.eOut(E.P(t, at.hit - 0.05, at.hit + 0.45))})` });

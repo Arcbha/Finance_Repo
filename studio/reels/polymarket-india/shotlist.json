@@ -14,27 +14,27 @@
  "moves": [
   {
    "kind": "punch",
-   "at": "word:problem",
+   "at": "word:dark",
+   "amt": 0.07
+  },
+  {
+   "kind": "punch",
+   "at": "word:never",
    "amt": 0.06
   },
   {
    "kind": "whip",
-   "at": "word:Since-0.2",
+   "at": "word:good-0.3",
    "amt": 0.25
-  },
-  {
-   "kind": "punch",
-   "at": "word:dark",
-   "amt": 0.07
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    "word:Ashwini-0.1"
+    "word:minister-0.35"
    ],
-   "out": "word:Priyank-0.15",
+   "out": "word:penalised",
    "images": [
     "assets/photo-ashwini-vaishnaw.jpg"
    ],
@@ -45,9 +45,9 @@
   {
    "kind": "full",
    "at": [
-    "word:Priyank-0.1"
+    "word:Karnataka's-0.3"
    ],
-   "out": "word:go-0.1",
+   "out": "word:offshore",
    "images": [
     "assets/photo-kharge.jpg"
    ],
@@ -58,9 +58,9 @@
   {
    "kind": "full",
    "at": [
-    "word:go-0.1"
+    "word:exactly-0.15"
    ],
-   "out": "word:money#2",
+   "out": "word:where+0.97",
    "images": [
     "assets/photo-fans.jpg"
    ],
@@ -88,12 +88,7 @@
   {
    "id": "pocket-market",
    "kind": "shot",
-   "what": "hook as a phone held up in the stands: a cricket market (no numbers, a breathing probability bar), a thumb tap, the USDC pay row, then a steel roller shutter drops over the screen with a lock"
-  },
-  {
-   "id": "breaker-panel",
-   "kind": "shot",
-   "what": "the crackdown as the ground's lighting panel: four breakers trip on their words (lever throws, spark, pilot lamp dies) and the control room loses light with each"
+   "what": "hook as a phone held up in the stands: Polymarket's cricket market under a red BANNED IN INDIA tape from frame 0, a thumb taps Yes and the slip turns green — the ban and the bet in one frame"
   },
   {
    "id": "roller-shutters",
@@ -103,12 +98,27 @@
   {
    "id": "service-tunnel",
    "kind": "shot",
-   "what": "the money route under the stand: a rupee note is knocked back by the bank gate as its grille drops and BARRED slaps across it, then slides into a dark service tunnel whose ribs run inward, the VPN stencil flickers on and a blue USDC coin rolls out of the dark toward camera"
+   "what": "the money route under the stand: a dark service tunnel whose running lights wake rib by rib, the VPN stencil flickers on, a rupee note goes in and a blue USDC coin rolls out of the far end"
   },
   {
    "id": "stands-poll",
    "kind": "shot",
    "what": "CTA as the ground's giant LED screen: the question scans on, YES/NO drop in, and each answer lights its half of the stands as a wave of phone lights"
+  },
+  {
+   "id": "lone-stand",
+   "kind": "shot",
+   "what": "match cut onto the same phone held up by one hand, its green bet slip the only light; on 'own' a hard pull-back opens row after row of empty seats down to a dark ground"
+  },
+  {
+   "id": "big-screen",
+   "kind": "shot",
+   "what": "the turn told on the ground's giant LED screen between the B-roll cutaways: a bright green GOOD NEWS? card floods the haze and crowd green, a green quote, then the warning turns the whole ground ember"
+  },
+  {
+   "id": "walk-in",
+   "kind": "shot",
+   "what": "comparison gates with life: silhouettes with lit phones keep walking through the taped-but-open gate while the rival's shutter drops"
   }
  ],
  "shots": [
@@ -117,79 +127,47 @@
    "props": {
     "tag": "CRICKET",
     "question": "Will India win the final?",
-    "pay": "Pay with USDC",
-    "block": "Blocked in India"
+    "pay": "Bet placed ✓",
+    "block": "Banned in India"
    },
    "anchors": {
     "in": "t:0",
-    "market": "word:bet",
-    "pay": "word:through",
-    "shut": "word:problem-0.3",
-    "block": "end:problem"
+    "strip": "t:0.15",
+    "logo": "word:Polymarket",
+    "thumb": "word:if",
+    "market": "word:cricket",
+    "pay": "word:cricket+0.3"
    }
   },
   {
-   "type": "RollerShutters",
+   "type": "LoneStand",
    "props": {
-    "left": {
-     "logo": "assets/logo-polymarket.png",
-     "tape": "Blocked by India",
-     "tag": "Still open to India"
-    },
-    "right": {
-     "logo": "assets/logo-kalshi.png",
-     "stencil": "India · restricted"
-    }
+    "slip": "Bet placed ✓",
+    "line1": "Your money:",
+    "line2": "on its own"
    },
    "anchors": {
-    "in": "word:India-0.1",
-    "leftOn": "word:blocked",
-    "leftTag": "word:blocked#2",
-    "rightOn": "word:Kalshi",
-    "rightShut": "word:did"
-   }
-  },
-  {
-   "type": "BreakerPanel",
-   "props": {
-    "plate": "Online Gaming Act · India",
-    "breakers": [
-     {
-      "big": "1 May",
-      "small": "Rules in force"
-     },
-     {
-      "big": "Money games",
-      "small": "Banned"
-     }
-    ]
-   },
-   "anchors": {
-    "in": "word:Since-0.2",
-    "trips": [
-     "word:May",
-     "word:banned"
-    ],
-    "warns": [
-     "word:money"
-    ]
+    "in": "word:your-0.15",
+    "money": "word:own-0.91",
+    "own": "word:own"
    }
   },
   {
    "type": "FloodlitBowl",
    "props": {
     "phase": "lit",
-    "screen": "polymarket.com"
+    "screen": "polymarket.com",
+    "screenSub": "Blocked · May 2026"
    },
    "anchors": {
-    "in": "word:site-0.6",
-    "board": "word:site",
+    "in": "word:website-0.3",
+    "board": "word:website",
     "cut": "word:dark",
     "cuts": [
-     "word:site",
+     "word:website",
      "word:went",
      "word:dark",
-     "word:later"
+     "word:dark+0.15"
     ]
    }
   },
@@ -211,26 +189,80 @@
     "source": "Mint · 23 Oct 2026"
    },
    "anchors": {
-    "in": "word:Last-0.2",
+    "in": "word:week-0.35",
     "highlight": "word:week",
-    "tags": "words:X,withheld"
+    "tags": "words:X,disappeared"
+   }
+  },
+  {
+   "type": "RollerShutters",
+   "props": {
+    "left": {
+     "logo": "assets/logo-polymarket.png",
+     "tape": "Blocked by India",
+     "tag": "Still open to India"
+    },
+    "right": {
+     "logo": "assets/logo-kalshi.png",
+     "stencil": "India · restricted"
+    }
+   },
+   "anchors": {
+    "in": "word:never-1.1",
+    "leftOn": "word:never-0.72",
+    "leftTag": "word:never",
+    "flow": "word:unlike-0.7",
+    "rightOn": "word:rival",
+    "rightShut": "word:Kalshi"
    }
   },
   {
    "type": "ServiceTunnel",
    "props": {
-    "gate": "Banks · UPI",
-    "barred": "Barred",
     "tunnel": "VPN",
-    "coin": "USDC"
+    "coin": "USDC",
+    "burn": "₹ → USDC",
+    "burn2": "a crypto dollar"
    },
    "anchors": {
-    "in": "word:Banks-0.25",
-    "lock": "word:process",
-    "stamp": "word:bets",
-    "slip": "word:slip",
+    "in": "word:people-0.3",
+    "ribs": "word:using",
     "vpn": "word:VPN",
-    "coin": "word:U"
+    "note": "word:turning",
+    "drop": "word:turning+0.92",
+    "coin": "word:U",
+    "burn": "word:U+0.54",
+    "burn2": "word:coin",
+    "peg": "word:dollar"
+   }
+  },
+  {
+   "type": "BigScreen",
+   "props": {
+    "cards": [
+     {
+      "text": "GOOD NEWS?",
+      "tone": "good"
+     },
+     {
+      "text": "“Players are victims, won't be penalised”",
+      "sub": "Ashwini Vaishnaw · IT Minister",
+      "tone": "quote"
+     },
+     {
+      "text": "Warned: a ban pushes players offshore",
+      "sub": "Priyank Kharge · Karnataka",
+      "tone": "warn"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:good-0.3",
+    "cards": [
+     "word:good",
+     "word:penalised",
+     "word:offshore"
+    ]
    }
   },
   {
@@ -238,28 +270,41 @@
    "props": {
     "phase": "dark",
     "screen": "polymarket.com",
-    "screenSub": "Live outside India"
+    "lines": [
+     "Your money: offshore",
+     "Won't punish you",
+     "Won't protect you"
+    ]
    },
    "anchors": {
-    "in": "word:money",
-    "board": "word:let",
-    "cut": "word:with"
+    "in": "word:where+0.97",
+    "board": "word:where+0.97",
+    "cut": "word:punish-0.91",
+    "lines": [
+     "word:where+0.97",
+     "word:punish",
+     "word:protect"
+    ],
+    "cuts": [
+     "word:protect-0.78"
+    ]
    }
   },
   {
    "type": "StandsPoll",
    "props": {
     "tag": "Your call",
-    "question": "Keep money on an app India blocked?",
+    "question": "Still keep money on Polymarket?",
     "yes": "Yes",
     "no": "No"
    },
    "anchors": {
     "in": "word:Would-0.2",
-    "hit": "word:money",
+    "hit": "word:keep",
     "ask": "word:Comment",
     "yes": "word:yes",
-    "no": "word:no"
+    "no": "word:no",
+    "logo": "word:keep+0.91"
    }
   },
   {

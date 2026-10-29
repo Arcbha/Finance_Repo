@@ -1,21 +1,22 @@
-// @shot {"props": ["left", "right"], "anchors": ["in", "leftOn", "leftTag", "rightOn", "rightShut"]}
+// @shot {"props": ["left", "right"], "anchors": ["in", "leftOn", "leftTag", "rightOn", "rightShut"], "optionalAnchors": ["flow"]}
 // RollerShutters — comparison as two gates in the stadium's outer wall at night, each under its own sodium lamp, each
 // with its platform's sign. Left: hazard tape across the front from the outside (`left.tape`, lands on `leftOn`) but the
 // platform's own steel shutter stays UP — light spills out of the open gate; its tag drops on `leftTag`. Right: the sign
 // lights on `rightOn`, then the platform's own shutter rolls DOWN on `rightShut` and its stencil reads on the steel.
+// flow (optional): from this word, silhouettes with lit phones walk across the concourse into the open gate.
 // left/right: {logo, tape?, tag?, stencil?}
 'use strict';
 E.shot('RollerShutters', ctx => {
   const { props: p, at, cam } = ctx, W = E.PMW, PAL = W.PAL, H = W.hash;
   const T = at.in, N = ctx.next ? ctx.next.at.in : T + 5;
   const G = [{ x: 92, side: p.left }, { x: 496, side: p.right }], GW = 372, GY = 560, GH = 620;
-  let g, els = [];
+  let g, g2, els = [];
   const slats = 'repeating-linear-gradient(180deg,#4a4352 0 22px,#2e2836 22px 25px,#5a5262 25px 27px)';
   return {
     win: [T - 0.05, N + 0.45],
     keys: [[T, 470, 900, 1.0], [N, 486, 830, 1.05]],
     fast: [],
-    events: [T, at.leftOn, at.leftTag, at.rightOn, at.rightShut],
+    events: [T, at.leftOn, at.leftTag, at.rightOn, at.rightShut, ...(at.flow ? [at.flow, at.flow + 0.9] : [])],
     capModes: [[T, N, 'dark']],
     build() {
       const c = W.canvas(); E.css(c, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' }); c.width = 1320; c.height = 2240; g = c.getContext('2d');
@@ -36,6 +37,8 @@ E.shot('RollerShutters', ctx => {
         cam.append(el);
         return { el, sign: el.querySelector('.sign'), inner: el.querySelector('.inner'), shut: el.querySelector('.shut'), sten: el.querySelector('.sten'), tape: el.querySelector('.tape'), tag: el.querySelector('.tag') };
       });
+      const c2 = W.canvas(); E.css(c2, { left: '-120px', top: '-160px', width: '1320px', height: '2240px' }); c2.width = 1320; c2.height = 2240; g2 = c2.getContext('2d');
+      cam.append(c2);
     },
     render(t) {
       // the wall at night: brick courses in violet dark, two lamps on brackets, light pooling on the concourse
@@ -62,6 +65,21 @@ E.shot('RollerShutters', ctx => {
       g.fillStyle = 'rgba(4,2,8,.55)'; g.fillRect(-120, 1190, 1320, 900);
       const v = g.createRadialGradient(480, 820, 380, 520, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(4,2,16,.55)');
       g.fillStyle = v; g.fillRect(-120, -160, 1320, 2240);
+      // the people still walking in: silhouettes with lit phones cross the concourse into the open gate
+      g2.setTransform(1, 0, 0, 1, 120, 160); g2.clearRect(-120, -160, 1320, 2240);
+      if (at.flow) for (let i = 0; i < 7; i++) {
+        const u = E.P(t, at.flow + i * 0.32, at.flow + i * 0.32 + 1.7); if (u <= 0 || u >= 1) continue;
+        const e = E.eIO(u), sx = 600 + H(i * 3.3) * 360, sy = 1640 + H(i * 5.1) * 120;
+        const x = E.lerp(sx, G[0].x + GW / 2 + (H(i * 7.9) - 0.5) * 120, e), y = E.lerp(sy, 1176, e), s_ = E.lerp(1.15, 0.5, e), a = Math.min(1, u * 5) * (1 - E.P(u, 0.82, 1));
+        const bob = Math.abs(Math.sin(u * 18 + i)) * 6 * s_;
+        g2.globalAlpha = a; g2.fillStyle = '#05030a';
+        g2.beginPath(); g2.ellipse(x, y - 190 * s_ - bob, 24 * s_, 28 * s_, 0, 0, 6.283); g2.fill();
+        g2.beginPath(); g2.moveTo(x - 38 * s_, y - bob); g2.lineTo(x - 34 * s_, y - 150 * s_ - bob); g2.quadraticCurveTo(x, y - 175 * s_ - bob, x + 34 * s_, y - 150 * s_ - bob); g2.lineTo(x + 38 * s_, y - bob); g2.closePath(); g2.fill();
+        g2.strokeStyle = W.rgba(PAL.sodiumHi, 0.55); g2.lineWidth = 2.5; g2.beginPath(); g2.ellipse(x, y - 190 * s_ - bob, 24 * s_, 28 * s_, 0, 3.4, 6.0); g2.stroke();
+        g2.globalCompositeOperation = 'lighter'; W.bloom(g2, x + 30 * s_, y - 140 * s_ - bob, 40 * s_, PAL.phone, 0.8);
+        g2.fillStyle = W.rgba(PAL.phone, 0.95); g2.fillRect(x + 24 * s_, y - 152 * s_ - bob, 12 * s_, 20 * s_); g2.globalCompositeOperation = 'source-over';
+        g2.globalAlpha = 1;
+      }
       W.xfade(ctx.layer, t, T, N);
       const [L, R] = els, ent = E.eOut(E.P(t, T - 0.05, T + 0.4));
       els.forEach(o => E.css(o.el, { opacity: ent, filter: `blur(${(1 - ent) * 12}px)` }));

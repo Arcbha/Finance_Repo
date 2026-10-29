@@ -116,3 +116,18 @@ Spoken figures (v5): none — dates only ("in May", "last week"); no price/figur
 ## Decisions
 - No price beat: not a listed company; listed gaming names (Nazara, Delta Corp) are not moved by this news and naming a sector would trigger T13 without a story reason.
 - SEBI/legal: no line tells anyone to use a VPN or to bet; the close is a question.
+
+## Shot plan v5 — director, 2026-10-29 (estimated timings, compiled ✓ · 10 shots · 50.23 s)
+Angle: the "good news" (no punishment) is the bad news (no protection). Visual idea: the ground at night; the ban hits the hardware, the phones stay lit. Signature: FloodlitBowl (lights die on 'dark' → returns dark, screen "Won't punish you / Won't protect you").
+1. 0.00 PocketMarket — BANNED IN INDIA tape at 0.15, mark flares 'Polymarket', thumb 'if', YES tap 'cricket', green "Bet placed ✓" 4.15
+2. 4.93 LoneStand (NEW, match cut = hook re-hook) — "Your money:" 'money's', "on its own" + hard pull-back 'own'
+3. 6.99 FloodlitBowl lit — banks die website / went / dark / dark+0.15, strike + "Blocked · May 2026"; punch 'dark'
+4. 9.56 HeadlineProof (Mint) — highlight 'week', tags "@Polymarket on X" 'X' / "Withheld in India" 'disappeared'
+5. 12.80 RollerShutters — tape 'Polymarket', "Still open to India" 'never' (punch), people walk in 'India', Kalshi sign 'rival', shutter 'Kalshi'
+6. 17.34 ServiceTunnel (rewritten, no bank gate) — ribs 'using', VPN 'VPN', ₹ note 'turning', in 'money', USDC coin 'U', "₹ → USDC" / "a crypto dollar" 'C'/'coin', $ flare 'dollar'
+7. 25.47 BigScreen (NEW; whip in) — GOOD NEWS? 'good' · B-roll Vaishnaw 26.78–31.26 · quote card 'penalised' · B-roll Kharge 32.27–36.41 · warning card 'offshore' · B-roll IPL crowd 37.22–38.87
+8. 38.87 FloodlitBowl dark (return, keys pull 1.45 → 1.0) — "Your money: offshore" 'money', "Won't punish you" 'punish', phone waves 'So'/'but', "Won't protect you" 'protect'
+9. 44.31 StandsPoll — "Still keep money on Polymarket?", underline 'keep', mark 'Polymarket', buttons 'Comment', YES 'yes', NO 'no'
+10. 48.53 EndBrand
+Accents: punch 'dark' 8.13 · punch 'never' 13.90 · whip 'good' 25.47 (3, ≥ 5 s apart). B-roll 10.26 s / 50.23 s = 20.4 % (3 photos) — thin margin, re-check at the voice pass. Signature 2.57 + 5.44 = 8.0 s.
+Reel-local shots new in v5: LoneStand, BigScreen (+ RollerShutters walk-in flow, FloodlitBowl screen lines). BreakerPanel unused (file kept).
