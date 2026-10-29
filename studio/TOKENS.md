@@ -10,7 +10,7 @@ engine, audit and rule work that every later reel reuses.
 
 | reel | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) | 5 | 1074 | 2k | 7.96M | 426.37M | 865k | **56.92M** | $142.21 |
+| (system) | 5 | 1096 | 2k | 8.03M | 428.68M | 877k | **57.30M** | $143.25 |
 | jio-ipo | 7 | 96 | 0k | 330k | 16.48M | 17k | **2.15M** | $4.90 |
 | jio-ipo-subtitle | 6 | 58 | 0k | 303k | 4.21M | 10k | **848k** | $1.79 |
 | jio-ipo-camera | 6 | 63 | 0k | 307k | 1.63M | 8k | **585k** | $1.16 |
@@ -24,13 +24,13 @@ engine, audit and rule work that every later reel reuses.
 | crude-oil-sensex-nifty | 6 | 148 | 0k | 752k | 13.67M | 146k | **3.04M** | $8.83 |
 | varmora-granito-q2 | 7 | 161 | 0k | 983k | 20.48M | 214k | **4.35M** | $12.98 |
 | ai-credit-spreads | 8 | 200 | 0k | 868k | 25.46M | 245k | **4.86M** | $14.17 |
-| polymarket-india | 11 | 340 | 1k | 2.06M | 51.03M | 449k | **9.93M** | $29.51 |
+| polymarket-india | 12 | 370 | 1k | 2.15M | 53.12M | 480k | **10.40M** | $30.96 |
 
 ## Per reel × agent
 
 | reel · agent · model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
-| (system) · orchestrator · claude-opus-5-5 | 2 | 1027 | 2k | 7.78M | 423.64M | 864k | **56.41M** | $140.93 |
+| (system) · orchestrator · claude-opus-5-5 | 2 | 1049 | 2k | 7.85M | 425.95M | 875k | **56.79M** | $141.96 |
 | (system) · studier · claude-sonnet-5-5 | 2 | 20 | 0k | 76k | 477k | 1k | **147k** | $0.29 |
 | jio-ipo · director · claude-opus-5-5 | 2 | 33 | 0k | 140k | 1.48M | 2k | **335k** | $1.04 |
 | jio-ipo · orchestrator · claude-opus-5-5 | 1 | 19 | 0k | 15k | 13.70M | 12k | **1.45M** | $3.05 |
@@ -82,8 +82,8 @@ engine, audit and rule work that every later reel reuses.
 | ai-credit-spreads · orchestrator · claude-opus-5-5 | 1 | 25 | 0k | 42k | 11.35M | 12k | **1.25M** | $2.73 |
 | ai-credit-spreads · builder · claude-sonnet-5-5 | 1 | 12 | 0k | 42k | 334k | 6k | **115k** | $0.23 |
 | ai-credit-spreads · critic · claude-opus-5-5 | 4 | 53 | 0k | 234k | 1.88M | 55k | **755k** | $2.64 |
-| polymarket-india · director · claude-opus-5-5 | 3 | 203 | 0k | 1000k | 27.07M | 286k | **5.39M** | $16.14 |
-| polymarket-india · orchestrator · claude-opus-5-5 | 1 | 33 | 0k | 578k | 18.85M | 13k | **2.67M** | $6.93 |
+| polymarket-india · director · claude-opus-5-5 | 4 | 222 | 0k | 1.06M | 27.92M | 311k | **5.68M** | $17.13 |
+| polymarket-india · orchestrator · claude-opus-5-5 | 1 | 44 | 0k | 597k | 20.08M | 19k | **2.85M** | $7.39 |
 | polymarket-india · critic · claude-opus-5-5 | 5 | 66 | 0k | 281k | 2.23M | 73k | **938k** | $3.31 |
 | polymarket-india · general-purpose · claude-opus-5-5 | 1 | 17 | 0k | 123k | 1.64M | 36k | **497k** | $1.66 |
 | polymarket-india · storyteller · claude-opus-5-5 | 1 | 21 | 0k | 83k | 1.24M | 41k | **431k** | $1.48 |
@@ -93,8 +93,8 @@ engine, audit and rule work that every later reel reuses.
 | area | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | script | 4 | 133 | 0k | 529k | 13.11M | 35k | **2.15M** | $5.96 |
-| system | 5 | 1074 | 2k | 7.96M | 426.37M | 865k | **56.92M** | $142.21 |
-| visuals | 87 | 2063 | 4k | 10.97M | 285.20M | 1.33M | **48.89M** | $132.82 |
+| system | 5 | 1096 | 2k | 8.03M | 428.68M | 877k | **57.30M** | $143.25 |
+| visuals | 88 | 2093 | 4k | 11.05M | 287.30M | 1.36M | **49.36M** | $134.27 |
 | vo | 1 | 59 | 0k | 143k | 5.12M | 9k | **733k** | $1.91 |
 
 ## Per model
@@ -102,5 +102,5 @@ engine, audit and rule work that every later reel reuses.
 | model | runs | turns | input | cache write | cache read | output | weighted | ≈ $ |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 9 | 100 | 0k | 534k | 2.05M | 4k | **890k** | $0.09 |
-| claude-opus-5-5 | 77 | 3099 | 6k | 18.10M | 724.59M | 2.20M | **106.06M** | $279.34 |
+| claude-opus-5-5 | 78 | 3151 | 7k | 18.25M | 728.99M | 2.24M | **106.91M** | $281.83 |
 | claude-sonnet-5-5 | 11 | 130 | 0k | 971k | 3.17M | 40k | **1.73M** | $3.47 |
