@@ -12,7 +12,8 @@ pixel-faithful: the look stays ours (.claude/skills/reanimate/STUDIO.md).
 
 Per beat: snap cadence (median interval between activity spikes), snaps per second, the still read after the last snap,
 and compare.ts's duration error. Pass = cadence within ±0.08 s of the reference (reanimate's motion threshold), at least
-70 % of its snap rate, and a still read of ≥ 0.6 s when the reference ends on one.
+70 % of its snap rate, a still read of ≥ 0.6 s when the reference ends on one, and — when the reference beat is
+cut-dominated (peak share ≥ 0.3) — at least 60 % of its peak share (a glide where the reference cuts fails).
 """
 import json, statistics, subprocess, sys
 from pathlib import Path
@@ -61,8 +62,11 @@ def snaps(curve):
 def stats(curve, dur):
     s = snaps(curve)
     gaps = [(b - a) / FPS for a, b in zip(s, s[1:])]
+    # peak share: the beat's largest single-frame change over its total change — a hard cut puts most of the change in
+    # one frame, a glide spreads it (us-stocks-3-risks: a 0.6 s slide passed the cadence check where the reference cuts)
     return {"snaps": len(s), "per_s": round(len(s) / max(dur, .1), 2), "cadence_s": round(statistics.median(gaps), 3) if gaps else None,
-            "still_tail_s": round((len(curve) - 1 - s[-1]) / FPS, 2) if s else round(dur, 2)}
+            "still_tail_s": round((len(curve) - 1 - s[-1]) / FPS, 2) if s else round(dur, 2),
+            "peak_share": round(max(curve) / (sum(curve) or 1), 3) if curve else 0}
 
 
 def check(slug):
@@ -85,7 +89,8 @@ def check(slug):
         rep = json.loads((d / "cmp/report.json").read_text())
         r_, c_ = stats(rep["activity"]["reference"], b["ref"][1] - b["ref"][0]), stats(rep["activity"]["clone"], z - a)
         ok = (r_["cadence_s"] is None or (c_["cadence_s"] is not None and abs(c_["cadence_s"] - r_["cadence_s"]) <= .08)) \
-            and c_["per_s"] >= .7 * r_["per_s"] and (r_["still_tail_s"] < .6 or c_["still_tail_s"] >= .6)
+            and c_["per_s"] >= .7 * r_["per_s"] and (r_["still_tail_s"] < .6 or c_["still_tail_s"] >= .6) \
+            and (r_["peak_share"] < .3 or c_["peak_share"] >= .6 * r_["peak_share"])
         rows.append({"what": b.get("what", ""), "card": b["card"], "ref": b["ref"], "reel": [round(a, 2), round(z, 2)], "reference": r_, "reel_beat": c_,
                      "duration_error_s": rep["motion"]["timingError"].get("durationS"), "pass": ok})
     res = {"beats": rows, "pass": all(r["pass"] for r in rows)}
@@ -97,7 +102,7 @@ def check(slug):
 def line(r):
     a, b = r["reference"], r["reel_beat"]
     return (f"{'✓' if r['pass'] else '✗'} {r['what'] or r['card']} · reel {r['reel'][0]}–{r['reel'][1]}s: cadence {b['cadence_s']}s vs ref {a['cadence_s']}s · "
-            f"{b['per_s']} vs {a['per_s']} snaps/s · still tail {b['still_tail_s']}s vs {a['still_tail_s']}s")
+            f"{b['per_s']} vs {a['per_s']} snaps/s · still tail {b['still_tail_s']}s vs {a['still_tail_s']}s · peak share {b['peak_share']} vs {a['peak_share']}")
 
 
 if __name__ == "__main__":
