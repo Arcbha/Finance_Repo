@@ -100,7 +100,27 @@
 - Nasdaq 100 weight is Motilal Oswal's NSE ETF (MON100) portfolio on 30 Sep 2026; other Indian Nasdaq 100 FoFs track the same index (QQQ 5.69% cross-check) — "about ₹6" holds for both.
 - Length runs ~52 s estimated, above the 35–45 s sweet spot but inside 30–60 s; the end beat's tail adds ~2 s.
 
-# Director — Phase B (visual, estimated timings, 2026-10-29)
+# Director v3 — Phase B (visual, estimated timings, 2026-10-30; T23–T26, V10, V11)
+- **Angle:** the machine that always paid Google's shareholders now eats their money — and an Indian Nasdaq 100 SIP is feeding it.
+- **Visual idea:** one object, no diagrams: a street cash machine wearing Google's "G" in the rain (theme noir, own ground `monsoon-kerb`). Its slot only pays out or swallows: direction, never size; every heading is on its own screen.
+- **Signature:** `AtmNight` — frame 0 (0–3.8 s: notes sucked into the slot, "WHO PAYS?" on the screen) and the final frame (45.4–50.1 s: same framing; pull back from the slot shows 6 % slivers torn from your ₹100s riding its tray, screen answers "SHAREHOLDERS. YOU'RE ONE."; CTA in the caption only) = 8.4 s.
+
+## Frame-0 candidates (T26)
+1. **KEPT — the cash machine that eats money.** A street ATM with Google's G, its slot swallowing ₹ notes, "WHO PAYS?" on its screen. An everyday object doing the opposite of its job reads muted at 0.5 s with two words, it is literally true (Alphabet now takes cash in from new shareholders), and the same machine closes the loop.
+2. **The SIP text.** A lock screen buzzes "SIP debited · Nasdaq 100 fund" and the notification slides into a Google server rack's slot. Personal, but every finance reel opens on a phone and the notification is text to read before it surprises.
+3. **Google's search box asks itself** "who pays for google's AI?" with a blinking cursor. Clever, but it is a sentence to read (T23), a riddle, and it fakes Google's UI.
+
+## Shots (7 reel-local + HeadlineProof + EndBrand)
+AtmNight(open) → [B-roll: Google's 2004 Nasdaq listing] → AtmYears (golden payouts pile up, screen FREE CASH FLOW + year roll 2004→2026; light falls; stutter on 'But'; reverses on 'did', APR–JUN 2026; [B-roll Mayes aisle on "the cash left over after all its spending"], [B-roll Council Bluffs hall, tag JUL–SEP 2026]; H1 −$9.1 BILLION outgrows the red screen on 'deeper') → HeadlineProof (Fortune, only the line "as cash flow stays deep red", tag 28 OCT) → PriceCliff (ALPHABET, H2 −12.6% close vs close, pale NASDAQ 100 −1.4%; no axis, dates or prices) → [B-roll New Albany, tag 2027] → AtmShares (two last payouts, shutter slams, ZERO stamped on BUYBACKS; NEW SHARES: certificates out, cash in) → QuoteScreen (macro on the machine's screen: INVESTORPLACE / LUKE LANGO, then "…SHAREHOLDERS' MONEY…") → RupeeNote (your ₹100, a 48-of-800-px sliver lights in Google's colours and tears off; YOUR FUND; H3 ₹6 / OF EVERY ₹100 on 'you're') → AtmNight(close) → EndBrand.
+- Subtitle: own `emboss` capStyle (bank-card raised lettering + glint) on 18/21 cues; serif on 'zero' and 'you're'; wipe over the 2027 photo. Camera v2: punch after −$9.1 bn settles, whips on 'so' (photo → machine) and 'If' (screen → note); the close's pull is the shot's own keys.
+- B-roll 4 photos, 12.6 s (24 %): 2004 IPO (Chris Hondros / Getty via Fortune, https://fortune.com/2015/08/19/google-public-ipo-11-years/ og:image https://fortune.com/img-assets/wp-content/uploads/2015/08/gettyimages-51192828.jpg), Mayes County aisle, Council Bluffs hall, New Albany aerial (Google data-centre gallery). All upright on contact.jpg. No Lango photo ≥ 1200 px (InvestorPlace author photo is 179 px) — his name is on the machine's screen instead.
+- Word budget: max 5 shot-text words at once (PriceCliff: ALPHABET · −12.6% · NASDAQ 100 −1.4%). No scale/method note anywhere: the cash machine has no level; the ₹6 is a sliver exactly 6 % of the note's width.
+- Heroes never spoken or captioned (V10): H1 under the caption "deeper."; H2 under "investors dumped Alphabet, / the company that owns Google."; H3 lands after the "Nasdaq 100 fund" cue ends.
+- prices.json changed (29 Oct close): shots/0-series.js regenerated; H2 and the Nasdaq tag come from figures.googl_close_29oct_usd / ndx_close_29oct (compile computes −12.64 % / −1.38 %).
+- Dropped from v2: CashGauge, FundPipe, CashTerm, QuarterWell, BuybackLedger, AnalystNote (every gloss, footnote and card description).
+- Promotion candidates if published: AtmNight/AtmYears/AtmShares (the cash-machine kit), RupeeNote (share-as-sliver), caption `emboss`.
+
+# Director v2 — Phase B (2026-10-29) — superseded by v3 above
 - **Angle:** Google's cash machine now runs below zero and refills with shareholders' money — and an Indian Nasdaq 100 SIP is one of the pipes feeding it.
 - **Visual idea:** one object carries it: Google's cash left over after spending, as a lit sight glass in a dark boiler room (theme ember, own ground `boiler-room`); 22 years of quarters become a row of green lamps above the same ZERO, the cliff is the price, the pipe is your fund.
 - **Signature:** `CashGauge` — frame 0 (0–2.7 s: the level drains through ZERO into red, "GOOGLE IS BURNING CASH ON AI") and the payoff (45.1–51.3 s: same glass, same tight framing, "WHO PAYS? / SHAREHOLDERS. / YOU'RE ONE.", pull-back reveals ₹ coins running in from YOUR NASDAQ 100 FUND, on 'shareholders' the level climbs back through ZERO into green, + ₹6 of every ₹100; CTA in captions only) = 8.8 s.
