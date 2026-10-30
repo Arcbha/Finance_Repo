@@ -12,10 +12,10 @@ E.shot('CoinLeap', ctx => {
   const v = p.shape, mx = Math.max(...v), mn = Math.min(...v);
   const pts = v.map((c, i) => [X0 + (X1 - X0) * i / (v.length - 1), Y0 + (mx - c) / (mx - mn) * (Y1 - Y0)]);
   const [ex, ey] = pts[pts.length - 1];
-  const SIGN = [560, 290, 290, 150], SC = [SIGN[0] + 145, SIGN[1] + 75];   // the sign box and the coin's seat on it
+  const SIGN = [500, 300, 350, 150], SC = [SIGN[0] + 292, SIGN[1] + 76];   // the sign box and the coin's seat on it
   const D = 140;
   const A = back ? [SC[0], SC[1]] : [ex, ey - 40], B = back ? [ex, ey - D * .36] : SC;
-  const arc = u => [E.lerp(A[0], B[0], u) + (back ? -60 : 70) * Math.sin(Math.PI * u), E.lerp(A[1], B[1], u) - 230 * Math.sin(Math.PI * u)];
+  const arc = u => [E.lerp(A[0], B[0], u) + (back ? -60 : 70) * Math.sin(Math.PI * u), E.lerp(A[1], B[1], u) - 130 * Math.sin(Math.PI * u)];
   let sign, glow, line, shard, red, hero, tag, coin, trail, pin;
   return {
     win: [T, N + 0.4],
@@ -32,7 +32,7 @@ E.shot('CoinLeap', ctx => {
         <circle cx="${ex}" cy="${ey}" r="11" fill="#ff4a3d"/><circle cx="${ex}" cy="${ey}" r="26" fill="none" stroke="rgba(255,74,61,.5)" stroke-width="3"/></svg>`);
       shard = E.el(`<svg class="abs" style="left:${ex - 10}px;top:${ey - 10}px;overflow:visible" width="140" height="160"><path d="M10 10 L34 30 L26 44 L58 70 L50 86 L88 128" fill="none" stroke="#ff4a3d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20 10"/></svg>`);
       sign = E.el(`<div data-asset="nasdaq-sign" class="abs" style="left:${SIGN[0]}px;top:${SIGN[1]}px;width:${SIGN[2]}px;height:${SIGN[3]}px;border-radius:20px;background:linear-gradient(180deg,#ffffff,#e4eeff);overflow:hidden">
-        <img src="${E.asset('assets/logo-nasdaq-inc.png')}" style="position:absolute;left:30px;top:35px;width:230px;height:80px;object-fit:contain"></div>`);
+        <img src="${E.asset('assets/logo-nasdaq-inc.png')}" style="position:absolute;left:22px;top:35px;width:210px;height:80px;object-fit:contain;object-position:0 50%"></div>`);
       glow = E.el(`<div class="abs" style="left:${SIGN[0] - 160}px;top:${SIGN[1] - 140}px;width:${SIGN[2] + 320}px;height:${SIGN[3] + 280}px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,140,255,.75),rgba(60,140,255,.18) 55%,rgba(60,140,255,0))"></div>`);
       tag = E.el(`<div class="abs" style="left:${X0}px;top:${back ? 1000 : 1004}px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.14em;color:#ff8e88">NIFTY 50</div>`);
       if (!back) hero = E.el(`<div class="abs" style="left:${X0 - 8}px;top:1030px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#ff5a4e;white-space:nowrap">${E.fig(p.series)}</div>`);
@@ -45,9 +45,9 @@ E.shot('CoinLeap', ctx => {
     render(t) {
       K.fade(layer, t, T, N, back);
       // coin: frame 0 is already mid-leap (u = .4); lands on its word with a soft settle
-      const u0 = back ? 0 : .4, u = E.lerp(u0, 1, E.eIO(E.P(t, back ? T + 0.15 : T - 0.6, L))), [x, y] = arc(u);
+      const u0 = back ? 0 : .3, u = E.lerp(u0, 1, back ? E.eIO(E.P(t, T + 0.15, L)) : E.eOut(E.P(t, T, L))), [x, y] = arc(u);
       const settle = E.P(t, L, L + 0.35), bob = settle > 0 ? -10 * Math.sin(Math.PI * settle) * (1 - settle) : 0;
-      const sc = back ? .8 : 1;
+      const sc = back ? .8 : E.lerp(1, .8, E.P(t, T, L));
       coin.set({ x, y: y + bob, rot: (back ? -1 : 1) * 360 * u, scale: sc, bites: back ? [1, 1, 1] : [0, 0, 0], shadowA: .6 });
       trail.forEach((d, i) => {
         const uu = Math.max(u0 * .5, u - .07 * (i + 1)), [tx, ty] = arc(uu), live = u < 1 ? 1 : 1 - E.P(t, L, L + .4);

@@ -1,0 +1,1450 @@
+{
+ "slug": "us-stocks-3-risks",
+ "duration": 45.964,
+ "voiceEnd": 44.264,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "launch",
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 1.752,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 4.145,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 5.168,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 8.008,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 10.017,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "whip",
+   "at": 12.261,
+   "amt": 0.25,
+   "dur": 0.0
+  },
+  {
+   "kind": "step",
+   "at": 12.261,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 14.692,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.013,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 21.607,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "punch",
+   "at": 22.583,
+   "amt": 0.08,
+   "dur": 0.9,
+   "rel": 23.424
+  },
+  {
+   "kind": "step",
+   "at": 23.424,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 26.392,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "punch",
+   "at": 27.675,
+   "amt": 0.08,
+   "dur": 0.9,
+   "rel": 29.065
+  },
+  {
+   "kind": "step",
+   "at": 29.065,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 32.058,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 35.287,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "pull",
+   "at": 35.586999999999996,
+   "amt": 0.14,
+   "dur": 1.2,
+   "from": 35.287
+  },
+  {
+   "kind": "step",
+   "at": 37.825,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 41.144,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 43.395,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    1.752
+   ],
+   "out": 4.145,
+   "images": [
+    "assets/photo-nasdaq.jpg"
+   ],
+   "tone": "color",
+   "focus": "6% 30%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    15.602
+   ],
+   "out": 18.013,
+   "images": [
+    "assets/photo-fx.jpg"
+   ],
+   "tone": "color",
+   "focus": "40% 50%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    23.424
+   ],
+   "out": 25.376,
+   "images": [
+    "assets/photo-nyse.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 45%"
+  },
+  {
+   "kind": "full",
+   "at": [
+    37.825
+   ],
+   "out": 41.144,
+   "images": [
+    "assets/photo-rupees.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 50%"
+  }
+ ],
+ "localShots": [
+  "CoinBites",
+  "CoinHome",
+  "CoinLeap",
+  "FxSlot",
+  "SellFloor",
+  "TaxClock",
+  "UsMontage"
+ ],
+ "localFiles": [
+  "0-kit",
+  "CoinBites",
+  "CoinHome",
+  "CoinLeap",
+  "FxSlot",
+  "SellFloor",
+  "TaxClock",
+  "UsMontage"
+ ],
+ "background": "keynote-cyc",
+ "novelty": [
+  {
+   "id": "keynote-cyc",
+   "kind": "background",
+   "what": "product-launch ground: a black keynote stage (one drifting key light, coloured spill from the shot's light source, floor line) and a white infinity cove, flipped by a vertical shutter wipe with a light edge on every shot change"
+  },
+  {
+   "id": "caption-slot",
+   "kind": "caption",
+   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-lift' builds the shot's statement mid-frame then drops it into the band (hand-off)"
+  },
+  {
+   "id": "inverting-pinned-word",
+   "kind": "shot",
+   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it, a 2-frame flicker burst of every brand mark, then a still read on a real phone with one thumb tap"
+  },
+  {
+   "id": "coin-round-trip",
+   "kind": "shot",
+   "what": "signature: one drawn ₹ coin as the reel's repeatable asset — leaps off the breaking Nifty line onto the lit Nasdaq sign, flips ₹↔$ through an exchange slab, takes three bites (currency, exit, tax) and leaps home smaller"
+  }
+ ],
+ "signature": "CoinLeap",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "CoinLeap",
+   "in": null,
+   "props": {
+    "series": {
+     "symbol": "Nifty 50",
+     "first": 26129.6,
+     "last": 23053.1,
+     "firstDate": "2025-12-31",
+     "lastDate": "2026-10-30",
+     "pct": -11.774,
+     "currency": "INR"
+    },
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "mode": "out",
+    "ground": "black",
+    "spill": "blue"
+   },
+   "at": {
+    "in": 0.0,
+    "land": 1.225,
+    "beats": 2.794
+   }
+  },
+  {
+   "type": "UsMontage",
+   "in": null,
+   "props": {
+    "kinetic": true,
+    "word": "US",
+    "photo": "assets/photo-phone.jpg",
+    "ground": "black",
+    "cards": [
+     {
+      "img": "assets/logo-meta-platforms.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-nvidia.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-tesla-inc.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-spacex.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-microsoft.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "white"
+     }
+    ]
+   },
+   "at": {
+    "in": 4.145,
+    "snaps": [
+     4.145,
+     4.59,
+     5.168,
+     5.493,
+     5.951,
+     6.21
+    ],
+    "burst": 6.469,
+    "tap": 6.908
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     288,
+     132,
+     200,
+     74
+    ],
+    "tags": [
+     "Mint",
+     "30 Oct 2026"
+    ],
+    "source": "Mint · 30 Oct 2026",
+    "imageW": 1408,
+    "imageH": 552,
+    "dark": false
+   },
+   "at": {
+    "in": 8.008,
+    "tags": [
+     8.267,
+     8.592
+    ],
+    "highlight": 8.984
+   }
+  },
+  {
+   "type": "CoinBites",
+   "in": null,
+   "props": {
+    "filled": 0,
+    "ground": "black",
+    "spill": "gold",
+    "spillAt": "50% 30%"
+   },
+   "at": {
+    "in": 10.017,
+    "bite": 10.601
+   }
+  },
+  {
+   "type": "FxSlot",
+   "in": null,
+   "props": {
+    "tag": "MINT'S EXAMPLE",
+    "logo": "assets/logo-google.png",
+    "usd": {
+     "value": 16.67,
+     "display": "+16.7%",
+     "basis": "Mint's hypothetical: 10 Google shares $240 → $280; (280−240)/240",
+     "example": true,
+     "sources": [
+      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a 16.67% gain in dollar terms')",
+      "computed here from the article's inputs: (280−240)/240 = 16.67%"
+     ]
+    },
+    "inr": {
+     "value": 10.53,
+     "display": "+10.5%",
+     "basis": "Mint's hypothetical: ₹2,28,000 (10×$240×₹95) → ₹2,52,000 (10×$280×₹90); gain ₹24,000",
+     "example": true,
+     "sources": [
+      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a gain of ₹24,000 (10.5%)')",
+      "computed here: 24,000/2,28,000 = 10.53%"
+     ]
+    },
+    "ground": "white"
+   },
+   "at": {
+    "in": 12.261,
+    "google": 13.356,
+    "climb": 13.814,
+    "climbEnd": 14.323,
+    "board": 15.21,
+    "back": 18.013,
+    "shrink": 19.318,
+    "convert": 19.965
+   }
+  },
+  {
+   "type": "CoinBites",
+   "in": null,
+   "props": {
+    "filled": 1,
+    "ground": "black",
+    "spill": "red",
+    "spillAt": "50% 30%"
+   },
+   "at": {
+    "in": 21.607,
+    "bite": 22.583
+   }
+  },
+  {
+   "type": "SellFloor",
+   "in": null,
+   "props": {
+    "sell": "SELL",
+    "ground": "white"
+   },
+   "at": {
+    "in": 23.424,
+    "buyers": 25.635,
+    "sell": 26.392,
+    "slash": 26.977,
+    "slide": 27.302,
+    "bite": 28.194
+   }
+  },
+  {
+   "type": "TaxClock",
+   "in": null,
+   "props": {
+    "head": "TAX CLOCK",
+    "months": {
+     "value": 24,
+     "display": "24 MONTHS",
+     "basis": "US/foreign shares: sold within 24 months → gain added to income, taxed at slab rate; held > 24 months → 12.5% without indexation + surcharge + cess",
+     "sources": [
+      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+      "https://aliceblueonline.com/blog/us-stocks-capital-gains-tax-india-24-month-rule (22 Oct 2026)",
+      "https://upstox.com/news/personal-finance/tax/how-are-investments-in-foreign-shares-mutual-funds-and-et-fs-taxed-a-complete-guide/article-167486 (upd. 14 May 2025)"
+     ]
+    },
+    "unit": "MONTHS",
+    "ground": "black",
+    "spill": "blue",
+    "spillAt": "50% 35%"
+   },
+   "at": {
+    "in": 29.065,
+    "form": 30.612,
+    "head": 31.197,
+    "clock": 32.058,
+    "slab": 32.576,
+    "leave": 33.678,
+    "bite": 34.262
+   }
+  },
+  {
+   "type": "CoinLeap",
+   "in": null,
+   "props": {
+    "series": {
+     "symbol": "Nifty 50",
+     "first": 26129.6,
+     "last": 23053.1,
+     "firstDate": "2025-12-31",
+     "lastDate": "2026-10-30",
+     "pct": -11.774,
+     "currency": "INR"
+    },
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "mode": "back",
+    "ground": "black",
+    "spill": "blue"
+   },
+   "at": {
+    "in": 35.287,
+    "land": 37.198
+   }
+  },
+  {
+   "type": "CoinHome",
+   "in": null,
+   "props": {
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "labels": [
+     "RUPEE",
+     "EXIT",
+     "TAX"
+    ],
+    "ground": "black",
+    "spill": "red",
+    "spillAt": "60% 50%"
+   },
+   "at": {
+    "in": 37.825,
+    "ghost": 41.144,
+    "labels": [
+     41.535,
+     41.794,
+     42.186
+    ],
+    "comment": 43.395
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 44.264
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Nifty's *_sinking*,",
+   "out": 1.752,
+   "words": [
+    {
+     "t": "Nifty's",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "sinking,",
+     "k": "_",
+     "sp": false,
+     "at": 0.808
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 1.752,
+   "text": "so you're eyeing *US stocks*?",
+   "out": 4.145,
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 1.752
+    },
+    {
+     "t": "you're",
+     "k": "",
+     "sp": true,
+     "at": 1.752
+    },
+    {
+     "t": "eyeing",
+     "k": "",
+     "sp": true,
+     "at": 1.752
+    },
+    {
+     "t": "US",
+     "k": "a",
+     "sp": true,
+     "at": 2.794
+    },
+    {
+     "t": "stocks?",
+     "k": "a",
+     "sp": false,
+     "at": 2.794
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 4.145,
+   "text": "*Meta*, Nvidia,",
+   "out": 5.168,
+   "words": [
+    {
+     "t": "Meta,",
+     "k": "a",
+     "sp": true,
+     "at": 4.145
+    },
+    {
+     "t": "Nvidia,",
+     "k": "",
+     "sp": false,
+     "at": 4.145
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 5.168,
+   "text": "even SpaceX are now a few taps away.",
+   "out": 8.008,
+   "words": [
+    {
+     "t": "even",
+     "k": "",
+     "sp": true,
+     "at": 5.168
+    },
+    {
+     "t": "SpaceX",
+     "k": "",
+     "sp": true,
+     "at": 5.168
+    },
+    {
+     "t": "are",
+     "k": "",
+     "sp": true,
+     "at": 5.168
+    },
+    {
+     "t": "now",
+     "k": "",
+     "sp": true,
+     "at": 6.21
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 6.21
+    },
+    {
+     "t": "few",
+     "k": "",
+     "sp": true,
+     "at": 6.21
+    },
+    {
+     "t": "taps",
+     "k": "",
+     "sp": true,
+     "at": 6.908
+    },
+    {
+     "t": "away.",
+     "k": "",
+     "sp": false,
+     "at": 6.908
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 8.008,
+   "text": "But Mint flags *three risks*",
+   "out": 10.017,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 8.008
+    },
+    {
+     "t": "Mint",
+     "k": "",
+     "sp": true,
+     "at": 8.008
+    },
+    {
+     "t": "flags",
+     "k": "",
+     "sp": true,
+     "at": 8.008
+    },
+    {
+     "t": "three",
+     "k": "a",
+     "sp": true,
+     "at": 8.984
+    },
+    {
+     "t": "risks",
+     "k": "a",
+     "sp": false,
+     "at": 8.984
+    }
+   ],
+   "style": "slot-lift"
+  },
+  {
+   "in": 10.017,
+   "text": "that can eat your gain.",
+   "out": 12.261,
+   "words": [
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 10.017
+    },
+    {
+     "t": "can",
+     "k": "",
+     "sp": true,
+     "at": 10.017
+    },
+    {
+     "t": "eat",
+     "k": "",
+     "sp": true,
+     "at": 10.017
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 10.86
+    },
+    {
+     "t": "gain.",
+     "k": "",
+     "sp": false,
+     "at": 10.86
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 12.261,
+   "text": "In its example, Google *^climbs*,",
+   "out": 14.692,
+   "words": [
+    {
+     "t": "In",
+     "k": "",
+     "sp": true,
+     "at": 12.261
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 12.261
+    },
+    {
+     "t": "example,",
+     "k": "",
+     "sp": true,
+     "at": 12.261
+    },
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 13.356
+    },
+    {
+     "t": "climbs,",
+     "k": "^",
+     "sp": false,
+     "at": 13.814
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 14.692,
+   "text": "but the rupee gets *stronger* while you hold,",
+   "out": 18.013,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 14.692
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 14.692
+    },
+    {
+     "t": "rupee",
+     "k": "",
+     "sp": true,
+     "at": 14.692
+    },
+    {
+     "t": "gets",
+     "k": "",
+     "sp": true,
+     "at": 14.692
+    },
+    {
+     "t": "stronger",
+     "k": "a",
+     "sp": true,
+     "at": 15.927
+    },
+    {
+     "t": "while",
+     "k": "",
+     "sp": true,
+     "at": 15.927
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 16.909
+    },
+    {
+     "t": "hold,",
+     "k": "",
+     "sp": false,
+     "at": 16.909
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 18.013,
+   "text": "so your gain *_shrinks* when you convert it back.",
+   "out": 21.607,
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 18.013
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 18.013
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 18.013
+    },
+    {
+     "t": "shrinks",
+     "k": "_",
+     "sp": true,
+     "at": 18.856
+    },
+    {
+     "t": "when",
+     "k": "",
+     "sp": true,
+     "at": 18.856
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 18.856
+    },
+    {
+     "t": "convert",
+     "k": "",
+     "sp": true,
+     "at": 19.965
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 19.965
+    },
+    {
+     "t": "back.",
+     "k": "",
+     "sp": false,
+     "at": 19.965
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 21.607,
+   "text": "That's just the *first*.",
+   "out": 23.424,
+   "words": [
+    {
+     "t": "That's",
+     "k": "",
+     "sp": true,
+     "at": 21.607
+    },
+    {
+     "t": "just",
+     "k": "",
+     "sp": true,
+     "at": 21.607
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 21.607
+    },
+    {
+     "t": "first.",
+     "k": "a",
+     "sp": false,
+     "at": 22.583
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 23.424,
+   "text": "Smaller US stocks can have so few *buyers*",
+   "out": 26.392,
+   "words": [
+    {
+     "t": "Smaller",
+     "k": "",
+     "sp": true,
+     "at": 23.424
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 23.424
+    },
+    {
+     "t": "stocks",
+     "k": "",
+     "sp": true,
+     "at": 23.424
+    },
+    {
+     "t": "can",
+     "k": "",
+     "sp": true,
+     "at": 24.599
+    },
+    {
+     "t": "have",
+     "k": "",
+     "sp": true,
+     "at": 24.599
+    },
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 24.599
+    },
+    {
+     "t": "few",
+     "k": "",
+     "sp": true,
+     "at": 24.599
+    },
+    {
+     "t": "buyers",
+     "k": "a",
+     "sp": false,
+     "at": 25.635
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 26.392,
+   "text": "that you sell at a *_discount*.",
+   "out": 29.065,
+   "words": [
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 26.392
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 26.392
+    },
+    {
+     "t": "sell",
+     "k": "",
+     "sp": true,
+     "at": 26.392
+    },
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 27.302
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 27.302
+    },
+    {
+     "t": "discount.",
+     "k": "_",
+     "sp": false,
+     "at": 27.675
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 29.065,
+   "text": "Even a clean exit gets taxed in *India*,",
+   "out": 32.058,
+   "words": [
+    {
+     "t": "Even",
+     "k": "",
+     "sp": true,
+     "at": 29.065
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 29.065
+    },
+    {
+     "t": "clean",
+     "k": "",
+     "sp": true,
+     "at": 29.065
+    },
+    {
+     "t": "exit",
+     "k": "",
+     "sp": true,
+     "at": 29.962
+    },
+    {
+     "t": "gets",
+     "k": "",
+     "sp": true,
+     "at": 29.962
+    },
+    {
+     "t": "taxed",
+     "k": "",
+     "sp": true,
+     "at": 29.962
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 31.004
+    },
+    {
+     "t": "India,",
+     "k": "a",
+     "sp": false,
+     "at": 31.197
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 32.058,
+   "text": "at your slab rate if you sell too *soon*.",
+   "out": 35.287,
+   "words": [
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 32.058
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 32.058
+    },
+    {
+     "t": "slab",
+     "k": "",
+     "sp": true,
+     "at": 32.058
+    },
+    {
+     "t": "rate",
+     "k": "",
+     "sp": true,
+     "at": 32.901
+    },
+    {
+     "t": "if",
+     "k": "",
+     "sp": true,
+     "at": 32.901
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 32.901
+    },
+    {
+     "t": "sell",
+     "k": "",
+     "sp": true,
+     "at": 33.678
+    },
+    {
+     "t": "too",
+     "k": "",
+     "sp": true,
+     "at": 33.678
+    },
+    {
+     "t": "soon.",
+     "k": "a",
+     "sp": false,
+     "at": 34.262
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 35.287,
+   "text": "You left the Nifty for *dollars*,",
+   "out": 37.825,
+   "words": [
+    {
+     "t": "You",
+     "k": "",
+     "sp": true,
+     "at": 35.287
+    },
+    {
+     "t": "left",
+     "k": "",
+     "sp": true,
+     "at": 35.287
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 35.287
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 36.131
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 36.131
+    },
+    {
+     "t": "dollars,",
+     "k": "a",
+     "sp": false,
+     "at": 36.781
+    }
+   ],
+   "style": "slot-lift"
+  },
+  {
+   "in": 37.825,
+   "text": "but your gain still comes home in *rupees*.",
+   "out": 41.144,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 37.825
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 37.825
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 37.825
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 38.735
+    },
+    {
+     "t": "comes",
+     "k": "",
+     "sp": true,
+     "at": 38.735
+    },
+    {
+     "t": "home",
+     "k": "",
+     "sp": true,
+     "at": 38.735
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 39.843
+    },
+    {
+     "t": "rupees.",
+     "k": "a",
+     "sp": false,
+     "at": 40.036
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 41.144,
+   "text": "Which one would hurt you *most*?",
+   "out": 43.395,
+   "words": [
+    {
+     "t": "Which",
+     "k": "",
+     "sp": true,
+     "at": 41.144
+    },
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 41.144
+    },
+    {
+     "t": "would",
+     "k": "",
+     "sp": true,
+     "at": 41.144
+    },
+    {
+     "t": "hurt",
+     "k": "",
+     "sp": true,
+     "at": 42.186
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 42.186
+    },
+    {
+     "t": "most?",
+     "k": "a",
+     "sp": false,
+     "at": 42.77
+    }
+   ],
+   "style": "slot"
+  },
+  {
+   "in": 43.395,
+   "text": "Comment below.",
+   "out": 44.664,
+   "words": [
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 43.395
+    },
+    {
+     "t": "below.",
+     "k": "",
+     "sp": false,
+     "at": 43.395
+    }
+   ],
+   "style": "slot"
+  }
+ ]
+}

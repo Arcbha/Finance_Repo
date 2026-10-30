@@ -129,7 +129,7 @@
       words.forEach((s, j) => {
         const w = c.words[j], k = eOut(P(t, w.at - 0.05, w.at + 0.24));
         css(s, { transform: `translateY(${((1 - k) + sink) * 112}%)`, color: w.k ? col[w.k] || col['*'] : ink,
-          textShadow: dark ? '0 2px 14px rgba(0,0,0,.55)' : '0 0 18px rgba(255,255,255,.85)' });
+          textShadow: dark ? '0 2px 14px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5)' : '0 0 18px rgba(255,255,255,.85)' });
       });
       const bk = eOut(P(t, (lift ? land + 0.3 : first - 0.12), (lift ? land + 0.6 : first + 0.16))) * (1 - sink);
       css(bar, { width: Math.min(760, box.offsetWidth + 36) + 'px', transform: `translateX(-50%) scaleX(${bk})`, background: dark ? E.T.accentHi : E.T.accent, opacity: bk });
