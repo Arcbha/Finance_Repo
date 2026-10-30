@@ -1,147 +1,184 @@
-// alphabet-q3-cash-burn — the reel's own world, subtitle and the shared cash gauge.
-//   background 'boiler-room'  : a dark boiler room — parallax pipe silhouettes, furnace glow breathing from below,
-//                               rising embers, haze. Every colour comes from the ember theme tokens.
-//   capStyle  'stencil'       : each sense group is sprayed on through a stencil (a bridge gap cuts every letter),
-//                               overspray haze, the type lit from below by the furnace.
-//   E.gaugeKit                : Google's cash-left-over-after-spending sight glass (CashGauge + FundPipe draw the same object).
+// alphabet-q3-cash-burn — the reel's own world (v3, 2026-10-30: one object, few words).
+//   background 'monsoon-kerb' : a city kerb at night in the rain — drifting street-light bokeh, rain streaks, wet-road
+//                               reflections that shimmer, puddle rings, grain. The cash machine stands in it.
+//   capStyle  'emboss'        : bank-card lettering — each sense group presses up out of the dark like the raised
+//                               characters on a debit card (flat → bevelled), then one specular glint runs across it.
+//   E.atmKit                  : the street cash machine wearing Google's "G" (AtmNight, AtmYears, AtmShares draw it).
+//   E.note / E.noteAt         : a ₹100 note (lavender) as a flying object.
 'use strict';
 (() => {
   const { P, eOut, eIO, lerp, clamp, css, esc } = E;
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) };
   const mix = (a, b, k) => a.map((v, i) => Math.round(lerp(v, b[i], k)));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  E.kh = hash;
 
-  // ------------------------------------------------------------------ background
-  E.background('boiler-room', {
+  // ------------------------------------------------------------------ background: monsoon kerb
+  E.background('monsoon-kerb', {
     build(el) {
       el.style.background = 'none';
       const cv = E.el('<canvas width="540" height="960" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas>');
       el.append(cv); el._g = cv.getContext('2d');
-      // grain tile, drawn once (seeded)
       const gt = document.createElement('canvas'); gt.width = gt.height = 128; const gg = gt.getContext('2d'), id = gg.createImageData(128, 128);
-      for (let i = 0; i < 128 * 128; i++) { const v = 128 + (hash(i * 1.7) - .5) * 70; id.data.set([v, v, v, 22], i * 4) }
+      for (let i = 0; i < 128 * 128; i++) { const v = 128 + (hash(i * 1.7) - .5) * 80; id.data.set([v, v, v, 20], i * 4) }
       gg.putImageData(id, 0, 0); el._grain = gt;
     },
     render(el, t) {
       const g = el._g, W = 540, H = 960;
-      const ink = E.rgb('inkRGB'), sh = E.rgb('shadowRGB'), acc = E.rgb('accentRGB'), loss = E.rgb('lossRGB');
-      const top = mix(ink, [0, 0, 0], .72), mid = mix(ink, sh, .5).map(v => Math.round(v * .72)), low = mix(sh, acc, .28);
+      const acc = E.rgb('accentRGB'), loss = E.rgb('lossRGB'), gain = E.rgb('gainRGB');
+      const sodium = mix(loss, [255, 196, 80], .62), teal = mix(gain, [30, 140, 210], .55), violet = mix(loss, [150, 110, 255], .7);
       const bg = g.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, rgba(top, 1)); bg.addColorStop(.55, rgba(mid, 1)); bg.addColorStop(1, rgba(low, 1));
+      bg.addColorStop(0, 'rgb(6,12,22)'); bg.addColorStop(.22, 'rgb(22,40,56)'); bg.addColorStop(.42, 'rgb(52,62,74)'); bg.addColorStop(.58, 'rgb(26,34,46)'); bg.addColorStop(.74, 'rgb(5,8,13)'); bg.addColorStop(.86, 'rgb(30,38,50)'); bg.addColorStop(1, 'rgb(14,20,28)');
       g.globalCompositeOperation = 'source-over'; g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      // furnace glow: breathes (two slow sines), slight left-right sway
-      const br = .78 + .12 * Math.sin(t * 1.3) + .07 * Math.sin(t * 2.9 + 1.1);
-      const fx = W * (.5 + .04 * Math.sin(t * .37)), fg = g.createRadialGradient(fx, H * 1.02, 10, fx, H * 1.02, H * .62);
-      fg.addColorStop(0, rgba(mix(acc, [255, 214, 160], .35), .62 * br)); fg.addColorStop(.35, rgba(acc, .30 * br)); fg.addColorStop(1, rgba(loss, 0));
-      g.globalCompositeOperation = 'lighter'; g.fillStyle = fg; g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = 'source-over';
-      // parallax pipes: three depths, drifting up very slowly (the camera sinking into the room)
-      const pipes = [[.06, 34, .14, 9], [.88, 46, .2, 13], [.3, 18, .08, 6], [.72, 22, .1, 7], [.97, 14, .06, 4]];
-      pipes.forEach(([x, w, a, sp], i) => {
-        const px = x * W, pg = g.createLinearGradient(px - w / 2, 0, px + w / 2, 0);
-        pg.addColorStop(0, rgba(mix(top, [0, 0, 0], .4), a * 3)); pg.addColorStop(.32, rgba(mix(acc, [255, 230, 200], .2), a)); pg.addColorStop(.5, rgba(mid, a * 2.6)); pg.addColorStop(1, rgba([0, 0, 0], a * 3));
-        g.fillStyle = pg; g.fillRect(px - w / 2, 0, w, H);
-        for (let k = 0; k < 4; k++) {                   // flanges drift with the parallax
-          const fy = ((k * 290 + i * 97 - t * sp) % (H + 120) + H + 120) % (H + 120) - 60;
-          g.fillStyle = rgba(mix(acc, [255, 230, 200], .25), a * 1.4); g.fillRect(px - w / 2 - 4, fy, w + 8, 7);
-        }
-      });
-      // a horizontal header pipe near the top, out of focus
-      const hy = 118 + 6 * Math.sin(t * .21), hg = g.createLinearGradient(0, hy - 16, 0, hy + 16);
-      hg.addColorStop(0, rgba([0, 0, 0], .5)); hg.addColorStop(.35, rgba(mix(acc, [255, 220, 190], .3), .16)); hg.addColorStop(1, rgba([0, 0, 0], .55));
-      g.fillStyle = hg; g.fillRect(0, hy - 16, W, 32);
-      // haze bands
-      for (let k = 0; k < 2; k++) {
-        const hz = g.createRadialGradient(W * (.25 + .5 * k) + 40 * Math.sin(t * .2 + k), H * (.45 + .2 * k), 10, W * (.25 + .5 * k), H * (.45 + .2 * k), W * .7);
-        hz.addColorStop(0, rgba(mix(acc, [255, 240, 220], .5), .05)); hz.addColorStop(1, rgba(acc, 0));
-        g.fillStyle = hz; g.fillRect(0, 0, W, H);
-      }
-      // embers rising from the furnace (ambient): deterministic per index
+      // street-light bokeh: soft discs, three depths, drifting slowly sideways
+      const pal = [sodium, teal, violet, acc, sodium, teal];
       g.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 90; i++) {
-        const sp = 28 + hash(i) * 70, life = H * 1.15, y = H + 20 - ((t * sp + hash(i + 9) * life) % life);
-        const x = hash(i + 3) * W + 14 * Math.sin(t * (.6 + hash(i + 5)) + i), s = .6 + hash(i + 7) * 1.8;
-        const fade = clamp(1 - (H - y) / (H * .95)) * (.55 + .45 * Math.sin(t * 7 + i * 3));
-        g.fillStyle = rgba(mix(acc, [255, 220, 150], hash(i + 11) * .7), .85 * fade); g.beginPath(); g.arc(x, y, s, 0, 6.283); g.fill();
+      const disc = (x, y, r, c, a) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, rgba(c, a)); rg.addColorStop(.62, rgba(c, a * .7)); rg.addColorStop(1, rgba(c, 0)); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r) };
+      const lights = [];
+      for (let i = 0; i < 34; i++) {
+        const dep = hash(i + 2), r = 12 + dep * 46, sp = 2 + dep * 7;
+        const x = ((hash(i) * (W + 120) + t * sp * (i % 2 ? 1 : -1)) % (W + 120) + W + 120) % (W + 120) - 60;
+        const y = H * (.08 + hash(i + 5) * .56), c = pal[i % pal.length], a = (.14 + hash(i + 7) * .26) * (.85 + .15 * Math.sin(t * (.7 + hash(i + 9)) + i));
+        disc(x, y, r, c, a); lights.push([x, y, r, c, a]);
+      }
+      // wet road: the lights smear down into vertical reflections that shimmer
+      const ry = H * .74;
+      lights.forEach(([x, y, r, c, a], i) => {
+        const w = r * .55, sh = Math.sin(t * 2.3 + i * 1.7) * 2.5, gr = g.createLinearGradient(0, ry, 0, H);
+        gr.addColorStop(0, rgba(c, a * .5)); gr.addColorStop(1, rgba(c, 0));
+        g.fillStyle = gr; g.fillRect(x - w / 2 + sh, ry + (y / H) * 30, w, H - ry);
+      });
+      // puddle rings
+      for (let i = 0; i < 14; i++) {
+        const per = 1.3 + hash(i + 31) * .9, u = ((t + hash(i + 33) * per) % per) / per;
+        const x = hash(i + 35) * W, y = ry + 30 + hash(i + 37) * (H - ry - 40);
+        g.strokeStyle = rgba([200, 220, 235], .22 * (1 - u)); g.lineWidth = 1; g.beginPath(); g.ellipse(x, y, 3 + u * 26, 1 + u * 6, 0, 0, 6.283); g.stroke();
+      }
+      // rain: thin slanted streaks, deterministic per index
+      for (let i = 0; i < 160; i++) {
+        const sp = 520 + hash(i + 41) * 380, len = 10 + hash(i + 43) * 22, x0 = hash(i + 45) * (W + 80) - 40;
+        const y = ((hash(i + 47) * H + t * sp) % (H + 60)) - 30, x = x0 + y * .12;
+        g.strokeStyle = rgba([190, 215, 235], .08 + hash(i + 49) * .14); g.lineWidth = .8;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + len * .12, y + len); g.stroke();
       }
       g.globalCompositeOperation = 'source-over';
-      // vignette + grain
-      const vg = g.createRadialGradient(W / 2, H * .45, W * .3, W / 2, H * .5, H * .72);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+      const vg = g.createRadialGradient(W / 2, H * .44, W * .25, W / 2, H * .5, H * .74);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.66)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
       const f = Math.floor(t * 25), ox = Math.floor(hash(f) * 128), oy = Math.floor(hash(f + 1) * 128);
       g.save(); g.translate(-ox, -oy); g.fillStyle = g.createPattern(el._grain, 'repeat'); g.fillRect(0, 0, W + 128, H + 128); g.restore();
     },
   });
 
-  // ------------------------------------------------------------------ signature subtitle: stencil spray
-  E.capStyle('stencil', {
+  // ------------------------------------------------------------------ signature subtitle: embossed card lettering
+  E.capStyle('emboss', {
     build(c, i, el) {
       const toks = c.words, right = i % 2 === 1, chars = toks.map(w => w.t).join(' ').length;
-      // largest size whose lines (estimated at 0.72 em per uppercase glyph) fit the 236 px band
-      let fs = 92;
-      while (fs > 46 && Math.ceil(chars * .72 * fs / 760) * fs * 1.0 > 236) fs -= 2;
-      // the bridge: a hairline cut through every letter at 54% of the cap height (a stencil's ties)
-      const mask = 'linear-gradient(180deg,#000 0,#000 51%,transparent 51%,transparent 57%,#000 57%,#000 100%)';
-      el.innerHTML = `<div style="position:absolute;${right ? 'right:0;text-align:right' : 'left:0;text-align:left'};bottom:22px;width:817px;line-height:.98;letter-spacing:.01em;font-weight:650;text-transform:uppercase">${toks.map(w =>
-        `<span class="w st" style="position:relative;display:inline-block;white-space:pre;font-size:${w.k ? Math.round(fs * 1.08) : fs}px"><span class="haze" style="position:absolute;left:-8%;right:-8%;top:-18%;bottom:-18%;border-radius:40%"></span><span class="ink" style="position:relative;display:inline-block;-webkit-mask-image:${mask};mask-image:${mask}">${esc(w.t)}</span>${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
-      const spans = [...el.querySelectorAll('.st')].map(s => [s.querySelector('.haze'), s.querySelector('.ink')]);
-      const cream = E.T.surf0, hot = E.T.accentHi, acc = E.T.accentRGB, loss = E.T.lossHi;
+      let fs = 88;
+      while (fs > 46 && Math.ceil(chars * .7 * fs / 780) * fs * 1.04 > 232) fs -= 2;
+      el.innerHTML = `<div style="position:absolute;${right ? 'right:0;text-align:right' : 'left:0;text-align:left'};bottom:22px;width:817px;line-height:1.02;letter-spacing:.02em;font-weight:600;text-transform:uppercase">${toks.map(w =>
+        `<span class="w eb" style="position:relative;display:inline-block;white-space:pre;font-size:${w.k ? Math.round(fs * 1.1) : fs}px"><span class="ink" style="position:relative;display:inline-block">${esc(w.t)}</span>${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
+      const inks = [...el.querySelectorAll('.eb .ink')];
       return (t, { out }) => {
-        spans.forEach(([hz, ink], j) => {
-          const w = toks[j], k = eOut(P(t, w.at - 0.03, w.at + 0.26)), on = t >= w.at - 0.03;
-          // spray sweep: the paint arrives left → right through the stencil
-          const top = w.k === '_' ? loss : w.k ? hot : cream;
-          css(ink, { clipPath: `inset(-20% ${100 - 100 * k}% -20% 0)`, opacity: on ? 1 : 0,
-            backgroundImage: `linear-gradient(0deg,${w.k ? loss : hot} 0%,${top} 46%,${w.k ? hot : cream} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-            filter: `blur(${(1 - k) * 5}px) drop-shadow(0 3px 10px rgba(0,0,0,.75))` });
-          // overspray: a warm mist that hangs a moment, then settles to a faint halo
-          const mist = on ? (1 - eOut(P(t, w.at + 0.1, w.at + 0.9))) * .55 + .12 : 0;
-          css(hz, { background: `radial-gradient(closest-side,rgba(${acc},${mist}),rgba(${acc},0))`, filter: 'blur(10px)', opacity: 1 - out });
+        inks.forEach((ink, j) => {
+          const w = toks[j], k = eOut(P(t, w.at - 0.04, w.at + 0.24)), on = t >= w.at - 0.04;
+          const base = w.k === '_' ? ['#ffd2cc', 'var(--lossHi)', '#8a2a22'] : w.k ? ['#f6ffd0', 'var(--accentHi)', '#6f8f12'] : ['#ffffff', '#cfd6de', '#7d8794'];
+          // the glint: a bright band runs across the word once as it finishes pressing up
+          const gl = P(t, w.at + 0.12, w.at + 0.62), gx = lerp(-60, 160, gl), glA = gl > 0 && gl < 1 ? .95 : 0;
+          css(ink, {
+            opacity: on ? 1 : 0,
+            backgroundImage: `linear-gradient(105deg,rgba(255,255,255,0) ${gx - 18}%,rgba(255,255,255,${glA}) ${gx}%,rgba(255,255,255,0) ${gx + 18}%),linear-gradient(180deg,${base[0]} 0%,${base[1]} 52%,${base[2]} 100%)`,
+            WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+            transform: `scale(${lerp(1.06, 1, k)})`, transformOrigin: '50% 60%',
+            // bevel: a highlight up-left and a cast shadow down-right grow as the letters rise
+            filter: `blur(${(1 - k) * 4}px) drop-shadow(${-1.2 * k}px ${-1.2 * k}px 0 rgba(255,255,255,${.35 * k})) drop-shadow(${2.5 * k}px ${3 * k}px 0 rgba(0,0,0,${.7 * k})) drop-shadow(0 8px 18px rgba(0,0,0,.8))`,
+          });
         });
+        el.style.opacity = String(1 - (out || 0));
       };
     },
   });
 
-  // ------------------------------------------------------------------ the gauge (shared by CashGauge and FundPipe)
-  // World layout (zoom 1.0): tube x 170–310, glass y 520–1150, ZERO at y 760; pipe y 915–945 from x 310 to 520;
-  // fund card x 520–850, y 820–1040. Tight framing (frame 0) = cam (240, 845) at zoom ≈ 1.1–1.14.
-  const G = { x0: 170, x1: 310, y0: 520, y1: 1150, zero: 760, pipeY: 930, cardX: 520 };
-  G.yOf = lv => lv >= 0 ? G.zero - lv * (G.zero - G.y0 - 18) : G.zero - lv * (G.y1 - G.zero - 18);   // lv: +1 full … −1 empty
-  E.gaugeKit = (uid, logo) => {
-    const w = G.x1 - G.x0, h = G.y1 - G.y0;
+  // ------------------------------------------------------------------ the ₹100 note as an object
+  // the ₹ printed on the note is part of the picture (an image, not shot text: it never counts as a word on screen)
+  const RUPEE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 56 70"><path d="M8 8h40M8 22h40M18 8c22 0 22 28 0 28H10l30 30" fill="none" stroke="rgba(70,40,120,.72)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  E.note = (extra = '') => E.el(`<div class="abs" style="left:0;top:0;width:300px;height:140px;border-radius:6px;transform-origin:50% 50%;${extra}
+      background:radial-gradient(60px 54px at 78% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),repeating-radial-gradient(circle at 30% 50%,rgba(90,60,140,.0) 0 6px,rgba(90,60,140,.16) 6px 7px),linear-gradient(135deg,#c7b5e6,#a58fd0 45%,#bfa9e2 70%,#9a83c6);
+      box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),inset 0 0 0 7px rgba(90,60,140,.35),0 10px 26px rgba(0,0,0,.55)">
+      <div class="abs" style="left:186px;top:0;width:5px;height:140px;background:linear-gradient(180deg,rgba(40,140,120,.8),rgba(40,90,170,.8))"></div>
+      <div class="abs" style="left:18px;top:24px;width:56px;height:70px;background:url(&quot;${RUPEE}&quot;) center/contain no-repeat"></div></div>`);
+  // x, y = centre in world px; s = scale; sy = vertical squash (1 flat-on … 0 edge-on, entering a slot)
+  E.noteAt = (n, x, y, s, rot, sy = 1, op = 1, blur = 0) => css(n, { transform: `translate(${x - 150}px,${y - 70}px) rotate(${rot}deg) scale(${s},${s * sy})`, opacity: op, filter: blur > .2 ? `blur(${blur}px)` : 'none' });
+
+  // ------------------------------------------------------------------ the cash machine
+  // World layout (zoom 1): kiosk x 128–828; body x 188–768, y 330–1560; fascia (G) y 340–480; screen glass x 246–710,
+  // y 538–822; keypad y 880–1020; cash slot x 268–688, y 1075–1105 (centre y 1090); tray y 1130–1175.
+  // Frame-0 / final framing: cam (478, 900) at zoom ≈ 1.18–1.24.
+  const M = { cx: 478, slotY: 1090, slotX0: 268, slotX1: 688, trayY: 1140, scrX0: 246, scrX1: 710, scrY0: 538, scrY1: 822 };
+  const G4 = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];   // the "G" mark's own four colours (brand asset, not theme)
+  E.gMark = size => `<svg width="${size}" height="${size}" viewBox="0 0 48 48"><path fill="${G4[1]}" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="${G4[0]}" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="${G4[2]}" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="${G4[3]}" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+  E.G4 = G4;
+  E.atmKit = () => {
     const el = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
-      <div class="abs" style="left:${G.x0 - 60}px;top:${G.y0 - 40}px;width:${w + 120}px;height:${h + 80}px;border-radius:120px;background:radial-gradient(closest-side,rgba(var(--lossRGB),.0),rgba(var(--lossRGB),0))"></div>
-      <div class="abs" style="left:${G.x0 - 16}px;top:${G.y0 - 30}px;width:${w + 32}px;height:34px;border-radius:12px;background:linear-gradient(180deg,var(--accentHi),var(--accent) 45%,var(--fieldDeep));box-shadow:0 10px 24px rgba(0,0,0,.5)"></div>
-      <div class="abs" style="left:${G.x0}px;top:${G.y0}px;width:${w}px;height:${h}px;border-radius:30px;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.13) 22%,rgba(255,255,255,.03) 48%,rgba(255,255,255,.08) 86%,rgba(255,255,255,.02));box-shadow:inset 0 0 0 3px rgba(var(--accentRGB),.55),inset 0 0 40px rgba(0,0,0,.6)">
-        <div class="abs liq" style="left:10px;right:10px;border-radius:14px"></div>
-        <div class="abs bub" style="inset:0"></div>
-        <div class="abs" style="left:14px;top:0;width:18px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0))"></div></div>
-      <div class="abs" style="left:${G.x0 - 16}px;top:${G.y1 - 4}px;width:${w + 32}px;height:34px;border-radius:12px;background:linear-gradient(180deg,var(--accentHi),var(--accent) 45%,var(--fieldDeep));box-shadow:0 10px 24px rgba(0,0,0,.5)"></div>
-      <div class="abs" style="left:${G.x0 - 22}px;top:${G.zero - 2}px;width:${w + 44}px;height:4px;background:var(--surf0);box-shadow:0 0 14px rgba(255,255,255,.6)"></div>
-      <div class="abs" style="left:${G.x1 + 30}px;top:${G.zero - 16}px;font-weight:650;font-size:26px;letter-spacing:.14em;color:var(--surf0)">ZERO</div>
-      <div class="abs zdn" style="left:${G.x1 + 30}px;top:${G.zero + 24}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--lossHi);opacity:.85">OVERSPENT</div>
-      <div class="abs zup" style="left:${G.x1 + 30}px;top:${G.zero - 62}px;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--gainHi);opacity:.85">LEFT OVER</div>
-      ${Array.from({ length: 13 }, (_, k) => { const y = G.y0 + 30 + k * (h - 60) / 12; return `<div class="abs" style="left:${G.x1 + 6}px;top:${y}px;width:${k % 3 ? 10 : 18}px;height:2px;background:rgba(var(--accentRGB),.6)"></div>` }).join('')}
-      <div class="abs" style="left:${(G.x0 + G.x1) / 2 - 170}px;top:${G.y0 - 100}px;width:340px;text-align:center;white-space:nowrap;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:.1em;color:var(--surf0)">CASH LEFT OVER<br>AFTER SPENDING</div>
-      ${logo ? `<img class="abs" src="${E.asset(logo)}" style="left:${(G.x0 + G.x1) / 2 - 42}px;top:${G.y0 - 24}px;width:84px;height:auto;opacity:.95">` : ''}
+      <div class="abs warm" style="left:-200px;top:-200px;width:1480px;height:2320px;opacity:0"></div>
+      <div class="abs" style="left:128px;top:250px;width:700px;height:1400px;border-radius:44px 44px 0 0;background:linear-gradient(90deg,#07090c,#1a1f26 12%,#0d1015 50%,#1a1f26 88%,#07090c);box-shadow:0 0 0 6px rgba(255,255,255,.04),0 40px 90px rgba(0,0,0,.8)"></div>
+      <div class="abs lamp" style="left:168px;top:262px;width:620px;height:22px;border-radius:11px;background:linear-gradient(180deg,#f4fbff,#bfe6ff);box-shadow:0 0 40px rgba(200,235,255,.9),0 0 120px rgba(200,235,255,.5)"></div>
+      <div class="abs" style="left:128px;top:284px;width:700px;height:700px;background:radial-gradient(70% 60% at 50% 0%,rgba(200,235,255,.22),rgba(200,235,255,0))"></div>
+      <div class="abs" style="left:188px;top:330px;width:580px;height:1230px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,#2a3038,#59626d 9%,#3b424b 22%,#4d5560 50%,#363c45 78%,#5d6670 91%,#262b33),linear-gradient(180deg,#000,#000);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)"></div>
+      <div class="abs" style="left:188px;top:1180px;width:580px;height:380px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.74) 55%,rgba(0,0,0,.88))"></div>
+      <div class="abs" style="left:188px;top:1170px;width:580px;height:300px;background:radial-gradient(60% 50% at 50% 0%,rgba(var(--accentRGB),.16),rgba(var(--accentRGB),0)),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,rgba(255,255,255,0) 3px 9px)"></div>
+      <div class="abs" style="left:208px;top:342px;width:540px;height:138px;border-radius:16px;background:linear-gradient(180deg,#0b0d10,#15191f);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)">
+        <div class="abs halo" style="left:170px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))"></div>
+        <div class="abs" style="left:226px;top:25px;width:88px;height:88px;border-radius:50%;background:#fff;box-shadow:0 0 30px rgba(255,255,255,.6)"></div>
+        <div class="abs" style="left:236px;top:35px">${E.gMark(68)}</div></div>
+      <div class="abs" style="left:228px;top:520px;width:500px;height:320px;border-radius:22px;background:linear-gradient(180deg,#15191f,#0a0c0f);box-shadow:inset 0 0 0 3px rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.6)"></div>
+      <div class="abs glass" style="left:${M.scrX0}px;top:${M.scrY0}px;width:${M.scrX1 - M.scrX0}px;height:${M.scrY1 - M.scrY0}px;border-radius:10px;overflow:hidden">
+        <div class="abs scrbg" style="inset:0"></div>
+        <div class="abs" style="inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 3px,rgba(0,0,0,.22) 3px 4px)"></div>
+        <div class="abs refl" style="top:-40%;width:120px;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.10),rgba(255,255,255,0));transform:rotate(18deg)"></div></div>
+      <div class="abs scr" style="left:${M.scrX0}px;top:${M.scrY0}px;width:${M.scrX1 - M.scrX0}px;height:${M.scrY1 - M.scrY0}px"></div>
+      ${Array.from({ length: 12 }, (_, k) => `<div class="abs" style="left:${258 + (k % 3) * 70}px;top:${878 + Math.floor(k / 3) * 36}px;width:58px;height:26px;border-radius:6px;background:linear-gradient(180deg,#9aa4ae,#5d6670);box-shadow:0 3px 0 #1d2227,inset 0 1px 0 rgba(255,255,255,.5)"></div>`).join('')}
+      <div class="abs" style="left:538px;top:900px;width:172px;height:38px;border-radius:8px;background:#07090b;box-shadow:inset 0 3px 6px rgba(0,0,0,.9),0 0 0 3px rgba(255,255,255,.08)"></div>
+      <div class="abs cardled" style="left:556px;top:944px;width:136px;height:5px;border-radius:3px"></div>
+      <div class="abs" style="left:${M.slotX0 - 14}px;top:1062px;width:${M.slotX1 - M.slotX0 + 28}px;height:56px;border-radius:12px;background:linear-gradient(180deg,#3d444d,#20252b);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)"></div>
+      <div class="abs slotglow" style="left:${M.slotX0 - 60}px;top:1020px;width:${M.slotX1 - M.slotX0 + 120}px;height:150px;border-radius:50%"></div>
+      <div class="abs" style="left:${M.slotX0}px;top:1075px;width:${M.slotX1 - M.slotX0}px;height:30px;border-radius:6px;background:#020304;box-shadow:inset 0 6px 10px rgba(0,0,0,1)"></div>
+      <div class="abs lip" style="left:${M.slotX0 + 10}px;top:1108px;width:${M.slotX1 - M.slotX0 - 20}px;height:6px;border-radius:3px"></div>
+      <div class="abs" style="left:208px;top:${M.trayY - 10}px;width:540px;height:44px;border-radius:6px;background:linear-gradient(180deg,#7a838e,#3a4048 40%,#15181c);box-shadow:0 18px 30px rgba(0,0,0,.7)"></div>
+      <div class="abs warm2" style="left:128px;top:250px;width:700px;height:1310px;border-radius:44px 44px 0 0;mix-blend-mode:soft-light;opacity:0;background:linear-gradient(180deg,rgba(255,196,110,.95),rgba(255,140,60,.7))"></div>
+      <div class="abs notes" style="left:0;top:0;width:1080px;height:1920px"></div>
+      <div class="abs shutter" style="left:${M.slotX0 - 8}px;top:1068px;width:${M.slotX1 - M.slotX0 + 16}px;height:44px;border-radius:6px;background:repeating-linear-gradient(180deg,#a7b0ba 0 6px,#6b737d 6px 9px);box-shadow:0 6px 14px rgba(0,0,0,.7);transform-origin:50% 0;opacity:0"></div>
     </div>`);
-    const halo = el.children[0], liq = el.querySelector('.liq'), bub = el.querySelector('.bub');
-    for (let i = 0; i < 9; i++) bub.append(E.el(`<div class="abs" style="width:${6 + hash(i) * 8}px;height:${6 + hash(i) * 8}px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45)"></div>`));
+    const q = s => el.querySelector(s);
+    const warm = q('.warm'), warm2 = q('.warm2'), scrbg = q('.scrbg'), refl = q('.refl'), lip = q('.lip'), glow = q('.slotglow'), halo = q('.halo'), cardled = q('.cardled'), shutter = q('.shutter');
     return {
-      el, G,
-      // lv = level (+1 full spare cash … −1 hole at the bottom); heat 0..1 = how hard it glows red
-      set(t, lv, heat = 0) {
-        const yl = G.yOf(lv), a = Math.min(yl, G.zero), b = Math.max(yl, G.zero), neg = lv < 0;
-        css(liq, { top: (a - G.y0) + 'px', height: Math.max(0, b - a) + 'px',
-          background: neg ? 'linear-gradient(180deg,var(--loss),var(--lossHi) 60%,var(--accentHi))' : 'linear-gradient(180deg,var(--gainHi),var(--gain))',
-          boxShadow: neg ? '0 0 34px rgba(var(--lossRGB),.85)' : '0 0 28px rgba(var(--gainRGB),.7)' });
-        css(halo, { background: `radial-gradient(closest-side,rgba(var(--lossRGB),${.55 * heat}),rgba(var(--lossRGB),0))` });
-        [...bub.children].forEach((d, i) => {          // bubbles rise inside the liquid only
-          const span = Math.max(1, b - a), y = b - G.y0 - ((t * (40 + hash(i + 2) * 50) + hash(i + 4) * span) % span);
-          css(d, { left: (18 + hash(i + 6) * (w - 50)) + 'px', top: y + 'px', opacity: span > 30 ? .8 : 0 });
-        });
+      el, M, scr: q('.scr'), notes: q('.notes'),
+      // st: { warm 0..1 (golden past light), lip 'idle'|'pay'|'eat', flash 0..1 (slot flash), red 0..1 (screen alarm), shut 0..1 }
+      set(t, st = {}) {
+        const wv = st.warm || 0;
+        css(warm, { opacity: wv * .8, background: `radial-gradient(70% 45% at 22% 26%,rgba(255,206,130,.8),rgba(255,150,60,.22) 60%,rgba(40,20,10,0)),linear-gradient(200deg,rgba(255,190,110,.22),rgba(120,70,30,.06) 60%,rgba(0,0,0,0))` });
+        warm2.style.opacity = String(wv * .75);
+        const red = st.red || 0;
+        scrbg.style.background = `radial-gradient(90% 80% at 50% 45%,rgba(${mix(E.rgb('accentRGB'), E.rgb('lossRGB'), red).join(',')},${.22 + .1 * red}),rgba(4,8,6,.96) 75%),#030504`;
+        css(refl, { left: (((t * 22) % 700) - 160) + 'px' });
+        const mode = st.lip || 'idle', fl = st.flash || 0, pulse = .55 + .45 * Math.sin(t * 9);
+        const c = mode === 'eat' ? E.rgb('lossRGB') : mode === 'pay' ? E.rgb('gainRGB') : E.rgb('accentRGB');
+        const a = mode === 'idle' ? .55 + .2 * Math.sin(t * 2) : .75 + .25 * pulse;
+        css(lip, { background: rgba(mix(c, [255, 255, 255], .25), 1), boxShadow: `0 0 ${14 + 30 * fl}px ${rgba(c, Math.min(1, a + fl))}`, opacity: a });
+        css(glow, { background: `radial-gradient(closest-side,${rgba(c, .18 + .45 * fl)},${rgba(c, 0)})` });
+        halo.style.opacity = String(.6 + .25 * Math.sin(t * 1.7));
+        css(cardled, { background: rgba(E.rgb('accentRGB'), .5 + .5 * (Math.sin(t * 3) > 0 ? 1 : .2)), boxShadow: `0 0 10px ${rgba(E.rgb('accentRGB'), .8)}` });
+        const sh = st.shut || 0;
+        css(shutter, { opacity: sh > 0 ? 1 : 0, transform: `scaleY(${sh})` });
       },
     };
   };
-  E.gaugeG = G;
+  E.atmM = M;
+  // a note sucked into the slot from the dark at the frame's sides (kept above the caption band): u 0..1 → noteAt args
+  E.inPath = (i, u, salt = 0) => {
+    const side = (i + salt) % 2 ? 1 : -1, x0 = M.cx + side * (600 + hash(i + 70 + salt) * 160), y0 = 820 + hash(i + 71 + salt) * 170, k = Math.pow(u, 1.7);
+    return [lerp(x0, M.cx, k), lerp(y0, M.slotY, k) - Math.sin(k * Math.PI) * 60, lerp(2.0, 1.3, k), side * -28 * (1 - k) + Math.sin(u * 20 + i) * 6 * (1 - k), u < .84 ? 1 : 1 - (u - .84) / .16, 1, (1 - k) * 5];
+  };
+
+  // screen text helper: one or two centred lines on the machine's glass, in screen light
+  E.scrText = (html, size, extra = '') => E.el(`<div class="abs" style="left:0;top:0;width:${M.scrX1 - M.scrX0}px;height:${M.scrY1 - M.scrY0}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:650;font-size:${size}px;line-height:1.02;letter-spacing:.01em;color:var(--accentHi);text-shadow:0 0 18px rgba(var(--accentRGB),.85),0 0 2px rgba(var(--accentRGB),1);${extra}">${html}</div>`);
 })();

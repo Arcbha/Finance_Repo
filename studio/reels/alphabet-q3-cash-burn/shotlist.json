@@ -1,59 +1,247 @@
-{ "slug": "alphabet-q3-cash-burn",
-  "theme": "ember",
-  "background": "boiler-room",
-  "camera": "v2",
-  "signature": "CashGauge",
-  "captions": { "style": "play", "camera": "phrase", "rotation": ["stencil"], "cues": { "5": "serif", "11": "wipe", "18": "serif" } },
-  "novelty": [
-    { "id": "cash-gauge", "kind": "shot", "what": "signature set piece: Google's cash left over after spending as a lit sight glass in a boiler room — the green level drains through a drawn ZERO into red at frame 0; it returns as the payoff, fed by ₹ coins through a copper pipe from YOUR NASDAQ 100 FUND and the level climbs back through ZERO into green" },
-    { "id": "caption-stencil", "kind": "caption", "what": "industrial stencil subtitle: each sense group is sprayed on left to right through a stencil (a bridge gap cuts every letter), warm overspray mist, type lit from below by the furnace" },
-    { "id": "boiler-room", "kind": "background", "what": "the reel's world is a dark boiler room: parallax pipe silhouettes with drifting flanges, a furnace glow that breathes from below, rising embers, haze, grain" },
-    { "id": "price-cliff", "kind": "shot", "what": "price verdict as a cliff edge in the dark: the month's ridge runs to results day, then drops sheer to Thursday's low with sparks at the foot" },
-    { "id": "quarter-lamps", "kind": "shot", "what": "22 years of quarters as one row of green lamps above a drawn ZERO; the last two flip red and sink below it, drawn to scale with each other" }
+{
+ "slug": "alphabet-q3-cash-burn",
+ "theme": "noir",
+ "background": "monsoon-kerb",
+ "camera": "v2",
+ "signature": "AtmNight",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "emboss"
   ],
-  "shots": [
-    { "type": "CashGauge", "props": { "mode": "open", "title": ["Google is burning", "cash on AI"], "logo": "assets/logo-google.svg" },
-      "anchors": { "in": "t:0" } },
-    { "type": "FundPipe", "props": { "mode": "ask", "fund": ["YOUR NASDAQ 100 FUND?"], "ask": "Who pays?", "logo": "assets/logo-google.svg" },
-      "anchors": { "in": "word:and", "fund": "word:fund", "pay": "word:paying" } },
-    { "type": "CashTerm", "props": { "since": "figures:listed_year", "listing": "Aug {y} · Google lists on the stock market", "term": "Free cash flow",
-        "parts": ["cash coming in", "spent on data centres, chips", "what's left over"] },
-      "anchors": { "in": "word:Since", "listed": "word:listed", "term": "word:free" } },
-    { "type": "QuarterWell", "props": { "header": "Google's free cash flow", "sub": "cash left over, each quarter since listing",
-        "q2": ["Apr–Jun 2026", "first time ever", "figures:fcf_q2_2026_usd_bn"], "q3": ["Jul–Sep 2026", "figures:fcf_q3_2026_usd_bn"],
-        "hero": "figures:fcf_q3_2026_usd_bn", "heroSub": "its deepest hole ever", "note": "one lamp per quarter · green lamps not to scale · red bars to scale with each other" },
-      "anchors": { "in": "word:went", "zero": "word:zero", "q2": "word:last", "q3": "word:this", "hero": "word:deeper" } },
-    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline.png", "highlight": [48, 228, 892, 80], "tags": ["Wed 28 Oct", "results night"], "source": "Fortune · 28 Oct 2026" },
-      "anchors": { "in": "word:Thursday", "tags": "words:Thursday,investors", "highlight": "word:investors" } },
-    { "type": "PriceCliff", "props": { "series": "prices:GOOGL", "low": "figures:googl_intraday_low_usd", "name": "Alphabet", "role": "the company that owns Google", "market": "NASDAQ · US$",
-        "labels": ["29 Sep", "Wed 28 Oct", "Thu 29 Oct", "day after results", "Wed close", "Thu low"],
-        "sym": "GOOGL", "bench": "figures:ndx_intraday_low", "benchLabel": ["Nasdaq 100, same day:", "at its low"] },
-      "anchors": { "in": "word:dumped", "name": "word:Alphabet" } },
-    { "type": "BuybackLedger", "props": { "rows": [
-        { "title": "Buybacks", "sub": "Alphabet using spare cash to buy its own shares back", "from": ["2025 · YES", "gain"], "to": ["2026 · NONE", "loss"] },
-        { "title": "New shares", "sub": "Alphabet selling fresh shares to investors", "to": ["2026 · SELLING", "accent"] } ] },
-      "anchors": { "in": "word:so", "strike": "word:stopped", "row2": "word:started", "sell": "word:selling" } },
-    { "type": "AnalystNote", "props": { "name": "Luke Lango", "role": "tech-stock analyst · InvestorPlace", "source": "quoted by Fortune · 28 Oct 2026", "lead": "how Alphabet now pays for AI:",
-        "quote": ["with *shareholders’*", "money instead of", "its own cash."] },
-      "anchors": { "in": "word:Analyst", "name": "word:Luke", "lead": "word:paying", "quote": ["word:shareholders-0.3", "word:money", "word:own-0.25"] } },
-    { "type": "FundPipe", "props": { "mode": "fill", "fund": ["YOUR NASDAQ 100 FUND", "the 100 biggest Nasdaq companies", "bought through Indian fund houses"], "ask": "Who pays?", "logo": "assets/logo-google.svg" },
-      "anchors": { "in": "word:If", "fund": "word:you", "pay": "word:India" } },
-    { "type": "CashGauge", "props": { "mode": "close", "answer": ["Who pays?", "Shareholders. You're one."], "share": "figures:rupees_of_every_100", "per": "figures:per_100",
-        "shareSub": ["of your fund is in Alphabet", "as of 30 Sep 2026"], "fund": ["YOUR NASDAQ 100 FUND", "the 100 biggest Nasdaq companies", "bought through Indian fund houses"], "logo": "assets/logo-google.svg" },
-      "anchors": { "in": "word:one-0.39", "rise": "word:shareholders", "share": "word:shareholders+0.45", "green": "word:Would", "glow": "word:Comment" } },
-    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:no" } }
-  ],
-  "broll": [
-    { "kind": "full", "at": "word:paying#2-0.17", "out": "word:went+0.3", "images": ["assets/photo-mayes-aisle.jpg"], "tone": "color",
-      "name": "Mayes County, Oklahoma", "role": "a Google data centre: servers, AI chips, power" },
-    { "kind": "full", "at": "word:did+0.1", "out": "word:deeper-0.07", "images": ["assets/photo-council-bluffs-hall.jpg"], "tone": "color",
-      "name": "Where the cash went", "role": "a new Google data-centre hall · Council Bluffs, Iowa" },
-    { "kind": "full", "at": "end:Google#2+0.6", "out": "word:stopped-0.1", "images": ["assets/photo-new-albany-aerial.jpg"], "tone": "color",
-      "name": "2027: spending to “increase significantly”", "role": "Alphabet's outlook · its New Albany, Ohio data-centre campus" }
-  ],
-  "moves": [
-    { "kind": "punch", "at": "word:dumped", "amt": 0.06 },
-    { "kind": "whip", "at": "word:Analyst", "amt": 0.25 },
-    { "kind": "whip", "at": "word:one-0.39", "amt": 0.25 }
-  ]
+  "cues": {
+   "4": "serif",
+   "18": "serif"
+  }
+ },
+ "novelty": [
+  {
+   "id": "atm-night",
+   "kind": "shot",
+   "what": "signature set piece: a street cash machine at night wearing Google's G, its slot SWALLOWING ₹ notes instead of paying out ('WHO PAYS?' on its own screen); it returns as the final frame, pulled back to show the notes are 6% slivers torn from your ₹100s riding its tray ('SHAREHOLDERS. YOU'RE ONE.')"
+  },
+  {
+   "id": "monsoon-kerb",
+   "kind": "background",
+   "what": "a city kerb at night in the rain: drifting street-light bokeh at three depths, slanted rain streaks, wet-road reflections that shimmer, puddle rings, grain"
+  },
+  {
+   "id": "caption-emboss",
+   "kind": "caption",
+   "what": "bank-card subtitle: each sense group presses up out of the dark like the raised characters on a debit card (flat to bevelled), then one specular glint runs across it; emphasis in lime foil"
+  },
+  {
+   "id": "atm-years",
+   "kind": "shot",
+   "what": "free cash flow as the machine's direction: golden afternoon payouts pile up while its screen rolls the years, light falls to night, the slot stutters, reverses and eats the pile; the quarter's figure outgrows the glass"
+  },
+  {
+   "id": "atm-shutter",
+   "kind": "shot",
+   "what": "buybacks end as a steel shutter slamming over the cash slot with ZERO stamped on the screen; then share certificates print out of the slot while cash flies back in"
+  },
+  {
+   "id": "screen-macro",
+   "kind": "shot",
+   "what": "the analyst's words on the cash machine's own screen in macro: LCD pixel grid, scanlines, the street's lights reflected in the glass, a blinking block cursor"
+  },
+  {
+   "id": "rupee-sliver",
+   "kind": "shot",
+   "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note"
+  }
+ ],
+ "shots": [
+  {
+   "type": "AtmNight",
+   "props": {
+    "mode": "open",
+    "ask": "WHO PAYS?"
+   },
+   "anchors": {
+    "in": "t:0"
+   }
+  },
+  {
+   "type": "AtmYears",
+   "props": {
+    "since": "figures:listed_year",
+    "until": "2026",
+    "term": "FREE CASH FLOW",
+    "q2": "APR–JUN 2026",
+    "hero": "figures:fcf_q3_2026_usd_bn"
+   },
+   "anchors": {
+    "in": "word:Since",
+    "fcf": "word:its",
+    "zero": "word:zero",
+    "but": "word:But",
+    "did": "word:did",
+    "deeper": "word:deeper"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline-red.png",
+    "highlight": [
+     44,
+     0,
+     900,
+     92
+    ],
+    "tags": [
+     "28 OCT"
+    ],
+    "source": "Fortune"
+   },
+   "anchors": {
+    "in": "word:So",
+    "tags": "word:Thursday",
+    "highlight": "word:Thursday+0.25"
+   }
+  },
+  {
+   "type": "PriceCliff",
+   "props": {
+    "series": "prices:GOOGL",
+    "sym": "GOOGL",
+    "close": "figures:googl_close_29oct_usd",
+    "bench": "figures:ndx_close_29oct",
+    "name": "ALPHABET",
+    "benchName": "NASDAQ 100"
+   },
+   "anchors": {
+    "in": "word:dumped",
+    "name": "word:Alphabet"
+   }
+  },
+  {
+   "type": "AtmShares",
+   "props": {
+    "buy": "BUYBACKS",
+    "stamp": "ZERO",
+    "sell": "NEW SHARES"
+   },
+   "anchors": {
+    "in": "word:so",
+    "stop": "word:stopped",
+    "start": "word:started",
+    "sell": "word:selling"
+   }
+  },
+  {
+   "type": "QuoteScreen",
+   "props": {
+    "role": "INVESTORPLACE",
+    "name": "LUKE LANGO",
+    "quote": [
+     "“…SHAREHOLDERS’",
+     "MONEY…”"
+    ]
+   },
+   "anchors": {
+    "in": "word:InvestorPlace",
+    "name": "word:Luke",
+    "clear": "word:instead-0.05",
+    "quote": "word:instead+0.05"
+   }
+  },
+  {
+   "type": "RupeeNote",
+   "props": {
+    "head": "YOUR FUND",
+    "share": "figures:rupees_of_every_100",
+    "per": "figures:per_100",
+    "of": "OF EVERY"
+   },
+   "anchors": {
+    "in": "word:If",
+    "head": "word:you",
+    "light": "word:India",
+    "tear": "word:you're"
+   }
+  },
+  {
+   "type": "AtmNight",
+   "props": {
+    "mode": "close",
+    "answer": [
+     "SHAREHOLDERS.",
+     "YOU'RE ONE."
+    ]
+   },
+   "anchors": {
+    "in": "word:shareholders+0.25",
+    "answer": "word:Would"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:Since-0.12",
+   "out": "word:its",
+   "images": [
+    "assets/photo-google-ipo-2004.jpg"
+   ],
+   "tone": "color",
+   "focus": "80% 38%"
+  },
+  {
+   "kind": "full",
+   "at": "word:cash#2-0.26",
+   "out": "word:never-0.05",
+   "images": [
+    "assets/photo-mayes-aisle.jpg"
+   ],
+   "tone": "mono"
+  },
+  {
+   "kind": "full",
+   "at": "word:this-0.3",
+   "out": "word:deeper-0.1",
+   "images": [
+    "assets/photo-council-bluffs-hall.jpg"
+   ],
+   "tone": "mono",
+   "name": "JUL–SEP 2026"
+  },
+  {
+   "kind": "full",
+   "at": "word:but#2-0.25",
+   "out": "word:so#2",
+   "images": [
+    "assets/photo-new-albany-aerial.jpg"
+   ],
+   "tone": "color",
+   "name": "2027"
+  }
+ ],
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:deeper+0.4",
+   "amt": 0.06
+  },
+  {
+   "kind": "whip",
+   "at": "word:so#2",
+   "amt": 0.25
+  },
+  {
+   "kind": "whip",
+   "at": "word:If",
+   "amt": 0.25
+  }
+ ]
 }

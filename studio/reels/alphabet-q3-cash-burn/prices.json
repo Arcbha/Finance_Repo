@@ -92,6 +92,10 @@
     {
      "date": "2026-10-28",
      "close": 324.89
+    },
+    {
+     "date": "2026-10-29",
+     "close": 283.82
     }
    ],
    "intraday": {
@@ -99,8 +103,8 @@
     "low": 280.36,
     "prevClose": 324.89,
     "asOf": "2026-10-29 13:41 ET",
-    "close": null,
-    "status": "re-checked 19:22 UTC: market still open (close 16:00 ET = 20:00 UTC), so the 29 Oct close is still PENDING; day low 280.36 unchanged on Yahoo and stockanalysis.com. Re-pull both sources after 20:00 UTC.",
+    "close": 283.82,
+    "status": "FINAL (re-pulled 2026-10-30): 29 Oct close $283.82 on Nasdaq.com historical and Yahoo Finance; day low 280.36 unchanged. Hero H2 is now close vs close (figures.googl_close_29oct_usd).",
     "recheck": {
      "asOf": "2026-10-29 15:22 ET (19:22 UTC), market open",
      "yahoo": {
@@ -209,6 +213,10 @@
     {
      "date": "2026-10-28",
      "close": 29813.16
+    },
+    {
+     "date": "2026-10-29",
+     "close": 29402.51
     }
    ],
    "intraday": {
@@ -228,14 +236,14 @@
       "asOf": "15:16:22"
      }
     },
-    "close": null,
-    "status": "market open at fetch; live values move minute to minute (the two live reads 5 min apart differ by 0.1 pt of %), so the benchmark uses the day LOW, the same basis as the GOOGL hero. Re-pull the close after 20:00 UTC."
+    "close": 29402.51,
+    "status": "FINAL (re-pulled 2026-10-30): 29 Oct close 29,402.51 on Nasdaq.com (quote info + summary, marketStatus Closed) and Yahoo Finance ^NDX (29,402.508). Benchmark tag is now close vs close (figures.ndx_close_29oct)."
    }
   }
  },
  "lastTrade": {
-  "GOOGL": "2026-10-29 (intraday)",
-  "NDX": "2026-10-29 (intraday)"
+  "GOOGL": "2026-10-29",
+  "NDX": "2026-10-29"
  },
  "traded": {
   "GOOGL": true,
@@ -663,6 +671,28 @@
    "diff_pct": 0.0,
    "as_of": "2026-10-29 15:16-15:21 ET, market open",
    "exchange": "second source here is Investing.com (day's range low); Nasdaq.com api returned 503 to the fetch at 19:22 UTC; the nse field carries the Investing.com value because the compiler requires it"
+  },
+  {
+   "symbol": "GOOGL",
+   "date": "2026-10-29",
+   "nse": 283.82,
+   "nasdaq": 283.82,
+   "yahoo": 283.82,
+   "diff_pct": 0.0,
+   "basis": "close",
+   "fetched": "2026-10-30",
+   "exchange": "NASDAQ (api.nasdaq.com historical, row 10/29/2026 Close/Last $283.82) — Alphabet is not NSE-listed; the nse field carries the listing-exchange value because the compiler requires it"
+  },
+  {
+   "symbol": "NDX",
+   "date": "2026-10-29",
+   "nse": 29402.51,
+   "nasdaq": 29402.51,
+   "yahoo": 29402.51,
+   "diff_pct": 0.0,
+   "basis": "close",
+   "fetched": "2026-10-30",
+   "exchange": "Nasdaq.com api.nasdaq.com quote/NDX info + summary (lastSalePrice 29,402.51, prev 29,813.16, -1.38%, marketStatus Closed; historical endpoint not yet updated) · Yahoo ^NDX chart 29,402.508 — index, not NSE; nse field carries the Nasdaq value"
   }
  ],
  "figures": {
@@ -725,7 +755,8 @@
     "Nasdaq.com quote: prev close $324.89, day low $280.36",
     "Yahoo Finance chart meta: chartPreviousClose-day 324.89, regularMarketDayLow 280.36"
    ],
-   "display": "−13.7%"
+   "display": "−13.7%",
+   "status": "SUPERSEDED 2026-10-30 by the final close (googl_close_29oct_usd / ndx_close_29oct) — do not show on screen"
   },
   "alphabet_weight_mon100_pct": {
    "value": 5.93,
@@ -759,7 +790,8 @@
    "sources": [
     "Nasdaq.com quote (api.nasdaq.com): previous close $324.89, day low $280.36 (checks: GOOGL 2026-10-29 intraday_low)",
     "Yahoo Finance GOOGL chart meta: chartPreviousClose 324.89, regularMarketDayLow 280.36"
-   ]
+   ],
+   "status": "SUPERSEDED 2026-10-30 by the final close (googl_close_29oct_usd / ndx_close_29oct) — do not show on screen"
   },
   "ndx_intraday_low": {
    "value": 29257.05,
@@ -771,7 +803,30 @@
     "Yahoo Finance ^NDX history + quote 2026-10-29 15:21 ET: prev close 29,813.16 (28 Oct row), 29 Oct low 29,257.05",
     "Investing.com Nasdaq 100 2026-10-29 15:16: previous close 29,813.16, day's range 29,257.05-29,517.80; 28 Oct close also = Nasdaq.com historical 29,813.16"
    ],
-   "display": "Nasdaq 100, same day: −1.9% at its low"
+   "display": "Nasdaq 100, same day: −1.9% at its low",
+   "status": "SUPERSEDED 2026-10-30 by the final close (googl_close_29oct_usd / ndx_close_29oct) — do not show on screen"
+  },
+  "googl_close_29oct_usd": {
+   "value": 283.82,
+   "prev": 324.89,
+   "currency": "USD",
+   "unit": "",
+   "basis": "29 Oct 2026 close vs 28 Oct close (final); change computed by compile (≈ -12.64%) = the H2 hero",
+   "sources": [
+    "Nasdaq.com api.nasdaq.com GOOGL historical: 10/29/2026 close $283.82, 10/28/2026 close $324.89",
+    "Yahoo Finance GOOGL chart (range 5d): 29 Oct close 283.82, 28 Oct close 324.89"
+   ]
+  },
+  "ndx_close_29oct": {
+   "value": 29402.51,
+   "prev": 29813.16,
+   "currency": "",
+   "unit": "",
+   "basis": "Nasdaq 100 29 Oct 2026 close vs 28 Oct close: same basis as googl_close_29oct_usd; change computed by compile (≈ -1.38%) = the unspoken benchmark tag",
+   "sources": [
+    "Nasdaq.com api.nasdaq.com quote/NDX info + summary: 29,402.51, previous close 29,813.16, marketStatus Closed",
+    "Yahoo Finance ^NDX chart: 29 Oct close 29,402.508, 28 Oct close 29,813.160"
+   ]
   }
  },
  "benchmark": {

@@ -72,6 +72,21 @@
    "page_url": "https://www.google.com/",
    "licence": "trademark — editorial use",
    "note": "fetched by hand: Wikimedia/Wikidata rate-limits this machine (HTTP 429), so assets.py's logo path can't run"
+  },
+  {
+   "file": "photo-google-ipo-2004.jpg",
+   "kind": "photo",
+   "id": "google-ipo-2004",
+   "width": 3000,
+   "height": 1929,
+   "phash": "00a6b6b636263636",
+   "source_url": "https://fortune.com/img-assets/wp-content/uploads/2015/08/gettyimages-51192828.jpg",
+   "page_url": "https://fortune.com/img-assets/wp-content/uploads/2015/08/gettyimages-51192828.jpg",
+   "origin": "direct: https://fortune.com/img-assets/wp-content/uploads/2015/08/gettyimages-51192828.jpg",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "sha256": "f57ed28e7b4c08cabadea13b56a4f3a41333ab006197506e76e9b847efe65862",
+   "fetched": "2026-10-30T03:31:08+00:00"
   }
  ],
  "failed": []

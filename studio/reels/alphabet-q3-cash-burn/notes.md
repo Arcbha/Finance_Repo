@@ -1,4 +1,36 @@
-# alphabet-q3-cash-burn — notes (storyteller, Phase A, 2026-10-29)
+# alphabet-q3-cash-burn — notes
+
+## Storyteller v3 (2026-10-30, editor: "opening shot not interesting · don't explain scales · too much text with subtitles"; T23–T26)
+- Old script kept as script-v2.md (v1.1). Narration kept except: hook rewritten; "its free cash flow, the cash left over after all its spending" (avoids a second "paying" next to the hook); "InvestorPlace analyst Luke Lango" (VO, screen and notes now say the same words — "quoted by Fortune" lives here only). Last line and CTA unchanged; the loop now closes on the cash machine.
+- Frame-0 ideas (T26): (1) KEPT — a Google-"G" cash machine swallowing ₹ notes, "WHO PAYS?", line "Is your Nasdaq fund paying for Google's AI?" — an everyday object doing the opposite of its job, readable muted in 0.5 s, literally true (Alphabet takes cash in from new shareholders: $12.4 bn of new stock in Q3, 8-K), and the same machine closes the loop; (2) a lock-screen "SIP debited · Nasdaq 100 fund" text sliding into a Google server-rack slot — familiar, needs reading; (3) Google's search box typing "who pays for google's AI?" — text to read, riddle line, fakes Google's UI.
+- T23: every AV row ≤ 6 on-screen words (≤ 4-word heading + one figure/tag); glosses moved to VO/subtitle (FCF meaning, buybacks, the fund, Lango's outlet is spoken). T24: no bars or heights anywhere — the machine pays out / swallows (direction only) and sizes live in the figures; the ₹6 sliver is 6 % of the ₹100 note's width, honest by construction. Quote card cut to "…SHAREHOLDERS' MONEY…" (the full quote is the subtitle). Fortune proof cropped to masthead + date.
+- **Data, final:** 29 Oct closes are in. GOOGL $283.82 (Nasdaq.com historical row 10/29/2026 = Yahoo GOOGL chart 283.82; prev $324.89 both) → H2 = −12.6 % close vs close (`figures.googl_close_29oct_usd`, computed −12.64 %). Nasdaq 100 29,402.51 (Nasdaq.com quote/NDX info + summary, marketStatus Closed, −1.38 %; Yahoo ^NDX 29,402.508; prev 29,813.16 both) → pale tag −1.4 % (`figures.ndx_close_29oct`, computed −1.38 %). Nasdaq.com's NDX historical endpoint had not added 29 Oct yet at fetch (30 Oct), so the quote endpoint is the Nasdaq source. Close beats the intraday low (−13.7 %) as the hero: a final number, not a moment. The intraday-low figures are marked SUPERSEDED in prices.json. Both series now run 29 Sep → 29 Oct (23 closes, all checked). Not claimed: "worst day since listing" (no two sources found for the close).
+- Estimate: 52.3 s (voice 49.7 s), 21 cues; script_check ✓.
+
+### Checklist (v3)
+- [x] LENS unchanged · [x] last line first, loops to line 1 (the hook asks "paying?", the last line answers "you're one of those shareholders") and to frame 0 (same machine)
+- [x] BUT / THEREFORE chain, 0 "and then": 2 spoken BUTs + 4 SO/THEREFORE; the hook→context link is a THEREFORE (the question needs the cash story)
+- [x] Jagged: 8 · 19 · 13 · 10 · 20 · 15 · 13 · 5 · 4 words
+- [x] Hook names subject (Google's AI) + stake (your Nasdaq fund) in 8 words; frame 0 shows money going INTO Google
+- [x] Full sentences; one ≤ 4-word piece (the CTA) · [x] ≤ 3 proofs, quote verbatim, two-source facts, no buy/sell call · [x] one CTA from the last line
+
+### Self-score (v3)
+| criterion | 1–5 |
+|---|---|
+| Hook: would a muted thumb stop in 1 s? | 5 |
+| Stake: the viewer's money, said plainly | 5 |
+| Specific | 4 |
+| Flow | 5 |
+| Spoken | 4 |
+| Dance | 4 |
+| Rhythm | 4 |
+| Lens | 5 |
+| Last line loops | 5 |
+| Slop-free | 4 |
+| Payoff closes the QUESTION | 5 |
+| One natural CTA | 4 |
+
+## v1 notes (2026-10-29) — superseded where v3 above says so
 
 ## Article
 - Mint (livemint.com app), 29 Oct 2026, citing Reuters + LSEG. URL not found: livemint.com refuses our fetcher (search + fetch blocked), and no headline screenshot exists — facts were taken from the six screenshots and re-sourced elsewhere; nothing on screen rests on the screenshots alone. Section heads seen: "Alphabet's AI spending drives free cash flow into negative territory", "Google Cloud offset weaker advertising revenue".
@@ -20,10 +52,10 @@
 
 ## Prices (prices.json)
 - GOOGL closes 29 Sep → 28 Oct 2026: Nasdaq.com (api.nasdaq.com historical — the listing exchange) and Yahoo Finance GOOGL agree on all 22 points (max diff 0.0015%, 20 Oct 340.275 vs 340.28). NSE n/a: Alphabet is not NSE-listed; Nasdaq is the exchange source.
-- **Did the 13% hold at the close? Not verifiable yet.** At fetch (17:41 UTC = 13:41 ET, Thu 29 Oct) the US market was still open (Nasdaq.com marketStatus "Open"; close is 16:00 ET = 20:00 UTC). Live: −12.9% (Nasdaq $282.95, Yahoo $282.94). Day low $280.36 on both = −13.7% vs the $324.89 Wed close (computed, in figures). AP had it at −12.2% at 10 am ET; CNBC "13% in early trading"; HNGN "about 10% premarket". So the script does not say "13%", "worst day ever" or any closing move: H2 is the intraday low, labelled as the low. After 20:00 UTC re-pull both sources: if the close is worse than the low or the day low moved, update `intraday` + checks (the VO doesn't change — no number is spoken).
+- **(v1, superseded by v3 Data) Did the 13% hold at the close? Not verifiable yet.** At fetch (17:41 UTC = 13:41 ET, Thu 29 Oct) the US market was still open (Nasdaq.com marketStatus "Open"; close is 16:00 ET = 20:00 UTC). Live: −12.9% (Nasdaq $282.95, Yahoo $282.94). Day low $280.36 on both = −13.7% vs the $324.89 Wed close (computed, in figures). AP had it at −12.2% at 10 am ET; CNBC "13% in early trading"; HNGN "about 10% premarket". So the script does not say "13%", "worst day ever" or any closing move: H2 is the intraday low, labelled as the low. After 20:00 UTC re-pull both sources: if the close is worse than the low or the day low moved, update `intraday` + checks (the VO doesn't change — no number is spoken).
 - **Benchmark (critic 1): Nasdaq 100 (^NDX)**, series `NDX` in prices.json (`benchmark: {GOOGL: NDX}`). 22 closes 29 Sep → 28 Oct: Nasdaq.com (api.nasdaq.com historical, assetclass=index, fetched 19:21 UTC) and Yahoo Finance ^NDX history (19:21 UTC) agree on all 22 (max diff 0.0007%, 6 Oct 31,224.69 vs 31,224.47). Month: 30,339.33 → 29,813.16 (−1.7%) vs GOOGL 340.92 → 324.89 (−4.7%).
 - **Benchmark on 29 Oct:** day LOW 29,257.05 vs the 29,813.16 Wed close = −1.87% (`figures:ndx_intraday_low`, computed) — same basis as the GOOGL hero (low vs low). Sources: Yahoo ^NDX (low 29,257.05, as of 15:21:30 ET) and Investing.com (day's range 29,257.05–29,517.80, prev 29,813.16, as of 15:16). Nasdaq.com quote API returned 503 at 19:22 UTC, so Investing.com is the second source for the 29 Oct reading. Live reads were −1.65% (Yahoo 15:21 ET) / −1.75% (Investing 15:16) — moving, not used. QQQ cross-check −1.68% / −1.72% (stockanalysis / Yahoo, 15:21–15:22 ET). Tag: "Nasdaq 100, same day: −1.9% at its low", unspoken. The day low can still be broken before 16:00 ET: re-pull with the close.
-- **29 Oct close re-check (critic 1): still PENDING** at 19:22 UTC (15:22 ET, market open until 20:00 UTC). GOOGL day low 280.36 unchanged on Yahoo (last 282.53, −13.04%) and stockanalysis.com (282.59, −13.02%); recorded in `series.GOOGL.intraday.recheck`. H2 stays the intraday low. When the close lands: if it is near the low, the close becomes the better fact (a final number, not a moment) — swap H2 and the NDX tag to close-vs-close together, both two-source.
+- **(superseded by v3 Data) 29 Oct close re-check (critic 1): still PENDING** at 19:22 UTC (15:22 ET, market open until 20:00 UTC). GOOGL day low 280.36 unchanged on Yahoo (last 282.53, −13.04%) and stockanalysis.com (282.59, −13.02%); recorded in `series.GOOGL.intraday.recheck`. H2 stays the intraday low. When the close lands: if it is near the low, the close becomes the better fact (a final number, not a moment) — swap H2 and the NDX tag to close-vs-close together, both two-source.
 - Not used: "worst single-day drop since listing" (conditional on the close — Mint/AP both say "if sustained"/"on track"); the LSEG "close to break-even" expectation (CNBC had −$2.70 bn expected — the two estimates disagree).
 
 ## Quote
@@ -63,12 +95,32 @@
 | One natural CTA | 4 |
 
 ## Assumptions / open items
-- The 29 Oct close is pending (see Prices); nothing spoken depends on it, H2 is the intraday low.
+- (v3) The 29 Oct close is final: H2 = close vs close, −12.6 % (see v3 Data).
 - Lango quote is single-source (Fortune).
 - Nasdaq 100 weight is Motilal Oswal's NSE ETF (MON100) portfolio on 30 Sep 2026; other Indian Nasdaq 100 FoFs track the same index (QQQ 5.69% cross-check) — "about ₹6" holds for both.
 - Length runs ~52 s estimated, above the 35–45 s sweet spot but inside 30–60 s; the end beat's tail adds ~2 s.
 
-# Director — Phase B (visual, estimated timings, 2026-10-29)
+# Director v3 — Phase B (visual, estimated timings, 2026-10-30; T23–T26, V10, V11)
+- **Angle:** the machine that always paid Google's shareholders now eats their money — and an Indian Nasdaq 100 SIP is feeding it.
+- **Visual idea:** one object, no diagrams: a street cash machine wearing Google's "G" in the rain (theme noir, own ground `monsoon-kerb`). Its slot only pays out or swallows: direction, never size; every heading is on its own screen.
+- **Signature:** `AtmNight` — frame 0 (0–3.8 s: notes sucked into the slot, "WHO PAYS?" on the screen) and the final frame (45.4–50.1 s: same framing; pull back from the slot shows 6 % slivers torn from your ₹100s riding its tray, screen answers "SHAREHOLDERS. YOU'RE ONE."; CTA in the caption only) = 8.4 s.
+
+## Frame-0 candidates (T26)
+1. **KEPT — the cash machine that eats money.** A street ATM with Google's G, its slot swallowing ₹ notes, "WHO PAYS?" on its screen. An everyday object doing the opposite of its job reads muted at 0.5 s with two words, it is literally true (Alphabet now takes cash in from new shareholders), and the same machine closes the loop.
+2. **The SIP text.** A lock screen buzzes "SIP debited · Nasdaq 100 fund" and the notification slides into a Google server rack's slot. Personal, but every finance reel opens on a phone and the notification is text to read before it surprises.
+3. **Google's search box asks itself** "who pays for google's AI?" with a blinking cursor. Clever, but it is a sentence to read (T23), a riddle, and it fakes Google's UI.
+
+## Shots (7 reel-local + HeadlineProof + EndBrand)
+AtmNight(open) → [B-roll: Google's 2004 Nasdaq listing] → AtmYears (golden payouts pile up, screen FREE CASH FLOW + year roll 2004→2026; light falls; stutter on 'But'; reverses on 'did', APR–JUN 2026; [B-roll Mayes aisle on "the cash left over after all its spending"], [B-roll Council Bluffs hall, tag JUL–SEP 2026]; H1 −$9.1 BILLION outgrows the red screen on 'deeper') → HeadlineProof (Fortune, only the line "as cash flow stays deep red", tag 28 OCT) → PriceCliff (ALPHABET, H2 −12.6% close vs close, pale NASDAQ 100 −1.4%; no axis, dates or prices) → [B-roll New Albany, tag 2027] → AtmShares (two last payouts, shutter slams, ZERO stamped on BUYBACKS; NEW SHARES: certificates out, cash in) → QuoteScreen (macro on the machine's screen: INVESTORPLACE / LUKE LANGO, then "…SHAREHOLDERS' MONEY…") → RupeeNote (your ₹100, a 48-of-800-px sliver lights in Google's colours and tears off; YOUR FUND; H3 ₹6 / OF EVERY ₹100 on 'you're') → AtmNight(close) → EndBrand.
+- Subtitle: own `emboss` capStyle (bank-card raised lettering + glint) on 18/21 cues; serif on 'zero' and 'you're'; wipe over the 2027 photo. Camera v2: punch after −$9.1 bn settles, whips on 'so' (photo → machine) and 'If' (screen → note); the close's pull is the shot's own keys.
+- B-roll 4 photos, 12.6 s (24 %): 2004 IPO (Chris Hondros / Getty via Fortune, https://fortune.com/2015/08/19/google-public-ipo-11-years/ og:image https://fortune.com/img-assets/wp-content/uploads/2015/08/gettyimages-51192828.jpg), Mayes County aisle, Council Bluffs hall, New Albany aerial (Google data-centre gallery). All upright on contact.jpg. No Lango photo ≥ 1200 px (InvestorPlace author photo is 179 px) — his name is on the machine's screen instead.
+- Word budget: max 5 shot-text words at once (PriceCliff: ALPHABET · −12.6% · NASDAQ 100 −1.4%). No scale/method note anywhere: the cash machine has no level; the ₹6 is a sliver exactly 6 % of the note's width.
+- Heroes never spoken or captioned (V10): H1 under the caption "deeper."; H2 under "investors dumped Alphabet, / the company that owns Google."; H3 lands after the "Nasdaq 100 fund" cue ends.
+- prices.json changed (29 Oct close): shots/0-series.js regenerated; H2 and the Nasdaq tag come from figures.googl_close_29oct_usd / ndx_close_29oct (compile computes −12.64 % / −1.38 %).
+- Dropped from v2: CashGauge, FundPipe, CashTerm, QuarterWell, BuybackLedger, AnalystNote (every gloss, footnote and card description).
+- Promotion candidates if published: AtmNight/AtmYears/AtmShares (the cash-machine kit), RupeeNote (share-as-sliver), caption `emboss`.
+
+# Director v2 — Phase B (2026-10-29) — superseded by v3 above
 - **Angle:** Google's cash machine now runs below zero and refills with shareholders' money — and an Indian Nasdaq 100 SIP is one of the pipes feeding it.
 - **Visual idea:** one object carries it: Google's cash left over after spending, as a lit sight glass in a dark boiler room (theme ember, own ground `boiler-room`); 22 years of quarters become a row of green lamps above the same ZERO, the cliff is the price, the pipe is your fund.
 - **Signature:** `CashGauge` — frame 0 (0–2.7 s: the level drains through ZERO into red, "GOOGLE IS BURNING CASH ON AI") and the payoff (45.1–51.3 s: same glass, same tight framing, "WHO PAYS? / SHAREHOLDERS. / YOU'RE ONE.", pull-back reveals ₹ coins running in from YOUR NASDAQ 100 FUND, on 'shareholders' the level climbs back through ZERO into green, + ₹6 of every ₹100; CTA in captions only) = 8.8 s.

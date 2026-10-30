@@ -1,902 +1,872 @@
 {
   "source": "estimate",
-  "scriptHash": "ee568ca506e1",
+  "scriptHash": "a2e9d5c8149f",
   "voiceOffset": 0.35,
-  "voiceEnd": 51.259,
-  "duration": 53.459,
+  "voiceEnd": 50.091,
+  "duration": 52.291,
   "beats": [
     {
       "id": "hook",
       "start": 0,
-      "end": 6.014
+      "end": 3.665
     },
     {
       "id": "context",
-      "start": 6.014,
-      "end": 14.693
+      "start": 3.665,
+      "end": 12.603
     },
     {
       "id": "proof",
-      "start": 14.693,
-      "end": 21.207
+      "start": 12.603,
+      "end": 19.117
     },
     {
       "id": "price",
-      "start": 21.207,
-      "end": 26.82
+      "start": 19.117,
+      "end": 24.73
     },
     {
       "id": "turn",
-      "start": 26.82,
-      "end": 35.042
+      "start": 24.73,
+      "end": 32.952
     },
     {
       "id": "sowhat",
-      "start": 35.042,
-      "end": 41.941
+      "start": 32.952,
+      "end": 40.774
     },
     {
       "id": "end",
-      "start": 41.941,
-      "end": 53.459
+      "start": 40.774,
+      "end": 52.291
     }
   ],
   "clauses": [
     {
       "index": 0,
       "beat": "hook",
-      "text": "Google is *burning* cash on AI,",
+      "text": "Is your Nasdaq fund *paying* for Google's AI?",
       "start": 0.35,
-      "end": 2.318
+      "end": 3.062
     },
     {
       "index": 1,
-      "beat": "hook",
-      "text": "and your Nasdaq fund may be *paying* for it.",
-      "start": 2.705,
-      "end": 5.41
+      "beat": "context",
+      "text": "Since Google listed in 2004,",
+      "start": 3.785,
+      "end": 5.676
     },
     {
       "index": 2,
       "beat": "context",
-      "text": "Since it listed in 2004,",
-      "start": 6.134,
-      "end": 7.76
+      "text": "its free cash flow,",
+      "start": 6.03,
+      "end": 7.331
     },
     {
       "index": 3,
       "beat": "context",
-      "text": "its free cash flow,",
-      "start": 8.113,
-      "end": 9.415
+      "text": "the cash left over after all its *spending*,",
+      "start": 7.385,
+      "end": 10.154
     },
     {
       "index": 4,
       "beat": "context",
-      "text": "the cash left after paying for *everything*,",
-      "start": 9.468,
-      "end": 12.228
+      "text": "never went below *zero*.",
+      "start": 10.639,
+      "end": 12.034
     },
     {
       "index": 5,
-      "beat": "context",
-      "text": "never went below *zero*.",
-      "start": 12.729,
-      "end": 14.124
+      "beat": "proof",
+      "text": "But last quarter it *did*,",
+      "start": 12.723,
+      "end": 14.357
     },
     {
       "index": 6,
       "beat": "proof",
-      "text": "But last quarter it *did*,",
-      "start": 14.813,
-      "end": 16.447
+      "text": "and this quarter the hole got even",
+      "start": 14.753,
+      "end": 16.99
     },
     {
       "index": 7,
       "beat": "proof",
-      "text": "and this quarter the hole got even",
-      "start": 16.843,
-      "end": 19.08
+      "text": "*deeper*.",
+      "start": 18.03,
+      "end": 18.432
     },
     {
       "index": 8,
-      "beat": "proof",
-      "text": "*deeper*.",
-      "start": 20.119,
-      "end": 20.522
+      "beat": "price",
+      "text": "So on Thursday, investors *dumped* Alphabet,",
+      "start": 19.237,
+      "end": 22.073
     },
     {
       "index": 9,
       "beat": "price",
-      "text": "So on Thursday, investors *dumped* Alphabet,",
-      "start": 21.327,
-      "end": 24.163
+      "text": "the company that owns Google.",
+      "start": 22.158,
+      "end": 23.995
     },
     {
       "index": 10,
-      "beat": "price",
-      "text": "the company that owns Google.",
-      "start": 24.248,
-      "end": 26.085
+      "beat": "turn",
+      "text": "But Google plans to spend even *more* next year,",
+      "start": 24.85,
+      "end": 27.91
     },
     {
       "index": 11,
       "beat": "turn",
-      "text": "But Google plans to spend even *more* next year,",
-      "start": 26.94,
-      "end": 30
+      "text": "so it's stopped buying back shares",
+      "start": 28.363,
+      "end": 30.525
     },
     {
       "index": 12,
       "beat": "turn",
-      "text": "so it's stopped buying back shares",
-      "start": 30.453,
-      "end": 32.615
+      "text": "and started *selling* new ones.",
+      "start": 30.58,
+      "end": 32.433
     },
     {
       "index": 13,
-      "beat": "turn",
-      "text": "and started *selling* new ones.",
-      "start": 32.67,
-      "end": 34.523
+      "beat": "sowhat",
+      "text": "InvestorPlace analyst Luke",
+      "start": 33.072,
+      "end": 34.804
     },
     {
       "index": 14,
       "beat": "sowhat",
-      "text": "Analyst Luke Lango calls that paying for AI",
-      "start": 35.162,
-      "end": 38.006
+      "text": "Lango calls that paying for AI",
+      "start": 34.843,
+      "end": 36.838
     },
     {
       "index": 15,
       "beat": "sowhat",
       "text": "\"with *shareholders'* money",
-      "start": 38.229,
-      "end": 39.755
+      "start": 37.061,
+      "end": 38.587
     },
     {
       "index": 16,
       "beat": "sowhat",
       "text": "instead of its own cash.\"",
-      "start": 39.802,
-      "end": 41.322
+      "start": 38.634,
+      "end": 40.155
     },
     {
       "index": 17,
       "beat": "end",
       "text": "If you own a Nasdaq 100 fund from India,",
-      "start": 42.061,
-      "end": 44.769
+      "start": 40.894,
+      "end": 43.602
     },
     {
       "index": 18,
       "beat": "end",
       "text": "*you're* one of those shareholders.",
-      "start": 45.131,
-      "end": 47.119
+      "start": 43.963,
+      "end": 45.951
     },
     {
       "index": 19,
       "beat": "end",
       "text": "Would you fund Google's AI?",
-      "start": 48.021,
-      "end": 49.691
+      "start": 46.853,
+      "end": 48.523
     },
     {
       "index": 20,
       "beat": "end",
       "text": "Comment *yes* or no.",
-      "start": 50.114,
-      "end": 51.259
+      "start": 48.946,
+      "end": 50.091
     }
   ],
   "words": [
     {
-      "text": "Google",
+      "text": "Is",
       "start": 0.35,
-      "end": 0.753,
+      "end": 0.52,
       "clause": 0
-    },
-    {
-      "text": "is",
-      "start": 0.808,
-      "end": 0.977,
-      "clause": 0
-    },
-    {
-      "text": "burning",
-      "start": 1.001,
-      "end": 1.462,
-      "clause": 0
-    },
-    {
-      "text": "cash",
-      "start": 1.525,
-      "end": 1.811,
-      "clause": 0
-    },
-    {
-      "text": "on",
-      "start": 1.85,
-      "end": 2.019,
-      "clause": 0
-    },
-    {
-      "text": "AI,",
-      "start": 2.043,
-      "end": 2.318,
-      "clause": 0
-    },
-    {
-      "text": "and",
-      "start": 2.705,
-      "end": 2.933,
-      "clause": 1
     },
     {
       "text": "your",
-      "start": 2.964,
-      "end": 3.25,
-      "clause": 1
+      "start": 0.543,
+      "end": 0.829,
+      "clause": 0
     },
     {
       "text": "Nasdaq",
-      "start": 3.289,
-      "end": 3.692,
-      "clause": 1
+      "start": 0.868,
+      "end": 1.271,
+      "clause": 0
     },
     {
       "text": "fund",
-      "start": 3.747,
-      "end": 4.033,
-      "clause": 1
-    },
-    {
-      "text": "may",
-      "start": 4.073,
-      "end": 4.3,
-      "clause": 1
-    },
-    {
-      "text": "be",
-      "start": 4.331,
-      "end": 4.501,
-      "clause": 1
+      "start": 1.326,
+      "end": 1.612,
+      "clause": 0
     },
     {
       "text": "paying",
-      "start": 4.524,
-      "end": 4.927,
-      "clause": 1
+      "start": 1.651,
+      "end": 2.054,
+      "clause": 0
     },
     {
       "text": "for",
-      "start": 4.982,
-      "end": 5.21,
-      "clause": 1
+      "start": 2.109,
+      "end": 2.337,
+      "clause": 0
     },
     {
-      "text": "it.",
-      "start": 5.241,
-      "end": 5.41,
-      "clause": 1
+      "text": "Google's",
+      "start": 2.368,
+      "end": 2.829,
+      "clause": 0
+    },
+    {
+      "text": "AI?",
+      "start": 2.892,
+      "end": 3.062,
+      "clause": 0
     },
     {
       "text": "Since",
-      "start": 6.134,
-      "end": 6.478,
-      "clause": 2
-    },
-    {
-      "text": "it",
-      "start": 6.525,
-      "end": 6.695,
-      "clause": 2
-    },
-    {
-      "text": "listed",
-      "start": 6.718,
-      "end": 7.121,
-      "clause": 2
-    },
-    {
-      "text": "in",
-      "start": 7.176,
-      "end": 7.345,
-      "clause": 2
-    },
-    {
-      "text": "2004,",
-      "start": 7.368,
-      "end": 7.76,
-      "clause": 2
-    },
-    {
-      "text": "its",
-      "start": 8.113,
-      "end": 8.341,
-      "clause": 3
-    },
-    {
-      "text": "free",
-      "start": 8.372,
-      "end": 8.659,
-      "clause": 3
-    },
-    {
-      "text": "cash",
-      "start": 8.698,
-      "end": 8.984,
-      "clause": 3
-    },
-    {
-      "text": "flow,",
-      "start": 9.023,
-      "end": 9.415,
-      "clause": 3
-    },
-    {
-      "text": "the",
-      "start": 9.468,
-      "end": 9.696,
-      "clause": 4
-    },
-    {
-      "text": "cash",
-      "start": 9.727,
-      "end": 10.013,
-      "clause": 4
-    },
-    {
-      "text": "left",
-      "start": 10.052,
-      "end": 10.339,
-      "clause": 4
-    },
-    {
-      "text": "after",
-      "start": 10.378,
-      "end": 10.722,
-      "clause": 4
-    },
-    {
-      "text": "paying",
-      "start": 10.769,
-      "end": 11.172,
-      "clause": 4
-    },
-    {
-      "text": "for",
-      "start": 11.227,
-      "end": 11.455,
-      "clause": 4
-    },
-    {
-      "text": "everything,",
-      "start": 11.486,
-      "end": 12.228,
-      "clause": 4
-    },
-    {
-      "text": "never",
-      "start": 12.729,
-      "end": 13.074,
-      "clause": 5
-    },
-    {
-      "text": "went",
-      "start": 13.121,
-      "end": 13.407,
-      "clause": 5
-    },
-    {
-      "text": "below",
-      "start": 13.446,
-      "end": 13.791,
-      "clause": 5
-    },
-    {
-      "text": "zero.",
-      "start": 13.838,
-      "end": 14.124,
-      "clause": 5
-    },
-    {
-      "text": "But",
-      "start": 14.813,
-      "end": 15.041,
-      "clause": 6
-    },
-    {
-      "text": "last",
-      "start": 15.072,
-      "end": 15.358,
-      "clause": 6
-    },
-    {
-      "text": "quarter",
-      "start": 15.397,
-      "end": 15.858,
-      "clause": 6
-    },
-    {
-      "text": "it",
-      "start": 15.921,
-      "end": 16.091,
-      "clause": 6
-    },
-    {
-      "text": "did,",
-      "start": 16.114,
-      "end": 16.447,
-      "clause": 6
-    },
-    {
-      "text": "and",
-      "start": 16.843,
-      "end": 17.071,
-      "clause": 7
-    },
-    {
-      "text": "this",
-      "start": 17.102,
-      "end": 17.388,
-      "clause": 7
-    },
-    {
-      "text": "quarter",
-      "start": 17.427,
-      "end": 17.888,
-      "clause": 7
-    },
-    {
-      "text": "the",
-      "start": 17.951,
-      "end": 18.179,
-      "clause": 7
-    },
-    {
-      "text": "hole",
-      "start": 18.21,
-      "end": 18.496,
-      "clause": 7
-    },
-    {
-      "text": "got",
-      "start": 18.535,
-      "end": 18.763,
-      "clause": 7
-    },
-    {
-      "text": "even",
-      "start": 18.794,
-      "end": 19.08,
-      "clause": 7
-    },
-    {
-      "text": "deeper.",
-      "start": 20.119,
-      "end": 20.522,
-      "clause": 8
-    },
-    {
-      "text": "So",
-      "start": 21.327,
-      "end": 21.497,
-      "clause": 9
-    },
-    {
-      "text": "on",
-      "start": 21.52,
-      "end": 21.689,
-      "clause": 9
-    },
-    {
-      "text": "Thursday,",
-      "start": 21.713,
-      "end": 22.338,
-      "clause": 9
-    },
-    {
-      "text": "investors",
-      "start": 22.423,
-      "end": 23.001,
-      "clause": 9
-    },
-    {
-      "text": "dumped",
-      "start": 23.08,
-      "end": 23.483,
-      "clause": 9
-    },
-    {
-      "text": "Alphabet,",
-      "start": 23.538,
-      "end": 24.163,
-      "clause": 9
-    },
-    {
-      "text": "the",
-      "start": 24.248,
-      "end": 24.476,
-      "clause": 10
-    },
-    {
-      "text": "company",
-      "start": 24.507,
-      "end": 24.969,
-      "clause": 10
-    },
-    {
-      "text": "that",
-      "start": 25.031,
-      "end": 25.318,
-      "clause": 10
-    },
-    {
-      "text": "owns",
-      "start": 25.357,
-      "end": 25.643,
-      "clause": 10
-    },
-    {
-      "text": "Google.",
-      "start": 25.682,
-      "end": 26.085,
-      "clause": 10
-    },
-    {
-      "text": "But",
-      "start": 26.94,
-      "end": 27.168,
-      "clause": 11
+      "start": 3.785,
+      "end": 4.129,
+      "clause": 1
     },
     {
       "text": "Google",
-      "start": 27.199,
-      "end": 27.602,
-      "clause": 11
+      "start": 4.176,
+      "end": 4.579,
+      "clause": 1
     },
     {
-      "text": "plans",
-      "start": 27.657,
-      "end": 28.001,
-      "clause": 11
+      "text": "listed",
+      "start": 4.634,
+      "end": 5.037,
+      "clause": 1
     },
     {
-      "text": "to",
-      "start": 28.048,
-      "end": 28.218,
-      "clause": 11
+      "text": "in",
+      "start": 5.092,
+      "end": 5.261,
+      "clause": 1
     },
     {
-      "text": "spend",
-      "start": 28.241,
-      "end": 28.585,
-      "clause": 11
+      "text": "2004,",
+      "start": 5.285,
+      "end": 5.676,
+      "clause": 1
     },
     {
-      "text": "even",
-      "start": 28.632,
-      "end": 28.919,
-      "clause": 11
+      "text": "its",
+      "start": 6.03,
+      "end": 6.258,
+      "clause": 2
     },
     {
-      "text": "more",
-      "start": 28.958,
-      "end": 29.244,
-      "clause": 11
+      "text": "free",
+      "start": 6.289,
+      "end": 6.575,
+      "clause": 2
     },
     {
-      "text": "next",
-      "start": 29.283,
-      "end": 29.569,
-      "clause": 11
+      "text": "cash",
+      "start": 6.614,
+      "end": 6.9,
+      "clause": 2
     },
     {
-      "text": "year,",
-      "start": 29.608,
-      "end": 30,
-      "clause": 11
+      "text": "flow,",
+      "start": 6.939,
+      "end": 7.331,
+      "clause": 2
     },
     {
-      "text": "so",
-      "start": 30.453,
-      "end": 30.623,
-      "clause": 12
+      "text": "the",
+      "start": 7.385,
+      "end": 7.612,
+      "clause": 3
     },
     {
-      "text": "it's",
-      "start": 30.646,
-      "end": 30.874,
-      "clause": 12
+      "text": "cash",
+      "start": 7.643,
+      "end": 7.93,
+      "clause": 3
     },
     {
-      "text": "stopped",
-      "start": 30.905,
-      "end": 31.366,
-      "clause": 12
+      "text": "left",
+      "start": 7.969,
+      "end": 8.255,
+      "clause": 3
     },
     {
-      "text": "buying",
-      "start": 31.429,
-      "end": 31.832,
-      "clause": 12
+      "text": "over",
+      "start": 8.294,
+      "end": 8.58,
+      "clause": 3
     },
     {
-      "text": "back",
-      "start": 31.887,
-      "end": 32.173,
-      "clause": 12
+      "text": "after",
+      "start": 8.619,
+      "end": 8.964,
+      "clause": 3
     },
     {
-      "text": "shares",
-      "start": 32.212,
-      "end": 32.615,
-      "clause": 12
+      "text": "all",
+      "start": 9.011,
+      "end": 9.239,
+      "clause": 3
+    },
+    {
+      "text": "its",
+      "start": 9.27,
+      "end": 9.498,
+      "clause": 3
+    },
+    {
+      "text": "spending,",
+      "start": 9.529,
+      "end": 10.154,
+      "clause": 3
+    },
+    {
+      "text": "never",
+      "start": 10.639,
+      "end": 10.984,
+      "clause": 4
+    },
+    {
+      "text": "went",
+      "start": 11.031,
+      "end": 11.317,
+      "clause": 4
+    },
+    {
+      "text": "below",
+      "start": 11.356,
+      "end": 11.701,
+      "clause": 4
+    },
+    {
+      "text": "zero.",
+      "start": 11.748,
+      "end": 12.034,
+      "clause": 4
+    },
+    {
+      "text": "But",
+      "start": 12.723,
+      "end": 12.951,
+      "clause": 5
+    },
+    {
+      "text": "last",
+      "start": 12.982,
+      "end": 13.268,
+      "clause": 5
+    },
+    {
+      "text": "quarter",
+      "start": 13.307,
+      "end": 13.768,
+      "clause": 5
+    },
+    {
+      "text": "it",
+      "start": 13.831,
+      "end": 14.001,
+      "clause": 5
+    },
+    {
+      "text": "did,",
+      "start": 14.024,
+      "end": 14.357,
+      "clause": 5
     },
     {
       "text": "and",
-      "start": 32.67,
-      "end": 32.898,
-      "clause": 13
+      "start": 14.753,
+      "end": 14.981,
+      "clause": 6
+    },
+    {
+      "text": "this",
+      "start": 15.012,
+      "end": 15.298,
+      "clause": 6
+    },
+    {
+      "text": "quarter",
+      "start": 15.337,
+      "end": 15.798,
+      "clause": 6
+    },
+    {
+      "text": "the",
+      "start": 15.861,
+      "end": 16.089,
+      "clause": 6
+    },
+    {
+      "text": "hole",
+      "start": 16.12,
+      "end": 16.406,
+      "clause": 6
+    },
+    {
+      "text": "got",
+      "start": 16.445,
+      "end": 16.673,
+      "clause": 6
+    },
+    {
+      "text": "even",
+      "start": 16.704,
+      "end": 16.99,
+      "clause": 6
+    },
+    {
+      "text": "deeper.",
+      "start": 18.03,
+      "end": 18.432,
+      "clause": 7
+    },
+    {
+      "text": "So",
+      "start": 19.237,
+      "end": 19.407,
+      "clause": 8
+    },
+    {
+      "text": "on",
+      "start": 19.43,
+      "end": 19.6,
+      "clause": 8
+    },
+    {
+      "text": "Thursday,",
+      "start": 19.623,
+      "end": 20.248,
+      "clause": 8
+    },
+    {
+      "text": "investors",
+      "start": 20.333,
+      "end": 20.911,
+      "clause": 8
+    },
+    {
+      "text": "dumped",
+      "start": 20.99,
+      "end": 21.393,
+      "clause": 8
+    },
+    {
+      "text": "Alphabet,",
+      "start": 21.448,
+      "end": 22.073,
+      "clause": 8
+    },
+    {
+      "text": "the",
+      "start": 22.158,
+      "end": 22.386,
+      "clause": 9
+    },
+    {
+      "text": "company",
+      "start": 22.417,
+      "end": 22.879,
+      "clause": 9
+    },
+    {
+      "text": "that",
+      "start": 22.941,
+      "end": 23.228,
+      "clause": 9
+    },
+    {
+      "text": "owns",
+      "start": 23.267,
+      "end": 23.553,
+      "clause": 9
+    },
+    {
+      "text": "Google.",
+      "start": 23.592,
+      "end": 23.995,
+      "clause": 9
+    },
+    {
+      "text": "But",
+      "start": 24.85,
+      "end": 25.078,
+      "clause": 10
+    },
+    {
+      "text": "Google",
+      "start": 25.109,
+      "end": 25.512,
+      "clause": 10
+    },
+    {
+      "text": "plans",
+      "start": 25.567,
+      "end": 25.911,
+      "clause": 10
+    },
+    {
+      "text": "to",
+      "start": 25.958,
+      "end": 26.128,
+      "clause": 10
+    },
+    {
+      "text": "spend",
+      "start": 26.151,
+      "end": 26.495,
+      "clause": 10
+    },
+    {
+      "text": "even",
+      "start": 26.542,
+      "end": 26.829,
+      "clause": 10
+    },
+    {
+      "text": "more",
+      "start": 26.868,
+      "end": 27.154,
+      "clause": 10
+    },
+    {
+      "text": "next",
+      "start": 27.193,
+      "end": 27.479,
+      "clause": 10
+    },
+    {
+      "text": "year,",
+      "start": 27.518,
+      "end": 27.91,
+      "clause": 10
+    },
+    {
+      "text": "so",
+      "start": 28.363,
+      "end": 28.533,
+      "clause": 11
+    },
+    {
+      "text": "it's",
+      "start": 28.556,
+      "end": 28.784,
+      "clause": 11
+    },
+    {
+      "text": "stopped",
+      "start": 28.815,
+      "end": 29.276,
+      "clause": 11
+    },
+    {
+      "text": "buying",
+      "start": 29.339,
+      "end": 29.742,
+      "clause": 11
+    },
+    {
+      "text": "back",
+      "start": 29.797,
+      "end": 30.083,
+      "clause": 11
+    },
+    {
+      "text": "shares",
+      "start": 30.122,
+      "end": 30.525,
+      "clause": 11
+    },
+    {
+      "text": "and",
+      "start": 30.58,
+      "end": 30.808,
+      "clause": 12
     },
     {
       "text": "started",
-      "start": 32.929,
-      "end": 33.39,
-      "clause": 13
+      "start": 30.839,
+      "end": 31.3,
+      "clause": 12
     },
     {
       "text": "selling",
-      "start": 33.453,
-      "end": 33.915,
-      "clause": 13
+      "start": 31.363,
+      "end": 31.825,
+      "clause": 12
     },
     {
       "text": "new",
-      "start": 33.977,
-      "end": 34.205,
-      "clause": 13
+      "start": 31.888,
+      "end": 32.115,
+      "clause": 12
     },
     {
       "text": "ones.",
-      "start": 34.236,
-      "end": 34.523,
+      "start": 32.146,
+      "end": 32.433,
+      "clause": 12
+    },
+    {
+      "text": "InvestorPlace",
+      "start": 33.072,
+      "end": 33.883,
       "clause": 13
     },
     {
-      "text": "Analyst",
-      "start": 35.162,
-      "end": 35.623,
-      "clause": 14
+      "text": "analyst",
+      "start": 33.994,
+      "end": 34.455,
+      "clause": 13
     },
     {
       "text": "Luke",
-      "start": 35.686,
-      "end": 35.972,
-      "clause": 14
+      "start": 34.518,
+      "end": 34.804,
+      "clause": 13
     },
     {
       "text": "Lango",
-      "start": 36.011,
-      "end": 36.356,
+      "start": 34.843,
+      "end": 35.188,
       "clause": 14
     },
     {
       "text": "calls",
-      "start": 36.403,
-      "end": 36.747,
+      "start": 35.235,
+      "end": 35.579,
       "clause": 14
     },
     {
       "text": "that",
-      "start": 36.794,
-      "end": 37.08,
+      "start": 35.626,
+      "end": 35.913,
       "clause": 14
     },
     {
       "text": "paying",
-      "start": 37.119,
-      "end": 37.522,
+      "start": 35.952,
+      "end": 36.355,
       "clause": 14
     },
     {
       "text": "for",
-      "start": 37.577,
-      "end": 37.805,
+      "start": 36.409,
+      "end": 36.637,
       "clause": 14
     },
     {
       "text": "AI",
-      "start": 37.836,
-      "end": 38.006,
+      "start": 36.668,
+      "end": 36.838,
       "clause": 14
     },
     {
       "text": "\"with",
-      "start": 38.229,
-      "end": 38.515,
+      "start": 37.061,
+      "end": 37.347,
       "clause": 15
     },
     {
       "text": "shareholders'",
-      "start": 38.554,
-      "end": 39.307,
+      "start": 37.386,
+      "end": 38.139,
       "clause": 15
     },
     {
       "text": "money",
-      "start": 39.41,
-      "end": 39.755,
+      "start": 38.242,
+      "end": 38.587,
       "clause": 15
     },
     {
       "text": "instead",
-      "start": 39.802,
-      "end": 40.263,
+      "start": 38.634,
+      "end": 39.095,
       "clause": 16
     },
     {
       "text": "of",
-      "start": 40.326,
-      "end": 40.495,
+      "start": 39.158,
+      "end": 39.327,
       "clause": 16
     },
     {
       "text": "its",
-      "start": 40.518,
-      "end": 40.746,
+      "start": 39.35,
+      "end": 39.578,
       "clause": 16
     },
     {
       "text": "own",
-      "start": 40.777,
-      "end": 41.005,
+      "start": 39.609,
+      "end": 39.837,
       "clause": 16
     },
     {
       "text": "cash.\"",
-      "start": 41.036,
-      "end": 41.322,
+      "start": 39.868,
+      "end": 40.155,
       "clause": 16
     },
     {
       "text": "If",
-      "start": 42.061,
-      "end": 42.231,
+      "start": 40.894,
+      "end": 41.063,
       "clause": 17
     },
     {
       "text": "you",
-      "start": 42.254,
-      "end": 42.482,
+      "start": 41.086,
+      "end": 41.314,
       "clause": 17
     },
     {
       "text": "own",
-      "start": 42.513,
-      "end": 42.741,
+      "start": 41.345,
+      "end": 41.573,
       "clause": 17
     },
     {
       "text": "a",
-      "start": 42.772,
-      "end": 42.93,
+      "start": 41.604,
+      "end": 41.762,
       "clause": 17
     },
     {
       "text": "Nasdaq",
-      "start": 42.952,
-      "end": 43.355,
+      "start": 41.784,
+      "end": 42.187,
       "clause": 17
     },
     {
       "text": "100",
-      "start": 43.41,
-      "end": 43.638,
+      "start": 42.242,
+      "end": 42.47,
       "clause": 17
     },
     {
       "text": "fund",
-      "start": 43.669,
-      "end": 43.955,
+      "start": 42.501,
+      "end": 42.787,
       "clause": 17
     },
     {
       "text": "from",
-      "start": 43.994,
-      "end": 44.28,
+      "start": 42.826,
+      "end": 43.112,
       "clause": 17
     },
     {
       "text": "India,",
-      "start": 44.319,
-      "end": 44.769,
+      "start": 43.151,
+      "end": 43.602,
       "clause": 17
     },
     {
       "text": "you're",
-      "start": 45.131,
-      "end": 45.475,
+      "start": 43.963,
+      "end": 44.308,
       "clause": 18
     },
     {
       "text": "one",
-      "start": 45.522,
-      "end": 45.75,
+      "start": 44.355,
+      "end": 44.582,
       "clause": 18
     },
     {
       "text": "of",
-      "start": 45.781,
-      "end": 45.951,
+      "start": 44.613,
+      "end": 44.783,
       "clause": 18
     },
     {
       "text": "those",
-      "start": 45.974,
-      "end": 46.319,
+      "start": 44.806,
+      "end": 45.151,
       "clause": 18
     },
     {
       "text": "shareholders.",
-      "start": 46.366,
-      "end": 47.119,
+      "start": 45.198,
+      "end": 45.951,
       "clause": 18
     },
     {
       "text": "Would",
-      "start": 48.021,
-      "end": 48.366,
+      "start": 46.853,
+      "end": 47.198,
       "clause": 19
     },
     {
       "text": "you",
-      "start": 48.413,
-      "end": 48.641,
+      "start": 47.245,
+      "end": 47.473,
       "clause": 19
     },
     {
       "text": "fund",
-      "start": 48.672,
-      "end": 48.958,
+      "start": 47.504,
+      "end": 47.79,
       "clause": 19
     },
     {
       "text": "Google's",
-      "start": 48.997,
-      "end": 49.458,
+      "start": 47.829,
+      "end": 48.29,
       "clause": 19
     },
     {
       "text": "AI?",
-      "start": 49.521,
-      "end": 49.691,
+      "start": 48.353,
+      "end": 48.523,
       "clause": 19
     },
     {
       "text": "Comment",
-      "start": 50.114,
-      "end": 50.575,
+      "start": 48.946,
+      "end": 49.407,
       "clause": 20
     },
     {
       "text": "yes",
-      "start": 50.638,
-      "end": 50.866,
+      "start": 49.47,
+      "end": 49.698,
       "clause": 20
     },
     {
       "text": "or",
-      "start": 50.897,
-      "end": 51.067,
+      "start": 49.729,
+      "end": 49.899,
       "clause": 20
     },
     {
       "text": "no.",
-      "start": 51.09,
-      "end": 51.259,
+      "start": 49.922,
+      "end": 50.091,
       "clause": 20
     }
   ]
