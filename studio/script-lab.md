@@ -3,6 +3,17 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-30 · us-stocks-3-risks v1 (storyteller, Phase A — a listicle article, no editor verdict yet)
+- A "3 risks" article is an AND-THEN list by nature. It passed the dance by giving the list one carrier object (a ₹ coin
+  that leaves the Nifty, becomes dollars and loses a bite per risk) and head-fake links between the items: "That's just
+  the first." (after the long currency builder) and "Even a clean exit gets taxed…" (the BUT into risk 3).
+- A hero that the VO can't say without repeating it (V10) gets a plain-word stand-in that the hero defines: "if you sell
+  too *soon*" under "24 MONTHS"; "Google climbs" / "your gain shrinks" under "$ +16.7%" / "₹ +10.5%".
+- A source's hypothetical (Mint's Google at $240/₹95) ships only as "MINT'S EXAMPLE" + "In its example"; its % are
+  computed from the article's inputs into prices.json `figures` with `"example": true`.
+- Budget: 3 risks + hook + kinetic montage + loop + CTA = ~102 words, 16 breaks → 46.5 s estimated (voice 44.3 s);
+  "Tell me in the comments" → "Comment below" and "the moment you" → "when you" bought 1 s.
+
 ## 2026-10-30 · alphabet-q3-cash-burn v2 → v3 (editor: "opening shot is not interesting … don't have to explain scales … too much text along with subtitles")
 - The AV VIDEO column is where the text bloat starts: v2's rows wrote glosses as burned-in lines ("Buybacks — using spare cash to buy its own shares back from the market", "the 100 biggest Nasdaq companies, sold by Indian fund houses", a 3-line FCF sum). Rule (T23/T25): in the VIDEO cell, on-screen text = a ≤ 4-word heading + one figure/tag, in quotes; the gloss goes in the VO line of the same row or into what the picture does. Count the words per row before handing over.
 - Frame 0 written as an object doing something surprising, not a labelled diagram (T26): v2's "cash gauge falling through a zero line" → v3's Google cash machine SWALLOWING ₹ notes. Test: describe frame 0 without any on-screen word — if it still says the stake, keep it.

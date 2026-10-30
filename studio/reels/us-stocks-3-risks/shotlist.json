@@ -1,0 +1,381 @@
+{
+ "slug": "us-stocks-3-risks",
+ "theme": "launch",
+ "camera": "v2",
+ "background": "keynote-cyc",
+ "signature": "CoinLeap",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "slot"
+  ],
+  "cues": {
+   "4": "slot-cut",
+   "14": "slot-cut"
+  }
+ },
+ "moves": [
+  {
+   "kind": "whip",
+   "at": "word:In",
+   "amt": 0.25
+  },
+  {
+   "kind": "punch",
+   "at": "word:first",
+   "amt": 0.08
+  },
+  {
+   "kind": "punch",
+   "at": "word:discount",
+   "amt": 0.08
+  },
+  {
+   "kind": "pull",
+   "at": "word:You#5",
+   "amt": 0.14
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:so",
+   "out": "word:Meta-0.533",
+   "images": [
+    "assets/photo-nasdaq.jpg"
+   ],
+   "tone": "color",
+   "focus": "0% 30%"
+  },
+  {
+   "kind": "full",
+   "at": "word:gets",
+   "out": "word:so#2",
+   "images": [
+    "assets/photo-fx.jpg"
+   ],
+   "tone": "color",
+   "focus": "40% 50%"
+  },
+  {
+   "kind": "full",
+   "at": "word:Smaller",
+   "out": "word:few#2",
+   "images": [
+    "assets/photo-nyse.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 45%"
+  },
+  {
+   "kind": "full",
+   "at": "word:but#3",
+   "out": "word:Which",
+   "images": [
+    "assets/photo-rupees.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 50%"
+  }
+ ],
+ "shots": [
+  {
+   "type": "CoinLeap",
+   "props": {
+    "series": "prices:NIFTY50",
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "mode": "out",
+    "ground": "black",
+    "spill": "blue"
+   },
+   "anchors": {
+    "in": "t:0",
+    "land": "end:sinking-0.15",
+    "beats": "word:US"
+   }
+  },
+  {
+   "type": "UsMontage",
+   "props": {
+    "kinetic": true,
+    "word": "US",
+    "photo": "assets/photo-phone.jpg",
+    "ground": "black",
+    "cards": [
+     {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-meta-platforms.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-nvidia.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-tesla-inc.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-spacex.png",
+      "ground": "black"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "word:Meta-0.533",
+    "snaps": [
+     "word:Meta-0.533",
+     "word:Meta",
+     "word:Nvidia+0.02",
+     "word:even-0.02",
+     "word:SpaceX+0.12"
+    ],
+    "tap": "word:taps"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     288,
+     132,
+     200,
+     74
+    ],
+    "tags": [
+     "Mint",
+     "30 Oct"
+    ]
+   },
+   "anchors": {
+    "in": "word:But",
+    "tags": "words:Mint,flags",
+    "highlight": "word:three"
+   }
+  },
+  {
+   "type": "CoinBites",
+   "props": {
+    "filled": 0,
+    "ground": "black",
+    "spill": "gold",
+    "spillAt": "50% 30%"
+   },
+   "anchors": {
+    "in": "word:that",
+    "bite": "word:eat"
+   }
+  },
+  {
+   "type": "FxSlot",
+   "props": {
+    "tag": "MINT'S EXAMPLE",
+    "logo": "assets/logo-google.png",
+    "usd": "figures:example_usd_gain_pct",
+    "inr": "figures:example_inr_gain_pct",
+    "ground": "white"
+   },
+   "anchors": {
+    "in": "word:In",
+    "google": "word:Google",
+    "climb": "word:climbs",
+    "climbEnd": "end:climbs",
+    "board": "word:rupee",
+    "back": "word:so",
+    "shrink": "end:shrinks",
+    "convert": "word:convert"
+   }
+  },
+  {
+   "type": "CoinBites",
+   "props": {
+    "filled": 1,
+    "ground": "black",
+    "spill": "red",
+    "spillAt": "50% 30%"
+   },
+   "anchors": {
+    "in": "word:That's",
+    "bite": "word:first"
+   }
+  },
+  {
+   "type": "SellFloor",
+   "props": {
+    "sell": "SELL",
+    "ground": "white"
+   },
+   "anchors": {
+    "in": "word:Smaller",
+    "buyers": "word:buyers",
+    "sell": "word:that",
+    "slash": "word:sell",
+    "slide": "word:at",
+    "bite": "end:discount"
+   }
+  },
+  {
+   "type": "TaxClock",
+   "props": {
+    "head": "TAX CLOCK",
+    "months": "figures:foreign_share_long_term_months",
+    "unit": "MONTHS",
+    "ground": "black",
+    "spill": "blue",
+    "spillAt": "50% 35%"
+   },
+   "anchors": {
+    "in": "word:Even",
+    "form": "word:taxed",
+    "head": "word:India",
+    "clock": "word:at",
+    "slab": "word:slab",
+    "leave": "word:sell",
+    "bite": "word:soon"
+   }
+  },
+  {
+   "type": "CoinLeap",
+   "props": {
+    "series": "prices:NIFTY50",
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "mode": "back",
+    "ground": "black",
+    "spill": "blue"
+   },
+   "anchors": {
+    "in": "word:You#2",
+    "land": "end:dollars-0.15"
+   }
+  },
+  {
+   "type": "CoinHome",
+   "props": {
+    "shape": [
+     26129.6,
+     25320.65,
+     25178.65,
+     22331.4,
+     23997.55,
+     23547.75,
+     23865.75,
+     24383.6,
+     24080.4,
+     22620.45,
+     23053.1
+    ],
+    "labels": [
+     "RUPEE",
+     "EXIT",
+     "TAX"
+    ],
+    "ground": "black",
+    "spill": "red",
+    "spillAt": "60% 50%"
+   },
+   "anchors": {
+    "in": "word:but",
+    "ghost": "word:Which",
+    "labels": "words:one,would,hurt",
+    "comment": "word:Comment"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:below"
+   }
+  }
+ ],
+ "novelty": [
+  {
+   "id": "keynote-cyc",
+   "kind": "background",
+   "what": "product-launch ground: a black keynote stage (one drifting key light, coloured spill from the shot's light source, floor line) and a white infinity cove, flipped by a vertical shutter wipe with a light edge on every shot change"
+  },
+  {
+   "id": "caption-slot",
+   "kind": "caption",
+   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-cut' builds the shot's statement mid-frame at the heading step, holds it still, then hard-cuts to the next line whole in the band (hand-off, motion spec (b)); over a photo it brings its own scrim and light-tint accents"
+  },
+  {
+   "id": "inverting-pinned-word",
+   "kind": "shot",
+   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it on a 0.53/0.47 s metronome, then one stepped 15 Hz zoom through the last mark into a real phone, held still for one thumb tap"
+  },
+  {
+   "id": "coin-round-trip",
+   "kind": "shot",
+   "what": "signature: one drawn ₹ coin as the reel's repeatable asset — leaps off the breaking Nifty line onto the lit Nasdaq sign, flips ₹↔$ through an exchange slab, takes three bites (currency, exit, tax) and leaps home smaller"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    5.07,
+    9.0
+   ],
+   "reel": [
+    3.58,
+    5.75
+   ],
+   "what": "pinned word over snapping assets"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    18.5,
+    20.73
+   ],
+   "reel": [
+    5.66,
+    8.0
+   ],
+   "what": "stepped zoom + still read"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    21.0,
+    25.5
+   ],
+   "reel": [
+    35.25,
+    38.95
+   ],
+   "what": "statement → subtitle hand-off"
+  }
+ ]
+}

@@ -8,3 +8,8 @@ __pycache__/
 studio/reels/*/build/frames/
 studio/reels/*/build/stills/
 studio/reels/_*/
+
+# reanimate working frames (motion_check / studier motion specs keep spec.md + report.json only)
+studio/reels/*/build/motion/
+references/cards/*/motion/frames/
+.reanimate/

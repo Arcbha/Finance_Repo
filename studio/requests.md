@@ -13,6 +13,36 @@ Format:
 ```
 
 ## Open
+### 2026-10-30 · shot · WordMontage (one pinned word over images cut on a 0.5 s grid)
+- Needed by: none yet (editor wants beat (a) of x-sol-launch-1m, 5.07–9.0 s; spec `references/cards/x-sol-launch-1m/motion/spec.md`)
+- Stand-in used: PhotoHero + a fixed headline word (cannot cut images on a grid)
+- What it should do: one word fixed at centre (never re-centred), N full-bleed images swapped by hard cut on the 15 fps grid (0.533/0.467 s alternating = 0.50 s beat), no push-in; first image settles 1.07→1.0 in 0.13 s; word changes only on an image cut; optional tile-stack image (tiles pop 1 per 0.067 s).
+- Evidence: 1 card (x-sol-launch-1m)
+
+### 2026-10-30 · shot · StepDive (zoom drawn at 15 Hz, then a ≥1.2 s still read)
+- Needed by: none yet (beat (c), 18.5–20.5 s) and (d) icon swell 36.47–37.1 s
+- Stand-in used: Dock + dive (V2) at 30 fps (smooth, no 2-frame holds)
+- What it should do: one zoom ×5.35 about a focus point, sampled every 0.067 s (each state held 2 frames), ln-scale `E.bez(.54,0,.44,1)` over 0.81 s, then hold ≥1.2 s with an icon hop (−10 % H, 2 bounces) and a yellow 0.9 s subtitle. Same shot with ln-scale `E.bez(.77,0,.91,1.02)` 0.61 s for an icon swelling to fill the frame.
+- Evidence: 1 card (x-sol-launch-1m)
+
+### 2026-10-30 · object · PhraseBuild (centred line built word by word, clutter landings, hand-off cut to subtitle)
+- Needed by: none yet (beat (b), 21.0–25.5 s)
+- Stand-in used: captions.style play + PhotoHero tiles
+- What it should do: words pop on appended at the right while the line glides left (`E.bez(.21,.99,.39,.86)` 1.5 s, then `E.bez(.21,.18,.20,.87)` 0.67 s re-centre after the last word); 6 tilted pieces land from the nearest edge on a 0.333 s metronome (0.40 s, `E.bez(.2,0,0,1)`); ≥0.7 s still; one-frame cut to the bottom subtitle (white → yellow, y 49 % → 90 % H, size ×0.77). Needs a shared `subSize` token.
+- Evidence: 1 card (x-sol-launch-1m)
+
+### 2026-10-30 · object · BadgeTick (icon with a counter badge ticking on a 0.4 s grid)
+- Needed by: none yet (beat (d), 34.5–37.5 s)
+- Stand-in used: NumberStack / StatCard count
+- What it should do: icon + red badge, hard digit swaps 7→8→15→36→52→99 at 0.20 s then every 0.40 s, no scale pop, then the icon swells to full-bleed.
+- Evidence: 1 card (x-sol-launch-1m)
+
+### 2026-10-30 · engine · WordBurstExit (statement leaves by zoom-blur, per-word split)
+- Needed by: none yet (beat (e), 4.5–5.13 s)
+- Stand-in used: moves punch + blur on the whole text block
+- What it should do: after a 0.4 s read, line scales ln-scale `E.bez(.6,0,1,.5)` ×2.75 in 0.5 s while words split (one up −0.4 ascender, one down +0.5, ±7° tilts), zoom-blur on the last 3 grid steps, then a hard cut to the next beat in one frame.
+- Evidence: 1 card (x-sol-launch-1m)
+
 ### 2026-10-30 · engine · Asset-count audit (distinct assets, returns, intros per 10s)
 - Needed by: none yet (editor note on x-sol-launch-1m: "count of assets introduced, make it a check")
 - Stand-in used: asset ledger (per-reel hero only)

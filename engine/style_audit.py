@@ -418,6 +418,12 @@ def audit(slug, video=None):
     check("Type ladder", len(ladder) <= T.get("type_steps_max", 5) and not echo,
           f"{len(ladder)} size steps {ladder}px" + (f" · echo at {echo[0][0]:.1f}s: heading {echo[0][1]!r} under caption {re.sub(r'[*_^]', '', echo[0][2])!r}" if echo else " · no heading/subtitle echo"),
           f"≤ {T.get('type_steps_max', 5)} size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)")
+    # motion vs reference (reanimate, vendored): only when the shot list declares the beats it borrows (shotlist.motionRef)
+    if json.loads((reel / "shotlist.json").read_text()).get("motionRef"):
+        import motion_check
+        mres = motion_check.check(tl["slug"])
+        check("Motion vs reference", mres["pass"], " · ".join(motion_check.line(r) for r in mres["beats"]),
+              "each motionRef beat: snap cadence ±0.08 s of the reference, ≥ 70 % of its snap rate, its still read kept (T30)")
     check("One number, one place", not dupes, f"{len(dupes)} repeat(s)" + (f", first {dupes[0][0]:.1f}s: hero {dupes[0][1]!r} + caption {re.sub(r'[*_^]', '', dupes[0][2])!r}" if dupes else " · no caption repeats an on-screen hero figure"),
           "while a hero figure shows, the caption continues after it (V10)")
 

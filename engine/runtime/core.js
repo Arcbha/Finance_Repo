@@ -11,7 +11,14 @@ const show = (el, on) => el.style.display = on ? 'block' : 'none';
 const AX = 478, AY = 860; // optical centre
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const MINUS = '−';   // minus sign for figures
-Object.assign(E, { $, clamp, lerp, P, eOut, eIO, eExpIn, eBack, css, show, AX, AY, esc });
+// a CSS cubic-bezier as a pure easing: E.bez(.22,1,.36,1)(x) — reanimate's easing.ts fits reference motion to these
+// (references/cards/<id>/motion/spec.md); solved by Newton steps on x, so it stays a pure function of t
+const bez = (x1, y1, x2, y2) => {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const fx = u => ((ax * u + bx) * u + cx) * u, dx = u => (3 * ax * u + 2 * bx) * u + cx, fy = u => ((ay * u + by) * u + cy) * u;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let u = x; for (let i = 0; i < 8; i++) { const d = dx(u); if (Math.abs(d) < 1e-6) break; u -= (fx(u) - x) / d } return fy(Math.min(1, Math.max(0, u))) };
+};
+Object.assign(E, { $, clamp, lerp, P, eOut, eIO, eExpIn, eBack, bez, css, show, AX, AY, esc });
 
 E.shot = (name, factory) => { E.shots[name] = factory };
 // list anchors (letters, digits, tags, label, values…) may come as one word or several
