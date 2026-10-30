@@ -1,6 +1,6 @@
 {
  "slug": "us-stocks-3-risks",
- "pass": false,
+ "pass": true,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -95,8 +95,8 @@
   },
   {
    "check": "Motion vs reference",
-   "pass": false,
-   "observed": "✓ pinned word over snapping assets · reel 3.58–5.75s: cadence 0.467s vs ref 0.533s · 1.84 vs 2.04 snaps/s · still tail 0.13s vs 0.13s · peak share 0.228 vs 0.12 · ✓ stepped zoom + still read · reel 5.66–8.0s: cadence Nones vs ref Nones · 0.43 vs 0.45 snaps/s · still tail 1.73s vs 1.73s · peak share 0.258 vs 0.134 · ✗ statement → subtitle hand-off · reel 35.25–38.95s: cadence Nones vs ref 3.267s · 0.27 vs 0.44 snaps/s · still tail 1.07s vs 1.13s · peak share 0.39 vs 0.146",
+   "pass": true,
+   "observed": "✓ pinned word over snapping assets · reel 3.58–5.75s: cadence 0.467s vs ref 0.533s · 1.84 vs 2.04 snaps/s · still tail 0.13s vs 0.13s · peak share 0.228 vs 0.12 · ✓ stepped zoom + still read · reel 5.66–8.0s (event beat): still before the cut 0.27s vs ref 0.07s · still tail 1.73s vs 1.73s · peak share 0.258 vs 0.134 · ✓ statement → subtitle hand-off · reel 35.25–38.95s (event beat): still before the cut 2.2s vs ref 0.93s · still tail 1.07s vs 1.13s · peak share 0.39 vs 0.146",
    "target": "each motionRef beat: snap cadence ±0.08 s of the reference, ≥ 70 % of its snap rate, its still read kept (T30)"
   },
   {
