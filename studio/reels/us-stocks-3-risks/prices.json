@@ -1,0 +1,241 @@
+{
+ "currency": "INR",
+ "series": {
+  "NIFTY50": {
+   "display": "Nifty 50",
+   "source": "NSE ind_close_all + Yahoo ^NSEI (month-end closes, 2026 YTD)",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 26129.6
+    },
+    {
+     "date": "2026-01-30",
+     "close": 25320.65
+    },
+    {
+     "date": "2026-02-27",
+     "close": 25178.65
+    },
+    {
+     "date": "2026-03-30",
+     "close": 22331.4
+    },
+    {
+     "date": "2026-04-30",
+     "close": 23997.55
+    },
+    {
+     "date": "2026-05-29",
+     "close": 23547.75
+    },
+    {
+     "date": "2026-06-30",
+     "close": 23865.75
+    },
+    {
+     "date": "2026-07-31",
+     "close": 24383.6
+    },
+    {
+     "date": "2026-08-31",
+     "close": 24080.4
+    },
+    {
+     "date": "2026-09-30",
+     "close": 22620.45
+    },
+    {
+     "date": "2026-10-30",
+     "close": 23053.1
+    }
+   ]
+  },
+  "IXIC": {
+   "display": "Nasdaq Composite",
+   "currency": "USD",
+   "role": "benchmark (unspoken)",
+   "source": "Nasdaq.com historical (COMP) + Yahoo ^IXIC; last complete US session 29 Oct 2026",
+   "points": [
+    {
+     "date": "2025-12-31",
+     "close": 23241.99
+    },
+    {
+     "date": "2026-10-29",
+     "close": 26184.72
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-31",
+   "nse": 26129.6,
+   "yahoo": 26129.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-30",
+   "nse": 25320.65,
+   "yahoo": 25320.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-27",
+   "nse": 25178.65,
+   "yahoo": 25178.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-30",
+   "nse": 22331.4,
+   "yahoo": 22331.4
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-30",
+   "nse": 23997.55,
+   "yahoo": 23997.55
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-29",
+   "nse": 23547.75,
+   "yahoo": 23547.75
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-30",
+   "nse": 23865.75,
+   "yahoo": 23865.75
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-31",
+   "nse": 24383.6,
+   "yahoo": 24383.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-31",
+   "nse": 24080.4,
+   "yahoo": 24080.4
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-30",
+   "nse": 22620.45,
+   "yahoo": 22620.45
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-30",
+   "nse": 23053.1,
+   "yahoo": 23053.1
+  },
+  {
+   "symbol": "IXIC",
+   "date": "2025-12-31",
+   "nse": 23241.99,
+   "yahoo": 23241.99,
+   "exchange": "Nasdaq.com (api.nasdaq.com COMP historical) — the listing exchange's value, not NSE"
+  },
+  {
+   "symbol": "IXIC",
+   "date": "2026-10-29",
+   "nse": 26184.72,
+   "yahoo": 26184.72,
+   "exchange": "Nasdaq.com (api.nasdaq.com COMP historical) — the listing exchange's value, not NSE"
+  }
+ ],
+ "corporateActions": [],
+ "lastTrade": {
+  "NIFTY50": "2026-10-30",
+  "IXIC": "2026-10-29"
+ },
+ "traded": {
+  "NIFTY50": true,
+  "IXIC": true
+ },
+ "figures": {
+  "nifty_ytd_pct": {
+   "value": -11.77,
+   "display": "−11.8%",
+   "basis": "close 31 Dec 2025 26,129.60 → close 30 Oct 2026 23,053.10",
+   "sources": [
+    "NSE ind_close_all_31122025.csv / ind_close_all_30102026.csv",
+    "Yahoo Finance ^NSEI daily closes",
+    "Mint 30 Oct 2026: 'fallen nearly 12% this year' (consistent)"
+   ]
+  },
+  "nasdaq_ytd_pct": {
+   "value": 12.66,
+   "display": "+12.7%",
+   "basis": "close 31 Dec 2025 → close 29 Oct 2026 (USD, price index) — benchmark only, not on screen unless the director asks",
+   "sources": [
+    "Nasdaq.com COMP historical",
+    "Yahoo Finance ^IXIC"
+   ]
+  },
+  "example_usd_gain_pct": {
+   "value": 16.67,
+   "display": "+16.7%",
+   "basis": "Mint's hypothetical: 10 Google shares $240 → $280; (280−240)/240",
+   "example": true,
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a 16.67% gain in dollar terms')",
+    "computed here from the article's inputs: (280−240)/240 = 16.67%"
+   ]
+  },
+  "example_inr_gain_pct": {
+   "value": 10.53,
+   "display": "+10.5%",
+   "basis": "Mint's hypothetical: ₹2,28,000 (10×$240×₹95) → ₹2,52,000 (10×$280×₹90); gain ₹24,000",
+   "example": true,
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a gain of ₹24,000 (10.5%)')",
+    "computed here: 24,000/2,28,000 = 10.53%"
+   ]
+  },
+  "example_invested_inr": {
+   "value": 228000,
+   "display": "₹2,28,000",
+   "example": true,
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+    "computed: 10 × 240 × 95"
+   ]
+  },
+  "example_value_inr": {
+   "value": 252000,
+   "display": "₹2,52,000",
+   "example": true,
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+    "computed: 10 × 280 × 90"
+   ]
+  },
+  "foreign_share_long_term_months": {
+   "value": 24,
+   "display": "24 MONTHS",
+   "basis": "US/foreign shares: sold within 24 months → gain added to income, taxed at slab rate; held > 24 months → 12.5% without indexation + surcharge + cess",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+    "https://aliceblueonline.com/blog/us-stocks-capital-gains-tax-india-24-month-rule (22 Oct 2026)",
+    "https://upstox.com/news/personal-finance/tax/how-are-investments-in-foreign-shares-mutual-funds-and-et-fs-taxed-a-complete-guide/article-167486 (upd. 14 May 2025)"
+   ]
+  },
+  "foreign_share_ltcg_rate_pct": {
+   "value": 12.5,
+   "display": "12.5%",
+   "basis": "not on screen, not spoken — reference only",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+    "https://aliceblueonline.com/blog/us-stocks-capital-gains-tax-india-24-month-rule",
+    "https://upstox.com/news/personal-finance/tax/how-are-investments-in-foreign-shares-mutual-funds-and-et-fs-taxed-a-complete-guide/article-167486"
+   ]
+  }
+ }
+}
