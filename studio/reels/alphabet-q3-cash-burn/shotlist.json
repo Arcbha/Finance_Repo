@@ -11,8 +11,8 @@
    "emboss"
   ],
   "cues": {
-   "4": "serif",
-   "18": "serif"
+   "15": "glass",
+   "19": "glass"
   }
  },
  "novelty": [
@@ -50,6 +50,21 @@
    "id": "rupee-sliver",
    "kind": "shot",
    "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note"
+  },
+  {
+   "id": "build-out-montage",
+   "kind": "shot",
+   "what": "kinetic beat: the word AI pinned at heading size while nine drawn pieces of the AI build-out (TPU chip, server rack, fibre bundle, cooling fan, HBM memory, power pylon, transformer, cooling tower, data-centre hall) snap in beneath it on a 0.4 s metronome, each on its own colour field, parts staggering in with one overshoot, ending on a still read"
+  },
+  {
+   "id": "caption-glass",
+   "kind": "caption",
+   "what": "hand-off subtitle: a cue lands on the cash machine's own glass in screen light at the subtitle size, word by word, tracking the glass live; the next cue drops into the band in emboss — the shot's statement and the subtitle are one line, never an echo"
+  },
+  {
+   "id": "debit-card-close",
+   "kind": "shot",
+   "what": "the loop's last move: your debit card glides into Google's cash machine, its glass asks the question, ENTER and CANCEL light on 'yes' and 'no'"
   }
  ],
  "shots": [
@@ -111,7 +126,8 @@
     "close": "figures:googl_close_29oct_usd",
     "bench": "figures:ndx_close_29oct",
     "name": "ALPHABET",
-    "benchName": "NASDAQ 100"
+    "benchName": "NASDAQ 100",
+    "logo": "assets/logo-google.svg"
    },
    "anchors": {
     "in": "word:dumped",
@@ -119,11 +135,22 @@
    }
   },
   {
+   "type": "BuildOut",
+   "props": {
+    "word": "AI",
+    "tag": "2027",
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:owns+0.73"
+   }
+  },
+  {
    "type": "AtmShares",
    "props": {
     "buy": "BUYBACKS",
     "stamp": "ZERO",
-    "sell": "NEW SHARES"
+    "sell": ""
    },
    "anchors": {
     "in": "word:so",
@@ -134,32 +161,22 @@
   },
   {
    "type": "QuoteScreen",
-   "props": {
-    "role": "INVESTORPLACE",
-    "name": "LUKE LANGO",
-    "quote": [
-     "“…SHAREHOLDERS’",
-     "MONEY…”"
-    ]
-   },
+   "props": {},
    "anchors": {
     "in": "word:InvestorPlace",
-    "name": "word:Luke",
-    "clear": "word:instead-0.05",
-    "quote": "word:instead+0.05"
+    "quote": "word:with",
+    "cash": "word:instead"
    }
   },
   {
    "type": "RupeeNote",
    "props": {
-    "head": "YOUR FUND",
     "share": "figures:rupees_of_every_100",
     "per": "figures:per_100",
     "of": "OF EVERY"
    },
    "anchors": {
     "in": "word:If",
-    "head": "word:you",
     "light": "word:India",
     "tear": "word:you're"
    }
@@ -167,15 +184,14 @@
   {
    "type": "AtmNight",
    "props": {
-    "mode": "close",
-    "answer": [
-     "SHAREHOLDERS.",
-     "YOU'RE ONE."
-    ]
+    "mode": "close"
    },
    "anchors": {
     "in": "word:shareholders+0.25",
-    "answer": "word:Would"
+    "card": "word:Would-0.3",
+    "comment": "word:Comment",
+    "yes": "word:yes",
+    "no": "word:no"
    }
   },
   {
@@ -218,13 +234,12 @@
   },
   {
    "kind": "full",
-   "at": "word:but#2-0.25",
-   "out": "word:so#2",
+   "at": "word:Lango-0.1",
+   "out": "word:with-0.12",
    "images": [
     "assets/photo-new-albany-aerial.jpg"
    ],
-   "tone": "color",
-   "name": "2027"
+   "tone": "color"
   }
  ],
  "moves": [

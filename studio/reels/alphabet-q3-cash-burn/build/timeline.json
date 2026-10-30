@@ -176,13 +176,11 @@
   },
   {
    "kind": "step",
-   "at": 24.85,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "at": 23.997,
+   "amt": 0,
+   "lvl": 0,
    "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
+   "ease": 0.45
   },
   {
    "kind": "whip",
@@ -328,20 +326,20 @@
   {
    "kind": "full",
    "at": [
-    24.6
+    34.743
    ],
-   "out": 28.363,
+   "out": 36.941,
    "images": [
     "assets/photo-new-albany-aerial.jpg"
    ],
-   "tone": "color",
-   "name": "2027"
+   "tone": "color"
   }
  ],
  "localShots": [
   "AtmNight",
   "AtmShares",
   "AtmYears",
+  "BuildOut",
   "PriceCliff",
   "QuoteScreen",
   "RupeeNote"
@@ -352,6 +350,7 @@
   "AtmNight",
   "AtmShares",
   "AtmYears",
+  "BuildOut",
   "PriceCliff",
   "QuoteScreen",
   "RupeeNote"
@@ -392,6 +391,21 @@
    "id": "rupee-sliver",
    "kind": "shot",
    "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note"
+  },
+  {
+   "id": "build-out-montage",
+   "kind": "shot",
+   "what": "kinetic beat: the word AI pinned at heading size while nine drawn pieces of the AI build-out (TPU chip, server rack, fibre bundle, cooling fan, HBM memory, power pylon, transformer, cooling tower, data-centre hall) snap in beneath it on a 0.4 s metronome, each on its own colour field, parts staggering in with one overshoot, ending on a still read"
+  },
+  {
+   "id": "caption-glass",
+   "kind": "caption",
+   "what": "hand-off subtitle: a cue lands on the cash machine's own glass in screen light at the subtitle size, word by word, tracking the glass live; the next cue drops into the band in emboss — the shot's statement and the subtitle are one line, never an echo"
+  },
+  {
+   "id": "debit-card-close",
+   "kind": "shot",
+   "what": "the loop's last move: your debit card glides into Google's cash machine, its glass asks the question, ENTER and CANCEL light on 'yes' and 'no'"
   }
  ],
  "signature": "AtmNight",
@@ -508,11 +522,24 @@
      "pts": -410.65
     },
     "name": "ALPHABET",
-    "benchName": "NASDAQ 100"
+    "benchName": "NASDAQ 100",
+    "logo": "assets/logo-google.svg"
    },
    "at": {
     "in": 20.99,
     "name": 21.448
+   }
+  },
+  {
+   "type": "BuildOut",
+   "in": null,
+   "props": {
+    "word": "AI",
+    "tag": "2027",
+    "kinetic": true
+   },
+   "at": {
+    "in": 23.997
    }
   },
   {
@@ -521,7 +548,7 @@
    "props": {
     "buy": "BUYBACKS",
     "stamp": "ZERO",
-    "sell": "NEW SHARES"
+    "sell": ""
    },
    "at": {
     "in": 28.363,
@@ -533,26 +560,17 @@
   {
    "type": "QuoteScreen",
    "in": null,
-   "props": {
-    "role": "INVESTORPLACE",
-    "name": "LUKE LANGO",
-    "quote": [
-     "“…SHAREHOLDERS’",
-     "MONEY…”"
-    ]
-   },
+   "props": {},
    "at": {
     "in": 33.072,
-    "name": 34.518,
-    "clear": 38.584,
-    "quote": 38.684
+    "quote": 37.061,
+    "cash": 38.634
    }
   },
   {
    "type": "RupeeNote",
    "in": null,
    "props": {
-    "head": "YOUR FUND",
     "share": {
      "value": 6,
      "sources": [
@@ -572,7 +590,6 @@
    },
    "at": {
     "in": 40.894,
-    "head": 41.086,
     "light": 43.151,
     "tear": 43.963
    }
@@ -581,15 +598,14 @@
    "type": "AtmNight",
    "in": null,
    "props": {
-    "mode": "close",
-    "answer": [
-     "SHAREHOLDERS.",
-     "YOU'RE ONE."
-    ]
+    "mode": "close"
    },
    "at": {
     "in": 45.448,
-    "answer": 46.853
+    "card": 46.553,
+    "comment": 48.946,
+    "yes": 49.47,
+    "no": 49.922
    }
   },
   {
@@ -814,7 +830,7 @@
      "at": 11.748
     }
    ],
-   "style": "serif"
+   "style": "emboss"
   },
   {
    "in": 12.723,
@@ -1238,7 +1254,7 @@
      "at": 37.386
     }
    ],
-   "style": "emboss"
+   "style": "glass"
   },
   {
    "in": 38.634,
@@ -1376,7 +1392,7 @@
      "at": 44.806
     }
    ],
-   "style": "serif"
+   "style": "emboss"
   },
   {
    "in": 46.853,
@@ -1414,7 +1430,7 @@
      "at": 47.829
     }
    ],
-   "style": "emboss"
+   "style": "glass"
   },
   {
    "in": 48.946,

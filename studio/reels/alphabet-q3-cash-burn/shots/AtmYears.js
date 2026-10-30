@@ -15,25 +15,32 @@ E.shot('AtmYears', ctx => {
   const nP = pays.length, eat = pays.map((_, k) => at.did + (nP - 1 - k) * 0.24);           // the pile goes back in, top first
   const extra = []; for (let a = eat[0] + 0.2; a < N + 0.6; a += 0.3) extra.push(a);             // then more, from the dark
   const heroTxt = (p.hero.value < 0 ? '−' : '') + '$' + Math.abs(p.hero.value).toFixed(1);
-  let atm, head, year, q2, hero, pile = [], ext = [], jerk;
+  let atm, head, year, q2, hero, rcpt, pile = [], ext = [], jerk;
   const pileXY = k => [M.cx + (h(k + 50) - .5) * 26, M.trayY - 14 - k * 7];
   return {
     win: [T, N + 0.45],
     keys: [[T, 478, 880, 1.0], [N, 478, 820, 1.08]],
-    events: [T, at.fcf, at.fcf + 0.26, ...pays.filter((_, k) => k % 3 === 1).map(a => a + 0.6), at.zero, at.but, at.but + 0.4, at.did, ...eat.filter((_, k) => k % 3 === 0), ...extra.filter((_, k) => k % 4 === 0), at.deeper].filter(x => x >= T && x < N),
+    events: [T, at.fcf, at.fcf + 0.26, ...pays.filter((_, k) => k % 3 === 1).map(a => a + 0.6), at.zero, at.zero + 0.5, at.but, at.but + 0.4, at.did, ...eat.filter((_, k) => k % 3 === 0), ...extra.filter((_, k) => k % 4 === 0), at.deeper].filter(x => x >= T && x < N),
     build() {
       atm = E.atmKit(); cam.append(atm.el);
       pays.forEach(() => { const n = E.note(); atm.notes.append(n); pile.push(n) });
       extra.forEach(() => { const n = E.note(); atm.notes.append(n); ext.push(n) });
       jerk = E.note(); atm.notes.append(jerk);
-      head = E.scrText(`<div style="font-size:34px;letter-spacing:.16em">${esc(p.term)}</div><div class="yr" style="margin-top:12px;font-size:118px;letter-spacing:-.01em">${y0}</div>`, 34);
+      head = E.scrText(`<div style="font-size:${E.TY.tag}px;letter-spacing:.16em">${esc(p.term)}</div><div class="yr" style="margin-top:14px;font-size:${E.TY.head}px;letter-spacing:-.01em">${y0}</div>`, E.TY.tag);
       year = head.querySelector('.yr');
-      q2 = E.scrText(esc(p.q2), 52, 'letter-spacing:.06em;color:var(--lossHi);text-shadow:0 0 18px rgba(var(--lossRGB),.9)');
+      q2 = E.scrText(esc(p.q2), E.TY.sub, 'letter-spacing:.06em;color:var(--lossHi);text-shadow:0 0 18px rgba(var(--lossRGB),.9)');
       atm.scr.append(head, q2);
       hero = E.el(`<div class="abs" style="left:${M.cx - 360}px;top:560px;width:720px;text-align:center;pointer-events:none">
-        <div class="d" style="font-weight:650;font-size:176px;line-height:1;letter-spacing:-.03em;color:var(--lossHi);text-shadow:0 0 40px rgba(var(--lossRGB),.9),0 6px 30px rgba(0,0,0,.8)">${heroTxt}</div>
-        <div style="margin-top:6px;font-weight:650;font-size:58px;letter-spacing:.12em;color:var(--lossHi);text-shadow:0 0 24px rgba(var(--lossRGB),.8)">BILLION</div></div>`);
+        <div class="d" style="font-weight:650;font-size:${E.TY.hero}px;line-height:1;letter-spacing:-.03em;color:var(--lossHi);text-shadow:0 0 40px rgba(var(--lossRGB),.9),0 6px 30px rgba(0,0,0,.8)">${heroTxt}</div>
+        <div style="margin-top:6px;font-weight:650;font-size:${E.TY.sub}px;letter-spacing:.12em;color:var(--lossHi);text-shadow:0 0 24px rgba(var(--lossRGB),.8)">BILLION</div></div>`);
       cam.append(hero);
+      // the receipt: on 'zero' the machine prints a slip (printed rows, no words) — 22 years above the line; on 'did' its
+      // last row prints red
+      rcpt = E.el(`<div class="abs" data-asset="receipt" style="left:572px;top:984px;width:112px;height:190px;overflow:hidden;transform-origin:50% 0">
+        <div class="abs pap" style="left:0;top:0;width:112px;height:190px;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 12px,rgba(40,50,60,.38) 12px 15px,rgba(0,0,0,0) 15px 22px),linear-gradient(180deg,#f7f8f3,#dfe3da);box-shadow:0 10px 22px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% 96%,90% 100%,80% 96%,70% 100%,60% 96%,50% 100%,40% 96%,30% 100%,20% 96%,10% 100%,0 96%)">
+          <div class="abs" style="left:14px;top:20px;width:30px;height:30px;border-radius:50%;background:rgba(var(--gainRGB),.85)"></div>
+          <div class="abs rr" style="left:10px;top:150px;width:92px;height:14px;border-radius:2px;background:var(--lossHi);opacity:0"></div></div></div>`);
+      atm.notes.append(rcpt);
     },
     render(t) {
       const en = eOut(P(t, T, T + 0.3)), ex = P(t, N, N + 0.45);
@@ -74,8 +81,11 @@ E.shot('AtmYears', ctx => {
       const flick = t > at.but && t < at.did ? (Math.sin(t * 47) > -.2 ? 1 : .2) : 1;
       E.blurIn(head, t, at.fcf, .32, 0); head.style.opacity = String(+head.style.opacity * flick * (1 - P(t, at.did - 0.12, at.did)));
       E.blurIn(q2, t, at.did + 0.05, .3, 0); q2.style.opacity = String(+q2.style.opacity * (1 - P(t, at.deeper - 0.3, at.deeper - 0.1)));
+      const rl = eOut(P(t, at.zero - 0.08, at.zero + 0.55));
+      css(rcpt, { opacity: t >= at.zero - 0.08 ? 1 : 0, clipPath: `inset(0 0 ${(1 - rl) * 100}% 0)`, transform: `rotate(${2.5 * rl + .6 * Math.sin(t * 1.3)}deg)` });
+      rcpt.querySelector('.rr').style.opacity = String(eOut(P(t, at.did, at.did + 0.25)));
       const hk = eOut(P(t, at.deeper, at.deeper + 0.34));
-      css(hero, { opacity: hk, filter: `blur(${(1 - hk) * 14}px)`, transform: `scale(${lerp(1.22, 1, hk)})` });
+      css(hero, { opacity: hk, filter: `blur(${(1 - hk) * 14}px)`, transform: `scale(${lerp(1.06, 1, hk)})` });
     },
   };
 });

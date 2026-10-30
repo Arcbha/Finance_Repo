@@ -12,6 +12,8 @@
   const mix = (a, b, k) => a.map((v, i) => Math.round(lerp(v, b[i], k)));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   E.kh = hash;
+  // T29 type ladder — the only four sizes in the reel (CSS px): hero · heading · subtitle size · tag
+  E.TY = { hero: 150, head: 84, sub: 52, tag: 28 };
 
   // ------------------------------------------------------------------ background: monsoon kerb
   E.background('monsoon-kerb', {
@@ -73,10 +75,9 @@
   E.capStyle('emboss', {
     build(c, i, el) {
       const toks = c.words, right = i % 2 === 1, chars = toks.map(w => w.t).join(' ').length;
-      let fs = 88;
-      while (fs > 46 && Math.ceil(chars * .7 * fs / 780) * fs * 1.04 > 232) fs -= 2;
+      const fs = E.TY.sub;   // one subtitle size (T29): the line wraps, it never shrinks or grows
       el.innerHTML = `<div style="position:absolute;${right ? 'right:0;text-align:right' : 'left:0;text-align:left'};bottom:22px;width:817px;line-height:1.02;letter-spacing:.02em;font-weight:600;text-transform:uppercase">${toks.map(w =>
-        `<span class="w eb" style="position:relative;display:inline-block;white-space:pre;font-size:${w.k ? Math.round(fs * 1.1) : fs}px"><span class="ink" style="position:relative;display:inline-block">${esc(w.t)}</span>${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
+        `<span class="w eb" style="position:relative;display:inline-block;white-space:pre;font-size:${fs}px"><span class="ink" style="position:relative;display:inline-block">${esc(w.t)}</span>${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
       const inks = [...el.querySelectorAll('.eb .ink')];
       return (t, { out }) => {
         inks.forEach((ink, j) => {
@@ -98,10 +99,39 @@
     },
   });
 
+  // ------------------------------------------------------------------ hand-off subtitle: the cue lands on the machine's glass
+  // T29 hand-off: a statement inside the shot, at the subtitle size, building word by word in screen light on the glass
+  // the shot marks with data-glass (QuoteScreen's macro, AtmNight close's screen); the next cue drops into the band in
+  // emboss. It is the caption itself, so the same words are never on screen twice. Position follows the glass live.
+  const opac = n => { let o = 1; for (let k = n; k && k.nodeType === 1; k = k.parentElement) { const cs = getComputedStyle(k); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= parseFloat(cs.opacity || 1) } return o };
+  E.capStyle('glass', {
+    build(c, i, el) {
+      const toks = c.words;
+      el.innerHTML = `<div class="gbox" style="position:absolute;left:0;top:0;width:600px;height:200px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;text-align:center;line-height:1.08;letter-spacing:.02em;font-weight:600;text-transform:uppercase;font-size:${E.TY.sub}px">${toks.map(w =>
+        `<span class="gw" style="display:inline-block;white-space:pre">${esc(w.t)}${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
+      const box = el.querySelector('.gbox'), ws = [...el.querySelectorAll('.gw')];
+      return (t, { out }) => {
+        let tg = null, best = .05;
+        document.querySelectorAll('[data-glass]').forEach(n => { const r = n.getBoundingClientRect(), o = r.width > 20 ? opac(n) : 0; if (o > best) { best = o; tg = n } });
+        if (tg) {
+          const re = el.getBoundingClientRect(), rt = tg.getBoundingClientRect(), sc = el.offsetWidth ? re.width / el.offsetWidth : 1;
+          css(box, { left: (rt.left - re.left) / sc + 'px', top: (rt.top - re.top) / sc + 'px', width: rt.width / sc + 'px', height: rt.height / sc + 'px' });
+        }
+        ws.forEach((n, j) => {
+          const w = toks[j], k = eOut(P(t, w.at - 0.04, w.at + 0.22)), on = t >= w.at - 0.04;
+          css(n, { opacity: on ? k : 0, transform: `scale(${lerp(1.08, 1, k)})`, filter: `blur(${(1 - k) * 4}px)`,
+            color: w.k ? '#ffffff' : 'var(--accentHi)',
+            textShadow: w.k ? '0 0 22px rgba(var(--accentRGB),1),0 0 4px rgba(255,255,255,.9)' : '0 0 18px rgba(var(--accentRGB),.85),0 0 2px rgba(var(--accentRGB),1)' });
+        });
+        el.style.opacity = String((1 - (out || 0)) * (tg ? 1 : 0));
+      };
+    },
+  });
+
   // ------------------------------------------------------------------ the ₹100 note as an object
   // the ₹ printed on the note is part of the picture (an image, not shot text: it never counts as a word on screen)
   const RUPEE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 56 70"><path d="M8 8h40M8 22h40M18 8c22 0 22 28 0 28H10l30 30" fill="none" stroke="rgba(70,40,120,.72)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-  E.note = (extra = '') => E.el(`<div class="abs" style="left:0;top:0;width:300px;height:140px;border-radius:6px;transform-origin:50% 50%;${extra}
+  E.note = (extra = '') => E.el(`<div class="abs" data-asset="rupee-note" style="left:0;top:0;width:300px;height:140px;border-radius:6px;transform-origin:50% 50%;${extra}
       background:radial-gradient(60px 54px at 78% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),repeating-radial-gradient(circle at 30% 50%,rgba(90,60,140,.0) 0 6px,rgba(90,60,140,.16) 6px 7px),linear-gradient(135deg,#c7b5e6,#a58fd0 45%,#bfa9e2 70%,#9a83c6);
       box-shadow:inset 0 0 0 5px rgba(255,255,255,.35),inset 0 0 0 7px rgba(90,60,140,.35),0 10px 26px rgba(0,0,0,.55)">
       <div class="abs" style="left:186px;top:0;width:5px;height:140px;background:linear-gradient(180deg,rgba(40,140,120,.8),rgba(40,90,170,.8))"></div>
@@ -118,7 +148,7 @@
   E.gMark = size => `<svg width="${size}" height="${size}" viewBox="0 0 48 48"><path fill="${G4[1]}" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="${G4[0]}" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="${G4[2]}" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="${G4[3]}" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
   E.G4 = G4;
   E.atmKit = () => {
-    const el = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    const el = E.el(`<div class="abs" data-asset="atm" style="left:0;top:0;width:1080px;height:1920px">
       <div class="abs warm" style="left:-200px;top:-200px;width:1480px;height:2320px;opacity:0"></div>
       <div class="abs" style="left:128px;top:250px;width:700px;height:1400px;border-radius:44px 44px 0 0;background:linear-gradient(90deg,#07090c,#1a1f26 12%,#0d1015 50%,#1a1f26 88%,#07090c);box-shadow:0 0 0 6px rgba(255,255,255,.04),0 40px 90px rgba(0,0,0,.8)"></div>
       <div class="abs lamp" style="left:168px;top:262px;width:620px;height:22px;border-radius:11px;background:linear-gradient(180deg,#f4fbff,#bfe6ff);box-shadow:0 0 40px rgba(200,235,255,.9),0 0 120px rgba(200,235,255,.5)"></div>
@@ -146,7 +176,7 @@
       <div class="abs" style="left:208px;top:${M.trayY - 10}px;width:540px;height:44px;border-radius:6px;background:linear-gradient(180deg,#7a838e,#3a4048 40%,#15181c);box-shadow:0 18px 30px rgba(0,0,0,.7)"></div>
       <div class="abs warm2" style="left:128px;top:250px;width:700px;height:1310px;border-radius:44px 44px 0 0;mix-blend-mode:soft-light;opacity:0;background:linear-gradient(180deg,rgba(255,196,110,.95),rgba(255,140,60,.7))"></div>
       <div class="abs notes" style="left:0;top:0;width:1080px;height:1920px"></div>
-      <div class="abs shutter" style="left:${M.slotX0 - 8}px;top:1068px;width:${M.slotX1 - M.slotX0 + 16}px;height:44px;border-radius:6px;background:repeating-linear-gradient(180deg,#a7b0ba 0 6px,#6b737d 6px 9px);box-shadow:0 6px 14px rgba(0,0,0,.7);transform-origin:50% 0;opacity:0"></div>
+      <div class="abs shutter" data-asset="shutter" style="left:${M.slotX0 - 8}px;top:1068px;width:${M.slotX1 - M.slotX0 + 16}px;height:44px;border-radius:6px;background:repeating-linear-gradient(180deg,#a7b0ba 0 6px,#6b737d 6px 9px);box-shadow:0 6px 14px rgba(0,0,0,.7);transform-origin:50% 0;opacity:0"></div>
     </div>`);
     const q = s => el.querySelector(s);
     const warm = q('.warm'), warm2 = q('.warm2'), scrbg = q('.scrbg'), refl = q('.refl'), lip = q('.lip'), glow = q('.slotglow'), halo = q('.halo'), cardled = q('.cardled'), shutter = q('.shutter');

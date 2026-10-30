@@ -13,6 +13,12 @@ Format:
 ```
 
 ## Open
+### 2026-10-30 · engine · Asset-count audit (distinct assets, returns, intros per 10s)
+- Needed by: none yet (editor note on x-sol-launch-1m: "count of assets introduced, make it a check")
+- Stand-in used: asset ledger (per-reel hero only)
+- What it should do: style-audit counts distinct asset ids per compiled timeline (photo, logo, UI card, icon, object), new introductions per 10s window and re-entries of an earlier id (same `ref`, may be recoloured/morphed). Reference: ~47 distinct, 11 new/10s in the first 21s falling to 1.4/10s, ~7 returns concentrated after 60% of runtime. Report only; gate thresholds set by /consolidate after more cards.
+- Evidence: 1 card (x-sol-launch-1m)
+
 ### 2026-10-19 · shot · SplitFigure `chips` up to 12 (a lot that splits into its shares)
 - Needed by: jio-ipo-mix (context, "One lot: 12 shares, ₹13,428")
 - Stand-in used: NumberStack (LOT + MIN_BID rows)

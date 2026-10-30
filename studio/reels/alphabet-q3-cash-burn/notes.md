@@ -100,6 +100,47 @@
 - Nasdaq 100 weight is Motilal Oswal's NSE ETF (MON100) portfolio on 30 Sep 2026; other Indian Nasdaq 100 FoFs track the same index (QQQ 5.69% cross-check) — "about ₹6" holds for both.
 - Length runs ~52 s estimated, above the 35–45 s sweet spot but inside 30–60 s; the end beat's tail adds ~2 s.
 
+# Director v4 — kinetic rebuild (Phase B visual, estimated timings, 2026-10-30; T27–T29 on top of v3)
+- **Angle / idea / signature unchanged:** the machine that always paid Google's shareholders now eats their money; one object (the Google cash machine in the monsoon night); `AtmNight` opens and closes the loop. v4 adds a kinetic AI beat, 26 tagged assets, one repeatable ₹ note and a four-size type ladder with subtitle hand-offs.
+
+## Asset list (T27 — written before the build; 26 distinct for 51.8 s, a new one at most every 4.6 s)
+| # | asset (`data-asset` / file) | first in (s) | where |
+|---|---|---|---|
+| 1 | atm | 0.0 | AtmNight open (returns in AtmYears, AtmShares, close) |
+| 2 | rupee-note (repeatable) | 0.0 | swallowed at frame 0 |
+| 3 | photo-google-ipo-2004.jpg | 3.7 | B-roll |
+| 4 | photo-mayes-aisle.jpg | 7.4 | B-roll |
+| 5 | receipt | 11.7 | AtmYears: the machine prints a slip on 'zero'; its last row prints red on 'did' |
+| 6 | photo-council-bluffs-hall.jpg | 14.7 | B-roll |
+| 7 | headline-red.png | 19.2 | HeadlineProof |
+| 8 | price-ridge | 21.0 | PriceCliff |
+| 9 | logo-google.svg | 21.5 | PriceCliff (the wordmark names the stock; the subtitle says "Alphabet") |
+| 10–18 | tpu-chip · server-rack · fibre-bundle · cooling-fan · hbm-memory · power-pylon · transformer · cooling-tower · data-centre | 24.0–27.2 | BuildOut (kinetic), one every 0.4 s |
+| 19 | shutter | 28.8 | AtmShares |
+| 20 | share-certificate | 31.7 | AtmShares |
+| 21 | lcd-glass | 33.1 | QuoteScreen |
+| 22 | quote-mark | 33.2 | QuoteScreen (drawn, not a glyph) |
+| 23 | photo-new-albany-aerial.jpg | 34.7 | B-roll (moved from the 2027 line to "Lango calls that paying for AI") |
+| 24 | cash-cassette | 38.6 | QuoteScreen: "instead of its own cash" — the machine's own cassette slides out, empty |
+| 25 | rupee-sliver | 43.2 | RupeeNote: the 6 % lights in Google's colours and becomes its own object |
+| 26 | debit-card | 46.6 | AtmNight close: your card glides into the reader |
+| 27 | yes-no-keys | 49.0 | AtmNight close: ENTER / CANCEL light on 'yes' / 'no' |
+
+## Kinetic beat (T28)
+- `BuildOut` 24.0–28.4 s, `props.kinetic: true`: "AI" pinned at heading size (+ tag "2027") never moves; nine drawn pieces of the AI build-out snap in beneath it every 0.4 s, each on its own colour field, parts staggering 0.07 s with E.eBack; the data-centre hall holds 27.2–28.4 s as the still read. Snap cuts only inside it; it enters and leaves by focus pull (whip on 'so' into AtmShares).
+- Replaces the v3 B-roll on the 2027 line (New Albany moved to the Lango line, B-roll stays 4 photos).
+
+## Repeatable asset (T28): the ₹100 note, one name (`rupee-note`), five states
+1. frame 0: swallowed by the slot · 2. AtmYears: paid out, piles on the tray, pulled back in · 3. AtmShares: flows back in while certificates print out · 4. RupeeNote: your ₹100 under a lamp, its 6 % torn off in Google's colours · 5. close: notes ride the tray and each sliver is swallowed.
+
+## Type ladder (T29) — four sizes, `E.TY` in shots/0-kit.js
+- hero 150 (−$9.1, −12.6 %, ₹6) · heading 84 ("AI", year roll, ZERO stamp) · subtitle 52 (every caption, fixed — the emboss style no longer resizes; WHO PAYS?, BUYBACKS, BILLION, OF EVERY ₹100, APR–JUN 2026) · tag 28 (FREE CASH FLOW, 2027, NASDAQ 100 −1.4 %).
+- Hand-offs: frame 0 the glass asks WHO PAYS? at the subtitle size, the subtitle carries the hook; cue 15 ("with shareholders' money") lands ON the QuoteScreen glass word by word and cue 16 drops into the band; cue 19 ("Would you fund Google's AI?") lands on the closing machine's glass after your card goes in, cue 20 drops into the band. New capStyle `glass` (the caption itself tracks the glass, so the words are never on screen twice).
+- Echoes removed: "NEW SHARES" (AtmShares), "ALPHABET" (now the wordmark), "INVESTORPLACE / LUKE LANGO" name card, "YOUR FUND" (RupeeNote), "SHAREHOLDERS. YOU'RE ONE." (close; the picture answers: your money, your card).
+- Serif accent cues dropped (one subtitle size reel-wide).
+- Result (render 2, estimated timings): style audit PASS — 27 assets (longest wait 4.6 s), kinetic 10 snaps in 4.4 s (7 cuts inside the beat, 0 outside), type ladder 4 steps [29, 52, 87, 154] px with no echo, B-roll 21 %, mean motion 2.97. Render 1 failed only Type ladder (5 steps: heroes at 180 split from a ~139 px engine step); heroes went to 150.
+- Not done: India B-roll for "If you own a Nasdaq 100 fund from India" (Outlook/BusinessToday Mumbai monsoon photos are ≤ 1024 px; Unsplash/Pexels search blocked). Critic minor 1 (close slivers) partly: slivers light earlier and brighter; the debit card now carries the payoff.
+
 # Director v3 — Phase B (visual, estimated timings, 2026-10-30; T23–T26, V10, V11)
 - **Angle:** the machine that always paid Google's shareholders now eats their money — and an Indian Nasdaq 100 SIP is feeding it.
 - **Visual idea:** one object, no diagrams: a street cash machine wearing Google's "G" in the rain (theme noir, own ground `monsoon-kerb`). Its slot only pays out or swallows: direction, never size; every heading is on its own screen.

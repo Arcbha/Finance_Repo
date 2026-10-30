@@ -43,7 +43,22 @@ show it with `E.figAny(v, k)` (k = 0..1 count-up). Never type a number into a sh
 - Anchors land on spoken words; figures land at the end of their spoken figure.
 - Safe zone: content inside x 70–887, y 250–1500 (captions own 1236–1500 in play mode, ~1320–1450 in plain).
 - Figures never scramble; counters/clocks never change inside a `fast` (motion-blurred) window — blur averages sub-frames and doubles the digits (PLAYBOOK T7).
-- One hero per frame; text ≥ 20 px; no hard cuts — scenes hand over by focus pull, morph, sweep, wipe or whip.
+- One hero per frame; text ≥ 20 px; no hard cuts between beats — scenes hand over by focus pull, morph, sweep, wipe or whip.
+  Inside a **kinetic beat** (`props.kinetic: true` on the shot) assets may snap-cut (audit "Hard cuts" ignores cuts there).
+
+## Kinetic beats, assets, type ladder (T27–T29 — reference card x-sol-launch-1m; audit checks all three)
+- **Tag every drawn asset** `data-asset="<name>"` on its root element (`<div data-asset="rupee-note">`); `<img>` counts by file
+  name. Same name = same asset: a returning asset keeps its name. Specks/glyph-size elements (< 3000 px²) don't count.
+- **Asset count (T27):** ≥ 1 distinct asset per 3.5 s of runtime (min 12) and never > 5 s without a new one. Reference:
+  ~47 in 104 s, 11 per 10 s in the opening. Assets = photos, logos, drawn objects (a note, a badge, an ATM, a chip), headline crops.
+- **Kinetic beat (T28):** one fixed anchor (a pinned word in the heading size, or an object) while 4–8 assets snap beneath it
+  on a ~0.5 s metronome (`props.kinetic: true`); end on a 1–3 s still read. Plus **one repeatable asset** that returns ≥ 3×
+  and changes state each time (the reference's mail badge ticks 6 → 99; a pile grows; it recolours into the payoff).
+  Kinetic = snap + overshoot ease + stagger (E.eBack, offsets of 0.06–0.1 s), never a jittery camera.
+- **Type ladder (T29):** ≤ 4 sizes in the whole reel — hero (≈ 180–220 px), heading (≈ 70–90 px), subtitle size (the
+  caption's own size), tag (≈ 24–30 px). Reference ratio 5.5 : 2.2 : 1. A statement in the shot is set at the **subtitle size**
+  and hands off: the sentence builds word by word in the shot, then the next words continue as the subtitle — never the same
+  words in both at once (audit "Type ladder" fails an echo). Type may become the asset (a letter turns into the logo/object).
 
 ## The bar (what the critic asks)
 Would someone stop scrolling for this frame? Is it a new idea, or the last reel re-skinned? Does the motion carry

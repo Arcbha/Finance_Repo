@@ -72,6 +72,20 @@ SCAN = """() => {
 }"""
 
 
+# visual assets on screen (asset count + kinetic snaps, editor 2026-10-30 on the Sol launch reference): every visible <img> by
+# file name, plus every element a shot tags data-asset="<name>" (drawn objects: a ₹ note, a mail badge, an ATM)
+ASCAN = """() => {
+  const vis = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return 0; o *= +s.opacity; } return o; };
+  const out = new Set();
+  for (const el of document.querySelectorAll('img, [data-asset]')) {
+    if (vis(el) < 0.35) continue;
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.right < 0 || r.left > 1080 || r.bottom < 0 || r.top > 1920) continue;
+    if (r.width * r.height < 3000) continue;                       // specks and glyph-size icons are texture, not an asset
+    out.add(el.dataset.asset || (el.getAttribute('src') || '').split('/').pop().split('?')[0]);
+  }
+  return [...out].filter(Boolean);
+}"""
 TSCAN = """() => {                         // shot text only: no captions, ghost words or B-roll name tags
   const out = [];
   const vis = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
@@ -109,10 +123,11 @@ async def dom_scan(reel, times, figure_checks, dense=()):
         for t in times:
             await pg.evaluate(f"window.render({t})")
             frames[round(t, 2)] = await pg.evaluate(SCAN)
-        reads = {}
+        reads, assets = {}, {}
         for t in dense:
             await pg.evaluate(f"window.render({t})")
             reads[round(t, 2)] = await pg.evaluate(TSCAN)
+            assets[round(t, 2)] = await pg.evaluate(ASCAN)
         figs = []
         for fc in figure_checks:
             await pg.evaluate(f"window.render({fc['t'] + 0.15})")
@@ -120,7 +135,7 @@ async def dom_scan(reel, times, figure_checks, dense=()):
             fc["screen"] = next((x for x in texts if fc["digits"] in x.replace(",", "")), None)
             figs.append(fc)
         await b.close()
-    return events, frames, figs, reads
+    return events, frames, figs, reads, assets
 
 
 # ------------------------------------------------------------------ figures
@@ -225,7 +240,7 @@ def audit(slug, video=None):
     figs = figure_checks(tl)
     times = sorted(set([round(x * 0.5, 2) for x in range(int(tl["duration"] * 2))]))
     dense = [round(x * 0.1, 2) for x in range(int(tl["duration"] * 10))]
-    events, frames, figs, reads = asyncio.run(dom_scan(reel, times, figs, dense))
+    events, frames, figs, reads, assets = asyncio.run(dom_scan(reel, times, figs, dense))
 
     rows, ok = [], True
 
@@ -238,7 +253,14 @@ def audit(slug, video=None):
     check("Direction reversals", m["direction_reversals_per_s"] <= T["direction_reversals_per_s_max"], f"{m['direction_reversals_per_s']}/s", f"≤ {T['direction_reversals_per_s_max']}/s (golden {T['golden']['direction_reversals_per_s']})")
     lo, hi = T["mean_motion_range"]
     check("Mean frame-to-frame motion", lo <= m["mean_motion"] <= hi, m["mean_motion"], f"{lo}–{hi} (golden {T['golden']['mean_motion']})")
-    check("Hard cuts", m["hard_cuts"] <= T["hard_cuts"], f"{m['hard_cuts']}{' at ' + ', '.join(map(str, m['cut_times_s'])) if m['hard_cuts'] else ''}", str(T["hard_cuts"]))
+    # kinetic beats (props.kinetic): a montage that snaps assets under one fixed anchor (Sol launch reference) may cut; the
+    # seams between beats stay smooth — a hard cut outside a kinetic beat still fails
+    kin = [(x["at"]["in"], (tl["shots"][i + 1]["at"]["in"] if i + 1 < len(tl["shots"]) else tl["duration"]))
+           for i, x in enumerate(tl["shots"]) if (x.get("props") or {}).get("kinetic")]
+    in_kin = lambda c: any(a - 0.05 <= c <= b + 0.05 for a, b in kin)
+    stray = [c for c in m["cut_times_s"] if not in_kin(c)]
+    check("Hard cuts", len(stray) <= T["hard_cuts"], f"{len(stray)}{' at ' + ', '.join(map(str, stray)) if stray else ''}" + (f" · {m['hard_cuts'] - len(stray)} inside kinetic beats" if m["hard_cuts"] - len(stray) else ""),
+          f"{T['hard_cuts']} outside kinetic beats")
     end = next((s["at"]["in"] for s in tl["shots"] if s["type"] == "EndBrand"), tl["voiceEnd"])
     # subtitle play: an emphasised word landing large (serif) is a content event; plain caption words are not
     keys = [w["at"] for c in tl["captions"] for w in c.get("words", []) if tl.get("captionStyle") == "play" and w.get("k") and not any(ch.isdigit() for ch in w["t"])]
@@ -348,6 +370,54 @@ def audit(slug, video=None):
         prev_over = over
     check("On-screen words", not wover, f"max {wmax[0]} at {wmax[1]:.1f}s" + (f" · {len(wover)} sample(s) over, first {wover[0][0]:.1f}s: {wover[0][2]}" if wover else ""),
           f"≤ {budget} shot-text words at once, captions excluded (T23)")
+    # ---- assets, kinetic energy, type harmony (editor 2026-10-30 on the Sol launch reference, PLAYBOOK T27–T29)
+    end_a = next((x["at"]["in"] for x in tl["shots"] if x["type"] == "EndBrand"), tl["duration"])
+    first, runs, prev_set = {}, {}, set()
+    for t in sorted(assets):
+        if t >= end_a:
+            break
+        cur = set(assets[t])
+        for a_ in cur - prev_set:
+            first.setdefault(a_, t)
+            runs[a_] = runs.get(a_, 0) + 1
+        prev_set = cur
+    n_assets, dur_a = len(first), max(1.0, end_a)
+    need = max(T.get("assets_min", 12), math.ceil(dur_a / T.get("assets_per_s_div", 4.0)))
+    intro = sorted(first.values())
+    igap = max([b - a for a, b in zip([0.0] + intro, intro + [end_a])] or [end_a])
+    check("Asset count", n_assets >= need and igap <= T.get("new_asset_gap_max_s", 6.0),
+          f"{n_assets} distinct · longest wait for a new one {igap:.1f}s", f"≥ {need} distinct assets (img or data-asset), a new one at least every {T.get('new_asset_gap_max_s', 6.0)}s (T27)")
+    rep_a = max(runs.items(), key=lambda kv: kv[1]) if runs else ("—", 0)
+    swaps = 0
+    for (a, b) in kin:
+        ts = [t for t in sorted(assets) if a <= t < b]
+        swaps += sum(1 for u, v in zip(ts, ts[1:]) if set(assets[u]) != set(assets[v]))
+    kin_s = sum(b - a for a, b in kin)
+    check("Kinetic energy", bool(kin) and swaps >= T.get("kinetic_snaps_min", 8) and rep_a[1] >= T.get("repeat_runs_min", 3),
+          f"{len(kin)} kinetic beat(s) · {swaps} snaps in {kin_s:.1f}s · most repeated asset {rep_a[0]!r} ×{rep_a[1]}",
+          f"≥ 1 kinetic beat, ≥ {T.get('kinetic_snaps_min', 8)} asset snaps, one repeatable asset returning ≥ {T.get('repeat_runs_min', 3)}× (T28)")
+    # type ladder: every size on screen (shot type + subtitle) falls on a few steps; sizes within 12% are one step
+    sizes = sorted(x["px"] for fr in frames.values() for x in fr if not x["t"].startswith("PREVIEW") and x["px"] >= T["min_text_px"])
+    steps = []
+    for v in sizes:
+        if not steps or v > steps[-1][-1] * 1.12:
+            steps.append([v])
+        else:
+            steps[-1].append(v)
+    ladder = [round(statistics.median(x)) for x in steps if len(x) >= 3]
+    echo = []
+    stop = {"the", "and", "for", "with", "its", "your", "you", "are", "was", "that", "this", "from", "into", "of", "a", "an", "to", "in", "on", "is"}
+    wordset = lambda s_: {w for w in re.findall(r"[a-z']{3,}", s_.lower()) if w not in stop}
+    for c in tl["captions"]:
+        cw = wordset(re.sub(r"[*_^]", "", c["text"]))
+        for t in sorted(frames):
+            if c["in"] + 0.1 <= t <= c.get("out", c["in"] + 1.5) - 0.1:
+                big = [x["t"] for x in frames[t] if not x["cap"] and x["px"] >= T.get("heading_px", 60) and wordset(x["t"]) & cw]
+                if big:
+                    echo.append((t, big[0], c["text"])); break
+    check("Type ladder", len(ladder) <= T.get("type_steps_max", 5) and not echo,
+          f"{len(ladder)} size steps {ladder}px" + (f" · echo at {echo[0][0]:.1f}s: heading {echo[0][1]!r} under caption {re.sub(r'[*_^]', '', echo[0][2])!r}" if echo else " · no heading/subtitle echo"),
+          f"≤ {T.get('type_steps_max', 5)} size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)")
     check("One number, one place", not dupes, f"{len(dupes)} repeat(s)" + (f", first {dupes[0][0]:.1f}s: hero {dupes[0][1]!r} + caption {re.sub(r'[*_^]', '', dupes[0][2])!r}" if dupes else " · no caption repeats an on-screen hero figure"),
           "while a hero figure shows, the caption continues after it (V10)")
 
