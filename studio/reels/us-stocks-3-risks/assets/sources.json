@@ -260,10 +260,31 @@
    "author": "",
    "sha256": "dfd9fa077c53b24e01a8767dc0eba904501c16fde14d7dcfb36daabd6efd0470",
    "fetched": "2026-10-30T12:45:11+00:00"
+  },
+  {
+   "file": "logo-nasdaq-inc.svg",
+   "kind": "logo",
+   "name": "Nasdaq, Inc.",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/NASDAQ_Logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg",
+   "wikipedia": "Nasdaq,_Inc.",
+   "licence": "PD-Textlogo",
+   "author": "label|Q82059",
+   "sha256": "b86d39326a2d2e258b93454c4f11ee11a47c24eb33b3c0e88995db29967f6cba",
+   "fetched": "2026-10-30T12:46:18+00:00"
+  },
+  {
+   "file": "logo-nasdaq-inc.png",
+   "kind": "logo-raster",
+   "name": "Nasdaq, Inc.",
+   "format": "png",
+   "derived_from": "logo-nasdaq-inc.svg",
+   "width": 1600,
+   "sha256": "58cbd37823b2b8ce7670d5ae7553b0727d97cee5380187072eb6d3ee1ab65918",
+   "fetched": "2026-10-30T12:46:18+00:00"
   }
  ],
- "failed": [
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 52s) — run again in a few minutes",
-  "en.wikipedia.org is rate-limiting this machine (HTTP 429, retry after 54s) — run again in a few minutes"
- ]
+ "failed": []
 }
