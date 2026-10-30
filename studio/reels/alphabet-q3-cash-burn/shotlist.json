@@ -1,46 +1,247 @@
-{ "slug": "alphabet-q3-cash-burn",
-  "theme": "noir",
-  "background": "monsoon-kerb",
-  "camera": "v2",
-  "signature": "AtmNight",
-  "captions": { "style": "play", "camera": "phrase", "rotation": ["emboss"], "cues": { "4": "serif", "10": "wipe", "18": "serif" } },
-  "novelty": [
-    { "id": "atm-night", "kind": "shot", "what": "signature set piece: a street cash machine at night wearing Google's G, its slot SWALLOWING ₹ notes instead of paying out ('WHO PAYS?' on its own screen); it returns as the final frame, pulled back to show the notes are 6% slivers torn from your ₹100s riding its tray ('SHAREHOLDERS. YOU'RE ONE.')" },
-    { "id": "monsoon-kerb", "kind": "background", "what": "a city kerb at night in the rain: drifting street-light bokeh at three depths, slanted rain streaks, wet-road reflections that shimmer, puddle rings, grain" },
-    { "id": "caption-emboss", "kind": "caption", "what": "bank-card subtitle: each sense group presses up out of the dark like the raised characters on a debit card (flat to bevelled), then one specular glint runs across it; emphasis in lime foil" },
-    { "id": "atm-years", "kind": "shot", "what": "free cash flow as the machine's direction: golden afternoon payouts pile up while its screen rolls the years, light falls to night, the slot stutters, reverses and eats the pile; the quarter's figure outgrows the glass" },
-    { "id": "atm-shutter", "kind": "shot", "what": "buybacks end as a steel shutter slamming over the cash slot with ZERO stamped on the screen; then share certificates print out of the slot while cash flies back in" },
-    { "id": "screen-macro", "kind": "shot", "what": "the analyst's words on the cash machine's own screen in macro: LCD pixel grid, scanlines, the street's lights reflected in the glass, a blinking block cursor" },
-    { "id": "rupee-sliver", "kind": "shot", "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note" }
+{
+ "slug": "alphabet-q3-cash-burn",
+ "theme": "noir",
+ "background": "monsoon-kerb",
+ "camera": "v2",
+ "signature": "AtmNight",
+ "captions": {
+  "style": "play",
+  "camera": "phrase",
+  "rotation": [
+   "emboss"
   ],
-  "shots": [
-    { "type": "AtmNight", "props": { "mode": "open", "ask": "WHO PAYS?" },
-      "anchors": { "in": "t:0" } },
-    { "type": "AtmYears", "props": { "since": "figures:listed_year", "until": "2026", "term": "FREE CASH FLOW", "q2": "APR–JUN 2026", "hero": "figures:fcf_q3_2026_usd_bn" },
-      "anchors": { "in": "word:Since", "fcf": "word:its", "zero": "word:zero", "but": "word:But", "did": "word:did", "deeper": "word:deeper" } },
-    { "type": "HeadlineProof", "in": "focusPull", "props": { "image": "assets/headline-red.png", "highlight": [44, 0, 900, 92], "tags": ["28 OCT"], "source": "Fortune" },
-      "anchors": { "in": "word:So", "tags": "word:Thursday", "highlight": "word:Thursday+0.25" } },
-    { "type": "PriceCliff", "props": { "series": "prices:GOOGL", "sym": "GOOGL", "close": "figures:googl_close_29oct_usd", "bench": "figures:ndx_close_29oct", "name": "ALPHABET", "benchName": "NASDAQ 100" },
-      "anchors": { "in": "word:dumped", "name": "word:Alphabet" } },
-    { "type": "AtmShares", "props": { "buy": "BUYBACKS", "stamp": "ZERO", "sell": "NEW SHARES" },
-      "anchors": { "in": "word:so", "stop": "word:stopped", "start": "word:started", "sell": "word:selling" } },
-    { "type": "QuoteScreen", "props": { "role": "INVESTORPLACE", "name": "LUKE LANGO", "quote": ["“…SHAREHOLDERS’", "MONEY…”"] },
-      "anchors": { "in": "word:InvestorPlace", "name": "word:Luke", "clear": "word:with", "quote": "word:shareholders'" } },
-    { "type": "RupeeNote", "props": { "head": "YOUR FUND", "share": "figures:rupees_of_every_100", "per": "figures:per_100", "of": "OF EVERY" },
-      "anchors": { "in": "word:If", "head": "word:you", "light": "word:India", "tear": "word:you're" } },
-    { "type": "AtmNight", "props": { "mode": "close", "answer": ["SHAREHOLDERS.", "YOU'RE ONE."] },
-      "anchors": { "in": "word:shareholders+0.25" } },
-    { "type": "EndBrand", "in": "sweep", "anchors": { "in": "end:no" } }
-  ],
-  "broll": [
-    { "kind": "full", "at": "word:Since-0.12", "out": "word:its", "images": ["assets/photo-google-ipo-2004.jpg"], "tone": "color", "focus": "80% 38%" },
-    { "kind": "full", "at": "word:cash#2-0.26", "out": "word:never-0.05", "images": ["assets/photo-mayes-aisle.jpg"], "tone": "color" },
-    { "kind": "full", "at": "word:this-0.3", "out": "word:deeper-0.1", "images": ["assets/photo-council-bluffs-hall.jpg"], "tone": "color", "name": "JUL–SEP 2026" },
-    { "kind": "full", "at": "word:but#2-0.25", "out": "word:so#2", "images": ["assets/photo-new-albany-aerial.jpg"], "tone": "color", "name": "2027" }
-  ],
-  "moves": [
-    { "kind": "punch", "at": "word:deeper+0.4", "amt": 0.06 },
-    { "kind": "whip", "at": "word:so#2", "amt": 0.25 },
-    { "kind": "whip", "at": "word:If", "amt": 0.25 }
-  ]
+  "cues": {
+   "4": "serif",
+   "18": "serif"
+  }
+ },
+ "novelty": [
+  {
+   "id": "atm-night",
+   "kind": "shot",
+   "what": "signature set piece: a street cash machine at night wearing Google's G, its slot SWALLOWING ₹ notes instead of paying out ('WHO PAYS?' on its own screen); it returns as the final frame, pulled back to show the notes are 6% slivers torn from your ₹100s riding its tray ('SHAREHOLDERS. YOU'RE ONE.')"
+  },
+  {
+   "id": "monsoon-kerb",
+   "kind": "background",
+   "what": "a city kerb at night in the rain: drifting street-light bokeh at three depths, slanted rain streaks, wet-road reflections that shimmer, puddle rings, grain"
+  },
+  {
+   "id": "caption-emboss",
+   "kind": "caption",
+   "what": "bank-card subtitle: each sense group presses up out of the dark like the raised characters on a debit card (flat to bevelled), then one specular glint runs across it; emphasis in lime foil"
+  },
+  {
+   "id": "atm-years",
+   "kind": "shot",
+   "what": "free cash flow as the machine's direction: golden afternoon payouts pile up while its screen rolls the years, light falls to night, the slot stutters, reverses and eats the pile; the quarter's figure outgrows the glass"
+  },
+  {
+   "id": "atm-shutter",
+   "kind": "shot",
+   "what": "buybacks end as a steel shutter slamming over the cash slot with ZERO stamped on the screen; then share certificates print out of the slot while cash flies back in"
+  },
+  {
+   "id": "screen-macro",
+   "kind": "shot",
+   "what": "the analyst's words on the cash machine's own screen in macro: LCD pixel grid, scanlines, the street's lights reflected in the glass, a blinking block cursor"
+  },
+  {
+   "id": "rupee-sliver",
+   "kind": "shot",
+   "what": "your ₹100 under one cold light; a sliver exactly 6% of its width lights in Google's four colours and tears off with a ragged edge — the share is the picture, no scale note"
+  }
+ ],
+ "shots": [
+  {
+   "type": "AtmNight",
+   "props": {
+    "mode": "open",
+    "ask": "WHO PAYS?"
+   },
+   "anchors": {
+    "in": "t:0"
+   }
+  },
+  {
+   "type": "AtmYears",
+   "props": {
+    "since": "figures:listed_year",
+    "until": "2026",
+    "term": "FREE CASH FLOW",
+    "q2": "APR–JUN 2026",
+    "hero": "figures:fcf_q3_2026_usd_bn"
+   },
+   "anchors": {
+    "in": "word:Since",
+    "fcf": "word:its",
+    "zero": "word:zero",
+    "but": "word:But",
+    "did": "word:did",
+    "deeper": "word:deeper"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": "focusPull",
+   "props": {
+    "image": "assets/headline-red.png",
+    "highlight": [
+     44,
+     0,
+     900,
+     92
+    ],
+    "tags": [
+     "28 OCT"
+    ],
+    "source": "Fortune"
+   },
+   "anchors": {
+    "in": "word:So",
+    "tags": "word:Thursday",
+    "highlight": "word:Thursday+0.25"
+   }
+  },
+  {
+   "type": "PriceCliff",
+   "props": {
+    "series": "prices:GOOGL",
+    "sym": "GOOGL",
+    "close": "figures:googl_close_29oct_usd",
+    "bench": "figures:ndx_close_29oct",
+    "name": "ALPHABET",
+    "benchName": "NASDAQ 100"
+   },
+   "anchors": {
+    "in": "word:dumped",
+    "name": "word:Alphabet"
+   }
+  },
+  {
+   "type": "AtmShares",
+   "props": {
+    "buy": "BUYBACKS",
+    "stamp": "ZERO",
+    "sell": "NEW SHARES"
+   },
+   "anchors": {
+    "in": "word:so",
+    "stop": "word:stopped",
+    "start": "word:started",
+    "sell": "word:selling"
+   }
+  },
+  {
+   "type": "QuoteScreen",
+   "props": {
+    "role": "INVESTORPLACE",
+    "name": "LUKE LANGO",
+    "quote": [
+     "“…SHAREHOLDERS’",
+     "MONEY…”"
+    ]
+   },
+   "anchors": {
+    "in": "word:InvestorPlace",
+    "name": "word:Luke",
+    "clear": "word:instead-0.05",
+    "quote": "word:instead+0.05"
+   }
+  },
+  {
+   "type": "RupeeNote",
+   "props": {
+    "head": "YOUR FUND",
+    "share": "figures:rupees_of_every_100",
+    "per": "figures:per_100",
+    "of": "OF EVERY"
+   },
+   "anchors": {
+    "in": "word:If",
+    "head": "word:you",
+    "light": "word:India",
+    "tear": "word:you're"
+   }
+  },
+  {
+   "type": "AtmNight",
+   "props": {
+    "mode": "close",
+    "answer": [
+     "SHAREHOLDERS.",
+     "YOU'RE ONE."
+    ]
+   },
+   "anchors": {
+    "in": "word:shareholders+0.25",
+    "answer": "word:Would"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:Since-0.12",
+   "out": "word:its",
+   "images": [
+    "assets/photo-google-ipo-2004.jpg"
+   ],
+   "tone": "color",
+   "focus": "80% 38%"
+  },
+  {
+   "kind": "full",
+   "at": "word:cash#2-0.26",
+   "out": "word:never-0.05",
+   "images": [
+    "assets/photo-mayes-aisle.jpg"
+   ],
+   "tone": "mono"
+  },
+  {
+   "kind": "full",
+   "at": "word:this-0.3",
+   "out": "word:deeper-0.1",
+   "images": [
+    "assets/photo-council-bluffs-hall.jpg"
+   ],
+   "tone": "mono",
+   "name": "JUL–SEP 2026"
+  },
+  {
+   "kind": "full",
+   "at": "word:but#2-0.25",
+   "out": "word:so#2",
+   "images": [
+    "assets/photo-new-albany-aerial.jpg"
+   ],
+   "tone": "color",
+   "name": "2027"
+  }
+ ],
+ "moves": [
+  {
+   "kind": "punch",
+   "at": "word:deeper+0.4",
+   "amt": 0.06
+  },
+  {
+   "kind": "whip",
+   "at": "word:so#2",
+   "amt": 0.25
+  },
+  {
+   "kind": "whip",
+   "at": "word:If",
+   "amt": 0.25
+  }
+ ]
 }

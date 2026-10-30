@@ -311,7 +311,7 @@
    "images": [
     "assets/photo-mayes-aisle.jpg"
    ],
-   "tone": "color"
+   "tone": "mono"
   },
   {
    "kind": "full",
@@ -322,7 +322,7 @@
    "images": [
     "assets/photo-council-bluffs-hall.jpg"
    ],
-   "tone": "color",
+   "tone": "mono",
    "name": "JUL–SEP 2026"
   },
   {
@@ -544,8 +544,8 @@
    "at": {
     "in": 33.072,
     "name": 34.518,
-    "clear": 37.061,
-    "quote": 37.386
+    "clear": 38.584,
+    "quote": 38.684
    }
   },
   {
@@ -588,7 +588,8 @@
     ]
    },
    "at": {
-    "in": 45.448
+    "in": 45.448,
+    "answer": 46.853
    }
   },
   {
@@ -1059,7 +1060,7 @@
      "at": 26.868
     }
    ],
-   "style": "wipe"
+   "style": "emboss"
   },
   {
    "in": 28.363,

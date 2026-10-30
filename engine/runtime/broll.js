@@ -37,7 +37,10 @@
         const el = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden">
           <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${b.focus || '50% 35%'};filter:${toneCss(b.tone)}">
           ${b.tone === 'duo' ? `<div style="position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:.5"></div>` : ''}
-          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)"></div></div>`);
+          <div style="position:absolute;inset:0;background:${E.tl.camera === 'v2'
+            // v2: a scrim under the caption band (y ≈ 1150–1450): busy photos (datacentre trusses) ate the subtitle — alphabet-q3-cash-burn
+            ? 'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 58%,rgba(0,0,0,.6) 76%,rgba(0,0,0,.45) 100%)'
+            : 'linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45) 100%)'}"></div></div>`);
         root.append(el); it.els.push(el);
       });
       // camera v2: the tag sits in the upper third, clear of the caption band (it read as one block with the caption)
