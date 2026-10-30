@@ -1,6 +1,6 @@
 {
  "slug": "alphabet-q3-cash-burn",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -25,7 +25,7 @@
    "check": "Hard cuts",
    "pass": true,
    "observed": "0",
-   "target": "0"
+   "target": "0 outside kinetic beats"
   },
   {
    "check": "Longest gap between content events",
@@ -74,6 +74,24 @@
    "pass": true,
    "observed": "max 5 at 22.5s",
    "target": "≤ 6 shot-text words at once, captions excluded (T23)"
+  },
+  {
+   "check": "Asset count",
+   "pass": false,
+   "observed": "5 distinct · longest wait for a new one 25.4s",
+   "target": "≥ 13 distinct assets (img or data-asset), a new one at least every 6.0s (T27)"
+  },
+  {
+   "check": "Kinetic energy",
+   "pass": false,
+   "observed": "0 kinetic beat(s) · 0 snaps in 0.0s · most repeated asset 'photo-google-ipo-2004.jpg' ×1",
+   "target": "≥ 1 kinetic beat, ≥ 8 asset snaps, one repeatable asset returning ≥ 3× (T28)"
+  },
+  {
+   "check": "Type ladder",
+   "pass": false,
+   "observed": "5 size steps [25, 36, 54, 74, 183]px · echo at 32.0s: heading 'NEW SHARES' under caption 'and started selling new ones.'",
+   "target": "≤ 5 size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)"
   },
   {
    "check": "One number, one place",

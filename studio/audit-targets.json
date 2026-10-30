@@ -34,7 +34,7 @@
   "hard_cuts": 0,
   "length_over_voice_max_s": 1.8
  },
- "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over §8's 24px). display_px 140: 'one display size' = one hero size (§2 hero sizes 150/170/300/330px); golden stacks a 112px entity card under a 150px figure card, so smaller display text doesn't count.",
+ "notes": "min_text_px 20: golden itself sets the 'vs Nasdaq' toggle label at 20px (the golden reel wins over \u00a78's 24px). display_px 140: 'one display size' = one hero size (\u00a72 hero sizes 150/170/300/330px); golden stacks a 112px entity card under a 150px figure card, so smaller display text doesn't count.",
  "caption_fonts": [
   "Instrument Serif"
  ],
@@ -53,5 +53,13 @@
  "min_signature_cinema": 2.2,
  "min_hue_distance": 0.35,
  "min_text_hold_s": 1.2,
- "read_words_per_s": 3.5
+ "read_words_per_s": 3.5,
+ "assets_min": 12,
+ "assets_per_s_div": 3.5,
+ "new_asset_gap_max_s": 5.0,
+ "kinetic_snaps_min": 8,
+ "repeat_runs_min": 3,
+ "type_steps_max": 4,
+ "heading_px": 60,
+ "notes_t27": "T27\u2013T29 (2026-10-30) calibrated on references/cards/x-sol-launch-1m: ~47 assets in 104 s (0.45/s; 11 per 10 s in the opening), pinned word over images snapping every 0.47\u20130.53 s, mail icon returns 3\u00d7, type ladder 200/80/36 px (5.5 : 2.2 : 1) with the subtitle at the statement size. House targets are gentler: \u2265 1 new asset per 3.5 s (min 12), never > 5 s without one, \u2265 8 snaps in kinetic beats, \u2264 4 size steps."
 }
