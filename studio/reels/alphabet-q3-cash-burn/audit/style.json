@@ -1,6 +1,6 @@
 {
  "slug": "alphabet-q3-cash-burn",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -68,6 +68,12 @@
    "pass": true,
    "observed": "0 flash(es) · every shot line readable",
    "target": "each shot line of ≥ 3 words uncovered ≥ max(1.2 s, 0.3 s + words/3.5) (T22)"
+  },
+  {
+   "check": "On-screen words",
+   "pass": false,
+   "observed": "max 47 at 27.0s · 92 sample(s) over, first 0.5s: ['ZERO', 'OVERSPENT', 'LEFT OVER', 'CASH LEFT OVERAFTER SPEN']",
+   "target": "≤ 6 shot-text words at once, captions excluded (V13)"
   },
   {
    "check": "One number, one place",
