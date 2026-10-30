@@ -1,4 +1,36 @@
-# alphabet-q3-cash-burn — notes (storyteller, Phase A, 2026-10-29)
+# alphabet-q3-cash-burn — notes
+
+## Storyteller v3 (2026-10-30, editor: "opening shot not interesting · don't explain scales · too much text with subtitles"; T23–T26)
+- Old script kept as script-v2.md (v1.1). Narration kept except: hook rewritten; "its free cash flow, the cash left over after all its spending" (avoids a second "paying" next to the hook); "InvestorPlace analyst Luke Lango" (VO, screen and notes now say the same words — "quoted by Fortune" lives here only). Last line and CTA unchanged; the loop now closes on the cash machine.
+- Frame-0 ideas (T26): (1) KEPT — a Google-"G" cash machine swallowing ₹ notes, "WHO PAYS?", line "Is your Nasdaq fund paying for Google's AI?" — an everyday object doing the opposite of its job, readable muted in 0.5 s, literally true (Alphabet takes cash in from new shareholders: $12.4 bn of new stock in Q3, 8-K), and the same machine closes the loop; (2) a lock-screen "SIP debited · Nasdaq 100 fund" text sliding into a Google server-rack slot — familiar, needs reading; (3) Google's search box typing "who pays for google's AI?" — text to read, riddle line, fakes Google's UI.
+- T23: every AV row ≤ 6 on-screen words (≤ 4-word heading + one figure/tag); glosses moved to VO/subtitle (FCF meaning, buybacks, the fund, Lango's outlet is spoken). T24: no bars or heights anywhere — the machine pays out / swallows (direction only) and sizes live in the figures; the ₹6 sliver is 6 % of the ₹100 note's width, honest by construction. Quote card cut to "…SHAREHOLDERS' MONEY…" (the full quote is the subtitle). Fortune proof cropped to masthead + date.
+- **Data, final:** 29 Oct closes are in. GOOGL $283.82 (Nasdaq.com historical row 10/29/2026 = Yahoo GOOGL chart 283.82; prev $324.89 both) → H2 = −12.6 % close vs close (`figures.googl_close_29oct_usd`, computed −12.64 %). Nasdaq 100 29,402.51 (Nasdaq.com quote/NDX info + summary, marketStatus Closed, −1.38 %; Yahoo ^NDX 29,402.508; prev 29,813.16 both) → pale tag −1.4 % (`figures.ndx_close_29oct`, computed −1.38 %). Nasdaq.com's NDX historical endpoint had not added 29 Oct yet at fetch (30 Oct), so the quote endpoint is the Nasdaq source. Close beats the intraday low (−13.7 %) as the hero: a final number, not a moment. The intraday-low figures are marked SUPERSEDED in prices.json. Both series now run 29 Sep → 29 Oct (23 closes, all checked). Not claimed: "worst day since listing" (no two sources found for the close).
+- Estimate: 52.3 s (voice 49.7 s), 21 cues; script_check ✓.
+
+### Checklist (v3)
+- [x] LENS unchanged · [x] last line first, loops to line 1 (the hook asks "paying?", the last line answers "you're one of those shareholders") and to frame 0 (same machine)
+- [x] BUT / THEREFORE chain, 0 "and then": 2 spoken BUTs + 4 SO/THEREFORE; the hook→context link is a THEREFORE (the question needs the cash story)
+- [x] Jagged: 8 · 19 · 13 · 10 · 20 · 15 · 13 · 5 · 4 words
+- [x] Hook names subject (Google's AI) + stake (your Nasdaq fund) in 8 words; frame 0 shows money going INTO Google
+- [x] Full sentences; one ≤ 4-word piece (the CTA) · [x] ≤ 3 proofs, quote verbatim, two-source facts, no buy/sell call · [x] one CTA from the last line
+
+### Self-score (v3)
+| criterion | 1–5 |
+|---|---|
+| Hook: would a muted thumb stop in 1 s? | 5 |
+| Stake: the viewer's money, said plainly | 5 |
+| Specific | 4 |
+| Flow | 5 |
+| Spoken | 4 |
+| Dance | 4 |
+| Rhythm | 4 |
+| Lens | 5 |
+| Last line loops | 5 |
+| Slop-free | 4 |
+| Payoff closes the QUESTION | 5 |
+| One natural CTA | 4 |
+
+## v1 notes (2026-10-29) — superseded where v3 above says so
 
 ## Article
 - Mint (livemint.com app), 29 Oct 2026, citing Reuters + LSEG. URL not found: livemint.com refuses our fetcher (search + fetch blocked), and no headline screenshot exists — facts were taken from the six screenshots and re-sourced elsewhere; nothing on screen rests on the screenshots alone. Section heads seen: "Alphabet's AI spending drives free cash flow into negative territory", "Google Cloud offset weaker advertising revenue".
@@ -20,10 +52,10 @@
 
 ## Prices (prices.json)
 - GOOGL closes 29 Sep → 28 Oct 2026: Nasdaq.com (api.nasdaq.com historical — the listing exchange) and Yahoo Finance GOOGL agree on all 22 points (max diff 0.0015%, 20 Oct 340.275 vs 340.28). NSE n/a: Alphabet is not NSE-listed; Nasdaq is the exchange source.
-- **Did the 13% hold at the close? Not verifiable yet.** At fetch (17:41 UTC = 13:41 ET, Thu 29 Oct) the US market was still open (Nasdaq.com marketStatus "Open"; close is 16:00 ET = 20:00 UTC). Live: −12.9% (Nasdaq $282.95, Yahoo $282.94). Day low $280.36 on both = −13.7% vs the $324.89 Wed close (computed, in figures). AP had it at −12.2% at 10 am ET; CNBC "13% in early trading"; HNGN "about 10% premarket". So the script does not say "13%", "worst day ever" or any closing move: H2 is the intraday low, labelled as the low. After 20:00 UTC re-pull both sources: if the close is worse than the low or the day low moved, update `intraday` + checks (the VO doesn't change — no number is spoken).
+- **(v1, superseded by v3 Data) Did the 13% hold at the close? Not verifiable yet.** At fetch (17:41 UTC = 13:41 ET, Thu 29 Oct) the US market was still open (Nasdaq.com marketStatus "Open"; close is 16:00 ET = 20:00 UTC). Live: −12.9% (Nasdaq $282.95, Yahoo $282.94). Day low $280.36 on both = −13.7% vs the $324.89 Wed close (computed, in figures). AP had it at −12.2% at 10 am ET; CNBC "13% in early trading"; HNGN "about 10% premarket". So the script does not say "13%", "worst day ever" or any closing move: H2 is the intraday low, labelled as the low. After 20:00 UTC re-pull both sources: if the close is worse than the low or the day low moved, update `intraday` + checks (the VO doesn't change — no number is spoken).
 - **Benchmark (critic 1): Nasdaq 100 (^NDX)**, series `NDX` in prices.json (`benchmark: {GOOGL: NDX}`). 22 closes 29 Sep → 28 Oct: Nasdaq.com (api.nasdaq.com historical, assetclass=index, fetched 19:21 UTC) and Yahoo Finance ^NDX history (19:21 UTC) agree on all 22 (max diff 0.0007%, 6 Oct 31,224.69 vs 31,224.47). Month: 30,339.33 → 29,813.16 (−1.7%) vs GOOGL 340.92 → 324.89 (−4.7%).
 - **Benchmark on 29 Oct:** day LOW 29,257.05 vs the 29,813.16 Wed close = −1.87% (`figures:ndx_intraday_low`, computed) — same basis as the GOOGL hero (low vs low). Sources: Yahoo ^NDX (low 29,257.05, as of 15:21:30 ET) and Investing.com (day's range 29,257.05–29,517.80, prev 29,813.16, as of 15:16). Nasdaq.com quote API returned 503 at 19:22 UTC, so Investing.com is the second source for the 29 Oct reading. Live reads were −1.65% (Yahoo 15:21 ET) / −1.75% (Investing 15:16) — moving, not used. QQQ cross-check −1.68% / −1.72% (stockanalysis / Yahoo, 15:21–15:22 ET). Tag: "Nasdaq 100, same day: −1.9% at its low", unspoken. The day low can still be broken before 16:00 ET: re-pull with the close.
-- **29 Oct close re-check (critic 1): still PENDING** at 19:22 UTC (15:22 ET, market open until 20:00 UTC). GOOGL day low 280.36 unchanged on Yahoo (last 282.53, −13.04%) and stockanalysis.com (282.59, −13.02%); recorded in `series.GOOGL.intraday.recheck`. H2 stays the intraday low. When the close lands: if it is near the low, the close becomes the better fact (a final number, not a moment) — swap H2 and the NDX tag to close-vs-close together, both two-source.
+- **(superseded by v3 Data) 29 Oct close re-check (critic 1): still PENDING** at 19:22 UTC (15:22 ET, market open until 20:00 UTC). GOOGL day low 280.36 unchanged on Yahoo (last 282.53, −13.04%) and stockanalysis.com (282.59, −13.02%); recorded in `series.GOOGL.intraday.recheck`. H2 stays the intraday low. When the close lands: if it is near the low, the close becomes the better fact (a final number, not a moment) — swap H2 and the NDX tag to close-vs-close together, both two-source.
 - Not used: "worst single-day drop since listing" (conditional on the close — Mint/AP both say "if sustained"/"on track"); the LSEG "close to break-even" expectation (CNBC had −$2.70 bn expected — the two estimates disagree).
 
 ## Quote
@@ -63,7 +95,7 @@
 | One natural CTA | 4 |
 
 ## Assumptions / open items
-- The 29 Oct close is pending (see Prices); nothing spoken depends on it, H2 is the intraday low.
+- (v3) The 29 Oct close is final: H2 = close vs close, −12.6 % (see v3 Data).
 - Lango quote is single-source (Fortune).
 - Nasdaq 100 weight is Motilal Oswal's NSE ETF (MON100) portfolio on 30 Sep 2026; other Indian Nasdaq 100 FoFs track the same index (QQQ 5.69% cross-check) — "about ₹6" holds for both.
 - Length runs ~52 s estimated, above the 35–45 s sweet spot but inside 30–60 s; the end beat's tail adds ~2 s.

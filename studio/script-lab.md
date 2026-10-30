@@ -3,6 +3,14 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-30 · alphabet-q3-cash-burn v2 → v3 (editor: "opening shot is not interesting … don't have to explain scales … too much text along with subtitles")
+- The AV VIDEO column is where the text bloat starts: v2's rows wrote glosses as burned-in lines ("Buybacks — using spare cash to buy its own shares back from the market", "the 100 biggest Nasdaq companies, sold by Indian fund houses", a 3-line FCF sum). Rule (T23/T25): in the VIDEO cell, on-screen text = a ≤ 4-word heading + one figure/tag, in quotes; the gloss goes in the VO line of the same row or into what the picture does. Count the words per row before handing over.
+- Frame 0 written as an object doing something surprising, not a labelled diagram (T26): v2's "cash gauge falling through a zero line" → v3's Google cash machine SWALLOWING ₹ notes. Test: describe frame 0 without any on-screen word — if it still says the stake, keep it.
+- Pick visuals that need no scale note (T24): show direction (pays out / swallows), let the figure carry size; where a share is shown, draw it to scale by construction (₹6 = 6 % of the ₹100 note's width).
+- A first line as a question to their money fits the 8-word stake rule and still names the subject: "Is your Nasdaq fund paying for Google's AI?" — the CTA "Would you fund Google's AI?" then echoes it.
+- A quote card over 6 words is cut to its two load words with ellipses ("…SHAREHOLDERS' MONEY…"); the full quote is the subtitle.
+- Data: a US story written on the day re-pulls the close next morning; Nasdaq.com's index historical endpoint lags a day — use its quote/info endpoint (marketStatus Closed) as the exchange source.
+
 ## 2026-10-29 · alphabet-q3-cash-burn v1 (storyteller, Phase A, written to V10–V12 after the fed reel's rejection)
 - V10 (one number, one place) in the script itself: the heroes (−$9.1 billion, −13.7%, ₹6 of every ₹100) are never
   spoken. Each VO line is a full sentence that means the number without saying it ("this quarter the hole got even
