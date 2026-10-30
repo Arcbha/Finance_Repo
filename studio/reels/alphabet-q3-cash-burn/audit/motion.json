@@ -15,13 +15,15 @@
     "snaps": 8,
     "per_s": 2.0,
     "cadence_s": 0.533,
-    "still_tail_s": 0.13
+    "still_tail_s": 0.13,
+    "peak_share": 0.117
    },
    "reel_beat": {
     "snaps": 8,
     "per_s": 1.83,
     "cadence_s": 0.4,
-    "still_tail_s": 1.47
+    "still_tail_s": 1.47,
+    "peak_share": 0.106
    },
    "duration_error_s": 0.333,
    "pass": false
