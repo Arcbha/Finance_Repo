@@ -161,9 +161,8 @@
     ],
     "tags": [
      "Mint",
-     "30 Oct 2026"
-    ],
-    "source": "Mint · 30 Oct 2026"
+     "30 Oct"
+    ]
    },
    "anchors": {
     "in": "word:But",
@@ -338,6 +337,17 @@
    "id": "coin-round-trip",
    "kind": "shot",
    "what": "signature: one drawn ₹ coin as the reel's repeatable asset — leaps off the breaking Nifty line onto the lit Nasdaq sign, flips ₹↔$ through an exchange slab, takes three bites (currency, exit, tax) and leaps home smaller"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    5.07,
+    9.0
+   ],
+   "reel": "UsMontage",
+   "what": "pinned word over snapping assets"
   }
  ]
 }

@@ -1,0 +1,31 @@
+{
+ "beats": [
+  {
+   "what": "pinned word over snapping assets",
+   "card": "x-sol-launch-1m",
+   "ref": [
+    5.07,
+    9.0
+   ],
+   "reel": [
+    4.14,
+    8.01
+   ],
+   "reference": {
+    "snaps": 8,
+    "per_s": 2.04,
+    "cadence_s": 0.533,
+    "still_tail_s": 0.13
+   },
+   "reel_beat": {
+    "snaps": 6,
+    "per_s": 1.55,
+    "cadence_s": 0.533,
+    "still_tail_s": 1.0
+   },
+   "duration_error_s": -0.533,
+   "pass": true
+  }
+ ],
+ "pass": true
+}

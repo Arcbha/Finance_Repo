@@ -37,7 +37,7 @@ E.shot('CoinLeap', ctx => {
       tag = E.el(`<div class="abs" style="left:${X0}px;top:${back ? 1000 : 1004}px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.14em;color:#ff8e88">NIFTY 50</div>`);
       if (!back) hero = E.el(`<div class="abs" style="left:${X0 - 8}px;top:1030px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#ff5a4e;white-space:nowrap">${E.fig(p.series)}</div>`);
       trail = [0, 1, 2, 3, 4, 5].map(() => E.el(`<div class="abs" style="left:0;top:0;width:14px;height:14px;border-radius:7px;background:#f4cd55"></div>`));
-      if (back) pin = E.el(`<svg data-asset="home-pin" class="abs" style="left:${ex - 34}px;top:${ey - 190}px;overflow:visible" width="68" height="90" viewBox="0 0 68 90">
+      if (back) pin = E.el(`<svg data-asset="home-pin" class="abs" style="left:${ex + 66}px;top:${ey - 110}px;overflow:visible" width="68" height="90" viewBox="0 0 68 90">
         <path d="M34 88 C 30 70 4 52 4 32 A30 30 0 1 1 64 32 C 64 52 38 70 34 88Z" fill="#ffffff"/><circle cx="34" cy="32" r="11" fill="#ff4a3d"/></svg>`);
       coin = K.coin(ctx.uid, D);
       cam.append(red, glow, sign, line, shard, tag, ...(hero ? [hero] : []), ...trail, ...(pin ? [pin] : []), coin.el);
@@ -48,7 +48,7 @@ E.shot('CoinLeap', ctx => {
       const u0 = back ? 0 : .3, u = E.lerp(u0, 1, back ? E.eIO(E.P(t, T + 0.15, L)) : E.eOut(E.P(t, T, L))), [x, y] = arc(u);
       const settle = E.P(t, L, L + 0.35), bob = settle > 0 ? -10 * Math.sin(Math.PI * settle) * (1 - settle) : 0;
       const sc = back ? .8 : E.lerp(1, .8, E.P(t, T, L));
-      coin.set({ x, y: y + bob, rot: (back ? -1 : 1) * 360 * u, scale: sc, bites: back ? [1, 1, 1] : [0, 0, 0], shadowA: .6 });
+      coin.set({ x, y: y + bob, rot: (back ? -1 : 1) * 360 * (u - u0) / (1 - u0), scale: sc, bites: back ? [1, 1, 1] : [0, 0, 0], shadowA: .6 });
       trail.forEach((d, i) => {
         const uu = Math.max(u0 * .5, u - .07 * (i + 1)), [tx, ty] = arc(uu), live = u < 1 ? 1 : 1 - E.P(t, L, L + .4);
         E.css(d, { transform: `translate(${tx - 7}px,${ty - 7}px) scale(${1 - i * .13})`, opacity: (.55 - i * .08) * live });

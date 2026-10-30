@@ -72,3 +72,45 @@ H: "NIFTY −11.8%", "US", "$ +16.7%", "₹ +10.5%", "24 MONTHS" · He: "SELL", 
 
 ## Checks
 `npm run vo -- us-stocks-3-risks --studio --estimate` → 46.46 s total, voice ends 44.26 s, 18 cues, 16 breaks · `python3 engine/script_check.py us-stocks-3-risks` → ✓ script passes. No paid VO run.
+
+---
+# Director — Phase B (visual, estimated timings)
+
+**Angle:** the gain you see in dollars is not the gain that lands in your Indian bank — one rupee's round trip, three bites on the way home.
+**Visual idea:** a single drawn gold ₹ coin is the whole reel's actor on a product-launch stage (black keynote stage ↔ white cyc, shutter-flipped at every cut); it leaps, flips to $, gets bitten, slides, and comes home smaller.
+**Signature:** `CoinLeap` — the coin leaping between the red, breaking Nifty 50 line and the lit Nasdaq sign (0–4.1 s out; 35.3–37.8 s back, bitten, a home pin drops); `CoinHome` answers frame 0 in its framing (V11).
+
+## Frame-0 candidates (T26) — picked #1
+1. **KEPT** — black stage: the ₹ coin mid-leap (spinning) off the end of the red Nifty 50 line, whose last segment is cracking away, toward a lit Nasdaq lightbox top-right; "NIFTY 50 / −11.8%" (computed from prices.json) under it. One action, readable muted.
+2. The pinned word "US" already over a Meta card, a ₹ coin snapping in as the first montage asset (rejected: brand-first, loses the Nifty stake).
+3. A ₹ coin half-swallowed by the black exchange slab's slot, the slab's display already flipping to $ (rejected: needs the currency idea explained before the stake).
+
+## Look
+Theme `launch` (previous reel noir; no ember/violet/paper). Background `keynote-cyc` (new): black stage with drifting key light + per-shot coloured spill (Nasdaq blue, Nifty red, gold) ↔ white infinity cove, vertical shutter wipe with a light edge on each shot change. Subtitle `slot` (new, 100% of cues): sense groups rise out of their own slots at 44 px, accent slot-line under the cue; `slot-lift` builds rows 5 and 15's statements mid-frame and drops them into the band (hand-off, one element, never two copies).
+Type ladder (T29): hero 170 · heading 80 · subtitle 44 · tag 26 (audit measured [27, 44, 85, 177]). Coin glyphs are strokes, not type.
+
+## Kinetic beat (T28) — UsMontage 4.1–8.0 s
+"US" pinned at hero size (difference blend: inverts on each card); Meta · Nvidia · Tesla · SpaceX · Microsoft · Amazon snap on Meta / Nvidia / even / SpaceX / are / now (black↔white launch cards), 2-frame flicker burst of all six on one white ground (6.47–6.91), still read on a real phone (photo-phone.jpg) with one thumb tap. Audit: 12 snaps in 3.9 s.
+Repeatable asset: `rupee-coin` (same data-asset in every shot), ×5 runs: leaps → on the sign → bite outlines close → ₹→$ (bigger) → $→₹ (smaller, bite 1) → bite 1 slides off → $ on SELL, price tag, ramp, bite 2 → flies home onto the ITR, clock, slab, bite 3 → leaps back, home pin → labelled RUPEE · EXIT · TAX with its old outline.
+
+## Assets (34 distinct on screen, longest wait 4.9 s)
+nifty-line · rupee-coin · nasdaq-sign (logo-nasdaq-inc) · photo-nasdaq · 6 brand marks · photo-phone · headline.png · bite-marks · fx-slab · fx-board · logo-google · google-shares · photo-fx · fx-receipt · bitten-piece · photo-nyse · ticker-wall · empty-bids · sell-button · price-tag · discount-ramp · itr-form · tax-clock · tax-slabs · home-pin · photo-rupees · coin-ghost · comment-bubble (+ EndBrand).
+Passbook (AV row 16) replaced by the B-roll photo of a ₹10 coin on ₹500 notes (same idea, real world).
+
+## B-roll (22%, 4 photos) — sources (assets/sources.json)
+- photo-nasdaq — Times Square, Nasdaq MarketSite sign: https://images.unsplash.com/photo-1518103800393-ad559c4061f9 (Unsplash; Bloomberg's article photo not fetchable — P12)
+- photo-fx — currency exchange counter: https://images.unsplash.com/photo-1552474764-aa694c105be2
+- photo-nyse — NYSE facade with flags: https://images.unsplash.com/photo-1778406466505-6129d0555557
+- photo-rupees — ₹10 coin on ₹500 notes: https://images.unsplash.com/photo-1565374392032-8007fb37c26e
+- photo-phone (montage asset, not B-roll) — https://images.unsplash.com/photo-1613442368724-5bea257f8cbd
+- Logos: Wikimedia Commons via Wikidata (assets/sources.json). Headline: Playwright crop of the Mint article.
+All upright on assets/contact.jpg (T14).
+
+## Reel-local shots (learner: promotion candidates)
+`0-kit.js` (coin, ground, background keynote-cyc, capStyles slot / slot-lift) · `CoinLeap` (signature) · `UsMontage` (kinetic) · `CoinBites` (×2) · `FxSlot` · `SellFloor` · `TaxClock` · `CoinHome`.
+Note: CoinLeap/CoinHome take `shape` = the 11 NIFTY50 closes copied from prices.json for geometry only (prices refs carry first/last, not the points); the on-screen % is `prices:NIFTY50`.
+Camera v2: whip at 'In' (12.26), punches at 'first' (22.58) and 'discount' (27.68), pull at 'You' (35.59) — 4 accents ≥ 5 s apart.
+Weak line flag: none to cut; row 16 is carried by B-roll rather than the passbook.
+
+## Checks (estimated timings)
+compile ✓ · 11 shots · 45.96 s · render `--allow-estimate` ✓ · style-audit PASS (motion 3.87, cinema 2.67, signature cinema 2.81, B-roll 22%, assets 34, kinetic 12 snaps, ladder 4 steps). Fixed in pass 2: flicker burst moved onto one ground (motion 4.57 → 3.87), "US"/"TAX CLOCK" boxes inside x 110–846, HeadlineProof source dropped (8 → 3 shot words).

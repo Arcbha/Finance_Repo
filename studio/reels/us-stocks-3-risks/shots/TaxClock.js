@@ -16,7 +16,7 @@ E.shot('TaxClock', ctx => {
     events: [T, at.form, at.head, at.clock, at.clock + 0.6, at.slab, at.leave, at.bite],
     capModes: K.dark(T, N + 0.3),
     build() {
-      head = E.el(`<div class="abs" style="left:0;top:282px;width:956px;text-align:center;font-size:${K.HEAD}px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:#fff">${E.esc(p.head)}</div>`);
+      head = E.el(`<div class="abs" style="left:110px;top:282px;width:736px;text-align:center;font-size:${K.HEAD}px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:#fff">${E.esc(p.head)}</div>`);
       form = E.el(`<div data-asset="itr-form" class="abs" style="left:${FORM[0] - 190}px;top:${FORM[1] - 150}px;width:380px;height:300px;border-radius:18px;background:#f7f8fb;box-shadow:0 30px 60px rgba(0,0,0,.55);overflow:hidden">
         <div class="abs" style="left:0;top:0;width:380px;height:70px;background:linear-gradient(90deg,#1d3f8f,#2b5bd0)"></div>
         <svg class="abs" style="left:20px;top:11px" width="48" height="48" viewBox="-24 -24 48 48"><circle r="20" fill="none" stroke="#fff" stroke-width="3"/>${[...Array(12)].map((_, i) => `<line x1="0" y1="0" x2="${(17 * Math.cos(i * Math.PI / 6)).toFixed(1)}" y2="${(17 * Math.sin(i * Math.PI / 6)).toFixed(1)}" stroke="#fff" stroke-width="2"/>`).join('')}</svg>
