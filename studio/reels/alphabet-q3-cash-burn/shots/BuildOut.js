@@ -98,9 +98,10 @@ E.shot('BuildOut', ctx => {
         el._fib.forEach((f, j) => { if (!f._L) { f._L = f.getTotalLength() || 700; f.style.strokeDasharray = `${f._L} ${f._L}` } f.style.strokeDashoffset = String(f._L * (1 - eOut(P(t, s0 + j * 0.012, s0 + 0.24 + j * 0.012)))) });
       });
       // the pinned word lands once with the first piece, then never moves
-      const w = eOut(P(t, T, T + 0.25));
+      // … and leaves before the exit dissolve, so it never ghosts over the next shot's G (critic v4-1)
+      const w = eOut(P(t, T, T + 0.25)) * (1 - P(t, N - 0.3, N));
       css(word, { opacity: w, filter: `blur(${(1 - w) * 8}px)` });
-      css(tag, { opacity: eOut(P(t, T + 0.1, T + 0.35)) });
+      css(tag, { opacity: eOut(P(t, T + 0.1, T + 0.35)) * (1 - P(t, N - 0.3, N)) });
     },
   };
 });

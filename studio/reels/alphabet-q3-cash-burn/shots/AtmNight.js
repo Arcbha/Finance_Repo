@@ -67,9 +67,10 @@ E.shot('AtmNight', ctx => {
           b.style.clipPath = tear > 0 ? 'inset(0 6% 0 0)' : 'none';
           // the sliver: rides with the note, lights up, then lifts into the slot and is swallowed edge-on
           const sx0 = x + (150 - 9) * sc, k = eIO(tear), sx = lerp(sx0, M.cx + 40, k), sy = lerp(y, M.slotY, k);
-          const col = P(tau, .3, .55), sq = 1 - P(tau, .98, 1.12);
+          // lit from the moment it rides in: the 6 % strip must read at thumbnail size on the last frame (critic v4-1, V11/T28)
+          const col = P(tau, .02, .25), sq = 1 - P(tau, .98, 1.12);
           css(s, { transform: `translate(${sx - 9}px,${sy - 70}px) rotate(${k * 90}deg) scale(${sc * (1 + .25 * col)},${sc * Math.max(0, sq)})`, opacity: sq > 0 && tau > 0 ? 1 : 0,
-            filter: `drop-shadow(0 0 ${26 * col}px rgba(255,255,255,${.95 * col})) brightness(${1 + .5 * col})` });
+            filter: `drop-shadow(0 0 ${12 * col}px rgba(255,255,255,${.95 * col})) drop-shadow(0 0 ${38 * col}px rgba(255,214,120,${.75 * col})) brightness(${1 + .6 * col}) saturate(${1 + .5 * col})` });
           s.firstChild.style.opacity = String(col);
         });
         // the card glides in from the right with one soft overshoot and stops under the reader; its LED answers
