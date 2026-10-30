@@ -106,11 +106,51 @@
   });
 
   // ---- signature subtitle: the coin slot. Each sense group rises out of its own slot like a dispensed note; a thin
-  // accent slot-line under the cue; the cue sinks back in on its way out. 'slot-lift' builds the statement mid-frame
-  // at the same size (the shot's own line), then drops it into the band — the hand-off (T29), never two copies.
-  const capBuild = (c, i, el, lift) => {
+  // accent slot-line under the cue; the cue sinks back in on its way out.
+  // 'slot-cut' = the statement → subtitle hand-off (x-sol-launch-1m motion spec (b)): the shot's statement is built
+  // group by group (hard pops, no fade) at the heading step, centred mid-frame, holds dead still, and leaves in ONE
+  // frame at the next cue's start — the next cue is then shown whole from its first frame in the band (no rise).
+  // Over a full-frame photo (B-roll) the cue gets its own bottom scrim and the light-tint accents (capDark, ≥ 3:1).
+  K.photoCov = t => {
+    let v = 0;
+    for (const b of E.tl.broll || []) if (b.kind === 'full') {
+      const a0 = b.at[0];
+      v = Math.max(v, eOut(P(t, a0 - 0.03, a0 + 0.25)) * (1 - eIO(P(t, b.out, b.out + 0.4))));
+    }
+    return v;
+  };
+  let scrim = null;
+  const scrimAt = t => {                 // one shared scrim under the caption band (lowest ~35 % of the frame)
+    if (!scrim) {
+      scrim = E.el(`<div style="position:absolute;left:-70px;top:-126px;width:1080px;height:810px;pointer-events:none;
+        background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.5) 100%)"></div>`);
+      document.getElementById('play').prepend(scrim);
+    }
+    css(scrim, { opacity: K.photoCov(t) });
+  };
+  const STATE_Y = 1110 - 1236;           // statement centre (frame y) in the cue's local coordinates (#play top = 1236)
+  const capBuild = (c, i, el, kind) => {
+    const caps = E.tl.captions, prev = caps[i - 1], whole = kind === 'slot' && prev && prev.style === 'slot-cut';
+    if (kind === 'cut') {
+      const wrap = E.el(`<div style="position:absolute;left:0;width:817px;top:${STATE_Y}px;transform:translateY(-50%);text-align:center"></div>`);
+      const box = E.el(`<div style="display:inline-block;max-width:800px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance"></div>`);
+      const words = c.words.map(w => { const s = E.el(`<span class="w" style="font-size:${K.HEAD}px;font-weight:600;white-space:pre">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`); box.appendChild(s); return s });
+      wrap.appendChild(box); el.appendChild(wrap);
+      const CUT = c.out;
+      return (t, { mode }) => {
+        scrimAt(t);
+        const g = K.groundAt(t), dark = g.edge !== null ? g.w < .5 : mode !== 'light', ink = dark ? '#ffffff' : E.T.ink, acc = dark ? E.T.capDark[1] : E.T.accent;
+        // the engine's outgoing fade/blur/slide is replaced by one hard cut on the next cue's first frame
+        css(el, { opacity: t < CUT ? 1 : 0, filter: 'none', transform: 'none' });
+        words.forEach((s, j) => {
+          const w = c.words[j];
+          css(s, { visibility: t >= w.at ? 'visible' : 'hidden', color: w.k ? acc : ink,
+            textShadow: dark ? '0 2px 18px rgba(0,0,0,.55)' : '0 0 22px rgba(255,255,255,.9)' });
+        });
+      };
+    }
     const wrap = E.el(`<div style="position:absolute;left:0;width:817px;bottom:34px;text-align:center"></div>`);
-    const box = E.el(`<div style="position:relative;display:inline-block;max-width:760px;line-height:1.16;letter-spacing:-.02em"></div>`);
+    const box = E.el(`<div style="position:relative;display:inline-block;max-width:760px;line-height:1.16;letter-spacing:-.02em;text-wrap:balance"></div>`);
     const words = c.words.map(w => {
       const o = E.el(`<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding:4px 0 10px;margin-bottom:-10px"></span>`);
       const s = E.el(`<span class="w" style="display:inline-block;font-size:${K.SUB}px;font-weight:600;white-space:pre">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`);
@@ -118,25 +158,26 @@
     });
     const bar = E.el(`<div style="position:absolute;left:50%;bottom:-14px;height:4px;border-radius:2px;width:200px;transform-origin:50% 50%"></div>`);
     box.appendChild(bar); wrap.appendChild(box); el.appendChild(wrap);
-    const first = c.words[0].at, last = c.words[c.words.length - 1].at;
-    const land = Math.min(last + 0.45, c.out - 0.55), LIFT = 330;
+    const first = c.words[0].at;
     return (t, { mode, out }) => {
-      const dark = mode !== 'light', ink = dark ? '#ffffff' : E.T.ink;
-      const col = { '*': dark ? E.T.accentHi : E.T.accent, '_': dark ? E.T.lossHi : E.T.loss, '^': dark ? E.T.gainHi : E.T.gain };
+      scrimAt(t);
+      const ph = K.photoCov(t), g = K.groundAt(t);
+      // mid shutter-wipe the engine's mode already names the next ground; follow what is actually behind the band
+      const dark = ph > .5 || (g.edge !== null ? g.w < .5 : mode !== 'light'), ink = dark ? '#ffffff' : E.T.ink;
+      const col = ph > 0.01 ? { '*': E.T.capDark[1], '_': E.T.capDark[2], '^': E.T.capDark[3] }
+        : { '*': dark ? E.T.accentHi : E.T.accent, '_': dark ? E.T.lossHi : E.T.loss, '^': dark ? E.T.gainHi : E.T.gain };
       const sink = eIO(out);
-      const drop = lift ? eIO(P(t, land, land + 0.5)) : 1;
-      css(wrap, { transform: `translateY(${-(1 - drop) * LIFT}px)` });
       words.forEach((s, j) => {
-        const w = c.words[j], k = eOut(P(t, w.at - 0.05, w.at + 0.24));
+        const w = c.words[j], k = whole ? (t >= c.in ? 1 : 0) : eOut(P(t, w.at - 0.05, w.at + 0.24));
         css(s, { transform: `translateY(${((1 - k) + sink) * 112}%)`, color: w.k ? col[w.k] || col['*'] : ink,
           textShadow: dark ? '0 2px 14px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5)' : '0 0 18px rgba(255,255,255,.85)' });
       });
-      const bk = eOut(P(t, (lift ? land + 0.3 : first - 0.12), (lift ? land + 0.6 : first + 0.16))) * (1 - sink);
-      css(bar, { width: Math.min(760, box.offsetWidth + 36) + 'px', transform: `translateX(-50%) scaleX(${bk})`, background: dark ? E.T.accentHi : E.T.accent, opacity: bk });
+      const bk = (whole ? (t >= c.in ? 1 : 0) : eOut(P(t, first - 0.12, first + 0.16))) * (1 - sink);
+      css(bar, { width: Math.min(760, box.offsetWidth + 36) + 'px', transform: `translateX(-50%) scaleX(${bk})`, background: ph > 0.01 ? E.T.capDark[1] : dark ? E.T.accentHi : E.T.accent, opacity: bk });
     };
   };
-  E.capStyle('slot', { build: (c, i, el) => capBuild(c, i, el, false) });
-  E.capStyle('slot-lift', { build: (c, i, el) => capBuild(c, i, el, true) });
+  E.capStyle('slot', { build: (c, i, el) => capBuild(c, i, el, 'slot') });
+  E.capStyle('slot-cut', { build: (c, i, el) => capBuild(c, i, el, 'cut') });
 
   // shared layer fade for every shot of this reel: focus in at T, focus out from N
   K.fade = (layer, t, T, N, inBlur = true) => {

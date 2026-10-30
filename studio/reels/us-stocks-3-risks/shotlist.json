@@ -11,8 +11,8 @@
    "slot"
   ],
   "cues": {
-   "4": "slot-lift",
-   "14": "slot-lift"
+   "4": "slot-cut",
+   "14": "slot-cut"
   }
  },
  "moves": [
@@ -41,12 +41,12 @@
   {
    "kind": "full",
    "at": "word:so",
-   "out": "word:Meta",
+   "out": "word:Meta-0.533",
    "images": [
     "assets/photo-nasdaq.jpg"
    ],
    "tone": "color",
-   "focus": "6% 30%"
+   "focus": "0% 30%"
   },
   {
    "kind": "full",
@@ -116,6 +116,10 @@
     "ground": "black",
     "cards": [
      {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "black"
+     },
+     {
       "img": "assets/logo-meta-platforms.png",
       "ground": "white"
      },
@@ -129,22 +133,19 @@
      },
      {
       "img": "assets/logo-spacex.png",
-      "ground": "white"
-     },
-     {
-      "img": "assets/logo-microsoft.png",
       "ground": "black"
-     },
-     {
-      "img": "assets/logo-amazon-company.png",
-      "ground": "white"
      }
     ]
    },
    "anchors": {
-    "in": "word:Meta",
-    "snaps": "words:Meta,Nvidia,even,SpaceX,are,now",
-    "burst": "word:a",
+    "in": "word:Meta-0.533",
+    "snaps": [
+     "word:Meta-0.533",
+     "word:Meta",
+     "word:Nvidia+0.02",
+     "word:even-0.02",
+     "word:SpaceX+0.12"
+    ],
     "tap": "word:taps"
    }
   },
@@ -326,12 +327,12 @@
   {
    "id": "caption-slot",
    "kind": "caption",
-   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-lift' builds the shot's statement mid-frame then drops it into the band (hand-off)"
+   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-cut' builds the shot's statement mid-frame at the heading step, holds it still, then hard-cuts to the next line whole in the band (hand-off, motion spec (b)); over a photo it brings its own scrim and light-tint accents"
   },
   {
    "id": "inverting-pinned-word",
    "kind": "shot",
-   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it, a 2-frame flicker burst of every brand mark, then a still read on a real phone with one thumb tap"
+   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it on a 0.53/0.47 s metronome, then one stepped 15 Hz zoom through the last mark into a real phone, held still for one thumb tap"
   },
   {
    "id": "coin-round-trip",
@@ -346,8 +347,35 @@
     5.07,
     9.0
    ],
-   "reel": "UsMontage",
+   "reel": [
+    3.58,
+    5.75
+   ],
    "what": "pinned word over snapping assets"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    18.5,
+    20.73
+   ],
+   "reel": [
+    5.66,
+    8.0
+   ],
+   "what": "stepped zoom + still read"
+  },
+  {
+   "card": "x-sol-launch-1m",
+   "ref": [
+    21.0,
+    25.5
+   ],
+   "reel": [
+    8.0,
+    10.6
+   ],
+   "what": "statement → subtitle hand-off"
   }
  ]
 }

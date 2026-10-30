@@ -63,15 +63,15 @@ E.shot('FxSlot', ctx => {
       [...tiles.children].forEach((c, i) => { const k = E.eBack(E.P(t, at.climb + i * 0.04, at.climb + 0.3 + i * 0.04)); c.style.transform = `translateY(${-k * (6 + i * 5)}px)` });
       E.css(arrow, { opacity: E.P(t, at.climb, at.climb + .2) * (1 - .6 * E.P(t, C, C + .4)), clipPath: `inset(0 ${100 - 100 * E.eOut(E.P(t, at.climb, at.climbEnd))}% 0 0)` });
       // dollar gain: counts on 'climbs', lands at its end; dims to heading size when the rupee comes back
-      const cu = E.eOut(E.P(t, at.climb, at.climbEnd)), dim = E.eIO(E.P(t, S - 0.45, S - 0.05));
+      const cu = E.eOut(E.P(t, at.climb, at.climbEnd)), dim = E.eIO(E.P(t, S - 0.8, S - 0.42));   // the dollar gain clears the seat before the rupee gain lands (no overlap)
       usdBig.textContent = pct(p.usd, cu); E.css(usdBig, { opacity: E.P(t, at.climb - 0.05, at.climb + 0.1) * (1 - dim), transform: `translateY(${-60 * dim}px)` });
       usdSmall.textContent = '$ ' + pct(p.usd, 1); E.css(usdSmall, { opacity: dim * .9, filter: `blur(${(1 - dim) * 10}px)` });
       // the display: ₹ bulks up, $ thins (direction only)
       const fb = E.eIO(E.P(t, at.board, at.board + 1.1));
       barR.style.height = E.lerp(46, 120, fb) + 'px'; barD.style.height = E.lerp(120, 50, fb) + 'px';
       // rupee gain lands at the end of 'shrinks'
-      const ru = E.eOut(E.P(t, S - 0.4, S)); inrBig.textContent = pct(p.inr, ru);
-      E.css(inrBig, { opacity: E.P(t, S - 0.45, S - 0.3), transform: `translateY(${(1 - E.eOut(E.P(t, S - 0.45, S - 0.1))) * 20}px)` });
+      const ru = E.eOut(E.P(t, S - 0.36, S)); inrBig.textContent = pct(p.inr, ru);
+      E.css(inrBig, { opacity: E.P(t, S - 0.38, S - 0.26), transform: `translateY(${(1 - E.eOut(E.P(t, S - 0.38, S - 0.1))) * 20}px)` });
       // the conversion slip prints out of the slab's side
       slip.style.height = 200 * E.eOut(E.P(t, at.convert, at.convert + 0.9)) + 'px';
     },

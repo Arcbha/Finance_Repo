@@ -94,7 +94,7 @@
   },
   {
    "kind": "step",
-   "at": 4.145,
+   "at": 3.612,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -268,12 +268,12 @@
    "at": [
     1.752
    ],
-   "out": 4.145,
+   "out": 3.612,
    "images": [
     "assets/photo-nasdaq.jpg"
    ],
    "tone": "color",
-   "focus": "6% 30%"
+   "focus": "0% 30%"
   },
   {
    "kind": "full",
@@ -341,12 +341,12 @@
   {
    "id": "caption-slot",
    "kind": "caption",
-   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-lift' builds the shot's statement mid-frame then drops it into the band (hand-off)"
+   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-cut' builds the shot's statement mid-frame at the heading step, holds it still, then hard-cuts to the next line whole in the band (hand-off, motion spec (b)); over a photo it brings its own scrim and light-tint accents"
   },
   {
    "id": "inverting-pinned-word",
    "kind": "shot",
-   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it, a 2-frame flicker burst of every brand mark, then a still read on a real phone with one thumb tap"
+   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it on a 0.53/0.47 s metronome, then one stepped 15 Hz zoom through the last mark into a real phone, held still for one thumb tap"
   },
   {
    "id": "coin-round-trip",
@@ -403,6 +403,10 @@
     "ground": "black",
     "cards": [
      {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "black"
+     },
+     {
       "img": "assets/logo-meta-platforms.png",
       "ground": "white"
      },
@@ -416,29 +420,19 @@
      },
      {
       "img": "assets/logo-spacex.png",
-      "ground": "white"
-     },
-     {
-      "img": "assets/logo-microsoft.png",
       "ground": "black"
-     },
-     {
-      "img": "assets/logo-amazon-company.png",
-      "ground": "white"
      }
     ]
    },
    "at": {
-    "in": 4.145,
+    "in": 3.612,
     "snaps": [
+     3.612,
      4.145,
-     4.59,
-     5.168,
-     5.493,
-     5.951,
-     6.21
+     4.61,
+     5.148,
+     5.613
     ],
-    "burst": 6.469,
     "tap": 6.908
    }
   },
@@ -835,7 +829,7 @@
      "at": 8.984
     }
    ],
-   "style": "slot-lift"
+   "style": "slot-cut"
   },
   {
    "in": 10.017,
@@ -1323,7 +1317,7 @@
      "at": 36.781
     }
    ],
-   "style": "slot-lift"
+   "style": "slot-cut"
   },
   {
    "in": 37.825,
