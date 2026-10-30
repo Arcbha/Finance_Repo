@@ -74,7 +74,7 @@
   // ------------------------------------------------------------------ signature subtitle: embossed card lettering
   E.capStyle('emboss', {
     build(c, i, el) {
-      const toks = c.words, right = i % 2 === 1, chars = toks.map(w => w.t).join(' ').length;
+      const toks = c.words, right = false, chars = toks.map(w => w.t).join(' ').length;
       const fs = E.TY.sub;   // one subtitle size (T29): the line wraps, it never shrinks or grows
       el.innerHTML = `<div style="position:absolute;${right ? 'right:0;text-align:right' : 'left:0;text-align:left'};bottom:22px;width:817px;line-height:1.02;letter-spacing:.02em;font-weight:600;text-transform:uppercase">${toks.map(w =>
         `<span class="w eb" style="position:relative;display:inline-block;white-space:pre;font-size:${fs}px"><span class="ink" style="position:relative;display:inline-block">${esc(w.t)}</span>${w.sp ? ' ' : ''}</span>`).join('')}</div>`;
