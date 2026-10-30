@@ -59,6 +59,10 @@ show it with `E.figAny(v, k)` (k = 0..1 count-up). Never type a number into a sh
   caption's own size), tag (≈ 24–30 px). Reference ratio 5.5 : 2.2 : 1. A statement in the shot is set at the **subtitle size**
   and hands off: the sentence builds word by word in the shot, then the next words continue as the subtitle — never the same
   words in both at once (audit "Type ladder" fails an echo). Type may become the asset (a letter turns into the logo/object).
+- **Reference motion (T30, reanimate):** a beat borrowed from a reference is built from `references/cards/<id>/motion/spec.md`
+  (durations, stagger, cadence, still read) with its curves as `E.bez(x1, y1, x2, y2)` — a pure cubic-bezier easing
+  (`E.bez(.22,1,.36,1)` = easeOutQuint). Declare it in `shotlist.motionRef`; the audit runs `engine/motion_check.py`.
+  Workflow and commands: `.claude/skills/reanimate/STUDIO.md`.
 
 ## The bar (what the critic asks)
 Would someone stop scrolling for this frame? Is it a new idea, or the last reel re-skinned? Does the motion carry

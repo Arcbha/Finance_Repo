@@ -23,7 +23,9 @@
     "reel:compare": "python3 engine/compare.py",
     "reel:assets": "python3 engine/assets.py",
     "studio:setup": "pip install -r requirements-studio.txt && python3 -m playwright install chromium",
-    "style-audit": "python3 engine/style_audit.py"
+    "style-audit": "python3 engine/style_audit.py",
+    "motion:setup": "cd .claude/skills/reanimate/scripts && bun install --silent",
+    "motion": "python3 engine/motion_check.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
