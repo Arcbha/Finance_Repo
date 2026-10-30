@@ -1,18 +1,18 @@
 {
  "slug": "alphabet-q3-cash-burn",
- "pass": false,
+ "pass": true,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "1.7%",
+   "observed": "0.8%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.15/s",
+   "observed": "0.12/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
@@ -24,19 +24,19 @@
   {
    "check": "Hard cuts",
    "pass": true,
-   "observed": "0",
+   "observed": "0 · 7 inside kinetic beats",
    "target": "0 outside kinetic beats"
   },
   {
    "check": "Longest gap between content events",
    "pass": true,
-   "observed": "1.50s (from 26.87s)",
+   "observed": "1.31s (from 3.79s)",
    "target": "≤ 1.5s"
   },
   {
    "check": "Fonts",
    "pass": true,
-   "observed": "Instrument Serif + Inter (captions)",
+   "observed": "Inter only",
    "target": "Inter · captions may add Instrument Serif"
   },
   {
@@ -72,26 +72,26 @@
   {
    "check": "On-screen words",
    "pass": true,
-   "observed": "max 5 at 22.5s",
+   "observed": "max 4 at 15.0s",
    "target": "≤ 6 shot-text words at once, captions excluded (T23)"
   },
   {
    "check": "Asset count",
-   "pass": false,
-   "observed": "5 distinct · longest wait for a new one 25.4s",
-   "target": "≥ 13 distinct assets (img or data-asset), a new one at least every 6.0s (T27)"
+   "pass": true,
+   "observed": "27 distinct · longest wait for a new one 4.6s",
+   "target": "≥ 15 distinct assets (img or data-asset), a new one at least every 5.0s (T27)"
   },
   {
    "check": "Kinetic energy",
-   "pass": false,
-   "observed": "0 kinetic beat(s) · 0 snaps in 0.0s · most repeated asset 'photo-google-ipo-2004.jpg' ×1",
+   "pass": true,
+   "observed": "1 kinetic beat(s) · 10 snaps in 4.4s · most repeated asset 'rupee-sliver' ×6",
    "target": "≥ 1 kinetic beat, ≥ 8 asset snaps, one repeatable asset returning ≥ 3× (T28)"
   },
   {
    "check": "Type ladder",
-   "pass": false,
-   "observed": "5 size steps [25, 36, 54, 74, 183]px · echo at 32.0s: heading 'NEW SHARES' under caption 'and started selling new ones.'",
-   "target": "≤ 5 size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)"
+   "pass": true,
+   "observed": "4 size steps [29, 52, 87, 154]px · no heading/subtitle echo",
+   "target": "≤ 4 size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)"
   },
   {
    "check": "One number, one place",
@@ -102,7 +102,7 @@
   {
    "check": "B-roll share",
    "pass": true,
-   "observed": "24% (12.6s of 51.791s)",
+   "observed": "21% (11.0s of 51.791s)",
    "target": "20–28% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)"
   },
   {
@@ -144,13 +144,13 @@
   {
    "check": "Signature subtitle",
    "pass": true,
-   "observed": "90% of cues in the reel's own caption style · chips ×0",
+   "observed": "100% of cues in the reel's own caption style · chips ×0",
    "target": "≥ 60% of cues in a reel-own E.capStyle, chips ≤ 1"
   },
   {
    "check": "Novelty",
    "pass": true,
-   "observed": "atm-night, monsoon-kerb, caption-emboss, atm-years, atm-shutter, screen-macro, rupee-sliver",
+   "observed": "atm-night, monsoon-kerb, caption-emboss, atm-years, atm-shutter, screen-macro, rupee-sliver, build-out-montage, caption-glass, debit-card-close",
    "target": "≥ 1 new device in shotlist.novelty, not in studio/novelty.json, built in this reel's shots/"
   },
   {
@@ -162,19 +162,19 @@
   {
    "check": "Cinematic (Netflix, not Discovery)",
    "pass": true,
-   "observed": "cinema 2.88 · depth 101 · colour 0.36 · 4% of seconds are a flat canvas with cards",
+   "observed": "cinema 2.83 · depth 94 · colour 0.37 · 4% of seconds are a flat canvas with cards",
    "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
   },
   {
    "check": "Look differs from the last 3 reels",
    "pass": true,
-   "observed": "fed-fomc-2027-schedule hue 0.66",
+   "observed": "fed-fomc-2027-schedule hue 0.65",
    "target": "each of the last 3 reels: mean colour Δ ≥ 25, or for two dark reels a hue-mix distance ≥ 0.35 (beige after beige, or red-noir after red-noir, reads as one reel)"
   },
   {
    "check": "Signature is a set piece",
    "pass": true,
-   "observed": "signature cinema 3.04 (reel 2.88)",
+   "observed": "signature cinema 2.94 (reel 2.83)",
    "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
@@ -186,7 +186,7 @@
   {
    "check": "Freshness",
    "pass": true,
-   "observed": "closest vodafone-idea-q2 0.27 · 6 reel-own shot(s) · 4 B-roll cutaway(s)",
+   "observed": "closest vodafone-idea-q2 0.25 · 7 reel-own shot(s) · 4 B-roll cutaway(s)",
    "target": "shot order ≤ 0.6 similar to any other reel"
   },
   {
@@ -219,17 +219,25 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 1.7,
-  "direction_reversals_per_s": 0.15,
+  "pan_frames_pct": 0.8,
+  "direction_reversals_per_s": 0.12,
   "mean_motion": 2.97,
-  "still_frames_pct": 2.8,
-  "hard_cuts": 0,
-  "cut_times_s": [],
-  "avg_shot_s": 51.8,
-  "content_events": 116,
-  "events_per_s": 2.24,
-  "max_gap_between_events_s": 1.27,
-  "median_gap_s": 0.37,
+  "still_frames_pct": 4.4,
+  "hard_cuts": 7,
+  "cut_times_s": [
+   24.4,
+   24.8,
+   25.2,
+   26.0,
+   26.4,
+   26.8,
+   27.2
+  ],
+  "avg_shot_s": 6.47,
+  "content_events": 114,
+  "events_per_s": 2.2,
+  "max_gap_between_events_s": 1.4,
+  "median_gap_s": 0.4,
   "event_times_s": [
    0.07,
    0.33,
@@ -243,8 +251,7 @@
    3.13,
    3.37,
    3.67,
-   4.2,
-   5.1,
+   5.07,
    6.03,
    6.23,
    6.47,
@@ -258,12 +265,10 @@
    9.5,
    9.87,
    10.1,
-   10.67,
    10.97,
    11.2,
    11.4,
-   11.63,
-   11.83,
+   11.7,
    12.1,
    12.3,
    12.53,
@@ -276,30 +281,35 @@
    14.73,
    15.03,
    15.87,
+   16.2,
    16.53,
    16.8,
+   17.07,
    17.8,
-   18.5,
+   18.3,
    18.73,
-   19.03,
-   19.37,
+   19.0,
+   19.43,
    19.93,
    20.33,
-   20.7,
-   21.0,
+   21.17,
+   21.47,
    21.8,
    22.17,
+   22.53,
    23.27,
-   23.63,
-   24.63,
-   24.87,
-   25.23,
+   24.2,
+   24.43,
+   24.83,
+   25.57,
    25.97,
-   26.8,
-   27.5,
-   28.33,
-   28.53,
-   28.93,
+   26.43,
+   26.83,
+   27.23,
+   27.63,
+   27.97,
+   28.37,
+   28.9,
    29.37,
    29.67,
    30.6,
@@ -310,44 +320,40 @@
    32.3,
    32.73,
    33.0,
-   33.53,
+   33.37,
    34.0,
-   34.6,
-   34.87,
-   35.23,
+   34.77,
+   35.2,
    35.97,
-   37.07,
+   36.23,
+   37.17,
    37.4,
-   37.8,
-   38.63,
-   39.0,
+   38.7,
+   38.97,
    39.63,
    40.9,
    41.6,
-   41.97,
    42.5,
    43.23,
    44.0,
-   44.37,
-   44.9,
+   44.8,
    45.5,
-   45.73,
-   46.13,
-   46.5,
-   46.87,
+   46.1,
+   46.7,
+   47.03,
    47.4,
-   47.83,
+   47.87,
    48.07,
    48.57,
    48.97,
    49.2,
    49.7,
-   50.23,
-   50.57,
+   50.27,
+   50.5,
    50.97,
    51.2,
    51.47
   ],
-  "push_in_pct_per_s": -0.46
+  "push_in_pct_per_s": 0.02
  }
 }

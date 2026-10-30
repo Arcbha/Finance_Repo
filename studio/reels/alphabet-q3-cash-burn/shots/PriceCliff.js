@@ -4,8 +4,9 @@
 // prices.json; its endpoints must equal the compiled ones, else the two endpoints only), then the line drops sheer to
 // Thursday's close, sparks at the foot. The hero is computed by compile from `close` (value vs prev), never typed;
 // the benchmark tag is computed the same way from `bench` (same day, close vs close).
+// v4: the stock is named by Google's wordmark (an asset, not a word: the subtitle is saying 'Alphabet' — T29, no echo).
 // props: series (prices:SYM), sym, close (figures: value = day close, prev = previous close), bench (figures, same basis),
-//        name (stock label), benchName (benchmark label)
+//        name (alt text for the mark), benchName (benchmark label), logo (assets/… wordmark)
 // anchors: in (the ridge starts drawing), name (label + hero)
 'use strict';
 E.shot('PriceCliff', ctx => {
@@ -28,7 +29,7 @@ E.shot('PriceCliff', ctx => {
     keys: [[T, 478, 860, 1.0], [N, 478, 870, 1.03]],
     events: [T, RIDGE, DROP, DROP + 0.1, at.name, DROP + 0.5],
     build() {
-      svg = E.el(`<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      svg = E.el(`<svg class="abs" data-asset="price-ridge" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
         <defs><linearGradient id="${ctx.uid}land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a22" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient>
         <linearGradient id="${ctx.uid}face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lossHi)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--loss)" stop-opacity=".9"/></linearGradient></defs>
         <path d="M${R[0][0] - 30},${R[0][1]} L${ridgeD.slice(1)} L${B[0]},1200 L${R[0][0] - 30},1200 Z" fill="url(#${ctx.uid}land)"/>
@@ -39,9 +40,9 @@ E.shot('PriceCliff', ctx => {
       rid = svg.querySelector('.ridge'); cliff = svg.querySelector('.cliff'); dot = svg.querySelector('.dot');
       rid.style.filter = 'drop-shadow(0 0 10px rgba(255,255,255,.6))'; cliff.style.filter = 'drop-shadow(0 0 14px rgba(var(--lossRGB),.95))';
       sparks = Array.from({ length: 26 }, () => E.el(`<div class="abs" style="width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--lossHi);box-shadow:0 0 10px var(--loss)"></div>`));
-      name = E.el(`<div class="abs" style="left:124px;top:300px;font-weight:600;font-size:46px;letter-spacing:.14em;color:var(--ink)">${esc(p.name)}</div>`);
-      hero = E.el(`<div class="abs d" style="left:116px;top:356px;font-weight:650;font-size:176px;line-height:1;letter-spacing:-.03em;color:var(--lossHi);text-shadow:0 0 40px rgba(var(--lossRGB),.75),0 6px 26px rgba(0,0,0,.7)">${E.fig({ pct: p.close.change })}</div>`);
-      bench = E.el(`<div class="abs" style="left:126px;top:552px;font-weight:500;font-size:34px;letter-spacing:.06em;color:var(--sub)">${esc(p.benchName)} ${E.fig({ pct: p.bench.change })}</div>`);
+      name = E.el(`<img class="abs" alt="${esc(p.name)}" src="${E.asset(p.logo || 'assets/logo-google.svg')}" style="left:122px;top:282px;width:222px;height:72px;filter:brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.7))">`);
+      hero = E.el(`<div class="abs d" style="left:116px;top:356px;font-weight:650;font-size:${E.TY.hero}px;line-height:1;letter-spacing:-.03em;color:var(--lossHi);text-shadow:0 0 40px rgba(var(--lossRGB),.75),0 6px 26px rgba(0,0,0,.7)">${E.fig({ pct: p.close.change })}</div>`);
+      bench = E.el(`<div class="abs" style="left:126px;top:552px;font-weight:500;font-size:${E.TY.tag}px;letter-spacing:.06em;color:var(--sub)">${esc(p.benchName)} ${E.fig({ pct: p.bench.change })}</div>`);
       cam.append(svg, ...sparks, name, hero, bench);
     },
     render(t) {
