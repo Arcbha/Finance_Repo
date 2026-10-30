@@ -11,8 +11,9 @@ extracted with reanimate's frames.ts (15 fps, 360 px) and compared with compare.
 pixel-faithful: the look stays ours (.claude/skills/reanimate/STUDIO.md).
 
 Per beat: snap cadence (median interval between activity spikes), snaps per second, the still read after the last snap,
-and compare.ts's duration error. Pass = cadence within ±0.08 s of the reference (reanimate's motion threshold), at least
-70 % of its snap rate, a still read of ≥ 0.6 s when the reference ends on one, and — when the reference beat is
+and compare.ts's duration error. Metronome beats (≥ 3 reference snaps) pass on cadence within ±0.08 s of the reference (reanimate's motion threshold), at least
+70 % of its snap rate; event beats (a hand-off, a zoom into a still) on a read before the main change of ≥ 80 % of
+the reference's. Both keep a still read of ≥ 0.6 s when the reference ends on one, and — when the reference beat is
 cut-dominated (peak share ≥ 0.3) — at least 60 % of its peak share (a glide where the reference cuts fails).
 """
 import json, statistics, subprocess, sys
@@ -66,7 +67,21 @@ def stats(curve, dur):
     # one frame, a glide spreads it (us-stocks-3-risks: a 0.6 s slide passed the cadence check where the reference cuts)
     return {"snaps": len(s), "per_s": round(len(s) / max(dur, .1), 2), "cadence_s": round(statistics.median(gaps), 3) if gaps else None,
             "still_tail_s": round((len(curve) - 1 - s[-1]) / FPS, 2) if s else round(dur, 2),
-            "peak_share": round(max(curve) / (sum(curve) or 1), 3) if curve else 0}
+            "peak_share": round(max(curve) / (sum(curve) or 1), 3) if curve else 0, "still_before_cut_s": still_before(curve)}
+
+
+def still_before(curve):
+    """how long the frame holds before the beat's biggest change (the reference's 0.73 s read before its hand-off cut)"""
+    if not curve:
+        return 0
+    top = max(curve)
+    j = curve.index(top)
+    while j > 0 and curve[j - 1] >= .05 * top:      # the cut may spread over 2–3 frames: start where its run starts
+        j -= 1
+    i = j - 1
+    while i >= 0 and curve[i] < .05 * top:          # then count the quiet frames before it
+        i -= 1
+    return round((j - 1 - i) / FPS, 2)
 
 
 def check(slug):
@@ -88,9 +103,13 @@ def check(slug):
         bun("compare.ts", "--ref", d / "ref", "--clone", d / "reel", "--out", d / "cmp", "--no-diffs", "--max-shift", 8)
         rep = json.loads((d / "cmp/report.json").read_text())
         r_, c_ = stats(rep["activity"]["reference"], b["ref"][1] - b["ref"][0]), stats(rep["activity"]["clone"], z - a)
-        ok = (r_["cadence_s"] is None or (c_["cadence_s"] is not None and abs(c_["cadence_s"] - r_["cadence_s"]) <= .08)) \
-            and c_["per_s"] >= .7 * r_["per_s"] and (r_["still_tail_s"] < .6 or c_["still_tail_s"] >= .6) \
-            and (r_["peak_share"] < .3 or c_["peak_share"] >= .6 * r_["peak_share"])
+        # a metronome beat (≥ 3 snaps in the reference: a montage, a ticking badge) is judged on cadence and snap rate; an event
+        # beat (a hand-off, a zoom into a still) has no cadence — its gap between snaps is just how long the voice takes —
+        # so it is judged on the read before its main change and on that change being a cut (us-stocks-3-risks hand-off)
+        metro = r_["snaps"] >= 3
+        ok = ((r_["cadence_s"] is None or (c_["cadence_s"] is not None and abs(c_["cadence_s"] - r_["cadence_s"]) <= .08))
+              and c_["per_s"] >= .7 * r_["per_s"]) if metro else c_["still_before_cut_s"] >= .8 * r_["still_before_cut_s"]
+        ok = ok and (r_["still_tail_s"] < .6 or c_["still_tail_s"] >= .6) and (r_["peak_share"] < .3 or c_["peak_share"] >= .6 * r_["peak_share"])
         rows.append({"what": b.get("what", ""), "card": b["card"], "ref": b["ref"], "reel": [round(a, 2), round(z, 2)], "reference": r_, "reel_beat": c_,
                      "duration_error_s": rep["motion"]["timingError"].get("durationS"), "pass": ok})
     res = {"beats": rows, "pass": all(r["pass"] for r in rows)}
@@ -101,6 +120,9 @@ def check(slug):
 
 def line(r):
     a, b = r["reference"], r["reel_beat"]
+    if a["snaps"] < 3:
+        return (f"{'✓' if r['pass'] else '✗'} {r['what'] or r['card']} · reel {r['reel'][0]}–{r['reel'][1]}s (event beat): still before the cut "
+                f"{b['still_before_cut_s']}s vs ref {a['still_before_cut_s']}s · still tail {b['still_tail_s']}s vs {a['still_tail_s']}s · peak share {b['peak_share']} vs {a['peak_share']}")
     return (f"{'✓' if r['pass'] else '✗'} {r['what'] or r['card']} · reel {r['reel'][0]}–{r['reel'][1]}s: cadence {b['cadence_s']}s vs ref {a['cadence_s']}s · "
             f"{b['per_s']} vs {a['per_s']} snaps/s · still tail {b['still_tail_s']}s vs {a['still_tail_s']}s · peak share {b['peak_share']} vs {a['peak_share']}")
 

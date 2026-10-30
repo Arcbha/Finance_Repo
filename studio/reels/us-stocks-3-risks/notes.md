@@ -114,3 +114,9 @@ Weak line flag: none to cut; row 16 is carried by B-roll rather than the passboo
 
 ## Checks (estimated timings)
 compile ✓ · 11 shots · 45.96 s · render `--allow-estimate` ✓ · style-audit PASS (motion 3.87, cinema 2.67, signature cinema 2.81, B-roll 22%, assets 34, kinetic 12 snaps, ladder 4 steps). Fixed in pass 2: flicker burst moved onto one ground (motion 4.57 → 3.87), "US"/"TAX CLOCK" boxes inside x 110–846, HeadlineProof source dropped (8 → 3 shot words).
+
+## Critic loop 1 fixes (director, 2026-10-30)
+- Hand-off: `slot-cut` cue mode in shots/0-kit.js (cues 4, 14): statement built by sense group at the 80 px step, centred y≈1110 (49 % H would land on the Mint card / Nifty line), still ≥ 1.0 s, one-frame cut to the next cue shown whole. `slot-lift` removed.
+- UsMontage: 5 cards on a 0.53/0.47 s metronome from "Meta"−0.533 (Microsoft dropped), then one 15 Hz stepped zoom (spec (c) ratios) through SpaceX into the phone, phone still 1.46 s with the tap.
+- Captions over full photos: shared bottom scrim + capDark accents (K.photoCov). CoinHome labels 44 px white. FxSlot $→₹ figures no longer overlap. Nasdaq focus 0% 30%.
+- Motion vs reference for the hand-off fails on cadence by construction: the reference statement scene runs 3.27 s, ours is set by the VO (2.0 s / 2.54 s). Learner: hand-off beats may need a still-read + peak-share check rather than cadence.

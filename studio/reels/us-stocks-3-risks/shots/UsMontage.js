@@ -41,7 +41,7 @@ E.shot('UsMontage', ctx => {
         <img src="${E.asset(p.photo)}" style="position:absolute;left:-40px;top:-20px;width:1160px;height:1960px;object-fit:cover;object-position:50% 50%">
         <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))"></div></div>`);
       ring = E.el(`<div data-asset="thumb-tap" class="abs" style="left:0;top:0;width:120px;height:120px;border-radius:60px;border:5px solid #fff;opacity:0"></div>`);
-      word = E.el(`<div class="abs" style="left:110px;top:${735 - K.HERO * .55}px;width:736px;text-align:center;font-size:${K.HERO}px;font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#fff;mix-blend-mode:difference">${E.esc(p.word)}</div>`);
+      word = E.el(`<div class="abs" style="left:110px;top:${735 - K.HERO * .55}px;width:736px;text-align:center;font-size:${K.HERO}px;font-weight:650;letter-spacing:-.04em;line-height:1.1;color:#fff;mix-blend-mode:difference">${E.esc(p.word)}</div>`);
       cam.append(...els, photo, ring, word);
     },
     render(t) {

@@ -8,24 +8,86 @@
     9.0
    ],
    "reel": [
-    4.14,
-    8.01
+    3.58,
+    5.75
    ],
    "reference": {
     "snaps": 8,
     "per_s": 2.04,
     "cadence_s": 0.533,
     "still_tail_s": 0.13,
-    "peak_share": 0.12
+    "peak_share": 0.12,
+    "still_before_cut_s": 0.07
    },
    "reel_beat": {
-    "snaps": 6,
-    "per_s": 1.55,
-    "cadence_s": 0.533,
-    "still_tail_s": 1.0,
-    "peak_share": 0.123
+    "snaps": 4,
+    "per_s": 1.84,
+    "cadence_s": 0.467,
+    "still_tail_s": 0.13,
+    "peak_share": 0.228,
+    "still_before_cut_s": 0.4
    },
-   "duration_error_s": -0.533,
+   "duration_error_s": -2.2,
+   "pass": true
+  },
+  {
+   "what": "stepped zoom + still read",
+   "card": "x-sol-launch-1m",
+   "ref": [
+    18.5,
+    20.73
+   ],
+   "reel": [
+    5.66,
+    8.0
+   ],
+   "reference": {
+    "snaps": 1,
+    "per_s": 0.45,
+    "cadence_s": null,
+    "still_tail_s": 1.73,
+    "peak_share": 0.134,
+    "still_before_cut_s": 0.07
+   },
+   "reel_beat": {
+    "snaps": 1,
+    "per_s": 0.43,
+    "cadence_s": null,
+    "still_tail_s": 1.73,
+    "peak_share": 0.258,
+    "still_before_cut_s": 0.27
+   },
+   "duration_error_s": -0.4,
+   "pass": true
+  },
+  {
+   "what": "statement \u2192 subtitle hand-off",
+   "card": "x-sol-launch-1m",
+   "ref": [
+    21.0,
+    25.5
+   ],
+   "reel": [
+    35.25,
+    38.95
+   ],
+   "reference": {
+    "snaps": 2,
+    "per_s": 0.44,
+    "cadence_s": 3.267,
+    "still_tail_s": 1.13,
+    "peak_share": 0.146,
+    "still_before_cut_s": 0.93
+   },
+   "reel_beat": {
+    "snaps": 1,
+    "per_s": 0.27,
+    "cadence_s": null,
+    "still_tail_s": 1.07,
+    "peak_share": 0.39,
+    "still_before_cut_s": 2.2
+   },
+   "duration_error_s": -2.2,
    "pass": true
   }
  ],
