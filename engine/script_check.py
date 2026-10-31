@@ -76,7 +76,7 @@ def check(slug):
             backed |= {f"{v:g}", f"{v:.1f}", f"{v:.2f}", f"{round(v)}"}
     for f in figs.values():
         for v in [f["value"], f.get("prev"), f.get("change"), f.get("pts")]:
-            if v is not None:
+            if isinstance(v, (int, float)):           # a dict/str value fails in compile's own check, not here as a crash
                 backed |= {f"{abs(v):g}", f"{abs(v):.1f}", f"{abs(v):.2f}", f"{round(abs(v))}"}
         backed |= numbers(f.get("basis", ""))
     nt = (reel / "notes.md").read_text() if (reel / "notes.md").exists() else ""

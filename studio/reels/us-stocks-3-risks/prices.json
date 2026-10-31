@@ -215,7 +215,8 @@
    "sources": [
     "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
     "computed: 10 × 280 × 90"
-   ]
+   ],
+   "basis": "not on screen or spoken in v2 — reference only"
   },
   "foreign_share_long_term_months": {
    "value": 24,
@@ -235,6 +236,66 @@
     "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
     "https://aliceblueonline.com/blog/us-stocks-capital-gains-tax-india-24-month-rule",
     "https://upstox.com/news/personal-finance/tax/how-are-investments-in-foreign-shares-mutual-funds-and-et-fs-taxed-a-complete-guide/article-167486"
+   ]
+  },
+  "example_fewer_rupees_ratio": {
+   "value": 0.9474,
+   "display": "stack heights 90 : 95 (graphic only, no text)",
+   "example": true,
+   "basis": "rupees per dollar at sale / at purchase, Mint's inputs",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html",
+    "computed: 90/95 = 0.9474"
+   ]
+  },
+  "example_shares": {
+   "value": 10,
+   "display": "10 Google shares (spoken, v2)",
+   "example": true,
+   "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+    "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+   ]
+  },
+  "example_buy_usd": {
+   "value": 240,
+   "display": "$240 (spoken, v2)",
+   "example": true,
+   "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+    "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+   ]
+  },
+  "example_sell_usd": {
+   "value": 280,
+   "display": "$280 (spoken, v2)",
+   "example": true,
+   "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+    "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+   ]
+  },
+  "example_inr_per_usd_buy": {
+   "value": 95,
+   "display": "₹95 (spoken, v2)",
+   "example": true,
+   "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+    "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+   ]
+  },
+  "example_inr_per_usd_sell": {
+   "value": 90,
+   "display": "₹90 (spoken, v2)",
+   "example": true,
+   "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+   "sources": [
+    "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+    "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
    ]
   }
  }

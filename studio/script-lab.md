@@ -3,6 +3,11 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-31 · us-stocks-3-risks v2 (storyteller rewrite, awaiting the editor)
+- v1's example was one compressed line ("In its example, Google climbs, but the rupee gets stronger while you hold, so your gain shrinks when you convert it back") — three moves in one sentence, no numbers, nothing for a graphic to step through.
+- v2 tells it in six steps, one number per step, in graphic order: 10 shares at $240 (voice) → ₹2,28,000 you pay (screen) → Google rises to $280 (voice) / $ +16.7% (screen) → rupee stronger, ₹90 (voice) → "each dollar brings home fewer rupees" (the gloss a first-timer needs) → $ +16.7% vs ₹ +10.5% (screen). Rule: split a worked example so the voice says the inputs and the screen shows the results (V10), and say the mechanism in one plain clause ("fewer rupees per dollar") rather than the jargon ("the rupee appreciates").
+- Jargon swapped for life words: "slab rate" → "taxed like your salary". A listicle CTA ("which one would hurt you most?") dies with the listicle; the CTA grows from the last line instead.
+
 ## 2026-10-31 · us-stocks-3-risks (editor: "the script English is written the AI way with a lot of slop") -> T31
 - Lines the editor read as slop, from the approved script (do not write them again): "Mint flags three risks that can eat your gain." · "That's just the first." · "Meta, Nvidia, SpaceX are a few taps away." The pattern: listicle frame ("three risks that..."), marketing idiom ("a few taps away"), journalese ("flags"), rhetorical scaffolding ("that's just the first").
 - Wanted: plain Indian English to one friend, short concrete sentences, clauses of 3–6 words (they become the subtitle lines, T33). Say the thing: what happens to the money, in rupees, in the order it happens.
