@@ -364,7 +364,7 @@ def compile_broll(reel, items, clock):
         if end - at[0] > 4.5:
             raise CompileError(f"broll {j}: {end - at[0]:.1f}s on screen — a cutaway is ≤ 4.5s; the A-roll carries the story")
         item = {"kind": kind, "at": at, "out": round(end, 3), "images": imgs, "tone": b.get("tone", "duo")}
-        for k in ("name", "role", "side", "y", "names", "focus"):
+        for k in ("name", "role", "side", "y", "names", "focus", "soft"):
             if k in b:
                 item[k] = b[k]
         if kind == "cameo" and not b.get("name"):

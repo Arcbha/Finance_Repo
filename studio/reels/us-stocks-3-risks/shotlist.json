@@ -49,10 +49,11 @@
    "at": "word:you#3-0.5",
    "out": "word:dollars#4+0.3",
    "images": [
-    "assets/photo-fx.jpg"
+    "assets/photo-phone.jpg"
    ],
    "tone": "mono",
-   "focus": "40% 50%"
+   "focus": "40% 50%",
+   "soft": 9
   }
  ],
  "shots": [

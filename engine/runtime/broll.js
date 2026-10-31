@@ -3,7 +3,8 @@
 //   stack   — photos land one on top of another on their words (printed-photo cards, alternating tilt): a fast pile, no cut
 //   cameo   — a person cutout (or photo) slides in from one side with a name + role tag, holds, slides out (Vox-pop)
 //   collage — 2–4 photos pin around the frame on their words, then lift away together
-// Each item: { kind, at: [times] (one per image), out, images: [assets/…], tone: duo|mono|color, name?, role?, side?, y? }
+// Each item: { kind, at: [times] (one per image), out, images: [assets/…], tone: duo|mono|color, soft?: true|px (blur: a stock photo's
+//   legible figures/tickers must not read as data — us-stocks-3-risks), name?, role?, side?, y? }
 'use strict';
 (() => {
   const { P, eOut, eIO, eBack, lerp, css, esc } = E;
@@ -35,7 +36,7 @@
     if (b.kind === 'full') {                         // a full-frame photo beat: slow push across it, optional label; the A-roll waits underneath
       b.images.forEach((src, i) => {
         const el = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden">
-          <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${b.focus || '50% 35%'};filter:${toneCss(b.tone)}">
+          <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${b.focus || '50% 35%'};filter:${toneCss(b.tone)}${b.soft ? ` blur(${b.soft === true ? 5 : b.soft}px)` : ''}">
           ${b.tone === 'duo' ? `<div style="position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:.5"></div>` : ''}
           <div style="position:absolute;inset:0;background:${E.tl.camera === 'v2'
             // v2: a scrim under the caption band (y ≈ 1150–1450): busy photos (datacentre trusses) ate the subtitle — alphabet-q3-cash-burn

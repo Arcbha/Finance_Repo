@@ -64,6 +64,8 @@ E.shot('ExplainBuy', ctx => {
       K.snapIn(logo, t, at.swap + 0.12, { dx: 60, dur: 0.3 });
       // step 1 — ten tiles land 2 frames apart (one overshoot each); they lift together on 'rises'
       const lift = E.eBack(E.P(t, Z2, Z2 + 0.42));
+      // the source tag and the Google mark ride up with the grid, so the lifted top row never clips the mark's 'g' (critic v2-2)
+      E.css(tag, { top: `${300 + DY - lift * LIFT}px` }); E.css(logo, { top: `${350 + DY - lift * LIFT}px` });
       tiles.forEach((el, i) => {
         const t0 = at.shares + i * 0.08, k = E.eBack(E.P(t, t0, t0 + 0.28));
         E.css(el, { opacity: E.eOut(E.P(t, t0, t0 + 0.14)), transform: `translateY(${(1 - k) * -70 - lift * LIFT}px) scale(${E.lerp(.75, 1, k)})`, filter: `blur(${(1 - E.eOut(E.P(t, t0, t0 + 0.2))) * 8}px)` });

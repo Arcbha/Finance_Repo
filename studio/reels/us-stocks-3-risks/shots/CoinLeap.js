@@ -36,8 +36,8 @@ E.shot('CoinLeap', ctx => {
       sign = E.el(`<div data-asset="nasdaq-sign" class="abs" style="left:${SIGN[0]}px;top:${SIGN[1]}px;width:${SIGN[2]}px;height:${SIGN[3]}px;border-radius:20px;background:linear-gradient(180deg,#ffffff,#e4eeff);overflow:hidden">
         <img src="${E.asset('assets/logo-nasdaq-inc.png')}" style="position:absolute;left:22px;top:35px;width:210px;height:80px;object-fit:contain;object-position:0 50%"></div>`);
       glow = E.el(`<div class="abs" style="left:${SIGN[0] - 160}px;top:${SIGN[1] - 140}px;width:${SIGN[2] + 320}px;height:${SIGN[3] + 280}px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,140,255,.75),rgba(60,140,255,.18) 55%,rgba(60,140,255,0))"></div>`);
-      tag = E.el(`<div class="abs" style="left:${X0}px;top:1004px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.14em;color:#ff8e88">NIFTY 50</div>`);
-      hero = E.el(`<div class="abs" style="left:${X0 - 8}px;top:1030px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#ff5a4e;white-space:nowrap">${E.fig(p.series)}</div>`);
+      tag = E.el(`<div class="abs" style="left:${X0}px;top:988px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.14em;color:#ff8e88">NIFTY 50</div>`);
+      hero = E.el(`<div class="abs" style="left:${X0 - 8}px;top:1014px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:#ff5a4e;white-space:nowrap">${E.fig(p.series)}</div>`);
       trail = [0, 1, 2, 3, 4, 5].map(() => E.el(`<div class="abs" style="left:0;top:0;width:14px;height:14px;border-radius:7px;background:#f4cd55"></div>`));
       if (back) {
         book = K.passbook(ctx.uid, 240);

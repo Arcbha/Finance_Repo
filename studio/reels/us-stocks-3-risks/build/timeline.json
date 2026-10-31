@@ -309,10 +309,11 @@
    ],
    "out": 42.687,
    "images": [
-    "assets/photo-fx.jpg"
+    "assets/photo-phone.jpg"
    ],
    "tone": "mono",
-   "focus": "40% 50%"
+   "focus": "40% 50%",
+   "soft": 9
   }
  ],
  "localShots": [
