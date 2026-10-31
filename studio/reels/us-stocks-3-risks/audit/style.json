@@ -1,6 +1,6 @@
 {
  "slug": "us-stocks-3-risks",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -92,6 +92,30 @@
    "pass": true,
    "observed": "4 size steps [28, 44, 80, 176]px · no heading/subtitle echo",
    "target": "≤ 4 size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)"
+  },
+  {
+   "check": "Subtitle rhythm",
+   "pass": false,
+   "observed": "lines 2–9 words · reveal groups 1–4 · 14 single-word reveal(s) · lines off-size: [8, 8, 9, 8, 6, 8]",
+   "target": "every line 2–5 words, revealed 2–3 at a time, ≤ 1 single-word reveal (shotlist captions.rhythm \"even\", T33)"
+  },
+  {
+   "check": "Eased motion",
+   "pass": false,
+   "observed": "12 single-frame pop(s) at 4.13, 4.6, 5.13, 5.6, 5.97, 6.03 · 1 linear lerp(…, P(…)) (CoinLeap.js:51)",
+   "target": "≤ 3 pops (deliberate hand-off cuts only), ≤ 2 linear moves — everything else enters and leaves on a curve (E.eOut / eIO / eBack / E.bez from the reference spec, T32)"
+  },
+  {
+   "check": "Kinetic coverage",
+   "pass": false,
+   "observed": "10% of the runtime in kinetic beats (1 beat(s))",
+   "target": "≥ 60 % — the kinetic grammar runs the whole reel, not one portion (T34)"
+  },
+  {
+   "check": "Explain before B-roll",
+   "pass": true,
+   "observed": "0 explainer beat(s) · none covered by B-roll",
+   "target": "an explainer graphic (props.explain) runs uncovered; B-roll only after it has landed (T35)"
   },
   {
    "check": "Motion vs reference",

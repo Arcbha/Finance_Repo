@@ -3,6 +3,12 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-31 · us-stocks-3-risks (editor: "the script English is written the AI way with a lot of slop") -> T31
+- Lines the editor read as slop, from the approved script (do not write them again): "Mint flags three risks that can eat your gain." · "That's just the first." · "Meta, Nvidia, SpaceX are a few taps away." The pattern: listicle frame ("three risks that..."), marketing idiom ("a few taps away"), journalese ("flags"), rhetorical scaffolding ("that's just the first").
+- Wanted: plain Indian English to one friend, short concrete sentences, clauses of 3–6 words (they become the subtitle lines, T33). Say the thing: what happens to the money, in rupees, in the order it happens.
+- Self-score gave "Slop-free 5/5" and script_check passed: neither catches this. The anti-slop pass must read the script aloud as a person and strike any line the viewer would not say to a friend; the critic checks it (step 12).
+- The editor gave no rewrite lines yet: add his own phrasing here when he sends it.
+
 ## 2026-10-30 · us-stocks-3-risks v1 (storyteller, Phase A — a listicle article, no editor verdict yet)
 - A "3 risks" article is an AND-THEN list by nature. It passed the dance by giving the list one carrier object (a ₹ coin
   that leaves the Nifty, becomes dollars and loses a bite per risk) and head-fake links between the items: "That's just

@@ -34,5 +34,14 @@
     "audit_pass": true,
     "critic_loops": 2,
     "render_s": 638.9
+  },
+  {
+    "slug": "us-stocks-3-risks",
+    "date": "2026-10-31",
+    "published": false,
+    "notes": "The director and agent are working like a noobie. Even the script English is written the AI way with a lot of slop. Meta/Nvidia slides do not follow any easy in-out patterns, very childish edit. The example is explained in a weird way to understand for the first view. It has to become explanatory and leave the B-roll — graphics should be more explanatory, and once explained then do B-roll. Subtitle appearing is so bad, sometimes 4 words come together, sometimes one. Make a rule around that. Re-render, write these rules; rather than using a portion kinetic we are still making videos the older way. Fix it.",
+    "audit_pass": false,
+    "critic_loops": 2,
+    "render_s": 419.4
   }
 ]
