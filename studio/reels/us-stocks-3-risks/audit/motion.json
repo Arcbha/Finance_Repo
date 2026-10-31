@@ -1,15 +1,15 @@
 {
  "beats": [
   {
-   "what": "pinned word over snapping assets",
+   "what": "pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome)",
    "card": "x-sol-launch-1m",
    "ref": [
     5.07,
     9.0
    ],
    "reel": [
-    3.58,
-    5.75
+    1.75,
+    4.09
    ],
    "reference": {
     "snaps": 8,
@@ -21,25 +21,25 @@
    },
    "reel_beat": {
     "snaps": 4,
-    "per_s": 1.84,
+    "per_s": 1.71,
     "cadence_s": 0.467,
-    "still_tail_s": 0.13,
-    "peak_share": 0.228,
-    "still_before_cut_s": 0.4
+    "still_tail_s": 0.67,
+    "peak_share": 0.155,
+    "still_before_cut_s": 0.33
    },
-   "duration_error_s": -2.2,
+   "duration_error_s": -2.067,
    "pass": true
   },
   {
-   "what": "stepped zoom + still read",
+   "what": "stepped zoom + still read (two pushes on the spec (c) curve)",
    "card": "x-sol-launch-1m",
    "ref": [
     18.5,
     20.73
    ],
    "reel": [
-    5.66,
-    8.0
+    15.3,
+    18.7
    ],
    "reference": {
     "snaps": 1,
@@ -50,14 +50,14 @@
     "still_before_cut_s": 0.07
    },
    "reel_beat": {
-    "snaps": 1,
-    "per_s": 0.43,
-    "cadence_s": null,
-    "still_tail_s": 1.73,
-    "peak_share": 0.258,
-    "still_before_cut_s": 0.27
+    "snaps": 2,
+    "per_s": 0.59,
+    "cadence_s": 0.333,
+    "still_tail_s": 2.67,
+    "peak_share": 0.139,
+    "still_before_cut_s": 0.13
    },
-   "duration_error_s": -0.4,
+   "duration_error_s": -0.867,
    "pass": true
   },
   {
@@ -68,8 +68,8 @@
     25.5
    ],
    "reel": [
-    35.25,
-    38.95
+    4.45,
+    7.5
    ],
    "reference": {
     "snaps": 2,
@@ -80,14 +80,14 @@
     "still_before_cut_s": 0.93
    },
    "reel_beat": {
-    "snaps": 1,
-    "per_s": 0.27,
-    "cadence_s": null,
-    "still_tail_s": 1.07,
-    "peak_share": 0.39,
-    "still_before_cut_s": 2.2
+    "snaps": 3,
+    "per_s": 0.98,
+    "cadence_s": 1.067,
+    "still_tail_s": 0.8,
+    "peak_share": 0.177,
+    "still_before_cut_s": 0.8
    },
-   "duration_error_s": -2.2,
+   "duration_error_s": -2.267,
    "pass": true
   }
  ],

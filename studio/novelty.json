@@ -512,28 +512,34 @@
    "what": "the loop's last move: your debit card glides into Google's cash machine, its glass asks the question, ENTER and CANCEL light on 'yes' and 'no'"
   },
   {
-   "id": "keynote-cyc",
-   "kind": "background",
+   "id": "fx-balance",
+   "kind": "shot",
    "reel": "us-stocks-3-risks",
-   "what": "product-launch ground: a black keynote stage (one drifting key light, coloured spill from the shot's light source, floor line) and a white infinity cove, flipped by a vertical shutter wipe with a light edge on every shot change"
+   "what": "currency strength as a pinned beam balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ pan swings down on one overshoot — the rupee now weighs more"
   },
   {
-   "id": "caption-slot",
+   "id": "ghost-stack",
+   "kind": "shot",
+   "reel": "us-stocks-3-risks",
+   "what": "exchange slot that pays out an 18-disc ₹ stack against a dotted outline of the old 19 (exactly 90 : 95); the missing disc lights red on 'fewer'"
+  },
+  {
+   "id": "shrinking-gain-bar",
+   "kind": "shot",
+   "reel": "us-stocks-3-risks",
+   "what": "the rupee gain bar starts at the dollar bar's length and shrinks to scale on 'shrank', the lost part left as a red dashed outline"
+  },
+  {
+   "id": "shutter-card-montage",
+   "kind": "transition",
+   "reel": "us-stocks-3-risks",
+   "what": "montage cards arrive as eased 6-frame shutters (clip wipe from the right with a light edge, mark slide + scale + blur settle, the card under sinks to 0.96) on the reference metronome — snaps without a single pop"
+  },
+  {
+   "id": "caption-slot-even",
    "kind": "caption",
    "reel": "us-stocks-3-risks",
-   "what": "coin-slot subtitle: each sense group rises out of its own slot like a dispensed note at one fixed size, an accent slot-line under the cue, the cue sinks back in on the way out; 'slot-cut' builds the shot's statement mid-frame at the heading step, holds it still, then hard-cuts to the next line whole in the band (hand-off, motion spec (b)); over a photo it brings its own scrim and light-tint accents"
-  },
-  {
-   "id": "inverting-pinned-word",
-   "kind": "shot",
-   "reel": "us-stocks-3-risks",
-   "what": "kinetic montage: the pinned word inverts (difference blend) with each black/white launch card snapping beneath it on a 0.53/0.47 s metronome, then one stepped 15 Hz zoom through the last mark into a real phone, held still for one thumb tap"
-  },
-  {
-   "id": "coin-round-trip",
-   "kind": "shot",
-   "reel": "us-stocks-3-risks",
-   "what": "signature: one drawn ₹ coin as the reel's repeatable asset — leaps off the breaking Nifty line onto the lit Nasdaq sign, flips ₹↔$ through an exchange slab, takes three bites (currency, exit, tax) and leaps home smaller"
+   "what": "coin-slot subtitle re-cut to even 2–5-word lines: each 2–3-word group dispenses on the reference settle curve with its words 2 frames apart, the slot-line grows with the line as it fills"
   }
  ]
 }
