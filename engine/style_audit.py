@@ -418,6 +418,49 @@ def audit(slug, video=None):
     check("Type ladder", len(ladder) <= T.get("type_steps_max", 5) and not echo,
           f"{len(ladder)} size steps {ladder}px" + (f" · echo at {echo[0][0]:.1f}s: heading {echo[0][1]!r} under caption {re.sub(r'[*_^]', '', echo[0][2])!r}" if echo else " · no heading/subtitle echo"),
           f"≤ {T.get('type_steps_max', 5)} size steps across shot type + subtitle; a heading hands off to the subtitle, never repeats it (T29)")
+    # ---- editor 2026-10-31 on us-stocks-3-risks: "subtitle appearing is so bad, sometimes 4 words together, sometimes one",
+    # "Meta/Nvidia slides do not follow any easy in-out patterns — childish edit", "rather using portion kinetic we are
+    # still making videos the older way", "explain with graphics first, then B-roll" (PLAYBOOK T32–T35)
+    lens, groups = [], []
+    for c in tl["captions"][:-1] if len(tl["captions"]) > 1 else tl["captions"]:   # the CTA line may be short
+        ws = c.get("words") or []
+        lens.append(len(ws))
+        g = []
+        for w in ws:
+            if g and abs(g[-1][0] - w["at"]) < 1e-6:
+                g[-1][1] += 1
+            else:
+                g.append([w["at"], 1])
+        groups += [n for _, n in g]
+    lone = sum(1 for n in groups if n == 1)
+    off = [n for n in lens if not 2 <= n <= T.get("cue_words_max", 5)]
+    check("Subtitle rhythm", not off and lone <= T.get("lone_groups_max", 1) and max(groups or [0]) <= 3,
+          f"lines {min(lens or [0])}–{max(lens or [0])} words · reveal groups {min(groups or [0])}–{max(groups or [0])} · {lone} single-word reveal(s)" + (f" · lines off-size: {off[:6]}" if off else ""),
+          f"every line 2–{T.get('cue_words_max', 5)} words, revealed 2–3 at a time, ≤ {T.get('lone_groups_max', 1)} single-word reveal (shotlist captions.rhythm \"even\", T33)")
+    # eased motion: count the render's single-frame pops (ingest hard_cuts: a frame that jumps ≥ 4× both neighbours) across
+    # the WHOLE reel, kinetic beats included — a card that appears by display:none→block is a pop; a snap that is eased in
+    # over 4–8 frames is not. Up to 3 are allowed, for deliberate hand-off cuts. Plus a lint for raw-linear lerp(…, P(…)).
+    raw, where = 0, []
+    for f in sorted((reel / "shots").glob("*.js")) if (reel / "shots").exists() else []:
+        for ln_no, ln in enumerate(f.read_text().splitlines(), 1):
+            n_ = len(re.findall(r"lerp\((?:[^(),]|\([^()]*\))+,(?:[^(),]|\([^()]*\))+,\s*(?:E\.)?P\(", ln))
+            raw += n_
+            where += [f"{f.name}:{ln_no}"] * n_
+    pops = m["hard_cuts"]
+    check("Eased motion", pops <= T.get("pops_max", 3) and raw <= T.get("linear_lerps_max", 2),
+          f"{pops} single-frame pop(s){' at ' + ', '.join(map(str, m['cut_times_s'][:6])) if pops else ''} · {raw} linear lerp(…, P(…))" + (f" ({', '.join(where[:3])})" if where else ""),
+          f"≤ {T.get('pops_max', 3)} pops (deliberate hand-off cuts only), ≤ {T.get('linear_lerps_max', 2)} linear moves — everything else enters and leaves on a curve (E.eOut / eIO / eBack / E.bez from the reference spec, T32)")
+    end_k = next((x["at"]["in"] for x in tl["shots"] if x["type"] == "EndBrand"), tl["duration"])
+    kin_cover = sum(min(b, end_k) - a for a, b in kin if a < end_k) / max(1.0, end_k)
+    check("Kinetic coverage", kin_cover >= T.get("kinetic_cover_min", 0.6),
+          f"{kin_cover:.0%} of the runtime in kinetic beats ({len(kin)} beat(s))",
+          f"≥ {int(T.get('kinetic_cover_min', 0.6) * 100)} % — the kinetic grammar runs the whole reel, not one portion (T34)")
+    expl = [(x["at"]["in"], (tl["shots"][i + 1]["at"]["in"] if i + 1 < len(tl["shots"]) else tl["duration"]))
+            for i, x in enumerate(tl["shots"]) if (x.get("props") or {}).get("explain")]
+    over = [(round(a, 1), round(b, 1)) for a, b in expl for br in tl.get("broll", [])
+            if br["at"] and br["at"][0] < b - 0.05 and (br.get("out") or br["at"][-1] + 2) > a + 0.05]
+    check("Explain before B-roll", bool(expl) and not over, f"{len(expl)} explainer beat(s)" + (f" · B-roll over the explainer at {over[0]}" if over else " · none covered by B-roll"),
+          "≥ 1 explainer graphic (props.explain) that runs uncovered; B-roll only after it has landed (T35)")
     # motion vs reference (reanimate, vendored): only when the shot list declares the beats it borrows (shotlist.motionRef)
     if json.loads((reel / "shotlist.json").read_text()).get("motionRef"):
         import motion_check
