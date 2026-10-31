@@ -6,19 +6,19 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "2.7%",
+   "observed": "3.0%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.32/s",
+   "observed": "0.44/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
    "check": "Mean frame-to-frame motion",
    "pass": true,
-   "observed": 2.49,
+   "observed": 2.39,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
@@ -120,7 +120,7 @@
   {
    "check": "Motion vs reference",
    "pass": true,
-   "observed": "✓ pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome) · reel 1.75–4.09s: cadence 0.467s vs ref 0.533s · 1.71 vs 2.04 snaps/s · still tail 0.67s vs 0.13s · peak share 0.134 vs 0.12 · ✓ stepped zoom + still read (two pushes on the spec (c) curve) · reel 15.3–18.7s (event beat): still before the cut 0.13s vs ref 0.07s · still tail 2.67s vs 1.73s · peak share 0.148 vs 0.134 · ✓ statement → subtitle hand-off · reel 4.45–7.5s (event beat): still before the cut 0.8s vs ref 0.93s · still tail 0.8s vs 1.13s · peak share 0.172 vs 0.146",
+   "observed": "✓ pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome) · reel 1.75–4.09s: cadence 0.467s vs ref 0.533s · 1.71 vs 2.04 snaps/s · still tail 0.67s vs 0.13s · peak share 0.134 vs 0.12 · ✓ stepped zoom + still read (two pushes on the spec (c) curve) · reel 15.3–18.7s (event beat): still before the cut 0.13s vs ref 0.07s · still tail 2.67s vs 1.73s · peak share 0.153 vs 0.134 · ✓ statement → subtitle hand-off · reel 4.45–7.5s (event beat): still before the cut 0.8s vs ref 0.93s · still tail 0.8s vs 1.13s · peak share 0.172 vs 0.146",
    "target": "each motionRef beat: snap cadence ±0.08 s of the reference, ≥ 70 % of its snap rate, its still read kept (T30)"
   },
   {
@@ -192,19 +192,19 @@
   {
    "check": "Cinematic (Netflix, not Discovery)",
    "pass": true,
-   "observed": "cinema 2.52 · depth 91 · colour 0.25 · 4% of seconds are a flat canvas with cards",
+   "observed": "cinema 2.50 · depth 89 · colour 0.25 · 4% of seconds are a flat canvas with cards",
    "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
   },
   {
    "check": "Look differs from the last 3 reels",
    "pass": true,
-   "observed": "fed-fomc-2027-schedule Δ109, alphabet-q3-cash-burn Δ125",
+   "observed": "fed-fomc-2027-schedule Δ107, alphabet-q3-cash-burn Δ123",
    "target": "each of the last 3 reels: mean colour Δ ≥ 25, or for two dark reels a hue-mix distance ≥ 0.35 (beige after beige, or red-noir after red-noir, reads as one reel)"
   },
   {
    "check": "Signature is a set piece",
    "pass": true,
-   "observed": "signature cinema 2.77 (reel 2.52)",
+   "observed": "signature cinema 2.77 (reel 2.50)",
    "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
@@ -249,19 +249,19 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 2.7,
-  "direction_reversals_per_s": 0.32,
-  "mean_motion": 2.49,
-  "still_frames_pct": 43.9,
+  "pan_frames_pct": 3.0,
+  "direction_reversals_per_s": 0.44,
+  "mean_motion": 2.39,
+  "still_frames_pct": 45.8,
   "hard_cuts": 1,
   "cut_times_s": [
    4.0
   ],
   "avg_shot_s": 25.25,
-  "content_events": 85,
-  "events_per_s": 1.68,
+  "content_events": 83,
+  "events_per_s": 1.64,
   "max_gap_between_events_s": 2.4,
-  "median_gap_s": 0.5,
+  "median_gap_s": 0.53,
   "event_times_s": [
    0.07,
    0.4,
@@ -289,7 +289,7 @@
    13.77,
    14.53,
    15.6,
-   15.93,
+   15.97,
    16.27,
    16.57,
    18.97,
@@ -332,8 +332,6 @@
    40.93,
    41.57,
    42.17,
-   42.37,
-   42.67,
    42.9,
    43.47,
    44.1,
@@ -341,7 +339,7 @@
    45.1,
    45.37,
    46.3,
-   46.9,
+   46.87,
    47.3,
    47.8,
    48.93,
@@ -349,6 +347,6 @@
    49.9,
    50.17
   ],
-  "push_in_pct_per_s": -0.17
+  "push_in_pct_per_s": -0.24
  }
 }

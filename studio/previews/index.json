@@ -10,12 +10,12 @@
    "moves": 23,
    "duration": 50.492,
    "timing": "estimate",
-   "audit": "FAIL",
-   "critic": "FIX",
+   "audit": "PASS",
+   "critic": "ESCALATE",
    "mp4": "studio/previews/us-stocks-3-risks.mp4",
    "poster": "studio/previews/us-stocks-3-risks.jpg",
-   "mb": 2.1,
-   "rendered": "2026-10-31T20:47:48Z"
+   "mb": 2.0,
+   "rendered": "2026-10-31T21:00:25Z"
   },
   {
    "slug": "alphabet-q3-cash-burn",
