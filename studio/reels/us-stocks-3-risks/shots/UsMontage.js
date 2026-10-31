@@ -34,8 +34,9 @@ E.shot('UsMontage', ctx => {
       cam.append(word);
     },
     render(t) {
-      const out = E.eIO(E.P(t, N, N + 0.36));
-      E.css(layer, { opacity: 1 - out, filter: `blur(${out * 16}px)` });
+      // hand-off: a hard cut when the next shot asks for one (props.cut) — never a dissolve under its heading
+      const cut = ctx.next && ctx.next.props && ctx.next.props.cut, out = cut ? (t >= N ? 1 : 0) : E.eIO(E.P(t, N, N + 0.36));
+      E.css(layer, { opacity: 1 - out, filter: `blur(${cut ? 0 : out * 16}px)` });
       els.forEach((el, j) => {
         const s = sn[j], k = K.SNAP(E.P(t, s, s + DUR)), a = E.eOut(E.P(t, s, s + DUR * 0.5));
         // sinks under the next card as it arrives

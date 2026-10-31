@@ -46,33 +46,13 @@
   },
   {
    "kind": "full",
-   "at": "word:sell#2-0.1",
-   "out": "word:gain#3-0.33",
-   "images": [
-    "assets/photo-phone.jpg"
-   ],
-   "tone": "color",
-   "focus": "50% 50%"
-  },
-  {
-   "kind": "full",
    "at": "word:you#3-0.5",
    "out": "word:dollars#4+0.3",
    "images": [
     "assets/photo-fx.jpg"
    ],
-   "tone": "color",
+   "tone": "mono",
    "focus": "40% 50%"
-  },
-  {
-   "kind": "full",
-   "at": "word:dollars#4+0.3",
-   "out": "word:rupees#5+0.18",
-   "images": [
-    "assets/photo-rupees.jpg"
-   ],
-   "tone": "color",
-   "focus": "50% 50%"
   }
  ],
  "shots": [
@@ -144,10 +124,11 @@
    "type": "CoinFlip",
    "props": {
     "kinetic": true,
-    "ground": "white"
+    "ground": "white",
+    "cut": true
    },
    "anchors": {
-    "in": "word:but",
+    "in": "word:but-0.1",
     "book": "word:your",
     "gain": "word:gain",
     "flip": "word:dollars"
@@ -175,7 +156,8 @@
     "zoom": "word:google#2",
     "rise": "word:rises",
     "newprice": "word:eighty",
-    "mark": "word:dollars"
+    "mark": "word:dollars",
+    "rate": "word:ninety-five"
    }
   },
   {
@@ -216,11 +198,11 @@
     "in": "word:smaller-0.18",
     "reveal": "word:buyers+0.55",
     "coin": "word:so",
-    "tag": "word:may#2",
+    "tag": "word:get",
     "steps": [
-     "word:sell",
-     "word:for",
-     "word:less"
+     "word:stuck",
+     "word:selling",
+     "word:cheap"
     ]
    }
   },
@@ -234,10 +216,10 @@
     "ground": "white"
    },
    "anchors": {
-    "in": "word:sell#2-0.1",
-    "reveal": "word:gain-0.33",
-    "leave": "word:gain-0.2",
-    "ladder": "word:gain-0.1",
+    "in": "word:sell-0.1",
+    "reveal": "word:two",
+    "leave": "word:taxes",
+    "ladder": "word:india",
     "slip": "word:like",
     "salary": "word:salary"
    }
@@ -267,8 +249,8 @@
    },
    "anchors": {
     "in": "word:dollars+0.3",
-    "leap": "word:rupees+0.6",
-    "land": "word:send+0.32",
+    "leap": "word:home",
+    "land": "word:rupees+0.1",
     "share": "word:friend"
    }
   },

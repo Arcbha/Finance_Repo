@@ -1,4 +1,4 @@
-// @shot {"props": ["kinetic"], "anchors": ["in", "book", "gain", "flip"]}
+// @shot {"props": ["kinetic", "cut"], "anchors": ["in", "book", "gain", "flip"]}
 // Kinetic: the ₹ coin pinned centre on the white cyc — the reel's repeatable asset, held still as the anchor while
 // the statement builds under it (slot-cut). It drops in on a single overshoot, a gold ring breathes out on 'gain',
 // and on 'dollars' it takes an eased half-turn from ₹ to $. An Indian passbook eases up beneath it and waits (it opens
@@ -21,7 +21,7 @@ E.shot('CoinFlip', ctx => {
       cam.append(ring, book.el, coin.el);
     },
     render(t) {
-      K.fade(layer, t, T, N, true);
+      K.fade(layer, t, T, N, !p.cut);   // props.cut: enters on the hand-off cut (the coin's own drop is the ease)
       // drop in from above on one soft overshoot, then pinned
       const d = E.eBack(E.P(t, T, T + 0.42));
       const f = E.eIO(E.P(t, at.flip, at.flip + 0.3));

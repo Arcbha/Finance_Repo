@@ -4,7 +4,8 @@
 //                               down on one overshoot (the rupee now weighs more); on '₹90' the ₹ coin swells a notch
 //  5 'each dollar … fewer'      the balance slides away, an exchange slot snaps in, the $ coin drops into it and ₹
 //                               discs stack out below — 18 of them against a dotted outline of the old 19 (exactly
-//                               90 : 95); on 'fewer' the missing disc lights red
+//                               90 : 95); on 'fewer' the missing 19th disc appears as a full red dotted
+//                               disc, lifts clear of the stack and blinks — the gap reads muted
 //  6 'your gain shrank'         $ +16.7% lands on a green bar; on 'but' it steps down to a heading; a gold bar starts
 //                               at the same length and on 'shrank' shrinks to scale (10.5 / 16.7), ₹ +10.5% lands as
 //                               the hero, the lost part left as a red dashed outline — then the still read
@@ -50,7 +51,9 @@ E.shot('ExplainFx', ctx => {
       for (let k = 0; k < NEW; k++) discs.push(E.el(`<div class="abs" style="left:${478 - 90}px;top:${BASE - (k + 1) * DH - 6}px;width:180px;height:${DH + 12}px;border-radius:50%;background:linear-gradient(180deg,#fff0b8,#f4cd55 35%,#b98420);box-shadow:0 2px 0 #7d5010"></div>`));
       const stack = E.el(`<div data-asset="rupee-stack" class="abs" style="left:${478 - 90}px;top:${BASE - NEW * DH - 6}px;width:180px;height:${NEW * DH + 12}px"></div>`);
       discs.forEach((d, k) => { d.style.left = '0px'; d.style.top = `${(NEW - k - 1) * DH}px`; stack.appendChild(d) }); discs.stack = stack;
-      gap = E.el(`<div class="abs" style="left:${478 - 94}px;top:${BASE - OLD * DH - 6}px;width:188px;height:${DH + 12}px;border-radius:50%;background:rgba(255,59,48,.35);border:4px solid #ff4a3d;opacity:0"></div>`);
+      // the missing 19th disc: a full disc in red dots, same size as the others, lifted above the stack on 'fewer'
+      gap = E.el(`<svg data-asset="missing-disc" class="abs" style="left:${478 - 100}px;top:${BASE - OLD * DH - 10}px;overflow:visible;opacity:0" width="200" height="${DH + 20}">
+        <ellipse cx="100" cy="${(DH + 20) / 2}" rx="92" ry="${DH / 2 + 6}" fill="rgba(255,59,48,.5)" stroke="#ff6a5e" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round" style="filter:drop-shadow(0 0 14px rgba(255,59,48,.8))"/></svg>`);
       // ---- the result
       logo = E.el(`<img src="${E.asset(p.logo)}" class="abs" style="left:${BX - 90}px;top:290px;width:220px;height:74px;object-fit:contain;object-position:0 50%">`);
       usdHero = E.el(`<div class="abs" style="left:${BX - 70}px;top:400px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:${E.T.gainHi};white-space:nowrap"></div>`);
@@ -89,8 +92,10 @@ E.shot('ExplainFx', ctx => {
         E.css(d, { opacity: E.eOut(E.P(t, t0, t0 + 0.08)), transform: `translateY(${(1 - kk) * fallFrom}px)` });
       });
       E.css(discs.stack, { opacity: E.eOut(E.P(t, at.brings, at.brings + 0.1)) * (1 - E.eIO(E.P(t, sOut, sOut + 0.35))), filter: `blur(${E.eIO(E.P(t, sOut, sOut + 0.35)) * 10}px)` });
-      const gp = E.eOut(E.P(t, at.fewer, at.fewer + 0.3));
-      E.css(gap, { opacity: gp * (.75 + .25 * Math.sin((t - at.fewer) * 6)) * (1 - E.eIO(E.P(t, sOut, sOut + 0.35))) });
+      // the missing disc: fades up in its slot, lifts 90 px clear of the stack on one overshoot, blinks (2 soft pulses)
+      const gp = E.eOut(E.P(t, at.fewer, at.fewer + 0.2)), lf = E.eBack(E.P(t, at.fewer + 0.08, at.fewer + 0.48));
+      const bl = t > at.fewer + 0.48 ? .8 + .2 * Math.cos(Math.min(2, (t - at.fewer - 0.48) * 2.4) * 2 * Math.PI) : 1;
+      E.css(gap, { opacity: gp * bl * (1 - E.eIO(E.P(t, sOut, sOut + 0.35))), transform: `translateY(${-90 * lf}px) scale(${E.lerp(1, 1.08, lf)})` });
       // ---- step 6: the result
       K.snapIn(logo, t, at.google, { dx: -40, dur: 0.3 });
       const u = E.eOut(E.P(t, at.well, at.well + 0.4));

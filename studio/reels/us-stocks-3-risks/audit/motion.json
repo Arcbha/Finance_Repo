@@ -24,10 +24,10 @@
     "per_s": 1.71,
     "cadence_s": 0.467,
     "still_tail_s": 0.67,
-    "peak_share": 0.155,
-    "still_before_cut_s": 0.33
+    "peak_share": 0.134,
+    "still_before_cut_s": 0.47
    },
-   "duration_error_s": -2.067,
+   "duration_error_s": -1.6,
    "pass": true
   },
   {
@@ -54,7 +54,7 @@
     "per_s": 0.59,
     "cadence_s": 0.333,
     "still_tail_s": 2.67,
-    "peak_share": 0.139,
+    "peak_share": 0.148,
     "still_before_cut_s": 0.13
    },
    "duration_error_s": -0.867,
@@ -84,10 +84,10 @@
     "per_s": 0.98,
     "cadence_s": 1.067,
     "still_tail_s": 0.8,
-    "peak_share": 0.177,
+    "peak_share": 0.172,
     "still_before_cut_s": 0.8
    },
-   "duration_error_s": -2.267,
+   "duration_error_s": -2.133,
    "pass": true
   }
  ],

@@ -75,7 +75,7 @@ E.shot('CoinLeap', ctx => {
       if (back) {
         // the passbook waits at the line's end and opens just before the coin lands in it
         const op = E.eIO(E.P(t, L - 0.45, L - 0.1));
-        book.set({ x: BOOK[0], y: BOOK[1], open: op, rot: -4 });
+        book.set({ x: BOOK[0], y: BOOK[1], open: op, rot: -4, credit: E.eOut(E.P(t, L + 0.15, L + 0.6)) });   // the gain is credited home in ₹
         const s = E.eBack(E.P(t, at.share - 0.05, at.share + 0.35));
         E.css(share, { opacity: E.eOut(E.P(t, at.share - 0.05, at.share + 0.15)), transform: `translateX(${(1 - s) * 40}px) scale(${E.lerp(.6, 1, s)})`, filter: `blur(${(1 - E.eOut(E.P(t, at.share - .05, at.share + .2))) * 8}px)` });
       }

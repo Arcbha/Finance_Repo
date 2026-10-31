@@ -62,7 +62,8 @@
   K.groundAt = t => {        // → {w: white coverage 0..1, edge: x of the shutter edge or null, from, to, i}
     const S = E.tl.shots; let i = 0;
     for (let j = 0; j < S.length; j++) if (S[j].at.in <= t + 0.04) i = j;
-    const cur = K.groundOf(S[i]), prev = i > 0 ? K.groundOf(S[i - 1]) : cur, p = eIO(P(t, S[i].at.in - 0.04, S[i].at.in + 0.30));
+    const cur = K.groundOf(S[i]), prev = i > 0 ? K.groundOf(S[i - 1]) : cur, cut = S[i].props && S[i].props.cut;
+    const p = cut ? (t >= S[i].at.in ? 1 : 0) : eIO(P(t, S[i].at.in - 0.04, S[i].at.in + 0.30));   // props.cut: a hand-off cut, no wipe
     if (prev === cur || p >= 1) return { w: cur === 'white' ? 1 : 0, edge: null, i };
     return { w: cur === 'white' ? p : 1 - p, edge: p * 1080, toWhite: cur === 'white', i };
   };
@@ -216,18 +217,22 @@
   K.passbook = (uid, w = 260) => {
     const h = w * .66;
     const el = E.el(`<div data-asset="passbook" class="abs" style="left:0;top:0;width:${w}px;height:${h}px;will-change:transform">
-      <div class="pg abs" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:10px;background:linear-gradient(180deg,#fbfaf4,#e9e5d6);box-shadow:0 24px 50px rgba(0,0,0,.5)">
+      <div class="pg abs" data-asset="passbook-page" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:10px;background:linear-gradient(180deg,#fbfaf4,#e9e5d6);box-shadow:0 24px 50px rgba(0,0,0,.5)">
         ${[0, 1, 2, 3, 4].map(i => `<div class="abs" style="left:${w * .1}px;top:${h * (.2 + i * .14)}px;width:${w * .8}px;height:2px;background:rgba(40,50,90,.18)"></div>`).join('')}
-        <div class="abs" style="left:${w / 2 - 1}px;top:0;width:2px;height:${h}px;background:rgba(40,50,90,.25)"></div></div>
+        <div class="abs" style="left:${w / 2 - 1}px;top:0;width:2px;height:${h}px;background:rgba(40,50,90,.25)"></div>
+        <div class="cr abs" style="left:${w * .56}px;top:${h * .5}px;width:${w * .36}px;height:${h * .2}px;clip-path:inset(0 100% 0 0)">
+          <svg class="abs" style="left:0;top:0" width="${h * .2}" height="${h * .2}" viewBox="-60 -60 120 120"><path d="${K.RUPEE}" fill="none" stroke="#1e8e4e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="abs" style="left:${h * .26}px;top:${h * .08}px;width:${w * .36 - h * .26}px;height:${h * .05}px;border-radius:3px;background:#1e8e4e"></div></div></div>
       <div class="cv abs" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:10px;transform-origin:50% 0%;background:linear-gradient(160deg,#24346e,#121b3d);box-shadow:0 24px 50px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.18) inset">
         <div class="abs" style="left:${w * .08}px;top:${h * .12}px;width:${w * .84}px;height:${h * .76}px;border-radius:6px;border:2px solid rgba(244,205,85,.55)"></div>
         <svg class="abs" style="left:${w / 2 - 26}px;top:${h / 2 - 26}px" width="52" height="52" viewBox="-60 -60 120 120"><circle r="54" fill="none" stroke="#f4cd55" stroke-width="6"/><path d="${K.RUPEE}" transform="scale(.8)" fill="none" stroke="#f4cd55" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`);
-    const cv = el.querySelector('.cv'), pg = el.querySelector('.pg');
+    const cv = el.querySelector('.cv'), pg = el.querySelector('.pg'), cr = el.querySelector('.cr');
     return { el, w, h, set(s) {
       const op = s.open ?? 0;   // cover lifts away (scaleY → 0 around its top edge) to show the pages
       css(el, { transform: `translate(${s.x - w / 2}px,${s.y - h / 2}px) scale(${s.scale ?? 1}) rotate(${s.rot || 0}deg)`, opacity: s.o ?? 1 });
       css(cv, { transform: `scaleY(${Math.max(0.001, 1 - op)})`, opacity: op > .98 ? 0 : 1 });
       css(pg, { opacity: op > 0 ? 1 : 0 });
+      css(cr, { clipPath: `inset(0 ${((1 - (s.credit ?? 0)) * 100).toFixed(2)}% 0 0)` });   // a green ₹ credit line writes in
     } };
   };
 
