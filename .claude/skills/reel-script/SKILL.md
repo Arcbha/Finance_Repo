@@ -135,6 +135,11 @@ Patterns to avoid: three-item lists for rhythm only; "It's not X. It's Y." more 
 every line; adjectives instead of numbers ("massive", "huge", "staggering"); vague actors ("experts say") — name them;
 explaining the visual metaphor (T8); restating the headline; ending on a summary instead of the question.
 Slop test: if a line could appear in any finance reel about any company, rewrite it with this story's noun and number.
+Editor, 2026-10-31 (T31: "script English written the AI way with a lot of slop"): no listicle frames ("three risks that
+can eat your gain", "that's just the first", "Mint flags…"), no app-ad phrasing ("a few taps away"), no journalese. Talk
+like a person explaining to one friend over chai: short, concrete, plain Indian English. Clauses of 3–6 words (never
+> 10): each clause becomes one subtitle line (T33). A worked example is told step by step — one number per step — so the
+explainer graphic can show each step before any B-roll (T35).
 
 ## Step 6 — Self-score before handing over (write the table into notes.md)
 | criterion | 1–5 |

@@ -4,7 +4,7 @@
 (() => {
   const K = E.K = {};
   const { P, eOut, eIO, lerp, css } = E;
-  K.HERO = 170; K.HEAD = 80; K.SUB = 44; K.TAG = 26;            // the type ladder (T29): hero · heading · subtitle · tag
+  K.HERO = 158; K.HEAD = 80; K.SUB = 44; K.TAG = 26;            // the type ladder (T29): hero · heading · subtitle · tag
   K.hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) };
 
   // ---- glyphs as strokes (never text: the coin's mark is drawing, not a type size)
@@ -14,9 +14,9 @@
   K.biteXY = (j, r = 100) => [r * Math.cos(BITE_ANG[j]), r * Math.sin(BITE_ANG[j])];
 
   // ---- the ₹ coin: same data-asset every return; state = glyph, flip, bites, outlines
-  K.coin = (uid, d) => {
+  K.coin = (uid, d, asset = 'rupee-coin') => {
     const id = uid + 'coin';
-    const el = E.el(`<div data-asset="rupee-coin" class="abs" style="left:0;top:0;width:${d}px;height:${d}px;will-change:transform">
+    const el = E.el(`<div data-asset="${asset}" class="abs" style="left:0;top:0;width:${d}px;height:${d}px;will-change:transform">
       <svg viewBox="-150 -150 300 300" width="${d * 1.5}" height="${d * 1.5}" style="position:absolute;left:${-d * .25}px;top:${-d * .25}px;overflow:visible">
         <defs>
           <radialGradient id="${id}g" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#fff4c8"/><stop offset=".32" stop-color="#f4cd55"/><stop offset=".72" stop-color="#c7922a"/><stop offset="1" stop-color="#7d5010"/></radialGradient>
@@ -62,7 +62,8 @@
   K.groundAt = t => {        // → {w: white coverage 0..1, edge: x of the shutter edge or null, from, to, i}
     const S = E.tl.shots; let i = 0;
     for (let j = 0; j < S.length; j++) if (S[j].at.in <= t + 0.04) i = j;
-    const cur = K.groundOf(S[i]), prev = i > 0 ? K.groundOf(S[i - 1]) : cur, p = eIO(P(t, S[i].at.in - 0.04, S[i].at.in + 0.30));
+    const cur = K.groundOf(S[i]), prev = i > 0 ? K.groundOf(S[i - 1]) : cur, cut = S[i].props && S[i].props.cut;
+    const p = cut ? (t >= S[i].at.in ? 1 : 0) : eIO(P(t, S[i].at.in - 0.04, S[i].at.in + 0.30));   // props.cut: a hand-off cut, no wipe
     if (prev === cur || p >= 1) return { w: cur === 'white' ? 1 : 0, edge: null, i };
     return { w: cur === 'white' ? p : 1 - p, edge: p * 1080, toWhite: cur === 'white', i };
   };
@@ -129,31 +130,48 @@
     css(scrim, { opacity: K.photoCov(t) });
   };
   const STATE_Y = 1110 - 1236;           // statement centre (frame y) in the cue's local coordinates (#play top = 1236)
+  const LINE_H = K.HEAD * 1.12;
+  // even rhythm (T33): compile re-cuts lines to 2–5 words and gives each 2–3-word group one time; inside a group the
+  // words follow each other 2 frames apart so a reveal reads as one even breath, never a pop or a lone word
+  const groupLag = c => { let g = -1, prev = null, j = 0; return c.words.map(w => { if (w.at !== prev) { g++; j = 0; prev = w.at } else j++; return j * 0.07 }) };
+  const BEZ_IN = E.bez(.2, 0, 0, 1);      // x-sol-launch-1m (a) first-image settle curve — every reveal lands on it
   const capBuild = (c, i, el, kind) => {
     const caps = E.tl.captions, prev = caps[i - 1], whole = kind === 'slot' && prev && prev.style === 'slot-cut';
+    const lag = groupLag(c);
     if (kind === 'cut') {
-      const wrap = E.el(`<div style="position:absolute;left:0;width:817px;top:${STATE_Y}px;transform:translateY(-50%);text-align:center"></div>`);
-      const box = E.el(`<div style="display:inline-block;max-width:800px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance"></div>`);
-      const words = c.words.map(w => { const s = E.el(`<span class="w" style="font-size:${K.HEAD}px;font-weight:600;white-space:pre">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`); box.appendChild(s); return s });
-      wrap.appendChild(box); el.appendChild(wrap);
-      const CUT = c.out;
+      // a run of consecutive slot-cut cues builds ONE statement mid-frame (one line per cue), held still, then leaves
+      // in a single frame when the run's last cue ends — the hand-off (spec (b)); words ease in (T32), never pop
+      let f = i, l = i;
+      while (f > 0 && caps[f - 1].style === 'slot-cut') f--;
+      while (l < caps.length - 1 && caps[l + 1].style === 'slot-cut') l++;
+      // each cue's element lives only in its own window, so the run's later cue carries the earlier lines too
+      // (same place, same words, already built) — the statement reads as one block that grows line by line
+      const CUT = caps[l].out, rows = l - f + 1, ws = [], els = [];
+      for (let r = f; r <= i; r++) {
+        const cc = caps[r], lg = groupLag(cc);
+        const wrap = E.el(`<div style="position:absolute;left:0;width:817px;top:${STATE_Y + (r - f - (rows - 1) / 2) * LINE_H}px;transform:translateY(-50%);text-align:center"></div>`);
+        const box = E.el(`<div style="display:inline-block;max-width:800px;line-height:1.08;letter-spacing:-.03em;white-space:nowrap"></div>`);
+        cc.words.forEach((w, j) => { const s = E.el(`<span class="w" style="display:inline-block;font-size:${K.HEAD}px;font-weight:600;white-space:pre">${E.esc(w.t)}${j < cc.words.length - 1 ? ' ' : ''}</span>`); box.appendChild(s); ws.push([w, lg[j]]); els.push(s) });
+        wrap.appendChild(box); el.appendChild(wrap);
+      }
+      const words = els;
       return (t, { mode }) => {
         scrimAt(t);
-        const g = K.groundAt(t), dark = g.edge !== null ? g.w < .5 : mode !== 'light', ink = dark ? '#ffffff' : E.T.ink, acc = dark ? E.T.capDark[1] : E.T.accent;
-        // the engine's outgoing fade/blur/slide is replaced by one hard cut on the next cue's first frame
-        css(el, { opacity: t < CUT ? 1 : 0, filter: 'none', transform: 'none' });
+        const g = K.groundAt(t), dark = g.edge !== null ? g.w < .5 : mode !== 'light', ink = dark ? '#ffffff' : E.T.ink, acc = dark ? E.T.accentHi : E.T.accent;
+        // the engine's own fade/blur/slide is replaced: visible through the whole run, one hard cut at its end
+        css(el, { opacity: t >= c.in - 0.05 && t < CUT ? 1 : 0, filter: 'none', transform: 'none' });
         words.forEach((s, j) => {
-          const w = c.words[j];
-          css(s, { visibility: t >= w.at ? 'visible' : 'hidden', color: w.k ? acc : ink,
+          const [w, lj] = ws[j], k = BEZ_IN(P(t, w.at - 0.04 + lj, w.at + 0.16 + lj));
+          css(s, { opacity: k, filter: `blur(${(1 - k) * 10}px)`, transform: `translateY(${(1 - k) * 18}px)`, color: w.k ? acc : ink,
             textShadow: dark ? '0 2px 18px rgba(0,0,0,.55)' : '0 0 22px rgba(255,255,255,.9)' });
         });
       };
     }
     const wrap = E.el(`<div style="position:absolute;left:0;width:817px;bottom:34px;text-align:center"></div>`);
-    const box = E.el(`<div style="position:relative;display:inline-block;max-width:760px;line-height:1.16;letter-spacing:-.02em;text-wrap:balance"></div>`);
-    const words = c.words.map(w => {
+    const box = E.el(`<div style="position:relative;display:inline-block;max-width:760px;line-height:1.16;letter-spacing:-.02em;white-space:nowrap"></div>`);
+    const words = c.words.map((w, j) => {
       const o = E.el(`<span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding:4px 0 10px;margin-bottom:-10px"></span>`);
-      const s = E.el(`<span class="w" style="display:inline-block;font-size:${K.SUB}px;font-weight:600;white-space:pre">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`);
+      const s = E.el(`<span class="w" style="display:inline-block;font-size:${K.SUB}px;font-weight:600;white-space:pre">${E.esc(w.t)}${j < c.words.length - 1 ? ' ' : ''}</span>`);
       o.appendChild(s); box.appendChild(o); return s;
     });
     const bar = E.el(`<div style="position:absolute;left:50%;bottom:-14px;height:4px;border-radius:2px;width:200px;transform-origin:50% 50%"></div>`);
@@ -162,26 +180,65 @@
     return (t, { mode, out }) => {
       scrimAt(t);
       const ph = K.photoCov(t), g = K.groundAt(t);
-      // mid shutter-wipe the engine's mode already names the next ground; follow what is actually behind the band
       const dark = ph > .5 || (g.edge !== null ? g.w < .5 : mode !== 'light'), ink = dark ? '#ffffff' : E.T.ink;
       const col = ph > 0.01 ? { '*': E.T.capDark[1], '_': E.T.capDark[2], '^': E.T.capDark[3] }
         : { '*': dark ? E.T.accentHi : E.T.accent, '_': dark ? E.T.lossHi : E.T.loss, '^': dark ? E.T.gainHi : E.T.gain };
       const sink = eIO(out);
+      // the line dispenses out of its slot group by group: each group rises on one curve (0.22 s), its words 2 frames apart
+      let filled = 0;
       words.forEach((s, j) => {
-        const w = c.words[j], k = whole ? (t >= c.in ? 1 : 0) : eOut(P(t, w.at - 0.05, w.at + 0.24));
-        css(s, { transform: `translateY(${((1 - k) + sink) * 112}%)`, color: w.k ? col[w.k] || col['*'] : ink,
+        const w = c.words[j], k = whole ? eOut(P(t, c.in, c.in + 0.12)) : BEZ_IN(P(t, w.at - 0.04 + lag[j], w.at + 0.2 + lag[j]));
+        filled += s.offsetWidth * k;
+        css(s, { transform: `translateY(${((1 - k) + sink) * 112}%)`, opacity: Math.min(1, 0.15 + k), color: w.k ? col[w.k] || col['*'] : ink,
           textShadow: dark ? '0 2px 14px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.5)' : '0 0 18px rgba(255,255,255,.85)' });
       });
-      const bk = (whole ? (t >= c.in ? 1 : 0) : eOut(P(t, first - 0.12, first + 0.16))) * (1 - sink);
-      css(bar, { width: Math.min(760, box.offsetWidth + 36) + 'px', transform: `translateX(-50%) scaleX(${bk})`, background: ph > 0.01 ? E.T.capDark[1] : dark ? E.T.accentHi : E.T.accent, opacity: bk });
+      // the slot-line opens with the first group and grows with the line as it fills
+      const bk = (whole ? eOut(P(t, c.in, c.in + 0.12)) : BEZ_IN(P(t, first - 0.1, first + 0.18))) * (1 - sink);
+      css(bar, { width: Math.min(760, Math.max(120, filled) + 36) + 'px', transform: `translateX(-50%) scaleX(${bk})`, background: ph > 0.01 ? E.T.capDark[1] : dark ? E.T.accentHi : E.T.accent, opacity: bk });
     };
   };
   E.capStyle('slot', { build: (c, i, el) => capBuild(c, i, el, 'slot') });
   E.capStyle('slot-cut', { build: (c, i, el) => capBuild(c, i, el, 'cut') });
 
+  // ---- shared curves (T32): every entrance/exit rides one of these; never a raw linear move
+  K.SNAP = E.bez(.2, 0, 0, 1);            // x-sol-launch-1m (a): image settle — eased snap of 4–8 frames
+  K.LAND = E.bez(.24, .26, .18, 1);       // x-sol-launch-1m (b): clutter piece lands (0.40 s)
+  K.ZOOM = E.bez(.54, 0, .44, 1);         // x-sol-launch-1m (c): stepped dive, ease-in-out in ln(scale)
+  // eased snap-in of an element: slide (dx, dy) + scale + blur settle over dur (default 6 frames)
+  K.snapIn = (el, t, t0, o = {}) => {
+    const d = o.dur ?? 0.24, k = (o.ease || K.SNAP)(P(t, t0, t0 + d)), a = eOut(P(t, t0, t0 + d * 0.6));
+    const out = o.out != null ? eIO(P(t, o.out, o.out + (o.outDur ?? 0.24))) : 0;
+    css(el, { opacity: a * (1 - out), filter: `blur(${(1 - k) * (o.blur ?? 10) + out * 10}px)`,
+      transform: `translate(${(1 - k) * (o.dx || 0) + out * (o.ox || 0)}px,${(1 - k) * (o.dy || 0) + out * (o.oy || 0)}px) scale(${lerp(o.s0 ?? 1.06, 1, k) * lerp(1, o.os ?? .96, out)})${o.rot ? ` rotate(${o.rot}deg)` : ''}` });
+    return k;
+  };
+
+  // ---- the passbook: an Indian savings passbook, navy cloth cover, gold rule; closed (open = 0) or open on its pages
+  K.passbook = (uid, w = 260) => {
+    const h = w * .66;
+    const el = E.el(`<div data-asset="passbook" class="abs" style="left:0;top:0;width:${w}px;height:${h}px;will-change:transform">
+      <div class="pg abs" data-asset="passbook-page" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:10px;background:linear-gradient(180deg,#fbfaf4,#e9e5d6);box-shadow:0 24px 50px rgba(0,0,0,.5)">
+        ${[0, 1, 2, 3, 4].map(i => `<div class="abs" style="left:${w * .1}px;top:${h * (.2 + i * .14)}px;width:${w * .8}px;height:2px;background:rgba(40,50,90,.18)"></div>`).join('')}
+        <div class="abs" style="left:${w / 2 - 1}px;top:0;width:2px;height:${h}px;background:rgba(40,50,90,.25)"></div>
+        <div class="cr abs" style="left:${w * .56}px;top:${h * .5}px;width:${w * .36}px;height:${h * .2}px;clip-path:inset(0 100% 0 0)">
+          <svg class="abs" style="left:0;top:0" width="${h * .2}" height="${h * .2}" viewBox="-60 -60 120 120"><path d="${K.RUPEE}" fill="none" stroke="#1e8e4e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="abs" style="left:${h * .26}px;top:${h * .08}px;width:${w * .36 - h * .26}px;height:${h * .05}px;border-radius:3px;background:#1e8e4e"></div></div></div>
+      <div class="cv abs" style="left:0;top:0;width:${w}px;height:${h}px;border-radius:10px;transform-origin:50% 0%;background:linear-gradient(160deg,#24346e,#121b3d);box-shadow:0 24px 50px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.18) inset">
+        <div class="abs" style="left:${w * .08}px;top:${h * .12}px;width:${w * .84}px;height:${h * .76}px;border-radius:6px;border:2px solid rgba(244,205,85,.55)"></div>
+        <svg class="abs" style="left:${w / 2 - 26}px;top:${h / 2 - 26}px" width="52" height="52" viewBox="-60 -60 120 120"><circle r="54" fill="none" stroke="#f4cd55" stroke-width="6"/><path d="${K.RUPEE}" transform="scale(.8)" fill="none" stroke="#f4cd55" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`);
+    const cv = el.querySelector('.cv'), pg = el.querySelector('.pg'), cr = el.querySelector('.cr');
+    return { el, w, h, set(s) {
+      const op = s.open ?? 0;   // cover lifts away (scaleY → 0 around its top edge) to show the pages
+      css(el, { transform: `translate(${s.x - w / 2}px,${s.y - h / 2}px) scale(${s.scale ?? 1}) rotate(${s.rot || 0}deg)`, opacity: s.o ?? 1 });
+      css(cv, { transform: `scaleY(${Math.max(0.001, 1 - op)})`, opacity: op > .98 ? 0 : 1 });
+      css(pg, { opacity: op > 0 ? 1 : 0 });
+      css(cr, { clipPath: `inset(0 ${((1 - (s.credit ?? 0)) * 100).toFixed(2)}% 0 0)` });   // a green ₹ credit line writes in
+    } };
+  };
+
   // shared layer fade for every shot of this reel: focus in at T, focus out from N
   K.fade = (layer, t, T, N, inBlur = true) => {
-    const a = inBlur ? eOut(P(t, T - 0.02, T + 0.3)) : 1, b = P(t, N, N + 0.36);
+    const a = inBlur ? eOut(P(t, T - 0.02, T + 0.3)) : 1, b = eIO(P(t, N, N + 0.36));
     css(layer, { opacity: a * (1 - b), filter: `blur(${(1 - a) * 16 + b * 16}px)` });
   };
 })();

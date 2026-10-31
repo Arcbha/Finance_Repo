@@ -218,6 +218,70 @@ def chunk_reveal(toks, max_words=3, min_gap=0.5):
             tk["at"] = g[0]["at"]
 
 
+def even_rhythm(kept, lo=3, hi=5):
+    """Subtitle rhythm (T33, editor 2026-10-31: "sometimes 4 words come together, sometimes one"): shotlist
+    captions.rhythm "even" re-cuts the whole subtitle stream into lines of lo–hi words (break at punctuation once a line
+    has lo words, always at hi; a short tail joins the line before or splits it evenly), then reveals each line in groups
+    of 2–3 words (4 → 2+2, 5 → 3+2); an emphasised word never stands alone. Groups land on their first word's spoken time."""
+    words = [dict(w) for c in kept for w in c["words"]]
+    if not words:
+        return kept
+    punct = lambda w: re.search(r"[,.;:!?\u2014]$", w["t"])
+    clauses, cur = [], []
+    for w in words:                                        # clauses first: a line never straddles a sentence break
+        cur.append(w)
+        if punct(w):
+            clauses.append(cur); cur = []
+    if cur:
+        clauses.append(cur)
+    # never end a line (or a reveal group) on a function word: "and India taxes the / gain…" reads machine-cut (critic
+    # on us-stocks-3-risks); a boundary moves by one word to the nearest sense break
+    FUNC = {"the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "by", "from", "and", "but", "or", "so", "if",
+            "may", "might", "can", "will", "would", "could", "should", "is", "are", "was", "were", "be", "been", "has", "have",
+            "had", "do", "does", "your", "my", "our", "their", "its", "his", "her", "this", "that", "these", "those", "as",
+            "than", "like", "when", "while", "into", "onto", "about", "per", "not", "no", "just", "every", "each"}
+    fw = lambda w: re.sub(r"[^\w']", "", w["t"].lower()) in FUNC and not punct(w)
+    pieces = []
+    for cl in clauses:                                     # a long clause splits into even parts of ≤ hi words
+        k = -(-len(cl) // hi)
+        q, r = divmod(len(cl), k)
+        cuts, i = [], 0
+        for j in range(k - 1):
+            i += q + (1 if j < r else 0)
+            best = next((c for c in (i, i + 1, i - 1, i + 2, i - 2)
+                         if (cuts[-1] if cuts else 0) + 2 <= c <= len(cl) - 2 and c - (cuts[-1] if cuts else 0) <= hi
+                         and not fw(cl[c - 1])), i)
+            cuts.append(best); i = best
+        prev = 0
+        for c in cuts + [len(cl)]:
+            pieces.append(cl[prev:c]); prev = c
+    lines = []
+    for pc in pieces:                                      # short pieces join a neighbour while the line stays ≤ hi
+        if lines and (len(pc) < lo or len(lines[-1]) < lo) and len(lines[-1]) + len(pc) <= hi:
+            lines[-1] = lines[-1] + pc
+        else:
+            lines.append(pc)
+    out = []
+    for i, ln in enumerate(lines):
+        n = len(ln)
+        cut = next((j + 1 for j, w in enumerate(ln[:-1]) if punct(w) and 2 <= j + 1 <= 3 and 2 <= n - j - 1 <= 3), None)
+        if not cut and n in (4, 5):                        # reveal groups also avoid ending on a function word
+            cut = next((c for c in ((3, 2) if n == 5 else (2,)) + ((2, 3) if n == 5 else ()) if not fw(ln[c - 1])), None)
+        sizes = [n] if n <= 3 else [cut, n - cut] if cut else [2, 2] if n == 4 else [3, 2] if n == 5 else [3] * (n // 3) + ([n % 3] if n % 3 else [])
+        k = 0
+        for sz in sizes:
+            g = ln[k:k + sz]; k += sz
+            for w in g:
+                w["at"] = g[0]["at"]
+        ln[-1]["sp"] = False
+        mark = lambda w: f"*{'' if w['k'] == 'a' else w['k']}{w['t']}*" if w["k"] else w["t"]
+        out.append({"in": kept[0]["in"] if i == 0 else round(ln[0]["at"], 3), "text": " ".join(mark(w) for w in ln), "words": ln})
+    for a, b in zip(out, out[1:]):
+        a["out"] = b["in"]
+    out[-1]["out"] = kept[-1]["out"]
+    return out
+
+
 EMPH = re.compile(r"\*([\^_]?)([^*]+)\*")
 
 
@@ -300,7 +364,7 @@ def compile_broll(reel, items, clock):
         if end - at[0] > 4.5:
             raise CompileError(f"broll {j}: {end - at[0]:.1f}s on screen — a cutaway is ≤ 4.5s; the A-roll carries the story")
         item = {"kind": kind, "at": at, "out": round(end, 3), "images": imgs, "tone": b.get("tone", "duo")}
-        for k in ("name", "role", "side", "y", "names", "focus"):
+        for k in ("name", "role", "side", "y", "names", "focus", "soft"):
             if k in b:
                 item[k] = b[k]
         if kind == "cameo" and not b.get("name"):
@@ -411,8 +475,10 @@ def compile_reel(arg, final=False):
     camv2 = sl.get("camera") == "v2"
     for c in kept:
         c["words"] = cue_words(c, clock)
-        if camv2 or cap.get("reveal") == "chunk":
+        if (camv2 or cap.get("reveal") == "chunk") and cap.get("rhythm") != "even":
             chunk_reveal(c["words"])
+    if cap.get("rhythm") == "even":
+        kept = even_rhythm(kept)
     # cue styles: captions.cues {"<cue index>": style} wins, else captions.rotation cycles, else serif
     rot = cap.get("rotation") or ["serif"]
     for k, c in enumerate(kept):

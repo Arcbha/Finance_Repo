@@ -3,12 +3,28 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-10-31 · us-stocks-3-risks v2 (storyteller rewrite, awaiting the editor)
+- v1's example was one compressed line ("In its example, Google climbs, but the rupee gets stronger while you hold, so your gain shrinks when you convert it back") — three moves in one sentence, no numbers, nothing for a graphic to step through.
+- v2 tells it in six steps, one number per step, in graphic order: 10 shares at $240 (voice) → ₹2,28,000 you pay (screen) → Google rises to $280 (voice) / $ +16.7% (screen) → rupee stronger, ₹90 (voice) → "each dollar brings home fewer rupees" (the gloss a first-timer needs) → $ +16.7% vs ₹ +10.5% (screen). Rule: split a worked example so the voice says the inputs and the screen shows the results (V10), and say the mechanism in one plain clause ("fewer rupees per dollar") rather than the jargon ("the rupee appreciates").
+- Jargon swapped for life words: "slab rate" → "taxed like your salary". A listicle CTA ("which one would hurt you most?") dies with the listicle; the CTA grows from the last line instead.
+
+## 2026-10-31 · us-stocks-3-risks (editor: "the script English is written the AI way with a lot of slop") -> T31
+- Lines the editor read as slop, from the approved script (do not write them again): "Mint flags three risks that can eat your gain." · "That's just the first." · "Meta, Nvidia, SpaceX are a few taps away." The pattern: listicle frame ("three risks that..."), marketing idiom ("a few taps away"), journalese ("flags"), rhetorical scaffolding ("that's just the first").
+- Wanted: plain Indian English to one friend, short concrete sentences, clauses of 3–6 words (they become the subtitle lines, T33). Say the thing: what happens to the money, in rupees, in the order it happens.
+- Self-score gave "Slop-free 5/5" and script_check passed: neither catches this. The anti-slop pass must read the script aloud as a person and strike any line the viewer would not say to a friend; the critic checks it (step 12).
+- The editor gave no rewrite lines yet: add his own phrasing here when he sends it.
+
 ## 2026-10-30 · us-stocks-3-risks v1 (storyteller, Phase A — a listicle article, no editor verdict yet)
 - A "3 risks" article is an AND-THEN list by nature. It passed the dance by giving the list one carrier object (a ₹ coin
   that leaves the Nifty, becomes dollars and loses a bite per risk) and head-fake links between the items: "That's just
   the first." (after the long currency builder) and "Even a clean exit gets taxed…" (the BUT into risk 3).
 - A hero that the VO can't say without repeating it (V10) gets a plain-word stand-in that the hero defines: "if you sell
-  too *soon*" under "24 MONTHS"; "Google climbs" / "your gain shrinks" under "$ +16.7%" / "₹ +10.5%".
+  "Google climbs" / "your gain shrinks" under "$ +16.7%" / "₹ +10.5%". Exception (critic, us-stocks-3-risks v2): a
+  threshold the rule turns on (a holding period, a limit) is said in the voice in plain words ("Sell within two
+  years," under "24 MONTHS"), never as a vague stand-in ("too soon") the picture alone must define.
+- Critic (us-stocks-3-risks v2): "may have few buyers, so you may sell for less" hedges twice and reads flat. Rule: one
+  hedge per sentence, on the cause; the consequence is said plainly ("can have few buyers, so you get stuck selling
+  cheap"). A contrast word that leans on the example ("smaller" after Google) gets its bridge ("But smaller …").
 - A source's hypothetical (Mint's Google at $240/₹95) ships only as "MINT'S EXAMPLE" + "In its example"; its % are
   computed from the article's inputs into prices.json `figures` with `"example": true`.
 - Budget: 3 risks + hook + kinetic montage + loop + CTA = ~102 words, 16 breaks → 46.5 s estimated (voice 44.3 s);

@@ -1,67 +1,69 @@
-# us-stocks-3-risks — script
+# us-stocks-3-risks — script (v2, rewrite after the editor's 2026-10-31 verdict; v1 → script-v1.md)
 
 Status: approved
 Source: Mint, Eshita Gain, 30 Oct 2026 04:38 PM IST — https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html
 
 ## Brief
 STAKE: You're moving money out of a falling Nifty into US stocks — the gain you see in dollars is not the gain that lands in your Indian bank account.
-QUESTION: What can eat a US-stock gain before it comes home to you?
-ANGLE: fear (advice-question)
-LENS: "3 risks of US investing" listicle (currency, liquidity, tax) → the round trip of one rupee: it leaves a sinking Nifty, becomes dollars, and every risk is a bite out of it on the way back home.
-LAST LINE: You left the Nifty for dollars, but your gain still comes home in rupees.
+QUESTION: How much of a US-stock gain actually comes home to you in rupees?
+ANGLE: explainer-with-stakes (fear)
+LENS: "3 risks of US investing" listicle (currency, liquidity, tax) → one worked rupee round trip, told step by step: you pay in rupees, win in dollars, and get paid back in rupees.
+LAST LINE: You left the Nifty for dollars, but your gain comes home in rupees.
 AUDIENCE: a 27-year-old with a Nifty SIP that's red this year, who just saw the US-stocks tab in their broker's app.
-CTA: Which one would hurt you most? Comment below.
+CTA: Send this to a friend buying US stocks.
 
-## Hook options (T26 frame 0 + line)
-1. KEPT — "Nifty's sinking, so you're eyeing US stocks?" · frame 0: a ₹ coin already mid-leap off a red, breaking Nifty 50 line toward a lit Nasdaq sign; "NIFTY −11.8%". Why: subject (Nifty, US stocks) and the viewer's move in 7 words; the image says "money is jumping ship" with no words; the same coin carries every risk and leaps back home at the end (V11).
-2. "Your Nifty's red, your friend's Nvidia isn't. Tempted?" · frame 0: a ₹500 note fed into the Nasdaq billboard like an ATM slot. Rejected: implies a Nvidia return we'd need to price-check and turns the reel into FOMO, not the risk.
-3. "Moving money to US stocks? Three things eat the gain." · frame 0: a suitcase stamped ₹ with a USA tag sliding off a red down-arrow. Rejected: drops the Nifty stake that explains why now; the suitcase can't change state the way a coin can.
+## Hook options (frame 0 + line)
+1. KEPT — "Nifty's falling, so you're buying US stocks?" (7 words) · frame 0: the ₹ coin mid-leap off a red, breaking Nifty 50 line toward a lit Nasdaq sign; "NIFTY −11.8%". Why: names the market, the move and the viewer in one listen; the coin is the device the last frame reverses.
+2. "Your US stock gain isn't your rupee gain." · rejected: true, but it's the thesis said up front — nothing left to explain, and no "why now" (the Nifty).
+3. "Nifty's red. Is America any safer?" · rejected: a riddle-ish question that sounds like a tip; the reel isn't about safety, it's about what comes home.
 
 ## Beats (BUT / THEREFORE)
-1. The Nifty is sinking, you're eyeing US stocks.
-   THEREFORE
-2. Meta, Nvidia, SpaceX are a few taps away.
+1. Nifty's falling, so you're buying US stocks.
    BUT
-3. Mint flags three risks that can eat the gain.
-   THEREFORE (risk 1)
-4. Google climbs in dollars, BUT the rupee strengthens, SO the gain shrinks on conversion.
-   BUT (head fake: that's only the first)
-5. Smaller US stocks have few buyers, SO you sell at a discount.
-   BUT (even the clean exit)
-6. India taxes the gain at your slab rate if you sell within 24 months.
+2. Your gain is in dollars (open loop: so what?).
+   THEREFORE (Mint's numbers answer it)
+3. You buy 10 Google shares at $240, dollar at ₹95; Google rises to $280.
+   BUT
+4. The rupee gets stronger, to ₹90 a dollar.
    THEREFORE
-7. You left the Nifty for dollars, BUT your gain comes home in rupees.
+5. Each dollar brings home fewer rupees.
    THEREFORE
-8. CTA: which one would hurt you most?
+6. Google did well, BUT your gain shrank in rupees.
+   BUT (selling itself can cost you)
+7. BUT smaller US stocks can have few buyers, SO you get stuck selling cheap.
+   BUT (even a good sale)
+8. Sell within two years, and India taxes the gain like your salary.
+   THEREFORE
+9. You left the Nifty for dollars, BUT your gain comes home in rupees.
+   THEREFORE
+10. CTA: send this to a friend buying US stocks.
 
 ## AV script
-Type ladder (T29, 4 sizes): H hero · He heading · S subtitle size · T tag. Shot text ≤ 6 words per row (T23). Hero figures are never in the VO (V10).
-Repeatable asset: the ₹ coin (rows 1, 2, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17). Kinetic beat: rows 3–4.
+Fully kinetic (T34): every row is pinned anchor + eased moves (ease-out in, ease-in out, 4–8-frame snaps, 2–3-frame stagger), stepped zooms or hand-off cuts (T32) — no pops. On-screen words ≤ 6 per row (T23). V10: the voice says the example's inputs ($240, ₹95, $280, ₹90); the graphic's heroes are the results the voice never says (₹2,28,000, $ +16.7 %, ₹ +10.5 %) — all computed in prices.json `figures`. EXPLAIN rows (4–9) carry no B-roll; the first B-roll is row 10, after the example lands (T35).
 
 | # | VIDEO | AUDIO |
 |---|---|---|
-| 1 | Frame 0, already moving: the ₹ coin mid-leap off the red Nifty 50 line (2026, prices.json NIFTY50) as the line breaks downward; a lit Nasdaq sign waits top-right. Text: "NIFTY −11.8%" (H, computed from prices.json, never typed). | **VO:** "Nifty's sinking," |
-| 2 | The coin lands on the Nasdaq sign; on 'US stocks' the Times Square Nasdaq photo fills the frame and the coin glints on it. No new text. | **VO:** "so you're eyeing US stocks?" |
-| 3 | KINETIC: the word "US" (H) pinned dead centre, never moving or resizing; full-bleed marks snap beneath it every ~0.5 s — Meta (on 'Meta'), Nvidia (on 'Nvidia'), SpaceX (on 'SpaceX'), then Tesla, Microsoft, Amazon. Six snaps, ~4.2–6.8 s. | **VO:** "Meta, Nvidia, even SpaceX" |
-| 4 | Montage ends on a still read (~1.2 s): the last snap is a phone with a broker's US-stocks tab; a thumb taps once under the pinned "US". | **VO:** "are now a few taps away." |
-| 5 | Mint masthead slides in; the statement "But Mint flags three risks" sits centred at S size and hands off word by word into the subtitle band (never both at once). | **VO:** "But Mint flags three risks" |
-| 6 | The ₹ coin returns, alone, centre; three dotted bite outlines close in around its rim, heading for it. No text. | **VO:** "that can eat your gain." |
-| 7 | Tag "MINT'S EXAMPLE" (T). The coin drops into an exchange slot and comes out as a $ coin; ten Google share tiles climb; on 'climbs' "$ +16.7%" counts up (H). | **VO:** "In its example, Google climbs," |
-| 8 | An exchange-rate board flips: the ₹ side bulks up as the $ side thins (direction only, no rates). The $ coin starts back through the slot. | **VO:** "but the rupee gets stronger while you hold," |
-| 9 | The coin comes out as ₹ and visibly smaller; on 'shrinks' "₹ +10.5%" lands (H) beside "$ +16.7%", which dims to secondary. First bite outline fills in. Still read at the tail. | **VO:** "so your gain shrinks when you convert it back." |
-| 10 | Hard turn: the filled bite slides away, two dotted bites remain on the coin's rim and one pulses. No text. | **VO:** "That's just the first." |
-| 11 | A wall of small, nameless US ticker tiles; the coin (as $) sits on a "SELL" button (He) that pulses — the buyer side of the counter stays empty. | **VO:** "Smaller US stocks can have so few buyers" |
-| 12 | A red price tag clips onto the coin and is slashed down (no number); the coin slides down a ramp; second bite fills. | **VO:** "that you sell at a discount." |
-| 13 | The coin flies an arc from the US back toward India; an Indian income-tax return header (asset) rises to meet it. Heading "TAX CLOCK" (He). | **VO:** "Even a clean exit gets taxed in India," |
-| 14 | A clock face sweeps; "24 MONTHS" (H) on its rim; the coin leaves before the hand completes the loop and the third bite fills. | **VO:** "at your slab rate if you sell too soon." |
-| 15 | V11 — frame 0 mirrored: same framing, the coin leaps back from the Nasdaq sign onto the red Nifty line, now smaller with three bites out of its rim. The line "You left the Nifty for dollars" sits at S size and hands off into the subtitle. | **VO:** "You left the Nifty for dollars," |
-| 16 | The bitten coin drops into an Indian bank passbook, which closes on it. No text. | **VO:** "but your gain still comes home in rupees." |
-| 17 | Final frame = frame 0's device with the payoff: the bitten coin on the red Nifty line in frame 0's framing, its three bites labelled "RUPEE · EXIT · TAX" (T); on 'Comment' a small comment bubble (new asset) pops beside the coin. Holds as the read-breather. | **VO:** "Which one would hurt you most? Comment below." |
+| 1 | KINETIC. Frame 0, already moving: the ₹ coin mid-leap off the red Nifty 50 line (prices.json NIFTY50) as its last segment cracks downward; a lit Nasdaq sign waits top-right. Text: "NIFTY −11.8%" (hero, computed, unspoken). | **VO:** "Nifty's falling," |
+| 2 | KINETIC. The coin lands on the Nasdaq sign; the word "US" pins dead centre; Meta, Nvidia, Tesla, Amazon marks slide in beneath it one by one on an eased 0.5 s metronome. Text: "US". | **VO:** "so you're buying US stocks?" |
+| 3 | KINETIC. Hand-off cut: the montage clears, the coin is pinned centre and flips (eased half-turn) from ₹ to $ on 'dollars'; an Indian bank passbook eases up beneath it, waiting (it closes on the coin in row 15). No text. | **VO:** "But your gain is in dollars." |
+| 4 | EXPLAIN 1 · KINETIC. White ground. Tag "MINT'S EXAMPLE" + Google mark top. Ten Google share tiles slide into a pinned 2×5 grid, staggered 2 frames apart (count them: 10). Voice says "$240"; nothing on screen repeats it. | **VO:** "In Mint's example, you buy 10 Google shares at $240," |
+| 5 | EXPLAIN 2 · KINETIC. A ₹ note stack slides in under the grid (what you paid); on 'rupees' hero "₹2,28,000" lands under heading "YOU PAY" (unspoken; 10 × 240 × 95). | **VO:** "with the dollar at ₹95." |
+| 6 | EXPLAIN 3 · KINETIC. Stepped zoom (2 steps) into the grid; the tiles step up one notch together; "$ +16.7%" counts up (hero, unspoken); "₹2,28,000" eases down to tag size. | **VO:** "Google rises to $280." |
+| 7 | EXPLAIN 4 · KINETIC. A pinned balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ side swings down with a small overshoot — the rupee now weighs more. No numbers (voice says ₹90). No text. | **VO:** "But the rupee gets stronger, to ₹90 a dollar." |
+| 8 | EXPLAIN 5 · KINETIC. One $ coin drops through an exchange slot; a stack of ₹ coins builds out the bottom and stops a sliver short of a dotted outline of the old stack (heights in the exact 90 : 95 ratio). No text. | **VO:** "So each dollar brings home fewer rupees." |
+| 9 | EXPLAIN 6 · KINETIC. Split frame, pinned: "$ +16.7%" left dims to secondary; on 'shrank' "₹ +10.5%" lands right as the hero (both computed, unspoken). Still read ~1.2 s at the tail. | **VO:** "Google did well, but your gain shrank in rupees." |
+| 10 | KINETIC + first B-roll (the example has landed). NYSE facade photo, slow push; hand-off cut to a wall of small nameless ticker tiles, a "SELL" button pinned centre (heading), the buyer column beside it empty. | **VO:** "But smaller US stocks can have few buyers," |
+| 11 | KINETIC. The coin sits on SELL; a price tag clips onto it and steps down in three eased snaps (no numbers). | **VO:** "so you get stuck selling cheap." |
+| 12 | KINETIC. Hand-off cut: "24 MONTHS" pinned (hero, unspoken) on a clock rim; the hand sweeps (eased) and the coin leaves before it closes the loop. | **VO:** "Sell within two years," |
+| 13 | KINETIC. An Indian income-tax return header slides in; the coin drops onto the same slab rung as a salary slip (payslip asset). Tag: "SLAB RATE". | **VO:** "and India taxes the gain like your salary." |
+| 14 | KINETIC + B-roll: ₹10 coin on ₹500 notes photo, slow push; hand-off cut to frame 0's framing: the coin, smaller, leaps back from the Nasdaq sign toward the red Nifty line. No text. | **VO:** "You left the Nifty for dollars," |
+| 15 | KINETIC. The coin lands on the Nifty line where it started (frame 0 answered); the passbook from row 3 closes on it. No text. | **VO:** "but your gain comes home in rupees." |
+| 16 | Final frame = frame 0's device with the payoff: the smaller coin back on the red Nifty line in frame 0's framing; on 'Send' a share-arrow icon eases in beside it. Holds as the read-breather. No text (subtitle carries the CTA). | **VO:** "Send this to a friend buying US stocks." |
 
 ## Narration
-[hook] Nifty's *_sinking*, <break time="0.3s" /> so you're eyeing *US stocks*? <break time="0.7s" />
-[context] *Meta*, Nvidia, even SpaceX are now a few taps away. <break time="0.45s" /> But Mint flags *three risks* <break time="0.25s" /> that can eat your gain. <break time="0.75s" />
-[proof] In its example, Google *^climbs*, <break time="0.3s" /> but the rupee gets *stronger* while you hold, <break time="0.4s" /> so your gain *_shrinks* when you convert it back. <break time="0.6s" /> That's just the *first*. <break time="0.45s" /> Smaller US stocks can have so few *buyers* <break time="0.3s" /> that you sell at a *_discount*. <break time="0.8s" />
-[turn] Even a clean exit gets taxed in *India*, <break time="0.35s" /> at your slab rate if you sell too *soon*. <break time="0.7s" />
-[sowhat] You left the Nifty for *dollars*, <break time="0.4s" /> but your gain still comes home in *rupees*. <break time="0.65s" />
-[end] Which one would hurt you *most*? <break time="0.3s" /> Comment below.
+[hook] Nifty's *_falling*, <break time="0.3s" /> so you're buying *US stocks*? <break time="0.65s" />
+[context] But your gain is in *dollars*. <break time="0.6s" />
+[proof] In Mint's *example*, <break time="0.3s" /> you buy *10 Google shares* <break time="0.15s" /> at {$240|two hundred forty dollars}, <break time="0.35s" /> with the dollar at <break time="0.2s" /> {₹95|ninety-five rupees}. <break time="0.6s" /> Google *^rises* <break time="0.15s" /> to {$280|two hundred eighty dollars}. <break time="0.45s" /> But the rupee gets *stronger*, <break time="0.2s" /> to {₹90|ninety rupees} a dollar. <break time="0.35s" /> So each dollar brings home *fewer* rupees. <break time="0.4s" /> Google did *well*, <break time="0.3s" /> but your gain *_shrank* in rupees. <break time="0.65s" />
+[turn] But smaller US stocks can have few *buyers*, <break time="0.25s" /> so you get stuck selling *_cheap*. <break time="0.4s" /> Sell within *two years*, <break time="0.3s" /> and India taxes the gain like your *salary*. <break time="0.6s" />
+[sowhat] You left the Nifty for *dollars*, <break time="0.35s" /> but your gain comes home in *rupees*. <break time="0.6s" />
+[end] Send this to a friend buying *US stocks*.
