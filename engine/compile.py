@@ -234,14 +234,27 @@ def even_rhythm(kept, lo=3, hi=5):
             clauses.append(cur); cur = []
     if cur:
         clauses.append(cur)
+    # never end a line (or a reveal group) on a function word: "and India taxes the / gain…" reads machine-cut (critic
+    # on us-stocks-3-risks); a boundary moves by one word to the nearest sense break
+    FUNC = {"the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "by", "from", "and", "but", "or", "so", "if",
+            "may", "might", "can", "will", "would", "could", "should", "is", "are", "was", "were", "be", "been", "has", "have",
+            "had", "do", "does", "your", "my", "our", "their", "its", "his", "her", "this", "that", "these", "those", "as",
+            "than", "like", "when", "while", "into", "onto", "about", "per", "not", "no", "just", "every", "each"}
+    fw = lambda w: re.sub(r"[^\w']", "", w["t"].lower()) in FUNC and not punct(w)
     pieces = []
     for cl in clauses:                                     # a long clause splits into even parts of ≤ hi words
         k = -(-len(cl) // hi)
         q, r = divmod(len(cl), k)
-        i = 0
-        for j in range(k):
-            n = q + (1 if j < r else 0)
-            pieces.append(cl[i:i + n]); i += n
+        cuts, i = [], 0
+        for j in range(k - 1):
+            i += q + (1 if j < r else 0)
+            best = next((c for c in (i, i + 1, i - 1, i + 2, i - 2)
+                         if (cuts[-1] if cuts else 0) + 2 <= c <= len(cl) - 2 and c - (cuts[-1] if cuts else 0) <= hi
+                         and not fw(cl[c - 1])), i)
+            cuts.append(best); i = best
+        prev = 0
+        for c in cuts + [len(cl)]:
+            pieces.append(cl[prev:c]); prev = c
     lines = []
     for pc in pieces:                                      # short pieces join a neighbour while the line stays ≤ hi
         if lines and (len(pc) < lo or len(lines[-1]) < lo) and len(lines[-1]) + len(pc) <= hi:
@@ -252,6 +265,8 @@ def even_rhythm(kept, lo=3, hi=5):
     for i, ln in enumerate(lines):
         n = len(ln)
         cut = next((j + 1 for j, w in enumerate(ln[:-1]) if punct(w) and 2 <= j + 1 <= 3 and 2 <= n - j - 1 <= 3), None)
+        if not cut and n in (4, 5):                        # reveal groups also avoid ending on a function word
+            cut = next((c for c in ((3, 2) if n == 5 else (2,)) + ((2, 3) if n == 5 else ()) if not fw(ln[c - 1])), None)
         sizes = [n] if n <= 3 else [cut, n - cut] if cut else [2, 2] if n == 4 else [3, 2] if n == 5 else [3] * (n // 3) + ([n % 3] if n % 3 else [])
         k = 0
         for sz in sizes:

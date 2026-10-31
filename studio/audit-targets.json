@@ -67,5 +67,6 @@
  "pops_max": 3,
  "linear_lerps_max": 2,
  "kinetic_cover_min": 0.6,
- "notes_t32": "T32–T35 (editor 2026-10-31 on us-stocks-3-risks): eased motion (≤ 3 single-frame pops reel-wide, kinetic beats included), subtitle rhythm (captions.rhythm even: lines 2–5 words, reveals 2–3), kinetic coverage ≥ 60 % of runtime, explainer beats never covered by B-roll."
+ "notes_t32": "T32–T35 (editor 2026-10-31 on us-stocks-3-risks): eased motion (≤ 3 single-frame pops reel-wide, kinetic beats included), subtitle rhythm (captions.rhythm even: lines 2–5 words, reveals 2–3), kinetic coverage ≥ 60 % of runtime, explainer beats never covered by B-roll.",
+ "min_broll_pct_explained": 8
 }

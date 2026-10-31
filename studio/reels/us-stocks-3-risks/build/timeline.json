@@ -207,7 +207,7 @@
   },
   {
    "kind": "step",
-   "at": 31.616,
+   "at": 31.357,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -235,7 +235,7 @@
   },
   {
    "kind": "step",
-   "at": 36.377,
+   "at": 38.004,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -245,7 +245,7 @@
   },
   {
    "kind": "step",
-   "at": 37.678,
+   "at": 39.712,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -255,7 +255,7 @@
   },
   {
    "kind": "step",
-   "at": 39.712,
+   "at": 40.947,
    "amt": 0.045,
    "lvl": 0.045,
    "dur": 0,
@@ -1135,7 +1135,7 @@
   },
   {
    "in": 30.182,
-   "text": "Smaller US stocks may",
+   "text": "Smaller US stocks",
    "words": [
     {
      "t": "Smaller",
@@ -1152,40 +1152,40 @@
     {
      "t": "stocks",
      "k": "",
-     "sp": true,
-     "at": 30.899
-    },
-    {
-     "t": "may",
-     "k": "",
      "sp": false,
-     "at": 30.899
+     "at": 30.182
     }
    ],
-   "out": 31.616,
+   "out": 31.357,
    "style": "slot"
   },
   {
-   "in": 31.616,
-   "text": "have few *buyers,*",
+   "in": 31.357,
+   "text": "may have few *buyers,*",
    "words": [
+    {
+     "t": "may",
+     "k": "",
+     "sp": true,
+     "at": 31.357
+    },
     {
      "t": "have",
      "k": "",
      "sp": true,
-     "at": 31.616
+     "at": 31.357
     },
     {
      "t": "few",
      "k": "",
      "sp": true,
-     "at": 31.616
+     "at": 31.941
     },
     {
      "t": "buyers,",
      "k": "a",
      "sp": false,
-     "at": 31.616
+     "at": 31.941
     }
    ],
    "out": 33.028,
@@ -1193,7 +1193,7 @@
   },
   {
    "in": 33.028,
-   "text": "so you may",
+   "text": "so you may sell",
    "words": [
     {
      "t": "so",
@@ -1210,43 +1210,35 @@
     {
      "t": "may",
      "k": "",
-     "sp": false,
-     "at": 33.028
-    }
-   ],
-   "out": 33.739,
-   "style": "slot"
-  },
-  {
-   "in": 33.739,
-   "text": "sell for *_less.*",
-   "words": [
+     "sp": true,
+     "at": 33.48
+    },
     {
      "t": "sell",
      "k": "",
-     "sp": true,
-     "at": 33.739
-    },
+     "sp": false,
+     "at": 33.48
+    }
+   ],
+   "out": 34.064,
+   "style": "slot"
+  },
+  {
+   "in": 34.064,
+   "text": "for *_less.* Sell too *soon,*",
+   "words": [
     {
      "t": "for",
      "k": "",
      "sp": true,
-     "at": 33.739
+     "at": 34.064
     },
     {
      "t": "less.",
      "k": "_",
      "sp": false,
-     "at": 33.739
-    }
-   ],
-   "out": 35.048,
-   "style": "slot"
-  },
-  {
-   "in": 35.048,
-   "text": "Sell too *soon,*",
-   "words": [
+     "at": 34.064
+    },
     {
      "t": "Sell",
      "k": "",
@@ -1271,7 +1263,7 @@
   },
   {
    "in": 36.377,
-   "text": "and India taxes the",
+   "text": "and India taxes the gain",
    "words": [
     {
      "t": "and",
@@ -1289,45 +1281,45 @@
      "t": "taxes",
      "k": "",
      "sp": true,
-     "at": 37.028
+     "at": 36.377
     },
     {
      "t": "the",
      "k": "",
-     "sp": false,
-     "at": 37.028
-    }
-   ],
-   "out": 37.678,
-   "style": "slot"
-  },
-  {
-   "in": 37.678,
-   "text": "gain like your *salary.*",
-   "words": [
+     "sp": true,
+     "at": 37.419
+    },
     {
      "t": "gain",
      "k": "",
-     "sp": true,
-     "at": 37.678
-    },
+     "sp": false,
+     "at": 37.419
+    }
+   ],
+   "out": 38.004,
+   "style": "slot"
+  },
+  {
+   "in": 38.004,
+   "text": "like your *salary.*",
+   "words": [
     {
      "t": "like",
      "k": "",
      "sp": true,
-     "at": 37.678
+     "at": 38.004
     },
     {
      "t": "your",
      "k": "",
      "sp": true,
-     "at": 38.329
+     "at": 38.004
     },
     {
      "t": "salary.",
      "k": "a",
      "sp": false,
-     "at": 38.329
+     "at": 38.004
     }
    ],
    "out": 39.712,
@@ -1335,7 +1327,7 @@
   },
   {
    "in": 39.712,
-   "text": "You left the",
+   "text": "You left the Nifty",
    "words": [
     {
      "t": "You",
@@ -1352,34 +1344,34 @@
     {
      "t": "the",
      "k": "",
-     "sp": false,
-     "at": 39.712
-    }
-   ],
-   "out": 40.555,
-   "style": "slot"
-  },
-  {
-   "in": 40.555,
-   "text": "Nifty for *dollars,*",
-   "words": [
+     "sp": true,
+     "at": 40.296
+    },
     {
      "t": "Nifty",
      "k": "",
-     "sp": true,
-     "at": 40.555
-    },
+     "sp": false,
+     "at": 40.296
+    }
+   ],
+   "out": 40.947,
+   "style": "slot"
+  },
+  {
+   "in": 40.947,
+   "text": "for *dollars,*",
+   "words": [
     {
      "t": "for",
      "k": "",
      "sp": true,
-     "at": 40.555
+     "at": 40.947
     },
     {
      "t": "dollars,",
      "k": "a",
      "sp": false,
-     "at": 40.555
+     "at": 40.947
     }
    ],
    "out": 42.2,
@@ -1445,7 +1437,7 @@
   },
   {
    "in": 45.077,
-   "text": "Send this to a",
+   "text": "Send this to a friend",
    "words": [
     {
      "t": "Send",
@@ -1463,45 +1455,45 @@
      "t": "to",
      "k": "",
      "sp": true,
-     "at": 45.727
+     "at": 45.077
     },
     {
      "t": "a",
      "k": "",
-     "sp": false,
-     "at": 45.727
-    }
-   ],
-   "out": 46.1,
-   "style": "slot"
-  },
-  {
-   "in": 46.1,
-   "text": "friend buying *US* *stocks.*",
-   "words": [
+     "sp": true,
+     "at": 45.92
+    },
     {
      "t": "friend",
      "k": "",
-     "sp": true,
-     "at": 46.1
-    },
+     "sp": false,
+     "at": 45.92
+    }
+   ],
+   "out": 46.558,
+   "style": "slot"
+  },
+  {
+   "in": 46.558,
+   "text": "buying *US* *stocks.*",
+   "words": [
     {
      "t": "buying",
      "k": "",
      "sp": true,
-     "at": 46.1
+     "at": 46.558
     },
     {
      "t": "US",
      "k": "a",
      "sp": true,
-     "at": 47.016
+     "at": 46.558
     },
     {
      "t": "stocks.",
      "k": "a",
      "sp": false,
-     "at": 47.016
+     "at": 46.558
     }
    ],
    "out": 48.011,

@@ -495,7 +495,12 @@ def audit(slug, video=None):
     covered += (cur[1] - cur[0]) if cur else 0
     share = round(100 * covered / tl["duration"])
     lo_b, hi_b = T.get("min_broll_pct", 20), T.get("max_broll_pct", 28)
-    check("B-roll share", lo_b <= share <= hi_b, f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"{lo_b}–{hi_b}% of the reel in cutaways (vodafone-idea-q2: 31% read as too much)")
+    # T35 (editor 2026-10-31): "leave the B-roll — graphics more explanatory, once explained then do B-roll". A reel that
+    # explains with graphics needs fewer cutaways; the 20 % floor forced decorative photos over the very lines the
+    # explainer graphics carry (us-stocks-3-risks). With ≥ 1 explainer beat the floor drops to min_broll_pct_explained.
+    if any((x.get("props") or {}).get("explain") for x in tl["shots"]):
+        lo_b = T.get("min_broll_pct_explained", 8)
+    check("B-roll share", lo_b <= share <= hi_b, f"{share}% ({covered:.1f}s of {tl['duration']}s)", f"{lo_b}–{hi_b}% of the reel in cutaways (vodafone-idea-q2: 31% read as too much; floor {lo_b} % when the reel explains with graphics, T35)")
     imgs = [i for b in tl.get("broll", []) for i in b.get("images", [])]
     dup = sorted({i for i in imgs if imgs.count(i) > 1})
     check("B-roll photos unique", not dup and len(imgs) <= T.get("max_broll_photos", 4), f"{len(imgs)} photo(s)" + (f" · repeated: {', '.join(dup)}" if dup else ""),
