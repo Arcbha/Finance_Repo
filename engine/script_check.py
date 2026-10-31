@@ -107,7 +107,17 @@ def check(slug):
     SLOP = ["in a world where", "here's the thing", "let's dive in", "dive deep", "buckle up", "game-changer", "game changer",
             "the catch?", "but wait", "it's not just", "at the end of the day", "make no mistake", "the stakes have never been",
             "landscape", "navigate", "unlock", "delve", "in today's", "brace yourself", "here's why it matters",
-            "the plot thickens", "you won't believe", "smash that like"]
+            "the plot thickens", "you won't believe", "smash that like",
+            # editor 2026-10-31 on us-stocks-3-risks ("script English written the AI way with a lot of slop", T31):
+            # listicle frames and journalese
+            "that's just the first", "a few taps away", "can eat your", "eat into your", "flags three", "mint flags",
+            "what you need to know", "must know", "here's what", "but here's", "and that's not all", "it gets worse",
+            "think again", "plot twist", "the good news", "the bad news", "spoiler", "risks that can"]
+    # T31 / T33: a clause is what one subtitle line shows — keep clauses short so lines stay 2–5 words
+    clauses = [c.split() for c in re.split(r"[,.;:!?\u2014]+", spoken(body)) if c.strip()]
+    long_c = [" ".join(c) for c in clauses if len(c) > 10]
+    if long_c:
+        fails.append(f"reel-script (T31): {len(long_c)} clause(s) over 10 words — split them (a subtitle line holds 2–5): {long_c[0]!r}")
     low = spoken(body).lower().replace("’", "'")
     hit = [x for x in SLOP if x in low]
     if hit:
