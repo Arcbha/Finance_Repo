@@ -19,7 +19,12 @@ One entry per editor reaction: the line, what they wanted, the rule it implies. 
   that leaves the Nifty, becomes dollars and loses a bite per risk) and head-fake links between the items: "That's just
   the first." (after the long currency builder) and "Even a clean exit gets taxed…" (the BUT into risk 3).
 - A hero that the VO can't say without repeating it (V10) gets a plain-word stand-in that the hero defines: "if you sell
-  too *soon*" under "24 MONTHS"; "Google climbs" / "your gain shrinks" under "$ +16.7%" / "₹ +10.5%".
+  "Google climbs" / "your gain shrinks" under "$ +16.7%" / "₹ +10.5%". Exception (critic, us-stocks-3-risks v2): a
+  threshold the rule turns on (a holding period, a limit) is said in the voice in plain words ("Sell within two
+  years," under "24 MONTHS"), never as a vague stand-in ("too soon") the picture alone must define.
+- Critic (us-stocks-3-risks v2): "may have few buyers, so you may sell for less" hedges twice and reads flat. Rule: one
+  hedge per sentence, on the cause; the consequence is said plainly ("can have few buyers, so you get stuck selling
+  cheap"). A contrast word that leans on the example ("smaller" after Google) gets its bridge ("But smaller …").
 - A source's hypothetical (Mint's Google at $240/₹95) ships only as "MINT'S EXAMPLE" + "In its example"; its % are
   computed from the article's inputs into prices.json `figures` with `"example": true`.
 - Budget: 3 risks + hook + kinetic montage + loop + CTA = ~102 words, 16 breaks → 46.5 s estimated (voice 44.3 s);

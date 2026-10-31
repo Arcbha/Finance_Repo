@@ -30,9 +30,9 @@ CTA: Send this to a friend buying US stocks.
    THEREFORE
 6. Google did well, BUT your gain shrank in rupees.
    BUT (selling itself can cost you)
-7. Smaller US stocks may have few buyers, SO you may sell for less.
+7. BUT smaller US stocks can have few buyers, SO you get stuck selling cheap.
    BUT (even a good sale)
-8. Sell too soon, and India taxes the gain like your salary.
+8. Sell within two years, and India taxes the gain like your salary.
    THEREFORE
 9. You left the Nifty for dollars, BUT your gain comes home in rupees.
    THEREFORE
@@ -52,9 +52,9 @@ Fully kinetic (T34): every row is pinned anchor + eased moves (ease-out in, ease
 | 7 | EXPLAIN 4 · KINETIC. A pinned balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ side swings down with a small overshoot — the rupee now weighs more. No numbers (voice says ₹90). No text. | **VO:** "But the rupee gets stronger, to ₹90 a dollar." |
 | 8 | EXPLAIN 5 · KINETIC. One $ coin drops through an exchange slot; a stack of ₹ coins builds out the bottom and stops a sliver short of a dotted outline of the old stack (heights in the exact 90 : 95 ratio). No text. | **VO:** "So each dollar brings home fewer rupees." |
 | 9 | EXPLAIN 6 · KINETIC. Split frame, pinned: "$ +16.7%" left dims to secondary; on 'shrank' "₹ +10.5%" lands right as the hero (both computed, unspoken). Still read ~1.2 s at the tail. | **VO:** "Google did well, but your gain shrank in rupees." |
-| 10 | KINETIC + first B-roll (the example has landed). NYSE facade photo, slow push; hand-off cut to a wall of small nameless ticker tiles, a "SELL" button pinned centre (heading), the buyer column beside it empty. | **VO:** "Smaller US stocks may have few buyers," |
-| 11 | KINETIC. The coin sits on SELL; a price tag clips onto it and steps down in three eased snaps (no numbers). | **VO:** "so you may sell for less." |
-| 12 | KINETIC. Hand-off cut: "24 MONTHS" pinned (hero, unspoken) on a clock rim; the hand sweeps (eased) and the coin leaves before it closes the loop. | **VO:** "Sell too soon," |
+| 10 | KINETIC + first B-roll (the example has landed). NYSE facade photo, slow push; hand-off cut to a wall of small nameless ticker tiles, a "SELL" button pinned centre (heading), the buyer column beside it empty. | **VO:** "But smaller US stocks can have few buyers," |
+| 11 | KINETIC. The coin sits on SELL; a price tag clips onto it and steps down in three eased snaps (no numbers). | **VO:** "so you get stuck selling cheap." |
+| 12 | KINETIC. Hand-off cut: "24 MONTHS" pinned (hero, unspoken) on a clock rim; the hand sweeps (eased) and the coin leaves before it closes the loop. | **VO:** "Sell within two years," |
 | 13 | KINETIC. An Indian income-tax return header slides in; the coin drops onto the same slab rung as a salary slip (payslip asset). Tag: "SLAB RATE". | **VO:** "and India taxes the gain like your salary." |
 | 14 | KINETIC + B-roll: ₹10 coin on ₹500 notes photo, slow push; hand-off cut to frame 0's framing: the coin, smaller, leaps back from the Nasdaq sign toward the red Nifty line. No text. | **VO:** "You left the Nifty for dollars," |
 | 15 | KINETIC. The coin lands on the Nifty line where it started (frame 0 answered); the passbook from row 3 closes on it. No text. | **VO:** "but your gain comes home in rupees." |
@@ -64,6 +64,6 @@ Fully kinetic (T34): every row is pinned anchor + eased moves (ease-out in, ease
 [hook] Nifty's *_falling*, <break time="0.3s" /> so you're buying *US stocks*? <break time="0.65s" />
 [context] But your gain is in *dollars*. <break time="0.6s" />
 [proof] In Mint's *example*, <break time="0.3s" /> you buy *10 Google shares* <break time="0.15s" /> at {$240|two hundred forty dollars}, <break time="0.35s" /> with the dollar at <break time="0.2s" /> {₹95|ninety-five rupees}. <break time="0.6s" /> Google *^rises* <break time="0.15s" /> to {$280|two hundred eighty dollars}. <break time="0.45s" /> But the rupee gets *stronger*, <break time="0.2s" /> to {₹90|ninety rupees} a dollar. <break time="0.35s" /> So each dollar brings home *fewer* rupees. <break time="0.4s" /> Google did *well*, <break time="0.3s" /> but your gain *_shrank* in rupees. <break time="0.65s" />
-[turn] Smaller US stocks may have few *buyers*, <break time="0.25s" /> so you may sell for *_less*. <break time="0.4s" /> Sell too *soon*, <break time="0.3s" /> and India taxes the gain like your *salary*. <break time="0.6s" />
+[turn] But smaller US stocks can have few *buyers*, <break time="0.25s" /> so you get stuck selling *_cheap*. <break time="0.4s" /> Sell within *two years*, <break time="0.3s" /> and India taxes the gain like your *salary*. <break time="0.6s" />
 [sowhat] You left the Nifty for *dollars*, <break time="0.35s" /> but your gain comes home in *rupees*. <break time="0.6s" />
 [end] Send this to a friend buying *US stocks*.
