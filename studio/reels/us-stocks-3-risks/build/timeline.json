@@ -13,70 +13,71 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "launch",
-  "label": "golden blue on cool white",
-  "dark": false,
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
   "canvas": [
-   "#fbfcfe",
-   "#eef0f5",
-   "#e3e6ee"
+   "#1b1c21",
+   "#101114",
+   "#08090a"
   ],
-  "ink": "#0d1222",
-  "inkRGB": "13,18,34",
-  "sub": "#6b7286",
-  "shadowRGB": "13,18,34",
-  "accent": "#0a5cff",
-  "accentRGB": "10,92,255",
-  "accentHi": "#5a8dff",
-  "onAccent": "#ffffff",
-  "surf0": "#ffffff",
-  "surf1": "#f6f7fb",
-  "track": "#d9dde8",
-  "chip": "#eef0f5",
-  "line": "#e1e5ee",
-  "gain": "#1f9d6b",
-  "gainRGB": "31,157,107",
-  "gainHi": "#7fd6b0",
-  "loss": "#ff3b30",
-  "lossRGB": "255,59,48",
-  "lossHi": "#ff8e88",
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
   "field": [
-   "#0a3ff0",
-   "#1f6bff",
-   "#5fa0ff"
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
   ],
-  "fieldGlow": "#e9f3ff",
-  "fieldDeep": "#0632d6",
-  "onField": "#ffffff",
-  "onFieldRGB": "255,255,255",
-  "cells": "150,185,255",
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
   "cellsBg": [
-   "#2050ec",
-   "#0b2496",
-   "#040a2e"
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
   ],
-  "capGlow": "255,255,255",
+  "capGlow": "8,9,10",
   "capField": [
-   "#ffffff",
-   "#d6e4ff",
-   "#ffd9d6",
-   "#8fe0bd"
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
   ],
   "capDark": [
    "#ffffff",
-   "#a9c4ff",
-   "#ff9a93",
-   "#8fe0bd"
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
   ],
-  "accentText": "#0a5cff",
+  "accentText": "#c4f135",
   "capLight": [
-   "#0d1222",
-   "#0a5cff",
-   "#ff3b30",
-   "#1f9d6b"
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
   ],
   "capMarker": false,
-  "fieldCapMode": "dark"
+  "fieldCapMode": "blue",
+  "endField": "canvas"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -92,7 +93,7 @@
   },
   {
    "kind": "step",
-   "at": 3.995,
+   "at": 4.095,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -111,16 +112,8 @@
   {
    "kind": "step",
    "at": 6.514,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "ease": 0.45
-  },
-  {
-   "kind": "step",
-   "at": 7.483,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "amt": 0.03,
+   "lvl": 0.03,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -129,8 +122,8 @@
   {
    "kind": "step",
    "at": 10.91,
-   "amt": 0.03,
-   "lvl": 0.03,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -149,16 +142,18 @@
   {
    "kind": "step",
    "at": 17.533,
-   "amt": 0,
-   "lvl": 0,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
-   "ease": 0.45
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   },
   {
    "kind": "step",
    "at": 19.678,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -167,8 +162,8 @@
   {
    "kind": "step",
    "at": 21.775,
-   "amt": 0.03,
-   "lvl": 0.03,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -187,19 +182,13 @@
   {
    "kind": "punch",
    "at": 23.534,
-   "amt": 0.06,
+   "amt": 0.05,
    "dur": 0.9,
-   "rel": 28.992
-  },
-  {
-   "kind": "whip",
-   "at": 28.992,
-   "amt": 0.25,
-   "dur": 0.0
+   "rel": 28.852
   },
   {
    "kind": "step",
-   "at": 28.992,
+   "at": 28.852,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -207,7 +196,7 @@
   },
   {
    "kind": "step",
-   "at": 32.018,
+   "at": 30.347,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -217,17 +206,29 @@
   },
   {
    "kind": "step",
-   "at": 34.335,
-   "amt": 0,
-   "lvl": 0,
+   "at": 32.018,
+   "amt": 0.03,
+   "lvl": 0.03,
    "dur": 0,
-   "ease": 0.45
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 34.435,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   },
   {
    "kind": "step",
    "at": 36.289,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -236,8 +237,8 @@
   {
    "kind": "step",
    "at": 37.915,
-   "amt": 0.03,
-   "lvl": 0.03,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -265,37 +266,47 @@
   },
   {
    "kind": "step",
-   "at": 41.417,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "ease": 0.45
-  },
-  {
-   "kind": "step",
-   "at": 43.412,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "at": 42.111,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
    "y": 900
   },
   {
+   "kind": "step",
+   "at": 43.412,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 43.93,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
    "kind": "pull",
    "at": 44.988,
-   "amt": 0.1,
+   "amt": 0.08,
    "dur": 1.2,
-   "from": 41.417
+   "from": 43.93
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    28.992
+    28.852
    ],
-   "out": 31.74,
+   "out": 30.905,
    "images": [
     "assets/photo-nyse.jpg"
    ],
@@ -305,24 +316,18 @@
   {
    "kind": "full",
    "at": [
-    39.124
+    41.751
    ],
-   "out": 41.417,
+   "out": 43.718,
    "images": [
-    "assets/photo-phone.jpg"
+    "assets/photo-rupees.jpg"
    ],
-   "tone": "mono",
-   "focus": "40% 50%",
-   "soft": 9
+   "tone": "color",
+   "focus": "50% 50%"
   }
  ],
  "localShots": [
-  "CoinFlip",
-  "CoinLeap",
-  "ExplainBuy",
-  "ExplainFx",
-  "SellFloor",
-  "TaxClock",
+  "RupeeSpine",
   "UsMontage"
  ],
  "localFiles": [
@@ -331,45 +336,45 @@
   "CoinLeap",
   "ExplainBuy",
   "ExplainFx",
+  "RupeeSpine",
   "SellFloor",
   "TaxClock",
   "UsMontage"
  ],
- "background": "keynote-cyc",
+ "background": "spine-grid",
  "novelty": [
   {
-   "id": "fx-balance",
+   "id": "chapter-spine-world",
    "kind": "shot",
-   "what": "currency strength as a pinned beam balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ pan swings down on one overshoot — the rupee now weighs more"
+   "what": "the whole reel lives on one A-roll canvas: a vertical progress spine whose chapter stations scroll up −0.70 H as the ₹ coin (the host) drops and rides the next ring; one diagram accumulates beside it and folds into a recap list the coin runs, ticking each row"
   },
   {
-   "id": "ghost-stack",
-   "kind": "shot",
-   "what": "exchange slot that pays out an 18-disc ₹ stack against a dotted outline of the old 19 (exactly 90 : 95); the missing disc lights red on 'fewer'"
-  },
-  {
-   "id": "shrinking-gain-bar",
-   "kind": "shot",
-   "what": "the rupee gain bar starts at the dollar bar's length and shrinks to scale on 'shrank', the lost part left as a red dashed outline"
-  },
-  {
-   "id": "shutter-card-montage",
-   "kind": "transition",
-   "what": "montage cards arrive as eased 6-frame shutters (clip wipe from the right with a light edge, mark slide + scale + blur settle, the card under sinks to 0.96) on the reference metronome — snaps without a single pop"
-  },
-  {
-   "id": "caption-slot-even",
+   "id": "caption-keyword-box",
    "kind": "caption",
-   "what": "coin-slot subtitle re-cut to even 2–5-word lines: each 2–3-word group dispenses on the reference settle curve with its words 2 frames apart, the slot-line grows with the line as it fills"
+   "what": "the subtitle is the headline: fixed at the top, 2–3-word groups blur in as spoken, older plain words step to grey, the feeling word sits in a pale box with a 1 px hairline and four corner handles (serif italic for concept words, Inter for numbers/brands)"
+  },
+  {
+   "id": "spine-grid",
+   "kind": "background",
+   "what": "graphite stage with one warm key light and a fine grid that scrolls with the spine at every chapter hand-off — the camera following the host"
+  },
+  {
+   "id": "readout-slot",
+   "kind": "shot",
+   "what": "one hero figure slot under the chapter chip: each new result counts in and the old one leaves on ease-in, its value staying behind as a dim label on the object it measured"
   }
  ],
- "signature": "CoinLeap",
+ "signature": "nifty-leap",
  "camera": "v2",
  "shots": [
   {
-   "type": "CoinLeap",
+   "type": "RupeeSpine",
    "in": null,
    "props": {
+    "seg": "A",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap",
     "series": {
      "symbol": "Nifty 50",
      "first": 26129.6,
@@ -392,79 +397,7 @@
      22620.45,
      23053.1
     ],
-    "mode": "out",
-    "ground": "black",
-    "spill": "blue",
-    "kinetic": true
-   },
-   "at": {
-    "in": 0.0,
-    "land": 1.228,
-    "leap": 0.808,
-    "share": 1.228
-   }
-  },
-  {
-   "type": "UsMontage",
-   "in": null,
-   "props": {
-    "kinetic": true,
-    "word": "US",
-    "ground": "black",
-    "cards": [
-     {
-      "img": "assets/logo-meta-platforms.png",
-      "ground": "white"
-     },
-     {
-      "img": "assets/logo-nvidia.png",
-      "ground": "black"
-     },
-     {
-      "img": "assets/logo-tesla-inc.png",
-      "ground": "white"
-     },
-     {
-      "img": "assets/logo-amazon-company.png",
-      "ground": "black"
-     }
-    ]
-   },
-   "at": {
-    "in": 1.752,
-    "snaps": [
-     1.802,
-     2.335,
-     2.802,
-     3.335
-    ]
-   }
-  },
-  {
-   "type": "CoinFlip",
-   "in": null,
-   "props": {
-    "kinetic": true,
-    "ground": "white",
-    "cut": true
-   },
-   "at": {
-    "in": 3.995,
-    "book": 4.354,
-    "gain": 4.679,
-    "flip": 5.389
-   }
-  },
-  {
-   "type": "ExplainBuy",
-   "in": null,
-   "props": {
-    "explain": true,
-    "kinetic": true,
-    "ground": "white",
-    "tag": "EXAMPLE",
-    "logo": "assets/logo-google.png",
-    "paid": {
+    "pay": {
      "value": 228000,
      "display": "₹2,28,000",
      "example": true,
@@ -473,41 +406,6 @@
       "computed: 10 × 240 × 95"
      ]
     },
-    "usd": {
-     "value": 16.67,
-     "display": "+16.7%",
-     "basis": "Mint's hypothetical: 10 Google shares $240 → $280; (280−240)/240",
-     "example": true,
-     "sources": [
-      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a 16.67% gain in dollar terms')",
-      "computed here from the article's inputs: (280−240)/240 = 16.67%"
-     ]
-    }
-   },
-   "at": {
-    "in": 6.514,
-    "swap": 6.814,
-    "shares": 7.29,
-    "level": 8.741,
-    "notes": 11.494,
-    "pay": 13.068,
-    "zoom": 14.126,
-    "rise": 14.584,
-    "newprice": 16.101,
-    "mark": 9.916,
-    "rate": 12.345
-   }
-  },
-  {
-   "type": "ExplainFx",
-   "in": null,
-   "props": {
-    "explain": true,
-    "kinetic": true,
-    "ground": "black",
-    "spill": "gold",
-    "spillAt": "50% 40%",
-    "logo": "assets/logo-google.png",
     "usd": {
      "value": 16.67,
      "display": "+16.7%",
@@ -527,48 +425,7 @@
       "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a gain of ₹24,000 (10.5%)')",
       "computed here: 24,000/2,28,000 = 10.53%"
      ]
-    }
-   },
-   "at": {
-    "in": 17.533,
-    "rupee": 18.051,
-    "stronger": 18.768,
-    "ninety": 19.871,
-    "so": 21.775,
-    "drop": 22.293,
-    "brings": 22.75,
-    "fewer": 23.534,
-    "google": 24.783,
-    "well": 25.5,
-    "but": 26.245,
-    "shrank": 27.155
-   }
-  },
-  {
-   "type": "SellFloor",
-   "in": null,
-   "props": {
-    "kinetic": true,
-    "sell": "SELL",
-    "ground": "white"
-   },
-   "at": {
-    "in": 28.992,
-    "reveal": 31.74,
-    "coin": 32.018,
-    "tag": 32.469,
-    "steps": [
-     32.728,
-     33.12,
-     33.644
-    ]
-   }
-  },
-  {
-   "type": "TaxClock",
-   "in": null,
-   "props": {
-    "kinetic": true,
+    },
     "months": {
      "value": 24,
      "display": "24 MONTHS",
@@ -578,57 +435,140 @@
       "https://aliceblueonline.com/blog/us-stocks-capital-gains-tax-india-24-month-rule (22 Oct 2026)",
       "https://upstox.com/news/personal-finance/tax/how-are-investments-in-foreign-shares-mutual-funds-and-et-fs-taxed-a-complete-guide/article-167486 (upd. 14 May 2025)"
      ]
-    },
-    "unit": "MONTHS",
-    "slab": "SLAB RATE",
-    "ground": "white"
+    }
    },
    "at": {
-    "in": 34.335,
-    "reveal": 35.218,
-    "leave": 36.939,
-    "ladder": 36.548,
-    "slip": 37.915,
-    "salary": 38.566
+    "in": 0.0,
+    "seat": 1.258
    }
   },
   {
-   "type": "CoinLeap",
+   "type": "UsMontage",
    "in": null,
    "props": {
-    "series": {
-     "symbol": "Nifty 50",
-     "first": 26129.6,
-     "last": 23053.1,
-     "firstDate": "2025-12-31",
-     "lastDate": "2026-10-30",
-     "pct": -11.774,
-     "currency": "INR"
-    },
-    "shape": [
-     26129.6,
-     25320.65,
-     25178.65,
-     22331.4,
-     23997.55,
-     23547.75,
-     23865.75,
-     24383.6,
-     24080.4,
-     22620.45,
-     23053.1
-    ],
-    "mode": "back",
-    "ground": "black",
-    "spill": "red",
-    "spillAt": "60% 45%",
+    "kinetic": true,
+    "word": "US",
+    "cards": [
+     {
+      "img": "assets/logo-meta-platforms.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-nvidia.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-tesla-inc.png",
+      "ground": "white"
+     },
+     {
+      "img": "assets/logo-amazon-company.png",
+      "ground": "black"
+     },
+     {
+      "img": "assets/logo-nasdaq-inc.png",
+      "ground": "white"
+     }
+    ]
+   },
+   "at": {
+    "in": 1.752,
+    "snaps": [
+     1.802,
+     2.335,
+     2.802,
+     3.335,
+     3.802
+    ]
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "in": null,
+   "props": {
+    "seg": "B",
+    "aroll": true,
+    "kinetic": true,
+    "explain": true
+   },
+   "at": {
+    "in": 4.095,
+    "h2": 4.495,
+    "flip": 5.389,
+    "tiles": 7.29,
+    "logo": 6.514,
+    "rail": 8.741,
+    "park": 9.916,
+    "tray": 10.91,
+    "stack": 11.494,
+    "pay": 13.471,
+    "zoom1": 14.126,
+    "rise": 14.584,
+    "zoom2": 16.101,
+    "usd": 17.02,
+    "h3": 17.383,
+    "bal": 18.051,
+    "strong": 18.768,
+    "ninety": 19.871,
+    "each": 21.967,
+    "pour": 22.75,
+    "fewer": 23.534,
+    "well": 25.5,
+    "but3": 26.245,
+    "shrank": 27.155,
+    "inr": 27.557,
+    "rate": 12.345
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "in": null,
+   "props": {
+    "seg": "C",
+    "aroll": true,
     "kinetic": true
    },
    "at": {
-    "in": 41.417,
-    "leap": 43.412,
-    "land": 44.03,
-    "share": 46.011
+    "in": 28.852,
+    "h4": 30.965,
+    "sell": 31.39,
+    "buyers": 31.64,
+    "hop": 32.018,
+    "tag": 32.469,
+    "steps": [
+     32.728,
+     33.12,
+     33.644
+    ],
+    "h5": 34.185,
+    "clock": 34.761,
+    "months": 35.928,
+    "ladder": 36.548,
+    "taxes": 36.939,
+    "slip": 37.915,
+    "salary": 38.566,
+    "recap": 39.544,
+    "run0": 40.233,
+    "run1": 41.417,
+    "two": 35.218
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "in": null,
+   "props": {
+    "seg": "D",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap"
+   },
+   "at": {
+    "in": 43.93,
+    "home": 43.93,
+    "land": 44.33,
+    "share": 44.988,
+    "friend": 46.011,
+    "glint": 46.927
    }
   },
   {
@@ -659,7 +599,7 @@
     }
    ],
    "out": 1.752,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 1.752,
@@ -697,7 +637,7 @@
     }
    ],
    "out": 4.095,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 4.095,
@@ -723,7 +663,7 @@
     }
    ],
    "out": 5.004,
-   "style": "slot-cut"
+   "style": "headline"
   },
   {
    "in": 5.004,
@@ -749,7 +689,7 @@
     }
    ],
    "out": 6.514,
-   "style": "slot-cut"
+   "style": "headline"
   },
   {
    "in": 6.514,
@@ -781,7 +721,7 @@
     }
    ],
    "out": 7.483,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 7.483,
@@ -813,7 +753,7 @@
     }
    ],
    "out": 10.91,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 10.91,
@@ -851,7 +791,7 @@
     }
    ],
    "out": 14.126,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 14.126,
@@ -883,7 +823,7 @@
     }
    ],
    "out": 17.533,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 17.533,
@@ -921,7 +861,7 @@
     }
    ],
    "out": 19.678,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 19.678,
@@ -953,7 +893,7 @@
     }
    ],
    "out": 21.775,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 21.775,
@@ -985,7 +925,7 @@
     }
    ],
    "out": 23.208,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 23.208,
@@ -1011,7 +951,7 @@
     }
    ],
    "out": 24.783,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 24.783,
@@ -1037,7 +977,7 @@
     }
    ],
    "out": 26.245,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 26.245,
@@ -1063,7 +1003,7 @@
     }
    ],
    "out": 27.155,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 27.155,
@@ -1089,7 +1029,7 @@
     }
    ],
    "out": 28.913,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 28.913,
@@ -1121,7 +1061,7 @@
     }
    ],
    "out": 30.347,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 30.347,
@@ -1153,7 +1093,7 @@
     }
    ],
    "out": 32.018,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 32.018,
@@ -1179,7 +1119,7 @@
     }
    ],
    "out": 32.728,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 32.728,
@@ -1205,7 +1145,7 @@
     }
    ],
    "out": 34.435,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 34.435,
@@ -1237,7 +1177,7 @@
     }
    ],
    "out": 36.289,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 36.289,
@@ -1275,7 +1215,7 @@
     }
    ],
    "out": 37.915,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 37.915,
@@ -1301,7 +1241,7 @@
     }
    ],
    "out": 39.624,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 39.624,
@@ -1333,7 +1273,7 @@
     }
    ],
    "out": 40.858,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 40.858,
@@ -1353,7 +1293,7 @@
     }
    ],
    "out": 42.111,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 42.111,
@@ -1385,7 +1325,7 @@
     }
    ],
    "out": 43.412,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 43.412,
@@ -1411,7 +1351,7 @@
     }
    ],
    "out": 44.988,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 44.988,
@@ -1449,7 +1389,7 @@
     }
    ],
    "out": 46.469,
-   "style": "slot"
+   "style": "headline"
   },
   {
    "in": 46.469,
@@ -1475,7 +1415,7 @@
     }
    ],
    "out": 47.923,
-   "style": "slot"
+   "style": "headline"
   }
  ]
 }

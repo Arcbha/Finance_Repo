@@ -1,43 +1,36 @@
 {
  "slug": "us-stocks-3-risks",
- "theme": "launch",
+ "theme": "noir",
  "camera": "v2",
- "background": "keynote-cyc",
- "signature": "CoinLeap",
+ "background": "spine-grid",
+ "signature": "nifty-leap",
  "captions": {
   "style": "play",
   "camera": "phrase",
   "rhythm": "even",
   "rotation": [
-   "slot"
-  ],
-  "cues": {
-   "2": "slot-cut",
-   "3": "slot-cut"
-  }
+   "headline"
+  ]
  },
  "moves": [
   {
    "kind": "punch",
    "at": "word:fewer",
-   "amt": 0.06
-  },
-  {
-   "kind": "whip",
-   "at": "word:smaller-0.18",
-   "amt": 0.25
+   "amt": 0.05
   },
   {
    "kind": "pull",
    "at": "word:send",
-   "amt": 0.1
+   "amt": 0.08
   }
  ],
  "broll": [
   {
    "kind": "full",
-   "at": "word:smaller-0.18",
-   "out": "word:buyers+0.55",
+   "at": [
+    "word:smaller-0.32"
+   ],
+   "out": "word:have+0.3",
    "images": [
     "assets/photo-nyse.jpg"
    ],
@@ -46,20 +39,25 @@
   },
   {
    "kind": "full",
-   "at": "word:you#3-0.5",
-   "out": "word:dollars#4+0.3",
-   "images": [
-    "assets/photo-phone.jpg"
+   "at": [
+    "word:but#5-0.36"
    ],
-   "tone": "mono",
-   "focus": "40% 50%",
-   "soft": 9
+   "out": "word:in#3-0.02",
+   "images": [
+    "assets/photo-rupees.jpg"
+   ],
+   "tone": "color",
+   "focus": "50% 50%"
   }
  ],
  "shots": [
   {
-   "type": "CoinLeap",
+   "type": "RupeeSpine",
    "props": {
+    "seg": "A",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap",
     "series": "prices:NIFTY50",
     "shape": [
      26129.6,
@@ -74,16 +72,14 @@
      22620.45,
      23053.1
     ],
-    "mode": "out",
-    "ground": "black",
-    "spill": "blue",
-    "kinetic": true
+    "pay": "figures:example_invested_inr",
+    "usd": "figures:example_usd_gain_pct",
+    "inr": "figures:example_inr_gain_pct",
+    "months": "figures:foreign_share_long_term_months"
    },
    "anchors": {
     "in": "t:0",
-    "land": "word:falling+0.42",
-    "leap": "word:falling",
-    "share": "word:falling+0.42"
+    "seat": "word:falling+0.45"
    }
   },
   {
@@ -91,7 +87,6 @@
    "props": {
     "kinetic": true,
     "word": "US",
-    "ground": "black",
     "cards": [
      {
       "img": "assets/logo-meta-platforms.png",
@@ -108,6 +103,10 @@
      {
       "img": "assets/logo-amazon-company.png",
       "ground": "black"
+     },
+     {
+      "img": "assets/logo-nasdaq-inc.png",
+      "ground": "white"
      }
     ]
    },
@@ -117,141 +116,95 @@
      "word:so+0.05",
      "word:so+0.583",
      "word:so+1.05",
-     "word:so+1.583"
+     "word:so+1.583",
+     "word:so+2.05"
     ]
    }
   },
   {
-   "type": "CoinFlip",
+   "type": "RupeeSpine",
    "props": {
+    "seg": "B",
+    "aroll": true,
     "kinetic": true,
-    "ground": "white",
-    "cut": true
+    "explain": true
    },
    "anchors": {
-    "in": "word:but-0.1",
-    "book": "word:your",
-    "gain": "word:gain",
-    "flip": "word:dollars"
-   }
-  },
-  {
-   "type": "ExplainBuy",
-   "props": {
-    "explain": true,
-    "kinetic": true,
-    "ground": "white",
-    "tag": "EXAMPLE",
-    "logo": "assets/logo-google.png",
-    "paid": "figures:example_invested_inr",
-    "usd": "figures:example_usd_gain_pct"
-   },
-   "anchors": {
-    "in": "word:say",
-    "swap": "word:say+0.3",
-    "shares": "word:10",
-    "level": "word:two",
-    "notes": "word:dollar",
-    "pay": "word:rupees",
-    "zoom": "word:google#2",
+    "in": "word:but",
+    "h2": "word:but+0.4",
+    "flip": "word:dollars",
+    "tiles": "word:10",
+    "logo": "word:say",
+    "rail": "word:two",
+    "park": "word:dollars#2",
+    "tray": "word:with",
+    "stack": "word:dollar",
+    "pay": "end:rupees",
+    "zoom1": "word:google#2",
     "rise": "word:rises",
-    "newprice": "word:eighty",
-    "mark": "word:dollars",
+    "zoom2": "word:eighty",
+    "usd": "end:dollars#3",
+    "h3": "word:but#2-0.15",
+    "bal": "word:rupee",
+    "strong": "word:stronger",
+    "ninety": "word:ninety",
+    "each": "word:each",
+    "pour": "word:brings",
+    "fewer": "word:fewer",
+    "well": "word:well",
+    "but3": "word:but#3",
+    "shrank": "word:shrank",
+    "inr": "end:shrank",
     "rate": "word:ninety-five"
    }
   },
   {
-   "type": "ExplainFx",
+   "type": "RupeeSpine",
    "props": {
-    "explain": true,
-    "kinetic": true,
-    "ground": "black",
-    "spill": "gold",
-    "spillAt": "50% 40%",
-    "logo": "assets/logo-google.png",
-    "usd": "figures:example_usd_gain_pct",
-    "inr": "figures:example_inr_gain_pct"
+    "seg": "C",
+    "aroll": true,
+    "kinetic": true
    },
    "anchors": {
-    "in": "word:but",
-    "rupee": "word:rupee",
-    "stronger": "word:stronger",
-    "ninety": "word:ninety",
-    "so": "word:so",
-    "drop": "word:dollar#2",
-    "brings": "word:brings",
-    "fewer": "word:fewer",
-    "google": "word:google",
-    "well": "word:well",
-    "but": "word:but#2",
-    "shrank": "word:shrank"
-   }
-  },
-  {
-   "type": "SellFloor",
-   "props": {
-    "kinetic": true,
-    "sell": "SELL",
-    "ground": "white"
-   },
-   "anchors": {
-    "in": "word:smaller-0.18",
-    "reveal": "word:buyers+0.55",
-    "coin": "word:so",
+    "in": "word:smaller-0.32",
+    "h4": "word:have+0.36",
+    "sell": "word:buyers+0.2",
+    "buyers": "word:buyers+0.45",
+    "hop": "word:so",
     "tag": "word:get",
     "steps": [
      "word:stuck",
      "word:selling",
      "word:cheap"
-    ]
-   }
-  },
-  {
-   "type": "TaxClock",
-   "props": {
-    "kinetic": true,
-    "months": "figures:foreign_share_long_term_months",
-    "unit": "MONTHS",
-    "slab": "SLAB RATE",
-    "ground": "white"
-   },
-   "anchors": {
-    "in": "word:sell-0.1",
-    "reveal": "word:two",
-    "leave": "word:taxes",
-    "ladder": "word:india",
-    "slip": "word:like",
-    "salary": "word:salary"
-   }
-  },
-  {
-   "type": "CoinLeap",
-   "props": {
-    "series": "prices:NIFTY50",
-    "shape": [
-     26129.6,
-     25320.65,
-     25178.65,
-     22331.4,
-     23997.55,
-     23547.75,
-     23865.75,
-     24383.6,
-     24080.4,
-     22620.45,
-     23053.1
     ],
-    "mode": "back",
-    "ground": "black",
-    "spill": "red",
-    "spillAt": "60% 45%",
-    "kinetic": true
+    "h5": "word:sell-0.25",
+    "clock": "word:within",
+    "months": "end:years",
+    "ladder": "word:india",
+    "taxes": "word:taxes",
+    "slip": "word:like",
+    "salary": "word:salary",
+    "recap": "word:you#2-0.08",
+    "run0": "word:left+0.35",
+    "run1": "word:dollars+0.3",
+    "two": "word:two"
+   }
+  },
+  {
+   "type": "RupeeSpine",
+   "props": {
+    "seg": "D",
+    "aroll": true,
+    "kinetic": true,
+    "texture": "nifty-leap"
    },
    "anchors": {
-    "in": "word:dollars+0.3",
-    "leap": "word:home",
-    "land": "word:rupees+0.1",
-    "share": "word:friend"
+    "in": "word:rupees",
+    "home": "word:rupees+0.0",
+    "land": "word:rupees+0.4",
+    "share": "word:send",
+    "friend": "word:friend",
+    "glint": "word:us"
    }
   },
   {
@@ -264,67 +217,47 @@
  ],
  "novelty": [
   {
-   "id": "fx-balance",
+   "id": "chapter-spine-world",
    "kind": "shot",
-   "what": "currency strength as a pinned beam balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ pan swings down on one overshoot — the rupee now weighs more"
+   "what": "the whole reel lives on one A-roll canvas: a vertical progress spine whose chapter stations scroll up −0.70 H as the ₹ coin (the host) drops and rides the next ring; one diagram accumulates beside it and folds into a recap list the coin runs, ticking each row"
   },
   {
-   "id": "ghost-stack",
-   "kind": "shot",
-   "what": "exchange slot that pays out an 18-disc ₹ stack against a dotted outline of the old 19 (exactly 90 : 95); the missing disc lights red on 'fewer'"
-  },
-  {
-   "id": "shrinking-gain-bar",
-   "kind": "shot",
-   "what": "the rupee gain bar starts at the dollar bar's length and shrinks to scale on 'shrank', the lost part left as a red dashed outline"
-  },
-  {
-   "id": "shutter-card-montage",
-   "kind": "transition",
-   "what": "montage cards arrive as eased 6-frame shutters (clip wipe from the right with a light edge, mark slide + scale + blur settle, the card under sinks to 0.96) on the reference metronome — snaps without a single pop"
-  },
-  {
-   "id": "caption-slot-even",
+   "id": "caption-keyword-box",
    "kind": "caption",
-   "what": "coin-slot subtitle re-cut to even 2–5-word lines: each 2–3-word group dispenses on the reference settle curve with its words 2 frames apart, the slot-line grows with the line as it fills"
+   "what": "the subtitle is the headline: fixed at the top, 2–3-word groups blur in as spoken, older plain words step to grey, the feeling word sits in a pale box with a 1 px hairline and four corner handles (serif italic for concept words, Inter for numbers/brands)"
+  },
+  {
+   "id": "spine-grid",
+   "kind": "background",
+   "what": "graphite stage with one warm key light and a fine grid that scrolls with the spine at every chapter hand-off — the camera following the host"
+  },
+  {
+   "id": "readout-slot",
+   "kind": "shot",
+   "what": "one hero figure slot under the chapter chip: each new result counts in and the old one leaves on ease-in, its value staying behind as a dim label on the object it measured"
   }
  ],
  "motionRef": [
+  {
+   "card": "ig-DfKFK7RJdjl",
+   "ref": [
+    10.4,
+    12.4
+   ],
+   "reel": [
+    33.85,
+    35.85
+   ],
+   "what": "chapter hand-off: bead drop 0.27 s → scroll −0.70 H 0.40 s → old chip exits ease-in, then the empty read"
+  },
   {
    "card": "x-sol-launch-1m",
    "ref": [
     5.07,
     9.0
    ],
-   "reel": [
-    1.75,
-    4.09
-   ],
+   "reel": "UsMontage",
    "what": "pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome)"
-  },
-  {
-   "card": "x-sol-launch-1m",
-   "ref": [
-    18.5,
-    20.73
-   ],
-   "reel": [
-    15.3,
-    18.7
-   ],
-   "what": "stepped zoom + still read (two pushes on the spec (c) curve)"
-  },
-  {
-   "card": "x-sol-launch-1m",
-   "ref": [
-    21.0,
-    25.5
-   ],
-   "reel": [
-    4.45,
-    7.5
-   ],
-   "what": "statement → subtitle hand-off"
   }
  ]
 }

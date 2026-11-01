@@ -13,6 +13,30 @@ Format:
 ```
 
 ## Open
+### 2026-11-01 · engine · RollWorld (persistent A-roll layer: chapter spine + host bead + fixed headline; shots render into its centre slot)
+- Needed by: none yet (editor note on ig-DfKFK7RJdjl: "what we are making is only B-roll; we still lack the A-roll … learn how the structuring should be")
+- Stand-in used: independent shots with cuts/morphs between them (no persistent layer)
+- What it should do: one layer for the whole reel: grey rail at x 0.04 W with blue progress fill, a host bead (illustrated head, needs a host asset from the editor) at y 0.28 H beside a numbered chip, one headline caption at fixed y 0.15 H. One chapter per story beat (4.5–6 s). Hand-off 0.67 s, no cut: bead drops 0.27 s `E.bez(.5,1,.89,1)`, new node scrolls −0.70 H in 0.40 s `E.bez(.25,.1,.25,1)`, old content exits ease-in 0.33 s `E.bez(.32,0,.67,0)`, then ≈0.7 s empty grid before the first object. Centre slot (y 0.30–0.85 H) hosts existing shots as inserts (≈20 % of runtime). Spec: `references/cards/ig-DfKFK7RJdjl/motion/spec.md` beat (a).
+- Evidence: 1 card (ig-DfKFK7RJdjl)
+
+### 2026-11-01 · shot · GrowGraph (hub + N nodes added on spoken names; edge draw, node pop, counter flip)
+- Needed by: none yet (beat (c) of ig-DfKFK7RJdjl, 31.1–32.1 s)
+- Stand-in used: Dock tiles landing one by one
+- What it should do: hub with "n/N" counter chip and dotted orbit; nodes on a pentagon (72° steps from 12 o'clock); per node: edge draws 0.13 s ending 0.14 s before the spoken name, node tile scale 0.6→1.0 + blur 6→0 in ≤0.13 s on the name's frame, counter hard-swaps on the same frame, sub-label chip lands 0.8 s later on the job word; nothing else moves (≥0.8 s still read between adds); counter turns green at N/N. Same shot with a tree layout (bracket draws, 3 folders drop on their names).
+- Evidence: 1 card (ig-DfKFK7RJdjl)
+
+### 2026-11-01 · object · KeywordBox (caption emphasis box, sans or serif-italic)
+- Needed by: none yet (beat (b) of ig-DfKFK7RJdjl; extends PhraseBuild above)
+- Stand-in used: caption accent colour (V9)
+- What it should do: emphasis word gets a pale-blue fill + 1 px blue hairline + 4 corner handle dots (selection-box look), lands on the word's own frame, box grows with the word; `*w*` = Inter semibold box, `*~w*` = serif-italic box; plain words grey out 0.07–0.13 s after the next word lands, keywords stay black; caption is one fixed-y line, one word per spoken word (blur-in 0.07–0.13 s), line blanks 0.07 s at clause end. Needs a serif-italic face for the studio (Inter-only rule: editor to decide).
+- Evidence: 1 card (ig-DfKFK7RJdjl)
+
+### 2026-11-01 · shot · RecapChecklist (spine collapses into a ticked checklist, bead runs down, loop closes on the hook)
+- Needed by: none yet (beat (d) of ig-DfKFK7RJdjl, 69.1–72.5 s)
+- Stand-in used: EndBrand without a recap
+- What it should do: 0.27 s blur-dissolve of the last insert to a 13-row list (pitch 0.047 H from y 0.262 H); bead runs rows 3→10 in 0.6 s then decelerates, parking on the last row ≈2.3 s after it starts; rows tick 0.12–0.27 s each behind the bead (grey→black semibold label, ring→blue check, rail segment fills); last word triggers a pop (0.55→1.0, ±4° wobble) of the product mock. Headline caption answers the opening promise.
+- Evidence: 1 card (ig-DfKFK7RJdjl)
+
 ### 2026-10-30 · shot · WordMontage (one pinned word over images cut on a 0.5 s grid)
 - Needed by: none yet (editor wants beat (a) of x-sol-launch-1m, 5.07–9.0 s; spec `references/cards/x-sol-launch-1m/motion/spec.md`)
 - Stand-in used: PhotoHero + a fixed headline word (cannot cut images on a grid)

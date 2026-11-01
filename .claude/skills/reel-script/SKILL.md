@@ -135,6 +135,7 @@ Patterns to avoid: three-item lists for rhythm only; "It's not X. It's Y." more 
 every line; adjectives instead of numbers ("massive", "huge", "staggering"); vague actors ("experts say") — name them;
 explaining the visual metaphor (T8); restating the headline; ending on a summary instead of the question.
 Slop test: if a line could appear in any finance reel about any company, rewrite it with this story's noun and number.
+A-roll / B-roll (T37, editor 2026-11-01): plan the story as **chapters on one A-roll spine** (3–6 chapters: stake → each step → payoff → recap) and say in the AV table, per row, whether it is **A-roll** (the continuous world: spine, host, caption-headline, the growing diagram) or a **B-roll insert** (photo, set piece, montage). Most rows are A-roll; inserts are short and return to the spine. Give each chapter a ≤ 3-word chip name.
 Never name the news source (T36): not "Mint says", not "In Mint's example", not the byline — say "say you buy…", "reports say" only if needed, never the outlet.
 Editor, 2026-10-31 (T31: "script English written the AI way with a lot of slop"): no listicle frames ("three risks that
 can eat your gain", "that's just the first", "Mint flags…"), no app-ad phrasing ("a few taps away"), no journalese. Talk
