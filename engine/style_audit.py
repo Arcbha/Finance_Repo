@@ -455,6 +455,29 @@ def audit(slug, video=None):
     check("Kinetic coverage", kin_cover >= T.get("kinetic_cover_min", 0.6),
           f"{kin_cover:.0%} of the runtime in kinetic beats ({len(kin)} beat(s))",
           f"≥ {int(T.get('kinetic_cover_min', 0.6) * 100)} % — the kinetic grammar runs the whole reel, not one portion (T34)")
+    # ---- A-roll (editor 2026-11-01, reference ig-DfKFK7RJdjl: "what we are making is only B-roll; we still lack the A-roll").
+    # A reel lives on ONE continuous A-roll world (props.aroll shots: a canvas with a progress spine + a host travelling it,
+    # chapter chips, a caption-headline and a diagram that accumulates); set pieces and photos are B-roll inserts that
+    # cut away and come back. Measured: A-roll share of the runtime, the longest-present asset (the through-line), peak
+    # assets on screen at once inside the A-roll (builds, not replaces), chapter chips (data-asset "chapter-…").
+    arl = [(x["at"]["in"], (tl["shots"][i + 1]["at"]["in"] if i + 1 < len(tl["shots"]) else tl["duration"]))
+           for i, x in enumerate(tl["shots"]) if (x.get("props") or {}).get("aroll")]
+    a_share = sum(min(b_, end_k) - a_ for a_, b_ in arl if a_ < end_k) / max(1.0, end_k)
+    ts_all = [t for t in sorted(assets) if t < end_k]
+    pres = {}
+    for t in ts_all:
+        for a_ in assets[t]:
+            pres[a_] = pres.get(a_, 0) + 1
+    thru = max(pres.items(), key=lambda kv: kv[1]) if pres else ("—", 0)
+    thru_share = thru[1] / max(1, len(ts_all))
+    in_arl = lambda t: any(a_ <= t < b_ for a_, b_ in arl)
+    peak = max([len(assets[t]) for t in ts_all if in_arl(t)] or [0])
+    chapters = sorted({a_ for t in ts_all for a_ in assets[t] if a_.startswith("chapter")})
+    check("A-roll spine", a_share >= T.get("aroll_share_min", 0.6) and thru_share >= T.get("throughline_min", 0.6)
+          and peak >= T.get("aroll_peak_assets_min", 5) and len(chapters) >= T.get("chapters_min", 3),
+          f"A-roll {a_share:.0%} of runtime · through-line {thru[0]!r} on screen {thru_share:.0%} · peak {peak} assets at once in the A-roll · {len(chapters)} chapter chip(s)",
+          f"≥ {int(T.get('aroll_share_min', 0.6) * 100)} % on one continuous A-roll world (props.aroll), a through-line asset (spine / host) on screen ≥ {int(T.get('throughline_min', 0.6) * 100)} %, "
+          f"the A-roll builds to ≥ {T.get('aroll_peak_assets_min', 5)} assets at once, ≥ {T.get('chapters_min', 3)} chapter chips (data-asset chapter-…) (T37–T38)")
     expl = [(x["at"]["in"], (tl["shots"][i + 1]["at"]["in"] if i + 1 < len(tl["shots"]) else tl["duration"]))
             for i, x in enumerate(tl["shots"]) if (x.get("props") or {}).get("explain")]
     over = [(round(a, 1), round(b, 1)) for a, b in expl for br in tl.get("broll", [])

@@ -1,6 +1,6 @@
 {
  "slug": "us-stocks-3-risks",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -110,6 +110,12 @@
    "pass": true,
    "observed": "100% of the runtime in kinetic beats (8 beat(s))",
    "target": "≥ 60 % — the kinetic grammar runs the whole reel, not one portion (T34)"
+  },
+  {
+   "check": "A-roll spine",
+   "pass": false,
+   "observed": "A-roll 0% of runtime · through-line 'rupee-coin' on screen 56% · peak 0 assets at once in the A-roll · 0 chapter chip(s)",
+   "target": "≥ 60 % on one continuous A-roll world (props.aroll), a through-line asset (spine / host) on screen ≥ 60 %, the A-roll builds to ≥ 5 assets at once, ≥ 3 chapter chips (data-asset chapter-…) (T37–T38)"
   },
   {
    "check": "Explain before B-roll",
