@@ -141,15 +141,14 @@
     "explain": true,
     "kinetic": true,
     "ground": "white",
-    "tag": "MINT'S EXAMPLE",
+    "tag": "EXAMPLE",
     "logo": "assets/logo-google.png",
-    "headline": "assets/headline.png",
     "paid": "figures:example_invested_inr",
     "usd": "figures:example_usd_gain_pct"
    },
    "anchors": {
-    "in": "word:in#2",
-    "swap": "word:example+0.45",
+    "in": "word:say",
+    "swap": "word:say+0.3",
     "shares": "word:10",
     "level": "word:two",
     "notes": "word:dollar",

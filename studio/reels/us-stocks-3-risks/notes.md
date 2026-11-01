@@ -14,17 +14,17 @@ Article re-read by curl 2026-10-31 (WebFetch blocked by livemint.com): example, 
 | on screen / spoken | value | source 1 | source 2 |
 |---|---|---|---|
 | "NIFTY −11.8%" (row 1, hero, unspoken) | 26,129.60 → 23,053.10 = −11.77 % | NSE ind_close_all 31122025 / 30102026 | Yahoo ^NSEI (identical) · Mint "nearly 12%" |
-| spoken: 10 Google shares, $240, ₹95, $280, ₹90 | Mint's hypothetical inputs | Mint: "if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar" | single source by nature (a hypothetical) — said once as "In Mint's example", tag "MINT'S EXAMPLE" |
+| spoken: 10 Google shares, $240, ₹95, $280, ₹90 | Mint's hypothetical inputs | Mint: "if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar" | single source by nature (a hypothetical) — said once as "Say you buy …" (no source named on screen or in voice, T36), tag "EXAMPLE" |
 | "₹2,28,000" (row 5, hero, unspoken) | 10 × 240 × 95 | Mint "your total investment is ₹2,28,000" | computed (prices.json example_invested_inr) |
 | "$ +16.7%" (row 6, hero, unspoken) | (280−240)/240 = 16.67 % | Mint "a 16.67% gain in dollar terms" | computed |
 | "₹ +10.5%" (row 9, hero, unspoken) | 24,000 / 2,28,000 = 10.53 % | Mint "a gain of ₹24,000 (10.5%)" | computed (10 × 280 × 90 = ₹2,52,000) |
 | stack heights 90 : 95 (row 8, graphic only) | 0.9474 | Mint's rates | computed |
 | "few buyers … sell for less" (spoken) | "smaller or lesser-known companies, may have limited buyers and sellers … low demand can force investors to sell at a significant discount" | Mint | qualitative claim, attributed to the article; no figure ships |
-| "24 MONTHS" (row 12, hero) + "Sell too soon … taxed like your salary" + tag "SLAB RATE" | sold within 24 months → "added to your total income and taxed at your applicable slab rate" (the same slab as salary income) | Mint | Alice Blue 22 Oct 2026 · Upstox (upd. 14 May 2025) |
+| "24 MONTHS" (row 12, hero) + "Sell within two years … India taxes the gain like your salary" + tag "SLAB RATE" | sold within 24 months → "added to your total income and taxed at your applicable slab rate" (the same slab as salary income) | Mint | Alice Blue 22 Oct 2026 · Upstox (upd. 14 May 2025) |
 | Nasdaq benchmark (prices.json only) | +12.66 % | Nasdaq.com COMP | Yahoo ^IXIC |
 
 ## Assumptions / single-source items
-- Mint's example inputs are a hypothetical (single source by nature); framed once as "Mint's example", never as real Google prices or a real rate.
+- Mint's example inputs are a hypothetical (single source by nature); framed once as "Say you buy …" (a plain example, source unnamed per T36), never as real Google prices or a real rate.
 - "Taxed like your salary" = taxed at your income-tax slab rate (the gain is added to total income — salary is taxed on the same slabs). Simplification; the 12.5 % > 24-month rate is not used.
 - Liquidity risk is Mint's qualitative claim; no figure.
 - Brand marks in row 2 (Meta, Nvidia, Tesla, Amazon) are named in Mint (Amazon, Meta, Tesla; Nvidia in the headline); unspoken.
@@ -38,7 +38,7 @@ Article re-read by curl 2026-10-31 (WebFetch blocked by livemint.com): example, 
 - [x] Voice-note test: no listicle frames, no app-ad idiom, no journalese; "taxed like your salary", "brings home fewer rupees"
 - [x] Hook names Nifty + US stocks + the viewer's move in 7 words; frame 0 shows the coin leaving the Nifty
 - [x] Full sentences; no punch fragment
-- [x] 3 proof beats (rupee in depth, selling, tax), Mint named once, two-source facts, no buy/sell call
+- [x] 3 proof beats (rupee in depth, selling, tax), source never named on screen or in voice (T36), two-source facts, no buy/sell call
 - [x] One CTA grown from the last line (share with the friend making the same move)
 
 ## Self-score
@@ -78,7 +78,7 @@ Director: the Phase B notes below were built on v1 (rows renumbered, passbook no
 - motionRef: montage (spec (a)), stepped zoom + still read (spec (c)), statement → subtitle hand-off (spec (b)).
 
 ## Asset list (T27)
-nifty-line · nasdaq-sign · rupee-coin (repeatable: ₹ → $ → weighed → into slot → on SELL → on the clock → on the slab → home) · Meta/Nvidia/Tesla/Amazon marks · passbook · gain-ring · Mint headline · Google mark · 10 share tiles · price floor · rise pillars · ₹ notes · fx-balance · dollar-coin · fx-slot · old-stack outline · rupee-stack · gain bars · NYSE photo · ticker wall · SELL button · buyer column · price rail · price tag · phone photo · tax clock · tax slabs · payslip · fx photo · rupees photo · share arrow.
+nifty-line · nasdaq-sign · rupee-coin (repeatable: ₹ → $ → weighed → into slot → on SELL → on the clock → on the slab → home) · Meta/Nvidia/Tesla/Amazon marks · passbook · gain-ring · Google mark · 10 share tiles · price floor · rise pillars · ₹ notes · fx-balance · dollar-coin · fx-slot · old-stack outline · rupee-stack · gain bars · NYSE photo · ticker wall · SELL button · buyer column · price rail · price tag · phone photo · tax clock · tax slabs · payslip · fx photo · rupees photo · share arrow.
 
 ## Script lines
-All 16 AV rows shown. Deviations: row 10–13 graphics share time with B-roll (needed for the 20 % B-roll floor after a 23.5 s uncovered explainer): "Sell too soon" plays over the phone (trading app) and the 24-month clock lands after it; row 15 ("comes home in rupees") plays over the ₹-coin photo, the drawn coin's landing follows on the CTA. Passbook opens (not closes) so the coin stays visible in the last frame.
+All 16 AV rows shown. Deviations: row 10–13 graphics share time with B-roll (needed for the 20 % B-roll floor after a 23.5 s uncovered explainer): "Sell within two years" plays over the phone (trading app) and the 24-month clock lands after it; row 15 ("comes home in rupees") plays over the ₹-coin photo, the drawn coin's landing follows on the CTA. Passbook opens (not closes) so the coin stays visible in the last frame.

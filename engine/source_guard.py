@@ -65,8 +65,16 @@ def timeline_hits(slug, t):
         return []
     tl = json.loads(tl_p.read_text())
     hits = []
+    SKIP = {"src", "source", "sources", "url", "urls", "page_url", "source_url", "checks", "nse", "yahoo", "notes", "origin", "cite", "basis", "note"}
+
+    def shown(v):                                    # only text that can reach the screen; provenance fields are data
+        if isinstance(v, dict):
+            return " ".join(shown(x) for k, x in v.items() if k not in SKIP)
+        if isinstance(v, list):
+            return " ".join(shown(x) for x in v)
+        return "" if isinstance(v, str) and v.startswith("http") else str(v)
     for i, s in enumerate(tl["shots"]):
-        blob = json.dumps(s.get("props", {}), ensure_ascii=False)
+        blob = shown(s.get("props", {}))
         for h in find(blob, t):
             hits.append(f"shot {i} {s['type']} props name '{h}'")
     used = json.dumps({"shots": tl["shots"], "broll": tl.get("broll", [])}, ensure_ascii=False)

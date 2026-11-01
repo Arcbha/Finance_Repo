@@ -21,7 +21,7 @@ CTA: Send this to a friend buying US stocks.
 1. Nifty's falling, so you're buying US stocks.
    BUT
 2. Your gain is in dollars (open loop: so what?).
-   THEREFORE (Mint's numbers answer it)
+   THEREFORE (a worked example answers it)
 3. You buy 10 Google shares at $240, dollar at ₹95; Google rises to $280.
    BUT
 4. The rupee gets stronger, to ₹90 a dollar.
@@ -46,7 +46,7 @@ Fully kinetic (T34): every row is pinned anchor + eased moves (ease-out in, ease
 | 1 | KINETIC. Frame 0, already moving: the ₹ coin mid-leap off the red Nifty 50 line (prices.json NIFTY50) as its last segment cracks downward; a lit Nasdaq sign waits top-right. Text: "NIFTY −11.8%" (hero, computed, unspoken). | **VO:** "Nifty's falling," |
 | 2 | KINETIC. The coin lands on the Nasdaq sign; the word "US" pins dead centre; Meta, Nvidia, Tesla, Amazon marks slide in beneath it one by one on an eased 0.5 s metronome. Text: "US". | **VO:** "so you're buying US stocks?" |
 | 3 | KINETIC. Hand-off cut: the montage clears, the coin is pinned centre and flips (eased half-turn) from ₹ to $ on 'dollars'; an Indian bank passbook eases up beneath it, waiting (it closes on the coin in row 15). No text. | **VO:** "But your gain is in dollars." |
-| 4 | EXPLAIN 1 · KINETIC. White ground. Tag "MINT'S EXAMPLE" + Google mark top. Ten Google share tiles slide into a pinned 2×5 grid, staggered 2 frames apart (count them: 10). Voice says "$240"; nothing on screen repeats it. | **VO:** "In Mint's example, you buy 10 Google shares at $240," |
+| 4 | EXPLAIN 1 · KINETIC. White ground. Tag "EXAMPLE" + Google mark top. Ten Google share tiles slide into a pinned 2×5 grid, staggered 2 frames apart (count them: 10). Voice says "$240"; nothing on screen repeats it. | **VO:** "Say you buy 10 Google shares at $240," |
 | 5 | EXPLAIN 2 · KINETIC. A ₹ note stack slides in under the grid (what you paid); on 'rupees' hero "₹2,28,000" lands under heading "YOU PAY" (unspoken; 10 × 240 × 95). | **VO:** "with the dollar at ₹95." |
 | 6 | EXPLAIN 3 · KINETIC. Stepped zoom (2 steps) into the grid; the tiles step up one notch together; "$ +16.7%" counts up (hero, unspoken); "₹2,28,000" eases down to tag size. | **VO:** "Google rises to $280." |
 | 7 | EXPLAIN 4 · KINETIC. A pinned balance: $ coin on one pan, ₹ coin on the other; on 'stronger' the ₹ side swings down with a small overshoot — the rupee now weighs more. No numbers (voice says ₹90). No text. | **VO:** "But the rupee gets stronger, to ₹90 a dollar." |
@@ -63,7 +63,7 @@ Fully kinetic (T34): every row is pinned anchor + eased moves (ease-out in, ease
 ## Narration
 [hook] Nifty's *_falling*, <break time="0.3s" /> so you're buying *US stocks*? <break time="0.65s" />
 [context] But your gain is in *dollars*. <break time="0.6s" />
-[proof] In Mint's *example*, <break time="0.3s" /> you buy *10 Google shares* <break time="0.15s" /> at {$240|two hundred forty dollars}, <break time="0.35s" /> with the dollar at <break time="0.2s" /> {₹95|ninety-five rupees}. <break time="0.6s" /> Google *^rises* <break time="0.15s" /> to {$280|two hundred eighty dollars}. <break time="0.45s" /> But the rupee gets *stronger*, <break time="0.2s" /> to {₹90|ninety rupees} a dollar. <break time="0.35s" /> So each dollar brings home *fewer* rupees. <break time="0.4s" /> Google did *well*, <break time="0.3s" /> but your gain *_shrank* in rupees. <break time="0.65s" />
+[proof] Say you buy *10 Google shares* <break time="0.15s" /> at {$240|two hundred forty dollars}, <break time="0.35s" /> with the dollar at <break time="0.2s" /> {₹95|ninety-five rupees}. <break time="0.6s" /> Google *^rises* <break time="0.15s" /> to {$280|two hundred eighty dollars}. <break time="0.45s" /> But the rupee gets *stronger*, <break time="0.2s" /> to {₹90|ninety rupees} a dollar. <break time="0.35s" /> So each dollar brings home *fewer* rupees. <break time="0.4s" /> Google did *well*, <break time="0.3s" /> but your gain *_shrank* in rupees. <break time="0.65s" />
 [turn] But smaller US stocks can have few *buyers*, <break time="0.25s" /> so you get stuck selling *_cheap*. <break time="0.4s" /> Sell within *two years*, <break time="0.3s" /> and India taxes the gain like your *salary*. <break time="0.6s" />
 [sowhat] You left the Nifty for *dollars*, <break time="0.35s" /> but your gain comes home in *rupees*. <break time="0.6s" />
 [end] Send this to a friend buying *US stocks*.
