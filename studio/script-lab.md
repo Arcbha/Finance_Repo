@@ -3,6 +3,10 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-01 · us-stocks-3-risks v4 (editor: "what we are making is only B-roll; we still lack the A-roll") -> T37
+- Narration kept word for word (the editor liked it); only the AV table changed. v3's table was 16 separate set pieces (balance, slot, clock, slab…) each replacing the last — every row read as B-roll, nothing continuous.
+- v4: 5 chapters + recap on one spine (01 Nifty down · 02 Your gain · 03 The rupee · 04 Few buyers · 05 Tax · Back home), the ₹ coin riding the spine as host, a fixed chip slot, ONE diagram that grows step by step and is folded into the recap; every row tagged A-ROLL or B-ROLL INSERT, inserts ≤ 2.3 s and handed back through the coin. Rule: the AV table plans the A-roll world first (spine, host, chip, growing diagram), then marks the few inserts; a new mechanism adds to the canvas instead of replacing it.
+
 ## 2026-10-31 · us-stocks-3-risks v2 (storyteller rewrite, awaiting the editor)
 - v1's example was one compressed line ("In its example, Google climbs, but the rupee gets stronger while you hold, so your gain shrinks when you convert it back") — three moves in one sentence, no numbers, nothing for a graphic to step through.
 - v2 tells it in six steps, one number per step, in graphic order: 10 shares at $240 (voice) → ₹2,28,000 you pay (screen) → Google rises to $280 (voice) / $ +16.7% (screen) → rupee stronger, ₹90 (voice) → "each dollar brings home fewer rupees" (the gloss a first-timer needs) → $ +16.7% vs ₹ +10.5% (screen). Rule: split a worked example so the voice says the inputs and the screen shows the results (V10), and say the mechanism in one plain clause ("fewer rupees per dollar") rather than the jargon ("the rupee appreciates").
