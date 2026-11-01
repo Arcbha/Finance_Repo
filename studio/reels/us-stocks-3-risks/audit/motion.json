@@ -1,6 +1,36 @@
 {
  "beats": [
   {
+   "what": "chapter hand-off: bead drop 0.27 s \u2192 scroll \u22120.70 H 0.40 s \u2192 old chip exits ease-in, then the empty read",
+   "card": "ig-DfKFK7RJdjl",
+   "ref": [
+    10.4,
+    12.4
+   ],
+   "reel": [
+    33.85,
+    35.85
+   ],
+   "reference": {
+    "snaps": 1,
+    "per_s": 0.5,
+    "cadence_s": null,
+    "still_tail_s": 1.0,
+    "peak_share": 0.154,
+    "still_before_cut_s": 0.07
+   },
+   "reel_beat": {
+    "snaps": 3,
+    "per_s": 1.5,
+    "cadence_s": 0.167,
+    "still_tail_s": 1.07,
+    "peak_share": 0.176,
+    "still_before_cut_s": 0.47
+   },
+   "duration_error_s": -0.933,
+   "pass": true
+  },
+  {
    "what": "pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome)",
    "card": "x-sol-launch-1m",
    "ref": [
@@ -20,74 +50,14 @@
     "still_before_cut_s": 0.07
    },
    "reel_beat": {
-    "snaps": 4,
-    "per_s": 1.71,
-    "cadence_s": 0.467,
-    "still_tail_s": 0.67,
-    "peak_share": 0.134,
-    "still_before_cut_s": 0.47
+    "snaps": 5,
+    "per_s": 2.13,
+    "cadence_s": 0.5,
+    "still_tail_s": 0.13,
+    "peak_share": 0.131,
+    "still_before_cut_s": 0.33
    },
    "duration_error_s": -1.6,
-   "pass": true
-  },
-  {
-   "what": "stepped zoom + still read (two pushes on the spec (c) curve)",
-   "card": "x-sol-launch-1m",
-   "ref": [
-    18.5,
-    20.73
-   ],
-   "reel": [
-    15.3,
-    18.7
-   ],
-   "reference": {
-    "snaps": 1,
-    "per_s": 0.45,
-    "cadence_s": null,
-    "still_tail_s": 1.73,
-    "peak_share": 0.134,
-    "still_before_cut_s": 0.07
-   },
-   "reel_beat": {
-    "snaps": 1,
-    "per_s": 0.29,
-    "cadence_s": null,
-    "still_tail_s": 0.93,
-    "peak_share": 0.401,
-    "still_before_cut_s": 2.27
-   },
-   "duration_error_s": 1.2,
-   "pass": true
-  },
-  {
-   "what": "statement \u2192 subtitle hand-off",
-   "card": "x-sol-launch-1m",
-   "ref": [
-    21.0,
-    25.5
-   ],
-   "reel": [
-    4.45,
-    7.5
-   ],
-   "reference": {
-    "snaps": 2,
-    "per_s": 0.44,
-    "cadence_s": 3.267,
-    "still_tail_s": 1.13,
-    "peak_share": 0.146,
-    "still_before_cut_s": 0.93
-   },
-   "reel_beat": {
-    "snaps": 3,
-    "per_s": 0.98,
-    "cadence_s": 1.1,
-    "still_tail_s": 0.73,
-    "peak_share": 0.185,
-    "still_before_cut_s": 0.8
-   },
-   "duration_error_s": -1.533,
    "pass": true
   }
  ],

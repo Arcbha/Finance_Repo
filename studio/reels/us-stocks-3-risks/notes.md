@@ -82,3 +82,36 @@ nifty-line · nasdaq-sign · rupee-coin (repeatable: ₹ → $ → weighed → i
 
 ## Script lines
 All 16 AV rows shown. Deviations: row 10–13 graphics share time with B-roll (needed for the 20 % B-roll floor after a 23.5 s uncovered explainer): "Sell within two years" plays over the phone (trading app) and the 24-month clock lands after it; row 15 ("comes home in rupees") plays over the ₹-coin photo, the drawn coin's landing follows on the CTA. Passbook opens (not closes) so the coin stays visible in the last frame.
+
+---
+# Director — Phase B v3 (visual, estimated timings · A-ROLL rebuild 2026-11-01, T37–T39, ref ig-DfKFK7RJdjl)
+
+**Angle:** the gain you see in dollars is not the gain that lands in your bank — one rupee's round trip, told as 5 chapters on one spine.
+**Visual idea:** ONE A-roll world (`RupeeSpine`, graphite grid stage, one warm key light): a vertical progress spine with chapter chips 01 Nifty down · 02 Your gain · 03 The rupee · 04 Few buyers · 05 Tax · Back home; the ₹ coin is the host that rides it; one diagram grows beside it (shares → ₹ paid → $ gain → fx balance → fewer rupees → ₹ gain → SELL + empty buyers → price tag → tax clock → slab ladder) and folds into a recap the coin runs.
+**Signature:** `nifty-leap` (props.texture on RupeeSpine seg A + seg D) — frame 0 the coin leaps off the breaking red Nifty line onto the spine; the end returns to that framing with the coin landing back on the line, ₹ +10.5 % in the same readout slot, the recap strip of five ticked chapters under it.
+
+## Structure (estimate clock)
+| t (s) | roll | what |
+|---|---|---|
+| 0–1.75 | A-ROLL seg A | chip 01; −11.8 % in the readout; coin mid-leap off the line, seats on station 01 at 1.26 |
+| 1.75–4.09 | B-ROLL insert | `UsMontage`: "US" pinned, Meta · Nvidia · Tesla · Amazon · Nasdaq on eased 6-frame shutters, 0.53/0.47 s metronome; blurs back to the same spine |
+| 4.09–28.85 | A-ROLL seg B (`explain`) | hand-off → 02 at 4.25; coin flips $ on 'dollars', drops to the rail end; tiles on '10', Google on 'Google', rail on 'two', tray on 'with', notes on 'dollar' + 'ninety-five', ₹2,28,000 YOU PAY; stepped zoom ×2 (spec (c) curve) + tiles lift + $ gain bar, +16.7 %; hand-off → 03 at 17.38 (coin back ₹); balance hangs on 'rupee', swings on 'stronger'; pour on 'brings' into a new stack short of the dotted old-rate outline (heights 228 : 266 : 252, i.e. 90 : 95), red gap on 'fewer'; ₹ gain bar shrinks to scale on 'shrank', +10.5 % |
+| 28.85–30.91 | B-ROLL photo | NYSE facade (focus pull in, slow push) |
+| 30.91–43.93 | A-ROLL seg C | hand-off → 04 (diagram slides to the left two-thirds, nothing removed); SELL on 'buyers', three empty buyer slots; coin hops onto SELL; price tag steps down with the stack on stuck/selling/cheap; → 05: clock rim on 'within', 24 MONTHS on 'years', slabs on 'India', salary slip on 'like', ₹ gain slice onto its rung on 'salary' + SLAB RATE; → Back home: the diagram folds, recap list dissolves in, the coin runs the rows, ticks follow (0.12–0.27 s/row, decelerating) |
+| 41.75–43.72 | B-ROLL photo | ₹10 coin on ₹500 notes — match cut to the host coin |
+| 43.93–47.52 | A-ROLL seg D | the coin lands back on the Nifty line (frame-0 framing), ₹ +10.5 % in the readout, the recap folded into a strip of five ticked chapters; share arrow on 'Send' |
+| 47.52– | EndBrand | noir end card in the same world |
+
+## Craft
+- Hand-off (motionRef ig-DfKFK7RJdjl (a)): bead drop 0.27 s E.bez(.5,1,.89,1) → next station + grid scroll −0.70 H 0.40 s E.bez(.25,.1,.25,1) with the bead riding its ring → old chip leaves on E.bez(.32,0,.67,0) 0.33 s (fades before it reaches the headline). Deviation: the diagram does not scroll away (T38 — it accumulates); it nudges with the scroll.
+- Caption as headline (`headline` capStyle): fixed y ≈ 352, even rhythm 2–3-word groups, blur 6 → 0 on E.bez(.2,.8,.2,1), older plain words grey, emphasis boxed (pale fill, 1 px hairline, 4 handles) — serif italic for concept words, Inter for numbers/brands. No bottom subtitle band.
+- Readout slot: one hero at a time under the chip; a replacing hero waits for the old one to leave (0.2 s ease-in); old values stay as dim labels on their object.
+- The world hides under a fully covering insert, so the host coin truly leaves and returns (rupee-coin ×5).
+- Theme noir (fed-fomc was launch; its blue end card failed the hue check); end card lives in the world.
+- Not built (simplified): the photo "iris down into the coin" exits are the engine's focus-pull lift; the montage hands back by blur, not by the last mark shrinking into the coin.
+
+## Asset list (T27)
+spine · chapter-1…6 · rupee-coin (host: ₹ → $ → ₹ → on SELL → recap runner → home) · nifty-line · launch cards + Meta/Nvidia/Tesla/Amazon/Nasdaq marks · google-tag · share-tiles · price-rail · stack-tray · rupee-stack · usd-gain-bar · fx-balance · rupee-stack-new · old-rate-outline · inr-gain-bar · NYSE photo · sell-button · buyer-slots · price-tag · tax-clock · tax-slabs · salary-slip · gain-slice · recap-list · rupees photo · recap-strip · share-arrow.
+
+## Photos
+assets/photo-nyse.jpg (Unsplash photo-1778406466505) · assets/photo-rupees.jpg (Unsplash photo-1565374392032) — both upright on contact.jpg. No headline crop: the only article crop is the news source's (T36), never shown.
