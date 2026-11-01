@@ -1,0 +1,1684 @@
+{
+ "slug": "sun-pharma-q2",
+ "duration": 48.484,
+ "voiceEnd": 47.284,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue",
+  "endField": "canvas"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [],
+ "broll": [],
+ "localShots": [
+  "SunBills",
+  "SunClock",
+  "SunDash",
+  "SunEnd",
+  "SunGallery",
+  "SunHold",
+  "SunMark",
+  "SunMontage",
+  "SunPile",
+  "SunProfit",
+  "SunStatement"
+ ],
+ "localFiles": [
+  "0-sun",
+  "SunBills",
+  "SunClock",
+  "SunDash",
+  "SunEnd",
+  "SunGallery",
+  "SunHold",
+  "SunMark",
+  "SunMontage",
+  "SunPile",
+  "SunProfit",
+  "SunStatement"
+ ],
+ "background": "sunFrame",
+ "novelty": [
+  {
+   "id": "sun-frame",
+   "kind": "background",
+   "what": "the Sol editor language native 9:16: no canvas, no inner screen, every scene full-bleed 1080x1920"
+  },
+  {
+   "id": "sunsub",
+   "kind": "caption",
+   "what": "small yellow subtitle near the bottom of a 9:16 frame, whole cue, wraps to two lines, ink on white UI"
+  },
+  {
+   "id": "SunBills",
+   "kind": "shot",
+   "what": "two dark rupee blocks drop and stack on the profit card at 15 Hz, count, tag, then lift off"
+  }
+ ],
+ "signature": "SunGallery",
+ "camera": null,
+ "shots": [
+  {
+   "type": "SunHold",
+   "in": null,
+   "props": {
+    "price": {
+     "symbol": "Sun Pharma",
+     "first": 1761.0,
+     "last": 1777.7,
+     "firstDate": "2026-10-29",
+     "lastDate": "2026-10-30",
+     "pct": 0.9483,
+     "currency": "INR"
+    },
+    "closes": [
+     1758.8,
+     1743.0,
+     1745.1,
+     1758.0,
+     1748.0,
+     1740.0,
+     1751.2,
+     1757.5,
+     1761.0
+    ]
+   },
+   "at": {
+    "in": 0.0,
+    "up": 2.175
+   }
+  },
+  {
+   "type": "SunStatement",
+   "in": null,
+   "props": {
+    "words": [
+     "even",
+     "though",
+     "profit",
+     "fell",
+     "%NET%."
+    ],
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    },
+    "price": {
+     "symbol": "Sun Pharma",
+     "first": 1761.0,
+     "last": 1777.7,
+     "firstDate": "2026-10-29",
+     "lastDate": "2026-10-30",
+     "pct": 0.9483,
+     "currency": "INR"
+    },
+    "clutter": [
+     {
+      "kind": "hold",
+      "x": 90,
+      "y": 330,
+      "rot": -8,
+      "from": "tl"
+     },
+     {
+      "kind": "strip",
+      "x": 640,
+      "y": 360,
+      "rot": 9,
+      "from": "tr"
+     },
+     {
+      "kind": "loss",
+      "x": 520,
+      "y": 1070,
+      "rot": 6,
+      "from": "r"
+     },
+     {
+      "kind": "tile:logo-sun-pharma",
+      "x": 150,
+      "y": 1110,
+      "rot": -7,
+      "from": "bl"
+     }
+    ]
+   },
+   "at": {
+    "in": 2.838,
+    "words": [
+     2.838,
+     3.163,
+     3.621,
+     4.079,
+     4.404
+    ],
+    "clutter": 3.038,
+    "burst": 4.637
+   }
+  },
+  {
+   "type": "SunDash",
+   "in": null,
+   "props": {
+    "mode": "sales",
+    "sales": {
+     "value": 16198.71,
+     "prev": 14478.31,
+     "change": 11.8826,
+     "display": "₹16,199 Cr",
+     "basis": "consolidated revenue from operations; ₹161,987.1 mn vs ₹144,783.1 mn; change computed +11.88%",
+     "sources": [
+      "Sun Pharma results filing, line I",
+      "Business Standard 30 Oct 2026 (₹16,198.7 Cr, +11.9%)",
+      "Upstox News 30 Oct 2026 (₹16,199 Cr from ₹14,478 Cr)"
+     ],
+     "pts": 1720.4
+    },
+    "india": {
+     "value": 5552.28,
+     "prev": 4734.79,
+     "change": 17.2656,
+     "display": "₹5,552 Cr",
+     "basis": "India formulation sales, ₹55,522.8 mn vs ₹47,347.9 mn; computed +17.27%; 34.5% of sales",
+     "sources": [
+      "Sun Pharma Q2FY27 press release, 30 Oct 2026",
+      "Business Standard 30 Oct 2026 (₹5,552.3 Cr, +17.3%)"
+     ],
+     "pts": 817.49
+    },
+    "us": {
+     "value": 455,
+     "change": -8.2,
+     "display": "$455M",
+     "basis": "US formulation sales, US$ mn, Q2 FY27, -8.2% YoY (generic lenalidomide erosion)",
+     "sources": [
+      "Sun Pharma Q2FY27 press release",
+      "Business Standard 30 Oct 2026",
+      "Upstox News 30 Oct 2026"
+     ]
+    },
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    }
+   },
+   "at": {
+    "in": 5.197,
+    "land": 6.905
+   }
+  },
+  {
+   "type": "SunMontage",
+   "in": null,
+   "props": {
+    "fig": {
+     "value": 5552.28,
+     "prev": 4734.79,
+     "change": 17.2656,
+     "display": "₹5,552 Cr",
+     "basis": "India formulation sales, ₹55,522.8 mn vs ₹47,347.9 mn; computed +17.27%; 34.5% of sales",
+     "sources": [
+      "Sun Pharma Q2FY27 press release, 30 Oct 2026",
+      "Business Standard 30 Oct 2026 (₹5,552.3 Cr, +17.3%)"
+     ],
+     "pts": 817.49
+    },
+    "images": [
+     {
+      "src": "photo-medstore",
+      "word": "India",
+      "pos": "50% 50%"
+     },
+     {
+      "src": "photo-counter",
+      "word": "India",
+      "pos": "50% 50%"
+     },
+     {
+      "src": "photo-pharmacist",
+      "word": "India",
+      "pos": "50% 50%"
+     },
+     {
+      "src": "photo-strips",
+      "word": "%FIG%",
+      "pos": "50% 50%",
+      "dim": 0.3
+     }
+    ]
+   },
+   "at": {
+    "in": 7.143,
+    "cuts": [
+     7.143,
+     7.643,
+     8.143,
+     8.613
+    ]
+   }
+  },
+  {
+   "type": "SunProfit",
+   "in": null,
+   "props": {
+    "mode": "down",
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    }
+   },
+   "at": {
+    "in": 9.287,
+    "land": 10.72
+   }
+  },
+  {
+   "type": "SunStatement",
+   "in": null,
+   "props": {
+    "words": [
+     "It",
+     "was",
+     "two",
+     "one-time",
+     "bills."
+    ],
+    "clutter": [
+     {
+      "kind": "block",
+      "x": 70,
+      "y": 380,
+      "rot": -9,
+      "from": "l"
+     },
+     {
+      "kind": "doc",
+      "x": 650,
+      "y": 300,
+      "rot": 8,
+      "from": "tr"
+     },
+     {
+      "kind": "block",
+      "x": 560,
+      "y": 1110,
+      "rot": 7,
+      "from": "r"
+     },
+     {
+      "kind": "tile:logo-organon",
+      "x": 140,
+      "y": 1080,
+      "rot": -6,
+      "from": "b"
+     }
+    ]
+   },
+   "at": {
+    "in": 11.445,
+    "words": [
+     11.445,
+     11.638,
+     11.897,
+     12.156,
+     12.68
+    ],
+    "clutter": 11.645
+   }
+  },
+  {
+   "type": "SunBills",
+   "in": null,
+   "props": {
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    },
+    "bill1": {
+     "value": 922.67,
+     "display": "₹923 Cr",
+     "basis": "settlement (10 Sep 2026) with a plaintiff in In re Generic Pharmaceuticals Pricing Antitrust Litigation, E.D. Pennsylvania, ₹9,226.7 mn incl. legal cost",
+     "sources": [
+      "Sun Pharma results filing, note 4(c)",
+      "Business Standard 30 Oct 2026 (₹922.7 Cr)"
+     ]
+    },
+    "bill2": {
+     "value": 346.16,
+     "display": "₹346 Cr",
+     "basis": "Organon acquisition diligence, legal, filing, commitment, syndication and transaction costs, Q2 FY27, ₹3,461.6 mn",
+     "sources": [
+      "Sun Pharma results filing, note 4(a)",
+      "Business Standard 30 Oct 2026 (₹346.2 Cr)"
+     ]
+    }
+   },
+   "at": {
+    "in": 13.672,
+    "drop1": 13.931,
+    "v1": 15.151,
+    "tag1": 15.413,
+    "hl1": 17.159,
+    "drop2": 18.651,
+    "v2": 19.938,
+    "tag2": 20.249,
+    "logo2": 22.653,
+    "lift": 23.827,
+    "out": 24.477
+   }
+  },
+  {
+   "type": "SunProfit",
+   "in": null,
+   "props": {
+    "mode": "adjusted",
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    },
+    "adj": {
+     "value": 3162.0,
+     "prev": 3118.0,
+     "change": 1.4112,
+     "display": "₹3,162 Cr",
+     "basis": "adjusted PAT (excl. exceptional items, after tax) ₹31,620 mn vs ₹31,180 mn, +1.4%; NOT net profit + 1,269 (tax effect) - never show it as a sum",
+     "sources": [
+      "Sun Pharma Q2FY27 earnings presentation (Adjusted PAT 31,620 vs 31,180, +1.4%) + press release",
+      "Business Standard 30 Oct 2026 (₹3,162 Cr, +1.4%)"
+     ],
+     "pts": 44.0
+    }
+   },
+   "at": {
+    "in": 25.856,
+    "land": 27.607,
+    "above": 28.607
+   }
+  },
+  {
+   "type": "SunStatement",
+   "in": null,
+   "props": {
+    "words": [
+     "But",
+     "some",
+     "of",
+     "this",
+     "isn't",
+     "over."
+    ],
+    "close": {
+     "value": 2027,
+     "display": "EARLY 2027",
+     "basis": "Organon deal: indicative closure by Q4 FY27 (Jan-Mar 2027); more acquisition costs expected in later periods",
+     "sources": [
+      "Sun Pharma Q2FY27 earnings presentation slide 12 + results filing note 4(a)",
+      "Business Standard 30 Oct 2026 (closure in Q4 FY27; expenses will continue)"
+     ]
+    },
+    "sales": {
+     "value": 16198.71,
+     "prev": 14478.31,
+     "change": 11.8826,
+     "display": "₹16,199 Cr",
+     "basis": "consolidated revenue from operations; ₹161,987.1 mn vs ₹144,783.1 mn; change computed +11.88%",
+     "sources": [
+      "Sun Pharma results filing, line I",
+      "Business Standard 30 Oct 2026 (₹16,198.7 Cr, +11.9%)",
+      "Upstox News 30 Oct 2026 (₹16,199 Cr from ₹14,478 Cr)"
+     ],
+     "pts": 1720.4
+    },
+    "clutter": [
+     {
+      "kind": "ghost",
+      "x": 80,
+      "y": 360,
+      "rot": -7,
+      "from": "tl"
+     },
+     {
+      "kind": "cal",
+      "x": 700,
+      "y": 300,
+      "rot": 8,
+      "from": "tr"
+     },
+     {
+      "kind": "dash",
+      "x": 580,
+      "y": 1080,
+      "rot": 6,
+      "from": "br"
+     },
+     {
+      "kind": "tile:logo-organon",
+      "x": 130,
+      "y": 1110,
+      "rot": -8,
+      "from": "b"
+     }
+    ]
+   },
+   "at": {
+    "in": 30.349,
+    "words": [
+     30.349,
+     30.608,
+     30.933,
+     31.126,
+     31.451,
+     31.776
+    ],
+    "clutter": 30.549,
+    "burst": 31.941
+   }
+  },
+  {
+   "type": "SunDash",
+   "in": null,
+   "props": {
+    "mode": "us",
+    "sales": {
+     "value": 16198.71,
+     "prev": 14478.31,
+     "change": 11.8826,
+     "display": "₹16,199 Cr",
+     "basis": "consolidated revenue from operations; ₹161,987.1 mn vs ₹144,783.1 mn; change computed +11.88%",
+     "sources": [
+      "Sun Pharma results filing, line I",
+      "Business Standard 30 Oct 2026 (₹16,198.7 Cr, +11.9%)",
+      "Upstox News 30 Oct 2026 (₹16,199 Cr from ₹14,478 Cr)"
+     ],
+     "pts": 1720.4
+    },
+    "india": {
+     "value": 5552.28,
+     "prev": 4734.79,
+     "change": 17.2656,
+     "display": "₹5,552 Cr",
+     "basis": "India formulation sales, ₹55,522.8 mn vs ₹47,347.9 mn; computed +17.27%; 34.5% of sales",
+     "sources": [
+      "Sun Pharma Q2FY27 press release, 30 Oct 2026",
+      "Business Standard 30 Oct 2026 (₹5,552.3 Cr, +17.3%)"
+     ],
+     "pts": 817.49
+    },
+    "us": {
+     "value": 455,
+     "change": -8.2,
+     "display": "$455M",
+     "basis": "US formulation sales, US$ mn, Q2 FY27, -8.2% YoY (generic lenalidomide erosion)",
+     "sources": [
+      "Sun Pharma Q2FY27 press release",
+      "Business Standard 30 Oct 2026",
+      "Upstox News 30 Oct 2026"
+     ]
+    },
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    }
+   },
+   "at": {
+    "in": 32.501,
+    "land": 33.675
+   }
+  },
+  {
+   "type": "SunPile",
+   "in": null,
+   "props": {
+    "words": [
+     "and",
+     "more",
+     "Organon",
+     "costs",
+     "are",
+     "coming,"
+    ],
+    "paid": {
+     "value": 346.16,
+     "display": "₹346 Cr",
+     "basis": "Organon acquisition diligence, legal, filing, commitment, syndication and transaction costs, Q2 FY27, ₹3,461.6 mn",
+     "sources": [
+      "Sun Pharma results filing, note 4(a)",
+      "Business Standard 30 Oct 2026 (₹346.2 Cr)"
+     ]
+    }
+   },
+   "at": {
+    "in": 33.961,
+    "words": [
+     33.961,
+     34.22,
+     34.545,
+     35.069,
+     35.461,
+     35.72
+    ],
+    "pile": 34.22
+   }
+  },
+  {
+   "type": "SunClock",
+   "in": null,
+   "props": {
+    "words": [
+     "until",
+     "the",
+     "deal",
+     "closes",
+     "in",
+     "early",
+     "%YEAR%."
+    ],
+    "close": {
+     "value": 2027,
+     "display": "EARLY 2027",
+     "basis": "Organon deal: indicative closure by Q4 FY27 (Jan-Mar 2027); more acquisition costs expected in later periods",
+     "sources": [
+      "Sun Pharma Q2FY27 earnings presentation slide 12 + results filing note 4(a)",
+      "Business Standard 30 Oct 2026 (closure in Q4 FY27; expenses will continue)"
+     ]
+    }
+   },
+   "at": {
+    "in": 36.597,
+    "words": [
+     36.597,
+     36.989,
+     37.248,
+     37.573,
+     38.031,
+     38.224,
+     38.615
+    ],
+    "fold": 38.715
+   }
+  },
+  {
+   "type": "SunMark",
+   "in": null,
+   "props": {
+    "words1": [
+     "So",
+     "profit",
+     "fell",
+     "%NET%,"
+    ],
+    "words2": [
+     "but",
+     "the",
+     "business",
+     "didn't."
+    ],
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    },
+    "sales": {
+     "value": 16198.71,
+     "prev": 14478.31,
+     "change": 11.8826,
+     "display": "₹16,199 Cr",
+     "basis": "consolidated revenue from operations; ₹161,987.1 mn vs ₹144,783.1 mn; change computed +11.88%",
+     "sources": [
+      "Sun Pharma results filing, line I",
+      "Business Standard 30 Oct 2026 (₹16,198.7 Cr, +11.9%)",
+      "Upstox News 30 Oct 2026 (₹16,199 Cr from ₹14,478 Cr)"
+     ],
+     "pts": 1720.4
+    },
+    "india": {
+     "value": 5552.28,
+     "prev": 4734.79,
+     "change": 17.2656,
+     "display": "₹5,552 Cr",
+     "basis": "India formulation sales, ₹55,522.8 mn vs ₹47,347.9 mn; computed +17.27%; 34.5% of sales",
+     "sources": [
+      "Sun Pharma Q2FY27 press release, 30 Oct 2026",
+      "Business Standard 30 Oct 2026 (₹5,552.3 Cr, +17.3%)"
+     ],
+     "pts": 817.49
+    }
+   },
+   "at": {
+    "in": 39.791,
+    "words1": [
+     39.541,
+     39.733,
+     40.191,
+     40.516
+    ],
+    "words2": [
+     41.179,
+     41.438,
+     41.697,
+     42.287
+    ],
+    "fold": 42.932
+   }
+  },
+  {
+   "type": "SunGallery",
+   "in": null,
+   "props": {
+    "exhibits": [
+     "hold",
+     "blocks",
+     "profit",
+     "dash",
+     "clock",
+     "tile:logo-sun-pharma",
+     "mark"
+    ],
+    "net": {
+     "value": 1988.53,
+     "prev": 3117.95,
+     "change": -36.2232,
+     "display": "₹1,989 Cr",
+     "basis": "consolidated net profit attributable to owners, Q2 FY27 (Jul-Sep 2026) vs Q2 FY26; ₹19,885.3 mn vs ₹31,179.5 mn; change computed -36.22%",
+     "sources": [
+      "Sun Pharma results filing (BSE/NSE), sunpharma.com/wp-content/uploads/2026/10/SPIL-Q2FY26-Financial-Results.pdf, line XII",
+      "Business Standard, Anjali Singh, 30 Oct 2026 (₹1,988.5 Cr, -36%)",
+      "Upstox News, 30 Oct 2026 (₹1,989 Cr from ₹3,118 Cr, -36%)"
+     ],
+     "pts": -1129.42
+    },
+    "price": {
+     "symbol": "Sun Pharma",
+     "first": 1761.0,
+     "last": 1777.7,
+     "firstDate": "2026-10-29",
+     "lastDate": "2026-10-30",
+     "pct": 0.9483,
+     "currency": "INR"
+    }
+   },
+   "at": {
+    "in": 43.429,
+    "recolour": 45.248
+   }
+  },
+  {
+   "type": "SunEnd",
+   "in": null,
+   "props": {
+    "top": "Would you have sold?",
+    "bottom": "Comment yes or no",
+    "foot": "Not investment advice · Rupee Mechanics"
+   },
+   "at": {
+    "in": 46.138
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Your Sun Pharma shares went *^up*,",
+   "out": 2.838,
+   "words": [
+    {
+     "t": "Your",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Sun",
+     "k": "",
+     "sp": true,
+     "at": 0.675
+    },
+    {
+     "t": "Pharma",
+     "k": "",
+     "sp": true,
+     "at": 0.934
+    },
+    {
+     "t": "shares",
+     "k": "",
+     "sp": true,
+     "at": 1.392
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 1.85
+    },
+    {
+     "t": "up,",
+     "k": "^",
+     "sp": false,
+     "at": 2.175
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 2.838,
+   "text": "even though profit fell *_36%*.",
+   "out": 5.197,
+   "words": [
+    {
+     "t": "even",
+     "k": "",
+     "sp": true,
+     "at": 2.838
+    },
+    {
+     "t": "though",
+     "k": "",
+     "sp": true,
+     "at": 3.163
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 3.621
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": true,
+     "at": 4.079
+    },
+    {
+     "t": "36%.",
+     "k": "_",
+     "sp": false,
+     "at": 4.404
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 5.197,
+   "text": "But sales grew almost *^12%*,",
+   "out": 7.143,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 5.197
+    },
+    {
+     "t": "sales",
+     "k": "",
+     "sp": true,
+     "at": 5.456
+    },
+    {
+     "t": "grew",
+     "k": "",
+     "sp": true,
+     "at": 5.847
+    },
+    {
+     "t": "almost",
+     "k": "",
+     "sp": true,
+     "at": 6.172
+    },
+    {
+     "t": "12%,",
+     "k": "^",
+     "sp": false,
+     "at": 6.63
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 7.143,
+   "text": "and India grew over *^17%*.",
+   "out": 9.287,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 7.143
+    },
+    {
+     "t": "India",
+     "k": "",
+     "sp": true,
+     "at": 7.402
+    },
+    {
+     "t": "grew",
+     "k": "",
+     "sp": true,
+     "at": 7.793
+    },
+    {
+     "t": "over",
+     "k": "",
+     "sp": true,
+     "at": 8.119
+    },
+    {
+     "t": "17%.",
+     "k": "^",
+     "sp": false,
+     "at": 8.444
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 9.287,
+   "text": "So what pulled profit *down*?",
+   "out": 11.445,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 9.287
+    },
+    {
+     "t": "what",
+     "k": "",
+     "sp": true,
+     "at": 9.479
+    },
+    {
+     "t": "pulled",
+     "k": "",
+     "sp": true,
+     "at": 9.804
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 10.262
+    },
+    {
+     "t": "down?",
+     "k": "a",
+     "sp": false,
+     "at": 10.72
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 11.445,
+   "text": "It was two *one-time* bills.",
+   "out": 13.672,
+   "words": [
+    {
+     "t": "It",
+     "k": "",
+     "sp": true,
+     "at": 11.445
+    },
+    {
+     "t": "was",
+     "k": "",
+     "sp": true,
+     "at": 11.638
+    },
+    {
+     "t": "two",
+     "k": "",
+     "sp": true,
+     "at": 11.897
+    },
+    {
+     "t": "one-time",
+     "k": "a",
+     "sp": true,
+     "at": 12.156
+    },
+    {
+     "t": "bills.",
+     "k": "",
+     "sp": false,
+     "at": 12.68
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 13.672,
+   "text": "The first, ₹923 Cr,",
+   "out": 15.413,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 13.672
+    },
+    {
+     "t": "first,",
+     "k": "",
+     "sp": true,
+     "at": 13.931
+    },
+    {
+     "t": "₹923",
+     "k": "",
+     "sp": true,
+     "at": 14.442
+    },
+    {
+     "t": "Cr,",
+     "k": "",
+     "sp": false,
+     "at": 14.701
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 15.413,
+   "text": "settled a US lawsuit over *drug prices*.",
+   "out": 18.392,
+   "words": [
+    {
+     "t": "settled",
+     "k": "",
+     "sp": true,
+     "at": 15.413
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 15.937
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 16.117
+    },
+    {
+     "t": "lawsuit",
+     "k": "",
+     "sp": true,
+     "at": 16.31
+    },
+    {
+     "t": "over",
+     "k": "",
+     "sp": true,
+     "at": 16.834
+    },
+    {
+     "t": "drug",
+     "k": "a",
+     "sp": true,
+     "at": 17.159
+    },
+    {
+     "t": "prices.",
+     "k": "a",
+     "sp": false,
+     "at": 17.484
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 18.392,
+   "text": "The second, ₹346 Cr,",
+   "out": 20.249,
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 18.392
+    },
+    {
+     "t": "second,",
+     "k": "",
+     "sp": true,
+     "at": 18.651
+    },
+    {
+     "t": "₹346",
+     "k": "",
+     "sp": true,
+     "at": 19.229
+    },
+    {
+     "t": "Cr,",
+     "k": "",
+     "sp": false,
+     "at": 19.488
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 20.249,
+   "text": "went on its deal to buy US drugmaker *Organon*.",
+   "out": 23.827,
+   "words": [
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 20.249
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 20.575
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 20.767
+    },
+    {
+     "t": "deal",
+     "k": "",
+     "sp": true,
+     "at": 21.026
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 21.352
+    },
+    {
+     "t": "buy",
+     "k": "",
+     "sp": true,
+     "at": 21.544
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 21.803
+    },
+    {
+     "t": "drugmaker",
+     "k": "",
+     "sp": true,
+     "at": 21.996
+    },
+    {
+     "t": "Organon.",
+     "k": "a",
+     "sp": false,
+     "at": 22.653
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 23.827,
+   "text": "Take both out,",
+   "out": 25.856,
+   "words": [
+    {
+     "t": "Take",
+     "k": "",
+     "sp": true,
+     "at": 23.827
+    },
+    {
+     "t": "both",
+     "k": "",
+     "sp": true,
+     "at": 24.152
+    },
+    {
+     "t": "out,",
+     "k": "",
+     "sp": false,
+     "at": 24.477
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 25.856,
+   "text": "and profit was ₹3,162 Cr,",
+   "out": 27.969,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 25.856
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 26.115
+    },
+    {
+     "t": "was",
+     "k": "",
+     "sp": true,
+     "at": 26.573
+    },
+    {
+     "t": "₹3,162",
+     "k": "",
+     "sp": true,
+     "at": 26.832
+    },
+    {
+     "t": "Cr,",
+     "k": "",
+     "sp": false,
+     "at": 27.157
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 27.969,
+   "text": "a little *^above* last year.",
+   "out": 30.349,
+   "words": [
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 27.969
+    },
+    {
+     "t": "little",
+     "k": "",
+     "sp": true,
+     "at": 28.149
+    },
+    {
+     "t": "above",
+     "k": "^",
+     "sp": true,
+     "at": 28.607
+    },
+    {
+     "t": "last",
+     "k": "",
+     "sp": true,
+     "at": 28.998
+    },
+    {
+     "t": "year.",
+     "k": "",
+     "sp": false,
+     "at": 29.323
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 30.349,
+   "text": "But some of this isn't *over*.",
+   "out": 32.501,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 30.349
+    },
+    {
+     "t": "some",
+     "k": "",
+     "sp": true,
+     "at": 30.608
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 30.933
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 31.126
+    },
+    {
+     "t": "isn't",
+     "k": "",
+     "sp": true,
+     "at": 31.451
+    },
+    {
+     "t": "over.",
+     "k": "a",
+     "sp": false,
+     "at": 31.776
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 32.501,
+   "text": "US sales fell *_8%*,",
+   "out": 33.961,
+   "words": [
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 32.501
+    },
+    {
+     "t": "sales",
+     "k": "",
+     "sp": true,
+     "at": 32.694
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": true,
+     "at": 33.085
+    },
+    {
+     "t": "8%,",
+     "k": "_",
+     "sp": false,
+     "at": 33.411
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 33.961,
+   "text": "and more Organon costs are coming,",
+   "out": 36.597,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 33.961
+    },
+    {
+     "t": "more",
+     "k": "",
+     "sp": true,
+     "at": 34.22
+    },
+    {
+     "t": "Organon",
+     "k": "",
+     "sp": true,
+     "at": 34.545
+    },
+    {
+     "t": "costs",
+     "k": "",
+     "sp": true,
+     "at": 35.069
+    },
+    {
+     "t": "are",
+     "k": "",
+     "sp": true,
+     "at": 35.461
+    },
+    {
+     "t": "coming,",
+     "k": "",
+     "sp": false,
+     "at": 35.72
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 36.597,
+   "text": "until the deal closes in *early 2027*.",
+   "out": 39.541,
+   "words": [
+    {
+     "t": "until",
+     "k": "",
+     "sp": true,
+     "at": 36.597
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 36.989
+    },
+    {
+     "t": "deal",
+     "k": "",
+     "sp": true,
+     "at": 37.248
+    },
+    {
+     "t": "closes",
+     "k": "",
+     "sp": true,
+     "at": 37.573
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 38.031
+    },
+    {
+     "t": "early",
+     "k": "a",
+     "sp": true,
+     "at": 38.224
+    },
+    {
+     "t": "2027.",
+     "k": "a",
+     "sp": false,
+     "at": 38.615
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 39.541,
+   "text": "So profit fell 36%,",
+   "out": 41.179,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 39.541
+    },
+    {
+     "t": "profit",
+     "k": "",
+     "sp": true,
+     "at": 39.733
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": true,
+     "at": 40.191
+    },
+    {
+     "t": "36%,",
+     "k": "",
+     "sp": false,
+     "at": 40.516
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 41.179,
+   "text": "but the business *didn't*.",
+   "out": 43.429,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 41.179
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 41.438
+    },
+    {
+     "t": "business",
+     "k": "",
+     "sp": true,
+     "at": 41.697
+    },
+    {
+     "t": "didn't.",
+     "k": "a",
+     "sp": false,
+     "at": 42.287
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 43.429,
+   "text": "Would you have sold on that *headline*?",
+   "out": 46.138,
+   "words": [
+    {
+     "t": "Would",
+     "k": "",
+     "sp": true,
+     "at": 43.429
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 43.82
+    },
+    {
+     "t": "have",
+     "k": "",
+     "sp": true,
+     "at": 44.079
+    },
+    {
+     "t": "sold",
+     "k": "",
+     "sp": true,
+     "at": 44.405
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 44.73
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 44.923
+    },
+    {
+     "t": "headline?",
+     "k": "a",
+     "sp": false,
+     "at": 45.248
+    }
+   ],
+   "style": "sunsub"
+  },
+  {
+   "in": 46.138,
+   "text": "Comment yes or no.",
+   "out": 47.584,
+   "words": [
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 46.138
+    },
+    {
+     "t": "yes",
+     "k": "",
+     "sp": true,
+     "at": 46.662
+    },
+    {
+     "t": "or",
+     "k": "",
+     "sp": true,
+     "at": 46.921
+    },
+    {
+     "t": "no.",
+     "k": "",
+     "sp": false,
+     "at": 47.114
+    }
+   ],
+   "style": "sunsub"
+  }
+ ]
+}

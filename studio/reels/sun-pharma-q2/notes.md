@@ -72,3 +72,9 @@ Corrections to the inbox notes: results day was Friday **30 Oct** (31 Oct 2026 i
 ## Checks
 - `npm run vo -- sun-pharma-q2 --studio --estimate`: 49.5 s total, voice 46.9 s, 21 cues, 20 breaks (v1 draft ran 53.5 s; cut the "It sounds backwards…" re-hook into "But sales grew…", dropped "rupees" from the aliases and the "Sun Pharma expects" attribution — the costs line is the company's own filing note 4(a)).
 - `python3 engine/script_check.py sun-pharma-q2`: ✓ script passes.
+
+## Director (Phase B, 2026-11-01) — us-stocks-sol language, native 9:16
+- Kit `shots/0-sun.js` (background `sunFrame`: no canvas/inner screen/chips; caption `sunsub`: small yellow, bottom of the safe area, ink on white UI). Reel-local shots: SunHold · SunStatement · SunDash · SunMontage · SunProfit · SunBills · SunPile · SunClock · SunMark · SunGallery · SunEnd (adapted from us-stocks-sol Sol*.js).
+- Assets: Sun Pharma mark companiesmarketcap.com/img/company-logos/256/SUNPHARMA.NS.png (Wikimedia 429, sunpharma.com 403 from this machine; only 256 px — swap for the SVG when Wikimedia lets us in); Organon mark organon.com header SVG; photos Unsplash (1625305402363, 1706031194466, 1652376252883, 1577401132921), 1080×1920 crops. No news-site image.
+- No "net + one-time = adjusted" sum anywhere: the adjusted card is labelled "Profit without the two bills" and counts up on its own.
+- The two-week sparkline in SunHold is a shape only (closes from the NSE = Yahoo list above); the price and % on it are prices:SUNPHARMA.
