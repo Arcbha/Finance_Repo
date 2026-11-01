@@ -1,0 +1,850 @@
+{
+  "source": "estimate",
+  "scriptHash": "7529a1d3fc39",
+  "voiceOffset": 0.35,
+  "voiceEnd": 47.284,
+  "duration": 49.484,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.077
+    },
+    {
+      "id": "context",
+      "start": 5.077,
+      "end": 9.167
+    },
+    {
+      "id": "proof",
+      "start": 9.167,
+      "end": 30.229
+    },
+    {
+      "id": "turn",
+      "start": 30.229,
+      "end": 39.421
+    },
+    {
+      "id": "sowhat",
+      "start": 39.421,
+      "end": 43.309
+    },
+    {
+      "id": "end",
+      "start": 43.309,
+      "end": 49.484
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Your Sun Pharma shares went *^up*,",
+      "start": 0.35,
+      "end": 2.45
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "even though profit fell *_36%*.",
+      "start": 2.838,
+      "end": 4.574
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "But sales grew almost *^12%*,",
+      "start": 5.197,
+      "end": 6.905
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "and India grew over *^17%*.",
+      "start": 7.143,
+      "end": 8.613
+    },
+    {
+      "index": 4,
+      "beat": "proof",
+      "text": "So what pulled profit *down*?",
+      "start": 9.287,
+      "end": 11.006
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "It was two *one-time* bills.",
+      "start": 11.445,
+      "end": 13.025
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "The first, ₹923 Cr,",
+      "start": 13.672,
+      "end": 15.151
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "settled a US lawsuit over *drug prices*.",
+      "start": 15.413,
+      "end": 17.887
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "The second, ₹346 Cr,",
+      "start": 18.392,
+      "end": 19.938
+    },
+    {
+      "index": 9,
+      "beat": "proof",
+      "text": "went on its deal to buy US drugmaker *Organon*.",
+      "start": 20.249,
+      "end": 23.114
+    },
+    {
+      "index": 10,
+      "beat": "proof",
+      "text": "Take both out,",
+      "start": 23.827,
+      "end": 24.811
+    },
+    {
+      "index": 11,
+      "beat": "proof",
+      "text": "and profit was ₹3,162 Cr,",
+      "start": 25.856,
+      "end": 27.607
+    },
+    {
+      "index": 12,
+      "beat": "proof",
+      "text": "a little *^above* last year.",
+      "start": 27.969,
+      "end": 29.61
+    },
+    {
+      "index": 13,
+      "beat": "turn",
+      "text": "But some of this isn't *over*.",
+      "start": 30.349,
+      "end": 32.062
+    },
+    {
+      "index": 14,
+      "beat": "turn",
+      "text": "US sales fell *_8%*,",
+      "start": 32.501,
+      "end": 33.675
+    },
+    {
+      "index": 15,
+      "beat": "turn",
+      "text": "and more Organon costs are coming,",
+      "start": 33.961,
+      "end": 36.228
+    },
+    {
+      "index": 16,
+      "beat": "turn",
+      "text": "until the deal closes in *early 2027*.",
+      "start": 36.597,
+      "end": 38.902
+    },
+    {
+      "index": 17,
+      "beat": "sowhat",
+      "text": "So profit fell 36%,",
+      "start": 39.541,
+      "end": 40.791
+    },
+    {
+      "index": 18,
+      "beat": "sowhat",
+      "text": "but the business *didn't*.",
+      "start": 41.179,
+      "end": 42.632
+    },
+    {
+      "index": 19,
+      "beat": "end",
+      "text": "Would you have sold on that *headline*?",
+      "start": 43.429,
+      "end": 45.767
+    },
+    {
+      "index": 20,
+      "beat": "end",
+      "text": "Comment yes or no.",
+      "start": 46.138,
+      "end": 47.284
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.35,
+      "end": 0.636,
+      "clause": 0
+    },
+    {
+      "text": "Sun",
+      "start": 0.675,
+      "end": 0.903,
+      "clause": 0
+    },
+    {
+      "text": "Pharma",
+      "start": 0.934,
+      "end": 1.337,
+      "clause": 0
+    },
+    {
+      "text": "shares",
+      "start": 1.392,
+      "end": 1.795,
+      "clause": 0
+    },
+    {
+      "text": "went",
+      "start": 1.85,
+      "end": 2.136,
+      "clause": 0
+    },
+    {
+      "text": "up,",
+      "start": 2.175,
+      "end": 2.45,
+      "clause": 0
+    },
+    {
+      "text": "even",
+      "start": 2.838,
+      "end": 3.124,
+      "clause": 1
+    },
+    {
+      "text": "though",
+      "start": 3.163,
+      "end": 3.566,
+      "clause": 1
+    },
+    {
+      "text": "profit",
+      "start": 3.621,
+      "end": 4.024,
+      "clause": 1
+    },
+    {
+      "text": "fell",
+      "start": 4.079,
+      "end": 4.365,
+      "clause": 1
+    },
+    {
+      "text": "36%.",
+      "start": 4.404,
+      "end": 4.574,
+      "clause": 1
+    },
+    {
+      "text": "But",
+      "start": 5.197,
+      "end": 5.425,
+      "clause": 2
+    },
+    {
+      "text": "sales",
+      "start": 5.456,
+      "end": 5.8,
+      "clause": 2
+    },
+    {
+      "text": "grew",
+      "start": 5.847,
+      "end": 6.133,
+      "clause": 2
+    },
+    {
+      "text": "almost",
+      "start": 6.172,
+      "end": 6.575,
+      "clause": 2
+    },
+    {
+      "text": "12%,",
+      "start": 6.63,
+      "end": 6.905,
+      "clause": 2
+    },
+    {
+      "text": "and",
+      "start": 7.143,
+      "end": 7.371,
+      "clause": 3
+    },
+    {
+      "text": "India",
+      "start": 7.402,
+      "end": 7.746,
+      "clause": 3
+    },
+    {
+      "text": "grew",
+      "start": 7.793,
+      "end": 8.08,
+      "clause": 3
+    },
+    {
+      "text": "over",
+      "start": 8.119,
+      "end": 8.405,
+      "clause": 3
+    },
+    {
+      "text": "17%.",
+      "start": 8.444,
+      "end": 8.613,
+      "clause": 3
+    },
+    {
+      "text": "So",
+      "start": 9.287,
+      "end": 9.456,
+      "clause": 4
+    },
+    {
+      "text": "what",
+      "start": 9.479,
+      "end": 9.765,
+      "clause": 4
+    },
+    {
+      "text": "pulled",
+      "start": 9.804,
+      "end": 10.207,
+      "clause": 4
+    },
+    {
+      "text": "profit",
+      "start": 10.262,
+      "end": 10.665,
+      "clause": 4
+    },
+    {
+      "text": "down?",
+      "start": 10.72,
+      "end": 11.006,
+      "clause": 4
+    },
+    {
+      "text": "It",
+      "start": 11.445,
+      "end": 11.615,
+      "clause": 5
+    },
+    {
+      "text": "was",
+      "start": 11.638,
+      "end": 11.866,
+      "clause": 5
+    },
+    {
+      "text": "two",
+      "start": 11.897,
+      "end": 12.125,
+      "clause": 5
+    },
+    {
+      "text": "one-time",
+      "start": 12.156,
+      "end": 12.617,
+      "clause": 5
+    },
+    {
+      "text": "bills.",
+      "start": 12.68,
+      "end": 13.025,
+      "clause": 5
+    },
+    {
+      "text": "The",
+      "start": 13.672,
+      "end": 13.9,
+      "clause": 6
+    },
+    {
+      "text": "first,",
+      "start": 13.931,
+      "end": 14.381,
+      "clause": 6
+    },
+    {
+      "text": "923",
+      "start": 14.442,
+      "end": 14.67,
+      "clause": 6
+    },
+    {
+      "text": "crore,",
+      "start": 14.701,
+      "end": 15.151,
+      "clause": 6
+    },
+    {
+      "text": "settled",
+      "start": 15.413,
+      "end": 15.874,
+      "clause": 7
+    },
+    {
+      "text": "a",
+      "start": 15.937,
+      "end": 16.095,
+      "clause": 7
+    },
+    {
+      "text": "US",
+      "start": 16.117,
+      "end": 16.286,
+      "clause": 7
+    },
+    {
+      "text": "lawsuit",
+      "start": 16.31,
+      "end": 16.771,
+      "clause": 7
+    },
+    {
+      "text": "over",
+      "start": 16.834,
+      "end": 17.12,
+      "clause": 7
+    },
+    {
+      "text": "drug",
+      "start": 17.159,
+      "end": 17.445,
+      "clause": 7
+    },
+    {
+      "text": "prices.",
+      "start": 17.484,
+      "end": 17.887,
+      "clause": 7
+    },
+    {
+      "text": "The",
+      "start": 18.392,
+      "end": 18.62,
+      "clause": 8
+    },
+    {
+      "text": "second,",
+      "start": 18.651,
+      "end": 19.16,
+      "clause": 8
+    },
+    {
+      "text": "346",
+      "start": 19.229,
+      "end": 19.457,
+      "clause": 8
+    },
+    {
+      "text": "crore,",
+      "start": 19.488,
+      "end": 19.938,
+      "clause": 8
+    },
+    {
+      "text": "went",
+      "start": 20.249,
+      "end": 20.536,
+      "clause": 9
+    },
+    {
+      "text": "on",
+      "start": 20.575,
+      "end": 20.744,
+      "clause": 9
+    },
+    {
+      "text": "its",
+      "start": 20.767,
+      "end": 20.995,
+      "clause": 9
+    },
+    {
+      "text": "deal",
+      "start": 21.026,
+      "end": 21.313,
+      "clause": 9
+    },
+    {
+      "text": "to",
+      "start": 21.352,
+      "end": 21.521,
+      "clause": 9
+    },
+    {
+      "text": "buy",
+      "start": 21.544,
+      "end": 21.772,
+      "clause": 9
+    },
+    {
+      "text": "US",
+      "start": 21.803,
+      "end": 21.973,
+      "clause": 9
+    },
+    {
+      "text": "drugmaker",
+      "start": 21.996,
+      "end": 22.574,
+      "clause": 9
+    },
+    {
+      "text": "Organon.",
+      "start": 22.653,
+      "end": 23.114,
+      "clause": 9
+    },
+    {
+      "text": "Take",
+      "start": 23.827,
+      "end": 24.113,
+      "clause": 10
+    },
+    {
+      "text": "both",
+      "start": 24.152,
+      "end": 24.438,
+      "clause": 10
+    },
+    {
+      "text": "out,",
+      "start": 24.477,
+      "end": 24.811,
+      "clause": 10
+    },
+    {
+      "text": "and",
+      "start": 25.856,
+      "end": 26.084,
+      "clause": 11
+    },
+    {
+      "text": "profit",
+      "start": 26.115,
+      "end": 26.518,
+      "clause": 11
+    },
+    {
+      "text": "was",
+      "start": 26.573,
+      "end": 26.801,
+      "clause": 11
+    },
+    {
+      "text": "3,162",
+      "start": 26.832,
+      "end": 27.118,
+      "clause": 11
+    },
+    {
+      "text": "crore,",
+      "start": 27.157,
+      "end": 27.607,
+      "clause": 11
+    },
+    {
+      "text": "a",
+      "start": 27.969,
+      "end": 28.127,
+      "clause": 12
+    },
+    {
+      "text": "little",
+      "start": 28.149,
+      "end": 28.552,
+      "clause": 12
+    },
+    {
+      "text": "above",
+      "start": 28.607,
+      "end": 28.951,
+      "clause": 12
+    },
+    {
+      "text": "last",
+      "start": 28.998,
+      "end": 29.284,
+      "clause": 12
+    },
+    {
+      "text": "year.",
+      "start": 29.323,
+      "end": 29.61,
+      "clause": 12
+    },
+    {
+      "text": "But",
+      "start": 30.349,
+      "end": 30.577,
+      "clause": 13
+    },
+    {
+      "text": "some",
+      "start": 30.608,
+      "end": 30.894,
+      "clause": 13
+    },
+    {
+      "text": "of",
+      "start": 30.933,
+      "end": 31.102,
+      "clause": 13
+    },
+    {
+      "text": "this",
+      "start": 31.126,
+      "end": 31.412,
+      "clause": 13
+    },
+    {
+      "text": "isn't",
+      "start": 31.451,
+      "end": 31.737,
+      "clause": 13
+    },
+    {
+      "text": "over.",
+      "start": 31.776,
+      "end": 32.062,
+      "clause": 13
+    },
+    {
+      "text": "US",
+      "start": 32.501,
+      "end": 32.671,
+      "clause": 14
+    },
+    {
+      "text": "sales",
+      "start": 32.694,
+      "end": 33.038,
+      "clause": 14
+    },
+    {
+      "text": "fell",
+      "start": 33.085,
+      "end": 33.372,
+      "clause": 14
+    },
+    {
+      "text": "8%,",
+      "start": 33.411,
+      "end": 33.675,
+      "clause": 14
+    },
+    {
+      "text": "and",
+      "start": 33.961,
+      "end": 34.189,
+      "clause": 15
+    },
+    {
+      "text": "more",
+      "start": 34.22,
+      "end": 34.506,
+      "clause": 15
+    },
+    {
+      "text": "Organon",
+      "start": 34.545,
+      "end": 35.006,
+      "clause": 15
+    },
+    {
+      "text": "costs",
+      "start": 35.069,
+      "end": 35.414,
+      "clause": 15
+    },
+    {
+      "text": "are",
+      "start": 35.461,
+      "end": 35.689,
+      "clause": 15
+    },
+    {
+      "text": "coming,",
+      "start": 35.72,
+      "end": 36.228,
+      "clause": 15
+    },
+    {
+      "text": "until",
+      "start": 36.597,
+      "end": 36.942,
+      "clause": 16
+    },
+    {
+      "text": "the",
+      "start": 36.989,
+      "end": 37.217,
+      "clause": 16
+    },
+    {
+      "text": "deal",
+      "start": 37.248,
+      "end": 37.534,
+      "clause": 16
+    },
+    {
+      "text": "closes",
+      "start": 37.573,
+      "end": 37.976,
+      "clause": 16
+    },
+    {
+      "text": "in",
+      "start": 38.031,
+      "end": 38.201,
+      "clause": 16
+    },
+    {
+      "text": "early",
+      "start": 38.224,
+      "end": 38.568,
+      "clause": 16
+    },
+    {
+      "text": "2027.",
+      "start": 38.615,
+      "end": 38.902,
+      "clause": 16
+    },
+    {
+      "text": "So",
+      "start": 39.541,
+      "end": 39.71,
+      "clause": 17
+    },
+    {
+      "text": "profit",
+      "start": 39.733,
+      "end": 40.136,
+      "clause": 17
+    },
+    {
+      "text": "fell",
+      "start": 40.191,
+      "end": 40.477,
+      "clause": 17
+    },
+    {
+      "text": "36%,",
+      "start": 40.516,
+      "end": 40.791,
+      "clause": 17
+    },
+    {
+      "text": "but",
+      "start": 41.179,
+      "end": 41.407,
+      "clause": 18
+    },
+    {
+      "text": "the",
+      "start": 41.438,
+      "end": 41.666,
+      "clause": 18
+    },
+    {
+      "text": "business",
+      "start": 41.697,
+      "end": 42.216,
+      "clause": 18
+    },
+    {
+      "text": "didn't.",
+      "start": 42.287,
+      "end": 42.632,
+      "clause": 18
+    },
+    {
+      "text": "Would",
+      "start": 43.429,
+      "end": 43.773,
+      "clause": 19
+    },
+    {
+      "text": "you",
+      "start": 43.82,
+      "end": 44.048,
+      "clause": 19
+    },
+    {
+      "text": "have",
+      "start": 44.079,
+      "end": 44.366,
+      "clause": 19
+    },
+    {
+      "text": "sold",
+      "start": 44.405,
+      "end": 44.691,
+      "clause": 19
+    },
+    {
+      "text": "on",
+      "start": 44.73,
+      "end": 44.899,
+      "clause": 19
+    },
+    {
+      "text": "that",
+      "start": 44.923,
+      "end": 45.209,
+      "clause": 19
+    },
+    {
+      "text": "headline?",
+      "start": 45.248,
+      "end": 45.767,
+      "clause": 19
+    },
+    {
+      "text": "Comment",
+      "start": 46.138,
+      "end": 46.6,
+      "clause": 20
+    },
+    {
+      "text": "yes",
+      "start": 46.662,
+      "end": 46.89,
+      "clause": 20
+    },
+    {
+      "text": "or",
+      "start": 46.921,
+      "end": 47.091,
+      "clause": 20
+    },
+    {
+      "text": "no.",
+      "start": 47.114,
+      "end": 47.284,
+      "clause": 20
+    }
+  ]
+}
