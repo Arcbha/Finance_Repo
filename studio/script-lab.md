@@ -3,6 +3,12 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-01 · sun-pharma-q2 v1 (storyteller, Phase A — no editor verdict yet)
+- A results paradox ("profit −36%, stock up") is told as: paradox → "But sales grew" (re-hook) → "So what pulled profit down?" → the one-offs as two counted blocks → "Take both out" (1.0 s break, the biggest number) → the head fake "But some of this isn't over" → last line "profit fell 36%, but the business didn't".
+- Adjusted profit is after tax: never show net profit + one-offs = adjusted as a sum (₹1,989 + ₹1,269 ≠ ₹3,162). Say "take both out, and profit was ₹3,162 Cr".
+- Check the source's dates against the calendar and the filing: the source said "Friday … 31 October" (a Saturday); results day was 30 Oct. Check the sector index on the price day too — Nifty Pharma rose more than Sun Pharma, so the voice says only "went up", never "beat".
+- Budget: 108 words + 20 breaks ≈ 47 s; a 120-word draft ran 53.5 s. Aliases say "crore", not "crore rupees" (saves ~0.4 s each).
+
 ## 2026-11-01 · us-stocks-3-risks v4 (editor: "what we are making is only B-roll; we still lack the A-roll") -> T37
 - Narration kept word for word (the editor liked it); only the AV table changed. v3's table was 16 separate set pieces (balance, slot, clock, slab…) each replacing the last — every row read as B-roll, nothing continuous.
 - v4: 5 chapters + recap on one spine (01 Nifty down · 02 Your gain · 03 The rupee · 04 Few buyers · 05 Tax · Back home), the ₹ coin riding the spine as host, a fixed chip slot, ONE diagram that grows step by step and is folded into the recap; every row tagged A-ROLL or B-ROLL INSERT, inserts ≤ 2.3 s and handed back through the coin. Rule: the AV table plans the A-roll world first (spine, host, chip, growing diagram), then marks the few inserts; a new mechanism adds to the canvas instead of replacing it.
