@@ -470,3 +470,58 @@ the T16 hook check reported "no cut in 2.5–5 s" although the opening photo cut
 
 **Rule.** Lay shot text inside x 478 − 428/s … 478 + 429/s for the shot's peak scale s (≈ 110–850 at s 1.14).
 The camera-scale safe-zone check already catches it. T16 now counts every B-roll image start and its `out`.
+
+---
+
+## E-021 · Studio: a reference's hard swaps copied literally read as a "childish edit"
+
+**Symptom.** us-stocks-3-risks v1: logo cards switched by `display:none → block` on the Sol reference's 0.5 s beat;
+the editor: "Meta/Nvidia slides do not follow any easy in-out patterns, very childish edit". The audit passed — hard
+cuts were exempt inside kinetic beats, and the cadence even matched the reference (0.533 = 0.533).
+
+**Cause.** Timing was copied, feel was not; the audit had no measure of easing.
+
+**Rule (T32).** Copy a reference's timing and curves, never its hard swaps: every entrance/exit is an eased 4–8-frame
+move (E.eOut / eIO / eBack / E.bez). Audit "Eased motion": ≤ 3 single-frame pops in the whole reel (hand-off cuts
+only) + a lint for raw `lerp(…, P(…))`.
+
+---
+
+## E-022 · Studio: one kinetic beat inside an old-style reel
+
+**Symptom.** us-stocks-3-risks v1: one 4 s montage was kinetic, the rest glided; "rather using portion kinetic we are
+still making videos the older way". Audit "Kinetic energy" passed with one beat.
+
+**Rule (T34).** Audit "Kinetic coverage": ≥ 60 % of the runtime in `props.kinetic` beats.
+
+---
+
+## E-023 · Studio: the B-roll floor forced decorative photos over the explanation
+
+**Symptom.** us-stocks-3-risks: to reach the 20 % B-roll minimum the director laid stock photos over the tax and payoff
+lines and before the worked example; "once explained then do B-roll". The example itself was told oddly.
+
+**Rule (T35).** A worked example is an explanatory graphic (`props.explain`), one visual change per spoken step, never
+covered by B-roll; audit "Explain before B-roll" (≥ 1 explainer, none covered). The B-roll floor drops to 8 % when a
+reel explains with graphics (`min_broll_pct_explained`).
+
+---
+
+## E-024 · Studio: uneven subtitle lines (one word, then four)
+
+**Symptom.** Cues came straight from the VO clause split (2–9 words) and reveal groups ran 1–4 words; "sometimes 4 words
+come together, sometimes one". Lines also broke on function words ("and India taxes the / gain…").
+
+**Rule (T33).** `captions.rhythm: "even"` — the default under camera v2 since 2026-11-01 — re-cuts the stream into
+phrase-aware 2–5-word lines, revealed 2–3 at a time, never ending a line or group on a function word. Audit "Subtitle
+rhythm". The storyteller writes clauses ≤ 10 words (script_check), ideally 3–6.
+
+---
+
+## E-025 · Studio: AI-slop script lines and stray stock-photo data
+
+**Symptom.** "Three risks that can eat your gain", "that's just the first", "a few taps away", "Mint flags" — the
+editor: "script English written the AI way". Separately, a stock trading-app photo showed a real ticker and price.
+
+**Rule (T31).** script_check fails these phrases (list in engine/script_check.py) and any clause > 10 words. A stock
+photo with legible tickers/figures gets `"soft": <px>` blur in its B-roll entry (no figure on screen that isn't ours).
