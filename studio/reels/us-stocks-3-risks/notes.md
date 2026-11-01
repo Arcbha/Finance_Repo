@@ -108,7 +108,8 @@ All 16 AV rows shown. Deviations: row 10–13 graphics share time with B-roll (n
 - Readout slot: one hero at a time under the chip; a replacing hero waits for the old one to leave (0.2 s ease-in); old values stay as dim labels on their object.
 - The world hides under a fully covering insert, so the host coin truly leaves and returns (rupee-coin ×5).
 - Theme noir (fed-fomc was launch; its blue end card failed the hue check); end card lives in the world.
-- Not built (simplified): the photo "iris down into the coin" exits are the engine's focus-pull lift; the montage hands back by blur, not by the last mark shrinking into the coin.
+- Not built (simplified): the photo "iris down into the coin" exits are the engine's focus-pull lift.
+- Critic v3 loop 1 fixes: montage keeps the gold spine hairline + coin chip on top and exits by irising into the coin (Nasdaq mark + "US" shrink into it, 0.3 s), headline waits 0.3 s after; h2 → word:but+0.4; 'dollars' coin flips ₹→$, grows to 220 px at centre with two ring pulses, travels to the rail end with the tiles; Google tag on 'Say'; ch04 stepped zoom of the diagram to .81 (x 140–715, y 815–1350), SELL/buyers column x 728–887, slabs bottom-left (solid rungs, red top slab, SLAB RATE on it), salary slip drops onto the top rung with a drawn shadow; clock r 140 offset right of ₹2,28,000; 24 MONTHS counts on 'two' (done +0.45 s); ghost labels 30 px α .7 (the $ ghost .6 from ch04), dims .6.
 
 ## Asset list (T27)
 spine · chapter-1…6 · rupee-coin (host: ₹ → $ → ₹ → on SELL → recap runner → home) · nifty-line · launch cards + Meta/Nvidia/Tesla/Amazon/Nasdaq marks · google-tag · share-tiles · price-rail · stack-tray · rupee-stack · usd-gain-bar · fx-balance · rupee-stack-new · old-rate-outline · inr-gain-bar · NYSE photo · sell-button · buyer-slots · price-tag · tax-clock · tax-slabs · salary-slip · gain-slice · recap-list · rupees photo · recap-strip · share-arrow.

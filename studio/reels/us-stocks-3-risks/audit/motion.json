@@ -22,12 +22,12 @@
    "reel_beat": {
     "snaps": 3,
     "per_s": 1.5,
-    "cadence_s": 0.167,
-    "still_tail_s": 1.07,
-    "peak_share": 0.176,
+    "cadence_s": 0.3,
+    "still_tail_s": 0.6,
+    "peak_share": 0.156,
     "still_before_cut_s": 0.47
    },
-   "duration_error_s": -0.933,
+   "duration_error_s": -0.6,
    "pass": true
   },
   {
@@ -54,7 +54,7 @@
     "per_s": 2.13,
     "cadence_s": 0.5,
     "still_tail_s": 0.13,
-    "peak_share": 0.131,
+    "peak_share": 0.129,
     "still_before_cut_s": 0.33
    },
    "duration_error_s": -1.6,

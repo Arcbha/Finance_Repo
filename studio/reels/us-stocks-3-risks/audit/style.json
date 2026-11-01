@@ -6,19 +6,19 @@
   {
    "check": "Camera pan frames",
    "pass": true,
-   "observed": "3.0%",
+   "observed": "3.9%",
    "target": "≤ 25% (golden 11%)"
   },
   {
    "check": "Direction reversals",
    "pass": true,
-   "observed": "0.18/s",
+   "observed": "0.28/s",
    "target": "≤ 1.0/s (golden 0.66)"
   },
   {
    "check": "Mean frame-to-frame motion",
    "pass": true,
-   "observed": 2.05,
+   "observed": 2.11,
    "target": "2.0–4.0 (golden 2.32)"
   },
   {
@@ -72,7 +72,7 @@
   {
    "check": "On-screen words",
    "pass": true,
-   "observed": "max 5 at 14.0s",
+   "observed": "max 6 at 28.0s",
    "target": "≤ 6 shot-text words at once, captions excluded (T23)"
   },
   {
@@ -84,7 +84,7 @@
   {
    "check": "Kinetic energy",
    "pass": true,
-   "observed": "5 kinetic beat(s) · 46 snaps in 47.5s · most repeated asset 'rupee-coin' ×5",
+   "observed": "5 kinetic beat(s) · 44 snaps in 47.5s · most repeated asset 'spine' ×4",
    "target": "≥ 1 kinetic beat, ≥ 8 asset snaps, one repeatable asset returning ≥ 3× (T28)"
   },
   {
@@ -114,7 +114,7 @@
   {
    "check": "A-roll spine",
    "pass": true,
-   "observed": "A-roll 95% of runtime · through-line 'spine' on screen 88% · peak 19 assets at once in the A-roll · 6 chapter chip(s)",
+   "observed": "A-roll 95% of runtime · through-line 'rupee-coin' on screen 93% · peak 21 assets at once in the A-roll · 6 chapter chip(s)",
    "target": "≥ 60 % on one continuous A-roll world (props.aroll), a through-line asset (spine / host) on screen ≥ 60 %, the A-roll builds to ≥ 5 assets at once, ≥ 3 chapter chips (data-asset chapter-…) (T37–T38)"
   },
   {
@@ -126,7 +126,7 @@
   {
    "check": "Motion vs reference",
    "pass": true,
-   "observed": "✓ chapter hand-off: bead drop 0.27 s → scroll −0.70 H 0.40 s → old chip exits ease-in, then the empty read · reel 33.85–35.85s (event beat): still before the cut 0.47s vs ref 0.07s · still tail 1.07s vs 1.0s · peak share 0.176 vs 0.154 · ✓ pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome) · reel 1.75–4.09s: cadence 0.5s vs ref 0.533s · 2.13 vs 2.04 snaps/s · still tail 0.13s vs 0.13s · peak share 0.131 vs 0.12",
+   "observed": "✓ chapter hand-off: bead drop 0.27 s → scroll −0.70 H 0.40 s → old chip exits ease-in, then the empty read · reel 33.85–35.85s (event beat): still before the cut 0.47s vs ref 0.07s · still tail 0.6s vs 1.0s · peak share 0.156 vs 0.154 · ✓ pinned word over snapping assets (eased shutters on the 0.53/0.47 s metronome) · reel 1.75–4.09s: cadence 0.5s vs ref 0.533s · 2.13 vs 2.04 snaps/s · still tail 0.13s vs 0.13s · peak share 0.129 vs 0.12",
    "target": "each motionRef beat: snap cadence ±0.08 s of the reference, ≥ 70 % of its snap rate, its still read kept (T30)"
   },
   {
@@ -204,19 +204,19 @@
   {
    "check": "Cinematic (Netflix, not Discovery)",
    "pass": true,
-   "observed": "cinema 2.42 · depth 82 · colour 0.25 · 4% of seconds are a flat canvas with cards",
+   "observed": "cinema 2.44 · depth 84 · colour 0.25 · 4% of seconds are a flat canvas with cards",
    "target": "cinema ≥ 1.75 and ≤ 50% slide-like seconds (studio/NETFLIX.md)"
   },
   {
    "check": "Look differs from the last 3 reels",
    "pass": true,
-   "observed": "alphabet-q3-cash-burn hue 0.79, fed-fomc-2027-schedule hue 0.70",
+   "observed": "alphabet-q3-cash-burn hue 0.78, fed-fomc-2027-schedule hue 0.70",
    "target": "each of the last 3 reels: mean colour Δ ≥ 25, or for two dark reels a hue-mix distance ≥ 0.35 (beige after beige, or red-noir after red-noir, reads as one reel)"
   },
   {
    "check": "Signature is a set piece",
    "pass": true,
-   "observed": "signature cinema 2.39 (reel 2.42)",
+   "observed": "signature cinema 2.39 (reel 2.44)",
    "target": "the signature's own frames score ≥ 2.2 — a full-frame world with depth, not a diagram on paper"
   },
   {
@@ -261,17 +261,17 @@
   "height": 1920,
   "aspect": "9:16",
   "truncated": false,
-  "pan_frames_pct": 3.0,
-  "direction_reversals_per_s": 0.18,
-  "mean_motion": 2.05,
-  "still_frames_pct": 57.1,
+  "pan_frames_pct": 3.9,
+  "direction_reversals_per_s": 0.28,
+  "mean_motion": 2.11,
+  "still_frames_pct": 54.0,
   "hard_cuts": 0,
   "cut_times_s": [],
   "avg_shot_s": 49.23,
-  "content_events": 90,
-  "events_per_s": 1.83,
+  "content_events": 87,
+  "events_per_s": 1.77,
   "max_gap_between_events_s": 1.33,
-  "median_gap_s": 0.47,
+  "median_gap_s": 0.5,
   "event_times_s": [
    0.17,
    0.6,
@@ -281,15 +281,12 @@
    3.4,
    3.87,
    4.3,
-   4.6,
-   4.83,
+   4.73,
    5.03,
-   5.57,
-   5.9,
-   6.13,
+   5.73,
    6.57,
    7.07,
-   7.53,
+   7.5,
    8.0,
    8.63,
    9.97,
@@ -303,7 +300,7 @@
    15.2,
    16.5,
    17.3,
-   17.7,
+   17.67,
    17.93,
    18.47,
    18.83,
@@ -325,22 +322,22 @@
    30.33,
    30.7,
    31.17,
-   31.5,
-   32.23,
-   32.53,
+   31.57,
+   32.4,
    32.77,
    33.2,
    33.7,
-   34.43,
-   34.63,
-   35.23,
-   36.23,
+   34.4,
+   34.7,
+   35.37,
+   35.6,
+   36.13,
+   36.47,
    36.8,
    37.37,
-   37.97,
-   38.57,
+   38.0,
    38.9,
-   39.73,
+   39.7,
    40.07,
    40.33,
    40.63,
@@ -349,13 +346,13 @@
    41.8,
    42.13,
    42.77,
-   42.97,
+   43.0,
    43.6,
    43.93,
    44.13,
    44.63,
    45.07,
-   45.57,
+   45.6,
    45.9,
    46.5,
    47.47,
@@ -364,6 +361,6 @@
    48.7,
    48.97
   ],
-  "push_in_pct_per_s": -0.86
+  "push_in_pct_per_s": -0.68
  }
 }

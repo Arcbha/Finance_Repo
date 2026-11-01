@@ -64,6 +64,11 @@
       document.getElementById('play').prepend(topScrim);
     }
     const lag = groupLag(c);
+    {                                              // the montage irises into the coin (0.3 s from the next shot's in);
+      const S = E.tl.shots, mi = S.findIndex(s => s.type === 'UsMontage');   // the headline waits ≥ 0.3 s after it is gone
+      const gone = mi >= 0 && S[mi + 1] ? S[mi + 1].at.in + 0.3 : -9, w0 = c.words[0].at;
+      if (w0 >= gone - 0.45 && w0 < gone + 0.32) c.words.forEach((w, q) => { lag[q] += Math.max(0, gone + 0.32 - w.at) });
+    }
     const wrap = E.el(`<div style="position:absolute;left:0;width:817px;top:${352 - 1236}px;transform:translateY(-50%);text-align:center"></div>`);
     const line = E.el(`<div style="display:inline-block;max-width:800px;line-height:1.3;letter-spacing:-.02em"></div>`);
     const spans = [], boxes = [];
@@ -143,13 +148,13 @@
     const mx = Math.max(...shape), mn = Math.min(...shape);
     const pts = shape.map((c, i) => [LX0 + (LX1 - LX0) * i / (shape.length - 1), LY0 + (mx - c) / (mx - mn) * (LY1 - LY0)]);
     const [ex, ey] = pts[pts.length - 1], LE = [ex, ey - 36];
-    const PARK = [548, 1062], SELLTOP = [750, 786], ROWY = [610, 720, 830, 940, 1050, 1160];
+    const PARK = [548, 1062], SELLTOP = [807, 783], CEN = [540, 960], BIG = 220 / 64, ROWY = [610, 720, 830, 940, 1050, 1160];
     const qb = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
 
     // ---- hide the world under a fully covering insert (so the host truly leaves and returns)
     const mi = S.findIndex(s => s.type === 'UsMontage');
     const covers = [];
-    if (mi >= 0) covers.push([E.arr(S[mi].at.snaps)[0] + 0.26, (S[mi + 1] ? S[mi + 1].at.in : END) - 0.01]);
+    if (mi >= 0) covers.push([E.arr(S[mi].at.snaps)[0] + 0.26, S[mi + 1] ? S[mi + 1].at.in : END]);   // the montage irises down into the coin from its end: the world is back under it
     (E.tl.broll || []).forEach(b => { if (b.kind === 'full') covers.push([b.at[0] + 0.3, b.out - 0.01]) });
     W.hidden = t => covers.some(([a, b]) => t >= a && t < b) ? 1 : 0;
 
@@ -196,12 +201,15 @@
         const u = eIO(P(t, A.h3, A.h3 + 0.67)), [x, y] = qb(PARK, [300, 700], [RX, incoming(A.h3, t)], u);
         return { x, y, s: lerp(1.1, 1, u), rot: -360 * u, flip: eIO(P(t, A.h3 + 0.15, A.h3 + 0.5)), from: 'D', to: 'R', rail: u >= 1 };
       }
-      if (t >= A.flip) {                                            // turns into $ and drops off the rail: the diagram's origin
-        const f = eIO(P(t, A.flip, A.flip + 0.35)), u = eIO(P(t, A.flip + 0.25, A.flip + 0.85));
-        const [x, y] = qb([RX, SY], [330, 560], PARK, u);
-        const st = P(t, A.flip + 0.85, A.flip + 1.2), bob = st > 0 ? -10 * Math.sin(Math.PI * st) * (1 - st) : 0;
+      if (t >= A.flip) {                                            // 'dollars': flips ₹ → $ and grows to ≈ 220 px at canvas centre,
+        const f = eIO(P(t, A.flip, A.flip + 0.4));                  // then travels to the diagram origin as the tiles slide in
+        const u = eIO(P(t, A.flip + 0.05, A.flip + 0.6)), g = eBack(P(t, A.flip + 0.05, A.flip + 0.6));
+        const v = eIO(P(t, A.tiles - 0.1, A.tiles + 0.5));
+        const [x0, y0] = qb([RX, SY], [300, 660], CEN, u), [x, y] = v > 0 ? qb(CEN, [700, 1060], PARK, v) : [x0, y0];
+        const st = P(t, A.tiles + 0.5, A.tiles + 0.85), bob = st > 0 ? -10 * Math.sin(Math.PI * st) * (1 - st) : 0;
         const nudge = 6 * Math.sin(Math.PI * eOut(P(t, A.park, A.park + 0.4)));
-        return { x: x + nudge, y: y + bob, s: lerp(1, 1.1, u), rot: 300 * u, flip: f, from: 'R', to: 'D', rail: u <= 0 };
+        const breathe = 1 + .025 * Math.sin(Math.PI * 2 * P(t, A.flip + 0.6, A.tiles - 0.1));
+        return { x: x + nudge, y: y + bob, s: lerp(lerp(1, BIG, g) * breathe, 1.1, v), rot: 360 * u + 360 * v, flip: f, from: 'R', to: 'D', rail: u <= 0 };
       }
       if (t >= A.h2) return { x: RX, y: railHand(A.h2, t), s: 1, rot: 0, rail: true };
       if (t >= A.seat) return { x: RX, y: SY, s: 1, rot: 0, rail: true };
@@ -218,8 +226,8 @@
       { f: k => E.fig(series, k), col: RED, tag: '', a: -1, b: A.h2 + 0.07 },
       { f: k => inr(fig('pay'), k), col: INK, tag: 'YOU PAY', a: A.pay, b: A.usd },
       { f: k => pct(fig('usd'), k), col: GREEN, tag: '$ GAIN', a: A.usd, b: A.well },
-      { f: k => pct(fig('inr'), k), col: GOLD, tag: '₹ GAIN', a: A.inr, b: A.months, tagOff: A.h4 },
-      { f: k => num(fig('months'), k), col: INK, tag: 'MONTHS', right: true, a: A.months, b: A.ladder },
+      { f: k => pct(fig('inr'), k), col: GOLD, tag: '₹ GAIN', a: A.inr, b: A.two - 0.2, tagOff: A.h4 },
+      { f: k => num(fig('months'), k), col: INK, tag: 'MONTHS', right: true, a: A.two, b: A.ladder },   // counted by two+0.45
       { f: k => pct(fig('inr'), k), col: GOLD, tag: '₹ GAIN', a: A.land, b: 99 },
     ];
 
@@ -231,9 +239,9 @@
       keys: [[0, 478, 860, 1.0], [END, 478, 860, 1.0]],
       fast: [],
       capModes: [[0, END + 0.7, 'dark']],
-      events: [0.2, A.seat, A.h2, A.h2 + 0.27, A.h2 + 0.67, A.flip, A.flip + 0.85, A.tiles, A.logo, A.rail, A.park, A.tray, A.stack, A.pay,
+      events: [0.2, A.seat, A.h2, A.h2 + 0.27, A.h2 + 0.67, A.flip, A.flip + 0.35, A.flip + 0.6, A.flip + 0.95, A.tiles + 0.5, A.tiles, A.logo, A.rail, A.park, A.tray, A.stack, A.pay,
         A.rate, A.zoom1, A.rise, A.zoom2, A.usd, A.h3, A.h3 + 0.67, A.bal, A.strong, A.ninety, A.each, A.pour, A.fewer, A.well, A.but3, A.shrank, A.inr,
-        A.h4, A.h4 + 0.67, A.sell, A.buyers, A.hop, A.tag, ...steps, A.h5, A.h5 + 0.67, A.clock, A.months, A.ladder, A.taxes, A.slip, A.salary,
+        A.h4, A.h4 + 0.67, A.sell, A.buyers, A.hop, A.tag, ...steps, A.h5, A.h5 + 0.67, A.clock, A.two, A.months, A.ladder, A.taxes, A.slip, A.salary,
         A.recap, A.recap + 0.67, A.run0, A.run1, A.home, A.land, A.share, A.friend, A.glint].filter(x => typeof x === 'number'),
 
       build() {
@@ -279,12 +287,12 @@
         el.usdBar = dga(`<div data-asset="usd-gain-bar" class="abs" style="left:170px;top:1098px;width:338px;height:30px;border-radius:8px;background:linear-gradient(90deg,#1f9d5c,${GREEN});transform-origin:0 50%"></div>`);
         el.inrBar = dga(`<div data-asset="inr-gain-bar" class="abs" style="left:170px;top:1142px;width:338px;height:30px;border-radius:8px;background:linear-gradient(90deg,#b8860b,${GOLD});transform-origin:0 50%"></div>`);
         el.inrLost = dga(`<div class="abs" style="left:${170 + 338 * 10.53 / 16.67}px;top:1142px;width:${338 * (1 - 10.53 / 16.67)}px;height:30px;border-radius:8px;box-sizing:border-box;border:3px dashed ${RED}"></div>`);
-        el.ghUsd = dga(`<div class="abs" style="left:524px;top:1097px;font-size:${K.TAG}px;font-weight:600;color:${GREEN};white-space:nowrap">$ ${fig('usd').display}</div>`);
+        el.ghUsd = dga(`<div class="abs" style="left:524px;top:1094px;font-size:30px;font-weight:600;color:${GREEN};white-space:nowrap">$ ${fig('usd').display}</div>`);
         // ₹ side: a tray, the paid stack (₹2,28,000), the dotted old-rate outline (₹2,66,000) and the new stack (₹2,52,000) — heights to scale
         const NOTE = (w, n, col) => [...Array(n)].map((_, i) => `<div class="abs nt" style="left:0;bottom:${i * 15.2}px;width:${w}px;height:13px;border-radius:3px;background:${col};box-shadow:0 1px 0 rgba(0,0,0,.35)"></div>`).join('');
         el.tray = dga(`<div data-asset="stack-tray" class="abs" style="left:570px;top:1440px;width:310px;height:16px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));transform-origin:50% 50%"></div>`);
         el.paid = dga(`<div data-asset="rupee-stack" class="abs" style="left:590px;top:${1440 - 182}px;width:110px;height:182px">${NOTE(110, 12, 'linear-gradient(90deg,#9aa58a,#c7cfb3 50%,#9aa58a)')}</div>`);
-        el.ghPay = dga(`<div class="abs" style="left:578px;top:1214px;font-size:${K.TAG}px;font-weight:600;color:#fff;white-space:nowrap">${fig('pay').display}</div>`);
+        el.ghPay = dga(`<div class="abs" style="left:560px;top:1210px;font-size:30px;font-weight:600;color:#fff;white-space:nowrap">${fig('pay').display}</div>`);
         el.outline = dga(`<div data-asset="old-rate-outline" class="abs" style="left:748px;top:${1440 - 213}px;width:114px;height:213px;border-radius:5px;box-sizing:border-box;border:3px dashed rgba(255,255,255,.55)"></div>`);
         el.gap = dga(`<div class="abs" style="left:750px;top:${1440 - 213}px;width:110px;height:11px;border-radius:3px;background:${RED}"></div>`);
         el.newSt = dga(`<div data-asset="rupee-stack-new" class="abs" style="left:750px;top:${1440 - 202}px;width:110px;height:202px">${NOTE(110, 13, `linear-gradient(90deg,#b8962e,${GOLD} 50%,#b8962e)`)}</div>`);
@@ -305,27 +313,29 @@
           el.bal.append(e); return e;
         });
         // the price tag that clips onto the new stack (chapter 04) and the tax clock rim around it (chapter 05)
-        el.ptag = dga(`<div data-asset="price-tag" class="abs" style="left:770px;top:1150px;width:150px;height:64px;transform-origin:0 50%">
+        el.ptag = dga(`<div data-asset="price-tag" class="abs" style="left:745px;top:1150px;width:150px;height:64px;transform-origin:0 50%">
           <svg class="abs" style="left:0;top:0;overflow:visible" width="150" height="64"><path d="M0 32 L26 4 H144 a6 6 0 0 1 6 6 V54 a6 6 0 0 1 -6 6 H26 Z" fill="#f1ede2"/><circle cx="26" cy="32" r="7" fill="#0b0c0f"/>
           <path d="M60 22 H124 M60 34 H110 M60 46 H96" stroke="${RED}" stroke-width="5" stroke-linecap="round"/></svg></div>`);
-        el.clock = dga(`<svg data-asset="tax-clock" class="abs" style="left:${805 - 190}px;top:${1339 - 190}px;overflow:visible" width="380" height="380" viewBox="-190 -190 380 380">
-          <circle r="172" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
-          <circle class="rim" r="172" fill="none" stroke="${GOLD}" stroke-width="10" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="1081" stroke-dashoffset="1081"/>
-          ${[...Array(12)].map((_, i) => `<rect x="-3" y="-186" width="6" height="18" rx="3" fill="rgba(255,255,255,.55)" transform="rotate(${i * 30})"/>`).join('')}
-          <g class="hand"><rect x="-5" y="-150" width="10" height="150" rx="5" fill="#fff"/><circle r="12" fill="${GOLD}"/></g></svg>`);
+        el.clock = dga(`<svg data-asset="tax-clock" class="abs" style="left:${840 - 180}px;top:${1350 - 180}px;overflow:visible" width="360" height="360" viewBox="-180 -180 360 360">
+          <circle r="140" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+          <circle class="rim" r="140" fill="none" stroke="${GOLD}" stroke-width="10" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="880" stroke-dashoffset="880"/>
+          ${[...Array(12)].map((_, i) => `<rect x="-3" y="-158" width="6" height="16" rx="3" fill="rgba(255,255,255,.7)" transform="rotate(${i * 30})"/>`).join('')}
+          <g class="hand"><rect x="-5" y="-118" width="10" height="118" rx="5" fill="#fff"/><circle r="12" fill="${GOLD}"/></g></svg>`);
         el.rim = el.clock.querySelector('.rim'); el.hand = el.clock.querySelector('.hand');
 
         // ---- right column (screen coordinates): SELL, empty buyers, slab ladder, salary slip, gain slice
-        el.sell = add(`<div data-asset="sell-button" class="abs" style="left:640px;top:820px;width:220px;height:96px;border-radius:48px;background:linear-gradient(180deg,#ff6a5c,#e0392c);box-shadow:0 18px 40px rgba(224,57,44,.35),inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center">
+        el.sell = add(`<div data-asset="sell-button" class="abs" style="left:728px;top:815px;width:159px;height:84px;border-radius:42px;background:linear-gradient(180deg,#ff6a5c,#e0392c);box-shadow:0 18px 40px rgba(224,57,44,.35),inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center">
           <span style="font-size:${K.SUB}px;font-weight:650;color:#fff;letter-spacing:.06em">SELL</span></div>`);
-        el.buyers = add(`<div data-asset="buyer-slots" class="abs" style="left:640px;top:940px;width:220px;height:240px"></div>`);
-        el.slots = [0, 1, 2].map(i => { const e = E.el(`<div class="abs" style="left:0;top:${i * 85}px;width:220px;height:70px;border-radius:18px;box-sizing:border-box;border:3px dashed rgba(255,255,255,.4)">
-            <svg class="abs" style="left:20px;top:13px" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="15" r="8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M8 40 C8 28 36 28 36 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/></svg></div>`);
+        el.buyers = add(`<div data-asset="buyer-slots" class="abs" style="left:728px;top:915px;width:159px;height:222px"></div>`);
+        el.slots = [0, 1, 2].map(i => { const e = E.el(`<div class="abs" style="left:0;top:${i * 78}px;width:159px;height:66px;border-radius:18px;box-sizing:border-box;border:3px dashed rgba(255,255,255,.5)">
+            <svg class="abs" style="left:18px;top:11px" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="15" r="8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M8 40 C8 28 36 28 36 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/></svg></div>`);
           el.buyers.append(e); return e });
-        el.slabTag = add(`<div class="abs" style="left:440px;top:1238px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.12em;color:${GOLD};white-space:nowrap">SLAB RATE</div>`);
-        el.ladder = add(`<div data-asset="tax-slabs" class="abs" style="left:640px;top:1230px;width:240px;height:240px"></div>`);
-        el.rungs = [0, 1, 2, 3].map(i => { const e = E.el(`<div class="abs" style="left:0;top:${180 - i * 60}px;width:${92 + i * 42}px;height:44px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,${.1 + i * .07}),rgba(255,255,255,${.18 + i * .1}));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)"></div>`); el.ladder.append(e); return e });
-        el.slip = add(`<div data-asset="salary-slip" class="abs" style="left:646px;top:1136px;width:120px;height:90px;border-radius:8px;background:#f4f1e8;box-shadow:0 12px 26px rgba(0,0,0,.45)">
+        el.slabTag = add(`<div class="abs" style="left:164px;top:1239px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.12em;color:#fff;z-index:3;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap">SLAB RATE</div>`);
+        el.ladder = add(`<div data-asset="tax-slabs" class="abs" style="left:150px;top:1230px;width:220px;height:224px"></div>`);
+        const RUNG = ['rgba(150,146,138,.85)', 'rgba(186,181,170,.88)', 'rgba(222,216,203,.92)', 'linear-gradient(90deg,rgba(224,64,52,.95),rgba(255,106,92,.95))'];
+        el.rungs = [0, 1, 2, 3].map(i => { const e = E.el(`<div class="abs" style="left:0;top:${180 - i * 60}px;width:${92 + i * 42}px;height:44px;border-radius:10px;background:${RUNG[i]};box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.4)"></div>`); el.ladder.append(e); return e });
+        el.slipSh = add(`<div class="abs" style="left:150px;top:1222px;width:140px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));transform-origin:50% 50%"></div>`);
+        el.slip = add(`<div data-asset="salary-slip" class="abs" style="left:160px;top:1140px;width:120px;height:90px;border-radius:8px;background:#f4f1e8;box-shadow:0 12px 26px rgba(0,0,0,.45)">
           ${[0, 1, 2, 3].map(i => `<div class="abs" style="left:14px;top:${16 + i * 17}px;width:${i === 3 ? 44 : 92}px;height:6px;border-radius:3px;background:${i === 3 ? '#1e8e4e' : 'rgba(30,40,70,.28)'}"></div>`).join('')}</div>`);
         el.slice = add(`<div data-asset="gain-slice" class="abs" style="left:0;top:0;width:76px;height:44px;border-radius:8px;background:linear-gradient(180deg,${GOLD},#b8862a);box-shadow:0 10px 24px rgba(244,190,70,.35)"></div>`);
 
@@ -354,6 +364,7 @@
             <div class="abs" style="left:60px;top:-10px;width:30px;height:30px;border-radius:15px;background:${GOLD}"><svg class="abs" style="left:6px;top:7px" width="18" height="16" viewBox="0 0 18 16"><path d="M2 8 L7 13 L16 3" fill="none" stroke="#0b0c0f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`).join('')}</div>`);
         el.share = add(`<div data-asset="share-arrow" class="abs" style="left:700px;top:870px;width:104px;height:104px;border-radius:30px;background:#ffffff;box-shadow:0 18px 40px rgba(0,0,0,.5)">
           <svg class="abs" style="left:22px;top:22px" width="60" height="60" viewBox="0 0 60 60"><path d="M8 50 C 10 28 22 20 40 20" fill="none" stroke="#1a6cff" stroke-width="7" stroke-linecap="round"/><path d="M32 8 L48 20 L32 32" fill="none" stroke="#1a6cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
+        el.pulse = [0, 1].map(() => add(`<div class="abs" style="left:0;top:0;width:200px;height:200px;border-radius:50%;box-sizing:border-box;border:4px solid ${GOLD};opacity:0;box-shadow:0 0 24px rgba(244,205,85,.35)"></div>`));
         el.trailDots = [0, 1, 2, 3, 4].map(() => add(`<div class="abs" style="left:0;top:0;width:12px;height:12px;border-radius:6px;background:${GOLD}"></div>`));
         el.coin = K.coin(ctx.uid, 64); cam.append(el.coin.el);
 
@@ -400,10 +411,12 @@
         // ---- the diagram group: stepped zoom (spec x-sol (c) curve) → back → slide two-thirds left (ch04) → fold (recap)
         const z = Math.exp(Math.log(1.06) * ZOOM(P(t, A.zoom1, A.zoom1 + 0.8)) + Math.log(1.06) * ZOOM(P(t, A.zoom2, A.zoom2 + 0.8)));
         const zs = Math.exp(Math.log(z) * (1 - eIO(P(t, A.h3, A.h3 + 0.5))));
-        const k4 = eIO(P(t, A.h4 + 0.15, A.h4 + 0.75)), s4 = lerp(1, .6, k4);
+        // ch04 hand-off: one eased stepped zoom (spec (c) curve, ln-scale) re-centres the group to .81 (1.35 × the old .6):
+        // diagram x 140–715, y 815–1350 under the readout; right column (SELL, buyers) at x 728–887, slabs bottom-left
+        const k4 = ZOOM(P(t, A.h4 + 0.15, A.h4 + 0.85)), S4 = .81, TX4 = 140 - S4 * 170, TY4 = 815 - S4 * 796;
         const cx = 339, cy = 964;
         let tx = cx - zs * cx, ty = cy - zs * cy, sc = zs;
-        if (k4 > 0) { sc = s4; tx = lerp(0, 150 - 170 * .6, k4); ty = lerp(0, 790 - 790 * .6, k4) }
+        if (k4 > 0) { sc = Math.exp(lerp(Math.log(zs), Math.log(S4), k4)); tx = lerp(tx, TX4, k4); ty = lerp(ty, TY4, k4) }
         const nudge = HO.reduce((s, h) => s - 22 * Math.sin(Math.PI * eIO(P(t, h + 0.27, h + 0.67))), 0);
         const fs = lerp(1, .55, fold);
         css(el.dg, { transform: `translate(${(tx * fs + (1 - fs) * 300).toFixed(2)}px,${(ty * fs + (1 - fs) * 880 + nudge).toFixed(2)}px) scale(${(sc * fs).toFixed(4)})`,
@@ -422,13 +435,13 @@
         css(el.paid, { opacity: eOut(P(t, A.stack, A.stack + 0.12)) });
         css(el.newSt, { opacity: eOut(P(t, A.pour + 0.2, A.pour + 0.32)) });
         el.paidNotes.forEach((e, i) => { const a = (i < 9 ? A.stack + i * 0.06 : A.rate + (i - 9) * 0.07), k = SNAP(P(t, a, a + 0.22)); css(e, { opacity: eOut(P(t, a, a + 0.12)), transform: `translateY(${(1 - k) * -60}px)` }) });
-        css(el.ghPay, { opacity: .45 * eOut(P(t, A.usd, A.usd + 0.3)) });
+        css(el.ghPay, { opacity: .7 * eOut(P(t, A.usd, A.usd + 0.3)) });
         // ch02 step 3 — $ gain bar; ch03 — the ₹ gain bar starts at the $ length and shrinks to scale on 'shrank'
         css(el.usdBar, { opacity: eOut(P(t, A.rise + 0.1, A.rise + 0.25)), transform: `scaleX(${SNAP(P(t, A.rise + 0.1, A.rise + 0.6))})` });
         const ib = SNAP(P(t, A.shrank - 0.35, A.shrank)), shr = eIO(P(t, A.shrank, A.shrank + 0.45));
         css(el.inrBar, { opacity: eOut(P(t, A.shrank - 0.35, A.shrank - 0.2)), transform: `scaleX(${ib * lerp(1, 10.53 / 16.67, shr)})` });
         css(el.inrLost, { opacity: shr });
-        css(el.ghUsd, { opacity: .45 * eOut(P(t, A.but3, A.but3 + 0.3)) });
+        css(el.ghUsd, { opacity: lerp(.7, .45, eIO(P(t, A.h4, A.h4 + 0.4))) * eOut(P(t, A.but3, A.but3 + 0.3)) });
         // ch03 — the fx balance; the ₹ pan swings down on 'stronger' (one overshoot), nudges on 'ninety'
         K.snapIn(el.bal, t, A.bal, { dy: -40, s0: 1.03 });
         const ang = 11 * eBack(P(t, A.strong, A.strong + 0.5)) + 2.5 * Math.sin(Math.PI * eOut(P(t, A.ninety, A.ninety + 0.5)));
@@ -455,21 +468,22 @@
         css(el.ptag, { opacity: eOut(P(t, A.tag, A.tag + 0.12)), transform: `translate(${(1 - tk) * 40}px,${(1 - tk) * -50 + tstep * 16}px) rotate(${-8 + 8 * tk}deg)`, filter: `blur(${(1 - tk) * 8}px)` });
         // ch05 — the clock rim draws around the stack; the hand sweeps toward 24 months
         css(el.clock, { opacity: eOut(P(t, A.clock, A.clock + 0.2)) });
-        el.rim.setAttribute('stroke-dashoffset', (1081 * (1 - DROP(P(t, A.clock, A.clock + 0.55)))).toFixed(1));
-        el.hand.setAttribute('transform', `rotate(${(320 * eIO(P(t, A.months, A.taxes + 0.3))).toFixed(2)})`);
+        el.rim.setAttribute('stroke-dashoffset', (880 * (1 - DROP(P(t, A.clock, A.clock + 0.55)))).toFixed(1));
+        el.hand.setAttribute('transform', `rotate(${(320 * eIO(P(t, A.two, A.taxes + 0.3))).toFixed(2)})`);
 
         // right column
         const colOut = pre ? 1 - fold : 0;
         K.snapIn(el.sell, t, A.sell, { s0: 1.12, dy: -20 });
-        css(el.sell, { opacity: (+el.sell.style.opacity || 0) * lerp(1, .42, eIO(P(t, A.h5, A.h5 + 0.4))) * colOut });
-        css(el.buyers, { opacity: eOut(P(t, A.buyers, A.buyers + 0.15)) * lerp(1, .42, eIO(P(t, A.ladder, A.ladder + 0.4))) * colOut });
+        css(el.sell, { opacity: (+el.sell.style.opacity || 0) * lerp(1, .6, eIO(P(t, A.h5, A.h5 + 0.4))) * colOut });
+        css(el.buyers, { opacity: eOut(P(t, A.buyers, A.buyers + 0.15)) * lerp(1, .6, eIO(P(t, A.ladder, A.ladder + 0.4))) * colOut });
         css(el.ladder, { opacity: eOut(P(t, A.ladder, A.ladder + 0.14)) });
         el.slots.forEach((e, i) => { const a = A.buyers + i * 0.1, k = SNAP(P(t, a, a + 0.3)); css(e, { opacity: eOut(P(t, a, a + 0.15)), clipPath: `inset(0 ${(100 * (1 - k)).toFixed(1)}% 0 0)` }) });
         el.rungs.forEach((e, i) => { const a = A.ladder + i * 0.08, k = SNAP(P(t, a, a + 0.26)); css(e, { opacity: eOut(P(t, a, a + 0.14)) * colOut, transform: `translateY(${(1 - k) * 60}px)` }) });
-        K.snapIn(el.slip, t, A.slip, { dx: 80, s0: 1.06, rot: -3 });
+        const slk = K.snapIn(el.slip, t, A.slip, { dy: -70, s0: 1.06, dur: 0.3 });
         css(el.slip, { opacity: (+el.slip.style.opacity || 0) * colOut });
+        css(el.slipSh, { opacity: slk * colOut, transform: `scaleX(${lerp(.45, 1, slk)})` });
         // the ₹ gain slice lifts from the new stack (where the scaled diagram puts it) onto the salary rung
-        const sk = eIO(P(t, A.salary, A.salary + 0.5)), [sx, sy] = qb([531 - 38, 1052 - 22], [660, 900], [784, 1186], sk);
+        const sk = eIO(P(t, A.salary, A.salary + 0.5)), [sx, sy] = qb([654 - 38, 1173 - 22], [470, 990], [288, 1186], sk);
         css(el.slice, { opacity: eOut(P(t, A.salary - 0.05, A.salary + 0.1)) * colOut, transform: `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) rotate(${-10 * (1 - sk)}deg)` });
         css(el.slabTag, { opacity: eOut(P(t, A.salary + 0.1, A.salary + 0.35)) * colOut, transform: `translateY(${(1 - eOut(P(t, A.salary + 0.1, A.salary + 0.35))) * 10}px)` });
 
@@ -487,7 +501,7 @@
           css(v, { opacity: o, filter: `blur(${(1 - kin) * 10 + Math.min(1, kout) * 10}px)`, transform: `translateY(${y}px)` });
           if (tg) {
             if (h.right) css(tg, { left: `${166 + v.offsetWidth + 18}px`, top: `${590 + K.HERO * .66}px` });
-            const off = h.tagOff ? lerp(1, .42, eIO(P(t, h.tagOff, h.tagOff + 0.3))) : 1, tk = ha < 0 ? 1 : eOut(P(t, ha + 0.08, ha + 0.3));
+            const off = h.tagOff ? lerp(1, .6, eIO(P(t, h.tagOff, h.tagOff + 0.3))) : 1, tk = ha < 0 ? 1 : eOut(P(t, ha + 0.08, ha + 0.3));
             css(tg, { opacity: o * off * tk, transform: `translateY(${y}px)` });
           }
         });
@@ -512,6 +526,12 @@
         // the host coin + its flight trail at frame 0
         const glint = Math.sin(Math.PI * eOut(P(t, A.glint, A.glint + 0.4)));
         el.coin.set({ x: H.x, y: H.y, scale: H.s * (1 + .06 * glint), rot: H.rot, flip: H.flip || 0, from: H.from || 'R', to: H.to || H.from || 'R', shadowA: .6 });
+        // ring pulses around the grown $ coin ('dollars' → 'say'), eased out, gone before it travels
+        el.pulse.forEach((r, i) => {
+          const a = A.flip + 0.35 + i * 0.6, k = P(t, a, a + 0.75), on = k > 0 && k < 1 && t < A.tiles;
+          const R = (110 + 110 * eOut(k)) * (1 - eIO(P(t, A.tiles - 0.1, A.tiles + 0.2)));
+          css(r, { opacity: on ? .85 * (1 - eIO(k)) : 0, width: `${2 * R}px`, height: `${2 * R}px`, transform: `translate(${(H.x - R).toFixed(1)}px,${(H.y - R).toFixed(1)}px)` });
+        });
         el.trailDots.forEach((dt, i) => {
           if (t >= A.seat) { css(dt, { opacity: 0 }); return }
           const tt = Math.max(0, t - 0.05 * (i + 1)), Hh = host(tt);

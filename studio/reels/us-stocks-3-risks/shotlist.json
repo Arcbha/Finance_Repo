@@ -131,10 +131,10 @@
    },
    "anchors": {
     "in": "word:but",
-    "h2": "word:but+0.15",
+    "h2": "word:but+0.4",
     "flip": "word:dollars",
     "tiles": "word:10",
-    "logo": "word:google",
+    "logo": "word:say",
     "rail": "word:two",
     "park": "word:dollars#2",
     "tray": "word:with",
@@ -186,7 +186,8 @@
     "salary": "word:salary",
     "recap": "word:you#2-0.08",
     "run0": "word:left+0.35",
-    "run1": "word:dollars+0.3"
+    "run1": "word:dollars+0.3",
+    "two": "word:two"
    }
   },
   {
