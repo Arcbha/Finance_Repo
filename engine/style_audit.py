@@ -467,6 +467,13 @@ def audit(slug, video=None):
         mres = motion_check.check(tl["slug"])
         check("Motion vs reference", mres["pass"], " · ".join(motion_check.line(r) for r in mres["beats"]),
               "each motionRef beat: snap cadence ±0.08 s of the reference, ≥ 70 % of its snap rate, its still read kept (T30)")
+    # never name or show the news source (editor 2026-11-01): on-screen text and captions, shot props, source-site assets
+    import source_guard
+    st = source_guard.terms(tl["slug"])
+    seen = sorted({h for fr in frames.values() for x in fr for h in source_guard.find(x["t"], st)})
+    src_hits = ([f"on screen: {', '.join(seen)}"] if seen else []) + source_guard.timeline_hits(tl["slug"], st)
+    check("Source never shown", not src_hits, " · ".join(src_hits[:3]) or f"none of {st['names'] + st['domains']} on screen or in props",
+          "the reel never names or shows its news source — publication, site, byline, headline crops (T36)")
     check("One number, one place", not dupes, f"{len(dupes)} repeat(s)" + (f", first {dupes[0][0]:.1f}s: hero {dupes[0][1]!r} + caption {re.sub(r'[*_^]', '', dupes[0][2])!r}" if dupes else " · no caption repeats an on-screen hero figure"),
           "while a hero figure shows, the caption continues after it (V10)")
 

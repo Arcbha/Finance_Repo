@@ -43,5 +43,14 @@
     "audit_pass": false,
     "critic_loops": 2,
     "render_s": 419.4
+  },
+  {
+    "slug": "us-stocks-3-risks",
+    "date": "2026-11-01",
+    "published": false,
+    "notes": "Yes it's better, incorporate these rules so that mistake doesn't happen again.",
+    "audit_pass": true,
+    "critic_loops": 2,
+    "render_s": 328.7
   }
 ]
