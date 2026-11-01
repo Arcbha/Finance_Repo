@@ -118,6 +118,11 @@ def check(slug):
     long_c = [" ".join(c) for c in clauses if len(c) > 10]
     if long_c:
         fails.append(f"reel-script (T31): {len(long_c)} clause(s) over 10 words — split them (a subtitle line holds 2–5): {long_c[0]!r}")
+    # the reel never names the news source it was made from (editor 2026-11-01): publication, site, byline
+    import source_guard
+    named = source_guard.find(spoken(body), source_guard.terms(slug))
+    if named:
+        fails.append(f"source named in the voice: {', '.join(named)} — never mention the source (say 'say you buy…', not \"In <source>'s example\")")
     low = spoken(body).lower().replace("’", "'")
     hit = [x for x in SLOP if x in low]
     if hit:

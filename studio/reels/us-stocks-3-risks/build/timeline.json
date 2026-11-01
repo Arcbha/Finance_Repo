@@ -1,7 +1,7 @@
 {
  "slug": "us-stocks-3-risks",
- "duration": 50.492,
- "voiceEnd": 48.792,
+ "duration": 49.223,
+ "voiceEnd": 47.523,
  "timingsSource": "estimate",
  "brand": {
   "wordmark": [
@@ -118,7 +118,7 @@
   },
   {
    "kind": "step",
-   "at": 8.042,
+   "at": 7.483,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -128,7 +128,7 @@
   },
   {
    "kind": "step",
-   "at": 12.18,
+   "at": 10.91,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -138,7 +138,7 @@
   },
   {
    "kind": "step",
-   "at": 15.395,
+   "at": 14.126,
    "amt": 0.045,
    "lvl": 0.045,
    "dur": 0,
@@ -148,7 +148,7 @@
   },
   {
    "kind": "step",
-   "at": 18.803,
+   "at": 17.533,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -156,7 +156,7 @@
   },
   {
    "kind": "step",
-   "at": 20.948,
+   "at": 19.678,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -166,7 +166,7 @@
   },
   {
    "kind": "step",
-   "at": 23.044,
+   "at": 21.775,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -176,7 +176,7 @@
   },
   {
    "kind": "step",
-   "at": 24.478,
+   "at": 23.208,
    "amt": 0.045,
    "lvl": 0.045,
    "dur": 0,
@@ -186,20 +186,20 @@
   },
   {
    "kind": "punch",
-   "at": 24.803,
+   "at": 23.534,
    "amt": 0.06,
    "dur": 0.9,
-   "rel": 30.261
+   "rel": 28.992
   },
   {
    "kind": "whip",
-   "at": 30.261,
+   "at": 28.992,
    "amt": 0.25,
    "dur": 0.0
   },
   {
    "kind": "step",
-   "at": 30.261,
+   "at": 28.992,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -207,7 +207,7 @@
   },
   {
    "kind": "step",
-   "at": 33.287,
+   "at": 32.018,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -217,7 +217,7 @@
   },
   {
    "kind": "step",
-   "at": 35.605,
+   "at": 34.335,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -225,7 +225,7 @@
   },
   {
    "kind": "step",
-   "at": 37.558,
+   "at": 36.289,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -235,7 +235,7 @@
   },
   {
    "kind": "step",
-   "at": 39.185,
+   "at": 37.915,
    "amt": 0.03,
    "lvl": 0.03,
    "dur": 0,
@@ -245,7 +245,7 @@
   },
   {
    "kind": "step",
-   "at": 40.893,
+   "at": 39.624,
    "amt": 0.045,
    "lvl": 0.045,
    "dur": 0,
@@ -255,7 +255,7 @@
   },
   {
    "kind": "step",
-   "at": 42.128,
+   "at": 40.858,
    "amt": 0.045,
    "lvl": 0.045,
    "dur": 0,
@@ -265,7 +265,7 @@
   },
   {
    "kind": "step",
-   "at": 42.687,
+   "at": 41.417,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -273,7 +273,7 @@
   },
   {
    "kind": "step",
-   "at": 44.682,
+   "at": 43.412,
    "amt": 0.015,
    "lvl": 0.015,
    "dur": 0,
@@ -283,19 +283,19 @@
   },
   {
    "kind": "pull",
-   "at": 46.258,
+   "at": 44.988,
    "amt": 0.1,
    "dur": 1.2,
-   "from": 42.687
+   "from": 41.417
   }
  ],
  "broll": [
   {
    "kind": "full",
    "at": [
-    30.261
+    28.992
    ],
-   "out": 33.009,
+   "out": 31.74,
    "images": [
     "assets/photo-nyse.jpg"
    ],
@@ -305,9 +305,9 @@
   {
    "kind": "full",
    "at": [
-    40.393
+    39.124
    ],
-   "out": 42.687,
+   "out": 41.417,
    "images": [
     "assets/photo-phone.jpg"
    ],
@@ -462,9 +462,8 @@
     "explain": true,
     "kinetic": true,
     "ground": "white",
-    "tag": "MINT'S EXAMPLE",
+    "tag": "EXAMPLE",
     "logo": "assets/logo-google.png",
-    "headline": "assets/headline.png",
     "paid": {
      "value": 228000,
      "display": "₹2,28,000",
@@ -487,16 +486,16 @@
    },
    "at": {
     "in": 6.514,
-    "swap": 7.548,
-    "shares": 8.56,
-    "level": 10.011,
-    "notes": 12.764,
-    "pay": 14.338,
-    "zoom": 15.395,
-    "rise": 15.853,
-    "newprice": 17.371,
-    "mark": 11.185,
-    "rate": 13.614
+    "swap": 6.814,
+    "shares": 7.29,
+    "level": 8.741,
+    "notes": 11.494,
+    "pay": 13.068,
+    "zoom": 14.126,
+    "rise": 14.584,
+    "newprice": 16.101,
+    "mark": 9.916,
+    "rate": 12.345
    }
   },
   {
@@ -531,18 +530,18 @@
     }
    },
    "at": {
-    "in": 18.803,
-    "rupee": 19.321,
-    "stronger": 20.037,
-    "ninety": 21.14,
-    "so": 23.044,
-    "drop": 23.562,
-    "brings": 24.02,
-    "fewer": 24.803,
-    "google": 26.052,
-    "well": 26.769,
-    "but": 27.515,
-    "shrank": 28.424
+    "in": 17.533,
+    "rupee": 18.051,
+    "stronger": 18.768,
+    "ninety": 19.871,
+    "so": 21.775,
+    "drop": 22.293,
+    "brings": 22.75,
+    "fewer": 23.534,
+    "google": 24.783,
+    "well": 25.5,
+    "but": 26.245,
+    "shrank": 27.155
    }
   },
   {
@@ -554,14 +553,14 @@
     "ground": "white"
    },
    "at": {
-    "in": 30.261,
-    "reveal": 33.009,
-    "coin": 33.287,
-    "tag": 33.739,
+    "in": 28.992,
+    "reveal": 31.74,
+    "coin": 32.018,
+    "tag": 32.469,
     "steps": [
-     33.997,
-     34.389,
-     34.913
+     32.728,
+     33.12,
+     33.644
     ]
    }
   },
@@ -585,12 +584,12 @@
     "ground": "white"
    },
    "at": {
-    "in": 35.605,
-    "reveal": 36.488,
-    "leave": 38.209,
-    "ladder": 37.817,
-    "slip": 39.185,
-    "salary": 39.835
+    "in": 34.335,
+    "reveal": 35.218,
+    "leave": 36.939,
+    "ladder": 36.548,
+    "slip": 37.915,
+    "salary": 38.566
    }
   },
   {
@@ -626,10 +625,10 @@
     "kinetic": true
    },
    "at": {
-    "in": 42.687,
-    "leap": 44.682,
-    "land": 45.3,
-    "share": 47.281
+    "in": 41.417,
+    "leap": 43.412,
+    "land": 44.03,
+    "share": 46.011
    }
   },
   {
@@ -637,7 +636,7 @@
    "in": "sweep",
    "props": {},
    "at": {
-    "in": 48.792
+    "in": 47.523
    }
   }
  ],
@@ -754,748 +753,728 @@
   },
   {
    "in": 6.514,
-   "text": "In Mint's *example,*",
+   "text": "Say you buy *10*",
    "words": [
     {
-     "t": "In",
+     "t": "Say",
      "k": "",
      "sp": true,
      "at": 6.514
     },
-    {
-     "t": "Mint's",
-     "k": "",
-     "sp": true,
-     "at": 6.514
-    },
-    {
-     "t": "example,",
-     "k": "a",
-     "sp": false,
-     "at": 6.514
-    }
-   ],
-   "out": 8.042,
-   "style": "slot"
-  },
-  {
-   "in": 8.042,
-   "text": "you buy *10* *Google*",
-   "words": [
     {
      "t": "you",
      "k": "",
      "sp": true,
-     "at": 8.042
+     "at": 6.514
     },
     {
      "t": "buy",
      "k": "",
      "sp": true,
-     "at": 8.042
+     "at": 7.031
     },
     {
      "t": "10",
      "k": "a",
-     "sp": true,
-     "at": 8.56
-    },
-    {
-     "t": "Google",
-     "k": "a",
      "sp": false,
-     "at": 8.56
+     "at": 7.031
     }
    ],
-   "out": 9.21,
+   "out": 7.483,
    "style": "slot"
   },
   {
-   "in": 9.21,
-   "text": "*shares* at $240,",
+   "in": 7.483,
+   "text": "*Google* *shares* at $240,",
    "words": [
+    {
+     "t": "Google",
+     "k": "a",
+     "sp": true,
+     "at": 7.483
+    },
     {
      "t": "shares",
      "k": "a",
      "sp": false,
-     "at": 9.21
+     "at": 7.483
     },
     {
      "t": "at",
      "k": "",
      "sp": true,
-     "at": 9.21
+     "at": 8.549
     },
     {
      "t": "$240,",
      "k": "",
      "sp": false,
-     "at": 9.21
+     "at": 8.549
     }
    ],
-   "out": 12.18,
+   "out": 10.91,
    "style": "slot"
   },
   {
-   "in": 12.18,
+   "in": 10.91,
    "text": "with the dollar at ₹95.",
    "words": [
     {
      "t": "with",
      "k": "",
      "sp": true,
-     "at": 12.18
+     "at": 10.91
     },
     {
      "t": "the",
      "k": "",
      "sp": true,
-     "at": 12.18
+     "at": 10.91
     },
     {
      "t": "dollar",
      "k": "",
      "sp": true,
-     "at": 12.18
+     "at": 10.91
     },
     {
      "t": "at",
      "k": "",
      "sp": false,
-     "at": 13.222
+     "at": 11.952
     },
     {
      "t": "₹95.",
      "k": "",
      "sp": false,
-     "at": 13.222
+     "at": 11.952
     }
    ],
-   "out": 15.395,
+   "out": 14.126,
    "style": "slot"
   },
   {
-   "in": 15.395,
+   "in": 14.126,
    "text": "Google *^rises* to $280.",
    "words": [
     {
      "t": "Google",
      "k": "",
      "sp": true,
-     "at": 15.395
+     "at": 14.126
     },
     {
      "t": "rises",
      "k": "^",
      "sp": false,
-     "at": 15.395
+     "at": 14.126
     },
     {
      "t": "to",
      "k": "",
      "sp": true,
-     "at": 16.395
+     "at": 15.125
     },
     {
      "t": "$280.",
      "k": "",
      "sp": false,
-     "at": 16.395
+     "at": 15.125
     }
    ],
-   "out": 18.803,
+   "out": 17.533,
    "style": "slot"
   },
   {
-   "in": 18.803,
+   "in": 17.533,
    "text": "But the rupee gets *stronger,*",
    "words": [
     {
      "t": "But",
      "k": "",
      "sp": true,
-     "at": 18.803
+     "at": 17.533
     },
     {
      "t": "the",
      "k": "",
      "sp": true,
-     "at": 18.803
+     "at": 17.533
     },
     {
      "t": "rupee",
      "k": "",
      "sp": true,
-     "at": 18.803
+     "at": 17.533
     },
     {
      "t": "gets",
      "k": "",
      "sp": true,
-     "at": 19.712
+     "at": 18.443
     },
     {
      "t": "stronger,",
      "k": "a",
      "sp": false,
-     "at": 19.712
+     "at": 18.443
     }
    ],
-   "out": 20.948,
+   "out": 19.678,
    "style": "slot"
   },
   {
-   "in": 20.948,
+   "in": 19.678,
    "text": "to ₹90 a dollar.",
    "words": [
     {
      "t": "to",
      "k": "",
      "sp": true,
-     "at": 20.948
+     "at": 19.678
     },
     {
      "t": "₹90",
      "k": "",
      "sp": true,
-     "at": 20.948
+     "at": 19.678
     },
     {
      "t": "a",
      "k": "",
      "sp": true,
-     "at": 22.056
+     "at": 20.787
     },
     {
      "t": "dollar.",
      "k": "",
      "sp": false,
-     "at": 22.056
+     "at": 20.787
     }
    ],
-   "out": 23.044,
+   "out": 21.775,
    "style": "slot"
   },
   {
-   "in": 23.044,
+   "in": 21.775,
    "text": "So each dollar brings",
    "words": [
     {
      "t": "So",
      "k": "",
      "sp": true,
-     "at": 23.044
+     "at": 21.775
     },
     {
      "t": "each",
      "k": "",
      "sp": true,
-     "at": 23.044
+     "at": 21.775
     },
     {
      "t": "dollar",
      "k": "",
      "sp": true,
-     "at": 23.562
+     "at": 22.293
     },
     {
      "t": "brings",
      "k": "",
      "sp": false,
-     "at": 23.562
+     "at": 22.293
     }
    ],
-   "out": 24.478,
+   "out": 23.208,
    "style": "slot"
   },
   {
-   "in": 24.478,
+   "in": 23.208,
    "text": "home *fewer* rupees.",
    "words": [
     {
      "t": "home",
      "k": "",
      "sp": true,
-     "at": 24.478
+     "at": 23.208
     },
     {
      "t": "fewer",
      "k": "a",
      "sp": true,
-     "at": 24.478
+     "at": 23.208
     },
     {
      "t": "rupees.",
      "k": "",
      "sp": false,
-     "at": 24.478
+     "at": 23.208
     }
    ],
-   "out": 26.052,
+   "out": 24.783,
    "style": "slot"
   },
   {
-   "in": 26.052,
+   "in": 24.783,
    "text": "Google did *well,*",
    "words": [
     {
      "t": "Google",
      "k": "",
      "sp": true,
-     "at": 26.052
+     "at": 24.783
     },
     {
      "t": "did",
      "k": "",
      "sp": true,
-     "at": 26.052
+     "at": 24.783
     },
     {
      "t": "well,",
      "k": "a",
      "sp": false,
-     "at": 26.052
+     "at": 24.783
     }
    ],
-   "out": 27.515,
+   "out": 26.245,
    "style": "slot"
   },
   {
-   "in": 27.515,
+   "in": 26.245,
    "text": "but your gain",
    "words": [
     {
      "t": "but",
      "k": "",
      "sp": true,
-     "at": 27.515
+     "at": 26.245
     },
     {
      "t": "your",
      "k": "",
      "sp": true,
-     "at": 27.515
+     "at": 26.245
     },
     {
      "t": "gain",
      "k": "",
      "sp": false,
-     "at": 27.515
+     "at": 26.245
     }
    ],
-   "out": 28.424,
+   "out": 27.155,
    "style": "slot"
   },
   {
-   "in": 28.424,
+   "in": 27.155,
    "text": "*_shrank* in rupees.",
    "words": [
     {
      "t": "shrank",
      "k": "_",
      "sp": true,
-     "at": 28.424
+     "at": 27.155
     },
     {
      "t": "in",
      "k": "",
      "sp": true,
-     "at": 28.424
+     "at": 27.155
     },
     {
      "t": "rupees.",
      "k": "",
      "sp": false,
-     "at": 28.424
+     "at": 27.155
     }
    ],
-   "out": 30.182,
+   "out": 28.913,
    "style": "slot"
   },
   {
-   "in": 30.182,
+   "in": 28.913,
    "text": "But smaller US stocks",
    "words": [
     {
      "t": "But",
      "k": "",
      "sp": true,
-     "at": 30.182
+     "at": 28.913
     },
     {
      "t": "smaller",
      "k": "",
      "sp": true,
-     "at": 30.182
+     "at": 28.913
     },
     {
      "t": "US",
      "k": "",
      "sp": true,
-     "at": 30.965
+     "at": 29.696
     },
     {
      "t": "stocks",
      "k": "",
      "sp": false,
-     "at": 30.965
+     "at": 29.696
     }
    ],
-   "out": 31.616,
+   "out": 30.347,
    "style": "slot"
   },
   {
-   "in": 31.616,
+   "in": 30.347,
    "text": "can have few *buyers,*",
    "words": [
     {
      "t": "can",
      "k": "",
      "sp": true,
-     "at": 31.616
+     "at": 30.347
     },
     {
      "t": "have",
      "k": "",
      "sp": true,
-     "at": 31.616
+     "at": 30.347
     },
     {
      "t": "few",
      "k": "",
      "sp": true,
-     "at": 32.2
+     "at": 30.931
     },
     {
      "t": "buyers,",
      "k": "a",
      "sp": false,
-     "at": 32.2
+     "at": 30.931
     }
    ],
-   "out": 33.287,
+   "out": 32.018,
    "style": "slot"
   },
   {
-   "in": 33.287,
+   "in": 32.018,
    "text": "so you get",
    "words": [
     {
      "t": "so",
      "k": "",
      "sp": true,
-     "at": 33.287
+     "at": 32.018
     },
     {
      "t": "you",
      "k": "",
      "sp": true,
-     "at": 33.287
+     "at": 32.018
     },
     {
      "t": "get",
      "k": "",
      "sp": false,
-     "at": 33.287
+     "at": 32.018
     }
    ],
-   "out": 33.997,
+   "out": 32.728,
    "style": "slot"
   },
   {
-   "in": 33.997,
+   "in": 32.728,
    "text": "stuck selling *_cheap.*",
    "words": [
     {
      "t": "stuck",
      "k": "",
      "sp": true,
-     "at": 33.997
+     "at": 32.728
     },
     {
      "t": "selling",
      "k": "",
      "sp": true,
-     "at": 33.997
+     "at": 32.728
     },
     {
      "t": "cheap.",
      "k": "_",
      "sp": false,
-     "at": 33.997
+     "at": 32.728
     }
    ],
-   "out": 35.705,
+   "out": 34.435,
    "style": "slot"
   },
   {
-   "in": 35.705,
+   "in": 34.435,
    "text": "Sell within *two* *years,*",
    "words": [
     {
      "t": "Sell",
      "k": "",
      "sp": true,
-     "at": 35.705
+     "at": 34.435
     },
     {
      "t": "within",
      "k": "",
      "sp": true,
-     "at": 35.705
+     "at": 34.435
     },
     {
      "t": "two",
      "k": "a",
      "sp": true,
-     "at": 36.488
+     "at": 35.218
     },
     {
      "t": "years,",
      "k": "a",
      "sp": false,
-     "at": 36.488
+     "at": 35.218
     }
    ],
-   "out": 37.558,
+   "out": 36.289,
    "style": "slot"
   },
   {
-   "in": 37.558,
+   "in": 36.289,
    "text": "and India taxes the gain",
    "words": [
     {
      "t": "and",
      "k": "",
      "sp": true,
-     "at": 37.558
+     "at": 36.289
     },
     {
      "t": "India",
      "k": "",
      "sp": true,
-     "at": 37.558
+     "at": 36.289
     },
     {
      "t": "taxes",
      "k": "",
      "sp": true,
-     "at": 37.558
+     "at": 36.289
     },
     {
      "t": "the",
      "k": "",
      "sp": true,
-     "at": 38.601
+     "at": 37.331
     },
     {
      "t": "gain",
      "k": "",
      "sp": false,
-     "at": 38.601
+     "at": 37.331
     }
    ],
-   "out": 39.185,
+   "out": 37.915,
    "style": "slot"
   },
   {
-   "in": 39.185,
+   "in": 37.915,
    "text": "like your *salary.*",
    "words": [
     {
      "t": "like",
      "k": "",
      "sp": true,
-     "at": 39.185
+     "at": 37.915
     },
     {
      "t": "your",
      "k": "",
      "sp": true,
-     "at": 39.185
+     "at": 37.915
     },
     {
      "t": "salary.",
      "k": "a",
      "sp": false,
-     "at": 39.185
+     "at": 37.915
     }
    ],
-   "out": 40.893,
+   "out": 39.624,
    "style": "slot"
   },
   {
-   "in": 40.893,
+   "in": 39.624,
    "text": "You left the Nifty",
    "words": [
     {
      "t": "You",
      "k": "",
      "sp": true,
-     "at": 40.893
+     "at": 39.624
     },
     {
      "t": "left",
      "k": "",
      "sp": true,
-     "at": 40.893
+     "at": 39.624
     },
     {
      "t": "the",
      "k": "",
      "sp": true,
-     "at": 41.477
+     "at": 40.208
     },
     {
      "t": "Nifty",
      "k": "",
      "sp": false,
-     "at": 41.477
+     "at": 40.208
     }
    ],
-   "out": 42.128,
+   "out": 40.858,
    "style": "slot"
   },
   {
-   "in": 42.128,
+   "in": 40.858,
    "text": "for *dollars,*",
    "words": [
     {
      "t": "for",
      "k": "",
      "sp": true,
-     "at": 42.128
+     "at": 40.858
     },
     {
      "t": "dollars,",
      "k": "a",
      "sp": false,
-     "at": 42.128
+     "at": 40.858
     }
    ],
-   "out": 43.381,
+   "out": 42.111,
    "style": "slot"
   },
   {
-   "in": 43.381,
+   "in": 42.111,
    "text": "but your gain comes",
    "words": [
     {
      "t": "but",
      "k": "",
      "sp": true,
-     "at": 43.381
+     "at": 42.111
     },
     {
      "t": "your",
      "k": "",
      "sp": true,
-     "at": 43.381
+     "at": 42.111
     },
     {
      "t": "gain",
      "k": "",
      "sp": true,
-     "at": 43.965
+     "at": 42.696
     },
     {
      "t": "comes",
      "k": "",
      "sp": false,
-     "at": 43.965
+     "at": 42.696
     }
    ],
-   "out": 44.682,
+   "out": 43.412,
    "style": "slot"
   },
   {
-   "in": 44.682,
+   "in": 43.412,
    "text": "home in *rupees.*",
    "words": [
     {
      "t": "home",
      "k": "",
      "sp": true,
-     "at": 44.682
+     "at": 43.412
     },
     {
      "t": "in",
      "k": "",
      "sp": true,
-     "at": 44.682
+     "at": 43.412
     },
     {
      "t": "rupees.",
      "k": "a",
      "sp": false,
-     "at": 44.682
+     "at": 43.412
     }
    ],
-   "out": 46.258,
+   "out": 44.988,
    "style": "slot"
   },
   {
-   "in": 46.258,
+   "in": 44.988,
    "text": "Send this to a friend",
    "words": [
     {
      "t": "Send",
      "k": "",
      "sp": true,
-     "at": 46.258
+     "at": 44.988
     },
     {
      "t": "this",
      "k": "",
      "sp": true,
-     "at": 46.258
+     "at": 44.988
     },
     {
      "t": "to",
      "k": "",
      "sp": true,
-     "at": 46.258
+     "at": 44.988
     },
     {
      "t": "a",
      "k": "",
      "sp": true,
-     "at": 47.101
+     "at": 45.831
     },
     {
      "t": "friend",
      "k": "",
      "sp": false,
-     "at": 47.101
+     "at": 45.831
     }
    ],
-   "out": 47.739,
+   "out": 46.469,
    "style": "slot"
   },
   {
-   "in": 47.739,
+   "in": 46.469,
    "text": "buying *US* *stocks.*",
    "words": [
     {
      "t": "buying",
      "k": "",
      "sp": true,
-     "at": 47.739
+     "at": 46.469
     },
     {
      "t": "US",
      "k": "a",
      "sp": true,
-     "at": 47.739
+     "at": 46.469
     },
     {
      "t": "stocks.",
      "k": "a",
      "sp": false,
-     "at": 47.739
+     "at": 46.469
     }
    ],
-   "out": 49.192,
+   "out": 47.923,
    "style": "slot"
   }
  ]

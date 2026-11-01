@@ -475,9 +475,12 @@ def compile_reel(arg, final=False):
     camv2 = sl.get("camera") == "v2"
     for c in kept:
         c["words"] = cue_words(c, clock)
-        if (camv2 or cap.get("reveal") == "chunk") and cap.get("rhythm") != "even":
+    # T33 (Firm after us-stocks-3-risks v2): even rhythm is the default under camera v2; "rhythm": "chunk" opts out
+    rhythm = cap.get("rhythm") or ("even" if camv2 else None)
+    for c in kept:
+        if (camv2 or cap.get("reveal") == "chunk") and rhythm != "even":
             chunk_reveal(c["words"])
-    if cap.get("rhythm") == "even":
+    if rhythm == "even":
         kept = even_rhythm(kept)
     # cue styles: captions.cues {"<cue index>": style} wins, else captions.rotation cycles, else serif
     rot = cap.get("rotation") or ["serif"]

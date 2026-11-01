@@ -39,3 +39,5 @@ Never the engine code, other reels, the journal or golden/.
 ## Script fixes
 When the orchestrator or critic sends script problems: fix exactly those lines, keep every number backed, re-run the
 estimate + script_check, and log the editor's or critic's point in `studio/script-lab.md` if it's a new lesson.
+
+**Never name or show the news source (T36, editor 2026-11-01: "never mention Mint or whatever source I give you").** Not in the voice, the subtitles, on-screen text or props, and no headline crop, masthead or screenshot from the source's site. Facts stay two-sourced in notes.md; on screen an example is just "say you buy…". Enforced: script_check (voice) and the audit's "Source never shown" (engine/source_guard.py reads news/inbox/<slug>/meta.json source).

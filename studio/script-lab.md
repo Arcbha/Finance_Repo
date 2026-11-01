@@ -25,8 +25,11 @@ One entry per editor reaction: the line, what they wanted, the rule it implies. 
 - Critic (us-stocks-3-risks v2): "may have few buyers, so you may sell for less" hedges twice and reads flat. Rule: one
   hedge per sentence, on the cause; the consequence is said plainly ("can have few buyers, so you get stuck selling
   cheap"). A contrast word that leans on the example ("smaller" after Google) gets its bridge ("But smaller …").
-- A source's hypothetical (Mint's Google at $240/₹95) ships only as "MINT'S EXAMPLE" + "In its example"; its % are
-  computed from the article's inputs into prices.json `figures` with `"example": true`.
+- A source's hypothetical (Google at $240/₹95) ships only as a plain example ("Say you buy …", tag "EXAMPLE"); its %
+  are computed from the article's inputs into prices.json `figures` with `"example": true`.
+- Editor (T36, 2026-11-01): "Never mention Mint or whatever source I give you." Rule: the source is never named or shown
+  — not in voice, subtitles, on-screen text, the AV VIDEO column, or as a headline crop/masthead. Sourcing lives in
+  notes.md only. (Supersedes "MINT'S EXAMPLE" / "In Mint's example" above; script_check fails it in the voice.)
 - Budget: 3 risks + hook + kinetic montage + loop + CTA = ~102 words, 16 breaks → 46.5 s estimated (voice 44.3 s);
   "Tell me in the comments" → "Comment below" and "the moment you" → "when you" bought 1 s.
 

@@ -1,6 +1,6 @@
-// @shot {"props": ["tag", "logo", "headline", "paid", "usd", "explain", "kinetic"], "anchors": ["in", "swap", "shares", "level", "notes", "rate", "pay", "zoom", "rise", "newprice", "mark"]}
-// EXPLAIN 1–3 (T35) on the white cyc — Mint's example, one visual change per spoken step, readable muted:
-//  0 'In Mint's example'   the Mint headline slides in as the source, then hands its place to the Google mark
+// @shot {"props": ["tag", "logo", "paid", "usd", "explain", "kinetic"], "anchors": ["in", "swap", "shares", "level", "notes", "rate", "pay", "zoom", "rise", "newprice", "mark"]}
+// EXPLAIN 1–3 (T35) on the white cyc — the worked example, one visual change per spoken step, readable muted:
+//  0 opening step      the Google mark lands first — no source headline on screen (T36)
 //  1 '10 Google shares'    ten share tiles land in a pinned 2×5 grid, 2 frames apart (count them: 10)
 //    '$240'                a dashed price floor draws under the grid as the price is said; on 'dollars' a $ coin
 //                          the size of a tile rolls in under it (the voice says the number, the screen never does)
@@ -9,7 +9,7 @@
 //  3 'Google rises'        two stepped zoom pushes (spec (c) curve), the grid lifts one notch off its floor on green
 //                          pillars, ₹2,28,000 steps down to a tag beside the notes, $ +16.7% counts up; on '$280' a
 //                          green dashed line draws at the new price level — then a still read
-// props: tag, logo, headline, paid (figures:…), usd (figures:…), explain, kinetic, ground
+// props: tag, logo, headline? (unused under T36), paid (figures:…), usd (figures:…), explain, kinetic, ground
 // anchors: in, swap, shares, level, notes, rate, pay, zoom, rise
 'use strict';
 E.shot('ExplainBuy', ctx => {
@@ -28,7 +28,8 @@ E.shot('ExplainBuy', ctx => {
     events: [T, at.swap, at.shares, at.shares + 0.5, at.level, at.mark, at.notes, at.notes + 0.3, at.rate, at.pay, Z1, Z2, Z2 + 0.6, at.newprice],
     build() {
       tag = E.el(`<div class="abs" style="left:${GX}px;top:${300 + DY}px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.14em;color:var(--sub)">${E.esc(p.tag)}</div>`);
-      head = E.el(`<div data-asset="mint-headline" class="abs" style="left:${GX}px;top:${356 + DY}px;width:760px;height:298px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(13,18,34,.18)">
+      // no source headline on screen (T36): the explainer opens straight on the example
+      if (p.headline) head = E.el(`<div data-asset="source-headline" class="abs" style="left:${GX}px;top:${356 + DY}px;width:760px;height:298px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(13,18,34,.18)">
         <img src="${E.asset(p.headline)}" style="width:760px;height:298px;object-fit:cover;object-position:0 0"></div>`);
       logo = E.el(`<img src="${E.asset(p.logo)}" class="abs" style="left:${GX}px;top:${350 + DY}px;width:250px;height:84px;object-fit:contain;object-position:0 50%">`);
       tiles = [];
@@ -54,14 +55,14 @@ E.shot('ExplainBuy', ctx => {
       paidTag = E.el(`<div class="abs" style="left:${GX}px;top:${PAYY + 30}px;font-size:${K.TAG}px;font-weight:600;letter-spacing:.06em;color:var(--sub);white-space:nowrap"></div>`);
       usd = E.el(`<div class="abs" style="left:${GX - 6}px;top:${HY}px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:${E.T.gain};white-space:nowrap"></div>`);
       mark = K.coin(ctx.uid + 'm', TS, 'dollar-coin');   // tile size: one share's price
-      cam.append(tag, head, logo, floor, newp, pillars, ...tiles, notes, pay, hero, paidTag, usd, mark.el);
+      cam.append(...[tag, head, logo].filter(Boolean), floor, newp, pillars, ...tiles, notes, pay, hero, paidTag, usd, mark.el);
     },
     render(t) {
       K.fade(layer, t, T, N);
       K.snapIn(tag, t, T + 0.02, { dx: -30, dur: 0.26 });
       // step 0 — the source, then Google
-      K.snapIn(head, t, T + 0.02, { dx: 120, dur: 0.28, out: at.swap, oy: -60, os: .9, outDur: 0.32 });
-      K.snapIn(logo, t, at.swap + 0.12, { dx: 60, dur: 0.3 });
+      if (head) K.snapIn(head, t, T + 0.02, { dx: 120, dur: 0.28, out: at.swap, oy: -60, os: .9, outDur: 0.32 });
+      K.snapIn(logo, t, head ? at.swap + 0.12 : T + 0.08, { dx: 60, dur: 0.3 });
       // step 1 — ten tiles land 2 frames apart (one overshoot each); they lift together on 'rises'
       const lift = E.eBack(E.P(t, Z2, Z2 + 0.42));
       // the source tag and the Google mark ride up with the grid, so the lifted top row never clips the mark's 'g' (critic v2-2)
