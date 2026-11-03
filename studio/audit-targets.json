@@ -10,7 +10,8 @@
  "hard_cuts": 0,
  "length_over_voice_max_s": 1.8,
  "fonts": [
-  "Inter"
+  "Inter",
+  "Anton"
  ],
  "max_weight": 650,
  "min_text_px": 20,
@@ -72,5 +73,6 @@
  "aroll_share_min": 0.6,
  "throughline_min": 0.6,
  "aroll_peak_assets_min": 5,
- "chapters_min": 3
+ "chapters_min": 3,
+ "notes_fonts": "Anton (OFL condensed) allowed for T40 poster openers only (editor 2026-11-03, poster styles BRUTALIST/CINEMATIC/EDITORIAL); Instrument Serif italic allowed in captions and poster openers."
 }

@@ -13,6 +13,12 @@ Format:
 ```
 
 ## Open
+### 2026-11-03 · shot · PosterHook (5-style poster opening: bold / minimal / brutalist / cinematic / editorial)
+- Needed by: none yet (editor note on ig-DeUeBaQiYEl: use these styles as the opening hook frames)
+- Stand-in used: PhotoHero + OpeningFigure
+- What it should do: cut-out subject (alpha PNG) on a flat ground; text layer BELOW the subject (headline partly hidden), metadata layer above. Style tokens per card.md bullets: ground hex, type class (grotesk / condensed / serif italic), headline 35-100% poster width, 1.5-3% metadata. Build one new element every ~0.7-1.0 s; colour flip / accent swap ~0.2-0.3 s. Needs a subject-cutout step in engine/assets.py.
+- Evidence: 1 card (ig-DeUeBaQiYEl)
+
 ### 2026-11-01 · engine · RollWorld (persistent A-roll layer: chapter spine + host bead + fixed headline; shots render into its centre slot)
 - Needed by: none yet (editor note on ig-DfKFK7RJdjl: "what we are making is only B-roll; we still lack the A-roll … learn how the structuring should be")
 - Stand-in used: independent shots with cuts/morphs between them (no persistent layer)
