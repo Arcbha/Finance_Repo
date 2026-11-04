@@ -1,0 +1,1099 @@
+{
+ "slug": "alphabet-q3-cash-burn-open-hook",
+ "duration": 3.5,
+ "voiceEnd": 50.091,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [],
+ "broll": [],
+ "localShots": [
+  "PosterHook"
+ ],
+ "localFiles": [
+  "PosterHook"
+ ],
+ "background": null,
+ "novelty": [
+  {
+   "id": "poster-hook-cinematic",
+   "kind": "shot",
+   "what": "3.5 s cinematic visual hook on the CINEMATIC poster: focus-pull serif word, words orbiting behind the subject matte, 2-frame white-on-black matte flash, silhouette + ribbon wrap with a giant serif word under the matte, tracking HUD with the story's figures, big mono number, finished poster"
+  }
+ ],
+ "signature": "PosterHook",
+ "camera": null,
+ "shots": [
+  {
+   "type": "PosterHook",
+   "in": null,
+   "props": {
+    "style": "cinematic",
+    "subject": {
+     "src": "assets/photo-burn-cutout.png",
+     "x": 440,
+     "y": 390,
+     "w": 720,
+     "h": 1400
+    },
+    "head": [
+     "CASH",
+     "BURN"
+    ],
+    "metaA": {
+     "value": -9.065,
+     "sources": [
+      "Alphabet Q3 2026 release, SEC 8-K ex-99.1 (sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm): FCF (9,065)",
+      "Fortune 2026-10-28: 'negative $9.1 billion'",
+      "AP via CTV 2026-10-29 / Mint (LSEG) $9.1bn"
+     ],
+     "display": "−$9.1 billion"
+    },
+    "metaB": {
+     "value": 283.82,
+     "prev": 324.89,
+     "currency": "USD",
+     "unit": "",
+     "basis": "29 Oct 2026 close vs 28 Oct close (final); change computed by compile (≈ -12.64%) = the H2 hero",
+     "sources": [
+      "Nasdaq.com api.nasdaq.com GOOGL historical: 10/29/2026 close $283.82, 10/28/2026 close $324.89",
+      "Yahoo Finance GOOGL chart (range 5d): 29 Oct close 283.82, 28 Oct close 324.89"
+     ],
+     "change": -12.6412,
+     "pts": -41.07
+    },
+    "meta": {
+     "handle": "@rupeemechanics",
+     "year": "2026",
+     "date": "29 Oct · GOOGL %B% in a day",
+     "tags": [
+      "Alphabet",
+      "Nasdaq: GOOGL",
+      "Q3 2026",
+      "Free cash flow %A:usdB%"
+     ]
+    },
+    "hook": {
+     "pull": {
+      "text": "Look,",
+      "x": 560,
+      "y": 420,
+      "w": 280
+     },
+     "orbit": {
+      "words": [
+       "Google's",
+       "cash",
+       "machine",
+       "stalled"
+      ],
+      "cx": 470,
+      "cy": 860,
+      "rx": 400,
+      "ry": 120,
+      "tilt": -10,
+      "size": 66
+     },
+     "line": {
+      "small": "where did the",
+      "x": 500,
+      "y": 300,
+      "smallW": 380,
+      "big": "cash go?",
+      "bigX": 540,
+      "bigY": 420,
+      "bigW": 864
+     },
+     "ribbon": {
+      "w": 76,
+      "back": "M 1160 520 C 900 500 860 760 880 860 C 900 980 700 1020 440 1000 C 200 980 20 1040 20 1140",
+      "front": "M 20 1140 C 20 1260 300 1270 560 1230 C 800 1190 1000 1210 1180 1300"
+     },
+     "track": {
+      "box": [
+       0.4,
+       0.69,
+       0.26,
+       0.15
+      ],
+      "title": [
+       "tracking free",
+       "CASH FLOW"
+      ],
+      "read": [
+       "FCF [A:usdB]",
+       "GOOGL [B:pct1]",
+       "Q3 2026"
+      ],
+      "readAt": "left",
+      "titleAt": [
+       500,
+       262
+      ],
+      "zoom": 1.3,
+      "sy": 1040
+     },
+     "big": {
+      "text": "[B:pct1]",
+      "sub": "in one day",
+      "x": 580,
+      "y": 440,
+      "subY": 600
+     }
+    },
+    "data": {
+     "A": {
+      "value": -9.065,
+      "sources": [
+       "Alphabet Q3 2026 release, SEC 8-K ex-99.1 (sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm): FCF (9,065)",
+       "Fortune 2026-10-28: 'negative $9.1 billion'",
+       "AP via CTV 2026-10-29 / Mint (LSEG) $9.1bn"
+      ],
+      "display": "−$9.1 billion"
+     },
+     "B": {
+      "value": 283.82,
+      "prev": 324.89,
+      "currency": "USD",
+      "unit": "",
+      "basis": "29 Oct 2026 close vs 28 Oct close (final); change computed by compile (≈ -12.64%) = the H2 hero",
+      "sources": [
+       "Nasdaq.com api.nasdaq.com GOOGL historical: 10/29/2026 close $283.82, 10/28/2026 close $324.89",
+       "Yahoo Finance GOOGL chart (range 5d): 29 Oct close 283.82, 28 Oct close 324.89"
+      ],
+      "change": -12.6412,
+      "pts": -41.07
+     }
+    },
+    "kinetic": true
+   },
+   "at": {
+    "in": 0.0
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Is your Nasdaq fund *paying* for Google's AI?",
+   "out": 3.785,
+   "words": [
+    {
+     "t": "Is",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 0.543
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": true,
+     "at": 0.868
+    },
+    {
+     "t": "fund",
+     "k": "",
+     "sp": true,
+     "at": 1.326
+    },
+    {
+     "t": "paying",
+     "k": "a",
+     "sp": true,
+     "at": 1.651
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 2.109
+    },
+    {
+     "t": "Google's",
+     "k": "",
+     "sp": true,
+     "at": 2.368
+    },
+    {
+     "t": "AI?",
+     "k": "",
+     "sp": false,
+     "at": 2.892
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 3.785,
+   "text": "Since Google listed in 2004,",
+   "out": 6.03,
+   "words": [
+    {
+     "t": "Since",
+     "k": "",
+     "sp": true,
+     "at": 3.785
+    },
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 4.176
+    },
+    {
+     "t": "listed",
+     "k": "",
+     "sp": true,
+     "at": 4.634
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 5.092
+    },
+    {
+     "t": "2004,",
+     "k": "",
+     "sp": false,
+     "at": 5.285
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 6.03,
+   "text": "its free cash flow,",
+   "out": 7.385,
+   "words": [
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 6.03
+    },
+    {
+     "t": "free",
+     "k": "",
+     "sp": true,
+     "at": 6.289
+    },
+    {
+     "t": "cash",
+     "k": "",
+     "sp": true,
+     "at": 6.614
+    },
+    {
+     "t": "flow,",
+     "k": "",
+     "sp": false,
+     "at": 6.939
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 7.385,
+   "text": "the cash left over after all its *spending*,",
+   "out": 10.639,
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 7.385
+    },
+    {
+     "t": "cash",
+     "k": "",
+     "sp": true,
+     "at": 7.643
+    },
+    {
+     "t": "left",
+     "k": "",
+     "sp": true,
+     "at": 7.969
+    },
+    {
+     "t": "over",
+     "k": "",
+     "sp": true,
+     "at": 8.294
+    },
+    {
+     "t": "after",
+     "k": "",
+     "sp": true,
+     "at": 8.619
+    },
+    {
+     "t": "all",
+     "k": "",
+     "sp": true,
+     "at": 9.011
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 9.27
+    },
+    {
+     "t": "spending,",
+     "k": "a",
+     "sp": false,
+     "at": 9.529
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 10.639,
+   "text": "never went below *zero*.",
+   "out": 12.723,
+   "words": [
+    {
+     "t": "never",
+     "k": "",
+     "sp": true,
+     "at": 10.639
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 11.031
+    },
+    {
+     "t": "below",
+     "k": "",
+     "sp": true,
+     "at": 11.356
+    },
+    {
+     "t": "zero.",
+     "k": "a",
+     "sp": false,
+     "at": 11.748
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 12.723,
+   "text": "But last quarter it *did*,",
+   "out": 14.753,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 12.723
+    },
+    {
+     "t": "last",
+     "k": "",
+     "sp": true,
+     "at": 12.982
+    },
+    {
+     "t": "quarter",
+     "k": "",
+     "sp": true,
+     "at": 13.307
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 13.831
+    },
+    {
+     "t": "did,",
+     "k": "a",
+     "sp": false,
+     "at": 14.024
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 14.753,
+   "text": "and this quarter the hole got even",
+   "out": 18.03,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 14.753
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 15.012
+    },
+    {
+     "t": "quarter",
+     "k": "",
+     "sp": true,
+     "at": 15.337
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 15.861
+    },
+    {
+     "t": "hole",
+     "k": "",
+     "sp": true,
+     "at": 16.12
+    },
+    {
+     "t": "got",
+     "k": "",
+     "sp": true,
+     "at": 16.445
+    },
+    {
+     "t": "even",
+     "k": "",
+     "sp": false,
+     "at": 16.704
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 18.03,
+   "text": "*deeper*.",
+   "out": 19.237,
+   "words": [
+    {
+     "t": "deeper.",
+     "k": "a",
+     "sp": false,
+     "at": 18.03
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 19.237,
+   "text": "So on Thursday, investors *dumped* Alphabet,",
+   "out": 22.158,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 19.237
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 19.43
+    },
+    {
+     "t": "Thursday,",
+     "k": "",
+     "sp": true,
+     "at": 19.623
+    },
+    {
+     "t": "investors",
+     "k": "",
+     "sp": true,
+     "at": 20.333
+    },
+    {
+     "t": "dumped",
+     "k": "a",
+     "sp": true,
+     "at": 20.99
+    },
+    {
+     "t": "Alphabet,",
+     "k": "",
+     "sp": false,
+     "at": 21.448
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 22.158,
+   "text": "the company that owns Google.",
+   "out": 24.85,
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 22.158
+    },
+    {
+     "t": "company",
+     "k": "",
+     "sp": true,
+     "at": 22.417
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 22.941
+    },
+    {
+     "t": "owns",
+     "k": "",
+     "sp": true,
+     "at": 23.267
+    },
+    {
+     "t": "Google.",
+     "k": "",
+     "sp": false,
+     "at": 23.592
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 24.85,
+   "text": "But Google plans to spend even *more* next year,",
+   "out": 28.363,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 24.85
+    },
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 25.109
+    },
+    {
+     "t": "plans",
+     "k": "",
+     "sp": true,
+     "at": 25.567
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 25.958
+    },
+    {
+     "t": "spend",
+     "k": "",
+     "sp": true,
+     "at": 26.151
+    },
+    {
+     "t": "even",
+     "k": "",
+     "sp": true,
+     "at": 26.542
+    },
+    {
+     "t": "more",
+     "k": "a",
+     "sp": true,
+     "at": 26.868
+    },
+    {
+     "t": "next",
+     "k": "",
+     "sp": true,
+     "at": 27.193
+    },
+    {
+     "t": "year,",
+     "k": "",
+     "sp": false,
+     "at": 27.518
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 28.363,
+   "text": "so it's stopped buying back shares",
+   "out": 30.58,
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 28.363
+    },
+    {
+     "t": "it's",
+     "k": "",
+     "sp": true,
+     "at": 28.556
+    },
+    {
+     "t": "stopped",
+     "k": "",
+     "sp": true,
+     "at": 28.815
+    },
+    {
+     "t": "buying",
+     "k": "",
+     "sp": true,
+     "at": 29.339
+    },
+    {
+     "t": "back",
+     "k": "",
+     "sp": true,
+     "at": 29.797
+    },
+    {
+     "t": "shares",
+     "k": "",
+     "sp": false,
+     "at": 30.122
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 30.58,
+   "text": "and started *selling* new ones.",
+   "out": 33.072,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 30.58
+    },
+    {
+     "t": "started",
+     "k": "",
+     "sp": true,
+     "at": 30.839
+    },
+    {
+     "t": "selling",
+     "k": "a",
+     "sp": true,
+     "at": 31.363
+    },
+    {
+     "t": "new",
+     "k": "",
+     "sp": true,
+     "at": 31.888
+    },
+    {
+     "t": "ones.",
+     "k": "",
+     "sp": false,
+     "at": 32.146
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 33.072,
+   "text": "InvestorPlace analyst Luke",
+   "out": 34.843,
+   "words": [
+    {
+     "t": "InvestorPlace",
+     "k": "",
+     "sp": true,
+     "at": 33.072
+    },
+    {
+     "t": "analyst",
+     "k": "",
+     "sp": true,
+     "at": 33.994
+    },
+    {
+     "t": "Luke",
+     "k": "",
+     "sp": false,
+     "at": 34.518
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 34.843,
+   "text": "Lango calls that paying for AI",
+   "out": 37.061,
+   "words": [
+    {
+     "t": "Lango",
+     "k": "",
+     "sp": true,
+     "at": 34.843
+    },
+    {
+     "t": "calls",
+     "k": "",
+     "sp": true,
+     "at": 35.235
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 35.626
+    },
+    {
+     "t": "paying",
+     "k": "",
+     "sp": true,
+     "at": 35.952
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 36.409
+    },
+    {
+     "t": "AI",
+     "k": "",
+     "sp": false,
+     "at": 36.668
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 37.061,
+   "text": "\"with *shareholders'* money",
+   "out": 38.634,
+   "words": [
+    {
+     "t": "\"with",
+     "k": "",
+     "sp": true,
+     "at": 37.061
+    },
+    {
+     "t": "shareholders'",
+     "k": "a",
+     "sp": true,
+     "at": 37.386
+    },
+    {
+     "t": "money",
+     "k": "",
+     "sp": false,
+     "at": 38.242
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 38.634,
+   "text": "instead of its own cash.\"",
+   "out": 40.894,
+   "words": [
+    {
+     "t": "instead",
+     "k": "",
+     "sp": true,
+     "at": 38.634
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 39.158
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 39.35
+    },
+    {
+     "t": "own",
+     "k": "",
+     "sp": true,
+     "at": 39.609
+    },
+    {
+     "t": "cash.\"",
+     "k": "",
+     "sp": false,
+     "at": 39.868
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 40.894,
+   "text": "If you own a Nasdaq 100 fund from India,",
+   "out": 43.963,
+   "words": [
+    {
+     "t": "If",
+     "k": "",
+     "sp": true,
+     "at": 40.894
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 41.086
+    },
+    {
+     "t": "own",
+     "k": "",
+     "sp": true,
+     "at": 41.345
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 41.604
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": true,
+     "at": 41.784
+    },
+    {
+     "t": "100",
+     "k": "",
+     "sp": true,
+     "at": 42.242
+    },
+    {
+     "t": "fund",
+     "k": "",
+     "sp": true,
+     "at": 42.501
+    },
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 42.826
+    },
+    {
+     "t": "India,",
+     "k": "",
+     "sp": false,
+     "at": 43.151
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 43.963,
+   "text": "*you're* one of those shareholders.",
+   "out": 46.853,
+   "words": [
+    {
+     "t": "you're",
+     "k": "a",
+     "sp": true,
+     "at": 43.963
+    },
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 44.355
+    },
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 44.613
+    },
+    {
+     "t": "those",
+     "k": "",
+     "sp": true,
+     "at": 44.806
+    },
+    {
+     "t": "shareholders.",
+     "k": "",
+     "sp": false,
+     "at": 45.198
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 46.853,
+   "text": "Would you fund Google's AI?",
+   "out": 48.946,
+   "words": [
+    {
+     "t": "Would",
+     "k": "",
+     "sp": true,
+     "at": 46.853
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 47.245
+    },
+    {
+     "t": "fund",
+     "k": "",
+     "sp": true,
+     "at": 47.504
+    },
+    {
+     "t": "Google's",
+     "k": "",
+     "sp": true,
+     "at": 47.829
+    },
+    {
+     "t": "AI?",
+     "k": "",
+     "sp": false,
+     "at": 48.353
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 48.946,
+   "text": "Comment *yes* or no.",
+   "out": 50.391,
+   "words": [
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 48.946
+    },
+    {
+     "t": "yes",
+     "k": "a",
+     "sp": true,
+     "at": 49.47
+    },
+    {
+     "t": "or",
+     "k": "",
+     "sp": true,
+     "at": 49.729
+    },
+    {
+     "t": "no.",
+     "k": "",
+     "sp": false,
+     "at": 49.922
+    }
+   ],
+   "style": "posterMute"
+  }
+ ]
+}

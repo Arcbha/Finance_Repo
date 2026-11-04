@@ -1,0 +1,164 @@
+{
+ "slug": "us-stocks-sol-open-hook",
+ "theme": "paper",
+ "opener": {
+  "style": "editorial",
+  "parent": "us-stocks-sol",
+  "why": "personal, long-term money: your US gain comes home in rupees",
+  "hook": true,
+  "poster": "us-stocks-sol-open"
+ },
+ "duration": 3.5,
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "posterMute"
+  ]
+ },
+ "signature": "PosterHook",
+ "novelty": [
+  {
+   "id": "poster-hook-editorial",
+   "kind": "shot",
+   "what": "3.5 s cinematic visual hook on the EDITORIAL poster: focus-pull serif word, words orbiting behind the subject matte, 2-frame white-on-black matte flash, silhouette + ribbon wrap with a giant serif word under the matte, tracking HUD with the story's figures, big mono number, finished poster"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    0.0,
+    1.6
+   ],
+   "reel": "PosterHook",
+   "what": "focus-pull word, opening flash decay 100/65/10 %, words orbit behind the subject"
+  },
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    1.53,
+    2.93
+   ],
+   "reel": "PosterHook",
+   "what": "matte flash cut, ribbon wrap 0.27 s bez(.25,.1,.25,1) + front band bez(.4,0,.2,1), giant serif word under the matte"
+  },
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    2.93,
+    4.6
+   ],
+   "reel": "PosterHook",
+   "what": "navy matte flash, tracking HUD (brackets, crosshairs, mono readout, typed title with block cursor), colour return with big mono number"
+  }
+ ],
+ "shots": [
+  {
+   "type": "PosterHook",
+   "props": {
+    "style": "editorial",
+    "subject": {
+     "src": "assets/photo-note-cutout.png",
+     "x": 480,
+     "y": 880,
+     "w": 860,
+     "rot": -5,
+     "h": 637
+    },
+    "head": [
+     "comes home in",
+     "RUPEES"
+    ],
+    "metaA": "figures:example_usd_gain_pct",
+    "metaB": "figures:example_inr_gain_pct",
+    "meta": {
+     "handle": "@rupeemechanics",
+     "date": "30 Oct 2026",
+     "tags": [
+      "Your US-stock gain",
+      "USD → INR"
+     ],
+     "ring": "IN $ %A:pctv% · IN ₹ %B:pctv% · "
+    },
+    "hook": {
+     "pull": {
+      "text": "Hold on,",
+      "x": 90,
+      "y": 690,
+      "w": 380
+     },
+     "orbit": {
+      "words": [
+       "your",
+       "dollar",
+       "gain",
+       "shrinks"
+      ],
+      "cx": 480,
+      "cy": 1060,
+      "rx": 470,
+      "ry": 130,
+      "tilt": -6,
+      "size": 70
+     },
+     "line": {
+      "small": "on the way",
+      "x": 560,
+      "y": 600,
+      "smallW": 420,
+      "big": "home?",
+      "bigX": 520,
+      "bigY": 680,
+      "bigW": 864
+     },
+     "ribbon": {
+      "w": 76,
+      "back": "M -80 560 C 260 520 520 640 500 820 C 480 980 300 1040 260 1180 C 220 1320 380 1580 640 1590 C 840 1600 1010 1500 1030 1360",
+      "front": "M 1030 1360 C 1050 1220 880 1150 680 1160 C 460 1170 220 1150 -100 1230"
+     },
+     "track": {
+      "box": [
+       0.43,
+       0.66,
+       0.2,
+       0.32
+      ],
+      "title": [
+       "tracking your",
+       "GAIN"
+      ],
+      "read": [
+       "USD [A:pctv]",
+       "INR [B:pctv]",
+       "[C:inr] → [D:inr]"
+      ],
+      "readAt": "left",
+      "titleAt": [
+       70,
+       262
+      ],
+      "zoom": 1.32,
+      "sy": 1050
+     },
+     "big": {
+      "text": "[B:pctv]",
+      "sub": "in rupees",
+      "x": 480,
+      "y": 780,
+      "subY": 935
+     }
+    },
+    "data": {
+     "A": "figures:example_usd_gain_pct",
+     "B": "figures:example_inr_gain_pct",
+     "C": "figures:example_inr_per_usd_buy",
+     "D": "figures:example_inr_per_usd_sell"
+    },
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0"
+   }
+  }
+ ]
+}

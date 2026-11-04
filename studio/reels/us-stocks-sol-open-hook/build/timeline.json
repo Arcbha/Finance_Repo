@@ -1,0 +1,1048 @@
+{
+ "slug": "us-stocks-sol-open-hook",
+ "duration": 3.5,
+ "voiceEnd": 47.523,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "paper",
+  "label": "newsprint, black ink, marigold marker",
+  "dark": false,
+  "canvas": [
+   "#f6f2e8",
+   "#eee7d8",
+   "#e2d9c6"
+  ],
+  "ink": "#151413",
+  "inkRGB": "21,20,19",
+  "sub": "#6f685c",
+  "shadowRGB": "40,30,20",
+  "accent": "#f5b301",
+  "accentRGB": "245,179,1",
+  "accentHi": "#ffd65c",
+  "onAccent": "#151413",
+  "surf0": "#fcfaf4",
+  "surf1": "#f5f0e5",
+  "track": "#e3dccd",
+  "chip": "#efe8da",
+  "line": "#e6dfd1",
+  "gain": "#237a4b",
+  "gainRGB": "35,122,75",
+  "gainHi": "#7cc79c",
+  "loss": "#c9231a",
+  "lossRGB": "201,35,26",
+  "lossHi": "#f07a6c",
+  "field": [
+   "#e29a00",
+   "#f5b301",
+   "#ffd866"
+  ],
+  "fieldGlow": "#fff6d6",
+  "fieldDeep": "#a86d00",
+  "onField": "#151413",
+  "onFieldRGB": "21,20,19",
+  "cells": "90,60,0",
+  "cellsBg": [
+   "#f5b301",
+   "#c98a00",
+   "#5a3b00"
+  ],
+  "capGlow": "246,242,232",
+  "capField": [
+   "#151413",
+   "#151413",
+   "#9e170d",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffd65c",
+   "#ff9a8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#151413",
+  "capLight": [
+   "#151413",
+   "#151413",
+   "#c9231a",
+   "#237a4b"
+  ],
+  "capMarker": true,
+  "fieldCapMode": "blue"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [],
+ "broll": [],
+ "localShots": [
+  "PosterHook"
+ ],
+ "localFiles": [
+  "PosterHook"
+ ],
+ "background": null,
+ "novelty": [
+  {
+   "id": "poster-hook-editorial",
+   "kind": "shot",
+   "what": "3.5 s cinematic visual hook on the EDITORIAL poster: focus-pull serif word, words orbiting behind the subject matte, 2-frame white-on-black matte flash, silhouette + ribbon wrap with a giant serif word under the matte, tracking HUD with the story's figures, big mono number, finished poster"
+  }
+ ],
+ "signature": "PosterHook",
+ "camera": null,
+ "shots": [
+  {
+   "type": "PosterHook",
+   "in": null,
+   "props": {
+    "style": "editorial",
+    "subject": {
+     "src": "assets/photo-note-cutout.png",
+     "x": 480,
+     "y": 880,
+     "w": 860,
+     "rot": -5,
+     "h": 637
+    },
+    "head": [
+     "comes home in",
+     "RUPEES"
+    ],
+    "metaA": {
+     "value": 16.67,
+     "display": "+16.7%",
+     "basis": "Mint's hypothetical: 10 Google shares $240 → $280; (280−240)/240",
+     "example": true,
+     "sources": [
+      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a 16.67% gain in dollar terms')",
+      "computed here from the article's inputs: (280−240)/240 = 16.67%"
+     ]
+    },
+    "metaB": {
+     "value": 10.53,
+     "display": "+10.5%",
+     "basis": "Mint's hypothetical: ₹2,28,000 (10×$240×₹95) → ₹2,52,000 (10×$280×₹90); gain ₹24,000",
+     "example": true,
+     "sources": [
+      "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a gain of ₹24,000 (10.5%)')",
+      "computed here: 24,000/2,28,000 = 10.53%"
+     ]
+    },
+    "meta": {
+     "handle": "@rupeemechanics",
+     "date": "30 Oct 2026",
+     "tags": [
+      "Your US-stock gain",
+      "USD → INR"
+     ],
+     "ring": "IN $ %A:pctv% · IN ₹ %B:pctv% · "
+    },
+    "hook": {
+     "pull": {
+      "text": "Hold on,",
+      "x": 90,
+      "y": 690,
+      "w": 380
+     },
+     "orbit": {
+      "words": [
+       "your",
+       "dollar",
+       "gain",
+       "shrinks"
+      ],
+      "cx": 480,
+      "cy": 1060,
+      "rx": 470,
+      "ry": 130,
+      "tilt": -6,
+      "size": 70
+     },
+     "line": {
+      "small": "on the way",
+      "x": 560,
+      "y": 600,
+      "smallW": 420,
+      "big": "home?",
+      "bigX": 520,
+      "bigY": 680,
+      "bigW": 864
+     },
+     "ribbon": {
+      "w": 76,
+      "back": "M -80 560 C 260 520 520 640 500 820 C 480 980 300 1040 260 1180 C 220 1320 380 1580 640 1590 C 840 1600 1010 1500 1030 1360",
+      "front": "M 1030 1360 C 1050 1220 880 1150 680 1160 C 460 1170 220 1150 -100 1230"
+     },
+     "track": {
+      "box": [
+       0.43,
+       0.66,
+       0.2,
+       0.32
+      ],
+      "title": [
+       "tracking your",
+       "GAIN"
+      ],
+      "read": [
+       "USD [A:pctv]",
+       "INR [B:pctv]",
+       "[C:inr] → [D:inr]"
+      ],
+      "readAt": "left",
+      "titleAt": [
+       70,
+       262
+      ],
+      "zoom": 1.32,
+      "sy": 1050
+     },
+     "big": {
+      "text": "[B:pctv]",
+      "sub": "in rupees",
+      "x": 480,
+      "y": 780,
+      "subY": 935
+     }
+    },
+    "data": {
+     "A": {
+      "value": 16.67,
+      "display": "+16.7%",
+      "basis": "Mint's hypothetical: 10 Google shares $240 → $280; (280−240)/240",
+      "example": true,
+      "sources": [
+       "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a 16.67% gain in dollar terms')",
+       "computed here from the article's inputs: (280−240)/240 = 16.67%"
+      ]
+     },
+     "B": {
+      "value": 10.53,
+      "display": "+10.5%",
+      "basis": "Mint's hypothetical: ₹2,28,000 (10×$240×₹95) → ₹2,52,000 (10×$280×₹90); gain ₹24,000",
+      "example": true,
+      "sources": [
+       "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html ('a gain of ₹24,000 (10.5%)')",
+       "computed here: 24,000/2,28,000 = 10.53%"
+      ]
+     },
+     "C": {
+      "value": 95,
+      "display": "₹95 (spoken, v2)",
+      "example": true,
+      "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+      "sources": [
+       "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+       "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+      ]
+     },
+     "D": {
+      "value": 90,
+      "display": "₹90 (spoken, v2)",
+      "example": true,
+      "basis": "Mint's hypothetical inputs, quoted: 'if you buy 10 Google shares at $240 apiece when the exchange rate is ₹95 per dollar … rises to $280 and the rupee appreciates to ₹90 per dollar'",
+      "sources": [
+       "https://www.livemint.com/money/planning-to-invest-in-meta-spacex-or-nvidia-3-risks-indian-investors-must-know-before-buying-us-stocks-11793355293546.html (re-read by curl 2026-10-31)",
+       "news/inbox/us-stocks-3-risks screenshots 01–03 (same article — single source by nature: a hypothetical)"
+      ]
+     }
+    },
+    "kinetic": true
+   },
+   "at": {
+    "in": 0.0
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Nifty's *_falling*,",
+   "out": 1.752,
+   "words": [
+    {
+     "t": "Nifty's",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "falling,",
+     "k": "_",
+     "sp": false,
+     "at": 0.808
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 1.752,
+   "text": "so you're buying *US stocks*?",
+   "out": 4.095,
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 1.752
+    },
+    {
+     "t": "you're",
+     "k": "",
+     "sp": true,
+     "at": 1.945
+    },
+    {
+     "t": "buying",
+     "k": "",
+     "sp": true,
+     "at": 2.336
+    },
+    {
+     "t": "US",
+     "k": "a",
+     "sp": true,
+     "at": 2.794
+    },
+    {
+     "t": "stocks?",
+     "k": "a",
+     "sp": false,
+     "at": 2.987
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 4.095,
+   "text": "But your gain is in *dollars*.",
+   "out": 6.514,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 4.095
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 4.354
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 4.679
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 5.004
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 5.197
+    },
+    {
+     "t": "dollars.",
+     "k": "a",
+     "sp": false,
+     "at": 5.389
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 6.514,
+   "text": "Say you buy *10 Google shares*",
+   "out": 8.549,
+   "words": [
+    {
+     "t": "Say",
+     "k": "",
+     "sp": true,
+     "at": 6.514
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 6.772
+    },
+    {
+     "t": "buy",
+     "k": "",
+     "sp": true,
+     "at": 7.031
+    },
+    {
+     "t": "10",
+     "k": "a",
+     "sp": true,
+     "at": 7.29
+    },
+    {
+     "t": "Google",
+     "k": "a",
+     "sp": true,
+     "at": 7.483
+    },
+    {
+     "t": "shares",
+     "k": "a",
+     "sp": false,
+     "at": 7.941
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 8.549,
+   "text": "at $240,",
+   "out": 10.91,
+   "words": [
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 8.549
+    },
+    {
+     "t": "$240,",
+     "k": "",
+     "sp": false,
+     "at": 9.0
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 10.91,
+   "text": "with the dollar at",
+   "out": 12.345,
+   "words": [
+    {
+     "t": "with",
+     "k": "",
+     "sp": true,
+     "at": 10.91
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 11.235
+    },
+    {
+     "t": "dollar",
+     "k": "",
+     "sp": true,
+     "at": 11.494
+    },
+    {
+     "t": "at",
+     "k": "",
+     "sp": false,
+     "at": 11.952
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 12.345,
+   "text": "₹95.",
+   "out": 14.126,
+   "words": [
+    {
+     "t": "₹95.",
+     "k": "",
+     "sp": false,
+     "at": 12.345
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 14.126,
+   "text": "Google *^rises*",
+   "out": 15.125,
+   "words": [
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 14.126
+    },
+    {
+     "t": "rises",
+     "k": "^",
+     "sp": false,
+     "at": 14.584
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 15.125,
+   "text": "to $280.",
+   "out": 17.533,
+   "words": [
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 15.125
+    },
+    {
+     "t": "$280.",
+     "k": "",
+     "sp": false,
+     "at": 15.577
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 17.533,
+   "text": "But the rupee gets *stronger*,",
+   "out": 19.678,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 17.533
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 17.792
+    },
+    {
+     "t": "rupee",
+     "k": "",
+     "sp": true,
+     "at": 18.051
+    },
+    {
+     "t": "gets",
+     "k": "",
+     "sp": true,
+     "at": 18.443
+    },
+    {
+     "t": "stronger,",
+     "k": "a",
+     "sp": false,
+     "at": 18.768
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 19.678,
+   "text": "to ₹90 a dollar.",
+   "out": 21.775,
+   "words": [
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 19.678
+    },
+    {
+     "t": "₹90",
+     "k": "",
+     "sp": true,
+     "at": 19.871
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 20.787
+    },
+    {
+     "t": "dollar.",
+     "k": "",
+     "sp": false,
+     "at": 20.967
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 21.775,
+   "text": "So each dollar brings home *fewer* rupees.",
+   "out": 24.783,
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 21.775
+    },
+    {
+     "t": "each",
+     "k": "",
+     "sp": true,
+     "at": 21.967
+    },
+    {
+     "t": "dollar",
+     "k": "",
+     "sp": true,
+     "at": 22.293
+    },
+    {
+     "t": "brings",
+     "k": "",
+     "sp": true,
+     "at": 22.75
+    },
+    {
+     "t": "home",
+     "k": "",
+     "sp": true,
+     "at": 23.208
+    },
+    {
+     "t": "fewer",
+     "k": "a",
+     "sp": true,
+     "at": 23.534
+    },
+    {
+     "t": "rupees.",
+     "k": "",
+     "sp": false,
+     "at": 23.925
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 24.783,
+   "text": "Google did *well*,",
+   "out": 26.245,
+   "words": [
+    {
+     "t": "Google",
+     "k": "",
+     "sp": true,
+     "at": 24.783
+    },
+    {
+     "t": "did",
+     "k": "",
+     "sp": true,
+     "at": 25.241
+    },
+    {
+     "t": "well,",
+     "k": "a",
+     "sp": false,
+     "at": 25.5
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 26.245,
+   "text": "but your gain *_shrank* in rupees.",
+   "out": 28.913,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 26.245
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 26.504
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 26.829
+    },
+    {
+     "t": "shrank",
+     "k": "_",
+     "sp": true,
+     "at": 27.155
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 27.612
+    },
+    {
+     "t": "rupees.",
+     "k": "",
+     "sp": false,
+     "at": 27.805
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 28.913,
+   "text": "But smaller US stocks can have few *buyers*,",
+   "out": 32.018,
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 28.913
+    },
+    {
+     "t": "smaller",
+     "k": "",
+     "sp": true,
+     "at": 29.172
+    },
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 29.696
+    },
+    {
+     "t": "stocks",
+     "k": "",
+     "sp": true,
+     "at": 29.889
+    },
+    {
+     "t": "can",
+     "k": "",
+     "sp": true,
+     "at": 30.347
+    },
+    {
+     "t": "have",
+     "k": "",
+     "sp": true,
+     "at": 30.605
+    },
+    {
+     "t": "few",
+     "k": "",
+     "sp": true,
+     "at": 30.931
+    },
+    {
+     "t": "buyers,",
+     "k": "a",
+     "sp": false,
+     "at": 31.19
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 32.018,
+   "text": "so you get stuck selling *_cheap*.",
+   "out": 34.435,
+   "words": [
+    {
+     "t": "so",
+     "k": "",
+     "sp": true,
+     "at": 32.018
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 32.21
+    },
+    {
+     "t": "get",
+     "k": "",
+     "sp": true,
+     "at": 32.469
+    },
+    {
+     "t": "stuck",
+     "k": "",
+     "sp": true,
+     "at": 32.728
+    },
+    {
+     "t": "selling",
+     "k": "",
+     "sp": true,
+     "at": 33.12
+    },
+    {
+     "t": "cheap.",
+     "k": "_",
+     "sp": false,
+     "at": 33.644
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 34.435,
+   "text": "Sell within *two years*,",
+   "out": 36.289,
+   "words": [
+    {
+     "t": "Sell",
+     "k": "",
+     "sp": true,
+     "at": 34.435
+    },
+    {
+     "t": "within",
+     "k": "",
+     "sp": true,
+     "at": 34.761
+    },
+    {
+     "t": "two",
+     "k": "a",
+     "sp": true,
+     "at": 35.218
+    },
+    {
+     "t": "years,",
+     "k": "a",
+     "sp": false,
+     "at": 35.477
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 36.289,
+   "text": "and India taxes the gain like your *salary*.",
+   "out": 39.624,
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 36.289
+    },
+    {
+     "t": "India",
+     "k": "",
+     "sp": true,
+     "at": 36.548
+    },
+    {
+     "t": "taxes",
+     "k": "",
+     "sp": true,
+     "at": 36.939
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 37.331
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 37.59
+    },
+    {
+     "t": "like",
+     "k": "",
+     "sp": true,
+     "at": 37.915
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 38.241
+    },
+    {
+     "t": "salary.",
+     "k": "a",
+     "sp": false,
+     "at": 38.566
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 39.624,
+   "text": "You left the Nifty for *dollars*,",
+   "out": 42.111,
+   "words": [
+    {
+     "t": "You",
+     "k": "",
+     "sp": true,
+     "at": 39.624
+    },
+    {
+     "t": "left",
+     "k": "",
+     "sp": true,
+     "at": 39.883
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 40.208
+    },
+    {
+     "t": "Nifty",
+     "k": "",
+     "sp": true,
+     "at": 40.467
+    },
+    {
+     "t": "for",
+     "k": "",
+     "sp": true,
+     "at": 40.858
+    },
+    {
+     "t": "dollars,",
+     "k": "a",
+     "sp": false,
+     "at": 41.117
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 42.111,
+   "text": "but your gain comes home in *rupees*.",
+   "out": 44.988,
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 42.111
+    },
+    {
+     "t": "your",
+     "k": "",
+     "sp": true,
+     "at": 42.37
+    },
+    {
+     "t": "gain",
+     "k": "",
+     "sp": true,
+     "at": 42.696
+    },
+    {
+     "t": "comes",
+     "k": "",
+     "sp": true,
+     "at": 43.021
+    },
+    {
+     "t": "home",
+     "k": "",
+     "sp": true,
+     "at": 43.412
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 43.738
+    },
+    {
+     "t": "rupees.",
+     "k": "a",
+     "sp": false,
+     "at": 43.93
+    }
+   ],
+   "style": "posterMute"
+  },
+  {
+   "in": 44.988,
+   "text": "Send this to a friend buying *US stocks*.",
+   "out": 47.823,
+   "words": [
+    {
+     "t": "Send",
+     "k": "",
+     "sp": true,
+     "at": 44.988
+    },
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 45.313
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 45.639
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 45.831
+    },
+    {
+     "t": "friend",
+     "k": "",
+     "sp": true,
+     "at": 46.011
+    },
+    {
+     "t": "buying",
+     "k": "",
+     "sp": true,
+     "at": 46.469
+    },
+    {
+     "t": "US",
+     "k": "a",
+     "sp": true,
+     "at": 46.927
+    },
+    {
+     "t": "stocks.",
+     "k": "a",
+     "sp": false,
+     "at": 47.12
+    }
+   ],
+   "style": "posterMute"
+  }
+ ]
+}

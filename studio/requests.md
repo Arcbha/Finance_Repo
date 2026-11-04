@@ -13,6 +13,12 @@ Format:
 ```
 
 ## Open
+### 2026-11-04 · engine · SubjectMatte (subject cut-out as a z-layer: flash, orbit-behind, ribbon-wrap, tracking HUD)
+- Needed by: none yet (editor note on ig-DfSrDF-Riau: combine these effects with the 3 poster frames as the visual hook)
+- Stand-in used: PhotoHero with text under a duotone photo
+- What it should do: one alpha cut-out of the subject (engine/assets.py cutout step, shared with PosterHook) usable as (1) flat-fill silhouette flash, 1 frame, white on black/navy, hard cut between grounds; (2) occluder so text and a ribbon path can pass BEHIND the head/torso and in FRONT elsewhere (per-segment z); (3) orbiting words on an ellipse that flip behind the mask; (4) TrackBox: corner brackets + mono readout following a face point. Spec: `references/cards/ig-DfSrDF-Riau/motion/spec.md` beats A and B.
+- Evidence: 1 card (ig-DfSrDF-Riau)
+
 ### 2026-11-03 · shot · PosterHook (5-style poster opening: bold / minimal / brutalist / cinematic / editorial)
 - Needed by: none yet (editor note on ig-DeUeBaQiYEl: use these styles as the opening hook frames)
 - Stand-in used: PhotoHero + OpeningFigure
