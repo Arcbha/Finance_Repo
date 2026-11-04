@@ -1,0 +1,55 @@
+{
+ "slug": "alphabet-q3-cash-burn-open",
+ "assets": [
+  {
+   "file": "photo-burn.jpg",
+   "kind": "photo",
+   "id": "burn",
+   "width": 3648,
+   "height": 5472,
+   "phash": "20109032b0b0b2b9",
+   "source_url": "https://images.unsplash.com/photo-1554768804-4300c5b7bb72",
+   "page_url": "https://images.unsplash.com/photo-1554768804-4300c5b7bb72",
+   "origin": "direct: https://images.unsplash.com/photo-1554768804-4300c5b7bb72",
+   "licence": "press / editorial use — check the source page",
+   "author": "",
+   "cutout": "photo-burn-cutout.png",
+   "mask": "photo-burn-mask.png",
+   "launch": "photo-burn-launch.png",
+   "trim": [
+    394,
+    349,
+    992,
+    1512
+   ],
+   "launch_pad": 162,
+   "sha256": "083b938dbd66fa3cc1868c184ca55e448865152eadb9c380f3b4487156eb42a3",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-burn-cutout.png",
+   "kind": "photo-cutout",
+   "id": "burn",
+   "derived_from": "photo-burn.jpg",
+   "sha256": "3d18ea955f50d4dd13fed77f885400d9125a36b21658edb9423c158c66e83ca7",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-burn-mask.png",
+   "kind": "photo-mask",
+   "id": "burn",
+   "derived_from": "photo-burn.jpg",
+   "sha256": "32add648a36e508150a0c69059100b7353a5f7c2aca43749f75ec0d22c996750",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  },
+  {
+   "file": "photo-burn-launch.png",
+   "kind": "photo-launch",
+   "id": "burn",
+   "derived_from": "photo-burn.jpg",
+   "sha256": "18521983ae1a033b0ce0aa377eeb92a5a79842b77041fde5f15e8de8dac452ca",
+   "fetched": "2026-11-03T13:33:58+00:00"
+  }
+ ],
+ "failed": []
+}

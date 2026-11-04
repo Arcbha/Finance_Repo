@@ -1,0 +1,850 @@
+{
+  "source": "estimate",
+  "scriptHash": "ff34af91b33c",
+  "voiceOffset": 0.35,
+  "voiceEnd": 47.523,
+  "duration": 49.723,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 3.975
+    },
+    {
+      "id": "context",
+      "start": 3.975,
+      "end": 6.394
+    },
+    {
+      "id": "proof",
+      "start": 6.394,
+      "end": 28.793
+    },
+    {
+      "id": "turn",
+      "start": 28.793,
+      "end": 39.504
+    },
+    {
+      "id": "sowhat",
+      "start": 39.504,
+      "end": 44.868
+    },
+    {
+      "id": "end",
+      "start": 44.868,
+      "end": 49.723
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Nifty's *_falling*,",
+      "start": 0.35,
+      "end": 1.375
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "so you're buying *US stocks*?",
+      "start": 1.752,
+      "end": 3.39
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "But your gain is in *dollars*.",
+      "start": 4.095,
+      "end": 5.851
+    },
+    {
+      "index": 3,
+      "beat": "proof",
+      "text": "Say you buy *10 Google shares*",
+      "start": 6.514,
+      "end": 8.344
+    },
+    {
+      "index": 4,
+      "beat": "proof",
+      "text": "at $240,",
+      "start": 8.549,
+      "end": 10.483
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "with the dollar at",
+      "start": 10.91,
+      "end": 12.122
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "₹95.",
+      "start": 12.345,
+      "end": 13.471
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "Google *^rises*",
+      "start": 14.126,
+      "end": 14.928
+    },
+    {
+      "index": 8,
+      "beat": "proof",
+      "text": "to $280.",
+      "start": 15.125,
+      "end": 17.02
+    },
+    {
+      "index": 9,
+      "beat": "proof",
+      "text": "But the rupee gets *stronger*,",
+      "start": 17.533,
+      "end": 19.393
+    },
+    {
+      "index": 10,
+      "beat": "proof",
+      "text": "to ₹90 a dollar.",
+      "start": 19.678,
+      "end": 21.37
+    },
+    {
+      "index": 11,
+      "beat": "proof",
+      "text": "So each dollar brings home *fewer* rupees.",
+      "start": 21.775,
+      "end": 24.328
+    },
+    {
+      "index": 12,
+      "beat": "proof",
+      "text": "Google did *well*,",
+      "start": 24.783,
+      "end": 25.892
+    },
+    {
+      "index": 13,
+      "beat": "proof",
+      "text": "but your gain *_shrank* in rupees.",
+      "start": 26.245,
+      "end": 28.208
+    },
+    {
+      "index": 14,
+      "beat": "turn",
+      "text": "But smaller US stocks can have few *buyers*,",
+      "start": 28.913,
+      "end": 31.698
+    },
+    {
+      "index": 15,
+      "beat": "turn",
+      "text": "so you get stuck selling *_cheap*.",
+      "start": 32.018,
+      "end": 33.988
+    },
+    {
+      "index": 16,
+      "beat": "turn",
+      "text": "Sell within *two years*,",
+      "start": 34.435,
+      "end": 35.928
+    },
+    {
+      "index": 17,
+      "beat": "turn",
+      "text": "and India taxes the gain like your *salary*.",
+      "start": 36.289,
+      "end": 38.969
+    },
+    {
+      "index": 18,
+      "beat": "sowhat",
+      "text": "You left the Nifty for *dollars*,",
+      "start": 39.624,
+      "end": 41.684
+    },
+    {
+      "index": 19,
+      "beat": "sowhat",
+      "text": "but your gain comes home in *rupees*.",
+      "start": 42.111,
+      "end": 44.333
+    },
+    {
+      "index": 20,
+      "beat": "end",
+      "text": "Send this to a friend buying *US stocks*.",
+      "start": 44.988,
+      "end": 47.523
+    }
+  ],
+  "words": [
+    {
+      "text": "Nifty's",
+      "start": 0.35,
+      "end": 0.753,
+      "clause": 0
+    },
+    {
+      "text": "falling,",
+      "start": 0.808,
+      "end": 1.375,
+      "clause": 0
+    },
+    {
+      "text": "so",
+      "start": 1.752,
+      "end": 1.922,
+      "clause": 1
+    },
+    {
+      "text": "you're",
+      "start": 1.945,
+      "end": 2.289,
+      "clause": 1
+    },
+    {
+      "text": "buying",
+      "start": 2.336,
+      "end": 2.739,
+      "clause": 1
+    },
+    {
+      "text": "US",
+      "start": 2.794,
+      "end": 2.964,
+      "clause": 1
+    },
+    {
+      "text": "stocks?",
+      "start": 2.987,
+      "end": 3.39,
+      "clause": 1
+    },
+    {
+      "text": "But",
+      "start": 4.095,
+      "end": 4.323,
+      "clause": 2
+    },
+    {
+      "text": "your",
+      "start": 4.354,
+      "end": 4.64,
+      "clause": 2
+    },
+    {
+      "text": "gain",
+      "start": 4.679,
+      "end": 4.965,
+      "clause": 2
+    },
+    {
+      "text": "is",
+      "start": 5.004,
+      "end": 5.174,
+      "clause": 2
+    },
+    {
+      "text": "in",
+      "start": 5.197,
+      "end": 5.366,
+      "clause": 2
+    },
+    {
+      "text": "dollars.",
+      "start": 5.389,
+      "end": 5.851,
+      "clause": 2
+    },
+    {
+      "text": "Say",
+      "start": 6.514,
+      "end": 6.741,
+      "clause": 3
+    },
+    {
+      "text": "you",
+      "start": 6.772,
+      "end": 7,
+      "clause": 3
+    },
+    {
+      "text": "buy",
+      "start": 7.031,
+      "end": 7.259,
+      "clause": 3
+    },
+    {
+      "text": "10",
+      "start": 7.29,
+      "end": 7.46,
+      "clause": 3
+    },
+    {
+      "text": "Google",
+      "start": 7.483,
+      "end": 7.886,
+      "clause": 3
+    },
+    {
+      "text": "shares",
+      "start": 7.941,
+      "end": 8.344,
+      "clause": 3
+    },
+    {
+      "text": "at",
+      "start": 8.549,
+      "end": 8.718,
+      "clause": 4
+    },
+    {
+      "text": "two",
+      "start": 8.741,
+      "end": 8.969,
+      "clause": 4
+    },
+    {
+      "text": "hundred",
+      "start": 9,
+      "end": 9.462,
+      "clause": 4
+    },
+    {
+      "text": "forty",
+      "start": 9.524,
+      "end": 9.869,
+      "clause": 4
+    },
+    {
+      "text": "dollars,",
+      "start": 9.916,
+      "end": 10.483,
+      "clause": 4
+    },
+    {
+      "text": "with",
+      "start": 10.91,
+      "end": 11.196,
+      "clause": 5
+    },
+    {
+      "text": "the",
+      "start": 11.235,
+      "end": 11.463,
+      "clause": 5
+    },
+    {
+      "text": "dollar",
+      "start": 11.494,
+      "end": 11.897,
+      "clause": 5
+    },
+    {
+      "text": "at",
+      "start": 11.952,
+      "end": 12.122,
+      "clause": 5
+    },
+    {
+      "text": "ninety-five",
+      "start": 12.345,
+      "end": 12.981,
+      "clause": 6
+    },
+    {
+      "text": "rupees.",
+      "start": 13.068,
+      "end": 13.471,
+      "clause": 6
+    },
+    {
+      "text": "Google",
+      "start": 14.126,
+      "end": 14.529,
+      "clause": 7
+    },
+    {
+      "text": "rises",
+      "start": 14.584,
+      "end": 14.928,
+      "clause": 7
+    },
+    {
+      "text": "to",
+      "start": 15.125,
+      "end": 15.295,
+      "clause": 8
+    },
+    {
+      "text": "two",
+      "start": 15.318,
+      "end": 15.546,
+      "clause": 8
+    },
+    {
+      "text": "hundred",
+      "start": 15.577,
+      "end": 16.038,
+      "clause": 8
+    },
+    {
+      "text": "eighty",
+      "start": 16.101,
+      "end": 16.504,
+      "clause": 8
+    },
+    {
+      "text": "dollars.",
+      "start": 16.559,
+      "end": 17.02,
+      "clause": 8
+    },
+    {
+      "text": "But",
+      "start": 17.533,
+      "end": 17.761,
+      "clause": 9
+    },
+    {
+      "text": "the",
+      "start": 17.792,
+      "end": 18.02,
+      "clause": 9
+    },
+    {
+      "text": "rupee",
+      "start": 18.051,
+      "end": 18.396,
+      "clause": 9
+    },
+    {
+      "text": "gets",
+      "start": 18.443,
+      "end": 18.729,
+      "clause": 9
+    },
+    {
+      "text": "stronger,",
+      "start": 18.768,
+      "end": 19.393,
+      "clause": 9
+    },
+    {
+      "text": "to",
+      "start": 19.678,
+      "end": 19.848,
+      "clause": 10
+    },
+    {
+      "text": "ninety",
+      "start": 19.871,
+      "end": 20.274,
+      "clause": 10
+    },
+    {
+      "text": "rupees",
+      "start": 20.329,
+      "end": 20.732,
+      "clause": 10
+    },
+    {
+      "text": "a",
+      "start": 20.787,
+      "end": 20.945,
+      "clause": 10
+    },
+    {
+      "text": "dollar.",
+      "start": 20.967,
+      "end": 21.37,
+      "clause": 10
+    },
+    {
+      "text": "So",
+      "start": 21.775,
+      "end": 21.944,
+      "clause": 11
+    },
+    {
+      "text": "each",
+      "start": 21.967,
+      "end": 22.254,
+      "clause": 11
+    },
+    {
+      "text": "dollar",
+      "start": 22.293,
+      "end": 22.695,
+      "clause": 11
+    },
+    {
+      "text": "brings",
+      "start": 22.75,
+      "end": 23.153,
+      "clause": 11
+    },
+    {
+      "text": "home",
+      "start": 23.208,
+      "end": 23.495,
+      "clause": 11
+    },
+    {
+      "text": "fewer",
+      "start": 23.534,
+      "end": 23.878,
+      "clause": 11
+    },
+    {
+      "text": "rupees.",
+      "start": 23.925,
+      "end": 24.328,
+      "clause": 11
+    },
+    {
+      "text": "Google",
+      "start": 24.783,
+      "end": 25.186,
+      "clause": 12
+    },
+    {
+      "text": "did",
+      "start": 25.241,
+      "end": 25.469,
+      "clause": 12
+    },
+    {
+      "text": "well,",
+      "start": 25.5,
+      "end": 25.892,
+      "clause": 12
+    },
+    {
+      "text": "but",
+      "start": 26.245,
+      "end": 26.473,
+      "clause": 13
+    },
+    {
+      "text": "your",
+      "start": 26.504,
+      "end": 26.79,
+      "clause": 13
+    },
+    {
+      "text": "gain",
+      "start": 26.829,
+      "end": 27.115,
+      "clause": 13
+    },
+    {
+      "text": "shrank",
+      "start": 27.155,
+      "end": 27.557,
+      "clause": 13
+    },
+    {
+      "text": "in",
+      "start": 27.612,
+      "end": 27.782,
+      "clause": 13
+    },
+    {
+      "text": "rupees.",
+      "start": 27.805,
+      "end": 28.208,
+      "clause": 13
+    },
+    {
+      "text": "But",
+      "start": 28.913,
+      "end": 29.141,
+      "clause": 14
+    },
+    {
+      "text": "smaller",
+      "start": 29.172,
+      "end": 29.633,
+      "clause": 14
+    },
+    {
+      "text": "US",
+      "start": 29.696,
+      "end": 29.866,
+      "clause": 14
+    },
+    {
+      "text": "stocks",
+      "start": 29.889,
+      "end": 30.292,
+      "clause": 14
+    },
+    {
+      "text": "can",
+      "start": 30.347,
+      "end": 30.574,
+      "clause": 14
+    },
+    {
+      "text": "have",
+      "start": 30.605,
+      "end": 30.892,
+      "clause": 14
+    },
+    {
+      "text": "few",
+      "start": 30.931,
+      "end": 31.159,
+      "clause": 14
+    },
+    {
+      "text": "buyers,",
+      "start": 31.19,
+      "end": 31.698,
+      "clause": 14
+    },
+    {
+      "text": "so",
+      "start": 32.018,
+      "end": 32.187,
+      "clause": 15
+    },
+    {
+      "text": "you",
+      "start": 32.21,
+      "end": 32.438,
+      "clause": 15
+    },
+    {
+      "text": "get",
+      "start": 32.469,
+      "end": 32.697,
+      "clause": 15
+    },
+    {
+      "text": "stuck",
+      "start": 32.728,
+      "end": 33.073,
+      "clause": 15
+    },
+    {
+      "text": "selling",
+      "start": 33.12,
+      "end": 33.581,
+      "clause": 15
+    },
+    {
+      "text": "cheap.",
+      "start": 33.644,
+      "end": 33.988,
+      "clause": 15
+    },
+    {
+      "text": "Sell",
+      "start": 34.435,
+      "end": 34.722,
+      "clause": 16
+    },
+    {
+      "text": "within",
+      "start": 34.761,
+      "end": 35.164,
+      "clause": 16
+    },
+    {
+      "text": "two",
+      "start": 35.218,
+      "end": 35.446,
+      "clause": 16
+    },
+    {
+      "text": "years,",
+      "start": 35.477,
+      "end": 35.928,
+      "clause": 16
+    },
+    {
+      "text": "and",
+      "start": 36.289,
+      "end": 36.517,
+      "clause": 17
+    },
+    {
+      "text": "India",
+      "start": 36.548,
+      "end": 36.893,
+      "clause": 17
+    },
+    {
+      "text": "taxes",
+      "start": 36.939,
+      "end": 37.284,
+      "clause": 17
+    },
+    {
+      "text": "the",
+      "start": 37.331,
+      "end": 37.559,
+      "clause": 17
+    },
+    {
+      "text": "gain",
+      "start": 37.59,
+      "end": 37.876,
+      "clause": 17
+    },
+    {
+      "text": "like",
+      "start": 37.915,
+      "end": 38.201,
+      "clause": 17
+    },
+    {
+      "text": "your",
+      "start": 38.241,
+      "end": 38.527,
+      "clause": 17
+    },
+    {
+      "text": "salary.",
+      "start": 38.566,
+      "end": 38.969,
+      "clause": 17
+    },
+    {
+      "text": "You",
+      "start": 39.624,
+      "end": 39.852,
+      "clause": 18
+    },
+    {
+      "text": "left",
+      "start": 39.883,
+      "end": 40.169,
+      "clause": 18
+    },
+    {
+      "text": "the",
+      "start": 40.208,
+      "end": 40.436,
+      "clause": 18
+    },
+    {
+      "text": "Nifty",
+      "start": 40.467,
+      "end": 40.811,
+      "clause": 18
+    },
+    {
+      "text": "for",
+      "start": 40.858,
+      "end": 41.086,
+      "clause": 18
+    },
+    {
+      "text": "dollars,",
+      "start": 41.117,
+      "end": 41.684,
+      "clause": 18
+    },
+    {
+      "text": "but",
+      "start": 42.111,
+      "end": 42.339,
+      "clause": 19
+    },
+    {
+      "text": "your",
+      "start": 42.37,
+      "end": 42.657,
+      "clause": 19
+    },
+    {
+      "text": "gain",
+      "start": 42.696,
+      "end": 42.982,
+      "clause": 19
+    },
+    {
+      "text": "comes",
+      "start": 43.021,
+      "end": 43.365,
+      "clause": 19
+    },
+    {
+      "text": "home",
+      "start": 43.412,
+      "end": 43.699,
+      "clause": 19
+    },
+    {
+      "text": "in",
+      "start": 43.738,
+      "end": 43.907,
+      "clause": 19
+    },
+    {
+      "text": "rupees.",
+      "start": 43.93,
+      "end": 44.333,
+      "clause": 19
+    },
+    {
+      "text": "Send",
+      "start": 44.988,
+      "end": 45.274,
+      "clause": 20
+    },
+    {
+      "text": "this",
+      "start": 45.313,
+      "end": 45.6,
+      "clause": 20
+    },
+    {
+      "text": "to",
+      "start": 45.639,
+      "end": 45.808,
+      "clause": 20
+    },
+    {
+      "text": "a",
+      "start": 45.831,
+      "end": 45.99,
+      "clause": 20
+    },
+    {
+      "text": "friend",
+      "start": 46.011,
+      "end": 46.414,
+      "clause": 20
+    },
+    {
+      "text": "buying",
+      "start": 46.469,
+      "end": 46.872,
+      "clause": 20
+    },
+    {
+      "text": "US",
+      "start": 46.927,
+      "end": 47.097,
+      "clause": 20
+    },
+    {
+      "text": "stocks.",
+      "start": 47.12,
+      "end": 47.523,
+      "clause": 20
+    }
+  ]
+}

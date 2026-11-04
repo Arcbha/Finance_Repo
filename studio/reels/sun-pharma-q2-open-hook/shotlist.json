@@ -1,0 +1,191 @@
+{
+ "slug": "sun-pharma-q2-open-hook",
+ "theme": "launch",
+ "opener": {
+  "style": "bold",
+  "parent": "sun-pharma-q2",
+  "why": "a paradox in numbers: profit -36 % yet the shares rose",
+  "hook": true,
+  "poster": "sun-pharma-q2-open"
+ },
+ "duration": 3.5,
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "posterMute"
+  ]
+ },
+ "signature": "PosterHook",
+ "novelty": [
+  {
+   "id": "poster-hook-bold",
+   "kind": "shot",
+   "what": "3.5 s cinematic visual hook on the BOLD poster: focus-pull serif word, words orbiting behind the subject matte, 2-frame white-on-black matte flash, silhouette + ribbon wrap with a giant serif word under the matte, tracking HUD with the story's figures, big mono number, finished poster"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    0.0,
+    1.6
+   ],
+   "reel": "PosterHook",
+   "what": "focus-pull word, opening flash decay 100/65/10 %, words orbit behind the subject"
+  },
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    1.53,
+    2.93
+   ],
+   "reel": "PosterHook",
+   "what": "matte flash cut, ribbon wrap 0.27 s bez(.25,.1,.25,1) + front band bez(.4,0,.2,1), giant serif word under the matte"
+  },
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    2.93,
+    4.6
+   ],
+   "reel": "PosterHook",
+   "what": "navy matte flash, tracking HUD (brackets, crosshairs, mono readout, typed title with block cursor), colour return with big mono number"
+  }
+ ],
+ "shots": [
+  {
+   "type": "PosterHook",
+   "props": {
+    "style": "bold",
+    "subject": {
+     "src": "assets/photo-bottle-cutout.png",
+     "x": 490,
+     "y": 455,
+     "w": 520,
+     "label": {
+      "top": 0.4,
+      "left": 0.12,
+      "width": 0.76,
+      "lines": [
+       [
+        "Net profit",
+        46,
+        800
+       ],
+       [
+        "Q2 FY27 · consolidated",
+        20,
+        600,
+        0.08
+       ]
+      ]
+     },
+     "h": 869
+    },
+    "head": [
+     "SHARES",
+     "UP."
+    ],
+    "fig": "figures:net_profit",
+    "metaA": "prices:SUNPHARMA",
+    "meta": {
+     "handle": "@rupeemechanics",
+     "figLabel": "vs Q2 FY26",
+     "date": "",
+     "block": [
+      "Sun Pharma",
+      "Q2 FY27",
+      "30 Oct 2026"
+     ],
+     "tags": [
+      "NSE: SUNPHARMA %A%"
+     ]
+    },
+    "hook": {
+     "pull": {
+      "text": "Wait,",
+      "x": 80,
+      "y": 300,
+      "w": 300
+     },
+     "orbit": {
+      "words": [
+       "profit",
+       "fell,",
+       "so",
+       "why"
+      ],
+      "cx": 490,
+      "cy": 640,
+      "rx": 410,
+      "ry": 110,
+      "tilt": -8,
+      "size": 66
+     },
+     "line": {
+      "small": "why did shares",
+      "x": -145,
+      "y": -122,
+      "smallW": 635,
+      "big": "rise?",
+      "bigX": 490,
+      "bigY": 67,
+      "bigW": 1168,
+      "cam": [
+       0.74,
+       490,
+       1324,
+       540,
+       1450
+      ]
+     },
+     "ribbon": {
+      "w": 100,
+      "back": "M -60 330 C 240 300 260 600 160 720 C 90 810 300 880 520 860 C 760 840 980 880 980 1000",
+      "front": "M 980 1000 C 980 1100 720 1110 500 1130 C 280 1150 120 1170 -100 1140"
+     },
+     "track": {
+      "box": [
+       0.5,
+       0.46,
+       0.66,
+       0.2
+      ],
+      "title": [
+       "tracking the",
+       "PROFIT"
+      ],
+      "read": [
+       "NET PROFIT [A:pct1]",
+       "REVENUE [B:pct1]",
+       "NSE SUNPHARMA [C:pct1]"
+      ],
+      "readAt": "below",
+      "titleAt": [
+       70,
+       262
+      ],
+      "zoom": 1.3,
+      "sy": 1000
+     },
+     "big": {
+      "text": "[A:pct0]",
+      "sub": "net profit",
+      "x": 490,
+      "y": 300,
+      "subY": 508
+     }
+    },
+    "data": {
+     "A": "figures:net_profit",
+     "B": "figures:revenue",
+     "C": "prices:SUNPHARMA"
+    },
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0"
+   }
+  }
+ ]
+}
