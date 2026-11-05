@@ -64,7 +64,7 @@ SCAN = """() => {
     const f = parseFloat(s.filter.replace(/.*blur\\(([\\d.]+)px\\).*/, '$1')) || 0;
     if (f > 2) continue;                       // mid focus-pull: not a resting frame
     // words this element puts on screen (T23 word budget): ≥ 2-letter words and figures; a bare tick ("J", "2004", "₹6") counts 0
-    const n = (!/[A-Za-z]{2}/.test(own) && own.length <= 4) ? 0 : own.split(/\s+/).filter(w => /[A-Za-z]{2}/.test(w) || /\d/.test(w)).length;
+    const n = (!/[A-Za-z]{2}/.test(own) && own.length <= 4) ? 0 : own.split(/\\s+/).filter(w => /[A-Za-z]{2}/.test(w) || /\\d/.test(w)).length;
     out.push({ t: own.slice(0, 40), n, fam: s.fontFamily, w: +s.fontWeight, px: +(parseFloat(s.fontSize) * k).toFixed(1), o: +o.toFixed(2), cap: !!el.closest('#play,#caps'),
       x0: Math.round(r.left), x1: Math.round(r.right), y0: Math.round(r.top), y1: Math.round(r.bottom) });
   }
@@ -497,6 +497,12 @@ def audit(slug, video=None):
     src_hits = ([f"on screen: {', '.join(seen)}"] if seen else []) + source_guard.timeline_hits(tl["slug"], st)
     check("Source never shown", not src_hits, " · ".join(src_hits[:3]) or f"none of {st['names'] + st['domains']} on screen or in props",
           "the reel never names or shows its news source — publication, site, byline, headline crops (T36)")
+    # the opening hook's words all have a job (editor 2026-11-05, T41–T42): run engine/hook_check.py when an opener is declared
+    if json.loads((reel / "shotlist.json").read_text()).get("opener"):
+        import hook_check
+        hres = hook_check.check(tl["slug"])
+        check("Hook text has purpose", hres["pass"], hook_check.line(hres),
+              "the company on screen by 1.0 s; every hook word declared in opener.texts with a purpose (company · figure · tension · payoff · context) (T41–T42)")
     check("One number, one place", not dupes, f"{len(dupes)} repeat(s)" + (f", first {dupes[0][0]:.1f}s: hero {dupes[0][1]!r} + caption {re.sub(r'[*_^]', '', dupes[0][2])!r}" if dupes else " · no caption repeats an on-screen hero figure"),
           "while a hero figure shows, the caption continues after it (V10)")
 
