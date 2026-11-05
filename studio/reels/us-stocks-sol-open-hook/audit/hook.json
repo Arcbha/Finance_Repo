@@ -1,0 +1,88 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.1,
+ "declared": [
+  {
+   "beat": "0.0 focus-pull",
+   "text": "US stocks",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.0 pull tag",
+   "text": "NASDAQ · NYSE",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.4 orbit",
+   "text": "your dollar gain",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.1 ribbon + giant serif",
+   "text": "shrinks on the way home",
+   "purpose": "tension"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "SAME TRADE",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "USD +16.7%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "INR +10.5%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "₹95 → ₹90 PER $",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.75 HUD title",
+   "text": "the rupee got STRONGER",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "+10.5%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "what you keep in ₹",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.87 poster headline",
+   "text": "Your US-stock gain comes home in RUPEES",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.87 poster stamp",
+   "text": "IN $ +16.7% · IN ₹ +10.5% ·",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "USD → INR",
+   "purpose": "context"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "30 Oct 2026",
+   "purpose": "context"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "@rupeemechanics",
+   "purpose": "context"
+  }
+ ],
+ "window_s": 3.5
+}

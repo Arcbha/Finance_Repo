@@ -16,7 +16,9 @@
 //                line:{small,big,x,y,bigY,bigW}, track:{box:[fx,fy,fw,fh], title:[serif, heavy], read:[...], readAt, titleAt:[x,y], zoom},
 //                big:{text, sub, x, y}}
 //   data        {A,B,C,D: figures:/prices: refs} used in hook strings as [A:fmt] (fmt pct0|pct1|pctv|usdB|val|num|inr)
-// Every figure on screen is computed from prices.json; never typed.
+//   hook.pull.tag  a small ticker line under the company word (T41: the company is on screen by 1.0 s)
+// Every word on screen is declared in shotlist.opener.texts with its job in the story (T41-T42; engine/hook_check.py);
+// no decorative readouts. Every figure on screen is computed from prices.json; never typed.
 'use strict';
 (() => {
   const { P, eOut, eIO, lerp, clamp, css, esc } = E;
@@ -30,6 +32,8 @@
   const fmtVal = (r, f) => {
     if (r == null) return '';
     const p = pctOf(r);
+    if (f === 'absusdB') return `$${Math.abs(r.value).toFixed(1)}B`;
+    if (f === 'abs0' || f === 'abs1') return Math.abs(p).toFixed(+f.slice(3)) + '%';
     if (f === 'usdB') return `${r.value < 0 ? MINUS : ''}$${Math.abs(r.value).toFixed(1)}B`;
     if (f === 'val') return E.figText(r);
     if (f === 'num') return String(+r.value);
@@ -97,7 +101,7 @@
       ground = E.el(`<div class="abs" style="left:-80px;top:-80px;width:1240px;height:2080px;background:#DCDCDC"></div>`);
       glow = E.el(`<div class="abs" style="left:-80px;top:-80px;width:1240px;height:2080px;background:radial-gradient(70% 45% at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),radial-gradient(90% 60% at 60% 90%,rgba(0,0,0,.10),rgba(0,0,0,0) 70%)"></div>`);
       stage.append(ground, glow);
-      extra.head = word(p.head.map(esc).join('<br>'), { x: 70, y: 300, font: 'Inter,sans-serif', wt: 900, size: 170, lh: .84, ls: -.055, col: '#FBF9F3', fit: 648 });
+      extra.head = word(p.head.map(esc).join('<br> '), { x: 70, y: 300, font: 'Inter,sans-serif', wt: 900, size: 170, lh: .84, ls: -.055, col: '#FBF9F3', fit: 648 });
       extra.fig = word(esc(fill(p.head2 || '%FIG%', p)), { x: 62, y: 1160, font: 'Inter,sans-serif', wt: 900, size: 330, lh: .8, ls: -.06, col: '#0c0c0c', fit: 900, asset: 'giant-figure', origin: '50% 60%' });
     }
     function buildCinematic() {
@@ -192,17 +196,18 @@
         // 1) the focus-pull word (serif)
         PW.pull = word(esc(h.pull.text), { x: h.pull.x, y: h.pull.y, font: SERIF, italic: true, size: 150, lh: 1, col: pal.pull, fit: h.pull.w || 300, asset: 'pull-word', free: true, origin: '0 50%' });
         front.append(PW.pull);
+        if (h.pull.tag) { PW.tag = E.el(`<div class="abs" data-asset="pull-tag" style="left:${h.pull.x + 6}px;top:0;font:700 24px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:${pal.pull};opacity:0">${esc(hfill(h.pull.tag, p))}</div>`); front.append(PW.tag) }
         // 2) orbit words: a front copy (over the subject) and a back copy (under the matte)
         const O = h.orbit;
         O.words.forEach((w, i) => {
-          const mkw = () => E.el(`<div class="abs" data-asset="orbit-word" style="left:0;top:0;font:900 ${O.size || 64}px Inter,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:${pal.word};opacity:0;transform-origin:50% 50%">${esc(w)}</div>`);
+          const mkw = () => E.el(`<div class="abs" data-asset="orbit-word" style="left:0;top:0;font:900 ${O.size || 64}px Inter,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:${pal.word};opacity:0;transform-origin:50% 50%">${esc(hfill(w, p))}</div>`);
           const f = mkw(), b = mkw(); front.append(f); back.append(b); orb.push([f, b]);
         });
         // 3) ribbon (rear segment under the matte, front band over it) + the serif line, its giant word under the subject
         PW.ribB = ribbonSvg(h.ribbon.back, 'ribbon'); PW.ribF = ribbonSvg(h.ribbon.front, 'ribbon-front');
         const L = h.line;
-        PW.small = word(esc(L.small), { x: L.x, y: L.y, font: SERIF, italic: true, size: 84, lh: 1, col: pal.s3.ink, fit: L.smallW || 420, asset: 'serif-small', free: true });
-        PW.big = word(esc(L.big), { x: L.bigX ?? 540, y: L.bigY, font: SERIF, italic: true, size: 300, lh: .95, ls: -.03, col: pal.s3.ink, fit: L.bigW || 864, center: true, asset: 'serif-giant', free: true, origin: '50% 50%' });
+        PW.small = word(esc(hfill(L.small, p)), { x: L.x, y: L.y, font: SERIF, italic: true, size: 84, lh: 1, col: pal.s3.ink, fit: L.smallW || 420, asset: 'serif-small', free: true });
+        PW.big = word(esc(hfill(L.big, p)), { x: L.bigX ?? 540, y: L.bigY, font: SERIF, italic: true, size: 300, lh: .95, ls: -.03, col: pal.s3.ink, fit: L.bigW || 864, center: true, asset: 'serif-giant', free: true, origin: '50% 50%' });
         back.append(PW.small, PW.big, PW.ribB); front.append(PW.ribF);
         // 4) HUD (screen space, unzoomed overlay): brackets, crosshairs, readout, typed title
         over = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`);
@@ -212,7 +217,7 @@
           PW.box.append(E.el(`<div class="abs brk" style="${a}:0;${b}:0;width:30px;height:30px;border-${a}:4px solid;border-${b}:4px solid"></div>`));
         for (const fx of [.34, .66]) PW.box.append(E.el(`<div class="abs crs" style="left:${fx * 100}%;top:40%;width:22px;height:22px;margin:-11px 0 0 -11px"><div class="abs" style="left:10px;top:0;width:2px;height:22px;background:currentColor"></div><div class="abs" style="left:0;top:10px;width:22px;height:2px;background:currentColor"></div></div>`));
         PW.read = E.el(`<div class="abs" data-asset="readout" style="left:0;top:0;font:700 22px ${MONO};letter-spacing:.06em;line-height:1.45;white-space:pre;opacity:0"></div>`);
-        PW.readLines = [E.el('<div></div>')].concat(h.track.read.map(s => E.el(`<div>${esc(hfill(s, p))}</div>`)));
+        PW.readLines = h.track.read.map(s => E.el(`<div>${esc(hfill(s, p))}</div>`));   // the story's figures only (no tracker coordinates)
         PW.readLines.forEach(l => PW.read.append(l));
         const [tx, ty] = h.track.titleAt || [70, 270];
         PW.title = E.el(`<div class="abs" data-asset="track-title" style="left:${tx}px;top:${ty}px;opacity:0"></div>`);
@@ -222,14 +227,14 @@
         over.append(PW.box, PW.read, PW.title);
         // 5) the big mono hero number (under the matte) and its small line (over it)
         PW.num = word(esc(hfill(h.big.text, p)), { x: h.big.x ?? 540, y: h.big.y, font: MONO, wt: 700, size: 190, lh: 1, ls: -.04, col: pal.c5.num, fit: 464, center: true, asset: 'hero-number', free: true, origin: '50% 50%' });
-        PW.numSub = E.el(`<div class="abs" data-asset="hero-sub" style="left:0;top:0;width:1080px;text-align:center;font:800 34px Inter,sans-serif;letter-spacing:-.01em;color:${pal.c5.sub};opacity:0">${esc(h.big.sub)}</div>`);
+        PW.numSub = E.el(`<div class="abs" data-asset="hero-sub" style="left:0;top:0;width:1080px;text-align:center;font:800 34px Inter,sans-serif;letter-spacing:-.01em;color:${pal.c5.sub};opacity:0">${esc(hfill(h.big.sub, p))}</div>`);
         back.append(PW.num); front.append(PW.numSub);
 
         // poster metadata per style (PosterOpen)
         const M = fill;
         if (S === 'bold') {
           meta(esc(m.handle), 887, 252, { col: '#FBF9F3', right: true, ls: .04, wt: 700 });
-          meta((m.block || []).map(s => esc(M(s, p))).join('<br>'), 70, 700, { col: '#FBF9F3', size: 20, ls: .06 });
+          meta((m.block || []).map(s => esc(M(s, p))).join('<br> '), 70, 700, { col: '#FBF9F3', size: 20, ls: .06 });
           cross(830, 760, '#FBF9F3', 26);
           meta(esc(M(m.tags[0], p)), 70, 252, { col: '#FBF9F3', size: 20, ls: .1, wt: 700 });
           meta(esc(M(m.figLabel || '', p)), 70, 1128, { col: '#FBF9F3', size: 20, ls: .1 });
@@ -318,6 +323,10 @@
         {
           const k = ePull(P(u, 0, 0.36)), kOut = eIO(P(u, 0.55, 0.95));
           css(PW.pull, { opacity: mode === 'c0' ? clamp(k * 2.2) * (1 - .55 * kOut) : 0, filter: `blur(${((1 - k) * 24 + kOut * 5).toFixed(2)}px)`, transform: `translateX(${(-kOut * 40).toFixed(1)}px) scale(${(lerp(1.12, 1, k) - .12 * kOut).toFixed(4)})` });
+          if (PW.tag) {
+            const kt = eOut(P(u, 0.1, 0.32));
+            css(PW.tag, { top: (h.pull.y + PW.pull.offsetHeight + 4).toFixed(1) + 'px', opacity: mode === 'c0' ? kt * (1 - .55 * kOut) : 0, filter: `blur(${((1 - kt) * 8 + kOut * 3).toFixed(2)}px)`, transform: `translateX(${((1 - kt) * 14 - kOut * 40).toFixed(1)}px)` });
+          }
         }
         // 2) orbit: each word rides a tilted ring; far arc (z < 0) sits under the matte, smaller and softer
         {
@@ -362,13 +371,12 @@
           const acc = hud ? pal.s4.acc : pal.c5.acc;
           css(PW.box, { opacity: hud ? clamp(kl * 3) : c5 ? 1 : 0, left: (cx - W / 2).toFixed(1) + 'px', top: (cy - H / 2).toFixed(1) + 'px', width: W.toFixed(1) + 'px', height: H.toFixed(1) + 'px', color: acc });
           for (const b of PW.box.querySelectorAll('.brk')) b.style.borderColor = acc;
-          // readout: the box's own coordinates (computed) + the story's figures
-          PW.readLines[0].textContent = `TRACK  X ${String(Math.round(cx)).padStart(4, '0')}  Y ${String(Math.round(cy)).padStart(4, '0')}`;
+          // readout: the story's figures (line 0 = who/when, stays on the box after the cut back to colour)
           const ra = hud ? (h.track.readAt || 'below') : 'below', rw = PW.read.offsetWidth || 300, rh = PW.read.offsetHeight || 100;
           const rx = ra === 'left' ? cx - W / 2 - 24 - rw : ra === 'right' ? cx + W / 2 + 24 : clamp(cx - rw / 2, 70, 887 - rw);
           const ry = ra === 'above' ? cy - H / 2 - 20 - rh : ra === 'below' ? cy + H / 2 + 20 : cy - rh / 2;
-          css(PW.read, { left: rx.toFixed(1) + 'px', top: ry.toFixed(1) + 'px', color: hud ? pal.s4.read : pal.c5.acc, opacity: hud || c5 ? 1 : 0 });
-          PW.readLines.forEach((l, i) => { const k = hud ? eOut(P(u, B.hud + 0.05 + i * 0.07, B.hud + 0.17 + i * 0.07)) : c5 ? (i === 0 ? 1 : 0) : 0; css(l, { opacity: k, transform: `translateX(${((1 - k) * 10).toFixed(1)}px)` }) });
+          css(PW.read, { left: rx.toFixed(1) + 'px', top: ry.toFixed(1) + 'px', color: pal.s4.read, opacity: hud ? 1 : 0 });
+          PW.readLines.forEach((l, i) => { const k = hud ? eOut(P(u, B.hud + 0.05 + i * 0.07, B.hud + 0.17 + i * 0.07)) : 0; css(l, { opacity: k, transform: `translateX(${((1 - k) * 10).toFixed(1)}px)` }) });
           // the title types on (serif, then the heavy word), block cursor
           const s1 = h.track.title[0], s2 = h.track.title[1], t0 = B.hud + 0.03;
           const n1 = clamp(Math.floor((u - t0) / 0.018), 0, s1.length), t2s = t0 + s1.length * 0.018 + 0.03, cps = Math.min(0.03, 0.16 / s2.length);

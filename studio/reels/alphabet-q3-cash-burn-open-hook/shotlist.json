@@ -6,7 +6,90 @@
   "parent": "alphabet-q3-cash-burn",
   "why": "big-tech drama: Google's cash machine runs dry, the stock's worst day in years",
   "hook": true,
-  "poster": "alphabet-q3-cash-burn-open"
+  "poster": "alphabet-q3-cash-burn-open",
+  "company": [
+   "Google",
+   "Alphabet",
+   "GOOGL"
+  ],
+  "story": "Google -> burned $9.1B of cash -> who pays for its AI? -> shareholders' money -> -12.6% in one day",
+  "texts": [
+   {
+    "beat": "0.0 focus-pull",
+    "text": "Google",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.0 pull tag",
+    "text": "NASDAQ: GOOGL",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.4 orbit",
+    "text": "burned $9.1B of cash",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.1 ribbon + giant serif",
+    "text": "who pays for its AI?",
+    "purpose": "tension"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "ALPHABET · Q3 2026",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "FREE CASH FLOW −$9.1B",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "2ND QUARTER IN THE RED",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.75 HUD title",
+    "text": "shareholders' MONEY",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "−12.6%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "shares in one day",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster headline",
+    "text": "CASH BURN",
+    "purpose": "tension"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "Alphabet Nasdaq: GOOGL Q3 2026",
+    "purpose": "company"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "free cash flow −$9.1B",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "29 Oct · GOOGL −12.6% in a day",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "@rupeemechanics",
+    "purpose": "context"
+   }
+  ]
  },
  "duration": 3.5,
  "captions": {
@@ -72,45 +155,45 @@
     "metaB": "figures:googl_close_29oct_usd",
     "meta": {
      "handle": "@rupeemechanics",
-     "year": "2026",
+     "year": "free cash flow %A:usdB%",
      "date": "29 Oct · GOOGL %B% in a day",
      "tags": [
       "Alphabet",
       "Nasdaq: GOOGL",
-      "Q3 2026",
-      "Free cash flow %A:usdB%"
+      "Q3 2026"
      ]
     },
     "hook": {
      "pull": {
-      "text": "Look,",
-      "x": 560,
-      "y": 420,
-      "w": 280
+      "text": "Google",
+      "tag": "NASDAQ: GOOGL",
+      "x": 540,
+      "y": 400,
+      "w": 400
      },
      "orbit": {
       "words": [
-       "Google's",
-       "cash",
-       "machine",
-       "stalled"
+       "burned",
+       "[A:absusdB]",
+       "of cash"
       ],
       "cx": 470,
       "cy": 860,
       "rx": 400,
       "ry": 120,
       "tilt": -10,
-      "size": 66
+      "size": 66,
+      "gap": 0.15
      },
      "line": {
-      "small": "where did the",
-      "x": 500,
+      "small": "who pays for its",
+      "x": 420,
       "y": 300,
-      "smallW": 380,
-      "big": "cash go?",
+      "smallW": 480,
+      "big": "AI?",
       "bigX": 540,
       "bigY": 420,
-      "bigW": 864
+      "bigW": 560
      },
      "ribbon": {
       "w": 76,
@@ -125,13 +208,13 @@
        0.15
       ],
       "title": [
-       "tracking free",
-       "CASH FLOW"
+       "shareholders'",
+       "MONEY"
       ],
       "read": [
-       "FCF [A:usdB]",
-       "GOOGL [B:pct1]",
-       "Q3 2026"
+       "ALPHABET · Q3 2026",
+       "FREE CASH FLOW [A:usdB]",
+       "2ND QUARTER IN THE RED"
       ],
       "readAt": "left",
       "titleAt": [
@@ -143,7 +226,7 @@
      },
      "big": {
       "text": "[B:pct1]",
-      "sub": "in one day",
+      "sub": "shares in one day",
       "x": 580,
       "y": 440,
       "subY": 600

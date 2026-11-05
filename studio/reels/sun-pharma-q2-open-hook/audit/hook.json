@@ -1,11 +1,88 @@
 {
- "pass": false,
- "fails": [
-  "opener.company is not declared (name or ticker)",
-  "declared texts lack a company, figure, tension line — the hook must say who, what happened, and the twist",
-  "33 undeclared text(s) — filler with no job in the story: 'Net profit' at 0.0s, 'Q2 FY27 · consolidated' at 0.0s, 'Wait,' at 0.1s, 'profit' at 0.5s, 'fell,' at 0.6s, 'so' at 0.7s"
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "beat": "0.0 focus-pull + bottle label",
+   "text": "Sun Pharma",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.0 pull tag",
+   "text": "NSE: SUNPHARMA",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.0 bottle label",
+   "text": "Q2 FY27 results",
+   "purpose": "context"
+  },
+  {
+   "beat": "0.4 orbit",
+   "text": "profit fell 36%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.1 ribbon + giant serif",
+   "text": "so why did shares rise?",
+   "purpose": "tension"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "SUNPHARMA · Q2 FY27",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "NET PROFIT −36.2%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "SALES +11.9%",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.75 HUD title",
+   "text": "two one-time BILLS",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "+0.9%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "shares on results day",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster headline",
+   "text": "SHARES UP. −36%",
+   "purpose": "tension"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "profit",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "NSE: SUNPHARMA +0.9%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "Sun Pharma Q2 FY27 30 Oct 2026",
+   "purpose": "context"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "@rupeemechanics",
+   "purpose": "context"
+  }
  ],
- "company_on_screen_s": null,
- "declared": [],
  "window_s": 3.5
 }

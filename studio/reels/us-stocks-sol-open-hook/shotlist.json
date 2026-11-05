@@ -6,7 +6,94 @@
   "parent": "us-stocks-sol",
   "why": "personal, long-term money: your US gain comes home in rupees",
   "hook": true,
-  "poster": "us-stocks-sol-open"
+  "poster": "us-stocks-sol-open",
+  "company": [
+   "US stocks",
+   "NASDAQ · NYSE"
+  ],
+  "story": "US stocks -> your dollar gain -> shrinks on the way home -> the rupee got stronger -> +10.5% is what you keep",
+  "texts": [
+   {
+    "beat": "0.0 focus-pull",
+    "text": "US stocks",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.0 pull tag",
+    "text": "NASDAQ · NYSE",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.4 orbit",
+    "text": "your dollar gain",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.1 ribbon + giant serif",
+    "text": "shrinks on the way home",
+    "purpose": "tension"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "SAME TRADE",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "USD +16.7%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "INR +10.5%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "₹95 → ₹90 PER $",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.75 HUD title",
+    "text": "the rupee got STRONGER",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "+10.5%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "what you keep in ₹",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.87 poster headline",
+    "text": "Your US-stock gain comes home in RUPEES",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.87 poster stamp",
+    "text": "IN $ +16.7% · IN ₹ +10.5% ·",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "USD → INR",
+    "purpose": "context"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "30 Oct 2026",
+    "purpose": "context"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "@rupeemechanics",
+    "purpose": "context"
+   }
+  ]
  },
  "duration": 3.5,
  "captions": {
@@ -82,31 +169,32 @@
     },
     "hook": {
      "pull": {
-      "text": "Hold on,",
+      "text": "US stocks",
+      "tag": "NASDAQ · NYSE",
       "x": 90,
-      "y": 690,
-      "w": 380
+      "y": 640,
+      "w": 440
      },
      "orbit": {
       "words": [
        "your",
        "dollar",
-       "gain",
-       "shrinks"
+       "gain"
       ],
       "cx": 480,
       "cy": 1060,
       "rx": 470,
       "ry": 130,
       "tilt": -6,
-      "size": 70
+      "size": 70,
+      "gap": 0.15
      },
      "line": {
-      "small": "on the way",
-      "x": 560,
-      "y": 600,
-      "smallW": 420,
-      "big": "home?",
+      "small": "shrinks on the way",
+      "x": 470,
+      "y": 560,
+      "smallW": 440,
+      "big": "home",
       "bigX": 520,
       "bigY": 680,
       "bigW": 864
@@ -124,13 +212,14 @@
        0.32
       ],
       "title": [
-       "tracking your",
-       "GAIN"
+       "the rupee got",
+       "STRONGER"
       ],
       "read": [
+       "SAME TRADE",
        "USD [A:pctv]",
        "INR [B:pctv]",
-       "[C:inr] → [D:inr]"
+       "[C:inr] → [D:inr] PER $"
       ],
       "readAt": "left",
       "titleAt": [
@@ -142,10 +231,10 @@
      },
      "big": {
       "text": "[B:pctv]",
-      "sub": "in rupees",
+      "sub": "what you keep in ₹",
       "x": 480,
-      "y": 780,
-      "subY": 935
+      "y": 700,
+      "subY": 860
      }
     },
     "data": {

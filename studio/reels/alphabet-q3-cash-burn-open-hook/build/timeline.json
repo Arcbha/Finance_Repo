@@ -140,45 +140,45 @@
     },
     "meta": {
      "handle": "@rupeemechanics",
-     "year": "2026",
+     "year": "free cash flow %A:usdB%",
      "date": "29 Oct · GOOGL %B% in a day",
      "tags": [
       "Alphabet",
       "Nasdaq: GOOGL",
-      "Q3 2026",
-      "Free cash flow %A:usdB%"
+      "Q3 2026"
      ]
     },
     "hook": {
      "pull": {
-      "text": "Look,",
-      "x": 560,
-      "y": 420,
-      "w": 280
+      "text": "Google",
+      "tag": "NASDAQ: GOOGL",
+      "x": 540,
+      "y": 400,
+      "w": 400
      },
      "orbit": {
       "words": [
-       "Google's",
-       "cash",
-       "machine",
-       "stalled"
+       "burned",
+       "[A:absusdB]",
+       "of cash"
       ],
       "cx": 470,
       "cy": 860,
       "rx": 400,
       "ry": 120,
       "tilt": -10,
-      "size": 66
+      "size": 66,
+      "gap": 0.15
      },
      "line": {
-      "small": "where did the",
-      "x": 500,
+      "small": "who pays for its",
+      "x": 420,
       "y": 300,
-      "smallW": 380,
-      "big": "cash go?",
+      "smallW": 480,
+      "big": "AI?",
       "bigX": 540,
       "bigY": 420,
-      "bigW": 864
+      "bigW": 560
      },
      "ribbon": {
       "w": 76,
@@ -193,13 +193,13 @@
        0.15
       ],
       "title": [
-       "tracking free",
-       "CASH FLOW"
+       "shareholders'",
+       "MONEY"
       ],
       "read": [
-       "FCF [A:usdB]",
-       "GOOGL [B:pct1]",
-       "Q3 2026"
+       "ALPHABET · Q3 2026",
+       "FREE CASH FLOW [A:usdB]",
+       "2ND QUARTER IN THE RED"
       ],
       "readAt": "left",
       "titleAt": [
@@ -211,7 +211,7 @@
      },
      "big": {
       "text": "[B:pct1]",
-      "sub": "in one day",
+      "sub": "shares in one day",
       "x": 580,
       "y": 440,
       "subY": 600
