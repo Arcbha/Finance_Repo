@@ -148,31 +148,32 @@
     },
     "hook": {
      "pull": {
-      "text": "Hold on,",
+      "text": "US stocks",
+      "tag": "NASDAQ · NYSE",
       "x": 90,
-      "y": 690,
-      "w": 380
+      "y": 640,
+      "w": 440
      },
      "orbit": {
       "words": [
        "your",
        "dollar",
-       "gain",
-       "shrinks"
+       "gain"
       ],
       "cx": 480,
       "cy": 1060,
       "rx": 470,
       "ry": 130,
       "tilt": -6,
-      "size": 70
+      "size": 70,
+      "gap": 0.15
      },
      "line": {
-      "small": "on the way",
-      "x": 560,
-      "y": 600,
-      "smallW": 420,
-      "big": "home?",
+      "small": "shrinks on the way",
+      "x": 470,
+      "y": 560,
+      "smallW": 440,
+      "big": "home",
       "bigX": 520,
       "bigY": 680,
       "bigW": 864
@@ -190,13 +191,14 @@
        0.32
       ],
       "title": [
-       "tracking your",
-       "GAIN"
+       "the rupee got",
+       "STRONGER"
       ],
       "read": [
+       "SAME TRADE",
        "USD [A:pctv]",
        "INR [B:pctv]",
-       "[C:inr] → [D:inr]"
+       "[C:inr] → [D:inr] PER $"
       ],
       "readAt": "left",
       "titleAt": [
@@ -208,10 +210,10 @@
      },
      "big": {
       "text": "[B:pctv]",
-      "sub": "in rupees",
+      "sub": "what you keep in ₹",
       "x": 480,
-      "y": 780,
-      "subY": 935
+      "y": 700,
+      "subY": 860
      }
     },
     "data": {

@@ -6,7 +6,94 @@
   "parent": "sun-pharma-q2",
   "why": "a paradox in numbers: profit -36 % yet the shares rose",
   "hook": true,
-  "poster": "sun-pharma-q2-open"
+  "poster": "sun-pharma-q2-open",
+  "company": [
+   "Sun Pharma",
+   "SUNPHARMA"
+  ],
+  "story": "Sun Pharma -> profit fell 36% -> so why did shares rise? -> two one-time bills -> +0.9% on results day",
+  "texts": [
+   {
+    "beat": "0.0 focus-pull + bottle label",
+    "text": "Sun Pharma",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.0 pull tag",
+    "text": "NSE: SUNPHARMA",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.0 bottle label",
+    "text": "Q2 FY27 results",
+    "purpose": "context"
+   },
+   {
+    "beat": "0.4 orbit",
+    "text": "profit fell 36%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.1 ribbon + giant serif",
+    "text": "so why did shares rise?",
+    "purpose": "tension"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "SUNPHARMA · Q2 FY27",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "NET PROFIT −36.2%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.75 HUD readout",
+    "text": "SALES +11.9%",
+    "purpose": "context"
+   },
+   {
+    "beat": "1.75 HUD title",
+    "text": "two one-time BILLS",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "+0.9%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.35 big number",
+    "text": "shares on results day",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster headline",
+    "text": "SHARES UP. −36%",
+    "purpose": "tension"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "profit",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "NSE: SUNPHARMA +0.9%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "Sun Pharma Q2 FY27 30 Oct 2026",
+    "purpose": "context"
+   },
+   {
+    "beat": "2.87 poster meta",
+    "text": "@rupeemechanics",
+    "purpose": "context"
+   }
+  ]
  },
  "duration": 3.5,
  "captions": {
@@ -68,12 +155,12 @@
       "width": 0.76,
       "lines": [
        [
-        "Net profit",
-        46,
+        "Sun Pharma",
+        50,
         800
        ],
        [
-        "Q2 FY27 · consolidated",
+        "Q2 FY27 results",
         20,
         600,
         0.08
@@ -90,7 +177,7 @@
     "metaA": "prices:SUNPHARMA",
     "meta": {
      "handle": "@rupeemechanics",
-     "figLabel": "vs Q2 FY26",
+     "figLabel": "profit",
      "date": "",
      "block": [
       "Sun Pharma",
@@ -103,27 +190,28 @@
     },
     "hook": {
      "pull": {
-      "text": "Wait,",
+      "text": "Sun Pharma",
+      "tag": "NSE: SUNPHARMA",
       "x": 80,
-      "y": 300,
-      "w": 300
+      "y": 270,
+      "w": 480
      },
      "orbit": {
       "words": [
        "profit",
-       "fell,",
-       "so",
-       "why"
+       "fell",
+       "[A:abs0]"
       ],
       "cx": 490,
       "cy": 640,
       "rx": 410,
       "ry": 110,
       "tilt": -8,
-      "size": 66
+      "size": 66,
+      "gap": 0.15
      },
      "line": {
-      "small": "why did shares",
+      "small": "so why did shares",
       "x": -145,
       "y": -122,
       "smallW": 635,
@@ -152,13 +240,13 @@
        0.2
       ],
       "title": [
-       "tracking the",
-       "PROFIT"
+       "two one-time",
+       "BILLS"
       ],
       "read": [
+       "SUNPHARMA · Q2 FY27",
        "NET PROFIT [A:pct1]",
-       "REVENUE [B:pct1]",
-       "NSE SUNPHARMA [C:pct1]"
+       "SALES [B:pct1]"
       ],
       "readAt": "below",
       "titleAt": [
@@ -169,11 +257,11 @@
       "sy": 1000
      },
      "big": {
-      "text": "[A:pct0]",
-      "sub": "net profit",
+      "text": "[C:pct1]",
+      "sub": "shares on results day",
       "x": 490,
-      "y": 300,
-      "subY": 508
+      "y": 190,
+      "subY": 400
      }
     },
     "data": {

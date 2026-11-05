@@ -1,0 +1,83 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.1,
+ "declared": [
+  {
+   "beat": "0.0 focus-pull",
+   "text": "Google",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.0 pull tag",
+   "text": "NASDAQ: GOOGL",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.4 orbit",
+   "text": "burned $9.1B of cash",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.1 ribbon + giant serif",
+   "text": "who pays for its AI?",
+   "purpose": "tension"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "ALPHABET · Q3 2026",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "FREE CASH FLOW −$9.1B",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.75 HUD readout",
+   "text": "2ND QUARTER IN THE RED",
+   "purpose": "context"
+  },
+  {
+   "beat": "1.75 HUD title",
+   "text": "shareholders' MONEY",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "−12.6%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.35 big number",
+   "text": "shares in one day",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster headline",
+   "text": "CASH BURN",
+   "purpose": "tension"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "Alphabet Nasdaq: GOOGL Q3 2026",
+   "purpose": "company"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "free cash flow −$9.1B",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "29 Oct · GOOGL −12.6% in a day",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.87 poster meta",
+   "text": "@rupeemechanics",
+   "purpose": "context"
+  }
+ ],
+ "window_s": 3.5
+}
