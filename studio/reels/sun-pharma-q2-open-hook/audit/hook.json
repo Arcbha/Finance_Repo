@@ -1,0 +1,11 @@
+{
+ "pass": false,
+ "fails": [
+  "opener.company is not declared (name or ticker)",
+  "declared texts lack a company, figure, tension line — the hook must say who, what happened, and the twist",
+  "33 undeclared text(s) — filler with no job in the story: 'Net profit' at 0.0s, 'Q2 FY27 · consolidated' at 0.0s, 'Wait,' at 0.1s, 'profit' at 0.5s, 'fell,' at 0.6s, 'so' at 0.7s"
+ ],
+ "company_on_screen_s": null,
+ "declared": [],
+ "window_s": 3.5
+}
