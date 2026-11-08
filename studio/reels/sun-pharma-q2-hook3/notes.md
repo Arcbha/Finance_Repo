@@ -1,3 +1,12 @@
+# sun-pharma-q2-hook3 — 4.0 s visual hook (RxHook), editor 2026-11-08
+- Angle: a paradox with a receipt. The shares rose while profit fell 36 %, and the receipt shows why: two one-time bills.
+- Visual idea: a PiP poster card (clinical white) over a lab-indigo world where the capsule jar stands in front of the card. Caps rows swap PROFIT / FELL 36%. into a serif "Shares *rose.*". A receipt pops on: ₹3,118 Cr is struck, ₹1,989 Cr −36 % overprints, and "two one-time bills" writes itself in. A segmentation cut (checkerboard + orange scan line) and a 2-frame matte flash lead to the BOLD poster, SHARES / ROSE. with the jar overlapping the headline's end.
+- Signature: the receipt-strike, which comes back pinned on the finished poster. Palette: Sun orange (the company's swirl) on indigo/white, never the reference's green/gold.
+- Beats: 0.00 card + SUN PHARMA · 0.36 PROFIT · 0.62 FELL 36%. · 1.02 Shares · 1.30 rose. (+0.9 %) · 1.50 receipt · 1.84 strike · 1.97 ₹1,989 Cr −36 % · 2.12 twist · 2.30 ₹923 Cr + ₹346 Cr · 2.66 segmentation · 3.00 flash · 3.07 poster to 4.0.
+- Figures are data refs only: net_profit (prev/value/change), us_settlement, organon_costs, prices:SUNPHARMA. Profit and the bills are never summed, and ₹3,162 Cr is not shown.
+- Subtitles: rxLine (small white bold; the *up* in Sun-orange serif italic). No source is named and there is no buy/sell call. Reel-local shot: shots/RxHook.js (a promotion candidate).
+- Assets: photo-bottle-cutout.png (from sun-pharma-q2-open-hook), logo-sun-mark.png (cropped from the parent reel's logo-sun-pharma.png).
+
 # sun-pharma-q2 — storyteller notes (Phase A, 2026-11-01)
 
 ## Article

@@ -1,0 +1,290 @@
+{
+ "slug": "sun-pharma-q2-hook3",
+ "theme": "noir",
+ "opener": {
+  "style": "bold",
+  "parent": "sun-pharma-q2",
+  "why": "a paradox with a receipt: profit fell 36% yet the shares rose, because of two one-time bills",
+  "hook": true,
+  "company": [
+   "Sun Pharma",
+   "SUNPHARMA"
+  ],
+  "story": "Sun Pharma -> profit fell 36% -> shares rose -> the receipt: ₹3,118 Cr struck to ₹1,989 Cr -> two one-time bills (₹923 Cr + ₹346 Cr) -> poster: SHARES ROSE.",
+  "texts": [
+   {
+    "beat": "0.00 card caps",
+    "text": "SUN PHARMA",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.00 card tag",
+    "text": "NSE: SUNPHARMA",
+    "purpose": "company"
+   },
+   {
+    "beat": "0.00 jar label + card foot",
+    "text": "Q2 FY27 results",
+    "purpose": "context"
+   },
+   {
+    "beat": "0.36-0.62 card caps",
+    "text": "PROFIT FELL 36%.",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.02-1.30 card serif payoff",
+    "text": "Shares rose.",
+    "purpose": "tension"
+   },
+   {
+    "beat": "1.30 card tag",
+    "text": "NSE: SUNPHARMA +0.9%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.50 receipt label",
+    "text": "NET PROFIT · Q2 FY27",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.50 receipt, struck at 1.84",
+    "text": "₹3,118 Cr",
+    "purpose": "figure"
+   },
+   {
+    "beat": "1.97 receipt overprint",
+    "text": "₹1,989 Cr −36%",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.12 receipt twist",
+    "text": "two one-time bills",
+    "purpose": "payoff"
+   },
+   {
+    "beat": "2.30 receipt figures",
+    "text": "₹923 Cr + ₹346 Cr",
+    "purpose": "figure"
+   },
+   {
+    "beat": "2.66 segmentation label",
+    "text": "SUN PHARMA · Q2 FY27",
+    "purpose": "context"
+   },
+   {
+    "beat": "3.07 poster headline",
+    "text": "SHARES ROSE.",
+    "purpose": "tension"
+   },
+   {
+    "beat": "3.07 poster meta",
+    "text": "@rupeemechanics",
+    "purpose": "context"
+   },
+   {
+    "beat": "3.07 poster meta",
+    "text": "Q2 FY27 · 30 Oct 2026",
+    "purpose": "context"
+   }
+  ]
+ },
+ "duration": 4.0,
+ "captions": {
+  "style": "play",
+  "rotation": [
+   "rxLine"
+  ]
+ },
+ "signature": "RxHook",
+ "novelty": [
+  {
+   "id": "rx-pip-poster",
+   "kind": "shot",
+   "what": "PiP poster card (clinical white, top-left) whose heavy condensed caps rows replace each other every 0.26-0.4 s, then a serif payoff with one Sun-orange word; the subject stands in front of the card"
+  },
+  {
+   "id": "receipt-strike",
+   "kind": "shot",
+   "what": "a receipt pops onto the card: last year's profit in serif is struck, this year's overprints with a loss chip, the twist writes itself in orange serif; the receipt returns pinned on the final poster"
+  },
+  {
+   "id": "matte-scan",
+   "kind": "transition",
+   "what": "hard cut to segmentation: stepped zoom, checkerboard transparency above an orange scan line, matte-edge glow on the subject, typed mono label, then a 2-frame matte flash into the poster"
+  },
+  {
+   "id": "caption-rx-line",
+   "kind": "caption",
+   "what": "small white bold subtitle with ONE emphasised word in Sun-orange serif italic (figures stay bold white)"
+  },
+  {
+   "id": "lab-indigo-world",
+   "kind": "background",
+   "what": "deep lab-indigo room with warm Sun-light rays raking from the top right, drifting dust and a polished floor reflection"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfbUZW6Cw1U",
+   "ref": [
+    0.0,
+    2.4
+   ],
+   "reel": "RxHook",
+   "what": "PiP card ground fill 0.27 s bez(.2,0,0,1); caps rows swap 0.27 s bez(.25,.8,.25,1) every 0.26-0.4 s; rows clear in 2 frames to a serif payoff (.96->1, 0.13 s), accent word +0.28 s"
+  },
+  {
+   "card": "ig-DfbUZW6Cw1U",
+   "ref": [
+    4.27,
+    6.0
+   ],
+   "reel": "RxHook",
+   "what": "receipt pops on 0.27 s (.92->1) over the card's lower half; strike draws, the replacement overprints 0.13 s after; compressed from 0.9 s to 0.34 s before the strike"
+  },
+  {
+   "card": "ig-DfbUZW6Cw1U",
+   "ref": [
+    7.1,
+    8.0
+   ],
+   "reel": "RxHook",
+   "what": "segmentation: checkerboard above a moving scan line, tiny letterspaced mono label"
+  },
+  {
+   "card": "ig-DfSrDF-Riau",
+   "ref": [
+    1.53,
+    1.6
+   ],
+   "reel": "RxHook",
+   "what": "2-frame white-silhouette matte flash between treatments"
+  }
+ ],
+ "shots": [
+  {
+   "type": "RxHook",
+   "props": {
+    "subject": {
+     "src": "assets/photo-bottle-cutout.png",
+     "x": 700,
+     "y": 590,
+     "w": 450,
+     "h": 752,
+     "label": {
+      "top": 0.4,
+      "left": 0.12,
+      "width": 0.76,
+      "lines": [
+       [
+        "Sun Pharma",
+        44,
+        800
+       ],
+       [
+        "Q2 FY27 results",
+        20,
+        600,
+        0.08
+       ]
+      ]
+     }
+    },
+    "card": {
+     "x": 70,
+     "y": 250,
+     "w": 490,
+     "h": 540,
+     "rows": [
+      [
+       "SUN",
+       0,
+       0,
+       0.36,
+       -1
+      ],
+      [
+       "PHARMA",
+       1,
+       0,
+       0.36,
+       -1
+      ],
+      [
+       "PROFIT",
+       0,
+       0.36,
+       1.02,
+       -1
+      ],
+      [
+       "FELL {[A:abs0].}",
+       1,
+       0.62,
+       1.02,
+       1
+      ]
+     ],
+     "serif": [
+      "Shares",
+      "rose."
+     ],
+     "tag": "NSE: SUNPHARMA",
+     "tagUp": "[C:pct1]",
+     "mark": "assets/logo-sun-mark.png",
+     "foot": [
+      "Q2 FY27",
+      "RESULTS"
+     ]
+    },
+    "receipt": {
+     "x": 96,
+     "y": 618,
+     "w": 560,
+     "h": 396,
+     "px": 80,
+     "py": 822,
+     "ps": 0.68,
+     "label": "NET PROFIT · Q2 FY27",
+     "old": "[A:crPrev]",
+     "now": "[A:cr]",
+     "chip": "[A:pct0]",
+     "twist": "two one-time bills",
+     "nums": "[D:cr] + [F:cr]"
+    },
+    "seg": {
+     "label": "SUN PHARMA · Q2 FY27"
+    },
+    "poster": {
+     "y": 300,
+     "head": [
+      "SHARES",
+      "ROSE."
+     ],
+     "tag": "NSE: SUNPHARMA ▲ [C:pct1]",
+     "handle": "@rupeemechanics",
+     "foot": [
+      "Q2 FY27 · 30 Oct 2026"
+     ],
+     "jar": {
+      "dx": 105,
+      "dy": -34,
+      "s": 0.9
+     },
+     "footY": 1200
+    },
+    "data": {
+     "A": "figures:net_profit",
+     "C": "prices:SUNPHARMA",
+     "D": "figures:us_settlement",
+     "F": "figures:organon_costs"
+    },
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0"
+   }
+  }
+ ]
+}
