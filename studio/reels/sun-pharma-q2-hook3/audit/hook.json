@@ -1,0 +1,83 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "beat": "0.00 card caps",
+   "text": "SUN PHARMA",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.00 card tag",
+   "text": "NSE: SUNPHARMA",
+   "purpose": "company"
+  },
+  {
+   "beat": "0.00 jar label + card foot",
+   "text": "Q2 FY27 results",
+   "purpose": "context"
+  },
+  {
+   "beat": "0.36-0.62 card caps",
+   "text": "PROFIT FELL 36%.",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.02-1.30 card serif payoff",
+   "text": "Shares rose.",
+   "purpose": "tension"
+  },
+  {
+   "beat": "1.30 card tag",
+   "text": "NSE: SUNPHARMA +0.9%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.50 receipt label",
+   "text": "NET PROFIT · Q2 FY27",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.50 receipt, struck at 1.84",
+   "text": "₹3,118 Cr",
+   "purpose": "figure"
+  },
+  {
+   "beat": "1.97 receipt overprint",
+   "text": "₹1,989 Cr −36%",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.12 receipt twist",
+   "text": "two one-time bills",
+   "purpose": "payoff"
+  },
+  {
+   "beat": "2.30 receipt figures",
+   "text": "₹923 Cr + ₹346 Cr",
+   "purpose": "figure"
+  },
+  {
+   "beat": "2.66 segmentation label",
+   "text": "SUN PHARMA · Q2 FY27",
+   "purpose": "context"
+  },
+  {
+   "beat": "3.07 poster headline",
+   "text": "SHARES ROSE.",
+   "purpose": "tension"
+  },
+  {
+   "beat": "3.07 poster meta",
+   "text": "@rupeemechanics",
+   "purpose": "context"
+  },
+  {
+   "beat": "3.07 poster meta",
+   "text": "Q2 FY27 · 30 Oct 2026",
+   "purpose": "context"
+  }
+ ],
+ "window_s": 4.0
+}
