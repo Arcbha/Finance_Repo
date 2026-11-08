@@ -13,6 +13,12 @@ Format:
 ```
 
 ## Open
+### 2026-11-08 · shot · PosterCard + ReceiptCard (PiP poster card with caps word-replace, gold serif payoff, price strike)
+- Needed by: none yet (editor note on ig-DfbUZW6Cw1U: use with the poster styles and cinematic effects for the initial visual hook)
+- Stand-in used: OpeningFigure + EntityCard
+- What it should do: green rounded card (~40% W, top-left, video/photo inside) whose caps rows swap on spoken words every 0.26-0.53 s (slide 0.27 s) then re-sets as serif italic with a gold payoff word; a cream receipt card overlays it, strike line draws over the figure 0.1 s then a replacement word overprints. Plus CardStack (3 receding cards) and CompareWipe. Spec: `references/cards/ig-DfbUZW6Cw1U/motion/spec.md` beats A and B.
+- Evidence: 1 card (ig-DfbUZW6Cw1U)
+
 ### 2026-11-04 · engine · SubjectMatte (subject cut-out as a z-layer: flash, orbit-behind, ribbon-wrap, tracking HUD)
 - Needed by: none yet (editor note on ig-DfSrDF-Riau: combine these effects with the 3 poster frames as the visual hook)
 - Stand-in used: PhotoHero with text under a duotone photo
