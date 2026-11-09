@@ -39,8 +39,19 @@ def page_url(port, reel):
     return f"http://127.0.0.1:{port}/engine/runtime/index.html?reel=/{reel.relative_to(ROOT).as_posix()}"
 
 
+async def launch(p):
+    try:
+        return await p.chromium.launch()
+    except Exception:  # noqa: BLE001 — Playwright's browser revision differs on this machine (cloud sessions ship /opt/pw-browsers)
+        import glob, os
+        for exe in sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome")) + [os.environ.get("STUDIO_CHROME", "")]:
+            if exe and Path(exe).exists():
+                return await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        raise
+
+
 async def open_page(p, url):
-    b = await p.chromium.launch()
+    b = await launch(p)
     pg = await b.new_page(viewport={"width": 1080, "height": 1920})
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))

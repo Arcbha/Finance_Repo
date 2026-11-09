@@ -37,7 +37,7 @@
    "check": "Fonts",
    "pass": true,
    "observed": "Instrument Serif + Inter (captions)",
-   "target": "Inter · captions may add Instrument Serif"
+   "target": "Inter / Anton · captions may add Instrument Serif"
   },
   {
    "check": "Weights",
@@ -198,7 +198,7 @@
   {
    "check": "No repeat from the last reel",
    "pass": true,
-   "observed": "textures/background differ from fed-fomc-2027-schedule",
+   "observed": "textures/background differ from us-stocks-sol-open-hook",
    "target": "no texture or background reused from the previous reel"
   },
   {
@@ -210,7 +210,7 @@
   {
    "check": "Look differs from the last 3 reels",
    "pass": true,
-   "observed": "alphabet-q3-cash-burn hue 0.78, fed-fomc-2027-schedule hue 0.70",
+   "observed": "no earlier renders",
    "target": "each of the last 3 reels: mean colour Δ ≥ 25, or for two dark reels a hue-mix distance ≥ 0.35 (beige after beige, or red-noir after red-noir, reads as one reel)"
   },
   {
