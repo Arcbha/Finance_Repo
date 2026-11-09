@@ -5,6 +5,7 @@
 
 A reel declares the beats it takes from a reference in shotlist.json:
     "motionRef": [{"card": "x-sol-launch-1m", "ref": [5.0, 9.0], "reel": "BuildOut", "what": "pinned word over snapping assets"}]
+`card` may name a carousel's video slide as "<id>/<n>" (references/inbox/<id>/<nn>.mp4); `ref` is then seconds in that slide.
 `reel` is a shot type (its first occurrence), a shot index, or [start, end] seconds of the render. Both windows are
 extracted with reanimate's frames.ts (15 fps, 360 px) and compared with compare.ts; only the *activity curve* is used
 (how much changes frame to frame — timing and easing, independent of colours, copy and aspect). Motion-faithful, never
@@ -32,6 +33,12 @@ def bun(script, *args):
 
 
 def ref_video(card):
+    if "/" in card:   # a carousel's video slide: "<id>/02" → references/inbox/<id>/02.mp4
+        cid, n = card.split("/", 1)
+        p = ROOT / "references/inbox" / cid / f"{int(n):02d}.mp4"
+        if p.exists():
+            return p
+        sys.exit(f"✗ no video slide {n} in carousel {cid!r} (expected {p.relative_to(ROOT)})")
     for p in (ROOT / "references/inbox" / f"{card}.mp4", ROOT / "references/cards" / card / f"{card}.mp4"):
         if p.exists():
             return p

@@ -1,4 +1,5 @@
-# RM Inbox: turns references/queue items (links or uploads) into references/inbox/<id>.mp4 via Git LFS.
+# RM Inbox: turns references/queue items (links or uploads) into references/inbox — a reel (<id>.mp4) or an image/carousel
+# folder (<id>/01.jpg, 02.mp4 …) — videos via Git LFS.
 # This Action is the only path that writes videos into references/inbox (API commits bypass LFS).
 name: inbox
 on:
@@ -27,7 +28,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-          pip install -q --upgrade yt-dlp
+          pip install -q --upgrade yt-dlp gallery-dl pillow
           git lfs install --local
           if [ -f engine/ingest.py ] && [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
       - name: Download / move queue items
@@ -35,7 +36,7 @@ jobs:
         run: python scripts/inbox.py
       - name: Measure new references (mechanical ingest — techniques wait for /study)
         if: hashFiles('engine/ingest.py') != ''
-        # every inbox video without a card (new downloads + anything missed earlier); measured ones are skipped
+        # every inbox reel/image/carousel without a card (new downloads + anything missed earlier); measured ones are skipped
         run: python engine/ingest.py --mechanical || echo "::warning::ingest failed for at least one video — see log"
       - name: Commit (LFS) and push
         run: |

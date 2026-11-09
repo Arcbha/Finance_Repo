@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""engine/ingest.py — measure each reference video ONCE.
+"""engine/ingest.py — measure each reference ONCE: a reel (video), an image, or a carousel (pictures and/or videos).
 
-    python engine/ingest.py [--mechanical] [--force] [video.mp4 ...]
-        no videos → every references/inbox/*.mp4 that has no card yet
-        writes references/cards/<id>/{metrics.json, sheet.jpg, thumb.jpg, clip.mp4, card.md} and a line in references/index.json
+    python engine/ingest.py [--mechanical] [--force] [references/inbox/<id>.mp4 | references/inbox/<id>/ ...]
+        no arguments → every reference in references/inbox without a card yet:
+          reel      references/inbox/<id>.mp4
+          image     references/inbox/<id>/01.jpg
+          carousel  references/inbox/<id>/01.jpg, 02.mp4, … (swipe order; written by scripts/inbox.py)
+        writes references/cards/<id>/{metrics.json, sheet.jpg, thumb.jpg, card.md} (+ clip.mp4 when there is video)
+        and a line in references/index.json (with "kind": reel|image|carousel)
     python engine/ingest.py --metrics video.mp4      print metrics only (nothing written; style-audit uses measure())
 
 Mechanical only. The card's Techniques section is written by the studier agent (/study); a card counts as
@@ -18,8 +22,14 @@ Metric definitions (calibrated on golden/golden-reel-v3.mp4 — one reel, so tre
   hard_cuts          isolated one-frame jumps (≥4× both neighbours); sweeps/morphs/dives spread over many frames
   events             peaks of content change after camera compensation, in the most-changing ≈60 px region
                      (things appearing, morphing, counting, caption changes)
+Still slides (images, and each carousel slide) — measure_image():
+  palette            5 dominant colours (hex + share of the frame)
+  luminance          mean brightness 0–100 (light vs dark canvas)
+  busy_pct           % edge pixels at 540 px wide (Canny): text/graphic density
+  empty_pct          % of the frame within a small distance of the dominant colour: negative space
+Video slides inside a carousel get the full video metrics above.
 """
-import argparse, hashlib, json, math, os, subprocess, sys
+import argparse, hashlib, json, math, os, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -275,6 +285,182 @@ _pending /study_
 """
 
 
+# ---------------------------------------------------------------- images and carousels
+SLIDE_EXT = {".jpg": "image", ".jpeg": "image", ".png": "image", ".webp": "image", ".mp4": "video"}
+
+
+def slides_of(folder):
+    return sorted((p for p in Path(folder).iterdir() if p.suffix.lower() in SLIDE_EXT and not p.name.startswith(".")),
+                  key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.name)])
+
+
+def aspect_of(w, h):
+    return "9:16" if h > w * 1.5 else "4:5" if 1.15 < h / w <= 1.5 else "1:1" if abs(h - w) < w * .1 else "16:9" if w > h * 1.5 else f"{w}x{h}"
+
+
+def measure_image(path):
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    small = np.asarray(im.resize((540, max(1, round(h * 540 / w))), Image.LANCZOS))
+    q = Image.fromarray(small).quantize(colors=5, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:15]
+    counts = sorted(q.getcolors() or [], reverse=True)
+    total = sum(c for c, _ in counts) or 1
+    palette = [{"hex": "#%02x%02x%02x" % tuple(pal[i * 3:i * 3 + 3]), "share": round(c / total, 2)} for c, i in counts]
+    g = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY)
+    lum = float(g.mean()) / 2.55
+    edges = cv2.Canny(g, 80, 160)
+    dom = np.array([int(palette[0]["hex"][k:k + 2], 16) for k in (1, 3, 5)]) if palette else np.zeros(3)
+    empty = float((np.abs(small.astype(np.int16) - dom).max(axis=2) < 18).mean())
+    return {"type": "image", "width": w, "height": h, "aspect": aspect_of(w, h), "palette": palette,
+            "luminance": round(lum, 1), "busy_pct": round(100 * float((edges > 0).mean()), 1), "empty_pct": round(100 * empty, 1)}
+
+
+def frame_at(path, t, width):
+    cap = cv2.VideoCapture(str(path))
+    cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+    ok, fr = cap.read()
+    cap.release()
+    if not ok:
+        return None
+    im = Image.fromarray(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB))
+    return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+
+
+def post_sheet(folder, slides, out, tile_h=480, cols=5):
+    """Every slide in swipe order at the same height; a video slide shows 3 frames (25/50/75 %). Labels: 01 IMG · 02 VID 8.2s."""
+    tiles = []
+    for s in slides:
+        p = Path(folder) / s["file"]
+        tw = max(120, round(tile_h * s["width"] / s["height"]))
+        if s["type"] == "image":
+            tiles.append((Image.open(p).convert("RGB").resize((tw, tile_h), Image.LANCZOS), f"{s['n']:02d} IMG", (13, 18, 34)))
+        else:
+            d = s["duration_s"]
+            for k, f in enumerate((.25, .5, .75)):
+                im = frame_at(p, d * f, tw)
+                if im is not None:
+                    tiles.append((im.resize((tw, tile_h)), f"{s['n']:02d} VID {d}s · {d * f:.1f}s", (10, 92, 255)))
+    if not tiles:
+        raise RuntimeError("no readable slides")
+    gap = 8
+    rows = [tiles[i:i + cols] for i in range(0, len(tiles), cols)]
+    W = max(sum(t[0].width for t in r) + gap * (len(r) + 1) for r in rows)
+    sheet = Image.new("RGB", (W, len(rows) * (tile_h + gap) + gap), (13, 18, 34))
+    f_lbl = font(17)
+    y = gap
+    for r in rows:
+        x = gap
+        for im, lbl, col in r:
+            d = ImageDraw.Draw(im)
+            d.rounded_rectangle((6, 6, 16 + d.textlength(lbl, font=f_lbl), 32), 6, fill=col)
+            d.text((11, 9), lbl, font=f_lbl, fill="white")
+            sheet.paste(im, (x, y))
+            x += im.width + gap
+        y += tile_h + gap
+    sheet.save(out, quality=85)
+
+
+def post_card_md(cid, meta, m):
+    note = f" · note: “{meta['note']}”" if meta.get("note") else ""
+    tags = f" · tags: {', '.join(meta['tags'])}" if meta.get("tags") else ""
+    rows = []
+    for s in m["slides"]:
+        if s["type"] == "image":
+            pal = " ".join(f"`{c['hex']}` {round(c['share'] * 100)}%" for c in s["palette"][:3])
+            rows.append(f"| {s['n']:02d} | image | {s['width']}×{s['height']} | {s['aspect']} | {pal} | {s['luminance']} | {s['busy_pct']}% | {s['empty_pct']}% | — |")
+        else:
+            rows.append(f"| {s['n']:02d} | video | {s['width']}×{s['height']} | {s['aspect']} | — | — | — | — | {s['duration_s']}s · motion {s['mean_motion']} · "
+                        f"pan {s['pan_frames_pct']}% · cuts {s['hard_cuts']} · events {s['events_per_s']}/s |")
+    clip = f" · `clip.mp4` (5 s from slide {m['clip_slide']:02d} at {m['clip_start_s']}s)" if m.get("clip_slide") else ""
+    return f"""# {cid}
+
+Source: {meta.get('url') or ', '.join(meta.get('file_names') or [meta.get('file_name') or 'upload'])}{note}{tags}
+{m['kind']} · {m['slide_count']} slide{'s' if m['slide_count'] != 1 else ''} ({m['image_count']} image, {m['video_count']} video) · {m['aspect']}
+Files: `sheet.jpg` (every slide in swipe order; video slides as 3 frames) · `thumb.jpg`{clip} · `metrics.json` · slides in `references/inbox/{cid}/`
+
+## Slides (mechanical — {m['engine']})
+Light = mean luminance 0–100 · Busy = edge pixels (text/graphic density) · Empty = negative space around the dominant colour.
+
+| # | Type | Size | Aspect | Palette (top 3) | Light | Busy | Empty | Video |
+|---|---|---|---|---|---|---|---|---|
+{chr(10).join(rows)}
+
+## Techniques
+<!-- studier fills this via /study: 3–6 bullets. Each = technique · slide n (and timestamp for a video slide) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. For still slides read: the slide-1 hook, layout grid, type scale and weight, colour, the one data form, how slide n hands off to n+1, the last slide. Then set "studied": true in references/index.json. -->
+_pending /study_
+"""
+
+
+def ingest_post(folder, force=False):
+    folder = Path(folder)
+    cid = folder.name
+    out = CARDS / cid
+    files = slides_of(folder)
+    if not files:
+        raise RuntimeError(f"{folder} has no slides (expected 01.jpg, 02.mp4 …)")
+    ix = load_index()
+    digest = hashlib.sha256("".join(sha256(p) for p in files).encode()).hexdigest()
+    dup = next((c for c in ix["cards"] if c.get("sha256") == digest and c["id"] != cid), None)
+    if dup and not force:
+        print(f"= {cid}: same post as {dup['id']} — skipped")
+        return None
+    if (out / "metrics.json").exists() and not force:
+        if json.loads((out / "metrics.json").read_text()).get("sha256") == digest:
+            print(f"= {cid}: already measured — skipped")
+            return None
+    meta_p = INBOX / f"{cid}.json"
+    meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+    out.mkdir(parents=True, exist_ok=True)
+    print(f"→ {cid}: measuring {len(files)} slide{'s' if len(files) > 1 else ''}")
+    slides = []
+    for n, p in enumerate(files, 1):
+        if SLIDE_EXT[p.suffix.lower()] == "image":
+            s = measure_image(p)
+        else:
+            v = measure(p)
+            s = {"type": "video", "width": v["width"], "height": v["height"], "aspect": aspect_of(v["width"], v["height"]), "duration_s": v["duration_s"],
+                 **{k: v[k] for k in ("mean_motion", "pan_frames_pct", "direction_reversals_per_s", "still_frames_pct", "hard_cuts", "cut_times_s",
+                                      "avg_shot_s", "events_per_s", "max_gap_between_events_s", "event_times_s", "push_in_pct_per_s")},
+                 "_per_second": v["per_second"]}
+        slides.append({"n": n, "file": p.name, **s})
+    vids = [s for s in slides if s["type"] == "video"]
+    kind = meta.get("kind") or ("image" if len(slides) == 1 and not vids else "carousel")
+    m = {"engine": f"ingest v{VERSION}", "kind": kind, "slide_count": len(slides), "image_count": len(slides) - len(vids), "video_count": len(vids),
+         "aspect": slides[0]["aspect"], "width": slides[0]["width"], "height": slides[0]["height"],
+         "video_s": round(sum(s["duration_s"] for s in vids), 2), "slides": slides}
+    post_sheet(folder, slides, out / "sheet.jpg")
+    first = folder / slides[0]["file"]
+    th = Image.open(first).convert("RGB") if slides[0]["type"] == "image" else frame_at(first, min(1.0, slides[0]["duration_s"] / 2), 360)
+    th.resize((360, round(th.height * 360 / th.width)), Image.LANCZOS).save(out / "thumb.jpg", quality=80)
+    main_v = max(vids, key=lambda s: s["duration_s"]) if vids else None
+    if main_v:   # the densest 5 s of the longest video slide, for the studier and RM Inbox
+        vm = {"analysed_s": main_v["duration_s"], "event_times_s": main_v["event_times_s"],
+              "per_second": main_v["_per_second"]}
+        m["clip_slide"], m["clip_start_s"] = main_v["n"], best_clip(folder / main_v["file"], vm, out / "clip.mp4")
+    elif (out / "clip.mp4").exists():
+        (out / "clip.mp4").unlink()
+    for s in vids:
+        s.pop("_per_second", None)
+    m["sha256"] = digest
+    m["measured"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    (out / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+    if not (out / "card.md").exists() or force:
+        (out / "card.md").write_text(post_card_md(cid, meta, m))
+    entry = next((c for c in ix["cards"] if c["id"] == cid), None)
+    keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
+    mv = lambda k: main_v[k] if main_v else None
+    ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
+    ix["cards"].append({"id": cid, "kind": kind, "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []),
+                        "slides": len(slides), "images": m["image_count"], "videos": m["video_count"], "dur": m["video_s"], "aspect": m["aspect"],
+                        "pan": mv("pan_frames_pct"), "rev": mv("direction_reversals_per_s"), "motion": mv("mean_motion"), "cuts": mv("hard_cuts"),
+                        "ev_s": mv("events_per_s"), "gap": mv("max_gap_between_events_s"),
+                        "techniques": keep.get("techniques", []), "studied": keep.get("studied", False), "sha256": digest})
+    save_index(ix)
+    print(f"✓ {cid}: {kind} · {len(slides)} slide{'s' if len(slides) > 1 else ''} ({m['image_count']} image, {m['video_count']} video) · {m['aspect']}")
+    return m
+
+
 def load_index():
     if INDEX.exists():
         j = json.loads(INDEX.read_text())
@@ -326,7 +512,7 @@ def ingest(video, force=False):
     entry = next((c for c in ix["cards"] if c["id"] == cid), None)
     keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
     ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
-    ix["cards"].append({"id": cid, "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []),
+    ix["cards"].append({"id": cid, "kind": "reel", "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []),
                         "dur": m["duration_s"], "aspect": m["aspect"], "pan": m["pan_frames_pct"], "rev": m["direction_reversals_per_s"],
                         "motion": m["mean_motion"], "cuts": m["hard_cuts"], "ev_s": m["events_per_s"], "gap": m["max_gap_between_events_s"],
                         "techniques": keep.get("techniques", []), "studied": keep.get("studied", False), "sha256": digest})
@@ -338,7 +524,7 @@ def ingest(video, force=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("videos", nargs="*")
+    ap.add_argument("videos", nargs="*", help="reel .mp4 files and/or image/carousel folders")
     ap.add_argument("--mechanical", action="store_true", help="(default) sheet, clip, metrics; techniques wait for /study")
     ap.add_argument("--force", action="store_true", help="re-measure even if already carded")
     ap.add_argument("--metrics", action="store_true", help="print metrics for the given videos; write nothing")
@@ -349,11 +535,11 @@ def main():
             m.pop("per_second")
             print(json.dumps(m, indent=1))
         return
-    vids = [Path(v) for v in a.videos] or sorted(INBOX.glob("*.mp4"))
+    vids = [Path(v) for v in a.videos] or sorted([*INBOX.glob("*.mp4"), *(p for p in INBOX.iterdir() if p.is_dir())])
     failed = 0
     for v in vids:
         try:
-            ingest(v, a.force)
+            ingest_post(v, a.force) if v.is_dir() else ingest(v, a.force)
         except Exception as e:  # one bad video must not stop the rest
             failed += 1
             print(f"✗ {v.stem}: {e}", file=sys.stderr)
