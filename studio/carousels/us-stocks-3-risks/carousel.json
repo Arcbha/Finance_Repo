@@ -1,0 +1,93 @@
+{
+ "story": "us-stocks-3-risks",
+ "title": "Your US gain comes home in rupees",
+ "theme": "launch",
+ "facts": "studio/reels/us-stocks-3-risks/notes.md (Facts used — two sources each)",
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "US stocks · for Indian investors",
+   "title": "Your US gain comes home in *rupees*",
+   "sub": "Before you move money abroad, see what a dollar gain is worth back home."
+  },
+  {
+   "type": "chart",
+   "kicker": "Why everyone is looking abroad",
+   "title": "Your home market, this year",
+   "series": {
+    "file": "studio/reels/us-stocks-3-risks/prices.json",
+    "key": "NIFTY50",
+    "label": "Nifty 50"
+   },
+   "from": "2025-12-31",
+   "to": "2026-10-30"
+  },
+  {
+   "type": "steps",
+   "kicker": "A simple example",
+   "title": "Say you buy 10 Google shares",
+   "items": [
+    {
+     "text": "10 shares at $240, dollar at ₹95",
+     "value": "₹2,28,000",
+     "cite": "notes.md row ₹2,28,000 (10 × 240 × 95)"
+    },
+    {
+     "text": "The share rises to $280",
+     "value": "*^+16.7%* in dollars",
+     "cite": "notes.md row $ +16.7% (computed)"
+    },
+    {
+     "text": "The rupee strengthens to ₹90",
+     "value": "Each dollar brings less home",
+     "cite": "notes.md example inputs"
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "Same trade, two scorecards",
+   "title": "Your gain shrinks on the way home",
+   "left": {
+    "label": "In dollars",
+    "value": "+16.7%",
+    "tone": "pos",
+    "note": "$2,400 → $2,800",
+    "cite": "notes.md row $ +16.7%"
+   },
+   "right": {
+    "label": "In rupees",
+    "value": "+10.5%",
+    "tone": "pos",
+    "note": "₹2,28,000 → ₹2,52,000",
+    "cite": "notes.md row ₹ +10.5%"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "us-stocks-3-risks",
+   "from": 14,
+   "to": 24,
+   "y": 0.3
+  },
+  {
+   "type": "figure",
+   "kicker": "Then comes tax",
+   "value": "24 months",
+   "label": "Sell before this, and India taxes the gain like your *salary*",
+   "note": "Your income-tax slab rate applies.",
+   "cite": "notes.md row 24 MONTHS (Mint + second source)"
+  },
+  {
+   "type": "statement",
+   "kicker": "And one more catch",
+   "text": "Small US stocks can have few buyers. You may sell for *less*."
+  },
+  {
+   "type": "end",
+   "line": "Your gain is in dollars. Your life is in *rupees*.",
+   "cta": "Send this to a friend buying US stocks."
+  }
+ ],
+ "caption": "Nifty is down, so US stocks look tempting. But your gain comes home in rupees.\n\nSay you buy 10 Google shares at $240 with the dollar at ₹95. The share rises to $280 (+16.7%). If the rupee strengthens to ₹90, your rupee gain is +10.5%. Sell within 24 months and India taxes it at your slab rate.\n\nAn example to explain the maths, not advice. Save this and send it to a friend buying US stocks."
+}

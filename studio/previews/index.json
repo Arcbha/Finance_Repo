@@ -433,5 +433,59 @@
    "mb": 1.6,
    "rendered": "2026-10-19T16:11:57Z"
   }
+ ],
+ "carousels": [
+  {
+   "slug": "us-stocks-3-risks",
+   "kind": "carousel",
+   "title": "Your US gain comes home in rupees",
+   "theme": "launch",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/01.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/02.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/03.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/04.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/04.png"
+    },
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/us-stocks-3-risks/05.mp4",
+     "poster": "studio/previews/carousels/us-stocks-3-risks/05.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/05.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/06.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/07.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/us-stocks-3-risks/08.jpg",
+     "full": "studio/carousels/us-stocks-3-risks/out/08.png"
+    }
+   ],
+   "caption": "Nifty is down, so US stocks look tempting. But your gain comes home in rupees.\n\nSay you buy 10 Google shares at $240 with the dollar at ₹95. The share rises to $280 (+16.7%). If the rupee strengthens to ₹90, your rupee gain is +10.5%. Sell within 24 months and India taxes it at your slab rate.\n\nAn example to explain the maths, not advice. Save this and send it to a friend buying US stocks.",
+   "rendered": "2026-11-09T13:25:40Z"
+  }
  ]
 }

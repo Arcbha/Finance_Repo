@@ -118,4 +118,5 @@ The studio is a second production line that runs alongside the Remotion flow: an
   `python3 engine/render.py <slug> final` (resumable, parallel) · `npm run style-audit -- <slug>` (MOTION-SYSTEM §8 → audit/style.txt + style-sheet.jpg) ·
   `python3 engine/compare.py <mp4> <reference.mp4>`.
 - Shot types and objects: `engine/shots.json` (the only source of truth; unknown types are rejected).
+- Carousels (4:5 still + video slides): `/carousel <slug>` → `studio/carousels/<slug>/carousel.json` → `python3 engine/carousel.py <slug>` (render + audit + RM Inbox preview). Spec: `engine/CAROUSEL.md`.
 - Commands (Claude Code): `/study` · `/reel <slug>` (visuals first, no approval stop: automatic script check → preview on free estimated timings) · `/reel <slug> voice` (later: paid take, re-anchor, final) · `/critique <slug>` · `/rate <slug> "notes" published|not-published` · `/consolidate` (weekly). Agents: `.claude/agents/` (studier, director, builder, critic, learner).
