@@ -1,0 +1,257 @@
+{
+  "slug": "nvidia-huang-nasdaq-rebound",
+  "theme": "launch",
+  "background": "wall-night",
+  "camera": "v2",
+  "signature": "MarketWall",
+  "captions": {
+    "style": "play",
+    "rhythm": "even",
+    "camera": "phrase",
+    "levels": [
+      0.0,
+      0.008,
+      0.016,
+      0.024
+    ],
+    "rotation": [
+      "quote-flash"
+    ],
+    "cues": {
+      "17": "quote-cite",
+      "18": "quote-cite"
+    }
+  },
+  "opener": {
+    "style": "bold",
+    "company": [
+      "Nvidia",
+      "NVDA"
+    ],
+    "texts": [
+      {
+        "text": "NVDA",
+        "purpose": "company"
+      },
+      {
+        "text": "−8.8%",
+        "purpose": "figure"
+      },
+      {
+        "text": "DAY LOW · MON",
+        "purpose": "context"
+      },
+      {
+        "text": "NASDAQ",
+        "purpose": "tension"
+      },
+      {
+        "text": "01 MONDAY",
+        "purpose": "context"
+      }
+    ]
+  },
+  "novelty": [
+    {
+      "id": "wall-night",
+      "kind": "background",
+      "what": "a night-time market wall as the reel's ground: full-bleed heatmap tiles that re-quote on their own clocks (the market keeps trading under every hold), deep green-black grade, drifting haze and grain"
+    },
+    {
+      "id": "market-wall",
+      "kind": "shot",
+      "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; pull-back reveal, notch drops on 'sold', the tile falls out of its row on 'can't'"
+    },
+    {
+      "id": "caption-quote-flash",
+      "kind": "caption",
+      "what": "headline subtitle whose key words land in a quote cell that flashes green/red/blue like a terminal price update and settles to a hairline box with corner handles and an up/down tick"
+    },
+    {
+      "id": "tile-unfold",
+      "kind": "transition",
+      "what": "the host tile unfolds into its own price panel (heavy curve, red skin → dark glass) and folds back into its slot on the next chapter"
+    },
+    {
+      "id": "shared-world-camera",
+      "kind": "camera",
+      "what": "every A-roll shot is a window on one persistent world; the active shot lends the world its camera keys, so shot changes have no seams"
+    }
+  ],
+  "motionRef": [
+    {
+      "card": "ig-DfKFK7RJdjl",
+      "ref": [
+        10.93,
+        11.67
+      ],
+      "reel": "WallRivals",
+      "what": "chapter hand-off: host bead hop 0.27 s E.bez(.5,1,.89,1), scroll 0.40 s E.bez(.25,.1,.25,1), old content out ease-in, overlap ≥ 0.1 s"
+    },
+    {
+      "card": "ig-DfKFK7RJdjl",
+      "ref": [
+        69.13,
+        72.5
+      ],
+      "reel": "WallRecap",
+      "what": "spine → recap: bead runs the stations decelerating (E.bez(.25,1,.5,1)), ticks follow the bead"
+    }
+  ],
+  "broll": [],
+  "shots": [
+    {
+      "type": "WallPoster",
+      "props": {
+        "low": "figures:nvda_day_low_usd",
+        "prev": "figures:nvda_prev_close_usd",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "t:0",
+        "hurt": "word:hurt"
+      }
+    },
+    {
+      "type": "MarketWall",
+      "props": {
+        "mode": "reveal",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:The",
+        "a": "word:Nasdaq",
+        "b": "word:rose"
+      }
+    },
+    {
+      "type": "WallLine",
+      "props": {
+        "aroll": true,
+        "kinetic": true,
+        "explain": true
+      },
+      "anchors": {
+        "in": "word:but",
+        "nvidia": "word:Nvidia",
+        "fell": "word:fell",
+        "value": "word:almost",
+        "valueEnd": "end:9%",
+        "tag": "word:one"
+      }
+    },
+    {
+      "type": "WallRivals",
+      "props": {
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:Even",
+        "rivals": "word:rivals",
+        "amd": "word:A",
+        "amdUp": "word:D",
+        "avgo": "word:Broadcom",
+        "avgoUp": "word:Broadcom+0.39",
+        "went": "word:went",
+        "up": "word:up"
+      }
+    },
+    {
+      "type": "WallCase",
+      "props": {
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:According",
+        "reports": "word:reports",
+        "jensen": "word:Jensen",
+        "china": "word:China",
+        "board": "word:So",
+        "investigation": "word:investigation",
+        "denies": "word:denies",
+        "boardWords": "word:board#2",
+        "reason": "word:reason"
+      }
+    },
+    {
+      "type": "MarketWall",
+      "props": {
+        "mode": "sold",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:But",
+        "a": "word:Monday",
+        "b": "word:sold",
+        "c": "word:anyway"
+      }
+    },
+    {
+      "type": "WallFund",
+      "props": {
+        "aroll": true,
+        "kinetic": true,
+        "explain": true
+      },
+      "anchors": {
+        "in": "word:If",
+        "nasdaq": "word:Nasdaq",
+        "fund": "word:fund",
+        "nvInside": "word:Nvidia's",
+        "but": "word:but",
+        "index": "word:index",
+        "up": "word:up"
+      }
+    },
+    {
+      "type": "WallRecap",
+      "props": {
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:can-0.51",
+        "absorb": "word:absorb",
+        "company": "word:company's"
+      }
+    },
+    {
+      "type": "MarketWall",
+      "props": {
+        "mode": "alone",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:single-0.18",
+        "a": "word:single",
+        "b": "word:can't"
+      }
+    },
+    {
+      "type": "WallCta",
+      "props": {
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:Stock#2",
+        "or": "word:or",
+        "fund": "word:fund",
+        "comment": "word:Comment"
+      }
+    },
+    {
+      "type": "EndBrand",
+      "in": "sweep",
+      "anchors": {
+        "in": "end:below"
+      }
+    }
+  ]
+}

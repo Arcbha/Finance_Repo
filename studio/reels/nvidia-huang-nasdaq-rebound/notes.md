@@ -86,3 +86,29 @@ All closes Oct 29 – Nov 6 for NVDA, NDX, IXIC, AMD, AVGO: Nasdaq.com = Yahoo t
 | Slop-free | 4 |
 | Payoff closes the QUESTION | 4 |
 | One natural CTA | 4 |
+
+## Director — Phase B (visual, estimated timings, 2026-11-09)
+- **Angle:** same Monday, one weekend hit one stock, not its market: the red tile fell while the wall of green around it (Nasdaq, AMD, Broadcom) rose — so the fund that holds the tile went up anyway.
+- **Visual idea:** ONE night-time market wall (a heatmap of green tiles that keep re-quoting) with ONE red Nvidia tile as the host; every chapter is a window on that same wall: the tile unfolds into its price panel, gathers case cards, sinks a notch, is boxed into the fund, steps out of it, and finally falls out of its row.
+- **Signature (MarketWall, 3×, 6.5 s):** the full-bleed wall with the single red tile — pull-back reveal at 3.49 s, the notch drop on "sold anyway" (31.8 s), the fall-out on "can't" (44.4 s), which answers frame 0 with an empty slot.
+
+### Frame 0 (T26) — three options, picked #1
+1. **Picked:** macro on a red Nvidia tile in a dark green wall, "−8.8%" sliding down out from behind it (BOLD poster, text-behind-subject depth). It's arresting because of the contrast, and it shows the stake with no label.
+2. A wall of green ▲ tiles with one tile already falling through the frame, motion-blurred: strong, but the company reads late.
+3. A cracked red ticker cell "NVDA" on a green board: reads like a diagram, so rejected.
+
+### Hook
+- Visual: frame 0 is already moving (the figure is mid-slide, the tile's LED scan sweeps at 0.28 s); the scale jump comes on "The" at 3.49 s, pulling back to the wall, and the green wave runs out on "rose".
+- Text (opener.texts): NVDA (company, 0.3 s) → −8.8% (figure, readable by 0.5 s) → DAY LOW · MON (context, 1.3 s) → NASDAQ ▲ (tension, 3.75 s) → 01 MONDAY (context). `hook_check` ✓ (company on screen at 0.3 s).
+
+### Asset list (T27 — data-asset names, first appearance)
+nasdaq-wall 0 · nvda-tile 0 · logo-nvidia 0 · poster-figure 0 · poster-ticker 0.2 · poster-meta 1.3 · spine 3.55 · chapter-1…5 3.6 · host-bead 3.7 · nasdaq-pill 3.75 · price-panel 4.9 · fri-close 5.2 · hero-figure 6.1 · mon-low 6.4 · day-low-tag 6.9 · amd-tile 8.9 · avgo-tile 9.1 · logo-amd 9.6 · logo-broadcom 10.4 · card-allegation 12.9 · ceo-tag 16.8 · info-line 19.8 · card-board 23.1 · card-denial 25.0 · quote-line 28.5 · sell-trail 33.4 · fund-box 36.6 · fund-label 36.8 · index-pill 39.2 · recap-fund 41.9 · recap-stock 43.1 · empty-slot 45.7 · cta-stock 46.3 · cta-question 46.7 · cta-fund 46.9 · cta-pill 47.4. Repeatable asset: nvda-tile (poster → wall → panel → cards → notch → fund → recap → fall). Kinetic beat: WallRivals (pinned red tile, 8 eased snaps in 2.4 s, still read 11.5–12.1 s).
+
+### Reel-local code (for the learner if published)
+`shots/world.js` (one shared world + background `wall-night`), `shots/quoteflash.js` (captions `quote-flash` / `quote-cite`), shots WallPoster · MarketWall · WallLine · WallRivals · WallCase · WallFund · WallRecap · WallCta (thin windows that lend the world their anchors and camera keys).
+
+### Pending / gaps (director)
+- **B-roll: 0 % for now.** The Jensen Huang photo is still blocked (Wikimedia HTTP 429, three times), so its B-roll entry (full, on "Jensen Huang" 16.79–18.06 s, inEase [.2,0,0,1] 0.27 s / outEase [.5,0,.8,.4] 0.18 s) is **left out of shotlist.broll** until the file lands. A-roll keeps the CEO tag on that line. Even with Huang the reel sits at ≈ 2.6 %, under T2's 8 % explainer floor; proposed extra B-roll for the editor to approve (each ≤ 1.4 s, never over a landing figure or an explainer): Nvidia HQ (Santa Clara) on "So on Sunday, the board…" 20.8–22.0 s, before the board card lands at 23.06 s.
+- **HeadlineProof (F23) missing:** no primary document found for the board's Sunday statement (searched; no Nvidia newsroom / SEC 8-K URL came up). If the orchestrator finds the statement URL, add a HeadlineProof crop on "in its words" (27.1 s) through `engine/assets.py --article <url>`. Never the news site.
+- Even rhythm splits "almost / 9%" across two subtitle lines (cues 3–4). The wording stays unchanged.
+- Preview cut: render **0–11.6 s** rather than a hard 10 s, so both rival flips (AMD 9.44, Broadcom 10.23) and the "up" wave (11.27) are in.
