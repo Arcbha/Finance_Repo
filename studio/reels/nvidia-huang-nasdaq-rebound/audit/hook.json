@@ -1,0 +1,28 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.3,
+ "declared": [
+  {
+   "text": "NVDA",
+   "purpose": "company"
+  },
+  {
+   "text": "−8.8%",
+   "purpose": "figure"
+  },
+  {
+   "text": "DAY LOW · MON",
+   "purpose": "context"
+  },
+  {
+   "text": "NASDAQ",
+   "purpose": "tension"
+  },
+  {
+   "text": "01 MONDAY",
+   "purpose": "context"
+  }
+ ],
+ "window_s": 3.488
+}

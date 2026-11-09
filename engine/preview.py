@@ -22,9 +22,10 @@ def first(path, pat, default=""):
     return m.group(1).strip() if m else default
 
 
-def make(slug):
+def make(slug, src=None):
     reel = ROOT / "studio/reels" / slug
-    src = reel / "renders" / f"{slug}.mp4"
+    section = src is not None                          # a partial render (render.py --until): the Studio tab marks it
+    src = Path(src) if src else reel / "renders" / f"{slug}.mp4"
     if not src.exists():
         raise SystemExit(f"✗ {src.relative_to(ROOT)} not found — render it first")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -42,9 +43,10 @@ def make(slug):
     entry = {
         "slug": slug,
         "title": first(reel / "script.md", r"^Story:\s*(.+?)(?:\.|;|$)", slug),
+        **({"section": "first part only"} if section else {}),
         "angle": first(reel / "notes.md", r"^[-*\s]*\*{0,2}Angle:?\*{0,2}:?\s*(.+)$", ""),
         "theme": tl.get("theme", {}).get("name", "launch"), "captions": tl.get("captionStyle", "plain"),
-        "moves": len(tl.get("moves", [])), "duration": tl["duration"], "timing": tl.get("timingsSource") or "final",
+        "moves": len(tl.get("moves", [])), "duration": round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip() or tl["duration"]), 2) if section else tl["duration"], "timing": tl.get("timingsSource") or "final",
         "audit": audit, "critic": critic, "mp4": f"studio/previews/{slug}.mp4", "poster": f"studio/previews/{slug}.jpg",
         "mb": round(mp4.stat().st_size / 1e6, 1), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -60,5 +62,9 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)
-    for s in sys.argv[1:]:
-        make(s)
+    args = sys.argv[1:]
+    if "--src" in args:
+        i = args.index("--src"); make(args[0], args[i + 1])
+    else:
+        for s in args:
+            make(s)

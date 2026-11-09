@@ -1,0 +1,1459 @@
+{
+ "slug": "nvidia-huang-nasdaq-rebound",
+ "duration": 50.009,
+ "voiceEnd": 48.309,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "launch",
+  "label": "golden blue on cool white",
+  "dark": false,
+  "canvas": [
+   "#fbfcfe",
+   "#eef0f5",
+   "#e3e6ee"
+  ],
+  "ink": "#0d1222",
+  "inkRGB": "13,18,34",
+  "sub": "#6b7286",
+  "shadowRGB": "13,18,34",
+  "accent": "#0a5cff",
+  "accentRGB": "10,92,255",
+  "accentHi": "#5a8dff",
+  "onAccent": "#ffffff",
+  "surf0": "#ffffff",
+  "surf1": "#f6f7fb",
+  "track": "#d9dde8",
+  "chip": "#eef0f5",
+  "line": "#e1e5ee",
+  "gain": "#1f9d6b",
+  "gainRGB": "31,157,107",
+  "gainHi": "#7fd6b0",
+  "loss": "#ff3b30",
+  "lossRGB": "255,59,48",
+  "lossHi": "#ff8e88",
+  "field": [
+   "#0a3ff0",
+   "#1f6bff",
+   "#5fa0ff"
+  ],
+  "fieldGlow": "#e9f3ff",
+  "fieldDeep": "#0632d6",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "150,185,255",
+  "cellsBg": [
+   "#2050ec",
+   "#0b2496",
+   "#040a2e"
+  ],
+  "capGlow": "255,255,255",
+  "capField": [
+   "#ffffff",
+   "#d6e4ff",
+   "#ffd9d6",
+   "#8fe0bd"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#a9c4ff",
+   "#ff9a93",
+   "#8fe0bd"
+  ],
+  "accentText": "#0a5cff",
+  "capLight": [
+   "#0d1222",
+   "#0a5cff",
+   "#ff3b30",
+   "#1f9d6b"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 1.061,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 3.488,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 4.9,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 6.55,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 8.273,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 9.616,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 12.063,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 13.556,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 15.502,
+   "amt": 0.016,
+   "lvl": 0.016,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 16.79,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 18.06,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 20.8,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 24.586,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 26.048,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 28.041,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 29.667,
+   "amt": 0.024,
+   "lvl": 0.024,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 31.756,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 32.785,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 34.925,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 36.34,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 38.633,
+   "amt": 0.016,
+   "lvl": 0.016,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 41.147,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 42.374,
+   "amt": 0.008,
+   "lvl": 0.008,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 44.356,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 46.311,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  }
+ ],
+ "broll": [],
+ "localShots": [
+  "MarketWall",
+  "WallCase",
+  "WallCta",
+  "WallFund",
+  "WallLine",
+  "WallPoster",
+  "WallRecap",
+  "WallRivals"
+ ],
+ "localFiles": [
+  "MarketWall",
+  "WallCase",
+  "WallCta",
+  "WallFund",
+  "WallLine",
+  "WallPoster",
+  "WallRecap",
+  "WallRivals",
+  "quoteflash",
+  "world"
+ ],
+ "background": "wall-night",
+ "novelty": [
+  {
+   "id": "wall-night",
+   "kind": "background",
+   "what": "a night-time market wall as the reel's ground: full-bleed heatmap tiles that re-quote on their own clocks (the market keeps trading under every hold), deep green-black grade, drifting haze and grain"
+  },
+  {
+   "id": "market-wall",
+   "kind": "shot",
+   "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; pull-back reveal, notch drops on 'sold', the tile falls out of its row on 'can't'"
+  },
+  {
+   "id": "caption-quote-flash",
+   "kind": "caption",
+   "what": "headline subtitle whose key words land in a quote cell that flashes green/red/blue like a terminal price update and settles to a hairline box with corner handles and an up/down tick"
+  },
+  {
+   "id": "tile-unfold",
+   "kind": "transition",
+   "what": "the host tile unfolds into its own price panel (heavy curve, red skin → dark glass) and folds back into its slot on the next chapter"
+  },
+  {
+   "id": "shared-world-camera",
+   "kind": "camera",
+   "what": "every A-roll shot is a window on one persistent world; the active shot lends the world its camera keys, so shot changes have no seams"
+  }
+ ],
+ "signature": "MarketWall",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "WallPoster",
+   "in": null,
+   "props": {
+    "low": {
+     "value": 170.24,
+     "display": "$170",
+     "sources": [
+      "Nasdaq.com NVDA info, 11:38 AM ET 9 Nov 2026",
+      "Yahoo Finance NVDA chart meta, 11:37 AM ET 9 Nov 2026"
+     ]
+    },
+    "prev": {
+     "value": 186.64,
+     "display": "$186.64",
+     "sources": [
+      "Nasdaq.com NVDA historical 11/06/2026",
+      "Yahoo Finance NVDA chart 2026-11-06"
+     ]
+    },
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 0.0,
+    "hurt": 2.813
+   }
+  },
+  {
+   "type": "MarketWall",
+   "in": null,
+   "props": {
+    "mode": "reveal",
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 3.488,
+    "a": 3.747,
+    "b": 4.205
+   }
+  },
+  {
+   "type": "WallLine",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true,
+    "explain": true
+   },
+   "at": {
+    "in": 4.9,
+    "nvidia": 5.159,
+    "fell": 5.617,
+    "value": 6.092,
+    "valueEnd": 6.709,
+    "tag": 6.923
+   }
+  },
+  {
+   "type": "WallRivals",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 8.273,
+    "rivals": 8.858,
+    "amd": 9.436,
+    "amdUp": 9.796,
+    "avgo": 10.234,
+    "avgoUp": 10.624,
+    "went": 10.945,
+    "up": 11.27
+   }
+  },
+  {
+   "type": "WallCase",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 12.063,
+    "reports": 12.912,
+    "jensen": 16.79,
+    "china": 19.758,
+    "board": 20.8,
+    "investigation": 23.064,
+    "denies": 24.978,
+    "boardWords": 26.566,
+    "reason": 28.492
+   }
+  },
+  {
+   "type": "MarketWall",
+   "in": null,
+   "props": {
+    "mode": "sold",
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 31.756,
+    "a": 32.208,
+    "b": 33.442,
+    "c": 33.767
+   }
+  },
+  {
+   "type": "WallFund",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true,
+    "explain": true
+   },
+   "at": {
+    "in": 34.925,
+    "nasdaq": 35.882,
+    "fund": 36.599,
+    "nvInside": 37.044,
+    "but": 38.633,
+    "index": 39.151,
+    "up": 40.259
+   }
+  },
+  {
+   "type": "WallRecap",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 41.147,
+    "absorb": 41.916,
+    "company": 42.633
+   }
+  },
+  {
+   "type": "MarketWall",
+   "in": null,
+   "props": {
+    "mode": "alone",
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 44.356,
+    "a": 44.536,
+    "b": 45.386
+   }
+  },
+  {
+   "type": "WallCta",
+   "in": null,
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "at": {
+    "in": 46.311,
+    "or": 46.702,
+    "fund": 46.895,
+    "comment": 47.44
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "props": {},
+   "at": {
+    "in": 48.309
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "If you own",
+   "words": [
+    {
+     "t": "If",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "own",
+     "k": "",
+     "sp": false,
+     "at": 0.35
+    }
+   ],
+   "out": 1.061,
+   "style": "quote-flash"
+  },
+  {
+   "in": 1.061,
+   "text": "Nvidia from India, Monday *hurt.*",
+   "words": [
+    {
+     "t": "Nvidia",
+     "k": "",
+     "sp": true,
+     "at": 1.061
+    },
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 1.061
+    },
+    {
+     "t": "India,",
+     "k": "",
+     "sp": true,
+     "at": 1.061
+    },
+    {
+     "t": "Monday",
+     "k": "",
+     "sp": true,
+     "at": 2.355
+    },
+    {
+     "t": "hurt.",
+     "k": "a",
+     "sp": false,
+     "at": 2.355
+    }
+   ],
+   "out": 3.488,
+   "style": "quote-flash"
+  },
+  {
+   "in": 3.488,
+   "text": "The Nasdaq *^rose,*",
+   "words": [
+    {
+     "t": "The",
+     "k": "",
+     "sp": true,
+     "at": 3.488
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": true,
+     "at": 3.488
+    },
+    {
+     "t": "rose,",
+     "k": "^",
+     "sp": false,
+     "at": 3.488
+    }
+   ],
+   "out": 4.9,
+   "style": "quote-flash"
+  },
+  {
+   "in": 4.9,
+   "text": "but Nvidia fell *_almost*",
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 4.9
+    },
+    {
+     "t": "Nvidia",
+     "k": "",
+     "sp": true,
+     "at": 4.9
+    },
+    {
+     "t": "fell",
+     "k": "",
+     "sp": false,
+     "at": 5.617
+    },
+    {
+     "t": "almost",
+     "k": "_",
+     "sp": false,
+     "at": 5.617
+    }
+   ],
+   "out": 6.55,
+   "style": "quote-flash"
+  },
+  {
+   "in": 6.55,
+   "text": "*_9%* at one point.",
+   "words": [
+    {
+     "t": "9%",
+     "k": "_",
+     "sp": true,
+     "at": 6.55
+    },
+    {
+     "t": "at",
+     "k": "",
+     "sp": true,
+     "at": 6.55
+    },
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 6.923
+    },
+    {
+     "t": "point.",
+     "k": "",
+     "sp": false,
+     "at": 6.923
+    }
+   ],
+   "out": 8.273,
+   "style": "quote-flash"
+  },
+  {
+   "in": 8.273,
+   "text": "Even its rivals,",
+   "words": [
+    {
+     "t": "Even",
+     "k": "",
+     "sp": true,
+     "at": 8.273
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 8.273
+    },
+    {
+     "t": "rivals,",
+     "k": "",
+     "sp": false,
+     "at": 8.273
+    }
+   ],
+   "out": 9.616,
+   "style": "quote-flash"
+  },
+  {
+   "in": 9.616,
+   "text": "AMD and Broadcom, went *^up.*",
+   "words": [
+    {
+     "t": "AMD",
+     "k": "",
+     "sp": true,
+     "at": 9.616
+    },
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 9.616
+    },
+    {
+     "t": "Broadcom,",
+     "k": "",
+     "sp": true,
+     "at": 9.616
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 10.945
+    },
+    {
+     "t": "up.",
+     "k": "^",
+     "sp": false,
+     "at": 10.945
+    }
+   ],
+   "out": 12.063,
+   "style": "quote-flash"
+  },
+  {
+   "in": 12.063,
+   "text": "According to reports,",
+   "words": [
+    {
+     "t": "According",
+     "k": "",
+     "sp": true,
+     "at": 12.063
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 12.063
+    },
+    {
+     "t": "reports,",
+     "k": "",
+     "sp": false,
+     "at": 12.063
+    }
+   ],
+   "out": 13.556,
+   "style": "quote-flash"
+  },
+  {
+   "in": 13.556,
+   "text": "US officials suspect a woman",
+   "words": [
+    {
+     "t": "US",
+     "k": "",
+     "sp": true,
+     "at": 13.556
+    },
+    {
+     "t": "officials",
+     "k": "",
+     "sp": true,
+     "at": 13.556
+    },
+    {
+     "t": "suspect",
+     "k": "",
+     "sp": true,
+     "at": 13.556
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 14.93
+    },
+    {
+     "t": "woman",
+     "k": "",
+     "sp": false,
+     "at": 14.93
+    }
+   ],
+   "out": 15.502,
+   "style": "quote-flash"
+  },
+  {
+   "in": 15.502,
+   "text": "close to its boss,",
+   "words": [
+    {
+     "t": "close",
+     "k": "",
+     "sp": true,
+     "at": 15.502
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 15.502
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 16.086
+    },
+    {
+     "t": "boss,",
+     "k": "",
+     "sp": false,
+     "at": 16.086
+    }
+   ],
+   "out": 16.79,
+   "style": "quote-flash"
+  },
+  {
+   "in": 16.79,
+   "text": "*Jensen* *Huang,*",
+   "words": [
+    {
+     "t": "Jensen",
+     "k": "a",
+     "sp": true,
+     "at": 16.79
+    },
+    {
+     "t": "Huang,",
+     "k": "a",
+     "sp": false,
+     "at": 16.79
+    }
+   ],
+   "out": 18.06,
+   "style": "quote-flash"
+  },
+  {
+   "in": 18.06,
+   "text": "of passing information to China.",
+   "words": [
+    {
+     "t": "of",
+     "k": "",
+     "sp": true,
+     "at": 18.06
+    },
+    {
+     "t": "passing",
+     "k": "",
+     "sp": true,
+     "at": 18.06
+    },
+    {
+     "t": "information",
+     "k": "",
+     "sp": true,
+     "at": 18.06
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 19.566
+    },
+    {
+     "t": "China.",
+     "k": "",
+     "sp": false,
+     "at": 19.566
+    }
+   ],
+   "out": 20.8,
+   "style": "quote-flash"
+  },
+  {
+   "in": 20.8,
+   "text": "So on Sunday,",
+   "words": [
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 20.8
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 20.8
+    },
+    {
+     "t": "Sunday,",
+     "k": "",
+     "sp": false,
+     "at": 20.8
+    }
+   ],
+   "out": 21.763,
+   "style": "quote-flash"
+  },
+  {
+   "in": 21.763,
+   "text": "the board opened an *investigation.*",
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 21.763
+    },
+    {
+     "t": "board",
+     "k": "",
+     "sp": true,
+     "at": 21.763
+    },
+    {
+     "t": "opened",
+     "k": "",
+     "sp": true,
+     "at": 21.763
+    },
+    {
+     "t": "an",
+     "k": "",
+     "sp": true,
+     "at": 22.871
+    },
+    {
+     "t": "investigation.",
+     "k": "a",
+     "sp": false,
+     "at": 22.871
+    }
+   ],
+   "out": 24.586,
+   "style": "quote-flash"
+  },
+  {
+   "in": 24.586,
+   "text": "China *denies* it,",
+   "words": [
+    {
+     "t": "China",
+     "k": "",
+     "sp": true,
+     "at": 24.586
+    },
+    {
+     "t": "denies",
+     "k": "a",
+     "sp": true,
+     "at": 24.586
+    },
+    {
+     "t": "it,",
+     "k": "",
+     "sp": false,
+     "at": 24.586
+    }
+   ],
+   "out": 26.048,
+   "style": "quote-flash"
+  },
+  {
+   "in": 26.048,
+   "text": "and the board,",
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 26.048
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 26.048
+    },
+    {
+     "t": "board,",
+     "k": "",
+     "sp": false,
+     "at": 26.048
+    }
+   ],
+   "out": 27.078,
+   "style": "quote-flash"
+  },
+  {
+   "in": 27.078,
+   "text": "in its words,",
+   "words": [
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 27.078
+    },
+    {
+     "t": "its",
+     "k": "",
+     "sp": true,
+     "at": 27.078
+    },
+    {
+     "t": "words,",
+     "k": "",
+     "sp": false,
+     "at": 27.078
+    }
+   ],
+   "out": 28.041,
+   "style": "quote-flash"
+  },
+  {
+   "in": 28.041,
+   "text": "has no reason to believe",
+   "words": [
+    {
+     "t": "has",
+     "k": "",
+     "sp": true,
+     "at": 28.041
+    },
+    {
+     "t": "no",
+     "k": "",
+     "sp": true,
+     "at": 28.041
+    },
+    {
+     "t": "reason",
+     "k": "",
+     "sp": true,
+     "at": 28.041
+    },
+    {
+     "t": "to",
+     "k": "",
+     "sp": true,
+     "at": 28.95
+    },
+    {
+     "t": "believe",
+     "k": "",
+     "sp": false,
+     "at": 28.95
+    }
+   ],
+   "out": 29.667,
+   "style": "quote-cite"
+  },
+  {
+   "in": 29.667,
+   "text": "secrets were compromised.",
+   "words": [
+    {
+     "t": "secrets",
+     "k": "",
+     "sp": true,
+     "at": 29.667
+    },
+    {
+     "t": "were",
+     "k": "",
+     "sp": true,
+     "at": 29.667
+    },
+    {
+     "t": "compromised.",
+     "k": "",
+     "sp": false,
+     "at": 29.667
+    }
+   ],
+   "out": 31.756,
+   "style": "quote-cite"
+  },
+  {
+   "in": 31.756,
+   "text": "But on Monday,",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 31.756
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 31.756
+    },
+    {
+     "t": "Monday,",
+     "k": "",
+     "sp": false,
+     "at": 31.756
+    }
+   ],
+   "out": 32.785,
+   "style": "quote-flash"
+  },
+  {
+   "in": 32.785,
+   "text": "investors sold *_anyway.*",
+   "words": [
+    {
+     "t": "investors",
+     "k": "",
+     "sp": true,
+     "at": 32.785
+    },
+    {
+     "t": "sold",
+     "k": "",
+     "sp": true,
+     "at": 32.785
+    },
+    {
+     "t": "anyway.",
+     "k": "_",
+     "sp": false,
+     "at": 32.785
+    }
+   ],
+   "out": 34.925,
+   "style": "quote-flash"
+  },
+  {
+   "in": 34.925,
+   "text": "If you hold a Nasdaq",
+   "words": [
+    {
+     "t": "If",
+     "k": "",
+     "sp": true,
+     "at": 34.925
+    },
+    {
+     "t": "you",
+     "k": "",
+     "sp": true,
+     "at": 34.925
+    },
+    {
+     "t": "hold",
+     "k": "",
+     "sp": true,
+     "at": 34.925
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 35.702
+    },
+    {
+     "t": "Nasdaq",
+     "k": "",
+     "sp": false,
+     "at": 35.702
+    }
+   ],
+   "out": 36.34,
+   "style": "quote-flash"
+  },
+  {
+   "in": 36.34,
+   "text": "100 fund,",
+   "words": [
+    {
+     "t": "100",
+     "k": "",
+     "sp": true,
+     "at": 36.34
+    },
+    {
+     "t": "fund,",
+     "k": "",
+     "sp": false,
+     "at": 36.34
+    }
+   ],
+   "out": 37.044,
+   "style": "quote-flash"
+  },
+  {
+   "in": 37.044,
+   "text": "Nvidia's in it *too,*",
+   "words": [
+    {
+     "t": "Nvidia's",
+     "k": "",
+     "sp": true,
+     "at": 37.044
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 37.044
+    },
+    {
+     "t": "it",
+     "k": "",
+     "sp": true,
+     "at": 37.761
+    },
+    {
+     "t": "too,",
+     "k": "a",
+     "sp": false,
+     "at": 37.761
+    }
+   ],
+   "out": 38.633,
+   "style": "quote-flash"
+  },
+  {
+   "in": 38.633,
+   "text": "but the index",
+   "words": [
+    {
+     "t": "but",
+     "k": "",
+     "sp": true,
+     "at": 38.633
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 38.633
+    },
+    {
+     "t": "index",
+     "k": "",
+     "sp": false,
+     "at": 38.633
+    }
+   ],
+   "out": 39.542,
+   "style": "quote-flash"
+  },
+  {
+   "in": 39.542,
+   "text": "still went *^up.*",
+   "words": [
+    {
+     "t": "still",
+     "k": "",
+     "sp": true,
+     "at": 39.542
+    },
+    {
+     "t": "went",
+     "k": "",
+     "sp": true,
+     "at": 39.542
+    },
+    {
+     "t": "up.",
+     "k": "^",
+     "sp": false,
+     "at": 39.542
+    }
+   ],
+   "out": 41.152,
+   "style": "quote-flash"
+  },
+  {
+   "in": 41.152,
+   "text": "A fund can absorb",
+   "words": [
+    {
+     "t": "A",
+     "k": "",
+     "sp": true,
+     "at": 41.152
+    },
+    {
+     "t": "fund",
+     "k": "",
+     "sp": true,
+     "at": 41.152
+    },
+    {
+     "t": "can",
+     "k": "",
+     "sp": true,
+     "at": 41.657
+    },
+    {
+     "t": "absorb",
+     "k": "",
+     "sp": false,
+     "at": 41.657
+    }
+   ],
+   "out": 42.374,
+   "style": "quote-flash"
+  },
+  {
+   "in": 42.374,
+   "text": "one company's bad weekend.",
+   "words": [
+    {
+     "t": "one",
+     "k": "",
+     "sp": true,
+     "at": 42.374
+    },
+    {
+     "t": "company's",
+     "k": "",
+     "sp": true,
+     "at": 42.374
+    },
+    {
+     "t": "bad",
+     "k": "",
+     "sp": true,
+     "at": 43.223
+    },
+    {
+     "t": "weekend.",
+     "k": "",
+     "sp": false,
+     "at": 43.223
+    }
+   ],
+   "out": 44.356,
+   "style": "quote-flash"
+  },
+  {
+   "in": 44.356,
+   "text": "A single stock *can't.*",
+   "words": [
+    {
+     "t": "A",
+     "k": "",
+     "sp": true,
+     "at": 44.356
+    },
+    {
+     "t": "single",
+     "k": "",
+     "sp": true,
+     "at": 44.356
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 44.994
+    },
+    {
+     "t": "can't.",
+     "k": "a",
+     "sp": false,
+     "at": 44.994
+    }
+   ],
+   "out": 46.311,
+   "style": "quote-flash"
+  },
+  {
+   "in": 46.311,
+   "text": "Stock or fund? Comment below.",
+   "words": [
+    {
+     "t": "Stock",
+     "k": "",
+     "sp": true,
+     "at": 46.311
+    },
+    {
+     "t": "or",
+     "k": "",
+     "sp": true,
+     "at": 46.311
+    },
+    {
+     "t": "fund?",
+     "k": "",
+     "sp": false,
+     "at": 46.311
+    },
+    {
+     "t": "Comment",
+     "k": "",
+     "sp": true,
+     "at": 47.44
+    },
+    {
+     "t": "below.",
+     "k": "",
+     "sp": false,
+     "at": 47.44
+    }
+   ],
+   "out": 48.709,
+   "style": "quote-flash"
+  }
+ ]
+}

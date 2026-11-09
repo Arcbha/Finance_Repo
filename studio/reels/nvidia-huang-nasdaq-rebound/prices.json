@@ -1,0 +1,149 @@
+{
+  "currency": "USD",
+  "pulled": "2026-11-09T16:38Z (Mon 9 Nov 2026, 11:38 AM ET — US session OPEN; Monday's close is not yet printed)",
+  "sources": {
+    "exchange": "Nasdaq.com (api.nasdaq.com/api/quote/<SYM>/historical + /info) — carried in checks[].nse with exchange: Nasdaq.com",
+    "yahoo": "Yahoo Finance (query1.finance.yahoo.com/v8/finance/chart/<SYM>, range 1mo, interval 1d)"
+  },
+  "series": {
+    "NVDA": {
+      "display": "Nvidia",
+      "exchange": "NASDAQ-GS",
+      "points": [
+        {"date": "2026-10-29", "close": 213.66},
+        {"date": "2026-10-30", "close": 204.64},
+        {"date": "2026-11-02", "close": 202.06},
+        {"date": "2026-11-03", "close": 206.69},
+        {"date": "2026-11-04", "close": 200.13},
+        {"date": "2026-11-05", "close": 181.60},
+        {"date": "2026-11-06", "close": 186.64}
+      ],
+      "intraday": {"date": "2026-11-09", "asOf": "11:38 AM ET", "dayLow": 170.24, "dayHigh": 179.92, "last": 174.98, "note": "session open; day high is below Friday's close, i.e. down all session so far"},
+      "lastTrade": "2026-11-09",
+      "traded": true,
+      "corporateActions": []
+    },
+    "NDX": {
+      "display": "Nasdaq 100 (benchmark)",
+      "benchmark": true,
+      "points": [
+        {"date": "2026-10-29", "close": 29402.51},
+        {"date": "2026-10-30", "close": 28384.85},
+        {"date": "2026-11-02", "close": 27989.82},
+        {"date": "2026-11-03", "close": 28180.26},
+        {"date": "2026-11-04", "close": 28437.17},
+        {"date": "2026-11-05", "close": 26629.81},
+        {"date": "2026-11-06", "close": 26989.99}
+      ],
+      "intraday": {"date": "2026-11-09", "asOf": "11:36 AM ET", "dayLow": 27227.53, "dayHigh": 27903.61, "last": 27720.61, "note": "day low is above Friday's close, i.e. up all session so far"},
+      "lastTrade": "2026-11-09",
+      "traded": true
+    },
+    "IXIC": {
+      "display": "Nasdaq Composite",
+      "points": [
+        {"date": "2026-10-29", "close": 26184.72},
+        {"date": "2026-10-30", "close": 25437.00},
+        {"date": "2026-11-02", "close": 25164.36},
+        {"date": "2026-11-03", "close": 25372.01},
+        {"date": "2026-11-04", "close": 25736.51},
+        {"date": "2026-11-05", "close": 24315.00},
+        {"date": "2026-11-06", "close": 24579.42}
+      ],
+      "intraday": {"date": "2026-11-09", "asOf": "11:36 AM ET", "dayLow": 24762.57, "dayHigh": 25272.45, "last": 25104.66, "note": "day low above Friday's close"},
+      "lastTrade": "2026-11-09",
+      "traded": true
+    },
+    "AMD": {
+      "display": "AMD",
+      "points": [
+        {"date": "2026-10-29", "close": 566.42},
+        {"date": "2026-10-30", "close": 504.80},
+        {"date": "2026-11-02", "close": 466.84},
+        {"date": "2026-11-03", "close": 483.90},
+        {"date": "2026-11-04", "close": 488.78},
+        {"date": "2026-11-05", "close": 404.40},
+        {"date": "2026-11-06", "close": 449.04}
+      ],
+      "intraday": {"date": "2026-11-09", "asOf": "11:38 AM ET", "dayLow": 468.21, "dayHigh": 504.80, "last": 497.07, "note": "day low above Friday's close"},
+      "lastTrade": "2026-11-09",
+      "traded": true
+    },
+    "AVGO": {
+      "display": "Broadcom",
+      "points": [
+        {"date": "2026-10-29", "close": 345.00},
+        {"date": "2026-10-30", "close": 326.08},
+        {"date": "2026-11-02", "close": 322.23},
+        {"date": "2026-11-03", "close": 332.13},
+        {"date": "2026-11-04", "close": 325.48},
+        {"date": "2026-11-05", "close": 291.53},
+        {"date": "2026-11-06", "close": 293.69}
+      ],
+      "intraday": {"date": "2026-11-09", "asOf": "11:38 AM ET", "dayLow": 304.29, "dayHigh": 321.28, "last": 317.06, "note": "day low above Friday's close"},
+      "lastTrade": "2026-11-09",
+      "traded": true
+    }
+  },
+  "checks": [
+    {"symbol": "NVDA", "date": "2026-10-29", "nse": 213.66, "yahoo": 213.66, "exchange": "Nasdaq.com"},
+    {"symbol": "NVDA", "date": "2026-11-06", "nse": 186.64, "yahoo": 186.64, "exchange": "Nasdaq.com"},
+    {"symbol": "NVDA", "date": "2026-11-09", "field": "dayLow (intraday, 11:38 AM ET)", "nse": 170.24, "yahoo": 170.24, "exchange": "Nasdaq.com"},
+    {"symbol": "NDX", "date": "2026-10-29", "nse": 29402.51, "yahoo": 29402.51, "exchange": "Nasdaq.com"},
+    {"symbol": "NDX", "date": "2026-11-06", "nse": 26989.99, "yahoo": 26989.99, "exchange": "Nasdaq.com"},
+    {"symbol": "NDX", "date": "2026-11-09", "field": "dayLow (intraday, 11:36 AM ET)", "nse": 27227.53, "yahoo": 27227.53, "exchange": "Nasdaq.com"},
+    {"symbol": "IXIC", "date": "2026-10-29", "nse": 26184.72, "yahoo": 26184.72, "exchange": "Nasdaq.com"},
+    {"symbol": "IXIC", "date": "2026-11-06", "nse": 24579.42, "yahoo": 24579.43, "exchange": "Nasdaq.com"},
+    {"symbol": "IXIC", "date": "2026-11-09", "field": "dayLow (intraday, 11:36 AM ET)", "nse": 24762.57, "yahoo": 24762.57, "exchange": "Nasdaq.com"},
+    {"symbol": "AMD", "date": "2026-10-29", "nse": 566.42, "yahoo": 566.42, "exchange": "Nasdaq.com"},
+    {"symbol": "AMD", "date": "2026-11-06", "nse": 449.04, "yahoo": 449.04, "exchange": "Nasdaq.com"},
+    {"symbol": "AMD", "date": "2026-11-09", "field": "dayLow (intraday, 11:38 AM ET)", "nse": 468.21, "yahoo": 468.21, "exchange": "Nasdaq.com"},
+    {"symbol": "AVGO", "date": "2026-10-29", "nse": 345.00, "yahoo": 345.00, "exchange": "Nasdaq.com"},
+    {"symbol": "AVGO", "date": "2026-11-06", "nse": 293.69, "yahoo": 293.69, "exchange": "Nasdaq.com"},
+    {"symbol": "AVGO", "date": "2026-11-09", "field": "dayLow (intraday, 11:38 AM ET)", "nse": 304.29, "yahoo": 304.292, "exchange": "Nasdaq.com"}
+  ],
+  "figures": {
+    "nvda_day_low_pct": {
+      "value": -8.79,
+      "display": "−8.8%",
+      "label": "DAY LOW · MON 9 NOV",
+      "computed": "170.24 / 186.64 − 1 = −8.787 % (Monday intraday low vs Friday 6 Nov close)",
+      "sources": ["Nasdaq.com NVDA info (High/Low 170.24 – 179.92) + historical (6 Nov close $186.64)", "Yahoo Finance NVDA chart (regularMarketDayLow 170.24, 6 Nov close 186.64)"],
+      "press": "Reports: 'as much as 8.8%' (web reporting 9 Nov); Reuters via Globe and Mail: 'opened 8% lower'"
+    },
+    "nvda_day_low_usd": {
+      "value": 170.24,
+      "display": "$170",
+      "sources": ["Nasdaq.com NVDA info, 11:38 AM ET 9 Nov 2026", "Yahoo Finance NVDA chart meta, 11:37 AM ET 9 Nov 2026"]
+    },
+    "nvda_prev_close_usd": {
+      "value": 186.64,
+      "display": "$186.64",
+      "sources": ["Nasdaq.com NVDA historical 11/06/2026", "Yahoo Finance NVDA chart 2026-11-06"]
+    },
+    "ndx_low_vs_prev_pct": {
+      "value": 0.88,
+      "display": "▲",
+      "computed": "27227.53 / 26989.99 − 1 = +0.88 % — even the Nasdaq 100's Monday LOW was above Friday's close (supports 'the Nasdaq went up'; no % spoken)",
+      "sources": ["Nasdaq.com NDX info Day Range 27,227.53 – 27,903.61", "Yahoo Finance ^NDX regularMarketDayLow 27227.53"]
+    },
+    "amd_low_vs_prev_pct": {
+      "value": 4.27,
+      "display": "▲",
+      "computed": "468.21 / 449.04 − 1 = +4.27 % (Monday low vs Friday close)",
+      "sources": ["Nasdaq.com AMD info High/Low 468.21 – 504.80", "Yahoo Finance AMD regularMarketDayLow 468.21"]
+    },
+    "avgo_low_vs_prev_pct": {
+      "value": 3.61,
+      "display": "▲",
+      "computed": "304.29 / 293.69 − 1 = +3.61 % (Monday low vs Friday close)",
+      "sources": ["Nasdaq.com AVGO info High/Low 304.29 – 321.28", "Yahoo Finance AVGO regularMarketDayLow 304.292"]
+    },
+    "nvda_results_date": {
+      "value": 20261117,
+      "display": "17 NOV",
+      "sources": ["Nasdaq.com NVDA info: 'Earnings Date : Nov 17, 2026'", "CNBC 9 Nov 2026: 'Nvidia reports third-quarter earnings on Nov. 17'"]
+    }
+  },
+  "pending": "Monday 9 Nov closes print after 21:00 UTC (02:30 IST 10 Nov). Before VO lock / final render: re-pull NVDA, NDX, IXIC, AMD, AVGO 9 Nov closes from Nasdaq.com + Yahoo, add them as points, and re-check that NVDA closed below 186.64 and NDX/AMD/AVGO closed above Friday. The −8.8% hero stays labelled DAY LOW regardless."
+}
