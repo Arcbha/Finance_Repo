@@ -33,9 +33,9 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 
 **D — build.** Run the **builder** agent: "build $1 (visual preview)". It runs stills → `render.py $1 final --allow-estimate` → style audit. Every frame is stamped PREVIEW · ESTIMATED TIMING.
 
-**E — critique loop (max 2).** Run the **critic** agent: "critique $1, loop <n>".
-- PASS → F.
-- FIX → run the **builder** agent with the fix lines verbatim, then loop once more.
+**E — critique loop (max 2).** Run three judges in parallel (one message, three Agent calls): the **critic** ("critique $1, loop <n>"), the **pacer** ("check $1, loop <n>") and the **transitioner** ("check $1, loop <n>").
+- All three PASS → F.
+- Any FIX → merge their fix lines (critic ≤ 5, pacer ≤ 3, transitioner ≤ 3; drop a pacer/transitioner fix that contradicts a critic fix on the same shot and note it), run the **builder** once with all of them verbatim, then loop once more. `SHOT:` lines go to the director, `SCRIPT:` to the storyteller.
 - ESCALATE, or loop 2 still FIX → F, with the issues listed.
 - `ENGINE:` lines never go to the builder.
 
@@ -43,12 +43,12 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 Before the report: `python3 engine/preview.py $1` so RM Inbox → Studio plays the final cut with its audit and critic verdicts,
 then `python3 engine/tokens.py` (token ledger → studio/TOKENS.md) and put this reel's weighted total in the report.
 ```
-$1 · visual preview (estimated timing) · <duration>s · render <s>s · audit PASS|FAIL · critic <verdict> after <n> loop(s)
+$1 · visual preview (estimated timing) · <duration>s · render <s>s · audit PASS|FAIL · critic <verdict> · pacing <verdict> · transitions <verdict> after <n> loop(s)
 script: <the narration block> · angle / visual idea / signature moment (3 lines from notes.md)
 decisions taken without you: <the director's open questions and what was assumed, one line each>
 preview: studio/reels/$1/renders/$1.mp4
 open issues: … (or none)
-tokens: storyteller <k> · director <k> · builder <k> · critic <k> · total <k>
+tokens: storyteller <k> · director <k> · builder <k> · critic <k> · pacer <k> · transitioner <k> · total <k>
 ```
 Send the preview if this client can, otherwise give the path. Write the token counts to `build/run.json` (`{"visual": {"tokens": {...}, "date": …}}`). Then `npm run save -- "reel $1: visual preview"`. Last line: `Visuals OK? Voice later: /reel $1 voice · or rate the visuals: /rate $1 "notes" not-published`.
 
@@ -57,5 +57,5 @@ Send the preview if this client can, otherwise give the path. Write the token co
 2. Set `Status: locked`, run `npm run vo -- $1 --studio`. On an error, give it in one line plus the fallback link from AGENTS.md → Audio, and stop.
 3. Run the **director** agent: "Phase B (voice) for $1". It re-anchors on the real take, cuts weak lines with voiceCut, and must get a ✓ from `python3 engine/compile.py $1 --final`.
 4. Run the **builder** agent: "build $1 (final)". This is a normal final render with no stamp, then the style audit.
-5. Critic loop as in E, with files `audit/critic-voice-<n>.md` (max 2).
+5. Judge loop as in E — critic, pacer and transitioner — with files `audit/critic-voice-<n>.md`, `audit/pacing-voice-<n>.md`, `audit/transitions-voice-<n>.md` (max 2). This is the publish gate: word sync is judged now, on the real take. **Ready to publish only when all three PASS**; otherwise the report says NOT READY and lists what's left.
 6. Report as in F, with `voice` in place of `visual preview`. Save with `npm run save -- "reel $1: voiced"`. Last line: `Rate it: /rate $1 "notes" published|not-published`.

@@ -1,0 +1,1041 @@
+{
+ "summary": {
+  "moves": 53,
+  "hand_offs": 4,
+  "linear": [
+   7.83,
+   11.53,
+   11.77,
+   13.47,
+   17.7,
+   25.57,
+   43.53
+  ],
+  "cuts_outside_kinetic": [],
+  "dur_median": 0.3,
+  "dur_cv": 0.66,
+  "classes": [
+   "ease-in",
+   "ease-in-out",
+   "ease-out",
+   "linear"
+  ],
+  "class_share": {
+   "ease-in": 0.19,
+   "ease-in-out": 0.23,
+   "ease-out": 0.44,
+   "linear": 0.13
+  },
+  "named_top": [
+   "ease-out",
+   "linear",
+   "sine-in-out",
+   "ease-in"
+  ]
+ },
+ "fps": 30.0,
+ "duration": 49.2,
+ "moves": [
+  {
+   "t": 0.0,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.633,
+   "class": "ease-out",
+   "bez": [
+    0.35,
+    0.75,
+    0.975,
+    1.0
+   ],
+   "named": "ease-out",
+   "rmse": 0.005,
+   "named_rmse": 0.0253,
+   "peak": 0.06,
+   "flat": 0.54,
+   "kinetic": true
+  },
+  {
+   "t": 1.8,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-out",
+   "bez": [
+    0.425,
+    0.05,
+    0.475,
+    0.75
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0101,
+   "named_rmse": 0.0275,
+   "peak": 0.33,
+   "flat": 0.64,
+   "kinetic": true
+  },
+  {
+   "t": 2.33,
+   "kind": "hand-off",
+   "what": "RupeeSpine \u2192 UsMontage",
+   "dur": 0.167,
+   "class": "ease-out",
+   "bez": [
+    0.4,
+    0.275,
+    0.35,
+    0.775
+   ],
+   "named": "ease-out",
+   "rmse": 0.0058,
+   "named_rmse": 0.0615,
+   "peak": 0.25,
+   "flat": 0.58,
+   "kinetic": true
+  },
+  {
+   "t": 4.13,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-in",
+   "bez": [
+    1.0,
+    0.6,
+    0.6,
+    0.025
+   ],
+   "named": "cubic-in",
+   "rmse": 0.0071,
+   "named_rmse": 0.0943,
+   "peak": 1.0,
+   "flat": 0.39,
+   "kinetic": true
+  },
+  {
+   "t": 4.27,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.1,
+   "class": "ease-in-out",
+   "bez": [
+    0.775,
+    0.55,
+    0.275,
+    0.55
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0097,
+   "named_rmse": 0.0313,
+   "peak": 0.5,
+   "flat": 0.63,
+   "kinetic": true
+  },
+  {
+   "t": 5.57,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.367,
+   "class": "ease-in-out",
+   "bez": [
+    0.45,
+    0.15,
+    0.325,
+    0.65
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0053,
+   "named_rmse": 0.0324,
+   "peak": 0.4,
+   "flat": 0.63,
+   "kinetic": true
+  },
+  {
+   "t": 5.8,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-out",
+   "bez": [
+    0.225,
+    0.325,
+    0.35,
+    0.85
+   ],
+   "named": "quad-out",
+   "rmse": 0.0044,
+   "named_rmse": 0.0166,
+   "peak": 0.17,
+   "flat": 0.57,
+   "kinetic": true
+  },
+  {
+   "t": 7.27,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.633,
+   "class": "ease-out",
+   "bez": [
+    0.3,
+    0.15,
+    0.125,
+    0.7
+   ],
+   "named": "ease-out",
+   "rmse": 0.0067,
+   "named_rmse": 0.0395,
+   "peak": 0.22,
+   "flat": 0.48,
+   "kinetic": true
+  },
+  {
+   "t": 7.83,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.333,
+   "class": "linear",
+   "bez": [
+    0.825,
+    0.925,
+    0.65,
+    0.875
+   ],
+   "named": "ease-out",
+   "rmse": 0.0035,
+   "named_rmse": 0.0704,
+   "peak": 0.44,
+   "flat": 0.79,
+   "kinetic": true
+  },
+  {
+   "t": 9.9,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.3,
+   "class": "ease-out",
+   "bez": [
+    0.275,
+    0.45,
+    0.0,
+    0.3
+   ],
+   "named": "ease-out",
+   "rmse": 0.019,
+   "named_rmse": 0.0506,
+   "peak": 0.12,
+   "flat": 0.61,
+   "kinetic": true
+  },
+  {
+   "t": 11.53,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.267,
+   "class": "linear",
+   "bez": [
+    0.25,
+    0.15,
+    0.575,
+    0.65
+   ],
+   "named": "linear",
+   "rmse": 0.0044,
+   "named_rmse": 0.0206,
+   "peak": 0.43,
+   "flat": 0.81,
+   "kinetic": true
+  },
+  {
+   "t": 11.77,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.367,
+   "class": "linear",
+   "bez": [
+    0.675,
+    0.775,
+    0.775,
+    0.975
+   ],
+   "named": "ease-out",
+   "rmse": 0.0023,
+   "named_rmse": 0.0683,
+   "peak": 0.3,
+   "flat": 0.8,
+   "kinetic": true
+  },
+  {
+   "t": 13.47,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.467,
+   "class": "linear",
+   "bez": [
+    0.225,
+    0.1,
+    0.0,
+    0.025
+   ],
+   "named": "linear",
+   "rmse": 0.0112,
+   "named_rmse": 0.0246,
+   "peak": 0.23,
+   "flat": 0.7,
+   "kinetic": true
+  },
+  {
+   "t": 14.37,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.4,
+   "class": "ease-in-out",
+   "bez": [
+    0.85,
+    0.45,
+    0.5,
+    0.725
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0052,
+   "named_rmse": 0.078,
+   "peak": 0.64,
+   "flat": 0.56,
+   "kinetic": true
+  },
+  {
+   "t": 14.43,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.333,
+   "class": "ease-in-out",
+   "bez": [
+    0.775,
+    0.45,
+    0.45,
+    0.75
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.008,
+   "named_rmse": 0.0413,
+   "peak": 0.56,
+   "flat": 0.6,
+   "kinetic": true
+  },
+  {
+   "t": 17.07,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.3,
+   "class": "ease-out",
+   "bez": [
+    0.3,
+    0.075,
+    0.2,
+    0.525
+   ],
+   "named": "linear",
+   "rmse": 0.0094,
+   "named_rmse": 0.0702,
+   "peak": 0.25,
+   "flat": 0.64,
+   "kinetic": true
+  },
+  {
+   "t": 17.47,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.533,
+   "class": "ease-in",
+   "bez": [
+    0.5,
+    0.2,
+    0.9,
+    1.0
+   ],
+   "named": "ease-in",
+   "rmse": 0.011,
+   "named_rmse": 0.0661,
+   "peak": 0.87,
+   "flat": 0.66,
+   "kinetic": true
+  },
+  {
+   "t": 17.7,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.3,
+   "class": "linear",
+   "bez": [
+    0.75,
+    0.65,
+    0.825,
+    0.95
+   ],
+   "named": "linear",
+   "rmse": 0.0174,
+   "named_rmse": 0.0269,
+   "peak": 0.75,
+   "flat": 0.75,
+   "kinetic": true
+  },
+  {
+   "t": 18.07,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-out",
+   "bez": [
+    0.325,
+    0.25,
+    0.45,
+    0.75
+   ],
+   "named": "linear",
+   "rmse": 0.0049,
+   "named_rmse": 0.0715,
+   "peak": 0.25,
+   "flat": 0.71,
+   "kinetic": true
+  },
+  {
+   "t": 18.77,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-out",
+   "bez": [
+    0.125,
+    0.15,
+    0.45,
+    0.825
+   ],
+   "named": "ease-out",
+   "rmse": 0.0027,
+   "named_rmse": 0.0159,
+   "peak": 0.17,
+   "flat": 0.65,
+   "kinetic": true
+  },
+  {
+   "t": 19.87,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.333,
+   "class": "ease-out",
+   "bez": [
+    0.2,
+    0.45,
+    0.0,
+    0.275
+   ],
+   "named": "ease-out",
+   "rmse": 0.0224,
+   "named_rmse": 0.064,
+   "peak": 0.11,
+   "flat": 0.54,
+   "kinetic": true
+  },
+  {
+   "t": 20.77,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-in",
+   "bez": [
+    0.425,
+    0.625,
+    0.125,
+    0.0
+   ],
+   "named": "linear",
+   "rmse": 0.0352,
+   "named_rmse": 0.0504,
+   "peak": 0.67,
+   "flat": 0.64,
+   "kinetic": true
+  },
+  {
+   "t": 21.73,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-out",
+   "bez": [
+    0.6,
+    1.0,
+    0.45,
+    0.575
+   ],
+   "named": "ease-out",
+   "rmse": 0.008,
+   "named_rmse": 0.0424,
+   "peak": 0.0,
+   "flat": 0.62,
+   "kinetic": true
+  },
+  {
+   "t": 22.97,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-in",
+   "bez": [
+    0.375,
+    0.1,
+    0.675,
+    0.65
+   ],
+   "named": "ease-in",
+   "rmse": 0.0028,
+   "named_rmse": 0.0558,
+   "peak": 0.83,
+   "flat": 0.74,
+   "kinetic": true
+  },
+  {
+   "t": 24.73,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-out",
+   "bez": [
+    0.65,
+    0.375,
+    0.05,
+    0.7
+   ],
+   "named": "ease-out",
+   "rmse": 0.0172,
+   "named_rmse": 0.0855,
+   "peak": 0.33,
+   "flat": 0.41,
+   "kinetic": true
+  },
+  {
+   "t": 25.57,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "linear",
+   "bez": [
+    0.05,
+    0.025,
+    0.45,
+    0.35
+   ],
+   "named": "linear",
+   "rmse": 0.0033,
+   "named_rmse": 0.0364,
+   "peak": 1.0,
+   "flat": 0.86,
+   "kinetic": true
+  },
+  {
+   "t": 27.13,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.033,
+   "class": "cut",
+   "bez": null,
+   "named": "cut",
+   "rmse": 0.0,
+   "peak": 0.0,
+   "flat": 0.0,
+   "kinetic": true
+  },
+  {
+   "t": 27.53,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-in-out",
+   "bez": [
+    0.375,
+    0.05,
+    0.6,
+    0.825
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0063,
+   "named_rmse": 0.0316,
+   "peak": 0.5,
+   "flat": 0.67,
+   "kinetic": true
+  },
+  {
+   "t": 28.8,
+   "kind": "hand-off",
+   "what": "B-roll full in",
+   "dur": 0.433,
+   "class": "ease-in-out",
+   "bez": [
+    0.85,
+    0.675,
+    0.6,
+    0.85
+   ],
+   "named": "linear",
+   "rmse": 0.0113,
+   "named_rmse": 0.0453,
+   "peak": 0.58,
+   "flat": 0.66,
+   "kinetic": true
+  },
+  {
+   "t": 29.0,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.2,
+   "class": "ease-out",
+   "bez": [
+    0.425,
+    0.45,
+    0.55,
+    0.825
+   ],
+   "named": "ease-out",
+   "rmse": 0.0026,
+   "named_rmse": 0.0592,
+   "peak": 0.2,
+   "flat": 0.74,
+   "kinetic": true
+  },
+  {
+   "t": 29.67,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 1.167,
+   "class": "ease-out",
+   "bez": [
+    0.55,
+    0.35,
+    0.0,
+    0.175
+   ],
+   "named": "linear",
+   "rmse": 0.0163,
+   "named_rmse": 0.0406,
+   "peak": 0.35,
+   "flat": 0.6,
+   "kinetic": true
+  },
+  {
+   "t": 31.0,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-in",
+   "bez": [
+    0.45,
+    0.075,
+    0.7,
+    0.85
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0062,
+   "named_rmse": 0.0755,
+   "peak": 0.75,
+   "flat": 0.69,
+   "kinetic": true
+  },
+  {
+   "t": 31.47,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.267,
+   "class": "ease-out",
+   "bez": [
+    0.475,
+    0.775,
+    0.55,
+    0.85
+   ],
+   "named": "ease-out",
+   "rmse": 0.0031,
+   "named_rmse": 0.0209,
+   "peak": 0.14,
+   "flat": 0.6,
+   "kinetic": true
+  },
+  {
+   "t": 32.07,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.6,
+   "class": "ease-in",
+   "bez": [
+    1.0,
+    0.825,
+    0.7,
+    0.875
+   ],
+   "named": "linear",
+   "rmse": 0.0161,
+   "named_rmse": 0.0382,
+   "peak": 0.76,
+   "flat": 0.58,
+   "kinetic": true
+  },
+  {
+   "t": 32.47,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.2,
+   "class": "ease-out",
+   "bez": [
+    0.325,
+    0.325,
+    0.4,
+    0.825
+   ],
+   "named": "ease-out",
+   "rmse": 0.003,
+   "named_rmse": 0.0258,
+   "peak": 0.2,
+   "flat": 0.66,
+   "kinetic": true
+  },
+  {
+   "t": 34.3,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.267,
+   "class": "ease-in",
+   "bez": [
+    0.95,
+    0.525,
+    0.875,
+    0.725
+   ],
+   "named": "ease-in",
+   "rmse": 0.0082,
+   "named_rmse": 0.0603,
+   "peak": 0.86,
+   "flat": 0.56,
+   "kinetic": true
+  },
+  {
+   "t": 34.5,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.333,
+   "class": "ease-in",
+   "bez": [
+    0.225,
+    0.025,
+    0.775,
+    1.0
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0168,
+   "named_rmse": 0.041,
+   "peak": 0.67,
+   "flat": 0.69,
+   "kinetic": true
+  },
+  {
+   "t": 34.63,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.2,
+   "class": "ease-in-out",
+   "bez": [
+    0.375,
+    0.1,
+    0.425,
+    0.875
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0051,
+   "named_rmse": 0.064,
+   "peak": 0.4,
+   "flat": 0.64,
+   "kinetic": true
+  },
+  {
+   "t": 35.27,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.3,
+   "class": "ease-in-out",
+   "bez": [
+    0.8,
+    1.0,
+    0.45,
+    0.675
+   ],
+   "named": "ease-out",
+   "rmse": 0.0191,
+   "named_rmse": 0.0525,
+   "peak": 0.38,
+   "flat": 0.64,
+   "kinetic": true
+  },
+  {
+   "t": 36.57,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.367,
+   "class": "ease-in-out",
+   "bez": [
+    0.4,
+    0.15,
+    0.45,
+    0.8
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0069,
+   "named_rmse": 0.0405,
+   "peak": 0.4,
+   "flat": 0.63,
+   "kinetic": true
+  },
+  {
+   "t": 37.9,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-out",
+   "bez": [
+    0.225,
+    0.125,
+    0.425,
+    0.75
+   ],
+   "named": "ease-out",
+   "rmse": 0.0048,
+   "named_rmse": 0.0661,
+   "peak": 0.33,
+   "flat": 0.72,
+   "kinetic": true
+  },
+  {
+   "t": 39.57,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.133,
+   "class": "ease-in",
+   "bez": [
+    0.35,
+    0.15,
+    0.4,
+    0.2
+   ],
+   "named": "ease-in",
+   "rmse": 0.0041,
+   "named_rmse": 0.0356,
+   "peak": 1.0,
+   "flat": 0.76,
+   "kinetic": true
+  },
+  {
+   "t": 40.07,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.9,
+   "class": "ease-out",
+   "bez": [
+    0.075,
+    0.15,
+    0.675,
+    0.9
+   ],
+   "named": "ease-out",
+   "rmse": 0.0143,
+   "named_rmse": 0.0503,
+   "peak": 0.04,
+   "flat": 0.55,
+   "kinetic": true
+  },
+  {
+   "t": 41.7,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.2,
+   "class": "ease-in-out",
+   "bez": [
+    0.275,
+    0.125,
+    0.35,
+    0.8
+   ],
+   "named": "ease-out",
+   "rmse": 0.0063,
+   "named_rmse": 0.0507,
+   "peak": 0.4,
+   "flat": 0.67,
+   "kinetic": true
+  },
+  {
+   "t": 43.53,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.1,
+   "class": "linear",
+   "bez": [
+    0.675,
+    0.775,
+    0.9,
+    0.9
+   ],
+   "named": "linear",
+   "rmse": 0.0016,
+   "named_rmse": 0.0319,
+   "peak": 0.0,
+   "flat": 0.89,
+   "kinetic": true
+  },
+  {
+   "t": 43.8,
+   "kind": "hand-off",
+   "what": "B-roll full out",
+   "dur": 0.433,
+   "class": "ease-out",
+   "bez": [
+    0.4,
+    0.25,
+    0.075,
+    0.425
+   ],
+   "named": "ease-out",
+   "rmse": 0.0104,
+   "named_rmse": 0.0726,
+   "peak": 0.25,
+   "flat": 0.6,
+   "kinetic": true
+  },
+  {
+   "t": 43.87,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.4,
+   "class": "ease-out",
+   "bez": [
+    0.175,
+    0.25,
+    0.875,
+    1.0
+   ],
+   "named": "linear",
+   "rmse": 0.0138,
+   "named_rmse": 0.0622,
+   "peak": 0.09,
+   "flat": 0.72,
+   "kinetic": true
+  },
+  {
+   "t": 44.33,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.3,
+   "class": "ease-in",
+   "bez": [
+    0.975,
+    1.0,
+    0.8,
+    0.35
+   ],
+   "named": "linear",
+   "rmse": 0.0175,
+   "named_rmse": 0.0915,
+   "peak": 0.88,
+   "flat": 0.63,
+   "kinetic": true
+  },
+  {
+   "t": 45.23,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.7,
+   "class": "ease-in-out",
+   "bez": [
+    0.525,
+    0.225,
+    0.5,
+    0.825
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.002,
+   "named_rmse": 0.0144,
+   "peak": 0.55,
+   "flat": 0.6,
+   "kinetic": true
+  },
+  {
+   "t": 45.73,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.333,
+   "class": "ease-out",
+   "bez": [
+    0.3,
+    0.4,
+    0.35,
+    0.75
+   ],
+   "named": "ease-out",
+   "rmse": 0.0088,
+   "named_rmse": 0.0194,
+   "peak": 0.11,
+   "flat": 0.58,
+   "kinetic": true
+  },
+  {
+   "t": 47.37,
+   "kind": "hand-off",
+   "what": "RupeeSpine \u2192 EndBrand (in: sweep)",
+   "dur": 0.2,
+   "class": "ease-in-out",
+   "bez": [
+    0.525,
+    0.35,
+    0.525,
+    0.825
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0053,
+   "named_rmse": 0.0419,
+   "peak": 0.4,
+   "flat": 0.73,
+   "kinetic": true
+  },
+  {
+   "t": 47.83,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 1.033,
+   "class": "ease-out",
+   "bez": [
+    0.8,
+    1.0,
+    0.9,
+    0.975
+   ],
+   "named": "ease-out",
+   "rmse": 0.0201,
+   "named_rmse": 0.0636,
+   "peak": 0.13,
+   "flat": 0.62,
+   "kinetic": false
+  },
+  {
+   "t": 48.2,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.533,
+   "class": "ease-out",
+   "bez": [
+    0.65,
+    0.65,
+    0.05,
+    0.325
+   ],
+   "named": "ease-out",
+   "rmse": 0.0102,
+   "named_rmse": 0.0718,
+   "peak": 0.33,
+   "flat": 0.65,
+   "kinetic": false
+  }
+ ]
+}

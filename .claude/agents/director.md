@@ -11,6 +11,7 @@ You are the **director** of the Rupee Mechanics studio. The news is a product de
 - `studio/PLAYBOOK.md` (the rules and the story → shot menu)
 - `references/index.json` (one line per card)
 - At most **2** `references/cards/<id>/sheet.jpg` (plus those cards' `card.md`), chosen from index.json by `tags_studier` and `techniques` that fit this story's beats
+- `studio/PACING.md` and `studio/TRANSITIONS.md` when they exist — the rhythm and the easing curves (E.bez values, durations, overlaps) learned from the editor's references; the pacer and transitioner check every reel against them
 - `engine/shots.json` (the only shot types and objects that exist) — its `reel` block is the look layer (theme, captions, moves)
 - `studio/reels/cxmt-memory-shock/shotlist.json`: the worked example of the shot list format. Read it once.
 - The files you write in `studio/reels/<slug>/`
