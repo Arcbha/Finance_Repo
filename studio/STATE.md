@@ -16,6 +16,7 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
   - T35 explain first, then B-roll — "graphics more explanatory, once explained then do B-roll" → `props.explain` beats uncovered; B-roll floor 8 % for explainer reels.
   - T27–T30 (editor 2026-10-30, Sol launch reference): asset count, kinetic beat + repeatable asset, 4-step type ladder with subtitle hand-off, reference motion measured with reanimate.
   - Earlier: T23 ≤ 6 on-screen words, T24 no scale notes, T25 visuals + subtitles explain, T26 arresting frame 0, V10 one number one place, V11 loop closes.
+- **References = reels, images or carousels** (2026-11-09): RM Inbox → “Or upload files” (any mix, swipe order) or a post link → `references/inbox/<id>.mp4` (reel) or `references/inbox/<id>/NN.jpg|mp4` (image/carousel) → ingest card with a per-slide table → /study. Instagram links mostly hit the login wall from GitHub's servers — upload the slides.
 - **Reference motion:** reanimate (MIT) vendored at `.claude/skills/reanimate/` (STUDIO.md; `npm run motion:setup` once per machine). The studier writes `references/cards/<id>/motion/spec.md`; reels declare borrowed beats in `shotlist.motionRef`; the audit runs `engine/motion_check.py`.
 - **Scripts:** house skill `.claude/skills/reel-script/SKILL.md`; every verdict in `studio/script-lab.md`. Specs: `studio/{HOOKS,NETFLIX,CAMERA}.md`, `engine/MOTION-KIT.md`.
 - **Credits:** never `npm run vo` without `--estimate`; nothing paid without asking once.

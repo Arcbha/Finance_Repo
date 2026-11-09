@@ -23,6 +23,7 @@ reels move the way the reference moves. The look always stays ours: **motion-fai
 npm run motion:setup                                     # once per machine
 S=.claude/skills/reanimate/scripts
 bun $S/frames.ts --in references/inbox/<id>.mp4 --out references/cards/<id>/motion/frames/<beat> --fps 15 --start 0:05 --end 0:09 --width 480
+#   carousel video slide: --in references/inbox/<id>/02.mp4 (and motionRef "card": "<id>/2")
 bun $S/sheet.ts filmstrip --frames references/cards/<id>/motion/frames/<beat> --out references/cards/<id>/motion/sheets --cols 8 --per-sheet 32 --width 200
 bun $S/easing.ts --series '[[0,0],[67,40],[133,78],[200,96],[267,103],[333,101],[400,100]]'   # t_ms,value read off the frames → best-fit curve
 npm run motion -- <slug>                                 # our beats vs the reference beats in shotlist.motionRef (also run by style-audit)
