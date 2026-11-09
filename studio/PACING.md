@@ -1,0 +1,47 @@
+# PACING — house rules learned from references (updated 2026-11-09)
+Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s).
+
+## The numbers to sit inside
+| | A | B | C | us-stocks-3-risks (first measure) |
+|---|---|---|---|---|
+| hits / 10 s | 24.8 | 22.6 | 17.5 | — |
+| median gap | 0.38 s | 0.40 s | 0.40 s | — |
+| gap CV (variation) | 0.39 | 0.37 | 0.78 | — |
+| metronome share (runs of equal gaps) | 12 % | 23 % | 18 % | — |
+| hook energy vs rest | 2.0x | 0.6x | 4.4x | — |
+| energy contrast | 2.1 | 3.1 | 8.8 | 28 |
+| still seconds | 0 % | 3 % | 17 % | 32 % |
+
+## Rhythm vocabulary
+1. Hits land every 0.3-0.5 s (median 0.4 s); 17-25 hits per 10 s. Under 17 reads slow, over 25 is a pile-up. [A B C]
+2. Gaps are never one value. Mix 0.1-0.2 s flicker bursts, 0.4 s snaps and the odd 0.8-1.1 s hold; CV 0.4 minimum, 0.8 in the best-paced reel. Example: 0.3 / 0.3 / 0.5 / 0.2 / 0.9 / 0.4. [A B C]
+3. No run of 3+ equal gaps (within 0.05 s): metronome share <= 26 %. Stagger entries 0.35 / 0.5 / 0.8 s, not 0.5 x3. [A B C]
+4. Longest gap between hits: 1.1 s in A and B. C reaches 3.5 s only on its closing end-card hold. House gate stays 1.5 s; an end card may hold up to 2.5 s once, as the final shot only. [A B C]
+5. Flicker bursts: C cuts 10-15 frames at 1/15 s (0.27-0.87 s, 11.2-12.5 s, 18.5-19.3 s) as a "word-flash" run, then drops to 0.45 s snaps. One burst per ~10 s is the accent; it is only readable because calm sits either side. [C]
+
+## Energy: contrast, not stop-start
+6. Energy contrast (peak window / median window) of 2-3 is the norm for talk-led, always-moving reels; 8-9 is the ceiling in a designed reel with real read-pauses. Anything above ~13 is stop-start bursts. Ours is 28: that is the editor's "robotic". [A B C]
+7. Build and release, not on/off: ramp hit density over 3-4 s (0.5 s gaps down to 0.2 s), release with one 0.8-1.1 s gap, never to a frozen frame. [A C]
+8. Still seconds <= 17 %, target <= 5 %. A is 0 %, B 3 %. C's 17 % is almost all deliberate read holds on a full-screen line or logo while the voice continues. [A B C]
+9. A read-breather is <= 1.5 s, once per beat at most, and AFTER the biggest number or line, never before it. During it ambient motion (slow push 0.7-0.9 %/s, grain, ticker, drifting plate) keeps going. [B C]
+10. What keeps moving under a still read: B keeps a continuous head/hand movement plus a caption pop every ~0.4 s; C keeps a 0.7 %/s push-in and a subtitle that changes word by word. Our still seconds (32 %) are static layouts with nothing underneath: add push, drift or word-by-word caption to every shot. [B C]
+
+## The hook (first 3 s)
+11. Densest stretch of the reel: 2-4x the median energy (A 2.0x, C 4.4x). A opens with 7 cuts in 4 s and a word every 0.4 s ("Wait," / "how are these words..."); C opens with 10 frame-flashes in the first 0.9 s on black. [A C]
+12. (contested: B) B's hook is only 0.6x because a person is speaking on camera; a talking head can carry a quiet hook, but a graphic-led reel like ours cannot. Gate floor is 0.51x; aim for >= 2x. [B vs A C]
+13. Hook shot length 0.3-0.7 s; no shot over 1.2 s before 3 s. [A C]
+
+## Beat lengths
+14. Beats vary. B averages 2.7 s a shot with 25 cuts in 70 s (range 1 s to 9.5 s: a long 9.5 s run at 46-55 s earns it with a changing card stack on top); A 1.16 s; C 0.63 s but with 4-8 s scenes for demos. Never two adjacent beats within 10 % of each other. beat CV >= 0.3. [A B C]
+15. One idea per beat; > 5 s with one idea needs a second move (a card swap, a number tick, a caption restyle). [B C]
+16. Payoff gets one clean read: C drops to 0.5-1.5 s holds on the product name and logo after its busiest run. [C]
+
+## New things keep arriving
+17. A new element enters roughly every 1-1.5 s: B swaps a poster card word by word every 0.26-0.53 s; C introduces a new scene or asset each 2-3 s. This is the "kinetic" feeling: what changes is content, not just position. [B C]
+18. Entries land on stressed words: captions in B pop on each spoken word; pop-in at word onset +0 to -0.05 s. Word sync >= 60 % and emphasised words carry a hit >= 60 % (checked after the voice). [B C]
+
+## Checklist for the director/builder (first-pass fixes for the still-stop-start problem)
+- Replace each static hold with a push or drift (>= 0.7 %/s); every shot has an ambient layer.
+- Give every beat two to four hits, gaps varied per rule 2; the hook gets a 0.3 s snap run.
+- Cut at most one breather (<= 1.5 s) per beat, placed after the key number.
+- Do not alternate "burst then freeze"; descend density over 3 s instead (rule 7).

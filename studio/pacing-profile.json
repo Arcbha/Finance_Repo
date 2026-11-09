@@ -1,0 +1,68 @@
+{
+ "updated": "2026-11-09",
+ "refs": [
+  {
+   "id": "ig-DfSrDF-Riau",
+   "duration": 9.27,
+   "hits_per_10s": 24.8,
+   "gap_median": 0.38,
+   "gap_cv": 0.39,
+   "metronome_share": 0.12,
+   "gap_longest": 0.83,
+   "hook_energy": 2.03,
+   "contrast": 2.14,
+   "still_share": 0.0,
+   "no_read_longest": 9.27
+  },
+  {
+   "id": "ig-DfbUZW6Cw1U",
+   "duration": 69.93,
+   "hits_per_10s": 22.6,
+   "gap_median": 0.4,
+   "gap_cv": 0.37,
+   "metronome_share": 0.23,
+   "gap_longest": 1.1,
+   "hook_energy": 0.6,
+   "contrast": 3.08,
+   "still_share": 0.03,
+   "no_read_longest": 69.93
+  },
+  {
+   "id": "x-sol-launch-1m",
+   "duration": 104.13,
+   "hits_per_10s": 17.5,
+   "gap_median": 0.4,
+   "gap_cv": 0.78,
+   "metronome_share": 0.18,
+   "gap_longest": 3.5,
+   "hook_energy": 4.41,
+   "contrast": 8.79,
+   "still_share": 0.17,
+   "no_read_longest": 22.0
+  }
+ ],
+ "gates": {
+  "gap_max": 1.5,
+  "gap_cv_min": 0.31,
+  "metronome_max": 0.26,
+  "hook_energy_min": 0.51,
+  "contrast_range": [
+   2.0,
+   13.18
+  ],
+  "still_max": 0.2,
+  "beat_cv_min": 0.3,
+  "sync_min": 0.6,
+  "emph_hit_min": 0.6
+ },
+ "targets": {
+  "hits_per_10s": [
+   17.5,
+   24.8
+  ],
+  "gap_median": [
+   0.38,
+   0.4
+  ]
+ }
+}

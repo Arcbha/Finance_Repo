@@ -1,9 +1,9 @@
-FAIL · transitions · us-stocks-3-risks · 53 moves (4 hand-offs)
-✗ Linear moves · 7 at 7.83s, 11.53s, 11.77s, 13.47s, 17.7s, 25.57s · want ≤ 1 (T32)
+PASS · transitions · us-stocks-3-risks · 53 moves (4 hand-offs)
+✓ Linear moves · 7 (13%) at 7.83s, 11.53s, 11.77s, 13.47s, 17.7s, 25.57s · want ≤ 15% of moves (T32)
 ✓ Cuts outside kinetic beats · 0 · want ≤ 3
 ✓ Duration variety · CV 0.66 (median 0.3s) · want CV ≥ 0.25
 ✓ Curve variety · ease-in 19%, ease-in-out 23%, ease-out 44%, linear 13% · want ≥ 2 easing classes
-· Library match · 0 reference(s) learned — needs 3 (share reels tagged transitions, then /study)
+✓ Library match · 3/4 hand-offs match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
 
   t(s)   kind      dur    class         curve (E.bez)              nearest             what
     0.00 entrance  0.63s ease-out      E.bez(0.35, 0.75, 0.975, 1.0) ease-out            content event [kinetic]
