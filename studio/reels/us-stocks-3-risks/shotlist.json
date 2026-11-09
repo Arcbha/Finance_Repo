@@ -15,13 +15,29 @@
  "moves": [
   {
    "kind": "punch",
-   "at": "word:fewer",
-   "amt": 0.05
+   "at": "word:dollars#2+0.5",
+   "amt": 0.03
   },
   {
-   "kind": "pull",
-   "at": "word:send",
-   "amt": 0.08
+   "kind": "punch",
+   "at": "word:ninety+0.3",
+   "amt": 0.03
+  },
+  {
+   "kind": "punch",
+   "at": "word:well",
+   "amt": 0.03
+  },
+  {
+   "kind": "punch",
+   "at": "word:salary",
+   "amt": 0.03
+  },
+  {
+   "kind": "push",
+   "at": "end:stocks#3",
+   "amt": 0.02,
+   "dur": 2.0
   }
  ],
  "broll": [
@@ -35,7 +51,21 @@
     "assets/photo-nyse.jpg"
    ],
    "tone": "color",
-   "focus": "50% 45%"
+   "focus": "50% 45%",
+   "inEase": [
+    0.4,
+    0,
+    0.2,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
   },
   {
    "kind": "full",
@@ -47,7 +77,21 @@
     "assets/photo-rupees.jpg"
    ],
    "tone": "color",
-   "focus": "50% 50%"
+   "focus": "50% 50%",
+   "inEase": [
+    0.4,
+    0,
+    0.2,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
   }
  ],
  "shots": [

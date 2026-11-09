@@ -367,6 +367,16 @@ def compile_broll(reel, items, clock):
         for k in ("name", "role", "side", "y", "names", "focus", "soft"):
             if k in b:
                 item[k] = b[k]
+        for k in ("inEase", "outEase"):                  # full-frame fades on a learned curve (studio/TRANSITIONS.md)
+            if k in b:
+                if kind != "full" or not (isinstance(b[k], list) and len(b[k]) == 4 and all(isinstance(v, (int, float)) for v in b[k]) and 0 <= b[k][0] <= 1 and 0 <= b[k][2] <= 1):
+                    raise CompileError(f"broll {j}: {k} is for kind full, as [x1, y1, x2, y2] with x1, x2 in 0–1")
+                item[k] = b[k]
+        for k in ("inDur", "outDur"):
+            if k in b:
+                if kind != "full" or not 0.1 <= float(b[k]) <= 0.45:
+                    raise CompileError(f"broll {j}: {k} is for kind full, 0.1–0.45 s")
+                item[k] = float(b[k])
         if kind == "cameo" and not b.get("name"):
             raise CompileError(f"broll {j} cameo: name the person (name + role tag)")
         out.append(item)

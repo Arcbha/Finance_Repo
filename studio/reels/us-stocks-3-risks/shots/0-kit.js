@@ -116,7 +116,8 @@
     let v = 0;
     for (const b of E.tl.broll || []) if (b.kind === 'full') {
       const a0 = b.at[0];
-      v = Math.max(v, eOut(P(t, a0 - 0.03, a0 + 0.25)) * (1 - eIO(P(t, b.out, b.out + 0.4))));
+      const inE = b.inEase ? E.bez(...b.inEase) : eOut, outE = b.outEase ? E.bez(...b.outEase) : eIO;   // same curves as broll.js
+      v = Math.max(v, inE(P(t, a0 - 0.03, a0 - 0.03 + (b.inDur ?? 0.28))) * (1 - outE(P(t, b.out, b.out + (b.outDur ?? 0.4)))));
     }
     return v;
   };

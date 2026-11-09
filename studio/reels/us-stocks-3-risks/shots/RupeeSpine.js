@@ -17,6 +17,10 @@
   const { P, eOut, eIO, eBack, lerp, css } = E;
   const DROP = E.bez(.5, 1, .89, 1), SCROLL = E.bez(.25, .1, .25, 1), EXIT = E.bez(.32, 0, .67, 0);
   const RUN = E.bez(.25, 1, .5, 1), ZOOM = E.bez(.54, 0, .44, 1), SNAP = E.bez(.2, 0, 0, 1), WORD = E.bez(.2, .8, .2, 1);
+  // v4 pacing layer (pacer v4-1): a slow push with soft ends (≈ constant speed, never a raw linear lerp) and an eased tick
+  const PUSH = E.bez(.3, .25, .7, .75), TICK = E.bez(.4, 0, .2, 1);
+  const bump = (t, x, d = 0.36) => Math.sin(Math.PI * eOut(P(t, x, x + d)));           // 0 → 1 → 0 hop-and-settle
+  const ticks = (t0, gaps, until) => { const r = [t0]; for (let i = 0; r[r.length - 1] + gaps[i % gaps.length] < until; i++) r.push(r[r.length - 1] + gaps[i % gaps.length]); return r };
   const RX = 104, SY = 490, STEP = 1344, DROPY = 1690;              // rail x · chip slot y · −0.70 H scroll · bead drop 0.88 H
   const GOLD = '#f4cd55', RED = '#ff5a4e', GREEN = '#3ddc84', INK = '#ffffff';
   const W = E.W = { scroll: () => 0, hidden: () => 0 };
@@ -151,6 +155,15 @@
     const PARK = [548, 1062], SELLTOP = [807, 783], CEN = [540, 960], BIG = 220 / 64, ROWY = [610, 720, 830, 940, 1050, 1160];
     const qb = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
 
+    // ---- v4 continuous layer (pacer v4-1: no still stretch between the bursts) — all pure functions of t
+    const TT = ticks(A.tiles + 0.8, [.3, .5, .8, .5, .3, .8, .3, .5, .8], A.pay - 0.2).slice(0, 10);   // tile-fill: one tile per tick, gaps never equal in a row
+    const ST = ticks(A.strong + 0.45, [1.1, 1.3, 1.0, 1.4, 1.2], A.shrank - 0.2);                     // stack ticks ≈ every 1.2 s in the explain
+    const SH = ST.map(x => x + 0.6).filter(x => x > A.usd + 0.4 && x < A.well - 0.3);                 // the +16.7 % readout shimmers between them
+    const GL = ticks(A.land + 0.35, [1.1, .9, 1.3], END);                                              // seg D: glints along the recap strip
+    // slow pushes [from, to, rate/s]: seg B on the diagram (twice), seg C a gentler drift, seg D on the whole world
+    const P1 = [A.tiles, A.pay, .008], P2 = [A.bal + 0.45, A.shrank + 0.35, .008], P3 = [A.h4 + 0.85, A.recap, .005], PD = [A.home, END + 0.7, .008];
+    const push = (t, [a, b, r]) => 1 + r * (b - a) * PUSH(P(t, a, b));
+
     // ---- hide the world under a fully covering insert (so the host truly leaves and returns)
     const mi = S.findIndex(s => s.type === 'UsMontage');
     const covers = [];
@@ -245,7 +258,9 @@
         A.recap, A.recap + 0.67, A.run0, A.run1, A.home, A.land, A.share, A.friend, A.glint].filter(x => typeof x === 'number'),
 
       build() {
-        const add = h => { const e = E.el(h); cam.append(e); return e };
+        // one world group under the camera (v4: seg D pushes the whole world; identity elsewhere)
+        el.wd = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:0 0"></div>`); cam.append(el.wd);
+        const add = h => { const e = E.el(h); el.wd.append(e); return e };
         // ---- spine: rail + gold progress fill + 6 stations (ring + chip)
         el.rail = add(`<div data-asset="spine" class="abs" style="left:${RX - 2}px;top:0;width:4px;height:1920px;background:rgba(255,255,255,.13)"></div>`);
         el.fill = add(`<div class="abs" style="left:${RX - 2}px;top:0;width:4px;height:0;background:linear-gradient(180deg,rgba(244,205,85,.15),${GOLD})"></div>`);
@@ -343,7 +358,7 @@
         el.hero = HER.map(h => {
           const tg = h.tag ? (h.right ? tagEl(h.tag, 0, 0, 'letter-spacing:.14em') : tagEl(h.tag, 172, 556)) : null;
           const v = E.el(`<div class="abs" style="left:166px;top:590px;font-size:${K.HERO}px;font-weight:600;letter-spacing:-.045em;line-height:1;color:${h.col};white-space:nowrap">${E.esc(h.f(1))}</div>`);
-          cam.append(v); if (tg) cam.append(tg);
+          el.wd.append(v); if (tg) el.wd.append(tg);
           return { v, tg };
         });
 
@@ -359,6 +374,7 @@
         });
         el.strip = add(`<div data-asset="recap-strip" class="abs" style="left:170px;top:1268px;width:690px;height:84px">
           <div class="abs" style="left:24px;top:40px;width:620px;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(244,205,85,.4),${GOLD})"></div>
+          <div class="abs gl" style="left:24px;top:34px;width:110px;height:16px;border-radius:8px;opacity:0;background:radial-gradient(closest-side,rgba(255,244,200,.95),rgba(255,244,200,0))"></div>
           ${CH.slice(0, 5).map(([, , ic], i) => `<div class="abs" style="left:${i * 150}px;top:0;width:84px;height:84px;border-radius:24px;background:#16171b;box-shadow:inset 0 0 0 2px rgba(244,205,85,.55),0 10px 24px rgba(0,0,0,.45)">
             <div class="abs" style="left:18px;top:18px">${ICON[ic]}</div>
             <div class="abs" style="left:60px;top:-10px;width:30px;height:30px;border-radius:15px;background:${GOLD}"><svg class="abs" style="left:6px;top:7px" width="18" height="16" viewBox="0 0 18 16"><path d="M2 8 L7 13 L16 3" fill="none" stroke="#0b0c0f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`).join('')}</div>`);
@@ -366,9 +382,11 @@
           <svg class="abs" style="left:22px;top:22px" width="60" height="60" viewBox="0 0 60 60"><path d="M8 50 C 10 28 22 20 40 20" fill="none" stroke="#1a6cff" stroke-width="7" stroke-linecap="round"/><path d="M32 8 L48 20 L32 32" fill="none" stroke="#1a6cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
         el.pulse = [0, 1].map(() => add(`<div class="abs" style="left:0;top:0;width:200px;height:200px;border-radius:50%;box-sizing:border-box;border:4px solid ${GOLD};opacity:0;box-shadow:0 0 24px rgba(244,205,85,.35)"></div>`));
         el.trailDots = [0, 1, 2, 3, 4].map(() => add(`<div class="abs" style="left:0;top:0;width:12px;height:12px;border-radius:6px;background:${GOLD}"></div>`));
-        el.coin = K.coin(ctx.uid, 64); cam.append(el.coin.el);
+        el.coin = K.coin(ctx.uid, 64); el.wd.append(el.coin.el);
 
         // tick times of the recap rows: when the running bead reaches each row (sampled once, pure)
+        el.gl = el.strip.querySelector('.gl');
+        el.tfill = el.tile.map(tl => { const f = E.el(`<div class="abs" style="left:8px;right:8px;bottom:5px;height:5px;border-radius:3px;background:${GOLD};transform-origin:0 50%;transform:scaleX(0)"></div>`); tl.append(f); return f });
         el.tick = ROWY.map(y => { for (let t = A.run0; t <= A.run1 + 0.5; t += 0.005) if (host(t).y >= y - 2) return t; return A.run1 });
       },
 
@@ -377,6 +395,9 @@
         const endK = eIO(P(t, END - 0.25, END + 0.12));                  // the world clears before the end card lands
         css(layer, { opacity: hid ? 0 : 1 - endK, filter: endK > 0 ? `blur(${endK * 12}px)` : 'none' });
         if (hid) return;
+        // seg D (pacer v4-1): the home world keeps a ≈ 0.8 %/s push through the hand-off to the end card (origin mid-content)
+        const pd = push(t, PD);
+        css(el.wd, { transform: pd > 1 ? `translate(${(520 * (1 - pd)).toFixed(2)}px,${(1000 * (1 - pd)).toFixed(2)}px) scale(${pd.toFixed(5)})` : 'none' });
         const H = host(t);
         const pre = t < A.home, rec = P(t, A.recap, A.recap + 0.4), fold = eIO(rec);
 
@@ -410,13 +431,20 @@
 
         // ---- the diagram group: stepped zoom (spec x-sol (c) curve) → back → slide two-thirds left (ch04) → fold (recap)
         const z = Math.exp(Math.log(1.06) * ZOOM(P(t, A.zoom1, A.zoom1 + 0.8)) + Math.log(1.06) * ZOOM(P(t, A.zoom2, A.zoom2 + 0.8)));
-        const zs = Math.exp(Math.log(z) * (1 - eIO(P(t, A.h3, A.h3 + 0.5))));
+        const r3 = 1 - eIO(P(t, A.h3, A.h3 + 0.5)), zs = Math.exp(Math.log(z) * r3);
+        // seg B slow push (pacer v4-1, 0.8 %/s): right edge pinned at x 880 so nothing crosses the safe zone; the first push
+        // hands over to the first stepped zoom (same curve, so the 'google' zoom lands on the old layout), the second is absorbed
+        // by the ch04 re-centre
+        const r1 = 1 - ZOOM(P(t, A.zoom1, A.zoom1 + 0.8));
+        const pc = Math.exp(Math.log(push(t, P1)) * r1 * r3), pb = pc * push(t, P2), OX = 880, OY = 1100;
         // ch04 hand-off: one eased stepped zoom (spec (c) curve, ln-scale) re-centres the group to .81 (1.35 × the old .6):
         // diagram x 140–715, y 815–1350 under the readout; right column (SELL, buyers) at x 728–887, slabs bottom-left
         const k4 = ZOOM(P(t, A.h4 + 0.15, A.h4 + 0.85)), S4 = .81, TX4 = 140 - S4 * 170, TY4 = 815 - S4 * 796;
         const cx = 339, cy = 964;
-        let tx = cx - zs * cx, ty = cy - zs * cy, sc = zs;
-        if (k4 > 0) { sc = Math.exp(lerp(Math.log(zs), Math.log(S4), k4)); tx = lerp(tx, TX4, k4); ty = lerp(ty, TY4, k4) }
+        let tx = cx - zs * cx + zs * OX * (1 - pb), ty = cy - zs * cy + zs * OY * (1 - pb), sc = zs * pb;
+        if (k4 > 0) { sc = Math.exp(lerp(Math.log(sc), Math.log(S4), k4)); tx = lerp(tx, TX4, k4); ty = lerp(ty, TY4, k4) }
+        const p3 = push(t, P3);                                          // seg C: a gentler drift-in under the right column
+        if (p3 > 1) { tx = 420 * (1 - p3) + p3 * tx; ty = 1080 * (1 - p3) + p3 * ty; sc *= p3 }
         const nudge = HO.reduce((s, h) => s - 22 * Math.sin(Math.PI * eIO(P(t, h + 0.27, h + 0.67))), 0);
         const fs = lerp(1, .55, fold);
         css(el.dg, { transform: `translate(${(tx * fs + (1 - fs) * 300).toFixed(2)}px,${(ty * fs + (1 - fs) * 880 + nudge).toFixed(2)}px) scale(${(sc * fs).toFixed(4)})`,
@@ -426,7 +454,9 @@
         K.snapIn(el.gtag, t, A.logo, { dx: 40, s0: 1.08 });
         el.tile.forEach((e, i) => {
           const k = SNAP(P(t, A.tiles + i * 0.08, A.tiles + i * 0.08 + 0.24)), up = eBack(P(t, A.rise, A.rise + 0.35));
-          css(e, { opacity: eOut(P(t, A.tiles + i * 0.08, A.tiles + i * 0.08 + 0.14)), filter: `blur(${(1 - k) * 8}px)`, transform: `translate(${(1 - k) * 60}px,${-16 * up}px) scale(${lerp(1.1, 1, k)})` });
+          const tb = TT[i] != null ? bump(t, TT[i], 0.32) : 0;          // tile-fill tick: the tile hops, its gold bar fills and stays
+          css(e, { opacity: eOut(P(t, A.tiles + i * 0.08, A.tiles + i * 0.08 + 0.14)), filter: `blur(${(1 - k) * 8}px)`, transform: `translate(${(1 - k) * 60}px,${(-16 * up - 7 * tb).toFixed(2)}px) scale(${(lerp(1.1, 1, k) * (1 + .04 * tb)).toFixed(4)})` });
+          css(el.tfill[i], { transform: `scaleX(${TT[i] != null ? TICK(P(t, TT[i], TT[i] + 0.2)).toFixed(4) : 0})` });
         });
         const rk = SNAP(P(t, A.rail, A.rail + 0.45));
         css(el.prail, { opacity: eOut(P(t, A.rail, A.rail + 0.15)), transform: `scaleX(${rk})` });
@@ -434,7 +464,9 @@
         css(el.tiles, { opacity: eOut(P(t, A.tiles, A.tiles + 0.14)) });
         css(el.paid, { opacity: eOut(P(t, A.stack, A.stack + 0.12)) });
         css(el.newSt, { opacity: eOut(P(t, A.pour + 0.2, A.pour + 0.32)) });
-        el.paidNotes.forEach((e, i) => { const a = (i < 9 ? A.stack + i * 0.06 : A.rate + (i - 9) * 0.07), k = SNAP(P(t, a, a + 0.22)); css(e, { opacity: eOut(P(t, a, a + 0.12)), transform: `translateY(${(1 - k) * -60}px)` }) });
+        // stack tick (pacer v4-1): ≈ every 1.2 s in the 19–27 s explain the top notes hop and settle, the beam answers
+        const sb = ST.reduce((s, x) => s + bump(t, x), 0), lift = i => (i === 0 ? 9 : i === 1 ? 4 : 0) * sb;
+        el.paidNotes.forEach((e, i) => { const a = (i < 9 ? A.stack + i * 0.06 : A.rate + (i - 9) * 0.07), k = SNAP(P(t, a, a + 0.22)); css(e, { opacity: eOut(P(t, a, a + 0.12)), transform: `translateY(${((1 - k) * -60 - lift(el.paidNotes.length - 1 - i)).toFixed(2)}px)` }) });
         css(el.ghPay, { opacity: .7 * eOut(P(t, A.usd, A.usd + 0.3)) });
         // ch02 step 3 — $ gain bar; ch03 — the ₹ gain bar starts at the $ length and shrinks to scale on 'shrank'
         css(el.usdBar, { opacity: eOut(P(t, A.rise + 0.1, A.rise + 0.25)), transform: `scaleX(${SNAP(P(t, A.rise + 0.1, A.rise + 0.6))})` });
@@ -444,7 +476,7 @@
         css(el.ghUsd, { opacity: lerp(.7, .45, eIO(P(t, A.h4, A.h4 + 0.4))) * eOut(P(t, A.but3, A.but3 + 0.3)) });
         // ch03 — the fx balance; the ₹ pan swings down on 'stronger' (one overshoot), nudges on 'ninety'
         K.snapIn(el.bal, t, A.bal, { dy: -40, s0: 1.03 });
-        const ang = 11 * eBack(P(t, A.strong, A.strong + 0.5)) + 2.5 * Math.sin(Math.PI * eOut(P(t, A.ninety, A.ninety + 0.5)));
+        const ang = 11 * eBack(P(t, A.strong, A.strong + 0.5)) + 2.5 * Math.sin(Math.PI * eOut(P(t, A.ninety, A.ninety + 0.5))) + 0.9 * sb;
         css(el.beam, { transform: `rotate(${ang}deg)` });
         el.pans.forEach((pn, i) => {
           const a = ang * Math.PI / 180, dx = (i ? 140 : -140), px = 160 + dx * Math.cos(a), py = 30 + dx * Math.sin(a);
@@ -459,7 +491,7 @@
         });
         el.newNotes.forEach((e, i) => {
           const a = A.pour + 0.2 + i * 0.05, k = SNAP(P(t, a, a + 0.2)), j = 12 - i, cut = j < 3 && steps[j] ? SNAP(P(t, steps[j], steps[j] + 0.2)) : 0;
-          css(e, { opacity: eOut(P(t, a, a + 0.12)) * (1 - cut), transform: `translate(${cut * 34}px,${(1 - k) * -50}px)` });
+          css(e, { opacity: eOut(P(t, a, a + 0.12)) * (1 - cut), transform: `translate(${cut * 34}px,${((1 - k) * -50 - lift(12 - i)).toFixed(2)}px)` });
         });
         css(el.outline, { opacity: eOut(P(t, A.fewer, A.fewer + 0.25)) });
         css(el.gap, { opacity: eOut(P(t, A.fewer + 0.1, A.fewer + 0.35)) * (.6 + .4 * Math.sin(t * 6)) * (1 - eIO(P(t, A.h4, A.h4 + 0.4))) });
@@ -483,9 +515,18 @@
         css(el.slip, { opacity: (+el.slip.style.opacity || 0) * colOut });
         css(el.slipSh, { opacity: slk * colOut, transform: `scaleX(${lerp(.45, 1, slk)})` });
         // the ₹ gain slice lifts from the new stack (where the scaled diagram puts it) onto the salary rung
-        const sk = eIO(P(t, A.salary, A.salary + 0.5)), [sx, sy] = qb([654 - 38, 1173 - 22], [470, 990], [288, 1186], sk);
+        const sk = eIO(P(t, A.salary, A.salary + 0.5)), [sx, sy] = qb([420 + p3 * (654 - 420) - 38, 1080 + p3 * (1173 - 1080) - 22], [470, 990], [288, 1186], sk);
         css(el.slice, { opacity: eOut(P(t, A.salary - 0.05, A.salary + 0.1)) * colOut, transform: `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) rotate(${-10 * (1 - sk)}deg)` });
         css(el.slabTag, { opacity: eOut(P(t, A.salary + 0.1, A.salary + 0.35)) * colOut, transform: `translateY(${(1 - eOut(P(t, A.salary + 0.1, A.salary + 0.35))) * 10}px)` });
+        // seg C (pacer v4-1): the parked SELL tag, buyer cards, price tag, slabs and slip keep a slow drift/settle (never frozen);
+        // separate `translate`/`rotate` properties so the eased entries above keep their own transform
+        const TAU = 2 * Math.PI, dC = eIO(P(t, A.sell + 0.35, A.sell + 1.1)), sellDy = 5 * dC * Math.sin(TAU * (t - A.sell) / 2.7);
+        css(el.sell, { translate: `0px ${sellDy.toFixed(2)}px` });
+        css(el.buyers, { translate: `0px ${(4 * dC * Math.sin(TAU * (t - A.sell) / 2.7 - 0.9)).toFixed(2)}px` });
+        el.slots.forEach((e, i) => css(e, { translate: `${(3 * dC * Math.sin(TAU * (t - A.buyers) / 2.1 + i * 1.3)).toFixed(2)}px 0px` }));
+        css(el.ptag, { rotate: `${(1.6 * eIO(P(t, A.tag + 0.25, A.tag + 0.8)) * Math.sin(TAU * (t - A.tag) / 1.9)).toFixed(2)}deg` });
+        el.rungs.forEach((e, i) => css(e, { translate: `${(4 * eIO(P(t, A.ladder + 0.4, A.ladder + 1.0)) * Math.sin(TAU * (t - A.ladder) / 2.4 + i * .8)).toFixed(2)}px 0px` }));
+        css(el.slip, { rotate: `${(1.4 * eIO(P(t, A.slip + 0.3, A.slip + 0.9)) * Math.sin(TAU * (t - A.slip) / 2.2)).toFixed(2)}deg` });
 
         // readout heroes: one at a time, count up into place, leave on ease-in
         HER.forEach((h, i) => {
@@ -495,10 +536,12 @@
           const kin = ha < 0 ? 1 : SNAP(P(t, ha, ha + 0.3)), a = ha < 0 ? 1 : eOut(P(t, ha, ha + 0.18));
           const kout = i === 0 ? c1out : EXIT(P(t, h.b, h.b + 0.2)) + (i < 5 ? fold : 0);
           const o = Math.max(0, a * (1 - Math.min(1, kout)));
-          const cnt = ha < 0 ? 1 : eOut(P(t, ha, ha + 0.45));
+          const cnt = ha < 0 ? 1 : SNAP(P(t, ha, ha + 0.45));         // count-up on the entrance curve E.bez(.2,0,0,1) (transitioner v4-1, 13.47 s)
           v.textContent = h.f(cnt);
           const y = i === 0 ? -1728 * c1out : (1 - kin) * 18 - 16 * EXIT(P(t, h.b, h.b + 0.2));
-          css(v, { opacity: o, filter: `blur(${(1 - kin) * 10 + Math.min(1, kout) * 10}px)`, transform: `translateY(${y}px)` });
+          const g = i === 2 ? SH.reduce((s, x) => s + bump(t, x, 0.5), 0) : 0;   // the +16.7 % shimmers between the stack ticks
+          css(v, { opacity: o, filter: `blur(${(1 - kin) * 10 + Math.min(1, kout) * 10}px)`, transform: `translateY(${y}px) scale(${(1 + .012 * g).toFixed(4)})`, transformOrigin: '0 60%',
+            textShadow: g > 0.002 ? `0 0 ${(16 + 26 * g).toFixed(1)}px rgba(61,220,132,${(.5 * g).toFixed(3)})` : 'none' });
           if (tg) {
             if (h.right) css(tg, { left: `${166 + v.offsetWidth + 18}px`, top: `${590 + K.HERO * .66}px` });
             const off = h.tagOff ? lerp(1, .6, eIO(P(t, h.tagOff, h.tagOff + 0.3))) : 1, tk = ha < 0 ? 1 : eOut(P(t, ha + 0.08, ha + 0.3));
@@ -525,7 +568,13 @@
 
         // the host coin + its flight trail at frame 0
         const glint = Math.sin(Math.PI * eOut(P(t, A.glint, A.glint + 0.4)));
-        el.coin.set({ x: H.x, y: H.y, scale: H.s * (1 + .06 * glint), rot: H.rot, flip: H.flip || 0, from: H.from || 'R', to: H.to || H.from || 'R', shadowA: .6 });
+        // seg D glints (pacer v4-1): a light runs the recap strip on staggered gaps, the coin catches each one
+        const gi = GL.filter(x => t >= x).length - 1, gk = gi >= 0 ? TICK(P(t, GL[gi], GL[gi] + 0.7)) : 0, cg = GL.reduce((s, x) => s + bump(t, x, 0.4), 0);
+        css(el.gl, { opacity: gi >= 0 ? (.9 * Math.sin(Math.PI * gk)).toFixed(3) : 0, transform: `translateX(${(gk * 530).toFixed(1)}px)` });
+        // the coin rides the SELL tag's drift while it sits on it; the seg-B push carries it while parked on the diagram
+        const onSell = eIO(P(t, A.hop + 0.35, A.hop + 0.5)) * (1 - eIO(P(t, A.h5, A.h5 + 0.25)));
+        const hx = OX + pc * (H.x - OX), hy = OY + pc * (H.y - OY) + sellDy * onSell;
+        el.coin.set({ x: hx, y: hy, scale: H.s * pc * (1 + .06 * glint + .03 * cg), rot: H.rot, flip: H.flip || 0, from: H.from || 'R', to: H.to || H.from || 'R', shadowA: .6 });
         // ring pulses around the grown $ coin ('dollars' → 'say'), eased out, gone before it travels
         el.pulse.forEach((r, i) => {
           const a = A.flip + 0.35 + i * 0.6, k = P(t, a, a + 0.75), on = k > 0 && k < 1 && t < A.tiles;
