@@ -20,14 +20,14 @@
     "still_before_cut_s": 0.07
    },
    "reel_beat": {
-    "snaps": 3,
-    "per_s": 1.5,
-    "cadence_s": 0.3,
+    "snaps": 2,
+    "per_s": 1.0,
+    "cadence_s": 0.467,
     "still_tail_s": 0.6,
-    "peak_share": 0.156,
+    "peak_share": 0.148,
     "still_before_cut_s": 0.47
    },
-   "duration_error_s": -0.6,
+   "duration_error_s": -0.533,
    "pass": true
   },
   {

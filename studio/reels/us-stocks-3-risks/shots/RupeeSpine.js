@@ -563,8 +563,8 @@
         // home: the strip, the share arrow
         const hk = eOut(P(t, A.home, A.home + 0.4));
         css(el.strip, { opacity: pre ? 0 : hk, filter: `blur(${(1 - hk) * 8}px)` });
-        const shk = SNAP(P(t, A.share, A.share + 0.26)), bump = Math.sin(Math.PI * eOut(P(t, A.friend, A.friend + 0.35)));
-        css(el.share, { opacity: eOut(P(t, A.share, A.share + 0.14)), transform: `translate(${(1 - shk) * 40}px,${(1 - shk) * 20}px) scale(${lerp(1.12, 1, shk) * (1 + .08 * bump)})`, filter: `blur(${(1 - shk) * 8}px)` });
+        const shk = SNAP(P(t, A.share, A.share + 0.26)), fbump = Math.sin(Math.PI * eOut(P(t, A.friend, A.friend + 0.35)));
+        css(el.share, { opacity: eOut(P(t, A.share, A.share + 0.14)), transform: `translate(${(1 - shk) * 40}px,${(1 - shk) * 20}px) scale(${lerp(1.12, 1, shk) * (1 + .08 * fbump)})`, filter: `blur(${(1 - shk) * 8}px)` });
 
         // the host coin + its flight trail at frame 0
         const glint = Math.sin(Math.PI * eOut(P(t, A.glint, A.glint + 0.4)));
