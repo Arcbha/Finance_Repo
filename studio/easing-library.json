@@ -1,0 +1,372 @@
+{
+ "updated": "2026-11-09",
+ "refs": [
+  {
+   "id": "ig-DfSrDF-Riau",
+   "summary": {
+    "moves": 11,
+    "hand_offs": 0,
+    "linear": [],
+    "cuts_outside_kinetic": [
+     2.97
+    ],
+    "dur_median": 0.283,
+    "dur_cv": 0.94,
+    "classes": [
+     "ease-in",
+     "ease-in-out",
+     "ease-out",
+     "overshoot"
+    ],
+    "class_share": {
+     "ease-in": 0.2,
+     "ease-in-out": 0.2,
+     "ease-out": 0.1,
+     "overshoot": 0.5
+    },
+    "named_top": [
+     "linear",
+     "ease-in",
+     "sine-in-out",
+     "ease-out"
+    ]
+   }
+  },
+  {
+   "id": "ig-DfbUZW6Cw1U",
+   "summary": {
+    "moves": 83,
+    "hand_offs": 0,
+    "linear": [
+     47.07,
+     48.63,
+     61.7,
+     65.1
+    ],
+    "cuts_outside_kinetic": [
+     2.33,
+     4.67,
+     5.97,
+     10.07,
+     11.27,
+     13.27,
+     16.97,
+     19.53,
+     20.63,
+     25.87,
+     27.07,
+     30.63,
+     38.27,
+     42.8,
+     47.8,
+     50.07,
+     51.3,
+     52.27,
+     55.67,
+     59.77,
+     64.37,
+     66.8
+    ],
+    "dur_median": 0.367,
+    "dur_cv": 0.54,
+    "classes": [
+     "ease-in",
+     "ease-in-out",
+     "ease-out",
+     "linear",
+     "overshoot"
+    ],
+    "class_share": {
+     "ease-in": 0.31,
+     "ease-in-out": 0.21,
+     "ease-out": 0.38,
+     "linear": 0.07,
+     "overshoot": 0.03
+    },
+    "named_top": [
+     "linear",
+     "ease-out",
+     "sine-in-out",
+     "ease-in"
+    ]
+   }
+  },
+  {
+   "id": "x-sol-launch-1m",
+   "summary": {
+    "moves": 123,
+    "hand_offs": 0,
+    "linear": [
+     21.43,
+     22.5,
+     33.43,
+     87.6
+    ],
+    "cuts_outside_kinetic": [
+     5.63,
+     7.1,
+     7.63,
+     9.1,
+     10.1,
+     13.23,
+     15.17,
+     15.63,
+     17.1,
+     18.1,
+     24.3,
+     27.17,
+     27.83,
+     29.1,
+     31.03,
+     32.7,
+     34.5,
+     39.63,
+     44.77,
+     48.63,
+     57.17,
+     71.53,
+     98.17,
+     99.77,
+     100.17
+    ],
+    "dur_median": 0.817,
+    "dur_cv": 0.58,
+    "classes": [
+     "ease-in",
+     "ease-in-out",
+     "ease-out",
+     "linear",
+     "overshoot"
+    ],
+    "class_share": {
+     "ease-in": 0.17,
+     "ease-in-out": 0.23,
+     "ease-out": 0.47,
+     "linear": 0.04,
+     "overshoot": 0.08
+    },
+    "named_top": [
+     "linear",
+     "ease-out",
+     "sine-in-out",
+     "ease-in"
+    ]
+   }
+  }
+ ],
+ "curves": [
+  {
+   "bez": [
+    0.075,
+    0.075,
+    0.5,
+    0.8
+   ],
+   "named": "ease-out",
+   "class": "ease-out",
+   "dur": [
+    0.37,
+    1.43
+   ],
+   "count": 54,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.475,
+    0.25,
+    0.55,
+    0.85
+   ],
+   "named": "sine-in-out",
+   "class": "ease-in-out",
+   "dur": [
+    0.33,
+    1.1
+   ],
+   "count": 35,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.225,
+    0.325,
+    0.275,
+    0.775
+   ],
+   "named": "quad-out",
+   "class": "ease-out",
+   "dur": [
+    0.33,
+    1.17
+   ],
+   "count": 10,
+   "refs": [
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.625,
+    0.2,
+    0.775,
+    0.675
+   ],
+   "named": "ease-in",
+   "class": "ease-in",
+   "dur": [
+    0.17,
+    0.5
+   ],
+   "count": 9,
+   "refs": [
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.3,
+    0.775,
+    0.15,
+    0.5
+   ],
+   "named": "quad-out",
+   "class": "ease-out",
+   "dur": [
+    0.17,
+    0.3
+   ],
+   "count": 6,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.2,
+    0,
+    0,
+    1
+   ],
+   "named": "expo-out (material standard)",
+   "class": "ease-out",
+   "dur": [
+    0.13,
+    0.6
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ],
+   "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.25,
+    0.8,
+    0.25,
+    1
+   ],
+   "named": "quart-out",
+   "class": "ease-out",
+   "dur": [
+    0.2,
+    0.3
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfbUZW6Cw1U"
+   ],
+   "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.24,
+    0.26,
+    0.18,
+    1
+   ],
+   "named": "quint-out",
+   "class": "ease-out",
+   "dur": [
+    0.4,
+    0.45
+   ],
+   "count": 0,
+   "refs": [
+    "x-sol-launch-1m"
+   ],
+   "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.54,
+    0,
+    0.44,
+    1
+   ],
+   "named": "ease-in-out",
+   "class": "ease-in-out",
+   "dur": [
+    0.5,
+    0.9
+   ],
+   "count": 0,
+   "refs": [
+    "x-sol-launch-1m"
+   ],
+   "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.4,
+    0,
+    0.2,
+    1
+   ],
+   "named": "standard",
+   "class": "ease-in-out",
+   "dur": [
+    0.07,
+    0.3
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U"
+   ],
+   "source": "motion/spec.md (outranks fit)"
+  }
+ ],
+ "durations": {
+  "median": 0.5,
+  "cv": 0.7
+ },
+ "gates": {
+  "linear_share_max": 0.15,
+  "cuts_outside_kinetic_max": 3,
+  "dur_cv_min": 0.25,
+  "classes_min": 2,
+  "match_share_min": 0.6,
+  "match_dist": 0.08
+ },
+ "dropped_artefacts": [
+  "0.35,0.025,0.725,0.85 (near-linear blur of cuts)",
+  "0.1,0.25,0.25,0.225 (y2<y1 stepwise 15Hz reads, no real overshoot in refs)",
+  "1.0,0.775,0.6,0.0 (x1=1 degenerate, 1-frame cuts)"
+ ]
+}
