@@ -15,7 +15,7 @@ Note: the clip.mp4 files were LFS pointers when this was learned, so hand-off st
 - Three house curves (read off the carousel's slide 06 graph, by eye): `land` `E.bez(.08,.55,.2,1)` fast-out settle (default entrance, chips, cards); `heavy` `E.bez(.65,0,.3,1)` slow start, late acceleration, firm stop (big panels, hero, camera); `whip` `E.bez(.8,0,.2,1)` steep S (scene wipes, fast re-frames, 0.3-0.6 s). power3.out dotted on the same graph sits between land and linear: avoid as a blanket. [ig-DfWHoQrDbSZ]
 - Duration from distance and weight: `dur = 0.18 + 0.00018 * px + 0.15 * size`, size 0 chip / 0.5 card / 1 hero-panel, clamp 0.13-1.0 s (80 px chip ~0.2 s; 500 px card ~0.36; 1200 px hero ~0.55 + lands slower). Heavier or farther = longer. [ig-DfWHoQrDbSZ, ig-DfbUZW6Cw1U, x-sol-launch-1m]
 - Exits are quicker than entrances: 60-70 % of the matching entrance duration, ease-in. [ig-DfWHoQrDbSZ]
-- A lead and its reactions at uneven offsets: the lead element moves first, followers trail by 0.04-0.14 s with irregular gaps (e.g. 0, .06, .13, .17), never an even `each`. [ig-DfWHoQrDbSZ]
+- A lead and its reactions at uneven offsets: the lead moves first, never an even `each`. Inside ONE group (the bars of one chart, the words of one line) followers trail by 0.04-0.14 s at irregular gaps (e.g. 0, .06, .13, .17); between SEPARATE elements (a card row reacting to a button) the delay is the pacer's: PACING.md rule 3, 0.2-0.8 s. [ig-DfWHoQrDbSZ]
 - Holds stay alive: after landing, a 0.5-1.2 s hold keeps a 1-3 % drift/scale or ambient motion; never a frozen frame. [ig-DfWHoQrDbSZ]
 
 ## Entrance (word, chip, card, plate)
