@@ -399,6 +399,10 @@ def ingest_post(folder, force=False):
     files = slides_of(folder)
     if not files:
         raise RuntimeError(f"{folder} has no slides (expected 01.jpg, 02.mp4 …)")
+    if any(lfs_pointer(p) for p in files):
+        if (out / "metrics.json").exists():
+            return None                                   # measured when it arrived; video slides are LFS pointers here
+        raise RuntimeError("video slides are LFS pointers and there is no card yet — run `git lfs pull` first")
     ix = load_index()
     digest = hashlib.sha256("".join(sha256(p) for p in files).encode()).hexdigest()
     dup = next((c for c in ix["cards"] if c.get("sha256") == digest and c["id"] != cid), None)
@@ -474,6 +478,15 @@ def save_index(ix):
     INDEX.write_text('{"version":1,\n"cards":[\n' + lines + "\n]}\n")
 
 
+def lfs_pointer(p):
+    """a Git LFS pointer, not the video: the inbox Action checks out without LFS, so already-measured videos are pointers there"""
+    p = Path(p)
+    if p.stat().st_size > 1024:
+        return False
+    with open(p, "rb") as f:
+        return f.read(40).startswith(b"version https://git-lfs")
+
+
 def sha256(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -486,6 +499,10 @@ def ingest(video, force=False):
     video = Path(video)
     cid = video.stem
     out = CARDS / cid
+    if lfs_pointer(video):
+        if (out / "metrics.json").exists():
+            return None                                   # measured when it arrived; this checkout has only the pointer
+        raise RuntimeError("LFS pointer and no card yet — run `git lfs pull` first")
     ix = load_index()
     digest = sha256(video)
     dup = next((c for c in ix["cards"] if c.get("sha256") == digest and c["id"] != cid), None)

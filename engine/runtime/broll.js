@@ -4,7 +4,8 @@
 //   cameo   — a person cutout (or photo) slides in from one side with a name + role tag, holds, slides out (Vox-pop)
 //   collage — 2–4 photos pin around the frame on their words, then lift away together
 // Each item: { kind, at: [times] (one per image), out, images: [assets/…], tone: duo|mono|color, soft?: true|px (blur: a stock photo's
-//   legible figures/tickers must not read as data — us-stocks-3-risks), name?, role?, side?, y? }
+//   legible figures/tickers must not read as data — us-stocks-3-risks), name?, role?, side?, y?,
+//   full only: inEase/outEase ([x1,y1,x2,y2] → E.bez) and inDur/outDur (s) — defaults E.eOut over 0.28 s in, E.eIO over 0.4 s out }
 'use strict';
 (() => {
   const { P, eOut, eIO, eBack, lerp, css, esc } = E;
@@ -73,21 +74,22 @@
     for (const it of items) {
       const { b } = it, A = b.at, a0 = A[0], out = b.out;
       const on = t >= a0 - 0.05 && t < out + 0.45; it.root.style.display = on ? 'block' : 'none'; if (!on) continue;
-      const lift = eIO(P(t, out, out + 0.4));
-      focus = Math.max(focus, Math.min(eOut(P(t, a0 - 0.05, a0 + 0.25)), 1 - lift));
+      if (!it.fade) it.fade = { inE: b.inEase ? E.bez(...b.inEase) : eOut, inD: b.inDur ?? 0.28, outE: b.outEase ? E.bez(...b.outEase) : eIO, outD: b.outDur ?? 0.4 };
+      const F = it.fade, lift = (b.kind === 'full' ? F.outE : eIO)(P(t, out, out + (b.kind === 'full' ? F.outD : 0.4)));
+      focus = Math.max(focus, Math.min((b.kind === 'full' ? F.inE : eOut)(P(t, a0 - 0.05, a0 - 0.05 + (b.kind === 'full' ? F.inD : 0.3))), 1 - lift));
       it.els.forEach((el, i) => {
         const at = A[Math.min(i, A.length - 1)], k = P(t, at - 0.02, at + 0.16);
         if (b.kind === 'full') {
-          const nx = A[i + 1] ?? out, k2 = P(t, at - 0.03, at + 0.25), gone = i < A.length - 1 ? P(t, nx, nx + 0.2) : lift;
+          const nx = A[i + 1] ?? out, k2 = P(t, at - 0.03, at - 0.03 + F.inD), gone = i < A.length - 1 ? P(t, nx, nx + 0.2) : lift, ein = F.inE;
           if (E.tl.camera === 'v2') {
             // camera v2 (studio/CAMERA.md): one Ken Burns direction for the whole hold — photos alternate push-in /
             // pull-out across the reel; the entry is a focus pull (blur + fade), never a scale snap that then reverses
             const n = it.idx + i, d = eIO(P(t, at - 0.03, nx + 0.45)), sc = n % 2 ? lerp(1.09, 1.0, d) : lerp(1.0, 1.08, d);
-            css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 16 + gone * 12}px)`,
+            css(el, { opacity: (k2 > 0 ? ein(k2) : 0) * (1 - gone), filter: `blur(${(1 - ein(k2)) * 16 + gone * 12}px)`,
               transform: `scale(${sc}) translateX(${(n % 2 ? -1 : 1) * 20 * d}px)` });
           } else
-          css(el, { opacity: (k2 > 0 ? eOut(k2) : 0) * (1 - gone), filter: `blur(${(1 - eOut(k2)) * 18 + gone * 12}px)`,
-            transform: `scale(${lerp(1.18, 1.0, eOut(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
+          css(el, { opacity: (k2 > 0 ? ein(k2) : 0) * (1 - gone), filter: `blur(${(1 - ein(k2)) * 18 + gone * 12}px)`,
+            transform: `scale(${lerp(1.18, 1.0, ein(k2)) * (1 + 0.03 * eIO(P(t, at, nx + 0.2)))}) translateX(${(i % 2 ? -1 : 1) * 15 * eIO(P(t, at, nx + 0.2))}px)` });
           if (k2 > 0.3 && gone < 0.7) E.frame.brollFull = true;   // captions read white over a photo
           return;
         }

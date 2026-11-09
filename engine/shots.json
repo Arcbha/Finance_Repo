@@ -62,7 +62,8 @@
     "images [assets/…]",
     "tone duo|mono|color",
     "name/role/side (cameo)",
-    "y?"
+    "y?",
+    "full only: inEase / outEase ([x1,y1,x2,y2] → E.bez, from studio/TRANSITIONS.md) and inDur / outDur (0.1–0.45 s); defaults E.eOut 0.28 s in, E.eIO 0.4 s out"
    ],
    "use": "Cutaways over the A-roll: the shots keep running underneath, pulled out of focus. People (CEOs, founders, the analyst quoted), products, places, filings. A pattern break every 3–5 s keeps people watching. Real photos only (engine/assets.py --person/--photo/--photo-url); cutouts (-cutout.png) get a sticker outline. Target: ≥ 25% of the reel in cutaways (audit 'B-roll share'). Plan B-roll beats into the edit — shorten or drop an A-roll shot to make room — rather than laying them over a figure landing."
   }
