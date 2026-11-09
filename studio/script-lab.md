@@ -3,6 +3,11 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-09 · nvidia-huang-nasdaq-rebound v1 (storyteller, Phase A — no editor verdict yet)
+- A story written while the US session is still open: the source's own figures disagreed (Nasdaq "over 3%" vs "over 2%", Nvidia "9%" vs "8%"). The 9% was the intraday low: say "almost 9% at one point", show "−8.8% · DAY LOW" (low vs prior close, two sources). Directions ("the Nasdaq rose", "AMD and Broadcom went up") ship only when each one's day LOW is above the prior close on both sources; no index % until the close prints.
+- A real person's private life + an espionage allegation: say only the attributed allegation ("According to reports, US officials suspect…"), the denial and the board's own words, in that order, so the claim is never left unanswered; the private-life line (two-sourced) was left out because the market reacted to the board's investigation. The lens stays on the money: one stock vs the basket on the same Monday.
+- Mechanics: script_check splits clauses on commas and full stops, not on `<break>` tags — a 13-word clause with a break inside still fails T31; restructure with a comma ("and the board, in its words, has no reason…"). Budget: 111 words + 15 breaks ≈ 48.3 s voice, 50.5 s with the end hold.
+
 ## 2026-11-01 · sun-pharma-q2 v1 (storyteller, Phase A — no editor verdict yet)
 - A results paradox ("profit −36%, stock up") is told as: paradox → "But sales grew" (re-hook) → "So what pulled profit down?" → the one-offs as two counted blocks → "Take both out" (1.0 s break, the biggest number) → the head fake "But some of this isn't over" → last line "profit fell 36%, but the business didn't".
 - Adjusted profit is after tax: never show net profit + one-offs = adjusted as a sum (₹1,989 + ₹1,269 ≠ ₹3,162). Say "take both out, and profit was ₹3,162 Cr".

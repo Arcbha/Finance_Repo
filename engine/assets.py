@@ -130,11 +130,23 @@ def hamming(a, b):
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
+def launch(p):
+    """sync Playwright launch; falls back to the machine's Chromium when Playwright's own revision is missing (cloud sessions)"""
+    try:
+        return p.chromium.launch()
+    except Exception:  # noqa: BLE001
+        import glob, os
+        for exe in sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome")) + [os.environ.get("STUDIO_CHROME", "")]:
+            if exe and Path(exe).exists():
+                return p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        raise
+
+
 def raster_svg(svg_path, png_path, width=1600):
     from playwright.sync_api import sync_playwright
     svg = svg_path.read_text(errors="replace")
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch(p)
         pg = b.new_page(viewport={"width": width, "height": width})
         pg.set_content(f"<html><body style='margin:0;background:transparent'><img id=i src='data:image/svg+xml;base64,{__import__('base64').b64encode(svg.encode()).decode()}' style='width:{width}px;height:auto;display:block'></body></html>")
         pg.wait_for_function("document.getElementById('i').complete")
@@ -353,7 +365,7 @@ OVERLAYS = """() => {
 def fetch_headline(c, url):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = launch(p)
         pg = b.new_page(viewport={"width": 1100, "height": 1600}, device_scale_factor=2, user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36")
         try:
             resp = pg.goto(url, wait_until="domcontentloaded", timeout=45000)
