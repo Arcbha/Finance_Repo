@@ -2,8 +2,10 @@
 """engine/render.py — render a studio reel with headless Chromium (the golden HTML + Playwright engine).
 
     python engine/render.py <slug> stills 3,7.5,16     → build/stills/s_03.00.png …   (fast, no motion blur)
-    python engine/render.py <slug> final [--workers N] [--fresh] [--allow-estimate]
+    python engine/render.py <slug> final [--workers N] [--fresh] [--allow-estimate] [--until SEC]
                                                         → build/frames/f_00000.jpg … → renders/<slug>.mp4
+                                                          --until 10 → only 0–10 s → renders/<slug>-0-10s.mp4 (section review;
+                                                          the frames stay on disk, so the full render later resumes from them)
 
 Final renders are resumable: frames already on disk are kept, unless the timeline, engine or assets changed
 (build/frames/.key), in which case the frames are cleared. Work is split across N browser workers (default: CPU count).
@@ -127,7 +129,7 @@ def stills(reel, times, blur):
         print(p.relative_to(ROOT))
 
 
-def final(reel, tl, workers, fresh):
+def final(reel, tl, workers, fresh, until=None):
     t0 = time.time()
     frames = reel / "build/frames"
     key = content_key(reel)
@@ -138,6 +140,8 @@ def final(reel, tl, workers, fresh):
     for tmp in frames.glob("*.tmp"):
         tmp.unlink()
     total = int(round(tl["duration"] * FPS))
+    if until:
+        total = min(total, int(round(until * FPS)))
     have = {int(p.stem[2:]) for p in frames.glob("f_*.jpg")}
     todo = [f for f in range(total) if f not in have]
     print(f"{tl['slug']}: {total} frames · {len(have)} on disk · {len(todo)} to render · {workers} workers")
@@ -149,7 +153,7 @@ def final(reel, tl, workers, fresh):
         with ctx.Pool(workers) as pool:
             pool.map(worker, [(url, frames, c) for c in chunks if c])
     t1 = time.time()
-    out = reel / "renders" / f"{tl['slug']}.mp4"
+    out = reel / "renders" / (f"{tl['slug']}-0-{until:g}s.mp4" if until else f"{tl['slug']}.mp4")
     out.parent.mkdir(exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total),
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
@@ -157,7 +161,7 @@ def final(reel, tl, workers, fresh):
     rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}
     (reel / "build/render.json").write_text(json.dumps(rep) + "\n")
     print(f"✓ {out.relative_to(ROOT)} · render {rep['render_s']}s + encode {rep['encode_s']}s = {rep['total_s']}s")
-    subprocess.run([sys.executable, str(ROOT / "engine/preview.py"), tl["slug"]])   # phone copy for RM Inbox → Studio
+    subprocess.run([sys.executable, str(ROOT / "engine/preview.py"), tl["slug"]] + (["--src", str(out)] if until else []))   # phone copy for RM Inbox → Studio
 
 
 def main():
@@ -169,6 +173,7 @@ def main():
     ap.add_argument("--fresh", action="store_true", help="discard frames on disk")
     ap.add_argument("--blur", action="store_true", help="stills with motion blur")
     ap.add_argument("--allow-estimate", action="store_true", help="final render on estimated timings (never for publishing)")
+    ap.add_argument("--until", type=float, help="final: render only 0–SEC (a section for review) → renders/<slug>-0-<SEC>s.mp4")
     a = ap.parse_args()
     try:
         reel, tl = compiler.compile_reel(a.slug, final=a.mode == "final" and not a.allow_estimate)
@@ -177,7 +182,7 @@ def main():
     if a.mode == "stills":
         stills(reel, [float(x) for x in a.times.split(",") if x], a.blur)
     else:
-        final(reel, tl, max(1, a.workers), a.fresh)
+        final(reel, tl, max(1, a.workers), a.fresh, a.until)
 
 
 if __name__ == "__main__":
