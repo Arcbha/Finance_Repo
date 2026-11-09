@@ -32,8 +32,15 @@ jobs:
           git lfs install --local
           if [ -f engine/ingest.py ] && [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
       - name: Download / move queue items
-        env: { INBOX_DONE: /tmp/inbox-done.txt }
-        run: python scripts/inbox.py
+        env:
+          INBOX_DONE: /tmp/inbox-done.txt
+          INBOX_COOKIES: ${{ secrets.INBOX_COOKIES }}   # optional: cookies.txt of a burner Instagram/X login (studio/INBOX-COOKIES.md)
+        run: |
+          if [ -n "$INBOX_COOKIES" ]; then
+            umask 077; printf '%s\n' "$INBOX_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+            export INBOX_COOKIES_FILE="$RUNNER_TEMP/cookies.txt"; echo "cookies: on"
+          else echo "cookies: off (Instagram may ask for a login)"; fi
+          python scripts/inbox.py
       - name: Measure new references (mechanical ingest — techniques wait for /study)
         if: hashFiles('engine/ingest.py') != ''
         # every inbox reel/image/carousel without a card (new downloads + anything missed earlier); measured ones are skipped
