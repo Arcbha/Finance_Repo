@@ -13,6 +13,11 @@ Format:
 ```
 
 ## Open
+### 2026-11-09 · engine · Per-property easing + distance-scaled durations on shot entrances
+- Needed by: none yet (ig-DfWHoQrDbSZ, no note; editor asked its learnings go to pacer/transitioner)
+- Stand-in used: single E.eOut entrance for every property
+- What it should do: entrance moves take an ease per property (y, opacity, scale: e.g. land / heavy / whip bezier presets), duration scaled by travel distance and weight, exits ~0.6x entrance duration, siblings at uneven offsets after a lead.
+- Evidence: 1 card (ig-DfWHoQrDbSZ)
 ### 2026-11-08 · shot · PosterCard + ReceiptCard (PiP poster card with caps word-replace, gold serif payoff, price strike)
 - Needed by: none yet (editor note on ig-DfbUZW6Cw1U: use with the poster styles and cinematic effects for the initial visual hook)
 - Stand-in used: OpeningFigure + EntityCard

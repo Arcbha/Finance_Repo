@@ -1,5 +1,5 @@
 # PACING — house rules learned from references (updated 2026-11-09)
-Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s).
+Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s), D=ig-DfWHoQrDbSZ slides 03+08 (8 s UI demos, creator's good version; 13.8 hits/10 s, gap CV 0.73, 25 % still = end hold, contrast 3.9-4.0; their longest gap 1.9 s and still share are NOT adopted into the gates).
 
 ## The numbers to sit inside
 | | A | B | C | us-stocks-3-risks (first measure) |
@@ -14,17 +14,17 @@ Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evi
 
 ## Rhythm vocabulary
 1. Hits land every 0.3-0.5 s (median 0.4 s); 17-25 hits per 10 s. Under 17 reads slow, over 25 is a pile-up. [A B C]
-2. Gaps are never one value. Mix 0.1-0.2 s flicker bursts, 0.4 s snaps and the odd 0.8-1.1 s hold; CV 0.4 minimum, 0.8 in the best-paced reel. Example: 0.3 / 0.3 / 0.5 / 0.2 / 0.9 / 0.4. [A B C]
-3. No run of 3+ equal gaps (within 0.05 s): metronome share <= 26 %. Stagger entries 0.35 / 0.5 / 0.8 s, not 0.5 x3. [A B C]
+2. Gaps are never one value. Mix 0.1-0.2 s flicker bursts, 0.4 s snaps and the odd 0.8-1.1 s hold; CV 0.4 minimum, 0.8 in the best-paced reel. Example: 0.3 / 0.3 / 0.5 / 0.2 / 0.9 / 0.4. [A B C D]
+3. No run of 3+ equal gaps (within 0.05 s): metronome share <= 26 %. Stagger entries 0.35 / 0.5 / 0.8 s, not 0.5 x3. A LEAD AND ITS REACTIONS: one element leads (the chart bar / the button press); the others react after it at unequal delays, never a fixed 0.08 s stagger. Read off D-03 (+-0.2 s, 5 fps): lead -> first reaction 0.2-0.4 s, then the next reactions 0.2 / 0.4 / 0.8 s after that (spread 0.2-0.8 s, ratio >= 3x); card rows drop in at ~0.6, 1.2, 2.0, 2.4 s while the chart bars settle 0.4-1.2 s. Rule: reaction offsets from the lead must not repeat within 0.05 s. [A B C D]
 4. Longest gap between hits: 1.1 s in A and B. C reaches 3.5 s only on its closing end-card hold. House gate stays 1.5 s; an end card may hold up to 2.5 s once, as the final shot only. [A B C]
 5. Flicker bursts: C cuts 10-15 frames at 1/15 s (0.27-0.87 s, 11.2-12.5 s, 18.5-19.3 s) as a "word-flash" run, then drops to 0.45 s snaps. One burst per ~10 s is the accent; it is only readable because calm sits either side. [C]
 
 ## Energy: contrast, not stop-start
 6. Energy contrast (peak window / median window) of 2-3 is the norm for talk-led, always-moving reels; 8-9 is the ceiling in a designed reel with real read-pauses. Anything above ~13 is stop-start bursts. Ours is 28: that is the editor's "robotic". [A B C]
-7. Build and release, not on/off: ramp hit density over 3-4 s (0.5 s gaps down to 0.2 s), release with one 0.8-1.1 s gap, never to a frozen frame. [A C]
+7. Build and release, not on/off: ramp hit density over 3-4 s (0.5 s gaps down to 0.2 s), release with one 0.8-1.1 s gap, never to a frozen frame. D-03/08 do it in a 7-8 s arc: busy build 0-3 s, one result held ~1.8 s (5.0-6.8 s), quick reset 6.8-7.4 s. [A C D]
 8. Still seconds <= 17 %, target <= 5 %. A is 0 %, B 3 %. C's 17 % is almost all deliberate read holds on a full-screen line or logo while the voice continues. [A B C]
 9. A read-breather is <= 1.5 s, once per beat at most, and AFTER the biggest number or line, never before it. During it ambient motion (slow push 0.7-0.9 %/s, grain, ticker, drifting plate) keeps going. [B C]
-10. What keeps moving under a still read: B keeps a continuous head/hand movement plus a caption pop every ~0.4 s; C keeps a 0.7 %/s push-in and a subtitle that changes word by word. Our still seconds (32 %) are static layouts with nothing underneath: add push, drift or word-by-word caption to every shot. [B C]
+10. What keeps moving under a still read: B keeps a continuous head/hand movement plus a caption pop every ~0.4 s; C keeps a 0.7 %/s push-in and a subtitle that changes word by word. Our still seconds (32 %) are static layouts with nothing underneath: add push, drift or word-by-word caption to every shot. HOLDS STAY ALIVE: in D-03 the final hold on the green 'Rendered' result (~1.8 s) is never a frozen frame: a blue orb drifts/pulses across the top-right the whole time (~0.3-0.5 s per visible step), the cursor stays on screen, and the status chip changes (spinner -> tick). Rule: every hold carries one small live element (spinner, pulse, counting number, cursor, drifting orb) that moves each 0.2-0.5 s. [B C D]
 
 ## The hook (first 3 s)
 11. Densest stretch of the reel: 2-4x the median energy (A 2.0x, C 4.4x). A opens with 7 cuts in 4 s and a word every 0.4 s ("Wait," / "how are these words..."); C opens with 10 frame-flashes in the first 0.9 s on black. [A C]

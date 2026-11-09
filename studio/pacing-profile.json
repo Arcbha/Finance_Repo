@@ -39,6 +39,32 @@
    "contrast": 8.79,
    "still_share": 0.17,
    "no_read_longest": 22.0
+  },
+  {
+   "id": "ig-DfWHoQrDbSZ/03",
+   "duration": 8.0,
+   "hits_per_10s": 13.8,
+   "gap_median": 0.4,
+   "gap_cv": 0.73,
+   "metronome_share": 0.17,
+   "gap_longest": 1.9,
+   "hook_energy": 1.16,
+   "contrast": 3.92,
+   "still_share": 0.25,
+   "no_read_longest": 5.0
+  },
+  {
+   "id": "ig-DfWHoQrDbSZ/08",
+   "duration": 8.0,
+   "hits_per_10s": 13.8,
+   "gap_median": 0.4,
+   "gap_cv": 0.73,
+   "metronome_share": 0.17,
+   "gap_longest": 1.9,
+   "hook_energy": 1.17,
+   "contrast": 4.04,
+   "still_share": 0.25,
+   "no_read_longest": 5.0
   }
  ],
  "gates": {

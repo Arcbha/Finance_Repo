@@ -41,6 +41,14 @@ the next slide, so the swipe reads as one strip) and the footer (Swipe → on th
 - **Never name or show the news source** (T36) — not on a slide, not in the caption.
 - Mix: 6–8 slides is the sweet spot. Use a `clip` when a reel already shows the moment moving (the round trip, a chart drawing); put it mid-carousel, never as slide 1.
 
+## Format learned from references
+From `ig-DfWHoQrDbSZ` (8 slides, 4:5: 6 video slides + 2 stills, "how to remove the AI-ness from motion graphics"; card `references/cards/ig-DfWHoQrDbSZ`):
+- **One headline, then one proof panel, on every slide.** The headline sits top-left in 2–3 heavy lines; exactly one word is the accent colour (the turn: *replace*, *mine*, *after effects*). Below it, a single proof — a chart, a code diff, a terminal, a side-by-side. Our `figure` / `chart` / `compare` / `steps` follow this; never two proofs on one slide.
+- **Before vs after is the spine.** Slide 1 shows both sides at once (theirs vs ours); later slides isolate each side, then show the change that makes the difference, then the after again. For a money story: the naive read vs the real number (dollar gain vs rupee gain).
+- **Video slides carry the proof, stills carry the explanation.** The moving slides show the thing working (a chart building, a counter, a result landing); the stills hold the rule the viewer should save (the diff, the list). Mix ≈ 3:1 video:still when a reel already exists to cut from (`clip` slides), and put the "rules" slide as a still so it can be read and screenshotted.
+- **The rules slide is a list a viewer can copy** — short imperative lines (≤ 7 words each), 4–6 of them. This is the save-worthy slide; put it two-thirds of the way through.
+- **The last slide is the ask in one line** (accent word on the action) over the finished result, not a logo wall. Ours: the end card's `line` + `cta`, with the payoff still visible.
+
 ## Audit (audit.txt)
 Slide count 3–10 · opens on a cover · closes on the end card · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
