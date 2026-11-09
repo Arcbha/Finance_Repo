@@ -2,54 +2,6 @@
  "slug": "nvidia-huang-nasdaq-rebound",
  "assets": [
   {
-   "file": "logo-nvidia.svg",
-   "kind": "logo",
-   "name": "Nvidia",
-   "format": "svg",
-   "tone": "dark",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/NVIDIA_logo.svg",
-   "page_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
-   "wikipedia": "Nvidia",
-   "licence": "see file page",
-   "author": "Creator|Wikidata=Q182477",
-   "sha256": "bb0f6d477d9acbc982070ac20332cd774015062ebd049c0814f7371c63d12a81",
-   "fetched": "2026-11-09T16:52:07+00:00"
-  },
-  {
-   "file": "logo-nvidia.png",
-   "kind": "logo-raster",
-   "name": "Nvidia",
-   "format": "png",
-   "derived_from": "logo-nvidia.svg",
-   "width": 1600,
-   "sha256": "fc30665e483262945d613149ad93ff58ced8e78866fdfcb02019fdf49a1dd2a3",
-   "fetched": "2026-11-09T16:52:07+00:00"
-  },
-  {
-   "file": "logo-amd.svg",
-   "kind": "logo",
-   "name": "AMD",
-   "format": "svg",
-   "tone": "dark",
-   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
-   "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
-   "wikipedia": "AMD",
-   "licence": "PD-textlogo, Trademarked",
-   "author": "Advanced Micro Devices, Inc.",
-   "sha256": "00e845a95a362db8478969e4969b73f5cd105690011986c78ce78ca4c76c992d",
-   "fetched": "2026-11-09T16:53:02+00:00"
-  },
-  {
-   "file": "logo-amd.png",
-   "kind": "logo-raster",
-   "name": "AMD",
-   "format": "png",
-   "derived_from": "logo-amd.svg",
-   "width": 1600,
-   "sha256": "786b0c4cc0a77ef51f251e65c276dd07ca59d8c5f5515f6180309078156edd6f",
-   "fetched": "2026-11-09T16:53:02+00:00"
-  },
-  {
    "file": "logo-broadcom.svg",
    "kind": "logo",
    "name": "Broadcom",
@@ -72,9 +24,58 @@
    "width": 1600,
    "sha256": "4143dde7eb260da14789fb2ed64ff749a1f9c322f9413356acc2c5cbb2283e5c",
    "fetched": "2026-11-09T16:53:05+00:00"
+  },
+  {
+   "file": "logo-nvidia.svg",
+   "kind": "logo",
+   "name": "Nvidia",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/NVIDIA_logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+   "wikipedia": "Nvidia",
+   "licence": "see file page",
+   "author": "Creator|Wikidata=Q182477",
+   "sha256": "bb0f6d477d9acbc982070ac20332cd774015062ebd049c0814f7371c63d12a81",
+   "fetched": "2026-11-09T16:59:02+00:00"
+  },
+  {
+   "file": "logo-nvidia.png",
+   "kind": "logo-raster",
+   "name": "Nvidia",
+   "format": "png",
+   "derived_from": "logo-nvidia.svg",
+   "width": 1600,
+   "sha256": "fc30665e483262945d613149ad93ff58ced8e78866fdfcb02019fdf49a1dd2a3",
+   "fetched": "2026-11-09T16:59:02+00:00"
+  },
+  {
+   "file": "logo-amd.svg",
+   "kind": "logo",
+   "name": "AMD",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+   "wikipedia": "AMD",
+   "licence": "PD-textlogo, Trademarked",
+   "author": "Advanced Micro Devices, Inc.",
+   "sha256": "00e845a95a362db8478969e4969b73f5cd105690011986c78ce78ca4c76c992d",
+   "fetched": "2026-11-09T16:59:04+00:00"
+  },
+  {
+   "file": "logo-amd.png",
+   "kind": "logo-raster",
+   "name": "AMD",
+   "format": "png",
+   "derived_from": "logo-amd.svg",
+   "width": 1600,
+   "sha256": "786b0c4cc0a77ef51f251e65c276dd07ca59d8c5f5515f6180309078156edd6f",
+   "fetched": "2026-11-09T16:59:04+00:00"
   }
  ],
  "failed": [
-  "api.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 55s) — run again in a few minutes"
+  "logo 'Broadcom': no SVG or ≥800px logo found (upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes; upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 600s) — run again in a few minutes; https://www.broadcom.com/: no SVG logo in the page)",
+  "person 'Jensen Huang': upload.wikimedia.org is rate-limiting this machine (HTTP 429, retry after 10s) — run again in a few minutes"
  ]
 }
