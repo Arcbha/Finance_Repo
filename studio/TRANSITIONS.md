@@ -1,4 +1,4 @@
-# TRANSITIONS: house vocabulary (learned from ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m)
+# TRANSITIONS: house vocabulary (learned from ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m, ig-DfWHoQrDbSZ)
 
 Curves are `E.bez(x1,y1,x2,y2)`; durations in seconds. Source of truth for numbers: `studio/easing-library.json`
 (spec.md fits outrank the automatic fit). Evidence is frame reads at 15 fps; the editor wants ease in-out, never robotic (T32).
@@ -9,15 +9,24 @@ Note: the clip.mp4 files were LFS pointers when this was learned, so hand-off st
 - Durations are not constant: chips/words 0.13-0.27, panels/cards 0.27-0.45, heroes/zooms 0.5-0.9, glides 0.7-1.5. Same-kind moves in a reel should still share one curve. [all three]
 - Hold after landing: a still read of 0.5-1.2 s follows a move or zoom; ambient drift only (linear is allowed ONLY for ambient drift/rotate). [x-sol-launch-1m, ig-DfSrDF-Riau]
 
+## Craft rules (editor carousel; 'remove the AI-ness')
+- No named presets as defaults: the blanket `power3.out` / 0.6 s / `{y:24,opacity:0}` / 0.08 stagger is the AI look. No single global ease, duration or stagger in reel-local shots; each move names its own `E.bez`. [ig-DfWHoQrDbSZ]
+- A curve per property on the same element: position gets `land`/`heavy`, scale a softer `E.bez(.2,0,0,1)` over +30 % time, opacity a short `E.bez(.4,0,.2,1)` at ~50 % of the position time (opacity finishes before position lands). [ig-DfWHoQrDbSZ]
+- Three house curves (read off the carousel's slide 06 graph, by eye): `land` `E.bez(.08,.55,.2,1)` fast-out settle (default entrance, chips, cards); `heavy` `E.bez(.65,0,.3,1)` slow start, late acceleration, firm stop (big panels, hero, camera); `whip` `E.bez(.8,0,.2,1)` steep S (scene wipes, fast re-frames, 0.3-0.6 s). power3.out dotted on the same graph sits between land and linear: avoid as a blanket. [ig-DfWHoQrDbSZ]
+- Duration from distance and weight: `dur = 0.18 + 0.00018 * px + 0.15 * size`, size 0 chip / 0.5 card / 1 hero-panel, clamp 0.13-1.0 s (80 px chip ~0.2 s; 500 px card ~0.36; 1200 px hero ~0.55 + lands slower). Heavier or farther = longer. [ig-DfWHoQrDbSZ, ig-DfbUZW6Cw1U, x-sol-launch-1m]
+- Exits are quicker than entrances: 60-70 % of the matching entrance duration, ease-in. [ig-DfWHoQrDbSZ]
+- A lead and its reactions at uneven offsets: the lead element moves first, followers trail by 0.04-0.14 s with irregular gaps (e.g. 0, .06, .13, .17), never an even `each`. [ig-DfWHoQrDbSZ]
+- Holds stay alive: after landing, a 0.5-1.2 s hold keeps a 1-3 % drift/scale or ambient motion; never a frozen frame. [ig-DfWHoQrDbSZ]
+
 ## Entrance (word, chip, card, plate)
-- Curve `E.bez(.2,0,0,1)` (≈ expo-out). Duration 0.13 (word/blur-in) · 0.27 (card, scale .92→1) · up to 0.6 (hero). [ig-DfbUZW6Cw1U, ig-DfSrDF-Riau]
+- Curve `land` or `E.bez(.2,0,0,1)` (≈ expo-out). Duration 0.13 (word/blur-in) · 0.27 (card, scale .92→1) · up to 0.6 (hero). [ig-DfbUZW6Cw1U, ig-DfSrDF-Riau]
 - Text lines that replace each other: slide from +-100% of the line inside a mask, `E.bez(.25,.8,.25,1)`, 0.20-0.27 s, old row leaves upward over 0.2 s as the new one arrives (overlap, not stop-start). [ig-DfbUZW6Cw1U]
 - Clutter/asset pieces from off-frame edges: `E.bez(.24,.26,.18,1)`, 0.40-0.45 s, metronome stagger 0.33 s (or 0.06-0.1 s for kinetic stacks). [x-sol-launch-1m]
 - Add blur 12 px → 0 on 0.13 s with `E.bez(.5,1,.89,1)` for word arrival. [ig-DfSrDF-Riau]
 - Entrance never travels upward into place (AGENTS visual rule); enter from below the mask edge only inside a line mask.
 
 ## Exit
-- Ease-IN, shorter than the entrance: `E.bez(.5,0,.8,.4)` (rise-then-gather), 0.10-0.2 s. Rows that are replaced exit upward at 0.2 s. Clearing a whole text block may be an opacity 1→0 over 2 frames (0.13 s). [ig-DfbUZW6Cw1U, x-sol-launch-1m]
+- Ease-IN, 60-70 % of the entrance: `E.bez(.5,0,.8,.4)` (rise-then-gather), 0.10-0.2 s. Rows that are replaced exit upward at 0.2 s. Clearing a whole text block may be an opacity 1→0 over 2 frames (0.13 s). [ig-DfbUZW6Cw1U, x-sol-launch-1m]
 
 ## Scene hand-off
 - Primary: overlap, not stop-then-start. Outgoing and incoming share >= 0.1 s; `E.bez(.4,0,.2,1)` (standard) for position/wipe, `E.bez(.54,0,.44,1)` for symmetrical in-out camera moves 0.5-0.9 s. [ig-DfSrDF-Riau, x-sol-launch-1m]
@@ -41,6 +50,9 @@ Note: the clip.mp4 files were LFS pointers when this was learned, so hand-off st
 
 ## Overshoot
 - No learned reference actually overshoots in the fits; allowed only for one hero/badge per reel (icon hop: `E.bez(.2,0,.4,1)` up, `E.bez(.5,0,.8,.4)` down, 0.67 s) via E.eBack, max one soft bounce. [x-sol-launch-1m]
+
+## Audit ideas
+- Machine-check: per shot, flag if every move shares one identical bez (global ease) or if consecutive stagger gaps are all equal (even `each`); flag exit duration > 0.8 x matching entrance. [ig-DfWHoQrDbSZ]
 
 ## Gates (easing-library.json)
 - linear share <= 15 %, cuts outside kinetic <= 3, duration CV >= 0.25 (refs 0.54-0.94), >= 2 curve classes, 60 % of moves within 0.08 of a library curve.

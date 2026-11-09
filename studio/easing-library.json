@@ -27,8 +27,8 @@
     "named_top": [
      "linear",
      "ease-in",
-     "sine-in-out",
-     "ease-out"
+     "ease-out",
+     "sine-in-out"
     ]
    }
   },
@@ -152,107 +152,53 @@
      "ease-in"
     ]
    }
+  },
+  {
+   "id": "ig-DfWHoQrDbSZ",
+   "summary": {
+    "moves": 6,
+    "hand_offs": 0,
+    "linear": [],
+    "cuts_outside_kinetic": [],
+    "dur_median": 0.533,
+    "dur_cv": 0.24,
+    "classes": [
+     "ease-in",
+     "ease-in-out"
+    ],
+    "class_share": {
+     "ease-in": 0.17,
+     "ease-in-out": 0.83
+    },
+    "named_top": [
+     "sine-in-out"
+    ]
+   }
+  },
+  {
+   "id": "ig-DfWHoQrDbSZ",
+   "summary": {
+    "moves": 6,
+    "hand_offs": 0,
+    "linear": [],
+    "cuts_outside_kinetic": [],
+    "dur_median": 0.533,
+    "dur_cv": 0.24,
+    "classes": [
+     "ease-in",
+     "ease-in-out"
+    ],
+    "class_share": {
+     "ease-in": 0.17,
+     "ease-in-out": 0.83
+    },
+    "named_top": [
+     "sine-in-out"
+    ]
+   }
   }
  ],
  "curves": [
-  {
-   "bez": [
-    0.075,
-    0.075,
-    0.5,
-    0.8
-   ],
-   "named": "ease-out",
-   "class": "ease-out",
-   "dur": [
-    0.37,
-    1.43
-   ],
-   "count": 54,
-   "refs": [
-    "ig-DfSrDF-Riau",
-    "ig-DfbUZW6Cw1U",
-    "x-sol-launch-1m"
-   ]
-  },
-  {
-   "bez": [
-    0.475,
-    0.25,
-    0.55,
-    0.85
-   ],
-   "named": "sine-in-out",
-   "class": "ease-in-out",
-   "dur": [
-    0.33,
-    1.1
-   ],
-   "count": 35,
-   "refs": [
-    "ig-DfSrDF-Riau",
-    "ig-DfbUZW6Cw1U",
-    "x-sol-launch-1m"
-   ]
-  },
-  {
-   "bez": [
-    0.225,
-    0.325,
-    0.275,
-    0.775
-   ],
-   "named": "quad-out",
-   "class": "ease-out",
-   "dur": [
-    0.33,
-    1.17
-   ],
-   "count": 10,
-   "refs": [
-    "ig-DfbUZW6Cw1U",
-    "x-sol-launch-1m"
-   ]
-  },
-  {
-   "bez": [
-    0.625,
-    0.2,
-    0.775,
-    0.675
-   ],
-   "named": "ease-in",
-   "class": "ease-in",
-   "dur": [
-    0.17,
-    0.5
-   ],
-   "count": 9,
-   "refs": [
-    "ig-DfbUZW6Cw1U",
-    "x-sol-launch-1m"
-   ]
-  },
-  {
-   "bez": [
-    0.3,
-    0.775,
-    0.15,
-    0.5
-   ],
-   "named": "quad-out",
-   "class": "ease-out",
-   "dur": [
-    0.17,
-    0.3
-   ],
-   "count": 6,
-   "refs": [
-    "ig-DfSrDF-Riau",
-    "ig-DfbUZW6Cw1U",
-    "x-sol-launch-1m"
-   ]
-  },
   {
    "bez": [
     0.2,
@@ -350,11 +296,167 @@
     "ig-DfbUZW6Cw1U"
    ],
    "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.08,
+    0.55,
+    0.2,
+    1
+   ],
+   "named": "land (strong fast-out settle)",
+   "class": "ease-out",
+   "dur": [
+    0.2,
+    0.6
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfWHoQrDbSZ"
+   ],
+   "source": "slide 06 curve read (hand)"
+  },
+  {
+   "bez": [
+    0.65,
+    0,
+    0.3,
+    1
+   ],
+   "named": "heavy (slow start, late accel, firm stop)",
+   "class": "ease-in-out",
+   "dur": [
+    0.5,
+    1.0
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfWHoQrDbSZ"
+   ],
+   "source": "slide 06 curve read (hand)"
+  },
+  {
+   "bez": [
+    0.8,
+    0,
+    0.2,
+    1
+   ],
+   "named": "whip (steep S)",
+   "class": "ease-in-out",
+   "dur": [
+    0.3,
+    0.6
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfWHoQrDbSZ"
+   ],
+   "source": "slide 06 curve read (hand)"
+  },
+  {
+   "bez": [
+    0.075,
+    0.075,
+    0.5,
+    0.8
+   ],
+   "named": "ease-out",
+   "class": "ease-out",
+   "dur": [
+    0.37,
+    1.43
+   ],
+   "count": 54,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.475,
+    0.25,
+    0.55,
+    0.85
+   ],
+   "named": "sine-in-out",
+   "class": "ease-in-out",
+   "dur": [
+    0.33,
+    1.03
+   ],
+   "count": 45,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfWHoQrDbSZ",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.225,
+    0.325,
+    0.275,
+    0.775
+   ],
+   "named": "quad-out",
+   "class": "ease-out",
+   "dur": [
+    0.33,
+    1.17
+   ],
+   "count": 10,
+   "refs": [
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.625,
+    0.2,
+    0.775,
+    0.675
+   ],
+   "named": "ease-in",
+   "class": "ease-in",
+   "dur": [
+    0.17,
+    0.5
+   ],
+   "count": 9,
+   "refs": [
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
+  },
+  {
+   "bez": [
+    0.3,
+    0.775,
+    0.15,
+    0.5
+   ],
+   "named": "quad-out",
+   "class": "ease-out",
+   "dur": [
+    0.17,
+    0.3
+   ],
+   "count": 6,
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DfbUZW6Cw1U",
+    "x-sol-launch-1m"
+   ]
   }
  ],
  "durations": {
   "median": 0.5,
-  "cv": 0.7
+  "cv": 0.69
  },
  "gates": {
   "linear_share_max": 0.15,
