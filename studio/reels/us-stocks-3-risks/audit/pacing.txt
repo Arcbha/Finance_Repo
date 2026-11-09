@@ -1,13 +1,13 @@
-FAIL · pacing · us-stocks-3-risks · 49.23s · 81 hits (16.5/10 s)
+FAIL · pacing · us-stocks-3-risks · 49.23s · 82 hits (16.7/10 s)
 ✓ Longest gap · 1.43s at 16.5s · want ≤ 1.5s
-✓ Gap rhythm · median 0.53s · CV 0.47 · metronome 22% · want CV ≥ 0.31, ≤ 26% of gaps on the median (no metronome)
-✓ Hook energy · 17.58× the median · want ≥ 0.51× in 0–3 s
-✗ Energy contrast · p80/p20 28.25 · want 2.0–13.18 (below = one flat level; above = stop-start)
-✗ Stop-start · 32% of seconds still · longest still run 4.0s · want ≤ 20% — ambient motion never stops (AGENTS: every frame in motion)
+✓ Gap rhythm · median 0.5s · CV 0.48 · metronome 22% · want CV ≥ 0.31, ≤ 26% of gaps on the median (no metronome)
+✓ Hook energy · 17.93× the median · want ≥ 0.51× in 0–3 s
+✗ Energy contrast · p80/p20 26.34 · want 2.0–13.18 (below = one flat level; above = stop-start)
+✗ Stop-start · 28% of seconds still · longest still run 4.0s · want ≤ 20% — ambient motion never stops (AGENTS: every frame in motion)
 · Reads · 9 calm read(s) · longest run without one 21.7s
 ✓ Beat lengths · 6 beats [1.75, 2.34, 24.76, 15.08, 3.59, 1.7] · CV 1.07 · want CV ≥ 0.3
-· Word sync · 32% of hits on a word (estimated timing — judged after the voice)
+· Word sync · 33% of hits on a word (estimated timing — judged after the voice)
 · Profile · learned from 3 reference(s): ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m
 
-energy per second (÷ median): ▂████▇▂▃   ▁ ▅▃ ▂█▁    ▅   ▁████▃ █▁▂ ▁▇▃█▇█▇▅ ▄▄ 
+energy per second (÷ median): ▂████▇▂▄   ▁ ▅▃ ▂█▁    ▅   ▂████▃ █▂▂ ▁█▃███▇▅ ▄▄ 
 reads at: 8.67s, 12.63s, 15.23s, 19.03s, 20.17s, 20.9s, 23.73s, 24.97s, 46.67s
