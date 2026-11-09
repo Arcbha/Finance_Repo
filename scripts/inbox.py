@@ -30,7 +30,10 @@ VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".gif"}          # an anim
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif", ".bmp", ".tif", ".tiff"}
 MAX_SLIDES = 20
 MAX_SIDE = 2000       # pictures are stored as JPEG, longest side ≤ 2000 px (same as RM Inbox's news screenshots)
-UPLOAD_HINT = "Save the post on your phone and use “Or upload files” in RM Inbox (videos, pictures or a whole carousel)."
+UPLOAD_HINT = ("Quick fix: screenshot each slide and use “Or upload files” in RM Inbox. "
+               "Lasting fix for Instagram: add the INBOX_COOKIES secret (studio/INBOX-COOKIES.md).")
+COOKIES = os.environ.get("INBOX_COOKIES_FILE")          # Netscape cookies.txt from a logged-in (burner) account; set by the Action
+COOKIES = COOKIES if COOKIES and Path(COOKIES).is_file() and Path(COOKIES).stat().st_size else None
 
 
 def plain_error(stderr: str) -> str:
@@ -41,7 +44,8 @@ def plain_error(stderr: str) -> str:
     elif "sign in to confirm" in s or "not a bot" in s:
         why = "YouTube blocked the download server with its “confirm you're not a bot” wall."
     elif "login" in s or "log in" in s or "cookies" in s or "private" in s or "age" in s and "restricted" in s:
-        why = "This post sits behind a login wall (private, age-restricted or Instagram's login requirement)."
+        why = ("Instagram asked the download server to log in" + (" — the saved INBOX_COOKIES login has expired; export a fresh one."
+               if COOKIES else " (it does this to GitHub's servers at random)."))
     elif "no video could be found" in s or "no video formats" in s or "there's no video" in s or "no results" in s:
         why = "Nothing downloadable was found in this post."
     elif "unsupported url" in s:
@@ -151,18 +155,27 @@ def run_ytdlp(url: str, out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     host = (urlparse(url).hostname or "").lower()
     playlist = ["--no-playlist"] if "youtu" in host else ["--yes-playlist", "--playlist-items", f"1:{MAX_SLIDES}"]
-    r = subprocess.run([sys.executable, "-m", "yt_dlp", *playlist, "--no-progress", "--max-filesize", "500M", "-f", FMT,
+    # photo slides: yt-dlp has no "format" for a picture, but it knows the picture as the slide's thumbnail (full size) —
+    # keep going past picture slides and save every slide's thumbnail; a slide with a video keeps its video instead
+    stills = ["--ignore-no-formats-error", "--write-thumbnail", "--convert-thumbnails", "jpg", "--no-write-playlist-metafiles"] if gallery_first(url) else []
+    cookies = ["--cookies", COOKIES] if COOKIES else []
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", *playlist, *stills, *cookies, "--no-progress", "--max-filesize", "500M", "-f", FMT,
                         "--merge-output-format", "mp4", "-o", str(out / "%(playlist_index|0)s-%(extractor_key)s-%(id)s.%(ext)s"), url],
                        capture_output=True, text=True, timeout=600)
-    files = sorted((p for p in out.iterdir() if p.suffix.lower() in VIDEO_EXT | IMAGE_EXT), key=natural)
-    if r.returncode and not files:
-        raise RuntimeError(plain_error(r.stderr))
+    by_stem = {}
+    for p in out.iterdir():
+        if p.suffix.lower() in VIDEO_EXT | IMAGE_EXT:
+            by_stem.setdefault(p.stem, []).append(p)
+    files = sorted((next((p for p in ps if p.suffix.lower() in VIDEO_EXT), ps[0]) for ps in by_stem.values()), key=natural)
+    if not files:
+        raise RuntimeError(plain_error(r.stderr or "yt-dlp found nothing"))
     return files
 
 
 def run_gallerydl(url: str, out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run([sys.executable, "-m", "gallery_dl", "--range", f"1-{MAX_SLIDES}", "-D", str(out),
+    cookies = ["--cookies", COOKIES] if COOKIES else []
+    r = subprocess.run([sys.executable, "-m", "gallery_dl", *cookies, "--range", f"1-{MAX_SLIDES}", "-D", str(out),
                         "-f", "{num:?//>03}{filename}.{extension}", url], capture_output=True, text=True, timeout=600)
     files = sorted((p for p in out.iterdir() if p.suffix.lower() in VIDEO_EXT | IMAGE_EXT), key=natural)
     if not files:
