@@ -1,0 +1,536 @@
+#!/usr/bin/env python3
+"""engine/carousel.py — Instagram carousels (4:5, 1080×1350): still slides and video slides, in the house look.
+
+    python3 engine/carousel.py <slug>             render + audit → studio/carousels/<slug>/out/ (01.png, 02.mp4 …),
+                                                   contact.jpg, audit.txt, caption.txt, and the RM Inbox preview
+    python3 engine/carousel.py <slug> --audit     audit only (re-measures the last render's text)
+    python3 engine/carousel.py <slug> --no-preview
+
+Spec: studio/carousels/<slug>/carousel.json — the full format and the copy rules are in engine/CAROUSEL.md.
+Slide types: cover · figure · chart · steps · compare · statement · photo · clip · end.
+Every slide shares a top bar (wordmark + n/N), a spine line that runs off the right edge into the next slide (swipe
+continuity) and the reel themes (engine/themes.json). Video slides (clip) cut a window out of a studio reel or a video
+asset, cropped to 4:5, with the same chrome burnt in.
+Figures are data: every value on a figure/compare/steps slide carries a `cite` (notes.md row); chart % is computed
+from the plotted points, never typed. The source the story came from never appears (engine/source_guard.py).
+"""
+import argparse, asyncio, glob, html, json, math, os, re, shutil, subprocess, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "engine"))
+W, H = 1080, 1350
+MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
+TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end"}
+THEMES = json.loads((ROOT / "engine/themes.json").read_text())
+BRAND = json.loads((ROOT / "engine/brand.json").read_text())
+FONTS = ROOT / "engine/runtime/fonts"
+LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38}
+
+
+class SpecError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- text helpers
+def emph(s):
+    """*accent*  *^gain*  *_loss*  (the reel scripts' emphasis marks) → spans; everything else escaped"""
+    out = html.escape(str(s or ""))
+    return re.sub(r"\*(\^|_)?([^*]+?)\*", lambda m: f'<span class="{ {"^": "pos", "_": "neg"}.get(m.group(1), "acc") }">{m.group(2)}</span>', out)
+
+
+def plain(s):
+    return re.sub(r"\*(\^|_)?([^*]+?)\*", r"\2", str(s or ""))
+
+
+def words(s):
+    return len(re.findall(r"[\w₹$%.,'’+−-]+", plain(s)))
+
+
+def indian(x, dp=2):
+    neg, x = x < 0, abs(x)
+    whole, frac = f"{x:.{dp}f}".split(".") if dp else (f"{x:.0f}", "")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        head = ",".join(re.findall(r"\d{1,2}", head[::-1]))[::-1] if head else ""
+        whole = head + "," + tail
+    return ("−" if neg else "") + whole + (("." + frac) if dp else "")
+
+
+def pct(a, b):
+    v = (b / a - 1) * 100
+    return v, ("+" if v >= 0 else "−") + f"{abs(v):.1f}%"
+
+
+def hex_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def contrast(a, b):
+    def lum(c):
+        r = [v / 255 for v in c]
+        r = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in r]
+        return 0.2126 * r[0] + 0.7152 * r[1] + 0.0722 * r[2]
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def css_rgb(s):
+    m = re.findall(r"[\d.]+", s)
+    return tuple(int(float(v)) for v in m[:3]) if len(m) >= 3 else (0, 0, 0)
+
+
+# ---------------------------------------------------------------- spec
+def load(slug):
+    d = ROOT / "studio/carousels" / slug
+    p = d / "carousel.json"
+    if not p.exists():
+        raise SpecError(f"{p.relative_to(ROOT)} not found — write it first (engine/CAROUSEL.md)")
+    spec = json.loads(p.read_text())
+    slides = spec.get("slides") or []
+    theme = spec.get("theme", "launch")
+    if theme not in THEMES or theme.startswith("_"):
+        raise SpecError(f"theme '{theme}' — use {', '.join(k for k in THEMES if not k.startswith('_'))}")
+    for i, s in enumerate(slides, 1):
+        t = s.get("type")
+        if t not in TYPES:
+            raise SpecError(f"slide {i}: type '{t}' — use {', '.join(sorted(TYPES))}")
+        need = {"cover": ["title"], "figure": ["value", "label"], "chart": ["series"], "steps": ["items"], "compare": ["left", "right"],
+                "statement": ["text"], "photo": ["image"], "clip": ["src"], "end": ["line"]}[t]
+        for k in need:
+            if k not in s:
+                raise SpecError(f"slide {i} {t}: '{k}' is required")
+        for img in [s.get("image")] if s.get("image") else []:
+            if not (ROOT / img).exists():
+                raise SpecError(f"slide {i}: image {img} not found (paths are repo-relative)")
+        if t == "steps" and not 2 <= len(s["items"]) <= 4:
+            raise SpecError(f"slide {i} steps: 2–4 items, got {len(s['items'])}")
+    return d, spec, slides, theme
+
+
+def series_points(s):
+    sr = s["series"]
+    if isinstance(sr, dict) and "file" in sr:
+        data = json.loads((ROOT / sr["file"]).read_text())
+        ser = data["series"][sr["key"]]
+        pts, label = ser["points"], sr.get("label") or ser.get("display", sr["key"])
+    else:
+        pts, label = sr["points"], sr.get("label", "")
+    pts = [p for p in pts if (not s.get("from") or p["date"] >= s["from"]) and (not s.get("to") or p["date"] <= s["to"])]
+    if len(pts) < 2:
+        raise SpecError("chart: needs at least 2 points in the window")
+    return pts, label
+
+
+# ---------------------------------------------------------------- html
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def fmt_date(d):
+    y, m, dd = d.split("-")
+    return f"{int(dd)} {MONTHS[int(m) - 1]} {y[2:]}"
+
+
+def chart_svg(pts, T, tone):
+    x0, x1, y0, y1 = 0, W - 2 * MARGIN, 40, 520
+    vals = [p["close"] for p in pts]
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * 0.12 or 1
+    lo, hi = lo - pad, hi + pad
+    X = lambda i: 20 + (x1 - 40) * i / (len(pts) - 1)          # 20 px inset: the end dots stay whole
+    Y = lambda v: y1 - (y1 - y0) * (v - lo) / (hi - lo)
+    line = " ".join(f"{'M' if i == 0 else 'L'}{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(vals))
+    area = line + f" L{X(len(pts) - 1):.1f},{y1} L{X(0):.1f},{y1} Z"
+    col = {"pos": T["gain"], "neg": T["loss"]}.get(tone, T["accent"])
+    base = Y(vals[0])
+    return f'''<svg width="{x1}" height="{y1 + 10}" viewBox="0 0 {x1} {y1 + 10}">
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".22"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>
+  <line x1="0" y1="{base:.1f}" x2="{x1}" y2="{base:.1f}" stroke="{T['sub']}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 10"/>
+  <path d="{area}" fill="url(#ga)"/>
+  <path d="{line}" fill="none" stroke="{col}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="{X(0):.1f}" cy="{Y(vals[0]):.1f}" r="11" fill="{T['surf0']}" stroke="{T['ink']}" stroke-width="5"/>
+  <circle cx="{X(len(pts) - 1):.1f}" cy="{Y(vals[-1]):.1f}" r="15" fill="{col}" stroke="{T['surf0']}" stroke-width="6"/>
+</svg>'''
+
+
+def readable(fg, bg, toward, need=4.6):
+    """nudge fg toward `toward` until it reads at `need`:1 on bg (theme greys sit just under AA on the canvas)"""
+    a, b, c = hex_rgb(fg), hex_rgb(bg), hex_rgb(toward)
+    for k in range(21):
+        m = tuple(round(a[i] + (c[i] - a[i]) * k / 20) for i in range(3))
+        if contrast(m, b) >= need:
+            return "#%02x%02x%02x" % m
+    return toward
+
+
+def css(T, transparent=False):
+    f = FONTS.as_uri()
+    T = {**T, "sub": readable(T["sub"], T["canvas"][1], T["ink"])}
+    dark = T.get("dark")
+    canvas = "transparent" if transparent else f"radial-gradient(120% 85% at 30% 0%, {T['canvas'][0]} 0%, {T['canvas'][1]} 55%, {T['canvas'][2]} 100%)"
+    return f"""
+@font-face{{font-family:Inter;src:url({f}/Inter-Variable.woff2) format('woff2');font-weight:100 900}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if transparent else T['canvas'][1]}}}
+#s{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:Inter,sans-serif;color:{T['ink']};background:{canvas};
+  font-feature-settings:'tnum' 1,'ss01' 1;-webkit-font-smoothing:antialiased}}
+.abs{{position:absolute}}
+.bar{{left:{MARGIN}px;right:{MARGIN}px;top:58px;height:40px;display:flex;justify-content:space-between;align-items:center}}
+.wm{{font-weight:650;font-size:27px;letter-spacing:-.02em}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
+.ct{{font-weight:600;font-size:24px;letter-spacing:.04em;color:{T['sub']}}}
+.spine{{left:0;width:{W}px;top:1218px;height:4px;background:{T['track']};border-radius:2px}}
+.spine i{{position:absolute;left:0;top:0;height:4px;background:{T['accent']}}}
+.spine u{{position:absolute;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:{T['accent']};box-shadow:0 0 0 7px {T['canvas'][1] if not transparent else 'rgba(0,0,0,.25)'}}}
+.foot{{left:{MARGIN}px;right:{MARGIN}px;top:1256px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:600;color:{T['sub']};letter-spacing:.02em}}
+.box{{left:{MARGIN}px;right:{MARGIN}px;top:150px;height:1030px;display:flex;flex-direction:column;justify-content:center}}
+.kick{{font-size:27px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:{T['accent']};margin-bottom:30px}}
+.h1,.h2{{text-wrap:balance}} .body{{text-wrap:pretty}}
+.h1{{font-size:104px;line-height:1.0;font-weight:700;letter-spacing:-.045em}}
+.h2{{font-size:76px;line-height:1.05;font-weight:680;letter-spacing:-.035em}}
+.body{{font-size:42px;line-height:1.28;font-weight:450;letter-spacing:-.012em;color:{T['ink']}}}
+.sub{{color:{T['sub']}}}
+.hero{{font-size:250px;line-height:.92;font-weight:720;letter-spacing:-.06em;white-space:nowrap}}
+.hero.m{{font-size:180px}}
+.tag{{font-size:26px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:{T['sub']}}}
+.acc{{color:{T['accent']}}} .pos{{color:{T['gain']}}} .neg{{color:{T['loss']}}}
+.card{{background:{T['surf0']};border-radius:34px;padding:40px 44px;box-shadow:0 0 0 1px rgba({T['inkRGB']},.06),0 2px 4px rgba({T['inkRGB']},.05),0 24px 50px rgba({T['inkRGB']},.09)}}
+.step{{display:flex;gap:34px;align-items:flex-start;padding:30px 0;border-top:2px solid {T['line']}}}
+.step:first-child{{border-top:0}}
+.num{{flex:none;width:78px;height:78px;border-radius:50%;background:{T['accent']};color:{T['onAccent']};font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center}}
+.cols{{display:flex;gap:24px}} .cols>.card{{flex:1;min-width:0;padding:36px 34px}}
+.vs{{align-self:center;font-size:30px;font-weight:700;color:{T['sub']}}}
+.photo{{left:0;top:0;width:{W}px;height:{H}px;background:#111 center/cover no-repeat;filter:grayscale(1) contrast(1.15) brightness(1.03)}}
+.duo{{left:0;top:0;width:{W}px;height:{H}px;background:{T['accent']};mix-blend-mode:multiply;opacity:.5}}
+.scrim{{left:0;right:0;bottom:0;height:820px;background:linear-gradient(180deg,rgba({T['inkRGB']},0) 0%,rgba({T['inkRGB']},.86) 62%,rgba({T['inkRGB']},.94) 100%)}}
+.onp{{color:#fff}}
+.swipe{{color:{T['accent']}}}
+.dark .wm,.dark .ct,.dark .foot{{color:#fff}}
+"""
+
+
+def chrome(n, N, T, foot_left="", foot_right="", on_photo=False):
+    prog = (n - 0.5) / N
+    return f'''<div class="abs bar{' dark' if on_photo else ''}"><div class="wm" data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
+  <div class="ct" data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{n:02d} / {N:02d}</div></div>
+<div class="abs spine"><i style="width:{prog * 100:.2f}%"></i><u style="left:{prog * 100:.2f}%"></u></div>
+<div class="abs foot{' dark' if on_photo else ''}"><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_left}</span><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_right}</span></div>'''
+
+
+def st(v):
+    return f'style="{v}"'
+
+
+def slide_html(s, n, N, T, transparent=False):
+    t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
+    tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
+    kick = tx("kick", s.get("kicker"))
+    foot_l, foot_r, on_photo, body = "", "", False, ""
+    if t == "cover":
+        fig = f'<div style="margin-top:56px">{tx("hero m", s["figure"], hero=True)}{tx("tag", s.get("figureLabel"), st("margin-top:18px"))}</div>' if s.get("figure") else ""
+        body = f'{kick}{tx("h1", s["title"])}{tx("body sub", s.get("sub"), st("margin-top:34px"))}{fig}'
+        foot_r = '<span class="swipe">Swipe →</span>'
+    elif t == "figure":
+        tone = {"pos": "pos", "neg": "neg"}.get(s.get("tone"), "")
+        body = f'{kick}<div class="hero {tone}" data-t data-bg="{bg}" data-hero>{html.escape(s["value"])}</div>{tx("h2", s["label"], st("margin-top:40px"))}{tx("body sub", s.get("note"), st("margin-top:26px"))}'
+    elif t == "chart":
+        pts, label = series_points(s)
+        v, txt = pct(pts[0]["close"], pts[-1]["close"])
+        tone = "pos" if v >= 0 else "neg"
+        s["_computed"] = txt
+        body = f'''{kick}<div style="display:flex;align-items:baseline;gap:30px">
+  <div class="hero m {tone}" data-t data-bg="{bg}" data-hero>{txt}</div>{tx("tag", label)}</div>
+  {tx("h2", s.get("title"), st("margin-top:22px;font-size:62px"))}
+  <div style="margin-top:40px">{chart_svg(pts, T, tone)}</div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px">
+    <div class="tag" data-t data-bg="{bg}">{fmt_date(pts[0]['date'])} · {indian(pts[0]['close'])}</div>
+    <div class="tag" data-t data-bg="{bg}">{fmt_date(pts[-1]['date'])} · {indian(pts[-1]['close'])}</div></div>'''
+    elif t == "steps":
+        items = "".join(f'''<div class="step"><div class="num">{it.get("n", k + 1)}</div><div style="flex:1;min-width:0">
+          {tx("body", it["text"], b=surf)}{tx("h2", it.get("value"), st("margin-top:8px;font-size:56px"), b=surf)}</div></div>''' for k, it in enumerate(s["items"]))
+        body = f'{kick}{tx("h2", s.get("title"), st("margin-bottom:34px"))}<div class="card" style="padding:14px 44px">{items}</div>'
+    elif t == "compare":
+        col = lambda c: f'''<div class="card">{tx("tag", c.get("label"), b=surf)}<div class="hero {c.get("tone", "")}" style="font-size:104px;margin:22px 0 14px" data-t data-bg="{surf}">{html.escape(c["value"])}</div>
+          {tx("body sub", c.get("note"), st("font-size:34px"), b=surf)}</div>'''
+        body = f'{kick}{tx("h2", s.get("title"), st("margin-bottom:44px"))}<div class="cols">{col(s["left"])}<div class="vs" data-t data-bg="{bg}">{html.escape(s.get("vs", "vs"))}</div>{col(s["right"])}</div>'
+    elif t == "statement":
+        body = f'{kick}{tx("h1", s["text"], st("font-size:92px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
+    elif t == "photo":
+        on_photo = True
+        ink = T["ink"]
+        body = f'''{tx("kick", s.get("kicker"), st("color:#fff;opacity:.9"), b=ink)}{tx("h2 onp", s.get("title"), "", b=ink)}{tx("body onp", s.get("note"), st("margin-top:24px;opacity:.92"), b=ink)}'''
+        foot_l = html.escape(s.get("credit", ""))
+    elif t == "clip":
+        on_photo = True
+        body = f'{tx("h2 onp", s.get("title"), st("text-shadow:0 2px 24px rgba(0,0,0,.5)"), b="#000000")}' if s.get("title") else ""
+    elif t == "end":
+        body = f'''{tx("h1", s["line"], st("font-size:88px"))}
+  <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
+  <div><div class="wm" style="font-size:40px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
+  <div class="body sub" style="font-size:32px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
+  {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
+    box_style = ' style="justify-content:flex-end;padding-bottom:40px"' if t in ("photo", "clip") else ""
+    layers = ""
+    if t == "photo":
+        layers = f'<div class="abs photo" style="background-image:url({(ROOT / s["image"]).as_uri()})"></div><div class="abs duo"></div><div class="abs scrim"></div>'
+    if t == "clip" and s.get("title"):
+        layers = '<div class="abs scrim" style="height:560px"></div>'
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css(T, transparent)}</style></head>
+<body><div id="s" class="{'dark' if on_photo else ''}">{layers}
+{chrome(n, N, T, foot_l, foot_r, on_photo)}
+<div class="abs box"{box_style}>{body}</div></div></body></html>'''
+
+
+# ---------------------------------------------------------------- render
+MEASURE_JS = """() => [...document.querySelectorAll('[data-t]')].filter(e => e.textContent.trim()).map(e => {
+  const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+  const kids = [...e.querySelectorAll('span')].map(k => getComputedStyle(k).color);
+  return {text: e.textContent.trim(), x: r.left, y: r.top, w: r.width, h: r.height, size: parseFloat(cs.fontSize),
+          weight: parseInt(cs.fontWeight), color: cs.color, kids, bg: e.dataset.bg, hero: e.hasAttribute('data-hero'),
+          over: e.scrollWidth > e.clientWidth + 2 || (e.closest('.box') && e.closest('.box').scrollHeight > e.closest('.box').clientHeight + 2)}
+})"""
+
+FIT_JS = """() => document.querySelectorAll('.hero').forEach(e => {      // a hero figure always sits on one line: shrink to fit
+  const p = e.parentElement, ps = getComputedStyle(p);
+  const room = () => p.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight)
+    - [...p.children].filter(c => c !== e && getComputedStyle(p).display === 'flex' && getComputedStyle(p).flexDirection !== 'column').reduce((n, c) => n + c.offsetWidth + 30, 0);
+  let f = parseFloat(getComputedStyle(e).fontSize);
+  while (e.scrollWidth > room() && f > 56) { f -= 4; e.style.fontSize = f + 'px' }
+})"""
+
+
+async def launch(p):
+    try:
+        return await p.chromium.launch()
+    except Exception:  # noqa: BLE001 — a machine whose Playwright browser revision differs (cloud sessions)
+        for exe in sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome")) + [os.environ.get("CAROUSEL_CHROME", "")]:
+            if exe and Path(exe).exists():
+                return await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        raise
+
+
+async def render_html(pages, measure=True):
+    """pages: [(html, png_path, transparent)] → [measurements]"""
+    from playwright.async_api import async_playwright
+    out = []
+    async with async_playwright() as p:
+        b = await launch(p)
+        pg = await b.new_page(viewport={"width": W, "height": H})
+        for doc, png, transparent in pages:
+            tmp = png.with_suffix(".html")
+            tmp.write_text(doc)
+            await pg.goto(tmp.as_uri())
+            await pg.evaluate("document.fonts.ready")
+            await pg.evaluate(FIT_JS)
+            await pg.wait_for_timeout(60)
+            await pg.screenshot(path=str(png), omit_background=transparent)
+            out.append(await pg.evaluate(MEASURE_JS) if measure else [])
+            tmp.unlink()
+        await b.close()
+    return out
+
+
+def clip_source(src):
+    """a studio reel slug → its render (or, if that is an LFS pointer, the RM Inbox preview copy); else a repo path"""
+    p = ROOT / src
+    if p.suffix == ".mp4" and p.exists() and p.stat().st_size > 2048:
+        return p
+    for c in (ROOT / "studio/reels" / src / "renders" / f"{src}.mp4", ROOT / "studio/previews" / f"{src}.mp4"):
+        if c.exists() and c.stat().st_size > 2048:
+            return c
+    raise SpecError(f"clip: no video for '{src}' (a studio reel slug with a render, or a repo-relative .mp4)")
+
+
+def make_clip(s, overlay_png, out_mp4):
+    src = clip_source(s["src"])
+    a, z = float(s.get("from", 0)), float(s.get("to", float(s.get("from", 0)) + 8))
+    if not 2 <= z - a <= 60:
+        raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
+    y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
+    vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[o]")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png),
+                        "-filter_complex", vf, "-map", "[o]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
+    if r.returncode:
+        raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
+
+
+def contact(out_dir, files, dest):
+    from PIL import Image, ImageDraw
+    tw, th, g = 324, 405, 10
+    sheet = Image.new("RGB", (g + len(files) * (tw + g), th + 2 * g), (13, 18, 34))
+    for k, f in enumerate(files):
+        if f.suffix == ".png":
+            im = Image.open(f).convert("RGB")
+        else:
+            frame = f.with_suffix(".jpg")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(f), "-frames:v", "1", str(frame)], check=True)
+            im = Image.open(frame).convert("RGB"); frame.unlink()
+            ImageDraw.Draw(im).rounded_rectangle((W - 230, H - 120, W - 60, H - 60), 14, fill=(10, 92, 255))
+            ImageDraw.Draw(im).text((W - 205, H - 108), "VIDEO", fill="white", font_size=34)
+        sheet.paste(im.resize((tw, th)), (g + k * (tw + g), g))
+    sheet.save(dest, quality=88)
+
+
+# ---------------------------------------------------------------- audit
+def audit(slug, d, spec, slides, theme, meas):
+    T = THEMES[theme]
+    rows, fails = [], 0
+
+    def check(name, ok, seen, want):
+        nonlocal fails
+        fails += 0 if ok else 1
+        rows.append(f"{'✓' if ok else '✗'} {name} · {seen} · want {want}")
+
+    N = len(slides)
+    lo, hi = LIMITS["slides"]
+    check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
+    check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
+    check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
+    cw = words(slides[0].get("title", ""))
+    check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
+    over, heavy, multi, low, outside = [], [], [], [], []
+    for i, (s, m) in enumerate(zip(slides, meas), 1):
+        n_words = sum(words(x["text"]) for x in m if not re.fullmatch(r"\d\d / \d\d", x["text"]) and x["text"] not in
+                      (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
+        if n_words > LIMITS["slide_words"]:
+            heavy.append(f"{i}:{n_words}")
+        for k in ("title", "label", "text", "line"):
+            if s.get(k) and words(s[k]) > LIMITS["heading_words"] and s["type"] not in ("statement",):
+                heavy.append(f"{i}:{k} {words(s[k])}w")
+        if sum(1 for x in m if x["hero"]) > 1:
+            multi.append(str(i))
+        for x in m:
+            if x["over"]:
+                over.append(f"{i} “{x['text'][:24]}”")
+            if x["x"] < MARGIN - 1 or x["x"] + x["w"] > W - MARGIN + 1 or x["y"] < 40 or x["y"] + x["h"] > H - 30:
+                outside.append(f"{i} “{x['text'][:24]}”")
+            bgc = hex_rgb(x["bg"]) if x.get("bg", "").startswith("#") else hex_rgb(T["canvas"][1])
+            large = x["size"] >= 36 or (x["size"] >= 28 and x["weight"] >= 600)
+            need = 3.0 if large else 4.5
+            for c in [x["color"], *x["kids"]]:
+                rgb = css_rgb(c)
+                r_ = contrast(rgb, bgc)
+                if r_ < need:
+                    low.append(f"{i} “{x['text'][:18]}” {r_:.1f}:1")
+                    break
+    check("Words per slide", not heavy, ", ".join(heavy) or f"all ≤ {LIMITS['slide_words']}", f"≤ {LIMITS['slide_words']} a slide, headings ≤ {LIMITS['heading_words']}")
+    check("One hero per slide", not multi, ", ".join(multi) or "ok", "≤ 1 hero figure")
+    check("Text fits its box", not over, "; ".join(over) or "no overflow", "no clipped text")
+    check("Safe area", not outside, "; ".join(outside) or f"all inside {MARGIN} px margins", f"text inside {MARGIN} px sides")
+    check("Text contrast", not low, "; ".join(low) or "all ≥ 4.5:1 (large ≥ 3:1)", "WCAG AA")
+    uncited = []
+    for i, s in enumerate(slides, 1):
+        vals = [s] if s["type"] == "figure" else [s["left"], s["right"]] if s["type"] == "compare" else [it for it in s.get("items", []) if it.get("value")] if s["type"] == "steps" else []
+        vals += [s] if s["type"] == "cover" and s.get("figure") else []
+        uncited += [f"{i}" for v in vals if not str(v.get("cite", "")).strip()]
+    check("Every figure cited", not uncited, ("uncited on slide " + ", ".join(sorted(set(uncited)))) if uncited else "all cite notes", "cite on every value")
+    heroes = {}
+    for i, m in enumerate(meas, 1):
+        for x in m:
+            if x["hero"]:
+                heroes.setdefault(x["text"], []).append(i)
+    dup = [f"{k} on {v}" for k, v in heroes.items() if len(v) > 1]
+    check("One number, one place", not dup, "; ".join(dup) or "no hero repeated", "a hero figure appears once")
+    try:
+        import source_guard as sg
+        story = spec.get("story") or slug
+        t = sg.terms(story)
+        blob = " ".join(x["text"] for m in meas for x in m) + " " + spec.get("caption", "")
+        hits = sg.find(blob, t) if (t["names"] or t["domains"]) else []
+        imgs = [s.get("image", "") for s in slides]
+        hits += [im for im in imgs if im and any(dm in im.lower() for dm in t["domains"] if "." in dm)]
+        check("Source never shown", not hits, ", ".join(hits) or (f"clean ({', '.join(t['names'] + t['domains'])} absent)" if t["names"] or t["domains"] else "no source recorded"), "never named or shown (T36)")
+    except Exception as e:  # noqa: BLE001
+        check("Source never shown", False, f"guard failed: {e}", "never named or shown (T36)")
+    third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
+    check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
+    small = []
+    from PIL import Image
+    for i, s in enumerate(slides, 1):
+        if s.get("image"):
+            with Image.open(ROOT / s["image"]) as im:
+                if min(im.size) < 1000:
+                    small.append(f"{i}: {im.size[0]}×{im.size[1]}")
+    check("Photo resolution", not small, "; ".join(small) or "all ≥ 1000 px short side", "≥ 1000 px")
+    verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)"
+    txt = f"{verdict}\ncarousel {slug} · {N} slides · theme {theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
+    (d / "audit.txt").write_text(txt)
+    return txt, not fails
+
+
+# ---------------------------------------------------------------- preview (RM Inbox → Studio)
+def preview(slug, d, spec, files, ok):
+    from PIL import Image
+    out = ROOT / "studio/previews/carousels" / slug
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    slides = []
+    for f in files:
+        if f.suffix == ".png":
+            Image.open(f).convert("RGB").resize((720, 900), Image.LANCZOS).save(out / f"{f.stem}.jpg", quality=82)
+            slides.append({"type": "image", "src": f"studio/previews/carousels/{slug}/{f.stem}.jpg", "full": f"studio/carousels/{slug}/out/{f.name}"})
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-vf", "scale=720:900:flags=lanczos", "-c:v", "libx264", "-crf", "27",
+                            "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out / f"{f.stem}.mp4")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(f), "-frames:v", "1", "-vf", "scale=720:900", "-q:v", "4", str(out / f"{f.stem}.jpg")], check=True)
+            slides.append({"type": "video", "src": f"studio/previews/carousels/{slug}/{f.stem}.mp4", "poster": f"studio/previews/carousels/{slug}/{f.stem}.jpg",
+                           "full": f"studio/carousels/{slug}/out/{f.name}"})
+    idx_p = ROOT / "studio/previews/index.json"
+    idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"version": 1, "reels": []}
+    entry = {"slug": slug, "kind": "carousel", "title": spec.get("title") or plain(spec["slides"][0].get("title", slug)), "theme": spec.get("theme", "launch"),
+             "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
+             "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]
+    idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
+    idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    print(f"✓ preview → studio/previews/carousels/{slug}/ ({len(slides)} slides) + studio/previews/index.json")
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("slug")
+    ap.add_argument("--audit", action="store_true", help="re-measure and audit without writing the slides again")
+    ap.add_argument("--no-preview", action="store_true")
+    a = ap.parse_args()
+    try:
+        d, spec, slides, theme = load(a.slug)
+        T = THEMES[theme]
+        out = d / "out"
+        if not a.audit and out.exists():
+            shutil.rmtree(out)
+        out.mkdir(parents=True, exist_ok=True)
+        N = len(slides)
+        pages, files = [], []
+        for n, s in enumerate(slides, 1):
+            if s["type"] == "clip":
+                pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
+                files.append(out / f"{n:02d}.mp4")
+            else:
+                pages.append((slide_html(s, n, N, T), out / (f".{n:02d}-audit.png" if a.audit else f"{n:02d}.png"), False))
+                files.append(out / f"{n:02d}.png")
+        meas = asyncio.run(render_html(pages))
+        for (doc, png, transparent), f, s in zip(pages, files, slides):
+            if s["type"] == "clip" and not a.audit:
+                make_clip(s, png, f)
+            if png.name.startswith("."):
+                png.unlink(missing_ok=True)
+        if not a.audit:
+            contact(out, files, d / "contact.jpg")
+            (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
+        txt, ok = audit(a.slug, d, spec, slides, theme, meas)
+        print(txt.rstrip())
+        if not a.audit:
+            print(f"✓ {len(files)} slides → {out.relative_to(ROOT)}/ · contact.jpg")
+            if not a.no_preview:
+                preview(a.slug, d, spec, files, ok)
+        sys.exit(0 if ok else 1)
+    except SpecError as e:
+        sys.exit(f"✗ {e}")
+
+
+if __name__ == "__main__":
+    main()

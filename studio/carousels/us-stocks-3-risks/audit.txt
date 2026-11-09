@@ -1,0 +1,16 @@
+PASS
+carousel us-stocks-3-risks · 8 slides · theme launch · 2026-11-09 13:25 UTC
+✓ Slide count · 8 · want 3–10
+✓ Opens on a cover · cover · want cover
+✓ Closes on the end card · end · want end
+✓ Cover headline · 7 words · want ≤ 9
+✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · clean (Eshita Gain, Mint, livemint, livemint.com absent) · want never named or shown (T36)
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
