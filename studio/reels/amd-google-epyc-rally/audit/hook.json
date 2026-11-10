@@ -1,0 +1,36 @@
+{
+ "pass": true,
+ "fails": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "YOUR",
+   "purpose": "tension"
+  },
+  {
+   "text": "NASDAQ 100 FUND",
+   "purpose": "context"
+  },
+  {
+   "text": "JUMPED",
+   "purpose": "tension"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "MONDAY CLOSE",
+   "purpose": "context"
+  },
+  {
+   "text": "GOOGLE",
+   "purpose": "payoff"
+  }
+ ],
+ "window_s": 4.803
+}
