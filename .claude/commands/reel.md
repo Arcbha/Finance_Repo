@@ -32,13 +32,13 @@ The visual mode builds and reviews the reel **section by section**. Section 1 = 
 - ✗ → send the failure lines verbatim to the **storyteller** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
 - Assets: if `engine/assets.py` reported failures in A, re-run it here. Wikimedia rate limits clear in minutes. If a failure persists after one retry, stop and name it (never substitute).
 
-**C — shot list.** Run the **director** agent: "Phase B (visual) for $1" (assets.json + fetch first, then the shot list from the storyteller's AV table). It must end with a ✓ from `python3 engine/compile.py $1`. Script problems the critic finds go to the **storyteller**, visual ones to the director.
+**C — colour, then shot list.** First run the **colorist** agent: "choose $1" (palette + grade → `color.md`, `color.json`). Then run the **director** agent (it builds with the colorist's tokens): "Phase B (visual) for $1" (assets.json + fetch first, then the shot list from the storyteller's AV table). It must end with a ✓ from `python3 engine/compile.py $1`. Script problems the critic finds go to the **storyteller**, visual ones to the director.
 
 **D — build.** Run the **builder** agent: "build $1 (visual preview, section 1 until <end> s)". It runs stills → `render.py $1 final --allow-estimate --until <end>` (section 1 only; the full render only in `full` mode) → `hook_check` + the pacing and transition checks on the section. The full style audit needs the full render, so it runs in `full` mode. Every frame is stamped PREVIEW · ESTIMATED TIMING.
 
-**E — critique loop (max 2).** Run three judges in parallel (one message, three Agent calls): the **critic** ("critique $1, loop <n>"), the **pacer** ("check $1, loop <n>") and the **transitioner** ("check $1, loop <n>").
+**E — critique loop (max 2).** Run four judges in parallel (one message): the **critic** ("critique $1, loop <n>"), the **pacer** ("check $1, loop <n>"), the **transitioner** ("check $1, loop <n>") and the **colorist** ("check $1, loop <n>").
 - All three PASS → F.
-- Any FIX → merge their fix lines (critic ≤ 5, pacer ≤ 3, transitioner ≤ 3; drop a pacer/transitioner fix that contradicts a critic fix on the same shot and note it), run the **builder** once with all of them verbatim, then loop once more. `SHOT:` lines go to the director, `SCRIPT:` to the storyteller.
+- Any FIX → merge their fix lines (critic ≤ 5, pacer ≤ 3, transitioner ≤ 3, colorist ≤ 3; drop a pacer/transitioner fix that contradicts a critic fix on the same shot and note it), run the **builder** once with all of them verbatim, then loop once more. `SHOT:` lines go to the director, `SCRIPT:` to the storyteller.
 - ESCALATE, or loop 2 still FIX → F, with the issues listed.
 - `ENGINE:` lines never go to the builder.
 
