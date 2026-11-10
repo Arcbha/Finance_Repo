@@ -455,7 +455,7 @@ def ingest_post(folder, force=False):
     keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
     mv = lambda k: main_v[k] if main_v else None
     ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
-    ix["cards"].append({"id": cid, "kind": kind, "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []),
+    ix["cards"].append({"id": cid, "kind": kind, "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"),
                         "slides": len(slides), "images": m["image_count"], "videos": m["video_count"], "dur": m["video_s"], "aspect": m["aspect"],
                         "pan": mv("pan_frames_pct"), "rev": mv("direction_reversals_per_s"), "motion": mv("mean_motion"), "cuts": mv("hard_cuts"),
                         "ev_s": mv("events_per_s"), "gap": mv("max_gap_between_events_s"),
@@ -529,7 +529,7 @@ def ingest(video, force=False):
     entry = next((c for c in ix["cards"] if c["id"] == cid), None)
     keep = {k: entry[k] for k in ("techniques", "studied", "tags_studier") if entry and k in entry}
     ix["cards"] = [c for c in ix["cards"] if c["id"] != cid]
-    ix["cards"].append({"id": cid, "kind": "reel", "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []),
+    ix["cards"].append({"id": cid, "kind": "reel", "src": meta.get("url") or "upload", "note": meta.get("note", ""), "tags": meta.get("tags", []), "learn_for": meta.get("learn_for", "auto"),
                         "dur": m["duration_s"], "aspect": m["aspect"], "pan": m["pan_frames_pct"], "rev": m["direction_reversals_per_s"],
                         "motion": m["mean_motion"], "cuts": m["hard_cuts"], "ev_s": m["events_per_s"], "gap": m["max_gap_between_events_s"],
                         "techniques": keep.get("techniques", []), "studied": keep.get("studied", False), "sha256": digest})

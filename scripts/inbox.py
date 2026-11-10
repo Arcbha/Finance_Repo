@@ -257,7 +257,8 @@ def process(stem: str, meta: dict, tmp: Path) -> str:
         rid, srcs = download(meta["url"], tmp)
     kind, info = place(rid, srcs)
     originals = meta.get("names") or ([meta["name"]] if meta.get("name") else [])
-    rec = {"id": rid, "kind": kind, "url": meta.get("url"), "file_name": originals[0] if originals else None,
+    learn_for = meta.get("learn_for") or "auto"        # RM Inbox "Who learns from this?" — /study routes on it
+    rec = {"id": rid, "kind": kind, "learn_for": learn_for, "url": meta.get("url"), "file_name": originals[0] if originals else None,
            "file_names": originals if len(originals) > 1 else None, "note": meta.get("note", ""), "tags": meta.get("tags", []),
            "added": meta.get("added"), "downloaded": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queue_item": stem, **info}
     rec = {k: v for k, v in rec.items() if v is not None}
