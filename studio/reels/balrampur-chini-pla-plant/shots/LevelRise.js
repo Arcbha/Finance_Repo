@@ -12,11 +12,11 @@ E.shot('LevelRise', ctx => {
   const heavy = E.bez(.65, 0, .3, 1), gather = E.bez(.5, 0, .8, .4);
   const beadDrop = E.bez(.5, 1, .89, 1), scroll = E.bez(.25, .1, .25, 1);   // ig-DfKFK7RJdjl chapter hand-off (motion/spec.md)
   const UNB = 'Unbounded, Inter, sans-serif', SG = "'Space Grotesk', Inter, sans-serif";
-  const V = { x0: 150, x1: 700, top: 560, bot: 1200, y0: 806 };              // the vessel; y0 = the hook's level
+  const V = { x0: 190, x1: 720, top: 560, bot: 1200, y0: 806 };              // the vessel; y0 = the hook's level
   const h0 = V.bot - V.y0, y1 = V.bot - h0 * (p.stock.last / p.stock.first); // level after the run, by the closes' ratio
-  const NT = { x0: 762, x1: 850, top: 560 }, yN1 = V.bot - h0 * (p.bench.last / p.bench.first);
+  const NT = { x0: 772, x1: 856, top: 560 }, yN1 = V.bot - h0 * (p.bench.last / p.bench.first);
   const figTxt = E.fig(p.stock, 1), benchTxt = `${p.benchLabel} ${E.fig(p.bench, 1)}`;
-  const SPX = 86, CHIP = n => 600 + (n - 1) * 95;                            // spine x, chapter rows (beside the vessel, under the type)
+  const SPX = 120, CHIP = n => 600 + (n - 1) * 95;   // loop-1: spine inside the 70 px safe edge, chips readable                            // spine x, chapter rows (beside the vessel, under the type)
   const plantTop = x => {                                                     // the plant's roofline
     if (x < 300) { const u = (x - 225) / 75; return 770 + (1 - Math.sqrt(Math.max(0, 1 - u * u))) * 46 }
     if (x < 620) { const u = ((x - 300) % 80) / 80; return 712 - 62 * u }
@@ -29,23 +29,23 @@ E.shot('LevelRise', ctx => {
   return {
     z: 5,
     win: [T, NX + 0.45],
-    keys: [[T, 478, 860, 1.0], [at.but, 478, 860, 1.025], [NX, 478, 860, 1.05]],
+    keys: [[T, 478, 860, 1.0], [at.but, 478, 860, 1.025], [at.running - 0.1, 478, 860, 1.035], [NX, 478, 860, 1.075]],   // loop-1 (pacer): slow push through the tail
     fast: [],
     events: [T, T + 0.25, T + 0.5, at.up, at.up + 0.5, at.percent, at.year, at.bench, at.but, at.but + 0.3, at.plant - 0.3, at.plant, at.plant + 0.2, at.running, at.running + 0.6, NX - 0.4],
     build() {
       cv = E.el(`<canvas class="abs" data-asset="stock-vessel" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
       fig = E.el(`<div class="abs" data-asset="gain-figure" style="left:84px;top:300px;font-family:${UNB};font-weight:800;font-size:200px;line-height:1;white-space:nowrap;font-feature-settings:normal;font-variant-numeric:normal;transform-origin:0 0;color:${C.type};opacity:0">${E.esc(figTxt)}</div>`);
       yr = tagEl(p.span, `rgba(${C.typeRGB},.8)`, 'left:90px;top:0'); yr.dataset.asset = 'span-tag';
-      nchip = E.el(`<div class="abs" data-asset="nifty-chip" style="right:194px;top:494px;padding:8px 14px;border:2px solid ${C.counter};border-radius:10px;font-family:${SG};font-weight:600;font-size:26px;letter-spacing:.06em;color:${C.counter};white-space:nowrap;opacity:0">${E.esc(benchTxt)}</div>`);
-      nrun = E.el(`<div class="abs" data-asset="verdict-cold" style="left:84px;top:288px;font-family:${UNB};font-weight:800;font-size:76px;line-height:1.16;color:${C.counter};white-space:nowrap">${p.verdict.split(' ').map((w, i) => `<span style="display:inline-block;overflow:hidden;vertical-align:top;margin-right:${i === 0 ? 22 : 0}px"><span style="display:inline-block;transform:translateY(110%)">${E.esc(w)}</span></span>${i === 1 ? '<br>' : ''}`).join('')}</div>`);
-      plate = E.el(`<div class="abs" data-asset="logo-plate" style="left:318px;top:972px;width:300px;height:84px;border-radius:12px;background:${C.type};box-shadow:0 14px 30px rgba(${C.g2RGB},.6);display:flex;align-items:center;justify-content:center;opacity:0"><img src="${E.asset(p.logo || 'assets/logo-balrampur.png')}" style="width:262px;height:auto"></div>`);
+      nchip = E.el(`<div class="abs" data-asset="nifty-chip" style="right:${1080 - NT.x1}px;top:440px;text-align:right;font-family:${SG};font-weight:700;font-size:40px;line-height:1.05;letter-spacing:.02em;color:${C.counter};white-space:nowrap;opacity:0">${E.esc(p.benchLabel)}<br>${E.esc(E.fig(p.bench, 1))}</div>`);
+      nrun = E.el(`<div class="abs" data-asset="verdict-cold" style="left:84px;top:270px;font-family:${UNB};font-weight:800;font-size:96px;line-height:1.1;color:${C.type};white-space:nowrap;transform-origin:0 0">${p.verdict.split(' ').map((w, i) => `<span style="display:inline-block;overflow:hidden;vertical-align:top;margin-right:${i === 0 ? 22 : 0}px"><span style="display:inline-block;transform:translateY(110%)">${E.esc(w)}</span></span>${i === 1 ? '<br>' : ''}`).join('')}</div>`);
+      plate = E.el(`<div class="abs" data-asset="logo-plate" style="left:338px;top:1000px;width:300px;height:70px;display:flex;align-items:center;justify-content:center;opacity:0"><img src="${E.asset(p.logo || 'assets/logo-balrampur.png')}" style="width:250px;height:auto;filter:brightness(0) invert(.94) sepia(.18)"></div>`);
       spine = E.el(`<div class="abs" data-asset="chapter-spine" style="left:${SPX - 1}px;top:560px;width:2px;height:640px;background:rgba(${C.typeRGB},.16);transform-origin:50% 0;transform:scaleY(0)"></div>`);
       for (let n = 1; n <= 7; n++) {
-        const c = E.el(`<div class="abs" data-asset="chapter-${n}" style="left:${SPX - 26}px;top:${CHIP(n) - 18}px;width:52px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:${SG};font-weight:600;font-size:22px;color:${C.g1};opacity:0"></div>`);
+        const c = E.el(`<div class="abs" data-asset="chapter-${n}" style="left:${SPX - 42}px;top:${CHIP(n) - 28}px;width:84px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-family:${SG};font-weight:700;font-size:40px;color:${C.g1};opacity:0"></div>`);
         chips.push(c);
       }
-      cube = E.el(`<div class="abs" data-asset="sugar-cube" style="left:${SPX + 30}px;top:0;width:26px;height:26px;border-radius:5px;transform:rotate(12deg);box-shadow:inset -6px -6px 0 rgba(${C.g1RGB},.25), 0 6px 14px rgba(${C.g2RGB},.6)"></div>`);
-      for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) wins.push(E.el(`<div class="abs" data-asset="${r || i ? 'plant-window' : 'plant-windows'}" style="left:${326 + i * 72}px;top:${790 + r * 92}px;width:38px;height:52px;border-radius:4px;background:rgba(${C.g2RGB},.75);border:2px solid rgba(${C.counterRGB},.6);opacity:0"></div>`));
+      cube = E.el(`<div class="abs" data-asset="sugar-cube" style="left:${SPX + 48}px;top:0;width:26px;height:26px;border-radius:5px;transform:rotate(12deg);box-shadow:inset -6px -6px 0 rgba(${C.g1RGB},.25), 0 6px 14px rgba(${C.g2RGB},.6)"></div>`);
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) wins.push(E.el(`<div class="abs" data-asset="${r || i ? 'plant-window' : 'plant-windows'}" style="left:${326 + i * 72}px;top:${790 + r * 92}px;width:38px;height:52px;border-radius:4px;background:rgba(${C.g2RGB},.75);border:2px solid rgba(${C.counterRGB},.95);opacity:0"></div>`));
       cam.append(cv, ...wins, plate, spine, ...chips, cube, fig, yr, nchip, nrun);
     },
     render(t) {
@@ -53,6 +53,7 @@ E.shot('LevelRise', ctx => {
       // the figure fits 720 px wide once the font is in (scale, never a new type size)
       if (!fig._s && document.fonts.check(`800 200px ${UNB}`)) fig._s = 720 / fig.offsetWidth;
       const fs = fig._s || 0.6;
+      if (!nrun._s && document.fonts.check(`800 96px ${UNB}`)) { nrun._s = Math.min(1, 790 / nrun.offsetWidth); nrun.style.transform = `scale(${nrun._s})` }
       const butK = E.P(t, at.but, at.but + 0.22);                              // "but": everything warm leaves, the level freezes
       const outK = gather(butK);
 
@@ -81,8 +82,13 @@ E.shot('LevelRise', ctx => {
         g.beginPath(); g.moveTo(V.x0, V.bot);
         for (let x = V.x0; x <= V.x1; x += 4) g.lineTo(x, E.lerp(lvl, plantTop(x), morph));
         g.lineTo(V.x1, V.bot); g.closePath();
-        g.fillStyle = C.g1; g.fill(); g.fillStyle = `rgba(${C.counterRGB},${E.lerp(0.3, 0.16, morph)})`; g.fill();
-        g.strokeStyle = C.counter; g.lineWidth = 3; g.globalAlpha = Math.max(0.5, morph); g.stroke(); g.globalAlpha = 1;
+        g.fillStyle = C.g1; g.fill(); g.fillStyle = `rgba(${C.counterRGB},${E.lerp(0.3, 0.42, morph)})`; g.fill();   // loop-1: the plant reads (slate body, bright edge)
+        g.strokeStyle = `rgba(${C.typeRGB},.55)`; g.lineWidth = 7; g.globalAlpha = morph * 0.35; g.stroke();
+        g.strokeStyle = C.counter; g.lineWidth = 4; g.globalAlpha = Math.max(0.6, morph); g.stroke(); g.globalAlpha = 1;
+        // a dead ember at the chimney mouth: the heat that isn't there yet, guttering
+        const em = glide(E.P(t, at.plant + 0.3, at.plant + 0.7)) * (0.55 + 0.25 * Math.sin(t * 9.1) * Math.sin(t * 3.7)) * (1 - 0.5 * E.P(t, at.running, NX));
+        if (em > 0.01) { const er = g.createRadialGradient(650, 446, 0, 650, 446, 54); er.addColorStop(0, `rgba(${C.accentRGB},${0.8 * em})`); er.addColorStop(0.35, `rgba(${C.accentRGB},${0.25 * em})`); er.addColorStop(1, `rgba(${C.accentRGB},0)`);
+          g.fillStyle = er; g.fillRect(596, 392, 108, 108); }
       }
       // vessel walls rise out of the pool (cream hairlines + two level ticks); they become the plant's walls
       g.setTransform(1, 0, 0, 1, 0, 0);
@@ -133,7 +139,7 @@ E.shot('LevelRise', ctx => {
         c.style.background = done ? C.type : active ? C.type : 'transparent';
         c.style.border = done || active ? 'none' : `2px solid rgba(${C.typeRGB},.3)`;
         c.style.color = C.g1; const lab = active ? String(n).padStart(2, '0') : ''; if (c.textContent !== lab) c.textContent = lab;
-        c.style.transform = `scale(${active ? E.lerp(0.35, 1, pillK) : 0.35})`;
+        c.style.transform = `scale(${active ? E.lerp(0.25, 1, pillK) : 0.25})`;
       });
       const drop = (a, b, t0) => { const d = beadDrop(E.P(t, t0, t0 + 0.27)), s = scroll(E.P(t, t0 + 0.2, t0 + 0.6)); return E.lerp(CHIP(a), CHIP(b), 0.7 * d + 0.3 * s) };
       const cy = t < at.but ? drop(1, 2, T + 0.1) : drop(2, 3, at.but + 0.05);

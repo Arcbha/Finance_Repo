@@ -429,7 +429,7 @@ def checker(w, h, s=16):
 
 
 def contact(c):
-    tiles = [s for s in c.sources if s["kind"] in ("logo-raster", "photo", "photo-launch") or (s["kind"] == "logo" and s["format"] != "svg")]
+    tiles = [s for s in c.sources if s["kind"] in ("logo-raster", "photo", "photo-launch") or (s["kind"] == "logo" and s.get("format") != "svg")]
     head = next((s for s in c.sources if s["kind"] == "headline"), None)
     tw, th, lab = 360, 300, 92
     cols = 3

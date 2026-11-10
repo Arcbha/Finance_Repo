@@ -15,7 +15,7 @@ E.shot('MeltHook', ctx => {
   const UNB = 'Unbounded, Inter, sans-serif';
   const L = 84;                                                     // flush-left column (asymmetric: never the centred stack)
   const fig = String(p.figure.display).replace(/\s*Cr$/i, '');      // ₹3,080 from figures:pla_capex_cr (never typed); CRORE is its tag
-  const T_NAME = at.name - 0.9, T_CHINI = at.chini - 0.56, T_SUGAR = at.sugar - 0.12;
+  const T_NAME = at.name - 0.9, T_CHINI = -0.32, T_SUGAR = 1.0;           // loop-1 (critic): the name is whole at frame 0, grains still pouring onto it
   const HEAP = { xc: 745, base: 1228, H: 300, W: 250 };
   let gc, lc, name, chini, tag, sugar, figEl, unit, rule, plastic, ready = false, G = {};
   const heap = [];
@@ -26,7 +26,8 @@ E.shot('MeltHook', ctx => {
     const v = (HEAP.base - yy) / Math.max(1, hgt);
     if (v <= 1 && yy <= HEAP.base) heap.push({ x: xx, y: yy, v: Math.min(1, 0.55 * v + 0.45 * Math.abs(u) + 0.05), h: hash(heap.length + 7) });
   }
-  const heapLand = g => at.sugar - 0.04 + 0.92 * g.v + g.h * 0.05;
+  const H0 = 0.62, H1 = at.sugar + 0.88;                             // loop-1 (critic): the heap pour starts at 0.3 s (first grains land 0.62 s)
+  const heapLand = g => H0 + (H1 - H0) * g.v + g.h * 0.05;
   const word = (txt, fs, w, extra = '') => E.el(`<div class="abs" style="left:${L}px;top:0;font-family:${UNB};font-weight:${w};font-size:${fs}px;line-height:1;white-space:nowrap;transform-origin:0 0;opacity:0;font-feature-settings:normal;font-variant-numeric:normal;${extra}">${E.esc(txt)}</div>`);
   const sugarSkin = `color:${C.type};background:repeating-linear-gradient(118deg, ${C.type} 0 5px, rgba(${C.typeRGB},.74) 5px 7px, ${C.type} 7px 13px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))`;
 
@@ -67,7 +68,7 @@ E.shot('MeltHook', ctx => {
     win: [-1e9, N + 0.2],
     keys: [[0, 478, 860, 1.0], [N - 0.02, 478, 860, 1.07]],         // a push from frame 0, one direction, held to the cut
     fast: [],
-    events: [0, at.name, 0.3, at.chini, 1.15, at.sugar, at.sugar + 0.45, at.bet, at.figure, at.unit, at.heat, at.stake, at.stake + 0.35, N - 0.4, N],
+    events: [0, 0.3, at.name, 0.55, 1.0, at.chini, at.sugar, at.sugar + 0.45, at.bet, at.figure, at.unit, at.heat, at.stake, at.stake + 0.35, N - 0.4, N],
     build() {
       cam.append(E.el(`<svg width="0" height="0" style="position:absolute"><filter id="mh-goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg>`));
       gc = E.el(`<canvas class="abs" data-asset="sugar-grains" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
@@ -91,23 +92,39 @@ E.shot('MeltHook', ctx => {
       const exitK = gather(E.P(t, N - 0.31, N - 0.01));               // name, tag, figure leave as the level rises
       const exitCss = { opacity: 1 - exitK, filter: `blur(${exitK * 14}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))` };
 
+      // --- loop-1 (critic): a molasses pool along the foot balances 0–2.5 s; the grains' run-off; it melts into the pink pool
+      const cara = 1 - glide(E.P(t, at.heat - 0.05, at.stake + 0.12));
+      if (cara > 0.01) {
+        const cy = E.lerp(1452, 1318, glide(E.P(t, 0, 2.6)));
+        g.globalAlpha = cara; g.beginPath(); g.moveTo(-20, 1920); g.lineTo(-20, cy);
+        for (let x = -20; x <= 1100; x += 12) g.lineTo(x, cy + SW.poolTop(x, t, 7));
+        g.lineTo(1100, 1920); g.closePath();
+        const gr = g.createLinearGradient(0, cy - 10, 0, 1920);
+        gr.addColorStop(0, 'rgba(168,92,42,.95)'); gr.addColorStop(0.07, 'rgba(116,58,26,.92)'); gr.addColorStop(0.45, `rgba(${C.g0RGB},.95)`); gr.addColorStop(1, C.g1);
+        g.fillStyle = gr; g.fill();
+        g.beginPath(); for (let x = -20; x <= 1100; x += 12) { const yy = cy + SW.poolTop(x, t, 7); x === -20 ? g.moveTo(x, yy) : g.lineTo(x, yy) }
+        g.strokeStyle = `rgba(${C.typeRGB},.32)`; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
+      }
+
       // --- the company: grains settle into BALRAMPUR (already mostly built at frame 0), then CHINI on its word
       rainWord(g, G.nm, T_NAME, 0.78, t, glide(E.P(t, 0.42, 0.7)));
-      rainWord(g, G.ch, T_CHINI, 0.5, t, glide(E.P(t, at.chini + 0.05, at.chini + 0.35)));
-      const nK = glide(E.P(t, 0.12, 0.4)), cK = glide(E.P(t, at.chini - 0.28, at.chini - 0.04));
+      rainWord(g, G.ch, T_CHINI, 0.5, t, glide(E.P(t, 0.45, 0.75)));
+      const nK = 1, cK = 1;                                              // whole from frame 0 (thumbnail test)
+      const glint = glide(E.P(t, at.chini - 0.06, at.chini + 0.34));      // "chini" (sugar): a light sweep through the crystal skin on its word
+      E.css(chini, { backgroundPosition: `${glint * 120}px 0` });
       E.css(name, { opacity: nK * (1 - exitK), filter: `blur(${(1 - nK) * 8 + exitK * 14}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))`, transform: `translateY(${-exitK * 40}px) scale(${G.nm.s})` });
       E.css(chini, { opacity: cK * (1 - exitK), filter: `blur(${(1 - cK) * 8 + exitK * 14}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))`, transform: `translateY(${-exitK * 40}px) scale(${G.ch.s})` });
-      const tk = line(E.P(t, at.chini + 0.14, at.chini + 0.38));
+      const tk = line(E.P(t, 0.55, 0.79));                               // loop-1: ticker up by ~0.6 s
       E.css(tag.firstChild, { transform: `translateY(${(1 - tk) * 40}px)` }); E.css(tag, { opacity: (tk > 0 ? 1 : 0) * (1 - exitK) });
 
       // --- SUGAR: the pour builds a heap; the word settles beside it, then crumbles on "betting"
       const crumble = E.P(t, at.bet, at.bet + 0.34);
-      if (t < at.bet) rainWord(g, G.su, T_SUGAR, 0.26, t, glide(E.P(t, at.sugar + 0.2, at.sugar + 0.42)));
+      if (t < at.bet) rainWord(g, G.su, T_SUGAR, at.sugar - T_SUGAR - 0.08, t, glide(E.P(t, at.sugar + 0.2, at.sugar + 0.42)));   // SUGAR builds from 1.0 s, whole on its word
       else if (crumble < 1) for (const q of G.su.pts) {
         const k = fall(E.P(t, at.bet + q.h * 0.08, at.bet + 0.26 + q.h * 0.08));
         SW.grain(g, q.x + k * (q.h - 0.3) * 60, q.y + k * (HEAP.base - q.y), 6 + q.h * 2, q.h * 6.28 + k * 2, 1 - crumble);
       }
-      const sK = glide(E.P(t, at.sugar + 0.06, at.sugar + 0.26)) * (1 - glide(E.P(t, at.bet - 0.02, at.bet + 0.08)));
+      const sK = glide(E.P(t, at.sugar - 0.2, at.sugar + 0.06)) * (1 - glide(E.P(t, at.bet - 0.02, at.bet + 0.08)));
       E.css(sugar, { opacity: sK, filter: `blur(${(1 - sK) * 6}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))` });
 
       // heap grains: pour from above the right edge, cone grows self-similarly; some leave for the figure, the rest melt
