@@ -8,6 +8,7 @@ including colour palette is being used by director and agents"). Read off the re
   4 Cards cited       notes.md has a "Learned from:" line naming ≥ 1 studied reference card that exists
   5 Rules cited       notes.md names ≥ 1 PLAYBOOK/HOOKS rule (T43, T45, HOOKS §0 …)
   6 Curves learned    ≥ 50 % of the cubic-beziers in the reel's shots sit near a curve in studio/easing-library.json
+  7 Script lessons     notes.md "Script lessons applied:" — ≥ 3 laws/rules, ≥ 1 script-lab reference entry (storyteller)
 Exit 1 on any ✗. Writes audit/learning.txt.
 """
 import json, re, sys
@@ -40,6 +41,11 @@ def main(slug):
     add(bool(cards), "Cards cited", f"{cards or 'no \"Learned from:\" line with studied card ids'}")
     rules = sorted(set(re.findall(r"\b(?:T\d{1,2}|P\d{1,2}|V\d{1,2}|HOOKS §\d)\b", notes)))
     add(bool(rules), "Rules cited", ", ".join(rules[:8]) or "none")
+    m2 = re.search(r"Script lessons applied:(.*)", notes)
+    items = [x for x in re.split(r"[,;·]", m2.group(1)) if x.strip()] if m2 else []
+    lab = (ROOT / "studio/script-lab.md").read_text() if (ROOT / "studio/script-lab.md").exists() else ""
+    lab_refs = [r for r in re.findall(r"(?:ig|x)-[A-Za-z0-9_-]+", m2.group(1)) if r in lab] if m2 else []
+    add(len(items) >= 3 and bool(lab_refs), "Script lessons", f"{len(items)} applied · script-lab references {lab_refs or 'none'}" if m2 else 'no "Script lessons applied:" line in notes.md')
     lib = [tuple(c["bez"]) for c in json.loads((ROOT / "studio/easing-library.json").read_text()).get("curves", []) if c.get("bez")]
     bz = {tuple(float(x) for x in g) for g in re.findall(r"bez\(\s*([\d.]+)\s*,\s*([-\d.]+)\s*,\s*([\d.]+)\s*,\s*([-\d.]+)\s*\)", src)}
     near = [b for b in bz if lib and min(sum(abs(x - y) for x, y in zip(b, l)) for l in lib) <= 0.32]

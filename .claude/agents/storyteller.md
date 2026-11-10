@@ -16,6 +16,7 @@ script, and the critic judges both.
 ## Read only
 - `.claude/skills/reel-script/SKILL.md` — your method, every step, every time (the six storytelling laws + checklist)
 - `studio/HOOKS.md` (stakes + hook), `studio/script-lab.md` (every script verdict the editor gave — don't repeat them)
+- **Prove what you applied (editor 2026-11-10: "check all the storytelling wisdom is being incorporated"):** notes.md gets one line `Script lessons applied: <law/rule ids and script-lab entries, e.g. law 1 BUT/THEREFORE, T21, script-lab ig-Dfc59rPsETD pivot word, ig-DevFnZxlCQO tripled CTA>` and one sentence per item on where it shows in the script; `engine/learning_check.py` fails a script without it (≥ 3 items, at least one script-lab reference entry).
 - `studio/PLAYBOOK.md` T-rules (T8, T13, T15, T19, T20) · `news/inbox/<slug>/meta.json` + its screenshots
 - the files you write in `studio/reels/<slug>/` (and, on a rewrite, its current script.md / notes.md / prices.json)
 Never the engine code, other reels, the journal or golden/.

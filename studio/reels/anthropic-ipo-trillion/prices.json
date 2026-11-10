@@ -1,0 +1,95 @@
+{
+  "currency": "USD",
+  "note": "Anthropic is not listed yet (IPO roadshow launched 2026-11-10, Nasdaq symbol ANT applied for). No price series, no price beat, no PriceLine. Every figure below is a filing / deal / rule figure, labelled 'up to' or 'targeting' exactly as the filing frames it. Source keys: S1A2 = Anthropic, PBC Form S-1/A Amendment No. 2, SEC EDGAR, 2026-11-10 (https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm); RTR = Reuters (Echo Wang et al., 2026-11-10, via finance.yahoo.com and huffpost.com syndication); DEC = the-decoder.com 2026-11-10; MLQ = mlq.ai 2026-11-10; RTR-NDX = Reuters 2026-03-30 via bnnbloomberg.ca; LEV = leverageshares.com 2026-10-30; OPEN = openthemagazine.com.",
+  "series": {},
+  "checks": [],
+  "figures": {
+    "valuation_max_usd_tn": {
+      "value": 1.02,
+      "display": "UP TO $1.02T",
+      "basis": "top of the $70-$78 band x 13,086,672,593 shares outstanding after the offering and the concurrent private placement (S-1/A cover summary) = $1.0208 trillion; low end $70 = $0.916 trillion. Outstanding basis, not fully diluted (fully diluted is ~$1.26-1.4T per The Information / CNBC; not used).",
+      "sources": [
+        "S1A2: 13,086,672,593 shares to be outstanding after this offering and the concurrent private placement; price range $70.00-$78.00 -> computed $1.0208T",
+        "RTR: 'targeting a valuation of up to $1.02 trillion, according to Reuters calculations based on the outstanding shares listed in the filing'",
+        "MLQ: 'Outstanding basis: $916 billion to $1.02 trillion'"
+      ]
+    },
+    "ipo_raise_max_usd_bn": {
+      "value": 64.4,
+      "display": "UP TO $64.4B",
+      "basis": "825,000,000 Class A shares x $78 = $64.35B (before the underwriters' 123.75M-share option)",
+      "sources": [
+        "S1A2 cover: 'Class A Common Stock 825,000,000 Shares' and 'between $70.00 and $78.00' -> $57.75B-$64.35B",
+        "RTR: 'Anthropic's IPO is set to raise as much as $64.4 billion, a regulatory filing showed on Tuesday'",
+        "DEC: public raise up to $64.4 billion"
+      ]
+    },
+    "price_band_low_usd": {
+      "value": 70,
+      "display": "$70-$78",
+      "sources": ["S1A2 cover: 'between $70.00 and $78.00'", "RTR: 'indicative price band of between $70 and $78 per share'"]
+    },
+    "price_band_high_usd": {
+      "value": 78,
+      "display": "$70-$78",
+      "sources": ["S1A2 cover: 'between $70.00 and $78.00'", "RTR: 'indicative price band of between $70 and $78 per share'"]
+    },
+    "private_placement_usd_bn": {
+      "value": 26.0,
+      "display": "$26B",
+      "basis": "Class N (non-voting) stock at the IPO price; Google ~$10B, Nvidia ~$10B, AMD ~$2.5B, Broadcom/Micron/Microsoft ~$1B each, TSMC Partners ~$0.5B at the $74 midpoint",
+      "sources": [
+        "S1A2: 'agreed, severally and not jointly, to purchase an aggregate of $26.0 billion of our Class N common stock in a private placement at a price per share equal to the initial public offering price'",
+        "DEC: 'Private placement: $26 billion. Anchor investors are Google, Nvidia, AMD, Broadcom, Micron Technology, Microsoft, and TSMC'",
+        "RTR: '$26 billion via a separate private placement deal with cornerstone investors including Alphabet's Google, Nvidia, Advanced Micro Devices'"
+      ]
+    },
+    "total_raise_max_usd_bn": {
+      "value": 90.4,
+      "display": "UP TO $90.4B",
+      "sources": ["RTR: 'will raise a total of up to $90.4 billion'", "MLQ: 'the total is up to $90.35 billion'", "S1A2 arithmetic: $64.35B + $26.0B = $90.35B"]
+    },
+    "q3_2026_revenue_usd_bn": {
+      "value": 16.96,
+      "display": "$16.96B",
+      "basis": "three months ended 30 Sep 2026, $16,956 million",
+      "sources": ["S1A2 quarterly statements of operations: Revenue $16,956M (Q3 2026)", "RTR: 'revenue jumped 47% from a quarter earlier to $16.96 billion'", "DEC: 'Q3 revenue: $16.96 billion, up 47% quarter over quarter'"]
+    },
+    "q3_2026_revenue_growth_qoq_pct": {
+      "value": 47,
+      "display": "+47%",
+      "basis": "16,956 / 11,555 - 1 = 46.74%, rounded to 47 as both reports do",
+      "sources": ["S1A2: Q2 2026 revenue $11,555M, Q3 2026 $16,956M -> +46.7%", "RTR: 'jumped 47% from a quarter earlier'", "DEC: 'up 47% quarter over quarter'"]
+    },
+    "q2_2026_revenue_growth_qoq_pct": {
+      "value": 144,
+      "display": "+144%",
+      "basis": "11,555 / 4,731 - 1 = 144.2%",
+      "sources": ["S1A2: Q1 2026 revenue $4,731M, Q2 2026 $11,555M -> +144.2%", "RTR: 'It had surged 144% in the prior quarter'", "DEC: 'The prior quarter grew 144%'"]
+    },
+    "compute_commitments_usd_bn": {
+      "value": 900,
+      "display": "≈ $900B",
+      "basis": "S-1/A: approximately $900.9B aggregate committed spend (purchase commitments + leases), substantially all compute and infrastructure; ~$451.6B before 31 Dec 2030, most of the rest 2031-2045; ~$70.7B due in the 12 months after 30 Sep 2026. Shown as 'about $900B' because Reuters says 'nearly $900 billion' and the filing says ~$900.9B: 'about' is true to both.",
+      "sources": ["S1A2: 'aggregate committed spend of approximately $900.9 billion, substantially all of which is related to compute and infrastructure'", "RTR: 'The company has nearly $900 billion in computing commitments with partners including Amazon and Alphabet's Google'", "DEC: 'Compute commitments: nearly $900 billion, including with Amazon and Google'"]
+    },
+    "last_private_valuation_usd_bn": {
+      "value": 965,
+      "display": "$965B",
+      "unused_on_screen": true,
+      "sources": ["RTR: 'was last valued at $965 billion in a private funding round'", "DEC: '$965 billion, from a May funding round'", "MLQ: '$965 billion in Anthropic's May private round'"]
+    },
+    "nasdaq100_fast_entry_trading_days": {
+      "value": 15,
+      "display": "15 TRADING DAYS",
+      "basis": "Nasdaq-100 methodology effective 1 May 2026: a non-constituent whose full market cap ranks within the top 40 current constituents, tested at the close of its 7th trading day, is added after its 15th trading day (announced after the 10th). ADVT >= $5M from first trading day. Weight capped at 3x float-adjusted cap.",
+      "sources": ["RTR-NDX: Nasdaq checks whether a new listing ranks 'within the top 40 index members' on its seventh trading day; eligible companies added after the '15th day of trading'; rules 'take effect on May 1'", "LEV: 'Since May 1, 2026, Nasdaq's fast entry rule lets a newly listed company join the Nasdaq-100 after about 15 trading days'; 'tested at the close of its seventh trading day'"]
+    },
+    "nasdaq100_fast_entry_top_rank": {
+      "value": 40,
+      "display": "TOP 40",
+      "unused_on_screen": true,
+      "sources": ["RTR-NDX: 'within the top 40 index members'", "LEV: 'whether the company's full market value ranks within the top 40 index members'", "OPEN: 'among the 40 largest companies already in the index'"]
+    }
+  }
+}

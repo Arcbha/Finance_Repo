@@ -12,6 +12,8 @@ For every card in references/index.json (golden-reel-v3 excluded) — read off t
                                          hook-motifs.json / a motion spec names it
                 color → color-profile refs · pacing → pacing-profile · transitions → easing-library
                 script → studio/script-lab.md · carousel → engine/CAROUSEL.md · auto → any one store
+  links       if the reference shows links or the editor asks to follow them: card ## Links, one line per link,
+              '- ✓ <url> → <where the lesson went>' or '- ✗ <url> — blocked: <why>' (✗ and '?' are flagged for the editor)
   usable      named in a file the agents read (PLAYBOOK, HOOKS, COLOR, PACING, TRANSITIONS, design-languages,
               hook-motifs, script-lab, CAROUSEL) — so a director or the colorist can actually draw on it
 Queue: items waiting, and items with an .error.txt (the editor sees them in RM Inbox → Status).
@@ -61,6 +63,13 @@ def main():
         tech = card.split("## Techniques", 1)[1].split("\n## ", 1)[0] if "## Techniques" in card else ""
         if not c.get("studied") or not re.search(r"^\s*[-*] \S", tech, re.M):
             gaps.append("not studied")
+        # links the reference shows or the editor asks to follow: every one followed, judged, routed — or flagged blocked
+        asks = re.search(r"\b(link|links|repo|repos|github|website|site)\b", " ".join(c.get("tags", [])) + " " + str(c.get("note", "")), re.I)
+        links = card.split("## Links", 1)[1].split("\n## ", 1)[0] if "## Links" in card else ""
+        lrows = [l for l in links.splitlines() if l.strip().startswith(("- ✓", "- ✗", "- ?"))]
+        if asks and not lrows:
+            gaps.append("its links were never followed (card has no ## Links)")
+        gaps += [f"link not learned: {l.strip()[2:90]}" for l in lrows if not l.strip().startswith("- ✓")]
         has_spec = (ROOT / f"references/cards/{cid}/motion/spec.md").exists() or "Motion spec" in card
         hookish = cid in lang_refs or cid in motifs or cid in texts["studio/HOOKS.md"] or has_spec
         need = {"hook": [("pacing", cid in pacing), ("transitions", cid in easing), ("hook library", hookish)],

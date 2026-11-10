@@ -1,0 +1,774 @@
+{
+  "source": "estimate",
+  "scriptHash": "7f1bb0cfdf2c",
+  "voiceOffset": 0.35,
+  "voiceEnd": 45.716,
+  "duration": 47.916,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.849
+    },
+    {
+      "id": "context",
+      "start": 5.849,
+      "end": 10.107
+    },
+    {
+      "id": "proof",
+      "start": 10.107,
+      "end": 18.176
+    },
+    {
+      "id": "turn",
+      "start": 18.176,
+      "end": 27.206
+    },
+    {
+      "id": "sowhat",
+      "start": 27.206,
+      "end": 37.586
+    },
+    {
+      "id": "end",
+      "start": 37.586,
+      "end": 47.916
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "*Anthropic* wants a trillion-dollar price tag.",
+      "start": 0.35,
+      "end": 3.186
+    },
+    {
+      "index": 1,
+      "beat": "hook",
+      "text": "Your Nasdaq 100 fund could *own* it.",
+      "start": 3.517,
+      "end": 5.446
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "Nasdaq can add it",
+      "start": 5.969,
+      "end": 7.114
+    },
+    {
+      "index": 3,
+      "beat": "context",
+      "text": "*fifteen* trading days after listing.",
+      "start": 7.337,
+      "end": 9.564
+    },
+    {
+      "index": 4,
+      "beat": "proof",
+      "text": "Its revenue *^jumped* 47% last quarter.",
+      "start": 10.227,
+      "end": 12.447
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "But that's *_down* from 144% the quarter before.",
+      "start": 12.91,
+      "end": 17.541
+    },
+    {
+      "index": 6,
+      "beat": "turn",
+      "text": "But it has committed about",
+      "start": 18.296,
+      "end": 20.008
+    },
+    {
+      "index": 7,
+      "beat": "turn",
+      "text": "$900 billion to *computing*,",
+      "start": 20.055,
+      "end": 22.829
+    },
+    {
+      "index": 8,
+      "beat": "turn",
+      "text": "spread over years,",
+      "start": 23.172,
+      "end": 24.405
+    },
+    {
+      "index": 9,
+      "beat": "turn",
+      "text": "almost its *whole* price tag.",
+      "start": 24.767,
+      "end": 26.494
+    },
+    {
+      "index": 10,
+      "beat": "sowhat",
+      "text": "So its filing warns that",
+      "start": 27.326,
+      "end": 28.913
+    },
+    {
+      "index": 11,
+      "beat": "sowhat",
+      "text": "rivals could build *faster*,",
+      "start": 28.952,
+      "end": 30.701
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "that its AI could outpace its *safety* measures,",
+      "start": 31.071,
+      "end": 34.105
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "and of *existential* risks to humanity.",
+      "start": 34.541,
+      "end": 36.885
+    },
+    {
+      "index": 14,
+      "beat": "end",
+      "text": "You might never buy one ANT share,",
+      "start": 37.706,
+      "end": 39.975
+    },
+    {
+      "index": 15,
+      "beat": "end",
+      "text": "but your fund could own it *anyway*.",
+      "start": 40.337,
+      "end": 42.492
+    },
+    {
+      "index": 16,
+      "beat": "end",
+      "text": "Comment *RISKS* for the filing's full list.",
+      "start": 43.147,
+      "end": 45.716
+    }
+  ],
+  "words": [
+    {
+      "text": "Anthropic",
+      "start": 0.35,
+      "end": 0.928,
+      "clause": 0
+    },
+    {
+      "text": "wants",
+      "start": 1.007,
+      "end": 1.351,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 1.398,
+      "end": 1.557,
+      "clause": 0
+    },
+    {
+      "text": "trillion-dollar",
+      "start": 1.578,
+      "end": 2.448,
+      "clause": 0
+    },
+    {
+      "text": "price",
+      "start": 2.567,
+      "end": 2.911,
+      "clause": 0
+    },
+    {
+      "text": "tag.",
+      "start": 2.958,
+      "end": 3.186,
+      "clause": 0
+    },
+    {
+      "text": "Your",
+      "start": 3.517,
+      "end": 3.803,
+      "clause": 1
+    },
+    {
+      "text": "Nasdaq",
+      "start": 3.843,
+      "end": 4.245,
+      "clause": 1
+    },
+    {
+      "text": "fund",
+      "start": 4.3,
+      "end": 4.587,
+      "clause": 1
+    },
+    {
+      "text": "could",
+      "start": 4.626,
+      "end": 4.97,
+      "clause": 1
+    },
+    {
+      "text": "own",
+      "start": 5.017,
+      "end": 5.245,
+      "clause": 1
+    },
+    {
+      "text": "it.",
+      "start": 5.276,
+      "end": 5.446,
+      "clause": 1
+    },
+    {
+      "text": "Nasdaq",
+      "start": 5.969,
+      "end": 6.372,
+      "clause": 2
+    },
+    {
+      "text": "can",
+      "start": 6.427,
+      "end": 6.655,
+      "clause": 2
+    },
+    {
+      "text": "add",
+      "start": 6.686,
+      "end": 6.913,
+      "clause": 2
+    },
+    {
+      "text": "it",
+      "start": 6.945,
+      "end": 7.114,
+      "clause": 2
+    },
+    {
+      "text": "fifteen",
+      "start": 7.337,
+      "end": 7.798,
+      "clause": 3
+    },
+    {
+      "text": "trading",
+      "start": 7.861,
+      "end": 8.323,
+      "clause": 3
+    },
+    {
+      "text": "days",
+      "start": 8.386,
+      "end": 8.672,
+      "clause": 3
+    },
+    {
+      "text": "after",
+      "start": 8.711,
+      "end": 9.055,
+      "clause": 3
+    },
+    {
+      "text": "listing.",
+      "start": 9.102,
+      "end": 9.564,
+      "clause": 3
+    },
+    {
+      "text": "Its",
+      "start": 10.227,
+      "end": 10.454,
+      "clause": 4
+    },
+    {
+      "text": "revenue",
+      "start": 10.485,
+      "end": 10.947,
+      "clause": 4
+    },
+    {
+      "text": "jumped",
+      "start": 11.01,
+      "end": 11.413,
+      "clause": 4
+    },
+    {
+      "text": "47%",
+      "start": 11.468,
+      "end": 11.637,
+      "clause": 4
+    },
+    {
+      "text": "last",
+      "start": 11.66,
+      "end": 11.946,
+      "clause": 4
+    },
+    {
+      "text": "quarter.",
+      "start": 11.985,
+      "end": 12.447,
+      "clause": 4
+    },
+    {
+      "text": "But",
+      "start": 12.91,
+      "end": 13.137,
+      "clause": 5
+    },
+    {
+      "text": "that's",
+      "start": 13.169,
+      "end": 13.513,
+      "clause": 5
+    },
+    {
+      "text": "down",
+      "start": 13.56,
+      "end": 13.846,
+      "clause": 5
+    },
+    {
+      "text": "from",
+      "start": 13.885,
+      "end": 14.172,
+      "clause": 5
+    },
+    {
+      "text": "a",
+      "start": 14.211,
+      "end": 14.369,
+      "clause": 5
+    },
+    {
+      "text": "hundred",
+      "start": 14.391,
+      "end": 14.852,
+      "clause": 5
+    },
+    {
+      "text": "and",
+      "start": 14.915,
+      "end": 15.143,
+      "clause": 5
+    },
+    {
+      "text": "forty-four",
+      "start": 15.174,
+      "end": 15.752,
+      "clause": 5
+    },
+    {
+      "text": "percent",
+      "start": 15.831,
+      "end": 16.292,
+      "clause": 5
+    },
+    {
+      "text": "the",
+      "start": 16.355,
+      "end": 16.583,
+      "clause": 5
+    },
+    {
+      "text": "quarter",
+      "start": 16.614,
+      "end": 17.075,
+      "clause": 5
+    },
+    {
+      "text": "before.",
+      "start": 17.138,
+      "end": 17.541,
+      "clause": 5
+    },
+    {
+      "text": "But",
+      "start": 18.296,
+      "end": 18.524,
+      "clause": 6
+    },
+    {
+      "text": "it",
+      "start": 18.555,
+      "end": 18.724,
+      "clause": 6
+    },
+    {
+      "text": "has",
+      "start": 18.747,
+      "end": 18.975,
+      "clause": 6
+    },
+    {
+      "text": "committed",
+      "start": 19.006,
+      "end": 19.584,
+      "clause": 6
+    },
+    {
+      "text": "about",
+      "start": 19.663,
+      "end": 20.008,
+      "clause": 6
+    },
+    {
+      "text": "nine",
+      "start": 20.055,
+      "end": 20.341,
+      "clause": 7
+    },
+    {
+      "text": "hundred",
+      "start": 20.38,
+      "end": 20.841,
+      "clause": 7
+    },
+    {
+      "text": "billion",
+      "start": 20.904,
+      "end": 21.365,
+      "clause": 7
+    },
+    {
+      "text": "dollars",
+      "start": 21.428,
+      "end": 21.89,
+      "clause": 7
+    },
+    {
+      "text": "to",
+      "start": 21.952,
+      "end": 22.122,
+      "clause": 7
+    },
+    {
+      "text": "computing,",
+      "start": 22.145,
+      "end": 22.829,
+      "clause": 7
+    },
+    {
+      "text": "spread",
+      "start": 23.172,
+      "end": 23.575,
+      "clause": 8
+    },
+    {
+      "text": "over",
+      "start": 23.63,
+      "end": 23.916,
+      "clause": 8
+    },
+    {
+      "text": "years,",
+      "start": 23.955,
+      "end": 24.405,
+      "clause": 8
+    },
+    {
+      "text": "almost",
+      "start": 24.767,
+      "end": 25.17,
+      "clause": 9
+    },
+    {
+      "text": "its",
+      "start": 25.225,
+      "end": 25.452,
+      "clause": 9
+    },
+    {
+      "text": "whole",
+      "start": 25.483,
+      "end": 25.828,
+      "clause": 9
+    },
+    {
+      "text": "price",
+      "start": 25.875,
+      "end": 26.22,
+      "clause": 9
+    },
+    {
+      "text": "tag.",
+      "start": 26.267,
+      "end": 26.494,
+      "clause": 9
+    },
+    {
+      "text": "So",
+      "start": 27.326,
+      "end": 27.495,
+      "clause": 10
+    },
+    {
+      "text": "its",
+      "start": 27.518,
+      "end": 27.746,
+      "clause": 10
+    },
+    {
+      "text": "filing",
+      "start": 27.777,
+      "end": 28.18,
+      "clause": 10
+    },
+    {
+      "text": "warns",
+      "start": 28.235,
+      "end": 28.58,
+      "clause": 10
+    },
+    {
+      "text": "that",
+      "start": 28.627,
+      "end": 28.913,
+      "clause": 10
+    },
+    {
+      "text": "rivals",
+      "start": 28.952,
+      "end": 29.355,
+      "clause": 11
+    },
+    {
+      "text": "could",
+      "start": 29.41,
+      "end": 29.754,
+      "clause": 11
+    },
+    {
+      "text": "build",
+      "start": 29.801,
+      "end": 30.146,
+      "clause": 11
+    },
+    {
+      "text": "faster,",
+      "start": 30.193,
+      "end": 30.701,
+      "clause": 11
+    },
+    {
+      "text": "that",
+      "start": 31.071,
+      "end": 31.357,
+      "clause": 12
+    },
+    {
+      "text": "its",
+      "start": 31.396,
+      "end": 31.624,
+      "clause": 12
+    },
+    {
+      "text": "AI",
+      "start": 31.655,
+      "end": 31.824,
+      "clause": 12
+    },
+    {
+      "text": "could",
+      "start": 31.847,
+      "end": 32.192,
+      "clause": 12
+    },
+    {
+      "text": "outpace",
+      "start": 32.239,
+      "end": 32.7,
+      "clause": 12
+    },
+    {
+      "text": "its",
+      "start": 32.763,
+      "end": 32.991,
+      "clause": 12
+    },
+    {
+      "text": "safety",
+      "start": 33.022,
+      "end": 33.425,
+      "clause": 12
+    },
+    {
+      "text": "measures,",
+      "start": 33.48,
+      "end": 34.105,
+      "clause": 12
+    },
+    {
+      "text": "and",
+      "start": 34.541,
+      "end": 34.768,
+      "clause": 13
+    },
+    {
+      "text": "of",
+      "start": 34.799,
+      "end": 34.969,
+      "clause": 13
+    },
+    {
+      "text": "existential",
+      "start": 34.992,
+      "end": 35.687,
+      "clause": 13
+    },
+    {
+      "text": "risks",
+      "start": 35.782,
+      "end": 36.126,
+      "clause": 13
+    },
+    {
+      "text": "to",
+      "start": 36.173,
+      "end": 36.343,
+      "clause": 13
+    },
+    {
+      "text": "humanity.",
+      "start": 36.366,
+      "end": 36.885,
+      "clause": 13
+    },
+    {
+      "text": "You",
+      "start": 37.706,
+      "end": 37.934,
+      "clause": 14
+    },
+    {
+      "text": "might",
+      "start": 37.965,
+      "end": 38.31,
+      "clause": 14
+    },
+    {
+      "text": "never",
+      "start": 38.357,
+      "end": 38.701,
+      "clause": 14
+    },
+    {
+      "text": "buy",
+      "start": 38.748,
+      "end": 38.976,
+      "clause": 14
+    },
+    {
+      "text": "one",
+      "start": 39.007,
+      "end": 39.235,
+      "clause": 14
+    },
+    {
+      "text": "A-N-T",
+      "start": 39.266,
+      "end": 39.494,
+      "clause": 14
+    },
+    {
+      "text": "share,",
+      "start": 39.525,
+      "end": 39.975,
+      "clause": 14
+    },
+    {
+      "text": "but",
+      "start": 40.337,
+      "end": 40.565,
+      "clause": 15
+    },
+    {
+      "text": "your",
+      "start": 40.596,
+      "end": 40.882,
+      "clause": 15
+    },
+    {
+      "text": "fund",
+      "start": 40.921,
+      "end": 41.207,
+      "clause": 15
+    },
+    {
+      "text": "could",
+      "start": 41.246,
+      "end": 41.591,
+      "clause": 15
+    },
+    {
+      "text": "own",
+      "start": 41.638,
+      "end": 41.866,
+      "clause": 15
+    },
+    {
+      "text": "it",
+      "start": 41.897,
+      "end": 42.066,
+      "clause": 15
+    },
+    {
+      "text": "anyway.",
+      "start": 42.089,
+      "end": 42.492,
+      "clause": 15
+    },
+    {
+      "text": "Comment",
+      "start": 43.147,
+      "end": 43.608,
+      "clause": 16
+    },
+    {
+      "text": "RISKS",
+      "start": 43.671,
+      "end": 44.016,
+      "clause": 16
+    },
+    {
+      "text": "for",
+      "start": 44.063,
+      "end": 44.291,
+      "clause": 16
+    },
+    {
+      "text": "the",
+      "start": 44.322,
+      "end": 44.55,
+      "clause": 16
+    },
+    {
+      "text": "filing's",
+      "start": 44.581,
+      "end": 45.042,
+      "clause": 16
+    },
+    {
+      "text": "full",
+      "start": 45.105,
+      "end": 45.391,
+      "clause": 16
+    },
+    {
+      "text": "list.",
+      "start": 45.43,
+      "end": 45.716,
+      "clause": 16
+    }
+  ]
+}
