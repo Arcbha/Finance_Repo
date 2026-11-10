@@ -21,4 +21,9 @@ Cuts at: 0.13s, 0.87s, 1.77s, 1.9s, 3.73s, 3.87s, 4.73s, 5.97s, 6.1s, 7.1s, 7.17
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Word-synced cutout pile-up** · 1.8-12s (every ~0.9s) · engine: CutoutStack/collage shot: 3-5 PNG tiles at mixed scales/rotations pop in over the 4-5 frames after the label word, hold ~0.9s, hard-cut out with the next label · T38 supports
+- **Label swaps in place, one hero word** · 0-11s · engine: one display-type prop (yellow, ~9% height, same x/y anchor) replaced on each cut so the eye never travels; stays under the speaker's chin · T29 supports
+- **Style-named imagery proves each term** · 1.8-10s · engine: asset query per beat, each tile graded in the style it names (data-driven look swap, not a filter on all) · T25 supports
+- **Static talking head, motion all in overlays** · 0-12s · engine: base plate held still (<=2%/s push), overlays carry the 2.8 events/s · V7-V9 supports
+- **Tile count escalates then collapses to CTA** · 8-12s (3 -> 5 tiles, then none) · engine: stack density as a ramp; final two beats strip tiles and show a quoted-word CTA with a pointing gesture · V11 new
+Fit: list/roundup hooks and "N things" chapters where each named term (a regime, an index, a filing type) needs an image proof in under 1s.

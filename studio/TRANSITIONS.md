@@ -32,27 +32,25 @@ Evidence: fits off the videos + sheets; ig-DfEBI1SFOQS has a motion/spec.md. Lea
 | camera-dive | .54,0,.44,1 | symmetric camera/zoom | .5-.9 |
 | heavy-stop | .65,0,.3,1 | big panels, hero; slow start, firm stop | .5-1.0 |
 | whip-wipe | .8,0,.2,1 | scene wipes, fast re-frames | .3-.6 |
-| particle-fire | .87,0,.13,1 | a dot/streak launched across the frame, expo in-out | .2-.3 |
+| launch-arc | .87,0,.13,1 | anything launched across the frame, expo in-out (curve only — a travelling dot/comet leader is a reference motif, off-limits) | .2-.3 |
 | gather-exit | .5,0,.8,.4 / fit .625,.2,.775,.675 | exits | .1-.5 |
-| slam-in | .32,0,.67,0 | accelerating push into a cut (frame fill) | .13-.3 |
-| splat-pop | .34,1.3,.64,1 | one impact word, 2 % overshoot | .1-.2 |
+| accel-push | .32,0,.67,0 | an accelerating push into a cut | .13-.3 |
+| impact-pop | .34,1.3,.64,1 | one impact element, 2 % overshoot | .1-.2 |
 | soft-s / fast-out / quick-out / chip-out | fitted in easing-library.json | generic in-out / out; chips .13-.17 | see json |
 [ig-DfEBI1SFOQS, ig-DfWHoQrDbSZ, x-sol-launch-1m, ig-DfbUZW6Cw1U and the auto fit over all 11]
 
-## Kinetic hook grammar (ig-DfEBI1SFOQS, ig-DdEjvN9OvjX, ig-Cygo_jHLKMa, ig-Dcs-MiOpO2V)
-- A single accent particle drives the hand-offs: it fires (`particle-fire`, 0.25 s), an impact lands (1-frame tint flash + `splat-pop` word with a 12-20 speck spray), it parks as a chip, then leads the next letters. One beat is 0.07-0.13 s steps, a 0.33 s read, then the exit. [ig-DfEBI1SFOQS]
-- Beat exit is an accelerating push (`slam-in` into frame fill + 1-frame flash/black) or a 0.13 s squash to a line; or a 3-frame glitch smear (slice, comb, resolve). Never a dissolve. [ig-DfEBI1SFOQS]
+## Hook timing grammar (measured from ig-DfEBI1SFOQS, ig-DdEjvN9OvjX, ig-Cygo_jHLKMa, ig-Dcs-MiOpO2V — timing only, never their moves)
+- A hook beat steps every 0.07-0.13 s, peaks once (`impact-pop` or a hard stop, ≤ 0.2 s), then holds a live read of 0.3-0.5 s; the next beat is led by whatever the design language makes the leader (light, focus, a hand, a scroll) — never a travelling dot/comet, a splat or a slam-and-flash (those are the references' own moves; studio/hook-registry.json). [ig-DfEBI1SFOQS]
+- Beat exits accelerate out (`accel-push`, 60-70 % of the entrance time) into the next scene; never a dissolve. [ig-DfEBI1SFOQS, ig-Cygo_jHLKMa]
 - Letter reveals trail 0.035-0.05 s per letter, 2-3 letters per frame, clip-from-bottom with `E.bez(.25,.1,.25,1)`. [ig-DfEBI1SFOQS]
 - Cut-cadence variant: a talking-head cut every ~1 s with a label + stacked asset collage popping in on the cut and no eased move at all; legal ONLY inside a kinetic beat, and each pop sits on a 0.3 s still. [ig-DdEjvN9OvjX]
 - Short reels (7-15 s) are 0.07-0.2 s chip moves, median 0.15 s, mostly ease-out/ease-in, little in-out; hero stacks of decorative type slide on 0.4-0.9 s `heavy-stop` with a 0.6 s read. [ig-Dcs-MiOpO2V, ig-Cygo_jHLKMa, ig-DUkha9OjG4K, ig-DZCwPojB6lI]
-- Overshoot: now evidenced (`splat-pop`; 23 % of moves in ig-DZCwPojB6lI): still one hero/impact per beat, max one soft bounce. [ig-DfEBI1SFOQS, ig-DZCwPojB6lI]
-- Linear is real in these refs only for the slow hold-push (1.00 to 1.04 at ~5 %/s) and motion blur; 4-18 % of measured moves read linear, mostly cuts blurred by the 15 fps read. [ig-DfEBI1SFOQS]
+- Overshoot: now evidenced (`impact-pop`; 23 % of moves in ig-DZCwPojB6lI): still one hero/impact per beat, max one soft bounce. [ig-DfEBI1SFOQS, ig-DZCwPojB6lI]
 
 ## Entrance (word, chip, card, plate)
 - Curve `land` or `E.bez(.2,0,0,1)` (≈ expo-out). Duration 0.13 (word/blur-in) · 0.27 (card, scale .92→1) · up to 0.6 (hero). [ig-DfbUZW6Cw1U, ig-DfSrDF-Riau]
 - Text lines that replace each other: slide from +-100% of the line inside a mask, `E.bez(.25,.8,.25,1)`, 0.20-0.27 s, old row leaves upward over 0.2 s as the new one arrives (overlap, not stop-start). [ig-DfbUZW6Cw1U]
 - Clutter/asset pieces from off-frame edges: `E.bez(.24,.26,.18,1)`, 0.40-0.45 s, metronome stagger 0.33 s (or 0.06-0.1 s for kinetic stacks). [x-sol-launch-1m]
-- Add blur 12 px → 0 on 0.13 s with `E.bez(.5,1,.89,1)` for word arrival. [ig-DfSrDF-Riau]
 - Entrance never travels upward into place (AGENTS visual rule); enter from below the mask edge only inside a line mask.
 
 ## Exit
@@ -60,7 +58,6 @@ Evidence: fits off the videos + sheets; ig-DfEBI1SFOQS has a motion/spec.md. Lea
 
 ## Scene hand-off
 - Primary: overlap, not stop-then-start. Outgoing and incoming share >= 0.1 s; `E.bez(.4,0,.2,1)` (standard) for position/wipe, `E.bez(.54,0,.44,1)` for symmetrical in-out camera moves 0.5-0.9 s. [ig-DfSrDF-Riau, x-sol-launch-1m]
-- Ground change between very different scenes: a 1-frame silhouette/mask flash (colour inverse of the next ground), never a dissolve. [ig-DfSrDF-Riau]
 - Hold the departing statement >= 0.7 s still, then hand off on one frame with typography continuing (same face, x0.77 size, white→yellow subtitle). [x-sol-launch-1m]
 
 ## Snap (kinetic, deliberate cut)
@@ -78,7 +75,7 @@ Evidence: fits off the videos + sheets; ig-DfEBI1SFOQS has a motion/spec.md. Lea
 - `E.bez(.25,.1,.25,1)` for the arc 0.27 s, then `E.bez(.4,0,.2,1)` for the continuation, starting with 0 ms gap. [ig-DfSrDF-Riau]
 
 ## Overshoot
-- Allowed for one hero/badge/impact per reel: `splat-pop` .34,1.3,.64,1 over 0.13 s, or the icon hop (`E.bez(.2,0,.4,1)` up, `E.bez(.5,0,.8,.4)` down, 0.67 s) via E.eBack; max one soft bounce. [ig-DfEBI1SFOQS, x-sol-launch-1m]
+- Allowed for one hero/badge/impact per reel: `impact-pop` .34,1.3,.64,1 over 0.13 s, or the icon hop (`E.bez(.2,0,.4,1)` up, `E.bez(.5,0,.8,.4)` down, 0.67 s) via E.eBack; max one soft bounce. [ig-DfEBI1SFOQS, x-sol-launch-1m]
 
 ## Gates (easing-library.json)
 - linear share <= 15 %, cuts outside kinetic <= 3, duration CV >= 0.25 (refs 0.22-0.94), >= 2 curve classes, 60 % of moves within 0.08 of a library curve.

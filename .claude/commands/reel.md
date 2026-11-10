@@ -34,6 +34,8 @@ The visual mode builds and reviews the reel **section by section**. Section 1 = 
 - ✗ → send the failure lines verbatim to the **storyteller** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
 - Assets: if `engine/assets.py` reported failures in A, re-run it here. Wikimedia rate limits clear in minutes. If a failure persists after one retry, stop and name it (never substitute).
 
+**C0 — library check.** `python3 engine/reference_audit.py`. If it fails, run `/study` first (it fixes every stuck reference) — a reel never builds while references the editor sent are still unlearned.
+
 **C — colour, then shot list.** First run the **colorist** agent: "choose $1" (palette + grade → `color.md`, `color.json`). Then run the **director** agent (it builds with the colorist's tokens): "Phase B (visual) for $1" (assets.json + fetch first, then the shot list from the storyteller's AV table). It must end with a ✓ from `python3 engine/compile.py $1`. Script problems the critic finds go to the **storyteller**, visual ones to the director.
 
 **Versions (editor asks for N versions of a section):** one folder per version (`<slug>-a`, `-b`, …); the colorist and a director per version; each version gets a DIFFERENT design language (studio/HOOKS.md §0), display face, hero carrier and its own on-screen words; `hook_check` fails shared languages; run `python3 engine/hook_novelty.py --pair` on every pair of stills before rendering (siblings must be < 0.50). Never split versions only by moves and palette.

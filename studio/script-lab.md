@@ -169,3 +169,10 @@ One entry per editor reaction: the line, what they wanted, the rule it implies. 
   two-source benchmark series in prices.json, on the same basis as the hero (low vs low, close vs close), unspoken.
 - Critic: "independent tech analyst" was unsupported; he writes for InvestorPlace. Rule: a person's tag names the
   employer/outlet the sources give, and script, notes and screen say the same words.
+
+## 2026-11-10 · Script lessons from ig-Dfc59rPsETD (editor routed it "script"; learning only, never copying)
+- Promise + a NAMED method inside 5 s; repeat the name as a chapter anchor. For us: name the mechanism once ("the host-CPU deal") and keep it as the header the explainer returns to.
+- One pivot word ("Instead," / "But") per ~25 s flips the common belief to the real mechanism — our "but it picked AMD" is that turn; never two turns in a 30 s reel.
+- Weak-vs-strong pair with real numbers beats a definition (T20).
+- A re-hook is a claim about the viewer's current habit, not another fact.
+- CTA = one keyword + what they get, a gift not an ask; never a generic "follow".

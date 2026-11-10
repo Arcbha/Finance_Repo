@@ -109,9 +109,22 @@ def table(r):
     return "\n".join(out)
 
 
+def expand(cards):
+    """a carousel id (references/inbox/<id>/ with video slides) → <id>/NN per video slide, so learn never aborts on one (E-034)"""
+    out = []
+    for c in cards:
+        d = ROOT / "references/inbox" / c
+        if "/" not in c and d.is_dir():
+            out += [f"{c}/{p.stem}" for p in sorted(d.glob("*.mp4"))]
+        else:
+            out.append(c)
+    return out
+
+
 def learn(cards):
     refs, allm = [], []
-    for c in cards:
+    old = json.loads(LIB.read_text()) if LIB.exists() else {}
+    for c in expand(cards):
         r = analyse(ml.ref_video(c, ROOT))
         refs.append({"id": c, "summary": summary(r)})
         allm += [dict(m, ref=c) for m in r["moves"] if m.get("bez") and m["class"] not in ("cut", "continuous")]
@@ -131,6 +144,15 @@ def learn(cards):
         q = lambda f: ds[min(len(ds) - 1, int(f * (len(ds) - 1)))]
         curves.append({"bez": cl["bez"], "named": statistics.mode([x["named"] for x in ms]), "class": statistics.mode([x["class"] for x in ms]),
                        "dur": [round(q(.2), 2), round(q(.8), 2)], "count": len(ms), "refs": sorted({x["ref"] for x in ms})})
+    # keep what a learner added by hand (spec / hand-read curves) and every label, so a re-learn never wipes them (E-034)
+    for c in curves:
+        near = min((o for o in old.get("curves", []) if o.get("label")), key=lambda o: ml.curve_distance(c["bez"], o["bez"]), default=None)
+        if near is not None and ml.curve_distance(c["bez"], near["bez"]) <= 0.08:
+            c["label"] = near["label"]
+        c.setdefault("source", "auto-fit")
+    keep = [o for o in old.get("curves", []) if o.get("source") not in (None, "auto-fit", "auto fit", "fit")
+            and all(ml.curve_distance(o["bez"], c["bez"]) > 0.06 for c in curves)]
+    curves += keep
     alld = [m["dur"] for m in allm]
     lib = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "refs": refs, "curves": curves,
            "durations": {"median": round(statistics.median(alld), 3) if alld else None, "cv": round(statistics.pstdev(alld) / statistics.mean(alld), 2) if len(alld) > 1 else None},

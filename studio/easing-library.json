@@ -615,7 +615,7 @@
     1
    ],
    "named": "easeInOutExpo",
-   "label": "particle-fire",
+   "label": "launch-arc",
    "class": "ease-in-out",
    "dur": [
     0.2,
@@ -635,7 +635,7 @@
     0
    ],
    "named": "easeInCubic",
-   "label": "slam-in",
+   "label": "accel-push",
    "class": "ease-in",
    "dur": [
     0.13,
@@ -655,7 +655,7 @@
     1
    ],
    "named": "easeOutBack",
-   "label": "splat-pop",
+   "label": "impact-pop",
    "class": "overshoot",
    "dur": [
     0.1,
