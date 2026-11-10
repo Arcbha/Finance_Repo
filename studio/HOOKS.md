@@ -15,6 +15,17 @@ all Anton, all the same word list in the same order. N versions = N languages, N
 version picks its own on-screen words (company by 0.5 s and the whole figure stay). `engine/hook_check.py` fails a version that
 shares a sibling's language or uses one inside its 3-hook cooldown. The library expands the horizon; it never limits creativity.
 
+**Craft: real materials over defaults** (ref:ig-DfKaOBqjUr4, https://craftwork.design/skill, ideas only). (a) Type is a real
+face from engine/runtime/fonts chosen for the language, never a system fallback: check the face actually rendered in a still
+(a declared family with no loaded file falls back silently); emphasis is the same family's weight or italic, not a second family.
+(b) Marks, icons and objects are real files (logo, filing header, product photo, one icon set in one style for the whole reel);
+never a hand-drawn SVG stand-in or a div "screenshot" when the real thing can be sourced. (c) Harmony: every asset in a reel shares
+one medium (photo, 3D render, flat vector, line art), one mood, one palette with the colorist's accent, and holds its slot at
+its scale; mixing a clay render, a photo texture and doodles reads as random. (d) A visual with meaning: write "beat X says Y, so
+the visual is Z" before adding any 3D object, shader, glow or texture; deletion test: if the beat loses nothing without it, cut
+it. At most one live shader or 3D piece per frame. (e) Effects belong to a language: halftone, dither, ASCII, pixels are print/zine
+inks, not a finance reel's default polish.
+
 ## 1 · The stake (script, 0–2 s)
 Every reel answers one question the viewer already has about **their own money**. Write it before anything else:
 `STAKE: <what the viewer could gain, lose or miss> · QUESTION: <the one question the reel answers>`.

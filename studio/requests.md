@@ -19,6 +19,24 @@ Format:
 ```
 
 ## Open
+### 2026-11-10 · shot · GlslField (WebGL2 fragment shader driven by a t uniform)
+- Needed by: none yet (generative-data and object-film languages; ref ig-DfKaOBqjUr4 link MiniMax-AI/skills shader-dev)
+- Stand-in used: FieldFigure / InsideObject 2D-canvas painters
+- What it should do: full-frame or boxed `<canvas>` with `webgl2` (`preserveDrawingBuffer: true`), one fullscreen triangle, uniforms `uT` (seconds, from `window.render(t)`), `uR` (resolution), `uK` (beat progress 0-1), palette stops from the theme and a reel-local `.frag` file; draw synchronously inside `render(t)` then `gl.finish()`. Never rAF, never frame feedback (history breaks parallel/resumable renders). Integer hash (pcg) instead of `fract(sin())` so precision is stable across GPUs. Loop budget: march <= 128, volume <= 32, fbm <= 6 octaves. Compile errors surface as pageerror so render.py fails loudly.
+- Evidence: probe 2026-11-10 on this engine's Chromium (/opt/pw-browsers chromium-1243): WebGL2 available via ANGLE on SwiftShader (software); same t gave the same PNG hash 3/3; full 1080x1920 5-octave domain-warp + SDF disc = ~0.35 s/frame including the screenshot (no `--enable-unsafe-swiftshader` flag needed today; add it to launch() if a Chromium update drops the software fallback).
+
+### 2026-11-10 · shot · ThreeScene (persistent Three.js world, chapters as data)
+- Needed by: none yet (object-film; ref ig-DfKaOBqjUr4 link MengTo/Skills build-threejs-scroll-worlds)
+- Stand-in used: HeroObject / InsideObject (2D)
+- What it should do: vendor one pinned three.module.js (MIT) into engine/runtime/vendor (served locally, no CDN at render time); one WebGLRenderer (`preserveDrawingBuffer: true`, fixed pixelRatio 1) and one scene per shot run; a beat ledger in the shot list (camera position/target/fov, key/fill/rim, fog, focus objects) lerped by segment(t); `renderer.render()` called inside `window.render(t)`; no THREE.Clock, no AnimationMixer.update(dt) accumulation (set `mixer.setTime(t)` instead), no damping. glTF/textures load before `window.ready` resolves.
+- Evidence: 1 card (ig-DfKaOBqjUr4); feasibility follows from the GlslField probe (same WebGL2 path).
+
+### 2026-11-10 · engine · Glyph helpers: E.glyphPoints / E.glyphSDF
+- Needed by: none yet (generative-data "particles assemble the number", kinetic-type "SDF type")
+- Stand-in used: NumberStack / countUp
+- What it should do: `E.glyphPoints(text, font, n, seed)` rasterises real type from engine/runtime/fonts into an offscreen 2D canvas and returns n deterministic ink points (stable order by seed) for particles to land on; `E.glyphSDF(text, font, size)` returns a distance-field texture (distance transform of the same raster) for GlslField to fill, stroke, inflate or melt.
+- Evidence: 1 card (ig-DfKaOBqjUr4)
+
 ### 2026-11-10 · proposal (for the learner → PLAYBOOK) · Explainer-body diagram rules
 - Needed by: none yet (link-learned from ig-DfKaOBqjUr4: diagramdesign.dev / github.com/cathrynlavery/diagram-design, MIT; skills.wondel.ai refactoring-ui, MIT; not installed)
 - Proposed rules (evidence 1 card each; the learner decides wording, numbering and counts):

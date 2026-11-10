@@ -1,4 +1,4 @@
-FAIL · reference audit · 35 references · 1 stuck · queue 0 waiting, 0 failed
+PASS · reference audit · 35 references · 0 stuck · queue 0 waiting, 0 failed
 ✓ ig-De3FtvaIx4u           auto        learned · in COLOR.md, profiles
 ✓ ig-DeUeBaQiYEl           auto        learned · in PLAYBOOK.md, profiles
 ✓ ig-DfEBI1SFOQS           auto        learned · in COLOR.md, HOOKS.md, PACING.md, PLAYBOOK.md
@@ -33,4 +33,4 @@ FAIL · reference audit · 35 references · 1 stuck · queue 0 waiting, 0 failed
 ✓ ig-DfUO-0zuUTd           motion      learned · in design-languages.json, profiles
 ✓ ig-Dfc59rPsETD           script      learned · in design-languages.json, profiles, script-lab.md
 ✓ ig-DevFnZxlCQO           script      learned · in script-lab.md
-✗ ig-DfKaOBqjUr4           auto        not studied; its links were never followed (card has no ## Links); not learned by any store; not named anywhere the agents read
+✓ ig-DfKaOBqjUr4           auto        learned · in CAROUSEL.md, HOOKS.md
