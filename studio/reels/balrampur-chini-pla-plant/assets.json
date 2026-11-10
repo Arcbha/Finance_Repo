@@ -1,0 +1,14 @@
+{
+ "article": "http://chini.com/wp-content/uploads/2026/11/BCML_Press-release-dated-04.11.2026.pdf",
+ "logos": [],
+ "logo_files": [
+  {"file": "assets/logo-balrampur.png", "source": "http://chini.com/wp-content/uploads/2026/11/BCML_ResultPresentation_04112026.pdf", "how": "pdfimages: slide-header logo (1001x383) + soft mask -> RGBA, trimmed 816x189; Wikidata has no logo, the site PNG is 229 px"}
+ ],
+ "photos": [
+  {"id": "cane", "url": "https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?w=2400&q=85&fm=jpg", "cutout": false},
+  {"id": "sugarpour", "url": "https://images.unsplash.com/photo-1758738880333-287af488b5c8?w=2400&q=85&fm=jpg", "cutout": false}
+ ],
+ "rejected": [
+  {"id": "plant", "url": "https://chini.com/wp-content/uploads/2024/03/chini-factory.webp", "why": "1440x720, short side < 1200 (P4)"}
+ ]
+}

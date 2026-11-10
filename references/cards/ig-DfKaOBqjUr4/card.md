@@ -26,4 +26,11 @@ Light = mean luminance 0–100 · Busy = edge pixels (text/graphic density) · E
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · slide n (and timestamp for a video slide) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. For still slides read: the slide-1 hook, layout grid, type scale and weight, colour, the one data form, how slide n hands off to n+1, the last slide. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Cover: huge sans over graded photo** · slide 1 · engine: REQUEST none; `photo` slide with scrim, centre-stacked title (small script kicker, 3-line heavy sans ~190 px, script "Part 2"), corner micro-labels top-right and bottom · T26 supports
+- **One proof panel, one caption pill** · slides 2-11 · engine: `figure`/`compare` slide, title 56 px + grey 30 px subline top-centre, a framed screenshot mid, a single rounded link pill bottom-left; same grid on all ten · V10 supports
+- **Repeating grid makes a catalogue** · slides 2-11 · engine: fixed template, only the proof image and title change; position never shifts, so swipe reads as a flip-book · new
+- **Dark run then one colour spike** · slide 12 · engine: `statement` slide on full saturated orange (sole warm slide after 10 near-black ones, 11% light) as the offer break · new
+- **Quiet close: ask, then quote** · slides 13-14 · engine: `end` slide with a one-line ask ("Comment SKILLS", script accent) then a grey quote slide, 90% empty, ~60 px light type · V11 supports
+
+Fit: save-worthy 'N tools' list carousels and the end/CTA slide; cover treatment for a hook still. (Editor's note asks to connect Claude Code to the linked repos: not studier scope, flagged to caller.)
+

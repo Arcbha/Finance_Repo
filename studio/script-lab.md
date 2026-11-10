@@ -5,6 +5,13 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-10 · balrampur-chini-pla-plant v1 (storyteller, Phase A — section-first, no editor verdict yet)
+- A "returns in 1 year" headline depends on the start date: the source's "over 50%" is 7 Nov 2025 → 9 Nov 2026 (+52.2 %; last close on or before the same date a year back), while 10 Nov 2025 → 9 Nov 2026 is only +42.8 %. Reproduce the source's 3- and 6-month figures with the same rule to prove the window, then state the window in prices.json.
+- When the angle you'd reach for ("contrast") is inside the ledger cooldown, the same facts carry an advice-question: plot hook (company → what it is → the number → the stake word), the stock % as the re-hook, and the "is it priced in?" stake handed back as the CTA, not a "comment yes or no".
+- Don't put a rally next to a project with a causal word ("up 52% on plastic"): the source credits the plant, earnings, the dividend and an upgrade together. Juxtapose with "But" and let the viewer weigh it.
+- Milestone words: "commissioning" (H2 FY27) and "commercial operations" (Q4 FY27) are different. Q3 → Q4 is not a proven delay, so the voice says only "starts selling in early 2027". The company already sells imported PLA, so "sales only start" was wrong and became "the plant only starts selling".
+- Mechanics: script_check counts emphasis per break-delimited span, so two *…* in a hook sentence without a break fail. Drop the weaker one rather than add a break (each break costs ~0.2 s of the 3.5 s hook).
+
 ## 2026-11-10 · amd-google-epyc-rally v1 (storyteller, Phase A — hook-standard test, no editor verdict yet)
 - Hook written for kinetic type: two short spoken sentences whose impacts are ≤ 3 words each (AMD · YOUR · NASDAQ 100 FUND · JUMPED · +13.3%). The company is the first spoken word (0.35 s), and the viewer's money is the fourth. Under the estimate, "AMD is in your Nasdaq 100 fund" put the number at 4.0 s; the alias `{Nasdaq 100|Nasdaq}` (screen keeps "100", voice drops "hundred") moved it to 3.48 s. Budget for a ≤ 3.5 s hook: ~10 spoken words including the number.
 - The rejected contrast hook ("Google makes its own AI chips…") became the second frames as one sentence with the BUT inside it ("…, but it still picked AMD."). One clause per impact, and the re-hook lands at 5.2–9.1 s with no question line needed.

@@ -1,0 +1,185 @@
+{
+ "currency": "INR",
+ "note": "NSE: nsearchives.nseindia.com sec_bhavdata_full_<DDMMYYYY>.csv (BALRAMCHIN EQ CLOSE_PRICE) and content/indices/ind_close_all_<DDMMYYYY>.csv (Nifty 50 closing); Yahoo Finance chart API BALRAMCHIN.NS and ^NSEI (range 2y, interval 1d). Pulled 2026-11-10 ~18:35 UTC. Window = one calendar year to the last close, 9 Nov 2026 (no session on 10 Nov 2026: the NSE bhavcopy URL for 10-11-2026 serves the 9 Nov file and the index file 404s; Yahoo's last trade is 9 Nov). Start = the last close on or before 9 Nov 2025 = Fri 7 Nov 2025 (8-9 Nov 2025 were a weekend). Price return only (dividends not added). Every value below agrees exactly (0.00 %) on both sources.",
+ "series": {
+  "BALRAMCHIN": {
+   "display": "Balrampur Chini",
+   "exchange": "NSE",
+   "points": [
+    {
+     "date": "2025-11-07",
+     "close": 432.55
+    },
+    {
+     "date": "2026-05-08",
+     "close": 522.75
+    },
+    {
+     "date": "2026-08-07",
+     "close": 633.45
+    },
+    {
+     "date": "2026-11-06",
+     "close": 670.3
+    },
+    {
+     "date": "2026-11-09",
+     "close": 658.4
+    }
+   ],
+   "corporateActions": [
+    {
+     "date": "2026-11-11",
+     "type": "interim dividend ₹4/share (record date, after the window)"
+    }
+   ],
+   "lastTrade": "2026-11-09",
+   "traded": true
+  },
+  "NIFTY50": {
+   "display": "Nifty 50",
+   "benchmark": true,
+   "exchange": "NSE (index)",
+   "points": [
+    {
+     "date": "2025-11-07",
+     "close": 25492.3
+    },
+    {
+     "date": "2026-05-08",
+     "close": 24176.15
+    },
+    {
+     "date": "2026-08-07",
+     "close": 24570.65
+    },
+    {
+     "date": "2026-11-06",
+     "close": 25030.35
+    },
+    {
+     "date": "2026-11-09",
+     "close": 25044.65
+    }
+   ],
+   "lastTrade": "2026-11-09",
+   "traded": true
+  }
+ },
+ "checks": [
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-11-07",
+   "nse": 432.55,
+   "yahoo": 432.55
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-05-08",
+   "nse": 522.75,
+   "yahoo": 522.75
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-08-07",
+   "nse": 633.45,
+   "yahoo": 633.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-11-06",
+   "nse": 670.3,
+   "yahoo": 670.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-11-09",
+   "nse": 658.4,
+   "yahoo": 658.4
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-11-07",
+   "nse": 25492.3,
+   "yahoo": 25492.3
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-08",
+   "nse": 24176.15,
+   "yahoo": 24176.15
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-07",
+   "nse": 24570.65,
+   "yahoo": 24570.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-06",
+   "nse": 25030.35,
+   "yahoo": 25030.35
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-09",
+   "nse": 25044.65,
+   "yahoo": 25044.65
+  }
+ ],
+ "figures": {
+  "pla_capex_cr": {
+   "value": 3080,
+   "unit": "₹ crore",
+   "display": "₹3,080 Cr",
+   "basis": "gross capex of the 80,000 TPA PLA plant, revised Apr 2026 from ₹2,850 Cr",
+   "sources": [
+    "multibagg.ai 2026-11-05 'PLA structures reach 88% completion' (Q2 FY27 investor presentation): gross capex about Rs 3,080 crore",
+    "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
+    "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
+   ]
+  },
+  "pla_capex_prev_cr": {
+   "value": 2850,
+   "unit": "₹ crore",
+   "display": "₹2,850 Cr",
+   "basis": "the PLA capex estimate before the Apr 2026 revision (+₹230 Cr)",
+   "sources": [
+    "multibagg.ai 2026-05-15 Q4 FY26 (revised from INR 2,850 crore to INR 3,080 crore)",
+    "angelone.in 2026-05-11 'Balrampur Chini raises ₹450 crore…' (upward revision of ₹230 crore, nearly ₹3,100 crore)",
+    "theweek.in 2025-05-27 PTI: MoU with UP govt for PLA plant with Rs 2,850-cr investment"
+   ]
+  },
+  "pla_revenue_full_cr": {
+   "value": 2000,
+   "unit": "₹ crore a year",
+   "display": "₹2,000 Cr",
+   "basis": "company's expected annual revenue at full capacity (a projection, not sales)",
+   "sources": [
+    "multibagg.ai 2026-11-05 (projected full-capacity revenue about Rs 2,000 crore)",
+    "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
+   ]
+  },
+  "fy26_revenue_cr": {
+   "value": 6300,
+   "unit": "₹ crore",
+   "display": "₹6,300 Cr",
+   "basis": "FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr), said as 'about ₹6,300 crore'",
+   "sources": [
+    "freepressjournal.in 2026-05-17 PTI (total revenue around Rs 6,300 crore in FY26)",
+    "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
+   ]
+  },
+  "pla_rev_vs_fy26_pct": {
+   "value": 31.7,
+   "unit": "%",
+   "display": "≈ a third",
+   "basis": "computed 2,000 / 6,300 = 31.7 % (31.9 % on revenue from ops 6,271); said as 'about a third more'",
+   "sources": [
+    "computed from figures:pla_revenue_full_cr (2 sources)",
+    "computed from figures:fy26_revenue_cr (2 sources)"
+   ]
+  }
+ }
+}

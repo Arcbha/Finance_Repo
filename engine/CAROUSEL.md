@@ -51,6 +51,11 @@ From `ig-DfWHoQrDbSZ` (8 slides, 4:5: 6 video slides + 2 stills, "how to remove 
 - **The rules slide is a list a viewer can copy** — short imperative lines (≤ 7 words each), 4–6 of them. This is the save-worthy slide; put it two-thirds of the way through.
 - **The last slide is the ask in one line** (accent word on the action) over the finished result, not a logo wall. Ours: the end card's `line` + `cta`, with the payoff still visible.
 
+From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `references/cards/ig-DfKaOBqjUr4`; learn_for auto, tags: carousel, hook):
+- **A catalogue uses one frozen template**: title 56 px + grey subline top-centre, one framed proof mid, one link/source pill bottom-left, "swipe" bottom-right. Only the proof and title change, so the swipe reads as a flip-book; the cover is the only slide that breaks the grid.
+- **Cover = giant 3-line heavy sans centred over a graded photo**, small script kicker above and "Part 2" below, micro-labels in the corners.
+- **One colour spike inside a dark run** (slide 12 saturated orange among near-black slides), then a quiet 90%-empty close: ask in one line, then a quote slide. Use the spike for the offer/turn, once.
+
 ## Audit (audit.txt)
 Slide count 3–10 · opens on a cover · closes on the end card · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·

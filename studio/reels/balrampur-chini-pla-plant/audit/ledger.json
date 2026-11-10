@@ -1,0 +1,84 @@
+{
+ "pass": true,
+ "used": {
+  "director": {
+   "hook_leader": [
+    "gravity pour sugar grains rain from abov"
+   ],
+   "hook_impact": [
+    "melt and recast the sugar heap liquefies"
+   ],
+   "hook_ground": [
+    "molasses syrup darkness aubergine brown "
+   ],
+   "hook_exit": [
+    "drain and level plastic empties top down"
+   ],
+   "theme": [
+    "noir"
+   ],
+   "background": [
+    "molasses-deep"
+   ],
+   "caption_style": [
+    "caption-glaze"
+   ],
+   "signature": [
+    "MeltHook"
+   ],
+   "novelty": [
+    "sugar-melt-hook",
+    "molasses-deep",
+    "caption-glaze",
+    "level-vessel",
+    "drain-to-level"
+   ],
+   "broll_kinds": [
+    "full"
+   ],
+   "local_shots": [
+    "LevelRise",
+    "MeltHook",
+    "PlantBeat"
+   ]
+  },
+  "colorist": {
+   "accent_family": [
+    "pink"
+   ],
+   "accent": [
+    "#ff3d8b"
+   ],
+   "ground_family": [
+    "dark-neutral"
+   ],
+   "grade": [
+    "shadows warm · highlights warm · grain · vignette"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": [
+    "drain and level plastic empties top down"
+   ]
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "advice"
+   ],
+   "hook_open": [
+    "balrampur chini a"
+   ],
+   "cta": [
+    "is that bet already in the share price tell me below"
+   ],
+   "last_line": [
+    "so today this"
+   ]
+  }
+ },
+ "repeats": []
+}
