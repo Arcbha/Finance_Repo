@@ -45,6 +45,27 @@
    "motion": 0.467
   },
   {
+   "vs": "reel amd-google-epyc-rally__lidlift-rejected",
+   "total": 0.534,
+   "colour": 0.6,
+   "layout": 0.484,
+   "motion": 0.471
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__pinghook-rejected",
+   "total": 0.437,
+   "colour": 0.414,
+   "layout": 0.458,
+   "motion": 0.448
+  },
+  {
+   "vs": "reel amd-google-epyc-rally__gridcover-rejected",
+   "total": 0.337,
+   "colour": 0.156,
+   "layout": 0.505,
+   "motion": 0.428
+  },
+  {
    "vs": "ref ig-DEuXgyHgsCO",
    "total": 0.344,
    "colour": 0.14,
@@ -143,11 +164,25 @@
    "motion": 0.679
   },
   {
+   "vs": "ref ig-DfUO-0zuUTd",
+   "total": 0.505,
+   "colour": 0.468,
+   "layout": 0.522,
+   "motion": 0.569
+  },
+  {
    "vs": "ref ig-DfbUZW6Cw1U",
    "total": 0.524,
    "colour": 0.534,
    "layout": 0.474,
    "motion": 0.631
+  },
+  {
+   "vs": "ref ig-Dfc59rPsETD",
+   "total": 0.479,
+   "colour": 0.408,
+   "layout": 0.514,
+   "motion": 0.599
   },
   {
    "vs": "ref x-2110086295242625024",

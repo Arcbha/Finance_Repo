@@ -119,3 +119,10 @@ All closes agree to the cent across both sources (NDX 9 Nov: 27,907.62 on Nasdaq
 - Reel-local files: shots/zine.js (background `kraft-zine`, caption `scrap-strip`, stop-motion helpers), shots/TearHook.js, shots/CutArgument.js. Generated assets: assets/zine-kraft.jpg, zine-ink.jpg (teal riso flood), zine-news.jpg, zine-paper.jpg, cut-lisa.png and cut-sundar.png (hand-cut riso prints made from photo-lisa-su.jpg (amd.com press gallery) and photo-sundar-pichai.jpg (Wikimedia Commons); see assets/sources.json). Generator: a scratch script, deterministic (seeded); rembg isn't installed, so the silhouettes are hand-placed scissor polygons.
 - The CPU is a drawn paper chip, not a photo: the chip in Lisa Su's press photo can't be verified as an EPYC, so it is never presented as the CPU Google picked.
 - Rows 5–18 are still stand-ins (StatCard ×2 + EndBrand) until the editor signs off section 1. The old VitrineHook/GlassPick/room.js copies were moved out of this folder (they belong to the base version).
+
+### What this version learned from (traced 2026-11-10 by comparing the build with the cards; the director had not recorded it)
+Learned from: ig-DEuXgyHgsCO ig-DYSR3Q_oWuy ig-DdEjvN9OvjX ig-DdO_RRLsvZg · rules: T41 T42 T43 T45 T46 T36 HOOKS §0 HOOKS §6 · curves: easing-library (snap-land/land, heavy-stop/heavy)
+- ig-DEuXgyHgsCO (inspiration): one story object in front of a big word, and a flood that kills the word → here the object is Lisa Su's cut-out + the AMD scrap, and the word is REVEALED by a tear instead of swallowed by a flood.
+- ig-DYSR3Q_oWuy (inspiration + editor note "use logos or faces of CEOs"): CEO faces and logos as the objects → hand-cut riso prints of Lisa Su and Sundar Pichai, AMD/Google marks on taped scraps (not plates on a conveyor).
+- ig-DdEjvN9OvjX, ig-DdO_RRLsvZg (inspiration): pieces appear in 2-frame steps, hold, then fire → stop-motion on 2s with hand-pasting; their collage BURST was avoided (a rejected hook's family) and survives only as one ransom-note word, PICKED.
+- Not used: ig-DfUO-0zuUTd (arrived after this build).

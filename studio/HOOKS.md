@@ -80,6 +80,10 @@ director's reading copy. Add a row when a hook is accepted or rejected. The libr
 | amd-google-epyc-rally-a · CrucibleHook | rejected — "all three seem siblings" (kinetic-type, Anton) | macro snap out of a white-hot letter | JUMPED stands out of a molten pool, 3D depth grows | furnace hall, amber heat bloom | "+" opens as a glyph door | Anton cast as metal |
 | amd-google-epyc-rally-b · FoldoutHook | rejected — siblings | crease and accordion openings | pop-up rise off a paper sheet, ink wicks up | bone paper factsheet | ink soak-through | Anton die-cut paper |
 | amd-google-epyc-rally-c · BeltHook | rejected — siblings | conveyor belt and stickers | chiplet collage burst, spring off the belt | petrol server-hall fog | belt surge sideways | Anton behind the belt line |
+| amd-google-epyc-rally-c · TearHook | **accepted** (collage-zine) | scissor-cut pieces hand-pasted in stop-motion on 2s, tape in three poses | the riso sheet tears in four accelerating steps and rips away to uncover "jumped" | teal riso sheet on newsprint, kraft spread | page peel from the corner | DM Serif stake word, wide black Archivo on tape, Instrument Serif slips |
+| amd-google-epyc-rally-a · LidLift | rejected (object-film) — editor chose C | rack focus down a chip lid | lid lifts, figure etched on its underside | graphite product stage | reassembly orbit | small Space Grotesk markings |
+| amd-google-epyc-rally-b · PingHook | rejected (ui-world) — editor chose C | push notification + thumb tap | app row lifts, price steps once | daylight product studio, light app | app push navigation | JetBrains Mono + Inter |
+| amd-google-epyc-rally-d · GridCover | rejected (editorial-swiss) — editor chose C | column rules draw, one-column masks | cells snap open, digits roll | warm-black 12-col grid | regrid to a 2-column spread | Space Grotesk |
 | — | rejected openings | tile fall · WallPoster · split-flap board | | | | |
 
 **Never tried yet (grow toward these, invent past them):** liquid / ink in water · paper fold, cut and tear · stop-motion
@@ -99,7 +103,8 @@ and tiles only after. A second frame continues the hook's material or deliberate
 | Reel | Shot | What it does | Hand-in from the hook |
 | --- | --- | --- | --- |
 | nvidia-huang-nasdaq-rebound | GreenSlam | green field bursts from centre, a giant ▲ slams down, six up-ticks at uneven offsets, NASDAQ 100 chips snap; the −8.8 % folds into one red chip | cuts in on the hook's white flash |
-| amd-google-epyc-rally | GlassPick (awaiting sign-off) | GOOGLE, then PICKED; a TPU chip and glass panes, light bridge to the AMD case | a foreground glass shard wipes the lens |
+| amd-google-epyc-rally-c | CutArgument (accepted) | Sundar Pichai's riso cut-out, Google scrap and paper TPUs; the gutter is cut on "but", AMD's paper CPU slapped on, ransom-note PICKED, marker arrow, the hook's AMD scrap pasted onto the chip | the paste-up page peels off onto the kraft spread |
+| amd-google-epyc-rally | GlassPick (rejected with Vitrine) | GOOGLE, then PICKED; a TPU chip and glass panes, light bridge to the AMD case | a foreground glass shard wipes the lens |
 
 **Never tried yet:** the hook's object becomes the story's world (the shard is a window into the data centre) · a real
 photo of the story's place revealed through the hook's type · the camera pulls back to reveal the hook was inside a
