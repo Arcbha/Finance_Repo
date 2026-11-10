@@ -1,0 +1,33 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.2,
+ "declared": [
+  {
+   "text": "BALRAMPUR CHINI",
+   "purpose": "company"
+  },
+  {
+   "text": "NSE: BALRAMCHIN",
+   "purpose": "company"
+  },
+  {
+   "text": "SUGAR",
+   "purpose": "context"
+  },
+  {
+   "text": "₹3,080",
+   "purpose": "figure"
+  },
+  {
+   "text": "CRORE",
+   "purpose": "figure"
+  },
+  {
+   "text": "PLASTIC",
+   "purpose": "tension"
+  }
+ ],
+ "window_s": 5.0
+}

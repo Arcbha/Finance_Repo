@@ -1,0 +1,1440 @@
+{
+ "slug": "balrampur-chini-pla-plant",
+ "duration": 44.187,
+ "voiceEnd": 42.487,
+ "timingsSource": "estimate",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue",
+  "endField": "canvas"
+ },
+ "captionStyle": "play",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [
+  {
+   "kind": "step",
+   "at": 2.535,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 5.286,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 6.321,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 8.484,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 11.168,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 13.499,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 15.324,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 16.84,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 20.293,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 21.589,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 23.157,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 24.965,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 26.658,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 28.511,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 30.138,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 33.947,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 34.664,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 36.173,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 37.799,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 38.841,
+   "amt": 0,
+   "lvl": 0,
+   "dur": 0,
+   "ease": 0.45
+  },
+  {
+   "kind": "step",
+   "at": 40.139,
+   "amt": 0.015,
+   "lvl": 0.015,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 41.624,
+   "amt": 0.03,
+   "lvl": 0.03,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": [
+    14.15
+   ],
+   "out": 15.849,
+   "images": [
+    "assets/photo-sugarpour.jpg"
+   ],
+   "tone": "color",
+   "inEase": [
+    0.2,
+    0,
+    0,
+    1
+   ],
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "inDur": 0.27,
+   "outDur": 0.2
+  },
+  {
+   "kind": "full",
+   "at": [
+    32.993
+   ],
+   "out": 33.947,
+   "images": [
+    "assets/photo-cane.jpg"
+   ],
+   "tone": "color",
+   "inEase": [
+    0.2,
+    0,
+    0,
+    1
+   ],
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "inDur": 0.27,
+   "outDur": 0.2
+  }
+ ],
+ "localShots": [
+  "LevelRise",
+  "MeltHook",
+  "PlantBeat"
+ ],
+ "localFiles": [
+  "LevelRise",
+  "MeltHook",
+  "MolassesWorld",
+  "PlantBeat"
+ ],
+ "background": "molasses-deep",
+ "novelty": [
+  {
+   "id": "sugar-melt-hook",
+   "kind": "shot",
+   "what": "generative-data hook: grain-built company name, a poured sugar heap that becomes ₹3,080, then melts into a molten pink PLASTIC"
+  },
+  {
+   "id": "molasses-deep",
+   "kind": "background",
+   "what": "syrup-dark aubergine-brown world with a caramel glow and drifting syrup haze"
+  },
+  {
+   "id": "caption-glaze",
+   "kind": "caption",
+   "what": "words settle down like syrup; the feeling word is glazed pink while the plastic is hot, slate once the plant is cold"
+  },
+  {
+   "id": "level-vessel",
+   "kind": "shot",
+   "what": "the hook's pink level is caught in a vessel and surges by the stock's close ratio beside a slate Nifty tube, then sets and re-forms as the cold PLA plant"
+  },
+  {
+   "id": "drain-to-level",
+   "kind": "transition",
+   "what": "a word drains top-down out of its letterforms into a rising liquid level the next shot keeps"
+  }
+ ],
+ "signature": "MeltHook",
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "MeltHook",
+   "in": null,
+   "props": {
+    "company": "Balrampur Chini",
+    "ticker": "NSE: BALRAMCHIN",
+    "context": "SUGAR",
+    "figure": {
+     "value": 3080,
+     "unit": "₹ crore",
+     "display": "₹3,080 Cr",
+     "basis": "gross capex of the 80,000 TPA PLA plant, revised Apr 2026 from ₹2,850 Cr",
+     "sources": [
+      "multibagg.ai 2026-11-05 'PLA structures reach 88% completion' (Q2 FY27 investor presentation): gross capex about Rs 3,080 crore",
+      "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
+      "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
+     ]
+    },
+    "unit": "CRORE",
+    "stake": "PLASTIC",
+    "kinetic": true,
+    "aroll": true
+   },
+   "at": {
+    "in": 0.0,
+    "name": 0.35,
+    "chini": 1.007,
+    "sugar": 1.698,
+    "bet": 2.728,
+    "figure": 3.252,
+    "unit": 3.577,
+    "heat": 3.969,
+    "stake": 4.161
+   }
+  },
+  {
+   "type": "LevelRise",
+   "in": null,
+   "props": {
+    "stock": {
+     "symbol": "Balrampur Chini",
+     "first": 432.55,
+     "last": 658.4,
+     "firstDate": "2025-11-07",
+     "lastDate": "2026-11-09",
+     "pct": 52.2136,
+     "currency": "INR"
+    },
+    "bench": {
+     "symbol": "Nifty 50",
+     "first": 25492.3,
+     "last": 25044.65,
+     "firstDate": "2025-11-07",
+     "lastDate": "2026-11-09",
+     "pct": -1.756,
+     "currency": "INR"
+    },
+    "benchLabel": "NIFTY",
+    "span": "",
+    "verdict": "NOT RUNNING YET",
+    "logo": "assets/logo-balrampur.png",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
+   },
+   "at": {
+    "in": 5.286,
+    "up": 6.129,
+    "percent": 6.912,
+    "year": 7.809,
+    "bench": 8.019,
+    "but": 8.484,
+    "plant": 9.068,
+    "running": 9.785
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "PLA",
+    "tag": "MADE FROM SUGAR",
+    "aroll": true
+   },
+   "at": {
+    "in": 11.168,
+    "tag": 13.499
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "AT FULL CAPACITY",
+    "value": {
+     "value": 2000,
+     "unit": "₹ crore a year",
+     "display": "₹2,000 Cr",
+     "basis": "company's expected annual revenue at full capacity (a projection, not sales)",
+     "sources": [
+      "multibagg.ai 2026-11-05 (projected full-capacity revenue about Rs 2,000 crore)",
+      "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
+     ]
+    },
+    "tag": "COMPANY'S ESTIMATE",
+    "aroll": true,
+    "explain": true
+   },
+   "at": {
+    "in": 16.84,
+    "value": 20.293,
+    "tag": 20.693
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "LAST YEAR",
+    "value": {
+     "value": 6300,
+     "unit": "₹ crore",
+     "display": "₹6,300 Cr",
+     "basis": "FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr), said as 'about ₹6,300 crore'",
+     "sources": [
+      "freepressjournal.in 2026-05-17 PTI (total revenue around Rs 6,300 crore in FY26)",
+      "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
+     ]
+    },
+    "tag": "A THIRD MORE",
+    "aroll": true,
+    "explain": true
+   },
+   "at": {
+    "in": 21.589,
+    "value": 23.874,
+    "tag": 21.789
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "in": null,
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     72,
+     613,
+     48
+    ],
+    "tags": [
+     "4 NOV 2026",
+     "Q4 FY27"
+    ],
+    "source": "Balrampur Chini press release",
+    "imageW": 1940,
+    "imageH": 130,
+    "dark": false
+   },
+   "at": {
+    "in": 24.965,
+    "tags": [
+     27.375,
+     27.766
+    ],
+    "highlight": 26.658
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "PLANT COST",
+    "value": {
+     "value": 2850,
+     "unit": "₹ crore",
+     "display": "₹2,850 Cr",
+     "basis": "the PLA capex estimate before the Apr 2026 revision (+₹230 Cr)",
+     "sources": [
+      "multibagg.ai 2026-05-15 Q4 FY26 (revised from INR 2,850 crore to INR 3,080 crore)",
+      "angelone.in 2026-05-11 'Balrampur Chini raises ₹450 crore…' (upward revision of ₹230 crore, nearly ₹3,100 crore)",
+      "theweek.in 2025-05-27 PTI: MoU with UP govt for PLA plant with Rs 2,850-cr investment"
+     ]
+    },
+    "tone": "cold",
+    "aroll": true
+   },
+   "at": {
+    "in": 28.511,
+    "value": 31.951
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "SUGAR MILL",
+    "aroll": true
+   },
+   "at": {
+    "in": 33.947
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "STILL A BET",
+    "tone": "hot",
+    "aroll": true
+   },
+   "at": {
+    "in": 36.173
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "in": null,
+   "props": {
+    "heading": "IN THE PRICE?",
+    "aroll": true
+   },
+   "at": {
+    "in": 38.841
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": null,
+   "props": {},
+   "at": {
+    "in": 42.487
+   }
+  }
+ ],
+ "captions": [
+  {
+   "in": 0.35,
+   "text": "Balrampur Chini, a sugar mill,",
+   "words": [
+    {
+     "t": "Balrampur",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "Chini,",
+     "k": "",
+     "sp": true,
+     "at": 0.35
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 1.518
+    },
+    {
+     "t": "sugar",
+     "k": "",
+     "sp": true,
+     "at": 1.518
+    },
+    {
+     "t": "mill,",
+     "k": "",
+     "sp": false,
+     "at": 1.518
+    }
+   ],
+   "out": 2.535,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 2.535,
+   "text": "is betting ₹3,080",
+   "words": [
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 2.535
+    },
+    {
+     "t": "betting",
+     "k": "",
+     "sp": true,
+     "at": 2.535
+    },
+    {
+     "t": "₹3,080",
+     "k": "",
+     "sp": false,
+     "at": 2.535
+    }
+   ],
+   "out": 3.577,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 3.577,
+   "text": "Cr on *plastic.*",
+   "words": [
+    {
+     "t": "Cr",
+     "k": "",
+     "sp": true,
+     "at": 3.577
+    },
+    {
+     "t": "on",
+     "k": "",
+     "sp": true,
+     "at": 3.577
+    },
+    {
+     "t": "plastic.",
+     "k": "a",
+     "sp": false,
+     "at": 3.577
+    }
+   ],
+   "out": 5.286,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 5.286,
+   "text": "Its stock is *up*",
+   "words": [
+    {
+     "t": "Its",
+     "k": "",
+     "sp": true,
+     "at": 5.286
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": true,
+     "at": 5.286
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 5.936
+    },
+    {
+     "t": "up",
+     "k": "a",
+     "sp": false,
+     "at": 5.936
+    }
+   ],
+   "out": 6.321,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 6.321,
+   "text": "52% in a year.",
+   "words": [
+    {
+     "t": "52%",
+     "k": "",
+     "sp": true,
+     "at": 6.321
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 6.321
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 7.629
+    },
+    {
+     "t": "year.",
+     "k": "",
+     "sp": false,
+     "at": 7.629
+    }
+   ],
+   "out": 8.484,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 8.484,
+   "text": "But that plant",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 8.484
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 8.484
+    },
+    {
+     "t": "plant",
+     "k": "",
+     "sp": false,
+     "at": 8.484
+    }
+   ],
+   "out": 9.46,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 9.46,
+   "text": "isn't *running* yet.",
+   "words": [
+    {
+     "t": "isn't",
+     "k": "",
+     "sp": true,
+     "at": 9.46
+    },
+    {
+     "t": "running",
+     "k": "a",
+     "sp": true,
+     "at": 9.46
+    },
+    {
+     "t": "yet.",
+     "k": "",
+     "sp": false,
+     "at": 9.46
+    }
+   ],
+   "out": 11.168,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 11.168,
+   "text": "It's a plastic called PLA,",
+   "words": [
+    {
+     "t": "It's",
+     "k": "",
+     "sp": true,
+     "at": 11.168
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 11.168
+    },
+    {
+     "t": "plastic",
+     "k": "",
+     "sp": true,
+     "at": 11.168
+    },
+    {
+     "t": "called",
+     "k": "",
+     "sp": true,
+     "at": 12.131
+    },
+    {
+     "t": "PLA,",
+     "k": "",
+     "sp": false,
+     "at": 12.131
+    }
+   ],
+   "out": 13.499,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 13.499,
+   "text": "made from *sugar* the company",
+   "words": [
+    {
+     "t": "made",
+     "k": "",
+     "sp": true,
+     "at": 13.499
+    },
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 13.499
+    },
+    {
+     "t": "sugar",
+     "k": "a",
+     "sp": true,
+     "at": 13.499
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 14.541
+    },
+    {
+     "t": "company",
+     "k": "",
+     "sp": false,
+     "at": 14.541
+    }
+   ],
+   "out": 15.324,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 15.324,
+   "text": "already makes. At full capacity,",
+   "words": [
+    {
+     "t": "already",
+     "k": "",
+     "sp": true,
+     "at": 15.324
+    },
+    {
+     "t": "makes.",
+     "k": "",
+     "sp": false,
+     "at": 15.324
+    },
+    {
+     "t": "At",
+     "k": "",
+     "sp": true,
+     "at": 16.84
+    },
+    {
+     "t": "full",
+     "k": "",
+     "sp": true,
+     "at": 16.84
+    },
+    {
+     "t": "capacity,",
+     "k": "",
+     "sp": false,
+     "at": 16.84
+    }
+   ],
+   "out": 18.268,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 18.268,
+   "text": "the company expects about ₹2,000",
+   "words": [
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 18.268
+    },
+    {
+     "t": "company",
+     "k": "",
+     "sp": true,
+     "at": 18.268
+    },
+    {
+     "t": "expects",
+     "k": "",
+     "sp": true,
+     "at": 18.268
+    },
+    {
+     "t": "about",
+     "k": "",
+     "sp": true,
+     "at": 19.576
+    },
+    {
+     "t": "₹2,000",
+     "k": "",
+     "sp": false,
+     "at": 19.576
+    }
+   ],
+   "out": 20.293,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 20.293,
+   "text": "Cr a year,",
+   "words": [
+    {
+     "t": "Cr",
+     "k": "",
+     "sp": true,
+     "at": 20.293
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 20.293
+    },
+    {
+     "t": "year,",
+     "k": "",
+     "sp": false,
+     "at": 20.293
+    }
+   ],
+   "out": 21.609,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 21.609,
+   "text": "a *third* more than last",
+   "words": [
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 21.609
+    },
+    {
+     "t": "third",
+     "k": "a",
+     "sp": true,
+     "at": 21.609
+    },
+    {
+     "t": "more",
+     "k": "",
+     "sp": true,
+     "at": 21.609
+    },
+    {
+     "t": "than",
+     "k": "",
+     "sp": true,
+     "at": 22.506
+    },
+    {
+     "t": "last",
+     "k": "",
+     "sp": false,
+     "at": 22.506
+    }
+   ],
+   "out": 23.157,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 23.157,
+   "text": "year's ₹6,300 Cr.",
+   "words": [
+    {
+     "t": "year's",
+     "k": "",
+     "sp": true,
+     "at": 23.157
+    },
+    {
+     "t": "₹6,300",
+     "k": "",
+     "sp": true,
+     "at": 23.157
+    },
+    {
+     "t": "Cr.",
+     "k": "",
+     "sp": false,
+     "at": 23.157
+    }
+   ],
+   "out": 24.965,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 24.965,
+   "text": "But the plant only starts",
+   "words": [
+    {
+     "t": "But",
+     "k": "",
+     "sp": true,
+     "at": 24.965
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 24.965
+    },
+    {
+     "t": "plant",
+     "k": "",
+     "sp": true,
+     "at": 24.965
+    },
+    {
+     "t": "only",
+     "k": "",
+     "sp": true,
+     "at": 25.875
+    },
+    {
+     "t": "starts",
+     "k": "",
+     "sp": false,
+     "at": 25.875
+    }
+   ],
+   "out": 26.658,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 26.658,
+   "text": "selling in *early* 2027,",
+   "words": [
+    {
+     "t": "selling",
+     "k": "",
+     "sp": true,
+     "at": 26.658
+    },
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 26.658
+    },
+    {
+     "t": "early",
+     "k": "a",
+     "sp": true,
+     "at": 27.375
+    },
+    {
+     "t": "2027,",
+     "k": "",
+     "sp": false,
+     "at": 27.375
+    }
+   ],
+   "out": 28.511,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 28.511,
+   "text": "and the bill has already",
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 28.511
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 28.511
+    },
+    {
+     "t": "bill",
+     "k": "",
+     "sp": true,
+     "at": 28.511
+    },
+    {
+     "t": "has",
+     "k": "",
+     "sp": true,
+     "at": 29.354
+    },
+    {
+     "t": "already",
+     "k": "",
+     "sp": false,
+     "at": 29.354
+    }
+   ],
+   "out": 30.138,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 30.138,
+   "text": "gone up once,",
+   "words": [
+    {
+     "t": "gone",
+     "k": "",
+     "sp": true,
+     "at": 30.138
+    },
+    {
+     "t": "up",
+     "k": "",
+     "sp": true,
+     "at": 30.138
+    },
+    {
+     "t": "once,",
+     "k": "",
+     "sp": false,
+     "at": 30.138
+    }
+   ],
+   "out": 31.301,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 31.301,
+   "text": "from ₹2,850 Cr. So today,",
+   "words": [
+    {
+     "t": "from",
+     "k": "",
+     "sp": true,
+     "at": 31.301
+    },
+    {
+     "t": "₹2,850",
+     "k": "",
+     "sp": true,
+     "at": 31.301
+    },
+    {
+     "t": "Cr.",
+     "k": "",
+     "sp": false,
+     "at": 31.301
+    },
+    {
+     "t": "So",
+     "k": "",
+     "sp": true,
+     "at": 32.993
+    },
+    {
+     "t": "today,",
+     "k": "",
+     "sp": false,
+     "at": 32.993
+    }
+   ],
+   "out": 33.947,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 33.947,
+   "text": "this stock",
+   "words": [
+    {
+     "t": "this",
+     "k": "",
+     "sp": true,
+     "at": 33.947
+    },
+    {
+     "t": "stock",
+     "k": "",
+     "sp": false,
+     "at": 33.947
+    }
+   ],
+   "out": 34.664,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 34.664,
+   "text": "is a *sugar* mill,",
+   "words": [
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 34.664
+    },
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 34.664
+    },
+    {
+     "t": "sugar",
+     "k": "a",
+     "sp": true,
+     "at": 35.036
+    },
+    {
+     "t": "mill,",
+     "k": "",
+     "sp": false,
+     "at": 35.036
+    }
+   ],
+   "out": 36.173,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 36.173,
+   "text": "and the plastic is still",
+   "words": [
+    {
+     "t": "and",
+     "k": "",
+     "sp": true,
+     "at": 36.173
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 36.173
+    },
+    {
+     "t": "plastic",
+     "k": "",
+     "sp": true,
+     "at": 36.173
+    },
+    {
+     "t": "is",
+     "k": "",
+     "sp": true,
+     "at": 37.215
+    },
+    {
+     "t": "still",
+     "k": "",
+     "sp": false,
+     "at": 37.215
+    }
+   ],
+   "out": 37.799,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 37.799,
+   "text": "a *bet.*",
+   "words": [
+    {
+     "t": "a",
+     "k": "",
+     "sp": true,
+     "at": 37.799
+    },
+    {
+     "t": "bet.",
+     "k": "a",
+     "sp": false,
+     "at": 37.799
+    }
+   ],
+   "out": 38.838,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 38.838,
+   "text": "Is that bet already",
+   "words": [
+    {
+     "t": "Is",
+     "k": "",
+     "sp": true,
+     "at": 38.838
+    },
+    {
+     "t": "that",
+     "k": "",
+     "sp": true,
+     "at": 38.838
+    },
+    {
+     "t": "bet",
+     "k": "",
+     "sp": true,
+     "at": 39.356
+    },
+    {
+     "t": "already",
+     "k": "",
+     "sp": false,
+     "at": 39.356
+    }
+   ],
+   "out": 40.139,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 40.139,
+   "text": "in the share price?",
+   "words": [
+    {
+     "t": "in",
+     "k": "",
+     "sp": true,
+     "at": 40.139
+    },
+    {
+     "t": "the",
+     "k": "",
+     "sp": true,
+     "at": 40.139
+    },
+    {
+     "t": "share",
+     "k": "",
+     "sp": true,
+     "at": 40.591
+    },
+    {
+     "t": "price?",
+     "k": "",
+     "sp": false,
+     "at": 40.591
+    }
+   ],
+   "out": 41.624,
+   "style": "caption-glaze"
+  },
+  {
+   "in": 41.624,
+   "text": "Tell me below.",
+   "words": [
+    {
+     "t": "Tell",
+     "k": "",
+     "sp": true,
+     "at": 41.624
+    },
+    {
+     "t": "me",
+     "k": "",
+     "sp": true,
+     "at": 41.624
+    },
+    {
+     "t": "below.",
+     "k": "",
+     "sp": false,
+     "at": 41.624
+    }
+   ],
+   "out": 42.887,
+   "style": "caption-glaze"
+  }
+ ]
+}

@@ -2,17 +2,45 @@
  "pass": true,
  "used": {
   "director": {
-   "hook_leader": [],
-   "hook_impact": [],
-   "hook_ground": [],
-   "hook_exit": [],
-   "theme": [],
-   "background": [],
-   "caption_style": [],
-   "signature": [],
-   "novelty": [],
-   "broll_kinds": [],
-   "local_shots": []
+   "hook_leader": [
+    "gravity pour sugar grains rain from abov"
+   ],
+   "hook_impact": [
+    "melt and recast the sugar heap liquefies"
+   ],
+   "hook_ground": [
+    "molasses syrup darkness aubergine brown "
+   ],
+   "hook_exit": [
+    "drain and level plastic empties top down"
+   ],
+   "theme": [
+    "noir"
+   ],
+   "background": [
+    "molasses-deep"
+   ],
+   "caption_style": [
+    "caption-glaze"
+   ],
+   "signature": [
+    "MeltHook"
+   ],
+   "novelty": [
+    "sugar-melt-hook",
+    "molasses-deep",
+    "caption-glaze",
+    "level-vessel",
+    "drain-to-level"
+   ],
+   "broll_kinds": [
+    "full"
+   ],
+   "local_shots": [
+    "LevelRise",
+    "MeltHook",
+    "PlantBeat"
+   ]
   },
   "colorist": {
    "accent_family": [
@@ -30,7 +58,9 @@
   },
   "transitioner": {
    "handoff_curve": [],
-   "hook_exit": []
+   "hook_exit": [
+    "drain and level plastic empties top down"
+   ]
   },
   "pacer": {
    "rhythm": []

@@ -118,3 +118,45 @@ Prices: every plotted close agrees exactly (0.00 %) on NSE and Yahoo; prices.jso
 - "made from sugar the company already makes": PLA is made from plant sugars, and the plant is reported as "fully integrated". The exact feedstock route (cane juice, sugar or molasses) isn't public in what we read.
 - The 52% sits next to the plant without a causal claim: the sources credit the plant, Q2 earnings, the dividend and the Elara upgrade together.
 - Window start 7 Nov 2025 (the last close on or before 9 Nov 2025), so the price window is one calendar year to the last close.
+
+---
+# Director — Phase B (visual), section 1 (2026-11-10)
+
+**Angle:** a sugar mill is literally melting its own sugar into plastic, and the stock already ran +52.2 % before the plant switches on.
+**Visual idea:** the material is the story: sugar grains build the name (Chini means sugar), a heap of them becomes the ₹3,080 bet, the heap melts into molten pink PLASTIC, the pink is caught in a vessel that rises with the stock, then it sets cold and re-forms as the plant that isn't running.
+**Signature moment:** MeltHook, the heap liquefying and flowing up into the glossy pink PLASTIC (4.0–4.2 s). Return owed at rows 14–15 (frame-0 composition: name over the heap, PLASTIC half-formed, "STILL A BET").
+
+Learned from: ig-DfKFK7RJdjl, ig-De3FtvaIx4u · rules: T43, T45, T46, T41, T42, T23, T29, T32, T37, T39, HOOKS §0, HOOKS §6, HOOKS §7, PACING rule 3/9/23, CAMERA law 1 · curves: easing-library
+- ig-DfKFK7RJdjl changed the second frames into the start of an A-roll spine: chapter chips down the vessel's edge, a host (the sugar cube) that drops to each new chapter on its motion/spec numbers (0.27 s drop `E.bez(.5,1,.89,1)` + 0.40 s settle `E.bez(.25,.1,.25,1)`, 0 cuts), and one picture that accumulates instead of being replaced (level → set block → plant).
+- ig-De3FtvaIx4u changed the light: one hue-locked glow on near-black that moves with the content (the caramel glow off the upper-left, the pink heat that rises under the heap and becomes the emissive PLASTIC), never a flat fill.
+- Curves (labels): fall = accel-push, settles = snap-land / whip-land / glide-settle, tags = line-slide, rule = quick-standard, level and morph = heavy-stop, exits = gather-exit, PLASTIC = the reel's one impact-pop.
+
+## Design language (HOOKS §0)
+**generative-data** (never used; outside the 3-hook cooldown of ui-world / editorial-swiss / collage-zine): the material resolves into the words. Display face Unbounded (from the language), Space Grotesk tags, Inter + Instrument Serif in captions. Hero carrier: the sugar itself (grains → heap → liquid).
+
+## Three hook concepts (moves {leader, impact, ground, exit, type})
+1. **Kept — MeltHook (generative-data).** leader: gravity pour, grains settle into the letterforms lowest first · impact: melt and recast, the heap liquefies and flows up into molten pink PLASTIC · ground: molasses syrup darkness, caramel glow, pink pool at the foot · exit: drain and level, PLASTIC empties top-down into a rising level · type: Unbounded cast in sugar crystal, then glossy moulded pink. Families: none registered in any slot (no travelling-light, splat, stamp, slam, flash, glass, tear, peel). From the never-tried list: liquid, morphing letterforms (material state change), grain assembly. Composition: flush-left L (name top-left, figure mid-left, heap lower-right), never the centred stack.
+2. Cane press (illustration): a hand-drawn cane crusher feeds a stalk between two rollers; the name is squeezed out as a ribbon, ₹3,080 is pressed out, PLASTIC is pulled from the mould. leader: hand-drawn line animation · impact: roller press squeeze · ground: drawn mill interior · exit: the ribbon reels off frame. Dropped: a press reads as the "stamp" family in the impact slot and needs a character-free drawing style we have no reference for.
+3. Crystal macro (cinematic-photo): a real macro of sugar crystals under raking light, BALRAMPUR CHINI as a Fraunces title, on "plastic" a PLA pellet photo is revealed through the word. leader: rack focus through the crystals · impact: glyph reveal of the pellet photo · exit: match cut crystal → pellet. Dropped: rack focus was LidLift's leader idea, the glyph reveal is CrucibleHook's exit family, and no ≥ 1200 px macro of white sugar was fetchable (Unsplash/Pexels pages blocked).
+
+## Section 1 shot plan (estimated clock)
+| window | shot | what lands (word → time) |
+|---|---|---|
+| 0–5.29 | MeltHook | frame 0 BALRAMPUR already built of grains (push-in from frame 0) · CHINI on "Chini" 1.01 · NSE: BALRAMCHIN 1.15 · pour builds the heap + SUGAR on "sugar" 1.70 · SUGAR crumbles on "betting" 2.73 · heap grains fly up and ₹3,080 lands whole on "3,080" 3.25 · CRORE 3.58 · heat rises under the heap 3.58–4.0 · liquefies 3.95 · PLASTIC sets whole on "plastic" 4.16 (impact-pop) + pink rule under ₹3,080 · hold 0.6 s · PLASTIC drains into a rising level 4.82–5.29 |
+| 5.29–11.17 | LevelRise | walls rise out of the level, the spill drains · spine + chips, cube drops 01 → 02 · +52.2 % lands whole on "up" 6.13, level surges by 658.40/432.55 · slate Nifty tube on "percent" 6.91, dips by its own ratio on "year" 7.81 · NIFTY −1.8 % chip 8.02 · "But" 8.48: surface freezes, pink drains to slate (the one hue swap), cube drops 02 → 03 · set block re-forms as the plant 8.74–9.45 · company nameplate on "plant" 9.07, windows at uneven offsets · NOT RUNNING YET on "running" 9.79 · frost crystals collect on the cold roofline (live hold) |
+"1 YEAR" tag dropped: the caption says "in a year" at the same moment (T29 no echo); 52% is dropped from the caption while +52.2 % is on screen (V10), and "in a" lands together.
+
+## Asset list (section 1) — ≥ 1 per 3.5 s, a new one ≤ 5 s apart
+0.0 sugar-grains · 0.0 name-crystal · 1.0 chini-crystal · 1.7 heap (grains) + sugar-word · 3.25 figure-crystal · 4.0 molten-plastic · 4.16 plastic-word + bet-rule · 5.29 stock-vessel + chapter-spine + chapter-1..3 + sugar-cube · 6.13 gain-figure · 6.91 Nifty tube · 8.02 nifty-chip · 9.07 logo-plate (real company mark) + plant-windows · 9.79 verdict-cold. Repeatable asset: the sugar crystal → returns as the heap, the figure, the cube (cream → pink → slate) and the frost on the dead plant.
+
+## Real assets (sources)
+- logo-balrampur.png: the company's result presentation, 4 Nov 2026 (http://chini.com/wp-content/uploads/2026/11/BCML_ResultPresentation_04112026.pdf), slide-header logo + soft mask extracted with pdfimages (1001×383 → trimmed 816×189). Wikidata has no logo; the site PNG is 229 px.
+- headline.png (HeadlineProof, primary document): the company's press release, 4 Nov 2026 (http://chini.com/wp-content/uploads/2026/11/BCML_Press-release-dated-04.11.2026.pdf), page 2: "We expect the plant to commence commercial operations in Q4FY27." (highlight on that line).
+- photo-sugarpour.jpg: https://images.unsplash.com/photo-1758738880333-287af488b5c8 (sugar poured from a spoon, 2400×1350) — B-roll row 6.
+- photo-cane.jpg: https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e (sugarcane field, 2400×1537) — B-roll row 13.
+- Rejected: the company's own plant photos (chini.com chini-factory.webp 1440×720; presentation banners 2000×665) fail the 1200 px short-side floor (P4). Both photos checked upright on assets/contact.jpg.
+
+## Owed after section 1 sign-off (rows 5–17 are compiling stand-ins: PlantBeat, HeadlineProof, two full B-roll beats, EndBrand)
+- B-roll share is ~7 % (2 photos); needs 20–28 % (or the 8 % explainer floor) with ≤ 4 photos.
+- Signature return at rows 14–15 (MeltHook reprise: name over the heap, PLASTIC hovering half-formed, STILL A BET); the spine + host must continue across rows 5–15 and fold into the recap.
+- theme "noir" is the engine's base only (ember is inside its 2-reel cooldown); every reel-local shot paints with color.json tokens. EndBrand/HeadlineProof stand-ins still use the noir lime.

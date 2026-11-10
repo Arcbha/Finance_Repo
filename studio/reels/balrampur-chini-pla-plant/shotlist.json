@@ -1,0 +1,307 @@
+{
+ "slug": "balrampur-chini-pla-plant",
+ "theme": "noir",
+ "camera": "v2",
+ "background": "molasses-deep",
+ "signature": "MeltHook",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "rotation": [
+   "caption-glaze"
+  ]
+ },
+ "opener": {
+  "design_language": "generative-data",
+  "name": "MeltHook",
+  "company": [
+   "Balrampur Chini",
+   "BALRAMCHIN"
+  ],
+  "texts": [
+   {
+    "text": "BALRAMPUR CHINI",
+    "purpose": "company"
+   },
+   {
+    "text": "NSE: BALRAMCHIN",
+    "purpose": "company"
+   },
+   {
+    "text": "SUGAR",
+    "purpose": "context"
+   },
+   {
+    "text": "₹3,080",
+    "purpose": "figure"
+   },
+   {
+    "text": "CRORE",
+    "purpose": "figure"
+   },
+   {
+    "text": "PLASTIC",
+    "purpose": "tension"
+   }
+  ],
+  "moves": {
+   "leader": "gravity pour: sugar grains rain from above and settle inside each word's letterforms, lowest grains first, so every word fills like a mould; nothing travels to a word, it accumulates",
+   "impact": "melt and recast: the sugar heap liquefies under heat, slumps, and flows up into one glossy hot-pink molten word PLASTIC that sets whole on the stake word",
+   "ground": "molasses syrup darkness, aubergine-brown with a caramel glow off the upper-left edge, slow syrup haze, true black corners; a pink pool forms at the foot",
+   "exit": "drain and level: PLASTIC empties top-down out of its letterforms into a rising pink level that becomes the vessel the stock rises in",
+   "type": "Unbounded wide geometric caps cast in sugar crystal, then in glossy injection-moulded pink",
+   "layout": "flush-left asymmetric: company top-left, figure mid-left, heap lower-right, PLASTIC across the foot; never the centred stack"
+  }
+ },
+ "novelty": [
+  {
+   "id": "sugar-melt-hook",
+   "kind": "shot",
+   "what": "generative-data hook: grain-built company name, a poured sugar heap that becomes ₹3,080, then melts into a molten pink PLASTIC"
+  },
+  {
+   "id": "molasses-deep",
+   "kind": "background",
+   "what": "syrup-dark aubergine-brown world with a caramel glow and drifting syrup haze"
+  },
+  {
+   "id": "caption-glaze",
+   "kind": "caption",
+   "what": "words settle down like syrup; the feeling word is glazed pink while the plastic is hot, slate once the plant is cold"
+  },
+  {
+   "id": "level-vessel",
+   "kind": "shot",
+   "what": "the hook's pink level is caught in a vessel and surges by the stock's close ratio beside a slate Nifty tube, then sets and re-forms as the cold PLA plant"
+  },
+  {
+   "id": "drain-to-level",
+   "kind": "transition",
+   "what": "a word drains top-down out of its letterforms into a rising liquid level the next shot keeps"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfKFK7RJdjl",
+   "ref": [
+    10.93,
+    11.67
+   ],
+   "reel": "LevelRise",
+   "what": "chapter hand-off: host cube drops to the next chip in 0.27 s (E.bez(.5,1,.89,1)) and settles over 0.40 s (E.bez(.25,.1,.25,1)), old content exits ease-in, 0 cuts"
+  }
+ ],
+ "broll": [
+  {
+   "kind": "full",
+   "at": "word:sugar#2",
+   "out": "word:makes",
+   "images": [
+    "assets/photo-sugarpour.jpg"
+   ],
+   "tone": "color",
+   "inEase": [
+    0.2,
+    0,
+    0,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
+  },
+  {
+   "kind": "full",
+   "at": "word:So",
+   "out": "word:this",
+   "images": [
+    "assets/photo-cane.jpg"
+   ],
+   "tone": "color",
+   "inEase": [
+    0.2,
+    0,
+    0,
+    1
+   ],
+   "inDur": 0.27,
+   "outEase": [
+    0.5,
+    0,
+    0.8,
+    0.4
+   ],
+   "outDur": 0.2
+  }
+ ],
+ "shots": [
+  {
+   "type": "MeltHook",
+   "props": {
+    "company": "Balrampur Chini",
+    "ticker": "NSE: BALRAMCHIN",
+    "context": "SUGAR",
+    "figure": "figures:pla_capex_cr",
+    "unit": "CRORE",
+    "stake": "PLASTIC",
+    "kinetic": true,
+    "aroll": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "name": "word:Balrampur",
+    "chini": "word:Chini",
+    "sugar": "word:sugar",
+    "bet": "word:betting",
+    "figure": "word:3,080",
+    "unit": "word:crore",
+    "heat": "word:on",
+    "stake": "word:plastic"
+   }
+  },
+  {
+   "type": "LevelRise",
+   "props": {
+    "stock": "prices:BALRAMCHIN",
+    "bench": "prices:NIFTY50",
+    "benchLabel": "NIFTY",
+    "span": "",
+    "verdict": "NOT RUNNING YET",
+    "logo": "assets/logo-balrampur.png",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:Its",
+    "up": "word:up",
+    "percent": "word:percent",
+    "year": "word:year",
+    "bench": "word:year+0.21",
+    "but": "word:But",
+    "plant": "word:plant",
+    "running": "word:running"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "PLA",
+    "tag": "MADE FROM SUGAR",
+    "aroll": true
+   },
+   "anchors": {
+    "in": "word:It's",
+    "tag": "word:made"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "AT FULL CAPACITY",
+    "value": "figures:pla_revenue_full_cr",
+    "tag": "COMPANY'S ESTIMATE",
+    "aroll": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:At",
+    "value": "word:crore",
+    "tag": "word:crore+0.4"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "LAST YEAR",
+    "value": "figures:fy26_revenue_cr",
+    "tag": "A THIRD MORE",
+    "aroll": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:third-0.2",
+    "value": "word:crore",
+    "tag": "word:third"
+   }
+  },
+  {
+   "type": "HeadlineProof",
+   "props": {
+    "image": "assets/headline.png",
+    "highlight": [
+     48,
+     72,
+     613,
+     48
+    ],
+    "tags": [
+     "4 NOV 2026",
+     "Q4 FY27"
+    ],
+    "source": "Balrampur Chini press release"
+   },
+   "anchors": {
+    "in": "word:But",
+    "tags": "words:early,2027",
+    "highlight": "word:selling"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "PLANT COST",
+    "value": "figures:pla_capex_prev_cr",
+    "tone": "cold",
+    "aroll": true
+   },
+   "anchors": {
+    "in": "word:and",
+    "value": "word:crore"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "SUGAR MILL",
+    "aroll": true
+   },
+   "anchors": {
+    "in": "word:this"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "STILL A BET",
+    "tone": "hot",
+    "aroll": true
+   },
+   "anchors": {
+    "in": "word:and"
+   }
+  },
+  {
+   "type": "PlantBeat",
+   "props": {
+    "heading": "IN THE PRICE?",
+    "aroll": true
+   },
+   "anchors": {
+    "in": "word:that-0.19"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "anchors": {
+    "in": "end:below"
+   }
+  }
+ ]
+}
