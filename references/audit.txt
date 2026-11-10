@@ -1,4 +1,4 @@
-PASS · reference audit · 33 references · 0 stuck · queue 0 waiting, 0 failed
+FAIL · reference audit · 34 references · 1 stuck · queue 0 waiting, 0 failed
 ✓ ig-De3FtvaIx4u           auto        learned · in COLOR.md, profiles
 ✓ ig-DeUeBaQiYEl           auto        learned · in PLAYBOOK.md, profiles
 ✓ ig-DfEBI1SFOQS           auto        learned · in COLOR.md, HOOKS.md, PACING.md, PLAYBOOK.md
@@ -32,3 +32,4 @@ PASS · reference audit · 33 references · 0 stuck · queue 0 waiting, 0 failed
 ✓ ig-DdEjvN9OvjX           motion      learned · in PACING.md, TRANSITIONS.md, design-languages.json, profiles
 ✓ ig-DfUO-0zuUTd           motion      learned · in design-languages.json, profiles
 ✓ ig-Dfc59rPsETD           script      learned · in design-languages.json, profiles, script-lab.md
+✗ ig-DevFnZxlCQO           script      not studied
