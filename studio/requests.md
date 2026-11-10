@@ -5,6 +5,12 @@ One entry per request. Newest first. Close an entry by moving it to **Done** wit
 
 Format:
 ```
+### 2026-11-10 · engine · gradient + glow grounds
+- Needed by: colorist/director (no reel yet)
+- Stand-in used: flat ReelCanvas-style canvas colour
+- What it should do: full-bleed two-stop soft gradient ground (hue from palette) and a radial glow blob ground whose centre can move per phrase (~0.4s).
+- Evidence: 2 (ig-DfTc6X5qyPJ, ig-De3FtvaIx4u)
+
 ### <date> · <object|shot|engine> · <name>
 - Needed by: <slug> (beat, spoken line)
 - Stand-in used: PhotoHero with <asset>

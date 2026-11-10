@@ -1,0 +1,175 @@
+{
+ "updated": "2026-11-10",
+ "refs": [
+  {
+   "id": "ig-DfTc6X5qyPJ",
+   "black_point": 1.2,
+   "white_point": 95.3,
+   "contrast": 94.1,
+   "darkness": 0.4,
+   "chroma": 10.6,
+   "mid_chroma": 30.5,
+   "accent_share": 0.041,
+   "neon_share": 0.004,
+   "temperature_b": 15.7,
+   "tint_a": 20.3,
+   "shadow_tint": [
+    3.3,
+    -0.3
+   ],
+   "highlight_tint": [
+    -2.8,
+    5.5
+   ],
+   "accent_families": [
+    {
+     "hue": 36,
+     "name": "red",
+     "share_of_accents": 0.91
+    },
+    {
+     "hue": 182,
+     "name": "teal",
+     "share_of_accents": 0.09
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#0e0d12",
+     "share": 0.39,
+     "L": 4
+    },
+    {
+     "hex": "#e0dfd7",
+     "share": 0.34,
+     "L": 89
+    },
+    {
+     "hex": "#aedfca",
+     "share": 0.1,
+     "L": 85
+    },
+    {
+     "hex": "#e2a7a0",
+     "share": 0.08,
+     "L": 74
+    }
+   ]
+  },
+  {
+   "id": "ig-De3FtvaIx4u",
+   "black_point": 0.0,
+   "white_point": 78.4,
+   "contrast": 78.4,
+   "darkness": 0.52,
+   "chroma": 13.8,
+   "mid_chroma": 39.4,
+   "accent_share": 0.102,
+   "neon_share": 0.034,
+   "temperature_b": 26.9,
+   "tint_a": 22.5,
+   "shadow_tint": [
+    3.6,
+    2.0
+   ],
+   "highlight_tint": [
+    -2.6,
+    1.4
+   ],
+   "accent_families": [
+    {
+     "hue": 48,
+     "name": "red",
+     "share_of_accents": 0.96
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#100f10",
+     "share": 0.47,
+     "L": 5
+    },
+    {
+     "hex": "#3a3333",
+     "share": 0.22,
+     "L": 22
+    },
+    {
+     "hex": "#553726",
+     "share": 0.16,
+     "L": 26
+    },
+    {
+     "hex": "#c24b26",
+     "share": 0.07,
+     "L": 48
+    }
+   ]
+  },
+  {
+   "id": "ig-DfEBI1SFOQS",
+   "black_point": 0.0,
+   "white_point": 79.6,
+   "contrast": 79.6,
+   "darkness": 0.79,
+   "chroma": 4.8,
+   "mid_chroma": 21.1,
+   "accent_share": 0.015,
+   "neon_share": 0.007,
+   "temperature_b": 12.3,
+   "tint_a": 7.2,
+   "shadow_tint": [
+    0.6,
+    0.4
+   ],
+   "highlight_tint": [
+    -7.3,
+    15.3
+   ],
+   "accent_families": [
+    {
+     "hue": 114,
+     "name": "lime",
+     "share_of_accents": 0.85
+    },
+    {
+     "hue": 266,
+     "name": "blue",
+     "share_of_accents": 0.13
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#030406",
+     "share": 0.72,
+     "L": 1
+    },
+    {
+     "hex": "#2d2924",
+     "share": 0.16,
+     "L": 17
+    },
+    {
+     "hex": "#ab8171",
+     "share": 0.07,
+     "L": 58
+    },
+    {
+     "hex": "#d0e4e1",
+     "share": 0.02,
+     "L": 89
+    }
+   ]
+  }
+ ],
+ "gates": {
+  "black_point_max": 3.6,
+  "contrast_min": 66.6,
+  "accent_families_max": 2,
+  "accent_share_range": [
+   0.007,
+   0.163
+  ],
+  "mid_chroma_min": 14.8
+ }
+}

@@ -157,6 +157,42 @@ def gates(m):
     return rows
 
 
+def hex_lab(h):
+    h = h.lstrip("#")
+    bgr = np.uint8([[[int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)]]])
+    L = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)[0, 0].astype(float)
+    return np.array([L[0] * 100 / 255, L[1] - 128, L[2] - 128])
+
+
+def de(a, b):
+    return float(np.linalg.norm(hex_lab(a) - hex_lab(b)))
+
+
+def palette_novelty(slug):
+    """the reel's chosen palette (color.json) vs the last 5 reels' and vs the references' palettes (editor 2026-11-10:
+    references set a direction to expand, never a boundary — and no copying, no repeats)"""
+    me_p = ROOT / "studio/reels" / slug / "color.json"
+    if not me_p.exists():
+        return [(True, "· Palette novelty · no color.json (the colorist hasn't chosen yet)")]
+    me = json.loads(me_p.read_text())
+    acc, gnd = me.get("accent"), (me.get("ground") or [None])[0]
+    rows, same, copy = [], [], []
+    others = sorted((q for q in ROOT.glob("studio/reels/*/color.json") if q.parent.name != slug), key=lambda q: q.stat().st_mtime, reverse=True)[:5]
+    for q in others:
+        o = json.loads(q.read_text())
+        oa, og = o.get("accent"), (o.get("ground") or [None])[0]
+        if acc and oa and de(acc, oa) < 15 and (not gnd or not og or de(gnd, og) < 10):
+            same.append(f"{q.parent.name} (accent ΔE {de(acc, oa):.0f})")
+    prof = json.loads(PROFILE.read_text()) if PROFILE.exists() else {}
+    for r in prof.get("refs", []):
+        sat = [p["hex"] for p in r.get("palette", []) if p.get("L", 0) > 25]
+        if acc and sat and min(de(acc, h) for h in sat) < 8:
+            copy.append(f"{r['id']} (accent ΔE {min(de(acc, h) for h in sat):.0f})")
+    rows.append((not same, f"{'✓' if not same else '✗'} Palette novelty · accent {acc} ground {gnd} · " + (("same palette as " + ", ".join(same)) if same else "differs from the last 5 reels") + " · want accent ΔE ≥ 15 or a new ground family"))
+    rows.append((not copy, f"{'✓' if not copy else '✗'} Not a reference's palette · " + (("too close to " + ", ".join(copy)) if copy else "extends the references, doesn't copy them") + " · want ΔE ≥ 8 from every reference colour"))
+    return rows
+
+
 def swatch(m, out):
     W, H = 1080, 260
     img = np.full((H, W, 3), 18, np.uint8)
@@ -217,7 +253,7 @@ def main():
     sys.path.insert(0, str(ROOT / "engine")); import motionlib as ml
     reel = ROOT / "studio/reels" / a.slug
     m = measure(ml.reel_video(a.slug, ROOT))
-    rows = gates(m)
+    rows = gates(m) + palette_novelty(a.slug)
     ok = all(g for g, _ in rows)
     txt = f"{'PASS' if ok else 'FAIL'} · colour · {a.slug}\n" + "\n".join(t for _, t in rows) + "\n"
     (reel / "audit").mkdir(exist_ok=True)

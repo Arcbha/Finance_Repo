@@ -1,6 +1,9 @@
 {
  "pass": true,
  "fails": [],
+ "warnings": [
+  "opener.moves not declared (leader/impact/ground/exit/type) — repeats can't be checked"
+ ],
  "company_on_screen_s": 0.0,
  "declared": [
   {

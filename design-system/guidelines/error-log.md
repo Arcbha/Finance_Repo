@@ -559,3 +559,13 @@ devices — never reused. The opener declares `opener.moves` {leader, impact, gr
 move that names a reference motif (studio/hook-motifs.json, one entry per studied hook reference) or repeats either of
 the last two reels' moves. Look: material and light (depth, light falloff, type tints, bloom, texture) — the colorist's
 grade sets the film look before the director builds.
+
+**Strengthened (2026-11-10, editor: "ensure this repeat of creativity doesn't come — strong fixes").** Three layers now:
+(1) `hook_check` requires `opener.moves` and compares MOVE FAMILIES (studio/hook-motifs.json `_families`: comet ≡ pulse ≡
+dot ≡ spark …) against every hook in studio/hook-registry.json (accepted AND rejected) and every hook reference's motifs;
+(2) `engine/hook_novelty.py <slug>` fingerprints the rendered hook (lit-pixel colour, edge layout, rhythm autocorrelation,
+a small-saturated-moving-spot "neon dot" detector) and fails at similarity ≥ 0.60 to any registered hook or hook
+reference, or a leading dot once one has been used (calibrated: SplatHook↔LithoHook 0.63 = the editor's repeat pair;
+distinct pairs 0.43–0.55); `/reel` never shows the editor a hook that fails it; (3) the director writes 3 concepts and
+drops any that share a family with the registry before building. Accepted and rejected hooks are registered
+(`--register`), so a rejected idea can't return renamed.

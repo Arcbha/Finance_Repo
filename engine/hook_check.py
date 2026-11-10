@@ -81,8 +81,8 @@ def check(slug):
     # reference's signature motif (studio/hook-motifs.json). References teach grammar and timing, never motifs (AGENTS.md).
     warn = []
     moves = op.get("moves") or {}
-    if not moves:
-        warn.append("opener.moves not declared (leader/impact/ground/exit/type) — repeats can't be checked")
+    if not moves or not {"leader", "impact", "ground", "exit"} <= set(moves):
+        fails.append("opener.moves must declare leader, impact, ground and exit (+ type) — the repeat check needs them (E-027)")
     else:
         mtext = {k: norm(str(v)) for k, v in moves.items()}
         motifs = json.loads((ROOT / "studio/hook-motifs.json").read_text()) if (ROOT / "studio/hook-motifs.json").exists() else {}
@@ -101,6 +101,26 @@ def check(slug):
         same = [f"{k} = {name}'s" for name, om in others for k, v in mtext.items() if v and om.get(k) == v]
         if same:
             fails.append("hook move repeats a recent reel — " + ", ".join(same))
+        # families: renaming a move (comet → pulse) doesn't make it new. Compare by family against EVERY registered hook
+        # (studio/hook-registry.json, incl. rejected ones) in the same slot, and the leader/impact/ground slots against the
+        # families of every hook reference's motifs.
+        fam = {k: v for k, v in motifs.get("_families", {}).items() if not k.startswith("_")}
+        fam_of = lambda txt: {f for f, words in fam.items() for w in words if norm(w) in txt}
+        reg_p = ROOT / "studio/hook-registry.json"
+        reg = json.loads(reg_p.read_text()) if reg_p.exists() else {"hooks": []}
+        prior = [(h["slug"], {k: norm(str(v)) for k, v in (h.get("moves") or {}).items()}) for h in reg["hooks"] if not h["slug"].startswith(slug + "__") and h["slug"] != slug]
+        prior += [(name, om) for name, om in others if name not in {p[0] for p in prior}]
+        clash = []
+        for slot in ("leader", "impact", "ground", "exit"):
+            mine = fam_of(mtext.get(slot, ""))
+            for name, om in prior:
+                both = mine & fam_of(om.get(slot, ""))
+                if both:
+                    clash.append(f"{slot} '{sorted(both)[0]}' family = {name}")
+        ref_fams = {f for ref, ms in motifs.items() if not ref.startswith("_") for m in ms for f in fam_of(norm(m))}
+        clash += [f"{slot} '{f}' family = a hook reference's motif" for slot in ("leader", "impact", "ground") for f in fam_of(mtext.get(slot, "")) & ref_fams]
+        if clash:
+            fails.append("hook move family already used — " + "; ".join(sorted(set(clash))[:5]))
     res = {"pass": not fails, "fails": fails, "warnings": warn, "company_on_screen_s": seen_company, "declared": texts, "window_s": end}
     (reel / "audit").mkdir(exist_ok=True)
     (reel / "audit/hook.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")

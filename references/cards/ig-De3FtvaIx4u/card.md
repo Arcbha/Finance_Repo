@@ -21,4 +21,9 @@ Cuts at: 11.57s
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Mono-hue ember glow as the screen** · 0–11.9s · engine: REQUEST: radial blob ground (orange-red core on near-black, offset to the bottom edge) that shifts position per phrase in ~0.4s while hue stays fixed · F1 new
+- **Words and objects on one glow** · 0–2.0s · engine: HeroObject label centred over the glow; the glow centre follows the label (left 0.1s, middle 1.0s, hot core 2.0s) so type and light move together · F2 supports
+- **Camera-in-tunnel dive between slides** · 5.0–7.0s · engine: dive/InsideObject with the next UI card flying past the lens; scale 1.0 to ~1.4 over ~1s · V1–V6 supports
+- **Fast data tick as the closer** · 8.0–9.5s · engine: NumberStack countUp 7% to 98% in a pill, with motion-blurred streak and rainbow arcs as the one multi-hue moment · F8 supports
+- **Brand mark on a red dot to end** · 11.0–11.9s · engine: EndBrand on near-black with one small coloured core glow · F1 new
+Fit: a one-line hero object on dark ground; the glow-as-light device suits a product/result beat; lower-third caption is a proof-of-effort label, not for us.
