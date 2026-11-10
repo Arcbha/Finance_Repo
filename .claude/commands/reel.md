@@ -2,6 +2,8 @@
 description: Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. Voice comes later with "/reel <slug> voice".
 argument-hint: <slug> [full|voice]
 ---
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Studio reel **$1** (HTML engine; spec `golden/MOTION-SYSTEM.md`). You orchestrate: you run the agents and engine commands, and show the editor only what the gates need. Never write the script, the shot list or the critique yourself.
 
 Folder: `studio/reels/$1/`. Input: `news/inbox/$1/` (screenshots + `meta.json`). If it is missing, say so in one line and stop.
@@ -55,7 +57,7 @@ tokens: storyteller <k> · director <k> · builder <k> · critic <k> · pacer <k
 ```
 Send the preview if this client can, otherwise give the path. Write the token counts to `build/run.json` (`{"visual": {"tokens": {...}, "date": …}}`). Then `npm run save -- "reel $1: visual preview"`. Last line: `Visuals OK? Voice later: /reel $1 voice · or rate the visuals: /rate $1 "notes" not-published`.
 
-**Section 1 accepted by the editor** → `python3 engine/ledger.py record $1` (every agent's trail) and `python3 engine/hook_novelty.py $1 --register` (adds the hook's moves + fingerprint to studio/hook-registry.json so no later reel can repeat it). A hook the editor rejects is registered too, as `<slug>__<name>-rejected`, so it can't come back under a new name.
+**Section 1 accepted by the editor** → `python3 engine/ledger.py record $1` (every agent's trail) and `python3 engine/hook_novelty.py $1 --register` (adds the hook's moves + fingerprint to studio/hook-registry.json so no later reel can repeat it). A hook the editor rejects is registered too, as `<slug>__<name>-rejected`, so it can't come back under a new name. Then add the hook's row to `studio/HOOKS.md` §6 move library and the second frame's row to §7 (rejected hooks too, marked rejected with the editor's words).
 
 ## Voice mode — `/reel $1 voice` (only after the visuals are signed off)
 1. **Ask once.** "Paid ElevenLabs take for $1: ≈<chars> characters (alias right-hand sides counted). Go?" Wait. This is the only credit question; don't ask again in this run.

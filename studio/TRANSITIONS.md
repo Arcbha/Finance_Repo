@@ -1,5 +1,7 @@
 # TRANSITIONS: house vocabulary (learned from ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m, ig-DfWHoQrDbSZ)
 
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Curves are `E.bez(x1,y1,x2,y2)`; durations in seconds. Source of truth for numbers: `studio/easing-library.json`
 (spec.md fits outrank the automatic fit). Evidence is frame reads at 15 fps; the editor wants ease in-out, never robotic (T32).
 Note: the clip.mp4 files were LFS pointers when this was learned, so hand-off strips were not viewed; sheets + motion/spec.md only.

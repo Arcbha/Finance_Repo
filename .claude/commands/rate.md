@@ -2,6 +2,8 @@
 description: Studio — rate a reel; the learner writes the journal, updates PLAYBOOK evidence and promotes published reels to exemplars
 argument-hint: <slug> "notes" [published|not-published]
 ---
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Arguments: $ARGUMENTS. The first word is the slug. The quoted text is the editor's notes, kept verbatim. The last word is `published` or `not-published`; if it's missing, ask once ("Published? yes/no") and wait.
 
 `studio/reels/<slug>/` must exist with an `audit/style.json`. If not, say "audit first: /critique <slug>" and stop.

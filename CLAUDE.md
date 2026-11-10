@@ -9,6 +9,8 @@
 
 ## Start here (every new chat)
 
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Read `studio/STATE.md` first — current reels, standing decisions, open items. Rules and the editor's taste: `studio/PLAYBOOK.md` (P/T lines). Visual vocabulary: `studio/novelty.json`. End a working session with `/handoff` so the next chat inherits everything.
 
 ## Roadmap

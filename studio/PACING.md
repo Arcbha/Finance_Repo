@@ -1,4 +1,6 @@
 # PACING — house rules learned from references (updated 2026-11-09)
+
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s), D=ig-DfWHoQrDbSZ slides 03+08 (8 s UI demos, creator's good version; 13.8 hits/10 s, gap CV 0.73, 25 % still = end hold, contrast 3.9-4.0; their longest gap 1.9 s and still share are NOT adopted into the gates).
 
 ## The numbers to sit inside

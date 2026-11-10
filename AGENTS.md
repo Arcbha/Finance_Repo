@@ -108,6 +108,8 @@ Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule
 
 ## References — for learning taste, never for copying (editor, 2026-11-10)
 
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Every reference the editor shares — reels, carousels, images, hooks, motion, pacing, transitions, colour, type, sound — is
 **only for learning**. Agents study it to learn taste (the grammar, the timing, the relationships, the reasons it works)
 and then make **something of their own**, inspired by it, for this story. Never reuse a reference's words, layout,
