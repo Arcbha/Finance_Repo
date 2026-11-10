@@ -100,3 +100,6 @@ Two-sourced figures kept off screen (they would make a 4th proof beat; available
 - `python3 engine/script_check.py anthropic-ipo-trillion` → **✓ script passes** (voice 45.4 s estimate).
 - Earlier drafts:
   - v0 ran 62.5 s with section 1 ending at 13.2 s. It was cut to the current text; the first draft is in the scratchpad only, never shipped, so there is no script-v1.md.
+
+Script lessons applied: law 1 BUT/THEREFORE (3 BUT + 3 THEREFORE, no "and then") · law 2 rhythm (two short punches, one long builder on the risks line) · law 3 tone (a voice note to one friend: "your fund") · T21 hook names the subject and the stake in one listen · script-lab ig-Dfc59rPsETD one pivot word per turn ("But" ×2 at the proof → turn) · script-lab ig-Dfc59rPsETD re-hook as a claim about the viewer's habit ("You might never buy one ANT share") · script-lab ig-Dfc59rPsETD CTA = one keyword + a gift ("Comment RISKS for the filing's full list")
+(recorded by Claude Code from the script, 2026-11-10; the storyteller ran before this rule existed)
