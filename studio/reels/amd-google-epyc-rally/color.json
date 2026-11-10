@@ -1,0 +1,12 @@
+{
+  "theme": "noir",
+  "accent": "#35F5A0",
+  "accentHi": "#C9FFE6",
+  "accentDeep": "#0E9A68",
+  "counter": "#FF5A3C",
+  "ground": ["#10202A", "#0B0D10", "#070504"],
+  "type": "#E6F4F6",
+  "typeWarm": "#F5EADC",
+  "grade_vf": "eq=contrast=1.07:saturation=1.1:gamma=0.97,curves=all='0/0 0.12/0.085 0.5/0.52 0.88/0.92 1/1',colorbalance=rs=0.03:bs=-0.02:rm=0.01:bm=0.01:rh=-0.03:bh=0.05,vignette=PI/5,noise=alls=7:allf=t",
+  "why": "A warm-dark room lit by one cool pool of light; phosphor-jade is the only colour that glows, ember coral appears only when the stake turns to loss."
+}
