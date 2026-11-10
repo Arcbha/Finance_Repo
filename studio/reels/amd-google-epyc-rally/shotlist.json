@@ -1,0 +1,200 @@
+{
+  "slug": "amd-google-epyc-rally",
+  "theme": "noir",
+  "background": "wafer-board",
+  "camera": "v2",
+  "signature": "TpuPick",
+  "captions": {
+    "style": "play",
+    "rhythm": "even",
+    "camera": "phrase",
+    "levels": [
+      0.0,
+      0.006,
+      0.012,
+      0.018
+    ],
+    "rotation": [
+      "laser-etch"
+    ]
+  },
+  "shots": [
+    {
+      "type": "LithoHook",
+      "props": {
+        "fig": "figures:amd_mon_close_pct",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "t:0",
+        "amd": "word:AMD",
+        "your": "word:your",
+        "nasdaq": "word:Nasdaq",
+        "fund": "word:fund",
+        "it": "word:It",
+        "jumped": "word:jumped",
+        "thirteen": "word:thirteen",
+        "percent": "word:percent"
+      }
+    },
+    {
+      "type": "TpuPick",
+      "props": {
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "word:Google-0.39",
+        "google": "word:Google",
+        "makes": "word:makes",
+        "own": "word:own",
+        "ai": "word:AI",
+        "chips": "word:chips",
+        "but": "word:but",
+        "still": "word:still",
+        "picked": "word:picked",
+        "amd": "word:AMD"
+      }
+    },
+    {
+      "type": "StatCard",
+      "props": {
+        "title": "AMD's claim · host CPU",
+        "value": "figures:epyc_host_customers"
+      },
+      "anchors": {
+        "in": "word:That's"
+      }
+    },
+    {
+      "type": "StatCard",
+      "props": {
+        "title": "AMD · Monday close",
+        "value": "figures:amd_mon_close_pct"
+      },
+      "anchors": {
+        "in": "word:Whoever's"
+      }
+    },
+    {
+      "type": "EndBrand",
+      "in": "sweep",
+      "anchors": {
+        "in": "end:no"
+      }
+    }
+  ],
+  "opener": {
+    "style": "bold",
+    "company": [
+      "AMD",
+      "AMD"
+    ],
+    "texts": [
+      {
+        "text": "AMD",
+        "purpose": "company"
+      },
+      {
+        "text": "YOUR",
+        "purpose": "tension"
+      },
+      {
+        "text": "NASDAQ 100 FUND",
+        "purpose": "context"
+      },
+      {
+        "text": "JUMPED",
+        "purpose": "tension"
+      },
+      {
+        "text": "+13.3%",
+        "purpose": "figure"
+      },
+      {
+        "text": "MONDAY CLOSE",
+        "purpose": "context"
+      },
+      {
+        "text": "GOOGLE",
+        "purpose": "payoff"
+      }
+    ]
+  },
+  "novelty": [
+    {
+      "id": "litho-expose-build",
+      "kind": "shot",
+      "what": "kinetic-type hook: AMD is exposed onto a circuit board like a lithography print, a hot scan edge running down each letter (stepped clip, 0.045–0.05 s/letter) under a full-width exposure line; the words of the stake then become the package drawn round the die (YOUR NASDAQ top, 100 right, FUND bottom)"
+    },
+    {
+      "id": "signal-pulse-leader",
+      "kind": "shot",
+      "what": "the leading element is a green signal pulse that runs routed PCB traces (orthogonal runs, 45° chamfers), drawing the package edge as it goes, riding one letter ahead of NASDAQ and delivering every hit; it stays on as the A-roll host"
+    },
+    {
+      "id": "power-surge-stamp",
+      "kind": "shot",
+      "what": "stake-word impact: JUMPED lands as a green outline, voltage floods up through the letters with a white-hot edge, a shock ring runs the board, the package shakes and the label letters short out one by one as the ring reaches them"
+    },
+    {
+      "id": "trace-whip",
+      "kind": "transition",
+      "what": "exit: the pulse shoots down the board and the whole world whips 1500 px after it (E.bez(.8,0,.2,1), 0.32 s) through a 1-frame mint discharge flash; GOOGLE arrives in the same world and settles in 3 frames"
+    },
+    {
+      "id": "wafer-board",
+      "kind": "background",
+      "what": "a near-black blue-graphite circuit board as the reel's ground: routed traces, vias and a die/scribe grid generated per world cell so it scrolls as one continuous world, a violet→teal silicon sheen drifting across, grain"
+    },
+    {
+      "id": "caption-laser-etch",
+      "kind": "caption",
+      "what": "headline subtitle laser-etched into the board: a green laser dot runs each word's baseline and burns it in left→right (hot mint → ink); key words sit in a chip-package outline with pin ticks and a pin-1 dot"
+    },
+    {
+      "id": "fold-into-tag",
+      "kind": "transition",
+      "what": "the hero word GOOGLE folds down into the first word of its chip's tag (GOOGLE CLOUD TPU 8tx) as the chip slides aside for AMD's socket"
+    }
+  ],
+  "motionRef": [
+    {
+      "card": "ig-DfEBI1SFOQS",
+      "ref": [
+        6.07,
+        6.7
+      ],
+      "reel": [
+        1.32,
+        1.62
+      ],
+      "what": "beat C particle-build: the leader rides one letter ahead while a word builds at 0.04–0.045 s/letter (here NASDAQ along the package edge), letter curve E.bez(.2,.8,.3,1), no read"
+    },
+    {
+      "card": "ig-DfEBI1SFOQS",
+      "ref": [
+        4.43,
+        4.57
+      ],
+      "reel": [
+        0.0,
+        0.18
+      ],
+      "what": "beat B clip-reveal cadence (~0.035–0.05 s/letter, E.bez(.25,.1,.25,1)) re-set as a top-down lithography exposure of AMD from frame 0"
+    },
+    {
+      "card": "ig-DfEBI1SFOQS",
+      "ref": [
+        4.57,
+        5.3
+      ],
+      "reel": [
+        3.48,
+        4.8
+      ],
+      "what": "beat B read: the number holds ~1.3 s with a slow push (3 %) and live elements, then the exit move fires"
+    }
+  ]
+}
