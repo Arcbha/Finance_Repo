@@ -1,0 +1,54 @@
+{
+ "pass": true,
+ "used": {
+  "director": {
+   "hook_leader": [],
+   "hook_impact": [],
+   "hook_ground": [],
+   "hook_exit": [],
+   "theme": [],
+   "background": [],
+   "caption_style": [],
+   "signature": [],
+   "novelty": [],
+   "broll_kinds": [],
+   "local_shots": []
+  },
+  "colorist": {
+   "accent_family": [
+    "pink"
+   ],
+   "accent": [
+    "#ff3d8b"
+   ],
+   "ground_family": [
+    "dark-neutral"
+   ],
+   "grade": [
+    "shadows warm · highlights warm · grain · vignette"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": []
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "advice"
+   ],
+   "hook_open": [
+    "balrampur chini a"
+   ],
+   "cta": [
+    "is that bet already in the share price tell me below"
+   ],
+   "last_line": [
+    "so today this"
+   ]
+  }
+ },
+ "repeats": []
+}

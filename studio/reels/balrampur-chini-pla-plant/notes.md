@@ -1,0 +1,120 @@
+# balrampur-chini-pla-plant — notes (storyteller, Phase A, 2026-11-10)
+
+Source article: read from the editor's screenshots 01–05. Its URL is not in meta.json, and search didn't index the page, so it was not fetched. Every fact below is re-sourced from the company's own disclosures (as reported) plus independent outlets. The outlet is never named or shown (T36), and its hero image (AI-generated, captioned as such) is never used.
+
+## Brief
+- STAKE: the stock is up 52% in a year while the Nifty fell 1.8%, and the ₹3,080 crore plastic plant isn't running yet. A buyer today pays for a sugar mill plus a plant that starts selling in early 2027.
+- QUESTION: the stock's already up 52%. Are you paying for the sugar mill, or for a plastic plant that hasn't started?
+- ANGLE: advice-question (is the plant already in the price?), with FOMO. "contrast" is inside its cooldown (used by the last two reels), so it's off-limits. "advice" has never been used.
+- LENS: "Sugar stock, 50% returns, ₹3,100 cr plant, check target" (everyone) → the size of the bet against the size of the company (ours). The plant costs about half of a year's revenue (3,080 / 6,300 ≈ 49%, said nowhere, the picture can show it). It promises about a third more revenue (2,000 / 6,300 = 31.7%), and that starts only in early 2027. So today's buyer owns a sugar mill and a bet.
+- LAST LINE (written first): "So today, this stock is a sugar mill, and the plastic is still a bet." It loops into line 1 ("Balrampur Chini, a sugar mill, is betting ₹3,080 crore on plastic"): sugar mill → sugar mill, betting → bet. Rows 14–15 return to the frame-0 composition.
+- AUDIENCE: a 30-year-old in Lucknow who buys midcaps on his phone and saw "sugar stock, 50% in a year" in his feed.
+- CTA: "Is that bet already in the share price? Tell me below." It grows from the last line ("bet"), it's the editor's stake ("is the plant already priced in?") handed back as a question, and it's not a buy/sell call. Its form is new: no "comment yes or no" (that form is used by three of the last nine reels).
+
+## Ledger (studio/ledger/storyteller.json, cooldowns angle 2 · hook_open 5 · cta 4 · last_line 4)
+- angle "advice": never used ✓ · hook_open "balrampur chini a": never used ✓ · cta "is that bet already in the share price tell me below": never used ✓ · last_line "so today this": never used ✓.
+
+## Three hooks (kept: A)
+- **A, kept:** "Balrampur Chini, a sugar mill, is betting ₹3,080 crore on plastic." It says the plot and shows it (sugar → plastic is literal, not a metaphor: PLA is made from sugar). Every impact is ≤ 3 words: BALRAMPUR CHINI · SUGAR · ₹3,080 Cr · PLASTIC. The company is on screen from frame 0 and spoken at 0.35 s. The number lands whole at 3.25 s, and the stake word PLASTIC takes the impact at 4.16 s. It works muted and needs no context. Trade-off: the viewer's money ("up 52%") arrives at 5.3 s, as the re-hook, not inside the first 3.5 s.
+- B: "Balrampur Chini is up 52% in a year, and it hasn't sold its plastic yet." The FOMO stake comes faster, but "its plastic" means nothing to a stranger yet. At 15 words it overruns the hook clock (~5.5 s), and putting the two side by side implies the plant caused the rally (the sources also credit Q2 earnings, the dividend and a broker upgrade).
+- C: "Missed Balrampur Chini's 52%? Its biggest bet hasn't even started." Fast FOMO, but the first sentence is 4 words (a riddle by law 6), "Missed" is a setup before the company, and "biggest bet" is opaque until you've heard the plot.
+
+## SECTION 1 — hook and second frames (estimated timings: 44.69 s total, voice 0.35–42.49 s)
+| window | AV row | script line | est. time | impacts on screen (≤ 3 words each) |
+|---|---|---|---|---|
+| HOOK 0–5.17 s | 1 | "Balrampur Chini, a sugar mill," | 0.35–2.48 s | "BALRAMPUR CHINI" from frame 0 (spoken 0.35–1.46) · "SUGAR" on "sugar" at 1.70 s · tag "NSE: BALRAMCHIN" |
+| HOOK | 2 | "is betting ₹3,080 crore on plastic." | 2.54–4.62 s (beat ends **5.17**) | "₹3,080 Cr" lands whole on "3,080" at 3.25 s · "PLASTIC" whole-word impact on "plastic" at 4.16 s, then held until 5.17 s |
+| SECOND FRAMES 5.17–11.05 s | 3 | "Its stock is up 52% in a year." | 5.29–8.10 s | "+52.2%" on "up" at 6.13 s (or "fifty-two" at 6.32) · tag "1 YEAR" on "year" at 7.81 · chip "NIFTY 50 −1.8%" (unspoken benchmark) |
+| SECOND FRAMES | 4 | "But that plant isn't running yet." | 8.48–10.54 s (beat ends **11.05**) | "BUT" at 8.48 s · plant outline, chimney cold · "NOT RUNNING YET" on "running" at 9.79 s |
+**Section 1 ends at 11.05 s** (the price beat's end; row 4's voice ends at 10.54 s, then a 0.6 s beat break). Row 5 ("It's a plastic called PLA,") starts at 11.17 s, after the window. The hook's last impact (PLASTIC) lands at 4.16 s; the number lands at 3.25 s, inside the 3.5 s rule.
+Section 1's on-screen numbers: ₹3,080 Cr = figures:pla_capex_cr · +52.2% = prices:BALRAMCHIN (computed 432.55 → 658.40) · NIFTY 50 −1.8% = prices:NIFTY50 (computed 25,492.30 → 25,044.65). Display note for the director: "₹3,080 Cr" is 9 characters. If the hook grammar needs ≤ 5, "₹3,080" alone with a small "CRORE" tag keeps the figure whole.
+
+## Whole-reel clock (estimate)
+| row | est. time | row | est. time |
+|---|---|---|---|
+| 1 | 0.35–2.48 | 10 | 24.96–28.16 |
+| 2 | 2.54–4.62 | 11 | 28.51–31.05 |
+| 3 | 5.29–8.10 | 12 | 31.30–32.30 |
+| 4 | 8.48–10.54 | 13 | 32.99–33.64 |
+| 5 | 11.17–13.21 | 14 | 33.95–35.82 |
+| 6 | 13.50–16.19 | 15 | 36.17–38.21 |
+| 7 | 16.84–17.98 | 16 | 38.84–41.33 |
+| 8 | 18.27–21.26 | 17 | 41.62–42.49 (end hold to 44.69) |
+| 9 | 21.61–24.22 | | |
+
+## Beat chain (BUT / THEREFORE)
+1. Balrampur Chini, a sugar mill, is betting ₹3,080 crore on plastic. **THEREFORE**
+2. Its stock is up 52% in a year (the Nifty fell 1.8%, shown only). **BUT**
+3. That plant isn't running yet. **THEREFORE (so what is it?)**
+4. It's PLA, a plastic made from sugar the company already makes. **THEREFORE**
+5. At full capacity, the company expects about ₹2,000 crore a year, a third more than last year's ₹6,300 crore. **BUT**
+6. The plant only starts selling in early 2027, and the bill has already gone up once, from ₹2,850 crore. **THEREFORE**
+7. So today, this stock is a sugar mill, and the plastic is still a bet. (Then the CTA, which hands the question back.)
+"but/so" turns spoken: 2 × "But" + 1 × "So". Zero "and then". Proof beats: 3 (made from sugar · a third more · early 2027 + the bill).
+
+## Facts — every spoken / on-screen figure, two sources each
+| claim (screen / voice) | value | source 1 | source 2 |
+|---|---|---|---|
+| "+52.2%" / "up 52% in a year": close 7 Nov 2025 → close 9 Nov 2026 | 432.55 → 658.40 = +52.21 % (computed) | NSE bhavcopy sec_bhavdata_full_07112025 / _09112026 (BALRAMCHIN EQ CLOSE_PRICE) | Yahoo Finance chart API BALRAMCHIN.NS (432.55 / 658.40) |
+| "NIFTY 50 −1.8%" (benchmark, screen only), same window | 25,492.30 → 25,044.65 = −1.76 % | NSE ind_close_all_07112025 / _09112026 | Yahoo ^NSEI (25,492.30 / 25,044.65) |
+| "₹3,080 Cr" / "betting 3,080 crore": the plant's gross capex | ₹3,080 crore (80,000 TPA) | multibagg.ai 2026-11-05 (Q2 FY27 investor presentation: "gross capex about Rs 3,080 crore") | arthneeti.com 2026-11-04 Q2 FY27 ("gross capex of about Rs. 3,080 crore"); also multibagg.ai 2026-05-15 Q4 FY26 |
+| "the bill has already gone up once, from ₹2,850 crore" | ₹2,850 Cr → ₹3,080 Cr (+₹230 Cr, board 23 Apr 2026; company cites construction material costs) | multibagg.ai 2026-05-15 ("revised from INR 2,850 crore to INR 3,080 crore") | angelone.in 2026-05-11 ("upward revision of ₹230 crore", "nearly ₹3,100 crore"); theweek.in (PTI) 2025-05-27 (MoU at Rs 2,850 cr) |
+| "a plastic called PLA, made from sugar" | PLA (polylactic acid) is made from plant sugars, incl. sugarcane | freepressjournal.in (PTI) 2026-05-17 ("renewable plant-based materials, including sugarcane, corn starch, tapioca") | chemindigest.com / projectstoday.com ("India's first fully integrated PLA plant", Kumbhi, UP) |
+| "the company already makes" (sugar) | Balrampur is an integrated sugar company (sugar, distillery, power) | investywise.com 2026-11-04 Q2 FY27 (sugar segment PBIT ₹140.75 Cr) | insights.dsij.in Q4 FY26 ("India's largest integrated sugar company") |
+| "₹2,000 Cr / YEAR" / "the company expects about 2,000 crore a year" at full capacity | about ₹2,000 crore a year (a projection; tagged COMPANY'S ESTIMATE) | multibagg.ai 2026-11-05 ("projected full-capacity revenue about Rs 2,000 crore") | freepressjournal.in (PTI) 2026-05-17 ("around Rs 2,000 crore annually"); renewable-carbon.eu |
+| "FY26 · ₹6,300 Cr" / "last year's 6,300 crore" | FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr) → "about ₹6,300 crore" | freepressjournal.in (PTI) 2026-05-17 ("total revenue … around Rs 6,300 crore" FY26) | filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr) |
+| "≈ +⅓" / "a third more" | 2,000 / 6,300 = 31.7 % (31.9 % on revenue from ops) | computed from the two rows above | figures:pla_rev_vs_fy26_pct |
+| "JAN–MAR 2027" / "only starts selling in early 2027" (the year 2027) | commercial operations expected in Q4 FY27 = January–March 2027 | investywise.com 2026-11-04 Q2 FY27 release ("commercial operations … expected to commence in Q4 FY27") | arthneeti.com 2026-11-04 ("Q4FY27 commercial operations anticipated") |
+| "isn't running yet" / "NOT RUNNING YET" | not commissioned: about 88 % of structures done on 15 Oct 2026; commissioning targeted in H2 FY27 | multibagg.ai 2026-11-05 | arthneeti.com 2026-11-04 (60 % electrical, 72 % pumps, 88 % structures as of 15 Oct 2026) |
+Prices: every plotted close agrees exactly (0.00 %) on NSE and Yahoo; prices.json holds the points, checks and computed figures.
+
+## Reconciling the source's figures (from the data)
+- "Over 50% in one year": the source's window ends 9 Nov 2026 and starts on the last close on or before 9 Nov 2025, which is Fri 7 Nov 2025 (432.55). That gives +52.21 %, which we use. From 10 Nov 2025 (461.20) it would be +42.8 %, so the start date matters; both sources agree on both closes.
+- "+4% in three months" = 7 Aug 2026 633.45 → 658.40 (+3.94 %), and "+26% in six months" = 8 May 2026 522.75 → 658.40 (+25.95 %). This is the same window logic, and both sources agree (NSE bhavcopy 07082026 / 08052026, Yahoo). Neither figure is used in the script.
+- There was no session on Tue 10 Nov 2026 (Diwali Balipratipada): the NSE bhavcopy URL for 10-11-2026 serves the 9 Nov file, and the index file 404s. Yahoo's last trade is 9 Nov. NSE's 9 Nov PREV_CLOSE is 669.25 (vs 670.30 on 6 Nov), which looks like the Sun 8 Nov Muhurat session. It isn't in the window's endpoints.
+- "Profit rose 88.9%": the reported consolidated PAT is ₹102.3 Cr vs ₹53.9 Cr = +89.8 % (univest.in, stockgro). The source's 88.9 looks like a transposition. **Not used.**
+- "₹3,100 cr plant" (headline) = ₹3,080 Cr rounded. We use the exact ₹3,080 Cr.
+- Timing history (NOT spoken, so we don't claim a delay): in May 2026 the company said the plant would be operational in Q3 FY27 (Avantika Saraogi, PTI via freepressjournal 2026-05-17; multibagg.ai 2026-05-15 "commissioning is expected in Q3 FY27"). The Q2 FY27 release says commercial operations in Q4 FY27, with commissioning "in H2 FY27". Commissioning and commercial operations are different milestones, so the voice says only when it starts selling.
+
+## Left out (and why)
+- Elara Capital's upgrade: single source, a target would read as a call, and it would be a 4th proof beat.
+- ₹2,400 Cr spent by 15 Oct 2026: two outlets (multibagg.ai "about Rs 2,397 crore", plus the source itself, which can't be cited on screen), and the investor presentation PDF wasn't fetched. It's held back. If the director wants it later, it needs the presentation as the second source.
+- Vivek Saraogi's "construction progressing at full pace": the screenshot paraphrases him, and we couldn't fetch the investor presentation to quote him in his own words. Not used. The company's "remains on track" (investywise.com Q2 release; arthneeti.com) is also unspoken.
+- Q2 profit, the ₹4 dividend (record date 11 Nov 2026), the UP Bio Plastic Industrial Policy (Oct 2024): true, but a 4th proof beat each.
+
+## Assets (for the director)
+- No source images. The hero image is AI-generated and never used, and no headline crop is used.
+- Wanted: a Balrampur Chini mark (company site / Wikimedia, if any), a real photo of a sugar mill / cane crushing (row 13, ideally Balrampur's own press image), PLA granules (a generic product photo with a free licence). The director fetches these via engine/assets.py and records every URL.
+
+## Every-time checklist
+- [x] LENS written (common → ours)
+- [x] Last line written first; shareable alone; loops to line 1 (sugar mill / betting → bet; rows 14–15 reuse the frame-0 composition)
+- [x] Beats one per line with BUT / THEREFORE; zero "and then"; 2 "but" turns + 1 "so" (3 turns in 42 s; a third "but" would need a 4th proof beat)
+- [x] Jagged edge: sentence lengths 11 · 8 · 6 · 11 · 19 · 21 · 15 · 8 · 3. One builder of 21, never 3 alike in a row
+- [x] Voice-note test: plain Indian English, "you", no listicle, no journalese
+- [x] Hook names the subject (Balrampur Chini, a sugar mill) and the plot (betting ₹3,080 crore on plastic) in one listen; frame 0 shows the name over sugar that turns to plastic. The money stake ("up 52%") lands at 5.3 s
+- [x] Full spoken sentences; no telegram fragments (only the CTA's "Tell me below.")
+- [x] Stakes (T15), 3 proof beats, two-source facts, the company's estimate attributed ("the company expects"), no buy/sell call
+- [x] One CTA grown from the last line (a stance question)
+
+## Self-score
+| criterion | 1–5 |
+|---|---|
+| Hook: would a muted thumb stop in 1 s? | 4 (the name over sugar from frame 0, and sugar becoming plastic is the visual surprise; the number lands at 3.25 s) |
+| Stake: the viewer's money, said plainly | 4 (up 52% + "in the share price?"; arrives at 5.3 s, not 2 s) |
+| Specific: every line has this story's noun or number | 5 |
+| Flow: each line earns the next | 4 |
+| Spoken: voice note to a friend | 4 |
+| Dance: BUT / THEREFORE | 4 |
+| Rhythm: jagged, one long builder | 4 |
+| Lens: a category of one | 4 (the bet's size against the company's, and the date the money starts) |
+| Last line: shareable alone, loops to line 1 | 5 |
+| Slop-free | 4 |
+| Payoff closes the QUESTION | 4 (today you're paying for a sugar mill; the plastic is a bet that starts selling in 2027, and whether it's priced in is handed back) |
+| One natural CTA | 4 |
+
+## Assumptions / single-source items
+- "this stock is a sugar mill" simplifies an integrated sugar + distillery (ethanol) + power company. It's the business that earns today; the plant earns nothing yet.
+- "made from sugar the company already makes": PLA is made from plant sugars, and the plant is reported as "fully integrated". The exact feedstock route (cane juice, sugar or molasses) isn't public in what we read.
+- The 52% sits next to the plant without a causal claim: the sources credit the plant, Q2 earnings, the dividend and the Elara upgrade together.
+- Window start 7 Nov 2025 (the last close on or before 9 Nov 2025), so the price window is one calendar year to the last close.
