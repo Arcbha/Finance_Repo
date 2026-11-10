@@ -147,9 +147,10 @@ def learn(cards):
     # keep what a learner added by hand (spec / hand-read curves) and every label, so a re-learn never wipes them (E-034)
     for c in curves:
         near = min((o for o in old.get("curves", []) if o.get("label")), key=lambda o: ml.curve_distance(c["bez"], o["bez"]), default=None)
-        if near is not None and ml.curve_distance(c["bez"], near["bez"]) <= 0.08:
+        if near is not None and ml.curve_distance(c["bez"], near["bez"]) <= 0.08 and near["label"] not in {x.get("label") for x in curves}:
             c["label"] = near["label"]
         c.setdefault("source", "auto-fit")
+        c.setdefault("label", f"{c['class']}-{int(round(c['dur'][0] * 100))}")   # unique, readable: class + shortest duration
     keep = [o for o in old.get("curves", []) if o.get("source") not in (None, "auto-fit", "auto fit", "fit")
             and all(ml.curve_distance(o["bez"], c["bez"]) > 0.06 for c in curves)]
     curves += keep

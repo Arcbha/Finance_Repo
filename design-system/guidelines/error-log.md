@@ -605,3 +605,8 @@ section render (/reel stage D, director). A new hook differs in composition as w
 **Symptom:** after learning 7 new references, pacing gates moved metronome 26 % → 45 %, still seconds 20 % → 30 %, longest gap 1.5 → 2.5 s; the pacer reported them as unchanged (it had not kept the old values).
 **Cause:** pacing_check --learn set each gate from the LOOSEST reference (max × 1.15), so one evenly-cut reel loosened the house standard.
 **Rule:** gates come from the 75th/25th percentile and may only tighten inside editor-set HOUSE ceilings (gap 1.5 s, metronome 26 %, still 20 %, gap CV ≥ 0.30, hook energy ≥ 0.51). A learner reports gate changes from a diff of the profile, never from memory.
+
+## E-034 · 2026-11-10 · References sent but never learned
+**Symptom:** reference audit: 9 of 33 references stuck — 4 X references studied but learned by no agent, 3 hook/motion references never in the pacing/easing libraries, 2 new references unstudied; the easing learn aborted on a carousel id and would have wiped hand-read curves and labels; a learn pass widened the energy-contrast gate to 109.
+**Cause:** learning was per-route and partial; nothing traced each reference end to end; learn steps rebuilt libraries from scratch and took the loosest reference as the gate.
+**Rule:** engine/reference_audit.py traces every reference (downloaded → card → studied → learned by its route's agents → named where agents read); /study must end on PASS, /reel runs it before building, the inbox Action reports it and RM Inbox shows each reference's state. Every video reference feeds pacing + easing; learning tightens only, keeps hand curves and labels, expands carousels.
