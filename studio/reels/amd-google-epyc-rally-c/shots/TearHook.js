@@ -60,7 +60,7 @@ E.shot('TearHook', ctx => {
       back = Z.scrap(900, 590, 73, '#E4DFD4', ``, 'newsprint-scrap');
       back.style.transformOrigin = '50% 50%';
       lisa = E.el(`<img data-asset="cut-lisa" src="${E.asset('assets/cut-lisa.png')}" class="abs" style="width:860px;height:616px;transform-origin:50% 100%;filter:drop-shadow(4px 10px 9px rgba(40,22,6,.38))">`);
-      amd = Z.scrap(610, 232, 71, Z.RED, `<div style="position:absolute;left:34px;top:4px;${Z.ARCH(900, 125)};font-size:210px;line-height:1.05;color:${Z.INK};letter-spacing:-.01em">AMD</div>`, 'amd-scrap');
+      amd = Z.scrap(610, 232, 71, '#ECE6DA', `<div style="position:absolute;left:34px;top:4px;${Z.ARCH(900, 125)};font-size:210px;line-height:1.05;color:${Z.RED};letter-spacing:-.01em;text-shadow:-5px 4px 0 rgba(27,21,18,.9)">AMD</div>`, 'amd-scrap');
       amd.style.transformOrigin = '40% 55%';
       tA1 = Z.tapeEl(190, 50, 'tape-amd-1'); tA2 = Z.tapeEl(170, 48, 'tape-amd-2'); tFig = Z.tapeEl(200, 52, 'tape-fig');
       figTag = Z.scrap(790, 236, 79, Z.paperBg(), `<div style="position:absolute;left:0;right:0;top:-2px;text-align:center;${Z.SERIF};font-size:210px;line-height:1.1;color:${Z.INK};letter-spacing:-.015em;white-space:nowrap">${E.esc(figTxt)}</div>`, 'fig-tag');
@@ -71,10 +71,7 @@ E.shot('TearHook', ctx => {
       const lp = []; for (let i = 0; i <= 26; i++) { const a = -2.6 + i / 26 * (Math.PI * 2 + .5); lp.push([478 + Math.cos(a) * (440 + i * 1.5), 1382 + Math.sin(a) * (150 - i * .8)]) }
       loopPath.setAttribute('d', Z.handPath(lp, 91, 9));
       light = E.el(`<div data-asset="desk-light" class="abs" style="left:-60px;top:-100px;width:1200px;height:2120px;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(70% 50% at 45% 44%,rgba(255,255,255,1) 40%,rgba(200,180,160,1) 72%,rgba(120,100,84,1) 100%)"></div>`);
-      const sheetW = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;transform-origin:600px 1000px;transform:rotate(-5deg);filter:drop-shadow(6px 12px 14px rgba(30,16,4,.45))"></div>`);
-      const sheet = E.el(`<div data-asset="riso-sheet-edge" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;clip-path:${Z.torn(1000, 1720, 141, 7, 28).replace(/(-?\d+(\.\d+)?)px (-?\d+(\.\d+)?)px/g, (m, x, _, y) => `${(+x + 100).toFixed(1)}px ${(+y + 220).toFixed(1)}px`)}"></div>`);
-      sheet.append(kUp, bUp, low); sheetW.appendChild(sheet);
-      inner.append(under, jumped, sheetW, back, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop, light);
+            inner.append(under, jumped, kUp, bUp, low, back, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop, light);
       page.appendChild(inner); pageWrap.appendChild(page);
       flapWrap = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;filter:drop-shadow(-12px -8px 16px rgba(30,18,6,.42))"></div>`);
       flap = E.el(`<div data-asset="page-curl" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:linear-gradient(333deg,rgba(80,70,55,.34),rgba(255,252,244,.5) 46%,rgba(80,70,55,.2)),url('${E.asset('assets/zine-paper.jpg')}') center/700px 700px;clip-path:polygon(0 0,0 0,0 0)"></div>`);

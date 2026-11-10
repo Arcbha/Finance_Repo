@@ -1,0 +1,13 @@
+PASS · pacing · amd-google-epyc-rally-b · 9.83s · 20 hits (20.3/10 s)
+✓ Longest gap · 1.0s at 6.93s · want ≤ 1.5s
+✓ Gap rhythm · median 0.43s · CV 0.47 · metronome 24% · want CV ≥ 0.31, ≤ 26% of gaps on the median (no metronome)
+✓ Hook energy · 1.28× the median · want ≥ 0.51× in 0–3 s
+✓ Energy contrast · p80/p20 4.46 · want 2.0–13.18 (below = one flat level; above = stop-start)
+✓ Stop-start · 20% of seconds still · longest still run 1.0s · want ≤ 20% — ambient motion never stops (AGENTS: every frame in motion)
+· Reads · 1 calm read(s) · longest run without one 5.67s
+✓ Beat lengths · 5 beats [4.8, 5.02, 28.14, 8.2, 1.7] · CV 0.99 · want CV ≥ 0.3
+· Word sync · 20% of hits on a word (estimated timing — judged after the voice)
+· Profile · learned from 5 reference(s): ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m, ig-DfWHoQrDbSZ/03, ig-DfWHoQrDbSZ/08
+
+energy per second (÷ median): ▂▃▅▄▄▇ ▁▁ 
+reads at: 5.67s

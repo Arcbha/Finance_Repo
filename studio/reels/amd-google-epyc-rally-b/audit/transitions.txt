@@ -1,0 +1,21 @@
+PASS · transitions · amd-google-epyc-rally-b · 13 moves (0 hand-offs)
+✓ Linear moves · 0 (0%) · want ≤ 15% of moves (T32)
+✓ Cuts outside kinetic beats · 0 · want ≤ 3
+✓ Duration variety · CV 0.59 (median 0.333s) · want CV ≥ 0.25
+✓ Curve variety · ease-in 33%, ease-in-out 25%, ease-out 42% · want ≥ 2 easing classes
+✓ Library match · 9/12 entrances (no hand-off in this window) match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
+
+  t(s)   kind      dur    class         curve (E.bez)              nearest             what
+    0.80 entrance  0.47s ease-in       E.bez(0.875, 0.45, 0.5, 0.775) sine-in-out         content event [kinetic]
+    0.73 entrance  0.97s ease-in-out   E.bez(0.575, 0.3, 0.175, 0.55) sine-in-out         content event [kinetic]
+    2.40 entrance  0.33s ease-in       E.bez(0.25, 0.275, 0.675, 0.55) linear              content event [kinetic]
+    2.50 entrance  0.53s ease-in-out   E.bez(0.675, 0.225, 0.45, 0.75) sine-in-out         content event [kinetic]
+    2.87 entrance  0.27s ease-out      E.bez(0.125, 0.2, 0.35, 0.775) ease-out            content event [kinetic]
+    4.80 entrance  0.27s ease-in       E.bez(0.05, 0.0, 0.4, 0.025) ease-in             content event [kinetic]
+    5.60 entrance  0.07s cut           —                          cut                 content event [kinetic]
+    6.57 entrance  0.97s ease-out      E.bez(0.675, 0.775, 0.125, 0.625) ease-out            content event [kinetic]
+    7.60 entrance  0.20s ease-in       E.bez(0.45, 0.175, 0.625, 0.325) ease-in             content event [kinetic]
+    7.67 entrance  0.47s ease-in-out   E.bez(0.525, 0.125, 0.5, 0.825) sine-in-out         content event [kinetic]
+    7.80 entrance  0.33s ease-out      E.bez(0.35, 0.25, 0.55, 0.875) sine-in-out         content event [kinetic]
+    8.47 entrance  0.27s ease-out      E.bez(0.25, 0.15, 0.55, 0.875) ease-out            content event [kinetic]
+    8.53 entrance  0.20s ease-out      E.bez(0.325, 0.45, 0.6, 0.875) ease-out            content event [kinetic]
