@@ -2,13 +2,130 @@
  "_about": "Design LANGUAGE is the first choice for a hook, above moves and palette (editor, 2026-11-10: 'I wanted all three to have totally 3 different design inspirations but all seem siblings'). A language decides what carries the frame, how type relates to it, the display face, the composition grammar and the motion grammar. Moves (studio/hook-motifs.json) and palette (colorist) are chosen INSIDE a language. The library expands the horizon; it never limits creativity: add a language when a reference shows one we lack.",
  "_rules": "1) Every hook declares shotlist.opener.design_language (an id below). 2) N versions of one story = N different languages, different display faces, different hero carriers, and each chooses its OWN on-screen words (T41 company by 0.5 s and the whole figure stay; the rest is the version's choice). 3) Cooldown: a language used by the last 3 accepted-or-rejected hooks is off-limits unless the editor asks for it (engine/hook_check.py).",
  "languages": {
-  "kinetic-type": {"carrier": "massive condensed type is the image", "display": ["Anton", "Archivo (62-75% width, 800-900)"], "composition": "one or two giant words per beat, full width", "motion": "letter builds, whole-word impact, scale and depth on type", "refs": ["ig-DfEBI1SFOQS", "ig-DZCwPojB6lI"], "used_by": ["nvidia-huang-nasdaq-rebound", "amd-google-epyc-rally__lithohook-rejected", "amd-google-epyc-rally__vitrine-v3", "amd-google-epyc-rally-a", "amd-google-epyc-rally-b", "amd-google-epyc-rally-c"]},
-  "editorial-swiss": {"carrier": "a strict grid, hairlines, small precise type and ONE enormous numeral; negative space is the drama", "display": ["Space Grotesk", "Archivo (100-112% width)", "Inter"], "composition": "12-col grid, flush-left, the figure bleeding off an edge, captions at 28-36 px", "motion": "precise slides along grid lines, mask wipes, numbers ticking in place, nothing bounces", "refs": ["ig-DdJnG7eJNAo", "ig-DTnc3oekwSC", "ig-Db5jM4mtnhO"]},
-  "object-film": {"carrier": "the physical object (chip, product, coin, document) lit like a product launch film; type stays small", "display": ["Inter (500-600, small)", "Space Grotesk"], "composition": "object hero centred or thirds, macro detail, type as captions or labels pinned to the object", "motion": "camera orbit, macro push, rack focus, the object transforms (opens, rotates, assembles)", "refs": ["ig-Dcs-MiOpO2V", "ig-DUkha9OjG4K"]},
-  "collage-zine": {"carrier": "cut-out photos of the people and things in the story, paper scraps, stickers, halftone, mixed type", "display": ["DM Serif Display", "Archivo (125% width black)", "Instrument Serif italic"], "composition": "layered, off-grid, hand-placed, overlaps", "motion": "stop-motion stepping on 2s/3s, pieces slapped on, wiggle, tape and tear", "refs": ["ig-DdEjvN9OvjX", "ig-DdO_RRLsvZg", "ig-DEuXgyHgsCO", "ig-DYSR3Q_oWuy", "ig-DfUO-0zuUTd"]},
-  "ui-world": {"carrier": "the story happens inside an interface the viewer knows: a broker app, a fund holdings screen, a notification, a terminal", "display": ["JetBrains Mono", "Inter"], "composition": "a phone/screen frame or full-bleed UI, real UI scale", "motion": "scroll, tap, zoom into a row, the UI breaks out of the screen", "refs": ["ig-DfGEE7DIvjU", "ig-Dfc59rPsETD"]},
-  "generative-data": {"carrier": "the data itself as material: thousands of points, lines or particles that assemble into the figure, the logo or the move", "display": ["Unbounded", "Space Grotesk"], "composition": "a field that resolves into a shape", "motion": "assembly, flow fields, swarm, dissolve", "refs": []},
-  "cinematic-photo": {"carrier": "full-bleed photography (the place, the person) graded like film; type is a title card", "display": ["Fraunces (soft, 300-600)", "DM Serif Display", "Instrument Serif italic"], "composition": "photo full frame, title lower third or centred small caps", "motion": "slow push, parallax layers, light leaks, match cuts", "refs": ["ig-DfSrDF-Riau", "ig-DTnc3oekwSC"]},
-  "illustration": {"carrier": "drawn world: a character (the investor), objects as illustrations, hand-drawn lines", "display": ["Unbounded", "Fraunces (wonky)"], "composition": "scene-based, character-driven", "motion": "line draw-on, squash and stretch, character reactions", "refs": []}
+  "kinetic-type": {
+   "carrier": "massive condensed type is the image",
+   "display": [
+    "Anton",
+    "Archivo (62-75% width, 800-900)"
+   ],
+   "composition": "one or two giant words per beat, full width",
+   "motion": "letter builds, whole-word impact, scale and depth on type",
+   "refs": [
+    "ig-DfEBI1SFOQS",
+    "ig-DZCwPojB6lI"
+   ],
+   "used_by": [
+    "nvidia-huang-nasdaq-rebound",
+    "amd-google-epyc-rally__lithohook-rejected",
+    "amd-google-epyc-rally__vitrine-v3",
+    "amd-google-epyc-rally-a",
+    "amd-google-epyc-rally-b",
+    "amd-google-epyc-rally-c"
+   ]
+  },
+  "editorial-swiss": {
+   "carrier": "a strict grid, hairlines, small precise type and ONE enormous numeral; negative space is the drama",
+   "display": [
+    "Space Grotesk",
+    "Archivo (100-112% width)",
+    "Inter"
+   ],
+   "composition": "12-col grid, flush-left, the figure bleeding off an edge, captions at 28-36 px",
+   "motion": "precise slides along grid lines, mask wipes, numbers ticking in place, nothing bounces",
+   "refs": [
+    "ig-DdJnG7eJNAo",
+    "ig-DTnc3oekwSC",
+    "ig-Db5jM4mtnhO"
+   ],
+   "used_by": [
+    "amd-google-epyc-rally__gridcover-rejected"
+   ]
+  },
+  "object-film": {
+   "carrier": "the physical object (chip, product, coin, document) lit like a product launch film; type stays small",
+   "display": [
+    "Inter (500-600, small)",
+    "Space Grotesk"
+   ],
+   "composition": "object hero centred or thirds, macro detail, type as captions or labels pinned to the object",
+   "motion": "camera orbit, macro push, rack focus, the object transforms (opens, rotates, assembles)",
+   "refs": [
+    "ig-Dcs-MiOpO2V",
+    "ig-DUkha9OjG4K"
+   ],
+   "used_by": [
+    "amd-google-epyc-rally__lidlift-rejected"
+   ]
+  },
+  "collage-zine": {
+   "carrier": "cut-out photos of the people and things in the story, paper scraps, stickers, halftone, mixed type",
+   "display": [
+    "DM Serif Display",
+    "Archivo (125% width black)",
+    "Instrument Serif italic"
+   ],
+   "composition": "layered, off-grid, hand-placed, overlaps",
+   "motion": "stop-motion stepping on 2s/3s, pieces slapped on, wiggle, tape and tear",
+   "refs": [
+    "ig-DdEjvN9OvjX",
+    "ig-DdO_RRLsvZg",
+    "ig-DEuXgyHgsCO",
+    "ig-DYSR3Q_oWuy",
+    "ig-DfUO-0zuUTd"
+   ],
+   "used_by": [
+    "amd-google-epyc-rally-c"
+   ]
+  },
+  "ui-world": {
+   "carrier": "the story happens inside an interface the viewer knows: a broker app, a fund holdings screen, a notification, a terminal",
+   "display": [
+    "JetBrains Mono",
+    "Inter"
+   ],
+   "composition": "a phone/screen frame or full-bleed UI, real UI scale",
+   "motion": "scroll, tap, zoom into a row, the UI breaks out of the screen",
+   "refs": [
+    "ig-DfGEE7DIvjU",
+    "ig-Dfc59rPsETD"
+   ],
+   "used_by": [
+    "amd-google-epyc-rally__pinghook-rejected"
+   ]
+  },
+  "generative-data": {
+   "carrier": "the data itself as material: thousands of points, lines or particles that assemble into the figure, the logo or the move",
+   "display": [
+    "Unbounded",
+    "Space Grotesk"
+   ],
+   "composition": "a field that resolves into a shape",
+   "motion": "assembly, flow fields, swarm, dissolve",
+   "refs": []
+  },
+  "cinematic-photo": {
+   "carrier": "full-bleed photography (the place, the person) graded like film; type is a title card",
+   "display": [
+    "Fraunces (soft, 300-600)",
+    "DM Serif Display",
+    "Instrument Serif italic"
+   ],
+   "composition": "photo full frame, title lower third or centred small caps",
+   "motion": "slow push, parallax layers, light leaks, match cuts",
+   "refs": [
+    "ig-DfSrDF-Riau",
+    "ig-DTnc3oekwSC"
+   ]
+  },
+  "illustration": {
+   "carrier": "drawn world: a character (the investor), objects as illustrations, hand-drawn lines",
+   "display": [
+    "Unbounded",
+    "Fraunces (wonky)"
+   ],
+   "composition": "scene-based, character-driven",
+   "motion": "line draw-on, squash and stretch, character reactions",
+   "refs": []
+  }
  }
 }

@@ -3,7 +3,7 @@ PASS · transitions · amd-google-epyc-rally-c · 11 moves (1 hand-offs)
 ✓ Cuts outside kinetic beats · 0 · want ≤ 3
 ✓ Duration variety · CV 0.48 (median 0.233s) · want CV ≥ 0.25
 ✓ Curve variety · ease-in 20%, ease-in-out 10%, ease-out 40%, overshoot 30% · want ≥ 2 easing classes
-✓ Library match · 6/10 entrances (no hand-off in this window) match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
+✓ Library match · 7/10 entrances (no hand-off in this window) match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
 
   t(s)   kind      dur    class         curve (E.bez)              nearest             what
     0.90 entrance  0.30s ease-out      E.bez(0.175, 0.775, 0.725, 0.8) quad-out            content event [kinetic]
