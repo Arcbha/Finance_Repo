@@ -43,6 +43,9 @@
     }
     return { z: 90 * ease(P(t, g.W0 + .14, g.end)), x: 0, y: 0, hh: 300 };
   };
+  // ---- the shard wipe geometry (shared: GlassPick draws the shard, VitrineHook hides behind its leading edge)
+  const wipeE = B(.7, 0, .3, 1);
+  R.wipe = t => { const g = R.geo(), k = wipeE(P(t, g.W0 - .08, g.W0 + .34)), Lx = lerp(1250, -1000, k); return { Lx, Tx: Lx + 640, on: t >= g.W0 - .08 && t < g.W0 + .34, done: t >= g.W0 + .34 } };
   R.s = (z, t) => F / Math.max(60, F + z - R.cam(t).z);
 
   // ---- the key lamp

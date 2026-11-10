@@ -1,9 +1,9 @@
 {
   "slug": "amd-google-epyc-rally",
-  "theme": "noir",
-  "background": "wafer-board",
+  "theme": "ember",
+  "background": "gallery-pool",
   "camera": "v2",
-  "signature": "TpuPick",
+  "signature": "GlassPick",
   "captions": {
     "style": "play",
     "rhythm": "even",
@@ -15,12 +15,12 @@
       0.018
     ],
     "rotation": [
-      "laser-etch"
+      "lit-glass"
     ]
   },
   "shots": [
     {
-      "type": "LithoHook",
+      "type": "VitrineHook",
       "props": {
         "fig": "figures:amd_mon_close_pct",
         "aroll": true,
@@ -39,7 +39,7 @@
       }
     },
     {
-      "type": "TpuPick",
+      "type": "GlassPick",
       "props": {
         "aroll": true,
         "kinetic": true
@@ -101,7 +101,11 @@
         "purpose": "tension"
       },
       {
-        "text": "NASDAQ 100 FUND",
+        "text": "NASDAQ 100",
+        "purpose": "context"
+      },
+      {
+        "text": "FUND",
         "purpose": "context"
       },
       {
@@ -120,43 +124,50 @@
         "text": "GOOGLE",
         "purpose": "payoff"
       }
-    ]
+    ],
+    "moves": {
+      "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
+      "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
+      "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
+      "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
+      "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive jade with a chromatic split and heat shimmer, warm-white etched labels"
+    }
   },
   "novelty": [
     {
-      "id": "litho-expose-build",
+      "id": "vitrine-burst",
       "kind": "shot",
-      "what": "kinetic-type hook: AMD is exposed onto a circuit board like a lithography print, a hot scan edge running down each letter (stepped clip, 0.045–0.05 s/letter) under a full-width exposure line; the words of the stake then become the package drawn round the die (YOUR NASDAQ top, 100 right, FUND bottom)"
+      "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
     },
     {
-      "id": "signal-pulse-leader",
+      "id": "lamp-lit-type",
       "kind": "shot",
-      "what": "the leading element is a green signal pulse that runs routed PCB traces (orthogonal runs, 45° chamfers), drawing the package edge as it goes, riding one letter ahead of NASDAQ and delivering every hit; it stays on as the A-roll host"
+      "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
     },
     {
-      "id": "power-surge-stamp",
-      "kind": "shot",
-      "what": "stake-word impact: JUMPED lands as a green outline, voltage floods up through the letters with a white-hot edge, a shock ring runs the board, the package shakes and the label letters short out one by one as the ring reaches them"
-    },
-    {
-      "id": "trace-whip",
+      "id": "shard-wipe",
       "kind": "transition",
-      "what": "exit: the pulse shoots down the board and the whole world whips 1500 px after it (E.bez(.8,0,.2,1), 0.32 s) through a 1-frame mint discharge flash; GOOGLE arrives in the same world and settles in 3 frames"
+      "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
     },
     {
-      "id": "wafer-board",
+      "id": "vitrine-reform",
+      "kind": "shot",
+      "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
+    },
+    {
+      "id": "gallery-pool",
       "kind": "background",
-      "what": "a near-black blue-graphite circuit board as the reel's ground: routed traces, vias and a die/scribe grid generated per world cell so it scrolls as one continuous world, a violet→teal silicon sheen drifting across, grain"
+      "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
     },
     {
-      "id": "caption-laser-etch",
+      "id": "caption-lit-glass",
       "kind": "caption",
-      "what": "headline subtitle laser-etched into the board: a green laser dot runs each word's baseline and burns it in left→right (hot mint → ink); key words sit in a chip-package outline with pin ticks and a pin-1 dot"
+      "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
     },
     {
-      "id": "fold-into-tag",
-      "kind": "transition",
-      "what": "the hero word GOOGLE folds down into the first word of its chip's tag (GOOGLE CLOUD TPU 8tx) as the chip slides aside for AMD's socket"
+      "id": "heat-shimmer-impact",
+      "kind": "shot",
+      "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
     }
   ],
   "motionRef": [
@@ -168,21 +179,9 @@
       ],
       "reel": [
         1.32,
-        1.62
+        1.67
       ],
-      "what": "beat C particle-build: the leader rides one letter ahead while a word builds at 0.04–0.045 s/letter (here NASDAQ along the package edge), letter curve E.bez(.2,.8,.3,1), no read"
-    },
-    {
-      "card": "ig-DfEBI1SFOQS",
-      "ref": [
-        4.43,
-        4.57
-      ],
-      "reel": [
-        0.0,
-        0.18
-      ],
-      "what": "beat B clip-reveal cadence (~0.035–0.05 s/letter, E.bez(.25,.1,.25,1)) re-set as a top-down lithography exposure of AMD from frame 0"
+      "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
     },
     {
       "card": "ig-DfEBI1SFOQS",
@@ -191,10 +190,10 @@
         5.3
       ],
       "reel": [
-        3.48,
+        3.5,
         4.8
       ],
-      "what": "beat B read: the number holds ~1.3 s with a slow push (3 %) and live elements, then the exit move fires"
+      "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
     }
   ]
 }

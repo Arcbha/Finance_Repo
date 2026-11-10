@@ -141,7 +141,7 @@ E.shot('VitrineHook', ctx => {
       shB = E.el(`<div class="abs" data-asset="glass-shards" style="left:0;top:0;width:1080px;height:1920px"></div>`);
       amdEl = word('AMD', `-webkit-text-stroke:1.5px rgba(200,230,240,.26)`); amdEl.dataset.asset = 'amd-type';
       // the case front: pane, bands, etched words, cracks
-      caseF = E.el(`<div class="abs" style="${box}"></div>`);
+      caseF = E.el(`<div class="abs" style="${box};-webkit-box-reflect:below 0 linear-gradient(transparent 76%,rgba(255,255,255,.13))"></div>`);
       pane = E.el(`<div class="abs" style="left:0;top:0;width:${CW}px;height:${CHh}px;background:linear-gradient(135deg,rgba(190,230,240,.11),rgba(190,230,240,.03) 45%,rgba(190,230,240,.08));box-shadow:inset 0 0 0 2px rgba(235,248,250,.5),inset 0 2px 0 rgba(255,255,255,.55),0 30px 80px rgba(0,0,0,.35)"></div>`);
       const band = (y, h) => `<div class="abs" style="left:0;top:${y}px;width:${CW}px;height:${h}px;background:linear-gradient(180deg,rgba(205,236,246,.20),rgba(205,236,246,.12));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 0 ${y ? 1 : -1}px 0 rgba(235,248,250,.35)"></div>`;
       pane.insertAdjacentHTML('beforeend', band(0, 120) + band(480, 100));
@@ -150,8 +150,8 @@ E.shot('VitrineHook', ctx => {
       yourEl = etch('YOUR', YOURX, B1Y); yourEl.dataset.asset = 'your-type';
       nqEl = etch('NASDAQ 100', NQX, B1Y); nqEl.dataset.asset = 'nasdaq-type';
       fundEl = etch('FUND', FUNDX, B2Y); fundEl.dataset.asset = 'fund-type';
-      crackSvg = E.el(`<svg class="abs" data-asset="fracture-lines" width="${CW}" height="${CHh}" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 0 3px rgba(220,245,255,.8))"></svg>`);
-      cracks.forEach(cp => cp.forEach(c => { const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pe.setAttribute('d', c.d); pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', 'rgba(240,252,255,.92)'); pe.setAttribute('stroke-width', '2'); pe.setAttribute('stroke-dasharray', c.len.toFixed(1)); pe.setAttribute('stroke-dashoffset', c.len.toFixed(1)); crackSvg.append(pe); crackEls.push({ pe, len: c.len }) }));
+      crackSvg = E.el(`<svg class="abs" data-asset="fracture-lines" width="${CW}" height="${CHh}" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(220,245,255,.95)) drop-shadow(0 0 12px rgba(170,230,250,.5))"></svg>`);
+      cracks.forEach(cp => cp.forEach(c => { const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pe.setAttribute('d', c.d); pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', 'rgba(244,253,255,.98)'); pe.setAttribute('stroke-width', '3'); pe.setAttribute('stroke-dasharray', c.len.toFixed(1)); pe.setAttribute('stroke-dashoffset', c.len.toFixed(1)); crackSvg.append(pe); crackEls.push({ pe, len: c.len }) }));
       caseF.append(pane, glint, yourEl, nqEl, fundEl, crackSvg);
       shF = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`);
       shards.forEach((s, i) => {
@@ -168,7 +168,9 @@ E.shot('VitrineHook', ctx => {
       const R = E.room, c = R.cam(t), L = R.lamp(t);
       const s0 = F / (F - c.z), sA = F / (F + AZ - c.z), sD = F / (F + DEP - c.z);
       const exitK = zoomIn(P(t, N - .05, N + .3));
-      css(root, { transform: `scale(${(1 + .07 * exitK).toFixed(4)})`, transformOrigin: '478px 860px', filter: exitK > .01 ? `blur(${(6 * exitK).toFixed(2)}px)` : 'none' });
+      const wp = R.wipe(t);
+      css(root, { transform: `scale(${(1 + .07 * exitK).toFixed(4)})`, transformOrigin: '478px 860px', filter: exitK > .01 ? `blur(${(6 * exitK).toFixed(2)}px)` : 'none',
+        clipPath: wp.done ? 'polygon(0 0,0 0,0 0)' : wp.on ? `polygon(-400px 0px,${(wp.Lx + 160).toFixed(1)}px 0px,${(wp.Lx - 120).toFixed(1)}px 1920px,-400px 1920px)` : 'none' });
 
       // ---- the case (lowers 0.30–0.62 s, trembles under pressure, bursts at SH)
       const drop = -760 * (1 - heavy(P(t, LOW0, LOW1))), caseOn = t >= LOW0 - .01 && t < SH;
