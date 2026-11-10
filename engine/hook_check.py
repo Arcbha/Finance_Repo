@@ -13,7 +13,9 @@ purpose ∈ company · figure · tension · payoff · context. Checks, over the 
   1. declared: a company (name or ticker) and texts covering at least company + figure + tension;
   2. the company is ON SCREEN by 1.0 s;
   3. every text visible on screen is part of a declared text (letters typed on or split around the subject count) —
-     anything else ("Wait,", "Look,", "TRACK X 0542 Y 0699", "tracking the") is filler and fails.
+     anything else ("Wait,", "Look,", "TRACK X 0542 Y 0699", "tracking the") is filler and fails;
+  4. opener.moves {leader, impact, ground, exit, type}: no reference signature motif (studio/hook-motifs.json) and no
+     slot identical to the last two reels' (E-027). Missing moves = a warning.
 The PREVIEW stamp is ignored. Captions are not scanned (hooks run with subtitles off).
 """
 import asyncio, json, re, sys
@@ -74,7 +76,32 @@ def check(slug):
     if stray:
         fails.append(f"{len(stray)} undeclared text(s) — filler with no job in the story: " +
                      ", ".join(f"{k!r} at {v:.1f}s" for k, v in list(stray.items())[:6]))
-    res = {"pass": not fails, "fails": fails, "company_on_screen_s": seen_company, "declared": texts, "window_s": end}
+    # hook move set (editor 2026-11-10: "it's a repeat of the first animation style of neon dot moving"; E-027): the opener
+    # declares its moves — leader / impact / ground / exit / type — and none may repeat the last two reels' or a hook
+    # reference's signature motif (studio/hook-motifs.json). References teach grammar and timing, never motifs (AGENTS.md).
+    warn = []
+    moves = op.get("moves") or {}
+    if not moves:
+        warn.append("opener.moves not declared (leader/impact/ground/exit/type) — repeats can't be checked")
+    else:
+        mtext = {k: norm(str(v)) for k, v in moves.items()}
+        motifs = json.loads((ROOT / "studio/hook-motifs.json").read_text()) if (ROOT / "studio/hook-motifs.json").exists() else {}
+        hits = [f"{k}: '{m}' ({ref})" for ref, ms in motifs.items() if not ref.startswith("_") for m in ms for k, v in mtext.items() if norm(m) in v]
+        if hits:
+            fails.append("borrowed reference motif in the hook — " + "; ".join(hits[:4]))
+        others = []
+        for q in sorted(ROOT.glob("studio/reels/*/shotlist.json"), key=lambda q: q.stat().st_mtime, reverse=True):
+            if q.parent.name == slug:
+                continue
+            om = (json.loads(q.read_text()).get("opener") or {}).get("moves")
+            if om:
+                others.append((q.parent.name, {k: norm(str(v)) for k, v in om.items()}))
+            if len(others) == 2:
+                break
+        same = [f"{k} = {name}'s" for name, om in others for k, v in mtext.items() if v and om.get(k) == v]
+        if same:
+            fails.append("hook move repeats a recent reel — " + ", ".join(same))
+    res = {"pass": not fails, "fails": fails, "warnings": warn, "company_on_screen_s": seen_company, "declared": texts, "window_s": end}
     (reel / "audit").mkdir(exist_ok=True)
     (reel / "audit/hook.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     return res
@@ -83,8 +110,9 @@ def check(slug):
 def line(res):
     if res.get("note"):
         return res["note"]
-    return ("✓ hook text: company on screen at " + f"{res['company_on_screen_s']}s, every word declared with a purpose") if res["pass"] \
-        else "✗ hook text: " + " · ".join(res["fails"])
+    w = (" · ⚠ " + " · ".join(res.get("warnings") or [])) if res.get("warnings") else ""
+    return ("✓ hook text: company on screen at " + f"{res['company_on_screen_s']}s, every word declared with a purpose" + w) if res["pass"] \
+        else "✗ hook text: " + " · ".join(res["fails"]) + w
 
 
 if __name__ == "__main__":

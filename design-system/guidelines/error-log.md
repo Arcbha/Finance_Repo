@@ -540,3 +540,22 @@ with a flag. (us-stocks-3-risks, re-audited: 37 % measurably kinetic, not the 10
 **Rule (T28/T34).** A flagged beat counts only when the render shows assets swapping at ≥ 0.8/s inside it
 (`kinetic_snap_rate_min`, Sol ≈ 2/s); style_audit names every "flagged but not kinetic" window. Kinetic means kinetic
 typography and snapping story assets on the A-roll — a reference (Sol) is grammar to learn, never a look to copy.
+
+---
+
+## E-027 · Studio: the reference's signature motif reused as the hook (the "neon dot")
+
+**Symptom.** amd-google-epyc-rally's hook (LithoHook) led every hit with a green signal pulse; nvidia's SplatHook led with
+a red comet. The editor (2026-11-10): "it's a repeat of the first animation style of neon dot moving … the reference is
+for you to understand how big the motion-graphics world is — world apart from us." Both hooks borrowed the reference
+ig-DfEBI1SFOQS's particle leader, and both read flat next to it (background, tones, type tints, transitions).
+
+**Cause.** T44 forbade repeating the previous reel's move set, but nothing stopped two reels from repeating the
+REFERENCE's motif under new names (comet → pulse), and the brief listed "a leading element that delivers each hit" as
+grammar when it is the reference's signature.
+
+**Rule (T44, AGENTS.md → References).** Grammar = timing, cadence, scale, curves; motif = the reference's recognisable
+devices — never reused. The opener declares `opener.moves` {leader, impact, ground, exit, type}; hook_check fails a
+move that names a reference motif (studio/hook-motifs.json, one entry per studied hook reference) or repeats either of
+the last two reels' moves. Look: material and light (depth, light falloff, type tints, bloom, texture) — the colorist's
+grade sets the film look before the director builds.
