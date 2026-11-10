@@ -13,6 +13,12 @@ Format:
 ```
 
 ## Open
+### 2026-11-10 · shot · KineticHook (splat / letter-build / slam / particle)
+- Needed by: none yet (ig-DfEBI1SFOQS; editor wants this level of opening hook before the explainer)
+- Stand-in used: OpeningFigure with a single enter
+- What it should do: dark-ground type shot with props: comet streak firing into a scale-overshoot word + spray/drip specks; per-letter clip-from-bottom reveal at 0.035-0.05 s/letter; accelerating scale slam (1 to 3.8 in 0.27 s) with blur ending on a 1-frame white fill; particle that draws axis lines and leads the text edge; squash-line or slice-smear exit. Numbers in references/cards/ig-DfEBI1SFOQS/motion/spec.md.
+- Evidence: 1 card (ig-DfEBI1SFOQS)
+
 ### 2026-11-09 · engine · Per-property easing + distance-scaled durations on shot entrances
 - Needed by: none yet (ig-DfWHoQrDbSZ, no note; editor asked its learnings go to pacer/transitioner)
 - Stand-in used: single E.eOut entrance for every property
