@@ -120,7 +120,7 @@ colorist, critic, learner) and to Claude Code itself.
 
 ## Studio pipeline (golden "Launch Language") — separate from the Remotion flow above
 
-The studio is a second production line that runs alongside the Remotion flow: an HTML + Playwright engine (`engine/`), driven by a shot list. Its spec is `golden/MOTION-SYSTEM.md`, and the golden reel wins any disagreement. Inside `studio/`, `engine/`, `references/`, `news/` and `golden/`: **Inter only**; the Satoshi, ReelCanvas and Remotion rules above don't apply.
+The studio is a second production line that runs alongside the Remotion flow: an HTML + Playwright engine (`engine/`), driven by a shot list. Its spec is `golden/MOTION-SYSTEM.md`, and the golden reel wins any disagreement. Inside `studio/`, `engine/`, `references/`, `news/` and `golden/`: **Inter** for body and captions, and the hook's display face comes from its design language (`studio/design-languages.json`, fonts in `engine/runtime/fonts`); the Satoshi, ReelCanvas and Remotion rules above don't apply.
 - Memory: `studio/PLAYBOOK.md` (rules with evidence counts), `references/index.json`, `studio/requests.md`, `studio/journal/`, `studio/exemplars/`.
 - Per-reel agents read only PLAYBOOK + references/index.json + at most 2 sheets. Never the whole journal.
 - `golden/` is read-only.

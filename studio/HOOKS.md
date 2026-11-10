@@ -5,6 +5,16 @@ presented around that story in the first 2 seconds. Not informational reels — 
 factor for retail investors … asking a question or making it a thriller." The screenshot is raw material: the
 director finds the stake. Research notes at the end (practitioner sources — directional, not platform data).
 
+## 0 · Design language first (editor, 2026-11-10: "I wanted all three to have totally 3 different design inspirations but all seem siblings")
+Choose the hook's DESIGN LANGUAGE before any move or colour: `studio/design-languages.json` (kinetic-type · editorial-swiss ·
+object-film · collage-zine · ui-world · generative-data · cinematic-photo · illustration, and growing). A language fixes what
+carries the frame, the display face (engine/runtime/fonts: Anton, Archivo, Space Grotesk, Unbounded, Fraunces, DM Serif Display,
+JetBrains Mono, Instrument Serif, Inter), the composition grammar and the motion grammar. Siblings happen when only the moves and
+palette change inside one language on the same words and clock: the three AMD versions of 2026-11-10 were all kinetic-type,
+all Anton, all the same word list in the same order. N versions = N languages, N display faces, N hero carriers, and each
+version picks its own on-screen words (company by 0.5 s and the whole figure stay). `engine/hook_check.py` fails a version that
+shares a sibling's language or uses one inside its 3-hook cooldown. The library expands the horizon; it never limits creativity.
+
 ## 1 · The stake (script, 0–2 s)
 Every reel answers one question the viewer already has about **their own money**. Write it before anything else:
 `STAKE: <what the viewer could gain, lose or miss> · QUESTION: <the one question the reel answers>`.

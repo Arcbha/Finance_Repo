@@ -121,6 +121,27 @@ def check(slug):
         clash += [f"{slot} '{f}' family = a hook reference's motif" for slot in ("leader", "impact", "ground") for f in fam_of(mtext.get(slot, "")) & ref_fams]
         if clash:
             fails.append("hook move family already used — " + "; ".join(sorted(set(clash))[:5]))
+    # design language (studio/design-languages.json): declared, known, not a sibling's, not inside its cooldown
+    dl_p = ROOT / "studio/design-languages.json"
+    if dl_p.exists():
+        langs = json.loads(dl_p.read_text())["languages"]
+        lang = op.get("design_language")
+        if not lang:
+            fails.append("opener.design_language missing — pick one from studio/design-languages.json")
+        elif lang not in langs:
+            fails.append(f"opener.design_language '{lang}' is not in studio/design-languages.json (add it there first)")
+        else:
+            base = re.sub(r"-[a-z]$", "", slug)
+            sibs = [q for q in (ROOT / "studio/reels").glob(base + "-*/shotlist.json") if q.parent.name != slug and re.fullmatch(re.escape(base) + r"-[a-z]", q.parent.name)]
+            for q in sibs:
+                if ((json.loads(q.read_text()).get("opener") or {}).get("design_language")) == lang:
+                    fails.append(f"design language '{lang}' = sibling version {q.parent.name} — versions must be different languages")
+            reg_p = ROOT / "studio/hook-registry.json"
+            hooks = (json.loads(reg_p.read_text()) if reg_p.exists() else {"hooks": []})["hooks"]
+            recent = [h for h in hooks if not h["slug"].startswith(base)][-3:]
+            used = {n for n, d in langs.items() for u in d.get("used_by", []) if not u.startswith(base)}
+            if lang in used and any(h["slug"] in langs[lang].get("used_by", []) for h in recent) and not op.get("language_by_editor"):
+                fails.append(f"design language '{lang}' was used by one of the last 3 hooks (cooldown) — choose another, or set opener.language_by_editor if the editor asked for it")
     res = {"pass": not fails, "fails": fails, "warnings": warn, "company_on_screen_s": seen_company, "declared": texts, "window_s": end}
     (reel / "audit").mkdir(exist_ok=True)
     (reel / "audit/hook.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
