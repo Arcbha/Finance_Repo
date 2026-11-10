@@ -1,6 +1,6 @@
 {
  "slug": "us-stocks-3-risks",
- "pass": true,
+ "pass": false,
  "targets": "golden/metrics.json (golden v3)",
  "checks": [
   {
@@ -107,9 +107,9 @@
   },
   {
    "check": "Kinetic coverage",
-   "pass": true,
-   "observed": "100% of the runtime in kinetic beats (5 beat(s))",
-   "target": "≥ 60 % — the kinetic grammar runs the whole reel, not one portion (T34)"
+   "pass": false,
+   "observed": "37% of the runtime in measurably kinetic beats (2/5 flagged beats) · flagged but not kinetic on screen: 0.0–1.8s (0.6/s), 4.1–28.9s (0.6/s), 43.9–47.5s (0.6/s)",
+   "target": "≥ 60 % in beats that snap ≥ 0.8 assets/s on screen — the flag alone doesn't count (T34)"
   },
   {
    "check": "A-roll spine",
@@ -198,7 +198,7 @@
   {
    "check": "No repeat from the last reel",
    "pass": true,
-   "observed": "textures/background differ from us-stocks-sol-open-hook",
+   "observed": "textures/background differ from nvidia-huang-nasdaq-rebound",
    "target": "no texture or background reused from the previous reel"
   },
   {

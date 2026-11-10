@@ -525,3 +525,18 @@ editor: "script English written the AI way". Separately, a stock trading-app pho
 
 **Rule (T31).** script_check fails these phrases (list in engine/script_check.py) and any clause > 10 words. A stock
 photo with legible tickers/figures gets `"soft": <px>` blur in its B-roll entry (no figure on screen that isn't ours).
+
+---
+
+## E-026 · Studio: "kinetic" flags on infographic shots (the audit trusted the flag)
+
+**Symptom.** nvidia-huang-nasdaq-rebound's first 10 s: a tile, a price-chart panel, diagrams — 3–4 assets, no pinned type
+anchor, nothing snapping. The editor (2026-11-10): "This is again B-roll animations. We had decided to have A-roll kinetic
+visuals — where is that?" Every shot carried `props.kinetic: true`, so "Kinetic coverage" passed at 100 %.
+
+**Cause.** The coverage check summed the length of flagged shots; it never looked at the screen. A director can satisfy T34
+with a flag. (us-stocks-3-risks, re-audited: 37 % measurably kinetic, not the 100 % it reported.)
+
+**Rule (T28/T34).** A flagged beat counts only when the render shows assets swapping at ≥ 0.8/s inside it
+(`kinetic_snap_rate_min`, Sol ≈ 2/s); style_audit names every "flagged but not kinetic" window. Kinetic means kinetic
+typography and snapping story assets on the A-roll — a reference (Sol) is grammar to learn, never a look to copy.
