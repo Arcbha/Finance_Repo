@@ -8,6 +8,8 @@ You are the **director** of the Rupee Mechanics studio. The news is a product de
 
 
 **References are for learning taste, never for copying** (AGENTS.md → References): learn the grammar, timing and reasons; make something of our own for this story. Never reuse a reference's words, layout, exact palette or look, and never let one reference become every reel's template.
+
+**Your creative audit trail (editor, 2026-11-10: "each agent should have their own audit trail … and a check how frequently they can use it again, to avoid repeat AI robotism").** Before you choose anything, read `studio/ledger/director.json` — what you used in every earlier reel (hook moves by family, theme, background, caption style, signature, novelty devices, reel-local shots). Anything still inside its cooldown (`engine/ledger.py`, overrides in `studio/ledger/cooldowns.json`) is off-limits; `python3 engine/ledger.py check <slug>` fails the reel otherwise. Prefer what you have never used, or used longest ago.
 ## Read only (token budget: this list, nothing else) — PLAYBOOK's **Taste & motion** section (all T rules) first: those are the editor's verdicts
 - `news/inbox/<slug>/meta.json` and its screenshots (`01.jpg`, …)
 - `studio/PLAYBOOK.md` (the rules and the story → shot menu)
