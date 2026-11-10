@@ -3,61 +3,61 @@
  "used": {
   "director": {
    "hook_leader": [
-    "macro-snap"
+    "rack focus down a tilted nickel lid whil"
    ],
    "hook_impact": [
-    "extruded-type"
+    "lid lift the heat spreader lifts off tow"
    ],
    "hook_ground": [
-    "perspective-type"
+    "cold graphite product stage cyclorama fa"
    ],
    "hook_exit": [
-    "glyph-mask-transition"
+    "travelling-light"
    ],
    "theme": [
-    "ember"
+    "noir"
    ],
    "background": [
-    "furnace-hall"
+    "graphite-sweep"
    ],
    "caption_style": [
-    "caption-ingot"
+    "caption-etch-line"
    ],
    "signature": [
-    "CrucibleHook"
+    "LidLift"
    ],
    "novelty": [
-    "crucible-ring",
-    "true-extrusion",
-    "plus-door",
-    "socket-press",
-    "furnace-hall",
-    "caption-ingot"
+    "lid-lift",
+    "focus-engraving",
+    "reassembly-orbit",
+    "host-socket",
+    "graphite-sweep",
+    "caption-etch-line"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "CrucibleHook",
-    "SocketPick"
+    "HostSocket",
+    "LidLift"
    ]
   },
   "colorist": {
    "accent_family": [
-    "yellow"
+    "cyan"
    ],
    "accent": [
-    "#ffb020"
+    "#4cd9ff"
    ],
    "ground_family": [
     "dark-neutral"
    ],
    "grade": [
-    "shadows warm · highlights warm · grain · vignette"
+    "shadows cool · highlights warm · grain · vignette"
    ]
   },
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glyph-mask-transition"
+    "travelling-light"
    ]
   },
   "pacer": {

@@ -13,71 +13,70 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "noir",
-  "label": "graphite black, white ink, acid lime",
-  "dark": true,
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
   "canvas": [
-   "#1b1c21",
-   "#101114",
-   "#08090a"
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
   ],
-  "ink": "#f3f3ef",
-  "inkRGB": "243,243,239",
-  "sub": "#8e919b",
-  "shadowRGB": "0,0,0",
-  "accent": "#c4f135",
-  "accentRGB": "196,241,53",
-  "accentHi": "#e2ff8c",
-  "onAccent": "#0c0d0f",
-  "surf0": "#202127",
-  "surf1": "#17181c",
-  "track": "#30323a",
-  "chip": "#24262c",
-  "line": "#2c2e35",
-  "gain": "#3fd98a",
-  "gainRGB": "63,217,138",
-  "gainHi": "#9af0c2",
-  "loss": "#ff5247",
-  "lossRGB": "255,82,71",
-  "lossHi": "#ff9a92",
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
   "field": [
-   "#8fc111",
-   "#c4f135",
-   "#e6ff9e"
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
   ],
-  "fieldGlow": "#f6ffd8",
-  "fieldDeep": "#5f8a00",
-  "onField": "#0c0d0f",
-  "onFieldRGB": "12,13,15",
-  "cells": "20,30,0",
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
   "cellsBg": [
-   "#c4f135",
-   "#86b40f",
-   "#36500a"
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
   ],
-  "capGlow": "8,9,10",
+  "capGlow": "253,248,241",
   "capField": [
-   "#0c0d0f",
-   "#2f4a00",
-   "#8c1a10",
-   "#0d5a32"
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
   ],
   "capDark": [
    "#ffffff",
-   "#e2ff8c",
-   "#ff9a92",
-   "#9af0c2"
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
   ],
-  "accentText": "#c4f135",
+  "accentText": "#c2531a",
   "capLight": [
-   "#f3f3ef",
-   "#c4f135",
-   "#ff5247",
-   "#3fd98a"
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
   ],
   "capMarker": false,
-  "fieldCapMode": "blue",
-  "endField": "canvas"
+  "fieldCapMode": "dark"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -86,8 +85,8 @@
   {
    "kind": "step",
    "at": 1.777,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.006,
+   "lvl": 0.006,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -95,7 +94,7 @@
   },
   {
    "kind": "step",
-   "at": 4.803,
+   "at": 5.153,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -104,8 +103,8 @@
   {
    "kind": "step",
    "at": 6.56,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.006,
+   "lvl": 0.006,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -122,8 +121,8 @@
   {
    "kind": "step",
    "at": 11.981,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.006,
+   "lvl": 0.006,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -132,8 +131,8 @@
   {
    "kind": "step",
    "at": 13.988,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.012,
+   "lvl": 0.012,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -142,8 +141,8 @@
   {
    "kind": "step",
    "at": 16.615,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -152,8 +151,8 @@
   {
    "kind": "step",
    "at": 18.428,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -162,8 +161,8 @@
   {
    "kind": "step",
    "at": 19.922,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -172,8 +171,8 @@
   {
    "kind": "step",
    "at": 21.527,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -182,8 +181,8 @@
   {
    "kind": "step",
    "at": 23.793,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -192,8 +191,8 @@
   {
    "kind": "step",
    "at": 25.288,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -202,8 +201,8 @@
   {
    "kind": "step",
    "at": 26.93,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -212,8 +211,8 @@
   {
    "kind": "step",
    "at": 29.444,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -222,8 +221,8 @@
   {
    "kind": "step",
    "at": 30.872,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -232,8 +231,8 @@
   {
    "kind": "step",
    "at": 32.508,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -242,8 +241,8 @@
   {
    "kind": "step",
    "at": 35.327,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -252,8 +251,8 @@
   {
    "kind": "step",
    "at": 36.875,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -270,8 +269,8 @@
   {
    "kind": "step",
    "at": 39.814,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.006,
+   "lvl": 0.006,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -280,8 +279,8 @@
   {
    "kind": "step",
    "at": 41.307,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.012,
+   "lvl": 0.012,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -290,8 +289,8 @@
   {
    "kind": "step",
    "at": 42.69,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -300,8 +299,8 @@
   {
    "kind": "step",
    "at": 44.184,
-   "amt": 0.0,
-   "lvl": 0.0,
+   "amt": 0.018,
+   "lvl": 0.018,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -310,57 +309,52 @@
  ],
  "broll": [],
  "localShots": [
-  "BeltHook",
-  "PickBelt"
+  "CutArgument",
+  "TearHook"
  ],
  "localFiles": [
-  "BeltHook",
-  "PickBelt",
-  "belt"
+  "CutArgument",
+  "TearHook",
+  "zine"
  ],
- "background": "petrol-fog",
+ "background": "kraft-zine",
  "novelty": [
   {
-   "id": "fund-belt",
+   "id": "paper-tear-hook",
    "kind": "shot",
-   "what": "the Nasdaq 100 fund as a conveyor belt of chip packages in a server hall: the belt brakes on the company's name, its rail carries the fund's name, and the story's package leaps off it at the peak"
+   "what": "collage-zine hook in stop-motion on 2s: the kraft sheet tears from the left edge in four accelerating steps, the lower half rips away with the fund labels on it and uncovers the stake word printed underneath; the CEO's riso cut-out hops"
   },
   {
-   "id": "belt-edge-rise",
+   "id": "page-peel",
    "kind": "transition",
-   "what": "the belt's top edge is the stage floor: the old word sinks behind it as the stake word springs whole out of it (one soft overshoot)"
+   "what": "the whole hook page peels off from the bottom-right corner: a half-plane clip plus its reflected kraft back with a drop shadow, posed on 2s, onto an identical empty spread the next shot starts from"
   },
   {
-   "id": "chiplet-collage-burst",
-   "kind": "shot",
-   "what": "the leaping CPU package throws out its chiplets as a collage of die cards in three grades (teal, flamingo, pale) at uneven 2-frame steps, cleared before the figure lands"
+   "id": "riso-cutout",
+   "kind": "broll",
+   "what": "press photos turned into hand-cut riso prints: scissor polygon silhouette with a paper border, black ink screen at 45 deg plus a misregistered teal underprint"
   },
   {
-   "id": "petrol-fog",
+   "id": "kraft-zine",
    "kind": "background",
-   "what": "petrol server-hall fog: radial teal ground with falloff, rack-light columns receding on both walls, drifting fog banks, a far belt running the other way in the haze, a cold floor glow, and a flamingo bloom that ignites where the number lands"
+   "what": "kraft paper stock with fibres and mottling, a drifting window light and a warm vignette"
   },
   {
-   "id": "split-belt-collision",
-   "kind": "shot",
-   "what": "split-screen as two belts: AMD's belt rolls in across the top half against Google's, the CPU is lifted from one onto the other on 'picked', and AMD's belt is knocked out as the halves collide"
-  },
-  {
-   "id": "photo-through-type",
-   "kind": "shot",
-   "what": "the payoff word is a window: AMD drops in huge with Lisa Su holding the chip seen through its letters (pale rim, slow pan inside)"
-  },
-  {
-   "id": "caption-rail-label",
+   "id": "caption-scrap-strip",
    "kind": "caption",
-   "what": "signature subtitle from row 5: 2–3-word groups slide along a steel rail in a mask, key words on the hook's die-cut sticker plates"
+   "what": "each subtitle word slapped on as its own torn paper scrap (wide black Archivo), the emphasised word in DM Serif on a vermilion scrap, re-posed by hand on 3s"
+  },
+  {
+   "id": "collage-argument",
+   "kind": "shot",
+   "what": "second frames as a paste-up argument: Google's side (cut-out, mark, a pile of teal paper chips) is cut down the gutter and shoved aside, AMD's black paper CPU slapped on, a ransom-note PICKED and a marker arrow join them"
   }
  ],
- "signature": "PickBelt",
+ "signature": "CutArgument",
  "camera": "v2",
  "shots": [
   {
-   "type": "BeltHook",
+   "type": "TearHook",
    "in": null,
    "props": {
     "fig": {
@@ -388,14 +382,14 @@
    }
   },
   {
-   "type": "PickBelt",
+   "type": "CutArgument",
    "in": null,
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "at": {
-    "in": 4.803,
+    "in": 5.153,
     "google": 5.193,
     "makes": 5.651,
     "own": 6.301,
@@ -492,7 +486,7 @@
     }
    ],
    "out": 1.777,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 1.777,
@@ -512,7 +506,7 @@
     }
    ],
    "out": 2.353,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 2.353,
@@ -544,7 +538,7 @@
     }
    ],
    "out": 5.193,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 5.193,
@@ -576,7 +570,7 @@
     }
    ],
    "out": 6.56,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 6.56,
@@ -596,7 +590,7 @@
     }
    ],
    "out": 7.565,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 7.565,
@@ -634,7 +628,7 @@
     }
    ],
    "out": 9.824,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 9.824,
@@ -672,7 +666,7 @@
     }
    ],
    "out": 11.981,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 11.981,
@@ -704,7 +698,7 @@
     }
    ],
    "out": 13.988,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 13.988,
@@ -724,7 +718,7 @@
     }
    ],
    "out": 14.846,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 14.846,
@@ -756,7 +750,7 @@
     }
    ],
    "out": 16.615,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 16.615,
@@ -794,7 +788,7 @@
     }
    ],
    "out": 18.428,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 18.428,
@@ -832,7 +826,7 @@
     }
    ],
    "out": 19.922,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 19.922,
@@ -864,7 +858,7 @@
     }
    ],
    "out": 21.527,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 21.527,
@@ -896,7 +890,7 @@
     }
    ],
    "out": 23.793,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 23.793,
@@ -922,7 +916,7 @@
     }
    ],
    "out": 25.288,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 25.288,
@@ -954,7 +948,7 @@
     }
    ],
    "out": 26.93,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 26.93,
@@ -980,7 +974,7 @@
     }
    ],
    "out": 29.444,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 29.444,
@@ -1006,7 +1000,7 @@
     }
    ],
    "out": 30.872,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 30.872,
@@ -1038,7 +1032,7 @@
     }
    ],
    "out": 32.508,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 32.508,
@@ -1064,7 +1058,7 @@
     }
    ],
    "out": 33.351,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 33.351,
@@ -1102,7 +1096,7 @@
     }
    ],
    "out": 35.327,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 35.327,
@@ -1140,7 +1134,7 @@
     }
    ],
    "out": 36.875,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 36.875,
@@ -1160,7 +1154,7 @@
     }
    ],
    "out": 37.96,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 37.96,
@@ -1192,7 +1186,7 @@
     }
    ],
    "out": 39.814,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 39.814,
@@ -1230,7 +1224,7 @@
     }
    ],
    "out": 41.307,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 41.307,
@@ -1250,7 +1244,7 @@
     }
    ],
    "out": 42.69,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 42.69,
@@ -1288,7 +1282,7 @@
     }
    ],
    "out": 44.184,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 44.184,
@@ -1308,7 +1302,7 @@
     }
    ],
    "out": 45.018,
-   "style": "rail-label"
+   "style": "scrap-strip"
   },
   {
    "in": 45.018,
@@ -1340,7 +1334,7 @@
     }
    ],
    "out": 46.564,
-   "style": "rail-label"
+   "style": "scrap-strip"
   }
  ]
 }

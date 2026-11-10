@@ -85,8 +85,8 @@
   {
    "kind": "step",
    "at": 1.777,
-   "amt": 0.006,
-   "lvl": 0.006,
+   "amt": 0.003,
+   "lvl": 0.003,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -94,7 +94,7 @@
   },
   {
    "kind": "step",
-   "at": 4.623,
+   "at": 4.803,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -103,8 +103,8 @@
   {
    "kind": "step",
    "at": 6.56,
-   "amt": 0.006,
-   "lvl": 0.006,
+   "amt": 0.003,
+   "lvl": 0.003,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -121,6 +121,16 @@
   {
    "kind": "step",
    "at": 11.981,
+   "amt": 0.003,
+   "lvl": 0.003,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 13.988,
    "amt": 0.006,
    "lvl": 0.006,
    "dur": 0,
@@ -130,19 +140,9 @@
   },
   {
    "kind": "step",
-   "at": 13.988,
-   "amt": 0.012,
-   "lvl": 0.012,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
    "at": 16.615,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -151,8 +151,8 @@
   {
    "kind": "step",
    "at": 18.428,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -161,8 +161,8 @@
   {
    "kind": "step",
    "at": 19.922,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -171,8 +171,8 @@
   {
    "kind": "step",
    "at": 21.527,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -181,8 +181,8 @@
   {
    "kind": "step",
    "at": 23.793,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -191,8 +191,8 @@
   {
    "kind": "step",
    "at": 25.288,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -201,8 +201,8 @@
   {
    "kind": "step",
    "at": 26.93,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -211,8 +211,8 @@
   {
    "kind": "step",
    "at": 29.444,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -221,8 +221,8 @@
   {
    "kind": "step",
    "at": 30.872,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -231,8 +231,8 @@
   {
    "kind": "step",
    "at": 32.508,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -241,8 +241,8 @@
   {
    "kind": "step",
    "at": 35.327,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -251,8 +251,8 @@
   {
    "kind": "step",
    "at": 36.875,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -269,6 +269,16 @@
   {
    "kind": "step",
    "at": 39.814,
+   "amt": 0.003,
+   "lvl": 0.003,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 41.307,
    "amt": 0.006,
    "lvl": 0.006,
    "dur": 0,
@@ -278,19 +288,9 @@
   },
   {
    "kind": "step",
-   "at": 41.307,
-   "amt": 0.012,
-   "lvl": 0.012,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
    "at": 42.69,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -299,8 +299,8 @@
   {
    "kind": "step",
    "at": 44.184,
-   "amt": 0.018,
-   "lvl": 0.018,
+   "amt": 0.01,
+   "lvl": 0.01,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -309,67 +309,68 @@
  ],
  "broll": [],
  "localShots": [
-  "FoldoutHook",
-  "TornPick"
+  "HostSlot",
+  "PingHook"
  ],
  "localFiles": [
-  "FoldoutHook",
-  "TornPick",
-  "bone"
+  "HostSlot",
+  "PingHook",
+  "fundworld",
+  "look"
  ],
- "background": "bone-stock",
+ "background": "studio-cyc",
  "novelty": [
   {
-   "id": "popup-factsheet",
+   "id": "notification-tap-hook",
    "kind": "shot",
-   "what": "kinetic-type hook as a pop-up book: the fund factsheet tilts into a spread with a standing back page, and the die-cut stake word and figure stand up off the page leaving letter-shaped holes and real cast shadows"
+   "what": "ui-world hook: a push notification drops onto a light-mode phone mid-flight at frame 0, a thumb tap grows it into the fund screen, holdings build outward from the AMD row, one scroll, and the row lifts off the list as its price steps once"
   },
   {
-   "id": "crease-unfold",
-   "kind": "transition",
-   "what": "every word arrives by unfolding out of a crease in the paper: a sheet bent round the word flattens, a vertical flap swings open, an accordion strip opens panel by panel"
-  },
-  {
-   "id": "ink-wick",
+   "id": "chip-breakout",
    "kind": "shot",
-   "what": "capillary ink: cobalt rises up a paper word from its foot with a fibrous displaced edge that dries tighter; the colour then drains to ink as the next word takes it (type tint follows the voice)"
+   "what": "the gain chip leaves the phone's screen plane on the figure word, counter-rotates to face the lens and lands at hero size in front of the defocused phone; later it docks back as a badge and hops onto the EPYC card (repeatable asset, 4 states)"
   },
   {
-   "id": "ink-soak",
+   "id": "host-slot-sheet",
+   "kind": "shot",
+   "what": "Google's spec card inside the app: its own TPU die lights core by core and stacks, a Host CPU slot opens, the card lifts out of the phone toward the lens and the thumb drops AMD's EPYC card into the slot"
+  },
+  {
+   "id": "app-push-nav",
    "kind": "transition",
-   "what": "light-to-dark scene change as navy ink spreading through paper fibres from one point, with a cobalt fringe running ahead like ink separating on wet paper"
+   "what": "hand-off by the phone's own navigation: the next screen pushes in from the right edge, the old one parallax-dims behind, while the camera pulls back from the row to the whole phone"
   },
   {
-   "id": "paper-tear",
-   "kind": "transition",
-   "what": "dark-to-light scene change as a real tear: a ragged line with a white fibre core on both torn edges, the halves leave in opposite directions and the sheet beneath is the next scene"
-  },
-  {
-   "id": "bone-stock",
+   "id": "studio-cyc",
    "kind": "background",
-   "what": "seeded heavy bone paper: laid-sheet mottling, 2,800 fibres, pores and a soft key-light falloff, with a navy stock variant from the same generator"
+   "what": "daylight product-studio cyclorama: pale cool ground, soft top-left key that breathes, floor seam falloff, two drifting window-light bands, the phone's long contact shadow"
   },
   {
-   "id": "caption-proof-fold",
+   "id": "caption-ui-toast",
    "kind": "caption",
-   "what": "headline subtitle whose 2–3-word groups open out of a crease about their baseline; the key word is cobalt with a hand-ruled hairline drawn under it"
+   "what": "the subtitle as an app toast at the top of the frame: white pill, ink Inter, the emphasised word on a mint chip; captionless through section 1 where the UI carries the words"
   }
  ],
- "signature": "FoldoutHook",
+ "signature": "HostSlot",
  "camera": "v2",
  "shots": [
   {
-   "type": "FoldoutHook",
+   "type": "PingHook",
    "in": null,
    "props": {
     "fig": {
-     "value": 13.26,
-     "display": "+13.3%",
-     "basis": "close 9 Nov 508.58 vs close 6 Nov 449.04 (computed: +13.259 %)",
+     "value": 508.58,
+     "prev": 449.04,
+     "currency": "USD",
+     "dp": 2,
+     "display": "$508.58",
+     "basis": "AMD close 9 Nov 508.58 vs close 6 Nov 449.04 (both in checks; change computed by compile = +13.26 %), shown as the app row's price step 449.04 -> 508.58 and the +13.3% chip",
      "sources": [
-      "https://api.nasdaq.com/api/quote/AMD/info?assetclass=stocks (+13.26%, marketStatus Closed)",
-      "https://query1.finance.yahoo.com/v8/finance/chart/AMD (closes 449.04 → 508.58)"
-     ]
+      "https://api.nasdaq.com/api/quote/AMD/historical",
+      "https://query1.finance.yahoo.com/v8/finance/chart/AMD"
+     ],
+     "change": 13.2594,
+     "pts": 59.54
     },
     "aroll": true,
     "kinetic": true
@@ -387,14 +388,14 @@
    }
   },
   {
-   "type": "TornPick",
+   "type": "HostSlot",
    "in": null,
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "at": {
-    "in": 4.623,
+    "in": 4.803,
     "google": 5.193,
     "makes": 5.651,
     "own": 6.301,
@@ -491,7 +492,7 @@
     }
    ],
    "out": 1.777,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 1.777,
@@ -511,7 +512,7 @@
     }
    ],
    "out": 2.353,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 2.353,
@@ -543,7 +544,7 @@
     }
    ],
    "out": 5.193,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 5.193,
@@ -575,7 +576,7 @@
     }
    ],
    "out": 6.56,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 6.56,
@@ -595,7 +596,7 @@
     }
    ],
    "out": 7.565,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 7.565,
@@ -633,7 +634,7 @@
     }
    ],
    "out": 9.824,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 9.824,
@@ -671,7 +672,7 @@
     }
    ],
    "out": 11.981,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 11.981,
@@ -703,7 +704,7 @@
     }
    ],
    "out": 13.988,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 13.988,
@@ -723,7 +724,7 @@
     }
    ],
    "out": 14.846,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 14.846,
@@ -755,7 +756,7 @@
     }
    ],
    "out": 16.615,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 16.615,
@@ -793,7 +794,7 @@
     }
    ],
    "out": 18.428,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 18.428,
@@ -831,7 +832,7 @@
     }
    ],
    "out": 19.922,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 19.922,
@@ -863,7 +864,7 @@
     }
    ],
    "out": 21.527,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 21.527,
@@ -895,7 +896,7 @@
     }
    ],
    "out": 23.793,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 23.793,
@@ -921,7 +922,7 @@
     }
    ],
    "out": 25.288,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 25.288,
@@ -953,7 +954,7 @@
     }
    ],
    "out": 26.93,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 26.93,
@@ -979,7 +980,7 @@
     }
    ],
    "out": 29.444,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 29.444,
@@ -1005,7 +1006,7 @@
     }
    ],
    "out": 30.872,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 30.872,
@@ -1037,7 +1038,7 @@
     }
    ],
    "out": 32.508,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 32.508,
@@ -1063,7 +1064,7 @@
     }
    ],
    "out": 33.351,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 33.351,
@@ -1101,7 +1102,7 @@
     }
    ],
    "out": 35.327,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 35.327,
@@ -1139,7 +1140,7 @@
     }
    ],
    "out": 36.875,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 36.875,
@@ -1159,7 +1160,7 @@
     }
    ],
    "out": 37.96,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 37.96,
@@ -1191,7 +1192,7 @@
     }
    ],
    "out": 39.814,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 39.814,
@@ -1229,7 +1230,7 @@
     }
    ],
    "out": 41.307,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 41.307,
@@ -1249,7 +1250,7 @@
     }
    ],
    "out": 42.69,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 42.69,
@@ -1287,7 +1288,7 @@
     }
    ],
    "out": 44.184,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 44.184,
@@ -1307,7 +1308,7 @@
     }
    ],
    "out": 45.018,
-   "style": "proof-fold"
+   "style": "ui-toast"
   },
   {
    "in": 45.018,
@@ -1339,7 +1340,7 @@
     }
    ],
    "out": 46.564,
-   "style": "proof-fold"
+   "style": "ui-toast"
   }
  ]
 }

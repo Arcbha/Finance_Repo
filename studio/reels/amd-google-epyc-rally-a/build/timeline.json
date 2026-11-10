@@ -13,70 +13,71 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "ember",
-  "label": "warm cream, espresso ink, burnt orange",
-  "dark": false,
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
   "canvas": [
-   "#fdf8f1",
-   "#f4ebdf",
-   "#e9dccb"
+   "#1b1c21",
+   "#101114",
+   "#08090a"
   ],
-  "ink": "#2b1810",
-  "inkRGB": "43,24,16",
-  "sub": "#8b7160",
-  "shadowRGB": "60,30,10",
-  "accent": "#d2601a",
-  "accentRGB": "210,96,26",
-  "accentHi": "#f09550",
-  "onAccent": "#ffffff",
-  "surf0": "#fffaf3",
-  "surf1": "#f8efe3",
-  "track": "#eadbc8",
-  "chip": "#f3e7d8",
-  "line": "#ecdfcf",
-  "gain": "#2c8a56",
-  "gainRGB": "44,138,86",
-  "gainHi": "#86d1a5",
-  "loss": "#c9331d",
-  "lossRGB": "201,51,29",
-  "lossHi": "#f08a73",
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
   "field": [
-   "#a8400c",
-   "#d2601a",
-   "#f3a35e"
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
   ],
-  "fieldGlow": "#ffe8cf",
-  "fieldDeep": "#6e2405",
-  "onField": "#ffffff",
-  "onFieldRGB": "255,255,255",
-  "cells": "255,215,175",
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
   "cellsBg": [
-   "#c4561a",
-   "#7a2c09",
-   "#2a0f03"
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
   ],
-  "capGlow": "253,248,241",
+  "capGlow": "8,9,10",
   "capField": [
-   "#ffffff",
-   "#ffe2c4",
-   "#ffd2c8",
-   "#c9f0d6"
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
   ],
   "capDark": [
    "#ffffff",
-   "#ffc48f",
-   "#ff9f8a",
-   "#a6e3bf"
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
   ],
-  "accentText": "#c2531a",
+  "accentText": "#c4f135",
   "capLight": [
-   "#2b1810",
-   "#c2531a",
-   "#c9331d",
-   "#2c8a56"
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
   ],
   "capMarker": false,
-  "fieldCapMode": "dark"
+  "fieldCapMode": "blue",
+  "endField": "canvas"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -94,7 +95,7 @@
   },
   {
    "kind": "step",
-   "at": 4.773,
+   "at": 5.003,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -309,52 +310,52 @@
  ],
  "broll": [],
  "localShots": [
-  "CrucibleHook",
-  "SocketPick"
+  "HostSocket",
+  "LidLift"
  ],
  "localFiles": [
-  "CrucibleHook",
-  "SocketPick",
-  "furnace"
+  "HostSocket",
+  "LidLift",
+  "epycKit"
  ],
- "background": "furnace-hall",
+ "background": "graphite-sweep",
  "novelty": [
   {
-   "id": "crucible-ring",
+   "id": "lid-lift",
    "kind": "shot",
-   "what": "kinetic-type hook: the fund is a crucible on a foundry floor whose wall is a ring of 3D letters (NASDAQ 100 FUND) round a molten pool; AMD stands in it; the words ignite from dark iron as spoken; JUMPED stands up out of the pool toward the lens"
+   "what": "object-film hook: a CSS-3D EPYC package (substrate, SMD caps, 13 dies, nickel lid with a copper underside) shaded per face from its rotated normal; on the stake word the lid lifts to the lens, the dies rise lit from inside, the lid turns over to show the figure etched in copper"
   },
   {
-   "id": "true-extrusion",
+   "id": "focus-engraving",
    "kind": "shot",
-   "what": "Anton set with real 3D depth: 8-18 z-stacked layers in a preserve-3d root, the depth itself animates (extrudes 0 -> 1 on the impact) and parallaxes with the camera"
+   "what": "type that exists only in the focal plane: engraved words on a tilted lid stay soft and dim until the rack focus reaches their depth, then catch die-light and settle into metal"
   },
   {
-   "id": "plus-door",
+   "id": "reassembly-orbit",
    "kind": "transition",
-   "what": "the figure's + glyph is a door: it scales open in ln-space (0.36 s) with a powder-blue edge while the hook scales into it, and the next scene is inside the glyph"
+   "what": "the hero object seals itself and orbits into the out-of-focus foreground while the next object glides in from the depth of the same lit void; the hand-off is a focus change, not a cut"
   },
   {
-   "id": "socket-press",
+   "id": "host-socket",
    "kind": "shot",
-   "what": "second frames: Google's TPU slab and an empty CPU socket stand up facing each other; the AMD ingot from the hook is pressed into the socket and its heat reaches the edge of Google's chip"
+   "what": "second frames: Google's TPU tray with an empty host socket; the foreground AMD package racks into focus and seats in it on the spoken name, and both chips breathe together"
   },
   {
-   "id": "furnace-hall",
+   "id": "graphite-sweep",
    "kind": "background",
-   "what": "raven-black furnace hall: an amber heat-bloom from the bottom edge whose height follows the story's heat, wavering heat columns, slow warm smoke, a cold powder-blue rim only on Google's side"
+   "what": "a product stage in a cold void: cyclorama falloff, an overhead softbox out of focus, a floor pool of the object's ice-cyan light that follows the object, slow haze"
   },
   {
-   "id": "caption-ingot",
+   "id": "caption-etch-line",
    "kind": "caption",
-   "what": "headline subtitle whose words arrive white-hot and cool to cream over 0.4 s with a short lateral smear; the key word stays hot amber, seated on a dark iron bar cast under it"
+   "what": "subtitle line in small Space Grotesk that etches in by focus (blur 8 to 0), the emphasised word in die-light cyan"
   }
  ],
- "signature": "CrucibleHook",
+ "signature": "LidLift",
  "camera": "v2",
  "shots": [
   {
-   "type": "CrucibleHook",
+   "type": "LidLift",
    "in": null,
    "props": {
     "fig": {
@@ -382,14 +383,14 @@
    }
   },
   {
-   "type": "SocketPick",
+   "type": "HostSocket",
    "in": null,
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "at": {
-    "in": 4.773,
+    "in": 5.003,
     "google": 5.193,
     "makes": 5.651,
     "own": 6.301,
@@ -486,7 +487,7 @@
     }
    ],
    "out": 1.777,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 1.777,
@@ -506,7 +507,7 @@
     }
    ],
    "out": 2.353,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 2.353,
@@ -538,7 +539,7 @@
     }
    ],
    "out": 5.193,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 5.193,
@@ -570,7 +571,7 @@
     }
    ],
    "out": 6.56,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 6.56,
@@ -590,7 +591,7 @@
     }
    ],
    "out": 7.565,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 7.565,
@@ -628,7 +629,7 @@
     }
    ],
    "out": 9.824,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 9.824,
@@ -666,7 +667,7 @@
     }
    ],
    "out": 11.981,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 11.981,
@@ -698,7 +699,7 @@
     }
    ],
    "out": 13.988,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 13.988,
@@ -718,7 +719,7 @@
     }
    ],
    "out": 14.846,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 14.846,
@@ -750,7 +751,7 @@
     }
    ],
    "out": 16.615,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 16.615,
@@ -788,7 +789,7 @@
     }
    ],
    "out": 18.428,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 18.428,
@@ -826,7 +827,7 @@
     }
    ],
    "out": 19.922,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 19.922,
@@ -858,7 +859,7 @@
     }
    ],
    "out": 21.527,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 21.527,
@@ -890,7 +891,7 @@
     }
    ],
    "out": 23.793,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 23.793,
@@ -916,7 +917,7 @@
     }
    ],
    "out": 25.288,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 25.288,
@@ -948,7 +949,7 @@
     }
    ],
    "out": 26.93,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 26.93,
@@ -974,7 +975,7 @@
     }
    ],
    "out": 29.444,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 29.444,
@@ -1000,7 +1001,7 @@
     }
    ],
    "out": 30.872,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 30.872,
@@ -1032,7 +1033,7 @@
     }
    ],
    "out": 32.508,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 32.508,
@@ -1058,7 +1059,7 @@
     }
    ],
    "out": 33.351,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 33.351,
@@ -1096,7 +1097,7 @@
     }
    ],
    "out": 35.327,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 35.327,
@@ -1134,7 +1135,7 @@
     }
    ],
    "out": 36.875,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 36.875,
@@ -1154,7 +1155,7 @@
     }
    ],
    "out": 37.96,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 37.96,
@@ -1186,7 +1187,7 @@
     }
    ],
    "out": 39.814,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 39.814,
@@ -1224,7 +1225,7 @@
     }
    ],
    "out": 41.307,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 41.307,
@@ -1244,7 +1245,7 @@
     }
    ],
    "out": 42.69,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 42.69,
@@ -1282,7 +1283,7 @@
     }
    ],
    "out": 44.184,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 44.184,
@@ -1302,7 +1303,7 @@
     }
    ],
    "out": 45.018,
-   "style": "caption-ingot"
+   "style": "etch-line"
   },
   {
    "in": 45.018,
@@ -1334,7 +1335,7 @@
     }
    ],
    "out": 46.564,
-   "style": "caption-ingot"
+   "style": "etch-line"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
  "slug": "amd-google-epyc-rally-a",
- "theme": "ember",
- "background": "furnace-hall",
+ "theme": "noir",
+ "background": "graphite-sweep",
  "camera": "v2",
- "signature": "CrucibleHook",
+ "signature": "LidLift",
  "captions": {
   "style": "play",
   "rhythm": "even",
@@ -15,12 +15,12 @@
    0.018
   ],
   "rotation": [
-   "caption-ingot"
+   "etch-line"
   ]
  },
  "shots": [
   {
-   "type": "CrucibleHook",
+   "type": "LidLift",
    "props": {
     "fig": "figures:amd_mon_close_pct",
     "aroll": true,
@@ -39,13 +39,13 @@
    }
   },
   {
-   "type": "SocketPick",
+   "type": "HostSocket",
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "anchors": {
-    "in": "word:Google-0.42",
+    "in": "word:Google-0.19",
     "google": "word:Google",
     "makes": "word:makes",
     "own": "word:own",
@@ -54,7 +54,7 @@
     "but": "word:but",
     "still": "word:still",
     "picked": "word:picked",
-    "amd": "word:AMD"
+    "amd": "word:AMD#1"
    }
   },
   {
@@ -86,6 +86,7 @@
   }
  ],
  "opener": {
+  "design_language": "object-film",
   "style": "bold",
   "company": [
    "AMD",
@@ -95,6 +96,10 @@
    {
     "text": "AMD",
     "purpose": "company"
+   },
+   {
+    "text": "EPYC",
+    "purpose": "context"
    },
    {
     "text": "YOUR",
@@ -123,48 +128,63 @@
    {
     "text": "GOOGLE",
     "purpose": "payoff"
+   },
+   {
+    "text": "TPU",
+    "purpose": "context"
+   },
+   {
+    "text": "OWN",
+    "purpose": "tension"
+   },
+   {
+    "text": "AI CHIP",
+    "purpose": "context"
+   },
+   {
+    "text": "HOST CPU",
+    "purpose": "payoff"
    }
   ],
   "moves": {
-   "leader": "macro snap: frame 0 is an extreme close on the white-hot inside of the M and snaps out to the whole AMD slab; after that heat is the only leader, each word ignites from dark iron to white and cools to cream as it is spoken, nothing travels to it",
-   "impact": "JUMPED stands up out of a molten pool toward the lens while its true 3D depth extrudes from 0 to 18 layers in 0.12 s, white-hot; the AMD ingot is thrown up to the top right glowing amber",
-   "ground": "furnace hall: raven-black, one amber heat-bloom rising from the bottom edge with wavering heat columns and slow smoke; a crucible on the casting floor whose wall is a ring of letters, NASDAQ 100 FUND, in perspective around a molten pool",
-   "exit": "glyph mask: the + of +13.3% scales open in ln-space until it fills the frame, a powder-blue edge round it, and inside the glyph is Google's cold world",
-   "type": "Anton cast as metal with true 3D extrusion (z-stacked depth), cream faces, the stake word white-hot amber; entries carry smear ghosts; the figure flat with hard-stepped depth",
-   "layout": "a zigzag in perspective, never the centred stack: before the peak a ring of type around AMD with YOUR hanging top left; after it the hot AMD ingot top right, JUMPED leaning back from a near left edge, +13.3% right-aligned lower right with its tag"
-  },
-  "design_language": "kinetic-type"
+   "leader": "rack focus down a tilted nickel lid while the chip turns to face the lens: each engraved word exists only once the focal plane reaches it",
+   "impact": "lid lift: the heat spreader lifts off toward the lens, thirteen dies rise out of the package lit from inside, and the lid turns over in the air to show the figure on its copper underside",
+   "ground": "cold graphite product stage: cyclorama falloff, an out-of-focus overhead softbox, a floor that catches a pool of ice-cyan die-light, slow haze",
+   "exit": "reassembly orbit: the lid drops back and seals, the package orbits into the out-of-focus foreground while Google's tray glides in from the depth of the same void",
+   "type": "small Space Grotesk 600 set as the object's own markings: laser engraving on nickel, the stake word as the IO die's emissive mark, the figure etched in copper; no slab words",
+   "layout": "an exploded axis on a diagonal: the package sinks lower right while its lid hangs upper left facing the lens; words live on the object, never a centred stack"
+  }
  },
  "novelty": [
   {
-   "id": "crucible-ring",
+   "id": "lid-lift",
    "kind": "shot",
-   "what": "kinetic-type hook: the fund is a crucible on a foundry floor whose wall is a ring of 3D letters (NASDAQ 100 FUND) round a molten pool; AMD stands in it; the words ignite from dark iron as spoken; JUMPED stands up out of the pool toward the lens"
+   "what": "object-film hook: a CSS-3D EPYC package (substrate, SMD caps, 13 dies, nickel lid with a copper underside) shaded per face from its rotated normal; on the stake word the lid lifts to the lens, the dies rise lit from inside, the lid turns over to show the figure etched in copper"
   },
   {
-   "id": "true-extrusion",
+   "id": "focus-engraving",
    "kind": "shot",
-   "what": "Anton set with real 3D depth: 8-18 z-stacked layers in a preserve-3d root, the depth itself animates (extrudes 0 -> 1 on the impact) and parallaxes with the camera"
+   "what": "type that exists only in the focal plane: engraved words on a tilted lid stay soft and dim until the rack focus reaches their depth, then catch die-light and settle into metal"
   },
   {
-   "id": "plus-door",
+   "id": "reassembly-orbit",
    "kind": "transition",
-   "what": "the figure's + glyph is a door: it scales open in ln-space (0.36 s) with a powder-blue edge while the hook scales into it, and the next scene is inside the glyph"
+   "what": "the hero object seals itself and orbits into the out-of-focus foreground while the next object glides in from the depth of the same lit void; the hand-off is a focus change, not a cut"
   },
   {
-   "id": "socket-press",
+   "id": "host-socket",
    "kind": "shot",
-   "what": "second frames: Google's TPU slab and an empty CPU socket stand up facing each other; the AMD ingot from the hook is pressed into the socket and its heat reaches the edge of Google's chip"
+   "what": "second frames: Google's TPU tray with an empty host socket; the foreground AMD package racks into focus and seats in it on the spoken name, and both chips breathe together"
   },
   {
-   "id": "furnace-hall",
+   "id": "graphite-sweep",
    "kind": "background",
-   "what": "raven-black furnace hall: an amber heat-bloom from the bottom edge whose height follows the story's heat, wavering heat columns, slow warm smoke, a cold powder-blue rim only on Google's side"
+   "what": "a product stage in a cold void: cyclorama falloff, an overhead softbox out of focus, a floor pool of the object's ice-cyan light that follows the object, slow haze"
   },
   {
-   "id": "caption-ingot",
+   "id": "caption-etch-line",
    "kind": "caption",
-   "what": "headline subtitle whose words arrive white-hot and cool to cream over 0.4 s with a short lateral smear; the key word stays hot amber, seated on a dark iron bar cast under it"
+   "what": "subtitle line in small Space Grotesk that etches in by focus (blur 8 to 0), the emphasised word in die-light cyan"
   }
  ],
  "motionRef": []

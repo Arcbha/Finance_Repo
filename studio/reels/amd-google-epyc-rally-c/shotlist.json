@@ -1,26 +1,26 @@
 {
  "slug": "amd-google-epyc-rally-c",
- "theme": "noir",
- "background": "petrol-fog",
+ "theme": "ember",
+ "background": "kraft-zine",
  "camera": "v2",
- "signature": "PickBelt",
+ "signature": "CutArgument",
  "captions": {
   "style": "play",
   "rhythm": "even",
   "camera": "phrase",
   "levels": [
    0.0,
-   0.0,
-   0.0,
-   0.0
+   0.006,
+   0.012,
+   0.018
   ],
   "rotation": [
-   "rail-label"
+   "scrap-strip"
   ]
  },
  "shots": [
   {
-   "type": "BeltHook",
+   "type": "TearHook",
    "props": {
     "fig": "figures:amd_mon_close_pct",
     "aroll": true,
@@ -39,13 +39,13 @@
    }
   },
   {
-   "type": "PickBelt",
+   "type": "CutArgument",
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "anchors": {
-    "in": "word:Google-0.39",
+    "in": "word:Google-0.04",
     "google": "word:Google",
     "makes": "word:makes",
     "own": "word:own",
@@ -54,7 +54,7 @@
     "but": "word:but",
     "still": "word:still",
     "picked": "word:picked",
-    "amd": "word:AMD"
+    "amd": "word:AMD#1"
    }
   },
   {
@@ -86,6 +86,7 @@
   }
  ],
  "opener": {
+  "design_language": "collage-zine",
   "style": "bold",
   "company": [
    "AMD",
@@ -97,23 +98,19 @@
     "purpose": "company"
    },
    {
-    "text": "YOUR",
+    "text": "in your",
     "purpose": "tension"
    },
    {
-    "text": "NASDAQ",
+    "text": "NASDAQ-100",
     "purpose": "context"
    },
    {
-    "text": "100",
+    "text": "fund",
     "purpose": "context"
    },
    {
-    "text": "FUND",
-    "purpose": "context"
-   },
-   {
-    "text": "JUMPED",
+    "text": "jumped",
     "purpose": "tension"
    },
    {
@@ -121,83 +118,61 @@
     "purpose": "figure"
    },
    {
-    "text": "MONDAY CLOSE",
+    "text": "IN A DAY",
     "purpose": "context"
    },
    {
-    "text": "GOOGLE",
-    "purpose": "payoff"
-   },
-   {
-    "text": "OWN",
-    "purpose": "tension"
-   },
-   {
-    "text": "AI",
+    "text": "own AI chips",
     "purpose": "context"
    },
    {
-    "text": "CHIPS",
+    "text": "TPU",
     "purpose": "context"
-   },
-   {
-    "text": "BUT",
-    "purpose": "tension"
    },
    {
     "text": "PICKED",
     "purpose": "payoff"
-   },
-   {
-    "text": "GOOGLE CLOUD TPU 8tx",
-    "purpose": "context"
    }
   ],
   "moves": {
-   "leader": "the fund is a conveyor belt of chip packages: a lateral slide brings the AMD package in under the giant word, and each word rides in as a sticker prop on the package or on the belt rail",
-   "impact": "chiplet collage: on 'jumped' the AMD package leaps off the belt and its chiplets erupt as an image burst of die cards in 2-frame steps, while JUMPED springs whole out of the belt's top edge and AMD sinks behind it",
-   "ground": "petrol server-hall fog: tinted teal haze with receding rack-light columns, drifting fog banks, a far belt running the other way and a cold floor glow; a flamingo bloom ignites behind the figure",
-   "exit": "the belt surges and carries the whole hook off frame on a lateral slide; the next item riding in on the same belt is Google",
-   "type": "Anton set huge with its foot hidden behind the belt, words ride as sticker props, a stutter build before the peak; the stake word and the figure are the only emissive flamingo type",
-   "layout": "a belt line low across the frame: AMD stands behind it, after the jump the package hovers right, +13.3% fills the top and JUMPED stands on the belt; never the centred stack"
-  },
-  "design_language": "kinetic-type"
+   "leader": "scissor-cut paper pieces hand-pasted down in stop-motion on 2s: each piece is pressed onto the kraft with one overshoot and a wiggle, masking tape pulled on in three poses; nothing travels to a word",
+   "impact": "paper tear: the kraft sheet rips open from the left edge in four accelerating steps, and on the stake word its lower half is torn away, taking the fund labels with it and uncovering the vermilion word that was under the paper; the cut-out of Lisa Su hops",
+   "ground": "kraft zine stock with fibres and mottling under a soft window light, a riso-black under-sheet with uneven ink coverage and a teal underprint glow, paper pieces casting soft contact shadows",
+   "exit": "page peel: the whole paste-up curls off from the bottom-right corner, its kraft back folding over in poses on 2s, onto the next zine spread",
+   "type": "DM Serif Display lower-case stake word in riso vermilion with a teal misregistration offset; wide black Archivo (112-125 % width) labels on masking tape and red paper; Instrument Serif italic hand-cut slips; the figure in DM Serif on a torn paper tag",
+   "layout": "diagonal paste-up, never the centred stack: AMD scrap top left over Lisa Su's hair, her cut-out running off the right edge, the tear crossing under her, the stake word and the figure tag low left on the uncovered black"
+  }
  },
  "novelty": [
   {
-   "id": "fund-belt",
+   "id": "paper-tear-hook",
    "kind": "shot",
-   "what": "the Nasdaq 100 fund as a conveyor belt of chip packages in a server hall: the belt brakes on the company's name, its rail carries the fund's name, and the story's package leaps off it at the peak"
+   "what": "collage-zine hook in stop-motion on 2s: the kraft sheet tears from the left edge in four accelerating steps, the lower half rips away with the fund labels on it and uncovers the stake word printed underneath; the CEO's riso cut-out hops"
   },
   {
-   "id": "belt-edge-rise",
+   "id": "page-peel",
    "kind": "transition",
-   "what": "the belt's top edge is the stage floor: the old word sinks behind it as the stake word springs whole out of it (one soft overshoot)"
+   "what": "the whole hook page peels off from the bottom-right corner: a half-plane clip plus its reflected kraft back with a drop shadow, posed on 2s, onto an identical empty spread the next shot starts from"
   },
   {
-   "id": "chiplet-collage-burst",
-   "kind": "shot",
-   "what": "the leaping CPU package throws out its chiplets as a collage of die cards in three grades (teal, flamingo, pale) at uneven 2-frame steps, cleared before the figure lands"
+   "id": "riso-cutout",
+   "kind": "broll",
+   "what": "press photos turned into hand-cut riso prints: scissor polygon silhouette with a paper border, black ink screen at 45 deg plus a misregistered teal underprint"
   },
   {
-   "id": "petrol-fog",
+   "id": "kraft-zine",
    "kind": "background",
-   "what": "petrol server-hall fog: radial teal ground with falloff, rack-light columns receding on both walls, drifting fog banks, a far belt running the other way in the haze, a cold floor glow, and a flamingo bloom that ignites where the number lands"
+   "what": "kraft paper stock with fibres and mottling, a drifting window light and a warm vignette"
   },
   {
-   "id": "split-belt-collision",
-   "kind": "shot",
-   "what": "split-screen as two belts: AMD's belt rolls in across the top half against Google's, the CPU is lifted from one onto the other on 'picked', and AMD's belt is knocked out as the halves collide"
-  },
-  {
-   "id": "photo-through-type",
-   "kind": "shot",
-   "what": "the payoff word is a window: AMD drops in huge with Lisa Su holding the chip seen through its letters (pale rim, slow pan inside)"
-  },
-  {
-   "id": "caption-rail-label",
+   "id": "caption-scrap-strip",
    "kind": "caption",
-   "what": "signature subtitle from row 5: 2–3-word groups slide along a steel rail in a mask, key words on the hook's die-cut sticker plates"
+   "what": "each subtitle word slapped on as its own torn paper scrap (wide black Archivo), the emphasised word in DM Serif on a vermilion scrap, re-posed by hand on 3s"
+  },
+  {
+   "id": "collage-argument",
+   "kind": "shot",
+   "what": "second frames as a paste-up argument: Google's side (cut-out, mark, a pile of teal paper chips) is cut down the gutter and shoved aside, AMD's black paper CPU slapped on, a ransom-note PICKED and a marker arrow join them"
   }
  ],
  "motionRef": []

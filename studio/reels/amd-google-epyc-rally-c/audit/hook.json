@@ -9,23 +9,19 @@
    "purpose": "company"
   },
   {
-   "text": "YOUR",
+   "text": "in your",
    "purpose": "tension"
   },
   {
-   "text": "NASDAQ",
+   "text": "NASDAQ-100",
    "purpose": "context"
   },
   {
-   "text": "100",
+   "text": "fund",
    "purpose": "context"
   },
   {
-   "text": "FUND",
-   "purpose": "context"
-  },
-  {
-   "text": "JUMPED",
+   "text": "jumped",
    "purpose": "tension"
   },
   {
@@ -33,37 +29,21 @@
    "purpose": "figure"
   },
   {
-   "text": "MONDAY CLOSE",
+   "text": "IN A DAY",
    "purpose": "context"
   },
   {
-   "text": "GOOGLE",
-   "purpose": "payoff"
-  },
-  {
-   "text": "OWN",
-   "purpose": "tension"
-  },
-  {
-   "text": "AI",
+   "text": "own AI chips",
    "purpose": "context"
   },
   {
-   "text": "CHIPS",
+   "text": "TPU",
    "purpose": "context"
-  },
-  {
-   "text": "BUT",
-   "purpose": "tension"
   },
   {
    "text": "PICKED",
    "purpose": "payoff"
-  },
-  {
-   "text": "GOOGLE CLOUD TPU 8tx",
-   "purpose": "context"
   }
  ],
- "window_s": 4.803
+ "window_s": 5.0
 }

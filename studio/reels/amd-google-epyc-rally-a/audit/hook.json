@@ -1,16 +1,16 @@
 {
- "pass": false,
- "fails": [
-  "design language 'kinetic-type' = sibling version amd-google-epyc-rally-b — versions must be different languages",
-  "design language 'kinetic-type' = sibling version amd-google-epyc-rally-c — versions must be different languages",
-  "design language 'kinetic-type' was used by one of the last 3 hooks (cooldown) — choose another, or set opener.language_by_editor if the editor asked for it"
- ],
+ "pass": true,
+ "fails": [],
  "warnings": [],
  "company_on_screen_s": 0.0,
  "declared": [
   {
    "text": "AMD",
    "purpose": "company"
+  },
+  {
+   "text": "EPYC",
+   "purpose": "context"
   },
   {
    "text": "YOUR",
@@ -39,7 +39,23 @@
   {
    "text": "GOOGLE",
    "purpose": "payoff"
+  },
+  {
+   "text": "TPU",
+   "purpose": "context"
+  },
+  {
+   "text": "OWN",
+   "purpose": "tension"
+  },
+  {
+   "text": "AI CHIP",
+   "purpose": "context"
+  },
+  {
+   "text": "HOST CPU",
+   "purpose": "payoff"
   }
  ],
- "window_s": 4.773
+ "window_s": 5.0
 }

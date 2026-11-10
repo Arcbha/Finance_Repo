@@ -1,7 +1,24 @@
-# Colour — amd-google-epyc-rally-c
-**Idea:** Petrol server-hall fog: a deep teal-blue mid-dark world where a hot flamingo-pink bloom ignites around the number, with butter-yellow reserved for the stake in loss.
-- Accent #FF4F9A (hook, <=5% / ink or bloom), counter #FFD84A (sparing), ground #12384A / #0C2431 / #07141D, type #E8F4F1.
-- Grade: `eq=contrast=1.08:saturation=1.12:gamma=0.98,curves=all='0/0 0.1/0.05 0.5/0.52 0.9/0.94 1/1',colorbalance=rs=0.06:bs=0.03:rm=0.02:rh=-0.02:bh=0.02,vignette=PI/5,noise=alls=6:allf=t`
-- Signals: move: +13.3%: hot and saturated; news: deal: bright, a spike of attention; brand: countering AMD red; pink-magenta is the heat signature of the rally; sector: semiconductors/data centre: cooled halls, thermal imaging; moment: none forced; hook_word: JUMPED: glow flaring out of cold glass
-- Learns ig-DfGEE7DIvjU (blue world, magenta shadows, hot pink spike) and ig-DfXTi-Yoveg (deep teal-blue plus pink). Non-black tinted mid-dark ground, magenta-pink spike absent from the library.
-- Versus the rejected v3 violet/jade: none of its hues, ground or grade character reused.
+# Colour: amd-google-epyc-rally-c (collage-zine)
+
+Kraft-paper zine with one riso vermilion spot and a print-teal underprint, ink-black type.
+
+## Signals
+- move: +13.3% in a day (449.04 to 508.58), big, hot
+- news: deal/partnership: Google to use AMD EPYC CPUs beside TPUs
+- brand: AMD red-orange kept to logo plate; palette not a template
+- sector: semiconductors: silicon, cleanroom, die light
+- moment: Monday close, Nasdaq 100 funds in Indian portfolios
+- hook_word: JUMPED
+
+## Tokens
+- accent #EF3B2D: hook/hero share, ≤5%
+- counter #1E6F8C: sparing opposite
+- ground ['#D8C3A0', '#C9B28A']
+- type #1B1512
+
+## Grade
+`eq=contrast=1.07:saturation=1.1:gamma=1.0,colorbalance=rs=0.03:bs=-0.04:rh=0.02:bh=-0.03,noise=alls=7:allf=t`
+
+## Why / direction extended
+Mid saturated warm ground, print colours; two-ink riso logic keeps one accent. Warm split-tone and visible paper grain suit torn-paper texture.
+Differs from rejected siblings (amber, cobalt, pink, violet, mint) and from the other three AMD versions by ground family and accent hue.

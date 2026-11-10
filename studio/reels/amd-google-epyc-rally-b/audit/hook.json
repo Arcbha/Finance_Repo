@@ -9,31 +9,23 @@
    "purpose": "company"
   },
   {
-   "text": "YOUR",
-   "purpose": "tension"
-  },
-  {
-   "text": "NASDAQ",
-   "purpose": "context"
-  },
-  {
-   "text": "100",
-   "purpose": "context"
-  },
-  {
-   "text": "NASDAQ 100",
-   "purpose": "context"
-  },
-  {
-   "text": "FUND",
-   "purpose": "context"
-  },
-  {
-   "text": "JUMPED",
-   "purpose": "tension"
-  },
-  {
    "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "Your Nasdaq 100 fund",
+   "purpose": "tension"
+  },
+  {
+   "text": "Holdings",
+   "purpose": "context"
+  },
+  {
+   "text": "$449.04",
+   "purpose": "figure"
+  },
+  {
+   "text": "$508.58",
    "purpose": "figure"
   },
   {
@@ -41,9 +33,21 @@
    "purpose": "context"
   },
   {
-   "text": "GOOGLE",
+   "text": "Made in-house",
+   "purpose": "context"
+  },
+  {
+   "text": "TPU 8tx",
+   "purpose": "context"
+  },
+  {
+   "text": "Host CPU",
+   "purpose": "tension"
+  },
+  {
+   "text": "EPYC",
    "purpose": "payoff"
   }
  ],
- "window_s": 4.623
+ "window_s": 4.803
 }

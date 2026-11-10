@@ -3,69 +3,67 @@
  "used": {
   "director": {
    "hook_leader": [
-    "conveyor-plates",
-    "prop-carrier",
-    "sparkle-sticker"
+    "scissor cut paper pieces hand pasted dow"
    ],
    "hook_impact": [
-    "collage-burst",
-    "conveyor-plates"
+    "paper tear the kraft sheet rips open fro"
    ],
    "hook_ground": [
-    "conveyor-plates"
+    "kraft zine stock with fibres and mottlin"
    ],
    "hook_exit": [
-    "conveyor-plates"
+    "page peel the whole paste up curls off f"
    ],
    "theme": [
-    "noir"
+    "ember"
    ],
    "background": [
-    "petrol-fog"
+    "kraft-zine"
    ],
    "caption_style": [
-    "caption-rail-label"
+    "caption-scrap-strip"
    ],
    "signature": [
-    "PickBelt"
+    "CutArgument"
    ],
    "novelty": [
-    "fund-belt",
-    "belt-edge-rise",
-    "chiplet-collage-burst",
-    "petrol-fog",
-    "split-belt-collision",
-    "photo-through-type",
-    "caption-rail-label"
+    "paper-tear-hook",
+    "page-peel",
+    "riso-cutout",
+    "kraft-zine",
+    "caption-scrap-strip",
+    "collage-argument"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "BeltHook",
-    "PickBelt"
+    "CutArgument",
+    "TearHook"
    ]
   },
   "colorist": {
    "accent_family": [
-    "pink"
+    "red"
    ],
    "accent": [
-    "#ff4f9a"
+    "#ef3b2d"
    ],
    "ground_family": [
-    "mid-blue"
+    "light-yellow"
    ],
    "grade": [
-    "shadows warm · highlights cool · grain · vignette"
+    "shadows warm · highlights warm · grain"
    ]
   },
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "conveyor-plates"
+    "page peel the whole paste up curls off f"
    ]
   },
   "pacer": {
-   "rhythm": []
+   "rhythm": [
+    "20-24 hits/10s · gaps varied"
+   ]
   },
   "storyteller": {
    "angle": [

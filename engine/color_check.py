@@ -137,9 +137,11 @@ def media(arg, root=ROOT):
     raise SystemExit(f"✗ no media for {arg} (git lfs pull it first?)")
 
 
-def gates(m):
+def gates(m, mono=False):
     prof = json.loads(PROFILE.read_text()) if PROFILE.exists() else {}
     G = {**DEFAULTS, **prof.get("gates", {})}
+    if mono:    # color.json "monochrome": true — a deliberate monochrome language (e.g. editorial-swiss) with one small signal
+        G["accent_share_range"] = [0.001, G["accent_share_range"][1]]; G["mid_chroma_min"] = 0.0
     rows = []
     add = lambda n, ok, seen, want: rows.append((ok, f"{'✓' if ok else '✗'} {n} · {seen} · want {want}"))
     add("Black point", m["black_point"] <= G["black_point_max"], f"L* p2 {m['black_point']}", f"≤ {G['black_point_max']} (real blacks, not lifted grey)")
@@ -253,7 +255,11 @@ def main():
     sys.path.insert(0, str(ROOT / "engine")); import motionlib as ml
     reel = ROOT / "studio/reels" / a.slug
     m = measure(ml.reel_video(a.slug, ROOT))
-    rows = gates(m) + palette_novelty(a.slug)
+    cj = ROOT / "studio/reels" / a.slug / "color.json"
+    mono = bool(cj.exists() and json.loads(cj.read_text()).get("monochrome"))
+    rows = gates(m, mono) + palette_novelty(a.slug)
+    if mono:
+        rows.append((True, "· Monochrome declared in color.json — accent share ≥ 0.1 % and muddy-mids relaxed (one signal colour by design)"))
     ok = all(g for g, _ in rows)
     txt = f"{'PASS' if ok else 'FAIL'} · colour · {a.slug}\n" + "\n".join(t for _, t in rows) + "\n"
     (reel / "audit").mkdir(exist_ok=True)

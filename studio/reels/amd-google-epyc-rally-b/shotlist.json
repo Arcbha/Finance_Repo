@@ -1,9 +1,9 @@
 {
  "slug": "amd-google-epyc-rally-b",
  "theme": "paper",
- "background": "bone-stock",
+ "background": "studio-cyc",
  "camera": "v2",
- "signature": "FoldoutHook",
+ "signature": "HostSlot",
  "captions": {
   "style": "play",
   "rhythm": "even",
@@ -11,18 +11,18 @@
   "levels": [
    0.0,
    0.006,
-   0.012,
-   0.018
+   0.003,
+   0.01
   ],
   "rotation": [
-   "proof-fold"
+   "ui-toast"
   ]
  },
  "shots": [
   {
-   "type": "FoldoutHook",
+   "type": "PingHook",
    "props": {
-    "fig": "figures:amd_mon_close_pct",
+    "fig": "figures:amd_mon_close",
     "aroll": true,
     "kinetic": true
    },
@@ -39,13 +39,13 @@
    }
   },
   {
-   "type": "TornPick",
+   "type": "HostSlot",
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "anchors": {
-    "in": "word:Google-0.57",
+    "in": "word:Google-0.39",
     "google": "word:Google",
     "makes": "word:makes",
     "own": "word:own",
@@ -54,7 +54,7 @@
     "but": "word:but",
     "still": "word:still",
     "picked": "word:picked",
-    "amd": "word:picked+0.458"
+    "amd": "word:AMD"
    }
   },
   {
@@ -86,6 +86,7 @@
   }
  ],
  "opener": {
+  "design_language": "ui-world",
   "style": "minimal",
   "company": [
    "AMD",
@@ -97,31 +98,23 @@
     "purpose": "company"
    },
    {
-    "text": "YOUR",
-    "purpose": "tension"
-   },
-   {
-    "text": "NASDAQ",
-    "purpose": "context"
-   },
-   {
-    "text": "100",
-    "purpose": "context"
-   },
-   {
-    "text": "NASDAQ 100",
-    "purpose": "context"
-   },
-   {
-    "text": "FUND",
-    "purpose": "context"
-   },
-   {
-    "text": "JUMPED",
-    "purpose": "tension"
-   },
-   {
     "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "Your Nasdaq 100 fund",
+    "purpose": "tension"
+   },
+   {
+    "text": "Holdings",
+    "purpose": "context"
+   },
+   {
+    "text": "$449.04",
+    "purpose": "figure"
+   },
+   {
+    "text": "$508.58",
     "purpose": "figure"
    },
    {
@@ -129,55 +122,61 @@
     "purpose": "context"
    },
    {
-    "text": "GOOGLE",
+    "text": "Made in-house",
+    "purpose": "context"
+   },
+   {
+    "text": "TPU 8tx",
+    "purpose": "context"
+   },
+   {
+    "text": "Host CPU",
+    "purpose": "tension"
+   },
+   {
+    "text": "EPYC",
     "purpose": "payoff"
    }
   ],
   "moves": {
-   "leader": "a crease opens: every word unfolds out of a fold in the sheet (AMD flattens out of a bent sheet, YOUR swings open on a vertical crease, NASDAQ | 100 | FUND opens as an accordion)",
-   "impact": "pop-up rise: the die-cut JUMPED stands up off the factsheet like a pop-up book, leaving its letter-shaped hole and a cast shadow, while cobalt ink wicks up its paper letters through the fibres",
-   "ground": "heavy bone paper with fibres and mottling, a cobalt hairline spec grid with registration crosses, then a pop-up spread: a standing back page, a gutter shade and real cast shadows",
-   "exit": "ink soak-through: navy ink spreads through the sheet from the foot of the figure with a cobalt fringe, a light to dark swap that leaves the navy stock GOOGLE opens on",
-   "type": "Anton die-cut paper letters in ink-navy; the stake word and the figure wick cobalt, then JUMPED dries to ink as the figure takes the colour",
-   "layout": "depth zig-zag, never the centred stack: AMD lies flat on the far page inside its box, JUMPED stands mid-depth across the frame, +13.3% stands nearest at right, MONDAY CLOSE is a tent card at front left"
-  },
-  "design_language": "kinetic-type"
+   "leader": "a push notification drops onto a light-mode phone, bigger than the phone at frame 0, and a thumb tap opens it; after that the thumb is the only thing that leads: each tap or scroll makes the next screen happen",
+   "impact": "the AMD holding row jumps out of the list on 'jumped' (it lifts off the screen plane and its price steps once from 449.04 to 508.58), then on 'thirteen' the +13.3% gain chip leaves the phone and lands in front of it at hero size with a soft depth shadow while the phone drops out of focus",
+   "ground": "a daylight product studio: a pale cool cyclorama, a soft key from the top left, a floor falloff and the phone's long contact shadow; the light-mode app UI itself is the set",
+   "exit": "app push navigation: the gain chip docks back into the phone as a badge while the AMD screen pushes in from the right edge and the fund screen parallax-dims behind it, the camera pulling back to the whole phone",
+   "type": "real app type at UI scale: JetBrains Mono for tickers and prices, Inter for labels, ink on white; the only colour is the gain green on the figure",
+   "layout": "a phone held in three-quarter view right of centre, the UI escaping it toward the left and toward the lens; never a centred type stack"
+  }
  },
  "novelty": [
   {
-   "id": "popup-factsheet",
+   "id": "notification-tap-hook",
    "kind": "shot",
-   "what": "kinetic-type hook as a pop-up book: the fund factsheet tilts into a spread with a standing back page, and the die-cut stake word and figure stand up off the page leaving letter-shaped holes and real cast shadows"
+   "what": "ui-world hook: a push notification drops onto a light-mode phone mid-flight at frame 0, a thumb tap grows it into the fund screen, holdings build outward from the AMD row, one scroll, and the row lifts off the list as its price steps once"
   },
   {
-   "id": "crease-unfold",
-   "kind": "transition",
-   "what": "every word arrives by unfolding out of a crease in the paper: a sheet bent round the word flattens, a vertical flap swings open, an accordion strip opens panel by panel"
-  },
-  {
-   "id": "ink-wick",
+   "id": "chip-breakout",
    "kind": "shot",
-   "what": "capillary ink: cobalt rises up a paper word from its foot with a fibrous displaced edge that dries tighter; the colour then drains to ink as the next word takes it (type tint follows the voice)"
+   "what": "the gain chip leaves the phone's screen plane on the figure word, counter-rotates to face the lens and lands at hero size in front of the defocused phone; later it docks back as a badge and hops onto the EPYC card (repeatable asset, 4 states)"
   },
   {
-   "id": "ink-soak",
+   "id": "host-slot-sheet",
+   "kind": "shot",
+   "what": "Google's spec card inside the app: its own TPU die lights core by core and stacks, a Host CPU slot opens, the card lifts out of the phone toward the lens and the thumb drops AMD's EPYC card into the slot"
+  },
+  {
+   "id": "app-push-nav",
    "kind": "transition",
-   "what": "light-to-dark scene change as navy ink spreading through paper fibres from one point, with a cobalt fringe running ahead like ink separating on wet paper"
+   "what": "hand-off by the phone's own navigation: the next screen pushes in from the right edge, the old one parallax-dims behind, while the camera pulls back from the row to the whole phone"
   },
   {
-   "id": "paper-tear",
-   "kind": "transition",
-   "what": "dark-to-light scene change as a real tear: a ragged line with a white fibre core on both torn edges, the halves leave in opposite directions and the sheet beneath is the next scene"
-  },
-  {
-   "id": "bone-stock",
+   "id": "studio-cyc",
    "kind": "background",
-   "what": "seeded heavy bone paper: laid-sheet mottling, 2,800 fibres, pores and a soft key-light falloff, with a navy stock variant from the same generator"
+   "what": "daylight product-studio cyclorama: pale cool ground, soft top-left key that breathes, floor seam falloff, two drifting window-light bands, the phone's long contact shadow"
   },
   {
-   "id": "caption-proof-fold",
+   "id": "caption-ui-toast",
    "kind": "caption",
-   "what": "headline subtitle whose 2–3-word groups open out of a crease about their baseline; the key word is cobalt with a hand-ruled hairline drawn under it"
+   "what": "the subtitle as an app toast at the top of the frame: white pill, ink Inter, the emphasised word on a mint chip; captionless through section 1 where the UI carries the words"
   }
  ]
 }

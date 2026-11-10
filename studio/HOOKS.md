@@ -77,6 +77,9 @@ director's reading copy. Add a row when a hook is accepted or rejected. The libr
 | nvidia-huang-nasdaq-rebound · SplatHook | accepted | red comet leading each hit (travelling-light) | splat with specks and drips (splat-spray) | near-black halftone dot-matrix (dot-ground) | 3.8× zoom slam + white flash (zoom-slam, flash-cut) | letter by letter, bottom-up (letter-build) |
 | amd-google-epyc-rally · LithoHook | rejected — "repeat of the neon dot moving" | green pulse running circuit wires (travelling-light) | flood-fill stamp + shock ring (stamp) | circuit board (wire-board) | whip down the board + mint flash (whip, flash-cut) | printed letter by letter, hot edge (letter-build) |
 | amd-google-epyc-rally · VitrineHook | awaiting sign-off | a swinging key lamp — words exist only where its light reaches (light-sweep) | museum glass case bursts toward the lens in 3D shards (glass, shatter) | dark gallery, one lamp pool, reflective floor | foreground shard wipe | lit-metal type; AMD swings into a vertical spine, L layout |
+| amd-google-epyc-rally-a · CrucibleHook | rejected — "all three seem siblings" (kinetic-type, Anton) | macro snap out of a white-hot letter | JUMPED stands out of a molten pool, 3D depth grows | furnace hall, amber heat bloom | "+" opens as a glyph door | Anton cast as metal |
+| amd-google-epyc-rally-b · FoldoutHook | rejected — siblings | crease and accordion openings | pop-up rise off a paper sheet, ink wicks up | bone paper factsheet | ink soak-through | Anton die-cut paper |
+| amd-google-epyc-rally-c · BeltHook | rejected — siblings | conveyor belt and stickers | chiplet collage burst, spring off the belt | petrol server-hall fog | belt surge sideways | Anton behind the belt line |
 | — | rejected openings | tile fall · WallPoster · split-flap board | | | | |
 
 **Never tried yet (grow toward these, invent past them):** liquid / ink in water · paper fold, cut and tear · stop-motion
