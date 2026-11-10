@@ -41,7 +41,7 @@
     wcam = E.el(`<div class="cam"></div>`); ui = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`);
     root.append(wcam, ui);
     const wall = E.el(`<div class="abs" data-asset="nasdaq-wall" style="left:${CX - 4 * PITCH - SIZE / 2}px;top:${CY - 6 * PITCH - SIZE / 2}px;width:${8 * PITCH + SIZE}px;height:${12 * PITCH + SIZE}px"></div>`);
-    wcam.append(wall);
+    wcam.append(wall); nv.wallEl = wall;
     for (let c = -4; c <= 4; c++) for (let r = -6; r <= 6; r++) {
       if (!c && !r) continue;
       const id = (c + 5) * 31 + (r + 7) * 7;
@@ -180,6 +180,13 @@
     const bs = lerp(1, .42, rc), bx = lerp(CX, 690, rc), by = lerp(CY + BDROP * g - RISE * riseK(t), 880, rc), pitch = lerp(PITCH, BPITCH, g);
     return { x: bx + c * pitch * bs, y: by + r * pitch * bs, sz: lerp(SIZE, BSIZE, g) * bs, o: 1 };
   };
+  // kinetic opener (nv.at.kin): the wall isn't there until "went" — each tile lands from the camera (scale 1.8 → 1 on the
+  // heavy curve, a short drop, opacity on its own faster curve), rippling out from the trio with uneven hashed delays
+  const asm = (T, t) => {
+    const w0 = A('wallIn'), dl = .035 * T.d + .11 * H(T.id * 5.3), du = .46 + .05 * T.d, a = w0 + dl;
+    const k = heavy(P(t, a, a + du));
+    return { k, o: fade(P(t, a, a + du * .45)), s: lerp(1.8, 1, k), dy: -46 * (1 - k) };
+  };
   const place = (el, p, extra = '') => css(el, { left: (p.x - p.sz / 2) + 'px', top: (p.y - p.sz / 2) + 'px', width: p.sz + 'px', height: p.sz + 'px', transform: extra });
 
   // the Nvidia tile: notch drops, leaves the fund for the recap, glides home, falls out on "can't"
@@ -202,11 +209,13 @@
     const toS = (x, y) => E.toScr(cam, x, y);
 
     // ---- wall tiles: heat shade on its own quote clock (alive under every hold), green wave on "rose"
+    if (nv.at.kin) nv.wallEl.style.opacity = t >= A('wallIn') ? 1 : 0;   // the wall is only there once it's pulled in
     const dimP = win(t, A('lineIn') + .2, A('ch2') + .12, .4, .35), dimC = win(t, A('ch3') + .3, A('soldIn') + .15, .5, .4), dimE = heavy(P(t, A('ctaIn'), A('ctaIn') + .5));
     const dim = 1 - .55 * Math.max(dimP, dimC) - .68 * dimE;
     const flares = [[A('up'), 1], [A('monday'), .9], [A('but2'), 1], [A('single'), .7]];
     for (const T of tiles) {
-      const p = pose(T.c, T.r, t); place(T.el, p);
+      const p = pose(T.c, T.r, t);
+      if (nv.at.kin && t < A('wallIn') + 1.4) { const a = asm(T, t); p.y += a.dy; p.o *= a.o; place(T.el, p, `scale(${a.s.toFixed(4)})`) } else place(T.el, p);
       if (p.o < .01) { T.el.style.opacity = 0; continue }
       const k = Math.floor((t + T.ph * T.per) / T.per), u = (t + T.ph * T.per) / T.per - k;
       const s0 = H(T.id * 3.1 + k - 1), s1 = H(T.id * 3.1 + k), s = lerp(s0, s1, land(P(u * T.per, 0, .32)));
@@ -241,8 +250,9 @@
     const np = nvPose(t);
     const scanK = Math.max(P(t, .26, .62) * (t < .62 ? 1 : 0), P(t, A('hurt') - .02, A('hurt') + .34) * (t < A('hurt') + .34 ? 1 : 0));
     const fl = pulse(t, A('hurt'), .7) + .7 * pulse(t, A('went'), .55) + .8 * pulse(t, A('sold'), .6) + .6 * pulse(t, A('anyway'), .5) + .6 * pulse(t, A('nvInside'), .6);
-    place(nvt, np, `rotate(${(np.rot || 0).toFixed(2)}deg)`);
-    css(nvt, { opacity: np.o, borderRadius: Math.max(8, np.sz * .1) + 'px', boxShadow: `0 0 ${Math.round(50 + 70 * fl)}px rgba(${l},${(.5 + .35 * fl).toFixed(3)}),inset 0 0 0 2px rgba(255,255,255,${(.18 + .4 * fl).toFixed(3)})`,
+    const hostK = nv.at.kin ? fade(P(t, A('hostIn'), A('hostIn') + .2)) : 1, hostS = nv.at.kin ? lerp(1.3, 1, soft(P(t, A('hostIn'), A('hostIn') + .5))) : 1;
+    place(nvt, np, `rotate(${(np.rot || 0).toFixed(2)}deg) scale(${hostS.toFixed(4)})`);
+    css(nvt, { opacity: np.o * hostK, borderRadius: Math.max(8, np.sz * .1) + 'px', boxShadow: `0 0 ${Math.round(50 + 70 * fl)}px rgba(${l},${(.5 + .35 * fl).toFixed(3)}),inset 0 0 0 2px rgba(255,255,255,${(.18 + .4 * fl).toFixed(3)})`,
       filter: `brightness(${(1 + .3 * fl).toFixed(3)}) saturate(${(1 - .25 * (notch(t) / 50)).toFixed(3)})` });
     css(nvScan, { top: `${lerp(-50, 110, land(scanK))}%`, opacity: scanK > 0 && scanK < 1 ? 1 : 0 });
     // sell trail: three red ▼ step out under the tile on "sold" (an uneven lead + reactions), then hold, alive
@@ -255,6 +265,7 @@
     css(slot, { left: (CX - SIZE / 2) + 'px', top: (CY + notch(t) - SIZE / 2) + 'px', opacity: sl * (.55 + .45 * Math.abs(Math.sin((t - A('cant')) * 3.2))) });
 
     // ---- poster (rows 1–2): the figure slides down out from behind the tile; falls away under the reveal
+    if (nv.at.kin) { for (const e of [poster.num, poster.tk, poster.meta, ...poster.x]) e.style.display = 'none' } else {
     const tile0 = CY + SIZE / 2, fs = 62;
     const slide = land(P(t, -.25, .55)), creep = P(t, .55, A('hurt')), hurtK = land(P(t, A('hurt'), A('hurt') + .3)), fall = drop(P(t, A('reveal'), A('reveal') + .34));
     const topY = tile0 - fs * (lerp(.8, .34, slide) - .06 * creep - .04 * hurtK) + 260 * fall;
@@ -267,6 +278,7 @@
       color: t > A('hurt') + .12 ? `rgb(255,${Math.round(lerp(255, 200, pulse(t, A('hurt') + .12, .9)))},${Math.round(lerp(255, 190, pulse(t, A('hurt') + .12, .9)))})` : '#fff' });
     const xs = [[tx0 - 34, ty0 - 34], [tx1 + 8, ty0 - 34], [tx0 - 34, ty1 + 8], [tx1 + 8, ty1 + 8]], xT = [.84, .98, 1.12, .9];
     poster.x.forEach((e, i) => css(e, { left: xs[i][0] + 'px', top: xs[i][1] + 'px', opacity: fade(P(t, xT[i], xT[i] + .16)) * (1 - pOut), transform: `rotate(${(1 - land(P(t, xT[i], xT[i] + .4))) * 45}deg)` }));
+    }
 
     // ---- NASDAQ pill (row 3): lands on "Nasdaq", its ▲ grows on "rose", leaves on "but"
     const nIn = land(P(t, A('nasdaq'), A('nasdaq') + .3)), nOut = exitE(P(t, A('lineIn'), A('lineIn') + .2)), nUp = land(P(t, A('rose'), A('rose') + .26));
@@ -374,7 +386,7 @@
     css(cta.pill, { opacity: fade(P(t, A('comment'), A('comment') + .15)), transform: `translateY(${(1 - cp) * 18}px)` });
     cta.chev.style.transform = `translateY(${6 * Math.abs(Math.sin((t - A('comment')) * 4.2))}px) rotate(45deg)`;
     // scrims follow the light: lighter in the poster (the tile fills the frame), full once the rail is up
-    scrimT.style.opacity = lerp(.35, 1, fade(P(t, A('reveal'), A('reveal') + .4)));
+    const scr = A(nv.at.kin ? 'ch1' : 'reveal'); scrimT.style.opacity = lerp(.35, 1, fade(P(t, scr, scr + .4)));
   };
   nv.figPct = () => ({ pct: (nv.fig.low.value / nv.fig.prev.value - 1) * 100 });
   nv.frame = t => { if (nv.lastT === t) return; nv.lastT = t; nv.render(t) };

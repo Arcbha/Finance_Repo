@@ -388,10 +388,12 @@ def audit(slug, video=None):
     check("Asset count", n_assets >= need and igap <= T.get("new_asset_gap_max_s", 6.0),
           f"{n_assets} distinct · longest wait for a new one {igap:.1f}s", f"≥ {need} distinct assets (img or data-asset), a new one at least every {T.get('new_asset_gap_max_s', 6.0)}s (T27)")
     rep_a = max(runs.items(), key=lambda kv: kv[1]) if runs else ("—", 0)
-    swaps = 0
+    swaps, kin_rate = 0, []
     for (a, b) in kin:
         ts = [t for t in sorted(assets) if a <= t < b]
-        swaps += sum(1 for u, v in zip(ts, ts[1:]) if set(assets[u]) != set(assets[v]))
+        n_ = sum(1 for u, v in zip(ts, ts[1:]) if set(assets[u]) != set(assets[v]))
+        swaps += n_
+        kin_rate.append((a, b, n_ / max(0.5, b - a)))      # measured snaps per second inside the flagged beat
     kin_s = sum(b - a for a, b in kin)
     check("Kinetic energy", bool(kin) and swaps >= T.get("kinetic_snaps_min", 8) and rep_a[1] >= T.get("repeat_runs_min", 3),
           f"{len(kin)} kinetic beat(s) · {swaps} snaps in {kin_s:.1f}s · most repeated asset {rep_a[0]!r} ×{rep_a[1]}",
@@ -451,10 +453,16 @@ def audit(slug, video=None):
           f"{pops} single-frame pop(s){' at ' + ', '.join(map(str, m['cut_times_s'][:6])) if pops else ''} · {raw} linear lerp(…, P(…))" + (f" ({', '.join(where[:3])})" if where else ""),
           f"≤ {T.get('pops_max', 3)} pops (deliberate hand-off cuts only), ≤ {T.get('linear_lerps_max', 2)} linear moves — everything else enters and leaves on a curve (E.eOut / eIO / eBack / E.bez from the reference spec, T32)")
     end_k = next((x["at"]["in"] for x in tl["shots"] if x["type"] == "EndBrand"), tl["duration"])
-    kin_cover = sum(min(b, end_k) - a for a, b in kin if a < end_k) / max(1.0, end_k)
+    # editor 2026-11-10 on nvidia-huang-nasdaq-rebound: "this is again B-roll animations — where is the A-roll kinetic?"
+    # Every shot carried props.kinetic, so the flag-based coverage passed a reel with no kinetic grammar on screen. A flagged
+    # beat now counts only when the render shows it: assets swapping at ≥ kinetic_snap_rate_min per second (Sol ≈ 2/s).
+    rate_min = T.get("kinetic_snap_rate_min", 0.8)
+    real = [(a, b) for a, b, r in kin_rate if r >= rate_min]
+    fake = [f"{a:.1f}–{b:.1f}s ({r:.1f}/s)" for a, b, r in kin_rate if r < rate_min]
+    kin_cover = sum(min(b, end_k) - a for a, b in real if a < end_k) / max(1.0, end_k)
     check("Kinetic coverage", kin_cover >= T.get("kinetic_cover_min", 0.6),
-          f"{kin_cover:.0%} of the runtime in kinetic beats ({len(kin)} beat(s))",
-          f"≥ {int(T.get('kinetic_cover_min', 0.6) * 100)} % — the kinetic grammar runs the whole reel, not one portion (T34)")
+          f"{kin_cover:.0%} of the runtime in measurably kinetic beats ({len(real)}/{len(kin)} flagged beats)" + (f" · flagged but not kinetic on screen: {', '.join(fake[:5])}" if fake else ""),
+          f"≥ {int(T.get('kinetic_cover_min', 0.6) * 100)} % in beats that snap ≥ {rate_min} assets/s on screen — the flag alone doesn't count (T34)")
     # ---- A-roll (editor 2026-11-01, reference ig-DfKFK7RJdjl: "what we are making is only B-roll; we still lack the A-roll").
     # A reel lives on ONE continuous A-roll world (props.aroll shots: a canvas with a progress spine + a host travelling it,
     # chapter chips, a caption-headline and a diagram that accumulates); set pieces and photos are B-roll inserts that

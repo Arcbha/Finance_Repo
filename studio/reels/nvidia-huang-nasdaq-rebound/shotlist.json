@@ -38,11 +38,23 @@
         "purpose": "figure"
       },
       {
-        "text": "DAY LOW · MON",
+        "text": "DAY LOW",
         "purpose": "context"
       },
       {
-        "text": "NASDAQ",
+        "text": "FRI → MON",
+        "purpose": "context"
+      },
+      {
+        "text": "₹ → $",
+        "purpose": "context"
+      },
+      {
+        "text": "NASDAQ 100",
+        "purpose": "tension"
+      },
+      {
+        "text": "COMPOSITE",
         "purpose": "tension"
       },
       {
@@ -53,6 +65,26 @@
   },
   "novelty": [
     {
+      "id": "flap-board",
+      "kind": "shot",
+      "what": "kinetic split-flap quote board as the opening A-roll: the hero figure, Friday's price and the date are flap cells whose halves fold over on the word, so every count is a physical 2–3-frame flap burst (monotone, never a scramble); a pinned wordmark holds while tags, a ₹→$ coin and ▼ ticks snap round it"
+    },
+    {
+      "id": "price-fall",
+      "kind": "shot",
+      "what": "the price as an object with weight: Friday's close drops off its dashed level on 'fell' on an accelerating curve, counting down in its flaps to Monday's low while a red candle grows under it, then lands with a squash settle"
+    },
+    {
+      "id": "green-burst",
+      "kind": "transition",
+      "what": "pattern interrupt as a colour event: the hook folds into one red chip and a green field bursts from frame centre behind a giant ▲ that slams down; the red chip stays the only red"
+    },
+    {
+      "id": "wall-pull-in",
+      "kind": "transition",
+      "what": "kinetic type → A-roll world: the red tile lands where the figure stood, then the market wall's tiles are pulled in from the camera (scale 1.8 → 1, heavy, rippling out from the trio with hashed delays) and the green wave runs — the opener becomes the spine with no cut"
+    },
+    {
       "id": "wall-night",
       "kind": "background",
       "what": "a night-time market wall as the reel's ground: full-bleed heatmap tiles that re-quote on their own clocks (the market keeps trading under every hold), deep green-black grade, drifting haze and grain"
@@ -60,17 +92,12 @@
     {
       "id": "market-wall",
       "kind": "shot",
-      "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; pull-back reveal, notch drops on 'sold', the tile falls out of its row on 'can't'"
+      "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; the wall is pulled in around the red tile at the end of the kinetic opening, the notch drops on 'sold', the tile falls out of its row on 'can't'"
     },
     {
       "id": "caption-quote-flash",
       "kind": "caption",
       "what": "headline subtitle whose key words land in a quote cell that flashes green/red/blue like a terminal price update and settles to a hairline box with corner handles and an up/down tick"
-    },
-    {
-      "id": "tile-unfold",
-      "kind": "transition",
-      "what": "the host tile unfolds into its own price panel (heavy curve, red skin → dark glass) and folds back into its slot on the next chapter"
     },
     {
       "id": "shared-world-camera",
@@ -85,8 +112,8 @@
         10.93,
         11.67
       ],
-      "reel": "WallRivals",
-      "what": "chapter hand-off: host bead hop 0.27 s E.bez(.5,1,.89,1), scroll 0.40 s E.bez(.25,.1,.25,1), old content out ease-in, overlap ≥ 0.1 s"
+      "reel": "RivalSnap",
+      "what": "chapter 02 hand-off: host bead hop 0.27 s E.bez(.5,1,.89,1), the previous chapter's content out ease-in at uneven offsets, overlap ≥ 0.1 s with the new chapter's first snap"
     },
     {
       "card": "ig-DfKFK7RJdjl",
@@ -101,7 +128,7 @@
   "broll": [],
   "shots": [
     {
-      "type": "WallPoster",
+      "type": "FlapHook",
       "props": {
         "low": "figures:nvda_day_low_usd",
         "prev": "figures:nvda_prev_close_usd",
@@ -110,25 +137,29 @@
       },
       "anchors": {
         "in": "t:0",
+        "nvidia": "word:Nvidia",
+        "india": "word:India",
+        "monday": "word:Monday",
         "hurt": "word:hurt"
       }
     },
     {
-      "type": "MarketWall",
+      "type": "GreenSlam",
       "props": {
-        "mode": "reveal",
         "aroll": true,
         "kinetic": true
       },
       "anchors": {
         "in": "word:The",
-        "a": "word:Nasdaq",
-        "b": "word:rose"
+        "nasdaq": "word:Nasdaq",
+        "rose": "word:rose"
       }
     },
     {
-      "type": "WallLine",
+      "type": "PriceDrop",
       "props": {
+        "low": "figures:nvda_day_low_usd",
+        "prev": "figures:nvda_prev_close_usd",
         "aroll": true,
         "kinetic": true,
         "explain": true
@@ -143,7 +174,7 @@
       }
     },
     {
-      "type": "WallRivals",
+      "type": "RivalSnap",
       "props": {
         "aroll": true,
         "kinetic": true

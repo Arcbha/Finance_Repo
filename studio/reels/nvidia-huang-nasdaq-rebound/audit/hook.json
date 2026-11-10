@@ -1,7 +1,7 @@
 {
  "pass": true,
  "fails": [],
- "company_on_screen_s": 0.3,
+ "company_on_screen_s": 0.4,
  "declared": [
   {
    "text": "NVDA",
@@ -12,11 +12,23 @@
    "purpose": "figure"
   },
   {
-   "text": "DAY LOW · MON",
+   "text": "DAY LOW",
    "purpose": "context"
   },
   {
-   "text": "NASDAQ",
+   "text": "FRI → MON",
+   "purpose": "context"
+  },
+  {
+   "text": "₹ → $",
+   "purpose": "context"
+  },
+  {
+   "text": "NASDAQ 100",
+   "purpose": "tension"
+  },
+  {
+   "text": "COMPOSITE",
    "purpose": "tension"
   },
   {
