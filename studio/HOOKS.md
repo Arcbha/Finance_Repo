@@ -47,6 +47,21 @@ Single-source analyst levels may be spoken only when attributed by name; every o
 - The signature's first appearance is the best re-hook; its return is the payoff.
 Audit: "Hook" — a non-step camera move or a counting figure from ≤ 0.4 s, and a cut or B-roll start in 2.5–5 s.
 
+## 6 · Kinetic-typography hook (0–3.5 s) — T43–T46, ref:ig-DfEBI1SFOQS (editor 2026-11-10)
+The hook is type that moves, not a graphic. Inspiration, not copy: take timing from the reference's `motion/spec.md`, never its words or layout.
+**Write lines this grammar can carry (storyteller)**
+- Hook line = ≤ 3 words per impact beat, 2–4 beats: WHO (company, one word, letter-built) → WHEN/WHAT (one context word) → the number → the twist. Each beat is a whole word or figure that can hit on its own.
+- A **stake word** that takes the impact (splat / stamp / shatter): a short, heavy, concrete word (DROP, MONDAY, TRAPPED) not an abstraction.
+- The **number splats whole** ("-8.8%", "3.8x"): one figure, <= 5 characters on screen, never a range or a sentence; it is a `prices:` reference (P6).
+- No filler ("Wait", "Look"), no setup clause before the company name; company on screen by 0.5 s (T41); every word declared in `opener.texts` (T42).
+- Say the hook in ~3.5 s of voice; the spoken line and the impact words are the same words (match the promise, §4).
+**Visual grammar (director/builder)**
+- Heavy condensed type >= 50–60 % frame width, ONE neon accent (loss red / gain green), a change every 0.07–0.13 s, a leading particle/comet per hit, camera slam + 1-frame flash into the next section.
+- Hook -> second frames (to ~9 s): still kinetic A-roll carrying the energy into the story world; tiles, charts and diagrams enter only after (T46).
+**Move library (grows with every hook reference; no two consecutive reels share main move + ground + transition, T44)**
+- nvidia-huang-nasdaq-rebound: comet -> letter-built name -> squash -> context word -> number splat -> 3.8x slam + flash -> colour burst (from ig-DfEBI1SFOQS).
+- Rejected: tile fall, WallPoster, split-flap.
+
 ## Research notes (2026-10-22)
 - The opening frame acts as a headline; break the scroll with motion, a bold overlay, a fast cut or an unusual angle;
   a quick zoom 0.2–0.5 s in is a common tactic (skeepers, clipspeed, gofaceless).

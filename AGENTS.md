@@ -106,6 +106,16 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 
 Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.
 
+## References — for learning taste, never for copying (editor, 2026-11-10)
+
+Every reference the editor shares — reels, carousels, images, hooks, motion, pacing, transitions, colour, type, sound — is
+**only for learning**. Agents study it to learn taste (the grammar, the timing, the relationships, the reasons it works)
+and then make **something of their own**, inspired by it, for this story. Never reuse a reference's words, layout,
+characters, exact palette or look; never rebuild a reference shot for shot; never let one reference become the template
+for every reel. A lesson is only learned once it shows up transformed in our own work, and consecutive reels must not
+repeat the same borrowed move set. This applies to every agent (studier, director, storyteller, pacer, transitioner,
+colorist, critic, learner) and to Claude Code itself.
+
 ## Studio pipeline (golden "Launch Language") — separate from the Remotion flow above
 
 The studio is a second production line that runs alongside the Remotion flow: an HTML + Playwright engine (`engine/`), driven by a shot list. Its spec is `golden/MOTION-SYSTEM.md`, and the golden reel wins any disagreement. Inside `studio/`, `engine/`, `references/`, `news/` and `golden/`: **Inter only**; the Satoshi, ReelCanvas and Remotion rules above don't apply.
@@ -119,4 +129,4 @@ The studio is a second production line that runs alongside the Remotion flow: an
   `python3 engine/compare.py <mp4> <reference.mp4>`.
 - Shot types and objects: `engine/shots.json` (the only source of truth; unknown types are rejected).
 - Carousels (4:5 still + video slides): `/carousel <slug>` → `studio/carousels/<slug>/carousel.json` → `python3 engine/carousel.py <slug>` (render + audit + RM Inbox preview). Spec: `engine/CAROUSEL.md`.
-- Commands (Claude Code): `/study` · `/reel <slug>` (visuals first, no approval stop: automatic script check → preview on free estimated timings) · `/reel <slug> voice` (later: paid take, re-anchor, final) · `/critique <slug>` · `/rate <slug> "notes" published|not-published` · `/consolidate` (weekly). Agents: `.claude/agents/` (studier, director, builder, critic, pacer, transitioner, learner). Pacing and transitions are publish gates: `python3 engine/pacing_check.py <slug>` · `python3 engine/transition_check.py <slug>` (both `--learn <card ids>` from tagged references → `studio/PACING.md`, `studio/TRANSITIONS.md`).
+- Commands (Claude Code): `/study` · `/reel <slug>` (visuals first, no approval stop: automatic script check → preview on free estimated timings) · `/reel <slug> voice` (later: paid take, re-anchor, final) · `/critique <slug>` · `/rate <slug> "notes" published|not-published` · `/consolidate` (weekly). Agents: `.claude/agents/` (studier, director, builder, critic, pacer, transitioner, colorist, learner). Colour: the **colorist** chooses each reel's palette + grade before the director (`studio/reels/<slug>/color.{md,json}`; `grade_vf` is applied at encode by render.py) and judges the render (`python3 engine/color_check.py <slug>`); it learns from references tagged **color** → `studio/COLOR.md`. Pacing and transitions are publish gates: `python3 engine/pacing_check.py <slug>` · `python3 engine/transition_check.py <slug>` (both `--learn <card ids>` from tagged references → `studio/PACING.md`, `studio/TRANSITIONS.md`).

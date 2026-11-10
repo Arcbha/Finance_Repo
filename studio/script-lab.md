@@ -3,6 +3,11 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-10 · amd-google-epyc-rally v1 (storyteller, Phase A — hook-standard test, no editor verdict yet)
+- Hook written for kinetic type: two short spoken sentences whose impacts are ≤ 3 words each (AMD · YOUR · NASDAQ 100 FUND · JUMPED · +13.3%). The company is the first spoken word (0.35 s), and the viewer's money is the fourth. Under the estimate, "AMD is in your Nasdaq 100 fund" put the number at 4.0 s; the alias `{Nasdaq 100|Nasdaq}` (screen keeps "100", voice drops "hundred") moved it to 3.48 s. Budget for a ≤ 3.5 s hook: ~10 spoken words including the number.
+- The rejected contrast hook ("Google makes its own AI chips…") became the second frames as one sentence with the BUT inside it ("…, but it still picked AMD."). One clause per impact, and the re-hook lands at 5.2–9.1 s with no question line needed.
+- A same-day headline % from the source (12 %, body "12.5 % to an intraday high") was the high at the time it was written. Reconcile from open / high / close on both sources and ship only the close (+13.26 %), labelled MONDAY CLOSE. The intraday high must not sit in prices.json `checks` for a date that also has a close (script_check reads it as a disagreement): keep it under `series.<T>.intraday`.
+
 ## 2026-11-09 · nvidia-huang-nasdaq-rebound v1 (storyteller, Phase A — no editor verdict yet)
 - A story written while the US session is still open: the source's own figures disagreed (Nasdaq "over 3%" vs "over 2%", Nvidia "9%" vs "8%"). The 9% was the intraday low: say "almost 9% at one point", show "−8.8% · DAY LOW" (low vs prior close, two sources). Directions ("the Nasdaq rose", "AMD and Broadcom went up") ship only when each one's day LOW is above the prior close on both sources; no index % until the close prints.
 - A real person's private life + an espionage allegation: say only the attributed allegation ("According to reports, US officials suspect…"), the denial and the board's own words, in that order, so the claim is never left unanswered; the private-life line (two-sourced) was left out because the market reacted to the board's investigation. The lens stays on the money: one stock vs the basket on the same Monday.

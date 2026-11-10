@@ -129,6 +129,26 @@ def stills(reel, times, blur):
         print(p.relative_to(ROOT))
 
 
+GRADE_OK = ("eq", "colorbalance", "colortemperature", "curves", "vignette", "noise", "unsharp", "hue", "selectivecolor", "lutrgb", "format")
+
+
+def grade_vf(reel):
+    """the colorist's grade (studio/reels/<slug>/color.json "grade_vf": an ffmpeg filter chain), applied at encode.
+    Only colour filters are allowed — a grade never moves, crops or retimes a frame."""
+    p = reel / "color.json"
+    if not p.exists():
+        return None
+    vf = (json.loads(p.read_text()).get("grade_vf") or "").strip()
+    if not vf:
+        return None
+    for part in vf.split(","):
+        name = part.split("=", 1)[0].strip()
+        if name not in GRADE_OK:
+            sys.exit(f"✗ color.json grade_vf: filter '{name}' is not a colour filter (allowed: {', '.join(GRADE_OK)})")
+    print(f"grade: {vf}")
+    return vf
+
+
 def final(reel, tl, workers, fresh, until=None):
     t0 = time.time()
     frames = reel / "build/frames"
@@ -155,7 +175,8 @@ def final(reel, tl, workers, fresh, until=None):
     t1 = time.time()
     out = reel / "renders" / (f"{tl['slug']}-0-{until:g}s.mp4" if until else f"{tl['slug']}.mp4")
     out.parent.mkdir(exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total),
+    grade = grade_vf(reel)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total), *(["-vf", grade] if grade else []),
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
     t2 = time.time()
     rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}

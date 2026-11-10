@@ -52,5 +52,14 @@
     "audit_pass": true,
     "critic_loops": 2,
     "render_s": 328.7
+  },
+  {
+    "slug": "nvidia-huang-nasdaq-rebound",
+    "date": "2026-11-10",
+    "published": false,
+    "notes": "Incorporate all these learnings so that next video it's better. Now we will work on the opening visual hook and the second frames... Don't render the whole videos. (earlier: 'This is again B-roll animations'; 'not good creative'; hook 'in this league')",
+    "audit_pass": false,
+    "critic_loops": 3,
+    "render_s": 104.0
   }
 ]

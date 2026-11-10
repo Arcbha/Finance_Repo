@@ -163,6 +163,9 @@ def reel_video(slug, root):
     for p in (root / "studio/reels" / slug / "renders" / f"{slug}.mp4", root / "studio/previews" / f"{slug}.mp4"):
         if p.exists() and p.stat().st_size > 4096:
             return p
+    secs = sorted((root / "studio/reels" / slug / "renders").glob(f"{slug}-0-*s.mp4"), key=lambda q: q.stat().st_mtime)
+    if secs and secs[-1].stat().st_size > 4096:      # section-first: the newest hook + second-frames render (render.py --until)
+        return secs[-1]
     raise SystemExit(f"✗ no render for {slug} (renders/{slug}.mp4 or studio/previews/{slug}.mp4)")
 
 
