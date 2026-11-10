@@ -1,21 +1,39 @@
-# COLOR — house colour taste (v0, first pass, ≤ 40 lines)
-Measured, not yet from tagged-reference learning. Source: ig-DfEBI1SFOQS (reference) vs amd-google-epyc-rally section 1 (ours). Relationships only — never copy hexes.
+# COLOR — house colour taste (v1, ≤ 80 lines)
+Learned from 3 references (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-per-beat, ig-De3FtvaIx4u ember glow). Relationships only — never copy their hexes, brands or looks.
 
-## What the reference does that we don't
-- Ground is a dark ROOM, not a fill: 72 % of pixels ≤ L*1 (black point 0.0) yet the rest is a graded falloff (warm umber #2d2924-ish shadows, 16 %). Ours: two flat blue-graphite fills (#121722 53 %, #0d0f17 36 %), no gradient. Rule: ≥ 70 % true black-ish AND a visible light pool/falloff; never one flat fill. [ig-DfEBI1SFOQS]
-- Split-tone is deliberate: shadows warm (a* +0.6, b* +0.4, mids chroma 21), highlights cool and yellow-green (a* −7, b* +15); overall temperature b* +12. Ours is flat (temp +0.8, highlights a −7 b +3, shadows b −6). Rule: warm shadows, cool highlights, overall b* +4…+12. [ig-DfEBI1SFOQS]
-- Type is tinted and emissive: cool-white (#d1e9e7 family, L 91) never pure #fff; hero words carry colour + glow. Ours: flat #f6fafb. Rule: no flat white; cool-white gradient + soft glow on the hero, warm-white on tags. [ig-DfEBI1SFOQS]
-- ONE accent owns ~1.5 % of pixels (neon 0.7 %) with bloom; second family (blue 13 % of accents) only as chromatic fringe. Ours 0.9 % and no bloom, so it reads as a flat sticker. Rule: accent 1–2 % of frame, always blooming, never filled flat. [ig-DfEBI1SFOQS]
-- Texture: grain, moiré and screen-glow on every frame; ours is clean vector. Rule: temporal grain noise ≈ 6–8 + vignette PI/5 at encode. [ig-DfEBI1SFOQS]
+## Ground
+- Dark grounds are near-neutral, faintly violet-warm blacks (a* +2…+3.5 in shadows, b* ~0), not blue-graphite fills. Black point L* p2 ≤ 4; measured 0.0–1.2. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u]
+- Darkness: 40 % (value-jump reel) to 79 % (hook) of pixels dark; hooks sit ≥ 70 % dark, explainers 50–65 %. Never one flat fill: always a light pool or falloff. [ig-DfEBI1SFOQS, ig-De3FtvaIx4u]
+- Light as ground: a mono-hue radial glow (core 1 step hotter and yellower than its rim, e.g. ember red-orange rim to amber core) offset to the bottom edge on near-black; it moves position per phrase (~0.4 s) while hue stays fixed. The glow is the accent. [ig-De3FtvaIx4u]
+- Light grounds (pastel, L ≈ 85, low chroma) only as a deliberate value flip: soft two-stop gradient, light pole at the top, hue pole at the bottom. Value contrast, not hue, stops the thumb. [ig-DfTc6X5qyPJ]
 
-## Numbers to hold (our own targets)
-- Black point L* p2 ≤ 6; darkness 78–90 %; contrast ≥ 75.
-- Accent share 1–5 % total (neon ≥ 0.6 %); ≤ 2 families; counter only in the loss beat.
-- Grade chain: colorbalance rs +.03 bs −.02 / rh −.03 bh +.05, S-curve with black fixed at 0, contrast ~1.07, sat ~1.10, vignette PI/5, noise 7 (fine, temporal). Keep type crisp: no blur, no unsharp above 0.5.
-- Hook ground must differ from the previous reel's accent hue and light-pool position (T44).
+## Accent, families, share
+- One hue family owns the frame. 91–96 % of accent pixels are one family; a second family ≤ 9–13 %, only as fringe/streak/arc. Gate: ≤ 2 families. [all three]
+- Accent share 0.7–5 % of pixels for a neon on dark (hook ~1.5 %); a glow-as-screen reel may reach 16 % because it is light, not fill. Always bloom, never a flat sticker. [ig-DfEBI1SFOQS, ig-De3FtvaIx4u]
+- The saturated thing is the object, not the ground: grounds at chroma ≤ 11 (pastel) or near-black, the hero object carries full chroma (~25 % of a light frame). [ig-DfTc6X5qyPJ]
+- A single multi-hue moment is allowed once per reel, tied to a data payoff (rainbow arc on a number ticking up), < 1.5 s. [ig-De3FtvaIx4u]
+- Dark-to-light flip: dark opener with ≤ 5 % warm accent edge strip, then one hard value jump; at most once, and only as the hook-to-body hand-off. [ig-DfTc6X5qyPJ]
 
-## Mood → family (to extend)
-- Gain/rally: cool jade or acid green on warm-black. Loss/crash: ember coral on the same ground. Scandal/tension: magenta-red on cold blue-black. [ig-DfEBI1SFOQS, inference]
+## Split-tone, temperature, saturation
+- Shadows lean magenta/warm (a* +3, b* 0 to +2); highlights near-neutral to slightly cool (a* −3, b* +1…+5). Overall b* +12…+16 only when the glow is warm; cool-jade stories keep b* +4…+8. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u]
+- Mid chroma stays ≥ 15 (gate floor 14.8); a flat-grey mid is the failure mode. Contrast (L spread) 78–94. [all three]
+- Type: tinted off-white (L 89–91), never #fff; hero word may emit a soft glow in the accent hue. [ig-DfEBI1SFOQS, ig-DfTc6X5qyPJ]
+- Captions on near-black need no plate while ground luminance < ~8 %. [ig-DfTc6X5qyPJ]
+- Encode chain habits: S-curve with black held at 0, contrast 1.06–1.08, saturation 1.08–1.10, vignette PI/5, temporal noise 6–8. No blur/unsharp.
 
-## Palette library (invented from the lessons)
-- Phosphor Room (amd-google-epyc-rally): #35F5A0 on warm-black with #10202A pool; cool-white #E6F4F6 type.
+## Gates (color-profile.json)
+black point ≤ 3.6 · contrast ≥ 66.6 · accent families ≤ 2 · accent share 0.7–16 % · mid chroma ≥ 14.8.
+
+## Mood → palette family
+- Gain / rally / launch: cool jade or acid green neon on violet-warm black; pool in cool teal-navy. [ig-DfEBI1SFOQS, inference]
+- Loss / crash / selloff: ember red-orange glow rising from the bottom edge on near-black, amber core. [ig-De3FtvaIx4u]
+- Scandal / tension: magenta-red on cold blue-black, counter only in the loss beat. [inference]
+- Product / price reveal, chaptered facts: one pastel hue per fact on the light-canvas variant, hue-matched swatch pills, hero object keeps full chroma. [ig-DfTc6X5qyPJ]
+- Neutral explainer / paper: warm bone ground (L ~89, chroma ≤ 5), one ink accent. [ig-DfTc6X5qyPJ]
+
+## Palette library (invented from these lessons)
+- Phosphor Room (amd-google-epyc-rally): jade neon, warm-black, teal pool, cool-white type.
+- Furnace Floor: near-black, rim ember red, core amber glow low-left; type bone-white; counter a single cold cyan streak ≤ 3 %.
+- Sorbet Ledger: three-step pastel run (apricot, sage, lilac), ground gradient light-top, one charcoal type colour, black opener flash; one hue per fact.
+- Paper Ink: bone paper, ink-navy type, one signal-orange rule line ≤ 2 %.
+- Violet Pit: violet-neutral black, magenta-red accent, cold navy pool; scandal beats.

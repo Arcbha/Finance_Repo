@@ -28,3 +28,6 @@ Impact frames (1–3 frames only):
 Texture:
 - Fine noise/moiré: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px) over the ground only (not over type); the encode grain (noise 7) is already in grade_vf, don't add a second grain.
 - Crash beat: swap the accent for #FF5A3C with the same bloom recipe (rgba(255,90,60,…)); light pool shifts to #2A1510 for that beat only.
+
+## grade_vf revision (2026-11-10, after learning ig-DfTc6X5qyPJ / ig-De3FtvaIx4u)
+Tokens untouched. Grade only: black point 0.12→0.10 knee (0.06 out), shadow cast moved from blue-warm to slight violet-neutral (red curve −0.01 at 0.15, bs −0.01) to match the references' #0e0d12/#110f12 blacks, highlights bh 0.05→0.02 and rh −0.03→−0.01 so type reads near-neutral cool-white rather than blue. Why: both dark references hold near-neutral highlights (a −3…−2.6, b +1…+5) and violet-neutral near-black; jade accent stays untouched.
