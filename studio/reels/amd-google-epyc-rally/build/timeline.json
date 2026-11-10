@@ -319,7 +319,43 @@
   "board"
  ],
  "background": "wafer-board",
- "novelty": [],
+ "novelty": [
+  {
+   "id": "litho-expose-build",
+   "kind": "shot",
+   "what": "kinetic-type hook: AMD is exposed onto a circuit board like a lithography print, a hot scan edge running down each letter (stepped clip, 0.045–0.05 s/letter) under a full-width exposure line; the words of the stake then become the package drawn round the die (YOUR NASDAQ top, 100 right, FUND bottom)"
+  },
+  {
+   "id": "signal-pulse-leader",
+   "kind": "shot",
+   "what": "the leading element is a green signal pulse that runs routed PCB traces (orthogonal runs, 45° chamfers), drawing the package edge as it goes, riding one letter ahead of NASDAQ and delivering every hit; it stays on as the A-roll host"
+  },
+  {
+   "id": "power-surge-stamp",
+   "kind": "shot",
+   "what": "stake-word impact: JUMPED lands as a green outline, voltage floods up through the letters with a white-hot edge, a shock ring runs the board, the package shakes and the label letters short out one by one as the ring reaches them"
+  },
+  {
+   "id": "trace-whip",
+   "kind": "transition",
+   "what": "exit: the pulse shoots down the board and the whole world whips 1500 px after it (E.bez(.8,0,.2,1), 0.32 s) through a 1-frame mint discharge flash; GOOGLE arrives in the same world and settles in 3 frames"
+  },
+  {
+   "id": "wafer-board",
+   "kind": "background",
+   "what": "a near-black blue-graphite circuit board as the reel's ground: routed traces, vias and a die/scribe grid generated per world cell so it scrolls as one continuous world, a violet→teal silicon sheen drifting across, grain"
+  },
+  {
+   "id": "caption-laser-etch",
+   "kind": "caption",
+   "what": "headline subtitle laser-etched into the board: a green laser dot runs each word's baseline and burns it in left→right (hot mint → ink); key words sit in a chip-package outline with pin ticks and a pin-1 dot"
+  },
+  {
+   "id": "fold-into-tag",
+   "kind": "transition",
+   "what": "the hero word GOOGLE folds down into the first word of its chip's tag (GOOGLE CLOUD TPU 8tx) as the chip slides aside for AMD's socket"
+  }
+ ],
  "signature": "TpuPick",
  "camera": "v2",
  "shots": [
