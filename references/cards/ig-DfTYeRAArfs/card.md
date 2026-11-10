@@ -21,4 +21,8 @@ Cuts at: 0.73s, 2.5s, 4.47s, 6.63s, 8.4s, 8.87s, 10.87s, 13.93s, 14.1s, 14.8s
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Type tinted by the colour spoken** · 3.0 (Discipline goes lime), 7.0 (orange swaps the portrait) · one word of the headline recoloured to the new chip while the rest stays white; engine: caption/Headline span tint with at=v.word(), tier accent · F9 supports
+- **Duotone flip to accent** · 5-8 · B/W portrait panel becomes red-orange duotone on "flame orange", then cut to a pure white panel; engine: DuotoneImage keyframed colour A->B at the word, 0.25s · F12 supports
+- **Dark panels hold white type, light panel flips type to ink** · 5-8 vs 9-13 · KONTUR black panel with white wordmark, then white panel with dark headline and a blue word tinted; value flips by whole panel, type tier flips with it; engine: shot theme noir/paper per beat + text-contrast plate · F9 supports
+- **Collage recap at end** · 14-18 · all three panels shrink into a stacked tile pile top-right while the talker returns, closing the loop on colour; engine: REQUEST: Dock variant stacking prior shot thumbnails · V11 supports
+Fit: results/end beat that recaps earlier proof cards.

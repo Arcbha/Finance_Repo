@@ -21,4 +21,8 @@ Cuts at: 0.35s, 0.42s, 0.48s, 0.68s, 1.03s, 1.38s, 1.45s, 1.52s, 1.58s, 1.65s, 1
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Talking head with collage cut-in** · 1.0-7.5s · engine: video base layer, overlay stack of 6-9 image tiles that appear in 2-frame steps at 0.07s intervals (cut list 1.38-1.72), staggered scatter positions (fixed seeds) · new
+- **Label names the treatment** · every ~1s · engine: Inter bold 40px white text, one word per treatment, slides 20px with 0.15s ease, lands as collage begins · supports caption-on-word rule
+- **One look per image batch** · 1.0s CRT, 3.0 depth, 5.0 datamosh, 6.0 dither · engine: CSS/SVG filter presets (feColorMatrix, feDisplacementMap, threshold 1-bit via feComponentTransfer, duotone) applied to same logo set · new
+- **Hold 0.5s, fire burst in 0.35s** · cuts cluster 1.38-1.72, 2.4-2.64 · engine: stepped tile appearance on word onset, hold for read · supports pacing hold rule
+Fit: proof/two-facts beat: each fact gets a burst of 6 logo/CEO tiles in a different filter grade.

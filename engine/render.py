@@ -177,7 +177,8 @@ def final(reel, tl, workers, fresh, until=None):
     out.parent.mkdir(exist_ok=True)
     grade = grade_vf(reel)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total), *(["-vf", grade] if grade else []),
-                    "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
+                    "-c:v", "libx264", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M",   # temporal grain made CRF-only encodes ~96 Mbps (E-029)
+                    "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
     t2 = time.time()
     rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}
     (reel / "build/render.json").write_text(json.dumps(rep) + "\n")

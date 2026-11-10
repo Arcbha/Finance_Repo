@@ -21,4 +21,11 @@ Cuts at: 1.43s, 3.57s, 4.83s, 5.1s, 5.37s, 6.6s, 8.93s, 10.77s, 12.37s, 17.43s, 
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Title over live b-roll, letter reveal** · 0-5s · engine: bigLabel low-opacity light serif, letters fading in 0.5s each, over PhotoHero loop (opacity 0.9, 3% push) · P supports
+- **Name and tagline lockup on b-roll** · 5-19s · engine: StatCard-like lockup, 1 bold word (caps wide) + 1 small descriptor line, bottom-left in Safe · F supports
+- **Specimen word set in its own style** · 7-19s · engine: bigLabel per beat with weight/italic/case/tracking changed (Inter only), one different treatment per word · P supports
+- **Cut every 2-3s, same lower-left position** · 5-19s · engine: shots with fixed type anchor while the b-roll changes; the eye never re-searches · P new
+- **Dusk/golden colour grade unifies b-roll** · 5-19s · engine: grade_vf on b-roll to one warm-cool pair · P supports colorist
+
+Fit: list/chapter beats with b-roll plus a single named label; type position constant across cuts.
+Tags: typography.

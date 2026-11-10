@@ -160,16 +160,351 @@
      "L": 89
     }
    ]
+  },
+  {
+   "id": "ig-DdqPoiSxDj1",
+   "black_point": 2.7,
+   "white_point": 95.3,
+   "contrast": 92.5,
+   "darkness": 0.12,
+   "chroma": 21.1,
+   "mid_chroma": 31.6,
+   "accent_share": 0.173,
+   "neon_share": 0.03,
+   "temperature_b": 22.5,
+   "tint_a": 15.7,
+   "shadow_tint": [
+    6.9,
+    0.2
+   ],
+   "highlight_tint": [
+    0.8,
+    6.9
+   ],
+   "accent_families": [
+    {
+     "hue": 66,
+     "name": "orange",
+     "share_of_accents": 0.87
+    },
+    {
+     "hue": 292,
+     "name": "blue",
+     "share_of_accents": 0.08
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#efece4",
+     "share": 0.33,
+     "L": 94
+    },
+    {
+     "hex": "#775d45",
+     "share": 0.2,
+     "L": 42
+    },
+    {
+     "hex": "#231a17",
+     "share": 0.16,
+     "L": 10
+    },
+    {
+     "hex": "#d4994a",
+     "share": 0.14,
+     "L": 68
+    }
+   ]
+  },
+  {
+   "id": "ig-DfGEE7DIvjU",
+   "black_point": 0.8,
+   "white_point": 87.1,
+   "contrast": 86.3,
+   "darkness": 0.18,
+   "chroma": 22.7,
+   "mid_chroma": 31.1,
+   "accent_share": 0.201,
+   "neon_share": 0.01,
+   "temperature_b": -5.9,
+   "tint_a": 10.3,
+   "shadow_tint": [
+    15.4,
+    5.8
+   ],
+   "highlight_tint": [
+    3.9,
+    3.3
+   ],
+   "accent_families": [
+    {
+     "hue": 38,
+     "name": "red",
+     "share_of_accents": 0.52
+    },
+    {
+     "hue": 283,
+     "name": "blue",
+     "share_of_accents": 0.37
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#352e2d",
+     "share": 0.47,
+     "L": 20
+    },
+    {
+     "hex": "#5f1818",
+     "share": 0.27,
+     "L": 21
+    },
+    {
+     "hex": "#c4886c",
+     "share": 0.1,
+     "L": 62
+    },
+    {
+     "hex": "#3f95cc",
+     "share": 0.07,
+     "L": 59
+    }
+   ]
+  },
+  {
+   "id": "ig-DfQL7QTzb23",
+   "black_point": 0.4,
+   "white_point": 92.5,
+   "contrast": 92.2,
+   "darkness": 0.22,
+   "chroma": 18.6,
+   "mid_chroma": 21.0,
+   "accent_share": 0.142,
+   "neon_share": 0.02,
+   "temperature_b": 8.3,
+   "tint_a": 7.7,
+   "shadow_tint": [
+    6.3,
+    -3.8
+   ],
+   "highlight_tint": [
+    -0.4,
+    -1.8
+   ],
+   "accent_families": [
+    {
+     "hue": 36,
+     "name": "red",
+     "share_of_accents": 0.41
+    },
+    {
+     "hue": 308,
+     "name": "violet",
+     "share_of_accents": 0.15
+    },
+    {
+     "hue": 251,
+     "name": "blue",
+     "share_of_accents": 0.31
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#817262",
+     "share": 0.45,
+     "L": 49
+    },
+    {
+     "hex": "#1e1a22",
+     "share": 0.3,
+     "L": 11
+    },
+    {
+     "hex": "#b64539",
+     "share": 0.09,
+     "L": 45
+    },
+    {
+     "hex": "#42aee8",
+     "share": 0.06,
+     "L": 67
+    }
+   ]
+  },
+  {
+   "id": "ig-DfTYeRAArfs",
+   "black_point": 0.0,
+   "white_point": 99.2,
+   "contrast": 99.2,
+   "darkness": 0.15,
+   "chroma": 16.2,
+   "mid_chroma": 21.0,
+   "accent_share": 0.044,
+   "neon_share": 0.019,
+   "temperature_b": 14.6,
+   "tint_a": 10.4,
+   "shadow_tint": [
+    2.6,
+    1.9
+   ],
+   "highlight_tint": [
+    -1.3,
+    5.8
+   ],
+   "accent_families": [
+    {
+     "hue": 49,
+     "name": "red",
+     "share_of_accents": 0.63
+    },
+    {
+     "hue": 290,
+     "name": "blue",
+     "share_of_accents": 0.19
+    },
+    {
+     "hue": 112,
+     "name": "lime",
+     "share_of_accents": 0.12
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#735d4e",
+     "share": 0.37,
+     "L": 41
+    },
+    {
+     "hex": "#b5856a",
+     "share": 0.25,
+     "L": 60
+    },
+    {
+     "hex": "#1d1813",
+     "share": 0.19,
+     "L": 9
+    },
+    {
+     "hex": "#eff2f1",
+     "share": 0.12,
+     "L": 95
+    }
+   ]
+  },
+  {
+   "id": "ig-DfXTi-Yoveg",
+   "black_point": 2.4,
+   "white_point": 91.8,
+   "contrast": 89.4,
+   "darkness": 0.24,
+   "chroma": 16.6,
+   "mid_chroma": 22.8,
+   "accent_share": 0.049,
+   "neon_share": 0.005,
+   "temperature_b": 3.8,
+   "tint_a": 13.3,
+   "shadow_tint": [
+    3.4,
+    -8.9
+   ],
+   "highlight_tint": [
+    4.2,
+    10.6
+   ],
+   "accent_families": [
+    {
+     "hue": 285,
+     "name": "blue",
+     "share_of_accents": 0.93
+    },
+    {
+     "hue": 292,
+     "name": "blue",
+     "share_of_accents": 0.05
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#141a2a",
+     "share": 0.28,
+     "L": 10
+    },
+    {
+     "hex": "#dacfb8",
+     "share": 0.25,
+     "L": 84
+    },
+    {
+     "hex": "#a9a599",
+     "share": 0.22,
+     "L": 68
+    },
+    {
+     "hex": "#59473e",
+     "share": 0.1,
+     "L": 32
+    }
+   ]
+  },
+  {
+   "id": "ig-DfZ4_dGIQ8a",
+   "black_point": 0.0,
+   "white_point": 95.3,
+   "contrast": 95.3,
+   "darkness": 0.15,
+   "chroma": 13.9,
+   "mid_chroma": 14.7,
+   "accent_share": 0.041,
+   "neon_share": 0.009,
+   "temperature_b": 9.5,
+   "tint_a": 4.4,
+   "shadow_tint": [
+    4.4,
+    -2.9
+   ],
+   "highlight_tint": [
+    -1.0,
+    6.9
+   ],
+   "accent_families": [
+    {
+     "hue": 38,
+     "name": "red",
+     "share_of_accents": 0.99
+    }
+   ],
+   "palette": [
+    {
+     "hex": "#b6ae8f",
+     "share": 0.27,
+     "L": 71
+    },
+    {
+     "hex": "#1e2128",
+     "share": 0.25,
+     "L": 13
+    },
+    {
+     "hex": "#7b7b75",
+     "share": 0.22,
+     "L": 52
+    },
+    {
+     "hex": "#ccd7da",
+     "share": 0.14,
+     "L": 85
+    }
+   ]
   }
  ],
  "gates": {
-  "black_point_max": 3.6,
+  "black_point_max": 5.5,
   "contrast_min": 66.6,
   "accent_families_max": 2,
   "accent_share_range": [
    0.007,
-   0.163
+   0.311
   ],
-  "mid_chroma_min": 14.8
+  "mid_chroma_min": 10.3
  }
 }

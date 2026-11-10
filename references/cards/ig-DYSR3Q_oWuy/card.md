@@ -21,4 +21,9 @@ Cuts at: 0.03s, 0.1s, 0.2s, 0.27s, 0.33s, 0.43s, 0.5s, 0.6s, 0.67s, 0.73s, 0.8s,
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Repeat grid of products, giant letters** · 0.0-1.0s · engine: tiled circular plates, each logo/face (our swap for fruit) in white circle, large Inter 900 letters behind spelling headline; CSS translate loop, f(t) · supports tile-wall
+- **Conveyor slide, one plate centred** · 1.0-2.0s · engine: row translateX with ease-in-out 0.5s to centre one plate; neighbours clipped at edges · new
+- **Dark/light swap at the hit** · 1.0s to 2.0s · engine: canvas colour hard cut with one 2-frame red/accent wipe plate sliding across (80ms) · supports flash-cut
+- **Hairline grid and crosshair ticks** · 2.0-3.8s · engine: 1px lines opacity 20%, plus cross markers at intersections; drift 6px/s · supports ambient motion rule
+- **Slow push on hero plate** · 2.0-3.8s · engine: scale 1->1.06 over 1.8s on plate, label text small red beside it · supports push-in rule
+Fit: product/proof beat as logo or CEO face plates on a conveyor; hook with brand word cropped big behind the plates.

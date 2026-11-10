@@ -21,4 +21,8 @@ Cuts at: 0.17s, 0.25s, 0.33s, 0.5s, 0.58s, 1.0s, 1.25s, 1.42s, 1.5s, 1.58s, 2.0s
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Collage pile grows tile by tile** · 3.5-8.0s · engine: tiles appear at 0.08s steps (cuts 3.12-3.62), overlapped, slight rotation +-3deg, z-order by arrival; no tween, step opacity · new
+- **Speaker tracked label** · 0.0-9.0s · engine: Inter 28-60px word, lands left of subject, scale 1.0->1.1 push over 1.2s; swaps per phrase · supports captions rule
+- **Image grade per tile** · 4.0-7.0s · engine: SVG filter set (halftone threshold, blue duotone CRT glow via drop-shadow, magenta tint) on identical logo tiles · new
+- **Pile clears to clean face** · 8.0s · engine: tiles fade 0.2s, text moves to top, speaker returns; reset to calm after burst · supports hold/read breather
+Fit: hook with CEO face as base and logo pile bursting during the claim; breather on the number.
