@@ -9,19 +9,20 @@
 E.shot('LidLift', ctx => {
   const { props: p, at, cam } = ctx, K = E.EK;
   const nx = ctx.next ? ctx.next.at : {};
-  const A = { ...at, ...{ google: nx.google ?? at.percent + .66, makes: nx.makes, own: nx.own, ai: nx.ai, but: nx.but, still: nx.still, picked: nx.picked, amd2: nx.amd } };
-  A.amd = nx.amd;   // the pose uses `amd` for the seat in the socket (second frames)
-  A.your = at.your; A.nasdaq = at.nasdaq; A.fund = at.fund;
+  // the package's pose spans both shots: hook anchors + the second frames' (A.amd = the seat on the second "AMD")
+  const A = { ...at, google: nx.google ?? at.percent + .66, makes: nx.makes, own: nx.own, ai: nx.ai, but: nx.but, still: nx.still, picked: nx.picked, amd: nx.amd };
   const SWAP = A.google - .19;                 // HostSocket takes the package over here (identical pose, same frame)
   const J = at.jumped, F = at.thirteen;
   let stage, H;
-  const gain = p.fig ? ((p.fig.value > 0 ? '+' : '') + E.figAny(p.fig)) : '';
+  const gain = p.fig ? ((p.fig.value > 0 ? '+' : '') + E.figText({ ...p.fig, unit: '%' })) : '';   // 13.26 → +13.3% (computed, never typed)
   return {
     win: [at.in, SWAP + .02],
     keys: [[at.in, 478, 860, 1.0], [SWAP, 478, 860, 1.03]],
     fast: [[J + .01, J + .16]],
-    events: [0, .14, .3, .46, .62, at.your, at.your + .13, at.nasdaq, at.nasdaq + .2, at.fund, at.fund + .15,
-      at.it, at.it + .13, at.it + .24, at.it + .33, at.it + .4, at.it + .455, J, J + .07, J + .16, J + .27, at.thirteen, at.thirteen + .19,
+    // frame 0 turning · AMD catches the die-light · each engraved word racks in · caps ignite at shrinking gaps · lift ·
+    // dies rise at uneven offsets · the figure faces the lens · tag · read · reassembly · seal (gap CV 0.58, 19 % near the median)
+    events: [0, .1, .36, .58, at.your, at.your + .09, at.nasdaq, at.nasdaq + .31, at.fund, at.fund + .1,
+      at.it, at.it + .13, at.it + .24, at.it + .33, at.it + .4, at.it + .455, J, J + .07, J + .16, J + .27, at.thirteen, at.thirteen + .12,
       at.thirteen + .79, at.percent, A.google - .44, A.google - .08],
     build() {
       stage = K.stage(); cam.append(stage);
@@ -41,8 +42,6 @@ E.shot('LidLift', ctx => {
       zf = E.lerp(zf, zPkg + 160, E.P(t, A.google - .44, A.google - .2));
       K.renderPackage(H, t, ps, zf, A);
       E.frame.pool = { x: ps.x, y: ps.y + 260 * ps.s, r: .8 + .5 * ps.bloom, k: .25 + .6 * ps.bloom + .3 * ps.seam };
-      // the void's own stop: frame 0 rises out of black over 3 frames (the object is already turning)
-      ctx.layer.style.opacity = '1';
     },
   };
 });

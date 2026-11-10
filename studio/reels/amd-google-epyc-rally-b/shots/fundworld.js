@@ -76,21 +76,21 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
   <div data-floor class="abs" style="${box(250, 1700, 720, 150, 'border-radius:50%;background:radial-gradient(closest-side,rgba(17,22,28,.26),rgba(17,22,28,0));filter:blur(18px)')}"></div>
   <div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:${PERSP}px;perspective-origin:${OX}px ${OY}px">
    <div data-rig class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-style:preserve-3d;transform-origin:${OX}px ${OY}px">
-    <div data-body data-asset="phone" style="${box(PH.x, PH.y, PH.w, PH.h, 'border-radius:106px;background:linear-gradient(135deg,#FDFDFE 0%,#E3E7EC 38%,#F6F7F9 62%,#CDD3DA 100%);box-shadow:44px 64px 120px rgba(17,22,28,.22),12px 18px 34px rgba(17,22,28,.12),inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 5px rgba(17,22,28,.06)')}">
+    <div data-body data-asset="phone" style="${box(PH.x, PH.y, PH.w, PH.h, 'border-radius:106px;background:linear-gradient(135deg,#4A525C 0%,#1A1F25 30%,#2C333B 58%,#0E1115 100%);box-shadow:44px 64px 120px rgba(17,22,28,.30),12px 18px 34px rgba(17,22,28,.16),inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 0 7px rgba(0,0,0,.35)')}">
      <div data-screen style="${box(20, 20, SC.w, SC.h, 'border-radius:86px;overflow:hidden;background:#EEF2F6')}">
-      <div style="${box(0, 0, 720, 1540, 'background:linear-gradient(170deg,#E9F1F8 0%,#F3F5F8 50%,#EAF0EC 100%)')}"></div>
-      <div class="fw-sk" style="left:40px;top:120px;width:260px;height:30px;background:#DCE2E9"></div>
-      <div style="${box(32, 560, 656, 300, 'border-radius:36px;background:rgba(255,255,255,.7)')}"></div>
-      <div style="${box(32, 890, 316, 300, 'border-radius:36px;background:rgba(255,255,255,.7)')}"></div>
-      <div style="${box(372, 890, 316, 300, 'border-radius:36px;background:rgba(255,255,255,.7)')}"></div>
+      <div style="${box(0, 0, 720, 1540, 'background:linear-gradient(165deg,#FFD3B8 0%,#F7C9D6 34%,#DCCDF3 64%,#C9DDF8 100%)')}"></div>
+      <div style="${box(-200, 900, 1100, 800, 'border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,110,.45),rgba(255,170,110,0))')}"></div>
+      <div style="${box(32, 1080, 316, 150, 'border-radius:36px;background:rgba(255,255,255,.32)')}"></div>
+      <div style="${box(372, 1080, 316, 150, 'border-radius:36px;background:rgba(255,255,255,.32)')}"></div>
+      <div style="${box(286, 1300, 148, 148, 'border-radius:50%;background:rgba(255,255,255,.36)')}"></div>
      </div>
     </div>
     <div data-sheet data-asset="fund-screen" style="${box(SC.x + 16, SC.y + 66, 688, 184, 'overflow:hidden;transform-origin:50% 0')}">
      <div data-bn style="${box(0, 0, 688, 184)}">
       <div data-bnav style="${box(24, 46, 92, 92)}">${amdTile(92, 24)}</div>
-      <div class="${MONO}" style="${box(136, 40, 200, 56, `font-size:44px;font-weight:700;color:${INK};line-height:56px`)}">AMD</div>
+      <div class="${MONO}" style="${box(136, 26, 220, 80, `font-size:64px;font-weight:700;color:${INK};line-height:80px`)}">AMD</div>
       <div data-bnfig data-asset="gain-chip" style="${box(400, 38, 264, 60, 'overflow:hidden')}"><div data-bnin style="${box(0, 0, 264, 60, 'display:flex;align-items:center;justify-content:flex-end;gap:10px')}">${tri(26, GAIN)}<span class="${MONO}" style="font-size:44px;font-weight:700;color:${GAIN};line-height:60px">${E.esc(gain)}</span></div></div>
-      <div data-bnbody class="fw-sans" style="${box(136, 104, 520, 40, `font-size:30px;font-weight:500;color:${SUB};line-height:40px;white-space:nowrap`)}">Your Nasdaq 100 fund</div>
+      <div data-bnbody class="fw-sans" style="${box(136, 112, 520, 40, `font-size:30px;font-weight:500;color:${SUB};line-height:40px;white-space:nowrap`)}">Your Nasdaq 100 fund</div>
      </div>
      <div data-fund style="${box(0, 0, 720, 1540)}">
       <div data-fin style="${box(0, 0, 720, 1540)}">
@@ -171,6 +171,7 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
       'row4', 'tint', 'rtri', 'p449', 'arrow', 'p508', 'detail', 'din', 'gcard', 'glogo', 'inhouse', 'pkg0wrap', 'pkg1wrap', 'pkg2wrap', 'tpu', 'div', 'hostl', 'slot', 'link',
       'acard', 'badge2', 'touch2', 'ring2', 'status', 'touch', 'ring', 'chip', 'ctag', 'cline'].forEach(k => FW.el[k] = q(k));
     FW.el.pins = [...root.querySelectorAll('[data-pins]')];
+    FW.el.sicons = [...FW.el.status.children].slice(1);
     FW.el.linkPath = FW.el.link.querySelector('path');
     // core light-up order: uneven, seeded (never an even stagger)
     FW.coreOff = FW.cores.map((_, j) => +(hash(j * 3.7) * .2).toFixed(3));
@@ -188,9 +189,9 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     E.css(el.rig, { transform: `rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` });
     // ── zoom: a slow push, the dive into the AMD row, the pull back to the whole phone (ln-space, curve per segment) ──
     const tz = a.thirteen - .18;
-    const z = kf(t, [[0, 1.10], [a.it, 1.14, c.lin], [tz, 1.40, c.heavy], [b.in, 1.46, c.lin], [b.in + .65, .98, c.sym], [b.in + 6, 1.02, c.lin]], true);
-    const fx = kf(t, [[0, 552], [a.it, 552, c.lin], [tz, 566, c.heavy], [b.in, 566, c.lin], [b.in + .65, 520, c.sym]]);
-    const fy = kf(t, [[0, 760], [a.it, 800, c.lin], [tz, 904, c.heavy], [b.in, 898, c.lin], [b.in + .65, 905, c.sym]]);
+    const z = kf(t, [[0, 1.2], [a.it, 1.15, E.eIO], [tz, 1.30, c.heavy], [b.in, 1.35, c.lin], [b.in + .65, .98, c.sym], [b.in + 6, 1.02, c.lin]], true);
+    const fx = kf(t, [[0, 528], [a.it, 548, E.eIO], [tz, 524, c.heavy], [b.in, 524, c.lin], [b.in + .65, 520, c.sym]]);
+    const fy = kf(t, [[0, 640], [a.it, 800, E.eIO], [tz, 904, c.heavy], [b.in, 898, c.lin], [b.in + .65, 905, c.sym]]);
     E.css(el.z, { transform: `translate(478px,860px) scale(${z}) translate(${-fx}px,${-fy}px)` });
     // depth of field: the phone softens behind the hero chip, and again behind the escaping cards
     const dof = 4.5 * c.std(P(t, a.thirteen + .02, a.thirteen + .34)) * (1 - c.std(P(t, b.in, b.in + .26))) + 3 * c.std(P(t, b.but + .05, b.but + .5));
@@ -206,10 +207,10 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
       left: R[0] + 'px', top: R[1] + 'px', width: R[2] + 'px', height: R[3] + 'px', borderRadius: L(40, 86, ex) + 'px',
       background: ex > 0 ? `rgb(${[255, 255, 255].map((v, i) => Math.round(L(v, [244, 246, 249][i], ex))).join(',')})` : 'rgba(255,255,255,.97)',
       boxShadow: `0 ${L(22, 0, ex)}px ${L(60, 0, ex)}px rgba(17,22,28,${L(.18, 0, ex)})`,
-      transform: `translateY(${L(-250, 0, dk)}px) scale(${L(1.42, 1, ds)})`,
+      transform: `translateY(${L(-300, 0, dk)}px) scale(${L(L(1.42, 1.1, ds), 1, ex)})`,
     });
-    const bnOut = c.std(P(t, a.your, a.your + .1));
-    E.css(el.bn, { opacity: 1 - bnOut, filter: `blur(${L(6, 0, c.std(P(t, -.1, .22))) + bnOut * 6}px)` });
+    const bnOut = c.std(P(t, a.your + .1, a.your + .2));
+    E.css(el.bn, { opacity: 1 - bnOut, filter: bnOut > 0 ? `blur(${bnOut * 6}px)` : 'none' });
     const av = c.soft(P(t, .04, .3));
     E.css(el.bnav, { opacity: av, transform: `scale(${L(.7, 1, av)})` });
     E.css(el.bnin, { transform: `translateY(${L(60, 0, c.line(P(t, .26, .5)))}px)` });
@@ -220,14 +221,15 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     const S = 210 * c.scroll(P(t, a.it + .05, a.it + .62));
     el.scroll.style.transform = `translateY(${-S}px)`;
     const inE = (e, t0, dx = -12, d = .22) => { const k = c.land(P(t, t0, t0 + d)); E.css(e, { opacity: c.std(P(t, t0, t0 + d * .55)), transform: `translateX(${(1 - k) * dx}px)` }) };
-    inE(el.chev, a.your + .22);
-    const fi = c.soft(P(t, a.your + .28, a.your + .55)); E.css(el.ficon, { opacity: c.std(P(t, a.your + .28, a.your + .42)), transform: `scale(${L(.8, 1, fi)})` });
+    inE(el.chev, a.your + .08);
+    const fi = c.soft(P(t, a.your + .13, a.your + .4)); E.css(el.ficon, { opacity: c.std(P(t, a.your + .13, a.your + .27)), transform: `scale(${L(.8, 1, fi)})` });
     const ft = c.word(P(t, a.nasdaq, a.nasdaq + .13)), titleY = 120 - S;
     E.css(el.ftitle, { opacity: ft * E.clamp((titleY - 30) / 70), filter: `blur(${(1 - ft) * 12}px)`, transform: `translateX(${(1 - c.land(P(t, a.nasdaq, a.nasdaq + .27))) * 18}px)` });
     inE(el.fnav, a.nasdaq + .14, 14);
-    E.css(el.tabs, { opacity: c.std(P(t, a.nasdaq + .27, a.nasdaq + .4)) * E.clamp((236 - S + 40) / 60) });
+    E.css(el.tabs, { opacity: c.std(P(t, a.nasdaq + .27, a.nasdaq + .4)) * E.clamp((236 - S - 30) / 60) });
     el.uline.style.transform = `scaleX(${c.std(P(t, a.nasdaq + .31, a.nasdaq + .45))})`;
-    E.css(el.tabbar, { opacity: c.std(P(t, a.your + .35, a.your + .5)) });
+    E.css(el.tabbar, { opacity: c.std(P(t, a.your + .18, a.your + .32)) });
+    el.list.style.opacity = c.std(P(t, a.fund - .12, a.fund + .02)).toFixed(3);
     // rows: the AMD row leads, the others react outward at uneven delays
     const OFF = { 3: .07, 5: .10, 2: .16, 6: .21, 1: .24, 7: .33, 0: .37, 8: .44 };
     const dim = 1 - .62 * c.std(P(t, a.it + .3, a.it + .62));
@@ -240,7 +242,9 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     // the push navigation out of the fund screen (HostSlot's exit move)
     const nav = c.whip(P(t, b.in + .04, b.in + .46));
     E.css(el.fin, { transform: `translateX(${-216 * nav}px)` });
-    el.fdim.style.opacity = (.26 * nav).toFixed(3);
+    // haptic-focus dim: the app darkens behind the lifted row and the chip (the phone's own focus view), lifts on the exit
+    const focusDim = .38 * c.std(P(t, a.thirteen + .04, a.thirteen + .4)) * (1 - c.std(P(t, b.in, b.in + .3)));
+    el.fdim.style.opacity = Math.max(.26 * nav, focusDim).toFixed(3);
     E.css(el.sheet, { display: t < b.in + .5 ? 'block' : 'none' });
 
     // ── the AMD row: lands first, lifts off the list on "jumped", the price steps once ──
@@ -266,8 +270,8 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     const s0 = a.thirteen - .16, bk = P(t, a.thirteen, a.thirteen + .46), dock = c.heavy(P(t, b.in, b.in + .45));
     const pRow = { x: SC.x + 16 + 582 - 216 * nav, y: rowY + 62, z: lz + 2, s: .46 * L(.78, 1, c.soft(P(t, s0, s0 + .2))), r: 0 };
     const fl = Math.sin((t - a.thirteen) * 1.7) * 6 * c.std(bk);
-    const pHero = { x: 452, y: 786 + fl, z: 430, s: 1.26, r: 1 };
-    const pDock = { x: SC.x + 452 - 720 * (1 - nav), y: SC.y + 128, z: 2, s: .42, r: 0 };
+    const pHero = { x: 446, y: 716 + fl, z: 400, s: 1.22, r: 1 };
+    const pDock = { x: SC.x + 452 + 720 * (1 - nav), y: SC.y + 128, z: 2, s: .42, r: 0 };
     const kp = c.glide(bk), kz = c.soft(bk), ks = E.eBack(bk), kr = c.std(bk);
     let x = L(pRow.x, pHero.x, kp), y = L(pRow.y, pHero.y, kp), zz = L(pRow.z, pHero.z, kz), sc = L(pRow.s, pHero.s, ks), rr = L(0, 1, kr);
     x = L(x, pDock.x, dock); y = L(y, pDock.y, dock); zz = L(zz, pDock.z, dock); sc = L(sc, pDock.s, dock); rr = L(rr, 0, dock);
@@ -294,6 +298,8 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     E.css(el.touch, { opacity: Math.max(t1, t2).toFixed(3), transform: `translate3d(${tx - 46}px,${ty - 46}px,140px) scale(${ts})`, display: (t1 > 0 || t2 > 0) ? 'block' : 'none' });
     E.css(el.ring, { opacity: ring > 0 && ring < 1 ? (.55 * (1 - ring)).toFixed(3) : 0, transform: `scale(${1 + 1.6 * c.soft(Math.max(0, ring))})` });
 
+    const lockK = c.std(P(t, a.your + .1, a.your + .3));
+    
     // ── the AMD screen pushes in from the right ──
     E.css(el.detail, { display: t >= b.in ? 'block' : 'none' });
     el.din.style.transform = `translateX(${720 * (1 - nav)}px)`;
@@ -304,7 +310,7 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     const gfl = Math.sin((t - b.but) * 1.3) * 5 * lift;
     E.css(el.gcard, {
       display: t >= g - .02 ? 'block' : 'none', opacity: t < g + .16 ? c.std(P(t, g, g + .16)).toFixed(3) : '',
-      transform: `translate3d(${(1 - gk) * 60 - 120 * lift}px,${-24 * lift + gfl}px,${160 * lift + 30 * lift2}px) rotateY(${-13 * lift}deg) rotateX(${-3 * lift}deg) scale(${L(.96, 1, gs)})`,
+      transform: `translate3d(${(1 - gk) * 60 - 170 * lift}px,${-30 * lift + gfl}px,${230 * lift + 30 * lift2}px) rotateY(${-15 * lift}deg) rotateX(${-3 * lift}deg) scale(${L(.96, 1, gs)})`,
       boxShadow: `0 ${L(8, 50, lift)}px ${L(24, 90, lift)}px rgba(17,22,28,${L(.08, .22, lift)})`,
     });
     const p0 = c.land(P(t, g + .21, g + .51));

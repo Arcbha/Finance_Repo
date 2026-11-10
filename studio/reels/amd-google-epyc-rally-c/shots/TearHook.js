@@ -14,7 +14,7 @@ E.shot('TearHook', ctx => {
   const tips = [170, 390, 610, 830], angs = [-.6, -1.2, -1.9, -2.7];
   const FL = [[12, 70, -4], [36, 210, -7.5], [70, 450, -11], [110, 790, -15], [150, 1200, -19]];
   const HOP = [[-52, -2.2], [-30, 1.0], [-40, -.4], [-34, 0]];
-  const peel0 = N - .46, peel1 = N - .03;
+  const peel0 = N - .30, peel1 = N - .03;
   const heavy = E.bez(.65, 0, .3, 1);
   // tear line in world coords (seeded jag), page-local = world + (60, 100)
   const tearY = x => 960 + (x / 1080) * 45;
@@ -27,7 +27,7 @@ E.shot('TearHook', ctx => {
   // peel geometry (page-local)
   const PW = 1200, PH = 2120, C = [PW, PH], dl = Math.hypot(.5, 1), D = [-.5 / dl, -1 / dl];
   const Dfull = (0 - C[0]) * D[0] + (0 - C[1]) * D[1];
-  let page, flapWrap, flap, under, jumped, figTag, dayTag, loop, loopPath, kUp, bUp, low, kLow, bLow, your, nasdaq, nasIn, fund, lisa, amd, tA1, tA2, tFig;
+  let pocket, light, back, page, flapWrap, flap, under, jumped, figTag, dayTag, loop, loopPath, kUp, bUp, low, kLow, bLow, your, nasdaq, nasIn, fund, lisa, amd, tA1, tA2, tFig;
   const figTxt = p.fig.pct !== undefined ? E.figAny(p.fig, 1) : E.fig({ pct: p.fig.value }, 1);   // computed from prices.json, never typed
   return {
     win: [T, N],
@@ -39,21 +39,26 @@ E.shot('TearHook', ctx => {
       const pageWrap = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;filter:drop-shadow(10px 16px 18px rgba(30,18,6,.42))"></div>`);
       page = E.el(`<div class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px"></div>`);
       const inner = E.el(`<div class="abs" style="left:60px;top:100px;width:1080px;height:1920px"></div>`);
-      under = E.el(`<div data-asset="ink-sheet" class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;background:url('${E.asset('assets/zine-ink.jpg')}') center/${PW}px ${PH}px"></div>`);
-      jumped = E.el(`<div data-asset="jumped-word" class="abs" style="left:64px;top:1002px;${Z.SERIF};font-size:220px;line-height:1;letter-spacing:-.02em;color:${Z.RED};text-shadow:-7px 5px 0 rgba(30,111,140,.85);white-space:nowrap;transform-origin:30% 60%">jumped</div>`);
-      kUp = E.el(`<div data-asset="kraft-sheet" class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;background:url('${E.asset('assets/zine-kraft.jpg')}') center/${PW}px ${PH}px;clip-path:${upPoly}"></div>`);
+      under = E.el(`<div data-asset="kraft-under" class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;background:radial-gradient(70% 42% at 42% 62%,rgba(255,246,226,.22),rgba(255,246,226,0) 60%),radial-gradient(120% 70% at 45% 60%,rgba(0,0,0,0) 45%,rgba(50,28,8,.5)),url('${E.asset('assets/zine-kraft.jpg')}') center/${PW}px ${PH}px"></div>`);
+      jumped = E.el(`<div data-asset="jumped-word" class="abs" style="left:64px;top:1002px;${Z.SERIF};font-size:220px;line-height:1;letter-spacing:-.02em;white-space:nowrap;transform-origin:30% 60%">
+        <span style="position:absolute;left:0;top:0;color:${Z.PAPER};-webkit-text-stroke:22px ${Z.PAPER};text-shadow:8px 10px 0 rgba(27,21,18,.55)" aria-hidden="true">jumped</span><span style="position:relative;color:${Z.RED}">jumped</span></div>`);
+      kUp = E.el(`<div data-asset="riso-sheet" class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;background:url('${E.asset('assets/zine-ink.jpg')}') center/${PW}px ${PH}px;clip-path:${upPoly}"></div>`);
       bUp = E.el(`<div data-asset="tear-edge" class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;background:#EADCC2;clip-path:${upBand};opacity:0"></div>`);
       low = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px"></div>`);
-      kLow = E.el(`<div data-asset="kraft-sheet" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:url('${E.asset('assets/zine-kraft.jpg')}') center/${PW}px ${PH}px;clip-path:${lowPoly}"></div>`);
+      kLow = E.el(`<div data-asset="riso-sheet" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:url('${E.asset('assets/zine-ink.jpg')}') center/${PW}px ${PH}px;clip-path:${lowPoly}"></div>`);
       bLow = E.el(`<div class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:#EADCC2;clip-path:${lowBand};opacity:0"></div>`);
       your = Z.scrap(330, 124, 61, Z.paperBg(), `<div style="position:absolute;left:30px;top:6px;${Z.ITAL};font-size:86px;line-height:1.15;color:${Z.INK};white-space:nowrap">in your</div>`, 'your-slip');
       nasdaq = E.el(`<div data-asset="nasdaq-tape" class="abs" style="width:690px;height:118px"></div>`);
-      nasIn = E.el(`<div class="abs" style="inset:0;background:rgba(236,224,190,.92);clip-path:polygon(0 6%,3% 0,97% 0,100% 12%,98% 30%,100% 50%,98% 70%,100% 88%,97% 100%,3% 100%,0 90%,2% 70%,0 50%,2% 30%);box-shadow:inset 0 0 22px rgba(255,255,255,.4)">
+      nasIn = E.el(`<div class="abs" style="inset:0;background:rgba(236,224,190,.94);clip-path:polygon(0 6%,3% 0,97% 0,100% 12%,98% 30%,100% 50%,98% 70%,100% 88%,97% 100%,3% 100%,0 90%,2% 70%,0 50%,2% 30%);box-shadow:inset 0 0 22px rgba(255,255,255,.4)">
           <div style="position:absolute;left:34px;top:14px;${Z.ARCH(900, 112)};font-size:86px;line-height:1;color:${Z.INK};letter-spacing:.005em;white-space:nowrap">NASDAQ-100</div></div>`);
       nasdaq.appendChild(nasIn);
       fund = Z.scrap(250, 120, 67, Z.paperBg(), `<div style="position:absolute;left:34px;top:4px;${Z.ITAL};font-size:86px;line-height:1.15;color:${Z.INK}">fund</div>`, 'fund-slip');
-      low.append(kLow, bLow, your, nasdaq, fund);
+      pocket = Z.scrap(860, 470, 59, `url('${E.asset('assets/zine-kraft.jpg')}') -60px -1000px/1200px 2120px`, `<div style="position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,rgba(10,30,40,.35),rgba(10,30,40,0))"></div>`, 'fund-pocket');
+      pocket.style.transformOrigin = '50% 0';
+      low.append(kLow, bLow, pocket, your, nasdaq, fund);
       [your, nasdaq, fund].forEach(el => { el.style.transformOrigin = '50% 50%' });
+      back = Z.scrap(900, 590, 73, '#E4DFD4', `<div style="position:absolute;inset:34px 40px;background:repeating-linear-gradient(180deg,rgba(60,56,50,.13) 0 3px,rgba(0,0,0,0) 3px 22px);-webkit-mask-image:linear-gradient(90deg,#000 0 31%,transparent 31% 34%,#000 34% 65%,transparent 65% 68%,#000 68%)"></div>`, 'newsprint-scrap');
+      back.style.transformOrigin = '50% 50%';
       lisa = E.el(`<img data-asset="cut-lisa" src="${E.asset('assets/cut-lisa.png')}" class="abs" style="width:860px;height:616px;transform-origin:50% 100%;filter:drop-shadow(4px 10px 9px rgba(40,22,6,.38))">`);
       amd = Z.scrap(610, 232, 71, Z.RED, `<div style="position:absolute;left:34px;top:4px;${Z.ARCH(900, 125)};font-size:210px;line-height:1.05;color:${Z.INK};letter-spacing:-.01em">AMD</div>`, 'amd-scrap');
       amd.style.transformOrigin = '40% 55%';
@@ -65,10 +70,11 @@ E.shot('TearHook', ctx => {
       loopPath = loop.querySelector('path');
       const lp = []; for (let i = 0; i <= 26; i++) { const a = -2.6 + i / 26 * (Math.PI * 2 + .5); lp.push([478 + Math.cos(a) * (440 + i * 1.5), 1382 + Math.sin(a) * (150 - i * .8)]) }
       loopPath.setAttribute('d', Z.handPath(lp, 91, 9));
-      inner.append(under, jumped, kUp, bUp, low, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop);
+      light = E.el(`<div data-asset="desk-light" class="abs" style="left:-60px;top:-100px;width:1200px;height:2120px;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(70% 50% at 45% 44%,rgba(255,255,255,1) 40%,rgba(200,180,160,1) 72%,rgba(120,100,84,1) 100%)"></div>`);
+      inner.append(under, jumped, kUp, bUp, low, back, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop, light);
       page.appendChild(inner); pageWrap.appendChild(page);
       flapWrap = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;filter:drop-shadow(-12px -8px 16px rgba(30,18,6,.42))"></div>`);
-      flap = E.el(`<div data-asset="page-curl" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:linear-gradient(333deg,rgba(70,45,15,.30),rgba(255,248,228,.42) 46%,rgba(70,45,15,.18)),url('${E.asset('assets/zine-kraft.jpg')}') center/${PW}px ${PH}px;clip-path:polygon(0 0,0 0,0 0)"></div>`);
+      flap = E.el(`<div data-asset="page-curl" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:linear-gradient(333deg,rgba(80,70,55,.34),rgba(255,252,244,.5) 46%,rgba(80,70,55,.2)),url('${E.asset('assets/zine-paper.jpg')}') center/700px 700px;clip-path:polygon(0 0,0 0,0 0)"></div>`);
       flapWrap.appendChild(flap);
       cam.append(pageWrap, flapWrap);
     },
@@ -82,12 +88,17 @@ E.shot('TearHook', ctx => {
       const g1 = Z.grow(s, T + .27, 3), g2 = Z.grow(s, T + .40, 3);
       Z.pose(tA1, 28 + b.x, 286 + jy, -31, 1, g1 ? .95 : 0); tA1.style.transform += ` scaleX(${g1})`;
       Z.pose(tA2, 560 + b.x, 468 + jy, -24, 1, g2 ? .95 : 0); tA2.style.transform += ` scaleX(${g2})`;
+      // ---- newsprint backing scrap behind her (pasted first, frame 0) ----
+      k = Z.slap(s, T - 4 / 30); b = Z.boil(9, s, .5);
+      Z.pose(back, 150, 338 + jy * .4, -3 + k.r * .4, .5 + .5 * k.s, 1, b);
       // ---- Lisa Su cut-out: pressed down at frame 0, hops on "jumped" ----
       k = Z.slap(s, T - 3 / 30); b = Z.boil(2, s, .8);
       let hy = 0, hr = 0;
       if (s >= tJ) { const i = Math.min(3, Math.floor((s - tJ) * 15 + 1e-6)); hy = HOP[i][0]; hr = HOP[i][1] }
       Z.pose(lisa, 250, 372 + hy, 1.5 + hr, .5 + .5 * k.s, 1, b);
       // ---- labels pasted on the lower half of the sheet ----
+      k = Z.slap(s, at.your - .1); b = Z.boil(10, s, .4);
+      Z.pose(pocket, 50, 1090, -1.2 + k.r * .3, .6 + .4 * k.s, k.o, b);
       k = Z.slap(s, at.your); b = Z.boil(3, s);
       Z.pose(your, 140, 1140, -3.5 + k.r, k.s, k.o, b);
       const gN = Z.grow(s, at.nasdaq, 4, 2 / 30); b = Z.boil(4, s, .7);

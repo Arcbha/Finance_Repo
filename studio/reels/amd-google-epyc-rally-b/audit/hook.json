@@ -1,0 +1,53 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "Your Nasdaq 100 fund",
+   "purpose": "tension"
+  },
+  {
+   "text": "Holdings",
+   "purpose": "context"
+  },
+  {
+   "text": "$449.04",
+   "purpose": "figure"
+  },
+  {
+   "text": "$508.58",
+   "purpose": "figure"
+  },
+  {
+   "text": "MONDAY CLOSE",
+   "purpose": "context"
+  },
+  {
+   "text": "Made in-house",
+   "purpose": "context"
+  },
+  {
+   "text": "TPU 8tx",
+   "purpose": "context"
+  },
+  {
+   "text": "Host CPU",
+   "purpose": "tension"
+  },
+  {
+   "text": "EPYC",
+   "purpose": "payoff"
+  }
+ ],
+ "window_s": 4.803
+}

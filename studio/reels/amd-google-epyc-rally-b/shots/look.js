@@ -21,6 +21,8 @@
 <div class="abs" data-k="key" style="left:-520px;top:-560px;width:1700px;height:1700px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 100%)"></div>
 <div class="abs" data-k="b1" style="left:-300px;top:-200px;width:260px;height:2600px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform-origin:0 0"></div>
 <div class="abs" data-k="b2" style="left:-300px;top:-200px;width:150px;height:2600px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4),rgba(255,255,255,0));transform-origin:0 0"></div>
+<div class="abs" data-k="sun" style="left:-380px;top:-420px;width:1500px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,150,.55),rgba(255,214,170,.22) 55%,rgba(255,220,180,0));transform:rotate(-18deg)"></div>
+<div class="abs" style="left:520px;top:1180px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,180,215,.28),rgba(150,180,215,0))"></div>
 <div class="abs" style="left:0;top:1310px;width:1080px;height:160px;background:linear-gradient(180deg,rgba(17,22,28,0),rgba(17,22,28,.035) 60%,rgba(17,22,28,0))"></div>
 <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 80% 65% at 42% 38%,rgba(0,0,0,0) 55%,rgba(30,40,55,.07) 100%)"></div>`;
     },

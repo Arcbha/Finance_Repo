@@ -3,43 +3,41 @@
  "used": {
   "director": {
    "hook_leader": [
-    "a swinging key lamp in a dark gallery ea"
+    "rack focus down a tilted nickel lid whil"
    ],
    "hook_impact": [
-    "glass",
-    "shatter"
+    "lid lift the heat spreader lifts off tow"
    ],
    "hook_ground": [
-    "dark gallery with one cool lamp pool war"
+    "cold graphite product stage cyclorama fa"
    ],
    "hook_exit": [
-    "glass"
+    "travelling-light"
    ],
    "theme": [
-    "ember"
+    "noir"
    ],
    "background": [
-    "gallery-pool"
+    "graphite-sweep"
    ],
    "caption_style": [
-    "caption-lit-glass"
+    "caption-etch-line"
    ],
    "signature": [
-    "GlassPick"
+    "LidLift"
    ],
    "novelty": [
-    "vitrine-burst",
-    "lamp-lit-type",
-    "shard-wipe",
-    "vitrine-reform",
-    "gallery-pool",
-    "caption-lit-glass",
-    "heat-shimmer-impact"
+    "lid-lift",
+    "focus-engraving",
+    "reassembly-orbit",
+    "host-socket",
+    "graphite-sweep",
+    "caption-etch-line"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "GlassPick",
-    "VitrineHook"
+    "HostSocket",
+    "LidLift"
    ]
   },
   "colorist": {
@@ -59,7 +57,7 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glass"
+    "travelling-light"
    ]
   },
   "pacer": {

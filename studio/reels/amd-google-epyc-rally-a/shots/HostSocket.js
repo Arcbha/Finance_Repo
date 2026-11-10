@@ -14,8 +14,8 @@ E.shot('HostSocket', ctx => {
     win: [T, N + .45],
     keys: [[T, 478, 860, 1.03], [N, 478, 860, 1.06]],
     fast: [[at.picked + .1, at.picked + .32]],
-    events: [T, at.google, at.google + .24, at.makes, at.makes + .37, at.own, at.ai, at.chips + .1, at.chips + .45, at.but, at.but + .15,
-      at.still, at.picked, at.picked + .25, at.amd + .05, at.amd + .26, at.amd + .52],
+    events: [T, at.google, at.google + .33, at.makes, at.makes + .3, at.own, at.ai, at.chips + .06, at.chips + .45, at.but, at.but + .09,
+      at.still, at.picked, at.picked + .3, at.amd + .05, at.amd + .38, at.amd + .52],
     build() {
       stage = K.stage(); cam.append(stage);
       TR = K.buildTray(stage);

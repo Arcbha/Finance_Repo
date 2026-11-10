@@ -3,43 +3,41 @@
  "used": {
   "director": {
    "hook_leader": [
-    "a swinging key lamp in a dark gallery ea"
+    "a push notification drops onto a light m"
    ],
    "hook_impact": [
-    "glass",
-    "shatter"
+    "the amd holding row jumps out of the lis"
    ],
    "hook_ground": [
-    "dark gallery with one cool lamp pool war"
+    "a daylight product studio a pale cool cy"
    ],
    "hook_exit": [
-    "glass"
+    "app push navigation the gain chip docks "
    ],
    "theme": [
-    "ember"
+    "paper"
    ],
    "background": [
-    "gallery-pool"
+    "studio-cyc"
    ],
    "caption_style": [
-    "caption-lit-glass"
+    "caption-ui-toast"
    ],
    "signature": [
-    "GlassPick"
+    "HostSlot"
    ],
    "novelty": [
-    "vitrine-burst",
-    "lamp-lit-type",
-    "shard-wipe",
-    "vitrine-reform",
-    "gallery-pool",
-    "caption-lit-glass",
-    "heat-shimmer-impact"
+    "notification-tap-hook",
+    "chip-breakout",
+    "host-slot-sheet",
+    "app-push-nav",
+    "studio-cyc",
+    "caption-ui-toast"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "GlassPick",
-    "VitrineHook"
+    "HostSlot",
+    "PingHook"
    ]
   },
   "colorist": {
@@ -59,7 +57,7 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glass"
+    "app push navigation the gain chip docks "
    ]
   },
   "pacer": {

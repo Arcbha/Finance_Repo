@@ -62,8 +62,9 @@
   K.box = (w, h, d, o = {}) => {
     const g = E.el(`<div style="${G}"></div>`), f = {};
     const mk = (k, W, H, tr, extra = '') => {
-      const e = E.el(`<div style="${FACE}left:${-W / 2}px;top:${-H / 2}px;width:${W}px;height:${H}px;transform:${tr};${extra}"></div>`);
-      g.appendChild(e); f[k] = e;
+      // the outer plane carries the 3D placement; the inner plate carries paint and children
+      const e = E.el(`<div style="${FACE}left:${-W / 2}px;top:${-H / 2}px;width:${W}px;height:${H}px;transform:${tr}"><div style="position:absolute;inset:0;${extra}"></div></div>`);
+      g.appendChild(e); f[k] = e.firstChild;
     };
     mk('n', w, d, `translateY(${-h / 2}px) translateZ(${d / 2}px) rotateX(90deg)`);
     mk('s', w, d, `translateY(${h / 2}px) translateZ(${d / 2}px) rotateX(-90deg)`);
@@ -78,7 +79,15 @@
     for (const k of ['n', 's', 'e', 'w']) bx.f[k].style.background = K.shade(base, rot(chain, NORM[k]), o);
   };
   K.normal = (chain, k) => rot(chain, NORM[k]);
-  K.blurBox = (bx, px, skipTop) => { const v = px > .15 ? `blur(${px.toFixed(2)}px)` : 'none'; for (const k in bx.f) if (!(skipTop && k === 't')) bx.f[k].style.filter = v };
+  // Chromium paints no CSS filter inside a preserve-3d tree, so depth of field works at two levels instead: each object
+  // lives in its own perspective wrapper that blurs as a whole (K.wrap), and type on a plane softens by a text-shadow halo
+  K.blurBox = () => {};
+  K.wrap = () => E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1700px;perspective-origin:478px 880px"></div>`);
+  K.blurWrap = (w, b) => { w.style.filter = b > .2 ? `blur(${b.toFixed(2)}px)` : 'none' };
+  K.softText = (el, b, rgb, a = 1) => {
+    if (b < .35) { el.style.color = `rgba(${rgb},${a})`; return false }
+    E.css(el, { color: `rgba(${rgb},${(a * Math.max(.08, 1 - b / 5)).toFixed(3)})`, textShadow: `0 0 ${(b * 1.3).toFixed(2)}px rgba(${rgb},${a})` }); return true;
+  };
   // a softbox reflection band on a flat top face: where the band sits depends on how far the face normal is from the half vector
   K.metal = (base, n, rz, o = {}) => {
     const L = light(n, o), c1 = shadeRGB(base, L), c2 = shadeRGB(base.map(x => x * .55), L);
@@ -94,13 +103,13 @@
   K.place = (g, p, extra = '') => {
     g.style.transform = `translate3d(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px,${p.z.toFixed(2)}px) rotateX(${p.rx.toFixed(3)}deg) rotateZ(${p.rz.toFixed(3)}deg) scale3d(${p.s},${p.s},${p.s})${extra}`;
   };
-  K.stage = () => E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1700px;perspective-origin:478px 880px;transform-style:preserve-3d"></div>`);
+  K.stage = () => E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`);
 
   // =====================================================================================================
   // THE EPYC PACKAGE — substrate 630×650, lid 520×540, IO die + 12 CCDs; engraving on the lid, the figure on its copper underside
   // =====================================================================================================
   const SUB = [630, 650, 16], LID = [520, 540, 20];
-  const DIES = [{ id: 'io', x: 0, y: 0, w: 262, h: 150, rise: 150, o: 0 }];
+  const DIES = [{ id: 'io', x: 0, y: 0, w: 290, h: 150, rise: 150, o: 0 }];
   [-1, 1].forEach((sx, si) => [-205, -123, -41, 41, 123, 205].forEach((y, j) => {
     const n = si * 6 + j; DIES.push({ id: 'ccd' + n, x: sx * 198, y, w: 78, h: 60, rise: 70 + Math.round(K.hash(n + 3) * 70), o: [.03, .07, .08, .12, .15, .19, .05, .1, .13, .14, .2, .23][n] });
   }));
@@ -133,7 +142,7 @@
       return { ...d, bx, sheen, glow };
     });
     const io = H.dies[0];
-    H.jumped = E.el(`<div data-asset="jumped-mark" class="abs" style="left:0;top:0;width:${io.w}px;height:${io.h}px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:56px;letter-spacing:.1em;padding-left:.1em;color:rgb(236,251,255);opacity:0">JUMPED</div>`);
+    H.jumped = E.el(`<div data-asset="jumped-mark" class="abs" style="left:0;top:0;width:${io.w}px;height:${io.h}px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:64px;letter-spacing:.05em;padding-left:.05em;color:rgb(236,251,255);opacity:0">JUMPED</div>`);
     io.bx.f.t.appendChild(H.jumped);
     // die bloom (light pouring out of the open package)
     H.bloom = E.el(`<div data-asset="die-bloom" style="position:absolute;left:-420px;top:-430px;width:840px;height:860px;transform:translateZ(${SUB[2] + 9}px);background:radial-gradient(closest-side,${rgba(C.accent, .42)},${rgba(C.accent, .12)} 55%,${rgba(C.accent, 0)});opacity:0;pointer-events:none"></div>`);
@@ -144,14 +153,18 @@
     H.lid.f.b.setAttribute('data-asset', 'copper-underside');
     H.lidG.appendChild(H.lid.g); H.g.appendChild(H.lidG);
     const lt = H.lid.f.t, ENG = 'rgba(14,18,22,.9)';
-    H.logo = E.el(`<div data-asset="amd-engraving" class="abs" style="left:94px;top:84px;width:330px;height:79px;background:${ENG};-webkit-mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat"></div>`);
-    H.logoGlint = E.el(`<div class="abs" style="left:94px;top:84px;width:330px;height:79px;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 70%);background-size:300% 100%;-webkit-mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;opacity:0"></div>`);
-    H.epyc = E.el(`<div class="abs" style="left:98px;top:186px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.62em;color:${ENG}">EPYC</div>`);
+    // the company mark, engraved: AMD set in the hook face beside the arrow mark (masked from the real logo file)
+    const AR = `-webkit-mask:url(${E.asset('assets/logo-amd.svg')}) right center/auto 100% no-repeat;mask:url(${E.asset('assets/logo-amd.svg')}) right center/auto 100% no-repeat`;
+    H.logo = E.el(`<div data-asset="amd-engraving" class="abs" style="left:98px;top:104px;height:64px;display:flex;align-items:center;gap:14px">` +
+      `<span style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:64px;line-height:1;letter-spacing:.02em;color:${ENG}">AMD</span>` +
+      `<span style="display:inline-block;width:46px;height:46px;background:${ENG};${AR}"></span></div>`);
+    H.logoTxt = H.logo.firstChild;
+    H.epyc = E.el(`<div class="abs" style="left:100px;top:186px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.62em;color:${ENG}">EPYC</div>`);
     H.rule = E.el(`<div class="abs" style="left:98px;top:300px;width:324px;height:2px;background:rgba(28,34,40,.35);box-shadow:0 1px 0 rgba(255,255,255,.35)"></div>`);
     H.fund = E.el(`<div data-asset="fund-engraving" class="abs" style="left:98px;top:338px;width:360px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:38px;line-height:1.28;letter-spacing:.07em;color:${ENG}">` +
       `<span style="display:inline-block">YOUR</span><br><span style="display:inline-block">NASDAQ 100</span> <span style="display:inline-block">FUND</span></div>`);
     H.fundSp = [...H.fund.querySelectorAll('span')];
-    lt.append(H.logo, H.logoGlint, H.epyc, H.rule, H.fund);
+    lt.append(H.logo, H.epyc, H.rule, H.fund);
     // copper underside: solder (TIM) footprints of the dies, the figure etched in die-light
     const lb = H.lid.f.b;
     lb.appendChild(E.el(`<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 50% 40%,rgba(255,190,140,.16),rgba(0,0,0,0) 70%)"></div>`));
@@ -160,7 +173,8 @@
     H.fig = E.el(`<div data-asset="gain-figure" class="abs" style="left:0;top:168px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:112px;line-height:1;letter-spacing:-.03em;color:rgb(244,250,252)"></div>`);
     H.tag = E.el(`<div data-asset="monday-tag" class="abs" style="left:0;top:318px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.34em;padding-left:.34em;color:rgba(255,236,222,.9);opacity:0">MONDAY CLOSE</div>`);
     lb.append(H.figLight, H.fig, H.tag);
-    stage.appendChild(H.g);
+    H.subShade = E.el(`<div class="abs" style="inset:0;background:#05070a;opacity:0"></div>`); st.appendChild(H.subShade);
+    H.wrap = K.wrap(); H.wrap.appendChild(H.g); stage.appendChild(H.wrap);
     return H;
   };
 
@@ -168,8 +182,9 @@
   const engrave = (el, t, t0, blurPx, ENGRGB = [28, 34, 40]) => {
     const k = K.expo(P(t, t0, t0 + .26)), ca = Math.max(0, 1 - P(t, t0 + .08, t0 + .62)) * P(t, t0, t0 + .05);
     const c = [0, 1, 2].map(i => Math.round(lerp(ENGRGB[i], C.accent[i] * .55 + 30, ca)));
-    E.css(el, { opacity: (.14 + .86 * k).toFixed(3), filter: `blur(${(blurPx + (1 - k) * 7).toFixed(2)}px)`, color: `rgb(${c.join(',')})`,
-      textShadow: ca > .02 ? `0 0 ${14 * ca}px ${rgba(C.accent, .85 * ca)}` : '0 1px 0 rgba(255,255,255,.32)' });
+    el.style.opacity = (.14 + .86 * k).toFixed(3);
+    el.style.textShadow = ca > .02 ? `0 0 ${14 * ca}px ${rgba(C.accent, .85 * ca)}` : '0 1px 0 rgba(255,255,255,.32)';
+    if (!K.softText(el, blurPx + (1 - k) * 7, c.join(','), 1) && ca <= .02) el.style.textShadow = '0 1px 0 rgba(255,255,255,.32)';
   };
   K.engrave = engrave;
 
@@ -179,18 +194,18 @@
     const X0 = G0 - .44;                                  // reassembly starts (the hook's exit)
     const k0 = K.land(P(t, -.06, .5));                    // frame 0 is already turning toward the lens
     let rx = lerp(74, 47, k0), rz = lerp(-34, -15, k0) + Math.min(t, X0) * 1.9;
-    let x = lerp(520, 478, k0), y = 830, z = lerp(-40, 40, k0) + Math.min(t, J) * 14;
+    let x = lerp(520, 478, k0), y = 840, z = lerp(-40, 40, k0) + Math.min(t, J) * 14;
     const b = K.accel(P(t, IT, J));                       // pressure build
     z += b * 70; rx += b * 3;
     const tremor = b * (1 - P(t, J, J + .05)) * 2.2;
     x += Math.sin(t * 97) * tremor; y += Math.cos(t * 83) * tremor;
     const drop = K.expo(P(t, J, J + .5));                 // the package sinks away as its lid flies to the lens
-    y += drop * 200; z -= drop * 120; x += drop * 78;
+    y += drop * 190; z -= drop * 120; x += drop * 85;
     z += 64 * Math.sin(Math.PI * P(t, J, J + .38)) * (1 - .3 * P(t, J, J + .38));   // the jump itself
     // lid
     let lift = 7 * b + Math.sin(t * 61) * tremor * .6, ly = 0, lx = 0, th = 0;
     const L1 = K.expo(P(t, J, J + .42)), L2 = K.heavy(P(t, J, J + .58));
-    lift += L1 * 430; ly -= L2 * 270; lx -= L2 * 150;
+    lift += L1 * 400; ly -= L2 * 250; lx -= L2 * 30;
     th = 131 * E.bez(.45, 0, .22, 1)(P(t, J + .05, F - .03));
     // die rise / light
     const dieLit = P(t, J - .04, J + .1);
@@ -204,7 +219,7 @@
     seam = seam * (1 - P(t, X0, X0 + .2)) + seat * .7;
     bloom *= 1 - P(t, X0 + .05, X0 + .4);
     const ex0 = 1;
-    let s = 1, ex = ex0;
+    let s = 1.2, ex = ex0;
     const go = K.sym(P(t, G0 - .3, G0 + .55));
     const park = { x: 110 - (t - G0) * 3, y: 470 + (t - G0) * 2, z: 380, rx: 60, rz: 30 + (t - G0) * 1.2, s: .9 };
     x = lerp(x, park.x, go); y = lerp(y, park.y, go); z = lerp(z, park.z, go); rx = lerp(rx, park.rx, go); rz = lerp(rz, park.rz, go);
@@ -225,7 +240,7 @@
   K.TRAY = [700, 500, 10]; K.SOCK = [-190, -40]; K.TPU = [150, -40];
   K.trayPose = (t, A) => {
     const G0 = A.google, k = K.land(P(t, G0 - .22, G0 + .48));
-    return { x: lerp(880, 478, k) - Math.max(0, t - G0) * 2.5, y: lerp(1010, 1040, k), z: lerp(-760, -40, k), rx: lerp(30, 39, k),
+    return { x: lerp(880, 478, k) - Math.max(0, t - G0) * 2.5, y: lerp(990, 1010, k), z: lerp(-700, 150, k), rx: lerp(30, 39, k),
       rz: lerp(-34, -12, k) + Math.max(0, t - G0) * 1.1, s: 1 };
   };
   K.socketPose = (t, A) => {
@@ -234,7 +249,7 @@
   };
 
   // render the package for pose p; zf = focus plane; A = anchors (for the engraving reveals and caps)
-  K.renderPackage = (H, t, p, zf, A) => {
+  K.renderPackage = (H, t, p, zf, A, opt0 = {}) => {
     K.place(H.g, p);
     const dof = (z, f, k, m) => Math.min(12, K.dof(z, f, k, m) + p.fg * 10);
     const ch = [['x', p.rx], ['z', p.rz]];
@@ -243,7 +258,8 @@
     K.shadeSides(H.sub, ch, [40, 46, 44], { ...o, spec: .25 });
     const zSub = K.worldZ(p, ch, [0, 0, 8]);
     K.blurBox(H.sub, dof(zSub, zf));
-    H.sub.f.t.style.filter = `${dof(zSub, zf) > .15 ? `blur(${dof(zSub, zf).toFixed(2)}px) ` : ''}brightness(${(.45 + .7 * p.ex * (.35 + .65 * Math.max(0, K.normal(ch, 't')[2]))).toFixed(3)})`;
+    H.subShade.style.opacity = clamp(1 - (.45 + .7 * p.ex * (.35 + .65 * Math.max(0, K.normal(ch, 't')[2])))).toFixed(3);
+    K.blurWrap(H.wrap, Math.min(12, p.fg * 10 + (opt0.objDof ? K.dof(zSub, zf, .018, 6) : 0)));
     // caps catch the die-light one after another, faster and faster, as the pressure builds
     const IT = A.it, J = A.jumped;
     H.caps.forEach((g, i) => {
@@ -258,6 +274,7 @@
     H.dies.forEach((d, i) => {
       const dz = d.rise * p.dk[i];
       d.bx.g.style.transform = `translate3d(${d.x}px,${d.y}px,${(SUB[2] + dz).toFixed(2)}px)`;
+      d.bx.g.style.visibility = p.lift > 3 || p.dk[i] > 0 ? 'visible' : 'hidden';
       K.shadeSides(d.bx, ch, [30, 36, 42], { ...o, rim: 1.4 });
       const L = light(nT, o);
       let dd = [nT[0] - HALF[0], nT[1] - HALF[1], 0]; dd = R.z(-p.rz, dd);
@@ -273,9 +290,12 @@
     // lid
     H.lidG.style.transform = `translate3d(${p.lx.toFixed(2)}px,${p.ly.toFixed(2)}px,${(SUB[2] + 2 + p.lift).toFixed(2)}px) rotateX(${p.th.toFixed(3)}deg)`;
     const lch = [['x', p.rx], ['z', p.rz], ['x', p.th]];
-    K.shadeSides(H.lid, lch, [110, 116, 122], { ...o, spec: .9, pow: 30, rim: 1.6 });
+    K.shadeSides(H.lid, lch, [110, 116, 122], { ...o, spec: .9, pow: 30, rim: 2.6 });
     const ln = K.normal(lch, 't'), lbN = K.normal(lch, 'b');
     H.lid.f.t.style.background = K.metal([132, 138, 144], ln, p.rz, { ...o, gloss: .5 });
+    const rimOf = k => { const L = K.light(K.normal(lch, k), o); return Math.min(1, L.rim * 1.8) };
+    const re_ = rimOf('e'), rn = rimOf('n'), rw = rimOf('w'), rs = rimOf('s');
+    H.lid.f.t.style.boxShadow = `inset ${(-3 * re_ + 3 * rw).toFixed(1)}px ${(3 * rn - 3 * rs).toFixed(1)}px 0 ${K.rgba(C.accent, Math.max(re_, rn, rw, rs).toFixed(3))}, inset 0 0 0 1px rgba(255,255,255,.25)`;
     H.lid.f.b.style.background = K.metal([196, 110, 66], lbN, p.rz, { ...o, gloss: .4, bounce: .2 });
     const zLid = K.worldZ(p, ch, [p.lx, p.ly, SUB[2] + p.lift + LID[2]]);
     K.blurBox(H.lid, dof(zLid, zf) * .8, p.fg < .05);
@@ -283,20 +303,26 @@
     const zLogo = K.worldZ(p, ch, [p.lx - 90, p.ly - 146, SUB[2] + p.lift + LID[2]]);
     const zFund = K.worldZ(p, ch, [p.lx - 60, p.ly + 120, SUB[2] + p.lift + LID[2]]);
     const bLogo = dof(zLogo, zf, .03), bFund = dof(zFund, zf, .03);
-    H.logo.style.filter = bLogo > .15 ? `blur(${bLogo.toFixed(2)}px)` : 'none';
-    H.epyc.style.filter = H.logo.style.filter;
+    H.logo.style.opacity = (1 - Math.min(.45, bLogo * .07)).toFixed(3);
+    K.softText(H.logoTxt, bLogo * .7, '14,18,22', .92);
+    K.softText(H.epyc, bLogo, '14,18,22', .9);
     const gl = P(t, .16, .62);
-    E.css(H.logoGlint, { opacity: (Math.sin(Math.PI * gl) * .9 * p.ex).toFixed(3), backgroundPosition: `${(100 - gl * 100).toFixed(1)}% 0`, filter: H.logo.style.filter });
+    const catchK = Math.sin(Math.PI * gl) * p.ex;          // the engraving catches the die-light as the lid turns to the lens
+    if (catchK > .02 && bLogo < .35) H.logoTxt.style.textShadow = `0 0 ${(12 * catchK).toFixed(1)}px ${rgba(C.accent, (.8 * catchK).toFixed(3))}, 0 1px 0 rgba(255,255,255,.3)`;
+    else if (bLogo < .35) H.logoTxt.style.textShadow = '0 1px 0 rgba(255,255,255,.3)';
     if (A.your !== undefined) {
       engrave(H.fundSp[0], t, A.your, bFund); engrave(H.fundSp[1], t, A.nasdaq, bFund); engrave(H.fundSp[2], t, A.fund, bFund);
-    } else H.fundSp.forEach(s => E.css(s, { opacity: '1', filter: bFund > .15 ? `blur(${bFund.toFixed(2)}px)` : 'none' }));
+      // the hook's line has done its job once the package seals: it fades so the second frames keep to ≤ 6 words (T23)
+      const gone = A.google !== undefined ? K.out(P(t, A.google - .44, A.google - .12)) : 0;
+      if (gone > 0) H.fundSp.forEach(sp => sp.style.opacity = (+sp.style.opacity * (1 - gone)).toFixed(3));
+    } else H.fundSp.forEach(s => { s.style.opacity = '1'; K.softText(s, bFund, '14,18,22', .9) });
     // the figure: lit from the open package below, lands whole when the underside turns to the lens
     const F = A.thirteen, fl = P(t, F - .04, F + .1);
     const bFig = dof(K.worldZ(p, ch, [p.lx, p.ly, SUB[2] + p.lift]), zf, .03);
-    E.css(H.fig, { filter: bFig > .15 ? `blur(${bFig.toFixed(2)}px)` : 'none',
+    E.css(H.fig, {
       textShadow: `0 0 ${(6 + 26 * fl * (1 - .5 * P(t, F + .1, F + .7))).toFixed(1)}px ${rgba(C.accent, (.25 + .6 * fl).toFixed(3))}, 0 2px 0 rgba(90,40,18,.6)` });
     H.figLight.style.opacity = (fl * (1 - p.re) * .9).toFixed(3);
-    E.css(H.tag, { opacity: (K.expo(P(t, A.tag || F + .18, (A.tag || F + .18) + .3)) * (1 - p.re)).toFixed(3), filter: H.fig.style.filter });
+    E.css(H.tag, { opacity: (K.expo(P(t, A.tag || F + .12, (A.tag || F + .12) + .3)) * (1 - p.re)).toFixed(3) });
   };
 
   // =====================================================================================================
@@ -310,7 +336,7 @@
     pt.appendChild(E.el(`<div class="abs" style="inset:0;background:radial-gradient(80% 60% at 35% 25%,rgba(255,255,255,.06),rgba(0,0,0,0) 65%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,rgba(0,0,0,0) 1px 6px)"></div>`));
     [[-320, -220], [320, -220], [-320, 220], [320, 220]].forEach(([x, y]) => pt.appendChild(E.el(`<div class="abs" style="left:${TW / 2 + x - 11}px;top:${TH / 2 + y - 11}px;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(201,160,90,.55);background:#05070a"></div>`)));
     const SILK = `font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;color:rgba(232,238,242,.92);white-space:nowrap`;
-    T.google = E.el(`<div data-asset="google-silkscreen" class="abs" style="left:${TW / 2 + K.TPU[0] - 200}px;top:${TH / 2 + 132}px;width:400px;text-align:center;${SILK};font-size:56px;letter-spacing:.12em;padding-left:.12em">GOOGLE</div>`);
+    T.google = E.el(`<div data-asset="google-silkscreen" class="abs" style="left:${TW / 2 + K.TPU[0] - 200}px;top:${TH / 2 + 132}px;width:400px;text-align:center;${SILK};font-size:64px;letter-spacing:.1em;padding-left:.1em">GOOGLE</div>`);
     T.own = E.el(`<div data-asset="own-chip-silkscreen" class="abs" style="left:${TW / 2 + K.TPU[0] - 200}px;top:${TH / 2 + 196}px;width:400px;text-align:center;${SILK};font-size:26px;letter-spacing:.3em;padding-left:.3em"><span style="display:inline-block">OWN</span> <span style="display:inline-block">AI CHIP</span></div>`);
     T.ownSp = [...T.own.querySelectorAll('span')];
     T.host = E.el(`<div data-asset="host-cpu-silkscreen" class="abs" style="left:${TW / 2 + K.SOCK[0] - 160}px;top:${TH / 2 + 132}px;width:320px;text-align:center;${SILK};font-size:38px;letter-spacing:.16em;padding-left:.16em">HOST CPU</div>`);
@@ -339,7 +365,7 @@
     T.sRim = E.el(`<div class="abs" style="inset:3px;border-radius:9px;opacity:0;border:2px solid ${rgba(C.accent, .95)};box-shadow:0 0 18px 4px ${rgba(C.accent, .55)},inset 0 0 24px ${rgba(C.accent, .4)}"></div>`);
     T.sock.f.t.append(T.pins, T.pinGlint, T.sRim);
     T.g.appendChild(T.sockG);
-    stage.appendChild(T.g);
+    T.wrap = K.wrap(); T.wrap.appendChild(T.g); stage.appendChild(T.wrap);
     return T;
   };
 
@@ -361,14 +387,16 @@
     });
     K.shadeSides(T.sock, ch, [44, 50, 56], { rim: 1.2, spec: .4 }); K.blurBox(T.sock, b);
     // silkscreen reveals on the spoken words
-    const silk = (el, t0, bp) => { const k = K.expo(P(t, t0, t0 + .28)); E.css(el, { opacity: (.1 + .9 * k).toFixed(3), filter: `blur(${(bp + (1 - k) * 6).toFixed(2)}px)` }) };
+    const silk = (el, t0, bp) => { const k = K.expo(P(t, t0, t0 + .28)); el.style.opacity = (.1 + .9 * k).toFixed(3); if (!K.softText(el, bp + (1 - k) * 6, '232,238,242', .92)) el.style.textShadow = 'none' };
     silk(T.google, A.google + .02, b);
     silk(T.ownSp[0], A.own, b); silk(T.ownSp[1], A.ai, b);
+    const ownOut = 1 - .92 * K.out(P(t, A.but + .02, A.but + .3));   // said and read (held 1.26 s): it steps back for HOST CPU
+    T.ownSp.forEach(sp => sp.style.opacity = (+sp.style.opacity * ownOut).toFixed(3));
     silk(T.host, A.but + .1, b);
     // the TPU powers on (makes), the empty socket lights (but), pins catch the key (still), both breathe once AMD seats
     const seat = P(t, A.amd + .02, A.amd + .14), br = .82 + .18 * Math.sin((t - A.amd) * 4.4);
     T.tGlow.style.opacity = (K.expo(P(t, A.makes, A.makes + .3)) * (seat > 0 ? lerp(.8, br, seat) : .8)).toFixed(3);
-    T.tpuTxt.style.filter = b > .15 ? `blur(${b.toFixed(2)}px)` : 'none';
+    K.blurWrap(T.wrap, b);
     const pg = P(t, A.still, A.still + .55);
     E.css(T.pinGlint, { opacity: (Math.sin(Math.PI * pg) * .9).toFixed(3), backgroundPosition: `${(100 - pg * 100).toFixed(1)}% 0` });
     const rim = K.expo(P(t, A.but, A.but + .25)) * (1 - .6 * seat) + seat * .9 * br;
@@ -415,7 +443,7 @@
         if (hide) return;
         for (const { s, w } of spans) {
           const k = K.expo(P(t, w.at - .02, w.at + .2));
-          E.css(s, { opacity: k.toFixed(3), filter: `blur(${((1 - k) * 8).toFixed(2)}px)`, color: w.k ? 'rgb(76,217,255)' : 'rgb(232,238,242)' });
+          s.style.opacity = k.toFixed(3); K.softText(s, (1 - k) * 8, w.k ? '76,217,255' : '232,238,242');
         }
       };
     },
