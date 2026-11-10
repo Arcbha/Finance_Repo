@@ -122,6 +122,101 @@
    "stretch",
    "rocket",
    "streaks up"
+  ],
+  "prop-carrier": [
+   "prop carrier",
+   "word on object",
+   "carrier object",
+   "sticker prop"
+  ],
+  "extruded-type": [
+   "extrude",
+   "extruded",
+   "3d type",
+   "stacked type",
+   "hard shadow"
+  ],
+  "sparkle-sticker": [
+   "sparkle",
+   "star burst",
+   "sticker",
+   "twinkle"
+  ],
+  "bbox-annotation": [
+   "bbox",
+   "bounding box",
+   "annotation",
+   "callout label",
+   "tracking box"
+  ],
+  "letter-dropout": [
+   "letter dropout",
+   "letters vanish",
+   "missing letters",
+   "gap letters"
+  ],
+  "collage-burst": [
+   "collage",
+   "tile pile",
+   "image burst",
+   "pile of tiles",
+   "pip stack"
+  ],
+  "grade-presets": [
+   "datamosh",
+   "dither",
+   "crt",
+   "duotone preset",
+   "filter preset",
+   "treatment label"
+  ],
+  "stutter-cut": [
+   "stutter",
+   "2-frame cut",
+   "rhythm cut",
+   "rapid cuts"
+  ],
+  "perspective-type": [
+   "perspective",
+   "3d tilt",
+   "warped type",
+   "skewed type",
+   "rotatey"
+  ],
+  "blur-smear": [
+   "smear",
+   "motion blur",
+   "ghost trail",
+   "blur-in"
+  ],
+  "glyph-mask-transition": [
+   "glyph mask",
+   "letter fills",
+   "letter transition",
+   "glyph scale"
+  ],
+  "conveyor-plates": [
+   "conveyor",
+   "plate row",
+   "belt",
+   "lateral slide"
+  ],
+  "hairline-grid": [
+   "hairline",
+   "crosshair",
+   "crosshair ticks",
+   "registration marks"
+  ],
+  "dark-light-swap": [
+   "dark to light",
+   "light to dark",
+   "canvas swap",
+   "colour swap"
+  ],
+  "macro-snap": [
+   "macro",
+   "extreme close",
+   "snap out"
   ]
  },
  "_principle": "The library expands the horizon; it never limits creativity. Families are directions to invent within and beyond; reference motifs are off-limits as copies."

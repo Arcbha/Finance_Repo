@@ -1,0 +1,69 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "YOUR",
+   "purpose": "tension"
+  },
+  {
+   "text": "NASDAQ",
+   "purpose": "context"
+  },
+  {
+   "text": "100",
+   "purpose": "context"
+  },
+  {
+   "text": "FUND",
+   "purpose": "context"
+  },
+  {
+   "text": "JUMPED",
+   "purpose": "tension"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "MONDAY CLOSE",
+   "purpose": "context"
+  },
+  {
+   "text": "GOOGLE",
+   "purpose": "payoff"
+  },
+  {
+   "text": "OWN",
+   "purpose": "tension"
+  },
+  {
+   "text": "AI",
+   "purpose": "context"
+  },
+  {
+   "text": "CHIPS",
+   "purpose": "context"
+  },
+  {
+   "text": "BUT",
+   "purpose": "tension"
+  },
+  {
+   "text": "PICKED",
+   "purpose": "payoff"
+  },
+  {
+   "text": "GOOGLE CLOUD TPU 8tx",
+   "purpose": "context"
+  }
+ ],
+ "window_s": 4.803
+}

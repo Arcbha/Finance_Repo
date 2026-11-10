@@ -1,0 +1,182 @@
+{
+ "slug": "amd-google-epyc-rally-b",
+ "theme": "paper",
+ "background": "bone-stock",
+ "camera": "v2",
+ "signature": "FoldoutHook",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.006,
+   0.012,
+   0.018
+  ],
+  "rotation": [
+   "proof-fold"
+  ]
+ },
+ "shots": [
+  {
+   "type": "FoldoutHook",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent"
+   }
+  },
+  {
+   "type": "TornPick",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.57",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:picked+0.458"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "style": "minimal",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "YOUR",
+    "purpose": "tension"
+   },
+   {
+    "text": "NASDAQ",
+    "purpose": "context"
+   },
+   {
+    "text": "100",
+    "purpose": "context"
+   },
+   {
+    "text": "NASDAQ 100",
+    "purpose": "context"
+   },
+   {
+    "text": "FUND",
+    "purpose": "context"
+   },
+   {
+    "text": "JUMPED",
+    "purpose": "tension"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "MONDAY CLOSE",
+    "purpose": "context"
+   },
+   {
+    "text": "GOOGLE",
+    "purpose": "payoff"
+   }
+  ],
+  "moves": {
+   "leader": "a crease opens: every word unfolds out of a fold in the sheet (AMD flattens out of a bent sheet, YOUR swings open on a vertical crease, NASDAQ | 100 | FUND opens as an accordion)",
+   "impact": "pop-up rise: the die-cut JUMPED stands up off the factsheet like a pop-up book, leaving its letter-shaped hole and a cast shadow, while cobalt ink wicks up its paper letters through the fibres",
+   "ground": "heavy bone paper with fibres and mottling, a cobalt hairline spec grid with registration crosses, then a pop-up spread: a standing back page, a gutter shade and real cast shadows",
+   "exit": "ink soak-through: navy ink spreads through the sheet from the foot of the figure with a cobalt fringe, a light to dark swap that leaves the navy stock GOOGLE opens on",
+   "type": "Anton die-cut paper letters in ink-navy; the stake word and the figure wick cobalt, then JUMPED dries to ink as the figure takes the colour",
+   "layout": "depth zig-zag, never the centred stack: AMD lies flat on the far page inside its box, JUMPED stands mid-depth across the frame, +13.3% stands nearest at right, MONDAY CLOSE is a tent card at front left"
+  }
+ },
+ "novelty": [
+  {
+   "id": "popup-factsheet",
+   "kind": "shot",
+   "what": "kinetic-type hook as a pop-up book: the fund factsheet tilts into a spread with a standing back page, and the die-cut stake word and figure stand up off the page leaving letter-shaped holes and real cast shadows"
+  },
+  {
+   "id": "crease-unfold",
+   "kind": "transition",
+   "what": "every word arrives by unfolding out of a crease in the paper: a sheet bent round the word flattens, a vertical flap swings open, an accordion strip opens panel by panel"
+  },
+  {
+   "id": "ink-wick",
+   "kind": "shot",
+   "what": "capillary ink: cobalt rises up a paper word from its foot with a fibrous displaced edge that dries tighter; the colour then drains to ink as the next word takes it (type tint follows the voice)"
+  },
+  {
+   "id": "ink-soak",
+   "kind": "transition",
+   "what": "light-to-dark scene change as navy ink spreading through paper fibres from one point, with a cobalt fringe running ahead like ink separating on wet paper"
+  },
+  {
+   "id": "paper-tear",
+   "kind": "transition",
+   "what": "dark-to-light scene change as a real tear: a ragged line with a white fibre core on both torn edges, the halves leave in opposite directions and the sheet beneath is the next scene"
+  },
+  {
+   "id": "bone-stock",
+   "kind": "background",
+   "what": "seeded heavy bone paper: laid-sheet mottling, 2,800 fibres, pores and a soft key-light falloff, with a navy stock variant from the same generator"
+  },
+  {
+   "id": "caption-proof-fold",
+   "kind": "caption",
+   "what": "headline subtitle whose 2–3-word groups open out of a crease about their baseline; the key word is cobalt with a hand-ruled hairline drawn under it"
+  }
+ ]
+}

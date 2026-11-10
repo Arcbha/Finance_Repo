@@ -21,4 +21,12 @@ Cuts at: 4.21s, 6.38s, 8.33s, 10.38s, 12.42s, 14.46s, 16.46s
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Talking head interrupted by full-bleed type scenes** · 4-7s, 11-12s, 18-19s, 26-27s · engine: HeroObject full-frame PhotoHero + ghost serif bigLabel 22-26% height, 2s each, cut back to the face · P new
+- **Numbered index + name + class label** · 4s, 11s, 18s, 26s · engine: small number (001) right of name at 30% name size, class word ('serif') at 10% below left · F supports
+- **Keyword highlight enlarges in captions** · 8s, 16s, 24s, 35s · engine: captions cue with accent word at 2.2x size, serif italic swap, on the spoken word · P new
+- **Own-face typeface per word on image** · 4-27s · engine: type in the specimen style over a graded image with shadow plate (text-contrast rule) · P supports
+- **Paper-card slide transition** · 5-6s · engine: REQUEST: cards on paper-white grid sliding with 8deg rotation as the scene · P new
+- **Minimal end card word ('Fin')** · 38-39s · engine: EndBrand single word, fade from white to grey · P supports
+
+Fit: list-of-N explainers; type scenes break up a talking head.
+Tags: typography, carousel-like structure.

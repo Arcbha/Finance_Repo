@@ -1,0 +1,170 @@
+{
+ "slug": "amd-google-epyc-rally-a",
+ "theme": "ember",
+ "background": "furnace-hall",
+ "camera": "v2",
+ "signature": "CrucibleHook",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.006,
+   0.012,
+   0.018
+  ],
+  "rotation": [
+   "caption-ingot"
+  ]
+ },
+ "shots": [
+  {
+   "type": "CrucibleHook",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent"
+   }
+  },
+  {
+   "type": "SocketPick",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.42",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:AMD"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "style": "bold",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "YOUR",
+    "purpose": "tension"
+   },
+   {
+    "text": "NASDAQ 100",
+    "purpose": "context"
+   },
+   {
+    "text": "FUND",
+    "purpose": "context"
+   },
+   {
+    "text": "JUMPED",
+    "purpose": "tension"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "MONDAY CLOSE",
+    "purpose": "context"
+   },
+   {
+    "text": "GOOGLE",
+    "purpose": "payoff"
+   }
+  ],
+  "moves": {
+   "leader": "macro snap: frame 0 is an extreme close on the white-hot inside of the M and snaps out to the whole AMD slab; after that heat is the only leader, each word ignites from dark iron to white and cools to cream as it is spoken, nothing travels to it",
+   "impact": "JUMPED stands up out of a molten pool toward the lens while its true 3D depth extrudes from 0 to 18 layers in 0.12 s, white-hot; the AMD ingot is thrown up to the top right glowing amber",
+   "ground": "furnace hall: raven-black, one amber heat-bloom rising from the bottom edge with wavering heat columns and slow smoke; a crucible on the casting floor whose wall is a ring of letters, NASDAQ 100 FUND, in perspective around a molten pool",
+   "exit": "glyph mask: the + of +13.3% scales open in ln-space until it fills the frame, a powder-blue edge round it, and inside the glyph is Google's cold world",
+   "type": "Anton cast as metal with true 3D extrusion (z-stacked depth), cream faces, the stake word white-hot amber; entries carry smear ghosts; the figure flat with hard-stepped depth",
+   "layout": "a zigzag in perspective, never the centred stack: before the peak a ring of type around AMD with YOUR hanging top left; after it the hot AMD ingot top right, JUMPED leaning back from a near left edge, +13.3% right-aligned lower right with its tag"
+  }
+ },
+ "novelty": [
+  {
+   "id": "crucible-ring",
+   "kind": "shot",
+   "what": "kinetic-type hook: the fund is a crucible on a foundry floor whose wall is a ring of 3D letters (NASDAQ 100 FUND) round a molten pool; AMD stands in it; the words ignite from dark iron as spoken; JUMPED stands up out of the pool toward the lens"
+  },
+  {
+   "id": "true-extrusion",
+   "kind": "shot",
+   "what": "Anton set with real 3D depth: 8-18 z-stacked layers in a preserve-3d root, the depth itself animates (extrudes 0 -> 1 on the impact) and parallaxes with the camera"
+  },
+  {
+   "id": "plus-door",
+   "kind": "transition",
+   "what": "the figure's + glyph is a door: it scales open in ln-space (0.36 s) with a powder-blue edge while the hook scales into it, and the next scene is inside the glyph"
+  },
+  {
+   "id": "socket-press",
+   "kind": "shot",
+   "what": "second frames: Google's TPU slab and an empty CPU socket stand up facing each other; the AMD ingot from the hook is pressed into the socket and its heat reaches the edge of Google's chip"
+  },
+  {
+   "id": "furnace-hall",
+   "kind": "background",
+   "what": "raven-black furnace hall: an amber heat-bloom from the bottom edge whose height follows the story's heat, wavering heat columns, slow warm smoke, a cold powder-blue rim only on Google's side"
+  },
+  {
+   "id": "caption-ingot",
+   "kind": "caption",
+   "what": "headline subtitle whose words arrive white-hot and cool to cream over 0.4 s with a short lateral smear; the key word stays hot amber, seated on a dark iron bar cast under it"
+  }
+ ],
+ "motionRef": []
+}

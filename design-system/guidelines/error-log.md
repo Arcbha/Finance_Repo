@@ -580,3 +580,13 @@ every hook ~0.0); (2) the first Vitrine really did repeat LithoHook's compositio
 **Rule:** colour v2 = hue of the coloured pixels 0.55 · lit a*b* 0.25 · tonal L 0.20 (engine/hook_novelty.py CALIBRATION_V2;
 the neon-dot repeat is still caught by the leader rule). `hook_novelty.py <slug> --stills` (graded, gate 0.55) runs BEFORE any
 section render (/reel stage D, director). A new hook differs in composition as well as concept.
+
+## E-029 · 2026-11-10 · Section render was 120 MB for 10 s
+**Symptom:** amd-google-epyc-rally-0-9.82s.mp4 = 120 MB (~96 Mbps), pushed to LFS.
+**Cause:** the colorist's grade adds temporal grain (`noise=…:allf=t`); x264 at CRF 18 with no rate cap spends bits on noise.
+**Rule:** render.py's final encode caps `-maxrate 14M -bufsize 28M` (Instagram re-encodes above ~15 Mbps anyway). A render over 25 MB per 10 s is a bug.
+
+## E-030 · 2026-11-10 · Transition library match failed every section render
+**Symptom:** "Library match 0/0 hand-offs" FAIL on hook-only sections.
+**Cause:** a 0–9.8 s section often has no scene hand-off; the gate judged an empty set.
+**Rule:** with no hand-offs, transition_check judges the window's entrances against the learned curves instead.

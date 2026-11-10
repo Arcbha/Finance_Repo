@@ -1,0 +1,20 @@
+PASS · transitions · amd-google-epyc-rally-c · 12 moves (0 hand-offs)
+✓ Linear moves · 1 (8%) at 2.47s · want ≤ 15% of moves (T32)
+✓ Cuts outside kinetic beats · 0 · want ≤ 3
+✓ Duration variety · CV 0.37 (median 0.3s) · want CV ≥ 0.25
+✓ Curve variety · ease-in 10%, ease-in-out 20%, ease-out 60%, linear 10% · want ≥ 2 easing classes
+✓ Library match · 8/10 entrances (no hand-off in this window) match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
+
+  t(s)   kind      dur    class         curve (E.bez)              nearest             what
+    0.00 entrance  0.67s ease-out      E.bez(0.675, 0.75, 0.65, 0.875) ease-out            content event [kinetic]
+    0.17 entrance  0.53s ease-out      E.bez(0.325, 0.425, 0.6, 0.9) ease-out            content event [kinetic]
+    2.47 entrance  0.27s linear        E.bez(0.3, 0.475, 0.0, 0.0) linear              content event [kinetic]
+    2.83 entrance  0.33s ease-out      E.bez(0.3, 0.425, 0.15, 0.625) quad-out            content event [kinetic]
+    2.97 entrance  0.30s ease-out      E.bez(0.025, 0.025, 0.55, 0.95) ease-out            content event [kinetic]
+    4.83 entrance  0.23s ease-in       E.bez(0.325, 0.075, 0.75, 0.875) linear              content event [kinetic]
+    4.90 entrance  0.30s ease-out      E.bez(0.2, 0.225, 0.55, 0.925) ease-out            content event [kinetic]
+    5.33 entrance  0.07s cut           —                          cut                 content event [kinetic]
+    5.63 entrance  0.07s cut           —                          cut                 content event [kinetic]
+    7.33 entrance  0.33s ease-out      E.bez(0.4, 0.225, 0.0, 0.15) linear              content event [kinetic]
+    8.40 entrance  0.30s ease-in-out   E.bez(0.275, 0.15, 0.475, 0.8) linear              content event [kinetic]
+    8.87 entrance  0.27s ease-in-out   E.bez(0.475, 0.175, 0.45, 0.45) ease-in             content event [kinetic]

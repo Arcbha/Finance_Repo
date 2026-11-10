@@ -1,0 +1,203 @@
+{
+ "slug": "amd-google-epyc-rally-c",
+ "theme": "noir",
+ "background": "petrol-fog",
+ "camera": "v2",
+ "signature": "PickBelt",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotation": [
+   "rail-label"
+  ]
+ },
+ "shots": [
+  {
+   "type": "BeltHook",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent"
+   }
+  },
+  {
+   "type": "PickBelt",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.39",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:AMD"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "style": "bold",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "YOUR",
+    "purpose": "tension"
+   },
+   {
+    "text": "NASDAQ",
+    "purpose": "context"
+   },
+   {
+    "text": "100",
+    "purpose": "context"
+   },
+   {
+    "text": "FUND",
+    "purpose": "context"
+   },
+   {
+    "text": "JUMPED",
+    "purpose": "tension"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "MONDAY CLOSE",
+    "purpose": "context"
+   },
+   {
+    "text": "GOOGLE",
+    "purpose": "payoff"
+   },
+   {
+    "text": "OWN",
+    "purpose": "tension"
+   },
+   {
+    "text": "AI",
+    "purpose": "context"
+   },
+   {
+    "text": "CHIPS",
+    "purpose": "context"
+   },
+   {
+    "text": "BUT",
+    "purpose": "tension"
+   },
+   {
+    "text": "PICKED",
+    "purpose": "payoff"
+   },
+   {
+    "text": "GOOGLE CLOUD TPU 8tx",
+    "purpose": "context"
+   }
+  ],
+  "moves": {
+   "leader": "the fund is a conveyor belt of chip packages: a lateral slide brings the AMD package in under the giant word, and each word rides in as a sticker prop on the package or on the belt rail",
+   "impact": "chiplet collage: on 'jumped' the AMD package leaps off the belt and its chiplets erupt as an image burst of die cards in 2-frame steps, while JUMPED springs whole out of the belt's top edge and AMD sinks behind it",
+   "ground": "petrol server-hall fog: tinted teal haze with receding rack-light columns, drifting fog banks, a far belt running the other way and a cold floor glow; a flamingo bloom ignites behind the figure",
+   "exit": "the belt surges and carries the whole hook off frame on a lateral slide; the next item riding in on the same belt is Google",
+   "type": "Anton set huge with its foot hidden behind the belt, words ride as sticker props, a stutter build before the peak; the stake word and the figure are the only emissive flamingo type",
+   "layout": "a belt line low across the frame: AMD stands behind it, after the jump the package hovers right, +13.3% fills the top and JUMPED stands on the belt; never the centred stack"
+  }
+ },
+ "novelty": [
+  {
+   "id": "fund-belt",
+   "kind": "shot",
+   "what": "the Nasdaq 100 fund as a conveyor belt of chip packages in a server hall: the belt brakes on the company's name, its rail carries the fund's name, and the story's package leaps off it at the peak"
+  },
+  {
+   "id": "belt-edge-rise",
+   "kind": "transition",
+   "what": "the belt's top edge is the stage floor: the old word sinks behind it as the stake word springs whole out of it (one soft overshoot)"
+  },
+  {
+   "id": "chiplet-collage-burst",
+   "kind": "shot",
+   "what": "the leaping CPU package throws out its chiplets as a collage of die cards in three grades (teal, flamingo, pale) at uneven 2-frame steps, cleared before the figure lands"
+  },
+  {
+   "id": "petrol-fog",
+   "kind": "background",
+   "what": "petrol server-hall fog: radial teal ground with falloff, rack-light columns receding on both walls, drifting fog banks, a far belt running the other way in the haze, a cold floor glow, and a flamingo bloom that ignites where the number lands"
+  },
+  {
+   "id": "split-belt-collision",
+   "kind": "shot",
+   "what": "split-screen as two belts: AMD's belt rolls in across the top half against Google's, the CPU is lifted from one onto the other on 'picked', and AMD's belt is knocked out as the halves collide"
+  },
+  {
+   "id": "photo-through-type",
+   "kind": "shot",
+   "what": "the payoff word is a window: AMD drops in huge with Lisa Su holding the chip seen through its letters (pale rim, slow pan inside)"
+  },
+  {
+   "id": "caption-rail-label",
+   "kind": "caption",
+   "what": "signature subtitle from row 5: 2–3-word groups slide along a steel rail in a mask, key words on the hook's die-cut sticker plates"
+  }
+ ],
+ "motionRef": []
+}
