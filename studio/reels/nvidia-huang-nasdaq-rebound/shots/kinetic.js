@@ -79,7 +79,7 @@
     return st;
   });
 
-  let kroot, kg, bdw, hk, mark, tkNv, tkLow, dRow, dCells, coin, coinF, coinB, ticks, bd, bdCells, chip, gs, flood, big, ups, idx, pd, line, pRow, pCells,
+  let blk, kroot, kg, bdw, hk, mark, tkNv, tkLow, dRow, dCells, coin, coinF, coinB, ticks, bd, bdCells, chip, gs, flood, big, ups, idx, pd, line, pRow, pCells,
     ghost, tkFri, smLogo, candle, wick, ring, ringDot, tkMon, tkLow2, rvUps, steps = null;
 
   const tag = (id, text, extra = '') => `<div class="abs" data-asset="${id}" style="height:44px;padding:0 16px;border-radius:10px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-size:26px;font-weight:600;letter-spacing:.12em;color:#fff;white-space:nowrap;opacity:0;${extra}">${text}</div>`;
@@ -119,7 +119,9 @@
     ups = E.el(`<div class="abs" data-asset="up-ticks" style="left:0;top:0;width:1080px;height:1300px;opacity:0">${UPS.map(([x, y]) => `<div class="abs" style="left:${x - 27}px;top:${y - 22}px;opacity:0">${tri(true, 54, 'rgba(255,255,255,.92)')}</div>`).join('')}</div>`);
     idx = E.el(`<div class="abs" style="left:0;top:1112px;width:956px;display:flex;justify-content:center;gap:16px">
       ${['NASDAQ 100', 'COMPOSITE'].map((s, i) => `<div data-asset="idx-${i ? 'comp' : 'ndx'}" style="height:44px;padding:0 16px;border-radius:10px;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);font-size:26px;font-weight:600;letter-spacing:.12em;color:#fff;white-space:nowrap;opacity:0">${s}${tri(true, 24, '#fff')}</div>`).join('')}</div>`);
-    gs.append(flood, ups, big, idx);
+    // SplatHook (2026-11-10) ends on a white flash → black: GreenSlam opens from that black, the green bursts out of it
+    blk = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:#000;display:none"></div>`);
+    gs.append(blk, flood, ups, big, idx);
     chip = E.el(`<div class="abs" data-asset="nv-chip" style="left:95px;top:586px;width:212px;height:78px;border-radius:14px;background:linear-gradient(160deg,rgba(0,0,0,0),rgba(0,0,0,.22)),rgb(${l});box-shadow:0 0 40px rgba(${l},.55),inset 0 0 0 2px rgba(255,255,255,.25);opacity:0;transform-origin:106px 39px">
       <img src="${logo}" class="abs" style="left:18px;top:27px;width:132px;filter:brightness(0) invert(1)"><div class="abs" style="left:168px;top:28px">${tri(false, 26, '#fff')}</div></div>`);
     kroot.append(chip);
@@ -166,19 +168,19 @@
   kx.render = t => {
     const on = t < A('kEnd') + .05; E.show(kroot, on); if (!on) return;
     if (!steps) buildSteps();
-    const l = L(), g = G();
+    const l = L(), g = G(), flap = !kx.noFlap;                  // noFlap: SplatHook owns the opening, the flap-board hook is off
     const tNv = A('nvidia1'), tIn = A('india'), tMon = A('monday'), tHurt = A('hurt');
     const tThe = A('the'), tNas = A('nasdaq'), tRose = A('rose');
     const tBut = A('but'), tNv2 = A('nvidia2'), tFell = A('fell'), tVal = A('value'), tValE = A('valueEnd'), tOne = A('one');
     const tEven = A('even'), tAmdUp = A('amdUp'), tAvgoUp = A('avgoUp'), tWent = A('went'), tRun3 = tEven + .35, tLand = tFell + .42;
 
     // ---- ground grade: a red bloom under the board (hook), gone under the green slam, back for the drop, out for the wall
-    const kgA = (1 - fade(P(t, tThe, tThe + .3))) * (.62 + .38 * pulse(t, tHurt, .9)) + fade(P(t, tBut, tBut + .4)) * (1 - fade(P(t, tEven, tEven + .7))) * (.5 + .3 * pulse(t, tValE, .9));
+    const kgA = (flap ? 1 : 0) * (1 - fade(P(t, tThe, tThe + .3))) * (.62 + .38 * pulse(t, tHurt, .9)) + fade(P(t, tBut, tBut + .4)) * (1 - fade(P(t, tEven, tEven + .7))) * (.5 + .3 * pulse(t, tValE, .9));
     kg.style.background = `radial-gradient(760px 620px at 478px 900px,rgba(${l},${(.26 * kgA).toFixed(3)}) 0%,rgba(${l},0) 100%)`;
 
     // ---- beat 1 · hook group: pinned wordmark, tags snapping around it; collapses into the red chip on "The" (whip)
     const col = whip(P(t, tThe, tThe + .3)), hkO = 1 - exitE(P(t, tThe + .06, tThe + .24)), push = 1 + .035 * heavy(P(t, tHurt, tHurt + .4));
-    const hkOn = t < tThe + .3; hk.style.display = hkOn ? 'block' : 'none';
+    const hkOn = flap && t < tThe + .3; hk.style.display = hkOn ? 'block' : 'none';
     const colT = `translate(${((200 - 478) * col).toFixed(1)}px,${((625 - 880) * col).toFixed(1)}px) scale(${(push * lerp(1, .2, col)).toFixed(4)})`;
     if (hkOn) {
       css(hk, { transform: colT, opacity: hkO });
@@ -200,7 +202,7 @@
     bdCells.forEach((c, i) => drawCell(c, steps.bd[i], t));
     let bo = 0, bx = 0, by = 885, bs = 1, bf = '';
     if (t < tThe + .3) {
-      bo = hkO; by = 885 + 20 * heavy(P(t, tHurt, tHurt + .3)); bs = 1 + .025 * pulse(t, .33, .3);
+      bo = flap ? hkO : 0; by = 885 + 20 * heavy(P(t, tHurt, tHurt + .3)); bs = 1 + .025 * pulse(t, .33, .3);
       bf = `brightness(${(1 + .4 * pulse(t, tHurt, .7)).toFixed(3)})`;
       bdw.style.transform = colT;
       css(bd, { transform: `translate(0px,${(by - 125).toFixed(1)}px) scale(${bs.toFixed(4)})` });
@@ -230,6 +232,8 @@
     // ---- beat 2 · the green slam
     const gsOn = t >= tThe && t < tBut + .32; gs.style.display = gsOn ? 'block' : 'none';
     if (gsOn) {
+      const bk = kx.noFlap ? 1 - fade(P(t, tNas + .16, tNas + .4)) : 0;
+      blk.style.display = bk > .002 ? 'block' : 'none'; blk.style.opacity = bk.toFixed(3);
       const R = 1700 * whip(P(t, tNas - .06, tNas + .28)) * (1 - exitE(P(t, tBut, tBut + .26)));
       flood.style.clipPath = `circle(${R.toFixed(0)}px at 478px 850px)`; flood.style.display = R > 1 ? 'block' : 'none';
       const k = heavy(P(t, tNas, tNas + .34)), e = exitE(P(t, tBut, tBut + .2));

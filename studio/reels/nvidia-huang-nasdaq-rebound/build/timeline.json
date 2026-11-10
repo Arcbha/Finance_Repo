@@ -317,22 +317,22 @@
  ],
  "broll": [],
  "localShots": [
-  "FlapHook",
   "GreenSlam",
   "MarketWall",
   "PriceDrop",
   "RivalSnap",
+  "SplatHook",
   "WallCase",
   "WallCta",
   "WallFund",
   "WallRecap"
  ],
  "localFiles": [
-  "FlapHook",
   "GreenSlam",
   "MarketWall",
   "PriceDrop",
   "RivalSnap",
+  "SplatHook",
   "WallCase",
   "WallCta",
   "WallFund",
@@ -344,9 +344,14 @@
  "background": "wall-night",
  "novelty": [
   {
-   "id": "flap-board",
+   "id": "comet-splat-hook",
    "kind": "shot",
-   "what": "kinetic split-flap quote board as the opening A-roll: the hero figure, Friday's price and the date are flap cells whose halves fold over on the word, so every count is a physical 2–3-frame flap burst (monotone, never a scramble); a pinned wordmark holds while tags, a ₹→$ coin and ▼ ticks snap round it"
+   "what": "poster hook on a breathing halftone with one neon (the loss red): a comet lands at frame 0 and draws a price axis, then rides one letter ahead as NVIDIA builds bottom-up; the name squashes to a line, MON+DAY glitch in, the idle dot fires as a comet that delivers the −8.8% splat (overshoot, specks, drips)"
+  },
+  {
+   "id": "slam-to-black",
+   "kind": "transition",
+   "what": "accelerating slam through the % sign (×3.8, 0.27 s, blur 50 px, skew) into a one-frame white flash and a hard black, out of which the green Nasdaq burst opens — red → white → black → green"
   },
   {
    "id": "price-fall",
@@ -356,7 +361,7 @@
   {
    "id": "green-burst",
    "kind": "transition",
-   "what": "pattern interrupt as a colour event: the hook folds into one red chip and a green field bursts from frame centre behind a giant ▲ that slams down; the red chip stays the only red"
+   "what": "pattern interrupt as a colour event: out of the slam's black a green field bursts from frame centre behind a giant ▲ that slams down; one small red Nvidia chip (the −8.8%, folded) stays the only red"
   },
   {
    "id": "wall-pull-in",
@@ -388,7 +393,7 @@
  "camera": "v2",
  "shots": [
   {
-   "type": "FlapHook",
+   "type": "SplatHook",
    "in": null,
    "props": {
     "low": {
@@ -413,6 +418,7 @@
    "at": {
     "in": 0.0,
     "nvidia": 1.061,
+    "from": 1.518,
     "india": 1.844,
     "monday": 2.355,
     "hurt": 2.813
