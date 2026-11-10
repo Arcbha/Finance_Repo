@@ -169,3 +169,9 @@ Format:
 ## jio-ipo-netflix · 2026-10-20 · chips caption overlap (engine/runtime/play.js)
 - `captions.cues {"1":"chips"}` on "Jio Platforms goes public." (4 words, during an `inset` move): the 4th chip "public." is placed over the 2nd "Platforms" (still at 3.4–3.6 s). Chip scatter needs a non-overlap pass for ≥4 words. Worked around with karaoke on that cue; chips kept on the 3-word cue "Anchors bid today."
 - assets.py: live.staticflickr.com answers urllib with HTTP 429 in bursts while curl (browser UA) gets 200 for the same URLs; fetching one --photo-url per run, 45 s apart, got all 7 through in 3 rounds.
+
+## 2026-11-10 · helper · E.spring (analytic damped spring) (engine/runtime motion kit)
+- Needed by: none yet (link-learned: emilkowal.ski/skill, LottieFiles motion-design-skill)
+- What it should do: `E.spring(p, {duration, bounce})` or `{stiffness, damping, mass}` returning a 0..1(+overshoot) value as a pure function of t (closed-form underdamped solution, no integration state), so a hero can settle with 1-2 decaying overshoots; presets: stiff 400/26, standard 300/20, bouncy 200/12, gentle 120/22. Also `E.follow(t, driver, lag)` for scrub-like trailing smoothing (GSAP `scrub:1`).
+- Stand-in used: `E.eBack` / `paper-bounce` bez.
+- Evidence: 3 links in card ig-DfKaOBqjUr4.

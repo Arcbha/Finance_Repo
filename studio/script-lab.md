@@ -5,6 +5,12 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-10 · anthropic-ipo-trillion v1 (storyteller, Phase A — section-1 slice, no editor verdict yet)
+- An unlisted company (IPO roadshow) has no price beat. The viewer's stake became the index rule: Nasdaq-100 fast entry (top 40 by full market cap at day 7, added after day 15). That turns "biggest AI IPO" into "your Nasdaq 100 fund could own it". Say "can", never "will"; the rule is conditional.
+- Syndicated copies of one wire (Yahoo, HuffPost, Business Recorder all carrying Reuters) are ONE source. The S-1 on SEC EDGAR is the independent second source. Read it directly (curl with a generic UA, strip the HTML) and compute figures from it: valuation = shares outstanding after the offer × top of band; q/q growth comes from the quarterly table.
+- A risk list from a prospectus goes on screen only in the filing's own words ("OUTPACE OUR SAFETY", "EXISTENTIAL RISKS TO HUMANITY"). A wire's colour lines that are not in the filing ("age of miracles", "rogue agents") stay out.
+- Budget for a ~10 s section 1 on the estimator: ~19 spoken words + 3 breaks (it reads ~2.1 words/s). The first draft's 25 words ended at 13.2 s. The whole reel at 47.9 s took ~95 spoken words; 125 words ran 62.5 s.
+
 ## 2026-11-10 · amd-google-epyc-rally v1 (storyteller, Phase A — hook-standard test, no editor verdict yet)
 - Hook written for kinetic type: two short spoken sentences whose impacts are ≤ 3 words each (AMD · YOUR · NASDAQ 100 FUND · JUMPED · +13.3%). The company is the first spoken word (0.35 s), and the viewer's money is the fourth. Under the estimate, "AMD is in your Nasdaq 100 fund" put the number at 4.0 s; the alias `{Nasdaq 100|Nasdaq}` (screen keeps "100", voice drops "hundred") moved it to 3.48 s. Budget for a ≤ 3.5 s hook: ~10 spoken words including the number.
 - The rejected contrast hook ("Google makes its own AI chips…") became the second frames as one sentence with the BUT inside it ("…, but it still picked AMD."). One clause per impact, and the re-hook lands at 5.2–9.1 s with no question line needed.

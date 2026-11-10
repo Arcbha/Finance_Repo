@@ -1906,6 +1906,153 @@
     "ig-DfEBI1SFOQS"
    ],
    "source": "motion/spec.md (outranks fit)"
+  },
+  {
+   "bez": [
+    0.23,
+    1,
+    0.32,
+    1
+   ],
+   "named": "hand-read",
+   "class": "ease-out",
+   "dur": [
+    0.15,
+    0.5
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "quint-strong",
+   "source": "link: https://emilkowal.ski/skill -> github.com/emilkowalski/skill (MIT)",
+   "note": "Emil's strong ease-out; punchier than built-in ease-out; entrances, chips"
+  },
+  {
+   "bez": [
+    0.77,
+    0,
+    0.175,
+    1
+   ],
+   "named": "hand-read",
+   "class": "ease-in-out",
+   "dur": [
+    0.3,
+    0.9
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "strong-in-out",
+   "source": "link: https://emilkowal.ski/skill -> github.com/emilkowalski/skill (MIT)",
+   "note": "on-screen move/morph between two rests; harder than soft-s"
+  },
+  {
+   "bez": [
+    0.32,
+    0.72,
+    0,
+    1
+   ],
+   "named": "hand-read",
+   "class": "ease-out",
+   "dur": [
+    0.3,
+    0.5
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "drawer-settle",
+   "source": "link: https://emilkowal.ski/skill -> github.com/emilkowalski/skill (MIT)",
+   "note": "iOS/Ionic drawer: sheets, panels sliding in, long soft tail"
+  },
+  {
+   "bez": [
+    0.05,
+    0.7,
+    0.1,
+    1
+   ],
+   "named": "hand-read",
+   "class": "ease-out",
+   "dur": [
+    0.4,
+    0.8
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "md3-emphasized",
+   "source": "link: https://github.com/LottieFiles/motion-design-skill (MIT)",
+   "note": "hero entrance, near-instant lift-off then long settle"
+  },
+  {
+   "bez": [
+    0.3,
+    0,
+    1,
+    1
+   ],
+   "named": "hand-read",
+   "class": "ease-in",
+   "dur": [
+    0.1,
+    0.3
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "md3-accelerate",
+   "source": "link: https://github.com/LottieFiles/motion-design-skill (MIT)",
+   "note": "exit that gathers late; for exits 65-75% of entrance"
+  },
+  {
+   "bez": [
+    0.175,
+    0.885,
+    0.32,
+    1.275
+   ],
+   "named": "hand-read",
+   "class": "overshoot",
+   "dur": [
+    0.25,
+    0.45
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "paper-bounce",
+   "source": "link: https://github.com/LottieFiles/motion-design-skill (MIT)",
+   "note": "3-5% overshoot (paper/card); one per beat, only for a landing that means something"
+  },
+  {
+   "bez": [
+    0.68,
+    -0.55,
+    0.265,
+    1.55
+   ],
+   "named": "hand-read",
+   "class": "overshoot",
+   "dur": [
+    0.3,
+    0.5
+   ],
+   "count": 0,
+   "refs": [
+    "ig-DfKaOBqjUr4"
+   ],
+   "label": "elastic-snap",
+   "source": "link: https://github.com/LottieFiles/motion-design-skill (MIT)",
+   "note": "anticipation dip then 15-25% overshoot; celebration/impact only, max once per reel"
   }
  ],
  "durations": {

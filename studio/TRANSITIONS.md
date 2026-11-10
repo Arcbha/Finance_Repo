@@ -79,3 +79,18 @@ Evidence: fits off the videos + sheets; ig-DfEBI1SFOQS has a motion/spec.md. Lea
 
 ## Gates (easing-library.json)
 - linear share <= 15 %, cuts outside kinetic <= 3, duration CV >= 0.25 (refs 0.22-0.94), >= 2 curve classes, 60 % of moves within 0.08 of a library curve.
+
+## Link-learned rules (hand-read from editor-linked skills; distilled, not copied; MIT licences; nothing installed)
+- Exit = 65-75 % of the matching entrance, same curve family for the pair; the hand-off overlaps 100-150 ms. Matches our 60-70 % rule, keep. [link: https://github.com/LottieFiles/motion-design-skill]
+- Duration scales with distance: 50 px 0.8x, 100 px 1.0x, 200 px 1.3x, 400 px 1.6x, full screen 1.8-2.0x of the base (check against `0.18 + 0.00018*px + 0.15*size`). [link: https://github.com/LottieFiles/motion-design-skill]
+- Material sets overshoot and tempo: paper/cards 3-5 % at 1.0x, rubber 15-25 % at 0.8x, glass/rigid 0 %, fluid 5 % at 1.5x. Use for a hero's overshoot budget (success 5-10 %, feedback 2-5 %, celebration 15-25 %). [link: https://github.com/LottieFiles/motion-design-skill]
+- Stagger: 3+ elements, only 1/3 moving at once; element 1 settles as element 3 starts; one easing family across the group, vary only start time. Whole stagger under 0.5 s (reels: 0.4 s for 6-8 items, at uneven gaps per the craft rule). [link: https://github.com/LottieFiles/motion-design-skill]
+- Counter-motion: hero slides right, background drifts left at 20-30 % speed; depth by speed fg 1.0 / mid 0.5 / bg 0.2. No move travels more than 1/3 screen without an intermediate beat (direction/speed change). [link: https://github.com/LottieFiles/motion-design-skill]
+- Stillness 0.1-0.2 s after a resolved move before new motion starts (inside a hold keep the 1-3 % drift). [link: https://github.com/LottieFiles/motion-design-skill]
+- Built-in ease-out is too weak: use `quint-strong` `E.bez(.23,1,.32,1)` for entrances and `strong-in-out` `E.bez(.77,0,.175,1)` for on-screen moves; `drawer-settle` `E.bez(.32,.72,0,1)` for sliding sheets. [link: https://emilkowal.ski/skill]
+- Never scale from 0: entrances start 0.92-0.97 + opacity 0 (we already use .92); transform-origin at the thing that caused it, centre only for hero panels. [link: https://emilkowal.ski/skill]
+- Blur masks a crossfade that still reads as two objects: 2-6 px blur (under 20) across the overlap, opacity 0.7 at the midpoint. Try before lengthening a dissolve. [link: https://emilkowal.ski/skill]
+- Asymmetric timing: slow on the deliberate phase, snappy on the response (reel: slow build to the number, 0.13-0.2 s hit). [link: https://emilkowal.ski/skill]
+- Frequency gate does not transfer (video is seen once): his "under 300 ms, never ease-in" is for UI; for reels exits keep ease-in (gather) and heroes may run 0.5-1.0 s. [link: https://emilkowal.ski/skill]
+- Springs (`duration 0.5, bounce 0.1-0.3` or stiffness 250-350/damping 18-24; bouncy 150-250/10-15) are physics, a pure function of t when solved analytically; until E.spring exists approximate with `paper-bounce`/`E.eBack`. See requests.md. [link: https://emilkowal.ski/skill, https://github.com/LottieFiles/motion-design-skill]
+- Scrub = a function of t: GSAP ScrollTrigger `scrub` / `pin` map progress p=P(t,a,b) onto a timeline, which is how our shots already work. Transfers as grammar only: `scrub:1` lag = a trailing smoothing of the driver (follower reads p one beat late, 0.1-0.3 s), and `pin` = a section held still while a timeline plays (our long-hold + inner motion). Nothing to install. [link: https://gsap.com/scroll]
