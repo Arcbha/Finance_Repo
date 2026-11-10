@@ -1,6 +1,10 @@
 {
- "pass": true,
- "fails": [],
+ "pass": false,
+ "fails": [
+  "design language 'kinetic-type' = sibling version amd-google-epyc-rally-b — versions must be different languages",
+  "design language 'kinetic-type' = sibling version amd-google-epyc-rally-c — versions must be different languages",
+  "design language 'kinetic-type' was used by one of the last 3 hooks (cooldown) — choose another, or set opener.language_by_editor if the editor asked for it"
+ ],
  "warnings": [],
  "company_on_screen_s": 0.0,
  "declared": [

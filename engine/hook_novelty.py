@@ -99,7 +99,7 @@ def hue_hist(frames_bgr):
     for f in frames_bgr:
         l = cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
         a, b = l[..., 1] - 128, l[..., 2] - 128
-        C = np.hypot(a, b); m = (C > 14) & (l[..., 0] > 40)
+        C = np.hypot(a, b); m = (C > 14) & (l[..., 0] > 40) & ~((l[..., 0] > 205) & (C < 24))   # a pale tinted ground (bone paper) is not a palette accent
         h, _ = np.histogram((np.degrees(np.arctan2(b[m], a[m])) + 360) % 360, 12, (0, 360), weights=C[m]); H += h
     return (H / (H.sum() + 1e-9)).round(4).tolist()
 

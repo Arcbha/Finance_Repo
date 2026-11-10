@@ -590,3 +590,8 @@ section render (/reel stage D, director). A new hook differs in composition as w
 **Symptom:** "Library match 0/0 hand-offs" FAIL on hook-only sections.
 **Cause:** a 0–9.8 s section often has no scene hand-off; the gate judged an empty set.
 **Rule:** with no hand-offs, transition_check judges the window's entrances against the learned curves instead.
+
+## E-031 · 2026-11-10 · Three "different" versions came out as siblings
+**Symptom:** editor: "I wanted all three to have totally 3 different design inspirations but all seem siblings." A↔B measured 0.62 (over the 0.60 gate) and was waved off as a paper-tint artifact; it wasn't.
+**Cause:** the versions were split only by move families and palette. All three shared one design language (kinetic type: giant condensed words), one display face (Anton — the only display font in the engine besides one italic serif), the same on-screen word list in the same order and the same word clock. T43 also prescribed type-as-image for every hook.
+**Rule:** design language is the first choice (studio/design-languages.json, HOOKS.md §0); N versions = N languages, faces, hero carriers and word sets; hook_check fails shared or cooled-down languages; six OFL display faces added to engine/runtime/fonts; T43 now applies its grammar to every language; a sibling pair over the gate is a fail, never an artifact.
