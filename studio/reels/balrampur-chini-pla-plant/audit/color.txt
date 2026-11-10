@@ -1,0 +1,10 @@
+PASS · colour · balrampur-chini-pla-plant
+✓ Black point · L* p2 0.0 · want ≤ 5.5 (real blacks, not lifted grey)
+✓ Contrast · 78.0 (L* 0.0–78.0) · want ≥ 66.6
+✓ Accent families · pink 99% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✓ Accent share · 3.2% of pixels (neon 0.4%) · want 1–31%
+✓ Mids not muddy · mid chroma 36.6 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* +2.7 · tint a* +34.5 · shadows a,b [6.5, 2.3] · highlights a,b [2.7, 5.0] · darkness 89%
+· Palette · #0c0001 64% #1b0202 21% #4e0d1c 5% #c5bcb6 4% #b8275f 3% #3e383e 3%
+✓ Palette novelty · accent #FF3D8B ground #2A1610 · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
+✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour
