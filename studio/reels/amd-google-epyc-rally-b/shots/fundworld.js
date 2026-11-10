@@ -211,11 +211,11 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     });
     const bnOut = c.std(P(t, a.your + .1, a.your + .2));
     E.css(el.bn, { opacity: 1 - bnOut, filter: bnOut > 0 ? `blur(${bnOut * 6}px)` : 'none' });
-    const av = c.soft(P(t, .04, .3));
+    const av = c.soft(P(t, .06, .32));
     E.css(el.bnav, { opacity: av, transform: `scale(${L(.7, 1, av)})` });
-    E.css(el.bnin, { transform: `translateY(${L(60, 0, c.line(P(t, .26, .5)))}px)` });
-    const bb = c.word(P(t, .56, .7));
-    E.css(el.bnbody, { opacity: bb, filter: `blur(${(1 - bb) * 12}px)`, transform: `translateX(${(1 - c.land(P(t, .56, .83))) * 18}px)` });
+    E.css(el.bnin, { transform: `translateY(${L(60, 0, c.line(P(t, .3, .54)))}px)` });
+    const bb = c.word(P(t, .66, .8));
+    E.css(el.bnbody, { opacity: bb, filter: `blur(${(1 - bb) * 12}px)`, transform: `translateX(${(1 - c.land(P(t, .66, .93))) * 18}px)` });
     // fund screen: content pinned to the screen while the sheet grows
     E.css(el.fund, { left: (SC.x - R[0]) + 'px', top: (SC.y - R[1]) + 'px', opacity: t >= a.your ? 1 : 0 });
     const S = 210 * c.scroll(P(t, a.it + .05, a.it + .62));
@@ -225,13 +225,13 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
     const fi = c.soft(P(t, a.your + .13, a.your + .4)); E.css(el.ficon, { opacity: c.std(P(t, a.your + .13, a.your + .27)), transform: `scale(${L(.8, 1, fi)})` });
     const ft = c.word(P(t, a.nasdaq, a.nasdaq + .13)), titleY = 120 - S;
     E.css(el.ftitle, { opacity: ft * E.clamp((titleY - 30) / 70), filter: `blur(${(1 - ft) * 12}px)`, transform: `translateX(${(1 - c.land(P(t, a.nasdaq, a.nasdaq + .27))) * 18}px)` });
-    inE(el.fnav, a.nasdaq + .14, 14);
+    inE(el.fnav, a.nasdaq + .05, 14);
     E.css(el.tabs, { opacity: c.std(P(t, a.nasdaq + .27, a.nasdaq + .4)) * E.clamp((236 - S - 30) / 60) });
     el.uline.style.transform = `scaleX(${c.std(P(t, a.nasdaq + .31, a.nasdaq + .45))})`;
     E.css(el.tabbar, { opacity: c.std(P(t, a.your + .18, a.your + .32)) });
     el.list.style.opacity = c.std(P(t, a.fund - .12, a.fund + .02)).toFixed(3);
     // rows: the AMD row leads, the others react outward at uneven delays
-    const OFF = { 3: .07, 5: .10, 2: .16, 6: .21, 1: .24, 7: .33, 0: .37, 8: .44 };
+    const OFF = { 3: .05, 5: .05, 2: .12, 6: .12, 1: .40, 7: .40, 0: .44, 8: .44 };
     const dim = 1 - .62 * c.std(P(t, a.it + .3, a.it + .62));
     FW.rowsEls.forEach((r, i) => {
       if (i === AMDI) return;
@@ -258,7 +258,7 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
       boxShadow: `0 ${30 * sh}px ${70 * sh}px rgba(17,22,28,${.2 * sh}),0 ${6 * sh}px ${14 * sh}px rgba(17,22,28,${.08 * sh})`,
       filter: dof > .05 && t > b.in ? blur : 'none',
     });
-    el.tint.style.opacity = c.std(P(t, a.jumped + .3, a.jumped + .5)).toFixed(3);
+    el.tint.style.opacity = c.std(P(t, a.jumped + .4, a.jumped + .6)).toFixed(3);
     E.css(el.p449, { opacity: c.std(P(t, a.fund + .17, a.fund + .3)) });
     el.arrow.style.transform = `scaleX(${c.std(P(t, a.jumped + .08, a.jumped + .18))})`;
     el.arrow.style.opacity = t > a.jumped + .07 ? 1 : 0;
@@ -313,9 +313,9 @@ ${[0, 1, 2, 3].map(j => `<div style="${box(8 + (j % 2) * 30, 8 + Math.floor(j / 
       transform: `translate3d(${(1 - gk) * 60 - 170 * lift}px,${-30 * lift + gfl}px,${230 * lift + 30 * lift2}px) rotateY(${-15 * lift}deg) rotateX(${-3 * lift}deg) scale(${L(.96, 1, gs)})`,
       boxShadow: `0 ${L(8, 50, lift)}px ${L(24, 90, lift)}px rgba(17,22,28,${L(.08, .22, lift)})`,
     });
-    const p0 = c.land(P(t, g + .21, g + .51));
-    E.css(el.pkg0wrap, { opacity: c.std(P(t, g + .21, g + .37)), transform: `scale(${L(.9, 1, p0)})`, transformOrigin: '336px 222px', position: 'absolute', left: 0, top: 0 });
-    el.pins.forEach(p => p.style.opacity = c.std(P(t, b.makes + .3, b.makes + .45)).toFixed(3));
+    const p0 = c.land(P(t, g + .34, g + .64));
+    E.css(el.pkg0wrap, { opacity: c.std(P(t, g + .34, g + .5)), transform: `scale(${L(.9, 1, p0)})`, transformOrigin: '336px 222px', position: 'absolute', left: 0, top: 0 });
+    el.pins.forEach(p => p.style.opacity = c.std(P(t, b.makes + .25, b.makes + .4)).toFixed(3));
     FW.cores.forEach((e, j) => { const k = c.std(P(t, b.ai + FW.coreOff[j], b.ai + FW.coreOff[j] + .1)); e.style.background = `rgb(${[42, 53, 66].map((v, i) => Math.round(L(v, [214, 226, 240][i], k))).join(',')})` });
     [[el.pkg1wrap, b.chips, 24], [el.pkg2wrap, b.chips + .11, 48]].forEach(([e, t0, d]) => {
       const k = c.land(P(t, t0, t0 + .3));

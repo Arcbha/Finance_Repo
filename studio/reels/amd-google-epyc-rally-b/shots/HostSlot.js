@@ -12,7 +12,7 @@ E.shot('HostSlot', ctx => {
     z: 6,
     win: [T, N + .3],
     keys: [[T, 478, 860, 1.0], [N + .3, 478, 860, 1.006]],
-    events: [T, T + .04, b.google, b.google + .21, T + .45, b.makes, b.makes + .3, b.own, b.ai, b.chips, b.chips + .11, b.chips + .2,
+    events: [T, T + .04, b.google, b.google + .34, T + .45, b.makes, b.makes + .25, b.own, b.ai, b.chips, b.chips + .11, b.chips + .2,
       b.but - .07, b.but, b.but + .08, b.but + .16, b.still, b.picked, b.picked + .04, b.amd, b.amd + .05, b.amd + .38],
     build() { },
     render(t) { E.FW.attach(ctx.cam); E.FW.render(t) },

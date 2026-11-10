@@ -14,7 +14,7 @@ E.shot('TearHook', ctx => {
   const tips = [170, 390, 610, 830], angs = [-.6, -1.2, -1.9, -2.7];
   const FL = [[12, 70, -4], [36, 210, -7.5], [70, 450, -11], [110, 790, -15], [150, 1200, -19]];
   const HOP = [[-52, -2.2], [-30, 1.0], [-40, -.4], [-34, 0]];
-  const peel0 = N - .30, peel1 = N - .03;
+  const peel0 = N - .36, peel1 = N - .03;
   const heavy = E.bez(.65, 0, .3, 1);
   // tear line in world coords (seeded jag), page-local = world + (60, 100)
   const tearY = x => 960 + (x / 1080) * 45;
@@ -53,11 +53,11 @@ E.shot('TearHook', ctx => {
           <div style="position:absolute;left:34px;top:14px;${Z.ARCH(900, 112)};font-size:86px;line-height:1;color:${Z.INK};letter-spacing:.005em;white-space:nowrap">NASDAQ-100</div></div>`);
       nasdaq.appendChild(nasIn);
       fund = Z.scrap(250, 120, 67, Z.paperBg(), `<div style="position:absolute;left:34px;top:4px;${Z.ITAL};font-size:86px;line-height:1.15;color:${Z.INK}">fund</div>`, 'fund-slip');
-      pocket = Z.scrap(860, 470, 59, `url('${E.asset('assets/zine-kraft.jpg')}') -60px -1000px/1200px 2120px`, `<div style="position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,rgba(10,30,40,.35),rgba(10,30,40,0))"></div>`, 'fund-pocket');
+      pocket = Z.scrap(860, 470, 59, '#E8E2D6', `<svg style="position:absolute;left:0;top:0" width="860" height="470"><path d="M6 8 L430 250 L854 8" fill="rgba(60,50,40,.10)" stroke="rgba(60,50,40,.35)" stroke-width="3"/></svg>`, 'fund-envelope');
       pocket.style.transformOrigin = '50% 0';
       low.append(kLow, bLow, pocket, your, nasdaq, fund);
       [your, nasdaq, fund].forEach(el => { el.style.transformOrigin = '50% 50%' });
-      back = Z.scrap(900, 590, 73, '#E4DFD4', `<div style="position:absolute;inset:34px 40px;background:repeating-linear-gradient(180deg,rgba(60,56,50,.13) 0 3px,rgba(0,0,0,0) 3px 22px);-webkit-mask-image:linear-gradient(90deg,#000 0 31%,transparent 31% 34%,#000 34% 65%,transparent 65% 68%,#000 68%)"></div>`, 'newsprint-scrap');
+      back = Z.scrap(900, 590, 73, '#E4DFD4', ``, 'newsprint-scrap');
       back.style.transformOrigin = '50% 50%';
       lisa = E.el(`<img data-asset="cut-lisa" src="${E.asset('assets/cut-lisa.png')}" class="abs" style="width:860px;height:616px;transform-origin:50% 100%;filter:drop-shadow(4px 10px 9px rgba(40,22,6,.38))">`);
       amd = Z.scrap(610, 232, 71, Z.RED, `<div style="position:absolute;left:34px;top:4px;${Z.ARCH(900, 125)};font-size:210px;line-height:1.05;color:${Z.INK};letter-spacing:-.01em">AMD</div>`, 'amd-scrap');
@@ -71,7 +71,10 @@ E.shot('TearHook', ctx => {
       const lp = []; for (let i = 0; i <= 26; i++) { const a = -2.6 + i / 26 * (Math.PI * 2 + .5); lp.push([478 + Math.cos(a) * (440 + i * 1.5), 1382 + Math.sin(a) * (150 - i * .8)]) }
       loopPath.setAttribute('d', Z.handPath(lp, 91, 9));
       light = E.el(`<div data-asset="desk-light" class="abs" style="left:-60px;top:-100px;width:1200px;height:2120px;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(70% 50% at 45% 44%,rgba(255,255,255,1) 40%,rgba(200,180,160,1) 72%,rgba(120,100,84,1) 100%)"></div>`);
-      inner.append(under, jumped, kUp, bUp, low, back, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop, light);
+      const sheetW = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;transform-origin:600px 1000px;transform:rotate(-5deg);filter:drop-shadow(6px 12px 14px rgba(30,16,4,.45))"></div>`);
+      const sheet = E.el(`<div data-asset="riso-sheet-edge" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;clip-path:${Z.torn(1000, 1720, 141, 7, 28).replace(/(-?\d+(\.\d+)?)px (-?\d+(\.\d+)?)px/g, (m, x, _, y) => `${(+x + 100).toFixed(1)}px ${(+y + 220).toFixed(1)}px`)}"></div>`);
+      sheet.append(kUp, bUp, low); sheetW.appendChild(sheet);
+      inner.append(under, jumped, sheetW, back, lisa, amd, tA1, tA2, figTag, tFig, dayTag, loop, light);
       page.appendChild(inner); pageWrap.appendChild(page);
       flapWrap = E.el(`<div class="abs" style="left:-60px;top:-100px;width:${PW}px;height:${PH}px;filter:drop-shadow(-12px -8px 16px rgba(30,18,6,.42))"></div>`);
       flap = E.el(`<div data-asset="page-curl" class="abs" style="left:0;top:0;width:${PW}px;height:${PH}px;background:linear-gradient(333deg,rgba(80,70,55,.34),rgba(255,252,244,.5) 46%,rgba(80,70,55,.2)),url('${E.asset('assets/zine-paper.jpg')}') center/700px 700px;clip-path:polygon(0 0,0 0,0 0)"></div>`);
@@ -84,7 +87,7 @@ E.shot('TearHook', ctx => {
       let k = Z.slap(s, T - 2 / 30), b = Z.boil(1, s);
       let jy = 0, jr = 0;
       if (s >= tJ) { const i = Math.min(2, Math.floor((s - tJ) * 15 + 1e-6)); jy = [-20, 6, 0][i]; jr = [-2.5, 1, 0][i] }
-      Z.pose(amd, 62, 298 + jy, -4 + jr, k.s, k.o, b);
+      Z.pose(amd, 62, 298 + jy, -9 + jr, k.s, k.o, b);
       const g1 = Z.grow(s, T + .27, 3), g2 = Z.grow(s, T + .40, 3);
       Z.pose(tA1, 28 + b.x, 286 + jy, -31, 1, g1 ? .95 : 0); tA1.style.transform += ` scaleX(${g1})`;
       Z.pose(tA2, 560 + b.x, 468 + jy, -24, 1, g2 ? .95 : 0); tA2.style.transform += ` scaleX(${g2})`;
@@ -98,11 +101,11 @@ E.shot('TearHook', ctx => {
       Z.pose(lisa, 250, 372 + hy, 1.5 + hr, .5 + .5 * k.s, 1, b);
       // ---- labels pasted on the lower half of the sheet ----
       k = Z.slap(s, at.your - .1); b = Z.boil(10, s, .4);
-      Z.pose(pocket, 50, 1090, -1.2 + k.r * .3, .6 + .4 * k.s, k.o, b);
+      Z.pose(pocket, 50, 1100, -6 + k.r * .3, .6 + .4 * k.s, k.o, b);
       k = Z.slap(s, at.your); b = Z.boil(3, s);
-      Z.pose(your, 140, 1140, -3.5 + k.r, k.s, k.o, b);
+      Z.pose(your, 140, 1150, -9 + k.r, k.s, k.o, b);
       const gN = Z.grow(s, at.nasdaq, 4, 2 / 30); b = Z.boil(4, s, .7);
-      Z.pose(nasdaq, 120, 1268, 1.8, 1, gN ? 1 : 0, b); nasIn.style.clipPath = `inset(0 ${((1 - gN) * 100).toFixed(1)}% 0 0)`;
+      Z.pose(nasdaq, 110, 1290, -5, 1, gN ? 1 : 0, b); nasIn.style.clipPath = `inset(0 ${((1 - gN) * 100).toFixed(1)}% 0 0)`;
       nasIn.style.webkitClipPath = nasIn.style.clipPath;
       k = Z.slap(s, at.fund); b = Z.boil(5, s);
       Z.pose(fund, 640, 1392, 4 + k.r, k.s, k.o, b);
@@ -124,10 +127,10 @@ E.shot('TearHook', ctx => {
       } else { low.style.opacity = 1; low.style.transform = 'none' }
       // the word under the paper settles as the paper leaves
       k = Z.slap(s, tJ + 1 / 30); b = Z.boil(6, s, .6);
-      Z.pose(jumped, 64, 1002, -1.5, s >= tJ ? k.s * .5 + .5 : 1, 1, b);
+      Z.pose(jumped, 64, 1002, -7, s >= tJ ? k.s * .5 + .5 : 1, 1, b);
       // ---- the figure: a paper tag slapped on, taped, a teal tag, a marker loop ----
       k = Z.slap(s, tF); b = Z.boil(7, s);
-      Z.pose(figTag, 84, 1262, -2.2 + k.r, k.s, k.o, b);
+      Z.pose(figTag, 84, 1262, -6 + k.r, k.s, k.o, b);
       const gT = Z.grow(s, tF + .14, 3);
       Z.pose(tFig, 60 + b.x, 1252, -38, 1, gT ? .95 : 0); tFig.style.transform += ` scaleX(${gT})`;
       k = Z.slap(s, tF + .42); b = Z.boil(8, s);
