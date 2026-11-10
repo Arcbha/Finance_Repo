@@ -1,5 +1,18 @@
 {
  "logos": [
-  "AMD"
+  "AMD",
+  "Google"
+ ],
+ "photos": [
+  {
+   "id": "lisa-su",
+   "url": "https://www.amd.com/content/dam/amd/en/images/photography/corporate/lisa-su/gallery/2321130-lisa-su-holding-chip.jpg",
+   "cutout": false
+  },
+  {
+   "id": "sundar-pichai",
+   "cutout": false,
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sundar%20Pichai%20-%202023%20(cropped).jpg"
+  }
  ]
 }

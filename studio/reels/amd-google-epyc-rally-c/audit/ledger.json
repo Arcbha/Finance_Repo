@@ -3,43 +3,45 @@
  "used": {
   "director": {
    "hook_leader": [
-    "a swinging key lamp in a dark gallery ea"
+    "conveyor-plates",
+    "prop-carrier",
+    "sparkle-sticker"
    ],
    "hook_impact": [
-    "glass",
-    "shatter"
+    "collage-burst",
+    "conveyor-plates"
    ],
    "hook_ground": [
-    "dark gallery with one cool lamp pool war"
+    "conveyor-plates"
    ],
    "hook_exit": [
-    "glass"
+    "conveyor-plates"
    ],
    "theme": [
-    "ember"
+    "noir"
    ],
    "background": [
-    "gallery-pool"
+    "petrol-fog"
    ],
    "caption_style": [
-    "caption-lit-glass"
+    "caption-rail-label"
    ],
    "signature": [
-    "GlassPick"
+    "PickBelt"
    ],
    "novelty": [
-    "vitrine-burst",
-    "lamp-lit-type",
-    "shard-wipe",
-    "vitrine-reform",
-    "gallery-pool",
-    "caption-lit-glass",
-    "heat-shimmer-impact"
+    "fund-belt",
+    "belt-edge-rise",
+    "chiplet-collage-burst",
+    "petrol-fog",
+    "split-belt-collision",
+    "photo-through-type",
+    "caption-rail-label"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "GlassPick",
-    "VitrineHook"
+    "BeltHook",
+    "PickBelt"
    ]
   },
   "colorist": {
@@ -59,7 +61,7 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glass"
+    "conveyor-plates"
    ]
   },
   "pacer": {

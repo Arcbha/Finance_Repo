@@ -3,43 +3,42 @@
  "used": {
   "director": {
    "hook_leader": [
-    "a swinging key lamp in a dark gallery ea"
+    "a crease opens every word unfolds out of"
    ],
    "hook_impact": [
-    "glass",
-    "shatter"
+    "letter-build"
    ],
    "hook_ground": [
-    "dark gallery with one cool lamp pool war"
+    "hairline-grid"
    ],
    "hook_exit": [
-    "glass"
+    "dark-light-swap"
    ],
    "theme": [
-    "ember"
+    "paper"
    ],
    "background": [
-    "gallery-pool"
+    "bone-stock"
    ],
    "caption_style": [
-    "caption-lit-glass"
+    "caption-proof-fold"
    ],
    "signature": [
-    "GlassPick"
+    "FoldoutHook"
    ],
    "novelty": [
-    "vitrine-burst",
-    "lamp-lit-type",
-    "shard-wipe",
-    "vitrine-reform",
-    "gallery-pool",
-    "caption-lit-glass",
-    "heat-shimmer-impact"
+    "popup-factsheet",
+    "crease-unfold",
+    "ink-wick",
+    "ink-soak",
+    "paper-tear",
+    "bone-stock",
+    "caption-proof-fold"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "GlassPick",
-    "VitrineHook"
+    "FoldoutHook",
+    "TornPick"
    ]
   },
   "colorist": {
@@ -59,7 +58,7 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glass"
+    "dark-light-swap"
    ]
   },
   "pacer": {
