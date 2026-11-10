@@ -1,0 +1,908 @@
+{
+ "agent": "director",
+ "reels": [
+  {
+   "slug": "ai-credit-spreads",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "hall-bokeh"
+    ],
+    "caption_style": [
+     "caption-floorlight"
+    ],
+    "signature": [
+     "AlarmHall"
+    ],
+    "novelty": [
+     "alarm-hall",
+     "caption-floorlight",
+     "hall-bokeh",
+     "rack-screen",
+     "blade-rack",
+     "dolly-through"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "AlarmHall",
+     "BladeRack",
+     "RackScreen"
+    ]
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn-open",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterOpen"
+    ],
+    "novelty": [
+     "poster-open-cinematic"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterOpen"
+    ]
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "monsoon-kerb"
+    ],
+    "caption_style": [
+     "caption-emboss"
+    ],
+    "signature": [
+     "AtmNight"
+    ],
+    "novelty": [
+     "atm-night",
+     "monsoon-kerb",
+     "caption-emboss",
+     "atm-years",
+     "atm-shutter",
+     "screen-macro",
+     "rupee-sliver",
+     "build-out-montage",
+     "caption-glass",
+     "debit-card-close"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "AtmNight",
+     "AtmShares",
+     "AtmYears",
+     "BuildOut",
+     "PriceCliff",
+     "QuoteScreen",
+     "RupeeNote"
+    ]
+   }
+  },
+  {
+   "slug": "bajaj-ireda-jfs-q2",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "soil-section"
+    ],
+    "caption_style": [
+     "caption-sprout"
+    ],
+    "signature": [],
+    "novelty": [
+     "soil-section",
+     "caption-sprout",
+     "taproot",
+     "orchard",
+     "door-frame",
+     "verdict-day"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "DoorFrame",
+     "Orchard",
+     "Taproot",
+     "VerdictDay"
+    ]
+   }
+  },
+  {
+   "slug": "crude-oil-sensex-nifty",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "launch"
+    ],
+    "background": [
+     "sea-chart"
+    ],
+    "caption_style": [
+     "caption-ais"
+    ],
+    "signature": [
+     "HormuzStrait"
+    ],
+    "novelty": [
+     "hormuz-strait",
+     "caption-ais",
+     "sea-chart",
+     "scissors-slope"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "HormuzStrait",
+     "Scissors"
+    ]
+   }
+  },
+  {
+   "slug": "cxmt-broll",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [
+     "cameo",
+     "full"
+    ],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "cxmt-memory-shock",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "eternal-q2",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "paper"
+    ],
+    "background": [
+     "route-map"
+    ],
+    "caption_style": [
+     "caption-kot"
+    ],
+    "signature": [],
+    "novelty": [
+     "route-map",
+     "pin-drop",
+     "caption-kot",
+     "order-bill",
+     "wrong-way-rider",
+     "arriving-card"
+    ],
+    "broll_kinds": [
+     "cameo",
+     "full"
+    ],
+    "local_shots": [
+     "ArrivingCard",
+     "OrderBill",
+     "WrongWayRider"
+    ]
+   }
+  },
+  {
+   "slug": "fed-fomc-2027-schedule",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "launch"
+    ],
+    "background": [
+     "fed-night"
+    ],
+    "caption_style": [
+     "caption-leaf"
+    ],
+    "signature": [
+     "MeetingHall"
+    ],
+    "novelty": [
+     "fomc-hall",
+     "caption-leaf",
+     "fed-night",
+     "desk-calendar",
+     "outflow-river",
+     "vote-table",
+     "nifty-wire"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "DeskCalendar",
+     "MeetingHall",
+     "NiftyWire",
+     "OutflowRiver",
+     "VoteTable"
+    ]
+   }
+  },
+  {
+   "slug": "jio-ipo-camera",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "jio-ipo-mix",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "paper"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "jio-ipo-netflix",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "BidWeek",
+     "LotTicket",
+     "LotWall",
+     "MoveSplit",
+     "RecordTowers",
+     "Sliver"
+    ]
+   }
+  },
+  {
+   "slug": "jio-ipo-subtitle",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "jio-ipo",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [],
+    "background": [],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [],
+    "broll_kinds": [],
+    "local_shots": []
+   }
+  },
+  {
+   "slug": "polymarket-india",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [
+     "floodlit-haze"
+    ],
+    "caption_style": [
+     "caption-sodium"
+    ],
+    "signature": [
+     "FloodlitBowl"
+    ],
+    "novelty": [
+     "floodlit-bowl",
+     "caption-sodium",
+     "floodlit-haze",
+     "pocket-market",
+     "roller-shutters",
+     "service-tunnel",
+     "stands-poll",
+     "lone-stand",
+     "big-screen",
+     "walk-in"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "BigScreen",
+     "FloodlitBowl",
+     "LoneStand",
+     "PocketMarket",
+     "RollerShutters",
+     "ServiceTunnel",
+     "StandsPoll"
+    ]
+   }
+  },
+  {
+   "slug": "spacex-earnings",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "orbit-deck"
+    ],
+    "caption_style": [
+     "caption-telemetry"
+    ],
+    "signature": [],
+    "novelty": [
+     "orbit-deck",
+     "starlink-shells",
+     "caption-telemetry",
+     "caption-events",
+     "star-streak-handover",
+     "next-day-clock",
+     "go-no-go-poll",
+     "starlink-train"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "GoNoGo",
+     "NextDayClock",
+     "StarlinkTrain",
+     "Trajectory"
+    ]
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-open",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "launch"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterOpen"
+    ],
+    "novelty": [
+     "poster-open-bold"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterOpen"
+    ]
+   }
+  },
+  {
+   "slug": "sun-pharma-q2",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "sunFrame"
+    ],
+    "caption_style": [],
+    "signature": [
+     "SunGallery"
+    ],
+    "novelty": [
+     "sun-frame",
+     "sunsub",
+     "SunBills"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "SunBills",
+     "SunClock",
+     "SunDash",
+     "SunEnd",
+     "SunGallery",
+     "SunHold",
+     "SunMark",
+     "SunMontage",
+     "SunPile",
+     "SunProfit",
+     "SunStatement"
+    ]
+   }
+  },
+  {
+   "slug": "us-stocks-sol-open",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "paper"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterOpen"
+    ],
+    "novelty": [
+     "poster-open-editorial"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterOpen"
+    ]
+   }
+  },
+  {
+   "slug": "us-stocks-sol",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "solFrame"
+    ],
+    "caption_style": [],
+    "signature": [
+     "SolGallery"
+    ],
+    "novelty": [
+     "sol-frame",
+     "solsub",
+     "SolGallery"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "SolBadge",
+     "SolBook",
+     "SolClock",
+     "SolDoc",
+     "SolEnd",
+     "SolGallery",
+     "SolMark",
+     "SolMontage",
+     "SolOrder",
+     "SolRain",
+     "SolResult",
+     "SolRing",
+     "SolStatement"
+    ]
+   }
+  },
+  {
+   "slug": "varmora-granito-q2",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [
+     "glaze-floor"
+    ],
+    "caption_style": [
+     "caption-kiln"
+    ],
+    "signature": [
+     "RollerKiln"
+    ],
+    "novelty": [
+     "roller-kiln",
+     "caption-kiln",
+     "glaze-floor",
+     "tile-hook",
+     "sample-board",
+     "pallet-stack"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "PalletStack",
+     "RollerKiln",
+     "SampleBoard",
+     "TileHook"
+    ]
+   }
+  },
+  {
+   "slug": "vodafone-idea-q2",
+   "date": "2026-11-05",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [
+     "cell-coverage"
+    ],
+    "caption_style": [],
+    "signature": [],
+    "novelty": [
+     "speed-dial",
+     "signal-bars",
+     "cell-coverage",
+     "towerwaves",
+     "speed-result"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "AgrField",
+     "SignalBars",
+     "SpeedDial",
+     "SpeedResult"
+    ]
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "ember"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterHook"
+    ],
+    "novelty": [
+     "poster-hook-cinematic"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterHook"
+    ]
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-hook3",
+   "date": "2026-11-09",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [],
+    "caption_style": [
+     "caption-rx-line"
+    ],
+    "signature": [
+     "RxHook"
+    ],
+    "novelty": [
+     "rx-pip-poster",
+     "receipt-strike",
+     "matte-scan",
+     "caption-rx-line",
+     "lab-indigo-world"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "RxHook"
+    ]
+   }
+  },
+  {
+   "slug": "us-stocks-sol-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "paper"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterHook"
+    ],
+    "novelty": [
+     "poster-hook-editorial"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterHook"
+    ]
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "launch"
+    ],
+    "background": [],
+    "caption_style": [],
+    "signature": [
+     "PosterHook"
+    ],
+    "novelty": [
+     "poster-hook-bold"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "PosterHook"
+    ]
+   }
+  },
+  {
+   "slug": "us-stocks-3-risks",
+   "date": "2026-11-09",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "noir"
+    ],
+    "background": [
+     "spine-grid"
+    ],
+    "caption_style": [
+     "caption-keyword-box"
+    ],
+    "signature": [
+     "nifty-leap"
+    ],
+    "novelty": [
+     "chapter-spine-world",
+     "caption-keyword-box",
+     "spine-grid",
+     "readout-slot"
+    ],
+    "broll_kinds": [
+     "full"
+    ],
+    "local_shots": [
+     "RupeeSpine",
+     "UsMontage"
+    ]
+   }
+  },
+  {
+   "slug": "nvidia-huang-nasdaq-rebound",
+   "date": "2026-11-10",
+   "used": {
+    "hook_leader": [],
+    "hook_impact": [],
+    "hook_ground": [],
+    "hook_exit": [],
+    "theme": [
+     "launch"
+    ],
+    "background": [
+     "wall-night"
+    ],
+    "caption_style": [
+     "caption-quote-flash"
+    ],
+    "signature": [
+     "MarketWall"
+    ],
+    "novelty": [
+     "comet-splat-hook",
+     "slam-to-black",
+     "price-fall",
+     "green-burst",
+     "wall-pull-in",
+     "wall-night",
+     "market-wall",
+     "caption-quote-flash",
+     "shared-world-camera"
+    ],
+    "broll_kinds": [],
+    "local_shots": [
+     "GreenSlam",
+     "MarketWall",
+     "PriceDrop",
+     "RivalSnap",
+     "SplatHook",
+     "WallCase",
+     "WallCta",
+     "WallFund",
+     "WallRecap"
+    ]
+   }
+  },
+  {
+   "slug": "amd-google-epyc-rally__lithohook-rejected",
+   "date": "2026-11-10",
+   "used": {
+    "hook_leader": [
+     "travelling-light",
+     "wire-board"
+    ],
+    "hook_impact": [
+     "stamp"
+    ],
+    "hook_ground": [
+     "wire-board"
+    ],
+    "hook_exit": [
+     "flash-cut",
+     "whip",
+     "wire-board"
+    ],
+    "background": [
+     "circuit-board"
+    ],
+    "novelty": [],
+    "local_shots": [
+     "LithoHook",
+     "TpuPick"
+    ]
+   }
+  }
+ ]
+}

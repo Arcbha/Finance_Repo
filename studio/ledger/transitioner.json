@@ -1,0 +1,231 @@
+{
+ "agent": "transitioner",
+ "reels": [
+  {
+   "slug": "ai-credit-spreads",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn-open",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "bajaj-ireda-jfs-q2",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "crude-oil-sensex-nifty",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "cxmt-broll",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "cxmt-memory-shock",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "eternal-q2",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "fed-fomc-2027-schedule",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "jio-ipo-camera",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "jio-ipo-mix",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "jio-ipo-netflix",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "jio-ipo-subtitle",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "jio-ipo",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "polymarket-india",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "spacex-earnings",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-open",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "sun-pharma-q2",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "us-stocks-sol-open",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "us-stocks-sol",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "varmora-granito-q2",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "vodafone-idea-q2",
+   "date": "2026-11-05",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "alphabet-q3-cash-burn-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-hook3",
+   "date": "2026-11-09",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "us-stocks-sol-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "sun-pharma-q2-open-hook",
+   "date": "2026-11-09",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "us-stocks-3-risks",
+   "date": "2026-11-09",
+   "used": {
+    "handoff_curve": [
+     "ease-in"
+    ],
+    "hook_exit": []
+   }
+  },
+  {
+   "slug": "nvidia-huang-nasdaq-rebound",
+   "date": "2026-11-10",
+   "used": {
+    "handoff_curve": [],
+    "hook_exit": []
+   }
+  }
+ ]
+}
