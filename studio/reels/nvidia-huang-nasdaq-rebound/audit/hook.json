@@ -1,11 +1,19 @@
 {
  "pass": true,
  "fails": [],
- "company_on_screen_s": 0.4,
+ "company_on_screen_s": 0.5,
  "declared": [
+  {
+   "text": "NVIDIA",
+   "purpose": "company"
+  },
   {
    "text": "NVDA",
    "purpose": "company"
+  },
+  {
+   "text": "MONDAY",
+   "purpose": "context"
   },
   {
    "text": "−8.8%",
@@ -13,10 +21,6 @@
   },
   {
    "text": "DAY LOW",
-   "purpose": "context"
-  },
-  {
-   "text": "FRI → MON",
    "purpose": "context"
   },
   {
@@ -30,10 +34,6 @@
   {
    "text": "COMPOSITE",
    "purpose": "tension"
-  },
-  {
-   "text": "01 MONDAY",
-   "purpose": "context"
   }
  ],
  "window_s": 3.488

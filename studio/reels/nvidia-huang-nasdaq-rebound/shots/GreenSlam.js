@@ -1,6 +1,6 @@
 // @shot {"props": [], "anchors": ["in", "nasdaq", "rose"]}
-// GreenSlam — row 3, the pattern interrupt (T16, ≈ 3.5 s): on "The" the hook folds (whip, 0.30 s) into one small red
-// Nvidia chip; on "Nasdaq" a green field bursts out of the frame centre (whip circle, 0.34 s) as a giant ▲ slams down
+// GreenSlam — row 3, the pattern interrupt (T16, ≈ 3.5 s): on "The" it opens on the black SplatHook cut to (after the
+// slam's white flash) and one small red Nvidia chip pops in — the −8.8% slam, folded; on "Nasdaq" a green field bursts out of the frame centre (whip circle, 0.34 s) as a giant ▲ slams down
 // into place (heavy 0.34 s, scale 1.32 → 1 on its own softer curve, a 3-frame settle), six up-ticks flicker in around it
 // at uneven offsets (0.06 / 0.11 / 0.20 / 0.24 / 0.33 / 0.37 s), NASDAQ 100 and COMPOSITE chips snap in; on "rose" the ▲
 // lifts and the ticks follow at uneven delays — the red chip is the only red on screen. Chapter 01 opens on the rail.
