@@ -317,29 +317,52 @@
  ],
  "broll": [],
  "localShots": [
+  "FlapHook",
+  "GreenSlam",
   "MarketWall",
+  "PriceDrop",
+  "RivalSnap",
   "WallCase",
   "WallCta",
   "WallFund",
-  "WallLine",
-  "WallPoster",
-  "WallRecap",
-  "WallRivals"
+  "WallRecap"
  ],
  "localFiles": [
+  "FlapHook",
+  "GreenSlam",
   "MarketWall",
+  "PriceDrop",
+  "RivalSnap",
   "WallCase",
   "WallCta",
   "WallFund",
-  "WallLine",
-  "WallPoster",
   "WallRecap",
-  "WallRivals",
+  "kinetic",
   "quoteflash",
   "world"
  ],
  "background": "wall-night",
  "novelty": [
+  {
+   "id": "flap-board",
+   "kind": "shot",
+   "what": "kinetic split-flap quote board as the opening A-roll: the hero figure, Friday's price and the date are flap cells whose halves fold over on the word, so every count is a physical 2–3-frame flap burst (monotone, never a scramble); a pinned wordmark holds while tags, a ₹→$ coin and ▼ ticks snap round it"
+  },
+  {
+   "id": "price-fall",
+   "kind": "shot",
+   "what": "the price as an object with weight: Friday's close drops off its dashed level on 'fell' on an accelerating curve, counting down in its flaps to Monday's low while a red candle grows under it, then lands with a squash settle"
+  },
+  {
+   "id": "green-burst",
+   "kind": "transition",
+   "what": "pattern interrupt as a colour event: the hook folds into one red chip and a green field bursts from frame centre behind a giant ▲ that slams down; the red chip stays the only red"
+  },
+  {
+   "id": "wall-pull-in",
+   "kind": "transition",
+   "what": "kinetic type → A-roll world: the red tile lands where the figure stood, then the market wall's tiles are pulled in from the camera (scale 1.8 → 1, heavy, rippling out from the trio with hashed delays) and the green wave runs — the opener becomes the spine with no cut"
+  },
   {
    "id": "wall-night",
    "kind": "background",
@@ -348,17 +371,12 @@
   {
    "id": "market-wall",
    "kind": "shot",
-   "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; pull-back reveal, notch drops on 'sold', the tile falls out of its row on 'can't'"
+   "what": "signature: one red tile in a wall of green — the stock against its market as a heatmap you stand in front of; the wall is pulled in around the red tile at the end of the kinetic opening, the notch drops on 'sold', the tile falls out of its row on 'can't'"
   },
   {
    "id": "caption-quote-flash",
    "kind": "caption",
    "what": "headline subtitle whose key words land in a quote cell that flashes green/red/blue like a terminal price update and settles to a hairline box with corner handles and an up/down tick"
-  },
-  {
-   "id": "tile-unfold",
-   "kind": "transition",
-   "what": "the host tile unfolds into its own price panel (heavy curve, red skin → dark glass) and folds back into its slot on the next chapter"
   },
   {
    "id": "shared-world-camera",
@@ -370,7 +388,7 @@
  "camera": "v2",
  "shots": [
   {
-   "type": "WallPoster",
+   "type": "FlapHook",
    "in": null,
    "props": {
     "low": {
@@ -394,27 +412,45 @@
    },
    "at": {
     "in": 0.0,
+    "nvidia": 1.061,
+    "india": 1.844,
+    "monday": 2.355,
     "hurt": 2.813
    }
   },
   {
-   "type": "MarketWall",
+   "type": "GreenSlam",
    "in": null,
    "props": {
-    "mode": "reveal",
     "aroll": true,
     "kinetic": true
    },
    "at": {
     "in": 3.488,
-    "a": 3.747,
-    "b": 4.205
+    "nasdaq": 3.747,
+    "rose": 4.205
    }
   },
   {
-   "type": "WallLine",
+   "type": "PriceDrop",
    "in": null,
    "props": {
+    "low": {
+     "value": 170.24,
+     "display": "$170",
+     "sources": [
+      "Nasdaq.com NVDA info, 11:38 AM ET 9 Nov 2026",
+      "Yahoo Finance NVDA chart meta, 11:37 AM ET 9 Nov 2026"
+     ]
+    },
+    "prev": {
+     "value": 186.64,
+     "display": "$186.64",
+     "sources": [
+      "Nasdaq.com NVDA historical 11/06/2026",
+      "Yahoo Finance NVDA chart 2026-11-06"
+     ]
+    },
     "aroll": true,
     "kinetic": true,
     "explain": true
@@ -429,7 +465,7 @@
    }
   },
   {
-   "type": "WallRivals",
+   "type": "RivalSnap",
    "in": null,
    "props": {
     "aroll": true,
