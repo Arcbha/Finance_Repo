@@ -1,12 +1,15 @@
 ---
 description: Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. Voice comes later with "/reel <slug> voice".
-argument-hint: <slug> [voice]
+argument-hint: <slug> [full|voice]
 ---
 Studio reel **$1** (HTML engine; spec `golden/MOTION-SYSTEM.md`). You orchestrate: you run the agents and engine commands, and show the editor only what the gates need. Never write the script, the shot list or the critique yourself.
 
 Folder: `studio/reels/$1/`. Input: `news/inbox/$1/` (screenshots + `meta.json`). If it is missing, say so in one line and stop.
 
 Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`) runs later, once the visuals are signed off.
+
+## Section-first (editor, 2026-11-10: "Now we will work on the opening visual hook and the second frames that will come after it … Don't render the whole videos.")
+The visual mode builds and reviews the reel **section by section**. Section 1 = the HOOK (0–~3.5 s) + the SECOND FRAMES (to ~9 s; the storyteller marks the exact rows and end time in notes.md). Only section 1 is built to publish quality and rendered, with `render.py $1 final --allow-estimate --until <section end>`. Later sections follow only after the editor signs section 1 off — `/reel $1 full` builds and renders the rest. The hook must reach the league of the hook references (PLAYBOOK hook rules, references/cards tagged `hook`), with a move set different from the previous reel's hook.
 
 ## Visual mode — work out the stage from the files, then continue
 
@@ -31,7 +34,7 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 
 **C — shot list.** Run the **director** agent: "Phase B (visual) for $1" (assets.json + fetch first, then the shot list from the storyteller's AV table). It must end with a ✓ from `python3 engine/compile.py $1`. Script problems the critic finds go to the **storyteller**, visual ones to the director.
 
-**D — build.** Run the **builder** agent: "build $1 (visual preview)". It runs stills → `render.py $1 final --allow-estimate` → style audit. Every frame is stamped PREVIEW · ESTIMATED TIMING.
+**D — build.** Run the **builder** agent: "build $1 (visual preview, section 1 until <end> s)". It runs stills → `render.py $1 final --allow-estimate --until <end>` (section 1 only; the full render only in `full` mode) → `hook_check` + the pacing and transition checks on the section. The full style audit needs the full render, so it runs in `full` mode. Every frame is stamped PREVIEW · ESTIMATED TIMING.
 
 **E — critique loop (max 2).** Run three judges in parallel (one message, three Agent calls): the **critic** ("critique $1, loop <n>"), the **pacer** ("check $1, loop <n>") and the **transitioner** ("check $1, loop <n>").
 - All three PASS → F.
