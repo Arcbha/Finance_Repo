@@ -18,7 +18,7 @@ E.shot('TornPick', ctx => {
   const { at, cam } = ctx, { P, lerp, css } = E, BN = E.bone, C = BN.C, c = BN.c, H = BN.H;
   const T = at.in, N = ctx.next ? ctx.next.at.in : T + 5.2;
   const tG = at.google, tMk = at.makes, tOwn = at.own, tAi = at.ai, tCh = at.chips, tBut = at.but, tSt = at.still, tPk = at.picked, tAm = at.amd;
-  const FL0 = T, FL1 = T + .46, NAVY = FL1 - .06;                     // the ink soak
+  const FL0 = T, FL1 = T + .46, NAVY = FL1 - .02;                     // the ink soak
   const TEAR = tBut - .095, PART = tBut;                               // the tear opens, then the halves part
   const anton = (fs, extra = '') => `font-family:Anton,Inter,sans-serif;font-size:${fs}px;line-height:1;white-space:pre;${extra}`;
   // geometry (screen px)
@@ -27,7 +27,7 @@ E.shot('TornPick', ctx => {
   const K = { x0: 110, y0: 870, w: 320 }, DIE = 64;                    // the TPU package
   const BF = 200, BXL = 79, BTOP = 330, BCR = BTOP + .494 * BF;        // BUT
   const PF = 220, PXL = 79, PTOP = 548;                                // PICKED
-  const LG = { x: 500, y: 987, w: 370 }; LG.h = LG.w * 190.803 / 800;  // AMD mark
+  const LG = { x: 90, y: 806, w: 370 }; LG.h = LG.w * 190.803 / 800;  // AMD mark
   // the tear: a jagged line across the sheet between the strip (ends 776) and the chip (pins from 848)
   const tear = []; for (let i = 0; i <= 44; i++) { const x = -40 + i * 1160 / 44; tear.push([x, 838 - 36 * (x + 40) / 1160 + (H(i * 2.7) - .5) * 18 + (i % 3 ? 0 : (H(i * 9.1) - .5) * 14)]) }
   const poly = pts => `polygon(${pts.map(q => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(',')})`;
@@ -48,6 +48,7 @@ E.shot('TornPick', ctx => {
     for (let r = 0; r < 4; r++) for (let q = 0; q < 4; q++) s += `<rect class="core" x="${d0 + q * 48}" y="${d1 + r * 48}" width="38" height="38" rx="3" fill="${coreCol}"/>`;
     return s + `</svg>`;
   };
+  const MV = { x: 400, y: 130 };                                       // on "still" the inked chip travels to the lower right
   const boxRect = (x0, y0, x1, y1) => ({ x0, y0, x1, y1 });
   const CHIPBOX = boxRect(K.x0 - 46, K.y0 - 46, K.x0 + K.w + 46, K.y0 + K.w + 46), LOGOBOX = boxRect(LG.x - 22, LG.y - 22, LG.x + LG.w + 22, LG.y + LG.h + 22);
 
@@ -70,8 +71,8 @@ E.shot('TornPick', ctx => {
     win: [T, N + .45],
     keys: [[T, 478, 860, 1.0], [N, 478, 860, 1.0]],
     fast: [[PART, PART + .3]],
-    events: [T, T + .2, NAVY, tG, tG + .2, 5.44, tMk, tMk + .13, tMk + .29, 6.02, tOwn, tAi, tCh, tCh + .12, tCh + .3, tCh + .42, TEAR, tBut, tBut + .16,
-      tBut + .36, tSt, tSt + .2, tPk, tPk + .18, tAm, tAm + .18, tAm + .36, tAm + .56, 9.62],
+    events: [T, T + .08, NAVY, tG, tG + .07, 5.50, tMk, tMk + .06, tMk + .33, tOwn, tAi, tCh, tCh + .08, tCh + .42, TEAR, tBut, tBut + .07,
+      tBut + .36, tSt, tSt + .24, tPk, tPk + .07, tAm, tAm + .07, tAm + .30, tAm + .36, tAm + .62],   // a breath after PICKED (.39 s)
     build() {
       root = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>`);
       // ---- the bone sheet beneath (AMD's sheet)
@@ -82,9 +83,10 @@ E.shot('TornPick', ctx => {
       picked = E.el(`<div class="abs" data-asset="picked-type" style="left:${PXL}px;top:${PTOP}px;${anton(PF)};color:${C.ink};filter:url(#bn-ink);transform-origin:0 50%;opacity:0">PICKED</div>`);
       logo = E.el(`<div class="abs" data-asset="logo-amd" style="left:${LG.x}px;top:${LG.y}px;width:${LG.w}px;height:${LG.h.toFixed(1)}px;transform-origin:50% 100%;opacity:0"><svg viewBox="0 0 800 190.803" width="${LG.w}" height="${LG.h.toFixed(1)}"><path fill="${C.red}" d="M187.888 178.122H143.52l-13.573-32.738H56.003l-12.366 32.738H0L66.667 12.776h47.761zM91.155 52.286L66.912 116.53h50.913zm257.901-39.51h35.88v165.346h-41.219V74.842l-44.608 51.877h-6.301l-44.605-51.877V178.12h-41.219V12.776h35.88l53.092 61.336zm140.319 0c60.364 0 91.391 37.573 91.391 82.909 0 47.517-30.058 82.437-96 82.437h-68.369V12.776zm-31.762 135.041h26.906c41.457 0 53.823-28.129 53.823-52.377 0-28.368-15.276-52.363-54.308-52.363h-26.422v104.74zm205.156-95.836L610.797 0H800v189.21l-51.972-51.975V51.981zm-.061 10.416L609.2 115.903v74.899h74.889l53.505-53.506h-74.886z"/></svg></div>`);
       bbox = E.el(svgBox(C.cobalt, 'spec-box'));
-      tag = E.el(`<div class="abs" data-asset="tpu-tag" style="left:${K.x0 - 22}px;top:${K.y0 + K.w + 40}px;height:40px;overflow:hidden"><div class="in" style="font-family:Inter,sans-serif;font-size:28px;line-height:40px;font-weight:650;letter-spacing:.12em;color:${C.ink};white-space:pre">GOOGLE CLOUD TPU 8tx</div></div>`);
-      lead = E.el(`<svg class="abs" data-asset="dim-line" width="1080" height="1920" style="left:0;top:0;overflow:visible"><path d="M ${LG.x + LG.w / 2} ${LG.y + LG.h + 30} V ${K.y0 + K.w / 2 + 120} H ${K.x0 + K.w + 34}" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-dasharray="560" stroke-dashoffset="560"/>
-          <path class="ah" d="M ${K.x0 + K.w + 48} ${K.y0 + K.w / 2 + 111} L ${K.x0 + K.w + 32} ${K.y0 + K.w / 2 + 120} L ${K.x0 + K.w + 48} ${K.y0 + K.w / 2 + 129}" fill="none" stroke="${C.ink}" stroke-width="2.2" opacity="0"/></svg>`);
+      tag = E.el(`<div class="abs" data-asset="tpu-tag" style="left:${K.x0 + MV.x - 22}px;top:${K.y0 + MV.y + K.w + 40}px;height:40px;overflow:hidden"><div class="in" style="font-family:Inter,sans-serif;font-size:28px;line-height:40px;font-weight:650;letter-spacing:.12em;color:${C.ink};white-space:pre">GOOGLE CLOUD TPU 8tx</div></div>`);
+      const LX = K.x0 + MV.x + K.w / 2, LY0 = LG.y + LG.h / 2, LTOP = K.y0 + MV.y - 36;   // leader: AMD mark → right → down to the chip
+      lead = E.el(`<svg class="abs" data-asset="dim-line" width="1080" height="1920" style="left:0;top:0;overflow:visible"><path d="M ${LG.x + LG.w + 26} ${LY0} H ${LX} V ${LTOP}" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-dasharray="320" stroke-dashoffset="320"/>
+          <path class="ah" d="M ${LX - 9} ${LTOP - 16} L ${LX} ${LTOP} L ${LX + 9} ${LTOP - 16}" fill="none" stroke="${C.ink}" stroke-width="2.2" opacity="0"/></svg>`);
       bone.append(ichip, but0, but1, picked, logo, bbox, tag, lead);
       // ---- the navy sheet: two halves that will tear apart
       const navyBg = BN.paperBg('navy');
@@ -108,10 +110,10 @@ E.shot('TornPick', ctx => {
       // bone hairline grid on the navy sheet (one copy per half, clipped with it)
       const gridHtml = (id) => { let s = `<svg class="abs" ${id ? `data-asset="${id}"` : ''} width="1080" height="1920" style="left:0;top:0">`; for (let k = 0; k < 10; k++) s += `<line x1="${76 + 116 * k}" y1="0" x2="${76 + 116 * k}" y2="1920"/>`; for (let k = -4; k < 13; k++) s += `<line x1="0" y1="${472 + 116 * k}" x2="1080" y2="${472 + 116 * k}"/>`; return E.el(s + `</svg>`) };
       const g1 = gridHtml('spec-grid'), g2 = gridHtml('');
-      ngrid = [g1, g2].flatMap(g => [...g.querySelectorAll('line')]).map((l, i) => { css(l, { stroke: 'rgba(239,232,216,.085)', strokeWidth: '1.5px', strokeDasharray: '1920', strokeDashoffset: '1920' }); return { l, t0: 5.36 + .34 * H(i * 2.3) } });
+      ngrid = [g1, g2].flatMap(g => [...g.querySelectorAll('line')]).map((l, i) => { css(l, { stroke: 'rgba(239,232,216,.085)', strokeWidth: '1.5px', strokeDasharray: '1920', strokeDashoffset: '1920' }); return { l, t0: 5.50 + .3 * H(i * 2.3) } });
       ncross = [[K.x0, K.y0], [K.x0 + K.w, K.y0 + K.w], [K.x0 + K.w, K.y0]].map(([x, y], i) => ({
         el: E.el(`<svg class="abs" data-asset="reg-cross" width="60" height="60" style="left:${x - 30}px;top:${y - 30}px;overflow:visible;opacity:0"><circle cx="30" cy="30" r="13" fill="none" stroke="${C.g1}" stroke-width="2.2"/><line x1="0" y1="30" x2="60" y2="30" stroke="${C.g1}" stroke-width="2.2"/><line x1="30" y1="0" x2="30" y2="60" stroke="${C.g1}" stroke-width="2.2"/></svg>`),
-        t0: tMk + [0, .13, .29][i] }));
+        t0: tMk + [0, .06, .33][i] }));
       nchip = E.el(chipSvg(C.g1, 'rgba(239,232,216,.30)', 'tpu-cores'));
       nbox = E.el(svgBox(C.g1, 'spec-box'));
       topS.append(g1, gTop, gBot, ...strip.map(s => s.el));
@@ -174,15 +176,17 @@ E.shot('TornPick', ctx => {
       const lk = c.expo(P(t, tAm - .02, tAm + .22));
       css(logo, { opacity: t >= tAm - .02 ? 1 : 0, transform: `rotateX(${(-84 * (1 - lk)).toFixed(2)}deg)` });
       // spec-box: closes round the inked chip on "still", then jumps onto the AMD mark
-      const b0 = c.land(P(t, tSt, tSt + .24)), jump = c.land(P(t, tAm + .18, tAm + .5));
-      const B0 = { x0: lerp(CHIPBOX.x0 - 40, CHIPBOX.x0, b0), y0: lerp(CHIPBOX.y0 - 40, CHIPBOX.y0, b0), x1: lerp(CHIPBOX.x1 + 40, CHIPBOX.x1, b0), y1: lerp(CHIPBOX.y1 + 40, CHIPBOX.y1, b0) };
+      const b0 = c.land(P(t, tSt, tSt + .24)), mv = c.heavy(P(t, tSt, tSt + .46)), jump = c.land(P(t, tAm + .30, tAm + .62));
+      ichip.style.transform = `translate(${(MV.x * mv).toFixed(1)}px,${(MV.y * mv).toFixed(1)}px)`;
+      const ox = MV.x * mv, oy = MV.y * mv;
+      const B0 = { x0: lerp(CHIPBOX.x0 - 40, CHIPBOX.x0, b0) + ox, y0: lerp(CHIPBOX.y0 - 40, CHIPBOX.y0, b0) + oy, x1: lerp(CHIPBOX.x1 + 40, CHIPBOX.x1, b0) + ox, y1: lerp(CHIPBOX.y1 + 40, CHIPBOX.y1, b0) + oy };
       const BB = { x0: lerp(B0.x0, LOGOBOX.x0, jump), y0: lerp(B0.y0, LOGOBOX.y0, jump), x1: lerp(B0.x1, LOGOBOX.x1, jump), y1: lerp(B0.y1, LOGOBOX.y1, jump) };
       bbox.style.opacity = c.fade(P(t, tSt, tSt + .12)).toFixed(3); placeBox(bbox, BB);
       const tk = c.slide(P(t, tAm + .36, tAm + .58));
       tag.querySelector('.in').style.transform = `translateY(${(40 * (1 - tk)).toFixed(1)}px)`;
-      const dl = c.quint(P(t, tAm + .56, tAm + .9));
-      lead.querySelector('path').style.strokeDashoffset = (560 * (1 - dl)).toFixed(1);
-      lead.querySelector('.ah').style.opacity = c.fade(P(t, tAm + .84, tAm + .94)).toFixed(3);
+      const dl = c.quint(P(t, tAm + .62, tAm + .95));
+      lead.querySelector('path').style.strokeDashoffset = (320 * (1 - dl)).toFixed(1);
+      lead.querySelector('.ah').style.opacity = c.fade(P(t, tAm + .9, tAm + 1.0)).toFixed(3);
     },
   };
 });

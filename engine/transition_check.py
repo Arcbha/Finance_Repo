@@ -90,9 +90,12 @@ def gates(r, s):
     curves = lib.get("curves") or []
     if len(lib.get("refs", [])) >= 3 and curves:
         ho = [m for m in r["moves"] if m["kind"] == "hand-off" and m.get("bez")]
+        what = "hand-offs"
+        if not ho:      # a section render (hook + second frames) often has no scene hand-off: judge its entrances instead (E-030)
+            ho, what = [m for m in r["moves"] if m["kind"] == "entrance" and m.get("bez")], "entrances (no hand-off in this window)"
         ok_ = [m for m in ho if any(ml.curve_distance(m["bez"], c["bez"]) <= G["match_dist"] and c["dur"][0] * 0.8 <= m["dur"] <= c["dur"][1] * 1.25 for c in curves)]
         share = len(ok_) / max(1, len(ho))
-        add("Library match", share >= G["match_share_min"], f"{len(ok_)}/{len(ho)} hand-offs match a learned curve", f"≥ {int(G['match_share_min'] * 100)}% (studio/TRANSITIONS.md)")
+        add("Library match", share >= G["match_share_min"], f"{len(ok_)}/{len(ho)} {what} match a learned curve", f"≥ {int(G['match_share_min'] * 100)}% (studio/TRANSITIONS.md)")
     else:
         rows.append((True, f"· Library match · {len(lib.get('refs', []))} reference(s) learned — needs 3 (share reels tagged transitions, then /study)"))
     return rows

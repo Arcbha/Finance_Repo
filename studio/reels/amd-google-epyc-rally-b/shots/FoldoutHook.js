@@ -28,9 +28,9 @@ E.shot('FoldoutHook', ctx => {
   // ---- timing on the spoken words
   const tA = at.amd, tY = at.your, tNQ = at.nasdaq, tF = at.fund, tIt = at.it, tJ = at.jumped, tTh = at.thirteen, tPc = at.percent;
   const SH = Math.round((tJ - .03) * 30) / 30, FIG = tTh - .06, TENT = tTh + .21;
-  const RC = [.42, .53, .66, .74];                                    // registration crosses (gaps .11 .13 .08)
-  const T100 = tNQ + .18, BOX = tF + .015;
-  const CT = [.10, .21, .30, .37, .42, .46].map(x => tIt + x);        // the box tightens: gaps .11 .09 .07 .05 .04
+  const RC = [.42, .70, .76, .80];                                    // registration crosses (a short run after a breath)
+  const T100 = tNQ + .34, BOX = tF + .015;
+  const CT = [.22, .31, .38, .43].map(x => tIt + x);                  // the box tightens: gaps .09 .07 .05, then the peak
 
   // ---- the 3D set (design px = the frontal sheet; the page tilts about y = YA)
   const PERS = 1700, OX = 540, OY = 820, YA = 1150, GUT = -400, CREASE = 658, PL = -1000, PW = 3080;
@@ -68,8 +68,8 @@ E.shot('FoldoutHook', ctx => {
     win: [T, N + .55],
     keys: [[T, 478, 860, 1.0], [N, 478, 860, 1.0]],                     // the stage holds; the paper set has its own camera
     fast: [[T, T + .16], [SH, SH + .14]],
-    events: [T, .12, .22, .30, tA, RC[0], tA + .14, RC[1], .58, RC[2], RC[3], .86, tY, tY + .1, 1.12, tNQ, 1.42, T100, 1.6, tF, BOX + .1, 1.97,
-      2.12, tIt, ...CT, SH, tJ, tJ + .1, tJ + .26, 3.24, FIG, tTh + .1, TENT, 3.86, tPc, 4.28, 4.5],
+    events: [T, .07, .30, tA, ...RC, tY, tY + .076, tNQ, tNQ + .08, T100, tF, BOX + .07, BOX + .24, tIt, ...CT, SH, tJ, tJ + .12,
+      FIG, tTh, TENT, tPc],                                             // breaths after +13.3% (.38, .55 s) are the read
     build() {
       document.fonts.load(`400 ${AF}px Anton`);
       root = E.el(`<div class="abs" data-asset="desk" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 40% 40%,#D2BC93,#A88E62 100%)"></div>`);
@@ -163,7 +163,7 @@ E.shot('FoldoutHook', ctx => {
       // hairline grid out of the crease
       gridLines.forEach(g => { g.l.style.strokeDashoffset = (g.len * (1 - c.quint(P(t, g.t0, g.t0 + g.d)))).toFixed(1) });
       // registration crosses tick in, then become the box corners
-      const ins = CT.reduce((s, ct) => s + 4 * c.land(P(t, ct, ct + .05)), 0);
+      const ins = CT.reduce((s, ct) => s + 5 * c.land(P(t, ct, ct + .05)), 0);
       const rel = t < SH ? 0 : -30 * c.expo(P(t, SH, SH + .2)) + 22 * c.ease(P(t, SH + .2, SH + .7));
       const b = ins + rel, bx0 = BX0 + b, bx1 = BX1 - b, by0 = BY0 + b, by1 = BY1 - b, cr = [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1]];
       crosses.forEach((el, i) => {
@@ -178,7 +178,7 @@ E.shot('FoldoutHook', ctx => {
         l.style.opacity = dk > 0 ? boxO : 0;
       });
       boxSvg.style.top = `${QY(0)}px`;
-      handles.forEach((h, i) => { const k = c.land(P(t, BOX + .12, BOX + .3)); css(h, { left: `${PX(cr[i][0]) - 8}px`, top: `${QY(cr[i][1]) - 8}px`, opacity: (k * boxO).toFixed(3), transform: `scale(${lerp(.2, 1, k).toFixed(3)})` }) });
+      handles.forEach((h, i) => { const k = c.land(P(t, BOX + .24, BOX + .42)); css(h, { left: `${PX(cr[i][0]) - 8}px`, top: `${QY(cr[i][1]) - 8}px`, opacity: (k * boxO).toFixed(3), transform: `scale(${lerp(.2, 1, k).toFixed(3)})` }) });
       // YOUR opens from a vertical crease
       const yk = c.expo(P(t, tY - .02, tY + .16)), yo = t >= tY - .03 ? 1 : 0;
       css(yL, { opacity: yo }); css(yFlap, { opacity: yo, transform: `rotateY(${(-178 * (1 - yk)).toFixed(2)}deg)` });
@@ -189,7 +189,7 @@ E.shot('FoldoutHook', ctx => {
       });
       // JUMPED: die-cut lines on "just", stands up on "jumped", cobalt wicks up, dries to ink on "thirteen"
       const phJ = PHI * E.eBack(P(t, SH, SH + .26)), riseJ = Math.sin(phJ * Math.PI / 180);
-      css(jcut, { opacity: (c.fade(P(t, tIt + .2, tIt + .32)) * (1 - P(phJ, 0, 12))).toFixed(3) });
+      css(jcut, { opacity: (c.fade(P(t, tIt + .22, tIt + .32)) * (1 - P(phJ, 0, 12))).toFixed(3) });
       css(jhole, { opacity: P(phJ, 0, 14).toFixed(3) });
       const skew = -18 + 7 * c.ease(P(t, 3.3, 4.9));
       css(jshadow, { opacity: (riseJ > .01 ? 1 : 0), transform: `skewX(${skew.toFixed(2)}deg) scaleY(${(.58 * riseJ).toFixed(4)})` });
