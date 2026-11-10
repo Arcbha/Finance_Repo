@@ -20,5 +20,108 @@
   "palette pills",
   "pastel gradient flip",
   "dark to pastel cut"
- ]
+ ],
+ "_families": {
+  "_doc": "Move families: different words, same idea. hook_check maps each declared opener move to these families; a hook may not reuse a family any registered hook (studio/hook-registry.json) or hook reference already used in that slot.",
+  "travelling-light": [
+   "dot",
+   "particle",
+   "comet",
+   "pulse",
+   "spark",
+   "orb",
+   "bead",
+   "signal",
+   "light point",
+   "firefly",
+   "tracer",
+   "cursor"
+  ],
+  "splat-spray": [
+   "splat",
+   "splash",
+   "spray",
+   "drip",
+   "ink burst",
+   "paint"
+  ],
+  "zoom-slam": [
+   "slam",
+   "zoom through",
+   "punch in",
+   "crash zoom"
+  ],
+  "flash-cut": [
+   "white flash",
+   "flash frame",
+   "flash to black",
+   "flash"
+  ],
+  "wire-board": [
+   "circuit",
+   "pcb",
+   "trace",
+   "wire",
+   "board"
+  ],
+  "dot-ground": [
+   "halftone",
+   "dot-matrix",
+   "dot matrix",
+   "dot grid",
+   "dotted"
+  ],
+  "letter-build": [
+   "letter by letter",
+   "letter-by-letter",
+   "typewriter",
+   "per letter",
+   "printed",
+   "exposure"
+  ],
+  "squash-exit": [
+   "squash",
+   "collapse to a line",
+   "line exit"
+  ],
+  "flip-board": [
+   "split-flap",
+   "flap",
+   "flip board"
+  ],
+  "tile-wall": [
+   "tile",
+   "heatmap wall",
+   "grid of tiles"
+  ],
+  "stamp": [
+   "stamp",
+   "stamped"
+  ],
+  "whip": [
+   "whip"
+  ],
+  "glass": [
+   "glass",
+   "frosted",
+   "refract"
+  ],
+  "shatter": [
+   "shatter",
+   "fracture",
+   "crack"
+  ],
+  "light-sweep": [
+   "light sweep",
+   "raking light",
+   "lens flare",
+   "light leak"
+  ],
+  "launch": [
+   "launch",
+   "stretch",
+   "rocket",
+   "streaks up"
+  ]
+ }
 }
