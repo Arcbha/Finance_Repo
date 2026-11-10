@@ -1,9 +1,9 @@
 {
- "slug": "amd-google-epyc-rally-a",
+ "slug": "amd-google-epyc-rally",
  "theme": "ember",
- "background": "furnace-hall",
+ "background": "gallery-pool",
  "camera": "v2",
- "signature": "CrucibleHook",
+ "signature": "GlassPick",
  "captions": {
   "style": "play",
   "rhythm": "even",
@@ -15,12 +15,12 @@
    0.018
   ],
   "rotation": [
-   "caption-ingot"
+   "lit-glass"
   ]
  },
  "shots": [
   {
-   "type": "CrucibleHook",
+   "type": "VitrineHook",
    "props": {
     "fig": "figures:amd_mon_close_pct",
     "aroll": true,
@@ -39,13 +39,13 @@
    }
   },
   {
-   "type": "SocketPick",
+   "type": "GlassPick",
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "anchors": {
-    "in": "word:Google-0.42",
+    "in": "word:Google-0.39",
     "google": "word:Google",
     "makes": "word:makes",
     "own": "word:own",
@@ -126,46 +126,75 @@
    }
   ],
   "moves": {
-   "leader": "macro snap: frame 0 is an extreme close on the white-hot inside of the M and snaps out to the whole AMD slab; after that heat is the only leader, each word ignites from dark iron to white and cools to cream as it is spoken, nothing travels to it",
-   "impact": "JUMPED stands up out of a molten pool toward the lens while its true 3D depth extrudes from 0 to 18 layers in 0.12 s, white-hot; the AMD ingot is thrown up to the top right glowing amber",
-   "ground": "furnace hall: raven-black, one amber heat-bloom rising from the bottom edge with wavering heat columns and slow smoke; a crucible on the casting floor whose wall is a ring of letters, NASDAQ 100 FUND, in perspective around a molten pool",
-   "exit": "glyph mask: the + of +13.3% scales open in ln-space until it fills the frame, a powder-blue edge round it, and inside the glyph is Google's cold world",
-   "type": "Anton cast as metal with true 3D extrusion (z-stacked depth), cream faces, the stake word white-hot amber; entries carry smear ghosts; the figure flat with hard-stepped depth",
-   "layout": "a zigzag in perspective, never the centred stack: before the peak a ring of type around AMD with YOUR hanging top left; after it the hot AMD ingot top right, JUMPED leaning back from a near left edge, +13.3% right-aligned lower right with its tag"
-  },
-  "design_language": "kinetic-type"
+   "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
+   "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
+   "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
+   "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
+   "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive EUV violet with a chromatic split and heat shimmer, warm-white etched labels",
+   "layout": "an L, never the centred stack: after the burst AMD swings 90° and hangs as a vertical banner spine on the left, JUMPED and the MONDAY CLOSE tag sit in the right column, +13.3% is the full-width base"
+  }
  },
  "novelty": [
   {
-   "id": "crucible-ring",
+   "id": "vitrine-burst",
    "kind": "shot",
-   "what": "kinetic-type hook: the fund is a crucible on a foundry floor whose wall is a ring of 3D letters (NASDAQ 100 FUND) round a molten pool; AMD stands in it; the words ignite from dark iron as spoken; JUMPED stands up out of the pool toward the lens"
+   "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
   },
   {
-   "id": "true-extrusion",
+   "id": "lamp-lit-type",
    "kind": "shot",
-   "what": "Anton set with real 3D depth: 8-18 z-stacked layers in a preserve-3d root, the depth itself animates (extrudes 0 -> 1 on the impact) and parallaxes with the camera"
+   "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
   },
   {
-   "id": "plus-door",
+   "id": "shard-wipe",
    "kind": "transition",
-   "what": "the figure's + glyph is a door: it scales open in ln-space (0.36 s) with a powder-blue edge while the hook scales into it, and the next scene is inside the glyph"
+   "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
   },
   {
-   "id": "socket-press",
+   "id": "vitrine-reform",
    "kind": "shot",
-   "what": "second frames: Google's TPU slab and an empty CPU socket stand up facing each other; the AMD ingot from the hook is pressed into the socket and its heat reaches the edge of Google's chip"
+   "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
   },
   {
-   "id": "furnace-hall",
+   "id": "gallery-pool",
    "kind": "background",
-   "what": "raven-black furnace hall: an amber heat-bloom from the bottom edge whose height follows the story's heat, wavering heat columns, slow warm smoke, a cold powder-blue rim only on Google's side"
+   "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
   },
   {
-   "id": "caption-ingot",
+   "id": "caption-lit-glass",
    "kind": "caption",
-   "what": "headline subtitle whose words arrive white-hot and cool to cream over 0.4 s with a short lateral smear; the key word stays hot amber, seated on a dark iron bar cast under it"
+   "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
+  },
+  {
+   "id": "heat-shimmer-impact",
+   "kind": "shot",
+   "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
   }
  ],
- "motionRef": []
+ "motionRef": [
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    6.07,
+    6.7
+   ],
+   "reel": [
+    1.32,
+    1.67
+   ],
+   "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
+  },
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    4.57,
+    5.3
+   ],
+   "reel": [
+    3.5,
+    4.8
+   ],
+   "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
+  }
+ ]
 }

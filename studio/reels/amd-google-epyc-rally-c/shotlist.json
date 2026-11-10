@@ -1,26 +1,26 @@
 {
- "slug": "amd-google-epyc-rally-c",
- "theme": "noir",
- "background": "petrol-fog",
+ "slug": "amd-google-epyc-rally",
+ "theme": "ember",
+ "background": "gallery-pool",
  "camera": "v2",
- "signature": "PickBelt",
+ "signature": "GlassPick",
  "captions": {
   "style": "play",
   "rhythm": "even",
   "camera": "phrase",
   "levels": [
    0.0,
-   0.0,
-   0.0,
-   0.0
+   0.006,
+   0.012,
+   0.018
   ],
   "rotation": [
-   "rail-label"
+   "lit-glass"
   ]
  },
  "shots": [
   {
-   "type": "BeltHook",
+   "type": "VitrineHook",
    "props": {
     "fig": "figures:amd_mon_close_pct",
     "aroll": true,
@@ -39,7 +39,7 @@
    }
   },
   {
-   "type": "PickBelt",
+   "type": "GlassPick",
    "props": {
     "aroll": true,
     "kinetic": true
@@ -101,11 +101,7 @@
     "purpose": "tension"
    },
    {
-    "text": "NASDAQ",
-    "purpose": "context"
-   },
-   {
-    "text": "100",
+    "text": "NASDAQ 100",
     "purpose": "context"
    },
    {
@@ -127,78 +123,78 @@
    {
     "text": "GOOGLE",
     "purpose": "payoff"
-   },
-   {
-    "text": "OWN",
-    "purpose": "tension"
-   },
-   {
-    "text": "AI",
-    "purpose": "context"
-   },
-   {
-    "text": "CHIPS",
-    "purpose": "context"
-   },
-   {
-    "text": "BUT",
-    "purpose": "tension"
-   },
-   {
-    "text": "PICKED",
-    "purpose": "payoff"
-   },
-   {
-    "text": "GOOGLE CLOUD TPU 8tx",
-    "purpose": "context"
    }
   ],
   "moves": {
-   "leader": "the fund is a conveyor belt of chip packages: a lateral slide brings the AMD package in under the giant word, and each word rides in as a sticker prop on the package or on the belt rail",
-   "impact": "chiplet collage: on 'jumped' the AMD package leaps off the belt and its chiplets erupt as an image burst of die cards in 2-frame steps, while JUMPED springs whole out of the belt's top edge and AMD sinks behind it",
-   "ground": "petrol server-hall fog: tinted teal haze with receding rack-light columns, drifting fog banks, a far belt running the other way and a cold floor glow; a flamingo bloom ignites behind the figure",
-   "exit": "the belt surges and carries the whole hook off frame on a lateral slide; the next item riding in on the same belt is Google",
-   "type": "Anton set huge with its foot hidden behind the belt, words ride as sticker props, a stutter build before the peak; the stake word and the figure are the only emissive flamingo type",
-   "layout": "a belt line low across the frame: AMD stands behind it, after the jump the package hovers right, +13.3% fills the top and JUMPED stands on the belt; never the centred stack"
-  },
-  "design_language": "kinetic-type"
+   "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
+   "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
+   "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
+   "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
+   "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive EUV violet with a chromatic split and heat shimmer, warm-white etched labels",
+   "layout": "an L, never the centred stack: after the burst AMD swings 90° and hangs as a vertical banner spine on the left, JUMPED and the MONDAY CLOSE tag sit in the right column, +13.3% is the full-width base"
+  }
  },
  "novelty": [
   {
-   "id": "fund-belt",
+   "id": "vitrine-burst",
    "kind": "shot",
-   "what": "the Nasdaq 100 fund as a conveyor belt of chip packages in a server hall: the belt brakes on the company's name, its rail carries the fund's name, and the story's package leaps off it at the peak"
+   "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
   },
   {
-   "id": "belt-edge-rise",
+   "id": "lamp-lit-type",
+   "kind": "shot",
+   "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
+  },
+  {
+   "id": "shard-wipe",
    "kind": "transition",
-   "what": "the belt's top edge is the stage floor: the old word sinks behind it as the stake word springs whole out of it (one soft overshoot)"
+   "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
   },
   {
-   "id": "chiplet-collage-burst",
+   "id": "vitrine-reform",
    "kind": "shot",
-   "what": "the leaping CPU package throws out its chiplets as a collage of die cards in three grades (teal, flamingo, pale) at uneven 2-frame steps, cleared before the figure lands"
+   "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
   },
   {
-   "id": "petrol-fog",
+   "id": "gallery-pool",
    "kind": "background",
-   "what": "petrol server-hall fog: radial teal ground with falloff, rack-light columns receding on both walls, drifting fog banks, a far belt running the other way in the haze, a cold floor glow, and a flamingo bloom that ignites where the number lands"
+   "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
   },
   {
-   "id": "split-belt-collision",
-   "kind": "shot",
-   "what": "split-screen as two belts: AMD's belt rolls in across the top half against Google's, the CPU is lifted from one onto the other on 'picked', and AMD's belt is knocked out as the halves collide"
-  },
-  {
-   "id": "photo-through-type",
-   "kind": "shot",
-   "what": "the payoff word is a window: AMD drops in huge with Lisa Su holding the chip seen through its letters (pale rim, slow pan inside)"
-  },
-  {
-   "id": "caption-rail-label",
+   "id": "caption-lit-glass",
    "kind": "caption",
-   "what": "signature subtitle from row 5: 2–3-word groups slide along a steel rail in a mask, key words on the hook's die-cut sticker plates"
+   "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
+  },
+  {
+   "id": "heat-shimmer-impact",
+   "kind": "shot",
+   "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
   }
  ],
- "motionRef": []
+ "motionRef": [
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    6.07,
+    6.7
+   ],
+   "reel": [
+    1.32,
+    1.67
+   ],
+   "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
+  },
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    4.57,
+    5.3
+   ],
+   "reel": [
+    3.5,
+    4.8
+   ],
+   "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
+  }
+ ]
 }

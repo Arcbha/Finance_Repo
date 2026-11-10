@@ -1,0 +1,30 @@
+{
+ "slug": "amd-google-epyc-rally",
+ "assets": [
+  {
+   "file": "logo-amd.svg",
+   "kind": "logo",
+   "name": "AMD",
+   "format": "svg",
+   "tone": "dark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/AMD_Logo.svg",
+   "page_url": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+   "wikipedia": "AMD",
+   "licence": "PD-textlogo, Trademarked",
+   "author": "Advanced Micro Devices, Inc.",
+   "sha256": "00e845a95a362db8478969e4969b73f5cd105690011986c78ce78ca4c76c992d",
+   "fetched": "2026-11-10T05:05:04+00:00"
+  },
+  {
+   "file": "logo-amd.png",
+   "kind": "logo-raster",
+   "name": "AMD",
+   "format": "png",
+   "derived_from": "logo-amd.svg",
+   "width": 1600,
+   "sha256": "786b0c4cc0a77ef51f251e65c276dd07ca59d8c5f5515f6180309078156edd6f",
+   "fetched": "2026-11-10T05:05:04+00:00"
+  }
+ ],
+ "failed": []
+}
