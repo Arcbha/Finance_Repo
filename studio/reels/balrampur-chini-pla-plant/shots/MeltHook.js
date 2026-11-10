@@ -75,10 +75,10 @@ E.shot('MeltHook', ctx => {
       lc = E.el(`<canvas class="abs" data-asset="molten-plastic" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px;filter:url(#mh-goo) drop-shadow(0 0 26px rgba(${C.accentRGB},.55))"></canvas>`);
       name = word('BALRAMPUR', 200, 800, sugarSkin); name.dataset.asset = 'name-crystal';
       chini = word('CHINI', 200, 800, sugarSkin); chini.dataset.asset = 'chini-crystal';
-      tag = E.el(`<div class="abs" style="left:${L + 4}px;top:620px;overflow:hidden;height:40px"><div style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:500;font-size:28px;letter-spacing:.14em;color:rgba(${C.typeRGB},.72);white-space:nowrap">${E.esc(p.ticker)}</div></div>`);
+      tag = E.el(`<div class="abs" style="left:${L + 4}px;top:620px;overflow:hidden;height:46px"><div style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:34px;letter-spacing:.14em;color:rgba(${C.typeRGB},.72);white-space:nowrap">${E.esc(p.ticker)}</div></div>`);
       sugar = word(p.context, 84, 800, sugarSkin); sugar.dataset.asset = 'sugar-word';
       figEl = word(fig, 200, 800, sugarSkin); figEl.dataset.asset = 'figure-crystal';
-      unit = E.el(`<div class="abs" style="left:${L + 4}px;top:900px;overflow:hidden;height:40px"><div style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:28px;letter-spacing:.16em;color:rgba(${C.typeRGB},.8);white-space:nowrap">${E.esc(p.unit)}</div></div>`);
+      unit = E.el(`<div class="abs" style="left:${L + 4}px;top:900px;overflow:hidden;height:46px"><div style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:34px;letter-spacing:.16em;color:rgba(${C.typeRGB},.8);white-space:nowrap">${E.esc(p.unit)}</div></div>`);
       rule = E.el(`<div class="abs" data-asset="bet-rule" style="left:${L}px;top:900px;height:7px;border-radius:4px;background:${C.accent};transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 18px rgba(${C.accentRGB},.6)"></div>`);
       plastic = word(p.stake, 200, 900, `color:${C.accent};background:linear-gradient(180deg, rgba(${C.typeRGB},0) 8%, rgba(${C.typeRGB},.62) 22%, rgba(${C.typeRGB},0) 40%), linear-gradient(180deg, ${C.accent} 0%, ${C.accent} 62%, ${C.g1} 150%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(${C.accentRGB},.6)) drop-shadow(0 10px 24px rgba(${C.g2RGB},.8))`);
       plastic.dataset.asset = 'plastic-word';

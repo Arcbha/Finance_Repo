@@ -6,12 +6,12 @@
  "mean_L": 8.5,
  "darkness": 0.84,
  "chroma": 9.5,
- "mid_chroma": 34.1,
+ "mid_chroma": 33.8,
  "accent_share": 0.035,
  "neon_share": 0.004,
  "accent_families": [
   {
-   "hue": 17,
+   "hue": 15,
    "name": "pink",
    "share_of_accents": 0.94
   },
@@ -22,7 +22,7 @@
   }
  ],
  "temperature_b": 3.6,
- "tint_a": 32.2,
+ "tint_a": 31.9,
  "shadow_tint": [
   7.1,
   2.9
