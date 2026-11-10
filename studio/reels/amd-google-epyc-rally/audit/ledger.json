@@ -1,0 +1,76 @@
+{
+ "pass": false,
+ "used": {
+  "director": {
+   "hook_leader": [],
+   "hook_impact": [],
+   "hook_ground": [],
+   "hook_exit": [],
+   "theme": [
+    "noir"
+   ],
+   "background": [
+    "wafer-board"
+   ],
+   "caption_style": [
+    "caption-laser-etch"
+   ],
+   "signature": [
+    "TpuPick"
+   ],
+   "novelty": [
+    "litho-expose-build",
+    "signal-pulse-leader",
+    "power-surge-stamp",
+    "trace-whip",
+    "wafer-board",
+    "caption-laser-etch",
+    "fold-into-tag"
+   ],
+   "broll_kinds": [],
+   "local_shots": [
+    "LithoHook",
+    "TpuPick"
+   ]
+  },
+  "colorist": {
+   "accent_family": [
+    "green"
+   ],
+   "accent": [
+    "#35f5a0"
+   ],
+   "ground_family": [
+    "dark-neutral"
+   ],
+   "grade": [
+    "shadows warm · highlights cool · grain · vignette"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": []
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "contrast"
+   ],
+   "hook_open": [
+    "amd is in"
+   ],
+   "cta": [
+    "did you know your fund owns amd comment yes or no"
+   ],
+   "last_line": [
+    "whoever s ai"
+   ]
+  }
+ },
+ "repeats": [
+  "✗ director · theme 'noir' — used 2 reel(s) ago in us-stocks-3-risks (cooldown 2)",
+  "✗ storyteller · angle 'contrast' — used 1 reel(s) ago in nvidia-huang-nasdaq-rebound (cooldown 2)"
+ ]
+}
