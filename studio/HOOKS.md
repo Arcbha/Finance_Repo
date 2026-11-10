@@ -48,19 +48,50 @@ Single-source analyst levels may be spoken only when attributed by name; every o
 Audit: "Hook" — a non-step camera move or a counting figure from ≤ 0.4 s, and a cut or B-roll start in 2.5–5 s.
 
 ## 6 · Kinetic-typography hook (0–3.5 s) — T43–T46, ref:ig-DfEBI1SFOQS (editor 2026-11-10)
-The hook is type that moves, not a graphic. Inspiration, not copy: take timing from the reference's `motion/spec.md`, never its words or layout.
+The library expands the horizon; it never limits creativity. The hook is type that moves, not a graphic. Inspiration, not copy: take timing from the reference's `motion/spec.md`, never its words or layout.
 **Write lines this grammar can carry (storyteller)**
 - Hook line = ≤ 3 words per impact beat, 2–4 beats: WHO (company, one word, letter-built) → WHEN/WHAT (one context word) → the number → the twist. Each beat is a whole word or figure that can hit on its own.
-- A **stake word** that takes the impact (splat / stamp / shatter): a short, heavy, concrete word (DROP, MONDAY, TRAPPED) not an abstraction.
-- The **number splats whole** ("-8.8%", "3.8x"): one figure, <= 5 characters on screen, never a range or a sentence; it is a `prices:` reference (P6).
+- A **stake word** that takes the one whole-word impact (the director invents the impact per reel): a short, heavy, concrete word (DROP, MONDAY, TRAPPED) not an abstraction.
+- The **number lands whole** ("-8.8%", "3.8x"): one figure, <= 5 characters on screen, never a range or a sentence; it is a `prices:` reference (P6).
 - No filler ("Wait", "Look"), no setup clause before the company name; company on screen by 0.5 s (T41); every word declared in `opener.texts` (T42).
 - Say the hook in ~3.5 s of voice; the spoken line and the impact words are the same words (match the promise, §4).
 **Visual grammar (director/builder)**
-- Heavy condensed type >= 50–60 % frame width, ONE neon accent (loss red / gain green), a change every 0.07–0.13 s, a leading particle/comet per hit, camera slam + 1-frame flash into the next section.
+- GRAMMAR, every hook: heavy type ≥ 50–60 % frame width that is the image; one emissive accent the colorist chose for this story; build → peak (one whole-word impact on the stake word) → exit that hands energy on; a change every 0.07–0.13 s; real depth and light. MOVES, every hook new: the director invents leader / impact / ground / exit / type for this story from the families in studio/hook-motifs.json and beyond them, never a family a registered hook used in the same slot, never a reference's motif (the comet, splat and slam-flash of ig-DfEBI1SFOQS are its moves, not ours).
 - Hook -> second frames (to ~9 s): still kinetic A-roll carrying the energy into the story world; tiles, charts and diagrams enter only after (T46).
-**Move library (grows with every hook reference; no two consecutive reels share main move + ground + transition, T44)**
-- nvidia-huang-nasdaq-rebound: comet -> letter-built name -> squash -> context word -> number splat -> 3.8x slam + flash -> colour burst (from ig-DfEBI1SFOQS).
-- Rejected: tile fall, WallPoster, split-flap.
+**Move library — what has been USED (move away from it) and what has never been tried (grow toward it).** The machine copy is
+`studio/hook-registry.json` (moves + picture fingerprint, checked by `engine/hook_check.py` and `engine/hook_novelty.py`); this table is the
+director's reading copy. Add a row when a hook is accepted or rejected. The library expands the horizon; it never limits creativity.
+
+| Reel | Verdict | Leader | Impact | Ground | Exit | Type |
+| --- | --- | --- | --- | --- | --- | --- |
+| nvidia-huang-nasdaq-rebound · SplatHook | accepted | red comet leading each hit (travelling-light) | splat with specks and drips (splat-spray) | near-black halftone dot-matrix (dot-ground) | 3.8× zoom slam + white flash (zoom-slam, flash-cut) | letter by letter, bottom-up (letter-build) |
+| amd-google-epyc-rally · LithoHook | rejected — "repeat of the neon dot moving" | green pulse running circuit wires (travelling-light) | flood-fill stamp + shock ring (stamp) | circuit board (wire-board) | whip down the board + mint flash (whip, flash-cut) | printed letter by letter, hot edge (letter-build) |
+| amd-google-epyc-rally · VitrineHook | awaiting sign-off | a swinging key lamp — words exist only where its light reaches (light-sweep) | museum glass case bursts toward the lens in 3D shards (glass, shatter) | dark gallery, one lamp pool, reflective floor | foreground shard wipe | lit-metal type; AMD swings into a vertical spine, L layout |
+| — | rejected openings | tile fall · WallPoster · split-flap board | | | | |
+
+**Never tried yet (grow toward these, invent past them):** liquid / ink in water · paper fold, cut and tear · stop-motion
+material (clay, wood, stamps) · fabric and cloth sim · pixel sort / datamosh · mechanical (gears, pistons, a press) · x-ray /
+scan · thermal camera · mirror and kaleidoscope · typographic architecture (words as a building you fly through) ·
+scale journeys (macro → orbit) · shadow play · neon tube bending · weather (rain, fog, snow on type) · light-painting ·
+mask reveals through a photo of the story · split-screen collision · morphing letterforms · lens tricks (rack, tilt-shift,
+fisheye) · particle assembly · hand-drawn line animation · UI-as-world (a phone screen you fall into).
+
+
+## 7 · Second frames (3.5–~9 s) — what follows the hook (T45, T46)
+The second frames turn the hook's energy toward the story: still kinetic A-roll (type is the object, story assets snap in at
+≥ 0.8 swaps/s), the first pattern interrupt (2.5–5 s) paired with the twist line, then the world the reel lands in. Charts
+and tiles only after. A second frame continues the hook's material or deliberately breaks it — never restarts cold.
+**Second-frames library (add a row per accepted section 1; references routed "Second frames" add rows from /study):**
+
+| Reel | Shot | What it does | Hand-in from the hook |
+| --- | --- | --- | --- |
+| nvidia-huang-nasdaq-rebound | GreenSlam | green field bursts from centre, a giant ▲ slams down, six up-ticks at uneven offsets, NASDAQ 100 chips snap; the −8.8 % folds into one red chip | cuts in on the hook's white flash |
+| amd-google-epyc-rally | GlassPick (awaiting sign-off) | GOOGLE, then PICKED; a TPU chip and glass panes, light bridge to the AMD case | a foreground glass shard wipes the lens |
+
+**Never tried yet:** the hook's object becomes the story's world (the shard is a window into the data centre) · a real
+photo of the story's place revealed through the hook's type · the camera pulls back to reveal the hook was inside a
+phone / a screen / a newspaper · the figure becomes a physical object the next scene uses · the viewer's rupee enters
+(an INR price card, a SIP app screen).
 
 ## Research notes (2026-10-22)
 - The opening frame acts as a headline; break the scroll with motion, a bold overlay, a fast cut or an unusual angle;

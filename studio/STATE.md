@@ -1,5 +1,7 @@
 # Studio state — read this first in a new chat
 
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Living handoff. `/handoff` rewrites it at the end of every working session; keep it ≤ 80 lines. Rules and taste live in
 `studio/PLAYBOOK.md` (P = policy, T = editor's taste verdicts, "Firm — craft floor" = T27–T36), the visual vocabulary in `studio/novelty.json`.
 

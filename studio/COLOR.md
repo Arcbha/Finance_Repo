@@ -1,4 +1,6 @@
 # COLOR — house colour taste (v1, ≤ 80 lines)
+
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 Learned from 3 references (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-per-beat, ig-De3FtvaIx4u ember glow). Relationships only — never copy their hexes, brands or looks.
 
 ## Ground

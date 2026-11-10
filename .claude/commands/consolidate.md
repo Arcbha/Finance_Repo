@@ -1,6 +1,8 @@
 ---
 description: Studio weekly — learner re-reads the journal, merges PLAYBOOK rules, recalibrates audit targets from exemplars, ranks engine requests
 ---
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Weekly maintenance. This is the only command that reads the whole journal.
 
 1. Run the **learner** agent: "/consolidate".

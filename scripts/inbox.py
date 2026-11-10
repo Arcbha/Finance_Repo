@@ -268,6 +268,28 @@ def process(stem: str, meta: dict, tmp: Path) -> str:
     return rid if kind == "reel" else f"{rid} ({kind}, {len(info['slides'])} slide{'s' if len(info['slides']) > 1 else ''})" if "slides" in info else f"{rid} ({kind}, duplicate)"
 
 
+def reroute(stem: str, meta: dict) -> str:
+    """RM Inbox "Your references" → change who learns from a reference already in the library.
+    Queue item {"route": "<card id>", "learn_for": "<agent>"} → updates references/inbox/<id>.json and the index card;
+    the card gets "rerouted": true so /study runs that agent's learn pass on it (then clears the flag)."""
+    rid, lf = meta["route"], meta.get("learn_for") or "auto"
+    ix_p = ROOT / "references/index.json"
+    ix = json.loads(ix_p.read_text()) if ix_p.exists() else {"cards": []}
+    card = next((c for c in ix.get("cards", []) if c.get("id") == rid), None)
+    if card is None:
+        raise RuntimeError(f"No reference called {rid} in the library yet — wait for its download, then choose again.")
+    card["learn_for"], card["rerouted"] = lf, True
+    ix["cards"].sort(key=lambda c: c["id"])                       # same one-card-per-line format as engine/ingest.py
+    ix_p.write_text('{"version":1,\n"cards":[\n' + ",\n".join("  " + json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in ix["cards"]) + "\n]}\n")
+    rec_p = INBOX / f"{rid}.json"
+    if rec_p.exists():
+        rec = json.loads(rec_p.read_text()); rec["learn_for"] = lf
+        rec_p.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
+    for q in [QUEUE / f"{stem}.json", QUEUE / f"{stem}.error.txt"]:
+        q.unlink(missing_ok=True)
+    return rid
+
+
 def main():
     INBOX.mkdir(parents=True, exist_ok=True)
     done, failed = [], []
@@ -279,6 +301,9 @@ def main():
                 continue
             try:
                 meta = json.loads(j.read_text())
+                if meta.get("route"):                      # a re-route, not a download
+                    print(f"↻ {stem}: {reroute(stem, meta)} → learn_for {meta.get('learn_for')}")
+                    continue
                 (Path(td) / stem).mkdir()
                 rid = process(stem, meta, Path(td) / stem)
                 done.append(rid)

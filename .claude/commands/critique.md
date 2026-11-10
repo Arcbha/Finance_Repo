@@ -2,6 +2,8 @@
 description: Studio — run the style audit + critic, pacer and transitioner on a rendered reel, apply fixes (max 2 loops total)
 argument-hint: <slug>
 ---
+**The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
+
 Reel `studio/reels/$1/`. It needs `renders/$1.mp4`. If that's missing, say "render first: /reel $1" and stop.
 1. If `shotlist.json` is newer than the render, run the **builder** agent ("build $1") first.
 2. `python3 engine/style_audit.py $1`.
