@@ -43,6 +43,9 @@
     }
     return { z: 90 * ease(P(t, g.W0 + .14, g.end)), x: 0, y: 0, hh: 300 };
   };
+  // ---- the shard wipe geometry (shared: GlassPick draws the shard, VitrineHook hides behind its leading edge)
+  const wipeE = B(.7, 0, .3, 1);
+  R.wipe = t => { const g = R.geo(), k = wipeE(P(t, g.W0 - .08, g.W0 + .34)), Lx = lerp(1250, -1000, k); return { Lx, Tx: Lx + 640, on: t >= g.W0 - .08 && t < g.W0 + .34, done: t >= g.W0 + .34 } };
   R.s = (z, t) => F / Math.max(60, F + z - R.cam(t).z);
 
   // ---- the key lamp
@@ -68,7 +71,7 @@
   };
 
   // ---- lit type: gradient fill clipped to text. lx = lamp x and edge = light edge, both in the element's own px.
-  const NEUT = ['#FFFFFF', '#E6F4F6', '#B9D6DC'], JADE = ['#F2FFF8', '#35F5A0', '#0E9A68'], WARM = ['#FFF9F0', '#F5EADC', '#CDB79C'];
+  const NEUT = ['#FFFFFF', '#EEE8FA', '#B8AEDA'], JADE = ['#F8F4FF', '#B07CFF', '#5A2BD6'], WARM = ['#FFF9F0', '#F5EADC', '#CDB79C'];
   const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, k) => { const A = hx(a), Bb = hx(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, Bb[i], k))).join(',')})` };
   R.pal = { NEUT, JADE, WARM };
@@ -80,8 +83,8 @@
     layers.push(`linear-gradient(180deg,${c(0)} 8%,${c(1)} 52%,${c(2)} 96%)`);
     return layers.join(',');
   };
-  R.bloomCool = k => `drop-shadow(0 0 ${(16 * k).toFixed(1)}px rgba(170,220,235,${(.38 * k).toFixed(3)}))`;
-  R.bloomJade = k => `drop-shadow(0 0 ${(6 * k).toFixed(1)}px rgba(53,245,160,${(.85 * k).toFixed(3)})) drop-shadow(0 0 ${(22 * k).toFixed(1)}px rgba(53,245,160,${(.55 * k).toFixed(3)})) drop-shadow(0 0 ${(60 * k).toFixed(1)}px rgba(14,154,104,${(.45 * k).toFixed(3)}))`;
+  R.bloomCool = k => `drop-shadow(0 0 ${(16 * k).toFixed(1)}px rgba(196,178,250,${(.38 * k).toFixed(3)}))`;
+  R.bloomJade = k => `drop-shadow(0 0 ${(6 * k).toFixed(1)}px rgba(176,124,255,${(.85 * k).toFixed(3)})) drop-shadow(0 0 ${(22 * k).toFixed(1)}px rgba(176,124,255,${(.55 * k).toFixed(3)})) drop-shadow(0 0 ${(60 * k).toFixed(1)}px rgba(90,43,214,${(.45 * k).toFixed(3)}))`;
   R.bloomWarm = k => `drop-shadow(0 0 ${(18 * k).toFixed(1)}px rgba(245,214,170,${(.36 * k).toFixed(3)}))`;
   R.H = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) };
   R.curves = { ease, heavy, whip, fade, glide, accel, settle, blurE, soft };

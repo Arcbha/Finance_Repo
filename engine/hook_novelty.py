@@ -4,6 +4,8 @@
     python3 engine/hook_novelty.py <slug>              → audit/hook-novelty.{txt,json}; exit 1 if too close to anything
     python3 engine/hook_novelty.py <slug> --register   → also adds this hook to studio/hook-registry.json (do it once the
                                                           editor accepts the hook, so later reels are compared against it)
+    python3 engine/hook_novelty.py <slug> --stills     → BEFORE rendering: renders 6 stills across the hook window and checks
+                                                          colour + layout only (cheap; the director runs it before handing over)
     python3 engine/hook_novelty.py --media <mp4> [--window S]   → fingerprint any video (print only)
     python3 engine/hook_novelty.py --pair <a.mp4> <b.mp4>       → similarity of two hooks (calibration)
 
@@ -32,8 +34,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 REG = ROOT / "studio/hook-registry.json"
 SIM_MAX = 0.60          # calibrated 2026-11-10 (see CALIBRATION below); /consolidate may tighten it
+SIM_MAX_STILLS = 0.55   # --stills has no motion term, so it gates tighter (VitrineHook: stills 0.594 ↔ video 0.671)
 LEADER_MAX = 0.20       # share of hook frames with a small saturated moving spot (a "neon dot" leader)
 W = {"colour": 0.45, "layout": 0.40, "motion": 0.15}   # rhythm autocorrelation is high for most hooks → low weight
+CALIBRATION_V2 = ("2026-11-10, colour v2 (hue of the coloured pixels 0.55 · lit ab 0.25 · tonal L 0.20). Pairs at 3.5 s / 4.8 s: "
+                  "SplatHook↔LithoHook 0.468 / 0.633 (the editor's 'neon dot' repeat — at 3.5 s it is caught by the leader-dot rule, "
+                  "leaders 30 % / 40 %, not by similarity) · SplatHook↔WallPoster 0.600 / 0.544 (same story, same red palette) · "
+                  "LithoHook↔WallPoster 0.346 / 0.414 · Vitrine↔LithoHook 0.522 / 0.498. Why v2: v1 colour (lit ab 0.6 + whole-frame L 0.4) "
+                  "scored ~0.55–0.6 for ANY two dark hooks with white type — it measured the house grammar, not the palette.")
 CALIBRATION = ("2026-11-10, 0–3.5 s: SplatHook↔LithoHook 0.63 (the editor's \"repeat\" pair, leaders 30 % / 40 %) · SplatHook↔ref 0.55 · "
                "LithoHook↔ref 0.55 · WallPoster↔SplatHook 0.48 · WallPoster↔LithoHook 0.43 · ref leader 11 %")
 
@@ -84,6 +92,18 @@ def activity(path, t1):
     return ac, (float(np.mean(blob)) if blob else 0.0)
 
 
+def hue_hist(frames_bgr):
+    """chroma-weighted hue histogram (12 × 30°) of the COLOURED pixels (C* > 14, L > 40): the accent / tint palette.
+    Near-neutral white type and black grounds — the house constants every hook shares — don't count here."""
+    H = np.zeros(12)
+    for f in frames_bgr:
+        l = cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
+        a, b = l[..., 1] - 128, l[..., 2] - 128
+        C = np.hypot(a, b); m = (C > 14) & (l[..., 0] > 40)
+        h, _ = np.histogram((np.degrees(np.arctan2(b[m], a[m])) + 360) % 360, 12, (0, 360), weights=C[m]); H += h
+    return (H / (H.sum() + 1e-9)).round(4).tolist()
+
+
 def fingerprint(path, t1):
     t1 = max(1.0, t1)
     fr, _ = frames(path, 0.1, t1 - 0.05, 6)
@@ -93,15 +113,33 @@ def fingerprint(path, t1):
     lh = sum(cv2.calcHist([l], [0], None, [8], [0, 256]) for l in labs).ravel()
     edges = [cv2.resize(cv2.Canny(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 60, 140), (32, 18), interpolation=cv2.INTER_AREA).astype(np.float32).ravel() for f in fr]
     act, lead = activity(path, t1)
-    return {"ab": (ab / (ab.sum() + 1e-9)).round(5).tolist(), "L": (lh / (lh.sum() + 1e-9)).round(5).tolist(),
+    return {"ab": (ab / (ab.sum() + 1e-9)).round(5).tolist(), "L": (lh / (lh.sum() + 1e-9)).round(5).tolist(), "hue": hue_hist(fr),
             "edges": [(e / (np.linalg.norm(e) + 1e-9)).round(4).tolist() for e in edges],
             "motion": (act / (np.linalg.norm(act) + 1e-9)).round(5).tolist(), "leader_share": round(lead, 3), "window_s": round(t1, 2)}
 
 
+def still_fingerprint(paths):
+    fr = [cv2.resize(cv2.imread(str(p)), (180, 320), interpolation=cv2.INTER_AREA) for p in paths]
+    labs = [cv2.cvtColor(f, cv2.COLOR_BGR2LAB) for f in fr]
+    lit = [((l[..., 0] > 50).astype(np.uint8)) for l in labs]
+    ab = sum(cv2.calcHist([l], [1, 2], k, [16, 16], [0, 256, 0, 256]) for l, k in zip(labs, lit)).ravel()
+    lh = sum(cv2.calcHist([l], [0], None, [8], [0, 256]) for l in labs).ravel()
+    edges = [cv2.resize(cv2.Canny(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 60, 140), (32, 18), interpolation=cv2.INTER_AREA).astype(np.float32).ravel() for f in fr]
+    return {"ab": (ab / (ab.sum() + 1e-9)).tolist(), "L": (lh / (lh.sum() + 1e-9)).tolist(), "hue": hue_hist(fr),
+            "edges": [(e / (np.linalg.norm(e) + 1e-9)).tolist() for e in edges], "motion": None, "leader_share": 0.0}
+
+
 def similarity(a, b):
-    colour = 0.6 * float(np.minimum(a["ab"], b["ab"]).sum()) + 0.4 * float(np.minimum(a["L"], b["L"]).sum())
+    ab, L = float(np.minimum(a["ab"], b["ab"]).sum()), float(np.minimum(a["L"], b["L"]).sum())
+    if a.get("hue") and b.get("hue"):       # v2 (2026-11-10): the palette's hue leads; lit chroma + tonal structure follow
+        colour = 0.55 * float(np.minimum(a["hue"], b["hue"]).sum()) + 0.25 * ab + 0.20 * L
+    else:                                   # an old registry entry without "hue" — re-register it (--register-file)
+        colour = 0.6 * ab + 0.4 * L
     E1, E2 = np.array(a["edges"]), np.array(b["edges"])
     layout = float(np.mean([max(float(e1 @ e2) for e2 in E2) for e1 in E1])) if len(E1) and len(E2) else 0.0
+    if a.get("motion") is None or b.get("motion") is None:          # stills mode: colour + layout only, renormalised
+        total = (W["colour"] * colour + W["layout"] * layout) / (W["colour"] + W["layout"])
+        return {"total": round(total, 3), "colour": round(colour, 3), "layout": round(layout, 3), "motion": None}
     m1, m2 = np.array(a["motion"]), np.array(b["motion"])
     motion = float(np.corrcoef(m1, m2)[0, 1]) if m1.std() > 0 and m2.std() > 0 else 0.0
     motion = max(0.0, motion)
@@ -132,11 +170,27 @@ def load_reg():
     return json.loads(REG.read_text()) if REG.exists() else {"hooks": []}
 
 
-def check(slug, register=False):
+def check(slug, register=False, stills=False):
     import motionlib as ml
-    video = ml.reel_video(slug, ROOT)
     win = hook_window(slug)
-    fp = fingerprint(video, win)
+    if stills:
+        import subprocess
+        times = [round(t, 2) for t in np.linspace(0.1, win - 0.05, 6)]
+        subprocess.run([sys.executable, str(ROOT / "engine/render.py"), slug, "stills", ",".join(map(str, times))], check=True, capture_output=True)
+        paths = [ROOT / "studio/reels" / slug / "build/stills" / f"s_{t:05.2f}.png" for t in times]
+        import render as rd                         # grade the stills like the encode does — ungraded stills under-read colour
+        vf = rd.grade_vf(ROOT / "studio/reels" / slug)
+        if vf:
+            graded = []
+            for q in paths:
+                g = q.with_name(q.stem + "_graded.png")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(q), "-vf", vf, str(g)], check=True)
+                graded.append(g)
+            paths = graded
+        fp = still_fingerprint(paths)
+        register = False
+    else:
+        fp = fingerprint(ml.reel_video(slug, ROOT), win)
     reg = load_reg()
     rows, worst = [], ("—", {"total": 0})
     for h in reg["hooks"]:
@@ -153,7 +207,7 @@ def check(slug, register=False):
     for name, s, _ in rows:
         if s["total"] > worst[1]["total"]:
             worst = (name, s)
-    fails = [f"{n} similarity {s['total']} (colour {s['colour']} · layout {s['layout']} · motion {s['motion']})" for n, s, _ in rows if s["total"] >= SIM_MAX]
+    fails = [f"{n} similarity {s['total']} (colour {s['colour']} · layout {s['layout']} · motion {s['motion']})" for n, s, _ in rows if s["total"] >= (SIM_MAX if s["motion"] is not None else SIM_MAX_STILLS)]
     prior_leader = [n for n, _, ls in rows if ls >= LEADER_MAX]
     if fp["leader_share"] >= LEADER_MAX and prior_leader:
         fails.append(f"a leading bright dot carries the motion in {int(fp['leader_share'] * 100)}% of hook frames — already used by {', '.join(prior_leader[:3])} (E-027)")
@@ -178,7 +232,7 @@ def check(slug, register=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("slug", nargs="?"); ap.add_argument("--register", action="store_true")
+    ap.add_argument("slug", nargs="?"); ap.add_argument("--register", action="store_true"); ap.add_argument("--stills", action="store_true")
     ap.add_argument("--media"); ap.add_argument("--window", type=float, default=5.0); ap.add_argument("--pair", nargs=2)
     ap.add_argument("--register-file", nargs=3, metavar=("SLUG", "MP4", "WINDOW"), help="register an older hook render by file")
     a = ap.parse_args()
@@ -190,11 +244,12 @@ def main():
     if a.register_file:
         slug, mp4, w = a.register_file
         reg = load_reg()
-        reg["hooks"] = [h for h in reg["hooks"] if h["slug"] != slug] + [{"slug": slug, "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "moves": {}, "fp": fingerprint(mp4, float(w))}]
+        old = next((h for h in reg["hooks"] if h["slug"] == slug), {})          # re-registering keeps the declared moves
+        reg["hooks"] = [h for h in reg["hooks"] if h["slug"] != slug] + [{"slug": slug, "date": old.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d"), "moves": old.get("moves", {}), "fp": fingerprint(mp4, float(w))}]
         REG.write_text(json.dumps(reg, indent=1) + "\n"); print(f"registered {slug}"); return
     if not a.slug:
         ap.error("give a slug, --pair or --media")
-    sys.exit(0 if check(a.slug, a.register) else 1)
+    sys.exit(0 if check(a.slug, a.register, a.stills) else 1)
 
 
 if __name__ == "__main__":

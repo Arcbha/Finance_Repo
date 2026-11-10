@@ -1,10 +1,10 @@
-FAIL · colour · amd-google-epyc-rally
-✓ Black point · L* p2 2.7 · want ≤ 3.6 (real blacks, not lifted grey)
-✓ Contrast · 97.3 (L* 2.7–100.0) · want ≥ 66.6
-✓ Accent families · green 100% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
-✓ Accent share · 0.9% of pixels (neon 0.6%) · want 1–16%
-✗ Mids not muddy · mid chroma 14.0 · want ≥ 14.8 (or a deliberate monochrome grade, said in COLOR.md)
-· Grade · temp b* +0.8 · tint a* -10.3 · shadows a,b [1.3, -6.1] · highlights a,b [-7.0, 2.9] · darkness 88%
-· Palette · #121722 53% #0d0f17 36% #f6fafb 6% #254740 3% #83878d 2% #43c888 1%
-✓ Palette novelty · accent #35F5A0 ground #10202A · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
+PASS · colour · amd-google-epyc-rally
+✓ Black point · L* p2 0.0 · want ≤ 3.6 (real blacks, not lifted grey)
+✓ Contrast · 87.5 (L* 0.0–87.5) · want ≥ 66.6
+✓ Accent families · violet 100% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✓ Accent share · 1.2% of pixels (neon 0.2%) · want 1–16%
+✓ Mids not muddy · mid chroma 29.7 · want ≥ 14.8 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* -24.5 · tint a* +13.7 · shadows a,b [1.7, -1.1] · highlights a,b [0.5, -5.3] · darkness 87%
+· Palette · #040205 84% #cdd3dd 6% #271f37 5% #4e545f 2% #6641c8 1% #7a70b4 1%
+✓ Palette novelty · accent #B07CFF ground #10202A · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
 ✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour

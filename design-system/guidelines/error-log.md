@@ -569,3 +569,14 @@ reference, or a leading dot once one has been used (calibrated: SplatHook↔Lith
 distinct pairs 0.43–0.55); `/reel` never shows the editor a hook that fails it; (3) the director writes 3 concepts and
 drops any that share a family with the registry before building. Accepted and rejected hooks are registered
 (`--register`), so a rejected idea can't return renamed.
+
+## E-028 · 2026-11-10 · Novelty gate measured the house grammar, and the hook was rendered before it was checked
+**Symptom:** AMD Vitrine (glass case, shatter, new concept) failed hook novelty at 0.671 → after an L-recomposition and a
+violet accent still 0.63 vs the rejected LithoHook and 0.61 vs Nvidia's SplatHook; each attempt cost a 3-minute section render.
+**Cause:** (1) the colour term (lit a*b* 0.6 + whole-frame L 0.4) scores ~0.55–0.6 for ANY two dark hooks with white type —
+the black ground and neutral type are house constants, so it never saw the palette (hue overlap: repeat pair 0.66, Vitrine vs
+every hook ~0.0); (2) the first Vitrine really did repeat LithoHook's composition (centred AMD / JUMPED / +13.3% stack, mint);
+(3) novelty only ran after the render, and the stills used no grade, so a stills pre-check under-read colour.
+**Rule:** colour v2 = hue of the coloured pixels 0.55 · lit a*b* 0.25 · tonal L 0.20 (engine/hook_novelty.py CALIBRATION_V2;
+the neon-dot repeat is still caught by the leader rule). `hook_novelty.py <slug> --stills` (graded, gate 0.55) runs BEFORE any
+section render (/reel stage D, director). A new hook differs in composition as well as concept.

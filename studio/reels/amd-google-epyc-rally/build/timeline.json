@@ -13,71 +13,70 @@
   "following": "Following ✓"
  },
  "theme": {
-  "name": "noir",
-  "label": "graphite black, white ink, acid lime",
-  "dark": true,
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
   "canvas": [
-   "#1b1c21",
-   "#101114",
-   "#08090a"
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
   ],
-  "ink": "#f3f3ef",
-  "inkRGB": "243,243,239",
-  "sub": "#8e919b",
-  "shadowRGB": "0,0,0",
-  "accent": "#c4f135",
-  "accentRGB": "196,241,53",
-  "accentHi": "#e2ff8c",
-  "onAccent": "#0c0d0f",
-  "surf0": "#202127",
-  "surf1": "#17181c",
-  "track": "#30323a",
-  "chip": "#24262c",
-  "line": "#2c2e35",
-  "gain": "#3fd98a",
-  "gainRGB": "63,217,138",
-  "gainHi": "#9af0c2",
-  "loss": "#ff5247",
-  "lossRGB": "255,82,71",
-  "lossHi": "#ff9a92",
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
   "field": [
-   "#8fc111",
-   "#c4f135",
-   "#e6ff9e"
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
   ],
-  "fieldGlow": "#f6ffd8",
-  "fieldDeep": "#5f8a00",
-  "onField": "#0c0d0f",
-  "onFieldRGB": "12,13,15",
-  "cells": "20,30,0",
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
   "cellsBg": [
-   "#c4f135",
-   "#86b40f",
-   "#36500a"
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
   ],
-  "capGlow": "8,9,10",
+  "capGlow": "253,248,241",
   "capField": [
-   "#0c0d0f",
-   "#2f4a00",
-   "#8c1a10",
-   "#0d5a32"
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
   ],
   "capDark": [
    "#ffffff",
-   "#e2ff8c",
-   "#ff9a92",
-   "#9af0c2"
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
   ],
-  "accentText": "#c4f135",
+  "accentText": "#c2531a",
   "capLight": [
-   "#f3f3ef",
-   "#c4f135",
-   "#ff5247",
-   "#3fd98a"
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
   ],
   "capMarker": false,
-  "fieldCapMode": "blue",
-  "endField": "canvas"
+  "fieldCapMode": "dark"
  },
  "captionStyle": "play",
  "figureKeys": false,
@@ -310,57 +309,57 @@
  ],
  "broll": [],
  "localShots": [
-  "LithoHook",
-  "TpuPick"
+  "GlassPick",
+  "VitrineHook"
  ],
  "localFiles": [
-  "LithoHook",
-  "TpuPick",
-  "board"
+  "GlassPick",
+  "VitrineHook",
+  "room"
  ],
- "background": "wafer-board",
+ "background": "gallery-pool",
  "novelty": [
   {
-   "id": "litho-expose-build",
+   "id": "vitrine-burst",
    "kind": "shot",
-   "what": "kinetic-type hook: AMD is exposed onto a circuit board like a lithography print, a hot scan edge running down each letter (stepped clip, 0.045–0.05 s/letter) under a full-width exposure line; the words of the stake then become the package drawn round the die (YOUR NASDAQ top, 100 right, FUND bottom)"
+   "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
   },
   {
-   "id": "signal-pulse-leader",
+   "id": "lamp-lit-type",
    "kind": "shot",
-   "what": "the leading element is a green signal pulse that runs routed PCB traces (orthogonal runs, 45° chamfers), drawing the package edge as it goes, riding one letter ahead of NASDAQ and delivering every hit; it stays on as the A-roll host"
+   "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
   },
   {
-   "id": "power-surge-stamp",
-   "kind": "shot",
-   "what": "stake-word impact: JUMPED lands as a green outline, voltage floods up through the letters with a white-hot edge, a shock ring runs the board, the package shakes and the label letters short out one by one as the ring reaches them"
-  },
-  {
-   "id": "trace-whip",
+   "id": "shard-wipe",
    "kind": "transition",
-   "what": "exit: the pulse shoots down the board and the whole world whips 1500 px after it (E.bez(.8,0,.2,1), 0.32 s) through a 1-frame mint discharge flash; GOOGLE arrives in the same world and settles in 3 frames"
+   "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
   },
   {
-   "id": "wafer-board",
+   "id": "vitrine-reform",
+   "kind": "shot",
+   "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
+  },
+  {
+   "id": "gallery-pool",
    "kind": "background",
-   "what": "a near-black blue-graphite circuit board as the reel's ground: routed traces, vias and a die/scribe grid generated per world cell so it scrolls as one continuous world, a violet→teal silicon sheen drifting across, grain"
+   "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
   },
   {
-   "id": "caption-laser-etch",
+   "id": "caption-lit-glass",
    "kind": "caption",
-   "what": "headline subtitle laser-etched into the board: a green laser dot runs each word's baseline and burns it in left→right (hot mint → ink); key words sit in a chip-package outline with pin ticks and a pin-1 dot"
+   "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
   },
   {
-   "id": "fold-into-tag",
-   "kind": "transition",
-   "what": "the hero word GOOGLE folds down into the first word of its chip's tag (GOOGLE CLOUD TPU 8tx) as the chip slides aside for AMD's socket"
+   "id": "heat-shimmer-impact",
+   "kind": "shot",
+   "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
   }
  ],
- "signature": "TpuPick",
+ "signature": "GlassPick",
  "camera": "v2",
  "shots": [
   {
-   "type": "LithoHook",
+   "type": "VitrineHook",
    "in": null,
    "props": {
     "fig": {
@@ -388,7 +387,7 @@
    }
   },
   {
-   "type": "TpuPick",
+   "type": "GlassPick",
    "in": null,
    "props": {
     "aroll": true,
@@ -492,7 +491,7 @@
     }
    ],
    "out": 1.777,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 1.777,
@@ -512,7 +511,7 @@
     }
    ],
    "out": 2.353,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 2.353,
@@ -544,7 +543,7 @@
     }
    ],
    "out": 5.193,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 5.193,
@@ -576,7 +575,7 @@
     }
    ],
    "out": 6.56,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 6.56,
@@ -596,7 +595,7 @@
     }
    ],
    "out": 7.565,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 7.565,
@@ -634,7 +633,7 @@
     }
    ],
    "out": 9.824,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 9.824,
@@ -672,7 +671,7 @@
     }
    ],
    "out": 11.981,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 11.981,
@@ -704,7 +703,7 @@
     }
    ],
    "out": 13.988,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 13.988,
@@ -724,7 +723,7 @@
     }
    ],
    "out": 14.846,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 14.846,
@@ -756,7 +755,7 @@
     }
    ],
    "out": 16.615,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 16.615,
@@ -794,7 +793,7 @@
     }
    ],
    "out": 18.428,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 18.428,
@@ -832,7 +831,7 @@
     }
    ],
    "out": 19.922,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 19.922,
@@ -864,7 +863,7 @@
     }
    ],
    "out": 21.527,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 21.527,
@@ -896,7 +895,7 @@
     }
    ],
    "out": 23.793,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 23.793,
@@ -922,7 +921,7 @@
     }
    ],
    "out": 25.288,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 25.288,
@@ -954,7 +953,7 @@
     }
    ],
    "out": 26.93,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 26.93,
@@ -980,7 +979,7 @@
     }
    ],
    "out": 29.444,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 29.444,
@@ -1006,7 +1005,7 @@
     }
    ],
    "out": 30.872,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 30.872,
@@ -1038,7 +1037,7 @@
     }
    ],
    "out": 32.508,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 32.508,
@@ -1064,7 +1063,7 @@
     }
    ],
    "out": 33.351,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 33.351,
@@ -1102,7 +1101,7 @@
     }
    ],
    "out": 35.327,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 35.327,
@@ -1140,7 +1139,7 @@
     }
    ],
    "out": 36.875,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 36.875,
@@ -1160,7 +1159,7 @@
     }
    ],
    "out": 37.96,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 37.96,
@@ -1192,7 +1191,7 @@
     }
    ],
    "out": 39.814,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 39.814,
@@ -1230,7 +1229,7 @@
     }
    ],
    "out": 41.307,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 41.307,
@@ -1250,7 +1249,7 @@
     }
    ],
    "out": 42.69,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 42.69,
@@ -1288,7 +1287,7 @@
     }
    ],
    "out": 44.184,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 44.184,
@@ -1308,7 +1307,7 @@
     }
    ],
    "out": 45.018,
-   "style": "laser-etch"
+   "style": "lit-glass"
   },
   {
    "in": 45.018,
@@ -1340,7 +1339,7 @@
     }
    ],
    "out": 46.564,
-   "style": "laser-etch"
+   "style": "lit-glass"
   }
  ]
 }
