@@ -1,0 +1,38 @@
+{
+ "pass": true,
+ "used": {
+  "director": {
+   "hook_leader": [],
+   "hook_impact": [],
+   "hook_ground": [],
+   "hook_exit": [],
+   "theme": [],
+   "background": [],
+   "caption_style": [],
+   "signature": [],
+   "novelty": [],
+   "broll_kinds": [],
+   "local_shots": []
+  },
+  "colorist": {
+   "accent_family": [],
+   "accent": [],
+   "ground_family": [],
+   "grade": []
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": []
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [],
+   "hook_open": [],
+   "cta": [],
+   "last_line": []
+  }
+ },
+ "repeats": []
+}
