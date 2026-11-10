@@ -84,7 +84,7 @@ E.shot('GlassPick', ctx => {
       // the vitrine, re-formed
       caseG = E.el(`<div class="abs" data-asset="glass-case" style="left:${CAX - CAW / 2}px;top:${CAY - CAH / 2}px;width:${CAW}px;height:${CAH}px;transform-origin:${VPX - CAX + CAW / 2}px ${VPY - CAY + CAH / 2}px"></div>`);
       caseSvg = E.el(`<svg class="abs" width="${CAW}" height="${CAH}" style="left:0;top:0;overflow:visible"></svg>`);
-      caseGlow = E.el(`<div class="abs" style="left:-40px;top:150px;width:${CAW + 80}px;height:220px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(53,245,160,.30),rgba(53,245,160,0) 70%);filter:blur(14px);opacity:0"></div>`);
+      caseGlow = E.el(`<div class="abs" style="left:-40px;top:150px;width:${CAW + 80}px;height:220px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(176,124,255,.30),rgba(176,124,255,0) 70%);filter:blur(14px);opacity:0"></div>`);
       caseFront = E.el(`<div class="abs" style="left:0;top:0;width:${CAW}px;height:${CAH}px;background:linear-gradient(135deg,rgba(190,230,240,.12),rgba(190,230,240,.03) 45%,rgba(190,230,240,.09));opacity:0"></div>`);
       seams = E.el(`<svg class="abs" width="${CAW}" height="${CAH}" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 0 3px rgba(220,245,255,.8));opacity:0">${pieces.map(pc => `<line x1="${CC[0]}" y1="${CC[1]}" x2="${pc.pl[1][0].toFixed(1)}" y2="${pc.pl[1][1].toFixed(1)}" stroke="rgba(240,252,255,.9)" stroke-width="1.6"/>`).join('')}</svg>`);
       logo = E.el(`<img data-asset="logo-amd" src="${E.asset('assets/logo-amd.png')}" style="position:absolute;left:${CAW / 2 - 105}px;top:${CAH / 2 - 25}px;width:210px;height:auto;opacity:0">`);
@@ -94,7 +94,7 @@ E.shot('GlassPick', ctx => {
         const el = E.el(`<div class="abs" style="left:${CAX - CAW / 2}px;top:${CAY - CAH / 2}px;width:${CAW}px;height:${CAH}px;clip-path:polygon(${pc.pl.map(q => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(',')});background:linear-gradient(135deg,rgba(215,242,250,.34),rgba(190,230,240,.10) 50%,rgba(215,242,250,.26));box-shadow:inset 0 0 0 2px rgba(236,250,255,.6);transform-origin:${pc.cx.toFixed(1)}px ${pc.cy.toFixed(1)}px;opacity:0"></div>`);
         pieceEls.push(el); pcs.append(el);
       });
-      bridge = E.el(`<div class="abs" data-asset="light-bridge" style="left:${CHX2 + CHS / 2}px;top:${CHY - 3}px;width:${CAX - CAW / 2 - CHX2 - CHS / 2}px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(200,240,255,.9),rgba(53,245,160,1));box-shadow:0 0 12px rgba(53,245,160,.7),0 0 30px rgba(53,245,160,.35);transform-origin:0 50%;opacity:0"></div>`);
+      bridge = E.el(`<div class="abs" data-asset="light-bridge" style="left:${CHX2 + CHS / 2}px;top:${CHY - 3}px;width:${CAX - CAW / 2 - CHX2 - CHS / 2}px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(200,240,255,.9),rgba(176,124,255,1));box-shadow:0 0 12px rgba(176,124,255,.7),0 0 30px rgba(176,124,255,.35);transform-origin:0 50%;opacity:0"></div>`);
       butEl = word('BUT'); butEl.dataset.asset = 'but-type'; butEl.style.opacity = 0;
       pkEl = word('PICKED'); pkEl.dataset.asset = 'picked-type'; pkEl.style.opacity = 0;
       world.append(gEl, chip, tag, bridge, caseG, pcs, butEl, pkEl);
@@ -186,7 +186,7 @@ E.shot('GlassPick', ctx => {
           `<polygon points="${bc.map(q => q.join(',')).join(' ')}" fill="rgba(10,16,20,${(.25 * heal).toFixed(3)})" stroke="rgba(${col},${(.22 * heal).toFixed(3)})" stroke-width="2"/>` +
           fc.map((q, i) => `<line x1="${q[0]}" y1="${q[1]}" x2="${bc[i][0].toFixed(1)}" y2="${bc[i][1].toFixed(1)}" stroke="rgba(${col},${(.4 * heal).toFixed(3)})" stroke-width="2"/>`).join('') +
           `<rect x="1" y="1" width="${CAW - 2}" height="${CAH - 2}" fill="none" stroke="rgba(${col},${((.55 + .35 * amdK) * heal).toFixed(3)})" stroke-width="2" rx="2"/>`;
-        caseSvg.style.filter = amdK > .01 ? `drop-shadow(0 0 ${(6 * amdK).toFixed(1)}px rgba(53,245,160,${(.8 * amdK).toFixed(3)})) drop-shadow(0 0 ${(22 * amdK).toFixed(1)}px rgba(53,245,160,${(.45 * amdK).toFixed(3)}))` : 'none';
+        caseSvg.style.filter = amdK > .01 ? `drop-shadow(0 0 ${(6 * amdK).toFixed(1)}px rgba(176,124,255,${(.8 * amdK).toFixed(3)})) drop-shadow(0 0 ${(22 * amdK).toFixed(1)}px rgba(176,124,255,${(.45 * amdK).toFixed(3)}))` : 'none';
         caseGlow.style.opacity = (amdK * (.85 + .15 * Math.sin(t * 5.1))).toFixed(3);
         caseG.style.transform = `scale(${((F - cz) / (F - cz)).toFixed(4)})`;
         // the AMD mark drops in

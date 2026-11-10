@@ -1,199 +1,200 @@
 {
-  "slug": "amd-google-epyc-rally",
-  "theme": "ember",
-  "background": "gallery-pool",
-  "camera": "v2",
-  "signature": "GlassPick",
-  "captions": {
-    "style": "play",
-    "rhythm": "even",
-    "camera": "phrase",
-    "levels": [
-      0.0,
-      0.006,
-      0.012,
-      0.018
-    ],
-    "rotation": [
-      "lit-glass"
-    ]
-  },
-  "shots": [
-    {
-      "type": "VitrineHook",
-      "props": {
-        "fig": "figures:amd_mon_close_pct",
-        "aroll": true,
-        "kinetic": true
-      },
-      "anchors": {
-        "in": "t:0",
-        "amd": "word:AMD",
-        "your": "word:your",
-        "nasdaq": "word:Nasdaq",
-        "fund": "word:fund",
-        "it": "word:It",
-        "jumped": "word:jumped",
-        "thirteen": "word:thirteen",
-        "percent": "word:percent"
-      }
-    },
-    {
-      "type": "GlassPick",
-      "props": {
-        "aroll": true,
-        "kinetic": true
-      },
-      "anchors": {
-        "in": "word:Google-0.39",
-        "google": "word:Google",
-        "makes": "word:makes",
-        "own": "word:own",
-        "ai": "word:AI",
-        "chips": "word:chips",
-        "but": "word:but",
-        "still": "word:still",
-        "picked": "word:picked",
-        "amd": "word:AMD"
-      }
-    },
-    {
-      "type": "StatCard",
-      "props": {
-        "title": "AMD's claim · host CPU",
-        "value": "figures:epyc_host_customers"
-      },
-      "anchors": {
-        "in": "word:That's"
-      }
-    },
-    {
-      "type": "StatCard",
-      "props": {
-        "title": "AMD · Monday close",
-        "value": "figures:amd_mon_close_pct"
-      },
-      "anchors": {
-        "in": "word:Whoever's"
-      }
-    },
-    {
-      "type": "EndBrand",
-      "in": "sweep",
-      "anchors": {
-        "in": "end:no"
-      }
-    }
+ "slug": "amd-google-epyc-rally",
+ "theme": "ember",
+ "background": "gallery-pool",
+ "camera": "v2",
+ "signature": "GlassPick",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "levels": [
+   0.0,
+   0.006,
+   0.012,
+   0.018
   ],
-  "opener": {
-    "style": "bold",
-    "company": [
-      "AMD",
-      "AMD"
-    ],
-    "texts": [
-      {
-        "text": "AMD",
-        "purpose": "company"
-      },
-      {
-        "text": "YOUR",
-        "purpose": "tension"
-      },
-      {
-        "text": "NASDAQ 100",
-        "purpose": "context"
-      },
-      {
-        "text": "FUND",
-        "purpose": "context"
-      },
-      {
-        "text": "JUMPED",
-        "purpose": "tension"
-      },
-      {
-        "text": "+13.3%",
-        "purpose": "figure"
-      },
-      {
-        "text": "MONDAY CLOSE",
-        "purpose": "context"
-      },
-      {
-        "text": "GOOGLE",
-        "purpose": "payoff"
-      }
-    ],
-    "moves": {
-      "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
-      "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
-      "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
-      "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
-      "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive jade with a chromatic split and heat shimmer, warm-white etched labels"
-    }
-  },
-  "novelty": [
-    {
-      "id": "vitrine-burst",
-      "kind": "shot",
-      "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
-    },
-    {
-      "id": "lamp-lit-type",
-      "kind": "shot",
-      "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
-    },
-    {
-      "id": "shard-wipe",
-      "kind": "transition",
-      "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
-    },
-    {
-      "id": "vitrine-reform",
-      "kind": "shot",
-      "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
-    },
-    {
-      "id": "gallery-pool",
-      "kind": "background",
-      "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
-    },
-    {
-      "id": "caption-lit-glass",
-      "kind": "caption",
-      "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
-    },
-    {
-      "id": "heat-shimmer-impact",
-      "kind": "shot",
-      "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
-    }
-  ],
-  "motionRef": [
-    {
-      "card": "ig-DfEBI1SFOQS",
-      "ref": [
-        6.07,
-        6.7
-      ],
-      "reel": [
-        1.32,
-        1.67
-      ],
-      "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
-    },
-    {
-      "card": "ig-DfEBI1SFOQS",
-      "ref": [
-        4.57,
-        5.3
-      ],
-      "reel": [
-        3.5,
-        4.8
-      ],
-      "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
-    }
+  "rotation": [
+   "lit-glass"
   ]
+ },
+ "shots": [
+  {
+   "type": "VitrineHook",
+   "props": {
+    "fig": "figures:amd_mon_close_pct",
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "amd": "word:AMD",
+    "your": "word:your",
+    "nasdaq": "word:Nasdaq",
+    "fund": "word:fund",
+    "it": "word:It",
+    "jumped": "word:jumped",
+    "thirteen": "word:thirteen",
+    "percent": "word:percent"
+   }
+  },
+  {
+   "type": "GlassPick",
+   "props": {
+    "aroll": true,
+    "kinetic": true
+   },
+   "anchors": {
+    "in": "word:Google-0.39",
+    "google": "word:Google",
+    "makes": "word:makes",
+    "own": "word:own",
+    "ai": "word:AI",
+    "chips": "word:chips",
+    "but": "word:but",
+    "still": "word:still",
+    "picked": "word:picked",
+    "amd": "word:AMD"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD's claim · host CPU",
+    "value": "figures:epyc_host_customers"
+   },
+   "anchors": {
+    "in": "word:That's"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "AMD · Monday close",
+    "value": "figures:amd_mon_close_pct"
+   },
+   "anchors": {
+    "in": "word:Whoever's"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "in": "sweep",
+   "anchors": {
+    "in": "end:no"
+   }
+  }
+ ],
+ "opener": {
+  "style": "bold",
+  "company": [
+   "AMD",
+   "AMD"
+  ],
+  "texts": [
+   {
+    "text": "AMD",
+    "purpose": "company"
+   },
+   {
+    "text": "YOUR",
+    "purpose": "tension"
+   },
+   {
+    "text": "NASDAQ 100",
+    "purpose": "context"
+   },
+   {
+    "text": "FUND",
+    "purpose": "context"
+   },
+   {
+    "text": "JUMPED",
+    "purpose": "tension"
+   },
+   {
+    "text": "+13.3%",
+    "purpose": "figure"
+   },
+   {
+    "text": "MONDAY CLOSE",
+    "purpose": "context"
+   },
+   {
+    "text": "GOOGLE",
+    "purpose": "payoff"
+   }
+  ],
+  "moves": {
+   "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
+   "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
+   "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
+   "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
+   "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive EUV violet with a chromatic split and heat shimmer, warm-white etched labels",
+   "layout": "an L, never the centred stack: after the burst AMD swings 90° and hangs as a vertical banner spine on the left, JUMPED and the MONDAY CLOSE tag sit in the right column, +13.3% is the full-width base"
+  }
+ },
+ "novelty": [
+  {
+   "id": "vitrine-burst",
+   "kind": "shot",
+   "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
+  },
+  {
+   "id": "lamp-lit-type",
+   "kind": "shot",
+   "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
+  },
+  {
+   "id": "shard-wipe",
+   "kind": "transition",
+   "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
+  },
+  {
+   "id": "vitrine-reform",
+   "kind": "shot",
+   "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
+  },
+  {
+   "id": "gallery-pool",
+   "kind": "background",
+   "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
+  },
+  {
+   "id": "caption-lit-glass",
+   "kind": "caption",
+   "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
+  },
+  {
+   "id": "heat-shimmer-impact",
+   "kind": "shot",
+   "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
+  }
+ ],
+ "motionRef": [
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    6.07,
+    6.7
+   ],
+   "reel": [
+    1.32,
+    1.67
+   ],
+   "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
+  },
+  {
+   "card": "ig-DfEBI1SFOQS",
+   "ref": [
+    4.57,
+    5.3
+   ],
+   "reel": [
+    3.5,
+    4.8
+   ],
+   "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
+  }
+ ]
 }

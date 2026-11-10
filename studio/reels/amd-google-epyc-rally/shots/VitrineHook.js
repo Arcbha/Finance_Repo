@@ -50,7 +50,7 @@ E.shot('VitrineHook', ctx => {
     return w;
   };
   // post-peak layout (screen)
-  const AMD2 = { y: 405, sc: .657 }, JY = 700, JSC = .881, FY = 1010, FSC = .879, TAGY = 1215;
+  const AMD2 = { x: 180, y: 730, sc: .85, rot: -90 }, JX = 594, JY = 610, JSC = .64, FX = 478, FY = 1130, FSC = .90, TAGX = 302, TAGY = 910;
 
   // ---- the fracture: 13 rays from the burst point → 13 inner + 13 outer pieces (pane-local px)
   const CC = [380, 295], NR = 13;
@@ -92,20 +92,20 @@ E.shot('VitrineHook', ctx => {
   const shardEls = [];
 
   const word = (txt, extra = '') => E.el(`<div class="abs" style="left:0;top:0;width:1200px;text-align:center;font-family:Anton,Inter,sans-serif;font-size:${FS}px;line-height:${FS}px;font-weight:400;white-space:pre;color:transparent;-webkit-background-clip:text;background-clip:text;transform-origin:600px ${capMid}px;will-change:transform,filter;${extra}">${E.esc(txt)}</div>`);
-  const place = (el, cx, cy, sc, sx = 1, sy = 1) => { el.style.transform = `translate(${(cx - 600).toFixed(2)}px,${(cy - capMid).toFixed(2)}px) scale(${(sc * sx).toFixed(4)},${(sc * sy).toFixed(4)})` };
+  const place = (el, cx, cy, sc, sx = 1, sy = 1, rot = 0) => { el.style.transform = `translate(${(cx - 600).toFixed(2)}px,${(cy - capMid).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc * sx).toFixed(4)},${(sc * sy).toFixed(4)})` };
   const local = (x, cx, sc) => 600 + (x - cx) / sc;                    // screen x → element px
 
   const drawMaster = () => {                                           // the pane as a texture for its pieces
     master = document.createElement('canvas'); master.width = CW; master.height = CHh;
     const g = master.getContext('2d');
-    const gl = g.createLinearGradient(0, 0, CW, CHh); gl.addColorStop(0, 'rgba(190,230,240,.13)'); gl.addColorStop(.45, 'rgba(190,230,240,.04)'); gl.addColorStop(1, 'rgba(190,230,240,.10)');
+    const gl = g.createLinearGradient(0, 0, CW, CHh); gl.addColorStop(0, 'rgba(214,204,246,.13)'); gl.addColorStop(.45, 'rgba(214,204,246,.04)'); gl.addColorStop(1, 'rgba(214,204,246,.10)');
     g.fillStyle = gl; g.fillRect(0, 0, CW, CHh);
-    g.fillStyle = 'rgba(205,236,246,.17)'; g.fillRect(0, 0, CW, 120); g.fillRect(0, 480, CW, 100);
+    g.fillStyle = 'rgba(222,214,250,.17)'; g.fillRect(0, 0, CW, 120); g.fillRect(0, 480, CW, 100);
     g.font = `400 ${FSL}px Anton`; g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(245,234,220,.95)';
     const bl1 = B1Y + .9236 * FSL, bl2 = B2Y + .9236 * FSL;
     g.fillText('YOUR', YOURX, bl1); g.fillText('NASDAQ 100', NQX, bl1); g.fillText('FUND', FUNDX, bl2);
-    g.strokeStyle = 'rgba(235,248,250,.55)'; g.lineWidth = 2; g.strokeRect(1, 1, CW - 2, CHh - 2);
-    g.strokeStyle = 'rgba(235,248,250,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 120); g.lineTo(CW, 120); g.moveTo(0, 480); g.lineTo(CW, 480); g.stroke();
+    g.strokeStyle = 'rgba(240,236,252,.55)'; g.lineWidth = 2; g.strokeRect(1, 1, CW - 2, CHh - 2);
+    g.strokeStyle = 'rgba(240,236,252,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 120); g.lineTo(CW, 120); g.moveTo(0, 480); g.lineTo(CW, 480); g.stroke();
     shards.forEach((s, i) => {
       const c = shardEls[i].cv, q = c.getContext('2d');
       q.clearRect(0, 0, c.width, c.height); q.save(); q.beginPath(); s.pl.forEach((pt, k) => q[k ? 'lineTo' : 'moveTo'](pt[0] - s.bx, pt[1] - s.by)); q.closePath();
@@ -113,7 +113,7 @@ E.shot('VitrineHook', ctx => {
       const sg = q.createLinearGradient(0, 0, s.bw, s.bh); sg.addColorStop(0, 'rgba(255,255,255,.10)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = sg; q.fillRect(0, 0, s.bw, s.bh);
       q.restore();
       q.beginPath(); s.pl.forEach((pt, k) => q[k ? 'lineTo' : 'moveTo'](pt[0] - s.bx, pt[1] - s.by)); q.closePath();
-      q.strokeStyle = 'rgba(236,250,255,.85)'; q.lineWidth = 1.6; q.stroke();
+      q.strokeStyle = 'rgba(244,238,255,.85)'; q.lineWidth = 1.6; q.stroke();
     });
     drawn = true;
   };
@@ -133,25 +133,25 @@ E.shot('VitrineHook', ctx => {
       // the case: back face + side edges (behind AMD)
       caseB = E.el(`<div class="abs" data-asset="glass-case" style="${box};-webkit-box-reflect:below 0 linear-gradient(transparent 70%,rgba(255,255,255,.16))"></div>`);
       backSvg = E.el(`<svg class="abs" width="${CW}" height="${CHh}" style="left:0;top:0;overflow:visible"></svg>`);
-      baseLight = E.el(`<div class="abs" style="left:60px;top:400px;width:640px;height:220px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(214,240,248,.34),rgba(214,240,248,0) 70%);filter:blur(10px);opacity:0"></div>`);
+      baseLight = E.el(`<div class="abs" style="left:60px;top:400px;width:640px;height:220px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(222,210,252,.34),rgba(222,210,252,0) 70%);filter:blur(10px);opacity:0"></div>`);
       caseB.append(backSvg, baseLight);
       // light burst (behind AMD and the type)
-      burst = E.el(`<div class="abs" data-asset="light-burst" style="left:${478 - 750}px;top:${780 - 750}px;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(242,255,248,1) 0%,rgba(150,255,205,.6) 10%,rgba(53,245,160,.28) 24%,rgba(14,154,104,.10) 42%,rgba(14,154,104,0) 64%);mix-blend-mode:screen;opacity:0"></div>`);
-      rays2 = E.el(`<div class="abs" style="left:${478 - 900}px;top:${780 - 900}px;width:1800px;height:1800px;border-radius:50%;background:repeating-conic-gradient(from 3deg,rgba(201,255,230,0) 0deg,rgba(201,255,230,.26) 3deg,rgba(201,255,230,0) 7deg,rgba(201,255,230,0) 13deg),repeating-conic-gradient(from 0deg,rgba(201,255,230,0) 0deg,rgba(201,255,230,.14) 5deg,rgba(201,255,230,0) 11deg,rgba(201,255,230,0) 23deg);-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,0) 58%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,0) 58%);mix-blend-mode:screen;filter:blur(3px);opacity:0"></div>`);
+      burst = E.el(`<div class="abs" data-asset="light-burst" style="left:${478 - 750}px;top:${780 - 750}px;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(248,244,255,1) 0%,rgba(205,170,255,.6) 10%,rgba(176,124,255,.28) 24%,rgba(90,43,214,.10) 42%,rgba(90,43,214,0) 64%);mix-blend-mode:screen;opacity:0"></div>`);
+      rays2 = E.el(`<div class="abs" style="left:${478 - 900}px;top:${780 - 900}px;width:1800px;height:1800px;border-radius:50%;background:repeating-conic-gradient(from 3deg,rgba(239,228,255,0) 0deg,rgba(239,228,255,.26) 3deg,rgba(239,228,255,0) 7deg,rgba(239,228,255,0) 13deg),repeating-conic-gradient(from 0deg,rgba(239,228,255,0) 0deg,rgba(239,228,255,.14) 5deg,rgba(239,228,255,0) 11deg,rgba(239,228,255,0) 23deg);-webkit-mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,0) 58%);mask-image:radial-gradient(circle,#000 0%,rgba(0,0,0,.55) 22%,rgba(0,0,0,0) 58%);mix-blend-mode:screen;filter:blur(3px);opacity:0"></div>`);
       shB = E.el(`<div class="abs" data-asset="glass-shards" style="left:0;top:0;width:1080px;height:1920px"></div>`);
-      amdEl = word('AMD', `-webkit-text-stroke:1.5px rgba(200,230,240,.26)`); amdEl.dataset.asset = 'amd-type';
+      amdEl = word('AMD', `-webkit-text-stroke:1.5px rgba(220,210,248,.26)`); amdEl.dataset.asset = 'amd-type';
       // the case front: pane, bands, etched words, cracks
       caseF = E.el(`<div class="abs" style="${box};-webkit-box-reflect:below 0 linear-gradient(transparent 76%,rgba(255,255,255,.13))"></div>`);
-      pane = E.el(`<div class="abs" style="left:0;top:0;width:${CW}px;height:${CHh}px;background:linear-gradient(135deg,rgba(190,230,240,.11),rgba(190,230,240,.03) 45%,rgba(190,230,240,.08));box-shadow:inset 0 0 0 2px rgba(235,248,250,.5),inset 0 2px 0 rgba(255,255,255,.55),0 30px 80px rgba(0,0,0,.35)"></div>`);
-      const band = (y, h) => `<div class="abs" style="left:0;top:${y}px;width:${CW}px;height:${h}px;background:linear-gradient(180deg,rgba(205,236,246,.20),rgba(205,236,246,.12));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 0 ${y ? 1 : -1}px 0 rgba(235,248,250,.35)"></div>`;
+      pane = E.el(`<div class="abs" style="left:0;top:0;width:${CW}px;height:${CHh}px;background:linear-gradient(135deg,rgba(214,204,246,.11),rgba(214,204,246,.03) 45%,rgba(214,204,246,.08));box-shadow:inset 0 0 0 2px rgba(240,236,252,.5),inset 0 2px 0 rgba(255,255,255,.55),0 30px 80px rgba(0,0,0,.35)"></div>`);
+      const band = (y, h) => `<div class="abs" style="left:0;top:${y}px;width:${CW}px;height:${h}px;background:linear-gradient(180deg,rgba(222,214,250,.20),rgba(222,214,250,.12));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 0 ${y ? 1 : -1}px 0 rgba(240,236,252,.35)"></div>`;
       pane.insertAdjacentHTML('beforeend', band(0, 120) + band(480, 100));
       glint = E.el(`<div class="abs" style="left:0;top:0;width:${CW}px;height:${CHh}px;overflow:hidden"><div style="position:absolute;left:-200px;top:-200px;width:240px;height:1000px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0))"></div></div>`);
       const etch = (txt, x, y, w) => E.el(`<div class="abs" style="left:${x}px;top:${y.toFixed(1)}px;${w ? `width:${w.toFixed(1)}px;` : ''}font-family:Anton,Inter,sans-serif;font-size:${FSL}px;line-height:${FSL}px;font-weight:400;white-space:pre;color:#F5EADC">${txt}</div>`);
       yourEl = etch('YOUR', YOURX, B1Y); yourEl.dataset.asset = 'your-type';
       nqEl = etch('NASDAQ 100', NQX, B1Y); nqEl.dataset.asset = 'nasdaq-type';
       fundEl = etch('FUND', FUNDX, B2Y); fundEl.dataset.asset = 'fund-type';
-      crackSvg = E.el(`<svg class="abs" data-asset="fracture-lines" width="${CW}" height="${CHh}" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(220,245,255,.95)) drop-shadow(0 0 12px rgba(170,230,250,.5))"></svg>`);
-      cracks.forEach(cp => cp.forEach(c => { const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pe.setAttribute('d', c.d); pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', 'rgba(244,253,255,.98)'); pe.setAttribute('stroke-width', '3'); pe.setAttribute('stroke-dasharray', c.len.toFixed(1)); pe.setAttribute('stroke-dashoffset', c.len.toFixed(1)); crackSvg.append(pe); crackEls.push({ pe, len: c.len }) }));
+      crackSvg = E.el(`<svg class="abs" data-asset="fracture-lines" width="${CW}" height="${CHh}" style="left:0;top:0;overflow:visible;filter:drop-shadow(0 0 4px rgba(232,222,255,.95)) drop-shadow(0 0 12px rgba(190,160,255,.5))"></svg>`);
+      cracks.forEach(cp => cp.forEach(c => { const pe = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pe.setAttribute('d', c.d); pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', 'rgba(248,244,255,.98)'); pe.setAttribute('stroke-width', '3'); pe.setAttribute('stroke-dasharray', c.len.toFixed(1)); pe.setAttribute('stroke-dashoffset', c.len.toFixed(1)); crackSvg.append(pe); crackEls.push({ pe, len: c.len }) }));
       caseF.append(pane, glint, yourEl, nqEl, fundEl, crackSvg);
       shF = E.el(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`);
       shards.forEach((s, i) => {
@@ -160,7 +160,7 @@ E.shot('VitrineHook', ctx => {
       });
       jEl = word('JUMPED'); jEl.dataset.asset = 'jumped-type'; jEl.style.opacity = 0;
       figEl = word(fig, `-webkit-box-reflect:below -46px linear-gradient(transparent 74%,rgba(255,255,255,.2))`); figEl.dataset.asset = 'gain-figure'; figEl.style.opacity = 0;
-      tagEl = E.el(`<div class="abs" data-asset="monday-tag" style="left:478px;top:${TAGY}px;transform:translate(-50%,-50%);padding:10px 20px 10px 24px;border-radius:12px;font-family:Inter,sans-serif;font-size:28px;line-height:32px;font-weight:600;letter-spacing:.16em;color:#F5EADC;white-space:pre;background:linear-gradient(180deg,rgba(245,234,220,.10),rgba(245,234,220,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(245,234,220,.22);opacity:0">MONDAY CLOSE</div>`);
+      tagEl = E.el(`<div class="abs" data-asset="monday-tag" style="left:${TAGX}px;top:${TAGY}px;transform:translate(0,-50%);padding:10px 20px 10px 24px;border-radius:12px;font-family:Inter,sans-serif;font-size:28px;line-height:32px;font-weight:600;letter-spacing:.16em;color:#F5EADC;white-space:pre;background:linear-gradient(180deg,rgba(245,234,220,.10),rgba(245,234,220,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(245,234,220,.22);opacity:0">MONDAY CLOSE</div>`);
       root.append(caseB, burst, rays2, shB, amdEl, caseF, jEl, figEl, tagEl, shF);
       cam.append(root);
     },
@@ -182,9 +182,9 @@ E.shot('VitrineHook', ctx => {
         const r = sD / s0, bk = (x, y) => [VPX - CX0 + (x + CX0 - VPX) * r, VPY - CY0 + (y + CY0 - VPY) * r];
         const fc = [[0, 0], [CW, 0], [CW, CHh], [0, CHh]], bc = fc.map(q => bk(...q));
         const seal = fade(P(t, SEAL, SEAL + .2)), lampK = .6 + .4 * Math.max(0, 1 - Math.abs(L.x - 478) / 700);
-        const ln = (a, b2, o) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="rgba(230,246,250,${o.toFixed(3)})" stroke-width="2"/>`;
-        backSvg.innerHTML = `<polygon points="${[fc[3], fc[2], bc[2], bc[3]].map(q => q.join(',')).join(' ')}" fill="rgba(200,235,245,${(.05 + .07 * seal).toFixed(3)})"/>` +
-          `<polygon points="${bc.map(q => q.join(',')).join(' ')}" fill="rgba(10,16,20,.25)" stroke="rgba(230,246,250,${(.16 * lampK).toFixed(3)})" stroke-width="2"/>` +
+        const ln = (a, b2, o) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="rgba(238,232,252,${o.toFixed(3)})" stroke-width="2"/>`;
+        backSvg.innerHTML = `<polygon points="${[fc[3], fc[2], bc[2], bc[3]].map(q => q.join(',')).join(' ')}" fill="rgba(220,210,248,${(.05 + .07 * seal).toFixed(3)})"/>` +
+          `<polygon points="${bc.map(q => q.join(',')).join(' ')}" fill="rgba(10,16,20,.25)" stroke="rgba(238,232,252,${(.16 * lampK).toFixed(3)})" stroke-width="2"/>` +
           fc.map((q, i) => ln(q, bc[i], .34 * lampK)).join('');
         baseLight.style.opacity = (seal * (t < SH ? 1 : 1 - P(t, SH, SH + .1))).toFixed(3);
       }
@@ -203,22 +203,23 @@ E.shot('VitrineHook', ctx => {
 
       // ---- AMD: lit into being, kick on the name, swell under pressure, leap at SH, then the subject line
       const swell = 1 + .13 * accel(P(t, tIt + .05, SH));
-      let ax, ay, asc, sx = 1, sy = 1;
+      let ax, ay, asc, sx = 1, sy = 1, rot = 0;
       const restX = VPX + (AWX - VPX) * sA + c.x, restY = VPY + (AWY - VPY) * sA + c.y, restSc = ASC * sA * swell * (1 + .03 * bump(t, tA, .3));
       const postS = 1 + .03 * ease(P(t, FIG, N + .3)), post = (x, y) => [478 + (x - 478) * postS, 760 + (y - 760) * postS];
       if (t < SH) { ax = restX; ay = restY; asc = restSc }
       else {
         const sh = F / (F + AZ - R.cam(SH - .001).z), hx0 = VPX + (AWX - VPX) * sh, hy0 = VPY + (AWY - VPY) * sh, hs0 = ASC * sh * 1.13;
         const k1 = leap(P(t, SH, SH + .15)), k2 = land(P(t, SH + .15, SH + .45)), m1 = Math.pow(Math.sin(Math.PI * P(t, SH, SH + .15)), .7), m2 = Math.sin(Math.PI * P(t, SH + .15, SH + .45));
-        ax = lerp(hx0, 478, k1); ay = lerp(lerp(hy0, 352, k1), AMD2.y, k2); asc = lerp(lerp(hs0, .70, k1), AMD2.sc, k2);
+        ax = lerp(lerp(hx0, 300, k1), AMD2.x, k2); ay = lerp(lerp(hy0, 470, k1), AMD2.y, k2); asc = lerp(lerp(hs0, .80, k1), AMD2.sc, k2);
+        rot = lerp(lerp(0, -40, k1), AMD2.rot, k2) + 4 * Math.sin(Math.PI * P(t, SH + .45, SH + .75)) * (1 - P(t, SH + .45, SH + .75));   // a hung banner: swings past and settles
         sy = (1 + .42 * m1) * (1 - .07 * m2); sx = (1 - .12 * m1) * (1 + .04 * m2);
         [ax, ay] = post(ax, ay); asc *= postS;
       }
-      place(amdEl, ax, ay, asc, sx, sy);
+      place(amdEl, ax, ay, asc, sx, sy, rot);
       const lit = t < .5 ? local(L.x, ax, asc) : 1e5;
       const amdSpec = .38 + .3 * bump(t, tA, .35);
       amdEl.style.backgroundImage = R.litBg({ edge: lit, lx: local(L.x, ax, asc), spec: amdSpec, pal: R.pal.NEUT });
-      const amdBloom = Math.min(1, P(t, 0, .4)) * (1 + .6 * bump(t, tA, .4) + .5 * P(t, tIt, SH) * (t < SH ? 1 : 0));
+      const amdBloom = soft(P(t, 0, .4)) * (1 + .6 * bump(t, tA, .4) + .5 * P(t, tIt, SH) * (t < SH ? 1 : 0));
       amdEl.style.filter = R.bloomCool(amdBloom);
       if (t < SH) { const fy = VPY + (CY0 + CHh - VPY) * s0 + c.y, bottom = ay + (FS - capMid) * asc; amdEl.style.webkitBoxReflect = `below ${(2 * (fy - bottom) / asc).toFixed(1)}px linear-gradient(transparent 72%,rgba(255,255,255,.14))` }
       else amdEl.style.webkitBoxReflect = 'none';
@@ -251,7 +252,7 @@ E.shot('VitrineHook', ctx => {
       // ---- JUMPED: arrives from in front of the lens, emissive jade, chromatic split + heat shimmer; cools on the figure
       if (t >= JIN) {
         const u = t - JIN, kin = land(P(u, 0, .13)), cool = soft(P(t, FIG, FIG + .3));
-        const [jx, jy] = post(478, JY), jsc = JSC * postS * lerp(1.45, 1, kin) * (1 - .05 * cool);
+        const [jx, jy] = post(JX, JY), jsc = JSC * postS * lerp(1.45, 1, kin) * (1 - .05 * cool);
         place(jEl, jx, jy, jsc);
         jEl.style.opacity = fade(P(u, 0, .05)).toFixed(3);
         jEl.style.backgroundImage = R.litBg({ lx: local(L.x, jx, jsc), spec: .3, pal: R.pal.JADE, pal2: R.pal.NEUT, k2: cool });
@@ -262,7 +263,7 @@ E.shot('VitrineHook', ctx => {
 
       // ---- +13.3%: condenses out of the light by rack focus, whole; MONDAY CLOSE
       if (t >= FIG) {
-        const u = t - FIG, [fx, fy] = post(478, FY), fsc = FSC * postS * lerp(1.12, 1, soft(P(u, 0, .22)));
+        const u = t - FIG, [fx, fy] = post(FX, FY), fsc = FSC * postS * lerp(1.12, 1, soft(P(u, 0, .22)));
         place(figEl, fx, fy, fsc);
         figEl.style.opacity = fade(P(u, 0, .07)).toFixed(3);
         const sweep = lerp(-300, 1500, ease(P(t, tPc, tPc + .42)));
@@ -271,7 +272,7 @@ E.shot('VitrineHook', ctx => {
       } else figEl.style.opacity = 0;
       if (t >= TAG) {
         const u = t - TAG, k = soft(P(u, 0, .27));
-        css(tagEl, { opacity: fade(P(u, 0, .13)).toFixed(3), transform: `translate(-50%,-50%) translateY(${((postS - 1) * (TAGY - 760)).toFixed(1)}px) scale(${(lerp(.92, 1, k) * postS).toFixed(4)})`, filter: `blur(${(10 * (1 - blurE(P(u, 0, .13)))).toFixed(2)}px)` });
+        css(tagEl, { opacity: fade(P(u, 0, .13)).toFixed(3), transform: `translate(${((postS - 1) * (TAGX - 478)).toFixed(1)}px,-50%) translateY(${((postS - 1) * (TAGY - 760)).toFixed(1)}px) scale(${(lerp(.92, 1, k) * postS).toFixed(4)})`, filter: `blur(${(10 * (1 - blurE(P(u, 0, .13)))).toFixed(2)}px)` });
       } else tagEl.style.opacity = 0;
     },
   };
