@@ -1,9 +1,7 @@
 {
  "pass": true,
  "fails": [],
- "warnings": [
-  "opener.moves not declared (leader/impact/ground/exit/type) — repeats can't be checked"
- ],
+ "warnings": [],
  "company_on_screen_s": 0.0,
  "declared": [
   {
@@ -15,7 +13,11 @@
    "purpose": "tension"
   },
   {
-   "text": "NASDAQ 100 FUND",
+   "text": "NASDAQ 100",
+   "purpose": "context"
+  },
+  {
+   "text": "FUND",
    "purpose": "context"
   },
   {
