@@ -3,43 +3,41 @@
  "used": {
   "director": {
    "hook_leader": [
-    "a swinging key lamp in a dark gallery ea"
+    "scissor cut paper pieces hand pasted dow"
    ],
    "hook_impact": [
-    "glass",
-    "shatter"
+    "paper tear the kraft sheet rips open fro"
    ],
    "hook_ground": [
-    "dark gallery with one cool lamp pool war"
+    "kraft zine stock with fibres and mottlin"
    ],
    "hook_exit": [
-    "glass"
+    "page peel the whole paste up curls off f"
    ],
    "theme": [
     "ember"
    ],
    "background": [
-    "gallery-pool"
+    "kraft-zine"
    ],
    "caption_style": [
-    "caption-lit-glass"
+    "caption-scrap-strip"
    ],
    "signature": [
-    "GlassPick"
+    "CutArgument"
    ],
    "novelty": [
-    "vitrine-burst",
-    "lamp-lit-type",
-    "shard-wipe",
-    "vitrine-reform",
-    "gallery-pool",
-    "caption-lit-glass",
-    "heat-shimmer-impact"
+    "paper-tear-hook",
+    "page-peel",
+    "riso-cutout",
+    "kraft-zine",
+    "caption-scrap-strip",
+    "collage-argument"
    ],
    "broll_kinds": [],
    "local_shots": [
-    "GlassPick",
-    "VitrineHook"
+    "CutArgument",
+    "TearHook"
    ]
   },
   "colorist": {
@@ -59,11 +57,13 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "glass"
+    "page peel the whole paste up curls off f"
    ]
   },
   "pacer": {
-   "rhythm": []
+   "rhythm": [
+    "20-24 hits/10s · gaps varied"
+   ]
   },
   "storyteller": {
    "angle": [
