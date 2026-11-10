@@ -19,6 +19,17 @@ Format:
 ```
 
 ## Open
+### 2026-11-10 · proposal (for the learner → PLAYBOOK) · Explainer-body diagram rules
+- Needed by: none yet (link-learned from ig-DfKaOBqjUr4: diagramdesign.dev / github.com/cathrynlavery/diagram-design, MIT; skills.wondel.ai refactoring-ui, MIT; not installed)
+- Proposed rules (evidence 1 card each; the learner decides wording, numbering and counts):
+  - Ask first whether the diagram beats one sentence. If it doesn't, cut it to a line plus a figure.
+  - Pick the shape by the claim: signed parts from start to end → waterfall; one amount splitting → sankey/SplitFigure (≤ 3 columns); ordered dates → timeline; ownership/holdco → layer stack/nested; self-feeding cycle → loop; shrink per stage → funnel; 2 dates × names → slopegraph.
+  - One diagram per shot, ≤ 9 nodes / ≤ 12 connectors / ≤ 8 bars. Over budget means two shots (overview → detail).
+  - The accent goes on 1–2 elements, the one the VO line is about. Gain/loss also carries a printed sign or a fill weight, never hue alone.
+  - The diagram builds in ≤ 8 ordered steps with ≤ 2 entering at once, landed on the spoken words, and its end frame reads as a complete still. Don't animate routes or labels.
+  - A waterfall/sankey must add up exactly (the engine checks the totals, like PriceLine computes the %).
+- Engine follow-up: `Waterfall` and `FlowSplit` (3-column sankey) shots/slide types, with a sum check. Stand-in: `steps` / SplitFigure chips.
+
 ### 2026-11-10 · shot · KineticHook (splat / letter-build / slam / particle)
 - Needed by: none yet (ig-DfEBI1SFOQS; editor wants this level of opening hook before the explainer)
 - Stand-in used: OpeningFigure with a single enter

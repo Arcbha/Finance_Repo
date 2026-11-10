@@ -21,6 +21,9 @@
     "amd-google-epyc-rally__crucible-rejected",
     "amd-google-epyc-rally__foldout-rejected",
     "amd-google-epyc-rally__fundbelt-rejected"
+   ],
+   "techniques": [
+    "SDF type: turn the glyph into a distance field (rasterise the real font, then a distance transform, or an MSDF atlas) and shade it: smoothstep(-aa, aa, d) fill, abs(d) - w stroke, d - r to inflate, abs(d) - r for outline rings, d += noise*k for a melting edge, smooth-union to fuse letters; fwidth(d) keeps the edge crisp at any scale. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/sdf-2d.md"
    ]
   },
   "editorial-swiss": {
@@ -55,6 +58,15 @@
    ],
    "used_by": [
     "amd-google-epyc-rally__lidlift-rejected"
+   ],
+   "techniques": [
+    "Raymarched SDF object: build the chip, coin or document from rounded-box, capped-cylinder and smooth-union SDFs, sphere-trace at most 128 steps, add soft shadow and SDF ambient occlusion; the camera orbit, lid lift or assembly is a function of t only. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/SKILL.md",
+    "Volumetric launch light: one shaft of light through haze behind the object; march at most 32 steps, transmittance exp(-sigma*d) (Beer-Lambert), Henyey-Greenstein phase with g about 0.6-0.8 for a forward-scattered glow, dither the start offset by a pixel hash to remove banding. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/volumetric-rendering.md",
+    "One persistent world, chapters as data: one renderer and one scene for the whole beat run; each beat stores camera position, target, FOV, key/fill/rim intensity, fog and focus objects, and the frame lerps between adjacent beats. Six dolly-ins at the same centre are not six shots: each beat exposes a new spatial relationship (approach, reveal, passage, scale change, inspection, departure). https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds",
+    "Camera as cinematography: a Catmull-Rom path parameterised by beat progress (not arc length), checked for clipping and target flips; replace scroll damping (history-dependent) with a closed-form ease of t so any frame renders alone. https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds",
+    "Light roles before effects: one authored key direction, a restrained fill, a rim, emissive practicals that match their bloom; fog separates depth planes; post (bloom, grain, vignette) only after the bare frame is composed. https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds",
+    "Believable surfaces: silhouette first, then medium forms, then accents; edges get thickness, bevels and contact points (paper-thin edges read fake); colour maps sRGB, normal/roughness/AO linear; wear is causal (edges polish, recesses collect grime), never a uniform grunge filter. https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds",
+    "The object has to be named by the line: a 3D object or live shader only goes in the beat whose spoken words name its idea; if the beat loses no meaning without it, delete it. At most one live WebGL piece per frame. https://craftwork.design/skill"
    ]
   },
   "collage-zine": {
@@ -101,7 +113,17 @@
    ],
    "composition": "a field that resolves into a shape",
    "motion": "assembly, flow fields, swarm, dissolve",
-   "refs": []
+   "refs": [],
+   "techniques": [
+    "Stateless particles: every particle is a pure function of (id, t), position from an integer hash of its id plus an eased path; no buffers, no frame feedback, so frames stay exact, parallel and resumable in render.py. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/particle-system.md",
+    "Particles assembling the figure: rasterise the real numeral (the language's display face) into a 2D canvas, sample N target points from its ink, give each id a start point in a noise field and a delay from hash(id); pos = mix(start + flow drift, target, ease(k(t - delay))). The field resolves into the number on the spoken word. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/particle-system.md",
+    "Brightness budget: N particles x peak per particle must stay under about 5 (single pass) or the swarm washes to white; streaks and trails use exp(-dist) or smoothstep falloff, never 1/(d^2 + tiny eps). https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/particle-system.md",
+    "Trails without history: frame-feedback ping-pong (prev*0.9 + now) depends on the previous frame, so it breaks out-of-order rendering; draw a trail by evaluating the same particle at t - k*dt for k = 1..6 in one frame, fading with k. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/particle-system.md",
+    "Domain-warped field: fbm(p + fbm(p)) (two layers is already organic, three is the ceiling), rotate the domain between octaves (mat2 0.8, 0.6, -0.6, 0.8) to kill grid artefacts, inject t only into the lowest octave (flow) and the highest (shimmer); let the data drive warp amplitude so the field calms to zero as the figure lands. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/domain-warping.md",
+    "Pseudo-3D lit field: finite-difference normal of the scalar field plus one directional light turns a flat noise or a price series into embossed terrain with real depth, no 3D scene needed. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/domain-warping.md",
+    "Palette from the colorist, not the shader: map the field through the reel's grade stops (or a cosine palette fitted to them); a default rainbow or purple glow is a foreign style. https://github.com/MiniMax-AI/skills/tree/main/skills/shader-dev/techniques/domain-warping.md",
+    "Beats as a state ledger: declare per-beat field parameters (density, warp, light, particle share) as data and interpolate between adjacent beats with segment(t) -> {a, b, k}; a beat that differs only by its caption is not a beat. https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/build-threejs-scroll-worlds"
+   ]
   },
   "cinematic-photo": {
    "carrier": "full-bleed photography (the place, the person) graded like film; type is a title card",
@@ -127,5 +149,6 @@
    "motion": "line draw-on, squash and stretch, character reactions",
    "refs": []
   }
- }
+ },
+ "_techniques": "Technique notes are ideas distilled from third-party skills (MIT unless noted, shader-dev is MIT, MengTo/Skills is MIT, Craftwork SKILL.md has no open licence: ideas only). Write our own code from them; never paste a skill's code. Live GLSL runs in this engine's Chromium on SwiftShader (software WebGL2): keep loops under the shader-dev budget (march <= 128 steps, volume <= 32, fbm <= 6 octaves). The library expands the horizon; it never limits creativity."
 }

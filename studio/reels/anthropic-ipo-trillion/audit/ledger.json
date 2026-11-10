@@ -15,10 +15,18 @@
    "local_shots": []
   },
   "colorist": {
-   "accent_family": [],
-   "accent": [],
-   "ground_family": [],
-   "grade": []
+   "accent_family": [
+    "magenta"
+   ],
+   "accent": [
+    "#e040ff"
+   ],
+   "ground_family": [
+    "dark-neutral"
+   ],
+   "grade": [
+    "shadows cool · highlights warm · grain · vignette"
+   ]
   },
   "transitioner": {
    "handoff_curve": [],
