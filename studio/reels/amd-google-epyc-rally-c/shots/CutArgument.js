@@ -71,7 +71,7 @@ E.shot('CutArgument', ctx => {
       amd.style.transformOrigin = '50% 50%';
       tA = Z.tapeEl(150, 42, 'tape-amd-3');
       under = E.el(`<svg data-asset="marker-underline" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><path fill="none" stroke="${Z.RED}" stroke-width="9" stroke-linecap="round"/></svg>`);
-      underP = under.querySelector('path'); underP.setAttribute('d', Z.handPath([[432, 1046], [560, 1040], [700, 1050], [862, 1038]], 137, 8));
+      underP = under.querySelector('path'); underP.setAttribute('d', Z.handPath([[452, 1094], [580, 1088], [720, 1098], [882, 1086]], 137, 8));
       cam.append(grp, cut, cpu, tC, amd, tA, word, arrow, under);
     },
     render(t) {
@@ -94,13 +94,13 @@ E.shot('CutArgument', ctx => {
       cutP.style.strokeDasharray = gc ? '22 14' : '0 2000';
       cut.style.clipPath = `inset(0 0 ${((1 - gc) * 100).toFixed(1)}% 0)`; cut.style.opacity = gc ? 1 : 0;
       const u = land(E.P(s, at.but + .03, at.but + .30));
-      grp.style.transform = `translate(${(-270 * u).toFixed(1)}px,${(18 * u).toFixed(1)}px) scale(${(1 - .22 * u).toFixed(4)})`;
+      grp.style.transform = `translate(${(36 - 306 * u).toFixed(1)}px,${(18 * u).toFixed(1)}px) scale(${(1.08 - .30 * u).toFixed(4)})`;
       // ---- AMD side ----
       k = Z.slap(s, at.still); b = Z.boil(31, s);
       Z.pose(cpu, 560, 470, -3 + k.r, k.s, k.o, b);
       g = Z.grow(s, at.still + .13, 3);
       Z.pose(tC, 760, 452, 22, 1, g ? .95 : 0); tC.style.transform += ` scaleX(${g})`;
-      glyphs.forEach((el, i) => { const G = GLY[i], kk = Z.slap(s, gT[i]), bb = Z.boil(40 + i, s, .7); Z.pose(el, 432 + i * 72, 912 + G.dy, G.r + kk.r, kk.s, kk.o, bb) });
+      glyphs.forEach((el, i) => { const G = GLY[i], kk = Z.slap(s, gT[i]), bb = Z.boil(40 + i, s, .7); Z.pose(el, 452 + i * 72, 960 + G.dy, G.r + kk.r, kk.s, kk.o, bb) });
       const ga = Z.grow(s, at.picked + .04, 4, 2 / 30);
       arrP.style.strokeDasharray = '900'; arrP.style.strokeDashoffset = String(900 * (1 - ga)); arrow.style.opacity = ga ? 1 : 0;
       headP.style.opacity = s >= at.picked + .37 ? 1 : 0;

@@ -78,7 +78,7 @@
     for (const k of ['n', 's', 'e', 'w']) bx.f[k].style.background = K.shade(base, rot(chain, NORM[k]), o);
   };
   K.normal = (chain, k) => rot(chain, NORM[k]);
-  K.blurBox = (bx, px, extra = '') => { const v = px > .15 ? `blur(${px.toFixed(2)}px)${extra}` : (extra || 'none'); for (const k in bx.f) bx.f[k].style.filter = v };
+  K.blurBox = (bx, px, skipTop) => { const v = px > .15 ? `blur(${px.toFixed(2)}px)` : 'none'; for (const k in bx.f) if (!(skipTop && k === 't')) bx.f[k].style.filter = v };
   // a softbox reflection band on a flat top face: where the band sits depends on how far the face normal is from the half vector
   K.metal = (base, n, rz, o = {}) => {
     const L = light(n, o), c1 = shadeRGB(base, L), c2 = shadeRGB(base.map(x => x * .55), L);
@@ -100,9 +100,9 @@
   // THE EPYC PACKAGE — substrate 630×650, lid 520×540, IO die + 12 CCDs; engraving on the lid, the figure on its copper underside
   // =====================================================================================================
   const SUB = [630, 650, 16], LID = [520, 540, 20];
-  const DIES = [{ id: 'io', x: 0, y: 0, w: 262, h: 150, rise: 128, o: 0 }];
+  const DIES = [{ id: 'io', x: 0, y: 0, w: 262, h: 150, rise: 150, o: 0 }];
   [-1, 1].forEach((sx, si) => [-205, -123, -41, 41, 123, 205].forEach((y, j) => {
-    const n = si * 6 + j; DIES.push({ id: 'ccd' + n, x: sx * 198, y, w: 78, h: 60, rise: 52 + Math.round(K.hash(n + 3) * 46), o: [.03, .07, .08, .12, .15, .19, .05, .1, .13, .14, .2, .23][n] });
+    const n = si * 6 + j; DIES.push({ id: 'ccd' + n, x: sx * 198, y, w: 78, h: 60, rise: 70 + Math.round(K.hash(n + 3) * 70), o: [.03, .07, .08, .12, .15, .19, .05, .1, .13, .14, .2, .23][n] });
   }));
   const CAPS = []; [-1, 1].forEach((sx, si) => [-262, -180, -96, -30, 52, 118, 196, 270].forEach((y, j) => CAPS.push({ x: sx * 289, y: y + (si ? 14 : 0), r: si ? 90 : 90 })));
   [-1, 1].forEach(sy => [-200, -70, 64, 188].forEach(x => CAPS.push({ x: x + (sy > 0 ? 22 : 0), y: sy * 299, r: 0 })));
@@ -136,14 +136,14 @@
     H.jumped = E.el(`<div data-asset="jumped-mark" class="abs" style="left:0;top:0;width:${io.w}px;height:${io.h}px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:56px;letter-spacing:.1em;padding-left:.1em;color:rgb(236,251,255);opacity:0">JUMPED</div>`);
     io.bx.f.t.appendChild(H.jumped);
     // die bloom (light pouring out of the open package)
-    H.bloom = E.el(`<div data-asset="die-bloom" style="position:absolute;left:-420px;top:-430px;width:840px;height:860px;transform:translateZ(${SUB[2] + 9}px);background:radial-gradient(closest-side,${rgba(C.accent, .42)},${rgba(C.accent, .12)} 55%,${rgba(C.accent, 0)});mix-blend-mode:screen;opacity:0;pointer-events:none"></div>`);
+    H.bloom = E.el(`<div data-asset="die-bloom" style="position:absolute;left:-420px;top:-430px;width:840px;height:860px;transform:translateZ(${SUB[2] + 9}px);background:radial-gradient(closest-side,${rgba(C.accent, .42)},${rgba(C.accent, .12)} 55%,${rgba(C.accent, 0)});opacity:0;pointer-events:none"></div>`);
     H.g.appendChild(H.bloom);
     // lid: nickel top (engraving), copper underside (the figure)
     H.lidG = E.el(`<div style="${G}"></div>`);
     H.lid = K.box(LID[0], LID[1], LID[2], { topAsset: 'ihs-lid', topCss: 'border-radius:16px;overflow:hidden;clip-path:polygon(4% 0,96% 0,100% 3.5%,100% 96.5%,96% 100%,4% 100%,0 96.5%,0 3.5%)', bottomCss: 'border-radius:16px;overflow:hidden' });
     H.lid.f.b.setAttribute('data-asset', 'copper-underside');
     H.lidG.appendChild(H.lid.g); H.g.appendChild(H.lidG);
-    const lt = H.lid.f.t, ENG = 'rgba(28,34,40,.82)';
+    const lt = H.lid.f.t, ENG = 'rgba(14,18,22,.9)';
     H.logo = E.el(`<div data-asset="amd-engraving" class="abs" style="left:94px;top:84px;width:330px;height:79px;background:${ENG};-webkit-mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat"></div>`);
     H.logoGlint = E.el(`<div class="abs" style="left:94px;top:84px;width:330px;height:79px;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 70%);background-size:300% 100%;-webkit-mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;mask:url(${E.asset('assets/logo-amd.svg')}) center/contain no-repeat;opacity:0"></div>`);
     H.epyc = E.el(`<div class="abs" style="left:98px;top:186px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.62em;color:${ENG}">EPYC</div>`);
@@ -157,8 +157,8 @@
     lb.appendChild(E.el(`<div class="abs" style="inset:0;background:radial-gradient(90% 70% at 50% 40%,rgba(255,190,140,.16),rgba(0,0,0,0) 70%)"></div>`));
     DIES.forEach(d => lb.appendChild(E.el(`<div class="abs" style="left:${LID[0] / 2 + d.x - d.w / 2}px;top:${LID[1] / 2 + d.y - d.h / 2}px;width:${d.w}px;height:${d.h}px;border-radius:4px;background:rgba(60,28,14,.35);box-shadow:inset 0 0 0 1px rgba(255,200,160,.12)"></div>`)));
     H.figLight = E.el(`<div class="abs" style="left:40px;top:150px;width:440px;height:220px;border-radius:30px;background:radial-gradient(closest-side,${rgba(C.accent, .35)},${rgba(C.accent, 0)});opacity:0"></div>`);
-    H.fig = E.el(`<div data-asset="gain-figure" class="abs" style="left:0;top:168px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:132px;line-height:1;letter-spacing:-.02em;color:rgb(244,250,252)"></div>`);
-    H.tag = E.el(`<div data-asset="monday-tag" class="abs" style="left:0;top:338px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.34em;padding-left:.34em;color:rgba(255,236,222,.9);opacity:0">MONDAY CLOSE</div>`);
+    H.fig = E.el(`<div data-asset="gain-figure" class="abs" style="left:0;top:168px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:112px;line-height:1;letter-spacing:-.03em;color:rgb(244,250,252)"></div>`);
+    H.tag = E.el(`<div data-asset="monday-tag" class="abs" style="left:0;top:318px;width:${LID[0]}px;text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;letter-spacing:.34em;padding-left:.34em;color:rgba(255,236,222,.9);opacity:0">MONDAY CLOSE</div>`);
     lb.append(H.figLight, H.fig, H.tag);
     stage.appendChild(H.g);
     return H;
@@ -179,18 +179,18 @@
     const X0 = G0 - .44;                                  // reassembly starts (the hook's exit)
     const k0 = K.land(P(t, -.06, .5));                    // frame 0 is already turning toward the lens
     let rx = lerp(74, 47, k0), rz = lerp(-34, -15, k0) + Math.min(t, X0) * 1.9;
-    let x = lerp(520, 478, k0), y = 905, z = lerp(-40, 40, k0) + Math.min(t, J) * 14;
+    let x = lerp(520, 478, k0), y = 830, z = lerp(-40, 40, k0) + Math.min(t, J) * 14;
     const b = K.accel(P(t, IT, J));                       // pressure build
     z += b * 70; rx += b * 3;
     const tremor = b * (1 - P(t, J, J + .05)) * 2.2;
     x += Math.sin(t * 97) * tremor; y += Math.cos(t * 83) * tremor;
     const drop = K.expo(P(t, J, J + .5));                 // the package sinks away as its lid flies to the lens
-    y += drop * 215; z -= drop * 110; x += drop * 34;
+    y += drop * 200; z -= drop * 120; x += drop * 78;
     z += 64 * Math.sin(Math.PI * P(t, J, J + .38)) * (1 - .3 * P(t, J, J + .38));   // the jump itself
     // lid
     let lift = 7 * b + Math.sin(t * 61) * tremor * .6, ly = 0, lx = 0, th = 0;
     const L1 = K.expo(P(t, J, J + .42)), L2 = K.heavy(P(t, J, J + .58));
-    lift += L1 * 420; ly -= L2 * 250; lx -= L2 * 40;
+    lift += L1 * 430; ly -= L2 * 270; lx -= L2 * 150;
     th = 131 * E.bez(.45, 0, .22, 1)(P(t, J + .05, F - .03));
     // die rise / light
     const dieLit = P(t, J - .04, J + .1);
@@ -204,20 +204,21 @@
     seam = seam * (1 - P(t, X0, X0 + .2)) + seat * .7;
     bloom *= 1 - P(t, X0 + .05, X0 + .4);
     const ex0 = 1;
-    let s = .92, ex = ex0;
+    let s = 1, ex = ex0;
     const go = K.sym(P(t, G0 - .3, G0 + .55));
-    const park = { x: 150 - (t - G0) * 3, y: 560 + (t - G0) * 2, z: 330, rx: 63, rz: 30 + (t - G0) * 1.2, s: .64 };
+    const park = { x: 110 - (t - G0) * 3, y: 470 + (t - G0) * 2, z: 380, rx: 60, rz: 30 + (t - G0) * 1.2, s: .9 };
     x = lerp(x, park.x, go); y = lerp(y, park.y, go); z = lerp(z, park.z, go); rx = lerp(rx, park.rx, go); rz = lerp(rz, park.rz, go);
-    s = lerp(s, park.s, go); ex = lerp(ex, .42, go);
+    s = lerp(s, park.s, go); ex = lerp(ex, .36, go);
+    let fg = go;
     // picked: out of the foreground, down into the socket of Google's tray
     if (PK !== undefined && t > PK - .06) {
       const sp = K.socketPose(t, A), g2 = K.heavy(P(t, PK - .06, AM + .07));
       const arc = Math.sin(Math.PI * g2) * 90;
       x = lerp(x, sp.x, g2); y = lerp(y, sp.y, g2); z = lerp(z, sp.z, g2) + arc; rx = lerp(rx, sp.rx, g2); rz = lerp(rz, sp.rz, g2);
-      s = lerp(s, sp.s, g2); ex = lerp(ex, 1, K.soft(P(t, PK, AM)));
+      s = lerp(s, sp.s, g2); ex = lerp(ex, 1, K.soft(P(t, PK, AM))); fg *= 1 - K.soft(g2);
     }
     const dk = DIES.map(d => K.expo(P(t, J + .02 + d.o, J + .36 + d.o)) * (1 - sink));
-    return { x, y, z, rx, rz, s, ex, lift, ly, lx, th, seam, bloom, dieLit: dieLit * (1 - sink), dk, re, seat };
+    return { x, y, z, rx, rz, s, ex, fg, lift, ly, lx, th, seam, bloom, dieLit: dieLit * (1 - sink), dk, re, seat };
   };
 
   // the TPU tray's pose (enters at the hook's exit) and where its host socket puts the package
@@ -235,13 +236,14 @@
   // render the package for pose p; zf = focus plane; A = anchors (for the engraving reveals and caps)
   K.renderPackage = (H, t, p, zf, A) => {
     K.place(H.g, p);
+    const dof = (z, f, k, m) => Math.min(12, K.dof(z, f, k, m) + p.fg * 10);
     const ch = [['x', p.rx], ['z', p.rz]];
     const o = { ex: p.ex };
     // substrate
     K.shadeSides(H.sub, ch, [40, 46, 44], { ...o, spec: .25 });
     const zSub = K.worldZ(p, ch, [0, 0, 8]);
-    K.blurBox(H.sub, K.dof(zSub, zf));
-    H.sub.f.t.style.filter = `${K.dof(zSub, zf) > .15 ? `blur(${K.dof(zSub, zf).toFixed(2)}px) ` : ''}brightness(${(.45 + .7 * p.ex * (.35 + .65 * Math.max(0, K.normal(ch, 't')[2]))).toFixed(3)})`;
+    K.blurBox(H.sub, dof(zSub, zf));
+    H.sub.f.t.style.filter = `${dof(zSub, zf) > .15 ? `blur(${dof(zSub, zf).toFixed(2)}px) ` : ''}brightness(${(.45 + .7 * p.ex * (.35 + .65 * Math.max(0, K.normal(ch, 't')[2]))).toFixed(3)})`;
     // caps catch the die-light one after another, faster and faster, as the pressure builds
     const IT = A.it, J = A.jumped;
     H.caps.forEach((g, i) => {
@@ -263,7 +265,7 @@
       d.sheen.style.background = `linear-gradient(${(100 + i * 9) % 180}deg, rgba(0,0,0,0) 35%, ${rgba(C.accent, .22 * p.dieLit)} 50%, rgba(0,0,0,0) 65%)`;
       d.glow.style.opacity = (p.dieLit * (.55 + .45 * p.dk[i])).toFixed(3);
       const zD = K.worldZ(p, ch, [d.x, d.y, SUB[2] + dz]);
-      K.blurBox(d.bx, K.dof(zD, zf));
+      K.blurBox(d.bx, dof(zD, zf));
     });
     H.jumped.style.opacity = p.dieLit.toFixed(3);
     H.jumped.style.textShadow = `0 0 ${(18 + 10 * p.bloom).toFixed(1)}px ${rgba(C.accent, .95)}, 0 0 3px ${rgba(C.accent, 1)}`;
@@ -271,16 +273,16 @@
     // lid
     H.lidG.style.transform = `translate3d(${p.lx.toFixed(2)}px,${p.ly.toFixed(2)}px,${(SUB[2] + 2 + p.lift).toFixed(2)}px) rotateX(${p.th.toFixed(3)}deg)`;
     const lch = [['x', p.rx], ['z', p.rz], ['x', p.th]];
-    K.shadeSides(H.lid, lch, [150, 156, 160], { ...o, spec: .9, pow: 30, rim: 1.6 });
+    K.shadeSides(H.lid, lch, [110, 116, 122], { ...o, spec: .9, pow: 30, rim: 1.6 });
     const ln = K.normal(lch, 't'), lbN = K.normal(lch, 'b');
-    H.lid.f.t.style.background = K.metal([168, 174, 180], ln, p.rz, { ...o, gloss: .62 });
+    H.lid.f.t.style.background = K.metal([132, 138, 144], ln, p.rz, { ...o, gloss: .5 });
     H.lid.f.b.style.background = K.metal([196, 110, 66], lbN, p.rz, { ...o, gloss: .4, bounce: .2 });
     const zLid = K.worldZ(p, ch, [p.lx, p.ly, SUB[2] + p.lift + LID[2]]);
-    K.blurBox(H.lid, K.dof(zLid, zf) * .8);
+    K.blurBox(H.lid, dof(zLid, zf) * .8, p.fg < .05);
     // engraving: each line blurs by its own depth on the tilted lid (the rack is physical)
     const zLogo = K.worldZ(p, ch, [p.lx - 90, p.ly - 146, SUB[2] + p.lift + LID[2]]);
     const zFund = K.worldZ(p, ch, [p.lx - 60, p.ly + 120, SUB[2] + p.lift + LID[2]]);
-    const bLogo = K.dof(zLogo, zf, .03), bFund = K.dof(zFund, zf, .03);
+    const bLogo = dof(zLogo, zf, .03), bFund = dof(zFund, zf, .03);
     H.logo.style.filter = bLogo > .15 ? `blur(${bLogo.toFixed(2)}px)` : 'none';
     H.epyc.style.filter = H.logo.style.filter;
     const gl = P(t, .16, .62);
@@ -290,7 +292,7 @@
     } else H.fundSp.forEach(s => E.css(s, { opacity: '1', filter: bFund > .15 ? `blur(${bFund.toFixed(2)}px)` : 'none' }));
     // the figure: lit from the open package below, lands whole when the underside turns to the lens
     const F = A.thirteen, fl = P(t, F - .04, F + .1);
-    const bFig = K.dof(K.worldZ(p, ch, [p.lx, p.ly, SUB[2] + p.lift]), zf, .03);
+    const bFig = dof(K.worldZ(p, ch, [p.lx, p.ly, SUB[2] + p.lift]), zf, .03);
     E.css(H.fig, { filter: bFig > .15 ? `blur(${bFig.toFixed(2)}px)` : 'none',
       textShadow: `0 0 ${(6 + 26 * fl * (1 - .5 * P(t, F + .1, F + .7))).toFixed(1)}px ${rgba(C.accent, (.25 + .6 * fl).toFixed(3))}, 0 2px 0 rgba(90,40,18,.6)` });
     H.figLight.style.opacity = (fl * (1 - p.re) * .9).toFixed(3);
@@ -346,11 +348,11 @@
     const ch = [['x', p.rx], ['z', p.rz]], n = K.normal(ch, 't');
     const zT = K.worldZ(p, ch, [0, 0, 0]), b = K.dof(zT, zf);
     K.shadeSides(T.pcb, ch, [24, 34, 32], { spec: .2, rim: 1.2 });
-    K.blurBox(T.pcb, b);
+    K.blurBox(T.pcb, b, true);
     K.shadeSides(T.tsub, ch, [30, 36, 36], { rim: 1.2 }); K.blurBox(T.tsub, b);
     K.shadeSides(T.tlid, ch, [150, 156, 160], { spec: .8, rim: 1.4 });
     T.tlid.f.t.style.background = K.metal([164, 170, 176], n, p.rz, { gloss: .55 });
-    K.blurBox(T.tlid, b);
+    K.blurBox(T.tlid, b, true);
     T.hbm.forEach((h, i) => {
       K.shadeSides(h, ch, [28, 32, 38], { rim: 1.3 });
       const g = P(t, A.google + .22 + i * .07, A.google + .7 + i * .07);

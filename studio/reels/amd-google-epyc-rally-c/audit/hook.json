@@ -1,0 +1,49 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "AMD",
+   "purpose": "company"
+  },
+  {
+   "text": "in your",
+   "purpose": "tension"
+  },
+  {
+   "text": "NASDAQ-100",
+   "purpose": "context"
+  },
+  {
+   "text": "fund",
+   "purpose": "context"
+  },
+  {
+   "text": "jumped",
+   "purpose": "tension"
+  },
+  {
+   "text": "+13.3%",
+   "purpose": "figure"
+  },
+  {
+   "text": "IN A DAY",
+   "purpose": "context"
+  },
+  {
+   "text": "own AI chips",
+   "purpose": "context"
+  },
+  {
+   "text": "TPU",
+   "purpose": "context"
+  },
+  {
+   "text": "PICKED",
+   "purpose": "payoff"
+  }
+ ],
+ "window_s": 5.0
+}
