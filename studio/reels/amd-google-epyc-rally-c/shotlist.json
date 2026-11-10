@@ -1,9 +1,9 @@
 {
- "slug": "amd-google-epyc-rally",
+ "slug": "amd-google-epyc-rally-c",
  "theme": "ember",
- "background": "gallery-pool",
+ "background": "kraft-zine",
  "camera": "v2",
- "signature": "GlassPick",
+ "signature": "CutArgument",
  "captions": {
   "style": "play",
   "rhythm": "even",
@@ -15,12 +15,12 @@
    0.018
   ],
   "rotation": [
-   "lit-glass"
+   "scrap-strip"
   ]
  },
  "shots": [
   {
-   "type": "VitrineHook",
+   "type": "TearHook",
    "props": {
     "fig": "figures:amd_mon_close_pct",
     "aroll": true,
@@ -39,13 +39,13 @@
    }
   },
   {
-   "type": "GlassPick",
+   "type": "CutArgument",
    "props": {
     "aroll": true,
     "kinetic": true
    },
    "anchors": {
-    "in": "word:Google-0.39",
+    "in": "word:Google-0.04",
     "google": "word:Google",
     "makes": "word:makes",
     "own": "word:own",
@@ -54,7 +54,7 @@
     "but": "word:but",
     "still": "word:still",
     "picked": "word:picked",
-    "amd": "word:AMD"
+    "amd": "word:AMD#2"
    }
   },
   {
@@ -86,6 +86,7 @@
   }
  ],
  "opener": {
+  "design_language": "collage-zine",
   "style": "bold",
   "company": [
    "AMD",
@@ -97,19 +98,19 @@
     "purpose": "company"
    },
    {
-    "text": "YOUR",
+    "text": "in your",
     "purpose": "tension"
    },
    {
-    "text": "NASDAQ 100",
+    "text": "NASDAQ-100",
     "purpose": "context"
    },
    {
-    "text": "FUND",
+    "text": "fund",
     "purpose": "context"
    },
    {
-    "text": "JUMPED",
+    "text": "jumped",
     "purpose": "tension"
    },
    {
@@ -117,84 +118,62 @@
     "purpose": "figure"
    },
    {
-    "text": "MONDAY CLOSE",
+    "text": "IN A DAY",
     "purpose": "context"
    },
    {
-    "text": "GOOGLE",
+    "text": "own AI chips",
+    "purpose": "context"
+   },
+   {
+    "text": "TPU",
+    "purpose": "context"
+   },
+   {
+    "text": "PICKED",
     "purpose": "payoff"
    }
   ],
   "moves": {
-   "leader": "a swinging key lamp in a dark gallery: each word exists only once the lamp's light reaches it, no travelling object",
-   "impact": "vitrine burst: the museum glass case cracks under pressure and bursts toward the lens in 3D shards while light pours out and AMD leaps out of it",
-   "ground": "dark gallery with one cool lamp pool, warm-black corners and a polished black floor that reflects the type, depth-of-field planes",
-   "exit": "foreground shard wipe: a dark glass shard crosses the lens and the scene behind it is GOOGLE",
-   "type": "Anton lit like metal: cool-white gradient with bloom, the stake word emissive EUV violet with a chromatic split and heat shimmer, warm-white etched labels",
-   "layout": "an L, never the centred stack: after the burst AMD swings 90° and hangs as a vertical banner spine on the left, JUMPED and the MONDAY CLOSE tag sit in the right column, +13.3% is the full-width base"
+   "leader": "scissor-cut paper pieces hand-pasted down in stop-motion on 2s: each piece is pressed onto the kraft with one overshoot and a wiggle, masking tape pulled on in three poses; nothing travels to a word",
+   "impact": "paper tear: the kraft sheet rips open from the left edge in four accelerating steps, and on the stake word its lower half is torn away, taking the fund labels with it and uncovering the vermilion word that was under the paper; the cut-out of Lisa Su hops",
+   "ground": "kraft zine stock with fibres and mottling under a soft window light, a riso-black under-sheet with uneven ink coverage and a teal underprint glow, paper pieces casting soft contact shadows",
+   "exit": "page peel: the whole paste-up curls off from the bottom-right corner, its kraft back folding over in poses on 2s, onto the next zine spread",
+   "type": "DM Serif Display lower-case stake word in riso vermilion with a teal misregistration offset; wide black Archivo (112-125 % width) labels on masking tape and red paper; Instrument Serif italic hand-cut slips; the figure in DM Serif on a torn paper tag",
+   "layout": "diagonal paste-up, never the centred stack: AMD scrap top left over Lisa Su's hair, her cut-out running off the right edge, the tear crossing under her, the stake word and the figure tag low left on the uncovered black"
   }
  },
  "novelty": [
   {
-   "id": "vitrine-burst",
+   "id": "paper-tear-hook",
    "kind": "shot",
-   "what": "kinetic-type hook: AMD on show inside a museum glass case labelled YOUR NASDAQ 100 FUND; on 'It just' AMD swells against the glass and stress cracks run from every contact point at shrinking gaps; on 'jumped' the case bursts toward the lens in 26 true-3D pieces (depth, spin, depth-of-field blur), light pours out (core + turning rays), AMD leaps out with a stretch and JUMPED arrives from in front of the lens"
+   "what": "collage-zine hook in stop-motion on 2s: the kraft sheet tears from the left edge in four accelerating steps, the lower half rips away with the fund labels on it and uncovers the stake word printed underneath; the CEO's riso cut-out hops"
   },
   {
-   "id": "lamp-lit-type",
-   "kind": "shot",
-   "what": "the hook's leader is light, not an object: one key lamp swings through the room and a word exists only once its light edge reaches it (dark metal with a faint rim → lit gradient with bloom, specular band following the lamp)"
-  },
-  {
-   "id": "shard-wipe",
+   "id": "page-peel",
    "kind": "transition",
-   "what": "a dark glass shard from the burst crosses the lens right → left (0.36 s, motion-blurred): the old scene stays in front of its leading edge, the new scene is revealed behind its trailing edge"
+   "what": "the whole hook page peels off from the bottom-right corner: a half-plane clip plus its reflected kraft back with a drop shadow, posed on 2s, onto an identical empty spread the next shot starts from"
   },
   {
-   "id": "vitrine-reform",
-   "kind": "shot",
-   "what": "the repeatable asset returns: the hook's glass flies back in nine pieces and re-forms an empty vitrine beside Google's chip, the seams heal, and the AMD mark drops in as the case lights jade"
+   "id": "riso-cutout",
+   "kind": "broll",
+   "what": "press photos turned into hand-cut riso prints: scissor polygon silhouette with a paper border, black ink screen at 45 deg plus a misregistered teal underprint"
   },
   {
-   "id": "gallery-pool",
+   "id": "kraft-zine",
    "kind": "background",
-   "what": "a dark gallery at night: one cool key-lamp pool that follows the lamp (brightens on impacts), warm bounce low right, a volumetric shaft, a polished black floor receding to eye level with seams converging on the vanishing point and the lamp's reflection, fine moire"
+   "what": "kraft paper stock with fibres and mottling, a drifting window light and a warm vignette"
   },
   {
-   "id": "caption-lit-glass",
+   "id": "caption-scrap-strip",
    "kind": "caption",
-   "what": "headline subtitle that racks into focus out of the dark (blur 10 → 0) while the lamp's light edge passes across it; the key word is emissive jade on a frosted glass plate"
+   "what": "each subtitle word slapped on as its own torn paper scrap (wide black Archivo), the emphasised word in DM Serif on a vermilion scrap, re-posed by hand on 3s"
   },
   {
-   "id": "heat-shimmer-impact",
+   "id": "collage-argument",
    "kind": "shot",
-   "what": "the stake word lands with an SVG turbulence displacement (heat shimmer) that dies out over 0.45 s plus a 4-frame chromatic split"
+   "what": "second frames as a paste-up argument: Google's side (cut-out, mark, a pile of teal paper chips) is cut down the gutter and shoved aside, AMD's black paper CPU slapped on, a ransom-note PICKED and a marker arrow join them"
   }
  ],
- "motionRef": [
-  {
-   "card": "ig-DfEBI1SFOQS",
-   "ref": [
-    6.07,
-    6.7
-   ],
-   "reel": [
-    1.32,
-    1.67
-   ],
-   "what": "beat C build cadence: NASDAQ 100 etches into the glass band at 0.04-0.045 s per glyph, 0.06 s per glyph on E.bez(.2,.8,.3,1), no read (no leader: the glass etches itself)"
-  },
-  {
-   "card": "ig-DfEBI1SFOQS",
-   "ref": [
-    4.57,
-    5.3
-   ],
-   "reel": [
-    3.5,
-    4.8
-   ],
-   "what": "beat B read: the number holds ~1.3 s with a slow 3 % push and live elements (drifting glass, turning rays, a specular pass), then the exit fires"
-  }
- ]
+ "motionRef": []
 }

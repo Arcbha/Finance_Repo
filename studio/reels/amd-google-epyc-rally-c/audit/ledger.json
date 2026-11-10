@@ -1,0 +1,86 @@
+{
+ "pass": false,
+ "used": {
+  "director": {
+   "hook_leader": [
+    "a swinging key lamp in a dark gallery ea"
+   ],
+   "hook_impact": [
+    "glass",
+    "shatter"
+   ],
+   "hook_ground": [
+    "dark gallery with one cool lamp pool war"
+   ],
+   "hook_exit": [
+    "glass"
+   ],
+   "theme": [
+    "ember"
+   ],
+   "background": [
+    "gallery-pool"
+   ],
+   "caption_style": [
+    "caption-lit-glass"
+   ],
+   "signature": [
+    "GlassPick"
+   ],
+   "novelty": [
+    "vitrine-burst",
+    "lamp-lit-type",
+    "shard-wipe",
+    "vitrine-reform",
+    "gallery-pool",
+    "caption-lit-glass",
+    "heat-shimmer-impact"
+   ],
+   "broll_kinds": [],
+   "local_shots": [
+    "GlassPick",
+    "VitrineHook"
+   ]
+  },
+  "colorist": {
+   "accent_family": [
+    "red"
+   ],
+   "accent": [
+    "#ef3b2d"
+   ],
+   "ground_family": [
+    "light-yellow"
+   ],
+   "grade": [
+    "shadows warm · highlights warm · grain"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": [
+    "glass"
+   ]
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "contrast"
+   ],
+   "hook_open": [
+    "amd is in"
+   ],
+   "cta": [
+    "did you know your fund owns amd comment yes or no"
+   ],
+   "last_line": [
+    "whoever s ai"
+   ]
+  }
+ },
+ "repeats": [
+  "✗ storyteller · angle 'contrast' — used 1 reel(s) ago in nvidia-huang-nasdaq-rebound (cooldown 2)"
+ ]
+}
