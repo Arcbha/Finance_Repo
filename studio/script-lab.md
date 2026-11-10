@@ -169,3 +169,17 @@ One entry per editor reaction: the line, what they wanted, the rule it implies. 
   two-source benchmark series in prices.json, on the same basis as the hero (low vs low, close vs close), unspoken.
 - Critic: "independent tech analyst" was unsupported; he writes for InvestorPlace. Rule: a person's tag names the
   employer/outlet the sources give, and script, notes and screen say the same words.
+
+## 2026-11-10 · Script lessons from ig-Dfc59rPsETD (editor routed it "script"; learning only, never copying)
+- Promise + a NAMED method inside 5 s; repeat the name as a chapter anchor. For us: name the mechanism once ("the host-CPU deal") and keep it as the header the explainer returns to.
+- One pivot word ("Instead," / "But") per ~25 s flips the common belief to the real mechanism — our "but it picked AMD" is that turn; never two turns in a 30 s reel.
+- Weak-vs-strong pair with real numbers beats a definition (T20).
+- A re-hook is a claim about the viewer's current habit, not another fact.
+- CTA = one keyword + what they get, a gift not an ask; never a generic "follow".
+
+## 2026-11-10 · Script lessons from ig-DevFnZxlCQO (learning only, never copying)
+- A fixed spine (hook, lead, body, loop, body, loop, body, CTA) is a checklist, not a template: for a 30 s Indian-markets reel use hook, price fact, one mechanism, one loop, so-what, end, and vary the order per story.
+- The lead's job is to carry the viewer past ~10 s: after the hook line, promise the specific thing they will know by the end (e.g. "what this does to your SIP"), not more context.
+- Open loops are lines that end a block unresolved ("But the filing says something else..."); use at most two, and each must be paid off in the next block with a number.
+- Value before ask: give the numbers first so the CTA lands on trust. Close on one keyword plus a named deliverable (e.g. "comment RESULTS for the Q2 cheat-sheet"), never a generic follow.
+- Name the count up front ("3 numbers", "8 beats") so the viewer can see the finish line; then deliver exactly that count.

@@ -45,11 +45,15 @@ jobs:
         if: hashFiles('engine/ingest.py') != ''
         # every inbox reel/image/carousel without a card (new downloads + anything missed earlier); measured ones are skipped
         run: python engine/ingest.py --mechanical || echo "::warning::ingest failed for at least one video — see log"
+      - name: Library audit (every reference downloaded → studied → learned; /study clears what's pending)
+        run: |
+          python engine/reference_audit.py || true
+          if [ -n "$GITHUB_STEP_SUMMARY" ]; then { echo '### Library'; echo '```'; head -40 references/audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit (LFS) and push
         run: |
           git config user.name  "rm-inbox[bot]"
           git config user.email "rm-inbox-bot@users.noreply.github.com"
-          git add -A references/queue references/inbox references/cards references/index.json 2>/dev/null || git add -A references
+          git add -A references/queue references/inbox references/cards references/index.json references/audit.txt 2>/dev/null || git add -A references
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -q -m "inbox: $(wc -l < /tmp/inbox-done.txt | tr -d ' ') downloaded$( ls references/queue/*.error.txt >/dev/null 2>&1 && echo ', see queue errors')"
           for i in 1 2 3 4; do

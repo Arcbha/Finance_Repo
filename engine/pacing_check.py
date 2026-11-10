@@ -29,6 +29,7 @@ import motionlib as ml  # noqa: E402
 PROFILE = ROOT / "studio/pacing-profile.json"
 # calibrated 2026-11-09 on golden v3, x-sol-launch-1m and ig-DfKFK7RJdjl (still 0–17 %, contrast 8.5–10, gap CV 0.35–0.78,
 # metronome 18–31 %) against us-stocks-3-risks v2 (still 32 %, contrast 28: bursts of motion between dead-still seconds)
+HOUSE = {"gap_max": 1.5, "metronome_max": 0.26, "still_max": 0.2, "gap_cv_min": 0.3, "hook_energy_min": 0.51, "contrast_hi": 15.0}   # editor-set ceilings/floors
 DEFAULTS = {"gap_max": 1.5, "gap_cv_min": 0.3, "metronome_max": 0.35, "hook_energy_min": 0.7, "contrast_range": [2.0, 15.0],
             "still_max": 0.2, "beat_cv_min": 0.3, "sync_min": 0.6, "emph_hit_min": 0.6}
 
@@ -112,9 +113,15 @@ def learn(cards):
     col = lambda k: [x[k] for x in refs]
     lo = lambda k, f=0.85: round(min(col(k)) * f, 2)
     hi = lambda k, f=1.15: round(max(col(k)) * f, 2)
-    gates_ = {**DEFAULTS, "gap_cv_min": lo("gap_cv"), "metronome_max": hi("metronome_share"), "hook_energy_min": lo("hook_energy"),
-              "contrast_range": [max(2.0, lo("contrast", 0.6)), hi("contrast", 1.5)], "still_max": max(0.1, hi("still_share", 1.2)),
-              "gap_max": max(1.5, min(2.5, hi("gap_longest", 1.0)))}
+    # Learning may TIGHTEN a gate, never loosen it past the house ceilings (E-033: the loosest reference used to set the gate —
+    # one reel with 39 % even gaps moved the metronome gate 26 % → 45 %). Gates come from the 75th percentile, not the max.
+    import numpy as np
+    p75 = lambda k, f=1.1: round(float(np.percentile(col(k), 75)) * f, 2)
+    p25 = lambda k, f=0.9: round(float(np.percentile(col(k), 25)) * f, 2)
+    gates_ = {**DEFAULTS, "gap_cv_min": max(HOUSE["gap_cv_min"], p25("gap_cv")), "metronome_max": min(HOUSE["metronome_max"], p75("metronome_share")),
+              "hook_energy_min": max(HOUSE["hook_energy_min"], p25("hook_energy")),
+              "contrast_range": [max(2.0, lo("contrast", 0.6)), min(HOUSE["contrast_hi"], p75("contrast", 1.5))], "still_max": max(0.1, min(HOUSE["still_max"], p75("still_share", 1.2))),
+              "gap_max": min(HOUSE["gap_max"], max(1.0, p75("gap_longest", 1.0)))}
     prof = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "refs": refs, "gates": gates_,
             "targets": {"hits_per_10s": [lo("hits_per_10s", 1), hi("hits_per_10s", 1)], "gap_median": [lo("gap_median", 1), hi("gap_median", 1)]}}
     PROFILE.write_text(json.dumps(prof, indent=1) + "\n")

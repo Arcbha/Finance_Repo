@@ -1,7 +1,7 @@
-# PACING — house rules learned from references (updated 2026-11-09)
+# PACING — house rules learned from references (updated 2026-11-10, 12 references)
 
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
-Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s), D=ig-DfWHoQrDbSZ slides 03+08 (8 s UI demos, creator's good version; 13.8 hits/10 s, gap CV 0.73, 25 % still = end hold, contrast 3.9-4.0; their longest gap 1.9 s and still share are NOT adopted into the gates).
+Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evidence ids: E=ig-DfEBI1SFOQS (75 s talking head + black 'HOLY' typographic cut-in), F=ig-DdwCXaQIHNU (15 s kinetic-type titles), G=ig-DZCwPojB6lI (11 s fast type+photo), H=ig-DUkha9OjG4K, I=ig-Dcs-MiOpO2V, J=ig-Cygo_jHLKMa, K=ig-DdEjvN9OvjX (motion pieces 7-13 s; 17.9-25.2 hits/10 s, gap CV 0.35-0.41, still 0-13 %). A=ig-DfSrDF-Riau (9 s), B=ig-DfbUZW6Cw1U (70 s), C=x-sol-launch-1m (104 s), D=ig-DfWHoQrDbSZ slides 03+08 (8 s UI demos, creator's good version; 13.8 hits/10 s, gap CV 0.73, 25 % still = end hold, contrast 3.9-4.0; their longest gap 1.9 s and still share are NOT adopted into the gates).
 
 ## The numbers to sit inside
 | | A | B | C | us-stocks-3-risks (first measure) |
@@ -41,6 +41,13 @@ Measured by `engine/pacing_check.py`; gates in `studio/pacing-profile.json`. Evi
 ## New things keep arriving
 17. A new element enters roughly every 1-1.5 s: B swaps a poster card word by word every 0.26-0.53 s; C introduces a new scene or asset each 2-3 s. This is the "kinetic" feeling: what changes is content, not just position. [B C]
 18. Entries land on stressed words: captions in B pop on each spoken word; pop-in at word onset +0 to -0.05 s. Word sync >= 60 % and emphasised words carry a hit >= 60 % (checked after the voice). [B C]
+
+## 2026-11-10 additions (6 new references; hook focus)
+19. Hook shape is a SWITCH, not just speed: E opens on a calm voiced face (~1.5 s, a caption change every ~0.5 s), hard-cuts at ~2.4 s to a dark card where one big word builds in 4-5 steps at 0.25 s ("HOLY" -> accent-colour second line) then a glitch-wipe out: hook energy 6.1x. The densest stretch is the build-then-wipe, not the first frame. [E]
+20. Kinetic-type pieces (F G) change the whole frame colour/layout every 0.5-1.0 s (orange / white / lime / pink / cyan) with the word itself sliding, rotating or scaling in 3-4 frames; a 0.8-1.5 s settle after the last word. A palette flip is a hit. Hits 18-26 per 10 s, gap CV ~0.4. [F G]
+21. Every one of these runs 0-13 % still seconds; the 13 % (F) is a deliberate 1 s opening dark build with a tiny moving element (ring, bar fill) - still never means frozen. Stop-start target stays <= 5 %, hard gate 30 %. [E F G H I J K]
+22. Metronome risk is highest in pure-type pieces (J 28 %, K 39 %): equal 0.36 s word flashes. Break with one 0.15 s flicker pair and one 0.8 s settle per ~4 s. [J K]
+23. Hook recipe for us (a start, not a fence): 0-1.2 s one short claim, caption word change every 0.4-0.5 s; ~1.5-2.5 s the number or word builds in 4-5 steps of 0.2-0.3 s; then one wipe/flip as the release into context. Never hold one frame > 1.2 s before 3 s. [E F G A C]
 
 ## Checklist for the director/builder (first-pass fixes for the still-stop-start problem)
 - Replace each static hold with a push or drift (>= 0.7 %/s); every shot has an ambient layer.

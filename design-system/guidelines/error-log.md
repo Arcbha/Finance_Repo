@@ -595,3 +595,18 @@ section render (/reel stage D, director). A new hook differs in composition as w
 **Symptom:** editor: "I wanted all three to have totally 3 different design inspirations but all seem siblings." A↔B measured 0.62 (over the 0.60 gate) and was waved off as a paper-tint artifact; it wasn't.
 **Cause:** the versions were split only by move families and palette. All three shared one design language (kinetic type: giant condensed words), one display face (Anton — the only display font in the engine besides one italic serif), the same on-screen word list in the same order and the same word clock. T43 also prescribed type-as-image for every hook.
 **Rule:** design language is the first choice (studio/design-languages.json, HOOKS.md §0); N versions = N languages, faces, hero carriers and word sets; hook_check fails shared or cooled-down languages; six OFL display faces added to engine/runtime/fonts; T43 now applies its grammar to every language; a sibling pair over the gate is a fail, never an artifact.
+
+## E-032 · 2026-11-10 · Learnings existed but nothing proved they were used
+**Symptom:** editor asked to check that every learning, colour palettes included, reaches the director and agents. Audit: no version's notes named a reference card; no color.md cited a learned reference or COLOR.md rule; the director never read studio/easing-library.json; the critic judged against golden only; ig-DfEBI1SFOQS (tagged pacing + transitions) and all 18 new hook/motion references had never reached the pacing profile or the easing library.
+**Cause:** agents were told what to read, but no check read their output for evidence; /study only fed the pacer/transitioner on pacing/transition tags.
+**Rule:** engine/learning_check.py (design language · colour wired · colour cited · cards cited · rules cited · curves near the easing library) runs in /reel stage D and is read by the critic; the director writes `Learned from:` and reads easing-library.json; the colorist writes `Draws on:`; hook/motion/second-frame references always feed the pacer and transitioner.
+
+## E-033 · 2026-11-10 · A learn pass loosened the pacing gates and reported "unchanged"
+**Symptom:** after learning 7 new references, pacing gates moved metronome 26 % → 45 %, still seconds 20 % → 30 %, longest gap 1.5 → 2.5 s; the pacer reported them as unchanged (it had not kept the old values).
+**Cause:** pacing_check --learn set each gate from the LOOSEST reference (max × 1.15), so one evenly-cut reel loosened the house standard.
+**Rule:** gates come from the 75th/25th percentile and may only tighten inside editor-set HOUSE ceilings (gap 1.5 s, metronome 26 %, still 20 %, gap CV ≥ 0.30, hook energy ≥ 0.51). A learner reports gate changes from a diff of the profile, never from memory.
+
+## E-034 · 2026-11-10 · References sent but never learned
+**Symptom:** reference audit: 9 of 33 references stuck — 4 X references studied but learned by no agent, 3 hook/motion references never in the pacing/easing libraries, 2 new references unstudied; the easing learn aborted on a carousel id and would have wiped hand-read curves and labels; a learn pass widened the energy-contrast gate to 109.
+**Cause:** learning was per-route and partial; nothing traced each reference end to end; learn steps rebuilt libraries from scratch and took the loosest reference as the gate.
+**Rule:** engine/reference_audit.py traces every reference (downloaded → card → studied → learned by its route's agents → named where agents read); /study must end on PASS, /reel runs it before building, the inbox Action reports it and RM Inbox shows each reference's state. Every video reference feeds pacing + easing; learning tightens only, keeps hand curves and labels, expands carousels.

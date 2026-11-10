@@ -1,13 +1,13 @@
 PASS · pacing · amd-google-epyc-rally-c · 9.83s · 23 hits (23.4/10 s)
-✓ Longest gap · 0.8s at 8.97s · want ≤ 1.5s
-✓ Gap rhythm · median 0.4s · CV 0.43 · metronome 25% · want CV ≥ 0.31, ≤ 26% of gaps on the median (no metronome)
-✓ Hook energy · 1.15× the median · want ≥ 0.51× in 0–3 s
-✓ Energy contrast · p80/p20 2.41 · want 2.0–13.18 (below = one flat level; above = stop-start)
-✓ Stop-start · 0% of seconds still · longest still run 0.0s · want ≤ 20% — ambient motion never stops (AGENTS: every frame in motion)
+✓ Longest gap · 0.8s at 8.97s · want ≤ 1.23s
+✓ Gap rhythm · median 0.4s · CV 0.43 · metronome 25% · want CV ≥ 0.33, ≤ 26% of gaps on the median (no metronome)
+✓ Hook energy · 1.15× the median · want ≥ 0.92× in 0–3 s
+✓ Energy contrast · p80/p20 2.41 · want 2.0–6.01 (below = one flat level; above = stop-start)
+✓ Stop-start · 0% of seconds still · longest still run 0.0s · want ≤ 10% — ambient motion never stops (AGENTS: every frame in motion)
 · Reads · 0 calm read(s) · longest run without one 9.83s
 ✓ Beat lengths · 5 beats [5.15, 4.67, 28.14, 8.2, 1.7] · CV 0.99 · want CV ≥ 0.3
 · Word sync · 22% of hits on a word (estimated timing — judged after the voice)
-· Profile · learned from 5 reference(s): ig-DfSrDF-Riau, ig-DfbUZW6Cw1U, x-sol-launch-1m, ig-DfWHoQrDbSZ/03, ig-DfWHoQrDbSZ/08
+· Profile · learned from 34 reference(s): ig-Cygo_jHLKMa, ig-DEuXgyHgsCO, ig-DTnc3oekwSC, ig-DUkha9OjG4K, ig-DYSR3Q_oWuy, ig-DZCwPojB6lI, ig-Db5jM4mtnhO, ig-Dcs-MiOpO2V, ig-DdEjvN9OvjX, ig-DdJnG7eJNAo, ig-DdO_RRLsvZg, ig-DdqPoiSxDj1, ig-DdwCXaQIHNU, ig-De3FtvaIx4u, ig-DeUeBaQiYEl, ig-DfEBI1SFOQS, ig-DfGEE7DIvjU, ig-DfKFK7RJdjl, ig-DfQL7QTzb23, ig-DfSrDF-Riau, ig-DfTYeRAArfs, ig-DfTc6X5qyPJ, ig-DfUO-0zuUTd, ig-DfWHoQrDbSZ/03, ig-DfWHoQrDbSZ/08, ig-DfXTi-Yoveg, ig-DfZ4_dGIQ8a, ig-DfbUZW6Cw1U, ig-Dfc59rPsETD, x-2110086295242625024, x-2111659324254900224, x-2111713640881778688, x-2112030785037594624, x-sol-launch-1m
 
 energy per second (÷ median): ▂▁▅▄▆▃▂▄▂▁
 reads at: none
