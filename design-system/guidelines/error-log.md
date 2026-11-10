@@ -600,3 +600,8 @@ section render (/reel stage D, director). A new hook differs in composition as w
 **Symptom:** editor asked to check that every learning, colour palettes included, reaches the director and agents. Audit: no version's notes named a reference card; no color.md cited a learned reference or COLOR.md rule; the director never read studio/easing-library.json; the critic judged against golden only; ig-DfEBI1SFOQS (tagged pacing + transitions) and all 18 new hook/motion references had never reached the pacing profile or the easing library.
 **Cause:** agents were told what to read, but no check read their output for evidence; /study only fed the pacer/transitioner on pacing/transition tags.
 **Rule:** engine/learning_check.py (design language · colour wired · colour cited · cards cited · rules cited · curves near the easing library) runs in /reel stage D and is read by the critic; the director writes `Learned from:` and reads easing-library.json; the colorist writes `Draws on:`; hook/motion/second-frame references always feed the pacer and transitioner.
+
+## E-033 · 2026-11-10 · A learn pass loosened the pacing gates and reported "unchanged"
+**Symptom:** after learning 7 new references, pacing gates moved metronome 26 % → 45 %, still seconds 20 % → 30 %, longest gap 1.5 → 2.5 s; the pacer reported them as unchanged (it had not kept the old values).
+**Cause:** pacing_check --learn set each gate from the LOOSEST reference (max × 1.15), so one evenly-cut reel loosened the house standard.
+**Rule:** gates come from the 75th/25th percentile and may only tighten inside editor-set HOUSE ceilings (gap 1.5 s, metronome 26 %, still 20 %, gap CV ≥ 0.30, hook energy ≥ 0.51). A learner reports gate changes from a diff of the profile, never from memory.
