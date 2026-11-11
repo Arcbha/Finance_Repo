@@ -193,7 +193,7 @@ E.shot('ShadowShow', ctx => {
     keys: [[0, 478, 860, 1.0], [T_DIV - 0.02, 478, 860, 1.045], [T_DIV + 0.07, 478, 860, 1.072], [N, 478, 860, 1.085]],
     fast: [],
     events: [0, 0.18, 0.4, at.name, at.alt, at.alt + 0.08, at.alt + 0.16, at.declared, at.figure - 0.16, at.figure, at.figure + 0.5, T_DIV - 0.07, T_DIV, T_DIV + 0.2, T_EXIT0, N],
-    capModes: [[0, N + 0.3, 'dark']],
+    capModes: [[0, N + 0.22, 'dark']],   // cut at the turn: the explainer's ledger paper owns the caption band from ~N + 0.22 (explainer-director)
     build() {
       cloth = E.el(`<canvas class="abs" data-asset="lamp-cloth" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
       box = E.el(`<div class="abs" style="left:${S.x0}px;top:${S.y0}px;width:${S.x1 - S.x0}px;height:${S.y1 - S.y0}px;overflow:hidden"></div>`);

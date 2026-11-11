@@ -371,7 +371,29 @@
      "firstDate": "2025-11-07",
      "lastDate": "2026-11-09",
      "pct": 52.2136,
-     "currency": "INR"
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2025-11-07",
+       "close": 432.55
+      },
+      {
+       "date": "2026-05-08",
+       "close": 522.75
+      },
+      {
+       "date": "2026-08-07",
+       "close": 633.45
+      },
+      {
+       "date": "2026-11-06",
+       "close": 670.3
+      },
+      {
+       "date": "2026-11-09",
+       "close": 658.4
+      }
+     ]
     },
     "bench": {
      "symbol": "Nifty 50",
@@ -380,7 +402,29 @@
      "firstDate": "2025-11-07",
      "lastDate": "2026-11-09",
      "pct": -1.756,
-     "currency": "INR"
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2025-11-07",
+       "close": 25492.3
+      },
+      {
+       "date": "2026-05-08",
+       "close": 24176.15
+      },
+      {
+       "date": "2026-08-07",
+       "close": 24570.65
+      },
+      {
+       "date": "2026-11-06",
+       "close": 25030.35
+      },
+      {
+       "date": "2026-11-09",
+       "close": 25044.65
+      }
+     ]
     },
     "benchLabel": "NIFTY",
     "verdict": "NOT RUNNING YET",

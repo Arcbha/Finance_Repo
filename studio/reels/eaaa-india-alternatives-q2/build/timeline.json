@@ -112,19 +112,23 @@
   },
   {
    "kind": "step",
-   "at": 7.877,
-   "amt": 0,
-   "lvl": 0,
+   "at": 9.748,
+   "amt": 0.03,
+   "lvl": 0.03,
    "dur": 0,
-   "ease": 0.45
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   },
   {
    "kind": "step",
-   "at": 10.007,
-   "amt": 0,
-   "lvl": 0,
+   "at": 11.162,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
-   "ease": 0.45
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   },
   {
    "kind": "step",
@@ -269,9 +273,11 @@
  ],
  "broll": [],
  "localShots": [
+  "LedgerPost",
   "ShadowShow"
  ],
  "localFiles": [
+  "LedgerPost",
   "ShadowShow"
  ],
  "background": null,
@@ -295,6 +301,21 @@
    "id": "lamp-draw-back-exit",
    "kind": "transition",
    "what": "the lamp is pulled away: every shadow tightens toward true size and the cloth becomes an even pale wash for the next world"
+  },
+  {
+   "id": "coin-iris-mint",
+   "kind": "transition",
+   "what": "the hook's last frame is minted: a coin rim irises in and shrinks the whole lit cloth onto a small brass coin while ledger paper floods in outside it"
+  },
+  {
+   "id": "ledger-post-sum",
+   "kind": "shot",
+   "what": "the explainer as an account book: a coin struck ₹5, the 140% lifted off its rim into a × row, a double-ruled total struck as a ₹7 coin 1.4× the size"
+  },
+  {
+   "id": "coin-pen-chart",
+   "kind": "shot",
+   "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
   }
  ],
  "signature": "ShadowShow",
@@ -333,11 +354,10 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "LedgerPost",
    "in": null,
    "props": {
-    "title": "FACE VALUE",
-    "value": {
+    "face": {
      "value": 5,
      "unit": "₹",
      "display": "₹5 FACE VALUE",
@@ -346,18 +366,7 @@
       "chittorgarh.com IPO page (face value ₹5 per share)"
      ]
     },
-    "sub": "STAND-IN · explainer-director replaces"
-   },
-   "at": {
-    "in": 4.478
-   }
-  },
-  {
-   "type": "StatCard",
-   "in": null,
-   "props": {
-    "title": "DIVIDEND PER SHARE",
-    "value": {
+    "dps": {
      "value": 7,
      "unit": "₹ per share",
      "display": "₹7 / SHARE",
@@ -368,31 +377,138 @@
       "multibagg.ai 2026-11-11 'Edelweiss Alternatives adds roads, office and chip exposure' (₹7 per equity share, face value ₹5)"
      ]
     },
-    "sub": "RECORD DATE 17 NOV"
-   },
-   "at": {
-    "in": 7.877
-   }
-  },
-  {
-   "type": "StatCard",
-   "in": null,
-   "props": {
-    "title": "VS IPO PRICE",
-    "value": {
-     "value": 4.86,
-     "unit": "%",
-     "display": "+4.9% vs IPO",
-     "basis": "computed: close 11 Nov 2026 ₹1,746.00 vs issue ₹1,665 = +4.86 %; said as 'about 5%'",
+    "pct": {
+     "value": 140,
+     "unit": "% of face value",
+     "display": "140%",
+     "basis": "₹7 / ₹5 face value = 140 %",
      "sources": [
-      "computed from prices:EDELALTS 2026-11-11 (NSE 1746.00 = Yahoo 1746.00)",
-      "computed from figures:issue_price (filing + chittorgarh)"
+      "Company press release 2026-11-11 in the results filing: 'interim dividend of ₹7 per equity share (140%) of face value ₹5 each'",
+      "hdfcsky.com 2026-11-11 (140% of the ₹5 face value)"
      ]
     },
-    "sub": "IPO ₹1,665 → ₹1,746"
+    "issue": {
+     "value": 1665,
+     "unit": "₹ per share",
+     "display": "IPO ₹1,665",
+     "basis": "IPO issue price (100% offer for sale of 72,07,207 shares, ₹1,200 Cr); listed 2 Nov 2026",
+     "sources": [
+      "Company filing to NSE/BSE 2026-11-11 (consolidated results, note 2): 'offer for sale of 72,07,207 equity shares of face value Rs. 5 each at an issue price of Rs. 1665 per share … listed … on November 2, 2026' — bseindia.com/xml-data/corpfiling/AttachLive/5096e640-47cd-41f5-a6f7-dfc34a12608b.pdf",
+      "chittorgarh.com/ipo/eaaa-india-alternatives-ipo/2061 (issue price ₹1,665, band ₹1,585–1,665, listing Mon 2 Nov 2026)",
+      "5paisa.com/blog/eaaa-india-alternatives-ipo-listing (issue price ₹1,665)"
+     ]
+    },
+    "stock": {
+     "symbol": "EAAA India Alternatives",
+     "first": 1727.8,
+     "last": 1746.0,
+     "firstDate": "2026-11-02",
+     "lastDate": "2026-11-11",
+     "pct": 1.0534,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2026-11-02",
+       "close": 1727.8
+      },
+      {
+       "date": "2026-11-03",
+       "close": 1722.3
+      },
+      {
+       "date": "2026-11-04",
+       "close": 1689.9
+      },
+      {
+       "date": "2026-11-05",
+       "close": 1700.1
+      },
+      {
+       "date": "2026-11-06",
+       "close": 1682.2
+      },
+      {
+       "date": "2026-11-09",
+       "close": 1695.5
+      },
+      {
+       "date": "2026-11-11",
+       "close": 1746.0
+      }
+     ]
+    },
+    "nifty": {
+     "symbol": "Nifty 50",
+     "first": 23440.8,
+     "last": 25255.05,
+     "firstDate": "2026-11-02",
+     "lastDate": "2026-11-11",
+     "pct": 7.7397,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2026-11-02",
+       "close": 23440.8
+      },
+      {
+       "date": "2026-11-03",
+       "close": 23810.85
+      },
+      {
+       "date": "2026-11-04",
+       "close": 23960.6
+      },
+      {
+       "date": "2026-11-05",
+       "close": 24536.6
+      },
+      {
+       "date": "2026-11-06",
+       "close": 25030.35
+      },
+      {
+       "date": "2026-11-09",
+       "close": 25044.65
+      },
+      {
+       "date": "2026-11-11",
+       "close": 25255.05
+      }
+     ]
+    },
+    "record": {
+     "value": 20261117,
+     "unit": "yyyymmdd",
+     "display": "RECORD DATE 17 NOV",
+     "basis": "record date for the ₹7 interim dividend (Tue 17 Nov 2026); screen-only fact tag, never a countdown or a reason to act",
+     "sources": [
+      "Company filing 2026-11-11 (Regulation 42): 'fixed the Record Date as Tuesday, November 17, 2026'",
+      "screener.in/company/EDELALTS/consolidated (announcements: second interim dividend ₹7, record date 17 Nov 2026)"
+     ]
+    },
+    "faceLabel": "FACE VALUE",
+    "divLabel": "DIVIDEND",
+    "perLabel": "/ SHARE",
+    "niftyLabel": "NIFTY",
+    "ipoLabel": "IPO",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
    },
    "at": {
-    "in": 10.007
+    "in": 4.478,
+    "but": 4.598,
+    "five": 5.621,
+    "face": 6.338,
+    "so": 7.425,
+    "seven": 7.877,
+    "share": 8.906,
+    "the": 9.748,
+    "stock": 10.007,
+    "pct": 10.982,
+    "ipo": 11.813,
+    "price": 12.072,
+    "end": 12.416
    }
   },
   {

@@ -73,6 +73,21 @@
    "id": "lamp-draw-back-exit",
    "kind": "transition",
    "what": "the lamp is pulled away: every shadow tightens toward true size and the cloth becomes an even pale wash for the next world"
+  },
+  {
+   "id": "coin-iris-mint",
+   "kind": "transition",
+   "what": "the hook's last frame is minted: a coin rim irises in and shrinks the whole lit cloth onto a small brass coin while ledger paper floods in outside it"
+  },
+  {
+   "id": "ledger-post-sum",
+   "kind": "shot",
+   "what": "the explainer as an account book: a coin struck ₹5, the 140% lifted off its rim into a × row, a double-ruled total struck as a ₹7 coin 1.4× the size"
+  },
+  {
+   "id": "coin-pen-chart",
+   "kind": "shot",
+   "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
   }
  ],
  "shots": [
@@ -99,36 +114,38 @@
    }
   },
   {
-   "type": "StatCard",
+   "type": "LedgerPost",
    "props": {
-    "title": "FACE VALUE",
-    "value": "figures:face_value",
-    "sub": "STAND-IN · explainer-director replaces"
+    "face": "figures:face_value",
+    "dps": "figures:dividend_per_share",
+    "pct": "figures:dividend_pct_face",
+    "issue": "figures:issue_price",
+    "stock": "prices:EDELALTS",
+    "nifty": "prices:NIFTY50",
+    "record": "figures:record_date",
+    "faceLabel": "FACE VALUE",
+    "divLabel": "DIVIDEND",
+    "perLabel": "/ SHARE",
+    "niftyLabel": "NIFTY",
+    "ipoLabel": "IPO",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
    },
    "anchors": {
-    "in": "word:But-0.12"
-   }
-  },
-  {
-   "type": "StatCard",
-   "props": {
-    "title": "DIVIDEND PER SHARE",
-    "value": "figures:dividend_per_share",
-    "sub": "RECORD DATE 17 NOV"
-   },
-   "anchors": {
-    "in": "word:seven"
-   }
-  },
-  {
-   "type": "StatCard",
-   "props": {
-    "title": "VS IPO PRICE",
-    "value": "figures:vs_issue_pct",
-    "sub": "IPO ₹1,665 → ₹1,746"
-   },
-   "anchors": {
-    "in": "word:stock"
+    "in": "word:But-0.12",
+    "but": "word:But",
+    "five": "word:five",
+    "face": "word:face",
+    "so": "word:so",
+    "seven": "word:seven",
+    "share": "word:share",
+    "the": "word:The",
+    "stock": "word:stock",
+    "pct": "word:5%",
+    "ipo": "word:IPO",
+    "price": "word:price",
+    "end": "end:price"
    }
   },
   {
@@ -138,7 +155,7 @@
     "caption": "STAND-IN · setpiece-director replaces"
    },
    "anchors": {
-    "in": "word:But"
+    "in": "word:But#2"
    }
   },
   {
@@ -180,5 +197,24 @@
     "in": "word:Save"
    }
   }
- ]
+ ],
+ "explainer": {
+  "design_language": "ledger-book",
+  "shot": "LedgerPost",
+  "turn_device": "coin iris mint: on 'But' a brass coin rim irises in around the hook's last frame and shrinks it into a small coin (140% over DIVIDEND struck on its face); everything outside the closing rim is sage ledger paper",
+  "threads": [
+   "the marigold accent: the lamp-lit marigold cloth becomes the brass of the ₹5 and ₹7 coins (ink text on it, never gold on paper)",
+   "the story's figure: the 140% shadow is minted onto the coin, shrinks to its rim in coral, then becomes the ledger's × 140% multiplier",
+   "a motif: the leather puppets' pierced lamp-holes become the ledger's binding holes down the spine and the coin's bead ring"
+  ],
+  "differs": [
+   "ground/luminance: petrol-black theatre with a lamp-lit cloth → flat, evenly lit sage ledger paper (dark → light flip)",
+   "hero carrier: cast shadows → posted entries, struck coins and an ink price line",
+   "composition: a proscenium stage → ledger columns (particulars flush-left, amounts in a column, a double rule over the total), then a graph-ruled page",
+   "display face: Fraunces Black leather puppets → Archivo condensed 800 struck numerals (Fraunces kept only for the shrinking 140% shape)",
+   "motion grammar: depth and penumbra (m = D/(D−z)) → strike, post, rule and turn the page (contact, ink, pages)"
+  ],
+  "motivation": "The hook showed the 140% as a shadow far bigger than what casts it; the script's 'But' brings it to its true size. A dividend is an entry in the books: the headline is minted into the ₹5 coin it is actually a percentage of, and the ledger does the sum the headline skipped (₹5 × 140% = ₹7, a coin 1.4× the size), then turns the page to the share price where the ₹7 coin is drawn to scale (0.4%).",
+  "exit": "the ₹7 coin pops round again and teeters on the end of the price line (ledger page, camera creeping in): a single object the set piece can pick up by scale (into the vault)"
+ }
 }

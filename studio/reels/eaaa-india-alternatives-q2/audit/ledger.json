@@ -26,10 +26,14 @@
     "shadow-theatre-hook",
     "depth-focus-leader",
     "cloth-slap-impact",
-    "lamp-draw-back-exit"
+    "lamp-draw-back-exit",
+    "coin-iris-mint",
+    "ledger-post-sum",
+    "coin-pen-chart"
    ],
    "broll_kinds": [],
    "local_shots": [
+    "LedgerPost",
     "ShadowShow"
    ]
   },
@@ -71,9 +75,15 @@
    ]
   },
   "explainer-director": {
-   "language": [],
-   "turn_device": [],
-   "carrier": []
+   "language": [
+    "ledger-book"
+   ],
+   "turn_device": [
+    "coin iris mint on"
+   ],
+   "carrier": [
+    "an account book: figures are posted, str"
+   ]
   },
   "setpiece-director": {
    "industry_device": [],

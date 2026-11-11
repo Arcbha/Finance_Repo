@@ -75,12 +75,20 @@
    "#ff3b30",
    "#1f9d6b"
   ],
-  "capMarker": false
+  "capMarker": false,
+  "fieldCapMode": "dark"
  },
  "captionStyle": "plain",
  "figureKeys": false,
  "ghosts": [],
  "moves": [],
+ "broll": [],
+ "localShots": [],
+ "localFiles": [],
+ "background": null,
+ "novelty": [],
+ "signature": null,
+ "camera": null,
  "shots": [
   {
    "type": "OpeningFigure",
@@ -94,7 +102,17 @@
      "firstDate": "2026-10-09",
      "lastDate": "2026-10-12",
      "pct": -3.8834,
-     "currency": "USD"
+     "currency": "USD",
+     "points": [
+      {
+       "date": "2026-10-09",
+       "close": 1029.0
+      },
+      {
+       "date": "2026-10-12",
+       "close": 989.04
+      }
+     ]
     },
     "unit": "%",
     "tailWords": [
@@ -127,7 +145,17 @@
      "firstDate": "2026-10-09",
      "lastDate": "2026-10-12",
      "pct": -3.8834,
-     "currency": "USD"
+     "currency": "USD",
+     "points": [
+      {
+       "date": "2026-10-09",
+       "close": 1029.0
+      },
+      {
+       "date": "2026-10-12",
+       "close": 989.04
+      }
+     ]
     }
    },
    "at": {
@@ -247,7 +275,17 @@
       "firstDate": "2026-10-09",
       "lastDate": "2026-10-12",
       "pct": -3.8834,
-      "currency": "USD"
+      "currency": "USD",
+      "points": [
+       {
+        "date": "2026-10-09",
+        "close": 1029.0
+       },
+       {
+        "date": "2026-10-12",
+        "close": 989.04
+       }
+      ]
      },
      {
       "symbol": "Nasdaq",
@@ -256,7 +294,17 @@
       "firstDate": "2026-10-09",
       "lastDate": "2026-10-12",
       "pct": -0.4395,
-      "currency": "USD"
+      "currency": "USD",
+      "points": [
+       {
+        "date": "2026-10-09",
+        "close": 27366.17
+       },
+       {
+        "date": "2026-10-12",
+        "close": 27245.9
+       }
+      ]
      }
     ],
     "labels": [
@@ -380,7 +428,8 @@
      "sp": false,
      "at": 2.707
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 3.612,
@@ -405,7 +454,8 @@
      "sp": false,
      "at": 3.961
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 4.309,
@@ -448,7 +498,8 @@
      "sp": false,
      "at": 6.352
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 6.852,
@@ -485,7 +536,8 @@
      "sp": false,
      "at": 8.384
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 9.357,
@@ -522,7 +574,8 @@
      "sp": false,
      "at": 10.645
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 10.97,
@@ -553,7 +606,8 @@
      "sp": false,
      "at": 11.725
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 12.596,
@@ -590,7 +644,8 @@
      "sp": false,
      "at": 13.606
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 14.07,
@@ -633,7 +688,8 @@
      "sp": false,
      "at": 15.336
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 16.305,
@@ -682,7 +738,8 @@
      "sp": false,
      "at": 18.569
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 19.695,
@@ -713,7 +770,8 @@
      "sp": false,
      "at": 21.262
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 22.133,
@@ -762,7 +820,8 @@
      "sp": false,
      "at": 23.828
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 24.614,
@@ -793,7 +852,8 @@
      "sp": false,
      "at": 25.497
     }
-   ]
+   ],
+   "style": "serif"
   },
   {
    "in": 25.95,
@@ -818,7 +878,8 @@
      "sp": false,
      "at": 26.623
     }
-   ]
+   ],
+   "style": "serif"
   }
  ]
 }
