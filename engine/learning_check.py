@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""engine/learning_check.py <slug> — did this reel USE what the studio learned? (editor 2026-11-10: "check all the learning
-including colour palette is being used by director and agents"). Read off the reel's own files, nothing self-reported:
+"""engine/learning_check.py <slug> — does this reel record its learning provenance? (editor 2026-11-10: "check all the learning
+including colour palette is being used by director and agents"). Static checks of the reel's files; citations are self-reported until visually reviewed:
 
   1 Design language   shotlist opener.design_language is in studio/design-languages.json
   2 Colour wired      color.json accent + first ground appear in the reel's shots (tokens, not ad-hoc colours)
@@ -28,8 +28,12 @@ def main(slug):
     src = "".join(p.read_text() for p in (reel / "shots").glob("*.js")) if (reel / "shots").exists() else ""
     col = json.loads((reel / "color.json").read_text()) if (reel / "color.json").exists() else {}
     toks = [col.get("accent")] + (col.get("ground") or [])[:1]
-    wired = [t for t in toks if t and (t.lower() in src.lower() or "color.json" in src or "C.accent" in src)]
-    add(len(wired) == len([t for t in toks if t]) and toks[0], "Colour wired", f"{len(wired)}/{len([t for t in toks if t])} tokens reach the shots")
+    # The accent property cannot prove that the ground is used, and an import
+    # alone cannot prove either. Dynamic bindings still need visual review.
+    properties = ["accent", "ground"]
+    wired = [t for t, prop in zip(toks, properties) if t and (
+        t.lower() in src.lower() or ("color.json" in src and re.search(r"\bC\." + prop + r"\b", src)))]
+    add(len(wired) == len([t for t in toks if t]) and toks[0], "Colour wired", f"{len(wired)}/{len([t for t in toks if t])} token references found in shot source")
     cmd = (reel / "color.md").read_text() if (reel / "color.md").exists() else ""
     learned = [r["id"] for r in json.loads((ROOT / "studio/color-profile.json").read_text()).get("refs", [])]
     cited = [r for r in learned if r in cmd]
@@ -37,7 +41,7 @@ def main(slug):
     notes = (reel / "notes.md").read_text() if (reel / "notes.md").exists() else ""
     ix = {c["id"]: c for c in json.loads((ROOT / "references/index.json").read_text())["cards"]}
     m = re.search(r"Learned from:(.*)", notes)
-    cards = [c for c in re.findall(r"(?:ig|x|upload)-[A-Za-z0-9_-]+", m.group(1)) if c in ix] if m else []
+    cards = [c for c in re.findall(r"(?:ig|x|upload)-[A-Za-z0-9_-]+", m.group(1)) if c in ix and ix[c].get("studied") and (ROOT / f"references/cards/{c}/card.md").is_file()] if m else []
     add(bool(cards), "Cards cited", f"{cards or 'no \"Learned from:\" line with studied card ids'}")
     rules = sorted(set(re.findall(r"\b(?:T\d{1,2}|P\d{1,2}|V\d{1,2}|HOOKS §\d)\b", notes)))
     add(bool(rules), "Rules cited", ", ".join(rules[:8]) or "none")
@@ -52,7 +56,7 @@ def main(slug):
     share = len(near) / len(bz) if bz else 0
     add(share >= 0.5, "Curves learned", f"{len(near)}/{len(bz)} curves near the easing library ({int(share * 100)} %)")
     fails = sum(1 for ok, _ in rows if not ok)
-    txt = f"{'PASS' if not fails else 'FAIL'} · learning used · {slug} · {fails} gap(s)\n" + "\n".join(r for _, r in rows) + "\n"
+    txt = f"{'PASS' if not fails else 'FAIL'} · learning used · {slug} · {fails} gap(s)\nCitation and wiring checks only; rendered application requires critic review.\n" + "\n".join(r for _, r in rows) + "\n"
     (reel / "audit").mkdir(exist_ok=True)
     (reel / "audit/learning.txt").write_text(txt)
     print(txt.rstrip())

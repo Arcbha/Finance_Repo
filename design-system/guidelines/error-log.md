@@ -614,3 +614,13 @@ section render (/reel stage D, director). A new hook differs in composition as w
 ## E-035 · 2026-11-10 · A reference full of links was "downloaded" but nobody followed the links
 **Symptom:** ig-DfKaOBqjUr4 (a carousel of 10 design-skill repos and sites, editor's note: "go on the links … connect Claude Code with those repos and learn") sat unstudied; nothing would have told the editor its links were never opened. Separately, nothing proved a script applied the storytelling lessons.
 **Rule:** the studier follows every link a reference shows or the note asks for (repos cloned read-only into the scratchpad, sites fetched, never installed or run), distils the lesson into the file an agent reads, and records `## Links` lines (✓ → where it went / ✗ blocked + why); engine/reference_audit.py fails a reference whose links weren't followed and lists every ✗ for the editor. The storyteller writes `Script lessons applied:`; learning_check row 7 fails a script without it.
+
+## E-036 · 2026-11-10 · Metadata-only references could pass; learning citations were called proof
+**Symptom:** reference audit could PASS with no media, no metrics or a waiting queue; a checkmark without a URL/destination counted as a followed link. learning_check accepted indexed but unstudied cards.
+**Cause:** existence and routing checks were incomplete, and prose citations were described as proof of rendered application.
+**Rule:** reference_audit now rejects missing/empty media, absent/invalid metrics, malformed successful link rows and waiting queues; regression cases live in engine/test_reference_audit.py. learning_check requires studied cards on disk. Both reports name their evidence limits; the critic records source lesson → decision → rendered timestamp → observed result. These checks do not establish taste or retention.
+
+## E-037 · 2026-11-10 · Section audits could select a compressed or stale preview
+**Symptom:** normal slug audits chose the phone preview before the full-quality section render; --video/--media modes only measured and did not apply gates.
+**Cause:** motionlib.reel_video checked the app copy before section files.
+**Rule:** select the newest valid local full/section render before the phone fallback; regression cases in engine/test_render_selection.py. Run slug checks to apply gates; measurement-only modes are not PASS verdicts. Record the selected artifact in each section summary.

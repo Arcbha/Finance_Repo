@@ -1,0 +1,53 @@
+{
+ "duration": 10.1,
+ "hits": 13,
+ "hits_per_10s": 12.9,
+ "hit_times": [
+  0.73,
+  1.43,
+  2.47,
+  2.93,
+  3.73,
+  4.37,
+  6.03,
+  6.43,
+  6.83,
+  7.3,
+  7.93,
+  8.77,
+  9.17
+ ],
+ "gap_median": 0.67,
+ "gap_cv": 0.46,
+ "metronome_share": 0.29,
+ "gap_longest": 1.67,
+ "gap_longest_at": 4.37,
+ "hook_energy": 1.29,
+ "contrast": 2.17,
+ "reads": [],
+ "no_read_longest": 10.1,
+ "still_share": 0.0,
+ "still_run": 0.0,
+ "energy_per_s": [
+  1.43,
+  1.68,
+  0.76,
+  2.89,
+  1.0,
+  0.72,
+  1.24,
+  1.65,
+  0.76,
+  0.8,
+  0.59
+ ],
+ "beats": [
+  10.11,
+  35.59,
+  1.7
+ ],
+ "beat_cv": 0.91,
+ "timing": "estimate",
+ "sync": 0.46,
+ "emph_hit": 0.0
+}

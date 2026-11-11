@@ -1,0 +1,122 @@
+{
+  "slug": "anthropic-ipo-trillion",
+  "theme": "launch",
+  "background": "ownership-field",
+  "camera": "v2",
+  "signature": "OwnershipMembrane",
+  "captions": {
+    "style": "play",
+    "rhythm": "even",
+    "camera": "phrase",
+    "levels": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      "field-caption"
+    ]
+  },
+  "shots": [
+    {
+      "type": "DataOwnership",
+      "props": {
+        "valuation": "figures:valuation_max_usd_tn",
+        "days": "figures:nasdaq100_fast_entry_trading_days",
+        "aroll": true,
+        "kinetic": true
+      },
+      "anchors": {
+        "in": "t:0",
+        "figure": "end:trillion-dollar",
+        "your": "word:Your",
+        "fund": "word:fund",
+        "own": "word:own",
+        "rule": "word:Nasdaq#2",
+        "fifteen": "end:fifteen",
+        "listing": "end:listing"
+      }
+    },
+    {
+      "type": "StatCard",
+      "props": {
+        "title": "SALES \u00b7 NOT BUILT BEYOND THIS POINT",
+        "value": "figures:q3_2026_revenue_growth_qoq_pct"
+      },
+      "anchors": {
+        "in": "t:10.11"
+      }
+    },
+    {
+      "type": "EndBrand",
+      "anchors": {
+        "in": "t:45.7"
+      }
+    }
+  ],
+  "opener": {
+    "design_language": "generative-data",
+    "company": [
+      "ANTHROPIC",
+      "ANT"
+    ],
+    "style": "bold",
+    "texts": [
+      {
+        "text": "ANTHROPIC",
+        "purpose": "company"
+      },
+      {
+        "text": "UP TO $1.02T",
+        "purpose": "figure"
+      },
+      {
+        "text": "YOUR NASDAQ 100 FUND",
+        "purpose": "context"
+      },
+      {
+        "text": "COULD OWN IT",
+        "purpose": "tension"
+      },
+      {
+        "text": "ANT",
+        "purpose": "company"
+      },
+      {
+        "text": "15 TRADING DAYS",
+        "purpose": "figure"
+      },
+      {
+        "text": "IF ELIGIBLE \u00b7 AFTER LISTING",
+        "purpose": "context"
+      }
+    ],
+    "moves": {
+      "leader": "an elastic continuous membrane already under tension, broad near lip and dim far lip",
+      "impact": "the aperture opens asymmetrically under tensile load and settles around the exact valuation",
+      "ground": "bottle green depth with pearl material shading and an orchid tension seam",
+      "exit": "the enclosing skin contracts around ANT; its lower contact edge unfolds into fifteen interval ribs",
+      "type": "stable Unbounded valuation and Space Grotesk labels, unwarped during the read",
+      "layout": "one broad offset ownership aperture is the dominant material; company above and viewer stake below; the same skin carries the conditional holding"
+    }
+  },
+  "novelty": [
+    {
+      "id": "elastic-ownership-aperture",
+      "kind": "shot",
+      "what": "A continuous pearl-lit membrane opens around a valuation, encloses its possible fund ownership and unfolds its lower edge into fifteen trading-day ribs."
+    },
+    {
+      "id": "ownership-field",
+      "kind": "background",
+      "what": "Bottle-green depth behind an opaque pearl-lit material with a visible orchid tension seam."
+    },
+    {
+      "id": "field-caption",
+      "kind": "caption",
+      "what": "Section one uses composed narrative text; normal captions resume beyond10.11s."
+    }
+  ],
+  "motionRef": []
+}

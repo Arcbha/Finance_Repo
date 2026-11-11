@@ -69,7 +69,7 @@ Single-source analyst levels may be spoken only when attributed by name; every o
 Audit: "Hook" — a non-step camera move or a counting figure from ≤ 0.4 s, and a cut or B-roll start in 2.5–5 s.
 
 ## 6 · Kinetic-typography hook (0–3.5 s) — T43–T46, ref:ig-DfEBI1SFOQS (editor 2026-11-10)
-The library expands the horizon; it never limits creativity. The hook is type that moves, not a graphic. Inspiration, not copy: take timing from the reference's `motion/spec.md`, never its words or layout.
+The library expands the horizon; it never limits creativity. The hook has a moving hero in its declared design language (T43); kinetic type is one option. Inspiration, not copy: take timing from the reference's `motion/spec.md`, never its words or layout.
 **Write lines this grammar can carry (storyteller)**
 - Hook line = ≤ 3 words per impact beat, 2–4 beats: WHO (company, one word, letter-built) → WHEN/WHAT (one context word) → the number → the twist. Each beat is a whole word or figure that can hit on its own.
 - A **stake word** that takes the one whole-word impact (the director invents the impact per reel): a short, heavy, concrete word (DROP, MONDAY, TRAPPED) not an abstraction.
@@ -77,7 +77,7 @@ The library expands the horizon; it never limits creativity. The hook is type th
 - No filler ("Wait", "Look"), no setup clause before the company name; company on screen by 0.5 s (T41); every word declared in `opener.texts` (T42).
 - Say the hook in ~3.5 s of voice; the spoken line and the impact words are the same words (match the promise, §4).
 **Visual grammar (director/builder)**
-- GRAMMAR, every hook: heavy type ≥ 50–60 % frame width that is the image; one emissive accent the colorist chose for this story; build → peak (one whole-word impact on the stake word) → exit that hands energy on; a change every 0.07–0.13 s; real depth and light. MOVES, every hook new: the director invents leader / impact / ground / exit / type for this story from the families in studio/hook-motifs.json and beyond them, never a family a registered hook used in the same slot, never a reference's motif (the comet, splat and slam-flash of ig-DfEBI1SFOQS are its moves, not ours).
+- GRAMMAR, every hook: one dominant hero (type-led: heavy type ≥ 50–60 % frame width; other languages: object, photo, UI or data field); one emissive accent the colorist chose for this story; build → peak (one whole-word impact on the stake word) → exit that hands energy on; a change every 0.07–0.13 s; real depth and light. MOVES, every hook new: the director invents leader / impact / ground / exit / type for this story from the families in studio/hook-motifs.json and beyond them, never a family a registered hook used in the same slot, never a reference's motif (the comet, splat and slam-flash of ig-DfEBI1SFOQS are its moves, not ours).
 - Hook -> second frames (to ~9 s): still kinetic A-roll carrying the energy into the story world; tiles, charts and diagrams enter only after (T46).
 **Move library — what has been USED (move away from it) and what has never been tried (grow toward it).** The machine copy is
 `studio/hook-registry.json` (moves + picture fingerprint, checked by `engine/hook_check.py` and `engine/hook_novelty.py`); this table is the

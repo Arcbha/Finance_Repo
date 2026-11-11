@@ -1,0 +1,10 @@
+PASS · colour · anthropic-ipo-trillion
+✓ Black point · L* p2 0.8 · want ≤ 5.5 (real blacks, not lifted grey)
+✓ Contrast · 86.7 (L* 0.8–87.5) · want ≥ 66.6
+✓ Accent families · magenta 100% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✓ Accent share · 1.2% of pixels (neon 0.7%) · want 1–31%
+✓ Mids not muddy · mid chroma 28.5 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* -11.6 · tint a* +13.6 · shadows a,b [-5.7, 1.1] · highlights a,b [-1.9, 2.9] · darkness 89%
+· Palette · #000c06 61% #001913 28% #d1d4d0 5% #374e44 2% #89938d 2% #c53ed9 1%
+✓ Palette novelty · accent #E040FF ground #04120F · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
+✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour

@@ -1,3 +1,6 @@
+## Current revision — read before historical checkpoints
+Active version is the ownership membrane, not the earlier particle field. Video exists and is decoded: 10.10s,303frames,1080×1920,30fps,silent. Current gate evidence is audit/section-summary.json; previous checkpoints below are historical. Colour, transitions, hook, ledger, provenance and source determinism pass. Pacing and video novelty fail. Critic2 remains FIX; no editorial acceptance.
+
 # anthropic-ipo-trillion — storyteller notes (Phase A, 2026-11-10)
 
 ## Section 1 (the build-and-render-first slice)
@@ -103,3 +106,30 @@ Two-sourced figures kept off screen (they would make a 4th proof beat; available
 
 Script lessons applied: law 1 BUT/THEREFORE (3 BUT + 3 THEREFORE, no "and then") · law 2 rhythm (two short punches, one long builder on the risks line) · law 3 tone (a voice note to one friend: "your fund") · T21 hook names the subject and the stake in one listen · script-lab ig-Dfc59rPsETD one pivot word per turn ("But" ×2 at the proof → turn) · script-lab ig-Dfc59rPsETD re-hook as a claim about the viewer's habit ("You might never buy one ANT share") · script-lab ig-Dfc59rPsETD CTA = one keyword + a gift ("Comment RISKS for the filing's full list")
 (recorded by Claude Code from the script, 2026-11-10; the storyteller ran before this rule existed)
+
+
+## Visual continuation · section 1 · Codex
+Three concepts considered: (1) collective valuation sheet reforms into a conditional fund holding and eligibility calendar (chosen: meaning survives the effect); (2) liquid price-tag cavity folds into a fund (rejected: object-film lineage too close to recent lid/reveal); (3) discrete market data nodes orbit a central index (rejected: orbiting leader resembles the neon-dot failure).
+
+Learned from: ig-DfKaOBqjUr4, ig-DfEBI1SFOQS, x-sol-launch-1m · rules: T43, T44, HOOKS §0 · curves: easing-library. The linked shader work changes the build through stateless f(id,t) point positions and numeral-ink sampling; every frame is reproducible without history. Linked motion guidance changes the hand-off: stagger finishes within half a second and exits compress the entry time. The linked diagram guidance changes the second frames: the same material becomes the fund holding and then a bounded fifteen-cell calendar, not an unrelated cutaway.
+
+Beat 1 says a large proposed valuation, so a broad collective field resolves to the exact price-tag figure. Beat 2 says the viewer's fund could own it, so that material contracts into an ANT holding inside a schematic fund (COULD stays explicit). Beat 3 gives a conditional index rule, so the same field becomes fifteen trading-day cells, with IF ELIGIBLE visible. Removing the transformation would remove the causal explanation; a free-floating shader would not pass that deletion test. No relative fund weights are implied by the schematic material.
+
+Frame plan: company present from frame zero; valuation resolves on the end of trillion-dollar (2.448s); hand-off begins with Your (3.517s); conditional ownership settles on own (5.017s); Nasdaq rule reveals at 5.969s; fifteen cells resolve by fifteen (7.798s); final conditional eligibility read at 9.564–10.11s. Audio and SFX are intentionally deferred. Later shots are compiling placeholders and must not be rendered for review.
+
+Known policy conflict, explicitly declared rather than concealed: the saved generative-data palette calls for particles, while hook_check's old global substring ban treats any particle as the rejected travelling neon leader. This build has a collective field without any singled-out travelling leader. Parent review owns resolving that contradiction; no gate has been weakened here.
+
+## Visual checkpoint · 2026-11-10
+- Built one original continuous `DataOwnership` shot for 0–10.11s. The section has no audio or SFX. Later timeline shots are explicitly incomplete placeholders.
+- Critic iteration 1 fixes applied: near/far projected data sheet with a dense cropped foreground edge; UP TO delayed until 1.7–1.95s; the ANT holding settles into the fifteenth trading-day cell by 9.564s. Unbounded's inherited `ss01` circled numerals are disabled on this reel's text.
+- Learning evidence: ig-DfKaOBqjUr4's recorded stateless-particle lesson changed glyph assembly at 1.578–2.448s; out-of-order render check at 2.6, 9.7, 0, 2.6 produced identical 2.6s image hashes (`audit/determinism.json`). Its persistent-world and diagram lessons changed the handoff: the same material becomes ANT around 5.017s and that same ANT lands in the fifteenth cell by 9.564s. Stills show the endpoints; no section video has been rendered, so perceptual continuity is not yet validated.
+- Latest graded still novelty: FAIL, closest `amd-google-epyc-rally__vitrine-v3`, similarity 0.550 (colour 0.632, layout 0.458); still gate is 0.55. No threshold changed and no near-pass waiver. Leader-dot detector 0%.
+- Hook text/company checks execute, but the overall hook and ledger fail because the collective `particle` declaration is classified as the prior travelling-light motif. This is reported, not hidden by renaming.
+- Compile PASS. Learning citation/wiring PASS. Determinism PASS. Full section render, post-render novelty, pacing and transition judgments remain UNRUN because still novelty failed. This prototype is not accepted or production-ready.
+- Next useful work: resolve the documented medium-versus-motif policy conflict through explicit editorial/system review; then use the independent critic's final bounded correction on the material hierarchy and fund-to-calendar handoff. Re-run the still gate before spending a section render. Do not chase the numerical threshold through palette-only changes.
+
+## Rendered section preview · user requested
+Rendered the saved visual revision on explicit request despite the unresolved novelty/motif findings. `renders/anthropic-ipo-trillion-0-10.11s.mp4`: 303 frames at 30fps, actual duration 10.10s, 1080×1920, silent H.264; estimated timing stamp retained. Phone copy generated at `studio/previews/anthropic-ipo-trillion.mp4`. This is a review artifact, not acceptance or a new aesthetic PASS.
+
+## Ownership membrane revision
+User requested the audit learning be incorporated into an actual video, especially motion-graphics taste. The data-field source and prior video are preserved under iterations/data-field. The revised hero is a continuous pearl-lit elastic membrane: aperture opens for valuation; the same boundary contracts around ANT as a possible fund holding; its lower lip unfolds into fifteen trading-day intervals. No particle medium or travelling emitter remains. Choreography transfers ig-DfEBI1SFOQS pressure/commit/read grammar and x-sol-launch-1m continuity/settle grammar without their leader motifs, word content, layout or palette. This is a material and causal staging change, not a score-only recolour. Grade and mechanical thresholds stay unchanged.

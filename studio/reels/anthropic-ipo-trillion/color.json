@@ -11,8 +11,11 @@
  "theme": "launch",
  "accent": "#E040FF",
  "counter": "#F3D98B",
- "ground": ["#04120F", "#0A2A26"],
+ "ground": [
+  "#04120F",
+  "#0A2A26"
+ ],
  "type": "#EDEFE6",
  "grade_vf": "eq=contrast=1.08:saturation=1.1:gamma=0.98,colorbalance=rs=-0.03:gs=0.02:bs=0.01:rh=0.03:bh=0.02,vignette=PI/5,noise=alls=6:allf=t",
- "why": "Orchid-magenta points assemble the $1.02T figure out of a bottle-black field. Complementary to the green ground, far from every recent accent and from Anthropic's clay."
+ "why": "Broad pearl highlights model an elastic ownership membrane on a bottle-green ground; orchid runs along the tensile edge. Material occupies the image and carries scale, ownership and eligibility; no particle texture."
 }

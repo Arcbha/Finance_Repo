@@ -1,0 +1,61 @@
+{
+ "frames": 11,
+ "black_point": 0.8,
+ "white_point": 87.5,
+ "contrast": 86.7,
+ "mean_L": 10.3,
+ "darkness": 0.89,
+ "chroma": 7.0,
+ "mid_chroma": 28.5,
+ "accent_share": 0.012,
+ "neon_share": 0.007,
+ "accent_families": [
+  {
+   "hue": 322,
+   "name": "magenta",
+   "share_of_accents": 1.0
+  }
+ ],
+ "temperature_b": -11.6,
+ "tint_a": 13.6,
+ "shadow_tint": [
+  -5.7,
+  1.1
+ ],
+ "highlight_tint": [
+  -1.9,
+  2.9
+ ],
+ "palette": [
+  {
+   "hex": "#000c06",
+   "share": 0.61,
+   "L": 3
+  },
+  {
+   "hex": "#001913",
+   "share": 0.29,
+   "L": 7
+  },
+  {
+   "hex": "#d1d4d0",
+   "share": 0.05,
+   "L": 85
+  },
+  {
+   "hex": "#374e44",
+   "share": 0.02,
+   "L": 31
+  },
+  {
+   "hex": "#89938d",
+   "share": 0.02,
+   "L": 60
+  },
+  {
+   "hex": "#c53ed9",
+   "share": 0.01,
+   "L": 52
+  }
+ ]
+}

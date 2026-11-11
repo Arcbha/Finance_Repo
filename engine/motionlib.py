@@ -159,13 +159,15 @@ def events(fps, D, min_sep=0.25, floor=4.0):
 
 
 def reel_video(slug, root):
-    """the reel's render, or the RM Inbox preview copy when the render is an LFS pointer on this machine"""
-    for p in (root / "studio/reels" / slug / "renders" / f"{slug}.mp4", root / "studio/previews" / f"{slug}.mp4"):
-        if p.exists() and p.stat().st_size > 4096:
-            return p
-    secs = sorted((root / "studio/reels" / slug / "renders").glob(f"{slug}-0-*s.mp4"), key=lambda q: q.stat().st_mtime)
-    if secs and secs[-1].stat().st_size > 4096:      # section-first: the newest hook + second-frames render (render.py --until)
-        return secs[-1]
+    """Newest local render first; the compressed app preview is only a fallback."""
+    renders = root / "studio/reels" / slug / "renders"
+    candidates = [renders / f"{slug}.mp4", *renders.glob(f"{slug}-0-*s.mp4")]
+    available = [p for p in candidates if p.is_file() and p.stat().st_size > 4096]
+    if available:
+        return max(available, key=lambda p: p.stat().st_mtime_ns)
+    preview = root / "studio/previews" / f"{slug}.mp4"
+    if preview.is_file() and preview.stat().st_size > 4096:
+        return preview
     raise SystemExit(f"✗ no render for {slug} (renders/{slug}.mp4 or studio/previews/{slug}.mp4)")
 
 

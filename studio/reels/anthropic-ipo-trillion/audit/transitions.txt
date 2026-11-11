@@ -1,0 +1,14 @@
+PASS · transitions · anthropic-ipo-trillion · 6 moves (0 hand-offs)
+✓ Linear moves · 0 (0%) · want ≤ 15% of moves (T32)
+✓ Cuts outside kinetic beats · 0 · want ≤ 3
+✓ Duration variety · CV 0.35 (median 0.167s) · want CV ≥ 0.25
+✓ Curve variety · ease-in 17%, ease-in-out 50%, ease-out 33% · want ≥ 2 easing classes
+✓ Library match · 6/6 entrances (no hand-off in this window) match a learned curve · want ≥ 60% (studio/TRANSITIONS.md)
+
+  t(s)   kind      dur    class         curve (E.bez)              nearest             what
+    1.30 entrance  0.17s ease-in-out   E.bez(0.65, 0.225, 0.375, 0.7) ease-in-out         content event [kinetic]
+    2.87 entrance  0.17s ease-out      E.bez(0.425, 0.325, 0.175, 0.7) ease-out            content event [kinetic]
+    3.63 entrance  0.17s ease-in-out   E.bez(0.675, 0.275, 0.325, 0.7) ease-in-out         content event [kinetic]
+    6.67 entrance  0.23s ease-in       E.bez(0.45, 0.075, 0.875, 0.85) ease-in             content event [kinetic]
+    7.17 entrance  0.37s ease-in-out   E.bez(0.775, 0.75, 0.525, 0.85) sine-in-out         content event [kinetic]
+    9.10 entrance  0.17s ease-out      E.bez(0.4, 0.525, 0.45, 0.825) ease-out            content event [kinetic]

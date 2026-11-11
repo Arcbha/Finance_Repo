@@ -1,0 +1,19 @@
+{
+  "artifact": "studio/reels/anthropic-ipo-trillion/renders/anthropic-ipo-trillion-0-10.11s.mp4",
+  "sha256": "b49c6c3d1f11e3051981ba84fb9d6e947e287a4c100b3e32c5052e67a4fe9a7b",
+  "candidate": "ownership-membrane-final",
+  "scope": "10.10-second silent estimated-timing section; full-resolution render",
+  "verdict": "NOT READY",
+  "checks": {
+    "colour": "PASS: contrast 86.7, accent 1.2%",
+    "transitions": "PASS: 6/6 curve matches, no linear moves",
+    "hook": "PASS: subject at 0.0s, declared words, no banned motif match",
+    "creative_ledger": "PASS: no cooled-down repeats",
+    "learning_provenance": "PASS; does not certify taste",
+    "frame_determinism": "PASS on current source",
+    "pacing": "FAIL: gap1.67s >1.23; metronome28% >26%",
+    "video_novelty": "FAIL:0.616 >=0.60 vs Vitrine",
+    "critic": "FIX; sampled motion-sequence review, not continuous playback",
+    "full_reel_audio": "Unrun, outside current scope"
+  }
+}

@@ -22,3 +22,6 @@ eq contrast 1.08, sat 1.10, gamma 0.98; shadows lean cool-green, highlights fain
 Draws on: COLOR.md "one spike arrives last" · 60/30/10 · "deep ground not all black" · mono-hue glow/bloom · split-tone shadows/highlights · type tinted off-white [ig-DfGEE7DIvjU, ig-DfXTi-Yoveg, ig-De3FtvaIx4u, ig-DfZ4_dGIQ8a]
 
 Novelty: direction extended = a deep green ground with a complementary magenta spike and a cream counter, none of which the references showed; accent dE >= 37 from the recent reels' accents (red, cyan, green, chartreuse, violet, amber, cobalt, pink, mint). Previous reel was a light sand ground with red.
+
+## Motion-material revision
+The point medium is retired. The existing off-white type token now also lights a broad opaque membrane, and orchid marks its tension edge. This makes the material itself carry hierarchy and legibility; the palette is preserved. The counter remains reserved for later risk beats.

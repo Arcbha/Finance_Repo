@@ -29,6 +29,12 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 ## The audit now gates (style_audit.py, targets in studio/audit-targets.json)
 Asset count · Kinetic energy · Kinetic coverage · Eased motion · Type ladder · Subtitle rhythm · Explain before B-roll · Motion vs reference · Source never shown · On-screen words · One number, one place — on top of the older checks (safe zone at camera scale, hook, gaps, text holds, cinema, look differs, B-roll share).
 
+## Current continuation · 2026-11-10
+- Recovered Claude work from `origin/claude/practical-mccarthy-tp5p5a` at `b4ba130` into the existing `work` checkout; source was ahead of main. No environment publication.
+- Anthropic section 1: script/palette inherited; original DataOwnership shot built for 0–10.11 s, with one bounded critic correction applied. Compile, learning wiring and out-of-order image determinism PASS. Latest graded-still novelty FAIL 0.550 versus Vitrine (0.55 gate); hook/ledger also fail collective-particle versus travelling-light classification. Current stills and audit files preserved. At the editor's explicit request, rendered the current section despite unresolved novelty findings: `studio/reels/anthropic-ipo-trillion/renders/anthropic-ipo-trillion-0-10.11s.mp4` (303 frames, 10.10s, 1080×1920, 30fps, silent H.264). Phone copy: `studio/previews/anthropic-ipo-trillion.mp4`. Pacing, transition and voice/SFX checks remain unrun; not accepted or production-ready.
+- Audit fixes: 13 regression tests pass (`/workspace/finance-venv/bin/python -m unittest discover -s engine -p 'test_*.py'`). Reference coverage 35/35 after LFS hydration. Script check passes. Review: `studio/taste-system-review-2026-11-10.md`.
+- Runtime: activate `/workspace/finance-venv/bin/activate`; `export STUDIO_CHROME=/usr/bin/chromium`. Keep the existing checkout. Resume from current files, not screenshots of earlier conversations.
+
 ## Reels
 | slug | stage | audit / critic | notes · next |
 |---|---|---|---|
@@ -54,3 +60,11 @@ fed $11.6 · alphabet ≈ $49 (4 versions) · us-stocks ≈ $40 (2 versions + fi
 Engine `engine/` (compile.py, render.py, style_audit.py, script_check.py, source_guard.py, motion_check.py, assets.py, tokens.py, runtime/) ·
 agents `.claude/agents/` · skills `.claude/skills/` (reel-script, reanimate) · stories `news/inbox/<slug>` · reels `studio/reels/<slug>` ·
 references `references/cards/<id>` (+ `motion/spec.md`) · previews `studio/previews/` (RM Inbox → Studio).
+
+## Studio app sync
+The Anthropic phone preview, poster and index entry were pushed to main at `c967e2a` and verified through a fresh Git fetch. The working branch retains source/audit changes separately. Refresh the Studio tab to load the new index; visual acceptance remains unresolved.
+
+Latest section-video audit: transitions PASS; pacing FAIL (1.43s gap, 28% median repetition); colour FAIL (contrast 22.0, accent 0.4%); video novelty FAIL 0.619 vs Vitrine. Full-resolution artifact and hash recorded in reel audit/section-summary.json. Preview availability is not creative acceptance.
+
+## Latest Anthropic motion revision
+Ownership membrane replaces the particle field; revised video and source sync to main in this session. Colour, transitions, hook, creative ledger, provenance and frame determinism PASS; pacing FAIL1.67s gap/28% repetition; video novelty FAIL0.616. Critic2 sampled sequence review FIX. No audio/SFX or editorial acceptance. Canonical current evidence: studio/reels/anthropic-ipo-trillion/audit/section-summary.json. Prior audit numbers above are historical.

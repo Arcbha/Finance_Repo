@@ -1,0 +1,9 @@
+# Critic 2 · FIX · ownership membrane revision
+Artifact SHA-256: b49c6c3d1f11e3051981ba84fb9d6e947e287a4c100b3e32c5052e67a4fe9a7b
+Scope: 0–10.10s. Review method: final rendered temporal strip sampled at 2fps, source choreography and full-resolution measured motion. Continuous playback and audio are unverified.
+
+The broad pearl lip, contact crease and asymmetric outline provide much more readable material and light than the prior sparse point cloud. The text no longer crosses its bright edge. The valuation reads before the viewer fund at 2.40–2.66s and consequence at 2.88–3.12s; this is clearer staging than a simultaneous title card. The holding arrives within the same boundary around 4s, and the final ANT marker occupies the widened last interval. Conditional language remains visible.
+
+Evidence: ig-DfEBI1SFOQS preload/commit/read timing influenced the tension-to-open event at1.18–1.64s, without its travelling leader. x-sol-launch-1m settle/continuity grammar influenced the contraction at3.52s and interval reveal around6.56–7.78s. The persistent-world lesson recorded from ig-DfKaOBqjUr4 keeps one material across the valuation/holding transition. These observations support specific application, not an overall aesthetic PASS.
+
+Remaining concerns: the membrane still often reads as a shaped frame around type; the strongest physical opening event could carry more of the story itself. The holding read leaves a measured1.67s content-event gap at4.37s. The ribs appear as the surface fades, so a stronger contact-edge continuation would better sell unfolding. Pacing and video novelty remain failed; no acceptance registration or numerical waiver. Any further creative iteration needs a stronger compositional concept, not another palette-only adjustment. Full-reel chapters/payoff and audio are unrun.

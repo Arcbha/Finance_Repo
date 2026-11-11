@@ -1,0 +1,144 @@
+{
+ "summary": {
+  "moves": 6,
+  "hand_offs": 0,
+  "linear": [],
+  "cuts_outside_kinetic": [],
+  "dur_median": 0.167,
+  "dur_cv": 0.35,
+  "classes": [
+   "ease-in",
+   "ease-in-out",
+   "ease-out"
+  ],
+  "class_share": {
+   "ease-in": 0.17,
+   "ease-in-out": 0.5,
+   "ease-out": 0.33
+  },
+  "named_top": [
+   "ease-out",
+   "ease-in-out",
+   "ease-in",
+   "sine-in-out"
+  ]
+ },
+ "fps": 30.0,
+ "duration": 10.07,
+ "moves": [
+  {
+   "t": 1.3,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-in-out",
+   "bez": [
+    0.65,
+    0.225,
+    0.375,
+    0.7
+   ],
+   "named": "ease-in-out",
+   "rmse": 0.0059,
+   "named_rmse": 0.0315,
+   "peak": 0.5,
+   "flat": 0.51,
+   "kinetic": true
+  },
+  {
+   "t": 2.87,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-out",
+   "bez": [
+    0.425,
+    0.325,
+    0.175,
+    0.7
+   ],
+   "named": "ease-out",
+   "rmse": 0.006,
+   "named_rmse": 0.0391,
+   "peak": 0.25,
+   "flat": 0.51,
+   "kinetic": true
+  },
+  {
+   "t": 3.63,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-in-out",
+   "bez": [
+    0.675,
+    0.275,
+    0.325,
+    0.7
+   ],
+   "named": "ease-in-out",
+   "rmse": 0.0059,
+   "named_rmse": 0.0203,
+   "peak": 0.5,
+   "flat": 0.49,
+   "kinetic": true
+  },
+  {
+   "t": 6.67,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.233,
+   "class": "ease-in",
+   "bez": [
+    0.45,
+    0.075,
+    0.875,
+    0.85
+   ],
+   "named": "ease-in",
+   "rmse": 0.0037,
+   "named_rmse": 0.0157,
+   "peak": 0.83,
+   "flat": 0.67,
+   "kinetic": true
+  },
+  {
+   "t": 7.17,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.367,
+   "class": "ease-in-out",
+   "bez": [
+    0.775,
+    0.75,
+    0.525,
+    0.85
+   ],
+   "named": "sine-in-out",
+   "rmse": 0.0044,
+   "named_rmse": 0.0676,
+   "peak": 0.5,
+   "flat": 0.69,
+   "kinetic": true
+  },
+  {
+   "t": 9.1,
+   "kind": "entrance",
+   "what": "content event",
+   "dur": 0.167,
+   "class": "ease-out",
+   "bez": [
+    0.4,
+    0.525,
+    0.45,
+    0.825
+   ],
+   "named": "ease-out",
+   "rmse": 0.0044,
+   "named_rmse": 0.0135,
+   "peak": 0.25,
+   "flat": 0.68,
+   "kinetic": true
+  }
+ ]
+}

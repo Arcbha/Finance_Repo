@@ -50,16 +50,27 @@ def main():
         route = c.get("learn_for") or "auto"
         gaps = []
         inbox = [p for p in [ROOT / f"references/inbox/{cid}.mp4", ROOT / f"references/inbox/{cid}"] if p.exists()]
-        media = [m for p in inbox for m in ([p] if p.is_file() else sorted(p.iterdir()))]
+        media = [m for p in inbox for m in ([p] if p.is_file() else sorted(p.iterdir()))
+                 if m.is_file() and m.suffix.lower() in {".mp4", ".mov", ".webm", ".jpg", ".jpeg", ".png", ".webp"}]
         if not (ROOT / f"references/inbox/{cid}.json").exists() and not str(c.get("src", "")).startswith(("golden", "references")):
             gaps.append("no inbox record")
         clip = ROOT / f"references/cards/{cid}/clip.mp4"
         media += [clip] if clip.exists() else []
+        if not media or any(m.stat().st_size == 0 for m in media):
+            gaps.append("missing or empty reference media")
         if any(m.stat().st_size < 300 and m.read_bytes().startswith(b"version https://git-lfs") for m in media):
             gaps.append("media is an LFS pointer here: git lfs pull -I \"references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4\"")
         card = R(f"references/cards/{cid}/card.md")
         if not card:
             gaps.append("no card")
+        metrics = ROOT / f"references/cards/{cid}/metrics.json"
+        try:
+            parsed_metrics = json.loads(metrics.read_text())
+            valid_metrics = isinstance(parsed_metrics, dict) and bool(parsed_metrics)
+        except (OSError, ValueError):
+            valid_metrics = False
+        if not valid_metrics:
+            gaps.append("missing or invalid metrics.json")
         tech = card.split("## Techniques", 1)[1].split("\n## ", 1)[0] if "## Techniques" in card else ""
         if not c.get("studied") or not re.search(r"^\s*[-*] \S", tech, re.M):
             gaps.append("not studied")
@@ -69,6 +80,9 @@ def main():
         lrows = [l for l in links.splitlines() if l.strip().startswith(("- ✓", "- ✗", "- ?"))]
         if asks and not lrows:
             gaps.append("its links were never followed (card has no ## Links)")
+        for line in lrows:
+            if line.strip().startswith("- ✓") and not re.search(r"https?://\S+\s+→\s+\S", line):
+                gaps.append("link evidence incomplete: URL and lesson destination required")
         gaps += [f"link not learned: {l.strip()[2:90]}" for l in lrows if not l.strip().startswith("- ✓")]
         has_spec = (ROOT / f"references/cards/{cid}/motion/spec.md").exists() or "Motion spec" in card
         hookish = cid in lang_refs or cid in motifs or cid in texts["studio/HOOKS.md"] or has_spec
@@ -87,11 +101,11 @@ def main():
     q = ROOT / "references/queue"
     waiting = sorted(p.stem for p in q.glob("*.json")) if q.exists() else []
     errors = sorted(p.name[:-10] for p in q.glob("*.error.txt")) if q.exists() else []
-    head = f"{'PASS' if not stuck and not errors else 'FAIL'} · reference audit · {len(rows)} references · {stuck} stuck · queue {len(waiting)} waiting, {len(errors)} failed"
-    txt = head + "\n" + "\n".join(rows) + ("\n· failed downloads (RM Inbox → Status): " + ", ".join(errors) if errors else "") + "\n"
+    head = f"{'PASS' if not stuck and not errors and not waiting else 'FAIL'} · reference audit · {len(rows)} references · {stuck} stuck · queue {len(waiting)} waiting, {len(errors)} failed"
+    txt = head + "\nEvidence coverage only; aesthetic quality and application to a reel require rendered review.\n" + "\n".join(rows) + ("\n· failed downloads (RM Inbox → Status): " + ", ".join(errors) if errors else "") + "\n"
     (ROOT / "references/audit.txt").write_text(txt)
     print(txt.rstrip())
-    return not stuck and not errors
+    return not stuck and not errors and not waiting
 
 
 if __name__ == "__main__":
