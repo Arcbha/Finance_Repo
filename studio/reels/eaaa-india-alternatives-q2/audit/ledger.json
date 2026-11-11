@@ -29,10 +29,13 @@
     "lamp-draw-back-exit",
     "coin-iris-mint",
     "ledger-post-sum",
-    "coin-pen-chart"
+    "coin-pen-chart",
+    "fund-vault-cutaway",
+    "coin-dive-match"
    ],
    "broll_kinds": [],
    "local_shots": [
+    "FundVault",
     "LedgerPost",
     "ShadowShow"
    ]
@@ -86,8 +89,12 @@
    ]
   },
   "setpiece-director": {
-   "industry_device": [],
-   "set_piece": []
+   "industry_device": [
+    "a closed ended fund"
+   ],
+   "set_piece": [
+    "FundVault"
+   ]
   }
  },
  "repeats": []

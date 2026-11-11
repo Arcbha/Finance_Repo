@@ -273,10 +273,12 @@
  ],
  "broll": [],
  "localShots": [
+  "FundVault",
   "LedgerPost",
   "ShadowShow"
  ],
  "localFiles": [
+  "FundVault",
   "LedgerPost",
   "ShadowShow"
  ],
@@ -316,6 +318,16 @@
    "id": "coin-pen-chart",
    "kind": "shot",
    "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
+  },
+  {
+   "id": "fund-vault-cutaway",
+   "kind": "shot",
+   "what": "a closed-ended fund as a cut-away steel vault: capital calls through investor valves, drawdown pipes to a loan file, an office tower and a toll plaza, flows reversing as they pay back, a yearly ratchet clicking fee coins out"
+  },
+  {
+   "id": "coin-dive-match",
+   "kind": "transition",
+   "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
   }
  ],
  "signature": "ShadowShow",
@@ -512,17 +524,54 @@
    }
   },
   {
-   "type": "PhotoHero",
+   "type": "FundVault",
    "in": null,
    "props": {
-    "image": "assets/logo-eaaa.png",
-    "caption": "STAND-IN · setpiece-director replaces",
-    "imageW": 702,
-    "imageH": 158,
-    "frame": "logo"
+    "dps": {
+     "value": 7,
+     "unit": "₹ per share",
+     "display": "₹7 / SHARE",
+     "basis": "second interim dividend FY2026-27, declared 11 Nov 2026",
+     "sources": [
+      "Company filing 2026-11-11 'Declaration of Interim Dividend and Intimation of Record Date' — bseindia.com/xml-data/corpfiling/AttachLive/1d00774b-a369-41bf-8d2d-8b4573e5434b.pdf",
+      "hdfcsky.com/news/edelweiss-alternatives-shares-gain-4-2percent-as-profit-rises-27-percent (2026-11-11: 'second interim dividend of ₹7 per equity share')",
+      "multibagg.ai 2026-11-11 'Edelweiss Alternatives adds roads, office and chip exposure' (₹7 per equity share, face value ₹5)"
+     ]
+    },
+    "fpaum": {
+     "value": 49164,
+     "unit": "₹ crore",
+     "display": "₹49,164 Cr",
+     "basis": "fee-paying AUM at 30 Sep 2026 (₹38,552 Cr a year earlier)",
+     "sources": [
+      "Company press release 2026-11-11 in the results filing ('grew to ₹49,164 Cr as at September 30, 2026 from ₹38,552 Cr a year earlier, representing a growth of 28% YoY')",
+      "hdfcsky.com 2026-11-11 (₹49,164 crore vs ₹38,552 crore, 28%)",
+      "multibagg.ai 2026-11-11 (₹49,164 crore, up 28% from ₹38,552 crore)"
+     ]
+    },
+    "raiseLabel": "RAISE",
+    "deployLabel": "DEPLOY",
+    "feeLabel": "FEE",
+    "aroll": true,
+    "explain": true
    },
    "at": {
-    "in": 13.063
+    "in": 13.063,
+    "money": 13.906,
+    "fees": 14.683,
+    "raises": 15.501,
+    "big": 16.61,
+    "investors": 16.868,
+    "puts": 17.845,
+    "loans": 18.688,
+    "offices": 19.2,
+    "toll": 19.983,
+    "roads": 20.308,
+    "and": 21.07,
+    "charges": 21.329,
+    "every": 22.178,
+    "year": 22.57,
+    "end": 22.856
    }
   },
   {

@@ -88,6 +88,16 @@
    "id": "coin-pen-chart",
    "kind": "shot",
    "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
+  },
+  {
+   "id": "fund-vault-cutaway",
+   "kind": "shot",
+   "what": "a closed-ended fund as a cut-away steel vault: capital calls through investor valves, drawdown pipes to a loan file, an office tower and a toll plaza, flows reversing as they pay back, a yearly ratchet clicking fee coins out"
+  },
+  {
+   "id": "coin-dive-match",
+   "kind": "transition",
+   "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
   }
  ],
  "shots": [
@@ -149,13 +159,33 @@
    }
   },
   {
-   "type": "PhotoHero",
+   "type": "FundVault",
    "props": {
-    "image": "assets/logo-eaaa.png",
-    "caption": "STAND-IN · setpiece-director replaces"
+    "dps": "figures:dividend_per_share",
+    "fpaum": "figures:fpaum_cr",
+    "raiseLabel": "RAISE",
+    "deployLabel": "DEPLOY",
+    "feeLabel": "FEE",
+    "aroll": true,
+    "explain": true
    },
    "anchors": {
-    "in": "word:But#2"
+    "in": "word:But#2",
+    "money": "word:money",
+    "fees": "word:fees",
+    "raises": "word:raises",
+    "big": "word:big",
+    "investors": "word:investors",
+    "puts": "word:puts",
+    "loans": "word:loans",
+    "offices": "word:offices",
+    "toll": "word:toll",
+    "roads": "word:roads",
+    "and": "word:and#2",
+    "charges": "word:charges",
+    "every": "word:every",
+    "year": "word:year",
+    "end": "end:year"
    }
   },
   {
@@ -216,5 +246,14 @@
   ],
   "motivation": "The hook showed the 140% as a shadow far bigger than what casts it; the script's 'But' brings it to its true size. A dividend is an entry in the books: the headline is minted into the ₹5 coin it is actually a percentage of, and the ledger does the sum the headline skipped (₹5 × 140% = ₹7, a coin 1.4× the size), then turns the page to the share price where the ₹7 coin is drawn to scale (0.4%).",
   "exit": "the ₹7 coin pops round again and teeters on the end of the price line (ledger page, camera creeping in): a single object the set piece can pick up by scale (into the vault)"
+ },
+ "setpiece": {
+  "shot": "FundVault",
+  "industry": "alternative asset management (closed-ended private credit, real estate and infrastructure funds)",
+  "device": "a closed-ended fund cut away as a riveted steel vault: investor downcomers hold committed money above their valves until each capital call, three drawdown pipes feed a loan file, an office tower and a toll plaza, the flows reverse as those assets pay back, and a yearly ratchet lets one coin per click leave the investors' pool into a fee tube",
+  "data": "figures:fpaum_cr (₹49,164 Cr fee-paying AUM) rolls up on the vault's odometer as capital is called in, landing whole and turning gold on 'every' with the first fee click; figures:dividend_per_share (₹7) is the coin the camera dives into from S2 and drops into the vault",
+  "why_only_this_industry": "only an alternatives manager runs money this way: commitments are called down deal by deal into private assets it does not own, the money stays locked in a closed-ended fund for years, and it earns a management fee every year on the fee-paying part rather than on the price of anything it buys",
+  "entry": "scale + medium jump on 'But': the camera dives into S2's teetering ₹7 coin until its brass fills the frame (S2's layer scales 34× about the coin's face), then pulls back out of the same coin inside the indigo vault, where it falls through a slot of sage light into a pool of money (paper → steel, macro → cutaway)",
+  "exit": "closes on the readout: the odometer holds ₹49,164 Cr in gold while the ratchet keeps clicking a coin a year into the fee tube; S4 ('That fee-paying money grew 28%') can take the readout (mod.readoutPose(t))"
  }
 }
