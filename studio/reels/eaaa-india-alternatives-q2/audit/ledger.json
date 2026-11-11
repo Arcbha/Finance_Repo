@@ -1,0 +1,63 @@
+{
+ "pass": true,
+ "used": {
+  "director": {
+   "hook_leader": [],
+   "hook_impact": [],
+   "hook_ground": [],
+   "hook_exit": [],
+   "theme": [],
+   "background": [],
+   "caption_style": [],
+   "signature": [],
+   "novelty": [],
+   "broll_kinds": [],
+   "local_shots": []
+  },
+  "colorist": {
+   "accent_family": [
+    "yellow"
+   ],
+   "accent": [
+    "#ffb627"
+   ],
+   "ground_family": [
+    "dark-teal"
+   ],
+   "grade": [
+    "shadows cool · highlights warm · grain · vignette"
+   ]
+  },
+  "transitioner": {
+   "handoff_curve": [],
+   "hook_exit": []
+  },
+  "pacer": {
+   "rhythm": []
+  },
+  "storyteller": {
+   "angle": [
+    "explainer"
+   ],
+   "hook_open": [
+    "edelweiss alternatives declared"
+   ],
+   "cta": [
+    "save this for the next big dividend headline"
+   ],
+   "last_line": [
+    "so the number"
+   ]
+  },
+  "explainer-director": {
+   "language": [],
+   "turn_device": [],
+   "carrier": []
+  },
+  "setpiece-director": {
+   "industry_device": [],
+   "set_piece": []
+  }
+ },
+ "repeats": []
+}

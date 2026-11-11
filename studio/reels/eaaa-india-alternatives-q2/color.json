@@ -1,0 +1,33 @@
+{
+ "signals": {
+  "move": "stock +4.9% vs IPO, a calm drift not a spike; the real growth is +28% fee money and profit +26.9%: warm, steady, compounding rather than shouty",
+  "news": "first results after listing: a misleading headline (140% dividend) vs the quiet fee engine: tone of a ledger audit, sober but rewarding",
+  "brand": "Edelweiss is red/maroon-branded; deliberately countered: brand red stays only in the logo plate, the palette goes marigold-on-petrol so the money (not the brand) owns the accent",
+  "sector": "asset management / private credit: ledger paper, vault steel, bank-note ink, minted coin metal",
+  "moment": "fresh-listing week (IPO 2 Nov), a Pune demat holder reading a headline in the feed",
+  "hook_word": "DIVIDEND: a minted marigold coin-gold, the colour of the thing you are promised"
+ },
+ "theme": "ember",
+ "accent": "#FFB627",
+ "counter": "#D2465E",
+ "ground": ["#0A2E2E", "#061C1D", "#020A0B"],
+ "type": "#F6F1E4",
+ "grade_vf": "eq=contrast=1.07:saturation=1.06:gamma=0.98,colorbalance=rs=-0.03:gs=0.01:bs=0.02:rm=0.01:bm=0.01:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/4.5,noise=alls=5:allf=t",
+ "why": "Teal-green-black shadows with warm gold highlights: the split-tone of a vault lit by coin metal. Marigold on petrol is a hue and ground family the ledger has not held. Hook = petrol dark; explainer = sage ledger paper; set piece = indigo vault steel; the marigold coin is the thread throughout.",
+ "explainer": {
+  "ground": ["#E6EDE4", "#D5E0D3"],
+  "ground_name": "sage ledger paper",
+  "type": "#10201E",
+  "accent": "#FFB627",
+  "accent_role": "marigold coin and ₹7 payout as fill plates with ink text (never gold text on paper); the thread from the hook's glow",
+  "counter_role": "#D2465E coral: the loud 140% headline shape as it shrinks, then dims"
+ },
+ "setpiece": {
+  "ground": ["#141B3E", "#0A0F26", "#04060F"],
+  "ground_name": "indigo vault steel",
+  "type": "#EEF1F8",
+  "accent": "#FFB627",
+  "accent_role": "coins and the yearly fee meter click; ₹49,164 Cr glows gold: the medium jump from paper to a dark steel vault",
+  "counter_role": "#D2465E only on the costs bar; pipes and objects in steel #8FA0C4"
+ }
+}

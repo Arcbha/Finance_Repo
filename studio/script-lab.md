@@ -5,6 +5,12 @@
 One entry per editor reaction: the line, what they wanted, the rule it implies. Two repeats of a rule → move it into
 `.claude/skills/reel-script/SKILL.md` (bump its version). Newest first.
 
+## 2026-11-11 · eaaa-india-alternatives-q2 v1 (storyteller, Phase A — section-first S1/S2/S3, no editor verdict yet)
+- A "140% dividend" headline is a % of face value. Say the face value and the rupee amount in the turn line ("But that's on a ₹5 face value, so it's ₹7 a share"), and put the yield on price on screen (₹7 = 0.4%). This is also how a record date stops reading as "buy before the 17th": the record date stays a screen-only fact tag, and the reel's own maths shows it isn't worth chasing.
+- "Listed at a 4% premium" was the listing-day close (₹1,727.80, +3.8%). The listing price was +0.6% (₹1,675.50). Check the bhavcopy OPEN against the CLOSE before repeating a listing-premium claim. For a new listing, compare the last close with the issue price, and keep the Nifty since-listing as an unspoken benchmark.
+- Read the board outcome itself: it said a "second interim dividend" (the outlets said "interim dividend"), so never say "first dividend". It was filed at 13:31 IST, during market hours, so the day's high may be a reaction. Don't claim it.
+- A section-first clock under the estimate: a 2-word company name ("Edelweiss Alternatives") costs ~1.4 s, so a hook with that name + a % figure + one word runs ~4.3 s. Keep the hook→explainer break at 0.2 s so the beat cut lands at ≤ 4.5 s. An industry mechanism (raise → deploy → fee every year) needs one ~18-word builder (~8 s). Its payoff (profit vs revenue) is another ~10 s, so S3 ends near 33 s, not 22, unless the payoff moves out.
+
 ## 2026-11-10 · balrampur-chini-pla-plant v1 (storyteller, Phase A — section-first, no editor verdict yet)
 - A "returns in 1 year" headline depends on the start date: the source's "over 50%" is 7 Nov 2025 → 9 Nov 2026 (+52.2 %; last close on or before the same date a year back), while 10 Nov 2025 → 9 Nov 2026 is only +42.8 %. Reproduce the source's 3- and 6-month figures with the same rule to prove the window, then state the window in prices.json.
 - When the angle you'd reach for ("contrast") is inside the ledger cooldown, the same facts carry an advice-question: plot hook (company → what it is → the number → the stake word), the stock % as the re-hook, and the "is it priced in?" stake handed back as the CTA, not a "comment yes or no".

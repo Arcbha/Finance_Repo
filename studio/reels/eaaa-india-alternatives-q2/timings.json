@@ -1,0 +1,753 @@
+{
+  "source": "estimate",
+  "scriptHash": "632c0c690e3b",
+  "voiceOffset": 0.35,
+  "voiceEnd": 42.644,
+  "duration": 44.844,
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 4.478
+    },
+    {
+      "id": "context",
+      "start": 4.478,
+      "end": 9.628
+    },
+    {
+      "id": "price",
+      "start": 9.628,
+      "end": 12.943
+    },
+    {
+      "id": "proof",
+      "start": 12.943,
+      "end": 23.425
+    },
+    {
+      "id": "turn",
+      "start": 23.425,
+      "end": 33.756
+    },
+    {
+      "id": "sowhat",
+      "start": 33.756,
+      "end": 39.661
+    },
+    {
+      "id": "end",
+      "start": 39.661,
+      "end": 44.844
+    }
+  ],
+  "clauses": [
+    {
+      "index": 0,
+      "beat": "hook",
+      "text": "Edelweiss Alternatives declared a 140% *dividend*.",
+      "start": 0.35,
+      "end": 4.327
+    },
+    {
+      "index": 1,
+      "beat": "context",
+      "text": "But that's on a ₹5 *face value*,",
+      "start": 4.598,
+      "end": 7.114
+    },
+    {
+      "index": 2,
+      "beat": "context",
+      "text": "so it's ₹7 a share.",
+      "start": 7.425,
+      "end": 9.251
+    },
+    {
+      "index": 3,
+      "beat": "price",
+      "text": "The stock is about *5%* above its IPO price.",
+      "start": 9.748,
+      "end": 12.416
+    },
+    {
+      "index": 4,
+      "beat": "proof",
+      "text": "But the real money is in *fees*.",
+      "start": 13.063,
+      "end": 14.969
+    },
+    {
+      "index": 5,
+      "beat": "proof",
+      "text": "It raises cash from big investors,",
+      "start": 15.309,
+      "end": 17.552
+    },
+    {
+      "index": 6,
+      "beat": "proof",
+      "text": "puts it into loans, offices and toll roads,",
+      "start": 17.845,
+      "end": 20.759
+    },
+    {
+      "index": 7,
+      "beat": "proof",
+      "text": "and charges them *every* year.",
+      "start": 21.07,
+      "end": 22.856
+    },
+    {
+      "index": 8,
+      "beat": "turn",
+      "text": "That fee-paying money grew 28%,",
+      "start": 23.545,
+      "end": 26.6
+    },
+    {
+      "index": 9,
+      "beat": "turn",
+      "text": "but costs grew far *slower*,",
+      "start": 26.878,
+      "end": 28.621
+    },
+    {
+      "index": 10,
+      "beat": "turn",
+      "text": "so profit rose 27%,",
+      "start": 28.99,
+      "end": 31.322
+    },
+    {
+      "index": 11,
+      "beat": "turn",
+      "text": "*twice* as fast as revenue.",
+      "start": 31.55,
+      "end": 33.113
+    },
+    {
+      "index": 12,
+      "beat": "sowhat",
+      "text": "So the number to watch isn't the 140%,",
+      "start": 33.876,
+      "end": 37.171
+    },
+    {
+      "index": 13,
+      "beat": "sowhat",
+      "text": "it's that fee-paying *money*.",
+      "start": 37.548,
+      "end": 39.134
+    },
+    {
+      "index": 14,
+      "beat": "end",
+      "text": "Save this for the next big dividend headline.",
+      "start": 39.781,
+      "end": 42.644
+    }
+  ],
+  "words": [
+    {
+      "text": "Edelweiss",
+      "start": 0.35,
+      "end": 0.928,
+      "clause": 0
+    },
+    {
+      "text": "Alternatives",
+      "start": 1.007,
+      "end": 1.76,
+      "clause": 0
+    },
+    {
+      "text": "declared",
+      "start": 1.863,
+      "end": 2.382,
+      "clause": 0
+    },
+    {
+      "text": "a",
+      "start": 2.453,
+      "end": 2.611,
+      "clause": 0
+    },
+    {
+      "text": "one",
+      "start": 2.633,
+      "end": 2.861,
+      "clause": 0
+    },
+    {
+      "text": "forty",
+      "start": 2.892,
+      "end": 3.237,
+      "clause": 0
+    },
+    {
+      "text": "percent",
+      "start": 3.284,
+      "end": 3.745,
+      "clause": 0
+    },
+    {
+      "text": "dividend.",
+      "start": 3.808,
+      "end": 4.327,
+      "clause": 0
+    },
+    {
+      "text": "But",
+      "start": 4.598,
+      "end": 4.826,
+      "clause": 1
+    },
+    {
+      "text": "that's",
+      "start": 4.857,
+      "end": 5.202,
+      "clause": 1
+    },
+    {
+      "text": "on",
+      "start": 5.249,
+      "end": 5.418,
+      "clause": 1
+    },
+    {
+      "text": "a",
+      "start": 5.441,
+      "end": 5.6,
+      "clause": 1
+    },
+    {
+      "text": "five",
+      "start": 5.621,
+      "end": 5.908,
+      "clause": 1
+    },
+    {
+      "text": "rupee",
+      "start": 5.947,
+      "end": 6.291,
+      "clause": 1
+    },
+    {
+      "text": "face",
+      "start": 6.338,
+      "end": 6.624,
+      "clause": 1
+    },
+    {
+      "text": "value,",
+      "start": 6.663,
+      "end": 7.114,
+      "clause": 1
+    },
+    {
+      "text": "so",
+      "start": 7.425,
+      "end": 7.595,
+      "clause": 2
+    },
+    {
+      "text": "it's",
+      "start": 7.618,
+      "end": 7.846,
+      "clause": 2
+    },
+    {
+      "text": "seven",
+      "start": 7.877,
+      "end": 8.221,
+      "clause": 2
+    },
+    {
+      "text": "rupees",
+      "start": 8.268,
+      "end": 8.671,
+      "clause": 2
+    },
+    {
+      "text": "a",
+      "start": 8.726,
+      "end": 8.884,
+      "clause": 2
+    },
+    {
+      "text": "share.",
+      "start": 8.906,
+      "end": 9.251,
+      "clause": 2
+    },
+    {
+      "text": "The",
+      "start": 9.748,
+      "end": 9.975,
+      "clause": 3
+    },
+    {
+      "text": "stock",
+      "start": 10.007,
+      "end": 10.351,
+      "clause": 3
+    },
+    {
+      "text": "is",
+      "start": 10.398,
+      "end": 10.568,
+      "clause": 3
+    },
+    {
+      "text": "about",
+      "start": 10.591,
+      "end": 10.935,
+      "clause": 3
+    },
+    {
+      "text": "5%",
+      "start": 10.982,
+      "end": 11.141,
+      "clause": 3
+    },
+    {
+      "text": "above",
+      "start": 11.162,
+      "end": 11.507,
+      "clause": 3
+    },
+    {
+      "text": "its",
+      "start": 11.554,
+      "end": 11.782,
+      "clause": 3
+    },
+    {
+      "text": "IPO",
+      "start": 11.813,
+      "end": 12.041,
+      "clause": 3
+    },
+    {
+      "text": "price.",
+      "start": 12.072,
+      "end": 12.416,
+      "clause": 3
+    },
+    {
+      "text": "But",
+      "start": 13.063,
+      "end": 13.291,
+      "clause": 4
+    },
+    {
+      "text": "the",
+      "start": 13.322,
+      "end": 13.55,
+      "clause": 4
+    },
+    {
+      "text": "real",
+      "start": 13.581,
+      "end": 13.867,
+      "clause": 4
+    },
+    {
+      "text": "money",
+      "start": 13.906,
+      "end": 14.251,
+      "clause": 4
+    },
+    {
+      "text": "is",
+      "start": 14.298,
+      "end": 14.468,
+      "clause": 4
+    },
+    {
+      "text": "in",
+      "start": 14.491,
+      "end": 14.66,
+      "clause": 4
+    },
+    {
+      "text": "fees.",
+      "start": 14.683,
+      "end": 14.969,
+      "clause": 4
+    },
+    {
+      "text": "It",
+      "start": 15.309,
+      "end": 15.478,
+      "clause": 5
+    },
+    {
+      "text": "raises",
+      "start": 15.501,
+      "end": 15.904,
+      "clause": 5
+    },
+    {
+      "text": "cash",
+      "start": 15.959,
+      "end": 16.245,
+      "clause": 5
+    },
+    {
+      "text": "from",
+      "start": 16.284,
+      "end": 16.57,
+      "clause": 5
+    },
+    {
+      "text": "big",
+      "start": 16.61,
+      "end": 16.837,
+      "clause": 5
+    },
+    {
+      "text": "investors,",
+      "start": 16.868,
+      "end": 17.552,
+      "clause": 5
+    },
+    {
+      "text": "puts",
+      "start": 17.845,
+      "end": 18.132,
+      "clause": 6
+    },
+    {
+      "text": "it",
+      "start": 18.171,
+      "end": 18.34,
+      "clause": 6
+    },
+    {
+      "text": "into",
+      "start": 18.363,
+      "end": 18.649,
+      "clause": 6
+    },
+    {
+      "text": "loans,",
+      "start": 18.688,
+      "end": 19.139,
+      "clause": 6
+    },
+    {
+      "text": "offices",
+      "start": 19.2,
+      "end": 19.661,
+      "clause": 6
+    },
+    {
+      "text": "and",
+      "start": 19.724,
+      "end": 19.952,
+      "clause": 6
+    },
+    {
+      "text": "toll",
+      "start": 19.983,
+      "end": 20.269,
+      "clause": 6
+    },
+    {
+      "text": "roads,",
+      "start": 20.308,
+      "end": 20.759,
+      "clause": 6
+    },
+    {
+      "text": "and",
+      "start": 21.07,
+      "end": 21.298,
+      "clause": 7
+    },
+    {
+      "text": "charges",
+      "start": 21.329,
+      "end": 21.79,
+      "clause": 7
+    },
+    {
+      "text": "them",
+      "start": 21.853,
+      "end": 22.139,
+      "clause": 7
+    },
+    {
+      "text": "every",
+      "start": 22.178,
+      "end": 22.523,
+      "clause": 7
+    },
+    {
+      "text": "year.",
+      "start": 22.57,
+      "end": 22.856,
+      "clause": 7
+    },
+    {
+      "text": "That",
+      "start": 23.545,
+      "end": 23.831,
+      "clause": 8
+    },
+    {
+      "text": "fee-paying",
+      "start": 23.87,
+      "end": 24.448,
+      "clause": 8
+    },
+    {
+      "text": "money",
+      "start": 24.527,
+      "end": 24.872,
+      "clause": 8
+    },
+    {
+      "text": "grew",
+      "start": 24.919,
+      "end": 25.205,
+      "clause": 8
+    },
+    {
+      "text": "twenty-eight",
+      "start": 25.244,
+      "end": 25.939,
+      "clause": 8
+    },
+    {
+      "text": "percent,",
+      "start": 26.033,
+      "end": 26.6,
+      "clause": 8
+    },
+    {
+      "text": "but",
+      "start": 26.878,
+      "end": 27.106,
+      "clause": 9
+    },
+    {
+      "text": "costs",
+      "start": 27.137,
+      "end": 27.481,
+      "clause": 9
+    },
+    {
+      "text": "grew",
+      "start": 27.528,
+      "end": 27.814,
+      "clause": 9
+    },
+    {
+      "text": "far",
+      "start": 27.853,
+      "end": 28.081,
+      "clause": 9
+    },
+    {
+      "text": "slower,",
+      "start": 28.112,
+      "end": 28.621,
+      "clause": 9
+    },
+    {
+      "text": "so",
+      "start": 28.99,
+      "end": 29.16,
+      "clause": 10
+    },
+    {
+      "text": "profit",
+      "start": 29.183,
+      "end": 29.586,
+      "clause": 10
+    },
+    {
+      "text": "rose",
+      "start": 29.641,
+      "end": 29.927,
+      "clause": 10
+    },
+    {
+      "text": "twenty-seven",
+      "start": 29.966,
+      "end": 30.661,
+      "clause": 10
+    },
+    {
+      "text": "percent,",
+      "start": 30.755,
+      "end": 31.322,
+      "clause": 10
+    },
+    {
+      "text": "twice",
+      "start": 31.55,
+      "end": 31.894,
+      "clause": 11
+    },
+    {
+      "text": "as",
+      "start": 31.941,
+      "end": 32.111,
+      "clause": 11
+    },
+    {
+      "text": "fast",
+      "start": 32.134,
+      "end": 32.42,
+      "clause": 11
+    },
+    {
+      "text": "as",
+      "start": 32.459,
+      "end": 32.629,
+      "clause": 11
+    },
+    {
+      "text": "revenue.",
+      "start": 32.652,
+      "end": 33.113,
+      "clause": 11
+    },
+    {
+      "text": "So",
+      "start": 33.876,
+      "end": 34.045,
+      "clause": 12
+    },
+    {
+      "text": "the",
+      "start": 34.068,
+      "end": 34.296,
+      "clause": 12
+    },
+    {
+      "text": "number",
+      "start": 34.327,
+      "end": 34.73,
+      "clause": 12
+    },
+    {
+      "text": "to",
+      "start": 34.785,
+      "end": 34.955,
+      "clause": 12
+    },
+    {
+      "text": "watch",
+      "start": 34.978,
+      "end": 35.323,
+      "clause": 12
+    },
+    {
+      "text": "isn't",
+      "start": 35.369,
+      "end": 35.656,
+      "clause": 12
+    },
+    {
+      "text": "the",
+      "start": 35.695,
+      "end": 35.923,
+      "clause": 12
+    },
+    {
+      "text": "one",
+      "start": 35.954,
+      "end": 36.182,
+      "clause": 12
+    },
+    {
+      "text": "forty",
+      "start": 36.213,
+      "end": 36.557,
+      "clause": 12
+    },
+    {
+      "text": "percent,",
+      "start": 36.604,
+      "end": 37.171,
+      "clause": 12
+    },
+    {
+      "text": "it's",
+      "start": 37.548,
+      "end": 37.776,
+      "clause": 13
+    },
+    {
+      "text": "that",
+      "start": 37.807,
+      "end": 38.094,
+      "clause": 13
+    },
+    {
+      "text": "fee-paying",
+      "start": 38.133,
+      "end": 38.711,
+      "clause": 13
+    },
+    {
+      "text": "money.",
+      "start": 38.789,
+      "end": 39.134,
+      "clause": 13
+    },
+    {
+      "text": "Save",
+      "start": 39.781,
+      "end": 40.067,
+      "clause": 14
+    },
+    {
+      "text": "this",
+      "start": 40.106,
+      "end": 40.392,
+      "clause": 14
+    },
+    {
+      "text": "for",
+      "start": 40.431,
+      "end": 40.659,
+      "clause": 14
+    },
+    {
+      "text": "the",
+      "start": 40.69,
+      "end": 40.918,
+      "clause": 14
+    },
+    {
+      "text": "next",
+      "start": 40.949,
+      "end": 41.236,
+      "clause": 14
+    },
+    {
+      "text": "big",
+      "start": 41.275,
+      "end": 41.502,
+      "clause": 14
+    },
+    {
+      "text": "dividend",
+      "start": 41.534,
+      "end": 42.053,
+      "clause": 14
+    },
+    {
+      "text": "headline.",
+      "start": 42.124,
+      "end": 42.644,
+      "clause": 14
+    }
+  ]
+}
