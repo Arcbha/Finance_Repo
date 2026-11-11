@@ -1,5 +1,5 @@
 {
- "pass": true,
+ "pass": false,
  "used": {
   "director": {
    "hook_leader": [
@@ -62,7 +62,9 @@
    ]
   },
   "pacer": {
-   "rhythm": []
+   "rhythm": [
+    "20-24 hits/10s · gaps even"
+   ]
   },
   "storyteller": {
    "angle": [
@@ -98,5 +100,7 @@
    ]
   }
  },
- "repeats": []
+ "repeats": [
+  "✗ pacer · rhythm '20-24 hits/10s · gaps even' — used 1 reel(s) ago in amd-google-epyc-rally-c (cooldown 2)"
+ ]
 }
