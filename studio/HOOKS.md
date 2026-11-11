@@ -100,8 +100,8 @@ fisheye) · particle assembly · hand-drawn line animation · UI-as-world (a pho
 - **Different:** ≥ 2 of ground/luminance (a light↔dark flip is the strongest surprise), hero carrier, composition grammar, display face, motion grammar.
 - **Related:** ≥ 1 thread from the hook, visibly transformed — the accent colour, the story's material or object, a motif. The story motivates the jump (the hook's object becomes the explainer's world, the transformation the script says). A new look with no thread is random; the hook's material carried on is the same language — both fail.
 - The switch is a designed transition that lands on a word. Charts, graphs and market graphics live in the explainer language.
-- Declare `explainer {design_language, shot, threads, differs, motivation}` in the shot list; `python3 engine/turn_check.py <slug> --plan` before rendering, without `--plan` after (picture similarity hook↔explainer ≤ 0.45 and the colour thread visible).
-- Calibration: balrampur v1 MeltHook → LevelRise (pink liquid on molasses on both sides of 5.29 s) measured 0.61 — the editor's "same like balrampur chini".
+- Declare `explainer {design_language, shot, threads, differs, motivation}` in the shot list; `python3 engine/turn_check.py <slug> --plan` before rendering, without `--plan` after (structure similarity hook↔explainer — tone, lit chroma, layout — ≤ 0.45, and the colour thread visible).
+- Calibration: balrampur v1 MeltHook → LevelRise (pink liquid on molasses on both sides of 5.29 s) measured structure 0.65 (tone overlap 0.93) — the editor's "same like balrampur chini"; v2 MeltHook → PrintBed (light print bed, pink filament thread) 0.28.
 
 ## 7 · Second frames (the explainer's first frames, from the turn to ~10 s) — T45, T46, T47
 The second frames are the explainer's first frames, in the SECOND language (§6½): they carry the hook's energy and one thread into a new

@@ -6,13 +6,13 @@
     "gravity pour sugar grains rain from abov"
    ],
    "hook_impact": [
-    "melt and recast the sugar heap liquefies"
+    "melt and draw the sugar heap liquefies p"
    ],
    "hook_ground": [
     "molasses syrup darkness aubergine brown "
    ],
    "hook_exit": [
-    "drain and level plastic empties top down"
+    "nozzle line split a light line runs out "
    ],
    "theme": [
     "noir"
@@ -30,16 +30,17 @@
     "sugar-melt-hook",
     "molasses-deep",
     "caption-glaze",
-    "level-vessel",
-    "drain-to-level"
+    "fabrication-printbed",
+    "nozzle-line-split",
+    "z-rail-spine"
    ],
    "broll_kinds": [
     "full"
    ],
    "local_shots": [
-    "LevelRise",
     "MeltHook",
-    "PlantBeat"
+    "PlantBeat",
+    "PrintBed"
    ]
   },
   "colorist": {
@@ -59,7 +60,7 @@
   "transitioner": {
    "handoff_curve": [],
    "hook_exit": [
-    "drain and level plastic empties top down"
+    "nozzle line split a light line runs out "
    ]
   },
   "pacer": {

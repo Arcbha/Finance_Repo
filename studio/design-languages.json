@@ -126,6 +126,21 @@
    "composition": "scene-based, character-driven",
    "motion": "line draw-on, squash and stretch, character reactions",
    "refs": []
+  },
+  "fabrication": {
+   "carrier": "a machine making the thing: a print head, toolpaths, extruded beads, layer lines; the data and the words are manufactured on screen",
+   "display": [
+    "Archivo (112-125% width, 800-900)",
+    "Inter"
+   ],
+   "composition": "orthographic print bed: a fine grid with plus-mark datums, flush-left big numeral, hairline axes, the machine's rail as the spine",
+   "motion": "toolpath draw-on with trapezoid accelerate/cruise/decelerate head travel (slows into every corner), layer stacking (perimeter, infill, solid), bed-slinger travel between jobs, stalls and Z-hops",
+   "refs": [],
+   "used_by": [],
+   "explainer_used_by": [
+    "balrampur-chini-pla-plant"
+   ],
+   "note": "added 2026-11-11 as balrampur's explainer language (T47): the sugar became plastic, the plastic prints the story. No reference shows it; grammar borrowed from editorial-swiss (flush-left numeral, hairlines, negative space) and made physical."
   }
  }
 }

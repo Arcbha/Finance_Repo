@@ -160,3 +160,52 @@ Learned from: ig-DfKFK7RJdjl, ig-De3FtvaIx4u · rules: T43, T45, T46, T41, T42, 
 - B-roll share is ~7 % (2 photos); needs 20–28 % (or the 8 % explainer floor) with ≤ 4 photos.
 - Signature return at rows 14–15 (MeltHook reprise: name over the heap, PLASTIC hovering half-formed, STILL A BET); the spine + host must continue across rows 5–15 and fold into the recap.
 - theme "noir" is the engine's base only (ember is inside its 2-reel cooldown); every reel-local shot paints with color.json tokens. EndBrand/HeadlineProof stand-ins still use the noir lime.
+
+---
+# Director — Phase B (visual), section 1 REBUILD for T47 (2026-11-11)
+Editor on v1: the explainer "cannot be same like balrampur chini". MeltHook kept to the melt; LevelRise deleted; new explainer PrintBed.
+
+**Angle (unchanged):** a sugar mill is melting its own sugar into plastic, and the stock already ran +52.2 % before the plant switches on.
+**Visual idea (turn):** the sugar becomes plastic, and the plastic prints the story. On "crore" a print head descends into the molasses dark; the heap liquefies pink and is drawn up into its nozzle in one thread; on "plastic" a light line runs out of the nozzle tip and the dark world splits open along it onto a cool lab-white print bed, where PLASTIC is printed whole in pink filament.
+**Signature (unchanged):** MeltHook; return owed at rows 14–15.
+
+Learned from: ig-DdJnG7eJNAo, ig-DfKFK7RJdjl · rules: T47, T43, T45, T46, T23, T29, T32, T37, HOOKS §6½, HOOKS §7, E-035 · curves: easing-library
+- ig-DdJnG7eJNAo changed the explainer's page: a pale flat ground with ONE ink colour and one accent, a huge numeral flush-left against a lot of air, a scale jump of ~1:4 between the hero figure and its small label. Made physical here: the ground is a print bed with a grid, the accent is filament, not type colour.
+- ig-DfKFK7RJdjl kept the A-roll spine but moved it into the new world: the printer's Z-rail is the spine, its chips are layers 01–03 (the bet, the stock, the plant), and the carriage (host) drops on its word on the card's motion/spec numbers (0.27 s drop E.bez(.5,1,.89,1) + 0.40 s settle E.bez(.25,.1,.25,1)).
+- Curves: open = glide-settle, flash = quick-standard, bed travel = heavy-stop, head travel = trapezoid (accelerate/cruise/decelerate, a printer's own profile; not a bez), hops = launch-arc, PLASTIC = the one impact-pop, labels = line-slide, figure = snap-land, close = whip-wipe.
+
+## Explainer language: fabrication (new, added to studio/design-languages.json)
+Carrier: a machine making the thing (print head, toolpaths, extruded beads, layer lines). Face: Archivo 125 % wide (hook: Unbounded). Composition: orthographic bed, grid + plus-mark datums, flush-left numeral, hairline axes, Z-rail spine. Motion: toolpath draw-on with trapezoid head travel, layer stacking, bed-slinger travel, stall.
+Differs from the hook on all 5 axes (dark→light flip, grains→machine, Unbounded→Archivo wide, heap L→print bed, pour/melt→toolpath). Threads: the pink becomes filament; the nozzle that drinks the molten heap is the head that prints; the seam is the nozzle's line.
+
+## Section 1 beats (estimated clock)
+| t | beat |
+|---|---|
+| 0–3.58 | MeltHook as built (grains, name, SUGAR heap, ₹3,080, CRORE) |
+| 3.58–3.93 | a cream-outlined print head descends on "crore" to (850, 900); its tip glows as the heat rises |
+| 3.95–4.15 | heap liquefies pink; the molten sugar-plastic is drawn up into the nozzle, crest first, one thick thread |
+| 4.161 "plastic" | THE TURN: a light line runs out of the nozzle tip across the frame; the bed opens out of it (0.28 s glide-settle) |
+| 4.26–4.40 | PLASTIC printed whole: perimeter → infill → solid with layer lines, layers stack (impact-pop) |
+| 4.52–5.06 | head bows round the word and lays a purge line under it |
+| 5.29 "Its" | bed-slinger travel 940 px (heavy-stop), PLASTIC leaves; axes draw on; chip 02 |
+| 5.69–6.10 | head prints the one-year line from prices.json closes (7 Nov 2025 → 9 Nov 2026, 5 points, slows into each corner) |
+| 6.13 "up" | +52.2 % (E.fig, computed) lands whole in ink; end-point ring |
+| 6.91–7.71 | head hops back, prints the thin slate Nifty line below |
+| 7.81 "year" | NIFTY −1.8 % (46 px, slate text) slides in under the line end |
+| 8.48 "But" | head is mid-travel to its next job and stalls dead (jitter), glow pink → slate; chip 03 |
+| 8.60–9.02 | bed travels on (chart leaves) |
+| 8.77–9.07 | the plant's dashed toolpath draws (tank, saw-tooth hall, chimney) |
+| 9.07–9.69 "plant" | head prints it in cold slate and stops halfway along the hall; a filament stub swings |
+| 9.79 "running" | NOT RUNNING / YET in ink (96 px, line-slide, staggered) |
+| to 11.17 | hold: dashes creep, glow cools, slow push; the bed closes back into the line (whip-wipe) onto the stand-ins |
+
+## Data
+- The line's mid points come from prices.json `figures:bal_close_*` / `figures:nifty_close_*` (added 2026-11-11 from the existing two-source `checks`, NSE bhavcopy + Yahoo, exact match); endpoints from `prices:`. No number typed in a shot.
+- Captions: the hook's suppression now ends at 4.2 s (the "Cr on plastic." cue stays hidden; PLASTIC is on the bed); cues 4.1–11.1 s are set in the bed's ink #141A22.
+
+## Asset list (section 1)
+0.0 sugar-grains · name-crystal · 1.0 chini-crystal · 1.7 heap + sugar-word · 3.25 figure-crystal · 3.6 nozzle (hook) · 3.95 molten-plastic · 4.16 print-bed · 4.26 plastic-print · 4.3 print-head · 4.5 chapter-spine + chapter-1..3 + z-carriage · 4.5 price-print (purge) · 6.13 gain-figure · 6.91 nifty-print · 7.81 nifty-label · 8.77 plant-print · 9.79 verdict-cold. Repeatable asset: the print head (cream outline in the dark → ink head with pink glow → stalled with slate glow → cold, stub hanging).
+
+## Open
+- turn_check picture gate needs the new section render (renders/ holds only v1, which it measured: 0.62). Run `python3 engine/render.py balrampur-chini-pla-plant final --until 11.05` then `python3 engine/turn_check.py balrampur-chini-pla-plant`.
+- Rows after 11.17 are stand-ins on the molasses world (PlantBeat, HeadlineProof, EndBrand); the explainer world should continue there once section 1 is signed.

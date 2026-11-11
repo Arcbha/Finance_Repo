@@ -1,1 +1,1 @@
-FAIL · turn · generative-data → None at 5.29 s · similarity 0.593 · hue overlap 0.664 · shotlist.explainer missing — declare the turn's second language (T47) · turn at 5.29 s — the explainer language must take over between 2.5 and 4.5 s · picture barely changes at the turn (similarity 0.593 > 0.45: colour 0.637 · layout 0.544) — the explainer still looks like the hook
+PASS · turn · generative-data → fabrication at 4.16 s · structure 0.292 (tone 0.132 · layout 0.497) · thread hue 0.586
