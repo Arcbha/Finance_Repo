@@ -1,0 +1,184 @@
+{
+ "slug": "eaaa-india-alternatives-q2",
+ "theme": "paper",
+ "camera": "v2",
+ "signature": "ShadowShow",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase"
+ },
+ "opener": {
+  "design_language": "shadow-theatre",
+  "name": "ShadowShow",
+  "company": [
+   "Edelweiss Alternatives",
+   "EDELALTS",
+   "EAAA"
+  ],
+  "texts": [
+   {
+    "text": "EAAA",
+    "purpose": "company",
+    "why": "the listed company's own name, a leather puppet pressed on the cloth at frame 0"
+   },
+   {
+    "text": "EDELWEISS ALTERNATIVES",
+    "purpose": "company",
+    "why": "the brand the voice says, billed above the stage by 0.3 s"
+   },
+   {
+    "text": "NSE: EDELALTS",
+    "purpose": "company",
+    "why": "where a viewer finds it: the ticker under the billing"
+   },
+   {
+    "text": "140%",
+    "purpose": "figure",
+    "why": "the headline number every feed runs (figures:dividend_pct_face, 7 / 5 face value), lands whole on 'one'"
+   },
+   {
+    "text": "DIVIDEND",
+    "purpose": "tension",
+    "why": "the stake word: what the 140% claims to be; it takes the one whole-word impact and sets up the turn's BUT"
+   }
+  ],
+  "moves": {
+   "leader": "focus pull in a shadow theatre: each word is a leather puppet carried from the lamp to the cloth, its shadow shrinking from a vast soft haze to a hard edge at the moment it touches; nothing travels across the frame, words arrive out of depth",
+   "impact": "cloth-slap: DIVIDEND is smacked flat against the screen from behind, the cloth bellies toward the lens, rings of lamplight run out through the fabric from the hit and every shadow on the cloth shivers while the 140% puppet jolts back",
+   "ground": "a backlit marigold cloth screen in a petrol-black shadow theatre: one oil lamp behind the cloth gives a hot cream core falling off to deep amber and petrol corners, the flame flickers about ten times a second, a row of soft audience heads in the foreground",
+   "exit": "lamp draws back: the oil lamp is pulled away from the cloth, every shadow tightens toward true size, the hot core opens into an even pale wash and the theatre around the screen sinks to black; the 140% is left sharp and alone over DIVIDEND for the explainer to take",
+   "type": "Fraunces Black, soft and wonky, cut as leather shadow puppets: pierced lamp-holes along each stroke, riveted joints (the three A's of EAAA and the % swing on their pins), the puppeteer's sticks seen on the cloth; cream Inter billing above the screen",
+   "layout": "a stage, not a page: company billed above the cloth (y 254-322), the cloth screen x 40-1040 / y 352-1214 with the lamp's hot core right of centre, the figure upper-middle, the stake word lower-middle, captions on the dark apron, audience heads along the foot"
+  },
+  "layout": "a stage, not a page: company billed above the cloth (y 254-322), the cloth screen x 40-1040 / y 352-1214 with the lamp's hot core right of centre, the figure upper-middle, the stake word lower-middle, captions on the dark apron, audience heads along the foot"
+ },
+ "novelty": [
+  {
+   "id": "shadow-theatre-hook",
+   "kind": "shot",
+   "what": "the hook as a shadow play: leather word-puppets cast on a lamp-lit cloth; the 140% is a shadow bigger than what casts it"
+  },
+  {
+   "id": "depth-focus-leader",
+   "kind": "camera",
+   "what": "words arrive out of depth: a shadow shrinks from a vast soft haze to a hard edge as its puppet meets the cloth (m = D/(D-z) physics)"
+  },
+  {
+   "id": "cloth-slap-impact",
+   "kind": "transition",
+   "what": "the stake word smacked against a backlit cloth: the fabric bellies and rings of lamplight run out through the weave"
+  },
+  {
+   "id": "lamp-draw-back-exit",
+   "kind": "transition",
+   "what": "the lamp is pulled away: every shadow tightens toward true size and the cloth becomes an even pale wash for the next world"
+  }
+ ],
+ "shots": [
+  {
+   "type": "ShadowShow",
+   "props": {
+    "company": "EAAA",
+    "name": "EDELWEISS ALTERNATIVES",
+    "ticker": "NSE: EDELALTS",
+    "figure": "figures:dividend_pct_face",
+    "stake": "DIVIDEND",
+    "kinetic": true,
+    "aroll": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "name": "word:Edelweiss",
+    "alt": "word:Alternatives",
+    "declared": "word:declared",
+    "figure": "word:one",
+    "figEnd": "end:percent",
+    "stake": "word:dividend",
+    "stakeEnd": "end:dividend"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "FACE VALUE",
+    "value": "figures:face_value",
+    "sub": "STAND-IN · explainer-director replaces"
+   },
+   "anchors": {
+    "in": "word:But-0.12"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "DIVIDEND PER SHARE",
+    "value": "figures:dividend_per_share",
+    "sub": "RECORD DATE 17 NOV"
+   },
+   "anchors": {
+    "in": "word:seven"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "VS IPO PRICE",
+    "value": "figures:vs_issue_pct",
+    "sub": "IPO ₹1,665 → ₹1,746"
+   },
+   "anchors": {
+    "in": "word:stock"
+   }
+  },
+  {
+   "type": "PhotoHero",
+   "props": {
+    "image": "assets/logo-eaaa.png",
+    "caption": "STAND-IN · setpiece-director replaces"
+   },
+   "anchors": {
+    "in": "word:But"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "FEE-PAYING MONEY",
+    "value": "figures:fpaum_cr",
+    "sub": "+28% YoY"
+   },
+   "anchors": {
+    "in": "word:fee-paying"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "PROFIT",
+    "value": "figures:q2_pat_growth_pct",
+    "sub": "REVENUE +12.9%"
+   },
+   "anchors": {
+    "in": "word:profit"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "WATCH",
+    "value": "figures:fpaum_cr",
+    "sub": "FEE-PAYING MONEY"
+   },
+   "anchors": {
+    "in": "word:So"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "anchors": {
+    "in": "word:Save"
+   }
+  }
+ ]
+}

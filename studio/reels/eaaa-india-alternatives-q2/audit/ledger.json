@@ -2,17 +2,36 @@
  "pass": true,
  "used": {
   "director": {
-   "hook_leader": [],
-   "hook_impact": [],
-   "hook_ground": [],
-   "hook_exit": [],
-   "theme": [],
+   "hook_leader": [
+    "focus pull in a shadow theatre each word"
+   ],
+   "hook_impact": [
+    "cloth slap dividend is smacked flat agai"
+   ],
+   "hook_ground": [
+    "a backlit marigold cloth screen in a pet"
+   ],
+   "hook_exit": [
+    "lamp draws back the oil lamp is pulled a"
+   ],
+   "theme": [
+    "paper"
+   ],
    "background": [],
    "caption_style": [],
-   "signature": [],
-   "novelty": [],
+   "signature": [
+    "ShadowShow"
+   ],
+   "novelty": [
+    "shadow-theatre-hook",
+    "depth-focus-leader",
+    "cloth-slap-impact",
+    "lamp-draw-back-exit"
+   ],
    "broll_kinds": [],
-   "local_shots": []
+   "local_shots": [
+    "ShadowShow"
+   ]
   },
   "colorist": {
    "accent_family": [
@@ -30,7 +49,9 @@
   },
   "transitioner": {
    "handoff_curve": [],
-   "hook_exit": []
+   "hook_exit": [
+    "lamp draws back the oil lamp is pulled a"
+   ]
   },
   "pacer": {
    "rhythm": []
