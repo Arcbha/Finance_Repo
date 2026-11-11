@@ -37,20 +37,21 @@
   },
   {
    "slug": "anthropic-ipo-trillion",
-   "title": "anthropic-ipo-trillion",
+   "title": "Anthropic: could your fund own it?",
    "section": "first part only",
-   "angle": "",
+   "angle": "Proposed valuation → potential fund ownership → eligibility clock",
    "theme": "launch",
    "captions": "play",
    "moves": 23,
    "duration": 10.1,
    "timing": "estimate",
-   "audit": "—",
+   "audit": "FAIL",
    "critic": "FIX",
    "mp4": "studio/previews/anthropic-ipo-trillion.mp4",
    "poster": "studio/previews/anthropic-ipo-trillion.jpg",
-   "mb": 0.5,
-   "rendered": "2026-11-10T18:02:59Z"
+   "mb": 0.2,
+   "rendered": "2026-11-11T04:00:05Z",
+   "source_commit": "d510ffc32a9e93faa1c73468fbe1c486eb719792"
   },
   {
    "slug": "amd-google-epyc-rally-c",
