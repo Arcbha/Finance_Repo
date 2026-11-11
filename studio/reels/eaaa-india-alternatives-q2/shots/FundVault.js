@@ -10,10 +10,11 @@
 //   DEPLOY ("puts it into loans, offices and toll roads")  three drop pipes, one valve each, opening on their words: a loan
 //          file stacks sheets and is sealed, an office tower lights floor by floor, a toll plaza's booms lift and cars run.
 //          Every drawdown is a fresh capital call: the investor valves pulse again as each drop opens.
-//   FEE    ("and charges them every year")  the flows reverse (the assets pay back up the same pipes) and a ratchet on
-//          the vault's flank clicks once per year, letting one coin out of the investors' pool into the manager's fee tube.
+//   FEE    ("and charges them every year")  a ratchet beside the vault clicks once a year (hub Y1, Y2, Y3: "charges" +0.15
+//          +0.65), each click yanks the spout's gate and one coin drops out of the investors' pool into EAAA's strongbox;
+//          after the hold the flows reverse (the assets pay back up the same pipes) and Y4 clicks.
 // Hero readout: the vault's odometer counts the money the fee is charged on (figures:fpaum_cr, fee-paying AUM) as it is
-// drawn in, and lands whole — turning gold — on "every", on the meter's first click. Never typed: the digits are the
+// called in and deployed, accelerates through the fee clicks and stops dead — gold, thump — on "every". Never typed: the digits are the
 // figure's value; the ₹7 face is figures:dividend_per_share. Exit: closes on the readout for S4 ("That fee-paying money…").
 'use strict';
 E.shot('FundVault', ctx => {
@@ -260,7 +261,7 @@ E.shot('FundVault', ctx => {
 
   let root, cvBG, cvV, cvFee, cvLoan, cvOff, cvToll, cvCoin, L = {};
   const can = (asset) => E.el(`<canvas class="abs" ${asset ? `data-asset="${asset}"` : ''} width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
-  const label = (s) => E.el(`<div class="abs" style="left:0;top:0;font-family:Inter,sans-serif;font-weight:600;font-size:40px;line-height:1;letter-spacing:.14em;color:${C.type};white-space:nowrap;opacity:0;transform-origin:50% 50%">${E.esc(s)}</div>`);
+  const label = (s, fs = 46, ls = 0.1) => E.el(`<div class="abs" style="left:0;top:0;font-family:Inter,sans-serif;font-weight:600;font-size:${fs}px;line-height:1;letter-spacing:${ls}em;color:${C.type};white-space:nowrap;opacity:0;transform-origin:50% 50%">${E.esc(s)}</div>`);
 
   // ---- the odometer: brass bezel, recessed window, digit wheels rolling with real carry; lands gold
   function odometer(g, t) {
@@ -295,7 +296,7 @@ E.shot('FundVault', ctx => {
       let pos = d;
       if (it.place === 0) pos = q % 10; else { const low = v % 10 ** it.place, c0 = 10 ** it.place - 1; if (low > c0) pos = d + (low - c0) }
       // the stop: the low wheels overshoot a quarter-digit and settle (mechanical, ~0.15 s)
-      if (t >= tEvery && it.place <= 2) { const dt = t - tEvery; pos += 0.28 * Math.exp(-dt / 0.06) * Math.sin(dt * 45) }
+      if (t >= tEvery && it.place <= 2) { const dt = t - tEvery; pos += 0.16 * Math.exp(-dt / 0.035) * Math.sin(dt * 60) }
       const speed = Math.abs(vel) / 10 ** it.place;                // digits per second on this wheel
       const blur = Math.min(1, Math.max(0, (speed - 9) / 25));
       const step = wh * 0.86;
@@ -449,6 +450,10 @@ E.shot('FundVault', ctx => {
     // the outlet manifold cap under the vault (the base all three drops leave from)
     const mg = g.createLinearGradient(0, V.y1 - 4, 0, V.y1 + 16); mg.addColorStop(0, STEEL_HI); mg.addColorStop(1, STEEL_LO);
     g.fillStyle = mg; g.fillRect(DROP[0].x - 40, V.y1 - 4, DROP[2].x - DROP[0].x + 80, 16);
+    // "it" (pacer 18.10): the manifold unlocks — a gold seam runs along it from the middle out, then glows on while deployed
+    const sm = line(P(t, tGate, tGate + 0.22)), sg = 0.35 + 0.65 * Math.exp(-Math.max(0, t - tGate) / 0.35);
+    if (sm > 0) { const mx = (DROP[0].x + DROP[2].x) / 2, hw = (DROP[2].x - DROP[0].x + 70) / 2 * sm; g.fillStyle = rgba(C.accent, 0.9 * sg); g.fillRect(mx - hw, V.y1 + 3, hw * 2, 3);
+      g.save(); g.globalCompositeOperation = 'lighter'; const mgl = g.createLinearGradient(0, V.y1 - 20, 0, V.y1 + 30); mgl.addColorStop(0, rgba(C.accent, 0)); mgl.addColorStop(0.5, rgba(C.accent, 0.25 * sg)); mgl.addColorStop(1, rgba(C.accent, 0)); g.fillStyle = mgl; g.fillRect(mx - hw, V.y1 - 20, hw * 2, 50); g.restore() }
   }
 
   // the ratchet's phase in teeth: between clicks it creeps (the year passing, the pawl riding up the tooth), on each click
@@ -507,7 +512,7 @@ E.shot('FundVault', ctx => {
     g.fillStyle = dg; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r, 0, 6.283); g.fill();
     g.strokeStyle = 'rgba(4,6,15,.65)'; g.lineWidth = 3; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r, 0, 6.283); g.stroke();
     g.strokeStyle = rgba(C.type, 0.2); g.lineWidth = 1.5; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r - 5, 0, 6.283); g.stroke();
-    const gold = Math.min(1, 0.3 * on + 0.7 * Math.min(1, got / 3)), stamp = mix(mix(C.g1, C.steel, 0.55), C.accent, Math.min(1, gold + 0.35 * flash));
+    const gold = Math.min(1, 0.3 * on + 0.7 * Math.min(1, got / 3)), stamp = mix(mix(C.steel, C.type, 0.45), C.accent, Math.min(1, gold + 0.35 * flash));
     if (flash > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; const fg = g.createRadialGradient(BOX.cx, BOX.cy, 4, BOX.cx, BOX.cy, 90); fg.addColorStop(0, rgba(C.accent, 0.4 * flash)); fg.addColorStop(1, rgba(C.accent, 0)); g.fillStyle = fg; g.fillRect(BOX.cx - 90, BOX.cy - 90, 180, 180); g.restore() }
     txt(g, 'EAAA', BOX.cx + 1, BOX.cy + 2, { font: `800 44px ${AR}`, stretch: 'condensed', w: 76, fill: 'rgba(4,6,15,.6)' });
     txt(g, 'EAAA', BOX.cx, BOX.cy, { font: `800 44px ${AR}`, stretch: 'condensed', w: 76, fill: stamp });
@@ -543,7 +548,7 @@ E.shot('FundVault', ctx => {
 
   function drawLoan(g, t, c) {
     setCam(g, c);
-    const k = fill(0, t), seal = pop(P(t, tLoan + 0.48, tLoan + 0.62)), shown = P(t, arrive[0] - 0.05, arrive[0] + 0.2);
+    const k = fill(0, t), seal = pop(P(t, tOff - 0.1, tOff + 0.04)), shown = P(t, arrive[0] - 0.05, arrive[0] + 0.2);
     const cx = DROP[0].x, cy = 1118, n = 1 + Math.min(3, Math.floor(k * 3.999));
     // a soft pool of light under the file
     g.save(); g.globalCompositeOperation = 'lighter';
@@ -657,14 +662,13 @@ E.shot('FundVault', ctx => {
     keys: [[T, 478, 860, 1.0], [N + 0.45, 478, 860, 1.0]],        // the scene camera stays put; the vault is filmed by its own camera (camAt)
     fast: [[T, T0 + 0.32]],
     events: [T, T + 0.14, T0, T0 + 0.35, tLand, tLand + 0.3, tFees, tFees + 0.09, tFees + 0.24, tRaise, tRaise + 0.42, tBig, tBig + 0.38, tInv, tInv + 0.55,
-      tPuts, tPuts + 0.3, tLoan, arrive[0], tLoan + 0.48, tOff, arrive[1] + 0.3, tOff + 0.62, tToll, arrive[2] + 0.2, tRoads, tRoads + 0.45, tRoads + 0.9,
-      tAnd, REV[2], REV[1], tCharge, tEvery, tEvery + 0.25, ...CLICKS.slice(1), N],
+      tPuts, tGate, tLoan, tOff, tToll, tRoads, tRoads + 0.45, tAnd, ...CLICKS.slice(0, 3), tEvery, tRev, ...CLICKS.slice(3), N],
     capModes: [[T0 - 0.05, N + 0.3, 'dark']],
     build() {
       root = E.el('<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>');
       cvBG = can(''); cvV = can('fund-vault'); cvLoan = can('loan-file'); cvOff = can('office-tower'); cvToll = can('toll-plaza');
       cvFee = can('fee-meter'); cvCoin = can('payout-coin');
-      L.raise = label(p.raiseLabel); L.deploy = label(p.deployLabel); L.fee = label(p.feeLabel);
+      L.raise = label(p.raiseLabel); L.deploy = label(p.deployLabel, 44, 0.06); L.fee = label(p.feeLabel, 58, 0.08);   // fix loop 1: FEE at cap ≈ 40 px
       root.append(cvBG, cvV, cvLoan, cvOff, cvToll, cvFee, cvCoin, L.raise, L.deploy, L.fee);
       cam.append(root);
       if (document.fonts && document.fonts.load) document.fonts.load(`800 150px ${AR}`);
@@ -706,9 +710,10 @@ E.shot('FundVault', ctx => {
         const s = toScr(c, wx, wy), e = line(k);
         E.css(el, { left: s[0].toFixed(1) + 'px', top: s[1].toFixed(1) + 'px', opacity: String(e * dim), transform: `translate(-50%,-50%) scale(${c[2].toFixed(4)})`, clipPath: `inset(-10px ${((1 - e) * 104).toFixed(1)}% -10px -10px)`, filter: e < 1 ? `blur(${((1 - e) * 3).toFixed(1)}px)` : 'none' });
       };
-      place(L.raise, SLOT.x, 312, P(t, tRaise, tRaise + 0.26), 1 - 0.45 * glide(P(t, tPuts, tPuts + 0.4)));
-      place(L.deploy, (DROP[0].x + DROP[1].x) / 2, 972, P(t, tPuts, tPuts + 0.26), 1 - 0.45 * glide(P(t, tCharge, tCharge + 0.4)));
-      place(L.fee, FEE.x, 394, P(t, tCharge, tCharge + 0.24), 1);
+      // RAISE dims when DEPLOY is written; both clear when FEE is (≤ 5 words with EAAA, the year hub and the readout)
+      place(L.raise, SLOT.x, 312, P(t, tRaise, tRaise + 0.26), (1 - 0.45 * glide(P(t, tPuts, tPuts + 0.4))) * (1 - glide(P(t, tAnd, tAnd + 0.3))));
+      place(L.deploy, (DROP[0].x + DROP[1].x) / 2, 972, P(t, tPuts, tPuts + 0.26), 1 - glide(P(t, tCharge - 0.1, tCharge + 0.3)));
+      place(L.fee, FEE.x - 8, 362, P(t, tCharge, tCharge + 0.2), 1);
     },
     // exit pose for S4: the readout (world px = screen px at rest; zoom ≈ 0.95 by the cut)
     readoutPose(t) { const c = camAt(t), a = toScr(c, M.x0, M.y0), b = toScr(c, M.x1, M.y1); return { x0: a[0], y0: a[1], x1: b[0], y1: b[1], landed: t >= tEvery } },

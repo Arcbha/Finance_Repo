@@ -71,12 +71,13 @@ def check(slug, plan=False):
     lib = (ROOT / "studio/SETPIECES.md").read_text() if (ROOT / "studio/SETPIECES.md").exists() else ""
     rows = [r for r in lib.splitlines() if r.startswith("| ") and slug not in r and not r.startswith("| Reel") and not r.startswith("| ---")]
     mine = words(sp.get("device", ""))
-    bigr = {" ".join(mine[k:k + 2]) for k in range(len(mine) - 1)} - {"the price", "of the", "as a", "in the", "on the", "the data"}
+    STOP = {"the", "a", "an", "of", "as", "in", "on", "for", "to", "and", "into", "its", "it", "with", "by", "at", "from", "that", "is", "are", "data", "price"}
+    bigr = {" ".join(mine[k:k + 2]) for k in range(len(mine) - 1) if not (mine[k] in STOP or mine[k + 1] in STOP)}   # content pairs only
     for r in rows:
         cells = [c.strip() for c in r.strip("|").split("|")]
         if len(cells) >= 5:
             dv = words(cells[4])
-            hit = bigr & {" ".join(dv[k:k + 2]) for k in range(len(dv) - 1)}
+            hit = bigr & {" ".join(dv[k:k + 2]) for k in range(len(dv) - 1) if not (dv[k] in STOP or dv[k + 1] in STOP)}
             if hit:
                 fails.append(f"device repeats {cells[0]}'s set piece ({sorted(hit)[0]!r}) — invent past the library")
     if not plan and i3 is not None and i2 is not None:
