@@ -209,3 +209,67 @@ Differs from the hook on all 5 axes (dark→light flip, grains→machine, Unboun
 ## Open
 - turn_check picture gate needs the new section render (renders/ holds only v1, which it measured: 0.62). Run `python3 engine/render.py balrampur-chini-pla-plant final --until 11.05` then `python3 engine/turn_check.py balrampur-chini-pla-plant`.
 - Rows after 11.17 are stand-ins on the molasses world (PlantBeat, HeadlineProof, EndBrand); the explainer world should continue there once section 1 is signed.
+
+## Sections (T48, studio/SECTIONS.md — set 2026-11-11, estimated clock)
+| section | window | rows | lines | owner |
+|---|---|---|---|---|
+| S1 HOOK | 0 → 4.16 s (turn on "plastic") | 1–2 | "Balrampur Chini, a sugar mill, is betting ₹3,080 crore on —" | hook-director (MeltHook, generative-data) — accepted template |
+| S2 EXPLAINER | 4.16 → 11.17 s | 2 (end)–4 | "plastic. Its stock is up 52% in a year. But that plant isn't running yet." | explainer-director (PrintBed, fabrication) |
+| S3 INDUSTRY SET PIECE | 11.17 → 24.96 s | 5–8 | "It's a plastic called PLA, made from sugar the company already makes. At full capacity, the company expects about ₹2,000 crore a year, a third more than last year's ₹6,300 crore." | setpiece-director |
+Render for review: `--until 24.96`. S3 runs ~2.9 s past the ~22 s guide so the ₹6,300 crore sentence stays whole.
+
+---
+# Setpiece-director — S3 (11.17 → 24.96 s), 2026-11-11
+
+## S3 set-piece concepts
+1. **Built — PlantSection: the revenue silo cutaway.** Object: the integrated plant at Kumbhi in orthographic night section (own sugar feed → fermenter → reactor window with lactide rings opening into the PLA chain → strand die, water bath, pelletiser → pneumatic line → silo). Data: the silo IS the year: cream sugar = FY26 ₹6,300 Cr (figures:fy26_revenue_cr), pellets pile on top at full capacity until the pink layer = ₹2,000 Cr (figures:pla_revenue_full_cr), its height = cream × figures:pla_rev_vs_fy26_pct. Muted read: sugar goes in, plastic comes out, and the plastic stacks a third on top of the sugar business (the cream is ticked into thirds; its top third lifts onto the pink). From SETPIECES "never tried": a cutaway of the plant with the figure as its throughput.
+2. Molecular dive: zoom from the strand into a sucrose molecule that ferments into lactic acid, pairs into lactide rings and opens into a chain whose length counts to ₹2,000 Cr. Dropped: the money never becomes the molecule's own behaviour (chain length ≠ revenue), and a 13.8 s dive loses the ₹6,300 comparison. Kept as a detail (the reactor window).
+3. Cane-to-bag godown: a conveyor of 50 kg sugar sacks (₹6,300 Cr) and 25 kg PLA bags (₹2,000 Cr) stacked in a warehouse by a forklift. Dropped: two stacks side by side read as "a third OF", not "a third MORE", and a warehouse is any industry's object, not this one's.
+
+**Angle (S3):** a sugar mill can turn its own sugar into a plastic worth a third of its whole year. **Device:** the plant's silo is the year's revenue. **Why only here:** only an integrated mill feeds its own sugar into the PLA line next door, so one silo can hold both businesses.
+
+## S3 beats (estimated clock)
+| t | beat |
+|---|---|
+| 11.07–11.39 | PrintBed's exit (edited): the bed tips edge-on about the nozzle line (top view → side section), clipped to its rectangle |
+| 11.17–11.89 | the line drops to the floor slab (heavy-stop); steel focus-pulls in top-down at uneven offsets (0, .09, .21, .36, .5, .7, .78 s; 12 px → sharp) |
+| 11.61 "plastic" | one cold pink bead hangs at the strand die |
+| 12.13 "called" → P 12.59 · L 12.77 · A 12.95 | a lactide ring drifts into the reactor window; one ring opens into a chain link per spoken letter; PLA lands letter by letter (hero 200, Archivo 62 %) |
+| 13.50 "made" | the company's sugar runs along the feed pipe and pours into the fermenter (level rises) |
+| 14.15–15.85 | B-roll (general director's): real sugar pouring — a match on the drawn pour |
+| 15.85 "makes" | company mark (real logo, presentation 4 Nov 2026) lands on the feed; the broth starts to bubble |
+| 16.84 "At" | PLA exits (gather-exit); the lights sweep down the plant, slate → lit |
+| 17.03 "full" | the chain streams; four strands extrude through the bath (staggered 0/.05/.11/.14) |
+| 17.36 "capacity" | the pelletiser spins up; the gauge needle reaches the red line (impact-pop) |
+| 17.72–18.14 | pellets blown up the line, rain into the silo; the pink layer starts piling (mound under the inlet) |
+| 19.05 "expects" | the expected level draws as a dashed pink line |
+| 20.64 end of "crore" | the pile reaches it (line goes solid); ₹2,000 Cr lands in the pink (snap-land + focus pull) |
+| 21.79 "third" | the cream is ticked into thirds; its top third outlined |
+| 22.18 "more" | that third lifts onto the pink (heavy-stop): about the same height |
+| 22.83 "last" | a glint runs across the cream |
+| 24.22 end of "crore." | ₹6,300 Cr lands in the cream; read held, pellets keep raining; gather-exit into "But" |
+
+Captions (caption-glaze, shared file): "₹2,000 Cr" / "₹6,300 Cr" are hidden from the subtitle while the silo shows them (V10); a cue that spans a clause keeps its space ("makes. At").
+Assets (S3): plant-hall · plant-section · fermenter-brew · pla-chain · pla-strands · capacity-gauge · pellet-line · revenue-silo · third-ghost · company-mark · pla-label · fig-plastic-year · fig-sugar-year. Repeatable: the pink plastic (bead → chain → strands → pellets → layer).
+Words on screen ≤ 4 at once (PLA alone; then the two figures). Palette: color.json `setpiece` (existing tokens only).
+Research: PLA = lactic acid by fermentation of sugar → lactide → ring-opening polymerisation → pellets (USPTO 9777109; Polylactic Acid Technology, academia.edu); Balrampur's plant sits beside its Kumbhi sugar mill and processes lactic acid from in-house sugar (renewable-carbon.eu; imarcengineering.com; machinist.in, GIG Karasek lactic-acid distillation). Exact feedstock (juice/sugar/molasses) is unpublished: drawn as "the company's sugar".
+
+Learned from: x-2110086295242625024, ig-DfSrDF-Riau · rules: T23, T25, T29, T35, T47, T48, V10, PACING rule 3/7/10, TRANSITIONS lead-and-reactions · curves: easing-library
+- x-2110086295242625024 changed the payoff: its total splitting into share chips became a share LIFTED out of the total: the cream's top third is cut out and laid on the pink, so "a third more" is a physical comparison, not a label.
+- ig-DfSrDF-Riau changed how things land: every label and the plant's steel arrive by focus pull (12 px blur → sharp in ~0.2 s), and its front/behind layering became the depth here (far bracing, near columns in parallax, pellets inside a glass line).
+- Curves (labels): reveal = glide-settle, floor drop / strands / third lift = heavy-stop, figures + logo = snap-land, ticks / fill = quick-standard, chain links + gauge = impact-pop, exits = gather-exit, bed tip = whip-wipe (PrintBed's own close).
+
+## S3 loop 2 (fix round 1: critic-s3-1 + pacing-s3-1), 2026-11-11
+| t | beat |
+|---|---|
+| 11.17–11.67 | the bed's line glows pink-white; the plant's outline (silo, riser, elevator, fermenter, reactor, die, rotor) is extruded out of it up and down (line-slide 0.5 s) — no black frame; line drops to the slab 11.39–11.97 (heavy-stop) |
+| 12.13 / 12.59 / 12.77 / 12.95 | snaps: "called" flares the reactor window + a lactide ring; P, L, A land in 0.12 s (snap-land + pop) |
+| 13.55 → 14.35 | the 0.9 s travel: sugar column rises up the bucket elevator from the basement belt, then runs the feed into the fermenter |
+| 12.59 → 19.99 | one slow push 3 % about the silo (shotlist move "push", silences the phrase ratchet in S3) |
+| 14.25 → 15.85 | one slow strand flows (the cold bead), rotor turns slowly; first pellets land on "makes"; radar pings the surface from 12.1 s; belt + agitator never idle |
+| 15.85 → 20.64 | silo fill = cumulative pellet arrival (trickle → pulse burst → pour → surge), accelerating into the figure |
+| 17.03 → 17.93 | the big event: a reactor pulse runs reactor → die → strands → rotor → riser into the silo (bloom); the dashed full-capacity line rises from the sugar to the plant's level (heavy-stop, to 17.98); lights sweep on, work-light beam with dust |
+| 19.40 → 20.64 | the loudest: second pulse, pellet storm with impact bursts, camera drops 45 px following the pellets (19.35–20.47), the readout counts with the pile (value = figures:pla_revenue_full_cr × fill) and snaps home on "crore"; line goes solid, pink layer flares |
+| 20.8 → 21.79 | read hold (pellet trickle, radar, belt only) |
+| 21.79 / 22.14 / 22.74 / 23.56 / 24.22 | thirds tick 1 · tick 2 + ghost (0.35) · third lands on the pink (0.6) · glint + ₹6,300 begins (0.82) · ₹6,300 Cr lands |
+Captions: ₹ figures and their "Cr" are held off the subtitle from the 19.58 group (silo window 19.4–24.3); "year's" borrows "last" ("a third more than" / "last year's"), every S3 line 2–5 words on one line. Logo: B roundel + "Balrampur" only (two crops of the presentation PNG), 330 px wide, held in screen space (does not ride the drop). Section 1.22× (process cluster) and silo 394 × 950 px fills centre-right; slab + basement belt (foreground, soft focus, faster parallax) fill the lower band.

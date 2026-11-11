@@ -45,3 +45,5 @@ This is the only time the whole journal is read.
 3. Run `python3 engine/style_audit.py --calibrate`. It refits targets from ≥3 exemplars, never past the hard limits. Report old → new targets.
 4. Engine requests. Group the recurring ENGINE notes from critic files and journal entries, and the open requests, into `studio/requests.md`. Raise Evidence counts on repeats, and list the top 3 by evidence first.
 5. Report: rules firmed / demoted / new, targets changed, top 3 requests.
+
+**Sections (T48, studio/SECTIONS.md).** On every verdict, write each rated section's row into its OWN library — S1 hook → `studio/HOOKS.md` §6 (+ `python3 engine/hook_novelty.py <slug> --register`), S2 explainer → `studio/EXPLAINER.md`, S3 set piece → `studio/SETPIECES.md` — accepted or rejected, with the editor's words, then `python3 engine/ledger.py record <slug>` (the explainer-director and setpiece-director trails come from shotlist.explainer / shotlist.setpiece). If the editor rates only one section, record only that one.

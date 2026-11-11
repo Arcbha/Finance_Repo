@@ -16,7 +16,7 @@
   "#080403"
  ],
  "type": "#F7EFE3",
- "grade_vf": "eq=contrast=1.06:saturation=1.12:gamma=0.99,colorbalance=rs=0.03:gs=-0.01:bs=-0.015:rm=-0.02:bm=0.05:rh=0.015:bh=0.015,vignette=PI/4,noise=alls=5:allf=t",
+ "grade_vf": "eq=contrast=1.06:saturation=1.24:gamma=0.99,colorbalance=rs=0.03:gs=-0.01:bs=-0.015:rm=-0.02:bm=0.07:rh=0.015:bh=0.015,vignette=PI/4,noise=alls=5:allf=t",
  "why": "Natural molasses-brown world (the sugar) invaded by one synthetic hot-pink spike (the plastic); cold slate-blue is the dead, not-running plant. Pink on brown-black is a hue family, ground family and grade the ledger has never held. Turn (T47): molasses-dark flips to a cool lab-white print bed on 'plastic'; pink survives as filament.",
  "explainer": {
   "ground": [
@@ -38,5 +38,29 @@
    "counter_text_on_ground": "~6.5:1",
    "pink_on_ground": "~3.3:1 (graphic only)"
   }
- }
+ },
+ "setpiece": {
+  "ground": [
+   "#141A22",
+   "#080403"
+  ],
+  "ground_name": "cold steel plant hall at night: the explainer's ink becomes the room, the molasses black point holds the floor",
+  "steel": "#3A4D5E",
+  "steel_cold": "#5F8FB5",
+  "steel_lit": "#DDE9F0",
+  "hairline": "#8CA7BA",
+  "sugar": "#F7EFE3",
+  "plastic": "#FF3D8B",
+  "type_on_fill": "#141A22",
+  "accent_role": "#FF3D8B = the plastic only: the cold bead, the PLA chain, the strands, the pellets, the pink layer of the silo, PLA (fat display)",
+  "counter_role": "slate #6F8FA8 = the plant's steel while it is cold; the lights sweep it to #DDE9F0 on 'At full capacity'",
+  "contrast": {
+   "ink_on_sugar": "~16:1",
+   "ink_on_pink": "~5:1",
+   "sugar_type_on_room": "~15:1"
+  },
+  "note": "setpiece-director 2026-11-11: every value is an existing colorist token (explainer.type/ink_secondary/counter/hairline/ground, type, accent, ground[2])"
+ },
+ "monochrome": true,
+ "monochrome_note": "S3 is a deliberate cold night: sugar-white + steel on molasses-black, one pink signal (the plastic). Saturation held at 1.24, not pushed."
 }

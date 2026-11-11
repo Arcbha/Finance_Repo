@@ -1,10 +1,11 @@
-FAIL · colour · balrampur-chini-pla-plant
-✓ Black point · L* p2 0.4 · want ≤ 5.5 (real blacks, not lifted grey)
-✓ Contrast · 89.0 (L* 0.4–89.4) · want ≥ 66.6
-✓ Accent families · yellow 97% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
-✓ Accent share · 0.7% of pixels (neon 0.4%) · want 1–31%
-✗ Mids not muddy · mid chroma 6.3 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
-· Grade · temp b* -3.8 · tint a* -0.1 · shadows a,b [6.2, 3.6] · highlights a,b [-2.6, -5.0] · darkness 37%
-· Palette · #110201 34% #becbd2 23% #8d979e 21% #586066 17% #3e1912 5% #d43676 1%
+PASS · colour · balrampur-chini-pla-plant
+✓ Black point · L* p2 0.0 · want ≤ 5.5 (real blacks, not lifted grey)
+✓ Contrast · 91.0 (L* 0.0–91.0) · want ≥ 66.6
+✓ Accent families · green 95% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
+✓ Accent share · 1.6% of pixels (neon 0.3%) · want 0–31%
+✓ Mids not muddy · mid chroma 9.7 · want ≥ 0.0 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* -3.4 · tint a* +3.4 · shadows a,b [3.7, -0.0] · highlights a,b [-1.0, -2.5] · darkness 56%
+· Palette · #0b060a 56% #c7cdd1 16% #8a9096 13% #50575e 10% #401218 4% #c1306f 1%
 ✓ Palette novelty · accent #FF3D8B ground #2A1610 · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
 ✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour
+· Monochrome declared in color.json — accent share ≥ 0.1 % and muddy-mids relaxed (one signal colour by design)

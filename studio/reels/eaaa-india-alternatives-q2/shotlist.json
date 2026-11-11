@@ -1,0 +1,272 @@
+{
+ "slug": "eaaa-india-alternatives-q2",
+ "theme": "paper",
+ "camera": "v2",
+ "signature": "ShadowShow",
+ "captions": {
+  "style": "play",
+  "rhythm": "even",
+  "camera": "phrase",
+  "rotation": [
+   "ledger-ink"
+  ]
+ },
+ "opener": {
+  "design_language": "shadow-theatre",
+  "name": "ShadowShow",
+  "company": [
+   "Edelweiss Alternatives",
+   "EDELALTS",
+   "EAAA"
+  ],
+  "texts": [
+   {
+    "text": "EAAA",
+    "purpose": "company",
+    "why": "the listed company's own name, a leather puppet pressed on the cloth at frame 0"
+   },
+   {
+    "text": "EDELWEISS ALTERNATIVES",
+    "purpose": "company",
+    "why": "the brand the voice says, billed above the stage by 0.3 s"
+   },
+   {
+    "text": "NSE: EDELALTS",
+    "purpose": "company",
+    "why": "where a viewer finds it: the ticker under the billing"
+   },
+   {
+    "text": "140%",
+    "purpose": "figure",
+    "why": "the headline number every feed runs (figures:dividend_pct_face, 7 / 5 face value), lands whole on 'one'"
+   },
+   {
+    "text": "DIVIDEND",
+    "purpose": "tension",
+    "why": "the stake word: what the 140% claims to be; it takes the one whole-word impact and sets up the turn's BUT"
+   },
+   {
+    "text": "₹",
+    "purpose": "context",
+    "why": "what the 140% is OF, readable on mute: a pierced leather rupee coin swung past the lamp on 'declared' (the flame gutters twice) and sharp under the stage by 2.0 s; no figure on it (the ₹5 is the explainer's turn)"
+   }
+  ],
+  "moves": {
+   "leader": "focus pull in a shadow theatre: each word is a leather puppet carried from the lamp to the cloth, its shadow shrinking from a vast soft haze to a hard edge at the moment it touches; nothing travels across the frame, words arrive out of depth",
+   "impact": "cloth-slap: DIVIDEND is smacked flat against the screen from behind, the cloth bellies toward the lens, rings of lamplight run out through the fabric from the hit and every shadow on the cloth shivers while the 140% puppet jolts back",
+   "ground": "a backlit marigold cloth screen in a petrol-black shadow theatre: one oil lamp behind the cloth gives a hot cream core falling off to deep amber and petrol corners, the flame flickers about ten times a second, a row of soft audience heads in the foreground",
+   "exit": "lamp draws back: the oil lamp is pulled away from the cloth, every shadow tightens toward true size, the hot core opens into an even pale wash and the theatre around the screen sinks to black; the 140% is left sharp and alone over DIVIDEND for the explainer to take",
+   "type": "Fraunces Black at a sturdy small optical size, cut as leather shadow puppets: pierced lamp-holes along each stroke, riveted joints (the three A's of EAAA and the % swing on their pins), the puppeteer's sticks seen on the cloth; cream Inter billing above the screen",
+   "layout": "a stage, not a page: company billed above the cloth (y 254-322), the cloth screen x 40-1040 / y 352-1214 with the lamp's hot core right of centre, the figure upper-middle, the stake word lower-middle, captions on the dark apron, audience heads along the foot"
+  },
+  "layout": "a stage, not a page: company billed above the cloth (y 254-322), the cloth screen x 40-1040 / y 352-1214 with the lamp's hot core right of centre, the figure upper-middle, the stake word lower-middle, captions on the dark apron, audience heads along the foot"
+ },
+ "novelty": [
+  {
+   "id": "shadow-theatre-hook",
+   "kind": "shot",
+   "what": "the hook as a shadow play: leather word-puppets cast on a lamp-lit cloth; the 140% is a shadow bigger than what casts it"
+  },
+  {
+   "id": "depth-focus-leader",
+   "kind": "camera",
+   "what": "words arrive out of depth: a shadow shrinks from a vast soft haze to a hard edge as its puppet meets the cloth (m = D/(D-z) physics)"
+  },
+  {
+   "id": "cloth-slap-impact",
+   "kind": "transition",
+   "what": "the stake word smacked against a backlit cloth: the fabric bellies and rings of lamplight run out through the weave"
+  },
+  {
+   "id": "lamp-draw-back-exit",
+   "kind": "transition",
+   "what": "the lamp is pulled away: every shadow tightens toward true size and the cloth becomes an even pale wash for the next world"
+  },
+  {
+   "id": "coin-iris-mint",
+   "kind": "transition",
+   "what": "the hook's last frame is minted: a coin rim irises in and shrinks the whole lit cloth onto a small brass coin while ledger paper floods in outside it"
+  },
+  {
+   "id": "ledger-post-sum",
+   "kind": "shot",
+   "what": "the explainer as an account book: a coin struck ₹5, the 140% lifted off its rim into a × row, a double-ruled total struck as a ₹7 coin 1.4× the size"
+  },
+  {
+   "id": "coin-pen-chart",
+   "kind": "shot",
+   "what": "the payout coin is the pen: it rolls along and draws the price line, then is squashed to its true height in rupees on that chart"
+  },
+  {
+   "id": "fund-vault-cutaway",
+   "kind": "shot",
+   "what": "a closed-ended fund as a cut-away steel vault: capital calls through investor valves, drawdown pipes to a loan file, an office tower and a toll plaza, flows reversing as they pay back, a yearly ratchet clicking fee coins out"
+  },
+  {
+   "id": "coin-dive-match",
+   "kind": "transition",
+   "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
+  },
+  {
+   "id": "rupee-coin-eclipse",
+   "kind": "shot",
+   "what": "a pierced rupee-coin puppet eclipses the lamp on its way to the cloth: the flame gutters twice, then the ₹ shows in lamplight through the leather"
+  }
+ ],
+ "shots": [
+  {
+   "type": "ShadowShow",
+   "props": {
+    "company": "EAAA",
+    "name": "EDELWEISS ALTERNATIVES",
+    "ticker": "NSE: EDELALTS",
+    "figure": "figures:dividend_pct_face",
+    "stake": "DIVIDEND",
+    "kinetic": true,
+    "aroll": true
+   },
+   "anchors": {
+    "in": "t:0",
+    "name": "word:Edelweiss-0.15",
+    "alt": "word:Alternatives",
+    "declared": "word:declared",
+    "figure": "word:one",
+    "figEnd": "end:percent",
+    "stake": "word:dividend-0.16",
+    "stakeEnd": "end:dividend"
+   }
+  },
+  {
+   "type": "LedgerPost",
+   "props": {
+    "face": "figures:face_value",
+    "dps": "figures:dividend_per_share",
+    "pct": "figures:dividend_pct_face",
+    "issue": "figures:issue_price",
+    "stock": "prices:EDELALTS",
+    "nifty": "prices:NIFTY50",
+    "record": "figures:record_date",
+    "faceLabel": "FACE VALUE",
+    "divLabel": "DIVIDEND",
+    "perLabel": "/ SHARE",
+    "niftyLabel": "NIFTY",
+    "ipoLabel": "IPO",
+    "kinetic": true,
+    "aroll": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:But-0.12",
+    "but": "word:But",
+    "five": "word:five",
+    "face": "word:face",
+    "so": "word:so",
+    "seven": "word:seven",
+    "share": "word:share",
+    "the": "word:The",
+    "stock": "word:stock",
+    "pct": "word:5%",
+    "ipo": "word:IPO",
+    "price": "word:price",
+    "end": "end:price"
+   }
+  },
+  {
+   "type": "FundVault",
+   "props": {
+    "dps": "figures:dividend_per_share",
+    "fpaum": "figures:fpaum_cr",
+    "raiseLabel": "RAISE",
+    "deployLabel": "DEPLOY",
+    "feeLabel": "FEE",
+    "aroll": true,
+    "explain": true
+   },
+   "anchors": {
+    "in": "word:But#2",
+    "money": "word:money",
+    "fees": "word:fees",
+    "raises": "word:raises",
+    "big": "word:big",
+    "investors": "word:investors",
+    "puts": "word:puts",
+    "loans": "word:loans",
+    "offices": "word:offices",
+    "toll": "word:toll",
+    "roads": "word:roads",
+    "and": "word:and#2",
+    "charges": "word:charges",
+    "every": "word:every",
+    "year": "word:year",
+    "end": "end:year"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "FEE-PAYING MONEY",
+    "value": "figures:fpaum_cr",
+    "sub": "+28% YoY"
+   },
+   "anchors": {
+    "in": "word:fee-paying"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "PROFIT",
+    "value": "figures:q2_pat_growth_pct",
+    "sub": "REVENUE +12.9%"
+   },
+   "anchors": {
+    "in": "word:profit"
+   }
+  },
+  {
+   "type": "StatCard",
+   "props": {
+    "title": "WATCH",
+    "value": "figures:fpaum_cr",
+    "sub": "FEE-PAYING MONEY"
+   },
+   "anchors": {
+    "in": "word:So"
+   }
+  },
+  {
+   "type": "EndBrand",
+   "anchors": {
+    "in": "word:Save"
+   }
+  }
+ ],
+ "explainer": {
+  "design_language": "ledger-book",
+  "shot": "LedgerPost",
+  "turn_device": "coin iris mint: on 'But' a brass coin rim irises in around the hook's last frame and shrinks it into a small coin (140% over DIVIDEND struck on its face) while the theatre around it stays dark; the moment the coin lands, the sage ledger paper floods out from it (0.12 s, soft front), so the paper is never seen before the rim has closed",
+  "threads": [
+   "the marigold accent: the lamp-lit marigold cloth becomes the brass of the ₹5 and ₹7 coins (ink text on it, never gold on paper)",
+   "the story's figure: the 140% shadow is minted onto the coin, shrinks to its rim in coral, then becomes the ledger's × 140% multiplier",
+   "a motif: the leather puppets' pierced lamp-holes become the ledger's binding holes down the spine and the coin's bead ring"
+  ],
+  "differs": [
+   "ground/luminance: petrol-black theatre with a lamp-lit cloth → flat, evenly lit sage ledger paper (dark → light flip)",
+   "hero carrier: cast shadows → posted entries, struck coins and an ink price line",
+   "composition: a proscenium stage → ledger columns (particulars flush-left, amounts in a column, a double rule over the total), then a graph-ruled page",
+   "display face: Fraunces Black leather puppets → Archivo condensed 800 struck numerals (Fraunces kept only for the shrinking 140% shape)",
+   "motion grammar: depth and penumbra (m = D/(D−z)) → strike, post, rule and turn the page (contact, ink, pages)"
+  ],
+  "motivation": "The hook showed the 140% as a shadow far bigger than what casts it; the script's 'But' brings it to its true size. A dividend is an entry in the books: the headline is minted into the ₹5 coin it is actually a percentage of, and the ledger does the sum the headline skipped (₹5 × 140% = ₹7, a coin 1.4× the size), then turns the page to the share price where the ₹7 coin is drawn to scale (0.4%).",
+  "exit": "the ₹7 coin pops round again and teeters on the end of the price line (ledger page, camera creeping in): a single object the set piece can pick up by scale (into the vault)"
+ },
+ "setpiece": {
+  "shot": "FundVault",
+  "industry": "alternative asset management (closed-ended private credit, real estate and infrastructure funds)",
+  "device": "a closed-ended fund cut away as a riveted steel vault: investor downcomers hold committed money above their valves until each capital call, three drawdown pipes feed a loan file, an office tower and a toll plaza, the flows reverse as those assets pay back, and a yearly ratchet (hub Y1, Y2, Y3) yanks a spout gate so one coin per click drops from the investors' pool into a manager's strongbox stamped EAAA",
+  "data": "figures:fpaum_cr (₹49,164 Cr fee-paying AUM) rolls up on the vault's odometer as capital is called in and deployed, accelerates through the three yearly fee clicks and stops dead in gold on 'every'; figures:dividend_per_share (₹7) is the coin the camera dives into from S2 and drops into the vault",
+  "why_only_this_industry": "only an alternatives manager runs money this way: commitments are called down deal by deal into private assets it does not own, the money stays locked in a closed-ended fund for years, and it earns a management fee every year on the fee-paying part rather than on the price of anything it buys",
+  "entry": "scale + medium jump on 'But': the camera dives into S2's teetering ₹7 coin until its brass fills the frame (S2's layer scales 34× about the coin's face), then pulls back out of the same coin inside the indigo vault, where it falls through a slot of sage light into a pool of money (paper → steel, macro → cutaway)",
+  "exit": "closes on the readout: the odometer holds ₹49,164 Cr in gold, the flows reverse (the assets pay back) and the ratchet clicks Y4, a coin dropping into EAAA's strongbox; S4 ('That fee-paying money grew 28%') can take the readout (mod.readoutPose(t))"
+ }
+}

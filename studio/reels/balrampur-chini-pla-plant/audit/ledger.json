@@ -32,7 +32,9 @@
     "caption-glaze",
     "fabrication-printbed",
     "nozzle-line-split",
-    "z-rail-spine"
+    "z-rail-spine",
+    "revenue-silo-cutaway",
+    "bed-tip-edge-on"
    ],
    "broll_kinds": [
     "full"
@@ -40,6 +42,7 @@
    "local_shots": [
     "MeltHook",
     "PlantBeat",
+    "PlantSection",
     "PrintBed"
    ]
   },
@@ -78,6 +81,23 @@
    ],
    "last_line": [
     "so today this"
+   ]
+  },
+  "explainer-director": {
+   "language": [
+    "fabrication"
+   ],
+   "turn_device": [],
+   "carrier": [
+    "a machine making the thing: a print head"
+   ]
+  },
+  "setpiece-director": {
+   "industry_device": [
+    "an orthographic night cutaway"
+   ],
+   "set_piece": [
+    "PlantSection"
    ]
   }
  },

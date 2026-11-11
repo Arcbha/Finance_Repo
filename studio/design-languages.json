@@ -141,6 +141,36 @@
     "balrampur-chini-pla-plant"
    ],
    "note": "added 2026-11-11 as balrampur's explainer language (T47): the sugar became plastic, the plastic prints the story. No reference shows it; grammar borrowed from editorial-swiss (flush-left numeral, hairlines, negative space) and made physical."
+  },
+  "shadow-theatre": {
+   "carrier": "shadows cast on a backlit cloth by cut-out puppets: the word, the figure and the object exist only as their shadow, sharp when pressed to the cloth, vast and soft when held toward the lamp",
+   "display": [
+    "Fraunces (900, soft)",
+    "DM Serif Display",
+    "Inter (billing, small)"
+   ],
+   "composition": "a stage: a lit screen inside a dark proscenium, billing above, the apron and the audience below; one lamp's hot core off-centre with falloff to the corners",
+   "motion": "depth instead of travel: puppets move between lamp and cloth (scale and penumbra follow m = D/(D-z)), joints swing on pins, the flame flickers, the cloth bellies and ripples on contact, the lamp itself can move",
+   "refs": [],
+   "used_by": [
+    "eaaa-india-alternatives-q2"
+   ],
+   "note": "added 2026-11-11 by the hook-director for eaaa-india-alternatives-q2 (HOOKS.md 'never tried yet': shadow play, fabric). Rooted in Indian leather shadow puppetry (tholu bommalata, tholpavakoothu): pierced perforations, riveted joints, sticks. No reference shows it. The story reason: a headline number that is a shadow far bigger than what casts it."
+  },
+  "ledger-book": {
+   "carrier": "an account book: figures are posted, struck and summed on ruled paper; coins and rubber-stamped entries are the objects; the price chart is an ink entry on a graph-ruled page",
+   "display": [
+    "Archivo (62-75% width, 800, tabular figures)",
+    "Inter (labels, 600)"
+   ],
+   "composition": "a ledger page: particulars flush-left on the rules, amounts centred in one money column, a double rule over the total, the bound spine with its sewing holes at the left edge; the next page is graph-ruled for the chart",
+   "motion": "posting, not floating: entries are struck (a die or stamp: whole on the contact frame, a small pop and a flash ring), written along their rule left to right, totals double-ruled, posted entries go to pencil once the total lands, pages turn at the spine; the camera only creeps in",
+   "refs": [],
+   "used_by": [],
+   "explainer_used_by": [
+    "eaaa-india-alternatives-q2"
+   ],
+   "note": "added 2026-11-11 by the explainer-director for eaaa-india-alternatives-q2 (EXPLAINER.md 'never tried yet': a ledger/accounting-book world for a results story; the hook's object becomes the explainer's instrument). No reference shows it. The story reason: a dividend is a book entry; the ledger does the sum the headline skipped."
   }
  }
 }

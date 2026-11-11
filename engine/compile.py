@@ -129,7 +129,9 @@ def load_prices(reel):
                 raise CompileError(f"prices: {sym} {pt['date']} sources disagree (nse {a}, yahoo {b}, plotted {pt['close']}) — the number doesn't ship")
         first, last = pts[0]["close"], pts[-1]["close"]
         out[sym] = {"symbol": s.get("display", sym), "first": first, "last": last, "firstDate": pts[0]["date"], "lastDate": pts[-1]["date"],
-                    "pct": round((last / first - 1) * 100, 4), "currency": s.get("currency", j.get("currency", "INR"))}
+                    "pct": round((last / first - 1) * 100, 4), "currency": s.get("currency", j.get("currency", "INR")),
+                    # every plotted close, so a chart shot draws prices.json instead of typing numbers (explainer charts, T47)
+                    "points": [{"date": q["date"], "close": q["close"]} for q in pts]}
     return out
 
 

@@ -1,0 +1,39 @@
+{
+ "pass": true,
+ "fails": [],
+ "warnings": [],
+ "company_on_screen_s": 0.0,
+ "declared": [
+  {
+   "text": "EAAA",
+   "purpose": "company",
+   "why": "the listed company's own name, a leather puppet pressed on the cloth at frame 0"
+  },
+  {
+   "text": "EDELWEISS ALTERNATIVES",
+   "purpose": "company",
+   "why": "the brand the voice says, billed above the stage by 0.3 s"
+  },
+  {
+   "text": "NSE: EDELALTS",
+   "purpose": "company",
+   "why": "where a viewer finds it: the ticker under the billing"
+  },
+  {
+   "text": "140%",
+   "purpose": "figure",
+   "why": "the headline number every feed runs (figures:dividend_pct_face, 7 / 5 face value), lands whole on 'one'"
+  },
+  {
+   "text": "DIVIDEND",
+   "purpose": "tension",
+   "why": "the stake word: what the 140% claims to be; it takes the one whole-word impact and sets up the turn's BUT"
+  },
+  {
+   "text": "₹",
+   "purpose": "context",
+   "why": "what the 140% is OF, readable on mute: a pierced leather rupee coin swung past the lamp on 'declared' (the flame gutters twice) and sharp under the stage by 2.0 s; no figure on it (the ₹5 is the explainer's turn)"
+  }
+ ],
+ "window_s": 4.478
+}

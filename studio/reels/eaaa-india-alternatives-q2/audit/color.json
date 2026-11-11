@@ -1,0 +1,61 @@
+{
+ "frames": 24,
+ "black_point": 0.0,
+ "white_point": 91.4,
+ "contrast": 91.4,
+ "mean_L": 34.4,
+ "darkness": 0.47,
+ "chroma": 14.0,
+ "mid_chroma": 22.9,
+ "accent_share": 0.11,
+ "neon_share": 0.048,
+ "accent_families": [
+  {
+   "hue": 83,
+   "name": "yellow",
+   "share_of_accents": 1.0
+  }
+ ],
+ "temperature_b": 20.9,
+ "tint_a": -0.0,
+ "shadow_tint": [
+  0.5,
+  -4.2
+ ],
+ "highlight_tint": [
+  -4.5,
+  13.7
+ ],
+ "palette": [
+  {
+   "hex": "#020a14",
+   "share": 0.46,
+   "L": 3
+  },
+  {
+   "hex": "#c1caba",
+   "share": 0.2,
+   "L": 81
+  },
+  {
+   "hex": "#7d8278",
+   "share": 0.16,
+   "L": 54
+  },
+  {
+   "hex": "#d39f2e",
+   "share": 0.06,
+   "L": 69
+  },
+  {
+   "hex": "#2d2e1e",
+   "share": 0.06,
+   "L": 18
+  },
+  {
+   "hex": "#8e6b1b",
+   "share": 0.05,
+   "L": 48
+  }
+ ]
+}

@@ -18,6 +18,8 @@ What each agent's trail holds (read off the reel's own files — nothing is self
   transitioner  the named curves that carried most hand-offs, the hook exit family
   pacer         rhythm signature (hits per 10 s bucket · gap variation bucket)
   storyteller   angle, hook-line opening pattern (first 3 words), CTA form, last-line pattern
+  explainer-director  S2 language, turn device, carrier (shotlist.explainer)
+  setpiece-director   S3 industry device, set-piece shot (shotlist.setpiece)
 Cooldowns (in reels; studio/ledger/cooldowns.json overrides): a value used within the last N reels fails the check.
 """
 import json, re, sys
@@ -33,6 +35,8 @@ COOLDOWNS = {
     "transitioner": {"handoff_curve": 2, "hook_exit": 5},
     "pacer": {"rhythm": 2},
     "storyteller": {"angle": 2, "hook_open": 5, "cta": 4, "last_line": 4},
+    "explainer-director": {"language": 2, "turn_device": 4, "carrier": 3},       # S2 (studio/SECTIONS.md, T47)
+    "setpiece-director": {"industry_device": 8, "set_piece": 8},                # S3 (studio/SETPIECES.md)
 }
 AGENTS = list(COOLDOWNS)
 
@@ -106,7 +110,12 @@ def extract(slug):
     first = re.sub(r"<[^>]+>|\[[^\]]+\]|\{[^|}]*\||\}|\*", "", narr).strip().split(".")[0] if narr else ""
     s = {"angle": [norm(field("ANGLE")).split(" ")[0]] if field("ANGLE") else [], "hook_open": [" ".join(norm(first).split()[:3])] if first else [],
          "cta": [norm(field("CTA"))[:60]] if field("CTA") else [], "last_line": [" ".join(norm(field("LAST LINE")).split()[:3])] if field("LAST LINE") else []}
-    return {"director": d, "colorist": c, "transitioner": t, "pacer": p, "storyteller": s}
+    ex, sp = sl.get("explainer") or {}, sl.get("setpiece") or {}
+    e = {"language": [ex["design_language"]] if ex.get("design_language") else [],
+         "turn_device": [" ".join(norm(ex["turn_device"]).split()[:4])] if ex.get("turn_device") else [],
+         "carrier": [(j(ROOT / "studio/design-languages.json", {}) or {}).get("languages", {}).get(ex.get("design_language"), {}).get("carrier", "")[:40]] if ex.get("design_language") else []}
+    q = {"industry_device": [" ".join(norm(sp["device"]).split()[:4])] if sp.get("device") else [], "set_piece": [sp["shot"]] if sp.get("shot") else []}
+    return {"director": d, "colorist": c, "transitioner": t, "pacer": p, "storyteller": s, "explainer-director": e, "setpiece-director": q}
 
 
 def trail(agent):
