@@ -180,6 +180,66 @@
     "computed from figures:pla_revenue_full_cr (2 sources)",
     "computed from figures:fy26_revenue_cr (2 sources)"
    ]
+  },
+  "bal_close_20260508": {
+   "value": 522.75,
+   "unit": "INR",
+   "date": "2026-05-08",
+   "basis": "Balrampur Chini close on 2026-05-08 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+   "sources": [
+    "NSE sec_bhavdata_full_08052026.csv BALRAMCHIN EQ CLOSE_PRICE 522.75",
+    "Yahoo Finance chart API BALRAMCHIN.NS close 522.75"
+   ]
+  },
+  "bal_close_20260807": {
+   "value": 633.45,
+   "unit": "INR",
+   "date": "2026-08-07",
+   "basis": "Balrampur Chini close on 2026-08-07 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+   "sources": [
+    "NSE sec_bhavdata_full_07082026.csv BALRAMCHIN EQ CLOSE_PRICE 633.45",
+    "Yahoo Finance chart API BALRAMCHIN.NS close 633.45"
+   ]
+  },
+  "bal_close_20261106": {
+   "value": 670.3,
+   "unit": "INR",
+   "date": "2026-11-06",
+   "basis": "Balrampur Chini close on 2026-11-06 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+   "sources": [
+    "NSE sec_bhavdata_full_06112026.csv BALRAMCHIN EQ CLOSE_PRICE 670.3",
+    "Yahoo Finance chart API BALRAMCHIN.NS close 670.3"
+   ]
+  },
+  "nifty_close_20260508": {
+   "value": 24176.15,
+   "unit": "index points",
+   "date": "2026-05-08",
+   "basis": "Nifty 50 close on 2026-05-08 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+   "sources": [
+    "NSE ind_close_all_08052026.csv Nifty 50 closing 24176.15",
+    "Yahoo Finance chart API ^NSEI close 24176.15"
+   ]
+  },
+  "nifty_close_20260807": {
+   "value": 24570.65,
+   "unit": "index points",
+   "date": "2026-08-07",
+   "basis": "Nifty 50 close on 2026-08-07 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+   "sources": [
+    "NSE ind_close_all_07082026.csv Nifty 50 closing 24570.65",
+    "Yahoo Finance chart API ^NSEI close 24570.65"
+   ]
+  },
+  "nifty_close_20261106": {
+   "value": 25030.35,
+   "unit": "index points",
+   "date": "2026-11-06",
+   "basis": "Nifty 50 close on 2026-11-06 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+   "sources": [
+    "NSE ind_close_all_06112026.csv Nifty 50 closing 25030.35",
+    "Yahoo Finance chart API ^NSEI close 25030.35"
+   ]
   }
  }
 }

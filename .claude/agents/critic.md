@@ -15,7 +15,7 @@ You are the **critic** of the Rupee Mechanics studio. You protect the golden ree
 - `golden/contrast-v1-vs-v3.jpg`: what "not this" looks like
 - `studio/reels/<slug>/shotlist.json` and `build/timeline.json`: to name fixes precisely
 - Previous `audit/critic-*.md` for this reel, if any
-- `studio/PLAYBOOK.md` hook rules (T43–T46), `studio/HOOKS.md` §0 and the reel's language in `studio/design-languages.json` — judge the hook and second frames INSIDE their declared design language (golden is the reference for the explainer body, not a template for every hook), and `audit/learning.txt` (engine/learning_check.py) — a hook that ignores what the studio learned is a blocker
+- `studio/PLAYBOOK.md` hook rules (T43–T47) — T47 THE TURN is FIRM: if the frames after ~3 s still look like the hook's language (same ground, carrier, composition), or the new look shares no visible thread with the hook (random), that is a blocker; read `audit/turn.txt`, `studio/HOOKS.md` §0 and the reel's language in `studio/design-languages.json` — judge the hook and second frames INSIDE their declared design language (golden is the reference for the explainer body, not a template for every hook), and `audit/learning.txt` (engine/learning_check.py) — a hook that ignores what the studio learned is a blocker
 Nothing else: no journal, no references, no engine code.
 
 ## Judge

@@ -95,7 +95,7 @@
   },
   {
    "kind": "step",
-   "at": 5.286,
+   "at": 4.161,
    "amt": 0,
    "lvl": 0,
    "dur": 0,
@@ -339,15 +339,15 @@
   }
  ],
  "localShots": [
-  "LevelRise",
   "MeltHook",
-  "PlantBeat"
+  "PlantBeat",
+  "PrintBed"
  ],
  "localFiles": [
-  "LevelRise",
   "MeltHook",
   "MolassesWorld",
-  "PlantBeat"
+  "PlantBeat",
+  "PrintBed"
  ],
  "background": "molasses-deep",
  "novelty": [
@@ -367,14 +367,19 @@
    "what": "words settle down like syrup; the feeling word is glazed pink while the plastic is hot, slate once the plant is cold"
   },
   {
-   "id": "level-vessel",
+   "id": "fabrication-printbed",
    "kind": "shot",
-   "what": "the hook's pink level is caught in a vessel and surges by the stock's close ratio beside a slate Nifty tube, then sets and re-forms as the cold PLA plant"
+   "what": "explainer in a fabrication language: a lab-white 3D-print bed where a print head prints PLASTIC in layers, the real one-year price line with trapezoid head travel, and a plant that stops half-printed over its dashed toolpath"
   },
   {
-   "id": "drain-to-level",
+   "id": "nozzle-line-split",
    "kind": "transition",
-   "what": "a word drains top-down out of its letterforms into a rising liquid level the next shot keeps"
+   "what": "the hook's frame splits open along the line of a print nozzle's tip and the next world unfolds out of that seam"
+  },
+  {
+   "id": "z-rail-spine",
+   "kind": "shot",
+   "what": "the A-roll spine as a printer's Z-rail: chapter chips are layers, the carriage is the host"
   }
  ],
  "signature": "MeltHook",
@@ -416,7 +421,7 @@
    }
   },
   {
-   "type": "LevelRise",
+   "type": "PrintBed",
    "in": null,
    "props": {
     "stock": {
@@ -438,20 +443,84 @@
      "currency": "INR"
     },
     "benchLabel": "NIFTY",
-    "span": "",
     "verdict": "NOT RUNNING YET",
-    "logo": "assets/logo-balrampur.png",
+    "stake": "PLASTIC",
+    "path": [
+     {
+      "value": 522.75,
+      "unit": "INR",
+      "date": "2026-05-08",
+      "basis": "Balrampur Chini close on 2026-05-08 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+      "sources": [
+       "NSE sec_bhavdata_full_08052026.csv BALRAMCHIN EQ CLOSE_PRICE 522.75",
+       "Yahoo Finance chart API BALRAMCHIN.NS close 522.75"
+      ]
+     },
+     {
+      "value": 633.45,
+      "unit": "INR",
+      "date": "2026-08-07",
+      "basis": "Balrampur Chini close on 2026-08-07 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+      "sources": [
+       "NSE sec_bhavdata_full_07082026.csv BALRAMCHIN EQ CLOSE_PRICE 633.45",
+       "Yahoo Finance chart API BALRAMCHIN.NS close 633.45"
+      ]
+     },
+     {
+      "value": 670.3,
+      "unit": "INR",
+      "date": "2026-11-06",
+      "basis": "Balrampur Chini close on 2026-11-06 (mid-window point of the one-year line; same series as prices:BALRAMCHIN)",
+      "sources": [
+       "NSE sec_bhavdata_full_06112026.csv BALRAMCHIN EQ CLOSE_PRICE 670.3",
+       "Yahoo Finance chart API BALRAMCHIN.NS close 670.3"
+      ]
+     }
+    ],
+    "benchPath": [
+     {
+      "value": 24176.15,
+      "unit": "index points",
+      "date": "2026-05-08",
+      "basis": "Nifty 50 close on 2026-05-08 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+      "sources": [
+       "NSE ind_close_all_08052026.csv Nifty 50 closing 24176.15",
+       "Yahoo Finance chart API ^NSEI close 24176.15"
+      ]
+     },
+     {
+      "value": 24570.65,
+      "unit": "index points",
+      "date": "2026-08-07",
+      "basis": "Nifty 50 close on 2026-08-07 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+      "sources": [
+       "NSE ind_close_all_07082026.csv Nifty 50 closing 24570.65",
+       "Yahoo Finance chart API ^NSEI close 24570.65"
+      ]
+     },
+     {
+      "value": 25030.35,
+      "unit": "index points",
+      "date": "2026-11-06",
+      "basis": "Nifty 50 close on 2026-11-06 (mid-window point of the one-year line; same series as prices:NIFTY50)",
+      "sources": [
+       "NSE ind_close_all_06112026.csv Nifty 50 closing 25030.35",
+       "Yahoo Finance chart API ^NSEI close 25030.35"
+      ]
+     }
+    ],
     "kinetic": true,
     "aroll": true,
     "explain": true
    },
    "at": {
-    "in": 5.286,
+    "in": 4.161,
+    "its": 5.286,
     "up": 6.129,
-    "percent": 6.712,
+    "percent": 6.912,
     "year": 7.809,
-    "bench": 7.362,
     "but": 8.484,
+    "that": 8.743,
     "plant": 9.068,
     "running": 9.785
    }

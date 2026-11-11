@@ -3,11 +3,14 @@
 // Sugar grains pour from above and settle into the company's letterforms, lowest grains first (BALRAMPUR, then CHINI,
 // which means sugar); on "sugar" a pour builds a heap and SUGAR settles beside it; on "betting" the heap gives its grains
 // to ₹3,080, which lands whole; on "plastic" the heap liquefies and flows up into one glossy hot-pink PLASTIC (the one
-// whole-word impact); the exit drains PLASTIC top-down into a rising pink level, the vessel the stock rises in next.
+// whole-word impact); v2 (T47 turn): on "crore" a print head descends into the dark, the heap liquefies pink and the
+// molten sugar-plastic is drawn up into its nozzle; on "plastic" the explainer's lab-white bed opens out of the nozzle line
+// (PrintBed) and prints PLASTIC there. The hook keeps its own language to the end; it no longer drains into a level.
 'use strict';
 E.shot('MeltHook', ctx => {
   const { props: p, at, cam } = ctx, SW = E.SW, C = SW.C, hash = SW.hash;
-  const N = ctx.next ? ctx.next.at.in : at.stake + 1.2;            // the vessel shot takes over at "Its"
+  const N = ctx.next ? ctx.next.at.in : at.stake;                  // the print bed opens on "plastic"
+  const NZ = { x: 850, y: 900 };                                    // the nozzle tip = the line the bed opens from (PrintBed LINE_Y, HX)
   // curves (studio/easing-library.json): gravity fall = accel-push, landings = snap-land / whip-land / glide-settle,
   // one impact-pop on PLASTIC, line-slide for tags, quick-standard for the rule, heavy-stop for the level, gather-exit out
   const fall = E.bez(.32, 0, .67, 0), land = E.bez(.08, .55, .2, 1), whipLand = E.bez(.16, 1, .3, 1), glide = E.bez(.2, 0, 0, 1);
@@ -65,10 +68,10 @@ E.shot('MeltHook', ctx => {
 
   return {
     z: 6,
-    win: [-1e9, N + 0.2],
+    win: [-1e9, N + 0.36],
     keys: [[0, 478, 860, 1.0], [N - 0.02, 478, 860, 1.07]],         // a push from frame 0, one direction, held to the cut
     fast: [],
-    events: [0, 0.3, at.name, 0.55, 1.0, at.chini, at.sugar, at.sugar + 0.45, at.bet, at.figure, at.unit, at.heat, at.stake, at.stake + 0.35, N - 0.4, N],
+    events: [0, 0.3, at.name, 0.55, 1.0, at.chini, at.sugar, at.sugar + 0.45, at.bet, at.figure, at.unit, at.unit + 0.3, at.heat, at.heat + 0.1, N],
     build() {
       cam.append(E.el(`<svg width="0" height="0" style="position:absolute"><filter id="mh-goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter></svg>`));
       gc = E.el(`<canvas class="abs" data-asset="sugar-grains" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
@@ -82,14 +85,14 @@ E.shot('MeltHook', ctx => {
       rule = E.el(`<div class="abs" data-asset="bet-rule" style="left:${L}px;top:900px;height:7px;border-radius:4px;background:${C.accent};transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 18px rgba(${C.accentRGB},.6)"></div>`);
       plastic = word(p.stake, 200, 900, `color:${C.accent};background:linear-gradient(180deg, rgba(${C.typeRGB},0) 8%, rgba(${C.typeRGB},.62) 22%, rgba(${C.typeRGB},0) 40%), linear-gradient(180deg, ${C.accent} 0%, ${C.accent} 62%, ${C.g1} 150%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(${C.accentRGB},.6)) drop-shadow(0 10px 24px rgba(${C.g2RGB},.8))`);
       plastic.dataset.asset = 'plastic-word';
-      cam.append(gc, name, chini, tag, sugar, figEl, unit, rule, lc, plastic);
+      cam.append(gc, name, chini, tag, sugar, figEl, unit, lc);
     },
     render(t) {
       if (!ready && !init()) return;
       const g = gc.getContext('2d'), l = lc.getContext('2d');
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
       l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, 1080, 1920);
-      const exitK = gather(E.P(t, N - 0.31, N - 0.01));               // name, tag, figure leave as the level rises
+      const exitK = 0;                                                  // nothing leaves: the print bed splits the frame open over it
       const exitCss = { opacity: 1 - exitK, filter: `blur(${exitK * 14}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))` };
 
       // --- loop-1 (critic): a molasses pool along the foot balances 0–2.5 s; the grains' run-off; it melts into the pink pool
@@ -162,39 +165,43 @@ E.shot('MeltHook', ctx => {
       E.css(figEl, { opacity: fK * (1 - exitK), filter: `blur(${(1 - fK) * 6 + exitK * 14}px) drop-shadow(0 8px 20px rgba(${C.g2RGB},.7))`, transform: `translateY(${-exitK * 40}px) scale(${G.fg.s})` });
       const uK = line(E.P(t, at.unit, at.unit + 0.24));
       E.css(unit.firstChild, { transform: `translateY(${(1 - uK) * 40}px)` }); E.css(unit, { opacity: (uK > 0 ? 1 : 0) * (1 - exitK) });
-      E.css(rule, { transform: `translateY(${-exitK * 40}px) scaleX(${quick(E.P(t, at.stake, at.stake + 0.2))})`, opacity: 1 - exitK });
-
-      // --- PLASTIC: the heap liquefies, slumps and flows up into the stake word, which sets whole on "plastic"
-      const pts = G.pl.pts, liqA = glide(E.P(t, melt0 - 0.03, melt0 + 0.05)) * (1 - glide(E.P(t, at.stake + 0.03, at.stake + 0.2)));
-      if (liqA > 0.01) {
+      
+      // --- the turn: a print head travels in on "crore"; the heap liquefies pink and is drawn up into its nozzle
+      const nzK = heavy(E.P(t, at.unit + 0.02, at.heat - 0.04));
+      if (nzK > 0) {
+        const hx = E.lerp(1240, NZ.x, nzK), hy = NZ.y,                   // X-axis travel in from the right edge (never crosses the name)
+          glow = heavy(heat) * (0.8 + 0.2 * Math.sin(t * 31));
+        g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+        const r = g.createRadialGradient(hx, hy, 0, hx, hy, 90); r.addColorStop(0, `rgba(${C.accentRGB},${0.8 * glow})`); r.addColorStop(1, `rgba(${C.accentRGB},0)`);
+        g.fillStyle = r; g.fillRect(hx - 90, hy - 90, 180, 180);
+        g.strokeStyle = `rgba(${C.typeRGB},.85)`; g.lineWidth = 2.5; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(hx - 6, hy - 3); g.lineTo(hx + 6, hy - 3); g.lineTo(hx + 15, hy - 26); g.lineTo(hx - 15, hy - 26); g.closePath(); g.stroke();
+        g.strokeRect(hx - 36, hy - 76, 72, 50);
+        for (let f = 0; f < 5; f++) g.strokeRect(hx - 28, hy - 88 - f * 12, 56, 6);
+        g.strokeRect(hx - 40, hy - 160, 80, 14);
+        g.beginPath(); g.moveTo(hx, hy - 160); g.lineTo(hx, hy - 230); g.stroke();
+        g.fillStyle = `rgba(${C.accentRGB},${0.5 + 0.5 * glow})`; g.fillRect(hx - 36, hy - 40, 72, 5);
+      }
+      const liqA = glide(E.P(t, melt0 - 0.03, melt0 + 0.05));
+      if (liqA > 0.01 && t < N + 0.36) {
         l.fillStyle = C.accent;
+        const suck0 = melt0 + 0.05, suck1 = N - 0.01;                // the stream runs from the crest first, the foot last
         for (let j = 0, b = 0; j < heap.length; j += 2, b++) {
           const q = heap[j];
           if (used.has(j)) continue;
           const sl = heavy(E.P(t, melt0, melt0 + 0.1));
           const sx = q.x, sy = q.y + (HEAP.base - q.y) * 0.55 * sl;
-          let x = sx, y = sy;
-          const tgt = b < pts.length * 1.6 ? pts[b % pts.length] : null;
-          const fk = land(E.P(t, at.stake - 0.13 + q.h * 0.03, at.stake));
-          let a = liqA;
-          if (tgt) { x = E.lerp(sx, tgt.x, fk); y = E.lerp(sy, tgt.y, fk) }
-          else { x = E.lerp(sx, 60 + q.h * 960, fk); y = E.lerp(sy, 1330, fk); a *= 1 - glide(E.P(t, melt0 + 0.02, melt0 + 0.1)) }   // the spill sinks away into the pool
-          const grow = glide(E.P(t, melt0 - 0.03, melt0 + 0.1));                         // crystals swell and merge into liquid
-          l.globalAlpha = a; l.beginPath(); l.arc(x, y, (5 + 10 * grow) + q.h * 5 * grow, 0, 6.283); l.fill();
+          const ts = E.lerp(suck0, suck1 - 0.07, 0.7 * (1 - (HEAP.base - q.y) / HEAP.H) + 0.3 * q.h);
+          const fk = fall(E.P(t, ts, ts + 0.07));
+          if (fk >= 1) continue;                                      // drawn into the nozzle
+          const x = E.lerp(sx, NZ.x + (q.h - 0.5) * 6, fk), y = E.lerp(sy, NZ.y + 4, fk) - Math.sin(Math.PI * fk) * 30;
+          const grow = glide(E.P(t, melt0 - 0.03, melt0 + 0.1));       // crystals swell and merge into liquid
+          l.globalAlpha = liqA; l.beginPath(); l.arc(x, y, ((5 + 10 * grow) + q.h * 5 * grow) * (1 - 0.7 * fk), 0, 6.283); l.fill();
         }
-        l.fillStyle = `rgba(${C.typeRGB},.9)`;                      // gloss inside the liquid (survives the threshold)
-        for (let j = 0; j < pts.length; j += 5) { const q = pts[j], fk = land(E.P(t, at.stake - 0.1, at.stake)); if (fk <= 0) continue;
-          l.globalAlpha = liqA * fk * 0.6; l.beginPath(); l.arc(q.x - 4, q.y - 10, 5, 0, 6.283); l.fill() }
-      }
-      const pK = E.P(t, at.stake - 0.02, at.stake + 0.03), pp = pop(E.P(t, at.stake - 0.02, at.stake + 0.11));
-      const drain = fall(E.P(t, N - 0.47, N - 0.07));               // exit: PLASTIC empties top-down into the level
-      E.css(plastic, { opacity: pK, transform: `scale(${G.pl.s * (1.07 - 0.07 * pp)})`, clipPath: `inset(${drain * 100}% -40px -40px -40px)` });
-
-      // --- the pool at the foot: forms as the heap melts, then rises to the vessel level the next shot keeps
-      const poolOn = glide(E.P(t, at.stake - 0.05, at.stake + 0.25));
-      if (poolOn > 0 && t <= N + 0.001) {
-        const lvl = E.lerp(E.lerp(1300, 1214, poolOn), 806, heavy(E.P(t, N - 0.44, N)));
-        SW.pool(g, lvl, t, 10, -20, 1100, C.accent);
+        // the filament stream: a thick pink thread from the heap into the tip while it drinks
+        const th = glide(E.P(t, suck0, suck0 + 0.04)) * (1 - E.P(t, suck1 - 0.03, suck1 + 0.02));
+        if (th > 0) { l.globalAlpha = 1; l.strokeStyle = C.accent; l.lineWidth = 6 + 14 * th; l.lineCap = 'round';
+          l.beginPath(); l.moveTo(HEAP.xc + 20, HEAP.base - HEAP.H * 0.4 * (1 - E.P(t, suck0, suck1))); l.quadraticCurveTo(NZ.x - 20, NZ.y + 120, NZ.x, NZ.y + 4); l.stroke() }
       }
     },
   };

@@ -47,9 +47,9 @@
   ],
   "moves": {
    "leader": "gravity pour: sugar grains rain from above and settle inside each word's letterforms, lowest grains first, so every word fills like a mould; nothing travels to a word, it accumulates",
-   "impact": "melt and recast: the sugar heap liquefies under heat, slumps, and flows up into one glossy hot-pink molten word PLASTIC that sets whole on the stake word",
-   "ground": "molasses syrup darkness, aubergine-brown with a caramel glow off the upper-left edge, slow syrup haze, true black corners; a pink pool forms at the foot",
-   "exit": "drain and level: PLASTIC empties top-down out of its letterforms into a rising pink level that becomes the vessel the stock rises in",
+   "impact": "melt and draw: the sugar heap liquefies pink under the heat of a descending print head and is drawn up into its nozzle in one thread; the stake word PLASTIC then prints whole on the explainer's bed on \"plastic\"",
+   "ground": "molasses syrup darkness, aubergine-brown with a caramel glow off the upper-left edge, slow syrup haze, true black corners",
+   "exit": "nozzle-line split: a light line runs out of the nozzle tip across the dark frame and the molasses world splits open along it onto the lab-white print bed (the turn, T47)",
    "type": "Unbounded wide geometric caps cast in sugar crystal, then in glossy injection-moulded pink",
    "layout": "flush-left asymmetric: company top-left, figure mid-left, heap lower-right, PLASTIC across the foot; never the centred stack"
   }
@@ -71,14 +71,19 @@
    "what": "words settle down like syrup; the feeling word is glazed pink while the plastic is hot, slate once the plant is cold"
   },
   {
-   "id": "level-vessel",
+   "id": "fabrication-printbed",
    "kind": "shot",
-   "what": "the hook's pink level is caught in a vessel and surges by the stock's close ratio beside a slate Nifty tube, then sets and re-forms as the cold PLA plant"
+   "what": "explainer in a fabrication language: a lab-white 3D-print bed where a print head prints PLASTIC in layers, the real one-year price line with trapezoid head travel, and a plant that stops half-printed over its dashed toolpath"
   },
   {
-   "id": "drain-to-level",
+   "id": "nozzle-line-split",
    "kind": "transition",
-   "what": "a word drains top-down out of its letterforms into a rising liquid level the next shot keeps"
+   "what": "the hook's frame splits open along the line of a print nozzle's tip and the next world unfolds out of that seam"
+  },
+  {
+   "id": "z-rail-spine",
+   "kind": "shot",
+   "what": "the A-roll spine as a printer's Z-rail: chapter chips are layers, the carriage is the host"
   }
  ],
  "motionRef": [
@@ -88,8 +93,8 @@
     10.93,
     11.67
    ],
-   "reel": "LevelRise",
-   "what": "chapter hand-off: host cube drops to the next chip in 0.27 s (E.bez(.5,1,.89,1)) and settles over 0.40 s (E.bez(.25,.1,.25,1)), old content exits ease-in, 0 cuts"
+   "reel": "PrintBed",
+   "what": "chapter hand-off on the printer's Z-rail: the carriage drops to the next chip in 0.27 s (E.bez(.5,1,.89,1)) and settles over 0.40 s (E.bez(.25,.1,.25,1)), 0 cuts"
   }
  ],
  "broll": [
@@ -166,25 +171,35 @@
    }
   },
   {
-   "type": "LevelRise",
+   "type": "PrintBed",
    "props": {
     "stock": "prices:BALRAMCHIN",
     "bench": "prices:NIFTY50",
     "benchLabel": "NIFTY",
-    "span": "",
     "verdict": "NOT RUNNING YET",
-    "logo": "assets/logo-balrampur.png",
+    "stake": "PLASTIC",
+    "path": [
+     "figures:bal_close_20260508",
+     "figures:bal_close_20260807",
+     "figures:bal_close_20261106"
+    ],
+    "benchPath": [
+     "figures:nifty_close_20260508",
+     "figures:nifty_close_20260807",
+     "figures:nifty_close_20261106"
+    ],
     "kinetic": true,
     "aroll": true,
     "explain": true
    },
    "anchors": {
-    "in": "word:Its",
+    "in": "word:plastic",
+    "its": "word:Its",
     "up": "word:up",
-    "percent": "word:percent-0.2",
+    "percent": "word:percent",
     "year": "word:year",
-    "bench": "word:percent+0.45",
     "but": "word:But",
+    "that": "word:that",
     "plant": "word:plant",
     "running": "word:running"
    }
@@ -303,5 +318,23 @@
     "in": "end:below"
    }
   }
- ]
+ ],
+ "explainer": {
+  "design_language": "fabrication",
+  "shot": "PrintBed",
+  "at": "word:plastic",
+  "threads": [
+   "the pink accent becomes PLA filament: the molten pink of the hook is extruded as PLASTIC, the price line and the purge line",
+   "the molten sugar-plastic feeds the nozzle: the print head that drinks the melted heap in the hook is the same object that prints the explainer",
+   "the nozzle's line is the seam: the bed opens exactly where the hook's nozzle tip sits"
+  ],
+  "differs": [
+   "ground/luminance: dark molasses (L* ~5) flips to a cool lab-white print bed (L* ~96)",
+   "hero carrier: sugar grains and liquid become a machine — toolpaths, a print head, extruded beads",
+   "display face: Unbounded becomes Archivo wide (125 % stretch)",
+   "composition: flush-left asymmetric heap becomes an orthographic print bed with a grid, hairline axes and a Z-rail spine",
+   "motion: gravity pour and melt become toolpath draw-on with trapezoid head travel, layer stacking and bed-slinger travel"
+  ],
+  "motivation": "The script's own transformation: a sugar mill turns its sugar into plastic. The hook is the sugar; on the word \"plastic\" the story moves into the plastic's world, a 3D-printer bed (PLA is the plastic in printer filament), and the plastic prints the rest of the story: the stock's line and the plant that isn't running yet."
+ }
 }
