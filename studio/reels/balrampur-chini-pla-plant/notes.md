@@ -209,3 +209,11 @@ Differs from the hook on all 5 axes (dark→light flip, grains→machine, Unboun
 ## Open
 - turn_check picture gate needs the new section render (renders/ holds only v1, which it measured: 0.62). Run `python3 engine/render.py balrampur-chini-pla-plant final --until 11.05` then `python3 engine/turn_check.py balrampur-chini-pla-plant`.
 - Rows after 11.17 are stand-ins on the molasses world (PlantBeat, HeadlineProof, EndBrand); the explainer world should continue there once section 1 is signed.
+
+## Sections (T48, studio/SECTIONS.md — set 2026-11-11, estimated clock)
+| section | window | rows | lines | owner |
+|---|---|---|---|---|
+| S1 HOOK | 0 → 4.16 s (turn on "plastic") | 1–2 | "Balrampur Chini, a sugar mill, is betting ₹3,080 crore on —" | hook-director (MeltHook, generative-data) — accepted template |
+| S2 EXPLAINER | 4.16 → 11.17 s | 2 (end)–4 | "plastic. Its stock is up 52% in a year. But that plant isn't running yet." | explainer-director (PrintBed, fabrication) |
+| S3 INDUSTRY SET PIECE | 11.17 → 24.96 s | 5–8 | "It's a plastic called PLA, made from sugar the company already makes. At full capacity, the company expects about ₹2,000 crore a year, a third more than last year's ₹6,300 crore." | setpiece-director |
+Render for review: `--until 24.96`. S3 runs ~2.9 s past the ~22 s guide so the ₹6,300 crore sentence stays whole.
