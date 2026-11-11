@@ -29,7 +29,7 @@ E.shot('PlantSection', ctx => {
   const FER = { x0: 128, x1: 300, top: 452, bot: 640, apex: 420, out: [214, 682] };
   const REA = { x0: 140, x1: 420, y0: 722, y1: 812, wx0: 166, wx1: 396, wy0: 738, wy1: 796 };
   const DIE = { x0: 126, x1: 166, y0: 848, y1: 912 };
-  const SY = [862, 874, 886, 898], ROT = [394, 886], ROTR = 30, GAU = [394, 984], GAUR = 34;
+  const SY = [862, 874, 886, 898], ROT = [394, 886], ROTR = 30, GAU = [394, 952], GAUR = 26;
   const BATH = { x0: 184, x1: 352, y0: 880, y1: 934 };
   const RISER = [[424, 886], [454, 886], [454, 322], [665, 322], [665, 384]];
   const S = { x0: 490, x1: 840, eave: 378, apex: 344, bot: 1160, ix0: 503, ix1: 827, floor: 1156, top: 404 };
@@ -60,7 +60,7 @@ E.shot('PlantSection', ctx => {
       cBack = cv('plant-hall'); cSteel = cv('plant-section'); cBrew = cv('fermenter-brew'); cChain = cv('pla-chain');
       cStrand = cv('pla-strands'); cPel = cv('pellet-line'); cSilo = cv('revenue-silo'); cGauge = cv('capacity-gauge'); cGhost = cv('third-ghost');
       logo = E.el(`<div class="abs" data-asset="company-mark" style="left:120px;top:318px;padding:6px 10px;border-radius:8px;background:${X.sugar};box-shadow:0 6px 20px rgba(${X.blackRGB},.5);opacity:0;transform-origin:0 50%"><img src="${E.asset('assets/logo-balrampur.png')}" style="display:block;width:184px;height:auto"></div>`);
-      pla = E.el(`<div class="abs" data-asset="pla-label" style="left:128px;top:986px;font-family:${ARC};font-weight:900;font-stretch:62%;font-size:200px;line-height:1;white-space:nowrap;color:${X.pink};text-shadow:0 0 34px rgba(${X.pinkRGB},.45)">${String(p.label).split('').map(c => `<span style="display:inline-block;opacity:0">${E.esc(c)}</span>`).join('')}</div>`);
+      pla = E.el(`<div class="abs" data-asset="pla-label" style="left:128px;top:1000px;font-family:${ARC};font-weight:900;font-stretch:62%;font-size:200px;line-height:1;white-space:nowrap;color:${X.pink};text-shadow:0 0 34px rgba(${X.pinkRGB},.45)">${String(p.label).split('').map(c => `<span style="display:inline-block;opacity:0">${E.esc(c)}</span>`).join('')}</div>`);
       const figEl = (a, v) => E.el(`<div class="abs" data-asset="${a}" style="left:0;top:0;font-family:${ARC};font-weight:800;font-stretch:62%;font-size:96px;line-height:1;white-space:nowrap;font-feature-settings:normal;font-variant-numeric:normal;transform-origin:0 0;color:${X.ink};opacity:0">${E.esc(String(v.display || E.figAny(v, 1)))}</div>`);
       f1 = figEl('fig-plastic-year', p.revenue); f2 = figEl('fig-sugar-year', p.base);
       root.append(cBack, cSilo, cSteel, cBrew, cChain, cStrand, cGauge, cPel, cGhost, logo, pla, f1, f2);

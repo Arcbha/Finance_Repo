@@ -98,9 +98,9 @@
       const hook = ws.length && ws[0].at < 4.2;
       const bed = ws.length && ws[0].at >= 4.1 && ws[0].at < 11.1, col = bed ? '#141A22' : C.type;
       const box = E.el(`<div style="position:absolute;left:0;right:0;bottom:46px;text-align:center;line-height:1.12;letter-spacing:-.02em"></div>`);
-      const spans = ws.map(w => {
+      const spans = ws.map((w, j) => {
         const k = !!w.k;
-        const s = E.el(`<span style="display:inline-block;position:relative;white-space:pre;margin:0 ${k ? 6 : 0}px;font-family:${k ? "'Instrument Serif',serif" : 'Inter,sans-serif'};font-style:${k ? 'italic' : 'normal'};font-weight:${k ? 400 : 600};font-size:${k ? 66 : 50}px;color:${col}">${E.esc(w.t)}${w.sp ? ' ' : ''}</span>`);
+        const s = E.el(`<span style="display:inline-block;position:relative;white-space:pre;margin:0 ${k ? 6 : 0}px;font-family:${k ? "'Instrument Serif',serif" : 'Inter,sans-serif'};font-style:${k ? 'italic' : 'normal'};font-weight:${k ? 400 : 600};font-size:${k ? 66 : 50}px;color:${col}">${E.esc(w.t)}${w.sp || j < ws.length - 1 ? ' ' : ''}</span>`);   // a cue that spans a clause keeps its space ("makes. At")
         if (k) { const bar = E.el(`<i style="position:absolute;left:2px;right:10px;bottom:4px;height:9px;border-radius:5px;transform-origin:0 50%;z-index:-1"></i>`); s.appendChild(bar); s._bar = bar;
           bar.style.background = (w.at >= 8.4 && w.at < 11.1) ? C.counter : C.accent }
         box.appendChild(s); return s;
@@ -108,7 +108,8 @@
       el.appendChild(box);
       // a figure the shot already shows is dropped from the line; the words after it wait and land together with the
       // next spoken word, so no preposition ever stands alone ("in" -> "in a")
-      const owned = j => /\d/.test(ws[j].t) && ws[j].at > 5.2 && ws[j].at < 11.1;
+      const owned0 = j => /\d/.test(ws[j].t) && ((ws[j].at > 5.2 && ws[j].at < 11.1) || (ws[j].at > 19.9 && ws[j].at < 24.3));
+      const owned = j => owned0(j) || (j > 0 && /^Cr\b/.test(ws[j].t) && ws[j].at > 19.9 && ws[j].at < 24.3 && owned0(j - 1)) || (j === 0 && /^Cr\b/.test(ws[j].t) && ws[j].at > 19.9 && ws[j].at < 24.3);   // the silo shows "₹2,000 Cr" whole: the unit goes too   // the vessel / the silo owns its figures (V10)
       const hid = ws.findIndex((w, j) => owned(j));
       const held = j => (hid >= 0 && j === hid + 1 && ws[j + 1]) ? ws[j + 1].at : ws[j].at;
       return (t, o) => {

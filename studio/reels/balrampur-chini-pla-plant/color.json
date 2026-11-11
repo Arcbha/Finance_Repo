@@ -38,5 +38,27 @@
    "counter_text_on_ground": "~6.5:1",
    "pink_on_ground": "~3.3:1 (graphic only)"
   }
+ },
+ "setpiece": {
+  "ground": [
+   "#141A22",
+   "#080403"
+  ],
+  "ground_name": "cold steel plant hall at night: the explainer's ink becomes the room, the molasses black point holds the floor",
+  "steel": "#3A4D5E",
+  "steel_cold": "#6F8FA8",
+  "steel_lit": "#DDE9F0",
+  "hairline": "#8CA7BA",
+  "sugar": "#F7EFE3",
+  "plastic": "#FF3D8B",
+  "type_on_fill": "#141A22",
+  "accent_role": "#FF3D8B = the plastic only: the cold bead, the PLA chain, the strands, the pellets, the pink layer of the silo, PLA (fat display)",
+  "counter_role": "slate #6F8FA8 = the plant's steel while it is cold; the lights sweep it to #DDE9F0 on 'At full capacity'",
+  "contrast": {
+   "ink_on_sugar": "~16:1",
+   "ink_on_pink": "~5:1",
+   "sugar_type_on_room": "~15:1"
+  },
+  "note": "setpiece-director 2026-11-11: every value is an existing colorist token (explainer.type/ink_secondary/counter/hairline/ground, type, accent, ground[2])"
  }
 }

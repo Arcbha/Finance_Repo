@@ -121,8 +121,12 @@ E.shot('PrintBed', ctx => {
 
       // ---- the turn: a light line splits the molasses world along the nozzle line, the bed opens out of it
       const fl = quick(E.P(t, T, T + 0.07)), open = glide(E.P(t, T + 0.03, T + 0.31)), close = wipe(E.P(t, NX - 0.06, NX + 0.22));
-      const k = open * (1 - close), top = LINE_Y * (1 - k), bot = (1920 - LINE_Y) * (1 - k);
-      root.style.clipPath = k >= 0.999 ? 'none' : `inset(${top - 260 * k}px -200px ${bot - 260 * k}px -200px)`   // critic v2-1: no dark sliver at the edge as it opens;
+      const k = open, top = LINE_Y * (1 - k), bot = (1920 - LINE_Y) * (1 - k);
+      root.style.clipPath = close > 0 ? 'inset(0px)' : k >= 0.999 ? 'none' : `inset(${top - 260 * k}px -200px ${bot - 260 * k}px -200px)`   // critic v2-1: no dark sliver at the edge as it opens;
+      // exit (setpiece-director, S3 entry): the bed tips edge-on about the nozzle line (top view -> side section), into the line
+      root.style.transformOrigin = `540px ${LINE_Y}px`;
+      root.style.transform = close > 0 ? `perspective(1500px) rotateX(${89 * close}deg)` : 'none';
+      root.style.opacity = 1 - E.P(t, NX + 0.14, NX + 0.22);
       const flA = (t >= T ? 1 : 0) * (1 - glide(E.P(t, T + 0.18, T + 0.34))) + E.P(t, NX - 0.06, NX - 0.02) * (1 - E.P(t, NX + 0.16, NX + 0.22));
       E.css(flash, { transform: `scaleX(${t < NX - 0.1 ? fl : 1})`, opacity: Math.min(1, flA) });
 

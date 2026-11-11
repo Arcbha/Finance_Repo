@@ -32,7 +32,9 @@
     "caption-glaze",
     "fabrication-printbed",
     "nozzle-line-split",
-    "z-rail-spine"
+    "z-rail-spine",
+    "revenue-silo-cutaway",
+    "bed-tip-edge-on"
    ],
    "broll_kinds": [
     "full"
@@ -40,6 +42,7 @@
    "local_shots": [
     "MeltHook",
     "PlantBeat",
+    "PlantSection",
     "PrintBed"
    ]
   },
@@ -90,8 +93,12 @@
    ]
   },
   "setpiece-director": {
-   "industry_device": [],
-   "set_piece": []
+   "industry_device": [
+    "an orthographic night cutaway"
+   ],
+   "set_piece": [
+    "PlantSection"
+   ]
   }
  },
  "repeats": []

@@ -217,3 +217,44 @@ Differs from the hook on all 5 axes (dark→light flip, grains→machine, Unboun
 | S2 EXPLAINER | 4.16 → 11.17 s | 2 (end)–4 | "plastic. Its stock is up 52% in a year. But that plant isn't running yet." | explainer-director (PrintBed, fabrication) |
 | S3 INDUSTRY SET PIECE | 11.17 → 24.96 s | 5–8 | "It's a plastic called PLA, made from sugar the company already makes. At full capacity, the company expects about ₹2,000 crore a year, a third more than last year's ₹6,300 crore." | setpiece-director |
 Render for review: `--until 24.96`. S3 runs ~2.9 s past the ~22 s guide so the ₹6,300 crore sentence stays whole.
+
+---
+# Setpiece-director — S3 (11.17 → 24.96 s), 2026-11-11
+
+## S3 set-piece concepts
+1. **Built — PlantSection: the revenue silo cutaway.** Object: the integrated plant at Kumbhi in orthographic night section (own sugar feed → fermenter → reactor window with lactide rings opening into the PLA chain → strand die, water bath, pelletiser → pneumatic line → silo). Data: the silo IS the year: cream sugar = FY26 ₹6,300 Cr (figures:fy26_revenue_cr), pellets pile on top at full capacity until the pink layer = ₹2,000 Cr (figures:pla_revenue_full_cr), its height = cream × figures:pla_rev_vs_fy26_pct. Muted read: sugar goes in, plastic comes out, and the plastic stacks a third on top of the sugar business (the cream is ticked into thirds; its top third lifts onto the pink). From SETPIECES "never tried": a cutaway of the plant with the figure as its throughput.
+2. Molecular dive: zoom from the strand into a sucrose molecule that ferments into lactic acid, pairs into lactide rings and opens into a chain whose length counts to ₹2,000 Cr. Dropped: the money never becomes the molecule's own behaviour (chain length ≠ revenue), and a 13.8 s dive loses the ₹6,300 comparison. Kept as a detail (the reactor window).
+3. Cane-to-bag godown: a conveyor of 50 kg sugar sacks (₹6,300 Cr) and 25 kg PLA bags (₹2,000 Cr) stacked in a warehouse by a forklift. Dropped: two stacks side by side read as "a third OF", not "a third MORE", and a warehouse is any industry's object, not this one's.
+
+**Angle (S3):** a sugar mill can turn its own sugar into a plastic worth a third of its whole year. **Device:** the plant's silo is the year's revenue. **Why only here:** only an integrated mill feeds its own sugar into the PLA line next door, so one silo can hold both businesses.
+
+## S3 beats (estimated clock)
+| t | beat |
+|---|---|
+| 11.07–11.39 | PrintBed's exit (edited): the bed tips edge-on about the nozzle line (top view → side section), clipped to its rectangle |
+| 11.17–11.89 | the line drops to the floor slab (heavy-stop); steel focus-pulls in top-down at uneven offsets (0, .09, .21, .36, .5, .7, .78 s; 12 px → sharp) |
+| 11.61 "plastic" | one cold pink bead hangs at the strand die |
+| 12.13 "called" → P 12.59 · L 12.77 · A 12.95 | a lactide ring drifts into the reactor window; one ring opens into a chain link per spoken letter; PLA lands letter by letter (hero 200, Archivo 62 %) |
+| 13.50 "made" | the company's sugar runs along the feed pipe and pours into the fermenter (level rises) |
+| 14.15–15.85 | B-roll (general director's): real sugar pouring — a match on the drawn pour |
+| 15.85 "makes" | company mark (real logo, presentation 4 Nov 2026) lands on the feed; the broth starts to bubble |
+| 16.84 "At" | PLA exits (gather-exit); the lights sweep down the plant, slate → lit |
+| 17.03 "full" | the chain streams; four strands extrude through the bath (staggered 0/.05/.11/.14) |
+| 17.36 "capacity" | the pelletiser spins up; the gauge needle reaches the red line (impact-pop) |
+| 17.72–18.14 | pellets blown up the line, rain into the silo; the pink layer starts piling (mound under the inlet) |
+| 19.05 "expects" | the expected level draws as a dashed pink line |
+| 20.64 end of "crore" | the pile reaches it (line goes solid); ₹2,000 Cr lands in the pink (snap-land + focus pull) |
+| 21.79 "third" | the cream is ticked into thirds; its top third outlined |
+| 22.18 "more" | that third lifts onto the pink (heavy-stop): about the same height |
+| 22.83 "last" | a glint runs across the cream |
+| 24.22 end of "crore." | ₹6,300 Cr lands in the cream; read held, pellets keep raining; gather-exit into "But" |
+
+Captions (caption-glaze, shared file): "₹2,000 Cr" / "₹6,300 Cr" are hidden from the subtitle while the silo shows them (V10); a cue that spans a clause keeps its space ("makes. At").
+Assets (S3): plant-hall · plant-section · fermenter-brew · pla-chain · pla-strands · capacity-gauge · pellet-line · revenue-silo · third-ghost · company-mark · pla-label · fig-plastic-year · fig-sugar-year. Repeatable: the pink plastic (bead → chain → strands → pellets → layer).
+Words on screen ≤ 4 at once (PLA alone; then the two figures). Palette: color.json `setpiece` (existing tokens only).
+Research: PLA = lactic acid by fermentation of sugar → lactide → ring-opening polymerisation → pellets (USPTO 9777109; Polylactic Acid Technology, academia.edu); Balrampur's plant sits beside its Kumbhi sugar mill and processes lactic acid from in-house sugar (renewable-carbon.eu; imarcengineering.com; machinist.in, GIG Karasek lactic-acid distillation). Exact feedstock (juice/sugar/molasses) is unpublished: drawn as "the company's sugar".
+
+Learned from: x-2110086295242625024, ig-DfSrDF-Riau · rules: T23, T25, T29, T35, T47, T48, V10, PACING rule 3/7/10, TRANSITIONS lead-and-reactions · curves: easing-library
+- x-2110086295242625024 changed the payoff: its total splitting into share chips became a share LIFTED out of the total: the cream's top third is cut out and laid on the pink, so "a third more" is a physical comparison, not a label.
+- ig-DfSrDF-Riau changed how things land: every label and the plant's steel arrive by focus pull (12 px blur → sharp in ~0.2 s), and its front/behind layering became the depth here (far bracing, near columns in parallax, pellets inside a glass line).
+- Curves (labels): reveal = glide-settle, floor drop / strands / third lift = heavy-stop, figures + logo = snap-land, ticks / fill = quick-standard, chain links + gauge = impact-pop, exits = gather-exit, bed tip = whip-wipe (PrintBed's own close).

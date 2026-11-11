@@ -151,17 +151,9 @@
   },
   {
    "kind": "step",
-   "at": 16.84,
-   "amt": 0,
-   "lvl": 0,
-   "dur": 0,
-   "ease": 0.45
-  },
-  {
-   "kind": "step",
-   "at": 20.293,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "at": 18.268,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -169,17 +161,29 @@
   },
   {
    "kind": "step",
-   "at": 21.589,
-   "amt": 0,
-   "lvl": 0,
+   "at": 20.293,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
-   "ease": 0.45
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
+  },
+  {
+   "kind": "step",
+   "at": 21.609,
+   "amt": 0.045,
+   "lvl": 0.045,
+   "dur": 0,
+   "ease": 0.7,
+   "x": 478,
+   "y": 900
   },
   {
    "kind": "step",
    "at": 23.157,
-   "amt": 0.015,
-   "lvl": 0.015,
+   "amt": 0.045,
+   "lvl": 0.045,
    "dur": 0,
    "ease": 0.7,
    "x": 478,
@@ -290,31 +294,6 @@
   {
    "kind": "full",
    "at": [
-    14.15
-   ],
-   "out": 15.849,
-   "images": [
-    "assets/photo-sugarpour.jpg"
-   ],
-   "tone": "color",
-   "inEase": [
-    0.2,
-    0,
-    0,
-    1
-   ],
-   "outEase": [
-    0.5,
-    0,
-    0.8,
-    0.4
-   ],
-   "inDur": 0.27,
-   "outDur": 0.2
-  },
-  {
-   "kind": "full",
-   "at": [
     32.993
    ],
    "out": 33.947,
@@ -341,12 +320,14 @@
  "localShots": [
   "MeltHook",
   "PlantBeat",
+  "PlantSection",
   "PrintBed"
  ],
  "localFiles": [
   "MeltHook",
   "MolassesWorld",
   "PlantBeat",
+  "PlantSection",
   "PrintBed"
  ],
  "background": "molasses-deep",
@@ -380,6 +361,16 @@
    "id": "z-rail-spine",
    "kind": "shot",
    "what": "the A-roll spine as a printer's Z-rail: chapter chips are layers, the carriage is the host"
+  },
+  {
+   "id": "revenue-silo-cutaway",
+   "kind": "shot",
+   "what": "set piece: a night cutaway of the integrated mill whose silo is the year's revenue, pellets blown in on top of last year's sugar; the cream's top third lifts onto the pink"
+  },
+  {
+   "id": "bed-tip-edge-on",
+   "kind": "transition",
+   "what": "the previous world's plane tips edge-on into a line, and that line becomes the floor slab of a side section (top view -> section)"
   }
  ],
  "signature": "MeltHook",
@@ -526,24 +517,10 @@
    }
   },
   {
-   "type": "PlantBeat",
+   "type": "PlantSection",
    "in": null,
    "props": {
-    "heading": "PLA",
-    "tag": "MADE FROM SUGAR",
-    "aroll": true
-   },
-   "at": {
-    "in": 11.168,
-    "tag": 13.499
-   }
-  },
-  {
-   "type": "PlantBeat",
-   "in": null,
-   "props": {
-    "heading": "AT FULL CAPACITY",
-    "value": {
+    "revenue": {
      "value": 2000,
      "unit": "₹ crore a year",
      "display": "₹2,000 Cr",
@@ -553,22 +530,7 @@
       "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
      ]
     },
-    "tag": "COMPANY'S ESTIMATE",
-    "aroll": true,
-    "explain": true
-   },
-   "at": {
-    "in": 16.84,
-    "value": 20.293,
-    "tag": 20.693
-   }
-  },
-  {
-   "type": "PlantBeat",
-   "in": null,
-   "props": {
-    "heading": "LAST YEAR",
-    "value": {
+    "base": {
      "value": 6300,
      "unit": "₹ crore",
      "display": "₹6,300 Cr",
@@ -578,14 +540,39 @@
       "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
      ]
     },
-    "tag": "A THIRD MORE",
-    "aroll": true,
-    "explain": true
+    "share": {
+     "value": 31.7,
+     "unit": "%",
+     "display": "≈ a third",
+     "basis": "computed 2,000 / 6,300 = 31.7 % (31.9 % on revenue from ops 6,271); said as 'about a third more'",
+     "sources": [
+      "computed from figures:pla_revenue_full_cr (2 sources)",
+      "computed from figures:fy26_revenue_cr (2 sources)"
+     ]
+    },
+    "label": "PLA",
+    "kinetic": true,
+    "aroll": true
    },
    "at": {
-    "in": 21.589,
-    "value": 23.874,
-    "tag": 21.789
+    "in": 11.168,
+    "plastic": 11.607,
+    "called": 12.131,
+    "p": 12.589,
+    "l": 12.769,
+    "made": 13.499,
+    "from": 13.824,
+    "makes": 15.849,
+    "at": 16.84,
+    "full": 17.033,
+    "capacity": 17.358,
+    "expects": 19.052,
+    "figEnd": 20.637,
+    "year": 20.864,
+    "third": 21.789,
+    "more": 22.181,
+    "last": 22.831,
+    "baseEnd": 24.218
    }
   },
   {

@@ -84,6 +84,16 @@
    "id": "z-rail-spine",
    "kind": "shot",
    "what": "the A-roll spine as a printer's Z-rail: chapter chips are layers, the carriage is the host"
+  },
+  {
+   "id": "revenue-silo-cutaway",
+   "kind": "shot",
+   "what": "set piece: a night cutaway of the integrated mill whose silo is the year's revenue, pellets blown in on top of last year's sugar; the cream's top third lifts onto the pink"
+  },
+  {
+   "id": "bed-tip-edge-on",
+   "kind": "transition",
+   "what": "the previous world's plane tips edge-on into a line, and that line becomes the floor slab of a side section (top view -> section)"
   }
  ],
  "motionRef": [
@@ -98,29 +108,6 @@
   }
  ],
  "broll": [
-  {
-   "kind": "full",
-   "at": "word:sugar#2",
-   "out": "word:makes",
-   "images": [
-    "assets/photo-sugarpour.jpg"
-   ],
-   "tone": "color",
-   "inEase": [
-    0.2,
-    0,
-    0,
-    1
-   ],
-   "inDur": 0.27,
-   "outEase": [
-    0.5,
-    0,
-    0.8,
-    0.4
-   ],
-   "outDur": 0.2
-  },
   {
    "kind": "full",
    "at": "word:So",
@@ -216,7 +203,7 @@
    },
    "anchors": {
     "in": "word:It's",
-    "plastic": "word:plastic#2",
+    "plastic": "word:plastic",
     "called": "word:called",
     "p": "word:P",
     "l": "word:L",
@@ -227,12 +214,12 @@
     "full": "word:full",
     "capacity": "word:capacity",
     "expects": "word:expects",
-    "figEnd": "end:crore#2",
-    "year": "word:year#2",
+    "figEnd": "end:crore",
+    "year": "word:year",
     "third": "word:third",
     "more": "word:more",
     "last": "word:last",
-    "baseEnd": "end:crore#3"
+    "baseEnd": "end:crore#2"
    }
   },
   {
@@ -325,5 +312,18 @@
    "motion: gravity pour and melt become toolpath draw-on with trapezoid head travel, layer stacking and bed-slinger travel"
   ],
   "motivation": "The script's own transformation: a sugar mill turns its sugar into plastic. The hook is the sugar; on the word \"plastic\" the story moves into the plastic's world, a 3D-printer bed (PLA is the plastic in printer filament), and the plastic prints the rest of the story: the stock's line and the plant that isn't running yet."
+ },
+ "setpiece": {
+  "shot": "PlantSection",
+  "industry": "integrated sugar mill + PLA bioplastic (cane sugar -> fermentation to lactic acid -> lactide -> ring-opening polymerisation -> strand pelletiser -> silo)",
+  "device": "an orthographic night cutaway of the integrated plant whose silo is the year: the company's own sugar ferments, lactide rings open into the PLA chain one link per spoken letter, strands are chopped into pellets that are blown into the silo and pile on top of last year's cream sugar until the pink layer is the plant's full-capacity revenue; the cream is ticked into thirds and its top third lifts onto the pink",
+  "data": {
+   "pink layer (lands on 'crore', 20.64 s)": "figures:pla_revenue_full_cr",
+   "cream base (lands on 'crore.', 24.22 s)": "figures:fy26_revenue_cr",
+   "pink height / cream height": "figures:pla_rev_vs_fy26_pct"
+  },
+  "why_only_this_industry": "only an integrated sugar mill can feed its own sugar straight into a PLA line next door (Kumbhi): sugar becomes plastic through fermentation and lactide ring-opening, so the same silo can hold the old business (crystal sugar) and the new one (PLA pellets) and the viewer sees one stacked on the other",
+  "entry": "PrintBed's last 0.3 s: the print bed tips edge-on about the nozzle line (top view -> side section); the line drops 285 px with heavy-stop to become the floor slab, the steel of the section focus-pulls in behind it top-down at uneven offsets",
+  "exit": "closes on the readout: both years in the silo, pellets still raining, rotor spinning; gather-exit blur/scale (0.36 s) into the next beat on 'But'"
  }
 }
