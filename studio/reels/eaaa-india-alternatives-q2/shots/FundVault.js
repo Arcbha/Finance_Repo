@@ -40,7 +40,12 @@ E.shot('FundVault', ctx => {
   const tMoney = at.money, tFees = at.fees, tRaise = at.raises, tBig = at.big, tInv = at.investors, tPuts = at.puts;
   const tLoan = at.loans, tOff = at.offices, tToll = at.toll, tRoads = at.roads, tAnd = at.and, tCharge = at.charges;
   const tEvery = at.every, tYear = at.year, tEnd = at.end;
-  const CLICKS = [tEvery, tYear, tYear + 0.5, tYear + 0.93, tYear + 1.31].filter(c => c < N + 0.4);   // once a "year", uneven
+  // fix loop 1 (pacer): the fee meter clicks once a "year" on an accelerating, uneven grid INTO the hero — Y1 on "charges",
+  // Y2 +0.15, Y3 +0.65 — then the readout lands on "every" (its own hit), one clean hold to ~22.9 while the ratchet keeps
+  // creeping toward the next tooth, then the flows reverse (the assets pay back) and Y4 clicks: energy builds, then releases.
+  const tRev = tEvery + 0.72;                                       // ≈ 22.9: the flow-home reversal, after the hold
+  const CLICKS = [tCharge, tCharge + 0.151, tCharge + 0.651, tRev + 0.4].filter(c => c < N + 0.4);
+  const tGate = tPuts + 0.255;                                      // "it": the vault's outlet manifold unlocks (pacer 18.10)
 
   // ---- figures (never typed)
   const rs = v => '₹' + Math.round(v).toLocaleString('en-IN');
@@ -57,38 +62,38 @@ E.shot('FundVault', ctx => {
   const SLOT = { x: 435, y: 400 };
   const IN = [260, 610], PW = 46, VIN_Y = 250, IN_TOP = -90;        // investor downcomers, their valves
   const DROP = [{ x: 225, y1: 1004 }, { x: 475, y1: 1000 }, { x: 720, y1: 1040 }], VD_Y = 940, D_TOP = 860;
-  const FEE = { x: 835, wy: 470, wr: 36, spout: 600, top: 520, bot: 868, coinH: 15 };
+  // the fee side (fix loop 1): a big ratchet with a year hub (Y1…Y4), a pushrod to the spout's gate, a short chute and the
+  // manager's own strongbox, its door stamped EAAA: each yearly click lets one coin out of the investors' pool into EAAA
+  const FEE = { x: 838, wy: 470, wr: 48, spout: 668, top: 650, bot: 762 };
+  const BOX = { x0: 790, x1: 886, y0: 762, y1: 884, cx: 838, cy: 824, r: 44 };
   const FLOOR = 1226;
 
   // ---- flows: rates → belt offsets, integrated once (pure functions of t afterwards)
   const callPulse = t => bell(t, tLoan - 0.12, 0.62) + bell(t, tOff - 0.12, 0.62) + bell(t, tToll - 0.12, 0.62);
   const rInL = t => P(t, tRaise, tRaise + 0.14) * (1 - P(t, tInv + 0.25, tInv + 0.6)) + 0.85 * callPulse(t);
   const rInR = t => P(t, tBig, tBig + 0.14) * (1 - P(t, tInv + 0.25, tInv + 0.6)) + 0.85 * callPulse(t);
-  const REV = [tAnd, tAnd + 0.31, tAnd + 0.14];                      // the assets start paying back, uneven (loan, office, toll)
+  const REV = [tRev, tRev + 0.31, tRev + 0.14];                      // the assets start paying back, uneven (loan, office, toll)
   const OPEN = [tLoan, tOff, tToll];
   const rDrop = i => t => 1.0 * P(t, OPEN[i], OPEN[i] + 0.12) * (1 - P(t, REV[i] - 0.2, REV[i])) - 0.72 * P(t, REV[i], REV[i] + 0.25);
-  const rCount = t => {                                             // the readout's rate: coins entering + the meter settling
-    if (t >= tEvery) return 0;
-    const r = 0.55 * (rInL(t - 0.3) + rInR(t - 0.3)) + 0.16 * P(t, tRaise + 0.3, tRaise + 0.5);
-    return r * (1 - P(t, tEvery - 0.5, tEvery)) ** 2;
-  };
   const DT = 1 / 240, T_A = T - 0.1, NS = Math.ceil((N + 0.8 - T_A) / DT) + 2;
   const table = (rate, sp) => { const o = new Float32Array(NS); for (let i = 1; i < NS; i++) o[i] = o[i - 1] + rate(T_A + i * DT) * sp * DT; return o };
   const look = (tb, t) => { const x = Math.max(0, Math.min(NS - 1.001, (t - T_A) / DT)), i = Math.floor(x); return tb[i] + (tb[i + 1] - tb[i]) * (x - i) };
-  const BL = table(rInL, 640), BR = table(rInR, 640), BD = [0, 1, 2].map(i => table(rDrop(i), 560)), KC = table(rCount, 1);
-  const kTot = look(KC, tEvery);
-  const K = t => Math.min(1, look(KC, t) / kTot);
+  const BL = table(rInL, 640), BR = table(rInR, 640), BD = [0, 1, 2].map(i => table(rDrop(i), 560));
+  // the readout (fee-paying money) as the steps happen: half as the commitments are called in, a tenth with each asset funded,
+  // the last fifth accelerating through the fee clicks and stopping dead on "every" (it never sits finished before its word)
+  const K = t => t >= tEvery ? 1 : Math.min(1, 0.5 * edge(P(t, tRaise + 0.25, tInv + 0.55))
+    + 0.1 * OPEN.reduce((s, o) => s + heavy(P(t, o + 0.05, o + 0.47)), 0) + 0.2 * P(t, tToll + 0.5, tEvery) ** 2.6);
   const peak = tb => { const o = new Float32Array(NS); for (let i = 1; i < NS; i++) o[i] = Math.max(o[i - 1], tb[i]); return o };
   const BDmax = BD.map(peak);
   // pool level: the money in the vault rises as it is raised, dips as it is deployed, refills as the assets pay back
   const LV = t => 612 - 66 * edge(P(t, tRaise + 0.55, tInv + 0.6)) - 12 * (bell(t, tLoan, 0.9) + bell(t, tOff, 0.9) + bell(t, tToll, 0.9))
-    + 22 * edge(P(t, tPuts + 0.2, tToll + 0.9)) - 16 * edge(P(t, tAnd + 0.3, tEvery + 0.4)) + 1.5 * CLICKS.filter(c => t > c + 0.05).length;
+    - 7 * bell(t, tGate, 0.5) + 22 * edge(P(t, tPuts + 0.2, tToll + 0.9)) - 16 * edge(P(t, tRev + 0.1, tRev + 0.8)) + 1.5 * CLICKS.filter(c => t > c + 0.05).length;
   // asset arrival (first coin in) and fill progress
   const arrive = DROP.map((d, i) => OPEN[i] + (d.y1 - VD_Y) / 560 + 0.03);
   const fill = (i, t) => edge(P(t, arrive[i], arrive[i] + [1.0, 0.95, 0.6][i]));
 
   // ---- camera: out of the coin, pulling back through the vault (zoom only ever decreases)
-  const TAU = 0.7;
+  const TAU = 0.42;                                                 // fix loop 1: out of the coin fast, so the meter is whole in frame by ~14.3 s
   const R7 = 40, CW0 = { x: 435, y: 478 };                          // my ₹7 coin (world), just under the slot
   let cm = null;                                                    // {z0, Sp, rot0} fixed at the match frame
   const SMAX = 34;                                                  // how far into S2's coin the dive goes
@@ -262,6 +267,9 @@ E.shot('FundVault', ctx => {
     const lit = P(t, tRaise, tRaise + 0.3), v = VAL * K(t), landK = P(t, tEvery, tEvery + 0.25), glow = Math.exp(-Math.max(0, t - tEvery) / 0.5) * (t >= tEvery ? 1 : 0);
     const vel = VAL * (K(t + 0.01) - K(t - 0.01)) / 0.02;
     // plate
+    // the landing is an impact: the plate thumps (≈ +5 %) about its centre as the wheels stop dead
+    const thump = 1 + 0.05 * bell(t, tEvery - 0.02, 0.26), pcx = (M.x0 + M.x1) / 2, pcy = (M.y0 + M.y1) / 2;
+    g.save(); g.translate(pcx, pcy); g.scale(thump, thump); g.translate(-pcx, -pcy);
     const pg = g.createLinearGradient(0, M.y0 - 8, 0, M.y1 + 8); pg.addColorStop(0, mix(C.accent, C.ink, 0.35)); pg.addColorStop(0.15, mix(C.accent, '#FFFFFF', 0.2)); pg.addColorStop(0.5, MID); pg.addColorStop(1, LO);
     g.fillStyle = pg; g.beginPath(); g.roundRect(M.x0 - 8, M.y0 - 8, M.x1 - M.x0 + 16, M.y1 - M.y0 + 16, 14); g.fill();
     g.fillStyle = C.g2; g.beginPath(); g.roundRect(M.x0 + 6, M.y0 + 6, M.x1 - M.x0 - 12, M.y1 - M.y0 - 12, 8); g.fill();
@@ -272,7 +280,9 @@ E.shot('FundVault', ctx => {
     for (const it of DIG.items) {
       const cx = it.x + it.w / 2;
       if (it.kind === 'sym' || it.kind === 'comma' || it.kind === 'unit') {
-        g.fillStyle = dcol; g.globalAlpha = 0.1 + 0.9 * Math.max(lit, landK);
+        // the comma only once a thousands digit exists (no "₹0,0…" before the money is there)
+        const ca = it.kind === 'comma' ? P(v, 990, 1000) : 1;
+        g.fillStyle = dcol; g.globalAlpha = (0.1 + 0.9 * Math.max(lit, landK)) * ca;
         g.fillText(it.kind === 'sym' ? '₹' : it.kind === 'comma' ? ',' : UNIT, cx, cy + capOff + (it.kind === 'comma' ? 0.12 * DIG.fs : 0)); g.globalAlpha = 1;
         continue;
       }
@@ -284,6 +294,8 @@ E.shot('FundVault', ctx => {
       const q = v / 10 ** it.place, d = Math.floor(q) % 10;
       let pos = d;
       if (it.place === 0) pos = q % 10; else { const low = v % 10 ** it.place, c0 = 10 ** it.place - 1; if (low > c0) pos = d + (low - c0) }
+      // the stop: the low wheels overshoot a quarter-digit and settle (mechanical, ~0.15 s)
+      if (t >= tEvery && it.place <= 2) { const dt = t - tEvery; pos += 0.28 * Math.exp(-dt / 0.06) * Math.sin(dt * 45) }
       const speed = Math.abs(vel) / 10 ** it.place;                // digits per second on this wheel
       const blur = Math.min(1, Math.max(0, (speed - 9) / 25));
       const step = wh * 0.86;
@@ -291,6 +303,7 @@ E.shot('FundVault', ctx => {
       if (blur > 0) g.filter = `blur(${(blur * 7).toFixed(1)}px)`;
       for (let k = -1; k <= 1; k++) {
         const dd = ((Math.floor(pos) + k) % 10 + 10) % 10, yy = cy + (k - (pos - Math.floor(pos))) * step;
+        if (dd === 0 && v < 10 ** (it.place + 1) - 1) continue;      // a leading zero: the cell stays a blank drum
         g.globalAlpha = (1 - 0.65 * blur) * (0.1 + 0.9 * Math.max(lit, landK));
         g.fillText(String(dd), x0 + w / 2, yy + capOff);
       }
@@ -301,6 +314,7 @@ E.shot('FundVault', ctx => {
       g.strokeStyle = rgba(C.steel, 0.25); g.lineWidth = 2; g.strokeRect(x0, y0, w, wh);
     }
     g.restore();
+    g.restore();                                                    // the thump
     // landing: a gold bloom across the window and a sheen sweep, then a slow breathing glow (the hold stays alive)
     if (t >= tEvery) {
       g.save(); g.globalCompositeOperation = 'lighter';
@@ -437,53 +451,93 @@ E.shot('FundVault', ctx => {
     g.fillStyle = mg; g.fillRect(DROP[0].x - 40, V.y1 - 4, DROP[2].x - DROP[0].x + 80, 16);
   }
 
+  // the ratchet's phase in teeth: between clicks it creeps (the year passing, the pawl riding up the tooth), on each click
+  // it snaps the rest of the tooth; armed on "and", it never stops after the first click (the meter keeps ticking)
+  const PREV = CLICKS.map((k, i) => i ? CLICKS[i - 1] : tAnd);
+  const phase = t => {
+    let f = 0;
+    CLICKS.forEach((k, i) => { f += 0.22 * P(t, PREV[i] + 0.1, k) + 0.78 * pop(P(t, k, k + 0.1)) });
+    const last = CLICKS[CLICKS.length - 1];
+    return f + 0.22 * P(t, last + 0.1, last + 1.1);
+  };
+  const COIN_G = 4200, COIN_POP = 0.1;
+  const coinIn = CLICKS.map(k => k + COIN_POP + Math.sqrt(2 * (FEE.bot - FEE.spout) / COIN_G));   // when each coin drops into EAAA
   function drawFee(g, t, c) {
     setCam(g, c);
-    const on = P(t, tFees + 0.3, tFees + 0.5), act = P(t, tCharge - 0.05, tCharge + 0.2);
-    const done = CLICKS.filter(k => t >= k).length;
-    const kc = CLICKS.reduce((s, k) => s + pop(P(t, k, k + 0.12)), 0);
-    // the drive shaft from the odometer to the ratchet: it jolts on each click
-    const jolt = CLICKS.reduce((s, k) => s + (t >= k ? Math.exp(-(t - k) / 0.06) : 0), 0);
-    g.fillStyle = STEEL; g.fillRect(M.x1 + 8, 778, FEE.x - M.x1 - 8, 10); g.fillRect(FEE.x - 5, FEE.wy + FEE.wr - 4, 10, 784 - FEE.wy - FEE.wr + 4);
-    g.fillStyle = mix(C.g1, C.accent, 0.35 * jolt); g.beginPath(); g.arc(FEE.x, 783, 12, 0, 6.283); g.fill();
-    // the glass fee tube: one coin per year stacks up in it
-    const tg = g.createLinearGradient(FEE.x - 22, 0, FEE.x + 22, 0); tg.addColorStop(0, 'rgba(143,160,196,.22)'); tg.addColorStop(0.3, 'rgba(238,241,248,.1)'); tg.addColorStop(1, 'rgba(143,160,196,.18)');
-    g.fillStyle = C.g2; g.fillRect(FEE.x - 22, FEE.top, 44, FEE.bot - FEE.top);
-    for (let i = 0; i < done; i++) {
-      const k = CLICKS[i], tf = k + 0.16, yTarget = FEE.bot - FEE.coinH * (i + 0.5) - 2;
-      if (t < tf) continue;                                         // still popping out of the spout
-      const fallD = yTarget - FEE.spout, tfall = Math.sqrt(2 * fallD / 2600);
-      const y = t < tf + tfall ? FEE.spout + 0.5 * 2600 * (t - tf) ** 2 : yTarget - 4 * Math.exp(-(t - tf - tfall) / 0.05) * Math.sin((t - tf - tfall) * 40);
-      g.fillStyle = LO; g.beginPath(); g.ellipse(FEE.x, y + 3, 17, 6, 0, 0, 6.283); g.fill();
-      g.fillStyle = C.accent; g.beginPath(); g.ellipse(FEE.x, y, 17, 6, 0, 0, 6.283); g.fill();
-      g.fillStyle = HI; g.beginPath(); g.ellipse(FEE.x - 5, y - 2, 6, 2, 0, 0, 6.283); g.fill();
-    }
-    g.fillStyle = tg; g.fillRect(FEE.x - 22, FEE.top, 44, FEE.bot - FEE.top);
-    g.strokeStyle = rgba(C.steel, 0.55); g.lineWidth = 2; g.strokeRect(FEE.x - 22, FEE.top, 44, FEE.bot - FEE.top);
-    g.fillStyle = STEEL; g.fillRect(FEE.x - 28, FEE.bot, 56, 12);
-    // the spout from the pool through the vault's flank, with its gate
-    g.fillStyle = STEEL_LO; g.fillRect(V.x1 - 4, FEE.spout - 14, FEE.x - 22 - V.x1 + 6, 28);
-    g.fillStyle = C.g2; g.fillRect(V.x1 - 4, FEE.spout - 8, FEE.x - 22 - V.x1 + 6, 16);
-    // a coin popping out of the pool on each click
-    for (const k of CLICKS) {
-      if (t < k || t > k + 0.17) continue;
-      const q = pop(P(t, k, k + 0.16)); chip(g, lerp(V.x1 - 20, FEE.x, q), FEE.spout - 2, 12, 1.2 + q * 2);
-    }
-    // the ratchet: twelve teeth, one per click; the pawl lifts and drops
-    const ang = -kc * 6.283 / 12 + 0.02 * Math.sin(t * 3) * (1 - act);
+    const on = P(t, tFees + 0.3, tFees + 0.5), arm = P(t, tAnd - 0.05, tAnd + 0.15);
+    const done = CLICKS.filter(k => t >= k).length, ph = phase(t), creep = ph - Math.floor(ph + 1e-6);
+    const last = CLICKS.filter(k => t >= k).pop() ?? -9, hit = t >= last ? Math.exp(-(t - last) / 0.1) : 0;
+    const gate = CLICKS.reduce((s, k) => s + bell(t, k - 0.01, 0.2), 0);
+    // pushrod: from the ratchet down to the spout's gate; each click yanks it up and the gate with it
+    const rx = FEE.x - 26, gl = 24 * Math.min(1, gate), gTop = FEE.spout - 18 - gl;
+    g.fillStyle = STEEL; g.fillRect(rx - 4, FEE.wy, 8, gTop - FEE.wy);
+    g.fillStyle = STEEL_HI; g.fillRect(rx - 4, FEE.wy, 2, gTop - FEE.wy);
+    // the spout from the pool through the vault's flank into the chute, its gate lifting on each click
+    g.fillStyle = STEEL_LO; g.fillRect(V.x1 - 4, FEE.spout - 16, FEE.x - 20 - V.x1 + 6, 32);
+    g.fillStyle = C.g2; g.fillRect(V.x1 - 4, FEE.spout - 9, FEE.x - 20 - V.x1 + 6, 18);
+    g.fillStyle = mix(STEEL, C.accent, 0.5 * Math.min(1, gate)); g.fillRect(rx - 6, gTop, 12, 36);
+    // the glass chute
+    const tg = g.createLinearGradient(FEE.x - 20, 0, FEE.x + 20, 0); tg.addColorStop(0, 'rgba(143,160,196,.24)'); tg.addColorStop(0.3, 'rgba(238,241,248,.12)'); tg.addColorStop(1, 'rgba(143,160,196,.2)');
+    g.fillStyle = C.g2; g.fillRect(FEE.x - 20, FEE.top, 40, FEE.bot - FEE.top);
+    // the year's coin: out of the pool along the spout, then down the chute into EAAA's box
+    CLICKS.forEach((k, i) => {
+      if (t < k || t > coinIn[i] + 0.02) return;
+      if (t < k + COIN_POP) { const q = line(P(t, k, k + COIN_POP)); chip(g, lerp(V.x1 - 24, FEE.x, q), FEE.spout, 13, 1.2 + q * 3); return }
+      const dt = t - k - COIN_POP, y = Math.min(FEE.bot - 4, FEE.spout + 0.5 * COIN_G * dt * dt);
+      chip(g, FEE.x, y, 13, 2.2 + dt * 20);
+    });
+    g.fillStyle = tg; g.fillRect(FEE.x - 20, FEE.top, 40, FEE.bot - FEE.top);
+    g.strokeStyle = rgba(C.steel, 0.55); g.lineWidth = 2; g.strokeRect(FEE.x - 20, FEE.top, 40, FEE.bot - FEE.top);
+    // EAAA's strongbox: the manager's own vault, door stamped EAAA; every coin that drops in brightens the stamp
+    const got = coinIn.filter(x => t >= x).length, lastIn = coinIn.filter(x => t >= x).pop() ?? -9;
+    const flash = t >= lastIn ? Math.exp(-(t - lastIn) / 0.16) : 0, jolt = 3 * flash;
+    g.save(); g.translate(0, jolt);
+    const cs = g.createRadialGradient(BOX.cx, BOX.y1 + 4, 10, BOX.cx, BOX.y1 + 4, 120); cs.addColorStop(0, 'rgba(4,6,15,.7)'); cs.addColorStop(1, 'rgba(4,6,15,0)');
+    g.fillStyle = cs; g.fillRect(BOX.x0 - 60, BOX.y1 - 30, BOX.x1 - BOX.x0 + 120, 80);
+    const bb = g.createLinearGradient(BOX.x0, BOX.y0, BOX.x1, BOX.y1); bb.addColorStop(0, mix(C.g0, C.steel, 0.5)); bb.addColorStop(0.5, mix(C.g0, C.steel, 0.28)); bb.addColorStop(1, mix(C.g2, C.steel, 0.14));
+    g.fillStyle = bb; g.beginPath(); g.roundRect(BOX.x0, BOX.y0, BOX.x1 - BOX.x0, BOX.y1 - BOX.y0, 12); g.fill();
+    g.strokeStyle = rgba(C.type, 0.25); g.lineWidth = 2; g.beginPath(); g.moveTo(BOX.x0 + 3, BOX.y1 - 14); g.lineTo(BOX.x0 + 3, BOX.y0 + 12); g.arcTo(BOX.x0 + 3, BOX.y0 + 3, BOX.x0 + 14, BOX.y0 + 3, 10); g.lineTo(BOX.x1 - 14, BOX.y0 + 3); g.stroke();
+    for (const [x, y] of [[BOX.x0 + 10, BOX.y0 + 10], [BOX.x1 - 10, BOX.y0 + 10], [BOX.x0 + 10, BOX.y1 - 10], [BOX.x1 - 10, BOX.y1 - 10]]) { g.fillStyle = mix(C.g0, C.steel, 0.75); g.beginPath(); g.arc(x, y, 3.5, 0, 6.283); g.fill() }
+    // the slot the coins drop through (lit as each lands)
+    g.fillStyle = C.g2; g.fillRect(BOX.cx - 22, BOX.y0 - 2, 44, 7);
+    if (flash > 0.01) { g.fillStyle = rgba(C.accent, 0.9 * flash); g.fillRect(BOX.cx - 20, BOX.y0 - 1, 40, 4) }
+    // the round door: bevelled ring, hinge on the left
+    g.fillStyle = STEEL_LO; g.fillRect(BOX.x0 + 1, BOX.cy - 22, 8, 12); g.fillRect(BOX.x0 + 1, BOX.cy + 10, 8, 12);
+    const dg = g.createRadialGradient(BOX.cx - 14, BOX.cy - 16, 4, BOX.cx, BOX.cy, BOX.r); dg.addColorStop(0, mix(C.g0, C.steel, 0.62)); dg.addColorStop(1, mix(C.g1, C.steel, 0.22));
+    g.fillStyle = dg; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r, 0, 6.283); g.fill();
+    g.strokeStyle = 'rgba(4,6,15,.65)'; g.lineWidth = 3; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r, 0, 6.283); g.stroke();
+    g.strokeStyle = rgba(C.type, 0.2); g.lineWidth = 1.5; g.beginPath(); g.arc(BOX.cx, BOX.cy, BOX.r - 5, 0, 6.283); g.stroke();
+    const gold = Math.min(1, 0.3 * on + 0.7 * Math.min(1, got / 3)), stamp = mix(mix(C.g1, C.steel, 0.55), C.accent, Math.min(1, gold + 0.35 * flash));
+    if (flash > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; const fg = g.createRadialGradient(BOX.cx, BOX.cy, 4, BOX.cx, BOX.cy, 90); fg.addColorStop(0, rgba(C.accent, 0.4 * flash)); fg.addColorStop(1, rgba(C.accent, 0)); g.fillStyle = fg; g.fillRect(BOX.cx - 90, BOX.cy - 90, 180, 180); g.restore() }
+    txt(g, 'EAAA', BOX.cx + 1, BOX.cy + 2, { font: `800 44px ${AR}`, stretch: 'condensed', w: 76, fill: 'rgba(4,6,15,.6)' });
+    txt(g, 'EAAA', BOX.cx, BOX.cy, { font: `800 44px ${AR}`, stretch: 'condensed', w: 76, fill: stamp });
+    g.restore();
+    // the ratchet: twelve teeth, one per year; the pawl rides up a tooth as the year passes and drops on the click
+    const ang = -ph * 6.283 / 12 + 0.015 * Math.sin(t * 3) * (1 - arm);
     g.save(); g.translate(FEE.x, FEE.wy);
-    const hl = g.createRadialGradient(0, 0, 0, 0, 0, 80); hl.addColorStop(0, rgba(C.accent, 0.22 * act + 0.08 * on)); hl.addColorStop(1, rgba(C.accent, 0));
-    g.fillStyle = hl; g.beginPath(); g.arc(0, 0, 80, 0, 6.283); g.fill();
+    const hl = g.createRadialGradient(0, 0, 0, 0, 0, 96); hl.addColorStop(0, rgba(C.accent, 0.14 * on + 0.16 * arm + 0.3 * hit)); hl.addColorStop(1, rgba(C.accent, 0));
+    g.fillStyle = hl; g.beginPath(); g.arc(0, 0, 96, 0, 6.283); g.fill();
     g.rotate(ang);
-    g.fillStyle = STEEL; g.beginPath();
-    for (let i = 0; i < 12; i++) { const a0 = i / 12 * 6.283, a1 = (i + 0.7) / 12 * 6.283; g.lineTo(Math.cos(a0) * FEE.wr * 0.78, Math.sin(a0) * FEE.wr * 0.78); g.lineTo(Math.cos(a1) * FEE.wr, Math.sin(a1) * FEE.wr) }
+    const wg = g.createLinearGradient(-FEE.wr, -FEE.wr, FEE.wr, FEE.wr); wg.addColorStop(0, STEEL_HI); wg.addColorStop(1, STEEL_LO);
+    g.fillStyle = wg; g.beginPath();
+    for (let i = 0; i < 12; i++) { const a0 = i / 12 * 6.283, a1 = (i + 0.7) / 12 * 6.283; g.lineTo(Math.cos(a0) * FEE.wr * 0.8, Math.sin(a0) * FEE.wr * 0.8); g.lineTo(Math.cos(a1) * FEE.wr, Math.sin(a1) * FEE.wr) }
     g.closePath(); g.fill();
-    g.fillStyle = STEEL_LO; g.beginPath(); g.arc(0, 0, FEE.wr * 0.5, 0, 6.283); g.fill();
     g.rotate(-ang);
-    g.fillStyle = mix(C.g1, C.accent, Math.max(0.15 * on, act * (0.6 + 0.4 * Math.exp(-((t - (CLICKS.filter(k => t >= k).pop() || -9))) / 0.12)))); g.beginPath(); g.arc(0, 0, 9, 0, 6.283); g.fill();
-    const lift = CLICKS.reduce((s, k) => s + bell(t, k - 0.02, 0.14), 0);
-    g.strokeStyle = STEEL_HI; g.lineWidth = 6; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(30, -50); g.lineTo(6 + 6 * lift, -FEE.wr - 2 - 10 * lift); g.stroke();
+    // the year hub: Y1 → Y2 → Y3 → Y4, rolled in from below on each click (blank until the first year is charged)
+    g.fillStyle = C.g2; g.beginPath(); g.arc(0, 0, 31, 0, 6.283); g.fill();
+    g.strokeStyle = mix(C.g1, C.accent, 0.3 + 0.7 * Math.max(arm * 0.4, hit)); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 31, 0, 6.283); g.stroke();
+    g.save(); g.beginPath(); g.arc(0, 0, 29, 0, 6.283); g.clip();
+    const roll = done ? land(P(t, last, last + 0.12)) : 0;
+    for (const [n, yy] of [[done - 1, -42 * roll], [done, 42 * (1 - roll)]]) {
+      if (n < 1) continue;
+      txt(g, 'Y' + n, 0, yy, { font: `800 42px ${AR}`, stretch: 'condensed', fill: mix(C.type, C.accent, 0.55 + 0.45 * hit) });
+    }
+    g.restore();
+    // the pawl: pivot up and right, its tip on the wheel's top; lift = the creep, snapping down on each click
+    const lift = 11 * creep * arm + 4 * hit * Math.sin((t - last) * 50) * (t >= last ? 1 : 0);
+    g.strokeStyle = STEEL_HI; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(30, -FEE.wr - 22); g.lineTo(4, -FEE.wr + 6 - lift); g.stroke();
+    g.fillStyle = STEEL_LO; g.beginPath(); g.arc(30, -FEE.wr - 22, 6, 0, 6.283); g.fill();
     g.restore();
   }
 

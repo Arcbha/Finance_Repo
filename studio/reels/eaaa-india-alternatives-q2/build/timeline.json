@@ -328,6 +328,11 @@
    "id": "coin-dive-match",
    "kind": "transition",
    "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
+  },
+  {
+   "id": "rupee-coin-eclipse",
+   "kind": "shot",
+   "what": "a pierced rupee-coin puppet eclipses the lamp on its way to the cloth: the flame gutters twice, then the ₹ shows in lamplight through the leather"
   }
  ],
  "signature": "ShadowShow",
@@ -356,12 +361,12 @@
    },
    "at": {
     "in": 0.0,
-    "name": 0.35,
+    "name": 0.2,
     "alt": 1.007,
     "declared": 1.863,
     "figure": 2.633,
     "figEnd": 3.745,
-    "stake": 3.808,
+    "stake": 3.648,
     "stakeEnd": 4.327
    }
   },

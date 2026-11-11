@@ -41,6 +41,11 @@
     "text": "DIVIDEND",
     "purpose": "tension",
     "why": "the stake word: what the 140% claims to be; it takes the one whole-word impact and sets up the turn's BUT"
+   },
+   {
+    "text": "₹",
+    "purpose": "context",
+    "why": "what the 140% is OF, readable on mute: a pierced leather rupee coin swung past the lamp on 'declared' (the flame gutters twice) and sharp under the stage by 2.0 s; no figure on it (the ₹5 is the explainer's turn)"
    }
   ],
   "moves": {
@@ -98,6 +103,11 @@
    "id": "coin-dive-match",
    "kind": "transition",
    "what": "dive into the last shot's coin until its brass fills the frame, then pull back out of the same coin inside a new world"
+  },
+  {
+   "id": "rupee-coin-eclipse",
+   "kind": "shot",
+   "what": "a pierced rupee-coin puppet eclipses the lamp on its way to the cloth: the flame gutters twice, then the ₹ shows in lamplight through the leather"
   }
  ],
  "shots": [
@@ -114,12 +124,12 @@
    },
    "anchors": {
     "in": "t:0",
-    "name": "word:Edelweiss",
+    "name": "word:Edelweiss-0.15",
     "alt": "word:Alternatives",
     "declared": "word:declared",
     "figure": "word:one",
     "figEnd": "end:percent",
-    "stake": "word:dividend",
+    "stake": "word:dividend-0.16",
     "stakeEnd": "end:dividend"
    }
   },

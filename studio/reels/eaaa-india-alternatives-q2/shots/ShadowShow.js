@@ -10,6 +10,8 @@
 // core opens into an even pale wash. Exit pose for the explainer: mod.pose140(t) / mod.el140 (notes.md "S1 exit pose").
 // Shadow physics: lamp at distance D behind the cloth, a puppet at z in front of the lamp → shadow scale m = D/(D-z),
 // shadow centre = L + (P-L)·m, penumbra blur ∝ (m-1).
+// Money cue (critic loop 1): on "declared" a pierced leather ₹ coin is swung past the lamp (its giant shadow eclipses the core,
+// the flame gutters twice, 0.15 s apart) and lands sharp under the stage by ~2.0 s: the 140% is of rupees. No figure on it.
 'use strict';
 E.shot('ShadowShow', ctx => {
   const { props: p, at, cam } = ctx;
@@ -38,6 +40,11 @@ E.shot('ShadowShow', ctx => {
     return E.lerp(hash(i * 7.7 + ch * 31), hash((i + 1) * 7.7 + ch * 31), s);
   };
   const decay = (t, t0, tau) => t < t0 ? 0 : Math.exp(-(t - t0) / tau);
+  // the flame gutters: a 0.02 s duck and a ~0.055 s recovery (the flicker pair on "declared", a small one mid-swell)
+  const pulse = (t, t0) => t < t0 - 0.02 ? 0 : t < t0 ? (t - t0 + 0.02) / 0.02 : Math.exp(-(t - t0) / 0.055);
+  const T_C = at.declared, T_CL = at.declared + 0.15;               // coin eclipse peak · coin lands sharp
+  const COIN = { x: 478, y: 1106, d: 180 };                          // its rest spot on the cloth, under DIVIDEND
+  const gutter = t => 0.42 * pulse(t, T_C) + 0.34 * pulse(t, T_CL) + 0.16 * pulse(t, at.figure + 0.5);
 
   let cloth, box, rods, heads, bill, tick, ready = false;
   const PUP = {};
@@ -95,12 +102,33 @@ E.shot('ShadowShow', ctx => {
       g.drawImage(pc.cv, -pc.px, -pc.py); g.restore();
     });
   }
+  // the ₹ coin: a leather disc, a ring of lamp-holes inside the rim, the ₹ cut clean through (lamplight shows it), a pin at its
+  // foot for the stick. Drawn once; the flight is CSS (scale = shadow size, blur = penumbra) like the word puppets.
+  function makeCoin(d) {
+    const pad = 46, W = Math.ceil(d + pad * 2), r = d / 2, c = W / 2;
+    const el = E.el(`<canvas class="abs" data-asset="puppet-rupee-coin" width="${W}" height="${W}" style="left:0;top:0;width:${W}px;height:${W}px;transform-origin:50% 50%;opacity:0;will-change:transform,filter"></canvas>`);
+    const g = el.getContext('2d');
+    g.fillStyle = C.g2; g.beginPath(); g.arc(c, c, r, 0, 6.283); g.fill();
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283; g.beginPath(); g.arc(c + Math.cos(a) * r * 0.86, c + Math.sin(a) * r * 0.86, i % 2 ? 2.6 : 4.2, 0, 6.283); g.fill() }
+    // ₹: two bars, the shoulder, the leg (unit box ±0.5, scaled to 0.98 r)
+    const u = r * 0.98, X = v => c + v * u, Y = v => c + 0.02 * u + v * u;
+    g.lineWidth = u * 0.13; g.lineCap = 'butt'; g.lineJoin = 'miter';
+    g.beginPath(); g.moveTo(X(-0.3), Y(-0.42)); g.lineTo(X(0.32), Y(-0.42));
+    g.moveTo(X(-0.3), Y(-0.19)); g.lineTo(X(0.32), Y(-0.19));
+    g.moveTo(X(-0.12), Y(-0.42)); g.bezierCurveTo(X(0.27), Y(-0.42), X(0.27), Y(0.03), X(-0.12), Y(0.03)); g.lineTo(X(-0.3), Y(0.03));
+    g.lineTo(X(0.2), Y(0.47)); g.stroke();
+    g.beginPath(); g.arc(c, c + r * 0.86, r * 0.07, 0, 6.283); g.fill();
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = C.g2; g.beginPath(); g.arc(c, c + r * 0.86, r * 0.035, 0, 6.283); g.fill();
+    return { id: 'coin', el, g, W, H: W, pad, asc: d, rodsAt: [0.5], rodY: r * 0.86, jx: 0, jy: 0 };
+  }
+
   // shadow on the cloth of a puppet whose resting (z = 0) centre is (hx, hy): m, blur, opacity, rotation, shiver
-  function place(P, hx, hy, m, o, rot, dx, skew) {
+  function place(P, hx, hy, m, o, rot, dx, skew, fx) {
     const sx = LAMP.x + (hx - LAMP.x) * m + (1 - m) * P.jx + (dx || 0), sy = LAMP.y + (hy - LAMP.y) * m + (1 - m) * P.jy;
     const b = Math.min(36, KB * Math.max(0, m - 1));
     E.css(P.el, { opacity: String(o), filter: b > 0.15 ? `blur(${b.toFixed(2)}px)` : 'none',
-      transform: `translate(${(sx - P.W / 2 - S.x0).toFixed(2)}px,${(sy - P.H / 2 - S.y0).toFixed(2)}px) rotate(${rot || 0}rad) skewX(${skew || 0}deg) scale(${m.toFixed(4)})` });
+      transform: `translate(${(sx - P.W / 2 - S.x0).toFixed(2)}px,${(sy - P.H / 2 - S.y0).toFixed(2)}px) rotate(${rot || 0}rad) skewX(${skew || 0}deg) scale(${(m * (fx || 1)).toFixed(4)},${m.toFixed(4)})` });
     P.state = { sx, sy, m, b, o, rot: rot || 0 };
   }
 
@@ -110,6 +138,7 @@ E.shot('ShadowShow', ctx => {
     const f = FIG.match(/^(.*?)(%?)$/);
     PUP.fig = makePuppet('figure', f[2] ? [{ t: f[1] }, { t: '%', pin: [0.24, 0.16] }] : [{ t: FIG }], 660, 300, 6, [0.3, 0.86]);
     PUP.div = makePuppet('dividend', [{ t: String(p.stake) }], 780, 200, 4.5, [0.2, 0.74]);
+    PUP.coin = makeCoin(COIN.d);
     for (const P of Object.values(PUP)) { P.jx = 0; P.jy = 0; box.appendChild(P.el) }
     box.appendChild(rods);
     return (ready = true);
@@ -158,6 +187,7 @@ E.shot('ShadowShow', ctx => {
     fall.addColorStop(0, `rgba(${C.g2RGB},0)`); fall.addColorStop(0.55, `rgba(${C.g0RGB},${fa * 0.45})`); fall.addColorStop(1, `rgba(${C.g2RGB},${fa})`);
     g.fillStyle = fall; g.fillRect(S.x0, S.y0, S.x1 - S.x0, S.y1 - S.y0);
     if (lampK > 0) { g.fillStyle = `rgba(${C.typeRGB},${0.26 * lampK})`; g.fillRect(S.x0, S.y0, S.x1 - S.x0, S.y1 - S.y0) }   // the even pale wash
+    const gu = gutter(t); if (gu > 0.004) { g.fillStyle = `rgba(${C.g1RGB},${gu.toFixed(3)})`; g.fillRect(S.x0, S.y0, S.x1 - S.x0, S.y1 - S.y0) }   // the flame ducks
     // the cloth catches the hits: a bright belly at the point of contact, rings of lamplight running out through the weave
     for (const h of HITS) {
       const dt = t - h.t; if (dt < 0 || dt > 0.7) continue;
@@ -192,7 +222,7 @@ E.shot('ShadowShow', ctx => {
     // one push from frame 0, a short step forward with the smack on DIVIDEND, zoom never reverses (studio/CAMERA.md)
     keys: [[0, 478, 860, 1.0], [T_DIV - 0.02, 478, 860, 1.045], [T_DIV + 0.07, 478, 860, 1.072], [N, 478, 860, 1.085]],
     fast: [],
-    events: [0, 0.18, 0.4, at.name, at.alt, at.alt + 0.08, at.alt + 0.16, at.declared, at.figure - 0.16, at.figure, at.figure + 0.5, T_DIV - 0.07, T_DIV, T_DIV + 0.2, T_EXIT0, N],
+    events: [0, at.name, 0.4, at.alt, at.alt + 0.08, at.alt + 0.16, T_C - 0.1, T_C, T_CL, at.figure - 0.16, at.figure, at.figure + 0.3, at.figure + 0.5, T_DIV - 0.07, T_DIV, T_DIV + 0.2, T_EXIT0, N],
     capModes: [[0, N + 0.22, 'dark']],   // cut at the turn: the explainer's ledger paper owns the caption band from ~N + 0.22 (explainer-director)
     build() {
       cloth = E.el(`<canvas class="abs" data-asset="lamp-cloth" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
@@ -213,7 +243,7 @@ E.shot('ShadowShow', ctx => {
       if (document.fonts && document.fonts.load) document.fonts.load(`900 200px ${FR}`);
       WEAVE = weave();
       cam.append(cloth, box, bill, tick, heads, loader);
-      HITS.push({ t: at.figure, x: 498, y: 610, amp: 0.32 }, { t: T_DIV, x: 478, y: 940, amp: 1 });
+      HITS.push({ t: T_CL, x: COIN.x, y: COIN.y, amp: 0.3 }, { t: at.figure, x: 498, y: 610, amp: 0.32 }, { t: T_DIV, x: 478, y: 940, amp: 1 });
     },
     render(t) {
       if (!ready && !init()) return;
@@ -237,10 +267,10 @@ E.shot('ShadowShow', ctx => {
 
       // --- 140%: out of the lamp's haze, whole, onto the cloth on "one"; swells toward the lamp (the hype); jolts on the smack
       const F = PUP.fig, tf = at.figure;
-      const arrive = land(E.P(t, tf - 0.17, tf)), swell = quick(E.P(t, tf + 0.14, at.figEnd - 0.02));
+      const arrive = land(E.P(t, tf - 0.17, tf)), swell = quick(E.P(t, tf + 0.14, Math.min(at.figEnd, T_DIV) - 0.02));
       const jolt = 0.075 * decay(t, T_DIV, 0.1) * (t >= T_DIV ? 1 : 0);
       const mF0 = (t < tf ? E.lerp(3.1, 1, arrive) : 1 + 0.22 * swell) + jolt;
-      const swing = (F.pieces.length > 1) ? (0.12 * decay(t, tf, 0.32) * Math.sin(6.283 * 2.3 * Math.max(0, t - tf)) + 0.17 * decay(t, T_DIV, 0.3) * Math.sin(6.283 * 2.6 * Math.max(0, t - T_DIV))) : 0;
+      const swing = (F.pieces.length > 1) ? (0.12 * decay(t, tf, 0.32) * Math.sin(6.283 * 2.3 * Math.max(0, t - tf)) - 0.1 * decay(t, tf + 0.3, 0.22) * Math.sin(6.283 * 2.8 * Math.max(0, t - tf - 0.3)) + 0.17 * decay(t, T_DIV, 0.3) * Math.sin(6.283 * 2.6 * Math.max(0, t - T_DIV))) : 0;
       drawPuppet(F, [0, swing]);
       const oF = t < tf - 0.17 ? 0 : E.lerp(0.42, 0.97, arrive);
       place(F, 498, 610, mAt(mF0), oF, 0, t < tf + 0.14 ? shiver(tf, 0.35) : 0, 0);
@@ -252,15 +282,25 @@ E.shot('ShadowShow', ctx => {
       drawPuppet(V, [0]);
       place(V, 478, 940, mV, t < T_DIV - 0.07 ? 0 : E.lerp(0.8, 0.97, smack), 0, shiver(T_DIV, 1), shiver(T_DIV, 1) * 0.18);
 
+      // --- the ₹ coin: swung in close to the lamp on "declared" (a giant soft shadow eclipses the hot core: the flame gutters),
+      // then carried onto the cloth and sharp 0.15 s later under the stage; it sways on its stick, shivers with every hit
+      const K = PUP.coin, cIn = glide(E.P(t, T_C - 0.1, T_C)), cLand = land(E.P(t, T_C, T_CL));
+      const mC = t < T_C ? E.lerp(4.2, 3.0, cIn) : E.lerp(3.0, 1, cLand);
+      const hx = E.lerp(586, COIN.x, cLand), hy = E.lerp(735, COIN.y, cLand);
+      const oC = t < T_C - 0.1 ? 0 : t < T_C ? E.lerp(0.55, 0.88, cIn) : E.lerp(0.88, 0.97, cLand);
+      const rotC = 0.07 * decay(t, T_CL, 0.35) * Math.sin(6.283 * 2.2 * Math.max(0, t - T_CL)) + 0.018 * Math.sin(t * 2.1) + 0.05 * decay(t, T_DIV + 0.04, 0.22) * Math.sin(6.283 * 3 * Math.max(0, t - T_DIV - 0.04));
+      const flip = t < T_CL ? 0.55 + 0.45 * Math.abs(Math.cos(6.2832 * E.P(t, T_C - 0.1, T_CL))) : 1;   // turns on its stick in flight
+      place(K, hx, hy, mC, oC, rotC, shiver(at.figure, 0.25) + shiver(T_DIV + 0.04, 0.8), 0, flip);
+
       // --- the puppeteers' sticks: from each joint down past the cloth's foot, softer as they lean away toward the hands
       const rg = rods.getContext('2d'); rg.setTransform(1, 0, 0, 1, 0, 0); rg.clearRect(0, 0, rods.width, rods.height);
-      for (const P of [E1, F, V]) {
+      for (const P of [E1, F, V, K]) {
         const st = P.state; if (!st || st.o < 0.03) continue;
-        for (let j = 0; j < 2; j++) {
-          const ux = (P.rodsAt[j] - 0.5) * (P.W - P.pad * 2), uy = P.asc * 0.1;
+        for (let j = 0; j < P.rodsAt.length; j++) {
+          const ux = (P.rodsAt[j] - 0.5) * (P.W - P.pad * 2), uy = P.rodY != null ? P.rodY : P.asc * 0.1;
           const c = Math.cos(st.rot), s = Math.sin(st.rot);
           const ax = st.sx + (c * ux - s * uy) * st.m - S.x0, ay = st.sy + (s * ux + c * uy) * st.m - S.y0;
-          const lean = (j ? 0.16 : -0.1) + 0.02 * Math.sin(t * 1.3 + j), bx = ax + lean * (S.y1 - S.y0 + 40 - ay), by = S.y1 - S.y0 + 40;
+          const lean = (P.rodsAt.length < 2 ? 0.06 : j ? 0.16 : -0.1) + 0.02 * Math.sin(t * 1.3 + j), bx = ax + lean * (S.y1 - S.y0 + 40 - ay), by = S.y1 - S.y0 + 40;
           rg.filter = `blur(${(1.2 + st.b * 0.6).toFixed(1)}px)`;
           rg.fillStyle = `rgba(${C.g2RGB},${0.9 * st.o})`;
           const w0 = 3.2 * st.m, w1 = 9 * st.m;
@@ -277,6 +317,8 @@ E.shot('ShadowShow', ctx => {
     },
     // the exit pose for the explainer-director: the 140% puppet's shadow (canvas element + its box in world px at time t)
     get el140() { return PUP.fig && PUP.fig.el },
+    get elCoin() { return PUP.coin && PUP.coin.el },
+    coinPose(t) { const st = PUP.coin && PUP.coin.state; return st ? { x: st.sx, y: st.sy, r: COIN.d / 2 * st.m, rot: st.rot, blur: st.b, opacity: st.o } : null },
     pose140(t) {
       const st = PUP.fig && PUP.fig.state; if (!st) return null;
       return { cx: st.sx, cy: st.sy, w: (PUP.fig.W - PUP.fig.pad * 2) * st.m, h: PUP.fig.asc * st.m, scale: st.m, blur: st.b, opacity: st.o, font: `900 ${PUP.fig.fs.toFixed(1)}px Fraunces`, color: C.g2 };
