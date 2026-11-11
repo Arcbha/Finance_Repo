@@ -205,45 +205,34 @@
    }
   },
   {
-   "type": "PlantBeat",
+   "type": "PlantSection",
    "props": {
-    "heading": "PLA",
-    "tag": "MADE FROM SUGAR",
+    "revenue": "figures:pla_revenue_full_cr",
+    "base": "figures:fy26_revenue_cr",
+    "share": "figures:pla_rev_vs_fy26_pct",
+    "label": "PLA",
+    "kinetic": true,
     "aroll": true
    },
    "anchors": {
     "in": "word:It's",
-    "tag": "word:made"
-   }
-  },
-  {
-   "type": "PlantBeat",
-   "props": {
-    "heading": "AT FULL CAPACITY",
-    "value": "figures:pla_revenue_full_cr",
-    "tag": "COMPANY'S ESTIMATE",
-    "aroll": true,
-    "explain": true
-   },
-   "anchors": {
-    "in": "word:At",
-    "value": "word:crore",
-    "tag": "word:crore+0.4"
-   }
-  },
-  {
-   "type": "PlantBeat",
-   "props": {
-    "heading": "LAST YEAR",
-    "value": "figures:fy26_revenue_cr",
-    "tag": "A THIRD MORE",
-    "aroll": true,
-    "explain": true
-   },
-   "anchors": {
-    "in": "word:third-0.2",
-    "value": "word:crore",
-    "tag": "word:third"
+    "plastic": "word:plastic#2",
+    "called": "word:called",
+    "p": "word:P",
+    "l": "word:L",
+    "made": "word:made",
+    "from": "word:from",
+    "makes": "word:makes",
+    "at": "word:At",
+    "full": "word:full",
+    "capacity": "word:capacity",
+    "expects": "word:expects",
+    "figEnd": "end:crore#2",
+    "year": "word:year#2",
+    "third": "word:third",
+    "more": "word:more",
+    "last": "word:last",
+    "baseEnd": "end:crore#3"
    }
   },
   {
