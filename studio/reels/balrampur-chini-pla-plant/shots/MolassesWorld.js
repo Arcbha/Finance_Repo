@@ -94,7 +94,24 @@
   E.capStyle('caption-glaze', {
     build(c, i, el) {
       const settle = E.bez(.2, 0, 0, 1), pour = E.bez(.4, 0, .2, 1);
-      const ws = c.words || [];
+      // the silo window (S3 figures): reveal groups carry their first word's time, so the window opens at the group
+      // that holds "₹2,000" (19.58), not at the spoken figure (critic s3-1: the figure leaked into the 19.4 s cue)
+      const silo = a => a > 19.4 && a < 24.3;
+      const ownedIn = (W, j) => {
+        const w = W[j]; if (!w) return false;
+        const fig = x => x && /\d/.test(x.t) && ((x.at > 5.2 && x.at < 11.1) || silo(x.at));
+        return fig(w) || (/^Cr\b/.test(w.t) && silo(w.at) && (j === 0 || fig(W[j - 1])));   // the silo shows "₹2,000 Cr" whole: the unit goes too
+      };
+      const owned = j => ownedIn(ws, j);   // the vessel / the silo owns its figures (V10, one number one place)
+      // a silo cue left with one visible word borrows the previous cue's last word ("last" + "year's"), and that
+      // previous cue gives it up, so every line stays 2–5 words on one line
+      const all = (E.tl && E.tl.captions) || [], vis = c => (c && c.words ? c.words.filter((w, j) => !ownedIn(c.words, j)) : []);
+      const nxt = all[i + 1], prv = all[i - 1], src = c.words || [];
+      const lone = c => c && c.words && c.words.length && silo(c.words[0].at) && vis(c).length === 1;
+      const give = lone(nxt) && vis({ words: src }).length >= 3, take = lone(c) && prv && prv.words && prv.words.length;
+      const ws = src.map(w => ({ ...w }));
+      if (take) ws.unshift({ ...prv.words[prv.words.length - 1], sp: true, at: ws[0].at });
+      if (give) { ws.pop(); if (ws.length) ws[ws.length - 1].sp = false }
       const hook = ws.length && ws[0].at < 4.2;
       const bed = ws.length && ws[0].at >= 4.1 && ws[0].at < 11.1, col = bed ? '#141A22' : C.type;
       const box = E.el(`<div style="position:absolute;left:0;right:0;bottom:46px;text-align:center;line-height:1.12;letter-spacing:-.02em"></div>`);
@@ -108,8 +125,6 @@
       el.appendChild(box);
       // a figure the shot already shows is dropped from the line; the words after it wait and land together with the
       // next spoken word, so no preposition ever stands alone ("in" -> "in a")
-      const owned0 = j => /\d/.test(ws[j].t) && ((ws[j].at > 5.2 && ws[j].at < 11.1) || (ws[j].at > 19.9 && ws[j].at < 24.3));
-      const owned = j => owned0(j) || (j > 0 && /^Cr\b/.test(ws[j].t) && ws[j].at > 19.9 && ws[j].at < 24.3 && owned0(j - 1)) || (j === 0 && /^Cr\b/.test(ws[j].t) && ws[j].at > 19.9 && ws[j].at < 24.3);   // the silo shows "₹2,000 Cr" whole: the unit goes too   // the vessel / the silo owns its figures (V10)
       const hid = ws.findIndex((w, j) => owned(j));
       const held = j => (hid >= 0 && j === hid + 1 && ws[j + 1]) ? ws[j + 1].at : ws[j].at;
       return (t, o) => {

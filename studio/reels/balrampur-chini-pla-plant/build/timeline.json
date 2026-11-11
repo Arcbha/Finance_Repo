@@ -130,64 +130,13 @@
    "ease": 0.45
   },
   {
-   "kind": "step",
-   "at": 13.499,
-   "amt": 0.015,
-   "lvl": 0.015,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 15.324,
+   "kind": "push",
+   "at": 12.589,
    "amt": 0.03,
-   "lvl": 0.03,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 18.268,
-   "amt": 0.045,
-   "lvl": 0.045,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 20.293,
-   "amt": 0.045,
-   "lvl": 0.045,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 21.609,
-   "amt": 0.045,
-   "lvl": 0.045,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
-  },
-  {
-   "kind": "step",
-   "at": 23.157,
-   "amt": 0.045,
-   "lvl": 0.045,
-   "dur": 0,
-   "ease": 0.7,
-   "x": 478,
-   "y": 900
+   "dur": 7.4,
+   "x": 650,
+   "y": 820,
+   "rel": 24.965
   },
   {
    "kind": "step",
@@ -365,7 +314,7 @@
   {
    "id": "revenue-silo-cutaway",
    "kind": "shot",
-   "what": "set piece: a night cutaway of the integrated mill whose silo is the year's revenue, pellets blown in on top of last year's sugar; the cream's top third lifts onto the pink"
+   "what": "set piece: a frame-filling night cutaway of the integrated mill whose silo is the year; pellets blown in on top of last year's sugar, a radar level sensor pinging the pile, a reactor pulse running the pipes into the silo, the readout counting with the fill; the cream's top third lifts onto the pink"
   },
   {
    "id": "bed-tip-edge-on",

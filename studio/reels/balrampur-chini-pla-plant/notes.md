@@ -258,3 +258,18 @@ Learned from: x-2110086295242625024, ig-DfSrDF-Riau · rules: T23, T25, T29, T35
 - x-2110086295242625024 changed the payoff: its total splitting into share chips became a share LIFTED out of the total: the cream's top third is cut out and laid on the pink, so "a third more" is a physical comparison, not a label.
 - ig-DfSrDF-Riau changed how things land: every label and the plant's steel arrive by focus pull (12 px blur → sharp in ~0.2 s), and its front/behind layering became the depth here (far bracing, near columns in parallax, pellets inside a glass line).
 - Curves (labels): reveal = glide-settle, floor drop / strands / third lift = heavy-stop, figures + logo = snap-land, ticks / fill = quick-standard, chain links + gauge = impact-pop, exits = gather-exit, bed tip = whip-wipe (PrintBed's own close).
+
+## S3 loop 2 (fix round 1: critic-s3-1 + pacing-s3-1), 2026-11-11
+| t | beat |
+|---|---|
+| 11.17–11.67 | the bed's line glows pink-white; the plant's outline (silo, riser, elevator, fermenter, reactor, die, rotor) is extruded out of it up and down (line-slide 0.5 s) — no black frame; line drops to the slab 11.39–11.97 (heavy-stop) |
+| 12.13 / 12.59 / 12.77 / 12.95 | snaps: "called" flares the reactor window + a lactide ring; P, L, A land in 0.12 s (snap-land + pop) |
+| 13.55 → 14.35 | the 0.9 s travel: sugar column rises up the bucket elevator from the basement belt, then runs the feed into the fermenter |
+| 12.59 → 19.99 | one slow push 3 % about the silo (shotlist move "push", silences the phrase ratchet in S3) |
+| 14.25 → 15.85 | one slow strand flows (the cold bead), rotor turns slowly; first pellets land on "makes"; radar pings the surface from 12.1 s; belt + agitator never idle |
+| 15.85 → 20.64 | silo fill = cumulative pellet arrival (trickle → pulse burst → pour → surge), accelerating into the figure |
+| 17.03 → 17.93 | the big event: a reactor pulse runs reactor → die → strands → rotor → riser into the silo (bloom); the dashed full-capacity line rises from the sugar to the plant's level (heavy-stop, to 17.98); lights sweep on, work-light beam with dust |
+| 19.40 → 20.64 | the loudest: second pulse, pellet storm with impact bursts, camera drops 45 px following the pellets (19.35–20.47), the readout counts with the pile (value = figures:pla_revenue_full_cr × fill) and snaps home on "crore"; line goes solid, pink layer flares |
+| 20.8 → 21.79 | read hold (pellet trickle, radar, belt only) |
+| 21.79 / 22.14 / 22.74 / 23.56 / 24.22 | thirds tick 1 · tick 2 + ghost (0.35) · third lands on the pink (0.6) · glint + ₹6,300 begins (0.82) · ₹6,300 Cr lands |
+Captions: ₹ figures and their "Cr" are held off the subtitle from the 19.58 group (silo window 19.4–24.3); "year's" borrows "last" ("a third more than" / "last year's"), every S3 line 2–5 words on one line. Logo: B roundel + "Balrampur" only (two crops of the presentation PNG), 330 px wide, held in screen space (does not ride the drop). Section 1.22× (process cluster) and silo 394 × 950 px fills centre-right; slab + basement belt (foreground, soft focus, faster parallax) fill the lower band.

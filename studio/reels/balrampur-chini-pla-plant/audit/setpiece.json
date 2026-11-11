@@ -4,19 +4,17 @@
  "warnings": [],
  "start_s": 11.17,
  "end_s": 24.96,
- "render": "balrampur-chini-pla-plant-0-24.96s.mp4",
- "s2_s3_structure": 0.264,
  "setpiece": {
   "shot": "PlantSection",
   "industry": "integrated sugar mill + PLA bioplastic (cane sugar -> fermentation to lactic acid -> lactide -> ring-opening polymerisation -> strand pelletiser -> silo)",
-  "device": "an orthographic night cutaway of the integrated plant whose silo is the year: the company's own sugar ferments, lactide rings open into the PLA chain one link per spoken letter, strands are chopped into pellets that are blown into the silo and pile on top of last year's cream sugar until the pink layer is the plant's full-capacity revenue; the cream is ticked into thirds and its top third lifts onto the pink",
+  "device": "an orthographic night cutaway of the integrated plant, scaled to fill the frame, whose silo is the year: a basement belt carries the company's own sugar to a bucket elevator and the fermenter, lactide rings open into the PLA chain one link per spoken letter, strands are chopped into pellets and blown up a glass riser into the silo, where they pile on top of last year's cream sugar until the pink layer is the plant's full-capacity revenue; a radar level sensor pings the rising surface, a reactor pulse runs the pipes into the silo on 'full' and lifts the dashed full-capacity line, the readout counts with the pile; the cream is ticked into thirds and its top third lifts onto the pink",
   "data": {
-   "pink layer (lands on 'crore', 20.64 s)": "figures:pla_revenue_full_cr",
+   "pink layer: fill = cumulative pellet arrival, readout = revenue x fill, lands on 'crore' 20.64 s": "figures:pla_revenue_full_cr",
    "cream base (lands on 'crore.', 24.22 s)": "figures:fy26_revenue_cr",
    "pink height / cream height": "figures:pla_rev_vs_fy26_pct"
   },
   "why_only_this_industry": "only an integrated sugar mill can feed its own sugar straight into a PLA line next door (Kumbhi): sugar becomes plastic through fermentation and lactide ring-opening, so the same silo can hold the old business (crystal sugar) and the new one (PLA pellets) and the viewer sees one stacked on the other",
-  "entry": "PrintBed's last 0.3 s: the print bed tips edge-on about the nozzle line (top view -> side section); the line drops 285 px with heavy-stop to become the floor slab, the steel of the section focus-pulls in behind it top-down at uneven offsets",
-  "exit": "closes on the readout: both years in the silo, pellets still raining, rotor spinning; gather-exit blur/scale (0.36 s) into the next beat on 'But'"
+  "entry": "PrintBed's last 0.3 s tips the bed edge-on about the nozzle line (top view -> side section); from 11.17 s that line glows pink-white and the plant's outline (silo, riser, elevator, fermenter, reactor) is extruded out of it up and down in 0.5 s, then the line drops to the floor slab (heavy-stop) and the solid steel focus-pulls in at uneven offsets",
+  "exit": "closes on the readout: both years in the silo, the pellet trickle, radar pings and the belt still running; gather-exit blur/scale (0.36 s) into the next beat on 'But'"
  }
 }
