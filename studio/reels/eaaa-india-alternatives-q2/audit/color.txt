@@ -2,9 +2,9 @@ PASS · colour · eaaa-india-alternatives-q2
 ✓ Black point · L* p2 0.0 · want ≤ 5.5 (real blacks, not lifted grey)
 ✓ Contrast · 91.4 (L* 0.0–91.4) · want ≥ 66.6
 ✓ Accent families · yellow 100% · want ≤ 2 strong families (one neon accent + the story's counter-colour)
-✓ Accent share · 11.8% of pixels (neon 5.6%) · want 1–31%
-✓ Mids not muddy · mid chroma 23.7 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
-· Grade · temp b* +21.7 · tint a* +0.1 · shadows a,b [0.4, -4.1] · highlights a,b [-4.4, 14.5] · darkness 46%
-· Palette · #020a14 44% #c3cbb9 20% #7e8379 17% #d29e2d 8% #2e2e20 6% #8c6c1a 5%
+✓ Accent share · 11.0% of pixels (neon 4.8%) · want 1–31%
+✓ Mids not muddy · mid chroma 22.9 · want ≥ 10.3 (or a deliberate monochrome grade, said in COLOR.md)
+· Grade · temp b* +20.9 · tint a* -0.0 · shadows a,b [0.5, -4.2] · highlights a,b [-4.5, 13.7] · darkness 47%
+· Palette · #020a14 46% #c1caba 20% #7d8278 16% #d39f2e 6% #2d2e1e 6% #8e6b1b 5%
 ✓ Palette novelty · accent #FFB627 ground #0A2E2E · differs from the last 5 reels · want accent ΔE ≥ 15 or a new ground family
 ✓ Not a reference's palette · extends the references, doesn't copy them · want ΔE ≥ 8 from every reference colour
