@@ -10,8 +10,8 @@
 'use strict';
 E.shot('PrintBed', ctx => {
   const { props: p, at, cam } = ctx;
-  const X = { g0: '#F3F5F6', g1: '#E8ECEE', ink: '#141A22', pink: '#FF3D8B', slate: '#6F8FA8', slateT: '#3F5A70', grid: '#C9D1D6', hair: '#AEB9C0', ink2: '#4A5560',
-    inkRGB: '20,26,34', pinkRGB: '255,61,139', slateRGB: '111,143,168', g0RGB: '243,245,246' };
+  const X = { g0: '#DDE9F0', g1: '#C9DBE6', ink: '#141A22', pink: '#FF3D8B', slate: '#6F8FA8', slateT: '#3F5A70', grid: '#A7BFCF', hair: '#8CA7BA', ink2: '#3A4D5E',
+    inkRGB: '20,26,34', pinkRGB: '255,61,139', slateRGB: '111,143,168', g0RGB: '221,233,240' };
   const T = at.in, NX = ctx.next ? ctx.next.at.in : T + 7;
   // curves (studio/easing-library.json): glide-settle, snap-land, line-slide, quick-standard, heavy-stop, whip-wipe,
   // launch-arc, impact-pop, gather-exit; chapter hand-off from ig-DfKFK7RJdjl motion/spec.md
@@ -81,7 +81,7 @@ E.shot('PrintBed', ctx => {
   }
 
   let root, gnd, cvC, cvN, cvP, cvH, flash, plW, plO, plI, plS, plK, fig, nlab, verd, rail, carriage, chips = [];
-  const FIT = { pl: 800, fig: 700, verd: 690 };
+  const FIT = { pl: 700, fig: 700, verd: 690 };   // critic v2-1: PLASTIC ends ~60 px left of the chip column
   const txt = (s) => E.esc(s);
   return {
     z: 7,
@@ -122,7 +122,7 @@ E.shot('PrintBed', ctx => {
       // ---- the turn: a light line splits the molasses world along the nozzle line, the bed opens out of it
       const fl = quick(E.P(t, T, T + 0.07)), open = glide(E.P(t, T + 0.03, T + 0.31)), close = wipe(E.P(t, NX - 0.06, NX + 0.22));
       const k = open * (1 - close), top = LINE_Y * (1 - k), bot = (1920 - LINE_Y) * (1 - k);
-      root.style.clipPath = k >= 0.999 ? 'none' : `inset(${top - 200 * k}px -200px ${bot - 200 * k}px -200px)`;
+      root.style.clipPath = k >= 0.999 ? 'none' : `inset(${top - 260 * k}px -200px ${bot - 260 * k}px -200px)`   // critic v2-1: no dark sliver at the edge as it opens;
       const flA = (t >= T ? 1 : 0) * (1 - glide(E.P(t, T + 0.18, T + 0.34))) + E.P(t, NX - 0.06, NX - 0.02) * (1 - E.P(t, NX + 0.16, NX + 0.22));
       E.css(flash, { transform: `scaleX(${t < NX - 0.1 ? fl : 1})`, opacity: Math.min(1, flA) });
 

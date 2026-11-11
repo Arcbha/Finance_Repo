@@ -118,7 +118,7 @@
         ws.forEach((w, j) => {
           if (owned(j)) { spans[j].style.display = 'none'; return }   // the vessel owns the figure (one number, one place)
           const wa = held(j);
-          const k = settle(E.P(t, wa - 0.04, wa + 0.16));
+          const k = settle(E.P(t, wa - 0.12, wa + 0.04));            // critic v2-1: full ink by the time the word lands
           const s = spans[j];
           s.style.opacity = k; s.style.transform = `translateY(${(1 - k) * -16}px)`; s.style.filter = `blur(${(1 - k) * 6}px)`;
           if (s._bar) s._bar.style.transform = `scaleX(${pour(E.P(t, w.at + 0.06, w.at + 0.3))})`;

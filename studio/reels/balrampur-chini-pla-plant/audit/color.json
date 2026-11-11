@@ -1,66 +1,61 @@
 {
  "frames": 12,
  "black_point": 0.4,
- "white_point": 95.3,
- "contrast": 94.9,
- "mean_L": 42.6,
+ "white_point": 89.4,
+ "contrast": 89.0,
+ "mean_L": 40.2,
  "darkness": 0.37,
- "chroma": 4.5,
- "mid_chroma": 3.3,
- "accent_share": 0.008,
+ "chroma": 6.9,
+ "mid_chroma": 6.3,
+ "accent_share": 0.007,
  "neon_share": 0.004,
  "accent_families": [
   {
-   "hue": 63,
-   "name": "orange",
-   "share_of_accents": 0.94
-  },
-  {
-   "hue": 52,
-   "name": "orange",
-   "share_of_accents": 0.05
+   "hue": 84,
+   "name": "yellow",
+   "share_of_accents": 0.97
   }
  ],
- "temperature_b": -0.4,
- "tint_a": 1.6,
+ "temperature_b": -3.8,
+ "tint_a": -0.1,
  "shadow_tint": [
-  5.7,
-  3.9
+  6.2,
+  3.6
  ],
  "highlight_tint": [
-  -0.7,
-  -0.7
+  -2.6,
+  -5.0
  ],
  "palette": [
   {
-   "hex": "#120402",
+   "hex": "#110201",
    "share": 0.34,
    "L": 2
   },
   {
-   "hex": "#d6dadb",
+   "hex": "#becbd2",
+   "share": 0.23,
+   "L": 81
+  },
+  {
+   "hex": "#8d979e",
    "share": 0.21,
-   "L": 87
+   "L": 62
   },
   {
-   "hex": "#a1a5a6",
-   "share": 0.21,
-   "L": 68
+   "hex": "#586066",
+   "share": 0.17,
+   "L": 40
   },
   {
-   "hex": "#676869",
-   "share": 0.18,
-   "L": 44
-  },
-  {
-   "hex": "#411a10",
+   "hex": "#3e1912",
    "share": 0.05,
-   "L": 15
+   "L": 14
   },
   {
-   "hex": "#da3979",
+   "hex": "#d43676",
    "share": 0.01,
-   "L": 51
+   "L": 50
   }
  ]
 }
