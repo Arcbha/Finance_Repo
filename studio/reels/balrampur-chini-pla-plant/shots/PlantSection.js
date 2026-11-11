@@ -11,8 +11,8 @@
 'use strict';
 E.shot('PlantSection', ctx => {
   const { props: p, at, cam } = ctx;
-  const X = { room0: '#141A22', room1: '#080403', steel: '#3A4D5E', cold: '#6F8FA8', lit: '#DDE9F0', hair: '#8CA7BA', sugar: '#F7EFE3', pink: '#FF3D8B', ink: '#141A22',
-    roomRGB: '20,26,34', blackRGB: '8,4,3', steelRGB: '58,77,94', coldRGB: '111,143,168', litRGB: '221,233,240', sugarRGB: '247,239,227', pinkRGB: '255,61,139', hairRGB: '140,167,186' };
+  const X = { room0: '#141A22', room1: '#080403', steel: '#3A4D5E', cold: '#5F8FB5', lit: '#DDE9F0', hair: '#8CA7BA', sugar: '#F7EFE3', pink: '#FF3D8B', ink: '#141A22',
+    roomRGB: '20,26,34', blackRGB: '8,4,3', steelRGB: '58,77,94', coldRGB: '95,143,181', litRGB: '221,233,240', sugarRGB: '247,239,227', pinkRGB: '255,61,139', hairRGB: '140,167,186' };
   const T = at.in, NX = ctx.next ? ctx.next.at.in : T + 13.8;
   // curves (studio/easing-library.json): glide-settle, snap-land, heavy-stop, quick-standard, line-slide, impact-pop,
   // gather-exit, launch-arc; the focus-pull land (12 px -> sharp in ~0.2 s) from ig-DfSrDF-Riau
