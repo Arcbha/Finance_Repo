@@ -8,5 +8,6 @@ Signals: move +52.2% vs Nifty -1.8% = slow hot run, saturated but held · news =
 - Counter (sparing): slate #6F8FA8 only on "NOT RUNNING YET" / cold-chimney plant outline and the Nifty chip.
 - Grade: contrast 1.08, sat 1.10, warm shadows (rs +0.04), slight warm-magenta highlights, vignette PI/5, grain 6. Type stays crisp.
 - Hand-off hook -> second frames: ground stays; the pink drains from the plant to slate on "isn't running" (one hue swap, once).
+Turn: at 'plastic' (~4.16 s) molasses-dark flips to a cool lab-white print bed #F3F5F6->#E8ECEE (grid #C9D1D6, hairlines #AEB9C0), ink type #141A22 (~16:1); thread = the same #FF3D8B, now filament (PLASTIC, +52.2% line, nozzle glow; never small text); slate #6F8FA8 line for Nifty -1.8% and the cold nozzle, slate text #3F5A70 (6.5:1). Grade softened (contrast 1.06, gamma 0.99, vignette PI/4, grain 5) so light ground stays clean.
 Draws on: COLOR.md build-order 60/30/10, deep-vs-pale pairing, spike far on the wheel, warm shadows, loss as drained cold + one warm wound, hue swap once [ig-DfGEE7DIvjU, ig-DfZ4_dGIQ8a, ig-DfXTi-Yoveg, ig-De3FtvaIx4u]
 Novelty: last 5 were violet/lime/red-kraft/green-white/cyan-black. Extended: pink accent family, brown-black ground family (never in ledger), warm-magenta grade. Not teal riso on newsprint/kraft.

@@ -94,16 +94,26 @@ mask reveals through a photo of the story · split-screen collision · morphing 
 fisheye) · particle assembly · hand-drawn line animation · UI-as-world (a phone screen you fall into).
 
 
-## 7 · Second frames (3.5–~9 s) — what follows the hook (T45, T46)
-The second frames turn the hook's energy toward the story: still kinetic A-roll (type is the object, story assets snap in at
-≥ 0.8 swaps/s), the first pattern interrupt (2.5–5 s) paired with the twist line, then the world the reel lands in. Charts
-and tiles only after. A second frame continues the hook's material or deliberately breaks it — never restarts cold.
+## 6½ · THE TURN (~3 s) — a second, related language (T47, editor 2026-11-11, FIRM)
+"The first 3 second will be visual hook … after 3 second it needs be of different visual but related language, it cannot be same like balrampur chini else we lose people. There should be surprise in visual language but not random."
+- The hook owns 0–~3 s in its language (to its stake word, never past 4.5 s). Between 2.5 and 4.5 s the EXPLAINER takes over in a second language from `studio/design-languages.json`.
+- **Different:** ≥ 2 of ground/luminance (a light↔dark flip is the strongest surprise), hero carrier, composition grammar, display face, motion grammar.
+- **Related:** ≥ 1 thread from the hook, visibly transformed — the accent colour, the story's material or object, a motif. The story motivates the jump (the hook's object becomes the explainer's world, the transformation the script says). A new look with no thread is random; the hook's material carried on is the same language — both fail.
+- The switch is a designed transition that lands on a word. Charts, graphs and market graphics live in the explainer language.
+- Declare `explainer {design_language, shot, threads, differs, motivation}` in the shot list; `python3 engine/turn_check.py <slug> --plan` before rendering, without `--plan` after (picture similarity hook↔explainer ≤ 0.45 and the colour thread visible).
+- Calibration: balrampur v1 MeltHook → LevelRise (pink liquid on molasses on both sides of 5.29 s) measured 0.61 — the editor's "same like balrampur chini".
+
+## 7 · Second frames (the explainer's first frames, from the turn to ~10 s) — T45, T46, T47
+The second frames are the explainer's first frames, in the SECOND language (§6½): they carry the hook's energy and one thread into a new
+world, still kinetic (story assets snap in at ≥ 0.8 swaps/s), and the explainer's facts (price, chart, mechanism) arrive here. Never the hook's
+material continued (balrampur v1, rejected 2026-11-11), never a cold restart with no thread.
 **Second-frames library (add a row per accepted section 1; references routed "Second frames" add rows from /study):**
 
 | Reel | Shot | What it does | Hand-in from the hook |
 | --- | --- | --- | --- |
 | nvidia-huang-nasdaq-rebound | GreenSlam | green field bursts from centre, a giant ▲ slams down, six up-ticks at uneven offsets, NASDAQ 100 chips snap; the −8.8 % folds into one red chip | cuts in on the hook's white flash |
 | amd-google-epyc-rally-c | CutArgument (accepted) | Sundar Pichai's riso cut-out, Google scrap and paper TPUs; the gutter is cut on "but", AMD's paper CPU slapped on, ransom-note PICKED, marker arrow, the hook's AMD scrap pasted onto the chip | the paste-up page peels off onto the kraft spread |
+| balrampur-chini-pla-plant v1 | LevelRise (rejected 2026-11-11: "cannot be same like balrampur chini else we lose people") | pink level in a vessel, slate Nifty tube, drains to slate, becomes the plant | same language as the hook — the molten pink just continued on the same molasses ground (turn similarity 0.61) |
 | amd-google-epyc-rally | GlassPick (rejected with Vitrine) | GOOGLE, then PICKED; a TPU chip and glass panes, light bridge to the AMD case | a foreground glass shard wipes the lens |
 
 **Never tried yet:** the hook's object becomes the story's world (the shard is a window into the data centre) · a real

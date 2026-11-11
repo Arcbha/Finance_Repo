@@ -10,8 +10,33 @@
  "theme": "ember",
  "accent": "#FF3D8B",
  "counter": "#6F8FA8",
- "ground": ["#2A1610", "#170B08", "#080403"],
+ "ground": [
+  "#2A1610",
+  "#170B08",
+  "#080403"
+ ],
  "type": "#F7EFE3",
- "grade_vf": "eq=contrast=1.08:saturation=1.10:gamma=0.97,colorbalance=rs=0.04:gs=-0.01:bs=-0.02:rm=0.02:rh=0.02:bh=0.01,vignette=PI/5,noise=alls=6:allf=t",
- "why": "Natural molasses-brown world (the sugar) invaded by one synthetic hot-pink spike (the plastic); cold slate-blue is the dead, not-running plant. Pink on brown-black is a hue family, ground family and grade the ledger has never held."
+ "grade_vf": "eq=contrast=1.06:saturation=1.08:gamma=0.99,colorbalance=rs=0.03:gs=-0.01:bs=-0.015:rm=0.01:rh=0.015:bh=0.01,vignette=PI/4,noise=alls=5:allf=t",
+ "why": "Natural molasses-brown world (the sugar) invaded by one synthetic hot-pink spike (the plastic); cold slate-blue is the dead, not-running plant. Pink on brown-black is a hue family, ground family and grade the ledger has never held. Turn (T47): molasses-dark flips to a cool lab-white print bed on 'plastic'; pink survives as filament.",
+ "explainer": {
+  "ground": [
+   "#F3F5F6",
+   "#E8ECEE"
+  ],
+  "ground_name": "cool lab-white print bed",
+  "type": "#141A22",
+  "accent_role": "#FF3D8B pink PLA filament: the printed PLASTIC, the +52.2% line, nozzle glow (line/glow/fat display only, never small text)",
+  "accent": "#FF3D8B",
+  "counter_role": "slate: Nifty -1.8% line and the cold stopped nozzle",
+  "counter": "#6F8FA8",
+  "counter_text": "#3F5A70",
+  "grid": "#C9D1D6",
+  "hairline": "#AEB9C0",
+  "ink_secondary": "#4A5560",
+  "contrast": {
+   "type_on_ground": "~16:1",
+   "counter_text_on_ground": "~6.5:1",
+   "pink_on_ground": "~3.3:1 (graphic only)"
+  }
+ }
 }
