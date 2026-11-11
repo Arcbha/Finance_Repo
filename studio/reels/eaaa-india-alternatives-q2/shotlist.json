@@ -6,7 +6,10 @@
  "captions": {
   "style": "play",
   "rhythm": "even",
-  "camera": "phrase"
+  "camera": "phrase",
+  "rotation": [
+   "ledger-ink"
+  ]
  },
  "opener": {
   "design_language": "shadow-theatre",
@@ -241,7 +244,7 @@
  "explainer": {
   "design_language": "ledger-book",
   "shot": "LedgerPost",
-  "turn_device": "coin iris mint: on 'But' a brass coin rim irises in around the hook's last frame and shrinks it into a small coin (140% over DIVIDEND struck on its face); everything outside the closing rim is sage ledger paper",
+  "turn_device": "coin iris mint: on 'But' a brass coin rim irises in around the hook's last frame and shrinks it into a small coin (140% over DIVIDEND struck on its face) while the theatre around it stays dark; the moment the coin lands, the sage ledger paper floods out from it (0.12 s, soft front), so the paper is never seen before the rim has closed",
   "threads": [
    "the marigold accent: the lamp-lit marigold cloth becomes the brass of the ₹5 and ₹7 coins (ink text on it, never gold on paper)",
    "the story's figure: the 140% shadow is minted onto the coin, shrinks to its rim in coral, then becomes the ledger's × 140% multiplier",

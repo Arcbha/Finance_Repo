@@ -2,8 +2,8 @@
 // LedgerPost — S2 explainer in a LEDGER-BOOK language (studio/design-languages.json "ledger-book"), owned by the
 // explainer-director. The hook was a shadow (a number far bigger than what casts it); the explainer is the account book
 // where that number is posted at its true size. THE TURN on "But": a coin rim irises in around the hook's last frame —
-// the lamp-lit cloth with 140% over DIVIDEND is minted into a small brass coin, and everything outside the closing rim
-// is sage ledger paper (dark → light flip through a physical opening). Then the ledger posts the sum: the coin is struck
+// the lamp-lit cloth with 140% over DIVIDEND is minted into a small brass coin in the theatre's dark; the moment it lands
+// the sage ledger paper floods out from it (dark → light flip from the coin itself; no paper before the rim has closed). Then the ledger posts the sum: the coin is struck
 // ₹5 (FACE VALUE), the coral 140% lifts off its rim into the multiplier row, a double rule is drawn, the ₹7 payout coin is
 // struck 1.4× the ₹5 coin's diameter (140% made visible), RECORD DATE is rubber-stamped. "The stock…": the page turns at
 // the spine onto graph-ruled paper; the ₹7 coin becomes the pen that draws the price line from IPO to the last close,
@@ -33,7 +33,14 @@ E.shot('LedgerPost', ctx => {
   // ---- clock (every mark is a spoken word)
   const tBut = at.but, tIris = tBut + 0.1, tMint = tBut + 0.26, tFive = at.five, tFace = at.face, tSo = at.so, tSeven = at.seven;
   const tStamp = at.share - 0.3, tThe = at.the, tTurn = tThe + 0.42, tStock = at.stock, tPct = at.pct, tIpo = at.ipo, tPrice = at.price, tEnd = at.end;
-  const tRun1 = tPct - 0.05, tRound = Math.min(tEnd + 0.38, N - 0.2);
+  // fix loop 1 (pacer): uneven entries inside the holds. face 6.338 → its heading rule +0.30 → the coral 140% winds up +0.85
+  // (just before it leaves on "so"); the pen dashes IPO → listing close in 0.30 s, rests on it, then runs the closes for
+  // 0.55 s, so The · stock · listing · last close · +4.9% · (hold) · IPO step 0.26 / 0.30 / 0.55 / ~0.13 / 0.83 s.
+  const tRule = tFace + 0.3, tWind = Math.min(tFace + 0.85, tSo - 0.18);
+  const tRunA = tStock + 0.3, tRunB = tRunA + 0.08, tRun1 = Math.min(tRunB + 0.47, tPct - 0.05), tRound = Math.min(tEnd + 0.38, N - 0.2);
+  // fix loop 1 (transitioner): no paper before the rim has closed. The theatre stays dark around the closing rim; when the
+  // coin lands the sage paper floods out from it (quick-standard, 0.12 s, over the dark theatre, which stays underneath)
+  const tPaper = tMint - 0.02, PAPER_D = 0.12;
   const STAKE = String((ctx.prev && ctx.prev.props && ctx.prev.props.stake) || p.divLabel);   // the hook's stake word, minted
 
   // ---- figures (computed, never typed)
@@ -56,6 +63,7 @@ E.shot('LedgerPost', ctx => {
   const path = pts.map((q, i) => ({ x: X0 + i * (X1 - X0) / (pts.length - 1), y: yOf(q.v) }));
   const segL = path.slice(1).map((q, i) => Math.hypot(q.x - path[i].x, q.y - path[i].y)), LEN = segL.reduce((a, b) => a + b, 0);
   const along = s => { let i = 0; while (i < segL.length - 1 && s > segL[i]) { s -= segL[i]; i++ } const k = Math.min(1, s / segL[i]); return { x: E.lerp(path[i].x, path[i + 1].x, k), y: E.lerp(path[i].y, path[i + 1].y, k), i, k } };
+  const runS = t => t < tRunA ? segL[0] * edge(E.P(t, tStock, tRunA)) : t < tRunB ? segL[0] : segL[0] + (LEN - segL[0]) * edge(E.P(t, tRunB, tRun1));
   const END = path[path.length - 1], YIPO = yOf(p.issue.value), SLAB = p.dps.value / (HIV - LOV) * YH;   // ₹7 in chart px
   const RC = 34;                                                    // the coin as the pen
 
@@ -117,19 +125,22 @@ E.shot('LedgerPost', ctx => {
     txt(g, PCT, 0, -r * 0.39, { font: `900 100px ${FR}`, w: r * 1.42, fill: C.shadow });
     txt(g, STAKE, 0, r * 0.4, { font: `900 100px ${FR}`, w: r * 1.42, fill: C.shadow });
   };
-  const faceVal = (txtV, small) => (g, r) => {
+  const faceVal = (txtV, small, wind = 0) => (g, r) => {
     txt(g, txtV, 0, r * 0.1, { font: `800 100px ${AR}`, stretch: 'condensed', w: r * (txtV.length > 2 ? 1.25 : 1.05), fill: C.ink });
-    if (small) txt(g, PCT, 0, -r * 0.62, { font: `900 100px ${FR}`, w: r * 0.75, fill: C.counter, al: small });
+    if (small) { g.save(); g.translate(0, -r * 0.62); g.rotate(-0.12 * wind); txt(g, PCT, 0, 0, { font: `900 100px ${FR}`, w: r * 0.75 * (1 + 0.16 * wind), fill: C.counter, al: small }); g.restore() }
   };
 
   function init() {
     if (!document.fonts || !document.fonts.check(`800 100px ${AR}`) || !document.fonts.check(`900 100px ${FR}`)) return false;
+    L.faceW = L.face.scrollWidth || 0;
     FIB = fibre();
     return (ready = true);
   }
   const lab = (html, x, y, extra = '') => E.el(`<div class="abs" style="left:${x}px;top:${y}px;font-family:Inter,sans-serif;font-weight:600;font-size:40px;line-height:1;letter-spacing:.05em;color:${C.ink};white-space:nowrap;opacity:0;${extra}">${html}</div>`);
   // an entry is written along its rule, left to right (clip), slightly soft while the ink is wet
-  const post = (el, t, t0, d = 0.24, dim = 1) => { const k = line(E.P(t, t0, t0 + d)); E.css(el, { opacity: String(k > 0 ? dim : 0), clipPath: `inset(-12px ${((1 - k) * 102).toFixed(1)}% -12px -12px)`, filter: k < 1 ? `blur(${((1 - k) * 2).toFixed(1)}px)` : 'none' }) };
+  // fix loop 1 (critic: "DIVID" read clipped): an entry is inked whole — it soaks into the paper from a soft blot (blur,
+  // a short sideways settle along its rule), never a partly written word or figure
+  const post = (el, t, t0, d = 0.24, dim = 1) => { const k = line(E.P(t, t0, t0 + d)); E.css(el, { opacity: String(Math.min(1, k * 1.6) * dim), transform: `translateX(${((1 - k) * -14).toFixed(1)}px)`, filter: k < 1 ? `blur(${((1 - k) * 7).toFixed(1)}px)` : 'none' }) };
 
   return {
     z: 7,
@@ -137,10 +148,10 @@ E.shot('LedgerPost', ctx => {
     // one slow creep in after the turn (zoom never reverses); identity through the iris so the coin rim meets the hook
     keys: [[T, 478, 860, 1.0], [tMint + 0.04, 478, 860, 1.0], [N + 0.45, 486, 850, 1.045]],
     fast: [[tBut, tMint + 0.02], [tThe, tTurn]],
-    events: [tBut, tIris, tMint, tMint + 0.2, tMint + 0.45, tFive, tFive + 0.3, tFace, tFace + 0.5, tSo, tSo + 0.25, tSeven, tSeven + 0.15, tSeven + 0.45,
-      tStamp, tThe, tThe + 0.25, tStock, ...path.slice(1).map((q, i) => tStock + (tRun1 - tStock) * (i + 1) / (path.length - 1) * 0.92), tPct, tPct + 0.25, tPct + 0.6,
+    events: [tBut, tIris, tMint, tPaper + PAPER_D, tMint + 0.45, tFive, tFive + 0.3, tFace, tRule, tWind, tSo, tSo + 0.25, tSeven, tSeven + 0.15, tSeven + 0.45,
+      tStamp, tThe, tThe + 0.25, tStock, tRunA, tRun1, tPct - 0.03, tPct + 0.25,
       tIpo, tPrice, tPrice + 0.25, tRound, N],
-    capModes: [[tMint, N + 0.3, 'light']],
+    capModes: [[tMint + 0.02, N + 0.3, 'light']],   // the hook's dark span runs to N + 0.40 = the frame the paper floods the band
     build() {
       const can = (asset) => E.el(`<canvas class="abs" ${asset ? `data-asset="${asset}"` : ''} width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px"></canvas>`);
       cvB = can('ledger-chart-page'); divB = E.el('<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>');
@@ -152,6 +163,7 @@ E.shot('LedgerPost', ctx => {
       L.per = lab(E.esc(p.perLabel), 110, 1028, `color:rgba(${C.inkRGB},.72)`);
       L.stamp = E.el(`<div class="abs" data-asset="record-stamp" style="left:100px;top:1166px;padding:9px 16px 8px;border:3px solid rgba(${C.inkRGB},.85);border-radius:6px;font-family:Inter,sans-serif;font-weight:600;font-size:39px;line-height:1;letter-spacing:.02em;color:rgba(${C.inkRGB},.88);white-space:nowrap;opacity:0;transform-origin:30% 50%">${E.esc(p.record.display)}</div>`);
       divA.append(L.face, L.div, L.per, L.stamp);
+      L.faceW = 0;
       // page two: the price account
       L.ipo = lab(E.esc(`${p.ipoLabel} ${IPO}`), 120, YIPO + 16);
       L.last = lab(E.esc(LAST), 0, END.y - 20, 'width:722px;text-align:right;left:0');
@@ -187,16 +199,24 @@ E.shot('LedgerPost', ctx => {
       const clink = t >= tMint ? 0.055 * Math.sin(6.283 * 7 * (t - tMint)) * decay(t, tMint, 0.09) : 0;
       const strike = t >= tFive ? 1 - 0.07 * (1 - pop(E.P(t, tFive, tFive + 0.14))) : 1;
       const kPost = heavy(E.P(t, tSo, tSo + 0.36));                     // on "so" the coin is posted into its ledger row
-      const r1 = (t < tMint ? ringR : E.lerp(RA, R1, kPost) * (1 + clink)) * strike;
+      const push = 1 + 0.012 * Math.max(0, Math.min(t, tSo) - tFace);     // fix loop 1 (pacer): the hold stays alive, 1.2 %/s
+    const r1 = (t < tMint ? ringR : E.lerp(RA * push, R1, kPost) * (1 + clink)) * strike;
       const c1 = t < tMint ? ringC : { x: E.lerp(CA.x, C1.x, kPost), y: E.lerp(CA.y, C1.y, kPost) };
       const faceIn = E.P(t, tMint - 0.06, tMint + 0.01);                // my struck face takes over from the hook's pixels
       const dimA = glide(E.P(t, tSeven, tSeven + 0.4));                 // posted entries go to pencil once the total is struck
 
       // ---------- page one: sage paper with the hole the hook shows through
       if (showA) {
-        cvA.style.display = 'block'; divA.style.display = 'block';
+        cvA.style.display = t < tBut ? 'none' : 'block'; divA.style.display = 'block';   // before "But" the hook is the whole frame
         const g = cvA.getContext('2d');
-        paper(g, g => {
+        const kPaper = quick(E.P(t, tPaper, tPaper + PAPER_D));
+        const theatre = () => {                                           // the hook's theatre, gone near-black, a lamp's warmth left by the coin
+          const d = g.createRadialGradient(ringC.x, ringC.y, 60, ringC.x, ringC.y + 120, 1250);
+          d.addColorStop(0, '#1B2A22'); d.addColorStop(0.45, '#0C1A18'); d.addColorStop(1, '#050E0E');
+          g.fillStyle = d; g.fillRect(0, 0, 1080, 1920);
+        };
+        if (kPaper <= 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; theatre() }
+        else paper(g, g => {
           // the ruling: feint lines drawn in by the ruling pen once the paper exists
           for (let i = 0, y = 290; y <= 1220; i++, y += 70) {
             const k = line(E.P(t, tMint + 0.03 + i * 0.022, tMint + 0.33 + i * 0.022)); if (k <= 0) continue;
@@ -208,7 +228,16 @@ E.shot('LedgerPost', ctx => {
           // the double rule of the total, drawn after the multiplier lands
           const kr = line(E.P(t, tSo + 0.2, tSo + 0.48));
           if (kr > 0) { g.fillStyle = C.ink; g.globalAlpha = 1 - 0.45 * dimA; g.fillRect(494, SUM_Y, 392 * kr, 3); g.fillRect(494, SUM_Y + 9, 392 * kr, 3); g.globalAlpha = 1 }
+          // the FACE VALUE heading is ruled under on its own beat (+0.30 s after "face"): a bookkeeper's ink stroke
+          const ku = line(E.P(t, tRule, tRule + 0.2));
+          if (ku > 0 && L.faceW) { g.fillStyle = C.ink; g.globalAlpha = 1 - 0.55 * dimA; g.fillRect(110, 522, L.faceW * ku, 3.2); g.globalAlpha = 1 }
         });
+        if (kPaper > 0 && kPaper < 1) {                                   // the flood front: soft-edged, racing out from the coin
+          const Rf = E.lerp(RA * 0.9, 2300, kPaper);
+          const m = g.createRadialGradient(CA.x, CA.y, Math.max(0, Rf - 340), CA.x, CA.y, Rf); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+          g.save(); g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 1080, 1920);
+          g.globalCompositeOperation = 'destination-over'; theatre(); g.restore();
+        }
         if (t >= tBut && t < tMint + 0.02) {                            // cut the iris: the hook layer shows through the closing rim
           g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.beginPath(); g.arc(ringC.x, ringC.y, Math.max(1, ringR - 1), 0, 6.283); g.fill(); g.restore();
         }
@@ -224,7 +253,7 @@ E.shot('LedgerPost', ctx => {
             const al = 1 - 0.42 * dimA;
             // before the strike: the minted headline; on "five" the die strikes ₹5 and the 140% shrinks to the rim in coral
             const smallK = t < tSo + 0.08 ? glide(E.P(t, tFive, tFive + 0.18)) : 0;
-            coin(g, c1.x, c1.y, r1, t, t < tFive ? faceMint : faceVal(FACE, smallK), al, 1);
+            coin(g, c1.x, c1.y, r1, t, t < tFive ? faceMint : faceVal(FACE, smallK, pop(E.P(t, tWind, tWind + 0.16))), al, 1);
             if (t >= tFive && t < tFive + 0.2) {                        // the strike's flash ring on the paper
               const q = E.P(t, tFive, tFive + 0.2); g.strokeStyle = `rgba(255,255,255,${0.7 * (1 - q)})`; g.lineWidth = 6 * (1 - q) + 1;
               g.beginPath(); g.arc(c1.x, c1.y, r1 * (1 + 0.35 * q), 0, 6.283); g.stroke();
@@ -234,9 +263,9 @@ E.shot('LedgerPost', ctx => {
         // the coral 140% leaves the coin's rim and becomes the multiplier row: × 140%
         if (t >= tSo + 0.08) {                                            // a reaction to the coin's post, 0.08 s behind it
           const k = heavy(E.P(t, tSo + 0.08, tSo + 0.44));
-          const x = E.lerp(c1.x, ROW_X.x + 26, k), y = E.lerp(c1.y - r1 * 0.62, ROW_X.y, k), w = E.lerp(r1 * 0.75, 196, k);
+          const x = E.lerp(c1.x, ROW_X.x + 26, k), y = E.lerp(c1.y - r1 * 0.62, ROW_X.y, k), w = E.lerp(r1 * 0.75 * 1.16, 196, k);
           g.save(); g.globalAlpha = 1 - 0.5 * dimA;
-          txt(g, PCT, x, y, { font: `900 100px ${FR}`, w, fill: C.counter });
+          g.translate(x, y); g.rotate(-0.12 * (1 - k)); txt(g, PCT, 0, 0, { font: `900 100px ${FR}`, w, fill: C.counter }); g.setTransform(1, 0, 0, 1, 0, 0);
           if (k > 0.9) txt(g, '×', ROW_X.x - 108, ROW_X.y + 2, { font: `800 76px ${AR}`, stretch: 'condensed', fill: C.ink, al: (k - 0.9) * 10 });
           g.restore();
         }
@@ -264,8 +293,8 @@ E.shot('LedgerPost', ctx => {
           g.save(); g.strokeStyle = `rgba(${C.inkRGB},${0.6 - 0.25 * glide(E.P(t, tPrice, tPrice + 0.3))})`; g.lineWidth = 3; g.setLineDash([14, 10]);
           g.beginPath(); g.moveTo(120, YIPO); g.lineTo(120 + 750 * kb, YIPO); g.stroke(); g.restore();
           // the pen run: the ₹7 coin draws the price from IPO to the last close
-          const kRun = edge(E.P(t, tStock, tRun1)), s = LEN * kRun, tip = along(s);
-          if (kRun > 0) {
+          const s = runS(t), kRun = s / LEN, tip = along(s);
+          if (t > tStock) {
             g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
             g.strokeStyle = C.ink; g.lineWidth = 6;
             g.beginPath(); g.moveTo(path[0].x, path[0].y);
@@ -273,17 +302,17 @@ E.shot('LedgerPost', ctx => {
             g.lineTo(tip.x, tip.y); if (tip.i === 0) g.setLineDash([1, 15]);
             g.stroke(); g.restore();
             if (tip.i > 0) { g.save(); g.strokeStyle = C.ink; g.lineWidth = 6; g.setLineDash([1, 15]); g.lineCap = 'round'; g.beginPath(); g.moveTo(path[0].x, path[0].y); g.lineTo(path[1].x, path[1].y); g.stroke(); g.restore() }
-            const done = kRun >= 1 ? path.length - 1 : tip.i;          // each close gets its ink dot as the pen passes it
+            const done = kRun >= 0.9999 ? path.length - 1 : tip.i + (tip.k >= 0.999 ? 1 : 0);          // each close gets its ink dot as the pen passes it
             for (let i = 1; i <= done; i++) { g.fillStyle = C.ink; g.beginPath(); g.arc(path[i].x, path[i].y, 7, 0, 6.283); g.fill() }
             g.fillStyle = `rgba(${C.inkRGB},.5)`; g.beginPath(); g.arc(path[0].x, path[0].y, 7, 0, 6.283); g.fill();
           }
           // +4.9% vs IPO: the measuring bracket from the last close down to the IPO rule, and the figure stamped whole
-          if (t >= tPct) {
+          if (t >= tPct - 0.03) {
             const kb2 = line(E.P(t, tPct, tPct + 0.2)), yb = E.lerp(END.y, YIPO, kb2);
             g.fillStyle = C.ink; g.fillRect(829, END.y, 3, yb - END.y); g.fillRect(814, END.y - 1.5, 33, 3); if (kb2 >= 1) g.fillRect(814, YIPO - 1.5, 33, 3);
-            const kh = pop(E.P(t, tPct, tPct + 0.14));
-            g.save(); g.translate(870, 560); g.scale(E.lerp(1.06, 1, kh), E.lerp(1.06, 1, kh));
-            txt(g, VS_T, 0, -80, { font: `800 230px ${AR}`, stretch: 'condensed', fill: C.ink, align: 'right' });
+            const kh = pop(E.P(t, tPct - 0.03, tPct + 0.17));             // impact-pop over 0.20 s: lands on the word, ~5 frames
+            g.save(); g.translate(870, 560); g.scale(E.lerp(0.78, 1, kh), E.lerp(0.78, 1, kh));
+            txt(g, VS_T, 0, -80, { font: `800 230px ${AR}`, stretch: 'condensed', fill: C.ink, align: 'right', al: Math.max(0, Math.min(1, kh)) });
             g.restore();
           }
         });
@@ -318,7 +347,7 @@ E.shot('LedgerPost', ctx => {
           const k = heavy(E.P(t, tThe, tStock)), lift = Math.sin(Math.PI * k);
           coin(og, E.lerp(C2.x, path[0].x, k), E.lerp(C2.y, path[0].y, k) - 70 * lift, E.lerp(R2, RC, k) * (1 + 0.06 * lift), t, faceVal(DPS, 0), 1, 1 + 1.6 * lift, -1.2 * k);
         } else if (t < tPrice) {
-          const kRun = edge(E.P(t, tStock, tRun1)), s = LEN * kRun, tip = along(s);
+          const s = runS(t), tip = along(s);
           coin(og, tip.x, tip.y, RC, t, faceVal(DPS, 0), 1, 1, -1.2 + s / RC);
         } else {
           // the coin squashed to its true height on this chart: ₹7 of a ₹1,746 share; then round again, teetering on the end

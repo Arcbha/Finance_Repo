@@ -280,6 +280,7 @@
  "localFiles": [
   "FundVault",
   "LedgerPost",
+  "LedgerWorld",
   "ShadowShow"
  ],
  "background": null,
@@ -678,7 +679,7 @@
     }
    ],
    "out": 2.453,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 2.453,
@@ -704,7 +705,7 @@
     }
    ],
    "out": 4.598,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 4.598,
@@ -742,7 +743,7 @@
     }
    ],
    "out": 6.338,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 6.338,
@@ -762,7 +763,7 @@
     }
    ],
    "out": 7.425,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 7.425,
@@ -800,7 +801,7 @@
     }
    ],
    "out": 9.748,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 9.748,
@@ -838,7 +839,7 @@
     }
    ],
    "out": 11.162,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 11.162,
@@ -870,7 +871,7 @@
     }
    ],
    "out": 13.063,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 13.063,
@@ -902,7 +903,7 @@
     }
    ],
    "out": 14.298,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 14.298,
@@ -928,7 +929,7 @@
     }
    ],
    "out": 15.309,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 15.309,
@@ -954,7 +955,7 @@
     }
    ],
    "out": 16.284,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 16.284,
@@ -980,7 +981,7 @@
     }
    ],
    "out": 17.845,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 17.845,
@@ -1012,7 +1013,7 @@
     }
    ],
    "out": 19.2,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 19.2,
@@ -1044,7 +1045,7 @@
     }
    ],
    "out": 21.07,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 21.07,
@@ -1082,7 +1083,7 @@
     }
    ],
    "out": 23.545,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 23.545,
@@ -1120,7 +1121,7 @@
     }
    ],
    "out": 26.878,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 26.878,
@@ -1158,7 +1159,7 @@
     }
    ],
    "out": 28.99,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 28.99,
@@ -1190,7 +1191,7 @@
     }
    ],
    "out": 31.55,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 31.55,
@@ -1228,7 +1229,7 @@
     }
    ],
    "out": 33.876,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 33.876,
@@ -1266,7 +1267,7 @@
     }
    ],
    "out": 35.369,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 35.369,
@@ -1292,7 +1293,7 @@
     }
    ],
    "out": 37.548,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 37.548,
@@ -1324,7 +1325,7 @@
     }
    ],
    "out": 39.781,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 39.781,
@@ -1362,7 +1363,7 @@
     }
    ],
    "out": 40.106,
-   "style": "serif"
+   "style": "ledger-ink"
   },
   {
    "in": 40.106,
@@ -1388,7 +1389,7 @@
     }
    ],
    "out": 40.181,
-   "style": "serif"
+   "style": "ledger-ink"
   }
  ]
 }
