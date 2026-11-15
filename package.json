@@ -25,7 +25,9 @@
     "studio:setup": "pip install -r requirements-studio.txt && python3 -m playwright install chromium",
     "style-audit": "python3 engine/style_audit.py",
     "motion:setup": "cd .claude/skills/reanimate/scripts && bun install --silent",
-    "motion": "python3 engine/motion_check.py"
+    "motion": "python3 engine/motion_check.py",
+    "skills:remotion": "bash scripts/fetch-skills.sh",
+    "studio:media-setup": "pip install -r requirements-media.txt"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

@@ -16,7 +16,7 @@ You are the **pacer** of the Rupee Mechanics studio. The editor's verdict on the
 - `studio/PACING.md` (the house pacing rules learned from references; may not exist yet) and `studio/pacing-profile.json`
 - `studio/reels/<slug>/audit/pacing.txt` + `pacing.json` (you produce them), `build/timeline.json`, `shotlist.json`, `script.md` (narration only)
 - Previous `audit/pacing-*.md` for this reel
-- In learn mode: `references/index.json`, the named cards' `card.md`, `sheet.jpg`, `motion/spec.md` if present, and `references/inbox/<id>.json` (the editor's note)
+- In learn mode: `references/index.json`, the named cards' `card.md`, `sheet.jpg`, `motion/spec.md` if present, `audio.json` + `words.json` if present (the sound clock: `python3 engine/rhythm.py all <id>` makes them — music tempo/beats via librosa, word timing via WhisperX/faster-whisper; `--learn` then records beat_sync / onset_sync / word_sync / wpm per reference: how many visual hits land on the beat and on the words), and `references/inbox/<id>.json` (the editor's note)
 Nothing else: no journal, no engine code, no other reels.
 
 ## check <slug> [loop n]

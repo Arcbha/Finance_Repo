@@ -109,7 +109,21 @@ def learn(cards):
     refs = []
     for c in cards:
         r = analyse(ml.ref_video(c, ROOT))
-        refs.append({"id": c, **{k: r[k] for k in ("duration", "hits_per_10s", "gap_median", "gap_cv", "metronome_share", "gap_longest", "hook_energy", "contrast", "still_share", "no_read_longest")}})
+        ref = {"id": c, **{k: r[k] for k in ("duration", "hits_per_10s", "gap_median", "gap_cv", "metronome_share", "gap_longest", "hook_energy", "contrast", "still_share", "no_read_longest")}}
+        # the sound clock (engine/rhythm.py): how many visual hits land on a music beat / strong onset / spoken word.
+        # Recorded for the pacer to learn from; not a gate until enough references carry it.
+        import rhythm
+        cd = ROOT / "references/cards" / c
+        if (cd / "audio.json").exists():
+            a = json.loads((cd / "audio.json").read_text())
+            ref["tempo"] = a.get("tempo")
+            ref["beat_sync"] = rhythm.sync(r["hit_times"], a.get("beats", []), 0.08)
+            ref["onset_sync"] = rhythm.sync(r["hit_times"], a.get("strong_onsets", []), 0.08)
+        if (cd / "words.json").exists():
+            w = json.loads((cd / "words.json").read_text())["words"]
+            ref["word_sync"] = rhythm.sync(r["hit_times"], [x["at"] for x in w], 0.12)
+            ref["wpm"] = round(len(w) / max(1e-3, w[-1]["end"] - w[0]["at"]) * 60) if len(w) > 1 else None
+        refs.append(ref)
     col = lambda k: [x[k] for x in refs]
     lo = lambda k, f=0.85: round(min(col(k)) * f, 2)
     hi = lambda k, f=1.15: round(max(col(k)) * f, 2)
@@ -128,6 +142,9 @@ def learn(cards):
     print(f"✓ {PROFILE.relative_to(ROOT)} · {len(refs)} reference(s)")
     for x in refs:
         print(f"  {x['id']}: {x['hits_per_10s']} hits/10s · gap {x['gap_median']}s CV {x['gap_cv']} · metronome {int(x['metronome_share'] * 100)}% · hook {x['hook_energy']}× · contrast {x['contrast']} · still {int(x['still_share'] * 100)}%")
+        snd = " · ".join(f"{k} {x[k]}" for k in ("tempo", "beat_sync", "onset_sync", "word_sync", "wpm") if x.get(k) is not None)
+        if snd:
+            print(f"    sound: {snd}")
     print("  gates:", json.dumps(gates_))
 
 

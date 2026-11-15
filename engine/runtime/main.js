@@ -16,6 +16,9 @@ window.ready = (async () => {
   }
   window.DUR = tl.duration;
 
+  // engine libraries a reel opts into (shotlist.libs → three, gsap, lottie) and files it preloads (engine/runtime/libs.js)
+  await E.loadLibs(tl.libs || [], tl.preload || {}, reel);
+
   // reel-local shots (studio/reels/<slug>/shots/<Type>.js): written for this reel by the director; same contract as engine shots
   for (const name of tl.localFiles || tl.localShots || []) await new Promise((ok, bad) => {
     const s = document.createElement('script'); s.src = reel + '/shots/' + name + '.js'; s.onload = ok;

@@ -13,6 +13,7 @@ You own **section 3 only** (studio/SECTIONS.md). The editor (2026-11-11): "third
 - `studio/reels/<slug>/notes.md` (S3 rows/times, the `S2 exit pose`), `script.md`, `timings.json`, `captions.json`, `prices.json` + figures, `color.json` + `color.md`, the S2 shot file (only to know its last frame)
 - `studio/ledger/setpiece-director.json` (industry devices used — cooldowns in `engine/ledger.py`)
 - how this industry physically works: research it (WebSearch/WebFetch) — the plant, the instrument, the flow of money or goods — until you can name the object or process only this industry has
+- `.claude/skills/anatomy/STUDIO.md` (the object is the explanation — then its SKILL.md concept table and `references/craft.md` parts vocabulary; Figure size only) and `engine/MOTION-KIT.md` § Libraries (three.js with depth of field / bloom, GSAP, Lottie, springs, particles)
 - at most 2 reference cards, `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md`, one engine shot as a worked example (e.g. `studio/reels/spacex-earnings/shots/Trajectory.js` is the benchmark)
 Never open the journal, other reels' files (except the spacex benchmark shot) or `golden/`.
 
