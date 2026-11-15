@@ -96,7 +96,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 - One continuous take for the whole script (never per line). The master uses it directly: zero voice seams.
 - SFX: `sfx.json`, all four families (riser / whoosh / machine / designed one-off), no cue twice, ≥80ms off any clause start, one accent per beat, land transients on the frame motion *settles*. `npm run sfx -- <slug> --check` validates without spending credits.
 - Mix: voice −16 LUFS, SFX ducked −7 dB, room bed −31 dBFS, peak −1 dBFS. Never edit master.wav by hand.
-- Credit-free SFX: `python3 engine/sfx_library.py search "whoosh"` → `get <id> <reel dir> --as sfx-NN-<family>` (Openverse, CC0/public domain only, logged in `audio/library.json`). Freesound's CDN refuses cloud machines: download from the printed page and register with `--file`.
+- Credit-free SFX: `python3 engine/sfx_library.py search "whoosh"` → `get <id> <reel dir> --as sfx-NN-<family>` (Openverse, any licence, source logged in `audio/library.json`). Freesound's CDN refuses cloud machines: download from the printed page and register with `--file`.
 - If an ElevenLabs call fails, say the exact error in one line. Fallback download points: VO https://elevenlabs.io/app/flows/Mftt0A7niGRs0rMlLm1L · SFX https://elevenlabs.io/app/sound-effects (files go in `reels/<slug>/audio/` as `vo-full.mp3` / `sfx-NN-<family>.mp3`).
 
 ## Trigger: "Audit before publish" (or /audit)
