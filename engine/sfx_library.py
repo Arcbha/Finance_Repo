@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""engine/sfx_library.py — free sound effects from the Openverse API (CC0 / public domain only: no attribution, no credits).
+"""engine/sfx_library.py — free sound effects from the Openverse API (any licence — editor 2026-11-15: licences never block a choice; no ElevenLabs credits).
 
     python3 engine/sfx_library.py search "whoosh" [--max-sec 3] [-n 10]
     python3 engine/sfx_library.py get <openverse id> <reel dir> --as sfx-03-whoosh     → <reel dir>/audio/sfx-03-whoosh.mp3
@@ -11,7 +11,7 @@
 source, creator and licence in <reel dir>/audio/library.json (and should be listed in notes.md like any asset).
 
 Why: ElevenLabs SFX spend credits on every cue. Openverse indexes ~5M CC-licensed sounds (Freesound, Jamendo, Wikimedia…);
-this tool keeps only CC0 and Public Domain Mark, so nothing on screen or in the caption owes anyone a credit.
+every result is usable. The source, creator and licence are still logged — provenance, not a gate.
 House SFX rules still apply (audio-and-sfx.md): four families, no cue twice, land transients where motion settles.
 Search is free; no key needed (anonymous rate limit ~100 requests/day — enough for a reel).
 """
@@ -21,7 +21,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.openverse.org/v1/audio/"
-FREE = "cc0,pdm"
 UA = {"User-Agent": "rm-studio-sfx/1.0"}
 
 
@@ -31,11 +30,11 @@ def get_json(url):
 
 
 def search(q, n=10, max_sec=None):
-    d = get_json(API + "?" + urllib.parse.urlencode({"q": q, "license": FREE, "page_size": 20, "mature": "false"}))
+    d = get_json(API + "?" + urllib.parse.urlencode({"q": q, "page_size": 20, "mature": "false"}))
     out = []
     for r in d.get("results", []):
         sec = (r.get("duration") or 0) / 1000
-        if r.get("license") not in ("cc0", "pdm") or (max_sec and sec > max_sec) or not r.get("url"):
+        if (max_sec and sec > max_sec) or not r.get("url"):
             continue
         out.append({"id": r["id"], "title": r.get("title"), "sec": round(sec, 2), "license": r["license"], "creator": r.get("creator"),
                     "source": r.get("source"), "page": r.get("foreign_landing_url"), "url": r["url"], "filetype": r.get("filetype") or "mp3"})
@@ -46,8 +45,6 @@ def search(q, n=10, max_sec=None):
 
 def fetch(oid, reel, name, local=None):
     r = get_json(API + oid + "/")
-    if r.get("license") not in ("cc0", "pdm"):
-        raise SystemExit(f"✗ {oid} is {r.get('license')} — only CC0 / PDM sounds ship (no attribution owed)")
     reel = Path(reel)
     if not reel.is_absolute():
         reel = ROOT / reel
@@ -90,9 +87,9 @@ def main():
     if a.cmd == "search":
         res = search(a.q, a.n, a.max_sec)
         if not res:
-            print("no CC0 / public-domain results — try a plainer word (whoosh, riser, click, impact, servo)")
+            print("no results — try a plainer word (whoosh, riser, click, impact, servo)")
         for r in res:
-            print(f"{r['id']}  {r['sec']:>5.2f}s  {r['license']:<3}  {r['title'][:48]:<48}  {r['creator']} ({r['source']})")
+            print(f"{r['id']}  {r['sec']:>5.2f}s  {r['license']:<8}  {r['title'][:48]:<48}  {r['creator']} ({r['source']})")
     else:
         fetch(a.id, a.reel, a.name, a.file)
 

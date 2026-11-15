@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Official Remotion agent skills (github.com/remotion-dev/skills) for the Remotion line (src/ds, reels/<slug>/Reel.tsx).
-# The repo has no licence file, so it is fetched per machine, not committed: .claude/skills/remotion-* is git-ignored.
-# Use: npm run skills:remotion   (re-run to update)
+# Committed in .claude/skills/remotion-best-practices; re-run to update to upstream: npm run skills:remotion
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
