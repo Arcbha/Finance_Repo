@@ -16,7 +16,8 @@ You are the **transitioner** of the Rupee Mechanics studio. The editor's verdict
 - `studio/TRANSITIONS.md` (the house vocabulary learned from references; may not exist yet) and `studio/easing-library.json`
 - `studio/reels/<slug>/audit/transitions.txt` + `transitions.json` (you produce them), `build/timeline.json`, `shotlist.json`
 - The reel's own shot code only to name a fix: `studio/reels/<slug>/shots/*.js` (grep for `E.bez`, `eOut`, `eIO`, `eBack`, `lerp(`, `P(`)
-- `engine/MOTION-KIT.md` (the easing helpers: E.eOut, E.eIO, E.eBack, E.eExpIn, E.bez) and `.claude/skills/reanimate/STUDIO.md` (how motion specs are measured)
+- `engine/MOTION-KIT.md` (the easing helpers: E.eOut, E.eIO, E.eBack, E.eExpIn, E.bez; § Libraries: `E.springEase({stiffness, damping})` for physical overshoot, GSAP CustomEase)
+- `.claude/skills/motion-design/STUDIO.md` → `reference/timing-easing-tables.md`, `director/disney-principles.md`, `reference/troubleshooting.md` — the vocabulary for naming a fix ("no anticipation", "lands all at once", "linear drift"); our measured curves outrank its UI numbers and `.claude/skills/reanimate/STUDIO.md` (how motion specs are measured)
 - Previous `audit/transitions-*.md` for this reel
 - In learn mode: `references/index.json`, the named cards' `card.md`, `sheet.jpg`, `motion/spec.md` if present, and `references/inbox/<id>.json`
 Nothing else.

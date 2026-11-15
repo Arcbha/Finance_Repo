@@ -12,7 +12,7 @@ You own **section 2 only** (studio/SECTIONS.md): THE TURN and the explainer's fr
 - `studio/SECTIONS.md`, `studio/PLAYBOOK.md` (Taste & motion; T23, T25, T45–T47, V10), `studio/EXPLAINER.md` (grammar, library, never tried), `studio/HOOKS.md` §6½ and §7, `studio/design-languages.json`
 - `studio/reels/<slug>/notes.md` (S2 rows/times and the hook-director's `S1 exit pose`), `script.md`, `timings.json`, `captions.json`, `prices.json`, `color.json` (its `explainer` block) + `color.md`, the hook shot file (to hand off from it — edit it only to cut its exit at the turn)
 - `studio/ledger/explainer-director.json` (language, turn device, carrier — cooldowns in `engine/ledger.py`)
-- at most 2 reference cards fitting your language, `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md`
+- at most 2 reference cards fitting your language, `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md` (§ Libraries — DrawSVG line draws and MotionPath for charts, Lottie icons), `.claude/skills/motion-design/director/choreography.md` (stagger, the 1/3 rule)
 Never open the journal, other reels' files or `golden/`.
 
 ## Do

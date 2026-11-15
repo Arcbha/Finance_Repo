@@ -37,8 +37,31 @@ show it with `E.figAny(v, k)` (k = 0..1 count-up). Never type a number into a sh
 - canvas: `<canvas width=1080 height=1920>` in build, draw in render (grids, particles, charts) — deterministic only
 - objects: `E.objects.chip.hero(uid)` / `.inside(g, t, {...})`
 
+## Libraries (opt-in per reel: `shotlist.libs`, engine/runtime/libs.js, vendored in engine/runtime/vendor)
+Added 2026-11-15 from the editor's "20 GitHub repos" post. Use one when the idea needs it — never as decoration.
+Worked example (all three in one shot, rendered and checked): `engine/examples/libs/LibsDemo.js` + `shotlist-snippet.json`.
+- **three** (three.js r180 + post) → `const g = E.gl({parent: ctx.layer, camera: [0,0,10], fov: 35, env: true, bloom: {strength, radius, threshold},
+  dof: {focus, aperture, maxblur}, grain: .25, rgbShift: .0015, vignette: [1.1, 1.2], pixel: 4})`; build meshes into `g.scene`
+  (`THREE`, `THREEX.RoundedBoxGeometry|TextGeometry|SVGLoader|Line2…`), move them from t in render, then `g.draw(t)`.
+  Real 3D objects, depth of field, bloom on the one lit thing: the set piece's "real light and depth".
+- **gsap** (GSAP 3.13, free licence, every plugin) → `const tl = E.gsapTL(); tl.from(SplitText.create(el, {type: 'chars'}).chars,
+  {yPercent: 120, stagger: .04, duration: .6, ease: 'expo.out'}, v.at)` — positions are reel seconds; render: `E.seek(tl, t)`.
+  For kinetic type (SplitText), shape morphs (MorphSVGPlugin), line draws (DrawSVGPlugin), paths (MotionPathPlugin), curves
+  (`E.ease('land', 'M0,0 C0.22,1 0.36,1 1,1')`, CustomWiggle, CustomBounce). Never `gsap.to/from/fromTo/delayedCall` (compile rejects).
+- **lottie** (lottie-web, SVG renderer) → `shotlist.preload {"coin": "assets/coin.json"}`; `const L = E.lottie(el, 'coin')`; render:
+  `L.at(t - t0)`. Icons and illustrated loops from LottieFiles; recolour to the reel's tokens; the source URL goes in notes.md.
+- always available: `E.spring({stiffness, damping, mass})(seconds)` and `E.springEase(cfg)` → `{ease, dur, overshoot}` (physical springs,
+  closed form) · `E.rng(seed)` (seeded random) · `E.emitter({seed, n, from, life, origin, speed, spread, dir, gravity, drag})(t)` →
+  live particles at t (sparks, coins, dust; draw them on a canvas or into a THREE.Points).
+- `shotlist.preload {key: path}` also takes `.svg` (text, e.g. an anatomy figure → `.claude/skills/anatomy/STUDIO.md`), `.glb`
+  models (needs three) and `.typeface.json` fonts for TextGeometry → `E.data[key]`.
+- Nothing may depend on the previous frame (no frame-history effects, no simulation stepping): render.py seeks, samples motion
+  blur between frames and renders chunks in parallel. Same t → same pixels (checked 2026-11-15: 0 px difference out of order).
+- Motion vocabulary — why a move feels right (anticipation, follow-through, stagger, the 1/3 rule, one motion personality):
+  `.claude/skills/motion-design/STUDIO.md`. The machine as the explanation (set pieces): `.claude/skills/anatomy/STUDIO.md`.
+
 ## Hard rules (compile rejects or the audit fails)
-- Every frame is a pure function of `t`: no `Math.random` (use a seeded hash of the index), `Date.now`, CSS
+- Every frame is a pure function of `t`: no `Math.random` (use `E.rng(seed)`), `Date.now`, CSS
   `transition`/`animation`/`@keyframes`, timers, `fetch`.
 - Anchors land on spoken words; figures land at the end of their spoken figure.
 - Safe zone: content inside x 70–887, y 250–1500 (captions own 1236–1500 in play mode, ~1320–1450 in plain).

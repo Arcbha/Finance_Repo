@@ -12,7 +12,7 @@ You own **section 1 only** (studio/SECTIONS.md): the first ~3 s, from frame 0 to
 - `studio/SECTIONS.md`, `studio/PLAYBOOK.md` (Taste & motion; T40–T47 above all), `studio/HOOKS.md` §0, §1, §4, §6 (grammar, the move library, "never tried yet"), `studio/hook-registry.json`, `studio/hook-motifs.json`, `studio/design-languages.json`
 - `studio/reels/<slug>/notes.md` (the storyteller's S1 rows and times), `script.md`, `timings.json`, `color.json` + `color.md`, `prices.json`
 - `studio/ledger/director.json` (the hook slots: leader/impact/ground/exit families with cooldowns — `engine/ledger.py`)
-- at most 2 hook reference cards (`references/cards/<id>/card.md` + sheet; their `motion/spec.md` for timing), `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md`, one engine or reel-local shot file as a worked example
+- at most 2 hook reference cards (`references/cards/<id>/card.md` + sheet; their `motion/spec.md` for timing), `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md` (§ Libraries: GSAP SplitText/MorphSVG for kinetic type, three.js for a real 3D object with bloom/depth of field, springs, particles), `.claude/skills/motion-design/director/disney-principles.md` (anticipation → impact → follow-through), one engine or reel-local shot file as a worked example
 Never open the journal, other reels' files beyond the registry, or `golden/`.
 
 ## Do

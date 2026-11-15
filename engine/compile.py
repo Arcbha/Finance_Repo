@@ -337,9 +337,14 @@ def local_shot(reel, typ):
     for bad in ("Math.random", "Date.now", "performance.now", "requestAnimationFrame", "setTimeout", "setInterval", "@keyframes", "transition:", "animation:", "fetch(", "XMLHttpRequest"):
         if bad in src:
             raise CompileError(f"{f.relative_to(ROOT)}: '{bad}' is not allowed — every frame must be a pure function of t")
+    # engine libraries (engine/runtime/libs.js): GSAP only through paused timelines (E.gsapTL + E.seek), Lottie only at a frame
+    m = re.search(r"\bgsap\.(to|from|fromTo|delayedCall|ticker)\b|\.play\(|autoplay\s*:\s*true|new\s+THREE\.Clock|THREE\.Clock\(|getDelta\(", src)
+    if m:
+        raise CompileError(f"{f.relative_to(ROOT)}: '{m.group(0)}' runs on the wall clock — use E.gsapTL()+E.seek(tl, t), E.lottie(...).at(s), and move three.js objects from t")
     return {"props": spec.get("props", []), "anchors": spec.get("anchors", ["in"]), "local": True}
 
 
+LIBS = ("three", "gsap", "lottie")   # engine/runtime/vendor — opt-in per reel with shotlist.libs
 BROLL = {"stack": (2, 5), "collage": (2, 4), "cameo": (1, 1), "full": (1, 4)}
 
 
@@ -583,11 +588,19 @@ def compile_reel(arg, final=False):
                           "x": 478 + (24 if k % 2 else -24), "y": 900})
             last = c["in"]
 
+    libs, preload = sl.get("libs", []), sl.get("preload", {})
+    bad = [x for x in libs if x not in LIBS]
+    if bad:
+        raise CompileError(f"shotlist.libs: unknown {bad} — engine libraries are {', '.join(LIBS)} (engine/MOTION-KIT.md § Libraries)")
+    for k, p in preload.items():
+        if not re.fullmatch(r"[\w-]+", k) or not (reel / p).is_file():
+            raise CompileError(f"shotlist.preload {k!r}: {p} not found under the reel folder (paths are relative to studio/reels/<slug>/)")
     tl = {"slug": sl.get("slug", reel.name), "duration": round(duration, 3), "voiceEnd": clock.voice_end, "timingsSource": timings.get("source"),
           "brand": json.loads((ENGINE / "brand.json").read_text()), "theme": theme, "captionStyle": style, "figureKeys": bool(cap.get("figureKeys")), "ghosts": ghosts, "moves": moves,
           "broll": compile_broll(reel, sl.get("broll", []), clock),
           "localShots": sorted({s["type"] for s in shots if s["type"] not in man["shots"]}),
           "localFiles": sorted(f.stem for f in (reel / "shots").glob("*.js")) if (reel / "shots").exists() else [],
+          "libs": libs, "preload": preload,
           "background": sl.get("background"), "novelty": sl.get("novelty", []), "signature": sl.get("signature"), "camera": "v2" if camv2 else None, "shots": shots, "captions": kept}
     (reel / "build").mkdir(exist_ok=True)
     (reel / "build/timeline.json").write_text(json.dumps(tl, indent=1, ensure_ascii=False) + "\n")

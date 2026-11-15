@@ -15,7 +15,7 @@ reels move the way the reference moves. The look always stays ours: **motion-fai
 | 2 Capture — `capture.ts` (live pages) | not used; references are video files |
 | 2 Capture — `frames.ts` | ✓ reference windows and our render windows, 15 fps |
 | 3 Motion spec — `spec.md`, `easing.ts` | ✓ the studier writes `references/cards/<id>/motion/spec.md` |
-| 4 Build — CSS / Framer / GSAP | ✗ **forbidden** (E-013: every frame is a pure function of t). Build in a reel-local `E.shot`; the spec's curves go in as `E.bez(x1,y1,x2,y2)` |
+| 4 Build — CSS / Framer | ✗ **forbidden** (E-013: every frame is a pure function of t). Build in a reel-local `E.shot`; the spec's curves go in as `E.bez(x1,y1,x2,y2)` or `E.springEase(...)`. GSAP is allowed only as a paused timeline seeked to t (`E.gsapTL` + `E.seek`, shotlist.libs ["gsap"], engine/MOTION-KIT.md § Libraries) |
 | 5 Verify — `compare.ts`, `sheet.ts` | ✓ `engine/motion_check.py` (activity curve: cadence, snap rate, still read); `sheet.ts compare` for the critic's eyes |
 
 ## Commands
