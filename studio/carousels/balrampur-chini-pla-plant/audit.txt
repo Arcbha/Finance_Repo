@@ -1,8 +1,8 @@
-FAIL — 2 gate(s)
-carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-17 19:33 UTC
+PASS
+carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-17 19:55 UTC
 ✓ Slide count · 6 · want 3–10
 ✓ Opens on a cover · cover · want cover
-✗ Closes on the end card · clip · want end
+✓ Closes on the end card · end · want end
 ✓ Cover headline · 8 words · want ≤ 9
 ✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
@@ -12,9 +12,9 @@ carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-17 19:3
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (Mint, Pranati Deva, livemint, livemint.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “So what is the 39% really paying for?” · want studio/SCRIPT-RULEBOOK.md structure
-✓ Look rotation · 3d-crystal-macro → syrup-chart-light → crt-phosphor → manual-isometric → meme → tender-stamp · want every slide declares `look`; neighbours never share one
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
+✓ Look rotation · 3d-crystal-macro → syrup-chart-light → tender-stamp → crt-phosphor → meme → 3d-crystal-macro · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · crt-phosphor (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Slot mix · signature · data · wild · explainer · meme · proof · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer
+✓ Slot mix · signature · data · proof · wild · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

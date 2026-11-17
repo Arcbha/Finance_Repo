@@ -1,9 +1,9 @@
 {
  "_about": "The house font roster (editor 2026-11-17: 'play with fonts as art styles … not random for viewers, keep building the art'). Roles: headline = the rotating art face (stock name + big heading, one per post); body = the fixed voice (subtitles, explanation); data = the fixed numbers face (₹, %, dates, tabular figures); style = only inside a wild slide; devanagari = Hindi pairing. feel/fit are hand tags for the type-casting picker. Files: python3 engine/fonts.py fetch → engine/runtime/fonts/lib/<slug>/ + engine/runtime/fonts/library.css. Specimens: python3 engine/fonts.py specimen → studio/type/specimen.jpg. rupee/devanagari = the face has ₹ (U+20B9) / Devanagari glyphs (fonts.py checks); a face without ₹ never sets a figure: figures fall back to the fixed data face.",
  "fixed": {
-  "body": "inter",
-  "data": "archivo",
-  "_note": "the constant pair until the editor picks one (candidates: Satoshi + Inter, Geist + Geist, General Sans + Inter)"
+  "body": "satoshi",
+  "data": "the post's headline face when it has ₹ (rupee: true), else archivo",
+  "_note": "editor 2026-11-17: 'I prefer Satoshi and one creative liberty as per your choice' → Satoshi is the fixed body voice; each post picks ONE headline face from the roster (balrampur-chini-pla-plant: clash-display). Satoshi has no ₹, so figures never sit in Satoshi."
  },
  "fonts": {
   "inter": {

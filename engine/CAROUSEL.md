@@ -52,14 +52,15 @@ the next slide, so the swipe reads as one strip) and the footer (Swipe → on th
 ## Type system (house typography for carousels)
 | Role | Face | Size (1080 × 1350) | Line height · tracking | Use |
 |---|---|---|---|---|
-| Hero | Archivo 800, width 112 % | 132–300 px | 1.0 · −0.01 em | the ONE figure or stake of the slide; lands whole, never counts |
-| Heading | Archivo 800, width 112 % | 88 px (76–96) | 1.0 (lines step ≈ 102–106 px) · −0.01 em | the slide's sentence, ≤ 3 words a line, broken on meaning (subject \| verb \| figure \| stake) |
-| Subtitle / body | Inter 600–650 | 44–48 px | 1.15 · 0 | the explaining sentence, word by word on video slides |
-| Tag / kicker / chip | Inter 600, caps for kickers | 24–28 px | 1.2 · +0.12 em (kickers) | section label, dates, sources of the eye (₹ closes), chips |
+| Hero | the post's headline face (one per post from studio/type/roster.json; e.g. Clash Display 600), figures included when it has ₹ | 132–300 px | 1.0 · −0.01 em | the ONE figure or stake of the slide; lands whole, never counts |
+| Heading | the post's headline face | 88 px (76–96) | 1.0 (lines step ≈ 102–106 px) · −0.01 em | the slide's sentence, ≤ 3 words a line, broken on meaning (subject \| verb \| figure \| stake) |
+| Subtitle / body | **Satoshi** 600–800 (fixed, editor 2026-11-17) | 44–48 px | 1.15 · 0 | the explaining sentence, word by word on video slides |
+| Tag / kicker / chip | Satoshi 600–700, caps for kickers (a tag with ₹ uses the headline face) | 24–28 px | 1.2 · +0.12 em (kickers) | section label, dates, sources of the eye (₹ closes), chips |
 | Style face (wild slide only) | e.g. JetBrains Mono 500 | tag size | — | HUD / screen labels inside the wild look, never a sentence |
 - **The font library** (editor 2026-11-17): 33 faces in `studio/type/roster.json` (roles: headline = the rotating art face, body, data, style, devanagari; feel/fit tags; `rupee` = has ₹), files in `engine/runtime/fonts/lib/` via `python3 engine/fonts.py fetch`, loaded by the engine page and carousel.py through `engine/runtime/fonts/library.css`. One-sheet specimen: `studio/type/specimen.jpg`. **A face without ₹ never sets a figure** (Inter, Satoshi, Switzer and others lack it): figures use the data face (Archivo has ₹).
-- **Why these faces:** Archivo expanded-heavy reads at feed-thumbnail size and gives numbers a confident, wide stance; Inter is the
-  most legible neutral at small sizes. Two families, four sizes (T29 type ladder, ratio ≈ 5.5 : 2.2 : 1). Never a third family
+- **Pairing logic:** ONE fixed body voice (Satoshi: geometric-humanist, warm, legible small) so every post sounds like us, plus ONE
+  rotating headline face chosen for the story's mood (the art). The headline face sets the numbers when it has ₹; Satoshi never sets
+  a figure. carousel.json `fonts` {head, body} applies the pair to the chrome and still slides too. Two families, four sizes (T29 type ladder, ratio ≈ 5.5 : 2.2 : 1). Never a third family
   except the wild slide's style face, and never mono for a sentence.
 - **Margins:** 72 px left/right (Instagram's 3:4 grid crop takes 34 px a side, plus breathing room). Top chrome bar at y 58;
   content box y 150–1180; spine y 1218; footer y 1256–1296. No text below 1180 or above 150 except the chrome.
