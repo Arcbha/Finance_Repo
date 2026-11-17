@@ -1,0 +1,620 @@
+{
+ "_about": "The house font roster (editor 2026-11-17: 'play with fonts as art styles … not random for viewers, keep building the art'). Roles: headline = the rotating art face (stock name + big heading, one per post); body = the fixed voice (subtitles, explanation); data = the fixed numbers face (₹, %, dates, tabular figures); style = only inside a wild slide; devanagari = Hindi pairing. feel/fit are hand tags for the type-casting picker. Files: python3 engine/fonts.py fetch → engine/runtime/fonts/lib/<slug>/ + engine/runtime/fonts/library.css. Specimens: python3 engine/fonts.py specimen → studio/type/specimen.jpg. rupee/devanagari = the face has ₹ (U+20B9) / Devanagari glyphs (fonts.py checks); a face without ₹ never sets a figure: figures fall back to the fixed data face.",
+ "fixed": {
+  "body": "inter",
+  "data": "archivo",
+  "_note": "the constant pair until the editor picks one (candidates: Satoshi + Inter, Geist + Geist, General Sans + Inter)"
+ },
+ "fonts": {
+  "inter": {
+   "family": "Inter",
+   "source": "local",
+   "roles": [
+    "body"
+   ],
+   "feel": [
+    "neutral",
+    "legible"
+   ],
+   "fit": [
+    "any"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "archivo": {
+   "family": "Archivo",
+   "source": "local",
+   "roles": [
+    "headline",
+    "data"
+   ],
+   "feel": [
+    "wide",
+    "confident",
+    "sturdy"
+   ],
+   "fit": [
+    "results",
+    "price-move",
+    "markets"
+   ],
+   "axes": [
+    "wght",
+    "wdth"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "unbounded": {
+   "family": "Unbounded",
+   "source": "local",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "round",
+    "loud",
+    "techno"
+   ],
+   "fit": [
+    "crypto",
+    "tech",
+    "launch"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "fraunces": {
+   "family": "Fraunces",
+   "source": "local",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "soft serif",
+    "old-style",
+    "warm"
+   ],
+   "fit": [
+    "origin",
+    "consumer",
+    "agri"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "instrument-serif": {
+   "family": "Instrument Serif",
+   "source": "local",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "editorial italic",
+    "elegant"
+   ],
+   "fit": [
+    "luxury",
+    "concept"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "anton": {
+   "family": "Anton",
+   "source": "local",
+   "roles": [
+    "headline",
+    "style"
+   ],
+   "feel": [
+    "condensed",
+    "poster",
+    "meme"
+   ],
+   "fit": [
+    "price-move",
+    "meme"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "source": "local",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "quirky grotesk",
+    "tech"
+   ],
+   "fit": [
+    "tech",
+    "semis"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "dm-serif-display": {
+   "family": "DM Serif Display",
+   "source": "local",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "high-contrast serif",
+    "classic"
+   ],
+   "fit": [
+    "banking",
+    "origin"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "source": "local",
+   "roles": [
+    "style"
+   ],
+   "feel": [
+    "terminal",
+    "HUD"
+   ],
+   "fit": [
+    "wild"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "satoshi": {
+   "family": "Satoshi",
+   "source": "fontshare",
+   "roles": [
+    "headline",
+    "body",
+    "data"
+   ],
+   "feel": [
+    "geometric-humanist",
+    "modern",
+    "friendly-precise"
+   ],
+   "fit": [
+    "any",
+    "consumer",
+    "tech"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "general-sans": {
+   "family": "General Sans",
+   "source": "fontshare",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "neutral grotesk",
+    "editorial"
+   ],
+   "fit": [
+    "any",
+    "markets"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "switzer": {
+   "family": "Switzer",
+   "source": "fontshare",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "Swiss neo-grotesk",
+    "Neue-Haas-like",
+    "calm premium"
+   ],
+   "fit": [
+    "banking",
+    "results",
+    "markets"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "clash-display": {
+   "family": "Clash Display",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "sharp",
+    "fashion-display",
+    "attitude"
+   ],
+   "fit": [
+    "ipo",
+    "launch",
+    "consumer"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "cabinet-grotesk": {
+   "family": "Cabinet Grotesk",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "quirky grotesk",
+    "playful-confident"
+   ],
+   "fit": [
+    "consumer",
+    "growth"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "panchang": {
+   "family": "Panchang",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "ultra-wide",
+    "loud",
+    "billboard"
+   ],
+   "fit": [
+    "scale",
+    "price-move"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "tanker": {
+   "family": "Tanker",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "condensed brutalist",
+    "industrial"
+   ],
+   "fit": [
+    "metals",
+    "infra",
+    "commodity"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "zodiak": {
+   "family": "Zodiak",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "editorial serif",
+    "luxury"
+   ],
+   "fit": [
+    "origin",
+    "luxury",
+    "deal"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "boska": {
+   "family": "Boska",
+   "source": "fontshare",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "high-contrast serif",
+    "drama"
+   ],
+   "fit": [
+    "investigation",
+    "deal"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "sentient": {
+   "family": "Sentient",
+   "source": "fontshare",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "warm serif",
+    "bookish"
+   ],
+   "fit": [
+    "concept",
+    "origin"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "geist": {
+   "family": "Geist",
+   "source": "google",
+   "gdir": "ofl/geist",
+   "roles": [
+    "headline",
+    "body",
+    "data"
+   ],
+   "feel": [
+    "tech grotesk",
+    "clean"
+   ],
+   "fit": [
+    "tech",
+    "semis",
+    "markets"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "inter-tight": {
+   "family": "Inter Tight",
+   "source": "google",
+   "gdir": "ofl/intertight",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "compact Swiss",
+    "dense"
+   ],
+   "fit": [
+    "results",
+    "markets"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "instrument-sans": {
+   "family": "Instrument Sans",
+   "source": "google",
+   "gdir": "ofl/instrumentsans",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "refined grotesk",
+    "editorial"
+   ],
+   "fit": [
+    "any"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "bricolage-grotesque": {
+   "family": "Bricolage Grotesque",
+   "source": "google",
+   "gdir": "ofl/bricolagegrotesque",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "expressive",
+    "ink-trap",
+    "variable width"
+   ],
+   "fit": [
+    "consumer",
+    "agri",
+    "growth"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "syne": {
+   "family": "Syne",
+   "source": "google",
+   "gdir": "ofl/syne",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "art-gallery",
+    "wide-expressive"
+   ],
+   "fit": [
+    "concept",
+    "launch"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "big-shoulders": {
+   "family": "Big Shoulders Display",
+   "source": "google",
+   "gdir": "ofl/bigshouldersdisplay",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "condensed industrial",
+    "factory"
+   ],
+   "fit": [
+    "infra",
+    "metals",
+    "auto",
+    "commodity"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "bodoni-moda": {
+   "family": "Bodoni Moda",
+   "source": "google",
+   "gdir": "ofl/bodonimoda",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "fashion serif",
+    "high contrast"
+   ],
+   "fit": [
+    "luxury",
+    "consumer"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "familjen-grotesk": {
+   "family": "Familjen Grotesk",
+   "source": "google",
+   "gdir": "ofl/familjengrotesk",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "mechanical grotesk",
+    "sturdy"
+   ],
+   "fit": [
+    "auto",
+    "infra"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "host-grotesk": {
+   "family": "Host Grotesk",
+   "source": "google",
+   "gdir": "ofl/hostgrotesk",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "Swiss neutral",
+    "contemporary"
+   ],
+   "fit": [
+    "any"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "funnel-display": {
+   "family": "Funnel Display",
+   "source": "google",
+   "gdir": "ofl/funneldisplay",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "rounded technical",
+    "new"
+   ],
+   "fit": [
+    "tech",
+    "launch"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "schibsted-grotesk": {
+   "family": "Schibsted Grotesk",
+   "source": "google",
+   "gdir": "ofl/schibstedgrotesk",
+   "roles": [
+    "headline",
+    "body"
+   ],
+   "feel": [
+    "newsroom grotesk",
+    "serious"
+   ],
+   "fit": [
+    "policy",
+    "macro",
+    "investigation"
+   ],
+   "rupee": true,
+   "devanagari": false
+  },
+  "mukta": {
+   "family": "Mukta",
+   "source": "google",
+   "gdir": "ofl/mukta",
+   "roles": [
+    "devanagari",
+    "body"
+   ],
+   "feel": [
+    "Devanagari humanist sans"
+   ],
+   "fit": [
+    "hindi"
+   ],
+   "rupee": true,
+   "devanagari": true
+  },
+  "tiro-devanagari": {
+   "family": "Tiro Devanagari Hindi",
+   "source": "google",
+   "gdir": "ofl/tirodevanagarihindi",
+   "roles": [
+    "devanagari",
+    "headline"
+   ],
+   "feel": [
+    "Devanagari serif",
+    "bookish"
+   ],
+   "fit": [
+    "hindi"
+   ],
+   "rupee": true,
+   "devanagari": true
+  },
+  "sf-pro": {
+   "family": "SF Pro Display",
+   "source": "apple",
+   "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
+   "roles": [
+    "headline",
+    "body",
+    "data"
+   ],
+   "feel": [
+    "Apple system",
+    "clean tech"
+   ],
+   "fit": [
+    "tech",
+    "launch"
+   ],
+   "rupee": true,
+   "devanagari": false
+  }
+ }
+}

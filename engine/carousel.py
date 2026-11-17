@@ -172,6 +172,7 @@ def css(T, transparent=False):
     dark = T.get("dark")
     canvas = "transparent" if transparent else f"radial-gradient(120% 85% at 30% 0%, {T['canvas'][0]} 0%, {T['canvas'][1]} 55%, {T['canvas'][2]} 100%)"
     return f"""
+@import url('{f}/library.css');
 @font-face{{font-family:Inter;src:url({f}/Inter-Variable.woff2) format('woff2');font-weight:100 900}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if transparent else T['canvas'][1]}}}
