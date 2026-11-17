@@ -227,7 +227,10 @@ def slide_html(s, n, N, T, transparent=False):
     tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
     kick = tx("kick", s.get("kicker"))
     foot_l, foot_r, on_photo, body = "", "", False, ""
-    if t == "cover":
+    if t == "cover" and s.get("clip"):            # video cover: the copy is burnt into the shot; the overlay is chrome + Swipe →
+        on_photo = True
+        foot_r = '<span class="swipe">Swipe →</span>'
+    elif t == "cover":
         fig = f'<div style="margin-top:56px">{tx("hero m", s["figure"], hero=True)}{tx("tag", s.get("figureLabel"), st("margin-top:18px"))}</div>' if s.get("figure") else ""
         body = f'{kick}{tx("h1", s["title"])}{tx("body sub", s.get("sub"), st("margin-top:34px"))}{fig}'
         foot_r = '<span class="swipe">Swipe →</span>'
@@ -342,6 +345,11 @@ def clip_source(src):
     raise SpecError(f"clip: no video for '{src}' (a studio reel slug with a render, or a repo-relative .mp4)")
 
 
+def is_video(s):
+    """a `clip` slide, or a `cover` with a `clip` {src, from, to, y} (a moving cover whose copy is burnt into the shot)"""
+    return s["type"] == "clip" or (s["type"] == "cover" and isinstance(s.get("clip"), dict))
+
+
 def make_clip(s, overlay_png, out_mp4):
     src = clip_source(s["src"])
     a, z = float(s.get("from", 0)), float(s.get("to", float(s.get("from", 0)) + 8))
@@ -448,7 +456,9 @@ def audit(slug, d, spec, slides, theme, meas):
     try:
         import script_check as scc
         nt = (d / "notes.md").read_text() if (d / "notes.md").exists() else ""
-        copy = " ".join(x["text"] for m in meas for x in m)
+        burnt = [str(x) for s in slides for x in (s.get("copy") or [])]
+        burnt += [s.get(k, "") for s in slides if s["type"] == "cover" and s.get("clip") for k in ("kicker", "title", "sub")]
+        copy = " ".join(x["text"] for m in meas for x in m) + " " + " ".join(burnt).replace("*", "")
         rb = scc.rulebook(nt, copy)
         if not spec.get("structure"):
             rb.append("carousel.json has no `structure` map {component: slide}")
@@ -517,7 +527,7 @@ def main():
         N = len(slides)
         pages, files = [], []
         for n, s in enumerate(slides, 1):
-            if s["type"] == "clip":
+            if is_video(s):
                 pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
                 files.append(out / f"{n:02d}.mp4")
             else:
@@ -525,8 +535,8 @@ def main():
                 files.append(out / f"{n:02d}.png")
         meas = asyncio.run(render_html(pages))
         for (doc, png, transparent), f, s in zip(pages, files, slides):
-            if s["type"] == "clip" and not a.audit:
-                make_clip(s, png, f)
+            if is_video(s) and not a.audit:
+                make_clip(s.get("clip") if s["type"] == "cover" else s, png, f)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:

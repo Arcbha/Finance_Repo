@@ -1,0 +1,618 @@
+{
+ "slug": "balrampur-carousel-motion",
+ "duration": 9.5,
+ "voiceEnd": 9.5,
+ "timingsSource": "silent",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "ember",
+  "label": "warm cream, espresso ink, burnt orange",
+  "dark": false,
+  "canvas": [
+   "#fdf8f1",
+   "#f4ebdf",
+   "#e9dccb"
+  ],
+  "ink": "#2b1810",
+  "inkRGB": "43,24,16",
+  "sub": "#8b7160",
+  "shadowRGB": "60,30,10",
+  "accent": "#d2601a",
+  "accentRGB": "210,96,26",
+  "accentHi": "#f09550",
+  "onAccent": "#ffffff",
+  "surf0": "#fffaf3",
+  "surf1": "#f8efe3",
+  "track": "#eadbc8",
+  "chip": "#f3e7d8",
+  "line": "#ecdfcf",
+  "gain": "#2c8a56",
+  "gainRGB": "44,138,86",
+  "gainHi": "#86d1a5",
+  "loss": "#c9331d",
+  "lossRGB": "201,51,29",
+  "lossHi": "#f08a73",
+  "field": [
+   "#a8400c",
+   "#d2601a",
+   "#f3a35e"
+  ],
+  "fieldGlow": "#ffe8cf",
+  "fieldDeep": "#6e2405",
+  "onField": "#ffffff",
+  "onFieldRGB": "255,255,255",
+  "cells": "255,215,175",
+  "cellsBg": [
+   "#c4561a",
+   "#7a2c09",
+   "#2a0f03"
+  ],
+  "capGlow": "253,248,241",
+  "capField": [
+   "#ffffff",
+   "#ffe2c4",
+   "#ffd2c8",
+   "#c9f0d6"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#ffc48f",
+   "#ff9f8a",
+   "#a6e3bf"
+  ],
+  "accentText": "#c2531a",
+  "capLight": [
+   "#2b1810",
+   "#c2531a",
+   "#c9331d",
+   "#2c8a56"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "dark"
+ },
+ "captionStyle": "plain",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [],
+ "broll": [],
+ "localShots": [
+  "CrystalPellet",
+  "GrainLine"
+ ],
+ "localFiles": [
+  "CrystalPellet",
+  "GrainLine"
+ ],
+ "libs": [
+  "three"
+ ],
+ "preload": {},
+ "background": null,
+ "novelty": [
+  {
+   "id": "crystal-to-pellet-morph",
+   "kind": "shot",
+   "what": "one sugar crystal's facets round off and clear into a glass PLA pellet (three.js morph between two shapes on one mesh), then a pull-back reveals a heap half crystal, half pellet"
+  },
+  {
+   "id": "grain-built-price-line",
+   "kind": "shot",
+   "what": "the year's price line is drawn by sugar grains settling along 54 checked weekly closes, a heap's profile"
+  }
+ ],
+ "signature": null,
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "CrystalPellet",
+   "in": null,
+   "props": {
+    "company": "Balrampur Chini",
+    "kicker": "A SUGAR MILL · NSE: BALRAMCHIN",
+    "figure": {
+     "value": 3080,
+     "unit": "₹ crore",
+     "display": "₹3,080 Cr",
+     "basis": "gross capex of the 80,000 TPA PLA plant, revised Apr 2026 from ₹2,850 Cr",
+     "sources": [
+      "multibagg.ai 2026-11-05 'PLA structures reach 88% completion' (Q2 FY27 investor presentation): gross capex about Rs 3,080 crore",
+      "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
+      "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
+     ]
+    },
+    "stake": "plastic",
+    "sub": "Made from its own sugar.",
+    "logo": "assets/logo-balrampur.png"
+   },
+   "at": {
+    "in": 0.0,
+    "bet": 0.6,
+    "figure": 1.4,
+    "morph": 2.2,
+    "stake": 2.9,
+    "pull": 3.3,
+    "sub": 4.0
+   }
+  },
+  {
+   "type": "GrainLine",
+   "in": null,
+   "props": {
+    "stock": {
+     "symbol": "Balrampur Chini",
+     "first": 471.9,
+     "last": 656.65,
+     "firstDate": "2025-11-17",
+     "lastDate": "2026-11-17",
+     "pct": 39.1502,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2025-11-17",
+       "close": 471.9
+      },
+      {
+       "date": "2025-11-21",
+       "close": 449.85
+      },
+      {
+       "date": "2025-11-28",
+       "close": 447.6
+      },
+      {
+       "date": "2025-12-05",
+       "close": 444.15
+      },
+      {
+       "date": "2025-12-12",
+       "close": 438.6
+      },
+      {
+       "date": "2025-12-19",
+       "close": 437.65
+      },
+      {
+       "date": "2025-12-26",
+       "close": 438.6
+      },
+      {
+       "date": "2026-01-02",
+       "close": 438.55
+      },
+      {
+       "date": "2026-01-09",
+       "close": 429.75
+      },
+      {
+       "date": "2026-01-16",
+       "close": 421.05
+      },
+      {
+       "date": "2026-01-23",
+       "close": 413.0
+      },
+      {
+       "date": "2026-01-30",
+       "close": 420.35
+      },
+      {
+       "date": "2026-02-06",
+       "close": 445.05
+      },
+      {
+       "date": "2026-02-13",
+       "close": 465.9
+      },
+      {
+       "date": "2026-02-20",
+       "close": 456.4
+      },
+      {
+       "date": "2026-02-27",
+       "close": 470.6
+      },
+      {
+       "date": "2026-03-06",
+       "close": 480.95
+      },
+      {
+       "date": "2026-03-13",
+       "close": 486.0
+      },
+      {
+       "date": "2026-03-20",
+       "close": 485.9
+      },
+      {
+       "date": "2026-03-27",
+       "close": 497.2
+      },
+      {
+       "date": "2026-04-02",
+       "close": 489.35
+      },
+      {
+       "date": "2026-04-10",
+       "close": 473.5
+      },
+      {
+       "date": "2026-04-17",
+       "close": 486.0
+      },
+      {
+       "date": "2026-04-24",
+       "close": 516.1
+      },
+      {
+       "date": "2026-04-30",
+       "close": 521.05
+      },
+      {
+       "date": "2026-05-08",
+       "close": 522.75
+      },
+      {
+       "date": "2026-05-15",
+       "close": 539.6
+      },
+      {
+       "date": "2026-05-22",
+       "close": 535.1
+      },
+      {
+       "date": "2026-05-29",
+       "close": 514.8
+      },
+      {
+       "date": "2026-06-05",
+       "close": 531.8
+      },
+      {
+       "date": "2026-06-12",
+       "close": 539.95
+      },
+      {
+       "date": "2026-06-19",
+       "close": 531.6
+      },
+      {
+       "date": "2026-06-25",
+       "close": 534.2
+      },
+      {
+       "date": "2026-07-03",
+       "close": 562.45
+      },
+      {
+       "date": "2026-07-10",
+       "close": 566.9
+      },
+      {
+       "date": "2026-07-17",
+       "close": 604.45
+      },
+      {
+       "date": "2026-07-24",
+       "close": 610.15
+      },
+      {
+       "date": "2026-07-31",
+       "close": 586.2
+      },
+      {
+       "date": "2026-08-07",
+       "close": 633.45
+      },
+      {
+       "date": "2026-08-14",
+       "close": 624.85
+      },
+      {
+       "date": "2026-08-21",
+       "close": 729.35
+      },
+      {
+       "date": "2026-08-28",
+       "close": 654.85
+      },
+      {
+       "date": "2026-09-04",
+       "close": 690.6
+      },
+      {
+       "date": "2026-09-11",
+       "close": 691.4
+      },
+      {
+       "date": "2026-09-18",
+       "close": 672.6
+      },
+      {
+       "date": "2026-09-25",
+       "close": 685.8
+      },
+      {
+       "date": "2026-10-01",
+       "close": 649.05
+      },
+      {
+       "date": "2026-10-09",
+       "close": 678.15
+      },
+      {
+       "date": "2026-10-16",
+       "close": 721.15
+      },
+      {
+       "date": "2026-10-23",
+       "close": 639.9
+      },
+      {
+       "date": "2026-10-30",
+       "close": 589.5
+      },
+      {
+       "date": "2026-11-06",
+       "close": 670.3
+      },
+      {
+       "date": "2026-11-13",
+       "close": 654.8
+      },
+      {
+       "date": "2026-11-17",
+       "close": 656.65
+      }
+     ]
+    },
+    "bench": {
+     "symbol": "Nifty 50",
+     "first": 26013.45,
+     "last": 25387.4,
+     "firstDate": "2025-11-17",
+     "lastDate": "2026-11-17",
+     "pct": -2.4066,
+     "currency": "INR",
+     "points": [
+      {
+       "date": "2025-11-17",
+       "close": 26013.45
+      },
+      {
+       "date": "2025-11-21",
+       "close": 26068.15
+      },
+      {
+       "date": "2025-11-28",
+       "close": 26202.95
+      },
+      {
+       "date": "2025-12-05",
+       "close": 26186.45
+      },
+      {
+       "date": "2025-12-12",
+       "close": 26046.95
+      },
+      {
+       "date": "2025-12-19",
+       "close": 25966.4
+      },
+      {
+       "date": "2025-12-26",
+       "close": 26042.3
+      },
+      {
+       "date": "2026-01-02",
+       "close": 26328.55
+      },
+      {
+       "date": "2026-01-09",
+       "close": 25683.3
+      },
+      {
+       "date": "2026-01-16",
+       "close": 25694.35
+      },
+      {
+       "date": "2026-01-23",
+       "close": 25048.65
+      },
+      {
+       "date": "2026-01-30",
+       "close": 25320.65
+      },
+      {
+       "date": "2026-02-06",
+       "close": 25693.7
+      },
+      {
+       "date": "2026-02-13",
+       "close": 25471.1
+      },
+      {
+       "date": "2026-02-20",
+       "close": 25571.25
+      },
+      {
+       "date": "2026-02-27",
+       "close": 25178.65
+      },
+      {
+       "date": "2026-03-06",
+       "close": 24450.45
+      },
+      {
+       "date": "2026-03-13",
+       "close": 23151.1
+      },
+      {
+       "date": "2026-03-20",
+       "close": 23114.5
+      },
+      {
+       "date": "2026-03-27",
+       "close": 22819.6
+      },
+      {
+       "date": "2026-04-02",
+       "close": 22713.1
+      },
+      {
+       "date": "2026-04-10",
+       "close": 24050.6
+      },
+      {
+       "date": "2026-04-17",
+       "close": 24353.55
+      },
+      {
+       "date": "2026-04-24",
+       "close": 23897.95
+      },
+      {
+       "date": "2026-04-30",
+       "close": 23997.55
+      },
+      {
+       "date": "2026-05-08",
+       "close": 24176.15
+      },
+      {
+       "date": "2026-05-15",
+       "close": 23643.5
+      },
+      {
+       "date": "2026-05-22",
+       "close": 23719.3
+      },
+      {
+       "date": "2026-05-29",
+       "close": 23547.75
+      },
+      {
+       "date": "2026-06-05",
+       "close": 23366.7
+      },
+      {
+       "date": "2026-06-12",
+       "close": 23622.9
+      },
+      {
+       "date": "2026-06-19",
+       "close": 24013.1
+      },
+      {
+       "date": "2026-06-25",
+       "close": 24056.0
+      },
+      {
+       "date": "2026-07-03",
+       "close": 24270.85
+      },
+      {
+       "date": "2026-07-10",
+       "close": 24206.9
+      },
+      {
+       "date": "2026-07-17",
+       "close": 24334.3
+      },
+      {
+       "date": "2026-07-24",
+       "close": 23767.45
+      },
+      {
+       "date": "2026-07-31",
+       "close": 24383.6
+      },
+      {
+       "date": "2026-08-07",
+       "close": 24570.65
+      },
+      {
+       "date": "2026-08-14",
+       "close": 24366.0
+      },
+      {
+       "date": "2026-08-21",
+       "close": 24252.0
+      },
+      {
+       "date": "2026-08-28",
+       "close": 24175.65
+      },
+      {
+       "date": "2026-09-04",
+       "close": 23897.7
+      },
+      {
+       "date": "2026-09-11",
+       "close": 23398.1
+      },
+      {
+       "date": "2026-09-18",
+       "close": 23346.4
+      },
+      {
+       "date": "2026-09-25",
+       "close": 23140.5
+      },
+      {
+       "date": "2026-10-01",
+       "close": 22421.95
+      },
+      {
+       "date": "2026-10-09",
+       "close": 22520.45
+      },
+      {
+       "date": "2026-10-16",
+       "close": 23146.15
+      },
+      {
+       "date": "2026-10-23",
+       "close": 22600.0
+      },
+      {
+       "date": "2026-10-30",
+       "close": 23053.1
+      },
+      {
+       "date": "2026-11-06",
+       "close": 25030.35
+      },
+      {
+       "date": "2026-11-13",
+       "close": 25144.3
+      },
+      {
+       "date": "2026-11-17",
+       "close": 25387.4
+      }
+     ]
+    },
+    "kicker": "THE MARKET NOTICED",
+    "benchLabel": "Nifty 50 fell in the same year:",
+    "last": "But the plant hasn't sold one kilo yet.",
+    "photo": "assets/photo-sugarpour.jpg"
+   },
+   "at": {
+    "in": 5.0,
+    "pct": 7.1,
+    "bench": 7.5,
+    "cold": 8.1,
+    "last": 8.4
+   }
+  }
+ ],
+ "captions": []
+}

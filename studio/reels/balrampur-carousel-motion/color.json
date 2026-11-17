@@ -1,0 +1,19 @@
+{
+ "signals": {
+  "move": "up ~39% in a year (computed 17 Nov 2025 → 17 Nov 2026) vs Nifty ~-2.4%: a strong, slow run",
+  "news": "a sugar mill's capex bet on plastic made from its own sugar",
+  "sector": "molasses, cane, crystal white; PLA = clear glossy pellets",
+  "thread": "amber = sugar, on every carousel slide (storyboard v3)"
+ },
+ "theme": "ember",
+ "accent": "#F2A93B",
+ "counter": "#7E93A6",
+ "ground": [
+  "#2A1810",
+  "#160C07",
+  "#070403"
+ ],
+ "type": "#F7EFE3",
+ "grade_vf": "eq=contrast=1.05:saturation=1.12:gamma=0.99,colorbalance=rs=0.025:bs=-0.02:rh=0.015:bh=-0.01,vignette=PI/5,noise=alls=4:allf=t",
+ "why": "Carousel thread from the storyboard: amber is sugar (crystal rim light, the price line, the manual's new part, the current on the copper, the lit half of the closing heap). Molasses near-black ground; slate counter for the Nifty ghost and the cold plant. Different accent from the reel (hot pink) so the carousel is its own piece."
+}

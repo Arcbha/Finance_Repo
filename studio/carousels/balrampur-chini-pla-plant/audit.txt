@@ -1,0 +1,17 @@
+FAIL — 3 gate(s)
+carousel balrampur-chini-pla-plant · 2 slides · theme ember · 2026-11-17 18:45 UTC
+✗ Slide count · 2 · want 3–10
+✓ Opens on a cover · cover · want cover
+✗ Closes on the end card · clip · want end
+✓ Cover headline · 8 words · want ≤ 9
+✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · clean (Mint, Pranati Deva, livemint, livemint.com absent) · want never named or shown (T36)
+✗ Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “That's the bet. The strange part is what India just did to s”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “So what is the 39% really paying for?” · want studio/SCRIPT-RULEBOOK.md structure
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
