@@ -20,6 +20,7 @@ What each agent's trail holds (read off the reel's own files — nothing is self
   storyteller   angle, hook-line opening pattern (first 3 words), CTA form, last-line pattern
   explainer-director  S2 language, turn device, carrier (shotlist.explainer)
   setpiece-director   S3 industry device, set-piece shot (shotlist.setpiece)
+  film-style    the Lemo-Opuscar style a section was built in + its category (film-style.json; rule in engine/film_style.py)
 Cooldowns (in reels; studio/ledger/cooldowns.json overrides): a value used within the last N reels fails the check.
 """
 import json, re, sys
@@ -37,6 +38,7 @@ COOLDOWNS = {
     "storyteller": {"angle": 2, "hook_open": 5, "cta": 4, "last_line": 4},
     "explainer-director": {"language": 2, "turn_device": 4, "carrier": 3},       # S2 (studio/SECTIONS.md, T47)
     "setpiece-director": {"industry_device": 8, "set_piece": 8},                # S3 (studio/SETPIECES.md)
+    "film-style": {"style": 0, "category": 0},   # trail only: engine/film_style.py check owns the rule (12 / 3 reels, editor --force)
 }
 AGENTS = list(COOLDOWNS)
 
@@ -115,7 +117,9 @@ def extract(slug):
          "turn_device": [" ".join(norm(ex["turn_device"]).split()[:4])] if ex.get("turn_device") else [],
          "carrier": [(j(ROOT / "studio/design-languages.json", {}) or {}).get("languages", {}).get(ex.get("design_language"), {}).get("carrier", "")[:40]] if ex.get("design_language") else []}
     q = {"industry_device": [" ".join(norm(sp["device"]).split()[:4])] if sp.get("device") else [], "set_piece": [sp["shot"]] if sp.get("shot") else []}
-    return {"director": d, "colorist": c, "transitioner": t, "pacer": p, "storyteller": s, "explainer-director": e, "setpiece-director": q}
+    import film_style
+    return {"director": d, "colorist": c, "transitioner": t, "pacer": p, "storyteller": s, "explainer-director": e, "setpiece-director": q,
+            "film-style": film_style.extract(slug)}
 
 
 def trail(agent):

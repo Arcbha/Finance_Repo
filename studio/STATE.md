@@ -56,4 +56,4 @@ fed $11.6 · alphabet ≈ $49 (4 versions) · us-stocks ≈ $40 (2 versions + fi
 Engine `engine/` (compile.py, render.py, style_audit.py, script_check.py, source_guard.py, motion_check.py, assets.py, tokens.py, runtime/) ·
 agents `.claude/agents/` · skills `.claude/skills/` (reel-script, reanimate, motion-design, anatomy; remotion via npm run skills:remotion) · engine libs `engine/runtime/vendor` (libs.js) · stories `news/inbox/<slug>` · reels `studio/reels/<slug>` ·
 references `references/cards/<id>` (+ `motion/spec.md`) · previews `studio/previews/` (RM Inbox → Studio).
-Film styles `studio/film-styles/STYLES.md` — 99 Lemo-Opuscar code-made styles (from ref ig-Df2MObBNaak, 2026-11-17); one reel section may be built in one, learned not copied.
+Film styles `studio/film-styles/STYLES.md` — 99 Lemo-Opuscar code-made styles (from ref ig-Df2MObBNaak, 2026-11-17); one reel section may be built in one, learned not copied. Chosen by the film-style skill (`engine/film_style.py suggest/pick/check`); rotation: style rests 12 reels, category 3 (trail `studio/ledger/film-style.json`).

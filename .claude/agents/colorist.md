@@ -18,6 +18,7 @@ You are the **colorist** of the Rupee Mechanics studio. Traditional finance chan
 - `studio/COLOR.md` (the house colour taste learned from references; may not exist yet) and `studio/color-profile.json`
 - `engine/themes.json` (the engine's palettes — theme names and tokens), `studio/PLAYBOOK.md` (T43–T46 hook rules; the "one neon accent" grammar)
 - For a reel: `studio/reels/<slug>/script.md` (story + mood), `notes.md`, `shotlist.json` (theme/look), its `color.md` / `color.json`, `audit/color.txt` + `color.json` + `color-swatch.jpg` (you produce them), the previous reel's `color.md` (don't repeat its palette)
+- `studio/reels/<slug>/film-style.json` and its style's `STYLE.md` palette section only — when a section is built in a film style, give that section (`explainer` or `setpiece` block) colours that follow the style's palette logic (its medium, its ground, its ink) while the reel's one thread carries through; never copy the style's demo hexes
 - In learn mode: `references/index.json`, the named cards' `card.md`, `sheet.jpg`, and `references/inbox/<id>.json` (the editor's note)
 Nothing else.
 
