@@ -171,8 +171,8 @@ POST_FONTS = {}                 # carousel.json "fonts": {"head": "Clash Display
 
 def font_override():
     b, h = POST_FONTS.get("body"), POST_FONTS.get("head")
-    out = f"#s,.body,.kick,.tag,.foot,.ct{{{{font-family:'{b}',Inter,sans-serif}}}}" if b else ""
-    out += f".h1,.h2,.hero,.wm,.num,.vs{{{{font-family:'{h}',Inter,sans-serif;font-weight:600}}}}" if h else ""
+    out = f"#s,.body,.kick,.tag,.foot,.ct,.wm{{{{font-family:'{b}',Inter,sans-serif}}}}" if b else ""
+    out += f".h1,.h2,.hero,.num,.vs{{{{font-family:'{h}',Inter,sans-serif;font-weight:600}}}}" if h else ""
     return out.replace("{{", "{").replace("}}", "}")
 
 
