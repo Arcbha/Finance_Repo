@@ -1,4 +1,4 @@
-FAIL · reference audit · 36 references · 35 stuck · queue 0 waiting, 0 failed
+FAIL · reference audit · 37 references · 36 stuck · queue 0 waiting, 0 failed
 ✗ ig-De3FtvaIx4u           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-DeUeBaQiYEl           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-DfEBI1SFOQS           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
@@ -34,4 +34,5 @@ FAIL · reference audit · 36 references · 35 stuck · queue 0 waiting, 0 faile
 ✗ ig-Dfc59rPsETD           script      media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-DevFnZxlCQO           script      media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✓ ig-DfKaOBqjUr4           auto        learned · in CAROUSEL.md
-✗ x-2121312707588583455    auto        not studied; not learned by any store; not named anywhere the agents read
+✗ x-2121312707588583455    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"; not studied; not learned by any store; not named anywhere the agents read
+✗ ig-Df2MObBNaak           auto        not studied; not learned by any store; not named anywhere the agents read
