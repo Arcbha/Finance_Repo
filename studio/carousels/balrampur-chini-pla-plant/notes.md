@@ -8,9 +8,9 @@ named or shown (T36). Script built by the golden rulebook (studio/SCRIPT-RULEBOO
 STAKE: the stock already ran 52% in a year, and the ₹3,080 crore plastic plant hasn't sold a kilo; a buyer today pays for a sugar mill plus a bet that starts selling in early 2027.
 QUESTION: What is the 52% really paying for: the sugar, or the plastic?
 LENS: "Sugar stock, 50% returns, ₹3,100 cr plant, check target" (everyone) → sugar used to have two roads (your kitchen, your fuel tank). This year India shut the fuel road, and Balrampur is building a third one: plastic made from its own sugar.
-LAST LINE: Today you own a sugar mill. The plastic is still a bet.
+LAST LINE: The mill pays today. The plastic starts selling in 2027.
 AUDIENCE: a 30-year-old in Lucknow who buys midcaps on his phone and saw "sugar stock, 50% in a year" in his feed.
-CTA: Save this, and check back when the plant starts selling in 2027.
+CTA: Send this to the friend who owns sugar stocks.
 
 ## Structure
 HOOK: Balrampur Chini is betting ₹3,080 crore on plastic.
@@ -20,9 +20,8 @@ BODY 1 — insight: it isn't a new business, it's the same sugar made into plast
 REHOOK 1: That's the bet. The strange part is what India just did to sugar.
 BODY 2 — insight: India just banned sugar from fuel for a year (Nov 2026 – Oct 2027) to keep it at home. Sounds bad for a sugar mill. Not so fast: sugar had two roads, kitchen and fuel, and Balrampur is building a third that no fuel tender controls.
 REHOOK 2: So what is the 52% really paying for?
-BODY 3 — insight: you pay today for sales that start in early 2027. ₹2,400 crore of ₹3,080 crore is already spent, and the bill has already gone up once, from ₹2,850 crore.
-CLOSING: Today you own a sugar mill. The plastic is still a bet.
-CTA: Save this, and check back when the plant starts selling in 2027.
+CLOSING: The mill pays today. The plastic starts selling in 2027.   (answers REHOOK 2 with two numbers: ₹102 Cr profit last quarter vs ₹2,400 Cr spent on a plant that sells nothing before Jan–Mar 2027)
+CTA: Send this to the friend who owns sugar stocks.
 
 Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOOK 1 (slide 4's last line) lands at ≈ 20.9 s (< 25 s ✓). REHOOK 2 (slide 6's last line) lands at ≈ 31.4 s. Slides 3–4 are the education block (editor 2026-11-17: "close the loop on education").
 
@@ -40,6 +39,7 @@ Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOO
 | a third more | 2,000 / 6,300 = 31.7 % | computed | — |
 | starts selling | commercial operations expected Q4 FY27 = Jan–Mar 2027 | investywise.com Q2 FY27 release | arthneeti.com 2026-11-04 |
 | **NEW · PLA chain** | plant sugar → fermented to lactic acid → lactide → polymerised into PLA; used in packaging, cups, films | twi-global.com "What is PLA" | chemengonline.com "Producing polylactic acid from corn" |
+| **NEW · Q2 profit** | ₹102.3 Cr consolidated PAT, Jul–Sep 2026 (vs ₹53.9 Cr) | theweek.in (PTI) 2026-11-04 "Q2 net profit nearly doubles to Rs 102 cr" | univest.in · stockgro (reel notes) |
 | **NEW · lactic acid = the acid in curd** | lactic acid bacteria turn sugar (in milk: lactose) into lactic acid, which sours and thickens curd / yogurt | microbewiki.kenyon.edu "The Role of Bacteria in the Health Potential of Yogurt" | simple.wikipedia.org "Lactic acid fermentation" |
 | **NEW · PLA vs oil-based plastic** | PLA is a bioplastic from renewable plant sugar/starch, unlike conventional petroleum-based plastics | twi-global.com "What is PLA" | chemengonline.com "Producing polylactic acid from corn" |
 | **NEW · ethanol ban** | the 2026-27 ethanol tender (supply year Nov 2026 – Oct 2027) bars ethanol from sugarcane juice, sugar syrup and B-heavy molasses; grain and C-heavy molasses still allowed; tender issued 16 Oct, Food Ministry told mills 22 Oct | thewire.in "Ensure that no sugar is diverted for ethanol production" | dtnext.in "India bars sugar-based ethanol in 2026-27 tender"; theweek.in 2026-11-04 "Sugar out, grain in" |
@@ -47,9 +47,10 @@ Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOO
 Prices: window ends 9 Nov 2026 (the article's date). **Before any render, refresh the last close to the latest session on NSE + Yahoo** and re-compute; the slide then says the new window.
 
 ## Left out (and why)
+- v3 (editor: slides 7–8 were AI slop): the four-line checklist and the cost revision ₹2,850 → ₹3,080 Cr are cut. One idea on the last slide: what earns vs what doesn't yet.
 - Elara Capital's upgrade and ₹874 target: single source and reads as a call (SEBI). Not shown.
 - "Record-high retail sugar prices": one outlet + the article; not two independent sources yet. The slide says "sugar is short", which the ban's reporting supports.
-- Q2 profit +88.9 % (the reported PAT works out to +89.8 %, see the reel notes): a 4th proof, and the source's figure looks transposed.
+- The Q2 profit growth % (the article's 88.9 % vs a computed +89.8 %): not shown. Only the profit level (₹102 Cr) appears, on the closing slide.
 - Any claim that the ban helps or hurts Balrampur's distillery: its feedstock mix isn't in what we read. The slide only sets the two facts side by side.
 - Causation between the plant and the 52 %: none claimed (Q2 results, the dividend and the upgrade also moved the stock).
 

@@ -1,7 +1,7 @@
-# Balrampur Chini: "The Sugar Mill's Plastic Bet": carousel storyboard (FINAL v2)
+# Balrampur Chini: "The Sugar Mill's Plastic Bet": carousel storyboard (FINAL v3)
 
-**Format:** Instagram carousel · 4:5 (1080×1350) · 8 slides · **≈ 40 s** watch (6 video slides = 32 s · 2 read stills ≈ 8 s) · silent-first (every slide reads muted), optional sound bed.
-**Status:** FINAL storyboard, not rendered (editor 2026-11-17: "3–4 should also be explainers how PLA is made … to close the loop on education"). Facts: `notes.md` (two sources each). Script structure: golden rulebook `studio/SCRIPT-RULEBOOK.md` (map in notes.md → `## Structure`).
+**Format:** Instagram carousel · 4:5 (1080×1350) · 7 slides · **≈ 40 s** watch (7 video slides; the last ends on a 1.5 s read hold) · silent-first (every slide reads muted), optional sound bed.
+**Status:** FINAL storyboard, not rendered. v2 (editor 2026-11-17): "3–4 should also be explainers how PLA is made … to close the loop on education". v3 (editor 2026-11-17): "7 to 8 is AI slop … a better closure in one slide": the checklist slide and the slogan end card are gone. One closing slide answers slide 6's question with two real numbers. Facts: `notes.md` (two sources each). Script structure: golden rulebook `studio/SCRIPT-RULEBOOK.md` (map in notes.md → `## Structure`).
 **Film styles (film-style skill, rotation PASS):** S2 = **Instruction Manual Art** (slides 3–4, the PLA explainer) · S3 = **Circuit Board** (slides 5–6). `film-style.json`. Learned, not copied: our story, our frames, our data.
 
 ## The story in one breath (the Netflix arc)
@@ -11,12 +11,11 @@
 | Inciting incident | 2 | The market already believes it (+52%), yet the plant hasn't sold a kilo. | LOCK-IN (double-down) | 5.0–9.5 |
 | The lesson | 3–4 | How sugar becomes plastic: **ferment** it into lactic acid (the acid that sours your dahi), then **link** it into plastic chains and pellets. Same sugar, new product, worth up to a third more sales. | BODY 1 → REHOOK 1 | 9.5–21.0 |
 | The twist | 5–6 | India just shut sugar's fuel road for a year. Balrampur is building a third road. | BODY 2 → REHOOK 2 | 21.0–32.0 |
-| The reckoning | 7 | You pay today for sales that start in 2027, and the bill already rose once. | BODY 3 | 32.0–36.5 |
-| Cliffhanger | 8 | Today you own a sugar mill; the plastic is still a bet. Check back in 2027. | CLOSING + CTA | 36.5–40.0 |
+| The answer | 7 | What the 52% buys: a mill that made ₹102 crore last quarter, and a plant that has eaten ₹2,400 crore and sells nothing before 2027. | CLOSING + CTA | 32.0–40.0 |
 
-**Visual mix:** 1 signature shot (slide 1) · 1 share-price shot (2) · 2 Claude-style sections over 4 slides (3–4 manual explainer, 5–6 circuit board) · infographics inside the explainer (4, the crate count) and as a still (7) · 1 end card (8).
+**Visual mix:** 1 signature shot (slide 1) · 1 share-price shot (2) · 2 Claude-style sections over 4 slides (3–4 manual explainer, 5–6 circuit board) · infographics inside the explainer (4, the crate count) and in the closing split (7) · the closing returns to the signature shot (7).
 **The education loop closes on screen:** the crystal born on slide 1 goes into the vat on slide 3, comes out as an acid drum, gets linked into a chain and cut into **the same pellet** on slide 4 (a magnifier circle frames it at the slide 1 size). The viewer sees the whole path, crystal → acid → pellet.
-**The thread through every slide: amber = sugar.** The crystal's rim light (1) → the price line (2) → the manual's "new part" colour, pushed from yellow to amber (3–4) → the current on the copper (5–6) → the progress bar (7) → the amber word on the end card (8). The colorist fixes the exact token. Grounds alternate dark ↔ light: 1–2 molasses near-black · 3–4 manual paper · 5–6 board green · 7 paper · 8 near-black.
+**The thread through every slide: amber = sugar.** The crystal's rim light (1) → the price line (2) → the manual's "new part" colour, pushed from yellow to amber (3–4) → the current on the copper (5–6) → the lit sugar half of the closing heap (7). The colorist fixes the exact token. Grounds alternate dark ↔ light: 1–2 molasses near-black · 3–4 manual paper · 5–6 board green · 7 near-black (back to slide 1).
 **The spine:** one amber line runs off every video slide's right edge and enters the next slide from the left, so the swipe reads as one strip (CAROUSEL.md). Nothing ever travels upward into place.
 
 ---
@@ -105,18 +104,23 @@
 | 4.9–5.5 | A single amber spark runs toward the PLASTIC trace, stops short of the DNP part (it isn't running yet), and the spine exits right. |
 **Proof:** 80,000 TPA + Jan–Mar 2027 = notes.md rows. "No fuel tender controls" is our framing of the picture (assumption in notes.md), never a forecast.
 
-## Slide 7: THE RECKONING · BODY 3 (insight) · infographic · still · light · read ≈ 4.5 s
-**Insight:** *You pay today for sales that start in 2027, and the bill already rose once.*
-**Copy:** kicker `WHAT YOU PAY FOR TODAY` · title **"You pay today for sales from *2027*"** · steps:
-1. "Cost already rose once": ₹2,850 → ₹3,080 Cr
-2. "Spent by 15 Oct": ≈ ₹2,400 Cr (about ¾)
-3. "Plastic sold so far": none yet
-4. "First sales expected": Jan–Mar 2027
-**Layout:** engine `steps` on paper. A progress bar at 78 % (2,400 / 3,080, computed) runs under item 2 in amber. This is the save-worthy slide (the bet in four lines).
-
-## Slide 8: CLIFFHANGER · CLOSING + CTA · end card · still · dark · read ≈ 3.5 s
-**Copy:** line **"Today you own a sugar mill. The plastic is still a *bet*."** · CTA **"Save this, and check back when the plant starts selling in 2027."**
-**Layout:** engine `end`, brand only, no third-party marks. It echoes slide 1 (the loop) in type and colour: the amber word sits where "plastic" sat on the cover.
+## Slide 7: THE ANSWER · CLOSING + CTA · signature shot returns · video 8.0 s (last 1.5 s a read hold) · dark
+**Answers slide 6's question** ("So what is the 52% really paying for?") with two numbers and no slogan.
+**Copy:** kicker `WHAT THE 52% BUYS` · left (sugar half): `THE MILL` **₹102 Cr profit** · "last quarter (Jul–Sep)" · right (pellet half): `THE PLASTIC` **₹2,400 Cr spent** · "first sales due Jan–Mar 2027" · closing line **"The mill pays today. The plastic starts selling in 2027."** · CTA **"Send this to the friend who owns sugar stocks."** · brand bar (wordmark only, no third-party marks).
+| t | Frame |
+|---|---|
+| 0.0 | The spine from slide 6 enters as a thin amber line along the floor and stops at the foot of THE HEAP from slide 1: white crystals on the left, clear pellets on the right, same lens, same molasses-black. The viewer has seen this picture before, and now knows how one half becomes the other. |
+| 0.6 | The crystal half warms: amber light runs through it from below like current (the circuit board's light, now in the material). `THE MILL` plots above it. |
+| 1.4 | **₹102 Cr profit** lands whole over the lit half, with "last quarter (Jul–Sep)" under it. |
+| 2.4 | The pellet half stays glass-cold, with no light in it. `THE PLASTIC` plots above it. |
+| 3.2 | **₹2,400 Cr spent** lands whole over the cold half. A thin amber fill line rises inside the pellet heap to 78 % of its height and stops (2,400 of 3,080, computed, unlabelled), so the cost shows as a level, not a slide of text. |
+| 3.9 | "first sales due Jan–Mar 2027" types under it. One pellet at the very top catches a faint amber glint and holds it: the only light on that side (the cliffhanger, shown, not said). |
+| 4.8 | The closing line sets across the bottom third: "The mill pays today. The plastic starts selling in 2027." |
+| 5.8 | The CTA slides in from the left under it. Brand bar. |
+| 6.5–8.0 | Read hold: the push-in creeps on (≤ 1 %/s), the glint breathes, and nothing else moves. |
+**Why this closes the story:** it answers the question slide 6 opened (rule: the payoff closes the question), returns to the slide 1 picture (the loop), and ends on the real tension in two sourced numbers: the business that earns versus the bet that hasn't sold. No slogan, no checklist.
+**CTA:** a send, aimed at the person this is about (a value ramp for the viewer's friend). Not a save prompt, not a buy/sell call.
+**Proof:** ₹102 Cr = Q2 FY27 consolidated profit (notes.md row) · ₹2,400 Cr spent (15 Oct 2026) and the 78 % level = notes.md rows · Jan–Mar 2027 = notes.md row. Two sources each.
 
 ---
 
@@ -125,14 +129,16 @@ Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stoc
 
 Swipe to learn how sugar becomes plastic (hint: the same acid that makes your dahi sour), why India just shut sugar's fuel road, and what you're really paying for today.
 
-Save this and check back in early 2027, when the plant is due to start selling.
+Last quarter the mill made ₹102 crore. The plastic plant has cost ₹2,400 crore so far and sells nothing before 2027.
+
+Send this to the friend who owns sugar stocks.
 
 Not investment advice. We explain; you decide.
 
 ## Build plan (when the editor green-lights; no render now)
 1. **Refresh prices** to the latest NSE + Yahoo close, recompute the window, and update notes.md and prices.json.
-2. **Motion slides** (1–6): today the carousel engine makes video slides only by `clip`-ping a 9:16 studio reel. Build a companion reel `studio/reels/balrampur-carousel-motion/` (1080×1920) with each slide composed inside the central 1080×1350 band, then `clip` each window at `y: 0.5`. Reel-local shots: `CrystalPellet.js` (1), `GrainLine.js` (2, the price line from prices.json), `ManualSheet.js` (3–4: one sheet, one camera path across both slides, steps 1 → 2), `BoardRoads.js` (5–6: one board, one camera path across both slides).
-3. **Stills** (7, 8): engine `steps` and `end` on the paper and noir themes.
-4. **Engine requests** (`studio/requests.md`): a `next` swipe-line field on infographic slides, and a native 4:5 `shot` slide type (would remove the companion-reel step).
+2. **Motion slides** (1–7): today the carousel engine makes video slides only by `clip`-ping a 9:16 studio reel. Build a companion reel `studio/reels/balrampur-carousel-motion/` (1080×1920) with each slide composed inside the central 1080×1350 band, then `clip` each window at `y: 0.5`. Reel-local shots: `CrystalPellet.js` (1), `GrainLine.js` (2, the price line from prices.json), `ManualSheet.js` (3–4: one sheet, one camera path across both slides, steps 1 → 2), `BoardRoads.js` (5–6: one board, one camera path across both slides), `HeapAnswer.js` (7: reuses CrystalPellet's heap, lens and light).
+3. **Closing slide** (7): the carousel audit wants an `end` slide last, and `end` is a still today. Engine request: let `end` take a `clip` background (our own footage, no third-party marks) plus the brand bar, so slide 7 can be the end card. Fallback until then: slide 7 as a `clip`, plus a minimal `end` card (one line, brand only), which takes the count to 8.
+4. **Engine requests** (`studio/requests.md`): `end` with a `clip` background, and a native 4:5 `shot` slide type (would remove the companion-reel step).
 5. **Gates:** `python3 engine/carousel.py balrampur-chini-pla-plant` (includes the Script rulebook gate) · `python3 engine/film_style.py check balrampur-chini-pla-plant --carousel` · colorist on the amber thread. After the editor accepts: `python3 engine/film_style.py record balrampur-chini-pla-plant --carousel` (both styles then rest 12 pieces, their categories 3).
 6. **Assets:** Balrampur logo (from the company's result presentation) + the sugar-pour photo (Unsplash), both already in `studio/reels/balrampur-chini-pla-plant/assets/` (sources in its assets.json).
