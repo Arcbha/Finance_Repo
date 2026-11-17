@@ -1,0 +1,28 @@
+{
+ "id": "paisa-double",
+ "name": "25 din mein paisa double",
+ "origin": "Hera Pheri (2000): the 'Laxmi Chit Fund' radio ad, 21 din mein paisa double",
+ "layout": "caption-bar",
+ "captions": {
+  "bar": "{CLAIM}"
+ },
+ "font": {
+  "family": "Inter",
+  "case": "sentence",
+  "size": 44,
+  "fill": "#111111",
+  "weight": 600
+ },
+ "use_when": [
+  "price-move",
+  "growth",
+  "ipo",
+  "investigation"
+ ],
+ "mood": [
+  "greed",
+  "too-good-to-be-true"
+ ],
+ "find": "Hera Pheri (2000) Laxmi Chit Fund scene still",
+ "credit": ""
+}

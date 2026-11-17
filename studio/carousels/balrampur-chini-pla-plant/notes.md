@@ -48,7 +48,8 @@ Prices: refreshed 2026-11-17. Window 17 Nov 2025 → 17 Nov 2026, 54 weekly clos
 
 ## Meme slide (v4, editor 2026-11-17)
 - Format: the 2017 "ek taraf se aloo daalo, doosri taraf se sona niklega" meme; our words: "EK TARAF SE CHINI DAALO / DOOSRI TARAF SE PLASTIC NIKLEGA" (chini = sugar = the company's name).
-- Guardrails: a CC-licensed Wikimedia Commons photo of Rahul Gandhi (source + licence logged here when fetched), never a broadcast frame; a `MEME` chip so it reads as satire, never as a quote; no party symbols; no claim attributed to him.
+- Photo: File:Rahul Gandhi speaking.jpg · Wikimedia Commons · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Rahul_Gandhi_speaking.jpg (studio/memes/ek-taraf-aloo-sona/template.jpg).
+- Guardrails: a CC-licensed Wikimedia Commons photo, never a broadcast frame; a `MEME` chip so it reads as satire, never as a quote; no party symbols; no claim attributed to him.
 
 ## Left out (and why)
 - v3 (editor: slides 7–8 were AI slop): the four-line checklist and the cost revision ₹2,850 → ₹3,080 Cr are cut. One idea on the last slide: what earns vs what doesn't yet.

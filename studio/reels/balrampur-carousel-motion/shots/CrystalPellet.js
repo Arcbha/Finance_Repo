@@ -119,11 +119,11 @@ E.shot('CrystalPellet', ctx => {
       kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;display:flex;align-items:center;gap:20px;z-index:5;opacity:0">
         <div style="background:#fff;border-radius:10px;padding:7px 12px;display:flex"><img data-asset="logo-balrampur" src="${E.asset(p.logo)}" style="height:30px;display:block"></div>
         <div style="font:600 26px Inter,sans-serif;letter-spacing:.12em;color:rgba(${C.typeRGB},.78)">${E.esc(p.kicker)}</div></div>`);
-      l1 = txt('', E.esc(p.company), 222, 88);
-      l2 = txt('', 'is betting', 324, 88, 'opacity:0');
-      l3 = txt('', E.esc(figTxt), 430, 132, 'opacity:0'); l3.dataset.hero = '1';
-      under = E.el(`<div class="abs" style="left:72px;top:${sy(578)}px;height:7px;width:10px;border-radius:4px;background:${C.amber};transform-origin:0 50%;transform:scaleX(0);z-index:5;box-shadow:0 0 22px rgba(${C.amberRGB},.55)"></div>`);
-      l4 = txt('', `on <span data-asset="plastic-word" style="display:inline-block;transform-origin:20% 60%">${E.esc(p.stake)}</span>.`, 614, 88, 'opacity:0');
+      l1 = txt('', E.esc(p.company), 214, 88);
+      l2 = txt('', 'is betting', 316, 88, 'opacity:0');
+      l3 = txt('', E.esc(figTxt), 414, 132, 'opacity:0'); l3.dataset.hero = '1';
+      under = E.el(`<div class="abs" style="left:72px;top:${sy(556)}px;height:7px;width:10px;border-radius:4px;background:${C.amber};transform-origin:0 50%;transform:scaleX(0);z-index:5;box-shadow:0 0 22px rgba(${C.amberRGB},.55)"></div>`);
+      l4 = txt('', `on <span data-asset="plastic-word" style="display:inline-block;transform-origin:20% 60%">${E.esc(p.stake)}</span>.`, 586, 88, 'opacity:0');
       plasticEl = l4.querySelector('span');
       sub = E.el(`<div class="abs" style="left:72px;top:${sy(1112)}px;font:600 44px Inter,sans-serif;color:${C.type};z-index:5;opacity:0;padding:12px 20px 14px;margin-left:-18px;border-radius:14px;background:rgba(22,12,7,.62);backdrop-filter:blur(6px)">${E.esc(p.sub)}</div>`);
       layer.appendChild(E.el(`<div class="abs" style="left:0;top:${sy(1150)}px;width:1080px;height:${1635 - sy(1150) + 40}px;z-index:3;background:linear-gradient(180deg,rgba(7,4,3,0),rgba(7,4,3,.55) 45%,rgba(7,4,3,.82))"></div>`));   // the chrome's foot (spine, Swipe →) reads on the heap

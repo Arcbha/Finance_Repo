@@ -35,6 +35,8 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 Every slide gets the top bar (wordmark + n/N), the spine line with the progress dot (it runs off the right edge into
 the next slide, so the swipe reads as one strip) and the footer (Swipe → on the cover).
 
+**The visual matrix:** `studio/VISUAL-MATRIX.md` (golden): every slide is a slot (signature · wild · meme · data · explainer · proof · signature-return), counts per post and the mapping onto the script rulebook; audit "Slot mix". Slide type `meme` renders a format from `studio/memes/` (`format`, `captions`, `under`, `next`).
+
 ## Visual rotation inside a post (editor 2026-11-17, FIRM: audit "Look rotation" + "Wild slide")
 - **Never copy-paste one visual style down the post.** Each slide declares a `look` in carousel.json (e.g. `3d-crystal-macro`,
   `syrup-chart-light`, `crt-phosphor`, `manual-isometric`, `meme`, `circuit-board`). **Neighbouring slides never share a look,
@@ -64,6 +66,17 @@ the next slide, so the swipe reads as one strip) and the footer (Swipe → on th
 - **Alignment:** one flush-left, ragged-right column (asymmetric, never a centred stack), except the wild slide and the meme.
 - **Colour of type:** cream on dark grounds / molasses ink on light; ONE accent word per slide in the thread colour (amber = sugar);
   a second accent only where the story gives it a meaning (pink = lactic acid on the CRT slide).
+- **Layout grid (editor 2026-11-17: "placing, alignment, spacing very nooby" — FIRM):**
+  - ONE left edge: every line's *ink* starts on x 72 (big numerals are optically aligned: measure the glyph's left bearing and
+    shift, never eyeball a different `left`). The right edge is x 1008; nothing (icons, end-point markers) pokes past it.
+  - Vertical rhythm on an 8 px scale: kicker top 150 · heading top 214 · heading lines step 102 · a hero sits tight under its
+    heading (hero line-height .82–.9, gap 8–16 px) · related items 12–24 px apart · groups 40–64 px apart · nothing below 1180.
+  - Labels attach to what they label: dates and closes sit on the chart's axis row under its two ends; a legend row above the chart
+    replaces floating chips; a tag never floats in empty space.
+  - Multi-line sentences use balanced breaks (`text-wrap: balance`, a narrower box ≤ 820 px): no orphan word on the last line.
+  - The same element sits in the same place on every slide (kicker, heading, subtitle line), so a swipe never jumps.
+- **Text gradients: at least 4 colour stops** (5 is better) so the ramp is smooth; never a 2–3 stop gradient on type. Keep ≥ 3:1
+  contrast at the lightest stop.
 - **Pacing (video slides, 4.5–6 s):** kicker at 0–0.35 s · heading lines staggered 0.4–0.8 s · the hero lands whole on its beat
   with a 0.3 s blur-to-sharp · one impact per slide · subtitles word by word (≈ 0.085 s/word) · end on a ≥ 1.0–1.5 s still read.
   Text enters from the left (−40 px → 0), never travels upward into place, never exits mid-slide. Stills: 3–4.5 s of reading.

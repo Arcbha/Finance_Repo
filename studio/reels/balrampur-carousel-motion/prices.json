@@ -1106,6 +1106,26 @@
     "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
     "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
    ]
+  },
+  "pla_revenue_full_cr": {
+   "value": 2000,
+   "unit": "₹ crore a year",
+   "display": "₹2,000 Cr",
+   "basis": "company's expected annual revenue at full capacity (a projection, not sales)",
+   "sources": [
+    "multibagg.ai 2026-11-05 (projected full-capacity revenue about Rs 2,000 crore)",
+    "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
+   ]
+  },
+  "fy26_revenue_cr": {
+   "value": 6300,
+   "unit": "₹ crore",
+   "display": "₹6,300 Cr",
+   "basis": "FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr), said as 'about ₹6,300 crore'",
+   "sources": [
+    "freepressjournal.in 2026-05-17 PTI (total revenue around Rs 6,300 crore in FY26)",
+    "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
+   ]
   }
  }
 }

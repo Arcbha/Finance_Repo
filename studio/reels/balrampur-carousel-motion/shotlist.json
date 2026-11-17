@@ -6,11 +6,11 @@
  "libs": [
   "three"
  ],
- "duration": 15.0,
+ "duration": 26.0,
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v4). Silent. Slides: 1 CrystalPellet 0–5.0 · 2 SyrupLine 5.0–9.5 · 3 CrtPhosphor 9.5–15.0 (the WILD slide). Every slide is composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008) and cut by carousel.py clip at y 0.5.",
+ "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v4). Silent. Slides: 1 CrystalPellet 0–5.0 · 2 SyrupLine 5.0–9.5 · 3 CrtPhosphor 9.5–15.0 (the WILD slide) · 4 ManualSheet 15.0–21.0 · 6 TenderStamp 21.0–26.0 (slide 5 is the meme still). Every slide is composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008) and cut by carousel.py clip at y 0.5.",
  "novelty": [
   {
    "id": "crystal-to-pellet-morph",
@@ -26,6 +26,16 @@
    "id": "crt-phosphor-dotmatrix",
    "kind": "shot",
    "what": "a real photo as an amber CRT dot-matrix; pink phosphor line-bundles (bacteria) turn the sugar dots pink (lactic acid): the carousel's wild slide"
+  },
+  {
+   "id": "manual-parts-count",
+   "kind": "shot",
+   "what": "the worth shown as the instruction manual's parts count: one amber crate ≈ ₹2,000 Cr vs three FY26 crates"
+  },
+  {
+   "id": "tender-rubber-stamp",
+   "kind": "shot",
+   "what": "our own typeset tender sheet, the sugar rows struck by a red rubber stamp"
   }
  ],
  "shots": [
@@ -75,7 +85,7 @@
      850,
      230,
      1203,
-     770
+     722
     ],
     "subs": [
      "Bacteria eat the sugar and make lactic acid.",
@@ -92,6 +102,79 @@
     "acid": "t:12.5",
     "sub2": "t:12.6",
     "roll": "t:13.9"
+   }
+  },
+  {
+   "type": "ManualSheet",
+   "props": {
+    "kicker": "HOW SUGAR BECOMES PLASTIC // STEP 2 OF 2",
+    "subs": [
+     "Join the acid into long chains, then cut pellets.",
+     "Melt them into cups, packs and films."
+    ],
+    "revenue": "figures:pla_revenue_full_cr",
+    "fy26": "figures:fy26_revenue_cr",
+    "estTag": "company's estimate"
+   },
+   "anchors": {
+    "in": "t:15.0",
+    "react": "t:15.35",
+    "zoom": "t:15.9",
+    "pellets": "t:17.0",
+    "products": "t:17.9",
+    "crates": "t:19.2"
+   }
+  },
+  {
+   "type": "TenderStamp",
+   "props": {
+    "kicker": "THE TWIST",
+    "head": [
+     "India just banned",
+     "sugar from fuel",
+     "for a year."
+    ],
+    "accent": "fuel",
+    "sheetTitle": "ETHANOL SUPPLY YEAR 2026–27",
+    "sheetSub": "FEEDSTOCK RULES (TENDER, OCT 2026)",
+    "rows": [
+     {
+      "name": "Maize",
+      "ok": true
+     },
+     {
+      "name": "Broken rice",
+      "ok": true
+     },
+     {
+      "name": "C-heavy molasses",
+      "ok": true
+     },
+     {
+      "name": "Cane juice",
+      "ok": false
+     },
+     {
+      "name": "Sugar syrup",
+      "ok": false
+     },
+     {
+      "name": "B-heavy molasses",
+      "ok": false
+     }
+    ],
+    "stamp": "NOT ALLOWED",
+    "band": "NOV 2026 – OCT 2027",
+    "note": "Sugar is short this year, so it stays home.",
+    "last": "Sounds bad for a sugar mill? Not so fast."
+   },
+   "anchors": {
+    "in": "t:21.0",
+    "sheet": "t:21.45",
+    "stamp": "t:22.4",
+    "band": "t:23.0",
+    "note": "t:23.5",
+    "last": "t:24.1"
    }
   }
  ]

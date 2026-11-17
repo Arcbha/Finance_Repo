@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 W, H = 1080, 1350
 MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
-TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end"}
+TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme"}
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
@@ -99,7 +99,7 @@ def load(slug):
         if t not in TYPES:
             raise SpecError(f"slide {i}: type '{t}' — use {', '.join(sorted(TYPES))}")
         need = {"cover": ["title"], "figure": ["value", "label"], "chart": ["series"], "steps": ["items"], "compare": ["left", "right"],
-                "statement": ["text"], "photo": ["image"], "clip": ["src"], "end": ["line"]}[t]
+                "statement": ["text"], "photo": ["image"], "clip": ["src"], "end": ["line"], "meme": ["format", "captions"]}[t]
         for k in need:
             if k not in s:
                 raise SpecError(f"slide {i} {t}: '{k}' is required")
@@ -220,6 +220,43 @@ def chrome(n, N, T, foot_left="", foot_right="", on_photo=False):
 <div class="abs foot{' dark' if on_photo else ''}"><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_left}</span><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_right}</span></div>'''
 
 
+def meme_format(fid):
+    p = ROOT / "studio/memes" / fid / "format.json"
+    if not p.exists():
+        raise SpecError(f"meme: no format '{fid}' (studio/memes/<id>/format.json — python3 engine/meme.py list)")
+    f = json.loads(p.read_text())
+    f["_template"] = next((q for q in p.parent.glob("template.*") if q.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")), None)
+    return f
+
+
+def meme_html(s, tx, bg):
+    """the meme in its native format (studio/memes/README.md): template + captions in the meme's own font, a MEME chip, then
+    our house lines under it (`under`, and `next` = the rehook)."""
+    f = meme_format(s["format"]); caps = s["captions"]; ft = f.get("font", {})
+    up = (lambda v: v.upper()) if ft.get("case") == "upper" else (lambda v: v)
+    imp = (f"font-family:'{ft.get('family', 'Anton')}',Impact,sans-serif;font-size:{ft.get('size', 84)}px;line-height:1.02;color:{ft.get('fill', '#fff')};"
+           f"-webkit-text-stroke:{ft.get('stroke_px', 10)}px {ft.get('stroke', '#000')};paint-order:stroke fill;text-align:center;letter-spacing:.01em")
+    img = (f'<div style="position:absolute;inset:0;background:url({f["_template"].as_uri()}) {f.get("focus", "center")}/cover"></div>' if f["_template"] else
+           '<div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#2a2a2a 0 22px,#333 22px 44px);display:flex;align-items:center;justify-content:center;font:700 40px Inter;color:#bbb">TEMPLATE NEEDED</div>')
+    lay, inner, bar = f.get("layout", "top-bottom"), "", ""
+    if lay == "top-bottom":
+        inner = (f'<div data-t data-bg="#000000" style="position:absolute;left:24px;right:24px;top:20px;{imp}">{html.escape(up(caps.get("top", "")))}</div>'
+                 f'<div data-t data-bg="#000000" style="position:absolute;left:24px;right:24px;bottom:22px;{imp}">{html.escape(up(caps.get("bottom", "")))}</div>')
+    elif lay == "labels":
+        for L in f.get("labels", []):
+            v = caps.get(L["key"], "")
+            if v:
+                inner += (f'<div data-t data-bg="#000000" style="position:absolute;left:{L["x"] * 100:.1f}%;top:{L["y"] * 100:.1f}%;transform:translate(-50%,-50%);'
+                          f'{imp};font-size:{int(ft.get("size", 84) * .62)}px;white-space:nowrap">{html.escape(up(v))}</div>')
+    else:                                                    # caption-bar: a white bar above the picture
+        bar = (f'<div data-t data-bg="#FFFFFF" style="background:#fff;color:#111;padding:26px 30px;font:{ft.get("weight", 600)} {ft.get("size", 44)}px Inter,sans-serif;'
+               f'line-height:1.18">{html.escape(caps.get("bar", ""))}</div>')
+    chip = '<div data-t data-bg="#000000" style="position:absolute;left:18px;top:18px;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:700 22px Inter;letter-spacing:.12em">MEME</div>'
+    card = (f'<div style="border-radius:26px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.28)">{bar}'
+            f'<div style="position:relative;height:{640 if bar else 760}px">{img}{inner}{chip}</div></div>')
+    return card + tx("body", s.get("under"), st("margin-top:30px;font-weight:600")) + tx("body", s.get("next"), st("margin-top:14px;font-weight:700"))
+
+
 def st(v):
     return f'style="{v}"'
 
@@ -269,6 +306,8 @@ def slide_html(s, n, N, T, transparent=False):
     elif t == "clip":
         on_photo = True
         body = f'{tx("h2 onp", s.get("title"), st("text-shadow:0 2px 24px rgba(0,0,0,.5)"), b="#000000")}' if s.get("title") else ""
+    elif t == "meme":
+        body = meme_html(s, tx, bg)
     elif t == "end":
         body = f'''{tx("h1", s["line"], st("font-size:88px"))}
   <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
@@ -482,6 +521,27 @@ def audit(slug, d, spec, slides, theme, meas):
               "≥ 1 `wild: true` slide in a look no other post used")
     else:
         check("Look rotation", False, "no `look` on any slide", "every slide declares `look`; neighbours never share one")
+    # the visual matrix (studio/VISUAL-MATRIX.md §3)
+    slots = [s.get("slot") for s in slides]
+    probs = []
+    if not all(slots):
+        probs.append("no `slot` on slide " + ", ".join(str(i) for i, x in enumerate(slots, 1) if not x))
+    cnt = lambda k: slots.count(k)
+    if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
+    if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
+    if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
+    if cnt("meme") != 1: probs.append(f"{cnt('meme')} meme (want 1)")
+    if cnt("data") < 1: probs.append("no data slide")
+    if not 1 <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2)")
+    for i, x in enumerate(slots):
+        if x == "wild" and not slides[i].get("wild"): probs.append(f"slide {i + 1}: slot wild without `wild: true`")
+        if x == "meme" and i in (0, len(slots) - 1): probs.append("the meme sits on the first or last slide")
+        if x == "meme" and "wild" in slots[max(0, i - 1):i + 2]: probs.append("the meme sits next to the wild slide")
+        if x and not slides[i].get("source"): probs.append(f"slide {i + 1}: no `source`")
+    for s in slides:
+        if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
+            probs.append(f"meme '{s['format']}' has no template.* yet")
+    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
     small = []

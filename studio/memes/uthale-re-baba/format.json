@@ -1,0 +1,29 @@
+{
+ "id": "uthale-re-baba",
+ "name": "Uthale re baba",
+ "origin": "Hera Pheri (2000): Baburao praying, 'uthale re baba, uthale… mereko nahi, in dono ko'",
+ "layout": "top-bottom",
+ "captions": {
+  "top": "{SITUATION}",
+  "bottom": "UTHALE RE BABA"
+ },
+ "font": {
+  "family": "Anton",
+  "case": "upper",
+  "size": 84,
+  "fill": "#FFFFFF",
+  "stroke": "#000000",
+  "stroke_px": 10
+ },
+ "use_when": [
+  "price-move",
+  "investigation",
+  "macro"
+ ],
+ "mood": [
+  "despair",
+  "crash"
+ ],
+ "find": "Hera Pheri (2000) Baburao praying still",
+ "credit": ""
+}

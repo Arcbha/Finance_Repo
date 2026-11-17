@@ -1,7 +1,7 @@
 # Balrampur Chini: "The Sugar Mill's Plastic Bet": carousel storyboard (FINAL v4)
 
 **Format:** Instagram carousel · 4:5 (1080×1350) · 8 slides · **≈ 43 s** watch (7 video slides + 1 read still) · silent-first.
-**Status:** slides 1–3 BUILT (`out/01.mp4`–`03.mp4`; motion source `studio/reels/balrampur-carousel-motion`); slides 4–8 to build.
+**Status:** slides 1–6 BUILT (`out/01–06`; motion source `studio/reels/balrampur-carousel-motion`; slide 5 = the meme still); slides 7–8 to build. Layout grid pass (editor 2026-11-17: "placing, alignment, spacing very nooby"): one left edge (x 72, optical alignment for big numerals), kicker 150 · heading 214 · lines step 102 on every slide, labels attached to the chart's axes, balanced line breaks, 4+ stop text gradients (engine/CAROUSEL.md → Layout grid).
 History: v2 (3–4 explain how PLA is made) · v3 (one closing slide instead of the slop ending) · **v4 (editor 2026-11-17):** a
 meme slide (pop-culture channel), slide 3 = the WILD look (CRT dot-matrix × pink phosphor), slide 2 upgraded on a contrast
 palette, "one kilo **of plastic**", and the rule that neighbouring slides never share a look (engine/CAROUSEL.md).
@@ -64,7 +64,7 @@ Build: `shots/SyrupLine.js` (canvas; prices.json; no typed numbers).
 | 5.0–5.5 | Still read. |
 Type on the wild slide: the Archivo heading stays (the constant); JetBrains Mono only for HUD tags (the style face). Build: `shots/CrtPhosphor.js`.
 
-## Slide 4: THE LESSON, 2 · BODY 1 proof · `manual-isometric` (Claude style: Instruction Manual Art) · video 6.0 s · paper · to build
+## Slide 4: THE LESSON, 2 · BODY 1 proof · `manual-isometric` (Claude style: Instruction Manual Art) · video 6.0 s · paper · **BUILT**
 **Copy:** cover strip **"Step 2: link it into *plastic*."** · subtitles: "Join the acid into long chains, then cut pellets." → "Melt them into cups, packs and films." · counts `FY26 SALES ₹6,300 CR` (3 white crates) · `≈ ₹2,000 CR / YR` (1 amber crate) · tag "company's estimate".
 | t | Frame (off-white paper, true isometric, black line art; only the new part is amber) |
 |---|---|
@@ -76,7 +76,7 @@ Type on the wild slide: the Archivo heading stays (the constant); JetBrains Mono
 | 4.9–6.0 | Pull back to the page; still read. |
 Build: `shots/ManualSheet.js` (film-style S2, rotation PASS).
 
-## Slide 5: THE PUNCHLINE · REHOOK 1 · `meme` · still · read ≈ 3.5 s · to build
+## Slide 5: THE PUNCHLINE · REHOOK 1 · `meme` · still · read ≈ 3.5 s · **BUILT** (template: Wikimedia Commons 'Rahul Gandhi speaking.jpg', CC BY-SA 4.0)
 **Pop-culture slide (editor 2026-11-17):** the 2017 "ek taraf se aloo daalo, doosri taraf se sona niklega" meme, with our words, in the meme's own format.
 **Layout:** the meme's native look, which beats our type system on this slide only. A photo of Rahul Gandhi (a CC-licensed Wikimedia Commons photo, credited in notes.md; no broadcast frame), full-bleed with a dark bottom gradient. The classic meme caption in the meme font (Impact-style; the engine's Anton as the stand-in): white fill, thick black stroke, caps.
 - top: **EK TARAF SE CHINI DAALO**
@@ -85,7 +85,7 @@ Build: `shots/ManualSheet.js` (film-style S2, rotation PASS).
 **Under the meme, in house type:** "Except Balrampur is actually building it." Then the **REHOOK 1** line: **"That's the bet. The strange part is what India just did to sugar."**
 Why here: right after the lesson, the meme lands the idea in one laugh (sugar in, plastic out), resets attention at ≈ 21–24.5 s (< 25 s), and swings into the twist.
 
-## Slide 6: THE TWIST · BODY 2 (insight) · `tender-stamp` · video 5.0 s · paper · to build
+## Slide 6: THE TWIST · BODY 2 (insight) · `tender-stamp` · video 5.0 s · paper · **BUILT**
 **Insight:** *India just shut sugar's fuel road for a year. Sounds bad for a sugar mill. Not so fast.*
 **Copy:** title **"India just banned sugar from *fuel* for a year."** · note "Nov 2026 – Oct 2027. Sugar is short, so it stays home." · last line "Sounds bad for a sugar mill. Not so fast."
 | t | Frame |
@@ -136,5 +136,5 @@ Not investment advice. We explain; you decide.
 ## Build log
 1. ✓ Prices refreshed 2026-11-17: 54 weekly closes, NSE and Yahoo agree on every one → +39% (the article's "over 50%" was its 9 Nov window).
 2. ✓ Slides 1–3: `studio/reels/balrampur-carousel-motion` (shots CrystalPellet, SyrupLine, CrtPhosphor; `companionOf` the carousel, so it never shows as a reel) → `out/01–03.mp4` · RM Inbox → Studio → Carousels.
-3. To build: `ManualSheet.js` (4), the meme still (5: needs the CC photo of Rahul Gandhi), `TenderStamp.js` (6), `BoardRoads.js` (7), `HeapAnswer.js` (8).
+3. ✓ Slides 4–6: `ManualSheet.js`, the meme still (carousel type `meme`, studio/memes/ek-taraf-aloo-sona), `TenderStamp.js`. To build: `BoardRoads.js` (7), `HeapAnswer.js` (8).
 4. Gates: `python3 engine/carousel.py balrampur-chini-pla-plant` (rulebook, look rotation, wild slide, figures cited) · `python3 engine/film_style.py check balrampur-chini-pla-plant --carousel`. After the editor accepts: `python3 engine/film_style.py record balrampur-chini-pla-plant --carousel`.

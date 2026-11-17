@@ -14,7 +14,7 @@ E.shot('CrtPhosphor', ctx => {
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1);
   const DISP = 'Archivo, Inter, sans-serif', MONO = "'JetBrains Mono', monospace";
-  const SX = 40, SY = sy(412), SW = 1000, SH = 640, PITCH = 9, COLS = Math.floor(SW / PITCH), ROWS = Math.floor(SH / PITCH);
+  const SX = 40, SY = sy(444), SW = 1000, SH = 600, PITCH = 9, COLS = Math.floor(SW / PITCH), ROWS = Math.floor(SH / PITCH);
   let scr, cv, gl, g, gg, img, kick, l1, l2, s1, s2, tagS, tagA, sampled = null, tc = null;
   // the bacteria: Lissajous wanderers over the bowl (screen coords), pure functions of time
   const BOWL = { x: SX + 419, y: SY + 474, rx: 200, ry: 48 };
@@ -65,10 +65,10 @@ E.shot('CrtPhosphor', ctx => {
       layer.appendChild(scr);
       g = cv.getContext('2d'); gg = gl.getContext('2d');
       kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:500 24px ${MONO};letter-spacing:.08em;color:rgb(${C.amber});z-index:5;opacity:0;text-shadow:0 0 12px rgba(${C.amber},.6)">${E.esc(p.kicker)}</div>`);
-      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(196)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.type};z-index:5;white-space:nowrap;opacity:0">Step 1: <span data-asset="ferment-word" style="color:rgb(${C.pink});text-shadow:0 0 22px rgba(${C.pink},.75),0 0 4px rgba(${C.pink},.9)">ferment</span></div>`);
-      l2 = E.el(`<div class="abs" style="left:72px;top:${sy(298)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.type};z-index:5;white-space:nowrap;opacity:0">the sugar.</div>`);
-      const subEl = txt => { const el = E.el(`<div class="abs" style="left:72px;width:936px;top:${sy(1080)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.type};z-index:5"></div>`);
-        el._w = txt.split(' ').map(w => { const s = E.el(`<span style="display:inline-block;margin-right:.26em;opacity:0">${E.esc(w)}</span>`); el.appendChild(s); return s }); return el };
+      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.type};z-index:5;white-space:nowrap;opacity:0">Step 1: <span data-asset="ferment-word" style="color:rgb(${C.pink});text-shadow:0 0 22px rgba(${C.pink},.75),0 0 4px rgba(${C.pink},.9)">ferment</span></div>`);
+      l2 = E.el(`<div class="abs" style="left:72px;top:${sy(316)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.type};z-index:5;white-space:nowrap;opacity:0">the sugar.</div>`);
+      const subEl = txt => { const el = E.el(`<div class="abs" style="left:72px;width:820px;top:${sy(1068)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.type};z-index:5;text-wrap:balance"></div>`);
+        el._w = txt.split(' ').map((w, i, all) => { const s = E.el(`<span style="opacity:0">${E.esc(w)}</span>`); el.appendChild(s); if (i < all.length - 1) el.appendChild(document.createTextNode(' ')); return s }); return el };
       s1 = subEl(p.subs[0]); s2 = subEl(p.subs[1]);
       const tag = (txt, col) => E.el(`<div class="abs" style="font:500 24px ${MONO};letter-spacing:.1em;color:rgb(${col});z-index:6;opacity:0;white-space:nowrap;text-shadow:0 0 10px rgba(${col},.7)">${E.esc(txt)}</div>`);
       tagS = tag(p.sugarTag, C.amber); tagA = tag(p.acidTag, C.pink);
@@ -83,8 +83,8 @@ E.shot('CrtPhosphor', ctx => {
       E.css(l1, { opacity: String(k1), transform: `translateX(${(1 - k1) * -40}px)` });
       E.css(l2, { opacity: String(k2), transform: `translateX(${(1 - k2) * -40}px)` });
       const swap = E.P(t, at.sub2 - .18, at.sub2);
-      s1._w.forEach((w, i) => { const k = out(E.P(t, at.sub1 + i * .085, at.sub1 + i * .085 + .22)) * (1 - swap); E.css(w, { opacity: String(k), transform: `translateX(${(1 - Math.min(1, k + swap)) * -10}px)` }) });
-      s2._w.forEach((w, i) => { const k = out(E.P(t, at.sub2 + i * .085, at.sub2 + i * .085 + .22)); E.css(w, { opacity: String(k), transform: `translateX(${(1 - k) * -10}px)` }) });
+      s1._w.forEach((w, i) => { const k = out(E.P(t, at.sub1 + i * .085, at.sub1 + i * .085 + .22)) * (1 - swap); E.css(w, { opacity: String(k) }) });
+      s2._w.forEach((w, i) => { const k = out(E.P(t, at.sub2 + i * .085, at.sub2 + i * .085 + .22)); E.css(w, { opacity: String(k) }) });
       const ks = out(E.P(t, at.dots + .5, at.dots + .8)) * (1 - E.P(t, at.acid - .2, at.acid));
       E.css(tagS, { left: (BOWL.x - 70) + 'px', top: (BOWL.y - 128) + 'px', opacity: String(ks) });
       const ka = out(E.P(t, at.acid, at.acid + .3));
