@@ -1,0 +1,26 @@
+{
+ "id": "bhai-kya-kar-raha-hai",
+ "name": "Bhai kya kar raha hai tu?",
+ "origin": "BB Ki Vines (Bhuvan Bam): Titu Mama / 'bhai kya kar raha hai tu'",
+ "layout": "caption-bar",
+ "captions": {
+  "bar": "{QUESTIONABLE MOVE}"
+ },
+ "font": {
+  "family": "Inter",
+  "case": "sentence",
+  "size": 44,
+  "fill": "#111111",
+  "weight": 600
+ },
+ "use_when": [
+  "deal",
+  "launch",
+  "investigation"
+ ],
+ "mood": [
+  "disbelief"
+ ],
+ "find": "BB Ki Vines still",
+ "credit": ""
+}

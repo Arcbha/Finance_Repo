@@ -20,7 +20,8 @@
     "any"
    ],
    "rupee": false,
-   "devanagari": false
+   "devanagari": false,
+   "file": "Inter-Variable.woff2"
   },
   "archivo": {
    "family": "Archivo",
@@ -44,7 +45,8 @@
     "wdth"
    ],
    "rupee": true,
-   "devanagari": false
+   "devanagari": false,
+   "file": "Archivo.ttf"
   },
   "unbounded": {
    "family": "Unbounded",
@@ -63,7 +65,8 @@
     "launch"
    ],
    "rupee": true,
-   "devanagari": false
+   "devanagari": false,
+   "file": "Unbounded.ttf"
   },
   "fraunces": {
    "family": "Fraunces",
@@ -82,7 +85,8 @@
     "agri"
    ],
    "rupee": true,
-   "devanagari": false
+   "devanagari": false,
+   "file": "Fraunces.ttf"
   },
   "instrument-serif": {
    "family": "Instrument Serif",
@@ -99,7 +103,8 @@
     "concept"
    ],
    "rupee": false,
-   "devanagari": false
+   "devanagari": false,
+   "file": "InstrumentSerif-Italic.ttf"
   },
   "anton": {
    "family": "Anton",
@@ -118,7 +123,8 @@
     "meme"
    ],
    "rupee": true,
-   "devanagari": false
+   "devanagari": false,
+   "file": "Anton-Regular.ttf"
   },
   "space-grotesk": {
    "family": "Space Grotesk",
@@ -135,7 +141,8 @@
     "semis"
    ],
    "rupee": true,
-   "devanagari": false
+   "devanagari": false,
+   "file": "SpaceGrotesk.ttf"
   },
   "dm-serif-display": {
    "family": "DM Serif Display",
@@ -152,7 +159,8 @@
     "origin"
    ],
    "rupee": false,
-   "devanagari": false
+   "devanagari": false,
+   "file": "DMSerifDisplay.ttf"
   },
   "jetbrains-mono": {
    "family": "JetBrains Mono",
@@ -168,7 +176,8 @@
     "wild"
    ],
    "rupee": false,
-   "devanagari": false
+   "devanagari": false,
+   "file": "JetBrainsMono.ttf"
   },
   "satoshi": {
    "family": "Satoshi",

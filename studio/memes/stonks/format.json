@@ -1,0 +1,29 @@
+{
+ "id": "stonks",
+ "name": "Stonks",
+ "origin": "Meme Man 'Stonks' (2017)",
+ "layout": "top-bottom",
+ "captions": {
+  "top": "{SETUP}",
+  "bottom": "STONKS"
+ },
+ "font": {
+  "family": "Anton",
+  "case": "upper",
+  "size": 84,
+  "fill": "#FFFFFF",
+  "stroke": "#000000",
+  "stroke_px": 10
+ },
+ "use_when": [
+  "price-move",
+  "growth",
+  "results"
+ ],
+ "mood": [
+  "irony",
+  "gain"
+ ],
+ "find": "imgflip 'Stonks' template",
+ "credit": ""
+}

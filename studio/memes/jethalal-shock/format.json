@@ -1,0 +1,27 @@
+{
+ "id": "jethalal-shock",
+ "name": "Jethalal 'Nahiii'",
+ "origin": "Taarak Mehta Ka Ooltah Chashmah: Jethalal's shocked face",
+ "layout": "caption-bar",
+ "captions": {
+  "bar": "{WHEN X}"
+ },
+ "font": {
+  "family": "Inter",
+  "case": "sentence",
+  "size": 44,
+  "fill": "#111111",
+  "weight": 600
+ },
+ "use_when": [
+  "price-move",
+  "macro",
+  "policy",
+  "results"
+ ],
+ "mood": [
+  "shock"
+ ],
+ "find": "Taarak Mehta Ka Ooltah Chashmah Jethalal shocked still",
+ "credit": ""
+}

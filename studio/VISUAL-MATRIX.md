@@ -1,0 +1,52 @@
+# Visual matrix: golden (editor, 2026-11-17)
+
+**The visual twin of the script rulebook** (`studio/SCRIPT-RULEBOOK.md`). The rulebook decides *what each slide says*; this
+matrix decides *what each slide is*: which kind of visual, who makes it, and how it rotates so no post looks like the last.
+Every carousel (and every reel's sections) is planned against it **before anything is built**, and `engine/carousel.py`
+gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md → Type system); slots rotate.
+
+## 1. The slots
+| Slot | What it is | Who makes it | Per post | Rotation memory |
+|---|---|---|---|---|
+| `signature` | A bespoke Claude creation for THIS story, built from its own material: the money shot (sugar crystal → plastic pellet). Story-specific, never a library piece. | Claude (director / reel-local shot) | **exactly 1**, the cover | `studio/novelty.json`: a move never repeats |
+| `signature-return` | The signature comes back, changed, to close the loop (the heap, half lit). | Claude | 0–1, the last slide | — |
+| `wild` | The editor's unique visual asset or style reference, fused into a look never seen (CRT dot-matrix × pink phosphor). Crazy, unique to this post. | from the editor (`studio/editor-assets/<post>/`) or proposed by Claude from the reference library when none is given; built by Claude | **exactly 1**, where attention dips (≈ slide 3) | `studio/carousels/wild-looks.json`: a look is used once, ever |
+| `meme` | Pop culture in its native format and font, with our story's words. Everything allowed. | suggested by Claude from `studio/memes/` (the editor grows the library), copy by the storyteller | **exactly 1**, usually REHOOK 1 | `studio/memes/used.json`: a format rests 6 posts |
+| `data` | The numbers as an infographic in a NEW material each post (grains, syrup, crates…): price, results, size of the bet. | Claude | **≥ 1** (the price slide is mandatory for a listed company) | the data medium is logged in carousel.json `source` (`data:<medium>`); a medium rests 3 posts |
+| `explainer` | An animation from the Claude style library (Lemo-Opuscar: instruction manual, circuit board…) that teaches the mechanism. | the film-style skill (`engine/film_style.py`) | **1–2**, different styles and categories | `studio/ledger/film-style.json`: a style rests 12, a category 3 |
+| `proof` | A real document or real-world asset, typeset by us (a tender sheet, a filing table, a product): evidence, not decoration. | Claude, from the two-source facts | 0–2 | — |
+
+## 2. Default mapping onto the rulebook
+| Rulebook component | Default slot | Allowed instead |
+|---|---|---|
+| HOOK (cover) | `signature` | — |
+| LOCK-IN | `data` (the price) | `proof` |
+| BODY 1 | `wild` (insight) + `explainer` (proof) | `data`, `proof` |
+| REHOOK 1 | `meme` (the rehook line sits at its foot) | the rehook line on the slide before the meme |
+| BODY 2 | `proof` (insight) + `explainer` (proof) | `data`, `wild` |
+| REHOOK 2 | the last line of BODY 2's slide | — |
+| CLOSING + CTA | `signature-return` | `data` |
+The balrampur-chini-pla-plant carousel (storyboard v4) is the worked example: signature · data · wild · explainer · meme · proof · explainer · signature-return.
+
+## 3. Mix rules (audit "Slot mix")
+- Every slide declares `slot`, the rulebook `component` it carries, `look` and `source` in carousel.json.
+  `source` examples: `claude:CrystalPellet` · `editor-ref:<card id or file>` · `meme:<format id>` · `film-style:<slug>` · `data:<medium>` · `proof:<what>`.
+- Counts: exactly 1 `signature` (slide 1), exactly 1 `wild` (and it is the slide with `"wild": true`), exactly 1 `meme`,
+  ≥ 1 `data`, 1–2 `explainer` with different film styles.
+- Neighbours never share a `look` (audit "Look rotation"); every swipe changes at least two of ground, medium and scale.
+- The `meme` never sits on slide 1 or the last slide; the `wild` never sits next to the `meme` (two loud slides in a row cancel out).
+
+## 4. The planning step (before any build)
+`/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:
+`slide · component · slot · look · source · one-line idea`, then:
+1. `python3 engine/film_style.py suggest <slug> --carousel` → the explainer(s).
+2. `python3 engine/meme.py suggest <slug>` → three meme formats that fit the story (the editor may swap).
+3. The wild: `studio/editor-assets/<slug>/` if the editor dropped something; else propose two fusions from the reference
+   library (cards tagged visual/style) and pick the stronger.
+4. The signature: three concepts from the story's own material (the director's hook concepts), keep the strongest.
+Then build. After the editor accepts: `film_style.py record … --carousel`, `meme.py record <slug> <format>`, and the wild look is
+already registered by the render.
+
+## 5. Where things live
+`studio/memes/` (meme library: one folder per format, `format.json` + `template.*`) · `studio/editor-assets/<slug>/` (the editor's
+unique assets per post) · `studio/film-styles/` (explainer library) · `studio/type/` (font roster) · `studio/carousels/wild-looks.json`.

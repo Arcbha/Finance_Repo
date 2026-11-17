@@ -1,0 +1,27 @@
+{
+ "id": "rasode-mein-kaun-tha",
+ "name": "Rasode mein kaun tha?",
+ "origin": "Saath Nibhaana Saathiya, remixed by Yashraj Mukhate (2020)",
+ "layout": "caption-bar",
+ "captions": {
+  "bar": "{WHO DID IT}"
+ },
+ "font": {
+  "family": "Inter",
+  "case": "sentence",
+  "size": 44,
+  "fill": "#111111",
+  "weight": 600
+ },
+ "use_when": [
+  "investigation",
+  "policy",
+  "rivalry"
+ ],
+ "mood": [
+  "whodunit",
+  "drama"
+ ],
+ "find": "Saath Nibhaana Saathiya 'Kokilaben' still",
+ "credit": ""
+}

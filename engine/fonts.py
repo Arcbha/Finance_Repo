@@ -122,6 +122,10 @@ def face_rules(path, family):
 def css():
     R = roster()["fonts"]
     rules = []
+    for slug, f in R.items():                  # the local faces (engine/runtime/fonts/*.ttf) too, so every renderer sees every face
+        if f["source"] == "local" and f.get("file") and (FONTS / f["file"]).exists():
+            p = FONTS / f["file"]
+            rules.append(face_rules(p, f["family"]).replace(f"url(lib/{p.parent.name}/", "url("))
     for slug, f in R.items():
         d = LIB / slug
         if not d.exists():

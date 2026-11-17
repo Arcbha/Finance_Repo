@@ -19,13 +19,13 @@ E.shot('SyrupLine', ctx => {
   const S = p.stock, B = p.bench, n = S.points.length;
   const pctS = S.points.map(q => (q.close / S.first - 1) * 100), pctB = B.points.map(q => (q.close / B.first - 1) * 100);
   const lo = Math.min(0, ...pctS, ...pctB), hi = Math.max(...pctS, ...pctB);
-  const X0 = 72, X1 = 940, Y0 = sy(1000), Y1 = sy(668);                      // chart box (world)
+  const X0 = 72, X1 = 948, Y0 = sy(975), Y1 = sy(730);   // the line ends 60 px inside the margin so the plant icon above it stays inside x 1008                      // chart box (world)
   const xAt = i => X0 + (X1 - X0) * i / (n - 1), yAt = v => Y0 + (Y1 - Y0) * (v - lo) / (hi - lo);
   const big = E.fig(S, 1, 0), benchTxt = E.fig(B, 1, 1);
-  const D0 = T0 + .45, D1 = at.pct - .06, POUR_TOP = sy(560);
+  const D0 = T0 + .45, D1 = at.pct - .06, POUR_TOP = sy(640);
   const fmtD = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const rs = v => '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let cv, gx, kick, l1, hero, rest, chip, plant, tagL, tagR, last, words = [];
+  let cv, gx, kick, l1, hero, rest, chip, leg1, plant, tagL, tagR, last, words = [], aligned = false;
   const at01 = (arr, k) => { const m = k * (n - 1), i = Math.min(n - 2, Math.floor(m)), w = m - i; return [xAt(i) + (xAt(i + 1) - xAt(i)) * w, yAt(arr[i] + (arr[i + 1] - arr[i]) * w)] };
   const trace = (g, arr, k) => {
     const m = k * (n - 1), i = Math.floor(m);
@@ -51,23 +51,32 @@ E.shot('SyrupLine', ctx => {
       cv = E.el(`<canvas class="abs" data-asset="syrup-price-line" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px;z-index:3"></canvas>`);
       gx = cv.getContext('2d');
       kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
-      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(200)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">The stock is up</div>`);
-      hero = E.el(`<div class="abs" data-hero="1" style="left:60px;top:${sy(296)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:250px;line-height:1;letter-spacing:-.02em;z-index:4;white-space:nowrap;opacity:0;
-        background:linear-gradient(180deg,#E3992F 0%,${C.deep} 62%,#9C520A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(${C.amberRGB},.35))">${E.esc(big)}</div>`);
-      rest = E.el(`<div class="abs" style="left:72px;top:${sy(552)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">in a year.</div>`);
-      chip = E.el(`<div class="abs" style="right:72px;top:${sy(1018)}px;display:flex;align-items:center;gap:14px;padding:10px 18px;border-radius:999px;background:rgba(${C.slateRGB},.1);border:1.5px solid rgba(${C.slateRGB},.5);z-index:5;opacity:0;font:600 26px Inter,sans-serif;color:${C.ink}">
-        <span style="width:26px;height:0;border-top:4px dashed ${C.slate}"></span>${E.esc(p.benchLabel)} <b style="color:${C.slate}">${E.esc(benchTxt)}</b></div>`);
-      tagL = E.el(`<div class="abs" style="left:72px;top:${sy(1018)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${fmtD(S.firstDate)} · ${rs(S.first)}</div>`);
-      tagR = E.el(`<div class="abs" style="right:72px;top:${sy(572)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0;text-align:right">${fmtD(S.lastDate)} · ${rs(S.last)}</div>`);
+      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">The stock is up</div>`);
+      hero = E.el(`<div class="abs" data-hero="1" style="left:72px;top:${sy(300)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:250px;line-height:.82;letter-spacing:-.02em;z-index:4;white-space:nowrap;opacity:0;
+        background:linear-gradient(180deg,#EEAD45 0%,#DD912A 26%,#C77615 52%,#AD5F0B 78%,#924C08 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(${C.amberRGB},.35))">${E.esc(big)}</div>`);
+      rest = E.el(`<div class="abs" style="left:72px;top:${sy(517)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">in a year.</div>`);
+      leg1 = E.el(`<div class="abs" style="left:72px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
+        <span style="width:30px;height:6px;border-radius:3px;background:${C.caramel}"></span>${E.esc(S.symbol)}</div>`);
+      chip = E.el(`<div class="abs" style="left:380px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
+        <span style="width:30px;height:0;border-top:4px dashed ${C.slate}"></span>${E.esc(p.benchLabel)} <b style="color:${C.slate}">${E.esc(benchTxt)}</b></div>`);
+      tagL = E.el(`<div class="abs" style="left:72px;top:${sy(990)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${fmtD(S.firstDate)} · ${rs(S.first)}</div>`);
+      tagR = E.el(`<div class="abs" style="right:72px;top:${sy(990)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0;text-align:right">${fmtD(S.lastDate)} · ${rs(S.last)}</div>`);
       plant = E.el(`<svg class="abs" data-asset="cold-plant" width="104" height="90" viewBox="0 0 96 84" style="z-index:5;opacity:0;overflow:visible">
         <path d="M6 82 V44 L28 56 V44 L50 56 V44 L72 56 V30 H80 V8 H88 V82 Z" fill="rgba(${C.slateRGB},.16)" stroke="${C.slate}" stroke-width="3" stroke-linejoin="round"/>
         <rect x="16" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/><rect x="38" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/><rect x="60" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/></svg>`);
-      last = E.el(`<div class="abs" style="left:72px;width:936px;top:${sy(1080)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5"></div>`);
-      words = p.last.split(' ').map(w => { const s = E.el(`<span style="display:inline-block;margin-right:.26em;opacity:0">${E.esc(w)}</span>`); last.appendChild(s); return s });
-      [cv, kick, l1, hero, rest, chip, tagL, tagR, plant, last].forEach(el => layer.appendChild(el));
+      last = E.el(`<div class="abs" style="left:72px;width:800px;top:${sy(1056)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5;text-wrap:balance"></div>`);
+      words = p.last.split(' ').map((w, i, all) => { const s = E.el(`<span style="opacity:0">${E.esc(w)}</span>`); last.appendChild(s); if (i < all.length - 1) last.appendChild(document.createTextNode(' ')); return s });
+      [cv, kick, l1, hero, rest, leg1, chip, tagL, tagR, plant, last].forEach(el => layer.appendChild(el));
     },
     render(t) {
       const tt = t - T0;
+      if (!aligned && document.fonts.check(`800 250px Archivo`)) {               // optical alignment: the ink of "+39%" starts on x = 72
+        const c = document.createElement('canvas').getContext('2d');
+        c.font = `800 250px Archivo`; c.fontStretch = 'semi-expanded'; c.letterSpacing = '-5px';
+        hero.style.left = (72 + c.measureText(big).actualBoundingBoxLeft) + 'px';   // bbLeft < 0 when the ink starts right of the origin
+        aligned = true;
+      }
+      E.css(leg1, { opacity: String(out(E.P(t, D0, D0 + .35))) });
       E.css(kick, { opacity: String(out(E.P(t, T0, T0 + .3))) });
       const k1 = out(E.P(t, T0 + .05, T0 + .45));
       E.css(l1, { opacity: String(k1), transform: `translateX(${(1 - k1) * -40}px)` });
@@ -78,8 +87,8 @@ E.shot('SyrupLine', ctx => {
       E.css(tagL, { opacity: String(out(E.P(t, D0, D0 + .4))) });
       E.css(tagR, { opacity: String(out(E.P(t, at.pct, at.pct + .4))) });
       const kc = out(E.P(t, at.bench + .1, at.bench + .45));
-      E.css(chip, { opacity: String(kc), transform: `translateX(${(1 - kc) * -40}px)` });
-      words.forEach((w, i) => { const k = out(E.P(t, at.last + i * .08, at.last + i * .08 + .22)); E.css(w, { opacity: String(k), transform: `translateX(${(1 - k) * -10}px)` }) });
+      E.css(chip, { opacity: String(kc), transform: `translateX(${(1 - kc) * -24}px)` });
+      words.forEach((w, i) => { const k = out(E.P(t, at.last + i * .08, at.last + i * .08 + .22)); E.css(w, { opacity: String(k) }) });
 
       const g = gx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
       g.strokeStyle = `rgba(${C.inkRGB},.16)`; g.lineWidth = 2; g.setLineDash([6, 10]); g.beginPath(); g.moveTo(X0, yAt(0)); g.lineTo(X1, yAt(0)); g.stroke(); g.setLineDash([]);
