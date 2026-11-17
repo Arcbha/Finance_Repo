@@ -55,6 +55,7 @@ the next slide, so the swipe reads as one strip) and the footer (Swipe → on th
 | Subtitle / body | Inter 600–650 | 44–48 px | 1.15 · 0 | the explaining sentence, word by word on video slides |
 | Tag / kicker / chip | Inter 600, caps for kickers | 24–28 px | 1.2 · +0.12 em (kickers) | section label, dates, sources of the eye (₹ closes), chips |
 | Style face (wild slide only) | e.g. JetBrains Mono 500 | tag size | — | HUD / screen labels inside the wild look, never a sentence |
+- **The font library** (editor 2026-11-17): 33 faces in `studio/type/roster.json` (roles: headline = the rotating art face, body, data, style, devanagari; feel/fit tags; `rupee` = has ₹), files in `engine/runtime/fonts/lib/` via `python3 engine/fonts.py fetch`, loaded by the engine page and carousel.py through `engine/runtime/fonts/library.css`. One-sheet specimen: `studio/type/specimen.jpg`. **A face without ₹ never sets a figure** (Inter, Satoshi, Switzer and others lack it): figures use the data face (Archivo has ₹).
 - **Why these faces:** Archivo expanded-heavy reads at feed-thumbnail size and gives numbers a confident, wide stance; Inter is the
   most legible neutral at small sizes. Two families, four sizes (T29 type ladder, ratio ≈ 5.5 : 2.2 : 1). Never a third family
   except the wild slide's style face, and never mono for a sentence.
