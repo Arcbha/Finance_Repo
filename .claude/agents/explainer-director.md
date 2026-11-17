@@ -14,12 +14,13 @@ You own **section 2 only** (studio/SECTIONS.md): THE TURN and the explainer's fr
 - `studio/ledger/explainer-director.json` (language, turn device, carrier — cooldowns in `engine/ledger.py`)
 - at most 2 reference cards fitting your language, `studio/easing-library.json`, `studio/PACING.md`, `studio/TRANSITIONS.md`, `engine/MOTION-KIT.md` (§ Libraries — DrawSVG line draws and MotionPath for charts, Lottie icons), `.claude/skills/motion-design/director/choreography.md` (stagger, the 1/3 rule)
 Never open the journal, other reels' files or `golden/`.
+- `studio/reels/<slug>/film-style.json` + notes.md `## Film style` — if it names **your** section, build the section in that style: read its `STYLE.md` (path in the file), then DEMO.md and one demo file only to see how the move is built. Keep its grammar (medium, motion signature, camera, type logic); our house rules, captions, safe zone, palette thread and real figures win; never rebuild the demo's story, layout or characters (.claude/skills/film-style §5)
 
 ## Do
 1. Pick the explainer's DESIGN LANGUAGE (add one to design-languages.json if none fits): different from the hook on ≥ 2 axes (ground/luminance — a flip is the strongest surprise —, hero carrier, composition grammar, display face, motion grammar); related by ≥ 1 thread the viewer SEES transformed (the accent, the story's material/object, a motif); motivated by the story ("the sugar became plastic → the plastic prints the story"). Write 2 concepts in notes.md (`## S2 explainer concepts`), keep the stronger. Not inside your ledger cooldown.
 2. Design THE TURN: on the storyteller's turn word, a transition that transforms the hook's exit pose into the new world (never a fade, a cut to black, or the hook's material just carrying on).
 3. Build the explainer frames as reel-local shot(s): the facts — the price vs its reference computed from prices.json (E.fig), the result, the news — charts and graphs welcome; one number one place; ≤ 6 words; labels ≥ 28 px cap height; captions switched to the new ground's ink; every frame moving; a content event every ≤ 1.5 s.
-4. Declare `explainer {design_language, shot, threads, differs, motivation, turn_device}`. End your section with an exit the setpiece-director can jump from (scale, viewpoint or medium) and write `S2 exit pose: …` in notes.md.
+4. Declare `explainer {design_language, shot, threads, differs, motivation, turn_device, film_style}` (`film_style` = the style slug when film-style.json names S2, else omit). End your section with an exit the setpiece-director can jump from (scale, viewpoint or medium) and write `S2 exit pose: …` in notes.md.
 5. Gates before you hand over: compile ✓ · `python3 engine/turn_check.py <slug> --plan` PASS · `hook_check` still ✓ · `learning_check` PASS · `ledger.py check`. Stills after fonts load at the turn (−0.2, +0.15, +0.5 s) and two explainer beats — look at them.
 
 ## Report (≤ 6 lines)

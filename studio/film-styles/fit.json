@@ -1,0 +1,2405 @@
+{
+ "_about": "Hand-tagged fit of each Lemo-Opuscar style for Rupee Mechanics reels. prior 0-3 = how naturally it carries markets news (0 rarely, 3 made for it); sections = S2 explainer / S3 set piece; story/sector = vocabularies in engine/film_style.py. Hand fields: prior, sections, story, sector, idea. Auto fields (python3 engine/film_style.py index): name, category, tone, needs, demo.",
+ "styles": {
+  "archive-lighttable": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "investigation"
+   ],
+   "sector": [],
+   "idea": "loupe over archive negatives — 'the filing said X, the record says Y'",
+   "name": "Archive Light Table",
+   "category": "Instruments & Evidence",
+   "demo_film": "Two Seconds Short",
+   "uses": [
+    "Brand history",
+    "Archive stories",
+    "Museums"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "art-deco": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [
+    "consumer"
+   ],
+   "idea": "1930s luxury — hotels, heritage luxury brands",
+   "name": "Art Deco",
+   "category": "Graphic & Type",
+   "demo_film": "Midnight at the Starlight Hotel",
+   "uses": [
+    "Luxury & hospitality",
+    "Galas",
+    "Invitations"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "ascii-crt": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [
+    "tech"
+   ],
+   "idea": "terminal ASCII — developer/tech stories",
+   "name": "CRT ASCII Terminal",
+   "category": "Film & Tape",
+   "demo_film": "Tranquility.log",
+   "uses": [
+    "Developer tools",
+    "Sci-fi",
+    "Tech brands"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "assembly-line-diagram": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works"
+   ],
+   "sector": [
+    "consumer",
+    "pharma",
+    "banking"
+   ],
+   "idea": "a process as a factory line, station by station — value chain, how a loan or fund works",
+   "name": "Assembly-Line Diagram",
+   "category": "Line Diagrams",
+   "demo_film": "The Disassembly Line",
+   "uses": [
+    "How a process works",
+    "Biology and medicine",
+    "Supply chains and pipelines"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "backrooms": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "liminal horror — rarely fits",
+   "name": "Liminal Found Footage",
+   "category": "Film & Tape",
+   "demo_film": "Night Shift Orientation",
+   "uses": [
+    "Horror",
+    "Mystery & ARG",
+    "Game teasers"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "bauhaus-shapes": {
+   "prior": 3,
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "story": [
+    "concept",
+    "growth",
+    "macro"
+   ],
+   "sector": [
+    "banking",
+    "markets"
+   ],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "demo_film": "COMPOUND",
+   "uses": [
+    "Finance and economics explainers",
+    "Mechanisms and principles",
+    "Titles and chapter cards"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "blueprint": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "launch"
+   ],
+   "sector": [
+    "tech",
+    "semis",
+    "infra",
+    "auto"
+   ],
+   "idea": "a machine draws, explodes and assembles — how the business actually makes money",
+   "name": "Blueprint",
+   "category": "Line Diagrams",
+   "demo_film": "Patent Pending: The Cloud Catcher",
+   "uses": [
+    "Engineering",
+    "Hardware launches",
+    "Tech explainers"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "brick-toy": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "launch"
+   ],
+   "sector": [],
+   "idea": "brick toy build — playful product build",
+   "name": "Brick Toy",
+   "category": "3D & Miniature",
+   "demo_film": "Rocket from Spare Parts",
+   "uses": [
+    "Toys & kids",
+    "Product builds",
+    "Space"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "mid"
+  },
+  "briefing-board": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "comparison",
+    "deal"
+   ],
+   "sector": [
+    "infra"
+   ],
+   "idea": "options tested on one briefing wall — bidders, deal structures, A vs B",
+   "name": "Engineering Briefing Board",
+   "category": "Instruments & Evidence",
+   "demo_film": "The Ship Decides",
+   "uses": [
+    "Engineering",
+    "Option comparisons",
+    "Briefings"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "caption-news": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "results",
+    "price-move",
+    "comparison",
+    "investigation"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "figures carry the story muted: the headline number counts, the 'yet' number flips it",
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "demo_film": "The Bee Ledger",
+   "uses": [
+    "Social news",
+    "Report explainers",
+    "Data shorts"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "cel-anime-80s": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "80s anime — rarely fits",
+   "name": "80s Cel Anime",
+   "category": "Cartoons",
+   "demo_film": "City Lights, 1987",
+   "uses": [
+    "Music videos",
+    "Game trailers",
+    "Nostalgia"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "chalkboard": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept",
+    "policy"
+   ],
+   "sector": [
+    "banking"
+   ],
+   "idea": "write the popular claim, wipe it, trace the real reason — myth-busting",
+   "name": "Chalkboard",
+   "category": "Sketch & Board",
+   "demo_film": "The Story of Chinese Characters",
+   "uses": [
+    "Word origins",
+    "Myth-busting",
+    "Lessons"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "circuit-board": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "commodity"
+   ],
+   "sector": [
+    "energy",
+    "semis",
+    "telecom"
+   ],
+   "idea": "rivers become copper traces — power from plant to plug",
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "demo_film": "Seven Milliseconds",
+   "uses": [
+    "Energy",
+    "Supply chains",
+    "Devices"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "city-symphony": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "macro",
+    "scale"
+   ],
+   "sector": [
+    "realestate",
+    "infra",
+    "consumer"
+   ],
+   "idea": "a day of a city's money in time-lapse: UPI ticks, trucks, power load",
+   "name": "City Symphony",
+   "category": "Edit & Documentary",
+   "demo_film": "One Day in New York",
+   "uses": [
+    "City films",
+    "Music montages",
+    "Openers"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "mid"
+  },
+  "colored-pencil": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works"
+   ],
+   "sector": [
+    "pharma",
+    "agri"
+   ],
+   "idea": "science cutaway — how a drug or a crop actually works under the surface",
+   "name": "Colored-Pencil Science Illustration",
+   "category": "Painting & Illustration",
+   "demo_film": "The Other Half",
+   "uses": [
+    "Natural-science cutaways",
+    "Picture-book explainers",
+    "Hidden structures and processes"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "comic-history": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "rivalry",
+    "trade-geo",
+    "deal"
+   ],
+   "sector": [
+    "telecom",
+    "consumer"
+   ],
+   "idea": "turf torn off the map and re-pasted — market share wars, Jio vs Airtel",
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "demo_film": "One Piece of Paper",
+   "uses": [
+    "Territorial changes in history",
+    "Light explainers on geopolitics",
+    "Market share and turf-war stories"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "countdown": {
+   "prior": 2,
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "story": [
+    "ipo",
+    "launch",
+    "price-move"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "listing-day or market-open seconds, split cells converging on the open price",
+   "name": "Live Countdown Split-screen",
+   "category": "Edit & Documentary",
+   "demo_film": "Counting Itself Down",
+   "uses": [
+    "Launches",
+    "Countdowns",
+    "Live events"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "crayon-book": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "concept"
+   ],
+   "sector": [],
+   "idea": "kids' picture book — only for a deliberately playful concept reel",
+   "name": "Crayon Picture Book",
+   "category": "Painting & Illustration",
+   "demo_film": "The Moon Can't Sleep",
+   "uses": [
+    "Picture books",
+    "Bedtime stories",
+    "Kids' learning"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "crayon-world": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "crayon 3D flight — rarely fits",
+   "name": "Crayon World 3D",
+   "category": "3D & Miniature",
+   "demo_film": "The Butterfly",
+   "uses": [
+    "Short stories",
+    "Tributes",
+    "Journeys"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "mid"
+  },
+  "dark-documentary": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "scale"
+   ],
+   "sector": [
+    "energy"
+   ],
+   "idea": "radar sweep documentary — engineering history",
+   "name": "Radar Sweep Documentary",
+   "category": "Instruments & Evidence",
+   "demo_film": "Catching the Moon",
+   "uses": [
+    "History of science and engineering",
+    "Archaeology, sites and reconstructions",
+    "Astronomy, deep space and survey"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "dark-keynote": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch",
+    "ipo"
+   ],
+   "sector": [
+    "tech"
+   ],
+   "idea": "launch-film polish on black — product launches, IPO pitch",
+   "name": "Dark Tech Keynote",
+   "category": "Screens & Interfaces",
+   "demo_film": "Room to Think",
+   "uses": [
+    "Product launches",
+    "SaaS",
+    "Keynotes"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "data-physical": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "results",
+    "growth",
+    "comparison"
+   ],
+   "sector": [
+    "energy",
+    "banking"
+   ],
+   "idea": "years of numbers stacked as real plates on a dial",
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "demo_film": "Two Spirals",
+   "uses": [
+    "Annual reports",
+    "Investor decks",
+    "Energy data"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "dataviz": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "price-move",
+    "macro",
+    "results",
+    "growth",
+    "comparison"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "the chart itself is the narrator — long-run price or macro data",
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "demo_film": "A Hundred Summers",
+   "uses": [
+    "Data journalism",
+    "Reports",
+    "Climate & science"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "desktop-flythrough": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "how-it-works",
+    "launch"
+   ],
+   "sector": [
+    "tech",
+    "banking"
+   ],
+   "idea": "app cards on a desk — how a fintech/UPI flow works",
+   "name": "Tabletop App Flythrough",
+   "category": "Screens & Interfaces",
+   "demo_film": "Before the Ding",
+   "uses": [
+    "App explainers",
+    "Workflows",
+    "Products"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "double-exposure": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [],
+   "idea": "double exposure — founder and company in one image",
+   "name": "Double Exposure",
+   "category": "Film & Tape",
+   "demo_film": "Mountains and Seas",
+   "uses": [
+    "Brand and city films",
+    "Documentary and series openings",
+    "Music video intros"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "engraving": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "how-it-works"
+   ],
+   "sector": [
+    "pharma",
+    "consumer"
+   ],
+   "idea": "a plate engraves itself — heritage company, 'how it began'",
+   "name": "Copperplate Engraving",
+   "category": "Print & Printmaking",
+   "demo_film": "The Honeybee, Plate VII",
+   "uses": [
+    "Museum labels",
+    "Science explainers",
+    "Brand heritage"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "firefly-pointillism": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "firefly dots — rarely fits",
+   "name": "Firefly Pointillism",
+   "category": "Light & Lines",
+   "demo_film": "Shine Back",
+   "uses": [
+    "Picture-book stories",
+    "Many becoming one",
+    "Night and nature lyric"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "flat-space-explainer": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "scale",
+    "comparison"
+   ],
+   "sector": [],
+   "idea": "zoom between scales — ₹1 lakh → ₹1 lakh crore, size of a deal vs GDP",
+   "name": "Scale Zoom Explainer",
+   "category": "Graphic & Type",
+   "demo_film": "The Long Way Down",
+   "uses": [
+    "Science explainers",
+    "Scale and size",
+    "Classroom"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "flow-field": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "macro",
+    "commodity",
+    "price-move"
+   ],
+   "sector": [
+    "markets",
+    "energy"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "demo_film": "Typhoon Yagi over Qiongzhou",
+   "uses": [
+    "Storms, monsoons and other weather",
+    "Ocean currents and river floods",
+    "Any flow measured against a threshold"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "game-show": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "rivalry",
+    "comparison",
+    "growth"
+   ],
+   "sector": [
+    "tech"
+   ],
+   "idea": "models/companies take the stage on the beat, report card at the end",
+   "name": "Rhythm Game Show",
+   "category": "Games",
+   "demo_film": "Rhythm of AI, 1997 → 2026",
+   "uses": [
+    "Tech timelines",
+    "Year in review",
+    "Variety shows"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "gilded-illumination": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [
+    "metals"
+   ],
+   "idea": "only gold shines — gold price, jewellers, Akshaya Tritiya",
+   "name": "Gilded Illumination",
+   "category": "Traditional Crafts",
+   "demo_film": "Borrowed Light",
+   "uses": [
+    "Fables and picture-book stories",
+    "Holiday and festival shorts",
+    "Brand and origin stories"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "glass-product": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [
+    "consumer",
+    "tech"
+   ],
+   "idea": "strip-light glass product render — premium product launches",
+   "name": "Glass Product Render",
+   "category": "3D & Miniature",
+   "demo_film": "Aura — Hear the Light",
+   "uses": [
+    "Product launches",
+    "Consumer tech",
+    "Beauty"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "halftone-dossier": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "investigation"
+   ],
+   "sector": [],
+   "idea": "case file on a company: exhibits, stamps, verdict",
+   "name": "Halftone Dossier",
+   "category": "Print & Printmaking",
+   "demo_film": "Case File: Chubby",
+   "uses": [
+    "Humour",
+    "Pet content",
+    "Social shorts"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "hardcore-info": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works"
+   ],
+   "sector": [
+    "tech",
+    "telecom",
+    "semis"
+   ],
+   "idea": "line-art cutaway — the hidden engineering behind a product",
+   "name": "Line-Art Cutaway",
+   "category": "Line Diagrams",
+   "demo_film": "Where Is Your Phone's Antenna?",
+   "uses": [
+    "Hardware explainers",
+    "Product engineering",
+    "Science education"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "hd-2d": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "2.5D pixel fantasy — rarely fits",
+   "name": "2.5D Pixel Art",
+   "category": "Games",
+   "demo_film": "The Lampbearer",
+   "uses": [
+    "Game trailers",
+    "Fantasy",
+    "Story films"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "hologram-hud": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch",
+    "how-it-works"
+   ],
+   "sector": [
+    "auto",
+    "tech",
+    "semis"
+   ],
+   "idea": "hologram scan locks onto the parts that matter",
+   "name": "Sci-fi Hologram HUD",
+   "category": "Screens & Interfaces",
+   "demo_film": "Volt · Spec Scan",
+   "uses": [
+    "Spec walkthroughs",
+    "Launch videos",
+    "Trade shows"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "impasto": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "emotional, painterly — rarely fits a markets reel",
+   "name": "Impasto Oil Painting",
+   "category": "Painting & Illustration",
+   "demo_film": "The Colour of Rain",
+   "uses": [
+    "Music videos",
+    "Art & culture",
+    "Emotional ads"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "ink-wash": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "wuxia ink — only for a very specific cultural story",
+   "name": "Chinese Ink Wash",
+   "category": "Traditional Crafts",
+   "demo_film": "The Swordsman and the River",
+   "uses": [
+    "Wuxia",
+    "Cultural brands",
+    "Poetry"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "instruction-manual": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "how-it-works",
+    "concept",
+    "policy"
+   ],
+   "sector": [],
+   "idea": "flat-pack manual steps — how to apply for an IPO, how a new rule works",
+   "name": "Instruction Manual Art",
+   "category": "Line Diagrams",
+   "demo_film": "Step Ten",
+   "uses": [
+    "Assembly and set-up guides",
+    "Safety instructions",
+    "Product onboarding"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "ipad-sketch": {
+   "prior": 2,
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "commodity"
+   ],
+   "sector": [
+    "consumer",
+    "agri"
+   ],
+   "idea": "tablet sketch follows a product back to its source",
+   "name": "Tablet Sketch Explainer",
+   "category": "Sketch & Board",
+   "demo_film": "From Cherry to Cup",
+   "uses": [
+    "Food & drink explainers",
+    "Craft and how-to",
+    "Lifestyle science"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "iso-infographic": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "growth"
+   ],
+   "sector": [
+    "consumer",
+    "agri",
+    "auto"
+   ],
+   "idea": "one isometric world from raw material to your hands — supply chains, business model",
+   "name": "Isometric Infographic",
+   "category": "Line Diagrams",
+   "demo_film": "From Bean to Cup",
+   "uses": [
+    "Process explainers",
+    "Supply chains",
+    "Annual reports"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "isometric-picture-book": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "comparison",
+    "how-it-works",
+    "concept"
+   ],
+   "sector": [
+    "aviation-shipping"
+   ],
+   "idea": "isometric people show why one way is faster — queues, settlement cycles, T+1",
+   "name": "Isometric People Scene",
+   "category": "3D & Miniature",
+   "demo_film": "Seventy-Two Seats",
+   "uses": [
+    "Everyday rules",
+    "Queues",
+    "Comparisons"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "kino-montage": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "growth"
+   ],
+   "sector": [
+    "infra",
+    "metals",
+    "auto"
+   ],
+   "idea": "the builders behind a company milestone, bold diagonal montage",
+   "name": "Constructivist Montage",
+   "category": "Edit & Documentary",
+   "demo_film": "410 Days",
+   "uses": [
+    "Industry histories",
+    "Milestones",
+    "Collective effort"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "light"
+  },
+  "lidar-survey": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "scale"
+   ],
+   "sector": [
+    "realestate",
+    "infra"
+   ],
+   "idea": "laser scan strips a site — land banks, mining sites",
+   "name": "LiDAR Survey",
+   "category": "Instruments & Evidence",
+   "demo_film": "The Fields Under the Forest",
+   "uses": [
+    "Heritage",
+    "Environment",
+    "Site surveys"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "living-screencast": {
+   "prior": 1,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [
+    "tech"
+   ],
+   "idea": "app screencast — the mascot is NOT licensed: never use the character",
+   "name": "Mascot Screencast",
+   "category": "Screens & Interfaces",
+   "demo_film": "Clawd Moves In",
+   "uses": [
+    "Product tutorials",
+    "Feature launches",
+    "Onboarding"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "lowpoly-island": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth"
+   ],
+   "sector": [
+    "realestate"
+   ],
+   "idea": "an island grows tile by tile — a township or a portfolio growing",
+   "name": "Low-poly Isometric Island",
+   "category": "3D & Miniature",
+   "demo_film": "The Island That Grew",
+   "uses": [
+    "Game trailers",
+    "World building",
+    "Calm content"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "manga-panels": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [],
+   "idea": "manga panels — rarely fits",
+   "name": "Manga Panels",
+   "category": "Cartoons",
+   "demo_film": "KOMA ONE: Thirty Frames a Second",
+   "uses": [
+    "Music videos",
+    "Product launches",
+    "Anime openings"
+   ],
+   "needs": [
+    "generated images"
+   ],
+   "tone": "mid"
+  },
+  "map-explainer": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "trade-geo",
+    "commodity",
+    "macro"
+   ],
+   "sector": [
+    "energy",
+    "aviation-shipping",
+    "metals"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "demo_film": "Strait of Hormuz",
+   "uses": [
+    "News and geopolitics",
+    "Energy, trade and shipping",
+    "Rivers, borders and terrain"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "marker-paper": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept",
+    "comparison",
+    "scale"
+   ],
+   "sector": [
+    "banking",
+    "markets"
+   ],
+   "idea": "a felt-tip works the maths on paper — valuation, P/E, EMI, yield",
+   "name": "Marker on Paper",
+   "category": "Sketch & Board",
+   "demo_film": "How Far Can You See?",
+   "uses": [
+    "Worked problems",
+    "Science explainers",
+    "Lessons"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "memphis-diorama": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "seasonal diorama loop — rarely fits",
+   "name": "Memphis Diorama",
+   "category": "3D & Miniature",
+   "demo_film": "Four Seasons in Pomelo Town",
+   "uses": [
+    "Web heroes",
+    "Ambient loops",
+    "Seasons"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "microgame": {
+   "prior": 1,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept"
+   ],
+   "sector": [],
+   "idea": "five-second microgames — quiz-style concept reels",
+   "name": "Microgame Frenzy",
+   "category": "Games",
+   "demo_film": "Five-Second Astronaut",
+   "uses": [
+    "Game trailers",
+    "Onboarding",
+    "Social shorts"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "microscope": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works"
+   ],
+   "sector": [
+    "pharma"
+   ],
+   "idea": "one continuous move down to the molecule — pharma, materials",
+   "name": "Under the Microscope",
+   "category": "Instruments & Evidence",
+   "demo_film": "Measured Blue",
+   "uses": [
+    "Biomedicine",
+    "Materials science",
+    "Skincare science"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "midcentury-toon": {
+   "prior": 1,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept",
+    "how-it-works",
+    "policy"
+   ],
+   "sector": [
+    "banking"
+   ],
+   "idea": "1950s classroom film — a new rule explained like a public-service short",
+   "name": "Mid-century Cartoon",
+   "category": "Cartoons",
+   "demo_film": "Meet Pip",
+   "uses": [
+    "Set-up guides",
+    "Help centres",
+    "How-to"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "neon-tubes": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [
+    "consumer"
+   ],
+   "idea": "neon sign story — store openings, consumer brands at night",
+   "name": "Neon Tubes",
+   "category": "Light & Lines",
+   "demo_film": "Midnight Snack",
+   "uses": [
+    "Shop openings and mascot stories",
+    "Nightlife and city-pop music videos",
+    "City and festival night idents"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "news-package": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "results",
+    "price-move",
+    "macro",
+    "policy"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "full on-air package: rundown, strap, price board — results day, budget, RBI",
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "demo_film": "The Week in AI",
+   "uses": [
+    "News round-ups",
+    "Bulletins",
+    "Market updates"
+   ],
+   "needs": [
+    "generated images",
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "newsreel": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "origin",
+    "policy",
+    "investigation"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "'what the papers said in 1992' vs what the numbers did — Harshad, Ketan, past crashes",
+   "name": "1920s Newsreel",
+   "category": "Edit & Documentary",
+   "demo_film": "Knock-Knee Alert",
+   "uses": [
+    "History stories",
+    "Fads & eras",
+    "Anniversaries"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "one-bit-dither": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [
+    "telecom",
+    "media"
+   ],
+   "idea": "1-bit dithered media chain — telecom and broadcast history",
+   "name": "1-bit Dither",
+   "category": "Screens & Interfaces",
+   "demo_film": "The Moon's Fax",
+   "uses": [
+    "History told through a chain of media",
+    "Printing, scanning and signals",
+    "Night scenes and space"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "one-line": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "growth"
+   ],
+   "sector": [],
+   "idea": "one unbroken line draws a company's whole journey",
+   "name": "One-line Drawing",
+   "category": "Sketch & Board",
+   "demo_film": "The Line That Never Lifted",
+   "uses": [
+    "Brand stories",
+    "Life milestones",
+    "Minimal ads"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "oscilloscope-math": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "concept"
+   ],
+   "sector": [
+    "semis"
+   ],
+   "idea": "spinning circles build a wave — cycles, signals",
+   "name": "Oscilloscope Math",
+   "category": "Light & Lines",
+   "demo_film": "The Gibbs Phenomenon",
+   "uses": [
+    "Maths and physics lessons",
+    "Signals and electronics",
+    "Science explainers"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "paper-lantern": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [
+    "aviation-shipping",
+    "infra"
+   ],
+   "idea": "paper-cut lightbox — railways, last-run or farewell stories",
+   "name": "Paper-cut Lightbox",
+   "category": "Traditional Crafts",
+   "demo_film": "The Last Night Train",
+   "uses": [
+    "Journeys and travel",
+    "Farewells and anniversaries",
+    "Places and their stories"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "paper-popup": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "pop-up book — rarely fits",
+   "name": "Paper Pop-up Book",
+   "category": "3D & Miniature",
+   "demo_film": "Pip's Paper Adventure",
+   "uses": [
+    "Children's books",
+    "Game trailers",
+    "Story films"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "papercut-red": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "festive"
+   ],
+   "sector": [],
+   "idea": "festive specials: Diwali Muhurat trading, Samvat review",
+   "name": "Red Paper-cut",
+   "category": "Traditional Crafts",
+   "demo_film": "Nian Comes to Town",
+   "uses": [
+    "Lunar New Year",
+    "Festive greetings",
+    "Folk tales"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "pen-plotter": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "price-move",
+    "growth"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "a plotter draws the real price series on paper under a lamp",
+   "name": "Pen Plotter",
+   "category": "Line Diagrams",
+   "demo_film": "8848.86",
+   "uses": [
+    "Maps and terrain",
+    "Measurements and records",
+    "Generative and data drawings"
+   ],
+   "needs": [
+    "three.js 3D",
+    "archive footage"
+   ],
+   "tone": "mid"
+  },
+  "pictogram-motion": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "policy",
+    "how-it-works"
+   ],
+   "sector": [
+    "infra"
+   ],
+   "idea": "public-sign pictograms — rule changes, how a process works for the public",
+   "name": "Pictogram Motion",
+   "category": "Graphic & Type",
+   "demo_film": "Left Behind",
+   "uses": [
+    "Public services and city stories",
+    "Brand and event identity films",
+    "Explainers told through signs and objects"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "pip-simulation": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "concept",
+    "rivalry",
+    "macro"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "flocked agents race for a resource — why prices move, crowding",
+   "name": "Blob Simulation",
+   "category": "Data & Maps",
+   "demo_film": "Is Faster Better?",
+   "uses": [
+    "Evolution and natural selection",
+    "Game theory and agent-based models",
+    "Epidemics, queues and markets"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "pixel-rpg": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "origin"
+   ],
+   "sector": [],
+   "idea": "save-screen replays a company's whole journey",
+   "name": "16-bit Pixel RPG",
+   "category": "Games",
+   "demo_film": "The Last Save Point",
+   "uses": [
+    "Game trailers",
+    "Recaps",
+    "Nostalgia"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "pop-art": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept",
+    "comparison",
+    "launch"
+   ],
+   "sector": [
+    "consumer"
+   ],
+   "idea": "a wall of identical prints — commoditised products, copycat brands",
+   "name": "Pop Art",
+   "category": "Print & Printmaking",
+   "demo_film": "The Same Banana",
+   "uses": [
+    "Everyday-object explainers",
+    "Brand and product posters",
+    "Small data stories"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "precise-mechanism": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works"
+   ],
+   "sector": [
+    "auto",
+    "semis",
+    "tech"
+   ],
+   "idea": "colour-coded mechanism, one system dyed at a time",
+   "name": "Color-Coded Mechanism",
+   "category": "Line Diagrams",
+   "demo_film": "Three Systems Keep the Time",
+   "uses": [
+    "How machines work",
+    "Product and engineering explainers",
+    "Science teaching"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "light"
+  },
+  "printed-long-take": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "scratchboard wildlife long take — rarely fits",
+   "name": "Scratchboard Long Take",
+   "category": "Print & Printmaking",
+   "demo_film": "Thirty-Three Cranes",
+   "uses": [
+    "Journeys",
+    "Wildlife",
+    "Landscapes"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "risograph": {
+   "prior": 1,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "launch"
+   ],
+   "sector": [
+    "consumer"
+   ],
+   "idea": "indie two-colour print — consumer brand stories",
+   "name": "Risograph Print",
+   "category": "Print & Printmaking",
+   "demo_film": "Sunday Ride",
+   "uses": [
+    "Indie brands",
+    "Zines",
+    "Lifestyle"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "rubber-hose": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "1930s cartoon — rarely fits",
+   "name": "1930s Rubber Hose Cartoon",
+   "category": "Cartoons",
+   "demo_film": "Coffee Cup Chase",
+   "uses": [
+    "Food & drink",
+    "Retro ads",
+    "Kids"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "satellite-briefing": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "commodity",
+    "trade-geo",
+    "macro"
+   ],
+   "sector": [
+    "energy",
+    "agri",
+    "metals"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "demo_film": "The Map Still Says Sea",
+   "uses": [
+    "Climate",
+    "News explainers",
+    "Geography"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "scifi-toon": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "sitcom toon — rarely fits",
+   "name": "Sci-Fi Sitcom Toon",
+   "category": "Cartoons",
+   "demo_film": "Coffee Run",
+   "uses": [
+    "Comedy",
+    "Tech brands",
+    "Social shorts"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "scratch-film": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "scratched film — rarely fits",
+   "name": "Scratch Film",
+   "category": "Film & Tape",
+   "demo_film": "The Night Climb",
+   "uses": [
+    "Things that happen in the dark",
+    "One mark to a whole system",
+    "Small adventures told in light and shadow"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "security-xray": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "investigation"
+   ],
+   "sector": [
+    "aviation-shipping",
+    "consumer"
+   ],
+   "idea": "screening console x-rays what's inside — a company's balance sheet as luggage",
+   "name": "Security X-ray",
+   "category": "Instruments & Evidence",
+   "demo_film": "Night Shift at Lane 3",
+   "uses": [
+    "Airport and customs screening",
+    "Parcel and cargo inspection",
+    "Product internals"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "shadow-puppet": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "rivalry",
+    "origin"
+   ],
+   "sector": [],
+   "idea": "folk-myth puppetry — rare, e.g. a rivalry told as legend",
+   "name": "Shadow Puppetry",
+   "category": "Traditional Crafts",
+   "demo_film": "Hou Yi Shoots the Suns",
+   "uses": [
+    "Myths & folklore",
+    "Heritage",
+    "Festivals"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "silent-film": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "silent comedy — rarely fits",
+   "name": "1920s Silent Film",
+   "category": "Film & Tape",
+   "demo_film": "The Runaway Loaf",
+   "uses": [
+    "Comedy",
+    "Retro brands",
+    "Silent storytelling"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "silhouette-rhythm": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "rivalry"
+   ],
+   "sector": [],
+   "idea": "silhouettes on the beat — music-led, rarely fits",
+   "name": "Silhouette Rhythm",
+   "category": "Graphic & Type",
+   "demo_film": "Half a Beat",
+   "uses": [
+    "Music videos",
+    "Sports and team films",
+    "Nature and festival openers"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "silkscreen-poster": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "trade-geo",
+    "growth"
+   ],
+   "sector": [
+    "aviation-shipping",
+    "consumer"
+   ],
+   "idea": "one screen print per destination — routes, exports",
+   "name": "Silkscreen Travel Poster",
+   "category": "Print & Printmaking",
+   "demo_film": "The Long Way Home",
+   "uses": [
+    "Destination guides",
+    "Tourism",
+    "Event posters"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "sketchnote": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "how-it-works",
+    "concept",
+    "results"
+   ],
+   "sector": [],
+   "idea": "one-page visual note of a result or a mechanism",
+   "name": "Sketchnote",
+   "category": "Sketch & Board",
+   "demo_film": "How Bees Make Honey",
+   "uses": [
+    "Lecture notes",
+    "Science explainers",
+    "One-page summaries"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "spreadsheet": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "results",
+    "comparison",
+    "concept"
+   ],
+   "sector": [
+    "banking",
+    "markets"
+   ],
+   "idea": "the sheet tells the story — unhide a column and the answer flips",
+   "name": "Spreadsheet Film",
+   "category": "Screens & Interfaces",
+   "demo_film": "The Hidden Column",
+   "uses": [
+    "Data literacy",
+    "Finance & costs",
+    "Analytics explainers"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "spy-titles": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "deal",
+    "investigation"
+   ],
+   "sector": [],
+   "idea": "60s spy titles — hostile takeovers, stake battles, open offers",
+   "name": "60s Spy Title Sequence",
+   "category": "Graphic & Type",
+   "demo_film": "The Velvet Cipher",
+   "uses": [
+    "Title sequences",
+    "Event openers",
+    "Trailers"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "stained-glass": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [],
+   "sector": [],
+   "idea": "cathedral glass — rarely fits",
+   "name": "Stained Glass",
+   "category": "Traditional Crafts",
+   "demo_film": "The Dragon of the East Window",
+   "uses": [
+    "Legends",
+    "Heritage",
+    "Holiday stories"
+   ],
+   "needs": [],
+   "tone": "dark"
+  },
+  "stick-explainer": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "concept",
+    "how-it-works",
+    "comparison"
+   ],
+   "sector": [
+    "banking",
+    "markets"
+   ],
+   "idea": "stick figures act out who pays whom — lenders, borrowers, funds",
+   "name": "Stick-figure Explainer",
+   "category": "Sketch & Board",
+   "demo_film": "Six Hands Away",
+   "uses": [
+    "Science explainers",
+    "Networks & social ideas",
+    "Data comparisons"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "swiss-motion": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "launch",
+    "results"
+   ],
+   "sector": [],
+   "idea": "grid-strict typographic layout that breaks one rule on the payoff",
+   "name": "Swiss Motion Graphics",
+   "category": "Graphic & Type",
+   "demo_film": "Five Rules for a Poster",
+   "uses": [
+    "Brand identity",
+    "Events",
+    "Design education"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "teardown": {
+   "prior": 3,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "how-it-works",
+    "launch"
+   ],
+   "sector": [
+    "tech",
+    "semis",
+    "auto"
+   ],
+   "idea": "exploded product orbit — what's inside, who supplies each part",
+   "name": "Exploded Teardown",
+   "category": "Line Diagrams",
+   "demo_film": "21 Keys, Opened",
+   "uses": [
+    "Hardware launches",
+    "Product pages",
+    "Spec explainers"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "telestrator": {
+   "prior": 3,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "price-move",
+    "rivalry",
+    "comparison"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "freeze the price chart, draw the move like a match replay",
+   "name": "Sports Telestrator",
+   "category": "Edit & Documentary",
+   "demo_film": "Freeze Frame",
+   "uses": [
+    "Sports analysis",
+    "Match recaps",
+    "Coaching"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "text-flash-cuts": {
+   "prior": 2,
+   "sections": [
+    "S2"
+   ],
+   "story": [
+    "price-move",
+    "investigation"
+   ],
+   "sector": [],
+   "idea": "suspense text cuts — the minutes before a crash or a big announcement",
+   "name": "Text Flash Cuts",
+   "category": "Graphic & Type",
+   "demo_film": "Behind You",
+   "uses": [
+    "Suspense & drama trailers",
+    "Title sequences",
+    "Manifesto films"
+   ],
+   "needs": [
+    "generated images"
+   ],
+   "tone": "mid"
+  },
+  "thermal-camera": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "investigation"
+   ],
+   "sector": [
+    "energy",
+    "realestate"
+   ],
+   "idea": "heat map shows where the losses leak",
+   "name": "Thermal Camera",
+   "category": "Instruments & Evidence",
+   "demo_film": "A Building on a Winter Night",
+   "uses": [
+    "Building and energy inspection",
+    "Wildlife at night",
+    "Machines and electrics"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "tilt-shift": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "macro"
+   ],
+   "sector": [
+    "realestate",
+    "infra",
+    "aviation-shipping"
+   ],
+   "idea": "a real city as a model — traffic, ports, construction",
+   "name": "Tilt-Shift Miniature",
+   "category": "3D & Miniature",
+   "demo_film": "Toy Town Rush Hour",
+   "uses": [
+    "City promos",
+    "Real estate",
+    "Transport"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark"
+  },
+  "transit-map": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "how-it-works"
+   ],
+   "sector": [
+    "infra",
+    "telecom",
+    "consumer",
+    "aviation-shipping"
+   ],
+   "idea": "a network map grows line by line — stores, branches, routes, towers",
+   "name": "Transit Map",
+   "category": "Data & Maps",
+   "demo_film": "6 Kilometres",
+   "uses": [
+    "Transport",
+    "Growth over time",
+    "Networks"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "ukiyoe": {
+   "prior": 0,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "trade-geo"
+   ],
+   "sector": [],
+   "idea": "woodblock prints — Japan-linked stories at most",
+   "name": "Ukiyo-e",
+   "category": "Traditional Crafts",
+   "demo_film": "Toward the Mountain",
+   "uses": [
+    "Travel",
+    "Japanese culture",
+    "Poetry"
+   ],
+   "needs": [],
+   "tone": "mid"
+  },
+  "urban-sketch": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "origin"
+   ],
+   "sector": [
+    "realestate",
+    "consumer"
+   ],
+   "idea": "a pen-sketch street where colour follows the money (new stores, footfall)",
+   "name": "Urban Sketch · Pen & Wash",
+   "category": "Painting & Illustration",
+   "demo_film": "Where the Wind Went",
+   "uses": [
+    "City & travel",
+    "Architecture",
+    "Lifestyle brands"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "vintage-collage": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin",
+    "investigation"
+   ],
+   "sector": [
+    "markets"
+   ],
+   "idea": "engraving collage history of an object — first share certificate, a famous misprint",
+   "name": "Vintage Engraving Collage",
+   "category": "Print & Printmaking",
+   "demo_film": "The Inverted Jenny",
+   "uses": [
+    "The history of an object",
+    "Magazine-style explainers on ideas and society",
+    "Archive and collecting stories"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "light"
+  },
+  "visual-investigation": {
+   "prior": 3,
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "story": [
+    "investigation",
+    "policy"
+   ],
+   "sector": [
+    "banking",
+    "markets"
+   ],
+   "idea": "filings, prices and statements on one clock — short-seller reports, frauds, defaults",
+   "name": "Visual Investigation",
+   "category": "Edit & Documentary",
+   "demo_film": "The Hindenburg: Four Minutes, 32 Seconds",
+   "uses": [
+    "Reconstructions",
+    "Fact-checks",
+    "Incident reports"
+   ],
+   "needs": [
+    "archive footage"
+   ],
+   "tone": "dark"
+  },
+  "watercolor": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "commodity",
+    "trade-geo",
+    "origin"
+   ],
+   "sector": [
+    "agri",
+    "energy"
+   ],
+   "idea": "follow a commodity across the land in one painted move (monsoon → sugar → ethanol)",
+   "name": "Watercolor Brush",
+   "category": "Painting & Illustration",
+   "demo_film": "Follow the Rain",
+   "uses": [
+    "Nature documentary",
+    "Travel",
+    "Science explainers"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "white-model": {
+   "prior": 2,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "growth",
+    "scale"
+   ],
+   "sector": [
+    "realestate",
+    "infra"
+   ],
+   "idea": "projector paints a white city model layer by layer, years ticking",
+   "name": "Projection-Mapped Model",
+   "category": "Data & Maps",
+   "demo_film": "How a Flattened City Grew Back",
+   "uses": [
+    "Urban planning",
+    "Exhibitions",
+    "City data"
+   ],
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "mid"
+  },
+  "whiteboard": {
+   "prior": 3,
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "story": [
+    "concept",
+    "how-it-works",
+    "macro"
+   ],
+   "sector": [
+    "banking",
+    "tech"
+   ],
+   "idea": "marker draws the mechanism while the voice explains — repo rate, NIM, why a stock moved",
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "demo_film": "Einstein in Your Pocket",
+   "uses": [
+    "Explainers",
+    "Online courses",
+    "Science"
+   ],
+   "needs": [],
+   "tone": "light"
+  },
+  "woodcut": {
+   "prior": 1,
+   "sections": [
+    "S3"
+   ],
+   "story": [
+    "origin"
+   ],
+   "sector": [
+    "metals"
+   ],
+   "idea": "carved print — old-industry heritage (steel, foundries)",
+   "name": "Woodcut Print",
+   "category": "Print & Printmaking",
+   "demo_film": "The Bell Founder",
+   "uses": [
+    "Folk tales",
+    "Craft brands",
+    "Book trailers"
+   ],
+   "needs": [],
+   "tone": "mid"
+  }
+ }
+}
