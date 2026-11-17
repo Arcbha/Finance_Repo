@@ -235,7 +235,7 @@ def meme_html(s, tx, bg):
     f = meme_format(s["format"]); caps = s["captions"]; ft = f.get("font", {})
     up = (lambda v: v.upper()) if ft.get("case") == "upper" else (lambda v: v)
     imp = (f"font-family:'{ft.get('family', 'Anton')}',Impact,sans-serif;font-size:{ft.get('size', 84)}px;line-height:1.02;color:{ft.get('fill', '#fff')};"
-           f"-webkit-text-stroke:{ft.get('stroke_px', 10)}px {ft.get('stroke', '#000')};paint-order:stroke fill;text-align:center;letter-spacing:.01em")
+           f"-webkit-text-stroke:{ft.get('stroke_px', 10)}px {ft.get('stroke', '#000')};paint-order:stroke fill;text-align:center;letter-spacing:.01em;text-wrap:balance")
     img = (f'<div style="position:absolute;inset:0;background:url({f["_template"].as_uri()}) {f.get("focus", "center")}/cover"></div>' if f["_template"] else
            '<div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#2a2a2a 0 22px,#333 22px 44px);display:flex;align-items:center;justify-content:center;font:700 40px Inter;color:#bbb">TEMPLATE NEEDED</div>')
     lay, inner, bar = f.get("layout", "top-bottom"), "", ""
@@ -251,10 +251,10 @@ def meme_html(s, tx, bg):
     else:                                                    # caption-bar: a white bar above the picture
         bar = (f'<div data-t data-bg="#FFFFFF" style="background:#fff;color:#111;padding:26px 30px;font:{ft.get("weight", 600)} {ft.get("size", 44)}px Inter,sans-serif;'
                f'line-height:1.18">{html.escape(caps.get("bar", ""))}</div>')
-    chip = '<div data-t data-bg="#000000" style="position:absolute;left:18px;top:18px;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:700 22px Inter;letter-spacing:.12em">MEME</div>'
+    chip = ""                                            # the MEME tag sits in the kicker slot above the card (layout grid), not on the picture
     card = (f'<div style="border-radius:26px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.28)">{bar}'
             f'<div style="position:relative;height:{640 if bar else 760}px">{img}{inner}{chip}</div></div>')
-    return card + tx("body", s.get("under"), st("margin-top:30px;font-weight:600")) + tx("body", s.get("next"), st("margin-top:14px;font-weight:700"))
+    return tx("kick", s.get("kicker", "MEME"), st("margin-bottom:24px;color:#4A3F35")) + card + tx("body", s.get("under"), st("margin-top:30px;font-weight:600")) + tx("body", s.get("next"), st("margin-top:14px;font-weight:700"))
 
 
 def st(v):
@@ -314,7 +314,7 @@ def slide_html(s, n, N, T, transparent=False):
   <div><div class="wm" style="font-size:40px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
   <div class="body sub" style="font-size:32px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
   {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
-    box_style = ' style="justify-content:flex-end;padding-bottom:40px"' if t in ("photo", "clip") else ""
+    box_style = ' style="justify-content:flex-end;padding-bottom:40px"' if t in ("photo", "clip") else ' style="justify-content:flex-start"' if t == "meme" else ""
     layers = ""
     if t == "photo":
         layers = f'<div class="abs photo" style="background-image:url({(ROOT / s["image"]).as_uri()})"></div><div class="abs duo"></div><div class="abs scrim"></div>'
