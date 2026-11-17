@@ -1,0 +1,65 @@
+{
+ "slug": "balrampur-carousel-motion",
+ "theme": "ember",
+ "camera": "v2",
+ "libs": [
+  "three"
+ ],
+ "duration": 9.5,
+ "captions": {
+  "style": "plain"
+ },
+ "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v3). Silent. Every slide is composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008) and cut by carousel.py clip at y 0.5.",
+ "novelty": [
+  {
+   "id": "crystal-to-pellet-morph",
+   "kind": "shot",
+   "what": "one sugar crystal's facets round off and clear into a glass PLA pellet (three.js morph between two shapes on one mesh), then a pull-back reveals a heap half crystal, half pellet"
+  },
+  {
+   "id": "grain-built-price-line",
+   "kind": "shot",
+   "what": "the year's price line is drawn by sugar grains settling along 54 checked weekly closes, a heap's profile"
+  }
+ ],
+ "shots": [
+  {
+   "type": "CrystalPellet",
+   "props": {
+    "company": "Balrampur Chini",
+    "kicker": "A SUGAR MILL · NSE: BALRAMCHIN",
+    "figure": "figures:pla_capex_cr",
+    "stake": "plastic",
+    "sub": "Made from its own sugar.",
+    "logo": "assets/logo-balrampur.png"
+   },
+   "anchors": {
+    "in": "t:0",
+    "bet": "t:0.6",
+    "figure": "t:1.4",
+    "morph": "t:2.2",
+    "stake": "t:2.9",
+    "pull": "t:3.3",
+    "sub": "t:4.0"
+   }
+  },
+  {
+   "type": "GrainLine",
+   "props": {
+    "stock": "prices:BALRAMCHIN",
+    "bench": "prices:NIFTY50",
+    "kicker": "THE MARKET NOTICED",
+    "benchLabel": "Nifty 50 fell in the same year:",
+    "last": "But the plant hasn't sold one kilo yet.",
+    "photo": "assets/photo-sugarpour.jpg"
+   },
+   "anchors": {
+    "in": "t:5.0",
+    "pct": "t:7.1",
+    "bench": "t:7.5",
+    "cold": "t:8.1",
+    "last": "t:8.4"
+   }
+  }
+ ]
+}

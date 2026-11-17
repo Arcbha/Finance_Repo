@@ -22,13 +22,14 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 | type | fields | use |
 |---|---|---|
 | `cover` | `title` (≤ 9 words), `kicker`, `sub`, optional `figure` + `figureLabel` + `cite` | slide 1, always. The hook: stakes in the viewer's money. |
+| `cover` + `clip` | as `cover`, plus `clip` {`src`, `from`, `to`, `y`}: a **video cover** whose copy is burnt into the shot (the fields still feed the audit) | a moving hook (the slide 1 signature shot). Chrome + Swipe → are overlaid. |
 | `figure` | `value`, `label`, `note`, `kicker`, `tone` pos/neg, **`cite`** | one hero number and what it means |
 | `chart` | `series` {`file`, `key`, `label`} (a prices.json) or {`points`, `label`}, `from`, `to`, `title`, `kicker` | the % is **computed** from the first and last point (never typed); tone follows the sign |
 | `steps` | `title`, `items` [2–4 × {`text`, `value`, **`cite`** when `value` is a figure}] | a worked example, a process, a list |
 | `compare` | `title`, `left` / `right` {`label`, `value`, `note`, `tone`, **`cite`**}, `vs` | before/after, A vs B |
 | `statement` | `text`, `note`, `kicker` | one sentence that turns the story |
 | `photo` | `image` (repo path, ≥ 1000 px short side), `title`, `note`, `kicker`, `credit` | a real asset, duotone with a scrim |
-| `clip` | `src` (studio reel slug or repo .mp4), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title` | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
+| `clip` | `src` (studio reel slug or repo .mp4), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title`, optional `copy` [strings burnt into the shot, for the audit] | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
 | `end` | `line`, `cta` | last slide, always. Brand only, no third-party marks. |
 
 Every slide gets the top bar (wordmark + n/N), the spine line with the progress dot (it runs off the right edge into

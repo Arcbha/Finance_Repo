@@ -1,0 +1,1111 @@
+{
+ "currency": "INR",
+ "note": "Weekly closes (last session of each ISO week) + both window endpoints, 17 Nov 2025 → 17 Nov 2026 (one calendar year to the last close). Every plotted close read off NSE (nsearchives sec_bhavdata_full_<DDMMYYYY>.csv BALRAMCHIN EQ CLOSE_PRICE; content/indices/ind_close_all_<DDMMYYYY>.csv Nifty 50) AND Yahoo Finance chart API (BALRAMCHIN.NS, ^NSEI, range 2y, 1d); all 54 × 2 agree within 0.1 % (pulled 2026-11-17 ~18:10 UTC). Price return only (dividends not added). Supersedes the 9 Nov window of the reel: the 1-year move is now computed, not the article's 'over 50%'.",
+ "series": {
+  "BALRAMCHIN": {
+   "display": "Balrampur Chini",
+   "points": [
+    {
+     "date": "2025-11-17",
+     "close": 471.9
+    },
+    {
+     "date": "2025-11-21",
+     "close": 449.85
+    },
+    {
+     "date": "2025-11-28",
+     "close": 447.6
+    },
+    {
+     "date": "2025-12-05",
+     "close": 444.15
+    },
+    {
+     "date": "2025-12-12",
+     "close": 438.6
+    },
+    {
+     "date": "2025-12-19",
+     "close": 437.65
+    },
+    {
+     "date": "2025-12-26",
+     "close": 438.6
+    },
+    {
+     "date": "2026-01-02",
+     "close": 438.55
+    },
+    {
+     "date": "2026-01-09",
+     "close": 429.75
+    },
+    {
+     "date": "2026-01-16",
+     "close": 421.05
+    },
+    {
+     "date": "2026-01-23",
+     "close": 413.0
+    },
+    {
+     "date": "2026-01-30",
+     "close": 420.35
+    },
+    {
+     "date": "2026-02-06",
+     "close": 445.05
+    },
+    {
+     "date": "2026-02-13",
+     "close": 465.9
+    },
+    {
+     "date": "2026-02-20",
+     "close": 456.4
+    },
+    {
+     "date": "2026-02-27",
+     "close": 470.6
+    },
+    {
+     "date": "2026-03-06",
+     "close": 480.95
+    },
+    {
+     "date": "2026-03-13",
+     "close": 486.0
+    },
+    {
+     "date": "2026-03-20",
+     "close": 485.9
+    },
+    {
+     "date": "2026-03-27",
+     "close": 497.2
+    },
+    {
+     "date": "2026-04-02",
+     "close": 489.35
+    },
+    {
+     "date": "2026-04-10",
+     "close": 473.5
+    },
+    {
+     "date": "2026-04-17",
+     "close": 486.0
+    },
+    {
+     "date": "2026-04-24",
+     "close": 516.1
+    },
+    {
+     "date": "2026-04-30",
+     "close": 521.05
+    },
+    {
+     "date": "2026-05-08",
+     "close": 522.75
+    },
+    {
+     "date": "2026-05-15",
+     "close": 539.6
+    },
+    {
+     "date": "2026-05-22",
+     "close": 535.1
+    },
+    {
+     "date": "2026-05-29",
+     "close": 514.8
+    },
+    {
+     "date": "2026-06-05",
+     "close": 531.8
+    },
+    {
+     "date": "2026-06-12",
+     "close": 539.95
+    },
+    {
+     "date": "2026-06-19",
+     "close": 531.6
+    },
+    {
+     "date": "2026-06-25",
+     "close": 534.2
+    },
+    {
+     "date": "2026-07-03",
+     "close": 562.45
+    },
+    {
+     "date": "2026-07-10",
+     "close": 566.9
+    },
+    {
+     "date": "2026-07-17",
+     "close": 604.45
+    },
+    {
+     "date": "2026-07-24",
+     "close": 610.15
+    },
+    {
+     "date": "2026-07-31",
+     "close": 586.2
+    },
+    {
+     "date": "2026-08-07",
+     "close": 633.45
+    },
+    {
+     "date": "2026-08-14",
+     "close": 624.85
+    },
+    {
+     "date": "2026-08-21",
+     "close": 729.35
+    },
+    {
+     "date": "2026-08-28",
+     "close": 654.85
+    },
+    {
+     "date": "2026-09-04",
+     "close": 690.6
+    },
+    {
+     "date": "2026-09-11",
+     "close": 691.4
+    },
+    {
+     "date": "2026-09-18",
+     "close": 672.6
+    },
+    {
+     "date": "2026-09-25",
+     "close": 685.8
+    },
+    {
+     "date": "2026-10-01",
+     "close": 649.05
+    },
+    {
+     "date": "2026-10-09",
+     "close": 678.15
+    },
+    {
+     "date": "2026-10-16",
+     "close": 721.15
+    },
+    {
+     "date": "2026-10-23",
+     "close": 639.9
+    },
+    {
+     "date": "2026-10-30",
+     "close": 589.5
+    },
+    {
+     "date": "2026-11-06",
+     "close": 670.3
+    },
+    {
+     "date": "2026-11-13",
+     "close": 654.8
+    },
+    {
+     "date": "2026-11-17",
+     "close": 656.65
+    }
+   ]
+  },
+  "NIFTY50": {
+   "display": "Nifty 50",
+   "points": [
+    {
+     "date": "2025-11-17",
+     "close": 26013.45
+    },
+    {
+     "date": "2025-11-21",
+     "close": 26068.15
+    },
+    {
+     "date": "2025-11-28",
+     "close": 26202.95
+    },
+    {
+     "date": "2025-12-05",
+     "close": 26186.45
+    },
+    {
+     "date": "2025-12-12",
+     "close": 26046.95
+    },
+    {
+     "date": "2025-12-19",
+     "close": 25966.4
+    },
+    {
+     "date": "2025-12-26",
+     "close": 26042.3
+    },
+    {
+     "date": "2026-01-02",
+     "close": 26328.55
+    },
+    {
+     "date": "2026-01-09",
+     "close": 25683.3
+    },
+    {
+     "date": "2026-01-16",
+     "close": 25694.35
+    },
+    {
+     "date": "2026-01-23",
+     "close": 25048.65
+    },
+    {
+     "date": "2026-01-30",
+     "close": 25320.65
+    },
+    {
+     "date": "2026-02-06",
+     "close": 25693.7
+    },
+    {
+     "date": "2026-02-13",
+     "close": 25471.1
+    },
+    {
+     "date": "2026-02-20",
+     "close": 25571.25
+    },
+    {
+     "date": "2026-02-27",
+     "close": 25178.65
+    },
+    {
+     "date": "2026-03-06",
+     "close": 24450.45
+    },
+    {
+     "date": "2026-03-13",
+     "close": 23151.1
+    },
+    {
+     "date": "2026-03-20",
+     "close": 23114.5
+    },
+    {
+     "date": "2026-03-27",
+     "close": 22819.6
+    },
+    {
+     "date": "2026-04-02",
+     "close": 22713.1
+    },
+    {
+     "date": "2026-04-10",
+     "close": 24050.6
+    },
+    {
+     "date": "2026-04-17",
+     "close": 24353.55
+    },
+    {
+     "date": "2026-04-24",
+     "close": 23897.95
+    },
+    {
+     "date": "2026-04-30",
+     "close": 23997.55
+    },
+    {
+     "date": "2026-05-08",
+     "close": 24176.15
+    },
+    {
+     "date": "2026-05-15",
+     "close": 23643.5
+    },
+    {
+     "date": "2026-05-22",
+     "close": 23719.3
+    },
+    {
+     "date": "2026-05-29",
+     "close": 23547.75
+    },
+    {
+     "date": "2026-06-05",
+     "close": 23366.7
+    },
+    {
+     "date": "2026-06-12",
+     "close": 23622.9
+    },
+    {
+     "date": "2026-06-19",
+     "close": 24013.1
+    },
+    {
+     "date": "2026-06-25",
+     "close": 24056.0
+    },
+    {
+     "date": "2026-07-03",
+     "close": 24270.85
+    },
+    {
+     "date": "2026-07-10",
+     "close": 24206.9
+    },
+    {
+     "date": "2026-07-17",
+     "close": 24334.3
+    },
+    {
+     "date": "2026-07-24",
+     "close": 23767.45
+    },
+    {
+     "date": "2026-07-31",
+     "close": 24383.6
+    },
+    {
+     "date": "2026-08-07",
+     "close": 24570.65
+    },
+    {
+     "date": "2026-08-14",
+     "close": 24366.0
+    },
+    {
+     "date": "2026-08-21",
+     "close": 24252.0
+    },
+    {
+     "date": "2026-08-28",
+     "close": 24175.65
+    },
+    {
+     "date": "2026-09-04",
+     "close": 23897.7
+    },
+    {
+     "date": "2026-09-11",
+     "close": 23398.1
+    },
+    {
+     "date": "2026-09-18",
+     "close": 23346.4
+    },
+    {
+     "date": "2026-09-25",
+     "close": 23140.5
+    },
+    {
+     "date": "2026-10-01",
+     "close": 22421.95
+    },
+    {
+     "date": "2026-10-09",
+     "close": 22520.45
+    },
+    {
+     "date": "2026-10-16",
+     "close": 23146.15
+    },
+    {
+     "date": "2026-10-23",
+     "close": 22600.0
+    },
+    {
+     "date": "2026-10-30",
+     "close": 23053.1
+    },
+    {
+     "date": "2026-11-06",
+     "close": 25030.35
+    },
+    {
+     "date": "2026-11-13",
+     "close": 25144.3
+    },
+    {
+     "date": "2026-11-17",
+     "close": 25387.4
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-11-17",
+   "nse": 471.9,
+   "yahoo": 471.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-11-17",
+   "nse": 26013.45,
+   "yahoo": 26013.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-11-21",
+   "nse": 449.85,
+   "yahoo": 449.85
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-11-21",
+   "nse": 26068.15,
+   "yahoo": 26068.15
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-11-28",
+   "nse": 447.6,
+   "yahoo": 447.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-11-28",
+   "nse": 26202.95,
+   "yahoo": 26202.95
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-12-05",
+   "nse": 444.15,
+   "yahoo": 444.15
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-05",
+   "nse": 26186.45,
+   "yahoo": 26186.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-12-12",
+   "nse": 438.6,
+   "yahoo": 438.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-12",
+   "nse": 26046.95,
+   "yahoo": 26046.95
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-12-19",
+   "nse": 437.65,
+   "yahoo": 437.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-19",
+   "nse": 25966.4,
+   "yahoo": 25966.4
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2025-12-26",
+   "nse": 438.6,
+   "yahoo": 438.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2025-12-26",
+   "nse": 26042.3,
+   "yahoo": 26042.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-01-02",
+   "nse": 438.55,
+   "yahoo": 438.55
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-02",
+   "nse": 26328.55,
+   "yahoo": 26328.55
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-01-09",
+   "nse": 429.75,
+   "yahoo": 429.75
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-09",
+   "nse": 25683.3,
+   "yahoo": 25683.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-01-16",
+   "nse": 421.05,
+   "yahoo": 421.05
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-16",
+   "nse": 25694.35,
+   "yahoo": 25694.35
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-01-23",
+   "nse": 413.0,
+   "yahoo": 413.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-23",
+   "nse": 25048.65,
+   "yahoo": 25048.65
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-01-30",
+   "nse": 420.35,
+   "yahoo": 420.35
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-01-30",
+   "nse": 25320.65,
+   "yahoo": 25320.65
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-02-06",
+   "nse": 445.05,
+   "yahoo": 445.05
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-06",
+   "nse": 25693.7,
+   "yahoo": 25693.7
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-02-13",
+   "nse": 465.9,
+   "yahoo": 465.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-13",
+   "nse": 25471.1,
+   "yahoo": 25471.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-02-20",
+   "nse": 456.4,
+   "yahoo": 456.4
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-20",
+   "nse": 25571.25,
+   "yahoo": 25571.25
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-02-27",
+   "nse": 470.6,
+   "yahoo": 470.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-02-27",
+   "nse": 25178.65,
+   "yahoo": 25178.65
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-03-06",
+   "nse": 480.95,
+   "yahoo": 480.95
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-06",
+   "nse": 24450.45,
+   "yahoo": 24450.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-03-13",
+   "nse": 486.0,
+   "yahoo": 486.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-13",
+   "nse": 23151.1,
+   "yahoo": 23151.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-03-20",
+   "nse": 485.9,
+   "yahoo": 485.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-20",
+   "nse": 23114.5,
+   "yahoo": 23114.5
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-03-27",
+   "nse": 497.2,
+   "yahoo": 497.2
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-03-27",
+   "nse": 22819.6,
+   "yahoo": 22819.6
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-04-02",
+   "nse": 489.35,
+   "yahoo": 489.35
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-02",
+   "nse": 22713.1,
+   "yahoo": 22713.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-04-10",
+   "nse": 473.5,
+   "yahoo": 473.5
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-10",
+   "nse": 24050.6,
+   "yahoo": 24050.6
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-04-17",
+   "nse": 486.0,
+   "yahoo": 486.0
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-17",
+   "nse": 24353.55,
+   "yahoo": 24353.55
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-04-24",
+   "nse": 516.1,
+   "yahoo": 516.1
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-24",
+   "nse": 23897.95,
+   "yahoo": 23897.95
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-04-30",
+   "nse": 521.05,
+   "yahoo": 521.05
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-04-30",
+   "nse": 23997.55,
+   "yahoo": 23997.55
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-05-08",
+   "nse": 522.75,
+   "yahoo": 522.75
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-08",
+   "nse": 24176.15,
+   "yahoo": 24176.15
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-05-15",
+   "nse": 539.6,
+   "yahoo": 539.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-15",
+   "nse": 23643.5,
+   "yahoo": 23643.5
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-05-22",
+   "nse": 535.1,
+   "yahoo": 535.1
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-22",
+   "nse": 23719.3,
+   "yahoo": 23719.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-05-29",
+   "nse": 514.8,
+   "yahoo": 514.8
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-05-29",
+   "nse": 23547.75,
+   "yahoo": 23547.75
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-06-05",
+   "nse": 531.8,
+   "yahoo": 531.8
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-05",
+   "nse": 23366.7,
+   "yahoo": 23366.7
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-06-12",
+   "nse": 539.95,
+   "yahoo": 539.95
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-12",
+   "nse": 23622.9,
+   "yahoo": 23622.9
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-06-19",
+   "nse": 531.6,
+   "yahoo": 531.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-19",
+   "nse": 24013.1,
+   "yahoo": 24013.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-06-25",
+   "nse": 534.2,
+   "yahoo": 534.2
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-06-25",
+   "nse": 24056.0,
+   "yahoo": 24056.0
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-07-03",
+   "nse": 562.45,
+   "yahoo": 562.45
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-03",
+   "nse": 24270.85,
+   "yahoo": 24270.85
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-07-10",
+   "nse": 566.9,
+   "yahoo": 566.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-10",
+   "nse": 24206.9,
+   "yahoo": 24206.9
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-07-17",
+   "nse": 604.45,
+   "yahoo": 604.45
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-17",
+   "nse": 24334.3,
+   "yahoo": 24334.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-07-24",
+   "nse": 610.15,
+   "yahoo": 610.15
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-24",
+   "nse": 23767.45,
+   "yahoo": 23767.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-07-31",
+   "nse": 586.2,
+   "yahoo": 586.2
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-07-31",
+   "nse": 24383.6,
+   "yahoo": 24383.6
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-08-07",
+   "nse": 633.45,
+   "yahoo": 633.45
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-07",
+   "nse": 24570.65,
+   "yahoo": 24570.65
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-08-14",
+   "nse": 624.85,
+   "yahoo": 624.85
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-14",
+   "nse": 24366.0,
+   "yahoo": 24366.0
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-08-21",
+   "nse": 729.35,
+   "yahoo": 729.35
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-21",
+   "nse": 24252.0,
+   "yahoo": 24252.0
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-08-28",
+   "nse": 654.85,
+   "yahoo": 654.85
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-08-28",
+   "nse": 24175.65,
+   "yahoo": 24175.65
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-09-04",
+   "nse": 690.6,
+   "yahoo": 690.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-04",
+   "nse": 23897.7,
+   "yahoo": 23897.7
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-09-11",
+   "nse": 691.4,
+   "yahoo": 691.4
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-11",
+   "nse": 23398.1,
+   "yahoo": 23398.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-09-18",
+   "nse": 672.6,
+   "yahoo": 672.6
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-18",
+   "nse": 23346.4,
+   "yahoo": 23346.4
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-09-25",
+   "nse": 685.8,
+   "yahoo": 685.8
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-09-25",
+   "nse": 23140.5,
+   "yahoo": 23140.5
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-10-01",
+   "nse": 649.05,
+   "yahoo": 649.05
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-01",
+   "nse": 22421.95,
+   "yahoo": 22421.95
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-10-09",
+   "nse": 678.15,
+   "yahoo": 678.15
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-09",
+   "nse": 22520.45,
+   "yahoo": 22520.45
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-10-16",
+   "nse": 721.15,
+   "yahoo": 721.15
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-16",
+   "nse": 23146.15,
+   "yahoo": 23146.15
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-10-23",
+   "nse": 639.9,
+   "yahoo": 639.9
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-23",
+   "nse": 22600.0,
+   "yahoo": 22600.0
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-10-30",
+   "nse": 589.5,
+   "yahoo": 589.5
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-10-30",
+   "nse": 23053.1,
+   "yahoo": 23053.1
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-11-06",
+   "nse": 670.3,
+   "yahoo": 670.3
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-06",
+   "nse": 25030.35,
+   "yahoo": 25030.35
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-11-13",
+   "nse": 654.8,
+   "yahoo": 654.8
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-13",
+   "nse": 25144.3,
+   "yahoo": 25144.3
+  },
+  {
+   "symbol": "BALRAMCHIN",
+   "date": "2026-11-17",
+   "nse": 656.65,
+   "yahoo": 656.65
+  },
+  {
+   "symbol": "NIFTY50",
+   "date": "2026-11-17",
+   "nse": 25387.4,
+   "yahoo": 25387.4
+  }
+ ],
+ "figures": {
+  "pla_capex_cr": {
+   "value": 3080,
+   "unit": "₹ crore",
+   "display": "₹3,080 Cr",
+   "basis": "gross capex of the 80,000 TPA PLA plant, revised Apr 2026 from ₹2,850 Cr",
+   "sources": [
+    "multibagg.ai 2026-11-05 'PLA structures reach 88% completion' (Q2 FY27 investor presentation): gross capex about Rs 3,080 crore",
+    "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
+    "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
+   ]
+  }
+ }
+}

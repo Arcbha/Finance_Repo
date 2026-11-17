@@ -8,10 +8,10 @@
 | Act | Slides | Beat | Rulebook | Clock |
 |---|---|---|---|---|
 | Cold open | 1 | A sugar crystal turns into a plastic pellet: *a sugar mill is betting ₹3,080 crore on plastic.* | HOOK | 0–5.0 |
-| Inciting incident | 2 | The market already believes it (+52%), yet the plant hasn't sold a kilo. | LOCK-IN (double-down) | 5.0–9.5 |
+| Inciting incident | 2 | The market already believes it (+39%), yet the plant hasn't sold a kilo. | LOCK-IN (double-down) | 5.0–9.5 |
 | The lesson | 3–4 | How sugar becomes plastic: **ferment** it into lactic acid (the acid that sours your dahi), then **link** it into plastic chains and pellets. Same sugar, new product, worth up to a third more sales. | BODY 1 → REHOOK 1 | 9.5–21.0 |
 | The twist | 5–6 | India just shut sugar's fuel road for a year. Balrampur is building a third road. | BODY 2 → REHOOK 2 | 21.0–32.0 |
-| The answer | 7 | What the 52% buys: a mill that made ₹102 crore last quarter, and a plant that has eaten ₹2,400 crore and sells nothing before 2027. | CLOSING + CTA | 32.0–40.0 |
+| The answer | 7 | What the 39% buys: a mill that made ₹102 crore last quarter, and a plant that has eaten ₹2,400 crore and sells nothing before 2027. | CLOSING + CTA | 32.0–40.0 |
 
 **Visual mix:** 1 signature shot (slide 1) · 1 share-price shot (2) · 2 Claude-style sections over 4 slides (3–4 manual explainer, 5–6 circuit board) · infographics inside the explainer (4, the crate count) and in the closing split (7) · the closing returns to the signature shot (7).
 **The education loop closes on screen:** the crystal born on slide 1 goes into the vat on slide 3, comes out as an acid drum, gets linked into a chain and cut into **the same pellet** on slide 4 (a magnifier circle frames it at the slide 1 size). The viewer sees the whole path, crystal → acid → pellet.
@@ -36,13 +36,13 @@
 **Learned from:** HOOKS §0 (a material that becomes the word), T43/T45 (company by 0.5 s, one impact). New for us: crystal → pellet macro (the reel's MeltHook *melted*; this one *cleaves and rounds*, a different move family).
 
 ## Slide 2: INCITING · LOCK-IN (double-down) · share price · video 4.5 s · dark
-**Copy:** kicker `THE MARKET NOTICED` · title **"The stock is up *^52%* in a year."** · chip "Nifty 50 fell in the same year: −1.8%" · last line **"But the plant hasn't sold one kilo yet."**
-**Hero:** the engine-computed % (from prices.json, never typed). Window = 7 Nov 2025 → last close (refresh before render).
+**Copy:** kicker `THE MARKET NOTICED` · title **"The stock is up *^39%* in a year."** · chip "Nifty 50 fell in the same year: −2.4%" · last line **"But the plant hasn't sold one kilo yet."**
+**Hero:** the engine-computed % (from prices.json, never typed). Window = 17 Nov 2025 → 17 Nov 2026 (refreshed; the article's "over 50%" was the 9 Nov window).
 | t | Frame |
 |---|---|
 | 0.0 | The amber spine enters from the left and becomes the price line. Behind it sits a real sugar-pour photo (duotone, ≤ 3 % push, dark scrim). |
 | 0.3–2.0 | The line draws itself as sugar grains settle along the BALRAMCHIN closes (a heap's profile, grain by grain). |
-| 2.1 | **+52%** lands whole at the line's end and the endpoint dot pulses once. |
+| 2.1 | **+39%** lands whole at the line's end and the endpoint dot pulses once. |
 | 2.5 | A slate Nifty ghost line draws flat-to-down under it, and the chip slides in. |
 | 3.1 | The amber endpoint dot cools into a small grey plant outline with a cold chimney. |
 | 3.4 | "But the plant hasn't sold one kilo yet." types in word by word (the swipe reason). |
@@ -93,20 +93,20 @@
 **Proof:** notes.md "ethanol ban" + "why the ban" rows (The Wire, DT Next, The Week). We make no claim about Balrampur's distillery.
 
 ## Slide 6: THE TWIST, proof · BODY 2 · Claude style: Circuit Board (continuous) · video 5.5 s · dark
-**Copy:** title **"Sugar had two roads. Balrampur is building a *third*."** · silkscreen `KITCHEN` · `FUEL ✕ 2026–27` · `PLASTIC · JAN–MAR 2027` · component `PLA · 80,000 T/YR` with designator `DNP` · last line (**REHOOK 2**): **"So what is the 52% really paying for?"**
+**Copy:** title **"Sugar had two roads. Balrampur is building a *third*."** · silkscreen `KITCHEN` · `FUEL ✕ 2026–27` · `PLASTIC · JAN–MAR 2027` · component `PLA · 80,000 T/YR` with designator `DNP` · last line (**REHOOK 2**): **"So what is the 39% really paying for?"**
 | t | Frame |
 |---|---|
 | 0.0 | The unlit trace from slide 5 enters from the left. The camera rides its head as it routes, segment by segment. |
 | 1.2 | It reaches a large component outline plotted `PLA · 80,000 T/YR`, with pads drawn but no part on them, marked `DNP` (do not populate: board language for "not running yet"). |
 | 2.3 | Continuous pull-out: the whole board. `SUGAR` top-left. Three roads: KITCHEN lit, FUEL dark with the blown fuse, PLASTIC routed but unlit, with a small timer part `Q4 FY27`. |
 | 3.3 | Title plate lands. |
-| 4.2 | REHOOK 2 plots: "So what is the 52% really paying for?" |
+| 4.2 | REHOOK 2 plots: "So what is the 39% really paying for?" |
 | 4.9–5.5 | A single amber spark runs toward the PLASTIC trace, stops short of the DNP part (it isn't running yet), and the spine exits right. |
 **Proof:** 80,000 TPA + Jan–Mar 2027 = notes.md rows. "No fuel tender controls" is our framing of the picture (assumption in notes.md), never a forecast.
 
 ## Slide 7: THE ANSWER · CLOSING + CTA · signature shot returns · video 8.0 s (last 1.5 s a read hold) · dark
-**Answers slide 6's question** ("So what is the 52% really paying for?") with two numbers and no slogan.
-**Copy:** kicker `WHAT THE 52% BUYS` · left (sugar half): `THE MILL` **₹102 Cr profit** · "last quarter (Jul–Sep)" · right (pellet half): `THE PLASTIC` **₹2,400 Cr spent** · "first sales due Jan–Mar 2027" · closing line **"The mill pays today. The plastic starts selling in 2027."** · CTA **"Send this to the friend who owns sugar stocks."** · brand bar (wordmark only, no third-party marks).
+**Answers slide 6's question** ("So what is the 39% really paying for?") with two numbers and no slogan.
+**Copy:** kicker `WHAT THE 39% BUYS` · left (sugar half): `THE MILL` **₹102 Cr profit** · "last quarter (Jul–Sep)" · right (pellet half): `THE PLASTIC` **₹2,400 Cr spent** · "first sales due Jan–Mar 2027" · closing line **"The mill pays today. The plastic starts selling in 2027."** · CTA **"Send this to the friend who owns sugar stocks."** · brand bar (wordmark only, no third-party marks).
 | t | Frame |
 |---|---|
 | 0.0 | The spine from slide 6 enters as a thin amber line along the floor and stops at the foot of THE HEAP from slide 1: white crystals on the left, clear pellets on the right, same lens, same molasses-black. The viewer has seen this picture before, and now knows how one half becomes the other. |
@@ -125,7 +125,7 @@
 ---
 
 ## Caption (draft)
-Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 52% in a year. But the plant hasn't sold a kilo yet.
+Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 39% in a year. But the plant hasn't sold a kilo yet.
 
 Swipe to learn how sugar becomes plastic (hint: the same acid that makes your dahi sour), why India just shut sugar's fuel road, and what you're really paying for today.
 
@@ -136,7 +136,7 @@ Send this to the friend who owns sugar stocks.
 Not investment advice. We explain; you decide.
 
 ## Build plan (when the editor green-lights; no render now)
-1. **Refresh prices** to the latest NSE + Yahoo close, recompute the window, and update notes.md and prices.json.
+1. ✓ **Prices refreshed** 2026-11-17: 54 weekly closes, NSE + Yahoo agree on every one → +39% (was the article's 52% on the 9 Nov window). Slides 1–2 BUILT: `studio/reels/balrampur-carousel-motion` (shots CrystalPellet, GrainLine) → `out/01.mp4`, `out/02.mp4`.
 2. **Motion slides** (1–7): today the carousel engine makes video slides only by `clip`-ping a 9:16 studio reel. Build a companion reel `studio/reels/balrampur-carousel-motion/` (1080×1920) with each slide composed inside the central 1080×1350 band, then `clip` each window at `y: 0.5`. Reel-local shots: `CrystalPellet.js` (1), `GrainLine.js` (2, the price line from prices.json), `ManualSheet.js` (3–4: one sheet, one camera path across both slides, steps 1 → 2), `BoardRoads.js` (5–6: one board, one camera path across both slides), `HeapAnswer.js` (7: reuses CrystalPellet's heap, lens and light).
 3. **Closing slide** (7): the carousel audit wants an `end` slide last, and `end` is a still today. Engine request: let `end` take a `clip` background (our own footage, no third-party marks) plus the brand bar, so slide 7 can be the end card. Fallback until then: slide 7 as a `clip`, plus a minimal `end` card (one line, brand only), which takes the count to 8.
 4. **Engine requests** (`studio/requests.md`): `end` with a `clip` background, and a native 4:5 `shot` slide type (would remove the companion-reel step).
