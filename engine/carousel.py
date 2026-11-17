@@ -444,6 +444,17 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Source never shown", not hits, ", ".join(hits) or (f"clean ({', '.join(t['names'] + t['domains'])} absent)" if t["names"] or t["domains"] else "no source recorded"), "never named or shown (T36)")
     except Exception as e:  # noqa: BLE001
         check("Source never shown", False, f"guard failed: {e}", "never named or shown (T36)")
+    # golden script rulebook (studio/SCRIPT-RULEBOOK.md §8–9, editor 2026-11-17): the structure map lives in notes.md
+    try:
+        import script_check as scc
+        nt = (d / "notes.md").read_text() if (d / "notes.md").exists() else ""
+        copy = " ".join(x["text"] for m in meas for x in m)
+        rb = scc.rulebook(nt, copy)
+        if not spec.get("structure"):
+            rb.append("carousel.json has no `structure` map {component: slide}")
+        check("Script rulebook", not rb, "; ".join(rb) or "hook · lock-in · bodies · rehook · CTA mapped", "studio/SCRIPT-RULEBOOK.md structure")
+    except Exception as e:  # noqa: BLE001
+        check("Script rulebook", False, f"check failed: {e}", "studio/SCRIPT-RULEBOOK.md structure")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
     small = []

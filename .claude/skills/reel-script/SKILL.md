@@ -7,6 +7,8 @@ description: Write the script for a Rupee Mechanics reel — a 30–60 s Instagr
 
 # Reel Script — Rupee Mechanics house skill (v3, 2026-10-29)
 
+**Golden rulebook: `studio/SCRIPT-RULEBOOK.md`** (editor 2026-11-17): every script follows its structure (hook · lock-in · body 1 · rehook · body 2 · [rehook · body 3] · closing · CTA) and carries its `## Structure` map; `engine/script_check.py` gates it. Read it before Step 1, every time. Where this skill and the rulebook differ on structure, the rulebook wins; this skill keeps the voice, the six laws, the data and SEBI rules. Aim: turn ordinary market news into extraordinary stories: two non-obvious insights, not a recap of the headline.
+
 Built from three script skills the editor shared (youtube-script-writer, Video Script Writing, video-script) and the
 storytelling talk "How to become a master storyteller" (Callaway — 1B+ short-form views), cut down to what we make: **Instagram Reels / TikTok, 30–60 s, finance news for Indian retail investors.**
 Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-lab.md`; this file improves from it.
@@ -100,7 +102,8 @@ Rules: the first sentence names the subject (company / rule / market) and the vi
 what it says.
 Never open on "Company + number + verb" ("Varmora's profit jumped 206%") — that's a slide title.
 
-## Step 3 — Shape (30–60 s)
+## Step 3 — Shape (30–60 s), the rulebook's structure on our clock
+Rulebook mapping (studio/SCRIPT-RULEBOOK.md §1): HOOK = Hook · RE-HOOK below = the **Lock-in** (name its type) · PROOF = **Body 1 → Rehook 1 (by ~18 s, always < 25 s) → Body 2**, each body opening on a non-obvious insight · TURN = Body 2/3 · PAYOFF = Closing · CTA = CTA. Write the `## Structure` map (§9) before the AV script.
 ```
 HOOK        0–2 s    the stake, as a question / claim / contrast (on screen, muted-readable)
 RE-HOOK     3–5 s    the twist that makes it worse / stranger ("But…", "Here's the part nobody's saying")

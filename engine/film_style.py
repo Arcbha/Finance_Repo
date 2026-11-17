@@ -13,6 +13,8 @@
                                                     the section; `ledger.py record` does the same for studio reels)
     python3 engine/film_style.py status           → recent picks, resting styles, most/never used, category balance
     python3 engine/film_style.py index            → refreshes the auto fields of studio/film-styles/fit.json from the library
+    --carousel on suggest/pick/check/record → the piece is studio/carousels/<slug> (trail key "carousel:<slug>"). A piece may
+    hold up to 2 picks (one per section, different styles AND categories); picking a section again replaces its pick.
 
 Editor 2026-11-17: "choose and suggest the right animation for the required reel or story suitably … so that same style
 is not repeated frequently." Skill: .claude/skills/film-style/SKILL.md. Library: studio/film-styles/STYLES.md.
@@ -80,6 +82,7 @@ SECTOR = {
 
 # Tags nearly every markets story carries: they count half, so the specific ones (commodity, pharma…) decide the ranking.
 GENERIC = {"price-move", "comparison", "scale", "markets"}
+MAX_PICKS = 2          # one piece (reel or carousel) may build at most two sections in film styles, different categories
 RESERVE_DAYS = 21      # an unrecorded pick reserves its style this long (abandoned reels stop blocking)
 TOP_PER_CATEGORY = 2   # the shortlist shows a range of looks, not four takes on one category
 
@@ -98,20 +101,36 @@ def fit():
     return d["styles"]
 
 
+def name_of(key):
+    return key.split(":", 1)[1] if key.startswith("carousel:") else key
+
+
 def reel_dir(slug, must=False):
-    for base in ("studio/reels", "reels"):
-        p = ROOT / base / slug
+    """A piece's folder. Reels: studio/reels/<slug> or reels/<slug>. Carousels: key 'carousel:<slug>' → studio/carousels/<slug>."""
+    bases = ("studio/carousels",) if slug.startswith("carousel:") else ("studio/reels", "reels")
+    for base in bases:
+        p = ROOT / base / name_of(slug)
         if p.is_dir():
             return p
     if must:
-        sys.exit(f"✗ no reel folder for '{slug}' (looked in studio/reels/ and reels/)")
+        sys.exit(f"✗ no folder for '{slug}' (looked in {', '.join(b + '/' for b in bases)})")
     return None
+
+
+def picks_of(d):
+    """film-style.json → list of picks. A piece holds one pick per section (a carousel or reel may have S2 and S3);
+    the old single-pick shape {style, …} still reads."""
+    if not d:
+        return []
+    if isinstance(d.get("picks"), list):
+        return [p for p in d["picks"] if p.get("style") and p["style"] != "none"]
+    return [d] if d.get("style") and d["style"] != "none" else []
 
 
 def story_text(slug, brief=""):
     parts = [brief]
     r = reel_dir(slug)
-    for p in ([r / "script.md", r / "notes.md", r / "storyboard.md"] if r else []) + [ROOT / "news/inbox" / slug / "meta.json"]:
+    for p in ([r / "script.md", r / "notes.md", r / "storyboard.md"] if r else []) + [ROOT / "news/inbox" / name_of(slug) / "meta.json"]:
         if p.exists():
             t = p.read_text(errors="ignore")
             if p.suffix == ".json":
@@ -160,14 +179,15 @@ def history(exclude=None):
 
 
 def decisions():
-    """Every reel folder that holds a film-style.json → {slug: decision}."""
+    """Every piece folder (reels and carousels) that holds a film-style.json → {key: [picks]} (each pick carries _age_days)."""
     out = {}
-    for base in ("studio/reels", "reels"):
+    for base, pre in (("studio/reels", ""), ("reels", ""), ("studio/carousels", "carousel:")):
         for p in (ROOT / base).glob("*/film-style.json"):
-            d = j(p, {}) or {}
-            if d.get("style") and d["style"] != "none":
+            ps = picks_of(j(p, {}) or {})
+            for d in ps:
                 d["_age_days"] = (datetime.now(timezone.utc).date() - datetime.strptime(d.get("date", "2000-01-01"), "%Y-%m-%d").date()).days
-                out[p.parent.name] = d
+            if ps:
+                out[pre + p.parent.name] = ps
     return out
 
 
@@ -188,16 +208,17 @@ def blocks(slug, styles):
         if f.get("category") in cats and s not in out:
             back, where = cats[f["category"]]
             out[s] = f"category '{f['category']}' rests — used {back} reel(s) ago in {where}, back in {cd['category'] - back + 1}"
-    for other, d in decisions().items():
+    for other, ps in decisions().items():
         if other == slug:
             continue
-        if base_slug(other) == base_slug(slug):
-            out.setdefault(d["style"], f"sibling version {other} already uses it")
-            for s, f in styles.items():
-                if f.get("category") == d.get("category") and s != d["style"]:
-                    out.setdefault(s, f"sibling version {other} already uses category '{d.get('category')}'")
-        elif other not in recorded and d["_age_days"] <= RESERVE_DAYS:
-            out.setdefault(d["style"], f"reserved — picked by {other} (in progress, not yet recorded)")
+        for d in ps:
+            if base_slug(other) == base_slug(slug):
+                out.setdefault(d["style"], f"sibling version {other} already uses it")
+                for s, f in styles.items():
+                    if f.get("category") == d.get("category") and s != d["style"]:
+                        out.setdefault(s, f"sibling version {other} already uses category '{d.get('category')}'")
+            elif other not in recorded and d["_age_days"] <= RESERVE_DAYS:
+                out.setdefault(d["style"], f"reserved — picked by {other} (in progress, not yet recorded)")
     return out
 
 
@@ -272,7 +293,7 @@ def cmd_suggest(a):
 def cmd_pick(a):
     styles, r = fit(), reel_dir(a.slug, must=True)
     if a.style == "none":
-        d = {"slug": a.slug, "style": "none", "why": a.why or "house look only", "date": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+        d = {"slug": a.slug, "picks": [], "why": a.why or "house look only", "date": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
         (r / "film-style.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
         return print(f"✓ {a.slug}: no film style (house look) — {d['why']}")
     if a.style not in styles:
@@ -286,40 +307,53 @@ def cmd_pick(a):
     bl = blocks(a.slug, styles)
     if a.style in bl and not a.force:
         sys.exit(f"✗ {a.style}: {bl[a.style]}\n  pick another (python3 engine/film_style.py suggest {a.slug}) or pass --force \"<editor's reason>\"")
-    d = {"slug": a.slug, "style": a.style, "name": f.get("name"), "category": f.get("category"), "section": a.section,
+    cur = j(r / "film-style.json", {}) or {}
+    others = [x for x in picks_of(cur) if x.get("section") != a.section]
+    clash = [x for x in others if x.get("category") == f.get("category") or x["style"] == a.style]
+    if clash and not a.force:
+        sys.exit(f"✗ {a.style}: this piece's {clash[0].get('section')} already uses {clash[0]['style']} ({clash[0].get('category')}) — "
+                 "two sections of one piece take different styles AND categories")
+    if len(others) >= MAX_PICKS:
+        sys.exit(f"✗ this piece already has {len(others)} film-style picks ({', '.join(x['style'] for x in others)}) — max {MAX_PICKS}")
+    d = {"style": a.style, "name": f.get("name"), "category": f.get("category"), "section": a.section,
          "why": a.why or "", "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
          "style_md": f"studio/film-styles/lemo-opuscar/styles/{a.style}/STYLE.md",
          "demo": f"studio/film-styles/lemo-opuscar/styles/{a.style}/DEMO.md"}
     if a.force:
         d["forced"] = {"reason": a.force, "rule": bl.get(a.style, "")}
-    (r / "film-style.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    out = {"slug": a.slug, "picks": sorted(others + [d], key=lambda x: x.get("section", ""))}
+    (r / "film-style.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ {a.slug}: {f.get('name')} [{a.style}] for {a.section} → {(r / 'film-style.json').relative_to(ROOT)}"
-          + (f"  (FORCED: {a.force})" if a.force else ""))
+          + (f"  (FORCED: {a.force})" if a.force else "") + (f"  · also: {', '.join(x['style'] + ' ' + x.get('section', '') for x in others)}" if others else ""))
 
 
 def check(slug, write=True):
     styles, r = fit(), reel_dir(slug, must=True)
     d = j(r / "film-style.json")
     rows, ok = [], True
+    ps = picks_of(d)
     if not d:
         ok = False
         rows.append(f"✗ no decision — run: python3 engine/film_style.py suggest {slug}, then pick <style|none>")
-    elif d.get("style") == "none":
+    elif not ps:
         rows.append(f"✓ no film style (house look) — {d.get('why', '')}")
-    else:
-        s = d["style"]
+    bl_all = blocks(slug, styles) if ps else {}
+    cats = [x.get("category") for x in ps]
+    if len(set(cats)) < len(cats):
+        ok = False; rows.append(f"✗ two picks share a category ({', '.join(cats)})")
+    for x in ps:
+        s = x["style"]
         if s not in styles:
-            ok = False; rows.append(f"✗ '{s}' is not in the library")
+            ok = False; rows.append(f"✗ '{s}' is not in the library"); continue
+        bl = bl_all.get(s)
+        if bl and not x.get("forced"):
+            ok = False; rows.append(f"✗ {s}: {bl}")
+        elif bl:
+            rows.append(f"! {s}: {bl} — forced by the editor: {x['forced'].get('reason')}")
         else:
-            bl = blocks(slug, styles).get(s)
-            if bl and not d.get("forced"):
-                ok = False; rows.append(f"✗ {s}: {bl}")
-            elif bl:
-                rows.append(f"! {s}: {bl} — forced by the editor: {d['forced'].get('reason')}")
-            else:
-                rows.append(f"✓ {d.get('name', s)} [{s}] · {d.get('category')} · section {d.get('section')} — rotation clear")
-            if not d.get("why"):
-                rows.append("! no --why recorded (one line: why this style serves this story)")
+            rows.append(f"✓ {x.get('name', s)} [{s}] · {x.get('category')} · section {x.get('section')} — rotation clear")
+        if not x.get("why"):
+            rows.append(f"! {s}: no --why recorded (one line: why this style serves this story)")
     cd = cooldowns()
     txt = (f"{'PASS' if ok else 'FAIL'} · film style · {slug}\n" + "\n".join(rows) + "\n"
            + f"· rotation: style rests {cd['style']} reels · category rests {cd['category']} · reserved/sibling picks blocked\n")
@@ -330,12 +364,10 @@ def check(slug, write=True):
 
 
 def extract(slug):
-    """What the ledger records for this reel (engine/ledger.py calls this too)."""
+    """What the ledger records for this piece (engine/ledger.py calls this too): every pick's style and category."""
     r = reel_dir(slug)
-    d = j(r / "film-style.json", {}) if r else {}
-    if not d or d.get("style") in (None, "none"):
-        return {"style": [], "category": []}
-    return {"style": [d["style"]], "category": [d["category"]] if d.get("category") else []}
+    ps = picks_of(j(r / "film-style.json", {}) if r else {})
+    return {"style": [x["style"] for x in ps], "category": [x["category"] for x in ps if x.get("category")]}
 
 
 def cmd_record(a):
@@ -415,7 +447,11 @@ def main():
     for c in ("check", "record"):
         sp.add_parser(c).add_argument("slug")
     sp.add_parser("status"); sp.add_parser("index")
+    for c in ("suggest", "pick", "check", "record"):
+        sp.choices[c].add_argument("--carousel", action="store_true", help="the piece is studio/carousels/<slug> (trail key carousel:<slug>)")
     a = p.parse_args()
+    if getattr(a, "carousel", False):
+        a.slug = "carousel:" + a.slug
     if a.cmd == "check":
         ok, txt = check(a.slug)
         print(txt.rstrip()); sys.exit(0 if ok else 1)

@@ -14,6 +14,7 @@ script, and the critic judges both.
 
 **Your creative audit trail (editor, 2026-11-10: "each agent should have their own audit trail … and a check how frequently they can use it again, to avoid repeat AI robotism").** Before you choose anything, read `studio/ledger/storyteller.json` — what you used in every earlier reel (angle, the hook line's opening words, CTA form, last-line pattern). Anything still inside its cooldown (`engine/ledger.py`, overrides in `studio/ledger/cooldowns.json`) is off-limits; `python3 engine/ledger.py check <slug>` fails the reel otherwise. Prefer what you have never used, or used longest ago.
 ## Read only
+- `studio/SCRIPT-RULEBOOK.md` — the golden structure (editor 2026-11-17): every script carries its `## Structure` map; script_check fails without it
 - `.claude/skills/reel-script/SKILL.md` — your method, every step, every time (the six storytelling laws + checklist)
 - `studio/HOOKS.md` (stakes + hook), `studio/script-lab.md` (every script verdict the editor gave — don't repeat them)
 - `studio/PLAYBOOK.md` T-rules (T8, T13, T15, T19, T20) · `news/inbox/<slug>/meta.json` + its screenshots

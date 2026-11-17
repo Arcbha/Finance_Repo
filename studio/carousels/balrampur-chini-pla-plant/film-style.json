@@ -1,0 +1,25 @@
+{
+ "slug": "carousel:balrampur-chini-pla-plant",
+ "picks": [
+  {
+   "style": "instruction-manual",
+   "name": "Instruction Manual Art",
+   "category": "Line Diagrams",
+   "section": "S2",
+   "why": "an assembly manual for plastic: the same sugar 'assembled' step by step into PLA pellets — the yellow 'new part' is the lactic acid, then the pellet; makes 'same sugar, new product' readable muted",
+   "date": "2026-11-17",
+   "style_md": "studio/film-styles/lemo-opuscar/styles/instruction-manual/STYLE.md",
+   "demo": "studio/film-styles/lemo-opuscar/styles/instruction-manual/DEMO.md"
+  },
+  {
+   "style": "circuit-board",
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "section": "S3",
+   "why": "sugar as current on a board: one source pad, three copper roads (kitchen, fuel, plastic); the ban blows the fuel trace's fuse, the plastic trace is still being routed — the trace runs off slide 5 into slide 6 like the carousel spine",
+   "date": "2026-11-17",
+   "style_md": "studio/film-styles/lemo-opuscar/styles/circuit-board/STYLE.md",
+   "demo": "studio/film-styles/lemo-opuscar/styles/circuit-board/DEMO.md"
+  }
+ ]
+}

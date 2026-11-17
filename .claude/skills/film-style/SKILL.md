@@ -61,6 +61,9 @@ For the section director, ≤ 12 lines:
 | Frequency | −1.5 rank per use in the last 30 reels; −0.5 per category use in the last 8 |
 | Explore | +0.75 for a style never used |
 
+## Carousels and two-section pieces
+A carousel is its own piece: add `--carousel` to suggest/pick/check/record (folder `studio/carousels/<slug>`, trail key `carousel:<slug>`), so it never collides with the reel of the same story. One piece may carry **two picks** (e.g. S2 explainer slide + S3 set-piece slides), always in **different styles and categories**; picking a section again replaces its pick.
+
 ## Versions
 When the editor asks for N versions of a section, each version runs this skill separately and must land in a **different style and category**. The sibling rule enforces it.
 

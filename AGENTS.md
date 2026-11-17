@@ -56,6 +56,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 
 ## Script rules
 
+- **Golden rulebook: `studio/SCRIPT-RULEBOOK.md`** (editor 2026-11-17): every script follows its structure (hook · lock-in · body 1 · rehook · body 2 · [rehook · body 3] · closing · CTA) and carries its `## Structure` map; `engine/script_check.py` gates it. Make ordinary market news extraordinary: two non-obvious insights, a rehook before 25 s, one on-topic CTA.
 - `[beat]` markers: hook → context → **price** (mandatory for a listed company) → sowhat → end.
 - Rhythm, not fragments: mix short punches, medium fact lines and one long builder (studio T20). Numbers over adjectives. Talk to one friend ("you"), not third-person reportage. No emoji.
 - `<break time="Xs" />` between clauses: 0.15–0.25 before a number · 0.3–0.45 between clauses · 0.6–0.8 between beats · 1.0–1.2 only before the single biggest number. Never two equal in a row. Max 1.2s.

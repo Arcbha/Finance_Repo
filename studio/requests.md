@@ -169,3 +169,6 @@ Format:
 ## jio-ipo-netflix · 2026-10-20 · chips caption overlap (engine/runtime/play.js)
 - `captions.cues {"1":"chips"}` on "Jio Platforms goes public." (4 words, during an `inset` move): the 4th chip "public." is placed over the 2nd "Platforms" (still at 3.4–3.6 s). Chip scatter needs a non-overlap pass for ≥4 words. Worked around with karaoke on that cue; chips kept on the 3-word cue "Anchors bid today."
 - assets.py: live.staticflickr.com answers urllib with HTTP 429 in bursts while curl (browser UA) gets 200 for the same URLs; fetching one --photo-url per run, 45 s apart, got all 7 through in 3 rounds.
+
+- **2026-11-17 · carousel `next` line** (balrampur-chini-pla-plant carousel): a `next` field on `compare` / `steps` / `figure` slides that prints the swipe line (the rulebook's rehook) at the slide's foot. Today only `statement` / `cover` carry a free line, so REHOOK 1 has nowhere to sit on an infographic slide.
+- **2026-11-17 · native 4:5 motion slides**: carousel video slides come only from `clip`-ping a 9:16 reel. A `shot` slide type (render a reel-local shot straight at 1080×1350) would remove the companion-reel step.
