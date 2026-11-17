@@ -35,6 +35,38 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 Every slide gets the top bar (wordmark + n/N), the spine line with the progress dot (it runs off the right edge into
 the next slide, so the swipe reads as one strip) and the footer (Swipe → on the cover).
 
+## Visual rotation inside a post (editor 2026-11-17, FIRM: audit "Look rotation" + "Wild slide")
+- **Never copy-paste one visual style down the post.** Each slide declares a `look` in carousel.json (e.g. `3d-crystal-macro`,
+  `syrup-chart-light`, `crt-phosphor`, `manual-isometric`, `meme`, `circuit-board`). **Neighbouring slides never share a look,
+  nor the same visual asset as their main subject.** Swipe = pattern interruption: change at least two of ground (dark ↔ light),
+  medium (3D / chart / print / screen / photo), and scale.
+- **One WILD slide per post** (`"wild": true`): a crazy, never-seen visual style, a fusion inspired by the editor's style
+  references (e.g. CRT dot-matrix × pink phosphor), never one reused. Its `look` is registered in
+  `studio/carousels/wild-looks.json` on first render and **no other post may use it again**. Put it where attention dips (slide 3).
+- **What stays constant is the type system and the one colour thread** (below). The visuals rotate; the voice and typography don't.
+- **One pop-culture slide** (a meme in its own native format and font) when the story allows: the channel is markets + pop culture.
+  Rebuild the meme's layout and lettering with our story's words; the meme's own format beats our type system on that slide only.
+
+## Type system (house typography for carousels)
+| Role | Face | Size (1080 × 1350) | Line height · tracking | Use |
+|---|---|---|---|---|
+| Hero | Archivo 800, width 112 % | 132–300 px | 1.0 · −0.01 em | the ONE figure or stake of the slide; lands whole, never counts |
+| Heading | Archivo 800, width 112 % | 88 px (76–96) | 1.0 (lines step ≈ 102–106 px) · −0.01 em | the slide's sentence, ≤ 3 words a line, broken on meaning (subject \| verb \| figure \| stake) |
+| Subtitle / body | Inter 600–650 | 44–48 px | 1.15 · 0 | the explaining sentence, word by word on video slides |
+| Tag / kicker / chip | Inter 600, caps for kickers | 24–28 px | 1.2 · +0.12 em (kickers) | section label, dates, sources of the eye (₹ closes), chips |
+| Style face (wild slide only) | e.g. JetBrains Mono 500 | tag size | — | HUD / screen labels inside the wild look, never a sentence |
+- **Why these faces:** Archivo expanded-heavy reads at feed-thumbnail size and gives numbers a confident, wide stance; Inter is the
+  most legible neutral at small sizes. Two families, four sizes (T29 type ladder, ratio ≈ 5.5 : 2.2 : 1). Never a third family
+  except the wild slide's style face, and never mono for a sentence.
+- **Margins:** 72 px left/right (Instagram's 3:4 grid crop takes 34 px a side, plus breathing room). Top chrome bar at y 58;
+  content box y 150–1180; spine y 1218; footer y 1256–1296. No text below 1180 or above 150 except the chrome.
+- **Alignment:** one flush-left, ragged-right column (asymmetric, never a centred stack), except the wild slide and the meme.
+- **Colour of type:** cream on dark grounds / molasses ink on light; ONE accent word per slide in the thread colour (amber = sugar);
+  a second accent only where the story gives it a meaning (pink = lactic acid on the CRT slide).
+- **Pacing (video slides, 4.5–6 s):** kicker at 0–0.35 s · heading lines staggered 0.4–0.8 s · the hero lands whole on its beat
+  with a 0.3 s blur-to-sharp · one impact per slide · subtitles word by word (≈ 0.085 s/word) · end on a ≥ 1.0–1.5 s still read.
+  Text enters from the left (−40 px → 0), never travels upward into place, never exits mid-slide. Stills: 3–4.5 s of reading.
+
 ## Copy rules (the reel rules, adapted for reading)
 - **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, summary, closing + CTA). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).
 - **Slide 1 stops the thumb**: the viewer's money in ≤ 9 words (T15 stakes-first, T26 arresting frame). Never a topic label.

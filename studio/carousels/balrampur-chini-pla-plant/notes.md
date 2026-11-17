@@ -15,7 +15,7 @@ CTA: Send this to the friend who owns sugar stocks.
 ## Structure
 HOOK: Balrampur Chini is betting ₹3,080 crore on plastic.
 4S: subject ✓ (the name, first words) · stakes ✓ (a sugar company's biggest bet, on something it has never sold) · simple ✓ (betting, plastic) · superclear ✓ (one clause, 7 words)
-LOCK-IN (double-down): The stock is up 39% in a year. The Nifty 50 fell in the same year. But the plant hasn't sold one kilo yet.
+LOCK-IN (double-down): The stock is up 39% in a year. The Nifty 50 fell in the same year. But the plant hasn't sold one kilo of plastic yet.
 BODY 1 — insight: it isn't a new business, it's the same sugar made into plastic, and the viewer learns how in two steps. Step 1: bacteria ferment the sugar into lactic acid, the same acid that makes your dahi sour. Step 2: the acid is linked into long chains (that is the plastic), cut into pellets and melted into cups, packs and films, from sugar, not crude oil. At full capacity the company expects about ₹2,000 crore a year, a third more than FY26's ₹6,300 crore.
 REHOOK 1: That's the bet. The strange part is what India just did to sugar.
 BODY 2 — insight: India just banned sugar from fuel for a year (Nov 2026 – Oct 2027) to keep it at home. Sounds bad for a sugar mill. Not so fast: sugar had two roads, kitchen and fuel, and Balrampur is building a third that no fuel tender controls.
@@ -23,7 +23,7 @@ REHOOK 2: So what is the 39% really paying for?
 CLOSING: The mill pays today. The plastic starts selling in 2027.   (answers REHOOK 2 with two numbers: ₹102 Cr profit last quarter vs ₹2,400 Cr spent on a plant that sells nothing before Jan–Mar 2027)
 CTA: Send this to the friend who owns sugar stocks.
 
-Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOOK 1 (slide 4's last line) lands at ≈ 20.9 s (< 25 s ✓). REHOOK 2 (slide 6's last line) lands at ≈ 31.4 s. Slides 3–4 are the education block (editor 2026-11-17: "close the loop on education").
+Rehook timing (v4): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s) and slide 5 (the meme) is a 3.5 s read; REHOOK 1 sits at the meme's foot and lands at ≈ 21–24.5 s (< 25 s ✓). REHOOK 2 (slide 7's last line) lands at ≈ 34 s. Slides 3–4 are the education block; slide 5 is the pop-culture punchline.
 
 ## Facts (every figure on a slide, two sources each)
 | claim | value | source 1 | source 2 |
@@ -45,6 +45,10 @@ Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOO
 | **NEW · ethanol ban** | the 2026-27 ethanol tender (supply year Nov 2026 – Oct 2027) bars ethanol from sugarcane juice, sugar syrup and B-heavy molasses; grain and C-heavy molasses still allowed; tender issued 16 Oct, Food Ministry told mills 22 Oct | thewire.in "Ensure that no sugar is diverted for ethanol production" | dtnext.in "India bars sugar-based ethanol in 2026-27 tender"; theweek.in 2026-11-04 "Sugar out, grain in" |
 | why the ban | weak rains (Maharashtra, Karnataka) → lower sugar output estimates; keep sugar for the domestic market | thewire.in | dtnext.in |
 Prices: refreshed 2026-11-17. Window 17 Nov 2025 → 17 Nov 2026, 54 weekly closes, NSE and Yahoo agree on every one (studio/reels/balrampur-carousel-motion/prices.json). The 1-year move is now +39.2 % (shown +39%), not the article's "over 50%" (its 9 Nov window). Refresh again if the post goes out on a later day.
+
+## Meme slide (v4, editor 2026-11-17)
+- Format: the 2017 "ek taraf se aloo daalo, doosri taraf se sona niklega" meme; our words: "EK TARAF SE CHINI DAALO / DOOSRI TARAF SE PLASTIC NIKLEGA" (chini = sugar = the company's name).
+- Guardrails: a CC-licensed Wikimedia Commons photo of Rahul Gandhi (source + licence logged here when fetched), never a broadcast frame; a `MEME` chip so it reads as satire, never as a quote; no party symbols; no claim attributed to him.
 
 ## Left out (and why)
 - v3 (editor: slides 7–8 were AI slop): the four-line checklist and the cost revision ₹2,850 → ₹3,080 Cr are cut. One idea on the last slide: what earns vs what doesn't yet.

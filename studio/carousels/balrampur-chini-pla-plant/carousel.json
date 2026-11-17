@@ -3,11 +3,12 @@
  "title": "The Sugar Mill's Plastic Bet",
  "theme": "ember",
  "facts": "studio/carousels/balrampur-chini-pla-plant/notes.md (two sources each) · prices: studio/reels/balrampur-carousel-motion/prices.json (54 weekly closes, NSE + Yahoo)",
- "status": "BUILD IN PROGRESS: slides 1–2 built (motion from studio/reels/balrampur-carousel-motion); slides 3–7 follow the storyboard FINAL v3",
- "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 4, "BODY 2": [5, 6], "REHOOK 2": 6, "CLOSING": 7, "CTA": 7},
+ "status": "BUILD IN PROGRESS: slides 1–3 built (motion from studio/reels/balrampur-carousel-motion); slides 4–8 follow storyboard FINAL v4",
+ "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 5, "BODY 2": [6, 7], "REHOOK 2": 7, "CLOSING": 8, "CTA": 8},
  "slides": [
   {
    "type": "cover",
+   "look": "3d-crystal-macro",
    "kicker": "A SUGAR MILL · NSE: BALRAMCHIN",
    "title": "Balrampur Chini is betting ₹3,080 crore on *plastic*.",
    "sub": "Made from its own sugar.",
@@ -17,12 +18,23 @@
   },
   {
    "type": "clip",
+   "look": "syrup-chart-light",
    "src": "balrampur-carousel-motion",
    "from": 5.0,
    "to": 9.5,
    "y": 0.5,
-   "copy": ["THE MARKET NOTICED", "The stock is up +39% in a year.", "Nifty 50 fell in the same year: −2.4%", "But the plant hasn't sold one kilo yet."]
+   "copy": ["THE MARKET NOTICED", "The stock is up +39% in a year.", "Nifty 50 fell in the same year: −2.4%", "But the plant hasn't sold one kilo of plastic yet."]
+  },
+  {
+   "type": "clip",
+   "look": "crt-phosphor",
+   "wild": true,
+   "src": "balrampur-carousel-motion",
+   "from": 9.5,
+   "to": 15.0,
+   "y": 0.5,
+   "copy": ["HOW SUGAR BECOMES PLASTIC // STEP 1 OF 2", "Step 1: ferment the sugar.", "Bacteria eat the sugar and make lactic acid.", "The same acid that makes your dahi sour.", "SUGAR", "LACTIC ACID"]
   }
  ],
- "caption": "Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 39% in a year. But the plant hasn't sold a kilo yet.\n\nSwipe to learn how sugar becomes plastic (hint: the same acid that makes your dahi sour), why India just shut sugar's fuel road, and what you're really paying for today.\n\nLast quarter the mill made ₹102 crore. The plastic plant has cost ₹2,400 crore so far and sells nothing before 2027.\n\nSend this to the friend who owns sugar stocks.\n\nNot investment advice. We explain; you decide."
+ "caption": "Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 39% in a year. But the plant hasn't sold a kilo of plastic yet.\n\nSwipe to learn how sugar becomes plastic (hint: the same acid that makes your dahi sour), why India just shut sugar's fuel road, and what you're really paying for today.\n\nLast quarter the mill made ₹102 crore. The plastic plant has cost ₹2,400 crore so far and sells nothing before 2027.\n\nSend this to the friend who owns sugar stocks.\n\nNot investment advice. We explain; you decide."
 }
