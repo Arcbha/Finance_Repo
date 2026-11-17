@@ -1,0 +1,94 @@
+# Script rulebook: golden (editor, 2026-11-17)
+
+**Every script follows this: reels, carousels, Remotion and studio, first drafts and rewrites.** Source: the editor's
+"Short-Form Storytelling (Writing Guide)" (Kallaway), kept as `studio/scriptwriting/short-form-storytelling-guide.pdf`.
+Paraphrased here for our format; when this file and the PDF disagree, the PDF wins. The editor's aim: **turn ordinary market news into
+extraordinary stories.** If a beat only restates the headline, it hasn't earned its place.
+
+The reel-script skill (`.claude/skills/reel-script/SKILL.md`) keeps the house voice, the six storytelling laws, the data and
+SEBI rules. **This rulebook decides the structure.** `engine/script_check.py` gates it (section `rulebook`).
+
+## 1. The structure (in this order)
+| # | Component | Length | Job |
+|---|---|---|---|
+| 1 | **Hook** | 1–2 sentences | Name the subject and open the curiosity loop. |
+| 2 | **Lock-in** | 2–4 sentences | Raise the curiosity and make them trust that the rest is worth it. |
+| 3 | **Body 1** | 3–5 sentences | One non-obvious / contrarian insight, then the facts that prove it. |
+| 4 | **Rehook 1** | 1 sentence | Reset the attention clock: contrast + a new curiosity loop into Body 2. |
+| 5 | **Body 2** | 3–5 sentences | A second non-obvious insight, then its proof. Two hits of surprise = the follow. |
+| 6 | **Rehook 2** | 1 sentence | Required when Body 3 follows. |
+| 7 | Body 3 *(optional)* | 3–5 sentences | A third insight, only if it earns the seconds. |
+| 8 | Closing *(optional)* | 1–2 sentences | The takeaway, looping back to why they started watching (our LAST LINE). |
+| 9 | **CTA** | 1 sentence | One ask, on-topic: a value ramp, never a generic "follow for more". |
+
+Our beat markers map onto it: `[hook]` = Hook · `[context]` = Lock-in · `[price]` usually sits inside Body 1 or 2 (the
+price is proof, not a beat of its own) · `[sowhat]` = Body 2/3 + Rehooks · `[end]` = Closing + CTA.
+
+## 2. Principles (every line)
+- **Cut the fluff.** A sentence that doesn't move the story goes.
+- **As short as the story allows.** Our reels run 30–60 s and our carousels 6–8 slides. Never pad to fill.
+- **Obvious logic flow.** Each sentence either continues the last one or clearly starts a new chain. No jumping around.
+- **Tease the value early.** By the end of the lock-in, the viewer knows why they should stay.
+- **Simplest words.** Words whose meaning is already in them ("bet", "bill", "a third more"), not jargon.
+- **Clarity beats everything**, including cleverness.
+
+## 3. Hook: the four S's (write 3 hooks, keep the one that scores 4/4)
+- **Subject**: the company / thing is clear in the first sentence.
+- **Stakes**: a reason this viewer must keep watching (their money, a surprise, a risk).
+- **Simple**: the plainest words.
+- **Superclear**: punchy structure, one idea, no setup clause before the subject.
+
+## 4. Lock-in: pick ONE type and name it in the structure map
+| Type | What it does | Markets example |
+|---|---|---|
+| `proof` | tease the evidence that's coming | "₹2,400 crore is already spent." |
+| `transformation` | tease the result or emotion it leads to | "By March, this mill could be a plastic company." |
+| `contrast` | frame why this differs from the common belief | "Everyone sees a sugar stock. Look closer." |
+| `magic-box` | name a term / method they'll want to know | "It's called PLA, and it's made from sugar." |
+| `objection` | dismiss their main doubt up front | "No, the 52% isn't from sugar prices alone." |
+| `double-down` | intensify the hook's claim | "And the stock is already up 52%." |
+Exit feeling: *"I have to keep watching."*
+
+## 5. Body blocks
+Each block opens on a **frame that isn't obvious** (the contrarian take or the insight the headline missed), then proves it
+in 2–4 sentences: a figure, an example, the reason. A body block that is only a fact list is a headline, not a story.
+Aim for two blocks, so the viewer gets two hits of "huh, I didn't know that".
+
+## 6. Rehooks
+Attention runs out at about **20–25 s** even when the viewer wants the video. One rehook sentence resets the clock: contrast
+the block just finished with something stranger ("That's the easy part. The strange part is what the government just did.").
+Make the turn clean: a forced "but wait, there's more" reads as corny. In a 30–40 s reel the first rehook lands by
+**~18 s**, and always before 25 s.
+
+## 7. Closing and CTA
+- Closing is optional when a CTA runs; ours is the LAST LINE that loops to the hook (law: payoff closes the question).
+- **A CTA in every piece**, so conversion can be measured. Make it a value ramp aligned to the topic: save this, send it to
+  the friend it's about, check back on a named date. Never a buy/sell call (SEBI).
+
+## 8. Carousels (one component per slide, the swipe is the rehook)
+| Slide | Component |
+|---|---|
+| 1 cover | Hook (≤ 9 words, the four S's) |
+| 2 | Lock-in (type named) |
+| 3–4 | Body 1 (insight slide, then a proof slide) |
+| end of 4 | Rehook 1 = the slide's last line, which makes the swipe necessary |
+| 5–6 | Body 2 (and its proof) |
+| 7 | Rehook 2 → Body 3, or the save-worthy summary |
+| last | Closing line + CTA |
+
+## 9. The structure map (required, in script.md above `## Narration`; storyboards and carousels carry it too)
+```
+## Structure
+HOOK: <exact first sentence(s)>
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (<type>): <sentences>
+BODY 1 — insight: <the non-obvious frame in one line>
+REHOOK 1: <exact sentence>
+BODY 2 — insight: <the non-obvious frame in one line>
+REHOOK 2: <exact sentence>      (when BODY 3 follows)
+BODY 3 — insight: <…>           (optional)
+CLOSING: <the LAST LINE>        (optional)
+CTA: <one ask>
+```
+`script_check` fails a script with no map, a missing component, a lock-in type not in §4, a body without an `insight`, or
+a hook / rehook sentence that isn't actually in the narration.

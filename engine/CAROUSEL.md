@@ -35,6 +35,7 @@ Every slide gets the top bar (wordmark + n/N), the spine line with the progress 
 the next slide, so the swipe reads as one strip) and the footer (Swipe → on the cover).
 
 ## Copy rules (the reel rules, adapted for reading)
+- **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, summary, closing + CTA). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).
 - **Slide 1 stops the thumb**: the viewer's money in ≤ 9 words (T15 stakes-first, T26 arresting frame). Never a topic label.
 - **One idea per slide**, ≤ 38 words a slide, headings ≤ 12 words. Each slide ends on a reason to swipe: the next slide answers it (BUT / THEREFORE between slides, never "and then").
 - **Plain Indian English** (T31): clauses ≤ 10 words, no slop list (engine/script_check.py), numbers over adjectives, talk to "you".

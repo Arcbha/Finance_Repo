@@ -15,6 +15,8 @@ Checks (needs script.md, prices.json and estimated or real timings.json):
               and not a slide title (company + number + verb); no buy/sell calls (SEBI)
   story       the six storytelling laws (T20): LENS + LAST LINE in the brief; ≥ 3 but/so-type turns, no "and then";
               a jagged rhythm (one sentence ≥ 12 words, lengths vary, never 3 alike in a row); a hook that names the plot
+  rulebook    studio/SCRIPT-RULEBOOK.md (golden, editor 2026-11-17): a ## Structure map — HOOK + 4S, LOCK-IN (<type>),
+              BODY 1/2 — insight, REHOOK 1 (+2 before a BODY 3), CTA — whose hook/rehook sentences are in the narration
   reel-script .claude/skills/reel-script/SKILL.md: a CTA: line, an ## AV script table (≥ 1 row per 3 s of voice),
               75–150 spoken words, none of the banned AI-slop phrases
 """
@@ -34,6 +36,45 @@ def spoken(text):
 
 def numbers(s):
     return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s)}
+
+
+LOCKIN_TYPES = {"proof", "transformation", "contrast", "magic-box", "objection", "double-down"}
+
+
+def _norm(x):
+    return re.sub(r"[^\w%₹ ]", "", re.sub(r"\s+", " ", spoken(x).replace("*", "").lower())).strip()
+
+
+def rulebook(head, said):
+    """studio/SCRIPT-RULEBOOK.md (editor 2026-11-17, golden): the ## Structure map — hook, lock-in (named type), two body
+    blocks with their insight, rehook(s), CTA — and the hook / rehook sentences really are in what is said or shown.
+    `head` = the text holding the map; `said` = the narration (or a carousel's slide copy), flattened."""
+    out = []
+    m = re.search(r"^## Structure\s*$(.*?)(?=^## |\Z)", head, re.M | re.S)
+    if not m:
+        return ["rulebook: no `## Structure` map above ## Narration (studio/SCRIPT-RULEBOOK.md §9)"]
+    mp = m.group(1)
+    field = lambda k: (re.search(rf"^{k}\b[^:\n]*:\s*(.+)$", mp, re.M) or [None, ""])[1].strip()
+    for k in ("HOOK", "LOCK-IN", "BODY 1", "REHOOK 1", "BODY 2", "CTA"):
+        if not field(k):
+            out.append(f"rulebook: structure map has no `{k}:` line (§1 — hook, lock-in, two body blocks, a rehook, a CTA)")
+    lt = re.search(r"^LOCK-IN\s*\(([^)]+)\)", mp, re.M)
+    if field("LOCK-IN") and (not lt or lt.group(1).strip().lower() not in LOCKIN_TYPES):
+        out.append(f"rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of {', '.join(sorted(LOCKIN_TYPES))} (§4)")
+    for k in ("BODY 1", "BODY 2", "BODY 3"):
+        line = re.search(rf"^{k}\b(.*)$", mp, re.M)
+        if line and "insight" not in line.group(1).lower():
+            out.append(f"rulebook: `{k}` needs its non-obvious frame — `{k} — insight: …` (§5)")
+    if re.search(r"^BODY 3\b", mp, re.M) and not field("REHOOK 2"):
+        out.append("rulebook: BODY 3 needs a `REHOOK 2:` before it (§1)")
+    if not re.search(r"^4S:.*subject.*stakes.*simple.*superclear", mp, re.M | re.I):
+        out.append("rulebook: a `4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓` line for the hook (§3)")
+    s = _norm(said)
+    for k in ("HOOK", "REHOOK 1", "REHOOK 2"):
+        v = _norm(field(k).strip('"“”'))
+        if v and v not in s:
+            out.append(f"rulebook: the `{k}` sentence isn't in the narration word for word: “{field(k)[:60]}”")
+    return out
 
 
 def check(slug):
@@ -151,6 +192,7 @@ def check(slug):
         fails.append(f"story: average sentence {sum(lens) / len(lens):.1f} words — reads choppy; talk in full sentences (≥ 8 on average, law 7)")
     if re.search(r"wait till you see|wait until you see|you won't believe|you're never going to believe|watch this|guess what", (sents[0] if sents else "").lower()):
         fails.append("story: the hook is opaque — name the plot in line one (law 6)")
+    fails += rulebook(head, flat)
     unbacked = sorted(n for n in numbers(spoken(BREAK.sub(" ", narr))) if n not in backed)
     if unbacked:
         fails.append(f"numbers: said but not backed by prices.json or notes.md: {', '.join(unbacked)}")

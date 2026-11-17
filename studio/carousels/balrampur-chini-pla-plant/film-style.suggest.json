@@ -1,0 +1,129 @@
+{
+ "slug": "carousel:balrampur-chini-pla-plant",
+ "date": "2026-11-17",
+ "story": [
+  "trade-geo",
+  "commodity",
+  "policy",
+  "how-it-works"
+ ],
+ "sector": [
+  "agri",
+  "energy"
+ ],
+ "section": "S3",
+ "top": [
+  {
+   "style": "satellite-briefing",
+   "score": 16.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/trade-geo",
+    "sector agri/energy"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "map-explainer",
+   "score": 14.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/trade-geo",
+    "sector energy"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "watercolor",
+   "score": 13.25,
+   "name": "Watercolor Brush",
+   "category": "Painting & Illustration",
+   "sections": [
+    "S3"
+   ],
+   "prior": 1,
+   "why": [
+    "story commodity/trade-geo",
+    "sector agri/energy"
+   ],
+   "idea": "follow a commodity across the land in one painted move (monsoon → sugar → ethanol)",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "circuit-board",
+   "score": 12.75,
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity/how-it-works",
+    "sector energy"
+   ],
+   "idea": "rivers become copper traces — power from plant to plug",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 2
+  },
+  {
+   "style": "ipad-sketch",
+   "score": 12.75,
+   "name": "Tablet Sketch Explainer",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity/how-it-works",
+    "sector agri"
+   ],
+   "idea": "tablet sketch follows a product back to its source",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  }
+ ],
+ "wildcard": {
+  "style": "iso-infographic",
+  "score": 11.25,
+  "name": "Isometric Infographic",
+  "category": "Line Diagrams",
+  "sections": [
+   "S3"
+  ],
+  "prior": 3,
+  "why": [
+   "story how-it-works",
+   "sector agri"
+  ],
+  "idea": "one isometric world from raw material to your hands — supply chains, business model",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 1
+ },
+ "resting": {}
+}
