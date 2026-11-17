@@ -16,7 +16,7 @@ CTA: Save this, and check back when the plant starts selling in 2027.
 HOOK: Balrampur Chini is betting ₹3,080 crore on plastic.
 4S: subject ✓ (the name, first words) · stakes ✓ (a sugar company's biggest bet, on something it has never sold) · simple ✓ (betting, plastic) · superclear ✓ (one clause, 7 words)
 LOCK-IN (double-down): The stock is up 52% in a year. The Nifty 50 fell in the same year. But the plant hasn't sold one kilo yet.
-BODY 1 — insight: it isn't a new business. It's the same sugar, sold as plastic (sugar → lactic acid → PLA pellets), and at full capacity the company expects about ₹2,000 crore a year, a third more than FY26's ₹6,300 crore.
+BODY 1 — insight: it isn't a new business, it's the same sugar made into plastic, and the viewer learns how in two steps. Step 1: bacteria ferment the sugar into lactic acid, the same acid that makes your dahi sour. Step 2: the acid is linked into long chains (that is the plastic), cut into pellets and melted into cups, packs and films, from sugar, not crude oil. At full capacity the company expects about ₹2,000 crore a year, a third more than FY26's ₹6,300 crore.
 REHOOK 1: That's the bet. The strange part is what India just did to sugar.
 BODY 2 — insight: India just banned sugar from fuel for a year (Nov 2026 – Oct 2027) to keep it at home. Sounds bad for a sugar mill. Not so fast: sugar had two roads, kitchen and fuel, and Balrampur is building a third that no fuel tender controls.
 REHOOK 2: So what is the 52% really paying for?
@@ -24,7 +24,7 @@ BODY 3 — insight: you pay today for sales that start in early 2027. ₹2,400 c
 CLOSING: Today you own a sugar mill. The plastic is still a bet.
 CTA: Save this, and check back when the plant starts selling in 2027.
 
-Rehook timing: slides 1–3 are video (5 + 5 + 6 s) and slide 4 is a 4.5 s read, so REHOOK 1 (slide 4's last line) lands at ≈ 19 s (< 25 s ✓). REHOOK 2 (slide 6's last line) lands at ≈ 31 s.
+Rehook timing (FINAL v2): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s), so REHOOK 1 (slide 4's last line) lands at ≈ 20.9 s (< 25 s ✓). REHOOK 2 (slide 6's last line) lands at ≈ 31.4 s. Slides 3–4 are the education block (editor 2026-11-17: "close the loop on education").
 
 ## Facts (every figure on a slide, two sources each)
 | claim | value | source 1 | source 2 |
@@ -40,6 +40,8 @@ Rehook timing: slides 1–3 are video (5 + 5 + 6 s) and slide 4 is a 4.5 s read,
 | a third more | 2,000 / 6,300 = 31.7 % | computed | — |
 | starts selling | commercial operations expected Q4 FY27 = Jan–Mar 2027 | investywise.com Q2 FY27 release | arthneeti.com 2026-11-04 |
 | **NEW · PLA chain** | plant sugar → fermented to lactic acid → lactide → polymerised into PLA; used in packaging, cups, films | twi-global.com "What is PLA" | chemengonline.com "Producing polylactic acid from corn" |
+| **NEW · lactic acid = the acid in curd** | lactic acid bacteria turn sugar (in milk: lactose) into lactic acid, which sours and thickens curd / yogurt | microbewiki.kenyon.edu "The Role of Bacteria in the Health Potential of Yogurt" | simple.wikipedia.org "Lactic acid fermentation" |
+| **NEW · PLA vs oil-based plastic** | PLA is a bioplastic from renewable plant sugar/starch, unlike conventional petroleum-based plastics | twi-global.com "What is PLA" | chemengonline.com "Producing polylactic acid from corn" |
 | **NEW · ethanol ban** | the 2026-27 ethanol tender (supply year Nov 2026 – Oct 2027) bars ethanol from sugarcane juice, sugar syrup and B-heavy molasses; grain and C-heavy molasses still allowed; tender issued 16 Oct, Food Ministry told mills 22 Oct | thewire.in "Ensure that no sugar is diverted for ethanol production" | dtnext.in "India bars sugar-based ethanol in 2026-27 tender"; theweek.in 2026-11-04 "Sugar out, grain in" |
 | why the ban | weak rains (Maharashtra, Karnataka) → lower sugar output estimates; keep sugar for the domestic market | thewire.in | dtnext.in |
 Prices: window ends 9 Nov 2026 (the article's date). **Before any render, refresh the last close to the latest session on NSE + Yahoo** and re-compute; the slide then says the new window.
