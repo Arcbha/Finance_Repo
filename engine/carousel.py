@@ -26,6 +26,7 @@ TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
+WILD_REG = ROOT / "studio/carousels/wild-looks.json"      # look → the carousel that owns it (a wild look is used once, ever)
 LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38}
 
 
@@ -465,6 +466,21 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Script rulebook", not rb, "; ".join(rb) or "hook · lock-in · bodies · rehook · CTA mapped", "studio/SCRIPT-RULEBOOK.md structure")
     except Exception as e:  # noqa: BLE001
         check("Script rulebook", False, f"check failed: {e}", "studio/SCRIPT-RULEBOOK.md structure")
+    # visual rotation inside a post (editor 2026-11-17): no two neighbouring slides share a look, and every post has one
+    # WILD slide in a look no other post has used (studio/carousels/wild-looks.json)
+    looks = [s.get("look") for s in slides]
+    if any(looks):
+        miss = [str(i) for i, l in enumerate(looks, 1) if not l]
+        rep = [f"{i}–{i + 1} '{a}'" for i, (a, b) in enumerate(zip(looks, looks[1:]), 1) if a and a == b]
+        check("Look rotation", not miss and not rep, "; ".join(([f"no look on slide {', '.join(miss)}"] if miss else []) + ([f"repeated on {', '.join(rep)}"] if rep else [])) or
+              " → ".join(looks), "every slide declares `look`; neighbours never share one")
+        reg = json.loads(WILD_REG.read_text()) if WILD_REG.exists() else {}
+        wild = [s.get("look") for s in slides if s.get("wild")]
+        taken = [f"'{w}' (used by {reg[w]})" for w in wild if w in reg and reg[w] != slug]
+        check("Wild slide", bool(wild) and not taken, ("none declared" if not wild else "; ".join(taken)) or ", ".join(wild) + " (new to every post)",
+              "≥ 1 `wild: true` slide in a look no other post used")
+    else:
+        check("Look rotation", False, "no `look` on any slide", "every slide declares `look`; neighbours never share one")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
     small = []
@@ -545,6 +561,12 @@ def main():
         txt, ok = audit(a.slug, d, spec, slides, theme, meas)
         print(txt.rstrip())
         if not a.audit:
+            reg = json.loads(WILD_REG.read_text()) if WILD_REG.exists() else {}
+            for s in slides:
+                if s.get("wild") and s.get("look") and s["look"] not in reg:
+                    reg[s["look"]] = a.slug
+            if reg:
+                WILD_REG.write_text(json.dumps(dict(sorted(reg.items())), indent=1, ensure_ascii=False) + "\n")
             print(f"✓ {len(files)} slides → {out.relative_to(ROOT)}/ · contact.jpg")
             if not a.no_preview:
                 preview(a.slug, d, spec, files, ok)

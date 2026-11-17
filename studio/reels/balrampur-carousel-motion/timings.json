@@ -2,8 +2,8 @@
  "source": "silent",
  "note": "No voice: the clock of the on-screen words (carousel motion slides). Anchors use t: times.",
  "voiceOffset": 0,
- "voiceEnd": 9.5,
- "duration": 9.5,
+ "voiceEnd": 15.0,
+ "duration": 15.0,
  "beats": [
   {
    "id": "slide1",
@@ -14,6 +14,11 @@
    "id": "slide2",
    "start": 5.0,
    "end": 9.5
+  },
+  {
+   "id": "slide3",
+   "start": 9.5,
+   "end": 15.0
   }
  ],
  "clauses": [],
@@ -141,49 +146,187 @@
   {
    "text": "But",
    "start": 8.4,
-   "end": 8.55,
+   "end": 8.5,
    "clause": 0
   },
   {
    "text": "the",
-   "start": 8.55,
-   "end": 8.65,
+   "start": 8.5,
+   "end": 8.6,
    "clause": 0
   },
   {
    "text": "plant",
-   "start": 8.65,
-   "end": 8.85,
+   "start": 8.6,
+   "end": 8.75,
    "clause": 0
   },
   {
    "text": "hasn't",
-   "start": 8.85,
-   "end": 9.0,
+   "start": 8.75,
+   "end": 8.9,
    "clause": 0
   },
   {
    "text": "sold",
+   "start": 8.9,
+   "end": 9.0,
+   "clause": 0
+  },
+  {
+   "text": "one",
    "start": 9.0,
    "end": 9.1,
    "clause": 0
   },
   {
-   "text": "one",
+   "text": "kilo",
    "start": 9.1,
    "end": 9.2,
    "clause": 0
   },
   {
-   "text": "kilo",
+   "text": "of",
    "start": 9.2,
-   "end": 9.35,
+   "end": 9.25,
+   "clause": 0
+  },
+  {
+   "text": "plastic",
+   "start": 9.25,
+   "end": 9.4,
    "clause": 0
   },
   {
    "text": "yet",
-   "start": 9.35,
+   "start": 9.4,
    "end": 9.5,
+   "clause": 0
+  },
+  {
+   "text": "Step",
+   "start": 9.8,
+   "end": 10.0,
+   "clause": 0
+  },
+  {
+   "text": "1",
+   "start": 10.0,
+   "end": 10.1,
+   "clause": 0
+  },
+  {
+   "text": "ferment",
+   "start": 10.1,
+   "end": 10.4,
+   "clause": 0
+  },
+  {
+   "text": "the",
+   "start": 10.4,
+   "end": 10.5,
+   "clause": 0
+  },
+  {
+   "text": "sugar",
+   "start": 10.5,
+   "end": 10.8,
+   "clause": 0
+  },
+  {
+   "text": "Bacteria",
+   "start": 10.9,
+   "end": 11.2,
+   "clause": 0
+  },
+  {
+   "text": "eat",
+   "start": 11.2,
+   "end": 11.3,
+   "clause": 0
+  },
+  {
+   "text": "the",
+   "start": 11.3,
+   "end": 11.4,
+   "clause": 0
+  },
+  {
+   "text": "sugar",
+   "start": 11.4,
+   "end": 11.6,
+   "clause": 0
+  },
+  {
+   "text": "and",
+   "start": 11.6,
+   "end": 11.7,
+   "clause": 0
+  },
+  {
+   "text": "make",
+   "start": 11.7,
+   "end": 11.8,
+   "clause": 0
+  },
+  {
+   "text": "lactic",
+   "start": 11.8,
+   "end": 12.0,
+   "clause": 0
+  },
+  {
+   "text": "acid",
+   "start": 12.0,
+   "end": 12.2,
+   "clause": 0
+  },
+  {
+   "text": "The",
+   "start": 12.6,
+   "end": 12.7,
+   "clause": 0
+  },
+  {
+   "text": "same",
+   "start": 12.7,
+   "end": 12.8,
+   "clause": 0
+  },
+  {
+   "text": "acid",
+   "start": 12.8,
+   "end": 12.95,
+   "clause": 0
+  },
+  {
+   "text": "that",
+   "start": 12.95,
+   "end": 13.05,
+   "clause": 0
+  },
+  {
+   "text": "makes",
+   "start": 13.05,
+   "end": 13.2,
+   "clause": 0
+  },
+  {
+   "text": "your",
+   "start": 13.2,
+   "end": 13.3,
+   "clause": 0
+  },
+  {
+   "text": "dahi",
+   "start": 13.3,
+   "end": 13.45,
+   "clause": 0
+  },
+  {
+   "text": "sour",
+   "start": 13.45,
+   "end": 13.6,
    "clause": 0
   }
  ]

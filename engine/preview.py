@@ -24,6 +24,16 @@ def first(path, pat, default=""):
 
 def make(slug, src=None):
     reel = ROOT / "studio/reels" / slug
+    comp = (json.loads((reel / "shotlist.json").read_text()) if (reel / "shotlist.json").exists() else {}).get("companionOf")
+    if comp:                                           # a carousel's motion source is not a reel: it shows in the Studio tab as
+        idx_p = OUT / "index.json"                     # the carousel post (engine/carousel.py preview), never under Reels
+        if idx_p.exists():
+            idx = json.loads(idx_p.read_text()); idx["reels"] = [e for e in idx["reels"] if e["slug"] != slug]
+            idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+        for f in (OUT / f"{slug}.mp4", OUT / f"{slug}.jpg"):
+            f.unlink(missing_ok=True)
+        print(f"· {slug} is the motion source of {comp}: no reel preview (run engine/carousel.py for the post)")
+        return
     section = src is not None                          # a partial render (render.py --until): the Studio tab marks it
     src = Path(src) if src else reel / "renders" / f"{slug}.mp4"
     if not src.exists():

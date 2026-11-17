@@ -1,6 +1,6 @@
-FAIL — 3 gate(s)
-carousel balrampur-chini-pla-plant · 2 slides · theme ember · 2026-11-17 18:45 UTC
-✗ Slide count · 2 · want 3–10
+FAIL — 2 gate(s)
+carousel balrampur-chini-pla-plant · 3 slides · theme ember · 2026-11-17 19:04 UTC
+✓ Slide count · 3 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✗ Closes on the end card · clip · want end
 ✓ Cover headline · 8 words · want ≤ 9
@@ -13,5 +13,7 @@ carousel balrampur-chini-pla-plant · 2 slides · theme ember · 2026-11-17 18:4
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (Mint, Pranati Deva, livemint, livemint.com absent) · want never named or shown (T36)
 ✗ Script rulebook · rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “That's the bet. The strange part is what India just did to s”; rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “So what is the 39% really paying for?” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Look rotation · 3d-crystal-macro → syrup-chart-light → crt-phosphor · want every slide declares `look`; neighbours never share one
+✓ Wild slide · crt-phosphor (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
