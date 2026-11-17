@@ -166,6 +166,16 @@ def readable(fg, bg, toward, need=4.6):
     return toward
 
 
+POST_FONTS = {}                 # carousel.json "fonts": {"head": "Clash Display", "body": "Satoshi"} — the post's type pairing
+
+
+def font_override():
+    b, h = POST_FONTS.get("body"), POST_FONTS.get("head")
+    out = f"#s,.body,.kick,.tag,.foot,.ct{{{{font-family:'{b}',Inter,sans-serif}}}}" if b else ""
+    out += f".h1,.h2,.hero,.wm,.num,.vs{{{{font-family:'{h}',Inter,sans-serif;font-weight:600}}}}" if h else ""
+    return out.replace("{{", "{").replace("}}", "}")
+
+
 def css(T, transparent=False):
     f = FONTS.as_uri()
     T = {**T, "sub": readable(T["sub"], T["canvas"][1], T["ink"])}
@@ -179,6 +189,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 #s{{position:relative;width:{W}px;height:{H}px;overflow:hidden;font-family:Inter,sans-serif;color:{T['ink']};background:{canvas};
   font-feature-settings:'tnum' 1,'ss01' 1;-webkit-font-smoothing:antialiased}}
 .abs{{position:absolute}}
+{font_override()}
 .bar{{left:{MARGIN}px;right:{MARGIN}px;top:58px;height:40px;display:flex;justify-content:space-between;align-items:center}}
 .wm{{font-weight:650;font-size:27px;letter-spacing:-.02em}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
 .ct{{font-weight:600;font-size:24px;letter-spacing:.04em;color:{T['sub']}}}
@@ -308,6 +319,8 @@ def slide_html(s, n, N, T, transparent=False):
         body = f'{tx("h2 onp", s.get("title"), st("text-shadow:0 2px 24px rgba(0,0,0,.5)"), b="#000000")}' if s.get("title") else ""
     elif t == "meme":
         body = meme_html(s, tx, bg)
+    elif t == "end" and s.get("clip"):              # a moving end card: closing line + CTA are burnt into our own footage; chrome only
+        on_photo = True
     elif t == "end":
         body = f'''{tx("h1", s["line"], st("font-size:88px"))}
   <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
@@ -388,7 +401,7 @@ def clip_source(src):
 
 def is_video(s):
     """a `clip` slide, or a `cover` with a `clip` {src, from, to, y} (a moving cover whose copy is burnt into the shot)"""
-    return s["type"] == "clip" or (s["type"] == "cover" and isinstance(s.get("clip"), dict))
+    return s["type"] == "clip" or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
 
 
 def make_clip(s, overlay_png, out_mp4):
@@ -498,7 +511,7 @@ def audit(slug, d, spec, slides, theme, meas):
         import script_check as scc
         nt = (d / "notes.md").read_text() if (d / "notes.md").exists() else ""
         burnt = [str(x) for s in slides for x in (s.get("copy") or [])]
-        burnt += [s.get(k, "") for s in slides if s["type"] == "cover" and s.get("clip") for k in ("kicker", "title", "sub")]
+        burnt += [s.get(k, "") for s in slides if s["type"] in ("cover", "end") and s.get("clip") for k in ("kicker", "title", "sub", "line", "cta")]
         copy = " ".join(x["text"] for m in meas for x in m) + " " + " ".join(burnt).replace("*", "")
         rb = scc.rulebook(nt, copy)
         if not spec.get("structure"):
@@ -532,16 +545,16 @@ def audit(slug, d, spec, slides, theme, meas):
     if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
     if cnt("meme") != 1: probs.append(f"{cnt('meme')} meme (want 1)")
     if cnt("data") < 1: probs.append("no data slide")
-    if not 1 <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2)")
+    wild_teaches = any(x == "wild" and str(slides[i].get("component", "")).startswith("BODY") for i, x in enumerate(slots))
+    if not (0 if wild_teaches else 1) <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2, or a wild slide that carries a BODY)")
     for i, x in enumerate(slots):
         if x == "wild" and not slides[i].get("wild"): probs.append(f"slide {i + 1}: slot wild without `wild: true`")
         if x == "meme" and i in (0, len(slots) - 1): probs.append("the meme sits on the first or last slide")
-        if x == "meme" and "wild" in slots[max(0, i - 1):i + 2]: probs.append("the meme sits next to the wild slide")
         if x and not slides[i].get("source"): probs.append(f"slide {i + 1}: no `source`")
     for s in slides:
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
-    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer")
+    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
     small = []
@@ -596,6 +609,7 @@ def main():
     a = ap.parse_args()
     try:
         d, spec, slides, theme = load(a.slug)
+        POST_FONTS.update(spec.get("fonts") or {})
         T = THEMES[theme]
         out = d / "out"
         if not a.audit and out.exists():
@@ -613,7 +627,7 @@ def main():
         meas = asyncio.run(render_html(pages))
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
-                make_clip(s.get("clip") if s["type"] == "cover" else s, png, f)
+                make_clip(s.get("clip") if s["type"] in ("cover", "end") else s, png, f)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:

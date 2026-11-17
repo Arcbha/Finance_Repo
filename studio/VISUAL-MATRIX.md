@@ -13,7 +13,7 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | `wild` | The editor's unique visual asset or style reference, fused into a look never seen (CRT dot-matrix × pink phosphor). Crazy, unique to this post. | from the editor (`studio/editor-assets/<post>/`) or proposed by Claude from the reference library when none is given; built by Claude | **exactly 1**, where attention dips (≈ slide 3) | `studio/carousels/wild-looks.json`: a look is used once, ever |
 | `meme` | Pop culture in its native format and font, with our story's words. Everything allowed. | suggested by Claude from `studio/memes/` (the editor grows the library), copy by the storyteller | **exactly 1**, usually REHOOK 1 | `studio/memes/used.json`: a format rests 6 posts |
 | `data` | The numbers as an infographic in a NEW material each post (grains, syrup, crates…): price, results, size of the bet. | Claude | **≥ 1** (the price slide is mandatory for a listed company) | the data medium is logged in carousel.json `source` (`data:<medium>`); a medium rests 3 posts |
-| `explainer` | An animation from the Claude style library (Lemo-Opuscar: instruction manual, circuit board…) that teaches the mechanism. | the film-style skill (`engine/film_style.py`) | **1–2**, different styles and categories | `studio/ledger/film-style.json`: a style rests 12, a category 3 |
+| `explainer` | An animation from the Claude style library (Lemo-Opuscar: instruction manual, circuit board…) that teaches the mechanism. | the film-style skill (`engine/film_style.py`) | **1–2**, different styles and categories, **or 0 when the wild slide carries the lesson** (its `component` is a BODY) | `studio/ledger/film-style.json`: a style rests 12, a category 3 |
 | `proof` | A real document or real-world asset, typeset by us (a tender sheet, a filing table, a product): evidence, not decoration. | Claude, from the two-source facts | 0–2 | — |
 
 ## 2. Default mapping onto the rulebook
@@ -26,7 +26,7 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | BODY 2 | `proof` (insight) + `explainer` (proof) | `data`, `wild` |
 | REHOOK 2 | the last line of BODY 2's slide | — |
 | CLOSING + CTA | `signature-return` | `data` |
-The balrampur-chini-pla-plant carousel (storyboard v4) is the worked example: signature · data · wild · explainer · meme · proof · explainer · signature-return.
+The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: signature · data · proof · wild (the lesson) · meme · signature-return (end card).
 
 ## 3. Mix rules (audit "Slot mix")
 - Every slide declares `slot`, the rulebook `component` it carries, `look` and `source` in carousel.json.
@@ -34,7 +34,10 @@ The balrampur-chini-pla-plant carousel (storyboard v4) is the worked example: si
 - Counts: exactly 1 `signature` (slide 1), exactly 1 `wild` (and it is the slide with `"wild": true`), exactly 1 `meme`,
   ≥ 1 `data`, 1–2 `explainer` with different film styles.
 - Neighbours never share a `look` (audit "Look rotation"); every swipe changes at least two of ground, medium and scale.
-- The `meme` never sits on slide 1 or the last slide; the `wild` never sits next to the `meme` (two loud slides in a row cancel out).
+- The `meme` never sits on slide 1 or the last slide.
+- **One lesson, one look** (editor 2026-11-17: "step one is coming very nicely but step 2 looks totally different"): the steps of one
+  explanation stay in one look (one slide, or a continuous sequence); never switch styles mid-lesson.
+- **Order (editor 2026-11-17):** after the explainer and the meme comes the close + CTA; nothing new after the meme.
 
 ## 4. The planning step (before any build)
 `/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:

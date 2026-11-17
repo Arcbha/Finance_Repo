@@ -13,17 +13,18 @@ AUDIENCE: a 30-year-old in Lucknow who buys midcaps on his phone and saw "sugar 
 CTA: Send this to the friend who owns sugar stocks.
 
 ## Structure
+(v5, editor 2026-11-17: "after the explainer and meme bring the CTA and close"; the ban reworded so it's understandable; the two steps in one look)
 HOOK: Balrampur Chini is betting ₹3,080 crore on plastic.
 4S: subject ✓ (the name, first words) · stakes ✓ (a sugar company's biggest bet, on something it has never sold) · simple ✓ (betting, plastic) · superclear ✓ (one clause, 7 words)
 LOCK-IN (double-down): The stock is up 39% in a year. The Nifty 50 fell in the same year. But the plant hasn't sold one kilo of plastic yet.
-BODY 1 — insight: it isn't a new business, it's the same sugar made into plastic, and the viewer learns how in two steps. Step 1: bacteria ferment the sugar into lactic acid, the same acid that makes your dahi sour. Step 2: the acid is linked into long chains (that is the plastic), cut into pellets and melted into cups, packs and films, from sugar, not crude oil. At full capacity the company expects about ₹2,000 crore a year, a third more than FY26's ₹6,300 crore.
-REHOOK 1: That's the bet. The strange part is what India just did to sugar.
-BODY 2 — insight: India just banned sugar from fuel for a year (Nov 2026 – Oct 2027) to keep it at home. Sounds bad for a sugar mill. Not so fast: sugar had two roads, kitchen and fuel, and Balrampur is building a third that no fuel tender controls.
+BODY 1 — insight: sugar is banned from ethanol this year (ethanol = the fuel blended into your petrol; no ethanol from sugar till Oct 2027). Sounds bad for a sugar mill, but Balrampur has another road for its sugar: plastic.
+REHOOK 1: Sounds bad for a sugar mill? Not if it makes plastic.
+BODY 2 — insight: it isn't a new business, it's the same sugar made into plastic, in two steps. Step 1: bacteria ferment the sugar into lactic acid (the acid that makes your dahi sour). Step 2: link the acid into long chains (that's plastic), cut into pellets. At full capacity the company expects about ₹2,000 crore a year, a third more than FY26's ₹6,300 crore.
 REHOOK 2: So what is the 39% really paying for?
 CLOSING: The mill pays today. The plastic starts selling in 2027.   (answers REHOOK 2 with two numbers: ₹102 Cr profit last quarter vs ₹2,400 Cr spent on a plant that sells nothing before Jan–Mar 2027)
 CTA: Send this to the friend who owns sugar stocks.
 
-Rehook timing (v4): slides 1–4 are video (5 + 4.5 + 5.5 + 6 s) and slide 5 (the meme) is a 3.5 s read; REHOOK 1 sits at the meme's foot and lands at ≈ 21–24.5 s (< 25 s ✓). REHOOK 2 (slide 7's last line) lands at ≈ 34 s. Slides 3–4 are the education block; slide 5 is the pop-culture punchline.
+Pacing (v5, ≈ 33.5 s): 1 hook 5.0 · 2 lock-in 4.5 · 3 the ban 5.0 (REHOOK 1 at ≈ 13.5 s, < 25 s ✓) · 4 how it's made 7.5 · 5 meme ≈ 3.5 read (REHOOK 2 at ≈ 25.5 s) · 6 close + CTA 8.0 (last 1.5 s a read hold).
 
 ## Facts (every figure on a slide, two sources each)
 | claim | value | source 1 | source 2 |

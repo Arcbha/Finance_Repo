@@ -1,7 +1,7 @@
 {
  "slug": "balrampur-carousel-motion",
- "duration": 26.0,
- "voiceEnd": 25.2,
+ "duration": 30.0,
+ "voiceEnd": 29.95,
  "timingsSource": "silent",
  "brand": {
   "wordmark": [
@@ -86,13 +86,14 @@
  "localShots": [
   "CrtPhosphor",
   "CrystalPellet",
-  "ManualSheet",
+  "HeapAnswer",
   "SyrupLine",
   "TenderStamp"
  ],
  "localFiles": [
   "CrtPhosphor",
   "CrystalPellet",
+  "HeapAnswer",
   "ManualSheet",
   "SyrupLine",
   "TenderStamp"
@@ -119,14 +120,19 @@
    "what": "a real photo as an amber CRT dot-matrix; pink phosphor line-bundles (bacteria) turn the sugar dots pink (lactic acid): the carousel's wild slide"
   },
   {
-   "id": "manual-parts-count",
-   "kind": "shot",
-   "what": "the worth shown as the instruction manual's parts count: one amber crate ≈ ₹2,000 Cr vs three FY26 crates"
-  },
-  {
    "id": "tender-rubber-stamp",
    "kind": "shot",
    "what": "our own typeset tender sheet, the sugar rows struck by a red rubber stamp"
+  },
+  {
+   "id": "crt-chain-readout",
+   "kind": "shot",
+   "what": "on the CRT, pink acid dots fly into linked bead chains, snap into pellets and become a dot-matrix sales readout"
+  },
+  {
+   "id": "heap-split-light",
+   "kind": "shot",
+   "what": "the slide-1 heap returns: the sugar half warms amber (the mill earns), the pellet half stays cold (the plant hasn't sold)"
   }
  ],
  "signature": null,
@@ -634,87 +640,18 @@
    }
   },
   {
-   "type": "CrtPhosphor",
-   "in": null,
-   "props": {
-    "kicker": "HOW SUGAR BECOMES PLASTIC // STEP 1 OF 2",
-    "photo": "assets/photo-sugarpour.jpg",
-    "crop": [
-     850,
-     230,
-     1203,
-     722
-    ],
-    "subs": [
-     "Bacteria eat the sugar and make lactic acid.",
-     "The same acid that makes your dahi sour."
-    ],
-    "sugarTag": "SUGAR ▾",
-    "acidTag": "LACTIC ACID ▾"
-   },
-   "at": {
-    "in": 9.5,
-    "dots": 9.85,
-    "bugs": 10.8,
-    "sub1": 10.9,
-    "acid": 12.5,
-    "sub2": 12.6,
-    "roll": 13.9
-   }
-  },
-  {
-   "type": "ManualSheet",
-   "in": null,
-   "props": {
-    "kicker": "HOW SUGAR BECOMES PLASTIC // STEP 2 OF 2",
-    "subs": [
-     "Join the acid into long chains, then cut pellets.",
-     "Melt them into cups, packs and films."
-    ],
-    "revenue": {
-     "value": 2000,
-     "unit": "₹ crore a year",
-     "display": "₹2,000 Cr",
-     "basis": "company's expected annual revenue at full capacity (a projection, not sales)",
-     "sources": [
-      "multibagg.ai 2026-11-05 (projected full-capacity revenue about Rs 2,000 crore)",
-      "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
-     ]
-    },
-    "fy26": {
-     "value": 6300,
-     "unit": "₹ crore",
-     "display": "₹6,300 Cr",
-     "basis": "FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr), said as 'about ₹6,300 crore'",
-     "sources": [
-      "freepressjournal.in 2026-05-17 PTI (total revenue around Rs 6,300 crore in FY26)",
-      "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
-     ]
-    },
-    "estTag": "company's estimate"
-   },
-   "at": {
-    "in": 15.0,
-    "react": 15.35,
-    "zoom": 15.9,
-    "pellets": 17.0,
-    "products": 17.9,
-    "crates": 19.2
-   }
-  },
-  {
    "type": "TenderStamp",
    "in": null,
    "props": {
     "kicker": "THE TWIST",
     "head": [
-     "India just banned",
-     "sugar from fuel",
-     "for a year."
+     "Sugar is banned",
+     "from ethanol",
+     "this year."
     ],
-    "accent": "fuel",
+    "accent": "ethanol",
     "sheetTitle": "ETHANOL SUPPLY YEAR 2026–27",
-    "sheetSub": "FEEDSTOCK RULES (TENDER, OCT 2026)",
+    "sheetSub": "ETHANOL: THE FUEL BLENDED INTO YOUR PETROL",
     "rows": [
      {
       "name": "Maize",
@@ -743,16 +680,134 @@
     ],
     "stamp": "NOT ALLOWED",
     "band": "NOV 2026 – OCT 2027",
-    "note": "Sugar is short this year, so it stays home.",
-    "last": "Sounds bad for a sugar mill? Not so fast."
+    "note": "No ethanol from sugar till Oct 2027.",
+    "last": "Sounds bad for a sugar mill? Not if it makes plastic."
    },
    "at": {
-    "in": 21.0,
-    "sheet": 21.45,
-    "stamp": 22.4,
-    "band": 23.0,
-    "note": 23.5,
-    "last": 24.1
+    "in": 9.5,
+    "sheet": 9.95,
+    "stamp": 10.9,
+    "band": 11.5,
+    "note": 12.0,
+    "last": 12.6
+   }
+  },
+  {
+   "type": "CrtPhosphor",
+   "in": null,
+   "props": {
+    "kicker": "HOW SUGAR BECOMES PLASTIC",
+    "photo": "assets/photo-sugarpour.jpg",
+    "crop": [
+     850,
+     230,
+     1203,
+     722
+    ],
+    "subs": [
+     "Bacteria eat the sugar and make lactic acid.",
+     "The same acid that makes your dahi sour.",
+     "Link the acid into long chains. That's plastic.",
+     "Up to a third more sales, the company says."
+    ],
+    "sugarTag": "SUGAR ▾",
+    "acidTag": "LACTIC ACID ▾",
+    "head1": [
+     "Step 1: ferment",
+     "the sugar."
+    ],
+    "head2": [
+     "Step 2: link it",
+     "into plastic."
+    ],
+    "fy26": {
+     "value": 6300,
+     "unit": "₹ crore",
+     "display": "₹6,300 Cr",
+     "basis": "FY26 total income ₹6,307.95 Cr (revenue from operations ₹6,271.15 Cr), said as 'about ₹6,300 crore'",
+     "sources": [
+      "freepressjournal.in 2026-05-17 PTI (total revenue around Rs 6,300 crore in FY26)",
+      "filingreader.com 2026-05-16 / investywise.com FY26 results (total income ₹6,307.95 Cr; revenue from ops ₹6,271.15 Cr)"
+     ]
+    },
+    "revenue": {
+     "value": 2000,
+     "unit": "₹ crore a year",
+     "display": "₹2,000 Cr",
+     "basis": "company's expected annual revenue at full capacity (a projection, not sales)",
+     "sources": [
+      "multibagg.ai 2026-11-05 (projected full-capacity revenue about Rs 2,000 crore)",
+      "freepressjournal.in 2026-05-17 PTI (around Rs 2,000 crore annually at full capacity)"
+     ]
+    },
+    "estTag": "company's estimate"
+   },
+   "at": {
+    "in": 14.5,
+    "dots": 14.85,
+    "bugs": 15.6,
+    "sub1": 15.7,
+    "acid": 16.9,
+    "sub2": 17.0,
+    "step2": 18.1,
+    "chain": 18.3,
+    "pellets": 19.3,
+    "worth": 19.95,
+    "roll": 21.2
+   }
+  },
+  {
+   "type": "HeapAnswer",
+   "in": null,
+   "props": {
+    "kicker": "WHAT THE 39% BUYS",
+    "millTag": "THE MILL",
+    "millFig": {
+     "value": 102.3,
+     "unit": "₹ crore",
+     "display": "₹102 Cr",
+     "basis": "consolidated profit after tax, Jul–Sep 2026 (Q2 FY27), vs ₹53.9 Cr a year earlier",
+     "sources": [
+      "theweek.in (PTI) 2026-11-04 'Balrampur Chini Mills Q2 net profit nearly doubles to Rs 102 cr'",
+      "univest.in / stockgro Q2 FY27 results (PAT ₹102.3 Cr vs ₹53.9 Cr)"
+     ]
+    },
+    "millLabel": "profit last quarter (Jul–Sep)",
+    "plasticTag": "THE PLASTIC",
+    "plasticFig": {
+     "value": 2400,
+     "unit": "₹ crore",
+     "display": "₹2,400 Cr",
+     "basis": "spent on the PLA plant as of 15 Oct 2026 (about ₹2,397 Cr)",
+     "sources": [
+      "freepressjournal.in (PTI) 2026-11: 'already spent around Rs 2,400 crore'",
+      "multibagg.ai 2026-11-05 (Q2 FY27 presentation): 'about Rs 2,397 crore as of 15 October 2026'"
+     ]
+    },
+    "plasticLabel": "spent so far · first sales Jan–Mar 2027",
+    "capex": {
+     "value": 3080,
+     "unit": "₹ crore",
+     "display": "₹3,080 Cr",
+     "basis": "gross capex of the 80,000 TPA PLA plant, revised Apr 2026 from ₹2,850 Cr",
+     "sources": [
+      "multibagg.ai 2026-11-05 'PLA structures reach 88% completion' (Q2 FY27 investor presentation): gross capex about Rs 3,080 crore",
+      "arthneeti.com 2026-11-04 Q2 FY27 earnings: gross capex of about Rs. 3,080 crore, 80,000 TPA",
+      "multibagg.ai 2026-05-15 Q4 FY26: estimated gross capex revised from INR 2,850 crore to INR 3,080 crore"
+     ]
+    },
+    "closing": "The mill pays today. The plastic starts selling in 2027.",
+    "cta": "Send this to the friend who owns sugar stocks."
+   },
+   "at": {
+    "in": 22.0,
+    "warm": 22.5,
+    "mill": 22.9,
+    "plastic": 24.1,
+    "bar": 24.5,
+    "date": 25.1,
+    "close": 25.9,
+    "cta": 26.9
    }
   }
  ],

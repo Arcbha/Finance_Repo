@@ -15,7 +15,7 @@ E.shot('SyrupLine', ctx => {
     deep: '#B8650C', caramel: '#7A3F0E', caramelRGB: '122,63,14', slate: '#5F7487', slateRGB: '95,116,135' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), draw = E.bez(.42, .02, .3, 1), lift = E.bez(.5, 0, .75, .3);
-  const DISP = 'Archivo, Inter, sans-serif';
+  const DISP = "'Clash Display', Archivo, sans-serif"   // the post's headline + numbers face (has ₹); body = Satoshi;
   const S = p.stock, B = p.bench, n = S.points.length;
   const pctS = S.points.map(q => (q.close / S.first - 1) * 100), pctB = B.points.map(q => (q.close / B.first - 1) * 100);
   const lo = Math.min(0, ...pctS, ...pctB), hi = Math.max(...pctS, ...pctB);
@@ -50,29 +50,29 @@ E.shot('SyrupLine', ctx => {
       layer.appendChild(tooth);
       cv = E.el(`<canvas class="abs" data-asset="syrup-price-line" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px;z-index:3"></canvas>`);
       gx = cv.getContext('2d');
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
-      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">The stock is up</div>`);
-      hero = E.el(`<div class="abs" data-hero="1" style="left:72px;top:${sy(300)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:250px;line-height:.82;letter-spacing:-.02em;z-index:4;white-space:nowrap;opacity:0;
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Satoshi,Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
+      l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">The stock is up</div>`);
+      hero = E.el(`<div class="abs" data-hero="1" style="left:72px;top:${sy(300)}px;font-family:${DISP};font-weight:600;font-size:250px;line-height:.82;letter-spacing:-.02em;z-index:4;white-space:nowrap;opacity:0;
         background:linear-gradient(180deg,#EEAD45 0%,#DD912A 26%,#C77615 52%,#AD5F0B 78%,#924C08 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(${C.amberRGB},.35))">${E.esc(big)}</div>`);
-      rest = E.el(`<div class="abs" style="left:72px;top:${sy(517)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">in a year.</div>`);
-      leg1 = E.el(`<div class="abs" style="left:72px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
+      rest = E.el(`<div class="abs" style="left:72px;top:${sy(517)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">in a year.</div>`);
+      leg1 = E.el(`<div class="abs" style="left:72px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Satoshi,Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
         <span style="width:30px;height:6px;border-radius:3px;background:${C.caramel}"></span>${E.esc(S.symbol)}</div>`);
-      chip = E.el(`<div class="abs" style="left:380px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
+      chip = E.el(`<div class="abs" style="left:380px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Satoshi,Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
         <span style="width:30px;height:0;border-top:4px dashed ${C.slate}"></span>${E.esc(p.benchLabel)} <b style="color:${C.slate}">${E.esc(benchTxt)}</b></div>`);
-      tagL = E.el(`<div class="abs" style="left:72px;top:${sy(990)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${fmtD(S.firstDate)} · ${rs(S.first)}</div>`);
-      tagR = E.el(`<div class="abs" style="right:72px;top:${sy(990)}px;font:600 24px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0;text-align:right">${fmtD(S.lastDate)} · ${rs(S.last)}</div>`);
+      tagL = E.el(`<div class="abs" style="left:72px;top:${sy(990)}px;font:500 24px 'Clash Display',sans-serif;color:${C.sub};z-index:5;opacity:0">${fmtD(S.firstDate)} · ${rs(S.first)}</div>`);
+      tagR = E.el(`<div class="abs" style="right:72px;top:${sy(990)}px;font:500 24px 'Clash Display',sans-serif;color:${C.sub};z-index:5;opacity:0;text-align:right">${fmtD(S.lastDate)} · ${rs(S.last)}</div>`);
       plant = E.el(`<svg class="abs" data-asset="cold-plant" width="104" height="90" viewBox="0 0 96 84" style="z-index:5;opacity:0;overflow:visible">
         <path d="M6 82 V44 L28 56 V44 L50 56 V44 L72 56 V30 H80 V8 H88 V82 Z" fill="rgba(${C.slateRGB},.16)" stroke="${C.slate}" stroke-width="3" stroke-linejoin="round"/>
         <rect x="16" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/><rect x="38" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/><rect x="60" y="64" width="10" height="10" fill="${C.slate}" opacity=".7"/></svg>`);
-      last = E.el(`<div class="abs" style="left:72px;width:800px;top:${sy(1056)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5;text-wrap:balance"></div>`);
+      last = E.el(`<div class="abs" style="left:72px;width:800px;top:${sy(1056)}px;font:650 46px Satoshi,Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5;text-wrap:balance"></div>`);
       words = p.last.split(' ').map((w, i, all) => { const s = E.el(`<span style="opacity:0">${E.esc(w)}</span>`); last.appendChild(s); if (i < all.length - 1) last.appendChild(document.createTextNode(' ')); return s });
       [cv, kick, l1, hero, rest, leg1, chip, tagL, tagR, plant, last].forEach(el => layer.appendChild(el));
     },
     render(t) {
       const tt = t - T0;
-      if (!aligned && document.fonts.check(`800 250px Archivo`)) {               // optical alignment: the ink of "+39%" starts on x = 72
+      if (!aligned && document.fonts.check(`600 250px "Clash Display"`)) {               // optical alignment: the ink of "+39%" starts on x = 72
         const c = document.createElement('canvas').getContext('2d');
-        c.font = `800 250px Archivo`; c.fontStretch = 'semi-expanded'; c.letterSpacing = '-5px';
+        c.font = `600 250px "Clash Display"`; c.letterSpacing = '-5px';
         hero.style.left = (72 + c.measureText(big).actualBoundingBoxLeft) + 'px';   // bbLeft < 0 when the ink starts right of the origin
         aligned = true;
       }

@@ -6,11 +6,11 @@
  "libs": [
   "three"
  ],
- "duration": 26.0,
+ "duration": 30.0,
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v4). Silent. Slides: 1 CrystalPellet 0–5.0 · 2 SyrupLine 5.0–9.5 · 3 CrtPhosphor 9.5–15.0 (the WILD slide) · 4 ManualSheet 15.0–21.0 · 6 TenderStamp 21.0–26.0 (slide 5 is the meme still). Every slide is composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008) and cut by carousel.py clip at y 0.5.",
+ "note": "Companion motion reel for studio/carousels/balrampur-chini-pla-plant (storyboard FINAL v5). Silent. Slides: 1 CrystalPellet 0–5.0 · 2 SyrupLine 5.0–9.5 · 3 TenderStamp 9.5–14.5 · 4 CrtPhosphor 14.5–22.0 (the WILD slide: both PLA steps + the worth) · [5 = the meme still] · 6 HeapAnswer 22.0–30.0 (close + CTA, end card). Composed inside the central 4:5 band (world y 285–1635; text inside 435–1465, x 72–1008), cut by carousel.py at y 0.5. Type: Clash Display (headline + numbers) + Satoshi (body).",
  "novelty": [
   {
    "id": "crystal-to-pellet-morph",
@@ -28,14 +28,19 @@
    "what": "a real photo as an amber CRT dot-matrix; pink phosphor line-bundles (bacteria) turn the sugar dots pink (lactic acid): the carousel's wild slide"
   },
   {
-   "id": "manual-parts-count",
-   "kind": "shot",
-   "what": "the worth shown as the instruction manual's parts count: one amber crate ≈ ₹2,000 Cr vs three FY26 crates"
-  },
-  {
    "id": "tender-rubber-stamp",
    "kind": "shot",
    "what": "our own typeset tender sheet, the sugar rows struck by a red rubber stamp"
+  },
+  {
+   "id": "crt-chain-readout",
+   "kind": "shot",
+   "what": "on the CRT, pink acid dots fly into linked bead chains, snap into pellets and become a dot-matrix sales readout"
+  },
+  {
+   "id": "heap-split-light",
+   "kind": "shot",
+   "what": "the slide-1 heap returns: the sugar half warms amber (the mill earns), the pellet half stays cold (the plant hasn't sold)"
   }
  ],
  "shots": [
@@ -77,66 +82,17 @@
    }
   },
   {
-   "type": "CrtPhosphor",
-   "props": {
-    "kicker": "HOW SUGAR BECOMES PLASTIC // STEP 1 OF 2",
-    "photo": "assets/photo-sugarpour.jpg",
-    "crop": [
-     850,
-     230,
-     1203,
-     722
-    ],
-    "subs": [
-     "Bacteria eat the sugar and make lactic acid.",
-     "The same acid that makes your dahi sour."
-    ],
-    "sugarTag": "SUGAR ▾",
-    "acidTag": "LACTIC ACID ▾"
-   },
-   "anchors": {
-    "in": "t:9.5",
-    "dots": "t:9.85",
-    "bugs": "t:10.8",
-    "sub1": "t:10.9",
-    "acid": "t:12.5",
-    "sub2": "t:12.6",
-    "roll": "t:13.9"
-   }
-  },
-  {
-   "type": "ManualSheet",
-   "props": {
-    "kicker": "HOW SUGAR BECOMES PLASTIC // STEP 2 OF 2",
-    "subs": [
-     "Join the acid into long chains, then cut pellets.",
-     "Melt them into cups, packs and films."
-    ],
-    "revenue": "figures:pla_revenue_full_cr",
-    "fy26": "figures:fy26_revenue_cr",
-    "estTag": "company's estimate"
-   },
-   "anchors": {
-    "in": "t:15.0",
-    "react": "t:15.35",
-    "zoom": "t:15.9",
-    "pellets": "t:17.0",
-    "products": "t:17.9",
-    "crates": "t:19.2"
-   }
-  },
-  {
    "type": "TenderStamp",
    "props": {
     "kicker": "THE TWIST",
     "head": [
-     "India just banned",
-     "sugar from fuel",
-     "for a year."
+     "Sugar is banned",
+     "from ethanol",
+     "this year."
     ],
-    "accent": "fuel",
+    "accent": "ethanol",
     "sheetTitle": "ETHANOL SUPPLY YEAR 2026–27",
-    "sheetSub": "FEEDSTOCK RULES (TENDER, OCT 2026)",
+    "sheetSub": "ETHANOL: THE FUEL BLENDED INTO YOUR PETROL",
     "rows": [
      {
       "name": "Maize",
@@ -165,16 +121,86 @@
     ],
     "stamp": "NOT ALLOWED",
     "band": "NOV 2026 – OCT 2027",
-    "note": "Sugar is short this year, so it stays home.",
-    "last": "Sounds bad for a sugar mill? Not so fast."
+    "note": "No ethanol from sugar till Oct 2027.",
+    "last": "Sounds bad for a sugar mill? Not if it makes plastic."
    },
    "anchors": {
-    "in": "t:21.0",
-    "sheet": "t:21.45",
-    "stamp": "t:22.4",
-    "band": "t:23.0",
-    "note": "t:23.5",
-    "last": "t:24.1"
+    "in": "t:9.5",
+    "sheet": "t:9.95",
+    "stamp": "t:10.9",
+    "band": "t:11.5",
+    "note": "t:12.0",
+    "last": "t:12.6"
+   }
+  },
+  {
+   "type": "CrtPhosphor",
+   "props": {
+    "kicker": "HOW SUGAR BECOMES PLASTIC",
+    "photo": "assets/photo-sugarpour.jpg",
+    "crop": [
+     850,
+     230,
+     1203,
+     722
+    ],
+    "subs": [
+     "Bacteria eat the sugar and make lactic acid.",
+     "The same acid that makes your dahi sour.",
+     "Link the acid into long chains. That's plastic.",
+     "Up to a third more sales, the company says."
+    ],
+    "sugarTag": "SUGAR ▾",
+    "acidTag": "LACTIC ACID ▾",
+    "head1": [
+     "Step 1: ferment",
+     "the sugar."
+    ],
+    "head2": [
+     "Step 2: link it",
+     "into plastic."
+    ],
+    "fy26": "figures:fy26_revenue_cr",
+    "revenue": "figures:pla_revenue_full_cr",
+    "estTag": "company's estimate"
+   },
+   "anchors": {
+    "in": "t:14.5",
+    "dots": "t:14.85",
+    "bugs": "t:15.6",
+    "sub1": "t:15.7",
+    "acid": "t:16.9",
+    "sub2": "t:17.0",
+    "step2": "t:18.1",
+    "chain": "t:18.3",
+    "pellets": "t:19.3",
+    "worth": "t:19.95",
+    "roll": "t:21.2"
+   }
+  },
+  {
+   "type": "HeapAnswer",
+   "props": {
+    "kicker": "WHAT THE 39% BUYS",
+    "millTag": "THE MILL",
+    "millFig": "figures:q2_pat_cr",
+    "millLabel": "profit last quarter (Jul–Sep)",
+    "plasticTag": "THE PLASTIC",
+    "plasticFig": "figures:pla_spent_cr",
+    "plasticLabel": "spent so far · first sales Jan–Mar 2027",
+    "capex": "figures:pla_capex_cr",
+    "closing": "The mill pays today. The plastic starts selling in 2027.",
+    "cta": "Send this to the friend who owns sugar stocks."
+   },
+   "anchors": {
+    "in": "t:22.0",
+    "warm": "t:22.5",
+    "mill": "t:22.9",
+    "plastic": "t:24.1",
+    "bar": "t:24.5",
+    "date": "t:25.1",
+    "close": "t:25.9",
+    "cta": "t:26.9"
    }
   }
  ]

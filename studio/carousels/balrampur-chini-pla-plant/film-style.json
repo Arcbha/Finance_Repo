@@ -1,25 +1,6 @@
 {
  "slug": "carousel:balrampur-chini-pla-plant",
- "picks": [
-  {
-   "style": "instruction-manual",
-   "name": "Instruction Manual Art",
-   "category": "Line Diagrams",
-   "section": "S2",
-   "why": "slides 3–4, the PLA lesson as an assembly manual: step 1 ferment (sack → vat → acid drum, dahi inset), step 2 link (beads → chain → the slide 1 pellet → cup/pack/film); the manual's parts count becomes the infographic (1 amber crate ≈ ₹2,000 Cr vs 3 crates FY26 ₹6,300 Cr)",
-   "date": "2026-11-17",
-   "style_md": "studio/film-styles/lemo-opuscar/styles/instruction-manual/STYLE.md",
-   "demo": "studio/film-styles/lemo-opuscar/styles/instruction-manual/DEMO.md"
-  },
-  {
-   "style": "circuit-board",
-   "name": "Circuit Board",
-   "category": "Light & Lines",
-   "section": "S3",
-   "why": "sugar as current on a board: one source pad, three copper roads (kitchen, fuel, plastic); the ban blows the fuel trace's fuse, the plastic trace is still being routed — the trace runs off slide 5 into slide 6 like the carousel spine",
-   "date": "2026-11-17",
-   "style_md": "studio/film-styles/lemo-opuscar/styles/circuit-board/STYLE.md",
-   "demo": "studio/film-styles/lemo-opuscar/styles/circuit-board/DEMO.md"
-  }
- ]
+ "picks": [],
+ "why": "v5 (editor 2026-11-17: keep the steps in one look): the explanation is carried by the wild CRT slide; the instruction-manual and circuit-board picks are dropped (never published, so nothing rests)",
+ "date": "2026-11-17"
 }

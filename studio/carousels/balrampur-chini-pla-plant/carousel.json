@@ -3,22 +3,16 @@
  "title": "The Sugar Mill's Plastic Bet",
  "theme": "ember",
  "facts": "studio/carousels/balrampur-chini-pla-plant/notes.md (two sources each) · prices: studio/reels/balrampur-carousel-motion/prices.json (54 weekly closes, NSE + Yahoo)",
- "status": "BUILD IN PROGRESS: slides 1–6 built (motion from studio/reels/balrampur-carousel-motion; slide 5 = the meme still); slides 7–8 follow storyboard FINAL v4",
+ "status": "FINAL v5 (editor 2026-11-17): hook · lock-in · the ban · how it's made (one CRT slide) · meme · close + CTA",
  "structure": {
   "HOOK": 1,
   "LOCK-IN": 2,
-  "BODY 1": [
-   3,
-   4
-  ],
-  "REHOOK 1": 5,
-  "BODY 2": [
-   6,
-   7
-  ],
-  "REHOOK 2": 7,
-  "CLOSING": 8,
-  "CTA": 8
+  "BODY 1": 3,
+  "REHOOK 1": 3,
+  "BODY 2": 4,
+  "REHOOK 2": 5,
+  "CLOSING": 6,
+  "CTA": 6
  },
  "slides": [
   {
@@ -58,49 +52,52 @@
   },
   {
    "type": "clip",
-   "look": "crt-phosphor",
-   "wild": true,
+   "look": "tender-stamp",
+   "slot": "proof",
+   "component": "BODY 1",
+   "source": "proof:ethanol tender 2026-27 feedstock rules",
    "src": "balrampur-carousel-motion",
    "from": 9.5,
-   "to": 15.0,
+   "to": 14.5,
    "y": 0.5,
    "copy": [
-    "HOW SUGAR BECOMES PLASTIC // STEP 1 OF 2",
-    "Step 1: ferment the sugar.",
-    "Bacteria eat the sugar and make lactic acid.",
-    "The same acid that makes your dahi sour.",
-    "SUGAR",
-    "LACTIC ACID"
-   ],
-   "slot": "wild",
-   "component": "BODY 1",
-   "source": "editor-ref:haranovich CRT × Pink Phosphor (2026-11-17)"
+    "THE TWIST",
+    "Sugar is banned from ethanol this year.",
+    "ETHANOL: THE FUEL BLENDED INTO YOUR PETROL",
+    "NOT ALLOWED",
+    "NOV 2026 – OCT 2027",
+    "No ethanol from sugar till Oct 2027.",
+    "Sounds bad for a sugar mill? Not if it makes plastic."
+   ]
   },
   {
    "type": "clip",
-   "look": "manual-isometric",
-   "slot": "explainer",
-   "component": "BODY 1",
-   "source": "film-style:instruction-manual",
+   "look": "crt-phosphor",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 2",
+   "source": "editor-ref:haranovich CRT × Pink Phosphor (2026-11-17)",
    "src": "balrampur-carousel-motion",
-   "from": 15.0,
-   "to": 21.0,
+   "from": 14.5,
+   "to": 22.0,
    "y": 0.5,
    "copy": [
-    "HOW SUGAR BECOMES PLASTIC // STEP 2 OF 2",
+    "HOW SUGAR BECOMES PLASTIC",
+    "Step 1: ferment the sugar.",
+    "Bacteria eat the sugar and make lactic acid.",
+    "The same acid that makes your dahi sour.",
     "Step 2: link it into plastic.",
-    "Join the acid into long chains, then cut pellets.",
-    "Melt them into cups, packs and films.",
+    "Link the acid into long chains. That's plastic.",
     "FY26 SALES ₹6,300 CR",
-    "≈ ₹2,000 CR / YR",
-    "company's estimate"
+    "THE PLASTIC PLANT ≈ ₹2,000 CR / YR",
+    "Up to a third more sales, the company says."
    ]
   },
   {
    "type": "meme",
    "look": "meme",
    "slot": "meme",
-   "component": "REHOOK 1",
+   "component": "REHOOK 2",
    "source": "meme:ek-taraf-aloo-sona",
    "format": "ek-taraf-aloo-sona",
    "captions": {
@@ -108,28 +105,33 @@
     "bottom": "Doosri taraf se plastic niklega"
    },
    "under": "Except Balrampur is actually building it.",
-   "next": "That's the bet. The strange part is what India just did to sugar."
+   "next": "So what is the 39% really paying for?"
   },
   {
-   "type": "clip",
-   "look": "tender-stamp",
-   "slot": "proof",
-   "component": "BODY 2",
-   "source": "proof:ethanol tender 2026-27 feedstock rules",
-   "src": "balrampur-carousel-motion",
-   "from": 21.0,
-   "to": 26.0,
-   "y": 0.5,
+   "type": "end",
+   "look": "3d-crystal-macro",
+   "slot": "signature-return",
+   "component": "CLOSING",
+   "source": "claude:HeapAnswer",
+   "line": "The mill pays today. The plastic starts selling in 2027.",
+   "cta": "Send this to the friend who owns sugar stocks.",
+   "clip": {
+    "src": "balrampur-carousel-motion",
+    "from": 22.0,
+    "to": 30.0,
+    "y": 0.5
+   },
    "copy": [
-    "THE TWIST",
-    "India just banned sugar from fuel for a year.",
-    "ETHANOL SUPPLY YEAR 2026–27",
-    "NOT ALLOWED",
-    "NOV 2026 – OCT 2027",
-    "Sugar is short this year, so it stays home.",
-    "Sounds bad for a sugar mill? Not so fast."
+    "WHAT THE 39% BUYS",
+    "THE MILL ₹102 Cr profit last quarter (Jul–Sep)",
+    "THE PLASTIC ₹2,400 Cr spent so far · first sales Jan–Mar 2027",
+    "78% of the ₹3,080 Cr plant"
    ]
   }
  ],
- "caption": "Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 39% in a year. But the plant hasn't sold a kilo of plastic yet.\n\nSwipe to learn how sugar becomes plastic (hint: the same acid that makes your dahi sour), why India just shut sugar's fuel road, and what you're really paying for today.\n\nLast quarter the mill made ₹102 crore. The plastic plant has cost ₹2,400 crore so far and sells nothing before 2027.\n\nSend this to the friend who owns sugar stocks.\n\nNot investment advice. We explain; you decide."
+ "caption": "Balrampur Chini, a sugar company, is betting ₹3,080 crore on plastic. The stock is up 39% in a year. But the plant hasn't sold a kilo of plastic yet.\n\nSwipe to see why sugar was just banned from ethanol, how sugar actually becomes plastic (hint: the same acid that makes your dahi sour), and what you're really paying for today.\n\nLast quarter the mill made ₹102 crore. The plastic plant has cost ₹2,400 crore so far and sells nothing before 2027.\n\nSend this to the friend who owns sugar stocks.\n\nNot investment advice. We explain; you decide.",
+ "fonts": {
+  "head": "Clash Display",
+  "body": "Satoshi"
+ }
 }
