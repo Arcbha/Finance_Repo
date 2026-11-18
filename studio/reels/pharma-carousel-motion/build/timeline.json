@@ -1,7 +1,7 @@
 {
  "slug": "pharma-carousel-motion",
- "duration": 14.0,
- "voiceEnd": 13.4,
+ "duration": 17.0,
+ "voiceEnd": 16.4,
  "timingsSource": "silent",
  "brand": {
   "wordmark": [
@@ -86,12 +86,12 @@
  "broll": [],
  "localShots": [
   "ChuckDial",
-  "FizzGlasses",
+  "LabCylinders",
   "PlinkoBoard"
  ],
  "localFiles": [
   "ChuckDial",
-  "FizzGlasses",
+  "LabCylinders",
   "PlinkoBoard"
  ],
  "libs": [
@@ -106,14 +106,14 @@
    "what": "a steel three-jaw lathe chuck grips a round pill dial (6 of 10 tablets saffron), squeezes it out of round, one tablet cracks, then the lathe turns"
   },
   {
-   "id": "fizz-glass-margin-bars",
+   "id": "lab-cylinder-laser-hud",
    "kind": "shot",
-   "what": "five glasses of fizzing water as a bar chart: liquid level = this year's margin, a saffron ring = last year's"
+   "what": "graduated lab cylinders drain from last year's margin to this year's; an indigo laser sheet sweeps down and locks a HUD marker on each meniscus"
   },
   {
-   "id": "plinko-arcade-funnel",
+   "id": "plinko-poster-print",
    "kind": "shot",
-   "what": "a neon arcade pin-board: one chute, then ten, pour pill-balls that funnel into three cups beside a dot-matrix price display"
+   "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
   }
  ],
  "signature": null,
@@ -153,10 +153,10 @@
    }
   },
   {
-   "type": "FizzGlasses",
+   "type": "LabCylinders",
    "in": null,
    "props": {
-    "kicker": "Operating margin, Jul–Sep 2025 vs 2026",
+    "kicker": "Operating margin, Jul–Sep 2026",
     "hero": "4 of 5",
     "head": [
      "big drugmakers",
@@ -164,8 +164,9 @@
     ],
     "accent": "lost",
     "ringLabel": "2025",
+    "scale": "%",
     "last": "Not because America buys fewer pills.",
-    "glasses": [
+    "cyl": [
      {
       "name": "Zydus",
       "fig": {
@@ -245,8 +246,8 @@
    },
    "at": {
     "in": 5.2,
-    "pour": 5.55,
-    "last": 6.4
+    "drain": 5.9,
+    "last": 8.9
    }
   },
   {
@@ -299,11 +300,11 @@
     ]
    },
    "at": {
-    "in": 7.4,
-    "one": 8.2,
-    "flood": 10.0,
-    "sub": 11.6,
-    "rehook": 12.5
+    "in": 10.4,
+    "one": 11.2,
+    "flood": 13.0,
+    "sub": 14.6,
+    "rehook": 15.5
    }
   }
  ],

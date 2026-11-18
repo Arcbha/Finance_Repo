@@ -504,6 +504,55 @@ def contact(out_dir, files, dest):
     sheet.save(dest, quality=88)
 
 
+
+# ---------------------------------------------------------------- rotation memory: palettes + fonts (editor 2026-11-18)
+# "In the 3rd slide same repeat palette is used … also the same font is being used like last time." Reels had palette
+# novelty (color_check.py, T17 "a new ground every reel") but carousels had no palette check and fonts had no ledger.
+PALETTE_REG = ROOT / "studio/carousels/palettes.json"     # slug → [{"slide": n, "look", "ground", "accent"}]
+FONT_REG = ROOT / "studio/type/used.json"                 # slug → {"head", "body", "at"}
+
+
+def _lab(h):
+    r, g, b = [c / 255 for c in hex_rgb(h)]
+    lin = [((c + .055) / 1.055) ** 2.4 if c > .04045 else c / 12.92 for c in (r, g, b)]
+    x = (lin[0] * .4124 + lin[1] * .3576 + lin[2] * .1805) / .95047
+    y = lin[0] * .2126 + lin[1] * .7152 + lin[2] * .0722
+    z = (lin[0] * .0193 + lin[1] * .1192 + lin[2] * .9505) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def delta_e(a, b):
+    return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
+
+
+def palette_history(slug, n_posts=5, n_reels=5):
+    """the slides of the last n carousels (palettes.json) + the last n reels' color.json (ground, accent)"""
+    reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    hist = [(f"{k} slide {e['slide']}", e["ground"], e["accent"]) for k in list(reg)[-n_posts:] if k != slug for e in reg[k]]
+    reels = sorted((ROOT / "studio/reels").glob("*/color.json"), key=lambda q: q.stat().st_mtime)[-n_reels:]
+    for c in reels:
+        try:
+            j = json.loads(c.read_text()); g = j.get("ground"); g = g[0] if isinstance(g, list) else g
+            if g and j.get("accent") and c.parent.name not in (slug,):
+                hist.append((f"reel {c.parent.name}", g, j["accent"]))
+        except Exception:  # noqa: BLE001
+            pass
+    return hist
+
+
+def font_history(slug, n_posts=6, n_reels=5):
+    reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+    used = [(k, v["head"]) for k, v in list(reg.items())[-n_posts:] if k != slug]
+    reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
+    for r in reels:
+        if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
+            continue
+        txt = " ".join(f.read_text(errors="ignore") for f in (r / "shots").glob("*.js"))
+        for fam in set(re.findall(r"'([A-Z][A-Za-z ]+?)'", txt)):
+            used.append((f"reel {r.name}", fam))
+    return used
+
 # ---------------------------------------------------------------- audit
 # real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
 ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD INR LIC SBI HDFC ICICI TCS IT PAT EBITDA PE EPS ETF "
@@ -653,6 +702,38 @@ def audit(slug, d, spec, slides, theme, meas):
               "≥ 1 `wild: true` slide in a look no other post used")
     else:
         check("Look rotation", False, "no `look` on any slide", "every slide declares `look`; neighbours never share one")
+    # palette rotation (T17 for carousels): every slide declares palette {ground, accent}; neighbours differ, and no slide
+    # repeats a ground+accent pair from the last 5 posts or the last 5 reels
+    pals = [(n, s.get("palette")) for n, s in enumerate(slides, 1) if s["type"] != "meme"]
+    missing = [str(n) for n, pl in pals if not (isinstance(pl, dict) and pl.get("ground") and pl.get("accent"))]
+    if missing:
+        check("Palette rotation", False, "no `palette` {ground, accent} on slide " + ", ".join(missing), "every slide declares its palette; none repeats a recent post or reel")
+    else:
+        hist, hits = palette_history(slug), []
+        for n, pl in pals:
+            for who, g, a in hist:
+                dg, da = delta_e(pl["ground"], g), delta_e(pl["accent"], a)
+                if dg < 25 and da < 20:
+                    hits.append(f"slide {n} ≈ {who} (ground ΔE {dg:.0f}, accent ΔE {da:.0f})")
+        nb = [f"{a[0]}→{b[0]}" for a, b in zip(pals, pals[1:]) if delta_e(a[1]["ground"], b[1]["ground"]) < 25]
+        check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
+              "no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)")
+    # font rotation: the headline face rests 6 posts and must not be in the last 5 reels' shots; the body is the editor's fixed voice
+    head = (spec.get("fonts") or {}).get("head")
+    roster = json.loads((ROOT / "studio/type/roster.json").read_text())
+    fixed = roster.get("fixed", {}).get("body", "")
+    if not head:
+        check("Font rotation", False, "no fonts.head", "one headline face per post, not used by the last 6 posts or 5 reels")
+    else:
+        rep = sorted({who for who, fam in font_history(slug) if fam.lower() == head.lower()})
+        cls = lambda fam: next((("serif" if "serif" in " ".join(f.get("feel", [])) else "condensed" if "condensed" in " ".join(f.get("feel", [])) else "sans")
+                                for f in roster["fonts"].values() if f.get("family", "").lower() == fam.lower()), "sans")
+        freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+        last = [v["head"] for k, v in freg.items() if k != slug][-1:]
+        if last and cls(last[0]) == cls(head):
+            rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
+        check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
+              "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]
     probs = []
@@ -788,6 +869,16 @@ def main():
                     reg[s["look"]] = a.slug
             if reg:
                 WILD_REG.write_text(json.dumps(dict(sorted(reg.items())), indent=1, ensure_ascii=False) + "\n")
+            if ok:                                   # rotation memory is written only for a post that passes its gates
+                preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+                preg.pop(a.slug, None)
+                preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent")}}
+                                for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
+                PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
+                freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+                freg.pop(a.slug, None)
+                freg[a.slug] = {**(spec.get("fonts") or {}), "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+                FONT_REG.write_text(json.dumps(freg, indent=1, ensure_ascii=False) + "\n")
             print(f"✓ {len(files)} slides → {out.relative_to(ROOT)}/ · contact.jpg")
             if not a.no_preview:
                 preview(a.slug, d, spec, files, ok)

@@ -1,17 +1,18 @@
 // @shot {"props": ["kicker", "head", "accent", "meterTag", "rowA", "rowB", "priceA", "priceB", "buyers", "sub", "rehook"], "anchors": ["in", "one", "flood", "sub", "rehook"]}
-// PlinkoBoard: carousel slide 3 (BODY 1 · the WILD slide, look `plinko-arcade-neon`). A neon arcade pin-board on violet
-// black: first ONE chute (one maker) drops saffron pill-balls and a dot-matrix display reads the generic's price with one
-// maker (75–85% of the brand's). Then all ten chutes open, the board floods, almost every ball funnels into just THREE
-// cups (the buying groups, ~80% of purchases) and the display drops to 20–30%. India's balls are saffron (61% of them).
+// PlinkoBoard: carousel slide 3 (BODY 1 · the WILD slide, look `plinko-poster-print`). A flat screen-print poster in the
+// editor's palette (royal navy · poster red · butter cream, 2026-11-18): a pin-board where first ONE chute (one maker)
+// drops pills and a cream price card reads the generic's price with one maker (75–85% of the brand's); then all ten chutes
+// open, the board floods, almost every pill lands in just THREE red cups (the buying groups, ~80%) and the card's big
+// number drops to 20–30%. India's pills are butter yellow (61% of them). Paper grain + a slightly offset red print layer.
 // Every ball's path is precomputed at build from a seeded random walk (pure function of t). Canvas at device pixel ratio.
 'use strict';
 E.shot('PlinkoBoard', ctx => {
   const { props: p, at, layer } = ctx;
   const T0 = at.in, N = ctx.next ? ctx.next.at.in : T0 + 6.6;
-  const C = { mag: '#FF3FA4', magRGB: '255,63,164', cyan: '#3AF0FF', cyanRGB: '58,240,255', lime: '#C9FF3B', limeRGB: '201,255,59', saf: '#FF9A2E', type: '#F3EEFF', typeRGB: '243,238,255' };
+  const C = { navy: '#12318F', navyD: '#0C2470', navyL: '#1D40A6', red: '#DA3B37', redRGB: '218,59,55', cream: '#FBEBA6', creamRGB: '251,235,166', paper: '#F7F1E1', type: '#FBF1CC', typeRGB: '251,241,204', yel: '#FFD95C' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), snap = E.bez(.34, 1.45, .64, 1);
-  const HEAD = "'Bricolage Grotesque', Archivo, sans-serif", BODY = "Satoshi, Inter, sans-serif";
+  const HEAD = "Fraunces, 'DM Serif Display', serif", HVAR = "font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 1", BODY = "Satoshi, Inter, sans-serif";
   // board geometry (slide px)
   const BX0 = 72, BX1 = 640, BY0 = 432, BY1 = 902, CX = (BX0 + BX1) / 2;
   const R = 11, DX = 40, ROW0 = 512, DY = 29, NC = 13, BR = 6.4;
@@ -52,52 +53,48 @@ E.shot('PlinkoBoard', ctx => {
     }
   }
 
-  function sprite(rgb, r, glow, core) {                                   // a glowing dot, pre-rendered at device scale
-    const s = Math.ceil((r + glow) * 2 * dpr), c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d'), h = s / 2;
-    const g1 = x.createRadialGradient(h, h, 0, h, h, h);
-    g1.addColorStop(0, `rgba(${rgb},.55)`); g1.addColorStop(r / (r + glow), `rgba(${rgb},.28)`); g1.addColorStop(1, `rgba(${rgb},0)`);
-    x.fillStyle = g1; x.fillRect(0, 0, s, s);
-    const g2 = x.createRadialGradient(h - r * .35 * dpr, h - r * .4 * dpr, 0, h, h, r * dpr);
-    g2.addColorStop(0, '#FFFFFF'); g2.addColorStop(.35, core); g2.addColorStop(1, `rgba(${rgb},1)`);
-    x.fillStyle = g2; x.beginPath(); x.arc(h, h, r * dpr, 0, Math.PI * 2); x.fill();
-    return { c, half: s / 2 / dpr };
+  function sprite(fill, r, shade, ring) {                                 // a flat printed dot (pre-rendered at device scale), no glow
+    const pad = 3, sz = Math.ceil((r + pad) * 2 * dpr), c = document.createElement('canvas'); c.width = c.height = sz; const x = c.getContext('2d'), h = sz / 2;
+    x.fillStyle = 'rgba(8,22,80,.35)'; x.beginPath(); x.arc(h + 1.4 * dpr, h + 1.8 * dpr, r * dpr, 0, Math.PI * 2); x.fill();     // print shadow
+    x.fillStyle = fill; x.beginPath(); x.arc(h, h, r * dpr, 0, Math.PI * 2); x.fill();
+    if (shade) { x.fillStyle = shade; x.beginPath(); x.arc(h + r * .25 * dpr, h + r * .25 * dpr, r * .78 * dpr, 0, Math.PI * 2); x.globalCompositeOperation = 'source-atop'; x.fill(); x.globalCompositeOperation = 'source-over' }
+    if (ring) { x.strokeStyle = ring; x.lineWidth = 1.2 * dpr; x.beginPath(); x.arc(h, h, r * dpr - .6 * dpr, 0, Math.PI * 2); x.stroke() }
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(h - r * .35 * dpr, h - r * .38 * dpr, r * .28 * dpr, 0, Math.PI * 2); x.fill();
+    return { c, half: sz / 2 / dpr };
+  }
+
+  let grain;
+  function makeGrain() {                                                   // paper tooth: seeded speckle, drawn once
+    const W = 540 * dpr, c = document.createElement('canvas'); c.width = c.height = W; const x = c.getContext('2d'), id = x.createImageData(W, W), rnd = E.rng(4242);
+    for (let i = 0; i < id.data.length; i += 4) { const v = rnd(); const a = v > .985 ? 70 : v < .02 ? 40 : 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v > .5 ? 255 : 0; id.data[i + 3] = a }
+    x.putImageData(id, 0, 0); return c;
   }
 
   function rr(x, y, w, h, r) { cx2.beginPath(); cx2.roundRect(x, y, w, h, r) }
 
   function drawStatic(t) {
     const X = cx2;
-    // synthwave floor grid behind the copy (faint), drifting toward the viewer: ambient
-    X.save(); X.globalAlpha = .16; X.strokeStyle = C.mag; X.lineWidth = 1;
-    const hz = 120, vp = 540;
-    for (let k = -12; k <= 12; k++) { X.beginPath(); X.moveTo(vp + k * 14, hz); X.lineTo(vp + k * 260, 1350); X.stroke() }
-    const ph = (t * .35) % 1;
-    for (let k = 0; k < 14; k++) { const u = (k + ph) / 14, y = hz + (1350 - hz) * u * u; X.globalAlpha = .05 + .14 * u; X.beginPath(); X.moveTo(0, y); X.lineTo(1080, y); X.stroke() }
+    // big flat poster circles behind everything (the screen-print backdrop), breathing very slowly: ambient
+    X.save(); const br = 1 + .01 * Math.sin(t * .8);
+    X.fillStyle = C.navyL; X.beginPath(); X.arc(930, 250, 300 * br, 0, Math.PI * 2); X.fill();
+    X.fillStyle = 'rgba(218,59,55,.16)'; X.beginPath(); X.arc(-40, 1240, 330 * br, 0, Math.PI * 2); X.fill();
     X.restore();
-    // the cabinet glass
-    X.save(); rr(BX0, BY0, BX1 - BX0, BY1 - BY0, 26);
-    const gg = X.createLinearGradient(0, BY0, 0, BY1); [[0, '#160733'], [.4, '#10052A'], [.75, '#0C0322'], [1, '#14062E']].forEach(([o, c]) => gg.addColorStop(o, c));
-    X.fillStyle = gg; X.fill();
-    X.shadowColor = `rgba(${C.cyanRGB},.9)`; X.shadowBlur = 26; X.strokeStyle = C.cyan; X.lineWidth = 3; X.stroke(); X.shadowBlur = 0;
-    X.clip();
-    X.globalAlpha = .06; X.fillStyle = '#fff'; for (let y = BY0; y < BY1; y += 4) X.fillRect(BX0, y, BX1 - BX0, 1);        // scanlines
-    X.globalAlpha = .07; X.beginPath(); X.moveTo(BX0 + 60, BY0); X.lineTo(BX0 + 220, BY0); X.lineTo(BX0 + 40, BY1); X.lineTo(BX0 - 120, BY1); X.fill();   // glare
-    X.restore();
-    // the price display
-    X.save(); rr(672, BY0, 1008 - 672, BY1 - BY0, 26);
-    const pg = X.createLinearGradient(0, BY0, 0, BY1); [[0, '#1A0730'], [.5, '#120423'], [.8, '#0E031C'], [1, '#170629']].forEach(([o, c]) => pg.addColorStop(o, c));
-    X.fillStyle = pg; X.fill(); X.shadowColor = `rgba(${C.magRGB},.9)`; X.shadowBlur = 26; X.strokeStyle = C.mag; X.lineWidth = 3; X.stroke(); X.restore();
+    // the board: a cream-outlined panel, its red print layer offset 6 px (misregistration)
+    X.save(); rr(BX0 + 7, BY0 + 7, BX1 - BX0, BY1 - BY0, 22); X.fillStyle = C.red; X.fill(); X.restore();
+    X.save(); rr(BX0, BY0, BX1 - BX0, BY1 - BY0, 22); X.fillStyle = C.navyD; X.fill(); X.strokeStyle = C.cream; X.lineWidth = 3; X.stroke(); X.restore();
+    // the price card: cream, flat, with the same offset red layer
+    X.save(); rr(672 + 7, BY0 + 7, 1008 - 672, BY1 - BY0, 22); X.fillStyle = C.red; X.fill(); X.restore();
+    X.save(); rr(672, BY0, 1008 - 672, BY1 - BY0, 22); X.fillStyle = C.cream; X.fill(); X.restore();
   }
 
   function drawCups(t, front) {
     const X = cx2;
     for (let k = 0; k < 3; k++) {
-      const x = CUP0 + k * CUPW + 6, w = CUPW - 12, n = binFill[String(k)] || 0;
-      const landed = balls.filter(b => b.bin === String(k) && t >= b.tEnd + b.fall).length, glow = Math.min(1, landed / Math.max(1, n));
+      const x = CUP0 + k * CUPW + 6, w = CUPW - 12;
       X.save();
       X.beginPath(); X.moveTo(x - 6, CUPY); X.lineTo(x + 6, FLOOR + 4); X.lineTo(x + w - 6, FLOOR + 4); X.lineTo(x + w + 6, CUPY);
-      if (!front) { X.fillStyle = `rgba(${C.cyanRGB},${.05 + .12 * glow})`; X.fill() }
-      else { X.shadowColor = `rgba(${C.cyanRGB},1)`; X.shadowBlur = 10 + 18 * glow; X.strokeStyle = C.cyan; X.lineWidth = 3; X.stroke() }
+      if (!front) { X.closePath(); X.fillStyle = C.red; X.fill() }
+      else { X.strokeStyle = C.cream; X.lineWidth = 3; X.lineJoin = 'round'; X.stroke() }
       X.restore();
     }
   }
@@ -122,43 +119,43 @@ E.shot('PlinkoBoard', ctx => {
     events: [T0, T0 + .4, at.one, at.one + 1, at.flood, at.flood + .8, at.flood + 1.6, at.sub, at.rehook, N - 1],
     build() {
       dpr = window.devicePixelRatio || 1;
-      layer.appendChild(E.el(`<div class="abs" data-asset="violet-ground" style="left:0;top:0;width:1080px;height:1920px;z-index:0;
-        background:radial-gradient(ellipse 620px 520px at 360px ${sy(660)}px, rgba(120,30,190,.42), transparent 70%),
-        radial-gradient(ellipse 520px 460px at 860px ${sy(700)}px, rgba(255,63,164,.16), transparent 70%),
-        linear-gradient(180deg, #0B0322, #13063A 40%, #0A0220 70%, #050112)"></div>`));
+      layer.appendChild(E.el(`<div class="abs" data-asset="navy-poster-ground" style="left:0;top:0;width:1080px;height:1920px;z-index:0;background:linear-gradient(180deg, #1436A0, #12318F 35%, #112E88 70%, #0F2A80)"></div>`));
       cv = E.el(`<canvas class="abs" data-asset="plinko-board" width="${1080 * dpr}" height="${1350 * dpr}" style="left:0;top:${BAND}px;width:1080px;height:1350px;z-index:2"></canvas>`);
       layer.appendChild(cv); cx2 = cv.getContext('2d');
-      sprites = { saf: sprite('255,154,46', BR, 7, '#FFC27A'), peri: sprite('143,168,255', BR, 6, '#C9D4FF'), white: sprite('232,236,255', BR, 5, '#FFFFFF'),
-        peg: sprite('255,63,164', 3.4, 9, '#FF9FD0'), pegHot: sprite('255,170,220', 4.4, 18, '#FFFFFF'), chute: sprite('255,154,46', 4, 16, '#FFE1B8') };
+      sprites = { saf: sprite('#FFD95C', BR, '#F2C23A', null), peri: sprite('#F7F1E1', BR, '#E6DCC4', null), white: sprite('#F7F1E1', BR, '#E6DCC4', null),
+        peg: sprite('#FBEBA6', 3.4, null, null), pegHot: sprite('#DA3B37', 4.6, null, '#FBEBA6'), chute: sprite('#FFD95C', 4.5, null, null) };
+      grain = makeGrain();
       plan();
       // copy
       const add = (html, top, css, left = 72) => { const e = E.el(`<div class="abs" style="left:${left}px;top:${sy(top)}px;z-index:6;opacity:0;white-space:nowrap;${css}">${html}</div>`); layer.appendChild(e); return e };
-      els.kick = add(E.esc(p.kicker), 150, `font:600 30px ${BODY};color:rgba(${C.typeRGB},.78)`);
-      els.h1 = add(E.esc(p.head[0]), 214, `font-family:${HEAD};font-weight:700;font-size:88px;line-height:1;color:${C.type}`);
-      els.h2 = add(E.esc(p.head[1]).replace(E.esc(p.accent), `<span style="color:${C.cyan};text-shadow:0 0 26px rgba(${C.cyanRGB},.55)">${E.esc(p.accent)}</span>`), 316, `font-family:${HEAD};font-weight:700;font-size:88px;line-height:1;color:${C.type}`);
-      const led = `font-family:${HEAD};font-weight:800;line-height:.95;-webkit-mask-image:radial-gradient(circle, #000 58%, transparent 64%);-webkit-mask-size:5px 5px;mask-image:radial-gradient(circle, #000 58%, transparent 64%);mask-size:5px 5px`;
-      els.mtag = add(E.esc(p.meterTag), 462, `font:700 27px ${BODY};color:rgba(${C.typeRGB},.8)`, 700);
-      els.aLab = add(E.esc(p.rowA), 522, `font:700 30px ${BODY};color:${C.type}`, 700);
-      els.aVal = add(E.esc(p.priceA.display), 560, `${led};font-size:60px;color:${C.lime};text-shadow:0 0 22px rgba(${C.limeRGB},.7);transform-origin:0 0`, 700);
-      els.aBar = add('', 636, `width:272px;height:12px;border-radius:6px;background:rgba(${C.typeRGB},.12);overflow:hidden`, 704);
-      els.aBar.innerHTML = `<div style="position:absolute;left:${272 * .75}px;width:${272 * .10}px;top:0;height:12px;background:${C.lime};box-shadow:0 0 12px ${C.lime}"></div>`;
-      els.bLab = add(E.esc(p.rowB), 704, `font:700 30px ${BODY};color:${C.type}`, 700);
-      els.bVal = add(E.esc(p.priceB.display), 742, `${led};font-size:80px;color:${C.lime};text-shadow:0 0 26px rgba(${C.limeRGB},.8)`, 700);
+      els.kick = add(E.esc(p.kicker), 150, `font:600 30px ${BODY};color:rgba(${C.typeRGB},.8)`);
+      els.h1 = add(E.esc(p.head[0]), 210, `font-family:${HEAD};${HVAR};font-weight:800;font-size:88px;line-height:1.02;color:${C.type}`);
+      els.h2 = add(E.esc(p.head[1]).replace(E.esc(p.accent), `<span style="position:relative;display:inline-block">${E.esc(p.accent)}<svg data-swash viewBox="0 0 300 30" preserveAspectRatio="none" style="position:absolute;left:-4px;bottom:-10px;width:calc(100% + 8px);height:22px;overflow:visible"><path d="M4 18 C 70 4, 180 2, 296 14" fill="none" stroke="${C.red}" stroke-width="11" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span>`), 312, `font-family:${HEAD};${HVAR};font-weight:800;font-size:88px;line-height:1.02;color:${C.type}`);
+      els.swash = els.h2.querySelector('[data-swash] path');
+      const led = `font-family:${HEAD};${HVAR};font-weight:900;line-height:.95`;
+      els.mtag = add(E.esc(p.meterTag), 462, `font:700 27px ${BODY};color:${C.navy}`, 700);
+      els.aLab = add(E.esc(p.rowA), 522, `font:700 30px ${BODY};color:${C.navy}`, 700);
+      els.aVal = add(E.esc(p.priceA.display), 560, `${led};font-size:54px;color:${C.navy};transform-origin:0 0`, 700);
+      els.aBar = add('', 636, `width:272px;height:12px;border-radius:6px;background:rgba(18,49,143,.14);overflow:hidden`, 704);
+      els.aBar.innerHTML = `<div style="position:absolute;left:${272 * .75}px;width:${272 * .10}px;top:0;height:12px;background:${C.navy}"></div>`;
+      els.bLab = add(E.esc(p.rowB), 704, `font:700 30px ${BODY};color:${C.navy}`, 700);
+      els.bVal = add(E.esc(p.priceB.display), 742, `${led};font-size:70px;color:${C.red}`, 700);
       els.bVal.dataset.hero = '1';
-      els.bBar = add('', 836, `width:272px;height:12px;border-radius:6px;background:rgba(${C.typeRGB},.12);overflow:hidden`, 704);
-      els.bBar.innerHTML = `<div style="position:absolute;left:${272 * .20}px;width:${272 * .10}px;top:0;height:12px;background:${C.lime};box-shadow:0 0 12px ${C.lime}"></div>`;
-      els.scale = add('', 856, `width:272px;display:flex;justify-content:space-between;font:600 20px ${BODY};color:rgba(${C.typeRGB},.55)`, 704);
+      els.bBar = add('', 836, `width:272px;height:12px;border-radius:6px;background:rgba(18,49,143,.14);overflow:hidden`, 704);
+      els.bBar.innerHTML = `<div style="position:absolute;left:${272 * .20}px;width:${272 * .10}px;top:0;height:12px;background:${C.red}"></div>`;
+      els.scale = add('', 856, `width:272px;display:flex;justify-content:space-between;font:600 20px ${BODY};color:rgba(18,49,143,.6)`, 704);
       els.scale.innerHTML = `<span>0</span><span>brand price</span>`;
-      const fig = `<span style="font-family:${HEAD};font-weight:700;color:${C.cyan}">${E.esc(p.buyers.display)}</span>`;
+      const fig = `<span style="font-family:${HEAD};${HVAR};font-weight:800;color:${C.yel}">${E.esc(p.buyers.display)}</span>`;
       const words = p.sub.split(' ').map(w => w === '{buyers}' ? fig : E.esc(w));
       els.sub = add(words.map(w => `<span style="opacity:0">${w}</span>`).join(' '), 928, `font:700 44px ${BODY};line-height:1.15;color:${C.type};white-space:normal;width:880px;text-wrap:balance`);
       els.subW = [...els.sub.children].filter(x => x.parentElement === els.sub);
       els.r1 = add(E.esc(p.rehook[0]), 1068, `font:700 44px ${BODY};color:rgba(${C.typeRGB},.7)`);
-      els.r2 = add(E.esc(p.rehook[1]), 1120, `font:700 44px ${BODY};color:${C.saf}`);
+      els.r2 = add(E.esc(p.rehook[1]), 1120, `font:700 44px ${BODY};color:${C.yel}`);
     },
     render(t) {
       const enter = (el, t0, dur = .45) => { const k = out(E.P(t, t0, t0 + dur)); E.css(el, { opacity: String(k), transform: `translateX(${(1 - k) * -40}px)`, filter: `blur(${(1 - k) * 8}px)` }) };
       enter(els.kick, T0); enter(els.h1, T0 + .2); enter(els.h2, T0 + .4);
+      els.swash.setAttribute('stroke-dashoffset', String(1 - out(E.P(t, T0 + .75, T0 + 1.25))));
       enter(els.mtag, at.one - .2); enter(els.aLab, at.one); enter(els.aVal, at.one + .1); enter(els.aBar, at.one + .2);
       enter(els.bLab, at.flood + 1.1); enter(els.bBar, at.flood + 1.3); enter(els.scale, at.one + .3);
       const kb = snap(E.P(t, at.flood + 1.2, at.flood + 1.6));               // the big readout lands whole, one impact
@@ -180,7 +177,7 @@ E.shot('PlinkoBoard', ctx => {
       }
       CH.forEach((x, k) => {                                                // ten chutes: one opens first, then all ten
         const open = k === 4 ? out(E.P(t, at.one - .3, at.one)) : out(E.P(t, at.flood - .25 + k * .02, at.flood + k * .02));
-        X.save(); X.strokeStyle = open > .5 ? C.saf : `rgba(${C.magRGB},.7)`; X.lineWidth = 3; X.shadowColor = open > .5 ? C.saf : C.mag; X.shadowBlur = 8 + 10 * open;
+        X.save(); X.strokeStyle = open > .5 ? C.yel : `rgba(${C.creamRGB},.6)`; X.lineWidth = 4; X.lineCap = 'round';
         X.beginPath(); X.moveTo(x - 17, 448); X.lineTo(x - 7, 474); X.moveTo(x + 17, 448); X.lineTo(x + 7, 474); X.stroke(); X.restore();
         if (open > 0) { X.globalAlpha = open; X.drawImage(sprites.chute.c, x - sprites.chute.half, 466 - sprites.chute.half, sprites.chute.half * 2, sprites.chute.half * 2); X.globalAlpha = 1 }
       });
@@ -188,6 +185,7 @@ E.shot('PlinkoBoard', ctx => {
       for (const b of balls) { const q = pos(b, t); if (!q) continue; const s = sprites[b.col]; X.drawImage(s.c, q[0] - s.half, q[1] - s.half, s.half * 2, s.half * 2) }
       drawCups(t, true);
       X.restore();
+      X.save(); X.globalAlpha = .5; const gs = 540, ox = (Math.floor(t * 12) % 4) * 3; for (let gy = 0; gy < 1350; gy += gs) for (let gx2 = -ox; gx2 < 1080; gx2 += gs) X.drawImage(grain, gx2, gy, gs, gs); X.restore();
     },
   };
 });

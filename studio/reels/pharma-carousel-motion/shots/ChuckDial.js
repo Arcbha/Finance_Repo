@@ -8,10 +8,10 @@
 E.shot('ChuckDial', ctx => {
   const { props: p, at, layer } = ctx;
   const T0 = at.in, N = ctx.next ? ctx.next.at.in : T0 + 5.2;
-  const C = { saf: '#FF9A2E', safRGB: '255,154,46', type: '#EEF6F4', typeRGB: '238,246,244', g0: '#0F3B41', g1: '#071D21', g2: '#02090B', cyan: '#5FE3F0' };
+  const C = { saf: '#FF7A1A', safRGB: '255,122,26', type: '#EEF6F4', typeRGB: '238,246,244', g0: '#0F3B41', g1: '#071D21', g2: '#02090B', cyan: '#5FE3F0' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), glide = E.bez(.5, 0, .14, 1), press = E.bez(.6, 0, .9, .6), settle = E.bez(.2, .9, .3, 1);
-  const HEAD = "'Bricolage Grotesque', Archivo, sans-serif", BODY = "Satoshi, Inter, sans-serif";
+  const HEAD = "Fraunces, 'DM Serif Display', serif", HVAR = "font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 0", BODY = "Satoshi, Inter, sans-serif";
   const share = Math.round(p.share.value) + '%';                         // figures:india_us_generic_share_pct, never typed
   const JA = [30, 150, 270].map(d => d * Math.PI / 180);                 // jaw directions (two upper diagonals + bottom)
   const PA = k => (18 + 36 * k) * Math.PI / 180;                         // tablet k sits at 18° + 36°k
@@ -82,7 +82,7 @@ E.shot('ChuckDial', ctx => {
     const halfG = new T.SphereGeometry(.2, 40, 20, 0, Math.PI);
     for (let k = 0; k < 10; k++) {
       const saf = SAF.includes(k);
-      const m = new T.MeshPhysicalMaterial({ color: new T.Color(saf ? '#FF8A1F' : '#ECEAE4'), roughness: saf ? .3 : .5, clearcoat: .6, emissive: new T.Color(saf ? '#FF7A10' : '#000000'), emissiveIntensity: 0, envMapIntensity: .8 });
+      const m = new T.MeshPhysicalMaterial({ color: new T.Color(saf ? '#FF7A1A' : '#ECEAE4'), roughness: saf ? .3 : .5, clearcoat: .6, emissive: new T.Color(saf ? '#FF5A00' : '#000000'), emissiveIntensity: 0, envMapIntensity: .8 });
       const pill = new T.Mesh(tabG, m); pill.scale.set(1, 1, .46); rig.add(pill); pills.push(pill);
       const dome = new T.Mesh(domeG, domeM.clone()); dome.scale.set(1, 1, .62); rig.add(dome); domes.push(dome);
     }
@@ -99,12 +99,12 @@ E.shot('ChuckDial', ctx => {
     const m = 170, pp = new Float32Array(m * 3), ps = [];
     for (let i = 0; i < m; i++) { const a = rnd() * Math.PI * 2, sp = .6 + rnd() * 1.9; ps.push([Math.cos(a) * sp, Math.sin(a) * sp * .7 + .5, rnd() * 1.4 + .3, .5 + rnd() * .6]) }
     puff = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(pp, 3)),
-      new T.PointsMaterial({ color: new T.Color('#FFB257'), size: .045, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending }));
+      new T.PointsMaterial({ color: new T.Color('#FF9A4A'), size: .045, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending }));
     puff.userData.seed = ps; rig.add(puff);
   }
 
   const CAM0 = [1.1, -2.2, 17.2], CAM1 = [.75, -1.6, 15.2], TGT = [0, -.15, 0];
-  const line = (html, top, fs, extra = '') => E.el(`<div class="abs" style="left:72px;top:${sy(top)}px;font-family:${HEAD};font-weight:700;font-size:${fs}px;line-height:1;color:${C.type};white-space:nowrap;z-index:6;opacity:0;${extra}">${html}</div>`);
+  const line = (html, top, fs, extra = '') => E.el(`<div class="abs" style="left:72px;top:${sy(top)}px;font-family:${HEAD};${HVAR};font-weight:800;font-size:${fs}px;line-height:1.02;color:${C.type};white-space:nowrap;z-index:6;opacity:0;${extra}">${html}</div>`);
   const enter = (el, t, t0, dur = .5) => { const k = out(E.P(t, t0, t0 + dur)); E.css(el, { opacity: String(k), transform: `translateX(${(1 - k) * -40}px)`, filter: `blur(${(1 - k) * 10}px)` }) };
 
   return {
@@ -125,13 +125,13 @@ E.shot('ChuckDial', ctx => {
       const rim = new T.DirectionalLight(new T.Color(C.cyan), 3.2); rim.position.set(6, 4, -2); g.scene.add(rim);
       const rim2 = new T.DirectionalLight(new T.Color('#2FB7C9'), 1.6); rim2.position.set(-6, -5, 3); g.scene.add(rim2);
       const fill = new T.HemisphereLight(new T.Color('#9FE8EE'), new T.Color('#06181B'), .35); g.scene.add(fill);
-      flash = new T.PointLight(new T.Color('#FFB257'), 0, 4, 1.5); rig.add(flash);
+      flash = new T.PointLight(new T.Color('#FF8A3A'), 0, 4, 1.5); rig.add(flash);
       bloom = g.passes.find(x => x.strength !== undefined);
       buildChuck(); buildDial(); buildAir();
       // copy: kicker 28 · heading 92 (Bricolage 700) — the type ladder; the cover's stake word is the impact
       layer.appendChild(E.el(`<div class="abs" style="left:0;top:${BAND}px;width:1080px;height:640px;z-index:5;background:linear-gradient(180deg,rgba(2,9,11,.92),rgba(2,9,11,.78) 38%,rgba(2,9,11,.35) 70%,rgba(2,9,11,0))"></div>`));
       layer.appendChild(E.el(`<div class="abs" style="left:0;top:${sy(1120)}px;width:1080px;height:${1635 - sy(1120)}px;z-index:5;background:linear-gradient(180deg,rgba(2,9,11,0),rgba(2,9,11,.7) 60%,rgba(2,9,11,.9))"></div>`));
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 30px ${BODY};color:rgba(${C.typeRGB},.82);z-index:6;opacity:0;white-space:nowrap">${E.esc(p.kicker[0])} <span style="font-family:${HEAD};font-weight:700;color:${C.saf}">${share}</span> ${E.esc(p.kicker[1])}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 30px ${BODY};color:rgba(${C.typeRGB},.82);z-index:6;opacity:0;white-space:nowrap">${E.esc(p.kicker[0])} <span style="font-family:${HEAD};${HVAR};font-weight:800;color:${C.saf}">${share}</span> ${E.esc(p.kicker[1])}</div>`);
       const [h1, h2, h3] = p.head;
       l1 = line(E.esc(h1), 220, 96);
       l2 = line(`${E.esc(h2)} <span data-asset="squeeze-word" style="display:inline-block;transform-origin:0 70%">${E.esc(p.stake)}</span>`, 326, 96);
@@ -146,7 +146,7 @@ E.shot('ChuckDial', ctx => {
       const sx = 1 - .1 * grip + .06 * settle(hit);
       sqzEl.style.transform = `scaleX(${sx.toFixed(4)})`;
       const ck = out(E.P(t, at.crack - .05, at.crack + .25));
-      sqzEl.style.color = ck > 0 ? `rgb(${Math.round(238 + (255 - 238) * ck)},${Math.round(246 + (154 - 246) * ck)},${Math.round(244 + (46 - 244) * ck)})` : C.type;
+      sqzEl.style.color = ck > 0 ? `rgb(${Math.round(238 + (255 - 238) * ck)},${Math.round(246 + (122 - 246) * ck)},${Math.round(244 + (26 - 244) * ck)})` : C.type;
       sqzEl.style.textShadow = ck > 0 ? `0 0 ${28 * ck}px rgba(${C.safRGB},${(.45 * ck).toFixed(3)})` : 'none';
       // camera: one slow push, monotonic
       const u = E.bez(.3, 0, .2, 1)(E.P(t, T0, N));

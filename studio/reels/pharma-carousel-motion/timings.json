@@ -2,8 +2,8 @@
  "source": "silent",
  "note": "No voice: the clock of the on-screen words (carousel motion slides 1-3). Anchors use t: times.",
  "voiceOffset": 0,
- "voiceEnd": 14.0,
- "duration": 14.0,
+ "voiceEnd": 17.0,
+ "duration": 17.0,
  "beats": [
   {
    "id": "slide1",
@@ -13,12 +13,12 @@
   {
    "id": "slide2",
    "start": 5.2,
-   "end": 7.4
+   "end": 10.4
   },
   {
    "id": "slide3",
-   "start": 7.4,
-   "end": 14.0
+   "start": 10.4,
+   "end": 17.0
   }
  ],
  "clauses": [],
@@ -54,33 +54,39 @@
    "clause": 1
   },
   {
+   "text": "fewer",
+   "start": 9.0,
+   "end": 9.3,
+   "clause": 1
+  },
+  {
    "text": "Hundreds",
-   "start": 7.6,
-   "end": 7.9,
+   "start": 10.6,
+   "end": 10.9,
    "clause": 2
   },
   {
    "text": "Three",
-   "start": 8.0,
-   "end": 8.2,
+   "start": 11.0,
+   "end": 11.2,
    "clause": 2
   },
   {
    "text": "groups",
-   "start": 11.7,
-   "end": 11.9,
+   "start": 14.7,
+   "end": 14.9,
    "clause": 3
   },
   {
    "text": "squeeze",
-   "start": 12.6,
-   "end": 12.9,
+   "start": 15.6,
+   "end": 15.9,
    "clause": 4
   },
   {
    "text": "quarter",
-   "start": 13.0,
-   "end": 13.4,
+   "start": 16.0,
+   "end": 16.4,
    "clause": 4
   }
  ]

@@ -4,8 +4,13 @@
  "theme": "noir",
  "supersample": 2,
  "facts": "studio/carousels/pharma-us-pricing-edge/notes.md · figures with two sources each: studio/reels/pharma-carousel-motion/prices.json",
- "status": "PREVIEW slides 1-3 (editor 2026-11-18: 'show first 3 slides', ultra HD, break the continuity). Slides 4-7 still to build.",
- "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": 3, "REHOOK 1": 3},
+ "status": "PREVIEW v2 slides 1-3 (editor 2026-11-18: glasses looked win98 → lab cylinders with laser HUD; font repeat → Fraunces; slide 3 palette repeat → the editor's navy/red/cream). Slides 4-7 still to build.",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 3
+ },
  "slides": [
   {
    "type": "cover",
@@ -14,52 +19,82 @@
    "title": "Three US buyers are *squeezing* India's drugmakers.",
    "figure": "61%",
    "cite": "prices.json figures:india_us_generic_share_pct (two sources)",
-   "clip": {"src": "pharma-carousel-motion", "from": 0, "to": 5.2, "y": 0.5},
+   "clip": {
+    "src": "pharma-carousel-motion",
+    "from": 0,
+    "to": 5.2,
+    "y": 0.5
+   },
    "slot": "signature",
    "component": "HOOK",
-   "source": "claude:ChuckDial"
+   "source": "claude:ChuckDial",
+   "palette": {
+    "ground": "#0F3B41",
+    "accent": "#FF7A1A"
+   }
   },
   {
    "type": "clip",
-   "look": "fizz-glass-studio-light",
+   "look": "lab-cylinders-hud-light",
    "src": "pharma-carousel-motion",
-   "frame": 7.3,
    "y": 0.5,
    "copy": [
-    "Operating margin, Jul–Sep 2025 vs 2026",
+    "Operating margin, Jul–Sep 2026",
     "4 of 5",
     "big drugmakers lost margin.",
-    "Zydus 24% was 32.9%", "Lupin 25.1% was 31.3%", "Dr Reddy's 20.6% was 26.7%", "Cipla 18.7% was 25%", "Aurobindo 21% was 20.3%",
+    "2025",
+    "Zydus 24% was 32.9%",
+    "Lupin 25.1% was 31.3%",
+    "Dr Reddy's 20.6% was 26.7%",
+    "Cipla 18.7% was 25%",
+    "Aurobindo 21% was 20.3%",
     "Not because America buys fewer pills."
    ],
    "cite": "prices.json figures:m_zydus, m_lupin, m_drl, m_cipla, m_aurobindo (two sources each)",
    "slot": "data",
    "component": "LOCK-IN",
-   "source": "data:effervescent-glass",
-   "chromeInk": "dark"
+   "source": "data:lab-cylinders (graduated, laser HUD)",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F1EEFA",
+    "accent": "#5B4BFF"
+   },
+   "from": 5.2,
+   "to": 10.4
   },
   {
    "type": "clip",
-   "look": "plinko-arcade-neon",
+   "look": "plinko-poster-print",
    "wild": true,
    "src": "pharma-carousel-motion",
-   "from": 7.4,
-   "to": 14.0,
+   "from": 10.4,
+   "to": 17.0,
    "y": 0.5,
    "copy": [
     "Who's buying",
     "Hundreds of sellers. Three buyers.",
-    "Price vs the brand", "1 maker 75–85%", "10+ makers 20–30%",
+    "Price vs the brand",
+    "1 maker 75–85%",
+    "10+ makers 20–30%",
     "Three groups buy about 80% of America's generic pills.",
     "That's the slow squeeze. The fast one takes one quarter."
    ],
    "cite": "prices.json figures:price_one_maker, price_ten_makers, buyers_share_pct (two sources each)",
    "slot": "wild",
    "component": "BODY 1",
-   "source": "claude:PlinkoBoard (fusion: arcade pin-board × neon dot-matrix)"
+   "source": "claude:PlinkoBoard × editor palette ref (lemons poster: royal navy, poster red, butter cream; 2026-11-18)",
+   "palette": {
+    "ground": "#12318F",
+    "accent": "#DA3B37"
+   }
   }
  ],
  "caption": "India makes 61% of the generic pills Americans take. Yet operating margins fell at four of the five biggest Indian drugmakers this year.\n\nThe reason isn't demand. Three US buying groups buy about 80% of those pills, and every new maker pushes the price down.\n\nSend this to the friend whose fund is heavy on pharma.\n\nNot investment advice. We explain; you decide.",
- "fonts": {"head": "Bricolage Grotesque", "body": "Satoshi"},
- "acronyms": ["US"]
+ "fonts": {
+  "head": "Fraunces",
+  "body": "Satoshi"
+ },
+ "acronyms": [
+  "US"
+ ]
 }
