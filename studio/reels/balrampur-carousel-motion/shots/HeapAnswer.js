@@ -42,7 +42,7 @@ E.shot('HeapAnswer', ctx => {
   const CAM0 = [0, 4.2, 9.4], CAM1 = [0, 4.05, 8.9], TGT = [0, 1.7, 0];
 
   return {
-    z: 10,
+    z: 12,
     win: [T0 - .02, END + .5],
     keys: [[T0, 478, 860, 1], [END, 478, 860, 1]],
     fast: [],

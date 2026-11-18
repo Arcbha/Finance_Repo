@@ -223,11 +223,16 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 """
 
 
+POST_CHROME = {"count": False, "spine": False}   # editor 2026-11-18: no slide counter, no progress line (carousel.json "chrome" turns them back on)
+
+
 def chrome(n, N, T, foot_left="", foot_right="", on_photo=False):
     prog = (n - 0.5) / N
+    count = f'''<div class="ct" data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{n:02d} / {N:02d}</div>''' if POST_CHROME.get("count") else ""
+    spine = f'''<div class="abs spine"><i style="width:{prog * 100:.2f}%"></i><u style="left:{prog * 100:.2f}%"></u></div>''' if POST_CHROME.get("spine") else ""
     return f'''<div class="abs bar{' dark' if on_photo else ''}"><div class="wm" data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
-  <div class="ct" data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{n:02d} / {N:02d}</div></div>
-<div class="abs spine"><i style="width:{prog * 100:.2f}%"></i><u style="left:{prog * 100:.2f}%"></u></div>
+  {count}</div>
+{spine}
 <div class="abs foot{' dark' if on_photo else ''}"><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_left}</span><span data-t data-bg="{'#000000' if on_photo else T['canvas'][1]}">{foot_right}</span></div>'''
 
 
@@ -265,7 +270,7 @@ def meme_html(s, tx, bg):
     chip = ""                                            # the MEME tag sits in the kicker slot above the card (layout grid), not on the picture
     card = (f'<div style="border-radius:26px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.28)">{bar}'
             f'<div style="position:relative;height:{640 if bar else 760}px">{img}{inner}{chip}</div></div>')
-    return tx("kick", s.get("kicker", "MEME"), st("margin-bottom:24px;color:#4A3F35")) + card + tx("body", s.get("under"), st("margin-top:30px;font-weight:600")) + tx("body", s.get("next"), st("margin-top:14px;font-weight:700"))
+    return tx("kick", s.get("kicker"), st("margin-bottom:24px;color:#4A3F35")) + card + tx("body", s.get("under"), st("margin-top:30px;font-weight:600")) + tx("body", s.get("next"), st("margin-top:14px;font-weight:700"))
 
 
 def st(v):
@@ -610,6 +615,7 @@ def main():
     try:
         d, spec, slides, theme = load(a.slug)
         POST_FONTS.update(spec.get("fonts") or {})
+        POST_CHROME.update(spec.get("chrome") or {})
         T = THEMES[theme]
         out = d / "out"
         if not a.audit and out.exists():

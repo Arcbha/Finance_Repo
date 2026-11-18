@@ -32,8 +32,7 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 | `clip` | `src` (studio reel slug or repo .mp4), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title`, optional `copy` [strings burnt into the shot, for the audit] | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
 | `end` | `line`, `cta` | last slide, always. Brand only, no third-party marks. |
 
-Every slide gets the top bar (wordmark + n/N), the spine line with the progress dot (it runs off the right edge into
-the next slide, so the swipe reads as one strip) and the footer (Swipe → on the cover).
+Every slide gets the top bar with the wordmark only and the footer (Swipe → on the cover). **No slide counter (n/N) and no progress line** (editor 2026-11-18); carousel.json `"chrome": {"count": true, "spine": true}` brings them back for a post that needs them.
 
 **The visual matrix:** `studio/VISUAL-MATRIX.md` (golden): every slide is a slot (signature · wild · meme · data · explainer · proof · signature-return), counts per post and the mapping onto the script rulebook; audit "Slot mix". Slide type `meme` renders a format from `studio/memes/` (`format`, `captions`, `under`, `next`).
 
