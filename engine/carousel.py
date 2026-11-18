@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 W, H = 1080, 1350
-SCALE = [1]                      # carousel.json "scale": 2 → slides written at 2160×2700 (ultra HD; layout stays in 1080×1350 px)
+SCALE = [1]                      # carousel.json "supersample": 2 → everything is drawn at 2× (overlays at device scale 2, a scale-2 companion
+                                 # reel) and scaled down with Lanczos to 1080×1350: same Instagram size, ultra-detailed (editor 2026-11-18)
 MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
 TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme"}
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
@@ -422,7 +423,7 @@ def is_video(s):
 
 def make_frame(s, overlay_png, out_png):
     from PIL import Image
-    t, y, S = float(s["frame"]), float(s.get("y", 0.5)), SCALE[0]
+    t, y = float(s["frame"]), float(s.get("y", 0.5))
     still = ROOT / "studio/reels" / s["src"] / "build/stills" / f"s_{t:05.2f}.png"
     if still.exists():
         im = Image.open(still).convert("RGB")
@@ -430,7 +431,7 @@ def make_frame(s, overlay_png, out_png):
         tmp = out_png.with_suffix(".frame.png")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t}", "-i", str(clip_source(s["src"])), "-frames:v", "1", str(tmp)], check=True)
         im = Image.open(tmp).convert("RGB"); tmp.unlink()
-    w, h = W * S, H * S
+    w, h = W, H                  # supersampled source → Lanczos down to the post size
     im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     top = round((im.height - h) * y)
     im = im.crop((0, top, w, top + h))
@@ -468,8 +469,8 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
     y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
     pad = f",tpad=stop_mode=clone:stop_duration={hold:.2f}" if hold > 0 else ""
-    w, h = W * SCALE[0], H * SCALE[0]
-    vf = (f"[0:v]scale={w}:-2:flags=lanczos,crop={w}:{h}:0:'(ih-{h})*{y}',setsar=1[v];[1:v]scale={w}:{h}[ov];[v][ov]overlay=0:0:format=auto{pad},format=yuv420p[o]")
+    w, h = W, H                  # the 2× source and overlay are scaled DOWN here (supersampling), never shipped at 2×
+    vf = (f"[0:v]scale={w}:-2:flags=lanczos,crop={w}:{h}:0:'(ih-{h})*{y}',setsar=1[v];[1:v]scale={w}:{h}:flags=lanczos[ov];[v][ov]overlay=0:0:format=auto{pad},format=yuv420p[o]")
     dur = (z - a) + max(0.0, hold)
     ins, amap = [], ["-map", "0:a?"]
     if music:
@@ -480,7 +481,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
                f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
         amap = ["-map", "[a]"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
-                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18" if SCALE[0] == 1 else "14", "-preset", "medium" if SCALE[0] == 1 else "slow",
+                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18" if SCALE[0] == 1 else "12", "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
@@ -497,7 +498,6 @@ def contact(out_dir, files, dest):
             frame = f.with_suffix(".jpg")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(f), "-frames:v", "1", str(frame)], check=True)
             im = Image.open(frame).convert("RGB"); frame.unlink()
-            im = im.resize((W, H))
             ImageDraw.Draw(im).rounded_rectangle((W - 230, H - 120, W - 60, H - 60), 14, fill=(10, 92, 255))
             ImageDraw.Draw(im).text((W - 205, H - 108), "VIDEO", fill="white", font_size=34)
         sheet.paste(im.resize((tw, th)), (g + k * (tw + g), g))
@@ -741,7 +741,7 @@ def main():
         d, spec, slides, theme = load(a.slug)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
-        SCALE[0] = max(1, min(3, int(spec.get("scale", 1))))
+        SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"
         if not a.audit and out.exists():

@@ -1,7 +1,7 @@
 # Indian pharma's US squeeze: "Three buyers, one cliff": carousel storyboard (v2)
 
 **Format:** Instagram carousel · 4:5 (1080×1350) · 7 slides · **4 video + 3 stills** · ≈ 40 s if every slide is watched · silent-first.
-**Status:** slides 1–3 BUILT (preview, `out/01.mp4`, `02.png`, `03.mp4`, 2160×2700 ultra HD); slides 4–7 to build. Motion source `studio/reels/pharma-carousel-motion` (scale 2).
+**Status:** slides 1–3 BUILT (preview, `out/01.mp4`, `02.png`, `03.mp4`, 1080×1350, ultra-detailed: drawn at 2× and scaled down); slides 4–7 to build. Motion source `studio/reels/pharma-carousel-motion` (scale 2).
 **v2 (editor 2026-11-18):** slide 7 ends with the brand + "Capital markets, in under a minute." + Follow · meme = Jethalal · attractive palette · ultra HD · no continuation of one visual language: every slide is its own world, saffron (= India) is the only thread.
 **Fonts:** Satoshi (body) + **Bricolage Grotesque** (headline + figures, has ₹): ink-trap shapes read like a printed drug label.
 **Palettes (one world per slide):** 1 midnight teal + brushed steel + saffron glow · 2 lilac-to-peach studio sweep, mint fizz, coral · 3 violet-black arcade, magenta pegs, cyan rails, lime dot-matrix · 4 clean spreadsheet white + green/red cells · 5 navy blueprint + white line · 6 the meme's own photo · 7 back to teal steel (the loop).

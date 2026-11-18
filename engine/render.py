@@ -54,7 +54,7 @@ async def launch(p):
 
 def reel_scale(reel):
     """shotlist.json "scale": 2 → every frame is captured at 2160×3840 (device pixel ratio 2; E.gl and the shots' canvases
-    follow window.devicePixelRatio). For posts that must look ultra-sharp (editor 2026-11-18, carousels). Default 1."""
+    follow window.devicePixelRatio). The supersampled source for posts that must look ultra-detailed: carousel.py scales it down to 1080×1350 (editor 2026-11-18: same resolution, more detail). Default 1."""
     try:
         return max(1, min(3, int(json.loads((reel / "shotlist.json").read_text()).get("scale", 1))))
     except Exception:  # noqa: BLE001
