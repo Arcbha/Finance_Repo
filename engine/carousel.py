@@ -268,8 +268,8 @@ def meme_html(s, tx, bg):
                 inner += (f'<div data-t data-bg="#000000" style="position:absolute;left:{L["x"] * 100:.1f}%;top:{L["y"] * 100:.1f}%;transform:translate(-50%,-50%);'
                           f'{imp};font-size:{int(ft.get("size", 84) * .62)}px;white-space:nowrap">{html.escape(up(v))}</div>')
     else:                                                    # caption-bar: a white bar above the picture
-        bar = (f'<div data-t data-bg="#FFFFFF" style="background:#fff;color:#111;padding:26px 30px;font:{ft.get("weight", 600)} {ft.get("size", 44)}px Inter,sans-serif;'
-               f'line-height:1.18">{html.escape(caps.get("bar", ""))}</div>')
+        bar = (f'<div data-t data-bg="#FFFFFF" style="background:#fff;color:{ft.get("fill", "#111")};padding:26px 30px;font-family:\'{ft.get("family", "Inter")}\',Impact,sans-serif;'
+               f'font-weight:{ft.get("weight", 600)};font-size:{ft.get("size", 44)}px;line-height:1.08;text-wrap:balance">{html.escape(up(caps.get("bar", "")))}</div>')   # meme text: always capitals (editor 2026-11-18)
     chip = ""                                            # the MEME tag sits in the kicker slot above the card (layout grid), not on the picture
     card = (f'<div style="border-radius:26px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.28)">{bar}'
             f'<div style="position:relative;height:{640 if bar else 760}px">{img}{inner}{chip}</div></div>')
@@ -553,6 +553,44 @@ def font_history(slug, n_posts=6, n_reels=5):
         for fam in set(re.findall(r"'([A-Z][A-Za-z ]+?)'", txt)):
             used.append((f"reel {r.name}", fam))
     return used
+
+
+def freshness(slug, d, spec, slides):
+    """editor 2026-11-18: "show me which things are different from last [post] … font, colour etc." → freshness.md on every render:
+    this post vs the last post (fonts, palettes, looks, meme) and each slide vs the one before it (ground/accent ΔE, look)."""
+    preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+    prev = [k for k in preg if k != slug][-1:] or [None]
+    last = prev[0]
+    lf = freg.get(last, {}) if last else {}
+    f = spec.get("fonts") or {}
+    L = [f"# Freshness · {slug}", "", f"Compared with the last post: **{last or '—'}**. Written by engine/carousel.py on every render.", "",
+         "## Post vs last post", "| | last post | this post | fresh? |", "|---|---|---|---|",
+         f"| Headline face | {lf.get('head', '—')} | {f.get('head', '—')} | {'✓ new' if lf.get('head') != f.get('head') else '✗ same'} |",
+         f"| Body face | {lf.get('body', '—')} | {f.get('body', '—')} | {'✓ new' if lf.get('body') != f.get('body') else '= fixed by the editor (roster.fixed.body)'} |"]
+    lp = preg.get(last, []) if last else []
+    def fmt(e): return f"`{e.get('look')}` {e['ground']} / {e['accent']}"
+    for n, sl in enumerate(slides, 1):
+        pl = sl.get("palette")
+        old = next((e for e in lp if e["slide"] == n), None)
+        if not pl or sl["type"] == "meme":
+            L.append(f"| Slide {n} | {fmt(old) if old else '—'} | `{sl.get('look')}` ({sl.get('source', '')}) | ✓ {'meme format ' + sl.get('format', '') if sl['type'] == 'meme' else ''} |")
+            continue
+        if old:
+            dg, da = delta_e(pl["ground"], old["ground"]), delta_e(pl["accent"], old["accent"])
+            ok = dg >= 25 or da >= 20
+            L.append(f"| Slide {n} | {fmt(old)} | `{sl.get('look')}` {pl['ground']} / {pl['accent']} | {'✓' if ok else '✗'} ground ΔE {dg:.0f} · accent ΔE {da:.0f} |")
+        else:
+            L.append(f"| Slide {n} | — | `{sl.get('look')}` {pl['ground']} / {pl['accent']} | ✓ |")
+    L += ["", "## Slide to slide (the swipe must change ground, medium or scale)", "| swipe | from | to | ground ΔE | accent ΔE |", "|---|---|---|---|---|"]
+    for n in range(1, len(slides)):
+        a, b = slides[n - 1], slides[n]
+        pa, pb = a.get("palette"), b.get("palette")
+        dg = f"{delta_e(pa['ground'], pb['ground']):.0f}" if pa and pb else "photo"
+        da = f"{delta_e(pa['accent'], pb['accent']):.0f}" if pa and pb else "—"
+        L.append(f"| {n} → {n + 1} | `{a.get('look')}` | `{b.get('look')}` | {dg} | {da} |")
+    (d / "freshness.md").write_text("\n".join(L) + "\n")
+    return d / "freshness.md"
 
 # ---------------------------------------------------------------- audit
 # real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
@@ -889,6 +927,8 @@ def main():
             contact(out, files, d / "contact.jpg")
             (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
         txt, ok = audit(a.slug, d, spec, slides, theme, meas)
+        fr = freshness(a.slug, d, spec, slides)
+        print(f"· freshness → {fr.relative_to(ROOT)}")
         print(txt.rstrip())
         if not a.audit:
             reg = json.loads(WILD_REG.read_text()) if WILD_REG.exists() else {}

@@ -7,11 +7,11 @@
   "three"
  ],
  "scale": 2,
- "duration": 17.0,
+ "duration": 31.0,
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v2, slides 1-3). Silent. Rendered at scale 2 (2160x3840) as the supersampled source: the carousel scales it down to 1080x1350 (same size, ultra-detailed). Slides: 1 ConstructCover 0-5.2 (the cover: cover playbook × Constructivism) · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (the WILD slide). All video. Each slide its own world and palette (editor 2026-11-18: break the continuity): midnight-teal steel + deep saffron · pearl lab + electric indigo HUD · the editor's poster palette (royal navy, poster red, butter cream); India = saffron / butter yellow. Composed inside the central 4:5 band (world y 285-1635), cut by carousel.py at y 0.5. Type: Fraunces (headline + figures, soft serif) + Satoshi (body).",
+ "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v4). Silent. Rendered at scale 2 (2160x3840), shipped 1080x1350. Slides: 1 SqueezeCover 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (wild) · 4 SheetCliff 17.0-23.0 · 5 InhalerBlueprint 23.0-25.0 (designed still, frame 24.95) · [6 = the meme still] · 7 ReceiptReturn 25.0-31.0 (receipt + end card). Every slide its own world; saffron = India is the thread. Type: Fraunces (headline + figures) + Satoshi (body).",
  "novelty": [
   {
    "id": "lab-cylinder-laser-hud",
@@ -24,28 +24,44 @@
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
   },
   {
-   "id": "constructivist-chuck-cover",
+   "id": "capsule-press-cover",
    "kind": "shot",
-   "what": "constructivist cover: a B/W steel chuck inside a giant saffron circle; the jaws pinch both the pill dial and the circle out of round; the stake word slams in on a diagonal band and is squeezed"
+   "what": "constructivist cover: three cream jaws stamped 'US buyer' press a 'Made in India' capsule inside a saffron circle; capsule and circle pinch, the capsule cracks"
+  },
+  {
+   "id": "spreadsheet-unhide-row",
+   "kind": "shot",
+   "what": "a live dark spreadsheet: the hero −29% lands, a cursor right-clicks the hidden-row marker, 'Unhide row' reveals the business without the one drug"
+  },
+  {
+   "id": "inhaler-engineering-drawing",
+   "kind": "shot",
+   "what": "an inhaler drawn line by line on cream graph paper with dimension lines and callouts"
+  },
+  {
+   "id": "receipt-printout-end",
+   "kind": "shot",
+   "what": "the jaws recoil off an inhaler they can't grip; a till receipt prints the story in four lines; Follow ticks to Following"
   }
  ],
  "shots": [
   {
-   "type": "ConstructCover",
+   "type": "SqueezeCover",
    "props": {
     "head": [
      "Three US buyers",
      "India's drugmakers."
     ],
     "pre": "are",
-    "stake": "squeezing"
+    "stake": "squeezing",
+    "jawLabel": "US buyer",
+    "print": "Made in India"
    },
    "anchors": {
     "in": "t:0",
-    "jaws": "t:1.1",
+    "jaws": "t:1.0",
     "contact": "t:2.5",
-    "crack": "t:3.1",
-    "spin": "t:3.6"
+    "crack": "t:3.1"
    }
   },
   {
@@ -117,6 +133,110 @@
     "flood": "t:13.0",
     "sub": "t:14.6",
     "rehook": "t:15.5"
+   }
+  },
+  {
+   "type": "SheetCliff",
+   "props": {
+    "kicker": "Dr Reddy's US generics",
+    "head": [
+     "One drug did",
+     "the damage."
+    ],
+    "accent": "damage",
+    "cols": [
+     "Sales",
+     "Change"
+    ],
+    "rowAll": {
+     "label": "All",
+     "sales": "$264 million",
+     "change": "−29%"
+    },
+    "rowEx": {
+     "label": "Without Revlimid",
+     "change": "Up double digits"
+    },
+    "menu": "Unhide row",
+    "note": "Revlimid, a cancer drug: rivals were capped till 31 Jan.",
+    "rehook": "So they're changing what they make."
+   },
+   "anchors": {
+    "in": "t:17.0",
+    "row": "t:17.9",
+    "hero": "t:18.4",
+    "cursor": "t:18.9",
+    "unhide": "t:20.3",
+    "note": "t:21.2",
+    "rehook": "t:21.9"
+   }
+  },
+  {
+   "type": "InhalerBlueprint",
+   "props": {
+    "kicker": "The way out",
+    "head": [
+     "Drugs that are",
+     "hard to copy."
+    ],
+    "accent": "hard to copy",
+    "hero": "45–50",
+    "heroLabel": "Cipla's planned US filings in 3 years",
+    "none": "None are plain generics.",
+    "callouts": [
+     "Few makers",
+     "Price holds"
+    ],
+    "last": "The catch: these take years and cost more."
+   },
+   "anchors": {
+    "in": "t:23.0",
+    "draw": "t:23.1",
+    "hero": "t:23.35"
+   }
+  },
+  {
+   "type": "ReceiptReturn",
+   "props": {
+    "close": [
+     "Volume was the edge.",
+     "Hard to copy is next."
+    ],
+    "accent": "Hard to copy",
+    "receiptTitle": "Receipt",
+    "rows": [
+     [
+      "Made in India",
+      "61%"
+     ],
+     [
+      "Bought by 3 groups",
+      "~80%"
+     ],
+     [
+      "Margins down",
+      "4 of 5"
+     ],
+     [
+      "Way out",
+      "Hard to copy"
+     ]
+    ],
+    "brand": [
+     "Rupee",
+     "Mechanics"
+    ],
+    "tagline": "Capital markets, in under a minute.",
+    "follow": "Follow",
+    "following": "Following ✓"
+   },
+   "anchors": {
+    "in": "t:25.0",
+    "jaws": "t:25.7",
+    "recoil": "t:26.5",
+    "print": "t:27.1",
+    "brand": "t:28.6",
+    "tick": "t:29.8"
    }
   }
  ]

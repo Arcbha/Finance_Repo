@@ -5,13 +5,13 @@ Story: `news/inbox/pharma-us-pricing-edge` (editor screenshots 2026-11-18). Neve
 ## Structure
 HOOK: Three US buyers are squeezing India's drugmakers.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (contrast): India makes 61% of America's generic pills. Yet margins fell at 4 of 5 big drugmakers. Not because America buys fewer pills.
+LOCK-IN (contrast): Margins fell at 4 of 5 big drugmakers. Not because America buys fewer pills.
 BODY 1 — insight: the problem isn't demand, it's who's buying: three groups buy ~80%, and every new maker cuts the price.
 REHOOK 1: That's the slow squeeze. The fast one takes one quarter.
-BODY 2 — insight: Dr Reddy's US business grew without Revlimid; one drug losing protection caused the whole −29%.
-REHOOK 2: The catch: these take years and cost more.
+BODY 2 — insight: Dr Reddy's US business grew without Revlimid; one drug losing its protection caused the whole −29%.
+REHOOK 2: So they're changing what they make.
 BODY 3 — insight: the way out is drugs that are hard to copy; Cipla's next 45–50 US filings include no plain generics.
-CLOSING: Making the most pills was India's edge. Making the hard ones is the next.
+CLOSING: Volume was the edge. Hard to copy is next.
 CTA: Send this to the friend whose fund is heavy on pharma.
 
 ## Facts

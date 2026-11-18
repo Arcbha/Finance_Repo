@@ -12,7 +12,7 @@ E.shot('LabCylinders', ctx => {
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), drainE = E.bez(.45, 0, .2, 1), snap = E.bez(.34, 1.4, .64, 1);
   const HEAD = "Fraunces, 'DM Serif Display', serif", HVAR = "font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 0", BODY = "Satoshi, Inter, sans-serif";
-  const n = p.cyl.length, COL = 936 / n, GH = 350, GR = 50, FOOT = 16, TOP = 632, MAXM = 36;
+  const n = p.cyl.length, COL = 936 / n, GH = 336, GR = 50, FOOT = 16, TOP = 630, MAXM = 36;
   const gx = i => 72 + COL * (i + .5);
   const level = m => (GH - FOOT - 22) * (m / MAXM);
   const wx = x => x - 540, wy = y => 675 - y;
@@ -107,9 +107,9 @@ E.shot('LabCylinders', ctx => {
       els.h2 = add(E.esc(p.head[1]).replace(E.esc(p.accent), `<span style="color:${C.indigo}">${E.esc(p.accent)}</span>`), 500, `font-family:${HEAD};${HVAR};font-weight:800;font-size:86px;line-height:1.02;color:${C.ink}`);
       els.labels = p.cyl.map((f, i) => {
         const up = f.fig.value >= f.fig.prev;
-        return add(`<div style="font:700 22px ${BODY};color:rgba(${C.inkRGB},.72)">${E.esc(f.name)}</div>
-          <div style="font-family:${HEAD};${HVAR};font-weight:800;font-size:38px;line-height:1.08;color:${up ? C.gain : C.loss}">${f.fig.value}%</div>
-          <div style="font:600 20px ${BODY};color:rgba(${C.inkRGB},.5)">was ${f.fig.prev}%</div>`, TOP + GH + 16, `width:${COL}px;text-align:center`, gx(i) - COL / 2);
+        return add(`<div style="font:700 27px ${BODY};color:rgba(${C.inkRGB},.78)">${E.esc(f.name)}</div>
+          <div style="font-family:${HEAD};${HVAR};font-weight:900;font-size:56px;line-height:1.02;color:${up ? C.gain : C.loss}">${f.fig.value}%</div>
+          <div style="font:700 25px ${BODY};color:rgba(${C.inkRGB},.6)">was ${f.fig.prev}%</div>`, TOP + GH + 10, `width:${COL}px;text-align:center`, gx(i) - COL / 2);
       });
       // HUD: a lock marker on each meniscus, a dashed base axis, corner brackets
       els.svg = E.el(`<svg class="abs" width="1080" height="1350" viewBox="0 0 1080 1350" style="left:0;top:${BAND}px;z-index:5;overflow:visible"></svg>`); layer.appendChild(els.svg);
@@ -119,7 +119,7 @@ E.shot('LabCylinders', ctx => {
       els.lead = p.cyl.map(() => mk('polyline', { fill: 'none', stroke: C.indigo, 'stroke-width': 1.6, opacity: 0 }));
       els.dot = p.cyl.map(() => mk('circle', { r: 4.5, fill: C.indigo, opacity: 0 }));
       els.tag = add(`<span style="display:inline-block;width:14px;height:3px;background:${C.saf};vertical-align:middle;margin-right:8px;border-radius:2px"></span>${E.esc(p.ringLabel)}`, 0, `font:700 20px ${BODY};color:#C2560B`);
-      els.last = add(E.esc(p.last), 1118, `font:700 44px ${BODY};color:${C.ink}`);
+      els.last = add(E.esc(p.last), 1124, `font:700 44px ${BODY};color:${C.ink}`);
     },
     render(t) {
       const enter = (el, t0, dur = .45) => { const k = out(E.P(t, t0, t0 + dur)); E.css(el, { opacity: String(k), transform: `translateX(${(1 - k) * -40}px)`, filter: `blur(${(1 - k) * 8}px)` }) };
