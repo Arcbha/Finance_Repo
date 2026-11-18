@@ -12,7 +12,7 @@
 'use strict';
 E.shot('CrtPhosphor', ctx => {
   const { props: p, at, layer } = ctx;
-  const T0 = at.in, END = T0 + 7.5;
+  const T0 = at.in, END = T0 + 7.5, INTRO = at.dots - .35;   // the intro (power-on, heading, dots) finishes before T0: the slide opens on Step 1 (editor 2026-11-18)
   const C = { bg: '#050304', amber: [255, 178, 63], pink: [255, 46, 154], white: [255, 236, 214], type: '#F7EFE3', typeRGB: '247,239,227' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), fly = E.bez(.55, 0, .2, 1), snap = E.bez(.3, 1.3, .5, 1);
@@ -57,7 +57,7 @@ E.shot('CrtPhosphor', ctx => {
   }
 
   return {
-    z: 7,
+    z: 10,                                                                    // above the ban slide (z 9), so its tail never shows here
     win: [T0 - .02, END + .5],
     keys: [[T0, 478, 860, 1], [END, 478, 860, 1]],
     fast: [[at.step2 - .04, at.step2 + .12]],
@@ -93,9 +93,9 @@ E.shot('CrtPhosphor', ctx => {
     render(t) {
       if (!sampled && !sample()) return;
       const tt = t - T0;
-      E.css(kick, { opacity: String(out(E.P(t, T0 + .15, T0 + .5))) });
+      E.css(kick, { opacity: String(out(E.P(t, INTRO + .15, INTRO + .5))) });
       const sw = E.P(t, at.step2 - .1, at.step2 + .12), jit = sw > 0 && sw < 1 ? Math.sin(tt * 190) * 14 : 0;
-      h1.forEach((el, i) => { const k = out(E.P(t, T0 + .25 + i * .25, T0 + .65 + i * .25)); E.css(el, { opacity: String(k * (1 - sw)), transform: `translateX(${(1 - k) * -40 + jit}px)` }) });
+      h1.forEach((el, i) => { const k = out(E.P(t, INTRO + .25 + i * .25, INTRO + .65 + i * .25)); E.css(el, { opacity: String(k * (1 - sw)), transform: `translateX(${(1 - k) * -40 + jit}px)` }) });
       h2.forEach(el => E.css(el, { opacity: String(sw), transform: `translateX(${-jit}px)` }));
       const starts = [at.sub1, at.sub2, at.step2 + .15, at.worth + .2], ends = [at.sub2, at.step2, at.worth + .2, 1e9];
       subs.forEach((el, n) => { const off = E.P(t, ends[n] - .16, ends[n]); el._w.forEach((w, i) => E.css(w, { opacity: String(out(E.P(t, starts[n] + i * .075, starts[n] + .2 + i * .075)) * (1 - off)) })) });
@@ -103,7 +103,7 @@ E.shot('CrtPhosphor', ctx => {
       E.css(tagS, { left: (BOWL.x - 70) + 'px', top: (BOWL.y - 128) + 'px', opacity: String(ks) });
       const ka = out(E.P(t, at.acid, at.acid + .3)) * (1 - E.P(t, at.step2 - .2, at.step2));
       E.css(tagA, { left: (BOWL.x - 110) + 'px', top: (BOWL.y - 128) + 'px', opacity: String(ka) });
-      const kon = E.P(t, T0, T0 + .34), open = E.bez(.7, 0, .2, 1)(kon);
+      const kon = E.P(t, INTRO, INTRO + .34), open = E.bez(.7, 0, .2, 1)(kon);
       E.css(scr, { transform: `scaleY(${.008 + .992 * open}) scaleX(${.92 + .08 * Math.min(1, kon * 3)})`, filter: `brightness(${1 + 2.2 * (1 - open) + (sw > 0 && sw < 1 ? .8 : 0)})` });
       g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#060304'; g.fillRect(0, 0, SW, SH);
       const rollY = (E.P(t, at.roll, at.roll + .6)) * (SH + 160) - 80, inRoll = t > at.roll && t < at.roll + .6;

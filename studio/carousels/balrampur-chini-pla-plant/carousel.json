@@ -48,7 +48,8 @@
    ],
    "slot": "data",
    "component": "LOCK-IN",
-   "source": "data:syrup-pour"
+   "source": "data:syrup-pour",
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -68,7 +69,8 @@
     "NOV 2026 – OCT 2027",
     "No ethanol from sugar till Oct 2027.",
     "Sounds bad for a sugar mill? Not if it makes plastic."
-   ]
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
