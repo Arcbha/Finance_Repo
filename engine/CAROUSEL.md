@@ -79,7 +79,7 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
   type keeps its face's own spacing (`letter-spacing` 0 / normal: no tracked-out kickers, no tightened headlines) and is set in
   sentence case ("How sugar becomes plastic", "Not allowed", "₹6,300 Cr"). Never `text-transform: uppercase`, never a
   `toUpperCase()`, never a caps word typed into copy. Allowed in capitals: real acronyms and tickers as they are written
-  (NSE, BALRAMCHIN, PLA, FY26), and the meme slide's native lettering. Emphasis comes from weight, size and
+  (NSE, BALRAMCHIN, PLA, FY26), and the meme's lettering, which is always capitals (editor 2026-11-18). Emphasis comes from weight, size and
   colour, never from caps or spacing.
 - **Text gradients: at least 4 colour stops** (5 is better) so the ramp is smooth; never a 2–3 stop gradient on type. Keep ≥ 3:1
   contrast at the lightest stop.

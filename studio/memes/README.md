@@ -26,6 +26,7 @@ studio/memes/<format-id>/
  "credit": "source of the template image"
 }
 ```
+- **Meme text is ALWAYS in capitals** (editor, 2026-11-18): the one exception to PLAYBOOK P16; the rest of the post stays sentence case. The meme slide's own lines under the picture (rehook, note) follow P16.
 - `layout`: **top-bottom** (classic white caps with black stroke on the picture), **caption-bar** (a white bar above the picture
   with black sentence-case text, the modern Twitter/IG format), **labels** (words placed on parts of the picture at x/y as 0–1
   of the template, e.g. distracted boyfriend).
