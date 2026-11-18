@@ -81,6 +81,10 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
   with a 0.3 s blur-to-sharp · one impact per slide · subtitles word by word (≈ 0.085 s/word) · end on a ≥ 1.0–1.5 s still read.
   Text enters from the left (−40 px → 0), never travels upward into place, never exits mid-slide. Stills: 3–4.5 s of reading.
 
+**End hold (editor 2026-11-18, audit "End hold"):** Instagram loops every video slide and the most information arrives at the end, so each
+video slide ends on its finished last frame held still (`hold`, default 3 s; the end card 4 s; ≥ 2.5 s) before the loop restarts. Build the
+shot so the last frame is the complete picture (every label, figure and line on screen), and so it reads alone.
+
 ## Copy rules (the reel rules, adapted for reading)
 - **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, summary, closing + CTA). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).
 - **Slide 1 stops the thumb**: the viewer's money in ≤ 9 words (T15 stakes-first, T26 arresting frame). Never a topic label.
