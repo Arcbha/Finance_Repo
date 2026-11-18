@@ -29,7 +29,8 @@ THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
 WILD_REG = ROOT / "studio/carousels/wild-looks.json"      # look → the carousel that owns it (a wild look is used once, ever)
-LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38}
+LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 60}   # explain_words: full sentences need room (editor 2026-11-18)
+SHOT_TXT = {}
 
 
 class SpecError(Exception):
@@ -193,7 +194,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 .abs{{position:absolute}}
 {font_override()}
 .bar{{left:{MARGIN}px;right:{MARGIN}px;top:58px;height:40px;display:flex;justify-content:space-between;align-items:center}}
-.wm{{font-weight:650;font-size:27px}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
+.wm{{font-weight:650;font-size:28px}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
 .ct{{font-weight:600;font-size:24px;color:{T['sub']}}}
 .spine{{left:0;width:{W}px;top:1218px;height:4px;background:{T['track']};border-radius:2px}}
 .spine i{{position:absolute;left:0;top:0;height:4px;background:{T['accent']}}}
@@ -592,6 +593,102 @@ def freshness(slug, d, spec, slides):
     (d / "freshness.md").write_text("\n".join(L) + "\n")
     return d / "freshness.md"
 
+
+# ---------------------------------------------------------------- burnt-in copy: measure what the viewer actually sees
+# (editor 2026-11-18: "so many font sizes? … why audit failed in typography rules" — the audit only measured the carousel's own
+# HTML overlay, never the text inside the companion reel's video slides; E-039)
+TYPE_TIERS = {"tag": 28, "body": 44, "heading": 96}          # px on the 1080 canvas; the hero is any ONE size ≥ 118 per slide
+SHOT_TEXT_JS = """() => { const out = []; for (const e of document.querySelectorAll('body *')) {
+  if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+  if (e.closest('[data-ui]')) continue;                      // interface chrome inside a shot (sheet letters, row numbers, a formula bar)
+  let op = 1, el = e; while (el && el !== document.body) { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') { op = 0; break } op *= parseFloat(cs.opacity); el = el.parentElement }
+  if (op < 0.3) continue; const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom < 300 || r.top > 1620) continue;
+  out.push({ text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(), px: parseFloat(getComputedStyle(e).fontSize), y: r.top }) }
+  return out }"""
+
+
+def shot_text(slides):
+    """{slide index: [{text, px}]} for every slide cut from a companion reel, measured on its final (held) frame"""
+    import render as R
+    from playwright.async_api import async_playwright
+    want = {}
+    for i, s in enumerate(slides):
+        src = s.get("clip") if s["type"] in ("cover", "end") else s
+        if not isinstance(src, dict) or not src.get("src") or s["type"] == "meme":
+            continue
+        reel = ROOT / "studio/reels" / src["src"]
+        if not (reel / "build/timeline.json").exists():
+            continue
+        t = float(src["frame"]) if src.get("frame") is not None else float(src.get("to", 8)) - 0.05
+        want.setdefault(reel, []).append((i, t))
+    out = {}
+    if not want:
+        return out
+    port = R.serve()
+
+    async def run():
+        async with async_playwright() as p:
+            for reel, items in want.items():
+                b, pg = await R.open_page(p, R.page_url(port, reel), 1)
+                for i, t in items:
+                    await pg.evaluate(f"window.render({t})")
+                    out[i] = await pg.evaluate(SHOT_TEXT_JS)
+                await b.close()
+    asyncio.run(run())
+    return out
+
+
+def ladder_problems(items):
+    bad, heroes = [], set()
+    for x in items:
+        px = round(x["px"])
+        if px >= 118:
+            heroes.add(px); continue
+        if not any(abs(px - v) <= (3 if v >= 90 else 2) for v in TYPE_TIERS.values()):
+            bad.append(f"{px}px '{x['text'][:24]}'")
+    if len(heroes) > 1:
+        bad.append("heroes at " + "/".join(f"{h}px" for h in sorted(heroes)) + " (one hero size a slide)")
+    return bad
+
+
+def depth_of(path):
+    """the reels' Netflix-vs-Discovery measure (style_audit.py, T17) on one slide: flat share + cinema score"""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", "fps=1,scale=108:135", "-frames:v", "12", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    if not raw:
+        return None
+    F = np.frombuffer(raw, np.uint8).reshape(-1, 135, 108, 3).astype(float)
+    flat = np.array([(np.abs(f - np.median(f.reshape(-1, 3), 0)).max(2) < 14).mean() for f in F])
+    L = F @ [0.299, 0.587, 0.114]
+    depth = float(np.mean([np.percentile(x, 90) - np.percentile(x, 10) for x in L]))
+    sat = float(np.mean((F.max(3) - F.min(3)) / (F.max(3) + 1e-3)))
+    return {"flat": float(flat.mean()), "cinema": depth / 90 + sat / 0.45 + (1 - float((flat > 0.55).mean()))}
+
+
+# plain English on explainer slides (editor 2026-11-18: "how were rivals capped? price or quantity … use full English sentences in
+# explainer slides else it will get skipped … 'Volume was the edge'? by whom? … 80% what? … hard to copy what?")
+VAGUE = {r"\bcapped\b(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "capped what: the quantity or the price?",
+         r"^\s*(volume|scale|it|this|they)\b[^.]*\b(edge|next)\b": "whose edge / next for whom? name the subject",
+         r"\bhard to copy\b(?![^.]*\b(like|such as|e\.g\.|inhaler|injectable|peptide|biosimilar))": "hard to copy: give the example",
+         r"\bway out\b\s*:": "'way out: X' is a fragment; write the sentence"}
+
+
+def english_problems(s, texts):
+    if (s.get("slot") not in ("explainer", "proof", "signature-return", "data") and not str(s.get("component", "")).startswith("BODY")) or s["type"] == "meme":
+        return []
+    bad = []
+    for x in texts:
+        t = x.strip()
+        n = words(t)
+        if n >= 5 and not re.search(r"[.!?…]['’”)]?$", t):
+            bad.append(f"not a full sentence: '{t[:40]}'")
+        if "%" in t and n >= 3 and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I):
+            bad.append(f"% of what? '{t[:40]}'")
+        for pat, why in VAGUE.items():
+            if re.search(pat, t, re.I):
+                bad.append(f"{why} ('{t[:36]}')")
+    return bad
+
 # ---------------------------------------------------------------- audit
 # real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
 ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD INR LIC SBI HDFC ICICI TCS IT PAT EBITDA PE EPS ETF "
@@ -626,8 +723,11 @@ def audit(slug, d, spec, slides, theme, meas):
     for i, (s, m) in enumerate(zip(slides, meas), 1):
         n_words = sum(words(x["text"]) for x in m if not re.fullmatch(r"\d\d / \d\d", x["text"]) and x["text"] not in
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
-        if n_words > LIMITS["slide_words"]:
-            heavy.append(f"{i}:{n_words}")
+        if i - 1 in SHOT_TXT:
+            n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
+        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        if n_words > cap:
+            heavy.append(f"{i}:{n_words}>{cap}")
         for k in ("title", "label", "text", "line"):
             if s.get(k) and words(s[k]) > LIMITS["heading_words"] and s["type"] not in ("statement",):
                 heavy.append(f"{i}:{k} {words(s[k])}w")
@@ -773,6 +873,43 @@ def audit(slug, d, spec, slides, theme, meas):
             rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
         check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
               "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
+    # type ladder on every slide, burnt-in copy included (E-039): tag 28 · body 44 · heading 96 · one hero ≥ 118, nothing else
+    tl_bad = []
+    for i, (s, m) in enumerate(zip(slides, meas), 1):
+        if s["type"] == "meme":
+            continue
+        items = [{"text": x["text"], "px": x["size"]} for x in m if x["text"] not in ("Swipe →",)] + SHOT_TXT.get(i - 1, [])
+        b = ladder_problems(items)
+        if b:
+            tl_bad.append(f"slide {i}: " + ", ".join(b[:4]))
+    check("Type ladder", not tl_bad, "; ".join(tl_bad) or "every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero)",
+          "only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)")
+    # depth (T17 for carousels, E-039): a slide is a lit world, not a flat canvas with cards
+    dp_bad, dp_seen = [], []
+    for i, s in enumerate(slides, 1):
+        if s["type"] == "meme":
+            continue
+        f = d / "out" / (f"{i:02d}.mp4" if is_video(s) else f"{i:02d}.png")
+        m_ = depth_of(f) if f.exists() else None
+        if not m_:
+            continue
+        dp_seen.append(f"{i}: {m_['cinema']:.1f}/{m_['flat']:.0%}")
+        if m_["flat"] > 0.55 or m_["cinema"] < 1.6:
+            dp_bad.append(f"slide {i} flat {m_['flat']:.0%} · cinema {m_['cinema']:.2f}")
+    check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
+          "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
+    # plain English on explainer / proof / data / receipt slides
+    en_bad = []
+    for i, s in enumerate(slides, 1):
+        if i - 1 in SHOT_TXT:     # measured: statements are body/heading/hero size; tag-size text is a label and may stay one
+            texts = [x["text"] for x in SHOT_TXT[i - 1] if x["px"] >= 40]
+        else:
+            texts = [str(x) for x in (s.get("copy") or [])]
+        b = english_problems(s, sorted(set(texts)))
+        if b:
+            en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
+    check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
+          "explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)")
     # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
     # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
     cov, ct = slides[0], spec.get("coverTest") or {}
@@ -926,6 +1063,7 @@ def main():
         if not a.audit:
             contact(out, files, d / "contact.jpg")
             (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
+        SHOT_TXT.clear(); SHOT_TXT.update(shot_text(slides))
         txt, ok = audit(a.slug, d, spec, slides, theme, meas)
         fr = freshness(a.slug, d, spec, slides)
         print(f"· freshness → {fr.relative_to(ROOT)}")

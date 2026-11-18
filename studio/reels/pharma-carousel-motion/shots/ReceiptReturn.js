@@ -1,85 +1,95 @@
-// @shot {"props": ["close", "accent", "receiptTitle", "rows", "brand", "tagline", "follow", "following"], "anchors": ["in", "jaws", "recoil", "print", "brand", "tick"]}
-// ReceiptReturn: carousel slide 7, the last slide = THE RECEIPT (cover playbook §3) + the end card. The cover's world returns
-// (signature-return): near-black print ground, the saffron circle, the cream jaws; this time they close on an INHALER (a
-// hard-to-copy drug) and recoil, they can't grip it. A till receipt prints out with the whole story in four lines; then the
-// Rupee Mechanics lockup, "Capital markets, in under a minute." and a Follow button that ticks to "Following ✓".
+// @shot {"props": ["close", "accent", "rows", "brand", "tagline", "follow", "following", "jawLabel"], "anchors": ["in", "jaws", "recoil", "card", "brand", "tick"]}
+// ReceiptReturn v2: carousel slide 7, the last slide = THE RECEIPT (cover playbook §3) + the end card, back in the cover's 3D
+// world (signature-return): the dark glossy table, the three steel "US buyer" press blocks, and a saffron 3D asthma inhaler
+// (E.inhaler3D). The blocks slam in and recoil: they can't squeeze it. Then the camera settles, depth of field softens the
+// set, and a frosted-glass receipt card rises over it with the whole story in four full sentences; the Rupee Mechanics
+// lockup and a Follow button that ticks to "Following ✓". v2 (editor 2026-11-18): flat → 3D; "Volume was the edge? by whom?",
+// "80% what?", "hard to copy what?" → full, specific sentences. Ladder: tag 28 · body 44 · heading 96.
 'use strict';
 E.shot('ReceiptReturn', ctx => {
   const { props: p, at, layer } = ctx;
   const T0 = at.in, N = ctx.next ? ctx.next.at.in : T0 + 6;
-  const C = { saf: '#FF7A1A', type: '#F3EBDD', typeRGB: '243,235,221', ink: '#0B0A0C', paper: '#F6F0E2' };
+  const C = { saf: '#FF7A1A', type: '#F3EBDD', typeRGB: '243,235,221', ink: '#0B0A0C' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), slam = E.bez(.6, 0, .9, .4), snap = E.bez(.34, 1.45, .64, 1);
   const HEAD = "Fraunces, 'DM Serif Display', serif", HVAR = "font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 0", BODY = "Satoshi, Inter, sans-serif";
-  const CX = 790, CY = 580, R = 196, JAW = [180, -45, 75].map(d => d * Math.PI / 180);
-  let els = {}, jaws = [];
+  let g, T, X, inh, jaws = [], bokeh, els = {};
+
+  function labelTex(text) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+    x.fillStyle = '#7B7F86'; x.fillRect(0, 0, 1024, 512);
+    const rnd = E.rng(98); for (let i = 0; i < 2200; i++) { x.fillStyle = `rgba(255,255,255,${(rnd() * .06).toFixed(3)})`; x.fillRect(rnd() * 1024, rnd() * 512, 2 + rnd() * 200, 1) }
+    x.fillStyle = '#F3EBDD'; x.font = '800 150px Satoshi, Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 512, 270);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
 
   return {
     z: 4,
     win: [T0 - .01, N + .02],
     keys: [[T0, 478, 860, 1], [N, 478, 860, 1]],
-    events: [T0, T0 + .3, at.jaws, at.recoil, at.recoil + .4, at.print, at.print + .5, at.print + 1, at.brand, at.tick],
+    events: [T0, T0 + .3, at.jaws, at.recoil, at.recoil + .4, at.card, at.card + .5, at.brand, at.tick],
     build() {
-      layer.appendChild(E.el(`<div class="abs" data-asset="print-ground" style="left:0;top:0;width:1080px;height:1920px;z-index:0;background:linear-gradient(180deg,#151416,#121113 45%,#0F0E10)"></div>`));
+      layer.appendChild(E.el(`<div class="abs" data-asset="print-ground" style="left:0;top:0;width:1080px;height:1920px;z-index:0;background:radial-gradient(ellipse 760px 520px at 540px ${sy(640)}px,#2A1A10,#151315 62%,#0E0D0F)"></div>`));
+      g = E.gl({ parent: layer, z: 2, x: 0, y: BAND, w: 1080, h: 1350, fov: 30, camera: [0, 9, 17], target: [0, .8, -1], env: true, exposure: .85,
+        bloom: { strength: .2, radius: .5, threshold: .97 }, dof: { focus: 18, aperture: .0004, maxblur: .006 }, grain: .12, vignette: [1.0, 1.05] });
+      g.canvas.dataset.asset = 'press-inhaler-3d';
+      T = g.THREE; X = g.X; g.camera.near = 6; g.camera.far = 80; g.camera.updateProjectionMatrix();
+      g.camera.setViewOffset(1080, 1350, 0, 250, 1080, 1350);              // the set is the picture at the top; the receipt sits below it
+      g.renderer.shadowMap.enabled = true; g.renderer.shadowMap.type = T.PCFSoftShadowMap;
+      bokeh = g.passes.find(q => q.uniforms && q.uniforms.focus);
+      g.scene.environmentIntensity = .35;
+      const key = new T.DirectionalLight(new T.Color('#FFF3E6'), 2.6); key.position.set(-7, 14, 6); key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); key.shadow.radius = 6; g.scene.add(key);
+      const spill = new T.PointLight(new T.Color(C.saf), 2.5, 12, 1.6); spill.position.set(0, 2.5, 1); g.scene.add(spill);
+      g.scene.add(new T.HemisphereLight(new T.Color('#FFFFFF'), new T.Color('#1A1210'), .35));
+      const table = new T.Mesh(new T.PlaneGeometry(60, 60), new T.MeshPhysicalMaterial({ color: new T.Color('#1B1817'), roughness: .38, clearcoat: .8, clearcoatRoughness: .25, envMapIntensity: .6 }));
+      table.rotation.x = -Math.PI / 2; table.receiveShadow = true; g.scene.add(table);
+      inh = E.inhaler3D(T, { body: C.saf, canister: '#D3D6DA' }); inh.position.set(.4, 0, 0); inh.rotation.y = -.55; inh.scale.setScalar(1.15); g.scene.add(inh);
+      const steel = new T.MeshStandardMaterial({ color: new T.Color('#9EA3AA'), metalness: .9, roughness: .32, envMapIntensity: 1.2 });
+      const top = new T.MeshStandardMaterial({ map: labelTex(p.jawLabel), metalness: .55, roughness: .45 });
+      [{ a: Math.PI, w: 3.0, d: 2.6 }, { a: 0, w: 3.0, d: 2.6 }, { a: Math.PI / 2, w: 3.6, d: 2.2 }].forEach(j => {
+        const m = new T.Mesh(new X.RoundedBoxGeometry(j.w, 1.2, j.d, 4, .1), [steel, steel, top, steel, steel, steel]);
+        m.castShadow = true; m.receiveShadow = true; m.userData = j; g.scene.add(m); jaws.push(m);
+      });
       const add = (html, css) => { const e = E.el(`<div class="abs" style="${css}">${html}</div>`); layer.appendChild(e); return e };
-      const H = (txt, top) => add(E.esc(txt).replace(E.esc(p.accent), `<span style="color:${C.saf}">${E.esc(p.accent)}</span>`), `left:72px;top:${sy(top)}px;z-index:6;opacity:0;white-space:nowrap;font-family:${HEAD};${HVAR};font-weight:900;font-size:80px;line-height:1;color:${C.type}`);
-      els.l1 = H(p.close[0], 150); els.l2 = H(p.close[1], 244);
-      // the circle + the inhaler (flat cream silhouette, constructivist)
-      els.svg = add(`<svg width="1080" height="1350" viewBox="0 0 1080 1350" style="overflow:visible">
-        <circle data-asset="saffron-circle" cx="${CX}" cy="${CY}" r="${R}" fill="${C.saf}"/>
-        <g data-asset="inhaler" transform="translate(${CX - 92} ${CY - 150})"><g transform="scale(.62) translate(-556 -428)">
-          <path d="M740 428 h60 v12 h-60 z" fill="${C.ink}"/>
-          <path d="M712 600 v-146 a14 14 0 0 1 14 -14 h88 a14 14 0 0 1 14 14 v146 z" fill="${C.type}" stroke="${C.ink}" stroke-width="7"/>
-          <path d="M716 600 h108 a26 26 0 0 1 26 26 v248 a26 26 0 0 1 -26 26 h-238 a30 30 0 0 1 -30 -30 v-20 a30 30 0 0 1 30 -30 h104 v-194 a26 26 0 0 1 26 -26 z" fill="${C.type}" stroke="${C.ink}" stroke-width="7"/>
-          <circle cx="790" cy="700" r="16" fill="none" stroke="${C.ink}" stroke-width="5"/>
-          <path d="M574 832 v56" stroke="${C.ink}" stroke-width="5"/>
-        </g></g></svg>`, `left:0;top:${BAND}px;z-index:1;opacity:0`);
-      for (let k = 0; k < 3; k++) {
-        const j = add(`<div style="position:absolute;inset:0;background:${C.type};box-shadow:8px 8px 0 ${C.ink}"></div>${[0, 1, 2, 3].map(r => `<div style="position:absolute;left:${8 + r * 11}px;top:8px;bottom:8px;width:4px;background:${C.ink};opacity:.85"></div>`).join('')}`,
-          `left:0;top:${BAND}px;width:150px;height:78px;z-index:2;transform-origin:0 50%;opacity:0`);
-        j.dataset.asset = 'buyer-jaw'; jaws.push(j);
-      }
-      // the receipt: prints out of a slot, line by line
-      const rows = p.rows.map(r => `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:2px dashed rgba(11,10,12,.25)">
-          <span style="font:700 27px ${BODY};color:${C.ink}">${E.esc(r[0])}</span><span style="font-family:${HEAD};${HVAR};font-weight:900;font-size:34px;color:${C.ink};white-space:nowrap">${E.esc(r[1])}</span></div>`).join('');
-      els.slot = add('', `left:60px;top:${sy(392)}px;width:452px;height:14px;z-index:4;background:#2A282C;border-radius:7px;opacity:0`);
-      els.rc = add(`<div data-asset="receipt" style="position:relative;background:${C.paper};padding:26px 28px 34px;box-shadow:0 22px 40px rgba(0,0,0,.45);
-          -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 14px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 14px repeat-x">
-          <div style="font:800 24px ${BODY};color:rgba(11,10,12,.55);margin-bottom:6px">${E.esc(p.receiptTitle)}</div>${rows}</div>`,
-        `left:72px;top:${sy(399)}px;width:428px;z-index:3;clip-path:inset(0 0 100% 0)`);
-      // the brand lockup + Follow
-      els.brand = add(`<span>${E.esc(p.brand[0])} </span><span style="color:${C.saf}">${E.esc(p.brand[1])}</span>`, `left:72px;top:${sy(1010)}px;z-index:6;opacity:0;white-space:nowrap;font-family:${HEAD};${HVAR};font-weight:900;font-size:62px;line-height:1;color:${C.type}`);
-      els.tag = add(E.esc(p.tagline), `left:72px;top:${sy(1088)}px;z-index:6;opacity:0;white-space:nowrap;font:600 30px ${BODY};color:rgba(${C.typeRGB},.78)`);
+      const H = (txt, top) => add(E.esc(txt).replace(E.esc(p.accent), `<span style="color:${C.saf}">${E.esc(p.accent)}</span>`), `left:72px;top:${sy(top)}px;z-index:6;opacity:0;white-space:nowrap;font-family:${HEAD};${HVAR};font-weight:900;font-size:96px;line-height:1;color:${C.type};text-shadow:0 6px 30px rgba(0,0,0,.55)`);
+      els.l1 = H(p.close[0], 150); els.l1.style.display = 'none'; els.l2 = els.l1;
+      // the receipt: a frosted-glass card rising over the set, four full sentences
+      const rows = [p.close.join(' ')].concat(p.rows).map((r, i) => `<div style="display:flex;gap:18px;align-items:baseline;padding:13px 0;border-top:2px dashed rgba(243,235,221,.22)"><span style="color:${C.saf};font-size:28px">●</span><span style="color:${i ? C.type : C.saf}">${E.esc(r)}</span></div>`).join('');
+      els.card = add(`<div data-asset="receipt" style="font:700 44px ${BODY};line-height:1.16;color:${C.type}">${rows}</div>`,
+        `left:60px;top:${sy(470)}px;width:960px;box-sizing:border-box;padding:6px 32px 18px;z-index:5;opacity:0;border-radius:26px;background:rgba(22,20,23,.62);
+         backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1.5px solid rgba(243,235,221,.18);box-shadow:0 30px 70px rgba(0,0,0,.5)`);
+      els.brand = add(`<span>${E.esc(p.brand[0])} </span><span style="color:${C.saf}">${E.esc(p.brand[1])}</span>`, `left:72px;top:${sy(1066)}px;z-index:6;opacity:0;white-space:nowrap;font-family:${HEAD};${HVAR};font-weight:900;font-size:44px;line-height:1;color:${C.type}`);
+      els.tag = add(E.esc(p.tagline), `left:72px;top:${sy(1122)}px;z-index:6;opacity:0;white-space:nowrap;font:600 28px ${BODY};line-height:1.1;color:rgba(${C.typeRGB},.82)`);
       els.follow = add(`<span data-a>${E.esc(p.follow)}</span><span data-b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0">${E.esc(p.following)}</span>`,
-        `left:768px;top:${sy(1020)}px;width:240px;height:84px;z-index:6;opacity:0;border-radius:42px;display:flex;align-items:center;justify-content:center;font:800 34px ${BODY};background:${C.saf};color:${C.ink};white-space:nowrap`);
-      layer.appendChild(E.el(`<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:7;pointer-events:none;mix-blend-mode:overlay;opacity:.2"><filter id="grr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#grr)"/></svg>`));
+        `left:808px;top:${sy(1072)}px;width:200px;height:72px;z-index:6;opacity:0;border-radius:36px;display:flex;align-items:center;justify-content:center;font:800 28px ${BODY};background:${C.saf};color:${C.ink};white-space:nowrap`);
+      layer.appendChild(E.el(`<svg class="abs" width="1080" height="1920" style="left:0;top:0;z-index:7;pointer-events:none;mix-blend-mode:overlay;opacity:.18"><filter id="grr2"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#grr2)"/></svg>`));
     },
     render(t) {
       const enter = (el, t0, dur = .45) => { const k = out(E.P(t, t0, t0 + dur)); E.css(el, { opacity: String(k), transform: `translateX(${(1 - k) * -40}px)`, filter: `blur(${(1 - k) * 8}px)` }) };
-      enter(els.l1, T0 + .05); enter(els.l2, T0 + .25);
-      const ci = E.bez(.2, 1.25, .4, 1)(E.P(t, T0 + .1, T0 + .6));
-      E.css(els.svg, { opacity: String(Math.min(1, ci * 2)) });
-      els.svg.querySelector('circle').setAttribute('r', (R * (.55 + .45 * ci)).toFixed(1));
-      // the jaws slam in and recoil: the inhaler's shape won't let them grip (a damped spring back)
-      JAW.forEach((a, k) => {
-        const far = 620, stop = 200, inK = slam(E.P(t, at.jaws + k * .08, at.recoil));
-        const rec = t > at.recoil ? 34 * (1 - Math.exp(-(t - at.recoil) * 5) * Math.cos((t - at.recoil) * 14)) : 0;
-        const dist = far + (stop - far) * inK + rec, x = CX + Math.cos(a) * dist, y = CY + Math.sin(a) * dist;
-        E.css(jaws[k], { opacity: String(Math.min(1, inK * 3)), transform: `translate(${x.toFixed(1)}px, ${(y - 39).toFixed(1)}px) rotate(${(a * 180 / Math.PI).toFixed(2)}deg)` });
+      // the press: slam in, hit the inhaler, recoil on a damped spring (it won't be squeezed); the inhaler only shudders
+      jaws.forEach((m, k) => {
+        const j = m.userData, inK = slam(E.P(t, at.jaws + k * .08, at.recoil));
+        const rec = t > at.recoil ? .9 * (1 - Math.exp(-(t - at.recoil) * 5) * Math.cos((t - at.recoil) * 14)) : 0;
+        const stop = 2.75 + (j.a === Math.PI / 2 ? -.4 : 0), dist = 14 + (stop - 14) * inK + rec;
+        m.position.set(Math.cos(j.a) * dist + .4, .6, Math.sin(j.a) * dist * .9);
+        m.rotation.y = -j.a;
       });
-      const shake = t > at.recoil ? Math.exp(-(t - at.recoil) * 10) * Math.sin((t - at.recoil) * 80) * 3 : 0;
-      els.svg.querySelector('g').setAttribute('transform', `translate(${(CX - 92 + shake).toFixed(1)} ${CY - 150})`);   // the inhaler holds: it only shudders
-      // the receipt prints
-      els.slot.style.opacity = String(out(E.P(t, at.print - .3, at.print)));
-      const pr = E.P(t, at.print, at.print + 1.4), steps = Math.floor(pr * 26) / 26;      // the printer advances in small steps
-      els.rc.style.clipPath = `inset(0 0 ${(100 - 100 * steps).toFixed(2)}% 0)`;
+      const sh = t > at.recoil ? Math.exp(-(t - at.recoil) * 10) * Math.sin((t - at.recoil) * 70) * .05 : 0;
+      inh.position.x = .4 + sh; inh.rotation.y = -.55 + .25 * E.P(t, T0, N + 2);
+      const u = E.bez(.3, 0, .2, 1)(E.P(t, T0, N + 1));
+      g.camera.position.set(-.8 + 1.4 * u, 9 - .8 * u, 17 - 1.5 * u); g.camera.lookAt(.2, .9, -1);
+      if (bokeh) { bokeh.uniforms.focus.value = g.camera.position.distanceTo(new T.Vector3(.4, 1.4, 0)); bokeh.uniforms.aperture.value = .0004 + .0026 * out(E.P(t, at.card, at.card + .8)) }
+      g.draw(t);
+      // the receipt rises; the lockup lands; Follow ticks
+      const ck = out(E.P(t, at.card, at.card + .6));
+      E.css(els.card, { opacity: String(ck), transform: `translateY(${((1 - ck) * 60).toFixed(1)}px)` });
       enter(els.brand, at.brand); enter(els.tag, at.brand + .15);
       const fk = snap(E.P(t, at.brand + .3, at.brand + .7));
       E.css(els.follow, { opacity: String(Math.min(1, fk * 1.5)), transform: `scale(${(.8 + .2 * fk).toFixed(3)})` });
       const tk = out(E.P(t, at.tick, at.tick + .3));
       els.follow.querySelector('[data-a]').style.opacity = String(1 - tk); els.follow.querySelector('[data-b]').style.opacity = String(tk);
       els.follow.style.background = tk > .5 ? C.type : C.saf;
-      if (t > at.tick && t < at.tick + .35) els.follow.style.transform = `scale(${(1 + .08 * Math.sin((t - at.tick) / .35 * Math.PI)).toFixed(3)})`;
     },
   };
 });

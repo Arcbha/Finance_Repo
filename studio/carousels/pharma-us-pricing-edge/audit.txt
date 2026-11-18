@@ -1,5 +1,5 @@
 PASS
-carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:04 UTC
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 19:31 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
@@ -14,10 +14,13 @@ carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:04 UT
 ✓ Source never shown · clean (Mint epaper 'Plain Facts' page, howindialives, howindialives.com absent) · want never named or shown (T36)
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-✓ Look rotation · pill-grid-squeeze → lab-cylinders-hud-light → plinko-poster-print → spreadsheet-dark-live → engineering-drawing-paper → meme → construct-receipt · want every slide declares `look`; neighbours never share one
+✓ Look rotation · pill-grid-squeeze → lab-cylinders-hud-light → plinko-poster-print → spreadsheet-dark-live → inhaler-3d-paper-desk → meme → press-inhaler-3d-receipt · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · plinko-poster-print (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 6 palettes, new vs 10 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Fraunces is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Depth (not flat) · cinema/flat 1: 3.3/19% · 2: 2.5/18% · 3: 4.5/38% · 4: 2.7/35% · 7: 2.6/41% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Cover test · 5/5 · constructivism · focal: one grid of 100 pills, 61 lit saffron, squashed by three jaws labelled 'US buyer' · tension: squeezing · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · wild · explainer · proof · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)

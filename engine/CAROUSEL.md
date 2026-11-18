@@ -100,6 +100,14 @@ shot so the last frame is the complete picture (every label, figure and line on 
   same Instagram size, ultra-detailed edges, type and texture (editor 2026-11-18: "same resolution, ultra HD detailed quality").
 - A `clip` with `"frame": t` is a designed still (the companion reel's lossless still at t, chrome laid over).
 
+## Type ladder + depth (editor 2026-11-18, FIRM: audit "Type ladder", "Depth (not flat)", E-039)
+- **Four sizes, everywhere, measured inside the video slides too:** tag 28 (wordmark, kickers, labels, UI text) · body 44 (every
+  sentence, table cells, values under a chart) · heading 96 · ONE hero size ≥ 118 per slide (the art). Nothing else. The same element
+  sits at the same size on every slide ("Rupee Mechanics", the kicker, the heading, the content), so the post reads as one system.
+- **Depth:** every slide is a lit world, not a flat canvas with cards: ≤ 55 % of the frame one flat colour and cinema ≥ 1.6 (the reels'
+  measure, studio/NETFLIX.md). Real light (3D, photo, a lit set), a gradient or a bokeh field behind, shadows, depth of field.
+- Burnt-in copy counts toward words per slide (≤ 38; ≤ 55 on explainer/proof/receipt slides, where full sentences need room).
+
 ## Copy rules (the reel rules, adapted for reading)
 - **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, summary, closing + CTA). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).
 - **Slide 1 stops the thumb**: the viewer's money in ≤ 9 words (T15 stakes-first, T26 arresting frame). Never a topic label.
