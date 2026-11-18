@@ -25,22 +25,22 @@
 ## Cover test (studio/COVER-PLAYBOOK.md, scored before building; re-checked at every render)
 | Rule | This cover |
 |---|---|
-| Say one thing | Three US buying groups set the price of the pills India makes. (the 61% kicker moved out: one message) |
+| Say one thing | Three US buyers squeeze the industry that makes 61 of every 100 US generic pills (the 61 is drawn, not a second claim) |
 | Make it big | "squeezing" 204 px; "Three US buyers" 112 px; "India's drugmakers." 100 px; claim 7 words |
 | Contrast is king | cream #F3EBDD on near-black ≈ 16:1; saffron "squeezing" on the black band ≈ 7.4:1 |
 | Claim, not topic | "Three US buyers are squeezing India's drugmakers." (a verb, a stake) |
 | Leave a gap | how can three buyers squeeze an industry that makes 6 of every 10 US pills? slide 2 starts the answer |
 | Tension word | squeezing (and the word is squeezed on screen) |
-| One focal point | the steel chuck gripping the pill dial inside one saffron circle |
+| One focal point | one grid of 100 pills, 61 lit saffron, squashed by three jaws labelled "US buyer" |
 | Poster grammar | Constructivism (from the 50-styles reference ig-DTuwsd6DuuV): one big circle, a hard diagonal band, a black bar, a lone square; learned, not copied |
 | 3-second test | read involuntarily ✓ · one focal point ✓ · a claim ✓ · under 10 words ✓ · would stop scrolling ✓ → **5/5** |
 **Framework (playbook §3):** 1 opens the loop · 2 the densest payoff (margins, 4 of 5) · 3–5 delay + deliver · 6 meme + **CTA** · 7 the **receipt** + Follow.
 
 ## Slides
 
-### 1 · HOOK · the cover · video (5.2 s + 3 s hold) · BUILT v4 (`SqueezeCover`)
-- **v4 (editor: the machine "is not making sense"):** near-black print ground with grain; one giant deep-saffron circle (India) wipes in; inside it a big glossy capsule, cream and charcoal halves, "Made in India" printed on the cream half, lying on the rising diagonal. Three flat cream jaws with serrations, each with an upright black tag "US buyer", slide in from left, right and below (1.0 s), touch (2.5 s) and press: the capsule and the saffron circle both pinch out of round; at 3.1 s the capsule cracks (a black crack line + a powder puff, the one impact).
-- **Claim:** "Three US buyers" (112 px) · "are" · **"squeezing"** 204 px whipping in on a diagonal black band just before the press, squeezed by it, then filling saffron on the crack · "India's drugmakers." (100 px) on a black bar at the foot.
+### 1 · HOOK · the cover · video (5.2 s + 3 s hold) · BUILT v5 (`GridSqueeze`, concept C chosen by the editor)
+- **v5 (editor: the capsule "is not clear or explains the context"; picked concept C of three mockups):** near-black print ground. 100 glossy 3D pills in a 10×10 grid cascade in; 61 of them light saffron one by one in reading order (0.55 s) over a faint saffron field: "61 of every 100 US generic pills: made in India". Three cream blocks labelled "US buyer" slide in from left, right and below (2.0 s), touch the grid (2.9 s) and squash it (3.55 s): the pills jam, tilt, a few pop out and fall. Idle wobble keeps the grid alive.
+- **Claim:** "Three US buyers" (100 px) · "are **squeezing**" (132 px, saffron, squeezed by the jaws) · "India's drugmakers." (100 px).
 
 ### 2 · LOCK-IN (contrast) · data · video (5.2 s + 3 s hold) · BUILT v2 (`LabCylinders`)
 - **v2 (editor: "looks so win98, make it much better animation-wise, rich and tech-savvy"):** five graduated lab cylinders (printed indigo scale, hex glass feet) on a pearl lab ground, perspective camera with a slow truck + push. Depth-tinted aqua liquid (custom shader: deep core, bright edge, drifting light bands) starts at last year's operating margin (saffron etched ring, "2025") and drains to this year's, fizzing, the meniscus wobbles and settles. An indigo laser sheet sweeps down each cylinder and locks on the meniscus (dot + tick); the readout fades in below. Aurobindo's rises a touch (green).

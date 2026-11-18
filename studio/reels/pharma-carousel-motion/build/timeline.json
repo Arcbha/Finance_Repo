@@ -85,20 +85,20 @@
  "moves": [],
  "broll": [],
  "localShots": [
+  "GridSqueeze",
   "InhalerBlueprint",
   "LabCylinders",
   "PlinkoBoard",
   "ReceiptReturn",
-  "SheetCliff",
-  "SqueezeCover"
+  "SheetCliff"
  ],
  "localFiles": [
+  "GridSqueeze",
   "InhalerBlueprint",
   "LabCylinders",
   "PlinkoBoard",
   "ReceiptReturn",
-  "SheetCliff",
-  "SqueezeCover"
+  "SheetCliff"
  ],
  "libs": [
   "three"
@@ -117,11 +117,6 @@
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
   },
   {
-   "id": "capsule-press-cover",
-   "kind": "shot",
-   "what": "constructivist cover: three cream jaws stamped 'US buyer' press a 'Made in India' capsule inside a saffron circle; capsule and circle pinch, the capsule cracks"
-  },
-  {
    "id": "spreadsheet-unhide-row",
    "kind": "shot",
    "what": "a live dark spreadsheet: the hero −29% lands, a cursor right-clicks the hidden-row marker, 'Unhide row' reveals the business without the one drug"
@@ -135,13 +130,18 @@
    "id": "receipt-printout-end",
    "kind": "shot",
    "what": "the jaws recoil off an inhaler they can't grip; a till receipt prints the story in four lines; Follow ticks to Following"
+  },
+  {
+   "id": "pill-grid-squeeze",
+   "kind": "shot",
+   "what": "cover: 100 glossy pills in a grid, 61 light saffron (India's share), three cream 'US buyer' jaws squash the grid until the pills jam and a few pop out"
   }
  ],
  "signature": null,
  "camera": "v2",
  "shots": [
   {
-   "type": "SqueezeCover",
+   "type": "GridSqueeze",
    "in": null,
    "props": {
     "head": [
@@ -151,13 +151,24 @@
     "pre": "are",
     "stake": "squeezing",
     "jawLabel": "US buyer",
-    "print": "Made in India"
+    "share": {
+     "value": 61,
+     "unit": "%",
+     "display": "61%",
+     "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)",
+     "sources": [
+      "editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)",
+      "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
+     ]
+    },
+    "shareLabel": "of every 100 US generic pills: made in India"
    },
    "at": {
     "in": 0.0,
-    "jaws": 1.0,
-    "contact": 2.5,
-    "crack": 3.1
+    "fill": 0.55,
+    "jaws": 2.0,
+    "contact": 2.9,
+    "crush": 3.55
    }
   },
   {

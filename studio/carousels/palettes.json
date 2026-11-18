@@ -1,9 +1,72 @@
 {
  "balrampur-chini-pla-plant": [
-  {"slide": 1, "look": "3d-crystal-macro", "ground": "#2A1810", "accent": "#F2A93B"},
-  {"slide": 2, "look": "syrup-chart-light", "ground": "#F6F0E4", "accent": "#F2A93B"},
-  {"slide": 3, "look": "tender-stamp", "ground": "#EFE6D2", "accent": "#D8352A"},
-  {"slide": 4, "look": "crt-phosphor", "ground": "#0B0710", "accent": "#FF3D8B"},
-  {"slide": 6, "look": "3d-crystal-macro", "ground": "#2A1810", "accent": "#F2A93B"}
+  {
+   "slide": 1,
+   "look": "3d-crystal-macro",
+   "ground": "#2A1810",
+   "accent": "#F2A93B"
+  },
+  {
+   "slide": 2,
+   "look": "syrup-chart-light",
+   "ground": "#F6F0E4",
+   "accent": "#F2A93B"
+  },
+  {
+   "slide": 3,
+   "look": "tender-stamp",
+   "ground": "#EFE6D2",
+   "accent": "#D8352A"
+  },
+  {
+   "slide": 4,
+   "look": "crt-phosphor",
+   "ground": "#0B0710",
+   "accent": "#FF3D8B"
+  },
+  {
+   "slide": 6,
+   "look": "3d-crystal-macro",
+   "ground": "#2A1810",
+   "accent": "#F2A93B"
+  }
+ ],
+ "pharma-us-pricing-edge": [
+  {
+   "slide": 1,
+   "look": "pill-grid-squeeze",
+   "ground": "#121113",
+   "accent": "#FF7A1A"
+  },
+  {
+   "slide": 2,
+   "look": "lab-cylinders-hud-light",
+   "ground": "#F1EEFA",
+   "accent": "#5B4BFF"
+  },
+  {
+   "slide": 3,
+   "look": "plinko-poster-print",
+   "ground": "#12318F",
+   "accent": "#DA3B37"
+  },
+  {
+   "slide": 4,
+   "look": "spreadsheet-dark-live",
+   "ground": "#16181B",
+   "accent": "#2FD58A"
+  },
+  {
+   "slide": 5,
+   "look": "engineering-drawing-paper",
+   "ground": "#F3EEE2",
+   "accent": "#0E6B5E"
+  },
+  {
+   "slide": 7,
+   "look": "construct-receipt",
+   "ground": "#121113",
+   "accent": "#FF7A1A"
+  }
  ]
 }

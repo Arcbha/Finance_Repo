@@ -594,7 +594,7 @@
    "kind": "carousel",
    "title": "Three buyers, one cliff",
    "theme": "noir",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -613,10 +613,32 @@
      "src": "studio/previews/carousels/pharma-us-pricing-edge/03.mp4",
      "poster": "studio/previews/carousels/pharma-us-pricing-edge/03.jpg",
      "full": "studio/carousels/pharma-us-pricing-edge/out/03.mp4"
+    },
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/04.mp4",
+     "poster": "studio/previews/carousels/pharma-us-pricing-edge/04.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/04.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/05.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/06.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/06.png"
+    },
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/07.mp4",
+     "poster": "studio/previews/carousels/pharma-us-pricing-edge/07.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/07.mp4"
     }
    ],
-   "caption": "India makes 61% of the generic pills Americans take. Yet operating margins fell at four of the five biggest Indian drugmakers this year.\n\nThe reason isn't demand. Three US buying groups buy about 80% of those pills, and every new maker pushes the price down.\n\nSend this to the friend whose fund is heavy on pharma.\n\nNot investment advice. We explain; you decide.",
-   "rendered": "2026-11-18T14:11:10Z"
+   "caption": "India makes 61% of the generic pills Americans take. Yet operating margins fell at four of the five biggest Indian drugmakers this year.\n\nThe reason isn't demand. Three US buying groups buy about 80% of those pills, and every new maker pushes the price down. Then one protected drug loses its protection: Dr Reddy's US generics fell 29% in a quarter, while everything else grew.\n\nThe way out is drugs that are hard to copy: inhalers, peptides, biosimilars. Cipla's next 45-50 US filings include no plain generics. The catch: they take years.\n\nSend this to the friend whose fund is heavy on pharma.\n\nNot investment advice. We explain; you decide.",
+   "rendered": "2026-11-18T18:04:17Z"
   },
   {
    "slug": "balrampur-chini-pla-plant",
