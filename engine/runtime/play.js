@@ -38,15 +38,15 @@
     const side = `${right ? 'right:0' : 'left:0'};text-align:${right ? 'right' : 'left'}`;
     let html, ki = [];
     if (style === 'karaoke') {
-      html = `<div style="position:absolute;${side};bottom:30px;max-width:${W}px;line-height:1.3;letter-spacing:-.02em">${toks.map(w => span(w, 'kb', 52, 600, 'padding:2px 10px;margin:0 -4px;border-radius:10px;white-space:pre')).join('')}</div>`;
+      html = `<div style="position:absolute;${side};bottom:30px;max-width:${W}px;line-height:1.3">${toks.map(w => span(w, 'kb', 52, 600, 'padding:2px 10px;margin:0 -4px;border-radius:10px;white-space:pre')).join('')}</div>`;
     } else if (style === 'wipe') {
       // one line: the bar must never jump to a second line mid-cue (reads as a cut) — shrink the type to fit, 40px floor
       const ws = Math.max(40, Math.min(54, Math.floor((W - 36) / Math.max(1, toks.map(w => w.t).join(' ').length * 0.52))));
       html = `<div style="position:absolute;${side};bottom:30px;max-width:${W}px"><div class="bar" style="position:absolute;inset:-10px -18px;background:var(--ink);border-radius:6px;transform-origin:${right ? '100%' : '0'} 50%"></div>
-        <div style="position:relative;line-height:1.15;letter-spacing:-.02em;color:var(--surf0)">${toks.map(w => span(w, '', ws, 650, 'white-space:pre')).join('')}</div>
+        <div style="position:relative;line-height:1.15;color:var(--surf0)">${toks.map(w => span(w, '', ws, 650, 'white-space:pre')).join('')}</div>
         <div class="slash" style="position:absolute;top:-6px;bottom:-6px;width:22px;background:#fff;transform:skewX(-22deg);border-radius:3px;opacity:0"></div></div>`;
     } else if (style === 'run') {
-      html = `<div style="position:absolute;${side};bottom:40px;max-width:${W}px;line-height:1.15;letter-spacing:-.01em">${toks.map(w => span(w, '', 44, 500, 'white-space:pre')).join('')}</div>`;
+      html = `<div style="position:absolute;${side};bottom:40px;max-width:${W}px;line-height:1.15">${toks.map(w => span(w, '', 44, 500, 'white-space:pre')).join('')}</div>`;
     } else if (style === 'chips') {
       // flow the chips left to right (wrapping), each nudged off the baseline — scattered, never overlapping
       let cx = 10, row = 0;
@@ -56,13 +56,13 @@
     } else {
       ki = keyOf(toks);
       if (!ki.length) {
-        html = `<div style="position:absolute;${side};bottom:24px;max-width:${W}px;line-height:1.08;letter-spacing:-.025em">${toks.map(w => span(w, '', 58, 600)).join('')}</div>`;
+        html = `<div style="position:absolute;${side};bottom:24px;max-width:${W}px;line-height:1.08">${toks.map(w => span(w, '', 58, 600)).join('')}</div>`;
       } else {
         const a = ki[0], b = ki[ki.length - 1], key = toks.slice(a, b + 1).map(w => w.t + (w.sp ? ' ' : '')).join('').trim();
         const ks = Math.min(KEYMAX, Math.floor(W / Math.max(1, key.length * 0.4)));
         const tail = toks.slice(b + 1), tailW = tail.map(w => w.t).join(' ').length * 40 * 0.5 + 16;
         const inline = key.length * ks * 0.42 + tailW <= W;   // tail on the key's baseline when it fits: a two-line cue stays under the content
-        html = `<div style="position:absolute;${side};bottom:18px;letter-spacing:-.02em">
+        html = `<div style="position:absolute;${side};bottom:18px">
           <div style="line-height:1.1;margin-bottom:-6px">${toks.slice(0, a).map(w => span(w, '', 40, 500)).join('')}</div>
           <div class="key" style="line-height:.98;white-space:nowrap">${toks.slice(a, b + 1).map(w => span(w, 'serif', ks, 400)).join('')}${inline && tail.length ? `<span style="display:inline-block;width:14px"></span>${tail.map(w => span(w, '', 40, 500)).join('')}` : ''}</div>
           ${inline ? '' : `<div style="line-height:1.1;margin-top:10px;${right ? 'margin-right' : 'margin-left'}:${Math.round(ks * 1.2)}px">${tail.map(w => span(w, '', 40, 500)).join('')}</div>`}</div>`;
@@ -121,7 +121,7 @@
     if (!ghosts.length && G.length) G.forEach(g => {
       const el = E.el(`<div class="abs" style="left:0;top:${g.y ?? (g.band ? 1190 : 700)}px;width:1080px;height:360px;display:none">
         ${g.band ? `<div class="abs" style="left:0;top:0;width:1080px;height:360px;background:linear-gradient(90deg,rgba(${E.T.accentRGB},.95),rgba(${E.T.accentRGB},.78))"></div>` : ''}
-        <div class="abs" style="left:0;top:-18px;white-space:nowrap;font-weight:800;font-size:380px;letter-spacing:-.06em;line-height:1;color:${g.band ? `rgba(${E.T.onFieldRGB},.30)` : `rgba(${E.T.accentRGB},.13)`}">${esc(g.word)}</div></div>`);
+        <div class="abs" style="left:0;top:-18px;white-space:nowrap;font-weight:800;font-size:380px;line-height:1;color:${g.band ? `rgba(${E.T.onFieldRGB},.30)` : `rgba(${E.T.accentRGB},.13)`}">${esc(g.word)}</div></div>`);
       $('ghost').appendChild(el); ghosts.push(el);
     });
     G.forEach((g, i) => {

@@ -51,10 +51,10 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
 ## Type system (house typography for carousels)
 | Role | Face | Size (1080 × 1350) | Line height · tracking | Use |
 |---|---|---|---|---|
-| Hero | the post's headline face (one per post from studio/type/roster.json; e.g. Clash Display 600), figures included when it has ₹ | 132–300 px | 1.0 · −0.01 em | the ONE figure or stake of the slide; lands whole, never counts |
-| Heading | the post's headline face | 88 px (76–96) | 1.0 (lines step ≈ 102–106 px) · −0.01 em | the slide's sentence, ≤ 3 words a line, broken on meaning (subject \| verb \| figure \| stake) |
+| Hero | the post's headline face (one per post from studio/type/roster.json; e.g. Clash Display 600), figures included when it has ₹ | 132–300 px | 1.0 · 0 | the ONE figure or stake of the slide; lands whole, never counts |
+| Heading | the post's headline face | 88 px (76–96) | 1.0 (lines step ≈ 102–106 px) · 0 | the slide's sentence, ≤ 3 words a line, broken on meaning (subject \| verb \| figure \| stake) |
 | Subtitle / body | **Satoshi** 600–800 (fixed, editor 2026-11-17) | 44–48 px | 1.15 · 0 | the explaining sentence, word by word on video slides |
-| Tag / kicker / chip | Satoshi 600–700, caps for kickers (a tag with ₹ uses the headline face) | 24–28 px | 1.2 · +0.12 em (kickers) | section label, dates, sources of the eye (₹ closes), chips |
+| Tag / kicker / chip | Satoshi 600–700, sentence case (a tag with ₹ uses the headline face) | 24–28 px | 1.2 · 0 | section label, dates, sources of the eye (₹ closes), chips |
 | Style face (wild slide only) | e.g. JetBrains Mono 500 | tag size | — | HUD / screen labels inside the wild look, never a sentence |
 - **The font library** (editor 2026-11-17): 33 faces in `studio/type/roster.json` (roles: headline = the rotating art face, body, data, style, devanagari; feel/fit tags; `rupee` = has ₹), files in `engine/runtime/fonts/lib/` via `python3 engine/fonts.py fetch`, loaded by the engine page and carousel.py through `engine/runtime/fonts/library.css`. One-sheet specimen: `studio/type/specimen.jpg`. **A face without ₹ never sets a figure** (Inter, Satoshi, Switzer and others lack it): figures use the data face (Archivo has ₹).
 - **Pairing logic:** ONE fixed body voice (Satoshi: geometric-humanist, warm, legible small) so every post sounds like us, plus ONE
@@ -75,6 +75,12 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
     replaces floating chips; a tag never floats in empty space.
   - Multi-line sentences use balanced breaks (`text-wrap: balance`, a narrower box ≤ 820 px): no orphan word on the last line.
   - The same element sits in the same place on every slide (kicker, heading, subtitle line), so a swipe never jumps.
+- **No letter-spacing, no ALL CAPS (editor 2026-11-18: "it's AI slop looking" — FIRM, audit "Type case"):** every piece of
+  type keeps its face's own spacing (`letter-spacing` 0 / normal: no tracked-out kickers, no tightened headlines) and is set in
+  sentence case ("How sugar becomes plastic", "Not allowed", "₹6,300 Cr"). Never `text-transform: uppercase`, never a
+  `toUpperCase()`, never a caps word typed into copy. Allowed in capitals: real acronyms and tickers as they are written
+  (NSE, BALRAMCHIN, PLA, FY26), and the meme slide's native lettering. Emphasis comes from weight, size and
+  colour, never from caps or spacing.
 - **Text gradients: at least 4 colour stops** (5 is better) so the ramp is smooth; never a 2–3 stop gradient on type. Keep ≥ 3:1
   contrast at the lightest stop.
 - **Pacing (video slides, 4.5–6 s):** kicker at 0–0.35 s · heading lines staggered 0.4–0.8 s · the hero lands whole on its beat

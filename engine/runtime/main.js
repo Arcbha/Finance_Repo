@@ -67,7 +67,7 @@ window.ready = (async () => {
     sc.handoff = !!(nx && (tl.localShots || []).includes(nx.type) && !(tl.localShots || []).includes(tl.shots[last].type));
   }
   // a render on estimated timings is a visual preview — stamp every frame so it can't be published by mistake
-  if (tl.timingsSource === 'estimate') $('stage').appendChild(E.el(`<div style="position:absolute;left:24px;top:24px;z-index:60;padding:8px 16px;border-radius:999px;background:rgba(13,18,34,.72);color:#fff;font:600 22px Inter,sans-serif;letter-spacing:.08em">PREVIEW · ESTIMATED TIMING</div>`));
+  if (tl.timingsSource === 'estimate') $('stage').appendChild(E.el(`<div style="position:absolute;left:24px;top:24px;z-index:60;padding:8px 16px;border-radius:999px;background:rgba(13,18,34,.72);color:#fff;font:600 22px Inter,sans-serif">PREVIEW · ESTIMATED TIMING</div>`));
   for (const m of tl.moves || []) { E.fast.push(...E.moveFast(m)); E.events.push(m.at) }
   for (const b of tl.broll || []) { E.events.push(...b.at); E.fast.push(...b.at.map(a => [a - 0.02, a + 0.16])) }
   for (const g of tl.ghosts || []) { E.events.push(g.in); if (g.band) E.capModes.push([g.in - 0.1, g.out + 0.3, 'blue']) }   // captions read on the band

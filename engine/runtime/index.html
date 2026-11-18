@@ -25,8 +25,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--canvas1)}
 .cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 .surf{background:linear-gradient(180deg,var(--surf0) 0%,var(--surf1) 100%);border-radius:44px;
   box-shadow:0 0 0 1px rgba(var(--shadowRGB),.05),0 1px 2px rgba(var(--shadowRGB),.04),0 12px 28px rgba(var(--shadowRGB),.07),0 48px 96px rgba(var(--shadowRGB),.10),inset 0 1px 0 var(--surf0)}
-.d{letter-spacing:-.045em;line-height:.95}
-.lbl{font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.d{line-height:.95}
+.lbl{font-weight:600;font-size:24px;color:var(--sub)}
 #bgbase{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,var(--canvas0) 0%,var(--canvas1) 55%,var(--canvas2) 100%)}
 #ghost{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #rig{position:absolute;inset:0;transform-origin:0 0}
@@ -36,10 +36,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--canvas1)}
   background:radial-gradient(circle at 38% 32%,#fff,#eef2ff 70%);box-shadow:0 0 0 2.5px rgba(var(--accentRGB),.9),0 10px 26px rgba(13,18,34,.28)}
 #ripple{position:absolute;border-radius:50%;border:3px solid rgba(var(--accentRGB),.75);z-index:39;opacity:0}
 #caps{position:absolute;left:70px;right:193px;bottom:470px;display:flex;justify-content:center;z-index:50}
-#capt{max-width:820px;text-align:center;font-weight:600;font-size:52px;line-height:1.14;letter-spacing:-.025em}
+#capt{max-width:820px;text-align:center;font-weight:600;font-size:52px;line-height:1.14}
 #play{position:absolute;left:70px;width:817px;top:1236px;height:264px;z-index:50;pointer-events:none}
 #play .w{display:inline-block;white-space:pre;will-change:transform,filter,opacity}
-.serif{font-family:'Instrument Serif',Inter,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.serif{font-family:'Instrument Serif',Inter,serif;font-style:italic;font-weight:400}
 </style></head>
 <body><div id="stage">
 <div id="bgbase"></div>

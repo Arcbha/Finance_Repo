@@ -1,7 +1,7 @@
 // @shot {"props": ["kicker", "head", "accent", "sheetTitle", "sheetSub", "rows", "stamp", "band", "note", "last"], "anchors": ["in", "sheet", "stamp", "band", "note", "last"]}
 // TenderStamp: carousel slide 6 (THE TWIST · BODY 2, insight), look `tender-stamp` (a `proof` slot): our own typeset
 // sheet of the 2026-27 ethanol tender's feedstock rules (no ministry or oil-company marks), the three sugar routes struck by a
-// red rubber stamp NOT ALLOWED (the slide's one impact), an amber date band, then "Sounds bad for a sugar mill? Not so fast."
+// red rubber stamp Not allowed (the slide's one impact), an amber date band, then "Sounds bad for a sugar mill? Not so fast."
 // Facts: notes.md "ethanol ban" (The Wire, DT Next, The Week). Paper ground after the meme's photo; the next slide is dark green.
 // Composed for the 4:5 crop: slide (0..1350) = world y 285..1635; text inside slide y 150..1180, x 72..1008.
 'use strict';
@@ -22,26 +22,26 @@ E.shot('TenderStamp', ctx => {
     events: [T0, T0 + .3, at.sheet, at.sheet + .4, at.stamp, at.stamp + .3, at.band, at.note, at.last, at.last + .5, END - .6],
     build() {
       layer.appendChild(E.el(`<div class="abs" data-asset="tender-paper" style="left:0;top:0;width:1080px;height:1920px;z-index:0;background:radial-gradient(ellipse 900px 800px at 540px ${sy(700)}px,#F5F0E6,${C.paper} 70%)"></div>`));
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Satoshi,Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Satoshi,Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
       heads = p.head.map((line, i) => E.el(`<div class="abs" style="left:72px;top:${sy(214 + i * 102)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">${
         E.esc(line).replace(E.esc(p.accent), `<span style="background:linear-gradient(180deg,#E9A13A 0%,#D98A22 30%,#C2700F 62%,#A45A09 100%);-webkit-background-clip:text;background-clip:text;color:transparent">${E.esc(p.accent)}</span>`)}</div>`));
       const sh = SY + 0, rowsTop = 120;
       sheet = E.el(`<div class="abs" data-asset="tender-sheet" style="left:${SX}px;top:${sh}px;width:${SW}px;height:${rowsTop + p.rows.length * ROWH + 28}px;background:${C.sheet};border-radius:10px;z-index:3;opacity:0;
         box-shadow:0 1px 0 rgba(${C.inkRGB},.06),0 18px 40px rgba(${C.inkRGB},.14);transform-origin:50% 0">
-        <div style="position:absolute;left:44px;top:34px;font:700 28px Satoshi,Inter,sans-serif;letter-spacing:.06em;color:${C.ink}">${E.esc(p.sheetTitle)}</div>
-        <div style="position:absolute;left:44px;top:74px;font:600 22px Satoshi,Inter,sans-serif;letter-spacing:.1em;color:${C.sub}">${E.esc(p.sheetSub)}</div>
+        <div style="position:absolute;left:44px;top:34px;font:700 28px Satoshi,Inter,sans-serif;color:${C.ink}">${E.esc(p.sheetTitle)}</div>
+        <div style="position:absolute;left:44px;top:74px;font:600 22px Satoshi,Inter,sans-serif;color:${C.sub}">${E.esc(p.sheetSub)}</div>
         <div style="position:absolute;left:44px;right:44px;top:${rowsTop - 14}px;height:2px;background:${C.ink}"></div></div>`);
       rows = p.rows.map((r, i) => {
         const el = E.el(`<div style="position:absolute;left:44px;right:44px;top:${rowsTop + i * ROWH}px;height:${ROWH}px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid rgba(${C.inkRGB},.12);font:600 26px Satoshi,Inter,sans-serif;color:${C.ink};opacity:0">
-          <span>${E.esc(r.name)}</span><span style="font:700 22px Satoshi,Inter,sans-serif;color:${r.ok ? '#2F6B3A' : C.sub}">${r.ok ? '✓ ALLOWED' : ''}</span></div>`);
+          <span>${E.esc(r.name)}</span><span style="font:700 22px Satoshi,Inter,sans-serif;color:${r.ok ? '#2F6B3A' : C.sub}">${r.ok ? '✓ Allowed' : ''}</span></div>`);
         if (!r.ok) { const s = E.el(`<div style="position:absolute;left:-6px;top:50%;height:4px;width:0;background:${C.red};border-radius:2px"></div>`); el.firstElementChild.style.position = 'relative'; el.firstElementChild.appendChild(s); strike.push(s) }
         sheet.appendChild(el); return el;
       });
       const sugarRows = p.rows.map((r, i) => r.ok ? -1 : i).filter(i => i >= 0), mid = rowsTop + (sugarRows[0] + sugarRows[sugarRows.length - 1] + 1) / 2 * ROWH;
       stamp = E.el(`<div class="abs" data-asset="rubber-stamp" style="left:${SX + SW - 480}px;top:${sh + mid - 52}px;width:430px;height:118px;z-index:4;opacity:0;display:flex;align-items:center;justify-content:center;
-        border:9px solid ${C.red};border-radius:16px;color:${C.red};font-family:${DISP};font-weight:600;font-size:46px;letter-spacing:.04em;white-space:nowrap;mix-blend-mode:multiply;
+        border:9px solid ${C.red};border-radius:16px;color:${C.red};font-family:${DISP};font-weight:600;font-size:46px;white-space:nowrap;mix-blend-mode:multiply;
         -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.72) 61%,#000 75%);mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.72) 61%,#000 75%)">${E.esc(p.stamp)}</div>`);
-      band = E.el(`<div class="abs" data-asset="date-band" style="left:${SX + 44}px;top:${sh - 22}px;padding:10px 20px;background:${C.amber};color:#2A1810;font:800 24px Satoshi,Inter,sans-serif;letter-spacing:.06em;z-index:4;opacity:0;white-space:nowrap;transform-origin:0 50%;transform:rotate(-2deg)">${E.esc(p.band)}</div>`);
+      band = E.el(`<div class="abs" data-asset="date-band" style="left:${SX + 44}px;top:${sh - 22}px;padding:10px 20px;background:${C.amber};color:#2A1810;font:800 24px Satoshi,Inter,sans-serif;z-index:4;opacity:0;white-space:nowrap;transform-origin:0 50%;transform:rotate(-2deg)">${E.esc(p.band)}</div>`);
       band.style.left = (SX + SW - 44) + 'px'; band.style.transform = 'translateX(-100%) rotate(-2deg)'; band.style.transformOrigin = '100% 50%';
       note = E.el(`<div class="abs" style="left:72px;width:820px;top:${sy(990)}px;font:600 34px Satoshi,Inter,sans-serif;line-height:1.2;color:${C.sub};z-index:5;opacity:0;text-wrap:balance">${E.esc(p.note)}</div>`);
       last = E.el(`<div class="abs" style="left:72px;width:820px;top:${sy(1048)}px;font:650 46px Satoshi,Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5;text-wrap:balance"></div>`);

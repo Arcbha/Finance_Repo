@@ -18,7 +18,7 @@ E.shot('CrtPhosphor', ctx => {
   const out = E.bez(.16, 1, .3, 1), fly = E.bez(.55, 0, .2, 1), snap = E.bez(.3, 1.3, .5, 1);
   const DISP = "'Clash Display', Archivo, sans-serif", MONO = "'JetBrains Mono', monospace", BODY = 'Satoshi, Inter, sans-serif';
   const SX = 40, SY = sy(444), SW = 1000, SH = 600, PITCH = 9, COLS = Math.floor(SW / PITCH), ROWS = Math.floor(SH / PITCH);
-  const crore = f => '₹' + Number(f.value).toLocaleString('en-IN') + ' CR';
+  const crore = f => '₹' + Number(f.value).toLocaleString('en-IN') + ' Cr';
   let scr, cv, gl, g, gg, img, kick, h1, h2, subs = [], tagS, tagA, lab1, lab2, lab3, sampled = null, tc = null, beads = null;
   const BOWL = { x: SX + 419, y: SY + 474, rx: 200, ry: 48 };
   const BUGS = [0, 1, 2, 3, 4].map(j => ({ a: 1.3 + j * .37, b: 1.9 + j * .29, ph: j * 1.7, ps: j * 2.3, s: .85 + (j % 3) * .12 }));
@@ -72,21 +72,21 @@ E.shot('CrtPhosphor', ctx => {
       gl = E.el(`<canvas width="${SW / 2}" height="${SH / 2}" style="position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;filter:blur(7px) brightness(1.5);mix-blend-mode:screen;opacity:.9"></canvas>`);
       scr.appendChild(cv); scr.appendChild(gl);
       const lab = (html, x, y) => { const el = E.el(`<div style="position:absolute;left:${x}px;top:${y}px;white-space:nowrap;opacity:0">${html}</div>`); scr.appendChild(el); return el };
-      lab1 = lab(`<span style="font:500 24px ${MONO};letter-spacing:.1em;color:rgb(${C.amber})">FY26 SALES</span>&nbsp;&nbsp;<span style="font:600 44px ${DISP};color:rgb(${C.amber});text-shadow:0 0 14px rgba(${C.amber},.6)">${crore(p.fy26)}</span>`, BAR_X, BAR1_Y - 70);
-      lab2 = lab(`<span style="font:500 24px ${MONO};letter-spacing:.1em;color:rgb(${C.pink})">THE PLASTIC PLANT</span>&nbsp;&nbsp;<span style="font:600 44px ${DISP};color:rgb(${C.white});text-shadow:0 0 16px rgba(${C.pink},.75)">≈ ${crore(p.revenue)} / YR</span>`, BAR_X, BAR2_Y - 70);
-      lab3 = lab(`<span style="font:500 22px ${MONO};letter-spacing:.08em;color:rgba(${C.typeRGB},.7)">${E.esc(p.estTag.toUpperCase())} · ≈ A THIRD MORE</span>`, BAR_X, BAR2_Y + 64);
+      lab1 = lab(`<span style="font:500 24px ${MONO};color:rgb(${C.amber})">FY26 sales</span>&nbsp;&nbsp;<span style="font:600 44px ${DISP};color:rgb(${C.amber});text-shadow:0 0 14px rgba(${C.amber},.6)">${crore(p.fy26)}</span>`, BAR_X, BAR1_Y - 70);
+      lab2 = lab(`<span style="font:500 24px ${MONO};color:rgb(${C.pink})">The plastic plant</span>&nbsp;&nbsp;<span style="font:600 44px ${DISP};color:rgb(${C.white});text-shadow:0 0 16px rgba(${C.pink},.75)">≈ ${crore(p.revenue)} a year</span>`, BAR_X, BAR2_Y - 70);
+      lab3 = lab(`<span style="font:500 22px ${MONO};color:rgba(${C.typeRGB},.7)">${E.esc(p.estTag)} · ≈ a third more</span>`, BAR_X, BAR2_Y + 64);
       scr.appendChild(E.el(`<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.34) 0 2px,transparent 2px 4px);mix-blend-mode:multiply"></div>`));
       scr.appendChild(E.el(`<div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 75% at 50% 50%,transparent 60%,rgba(0,0,0,.65))"></div>`));
       layer.appendChild(scr);
       g = cv.getContext('2d'); gg = gl.getContext('2d');
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:500 24px ${MONO};letter-spacing:.08em;color:rgb(${C.amber});z-index:5;opacity:0;text-shadow:0 0 12px rgba(${C.amber},.6)">${E.esc(p.kicker)}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:500 24px ${MONO};color:rgb(${C.amber});z-index:5;opacity:0;text-shadow:0 0 12px rgba(${C.amber},.6)">${E.esc(p.kicker)}</div>`);
       const head = (lines, accent) => lines.map((line, i) => E.el(`<div class="abs" style="left:72px;top:${sy(214 + i * 102)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.type};z-index:5;white-space:nowrap;opacity:0">${
         E.esc(line).replace(accent, `<span style="color:rgb(${C.pink});text-shadow:0 0 22px rgba(${C.pink},.75),0 0 4px rgba(${C.pink},.9)">${accent}</span>`)}</div>`));
       h1 = head(p.head1, 'ferment'); h2 = head(p.head2, 'plastic');
       const subEl = txt => { const el = E.el(`<div class="abs" style="left:72px;width:820px;top:${sy(1068)}px;font:700 46px ${BODY};line-height:1.15;color:${C.type};z-index:5;text-wrap:balance"></div>`);
         el._w = txt.split(' ').map((w, i, all) => { const s = E.el(`<span style="opacity:0">${E.esc(w)}</span>`); el.appendChild(s); if (i < all.length - 1) el.appendChild(document.createTextNode(' ')); return s }); return el };
       subs = p.subs.map(subEl);
-      const tag = (txt, col) => E.el(`<div class="abs" style="font:500 24px ${MONO};letter-spacing:.1em;color:rgb(${col});z-index:6;opacity:0;white-space:nowrap;text-shadow:0 0 10px rgba(${col},.7)">${E.esc(txt)}</div>`);
+      const tag = (txt, col) => E.el(`<div class="abs" style="font:500 24px ${MONO};color:rgb(${col});z-index:6;opacity:0;white-space:nowrap;text-shadow:0 0 10px rgba(${col},.7)">${E.esc(txt)}</div>`);
       tagS = tag(p.sugarTag, C.amber); tagA = tag(p.acidTag, C.pink);
       [kick, ...h1, ...h2, ...subs, tagS, tagA].forEach(el => layer.appendChild(el));
     },

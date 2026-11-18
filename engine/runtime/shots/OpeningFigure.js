@@ -25,7 +25,7 @@ E.shot('OpeningFigure', ctx => {
     build() {
       mic = E.el(`<div class="abs d" style="left:138px;font-weight:550;white-space:nowrap">${E.esc(p.subject)}</div>`);
       num = E.el(`<div class="abs d" style="left:132px;font-weight:450;white-space:nowrap">${E.esc(show(1))}</div>`);
-      sess = E.el(`<div class="abs" style="left:142px;top:1012px;font-size:46px;font-weight:450;color:var(--onField);letter-spacing:-.02em">${(p.tailWords || []).map(w => `<span>${E.esc(w)} </span>`).join('')}</div>`);
+      sess = E.el(`<div class="abs" style="left:142px;top:1012px;font-size:46px;font-weight:450;color:var(--onField)">${(p.tailWords || []).map(w => `<span>${E.esc(w)} </span>`).join('')}</div>`);
       if (sess.lastChild) sess.lastChild.textContent = sess.lastChild.textContent.trimEnd();
       words = [...sess.children];
       cam.append(mic, num, sess);

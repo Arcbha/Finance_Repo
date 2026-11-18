@@ -50,9 +50,9 @@ E.shot('SyrupLine', ctx => {
       layer.appendChild(tooth);
       cv = E.el(`<canvas class="abs" data-asset="syrup-price-line" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px;z-index:3"></canvas>`);
       gx = cv.getContext('2d');
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Satoshi,Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Satoshi,Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
       l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">The stock is up</div>`);
-      hero = E.el(`<div class="abs" data-hero="1" style="left:72px;top:${sy(300)}px;font-family:${DISP};font-weight:600;font-size:250px;line-height:.82;letter-spacing:-.02em;z-index:4;white-space:nowrap;opacity:0;
+      hero = E.el(`<div class="abs" data-hero="1" style="left:72px;top:${sy(300)}px;font-family:${DISP};font-weight:600;font-size:250px;line-height:.82;z-index:4;white-space:nowrap;opacity:0;
         background:linear-gradient(180deg,#EEAD45 0%,#DD912A 26%,#C77615 52%,#AD5F0B 78%,#924C08 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(${C.amberRGB},.35))">${E.esc(big)}</div>`);
       rest = E.el(`<div class="abs" style="left:72px;top:${sy(517)}px;font-family:${DISP};font-weight:600;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">in a year.</div>`);
       leg1 = E.el(`<div class="abs" style="left:72px;top:${sy(648)}px;display:flex;align-items:center;gap:12px;font:600 24px Satoshi,Inter,sans-serif;color:${C.ink};z-index:5;opacity:0">
@@ -72,7 +72,7 @@ E.shot('SyrupLine', ctx => {
       const tt = t - T0;
       if (!aligned && document.fonts.check(`600 250px "Clash Display"`)) {               // optical alignment: the ink of "+39%" starts on x = 72
         const c = document.createElement('canvas').getContext('2d');
-        c.font = `600 250px "Clash Display"`; c.letterSpacing = '-5px';
+        c.font = `600 250px "Clash Display"`; c.letterSpacing = '0px';
         hero.style.left = (72 + c.measureText(big).actualBoundingBoxLeft) + 'px';   // bbLeft < 0 when the ink starts right of the origin
         aligned = true;
       }
