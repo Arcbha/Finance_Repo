@@ -1,10 +1,10 @@
-PASS
-carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:04 UTC
+FAIL — 4 gate(s)
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:24 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
 ✓ Cover headline · 7 words · want ≤ 9
-✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
+✗ Words per slide · 2:40>38, 3:41>38 · want ≤ 38 a slide, headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -18,6 +18,9 @@ carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:04 UT
 ✓ Wild slide · plinko-poster-print (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 6 palettes, new vs 10 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Fraunces is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✗ Type ladder · slide 1: 100px 'Three US buyers', 100px 'India's drugmakers.', 40px '61'; slide 2: 86px 'big drugmakers', 86px 'margin.', 86px 'lost', 56px '24%'; slide 3: 88px 'Hundreds of sellers.', 88px 'buyers.', 88px 'Three', 54px '75–85%'; slide 4: 20px 'fx', 20px 'Up double digits', 18px 'A', 18px 'B'; slide 5: 32px 'Cipla's planned US filin', 50px 'None are plain generics.'; slide 7: 80px 'Volume was the edge.', 80px 'is next.', 80px 'Hard to copy', 24px 'Receipt' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✗ Depth (not flat) · slide 1 flat 70% · cinema 2.11; slide 2 flat 65% · cinema 1.04; slide 4 flat 84% · cinema 0.92; slide 7 flat 72% · cinema 2.77 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✗ Plain English · slide 2: % of what? 'Aurobindo 21% was 20.3%'; % of what? 'Cipla 18.7% was 25%'; not a full sentence: 'Dr Reddy's 20.6% was 26.7%' | slide 4: capped what: the quantity or the price? ('Revlimid, a cancer drug: rivals were') | slide 5: not a full sentence: 'Cipla's planned US filings in 3 years'; hard to copy: give the example ('Drugs that are hard to copy.') | slide 7: not a full sentence: 'Bought by 3 groups ~80%'; % of what? 'Bought by 3 groups ~80%'; hard to copy: give the example ('Hard to copy is next.') · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Cover test · 5/5 · constructivism · focal: one grid of 100 pills, 61 lit saffron, squashed by three jaws labelled 'US buyer' · tension: squeezing · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · wild · explainer · proof · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)

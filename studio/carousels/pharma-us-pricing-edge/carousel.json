@@ -34,7 +34,7 @@
     "ground": "#121113",
     "accent": "#FF7A1A"
    },
-   "kicker": "61 of every 100 US generic pills: made in India",
+   "kicker": "India makes 61 of every 100 generic pills sold in the US.",
    "cite": "prices.json figures:india_us_generic_share_pct (two sources)"
   },
   {
@@ -43,16 +43,21 @@
    "src": "pharma-carousel-motion",
    "y": 0.5,
    "copy": [
-    "Operating margin, Jul–Sep 2026",
+    "Operating profit margin, July–September",
     "4 of 5",
     "big drugmakers lost margin.",
-    "2025",
-    "Zydus 24% was 32.9%",
-    "Lupin 25.1% was 31.3%",
-    "Dr Reddy's 20.6% was 26.7%",
-    "Cipla 18.7% was 25%",
-    "Aurobindo 21% was 20.3%",
-    "Not because America buys fewer pills."
+    "Last year",
+    "Zydus 24%",
+    "was 32.9%",
+    "Lupin 25.1%",
+    "was 31.3%",
+    "Dr Reddy's 20.6%",
+    "was 26.7%",
+    "Cipla 18.7%",
+    "was 25%",
+    "Aurobindo 21%",
+    "was 20.3%",
+    "It's not because Americans buy fewer pills."
    ],
    "cite": "prices.json figures:m_zydus, m_lupin, m_drl, m_cipla, m_aurobindo (two sources each)",
    "slot": "data",
@@ -77,11 +82,14 @@
    "copy": [
     "Who's buying",
     "Hundreds of sellers. Three buyers.",
-    "Price vs the brand",
-    "1 maker 75–85%",
-    "10+ makers 20–30%",
-    "Three groups buy about 80% of America's generic pills.",
-    "That's the slow squeeze. The fast one takes one quarter."
+    "Generic price vs the brand's price",
+    "With 1 maker",
+    "75–85%",
+    "With 10+ makers",
+    "20–30%",
+    "Three buying groups make about 80% of US generic purchases.",
+    "That's the slow squeeze.",
+    "A faster one can hit in a single quarter."
    ],
    "cite": "prices.json figures:price_one_maker, price_ten_makers, buyers_share_pct (two sources each)",
    "slot": "wild",
@@ -100,18 +108,19 @@
    "to": 23.0,
    "y": 0.5,
    "copy": [
-    "Dr Reddy's US generics",
+    "Dr Reddy's US generic drug sales",
     "One drug did the damage.",
-    "Sales",
-    "Change",
-    "All",
+    "Sales, Jul–Sep",
+    "Change in a year",
+    "All drugs",
     "$264 million",
     "−29%",
     "Unhide row",
     "Without Revlimid",
-    "Up double digits",
-    "Revlimid, a cancer drug: rivals were capped till 31 Jan.",
-    "So they're changing what they make."
+    "Grew by double digits",
+    "Until 31 January 2026, only a few makers could sell Revlimid, a blood cancer drug, and only in capped quantities.",
+    "Then the caps ended.",
+    "So drugmakers are changing what they make."
    ],
    "cite": "prices.json figures:drl_na_generics, drl_ex_revlimid, revlimid_caps_end (two sources each)",
    "slot": "explainer",
@@ -124,24 +133,24 @@
   },
   {
    "type": "clip",
-   "look": "engineering-drawing-paper",
+   "look": "inhaler-3d-paper-desk",
    "src": "pharma-carousel-motion",
    "frame": 24.95,
    "y": 0.5,
    "copy": [
-    "The way out",
-    "Drugs that are hard to copy.",
+    "The way out for India's drugmakers",
+    "Drugs few makers can copy.",
     "45–50",
-    "Cipla's planned US filings in 3 years",
-    "None are plain generics.",
-    "Few makers",
-    "Price holds",
-    "The catch: these take years and cost more."
+    "US drug filings Cipla plans in three years.",
+    "None is a plain generic pill.",
+    "This asthma inhaler is one example.",
+    "Few companies can make it, so its price holds.",
+    "The catch: drugs like this take years and cost more to develop."
    ],
    "cite": "prices.json figures:cipla_filings (two sources)",
    "slot": "proof",
    "component": "BODY 3",
-   "source": "proof:Cipla US filing plan (inhaler engineering drawing)",
+   "source": "proof:Cipla US filing plan + a 3D asthma inhaler rising from its drawing",
    "palette": {
     "ground": "#F3EEE2",
     "accent": "#0E6B5E"
@@ -164,12 +173,12 @@
   },
   {
    "type": "end",
-   "look": "construct-receipt",
+   "look": "press-inhaler-3d-receipt",
    "slot": "signature-return",
    "component": "CLOSING",
    "source": "claude:ReceiptReturn",
    "receipt": true,
-   "line": "Volume was the edge. Hard to copy is next.",
+   "line": "Cheap pills built India's drug giants.",
    "cta": "Follow",
    "clip": {
     "src": "pharma-carousel-motion",
@@ -178,13 +187,11 @@
     "y": 0.5
    },
    "copy": [
-    "Volume was the edge.",
-    "Hard to copy is next.",
-    "Receipt",
-    "Made in India 61%",
-    "Bought by 3 groups ~80%",
-    "Margins down 4 of 5",
-    "Way out Hard to copy",
+    "Cheap pills built India's drug giants.",
+    "India makes 61% of US generic pills.",
+    "Three buying groups make about 80% of US generic purchases.",
+    "Profit margins fell at 4 of India's 5 biggest drugmakers.",
+    "Their way out is drugs few can copy, like inhalers.",
     "Rupee Mechanics",
     "Capital markets, in under a minute.",
     "Following ✓"

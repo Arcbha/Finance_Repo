@@ -630,3 +630,18 @@ section render (/reel stage D, director). A new hook differs in composition as w
 **Symptom:** pharma-us-pricing-edge v3 — the editor: "the first slide graphic of machine is not making sense" (a steel three-jaw lathe chuck gripping a pill dial) and "the font size of second slide in % below the test tubes are small" (38 px figures, 20 px "was" lines on a 1080 canvas).
 **Cause:** the cover test checked that there was ONE focal point, not that a stranger could name it; the metaphor needed engineering knowledge. Data labels were sized to fit the column, not to be read on a phone.
 **Rule:** COVER-PLAYBOOK §1: the focal object is an everyday thing a stranger names in one second, and the actors are labelled on it ("US buyer" on each jaw). Data-slide figures under a chart/object are ≥ 52 px (the per-item value) and their sub-lines ≥ 24 px; shrink the object, never the number.
+
+## E-039 · 2026-11-18 · Too many font sizes, unclear English, and a drift to flat layouts, all with audit PASS
+**Symptom:** pharma-us-pricing-edge v4 — the editor: slide 5 has "so many font sizes … why audit failed in typography rules"; "rivals were
+capped" (price or quantity?), "Volume was the edge" (by whom?), "bought by 3 groups ~80%" (80% of what?), "hard to copy" (what?);
+"what is this L-shaped thing" (the inhaler drawing); "again and again the design is moving to flat layouts — which rule is causing it?"
+Measured: slide 5 used 7 sizes; slides 1, 2, 4, 7 were 65–84 % one flat colour (Balrampur ≈ 30 %), cinema 0.9–1.0 on slides 2 and 4.
+**Cause:** (1) the carousel audit measured only its own HTML overlay; text burnt into the companion video slides was never measured, so
+the type ladder, words per slide and contrast never saw it. (2) No rule asked for full, specific sentences; the ≤ 6-word / short-line
+habits (T23, T31) pushed copy into labels. (3) No depth gate for carousels: the reels' "Cinematic" check (T17) was never applied, the
+layout template (kicker → heading → object on a plain ground, CAROUSEL.md) defaults every slide to a poster on a flat colour, the
+poster references chosen (Constructivism, the lemons poster) are flat by nature, and the builder favoured 2D SVG/DOM because it is
+exact and cheap to render. (4) A schematic object (a line-drawn inhaler) was not recognisable without a label or real form.
+**Rule:** carousel audit measures each video slide's final frame in the companion reel: "Type ladder" (tag 28 · body 44 · heading 96 ·
+one hero ≥ 118), burnt-in words per slide, "Depth (not flat)" (≤ 55 % flat, cinema ≥ 1.6), "Plain English" (SCRIPT-RULEBOOK §10).
+Objects are shown in real form (3D or photo) and named in a sentence ("this asthma inhaler").

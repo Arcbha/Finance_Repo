@@ -98,7 +98,8 @@
   "LabCylinders",
   "PlinkoBoard",
   "ReceiptReturn",
-  "SheetCliff"
+  "SheetCliff",
+  "inhaler3d"
  ],
  "libs": [
   "three"
@@ -161,7 +162,10 @@
       "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
      ]
     },
-    "shareLabel": "of every 100 US generic pills: made in India"
+    "shareLabel": [
+     "India makes",
+     "of every 100 generic pills sold in the US."
+    ]
    },
    "at": {
     "in": 0.0,
@@ -175,16 +179,16 @@
    "type": "LabCylinders",
    "in": null,
    "props": {
-    "kicker": "Operating margin, Jul–Sep 2026",
+    "kicker": "Operating profit margin, July–September",
     "hero": "4 of 5",
     "head": [
      "big drugmakers",
      "lost margin."
     ],
     "accent": "lost",
-    "ringLabel": "2025",
+    "ringLabel": "Last year",
     "scale": "%",
-    "last": "Not because America buys fewer pills.",
+    "last": "It's not because Americans buy fewer pills.",
     "cyl": [
      {
       "name": "Zydus",
@@ -279,9 +283,9 @@
      "Three buyers."
     ],
     "accent": "Three",
-    "meterTag": "Price vs the brand",
-    "rowA": "1 maker",
-    "rowB": "10+ makers",
+    "meterTag": "Generic price vs the brand's price",
+    "rowA": "With 1 maker",
+    "rowB": "With 10+ makers",
     "priceA": {
      "value": 85,
      "unit": "% of brand price",
@@ -312,10 +316,10 @@
       "drugchannels.net 2017-04 'Cardinal Health's unhappy profit': three groups > three-quarters of US generic purchases from manufacturers (2016)"
      ]
     },
-    "sub": "Three groups buy {buyers} of America's generic pills.",
+    "sub": "Three buying groups make {buyers} of US generic purchases.",
     "rehook": [
      "That's the slow squeeze.",
-     "The fast one takes one quarter."
+     "A faster one can hit in a single quarter."
     ]
    },
    "at": {
@@ -330,28 +334,28 @@
    "type": "SheetCliff",
    "in": null,
    "props": {
-    "kicker": "Dr Reddy's US generics",
+    "kicker": "Dr Reddy's US generic drug sales",
     "head": [
      "One drug did",
      "the damage."
     ],
     "accent": "damage",
     "cols": [
-     "Sales",
-     "Change"
+     "Sales, Jul–Sep",
+     "Change in a year"
     ],
     "rowAll": {
-     "label": "All",
+     "label": "All drugs",
      "sales": "$264 million",
      "change": "−29%"
     },
     "rowEx": {
      "label": "Without Revlimid",
-     "change": "Up double digits"
+     "change": "Grew by double digits"
     },
     "menu": "Unhide row",
-    "note": "Revlimid, a cancer drug: rivals were capped till 31 Jan.",
-    "rehook": "So they're changing what they make."
+    "note": "Until 31 January 2026, only a few makers could sell Revlimid, a blood cancer drug, and only in capped quantities. Then the caps ended.",
+    "rehook": "So drugmakers are changing what they make."
    },
    "at": {
     "in": 17.0,
@@ -367,25 +371,22 @@
    "type": "InhalerBlueprint",
    "in": null,
    "props": {
-    "kicker": "The way out",
+    "kicker": "The way out for India's drugmakers",
     "head": [
-     "Drugs that are",
-     "hard to copy."
+     "Drugs few makers",
+     "can copy."
     ],
-    "accent": "hard to copy",
+    "accent": "few makers",
     "hero": "45–50",
-    "heroLabel": "Cipla's planned US filings in 3 years",
-    "none": "None are plain generics.",
-    "callouts": [
-     "Few makers",
-     "Price holds"
-    ],
-    "last": "The catch: these take years and cost more."
+    "heroText": "US drug filings Cipla plans in three years. None is a plain generic pill.",
+    "objectText": "This asthma inhaler is one example. Few companies can make it, so its price holds.",
+    "last": "The catch: drugs like this take years and cost more to develop."
    },
    "at": {
     "in": 23.0,
-    "draw": 23.1,
-    "hero": 23.35
+    "draw": 23.05,
+    "rise": 23.45,
+    "hero": 23.25
    }
   },
   {
@@ -393,28 +394,15 @@
    "in": null,
    "props": {
     "close": [
-     "Volume was the edge.",
-     "Hard to copy is next."
+     "Cheap pills built",
+     "India's drug giants."
     ],
-    "accent": "Hard to copy",
-    "receiptTitle": "Receipt",
+    "accent": "India's drug giants",
     "rows": [
-     [
-      "Made in India",
-      "61%"
-     ],
-     [
-      "Bought by 3 groups",
-      "~80%"
-     ],
-     [
-      "Margins down",
-      "4 of 5"
-     ],
-     [
-      "Way out",
-      "Hard to copy"
-     ]
+     "India makes 61% of US generic pills.",
+     "Three buying groups make about 80% of US generic purchases.",
+     "Profit margins fell at 4 of India's 5 biggest drugmakers.",
+     "Their way out is drugs few can copy, like inhalers."
     ],
     "brand": [
      "Rupee",
@@ -422,15 +410,16 @@
     ],
     "tagline": "Capital markets, in under a minute.",
     "follow": "Follow",
-    "following": "Following ✓"
+    "following": "Following ✓",
+    "jawLabel": "US buyer"
    },
    "at": {
     "in": 25.0,
-    "jaws": 25.7,
-    "recoil": 26.5,
-    "print": 27.1,
-    "brand": 28.6,
-    "tick": 29.8
+    "jaws": 25.4,
+    "recoil": 26.3,
+    "card": 27.0,
+    "brand": 28.3,
+    "tick": 29.6
    }
   }
  ],

@@ -19,10 +19,24 @@ E.shot('LabCylinders', ctx => {
   const FOV = 24, DIST = 675 / Math.tan(FOV / 2 * Math.PI / 180);
   let g, T, cyl = [], els = {}, v3;
 
-  function bgTex() {
-    const c = document.createElement('canvas'); c.width = 8; c.height = 1350; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 1350);
-    [[0, '#F6F4FC'], [.3, '#F0EEFA'], [.55, '#EAEAF8'], [.72, '#E4E7F6'], [.86, '#DCE0F2'], [1, '#D3D8EE']].forEach(([o, k]) => gr.addColorStop(o, k));
-    x.fillStyle = gr; x.fillRect(0, 0, 8, 1350); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  function bgTex() {                                                     // a lit lab: light falloff, out-of-focus lab lights, vignette
+    const W = 540, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, H);
+    [[0, '#F3F0FC'], [.3, '#E4E0F6'], [.55, '#CFCBEC'], [.75, '#BAB6E0'], [1, '#9C97CC']].forEach(([o, k]) => gr.addColorStop(o, k));
+    x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    const rl = x.createRadialGradient(W * .5, H * .38, 10, W * .5, H * .38, W * .75);
+    rl.addColorStop(0, 'rgba(255,255,255,.75)'); rl.addColorStop(.45, 'rgba(255,255,255,.18)'); rl.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = rl; x.fillRect(0, 0, W, H);
+    const rnd = E.rng(4321); x.filter = 'blur(10px)';
+    for (let i = 0; i < 22; i++) {
+      const r = 12 + rnd() * 42, cx = rnd() * W, cy = H * (.08 + rnd() * .5), hue = rnd() < .5 ? '91,75,255' : '0,184,169';
+      x.fillStyle = `rgba(${hue},${(.08 + rnd() * .14).toFixed(3)})`; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    }
+    x.filter = 'none';
+    const vg = x.createRadialGradient(W / 2, H * .45, W * .35, W / 2, H * .5, W * .95);
+    vg.addColorStop(0, 'rgba(40,30,90,0)'); vg.addColorStop(1, 'rgba(40,30,90,.42)');
+    x.fillStyle = vg; x.fillRect(0, 0, W, H);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
   }
   function scaleTex() {                                                    // the printed graduation scale (indigo ink, front half)
     const W = 512, H = 1024, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
@@ -101,15 +115,15 @@ E.shot('LabCylinders', ctx => {
       p.cyl.forEach((f, i) => build1(i, f, sTex, shTex));
       // copy
       const add = (html, top, css, left = 72) => { const e = E.el(`<div class="abs" style="left:${left}px;top:${sy(top)}px;z-index:6;opacity:0;white-space:nowrap;${css}">${html}</div>`); layer.appendChild(e); return e };
-      els.kick = add(E.esc(p.kicker), 150, `font:600 30px ${BODY};color:rgba(${C.inkRGB},.7)`);
+      els.kick = add(E.esc(p.kicker), 150, `font:600 28px ${BODY};color:rgba(${C.inkRGB},.7)`);
       els.hero = add(E.esc(p.hero), 192, `font-family:${HEAD};${HVAR};font-weight:900;font-size:212px;line-height:.88;color:${C.ink};margin-left:-6px`); els.hero.dataset.hero = '1';
-      els.h1 = add(E.esc(p.head[0]), 402, `font-family:${HEAD};${HVAR};font-weight:800;font-size:86px;line-height:1.02;color:${C.ink}`);
-      els.h2 = add(E.esc(p.head[1]).replace(E.esc(p.accent), `<span style="color:${C.indigo}">${E.esc(p.accent)}</span>`), 500, `font-family:${HEAD};${HVAR};font-weight:800;font-size:86px;line-height:1.02;color:${C.ink}`);
+      els.h1 = add(E.esc(p.head[0]), 398, `font-family:${HEAD};${HVAR};font-weight:800;font-size:96px;line-height:1.02;color:${C.ink}`);
+      els.h2 = add(E.esc(p.head[1]).replace(E.esc(p.accent), `<span style="color:${C.indigo}">${E.esc(p.accent)}</span>`), 496, `font-family:${HEAD};${HVAR};font-weight:800;font-size:96px;line-height:1.02;color:${C.ink}`);
       els.labels = p.cyl.map((f, i) => {
         const up = f.fig.value >= f.fig.prev;
-        return add(`<div style="font:700 27px ${BODY};color:rgba(${C.inkRGB},.78)">${E.esc(f.name)}</div>
-          <div style="font-family:${HEAD};${HVAR};font-weight:900;font-size:56px;line-height:1.02;color:${up ? C.gain : C.loss}">${f.fig.value}%</div>
-          <div style="font:700 25px ${BODY};color:rgba(${C.inkRGB},.6)">was ${f.fig.prev}%</div>`, TOP + GH + 10, `width:${COL}px;text-align:center`, gx(i) - COL / 2);
+        return add(`<div style="font:700 28px ${BODY};color:rgba(${C.inkRGB},.8)">${E.esc(f.name)}</div>
+          <div style="font-family:${HEAD};${HVAR};font-weight:900;font-size:44px;line-height:1.1;color:${up ? C.gain : C.loss}">${f.fig.value}%</div>
+          <div style="font:700 28px ${BODY};color:rgba(${C.inkRGB},.62)">was ${f.fig.prev}%</div>`, TOP + GH + 10, `width:${COL}px;text-align:center`, gx(i) - COL / 2);
       });
       // HUD: a lock marker on each meniscus, a dashed base axis, corner brackets
       els.svg = E.el(`<svg class="abs" width="1080" height="1350" viewBox="0 0 1080 1350" style="left:0;top:${BAND}px;z-index:5;overflow:visible"></svg>`); layer.appendChild(els.svg);
@@ -118,7 +132,7 @@ E.shot('LabCylinders', ctx => {
       els.brackets = [[60, 610, 1], [1020, 610, -1]].map(([x, y, s]) => mk('path', { d: `M${x + s * 24} ${y} H${x} V${y + 24}`, fill: 'none', stroke: `rgba(${C.indigoRGB},.6)`, 'stroke-width': 2 }));
       els.lead = p.cyl.map(() => mk('polyline', { fill: 'none', stroke: C.indigo, 'stroke-width': 1.6, opacity: 0 }));
       els.dot = p.cyl.map(() => mk('circle', { r: 4.5, fill: C.indigo, opacity: 0 }));
-      els.tag = add(`<span style="display:inline-block;width:14px;height:3px;background:${C.saf};vertical-align:middle;margin-right:8px;border-radius:2px"></span>${E.esc(p.ringLabel)}`, 0, `font:700 20px ${BODY};color:#C2560B`);
+      els.tag = add(`<span style="display:inline-block;width:14px;height:3px;background:${C.saf};vertical-align:middle;margin-right:8px;border-radius:2px"></span>${E.esc(p.ringLabel)}`, 0, `font:700 28px ${BODY};color:#C2560B`);
       els.last = add(E.esc(p.last), 1124, `font:700 44px ${BODY};color:${C.ink}`);
     },
     render(t) {

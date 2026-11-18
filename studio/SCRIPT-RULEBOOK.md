@@ -93,3 +93,15 @@ CTA: <one ask>
 ```
 `script_check` fails a script with no map, a missing component, a lock-in type not in §4, a body without an `insight`, or
 a hook / rehook sentence that isn't actually in the narration.
+
+## 10. Plain English on screen (editor 2026-11-18, FIRM: carousel audit "Plain English")
+"How were rivals capped? Price or quantity? Use full English sentences in explainer slides, else it will get skipped …
+'Volume was the edge'? By whom? … 80% what? … hard to copy what? Explain not in essays but with fuller or contextual short sentences."
+- **Explainer, proof, data and receipt slides speak in full sentences**: a subject, a verb, a full stop. Labels inside a chart or a
+  table may stay labels (≤ 4 words); every line a viewer reads as a statement is a sentence.
+- **Name who.** Never "volume was the edge" or "they changed": write "India's drug giants grew by making cheap pills in bulk".
+- **Say how, in the noun.** Never "rivals were capped": write "only a few makers could sell it, and only in capped quantities".
+- **Every % says of what.** "about 80% of US generic purchases", never "~80%" alone; a margin says "profit margin".
+- **Every abstract claim gets its example.** "drugs few companies can copy, like this asthma inhaler", never "hard to copy" alone.
+- **No open-ended slogans** ("X is next"): close the thought in the same sentence.
+- Short beats long: one idea per sentence, ≤ 16 words, everyday words. Fuller is not longer; it is specific.
