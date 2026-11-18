@@ -124,6 +124,6 @@ From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `r
 - **One colour spike inside a dark run** (slide 12 saturated orange among near-black slides), then a quiet 90%-empty close: ask in one line, then a quote slide. Use the spike for the offer/turn, once.
 
 ## Audit (audit.txt)
-Slide count 3–10 · opens on a cover · closes on the end card · palette rotation · font rotation · cover headline ≤ 9 words · words per slide · one hero
+Slide count 3–10 · opens on a cover · closes on the end card · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
 one number, one place · source never shown · end card clean · photo resolution.

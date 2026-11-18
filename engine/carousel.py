@@ -222,6 +222,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 .onp{{color:#fff}}
 .swipe{{color:{T['accent']}}}
 .dark .wm,.dark .ct,.dark .foot{{color:#fff}}
+.inkdark .wm,.inkdark .ct,.inkdark .foot{{color:#1B1640}} .inkdark .wm b{{color:#4A3BE0}} .inkdark .swipe{{color:#4A3BE0}}
 """
 
 
@@ -343,8 +344,8 @@ def slide_html(s, n, N, T, transparent=False):
     if t == "clip" and s.get("title"):
         layers = '<div class="abs scrim" style="height:560px"></div>'
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css(T, transparent)}</style></head>
-<body><div id="s" class="{'dark' if on_photo else ''}">{layers}
-{chrome(n, N, T, foot_l, foot_r, on_photo)}
+<body><div id="s" class="{'dark' if on_photo else ''}{' inkdark' if s.get('chromeInk') == 'dark' else ''}">{layers}
+{chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)}
 <div class="abs box"{box_style}>{body}</div></div></body></html>'''
 
 
@@ -734,6 +735,33 @@ def audit(slug, d, spec, slides, theme, meas):
             rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
         check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
               "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
+    # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
+    # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
+    cov, ct = slides[0], spec.get("coverTest") or {}
+    title = plain(cov.get("title", ""))
+    TENSION = {"squeez", "cost", "nobody", "quiet", "silent", "before", "kill", "mistake", "never", "stop", "hidden", "trap", "lose", "losing",
+               "lost", "crash", "bleed", "burn", "betting", "bet", "wrong", "only", "secret", "nothing", "eat", "steal", "drain", "cliff"}
+    probs = []
+    if words(title) > 10: probs.append(f"claim {words(title)} words (≤ 10)")
+    if not (ct.get("tension") and ct["tension"].lower() in title.lower()) and not any(t in title.lower() for t in TENSION):
+        probs.append("no tension word in the claim")
+    for k, why in (("oneThing", "say one thing"), ("gap", "leave a gap"), ("focal", "one focal point")):
+        if not ct.get(k): probs.append(f"coverTest.{k} missing ({why})")
+    if float(ct.get("typePx", 0)) < 120: probs.append(f"claim type {ct.get('typePx', '?')} px (make it big: ≥ 120)")
+    if float(ct.get("contrast", 0)) < 7: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
+    if not ct.get("claim"): probs.append("not marked a claim (claim, not topic)")
+    if int(ct.get("score", 0)) < 5: probs.append(f"3-second test {ct.get('score', 0)}/5")
+    check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",
+          "studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5")
+    fw = []
+    if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
+    if len(slides) >= 4 and slides[-1]["type"] == "end":
+        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
+        if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
+    elif len(slides) >= 4:
+        fw.append("no end card yet (CTA + receipt unchecked)")
+    check("Carousel framework", not fw, "; ".join(fw) or "cover opens the loop · slide 2 densest · CTA second-last · receipt last",
+          "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]
     probs = []

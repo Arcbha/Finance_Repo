@@ -28,6 +28,8 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | CLOSING + CTA | `signature-return` | `data` |
 The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: signature · data · proof · wild (the lesson) · meme · signature-return (end card).
 
+**Cover (slide 1 `signature`) also passes `studio/COVER-PLAYBOOK.md`** (editor 2026-11-18): one focal point, huge claim type, contrast ≥ 7; its poster grammar is learned from the 50-design-styles reference (ig-DTuwsd6DuuV), never copied.
+
 ## 3. Mix rules (audit "Slot mix")
 - Every slide declares `slot`, the rulebook `component` it carries, `look` and `source` in carousel.json.
   `source` examples: `claude:CrystalPellet` · `editor-ref:<card id or file>` · `meme:<format id>` · `film-style:<slug>` · `data:<medium>` · `proof:<what>`.
