@@ -590,6 +590,34 @@
  ],
  "carousels": [
   {
+   "slug": "pharma-us-pricing-edge",
+   "kind": "carousel",
+   "title": "Three buyers, one cliff",
+   "theme": "noir",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/01.mp4",
+     "poster": "studio/previews/carousels/pharma-us-pricing-edge/01.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/02.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/02.png"
+    },
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/pharma-us-pricing-edge/03.mp4",
+     "poster": "studio/previews/carousels/pharma-us-pricing-edge/03.jpg",
+     "full": "studio/carousels/pharma-us-pricing-edge/out/03.mp4"
+    }
+   ],
+   "caption": "India makes 61% of the generic pills Americans take. Yet operating margins fell at four of the five biggest Indian drugmakers this year.\n\nThe reason isn't demand. Three US buying groups buy about 80% of those pills, and every new maker pushes the price down.\n\nSend this to the friend whose fund is heavy on pharma.\n\nNot investment advice. We explain; you decide.",
+   "rendered": "2026-11-18T12:44:57Z"
+  },
+  {
    "slug": "balrampur-chini-pla-plant",
    "kind": "carousel",
    "title": "The Sugar Mill's Plastic Bet",
