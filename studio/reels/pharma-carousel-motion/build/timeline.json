@@ -85,12 +85,13 @@
  "moves": [],
  "broll": [],
  "localShots": [
-  "ChuckDial",
+  "ConstructCover",
   "LabCylinders",
   "PlinkoBoard"
  ],
  "localFiles": [
   "ChuckDial",
+  "ConstructCover",
   "LabCylinders",
   "PlinkoBoard"
  ],
@@ -101,11 +102,6 @@
  "background": null,
  "novelty": [
   {
-   "id": "lathe-chuck-pill-dial",
-   "kind": "shot",
-   "what": "a steel three-jaw lathe chuck grips a round pill dial (6 of 10 tablets saffron), squeezes it out of round, one tablet cracks, then the lathe turns"
-  },
-  {
    "id": "lab-cylinder-laser-hud",
    "kind": "shot",
    "what": "graduated lab cylinders drain from last year's margin to this year's; an indigo laser sheet sweeps down and locks a HUD marker on each meniscus"
@@ -114,42 +110,33 @@
    "id": "plinko-poster-print",
    "kind": "shot",
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
+  },
+  {
+   "id": "constructivist-chuck-cover",
+   "kind": "shot",
+   "what": "constructivist cover: a B/W steel chuck inside a giant saffron circle; the jaws pinch both the pill dial and the circle out of round; the stake word slams in on a diagonal band and is squeezed"
   }
  ],
  "signature": null,
  "camera": "v2",
  "shots": [
   {
-   "type": "ChuckDial",
+   "type": "ConstructCover",
    "in": null,
    "props": {
-    "kicker": [
-     "India makes",
-     "of America's generic pills"
-    ],
-    "share": {
-     "value": 61,
-     "unit": "%",
-     "display": "61%",
-     "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)",
-     "sources": [
-      "editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)",
-      "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
-     ]
-    },
     "head": [
      "Three US buyers",
-     "are",
      "India's drugmakers."
     ],
+    "pre": "are",
     "stake": "squeezing"
    },
    "at": {
     "in": 0.0,
-    "jaws": 1.25,
-    "contact": 2.7,
-    "crack": 3.3,
-    "spin": 3.7
+    "jaws": 1.1,
+    "contact": 2.5,
+    "crack": 3.1,
+    "spin": 3.6
    }
   },
   {

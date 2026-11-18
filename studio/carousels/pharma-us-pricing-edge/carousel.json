@@ -14,11 +14,8 @@
  "slides": [
   {
    "type": "cover",
-   "look": "chuck-dial-3d-teal",
-   "kicker": "India makes 61% of America's generic pills",
+   "look": "construct-chuck-cover",
    "title": "Three US buyers are *squeezing* India's drugmakers.",
-   "figure": "61%",
-   "cite": "prices.json figures:india_us_generic_share_pct (two sources)",
    "clip": {
     "src": "pharma-carousel-motion",
     "from": 0,
@@ -27,9 +24,9 @@
    },
    "slot": "signature",
    "component": "HOOK",
-   "source": "claude:ChuckDial",
+   "source": "claude:ConstructCover (cover playbook × Constructivism, learned from ref ig-DTuwsd6DuuV)",
    "palette": {
-    "ground": "#0F3B41",
+    "ground": "#121113",
     "accent": "#FF7A1A"
    }
   },
@@ -96,5 +93,16 @@
  },
  "acronyms": [
   "US"
- ]
+ ],
+ "coverTest": {
+  "oneThing": "Three US buying groups set the price of the pills India makes.",
+  "typePx": 204,
+  "contrast": 15.6,
+  "claim": true,
+  "gap": "How can three buyers squeeze an industry that makes 6 of every 10 US pills? (slide 2 starts the answer)",
+  "tension": "squeezing",
+  "focal": "the steel chuck gripping the pill dial inside one saffron circle",
+  "style": "constructivism",
+  "score": 5
+ }
 }

@@ -11,13 +11,8 @@
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v2, slides 1-3). Silent. Rendered at scale 2 (2160x3840) as the supersampled source: the carousel scales it down to 1080x1350 (same size, ultra-detailed). Slides: 1 ChuckDial 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (the WILD slide). All video. Each slide its own world and palette (editor 2026-11-18: break the continuity): midnight-teal steel + deep saffron · pearl lab + electric indigo HUD · the editor's poster palette (royal navy, poster red, butter cream); India = saffron / butter yellow. Composed inside the central 4:5 band (world y 285-1635), cut by carousel.py at y 0.5. Type: Fraunces (headline + figures, soft serif) + Satoshi (body).",
+ "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v2, slides 1-3). Silent. Rendered at scale 2 (2160x3840) as the supersampled source: the carousel scales it down to 1080x1350 (same size, ultra-detailed). Slides: 1 ConstructCover 0-5.2 (the cover: cover playbook × Constructivism) · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (the WILD slide). All video. Each slide its own world and palette (editor 2026-11-18: break the continuity): midnight-teal steel + deep saffron · pearl lab + electric indigo HUD · the editor's poster palette (royal navy, poster red, butter cream); India = saffron / butter yellow. Composed inside the central 4:5 band (world y 285-1635), cut by carousel.py at y 0.5. Type: Fraunces (headline + figures, soft serif) + Satoshi (body).",
  "novelty": [
-  {
-   "id": "lathe-chuck-pill-dial",
-   "kind": "shot",
-   "what": "a steel three-jaw lathe chuck grips a round pill dial (6 of 10 tablets saffron), squeezes it out of round, one tablet cracks, then the lathe turns"
-  },
   {
    "id": "lab-cylinder-laser-hud",
    "kind": "shot",
@@ -27,30 +22,30 @@
    "id": "plinko-poster-print",
    "kind": "shot",
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
+  },
+  {
+   "id": "constructivist-chuck-cover",
+   "kind": "shot",
+   "what": "constructivist cover: a B/W steel chuck inside a giant saffron circle; the jaws pinch both the pill dial and the circle out of round; the stake word slams in on a diagonal band and is squeezed"
   }
  ],
  "shots": [
   {
-   "type": "ChuckDial",
+   "type": "ConstructCover",
    "props": {
-    "kicker": [
-     "India makes",
-     "of America's generic pills"
-    ],
-    "share": "figures:india_us_generic_share_pct",
     "head": [
      "Three US buyers",
-     "are",
      "India's drugmakers."
     ],
+    "pre": "are",
     "stake": "squeezing"
    },
    "anchors": {
     "in": "t:0",
-    "jaws": "t:1.25",
-    "contact": "t:2.7",
-    "crack": "t:3.3",
-    "spin": "t:3.7"
+    "jaws": "t:1.1",
+    "contact": "t:2.5",
+    "crack": "t:3.1",
+    "spin": "t:3.6"
    }
   },
   {

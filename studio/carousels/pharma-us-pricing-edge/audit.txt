@@ -1,5 +1,5 @@
-FAIL — 4 gate(s)
-carousel pharma-us-pricing-edge · 3 slides · theme noir · 2026-11-18 13:54 UTC
+FAIL — 3 gate(s)
+carousel pharma-us-pricing-edge · 3 slides · theme noir · 2026-11-18 14:11 UTC
 ✓ Slide count · 3 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✗ Closes on the end card · clip · want end
@@ -14,11 +14,11 @@ carousel pharma-us-pricing-edge · 3 slides · theme noir · 2026-11-18 13:54 UT
 ✓ Source never shown · clean (Mint epaper 'Plain Facts' page, howindialives, howindialives.com absent) · want never named or shown (T36)
 ✗ Script rulebook · rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “The catch: these take years and cost more.” · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-✓ Look rotation · chuck-dial-3d-teal → lab-cylinders-hud-light → plinko-poster-print · want every slide declares `look`; neighbours never share one
+✓ Look rotation · construct-chuck-cover → lab-cylinders-hud-light → plinko-poster-print · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · plinko-poster-print (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 3 palettes, new vs 10 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Fraunces is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
-✗ Cover test · coverTest.oneThing missing (say one thing); coverTest.gap missing (leave a gap); coverTest.focal missing (one focal point); claim type ? px (make it big: ≥ 120); contrast ? (≥ 7); not marked a claim (claim, not topic); 3-second test 0/5 · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover test · 5/5 · constructivism · focal: the steel chuck gripping the pill dial inside one saffron circle · tension: squeezing · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✗ Slot mix · 0 meme (want 1) · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
