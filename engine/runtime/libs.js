@@ -106,7 +106,7 @@
     if (!E.libs.three) throw new Error('E.gl needs shotlist.libs: ["three"]');
     const T = THREE, X = THREEX, w = o.w || 1080, h = o.h || 1920;
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: o.alpha !== false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(o.dpr || 1); renderer.setSize(w, h, false);
+    renderer.setPixelRatio(o.dpr || window.devicePixelRatio || 1); renderer.setSize(w, h, false);
     renderer.toneMapping = o.toneMapping ?? T.ACESFilmicToneMapping; renderer.toneMappingExposure = o.exposure ?? 1;
     renderer.setClearColor(0x000000, o.alpha === false ? 1 : 0);
     const canvas = renderer.domElement;
@@ -119,7 +119,7 @@
     const passes = [];
     let composer = null, film = null;
     if (o.bloom || o.dof || o.grain || o.rgbShift || o.vignette || o.pixel) {
-      composer = new X.EffectComposer(renderer); composer.setPixelRatio(o.dpr || 1); composer.setSize(w, h);
+      composer = new X.EffectComposer(renderer); composer.setPixelRatio(o.dpr || window.devicePixelRatio || 1); composer.setSize(w, h);
       composer.addPass(o.pixel ? new X.RenderPixelatedPass(o.pixel, scene, camera) : new X.RenderPass(scene, camera));
       if (o.dof) passes.push(new X.BokehPass(scene, camera, { focus: o.dof.focus ?? 10, aperture: o.dof.aperture ?? 0.002, maxblur: o.dof.maxblur ?? 0.006 }));
       if (o.bloom) passes.push(new X.UnrealBloomPass(new T.Vector2(w, h), o.bloom.strength ?? 0.8, o.bloom.radius ?? 0.4, o.bloom.threshold ?? 0.7));

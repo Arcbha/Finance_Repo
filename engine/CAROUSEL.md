@@ -91,6 +91,15 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
 video slide ends on its finished last frame held still (`hold`, default 3 s; the end card 4 s; ≥ 2.5 s) before the loop restarts. Build the
 shot so the last frame is the complete picture (every label, figure and line on screen), and so it reads alone.
 
+## Rotation memory: palettes + fonts (editor 2026-11-18, FIRM: audit "Palette rotation" + "Font rotation", E-037)
+- Every slide declares `"palette": {"ground": "#hex", "accent": "#hex"}`. No slide repeats a ground (ΔE < 25) + accent (ΔE < 20) pair from the last 5 posts
+  (`studio/carousels/palettes.json`, written when a post passes) or the last 5 reels (`color.json`); neighbours' grounds differ. An editor palette reference wins.
+- `fonts.head` rests 6 posts (`studio/type/used.json`), is not in the last 5 reels' shots, and changes family (serif / sans / condensed) from the last post:
+  two heavy grotesques in a row read as "the same font". The body (Satoshi) is the editor's fixed voice (roster `fixed.body`) until the editor says otherwise.
+- `"supersample": 2` in carousel.json: overlays and the companion reel (`shotlist.json "scale": 2`) are drawn at 2× and scaled down with Lanczos to 1080×1350:
+  same Instagram size, ultra-detailed edges, type and texture (editor 2026-11-18: "same resolution, ultra HD detailed quality").
+- A `clip` with `"frame": t` is a designed still (the companion reel's lossless still at t, chrome laid over).
+
 ## Copy rules (the reel rules, adapted for reading)
 - **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, summary, closing + CTA). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).
 - **Slide 1 stops the thumb**: the viewer's money in ≤ 9 words (T15 stakes-first, T26 arresting frame). Never a topic label.
@@ -115,6 +124,6 @@ From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `r
 - **One colour spike inside a dark run** (slide 12 saturated orange among near-black slides), then a quiet 90%-empty close: ask in one line, then a quote slide. Use the spike for the offer/turn, once.
 
 ## Audit (audit.txt)
-Slide count 3–10 · opens on a cover · closes on the end card · cover headline ≤ 9 words · words per slide · one hero
+Slide count 3–10 · opens on a cover · closes on the end card · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
 one number, one place · source never shown · end card clean · photo resolution.

@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 W, H = 1080, 1350
+SCALE = [1]                      # carousel.json "supersample": 2 → everything is drawn at 2× (overlays at device scale 2, a scale-2 companion
+                                 # reel) and scaled down with Lanczos to 1080×1350: same Instagram size, ultra-detailed (editor 2026-11-18)
 MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
 TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme"}
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
@@ -220,6 +222,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 .onp{{color:#fff}}
 .swipe{{color:{T['accent']}}}
 .dark .wm,.dark .ct,.dark .foot{{color:#fff}}
+.inkdark .wm,.inkdark .ct,.inkdark .foot{{color:#1B1640}} .inkdark .wm b{{color:#4A3BE0}} .inkdark .swipe{{color:#4A3BE0}}
 """
 
 
@@ -341,8 +344,8 @@ def slide_html(s, n, N, T, transparent=False):
     if t == "clip" and s.get("title"):
         layers = '<div class="abs scrim" style="height:560px"></div>'
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css(T, transparent)}</style></head>
-<body><div id="s" class="{'dark' if on_photo else ''}">{layers}
-{chrome(n, N, T, foot_l, foot_r, on_photo)}
+<body><div id="s" class="{'dark' if on_photo else ''}{' inkdark' if s.get('chromeInk') == 'dark' else ''}">{layers}
+{chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)}
 <div class="abs box"{box_style}>{body}</div></div></body></html>'''
 
 
@@ -382,7 +385,7 @@ async def render_html(pages, measure=True):
     out = []
     async with async_playwright() as p:
         b = await launch(p)
-        pg = await b.new_page(viewport={"width": W, "height": H})
+        pg = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE[0])
         for doc, png, transparent in pages:
             tmp = png.with_suffix(".html")
             tmp.write_text(doc)
@@ -408,9 +411,34 @@ def clip_source(src):
     raise SpecError(f"clip: no video for '{src}' (a studio reel slug with a render, or a repo-relative .mp4)")
 
 
+def is_frame(s):
+    """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
+    one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
+    return s["type"] == "clip" and s.get("frame") is not None
+
+
 def is_video(s):
     """a `clip` slide, or a `cover` with a `clip` {src, from, to, y} (a moving cover whose copy is burnt into the shot)"""
-    return s["type"] == "clip" or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
+    return (s["type"] == "clip" and not is_frame(s)) or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
+
+
+def make_frame(s, overlay_png, out_png):
+    from PIL import Image
+    t, y = float(s["frame"]), float(s.get("y", 0.5))
+    still = ROOT / "studio/reels" / s["src"] / "build/stills" / f"s_{t:05.2f}.png"
+    if still.exists():
+        im = Image.open(still).convert("RGB")
+    else:
+        tmp = out_png.with_suffix(".frame.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t}", "-i", str(clip_source(s["src"])), "-frames:v", "1", str(tmp)], check=True)
+        im = Image.open(tmp).convert("RGB"); tmp.unlink()
+    w, h = W, H                  # supersampled source → Lanczos down to the post size
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    top = round((im.height - h) * y)
+    im = im.crop((0, top, w, top + h))
+    ov = Image.open(overlay_png).convert("RGBA").resize((w, h), Image.LANCZOS)
+    im.paste(ov, (0, 0), ov)
+    im.save(out_png, optimize=True)
 
 
 HOLD_DEFAULT = 3.0   # editor 2026-11-18: Instagram loops video slides and the most information is at the end, so every video slide
@@ -442,7 +470,8 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
     y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
     pad = f",tpad=stop_mode=clone:stop_duration={hold:.2f}" if hold > 0 else ""
-    vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto{pad},format=yuv420p[o]")
+    w, h = W, H                  # the 2× source and overlay are scaled DOWN here (supersampling), never shipped at 2×
+    vf = (f"[0:v]scale={w}:-2:flags=lanczos,crop={w}:{h}:0:'(ih-{h})*{y}',setsar=1[v];[1:v]scale={w}:{h}:flags=lanczos[ov];[v][ov]overlay=0:0:format=auto{pad},format=yuv420p[o]")
     dur = (z - a) + max(0.0, hold)
     ins, amap = [], ["-map", "0:a?"]
     if music:
@@ -453,7 +482,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
                f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
         amap = ["-map", "[a]"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
-                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18" if SCALE[0] == 1 else "12", "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
@@ -475,6 +504,55 @@ def contact(out_dir, files, dest):
         sheet.paste(im.resize((tw, th)), (g + k * (tw + g), g))
     sheet.save(dest, quality=88)
 
+
+
+# ---------------------------------------------------------------- rotation memory: palettes + fonts (editor 2026-11-18)
+# "In the 3rd slide same repeat palette is used … also the same font is being used like last time." Reels had palette
+# novelty (color_check.py, T17 "a new ground every reel") but carousels had no palette check and fonts had no ledger.
+PALETTE_REG = ROOT / "studio/carousels/palettes.json"     # slug → [{"slide": n, "look", "ground", "accent"}]
+FONT_REG = ROOT / "studio/type/used.json"                 # slug → {"head", "body", "at"}
+
+
+def _lab(h):
+    r, g, b = [c / 255 for c in hex_rgb(h)]
+    lin = [((c + .055) / 1.055) ** 2.4 if c > .04045 else c / 12.92 for c in (r, g, b)]
+    x = (lin[0] * .4124 + lin[1] * .3576 + lin[2] * .1805) / .95047
+    y = lin[0] * .2126 + lin[1] * .7152 + lin[2] * .0722
+    z = (lin[0] * .0193 + lin[1] * .1192 + lin[2] * .9505) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def delta_e(a, b):
+    return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
+
+
+def palette_history(slug, n_posts=5, n_reels=5):
+    """the slides of the last n carousels (palettes.json) + the last n reels' color.json (ground, accent)"""
+    reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    hist = [(f"{k} slide {e['slide']}", e["ground"], e["accent"]) for k in list(reg)[-n_posts:] if k != slug for e in reg[k]]
+    reels = sorted((ROOT / "studio/reels").glob("*/color.json"), key=lambda q: q.stat().st_mtime)[-n_reels:]
+    for c in reels:
+        try:
+            j = json.loads(c.read_text()); g = j.get("ground"); g = g[0] if isinstance(g, list) else g
+            if g and j.get("accent") and c.parent.name not in (slug,):
+                hist.append((f"reel {c.parent.name}", g, j["accent"]))
+        except Exception:  # noqa: BLE001
+            pass
+    return hist
+
+
+def font_history(slug, n_posts=6, n_reels=5):
+    reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+    used = [(k, v["head"]) for k, v in list(reg.items())[-n_posts:] if k != slug]
+    reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
+    for r in reels:
+        if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
+            continue
+        txt = " ".join(f.read_text(errors="ignore") for f in (r / "shots").glob("*.js"))
+        for fam in set(re.findall(r"'([A-Z][A-Za-z ]+?)'", txt)):
+            used.append((f"reel {r.name}", fam))
+    return used
 
 # ---------------------------------------------------------------- audit
 # real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
@@ -625,6 +703,65 @@ def audit(slug, d, spec, slides, theme, meas):
               "≥ 1 `wild: true` slide in a look no other post used")
     else:
         check("Look rotation", False, "no `look` on any slide", "every slide declares `look`; neighbours never share one")
+    # palette rotation (T17 for carousels): every slide declares palette {ground, accent}; neighbours differ, and no slide
+    # repeats a ground+accent pair from the last 5 posts or the last 5 reels
+    pals = [(n, s.get("palette")) for n, s in enumerate(slides, 1) if s["type"] != "meme"]
+    missing = [str(n) for n, pl in pals if not (isinstance(pl, dict) and pl.get("ground") and pl.get("accent"))]
+    if missing:
+        check("Palette rotation", False, "no `palette` {ground, accent} on slide " + ", ".join(missing), "every slide declares its palette; none repeats a recent post or reel")
+    else:
+        hist, hits = palette_history(slug), []
+        for n, pl in pals:
+            for who, g, a in hist:
+                dg, da = delta_e(pl["ground"], g), delta_e(pl["accent"], a)
+                if dg < 25 and da < 20:
+                    hits.append(f"slide {n} ≈ {who} (ground ΔE {dg:.0f}, accent ΔE {da:.0f})")
+        nb = [f"{a[0]}→{b[0]}" for a, b in zip(pals, pals[1:]) if delta_e(a[1]["ground"], b[1]["ground"]) < 25]
+        check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
+              "no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)")
+    # font rotation: the headline face rests 6 posts and must not be in the last 5 reels' shots; the body is the editor's fixed voice
+    head = (spec.get("fonts") or {}).get("head")
+    roster = json.loads((ROOT / "studio/type/roster.json").read_text())
+    fixed = roster.get("fixed", {}).get("body", "")
+    if not head:
+        check("Font rotation", False, "no fonts.head", "one headline face per post, not used by the last 6 posts or 5 reels")
+    else:
+        rep = sorted({who for who, fam in font_history(slug) if fam.lower() == head.lower()})
+        cls = lambda fam: next((("serif" if "serif" in " ".join(f.get("feel", [])) else "condensed" if "condensed" in " ".join(f.get("feel", [])) else "sans")
+                                for f in roster["fonts"].values() if f.get("family", "").lower() == fam.lower()), "sans")
+        freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+        last = [v["head"] for k, v in freg.items() if k != slug][-1:]
+        if last and cls(last[0]) == cls(head):
+            rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
+        check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
+              "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
+    # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
+    # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
+    cov, ct = slides[0], spec.get("coverTest") or {}
+    title = plain(cov.get("title", ""))
+    TENSION = {"squeez", "cost", "nobody", "quiet", "silent", "before", "kill", "mistake", "never", "stop", "hidden", "trap", "lose", "losing",
+               "lost", "crash", "bleed", "burn", "betting", "bet", "wrong", "only", "secret", "nothing", "eat", "steal", "drain", "cliff"}
+    probs = []
+    if words(title) > 10: probs.append(f"claim {words(title)} words (≤ 10)")
+    if not (ct.get("tension") and ct["tension"].lower() in title.lower()) and not any(t in title.lower() for t in TENSION):
+        probs.append("no tension word in the claim")
+    for k, why in (("oneThing", "say one thing"), ("gap", "leave a gap"), ("focal", "one focal point")):
+        if not ct.get(k): probs.append(f"coverTest.{k} missing ({why})")
+    if float(ct.get("typePx", 0)) < 120: probs.append(f"claim type {ct.get('typePx', '?')} px (make it big: ≥ 120)")
+    if float(ct.get("contrast", 0)) < 7: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
+    if not ct.get("claim"): probs.append("not marked a claim (claim, not topic)")
+    if int(ct.get("score", 0)) < 5: probs.append(f"3-second test {ct.get('score', 0)}/5")
+    check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",
+          "studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5")
+    fw = []
+    if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
+    if len(slides) >= 4 and slides[-1]["type"] == "end":
+        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
+        if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
+    elif len(slides) >= 4:
+        fw.append("no end card yet (CTA + receipt unchecked)")
+    check("Carousel framework", not fw, "; ".join(fw) or "cover opens the loop · slide 2 densest · CTA second-last · receipt last",
+          "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]
     probs = []
@@ -713,6 +850,7 @@ def main():
         d, spec, slides, theme = load(a.slug)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
+        SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"
         if not a.audit and out.exists():
@@ -721,7 +859,10 @@ def main():
         N = len(slides)
         pages, files = [], []
         for n, s in enumerate(slides, 1):
-            if is_video(s):
+            if is_frame(s):
+                pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
+                files.append(out / f"{n:02d}.png")
+            elif is_video(s):
                 pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
                 files.append(out / f"{n:02d}.mp4")
             else:
@@ -740,6 +881,8 @@ def main():
                 if track:
                     mus = (track[1], m_at, track[2]); m_at += float(src_s.get("to", 8)) - float(src_s.get("from", 0)) + max(0.0, hold)
                 make_clip(src_s, png, f, hold, mus)
+            if is_frame(s) and not a.audit:
+                make_frame(s, png, f)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:
@@ -754,6 +897,16 @@ def main():
                     reg[s["look"]] = a.slug
             if reg:
                 WILD_REG.write_text(json.dumps(dict(sorted(reg.items())), indent=1, ensure_ascii=False) + "\n")
+            if ok:                                   # rotation memory is written only for a post that passes its gates
+                preg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+                preg.pop(a.slug, None)
+                preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent")}}
+                                for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
+                PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
+                freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
+                freg.pop(a.slug, None)
+                freg[a.slug] = {**(spec.get("fonts") or {}), "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+                FONT_REG.write_text(json.dumps(freg, indent=1, ensure_ascii=False) + "\n")
             print(f"✓ {len(files)} slides → {out.relative_to(ROOT)}/ · contact.jpg")
             if not a.no_preview:
                 preview(a.slug, d, spec, files, ok)

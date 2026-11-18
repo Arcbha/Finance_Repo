@@ -1,0 +1,123 @@
+{
+ "slug": "pharma-carousel-motion",
+ "companionOf": "carousel:pharma-us-pricing-edge",
+ "theme": "noir",
+ "camera": "v2",
+ "libs": [
+  "three"
+ ],
+ "scale": 2,
+ "duration": 17.0,
+ "captions": {
+  "style": "plain"
+ },
+ "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v2, slides 1-3). Silent. Rendered at scale 2 (2160x3840) as the supersampled source: the carousel scales it down to 1080x1350 (same size, ultra-detailed). Slides: 1 ConstructCover 0-5.2 (the cover: cover playbook × Constructivism) · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (the WILD slide). All video. Each slide its own world and palette (editor 2026-11-18: break the continuity): midnight-teal steel + deep saffron · pearl lab + electric indigo HUD · the editor's poster palette (royal navy, poster red, butter cream); India = saffron / butter yellow. Composed inside the central 4:5 band (world y 285-1635), cut by carousel.py at y 0.5. Type: Fraunces (headline + figures, soft serif) + Satoshi (body).",
+ "novelty": [
+  {
+   "id": "lab-cylinder-laser-hud",
+   "kind": "shot",
+   "what": "graduated lab cylinders drain from last year's margin to this year's; an indigo laser sheet sweeps down and locks a HUD marker on each meniscus"
+  },
+  {
+   "id": "plinko-poster-print",
+   "kind": "shot",
+   "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
+  },
+  {
+   "id": "constructivist-chuck-cover",
+   "kind": "shot",
+   "what": "constructivist cover: a B/W steel chuck inside a giant saffron circle; the jaws pinch both the pill dial and the circle out of round; the stake word slams in on a diagonal band and is squeezed"
+  }
+ ],
+ "shots": [
+  {
+   "type": "ConstructCover",
+   "props": {
+    "head": [
+     "Three US buyers",
+     "India's drugmakers."
+    ],
+    "pre": "are",
+    "stake": "squeezing"
+   },
+   "anchors": {
+    "in": "t:0",
+    "jaws": "t:1.1",
+    "contact": "t:2.5",
+    "crack": "t:3.1",
+    "spin": "t:3.6"
+   }
+  },
+  {
+   "type": "LabCylinders",
+   "props": {
+    "kicker": "Operating margin, Jul–Sep 2026",
+    "hero": "4 of 5",
+    "head": [
+     "big drugmakers",
+     "lost margin."
+    ],
+    "accent": "lost",
+    "ringLabel": "2025",
+    "scale": "%",
+    "last": "Not because America buys fewer pills.",
+    "cyl": [
+     {
+      "name": "Zydus",
+      "fig": "figures:m_zydus"
+     },
+     {
+      "name": "Lupin",
+      "fig": "figures:m_lupin"
+     },
+     {
+      "name": "Dr Reddy's",
+      "fig": "figures:m_drl"
+     },
+     {
+      "name": "Cipla",
+      "fig": "figures:m_cipla"
+     },
+     {
+      "name": "Aurobindo",
+      "fig": "figures:m_aurobindo"
+     }
+    ]
+   },
+   "anchors": {
+    "in": "t:5.2",
+    "drain": "t:5.9",
+    "last": "t:8.9"
+   }
+  },
+  {
+   "type": "PlinkoBoard",
+   "props": {
+    "kicker": "Who's buying",
+    "head": [
+     "Hundreds of sellers.",
+     "Three buyers."
+    ],
+    "accent": "Three",
+    "meterTag": "Price vs the brand",
+    "rowA": "1 maker",
+    "rowB": "10+ makers",
+    "priceA": "figures:price_one_maker",
+    "priceB": "figures:price_ten_makers",
+    "buyers": "figures:buyers_share_pct",
+    "sub": "Three groups buy {buyers} of America's generic pills.",
+    "rehook": [
+     "That's the slow squeeze.",
+     "The fast one takes one quarter."
+    ]
+   },
+   "anchors": {
+    "in": "t:10.4",
+    "one": "t:11.2",
+    "flood": "t:13.0",
+    "sub": "t:14.6",
+    "rehook": "t:15.5"
+   }
+  }
+ ]
+}

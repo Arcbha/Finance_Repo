@@ -52,9 +52,18 @@ async def launch(p):
         raise
 
 
-async def open_page(p, url):
+def reel_scale(reel):
+    """shotlist.json "scale": 2 → every frame is captured at 2160×3840 (device pixel ratio 2; E.gl and the shots' canvases
+    follow window.devicePixelRatio). The supersampled source for posts that must look ultra-detailed: carousel.py scales it down to 1080×1350 (editor 2026-11-18: same resolution, more detail). Default 1."""
+    try:
+        return max(1, min(3, int(json.loads((reel / "shotlist.json").read_text()).get("scale", 1))))
+    except Exception:  # noqa: BLE001
+        return 1
+
+
+async def open_page(p, url, scale=1):
     b = await launch(p)
-    pg = await b.new_page(viewport={"width": 1080, "height": 1920})
+    pg = await b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     await pg.goto(url)
@@ -81,19 +90,19 @@ async def grab(pg, t, blur=True):
 
 
 def worker(args):
-    url, frames_dir, todo = args
+    url, frames_dir, todo, scale = args
     from playwright.async_api import async_playwright
 
     async def run():
         async with async_playwright() as p:
-            b, pg = await open_page(p, url)
+            b, pg = await open_page(p, url, scale)
             for f in todo:
                 out = frames_dir / f"f_{f:05d}.jpg"
                 if out.exists():
                     continue
                 im = await grab(pg, f / FPS)
                 tmp = out.with_suffix(".tmp")
-                im.save(tmp, "JPEG", quality=93)
+                im.save(tmp, "JPEG", quality=96 if scale > 1 else 93, subsampling=0 if scale > 1 else 2)
                 os.replace(tmp, out)  # atomic: a killed render never leaves a half frame
             await b.close()
     asyncio.run(run())
@@ -102,6 +111,7 @@ def worker(args):
 
 def content_key(reel):
     h = hashlib.sha1()
+    h.update(f"scale={reel_scale(reel)}".encode())
     for p in sorted([reel / "build/timeline.json", *(ROOT / "engine/runtime").rglob("*.js"), ROOT / "engine/runtime/index.html",
                      *(reel / "assets").rglob("*"), *(reel / "shots").glob("*.js")]):
         if p.is_file():
@@ -117,7 +127,7 @@ def stills(reel, times, blur):
 
     async def run():
         async with async_playwright() as p:
-            b, pg = await open_page(p, page_url(port, reel))
+            b, pg = await open_page(p, page_url(port, reel), reel_scale(reel))
             paths = []
             for t in times:
                 path = out / f"s_{t:05.2f}.png"
@@ -171,13 +181,15 @@ def final(reel, tl, workers, fresh, until=None):
         chunks = [todo[k::workers] for k in range(workers)]  # interleaved, so blur-heavy windows spread evenly
         ctx = mp.get_context("spawn")
         with ctx.Pool(workers) as pool:
-            pool.map(worker, [(url, frames, c) for c in chunks if c])
+            pool.map(worker, [(url, frames, c, reel_scale(reel)) for c in chunks if c])
     t1 = time.time()
     out = reel / "renders" / (f"{tl['slug']}-0-{until:g}s.mp4" if until else f"{tl['slug']}.mp4")
     out.parent.mkdir(exist_ok=True)
     grade = grade_vf(reel)
+    sc = reel_scale(reel)
+    rate = ["-crf", "18", "-maxrate", "14M", "-bufsize", "28M"] if sc == 1 else ["-crf", "14", "-maxrate", f"{14 * sc * sc}M", "-bufsize", f"{28 * sc * sc}M"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"), "-frames:v", str(total), *(["-vf", grade] if grade else []),
-                    "-c:v", "libx264", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M",   # temporal grain made CRF-only encodes ~96 Mbps (E-029)
+                    "-c:v", "libx264", *rate,   # temporal grain made CRF-only encodes ~96 Mbps (E-029)
                     "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
     t2 = time.time()
     rep = {"frames": total, "rendered": len(todo), "workers": workers, "render_s": round(t1 - t0, 1), "encode_s": round(t2 - t1, 1), "total_s": round(t2 - t0, 1)}
