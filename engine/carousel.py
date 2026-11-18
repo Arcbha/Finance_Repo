@@ -411,13 +411,18 @@ def is_video(s):
     return s["type"] == "clip" or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
 
 
-def make_clip(s, overlay_png, out_mp4):
+HOLD_DEFAULT = 3.0   # editor 2026-11-18: Instagram loops video slides and the most information is at the end, so every video slide
+                     # ends on its last frame held still for a few seconds before the loop restarts (slide "hold": seconds, 0 = none)
+
+
+def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT):
     src = clip_source(s["src"])
     a, z = float(s.get("from", 0)), float(s.get("to", float(s.get("from", 0)) + 8))
     if not 2 <= z - a <= 60:
         raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
     y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
-    vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[o]")
+    pad = f",tpad=stop_mode=clone:stop_duration={hold:.2f}" if hold > 0 else ""
+    vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto{pad},format=yuv420p[o]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png),
                         "-filter_complex", vf, "-map", "[o]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
                         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
@@ -562,6 +567,8 @@ def audit(slug, d, spec, slides, theme, meas):
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
     check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)")
+    short = [str(i) for i, s in enumerate(slides, 1) if is_video(s) and float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)) < 2.5]
+    check("End hold", not short, ("hold < 2.5 s on slide " + ", ".join(short)) if short else "every video slide ends on a held last frame (≥ 2.5 s)", "Instagram loops: the full frame stays readable before the loop")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
     check("End card clean", not third, ", ".join(third) or "brand only", "no third-party marks")
     small = []
@@ -635,7 +642,7 @@ def main():
         meas = asyncio.run(render_html(pages))
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
-                make_clip(s.get("clip") if s["type"] in ("cover", "end") else s, png, f)
+                make_clip(s.get("clip") if s["type"] in ("cover", "end") else s, png, f, float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)))
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:

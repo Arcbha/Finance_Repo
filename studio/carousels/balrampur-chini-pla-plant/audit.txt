@@ -1,5 +1,5 @@
 PASS
-carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-18 03:37 UTC
+carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-18 05:47 UTC
 ✓ Slide count · 6 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
@@ -16,5 +16,6 @@ carousel balrampur-chini-pla-plant · 6 slides · theme ember · 2026-11-18 03:3
 ✓ Look rotation · 3d-crystal-macro → syrup-chart-light → tender-stamp → crt-phosphor → meme → 3d-crystal-macro · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · crt-phosphor (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Slot mix · signature · data · proof · wild · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
+✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
