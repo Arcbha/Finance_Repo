@@ -27,12 +27,12 @@ E.shot('HeadlineProof', ctx => {
         <img src="${E.asset(p.image)}" style="position:absolute;left:0;top:0;width:${W}px;height:${Hh}px">
         <div class="abs" style="left:${hx}px;top:${hy}px;height:${hh}px;width:0;background:rgba(var(--accentRGB),${p.dark ? .42 : .3});border-radius:6px;mix-blend-mode:${p.dark ? 'screen' : 'multiply'}"></div></div>`);
       hl = head.children[1];
-      srcL = E.el(`<div class="abs" style="left:${L + 2}px;top:${568 + Hh + 21}px;font-size:24px;font-weight:600;letter-spacing:.1em;color:var(--sub)">${E.esc((p.source || '').toUpperCase())}</div>`);
+      srcL = E.el(`<div class="abs" style="left:${L + 2}px;top:${568 + Hh + 21}px;font-size:24px;font-weight:600;color:var(--sub)">${E.esc(p.source || '')}</div>`);
       cam.append(pinC, head, srcL);
       faceEls = faces.map((f, i) => {
         const el = E.el(`<div class="abs" style="left:0;top:0;width:300px;height:420px;transform-origin:50% 100%">
           <img src="${E.asset(f.image)}" style="position:absolute;left:0;top:0;width:300px;height:360px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 20px 26px rgba(0,0,0,.3))">
-          <div style="position:absolute;left:-40px;right:-40px;top:368px;text-align:center;font-weight:600;font-size:38px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap">${E.esc(f.name)}</div>
+          <div style="position:absolute;left:-40px;right:-40px;top:368px;text-align:center;font-weight:600;font-size:38px;color:var(--ink);white-space:nowrap">${E.esc(f.name)}</div>
           ${f.role ? `<div style="position:absolute;left:-40px;right:-40px;top:408px;text-align:center;font-weight:500;font-size:32px;color:var(--sub);white-space:nowrap">${E.esc(f.role)}</div>` : ''}</div>`);
         cam.append(el); return el;
       });

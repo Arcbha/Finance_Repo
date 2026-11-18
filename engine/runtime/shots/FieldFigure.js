@@ -19,7 +19,7 @@ E.shot('FieldFigure', ctx => {
     build() {
       cv = E.el(`<canvas width="1080" height="1920" style="position:absolute;inset:0"></canvas>`); layer.insertBefore(cv, cam); g = cv.getContext('2d');
       els = steps.map(s => {
-        const lbl = E.el(`<div class="abs" style="left:0;width:956px;top:560px;text-align:center;color:rgba(var(--onFieldRGB),.78);font-weight:500;font-size:38px;letter-spacing:-.01em">${E.esc(s.label || '')}</div>`);
+        const lbl = E.el(`<div class="abs" style="left:0;width:956px;top:560px;text-align:center;color:rgba(var(--onFieldRGB),.78);font-weight:500;font-size:38px">${E.esc(s.label || '')}</div>`);
         const fig = E.el(`<div class="abs d" style="left:0;width:956px;top:${800 - size(s) * 0.5}px;text-align:center;color:var(--onField);font-weight:300;font-size:${size(s)}px;white-space:nowrap"></div>`);
         const sub = E.el(`<div class="abs" style="left:0;width:956px;top:${800 + size(s) * 0.62}px;text-align:center;color:rgba(var(--onFieldRGB),.7);font-weight:450;font-size:34px">${E.esc(s.sub || '')}</div>`);
         cam.append(lbl, fig, sub);

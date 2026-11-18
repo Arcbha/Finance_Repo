@@ -19,7 +19,7 @@
       <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;background:#222">
         <img src="${E.asset(src)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${toneCss(tone)}">
         ${tone === 'duo' ? `<div style="position:absolute;inset:0;background:var(--accent);mix-blend-mode:multiply;opacity:.55"></div><div style="position:absolute;inset:0;background:var(--ink);mix-blend-mode:screen;opacity:.08"></div>` : ''}
-      </div>${name ? `<div style="position:absolute;left:18px;right:18px;bottom:20px;font-weight:600;font-size:30px;letter-spacing:-.01em;color:#0d1222;white-space:nowrap;overflow:hidden">${esc(name)}</div>` : ''}</div>`);
+      </div>${name ? `<div style="position:absolute;left:18px;right:18px;bottom:20px;font-weight:600;font-size:30px;color:#0d1222;white-space:nowrap;overflow:hidden">${esc(name)}</div>` : ''}</div>`);
   };
 
   function build(b) {
@@ -49,7 +49,7 @@
       // name / role may be arrays (one per image of a pair): each photo then carries its own tag. Camera v2 insets the
       // tag 30 px so it stays in the safe zone under the stage's phrase steps.
       // v2: a soft dark scrim behind the tag (a white logo or sky behind it ate the role line — ai-credit-spreads)
-      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? (E.tl.camera === 'v2' ? 300 : 1080)}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px;${E.tl.camera === 'v2' ? 'padding:14px 22px 16px;margin:-14px -22px;border-radius:16px;background:radial-gradient(120% 140% at 30% 50%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 70%,rgba(0,0,0,0) 100%)' : ''}"><div style="font-weight:600;font-size:56px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
+      const tagOf = (nm, rl) => E.el(`<div class="abs" style="left:${E.tl.camera === 'v2' ? 100 : 70}px;top:${b.y ?? (E.tl.camera === 'v2' ? 300 : 1080)}px;max-width:${E.tl.camera === 'v2' ? 760 : 817}px;${E.tl.camera === 'v2' ? 'padding:14px 22px 16px;margin:-14px -22px;border-radius:16px;background:radial-gradient(120% 140% at 30% 50%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 70%,rgba(0,0,0,0) 100%)' : ''}"><div style="font-weight:600;font-size:56px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)">${esc(nm)}</div>
         ${rl ? `<div style="margin-top:6px;font-weight:500;font-size:30px;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.45)">${esc(rl)}</div>` : ''}</div>`);
       if (Array.isArray(b.name)) { it.tags = b.name.map((nm, i) => { const tg = tagOf(nm, Array.isArray(b.role) ? b.role[i] : b.role); root.append(tg); return tg }) }
       else if (b.name) { const tag = tagOf(b.name, b.role); root.append(tag); it.tag = tag }
@@ -59,7 +59,7 @@
       const el = card(src, w, h, b.tone, cut(src));
       css(el, { left: (left ? 40 : 1080 - w - 40) + 'px', top: ((b.y ?? 1180) - h) + 'px' });
       const tag = E.el(`<div class="abs" style="${left ? 'left:70px' : 'right:193px'};top:${(b.y ?? 1180) + 8}px;text-align:${left ? 'left' : 'right'}">
-        <div style="font-weight:600;font-size:46px;letter-spacing:-.02em;color:var(--ink);text-shadow:0 0 18px rgba(${E.T.capGlow},.9)">${esc(b.name || '')}</div>
+        <div style="font-weight:600;font-size:46px;color:var(--ink);text-shadow:0 0 18px rgba(${E.T.capGlow},.9)">${esc(b.name || '')}</div>
         ${b.role ? `<div style="margin-top:4px;font-weight:500;font-size:28px;color:var(--sub);text-shadow:0 0 14px rgba(${E.T.capGlow},.9)">${esc(b.role)}</div>` : ''}</div>`);
       root.append(el, tag); it.els.push(el); it.tag = tag;
     }

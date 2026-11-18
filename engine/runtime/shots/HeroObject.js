@@ -20,7 +20,7 @@ E.shot('HeroObject', ctx => {
     events: [A0, H, ...times],
     build() {
       lbl = E.el(`<div class="abs" style="left:0;width:956px;top:1090px;text-align:center;font-size:30px;color:var(--sub);font-weight:500">${E.esc(p.caption || '')}</div>`);
-      yr = E.el(`<div class="abs d" style="left:0;width:956px;top:1128px;text-align:center;font-weight:500;font-size:170px;letter-spacing:-.05em">${dg.map(c => `<span>${E.esc(c)}</span>`).join('')}</div>`);
+      yr = E.el(`<div class="abs d" style="left:0;width:956px;top:1128px;text-align:center;font-weight:500;font-size:170px">${dg.map(c => `<span>${E.esc(c)}</span>`).join('')}</div>`);
       ys = [...yr.children];
       cam.append(obj.el, lbl, yr);
       if (dive) scene.camMods.push((t, c) => {     // exponential push into the object (×14), centred on it

@@ -9,6 +9,11 @@ How to send: share the Instagram post to **RM Inbox** (or paste links in the Ref
 fail, see studio/INBOX-COOKIES.md). Then run `/study` here. Already-sent references can be re-routed from
 RM Inbox → Your references → "Who learns".
 
+**How the library is shown (editor, 2026-11-18):** RM Inbox → Library lists every reference **newest first** (by the date it
+was added: `added` in references/index.json, which ingest stamps; a card without one sorts as oldest), each card dated. Filter
+by type (All / Reels / Carousels / Images), "Not studied", and by tag (multi-select chips with counts, most used first;
+several tags = all of them). Newest/Oldest toggles the order. Ingest must always write `added` (ISO date) on a new card.
+
 ## The batch of 25–30 (what the library is missing now)
 
 | Who learns | Send | Why now | Library has |

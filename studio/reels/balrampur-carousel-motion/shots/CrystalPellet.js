@@ -90,7 +90,7 @@ E.shot('CrystalPellet', ctx => {
   const CAM0 = [.16, 2.6, 1.32], CAM1 = [0, 4.1, 8.4], TGT0 = [0, 2.5, .2], TGT1 = [0, 1.75, 0];
   const camU = t => t < at.pull ? .07 * E.P(t, T0, at.pull) : .07 + .93 * glide(E.P(t, at.pull, N - .1));
 
-  const txt = (cls, html, top, fs, extra = '') => E.el(`<div class="abs ${cls}" style="left:72px;top:${sy(top)}px;font-family:${DISP};font-weight:600;font-size:${fs}px;line-height:1;letter-spacing:-.005em;color:${C.type};white-space:nowrap;transform-origin:0 50%;z-index:5;${extra}">${html}</div>`);
+  const txt = (cls, html, top, fs, extra = '') => E.el(`<div class="abs ${cls}" style="left:72px;top:${sy(top)}px;font-family:${DISP};font-weight:600;font-size:${fs}px;line-height:1;color:${C.type};white-space:nowrap;transform-origin:0 50%;z-index:5;${extra}">${html}</div>`);
 
   return {
     z: 4,
@@ -118,7 +118,7 @@ E.shot('CrystalPellet', ctx => {
       // the copy (type ladder: hero 132 · heading 88 · tag 26)
       kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;display:flex;align-items:center;gap:20px;z-index:5;opacity:0">
         <div style="background:#fff;border-radius:10px;padding:7px 12px;display:flex"><img data-asset="logo-balrampur" src="${E.asset(p.logo)}" style="height:30px;display:block"></div>
-        <div style="font:600 26px Satoshi,Inter,sans-serif;letter-spacing:.12em;color:rgba(${C.typeRGB},.78)">${E.esc(p.kicker)}</div></div>`);
+        <div style="font:600 26px Satoshi,Inter,sans-serif;color:rgba(${C.typeRGB},.78)">${E.esc(p.kicker)}</div></div>`);
       l1 = txt('', E.esc(p.company), 214, 88);
       l2 = txt('', 'is betting', 316, 88, 'opacity:0');
       l3 = txt('', E.esc(figTxt), 414, 132, 'opacity:0'); l3.dataset.hero = '1';

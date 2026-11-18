@@ -166,7 +166,7 @@ def specimen():
 @font-face{{font-family:'DM Serif Display';src:url({(FONTS / "DMSerifDisplay.ttf").as_uri()})}}
 *{{margin:0;box-sizing:border-box}} body{{width:2160px;background:#222;display:grid;grid-template-columns:repeat(3,720px)}}
 .c{{height:520px;padding:44px 48px;display:flex;flex-direction:column;gap:14px;overflow:hidden}}
-.k{{font:600 20px Inter;letter-spacing:.06em;text-transform:uppercase}} .h{{font-size:86px;font-weight:800;line-height:1;letter-spacing:-.01em}}
+.k{{font:600 20px Inter}} .h{{font-size:86px;font-weight:800;line-height:1}}
 .n{{font-size:96px;font-weight:800;line-height:1;font-feature-settings:'tnum' 1}} .b{{font-size:30px;font-weight:600;line-height:1.2;margin-top:auto}}</style></head>
 <body>{"".join(cards)}</body></html>'''
     page = ROOT / "studio/type/specimen.html"; page.write_text(html)

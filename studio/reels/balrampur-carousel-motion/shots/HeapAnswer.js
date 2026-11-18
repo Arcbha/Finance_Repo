@@ -62,10 +62,10 @@ E.shot('HeapAnswer', ctx => {
       glint = new T.PointLight(new T.Color('#FFF2DC'), 0, 2.2, 1.5); glint.position.set(.3, 3.1, .9); g.scene.add(glint);
       buildHeap(T);
       layer.appendChild(E.el(`<div class="abs" style="left:0;top:${sy(930)}px;width:1080px;height:${1635 - sy(930) + 40}px;z-index:3;background:linear-gradient(180deg,rgba(7,4,3,0),rgba(7,4,3,.7) 40%,rgba(7,4,3,.9))"></div>`));
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:700 26px ${BODY};letter-spacing:.12em;color:rgba(${C.typeRGB},.78);z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:700 26px ${BODY};color:rgba(${C.typeRGB},.78);z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
       const col = (x, tag, f, label, color, tagCol) => E.el(`<div class="abs" style="left:${x}px;top:${sy(214)}px;width:440px;z-index:5;opacity:0">
-        <div style="font:700 24px ${BODY};letter-spacing:.14em;color:${tagCol}">${E.esc(tag)}</div>
-        <div data-fig style="font:600 88px ${DISP};line-height:.95;letter-spacing:-.01em;margin-top:12px;white-space:nowrap;${color}">${E.esc(fig(f))}</div>
+        <div style="font:700 24px ${BODY};color:${tagCol}">${E.esc(tag)}</div>
+        <div data-fig style="font:600 88px ${DISP};line-height:.95;margin-top:12px;white-space:nowrap;${color}">${E.esc(fig(f))}</div>
         <div style="font:600 30px ${BODY};line-height:1.25;color:rgba(${C.typeRGB},.8);margin-top:14px;text-wrap:balance">${E.esc(label).replace(/(\w{3}–\w{3} \d{4})/g, '<span style="white-space:nowrap">$1</span>')}</div></div>`);
       colL = col(72, p.millTag, p.millFig, p.millLabel, `background:linear-gradient(180deg,#FFD089 0%,#F6B24D 32%,#E7962C 64%,#C9771A 100%);-webkit-background-clip:text;background-clip:text;color:transparent`, `rgb(${C.amberRGB})`);
       colR = col(568, p.plasticTag, p.plasticFig, p.plasticLabel, `background:linear-gradient(180deg,#F3F6F9 0%,#DCE3EA 34%,#C3CED8 68%,#A9B7C4 100%);-webkit-background-clip:text;background-clip:text;color:transparent`, C.cold);

@@ -16,11 +16,11 @@ E.shot('InsideObject', ctx => {
     build() {
       cv = E.el(`<canvas width="1080" height="1920" style="position:absolute;inset:0"></canvas>`); layer.insertBefore(cv, cam); g = cv.getContext('2d');
       g5 = E.el(`<div class="abs d" style="left:0;width:956px;top:420px;text-align:center;color:var(--onField);font-weight:300;font-size:330px">${E.esc(p.bigLabel)}</div>`);
-      g5l = E.el(`<div class="abs" style="left:0;width:956px;top:770px;text-align:center;color:rgba(var(--onFieldRGB),.78);font-weight:500;font-size:38px;letter-spacing:-.01em">${E.esc(p.sub || '')}</div>`);
+      g5l = E.el(`<div class="abs" style="left:0;width:956px;top:770px;text-align:center;color:rgba(var(--onFieldRGB),.78);font-weight:500;font-size:38px">${E.esc(p.sub || '')}</div>`);
       pill = E.el(`<div class="abs" style="left:228px;top:880px;width:500px;height:92px;border-radius:46px;background:rgba(var(--onFieldRGB),.10);box-shadow:inset 0 0 0 1.5px rgba(var(--onFieldRGB),.28);overflow:hidden">
         <div class="abs" style="left:0;top:0;height:92px;width:0;background:linear-gradient(90deg,rgba(90,140,255,.55),rgba(140,180,255,.85))"></div>
         <div class="abs" style="left:22px;top:20px;width:52px;height:52px;border-radius:50%;background:var(--onField);color:var(--field0);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px">✓</div>
-        <div class="abs" style="left:92px;top:26px;color:var(--onField);font-weight:600;font-size:34px;letter-spacing:-.01em">${E.esc(p.pill)}</div>
+        <div class="abs" style="left:92px;top:26px;color:var(--onField);font-weight:600;font-size:34px">${E.esc(p.pill)}</div>
         <div class="abs" style="right:30px;top:30px;color:rgba(var(--onFieldRGB),.85);font-weight:500;font-size:28px">${E.esc(p.date || '')}</div></div>`);
       [fill, ck, , date] = pill.children;
       smT = E.el(`<div class="abs d" style="left:0;width:956px;top:640px;text-align:center;color:var(--onField);font-weight:500;font-size:96px">${E.esc(p.densityLabel || '')}</div>`);

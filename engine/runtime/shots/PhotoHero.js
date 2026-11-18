@@ -39,7 +39,7 @@ E.shot('PhotoHero', ctx => {
         <div style="position:absolute;top:-20%;height:140%;width:22%;left:-40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));transform:rotate(18deg)"></div></div>`);
       wrap.appendChild(sheen);
       cap = E.el(`<div class="abs" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 60}px;text-align:center;font-size:30px;color:var(--sub);font-weight:500">${E.esc(p.caption || '')}</div>`);
-      lab = E.el(`<div class="abs d" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 104}px;text-align:center;font-weight:500;font-size:${Math.min(120, Math.floor(860 / Math.max(1, (p.label || '').length * 0.52)))}px;letter-spacing:-.045em;white-space:nowrap">${words.map(x => `<span>${E.esc(x)} </span>`).join('')}</div>`);
+      lab = E.el(`<div class="abs d" style="left:0;width:956px;top:${cy + Math.max(h, frame === 'logo' ? h * 1.6 : h) / 2 + 104}px;text-align:center;font-weight:500;font-size:${Math.min(120, Math.floor(860 / Math.max(1, (p.label || '').length * 0.52)))}px;white-space:nowrap">${words.map(x => `<span>${E.esc(x)} </span>`).join('')}</div>`);
       spans = [...lab.children];
       cam.append(wrap, cap, lab);
     },

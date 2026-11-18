@@ -20,7 +20,7 @@ E.shot('Dock', ctx => {
       dock = E.el(`<div class="abs surf" style="left:98px;top:900px;width:760px;height:200px;border-radius:100px"></div>`);
       const wrap = E.el('<div></div>');
       tiles = all.map((pl, i) => {
-        const d = E.el(`<div class="abs surf" style="width:136px;height:136px;margin-left:-68px;margin-top:-68px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:${pl.size || fit(pl.name)}px;letter-spacing:-.01em;color:${i === n ? 'var(--accentText)' : 'var(--ink)'}">${E.esc(pl.name)}</div>`);
+        const d = E.el(`<div class="abs surf" style="width:136px;height:136px;margin-left:-68px;margin-top:-68px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:${pl.size || fit(pl.name)}px;color:${i === n ? 'var(--accentText)' : 'var(--ink)'}">${E.esc(pl.name)}</div>`);
         if (i === n) d.style.boxShadow = '0 0 0 3px var(--accent),0 18px 40px rgba(var(--accentRGB),.35)';
         wrap.appendChild(d); return d;
       });

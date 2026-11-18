@@ -279,6 +279,16 @@ def audit(slug, video=None):
     check("Fonts", not bad_fam, ", ".join(bad_fam) or " + ".join(used) + (" (captions)" if len(used) > 1 else " only"), " / ".join(T["fonts"]) + " · captions may add " + " / ".join(T.get("caption_fonts", [])))
     heavy = sorted({(x["w"], x["t"]) for x in allt if x["w"] > T["max_weight"] and len(x["t"]) > 2})
     check("Weights", not heavy, f"max {max([x['w'] for x in allt if len(x['t']) > 2] or [0])}" + (f" — {heavy[0][1]!r} at {heavy[0][0]}" if heavy else ""), f"≤ {T['max_weight']} (no Black/900; ✓-style glyphs exempt)")
+    # P16 (editor 2026-11-18: "no letter spacing or caps letters, it's AI slop looking"): sentence case, zero tracking
+    sys.path.insert(0, str(Path(__file__).parent))
+    from carousel import allcaps
+    shout = sorted({x["t"] for x in allt if not x.get("cap") and allcaps(x["t"])})
+    tracked = []
+    for js in sorted((reel / "shots").glob("*.js")) + sorted((Path(__file__).parent / "runtime/shots").glob("*.js")):
+        tracked += [f"{js.name}: {h[:24]}" for h in re.findall(r"letter-spacing:\s*-?\.?\d[^;'\"`]*|toUpperCase\(\)|text-transform:\s*uppercase", js.read_text())
+                    if not re.fullmatch(r"letter-spacing:\s*0(?:em|px)?", h.strip())]
+    check("Type case", not shout and not tracked, "; ".join([repr(t[:30]) for t in shout[:3]] + tracked[:2]) or "sentence case, letter-spacing 0",
+          "no ALL-CAPS words (acronyms/tickers ok), no letter-spacing (PLAYBOOK P16)")
     small = min(allt, key=lambda x: x["px"]) if allt else {"px": 0, "t": ""}
     check("Minimum text size", small["px"] >= T["min_text_px"] - 0.5, f"{small['px']}px ({small['t']!r})", f"≥ {T['min_text_px']}px on screen")
     multi = []

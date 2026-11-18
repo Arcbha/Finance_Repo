@@ -19,7 +19,7 @@ E.shot('ManualSheet', ctx => {
   const iso = (x, h, z) => [OX + (x - z) * C30 * S, OY + (x + z) * S30 * S - h * S];
   const P = (u, v, h = 0) => iso((u + v) / 2, h, (v - u) / 2);            // u = screen-horizontal, v = depth, h = height
   const rev = p.revenue, fy = p.fy26;                                     // figures:… (never typed)
-  const crore = f => '₹' + Number(f.value).toLocaleString('en-IN') + ' CR';
+  const crore = f => '₹' + Number(f.value).toLocaleString('en-IN') + ' Cr';
   let cv, g, kick, l1, l2, s1, s2, step, cnt1, cnt2, est;
 
   // ---------- line-art primitives (pure functions of their inputs) ----------
@@ -76,16 +76,16 @@ E.shot('ManualSheet', ctx => {
       layer.appendChild(fib);
       cv = E.el(`<canvas class="abs" data-asset="manual-sheet" width="1080" height="1920" style="left:0;top:0;width:1080px;height:1920px;z-index:3"></canvas>`);
       g = cv.getContext('2d'); layer.appendChild(cv);
-      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Inter,sans-serif;letter-spacing:.12em;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
+      kick = E.el(`<div class="abs" style="left:72px;top:${sy(150)}px;font:600 26px Inter,sans-serif;color:${C.sub};z-index:5;opacity:0">${E.esc(p.kicker)}</div>`);
       l1 = E.el(`<div class="abs" style="left:72px;top:${sy(214)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">Step 2: link it</div>`);
       l2 = E.el(`<div class="abs" style="left:72px;top:${sy(316)}px;font-family:${DISP};font-weight:800;font-stretch:112%;font-size:88px;line-height:1;color:${C.ink};z-index:5;white-space:nowrap;opacity:0">into <span data-asset="plastic-word" style="background:linear-gradient(180deg,#E9A13A 0%,#D98A22 30%,#C2700F 62%,#A45A09 100%);-webkit-background-clip:text;background-clip:text;color:transparent">plastic</span>.</div>`);
       step = E.el(`<div class="abs" data-asset="step-number" style="right:72px;top:${sy(196)}px;font:700 150px Inter,sans-serif;line-height:1;color:${C.ink};z-index:4;opacity:0">2</div>`);
       const subEl = txt => { const el = E.el(`<div class="abs" style="left:72px;width:820px;top:${sy(1068)}px;font:650 46px Inter,sans-serif;line-height:1.15;color:${C.ink};z-index:5;text-wrap:balance"></div>`);
         el._w = txt.split(' ').map((w, i, all) => { const s = E.el(`<span style="opacity:0">${E.esc(w)}</span>`); el.appendChild(s); if (i < all.length - 1) el.appendChild(document.createTextNode(' ')); return s }); return el };
       s1 = subEl(p.subs[0]); s2 = subEl(p.subs[1]);
-      const count = (txt, x, y, col) => E.el(`<div class="abs" style="left:${x}px;top:${sy(y)}px;font:700 26px Inter,sans-serif;letter-spacing:.04em;color:${col};z-index:5;opacity:0;white-space:nowrap">${txt}</div>`);
+      const count = (txt, x, y, col) => E.el(`<div class="abs" style="left:${x}px;top:${sy(y)}px;font:700 26px Inter,sans-serif;color:${col};z-index:5;opacity:0;white-space:nowrap">${txt}</div>`);
       cnt1 = count(`FY26 SALES ${crore(fy)}`, 540, 760, C.ink);
-      cnt2 = count(`≈ ${crore(rev)} / YR`, 540, 1000, '#A45A09');
+      cnt2 = count(`≈ ${crore(rev)} a year`, 540, 1000, '#A45A09');
       est = count(E.esc(p.estTag), 540, 1030, C.sub); est.style.font = '600 22px Inter,sans-serif';
       [kick, l1, l2, step, s1, s2, cnt1, cnt2, est].forEach(el => layer.appendChild(el));
     },

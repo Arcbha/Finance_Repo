@@ -191,22 +191,22 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{'transparent' if
 .abs{{position:absolute}}
 {font_override()}
 .bar{{left:{MARGIN}px;right:{MARGIN}px;top:58px;height:40px;display:flex;justify-content:space-between;align-items:center}}
-.wm{{font-weight:650;font-size:27px;letter-spacing:-.02em}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
-.ct{{font-weight:600;font-size:24px;letter-spacing:.04em;color:{T['sub']}}}
+.wm{{font-weight:650;font-size:27px}} .wm b{{font-weight:650;color:{T['accentText'] if 'accentText' in T else T['accent']}}}
+.ct{{font-weight:600;font-size:24px;color:{T['sub']}}}
 .spine{{left:0;width:{W}px;top:1218px;height:4px;background:{T['track']};border-radius:2px}}
 .spine i{{position:absolute;left:0;top:0;height:4px;background:{T['accent']}}}
 .spine u{{position:absolute;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:{T['accent']};box-shadow:0 0 0 7px {T['canvas'][1] if not transparent else 'rgba(0,0,0,.25)'}}}
-.foot{{left:{MARGIN}px;right:{MARGIN}px;top:1256px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:600;color:{T['sub']};letter-spacing:.02em}}
+.foot{{left:{MARGIN}px;right:{MARGIN}px;top:1256px;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:600;color:{T['sub']}}}
 .box{{left:{MARGIN}px;right:{MARGIN}px;top:150px;height:1030px;display:flex;flex-direction:column;justify-content:center}}
-.kick{{font-size:27px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:{T['accent']};margin-bottom:30px}}
+.kick{{font-size:27px;font-weight:650;color:{T['accent']};margin-bottom:30px}}
 .h1,.h2{{text-wrap:balance}} .body{{text-wrap:pretty}}
-.h1{{font-size:104px;line-height:1.0;font-weight:700;letter-spacing:-.045em}}
-.h2{{font-size:76px;line-height:1.05;font-weight:680;letter-spacing:-.035em}}
-.body{{font-size:42px;line-height:1.28;font-weight:450;letter-spacing:-.012em;color:{T['ink']}}}
+.h1{{font-size:104px;line-height:1.0;font-weight:700}}
+.h2{{font-size:76px;line-height:1.05;font-weight:680}}
+.body{{font-size:42px;line-height:1.28;font-weight:450;color:{T['ink']}}}
 .sub{{color:{T['sub']}}}
-.hero{{font-size:250px;line-height:.92;font-weight:720;letter-spacing:-.06em;white-space:nowrap}}
+.hero{{font-size:250px;line-height:.92;font-weight:720;white-space:nowrap}}
 .hero.m{{font-size:180px}}
-.tag{{font-size:26px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:{T['sub']}}}
+.tag{{font-size:26px;font-weight:650;color:{T['sub']}}}
 .acc{{color:{T['accent']}}} .pos{{color:{T['gain']}}} .neg{{color:{T['loss']}}}
 .card{{background:{T['surf0']};border-radius:34px;padding:40px 44px;box-shadow:0 0 0 1px rgba({T['inkRGB']},.06),0 2px 4px rgba({T['inkRGB']},.05),0 24px 50px rgba({T['inkRGB']},.09)}}
 .step{{display:flex;gap:34px;align-items:flex-start;padding:30px 0;border-top:2px solid {T['line']}}}
@@ -251,7 +251,7 @@ def meme_html(s, tx, bg):
     f = meme_format(s["format"]); caps = s["captions"]; ft = f.get("font", {})
     up = (lambda v: v.upper()) if ft.get("case") == "upper" else (lambda v: v)
     imp = (f"font-family:'{ft.get('family', 'Anton')}',Impact,sans-serif;font-size:{ft.get('size', 84)}px;line-height:1.02;color:{ft.get('fill', '#fff')};"
-           f"-webkit-text-stroke:{ft.get('stroke_px', 10)}px {ft.get('stroke', '#000')};paint-order:stroke fill;text-align:center;letter-spacing:.01em;text-wrap:balance")
+           f"-webkit-text-stroke:{ft.get('stroke_px', 10)}px {ft.get('stroke', '#000')};paint-order:stroke fill;text-align:center;text-wrap:balance")
     img = (f'<div style="position:absolute;inset:0;background:url({f["_template"].as_uri()}) {f.get("focus", "center")}/cover"></div>' if f["_template"] else
            '<div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#2a2a2a 0 22px,#333 22px 44px);display:flex;align-items:center;justify-content:center;font:700 40px Inter;color:#bbb">TEMPLATE NEEDED</div>')
     lay, inner, bar = f.get("layout", "top-bottom"), "", ""
@@ -351,7 +351,9 @@ MEASURE_JS = """() => [...document.querySelectorAll('[data-t]')].filter(e => e.t
   const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
   const kids = [...e.querySelectorAll('span')].map(k => getComputedStyle(k).color);
   return {text: e.textContent.trim(), x: r.left, y: r.top, w: r.width, h: r.height, size: parseFloat(cs.fontSize),
-          weight: parseInt(cs.fontWeight), color: cs.color, kids, bg: e.dataset.bg, hero: e.hasAttribute('data-hero'),
+          weight: parseInt(cs.fontWeight), color: cs.color, kids,
+          ls: [e, ...e.querySelectorAll('*')].map(k => getComputedStyle(k)).filter(c => c.letterSpacing !== 'normal' && parseFloat(c.letterSpacing) !== 0).length,
+          caps: [e, ...e.querySelectorAll('*')].some(k => getComputedStyle(k).textTransform === 'uppercase'), bg: e.dataset.bg, hero: e.hasAttribute('data-hero'),
           over: e.scrollWidth > e.clientWidth + 2 || (e.closest('.box') && e.closest('.box').scrollHeight > e.closest('.box').clientHeight + 2)}
 })"""
 
@@ -475,6 +477,19 @@ def contact(out_dir, files, dest):
 
 
 # ---------------------------------------------------------------- audit
+# real acronyms stay in capitals; anything else in caps is shouting (editor 2026-11-18). A post adds its own in carousel.json `acronyms`.
+ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD INR LIC SBI HDFC ICICI TCS IT PAT EBITDA PE EPS ETF "
+               "CEO CFO MD OMC PSU MSP FRP ESY PLA PET CAGR YoY QoQ GST UPI NBFC AMC SIP NAV MF DLF ONGC NTPC BPCL HPCL IOC".split())
+CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
+
+
+def allcaps(text, extra=()):
+    """True when a string has a word in capitals that is not a real acronym or an exchange ticker."""
+    text = re.sub(r"\b(?:NSE|BSE):\s*[A-Z0-9&-]+", "", text)
+    ok = ACRONYMS | set(extra)
+    return any(w.isupper() and not CAPS_OK.match(w) and w not in ok for w in re.findall(r"[A-Za-z]+\d*", text))
+
+
 def audit(slug, d, spec, slides, theme, meas):
     T = THEMES[theme]
     rows, fails = [], 0
@@ -558,6 +573,43 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Script rulebook", not rb, "; ".join(rb) or "hook · lock-in · bodies · rehook · CTA mapped", "studio/SCRIPT-RULEBOOK.md structure")
     except Exception as e:  # noqa: BLE001
         check("Script rulebook", False, f"check failed: {e}", "studio/SCRIPT-RULEBOOK.md structure")
+    # type case (editor 2026-11-18: "no letter spacing or caps letters, it's AI slop looking"): sentence case, zero tracking
+    caps_bad = []
+    for i, (s, m) in enumerate(zip(slides, meas), 1):
+        if s["type"] == "meme":
+            continue  # the meme keeps its native lettering
+        for x in m:
+            if allcaps(x["text"], spec.get("acronyms", ())):
+                caps_bad.append(f"{i}: '{x['text'][:40]}'")
+    for i, (s, m) in enumerate(zip(slides, meas), 1):
+        if s["type"] != "meme":
+            caps_bad += [f"{i}: tracked '{x['text'][:24]}'" for x in m if x.get("ls")]
+            caps_bad += [f"{i}: uppercase '{x['text'][:24]}'" for x in m if x.get("caps")]
+    # burnt-in copy of video slides + the companion reel's own shots (their text never reaches the page measure)
+    for i, s in enumerate(slides, 1):
+        if s["type"] == "meme":
+            continue
+        for x in [str(c) for c in (s.get("copy") or [])] + [str(s.get(k, "")) for k in ("kicker", "title", "sub", "line", "cta", "label", "note", "text")]:
+            if allcaps(x.replace("*", ""), spec.get("acronyms", ())):
+                caps_bad.append(f"{i}: '{x[:40]}'")
+    for src in sorted({(s.get("clip") or {}).get("src") for s in slides} - {None}):
+        sl = ROOT / "studio/reels" / src / "shotlist.json"
+        def strings(o):
+            if isinstance(o, str): yield o
+            elif isinstance(o, dict): yield from (y for v in o.values() for y in strings(v))
+            elif isinstance(o, list): yield from (y for v in o for y in strings(v))
+        for sh in (json.loads(sl.read_text()).get("shots", []) if sl.exists() else []):
+            for x in strings(sh.get("props", sh)):
+                if " " in x and allcaps(x, spec.get("acronyms", ())):
+                    caps_bad.append(f"{src}/{sh.get('type', '?')}: '{x[:32]}'")
+        for js in sorted((ROOT / "studio/reels" / src / "shots").glob("*.js")):
+            code = js.read_text()
+            for pat in (r"letter-spacing:\s*-?\.?\d[^;'\"`]*", r"letterSpacing\s*=\s*'[^']+'", r"toUpperCase\(\)", r"text-transform:\s*uppercase"):
+                for hit in re.findall(pat, code):
+                    if not re.fullmatch(r"letter-spacing:\s*0(?:em|px)?|letterSpacing\s*=\s*'0(?:px)?'", hit.strip()):
+                        caps_bad.append(f"{src}/{js.name}: {hit.strip()[:28]}")
+    check("Type case", not caps_bad, "; ".join(caps_bad[:5]) or "sentence case, letter-spacing 0",
+          "no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)")
     # visual rotation inside a post (editor 2026-11-17): no two neighbouring slides share a look, and every post has one
     # WILD slide in a look no other post has used (studio/carousels/wild-looks.json)
     looks = [s.get("look") for s in slides]

@@ -22,7 +22,7 @@ E.shot('NumberStack', ctx => {
     events: [T, ...VS, ...VE, ...chipAt],
     build() {
       card = E.el(`<div class="abs surf" style="left:70px;top:${top}px;width:817px;height:${150 + n * RH}px"></div>`);
-      title = E.el(`<div class="abs" style="left:118px;top:${top + 48}px;font-weight:600;font-size:42px;letter-spacing:-.025em">${E.esc(p.title)}</div>`);
+      title = E.el(`<div class="abs" style="left:118px;top:${top + 48}px;font-weight:600;font-size:42px">${E.esc(p.title)}</div>`);
       sub = E.el(`<div class="abs" style="left:118px;top:${top + 104}px;font-size:28px;color:var(--sub);font-weight:450">${E.esc(p.sub || '')}</div>`);
       cam.append(card, title, sub);
       els = rows.map((r, i) => {

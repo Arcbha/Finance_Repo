@@ -19,7 +19,7 @@ E.shot('EndBrand', ctx => {
     events: [T, T + 0.3, T + 0.55, T + 0.7, T + 1.02],
     build() {
       wm = E.el(`<div class="abs d" style="left:138px;top:640px;color:${ink};font-weight:550;font-size:128px">${b.wordmark.map(E.esc).join('<br>')}</div>`);
-      tag = E.el(`<div class="abs" style="left:142px;top:920px;color:${sub};font-weight:450;font-size:34px;letter-spacing:-.01em">${E.esc(b.tagline)}</div>`);
+      tag = E.el(`<div class="abs" style="left:142px;top:920px;color:${sub};font-weight:450;font-size:34px">${E.esc(b.tagline)}</div>`);
       fol = E.el(`<div class="abs" style="left:138px;top:1010px;width:250px;height:92px;border-radius:46px;background:${dark ? 'var(--accent)' : 'var(--onField)'};color:${dark ? 'var(--onAccent)' : 'var(--field0)'};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:34px;box-shadow:0 14px 30px rgba(0,20,90,.25);white-space:nowrap">${E.esc(b.follow)}</div>`);
       // dark end card: a soft falloff behind the wordmark block so the tagline reads over a lit world (ai-credit-spreads)
       if (dark) cam.append(E.el(`<div class="abs" style="left:-120px;top:520px;width:1100px;height:700px;background:radial-gradient(60% 55% at 40% 50%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 100%)"></div>`));

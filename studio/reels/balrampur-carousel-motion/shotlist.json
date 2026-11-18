@@ -48,7 +48,7 @@
    "type": "CrystalPellet",
    "props": {
     "company": "Balrampur Chini",
-    "kicker": "A SUGAR MILL · NSE: BALRAMCHIN",
+    "kicker": "A sugar mill · NSE: BALRAMCHIN",
     "figure": "figures:pla_capex_cr",
     "stake": "plastic",
     "sub": "Made from its own sugar.",
@@ -69,7 +69,7 @@
    "props": {
     "stock": "prices:BALRAMCHIN",
     "bench": "prices:NIFTY50",
-    "kicker": "THE MARKET NOTICED",
+    "kicker": "The market noticed",
     "benchLabel": "Nifty 50 fell in the same year:",
     "last": "But the plant hasn't sold one kilo of plastic yet."
    },
@@ -84,15 +84,15 @@
   {
    "type": "TenderStamp",
    "props": {
-    "kicker": "THE TWIST",
+    "kicker": "The twist",
     "head": [
      "Sugar is banned",
      "from ethanol",
      "this year."
     ],
     "accent": "ethanol",
-    "sheetTitle": "ETHANOL SUPPLY YEAR 2026–27",
-    "sheetSub": "ETHANOL: THE FUEL BLENDED INTO YOUR PETROL",
+    "sheetTitle": "Ethanol supply year 2026–27",
+    "sheetSub": "Ethanol: the fuel blended into your petrol",
     "rows": [
      {
       "name": "Maize",
@@ -119,8 +119,8 @@
       "ok": false
      }
     ],
-    "stamp": "NOT ALLOWED",
-    "band": "NOV 2026 – OCT 2027",
+    "stamp": "Not allowed",
+    "band": "Nov 2026 – Oct 2027",
     "note": "No ethanol from sugar till Oct 2027.",
     "last": "Sounds bad for a sugar mill? Not if it makes plastic."
    },
@@ -136,7 +136,7 @@
   {
    "type": "CrtPhosphor",
    "props": {
-    "kicker": "HOW SUGAR BECOMES PLASTIC",
+    "kicker": "How sugar becomes plastic",
     "photo": "assets/photo-sugarpour.jpg",
     "crop": [
      850,
@@ -150,8 +150,8 @@
      "Link the acid into long chains. That's plastic.",
      "Up to a third more sales, the company says."
     ],
-    "sugarTag": "SUGAR ▾",
-    "acidTag": "LACTIC ACID ▾",
+    "sugarTag": "Sugar ▾",
+    "acidTag": "Lactic acid ▾",
     "head1": [
      "Step 1: ferment",
      "the sugar."
@@ -181,11 +181,11 @@
   {
    "type": "HeapAnswer",
    "props": {
-    "kicker": "WHAT THE 39% BUYS",
-    "millTag": "THE MILL",
+    "kicker": "What the 39% buys",
+    "millTag": "The mill",
     "millFig": "figures:q2_pat_cr",
     "millLabel": "profit last quarter (Jul–Sep)",
-    "plasticTag": "THE PLASTIC",
+    "plasticTag": "The plastic",
     "plasticFig": "figures:pla_spent_cr",
     "plasticLabel": "spent so far · first sales Jan–Mar 2027",
     "capex": "figures:pla_capex_cr",

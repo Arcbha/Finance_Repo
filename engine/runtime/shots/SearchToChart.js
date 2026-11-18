@@ -25,11 +25,11 @@ E.shot('SearchToChart', ctx => {
       morph = E.el(`<div class="abs surf" style="left:98px;top:796px;width:760px;height:128px;border-radius:64px"></div>`);
       pillC = E.el(`<div class="abs" style="left:98px;top:796px;width:760px;height:128px">
         <div class="abs" style="left:20px;top:20px;width:120px;height:88px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--inkRGB),.08)">${thumb ? `<img src="${E.asset(thumb)}" style="width:220px;height:88px;object-fit:cover;object-position:0 0">` : ''}</div>
-        <div class="abs" style="left:${thumb ? 164 : 40}px;top:38px;font-size:44px;font-weight:450;letter-spacing:-.02em;white-space:nowrap"></div>
+        <div class="abs" style="left:${thumb ? 164 : 40}px;top:38px;font-size:44px;font-weight:450;white-space:nowrap"></div>
         <div class="abs" style="right:18px;top:18px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--accentHi),var(--accent) 70%);box-shadow:0 10px 24px rgba(var(--accentRGB),.45),inset 0 1px 0 rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:var(--onAccent);font-size:42px;font-weight:600">→</div></div>`);
       [th, typed, send] = pillC.children;
       chartC = E.el(`<div class="abs" style="left:70px;top:330px;width:817px;height:900px">
-        <div class="abs" style="left:48px;top:48px;font-weight:600;font-size:${Math.min(42, Math.floor(480 / Math.max(1, p.title.length * 0.5)))}px;letter-spacing:-.025em;white-space:nowrap">${E.esc(p.title)}</div>
+        <div class="abs" style="left:48px;top:48px;font-weight:600;font-size:${Math.min(42, Math.floor(480 / Math.max(1, p.title.length * 0.5)))}px;white-space:nowrap">${E.esc(p.title)}</div>
         <div class="abs" style="left:48px;top:106px;font-size:28px;color:var(--sub);font-weight:450">${E.esc(s1.symbol)} close ${E.money(s1.first, s1.currency)} → ${E.money(s1.last, s1.currency)}</div>
         <div class="abs" style="right:44px;top:52px;display:flex;align-items:center;gap:14px"><span class="lbl" style="font-size:${E.T.name === 'launch' ? 20 : 22}px">vs ${E.esc(p.labels[1])}</span>
           <div style="width:92px;height:54px;border-radius:27px;background:var(--track);position:relative"><div style="position:absolute;left:4px;top:4px;width:46px;height:46px;border-radius:50%;background:var(--surf0);box-shadow:0 3px 8px rgba(0,0,0,.18)"></div></div></div>
