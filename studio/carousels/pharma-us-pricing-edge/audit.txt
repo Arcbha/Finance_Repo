@@ -1,8 +1,8 @@
-FAIL — 3 gate(s)
-carousel pharma-us-pricing-edge · 3 slides · theme noir · 2026-11-18 14:11 UTC
-✓ Slide count · 3 · want 3–10
+PASS
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-18 18:04 UTC
+✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
-✗ Closes on the end card · clip · want end
+✓ Closes on the end card · end · want end
 ✓ Cover headline · 7 words · want ≤ 9
 ✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
@@ -12,15 +12,15 @@ carousel pharma-us-pricing-edge · 3 slides · theme noir · 2026-11-18 14:11 UT
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (Mint epaper 'Plain Facts' page, howindialives, howindialives.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: the `REHOOK 2` sentence isn't in the narration word for word: “The catch: these take years and cost more.” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-✓ Look rotation · construct-chuck-cover → lab-cylinders-hud-light → plinko-poster-print · want every slide declares `look`; neighbours never share one
+✓ Look rotation · pill-grid-squeeze → lab-cylinders-hud-light → plinko-poster-print → spreadsheet-dark-live → engineering-drawing-paper → meme → construct-receipt · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · plinko-poster-print (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 3 palettes, new vs 10 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Palette rotation · 6 palettes, new vs 10 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Fraunces is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
-✓ Cover test · 5/5 · constructivism · focal: the steel chuck gripping the pill dial inside one saffron circle · tension: squeezing · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover test · 5/5 · constructivism · focal: one grid of 100 pills, 61 lit saffron, squashed by three jaws labelled 'US buyer' · tension: squeezing · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
-✗ Slot mix · 0 meme (want 1) · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
+✓ Slot mix · signature · data · wild · explainer · proof · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

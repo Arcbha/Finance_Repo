@@ -1,17 +1,17 @@
 {
  "id": "jethalal-shock",
- "name": "Jethalal 'Nahiii'",
+ "name": "Jethalal 'cannot believe' (4 panels)",
  "origin": "Taarak Mehta Ka Ooltah Chashmah: Jethalal's shocked face",
  "layout": "caption-bar",
  "captions": {
   "bar": "{WHEN X}"
  },
  "font": {
-  "family": "Inter",
-  "case": "sentence",
-  "size": 44,
+  "family": "Anton",
+  "case": "upper",
+  "size": 60,
   "fill": "#111111",
-  "weight": 600
+  "weight": 400
  },
  "use_when": [
   "price-move",
@@ -23,5 +23,5 @@
   "shock"
  ],
  "find": "Taarak Mehta Ka Ooltah Chashmah Jethalal shocked still",
- "credit": ""
+ "credit": "imgflip template 78h321 (\"Jethalal cannot believe\"), still from Taarak Mehta Ka Ooltah Chashmah (SAB TV); https://i.imgflip.com/78h321.jpg"
 }

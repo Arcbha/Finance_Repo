@@ -19,7 +19,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | 4 | **Claim, not topic** | "Three US buyers are squeezing India's drugmakers" provokes; "Indian pharma exports" describes | the title has a verb; `coverTest.claim` true |
 | 5 | **Leave a gap** | tease the answer, never give it away: the cover opens the question slide 2 starts to answer | `coverTest.gap` (the open question, in one line) |
 | + | **Tension word** | one word that bites: squeezing, costing, nobody, quietly, before, killing, mistake… | a tension word in the title (list in carousel.py, or `coverTest.tension`) |
-| + | **One focal point** | one object or one number owns the frame (the chuck, a giant figure); everything else is quiet | `coverTest.focal` (what it is) |
+| + | **One focal point** | one object or one number owns the frame; everything else is quiet. **A stranger must name it in one second**: an everyday object (a capsule, a pill strip, a rupee note), never a specialist one (a lathe chuck "is not making sense", editor 2026-11-18). Who is doing what is labelled on the object ("US buyer" on each jaw) | `coverTest.focal` (what it is, in plain words) |
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".

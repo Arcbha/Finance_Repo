@@ -4,14 +4,133 @@
  "series": {},
  "checks": [],
  "figures": {
-  "india_us_generic_share_pct": {"value": 61, "unit": "%", "display": "61%", "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)", "sources": ["editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)", "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"]},
-  "buyers_share_pct": {"value": 80, "unit": "%", "display": "about 80%", "basis": "three buying groups' share of US retail generic purchases (Drug Channels Institute, 2023 report as cited)", "sources": ["editor's screenshot 2026-11-18: 'three buying groups accounted for nearly 80% of US retail generic purchases, according to a 2023 report by Drug Channels Institute'", "drugchannels.net 2017-04 'Cardinal Health's unhappy profit': three groups > three-quarters of US generic purchases from manufacturers (2016)"]},
-  "price_one_maker": {"value": 85, "unit": "% of brand price", "display": "75–85%", "basis": "generic price as share of brand price with one generic maker", "sources": ["editor's screenshot 2026-11-18: 75-85% of the brand price with one manufacturer, per a US health department study", "Applied Health Economics and Health Policy (2021, s40258-021-00705-w): price falls to 87% of brand with one generic competitor"]},
-  "price_ten_makers": {"value": 30, "unit": "% of brand price", "display": "20–30%", "basis": "generic price as share of brand price with ten or more makers", "sources": ["editor's screenshot 2026-11-18: 20-30% with ten or more", "aspe.hhs.gov Medicare Part D generic competition (2021): prices ~80% below the pre-generic brand price in markets of 10+ competitors; AHEHP 2021: 21% with ten or more"]},
-  "m_zydus": {"value": 24.0, "prev": 32.9, "unit": "% Ebitda margin", "basis": "Jul-Sep 2026 vs Jul-Sep 2025", "sources": ["multibagg.ai Zydus Q2 FY27: margin 24.0% vs 32.9%", "compoundingai.in Zydus Q2 FY27 results analysis: ~24.3% from the P&L"]},
-  "m_lupin": {"value": 25.1, "prev": 31.3, "unit": "% Ebitda margin (ex forex & other income)", "basis": "Jul-Sep 2026 vs 2025, company basis", "sources": ["kotakneo.com Lupin Q2 FY27: 25.1% from 31.3% (ex forex, other income)", "multibagg.ai Lupin Q2 FY27 margin decline (company presentation)"]},
-  "m_drl": {"value": 20.6, "prev": 26.7, "unit": "% Ebitda margin", "basis": "Jul-Sep 2026 vs 2025", "sources": ["sahi.com: Dr Reddy's Q2 margins at 20.6%, from 26.7%", "editor's screenshot chart 'Ebitda margins have fallen at four of India's five large drugmakers'"]},
-  "m_cipla": {"value": 18.7, "prev": 25.0, "unit": "% Ebitda margin", "basis": "Jul-Sep 2026 vs 2025", "sources": ["investywise.com Cipla Q2 FY27 investor presentation: EBITDA margin 18.7%", "theweek.in 2026-10-27: margin contracted to 18.7% from 25%"]},
-  "m_aurobindo": {"value": 21.0, "prev": 20.3, "unit": "% Ebitda margin", "basis": "Jul-Sep 2026 vs 2025 (+75 bps)", "sources": ["multibagg.ai Aurobindo Q2 FY27: EBITDA margin 21.0%, up 75 bps YoY", "compoundingai.in Aurobindo Q2 FY27 results analysis: 21.00%"]}
+  "india_us_generic_share_pct": {
+   "value": 61,
+   "unit": "%",
+   "display": "61%",
+   "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)",
+   "sources": [
+    "editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)",
+    "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
+   ]
+  },
+  "buyers_share_pct": {
+   "value": 80,
+   "unit": "%",
+   "display": "about 80%",
+   "basis": "three buying groups' share of US retail generic purchases (Drug Channels Institute, 2023 report as cited)",
+   "sources": [
+    "editor's screenshot 2026-11-18: 'three buying groups accounted for nearly 80% of US retail generic purchases, according to a 2023 report by Drug Channels Institute'",
+    "drugchannels.net 2017-04 'Cardinal Health's unhappy profit': three groups > three-quarters of US generic purchases from manufacturers (2016)"
+   ]
+  },
+  "price_one_maker": {
+   "value": 85,
+   "unit": "% of brand price",
+   "display": "75–85%",
+   "basis": "generic price as share of brand price with one generic maker",
+   "sources": [
+    "editor's screenshot 2026-11-18: 75-85% of the brand price with one manufacturer, per a US health department study",
+    "Applied Health Economics and Health Policy (2021, s40258-021-00705-w): price falls to 87% of brand with one generic competitor"
+   ]
+  },
+  "price_ten_makers": {
+   "value": 30,
+   "unit": "% of brand price",
+   "display": "20–30%",
+   "basis": "generic price as share of brand price with ten or more makers",
+   "sources": [
+    "editor's screenshot 2026-11-18: 20-30% with ten or more",
+    "aspe.hhs.gov Medicare Part D generic competition (2021): prices ~80% below the pre-generic brand price in markets of 10+ competitors; AHEHP 2021: 21% with ten or more"
+   ]
+  },
+  "m_zydus": {
+   "value": 24.0,
+   "prev": 32.9,
+   "unit": "% Ebitda margin",
+   "basis": "Jul-Sep 2026 vs Jul-Sep 2025",
+   "sources": [
+    "multibagg.ai Zydus Q2 FY27: margin 24.0% vs 32.9%",
+    "compoundingai.in Zydus Q2 FY27 results analysis: ~24.3% from the P&L"
+   ]
+  },
+  "m_lupin": {
+   "value": 25.1,
+   "prev": 31.3,
+   "unit": "% Ebitda margin (ex forex & other income)",
+   "basis": "Jul-Sep 2026 vs 2025, company basis",
+   "sources": [
+    "kotakneo.com Lupin Q2 FY27: 25.1% from 31.3% (ex forex, other income)",
+    "multibagg.ai Lupin Q2 FY27 margin decline (company presentation)"
+   ]
+  },
+  "m_drl": {
+   "value": 20.6,
+   "prev": 26.7,
+   "unit": "% Ebitda margin",
+   "basis": "Jul-Sep 2026 vs 2025",
+   "sources": [
+    "sahi.com: Dr Reddy's Q2 margins at 20.6%, from 26.7%",
+    "editor's screenshot chart 'Ebitda margins have fallen at four of India's five large drugmakers'"
+   ]
+  },
+  "m_cipla": {
+   "value": 18.7,
+   "prev": 25.0,
+   "unit": "% Ebitda margin",
+   "basis": "Jul-Sep 2026 vs 2025",
+   "sources": [
+    "investywise.com Cipla Q2 FY27 investor presentation: EBITDA margin 18.7%",
+    "theweek.in 2026-10-27: margin contracted to 18.7% from 25%"
+   ]
+  },
+  "m_aurobindo": {
+   "value": 21.0,
+   "prev": 20.3,
+   "unit": "% Ebitda margin",
+   "basis": "Jul-Sep 2026 vs 2025 (+75 bps)",
+   "sources": [
+    "multibagg.ai Aurobindo Q2 FY27: EBITDA margin 21.0%, up 75 bps YoY",
+    "compoundingai.in Aurobindo Q2 FY27 results analysis: 21.00%"
+   ]
+  },
+  "drl_na_generics": {
+   "value": 264,
+   "unit": "$ million",
+   "change_pct": -29,
+   "display": "$264 million, −29%",
+   "basis": "Dr Reddy's North America generics, Jul–Sep 2026 vs a year earlier",
+   "sources": [
+    "editor's screenshot 2026-11-18: North America generics sales fell 29% to $264 million in July-September",
+    "compoundingai.in Dr Reddy's Q2 FY27 earnings call: North America $264 million, down 29% YoY on the lenalidomide comparison"
+   ]
+  },
+  "drl_ex_revlimid": {
+   "value": 0,
+   "unit": "text",
+   "display": "up double digits without Revlimid",
+   "sources": [
+    "editor's screenshot 2026-11-18: despite double-digit growth excluding Revlimid",
+    "compoundingai.in Dr Reddy's Q2 FY27: base business ex-lenalidomide delivered double-digit growth (12.4% by one analysis)"
+   ]
+  },
+  "revlimid_caps_end": {
+   "value": 0,
+   "unit": "date",
+   "display": "31 Jan 2026",
+   "sources": [
+    "editor's screenshot 2026-11-18: volume curbs on generic Revlimid ended on 31 January 2026",
+    "Bristol Myers Squibb (Celgene) patent settlements: volume-limited generic lenalidomide from March 2022, unlimited from 31 January 2026 (BMS 10-K disclosures)"
+   ]
+  },
+  "cipla_filings": {
+   "value": 50,
+   "unit": "US filings in 3 years",
+   "display": "45–50",
+   "sources": [
+    "editor's screenshot 2026-11-18: Cipla plans 45-50 US filings over three years, none plain generics",
+    "multibagg.ai 'Cipla Plans 45-50 Complex North America Filings in Three Years' (earnings call)"
+   ]
+  }
  }
 }
