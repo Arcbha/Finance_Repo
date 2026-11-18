@@ -198,6 +198,26 @@ def final(reel, tl, workers, fresh, until=None):
     subprocess.run([sys.executable, str(ROOT / "engine/preview.py"), tl["slug"]] + (["--src", str(out)] if until else []))   # phone copy for RM Inbox → Studio
 
 
+def section(reel, tl, workers, a, b):
+    """render frames [a, b) only, into their own folder, and encode renders/<slug>-<a>-<b>s.mp4 (for splicing one slide)"""
+    frames = reel / "build/frames-section"
+    shutil.rmtree(frames, ignore_errors=True); frames.mkdir(parents=True)
+    f0, f1 = int(round(a * FPS)), int(round(b * FPS))
+    todo = list(range(f0, f1))
+    port = serve(); url = page_url(port, reel)
+    chunks = [todo[k::workers] for k in range(workers)]
+    with mp.get_context("spawn").Pool(workers) as pool:
+        pool.map(worker, [(url, frames, c, reel_scale(reel)) for c in chunks if c])
+    for i, f in enumerate(todo):                                   # renumber from 0 for ffmpeg
+        os.replace(frames / f"f_{f:05d}.jpg", frames / f"s_{i:05d}.jpg")
+    out = reel / "renders" / f"{tl['slug']}-{a:g}-{b:g}s.mp4"
+    grade = grade_vf(reel); sc = reel_scale(reel)
+    rate = ["-crf", "18"] if sc == 1 else ["-crf", "14", "-maxrate", f"{14 * sc * sc}M", "-bufsize", f"{28 * sc * sc}M"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "s_%05d.jpg"), *(["-vf", grade] if grade else []),
+                    "-c:v", "libx264", *rate, "-preset", "medium", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
+    print(f"✓ {out.relative_to(ROOT)} · {len(todo)} frames")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
@@ -208,6 +228,7 @@ def main():
     ap.add_argument("--blur", action="store_true", help="stills with motion blur")
     ap.add_argument("--allow-estimate", action="store_true", help="final render on estimated timings (never for publishing)")
     ap.add_argument("--until", type=float, help="final: render only 0–SEC (a section for review) → renders/<slug>-0-<SEC>s.mp4")
+    ap.add_argument("--section", help="final: render only A,B seconds into build/frames-section → renders/<slug>-A-Bs.mp4 (splice one changed slide without discarding the rest)")
     a = ap.parse_args()
     try:
         reel, tl = compiler.compile_reel(a.slug, final=a.mode == "final" and not a.allow_estimate)
@@ -216,7 +237,10 @@ def main():
     if a.mode == "stills":
         stills(reel, [float(x) for x in a.times.split(",") if x], a.blur)
     else:
-        final(reel, tl, max(1, a.workers), a.fresh, a.until)
+        if a.section:
+            section(reel, tl, max(1, a.workers), *[float(x) for x in a.section.split(",")])
+        else:
+            final(reel, tl, max(1, a.workers), a.fresh, a.until)
 
 
 if __name__ == "__main__":

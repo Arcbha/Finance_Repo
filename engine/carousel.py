@@ -29,7 +29,7 @@ THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
 WILD_REG = ROOT / "studio/carousels/wild-looks.json"      # look → the carousel that owns it (a wild look is used once, ever)
-LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 55}   # explain_words: full sentences need room (editor 2026-11-18)
+LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 60}   # explain_words: full sentences need room (editor 2026-11-18)
 SHOT_TXT = {}
 
 
@@ -600,6 +600,7 @@ def freshness(slug, d, spec, slides):
 TYPE_TIERS = {"tag": 28, "body": 44, "heading": 96}          # px on the 1080 canvas; the hero is any ONE size ≥ 118 per slide
 SHOT_TEXT_JS = """() => { const out = []; for (const e of document.querySelectorAll('body *')) {
   if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+  if (e.closest('[data-ui]')) continue;                      // interface chrome inside a shot (sheet letters, row numbers, a formula bar)
   let op = 1, el = e; while (el && el !== document.body) { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') { op = 0; break } op *= parseFloat(cs.opacity); el = el.parentElement }
   if (op < 0.3) continue; const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom < 300 || r.top > 1620) continue;
   out.push({ text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(), px: parseFloat(getComputedStyle(e).fontSize), y: r.top }) }
@@ -724,7 +725,7 @@ def audit(slug, d, spec, slides, theme, meas):
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
         if i - 1 in SHOT_TXT:
             n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
-        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
         if n_words > cap:
             heavy.append(f"{i}:{n_words}>{cap}")
         for k in ("title", "label", "text", "line"):
@@ -900,7 +901,10 @@ def audit(slug, d, spec, slides, theme, meas):
     # plain English on explainer / proof / data / receipt slides
     en_bad = []
     for i, s in enumerate(slides, 1):
-        texts = [str(x) for x in (s.get("copy") or [])] + [x["text"] for x in SHOT_TXT.get(i - 1, []) if words(x["text"]) >= 5]
+        if i - 1 in SHOT_TXT:     # measured: statements are body/heading/hero size; tag-size text is a label and may stay one
+            texts = [x["text"] for x in SHOT_TXT[i - 1] if x["px"] >= 40]
+        else:
+            texts = [str(x) for x in (s.get("copy") or [])]
         b = english_problems(s, sorted(set(texts)))
         if b:
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))

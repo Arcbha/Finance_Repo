@@ -28,12 +28,12 @@ E.shot('SheetCliff', ctx => {
     build() {
       // the room: dark, a warm lamp from the upper left, out-of-focus lights behind (drawn once, drifted in render)
       layer.appendChild(E.el(`<div class="abs" data-asset="dark-room" style="left:0;top:0;width:1080px;height:1920px;z-index:0;
-        background:radial-gradient(ellipse 620px 520px at 180px ${sy(260)}px,rgba(255,176,96,.30),transparent 70%),
+        background:radial-gradient(ellipse 820px 700px at 180px ${sy(260)}px,rgba(255,176,96,.42),transparent 72%),
         radial-gradient(ellipse 900px 520px at 560px ${sy(980)}px,rgba(47,213,138,.20),transparent 70%),
-        linear-gradient(180deg,#191B1F,#121417 45%,#0C0D10)"></div>`));
+        linear-gradient(180deg,#2A2C31,#1C1E22 40%,#121417 70%,#0C0D10)"></div>`));
       const bc = document.createElement('canvas'); bc.width = 1080; bc.height = 1350; const bx = bc.getContext('2d'), rnd = E.rng(2026);
       bx.filter = 'blur(14px)';
-      for (let i = 0; i < 28; i++) { const r = 14 + rnd() * 48, warm = rnd() < .55; bx.fillStyle = warm ? `rgba(255,${150 + rnd() * 60 | 0},80,${(.12 + rnd() * .2).toFixed(2)})` : `rgba(80,${200 + rnd() * 40 | 0},150,${(.1 + rnd() * .16).toFixed(2)})`; bx.beginPath(); bx.arc(rnd() * 1080, 120 + rnd() * 1100, r, 0, Math.PI * 2); bx.fill() }
+      for (let i = 0; i < 46; i++) { const r = 20 + rnd() * 70, warm = rnd() < .55; bx.fillStyle = warm ? `rgba(255,${150 + rnd() * 60 | 0},80,${(.18 + rnd() * .26).toFixed(2)})` : `rgba(80,${200 + rnd() * 40 | 0},150,${(.14 + rnd() * .22).toFixed(2)})`; bx.beginPath(); bx.arc(rnd() * 1080, 120 + rnd() * 1100, r, 0, Math.PI * 2); bx.fill() }
       els.bokeh = E.el(`<div class="abs" data-asset="room-bokeh" style="left:-30px;top:${BAND}px;width:1140px;height:1350px;z-index:0;background:url(${bc.toDataURL()}) center/1140px 1350px no-repeat"></div>`);
       layer.appendChild(els.bokeh);
       els.kick = add(E.esc(p.kicker), `left:72px;top:${sy(150)}px;z-index:6;opacity:0;font:600 28px ${BODY};color:rgba(${C.typeRGB},.78);white-space:nowrap`);
@@ -47,14 +47,15 @@ E.shot('SheetCliff', ctx => {
       els.stage.appendChild(P); els.panel = P;
       const cell = (html, css) => { const e = E.el(`<div class="abs" style="${css}">${html}</div>`); P.appendChild(e); return e };
       ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, k) => cell('', `left:${20 + k * 24}px;top:20px;width:14px;height:14px;border-radius:50%;background:${c}`));
-      els.fx = cell(`<span style="color:rgba(${C.typeRGB},.45);font-style:italic;margin-right:14px">fx</span><span data-v></span><span data-caret style="display:inline-block;width:2px;height:26px;background:${C.type};vertical-align:middle;margin-left:3px"></span>`,
+      els.fx = cell(`<span data-ui style="color:rgba(${C.typeRGB},.45);font-style:italic;margin-right:14px">fx</span><span data-v></span><span data-caret style="display:inline-block;width:2px;height:26px;background:${C.type};vertical-align:middle;margin-left:3px"></span>`,
         `left:116px;right:16px;top:7px;height:40px;border-radius:8px;background:#15171A;border:1px solid ${C.grid};font:600 28px ${BODY};line-height:40px;color:${C.type};padding:0 14px;white-space:nowrap;overflow:hidden`);
-      ['A', 'B', 'C'].forEach((L, k) => cell(L, `left:${colX(k)}px;top:${TB}px;width:${CW[k]}px;height:${HDR}px;display:flex;align-items:center;justify-content:center;font:700 28px ${BODY};color:rgba(${C.typeRGB},.4);border-left:1px solid ${C.grid};background:#202328`));
+      els.fx.dataset.ui = '1';                                              // the formula bar is interface, not copy
+      ['A', 'B', 'C'].forEach((L, k) => cell(`<span data-ui>${L}</span>`, `left:${colX(k)}px;top:${TB}px;width:${CW[k]}px;height:${HDR}px;display:flex;align-items:center;justify-content:center;font:700 28px ${BODY};color:rgba(${C.typeRGB},.4);border-left:1px solid ${C.grid};background:#202328`));
       cell('', `left:0;top:${TB}px;width:${GUT}px;height:${HDR}px;background:#202328`);
       els.rows = [];
       const rowY = [TB + HDR, TB + HDR + R1, TB + HDR + R1 + R2], rowH = [R1, R2, R3];
       ['1', '2', '3'].forEach((n, r) => {
-        const rw = cell(`<div style="position:absolute;left:0;top:0;width:${GUT}px;height:100%;display:flex;align-items:center;justify-content:center;font:700 28px ${BODY};color:rgba(${C.typeRGB},.4);background:#202328;border-top:1px solid ${C.grid}">${n}</div>`,
+        const rw = cell(`<div style="position:absolute;left:0;top:0;width:${GUT}px;height:100%;display:flex;align-items:center;justify-content:center;font:700 28px ${BODY};color:rgba(${C.typeRGB},.4);background:#202328;border-top:1px solid ${C.grid}" data-ui>${n}</div>`,
           `left:0;top:${rowY[r]}px;width:${PW}px;height:${rowH[r]}px;border-top:1px solid ${C.grid};overflow:hidden`);
         for (let k = 0; k < 3; k++) rw.appendChild(E.el(`<div style="position:absolute;left:${colX(k)}px;top:0;width:${CW[k]}px;height:100%;border-left:1px solid ${C.grid}"></div>`));
         els.rows.push(rw);
