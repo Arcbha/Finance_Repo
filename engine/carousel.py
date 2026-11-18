@@ -332,6 +332,8 @@ def slide_html(s, n, N, T, transparent=False):
   <div><div class="wm" style="font-size:40px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
   <div class="body sub" style="font-size:32px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
   {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
+    if s.get("chromeInk") == "dark":                 # a light video slide: dark wordmark/footer (editor 2026-11-18, slide 2-3 contrast)
+        on_photo = False
     box_style = ' style="justify-content:flex-end;padding-bottom:40px"' if t in ("photo", "clip") else ' style="justify-content:flex-start"' if t == "meme" else ""
     layers = ""
     if t == "photo":
