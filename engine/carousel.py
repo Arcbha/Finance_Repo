@@ -415,7 +415,25 @@ HOLD_DEFAULT = 3.0   # editor 2026-11-18: Instagram loops video slides and the m
                      # ends on its last frame held still for a few seconds before the loop restarts (slide "hold": seconds, 0 = none)
 
 
-def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT):
+MUSIC_OK = ("cc0", "pdm", "by", "by-sa")   # boostable: commercial use + edits allowed (studio/music/README.md)
+
+
+def music_track(spec):
+    """carousel.json "music": {"track": id, "start": s, "gain_db": dB, "lufs": -14} → (meta, path, cfg) or None"""
+    m = spec.get("music")
+    if not m:
+        return None
+    d = ROOT / "studio/music" / m["track"]
+    if not (d / "meta.json").exists():
+        raise SpecError(f"music: no track '{m['track']}' (studio/music/<id>/meta.json — python3 engine/music.py list)")
+    path = next((p for p in d.glob("track.*")), None)
+    if not path:
+        raise SpecError(f"music: {m['track']} has no track.* file")
+    return json.loads((d / "meta.json").read_text()), path, m
+
+
+def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
+    """music = (path, start_in_track, cfg): this slide's stretch of the post's track, so the song runs on across the swipes"""
     src = clip_source(s["src"])
     a, z = float(s.get("from", 0)), float(s.get("to", float(s.get("from", 0)) + 8))
     if not 2 <= z - a <= 60:
@@ -423,9 +441,18 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT):
     y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
     pad = f",tpad=stop_mode=clone:stop_duration={hold:.2f}" if hold > 0 else ""
     vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto{pad},format=yuv420p[o]")
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png),
-                        "-filter_complex", vf, "-map", "[o]", "-map", "0:a?", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
-                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
+    dur = (z - a) + max(0.0, hold)
+    ins, amap = [], ["-map", "0:a?"]
+    if music:
+        mpath, mstart, cfg = music
+        ins = ["-ss", f"{mstart:.3f}", "-t", f"{dur:.3f}", "-i", str(mpath)]
+        lufs, gain = float(cfg.get("lufs", -14)), float(cfg.get("gain_db", 0))
+        vf += (f";[2:a]afade=t=in:d=0.25,afade=t=out:st={max(0, dur - .45):.3f}:d=0.45,"
+               f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
+        amap = ["-map", "[a]"]
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
+                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
 
@@ -567,6 +594,15 @@ def audit(slug, d, spec, slides, theme, meas):
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
     check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)")
+    try:
+        tr = music_track(spec)
+        if tr:
+            lic, cred = tr[0].get("license"), tr[0].get("credit", "")
+            okm = lic in MUSIC_OK and (lic not in ("by", "by-sa") or cred)
+            check("Music licence", okm, f"{tr[0].get('title')} · {tr[0].get('creator')} · {str(lic).upper()} {tr[0].get('license_version', '')}" + (f" · credit in caption" if cred else ""),
+                  "CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY")
+    except SpecError as e:
+        check("Music licence", False, str(e), "a track from studio/music")
     short = [str(i) for i, s in enumerate(slides, 1) if is_video(s) and float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)) < 2.5]
     check("End hold", not short, ("hold < 2.5 s on slide " + ", ".join(short)) if short else "every video slide ends on a held last frame (≥ 2.5 s)", "Instagram loops: the full frame stays readable before the loop")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]
@@ -640,9 +676,18 @@ def main():
                 pages.append((slide_html(s, n, N, T), out / (f".{n:02d}-audit.png" if a.audit else f"{n:02d}.png"), False))
                 files.append(out / f"{n:02d}.png")
         meas = asyncio.run(render_html(pages))
+        track = music_track(spec)
+        m_at = float(track[2].get("start", 0)) if track else 0.0
+        if track and track[0].get("credit") and track[0]["license"] in ("by", "by-sa") and track[0]["credit"] not in spec.get("caption", ""):
+            spec["caption"] = spec.get("caption", "").rstrip() + "\n\n" + track[0]["credit"]          # CC BY: the credit travels with the post
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
-                make_clip(s.get("clip") if s["type"] in ("cover", "end") else s, png, f, float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)))
+                src_s = s.get("clip") if s["type"] in ("cover", "end") else s
+                hold = float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT))
+                mus = None
+                if track:
+                    mus = (track[1], m_at, track[2]); m_at += float(src_s.get("to", 8)) - float(src_s.get("from", 0)) + max(0.0, hold)
+                make_clip(src_s, png, f, hold, mus)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:
