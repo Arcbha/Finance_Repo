@@ -1,17 +1,17 @@
 FAIL · reference audit · 37 references · 36 stuck · queue 0 waiting, 0 failed
-✗ ig-De3FtvaIx4u           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DeUeBaQiYEl           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfEBI1SFOQS           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfKFK7RJdjl           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfSrDF-Riau           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfTc6X5qyPJ           color       media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfWHoQrDbSZ           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ ig-DfbUZW6Cw1U           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ x-2110086295242625024    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
-✗ x-2111659324254900224    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ x-2111713640881778688    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ x-2111659324254900224    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ x-2112030785037594624    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ x-sol-launch-1m          auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfKFK7RJdjl           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-De3FtvaIx4u           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DeUeBaQiYEl           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfSrDF-Riau           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfbUZW6Cw1U           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfWHoQrDbSZ           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfEBI1SFOQS           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
+✗ ig-DfTc6X5qyPJ           color       media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-DfQL7QTzb23           color       media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-Dcs-MiOpO2V           motion      media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✗ ig-DUkha9OjG4K           motion      media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
@@ -35,4 +35,4 @@ FAIL · reference audit · 37 references · 36 stuck · queue 0 waiting, 0 faile
 ✗ ig-DevFnZxlCQO           script      media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"
 ✓ ig-DfKaOBqjUr4           auto        learned · in CAROUSEL.md
 ✗ x-2121312707588583455    auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"; not studied; not learned by any store; not named anywhere the agents read
-✗ ig-Df2MObBNaak           auto        not studied; not learned by any store; not named anywhere the agents read
+✗ ig-Df2MObBNaak           auto        media is an LFS pointer here: git lfs pull -I "references/inbox/*,references/inbox/*/*,references/cards/*/clip.mp4"; not studied; not learned by any store; not named anywhere the agents read
