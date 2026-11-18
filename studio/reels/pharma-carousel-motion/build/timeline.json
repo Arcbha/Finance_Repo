@@ -1,0 +1,311 @@
+{
+ "slug": "pharma-carousel-motion",
+ "duration": 14.0,
+ "voiceEnd": 13.4,
+ "timingsSource": "silent",
+ "brand": {
+  "wordmark": [
+   "Rupee",
+   "Mechanics"
+  ],
+  "tagline": "Capital markets, in under a minute.",
+  "follow": "Follow",
+  "following": "Following ✓"
+ },
+ "theme": {
+  "name": "noir",
+  "label": "graphite black, white ink, acid lime",
+  "dark": true,
+  "canvas": [
+   "#1b1c21",
+   "#101114",
+   "#08090a"
+  ],
+  "ink": "#f3f3ef",
+  "inkRGB": "243,243,239",
+  "sub": "#8e919b",
+  "shadowRGB": "0,0,0",
+  "accent": "#c4f135",
+  "accentRGB": "196,241,53",
+  "accentHi": "#e2ff8c",
+  "onAccent": "#0c0d0f",
+  "surf0": "#202127",
+  "surf1": "#17181c",
+  "track": "#30323a",
+  "chip": "#24262c",
+  "line": "#2c2e35",
+  "gain": "#3fd98a",
+  "gainRGB": "63,217,138",
+  "gainHi": "#9af0c2",
+  "loss": "#ff5247",
+  "lossRGB": "255,82,71",
+  "lossHi": "#ff9a92",
+  "field": [
+   "#8fc111",
+   "#c4f135",
+   "#e6ff9e"
+  ],
+  "fieldGlow": "#f6ffd8",
+  "fieldDeep": "#5f8a00",
+  "onField": "#0c0d0f",
+  "onFieldRGB": "12,13,15",
+  "cells": "20,30,0",
+  "cellsBg": [
+   "#c4f135",
+   "#86b40f",
+   "#36500a"
+  ],
+  "capGlow": "8,9,10",
+  "capField": [
+   "#0c0d0f",
+   "#2f4a00",
+   "#8c1a10",
+   "#0d5a32"
+  ],
+  "capDark": [
+   "#ffffff",
+   "#e2ff8c",
+   "#ff9a92",
+   "#9af0c2"
+  ],
+  "accentText": "#c4f135",
+  "capLight": [
+   "#f3f3ef",
+   "#c4f135",
+   "#ff5247",
+   "#3fd98a"
+  ],
+  "capMarker": false,
+  "fieldCapMode": "blue",
+  "endField": "canvas"
+ },
+ "captionStyle": "plain",
+ "figureKeys": false,
+ "ghosts": [],
+ "moves": [],
+ "broll": [],
+ "localShots": [
+  "ChuckDial",
+  "FizzGlasses",
+  "PlinkoBoard"
+ ],
+ "localFiles": [
+  "ChuckDial",
+  "FizzGlasses",
+  "PlinkoBoard"
+ ],
+ "libs": [
+  "three"
+ ],
+ "preload": {},
+ "background": null,
+ "novelty": [
+  {
+   "id": "lathe-chuck-pill-dial",
+   "kind": "shot",
+   "what": "a steel three-jaw lathe chuck grips a round pill dial (6 of 10 tablets saffron), squeezes it out of round, one tablet cracks, then the lathe turns"
+  },
+  {
+   "id": "fizz-glass-margin-bars",
+   "kind": "shot",
+   "what": "five glasses of fizzing water as a bar chart: liquid level = this year's margin, a saffron ring = last year's"
+  },
+  {
+   "id": "plinko-arcade-funnel",
+   "kind": "shot",
+   "what": "a neon arcade pin-board: one chute, then ten, pour pill-balls that funnel into three cups beside a dot-matrix price display"
+  }
+ ],
+ "signature": null,
+ "camera": "v2",
+ "shots": [
+  {
+   "type": "ChuckDial",
+   "in": null,
+   "props": {
+    "kicker": [
+     "India makes",
+     "of America's generic pills"
+    ],
+    "share": {
+     "value": 61,
+     "unit": "%",
+     "display": "61%",
+     "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)",
+     "sources": [
+      "editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)",
+      "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
+     ]
+    },
+    "head": [
+     "Three US buyers",
+     "are",
+     "India's drugmakers."
+    ],
+    "stake": "squeezing"
+   },
+   "at": {
+    "in": 0.0,
+    "jaws": 1.25,
+    "contact": 2.7,
+    "crack": 3.3,
+    "spin": 3.7
+   }
+  },
+  {
+   "type": "FizzGlasses",
+   "in": null,
+   "props": {
+    "kicker": "Operating margin, Jul–Sep 2025 vs 2026",
+    "hero": "4 of 5",
+    "head": [
+     "big drugmakers",
+     "lost margin."
+    ],
+    "accent": "lost",
+    "ringLabel": "2025",
+    "last": "Not because America buys fewer pills.",
+    "glasses": [
+     {
+      "name": "Zydus",
+      "fig": {
+       "value": 24.0,
+       "prev": 32.9,
+       "unit": "% Ebitda margin",
+       "basis": "Jul-Sep 2026 vs Jul-Sep 2025",
+       "sources": [
+        "multibagg.ai Zydus Q2 FY27: margin 24.0% vs 32.9%",
+        "compoundingai.in Zydus Q2 FY27 results analysis: ~24.3% from the P&L"
+       ],
+       "change": -27.0517,
+       "pts": -8.9
+      }
+     },
+     {
+      "name": "Lupin",
+      "fig": {
+       "value": 25.1,
+       "prev": 31.3,
+       "unit": "% Ebitda margin (ex forex & other income)",
+       "basis": "Jul-Sep 2026 vs 2025, company basis",
+       "sources": [
+        "kotakneo.com Lupin Q2 FY27: 25.1% from 31.3% (ex forex, other income)",
+        "multibagg.ai Lupin Q2 FY27 margin decline (company presentation)"
+       ],
+       "change": -19.8083,
+       "pts": -6.2
+      }
+     },
+     {
+      "name": "Dr Reddy's",
+      "fig": {
+       "value": 20.6,
+       "prev": 26.7,
+       "unit": "% Ebitda margin",
+       "basis": "Jul-Sep 2026 vs 2025",
+       "sources": [
+        "sahi.com: Dr Reddy's Q2 margins at 20.6%, from 26.7%",
+        "editor's screenshot chart 'Ebitda margins have fallen at four of India's five large drugmakers'"
+       ],
+       "change": -22.8464,
+       "pts": -6.1
+      }
+     },
+     {
+      "name": "Cipla",
+      "fig": {
+       "value": 18.7,
+       "prev": 25.0,
+       "unit": "% Ebitda margin",
+       "basis": "Jul-Sep 2026 vs 2025",
+       "sources": [
+        "investywise.com Cipla Q2 FY27 investor presentation: EBITDA margin 18.7%",
+        "theweek.in 2026-10-27: margin contracted to 18.7% from 25%"
+       ],
+       "change": -25.2,
+       "pts": -6.3
+      }
+     },
+     {
+      "name": "Aurobindo",
+      "fig": {
+       "value": 21.0,
+       "prev": 20.3,
+       "unit": "% Ebitda margin",
+       "basis": "Jul-Sep 2026 vs 2025 (+75 bps)",
+       "sources": [
+        "multibagg.ai Aurobindo Q2 FY27: EBITDA margin 21.0%, up 75 bps YoY",
+        "compoundingai.in Aurobindo Q2 FY27 results analysis: 21.00%"
+       ],
+       "change": 3.4483,
+       "pts": 0.7
+      }
+     }
+    ]
+   },
+   "at": {
+    "in": 5.2,
+    "pour": 5.55,
+    "last": 6.4
+   }
+  },
+  {
+   "type": "PlinkoBoard",
+   "in": null,
+   "props": {
+    "kicker": "Who's buying",
+    "head": [
+     "Hundreds of sellers.",
+     "Three buyers."
+    ],
+    "accent": "Three",
+    "meterTag": "Price vs the brand",
+    "rowA": "1 maker",
+    "rowB": "10+ makers",
+    "priceA": {
+     "value": 85,
+     "unit": "% of brand price",
+     "display": "75–85%",
+     "basis": "generic price as share of brand price with one generic maker",
+     "sources": [
+      "editor's screenshot 2026-11-18: 75-85% of the brand price with one manufacturer, per a US health department study",
+      "Applied Health Economics and Health Policy (2021, s40258-021-00705-w): price falls to 87% of brand with one generic competitor"
+     ]
+    },
+    "priceB": {
+     "value": 30,
+     "unit": "% of brand price",
+     "display": "20–30%",
+     "basis": "generic price as share of brand price with ten or more makers",
+     "sources": [
+      "editor's screenshot 2026-11-18: 20-30% with ten or more",
+      "aspe.hhs.gov Medicare Part D generic competition (2021): prices ~80% below the pre-generic brand price in markets of 10+ competitors; AHEHP 2021: 21% with ten or more"
+     ]
+    },
+    "buyers": {
+     "value": 80,
+     "unit": "%",
+     "display": "about 80%",
+     "basis": "three buying groups' share of US retail generic purchases (Drug Channels Institute, 2023 report as cited)",
+     "sources": [
+      "editor's screenshot 2026-11-18: 'three buying groups accounted for nearly 80% of US retail generic purchases, according to a 2023 report by Drug Channels Institute'",
+      "drugchannels.net 2017-04 'Cardinal Health's unhappy profit': three groups > three-quarters of US generic purchases from manufacturers (2016)"
+     ]
+    },
+    "sub": "Three groups buy {buyers} of America's generic pills.",
+    "rehook": [
+     "That's the slow squeeze.",
+     "The fast one takes one quarter."
+    ]
+   },
+   "at": {
+    "in": 7.4,
+    "one": 8.2,
+    "flood": 10.0,
+    "sub": 11.6,
+    "rehook": 12.5
+   }
+  }
+ ],
+ "captions": []
+}

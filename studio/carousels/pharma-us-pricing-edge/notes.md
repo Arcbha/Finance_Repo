@@ -14,7 +14,17 @@ BODY 3 — insight: the way out is drugs that are hard to copy; Cipla's next 45�
 CLOSING: Making the most pills was India's edge. Making the hard ones is the next.
 CTA: Send this to the friend whose fund is heavy on pharma.
 
-## Facts (source 1 = editor screenshots; source 2 = TODO before build)
+## Facts
+Slides 1–3 figures now have two sources each in `studio/reels/pharma-carousel-motion/prices.json` (compile refuses fewer). Rows below still marked TODO are for slides 4–7.
+
+| figure | value | primary / second source |
+|---|---|---|
+| India's share of US dispensed generic tablets/capsules | 61% | screenshot · prosperousamerica.org (~61% of US dispensed solid oral generics) |
+| 3 buying groups | ~80% | screenshot (DCI 2023) · drugchannels.net 2017 (> three-quarters, 2016) |
+| Price with 1 / 10+ makers | 75–85% / 20–30% | screenshot (HHS) · AHEHP 2021 (87% / 21%), ASPE 2021 (~80% below brand at 10+) |
+| Margins Jul–Sep 2026 (was) | Zydus 24 (32.9) · Lupin 25.1 (31.3) · Dr Reddy's 20.6 (26.7) · Cipla 18.7 (25) · Aurobindo 21 (20.3) | multibagg / compoundingai / kotakneo / sahi / investywise / theweek (see prices.json) |
+
+## Facts still to check (slides 4–7)
 | figure | value | primary / second source |
 |---|---|---|
 | India's share of US generic tablets/capsules dispensed, 2024 | 61% of 187bn+ | TODO (IQVIA / study cited) |

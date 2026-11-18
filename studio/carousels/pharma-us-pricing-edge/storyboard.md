@@ -1,47 +1,45 @@
-# Indian pharma's US squeeze: "Three buyers, one cliff": carousel storyboard (v1, plan)
+# Indian pharma's US squeeze: "Three buyers, one cliff": carousel storyboard (v2)
 
 **Format:** Instagram carousel · 4:5 (1080×1350) · 7 slides · **4 video + 3 stills** · ≈ 40 s if every slide is watched · silent-first.
-**Status:** storyboard only, nothing built. Facts are single-source (the editor's screenshots) until the storyteller adds a second source to `notes.md`.
+**Status:** slides 1–3 BUILT (preview, `out/01.mp4`, `02.png`, `03.mp4`, 2160×2700 ultra HD); slides 4–7 to build. Motion source `studio/reels/pharma-carousel-motion` (scale 2).
+**v2 (editor 2026-11-18):** slide 7 ends with the brand + "Capital markets, in under a minute." + Follow · meme = Jethalal · attractive palette · ultra HD · no continuation of one visual language: every slide is its own world, saffron (= India) is the only thread.
 **Fonts:** Satoshi (body) + **Bricolage Grotesque** (headline + figures, has ₹): ink-trap shapes read like a printed drug label.
+**Palettes (one world per slide):** 1 midnight teal + brushed steel + saffron glow · 2 lilac-to-peach studio sweep, mint fizz, coral · 3 violet-black arcade, magenta pegs, cyan rails, lime dot-matrix · 4 clean spreadsheet white + green/red cells · 5 navy blueprint + white line · 6 the meme's own photo · 7 back to teal steel (the loop).
 **The thread:** saffron = India on every slide (the 6 lit pills · the 2025 tablet tops · India's balls on the board · the Revlimid row · the blueprint's ink · the close). Cold steel grey = the buyers.
 **Sector story:** no single listed company, so the data slide is margins, not a price chart. If you want a price slide, swap slide 2 for a one-year Nifty Pharma line.
 
 ## Slot plan (golden visual matrix)
 | # | Slot · look · ground | Kind | Rulebook | One-line idea |
 |---|---|---|---|---|
-| 1 | signature · `chuck-blister-3d` · dark | video | HOOK | Three steel jaws close on a blister strip where 6 of 10 pills glow saffron. |
-| 2 | data · `effervescent-glass` · light | still | LOCK-IN (contrast) | Five glasses, five fizzing tablets: margins melted at 4 of 5 big drugmakers. |
+| 1 | signature · `chuck-dial-3d-teal` · dark | video | HOOK | Three steel jaws close on a blister strip where 6 of 10 pills glow saffron. |
+| 2 | data · `fizz-glass-studio-light` · light | still | LOCK-IN (contrast) | Five glasses of fizzing water: the liquid level is this year's margin, a saffron ring last year's. 4 of 5 fell. |
 | 3 | **WILD** · `plinko-arcade-neon` · dark | video | BODY 1 → REHOOK 1 | Hundreds of pill-balls bounce down a board and fall into just 3 cups. |
 | 4 | explainer · `spreadsheet` (film style, wildcard) · light | video | BODY 2 | Dr Reddy's US sheet shows −29%. Unhide one column, Revlimid, and the answer flips. |
 | 5 | proof · `inhaler-blueprint` · navy | still | BODY 3 → REHOOK 2 | A blueprint of an inhaler: the drugs that are hard to copy. |
-| 6 | meme · `meme` · photo | still | the recap before the close | Deewar: "Mere paas 61% hai…" / "Mere paas 80% kharidari hai." |
-| 7 | signature-return · `chuck-blister-3d` · dark · **end card** | video | CLOSING + CTA | The jaws come back for an inhaler. They can't grip it. |
+| 6 | meme · `meme` · photo | still | the recap before the close | Jethalal shock: "Indian pharma when the US buyer says: same pill, half the price" |
+| 7 | signature-return · `chuck-dial-3d-teal` · dark · **end card** | video | CLOSING + CTA + FOLLOW | The jaws come back for an inhaler. They can't grip it. Then Rupee Mechanics · Capital markets, in under a minute · Follow. |
 
 **Pattern interruption:** every swipe flips the ground: dark 3D → light photo-real still → dark neon arcade → light screen → navy print → bright meme photo → dark 3D (the loop).
 **One lesson, one look:** the slow squeeze lives on slide 3 only, the fast cliff on slide 4 only.
 
 ## Slides
 
-### 1 · HOOK · signature · video (5.0 s + 3 s hold)
-- **Visual:** macro of a 10-pill blister strip on black. Pills light one by one, 6 saffron, 4 grey. At 1.6 s three steel lathe jaws slide in from 3 sides and close; the foil crinkles; one saffron pill cracks at 3.2 s (the one impact). Pull back for the hold: strip pinched in the chuck.
-- **Kicker (0.3 s):** India makes 61% of America's generic pills
-- **Title (0.6–1.2 s, ≤ 9 words):** Three US buyers are *squeezing* India's drugmakers.
-- Signature concepts weighed: (a) **pills in a three-jaw chuck** ← kept: the hook sentence, made physical · (b) a price tag sliding from 85% to 25% down a pill bottle · (c) a capsule rolling down a falling price chart (too close to every chart reel).
+### 1 · HOOK · signature · video (5.2 s + 3 s hold) · BUILT (`ChuckDial`)
+- **Visual:** a steel three-jaw lathe chuck, face-on, midnight teal light with a cyan rim. In its face, a round pill dial: 10 tablets in clear blisters, 6 light up saffron one by one (0.2–1.0 s). The three jaws (two upper diagonals + bottom) slide in at 1.25 s, grip at 2.7 s, squeeze the dial out of round; the saffron tablet at the bottom jaw cracks at 3.3 s (powder puff, flash: the one impact). From 3.7 s the lathe turns slowly, gripping. Dust drifts in the rim light.
+- **Kicker:** India makes **61%** of America's generic pills
+- **Title (8 words):** Three US buyers / are *squeezing* / India's drugmakers. ("squeezing" is itself squeezed when the jaws grip, and fills saffron on the crack.)
 
-### 2 · LOCK-IN (contrast) · data · still
-- **Visual:** five clear glasses on a white lab bench, each with a tablet fizzing. A faint saffron ring marks where each tablet stood in 2025; the tablet now sits lower. Aurobindo's glass is the odd one: its tablet stands a little *taller* (named in the note).
-- **Heading:** Margins fell at *4 of 5* big drugmakers.
-- **Hero:** 4 of 5
-- **Labels on each glass (Jul–Sep, 2025 → 2026):** Zydus 32.9 → 24 · Lupin 31.3 → 25.1 · Dr Reddy's 26.7 → 20.6 · Cipla 25 → 18.7 · Aurobindo 20.3 → 21
+### 2 · LOCK-IN (contrast) · data · still · BUILT (`FizzGlasses`, frame 7.3)
+- **Visual:** five tall glasses on a lilac-to-peach studio sweep. Each holds fizzing mint water; the level is the company's operating margin (Jul–Sep 2026). A saffron ring marks where it stood a year earlier ("2025"). Four sit below their ring; Aurobindo's sits just above.
+- **Kicker:** Operating margin, Jul–Sep 2025 vs 2026 · **Hero:** 4 of 5 · **Heading:** big drugmakers / *lost* margin.
+- **Labels:** Zydus 24% (was 32.9%) · Lupin 25.1% (was 31.3%) · Dr Reddy's 20.6% (was 26.7%) · Cipla 18.7% (was 25%) · Aurobindo 21% (was 20.3%, green)
 - **Last line:** Not because America buys fewer pills.
-- Data medium: `data:effervescent-tablet` (new; syrup rests).
 
-### 3 · BODY 1 · WILD · video (6.0 s + 3 s hold)
-- **Visual:** a neon pachinko/plinko board on black. Hundreds of small pill-balls (India saffron, others grey) drop through the pegs. At the bottom: only **3 cups**, steel, unlabelled. Almost every ball lands in them. A big LED price meter beside the board starts at "80% of brand price" and ticks down each time a new colour of ball joins, ending at "25%".
-- **Heading:** Hundreds of sellers. *Three* buyers.
-- **Subtitle (word by word):** Three groups buy about 80% of America's generic pills. One maker gets up to 85% of the brand price. Ten makers get 20–30%.
-- **Last line (REHOOK 1):** That's the slow squeeze. The fast one takes one quarter.
-- Wild fusions weighed: (a) **plinko × arcade neon** ← kept: it *is* the mechanism (many sellers funnel into 3 buyers; more balls, lower price) · (b) thermal pharmacy receipt under UV light (prices revealed). Registers `plinko-arcade-neon` in wild-looks.json.
+### 3 · BODY 1 · WILD · video (6.6 s + 3 s hold) · BUILT (`PlinkoBoard`, look `plinko-arcade-neon`)
+- **Visual:** a neon arcade pin-board on violet black, synthwave grid behind. One chute opens (one maker): saffron pill-balls bounce down; the dot-matrix display reads *1 maker: 75–85%* of the brand's price. At 2.6 s all ten chutes open, ~150 balls flood the pegs (each peg flashes when struck) and almost all land in just three cyan cups; the display's big readout lands: *10+ makers: 20–30%*, the first row dims. 61% of the balls are saffron (India).
+- **Kicker:** Who's buying · **Heading:** Hundreds of sellers. / *Three* buyers.
+- **Subtitle (word by word):** Three groups buy **about 80%** of America's generic pills.
+- **REHOOK 1:** That's the slow squeeze. / The fast one takes one quarter.
 
 ### 4 · BODY 2 · explainer · video (6.0 s + 3 s hold)
 - **Film style:** Spreadsheet Film (`film_style.py` wildcard: "unhide a column and the answer flips").
@@ -59,13 +57,15 @@
 - **Last line (REHOOK 2):** The catch: these take years and cost more.
 
 ### 6 · meme · still (read ≈ 3.5 s)
-- Recommended: **Deewar, "Mere paas maa hai"** (new format, see meme ideas). The whole story in one exchange; nothing new after it.
-- **Line under the picture:** That's why a 61% share still means taking their price.
+- **Jethalal shock** (`studio/memes/jethalal-shock`, caption-bar, meme text in capitals): "INDIAN PHARMA WHEN THE US BUYER SAYS: SAME PILL, HALF THE PRICE"
+- **Line under the picture:** Making more pills won't fix that.
+- Needs the template still in `studio/memes/jethalal-shock/template.jpg`.
 
-### 7 · CLOSING + CTA · signature-return · end card · video (5.0 s + 4 s hold)
-- **Visual:** the same chuck, same black. The jaws close again, this time on a saffron inhaler. Its shape doesn't fit: the jaws slip and stop short. Hold.
+### 7 · CLOSING + CTA + FOLLOW · signature-return · end card · video (6.0 s + 4 s hold)
+- **Visual:** the same chuck, same teal. The jaws close again, this time on a saffron inhaler. Its shape doesn't fit: the jaws slip and stop short. Then the chuck dims and the brand lockup lands.
 - **Closing (one sentence a line):** Making the most pills was India's edge. / Making the hard ones is the next.
 - **CTA pill:** Send this to the friend whose fund is heavy on pharma.
+- **Sign-off (held to the end):** **Rupee Mechanics** wordmark · "Capital markets, in under a minute." · a **Follow** button that ticks to "Following ✓" (engine/brand.json).
 
 ## Meme ideas (one goes on slide 6; meme text always in capitals)
 | # | Format | In library? | Words | Fits |

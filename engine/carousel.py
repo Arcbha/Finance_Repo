@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 W, H = 1080, 1350
+SCALE = [1]                      # carousel.json "scale": 2 → slides written at 2160×2700 (ultra HD; layout stays in 1080×1350 px)
 MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
 TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme"}
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
@@ -382,7 +383,7 @@ async def render_html(pages, measure=True):
     out = []
     async with async_playwright() as p:
         b = await launch(p)
-        pg = await b.new_page(viewport={"width": W, "height": H})
+        pg = await b.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE[0])
         for doc, png, transparent in pages:
             tmp = png.with_suffix(".html")
             tmp.write_text(doc)
@@ -408,9 +409,34 @@ def clip_source(src):
     raise SpecError(f"clip: no video for '{src}' (a studio reel slug with a render, or a repo-relative .mp4)")
 
 
+def is_frame(s):
+    """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
+    one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
+    return s["type"] == "clip" and s.get("frame") is not None
+
+
 def is_video(s):
     """a `clip` slide, or a `cover` with a `clip` {src, from, to, y} (a moving cover whose copy is burnt into the shot)"""
-    return s["type"] == "clip" or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
+    return (s["type"] == "clip" and not is_frame(s)) or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
+
+
+def make_frame(s, overlay_png, out_png):
+    from PIL import Image
+    t, y, S = float(s["frame"]), float(s.get("y", 0.5)), SCALE[0]
+    still = ROOT / "studio/reels" / s["src"] / "build/stills" / f"s_{t:05.2f}.png"
+    if still.exists():
+        im = Image.open(still).convert("RGB")
+    else:
+        tmp = out_png.with_suffix(".frame.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t}", "-i", str(clip_source(s["src"])), "-frames:v", "1", str(tmp)], check=True)
+        im = Image.open(tmp).convert("RGB"); tmp.unlink()
+    w, h = W * S, H * S
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    top = round((im.height - h) * y)
+    im = im.crop((0, top, w, top + h))
+    ov = Image.open(overlay_png).convert("RGBA").resize((w, h), Image.LANCZOS)
+    im.paste(ov, (0, 0), ov)
+    im.save(out_png, optimize=True)
 
 
 HOLD_DEFAULT = 3.0   # editor 2026-11-18: Instagram loops video slides and the most information is at the end, so every video slide
@@ -442,7 +468,8 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         raise SpecError(f"clip: window {a}–{z}s — 2 to 60 s")
     y = s.get("y", 0.5)          # where the 4:5 window sits on a 9:16 source (0 = top, 1 = bottom)
     pad = f",tpad=stop_mode=clone:stop_duration={hold:.2f}" if hold > 0 else ""
-    vf = (f"[0:v]scale={W}:-2:flags=lanczos,crop={W}:{H}:0:'(ih-{H})*{y}',setsar=1[v];[v][1:v]overlay=0:0:format=auto{pad},format=yuv420p[o]")
+    w, h = W * SCALE[0], H * SCALE[0]
+    vf = (f"[0:v]scale={w}:-2:flags=lanczos,crop={w}:{h}:0:'(ih-{h})*{y}',setsar=1[v];[1:v]scale={w}:{h}[ov];[v][ov]overlay=0:0:format=auto{pad},format=yuv420p[o]")
     dur = (z - a) + max(0.0, hold)
     ins, amap = [], ["-map", "0:a?"]
     if music:
@@ -453,7 +480,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
                f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
         amap = ["-map", "[a]"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
-                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18" if SCALE[0] == 1 else "14", "-preset", "medium" if SCALE[0] == 1 else "slow",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
@@ -470,6 +497,7 @@ def contact(out_dir, files, dest):
             frame = f.with_suffix(".jpg")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(f), "-frames:v", "1", str(frame)], check=True)
             im = Image.open(frame).convert("RGB"); frame.unlink()
+            im = im.resize((W, H))
             ImageDraw.Draw(im).rounded_rectangle((W - 230, H - 120, W - 60, H - 60), 14, fill=(10, 92, 255))
             ImageDraw.Draw(im).text((W - 205, H - 108), "VIDEO", fill="white", font_size=34)
         sheet.paste(im.resize((tw, th)), (g + k * (tw + g), g))
@@ -713,6 +741,7 @@ def main():
         d, spec, slides, theme = load(a.slug)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
+        SCALE[0] = max(1, min(3, int(spec.get("scale", 1))))
         T = THEMES[theme]
         out = d / "out"
         if not a.audit and out.exists():
@@ -721,7 +750,10 @@ def main():
         N = len(slides)
         pages, files = [], []
         for n, s in enumerate(slides, 1):
-            if is_video(s):
+            if is_frame(s):
+                pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
+                files.append(out / f"{n:02d}.png")
+            elif is_video(s):
                 pages.append((slide_html(s, n, N, T, transparent=True), out / f".{n:02d}-overlay.png", True))
                 files.append(out / f"{n:02d}.mp4")
             else:
@@ -740,6 +772,8 @@ def main():
                 if track:
                     mus = (track[1], m_at, track[2]); m_at += float(src_s.get("to", 8)) - float(src_s.get("from", 0)) + max(0.0, hold)
                 make_clip(src_s, png, f, hold, mus)
+            if is_frame(s) and not a.audit:
+                make_frame(s, png, f)
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:
