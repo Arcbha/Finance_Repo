@@ -1,0 +1,49 @@
+{
+ "id": "rm-synth-squeeze",
+ "title": "Squeeze (Rupee Mechanics synthwave)",
+ "creator": "Rupee Mechanics (composed in code, engine/synthwave.py)",
+ "genre": [
+  "synthwave",
+  "retrowave"
+ ],
+ "license": "cc0",
+ "license_version": "1.0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "source": "engine/synthwave.py",
+ "params": {
+  "bpm": 96.0,
+  "key": "A minor",
+  "bars": 24,
+  "seed": 19,
+  "progression": "i–VI–III–VII"
+ },
+ "credit": "",
+ "duration": 63.0,
+ "sections": {
+  "intro": [
+   0,
+   10.0
+  ],
+  "build": [
+   10.0,
+   20.0
+  ],
+  "full": [
+   20.0,
+   40.0
+  ],
+  "lift": [
+   40.0,
+   42.5
+  ],
+  "full2": [
+   42.5,
+   57.5
+  ],
+  "outro": [
+   57.5,
+   63.0
+  ]
+ },
+ "boostable": true
+}

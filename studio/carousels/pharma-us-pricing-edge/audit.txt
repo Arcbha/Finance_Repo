@@ -1,5 +1,5 @@
 PASS
-carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-19 11:01 UTC
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-19 11:06 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
@@ -25,7 +25,7 @@ carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-19 11:01 UT
 ✓ Cover test · 5/5 · product-hero poster (ref ig-DfTr86vkwrr anatomy) · focal: one oversized glossy 'Made in India' capsule, cut diagonally by the frame, pinched at the waist · tension: squeezed · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · wild · explainer · proof · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
-✓ Music licence · Night · Kosmorider · BY 4.0 · credit in caption · want CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY
+✓ Music licence · Squeeze (Rupee Mechanics synthwave) · Rupee Mechanics (composed in code, engine/synthwave.py) · CC0 1.0 · want CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
