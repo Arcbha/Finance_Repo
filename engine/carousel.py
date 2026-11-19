@@ -483,7 +483,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
                f"loudnorm=I={lufs}:TP=-1:LRA=11,volume={gain}dB,aresample=44100[a]")
         amap = ["-map", "[a]"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
-                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", "-crf", "18" if SCALE[0] == 1 else "12", "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",
+                        "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", *(["-crf", "18"] if SCALE[0] == 1 else ["-crf", "16", "-maxrate", "6M", "-bufsize", "12M"]), "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",   # ≤ 6 Mbps: Instagram re-encodes anyway; big files stall the phone share sheet (2026-11-19)
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
@@ -719,13 +719,14 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
-    over, heavy, multi, low, outside = [], [], [], [], []
+    over, heavy, multi, low, outside, counts = [], [], [], [], [], []
     for i, (s, m) in enumerate(zip(slides, meas), 1):
         n_words = sum(words(x["text"]) for x in m if not re.fullmatch(r"\d\d / \d\d", x["text"]) and x["text"] not in
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
         if i - 1 in SHOT_TXT:
             n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
         cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:
             heavy.append(f"{i}:{n_words}>{cap}")
         for k in ("title", "label", "text", "line"):
@@ -747,7 +748,8 @@ def audit(slug, d, spec, slides, theme, meas):
                 if r_ < need:
                     low.append(f"{i} “{x['text'][:18]}” {r_:.1f}:1")
                     break
-    check("Words per slide", not heavy, ", ".join(heavy) or f"all ≤ {LIMITS['slide_words']}", f"≤ {LIMITS['slide_words']} a slide, headings ≤ {LIMITS['heading_words']}")
+    check("Words per slide", not heavy, (", ".join(heavy) + " · ") * bool(heavy) + "words/limit per slide " + " ".join(counts),
+          f"≤ {LIMITS['slide_words']} a slide (≤ {LIMITS['explain_words']} on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ {LIMITS['heading_words']}")
     check("One hero per slide", not multi, ", ".join(multi) or "ok", "≤ 1 hero figure")
     check("Text fits its box", not over, "; ".join(over) or "no overflow", "no clipped text")
     check("Safe area", not outside, "; ".join(outside) or f"all inside {MARGIN} px margins", f"text inside {MARGIN} px sides")
@@ -910,6 +912,22 @@ def audit(slug, d, spec, slides, theme, meas):
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
     check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
           "explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)")
+    # shareable: every video slide carries an audio stream and the post stays light (2026-11-19: "Post to Instagram is failing" — soundless
+    # 7–11 Mbps slides, 42 MB in all; Instagram's Android importer rejects soundless video shares and big payloads stall the share sheet)
+    sh_bad, total = [], 0
+    for i, s in enumerate(slides, 1):
+        f = d / "out" / (f"{i:02d}.mp4" if is_video(s) else f"{i:02d}.png")
+        if not f.exists():
+            continue
+        total += f.stat().st_size
+        if f.suffix == ".mp4":
+            r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(f)], capture_output=True, text=True)
+            if "audio" not in r.stdout:
+                sh_bad.append(f"slide {i} has no audio track")
+    if total > 35 * 1024 * 1024:
+        sh_bad.append(f"post is {total / 1048576:.0f} MB (> 35 MB)")
+    check("Shareable", not sh_bad, "; ".join(sh_bad) or f"every video slide has audio · {total / 1048576:.0f} MB in all",
+          "every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it")
     # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
     # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
     cov, ct = slides[0], spec.get("coverTest") or {}
