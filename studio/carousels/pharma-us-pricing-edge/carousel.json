@@ -19,8 +19,8 @@
  "slides": [
   {
    "type": "cover",
-   "look": "pill-grid-squeeze",
-   "title": "Three US buyers are *squeezing* India's drugmakers.",
+   "look": "pill-product-poster",
+   "title": "India's drugmakers are being *squeezed* by 3 US buyers.",
    "clip": {
     "src": "pharma-carousel-motion",
     "from": 0,
@@ -29,12 +29,12 @@
    },
    "slot": "signature",
    "component": "HOOK",
-   "source": "claude:GridSqueeze (cover concept C, editor 2026-11-18; cover playbook)",
+   "source": "claude:PillPoster (product-hero poster, editor refs 2026-11-19: Red Bull before/after × the lemons palette)",
    "palette": {
-    "ground": "#121113",
-    "accent": "#FF7A1A"
+    "ground": "#12318F",
+    "accent": "#DA3B37"
    },
-   "kicker": "India makes 61 of every 100 generic pills sold in the US.",
+   "kicker": "61% of US generic pills are made in India",
    "cite": "prices.json figures:india_us_generic_share_pct (two sources)"
   },
   {
@@ -212,14 +212,14 @@
   "CTA"
  ],
  "coverTest": {
-  "oneThing": "Three US buyers squeeze the industry that makes 61 of every 100 US generic pills.",
-  "typePx": 132,
-  "contrast": 15.6,
+  "oneThing": "India's drugmakers are being squeezed by three US buyers.",
+  "typePx": 150,
+  "contrast": 11.2,
   "claim": true,
   "gap": "how can three buyers squeeze the maker of most of their pills? (slide 2 starts the answer)",
-  "tension": "squeezing",
-  "focal": "one grid of 100 pills, 61 lit saffron, squashed by three jaws labelled 'US buyer'",
-  "style": "constructivism",
+  "tension": "squeezed",
+  "focal": "one oversized glossy 'Made in India' capsule, cut diagonally by the frame, pinched at the waist",
+  "style": "product-hero poster (ref ig-DfTr86vkwrr anatomy)",
   "score": 5
  }
 }

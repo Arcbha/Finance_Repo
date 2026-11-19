@@ -1,0 +1,279 @@
+{
+ "engine": "ingest v1",
+ "kind": "carousel",
+ "slide_count": 8,
+ "image_count": 8,
+ "video_count": 0,
+ "aspect": "1:1",
+ "width": 1080,
+ "height": 1080,
+ "video_s": 0,
+ "slides": [
+  {
+   "n": 1,
+   "file": "01.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.7
+    },
+    {
+     "hex": "#7a5d5a",
+     "share": 0.21
+    },
+    {
+     "hex": "#fefefc",
+     "share": 0.06
+    },
+    {
+     "hex": "#ffffff",
+     "share": 0.02
+    },
+    {
+     "hex": "#fcfffd",
+     "share": 0.0
+    }
+   ],
+   "luminance": 83.4,
+   "busy_pct": 3.9,
+   "empty_pct": 77.4
+  },
+  {
+   "n": 2,
+   "file": "02.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.37
+    },
+    {
+     "hex": "#9c4c1d",
+     "share": 0.26
+    },
+    {
+     "hex": "#f8f7f6",
+     "share": 0.2
+    },
+    {
+     "hex": "#e6cdab",
+     "share": 0.12
+    },
+    {
+     "hex": "#fefcfe",
+     "share": 0.05
+    }
+   ],
+   "luminance": 79.5,
+   "busy_pct": 7.4,
+   "empty_pct": 58.0
+  },
+  {
+   "n": 3,
+   "file": "03.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.43
+    },
+    {
+     "hex": "#852011",
+     "share": 0.27
+    },
+    {
+     "hex": "#fbfbfa",
+     "share": 0.19
+    },
+    {
+     "hex": "#e9d4af",
+     "share": 0.09
+    },
+    {
+     "hex": "#fdfdfe",
+     "share": 0.02
+    }
+   ],
+   "luminance": 76.7,
+   "busy_pct": 7.7,
+   "empty_pct": 62.2
+  },
+  {
+   "n": 4,
+   "file": "04.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.45
+    },
+    {
+     "hex": "#4b4242",
+     "share": 0.23
+    },
+    {
+     "hex": "#e5e3e2",
+     "share": 0.19
+    },
+    {
+     "hex": "#fcfcfc",
+     "share": 0.12
+    },
+    {
+     "hex": "#fefcfc",
+     "share": 0.0
+    }
+   ],
+   "luminance": 79.1,
+   "busy_pct": 7.6,
+   "empty_pct": 64.8
+  },
+  {
+   "n": 5,
+   "file": "05.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.43
+    },
+    {
+     "hex": "#f2f2f3",
+     "share": 0.21
+    },
+    {
+     "hex": "#666e8a",
+     "share": 0.19
+    },
+    {
+     "hex": "#f9f9fb",
+     "share": 0.17
+    },
+    {
+     "hex": "#fffdfe",
+     "share": 0.0
+    }
+   ],
+   "luminance": 85.0,
+   "busy_pct": 7.5,
+   "empty_pct": 74.0
+  },
+  {
+   "n": 6,
+   "file": "06.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.44
+    },
+    {
+     "hex": "#29315e",
+     "share": 0.23
+    },
+    {
+     "hex": "#f6f6f6",
+     "share": 0.21
+    },
+    {
+     "hex": "#c8cdd6",
+     "share": 0.1
+    },
+    {
+     "hex": "#fafcff",
+     "share": 0.02
+    }
+   ],
+   "luminance": 77.6,
+   "busy_pct": 8.5,
+   "empty_pct": 64.6
+  },
+  {
+   "n": 7,
+   "file": "07.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.41
+    },
+    {
+     "hex": "#384355",
+     "share": 0.29
+    },
+    {
+     "hex": "#f8f7f8",
+     "share": 0.2
+    },
+    {
+     "hex": "#b2bbc5",
+     "share": 0.07
+    },
+    {
+     "hex": "#fffcfd",
+     "share": 0.02
+    }
+   ],
+   "luminance": 75.4,
+   "busy_pct": 8.6,
+   "empty_pct": 60.9
+  },
+  {
+   "n": 8,
+   "file": "08.jpg",
+   "type": "image",
+   "width": 1080,
+   "height": 1080,
+   "aspect": "1:1",
+   "palette": [
+    {
+     "hex": "#fefefe",
+     "share": 0.63
+    },
+    {
+     "hex": "#919191",
+     "share": 0.16
+    },
+    {
+     "hex": "#fefefd",
+     "share": 0.14
+    },
+    {
+     "hex": "#ffffff",
+     "share": 0.05
+    },
+    {
+     "hex": "#fdfefe",
+     "share": 0.01
+    }
+   ],
+   "luminance": 86.1,
+   "busy_pct": 5.1,
+   "empty_pct": 82.1
+  }
+ ],
+ "sha256": "411901dd98a109638ebac397edefe76194dc0efaa93956f61e72920e220c27a1",
+ "measured": "2026-11-19T04:36:33+00:00"
+}
