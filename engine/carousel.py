@@ -288,7 +288,7 @@ def slide_html(s, n, N, T, transparent=False):
     foot_l, foot_r, on_photo, body = "", "", False, ""
     if t == "cover" and s.get("clip"):            # video cover: the copy is burnt into the shot; the overlay is chrome + Swipe →
         on_photo = True
-        foot_r = '<span class="swipe">Swipe →</span>'
+        foot_r = '' if s.get("swipe") is False else '<span class="swipe">Swipe →</span>'   # "swipe": false when the poster carries its own action pill
     elif t == "cover":
         fig = f'<div style="margin-top:56px">{tx("hero m", s["figure"], hero=True)}{tx("tag", s.get("figureLabel"), st("margin-top:18px"))}</div>' if s.get("figure") else ""
         body = f'{kick}{tx("h1", s["title"])}{tx("body sub", s.get("sub"), st("margin-top:34px"))}{fig}'
