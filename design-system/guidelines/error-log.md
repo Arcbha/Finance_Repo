@@ -645,3 +645,11 @@ exact and cheap to render. (4) A schematic object (a line-drawn inhaler) was not
 **Rule:** carousel audit measures each video slide's final frame in the companion reel: "Type ladder" (tag 28 · body 44 · heading 96 ·
 one hero ≥ 118), burnt-in words per slide, "Depth (not flat)" (≤ 55 % flat, cinema ≥ 1.6), "Plain English" (SCRIPT-RULEBOOK §10).
 Objects are shown in real form (3D or photo) and named in a sentence ("this asthma inhaler").
+
+## E-040 · 2026-11-19 · "Post to Instagram" failed in RM Inbox
+**Symptom:** the editor: "Post to insta is failing" on pharma-us-pricing-edge. Balrampur (17 Nov) had shared fine.
+**Cause:** the pharma video slides had no audio stream (no `music` in carousel.json) and, after the 2× supersample encode at CRF 12, ran
+7–11 Mbps (42 MB for the post vs 22 MB). Instagram's Android importer rejects soundless video shares, and a large payload stalls the
+Web Share hand-off.
+**Rule:** every carousel carries open-licensed `music` so each video slide has an audio track; supersampled slides encode at CRF 16 capped
+at 6 Mbps. Audit "Shareable": every video slide has audio and the post is ≤ 35 MB.
