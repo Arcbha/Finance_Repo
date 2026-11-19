@@ -11,7 +11,7 @@
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v4). Silent. Rendered at scale 2 (2160x3840), shipped 1080x1350. Slides: 1 GridSqueeze 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (wild) · 4 SheetCliff 17.0-23.0 · 5 InhalerBlueprint 23.0-25.0 (designed still, frame 24.95) · [6 = the meme still] · 7 ReceiptReturn 25.0-31.0 (receipt + end card). Every slide its own world; saffron = India is the thread. Type: Fraunces (headline + figures) + Satoshi (body).",
+ "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v4). Silent. Rendered at scale 2 (2160x3840), shipped 1080x1350. Slides: 1 PillPoster 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (wild) · 4 SheetCliff 17.0-23.0 · 5 InhalerBlueprint 23.0-25.0 (designed still, frame 24.95) · [6 = the meme still] · 7 ReceiptReturn 25.0-31.0 (receipt + end card). Every slide its own world; saffron = India is the thread. Type: Fraunces (headline + figures) + Satoshi (body).",
  "novelty": [
   {
    "id": "lab-cylinder-laser-hud",
@@ -39,34 +39,37 @@
    "what": "the jaws recoil off an inhaler they can't grip; a till receipt prints the story in four lines; Follow ticks to Following"
   },
   {
-   "id": "pill-grid-squeeze",
+   "id": "pill-product-poster",
    "kind": "shot",
-   "what": "cover: 100 glossy pills in a grid, 61 light saffron (India's share), three cream 'US buyer' jaws squash the grid until the pills jam and a few pop out"
+   "what": "cover as a product-hero poster: one oversized glossy 'Made in India' capsule with condensation, diagonal and cropped off two edges on a navy studio set; its waist pinches on 'squeezing'"
   }
  ],
  "shots": [
   {
-   "type": "GridSqueeze",
+   "type": "PillPoster",
    "props": {
+    "lead": "India's drugmakers are being",
     "head": [
-     "Three US buyers",
-     "India's drugmakers."
+     "Squeezed",
+     "by 3 US",
+     "buyers."
     ],
-    "pre": "are",
-    "stake": "squeezing",
-    "jawLabel": "US buyer",
-    "share": "figures:india_us_generic_share_pct",
-    "shareLabel": [
-     "India makes",
-     "of every 100 generic pills sold in the US."
+    "print": [
+     "Made in",
+     "India"
+    ],
+    "sub": "They make most of America's generic pills. Three buying groups decide what they pay.",
+    "cta": "Swipe to see how →",
+    "badge": [
+     "61%",
+     "of US generic pills are made in India"
     ]
    },
    "anchors": {
     "in": "t:0",
-    "fill": "t:0.55",
-    "jaws": "t:2.0",
-    "contact": "t:2.9",
-    "crush": "t:3.55"
+    "type": "t:0.45",
+    "badge": "t:1.7",
+    "squeeze": "t:2.6"
    }
   },
   {

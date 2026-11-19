@@ -85,9 +85,9 @@
  "moves": [],
  "broll": [],
  "localShots": [
-  "GridSqueeze",
   "InhalerBlueprint",
   "LabCylinders",
+  "PillPoster",
   "PlinkoBoard",
   "ReceiptReturn",
   "SheetCliff"
@@ -96,6 +96,7 @@
   "GridSqueeze",
   "InhalerBlueprint",
   "LabCylinders",
+  "PillPoster",
   "PlinkoBoard",
   "ReceiptReturn",
   "SheetCliff",
@@ -133,46 +134,40 @@
    "what": "the jaws recoil off an inhaler they can't grip; a till receipt prints the story in four lines; Follow ticks to Following"
   },
   {
-   "id": "pill-grid-squeeze",
+   "id": "pill-product-poster",
    "kind": "shot",
-   "what": "cover: 100 glossy pills in a grid, 61 light saffron (India's share), three cream 'US buyer' jaws squash the grid until the pills jam and a few pop out"
+   "what": "cover as a product-hero poster: one oversized glossy 'Made in India' capsule with condensation, diagonal and cropped off two edges on a navy studio set; its waist pinches on 'squeezing'"
   }
  ],
  "signature": null,
  "camera": "v2",
  "shots": [
   {
-   "type": "GridSqueeze",
+   "type": "PillPoster",
    "in": null,
    "props": {
+    "lead": "India's drugmakers are being",
     "head": [
-     "Three US buyers",
-     "India's drugmakers."
+     "Squeezed",
+     "by 3 US",
+     "buyers."
     ],
-    "pre": "are",
-    "stake": "squeezing",
-    "jawLabel": "US buyer",
-    "share": {
-     "value": 61,
-     "unit": "%",
-     "display": "61%",
-     "basis": "India's share of generic tablets and capsules dispensed in US pharmacies, 2024 (solid oral)",
-     "sources": [
-      "editor's screenshot 2026-11-18 (newspaper 'Plain Facts' page, chart 'Most generic pills sold in the US are made in India'; never named on screen)",
-      "prosperousamerica.org 'The Hollowing Out of America's Medicine Cabinet': India ~61% of total US dispensed solid oral generic consumption"
-     ]
-    },
-    "shareLabel": [
-     "India makes",
-     "of every 100 generic pills sold in the US."
+    "print": [
+     "Made in",
+     "India"
+    ],
+    "sub": "They make most of America's generic pills. Three buying groups decide what they pay.",
+    "cta": "Swipe to see how →",
+    "badge": [
+     "61%",
+     "of US generic pills are made in India"
     ]
    },
    "at": {
     "in": 0.0,
-    "fill": 0.55,
-    "jaws": 2.0,
-    "contact": 2.9,
-    "crush": 3.55
+    "type": 0.45,
+    "badge": 1.7,
+    "squeeze": 2.6
    }
   },
   {

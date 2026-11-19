@@ -49,3 +49,16 @@ Reposting with a better cover is always allowed.
               "focal": "the chuck gripping the pill dial", "style": "constructivism", "score": 5}
 ```
 Slide-level: the second-last slide has `"cta": "…"`; the last slide has `"receipt": true`.
+
+## 6. Poster anatomy (learned from the editor's reference ig-DfTr86vkwrr, "How to fix a boring design", 2026-11-19)
+The "after" frames share one anatomy. Learn it; never copy a layout.
+- **One dominant headline**: 2–3 lines at the hero size, heaviest weight, tight leading (≈ .9), one face. A small lead-in line above it
+  (body size, bold) may carry the subject so the headline can be the tension ("India's drugmakers are being / *Squeezed* …").
+- **Supporting copy clearly smaller** (body size), grouped tight under the headline; then a gap; then the action.
+- **The key number on a sticker badge** (a circle or burst, rotated a few degrees, in the accent colour) touching the hero object:
+  the one thing the eye finds second.
+- **One action pill** (cream/white, an arrow): "Swipe to see how →". Small, but obviously tappable-looking.
+- **Colour**: one saturated ground (lit as a gradient, never flat) + one accent that pops off it + the type colour. No mid-tones.
+- **Hero image**: oversized, close-cropped by two frame edges, on a diagonal, lit like a product shot; type and image sit in clear
+  zones (type left/top, object right/bottom) and may touch, never fight.
+- Group → gap → group: headline group, the badge on the object, the action. Breathing room is part of the hierarchy.

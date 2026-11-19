@@ -3,7 +3,7 @@
 Story: `news/inbox/pharma-us-pricing-edge` (editor screenshots 2026-11-18). Never name or show the news source (T36).
 
 ## Structure
-HOOK: Three US buyers are squeezing India's drugmakers.
+HOOK: India's drugmakers are being squeezed by 3 US buyers.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): 4 of 5 big drugmakers lost margin. It's not because Americans buy fewer pills.
 BODY 1 — insight: the problem isn't demand, it's who's buying: three buying groups make about 80% of US generic purchases, and every new maker cuts the price.
