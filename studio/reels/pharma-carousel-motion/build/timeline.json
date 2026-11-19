@@ -85,21 +85,21 @@
  "moves": [],
  "broll": [],
  "localShots": [
+  "CrackedCapsule",
   "InhalerBlueprint",
   "LabCylinders",
   "PillPoster",
   "PlinkoBoard",
-  "ReceiptReturn",
-  "SheetCliff"
+  "ReceiptReturn"
  ],
  "localFiles": [
+  "CrackedCapsule",
   "GridSqueeze",
   "InhalerBlueprint",
   "LabCylinders",
   "PillPoster",
   "PlinkoBoard",
   "ReceiptReturn",
-  "SheetCliff",
   "inhaler3d"
  ],
  "libs": [
@@ -119,11 +119,6 @@
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
   },
   {
-   "id": "spreadsheet-unhide-row",
-   "kind": "shot",
-   "what": "a live dark spreadsheet: the hero −29% lands, a cursor right-clicks the hidden-row marker, 'Unhide row' reveals the business without the one drug"
-  },
-  {
    "id": "inhaler-engineering-drawing",
    "kind": "shot",
    "what": "an inhaler drawn line by line on cream graph paper with dimension lines and callouts"
@@ -137,6 +132,11 @@
    "id": "pill-product-poster",
    "kind": "shot",
    "what": "cover as a product-hero poster: one oversized glossy 'Made in India' capsule with condensation, diagonal and cropped off two edges on a navy studio set; its waist pinches on 'squeezing'"
+  },
+  {
+   "id": "capsule-comes-apart",
+   "kind": "shot",
+   "what": "one glossy capsule pulls apart into its two shells on a radiant blue set, powder spilling: 'one drug did the damage'"
   }
  ],
  "signature": null,
@@ -326,40 +326,26 @@
    }
   },
   {
-   "type": "SheetCliff",
+   "type": "CrackedCapsule",
    "in": null,
    "props": {
-    "kicker": "Dr Reddy's US generics",
+    "kicker": "Dr Reddy's US generic sales, Jul–Sep 2026",
     "head": [
      "One drug did",
      "the damage."
     ],
     "accent": "damage",
-    "cols": [
-     "Sales, Jul–Sep",
-     "Change in a year"
-    ],
-    "rowAll": {
-     "label": "All drugs",
-     "sales": "$264 million",
-     "change": "−29%"
-    },
-    "rowEx": {
-     "label": "Without Revlimid",
-     "change": "Grew by double digits"
-    },
-    "menu": "Unhide row",
-    "note": "Until 31 January 2026, only a few makers could sell Revlimid, a blood cancer drug, and only in capped quantities. Then the caps ended.",
+    "hero": "−29%",
+    "heroText": "Down in a year, to $264 million.",
+    "body": "Without Revlimid, a blood cancer drug, the rest of these sales grew by double digits.",
+    "note": "Until 31 January 2026, only a few makers could sell Revlimid, and only in capped quantities.",
     "rehook": "So drugmakers are changing what they make."
    },
    "at": {
     "in": 17.0,
-    "row": 17.9,
-    "hero": 18.4,
-    "cursor": 18.9,
-    "unhide": 20.3,
-    "note": 21.2,
-    "rehook": 21.9
+    "split": 18.3,
+    "lines": 19.4,
+    "rehook": 20.9
    }
   },
   {
