@@ -1,10 +1,10 @@
 PASS
-carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-19 08:12 UTC
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-19 08:29 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
 ✓ Cover headline · 9 words · want ≤ 9
-✓ Words per slide · all ≤ 38 · want ≤ 38 a slide, headings ≤ 12
+✓ Words per slide · words/limit per slide 1:36/38 2:42/60 3:49/60 4:60/60 5:54/60 6:29/38 7:52/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
