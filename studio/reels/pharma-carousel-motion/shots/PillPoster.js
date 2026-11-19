@@ -9,25 +9,45 @@
 E.shot('PillPoster', ctx => {
   const { props: p, at, layer } = ctx;
   const T0 = at.in, N = ctx.next ? ctx.next.at.in : T0 + 5.2;
-  const C = { navy: '#12318F', red: '#DA3B37', cream: '#FBEBA6', creamRGB: '251,235,166', type: '#FFF4D2' };
+  const C = { navy: '#12318F', red: '#E02A22', cream: '#FFE7A0', creamRGB: '251,235,166', type: '#FFF4D2' };
   const BAND = 285, sy = y => BAND + y;
   const out = E.bez(.16, 1, .3, 1), glide = E.bez(.2, .9, .25, 1), pinchE = E.bez(.6, 0, .25, 1);
   const HEAD = "Fraunces, 'DM Serif Display', serif", HVAR = "font-variation-settings:'opsz' 144, 'SOFT' 100, 'WONK' 0", BODY = "Satoshi, Inter, sans-serif";
   const R = 1, L = 3.2, ANG = 52 * Math.PI / 180;                        // capsule radius, straight length, diagonal angle (world, y up)
   let g, T, X, cap, capGeo, capBase, seam, drops, dropBase = [], minis = [], bokeh, els = {}, M4, Q, V, S, E3;
 
-  function setTexture() {                                                 // the navy studio, painted into the 3D scene (post passes drop CSS behind)
+  function setTexture() {                                                 // the radiant set (painted into the 3D scene; post passes drop CSS)
     const W = 540, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-    const base = x.createRadialGradient(W * .6, H * .48, 20, W * .55, H * .5, W * .95);
-    [[0, '#2A52CF'], [.35, '#1A40B0'], [.62, '#10308F'], [.85, '#0A2270'], [1, '#06174F']].forEach(([o, k]) => base.addColorStop(o, k));
+    const base = x.createRadialGradient(W * .7, H * .55, 4, W * .62, H * .55, W * 1.05);
+    [[0, '#9CC2FF'], [.1, '#5B8EFF'], [.26, '#2F63F0'], [.45, '#1C46CF'], [.66, '#12309E'], [.84, '#0A1E6E'], [1, '#050F45']].forEach(([o, k]) => base.addColorStop(o, k));
     x.fillStyle = base; x.fillRect(0, 0, W, H);
-    const glow = x.createRadialGradient(W * .74, H * .64, 10, W * .74, H * .64, W * .55);
-    glow.addColorStop(0, 'rgba(218,59,55,.42)'); glow.addColorStop(.5, 'rgba(218,59,55,.14)'); glow.addColorStop(1, 'rgba(218,59,55,0)');
-    x.fillStyle = glow; x.fillRect(0, 0, W, H);
-    x.save(); x.translate(W * .18, -40); x.rotate(-.5);
-    const beam = x.createLinearGradient(0, 0, 180, 0); beam.addColorStop(0, 'rgba(255,244,210,0)'); beam.addColorStop(.5, 'rgba(255,244,210,.16)'); beam.addColorStop(1, 'rgba(255,244,210,0)');
-    x.fillStyle = beam; x.fillRect(0, 0, 180, H * 1.6); x.restore();
+    const core = x.createRadialGradient(W * .72, H * .52, 0, W * .72, H * .52, W * .32);     // the hot spot behind the pill
+    core.addColorStop(0, 'rgba(235,245,255,.75)'); core.addColorStop(.4, 'rgba(170,205,255,.28)'); core.addColorStop(1, 'rgba(150,190,255,0)');
+    x.fillStyle = core; x.fillRect(0, 0, W, H);
+    const warm = x.createRadialGradient(W * .78, H * .78, 0, W * .78, H * .78, W * .42);
+    warm.addColorStop(0, 'rgba(218,59,55,.32)'); warm.addColorStop(1, 'rgba(218,59,55,0)');
+    x.fillStyle = warm; x.fillRect(0, 0, W, H);
+    x.save(); x.globalCompositeOperation = 'screen';                       // light streaks across the set
+    for (const [cx, w, a] of [[.32, 70, .13], [.5, 26, .09], [.86, 40, .08]]) { x.save(); x.translate(W * cx, -60); x.rotate(-.42);
+      const g2 = x.createLinearGradient(-w, 0, w, 0); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(.5, `rgba(220,235,255,${a})`); g2.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g2; x.fillRect(-w, 0, w * 2, H * 1.8); x.restore() }
+    x.restore();
+    const vg = x.createRadialGradient(W * .6, H * .55, W * .45, W * .55, H * .55, W * 1.0); vg.addColorStop(0, 'rgba(2,6,30,0)'); vg.addColorStop(1, 'rgba(2,6,30,.55)');
+    x.fillStyle = vg; x.fillRect(0, 0, W, H);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }
+
+  function studioEnv() {                                                  // a product-shot studio for reflections: long HDR softboxes
+    const env = new T.Scene();
+    env.add(new T.Mesh(new T.BoxGeometry(40, 40, 40), new T.MeshBasicMaterial({ color: new T.Color('#0B1640'), side: T.BackSide })));
+    const panel = (w, h, x, y, z, ry, rz, k, col = '#FFFFFF') => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k), side: T.DoubleSide }));
+      m.position.set(x, y, z); m.rotation.set(0, ry, rz); env.add(m) };
+    panel(2.2, 26, -9, 2, 4, Math.PI / 2.6, 0, 9);                          // the long key strip, left
+    panel(1.0, 26, 9, 1, 3, -Math.PI / 2.4, 0, 7, '#CFE0FF');                // the rim strip, right
+    panel(14, 4, 0, 11, 2, 0, 0, 3.5);                                     // overhead softbox
+    panel(6, 6, 2, -3, 12, Math.PI, 0, 1.6, '#FFE4D6');                     // a low warm fill in front
+    panel(20, 3, 0, -9, -4, 0, 0, 2.2, '#4A7BFF');                          // blue bounce from the set
+    const pm = new T.PMREMGenerator(g.renderer); const tex = pm.fromScene(env, .015).texture; pm.dispose(); return tex;
   }
 
   function capTexture() {
@@ -49,17 +69,17 @@ E.shot('PillPoster', ctx => {
     capGeo.rotateY(-Math.PI / 2);
     capBase = Float32Array.from(capGeo.attributes.position.array);
     cap = new T.Group(); g.scene.add(cap);
-    const body = new T.Mesh(capGeo, new T.MeshPhysicalMaterial({ map: capTexture(), roughness: .22, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .8, sheen: .35, sheenColor: new T.Color('#FFFFFF') }));
+    const body = new T.Mesh(capGeo, new T.MeshPhysicalMaterial({ map: capTexture(), roughness: .12, clearcoat: 1, clearcoatRoughness: .015, envMapIntensity: 1.35, sheen: .2, sheenColor: new T.Color('#FFFFFF'), specularIntensity: 1 }));
     cap.add(body);
     seam = new T.Mesh(new T.TorusGeometry(R * 1.003, .025, 12, 160).rotateX(Math.PI / 2), new T.MeshStandardMaterial({ color: new T.Color('#E8D9A0'), metalness: .4, roughness: .3 }));
     cap.add(seam);
     // condensation: hundreds of tiny glossy beads on the surface (kept off the pinched waist)
-    const rnd = E.rng(19112026), n = 520;
-    drops = new T.InstancedMesh(new T.SphereGeometry(1, 16, 10), new T.MeshPhysicalMaterial({ color: new T.Color('#FFFFFF'), roughness: .0, clearcoat: 1, transparent: true, opacity: .34, envMapIntensity: 3.4, ior: 1.33, depthWrite: false }), n);
+    const rnd = E.rng(19112026), n = 1150;
+    drops = new T.InstancedMesh(new T.SphereGeometry(1, 20, 14), new T.MeshPhysicalMaterial({ color: new T.Color('#FFFFFF'), roughness: .0, transmission: 1, thickness: .06, ior: 1.33, clearcoat: 1, envMapIntensity: 2.4, specularIntensity: 1 }), n);
     for (let i = 0; i < n; i++) {
       const yy = (rnd() * 2 - 1) * (L / 2 + R * .7); if (Math.abs(yy) < .45) { i--; continue }
-      const a = (rnd() - .5) * Math.PI * 1.25, rr = Math.abs(yy) > L / 2 ? Math.sqrt(Math.max(0, R * R - Math.pow(Math.abs(yy) - L / 2, 2))) : R;
-      const s = .014 + Math.pow(rnd(), 2.4) * .055;
+      const a = (rnd() - .5) * Math.PI * 1.5, rr = Math.abs(yy) > L / 2 ? Math.sqrt(Math.max(0, R * R - Math.pow(Math.abs(yy) - L / 2, 2))) : R;
+      const s = .01 + Math.pow(rnd(), 2.8) * .07;
       dropBase.push([Math.sin(a) * rr, yy, Math.cos(a) * rr, s, a]);
     }
     cap.add(drops);
@@ -89,14 +109,14 @@ E.shot('PillPoster', ctx => {
       layer.appendChild(E.el(`<div class="abs" data-asset="light-beam" style="left:0;top:${BAND}px;width:1080px;height:1350px;z-index:0;
         background:linear-gradient(118deg, rgba(255,255,255,0) 18%, rgba(255,244,210,.13) 30%, rgba(255,255,255,0) 44%, rgba(255,244,210,.07) 52%, rgba(255,255,255,0) 62%)"></div>`));
       g = E.gl({ parent: layer, z: 2, x: 0, y: BAND, w: 1080, h: 1350, fov: 28, camera: [0, 0, 14], target: [0, 0, 0], env: true, exposure: 1.0,
-        bloom: { strength: .18, radius: .45, threshold: .95 }, dof: { focus: 14, aperture: .00018, maxblur: .005 }, grain: .05, toneMapping: 0 });
+        bloom: { strength: .38, radius: .55, threshold: .86 }, dof: { focus: 14, aperture: .00016, maxblur: .005 }, grain: .045, vignette: [1.0, 1.05], toneMapping: 0 });
       g.canvas.dataset.asset = 'hero-capsule';
       T = g.THREE; X = g.X; g.renderer.toneMapping = T.NeutralToneMapping || T.ACESFilmicToneMapping; g.renderer.toneMappingExposure = .95; M4 = new T.Matrix4(); Q = new T.Quaternion(); V = new T.Vector3(); S = new T.Vector3(); E3 = new T.Euler();
       g.camera.near = 4; g.camera.far = 60; g.camera.updateProjectionMatrix();
       bokeh = g.passes.find(q => q.uniforms && q.uniforms.focus);
-      g.scene.environmentIntensity = .6; g.scene.background = setTexture();
-      const key = new T.DirectionalLight(new T.Color('#FFF1D6'), 2.1); key.position.set(-6, 7, 9); g.scene.add(key);
-      const rim = new T.DirectionalLight(new T.Color('#BCD2FF'), 1.8); rim.position.set(8, 3, -4); g.scene.add(rim);
+      g.scene.environment = studioEnv(); g.scene.environmentIntensity = 1.0; g.scene.background = setTexture();
+      const key = new T.DirectionalLight(new T.Color('#FFF1D6'), 1.6); key.position.set(-6, 7, 9); g.scene.add(key);
+      const rim = new T.DirectionalLight(new T.Color('#DCE8FF'), 3.2); rim.position.set(8, 3, -4); g.scene.add(rim);
       const glow = new T.PointLight(new T.Color('#FF4A3A'), 14, 14, 1.6); glow.position.set(2.5, -4, 3); g.scene.add(glow);
       g.scene.add(new T.HemisphereLight(new T.Color('#E8EEFF'), new T.Color('#1A1D50'), .45));
       buildCapsule();
