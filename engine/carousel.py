@@ -719,13 +719,14 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
-    over, heavy, multi, low, outside = [], [], [], [], []
+    over, heavy, multi, low, outside, counts = [], [], [], [], [], []
     for i, (s, m) in enumerate(zip(slides, meas), 1):
         n_words = sum(words(x["text"]) for x in m if not re.fullmatch(r"\d\d / \d\d", x["text"]) and x["text"] not in
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
         if i - 1 in SHOT_TXT:
             n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
         cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:
             heavy.append(f"{i}:{n_words}>{cap}")
         for k in ("title", "label", "text", "line"):
@@ -747,7 +748,8 @@ def audit(slug, d, spec, slides, theme, meas):
                 if r_ < need:
                     low.append(f"{i} “{x['text'][:18]}” {r_:.1f}:1")
                     break
-    check("Words per slide", not heavy, ", ".join(heavy) or f"all ≤ {LIMITS['slide_words']}", f"≤ {LIMITS['slide_words']} a slide, headings ≤ {LIMITS['heading_words']}")
+    check("Words per slide", not heavy, (", ".join(heavy) + " · ") * bool(heavy) + "words/limit per slide " + " ".join(counts),
+          f"≤ {LIMITS['slide_words']} a slide (≤ {LIMITS['explain_words']} on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ {LIMITS['heading_words']}")
     check("One hero per slide", not multi, ", ".join(multi) or "ok", "≤ 1 hero figure")
     check("Text fits its box", not over, "; ".join(over) or "no overflow", "no clipped text")
     check("Safe area", not outside, "; ".join(outside) or f"all inside {MARGIN} px margins", f"text inside {MARGIN} px sides")
