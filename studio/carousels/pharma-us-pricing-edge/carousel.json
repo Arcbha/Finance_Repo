@@ -103,33 +103,27 @@
   },
   {
    "type": "clip",
-   "look": "spreadsheet-dark-live",
+   "look": "capsule-apart-blue-poster",
    "src": "pharma-carousel-motion",
    "from": 17.0,
    "to": 23.0,
    "y": 0.5,
    "copy": [
-    "Dr Reddy's US generics",
+    "Dr Reddy's US generic sales, Jul–Sep 2026",
     "One drug did the damage.",
-    "Sales, Jul–Sep",
-    "Change in a year",
-    "All drugs",
-    "$264 million",
     "−29%",
-    "Unhide row",
-    "Without Revlimid",
-    "Grew by double digits",
-    "Until 31 January 2026, only a few makers could sell Revlimid, a blood cancer drug, and only in capped quantities.",
-    "Then the caps ended.",
+    "Down in a year, to $264 million.",
+    "Without Revlimid, a blood cancer drug, the rest of these sales grew by double digits.",
+    "Until 31 January 2026, only a few makers could sell Revlimid, and only in capped quantities.",
     "So drugmakers are changing what they make."
    ],
    "cite": "prices.json figures:drl_na_generics, drl_ex_revlimid, revlimid_caps_end (two sources each)",
    "slot": "explainer",
    "component": "BODY 2",
-   "source": "film-style:spreadsheet",
+   "source": "claude:CrackedCapsule (fresh poster, editor 2026-11-19: blue palette, red accent type)",
    "palette": {
-    "ground": "#16181B",
-    "accent": "#2FD58A"
+    "ground": "#2A5AE6",
+    "accent": "#FF5A4E"
    }
   },
   {

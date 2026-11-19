@@ -11,7 +11,7 @@
  "captions": {
   "style": "plain"
  },
- "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v4). Silent. Rendered at scale 2 (2160x3840), shipped 1080x1350. Slides: 1 PillPoster 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (wild) · 4 SheetCliff 17.0-23.0 · 5 InhalerBlueprint 23.0-25.0 (designed still, frame 24.95) · [6 = the meme still] · 7 ReceiptReturn 25.0-31.0 (receipt + end card). Every slide its own world; saffron = India is the thread. Type: Fraunces (headline + figures) + Satoshi (body).",
+ "note": "Companion motion reel for studio/carousels/pharma-us-pricing-edge (storyboard v4). Silent. Rendered at scale 2 (2160x3840), shipped 1080x1350. Slides: 1 PillPoster 0-5.2 · 2 LabCylinders 5.2-10.4 · 3 PlinkoBoard 10.4-17.0 (wild) · 4 CrackedCapsule 17.0-23.0 · 5 InhalerBlueprint 23.0-25.0 (designed still, frame 24.95) · [6 = the meme still] · 7 ReceiptReturn 25.0-31.0 (receipt + end card). Every slide its own world; saffron = India is the thread. Type: Fraunces (headline + figures) + Satoshi (body).",
  "novelty": [
   {
    "id": "lab-cylinder-laser-hud",
@@ -22,11 +22,6 @@
    "id": "plinko-poster-print",
    "kind": "shot",
    "what": "a flat screen-print poster pin-board (offset red print layer, paper grain): one chute, then ten, pour pills into three red cups beside a cream price card"
-  },
-  {
-   "id": "spreadsheet-unhide-row",
-   "kind": "shot",
-   "what": "a live dark spreadsheet: the hero −29% lands, a cursor right-clicks the hidden-row marker, 'Unhide row' reveals the business without the one drug"
   },
   {
    "id": "inhaler-engineering-drawing",
@@ -42,6 +37,11 @@
    "id": "pill-product-poster",
    "kind": "shot",
    "what": "cover as a product-hero poster: one oversized glossy 'Made in India' capsule with condensation, diagonal and cropped off two edges on a navy studio set; its waist pinches on 'squeezing'"
+  },
+  {
+   "id": "capsule-comes-apart",
+   "kind": "shot",
+   "what": "one glossy capsule pulls apart into its two shells on a radiant blue set, powder spilling: 'one drug did the damage'"
   }
  ],
  "shots": [
@@ -144,39 +144,25 @@
    }
   },
   {
-   "type": "SheetCliff",
+   "type": "CrackedCapsule",
    "props": {
-    "kicker": "Dr Reddy's US generics",
+    "kicker": "Dr Reddy's US generic sales, Jul–Sep 2026",
     "head": [
      "One drug did",
      "the damage."
     ],
     "accent": "damage",
-    "cols": [
-     "Sales, Jul–Sep",
-     "Change in a year"
-    ],
-    "rowAll": {
-     "label": "All drugs",
-     "sales": "$264 million",
-     "change": "−29%"
-    },
-    "rowEx": {
-     "label": "Without Revlimid",
-     "change": "Grew by double digits"
-    },
-    "menu": "Unhide row",
-    "note": "Until 31 January 2026, only a few makers could sell Revlimid, a blood cancer drug, and only in capped quantities. Then the caps ended.",
+    "hero": "−29%",
+    "heroText": "Down in a year, to $264 million.",
+    "body": "Without Revlimid, a blood cancer drug, the rest of these sales grew by double digits.",
+    "note": "Until 31 January 2026, only a few makers could sell Revlimid, and only in capped quantities.",
     "rehook": "So drugmakers are changing what they make."
    },
    "anchors": {
     "in": "t:17.0",
-    "row": "t:17.9",
-    "hero": "t:18.4",
-    "cursor": "t:18.9",
-    "unhide": "t:20.3",
-    "note": "t:21.2",
-    "rehook": "t:21.9"
+    "split": "t:18.3",
+    "lines": "t:19.4",
+    "rehook": "t:20.9"
    }
   },
   {
