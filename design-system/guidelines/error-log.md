@@ -653,3 +653,10 @@ Objects are shown in real form (3D or photo) and named in a sentence ("this asth
 Web Share hand-off.
 **Rule:** every carousel carries open-licensed `music` so each video slide has an audio track; supersampled slides encode at CRF 16 capped
 at 6 Mbps. Audit "Shareable": every video slide has audio and the post is ≤ 35 MB.
+
+## E-041 · 2026-11-20 · The profile grid showed a blank cover
+**Symptom:** the editor's profile grid: the pharma carousel showed an empty blue square; Balrampur showed its title cut and half-entered.
+**Cause:** Instagram uses a carousel's first slide as the grid thumbnail and, for a video slide, its FIRST frame; it can't be chosen. Our video
+covers start on the empty set and animate the type and object in. The grid also crops 4:5 posts to 3:4 (34 px off each side).
+**Rule:** slide 1 is a still of the finished poster (`cover.clip.frame` = the held final frame, rendered lossless) or a video whose first frame
+is already the finished cover. Audit "Grid thumbnail". Keep all cover text inside the 3:4 crop (the 72 px margins already do).

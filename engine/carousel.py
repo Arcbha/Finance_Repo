@@ -415,23 +415,26 @@ def clip_source(src):
 def is_frame(s):
     """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
     one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
+    if s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict) and s["clip"].get("frame") is not None:
+        return True                                   # a cover/end card shown as its finished frame (the Instagram grid thumbnail)
     return s["type"] == "clip" and s.get("frame") is not None
 
 
 def is_video(s):
     """a `clip` slide, or a `cover` with a `clip` {src, from, to, y} (a moving cover whose copy is burnt into the shot)"""
-    return (s["type"] == "clip" and not is_frame(s)) or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict))
+    return (s["type"] == "clip" and not is_frame(s)) or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict) and not is_frame(s))
 
 
 def make_frame(s, overlay_png, out_png):
     from PIL import Image
-    t, y = float(s["frame"]), float(s.get("y", 0.5))
-    still = ROOT / "studio/reels" / s["src"] / "build/stills" / f"s_{t:05.2f}.png"
+    src = s["clip"] if s["type"] in ("cover", "end") else s
+    t, y = float(src["frame"]), float(src.get("y", 0.5))
+    still = ROOT / "studio/reels" / src["src"] / "build/stills" / f"s_{t:05.2f}.png"
     if still.exists():
         im = Image.open(still).convert("RGB")
     else:
         tmp = out_png.with_suffix(".frame.png")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t}", "-i", str(clip_source(s["src"])), "-frames:v", "1", str(tmp)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t}", "-i", str(clip_source(src["src"])), "-frames:v", "1", str(tmp)], check=True)
         im = Image.open(tmp).convert("RGB"); tmp.unlink()
     w, h = W, H                  # supersampled source → Lanczos down to the post size
     im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
@@ -928,6 +931,19 @@ def audit(slug, d, spec, slides, theme, meas):
         sh_bad.append(f"post is {total / 1048576:.0f} MB (> 35 MB)")
     check("Shareable", not sh_bad, "; ".join(sh_bad) or f"every video slide has audio · {total / 1048576:.0f} MB in all",
           "every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it")
+    # grid thumbnail (2026-11-20: the profile grid showed a blank blue square): Instagram uses a carousel's first slide, and for a video
+    # its FIRST frame, as the grid thumbnail; it can't be chosen. Slide 1 must be a still, or a video whose first frame is the finished cover.
+    g_bad, f1 = "", d / "out" / ("01.mp4" if is_video(slides[0]) else "01.png")
+    if is_video(slides[0]) and f1.exists():
+        import numpy as np
+        def fr(args):
+            raw = subprocess.run(["ffmpeg", "-v", "error", *args, "-i", str(f1), "-frames:v", "1", "-vf", "scale=108:135", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+            return np.frombuffer(raw, np.uint8).astype(float)
+        a_, b_ = fr([]), fr(["-sseof", "-0.3"])
+        if a_.size and b_.size and np.abs(a_ - b_).mean() > 12:
+            g_bad = f"slide 1 is a video whose first frame differs from its finished cover (Δ {np.abs(a_ - b_).mean():.0f}): the grid shows an unfinished frame"
+    check("Grid thumbnail", not g_bad, g_bad or ("slide 1 is a still: the grid shows the finished cover" if not is_video(slides[0]) else "slide 1 opens on its finished cover"),
+          "the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep text inside the 3:4 grid crop (34 px a side)")
     # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
     # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
     cov, ct = slides[0], spec.get("coverTest") or {}

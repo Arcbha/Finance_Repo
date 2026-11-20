@@ -62,3 +62,8 @@ The "after" frames share one anatomy. Learn it; never copy a layout.
 - **Hero image**: oversized, close-cropped by two frame edges, on a diagonal, lit like a product shot; type and image sit in clear
   zones (type left/top, object right/bottom) and may touch, never fight.
 - Group → gap → group: headline group, the badge on the object, the action. Breathing room is part of the hierarchy.
+
+## 7. The grid thumbnail (2026-11-20, E-041)
+Instagram shows slide 1 in the profile grid, and for a video its first frame (no choice). So the cover is a STILL of the finished poster
+(`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
+nothing that matters within 72 px of the left/right edges. Audit "Grid thumbnail".
