@@ -412,6 +412,10 @@ def clip_source(src):
     raise SpecError(f"clip: no video for '{src}' (a studio reel slug with a render, or a repo-relative .mp4)")
 
 
+GRID_CROP, GRID_EDGE, GRID_AIM = 34, 54, 72   # the profile grid crops 4:5 → 3:4 (34 px a side); cover text closer than 54 px to an edge
+                                              # (< 20 px of air after the crop) fails, 54–72 px passes with a warning, ≥ 72 is the aim
+
+
 def is_frame(s):
     """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
     one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
@@ -606,7 +610,7 @@ SHOT_TEXT_JS = """() => { const out = []; for (const e of document.querySelector
   if (e.closest('[data-ui]')) continue;                      // interface chrome inside a shot (sheet letters, row numbers, a formula bar)
   let op = 1, el = e; while (el && el !== document.body) { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') { op = 0; break } op *= parseFloat(cs.opacity); el = el.parentElement }
   if (op < 0.3) continue; const r = e.getBoundingClientRect(); if (r.width < 2 || r.bottom < 300 || r.top > 1620) continue;
-  out.push({ text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(), px: parseFloat(getComputedStyle(e).fontSize), y: r.top }) }
+  out.push({ text: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(), px: parseFloat(getComputedStyle(e).fontSize), y: r.top, l: r.left, r: r.right }) }
   return out }"""
 
 
@@ -942,8 +946,14 @@ def audit(slug, d, spec, slides, theme, meas):
         a_, b_ = fr([]), fr(["-sseof", "-0.3"])
         if a_.size and b_.size and np.abs(a_ - b_).mean() > 12:
             g_bad = f"slide 1 is a video whose first frame differs from its finished cover (Δ {np.abs(a_ - b_).mean():.0f}): the grid shows an unfinished frame"
-    check("Grid thumbnail", not g_bad, g_bad or ("slide 1 is a still: the grid shows the finished cover" if not is_video(slides[0]) else "slide 1 opens on its finished cover"),
-          "the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep text inside the 3:4 grid crop (34 px a side)")
+    # the grid crops 4:5 to 3:4 (34 px a side on 1080): burnt-in cover text must sit ≥ 72 px in from the left/right edges (COVER-PLAYBOOK §7)
+    cov_txt = [x for x in SHOT_TXT.get(0, []) if "l" in x]
+    edge = [f"'{x['text'][:20]}' at {round(x['l'])}–{round(x['r'])} px" for x in cov_txt if x["l"] < GRID_EDGE or x["r"] > W - GRID_EDGE]
+    tight = min([min(x["l"], W - x["r"]) for x in cov_txt] or [W])
+    if edge:
+        g_bad = "; ".join(filter(None, [g_bad, "cover text inside the 3:4 grid crop margin: " + ", ".join(edge[:3])]))
+    check("Grid thumbnail", not g_bad, g_bad or ("slide 1 is a still: the grid shows the finished cover" + (f" · cover text {tight:.0f} px from an edge ({tight - GRID_CROP:.0f} px clear of the grid crop" + (f"; aim ≥ {GRID_AIM})" if tight < GRID_AIM else ")") if tight < W else "") if not is_video(slides[0]) else "slide 1 opens on its finished cover"),
+          "the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)")
     # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
     # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
     cov, ct = slides[0], spec.get("coverTest") or {}
