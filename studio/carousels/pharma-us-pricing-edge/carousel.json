@@ -23,8 +23,7 @@
    "title": "India's drugmakers are being *squeezed* by 3 US buyers.",
    "clip": {
     "src": "pharma-carousel-motion",
-    "from": 0,
-    "to": 5.2,
+    "frame": 5.15,
     "y": 0.5
    },
    "slot": "signature",
@@ -219,9 +218,9 @@
  },
  "music": {
   "track": "rm-synth-squeeze",
-  "start": 8.0,
+  "start": 9.0,
   "gain_db": 0,
   "lufs": -14,
-  "_note": "our own synthwave cue (engine/synthwave.py, CC0). From 8 s: the riser at 9 s and the kick + bass drop at 10 s land on the cover's squeeze (~2 s in); the build peaks into slide 2; the lift (40 s) falls on slide 4; full again for the receipt. Every video slide carries the song on across the swipes."
+  "_note": "our own synthwave cue (engine/synthwave.py, CC0). The cover is now a still (grid thumbnail), so the song starts on slide 2 at 9 s: the riser, then the kick + bass drop 1 s in; the lift (40 s) lands on slide 5→7 region; every video slide carries it on across the swipes."
  }
 }
