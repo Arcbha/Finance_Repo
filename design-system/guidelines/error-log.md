@@ -659,4 +659,4 @@ at 6 Mbps. Audit "Shareable": every video slide has audio and the post is ≤ 35
 **Cause:** Instagram uses a carousel's first slide as the grid thumbnail and, for a video slide, its FIRST frame; it can't be chosen. Our video
 covers start on the empty set and animate the type and object in. The grid also crops 4:5 posts to 3:4 (34 px off each side).
 **Rule:** slide 1 is a still of the finished poster (`cover.clip.frame` = the held final frame, rendered lossless) or a video whose first frame
-is already the finished cover. Audit "Grid thumbnail". Keep all cover text inside the 3:4 crop (the 72 px margins already do).
+is already the finished cover. Audit "Grid thumbnail". The audit now measures the cover's burnt-in text: closer than 54 px to a left/right edge fails, 54–72 px passes with a warning, ≥ 72 px is the aim (the posted pharma headline sits at 66 px). Docs: CAROUSEL.md (`cover` + `clip` row: a still is the default), /carousel step 3.

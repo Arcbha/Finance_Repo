@@ -66,4 +66,4 @@ The "after" frames share one anatomy. Learn it; never copy a layout.
 ## 7. The grid thumbnail (2026-11-20, E-041)
 Instagram shows slide 1 in the profile grid, and for a video its first frame (no choice). So the cover is a STILL of the finished poster
 (`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
-nothing that matters within 72 px of the left/right edges. Audit "Grid thumbnail".
+aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (under 20 px of air after the crop) fails. Audit "Grid thumbnail" measures the burnt-in text.

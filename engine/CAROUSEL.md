@@ -22,7 +22,7 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 | type | fields | use |
 |---|---|---|
 | `cover` | `title` (≤ 9 words), `kicker`, `sub`, optional `figure` + `figureLabel` + `cite` | slide 1, always. The hook: stakes in the viewer's money. |
-| `cover` + `clip` | as `cover`, plus `clip` {`src`, `from`, `to`, `y`}: a **video cover** whose copy is burnt into the shot (the fields still feed the audit) | a moving hook (the slide 1 signature shot). Chrome + Swipe → are overlaid. |
+| `cover` + `clip` | as `cover`, plus `clip` {`src`, `frame`, `y`}: **a still of the companion reel's finished poster** (the default, E-041), or {`src`, `from`, `to`, `y`}: a video cover, allowed only when its FIRST frame is already the finished poster. Copy is burnt into the shot (the fields still feed the audit) | the slide 1 signature shot. Instagram's grid shows slide 1's first frame and can't be changed after posting (audit "Grid thumbnail"). Chrome is overlaid; `"swipe": false` when the shot carries its own action pill. |
 | `figure` | `value`, `label`, `note`, `kicker`, `tone` pos/neg, **`cite`** | one hero number and what it means |
 | `chart` | `series` {`file`, `key`, `label`} (a prices.json) or {`points`, `label`}, `from`, `to`, `title`, `kicker` | the % is **computed** from the first and last point (never typed); tone follows the sign |
 | `steps` | `title`, `items` [2–4 × {`text`, `value`, **`cite`** when `value` is a figure}] | a worked example, a process, a list |
