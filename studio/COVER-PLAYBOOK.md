@@ -46,22 +46,37 @@ Reposting with a better cover is always allowed.
 ## 5. carousel.json
 ```json
 "coverTest": {"oneThing": "…", "typePx": 132, "contrast": 12.4, "claim": true, "gap": "…", "tension": "squeezing",
-              "focal": "the chuck gripping the pill dial", "style": "constructivism", "score": 5}
+              "focal": "one glossy capsule, three-quarter view", "heroShare": 40, "style": "product-hero poster", "score": 5}
 ```
 Slide-level: the second-last slide has `"cta": "…"`; the last slide has `"receipt": true`.
 
-## 6. Poster anatomy (learned from the editor's reference ig-DfTr86vkwrr, "How to fix a boring design", 2026-11-19)
-The "after" frames share one anatomy. Learn it; never copy a layout.
-- **One dominant headline**: 2–3 lines at the hero size, heaviest weight, tight leading (≈ .9), one face. A small lead-in line above it
-  (body size, bold) may carry the subject so the headline can be the tension ("India's drugmakers are being / *Squeezed* …").
-- **Supporting copy clearly smaller** (body size), grouped tight under the headline; then a gap; then the action.
-- **The key number on a sticker badge** (a circle or burst, rotated a few degrees, in the accent colour) touching the hero object:
-  the one thing the eye finds second.
-- **One action pill** (cream/white, an arrow): "Swipe to see how →". Small, but obviously tappable-looking.
-- **Colour**: one saturated ground (lit as a gradient, never flat) + one accent that pops off it + the type colour. No mid-tones.
-- **Hero image**: oversized, close-cropped by two frame edges, on a diagonal, lit like a product shot; type and image sit in clear
-  zones (type left/top, object right/bottom) and may touch, never fight.
-- Group → gap → group: headline group, the badge on the object, the action. Breathing room is part of the hierarchy.
+## 6. Product-hero covers (editor reference ig-DfTr86vkwrr, 2026-11-19; rewritten 2026-11-21 after the Red Bull review, E-042)
+The editor's "after" frames look premium because the OBJECT is the poster and the type is a few loud words beside it. Our first pill cover
+borrowed the parts list (lead-in, sub copy, badge, pill) and got a text page with a toy beside it. Learn the grammar; never copy a layout.
+- **Hero first.** One object owns the frame: ≥ 35 % of the area (aim 40 %+), cut by exactly two frame edges, its printed mark whole and
+  readable (a cut "ade in / ndia" fails). Three-quarter view with perspective: tilted 15–30° and an end, rim or dome toward the lens.
+  Never side-on (a side-on capsule is a flat sausage, however well it is lit).
+- **It must look photographed.** A real cut-out photo, a generated product shot, or 3D that passes the stranger test ("is that a photo?").
+  Real proportions and construction (a capsule is a short wider cap over a long body with a rolled edge, not two equal halves). No
+  decoration that breaks the object's logic (condensation on a pill), no blown bloom streaks.
+- **Text budget: ≤ 3 groups, ≤ 12 words** burnt in (the object's own print and the brand chrome don't count): an optional lead-in that
+  names the subject · ONE headline (≤ 5 words, about one word a line) · one small action pill ("See how →"). No sub paragraph. A number
+  badge only when it replaces a group, and it sits ON the object, never in the empty space beside it.
+- **Type by mood.** Product, energy or tension: a heavy grotesque sans, italic welcome (Inter Tight / Satoshi 900 italic, Archivo
+  expanded), sentence case (the house type rule: no caps, no letter-spacing). Soft, wonky or bookish serifs only for warm or nostalgic stories.
+- **Colour tone on tone.** The ground is the hero's own colour family, lit as a gradient: brightest behind the object, darkest behind the
+  type (contrast ≥ 7 there). One contrast accent used ONCE, best on the object itself (its print). Type near-white. Nothing else saturated:
+  two strong reds or a stray brand colour in the frame split the eye.
+- **One focal order.** The eye goes object → headline → action, nothing in between. If anything else is the brightest or most saturated
+  spot, cut it.
+- **The still shows the claim.** The frame we post must visibly carry the tension word (the word SQUEEZED set compressed, a crack, a
+  pinch). An animation that only happens in the video doesn't count.
+- **Two references → say which one wins.** When the editor gives a layout reference and a palette reference, write in the storyboard which
+  one sets the layout and which the colours, and check the palette against the tone-on-tone rule before building.
+- **Brief by numbers, not "like the sample".** e.g. "[object] at 40 % of the frame, three-quarter view, product-photo light, ground = the
+  object's colour, 3-word headline in a heavy italic sans, one action pill, nothing else".
+- Iterate on the still, not the video: `python3 engine/render.py <reel> stills <frame>` (≈ 20 s) → `python3 engine/carousel.py <slug> --cover`
+  (slide 1 only) → `--audit --no-preview`. Re-render the video once the still is approved.
 
 ## 7. The grid thumbnail (2026-11-20, E-041)
 Instagram shows slide 1 in the profile grid, and for a video its first frame (no choice). So the cover is a STILL of the finished poster

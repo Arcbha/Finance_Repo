@@ -7,7 +7,7 @@ Compared with the last post: **balrampur-chini-pla-plant**. Written by engine/ca
 |---|---|---|---|
 | Headline face | Clash Display | Fraunces | ✓ new |
 | Body face | Satoshi | Satoshi | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | `3d-crystal-macro` #2A1810 / #F2A93B | `pill-product-poster` #12318F / #DA3B37 | ✓ ground ΔE 68 · accent ΔE 56 |
+| Slide 1 | `3d-crystal-macro` #2A1810 / #F2A93B | `pill-product-poster` #0F2A86 / #E3322B | ✓ ground ΔE 67 · accent ΔE 57 |
 | Slide 2 | `syrup-chart-light` #F6F0E4 / #F2A93B | `lab-cylinders-hud-light` #F1EEFA / #5B4BFF | ✓ ground ΔE 12 · accent ΔE 159 |
 | Slide 3 | `tender-stamp` #EFE6D2 / #D8352A | `plinko-poster-print` #12318F / #DA3B37 | ✓ ground ΔE 98 · accent ΔE 6 |
 | Slide 4 | `crt-phosphor` #0B0710 / #FF3D8B | `capsule-apart-blue-poster` #2A5AE6 / #FF5A4E | ✓ ground ΔE 89 · accent ΔE 41 |
@@ -18,7 +18,7 @@ Compared with the last post: **balrampur-chini-pla-plant**. Written by engine/ca
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
 |---|---|---|---|---|
-| 1 → 2 | `pill-product-poster` | `lab-cylinders-hud-light` | 89 | 127 |
+| 1 → 2 | `pill-product-poster` | `lab-cylinders-hud-light` | 91 | 134 |
 | 2 → 3 | `lab-cylinders-hud-light` | `plinko-poster-print` | 89 | 127 |
 | 3 → 4 | `plinko-poster-print` | `capsule-apart-blue-poster` | 29 | 11 |
 | 4 → 5 | `capsule-apart-blue-poster` | `inhaler-3d-paper-desk` | 102 | 101 |

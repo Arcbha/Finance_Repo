@@ -972,6 +972,21 @@ def audit(slug, d, spec, slides, theme, meas):
     if int(ct.get("score", 0)) < 5: probs.append(f"3-second test {ct.get('score', 0)}/5")
     check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",
           "studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5")
+    # cover budget (COVER-PLAYBOOK §6, E-042): the object is the poster, the type is a few loud words. Measured on the burnt-in text of
+    # the cover's final frame (brand chrome and the object's own print excluded): ≤ 12 words in ≤ 3 groups; heroShare ≥ 35 % when declared
+    sx = SHOT_TXT.get(0) or []
+    if sx:
+        cw = sum(len(re.findall(r"[\w₹$%'’+−-]+", e["text"])) for e in sx)
+        grp = []
+        for e in sorted(sx, key=lambda e: e["y"]):          # a span inside its headline shares its row; a new row ≈ a new group
+            if not grp or e["y"] - grp[-1]["y"] > 0.5 * max(grp[-1]["px"], e["px"]):
+                grp.append(e)
+        cb = []
+        if cw > 12: cb.append(f"{cw} words on the cover (≤ 12: lead-in · headline · action)")
+        if len(grp) > 3: cb.append(f"{len(grp)} text groups (≤ 3: drop the sub line / badge, or put the number on the object)")
+        if ct.get("heroShare") is not None and float(ct["heroShare"]) < 35: cb.append(f"hero {ct['heroShare']} % of the frame (≥ 35, aim 40+)")
+        check("Cover budget", not cb, "; ".join(cb) or f"{cw} words · {len(grp)} groups" + (f" · hero {ct['heroShare']} %" if ct.get("heroShare") is not None else ""),
+              "studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once")
     fw = []
     if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
     if len(slides) >= 4 and slides[-1]["type"] == "end":
@@ -1064,6 +1079,8 @@ def main():
     ap.add_argument("slug")
     ap.add_argument("--audit", action="store_true", help="re-measure and audit without writing the slides again")
     ap.add_argument("--no-preview", action="store_true")
+    ap.add_argument("--cover", action="store_true", help="rebuild only slide 1 (a still cover) into out/01.png, nothing else touched: fast cover iteration "
+                    "after `python3 engine/render.py <reel> stills <frame>` (COVER-PLAYBOOK §6)")
     a = ap.parse_args()
     try:
         d, spec, slides, theme = load(a.slug)
@@ -1072,6 +1089,15 @@ def main():
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"
+        if a.cover:                                  # cover iteration: slide 1 only, out/ kept (the video slides need the reel's MP4)
+            s = slides[0]
+            if not is_frame(s):
+                raise SpecError("--cover needs slide 1 to be a still cover (cover.clip.frame)")
+            out.mkdir(parents=True, exist_ok=True); ov = out / ".01-overlay.png"
+            asyncio.run(render_html([(slide_html(s, 1, len(slides), T, transparent=True), ov, True)]))
+            make_frame(s, ov, out / "01.png"); ov.unlink(missing_ok=True)
+            print(f"✓ {(out / '01.png').relative_to(ROOT)} (then: python3 engine/carousel.py {a.slug} --audit --no-preview)")
+            sys.exit(0)
         if not a.audit and out.exists():
             shutil.rmtree(out)
         out.mkdir(parents=True, exist_ok=True)

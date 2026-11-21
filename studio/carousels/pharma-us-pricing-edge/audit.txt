@@ -1,10 +1,10 @@
 PASS
-carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-20 04:06 UTC
+carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-21 13:52 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
 ✓ Cover headline · 9 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:36/38 2:42/60 3:49/60 4:60/60 5:54/60 6:29/38 7:52/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:11/38 2:42/60 3:49/60 4:60/60 5:54/60 6:29/38 7:52/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -22,8 +22,9 @@ carousel pharma-us-pricing-edge · 7 slides · theme noir · 2026-11-20 04:06 UT
 ✓ Depth (not flat) · cinema/flat 2: 2.5/18% · 3: 4.5/38% · 4: 4.2/8% · 7: 2.6/41% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Shareable · every video slide has audio · 18 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
-✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep text inside the 3:4 grid crop (34 px a side)
-✓ Cover test · 5/5 · product-hero poster (ref ig-DfTr86vkwrr anatomy) · focal: one oversized glossy 'Made in India' capsule, cut diagonally by the frame, pinched at the waist · tension: squeezed · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 70 px from an edge (36 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Cover test · 5/5 · product-hero poster (COVER-PLAYBOOK §6; ref ig-DfTr86vkwrr grammar, not its layout) · focal: one glossy two-piece capsule (royal-blue cap, cream body printed MADE IN INDIA), three-quarter view, cut by the right and bottom edges · tension: squeezed · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover budget · 11 words · 2 groups · hero 38 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · wild · explainer · proof · meme · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
 ✓ Music licence · Squeeze (Rupee Mechanics synthwave) · Rupee Mechanics (composed in code, engine/synthwave.py) · CC0 1.0 · want CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY

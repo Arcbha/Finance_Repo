@@ -660,3 +660,14 @@ at 6 Mbps. Audit "Shareable": every video slide has audio and the post is ≤ 35
 covers start on the empty set and animate the type and object in. The grid also crops 4:5 posts to 3:4 (34 px off each side).
 **Rule:** slide 1 is a still of the finished poster (`cover.clip.frame` = the held final frame, rendered lossless) or a video whose first frame
 is already the finished cover. Audit "Grid thumbnail". The audit now measures the cover's burnt-in text: closer than 54 px to a left/right edge fails, 54–72 px passes with a warning, ≥ 72 px is the aim (the posted pharma headline sits at 66 px). Docs: CAROUSEL.md (`cover` + `clip` row: a still is the default), /carousel step 3.
+
+## E-042 · 2026-11-21 · The pill cover passed 5/5 but looked nothing like the editor's Red Bull "after"
+**Symptom:** the editor compared our pharma cover with the Red Bull product poster: ours read as a page of text beside a toy capsule.
+**Cause:** COVER-PLAYBOOK §6 listed the reference's parts (lead-in, sub copy, number badge, action pill, hero) and the agent used all of them:
+5 text groups, ~35 words. The capsule was small (~25 % of the frame), side-on, two equal halves with condensation, its print cut ("ade in /
+ndia"); a soft serif set the wrong mood; red pill + red badge + lime brand on royal blue split the eye. The cover test only checked the
+claim's words and the agent's own typed numbers, so it scored 5/5.
+**Rule:** §6 rewritten as product-hero rules: the object ≥ 35 % of the frame (aim 40+), three-quarter view, print whole, looks photographed;
+≤ 3 text groups and ≤ 12 burnt-in words; ground = the hero's colour family, one accent used once; type by mood; the still shows the
+tension word; when two references are given, name which sets the layout and which the colours. Audit "Cover budget" (engine/carousel.py)
+measures the cover's burnt-in words and groups and gates a declared `coverTest.heroShare`.
