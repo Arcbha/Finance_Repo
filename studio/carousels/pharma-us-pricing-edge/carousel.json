@@ -28,13 +28,11 @@
    },
    "slot": "signature",
    "component": "HOOK",
-   "source": "claude:PillPoster (product-hero poster, editor refs 2026-11-19: Red Bull before/after × the lemons palette)",
+   "source": "claude:PillPoster v2 (product-hero cover, COVER-PLAYBOOK §6 after the editor's 2026-11-21 Red Bull review): a real two-piece capsule, three-quarter view, tone-on-tone blue set, 3 text groups",
    "palette": {
-    "ground": "#12318F",
-    "accent": "#DA3B37"
+    "ground": "#0F2A86",
+    "accent": "#E3322B"
    },
-   "kicker": "61% of US generic pills are made in India",
-   "cite": "prices.json figures:india_us_generic_share_pct (two sources)",
    "swipe": false
   },
   {
@@ -207,14 +205,17 @@
  ],
  "coverTest": {
   "oneThing": "India's drugmakers are being squeezed by three US buyers.",
-  "typePx": 150,
-  "contrast": 11.2,
+  "typePx": 164,
+  "contrast": 13.1,
   "claim": true,
   "gap": "how can three buyers squeeze the maker of most of their pills? (slide 2 starts the answer)",
   "tension": "squeezed",
-  "focal": "one oversized glossy 'Made in India' capsule, cut diagonally by the frame, pinched at the waist",
-  "style": "product-hero poster (ref ig-DfTr86vkwrr anatomy)",
-  "score": 5
+  "focal": "one glossy two-piece capsule (royal-blue cap, cream body printed Made in India), three-quarter view, cut by the right and bottom edges",
+  "style": "product-hero poster (COVER-PLAYBOOK §6; ref ig-DfTr86vkwrr grammar, not its layout)",
+  "score": 5,
+  "words": 11,
+  "groups": 3,
+  "heroShare": 38
  },
  "music": {
   "track": "rm-synth-squeeze",
