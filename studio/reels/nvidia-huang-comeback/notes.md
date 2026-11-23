@@ -45,3 +45,15 @@ story is the market move. Source outlet never shown (T36). Educational, no buy/s
 
 ## Type
 Anton (hero 260 · heading 88) for figures and the title; Inter 600 52 (statements), Inter 500 28 (tags). Sentence case.
+
+## v2 (editor 2026-11-23: "pacing, kinetic graphics, typography, easing, camera angles need fixing… better b-roll… lighting looks like AI slop… two font styles")
+- `index.html` (v1 kept as `v1.html` + `render-v1.cjs`). Output `renders/nvidia-huang-comeback-v2.mp4`. Audit vs reference: `audit/ref-compare.md`.
+- Type: Inter Tight 600 lowercase (upper line) + Zodiak Variable Italic (lower line, mint #7dffa8; loss in rose #ff9a96). Instrument Serif dropped: no ₹ glyph.
+- Ten shots, cuts on the 128 bpm grid; drop at 6.30 (music window 25.575–40.575 s).
+- B-roll footage (cdn.coverr.co, trimmed/cropped/graded by `prep.sh` → `assets/clips/`):
+  fall = coverr-a-trader-appearing-upset-while-analyzing-a-candlestick-chart-3403 (1.1–2.5 s) ·
+  rise = coverr-a-man-analyzing-the-stock-market-5128 (14.0–15.9 s) · city = coverr-manhattan-skyline-7479 (4.0–5.9 s)
+  — https://coverr.co/videos/<slug>
+- Stills (Wikimedia Commons, `assets/stills/`): ces-arena = "Jensen Huang Nvidia Keynote CES 2025.jpg" · huang-blackwell = "Jensen Huang - RTX Blackwell - Nvidia Keynote - CES 2025 Las Vegas (3).jpg" ·
+  h100-cards = "NVIDIA H100 (极客湾Geekerwan) 004.png" (watermark cropped out of frame) · gtc-building = "NVIDIA GTC 2025.jpg" (unused).
+- Re-render: `./prep.sh <dir with the coverr mp4s>` (or `./prep.sh` to only re-explode frames) → `node render.cjs frames build/frames 0,450` → ffmpeg (command in audit/ref-compare.md history / this file's v1 section).
