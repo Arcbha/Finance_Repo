@@ -1,0 +1,47 @@
+# nvidia-huang-comeback — 15 s launch-trailer cut (editor request 2026-11-23)
+
+Brief: 15 s, Jensen Huang / Nvidia comeback, kinetic motion graphics, launch-video format from a capital-markets view
+(share value up), neon green graph on black. Reference: @anugrahthegoat's "Launch videos should look like Netflix
+Trailers" (X, 22 Nov 2026, 1920×1080, 13.4 s). Learned, not copied: cold-open punch type, glitch hand-offs, a lock-on
+bracket around the subject, a glowing line with a lit head, a dark product-reveal end. Ours: 9:16, data-driven, one neon.
+
+Build: standalone deterministic HTML (`index.html`, every frame = `R(t)`), `node render.cjs frames` (Playwright, 30 fps,
+450 frames, ~30 s on 3 workers) → ffmpeg with music. Not the engine pipeline: no VO, so no word anchors or captions.
+Output: `renders/nvidia-huang-comeback.mp4` (1080×1920, 15.0 s, −14 LUFS).
+
+## Beats
+| t (s) | beat | on screen |
+|---|---|---|
+| 0–1.1 | hook (flash-forward) | "+32%" · NVDA · Monday, 23 Nov · faint intraday line rising · "First, the fall." → glitch |
+| 1.1–3.7 | the fall | daily closes Oct 6 → Nov 20 (white), counter steps through real closes, "CEO steps down" marker, "−48% from the Oct 6 peak" |
+| 3.7–6.0 | the turn | Huang duotone portrait, neon bracket locks on, "Monday morning, / the board brought him back." · "Unanimous vote" (music: one-bar drop + riser) |
+| 6.0–10.4 | the launch | flash; Friday close $125.53 dashed; the gap streaks up with sparks, 5-min bars draw, counter → $166.22, "+32% by midday Monday" (beat drops at 6.0) |
+| 10.4–12.9 | value | bars $3.02 trn (Fri) → $4.00 trn (midday); "$979 bn" added; "≈ ₹91 lakh crore, in one morning" |
+| 12.9–15.0 | end | NVIDIA mark · "He's back." · "Still 31% below its October peak." · Rupee Mechanics |
+
+## Facts (two sources each)
+| on screen | value | source 1 | source 2 |
+|---|---|---|---|
+| Friday close $125.53 | 20 Nov 2026 close | Nasdaq.com historical | Yahoo Finance chart |
+| $166.22 at 12:37 PM ET, "+32%" | 166.22 / 125.53 − 1 = +32.4 % (computed) | Yahoo 166.22 | Nasdaq.com 166.255 (+32.44 %), gap 0.02 % |
+| Oct 6 peak $239.24, "−48%" | 125.53 / 239.24 − 1 = −47.5 % → −48 % | Nasdaq.com historical (close 239.24, high 243.37) | Yahoo (close 239.24) |
+| "31% below its October peak" | 1 − 166.22 / 239.24 = 30.5 % → 31 % | as above | as above |
+| all daily closes Oct 6 – Nov 20 | `DAILY` in index.html | Nasdaq.com | Yahoo (`yahoo-daily.txt`) — identical to the cent |
+| 5-min bars | `intraday.json` (Yahoo, 9:30–12:35 ET) + 12:37 print | Yahoo | Nasdaq.com day range 156.93–171.50 agrees |
+| $4.00 trn now / $3.02 trn Fri / $979 bn added | Nasdaq.com market cap $3,998.672 bn at $166.255 → 24.05 bn shares; × prices | Nasdaq.com summary | WCVB: market cap "more than $4 trillion" |
+| ≈ ₹91 lakh crore | $979 bn × ₹92.8 | USD/INR Yahoo 92.90 | open.er-api 92.75 (both round to ₹91 lakh crore) |
+| Board reinstated Huang Monday, unanimous vote | 23 Nov 2026 | WCVB ("voted unanimously … as president and CEO") | Yahoo Finance (board "reinstated Jensen Huang as CEO and president") |
+| "CEO steps down" marker at 12 Nov | resigned 12 Nov | Yahoo Finance ("resigned … on Nov. 12") | Yahoo live blog: reinstated "12 days after accepting his resignation" (≈ 11 Nov) — marker sits on the 12 Nov session; no date is shown on screen |
+
+Prices are frozen at 12:37 PM ET (session still open at render); the tag says so. No allegation details on screen; the
+story is the market move. Source outlet never shown (T36). Educational, no buy/sell call.
+
+## Assets
+- `assets/huang.jpg` → `huang-duo.jpg` (green duotone, background darkened): Wikimedia Commons,
+  "Jensen Huang Stanford 2026-04-30 010 (cropped).jpg", https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg
+- `assets/logo-nvidia.svg` (+ white-text copy): https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg
+- Music: `studio/music/nvidia-comeback` — original, composed in code (`engine/synthwave.py --bpm 128 --key E --bars 24 --seed 23`), CC0;
+  window 25.88–40.88 s so the lift (drop + riser) sits under the portrait and full2 lands at t = 6.0.
+
+## Type
+Anton (hero 260 · heading 88) for figures and the title; Inter 600 52 (statements), Inter 500 28 (tags). Sentence case.
