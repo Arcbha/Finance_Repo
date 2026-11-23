@@ -57,3 +57,26 @@ Anton (hero 260 · heading 88) for figures and the title; Inter 600 52 (statemen
 - Stills (Wikimedia Commons, `assets/stills/`): ces-arena = "Jensen Huang Nvidia Keynote CES 2025.jpg" · huang-blackwell = "Jensen Huang - RTX Blackwell - Nvidia Keynote - CES 2025 Las Vegas (3).jpg" ·
   h100-cards = "NVIDIA H100 (极客湾Geekerwan) 004.png" (watermark cropped out of frame) · gtc-building = "NVIDIA GTC 2025.jpg" (unused).
 - Re-render: `./prep.sh <dir with the coverr mp4s>` (or `./prep.sh` to only re-explode frames) → `node render.cjs frames build/frames 0,450` → ffmpeg (command in audit/ref-compare.md history / this file's v1 section).
+
+## v3 (editor 2026-11-23: "Do all 7, then audit with the reference again")
+1. **One grade** for the whole film at encode — `grade.sh` (RGB chain: cool/mint shadows, warm highlights, soft roll-off, −7 % saturation,
+   highlight halation, no grain). Lesson: `eq` silently converts to YUV; a screen blend then mixes YUV with RGB planes → purple. Pin `format=gbrp`.
+2. **Footage clarity**: Coverr's 4K originals are login-only (`original.mp4` 404 from here), so the 608×1080 crops are upscaled ×4 with
+   Real-ESRGAN General x4v3 (ONNX, huggingface.co/tamnvcc/Real-ESRGAN-General-x4v3_float, `tools/sr.py`, ~9 s/frame on 4 CPUs) and Lanczos'd to 1080×1920.
+   `assets/clips/*.mp4` now hold the upscaled sequences.
+3. **Real 3D charts** — `gl.js` (three.js r180, vendored): glass ribbon (tube + glow tube), area curtain fading to the floor, mirrored
+   reflection under a semi-glossy floor, point light at the head lighting the floor, exponential fog, depth of field (focus = camera→target),
+   bloom. Fall: the camera orbits while tracking the head, lands on a 3/4 view of the whole seven weeks. Launch: low grazing angle on Friday's
+   close, the gap fires, crane up + dolly back. Labels are HTML (Inter Tight) placed by projecting the 3D points.
+4. **Depth type + grid**: magazine-cover shot — `assets/stills/huang-plate.jpg` (blurred, darkened background only) → "him back." →
+   `huang-cut.png` (rembg u2net cutout) → upper line + bracket; plate, type and person scale at different rates (parallax).
+   Every other type block sits on the grid: TOP block starts at y 300, BOTTOM block ends at y 1480, x 70.
+5. **Motion blur**: `render.cjs` averages 8 sub-frames over a 180° shutter inside `window.FAST` (slam-zoom, push-through, stage insert,
+   gap firing, dolly, whip, wipe). Pages are served over a local HTTP server (ES modules don't load from file://).
+6. **Hero chip** end card (three.js): substrate, steel stiffener ring, two clear-coated dies with an emissive circuit texture that powers on
+   as "back." lands, 8 HBM stacks, gold edge pads; RoomEnvironment reflections, rim + key + mint accent light; slow turn.
+7. **Sound design** — `tools/mix.py` → `audio/master.wav` (−14 LUFS, −1 dBTP), cue sheet `audio/sfx.json` (13 hits + 12 counter ticks).
+   All CC0 via Openverse/Freesound (`audio/library.json`): Swipe Whoosh + Swosh (qubodup), Deep Whoosh #1 (Kinoton), SUB A# (uzerx),
+   Soft Cinematic Impact + Riser (Rizzard), Metronome weak pulse (unfa), Glitch 01 (JacksonMiller0), Woosh_Low_02 (moogy73).
+Build: `./prep.sh <coverr dir> <x4v3.onnx>` (or `./prep.sh` to re-explode frames) → `node render.cjs frames build/frames 0,450`
+(4 workers on ranges) → `python3 tools/mix.py` → `./grade.sh build/frames audio/master.wav renders/nvidia-huang-comeback-v3.mp4`.
