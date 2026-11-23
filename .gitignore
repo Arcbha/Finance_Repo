@@ -18,3 +18,7 @@ references/cards/*/motion/frames/
 # carousels: the full-size slides are the deliverable (RM Inbox → Share / Save fetches them)
 !studio/carousels/*/out/
 
+
+# nvidia-huang-comeback working dirs (upscale crops, old frame sets)
+studio/reels/*/build/crops/
+studio/reels/*/build/frames-section-*/
