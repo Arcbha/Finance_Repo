@@ -38,7 +38,17 @@ for k, (f, a, g, w) in enumerate(cues, 1):
     extra = ',lowpass=f=160' if f == 'sfx-04-sub' else ''
     extra += ',aecho=0.8:0.7:120|260:0.35|0.22' if (f == 'sfx-05-impact' and a > 13) else ''
     chains.append(f'[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB{extra},adelay={ms}|{ms}[s{k}]'); labels.append(f'[s{k}]')
-graph = ';'.join(chains) + f';{"".join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:15,loudnorm=I=-14:TP=-1:LRA=11[out]'
+graph = ';'.join(chains) + f';{"".join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:15[out]'
 os.makedirs('audio', exist_ok=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', '[out]', '-ar', '48000', 'audio/master.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', graph, '-map', '[out]', '-ar', '48000', '-c:a', 'pcm_f32le', 'audio/pre.wav'], check=True)
+# loudness by LINEAR gain + a true-peak limiter (single-pass loudnorm is dynamic and flattens the trailer arc)
+import re
+def lufs(f):
+    o = subprocess.run(['ffmpeg', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
+g = -14.0 - lufs('audio/pre.wav')
+for _ in range(2):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/pre.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:attack=1:release=60:level=disabled', '-ar', '48000', '-c:a', 'pcm_s16le', 'audio/master.wav'], check=True)
+    g += -14.0 - lufs('audio/master.wav')
+os.remove('audio/pre.wav')
 print(f'audio/master.wav · {len(cues)} cues ({sum(1 for c in cues if c[0]=="sfx-07-tick")} ticks)')
