@@ -1,0 +1,79 @@
+[
+ {
+  "video": "nvidia-comeback-trailer",
+  "duration": 15.0,
+  "scenes": 19,
+  "per_30s": 38.0,
+  "avg_scene_s": 0.79,
+  "count_per_30s": {
+   "a_roll": 12.0,
+   "b_roll": 18.0,
+   "kinetic": 4.0,
+   "data": 2.0,
+   "ui": 0.0,
+   "document": 0.0,
+   "logo": 2.0
+  },
+  "share_count": {
+   "a_roll": 32,
+   "b_roll": 47,
+   "kinetic": 11,
+   "data": 5,
+   "ui": 0,
+   "document": 0,
+   "logo": 5
+  },
+  "share_time": {
+   "a_roll": 31,
+   "b_roll": 36,
+   "kinetic": 9,
+   "data": 13,
+   "ui": 0,
+   "document": 0,
+   "logo": 11
+  },
+  "text_on_screen_share": 100,
+  "buckets": {
+   "A-roll": {
+    "per_30s": 12.0,
+    "share_count": 32,
+    "share_time": 31
+   },
+   "B-roll": {
+    "per_30s": 18.0,
+    "share_count": 47,
+    "share_time": 36
+   },
+   "Kinetic type": {
+    "per_30s": 4.0,
+    "share_count": 11,
+    "share_time": 9
+   },
+   "Other (data/docs/logo)": {
+    "per_30s": 4.0,
+    "share_count": 11,
+    "share_time": 24
+   }
+  },
+  "thirds": [
+   {
+    "A-roll": 3,
+    "B-roll": 5,
+    "Kinetic type": 0,
+    "Other (data/docs/logo)": 0
+   },
+   {
+    "A-roll": 3,
+    "B-roll": 2,
+    "Kinetic type": 1,
+    "Other (data/docs/logo)": 1
+   },
+   {
+    "A-roll": 0,
+    "B-roll": 2,
+    "Kinetic type": 1,
+    "Other (data/docs/logo)": 1
+   }
+  ]
+ }
+]

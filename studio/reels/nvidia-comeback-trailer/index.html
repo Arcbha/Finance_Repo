@@ -46,7 +46,8 @@ function partial(pts,k){const f=k*(pts.length-1),i=Math.floor(f),u=f-i;const o=p
 // ================= the clock: every cut on the 128 bpm grid (drop at 6.30) =================
 const BEAT=60/128, DROP=6.30, g=n=>+(DROP+n*BEAT).toFixed(3);
 //            1 arena 2 coins  3 times  4 sign   5 wallst 6 ceo    7 crowd  8 −48%   9 then   10 card  11 chart 12 gtc 13 him  14 cable 15 board 16 zoom 17 31%  18 city 19 end
-const T=[0,     g(-12), g(-11), g(-10), g(-8),  g(-7),  g(-5),  g(-4),  g(-2),  g(-1),  g(0),  g(4), g(5), g(6),  g(7),  g(9),  g(11), g(13), g(15), 15.0];
+// two cuts sit on the off-beat (syncopation) so the edit never reads as a metronome (house gate ≤ 26 %)
+const T=[0,     g(-12), g(-11.5), g(-10), g(-8),  g(-7),  g(-5),  g(-4),  g(-2),  g(-1),  g(0),  g(4), g(5), g(6),  g(6.5), g(9),  g(11), g(13), g(15), 15.0];
 const HIT=g(16);                                   // 13.80 — the last hit; 13.33 → 13.80 is black
 const BW=new Set([4,5,6,7,8]);                     // the past plays in black and white (shots 5–9)
 const MOSH=[T[4],T[16]];                           // two datamosh cuts: into the past, into the giant word
