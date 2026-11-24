@@ -21,12 +21,16 @@
    0,
    1.5
   ],
-  "past (clock, piano, downer)": [
-   1.59,
-   4.42
+  "cold open (clock)": [
+   0.67,
+   2.55
   ],
-  "hush + heartbeat + riser": [
-   4.42,
+  "past (clock, piano, downer)": [
+   2.55,
+   5.6
+  ],
+  "card + heartbeat + riser": [
+   5.13,
    6.05
   ],
   "silence": [
@@ -35,10 +39,10 @@
   ],
   "drop + drive": [
    6.3,
-   12.39
+   12.63
   ],
   "dip": [
-   12.39,
+   12.63,
    13.33
   ],
   "black": [

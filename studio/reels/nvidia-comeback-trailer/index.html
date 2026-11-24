@@ -8,9 +8,9 @@ html,body{margin:0;background:#000;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
 .L{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
 .shot{background:#000;transform-origin:540px 960px}
-/* the reference type system (launch-trailer category, 2026-11-24): one sans, centred, sentence case */
-.cap{position:absolute;left:0;width:1080px;text-align:center;font-family:IT,sans-serif;font-weight:500;font-size:54px;line-height:1.15;letter-spacing:-.022em;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.5)}
-.num{position:absolute;left:0;width:1080px;text-align:center;font-family:IT,sans-serif;font-weight:600;font-size:200px;line-height:1;letter-spacing:-.055em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+/* the reference type system (launch-trailer category): one sans, centred, sentence case */
+.cap{position:absolute;left:0;width:1080px;text-align:center;font-family:IT,sans-serif;font-weight:500;font-size:56px;line-height:1.15;letter-spacing:-.022em;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.num{position:absolute;left:0;width:1080px;text-align:center;font-family:IT,sans-serif;font-weight:600;font-size:200px;line-height:1;letter-spacing:-.055em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 4px 40px rgba(0,0,0,.5)}
 .giant{position:absolute;left:0;width:1080px;text-align:center;font-family:IT,sans-serif;font-weight:800;line-height:.86;letter-spacing:-.065em;white-space:nowrap}
 .tag{position:absolute;font-family:IT,sans-serif;font-weight:500;font-size:28px;letter-spacing:-.01em;color:rgba(255,255,255,.62);white-space:nowrap}
 .w,.c{display:inline-block}
@@ -18,62 +18,82 @@ img.ph{position:absolute;left:0;top:0}
 </style>
 <script type="importmap">{"imports":{"three":"../../../engine/runtime/vendor/three/three.module.min.js"}}</script>
 </head>
-<body><div id="stage"><canvas id="fx" class="L" width="1080" height="1920" style="z-index:50"></canvas></div>
+<body>
+<!-- channel filters for the colour zap (red only · green+blue only) -->
+<svg width="0" height="0" style="position:absolute"><filter id="onlyR"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+<filter id="onlyGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter></svg>
+<div id="stage"><div id="text" class="L" style="z-index:40"></div><canvas id="fx" class="L" width="1080" height="1920" style="z-index:50"></canvas></div>
 <script type="module">
 import * as GL from './gl.js';
-// ================= facts (two-sourced: Nasdaq.com + Yahoo Finance; notes.md) =================
+// ================= facts (two-sourced: Nasdaq.com + Yahoo Finance; notes.md) — USD only (editor 2026-11-24) =================
 const DAILY=[["11-05",181.60],["11-06",186.64],["11-09",178.67],["11-10",168.89],["11-11",173.73],["11-12",166.19],["11-13",162.85],["11-16",156.14],["11-17",155.46],["11-18",150.96],["11-19",145.98],["11-20",125.53]];
-const PEAK=239.24, FRI=125.53, CLOSE=165.05;                         // Oct 6 close · Fri 20 Nov close · Mon 23 Nov close (both sources)
-const PCT_UP=Math.round((CLOSE/FRI-1)*100);                          // 31
-const PCT_DOWN=Math.round((1-FRI/PEAK)*100);                         // 48
-const BELOW=Math.round((1-CLOSE/PEAK)*100);                          // 31
-const SHARES=3998.672/166.255;                                       // bn shares: Nasdaq.com market cap ÷ its price (23 Nov)
-const ADDED=Math.round(SHARES*(CLOSE-FRI));                          // ≈ 951 ($bn)
-const LAKH_CR=Math.round(SHARES*(CLOSE-FRI)*1e9*92.95/1e12);         // ≈ 88 (USD/INR 92.90 Yahoo · 92.995 open.er-api)
-const INTRA=[...(await (await fetch('intraday-mon.json')).json()).bars.map(b=>b[1]),CLOSE];   // Monday's 5-min bars (Yahoo) + the official close
+const PEAK=239.24, FRI=125.53, CLOSE=165.05;
+const PCT_UP=Math.round((CLOSE/FRI-1)*100), PCT_DOWN=Math.round((1-FRI/PEAK)*100), BELOW=Math.round((1-CLOSE/PEAK)*100);
+const SHARES=3998.672/166.255, ADDED=Math.round(SHARES*(CLOSE-FRI));            // ≈ 951 ($bn)
+const INTRA=[...(await (await fetch('intraday-mon.json')).json()).bars.map(b=>b[1]),CLOSE];
 
 // ================= motion vocabulary =================
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), P=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k, lerpV=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 function bez(x1,y1,x2,y2){return k=>{if(k<=0)return 0;if(k>=1)return 1;let lo=0,hi=1,u=k;for(let i=0;i<28;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(x<k)lo=u;else hi=u}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}}
 const E={back:bez(.34,1.56,.64,1),out:bez(.22,1,.36,1),inOut:bez(.65,0,.35,1),push:bez(.55,0,.85,.35),in:bez(.6,0,.9,.45),expo:bez(.16,1,.3,1)};
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
-const stage=document.getElementById('stage');
+const stage=document.getElementById('stage'), textL=document.getElementById('text');
 function el(html,parent){const d=document.createElement('div');d.innerHTML=html.trim();const n=d.firstChild;parent.appendChild(n);return n}
 function css(n,o){for(const k in o)n.style[k]=o[k]}
 const money=v=>'$'+v.toFixed(2);
 function partial(pts,k){const f=k*(pts.length-1),i=Math.floor(f),u=f-i;const o=pts.slice(0,i+1);if(i<pts.length-1)o.push([lerp(pts[i][0],pts[i+1][0],u),lerp(pts[i][1],pts[i+1][1],u),pts[i][2]]);return o}
 
-// ================= the clock: every cut on the 128 bpm grid (drop at 6.30) =================
+// ================= two tracks on the 128 bpm grid (drop 6.30): pictures cut fast underneath, words HOLD until they're read =================
 const BEAT=60/128, DROP=6.30, g=n=>+(DROP+n*BEAT).toFixed(3);
-//            1 arena 2 coins  3 times  4 sign   5 wallst 6 ceo    7 crowd  8 −48%   9 then   10 card  11 chart 12 gtc 13 him  14 cable 15 board 16 zoom 17 31%  18 city 19 end
-// two cuts sit on the off-beat (syncopation) so the edit never reads as a metronome (house gate ≤ 26 %)
-const T=[0,     g(-12), g(-11.5), g(-10), g(-8),  g(-7),  g(-5),  g(-4),  g(-2),  g(-1),  g(0),  g(4), g(5), g(6),  g(6.5), g(9),  g(11), g(13), g(15), 15.0];
-const HIT=g(16);                                   // 13.80 — the last hit; 13.33 → 13.80 is black
-const BW=new Set([4,5,6,7,8]);                     // the past plays in black and white (shots 5–9)
-const MOSH=[T[4],T[16]];                           // two datamosh cuts: into the past, into the giant word
-window.FAST=[[DROP+.05,DROP+.6]];                  // motion blur only where something really travels fast (the gap firing)
+// picture track ── 1 arena · 2 GRID montage · 3 times · 4 signed board · 5 wall st · 6 Huang (B&W) · 7 ticker · 8 crowd · 9 black card ·
+//                  10 chart · 11 GTC · 12 Huang ZAP · 13 cables · 14 GH board · 15 rise screen · 16 31 % (footage in the letters) · 17 city · 18 end
+// four cuts sit a 16th off the beat (syncopation) so the edit never reads as a metronome (house gate ≤ 26 %)
+const T=[0, g(-12), g(-9), g(-8), g(-6), g(-4.75), g(-3.5), g(-2.75), g(-1.5), g(0), g(4), g(5.25), g(7), g(7.75), g(9), g(10.5), g(13.5), g(15), 15.0];
+const HIT=g(16);                                    // 13.80 — the last hit (13.33 → 13.80 is black)
+const BW=new Set([4,5,6,7]);                        // the past plays in black and white
+const MOSH=[T[4],T[15]];                            // datamosh into the past · into the giant 31 %
+window.FAST=[[DROP+.05,DROP+.5]];
 
-// ================= shot containers + media =================
+// ================= the word track — every line holds ≥ 0.9 s (numbers ≥ 1.2 s); exits on a beat =================
+// kinds: cap (caption), num (number punch + optional sub-caption). Lines inside shots 9, 12, 16, 18 are drawn by those shots.
+const LINES=[
+  {t0:0.06,  t1:T[3],   kind:'cap', text:'Nvidia added', y:735},                                                   // one stacked card holds 2.5 s
+  {t0:T[1],  t1:T[3],   kind:'num', text:`$${ADDED} billion`, color:'var(--mint)', size:150, y:820, sub:'in one day.', subAt:.42},   //   over arena → grid → Times Square
+  {t0:T[3],  t1:T[4],   kind:'cap', text:'It came down to one name.', y:1260},
+  {t0:T[4],  t1:T[6],   kind:'cap', text:'Then its CEO stepped down.', y:1290},
+  {t0:T[6],  t1:T[8],   kind:'num', text:`−${PCT_DOWN}%`, color:'var(--rose)', size:230, y:790, sub:'from its October peak.', subAt:.16},
+  {t0:T[10], t1:T[12],  kind:'cap', text:'The board voted', y:420},                                                // holds across GTC → the zap, above "him back."
+  {t0:T[12], t1:T[14],  kind:'cap', text:'Unanimously.'},
+  {t0:T[14], t1:T[15],  kind:'cap', text:'But zoom out.'},
+  {t0:T[16], t1:T[17],  kind:'cap', text:"He's back.", style:'font-size:66px;font-weight:600'},
+];
+function buildLine(L){
+  const y=L.y??930;
+  if(L.kind==='cap'){L.n=el(`<div class="cap" style="top:${y}px;${L.style||''}">${L.text.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,textL);L.w=[...L.n.querySelectorAll('.w')]}
+  else{L.n=el(`<div class="num" style="top:${y}px;color:${L.color};font-size:${L.size}px">${[...L.text].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')}</div>`,textL);L.c=[...L.n.querySelectorAll('.c')];
+    if(L.sub){L.s=el(`<div class="cap" style="top:${y+L.size+40}px">${L.sub.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,textL);L.sw=[...L.s.querySelectorAll('.w')]}}
+}
+const words=(ws,t,t0,step=.045,dur=.2)=>ws.forEach((w,i)=>{const k=E.out(P(t,t0+i*step,t0+i*step+dur));css(w,{opacity:k,transform:`scale(${lerp(1.08,1,k)})`,filter:k<1?`blur(${(1-k)*9}px)`:'none'})});
+const chars=(cs,t,t0)=>cs.forEach((c,i)=>{const a=P(t,t0+i*.016,t0+i*.016+.28),k=E.back(a);css(c,{opacity:clamp(a*3),transform:`scale(${lerp(1.5,1,k)})`,transformOrigin:'50% 75%',filter:a<1?`blur(${(1-clamp(a*1.5))*14}px)`:'none'})});
+function playLines(t){for(const L of LINES){const on=t>=L.t0&&t<L.t1;for(const n of [L.n,L.s])if(n)css(n,{display:on?'block':'none'});if(!on)continue;
+  if(L.kind==='cap')words(L.w,t,L.t0);else{chars(L.c,t,L.t0+.02);if(L.s)words(L.sw,t,L.t0+L.subAt)}}}
+
+// ================= shots =================
 function shotWrap(){const w=el(`<div class="L shot"></div>`,stage);const media=el(`<div class="L"></div>`,w);const scrim=el(`<div class="L"></div>`,w);const ui=el(`<div class="L"></div>`,w);return {w,media,scrim,ui}}
-const band=(s,y=960,a=.45)=>css(s.scrim,{background:`radial-gradient(ellipse 760px 260px at 540px ${y}px,rgba(0,0,0,${a}),rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.35))`});
+const band=(s,y=960,a=.45)=>css(s.scrim,{background:`radial-gradient(ellipse 760px 280px at 540px ${y}px,rgba(0,0,0,${a}),rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.3))`});
 function photo(parent,src,w,h,fx=.5,fy=.5,filter=''){const H=1920,W=w*H/h,k=Math.max(1,1080/W);const n=document.createElement('img');n.className='ph';n.src=src;
   const ww=W*k,hh=H*k;css(n,{width:ww+'px',height:hh+'px',left:(540-ww*fx)+'px',top:(960-hh*fy)+'px',transformOrigin:`${ww*fx}px ${hh*fy}px`,filter});parent.appendChild(n);return n}
-const CLIPN={sign:30,board:18,cables:18,wallst:18,crowd:18,coins:18,times:18,ticker:30,fall:42,rise:58,city:58};
-function clip(s,name,from=0){const n=document.createElement('img');n.className='ph';css(n,{width:'1080px',height:'1920px',transformOrigin:'540px 960px'});n._name=name;n._from=from;s.media.appendChild(n);return n}
+const CLIPN={sign:30,board:18,cables:18,wallst:19,crowd:20,coins:19,times:19,ticker:30,fall:42,rise:58,city:58};
+const fpath=(name,f)=>`build/frames-section/${name}/${String(Math.max(1,Math.min(CLIPN[name],f))).padStart(4,'0')}.jpg`;
+function clip(parent,name,from=0,box=null){const n=document.createElement('img');n.className='ph';css(n,box?{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px',objectFit:'cover',transformOrigin:'50% 50%'}:{width:'1080px',height:'1920px',transformOrigin:'540px 960px'});n._name=name;n._from=from;parent.appendChild(n);return n}
 const pending=[];
-function clipFrame(img,st){const f=Math.min(CLIPN[img._name],1+img._from+Math.max(0,Math.floor(st*30)));const src=`build/frames-section/${img._name}/${String(f).padStart(4,'0')}.jpg`;if(!img.src.endsWith(src)){img.src=src;pending.push(img.decode().catch(()=>0))}}
-
-// ================= type =================
-// caption: words land one after another on the cut (fast — the shots are 0.47 s), soft focus → sharp, a 4 % settle
-function cap(parent,text,y=930,extra=''){const n=el(`<div class="cap" style="top:${y}px;${extra}">${text.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,parent);n._w=[...n.querySelectorAll('.w')];return n}
-function playCap(n,t,t0,step=.055,dur=.24){n._w.forEach((w,i)=>{const k=E.out(P(t,t0+i*step,t0+i*step+dur));css(w,{opacity:k,transform:`scale(${lerp(1.08,1,k)})`,filter:k<1?`blur(${(1-k)*9}px)`:'none'})})}
-// number punch: the figure pops with one overshoot
-function num(parent,text,y=820,color='#fff',size=200){const n=el(`<div class="num" style="top:${y}px;color:${color};font-size:${size}px">${[...text].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')}</div>`,parent);n._c=[...n.querySelectorAll('.c')];return n}
-function playNum(n,t,t0){n._c.forEach((c,i)=>{const a=P(t,t0+i*.02,t0+i*.02+.32),k=E.back(a);css(c,{opacity:clamp(a*3),transform:`scale(${lerp(1.5,1,k)})`,transformOrigin:'50% 75%',filter:a<1?`blur(${(1-clamp(a*1.5))*14}px)`:'none'})})}
+function setSrc(img,src){if(!img.src.endsWith(src)){img.src=src;pending.push(img.decode().catch(()=>0))}}
+function clipFrame(img,st,name=img._name){img._name=name;setSrc(img,fpath(name,1+img._from+Math.max(0,Math.floor(st*30))))}
 
 // ================= fx =================
 const fx=document.getElementById('fx').getContext('2d');
 const FLARES=[];const flare=(x,y,k,rgb)=>{if(k>0)FLARES.push([x,y,k,rgb])};
+let FLASH=0;
 function drawFx(t,frame){
   fx.clearRect(0,0,1080,1920);
   for(const [x,y,k,rgb] of FLARES){fx.save();fx.globalCompositeOperation='screen';
@@ -82,107 +102,105 @@ function drawFx(t,frame){
   for(const m of MOSH){if(t>=m-.04&&t<=m+.08){const r=rng(Math.round(m*100)+frame*17);const n=6+Math.floor(r()*6);
     for(let j=0;j<n;j++){const y=r()*1920,h=80+r()*420,x=r()*600,w=260+r()*800;fx.globalCompositeOperation=r()<.5?'screen':'source-over';fx.fillStyle=r()<.55?`rgba(125,255,168,${.35+r()*.4})`:`rgba(16,52,62,${.7+r()*.3})`;fx.fillRect(x,y,w,h)}fx.globalCompositeOperation='source-over'}}
   if(t>=DROP-.12&&t<DROP+.32){const k=t<DROP?E.in(P(t,DROP-.12,DROP)):1-E.out(P(t,DROP,DROP+.32));fx.fillStyle=`rgba(255,255,255,${.92*k})`;fx.fillRect(0,0,1080,1920)}
+  if(FLASH>0){fx.fillStyle=`rgba(255,255,255,${FLASH})`;fx.fillRect(0,0,1080,1920)}
   const v=fx.createRadialGradient(540,900,520,540,960,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.28)');fx.fillStyle=v;fx.fillRect(0,0,1080,1920);
 }
 
 const SH=[];const def=(build,render)=>{const s=shotWrap();Object.assign(s,build(s)||{});s.render=render;SH.push(s);return s};
 const push=(img,k,a=1,b=1.07)=>css(img,{transform:`scale(${lerp(a,b,E.push(k))})`});
 
-// ── COLD OPEN (0 → 2.55): the number first ──────────────────────────────────────────────────────────────────────────
-// 1 A · the keynote arena (Nvidia's own stage)
-def(s=>({img:photo(s.media,'assets/stills/ces-arena.jpg',1920,1081,.47,.5,'brightness(1.05) saturate(1.1)'),c:cap(s.ui,'Nvidia added')}),
-(s,t,st,k)=>{const sl=E.expo(P(t,0,.45));css(s.img,{transform:`scale(${lerp(1.3,1.0,sl)*lerp(1,1.05,E.push(k))}) rotate(${lerp(-4,-1,sl)}deg)`});playCap(s.c,t,.05);band(s)});
-// 2 B · coins under a studio light — the figure
-def(s=>({img:clip(s,'coins'),n:num(s.ui,`$${ADDED} billion`,830,'var(--mint)',150)}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k);playNum(s.n,t,T[1]+.02);band(s,920,.5)});
-// 3 B · Times Square, the red ticker
-def(s=>({img:clip(s,'times'),c:cap(s.ui,'in one day.')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.02,1.1);playCap(s.c,t,T[2]+.02);band(s)});
-// 4 A · the board Jensen Huang signed (Nvidia GH200, QCT booth)
-def(s=>({img:clip(s,'sign'),c:cap(s.ui,'It came down to one name.',1260)}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.06);playCap(s.c,t,T[3]+.05,.07);band(s,1290,.55)});
-
-// ── SETUP (2.55 → 5.83): the past, in black and white ───────────────────────────────────────────────────────────────
-// 5 B · archival WALL ST. sign
-def(s=>({img:clip(s,'wallst'),c:cap(s.ui,'Earlier this month,')}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.14,1.2,E.push(k))})`});playCap(s.c,t,T[4]+.03);band(s)});
-// 6 A · Huang
-def(s=>({img:photo(s.media,'assets/huang.jpg',1745,2324,.5,.42),c:cap(s.ui,"Nvidia's CEO stepped down.",1290)}),
-(s,t,st,k)=>{css(s.img,{transform:`scale(${lerp(1.12,1.04,E.inOut(k))})`});playCap(s.c,t,T[5]+.04,.07);band(s,1320,.6)});
-// 7 B · archival crowd
-def(s=>({img:clip(s,'crowd'),c:cap(s.ui,'The stock kept falling.')}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.14,1.22,E.push(k))})`});playCap(s.c,t,T[6]+.03);band(s)});
-// 8 B · a ticker screen — the drawdown
-def(s=>({img:clip(s,'ticker'),n:num(s.ui,`−${PCT_DOWN}%`,790,'var(--rose)',230),c:cap(s.ui,'from its October peak.',1050)}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.08);playNum(s.n,t,T[7]+.02);playCap(s.c,t,T[7]+.32);band(s,930,.55)});
-// 9 B · a trader, hand to his face
-def(s=>({img:clip(s,'fall',14),c:cap(s.ui,'Then,')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.08);playCap(s.c,t,T[8]+.03);band(s)});
-
-// ── TURN (5.83 → 6.30): a line on black, then the held breath ───────────────────────────────────────────────────────
-// 10 K · "Monday morning." with a cursor (the music goes silent at 6.05)
-def(s=>({c:el(`<div class="cap" style="top:930px;font-size:50px;text-shadow:none"><span class="tx"></span><span class="cur" style="display:inline-block;width:5px;height:54px;background:#fff;vertical-align:-10px;margin-left:6px"></span></div>`,s.ui)}),
-(s,t,st,k)=>{const full='Monday morning.';const n=Math.floor(clamp(P(t,T[9]+.02,T[9]+.3))*full.length);s.c.querySelector('.tx').textContent=full.slice(0,n);
-  css(s.c.querySelector('.cur'),{opacity:(n<full.length||Math.floor(t*4)%2===0)?1:0})});
-
-// ── THE DROP (6.30 → 12.39) ─────────────────────────────────────────────────────────────────────────────────────────
-// 11 O · the gap fires: Friday's close → Monday's close (real 3D: glass ribbon, reflective floor, crane + dolly)
+// 1 A · the keynote arena — frame-0 slam zoom
+def(s=>({img:photo(s.media,'assets/stills/ces-arena.jpg',1920,1081,.47,.5,'brightness(1.05) saturate(1.1)')}),
+(s,t,st,k)=>{const sl=E.expo(P(t,0,.45));css(s.img,{transform:`scale(${lerp(1.3,1.0,sl)*lerp(1,1.05,E.push(k))}) rotate(${lerp(-4,-1,sl)}deg)`});band(s)});
+// 2 B · the GRID montage under "$951 billion": six tiles fly in, then keep swapping footage on the 8th notes (the opener grammar of R2, ours)
+const POOL=['coins','times','ticker','board','cables','rise','sign','city'];
+def(s=>{const tiles=[];const W=528,H=632;
+  for(let i=0;i<6;i++){const r=Math.floor(i/2),c=i%2;const box=[c*(W+24),r*(H+12),W,H];tiles.push(clip(s.media,POOL[i],i*2,box))}return {tiles}},
+(s,t,st,k)=>{const half=BEAT/2;
+  s.tiles.forEach((tl,i)=>{const a=E.expo(P(t,T[1]+i*.035,T[1]+i*.035+.3));const swap=Math.floor((t-T[1])/half);const name=POOL[(i+swap*3)%POOL.length];
+    clipFrame(tl,st,name);css(tl,{opacity:clamp(a*2),transform:`scale(${lerp(1.25,1,a)*lerp(1,1.06,E.push(k))})`,filter:`brightness(${lerp(1.6,.78,a)})`})});
+  css(s.media,{transform:`scale(${lerp(1.0,1.08,E.inOut(k))})`,transformOrigin:'540px 960px'});band(s,940,.6)});
+// 3 B · Times Square
+def(s=>({img:clip(s.media,'times')}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.02,1.1);band(s)});
+// 4 A · the board Jensen Huang signed
+def(s=>({img:clip(s.media,'sign')}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.06);band(s,1290,.55)});
+// 5 B · archival WALL ST. sign (scaled from the top so the burned-in timecode leaves the frame)
+def(s=>({img:clip(s.media,'wallst')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.14,1.22,E.push(k))})`});band(s,1290,.5)});
+// 6 A · Huang in black and white — the line carries over from the sign
+def(s=>({img:photo(s.media,'assets/huang.jpg',1745,2324,.5,.42)}),(s,t,st,k)=>{css(s.img,{transform:`scale(${lerp(1.1,1.04,E.inOut(k))})`});band(s,1320,.6)});
+// 7 B · ticker — "−48%"
+def(s=>({img:clip(s.media,'ticker')}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.1);band(s,930,.55)});
+// 8 B · archival crowd — the number holds across the cut
+def(s=>({img:clip(s.media,'crowd')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.16,1.24,E.push(k))})`});band(s,930,.6)});
+// 9 K · "Monday morning." types on black (the music falls silent at 6.05)
+def(s=>({c:el(`<div class="cap" style="top:930px;font-size:52px;text-shadow:none"><span class="tx"></span><span class="cur" style="display:inline-block;width:5px;height:56px;background:#fff;vertical-align:-10px;margin-left:6px"></span></div>`,s.ui)}),
+(s,t,st,k)=>{const full='Monday morning.';const n=Math.floor(clamp(P(t,T[8]+.03,T[8]+.38))*full.length);s.c.querySelector('.tx').textContent=full.slice(0,n);css(s.c.querySelector('.cur'),{opacity:(n<full.length||Math.floor(t*4)%2===0)?1:0})});
+// 10 O · the gap fires — Friday's close → Monday's close (3D), "+31%" lands early and holds
 def(s=>{const gl=GL.makeRise(DAILY,INTRA,FRI);s.media.appendChild(gl.canvas);
-  return {gl,tag:el(`<div class="tag" style="left:0;width:1080px;text-align:center;top:300px">NVDA · Monday 23 Nov · close</div>`,s.ui),
-    ctr:el(`<div class="num" style="top:336px;font-size:96px;letter-spacing:-.04em">${money(FRI)}</div>`,s.ui),n:num(s.ui,`+${PCT_UP}%`,1180,'var(--mint)',230)}},
-(s,t,st,k)=>{
-  const g0=s.gl,D=g0.D,I=g0.I,last=D[D.length-1];
-  const gk=E.expo(P(t,DROP+.06,DROP+.5)),ik=E.inOut(P(t,DROP+.5,DROP+1.45));let line=[];
+  return {gl,tag:el(`<div class="tag" style="left:0;width:1080px;text-align:center;top:300px">NVDA · Monday 23 Nov · close</div>`,s.ui),ctr:el(`<div class="num" style="top:336px;font-size:96px;letter-spacing:-.04em">${money(FRI)}</div>`,s.ui),
+    n:el(`<div class="num" style="top:1180px;color:var(--mint);font-size:240px">${[...`+${PCT_UP}%`].map(c=>`<span class="c">${c}</span>`).join('')}</div>`,s.ui)}},
+(s,t,st,k)=>{const g0=s.gl,D=g0.D,I=g0.I,last=D[D.length-1];
+  const gk=E.expo(P(t,DROP+.06,DROP+.45)),ik=E.inOut(P(t,DROP+.45,DROP+1.15));let line=[];
   if(gk>0)line=[[last[0],last[1]],[lerp(last[0],I[0][0],gk),lerp(last[1],I[0][1],gk)]];
   if(gk>=1)line=[[last[0],last[1]],...partial(I,ik)];
-  const c=E.inOut(P(t,DROP,DROP+1.5)),yF=g0.Y(FRI);
-  const pr=g0.render({pts:line,cam:lerpV([last[0]+1.5,yF+.3,3.6],[1.2,3.2,11.8],c),target:lerpV([last[0]+.35,yF+.9,0],[.2,1.6,0],c),roll:lerp(7,-1,c)});
-  if(pr.head)flare(pr.head[0],pr.head[1],((gk>0&&gk<1)?.5:0)+E.out(P(t,DROP+1.45,DROP+1.65))*.7,'125,255,168');
+  const c=E.inOut(P(t,DROP,DROP+1.3)),yF=g0.Y(FRI);
+  const dr=Math.max(0,t-(DROP+1.3));
+  const pr=g0.render({pts:line,cam:lerpV([last[0]+1.5,yF+.3,3.6],[1.2,3.2,11.8],c).map((v,i)=>v+[.9,.25,-1.1][i]*dr),target:lerpV([last[0]+.35,yF+.9,0],[.2,1.6,0],c),roll:lerp(7,-1,c)-dr*2});
+  if(pr.head)flare(pr.head[0],pr.head[1],((gk>0&&gk<1)?.5:0)+E.out(P(t,DROP+1.15,DROP+1.35))*.7,'125,255,168');
   css(s.tag,{opacity:E.out(P(t,DROP+.1,DROP+.35))});css(s.ctr,{opacity:E.out(P(t,DROP+.1,DROP+.35)),color:gk>=1?'var(--mint)':'#fff'});
-  s.ctr.textContent=money(gk<1?FRI:(ik>=1?CLOSE:INTRA[Math.floor(ik*(INTRA.length-1)+1e-6)]));   // real 5-min bars, then the official close
-  playNum(s.n,t,DROP+1.4);band(s,1280,.35)});
-// 12 A · the green GTC building
-def(s=>({img:photo(s.media,'assets/stills/gtc-building.jpg',1468,1958,.5,.42),c:cap(s.ui,'The board voted')}),
-(s,t,st,k)=>{push(s.img,k,1.0,1.08);playCap(s.c,t,T[11]+.02);band(s)});
-// 13 A · "him back." behind his head (cutout in front of the type), colour returns to him
-def(s=>{const plate=photo(s.media,'assets/stills/huang-plate.jpg',1080,1920,.5,.5);
-  const big=el(`<div class="giant" style="top:575px;font-size:210px;color:#fff">${[...'him back.'].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')}</div>`,s.media);
-  const cut=photo(s.media,'assets/stills/huang-cut.png',1080,1920,.5,.5);return {plate,big,cut,bc:[...big.querySelectorAll('.c')]}},
-(s,t,st,k)=>{const c=E.out(P(t,T[12],T[12]+.47));css(s.plate,{transform:`scale(${lerp(1.06,1,c)})`});css(s.cut,{transform:`scale(${lerp(1.14,1,c)})`});css(s.big,{transform:`scale(${lerp(1.08,1,c)})`});
-  s.bc.forEach((ch,i)=>{const a=P(t,T[12]+i*.022,T[12]+i*.022+.26),kk=E.back(a);css(ch,{opacity:clamp(a*3),transform:`scale(${lerp(1.4,1,kk)})`,filter:a<1?`blur(${(1-clamp(a*1.5))*12}px)`:'none'})});band(s,600,0)});
-// 14 B · data-centre cabling
-def(s=>({img:clip(s,'cables'),c:cap(s.ui,'Unanimously.')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.1);playCap(s.c,t,T[13]+.02);band(s)});
-// 15 A · the Grace Hopper board — the rupee figure
-def(s=>({img:clip(s,'board'),n:num(s.ui,`₹${LAKH_CR} lakh crore`,830,'var(--mint)',118),c:cap(s.ui,"That's the value it added.",1010)}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.0,1.08,E.inOut(k))})`});playNum(s.n,t,T[14]+.02);playCap(s.c,t,T[14]+.4,.06);band(s,920,.55)});
-// 16 B · a trader's screen climbs
-def(s=>({img:clip(s,'rise',10),c:cap(s.ui,'But zoom out.')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.02,1.1);playCap(s.c,t,T[15]+.05,.08);band(s)});
-// 17 K · the giant number (full frame)
-def(s=>({n:el(`<div class="giant" style="top:560px;font-size:600px;color:var(--rose)">${[...`${BELOW}%`].map(c=>`<span class="c">${c}</span>`).join('')}</div>`,s.ui),c:cap(s.ui,'still below its October peak.',1150,'text-shadow:none')}),
-(s,t,st,k)=>{const nc=[...s.n.querySelectorAll('.c')];nc.forEach((ch,i)=>{const a=P(t,T[16]+i*.04,T[16]+i*.04+.34),kk=E.back(a);css(ch,{opacity:clamp(a*3),transform:`translateY(${(1-kk)*-60}px) scale(${lerp(1.25,1,kk)})`,filter:a<1?`blur(${(1-clamp(a*1.4))*16}px)`:'none'})});
-  css(s.n,{transform:`scale(${lerp(1,1.03,E.inOut(k))})`});playCap(s.c,t,T[16]+.35,.06)});
-// 18 B · the city at night — the quiet line
-def(s=>({img:clip(s,'city'),c:cap(s.ui,"He's back.",930,'font-size:64px;font-weight:600')}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.1,1.0,E.out(k))})`});playCap(s.c,t,T[17]+.2,.09,.35);band(s)});
-// 19 O · black, then the last hit: the chip powers on — "The stock? Not yet."
+  s.ctr.textContent=money(gk<1?FRI:(ik>=1?CLOSE:INTRA[Math.floor(ik*(INTRA.length-1)+1e-6)]));
+  chars([...s.n.querySelectorAll('.c')],t,DROP+.9);band(s,1300,.35)});
+// 11 A · the green GTC building
+def(s=>({img:photo(s.media,'assets/stills/gtc-building.jpg',1468,1958,.5,.42)}),(s,t,st,k)=>{push(s.img,k,1.0,1.08);band(s)});
+// 12 A · Huang — black and white, then the colour ZAPS back: blinks, a red/cyan split, a flash — as "him back." lands behind his head
+def(s=>{const mk=(src,filter)=>{const g=el(`<div class="L"></div>`,s.media);const pl=photo(g,'assets/stills/huang-plate.jpg',1080,1920,.5,.5);const big=el(`<div class="giant" style="top:575px;font-size:210px;color:#fff">him back.</div>`,g);
+    const ct=photo(g,'assets/stills/huang-cut.png',1080,1920,.5,.5);css(g,{filter});return {g,pl,ct,big}};
+  const base=mk(),r=mk('','url(#onlyR)'),gb=mk('','url(#onlyGB)');css(r.g,{mixBlendMode:'screen'});css(gb.g,{mixBlendMode:'screen'});return {base,r,gb}},
+(s,t,st,k)=>{const f=Math.round(st*30);
+  // frame script (30 fps): 0–7 B&W hold · 8–9 colour + split · 10 white flash · 11–12 B&W · 13–14 colour, wide split · 15 inverted blink · 16–17 colour, split decays · 18+ colour
+  const Z=[['bw',0],['bw',0],['bw',0],['bw',0],['bw',0],['bw',0],['bw',0],['bw',0],['col',18],['col',12],['flash',0],['bw',0],['bw',0],['col',30],['col',22],['inv',0],['col',10],['col',4]];
+  const [mode,dx]=f<Z.length?Z[f]:['col',0];FLASH=mode==='flash'?.85:0;
+  const c=E.out(P(t,T[11],T[11]+.9));const sc=n=>`scale(${n})`;
+  for(const L of [s.base,s.r,s.gb]){css(L.pl,{transform:sc(lerp(1.06,1,c))});css(L.ct,{transform:sc(lerp(1.14,1,c))});css(L.big,{transform:sc(lerp(1.08,1,c)),opacity:clamp((st-.12)/.12)})}
+  const split=mode==='col'&&dx>0;
+  css(s.base.g,{display:split?'none':'block',filter:mode==='bw'?'grayscale(1) contrast(1.2) brightness(1.05)':mode==='inv'?'invert(1) hue-rotate(180deg)':mode==='flash'?'brightness(2)':'saturate(1.25) contrast(1.05)'});
+  css(s.r.g,{display:split?'block':'none',transform:`translateX(${dx}px)`});css(s.gb.g,{display:split?'block':'none',transform:`translateX(${-dx}px)`});
+  band(s,600,0)});
+// 13 B · data-centre cabling — "Unanimously." starts here and holds across the next cut
+def(s=>({img:clip(s.media,'cables')}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.1);band(s)});
+// 14 A · the Grace Hopper board
+def(s=>({img:clip(s.media,'board')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.0,1.08,E.inOut(k))})`});band(s)});
+// 15 B · a trader's screen climbs — "But zoom out."
+def(s=>({img:clip(s.media,'rise',10)}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.02,1.12);band(s)});
+// 16 K · the giant 31 % — Times Square's red tickers play INSIDE the letters (R3's letters-as-windows, ours), rose rim, the line under it
+def(s=>({n:el(`<div class="giant" style="top:590px;font-size:540px;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:1080px 1920px;background-position:0 -560px;-webkit-text-stroke:3px rgba(255,154,150,.9)">${BELOW}%</div>`,s.ui),
+  c:el(`<div class="cap" style="top:1160px;text-shadow:none">${'still below its October peak.'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,s.ui)}),
+(s,t,st,k)=>{const f=1+Math.floor(st*30)%19;const src=fpath('times',f);css(s.n,{backgroundImage:`linear-gradient(rgba(255,120,110,.12),rgba(255,120,110,.12)),url(${src})`,backgroundSize:`${lerp(1260,1080,E.inOut(k))}px auto`,backgroundPosition:`${lerp(-120,0,E.inOut(k))}px ${lerp(-700,-480,E.inOut(k))}px`});
+  const im=new Image();im.src=src;pending.push(im.decode().catch(()=>0));
+  const a=E.back(P(t,T[15],T[15]+.36));css(s.n,{opacity:clamp(P(t,T[15],T[15]+.12)),transform:`scale(${lerp(1.3,1,a)*lerp(1,1.1,E.inOut(k))}) rotate(${lerp(0,-2.5,E.inOut(k))}deg)`,filter:a<1?`blur(${(1-clamp(P(t,T[15],T[15]+.3)))*16}px)`:'none'});
+  words([...s.c.querySelectorAll('.w')],t,T[15]+.4)});
+// 17 B · the city at night — the quiet line
+def(s=>({img:clip(s.media,'city')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.16,1.04,E.inOut(k))}) translateX(${lerp(40,-40,E.inOut(k))}px)`});band(s)});
+// 18 O · black, then the last hit: the chip powers on — "The stock? Not yet."
 def(s=>{const gl=GL.makeChip();s.media.appendChild(gl.canvas);
   return {gl,logo:el(`<img src="assets/logo-nvidia-white.svg" style="position:absolute;left:400px;top:1040px;width:280px">`,s.ui),
-    c:cap(s.ui,'The stock? Not yet.',1150,'font-size:84px;font-weight:700;letter-spacing:-.04em;text-shadow:none'),brand:el(`<div class="tag" style="left:0;width:1080px;text-align:center;top:1420px;color:#fff">Rupee Mechanics</div>`,s.ui)}},
+    c:el(`<div class="cap" style="top:1150px;font-size:84px;font-weight:700;letter-spacing:-.04em;text-shadow:none">${'The stock? Not yet.'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,s.ui),
+    brand:el(`<div class="tag" style="left:0;width:1080px;text-align:center;top:1420px;color:#fff">Rupee Mechanics</div>`,s.ui)}},
 (s,t,st,k)=>{const on=t>=HIT;css(s.gl.canvas,{opacity:on?1:0});if(!on){for(const n of [s.logo,s.c,s.brand])css(n,{opacity:0});return}
-  css(s.c,{opacity:1});const turn=E.out(P(t,HIT-.15,15)),pw=E.out(P(t,HIT,HIT+.5));
-  s.gl.render({rotY:lerp(-.75,.18,turn),tilt:lerp(.1,0,turn),power:pw,cam:[0,lerp(9.6,9.0,turn),lerp(16.5,15.2,turn)],target:[0,-3.6,0]});
-  const a=E.out(P(t,HIT,HIT+.3));css(s.logo,{opacity:a,filter:a<1?`blur(${(1-a)*8}px)`:'none'});playCap(s.c,t,HIT+.05,.09,.3);css(s.brand,{opacity:E.out(P(t,HIT+.5,HIT+.8))})});
+  css(s.c,{opacity:1});const turn=E.inOut(P(t,HIT-.4,15.2)),pw=E.out(P(t,HIT,HIT+.5));
+  s.gl.render({rotY:lerp(-1.25,.45,turn),tilt:lerp(.1,0,turn),power:pw,cam:[0,lerp(9.6,9.0,turn),lerp(16.5,15.2,turn)],target:[0,-3.6,0]});
+  const a=E.out(P(t,HIT,HIT+.3));css(s.logo,{opacity:a,filter:a<1?`blur(${(1-a)*8}px)`:'none'});words([...s.c.querySelectorAll('.w')],t,HIT+.05,.09,.3);css(s.brand,{opacity:E.out(P(t,HIT+.5,HIT+.8))})});
 
 // ================= the frame =================
+LINES.forEach(buildLine);
 window.R=async function(t){
-  const frame=Math.round(t*30);FLARES.length=0;pending.length=0;
+  const frame=Math.round(t*30);FLARES.length=0;pending.length=0;FLASH=0;
   for(let i=0;i<SH.length;i++){
     const s=SH[i],on=t>=T[i]&&t<T[i+1];
     css(s.w,{display:on?'block':'none',zIndex:String(i+1)});
-    if(on){const st=t-T[i];s.render(s,t,st,clamp(st/(T[i+1]-T[i])));css(s.media,{filter:BW.has(i)?'grayscale(1) contrast(1.25) brightness(1.08)':'none'})}
+    if(on){const st=t-T[i];s.render(s,t,st,clamp(st/(T[i+1]-T[i])));if(i!==11)css(s.media,{filter:BW.has(i)?'grayscale(1) contrast(1.25) brightness(1.08)':'none'})}
   }
+  playLines(t);
   await Promise.all(pending);
   drawFx(t,frame);
 };

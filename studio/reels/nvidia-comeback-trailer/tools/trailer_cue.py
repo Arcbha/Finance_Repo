@@ -101,18 +101,18 @@ drone = lp(saw(hz(E1), dn) * .5 + saw(hz(E1), dn, detune=6) * .5 + np.sin(2 * np
 drone *= np.minimum(1, dt / 1.2) * (.35 + .65 * dt / dt[-1]) * np.minimum(1, (dn - np.arange(dn)) / (.03 * SR))
 add(st(drone, 0, .18), 0.6, send=.2)
 # 0.67 → 5.83 · ticking clock on every beat through the cold open and the past (accent on the bar) + a soft off-beat
-for b in beats(0.67, 5.83):
+for b in beats(0.67, 5.60):
     add(st(tick(.42 if abs(((b - DROP) / BEAT) % 4) < .01 else .28), .25), b, send=.15)
     add(st(tick(.16, 4500), -.3), b + BEAT / 2)
 # solo piano, falling with the price
-for t, m in [(2.55, E4), (3.02, 62), (3.96, 60), (4.43, B3)]:
+for t, m in [(2.55, E4), (3.49, 62), (4.66, 60), (5.13, B3)]:
     add(st(piano(m, 2.4, .32), -.15), t, send=.55)
 # 4.43 → 5.9 · sub 'downer' under the −48 %
 sn = int(1.5 * SR); stt = T(sn)
-add(st(np.tanh(glide(98, 30, sn, 1.3) * 1.6) * np.sin(np.pi * np.clip(stt / 1.5, 0, 1)) ** .7, 0, .3), 4.43)
+add(st(np.tanh(glide(98, 30, sn, 1.3) * 1.6) * np.sin(np.pi * np.clip(stt / 1.5, 0, 1)) ** .7, 0, .3), 4.66)
 # 5.36 → 6.05 · heartbeat into the black card; one high piano note
-add(st(heartbeat(.45)), 5.36); add(st(heartbeat(.5)), 5.83)
-add(st(piano(76, 3.0, .22), .2), 5.83, send=.8)
+add(st(heartbeat(.45)), 5.13); add(st(heartbeat(.5)), 5.60)
+add(st(piano(76, 3.0, .22), .2), 5.60, send=.8)
 # riser into the silence
 add(st(noise_riser(1.05, .22), .1), 5.0, send=.2)
 add(st(pitch_riser(E2, E4, 1.05, .22), -.1), 5.0, send=.2)
@@ -123,7 +123,7 @@ LATE = [(st(reverse_swell(.55, .35), 0), 6.05 - .55)]
 add(st(braam([E2, B2, E3, G3], 2.2, 1.0)), DROP, send=.3)
 add(st(impact(1.0, 2.6)), DROP, send=.2)
 chords = [(DROP, [E2, G3, B3], E2 - 12), (DROP + 4 * BEAT, [48, 52, 55], 36), (DROP + 8 * BEAT, [43, 47, 50], 31), (DROP + 12 * BEAT, [50, 54, 57], 38)]
-DRIVE_END = DROP + 13 * BEAT                                     # 12.39 · the drums drop out for the honest line
+DRIVE_END = DROP + 13.5 * BEAT                                   # 12.63 · the drums drop out for the honest line
 for i, (t0, notes, root) in enumerate(chords):
     t1 = min(t0 + 4 * BEAT, DRIVE_END if i == 3 else t0 + 4 * BEAT)
     # 8th-note ostinato bass (pedal on the root)
@@ -147,10 +147,11 @@ for k, t in enumerate(np.arange(DROP + 8 * BEAT, DRIVE_END - 1e-6, BEAT / 4)):
     add(st(pluck([67, 71, 74, 79][k % 4] + (12 if t > DROP + 12 * BEAT else 0), .16, .1 + .12 * (t - DROP - 8 * BEAT) / (6 * BEAT)), (.5 if k % 2 else -.5)), t, send=.3)
 add(st(noise_riser(DRIVE_END - (DROP + 10 * BEAT), .2)), DROP + 10 * BEAT, send=.2)
 # hits on the cuts
-for t in (DROP + 4 * BEAT, DROP + 6 * BEAT, DROP + 9 * BEAT): add(st(impact(.5, 1.4)), t, send=.15)
-add(st(braam([E2, B2, E3], 1.2, .7)), DROP + 11 * BEAT, send=.2); add(st(impact(.85, 1.6)), DROP + 11 * BEAT, send=.15)   # the giant 31 %
+for t in (DROP + 4 * BEAT, DROP + 7 * BEAT, DROP + 9 * BEAT): add(st(impact(.5, 1.4)), t, send=.15)
+add(st(impact(.6, 1.0)), DROP + 5.25 * BEAT + 8 / 30, send=.1)   # the colour zap on Huang
+add(st(braam([E2, B2, E3], 1.2, .7)), DROP + 10.5 * BEAT, send=.2); add(st(impact(.85, 1.6)), DROP + 10.5 * BEAT, send=.15)   # the giant 31 %
 # 12.86 → 13.33 · the dip: pad holds (above), the clock comes back softly
-for b in beats(12.39, 13.33): add(st(tick(.3), .2), b, send=.2)
+for b in beats(12.63, 13.33): add(st(tick(.3), .2), b + BEAT / 2 if b < 12.6 else b, send=.2)
 # 13.33 → 13.80 · black: a reverse swell sucks into the last hit
 LATE.append((st(reverse_swell(.45, .4)), 13.80 - .45))
 # 13.80 · "back." — the last hit, ringing out into silence
@@ -177,7 +178,7 @@ with wave.open(str(out / 'track.wav'), 'wb') as w: w.setnchannels(2); w.setsampw
 json.dump({"id": "nvidia-trailer-v5", "title": "Comeback — trailer cue (RM original)", "creator": "Rupee Mechanics (composed in code, studio/reels/nvidia-comeback-trailer/tools/trailer_cue.py)",
            "genre": ["trailer", "hybrid orchestral"], "license": "cc0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "credit": "",
            "duration": DUR, "params": {"bpm": BPM, "key": "E minor", "drop": DROP, "progression": "i–VI–III–VII"},
-           "sections": {"sting": [0, 1.5], "cold open (clock)": [0.67, 2.55], "past (clock, piano, downer)": [2.55, 5.83], "card + heartbeat + riser": [5.36, 6.05], "silence": [6.05, 6.30],
-                        "drop + drive": [6.30, 12.39], "dip": [12.39, 13.33], "black": [13.33, 13.80], "last hit": [13.80, 15.0]}},
+           "sections": {"sting": [0, 1.5], "cold open (clock)": [0.67, 2.55], "past (clock, piano, downer)": [2.55, 5.60], "card + heartbeat + riser": [5.13, 6.05], "silence": [6.05, 6.30],
+                        "drop + drive": [6.30, 12.63], "dip": [12.63, 13.33], "black": [13.33, 13.80], "last hit": [13.80, 15.0]}},
           open(out / 'meta.json', 'w'), indent=1)
 print('✓', out / 'track.wav')
