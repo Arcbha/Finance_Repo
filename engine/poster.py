@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Poster engine — single-image poster art (4:5 post, or slide 1 of a carousel) for the poster-artist agent.
+
+  python3 engine/poster.py new <slug> [--cover <carousel slug>] [--replicate]   scaffold studio/posters/<slug>/
+  python3 engine/poster.py check <slug>       before building: moves already used, last poster's recipe/ground (novelty + rotation)
+  python3 engine/poster.py grid <photo> [--box x0,y0,x1,y1] [--step 100]       gridded crop to pin landmarks (source px)
+  python3 engine/poster.py render <slug>      layers → poster.html → poster.png + poster.jpg + measure.json + audit.txt (+ preview)
+  python3 engine/poster.py compare <slug> [<reference image>]                  side-by-side (reference | ours) → compare.jpg
+  python3 engine/poster.py curve              the learning curve: one line per poster (new move, moves, rating)
+  python3 engine/poster.py rate <slug> <1-5> [published|not-published]        record the editor's rating in the registry
+
+studio/posters/<slug>/poster.json drives it (spec: .claude/agents/poster-artist.md § poster.json). Layers come from recipes
+(engine/poster_recipes/<name>.py, or the poster's own recipes/<name>.py) and are cached in build/. The page is the poster's
+own poster.html (fonts: /engine/runtime/fonts/library.css, helpers: /engine/runtime/poster-kit.js), rendered by Chromium at
+`scale`× (2160×2700 for a 4:5 post). Exit 1 = an audit gate failed; the registry (studio/posters/registry.json) is written
+only for a poster that passes. A carousel uses a poster as its cover with slide 1 {"type": "cover", "poster": "<slug>"}.
+"""
+import argparse, asyncio, functools, hashlib, http.server, importlib.util, json, re, shutil, sys, threading
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+POSTERS = ROOT / "studio/posters"
+REGISTRY = POSTERS / "registry.json"
+RECIPES = ROOT / "engine/poster_recipes"
+INDEX = ROOT / "references/index.json"
+GRID_EDGE, GRID_AIM = 54, 72          # carousel grid crop (4:5 → 3:4 takes 34 px a side): text ≥ 54 px from the side edges, aim 72
+COVER_BAR, COVER_FOOT = 110, 92       # a carousel cover leaves the top bar (wordmark) and the footer (Swipe →) to the carousel chrome
+
+
+class SpecError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- spec + context
+def load(slug):
+    d = POSTERS / slug
+    f = d / "poster.json"
+    if not f.exists():
+        raise SpecError(f"no {f.relative_to(ROOT)} (python3 engine/poster.py new {slug})")
+    spec = json.loads(f.read_text())
+    spec.setdefault("size", [1080, 1350]); spec.setdefault("scale", 2); spec.setdefault("mode", "learn")
+    spec.setdefault("for", "post"); spec.setdefault("html", "poster.html"); spec.setdefault("layers", [])
+    if spec["mode"] not in ("learn", "replicate"):
+        raise SpecError("mode: learn | replicate")
+    if spec["for"] not in ("post", "carousel-cover"):
+        raise SpecError("for: post | carousel-cover")
+    if spec["for"] == "carousel-cover" and list(spec["size"]) != [1080, 1350]:
+        raise SpecError("a carousel cover is 1080 × 1350")
+    if not (d / spec["html"]).exists():
+        raise SpecError(f"no {spec['html']} in {d.relative_to(ROOT)}")
+    return d, spec
+
+
+class Ctx:
+    def __init__(self, d, spec):
+        self.dir, self.build = d, d / "build"
+        self.build.mkdir(exist_ok=True)
+        self.scale = int(spec["scale"])
+        self.W, self.H = spec["size"][0] * self.scale, spec["size"][1] * self.scale
+
+    def path(self, rel):
+        p = self.dir / rel
+        return p if p.exists() else ROOT / rel
+
+    def out(self, name):
+        return self.build / name
+
+    def layer(self, name):
+        p = self.build / name
+        if not p.exists():
+            raise SpecError(f"layer {name} not built yet (order the layers so it comes first)")
+        return p
+
+
+def recipe(d, name):
+    mod = name.replace("-", "_")
+    for f in (d / "recipes" / f"{mod}.py", RECIPES / f"{mod}.py"):
+        if f.exists():
+            pkg = "poster_recipes" if f.parent == RECIPES else None
+            if pkg:
+                sys.path.insert(0, str(ROOT / "engine"))
+                return importlib.import_module(f"poster_recipes.{mod}"), f
+            spec = importlib.util.spec_from_file_location(f"local_{mod}", f)
+            m = importlib.util.module_from_spec(spec)
+            sys.path.insert(0, str(ROOT / "engine"))
+            spec.loader.exec_module(m)
+            return m, f
+    have = sorted(p.stem.replace("_", "-") for p in RECIPES.glob("[!_]*.py"))
+    raise SpecError(f"unknown recipe '{name}' (engine: {', '.join(have)}; or write studio/posters/<slug>/recipes/{mod}.py)")
+
+
+def build_layers(d, spec, ctx):
+    cache_f = ctx.build / ".layers.json"
+    cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
+    chain = ""                                       # a layer rebuilds when it, its inputs or any earlier layer changed
+    for p in spec["layers"]:
+        if "recipe" not in p or "out" not in p:
+            raise SpecError("every layer needs recipe + out")
+        mod, f = recipe(d, p["recipe"])
+        deps = [f] + [ctx.path(p[k]) for k in ("photo",) if p.get(k)]
+        for dp in deps:
+            if not dp.exists():
+                raise SpecError(f"{p['recipe']}: missing {dp}")
+        key = hashlib.sha1((chain + json.dumps(p, sort_keys=True) + f"{ctx.W}x{ctx.H}" +
+                            "".join(f"{x}:{x.stat().st_mtime_ns}" for x in deps)).encode()).hexdigest()
+        chain = key
+        if cache.get(p["out"]) == key and (ctx.build / p["out"]).exists():
+            print(f"· {p['out']} (cached)")
+            continue
+        print(f"· {p['recipe']} → build/{p['out']}")
+        mod.build(p, ctx)
+        cache[p["out"]] = key
+    cache_f.write_text(json.dumps(cache, indent=1) + "\n")
+
+
+# ---------------------------------------------------------------- render + measure
+MEASURE_JS = """() => {
+  const out = [];
+  for (const e of document.querySelectorAll('[data-t]')) {
+    const r = e.getBoundingClientRect(); if (!r.width) continue;
+    const c = getComputedStyle(e);
+    const cite = e.closest('[data-cite]');
+    out.push({ role: e.getAttribute('data-t') || 'copy', text: e.innerText.replace(/\\s+/g, ' ').trim(), px: parseFloat(c.fontSize),
+               l: r.left, r: r.right, t: r.top, b: r.bottom, cite: cite ? cite.getAttribute('data-cite') : '',
+               bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero') });
+  }
+  const fonts = [...document.fonts].filter(f => f.status === 'error').map(f => f.family);
+  return { texts: out, failedFonts: fonts };
+}"""
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv.server_address[1]
+
+
+async def shoot(d, spec, out_png):
+    from playwright.async_api import async_playwright
+    port = serve()
+    w, h = spec["size"]
+    async with async_playwright() as p:
+        try:
+            b = await p.chromium.launch()
+        except Exception:  # noqa: BLE001 — cloud sessions ship their own Chromium
+            import glob
+            exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
+            if not exe:
+                raise
+            b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=int(spec["scale"]))
+        errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        await pg.goto(f"http://127.0.0.1:{port}/{d.relative_to(ROOT).as_posix()}/{spec['html']}")
+        await pg.wait_for_load_state("networkidle")
+        await pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
+        if errors:
+            raise SpecError(f"poster.html: {errors[0]}")
+        m = await pg.evaluate(MEASURE_JS)
+        await pg.screenshot(path=str(out_png), type="png")
+        await b.close()
+    return m
+
+
+# ---------------------------------------------------------------- audit
+NUM = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
+
+
+def registry():
+    return json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+
+
+def ref_ids():
+    try:
+        return {c["id"] for c in json.loads(INDEX.read_text())["cards"]}
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def audit(slug, d, spec, m, png):
+    from PIL import Image
+    w, h = spec["size"]
+    rows, ok = [], True
+
+    def check(name, good, seen, want=""):
+        nonlocal ok
+        ok &= bool(good)
+        rows.append(f"{'✓' if good else '✗'} {name}: {seen}" + ("" if good or not want else f"  → {want}"))
+
+    im = Image.open(png)
+    check("Size", im.size == (w * spec["scale"], h * spec["scale"]), f"{im.size[0]}×{im.size[1]}", f"{w * spec['scale']}×{h * spec['scale']}")
+    check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
+          "use a family from engine/runtime/fonts/library.css")
+    T = m["texts"]
+    check("Text roles", bool(T), f"{len(T)} measured" if T else "no [data-t] elements", 'mark every text element data-t="headline|copy|figure|object|credit|chrome"')
+    out = [x["text"][:24] for x in T if not x["bleed"] and (x["l"] < -0.5 or x["r"] > w + 0.5 or x["t"] < -0.5 or x["b"] > h + 0.5)]
+    check("Text in frame", not out, "all inside" if not out else "outside: " + ", ".join(out), "only display type marked data-bleed may run off the frame")
+    # figures: every money / percent / decimal figure must carry a source (data-cite on it or an ancestor, or a cited fact)
+    facts = [f for f in spec.get("facts", []) if f.get("cite")]
+    miss = []
+    for x in T:
+        if x["role"] in ("credit", "chrome"):
+            continue
+        for tok in NUM.findall(x["text"]):
+            t = tok.replace(" ", "")
+            if not x["cite"] and not any(t in f["text"].replace(" ", "") for f in facts):
+                miss.append(tok.strip())
+    check("Figures cited", not miss, "every figure has a source" if not miss else "no source: " + ", ".join(dict.fromkeys(miss)),
+          "data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md)")
+    photos = [p["photo"] for p in spec["layers"] if p.get("photo")]
+    burnt = any(x["role"] == "credit" for x in T)
+    if spec["for"] == "carousel-cover":
+        cr_ok = not photos or bool(spec.get("credits"))
+        cr_seen = "credits travel to the carousel caption/receipt" if photos else "no photo"
+    else:
+        cr_ok = not photos or (bool(spec.get("credits")) and (burnt or spec.get("creditIn") == "caption"))
+        cr_seen = ("burnt in" if burnt else "in the caption") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
+    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <author> / <source>, <licence>"] and a data-t="credit" line (or creditIn: "caption")')
+    heroes = [x for x in T if x["hero"]]
+    check("One focal point", len(heroes) <= 1, f"{len(heroes)} data-hero" + (f" · {heroes[0]['text'][:24]}" if heroes else ""), "one data-hero at most")
+
+    if spec["for"] == "carousel-cover":
+        body = [x for x in T if x["role"] not in ("chrome", "credit", "object")]
+        edge = [f"'{x['text'][:18]}' {round(x['l'])}–{round(x['r'])}" for x in body if not x["bleed"] and (x["l"] < GRID_EDGE or x["r"] > w - GRID_EDGE)]
+        check("Grid crop", not edge, "all text ≥ 54 px from the sides" if not edge else ", ".join(edge),
+              "the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges")
+        own = [x["text"][:20] for x in T if x["role"] == "chrome"]
+        zone = [x["text"][:20] for x in T if x["role"] != "credit" and (x["t"] < COVER_BAR or x["b"] > h - COVER_FOOT) and not x["bleed"]]
+        check("Carousel chrome zones", not own and not zone, "top bar + footer left to the carousel" if not (own or zone) else
+              "; ".join(filter(None, ["own chrome: " + ", ".join(own) if own else "", "text in the bar/footer zone: " + ", ".join(zone) if zone else ""])),
+              f"the carousel overlays the wordmark (top {COVER_BAR} px) and Swipe → (bottom {COVER_FOOT} px): no data-t=chrome, nothing in those bands")
+        words = sum(len(re.findall(r"[\w₹$%'’+−-]+", x["text"])) for x in body)
+        grp = []
+        for x in sorted(body, key=lambda e: e["t"]):
+            if not grp or x["t"] - grp[-1]["t"] > 0.5 * max(grp[-1]["px"], x["px"]):
+                grp.append(x)
+        check("Cover budget", words <= 12 and len(grp) <= 3, f"{words} words · {len(grp)} groups",
+              "studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)")
+        ct = spec.get("coverTest") or {}
+        probs = [k for k in ("claim", "tension", "focal", "oneThing", "gap") if not ct.get(k)]
+        if float(ct.get("typePx", 0)) < 120: probs.append(f"typePx {ct.get('typePx', '?')} (≥ 120)")
+        if float(ct.get("contrast", 0)) < 7: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
+        if int(ct.get("score", 0)) < 5: probs.append(f"score {ct.get('score', 0)}/5")
+        check("Cover test", not probs, "5/5 · " + str(ct.get("claim", "")) if not probs else "missing/low: " + ", ".join(probs),
+              "studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest")
+
+    reg = {k: v for k, v in registry().items() if k != slug}
+    if spec["mode"] == "learn":
+        refs = spec.get("references", [])
+        known = ref_ids()
+        bad = [r for r in refs if r not in known and not (ROOT / r).exists() and not (d / r).exists()]
+        check("Taste references", refs and not bad, f"{len(refs)} ({', '.join(refs[:3])})" if refs and not bad else ("none" if not refs else "unknown: " + ", ".join(bad)),
+              "learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path")
+        used = {mv for e in reg.values() for mv in e.get("moves", [])}
+        nm = spec.get("newMove", "")
+        check("New move", bool(nm) and nm not in used and nm in spec.get("moves", []), nm or "none declared",
+              "every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]")
+    else:
+        ri = spec.get("referenceImage")
+        good = bool(ri) and ((d / ri).exists() or (ROOT / ri).exists())
+        check("Reference image", good, ri or "none", "replicate mode: referenceImage (the editor's reference, saved in the poster folder)")
+        check("Side-by-side", (d / "compare.jpg").exists(), "compare.jpg" if (d / "compare.jpg").exists() else "missing", "python3 engine/poster.py compare <slug>")
+    last = sorted(reg.items(), key=lambda kv: kv[1].get("date", ""))[-1:] if reg else []
+    if last:
+        lk, lv = last[0]
+        same = lv.get("recipe") == (spec["layers"][0]["recipe"] if spec["layers"] else "") and \
+            (lv.get("palette") or {}).get("ground", "").lower() == (spec.get("palette") or {}).get("ground", "").lower()
+        check("Rotation", not same or spec["mode"] == "replicate", f"vs {lk}: " + ("same lead recipe + ground" if same else "different"),
+              "two posters in a row never share the lead recipe AND the ground colour")
+    return "\n".join(rows) + "\n", ok
+
+
+# ---------------------------------------------------------------- outputs
+def write_registry(slug, spec):
+    reg = registry()
+    old = reg.get(slug, {})
+    reg[slug] = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "title": spec.get("title", slug), "mode": spec["mode"],
+                 "for": spec["for"], "carousel": spec.get("carousel"), "story": spec.get("story"),
+                 "recipe": spec["layers"][0]["recipe"] if spec["layers"] else None, "recipes": [p["recipe"] for p in spec["layers"]],
+                 "moves": spec.get("moves", []), "newMove": spec.get("newMove"), "palette": spec.get("palette"), "fonts": spec.get("fonts"),
+                 "references": spec.get("references", []) + ([spec["referenceImage"]] if spec.get("referenceImage") else []),
+                 "file": f"studio/posters/{slug}/poster.png", "rating": old.get("rating"), "published": old.get("published"), "notes": old.get("notes")}
+    REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+    REGISTRY.write_text(json.dumps(dict(sorted(reg.items(), key=lambda kv: kv[1]["date"])), indent=1, ensure_ascii=False) + "\n")
+
+
+def preview(slug, d, spec, ok):
+    from PIL import Image
+    out = ROOT / "studio/previews/posters"
+    out.mkdir(parents=True, exist_ok=True)
+    Image.open(d / "poster.png").convert("RGB").resize((720, round(720 * spec["size"][1] / spec["size"][0])), Image.LANCZOS).save(out / f"{slug}.jpg", quality=84)
+    idx_p = ROOT / "studio/previews/index.json"
+    idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"version": 1, "reels": []}
+    entry = {"slug": slug, "kind": "poster", "title": spec.get("title", slug), "theme": "poster", "audit": "PASS" if ok else "FAIL",
+             "slides": [{"type": "image", "src": f"studio/previews/posters/{slug}.jpg", "full": f"studio/posters/{slug}/poster.jpg"}],
+             "caption": spec.get("caption", ""), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]   # RM Inbox → Studio → Carousels lists it with Share / Save
+    idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
+    idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+
+
+def cmd_render(slug, no_preview=False):
+    from PIL import Image
+    d, spec = load(slug)
+    ctx = Ctx(d, spec)
+    build_layers(d, spec, ctx)
+    png = d / "poster.png"
+    m = asyncio.run(shoot(d, spec, png))
+    (d / "measure.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    Image.open(png).convert("RGB").save(d / "poster.jpg", quality=95, subsampling=0)
+    if spec["mode"] == "replicate" and spec.get("referenceImage"):
+        cmd_compare(slug, None, quiet=True)
+    txt, ok = audit(slug, d, spec, m, png)
+    (d / "audit.txt").write_text(txt)
+    print(txt.rstrip())
+    if ok and not slug.startswith("_"):              # _slugs are scratch/test posters: never in the registry or RM Inbox
+        write_registry(slug, spec)
+    if not no_preview and not slug.startswith("_"):
+        preview(slug, d, spec, ok)
+    print(f"{'✓' if ok else '✗'} {png.relative_to(ROOT)} · {(d / 'poster.jpg').relative_to(ROOT)}" + ("" if ok else " — fix the ✗ gates"))
+    return ok
+
+
+def cmd_compare(slug, ref, quiet=False):
+    from PIL import Image
+    d, spec = load(slug)
+    ref = ref or spec.get("referenceImage")
+    if not ref:
+        raise SpecError("compare: give a reference image (or referenceImage in poster.json)")
+    rp = d / ref if (d / ref).exists() else ROOT / ref if (ROOT / ref).exists() else Path(ref)
+    a, b = Image.open(rp).convert("RGB"), Image.open(d / "poster.png").convert("RGB")
+    H = 1080
+    a = a.resize((round(a.width * H / a.height), H), Image.LANCZOS); b = b.resize((round(b.width * H / b.height), H), Image.LANCZOS)
+    s = Image.new("RGB", (a.width + b.width + 30, H), "white"); s.paste(a, (0, 0)); s.paste(b, (a.width + 30, 0))
+    s.save(d / "compare.jpg", quality=86)
+    if not quiet:
+        print(f"✓ {(d / 'compare.jpg').relative_to(ROOT)} (reference | ours) — list every visible difference, fix, re-render")
+
+
+def cmd_check(slug):
+    reg = {k: v for k, v in registry().items() if k != slug}
+    used = {}
+    for k, v in reg.items():
+        for mv in v.get("moves", []):
+            used.setdefault(mv, []).append(k)
+    print(f"{len(reg)} earlier poster(s) · {len(used)} moves used")
+    for mv, ks in sorted(used.items()):
+        print(f"  {mv}  ({', '.join(ks)})")
+    if reg:
+        lk, lv = sorted(reg.items(), key=lambda kv: kv[1].get("date", ""))[-1]
+        print(f"last: {lk} · lead recipe {lv.get('recipe')} · ground {(lv.get('palette') or {}).get('ground')} → change at least one")
+    rated = [(k, v) for k, v in reg.items() if v.get("rating")]
+    for k, v in sorted(rated, key=lambda kv: -kv[1]["rating"])[:3]:
+        print(f"best rated: {k} {v['rating']}/5 · {v.get('notes') or ''}")
+    print(f"recipes: {', '.join(sorted(p.stem.replace('_', '-') for p in RECIPES.glob('[!_]*.py')))}")
+
+
+def cmd_curve():
+    reg = sorted(registry().items(), key=lambda kv: kv[1].get("date", ""))
+    seen = set()
+    print(f"{'#':>2}  {'date':10}  {'poster':34}  {'mode':9}  {'new move':34}  moves  total  rating")
+    for i, (k, v) in enumerate(reg, 1):
+        seen |= set(v.get("moves", []))
+        print(f"{i:>2}  {v.get('date', ''):10}  {k[:34]:34}  {v.get('mode', '')[:9]:9}  {(v.get('newMove') or '—')[:34]:34}  {len(v.get('moves', [])):>5}  {len(seen):>5}  "
+              f"{(str(v['rating']) + '/5') if v.get('rating') else '—'}{' ★' if v.get('published') else ''}")
+    rs = [v["rating"] for _, v in reg if v.get("rating")]
+    if rs:
+        print(f"mean rating {sum(rs) / len(rs):.2f} over {len(rs)} rated · last 3: {', '.join(str(r) for r in rs[-3:])}")
+
+
+def cmd_rate(slug, score, pub):
+    reg = registry()
+    if slug not in reg:
+        raise SpecError(f"{slug} is not in the registry (it never passed its audit)")
+    reg[slug]["rating"] = int(score)
+    if pub:
+        reg[slug]["published"] = pub == "published"
+    REGISTRY.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
+    print(f"✓ {slug} {score}/5" + (f" · {pub}" if pub else ""))
+
+
+def cmd_grid(photo, box=None, step=100):
+    from PIL import Image, ImageDraw
+    p = Path(photo)
+    im = Image.open(p).convert("RGB")
+    x0, y0, x1, y1 = [int(v) for v in box.split(",")] if box else (0, 0, im.width, im.height)
+    c = im.crop((x0, y0, x1, y1)); dr = ImageDraw.Draw(c)
+    lw = max(2, (x1 - x0) // 700)
+    for x in range((x0 // step + 1) * step, x1, step):
+        dr.line([(x - x0, 0), (x - x0, y1 - y0)], fill=(255, 0, 0) if x % (step * 5) == 0 else (0, 230, 255), width=lw); dr.text((x - x0 + 4, 4), str(x), fill=(255, 0, 0))
+    for y in range((y0 // step + 1) * step, y1, step):
+        dr.line([(0, y - y0), (x1 - x0, y - y0)], fill=(255, 0, 0) if y % (step * 5) == 0 else (0, 230, 255), width=lw); dr.text((4, y - y0 + 4), str(y), fill=(255, 0, 0))
+    c.thumbnail((1200, 1200))
+    out_dir = p.parent.parent / "build" if p.parent.name == "assets" else p.parent
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / f"grid-{p.stem}.jpg"
+    c.save(out, quality=88)
+    print(f"✓ {out} — lines every {step} source px (labels = source coordinates)")
+
+
+TEMPLATE_HTML = """<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%}
+.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+</style></head>
+<body><div class="stage">
+  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
+  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+</div>
+<script>
+window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+</script>
+</body></html>
+"""
+
+
+def cmd_new(slug, cover=None, replicate=False):
+    d = POSTERS / slug
+    if (d / "poster.json").exists():
+        raise SpecError(f"{d.relative_to(ROOT)} exists")
+    (d / "assets").mkdir(parents=True, exist_ok=True)
+    spec = {"title": "", "story": cover or "", "mode": "replicate" if replicate else "learn", "for": "carousel-cover" if cover else "post",
+            "carousel": cover, "size": [1080, 1350], "scale": 2, "references": [], "referenceImage": "" if replicate else None,
+            "concepts": [], "moves": [], "newMove": "", "palette": {"ground": "", "accent": ""}, "fonts": {"display": "", "body": "Inter"},
+            "layers": [], "html": "poster.html", "facts": [], "credits": [], "caption": ""}
+    if cover:
+        spec["coverTest"] = {"claim": "", "tension": "", "focal": "", "oneThing": "", "gap": "", "typePx": 0, "contrast": 0, "score": 0, "style": ""}
+    spec = {k: v for k, v in spec.items() if v is not None}
+    (d / "poster.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+    (d / "poster.html").write_text(TEMPLATE_HTML)
+    print(f"✓ {d.relative_to(ROOT)}/ poster.json + poster.html + assets/")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("new"); s.add_argument("slug"); s.add_argument("--cover"); s.add_argument("--replicate", action="store_true")
+    s = sub.add_parser("check"); s.add_argument("slug")
+    s = sub.add_parser("grid"); s.add_argument("photo"); s.add_argument("--box"); s.add_argument("--step", type=int, default=100)
+    s = sub.add_parser("render"); s.add_argument("slug"); s.add_argument("--no-preview", action="store_true")
+    s = sub.add_parser("compare"); s.add_argument("slug"); s.add_argument("ref", nargs="?")
+    sub.add_parser("curve")
+    s = sub.add_parser("rate"); s.add_argument("slug"); s.add_argument("score", type=int, choices=range(1, 6)); s.add_argument("pub", nargs="?", choices=["published", "not-published"])
+    a = ap.parse_args()
+    try:
+        if a.cmd == "new": cmd_new(a.slug, a.cover, a.replicate)
+        elif a.cmd == "check": cmd_check(a.slug)
+        elif a.cmd == "grid": cmd_grid(a.photo, a.box, a.step)
+        elif a.cmd == "render": sys.exit(0 if cmd_render(a.slug, a.no_preview) else 1)
+        elif a.cmd == "compare": cmd_compare(a.slug, a.ref)
+        elif a.cmd == "curve": cmd_curve()
+        elif a.cmd == "rate": cmd_rate(a.slug, a.score, a.pub)
+    except SpecError as e:
+        sys.exit(f"✗ {e}")
+
+
+if __name__ == "__main__":
+    main()

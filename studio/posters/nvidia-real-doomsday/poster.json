@@ -1,0 +1,33 @@
+{
+ "title": "Nvidia: Real Doomsday",
+ "story": "",
+ "mode": "replicate",
+ "for": "post",
+ "size": [1080, 1350],
+ "scale": 2,
+ "referenceImage": "reference.webp",
+ "references": [],
+ "concepts": ["replicate: the editor's orange-halftone hero (silhouette, lit face, type behind, glass stat cards) with Huang + NVDA swings"],
+ "moves": ["silhouette-spotlight", "halftone-field", "type-behind-subject", "crown-overlaps-headline", "glass-stat-cards", "nav-as-masthead"],
+ "newMove": "silhouette-spotlight",
+ "palette": {"ground": "#F9B310", "accent": "#D64A0C", "ink": "#060503", "type": "#FFF9E8"},
+ "fonts": {"display": "Archivo 860 / width 125", "body": "Archivo 450–600"},
+ "layers": [
+  {"recipe": "silhouette-spotlight", "out": "figure.png", "photo": "assets/huang-011.jpg",
+   "anchor_src": [1605, 690], "anchor_css": [540, 310], "zoom": 0.31,
+   "light": {"center": [1600, 1850], "radius": [480, 600], "k": 1.9, "cut": 1.25, "feather": 0.62, "gain": 1.18},
+   "eyes": [1515, 105, 0.42], "chin_fade": [2120, 2330],
+   "grade": {"warm": [1.12, 0.965, 0.80], "gain": 1.14, "sat": 0.86}, "black": "#060503", "mask_blur": 16},
+  {"recipe": "halftone-field", "out": "bg.png", "paper": ["#F9B310", "#F79616"], "ink": ["#E59200", "#D64A0C"],
+   "pitch": 4, "tone0": 0.32, "glow": {"center": [540, 560], "radius": [410, 450], "amount": 0.62, "spray": 0.75},
+   "halo": {"from": "figure.png", "blur": 20, "amount": 0.6}, "bottom": 0.30, "grain": 4,
+   "dots": {"out": "dots.png", "color": "#ECAA46", "alpha": 0.30}}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "+31.5% Nov 23 $125.53 → $165.05 31%", "cite": "NVDA closes 2026-11-20 125.53 / 2026-11-23 165.05 — Yahoo Finance + Nasdaq.com (agree exactly)"},
+  {"text": "−14.0% Nov 20 $145.98 → $125.53 14%", "cite": "NVDA closes 2026-11-19 145.98 / 2026-11-20 125.53 — Yahoo Finance + Nasdaq.com (agree exactly)"}
+ ],
+ "credits": ["Photo: Anders Eidesvik / Wikimedia Commons, CC BY 4.0"],
+ "caption": "Down 14% on Friday. Up 31% on Monday.\n\nNvidia closes (Yahoo Finance, Nasdaq): Nov 19 $145.98 · Nov 20 $125.53 · Nov 23 $165.05.\nPhoto: Anders Eidesvik / Wikimedia Commons, CC BY 4.0"
+}

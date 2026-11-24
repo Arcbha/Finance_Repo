@@ -1,0 +1,41 @@
+{
+ "nvidia-real-doomsday": {
+  "date": "2026-11-24",
+  "title": "Nvidia: Real Doomsday",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": null,
+  "story": "",
+  "recipe": "silhouette-spotlight",
+  "recipes": [
+   "silhouette-spotlight",
+   "halftone-field"
+  ],
+  "moves": [
+   "silhouette-spotlight",
+   "halftone-field",
+   "type-behind-subject",
+   "crown-overlaps-headline",
+   "glass-stat-cards",
+   "nav-as-masthead"
+  ],
+  "newMove": "silhouette-spotlight",
+  "palette": {
+   "ground": "#F9B310",
+   "accent": "#D64A0C",
+   "ink": "#060503",
+   "type": "#FFF9E8"
+  },
+  "fonts": {
+   "display": "Archivo 860 / width 125",
+   "body": "Archivo 450–600"
+  },
+  "references": [
+   "reference.webp"
+  ],
+  "file": "studio/posters/nvidia-real-doomsday/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ }
+}

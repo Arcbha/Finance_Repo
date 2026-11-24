@@ -7,7 +7,8 @@
     python3 engine/carousel.py <slug> --no-preview
 
 Spec: studio/carousels/<slug>/carousel.json — the full format and the copy rules are in engine/CAROUSEL.md.
-Slide types: cover · figure · chart · steps · compare · statement · photo · clip · end.
+Slide types: cover · figure · chart · steps · compare · statement · photo · clip · end. A cover can be a poster-artist
+poster: {"type": "cover", "poster": "<studio/posters slug>", "title": …} (engine/poster.py, carousel-cover mode).
 Every slide shares a top bar (wordmark + n/N), a spine line that runs off the right edge into the next slide (swipe
 continuity) and the reel themes (engine/themes.json). Video slides (clip) cut a window out of a studio reel or a video
 asset, cropped to 4:5, with the same chrome burnt in.
@@ -286,7 +287,7 @@ def slide_html(s, n, N, T, transparent=False):
     tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
     kick = tx("kick", s.get("kicker"))
     foot_l, foot_r, on_photo, body = "", "", False, ""
-    if t == "cover" and s.get("clip"):            # video cover: the copy is burnt into the shot; the overlay is chrome + Swipe →
+    if t == "cover" and (s.get("clip") or s.get("poster")):   # clip/poster cover: the copy is burnt into the shot; the overlay is chrome + Swipe →
         on_photo = True
         foot_r = '' if s.get("swipe") is False else '<span class="swipe">Swipe →</span>'   # "swipe": false when the poster carries its own action pill
     elif t == "cover":
@@ -419,6 +420,8 @@ GRID_CROP, GRID_EDGE, GRID_AIM = 34, 54, 72   # the profile grid crops 4:5 → 3
 def is_frame(s):
     """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
     one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
+    if s["type"] == "cover" and s.get("poster"):
+        return True                                   # a poster-artist cover: studio/posters/<slug>/poster.png (engine/poster.py)
     if s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict) and s["clip"].get("frame") is not None:
         return True                                   # a cover/end card shown as its finished frame (the Instagram grid thumbnail)
     return s["type"] == "clip" and s.get("frame") is not None
@@ -429,8 +432,26 @@ def is_video(s):
     return (s["type"] == "clip" and not is_frame(s)) or (s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict) and not is_frame(s))
 
 
+def poster_dir(s):
+    """slide 1 {"type": "cover", "poster": "<slug>"} → studio/posters/<slug> (a poster that passed engine/poster.py in carousel-cover mode)"""
+    slug = s["poster"] if isinstance(s["poster"], str) else s["poster"].get("slug")
+    d = ROOT / "studio/posters" / slug
+    if not (d / "poster.png").exists():
+        raise SpecError(f"cover.poster: no studio/posters/{slug}/poster.png (python3 engine/poster.py render {slug})")
+    return d
+
+
 def make_frame(s, overlay_png, out_png):
     from PIL import Image
+    if s["type"] == "cover" and s.get("poster"):
+        im = Image.open(poster_dir(s) / "poster.png").convert("RGB")
+        if abs(im.width / im.height - W / H) > 0.01:
+            raise SpecError(f"cover.poster is {im.width}×{im.height}: a carousel cover is 4:5")
+        im = im.resize((W, H), Image.LANCZOS)
+        ov = Image.open(overlay_png).convert("RGBA").resize((W, H), Image.LANCZOS)
+        im.paste(ov, (0, 0), ov)
+        im.save(out_png, optimize=True)
+        return
     src = s["clip"] if s["type"] in ("cover", "end") else s
     t, y = float(src["frame"]), float(src.get("y", 0.5))
     still = ROOT / "studio/reels" / src["src"] / "build/stills" / f"s_{t:05.2f}.png"
@@ -618,8 +639,14 @@ def shot_text(slides):
     """{slide index: [{text, px}]} for every slide cut from a companion reel, measured on its final (held) frame"""
     import render as R
     from playwright.async_api import async_playwright
-    want = {}
+    want, out = {}, {}
     for i, s in enumerate(slides):
+        if s["type"] == "cover" and s.get("poster"):
+            mf = poster_dir(s) / "measure.json"
+            if mf.exists():                         # brand chrome, credits and the object's own print are excluded, as for a reel cover
+                out[i] = [{"text": x["text"], "px": x["px"], "y": x["t"], "l": x["l"], "r": x["r"]}
+                          for x in json.loads(mf.read_text())["texts"] if x["role"] not in ("chrome", "credit", "object") and not x.get("bleed")]
+            continue
         src = s.get("clip") if s["type"] in ("cover", "end") else s
         if not isinstance(src, dict) or not src.get("src") or s["type"] == "meme":
             continue
@@ -628,7 +655,6 @@ def shot_text(slides):
             continue
         t = float(src["frame"]) if src.get("frame") is not None else float(src.get("to", 8)) - 0.05
         want.setdefault(reel, []).append((i, t))
-    out = {}
     if not want:
         return out
     port = R.serve()
@@ -790,7 +816,7 @@ def audit(slug, d, spec, slides, theme, meas):
         import script_check as scc
         nt = (d / "notes.md").read_text() if (d / "notes.md").exists() else ""
         burnt = [str(x) for s in slides for x in (s.get("copy") or [])]
-        burnt += [s.get(k, "") for s in slides if s["type"] in ("cover", "end") and s.get("clip") for k in ("kicker", "title", "sub", "line", "cta")]
+        burnt += [s.get(k, "") for s in slides if s["type"] in ("cover", "end") and (s.get("clip") or s.get("poster")) for k in ("kicker", "title", "sub", "line", "cta")]
         copy = " ".join(x["text"] for m in meas for x in m) + " " + " ".join(burnt).replace("*", "")
         rb = scc.rulebook(nt, copy)
         if not spec.get("structure"):
@@ -954,9 +980,23 @@ def audit(slug, d, spec, slides, theme, meas):
         g_bad = "; ".join(filter(None, [g_bad, "cover text inside the 3:4 grid crop margin: " + ", ".join(edge[:3])]))
     check("Grid thumbnail", not g_bad, g_bad or ("slide 1 is a still: the grid shows the finished cover" + (f" · cover text {tight:.0f} px from an edge ({tight - GRID_CROP:.0f} px clear of the grid crop" + (f"; aim ≥ {GRID_AIM})" if tight < GRID_AIM else ")") if tight < W else "") if not is_video(slides[0]) else "slide 1 opens on its finished cover"),
           "the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)")
+    # poster-artist cover (engine/poster.py, editor 2026-11-24): slide 1 can be a poster built in carousel-cover mode; it must have
+    # passed its own audit (grid crop, chrome zones, cover budget, cover test, cited figures) and its photo credit travels to the caption
+    if slides[0].get("poster"):
+        pd = poster_dir(slides[0])
+        pj = json.loads((pd / "poster.json").read_text())
+        pa = (pd / "audit.txt").read_text() if (pd / "audit.txt").exists() else "✗ never audited"
+        pb = [l for l in pa.splitlines() if l.startswith("✗")]
+        if pj.get("for") != "carousel-cover": pb.insert(0, f"poster is for '{pj.get('for')}', not carousel-cover")
+        miss = [c for c in pj.get("credits", []) if c not in spec.get("caption", "")]
+        if miss: pb.append("credit not in the caption: " + "; ".join(miss))
+        check("Poster cover", not pb, "; ".join(pb) or f"{pd.name} · poster audit clean · credits in the caption",
+              "python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption")
     # cover playbook (studio/COVER-PLAYBOOK.md, editor 2026-11-18): bold claim + tension word + one focal point + huge type + contrast,
     # the 3-second test 5/5; framework: slide 2 densest, CTA on the second-last slide, the last slide is the receipt
     cov, ct = slides[0], spec.get("coverTest") or {}
+    if not ct and cov.get("poster"):                # a poster-artist cover carries its own cover test (poster.json coverTest)
+        ct = json.loads((poster_dir(cov) / "poster.json").read_text()).get("coverTest") or {}
     title = plain(cov.get("title", ""))
     TENSION = {"squeez", "cost", "nobody", "quiet", "silent", "before", "kill", "mistake", "never", "stop", "hidden", "trap", "lose", "losing",
                "lost", "crash", "bleed", "burn", "betting", "bet", "wrong", "only", "secret", "nothing", "eat", "steal", "drain", "cliff"}
@@ -1118,6 +1158,10 @@ def main():
         m_at = float(track[2].get("start", 0)) if track else 0.0
         if track and track[0].get("credit") and track[0]["license"] in ("by", "by-sa") and track[0]["credit"] not in spec.get("caption", ""):
             spec["caption"] = spec.get("caption", "").rstrip() + "\n\n" + track[0]["credit"]          # CC BY: the credit travels with the post
+        if slides[0].get("poster"):                  # the poster cover's photo credits travel with the post too
+            for c in json.loads((poster_dir(slides[0]) / "poster.json").read_text()).get("credits", []):
+                if c not in spec.get("caption", ""):
+                    spec["caption"] = spec.get("caption", "").rstrip() + "\n" + c
         for (doc, png, transparent), f, s in zip(pages, files, slides):
             if is_video(s) and not a.audit:
                 src_s = s.get("clip") if s["type"] in ("cover", "end") else s

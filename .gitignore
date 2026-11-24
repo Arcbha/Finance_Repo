@@ -22,3 +22,8 @@ references/cards/*/motion/frames/
 # nvidia-huang-comeback working dirs (upscale crops, old frame sets)
 studio/reels/*/build/crops/
 studio/reels/*/build/frames-section-*/
+
+# posters: layers + masks rebuild from poster.json (python3 engine/poster.py render <slug>)
+studio/posters/*/build/
+studio/posters/_*/
+studio/carousels/_*/
