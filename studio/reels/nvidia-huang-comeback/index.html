@@ -37,7 +37,7 @@ const IDX_RESIGN=DAILY.findIndex(d=>d[0]==='11-12');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), P=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
 const lerpV=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 function bez(x1,y1,x2,y2){return k=>{if(k<=0)return 0;if(k>=1)return 1;let lo=0,hi=1,u=k;for(let i=0;i<28;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;if(x<k)lo=u;else hi=u}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}}
-const E={out:bez(.22,1,.36,1),inOut:bez(.65,0,.35,1),push:bez(.55,0,.85,.35),in:bez(.6,0,.9,.45),expo:bez(.16,1,.3,1)};
+const E={back:bez(.34,1.56,.64,1),out:bez(.22,1,.36,1),inOut:bez(.65,0,.35,1),push:bez(.55,0,.85,.35),in:bez(.6,0,.9,.45),expo:bez(.16,1,.3,1)};
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const stage=document.getElementById('stage');
 function el(html,parent){const d=document.createElement('div');d.innerHTML=html.trim();const n=d.firstChild;parent.appendChild(n);return n}
@@ -46,10 +46,14 @@ const money=v=>'$'+v.toFixed(2);
 function partial(pts,k){const f=k*(pts.length-1),i=Math.floor(f),u=f-i;const o=pts.slice(0,i+1);if(i<pts.length-1)o.push([lerp(pts[i][0],pts[i+1][0],u),lerp(pts[i][1],pts[i+1][1],u),pts[i][2]]);return o}
 
 // ================= shot clock (cuts on the music's 128 bpm grid; drop at 6.30) =================
-const T=[0,1.59,2.54,4.42,5.83,6.30,9.11,10.52,11.93,13.33,15.0];
-const TR={1:['mosh',0,0],2:['push',.35,.3],3:['mosh',0,0],4:['cut',0,0],5:['flash',0,0],6:['dolly',.3,.3],7:['whip',.24,.24],8:['wipe',.18,.4],9:['dissolve',.3,.45]};
+// 0 hook · 1 fall clip · 2 fall chart · 3 intertitle · 4 portrait · 5 stage insert · 6 launch · 7 value · 8 city · 9 GTC insert · 10 H100 · 11 end (black until the last hit)
+const T=[0,1.59,2.54,4.42,4.89,5.83,6.30,9.11,10.52,11.46,11.93,13.33,15.0], HIT=13.80;
+// trailer editing (refs 2026-11-24): hard cuts on the music's hits; eased only for the push-through and the dolly; a flash on the drop
+const TR={1:['mosh',0,0],2:['push',.35,.3],3:['mosh',0,0],4:['cut',0,0],5:['cut',0,0],6:['flash',0,0],7:['dolly',.3,.3],8:['cut',0,0],9:['cut',0,0],10:['cut',0,0],11:['cut',0,0]};
+// the past (shots 1–5) plays in black and white; colour floods back on the drop
+const BW=new Set([1,2,3,5]);   // shot 4 desaturates its plate and cutout itself, so "him back." keeps the mint
 // fast moves get real motion blur (render.cjs accumulates sub-frames inside these windows)
-window.FAST=[[0,.5],[T[2]-.35,T[2]+.3],[T[4],T[5]],[T[5]+.05,T[5]+.6],[T[6]-.3,T[6]+.3],[T[7]-.24,T[7]+.24],[T[8]-.18,T[8]+.4]];
+window.FAST=[[0,.5],[T[2]-.35,T[2]+.3],[T[5],T[6]],[T[6]+.05,T[6]+.6],[T[7]-.3,T[7]+.3],[T[9],T[10]]];
 // type grid: a TOP block starts at y 300; a BOTTOM block ends at y 1480; one left margin, x 70
 const TOP=300, BOTTOM=1480;
 
@@ -65,15 +69,16 @@ function clipFrame(img,st){const f=Math.min(CLIPN[img._name],1+Math.max(0,Math.f
 
 // kinetic type: upper line (Inter Tight) + lower line (Zodiak italic)
 const PAIRS=[];
-function pair(parent,upper,lower,{at='bottom',color='var(--mint)',size=200}={}){
+function pair(parent,upper,lower,{at='bottom',color='var(--mint)',size=200,pop=false}={}){
   const g=el(`<div class="pair"></div>`,parent);
   const u=el(`<div class="up">${upper.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,g);
   const l=el(`<div class="lo" style="color:${color};margin-top:8px">${[...lower].map(ch=>ch===' '?' ':`<span class="c">${ch}</span>`).join('')}</div>`,g);
-  const p={g,u,l,ws:[...u.querySelectorAll('.w')],cs:[...l.querySelectorAll('.c')],size,at};PAIRS.push(p);return p}
+  const p={g,u,l,ws:[...u.querySelectorAll('.w')],cs:[...l.querySelectorAll('.c')],size,at,pop};PAIRS.push(p);return p}
 function layout(){for(const p of PAIRS){const w=p.l.scrollWidth;p.l.style.fontSize=Math.min(p.size,p.size*812/w)+'px';
   if(p.at==='top')p.g.style.top=TOP+'px';else p.g.style.top=(BOTTOM-p.g.offsetHeight)+'px'}}
 function playPair(p,t,tu,tl){
   (p.ws||[]).forEach((w,i)=>{const k=E.out(P(t,tu+i*.05,tu+i*.05+.6));css(w,{opacity:k,transform:`translateY(${(1-k)*-22}px)`,filter:k<1?`blur(${(1-k)*8}px)`:'none'})});
+  if(p.pop){(p.cs||[]).forEach((c,i)=>{const a=P(t,tl+i*.025,tl+i*.025+.42),k=E.back(a);css(c,{opacity:clamp(a*3),transform:`translateY(${(1-k)*-30}px) scale(${lerp(1.45,1,k)})`,transformOrigin:'50% 80%',filter:a<1?`blur(${(1-clamp(a*1.4))*12}px)`:'none'})});return}
   (p.cs||[]).forEach((c,i)=>{const k=E.out(P(t,tl+i*.03,tl+i*.03+.8));css(c,{opacity:clamp(k*1.6),transform:`translateX(${(1-k)*-38}px) scale(${lerp(1.06,1,k)})`,filter:k<1?`blur(${(1-k)*10}px)`:'none'})});
 }
 const put=(n,xy,a=1,dx=0,dy=0)=>{if(!xy||!xy[2]){css(n,{opacity:0});return}css(n,{opacity:a,left:(xy[0]+dx)+'px',top:(xy[1]+dy)+'px'})};
@@ -88,8 +93,7 @@ function drawFx(t,frame){
     const s=fx.createLinearGradient(x-560,0,x+560,0);s.addColorStop(0,`rgba(${rgb},0)`);s.addColorStop(.5,`rgba(255,255,255,${.6*k})`);s.addColorStop(1,`rgba(${rgb},0)`);fx.fillStyle=s;fx.fillRect(x-560,y-1.5,1120,3);fx.restore()}
   for(const i of [1,3]){const a=T[i]-.04,b=T[i]+.08;if(t>=a&&t<=b){const r=rng(i*13+frame*17);const n=6+Math.floor(r()*6);
     for(let j=0;j<n;j++){const y=r()*1920,h=80+r()*420,x=r()*600,w=260+r()*800;fx.globalCompositeOperation=r()<.5?'screen':'source-over';fx.fillStyle=r()<.55?`rgba(125,255,168,${.4+r()*.4})`:`rgba(16,52,62,${.7+r()*.3})`;fx.fillRect(x,y,w,h)}fx.globalCompositeOperation='source-over'}}
-  if(t>=T[5]-.12&&t<T[5]+.32){const k=t<T[5]?E.in(P(t,T[5]-.12,T[5])):1-E.out(P(t,T[5],T[5]+.32));fx.fillStyle=`rgba(255,255,255,${.92*k})`;fx.fillRect(0,0,1080,1920)}
-  {const [,a,b]=TR[8];const m=P(t,T[8]-a,T[8]+b);if(m>0&&m<1){const x=1080*E.inOut(m);const g=fx.createLinearGradient(x-90,0,x+40,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.8,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=g;fx.fillRect(x-90,0,130,1920)}}
+  if(t>=T[6]-.12&&t<T[6]+.32){const k=t<T[6]?E.in(P(t,T[6]-.12,T[6])):1-E.out(P(t,T[6],T[6]+.32));fx.fillStyle=`rgba(255,255,255,${.92*k})`;fx.fillRect(0,0,1080,1920)}
   const v=fx.createRadialGradient(540,900,520,540,960,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');fx.fillStyle=v;fx.fillRect(0,0,1080,1920);
 }
 
@@ -97,14 +101,14 @@ const SH=[];
 const def=(build,render)=>{const s=shotWrap();Object.assign(s,build(s)||{});s.render=render;SH.push(s);return s};
 
 // 0 HOOK — keynote arena; frame-0 slam zoom, then a push that accelerates into the cut
-def(s=>({img:photo(s.media,'assets/stills/ces-arena.jpg',1920,1081,.47,.5),p:pair(s.ui,'nvidia, monday morning',`+${PCT_UP}%`,{size:300})}),
+def(s=>({img:photo(s.media,'assets/stills/ces-arena.jpg',1920,1081,.47,.5),p:pair(s.ui,'nvidia, monday morning',`+${PCT_UP}%`,{size:300,pop:true})}),
 (s,t,st,k)=>{const sl=E.expo(P(t,0,.5));css(s.img,{transform:`scale(${lerp(1.38,1.0,sl)*lerp(1,1.1,E.push(P(t,.5,T[1])))}) rotate(${lerp(-5,-1,sl)+lerp(0,1,E.inOut(k))}deg)`,filter:'brightness(.85)'});playPair(s.p,t,0,.14);scrim(s,.3,.7)});
 // 1 the fall begins — a trader's hand goes to his face
-def(s=>({img:clip(s,'fall'),p:pair(s.ui,'but first,','the fall.',{at:'top'})}),
+def(s=>({img:clip(s,'fall'),p:pair(s.ui,'but first,','the fall.',{at:'top',color:'var(--rose)'})}),
 (s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.0,1.16,E.push(k))})`});playPair(s.p,t,T[1],T[1]+.12);scrim(s,.65,.2)});
 // 2 FALL — real 3D: a glass ribbon on a reflective floor; the camera rides it down, then lands for the read
 def(s=>{const g=GL.makeFall(DAILY,IDX_RESIGN);s.media.appendChild(g.canvas);
-  return {g,p:pair(s.ui,'from its october peak',`−${PCT_DOWN}%`,{color:'var(--rose)',size:260}),
+  return {g,p:pair(s.ui,'from its october peak',`−${PCT_DOWN}%`,{color:'var(--rose)',size:260,pop:true}),
     lPeak:el(`<div class="glab">${money(PEAK)}</div>`,s.ui),lRes:el(`<div class="glab">ceo steps down</div>`,s.ui),lLow:el(`<div class="glab" style="color:var(--rose)">${money(FRI)}</div>`,s.ui),
     lOct:el(`<div class="gtag">oct 6</div>`,s.ui),lNov:el(`<div class="gtag">nov 20</div>`,s.ui)}},
 (s,t,st,k)=>{
@@ -117,60 +121,67 @@ def(s=>{const g=GL.makeFall(DAILY,IDX_RESIGN);s.media.appendChild(g.canvas);
   put(s.lLow,pr.head,lk>=1?E.out(P(t,T[2]+1.0,T[2]+1.3)):0,-200,-96);put(s.lNov,pr.nov,lk>=1?.9:0,-60,10);
   if(lk>=1&&pr.head)flare(pr.head[0],pr.head[1],E.out(P(t,T[2]+1.0,T[2]+1.25))*.6,'255,154,150');
   playPair(s.p,t,T[2]+.15,T[2]+.95);scrim(s,0,.5)});
-// 3 TURN — magazine-cover depth: "him back." sits behind his head; person, type and plate move at different rates (parallax)
+// 3 INTERTITLE — black, one small centred line (the references' title cards)
+def(s=>({c:el(`<div class="up" style="position:absolute;left:0;width:1080px;top:930px;text-align:center;font-size:46px;font-weight:500;letter-spacing:-.02em">monday morning.</div>`,s.ui)}),
+(s,t,st,k)=>{const a=E.out(P(t,T[3]+.04,T[3]+.32));css(s.c,{opacity:a,filter:a<1?`blur(${(1-a)*8}px)`:'none',transform:`scale(${lerp(1.04,1,a)})`})});
+// 4 TURN — magazine-cover depth: "him back." sits behind his head; person, type and plate move at different rates (parallax)
 def(s=>{
   const plate=photo(s.media,'assets/stills/huang-plate.jpg',1080,1920,.5,.5);
   const lo=el(`<div class="pair" style="top:548px"><div class="lo" style="font-size:196px">${[...'him back.'].map(ch=>ch===' '?' ':`<span class="c">${ch}</span>`).join('')}</div></div>`,s.media);
   const cut=photo(s.media,'assets/stills/huang-cut.png',1080,1920,.5,.5);
-  const up=el(`<div class="pair" style="top:${TOP+80}px"><div class="up">${'then the board voted'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div></div>`,s.ui);
+  const up=el(`<div class="pair" style="top:${TOP+80}px"><div class="up">${'the board voted'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div></div>`,s.ui);
   const box=el(`<div style="position:absolute;left:0;top:0"></div>`,s.ui);
   box.innerHTML=['tl','tr','bl','br'].map(c=>`<div style="position:absolute;width:22px;height:22px;background:#fff;${c[0]=='t'?'top':'bottom'}:-11px;${c[1]=='l'?'left':'right'}:-11px"></div>`).join('')+`<div style="position:absolute;inset:0;border:2px solid rgba(255,255,255,.55)"></div><div class="up lbl" style="position:absolute;left:18px;bottom:16px;font-size:40px;background:rgba(0,0,0,.55);padding:4px 12px"></div>`;
   return {plate,cut,lo,up,box,lbl:box.querySelector('.lbl'),pl:{cs:[...lo.querySelectorAll('.c')]},pu:{ws:[...up.querySelectorAll('.w')]}}},
 (s,t,st,k)=>{
-  const c=E.out(P(t,T[3],T[3]+1.15));
-  css(s.plate,{transform:`scale(${lerp(1.06,1.0,c)})`});css(s.cut,{transform:`scale(${lerp(1.16,1.0,c)})`});css(s.lo,{transform:`scale(${lerp(1.1,1.0,c)})`,transformOrigin:'440px 110px'});
-  const lk=E.expo(P(t,T[3]+.08,T[3]+.55));css(s.box,{opacity:clamp(P(t,T[3]+.05,T[3]+.12)),left:lerp(120,232,lk)+'px',top:lerp(860,975,lk)+'px',width:lerp(820,560,lk)+'px',height:lerp(760,540,lk)+'px'});
-  const name='jensen huang, ceo',n=Math.floor(clamp(P(t,T[3]+.35,T[3]+.85))*name.length),frame=Math.round(t*30);
+  const c=E.out(P(t,T[4],T[4]+.9));
+  css(s.plate,{transform:`scale(${lerp(1.06,1.0,c)})`,filter:'grayscale(1) contrast(1.1) brightness(.95)'});css(s.cut,{transform:`scale(${lerp(1.16,1.0,c)})`,filter:'grayscale(1) contrast(1.1) brightness(.95)'});css(s.lo,{transform:`scale(${lerp(1.1,1.0,c)})`,transformOrigin:'440px 110px'});
+  const lk=E.expo(P(t,T[4]+.02,T[4]+.4));css(s.box,{opacity:clamp(P(t,T[4]+.05,T[4]+.12)),left:lerp(120,232,lk)+'px',top:lerp(860,975,lk)+'px',width:lerp(820,560,lk)+'px',height:lerp(760,540,lk)+'px'});
+  const name='jensen huang, ceo',n=Math.floor(clamp(P(t,T[4]+.2,T[4]+.62))*name.length),frame=Math.round(t*30);
   s.lbl.innerHTML=name.slice(0,n)+((n<name.length||frame%16<8)?'<span style="display:inline-block;width:22px;height:38px;background:#fff;vertical-align:-6px;margin-left:4px"></span>':'');
-  playPair(s.pu,t,T[3]+.3,0);playPair(s.pl,t,0,T[3]+.5);scrim(s,.35,.3)});
+  playPair(s.pu,t,T[4],0);playPair(s.pl,t,0,T[4]+.12);scrim(s,.35,.3)});
 // 4 insert — on stage with the chip; a whip-fast push into the white flash
 def(s=>({img:photo(s.media,'assets/stills/huang-blackwell.jpg',1920,1440,.47,.55),u:el(`<div class="up" style="position:absolute;left:70px;top:${BOTTOM-63}px"><span class="w">unanimous</span> <span class="w">vote</span></div>`,s.ui)}),
 (s,t,st,k)=>{const c=E.push(k);css(s.img,{filter:`brightness(.88) blur(${c*5}px)`,transform:`scale(${lerp(1.05,1.45,c)})`});
-  s.u.querySelectorAll('.w').forEach((w,i)=>{const a=E.out(P(t,T[4]+i*.05,T[4]+i*.05+.3));css(w,{opacity:a,transform:`translateY(${(1-a)*-18}px)`})});scrim(s,.2,.7)});
+  s.u.querySelectorAll('.w').forEach((w,i)=>{const a=E.out(P(t,T[5]+i*.05,T[5]+i*.05+.3));css(w,{opacity:a,transform:`translateY(${(1-a)*-18}px)`})});scrim(s,.2,.7)});
 // 5 LAUNCH — real 3D: low grazing angle on Friday's close; the gap fires; crane up + dolly back, then land for the read
 def(s=>{const g=GL.makeRise(DAILY.slice(-12),INTRA,FRI);s.media.appendChild(g.canvas);
-  return {g,p:pair(s.ui,'by midday',`+${PCT_UP}%`,{size:300}),tag:el(`<div class="tag" style="position:absolute;left:70px;top:${TOP-10}px">NVDA · 23 Nov · 12:37 PM ET</div>`,s.ui),
+  return {g,p:pair(s.ui,'by midday',`+${PCT_UP}%`,{size:300,pop:true}),tag:el(`<div class="tag" style="position:absolute;left:70px;top:${TOP-10}px">NVDA · 23 Nov · 12:37 PM ET</div>`,s.ui),
     ctr:el(`<div class="ctr" style="position:absolute;left:66px;top:${TOP+28}px">${money(FRI)}</div>`,s.ui),lFri:el(`<div class="glab" style="font-size:36px">friday ${money(FRI)}</div>`,s.ui),lEnd:el(`<div class="gtag">12:37 pm</div>`,s.ui)}},
 (s,t,st,k)=>{
   const D=s.g.D,I=s.g.I,last=D[D.length-1];
-  const gk=E.expo(P(t,T[5]+.06,T[5]+.55)),ik=E.inOut(P(t,T[5]+.55,T[5]+1.9));let line=[];
+  const gk=E.expo(P(t,T[6]+.06,T[6]+.55)),ik=E.inOut(P(t,T[6]+.55,T[6]+1.9));let line=[];
   if(gk>0)line=[[last[0],last[1]],[lerp(last[0],I[0][0],gk),lerp(last[1],I[0][1],gk)]];
   if(gk>=1)line=[[last[0],last[1]],...partial(I,ik)];
-  const c=E.inOut(P(t,T[5],T[5]+1.95)),yF=s.g.Y(FRI);
+  const c=E.inOut(P(t,T[6],T[6]+1.95)),yF=s.g.Y(FRI);
   const pr=s.g.render({pts:line,cam:lerpV([last[0]+1.5,yF+.3,3.6],[1.2,3.4,11.5],c),target:lerpV([last[0]+.35,yF+.9,0],[.2,1.35,0],c),roll:lerp(7,-1,c)});
-  put(s.lFri,pr.fri,1-P(t,T[5]+1.4,T[5]+1.8),0,18);put(s.lEnd,pr.end,ik>=1?.9:0,-120,8);
-  if(pr.head)flare(pr.head[0],pr.head[1],((gk>0&&gk<1)?.5:0)+E.out(P(t,T[5]+1.9,T[5]+2.15))*.7*(1-P(t,T[6]-.32,T[6]-.2)),'125,255,168');
-  css(s.tag,{opacity:E.out(P(t,T[5]+.1,T[5]+.4))});css(s.ctr,{opacity:E.out(P(t,T[5]+.1,T[5]+.4)),color:gk>=1?'var(--mint)':'#fff'});
+  put(s.lFri,pr.fri,1-P(t,T[6]+1.4,T[6]+1.8),0,18);put(s.lEnd,pr.end,ik>=1?.9:0,-120,8);
+  if(pr.head)flare(pr.head[0],pr.head[1],((gk>0&&gk<1)?.5:0)+E.out(P(t,T[6]+1.9,T[6]+2.15))*.7*(1-P(t,T[7]-.32,T[7]-.2)),'125,255,168');
+  css(s.tag,{opacity:E.out(P(t,T[6]+.1,T[6]+.4))});css(s.ctr,{opacity:E.out(P(t,T[6]+.1,T[6]+.4)),color:gk>=1?'var(--mint)':'#fff'});
   s.ctr.textContent=money(gk<1?FRI:INTRA[Math.floor(ik*(INTRA.length-1)+1e-6)]);   // real 5-min bars only
-  playPair(s.p,t,T[5]+1.75,T[5]+1.95);scrim(s,.35,.45)});
+  playPair(s.p,t,T[6]+1.75,T[6]+1.95);scrim(s,.35,.45)});
 // 6 value — the trader's screen climbs; camera holds for the read
-def(s=>({img:clip(s,'rise'),p:pair(s.ui,"nvidia's value, up",`$${Math.round(ADDED)} billion`,{at:'top'})}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:'scale(1.04)'});playPair(s.p,t,T[6]+.05,T[6]+.2);scrim(s,.7,.3)});
+def(s=>({img:clip(s,'rise'),p:pair(s.ui,"nvidia's value, up",`$${Math.round(ADDED)} billion`,{at:'top',pop:true})}),
+(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:'scale(1.04)'});playPair(s.p,t,T[7]+.05,T[7]+.2);scrim(s,.7,.3)});
 // 7 rupees — the city at night; the camera settles
 def(s=>({img:clip(s,'city'),p:pair(s.ui,'in rupees, about',`₹${LAKH_CR} lakh crore`,{at:'top'})}),
-(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.12,1.0,E.out(P(t,T[7],T[7]+1.1)))})`});playPair(s.p,t,T[7]+.05,T[7]+.2);scrim(s,.55,.25)});
-// 8 the honest line — H100 boards; a lateral truck that settles
+(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.12,1.0,E.out(P(t,T[8],T[8]+1.1)))})`});playPair(s.p,t,T[8]+.05,T[8]+.2);scrim(s,.55,.25)});
+// 9 GTC insert — one beat, the green building, a fast push
+def(s=>({img:photo(s.media,'assets/stills/gtc-building.jpg',1468,1958,.5,.42,'brightness(.9)')}),
+(s,t,st,k)=>{css(s.img,{transform:`scale(${lerp(1.0,1.12,E.push(k))})`});scrim(s,.2,.2)});
+// 10 the honest line — H100 boards; a lateral truck that settles
 def(s=>({img:photo(s.media,'assets/stills/h100-cards.png',1920,1080,.6,.5,'brightness(.85)'),p:pair(s.ui,`and still ${BELOW}% below`,'its peak.')}),
-(s,t,st,k)=>{css(s.img,{transform:`translateX(${lerp(70,-40,E.out(P(t,T[8]-.18,T[8]+1.0)))}px) scale(1.12)`});playPair(s.p,t,T[8]+.15,T[8]+.4);scrim(s,.3,.85)});
+(s,t,st,k)=>{css(s.img,{transform:`translateX(${lerp(70,-40,E.out(P(t,T[10]-.18,T[10]+1.0)))}px) scale(1.12)`});playPair(s.p,t,T[10]+.15,T[10]+.4);scrim(s,.3,.85)});
 // 9 END — the hero chip turns under a rim light and powers on as "back." lands
 def(s=>{const g=GL.makeChip();s.media.appendChild(g.canvas);
-  return {g,logo:el(`<img src="assets/logo-nvidia-white.svg" style="position:absolute;left:70px;top:0;width:260px">`,s.ui),p:pair(s.ui,'jensen huang is','back.',{size:300}),
+  return {g,logo:el(`<img src="assets/logo-nvidia-white.svg" style="position:absolute;left:70px;top:0;width:260px">`,s.ui),p:pair(s.ui,'jensen huang is','back.',{size:300,pop:true}),
     brand:el(`<div class="tag" style="position:absolute;right:193px;top:${TOP+12}px;color:#fff">Rupee Mechanics</div>`,s.ui)}},
 (s,t,st,k)=>{
-  const turn=E.out(P(t,T[9]-.3,15)),pw=E.out(P(t,T[9]+.45,T[9]+1.1));
+  const on=t>=HIT;css(s.g.canvas,{opacity:on?1:0});if(!on){css(s.logo,{opacity:0});css(s.brand,{opacity:0});playPair(s.p,t,99,99);scrim(s,0,0);return}
+  const turn=E.out(P(t,HIT-.15,15)),pw=E.out(P(t,HIT,HIT+.5));
   s.g.render({rotY:lerp(-.75,.18,turn),tilt:lerp(.1,0,turn),power:pw,cam:[0,lerp(9.6,9.0,turn),lerp(16.5,15.2,turn)],target:[0,-1.7,0]});
-  const a=E.out(P(t,T[9]+.05,T[9]+.55));css(s.logo,{opacity:a,top:(s.p.g.offsetTop-84)+'px',filter:a<1?`blur(${(1-a)*8}px)`:'none'});
-  playPair(s.p,t,T[9]+.25,T[9]+.45);css(s.brand,{opacity:E.out(P(t,T[9]+.8,T[9]+1.1))});scrim(s,0,.35)});
+  const a=E.out(P(t,HIT,HIT+.3));css(s.logo,{opacity:a,top:(s.p.g.offsetTop-84)+'px',filter:a<1?`blur(${(1-a)*8}px)`:'none'});
+  playPair(s.p,t,HIT,HIT+.02);css(s.brand,{opacity:E.out(P(t,HIT+.5,HIT+.8))});scrim(s,0,.35)});
 
 // ================= hand-offs =================
 function handoff(type,m,out,inn){
@@ -188,7 +199,7 @@ window.R=async function(t){
   for(let i=0;i<SH.length;i++){
     const s=SH[i],pre=TR[i]?TR[i][1]:0,post=TR[i+1]?TR[i+1][2]:0,on=t>=T[i]-pre&&t<T[i+1]+post;
     css(s.w,{display:on?'block':'none',opacity:1,transform:'none',filter:'none',clipPath:'none',zIndex:String(i+1)});
-    if(on){const st=t-T[i];s.render(s,t,st,clamp(st/(T[i+1]-T[i])))}
+    if(on){const st=t-T[i];s.render(s,t,st,clamp(st/(T[i+1]-T[i])));css(s.media,{filter:BW.has(i)?'grayscale(1) contrast(1.1) brightness(.95)':'none'})}
   }
   for(const i in TR){const [type,a,b]=TR[i];if(a+b>0&&t>=T[i]-a&&t<T[i]+b)handoff(type,P(t,T[i]-a,T[i]+b),SH[i-1],SH[i])}
   await Promise.all(pending);

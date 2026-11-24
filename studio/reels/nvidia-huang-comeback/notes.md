@@ -80,3 +80,19 @@ Anton (hero 260 · heading 88) for figures and the title; Inter 600 52 (statemen
    Soft Cinematic Impact + Riser (Rizzard), Metronome weak pulse (unfa), Glitch 01 (JacksonMiller0), Woosh_Low_02 (moogy73).
 Build: `./prep.sh <coverr dir> <x4v3.onnx>` (or `./prep.sh` to re-explode frames) → `node render.cjs frames build/frames 0,450`
 (4 workers on ranges) → `python3 tools/mix.py` → `./grade.sh build/frames audio/master.wav renders/nvidia-huang-comeback-v3.mp4`.
+
+## v4 (editor 2026-11-24: three more references — "re-do… learn music taste… launch trailer vibe")
+References (learned, not copied): @Ankush_Visuals Anthropic-IPO finance trailer (55 s) · @_ganimate_ "Launches can also look like Netflix
+Trailers" (38 s) · @mnowakdesign studio showreel as a movie trailer (47 s). Downloaded via api.fxtwitter.com → video.twimg.com.
+**Picture grammar:** real-news / archival montage with hard cuts on the music (15–26 cuts vs our 1), small centred lines and black
+intertitle cards, one accent colour on a monochrome world (ganimate: B&W + yellow), number punches with overshoot (ankush: 31 % of moves).
+**Music taste (librosa, tools in the session):** tempo 108–144 · 3–5 hits/s (ours 7.7) · sub < 80 Hz 8–48 % (ours 59 %) · loudness swing
+~11 dB p90–p10 (ours 3.5 dB std) · arc: quiet open → peak at 60–75 % → a dip / hard silence before the last push → a final hit ringing into
+silence · all four carry narration (voice-over) over the bed.
+**v4 changes:** original trailer cue `tools/trailer_cue.py` → `studio/music/nvidia-trailer/` (CC0): sting · drone + ticking clock + falling
+solo piano + a sub "downer" under the fall · hush, heartbeat, riser · 0.25 s true silence (−240 dB) · braam + impact on the drop · syncopated
+toms + 8th-note ostinato + rising arpeggio with the rocket · string ostinato build · hits on the cuts · a −35 dB dip for the honest line ·
+black beat · the last hit on "back." ringing out. Swing 10.7 dB p90–p10. Picture: intertitle "monday morning." · B&W past (shots 1–5) with
+rose as the only accent, mint "him back." as the first colour back, colour floods in on the drop · hard cuts on beats (value → city → GTC
+insert → H100 → black → last hit at 13.80) · overshoot pops on +32 % / −48 % / $979 billion / back. · SFX trimmed to the edit (`tools/mix.py`).
+Not done: voice-over (every reference has one) — ElevenLabs is paid; ask the editor first.
