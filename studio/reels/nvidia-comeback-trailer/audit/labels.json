@@ -1,0 +1,139 @@
+{
+ "video": "nvidia-comeback-trailer",
+ "duration": 15.0,
+ "scenes": [
+  {
+   "i": 1,
+   "start": 0,
+   "end": 0.675,
+   "class": "a_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 2,
+   "start": 0.675,
+   "end": 0.909,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 3,
+   "start": 0.909,
+   "end": 1.612,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 4,
+   "start": 1.612,
+   "end": 2.55,
+   "class": "a_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 5,
+   "start": 2.55,
+   "end": 3.019,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 6,
+   "start": 3.019,
+   "end": 3.956,
+   "class": "a_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 7,
+   "start": 3.956,
+   "end": 4.425,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 8,
+   "start": 4.425,
+   "end": 5.362,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 9,
+   "start": 5.362,
+   "end": 5.831,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 10,
+   "start": 5.831,
+   "end": 6.3,
+   "class": "kinetic",
+   "text": "hero"
+  },
+  {
+   "i": 11,
+   "start": 6.3,
+   "end": 8.175,
+   "class": "data",
+   "text": "overlay"
+  },
+  {
+   "i": 12,
+   "start": 8.175,
+   "end": 8.644,
+   "class": "a_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 13,
+   "start": 8.644,
+   "end": 9.113,
+   "class": "a_roll",
+   "text": "hero"
+  },
+  {
+   "i": 14,
+   "start": 9.113,
+   "end": 9.347,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 15,
+   "start": 9.347,
+   "end": 10.519,
+   "class": "a_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 16,
+   "start": 10.519,
+   "end": 11.456,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 17,
+   "start": 11.456,
+   "end": 12.394,
+   "class": "kinetic",
+   "text": "hero"
+  },
+  {
+   "i": 18,
+   "start": 12.394,
+   "end": 13.331,
+   "class": "b_roll",
+   "text": "overlay"
+  },
+  {
+   "i": 19,
+   "start": 13.331,
+   "end": 15.0,
+   "class": "logo",
+   "text": "hero"
+  }
+ ]
+}
