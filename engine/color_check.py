@@ -175,7 +175,7 @@ def palette_novelty(slug):
     references set a direction to expand, never a boundary — and no copying, no repeats)"""
     me_p = ROOT / "studio/reels" / slug / "color.json"
     if not me_p.exists():
-        return [(True, "· Palette novelty · no color.json (the colorist hasn't chosen yet)")]
+        return [(False, "✗ Palette provenance · no color.json — the colorist hasn't chosen this palette (iron gate, E-043)")]
     me = json.loads(me_p.read_text())
     acc, gnd = me.get("accent"), (me.get("ground") or [None])[0]
     rows, same, copy = [], [], []

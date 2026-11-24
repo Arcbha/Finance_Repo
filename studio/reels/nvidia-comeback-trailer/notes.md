@@ -82,3 +82,25 @@ photo, after a few seconds colour-zap and blink it · work only in USD · refine
 - **USD only:** the ₹ line is gone; the Grace Hopper board now sits under "Unanimously.".
 - Scenes: 18 (36 per 30 s) — B-roll 7 + the 6-tile grid · A-roll 6 · kinetic 2 · other 2. Music re-timed (dip from 12.63; a hit on the
   zap and on the giant 31 %; glitch SFX on the zap frames).
+
+## v7 (editor 2026-11-24: "mnowak transitions between images · Epidemic transition SFX · text stays at an easy speed while the pictures move
+· larger-than-life B-roll (nebula, space, big industry) · a meaningful colour journey to a colourful end · more script, narrate a great
+event · colourful portfolio-app end screens" + "take the colorist's help, SaaS-level premium")
+- **30 s, 26 scenes (26 per 30 s)**, 128 bpm, drop on beat 35 (16.41 s). Cold open (cosmic, larger than life): Orion nebula · Webb deep
+  field · CES arena · aurora from orbit · six-tile grid ($951 billion) · Artemis II launch · grinder sparks · Grace Hopper · the signed board →
+  the past in B&W: Wall St · Huang · crowd · ticker (−48%) · trader · Earth at night · black card "Then, on Monday morning…" (music silent) →
+  the drop: GTC · Huang colour zap ("him back.") · cabling · 3D chart (+31%) · rise screen · giant 31% with footage inside → the end: three
+  portfolio-app screens (NVDA $165.05 ▲ +31.48% · portfolio +4.60% today · tiles + price alert) · NVIDIA logo + "He's back.".
+- **Narration track (11 lines, ~60 words, ×4 v6):** words arrive at ~8 a second and hold until read, carried across cuts.
+- **Transitions (mnowak's kit, one per cut):** colour-bar wipe with the incoming shot tinted · negative blink · halftone dot ring → white flash
+  · datamosh smear · light-leak through black · defocus-in · shockwave rings · UI pushes · white drop flash.
+- **SFX:** 32 Epidemic Sound cues (14 files, ids in `audio/es/manifest.json`; the MP3s are not committed), one sound family per transition type
+  and aligned by each file's measured transient peak (`tools/mix7.py`). Cue: `tools/trailer_cue7.py` → `studio/music/nvidia-trailer-v7` (CC0):
+  E minor cosmic open → the past (clock, falling piano) → silence → drop drive → **G major** resolve under the app screens → the last hit.
+- **Colour (by the colorist — color.md/color.json, `chosen_by: colorist`):** cold cosmic blue → B&W past → colour floods back at the drop →
+  a premium midnight-indigo glass UI; one mint (#6df2a6) owns "up" from the chart to the sparkline, one apricot counter (#ff9f7a) for the
+  negatives and the dawn glow; the pink and the five-hue gradient are gone. Grade eases to saturation 1.08 / vibrance .16 from 24.6 s.
+- **Illustrative portfolio:** the end screens' portfolio is labelled illustrative ($128,460, 15.3 % in NVDA, the rest flat on the day);
+  the NVDA figures are the real close. Our own generic app design, no broker branding.
+- **Iron gate (E-043):** this reel was first built with Claude Code's own colours; `engine/color_gate.py` now blocks the encode unless every
+  colour is in the colorist's color.json.

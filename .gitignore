@@ -22,3 +22,6 @@ references/cards/*/motion/frames/
 # nvidia-huang-comeback working dirs (upscale crops, old frame sets)
 studio/reels/*/build/crops/
 studio/reels/*/build/frames-section-*/
+
+# Epidemic Sound files (subscription licence; re-download by id from audio/es/manifest.json)
+studio/reels/*/audio/es/*.mp3

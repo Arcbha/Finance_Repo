@@ -671,3 +671,8 @@ claim's words and the agent's own typed numbers, so it scored 5/5.
 ≤ 3 text groups and ≤ 12 burnt-in words; ground = the hero's colour family, one accent used once; type by mood; the still shows the
 tension word; when two references are given, name which sets the layout and which the colours. Audit "Cover budget" (engine/carousel.py)
 measures the cover's burnt-in words and groups and gates a declared `coverTest.heroShare`.
+
+## E-043 · 2026-11-24 · Claude Code chose the colours itself instead of the colorist
+**Symptom:** the editor: "did you take help of the colorist agent … why is Claude using himself and not the colorist?" The Nvidia trailer's end screens (v7) came out as a loud five-hue "Instagram gradient" (violet, magenta, orange, yellow, mint). Every grade and accent in v1–v7 had been picked by Claude Code.
+**Cause:** (1) The colorist was wired in only as stage C of `/reel`. Standalone builds, carousels, Remotion reels and fixes never called it. (2) Nothing blocked a reel without it: `render.py` encoded with no grade when `color.json` was missing, and `color_check.py` counted a missing palette as a PASS. (3) The editor's mood words ("neon green on black", "bright and attractive", "colourful UI screens") were read as licence to pick hexes. (4) Only 10 of 39 studio reels had a `color.json`.
+**Rule:** iron gate (AGENTS.md → Colour): unless the editor gives the palette, the colorist chooses every colour in every pipeline. `engine/color_gate.py` needs `color.json` with `chosen_by` colorist|editor and every non-neutral colour of the build in it. It is wired into `render.py` final, `carousel.py`, `scripts/audit.mjs` (G0), `color_check.py` and standalone encode scripts. `/color <slug|dir>` runs the colorist.

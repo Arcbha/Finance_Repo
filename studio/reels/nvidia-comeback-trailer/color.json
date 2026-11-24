@@ -1,0 +1,116 @@
+{
+ "signals": {
+  "move": "+31% comeback, +4.6% portfolio day: warm, confident, not shouty",
+  "news": "recovery / comeback",
+  "brand": "NVIDIA green kept only in logo plate; thread colour is our own mint #7dffa8",
+  "sector": "silicon + screen glow, SaaS fintech UI",
+  "moment": "Mon 23 Nov close",
+  "hook_word": "back"
+ },
+ "theme": "custom",
+ "accent": "#6df2a6",
+ "counter": "#ff9f7a",
+ "ground": [
+  "#070b1a",
+  "#0b1a3a"
+ ],
+ "type": "#f2f5ff",
+ "explainer": {
+  "ground": [
+   "#070b1a",
+   "#0b1a3a"
+  ],
+  "type": "#f2f5ff",
+  "accent_role": "gain, sparkline, hero tile",
+  "counter_role": "apricot dawn glow at bottom only"
+ },
+ "end_section": {
+  "page_bg": "radial-gradient(62% 38% at 16% 10%, rgba(74,112,255,.55), transparent 70%), radial-gradient(52% 34% at 90% 38%, rgba(40,214,170,.34), transparent 70%), radial-gradient(46% 30% at 22% 66%, rgba(128,92,255,.22), transparent 70%), radial-gradient(75% 38% at 55% 104%, rgba(255,159,122,.30), transparent 70%), linear-gradient(180deg,#0a1030 0%,#0b1a3a 48%,#070d1f 100%)",
+  "card": {
+   "bg": "rgba(13,19,40,.74)",
+   "blur": "backdrop-filter: blur(28px) saturate(1.1)",
+   "border": "1px solid rgba(255,255,255,.10)",
+   "inner_highlight": "inset 0 1px 0 rgba(255,255,255,.14)",
+   "shadow": "0 36px 90px -24px rgba(2,6,20,.70), 0 2px 8px rgba(2,6,20,.40)",
+   "radius_px": 44
+  },
+  "text": {
+   "primary": "#f2f5ff",
+   "secondary": "#a9b4d0",
+   "tertiary": "#8591b0"
+  },
+  "gain": "#6df2a6",
+  "gain_chip_bg": "rgba(109,242,166,.14)",
+  "gain_chip_border": "rgba(109,242,166,.28)",
+  "chip_inactive": {
+   "bg": "rgba(255,255,255,.05)",
+   "text": "#8591b0"
+  },
+  "chip_active": {
+   "bg": "rgba(255,255,255,.12)",
+   "text": "#f2f5ff"
+  },
+  "sparkline": {
+   "stroke": "#6df2a6",
+   "area": "linear-gradient(180deg, rgba(109,242,166,.32), rgba(109,242,166,0) 90%)",
+   "glow": "drop-shadow(0 0 14px rgba(109,242,166,.45))"
+  },
+  "nvda_tile": {
+   "bg": "linear-gradient(150deg,#8fe8b4 0%,#52cf92 100%)",
+   "text": "#03241a",
+   "label": "rgba(3,36,26,.72)",
+   "inner_highlight": "inset 0 1px 0 rgba(255,255,255,.5)",
+   "shadow": "0 28px 70px -20px rgba(82,207,146,.55)"
+  },
+  "portfolio_pct": "#6df2a6",
+  "alert_dot": "linear-gradient(140deg,#6df2a6,#4a70ff)",
+  "end_card": {
+   "bg": "same page_bg + blurred tile grid (blur 22px, opacity .5) + scrim linear-gradient(180deg,rgba(5,8,20,.55),rgba(5,8,20,.80))",
+   "title": "#f6f8ff, text-shadow 0 0 60px rgba(109,242,166,.35)",
+   "sub": "#8591b0",
+   "logo": "white"
+  },
+  "glow": "none on cards; only the sparkline and NVDA tile glow"
+ },
+ "journey_keyframes": {
+  "16.4": "soft-light #ff8a3d .14 sat 1.2 (unchanged)",
+  "20.5": "soft-light #ff8a3d .08 sat 1.12",
+  "23.0": "soft-light #7fa8ff .10 sat 1.10",
+  "24.8": "soft-light #ffb48a .06 sat 1.08",
+  "30.0": "soft-light #ffb48a .08 sat 1.12"
+ },
+ "grade_vf": "see grade.sh; end section: eq saturation 1.08 from t=24.6, vibrance .28 -> .16 from t=24.6",
+ "why": "Cold blue open returns as a lit midnight ground; mint born on black in the chart becomes the sparkline and the one accent; apricot dawn glow is the only warm, arrives last.",
+ "chosen_by": "colorist",
+ "approved": [
+  "#6df2a6",
+  "#ff9f7a",
+  "#070b1a",
+  "#0b1a3a",
+  "#f2f5ff",
+  "#a9b4d0",
+  "#8591b0",
+  "#4a70ff",
+  "#12406e",
+  "#16222e",
+  "#7fa8ff",
+  "#805cff",
+  "#76b900",
+  "#e9fff0",
+  "#dff7ff",
+  "#0a1030",
+  "#070d1f",
+  "#28d6aa",
+  "#8fe8b4",
+  "#52cf92",
+  "#03241a",
+  "#f6f8ff",
+  "#0d1328",
+  "#020614",
+  "#050814",
+  "rgba(40,214,170,1)",
+  "rgba(13,19,40,1)",
+  "rgba(2,6,20,1)",
+  "rgba(5,8,20,1)"
+ ]
+}

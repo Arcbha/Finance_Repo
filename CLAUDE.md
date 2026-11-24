@@ -6,6 +6,7 @@
 - Never run `/init` in OpenCode or Claude Code (it would overwrite AGENTS.md / CLAUDE.md).
 - Always ask the user before anything that spends ElevenLabs or OpenRouter credits (`npm run vo` without `--estimate`, `npm run sfx` without `--check`, any paid API call).
 - Save work with: `npm run save -- "<message>"`
+- **Colour is the colorist's — IRON GATE** (editor, 2026-11-24). Unless the editor hands over a palette (hexes or a named palette) in that request, every colour decision goes to the **colorist** agent: palette, accent, gradients, UI/end-screen colours, tints, the colour journey, the grade, and every later colour fix. It applies to every pipeline: studio reels, standalone HTML reels, carousels, Remotion reels (`reel.json` accent/canvas) and one-off pages. Claude Code, directors and builders never type a colour of their own. Mood words ("bright", "neon green on black", "colourful") are a brief for the colorist, not a palette. The colorist writes `color.json` with `"chosen_by": "colorist"`, or `"editor"` plus `"editor_palette"` verbatim. `python3 engine/color_gate.py <dir>` blocks render, carousel, audit and encode on any colour it never approved (E-043). Run it with `/color <slug|dir>`.
 
 ## Start here (every new chat)
 

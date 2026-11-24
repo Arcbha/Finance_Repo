@@ -92,7 +92,7 @@ export function makeFall(DAILY, idxResign) {
   const s = stage({ bloom: [0.55, 0.5, 0.72], fov: 38 }); floorAndGrid(s.scene);
   const Y = p => 0.2 + (p - 115) / (250 - 115) * 4.4, X = i => -3.2 + 6.4 * i / (DAILY.length - 1);
   const P = DAILY.map((d, i) => [X(i), Y(d[1]), d[1]]);
-  const line = series(s.scene, { color: 0xff9a96, core: 0xffffff, curtain: 0xff7a74, alpha: 0.12, light: 1.6 });
+  const line = series(s.scene, { color: 0xff9f7a, core: 0xffffff, curtain: 0xff9f7a, alpha: 0.12, light: 1.6 });
   const resign = dashedV(s.scene, X(idxResign), 0, 4.7); resign.material.opacity = 0;
   dashedH(s.scene, -3.4, 3.4, Y(DAILY[0][1]), 0xffffff, 0.25);
   return {
@@ -115,7 +115,7 @@ export function makeRise(RD, RI, FRI) {
   const I = RI.map((p, i) => [-0.2 + 3.4 * i / (RI.length - 1), Y(p), p]);
   const past = series(s.scene, { color: 0xffffff, core: 0xd8dcd9, curtain: 0xffffff, alpha: 0.08, radius: 0.022, light: 0 });
   past.set(D); past.head.visible = false;
-  const up = series(s.scene, { color: 0x7dffa8, core: 0xe9fff0, curtain: 0x5dff94, alpha: 0.13, radius: 0.032, light: 2.4 });
+  const up = series(s.scene, { color: 0x6df2a6, core: 0xe9fff0, curtain: 0x6df2a6, alpha: 0.13, radius: 0.032, light: 2.4 });
   dashedH(s.scene, -3.4, 3.4, Y(FRI), 0xffffff, 0.4);
   return {
     canvas: s.canvas, D, I, Y,
@@ -133,10 +133,10 @@ function dieTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
   g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512);
   let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  g.strokeStyle = 'rgba(125,255,168,.55)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(109,242,166,.55)'; g.lineWidth = 1;
   for (let i = 0; i < 18; i++) { const y = 16 + i * 27; g.globalAlpha = 0.25 + r() * 0.5; g.beginPath(); g.moveTo(10, y); g.lineTo(502, y); g.stroke() }
   for (let i = 0; i < 9; i++) { const x = 16 + i * 56; g.globalAlpha = 0.25 + r() * 0.4; g.beginPath(); g.moveTo(x, 10); g.lineTo(x, 502); g.stroke() }
-  g.globalAlpha = 1; for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(125,255,168,${0.06 + r() * 0.22})`; g.fillRect(12 + Math.floor(r() * 30) * 16, 12 + Math.floor(r() * 30) * 16, 6 + Math.floor(r() * 3) * 5, 3 + Math.floor(r() * 3) * 3) }
+  g.globalAlpha = 1; for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(109,242,166,${0.06 + r() * 0.22})`; g.fillRect(12 + Math.floor(r() * 30) * 16, 12 + Math.floor(r() * 30) * 16, 6 + Math.floor(r() * 3) * 5, 3 + Math.floor(r() * 3) * 3) }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 export function makeChip() {
@@ -149,15 +149,15 @@ export function makeChip() {
   const well = new THREE.Mesh(new RoundedBoxGeometry(3.5, 0.1, 3.5, 4, 0.04), new THREE.MeshStandardMaterial({ color: 0x0a0c0d, metalness: 0.4, roughness: 0.5 }));
   well.position.y = 0.135; chip.add(well);
   const tex = dieTexture();
-  const dieMat = new THREE.MeshPhysicalMaterial({ color: 0x0d1013, metalness: 0.5, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x7dffa8, emissiveMap: tex, emissiveIntensity: 0 });
+  const dieMat = new THREE.MeshPhysicalMaterial({ color: 0x0d1013, metalness: 0.5, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x6df2a6, emissiveMap: tex, emissiveIntensity: 0 });
   for (const x of [-0.72, 0.72]) { const d = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.09, 2.5, 3, 0.02), dieMat); d.position.set(x, 0.2, -0.05); chip.add(d) }
   const hbmMat = new THREE.MeshStandardMaterial({ color: 0x23272b, metalness: 0.7, roughness: 0.3 });
   for (const x of [-1.6, 1.6]) for (const z of [-0.95, -0.32, 0.32, 0.95]) { const m = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.11, 0.52, 2, 0.02), hbmMat); m.position.set(x, 0.2, z); chip.add(m) }
-  const gold = new THREE.MeshStandardMaterial({ color: 0xd6a94e, metalness: 1, roughness: 0.28 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xa9b4d0, metalness: 1, roughness: 0.28 });
   for (let i = 0; i < 22; i++) { const u = -1.95 + 3.9 * i / 21; for (const [x, z, ry] of [[u, 2.12, 0], [u, -2.12, 0], [2.12, u, 1], [-2.12, u, 1]]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.02, 0.16), gold); p.position.set(x, 0.085, z); p.rotation.y = ry * Math.PI / 2; chip.add(p) } }
   const rim = new THREE.DirectionalLight(0xdff7ff, 3.2); rim.position.set(-3, 2.5, -6); s.scene.add(rim);
   const key = new THREE.SpotLight(0xffffff, 60, 30, 0.5, 0.7, 1.6); key.position.set(3, 7, 5); key.target = chip; s.scene.add(key);
-  const accent = new THREE.PointLight(0x7dffa8, 0, 8, 1.6); accent.position.set(0, 1.2, 1.5); s.scene.add(accent);
+  const accent = new THREE.PointLight(0x6df2a6, 0, 8, 1.6); accent.position.set(0, 1.2, 1.5); s.scene.add(accent);
   s.scene.add(new THREE.AmbientLight(0xffffff, 0.05));
   return {
     canvas: s.canvas,
