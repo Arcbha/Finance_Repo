@@ -68,3 +68,17 @@ Source outlets never on screen. No buy/sell call.
 ## Build
 `./prep.sh <sources dir> <x4v3.onnx>` → `node render.cjs frames build/frames 0,450` (4 workers) → `python3 tools/trailer_cue.py` →
 `python3 tools/mix.py` → `./grade.sh build/frames audio/master.wav renders/nvidia-comeback-trailer.mp4`.
+
+## v6 (editor 2026-11-24: "fix the pacing — the text comes and it shifts to the next screen (eg 951 billion) · when you show Jensen's
+photo, after a few seconds colour-zap and blink it · work only in USD · refine the pacing and bring more visually striking scenes")
+- **Two tracks.** Pictures still cut on the 128 bpm grid underneath; the words now live on their own track (`LINES`) and HOLD until
+  they're read: every line ≥ 0.9 s, numbers ≥ 1.2 s, exits on a beat. A line carries across cuts ("Then its CEO stepped down." over the
+  WALL ST. sign → Huang; "−48% from its October peak." over the ticker → the crowd; "Unanimously." over cabling → the Grace Hopper board).
+  "$951 billion" now holds 1.41 s (was 0.23 s).
+- **Striking scenes:** the opener's GRID montage (six tiles fly in and keep swapping footage on the 8th notes under the figure — R2's
+  opening grammar, ours) · the COLOUR ZAP on Huang (B&W hold → colour with a red/cyan channel split → white flash → B&W → wide split →
+  an inverted blink → colour settles, frame-scripted at 30 fps, SVG channel filters) · the giant 31 % with Times Square's red tickers
+  playing inside the letters (R3's letters-as-windows, ours).
+- **USD only:** the ₹ line is gone; the Grace Hopper board now sits under "Unanimously.".
+- Scenes: 18 (36 per 30 s) — B-roll 7 + the 6-tile grid · A-roll 6 · kinetic 2 · other 2. Music re-timed (dip from 12.63; a hit on the
+  zap and on the giant 31 %; glitch SFX on the zap frames).

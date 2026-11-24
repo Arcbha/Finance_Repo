@@ -1,13 +1,13 @@
 [
  {
-  "video": "nvidia-comeback-trailer",
+  "video": "nvidia-comeback-trailer v6",
   "duration": 15.0,
-  "scenes": 19,
-  "per_30s": 38.0,
-  "avg_scene_s": 0.79,
+  "scenes": 18,
+  "per_30s": 36.0,
+  "avg_scene_s": 0.83,
   "count_per_30s": {
    "a_roll": 12.0,
-   "b_roll": 18.0,
+   "b_roll": 16.0,
    "kinetic": 4.0,
    "data": 2.0,
    "ui": 0.0,
@@ -15,18 +15,18 @@
    "logo": 2.0
   },
   "share_count": {
-   "a_roll": 32,
-   "b_roll": 47,
+   "a_roll": 33,
+   "b_roll": 44,
    "kinetic": 11,
-   "data": 5,
+   "data": 6,
    "ui": 0,
    "document": 0,
-   "logo": 5
+   "logo": 6
   },
   "share_time": {
-   "a_roll": 31,
-   "b_roll": 36,
-   "kinetic": 9,
+   "a_roll": 28,
+   "b_roll": 34,
+   "kinetic": 14,
    "data": 13,
    "ui": 0,
    "document": 0,
@@ -36,18 +36,18 @@
   "buckets": {
    "A-roll": {
     "per_30s": 12.0,
-    "share_count": 32,
-    "share_time": 31
+    "share_count": 33,
+    "share_time": 28
    },
    "B-roll": {
-    "per_30s": 18.0,
-    "share_count": 47,
-    "share_time": 36
+    "per_30s": 16.0,
+    "share_count": 44,
+    "share_time": 34
    },
    "Kinetic type": {
     "per_30s": 4.0,
     "share_count": 11,
-    "share_time": 9
+    "share_time": 14
    },
    "Other (data/docs/logo)": {
     "per_30s": 4.0,
@@ -58,18 +58,18 @@
   "thirds": [
    {
     "A-roll": 3,
-    "B-roll": 5,
+    "B-roll": 4,
     "Kinetic type": 0,
     "Other (data/docs/logo)": 0
    },
    {
-    "A-roll": 3,
+    "A-roll": 2,
     "B-roll": 2,
     "Kinetic type": 1,
     "Other (data/docs/logo)": 1
    },
    {
-    "A-roll": 0,
+    "A-roll": 1,
     "B-roll": 2,
     "Kinetic type": 1,
     "Other (data/docs/logo)": 1

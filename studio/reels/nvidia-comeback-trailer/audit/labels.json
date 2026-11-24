@@ -1,5 +1,5 @@
 {
- "video": "nvidia-comeback-trailer",
+ "video": "nvidia-comeback-trailer v6",
  "duration": 15.0,
  "scenes": [
   {
@@ -7,133 +7,144 @@
    "start": 0,
    "end": 0.675,
    "class": "a_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "keynote arena"
   },
   {
    "i": 2,
    "start": 0.675,
-   "end": 0.909,
+   "end": 2.081,
    "class": "b_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "GRID montage: 6 tiles swapping footage on 8th notes"
   },
   {
    "i": 3,
-   "start": 0.909,
-   "end": 1.612,
+   "start": 2.081,
+   "end": 2.55,
    "class": "b_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "Times Square"
   },
   {
    "i": 4,
-   "start": 1.612,
-   "end": 2.55,
+   "start": 2.55,
+   "end": 3.487,
    "class": "a_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "the signed board"
   },
   {
    "i": 5,
-   "start": 2.55,
-   "end": 3.019,
+   "start": 3.487,
+   "end": 3.956,
    "class": "b_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "archival WALL ST."
   },
   {
    "i": 6,
-   "start": 3.019,
-   "end": 3.956,
+   "start": 3.956,
+   "end": 4.659,
    "class": "a_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "Huang B&W"
   },
   {
    "i": 7,
-   "start": 3.956,
-   "end": 4.425,
+   "start": 4.659,
+   "end": 5.128,
    "class": "b_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "ticker"
   },
   {
    "i": 8,
-   "start": 4.425,
-   "end": 5.362,
+   "start": 5.128,
+   "end": 5.597,
    "class": "b_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "archival crowd"
   },
   {
    "i": 9,
-   "start": 5.362,
-   "end": 5.831,
-   "class": "b_roll",
-   "text": "overlay"
+   "start": 5.597,
+   "end": 6.3,
+   "class": "kinetic",
+   "text": "hero",
+   "note": "black card"
   },
   {
    "i": 10,
-   "start": 5.831,
-   "end": 6.3,
-   "class": "kinetic",
-   "text": "hero"
-  },
-  {
-   "i": 11,
    "start": 6.3,
    "end": 8.175,
    "class": "data",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "3D chart"
   },
   {
-   "i": 12,
+   "i": 11,
    "start": 8.175,
    "end": 8.644,
    "class": "a_roll",
-   "text": "overlay"
+   "text": "overlay",
+   "note": "GTC"
+  },
+  {
+   "i": 12,
+   "start": 8.644,
+   "end": 9.581,
+   "class": "a_roll",
+   "text": "hero",
+   "note": "Huang colour zap"
   },
   {
    "i": 13,
-   "start": 8.644,
-   "end": 9.113,
-   "class": "a_roll",
-   "text": "hero"
+   "start": 9.581,
+   "end": 10.05,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "cabling"
   },
   {
    "i": 14,
-   "start": 9.113,
-   "end": 9.347,
-   "class": "b_roll",
-   "text": "overlay"
+   "start": 10.05,
+   "end": 10.519,
+   "class": "a_roll",
+   "text": "overlay",
+   "note": "Grace Hopper board"
   },
   {
    "i": 15,
-   "start": 9.347,
-   "end": 10.519,
-   "class": "a_roll",
-   "text": "overlay"
+   "start": 10.519,
+   "end": 11.222,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "rise screen"
   },
   {
    "i": 16,
-   "start": 10.519,
-   "end": 11.456,
-   "class": "b_roll",
-   "text": "overlay"
+   "start": 11.222,
+   "end": 12.628,
+   "class": "kinetic",
+   "text": "hero",
+   "note": "31% with footage inside"
   },
   {
    "i": 17,
-   "start": 11.456,
-   "end": 12.394,
-   "class": "kinetic",
-   "text": "hero"
+   "start": 12.628,
+   "end": 13.331,
+   "class": "b_roll",
+   "text": "overlay",
+   "note": "city"
   },
   {
    "i": 18,
-   "start": 12.394,
-   "end": 13.331,
-   "class": "b_roll",
-   "text": "overlay"
-  },
-  {
-   "i": 19,
    "start": 13.331,
    "end": 15.0,
    "class": "logo",
-   "text": "hero"
+   "text": "hero",
+   "note": "chip + logo"
   }
  ]
 }

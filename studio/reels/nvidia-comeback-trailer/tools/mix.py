@@ -6,7 +6,8 @@ import json, subprocess, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BEAT, DROP = 60 / 128, 6.30
 g = lambda n: DROP + n * BEAT
-cues = [('sfx-08-glitch', g(-8), -11, 'datamosh into the past'), ('sfx-08-glitch', g(11), -11, 'datamosh into the giant 31 %')]
+cues = [('sfx-08-glitch', g(-8), -11, 'datamosh into the past'), ('sfx-08-glitch', g(10.5), -11, 'datamosh into the giant 31 %'),
+        ('sfx-08-glitch', g(5) + 8 / 30, -9, 'colour zap 1'), ('sfx-08-glitch', g(5) + 13 / 30, -10, 'colour zap 2')]
 # counter ticks: the counter steps through 79 real bars between DROP+0.5 and DROP+1.45 (in-out curve) — thin to ≥ 70 ms
 def bez(x1, y1, x2, y2):
     def f(k):
@@ -20,7 +21,7 @@ for i in range(1, n):
     lo, hi = 0., 1.
     for _ in range(40):
         m = (lo + hi) / 2; lo, hi = (m, hi) if io(m) * (n - 1) < i else (lo, m)
-    t = DROP + .5 + hi * .95
+    t = DROP + .45 + hi * .70
     if t - last >= .07: cues.append(('sfx-07-tick', t, -20, 'counter tick')); last = t
 peak = {'sfx-08-glitch': .069, 'sfx-07-tick': 0}
 json.dump([{'file': f'audio/{f}.mp3', 'at': round(a, 3), 'gain_db': gd, 'what': w} for f, a, gd, w in cues], open('audio/sfx.json', 'w'), indent=1)
