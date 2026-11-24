@@ -10,7 +10,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end() } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
 const BASE = `http://127.0.0.1:${srv.address().port}/studio/reels/nvidia-comeback-trailer/`;
-const dir = __dirname, mode = process.argv[2] || 'frames', FPS = 30, DUR = 30, SUB = 8, SHUTTER = 0.5;
+const dir = __dirname, mode = process.argv[2] || 'frames', FPS = 30, DUR = 49.219, SUB = 8, SHUTTER = 0.5;
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on('pageerror', e => console.error('pageerror:', e.message));

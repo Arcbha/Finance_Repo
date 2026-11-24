@@ -104,3 +104,27 @@ event · colourful portfolio-app end screens" + "take the colorist's help, SaaS-
   the NVDA figures are the real close. Our own generic app design, no broker branding.
 - **Iron gate (E-043):** this reel was first built with Claude Code's own colours; `engine/color_gate.py` now blocks the encode unless every
   colour is in the colorist's color.json.
+
+## v8 (editor 2026-11-24: full spoken sentences in the voice AND the subtitles · no AI English ("your portfolio felt it / bled") · the last
+10 s close on a Rupee Mechanics follow screen, "very sexy coloured" · a creative way into "He's back." · ElevenLabs voice · "more trendy
+synthwave, 2049-inspired")
+- **Script:** `script.md` (Status: locked, golden-rulebook structure map). 110 spoken words; hook "In one day, Nvidia added $951 billion." ·
+  lock-in (contrast) "Not for a new chip. Not for a product. For one man." · body 1 the fall + "If you held Nvidia, your portfolio bled for
+  weeks." · rehook "Then, on Monday morning, the board voted him back." · body 2 "+31% … But zoom out, and you'll notice it's still 31% below
+  its October peak." · closing "He's back." · CTA "Follow Rupee Mechanics, and catch the next big market story before the crowd does."
+- **Voice:** ElevenLabs, house voice Lucan Rook (15CVCzDByBinCIoCblXo), Multilingual v2, one continuous take, via the ElevenLabs connector (no
+  API key in this container). The connector can't set voice_settings, so the house speed 1.09 was applied afterwards (ffmpeg atempo, pitch
+  kept); stability/similarity/style are the voice's defaults. Two takes (2 × 838 credits); take A garbled one phrase ("it's still up to you"),
+  take B is word-perfect → `audio/vo-source-takeB.mp3` → `audio/vo-full.wav` (45.8 s). Word times: faster-whisper (base.en) on the take
+  (`audio/vo-words.json`); subtitles `tools/captions8.py` → `audio/captions8.json` (17 full-sentence cues, every word on its spoken moment).
+- **Edit:** 24 scenes cut on the spoken words (snapped to 16ths of 128 bpm); the voice starts at 0.45 s so "the board voted him back" lands on
+  the drop (beat 49, 22.97 s). New scenes: the bleeding portfolio (apricot line through the B&W, illustrative), "zoom out" as a pull-back, the
+  31% that snaps into letters on the word "31", a zoom into the portfolio line's glowing head that blooms into Huang + "He's back.", and the
+  Rupee Mechanics follow screen (wordmark, Follow → Following ✓ tap, next-story cards, a neon synthwave floor under a sodium horizon).
+- **Illustrative portfolio (computed in the page):** $128,460 on Monday, 15.3 % NVDA at Friday's weight, the rest flat; back-solved to the 6 Oct
+  peak → "bled" −12.2 % to Friday, +4.60 % on Monday, −7.9 % since the peak. NVDA figures are the real closes.
+- **Colour:** the colorist's v8 tokens (color.json "v8"; gate ✓ 34 tokens).
+- **Score:** `tools/synth8.py` → `studio/music/nvidia-synth-v8` (CC0, original): CS-80-style brass swells and sub foghorns in a neo-noir
+  mood (no material from any film) → the past (drone, clock, piano) → silence → an 80s synthwave drive at the drop (4-on-the-floor, gated
+  snare, 16th bass, ping-pong arps) → a breath on "zoom out" → G major for the app → a brass bloom on "He's back." → the full groove under the
+  follow screen. Mix `tools/mix8.py`: voice −16 LUFS, music sidechain-ducked under it, 32 Epidemic SFX; master −14.1 LUFS, −2.2 dBFS.

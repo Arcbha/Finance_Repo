@@ -5,7 +5,7 @@
 #   ./grade.sh <frames dir> <audio.wav|-> <out.mp4>
 set -e; cd "$(dirname "$0")"
 python3 ../../../engine/color_gate.py "$PWD" || exit 1   # IRON GATE (E-043)
-GRADE="curves=master='0/0 0.2/0.19 0.5/0.56 0.8/0.88 1/1',colorbalance=rs=-0.02:gs=0.0:bs=0.025:rh=0.03:gh=0.012:bh=-0.02,format=gbrp,vibrance=intensity=0.28:enable='lt(t,24.6)',vibrance=intensity=0.16:enable='gte(t,24.6)',eq=saturation='if(gte(t,24.6),1.08,1.22)':contrast=1.04:eval=frame,format=gbrp,cas=strength=0.45,format=gbrp"
+GRADE="curves=master='0/0 0.2/0.19 0.5/0.56 0.8/0.88 1/1',colorbalance=rs=-0.02:gs=0.0:bs=0.025:rh=0.03:gh=0.012:bh=-0.02,format=gbrp,vibrance=intensity=0.28:enable='lt(t,35.0)',vibrance=intensity=0.16:enable='gte(t,35.0)',eq=saturation='if(gte(t,35.0),1.08,1.22)':contrast=1.04:eval=frame,format=gbrp,cas=strength=0.45,format=gbrp"
 HAL="curves=all='0/0 0.78/0 1/0.8',gblur=sigma=20,colorchannelmixer=rr=1:gg=0.7:bb=0.5,format=gbrp"
 VF="[0:v]format=gbrp,split[a][b];[b]${HAL}[h];[a]${GRADE}[g];[g][h]blend=all_mode=screen:all_opacity=0.22,format=yuv420p[v]"
 if [ "$2" = "-" ]; then
