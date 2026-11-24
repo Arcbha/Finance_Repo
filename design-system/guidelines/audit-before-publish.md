@@ -39,6 +39,16 @@ verify it.
 - [ ] `color.json` written by the colorist (`chosen_by: colorist`), or the editor's palette recorded verbatim (`chosen_by: editor` + `editor_palette`).
 - [ ] `python3 engine/color_gate.py <dir>` passes: every non-neutral colour in the build is in `color.json`.
 
+## G11 · Cinematic trailer (studio/TRAILER-PLAYBOOK.md; E-044–E-047)
+
+- [ ] Words hold: every subtitle is a full spoken sentence, each word on its spoken time, held until the next sentence (no cue < 0.9 s).
+- [ ] Take matches the script: the used VO take is transcribed and word-matched (0 unmatched words in `tools/captions8.py`).
+- [ ] Still run ≤ 1.5 s and still seconds ≤ 20 % (`engine/pacing_check.py --video`).
+- [ ] B-roll has a metaphorical layer (broll-artist `broll.md`, 30–45 % of B-roll time) and no metaphor repeats.
+- [ ] Colour journey and every colour approved by the colorist (`engine/color_gate.py`).
+- [ ] Ends on the brand follow screen with motion to the last frame; the CTA is one on-topic sentence.
+- [ ] Render is a real video (ffprobe duration matches, size > 1 MB), not an LFS pointer; loudness −14 LUFS, true peak ≤ −1 dBFS.
+
 ## G1 · Captions
 
 - [ ] `CaptionTrack` is mounted on the reel root with a non-empty cue list.
