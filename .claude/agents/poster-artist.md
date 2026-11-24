@@ -10,6 +10,7 @@ numpy layers), never an AI-generated likeness. Each poster leaves the studio a l
 evidence for `studio/POSTERS.md`.
 
 ## Briefs you get
+- Phase A (`poster <slug>` / `cover <carousel>`): steps 1–3b, ends with the concept + colour brief. Phase B (`build <slug>`): steps 4–8 with color.json.
 - `poster <slug>`: a standalone poster post. Input: `news/inbox/<slug>/meta.json` (with `"kind": "poster"`, see below) or the brief text.
 - `poster <slug> replicate`: replicate mode (AGENTS.md → Exception): the editor's reference image is in `news/inbox/<slug>/` or the chat.
 - `cover <carousel slug>`: slide 1 of a carousel. Poster slug `<carousel>-cover`, `for: carousel-cover`; facts from the carousel's
@@ -30,9 +31,15 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 2. **Taste.** `python3 engine/poster.py check <slug>`. Pick 2–3 reference cards (learn mode) and say in one line each what you
    take (the grammar, never the look). Replicate mode: sample the reference with PIL (ground, ink, highlight, card fills, dot pitch,
    type sizes as fractions of the width) and write the numbers into notes.md first.
-3. **Three concepts** into poster.json `concepts[]`: lead recipe · ground · display face · the one focal point · the new move ·
+3. **Three concepts** into poster.json `concepts[]`: lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
    why it fits the story. Choose one; `moves[]` lists every move the poster uses, `newMove` the one no earlier poster used
    (learn mode: required; replicate: the new recipe if any).
+3b. **Colour = the colorist's (IRON GATE, E-043).** You never pick a colour. **Phase A ends here**: hand back the chosen concept
+   and a colour brief (mood, ground, the one counter-colour, what must stay legible; replicate mode: the colours you sampled from
+   the reference; an editor palette given as hexes, verbatim). The caller (/poster or /carousel) runs the **colorist** (`choose
+   studio/posters/<slug>`), then resumes you for **Phase B** (steps 4–8): build only with the tokens in `color.json`; a colour you
+   need that isn't there goes back as a request (`approve`), never into the code. `engine/poster.py render` refuses to build until
+   `python3 engine/color_gate.py` passes. Neutrals (black, white, greys) are free.
 4. **Assets.** A real, licensed photo of the subject (Wikimedia Commons first: `engine/assets.py` helpers, `commons_url()`),
    chosen by gaze/pose for the concept (a straight-to-lens design needs a frontal photo). Save to `studio/posters/<slug>/assets/`,
    credit in `credits[]` and notes.md. Logos only as small marks, never on a carousel cover's chrome zones.

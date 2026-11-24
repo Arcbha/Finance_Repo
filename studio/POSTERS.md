@@ -32,7 +32,8 @@ Format: `P<n> [status, evidence] rule — why (source)`.
 - P9 [firm, editor] **Side-by-side before delivery.** Reference(s) | ours at the same height; write every visible difference;
   fix; repeat (max 4 loops). In replicate mode this is a gate (`compare.jpg`).
 - P10 [candidate, 1] **Sample, don't guess.** Read colours off the reference with PIL (ground, dots, highlight, card fills) and the
-  dot pitch from a zoomed crop; match measured tones (e.g. face highlight ≈ reference ±15). — nvidia-real-doomsday
+  dot pitch from a zoomed crop; hand the colours to the **colorist** as the brief (iron gate: the colorist decides, color.json), and match
+  measured tones in the grade (e.g. face highlight ≈ reference ±15). — nvidia-real-doomsday
 - P11 [candidate, 1] **Pin landmarks on a grid** (`engine/poster.py grid <photo>`) before placing light or type; place the eyes→lips
   span against the headline's cap height. — nvidia-real-doomsday
 - P12 [candidate, 1] **background-clip:text clips at the element box.** Display type wider than the frame needs a wider box
@@ -66,6 +67,7 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 4. `python3 engine/poster.py curve` shows the curve: moves per poster, cumulative distinct moves, ratings over time.
 
 ## 6. Do-not list
+- Never type a colour the colorist hasn't approved (`studio/posters/<slug>/color.json`; render is blocked otherwise).
 - Never carry over a reference's brand name, logo, copy text or its person/character (replicate mode included).
 - Never an AI-generated likeness of a real person; a real, licensed photo with its credit.
 - Never a figure without two sources (`data-cite` or `facts[]`).

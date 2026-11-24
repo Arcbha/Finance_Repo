@@ -5,14 +5,14 @@
 
 Unless the editor gave the palette, every colour on screen is the colorist's. Claude Code, the directors, the builders and the
 OpenCode agents never pick a hex, gradient, tint or grade themselves — not for a reel, a carousel, a slide, an end screen or a fix.
-Wired into: engine/render.py final · engine/carousel.py · scripts/audit.mjs (Remotion reels) · standalone reels' encode scripts ·
+Wired into: engine/render.py final · engine/carousel.py · engine/poster.py render · scripts/audit.mjs (Remotion reels) · standalone reels' encode scripts ·
 engine/color_check.py. A block names every colour that has no approval, so it goes back to the colorist ("approve <dir>").
 
 Passes only when:
   1. <dir>/color.json exists,
   2. its "chosen_by" is "colorist" — or "editor" together with "editor_palette" (the editor's own words / hexes, verbatim),
   3. every non-neutral colour in the build sources (#hex, 0xhex, rgb(), rgba()) appears in a TOKEN field of color.json (prose fields —
-     signals, why, notes — approve nothing). Neutrals (black, white, greys within 12 levels of chroma) are free. Sources: index.html, *.js, *.css, shotlist.json, carousel.json, reel.json, Reel.tsx, shots/* — not backups (v<n>.html).
+     signals, why, notes — approve nothing). Neutrals (black, white, greys within 12 levels of chroma) are free. Sources: index.html, *.js, *.css, shotlist.json, carousel.json, reel.json, Reel.tsx, poster.html, poster.json, shots/*, recipes/* — not backups (v<n>.html).
 """
 import json, re, sys
 from pathlib import Path
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HEX = re.compile(r"(?:#|\b0x)([0-9a-fA-F]{6}|(?<=#)[0-9a-fA-F]{3})\b")
 PROSE = {"signals", "why", "notes", "rejected", "replaced", "history", "previous", "reads"}   # words, not approvals
 RGB = re.compile(r"rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})")
-SRC_NAMES = {"index.html", "shotlist.json", "carousel.json", "reel.json", "Reel.tsx"}
+SRC_NAMES = {"index.html", "shotlist.json", "carousel.json", "reel.json", "Reel.tsx", "poster.html", "poster.json"}
 SKIP = re.compile(r"^v\d+[a-z]?\.html$")
 
 
@@ -45,7 +45,7 @@ def neutral(h):
 def resolve(arg):
     p = Path(arg)
     if p.is_dir(): return p.resolve()
-    for base in ("studio/reels", "studio/carousels", "reels"):
+    for base in ("studio/reels", "studio/carousels", "studio/posters", "reels"):
         q = ROOT / base / arg
         if q.is_dir(): return q
     sys.exit(f"✗ color gate: no folder {arg}")
@@ -55,6 +55,7 @@ def sources(d):
     files = [d / n for n in SRC_NAMES if (d / n).exists()]
     files += [f for f in d.glob("*.js") if f.name not in ("render.cjs",)] + list(d.glob("*.css"))
     files += [f for f in (d / "shots").glob("*") if f.suffix in (".js", ".html", ".json", ".css")] if (d / "shots").is_dir() else []
+    files += list((d / "recipes").glob("*.py")) if (d / "recipes").is_dir() else []          # a poster's own layer recipes
     return [f for f in files if not SKIP.match(f.name)]
 
 

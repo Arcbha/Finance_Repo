@@ -306,6 +306,8 @@ def preview(slug, d, spec, ok):
 def cmd_render(slug, no_preview=False):
     from PIL import Image
     d, spec = load(slug)
+    if not slug.startswith("_"):                      # IRON GATE (E-043): every colour in poster.json / poster.html / recipes is the colorist's
+        sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)
     ctx = Ctx(d, spec)
     build_layers(d, spec, ctx)
     png = d / "poster.png"
@@ -431,7 +433,7 @@ def cmd_new(slug, cover=None, replicate=False):
     (d / "assets").mkdir(parents=True, exist_ok=True)
     spec = {"title": "", "story": cover or "", "mode": "replicate" if replicate else "learn", "for": "carousel-cover" if cover else "post",
             "carousel": cover, "size": [1080, 1350], "scale": 2, "references": [], "referenceImage": "" if replicate else None,
-            "concepts": [], "moves": [], "newMove": "", "palette": {"ground": "", "accent": ""}, "fonts": {"display": "", "body": "Inter"},
+            "concepts": [], "moves": [], "newMove": "", "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>", "fonts": {"display": "", "body": "Inter"},
             "layers": [], "html": "poster.html", "facts": [], "credits": [], "caption": ""}
     if cover:
         spec["coverTest"] = {"claim": "", "tension": "", "focal": "", "oneThing": "", "gap": "", "typePx": 0, "contrast": 0, "score": 0, "style": ""}

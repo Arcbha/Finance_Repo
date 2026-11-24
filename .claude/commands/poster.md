@@ -13,7 +13,9 @@ Poster **$1**. Never spends credits.
    write `references/inbox/$1-ref.json` = `{"note": "<what the editor liked>", "tags": ["poster"], "learn_for": "poster"}`,
    run `python3 engine/ingest.py references/inbox/$1-ref/`, then the **studier** on that card before the poster-artist starts.
    Replicate mode: copy the image to `studio/posters/$1/reference.<ext>` (`referenceImage`); no study needed.
-3. Run the **poster-artist** agent: "poster $1" (or "poster $1 replicate") + the brief + `$2…` notes.
+3. **Phase A:** run the **poster-artist**: "poster $1" (or "poster $1 replicate") + the brief + `$2…` notes → facts, taste, three
+   concepts, the chosen one and a colour brief. **Colour:** run the **colorist** "choose studio/posters/$1" with that brief (iron gate:
+   an editor palette in hexes goes in verbatim). **Phase B:** resume the same poster-artist (SendMessage) with "build $1".
 4. Check its audit line: `python3 engine/poster.py render $1` must exit 0. Look at `studio/posters/$1/poster.jpg` (and compare.jpg)
    yourself; anything visibly off → one more loop with the agent (max 2 from here).
 5. **Report** (phone-readable, nothing else): the image path, mode · new move · audit verdict, "RM Inbox → Studio → Carousels → Share / Save",
