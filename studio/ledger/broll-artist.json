@@ -1,0 +1,9 @@
+{
+ "_doc": "Metaphors (and literal hero shots) used per reel by the broll-artist. Never repeat a metaphor inside a reel; keep a hero metaphor out for 5 reels (studio/BROLL.md §2).",
+ "reels": [
+  {"reel": "nvidia-comeback-trailer", "version": "v8", "date": "2026-11-24",
+   "metaphors": ["orion-nebula-slam", "webb-deep-field-one-man", "grinder-sparks-industry", "earth-at-night-bleed", "grid-of-worlds-951bn", "aurora-from-orbit", "artemis-launch", "cosmic-cliffs"],
+   "literal": ["ces-keynote-arena", "grace-hopper-board", "signed-board", "wall-st-archival", "huang-bw", "crowd-archival", "ticker-screen", "trader", "gtc-building", "huang-zap", "dc-cabling", "rise-screen", "times-square-in-letters"],
+   "new_metaphor": "webb-deep-field-one-man"}
+ ]
+}

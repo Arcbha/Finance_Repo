@@ -14,6 +14,8 @@
 
 **Scripts:** every script (reel or carousel) follows the golden rulebook `studio/SCRIPT-RULEBOOK.md` (editor, 2026-11-17). **Visuals:** every carousel/reel is slot-planned by the golden visual matrix `studio/VISUAL-MATRIX.md` (one signature, one wild, one meme, data, explainers). **Covers:** every carousel cover and framework passes `studio/COVER-PLAYBOOK.md` (claim + tension word + one focal point + huge type + contrast, 3-second test 5/5; CTA second-last, receipt last), checked in the storyboard and at every render (editor, 2026-11-18).
 
+**Cinematic / trailer posts:** start from `studio/TRAILER-PLAYBOOK.md` (the bar: `nvidia-comeback-trailer` v8, editor 2026-11-24 "This is the level we wanted to achieve"; exemplar `studio/exemplars/nvidia-comeback-trailer-v8.md`). B-roll: the **broll-artist** agent + `studio/BROLL.md` (metaphorical, larger-than-life B-roll per sentence). Colour: the colorist (iron gate).
+
 Read `studio/STATE.md` first — current reels, standing decisions, open items. Rules and the editor's taste: `studio/PLAYBOOK.md` (P/T lines). Visual vocabulary: `studio/novelty.json`. End a working session with `/handoff` so the next chat inherits everything.
 
 ## Roadmap

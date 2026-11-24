@@ -29,9 +29,9 @@ import motionlib as ml  # noqa: E402
 PROFILE = ROOT / "studio/pacing-profile.json"
 # calibrated 2026-11-09 on golden v3, x-sol-launch-1m and ig-DfKFK7RJdjl (still 0–17 %, contrast 8.5–10, gap CV 0.35–0.78,
 # metronome 18–31 %) against us-stocks-3-risks v2 (still 32 %, contrast 28: bursts of motion between dead-still seconds)
-HOUSE = {"gap_max": 1.5, "metronome_max": 0.26, "still_max": 0.2, "gap_cv_min": 0.3, "hook_energy_min": 0.51, "contrast_hi": 15.0}   # editor-set ceilings/floors
+HOUSE = {"gap_max": 1.5, "metronome_max": 0.26, "still_max": 0.2, "still_run_max": 1.5, "gap_cv_min": 0.3, "hook_energy_min": 0.51, "contrast_hi": 15.0}   # editor-set ceilings/floors
 DEFAULTS = {"gap_max": 1.5, "gap_cv_min": 0.3, "metronome_max": 0.35, "hook_energy_min": 0.7, "contrast_range": [2.0, 15.0],
-            "still_max": 0.2, "beat_cv_min": 0.3, "sync_min": 0.6, "emph_hit_min": 0.6}
+            "still_max": 0.2, "still_run_max": 1.5, "beat_cv_min": 0.3, "sync_min": 0.6, "emph_hit_min": 0.6}
 
 
 def analyse(video, tl=None):
@@ -88,6 +88,7 @@ def gates(r):
     add("Hook energy", r["hook_energy"] >= G["hook_energy_min"], f"{r['hook_energy']}× the median", f"≥ {G['hook_energy_min']}× in 0–3 s")
     lo_, hi_ = G["contrast_range"]
     add("Energy contrast", lo_ <= r["contrast"] <= hi_, f"p80/p20 {r['contrast']}", f"{lo_}–{hi_} (below = one flat level; above = stop-start)")
+    add("Still run", r["still_run"] <= G.get("still_run_max", 1.5), f"longest still run {r['still_run']}s", "≤ 1.5 s — a dark or settled screen still needs something bright moving (E-046)")
     add("Stop-start", r["still_share"] <= G["still_max"], f"{int(r['still_share'] * 100)}% of seconds still · longest still run {r['still_run']}s", f"≤ {int(G['still_max'] * 100)}% — ambient motion never stops (AGENTS: every frame in motion)")
     rows.append((True, f"· Reads · {len(r['reads'])} calm read(s) · longest run without one {r['no_read_longest']}s"))
     if r.get("beat_cv") is not None:

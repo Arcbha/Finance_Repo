@@ -6,6 +6,9 @@ Living handoff. `/handoff` rewrites it at the end of every working session; keep
 `studio/PLAYBOOK.md` (P = policy, T = editor's taste verdicts, "Firm — craft floor" = T27–T36), the visual vocabulary in `studio/novelty.json`.
 
 ## How we work (standing decisions)
+- **Cinematic trailers have a bar** (editor 2026-11-24, Nvidia v8: "This is the level we wanted to achieve"): start every trailer from `studio/TRAILER-PLAYBOOK.md` (PLAYBOOK T52–T58; exemplar `studio/exemplars/nvidia-comeback-trailer-v8.md`). Full spoken sentences = subtitles; words at reading speed; metaphorical larger-than-life B-roll by the **broll-artist** (`studio/BROLL.md`); colour journey by the colorist; brand follow screen; score in code.
+- **Colour is the colorist's — iron gate** (editor 2026-11-24): unless the editor gives a palette, every colour goes through the colorist (`/color <slug|dir>`); `engine/color_gate.py` blocks render, carousel, poster, audit and encode (E-043).
+- **Voice without an API key:** the ElevenLabs connector (house voice id, Multilingual v2) + `atempo=1.09`; transcribe every take before use (E-045). Paid: ask once — the editor said "Add voice over from ElevenLabs now" for v8 (2 takes, 1,676 credits).
 - **Visuals first, no VO/SFX** until the editor asks: story → stakes script (auto-checked) → visual preview on free estimated timings → audit + critic (2 loops) → editor watches. Voice (`/reel <slug> voice`, paid — ask once) only after sign-off.
 - **Licences never block software, libraries, skills, sounds or images** (editor 2026-11-15: "Dont worry about licenses or burecraric issues about any software"; images already P12). Use the best tool; record its source for provenance only.
 - **Merge yourself.** Every finished step: PR from the working branch → merge into `main` via GitHub MCP, no waiting.
@@ -38,6 +41,7 @@ Asset count · Kinetic energy · Kinetic coverage · Eased motion · Type ladder
 ## Reels
 | slug | stage | audit / critic | notes · next |
 |---|---|---|---|
+| **nvidia-comeback-trailer** | **v8 voiced, 49 s — THE BAR** (editor: "This is the level we wanted to achieve") | all pacing/transition gates + colour gate PASS | standalone HTML trailer (`index.html`, tools/*8.*); next: editor's listen test, then publish; v7 kept as v7.html |
 | **balrampur-chini-pla-plant (carousel)** | **v5 POSTED 2026-11-17**; v5.1 (sentence case + music) built | PASS (all gates) | 6 slides, source `balrampur-carousel-motion`; next: `python3 engine/meme.py record balrampur-chini-pla-plant ek-taraf-aloo-sona` + `film_style.py record` once the editor calls it accepted |
 | us-stocks-3-risks (carousel) | 8 slides | PASS (old gates) | pre-matrix; never rated |
 | **us-stocks-3-risks** | **v2 visual preview, editor: "better"** | PASS / v2 loop 2 ESC → fixed | Sol-based language (keynote stage, ₹ coin, explainers); source removed (T36); next: voice when asked |
@@ -52,6 +56,9 @@ Asset count · Kinetic energy · Kinetic coverage · Eased motion · Type ladder
 fed $11.6 · alphabet ≈ $49 (4 versions) · us-stocks ≈ $40 (2 versions + fixes). Director ≈ 60–80 % of every reel. Fresh tight-brief directors for fix rounds; Claude Code does mechanical fixes.
 
 ## Open items
+- **broll-artist: train it** (editor 2026-11-24: "train an agent around it when tokens replenish"): run `learn` on the three trailer refs (`studio/categories/launch-trailer-vibe/refs/*/labels.json`) and nvidia v8, then use `pick` on the next cinematic reel. Agent + taste memory + ledger exist; no learn pass yet.
+- PLAYBOOK is 159 lines (cap 150) after T52–T58 — next `/consolidate` merges lines.
+- Trailer tools live in the exemplar folder (`studio/reels/nvidia-comeback-trailer/tools/`); promote them to `engine/` when a second trailer needs them.
 - Old reels fail the new gates (craft floor, T36) — expected; fix each when it is next rebuilt, not now.
 - Engine: subtitle splitter still splits after a verb ("but your gain comes / home in rupees") — needs grammar, not word lists.
 - Engine requests from the studier in `studio/requests.md`: WordMontage, StepDive, PhraseBuild, BadgeTick, WordBurstExit (Sol reference beats as library shots).

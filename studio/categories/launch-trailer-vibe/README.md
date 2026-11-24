@@ -1,5 +1,8 @@
 # Category: Launch trailer vibe
 
+> **The bar (2026-11-24):** `nvidia-comeback-trailer` v8, editor: "This is the level we wanted to achieve." How to make one:
+> `studio/TRAILER-PLAYBOOK.md`. Metaphorical B-roll: `studio/BROLL.md` + the broll-artist agent.
+
 A story told like a film trailer: fast real-world montage, words that land on the music's hits, a held breath before the drop,
 a reveal at the end. Created 2026-11-24 from the editor's three references (learned, never copied — CLAUDE.md "References"):
 

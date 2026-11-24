@@ -676,3 +676,27 @@ measures the cover's burnt-in words and groups and gates a declared `coverTest.h
 **Symptom:** the editor: "did you take help of the colorist agent … why is Claude using himself and not the colorist?" The Nvidia trailer's end screens (v7) came out as a loud five-hue "Instagram gradient" (violet, magenta, orange, yellow, mint). Every grade and accent in v1–v7 had been picked by Claude Code.
 **Cause:** (1) The colorist was wired in only as stage C of `/reel`. Standalone builds, carousels, Remotion reels and fixes never called it. (2) Nothing blocked a reel without it: `render.py` encoded with no grade when `color.json` was missing, and `color_check.py` counted a missing palette as a PASS. (3) The editor's mood words ("neon green on black", "bright and attractive", "colourful UI screens") were read as licence to pick hexes. (4) Only 10 of 39 studio reels had a `color.json`.
 **Rule:** iron gate (AGENTS.md → Colour): unless the editor gives the palette, the colorist chooses every colour in every pipeline. `engine/color_gate.py` needs `color.json` with `chosen_by` colorist|editor and every non-neutral colour of the build in it. It is wired into `render.py` final, `carousel.py`, `scripts/audit.mjs` (G0), `color_check.py` and standalone encode scripts. `/color <slug|dir>` runs the colorist.
+
+## E-044 · 2026-11-24 · The words left the screen before they could be read
+**Symptom:** the editor: "the text comes and it shifts to the next screen (eg 951 billion)". Captions changed with every 0.47 s picture cut.
+**Cause:** the words were part of each shot, so they cut at picture speed.
+**Rule:** words are their own track (`LINES` / `CAPS`), held until read (≥ 0.9 s a line, ≥ 1.2 s a number), carried across cuts. With a
+voice, every word lands on its spoken time and a cue holds until the next sentence. Check: audit-before-publish G11 "Words hold".
+
+## E-045 · 2026-11-24 · A paid TTS take garbled a phrase
+**Symptom:** take A of the v8 voice said "it's still up to you. Still 31%…" instead of "it's still 31% below…".
+**Cause:** TTS sometimes invents or repeats a phrase. The ElevenLabs connector also can't set voice_settings or return timestamps.
+**Rule:** transcribe every take (faster-whisper, decoded with ffmpeg) and diff it against the script before using it; pick a word-perfect
+take. Apply house speed with atempo 1.09 when the connector can't. Check: G11 "Take matches the script".
+
+## E-046 · 2026-11-24 · A dark end screen sat still for 7 seconds
+**Symptom:** v8's follow screen measured a 7 s still run; the editor had said the last 10 s "falters away".
+**Cause:** slow drift on a dark, low-contrast ground barely changes pixels, and the pacing gate only checked the share of still seconds.
+**Rule:** settled or dark screens carry bright moving life (a scrolling floor, a light sweep, gliding cards, motes). `pacing_check.py` now
+fails a still run > 1.5 s. Check: pacing gate "Still run".
+
+## E-047 · 2026-11-24 · An LFS pointer was mistaken for the render
+**Symptom:** after `git checkout --ours` the MP4 was 133 bytes; hashing it gave a wrong SHA, and re-encoding from it would have failed.
+**Cause:** this repo skips the LFS smudge, so checkouts write pointer files.
+**Rule:** after any checkout of an LFS file, restore it from `.git/lfs/objects/<oid[0:2]>/<oid[2:4]>/<oid>` before hashing, encoding or
+sending. Check: G11 "Render is a real video" (ffprobe duration, size > 1 MB).
