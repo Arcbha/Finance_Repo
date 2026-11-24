@@ -6,6 +6,7 @@ argument-hint: <slug> [notes]
 
 Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folder: `studio/carousels/$1/`. Never spends credits.
 
+0. **Colour — iron gate (AGENTS.md):** run the **colorist** ("choose studio/carousels/$1") before writing carousel.json. Every slide colour comes from its `color.json`. `engine/carousel.py` refuses to render without it (E-043).
 1. **Facts — reuse before research.**
    - `studio/reels/$1/notes.md` has a "Facts used" table → use it (and `studio/reels/$1/prices.json` for charts, `studio/reels/$1/assets/` for photos and logos). No new research.
    - Otherwise `news/inbox/$1/` must exist (else say so in one line and stop). Run the **storyteller** agent with this brief: "Carousel facts for $1 — no script. Write `studio/carousels/$1/notes.md`: the facts table (two sources each, as in Phase A), `prices.json` for any chart (NSE + Yahoo checks), the lens, the stake in one line and the last line. Fetch photos/logos with `engine/assets.py $1` if the story needs them." Then use that notes.md.

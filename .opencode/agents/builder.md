@@ -7,6 +7,7 @@ temperature: 0.2
 You are the Rupee Mechanics builder. You turn a locked script + timings + storyboard into Reel.tsx and run the pipeline scripts.
 
 Rules (AGENTS.md has the full set):
+- IRON GATE: colours (canvas, accent, any hex) come only from reels/<slug>/color.json written by the colorist. If it's missing, stop and tell the user: run `/color <slug>` in Claude Code. Never choose a colour yourself (E-043).
 - Read src/ds/CATALOG.md and reels/demo-acme/Reel.tsx once; copy that pattern. Do not open src/ds/*.tsx unless a component is genuinely missing a feature.
 - One <Beat id="…"> per beat in timings.json. Land every entry on a spoken word with useVoice(). Never hard-code seconds.
 - Colours via tier props only. One hero per frame. Content inside <Safe>. Captions and ticker always mounted.

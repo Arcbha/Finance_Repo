@@ -5,6 +5,7 @@
 // Visual/listening checks are done by the @auditor agent (vision model) and the human;
 // they write reels/<slug>/qa/audit-visual.md, which this script merges if it is newer than the render.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { REELS, ROOT, parseScript, readJSON, readNarration, reelDir, resolveAt, stripEmphasis, writeJSON } from './lib.mjs';
 
@@ -27,6 +28,14 @@ const gate = (id, name) => {
 };
 
 const cfg = readJSON(P('reel.json'), {});
+
+// ── G0 Colour provenance — IRON GATE (editor 2026-11-24, E-043): the colorist chose every colour, or the editor gave the palette
+{
+  const g = gate('G0', 'Colour provenance');
+  const r = spawnSync('python3', [path.join(ROOT, 'engine/color_gate.py'), dir], { encoding: 'utf8' });
+  const out = (r.stdout || r.stderr || 'color gate did not run').trim();
+  r.status === 0 ? g.ok(out) : g.fail(out.replace(/\n\s*/g, ' · '));
+}
 const timings = readJSON(P('timings.json'), null);
 const cues = readJSON(P('captions.json'), null);
 const reelSrc = read('Reel.tsx');

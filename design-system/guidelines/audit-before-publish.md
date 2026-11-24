@@ -34,6 +34,11 @@ verify it.
 
 ---
 
+## G0 · Colour provenance (iron gate, E-043)
+
+- [ ] `color.json` written by the colorist (`chosen_by: colorist`), or the editor's palette recorded verbatim (`chosen_by: editor` + `editor_palette`).
+- [ ] `python3 engine/color_gate.py <dir>` passes: every non-neutral colour in the build is in `color.json`.
+
 ## G1 · Captions
 
 - [ ] `CaptionTrack` is mounted on the reel root with a non-empty cue list.

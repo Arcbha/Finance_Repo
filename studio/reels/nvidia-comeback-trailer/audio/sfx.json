@@ -1,80 +1,194 @@
 [
  {
-  "file": "audio/sfx-08-glitch.mp3",
-  "at": 2.55,
-  "gain_db": -11,
-  "what": "datamosh into the past"
+  "file": "audio/es/es-whoosh-deep.mp3",
+  "peak_at": 1.172,
+  "gain_db": -14,
+  "what": "defocus into shot 2"
  },
  {
-  "file": "audio/sfx-08-glitch.mp3",
-  "at": 11.222,
-  "gain_db": -11,
-  "what": "datamosh into the giant 31 %"
+  "file": "audio/es/es-whoosh-medium.mp3",
+  "peak_at": 1.875,
+  "gain_db": -14,
+  "what": "bar into shot 3"
  },
  {
-  "file": "audio/sfx-08-glitch.mp3",
-  "at": 9.028,
+  "file": "audio/es/es-shutter-flash.mp3",
+  "peak_at": 2.578,
+  "gain_db": -13,
+  "what": "neg into shot 4"
+ },
+ {
+  "file": "audio/es/es-riser-cymbal.mp3",
+  "peak_at": 3.281,
+  "gain_db": -15,
+  "what": "ring into shot 5"
+ },
+ {
+  "file": "audio/es/es-drum-stinger.mp3",
+  "peak_at": 3.281,
+  "gain_db": -15,
+  "what": "ring into shot 5"
+ },
+ {
+  "file": "audio/es/es-whoosh-big.mp3",
+  "peak_at": 5.625,
+  "gain_db": -13,
+  "what": "flash into shot 6"
+ },
+ {
+  "file": "audio/es/es-glitch.mp3",
+  "peak_at": 6.328,
+  "gain_db": -15,
+  "what": "smear into shot 7"
+ },
+ {
+  "file": "audio/es/es-whoosh-medium.mp3",
+  "peak_at": 7.031,
+  "gain_db": -14,
+  "what": "bar into shot 8"
+ },
+ {
+  "file": "audio/es/es-whoosh-deep.mp3",
+  "peak_at": 7.969,
+  "gain_db": -14,
+  "what": "defocus into shot 9"
+ },
+ {
+  "file": "audio/es/es-shutter-flash.mp3",
+  "peak_at": 9.375,
+  "gain_db": -13,
+  "what": "neg into shot 10"
+ },
+ {
+  "file": "audio/es/es-whoosh-airy.mp3",
+  "peak_at": 10.312,
+  "gain_db": -13,
+  "what": "leak into shot 11"
+ },
+ {
+  "file": "audio/es/es-glitch.mp3",
+  "peak_at": 11.719,
+  "gain_db": -15,
+  "what": "smear into shot 12"
+ },
+ {
+  "file": "audio/es/es-whoosh-medium.mp3",
+  "peak_at": 12.422,
+  "gain_db": -14,
+  "what": "bar into shot 13"
+ },
+ {
+  "file": "audio/es/es-shutter-flash.mp3",
+  "peak_at": 13.359,
+  "gain_db": -13,
+  "what": "neg into shot 14"
+ },
+ {
+  "file": "audio/es/es-whoosh-deep.mp3",
+  "peak_at": 14.062,
+  "gain_db": -14,
+  "what": "defocus into shot 15"
+ },
+ {
+  "file": "audio/es/es-whoosh-airy.mp3",
+  "peak_at": 14.766,
+  "gain_db": -13,
+  "what": "leak into shot 16"
+ },
+ {
+  "file": "audio/es/es-riser-fast.mp3",
+  "peak_at": 16.172,
+  "gain_db": -17,
+  "what": "into the silence before the drop"
+ },
+ {
+  "file": "audio/es/es-taiko-hit.mp3",
+  "peak_at": 16.406,
   "gain_db": -9,
-  "what": "colour zap 1"
+  "what": "drop into shot 17"
  },
  {
-  "file": "audio/sfx-08-glitch.mp3",
-  "at": 9.194,
-  "gain_db": -10,
-  "what": "colour zap 2"
+  "file": "audio/es/es-whoosh-big.mp3",
+  "peak_at": 16.406,
+  "gain_db": -12,
+  "what": "drop into shot 17"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 6.833,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-low-boom.mp3",
+  "peak_at": 17.344,
+  "gain_db": -11,
+  "what": "shock into shot 18"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 6.903,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-glitch.mp3",
+  "peak_at": 17.677,
+  "gain_db": -12,
+  "what": "colour zap (split)"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 6.979,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-shimmer-up.mp3",
+  "peak_at": 17.977,
+  "gain_db": -15,
+  "what": "colour zap settles"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.049,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-whoosh-medium.mp3",
+  "peak_at": 18.75,
+  "gain_db": -14,
+  "what": "bar into shot 19"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.119,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-riser-cymbal.mp3",
+  "peak_at": 19.688,
+  "gain_db": -15,
+  "what": "ring into shot 20"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.195,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-drum-stinger.mp3",
+  "peak_at": 19.688,
+  "gain_db": -15,
+  "what": "ring into shot 20"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.269,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-glitch.mp3",
+  "peak_at": 22.031,
+  "gain_db": -15,
+  "what": "smear into shot 21"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.367,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-shutter-flash.mp3",
+  "peak_at": 22.969,
+  "gain_db": -13,
+  "what": "neg into shot 22"
  },
  {
-  "file": "audio/sfx-07-tick.mp3",
-  "at": 7.45,
-  "gain_db": -20,
-  "what": "counter tick"
+  "file": "audio/es/es-low-boom.mp3",
+  "peak_at": 24.844,
+  "gain_db": -11,
+  "what": "shock into shot 23"
+ },
+ {
+  "file": "audio/es/es-ui-zap.mp3",
+  "peak_at": 26.016,
+  "gain_db": -13,
+  "what": "push into shot 24"
+ },
+ {
+  "file": "audio/es/es-ui-zap.mp3",
+  "peak_at": 26.953,
+  "gain_db": -13,
+  "what": "push into shot 25"
+ },
+ {
+  "file": "audio/es/es-ui-bubbly.mp3",
+  "peak_at": 27.003,
+  "gain_db": -14,
+  "what": "app tiles pop"
+ },
+ {
+  "file": "audio/es/es-shimmer-up.mp3",
+  "peak_at": 27.891,
+  "gain_db": -13,
+  "what": "morph into shot 26"
  }
 ]
