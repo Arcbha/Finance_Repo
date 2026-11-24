@@ -160,6 +160,7 @@ def grade_vf(reel):
 
 
 def final(reel, tl, workers, fresh, until=None):
+    import color_gate; color_gate.require(reel)          # IRON GATE: colour is the colorist's (E-043)
     t0 = time.time()
     frames = reel / "build/frames"
     key = content_key(reel)

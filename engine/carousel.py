@@ -1084,6 +1084,7 @@ def main():
     a = ap.parse_args()
     try:
         d, spec, slides, theme = load(a.slug)
+        sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))

@@ -74,6 +74,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 
 ## Visual rules
 
+- **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
 - **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.). Record canvas/pattern/side/tickerY/backgroundMove in `reel.json`. Rotation: not the same canvas as the previous two reels; pair not repeated within five; ≥2 light and ≥2 dark per five; never three in a row on one side (`npm run new` prints history; the audit enforces it).
 - **Every frame in motion at every moment** except a ≤1.5s read-breather at its tail; ambient (drift, grain, ticker) never stops. Nothing travels upward into place.
 - **Text colour = tier** (`tier="hero|primary|secondary|tertiary|pos|neg|accent"`), never a hex. One `hero` per frame. Text over changing luminance gets a plate/scrim.
@@ -82,6 +83,14 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 - **Captions**: `<CaptionTrack cues={captions} accentColor={cfg.accent} …/>` mounted from the first build. `plate="light"` on white/paper/grey canvases. Accent must be ≥3:1 on the plate (audit checks).
 - **End card**: `<EndCard>` in the `end` beat. No third-party marks on it.
 - Safe zone: content inside `<Safe>` (top 250 · bottom 420 · left 70 · right 193). `<SafeZoneGuide/>` shows only in the Studio.
+
+## Colour — the colorist's, iron gate (editor, 2026-11-24)
+
+**Colour is the colorist's — IRON GATE** (editor, 2026-11-24). Unless the editor hands over a palette (hexes or a named palette) in that request, every colour decision goes to the **colorist** agent: palette, accent, gradients, UI/end-screen colours, tints, the colour journey, the grade, and every later colour fix. It applies to every pipeline: studio reels, standalone HTML reels, carousels, Remotion reels (`reel.json` accent/canvas) and one-off pages. Claude Code, directors and builders never type a colour of their own. Mood words ("bright", "neon green on black", "colourful") are a brief for the colorist, not a palette. The colorist writes `color.json` with `"chosen_by": "colorist"`, or `"editor"` plus `"editor_palette"` verbatim. `python3 engine/color_gate.py <dir>` blocks render, carousel, audit and encode on any colour it never approved (E-043).
+
+- Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render. Any new colour mid-build goes to `approve`, never straight into the code.
+- OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
+- Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
 
 ## Remotion rules (replace the old Claude-Design export rules)
 
