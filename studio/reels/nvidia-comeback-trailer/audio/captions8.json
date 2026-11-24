@@ -1,0 +1,884 @@
+[
+ {
+  "beat": "hook",
+  "words": [
+   {
+    "w": "In",
+    "t": 0.0,
+    "acc": "",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "one",
+    "t": 0.1,
+    "acc": "",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "day,",
+    "t": 0.26,
+    "acc": "",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "Nvidia",
+    "t": 0.72,
+    "acc": "",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "added",
+    "t": 0.82,
+    "acc": "",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "$951",
+    "t": 1.3,
+    "acc": "^",
+    "ok": true,
+    "beat": "hook"
+   },
+   {
+    "w": "billion.",
+    "t": 2.44,
+    "acc": "^",
+    "ok": true,
+    "beat": "hook"
+   }
+  ],
+  "t0": 0.0,
+  "t1": 4.28
+ },
+ {
+  "beat": "context",
+  "words": [
+   {
+    "w": "Not",
+    "t": 4.28,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "for",
+    "t": 4.72,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "a",
+    "t": 4.9,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "new",
+    "t": 4.98,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "chip.",
+    "t": 5.06,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   }
+  ],
+  "t0": 4.28,
+  "t1": 5.68
+ },
+ {
+  "beat": "context",
+  "words": [
+   {
+    "w": "Not",
+    "t": 5.68,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "for",
+    "t": 5.98,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "a",
+    "t": 6.16,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "product.",
+    "t": 6.24,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   }
+  ],
+  "t0": 5.68,
+  "t1": 6.96
+ },
+ {
+  "beat": "context",
+  "words": [
+   {
+    "w": "For",
+    "t": 6.96,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "one",
+    "t": 7.48,
+    "acc": "*",
+    "ok": true,
+    "beat": "context"
+   },
+   {
+    "w": "man.",
+    "t": 7.66,
+    "acc": "",
+    "ok": true,
+    "beat": "context"
+   }
+  ],
+  "t0": 6.96,
+  "t1": 8.76
+ },
+ {
+  "beat": "price",
+  "words": [
+   {
+    "w": "Earlier",
+    "t": 8.76,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "this",
+    "t": 9.2,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "month,",
+    "t": 9.48,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "Jensen",
+    "t": 9.84,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "Huang",
+    "t": 10.08,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "stepped",
+    "t": 10.4,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "down",
+    "t": 10.78,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "as",
+    "t": 11.18,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "CEO,",
+    "t": 11.4,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   }
+  ],
+  "t0": 8.76,
+  "t1": 12.64
+ },
+ {
+  "beat": "price",
+  "words": [
+   {
+    "w": "and",
+    "t": 12.64,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "the",
+    "t": 12.84,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "stock",
+    "t": 13.04,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "slid",
+    "t": 13.26,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "48%",
+    "t": 13.6,
+    "acc": "_",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "from",
+    "t": 14.24,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "its",
+    "t": 14.88,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "October",
+    "t": 15.02,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "peak.",
+    "t": 15.32,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   }
+  ],
+  "t0": 12.64,
+  "t1": 16.52
+ },
+ {
+  "beat": "price",
+  "words": [
+   {
+    "w": "If",
+    "t": 16.52,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "you",
+    "t": 16.58,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "held",
+    "t": 16.72,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "Nvidia,",
+    "t": 16.9,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "your",
+    "t": 17.8,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "portfolio",
+    "t": 17.88,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "bled",
+    "t": 18.26,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "for",
+    "t": 18.98,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   },
+   {
+    "w": "weeks.",
+    "t": 19.2,
+    "acc": "",
+    "ok": true,
+    "beat": "price"
+   }
+  ],
+  "t0": 16.52,
+  "t1": 20.52
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "Then,",
+    "t": 20.52,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "on",
+    "t": 20.92,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "Monday",
+    "t": 21.06,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "morning,",
+    "t": 21.24,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 20.52,
+  "t1": 22.52
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "the",
+    "t": 22.52,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "board",
+    "t": 22.74,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "voted",
+    "t": 23.04,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "him",
+    "t": 23.6,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "back.",
+    "t": 23.82,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 22.52,
+  "t1": 24.66
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "Unanimously.",
+    "t": 24.66,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 24.66,
+  "t1": 26.04
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "By",
+    "t": 26.04,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "the",
+    "t": 26.08,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "closing",
+    "t": 26.22,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "bell,",
+    "t": 26.4,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "Nvidia",
+    "t": 27.14,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "was",
+    "t": 27.3,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "up",
+    "t": 27.66,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "31%.",
+    "t": 27.8,
+    "acc": "^",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 26.04,
+  "t1": 28.82
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "But",
+    "t": 28.82,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "zoom",
+    "t": 29.78,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "out,",
+    "t": 29.94,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "and",
+    "t": 30.52,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "you'll",
+    "t": 30.76,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "notice",
+    "t": 30.9,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "it's",
+    "t": 31.16,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "still",
+    "t": 31.42,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "31%",
+    "t": 31.64,
+    "acc": "_",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "below",
+    "t": 32.08,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "its",
+    "t": 33.0,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "October",
+    "t": 33.28,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "peak.",
+    "t": 33.6,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 28.82,
+  "t1": 34.7
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "If",
+    "t": 34.7,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "you",
+    "t": 34.82,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "held",
+    "t": 34.94,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "it,",
+    "t": 35.14,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "your",
+    "t": 35.6,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "portfolio",
+    "t": 35.68,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "felt",
+    "t": 36.04,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "that",
+    "t": 36.74,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "comeback,",
+    "t": 36.94,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 34.7,
+  "t1": 37.72
+ },
+ {
+  "beat": "sowhat",
+  "words": [
+   {
+    "w": "but",
+    "t": 37.72,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "it",
+    "t": 38.0,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "still",
+    "t": 38.08,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "has",
+    "t": 38.26,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "ground",
+    "t": 38.48,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "to",
+    "t": 38.68,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "make",
+    "t": 38.9,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   },
+   {
+    "w": "up.",
+    "t": 39.02,
+    "acc": "",
+    "ok": true,
+    "beat": "sowhat"
+   }
+  ],
+  "t0": 37.72,
+  "t1": 39.98
+ },
+ {
+  "beat": "end",
+  "words": [
+   {
+    "w": "He's",
+    "t": 39.98,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "back.",
+    "t": 40.3,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   }
+  ],
+  "t0": 39.98,
+  "t1": 41.58
+ },
+ {
+  "beat": "end",
+  "words": [
+   {
+    "w": "Follow",
+    "t": 41.58,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "Rupee",
+    "t": 41.58,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "Mechanics,",
+    "t": 41.86,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "and",
+    "t": 42.18,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "catch",
+    "t": 42.78,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "the",
+    "t": 43.02,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "next",
+    "t": 43.3,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "big",
+    "t": 43.48,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "market",
+    "t": 43.72,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "story",
+    "t": 44.0,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "before",
+    "t": 44.38,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "the",
+    "t": 44.7,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "crowd",
+    "t": 44.9,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   },
+   {
+    "w": "does.",
+    "t": 45.04,
+    "acc": "",
+    "ok": true,
+    "beat": "end"
+   }
+  ],
+  "t0": 41.58,
+  "t1": 47.36
+ }
+]

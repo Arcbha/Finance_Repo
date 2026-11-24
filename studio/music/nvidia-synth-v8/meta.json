@@ -1,0 +1,57 @@
+{
+ "id": "nvidia-synth-v8",
+ "title": "Comeback \u2014 synthwave cue (RM original, 2049 mood)",
+ "creator": "Rupee Mechanics (composed in code, studio/reels/nvidia-comeback-trailer/tools/synth8.py)",
+ "genre": [
+  "synthwave",
+  "trailer"
+ ],
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "credit": "",
+ "duration": 49.219,
+ "params": {
+  "bpm": 128.0,
+  "key": "E minor \u2192 G major",
+  "drop": 22.969
+ },
+ "note": "an original cue in the mood of neo-noir synth scores (brass swells, foghorns, fog pads) \u2014 no melody, sample or sound from any film",
+ "sections": {
+  "open (brass swells, pulse)": [
+   0,
+   9.2
+  ],
+  "the past (drone, clock, piano)": [
+   9.2,
+   21.0
+  ],
+  "silence": [
+   22.02,
+   22.97
+  ],
+  "drop: synthwave drive": [
+   22.97,
+   29.27
+  ],
+  "zoom-out breath": [
+   29.27,
+   30.97
+  ],
+  "31 % half-time": [
+   30.97,
+   35.15
+  ],
+  "colourful end (G major)": [
+   35.15,
+   40.43
+  ],
+  "He's back bloom": [
+   40.43,
+   42.19
+  ],
+  "follow: full groove": [
+   42.19,
+   49.219
+  ]
+ }
+}
