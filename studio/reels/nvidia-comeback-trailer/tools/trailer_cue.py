@@ -148,7 +148,7 @@ for k, t in enumerate(np.arange(DROP + 8 * BEAT, DRIVE_END - 1e-6, BEAT / 4)):
 add(st(noise_riser(DRIVE_END - (DROP + 10 * BEAT), .2)), DROP + 10 * BEAT, send=.2)
 # hits on the cuts
 for t in (DROP + 4 * BEAT, DROP + 7 * BEAT, DROP + 9 * BEAT): add(st(impact(.5, 1.4)), t, send=.15)
-add(st(impact(.6, 1.0)), DROP + 5 * BEAT + 8 / 30, send=.1)   # the colour zap on Huang
+add(st(impact(.6, 1.0)), DROP + 5.25 * BEAT + 8 / 30, send=.1)   # the colour zap on Huang
 add(st(braam([E2, B2, E3], 1.2, .7)), DROP + 10.5 * BEAT, send=.2); add(st(impact(.85, 1.6)), DROP + 10.5 * BEAT, send=.15)   # the giant 31 %
 # 12.86 → 13.33 · the dip: pad holds (above), the clock comes back softly
 for b in beats(12.63, 13.33): add(st(tick(.3), .2), b + BEAT / 2 if b < 12.6 else b, send=.2)

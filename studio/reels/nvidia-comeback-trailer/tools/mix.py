@@ -7,7 +7,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BEAT, DROP = 60 / 128, 6.30
 g = lambda n: DROP + n * BEAT
 cues = [('sfx-08-glitch', g(-8), -11, 'datamosh into the past'), ('sfx-08-glitch', g(10.5), -11, 'datamosh into the giant 31 %'),
-        ('sfx-08-glitch', g(5) + 8 / 30, -9, 'colour zap 1'), ('sfx-08-glitch', g(5) + 13 / 30, -10, 'colour zap 2')]
+        ('sfx-08-glitch', g(5.25) + 8 / 30, -9, 'colour zap 1'), ('sfx-08-glitch', g(5.25) + 13 / 30, -10, 'colour zap 2')]
 # counter ticks: the counter steps through 79 real bars between DROP+0.5 and DROP+1.45 (in-out curve) — thin to ≥ 70 ms
 def bez(x1, y1, x2, y2):
     def f(k):

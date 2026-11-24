@@ -47,7 +47,8 @@ function partial(pts,k){const f=k*(pts.length-1),i=Math.floor(f),u=f-i;const o=p
 const BEAT=60/128, DROP=6.30, g=n=>+(DROP+n*BEAT).toFixed(3);
 // picture track ── 1 arena · 2 GRID montage · 3 times · 4 signed board · 5 wall st · 6 Huang (B&W) · 7 ticker · 8 crowd · 9 black card ·
 //                  10 chart · 11 GTC · 12 Huang ZAP · 13 cables · 14 GH board · 15 rise screen · 16 31 % (footage in the letters) · 17 city · 18 end
-const T=[0, g(-12), g(-9), g(-8), g(-6), g(-5), g(-3.5), g(-2.5), g(-1.5), g(0), g(4), g(5), g(7), g(8), g(9), g(10.5), g(13.5), g(15), 15.0];
+// four cuts sit a 16th off the beat (syncopation) so the edit never reads as a metronome (house gate ≤ 26 %)
+const T=[0, g(-12), g(-9), g(-8), g(-6), g(-4.75), g(-3.5), g(-2.75), g(-1.5), g(0), g(4), g(5.25), g(7), g(7.75), g(9), g(10.5), g(13.5), g(15), 15.0];
 const HIT=g(16);                                    // 13.80 — the last hit (13.33 → 13.80 is black)
 const BW=new Set([4,5,6,7]);                        // the past plays in black and white
 const MOSH=[T[4],T[15]];                            // datamosh into the past · into the giant 31 %
@@ -143,7 +144,8 @@ def(s=>{const gl=GL.makeRise(DAILY,INTRA,FRI);s.media.appendChild(gl.canvas);
   if(gk>0)line=[[last[0],last[1]],[lerp(last[0],I[0][0],gk),lerp(last[1],I[0][1],gk)]];
   if(gk>=1)line=[[last[0],last[1]],...partial(I,ik)];
   const c=E.inOut(P(t,DROP,DROP+1.3)),yF=g0.Y(FRI);
-  const pr=g0.render({pts:line,cam:lerpV([last[0]+1.5,yF+.3,3.6],[1.2,3.2,11.8],c),target:lerpV([last[0]+.35,yF+.9,0],[.2,1.6,0],c),roll:lerp(7,-1,c)});
+  const dr=Math.max(0,t-(DROP+1.3));
+  const pr=g0.render({pts:line,cam:lerpV([last[0]+1.5,yF+.3,3.6],[1.2,3.2,11.8],c).map((v,i)=>v+[.9,.25,-1.1][i]*dr),target:lerpV([last[0]+.35,yF+.9,0],[.2,1.6,0],c),roll:lerp(7,-1,c)-dr*2});
   if(pr.head)flare(pr.head[0],pr.head[1],((gk>0&&gk<1)?.5:0)+E.out(P(t,DROP+1.15,DROP+1.35))*.7,'125,255,168');
   css(s.tag,{opacity:E.out(P(t,DROP+.1,DROP+.35))});css(s.ctr,{opacity:E.out(P(t,DROP+.1,DROP+.35)),color:gk>=1?'var(--mint)':'#fff'});
   s.ctr.textContent=money(gk<1?FRI:(ik>=1?CLOSE:INTRA[Math.floor(ik*(INTRA.length-1)+1e-6)]));
@@ -173,20 +175,20 @@ def(s=>({img:clip(s.media,'rise',10)}),(s,t,st,k)=>{clipFrame(s.img,st);push(s.i
 // 16 K · the giant 31 % — Times Square's red tickers play INSIDE the letters (R3's letters-as-windows, ours), rose rim, the line under it
 def(s=>({n:el(`<div class="giant" style="top:590px;font-size:540px;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:1080px 1920px;background-position:0 -560px;-webkit-text-stroke:3px rgba(255,154,150,.9)">${BELOW}%</div>`,s.ui),
   c:el(`<div class="cap" style="top:1160px;text-shadow:none">${'still below its October peak.'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,s.ui)}),
-(s,t,st,k)=>{const f=1+Math.floor(st*30)%19;const src=fpath('times',f);css(s.n,{backgroundImage:`linear-gradient(rgba(255,120,110,.12),rgba(255,120,110,.12)),url(${src})`,backgroundSize:`${lerp(1180,1080,E.out(k))}px auto`});
+(s,t,st,k)=>{const f=1+Math.floor(st*30)%19;const src=fpath('times',f);css(s.n,{backgroundImage:`linear-gradient(rgba(255,120,110,.12),rgba(255,120,110,.12)),url(${src})`,backgroundSize:`${lerp(1260,1080,E.inOut(k))}px auto`,backgroundPosition:`${lerp(-120,0,E.inOut(k))}px ${lerp(-700,-480,E.inOut(k))}px`});
   const im=new Image();im.src=src;pending.push(im.decode().catch(()=>0));
-  const a=E.back(P(t,T[15],T[15]+.36));css(s.n,{opacity:clamp(P(t,T[15],T[15]+.12)),transform:`scale(${lerp(1.3,1,a)*lerp(1,1.04,E.inOut(k))})`,filter:a<1?`blur(${(1-clamp(P(t,T[15],T[15]+.3)))*16}px)`:'none'});
+  const a=E.back(P(t,T[15],T[15]+.36));css(s.n,{opacity:clamp(P(t,T[15],T[15]+.12)),transform:`scale(${lerp(1.3,1,a)*lerp(1,1.1,E.inOut(k))}) rotate(${lerp(0,-2.5,E.inOut(k))}deg)`,filter:a<1?`blur(${(1-clamp(P(t,T[15],T[15]+.3)))*16}px)`:'none'});
   words([...s.c.querySelectorAll('.w')],t,T[15]+.4)});
 // 17 B · the city at night — the quiet line
-def(s=>({img:clip(s.media,'city')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.1,1.0,E.out(k))})`});band(s)});
+def(s=>({img:clip(s.media,'city')}),(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transform:`scale(${lerp(1.16,1.04,E.inOut(k))}) translateX(${lerp(40,-40,E.inOut(k))}px)`});band(s)});
 // 18 O · black, then the last hit: the chip powers on — "The stock? Not yet."
 def(s=>{const gl=GL.makeChip();s.media.appendChild(gl.canvas);
   return {gl,logo:el(`<img src="assets/logo-nvidia-white.svg" style="position:absolute;left:400px;top:1040px;width:280px">`,s.ui),
     c:el(`<div class="cap" style="top:1150px;font-size:84px;font-weight:700;letter-spacing:-.04em;text-shadow:none">${'The stock? Not yet.'.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,s.ui),
     brand:el(`<div class="tag" style="left:0;width:1080px;text-align:center;top:1420px;color:#fff">Rupee Mechanics</div>`,s.ui)}},
 (s,t,st,k)=>{const on=t>=HIT;css(s.gl.canvas,{opacity:on?1:0});if(!on){for(const n of [s.logo,s.c,s.brand])css(n,{opacity:0});return}
-  css(s.c,{opacity:1});const turn=E.out(P(t,HIT-.15,15)),pw=E.out(P(t,HIT,HIT+.5));
-  s.gl.render({rotY:lerp(-.75,.18,turn),tilt:lerp(.1,0,turn),power:pw,cam:[0,lerp(9.6,9.0,turn),lerp(16.5,15.2,turn)],target:[0,-3.6,0]});
+  css(s.c,{opacity:1});const turn=E.inOut(P(t,HIT-.4,15.2)),pw=E.out(P(t,HIT,HIT+.5));
+  s.gl.render({rotY:lerp(-1.25,.45,turn),tilt:lerp(.1,0,turn),power:pw,cam:[0,lerp(9.6,9.0,turn),lerp(16.5,15.2,turn)],target:[0,-3.6,0]});
   const a=E.out(P(t,HIT,HIT+.3));css(s.logo,{opacity:a,filter:a<1?`blur(${(1-a)*8}px)`:'none'});words([...s.c.querySelectorAll('.w')],t,HIT+.05,.09,.3);css(s.brand,{opacity:E.out(P(t,HIT+.5,HIT+.8))})});
 
 // ================= the frame =================
