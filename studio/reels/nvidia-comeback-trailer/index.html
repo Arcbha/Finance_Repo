@@ -67,7 +67,7 @@ function clipFrame(img,st){const f=Math.min(CLIPN[img._name],1+img._from+Math.ma
 function cap(parent,text,y=930,extra=''){const n=el(`<div class="cap" style="top:${y}px;${extra}">${text.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>`,parent);n._w=[...n.querySelectorAll('.w')];return n}
 function playCap(n,t,t0,step=.055,dur=.24){n._w.forEach((w,i)=>{const k=E.out(P(t,t0+i*step,t0+i*step+dur));css(w,{opacity:k,transform:`scale(${lerp(1.08,1,k)})`,filter:k<1?`blur(${(1-k)*9}px)`:'none'})})}
 // number punch: the figure pops with one overshoot
-function num(parent,text,y=820,color='#fff',size=200){const n=el(`<div class="num" style="top:${y}px;color:${color};font-size:${size}px">${[...text].map(c=>`<span class="c">${c}</span>`).join('')}</div>`,parent);n._c=[...n.querySelectorAll('.c')];return n}
+function num(parent,text,y=820,color='#fff',size=200){const n=el(`<div class="num" style="top:${y}px;color:${color};font-size:${size}px">${[...text].map(c=>c===' '?' ':`<span class="c">${c}</span>`).join('')}</div>`,parent);n._c=[...n.querySelectorAll('.c')];return n}
 function playNum(n,t,t0){n._c.forEach((c,i)=>{const a=P(t,t0+i*.02,t0+i*.02+.32),k=E.back(a);css(c,{opacity:clamp(a*3),transform:`scale(${lerp(1.5,1,k)})`,transformOrigin:'50% 75%',filter:a<1?`blur(${(1-clamp(a*1.5))*14}px)`:'none'})})}
 
 // ================= fx =================
@@ -104,13 +104,13 @@ def(s=>({img:clip(s,'sign'),c:cap(s.ui,'It came down to one name.',1260)}),
 // ── SETUP (2.55 → 5.83): the past, in black and white ───────────────────────────────────────────────────────────────
 // 5 B · archival WALL ST. sign
 def(s=>({img:clip(s,'wallst'),c:cap(s.ui,'Earlier this month,')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.08);playCap(s.c,t,T[4]+.03);band(s)});
+(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.14,1.2,E.push(k))})`});playCap(s.c,t,T[4]+.03);band(s)});
 // 6 A · Huang
 def(s=>({img:photo(s.media,'assets/huang.jpg',1745,2324,.5,.42),c:cap(s.ui,"Nvidia's CEO stepped down.",1290)}),
 (s,t,st,k)=>{css(s.img,{transform:`scale(${lerp(1.12,1.04,E.inOut(k))})`});playCap(s.c,t,T[5]+.04,.07);band(s,1320,.6)});
 // 7 B · archival crowd
 def(s=>({img:clip(s,'crowd'),c:cap(s.ui,'The stock kept falling.')}),
-(s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.04,1.12);playCap(s.c,t,T[6]+.03);band(s)});
+(s,t,st,k)=>{clipFrame(s.img,st);css(s.img,{transformOrigin:'540px 0px',transform:`scale(${lerp(1.14,1.22,E.push(k))})`});playCap(s.c,t,T[6]+.03);band(s)});
 // 8 B · a ticker screen — the drawdown
 def(s=>({img:clip(s,'ticker'),n:num(s.ui,`−${PCT_DOWN}%`,790,'var(--rose)',230),c:cap(s.ui,'from its October peak.',1050)}),
 (s,t,st,k)=>{clipFrame(s.img,st);push(s.img,k,1.0,1.08);playNum(s.n,t,T[7]+.02);playCap(s.c,t,T[7]+.32);band(s,930,.55)});

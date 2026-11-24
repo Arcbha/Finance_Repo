@@ -1,0 +1,70 @@
+# nvidia-comeback-trailer — the Nvidia comeback, rebuilt from scratch on the "launch trailer vibe" blueprint (2026-11-24)
+
+Editor: "redo the nvidia video using this blueprint · make the typography more aesthetic like the reference video · work on new B-rolls ·
+start from scratch" + "make colour grading bright and attractive for viewing, not dull, pale".
+Category spec: `studio/categories/launch-trailer-vibe/README.md` (News-trailer flavour: B-roll-led, captions on every scene).
+
+## The cut — 19 scenes in 15 s (38 per 30 s), every cut on the 128 bpm grid, drop at 6.30
+| # | t | class | picture | words |
+|---|---|---|---|---|
+| 1 | 0.00 | A | CES keynote arena (slam zoom) | Nvidia added |
+| 2 | 0.68 | B | coins under a studio light | **$951 billion** |
+| 3 | 1.14 | B | Times Square, red ticker | in one day. |
+| 4 | 1.61 | A | the GH200 board Jensen Huang signed | It came down to one name. |
+| 5 | 2.55 | B | archival WALL ST. sign (B&W) | Earlier this month, |
+| 6 | 3.02 | A | Huang portrait (B&W) | Nvidia's CEO stepped down. |
+| 7 | 3.96 | B | archival crowd (B&W) | The stock kept falling. |
+| 8 | 4.43 | B | ticker screen (B&W) | **−48%** from its October peak. |
+| 9 | 5.36 | B | trader, hand to his face (B&W) | Then, |
+| 10 | 5.83 | K | black + cursor (music falls silent at 6.05) | Monday morning. |
+| 11 | 6.30 | O | 3D chart: the gap fires, crane + dolly | $125.53 → $165.05 · **+31%** |
+| 12 | 8.18 | A | the green GTC building | The board voted |
+| 13 | 8.64 | A | Huang in colour, type behind his head | him back. |
+| 14 | 9.11 | B | data-centre cabling | Unanimously. |
+| 15 | 9.58 | A | Grace Hopper board | **₹88 lakh crore** That's the value it added. |
+| 16 | 10.52 | B | a trader's screen climbs | But zoom out. |
+| 17 | 11.46 | K | full-frame 31% (rose) | still below its October peak. |
+| 18 | 12.39 | B | the city at night | He's back. |
+| 19 | 13.33 | O | black → last hit 13.80: the chip powers on, logo | The stock? Not yet. |
+Mix: B-roll 9 · A-roll 6 · kinetic 2 · other 2 (blueprint for 15 s: ~8 / ~4 / ~2 / ~2). Words on 19 of 19.
+
+## Type (the references' system, not the old italic pair)
+One sans (Inter Tight), centred, sentence case: captions 54 px weight 500 landing word by word on the cut (soft focus → sharp,
+55 ms stagger); number punches 118–230 px weight 600 with one overshoot; a small line + cursor on black (mnowak); a full-frame
+600 px number (ganimate's "now."); "him back." 210 px weight 800 behind Huang's head (rembg cutout in front).
+
+## Grade (bright, not pale)
+`grade.sh`: true blacks, brighter mid-tones, +22 % saturation + vibrance, warm highlights / teal shadows, CAS sharpening, a light
+halation; page vignette 0.28 (was 0.5); no darkening filters on photos. The past (5–9) stays black and white, with more contrast.
+
+## Facts (two sources each)
+| figure | value | source 1 | source 2 |
+|---|---|---|---|
+| Friday 20 Nov close | $125.53 | Nasdaq.com historical | Yahoo Finance |
+| Monday 23 Nov close | $165.05 | Nasdaq.com historical (+ summary PreviousClose) | Yahoo Finance |
+| +31 % | 165.05 / 125.53 − 1 = 31.5 % (computed) | — | — |
+| $951 billion added | 24.05 bn shares × $39.52; shares = Nasdaq.com market cap $3,998.672 bn ÷ $166.255 (23 Nov, 12:37 PM ET) | Nasdaq.com | consistent with "more than $4 trillion" market value (WCVB, 23 Nov) |
+| ₹88 lakh crore | $950.5 bn × 92.95 | USD/INR Yahoo 92.90 | open.er-api 92.995 |
+| −48 % from the October peak | 125.53 / 239.24 − 1 (Oct 6 close) | Nasdaq.com | Yahoo |
+| 31 % below the October peak | 1 − 165.05 / 239.24 | Nasdaq.com | Yahoo |
+| CEO stepped down earlier this month | 12 Nov | Yahoo Finance | Yahoo live blog / WCVB (resignation, then reinstatement) |
+| board voted him back, unanimously, Monday | 23 Nov | WCVB | Yahoo Finance |
+| chart: Monday's 5-minute bars | `intraday-mon.json` (78 bars, Yahoo) + the official close | Yahoo | close agrees with Nasdaq.com |
+Source outlets never on screen. No buy/sell call.
+
+## Assets
+- Footage (9:16 crops, Real-ESRGAN ×4 — `prep.sh`, `tools/sr.py`):
+  - Coverr: coverr-a-heap-of-old-money-illuminated-in-studio-lighting-9527 · coverr-times-square-billboards-8783 ·
+    coverr-a-screen-showing-financial-analysis-of-a-cryptocurrency-3490 · (from the earlier cut) coverr-a-trader-appearing-upset-while-analyzing-a-candlestick-chart-3403 ·
+    coverr-a-man-analyzing-the-stock-market-5128 · coverr-manhattan-skyline-7479 — https://coverr.co/videos/<slug>
+  - Internet Archive: "THE GOLDEN TWENTIES" 1920s documentary excerpt, 1929 Wall Street crash (Periscope Film) —
+    https://archive.org/details/Ct02HOrAPFjh97krFiH7oUnUWxhNv4 (9:20 WALL ST. sign, 9:23 crowd; burned-in timecode scaled out of frame)
+  - Wikimedia Commons: "QCT shows Nvidia Grace Hopper Arm with Nvidia GPU Server.webm" (0:09 board, 0:30 the signed board) ·
+    "Data Center Tour & Technical Deep Dive into the Power, Data and Cooling Infrastructure!.webm" (12:04 cabling)
+- Stills: Commons "Jensen Huang Nvidia Keynote CES 2025.jpg" · "Jensen Huang Stanford 2026-04-30 010 (cropped).jpg" (+ plate / rembg cutout) ·
+  "NVIDIA GTC 2025.jpg" · NVIDIA logo.
+- Music: `studio/music/nvidia-trailer-v5` (CC0, `tools/trailer_cue.py`, re-scored to this cut). SFX: Glitch 01 (JacksonMiller0), Metronome weak pulse (unfa), CC0.
+
+## Build
+`./prep.sh <sources dir> <x4v3.onnx>` → `node render.cjs frames build/frames 0,450` (4 workers) → `python3 tools/trailer_cue.py` →
+`python3 tools/mix.py` → `./grade.sh build/frames audio/master.wav renders/nvidia-comeback-trailer.mp4`.
