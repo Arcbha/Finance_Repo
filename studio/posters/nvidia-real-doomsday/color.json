@@ -1,0 +1,20 @@
+{
+ "chosen_by": "colorist",
+ "mode": "replicate (editor's reference approved as a faithful palette)",
+ "ground": ["#F9B310", "#F79616"],
+ "accent": "#D64A0C",
+ "ink": "#060503",
+ "type": "#FFF9E8",
+ "type_gradient": ["#FFF9E8", "#FDE8BE", "#FAD696"],
+ "type_soft": ["#FFF0CD", "#FFF0D7", "#FFF6E4"],
+ "halftone_ink": ["#E59200", "#D64A0C"],
+ "halftone_dots": "#ECAA46",
+ "card_glass": "#5C3E00",
+ "shadows": ["#783C00", "#5A2800"],
+ "marks": ["#F7B01A", "#F2A516", "#F6A817"],
+ "pill": "#F3E7CF",
+ "status_dot": ["#FFD84A", "#FFE178"],
+ "approved": ["#5a2800","#5c3e00","#783c00","#d64a0c","#e59200","#ecaa46","#f2a516","#f3e7cf","#f6a817","#f79616","#f7b01a","#f9b310","#fad696","#fde8be","#ffd84a","#ffe178","#fff0cd","#fff0d7","#fff6e4","#fff9e8"],
+ "why": "One idea: a sodium-amber ground with a near-black silhouette and cream type, the editor's spotlight look. Amber suits an energy-of-AI, whipsaw story (-14% then +31.5%); cream type on amber is the reference's relationship, with a burnt-orange halftone as the single counter-heat. Hexes are sampled from the reference, accepted because the editor asked for a close replicate. Black figure keeps >4.5:1 against cream; card text sits on near-black glass or white pills.",
+ "notes": "Caveats: cream headline on amber is a display-size exception (decorative, partly cropped behind subject); sub text #77736b is neutral. No change to poster.json or poster.html needed."
+}

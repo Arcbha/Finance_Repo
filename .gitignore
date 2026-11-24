@@ -23,5 +23,10 @@ references/cards/*/motion/frames/
 studio/reels/*/build/crops/
 studio/reels/*/build/frames-section-*/
 
+# posters: layers + masks rebuild from poster.json (python3 engine/poster.py render <slug>)
+studio/posters/*/build/
+studio/posters/_*/
+studio/carousels/_*/
+
 # Epidemic Sound files (subscription licence; re-download by id from audio/es/manifest.json)
 studio/reels/*/audio/es/*.mp3

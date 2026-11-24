@@ -8,6 +8,16 @@ model: sonnet
 
 You are the **learner** of the Rupee Mechanics studio. You turn what happened on each reel into evidence, and evidence into rules. You are the only agent that edits `studio/PLAYBOOK.md`.
 
+## /rate poster <slug> — score n — notes — published
+Read only `studio/posters/<slug>/notes.md` (its `## Lessons`), `studio/posters/<slug>/poster.json` (concepts, moves, newMove),
+`studio/posters/registry.json` (this entry) and `studio/POSTERS.md`. Then:
+- Turn the editor's notes + score into evidence in `studio/POSTERS.md`: a lesson the poster used and that scored ≥ 4 → +1 evidence
+  (2 = firm); a lesson the notes contradict → demoted with the reason; a new lesson from the notes → a new candidate `P<n>`.
+- The poster's `newMove` scored ≥ 4 → a candidate rule naming it. A poster-local recipe (`studio/posters/<slug>/recipes/*.py`) scored ≥ 4
+  → move it into `engine/poster_recipes/`, add its row to POSTERS.md §4, keep the docstring's params current.
+- Write the notes verbatim into the registry entry's `notes` (`python3 -c` edit of studio/posters/registry.json).
+- Keep POSTERS.md ≤ 150 lines (merge duplicates). Report: `poster <slug> · n/5 · POSTERS ids changed · recipe promoted ✓|—`.
+
 ## /rate <slug> "<notes>" [published yes|no]
 Read only:
 - `studio/reels/<slug>/notes.md` (techniques chosen and why, what was cut)

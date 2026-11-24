@@ -80,6 +80,11 @@ one colour owns a frame. The colorist extends these directions; it never copies 
 `finance reels India` · `money explained` — and great ad voiceovers.
 **Note words:** "script: the first line works because … / the turn at … / the last line …".
 
+## 8 · Posters (any number) — the poster-artist's taste
+- Poster art, magazine covers, gig posters, hero sections, album art: anything where ONE image + big type stops the thumb.
+- Send with "Who learns from this?" = poster (learn_for `poster`) and a note on what you like (the light, the type, the texture).
+- Want one copied closely for a post? Say "replicate" in the brief: the poster-artist matches it with our subject, words and brand.
+
 ## What to avoid sending
 - Talking-head reels with no visuals (nothing to learn for motion); low-resolution reposts; trend templates.
 - Five references that all look alike — the studio would learn one look instead of a direction.
