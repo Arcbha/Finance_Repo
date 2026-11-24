@@ -1,9 +1,69 @@
 {
  "_doc": "Metaphors (and literal hero shots) used per reel by the broll-artist. Never repeat a metaphor inside a reel; keep a hero metaphor out for 5 reels (studio/BROLL.md §2).",
  "reels": [
-  {"reel": "nvidia-comeback-trailer", "version": "v8", "date": "2026-11-24",
-   "metaphors": ["orion-nebula-slam", "webb-deep-field-one-man", "grinder-sparks-industry", "earth-at-night-bleed", "grid-of-worlds-951bn", "aurora-from-orbit", "artemis-launch", "cosmic-cliffs"],
-   "literal": ["ces-keynote-arena", "grace-hopper-board", "signed-board", "wall-st-archival", "huang-bw", "crowd-archival", "ticker-screen", "trader", "gtc-building", "huang-zap", "dc-cabling", "rise-screen", "times-square-in-letters"],
-   "new_metaphor": "webb-deep-field-one-man"}
+  {
+   "reel": "nvidia-comeback-trailer",
+   "version": "v8",
+   "date": "2026-11-24",
+   "metaphors": [
+    "orion-nebula-slam",
+    "webb-deep-field-one-man",
+    "grinder-sparks-industry",
+    "earth-at-night-bleed",
+    "grid-of-worlds-951bn",
+    "aurora-from-orbit",
+    "artemis-launch",
+    "cosmic-cliffs"
+   ],
+   "literal": [
+    "ces-keynote-arena",
+    "grace-hopper-board",
+    "signed-board",
+    "wall-st-archival",
+    "huang-bw",
+    "crowd-archival",
+    "ticker-screen",
+    "trader",
+    "gtc-building",
+    "huang-zap",
+    "dc-cabling",
+    "rise-screen",
+    "times-square-in-letters"
+   ],
+   "new_metaphor": "webb-deep-field-one-man"
+  }
+ ],
+ "learned": [
+  {
+   "date": "2026-11-24",
+   "pass": 1,
+   "sources": [
+    "launch-trailer-vibe/ankush",
+    "launch-trailer-vibe/ganimate",
+    "launch-trailer-vibe/mnowak",
+    "nvidia-comeback-trailer v8"
+   ],
+   "measured": {
+    "ankush": {
+     "metaphor_share_broll_time": 38,
+     "hold_metaphor_s": 0.84,
+     "hold_literal_s": 0.61
+    },
+    "ganimate": {
+     "metaphor_share_broll_time": 75,
+     "hold_metaphor_s": 0.88,
+     "hold_literal_s": 0.71
+    },
+    "mnowak": {
+     "metaphor_share_broll_time": 76,
+     "hold_metaphor_s": 0.95,
+     "hold_literal_s": 0.67
+    },
+    "nvidia-comeback-trailer v8": {
+     "metaphor_share_broll_time": 39
+    }
+   },
+   "note": "Reference metaphors teach the idea-to-picture grammar only; never reuse their shots (BROLL.md §4 † rows)."
+  }
  ]
 }

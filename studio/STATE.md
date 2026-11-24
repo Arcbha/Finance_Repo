@@ -56,7 +56,7 @@ Asset count · Kinetic energy · Kinetic coverage · Eased motion · Type ladder
 fed $11.6 · alphabet ≈ $49 (4 versions) · us-stocks ≈ $40 (2 versions + fixes). Director ≈ 60–80 % of every reel. Fresh tight-brief directors for fix rounds; Claude Code does mechanical fixes.
 
 ## Open items
-- **broll-artist: train it** (editor 2026-11-24: "train an agent around it when tokens replenish"): run `learn` on the three trailer refs (`studio/categories/launch-trailer-vibe/refs/*/labels.json`) and nvidia v8, then use `pick` on the next cinematic reel. Agent + taste memory + ledger exist; no learn pass yet.
+- **broll-artist trained** (2026-11-24, first learn pass: 3 trailer refs + nvidia v8 → studio/BROLL.md 16 rules, 41 reference metaphors measured). Next: `pick` + `fetch` on the next cinematic reel; `learn` again after every rated trailer.
 - PLAYBOOK is 159 lines (cap 150) after T52–T58 — next `/consolidate` merges lines.
 - Trailer tools live in the exemplar folder (`studio/reels/nvidia-comeback-trailer/tools/`); promote them to `engine/` when a second trailer needs them.
 - Old reels fail the new gates (craft floor, T36) — expected; fix each when it is next rebuilt, not now.
