@@ -120,6 +120,17 @@ for every reel. A lesson is only learned once it shows up transformed in our own
 repeat the same borrowed move set. This applies to every agent (studier, director, storyteller, pacer, transitioner,
 colorist, critic, learner) and to Claude Code itself.
 
+**Exception — replicate mode (editor, 2026-11-24).** When the editor hands over a reference and asks to *replicate* it
+("replicate like", "strongly inspired, don't use own creativity", "picture perfect like this"), the learning-only rule
+above is suspended for that piece. Match the reference with maximum attention to detail: composition and crop, subject
+pose and gaze (a model looking straight into the lens → source a straight-on photo of our subject, never a 3/4 one),
+lighting (where the light falls, what goes to black), palette and texture (halftone, grain, gradients), type (family
+class, weight, width, tracking, size, line breaks, opacity, what overlaps it), UI furniture (cards, pills, radii, blur,
+shadows) and their positions. Build a side-by-side (reference | ours) and fix every visible difference before
+delivering. What stays ours: the words, the data (two sources, as always), the subject, and our brand; never carry
+over the reference's brand name, logo, copy text or its person/character. Prefer a real, licensed photo of a real
+person (source in notes) over an AI-generated likeness.
+
 ## Studio pipeline (golden "Launch Language") — separate from the Remotion flow above
 
 The studio is a second production line that runs alongside the Remotion flow: an HTML + Playwright engine (`engine/`), driven by a shot list. Its spec is `golden/MOTION-SYSTEM.md`, and the golden reel wins any disagreement. Inside `studio/`, `engine/`, `references/`, `news/` and `golden/`: **Inter** for body and captions, and the hook's display face comes from its design language (`studio/design-languages.json`, fonts in `engine/runtime/fonts`); the Satoshi, ReelCanvas and Remotion rules above don't apply.
