@@ -31,7 +31,7 @@ Neighbours change ground and medium on every swipe.
 **The thread:** the cover's light-trail arrow (it becomes the chart line on 2 and the string on 3) and the ₹2,100 rail (cover claim → chart rail → the promoter's pipe rolling off).
 
 ## Cover test (slide 1, the editor's poster)
-- Claim: "Tata Steel pays ₹2,100 a share. The market price is ₹1,478." (11 words incl. figures; price against price, COVER-PLAYBOOK §2, editor 2026-11-25; the ₹1,478 carries "NSE, Wed 25 Nov, 12 PM" in small type)
+- Claim: "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478." (9 words; tension: "crashed"; price against price, COVER-PLAYBOOK §2, editor 2026-11-25; the ₹1,478 carries "NSE, Wed 25 Nov, 12 PM" in small type)
 - Anchor: ₹2,100 (Tata Steel to the promoter) vs ₹1,478 (NSE, Wed 12 PM)
 - One thing: a buyer is paying far above the market price, and the market isn't following.
 - Gap: why is the market ₹622 below what Tata Steel pays? (slide 2 starts the answer)
@@ -42,7 +42,7 @@ Neighbours change ground and medium on every swipe.
 ## Slide copy (script.md v3; editor 2026-11-25 "maybe 5 after poster": the money-flow slide is cut)
 | # | Words on the slide |
 |---|---|
-| 1 | Tata Steel pays ₹2,100 a share. The market price is ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) |
+| 1 | Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) |
 | 2 | On Monday, each APL Apollo share **fell 21%**. Wednesday, each share hit a 15% lower circuit. ₹1 lakh from Friday was ₹69,700 by Wednesday noon. |
 | 3 | The market didn't hate the steel. It hated the bill: **₹28,000 crore**, 24.8 times a year's operating profit, says Axis Capital. How APL pays: debt first, then new shares. Each share earns less. So who walks away happy? |
 | 4 | Tata Steel pays the promoter **₹2,100**. The open offer pays more, ₹2,301, but takes only 26% of APL. The rest stays with holders like you. The promoter is out, but you're still in. (tags: Nuvama ₹1,459 · Axis ₹1,420 · ICICI ₹1,345) |

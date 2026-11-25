@@ -14,7 +14,7 @@ LAST LINE: The promoter is out at ₹2,100. You're still in.
 CTA: Follow Rupee Mechanics, and read the next deal before the crowd does.
 
 ## Structure
-HOOK: Tata Steel pays ₹2,100 a share. The market price is ₹1,478.
+HOOK: Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (double-down): On Monday, each APL Apollo share fell 21%. Wednesday, each share hit a 15% lower circuit. If you held ₹1 lakh of it on Friday, it was worth about ₹69,700 by Wednesday noon.
 BODY 1 — insight: the market didn't punish the steel, it punished the bill: ₹28,000 crore at 24.8 times a year's operating profit, paid with debt first and new shares later.
@@ -28,7 +28,7 @@ Slide map (SCRIPT-RULEBOOK §8 + COVER-PLAYBOOK + VISUAL-MATRIX): 1 cover = HOOK
 ## Slides
 | # | component | slot | words on the slide | n |
 |---|---|---|---|---|
-| 1 | Hook (cover) | signature (poster) | Tata Steel pays ₹2,100 a share. The market price is ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) | 11 |
+| 1 | Hook (cover) | signature (poster) | Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) | 9 |
 | 2 | Lock-in | data | On Monday, each APL Apollo share **fell 21%**. Wednesday, each share hit a 15% lower circuit. ₹1 lakh from Friday was ₹69,700 by Wednesday noon. | 32 |
 | 3 | Body 1 → Rehook 1 | explainer | The market didn't hate the steel. It hated the bill: **₹28,000 crore**, 24.8 times a year's operating profit, says Axis Capital. How APL pays: debt first, then new shares. Each share earns less. So who walks away happy? | 39 (explainer ≤ 55) |
 | 4 | Body 2 + Closing | wild | Tata Steel pays the promoter **₹2,100**. The open offer pays more, ₹2,301, but takes only 26% of APL. The rest stays with holders like you. The promoter is out, but you're still in. Tags: Nuvama ₹1,459 · Axis ₹1,420 · ICICI ₹1,345. | 38 |
@@ -39,7 +39,7 @@ Caption (not on slides): prices from NSE and Yahoo Finance, deal terms from exch
 ## Narration
 <!-- carousel: no VO. Slides 1–5 copy, so script_check's rulebook/story/number checks can read it. The receipt repeats on purpose and stays out. -->
 [hook]
-Tata Steel pays *₹2,100* a share. The market price is ₹1,478.
+Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.
 [context]
 On Monday, each APL Apollo share fell *_21%*.
 Wednesday, each share hit a *_15%* lower circuit.

@@ -5,7 +5,7 @@ show the news source (T36): not on slides, caption, receipt or props. The origin
 fetches, per brief). Every on-screen figure below has two independent sources; prices are NSE bhavcopy + Yahoo Finance.
 
 ## Structure
-HOOK: Tata Steel pays ₹2,100 a share. The market price is ₹1,478.
+HOOK: Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (double-down): On Monday, each APL Apollo share fell 21%. Wednesday, each share hit a 15% lower circuit. If you held ₹1 lakh of it on Friday, it was worth about ₹69,700 by Wednesday noon.
 BODY 1 — insight: the market didn't punish the steel, it punished the bill: ₹28,000 crore at 24.8 times a year's operating profit, paid with debt first and new shares later.

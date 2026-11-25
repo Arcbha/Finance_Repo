@@ -1,0 +1,34 @@
+PASS
+carousel apl-apollo-tata-steel · 6 slides · theme noir · 2026-11-25 07:35 UTC
+✓ Slide count · 6 · want 3–10
+✓ Opens on a cover · cover · want cover
+✓ Closes on the end card · end · want end
+✓ Cover headline · 9 words · want ≤ 9
+✓ Words per slide · words/limit per slide 1:9/38 2:0/60 3:0/60 4:0/60 5:26/38 6:0/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · no source recorded · want never named or shown (T36)
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
+✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+✓ Look rotation · red-gold-hand-arrow → arrow-trail-chart → glass-briefing-bento → steel-pipe-price-ladder → meme → glass-receipt-bento · want every slide declares `look`; neighbours never share one
+✓ Wild slide · steel-pipe-price-ladder (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✓ Palette rotation · 5 palettes, new vs 16 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · General Sans is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Depth (not flat) · cinema/flat 2: 3.6/18% · 3: 3.5/17% · 4: 3.6/16% · 6: 3.7/13% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+✓ Shareable · every video slide has audio · 15 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Poster cover · apl-apollo-tata-steel-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
+✓ Cover test · 5/5 · replicate: red-gold light-trail poster (editor reference 2026-11-25) · focal: a raised index finger at the top of a glowing arrow that turns and falls · tension: crashed · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover budget · 11 words · 1 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
+✓ Slot mix · signature · data · explainer · wild · meme · data · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
+✓ Music licence · Squeeze (Rupee Mechanics synthwave) · Rupee Mechanics (composed in code, engine/synthwave.py) · CC0 1.0 · want CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY
+✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

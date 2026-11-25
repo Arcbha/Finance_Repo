@@ -37,5 +37,41 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "apl-apollo-tata-steel-cover": {
+  "date": "2026-11-25",
+  "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
+  "mode": "replicate",
+  "for": "carousel-cover",
+  "carousel": "apl-apollo-tata-steel",
+  "story": "apl-apollo-tata-steel",
+  "recipe": "red-ground",
+  "recipes": [
+   "red-ground",
+   "red-key-hand",
+   "light-trail"
+  ],
+  "moves": [
+   "red-keyed-hand",
+   "light-trail-arrow",
+   "path-reversal",
+   "faint-rising-bars",
+   "sentence-case-one-bold",
+   "tone-on-tone-gradient-ground"
+  ],
+  "newMove": "light-trail-arrow (reversing: up to the fingertip, then down)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "General Sans 500 / 700",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/posters/apl-apollo-tata-steel-cover/reference.png",
+   "reference.png"
+  ],
+  "file": "studio/posters/apl-apollo-tata-steel-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
