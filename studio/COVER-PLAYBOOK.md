@@ -27,6 +27,11 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - Proof and numbers: "___% of ___ fail because of one thing", "How ___ went from ___ to ___".
 - Fear and mistakes: "Your ___ isn't bad. Your ___ is.", "This ___ is silently costing you ___."
 - Our markets version: the claim is about the viewer's money or a company they know, and names the tension ("₹2,400 crore spent, nothing sold yet").
+- **Price against price (editor 2026-11-25, APL Apollo: "Cover mention 2100 a share against a market price of XXX, so that it drives
+  context and curiosity. learn it.")**: when the story has a deal, offer, IPO, buyback or target price, the cover sets it beside the
+  market price at a stated cutoff ("Tata Steel pays ₹2,100 a share. The market price: ₹1,478."). Two numbers that disagree are the
+  context and the gap at once: the stranger asks "why so far apart?" and swipes. The market price carries its time in small type
+  (e.g. "NSE, Wed 12 PM"), checked on two sources like any price. `coverTest.anchor` = "<deal price> vs <market price @ cutoff>".
 
 ## 3. The carousel framework (every slide has ONE job)
 | Slide | Job | Measures | Our mapping |

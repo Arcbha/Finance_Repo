@@ -110,3 +110,12 @@ Slide map for carousel.json `structure`: HOOK 1 · LOCK-IN 2 · BODY 1 3 · REHO
 | Slop-free | 5 |
 | Payoff closes the QUESTION | 4 |
 | One natural CTA | 4 |
+
+## Wednesday 25 Nov, 12 PM IST cutoff (editor 2026-11-25: "You can take Wendesday 12 PM price cutoff")
+| Figure | Value | Source 1 | Source 2 |
+|---|---|---|---|
+| APL Apollo at 12:00 IST, Wed 25 Nov | **₹1,478** (NSE 1-min bar 11:59 close ₹1,478.10, 12:00 open ₹1,478.50) | Yahoo Finance APLAPOLLO.NS 1-min (NSE feed) | BSE via Yahoo APLAPOLLO.BO 1-min: ₹1,478.65 / ₹1,478.95 (within 0.1%) |
+| vs Monday close ₹1,670 | −11.5% (computed) | — | — |
+| ₹1 lakh on Friday → Wed 12 PM | ₹1,00,000 × 1,478 / 2,121.60 = ₹69,664 → "about ₹69,700" (69700) | from the two prices | — |
+| vs Tata Steel's ₹2,100 to the promoter | ₹622 below; ₹2,100 is 42% above ₹1,478 (computed) | — | — |
+NSE's own site could not be read from this machine (refused); the editor can confirm the 12 PM NSE print from any app.
