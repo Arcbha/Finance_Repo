@@ -10,13 +10,13 @@ independent source agrees. Market data: NSE archive CSVs, Yahoo Finance v8 chart
 HOOK: AI money got scared. Sensex jumped 1,502.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (double-down): Monday's fall, undone in a day: the Nifty closed up 1.85% at 25,819.25.
-REHOOK 0: Five forces did it. The biggest wasn't in India.
+REHOOK 0: Five forces did it. The biggest began in America.
 BODY 1 — insight: one bank pulls the whole index: HDFC Bank is 9.95% of the Nifty 50, and it rose over 3% today.
 BODY 2 — insight: money fled the AI stocks abroad (Nvidia −6%, Micron −11%, Kospi −6%), and traders now call India the anti-AI trade.
 REHOOK 1: But who carried the money in?
 BODY 3 — insight: foreign investors bought a record ₹99,158 crore from 1 to 17 November, $13 billion over 14 straight sessions; oil fell 24.5% since 30 Oct, which helps the rupee.
 REHOOK 2: So is this rally safe?
-CLOSING: India didn't change today. AI money got nervous. The catch: Nvidia jumped 31.5% the day Huang came back. Watch Nvidia, not just the Nifty.
+CLOSING: The AI scare paid India. The catch: Nvidia jumped 31.5% the day Huang came back. Now keep one eye on Nvidia.
 CTA: Spot the risk before the price does. Follow Rupee Mechanics for foresights on the stories that matter.
 
 ## Brief
