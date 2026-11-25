@@ -57,3 +57,15 @@ Commit `studio/schedule/queue/<stem>.json` =
 Upcoming view: `studio/schedule/items/*.json` (status pending / started / done / failed / cancelled; Cancel = set
 `"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Morning switch: `recurring.json` → `runs[id=premarket].enabled`.
 Changing the morning time there also needs the RM scheduler task moved (ask Claude) — the clock fires at 07:45 / 12:45 / 17:45 / 21:45 IST.
+
+## Top 5 now (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the top 5 news")
+RM Inbox → Plan → **Market now** → *Top 5 now* (optional focus note) commits `studio/schedule/now/now-<IST stamp>.json`
+`{"mode": "brief", "note", "added", "status": "pending"}`. `.github/workflows/market-now.yml` runs at once: `engine/morning.py gather`
+→ Claude Code headless with `engine/prompts/market-now.md` (phase-aware: pre-open / live / post-close / closed; two sources per
+point; no buy/sell calls) → `news/morning/<date>/brief-<HHMM>.json` + `.md`, checked by `engine/market_now.py finish`
+(exactly 5 points, sources, no calls) → the request gets `status: done|failed` (+ `error` in plain words) and the page shows the
+5 points (≈ 3 min). *Make it a carousel* schedules a carousel from the brief at the next scheduler slot.
+- **One-time setup:** repository secret `CLAUDE_CODE_OAUTH_TOKEN` = the output of `claude setup-token` (codespace terminal). It runs
+  on the editor's Claude plan (counts toward its usage limit; no API credits). Without it the request fails with that instruction.
+- From the chat: `python3 engine/market_now.py request --note "…"` + push to main, or just ask for the top 5 here.
+- Claude in the Action gets Read/Write/Edit/Glob/Grep/WebFetch/WebSearch and two engine scripts; no git credentials.
