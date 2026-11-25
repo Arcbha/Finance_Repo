@@ -269,7 +269,7 @@ def write(slug, d, method, kind=None, note=None):
     meta["read"] = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "method": method, "words": d["words"],
                     "partial": d["partial"], "file": target.name}
     meta.pop("read_error", None)
-    mp.write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+    mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     return target
 
 
@@ -279,7 +279,7 @@ def fail(slug, url, err):
         meta = json.loads(mp.read_text())
         meta["read_error"] = (f"Couldn't read {url}: {err}. Fallback: screenshot the article and upload the pictures "
                               "in RM Inbox (or drop them in news/inbox/<slug>/), or paste a second outlet's link.")
-        mp.write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+        mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 
 def read_leads(slug):
