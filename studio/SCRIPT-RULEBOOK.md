@@ -66,7 +66,7 @@ Make the turn clean: a forced "but wait, there's more" reads as corny. In a 30â€
   the friend it's about, check back on a named date. Never a buy/sell call (SEBI).
 
 ## 8. Carousels (one component per slide, the swipe is the rehook)
-**Cover + framework: `studio/COVER-PLAYBOOK.md` (editor 2026-11-18)**: the cover is a bold claim + tension word + one focal point + huge type + contrast (3-second test 5/5); slide 2 is the densest payoff; the CTA sits on the second-last slide; the last slide is the receipt (the story in one savable frame + brand/Follow).
+**Cover + framework: `studio/COVER-PLAYBOOK.md` (editor 2026-11-18)**: the cover is a bold claim + tension word + one focal point + huge type + contrast (3-second test 5/5); slide 2 is the densest payoff; the CTA sits on the second-last slide; the last slide is the receipt (the story in one savable frame + brand/Follow). **From 2026-11-25 (editor):** the receipt is second-last and the last slide is a solo "Follow Rupee Mechanics" slide, one line from `studio/follow/lines.json` (studio/follow/README.md).
 | Slide | Component |
 |---|---|
 | 1 cover | Hook (â‰¤ 9 words, the four S's) |

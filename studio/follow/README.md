@@ -1,0 +1,45 @@
+# The follow slide: golden for every post from 2026-11-25
+
+Editor 2026-11-25, verbatim: "implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide. … Also come up with
+new creatives on why to foloow us, for latest capital kmarket upts, latest foresightns, for anything big hanppening etc. make a rule."
+(It grew out of the APL Apollo carousel, whose last slide carried "Follow Rupee Mechanics for such foresights in advance.")
+
+## The rule
+1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
+   Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.
+2. **The receipt moves to second-last** (`receipt: true`): the whole story in one savable frame, then the follow slide.
+   The old "CTA on the second-last slide" (COVER-PLAYBOOK §3) is replaced by this.
+3. **Reels end the same way.** The trailer bar already closes on a Rupee Mechanics follow screen (TRAILER-PLAYBOOK, Nvidia v8).
+   Pick its line from this library too.
+4. **One line per post, rotating.** `python3 engine/follow.py suggest <slug>` ranks lines for the story (deal, results, IPO, macro,
+   price move, global, commodity, sector); after the editor accepts the post, `python3 engine/follow.py record <slug> <id>`. A line
+   rests 8 posts. The editor adds lines to `lines.json`; Claude may propose new ones (same voice rules) in the post's storyboard.
+5. **It looks like the post, not like a template.** Same palette (colorist's `color.json`), same type pair, same visual inventory
+   (glass card, poster light, the post's medium); the brand name is the largest thing on it. The follow line is the hero, the
+   sub line sits under it at body size, then "Follow Rupee Mechanics" as the action.
+6. **Voice:** plain Indian English, sentence case, no caps, no letter-spacing, ≤ 24 words in all. Reasons to follow are what we
+   actually do: daily capital-market updates, foresights (read the move early), the big days explained, every figure from two
+   sources, no jargon. Never promise returns, tips, calls or guaranteed predictions (SEBI finfluencer rules).
+
+## carousel.json
+```json
+{"type": "end", "slot": "signature-return", "component": "CTA", "follow": "foresight-risk",
+ "line": "Spot the risk before the price does.", "cta": "Follow Rupee Mechanics for foresights on the stories that matter.",
+ "copy": ["Spot the risk before the price does.", "Follow Rupee Mechanics for foresights on the stories that matter."]}
+```
+The slide before it carries `"receipt": true`.
+
+## The gate
+`engine/carousel.py` audit **"Follow slide"**: last slide is `end` with a `follow` id from `lines.json` that is not resting, carries
+"Follow Rupee Mechanics", has no ₹/%/figures, ≤ 24 words, and is not itself the receipt; "Carousel framework" wants the receipt on
+the second-last slide. Posts made before the rule (us-stocks-3-risks, balrampur-chini-pla-plant, pharma-us-pricing-edge,
+apl-apollo-tata-steel) are exempt (`FOLLOW_GRANDFATHERED`).
+
+## The lines (24, in `lines.json`)
+| theme | examples |
+|---|---|
+| capital market updates | "Markets move every day. We explain why." · "One big market story, every day." · "Missed today's market? A few slides, and you're caught up." |
+| foresights | "Read it before the market does." (+ "for such foresights in advance", the editor's) · "Read the next move early." · "Spot the risk before the price does." · "Know the story before the crowd does." |
+| anything big happening | "Something big just hit the market?" · "Big news. Clear numbers. No noise." · "When markets shake, we show the numbers." |
+| by story type | price move · deals · results · IPO · RBI/Fed/Budget · global · commodities · sectors |
+| trust and voice | "Two sources for every number. Always." · "Your portfolio deserves the full story." · "Finance, without the jargon." · "Save this. Then follow for the next one." |
