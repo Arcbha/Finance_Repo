@@ -1,0 +1,274 @@
+{
+ "story": "market-rally-nov25",
+ "title": "AI money got scared. Sensex jumped 1,502.",
+ "theme": "paper",
+ "facts": "studio/carousels/market-rally-nov25/notes.md (two sources each) · prices: studio/carousels/market-rally-nov25/prices.json (Nifty 30 Oct–25 Nov, Brent 30 Oct–24 Nov)",
+ "status": "v2 (editor 2026-11-25): headlines say what happened, never what didn't (receipt + slide 2 rehook rewritten)",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "BODY 2": 4,
+  "REHOOK 1": 4,
+  "BODY 3": 5,
+  "REHOOK 2": 6,
+  "CLOSING": 8,
+  "CTA": 9
+ },
+ "fonts": {
+  "head": "Zodiak",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "editorOverrides": {
+  "lightGrounds": "then white based slides coming next for reasons which you will take (editor 2026-11-25)"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "market-rally-nov25-cover",
+   "look": "riso-cutout",
+   "slot": "signature",
+   "component": "HOOK",
+   "source": "editor-ref:studio/editor-assets/market-rally-nov25/cover-inspiration.png (replicate the print language, our bull)",
+   "kicker": "Wed 25 Nov close, +1.82%",
+   "title": "AI money got scared. Sensex *jumped 1,502.*",
+   "sub": "",
+   "palette": {
+    "ground": "#E4EEDF",
+    "accent": "#00A86B"
+   },
+   "chromeColors": {
+    "wm": "#5A6B62",
+    "brand": "#10231A",
+    "swipe": "#10231A",
+    "wmBg": "#E4EEDF",
+    "swipeBg": "#00A86B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "riso-session-bars",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "source": "data:riso-bars",
+   "src": "studio/carousels/market-rally-nov25/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Wednesday, 25 Nov · day-end",
+    "Monday's fall, undone in a day.",
+    "+1.85%",
+    "Nifty 50, Wednesday's close",
+    "25,800.60",
+    "25,349.65",
+    "Holiday",
+    "25,819.25",
+    "Fri 20 Nov",
+    "Mon 23 Nov",
+    "Tue 24 Nov",
+    "Wed 25 Nov",
+    "Five forces did it. The biggest began in America."
+   ],
+   "cite": "notes.md: Nifty close 25,819.25, +1.85% (Yahoo ^NSEI + Business Standard); 23 Nov 25,349.65 and 20 Nov 25,800.60 (NSE + Yahoo, prices.json checks); 24 Nov holiday (NSE + two broker lists)",
+   "palette": {
+    "ground": "#FBFAF5",
+    "accent": "#00A86B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "bauhaus-weight-waffle",
+   "slot": "explainer",
+   "component": "BODY 1",
+   "source": "film-style:bauhaus-shapes",
+   "src": "studio/carousels/market-rally-nov25/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Reason 1: big banks",
+    "One bank pulls the whole index.",
+    "9.95%",
+    "of the Nifty 50 is HDFC Bank.",
+    "HDFC Bank",
+    "ICICI 9.39%",
+    "Reliance 7.30%",
+    "The other 47 stocks",
+    "One square is 1% of the index.",
+    "HDFC Bank's share price rose over 3% today. The heaviest stocks move the Nifty most."
+   ],
+   "cite": "notes.md: HDFC Bank 9.95%, ICICI 9.39%, Reliance 7.30% (NSE Indices factsheet 30 Oct + article); HDFC Bank 'over 3%' (Yahoo +3.47% + article 'more than 3%')",
+   "palette": {
+    "ground": "#F1EFE6",
+    "accent": "#00A86B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "riso-splitflap-departures",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 2",
+   "source": "claude:MoneyDepartures × editor-ref:cover-inspiration.png (riso print language)",
+   "src": "studio/carousels/market-rally-nov25/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Reason 2: AI scare",
+    "Money fled the AI stocks.",
+    "Money departures · Tue–Wed",
+    "Nvidia",
+    "−6%",
+    "Departed",
+    "Micron",
+    "−11%",
+    "Departed",
+    "Kospi",
+    "−6%",
+    "Departed",
+    "Arrivals: India big banks",
+    "Traders now call India the anti-AI trade.",
+    "But who carried the money in?"
+   ],
+   "cite": "notes.md: Nvidia −5.86% → 6%, Micron −11.0%, Kospi −6.16% (Yahoo + article); 'anti-AI trade' framing (article + Business Today 19 Nov on Korea/Taiwan outflows vs India inflows)",
+   "palette": {
+    "ground": "#FBFAF5",
+    "accent": "#00774B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "riso-coin-stacks",
+   "slot": "data",
+   "component": "BODY 3",
+   "source": "data:coin-stacks",
+   "src": "studio/carousels/market-rally-nov25/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Reason 3: foreign buyers",
+    "A record month of foreign buying.",
+    "₹99,158 crore",
+    "Foreign investors bought this, net, by 17 November.",
+    "₹70,896 cr",
+    "Nov 2020, old record",
+    "Nov 2026, so far",
+    "$13 billion came in over 14 straight sessions."
+   ],
+   "cite": "notes.md: FII net ₹99,158 cr by 17 Nov vs Nov 2020 ₹70,896 cr (Angel One/NSDL + article 'record'); $13 bn in 14 sessions (Mint/JM Financial + Business Today 19 Nov)",
+   "palette": {
+    "ground": "#E4EEDF",
+    "accent": "#00774B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "riso-oil-line",
+   "slot": "data",
+   "component": "REHOOK 2",
+   "source": "data:ink-line",
+   "src": "studio/carousels/market-rally-nov25/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Reasons 4 and 5",
+    "Oil got cheaper.",
+    "−24.5%",
+    "Brent crude, per barrel",
+    "$117.64",
+    "$88.78",
+    "30 Oct",
+    "24 Nov",
+    "India imports most of its oil. A smaller bill helps the rupee, which firmed this week.",
+    "So is this rally safe?"
+   ],
+   "cite": "notes.md: Brent $117.64 (30 Oct) → $88.78 (24 Nov) front-month, −24.5% computed from prices.json BRENT (investing.com + Yahoo per-contract); rupee firmer this week (Yahoo INR=X + Business Today)",
+   "palette": {
+    "ground": "#FBFAF5",
+    "accent": "#00774B"
+   }
+  },
+  {
+   "type": "meme",
+   "look": "meme",
+   "slot": "meme",
+   "component": "REHOOK 2",
+   "source": "meme:jethalal-shock",
+   "format": "jethalal-shock",
+   "captions": {
+    "bar": "FIIs finally pick India, and Nvidia's CEO walks back in"
+   },
+   "under": "The same switch can flip back.",
+   "next": "Here's the whole day on one page."
+  },
+  {
+   "type": "clip",
+   "look": "printed-ledger-slip",
+   "slot": "data",
+   "component": "CLOSING",
+   "source": "data:ledger",
+   "receipt": true,
+   "src": "studio/carousels/market-rally-nov25/build/slide-8.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Wednesday, on one page",
+    "The AI scare paid India.",
+    "Here is how the money moved on Wednesday.",
+    "Big banks pulled the Nifty up.",
+    "AI stocks fell abroad.",
+    "Foreign buyers set a monthly record.",
+    "Oil got cheaper.",
+    "The rupee firmed.",
+    "The catch: Nvidia's share price jumped 31.5% the day Huang came back.",
+    "Now keep one eye on Nvidia."
+   ],
+   "cite": "notes.md: Huang reinstated 23 Nov (Nvidia 8-K + TechCrunch/Axios/NBC/CNBC); Nvidia +31.5% on 23 Nov (Yahoo $125.53 → $165.05 + Mint 'more than 30%')",
+   "palette": {
+    "ground": "#F1EFE6",
+    "accent": "#00774B"
+   }
+  },
+  {
+   "type": "end",
+   "look": "riso-follow-stamp",
+   "slot": "signature-return",
+   "component": "CTA",
+   "source": "follow:foresight-risk",
+   "follow": "foresight-risk",
+   "line": "Spot the risk before the price does.",
+   "cta": "Follow Rupee Mechanics for foresights on the stories that matter.",
+   "clip": {
+    "src": "studio/carousels/market-rally-nov25/build/slide-9.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "chromeInk": "dark",
+   "copy": [
+    "Spot the risk before the price does.",
+    "Follow Rupee Mechanics for foresights on the stories that matter.",
+    "Rupee Mechanics"
+   ],
+   "palette": {
+    "ground": "#D9EFE3",
+    "accent": "#00A86B"
+   }
+  }
+ ],
+ "caption": "AI money got scared, and the Sensex jumped 1,502 points.\n\nOn Wednesday the Nifty closed 1.85% higher at 25,819.25, wiping out Monday's fall in a day. Five things did it: the big banks (HDFC Bank alone is about a tenth of the Nifty), a sell-off in AI stocks abroad, record foreign buying this month, cheaper oil and a firmer rupee.\n\nThe catch: Nvidia jumped 31.5% the day Jensen Huang came back as CEO. The money that ran from AI stocks can run back.\n\nNow keep one eye on Nvidia. Follow Rupee Mechanics for foresights on the stories that matter.\n\nPrices from NSE and Yahoo Finance, flows from NSDL data. Not investment advice. We explain; you decide.",
+ "acronyms": [
+  "AI",
+  "FII",
+  "FIIs",
+  "CEO",
+  "HDFC",
+  "ICICI",
+  "NSE"
+ ]
+}

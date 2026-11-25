@@ -354,7 +354,8 @@ def cmd_check(slug):
         print(f"  {mv}  ({', '.join(ks)})")
     if reg:
         lk, lv = sorted(reg.items(), key=lambda kv: kv[1].get("date", ""))[-1]
-        print(f"last: {lk} · lead recipe {lv.get('recipe')} · ground {(lv.get('palette') or {}).get('ground')} → change at least one")
+        pal = lv.get('palette') if isinstance(lv.get('palette'), dict) else {}
+        print(f"last: {lk} · lead recipe {lv.get('recipe')} · ground {pal.get('ground') or 'color.json'} → change at least one")
     rated = [(k, v) for k, v in reg.items() if v.get("rating")]
     for k, v in sorted(rated, key=lambda kv: -kv[1]["rating"])[:3]:
         print(f"best rated: {k} {v['rating']}/5 · {v.get('notes') or ''}")

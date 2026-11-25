@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-11-25 11:50 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-11-25 11:51 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/market/stock-market-news/why-apl-apollo-tubes-shares-crashed-15-today-to-plunge-at-52-week-low-downgrade-from-brokerages-after-tata-steel-deal-11795579639211.html
 Published: 2026-11-25T10:25:55+05:30 · updated 2026-11-25T10:25:55+05:30
 Headline: Why APL Apollo Tubes shares crashed 15% today to plunge at 52-week low; downgrade from brokerages after Tata Steel deal

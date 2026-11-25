@@ -1,0 +1,18 @@
+{
+ "chosen_by": "colorist",
+ "theme": "paper-riso-green",
+ "carousel": "market-rally-nov25",
+ "signals": {"move": "up +1,502 (+1.82%), firm not melt-up", "news": "market wrap, AI-money lens", "brand": "none", "sector": "Dalal Street, riso print", "moment": "25 Nov close", "hook_word": "JUMPED: inked emerald, not neon"},
+ "ground": ["#E4EEDF", "#E4EEDF"],
+ "accent": "#00A86B",
+ "accent_ink": "#00774B",
+ "counter": "#FF5B3A",
+ "type": "#10231A",
+ "type_soft": "#5A6B62",
+ "chrome": {"on_pale": "#5A6B62", "on_ink": "#10231A"},
+ "speckle": "unprinted ground #E4EEDF showing through the ink (no tint token)",
+ "eye": "#000000 (neutral)",
+ "grade_vf": "eq=contrast=1.04:saturation=1.06,colorbalance=rs=-0.01:gs=0.01:rh=0.01:bh=-0.01,noise=alls=4:allf=t",
+ "approved": ["#E4EEDF", "#00A86B", "#00774B", "#FF5B3A", "#10231A", "#5A6B62"],
+ "why": "Same paper-riso-green as the carousel on its cover_pale stock: one emerald ink prints the bull, vermilion appears once on the falling chip."
+}

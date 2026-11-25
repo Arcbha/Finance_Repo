@@ -118,6 +118,7 @@ shot so the last frame is the complete picture (every label, figure and line on 
 - **Plain Indian English** (T31): clauses ≤ 10 words, no slop list (engine/script_check.py), numbers over adjectives, talk to "you".
 - **One hero figure per slide, and a figure lives in one place** (V10). Every figure carries `cite` → a notes.md row with two sources; hypotheticals are framed as an example.
 - **The last line loops to the cover** (V11) and the CTA grows from it (save / send to a friend). No buy/sell call.
+- **Say what happened, never what didn't** (editor 2026-11-25, T59, E-048): every heading, sub-heading, rehook and closer is an active, specific, creative statement of what DID happen ("The AI scare paid India." not "India didn't change today."). Audit "Say what happened".
 - **Never name or show the news source** (T36) — not on a slide, not in the caption.
 - Mix: 6–8 slides is the sweet spot. Use a `clip` when a reel already shows the moment moving (the round trip, a chart drawing); put it mid-carousel, never as slide 1.
 
