@@ -30,7 +30,7 @@ Crisp. One line per point. No preamble, no recap, no explaining the workflow bac
 
 ## Input contract (per reel)
 
-1. Screenshot(s) of the news article → `reels/<slug>/assets/` (the user drops them in).
+1. The news article: a **link** (Mint, ET, any outlet — from the chat or RM Inbox) → `python3 engine/article.py <url> --slug <slug>` → `news/inbox/<slug>/article.md`; and/or screenshot(s) → `reels/<slug>/assets/` (the user drops them in). Both mix; PARTIAL/failed link → ask for screenshots. Spec: `studio/jobs/README.md` §1.
 2. An image to feature, rendered duotone.
 Extract: company, ticker, claim, dated events, figures. **No figure goes on screen that only the screenshot asserts.**
 
@@ -112,6 +112,11 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 ## Trigger: "Audit before publish" (or /audit)
 
 Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug>`. Look at `qa/contact.jpg`, `qa/beat-*.jpg`, `qa/motion-*.jpg` and write `qa/audit-visual.md` with one `✓`/`✗` line per visual gate (primary motion visible in every motion strip · one hero per frame · safe zone clear · crops tight · captions centred and legible · end card clean · listen test confirmed by the user). Re-run `npm run audit`. Report the tickmark list with observed values and exactly one verdict: **READY TO PUBLISH** or **NOT READY — n blocker(s)**. Nothing else that turn. A gate you can't verify is a fail.
+
+## Stories by link · work that survives usage limits (editor, 2026-11-25)
+
+- A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it). Never name or show the source; facts still two sources.
+- Every multi-step run is a job: `python3 engine/jobs.py start|stage|beat|block|done` — `stage` commits + pushes, so a usage limit loses at most one stage. `/resume` continues the open job from any branch; the **RM auto-resume** scheduled task (cloud) or `npm run autoresume` (codespace, Claude Code or `--agent opencode`) runs it automatically after the limit resets. Paid credits and editor gates are never passed in a resumed run: `jobs.py block` and stop. Spec: `studio/jobs/README.md`.
 
 ## When something new goes wrong
 

@@ -1,0 +1,51 @@
+# RM Inbox → news story by LINK (editor 2026-11-25: "I give a link and the agent reads the story from that hyperlink").
+# Any commit that adds/changes news/inbox/<slug>/meta.json with a "url" (and no "read" yet) gets the article read here:
+# news/inbox/<slug>/article.md + article.json, meta.json "source"/"read" (or "read_error" in plain words). Second-source
+# "leads" are read into leads/NN.md. Plain HTTPS fetch only on GitHub's runner; a page that needs a browser is retried
+# by the agent with Playwright (engine/article.py, run from /reel, /carousel or /poster).
+name: news
+on:
+  push:
+    paths: ['news/inbox/**/meta.json', 'news/queue/**', 'engine/article.py']
+  workflow_dispatch:
+concurrency:
+  group: news-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 1, lfs: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q beautifulsoup4
+      - name: Queue links → news/inbox (news/queue/<stem>.json = {"url", "slug"?, "kind"?, "note"?})
+        run: |
+          shopt -s nullglob
+          for q in news/queue/*.json; do
+            [ -f "${q%.json}.error.txt" ] && continue          # Retry = delete the .error.txt
+            url=$(python -c "import json,sys;print(json.load(open(sys.argv[1])).get('url',''))" "$q")
+            args=$(python -c "import json,sys,shlex;j=json.load(open(sys.argv[1]));print(' '.join(f'--{k} {shlex.quote(str(j[k]))}' for k in ('slug','kind','note') if j.get(k)))" "$q")
+            if eval python engine/article.py "\"$url\"" $args > /tmp/out.txt 2>&1; then cat /tmp/out.txt; git rm -q "$q" 2>/dev/null || rm -f "$q"
+            else cat /tmp/out.txt; cp /tmp/out.txt "${q%.json}.error.txt"; fi
+          done
+      - name: Read every unread link in news/inbox
+        run: python engine/article.py --pending
+      - name: Commit and push
+        run: |
+          git config user.name  "rm-inbox[bot]"
+          git config user.email "rm-inbox-bot@users.noreply.github.com"
+          git add -A news
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "news: story read from link"
+          for i in 1 2 3 4; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            git pull -q --rebase origin ${{ github.ref_name }}; sleep $((i*3))
+          done
+          exit 1

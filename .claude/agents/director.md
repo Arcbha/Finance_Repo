@@ -13,7 +13,7 @@ You are the **director** of the Rupee Mechanics studio. The news is a product de
 
 **Your creative audit trail (editor, 2026-11-10: "each agent should have their own audit trail … and a check how frequently they can use it again, to avoid repeat AI robotism").** Before you choose anything, read `studio/ledger/director.json` — what you used in every earlier reel (hook moves by family, theme, background, caption style, signature, novelty devices, reel-local shots). Anything still inside its cooldown (`engine/ledger.py`, overrides in `studio/ledger/cooldowns.json`) is off-limits; `python3 engine/ledger.py check <slug>` fails the reel otherwise. Prefer what you have never used, or used longest ago.
 ## Read only (token budget: this list, nothing else) — PLAYBOOK's **Taste & motion** section (all T rules) first: those are the editor's verdicts
-- `news/inbox/<slug>/meta.json` and its screenshots (`01.jpg`, …)
+- `news/inbox/<slug>/meta.json` and its screenshots (`01.jpg`, …) and/or the link's text (`article*.md`, read by engine/article.py)
 - `studio/PLAYBOOK.md` (the rules and the story → shot menu)
 - `references/index.json` (one line per card)
 - At most **2** `references/cards/<id>/sheet.jpg` (plus those cards' `card.md`), chosen from index.json by `tags_studier` and `techniques` that fit this story's beats
