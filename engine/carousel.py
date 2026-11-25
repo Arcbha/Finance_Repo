@@ -733,6 +733,33 @@ ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD
 CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
 
 
+# the solo follow slide (editor 2026-11-25, studio/follow/README.md): every post made after the rule ends on it; these came before
+FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}
+
+
+def follow_problems(slug, slides):
+    import follow as F
+    last, probs = slides[-1], []
+    if last["type"] != "end":
+        return [f"the last slide is a `{last['type']}`, not the solo follow slide (`end` + `follow`)"]
+    line = last.get("follow")
+    lines = {l["id"]: l for l in F.lib()["lines"]}
+    if line not in lines:
+        probs.append("no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
+    elif line in F.resting(slug):
+        probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+    burnt = " ".join(str(x) for x in (last.get("copy") or [last.get("line", ""), last.get("cta", "")]))
+    if "Rupee Mechanics" not in burnt:
+        probs.append("no \"Follow Rupee Mechanics\" on the slide")
+    if re.search(r"[₹%]|\d{2,}", burnt.replace("20%", "")):
+        probs.append("figures on the follow slide (it is solo: the receipt carries the numbers)")
+    if words(burnt) > 24:
+        probs.append(f"{words(burnt)} words (≤ 24: one line + the follow)")
+    if last.get("receipt"):
+        probs.append("the follow slide is marked `receipt`: the receipt is the slide before it")
+    return probs
+
+
 def allcaps(text, extra=()):
     """True when a string has a word in capitals that is not a real acronym or an exchange ticker."""
     text = re.sub(r"\b(?:NSE|BSE):\s*[A-Z0-9&-]+", "", text)
@@ -1034,13 +1061,21 @@ def audit(slug, d, spec, slides, theme, meas):
     fw = []
     if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
     ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
-    if len(slides) >= 4 and slides[-1]["type"] == "end":
+    follow_rule = slug not in FOLLOW_GRANDFATHERED
+    if follow_rule and len(slides) >= 4:
+        # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
+        if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
+    elif len(slides) >= 4 and slides[-1]["type"] == "end":
         if ovr.get("ctaOnLast"):
             if not slides[-1].get("cta"): fw.append("editorOverrides.ctaOnLast: the last slide carries no `cta`")
         elif not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
+    if follow_rule:
+        fp = follow_problems(slug, slides)
+        check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
+              "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
     check("Carousel framework", not fw, "; ".join(fw) or "cover opens the loop · slide 2 densest · CTA second-last · receipt last",
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)

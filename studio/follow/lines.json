@@ -1,0 +1,237 @@
+{
+ "_about": "Follow-slide lines (editor 2026-11-25: 'implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives on why to follow us, for latest capital market updates, latest foresights, for anything big happening'). One line per post on the solo follow slide; a line rests 8 posts (engine/follow.py). Plain Indian English, sentence case, no caps, no return promises or tips (SEBI). The editor adds lines here.",
+ "rest": 8,
+ "lines": [
+  {
+   "id": "updates-why",
+   "theme": "updates",
+   "head": "Markets move every day. We explain why.",
+   "sub": "Follow Rupee Mechanics for the day's biggest market story, in plain English.",
+   "fits": [
+    "any",
+    "price-move"
+   ]
+  },
+  {
+   "id": "updates-one-story",
+   "theme": "updates",
+   "head": "One big market story, every day.",
+   "sub": "Follow Rupee Mechanics and never miss the move that matters.",
+   "fits": [
+    "any"
+   ]
+  },
+  {
+   "id": "updates-caught-up",
+   "theme": "updates",
+   "head": "Missed today's market? A few slides, and you're caught up.",
+   "sub": "Follow Rupee Mechanics for daily capital market updates.",
+   "fits": [
+    "any",
+    "macro"
+   ]
+  },
+  {
+   "id": "foresight-editor",
+   "theme": "foresight",
+   "head": "Read it before the market does.",
+   "sub": "Follow Rupee Mechanics for such foresights in advance.",
+   "fits": [
+    "deal",
+    "any"
+   ]
+  },
+  {
+   "id": "foresight-next-move",
+   "theme": "foresight",
+   "head": "Read the next move early.",
+   "sub": "Follow Rupee Mechanics for foresights on Indian markets, before the crowd.",
+   "fits": [
+    "any",
+    "price-move"
+   ]
+  },
+  {
+   "id": "foresight-risk",
+   "theme": "foresight",
+   "head": "Spot the risk before the price does.",
+   "sub": "Follow Rupee Mechanics for foresights on the stories that matter.",
+   "fits": [
+    "deal",
+    "results",
+    "price-move"
+   ]
+  },
+  {
+   "id": "crowd-first",
+   "theme": "foresight",
+   "head": "Know the story before the crowd does.",
+   "sub": "Follow Rupee Mechanics and catch the next big market story first.",
+   "fits": [
+    "any"
+   ]
+  },
+  {
+   "id": "big-break-down",
+   "theme": "big-moves",
+   "head": "Something big just hit the market?",
+   "sub": "Follow Rupee Mechanics. We break it down in a few slides.",
+   "fits": [
+    "any",
+    "macro",
+    "global"
+   ]
+  },
+  {
+   "id": "big-clear-numbers",
+   "theme": "big-moves",
+   "head": "Big news. Clear numbers. No noise.",
+   "sub": "Follow Rupee Mechanics for the stories that move your money.",
+   "fits": [
+    "any"
+   ]
+  },
+  {
+   "id": "big-calm",
+   "theme": "big-moves",
+   "head": "When markets shake, we show the numbers.",
+   "sub": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+   "fits": [
+    "price-move",
+    "macro",
+    "global"
+   ]
+  },
+  {
+   "id": "price-real-reason",
+   "theme": "price-move",
+   "head": "A stock crashed. Here's the real reason.",
+   "sub": "Follow Rupee Mechanics for the why behind every big move.",
+   "fits": [
+    "price-move"
+   ]
+  },
+  {
+   "id": "price-no-surprise",
+   "theme": "price-move",
+   "head": "Up 20% or down 20%, we explain it.",
+   "sub": "Follow Rupee Mechanics so a big move never catches you off guard.",
+   "fits": [
+    "price-move",
+    "results"
+   ]
+  },
+  {
+   "id": "deal-hidden-bill",
+   "theme": "deals",
+   "head": "Every big deal has a hidden bill.",
+   "sub": "Follow Rupee Mechanics. We find it in the numbers.",
+   "fits": [
+    "deal"
+   ]
+  },
+  {
+   "id": "deal-who-gains",
+   "theme": "deals",
+   "head": "Takeovers, mergers, open offers: who really gains?",
+   "sub": "Follow Rupee Mechanics for every big deal, decoded.",
+   "fits": [
+    "deal"
+   ]
+  },
+  {
+   "id": "results-decoded",
+   "theme": "results",
+   "head": "Results day? We read the numbers for you.",
+   "sub": "Follow Rupee Mechanics for quarterly results, decoded in a minute.",
+   "fits": [
+    "results"
+   ]
+  },
+  {
+   "id": "ipo-know-price",
+   "theme": "ipo",
+   "head": "New IPO? Know the price before you apply.",
+   "sub": "Follow Rupee Mechanics for every big listing, explained.",
+   "fits": [
+    "ipo"
+   ]
+  },
+  {
+   "id": "macro-in-rupees",
+   "theme": "macro",
+   "head": "RBI, Fed, Budget: what it means for you.",
+   "sub": "Follow Rupee Mechanics for policy moves, explained in rupees.",
+   "fits": [
+    "macro",
+    "policy"
+   ]
+  },
+  {
+   "id": "global-here",
+   "theme": "global",
+   "head": "What happens abroad reaches your portfolio here.",
+   "sub": "Follow Rupee Mechanics for global moves, in Indian terms.",
+   "fits": [
+    "global",
+    "macro"
+   ]
+  },
+  {
+   "id": "commodity-wallet",
+   "theme": "commodity",
+   "head": "Gold, oil, metals: the moves that reach your wallet.",
+   "sub": "Follow Rupee Mechanics for commodity moves, explained.",
+   "fits": [
+    "commodity"
+   ]
+  },
+  {
+   "id": "plain-no-jargon",
+   "theme": "plain-english",
+   "head": "Finance, without the jargon.",
+   "sub": "Follow Rupee Mechanics: market news the way a friend would explain it.",
+   "fits": [
+    "any"
+   ]
+  },
+  {
+   "id": "trust-two-sources",
+   "theme": "trust",
+   "head": "Two sources for every number. Always.",
+   "sub": "Follow Rupee Mechanics for market news you can check.",
+   "fits": [
+    "any"
+   ]
+  },
+  {
+   "id": "trust-headlines",
+   "theme": "trust",
+   "head": "Your portfolio deserves the full story.",
+   "sub": "Follow Rupee Mechanics for the numbers behind the headlines.",
+   "fits": [
+    "any",
+    "results"
+   ]
+  },
+  {
+   "id": "sector-story",
+   "theme": "sector",
+   "head": "One sector, one story, every number checked.",
+   "sub": "Follow Rupee Mechanics for the sector stories that move Dalal Street.",
+   "fits": [
+    "sector",
+    "results"
+   ]
+  },
+  {
+   "id": "save-then-follow",
+   "theme": "save",
+   "head": "Save this. Then follow for the next one.",
+   "sub": "Rupee Mechanics: one market story at a time, explained simply.",
+   "fits": [
+    "any"
+   ]
+  }
+ ]
+}
