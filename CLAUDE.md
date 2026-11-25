@@ -10,7 +10,7 @@
 
 ## Start here (every new chat)
 
-**Links and auto-resume** (editor, 2026-11-25): a news link in the chat or RM Inbox is the story (`engine/article.py`); every long run checkpoints to `studio/jobs/` and `/resume` (automatic via the RM auto-resume scheduled task / `npm run autoresume`) continues it after a usage limit. If the SessionStart hook lists an open job, offer `/resume` first. Spec: `studio/jobs/README.md`.
+**Links and auto-resume** (editor, 2026-11-25): a news link in the chat or RM Inbox is the story (`engine/article.py`); every long run checkpoints to `studio/jobs/` and `/resume` (automatic via the RM auto-resume scheduled task / `npm run autoresume`) continues it after a usage limit. If the SessionStart hook lists an open job, offer `/resume` first. Spec: `studio/jobs/README.md`. **Schedule** (same day): artwork shelf + future runs + the 07:45 IST pre-market post (`/premarket`, `/run-due`, RM scheduler task) — `studio/schedule/README.md`.
 
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 

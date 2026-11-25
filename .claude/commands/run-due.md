@@ -1,0 +1,14 @@
+---
+description: Run every scheduled post whose time has come (studio/schedule) — the RM scheduler scheduled task calls this at 07:45, 12:45, 17:45 and 21:45 IST; also safe to run by hand.
+---
+Scheduled runs (editor 2026-11-25: "scheduling the backend of a post for a run in the future"). Spec: `studio/schedule/README.md`.
+
+1. `python3 engine/schedule.py ingest` (anything RM Inbox queued that the Action hasn't processed), then `python3 engine/schedule.py due`.
+   `NONE` → `python3 engine/jobs.py next`: `RESUME …` → run `/resume`; otherwise end silently.
+2. For each `DUE` line, oldest first, one at a time:
+   - `python3 engine/schedule.py start <id>` → prints the slug.
+   - kind `premarket` → `/premarket <date>`.
+   - kind `carousel` / `poster` / `reel` → the item's `links` first (`python3 engine/article.py <url> --slug <slug> --kind <kind>` for each; the first is the story, the rest are leads), its `brief` into `news/inbox/<slug>/meta.json` notes, its `artwork` ids → `python3 engine/schedule.py art use <id> <slug>`; then `/carousel <slug>`, `/poster <slug>` or `/reel <slug>` (visual mode only, never voice).
+   - kind `custom` → do what its `brief` says, within the house rules.
+   - Finished → `python3 engine/schedule.py finish <id>`; failed → `finish <id> --failed "<one line>"`.
+3. Unattended (a scheduled run): never spend credits, never pass an editor gate (`jobs.py block` + notify + stop that item, carry on with the next), and land each finished job with `python3 engine/jobs.py merge <slug>`. One push notification at the end: what's ready for review in RM Inbox, what's blocked and why.

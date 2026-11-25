@@ -1,0 +1,40 @@
+# Unattended runs (RM scheduler, RM auto-resume) have no GitHub tools, so they can't open a PR. When such a run calls
+# `python3 engine/jobs.py merge <id>`, its job file gets "merge_requested" and this Action merges the claude/ branch into
+# main — the editor's standing instruction (2026-10-19): merge claude/ branches into main without waiting. RM Inbox
+# previews and the codespace read main. A merge conflict is left alone and reported in the run summary.
+name: automerge
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['studio/jobs/**']
+concurrency:
+  group: automerge-main
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0, lfs: false }
+      - name: Merge when a job asked for it
+        env: { BRANCH: '${{ github.ref_name }}' }
+        run: |
+          git fetch -q origin "$BRANCH"
+          asked=$(git ls-tree --name-only "origin/$BRANCH" studio/jobs/ | grep '\.json$' | while read f; do
+            git show "origin/$BRANCH:$f" | python3 -c "import json,sys;j=json.load(sys.stdin);print('yes' if j.get('merge_requested') else '')"; done | grep -c yes || true)
+          if [ "$asked" = "0" ]; then echo "no merge requested on $BRANCH"; exit 0; fi
+          if git merge-base --is-ancestor "origin/$BRANCH" HEAD; then echo "already in main"; exit 0; fi
+          git config user.name  "rm-scheduler[bot]"
+          git config user.email "rm-scheduler-bot@users.noreply.github.com"
+          if ! git merge --no-ff -q -m "Merge $BRANCH (scheduled run)" "origin/$BRANCH"; then
+            git merge --abort
+            echo "::error::$BRANCH conflicts with main — merge it by hand (open a PR)"
+            echo "### $BRANCH conflicts with main — open a PR and merge by hand" >> "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          for i in 1 2 3 4; do git push -q origin HEAD:main && exit 0; git pull -q --no-rebase origin main; sleep $((i*3)); done
+          exit 1

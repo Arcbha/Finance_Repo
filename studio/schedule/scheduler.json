@@ -1,0 +1,7 @@
+{
+  "trigger_id": "trig_01Q5hggZEG2GTpQ7B9sCT68i",
+  "name": "RM scheduler",
+  "cron": "CRON_TZ=Asia/Kolkata 45 7,12,17,21 * * *",
+  "runs": "/run-due in a fresh cloud session (premarket at the 07:45 firing on market days; any due item at every firing)",
+  "note": "fired sessions have no GitHub MCP: they land work with jobs.py merge → .github/workflows/automerge.yml"
+}

@@ -7,7 +7,7 @@ name: news
 on:
   push:
     branches: [main]            # RM Inbox commits to main; session branches read links themselves (engine/article.py)
-    paths: ['news/inbox/**/meta.json', 'news/queue/**', 'engine/article.py']
+    paths: ['news/inbox/**/meta.json', 'news/queue/**', 'engine/article.py', 'studio/artwork/queue/**', 'studio/schedule/queue/**']
   workflow_dispatch:
 concurrency:
   group: news-${{ github.ref }}
@@ -36,15 +36,17 @@ jobs:
             if eval python engine/article.py "\"$url\"" $args > /tmp/out.txt 2>&1; then cat /tmp/out.txt; git rm -q "$q" 2>/dev/null || rm -f "$q"
             else cat /tmp/out.txt; cp /tmp/out.txt "${q%.json}.error.txt"; fi
           done
+      - name: Artwork + scheduled posts from RM Inbox (studio/artwork/queue, studio/schedule/queue)
+        run: python engine/schedule.py ingest
       - name: Read every unread link in news/inbox
         run: python engine/article.py --pending
       - name: Commit and push
         run: |
           git config user.name  "rm-inbox[bot]"
           git config user.email "rm-inbox-bot@users.noreply.github.com"
-          git add -A news
+          git add -A news studio/artwork studio/schedule
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -q -m "news: story read from link"
+          git commit -q -m "news: links read · artwork/schedule from RM Inbox"
           for i in 1 2 3 4; do
             git push origin HEAD:${{ github.ref_name }} && exit 0
             git pull -q --rebase origin ${{ github.ref_name }}; sleep $((i*3))

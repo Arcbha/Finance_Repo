@@ -20,6 +20,8 @@ on WHICH branch, and what the next step was.
                                             a job wins; a job touched in the last LEASE minutes is still running elsewhere
                                             and is skipped (--any ignores the lease)
     python3 engine/jobs.py adopt <id>       merge the job's branch into this one, take the job over, checkpoint
+    python3 engine/jobs.py merge <id>       ask the automerge Action to merge this branch into main (scheduled runs have no
+                                            GitHub tools; RM Inbox previews read main) — .github/workflows/automerge.yml
     python3 engine/jobs.py list | brief     brief = one block for the SessionStart hook (no output when nothing is open)
 
 A job is never resumed past a gate that needs the editor: those are `block`ed, and /resume reports them instead.
@@ -143,7 +145,7 @@ def line(j):
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -185,6 +187,10 @@ def main():
     elif a.cmd == "done":
         j = load(A[0]); j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
         history(j, "done", a.note); save(j, f"job {A[0]}: done")
+    elif a.cmd == "merge":
+        j = load(A[0]); j["merge_requested"] = now()
+        history(j, "merge requested"); save(j, f"job {A[0]}: merge into main requested")
+        print("✓ the automerge Action merges this branch into main within a minute (see the repo's Actions tab if it doesn't)")
     elif a.cmd == "adopt":
         jobs = all_jobs()
         if A[0] not in jobs:

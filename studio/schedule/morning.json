@@ -1,0 +1,209 @@
+{
+  "about": "Feeds and topic weights for engine/morning.py (pre-market post). Edit freely; weights are a shortlist, the storyteller decides.",
+  "feeds": [
+    {
+      "outlet": "ET",
+      "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+    },
+    {
+      "outlet": "ET",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146842.cms"
+    },
+    {
+      "outlet": "Mint",
+      "url": "https://www.livemint.com/rss/markets"
+    },
+    {
+      "outlet": "Mint",
+      "url": "https://www.livemint.com/rss/companies"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=stocks+to+watch+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=GIFT+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=Sensex+Nifty+outlook+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=FII+DII+data+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=Q2+results+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=RBI+policy+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=Wall+Street+overnight+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=crude+oil+price+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=rupee+dollar+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=IPO+opens+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=block+deal+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "outlet": "Google News",
+      "url": "https://news.google.com/rss/search?q=SEBI+order+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+    }
+  ],
+  "topics": {
+    "global cues": [
+      4,
+      [
+        "gift nifty",
+        "wall street",
+        "dow",
+        "nasdaq",
+        "s&p 500",
+        "asian markets",
+        "nikkei",
+        "kospi",
+        "hang seng",
+        "us futures"
+      ]
+    ],
+    "flows": [
+      4,
+      [
+        "fii",
+        "fpi",
+        "dii",
+        "foreign investors",
+        "net bought",
+        "net sold",
+        "outflow",
+        "inflow"
+      ]
+    ],
+    "stocks to watch": [
+      4,
+      [
+        "stocks to watch",
+        "stocks in news",
+        "buzzing stocks",
+        "in focus",
+        "stocks to buy"
+      ]
+    ],
+    "results": [
+      3,
+      [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "results",
+        "earnings",
+        "net profit",
+        "revenue",
+        "ebitda",
+        "guidance"
+      ]
+    ],
+    "policy": [
+      4,
+      [
+        "rbi",
+        "repo rate",
+        "fed",
+        "fomc",
+        "rate hike",
+        "rate cut",
+        "inflation",
+        "cpi",
+        "gdp",
+        "sebi",
+        "budget",
+        "tariff"
+      ]
+    ],
+    "commodities & fx": [
+      3,
+      [
+        "crude",
+        "brent",
+        "oil",
+        "gold",
+        "rupee",
+        "dollar index",
+        "bond yield"
+      ]
+    ],
+    "deals & corporate": [
+      3,
+      [
+        "block deal",
+        "bulk deal",
+        "acquisition",
+        "merger",
+        "stake sale",
+        "order win",
+        "buyback",
+        "dividend",
+        "bonus",
+        "split",
+        "qip",
+        "open offer"
+      ]
+    ],
+    "ipo": [
+      2,
+      [
+        "ipo",
+        "listing",
+        "gmp",
+        "grey market"
+      ]
+    ],
+    "big move": [
+      2,
+      [
+        "surge",
+        "crash",
+        "plunge",
+        "jump",
+        "rally",
+        "slump",
+        "52-week",
+        "record high",
+        "upper circuit",
+        "lower circuit"
+      ]
+    ]
+  },
+  "penalise": [
+    "should you buy",
+    "buy or sell",
+    "explained",
+    "opinion",
+    "how to",
+    "personal finance",
+    "mutual fund sip",
+    "horoscope",
+    "quiz"
+  ]
+}
