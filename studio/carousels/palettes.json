@@ -100,5 +100,55 @@
    "ground": "#A10007",
    "accent": "#EBD083"
   }
+ ],
+ "market-rally-nov25": [
+  {
+   "slide": 1,
+   "look": "riso-cutout",
+   "ground": "#E4EEDF",
+   "accent": "#00A86B"
+  },
+  {
+   "slide": 2,
+   "look": "riso-session-bars",
+   "ground": "#FBFAF5",
+   "accent": "#00A86B"
+  },
+  {
+   "slide": 3,
+   "look": "bauhaus-weight-waffle",
+   "ground": "#F1EFE6",
+   "accent": "#00A86B"
+  },
+  {
+   "slide": 4,
+   "look": "riso-splitflap-departures",
+   "ground": "#FBFAF5",
+   "accent": "#00774B"
+  },
+  {
+   "slide": 5,
+   "look": "riso-coin-stacks",
+   "ground": "#E4EEDF",
+   "accent": "#00774B"
+  },
+  {
+   "slide": 6,
+   "look": "riso-oil-line",
+   "ground": "#FBFAF5",
+   "accent": "#00774B"
+  },
+  {
+   "slide": 8,
+   "look": "printed-ledger-slip",
+   "ground": "#F1EFE6",
+   "accent": "#00774B"
+  },
+  {
+   "slide": 9,
+   "look": "riso-follow-stamp",
+   "ground": "#D9EFE3",
+   "accent": "#00A86B"
+  }
  ]
 }

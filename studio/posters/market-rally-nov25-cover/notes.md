@@ -31,7 +31,8 @@ subject, words, data. No reference text, event name or brand.
 - B Dawn rooster: rejected, it is the reference's character; "woke up" has no why.
 - C Elephant trunk as the up-line: rejected, reads as decoration first; crowds the margins.
 
-Claim (draft): "AI money got scared." / "Sensex jumped 1,502." + small third group "Wed 25 Nov close, +1.82%". 12 words max, 3 groups.
+Claim: "AI money got scared." / "Sensex jumped 1,502." + small overprint "25 Nov, +1.82%" (12 words by the audit's count, 2 groups).
+Built as a FRONTAL bull (v2): the first profile build read as a goat/llama; head-on with horns, forelock and nostrils reads as a bull in one second.
 
 ## Colour brief (for the colorist, iron gate)
 - In step with the carousel's `color.json` (paper-riso-green). Reference colours sampled: ground rgb(214,224,209), ink rgb(220,37,63), type black.
@@ -42,8 +43,29 @@ Claim (draft): "AI money got scared." / "Sensex jumped 1,502." + small third gro
   one small line in the deeper emerald ink (needs ≥ 4.5:1 on pale). Eye: black dot (neutral).
 - Must stay legible: claim on pale ≥ 7; carousel chrome (wordmark top, Swipe → bottom) sits over pale/ink: tell me if it needs a token.
 
+## Build (Phase B)
+- Colour: color.json by the colorist (gate PASS): ground #E4EEDF, ink #00A86B, counter #FF5B3A (chip only), type #10231A, black eyes.
+- Photo: none (code-made cut-out; no credit). Lead recipe: `riso-cutout` (recipes/riso_cutout.py: shapes → ink map → clumped specks by a
+  density field = base × piece factor + fbm blotches + rotated drum streaks + bottom ramp; ragged 1–2 px edges; `transform` rotate/scale/move, `fixed` shapes skip it).
+- Measured: claim 124 px, contrast 13.77 (pixels, #10231A on #E4EEDF); overprint 46 px on ink 5.3:1; ink coverage 26 %; Swipe zone (x > 860, y > 1240) ink-free; claims 0 % ink in their boxes.
+
 ## Loops
-(Phase B)
+1. v1 → v2: profile bull read as a goat with a long neck; rebuilt head-on (horns, zigzag forelock, angry paper brows, nostrils), claim 2 moved bottom-left.
+2. v2 → v3: grain too even ("worm" clumps); finer specks, fbm blotches + rotated streaks, solid eye discs (the reference's eye construction), +6° head tilt toward the chip.
+3. v3 → v5: bull too small; scaled 1.12, horns made fixed shapes so the right horn's tip stays in frame under the flicked chip; chest narrowed off the Swipe zone.
+4. compare → v7/v8: piece contrast as in the reference (solid horns/forelock/ears/muzzle vs heavily speckled face and chest), scale 1.18, type tightened −0.02em, left horn re-anchored to the head corner.
+
+## Differences left vs the reference (deliberate)
+- Type is one large claim size (124 px, cover gate) + one small size, not five small scattered blocks; 2 groups, not 5 (cover budget).
+- The creature covers 26 % ink vs 38 %: the claim column needs clean pale ground for ≥ 7:1; only the small group overprints the ink.
+- No coloured type line (the reference's red subtitle): the deeper emerald fails 7:1 for the claim and the small group sits on the ink.
 
 ## Lessons
-(Phase B)
+- Riso is pieces, not a filter: solid pieces (horns, muzzle, eye discs) beside heavily speckled pieces (face, neck) carry the print look; uniform grain reads as a texture overlay.
+- Speckle = blotches + streaks + fine dots: an fbm density field plus long rotated noise (the drum) at fine clump size; uniform clumped noise reads as camouflage.
+- A geometric animal must pass the one-second name test from its most iconic view: a bull head-on (horns, forelock, nostrils), not in profile.
+- In a cover, overprint only the small group: the claim needs clean ground (≥ 7:1), so the reference's type-over-creature becomes one small figure line across the creature's edge.
+
+
+## Loop 5 (Claude Code, 2026-11-25)
+Carousel gate "Cover budget" wanted hero ≥ 35 % (was 26 %). Bull transform scale 1.18 → 1.50, about [760, 1000], move [56, 34]: the head now fills the right two-thirds like the reference's rooster, horns and forelock cropped by the top-right, muzzle bleeding off the bottom. Hero share 39 % (silhouette; solid ink 34.8 %). Claim and the small group untouched.

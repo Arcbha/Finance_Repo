@@ -282,6 +282,9 @@ def st(v):
     return f'style="{v}"'
 
 
+POST_APPROVED = set()   # every hex the colorist approved for this post (color.json + its poster cover), for chromeColors
+
+
 def slide_html(s, n, N, T, transparent=False):
     t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
     tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
@@ -345,9 +348,25 @@ def slide_html(s, n, N, T, transparent=False):
         layers = f'<div class="abs photo" style="background-image:url({(ROOT / s["image"]).as_uri()})"></div><div class="abs duo"></div><div class="abs scrim"></div>'
     if t == "clip" and s.get("title"):
         layers = '<div class="abs scrim" style="height:560px"></div>'
+    # per-slide chrome colours from the colorist (iron gate): {"wm", "brand", "swipe"} hexes, each must be in the post's
+    # color.json "approved" list (e.g. a poster cover whose Swipe → sits over the creature's ink)
+    cc = s.get("chromeColors") or {}
+    if cc:
+        okc = POST_APPROVED
+        bad = [h for h in cc.values() if h.upper() not in okc and h.upper() not in ("#000000", "#FFFFFF")]
+        if bad:
+            raise SystemExit(f"chromeColors {bad} not approved in color.json (run the colorist: approve)")
+        layers += ("<style>" + (f"#s .wm{{color:{cc['wm']}!important}}" if cc.get("wm") else "")
+                   + (f"#s .wm b{{color:{cc['brand']}!important}}" if cc.get("brand") else "")
+                   + (f"#s .swipe,#s .foot span:has(> .swipe){{color:{cc['swipe']}!important}}" if cc.get("swipe") else "") + "</style>")
+    ch = chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)
+    if cc.get("wmBg"):                               # what the wordmark really sits on (the contrast audit reads data-bg)
+        ch = re.sub(r'(<div class="wm" data-t data-bg=")[^"]*', lambda m: m.group(1) + cc["wmBg"], ch)
+    if cc.get("swipeBg"):
+        ch = re.sub(r'data-bg="[^"]*"(><span class="swipe">)', lambda m: f'data-bg="{cc["swipeBg"]}"' + m.group(1), ch)
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css(T, transparent)}</style></head>
 <body><div id="s" class="{'dark' if on_photo else ''}{' inkdark' if s.get('chromeInk') == 'dark' else ''}">{layers}
-{chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)}
+{ch}
 <div class="abs box"{box_style}>{body}</div></div></body></html>'''
 
 
@@ -1194,6 +1213,9 @@ def main():
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
+        for cj in [d / "color.json"] + [ROOT / "studio/posters" / sl["poster"] / "color.json" for sl in slides if sl.get("poster")]:
+            if cj.exists():
+                POST_APPROVED.update(h.upper() for h in json.loads(cj.read_text()).get("approved", []))
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"

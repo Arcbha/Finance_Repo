@@ -27,7 +27,7 @@
   {
    "type": "cover",
    "poster": "market-rally-nov25-cover",
-   "look": "riso-cutout-creature",
+   "look": "riso-cutout",
    "slot": "signature",
    "component": "HOOK",
    "source": "editor-ref:studio/editor-assets/market-rally-nov25/cover-inspiration.png (replicate the print language, our bull)",
@@ -37,6 +37,13 @@
    "palette": {
     "ground": "#E4EEDF",
     "accent": "#00A86B"
+   },
+   "chromeColors": {
+    "wm": "#5A6B62",
+    "brand": "#10231A",
+    "swipe": "#10231A",
+    "wmBg": "#E4EEDF",
+    "swipeBg": "#00A86B"
    }
   },
   {
@@ -81,16 +88,16 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "Reason 1 · the big banks",
+    "Reason 1: big banks",
     "One bank pulls the whole index.",
     "9.95%",
-    "of the Nifty 50 is HDFC Bank",
+    "of the Nifty 50 is HDFC Bank.",
     "HDFC Bank",
-    "ICICI Bank 9.39%",
+    "ICICI 9.39%",
     "Reliance 7.30%",
     "The other 47 stocks",
-    "One square ≈ 1% of the index",
-    "HDFC Bank rose over 3% today. The heaviest stocks move the Nifty most."
+    "One square is 1% of the index.",
+    "HDFC Bank's share price rose over 3% today. The heaviest stocks move the Nifty most."
    ],
    "cite": "notes.md: HDFC Bank 9.95%, ICICI 9.39%, Reliance 7.30% (NSE Indices factsheet 30 Oct + article); HDFC Bank 'over 3%' (Yahoo +3.47% + article 'more than 3%')",
    "palette": {
@@ -110,12 +117,18 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "Reason 2 · the AI scare abroad",
+    "Reason 2: AI scare",
     "Money fled the AI stocks.",
     "Money departures · Tue–Wed",
-    "Nvidia −6% Departed",
-    "Micron −11% Departed",
-    "Kospi −6% Departed",
+    "Nvidia",
+    "−6%",
+    "Departed",
+    "Micron",
+    "−11%",
+    "Departed",
+    "Kospi",
+    "−6%",
+    "Departed",
     "Arrivals: India big banks",
     "Traders now call India the anti-AI trade.",
     "But who carried the money in?"
@@ -123,7 +136,7 @@
    "cite": "notes.md: Nvidia −5.86% → 6%, Micron −11.0%, Kospi −6.16% (Yahoo + article); 'anti-AI trade' framing (article + Business Today 19 Nov on Korea/Taiwan outflows vs India inflows)",
    "palette": {
     "ground": "#FBFAF5",
-    "accent": "#FF5B3A"
+    "accent": "#00774B"
    }
   },
   {
@@ -137,13 +150,13 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "Reason 3 · foreign investors",
+    "Reason 3: foreign buyers",
     "A record month of foreign buying.",
     "₹99,158 crore",
-    "bought, net, from 1 to 17 November",
+    "Foreign investors bought this, net, by 17 November.",
     "₹70,896 cr",
     "Nov 2020, old record",
-    "Nov 2026, to 17 Nov",
+    "Nov 2026, so far",
     "$13 billion came in over 14 straight sessions."
    ],
    "cite": "notes.md: FII net ₹99,158 cr by 17 Nov vs Nov 2020 ₹70,896 cr (Angel One/NSDL + article 'record'); $13 bn in 14 sessions (Mint/JM Financial + Business Today 19 Nov)",
@@ -163,7 +176,7 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "Reasons 4 and 5 · oil and the rupee",
+    "Reasons 4 and 5",
     "Oil got cheaper.",
     "−24.5%",
     "Brent crude, per barrel",
@@ -177,7 +190,7 @@
    "cite": "notes.md: Brent $117.64 (30 Oct) → $88.78 (24 Nov) front-month, −24.5% computed from prices.json BRENT (investing.com + Yahoo per-contract); rupee firmer this week (Yahoo INR=X + Business Today)",
    "palette": {
     "ground": "#FBFAF5",
-    "accent": "#FF5B3A"
+    "accent": "#00774B"
    }
   },
   {
@@ -205,15 +218,15 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "The day on one page",
+    "Wednesday, on one page",
     "The AI scare paid India.",
-    "How the money moved on Wednesday:",
-    "Big banks led the Nifty",
-    "AI stocks fell abroad",
-    "Foreign buyers set a record",
-    "Oil got cheaper",
-    "The rupee firmed",
-    "The catch: Nvidia jumped 31.5% the day Huang came back.",
+    "Here is how the money moved on Wednesday.",
+    "Big banks pulled the Nifty up.",
+    "AI stocks fell abroad.",
+    "Foreign buyers set a monthly record.",
+    "Oil got cheaper.",
+    "The rupee firmed.",
+    "The catch: Nvidia's share price jumped 31.5% the day Huang came back.",
     "Now keep one eye on Nvidia."
    ],
    "cite": "notes.md: Huang reinstated 23 Nov (Nvidia 8-K + TechCrunch/Axios/NBC/CNBC); Nvidia +31.5% on 23 Nov (Yahoo $125.53 → $165.05 + Mint 'more than 30%')",

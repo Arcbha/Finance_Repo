@@ -621,14 +621,14 @@
    ],
    "transform": {
     "rotate": 6,
-    "scale": 1.18,
+    "scale": 1.5,
     "about": [
-     520,
+     760,
      1000
     ],
     "move": [
-     -8,
-     -75
+     56,
+     34
     ]
    }
   }
@@ -661,6 +661,7 @@
   "score": 5,
   "style": "riso poster-biennale cut-out (replicate: visual language)",
   "anchor": "",
-  "heroShare": 26
+  "heroShare": 39,
+  "heroShareMethod": "bull silhouette (alpha, speckle holes closed with a 9 px max/min filter) / frame, measured on build/bull.png 2026-11-25; solid-ink pixels alone 34.8 %"
  }
 }
