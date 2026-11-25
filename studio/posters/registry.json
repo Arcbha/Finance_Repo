@@ -73,5 +73,40 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "market-rally-nov25-cover": {
+  "date": "2026-11-25",
+  "title": "AI money got scared. Sensex jumped 1,502.",
+  "mode": "replicate",
+  "for": "carousel-cover",
+  "carousel": "market-rally-nov25",
+  "story": "market-rally-nov25",
+  "recipe": "riso-cutout",
+  "recipes": [
+   "riso-cutout"
+  ],
+  "moves": [
+   "riso-cutout-creature",
+   "speckle-grain-density",
+   "black-dot-eye",
+   "scattered-corner-type",
+   "type-overprints-ink",
+   "one-spark-counter-object",
+   "creature-bleeds-two-edges"
+  ],
+  "newMove": "riso-cutout-creature (single-ink geometric cut-out animal, speckle grain by a density field, black-dot eye)",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Switzer 400",
+   "body": "Switzer 400"
+  },
+  "references": [
+   "studio/posters/market-rally-nov25-cover/reference.png",
+   "reference.png"
+  ],
+  "file": "studio/posters/market-rally-nov25-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

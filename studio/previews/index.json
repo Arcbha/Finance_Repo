@@ -590,6 +590,22 @@
  ],
  "carousels": [
   {
+   "slug": "market-rally-nov25-cover",
+   "kind": "poster",
+   "title": "AI money got scared. Sensex jumped 1,502.",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/market-rally-nov25-cover.jpg",
+     "full": "studio/posters/market-rally-nov25-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-25T10:30:48Z"
+  },
+  {
    "slug": "apl-apollo-tata-steel",
    "kind": "carousel",
    "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",

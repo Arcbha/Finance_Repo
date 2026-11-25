@@ -61,9 +61,578 @@
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
   "display": "Switzer 400",
-  "body": "Switzer 400 / Inter"
+  "body": "Switzer 400"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "riso-cutout",
+   "out": "bull.png",
+   "seed": 11,
+   "edge": 0.35,
+   "colors": {
+    "ink": "#00A86B",
+    "counter": "#FF5B3A",
+    "black": "#000000"
+   },
+   "grain": {
+    "base": 0.03,
+    "fbm": 0.34,
+    "fbm_scale": 300,
+    "fbm_t0": 0.5,
+    "fbm_w": 0.22,
+    "clump": 1.5,
+    "soft": 0.45,
+    "streak": {
+     "cells": [
+      5,
+      36
+     ],
+     "angle": -28,
+     "add": 0.18,
+     "t0": 0.6
+    },
+    "ramp": {
+     "y0": 1050,
+     "y1": 1350,
+     "add": 0.16
+    }
+   },
+   "shapes": [
+    {
+     "kind": "poly",
+     "ink": "ink",
+     "grain": 1.6,
+     "pts": [
+      [
+       530,
+       1350
+      ],
+      [
+       555,
+       1110
+      ],
+      [
+       850,
+       1110
+      ],
+      [
+       760,
+       1350
+      ]
+     ]
+    },
+    {
+     "kind": "horn",
+     "ink": "ink",
+     "grain": 0.0,
+     "spine": [
+      [
+       640,
+       525
+      ],
+      [
+       445,
+       490
+      ],
+      [
+       392,
+       440
+      ],
+      [
+       428,
+       380
+      ]
+     ],
+     "w0": 124,
+     "w1": 4,
+     "taper": 1.15,
+     "fixed": true
+    },
+    {
+     "kind": "horn",
+     "ink": "ink",
+     "grain": 0.0,
+     "spine": [
+      [
+       905,
+       580
+      ],
+      [
+       1065,
+       575
+      ],
+      [
+       1080,
+       410
+      ],
+      [
+       990,
+       288
+      ]
+     ],
+     "w0": 124,
+     "w1": 5,
+     "taper": 1.1,
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "ink",
+     "grain": 0.0,
+     "pts": [
+      [
+       485,
+       690
+      ],
+      [
+       360,
+       735
+      ],
+      [
+       330,
+       770
+      ],
+      [
+       485,
+       770
+      ]
+     ]
+    },
+    {
+     "kind": "poly",
+     "ink": "ink",
+     "grain": 0.0,
+     "pts": [
+      [
+       935,
+       690
+      ],
+      [
+       1060,
+       735
+      ],
+      [
+       1090,
+       770
+      ],
+      [
+       935,
+       770
+      ]
+     ]
+    },
+    {
+     "kind": "poly",
+     "ink": "ink",
+     "pts": [
+      [
+       470,
+       610
+      ],
+      [
+       950,
+       610
+      ],
+      [
+       960,
+       700
+      ],
+      [
+       935,
+       870
+      ],
+      [
+       850,
+       1050
+      ],
+      [
+       570,
+       1050
+      ],
+      [
+       485,
+       870
+      ],
+      [
+       460,
+       700
+      ]
+     ],
+     "grain": 1.5
+    },
+    {
+     "kind": "poly",
+     "ink": "ink",
+     "grain": 0.0,
+     "pts": [
+      [
+       570,
+       615
+      ],
+      [
+       605,
+       540
+      ],
+      [
+       645,
+       615
+      ],
+      [
+       685,
+       520
+      ],
+      [
+       735,
+       615
+      ],
+      [
+       775,
+       530
+      ],
+      [
+       815,
+       615
+      ],
+      [
+       845,
+       550
+      ],
+      [
+       870,
+       615
+      ]
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "ink": "ink",
+     "grain": 0.12,
+     "box": [
+      535,
+      985,
+      885,
+      1245
+     ]
+    },
+    {
+     "kind": "circle",
+     "ink": "ink",
+     "grain": 0.0,
+     "c": [
+      638,
+      818
+     ],
+     "r": 58
+    },
+    {
+     "kind": "circle",
+     "ink": "ink",
+     "grain": 0.0,
+     "c": [
+      782,
+      818
+     ],
+     "r": 58
+    },
+    {
+     "kind": "poly",
+     "ink": "paper",
+     "pts": [
+      [
+       578,
+       738
+      ],
+      [
+       698,
+       762
+      ],
+      [
+       694,
+       780
+      ],
+      [
+       576,
+       756
+      ]
+     ]
+    },
+    {
+     "kind": "poly",
+     "ink": "paper",
+     "pts": [
+      [
+       842,
+       738
+      ],
+      [
+       722,
+       762
+      ],
+      [
+       726,
+       780
+      ],
+      [
+       844,
+       756
+      ]
+     ]
+    },
+    {
+     "kind": "circle",
+     "ink": "black",
+     "c": [
+      638,
+      818
+     ],
+     "r": 31
+    },
+    {
+     "kind": "circle",
+     "ink": "black",
+     "c": [
+      782,
+      818
+     ],
+     "r": 31
+    },
+    {
+     "kind": "ellipse",
+     "ink": "paper",
+     "box": [
+      605,
+      1120,
+      665,
+      1155
+     ]
+    },
+    {
+     "kind": "ellipse",
+     "ink": "paper",
+     "box": [
+      755,
+      1120,
+      815,
+      1155
+     ]
+    },
+    {
+     "kind": "line",
+     "ink": "ink",
+     "grain": 0.0,
+     "w": 9,
+     "pts": [
+      [
+       990,
+       262
+      ],
+      [
+       972,
+       240
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "line",
+     "ink": "ink",
+     "grain": 0.0,
+     "w": 9,
+     "pts": [
+      [
+       1024,
+       262
+      ],
+      [
+       1020,
+       236
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.5,
+     "pts": [
+      [
+       873.1,
+       143.5
+      ],
+      [
+       961.5,
+       118.1
+      ],
+      [
+       986.9,
+       206.5
+      ],
+      [
+       898.5,
+       231.9
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       876.7,
+       156.0
+      ],
+      [
+       857.5,
+       161.5
+      ],
+      [
+       861.3,
+       174.9
+      ],
+      [
+       880.5,
+       169.4
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       965.1,
+       130.6
+      ],
+      [
+       984.3,
+       125.1
+      ],
+      [
+       988.2,
+       138.5
+      ],
+      [
+       969.0,
+       144.1
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       883.9,
+       181.0
+      ],
+      [
+       864.6,
+       186.5
+      ],
+      [
+       868.5,
+       199.9
+      ],
+      [
+       887.7,
+       194.4
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       972.3,
+       155.6
+      ],
+      [
+       991.5,
+       150.1
+      ],
+      [
+       995.4,
+       163.5
+      ],
+      [
+       976.1,
+       169.0
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       891.0,
+       205.9
+      ],
+      [
+       871.8,
+       211.5
+      ],
+      [
+       875.7,
+       224.9
+      ],
+      [
+       894.9,
+       219.4
+      ]
+     ],
+     "fixed": true
+    },
+    {
+     "kind": "poly",
+     "ink": "counter",
+     "grain": 0.3,
+     "pts": [
+      [
+       979.5,
+       180.6
+      ],
+      [
+       998.7,
+       175.1
+      ],
+      [
+       1002.5,
+       188.5
+      ],
+      [
+       983.3,
+       194.0
+      ]
+     ],
+     "fixed": true
+    }
+   ],
+   "transform": {
+    "rotate": 6,
+    "scale": 1.18,
+    "about": [
+     520,
+     1000
+    ],
+    "move": [
+     -8,
+     -75
+    ]
+   }
+  }
+ ],
  "html": "poster.html",
  "facts": [
   {
@@ -82,15 +651,16 @@
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": true,
+  "claim": "AI money got scared. Sensex jumped 1,502.",
   "tension": "scared",
-  "focal": "a giant green bull charging out of the frame, flicking a red chip away",
+  "focal": "a giant green riso bull's head, horn flicking a red AI chip off the frame",
   "oneThing": "AI money ran scared and landed in Indian stocks: Sensex +1,502",
   "gap": "Why would money scared of AI push the Sensex up 1,502 points?",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
+  "typePx": 124,
+  "contrast": 13.77,
+  "score": 5,
   "style": "riso poster-biennale cut-out (replicate: visual language)",
-  "anchor": ""
+  "anchor": "",
+  "heroShare": 26
  }
 }
