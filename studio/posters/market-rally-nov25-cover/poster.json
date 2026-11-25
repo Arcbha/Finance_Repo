@@ -1,0 +1,96 @@
+{
+ "title": "AI money got scared. Sensex jumped 1,502.",
+ "story": "market-rally-nov25",
+ "mode": "replicate",
+ "for": "carousel-cover",
+ "carousel": "market-rally-nov25",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/market-rally-nov25-cover/reference.png"
+ ],
+ "referenceImage": "reference.png",
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Riso bull tossing the chip",
+   "chosen": true,
+   "lead": "riso-cutout (new recipe: flat geometric polygons, one ink, speckle grain by a density field, misregistration)",
+   "ground": "pale unprinted paper, a cool green-grey cast like the reference's sage stock; the bull in the carousel's emerald riso ink; one small counter-ink spark only on the falling chip",
+   "display": "Switzer 400 (Helvetica-class neo-grotesque, regular, tight leading, sentence case)",
+   "focal": "a giant geometric cut-out bull's head charging up and out of the right frame edge, one horn flicking a small chip off the frame",
+   "newMove": "riso-cutout-creature (flat polygon animal printed as single-ink riso: solid fills, speckle grain, black-dot eye)",
+   "why": "A bull is the market symbol every stranger names in one second; the charge is Wednesday's +1,502; the chip flicked away is the AI money that ran here (the lens), which leaves the gap: why did scared AI money lift Indian banks?"
+  },
+  {
+   "id": "B",
+   "name": "Dawn rooster crow",
+   "chosen": false,
+   "lead": "riso-cutout",
+   "ground": "pale paper at first light",
+   "display": "Switzer 400",
+   "focal": "a geometric rooster mid-crow, beak open to a rising sun",
+   "newMove": "riso-cutout-creature",
+   "why": "Market wakes after Monday's fall and Tuesday's holiday. Rejected: the rooster IS the reference's character (replicate rule: never carry over its character), and 'woke up' says nothing about why (no gap, no AI lens)."
+  },
+  {
+   "id": "C",
+   "name": "Elephant trunk as the up-line",
+   "chosen": false,
+   "lead": "riso-cutout",
+   "ground": "pale paper, ink elephant, counter-ink chips scattered under its foot",
+   "display": "Host Grotesk 400",
+   "focal": "a geometric Indian elephant head, trunk raised as a rising price line out of the top edge",
+   "newMove": "trunk-as-chart",
+   "why": "India + an up-move in one shape. Rejected: the trunk-as-chart reads as decoration before it reads as a claim; the bull is faster in the 3-second test and the elephant's size crowds the 72 px text margins."
+  }
+ ],
+ "moves": [
+  "riso-cutout-creature",
+  "speckle-grain-density",
+  "black-dot-eye",
+  "scattered-corner-type",
+  "type-overprints-ink",
+  "one-spark-counter-object",
+  "creature-bleeds-two-edges"
+ ],
+ "newMove": "riso-cutout-creature (single-ink geometric cut-out animal, speckle grain by a density field, black-dot eye)",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Switzer 400",
+  "body": "Switzer 400 / Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Sensex 83,938.28, +1,502.29 (+1.82%), close Wed 25 Nov 2026",
+   "cite": "Yahoo Finance ^BSESN (re-fetched 2026-11-25: 83,938.28; prev close 23 Nov 82,435.99) + Business Standard closing report ('settled 1,502.29 points or 1.82 per cent higher at 83,938.28')"
+  },
+  {
+   "text": "Nifty 50 25,819.25, +469.60 (+1.85%), close Wed 25 Nov 2026",
+   "cite": "Yahoo Finance ^NSEI (re-fetched 2026-11-25: 25,819.25; prev 25,349.65) + Business Standard closing report"
+  },
+  {
+   "text": "Mon 23 Nov fall ~2% (Sensex −1.77%, Nifty −1.75%); Tue 24 Nov holiday (Guru Nanak Jayanti)",
+   "cite": "NSE ind_close_all 23 Nov + Yahoo; NSE no 24 Nov file + Angel One/Kotak Neo holiday lists"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": true,
+  "tension": "scared",
+  "focal": "a giant green bull charging out of the frame, flicking a red chip away",
+  "oneThing": "AI money ran scared and landed in Indian stocks: Sensex +1,502",
+  "gap": "Why would money scared of AI push the Sensex up 1,502 points?",
+  "typePx": 0,
+  "contrast": 0,
+  "score": 0,
+  "style": "riso poster-biennale cut-out (replicate: visual language)",
+  "anchor": ""
+ }
+}

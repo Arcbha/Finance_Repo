@@ -921,6 +921,12 @@ def audit(slug, d, spec, slides, theme, meas):
                 if dg < 25 and da < 20:
                     hits.append(f"slide {n} ≈ {who} (ground ΔE {dg:.0f}, accent ΔE {da:.0f})")
         nb = [f"{a[0]}→{b[0]}" for a, b in zip(pals, pals[1:]) if delta_e(a[1]["ground"], b[1]["ground"]) < 25]
+        # editor override (quoted verbatim in carousel.json): a white/paper run asked for by the editor may keep one light
+        # ground family; the swipe must then change medium + scale (Look rotation still applies), and the repeat-vs-history rule stands
+        if nb and (spec.get("editorOverrides") or {}).get("lightGrounds"):
+            light = all(delta_e(pl["ground"], "#FFFFFF") < 25 for _, pl in pals)
+            if light:
+                nb = []
         check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
               "no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)")
     # font rotation: the headline face rests 6 posts and must not be in the last 5 reels' shots; the body is the editor's fixed voice
