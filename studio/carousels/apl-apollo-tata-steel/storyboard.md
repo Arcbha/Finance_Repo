@@ -1,24 +1,22 @@
-# APL Apollo × Tata Steel: carousel storyboard (DRAFT v3, 6 slides)
+# APL Apollo × Tata Steel: carousel storyboard (FINAL v4, 5 slides)
 
-**Format:** Instagram carousel · 4:5 (1080×1350) · 6 slides · silent-first.
+**Format:** Instagram carousel · 4:5 (1080×1350) · 5 slides · silent-first.
 **Status:** slot plan + copy. Cover = poster-artist in replicate mode on the editor's reference (`studio/editor-assets/apl-apollo-tata-steel/cover-ref.png`).
 **Slides 2–7 (editor 2026-11-25):** follow on from the cover: its type style and font, and glass bento boxes (slight background blur) as a visual inventory item, not on every slide (`bento-ref.png`). Price cutoff: Wednesday 25 Nov, 12 PM IST (₹1,478).
 **Colour:** not chosen yet. The colorist runs `choose studio/carousels/apl-apollo-tata-steel` once the editor's poster is in, so the
 carousel's palette is in step with the cover (iron gate: no hex in this file).
 Facts: `notes.md` (storyteller, two sources each). Words: `script.md` (Nvidia v7/v8 voice). Rulebook: `## Structure` in notes.md.
 
-## Slot plan (VISUAL-MATRIX §4)
+## Slot plan (v4, editor 2026-11-25: meme removed, slide 2 white, ladder explains the holder's loss, last slide = existing shareholders + follow CTA)
 | # | Rulebook | Slot · look | Source | One-line idea |
 |---|---|---|---|---|
-| 1 | HOOK | signature · poster-artist (replicate of cover-ref) | `editor-ref:cover-ref.png` | Hand drawing a glowing arrow that rises then plunges; claim: ₹2,100 vs ₹1,478. Still frame. |
-| 2 | LOCK-IN (densest) | data · `arrow-trail-chart` · bento ×2 | `data:light-trail` | The cover's glowing arrow becomes the price line (`prices.json` 24 Aug → Wed 12 PM ₹1,478): it climbs to the 16 Nov high, then plunges; a faint ₹2,100 rail above. Under it, two glass bento cards like the bento ref: a dark gold-tint card "Monday close −21.3%" and a frosted card "Wednesday, 15% lower circuit". |
-| 3 | BODY 1 → REHOOK 1 | explainer · `glass-briefing-bento` | `film-style:briefing-board` (learned, re-made in glass) | The briefing board as a bento grid on a blurred red-gold ground: one wide hero card ₹28,000 crore (tubes · colour-coated), a tall card "24.8× a year's operating profit, Axis Capital", two small cards "Debt first" → "New shares later", a thin light string joining them into "each share's profit ↓". One lesson, one look. |
-| 4 | BODY 2 + CLOSING | **WILD** · `price-ladder-conveyor` | `editor-ref:ig-DYSR3Q_oWuy` × steel pipes | Lit steel pipes on a conveyor stop by price: promoter ₹2,100 rolls off the belt (out) · Nuvama ₹1,459 · Axis ₹1,420 · ICICI ₹1,345; one pipe tagged "you" stays on the belt. Red-gold rim light, no glass. |
-| 5 | MEME + CTA | meme · `jethalal-shock` | `meme:jethalal-shock` | Jethalal's four panels, Anton caps bar; the CTA pill at its foot (`cta`). |
-| 6 | CLOSING (receipt) | data · `glass-receipt-bento` · end card | `data:ledger` | The deal in five small glass tiles (deal · promoter · open offer · Wed noon price · brokers) over the cover's red-gold glow, brand + Follow. `receipt: true`. |
+| 1 | HOOK | signature · poster-artist (replicate of cover-ref) | `editor-ref:cover-ref.png` | Hand drawing a glowing arrow that rises then plunges; claim ₹2,100 vs ₹1,478. Still. |
+| 2 | LOCK-IN | data · `arrow-trail-chart` on WHITE · 2 light glass cards | `data:light-trail` | The price line (orange → crimson trail) to Wed 12 PM, ₹2,100 rail; warm and frosted cards: 15% lower circuit · ₹1 lakh → ₹69,700. |
+| 3 | BODY 1 → REHOOK 1 | explainer · `glass-briefing-bento` | `film-style:briefing-board` | ₹28,000 crore bill · 24.8× · debt first, then new shares · each share earns less. |
+| 4 | BODY 2 | **WILD** · `steel-pipe-price-ladder` | `claude:SteelPipeLadder × editor-ref:ig-DYSR3Q_oWuy` | Gold rung ₹2,301 open offer (26% only) · promoter steps off at ₹2,100 · "You" stand on the ₹1,478 market rung · red bracket = the ₹823 gap · brokers ₹1,345–₹1,459 below. |
+| 5 | CLOSING + CTA (receipt) | data · `glass-receipt-bento` · end card | `data:ledger` | "The promoter is out, but existing shareholders are still in." · 4 glass tiles · gold CTA tile "Follow Rupee Mechanics for such foresights in advance." |
 
-**Visual inventory (editor 2026-11-25):** glass bento (frosted cards, slight background blur, thin light rim, white sans type) on slides
-2, 3 and 6 only, "don't over do": slide 4 is the 3D wild, 5 the meme. Type: the cover's headline face and treatment
+**Visual inventory (editor 2026-11-25):** glass bento (frosted cards, slight background blur, thin light rim) on slides 2, 3 and 5, "don't over do": slide 4 is the 3D wild ladder. Type: the cover's headline face and treatment
 (sentence case, one bold phrase) carries through every heading; body in the bento ref's clean sans. Every colour from color.json.
 
 **Why these picks:** briefing-board is the top film-style suggestion for a deal story (options on one wall, A vs B) and carries
@@ -39,15 +37,8 @@ Neighbours change ground and medium on every swipe.
 - Focal point · claim type ≥ 120 px · contrast ≥ 7 · text ≥ 72 px from left/right edges: checked on the poster when it arrives
 - 3-second test: scored on the poster (must be 5/5)
 
-## Slide copy (script.md v3; editor 2026-11-25 "maybe 5 after poster": the money-flow slide is cut)
-| # | Words on the slide |
-|---|---|
-| 1 | Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) |
-| 2 | On Monday, each APL Apollo share **fell 21%**. Wednesday, each share hit a 15% lower circuit. ₹1 lakh from Friday was ₹69,700 by Wednesday noon. |
-| 3 | The market didn't hate the steel. It hated the bill: **₹28,000 crore**, 24.8 times a year's operating profit, says Axis Capital. How APL pays: debt first, then new shares. Each share earns less. So who walks away happy? |
-| 4 | Tata Steel pays the promoter **₹2,100**. The open offer pays more, ₹2,301, but takes only 26% of APL. The rest stays with holders like you. The promoter is out, but you're still in. (tags: Nuvama ₹1,459 · Axis ₹1,420 · ICICI ₹1,345) |
-| 5 | WHEN TATA STEEL PAYS ₹2,100 A SHARE AND YOUR APL APOLLO STILL FALLS 21% · CTA: Follow Rupee Mechanics, and read the next deal before the crowd does. |
-| 6 | The promoter is out, but you're still in. Tata Steel's tube units go to APL Apollo for ₹28,000 crore. The promoter's 26.38% stake goes to Tata Steel at ₹2,100 a share. The open offer buys up to 26% of APL at ₹2,301.40 a share. At noon on Wednesday, APL Apollo traded at ₹1,478 on NSE. Brokers value each share at ₹1,345 to ₹1,459. |
+## Slide copy
+See `script.md` v4 → `## Slides` (the on-screen words, slide by slide).
 
 ## Caption (draft)
 Tata Steel is paying APL Apollo's promoter ₹2,100 a share. At noon on Wednesday, the market price was ₹1,478.

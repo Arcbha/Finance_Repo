@@ -3,14 +3,14 @@
  "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
  "theme": "noir",
  "facts": "studio/carousels/apl-apollo-tata-steel/notes.md (two sources each) · prices: studio/carousels/apl-apollo-tata-steel/prices.json (NSE + Yahoo closes 24 Aug–23 Nov; Wed 25 Nov 12 PM cutoff)",
- "status": "v1 (editor 2026-11-25): poster cover (replicate of cover-ref, arrow up then down) + 5: lock-in chart · bill bento · price ladder (wild) · meme + CTA · receipt",
+ "status": "v2 (editor 2026-11-25): meme removed · slide 2 on white · the ladder shows the holder's loss vs the open offer · last slide: existing shareholders + 'Follow Rupee Mechanics for such foresights in advance'",
  "structure": {
   "HOOK": 1,
   "LOCK-IN": 2,
   "BODY 1": 3,
   "REHOOK 1": 3,
   "BODY 2": 4,
-  "CLOSING": 4,
+  "CLOSING": 5,
   "CTA": 5
  },
  "fonts": {
@@ -56,9 +56,10 @@
    ],
    "cite": "notes.md: Mon 23 Nov close ₹1,670 (−21.3% vs ₹2,121.60, NSE + Yahoo) · Wed 15% lower circuit ₹1,419.50 · Wed 12 PM ₹1,478 → ₹69,700",
    "palette": {
-    "ground": "#0B0204",
-    "accent": "#EBD083"
-   }
+    "ground": "#FFF8F4",
+    "accent": "#7E000B"
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -99,35 +100,21 @@
    "y": 0.5,
    "copy": [
     "Who gets which price",
-    "Tata Steel pays the promoter ₹2,100.",
-    "The open offer pays more, but takes only 26% of APL.",
-    "The rest stays with holders like you.",
-    "The promoter is out, but you're still in.",
+    "The open offer pays ₹2,301 for 26% of APL.",
+    "Tata Steel pays the promoter ₹2,100 for its whole stake.",
+    "The rest of your shares stay near the market price, ₹1,478.",
+    "That's ₹823 a share below the offer.",
     "₹2,301 open offer",
     "Promoter: out",
-    "₹1,459 Nuvama",
-    "₹1,420 Axis Capital",
-    "₹1,345 ICICI",
+    "₹1,478 market, Wed 12 PM",
+    "₹1,345–₹1,459 brokers' value",
     "You"
    ],
-   "cite": "notes.md: promoter 26.38% at ₹2,100 · open offer 26% at ₹2,301.40 · Nuvama fair value ₹1,459 · Axis ₹1,420 · ICICI Securities ₹1,345 (two sources each)",
+   "cite": "notes.md: open offer 26% at ₹2,301.40 · promoter 26.38% at ₹2,100 · Wed 12 PM ₹1,478 (NSE + BSE) · gap ₹2,301.40 − ₹1,478 = ₹823 · brokers ₹1,345 (ICICI Securities), ₹1,420 (Axis Capital), ₹1,459 (Nuvama)",
    "palette": {
     "ground": "#140706",
     "accent": "#F2C98A"
    }
-  },
-  {
-   "type": "meme",
-   "look": "meme",
-   "slot": "meme",
-   "component": "CTA",
-   "source": "meme:jethalal-shock",
-   "format": "jethalal-shock",
-   "captions": {
-    "bar": "When Tata Steel pays ₹2,100 a share and your APL Apollo still falls 21%"
-   },
-   "cta": "Follow Rupee Mechanics, and read the next deal before the crowd does.",
-   "under": "Follow Rupee Mechanics, and read the next deal before the crowd does."
   },
   {
    "type": "end",
@@ -136,8 +123,8 @@
    "component": "CLOSING",
    "source": "data:ledger",
    "receipt": true,
-   "line": "The promoter is out, but you're still in.",
-   "cta": "Follow Rupee Mechanics",
+   "line": "The promoter is out, but existing shareholders are still in.",
+   "cta": "Follow Rupee Mechanics for such foresights in advance.",
    "clip": {
     "src": "studio/carousels/apl-apollo-tata-steel/build/slide-6.mp4",
     "from": 0,
@@ -145,13 +132,12 @@
     "y": 0.5
    },
    "copy": [
-    "The promoter is out, but you're still in.",
-    "Tata Steel's tube units go to APL Apollo for ₹28,000 crore.",
-    "The promoter's 26.38% stake goes to Tata Steel at ₹2,100 a share.",
-    "The open offer buys up to 26% of APL at ₹2,301.40 a share.",
-    "At noon on Wednesday, APL Apollo traded at ₹1,478 on NSE.",
-    "Brokers value each share at ₹1,345 to ₹1,459.",
-    "Follow Rupee Mechanics"
+    "The promoter is out, but existing shareholders are still in.",
+    "Tube units go to APL Apollo for ₹28,000 crore.",
+    "The promoter sells 26.38% of APL at ₹2,100 a share.",
+    "The open offer buys 26% of APL at ₹2,301.40 a share.",
+    "At noon on Wednesday, APL Apollo traded at ₹1,478.",
+    "Follow Rupee Mechanics for such foresights in advance."
    ],
    "palette": {
     "ground": "#A10007",
@@ -159,7 +145,7 @@
    }
   }
  ],
- "caption": "Tata Steel is paying APL Apollo's promoter ₹2,100 a share. At noon on Wednesday, the market price was ₹1,478.\n\nSwipe to see the ₹28,000 crore bill, and who is left holding the rest.\n\nThe promoter is out. You're still in.\n\nPrices from NSE and Yahoo Finance, deal terms from exchange filings. Not investment advice. We explain; you decide.",
+ "caption": "Tata Steel is paying APL Apollo's promoter ₹2,100 a share. Its open offer pays ₹2,301, but only for 26% of the company. At noon on Wednesday, the market price was ₹1,478.\n\nSwipe to see the ₹28,000 crore bill, and why existing shareholders are ₹823 a share below the offer on the rest.\n\nThe promoter is out. Existing shareholders are still in.\n\nFollow Rupee Mechanics for such foresights in advance.\n\nPrices from NSE and Yahoo Finance, deal terms from exchange filings. Not investment advice. We explain; you decide.",
  "acronyms": [
   "APL",
   "PM"
@@ -170,5 +156,9 @@
   "gain_db": -2,
   "lufs": -14,
   "_note": "CC0, composed in code (engine/synthwave.py); tension cue runs across the four video slides"
+ },
+ "editorOverrides": {
+  "noMeme": "Remove the meme (editor 2026-11-25)",
+  "ctaOnLast": "Have the last slide as Follow Rupee mechanics for such foresights in advance (editor 2026-11-25)"
  }
 }

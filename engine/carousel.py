@@ -1029,8 +1029,11 @@ def audit(slug, d, spec, slides, theme, meas):
               "studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once")
     fw = []
     if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
+    ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
     if len(slides) >= 4 and slides[-1]["type"] == "end":
-        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
+        if ovr.get("ctaOnLast"):
+            if not slides[-1].get("cta"): fw.append("editorOverrides.ctaOnLast: the last slide carries no `cta`")
+        elif not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
@@ -1045,7 +1048,8 @@ def audit(slug, d, spec, slides, theme, meas):
     if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
     if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
     if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
-    if cnt("meme") != 1: probs.append(f"{cnt('meme')} meme (want 1)")
+    want_meme = 0 if (spec.get("editorOverrides") or {}).get("noMeme") else 1
+    if cnt("meme") != want_meme: probs.append(f"{cnt('meme')} meme (want {want_meme}{', editorOverrides.noMeme' if not want_meme else ''})")
     if cnt("data") < 1: probs.append("no data slide")
     wild_teaches = any(x == "wild" and str(slides[i].get("component", "")).startswith("BODY") for i, x in enumerate(slots))
     if not (0 if wild_teaches else 1) <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2, or a wild slide that carries a BODY)")
