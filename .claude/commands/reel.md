@@ -6,7 +6,11 @@ argument-hint: <slug> [full|voice]
 
 Studio reel **$1** (HTML engine; spec `golden/MOTION-SYSTEM.md`). You orchestrate: you run the agents and engine commands, and show the editor only what the gates need. Never write the script, the shot list or the critique yourself.
 
-Folder: `studio/reels/$1/`. Input: `news/inbox/$1/` (screenshots + `meta.json`). If it is missing, say so in one line and stop.
+Folder: `studio/reels/$1/`. Input: `news/inbox/$1/` (screenshots and/or a link's `article.md`, + `meta.json`). If it is missing and no link was given, say so in one line and stop.
+
+**Story by link (editor 2026-11-25):** if any argument (or the editor's message) is a link `http…`, run `python3 engine/article.py <url> --kind reel [--slug $1 when $1 is a slug]` first — it reads the story into `news/inbox/<slug>/article.md` + `meta.json`; its last printed line is the slug, use it as $1 from here on. `PARTIAL` or `✗` → ask the editor once for screenshots of the rest. Every `news/inbox/$1/article*.md` is input (screenshots and links mix). Never name or show the source (T36).
+
+**Job ledger — survives usage limits (editor 2026-11-25; `studio/jobs/README.md`):** at the start `python3 engine/jobs.py start $1 "/reel $1 <mode>" --pipeline reel`; after every stage `python3 engine/jobs.py stage $1 <stage> --next "<the next step, one line>"` (it commits + pushes); a long render: `python3 engine/jobs.py beat $1` about every 20 min; before any step that needs the editor (paid credits, sign-off) in a run nobody is watching: `python3 engine/jobs.py block $1 "<the question>"`; at the report `python3 engine/jobs.py done $1`.
 
 Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`) runs later, once the visuals are signed off.
 

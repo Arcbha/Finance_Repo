@@ -10,6 +10,8 @@
 
 ## Start here (every new chat)
 
+**Links and auto-resume** (editor, 2026-11-25): a news link in the chat or RM Inbox is the story (`engine/article.py`); every long run checkpoints to `studio/jobs/` and `/resume` (automatic via the RM auto-resume scheduled task / `npm run autoresume`) continues it after a usage limit. If the SessionStart hook lists an open job, offer `/resume` first. Spec: `studio/jobs/README.md`.
+
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
 **Scripts:** every script (reel or carousel) follows the golden rulebook `studio/SCRIPT-RULEBOOK.md` (editor, 2026-11-17). **Visuals:** every carousel/reel is slot-planned by the golden visual matrix `studio/VISUAL-MATRIX.md` (one signature, one wild, one meme, data, explainers). **Covers:** every carousel cover and framework passes `studio/COVER-PLAYBOOK.md` (claim + tension word + one focal point + huge type + contrast, 3-second test 5/5; CTA second-last, receipt last), checked in the storyboard and at every render (editor, 2026-11-18).

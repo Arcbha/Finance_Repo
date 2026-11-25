@@ -27,7 +27,10 @@
     "motion:setup": "cd .claude/skills/reanimate/scripts && bun install --silent",
     "motion": "python3 engine/motion_check.py",
     "skills:remotion": "bash scripts/fetch-skills.sh",
-    "studio:media-setup": "pip install -r requirements-media.txt"
+    "studio:media-setup": "pip install -r requirements-media.txt",
+    "autoresume": "node scripts/autoresume.mjs",
+    "article": "python3 engine/article.py",
+    "jobs": "python3 engine/jobs.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

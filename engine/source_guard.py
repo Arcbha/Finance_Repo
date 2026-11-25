@@ -6,6 +6,7 @@ The source comes from news/inbox/<slug>/meta.json "source", e.g. "Mint (livemint
 Forbidden in the voice, the subtitles, on-screen text and props: the publication ("Mint", "Mint's"), its domain and
 site name ("livemint.com", "livemint"), and the byline ("Asit Manohar"). Forbidden on screen: any asset fetched from
 the source's site (assets/sources.json source_url / page_url / origin on that domain) — headline crops, mastheads.
+Short forms ("ET", "Livemint") come from meta.json "source_aliases" (engine/article.py writes them when it reads a link).
 Facts are still sourced in notes.md; the source just never appears in the reel.
 
     python3 engine/source_guard.py <slug>      → lists every hit (exit 1 if any)
@@ -18,8 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def terms(slug):
     meta = ROOT / "news/inbox" / slug / "meta.json"
-    src = json.loads(meta.read_text()).get("source", "") if meta.exists() else ""
-    names, domains = set(), set()
+    m = json.loads(meta.read_text()) if meta.exists() else {}
+    src = m.get("source", "")
+    names, domains = set(m.get("source_aliases", [])), set()         # short names engine/article.py adds ("ET", "Livemint")
     head = re.split(r"[,(—]", src, maxsplit=1)[0].strip()
     head = re.sub(r"\b(app|website|syndicated.*)$", "", head, flags=re.I).strip()
     if head and len(head) <= 40:

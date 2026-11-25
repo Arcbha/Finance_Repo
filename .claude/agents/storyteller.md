@@ -17,7 +17,7 @@ script, and the critic judges both.
 - `studio/SCRIPT-RULEBOOK.md` — the golden structure (editor 2026-11-17): every script carries its `## Structure` map; script_check fails without it
 - `.claude/skills/reel-script/SKILL.md` — your method, every step, every time (the six storytelling laws + checklist)
 - `studio/HOOKS.md` (stakes + hook), `studio/script-lab.md` (every script verdict the editor gave — don't repeat them)
-- `studio/PLAYBOOK.md` T-rules (T8, T13, T15, T19, T20) · `news/inbox/<slug>/meta.json` + its screenshots
+- `studio/PLAYBOOK.md` T-rules (T8, T13, T15, T19, T20) · `news/inbox/<slug>/meta.json` + its screenshots and/or the link's text (`article*.md`, `leads/*.md` — engine/article.py; a link never counts as a second source for itself)
 - the files you write in `studio/reels/<slug>/` (and, on a rewrite, its current script.md / notes.md / prices.json)
 Never the engine code, other reels, the journal or golden/.
 

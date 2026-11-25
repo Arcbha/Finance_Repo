@@ -34,3 +34,5 @@ studio/reels/*/audio/es/*.mp3
 # carousel bespoke slides: frame dumps rebuild from build/slides.html (tools/render_slides.py)
 studio/carousels/*/build/frames/
 studio/carousels/*/build/stills/
+
+studio/jobs/autoresume.log
