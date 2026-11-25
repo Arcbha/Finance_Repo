@@ -3,5 +3,5 @@
  "name": "RM auto-resume",
  "schedule": "hourly at :50 UTC, fresh cloud session running /resume",
  "enabled_when": "a job is open — enable it (update_trigger enabled=true) right after `jobs.py start` in a cloud session; /resume disables it when nothing is open",
- "limits": "fired sessions carry no connectors (no GitHub MCP): they push the job's branch; the next interactive session opens the PR and merges"
+ "limits": "fired sessions carry no connectors (no GitHub MCP): they run jobs.py merge <id>; .github/workflows/automerge.yml merges into main"
 }

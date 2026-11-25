@@ -1,0 +1,18 @@
+{
+  "about": "Recurring runs for engine/schedule.py due. The RM scheduler scheduled task fires 07:45 / 12:45 / 17:45 / 21:45 IST and runs /run-due.",
+  "runs": [
+    {
+      "id": "premarket",
+      "kind": "premarket",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "at": "07:45",
+      "tz": "Asia/Kolkata",
+      "late_after_min": 150,
+      "slug_pattern": "premarket-{date}",
+      "output": "carousel",
+      "stories": [4, 5],
+      "enabled": true
+    }
+  ]
+}

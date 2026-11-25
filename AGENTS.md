@@ -118,6 +118,12 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 - A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it). Never name or show the source; facts still two sources.
 - Every multi-step run is a job: `python3 engine/jobs.py start|stage|beat|block|done` — `stage` commits + pushes, so a usage limit loses at most one stage. `/resume` continues the open job from any branch; the **RM auto-resume** scheduled task (cloud) or `npm run autoresume` (codespace, Claude Code or `--agent opencode`) runs it automatically after the limit resets. Paid credits and editor gates are never passed in a resumed run: `jobs.py block` and stop. Spec: `studio/jobs/README.md`.
 
+## Schedule · artwork shelf · pre-market post (editor, 2026-11-25)
+
+- Artwork saved for a later post (chat or RM Inbox → Artwork): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
+- A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
+- Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox. Unattended runs land with `jobs.py merge` (automerge Action). Spec: `studio/schedule/README.md`.
+
 ## When something new goes wrong
 
 Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.

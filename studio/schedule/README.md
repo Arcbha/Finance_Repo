@@ -1,0 +1,59 @@
+# Schedule — artwork for later posts, posts that run in the future, the pre-market post (editor, 2026-11-25)
+
+> "An interface where I can save an artwork to be used in, for example, tomorrow morning's post. Also a time where Claude
+> will auto-kick the process of creating a story, like at 8 AM: fetch the news items from ET, Mint and Google News, figure
+> out the top 4–5 things before market start which are useful for a trader/investor. Essentially scheduling the backend
+> of a post for a run in the future."
+
+## How it runs
+| What | Where | Tool |
+|---|---|---|
+| Artwork shelf | `studio/artwork/<id>/art.<ext>` + `art.json` (use_on date or `next`, slot, role, note, status) | `engine/schedule.py art add/list/pick/use` |
+| Future runs | `studio/schedule/items/<id>.json` (kind, run_at IST, links, brief, artwork, status) | `engine/schedule.py add/list/due/start/finish` |
+| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST, skips `market-holidays.json` | same |
+| Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint RSS, Google News searches since the last 15:30 close; feeds and weights in `morning.json`) | `engine/morning.py gather` |
+| The clock | **RM scheduler** scheduled task: 07:45 · 12:45 · 17:45 · 21:45 IST → fresh cloud session → `/run-due` | id in `studio/schedule/scheduler.json` |
+| Landing on main | unattended runs call `jobs.py merge <slug>` → `.github/workflows/automerge.yml` merges the branch | RM Inbox previews read main |
+
+- **07:45 IST, market days:** `/premarket` → gather → the storyteller picks 4–5 (global cues, flows, stocks in focus, macro,
+  IPOs; two sources each; no buy/sell calls) → today's saved artwork goes in (cover / WILD / slide) → `/carousel` end to end →
+  preview in RM Inbox → push notification "Pre-market post ready for review", aimed at ≈ 9:00 before the 9:15 open.
+  Starts 07:45 rather than 08:00 so the carousel is ready before the open.
+- **Any other scheduled run** starts at the first scheduler slot after its time (≤ 5 h late at most; 12:45/17:45/21:45 IST).
+  Scheduled from the chat, it also gets its own one-shot scheduled task at the exact minute.
+- Nothing is ever posted to Instagram by itself, and no credits are spent: voice, paid SFX and editor sign-offs stop the
+  run with a question (`jobs.py block`) and a push notification. Usage limit mid-run → RM auto-resume continues it.
+
+## From the chat
+- "Save this for tomorrow's morning post as the cover: <note>" + the image → `python3 engine/schedule.py art add <file> --use-on <date> --slot premarket --for cover --note "…"` (`--use-on next` = whichever morning post comes next).
+- "Carousel on <link> at 6 pm tomorrow" → `python3 engine/schedule.py add carousel --at "<date> 18:00" --link <url> [--brief "…"] [--art <id>]`, then a one-shot scheduled task at that minute that runs `/run-due`.
+- `/premarket [date]` runs the morning post now; `/run-due` runs whatever is due.
+
+## What RM Inbox needs (rm-inbox repo — files it commits to Arcbha/Finance_Repo `main`)
+RM Inbox already writes news items and reference uploads; three additions make all of the above tappable from the phone.
+
+**1 · News by link** (already works): the news form's link → `news/inbox/<slug>/meta.json`
+`{"story", "url", "kind": "reel|carousel|poster", "notes", "images": [], "added"}` — or `news/queue/<stem>.json` =
+`{"url", "slug"?, "kind"?, "note"?}`. The **news** Action reads it within a minute; a failure appears as `read_error` in
+meta.json (show it, offer screenshot upload).
+
+**2 · Artwork tab** — upload one picture (keep the original file; any image, a short video or PDF) and fill:
+| Field | Values → JSON |
+|---|---|
+| Use for | Next morning post → `"use_on": "next"` · A date (picker) → `"YYYY-MM-DD"` · Just keep it → `null` |
+| Slot | Pre-market post → `"premarket"` · Any post → `"any"` |
+| Use as | Cover → `"cover"` · WILD slide → `"wild"` · A slide → `"slide"` · Claude decides → `"any"` |
+| Title, Note | free text (the note is the brief: "make the bull the cover, keep the red") |
+
+Commit both in one commit: `studio/artwork/queue/<stem>.<ext>` (the bytes) and `studio/artwork/queue/<stem>.json` =
+`{"file": "<stem>.<ext>", "use_on", "slot", "for", "title", "note", "added": "<ISO>"}`; `<stem>` = `upload-<unix ms>`.
+Shelf view: every `studio/artwork/*/art.json` (thumbnail `studio/artwork/<id>/<file>`, status saved / used, `used_by`).
+Errors: `studio/artwork/queue/<stem>.error.txt` (Retry = delete it; Remove = delete the stem's files).
+
+**3 · Schedule tab** — fields: Kind (Carousel · Poster · Reel visuals · Custom), Run at (date + time, IST), Story link(s)
+(first = the story, more = second sources), Brief, Artwork (multi-pick from the shelf, by id), Slug (optional).
+Commit `studio/schedule/queue/<stem>.json` =
+`{"kind", "run_at": "YYYY-MM-DD HH:MM", "tz": "Asia/Kolkata", "links": [], "brief", "artwork": [ids], "slug"}`.
+Upcoming view: `studio/schedule/items/*.json` (status pending / started / done / failed / cancelled; Cancel = set
+`"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Morning switch: `recurring.json` → `runs[id=premarket].enabled`.
+Changing the morning time there also needs the RM scheduler task moved (ask Claude) — the clock fires at 07:45 / 12:45 / 17:45 / 21:45 IST.

@@ -1,0 +1,17 @@
+---
+description: Pre-market post — gathers ET, Mint and Google News since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). Runs itself at 07:45 IST on market days via /run-due.
+argument-hint: "[YYYY-MM-DD] [notes]"
+---
+Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.
+
+0. **Job:** `python3 engine/jobs.py start premarket-<date> "/premarket <date>" --pipeline carousel --next "gather"`. A market holiday (`studio/schedule/market-holidays.json`, or NSE's holiday page says so) → `jobs.py done`, one line, stop.
+1. **Gather:** `python3 engine/morning.py gather --date <date>` → `news/morning/<date>/candidates.md`. Feed errors are fine if ≥ 3 feeds answered; otherwise say which and stop.
+2. **Pick 4–5 (storyteller agent):** "Pre-market picks for <date> from news/morning/<date>/candidates.json — no script yet." Rules for the pick:
+   - Useful before 9:15 for a trader or investor: overnight global cues (US close, Asian open, GIFT Nifty), flows (FII/DII), stocks in focus (results, deals, block deals, orders, regulatory action), macro/policy (RBI, Fed, inflation data, crude, rupee), IPOs/listings today. Prefer what moves prices TODAY; drop opinion, explainers, "should you buy".
+   - Each pick: one line what happened, one line why it matters at the open (the stock/sector/index it touches), two sources (read with `python3 engine/article.py <url> --slug premarket-<date>` for the first, the second outlet's link from the cluster or a fresh search; Google News links are redirects — find the outlet's own page). Prices from NSE + Yahoo as always. No buy/sell calls (SEBI).
+   - Writes `news/inbox/premarket-<date>/meta.json` (`"kind": "carousel"`, story = "Pre-market, <date>: …", the picks, `leads`) and `article.md` (the picks with figures and sources). Never names an outlet on screen (T36).
+   - Checkpoint: `jobs.py stage premarket-<date> picks --next "artwork + carousel"`.
+3. **Artwork saved for today:** `python3 engine/schedule.py art pick <date> --slot premarket`. For each: `python3 engine/schedule.py art use <id> premarket-<date>` (→ `studio/editor-assets/premarket-<date>/`). `for: cover` → the poster-artist builds the cover from it (editor-supplied art, its note is the brief); `wild` → the WILD slide; `slide`/`any` → the director places it where it fits. None → the normal cover/wild flow.
+4. **Carousel:** run `/carousel premarket-<date>` (`.claude/commands/carousel.md`) end to end — colorist, slot plan, cover, slides, render, audit, RM Inbox preview — with one slide per pick plus the usual cover, CTA, follow and receipt slides. Keep the run tight: it should be ready before 9:00 IST.
+5. **Land it:** `python3 engine/jobs.py done premarket-<date>`; interactive session → PR + merge; scheduled run → `python3 engine/jobs.py merge premarket-<date>` (the automerge Action puts it on main so RM Inbox shows it). Push notification (one line): "Pre-market post ready for review: <n> stories — <3-word gist each>". It is never posted to Instagram by itself; the editor shares it from RM Inbox.
+6. Anything that needs the editor (paid voice, an unclear pick, colour without color.json) → `jobs.py block premarket-<date> "<question>"`, notify, stop.
