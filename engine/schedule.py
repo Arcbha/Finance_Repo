@@ -38,7 +38,7 @@ ITEMS, RUNS = SCH / "items", SCH / "runs"
 IST = ZoneInfo("Asia/Kolkata")
 KINDS = ["carousel", "poster", "reel", "premarket", "custom"]
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
-IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".avif", ".tif", ".tiff", ".mp4", ".mov", ".webm", ".pdf"}
+IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".heif", ".avif", ".tif", ".tiff", ".psd", ".mp4", ".m4v", ".mov", ".webm", ".pdf"}
 
 
 def now_ist():

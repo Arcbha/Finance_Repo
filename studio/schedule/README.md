@@ -29,8 +29,8 @@
 - "Carousel on <link> at 6 pm tomorrow" → `python3 engine/schedule.py add carousel --at "<date> 18:00" --link <url> [--brief "…"] [--art <id>]`, then a one-shot scheduled task at that minute that runs `/run-due`.
 - `/premarket [date]` runs the morning post now; `/run-due` runs whatever is due.
 
-## What RM Inbox needs (rm-inbox repo — files it commits to Arcbha/Finance_Repo `main`)
-RM Inbox already writes news items and reference uploads; three additions make all of the above tappable from the phone.
+## RM Inbox (rm-inbox repo — files it commits to Arcbha/Finance_Repo `main`)
+Built 2026-11-25: News takes a link alone; the **Plan** tab has the pre-market switch, Save artwork, Schedule a post, Coming up and the Artwork shelf. The contract below is what the page writes — change it here first, then `app.js` in rm-inbox, in one session with both repos attached.
 
 **1 · News by link** (already works): the news form's link → `news/inbox/<slug>/meta.json`
 `{"story", "url", "kind": "reel|carousel|poster", "notes", "images": [], "added"}` — or `news/queue/<stem>.json` =
