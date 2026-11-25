@@ -1,0 +1,136 @@
+{
+ "slug": "carousel:market-rally-nov25",
+ "date": "2026-11-25",
+ "story": [
+  "macro",
+  "commodity",
+  "results",
+  "price-move",
+  "trade-geo",
+  "concept"
+ ],
+ "sector": [
+  "markets",
+  "banking",
+  "tech",
+  "semis",
+  "energy",
+  "consumer"
+ ],
+ "section": null,
+ "top": [
+  {
+   "style": "map-explainer",
+   "score": 16.25,
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/macro/trade-geo",
+    "sector energy"
+   ],
+   "idea": "globe down to a strait or port — oil, shipping, sanctions",
+   "needs": [
+    "three.js 3D"
+   ],
+   "tone": "dark",
+   "story_hits": 3
+  },
+  {
+   "style": "satellite-briefing",
+   "score": 16.25,
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "sections": [
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story commodity/macro/trade-geo",
+    "sector energy"
+   ],
+   "idea": "satellite follows the map to the real site — mines, refineries, crops, ports",
+   "needs": [],
+   "tone": "dark",
+   "story_hits": 3
+  },
+  {
+   "style": "whiteboard",
+   "score": 15.25,
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story concept/macro",
+    "sector banking/tech"
+   ],
+   "idea": "marker draws the mechanism while the voice explains — repo rate, NIM, why a stock moved",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "bauhaus-shapes",
+   "score": 14.25,
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "sections": [
+    "S2",
+    "S3"
+   ],
+   "prior": 3,
+   "why": [
+    "story concept/macro",
+    "sector banking/markets"
+   ],
+   "idea": "shapes do the maths — compounding, doubling, inflation eating returns",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 2
+  },
+  {
+   "style": "flow-field",
+   "score": 14.25,
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "sections": [
+    "S3"
+   ],
+   "prior": 2,
+   "why": [
+    "story commodity/macro/price-move",
+    "sector energy/markets"
+   ],
+   "idea": "thousands of wind lines — FII/DII money flows, capital rushing in or out",
+   "needs": [],
+   "tone": "light",
+   "story_hits": 3
+  }
+ ],
+ "wildcard": {
+  "style": "spreadsheet",
+  "score": 14.25,
+  "name": "Spreadsheet Film",
+  "category": "Screens & Interfaces",
+  "sections": [
+   "S2"
+  ],
+  "prior": 3,
+  "why": [
+   "story concept/results",
+   "sector banking/markets"
+  ],
+  "idea": "the sheet tells the story — unhide a column and the answer flips",
+  "needs": [],
+  "tone": "light",
+  "story_hits": 2
+ },
+ "resting": {}
+}

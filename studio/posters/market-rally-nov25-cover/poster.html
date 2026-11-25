@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E4EEDF}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#E4EEDF;font-family:'Switzer',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;white-space:nowrap;font-family:'Switzer','Helvetica Neue',Arial,sans-serif;font-weight:400;color:#10231A;
+  letter-spacing:0;font-kerning:normal}
+.claim{font-size:124px;line-height:0.98;letter-spacing:-0.02em}
+.small{font-size:46px;line-height:1.04;mix-blend-mode:multiply;text-align:right}
+.chipword{font-size:40px;line-height:1;font-weight:500;transform:rotate(-14deg);transform-origin:center}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/bull.png" alt="">
+  <div class="t claim" id="c1" data-t="headline" style="left:72px">AI money<br>got scared.</div>
+  <div class="t claim" id="c2" data-t="headline" data-hero style="left:72px"
+       data-cite="Sensex +1,502.29 to 83,938.28, Wed 25 Nov 2026 close: Yahoo ^BSESN + Business Standard closing report">Sensex<br>jumped<br>1,502.</div>
+  <div class="t small" id="c3" data-t="figure"
+       data-cite="Sensex +1.82%, Wed 25 Nov 2026 close: Yahoo ^BSESN + Business Standard closing report">25 Nov,<br>+1.82%</div>
+  <div class="t chipword" id="chip" data-t="object" style="left:908px;top:152px">AI</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#c1', 178);
+  PK.capTop('#c2', 896);
+  const c3 = document.querySelector('#c3'); c3.style.right = '72px'; c3.style.top = '900px';
+};
+</script>
+</body></html>

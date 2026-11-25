@@ -1,0 +1,306 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Market rally slides</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Bespoke still slides 2–6, 8, 9 of the market-rally-nov25 carousel (storyboard.md).
+  Every colour comes from color.json (window.C, injected by tools/render_slides.py): iron gate, no hex typed here.
+  Data comes from prices.json (window.P); the Brent % is computed, never typed.
+  House look for this post: warm paper, one emerald riso ink for up-signals, a vermilion spark for what fell,
+  riso speckle on every inked shape (the cover's print language carried onto white).
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0;background:var(--g)}
+  .light{position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 8%,rgba(255,255,255,.75),rgba(255,255,255,0) 60%),radial-gradient(130% 100% at 60% 60%,rgba(0,0,0,0) 55%,rgba(0,0,0,.10) 100%)}
+  .grain{position:absolute;inset:0;opacity:.20;mix-blend-mode:multiply;pointer-events:none}
+  .kicker{position:absolute;left:72px;top:150px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft)}
+  .h{position:absolute;left:72px;font:500 96px/102px 'Zodiak',serif;letter-spacing:0;white-space:nowrap;color:var(--ink)}
+  .hero{position:absolute;left:66px;font:700 160px/.86 'Zodiak',serif;letter-spacing:0;white-space:nowrap}
+  .body{position:absolute;left:72px;width:864px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--soft);text-wrap:balance}
+  .tag{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .fig{font-family:'Zodiak',serif;font-weight:600}
+  .acc{color:var(--accInk)}
+  .re{color:var(--accInk);font-weight:800}
+  svg{position:absolute;left:0;top:0;overflow:visible}
+  .ink{filter:url(#riso)}
+  .shadow{filter:drop-shadow(0 26px 34px rgba(0,0,0,.18)) drop-shadow(0 4px 8px rgba(0,0,0,.10))}
+  /* split-flap board (wild slide) */
+  .board{position:absolute;border-radius:28px;background:var(--ink);box-shadow:0 40px 70px rgba(0,0,0,.30),0 6px 14px rgba(0,0,0,.18)}
+  .row{position:absolute;left:44px;display:flex;gap:40px;align-items:center}
+  .cells{display:flex;gap:5px}
+  .cell{position:relative;width:38px;height:56px;border-radius:6px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;
+        font:500 34px/1 'JetBrains Mono',monospace;color:var(--paper)}
+  .cell::after{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(0,0,0,.55)}
+  .cell.e{background:rgba(255,255,255,.03)}
+  .btag{position:absolute;font:500 28px/1 'JetBrains Mono',monospace;color:var(--paper);opacity:.6}
+  /* receipt */
+  .slip{position:absolute;background:var(--paper);border-radius:6px}
+  .li{position:absolute;left:56px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;display:flex;gap:22px;align-items:center}
+  .tick{width:40px;height:40px;border-radius:50%;background:var(--acc);display:inline-block;position:relative;flex:none}
+  .tick::after{content:"";position:absolute;left:13px;top:7px;width:10px;height:19px;border:solid var(--paper);border-width:0 5px 5px 0;transform:rotate(45deg)}
+  .pill{position:absolute;left:72px;border-radius:999px;background:var(--acc);color:var(--ink);font:700 44px/1 'Satoshi',sans-serif;padding:26px 44px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- riso speckle: ink keeps ~85% coverage, paper shows through in a fine seeded grain -->
+    <filter id="riso" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.2 0 0 0 3.05" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="sp"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="4" result="w"/>
+      <feDisplacementMap in="sp" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="23"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+</svg>
+
+<!-- ============ slide 2 · LOCK-IN · Nifty session bars (data: riso-printed bars) ============ -->
+<section class="slide" id="s2" data-g="base">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Wednesday, 25 Nov · day-end</div>
+  <div class="h" style="top:214px">Monday's fall,</div>
+  <div class="h" style="top:316px">undone in a day.</div>
+  <div class="hero acc" id="s2hero" style="top:428px"></div>
+  <div class="tag" id="s2herotag" style="left:72px;top:578px">Nifty 50, Wednesday's close</div>
+  <svg id="s2bars" width="1080" height="1350"></svg>
+  <div class="body re" style="top:1110px">Five forces did it. The biggest began in America.</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 3 · BODY 1 · Bauhaus waffle of index weights (explainer: bauhaus-shapes) ============ -->
+<section class="slide" id="s3" data-g="ground1">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Reason 1: big banks</div>
+  <div class="h" style="top:214px">One bank pulls</div>
+  <div class="h" style="top:316px">the whole index.</div>
+  <div class="hero acc" style="top:500px;font-size:150px">9.95%</div>
+  <div class="tag" style="left:72px;top:640px;font-size:28px;color:var(--ink)">of the Nifty 50 is HDFC Bank.</div>
+  <svg id="s3legend" width="1080" height="1350"></svg>
+  <svg id="s3waffle" width="1080" height="1350"></svg>
+  <div class="body" style="top:1046px">HDFC Bank's share price rose over <span class="fig">3%</span> today. The heaviest stocks move the Nifty most.</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 4 · WILD · riso split-flap "money departures" board ============ -->
+<section class="slide" id="s4" data-g="base">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Reason 2: AI scare</div>
+  <div class="h" style="top:214px">Money fled</div>
+  <div class="h" style="top:316px">the AI stocks.</div>
+  <div class="board" id="s4board" style="left:72px;top:462px;width:936px;height:560px"></div>
+  <div class="body" style="top:1046px;width:880px">Traders now call India the <span class="acc" style="font-weight:800">anti-AI trade.</span></div>
+  <div class="body re" style="top:1110px">But who carried the money in?</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 5 · BODY 2 · record FII month as riso coin stacks (data: coin stacks) ============ -->
+<section class="slide" id="s5" data-g="cover_pale">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Reason 3: foreign buyers</div>
+  <div class="h" style="top:214px">A record month</div>
+  <div class="h" style="top:316px">of foreign buying.</div>
+  <div class="hero acc" style="top:430px;font-size:128px">₹99,158 crore</div>
+  <div class="tag" style="left:72px;top:556px;color:var(--ink)">Foreign investors bought this, net, by 17 November.</div>
+  <svg id="s5coins" width="1080" height="1350"></svg>
+  <div class="body" style="top:1100px"><span class="fig">$13</span> billion came in over <span class="fig">14</span> straight sessions.</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 6 · BODY 2 · Brent chart, oil + rupee (data: riso ink line on paper) ============ -->
+<section class="slide" id="s6" data-g="base">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Reasons 4 and 5</div>
+  <div class="h" style="top:214px">Oil got</div>
+  <div class="h" style="top:316px">cheaper.</div>
+  <div class="hero acc" id="s6hero" style="top:430px"></div>
+  <div class="tag" style="left:72px;top:578px;color:var(--ink)">Brent crude, per barrel</div>
+  <svg id="s6chart" width="1080" height="1350"></svg>
+  <div class="body" style="top:990px">India imports most of its oil. A smaller bill helps the rupee, which firmed this week.</div>
+  <div class="body re" style="top:1124px">So is this rally safe?</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 8 · CLOSING · receipt (data: printed ledger slip) ============ -->
+<section class="slide" id="s8" data-g="ground1">
+  <div class="bg"></div><div class="light"></div>
+  <div class="kicker">Wednesday, on one page</div>
+  <div class="h" style="top:214px">The AI scare</div>
+  <div class="h" style="top:316px">paid India.</div>
+  <div class="slip shadow" style="left:72px;top:462px;width:936px;height:700px">
+    <div class="tag" style="left:56px;top:40px;color:var(--soft)">Here is how the money moved on Wednesday.</div>
+    <div class="li" style="top:100px"><i class="tick ink"></i>Big banks pulled the Nifty up.</div>
+    <div class="li" style="top:170px"><i class="tick ink"></i>AI stocks fell abroad.</div>
+    <div class="li" style="top:240px"><i class="tick ink"></i>Foreign buyers set a monthly record.</div>
+    <div class="li" style="top:310px"><i class="tick ink"></i>Oil got cheaper.</div>
+    <div class="li" style="top:380px"><i class="tick ink"></i>The rupee firmed.</div>
+    <svg width="936" height="700"><line x1="56" y1="468" x2="880" y2="468" stroke-dasharray="10 10" stroke-width="3" id="s8rule"/></svg>
+    <div class="li" style="top:500px;color:var(--soft);white-space:normal;width:820px;display:block">The catch: Nvidia's share price jumped <span class="fig" style="color:var(--ctr)">31.5%</span> the day Huang came back.</div>
+    <div class="li" style="top:624px;color:var(--accInk);font-weight:800">Now keep one eye on Nvidia.</div>
+  </div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<!-- ============ slide 9 · CTA · the solo follow slide ============ -->
+<section class="slide" id="s9" data-g="tint">
+  <div class="bg"></div><div class="light"></div>
+  <svg id="s9stamp" width="1080" height="1350"></svg>
+  <div class="h" style="top:214px">Spot the risk</div>
+  <div class="h" style="top:316px">before the price</div>
+  <div class="h" style="top:418px">does.</div>
+  <div class="body" style="top:560px;width:760px;color:var(--ink)">Follow Rupee Mechanics for foresights on the stories that matter.</div>
+  <div class="hero" style="top:800px;font-size:132px;color:var(--ink);font-weight:600">Rupee</div>
+  <div class="hero" style="top:914px;font-size:132px;color:var(--ink);font-weight:600">Mechanics</div>
+  <svg class="grain" width="1080" height="1350"><rect width="1080" height="1350" filter="url(#paperGrain)"/></svg>
+</section>
+
+<script>
+const C = window.C, P = window.P;
+const R = document.documentElement.style;
+R.setProperty('--ink', C.type); R.setProperty('--soft', C.type_soft); R.setProperty('--acc', C.accent);
+R.setProperty('--accInk', C.accent_ink); R.setProperty('--ctr', C.counter); R.setProperty('--paper', C.base);
+const G = {base: C.base, ground1: C.ground[1], cover_pale: C.cover_pale, tint: C.tint};
+document.querySelectorAll('.slide').forEach(s => s.style.setProperty('--g', G[s.dataset.g]));
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, tag, a, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+const fmt = (v, d = 2) => v.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pts = k => P.series[k].points;
+const close = (k, d) => pts(k).find(p => p.date === d).close;
+const pct = (a, b) => (b / a - 1) * 100;
+const sgn = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2).replace(/0$/, '') + '%';
+
+// ---- slide 2: four sessions, axis from 25,000 ----
+(() => {
+  const fri = close('NIFTY50', '2026-11-20'), mon = close('NIFTY50', '2026-11-23'), wed = close('NIFTY50', '2026-11-25');
+  document.getElementById('s2hero').textContent = sgn(pct(mon, wed));
+  const s = document.getElementById('s2bars'), base = 25000, top = 26000, y0 = 1040, H = 380;
+  const y = v => y0 - (v - base) / (top - base) * H;
+  const bars = [
+    {d: 'Fri 20 Nov', v: fri, f: C.type_soft},
+    {d: 'Mon 23 Nov', v: mon, f: C.counter},
+    {d: 'Tue 24 Nov', v: null, f: null},
+    {d: 'Wed 25 Nov', v: wed, f: C.accent}];
+  const w = 186, gap = (936 - 4 * w) / 3;
+  bars.forEach((b, i) => {
+    const x = 72 + i * (w + gap);
+    if (b.v == null) {
+      el(s, 'rect', {x: x + 3, y: y0 - 70, width: w - 6, height: 70, fill: 'none', stroke: C.type_soft, 'stroke-width': 3, 'stroke-dasharray': '10 9', rx: 4});
+      el(s, 'text', {x: x, y: y0 - 92, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28, fill: C.type_soft}, 'Holiday');
+    } else {
+      const g = el(s, 'g', {class: 'ink'});
+      el(g, 'rect', {x, y: y(b.v), width: w, height: y0 - y(b.v), fill: b.f, rx: 4});
+      el(s, 'text', {x, y: y(b.v) - 18, 'font-family': 'Zodiak', 'font-weight': 600, 'font-size': 44, fill: i === 3 ? C.accent_ink : C.type}, fmt(b.v));
+    }
+    el(s, 'text', {x, y: y0 + 44, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28, fill: C.type_soft}, b.d);
+  });
+  el(s, 'line', {x1: 72, x2: 1008, y1: y0 + 1.5, y2: y0 + 1.5, stroke: C.type, 'stroke-width': 3});
+})();
+
+// ---- slide 3: 10×10 waffle, one cell ≈ 1% of the Nifty (weights: NSE factsheet, 30 Oct) ----
+(() => {
+  const s = document.getElementById('s3waffle'), L = document.getElementById('s3legend');
+  const n = {hdfc: 10, icici: 9, ril: 7};  // 9.95 · 9.39 · 7.30, rounded to whole cells
+  const cell = 40, gap = 6, X = 1008 - (10 * cell + 9 * gap), Y = 520;
+  const ink = el(s, 'g', {class: 'ink'});
+  for (let i = 0; i < 100; i++) {
+    const c = i % 10, r = Math.floor(i / 10), x = X + c * (cell + gap), y = Y + r * (cell + gap);
+    if (i < n.hdfc) el(ink, 'rect', {x, y, width: cell, height: cell, fill: C.accent});
+    else if (i < n.hdfc + n.icici) el(ink, 'circle', {cx: x + cell / 2, cy: y + cell / 2, r: cell / 2, fill: C.type});
+    else if (i < n.hdfc + n.icici + n.ril) el(ink, 'path', {d: `M${x} ${y + cell}V${y}A${cell} ${cell} 0 0 1 ${x + cell} ${y + cell}Z`, fill: C.type_soft});
+    else el(s, 'rect', {x: x + 1.5, y: y + 1.5, width: cell - 3, height: cell - 3, fill: 'none', stroke: C.type_soft, 'stroke-width': 2, opacity: .55});
+  }
+  const rows = [
+    {shape: 'sq', f: C.accent, t: 'HDFC Bank'},
+    {shape: 'ci', f: C.type, t: 'ICICI 9.39%'},
+    {shape: 'qc', f: C.type_soft, t: 'Reliance 7.30%'},
+    {shape: 'out', f: C.type_soft, t: 'The other 47 stocks'}];
+  const g = el(L, 'g', {class: 'ink'});
+  rows.forEach((r, i) => {
+    const x = 72, y = 730 + i * 62, c = 32;
+    if (r.shape === 'sq') el(g, 'rect', {x, y, width: c, height: c, fill: r.f});
+    if (r.shape === 'ci') el(g, 'circle', {cx: x + c / 2, cy: y + c / 2, r: c / 2, fill: r.f});
+    if (r.shape === 'qc') el(g, 'path', {d: `M${x} ${y + c}V${y}A${c} ${c} 0 0 1 ${x + c} ${y + c}Z`, fill: r.f});
+    if (r.shape === 'out') el(L, 'rect', {x: x + 1.5, y: y + 1.5, width: c - 3, height: c - 3, fill: 'none', stroke: r.f, 'stroke-width': 2});
+    el(L, 'text', {x: x + 50, y: y + 27, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28, fill: C.type}, r.t);
+  });
+  el(L, 'text', {x: X, y: Y + 10 * (cell + gap) + 30, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28, fill: C.type_soft}, 'One square is 1% of the index.');
+})();
+
+// ---- slide 4: departures board ----
+(() => {
+  const b = document.getElementById('s4board');
+  const tag = (t, x, y, st = '') => { const d = document.createElement('div'); d.className = 'btag'; d.style.cssText = `left:${x}px;top:${y}px;${st}`; d.textContent = t; b.appendChild(d); };
+  tag('Money departures · Tue–Wed', 44, 40);
+  tag('From', 44, 96, 'opacity:.45'); tag('Move', 336, 96, 'opacity:.45'); tag('Status', 532, 96, 'opacity:.45');
+  const cells = (txt, n, color) => { const w = document.createElement('div'); w.className = 'cells'; for (let i = 0; i < n; i++) { const c = document.createElement('div'); const ch = txt[i] || ''; c.className = 'cell' + (ch.trim() ? '' : ' e'); c.textContent = ch; if (color) c.style.color = color; w.appendChild(c); } return w; };
+  const rows = [['Nvidia', '−6%', 'Departed'], ['Micron', '−11%', 'Departed'], ['Kospi', '−6%', 'Departed']];
+  rows.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'row'; row.style.top = (146 + i * 80) + 'px';
+    row.append(cells(r[0], 6), cells(r[1], 4, C.counter), cells(r[2], 8)); b.appendChild(row);
+  });
+  const hr = document.createElement('div'); hr.style.cssText = `position:absolute;left:44px;right:44px;top:398px;height:2px;background:${C.base};opacity:.25`; b.appendChild(hr);
+  tag('Arrivals', 44, 424);
+  const row = document.createElement('div'); row.className = 'row'; row.style.top = '470px';
+  row.append(cells('India', 6, C.accent), cells(' big', 4, C.accent), cells('banks ✓', 8, C.accent)); b.appendChild(row);
+})();
+
+// ---- slide 5: coin stacks, old record vs this month ----
+(() => {
+  const s = document.getElementById('s5coins');
+  const cols = [{v: 70896, x: 168, f: C.type_soft, t1: 'Nov 2020', t2: 'old record', lbl: '₹70,896 cr'}, {v: 99158, x: 560, f: C.accent, t1: 'Nov 2026', t2: 'so far', lbl: ''}];
+  const yb = 1010, maxH = 330, step = 24, rx = 150, ry = 34;
+  cols.forEach(c => {
+    const h = c.v / 99158 * maxH, n = Math.round(h / step);
+    const g = el(s, 'g', {class: 'ink'});
+    for (let i = 0; i < n; i++) {
+      const cy = yb - ry - i * step;
+      el(g, 'path', {d: `M${c.x} ${cy}v${step - 4}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${-(step - 4)}`, fill: c.f, opacity: .82});
+      el(g, 'ellipse', {cx: c.x + rx, cy, rx, ry, fill: c.f});
+      el(s, 'ellipse', {cx: c.x + rx, cy, rx: rx - 22, ry: ry - 8, fill: 'none', stroke: C.base, 'stroke-width': 2, opacity: .35});
+    }
+    const topY = yb - ry - (n - 1) * step - ry;
+    if (c.lbl) el(s, 'text', {x: c.x, y: topY - 22, 'font-family': 'Zodiak', 'font-weight': 600, 'font-size': 44, fill: C.type}, c.lbl);
+    el(s, 'text', {x: c.x, y: yb + 42, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28, fill: C.type}, c.t1 + ', ' + c.t2);
+  });
+  el(s, 'line', {x1: 72, x2: 1008, y1: yb + 1.5, y2: yb + 1.5, stroke: C.type, 'stroke-width': 3});
+})();
+
+// ---- slide 6: Brent line, computed % ----
+(() => {
+  const p = pts('BRENT'), a = p[0].close, z = p[p.length - 1].close;
+  { const v = pct(a, z); document.getElementById('s6hero').textContent = (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'; }
+  const s = document.getElementById('s6chart');
+  const X0 = 96, X1 = 984, Y0 = 640, Y1 = 900, lo = 80, hi = 120;
+  const t0 = new Date(p[0].date), t1 = new Date(p[p.length - 1].date);
+  const x = d => X0 + (new Date(d) - t0) / (t1 - t0) * (X1 - X0), y = v => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0);
+  const line = p.map((q, i) => (i ? 'L' : 'M') + x(q.date).toFixed(1) + ' ' + y(q.close).toFixed(1)).join('');
+  const g = el(s, 'g', {class: 'ink'});
+  el(g, 'path', {d: line + `L${X1} ${Y1}L${X0} ${Y1}Z`, fill: C.tint});
+  el(g, 'path', {d: line, fill: 'none', stroke: C.type, 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
+  el(g, 'circle', {cx: x(p[0].date), cy: y(a), r: 12, fill: C.type});
+  el(g, 'circle', {cx: x(p[p.length - 1].date), cy: y(z), r: 14, fill: C.counter});
+  el(s, 'line', {x1: 72, x2: 1008, y1: Y1 + 1.5, y2: Y1 + 1.5, stroke: C.type, 'stroke-width': 3});
+  const T = (t, xx, yy, anchor, f, fam = 'Satoshi', fs = 28) => el(s, 'text', {x: xx, y: yy, 'text-anchor': anchor, 'font-family': fam, 'font-weight': 600, 'font-size': fs, fill: f}, t);
+  T('$' + a.toFixed(2), x(p[0].date) + 26, y(a) + 12, 'start', C.type, 'Zodiak', 44);
+  T('$' + z.toFixed(2), x(p[p.length - 1].date) - 26, y(z) - 26, 'end', C.type, 'Zodiak', 44);
+  T('30 Oct', 72, Y1 + 42, 'start', C.type_soft);
+  T('24 Nov', 1008, Y1 + 42, 'end', C.type_soft);
+})();
+
+// ---- slide 8: dashed rule colour ----
+document.getElementById('s8rule').setAttribute('stroke', C.type_soft);
+
+// ---- slide 9: riso stamp behind the brand ----
+(() => {
+  const s = document.getElementById('s9stamp'), g = el(s, 'g', {class: 'ink'});
+  el(g, 'circle', {cx: 880, cy: 800, r: 100, fill: C.accent});
+  el(g, 'path', {d: 'M836 832 L880 764 L924 832 Z', fill: C.base});
+})();
+
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); }
+function seek() {}
+</script>
+</body></html>

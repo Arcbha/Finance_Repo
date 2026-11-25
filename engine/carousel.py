@@ -282,6 +282,9 @@ def st(v):
     return f'style="{v}"'
 
 
+POST_APPROVED = set()   # every hex the colorist approved for this post (color.json + its poster cover), for chromeColors
+
+
 def slide_html(s, n, N, T, transparent=False):
     t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
     tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
@@ -345,9 +348,25 @@ def slide_html(s, n, N, T, transparent=False):
         layers = f'<div class="abs photo" style="background-image:url({(ROOT / s["image"]).as_uri()})"></div><div class="abs duo"></div><div class="abs scrim"></div>'
     if t == "clip" and s.get("title"):
         layers = '<div class="abs scrim" style="height:560px"></div>'
+    # per-slide chrome colours from the colorist (iron gate): {"wm", "brand", "swipe"} hexes, each must be in the post's
+    # color.json "approved" list (e.g. a poster cover whose Swipe → sits over the creature's ink)
+    cc = s.get("chromeColors") or {}
+    if cc:
+        okc = POST_APPROVED
+        bad = [h for h in cc.values() if h.upper() not in okc and h.upper() not in ("#000000", "#FFFFFF")]
+        if bad:
+            raise SystemExit(f"chromeColors {bad} not approved in color.json (run the colorist: approve)")
+        layers += ("<style>" + (f"#s .wm{{color:{cc['wm']}!important}}" if cc.get("wm") else "")
+                   + (f"#s .wm b{{color:{cc['brand']}!important}}" if cc.get("brand") else "")
+                   + (f"#s .swipe,#s .foot span:has(> .swipe){{color:{cc['swipe']}!important}}" if cc.get("swipe") else "") + "</style>")
+    ch = chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)
+    if cc.get("wmBg"):                               # what the wordmark really sits on (the contrast audit reads data-bg)
+        ch = re.sub(r'(<div class="wm" data-t data-bg=")[^"]*', lambda m: m.group(1) + cc["wmBg"], ch)
+    if cc.get("swipeBg"):
+        ch = re.sub(r'data-bg="[^"]*"(><span class="swipe">)', lambda m: f'data-bg="{cc["swipeBg"]}"' + m.group(1), ch)
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{css(T, transparent)}</style></head>
 <body><div id="s" class="{'dark' if on_photo else ''}{' inkdark' if s.get('chromeInk') == 'dark' else ''}">{layers}
-{chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)}
+{ch}
 <div class="abs box"{box_style}>{body}</div></div></body></html>'''
 
 
@@ -892,6 +911,24 @@ def audit(slug, d, spec, slides, theme, meas):
                         caps_bad.append(f"{src}/{js.name}: {hit.strip()[:28]}")
     check("Type case", not caps_bad, "; ".join(caps_bad[:5]) or "sentence case, letter-spacing 0",
           "no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)")
+    # say what happened (editor 2026-11-25, E-048): headlines, sub-headlines and rehook/closing lines state what DID happen,
+    # never what didn't ("India didn't change today" ✗ → "The AI scare paid India" ✓). Checked on the cover title/kicker/sub,
+    # statement text, figure/chart titles, the end line, and on clip/end slides copy[0..1] (kicker + heading by convention)
+    # plus any copy line ≤ 12 words (rehooks, closers). Meme captions keep their native voice.
+    NEG = re.compile(r"\b(?:didn't|didn’t|did not|wasn't|wasn’t|was not|weren't|isn't|isn’t|is not|aren't|don't|doesn't|"
+                     r"won't|can't|never|nothing|no one|nobody|not)\b", re.I)
+    neg_bad = []
+    for n, s in enumerate(slides, 1):
+        if s["type"] == "meme":
+            continue
+        heads = [s.get(k) for k in ("title", "kicker", "sub", "text", "line", "label")]
+        cp = [str(x) for x in (s.get("copy") or [])]
+        heads += cp[:2] + [x for x in cp[2:] if len(x.split()) <= 12]
+        for h in heads:
+            if h and NEG.search(str(h).replace("*", "")):
+                neg_bad.append(f"slide {n}: '{str(h).replace('*', '')[:44]}'")
+    check("Say what happened", not neg_bad, "; ".join(neg_bad[:4]) or "headlines state what happened",
+          "headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)")
     # visual rotation inside a post (editor 2026-11-17): no two neighbouring slides share a look, and every post has one
     # WILD slide in a look no other post has used (studio/carousels/wild-looks.json)
     looks = [s.get("look") for s in slides]
@@ -921,6 +958,12 @@ def audit(slug, d, spec, slides, theme, meas):
                 if dg < 25 and da < 20:
                     hits.append(f"slide {n} ≈ {who} (ground ΔE {dg:.0f}, accent ΔE {da:.0f})")
         nb = [f"{a[0]}→{b[0]}" for a, b in zip(pals, pals[1:]) if delta_e(a[1]["ground"], b[1]["ground"]) < 25]
+        # editor override (quoted verbatim in carousel.json): a white/paper run asked for by the editor may keep one light
+        # ground family; the swipe must then change medium + scale (Look rotation still applies), and the repeat-vs-history rule stands
+        if nb and (spec.get("editorOverrides") or {}).get("lightGrounds"):
+            light = all(delta_e(pl["ground"], "#FFFFFF") < 25 for _, pl in pals)
+            if light:
+                nb = []
         check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
               "no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)")
     # font rotation: the headline face rests 6 posts and must not be in the last 5 reels' shots; the body is the editor's fixed voice
@@ -1170,6 +1213,9 @@ def main():
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
+        for cj in [d / "color.json"] + [ROOT / "studio/posters" / sl["poster"] / "color.json" for sl in slides if sl.get("poster")]:
+            if cj.exists():
+                POST_APPROVED.update(h.upper() for h in json.loads(cj.read_text()).get("approved", []))
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"

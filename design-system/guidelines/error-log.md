@@ -700,3 +700,12 @@ fails a still run > 1.5 s. Check: pacing gate "Still run".
 **Cause:** this repo skips the LFS smudge, so checkouts write pointer files.
 **Rule:** after any checkout of an LFS file, restore it from `.git/lfs/objects/<oid[0:2]>/<oid[2:4]>/<oid>` before hashing, encoding or
 sending. Check: G11 "Render is a real video" (ffprobe duration, size > 1 MB).
+
+## E-048 · 2026-11-25 · A headline said what didn't happen
+**Symptom:** the market-rally-nov25 receipt was headed "India didn't change today."; slide 2's rehook read "The biggest wasn't in
+India." Editor: "dont write what didnt happen, esp the headlines or subheadlines. Write clearly what happened and be creative in writing that."
+**Cause:** the storyteller's last line ("India didn't change today. AI money got nervous.") was a contrast built on a negation, and no
+gate read headlines for negation.
+**Rule:** every headline, sub-headline, rehook and closer states what DID happen, in an active, specific, creative line ("The AI scare
+paid India."), never a denial ("didn't", "wasn't", "not just", "never"). Body sentences may explain a contrast; headlines never lead with one.
+Check: carousel audit "Say what happened" (engine/carousel.py); poster/reel copy by eye at the script check.

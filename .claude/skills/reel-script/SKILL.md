@@ -58,6 +58,7 @@ Nothing long-form, no podcasts, no "hey guys". Learnings land in `studio/script-
 
 ## Every-time checklist (the storyteller ticks these in notes.md before handing over)
 - [ ] LENS written: the common angle everyone will run, and our category-of-one angle
+- [ ] Headlines, sub-headlines, rehooks, closers and the LAST LINE say what HAPPENED, actively and creatively, never what didn't ("The AI scare paid India." not "India didn't change today."; editor 2026-11-25, T59, E-048).
 - [ ] Last line written first; it's shareable on its own and loops into line 1
 - [ ] Beats listed one per line with BUT / THEREFORE between each; zero "and then" links; ≥ 3 "but" turns
 - [ ] Jagged edge: sentence lengths vary (some ≤ 4 words, some 8–12, at least one ≥ 14); never 3 alike in a row

@@ -590,6 +590,78 @@
  ],
  "carousels": [
   {
+   "slug": "market-rally-nov25",
+   "kind": "carousel",
+   "title": "AI money got scared. Sensex jumped 1,502.",
+   "theme": "paper",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/01.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/02.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/03.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/04.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/05.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/06.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/07.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/08.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/08.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/market-rally-nov25/09.jpg",
+     "full": "studio/carousels/market-rally-nov25/out/09.png"
+    }
+   ],
+   "caption": "AI money got scared, and the Sensex jumped 1,502 points.\n\nOn Wednesday the Nifty closed 1.85% higher at 25,819.25, wiping out Monday's fall in a day. Five things did it: the big banks (HDFC Bank alone is about a tenth of the Nifty), a sell-off in AI stocks abroad, record foreign buying this month, cheaper oil and a firmer rupee.\n\nThe catch: Nvidia jumped 31.5% the day Jensen Huang came back as CEO. The money that ran from AI stocks can run back.\n\nNow keep one eye on Nvidia. Follow Rupee Mechanics for foresights on the stories that matter.\n\nPrices from NSE and Yahoo Finance, flows from NSDL data. Not investment advice. We explain; you decide.",
+   "rendered": "2026-11-25T11:38:14Z"
+  },
+  {
+   "slug": "market-rally-nov25-cover",
+   "kind": "poster",
+   "title": "AI money got scared. Sensex jumped 1,502.",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/market-rally-nov25-cover.jpg",
+     "full": "studio/posters/market-rally-nov25-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-25T11:33:41Z"
+  },
+  {
    "slug": "apl-apollo-tata-steel",
    "kind": "carousel",
    "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
