@@ -43,11 +43,11 @@ Neighbours change ground and medium on every swipe.
 | # | Words on the slide |
 |---|---|
 | 1 | Tata Steel pays ₹2,100 a share. The market price is ₹1,478. (small: NSE, Wed 25 Nov, 12 PM) |
-| 2 | On Monday, APL Apollo closed **21% lower**. On Wednesday morning, it hit a 15% lower circuit. If you held ₹1 lakh of it on Friday, it was worth about ₹69,700 by noon. |
-| 3 | The market didn't hate the steel. It hated the bill: **₹28,000 crore**, 24.8 times a year's operating profit, says Axis Capital. APL borrows first, then sells new shares, and both shrink each share's profit. So who walks away happy? |
+| 2 | On Monday, each APL Apollo share **fell 21%**. Wednesday, each share hit a 15% lower circuit. ₹1 lakh from Friday was ₹69,700 by Wednesday noon. |
+| 3 | The market didn't hate the steel. It hated the bill: **₹28,000 crore**, 24.8 times a year's operating profit, says Axis Capital. How APL pays: debt first, then new shares. Each share earns less. So who walks away happy? |
 | 4 | Tata Steel pays the promoter **₹2,100**. The open offer pays more, ₹2,301, but takes only 26% of APL. The rest stays with holders like you. The promoter is out, but you're still in. (tags: Nuvama ₹1,459 · Axis ₹1,420 · ICICI ₹1,345) |
 | 5 | WHEN TATA STEEL PAYS ₹2,100 A SHARE AND YOUR APL APOLLO STILL FALLS 21% · CTA: Follow Rupee Mechanics, and read the next deal before the crowd does. |
-| 6 | Tata Steel's tube units go to APL for ₹28,000 crore. The promoter's 26.38% goes to Tata Steel at ₹2,100. Open offer: ₹2,301.40, up to 26%. Wednesday noon: APL at ₹1,478. Brokers: ₹1,345 to ₹1,459. |
+| 6 | The promoter is out, but you're still in. Tata Steel's tube units go to APL Apollo for ₹28,000 crore. The promoter's 26.38% stake goes to Tata Steel at ₹2,100 a share. The open offer buys up to 26% of APL at ₹2,301.40 a share. At noon on Wednesday, APL Apollo traded at ₹1,478 on NSE. Brokers value each share at ₹1,345 to ₹1,459. |
 
 ## Caption (draft)
 Tata Steel is paying APL Apollo's promoter ₹2,100 a share. At noon on Wednesday, the market price was ₹1,478.

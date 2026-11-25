@@ -344,6 +344,22 @@
    ],
    "lastTrade": "2026-11-23",
    "traded": true
+  },
+  "APLAPOLLO_NOON": {
+   "display": "APL Apollo Tubes, Wed 25 Nov 12:00 IST (intraday)",
+   "currency": "INR",
+   "points": [
+    {
+     "date": "2026-11-25T12:00+05:30",
+     "price": 1478.1,
+     "close": 1478.1,
+     "intraday": true,
+     "_note": "'close' here = the 12:00 IST print (the editor's cutoff), not an end-of-day close"
+    }
+   ],
+   "lastTrade": "2026-11-25T12:00+05:30",
+   "traded": true,
+   "note": "intraday cutoff chosen by the editor (2026-11-25). NSE feed via Yahoo APLAPOLLO.NS 1-min: 11:59 close 1478.10, 12:00 open 1478.50; BSE via Yahoo APLAPOLLO.BO 1-min 1478.65. NSE's own quote page refused automated reads."
   }
  },
  "checks": [
@@ -442,6 +458,22 @@
    "yahoo": 160.5,
    "field": "low",
    "note": "intraday low Mon 23 Nov"
+  },
+  {
+   "symbol": "APLAPOLLO:intraday",
+   "date": "2026-11-25T12:00+05:30",
+   "nse": 1478.1,
+   "yahoo": 1478.1,
+   "bse": 1478.65,
+   "note": "nse = NSE print via Yahoo .NS feed; bse = BSE print via Yahoo .BO; within 0.04%"
+  },
+  {
+   "symbol": "APLAPOLLO_NOON",
+   "date": "2026-11-25T12:00+05:30",
+   "nse": 1478.1,
+   "yahoo": 1478.1,
+   "bse": 1478.65,
+   "note": "nse = NSE print (Yahoo .NS 1-min feed), yahoo = same bar; bse = independent exchange print via Yahoo .BO, within 0.04%"
   }
  ],
  "figures": {

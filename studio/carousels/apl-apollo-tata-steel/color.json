@@ -1,0 +1,176 @@
+{
+ "chosen_by": "editor",
+ "editor_palette": {
+  "quote": "Same red golden pallete and arrow colour",
+  "reference": "studio/posters/apl-apollo-tata-steel-cover/reference.png",
+  "bento_note": "use bento box glass morhism in further slides, dont over do but use it in visual inventory",
+  "bento_reference": "studio/posters/apl-apollo-tata-steel-cover/reference-bento.png"
+ },
+ "theme": "red-gold-crash",
+ "accent": "#EBD083",
+ "counter": "#F5F4F3",
+ "ground": [
+  "#A10007",
+  "#E83C1A"
+ ],
+ "type": "#FFFFFF",
+ "signals": {
+  "move": "-21% crash then plunge",
+  "news": "promoter open offer Rs2,100 vs market",
+  "brand": "APL Apollo / Tata Steel context only",
+  "sector": "steel pipes, metal",
+  "moment": "intraday 25 Nov",
+  "hook_word": "CRASH"
+ },
+ "tokens": {
+  "crimson": "#A10007",
+  "crimson_deep": "#7E000B",
+  "crimson_mid": "#CF0007",
+  "hot": "#E83C1A",
+  "orange": "#E8501F",
+  "glow": "#ED9C49",
+  "gold": "#EBD083",
+  "core": "#F5F4F3",
+  "hand_shadow": "#550005",
+  "hand_lit": "#9F0003",
+  "bars": "#E8591A",
+  "s_black": "#0B0204",
+  "s_oxblood": "#240608",
+  "s_ember": "#2B0F05",
+  "s_crimson": "#4A0009",
+  "s_ink": "#14050A",
+  "type1": "#FFFFFF",
+  "type2": "#F2D9CF",
+  "type3": "#C9A79B",
+  "loss": "#FF4A3A",
+  "loss_deep": "#B3000A",
+  "trail_a": "#EBD083",
+  "trail_b": "#E8501F",
+  "steel_dark": "#1A0A0A",
+  "steel_base": "#4A3836",
+  "steel_mid": "#8A726C",
+  "steel_hi": "#F2C98A",
+  "steel_rim": "#E8391A",
+  "receipt": "#4A0009",
+  "s_deep_ember": "#140706"
+ },
+ "glass": {
+  "white": {
+   "fill": "rgba(255,255,255,0.14)",
+   "rim": "rgba(255,255,255,0.38)",
+   "blur": "28px",
+   "tint_text": "#FFFFFF"
+  },
+  "gold_dark": {
+   "fill": "rgba(235,160,74,0.12)",
+   "base": "#2A140A",
+   "rim": "rgba(235,208,131,0.38)",
+   "blur": "28px"
+  },
+  "scrim": "rgba(11,2,4,0.55)"
+ },
+ "slides": {
+  "1": {
+   "ground": "#A10007",
+   "accent": "#EBD083"
+  },
+  "2": {
+   "ground": "#0B0204",
+   "accent": "#EBD083"
+  },
+  "3": {
+   "ground": "#7E000B",
+   "accent": "#F5F4F3"
+  },
+  "4": {
+   "ground": "#140706",
+   "accent": "#F2C98A"
+  },
+  "5": {
+   "ground": "#0B0204",
+   "accent": "#EBD083",
+   "note": "native photo meme, no palette"
+  },
+  "6": {
+   "ground": "#A10007",
+   "accent": "#EBD083"
+  }
+ },
+ "contrasts": {
+  "white_on_headline_ground": 8.34,
+  "white_on_crimson_mid": 5.74,
+  "type1_on_s_black": 20.49,
+  "type2_on_s_black": 15.23,
+  "type3_on_s_black": 9.26,
+  "gold_on_s_black": 13.55,
+  "loss_on_s_black": 6.14,
+  "type1_on_s_oxblood": 19.01,
+  "type2_on_s_oxblood": 14.12,
+  "type3_on_s_oxblood": 8.59,
+  "gold_on_s_oxblood": 12.57,
+  "loss_on_s_oxblood": 5.7,
+  "type1_on_s_ember": 17.9,
+  "type2_on_s_ember": 13.3,
+  "type3_on_s_ember": 8.08,
+  "gold_on_s_ember": 11.83,
+  "loss_on_s_ember": 5.36,
+  "type1_on_s_crimson": 16.21,
+  "type2_on_s_crimson": 12.05,
+  "type3_on_s_crimson": 7.32,
+  "gold_on_s_crimson": 10.72,
+  "loss_on_s_crimson": 4.86,
+  "type1_on_goldglass(#2A140A)": 17.46,
+  "loss_on_goldglass": 5.23,
+  "gold_on_crimson": 5.51,
+  "core_on_crimson": 7.59
+ },
+ "approved": [
+  "#A10007",
+  "#7E000B",
+  "#CF0007",
+  "#E83C1A",
+  "#E8501F",
+  "#ED9C49",
+  "#EBD083",
+  "#F5F4F3",
+  "#550005",
+  "#9F0003",
+  "#E8591A",
+  "#0B0204",
+  "#240608",
+  "#2B0F05",
+  "#4A0009",
+  "#14050A",
+  "#FFFFFF",
+  "#F2D9CF",
+  "#C9A79B",
+  "#FF4A3A",
+  "#B3000A",
+  "#EBD083",
+  "#E8501F",
+  "#1A0A0A",
+  "#4A3836",
+  "#8A726C",
+  "#F2C98A",
+  "#E8391A",
+  "#4A0009",
+  "rgba(255,255,255,0.14)",
+  "rgba(255,255,255,0.38)",
+  "rgba(235,160,74,0.12)",
+  "rgba(235,208,131,0.38)",
+  "rgba(11,2,4,0.55)",
+  "#2A140A",
+  "#140706"
+ ],
+ "grade_vf": "eq=contrast=1.05:saturation=1.06,colorbalance=rs=0.03:bs=-0.02:rh=0.03:bh=-0.03,vignette=PI/6",
+ "explainer": {
+  "ground": [
+   "#0B0204",
+   "#240608"
+  ],
+  "type": "#FFFFFF",
+  "accent_role": "gold arrow = price line / trail / accent",
+  "counter_role": "loss red for -21% and cuts"
+ },
+ "why": "Editor palette measured from reference (crimson #A10007 left to hot #E83C1A top-right, arrow core #F5F4F3 into gold #EBD083). Headline ground kept <= #B50006 for >=7:1; gold glow only at the arrow peak. Follow-on slides: near-black with red-gold glow, glass cards."
+}

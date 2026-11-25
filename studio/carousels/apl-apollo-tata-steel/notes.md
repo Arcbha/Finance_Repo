@@ -5,18 +5,14 @@ show the news source (T36): not on slides, caption, receipt or props. The origin
 fetches, per brief). Every on-screen figure below has two independent sources; prices are NSE bhavcopy + Yahoo Finance.
 
 ## Structure
-HOOK: Tata Steel pays ₹2,100 a share, yet APL Apollo crashed.
+HOOK: Tata Steel pays ₹2,100 a share. The market price is ₹1,478.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (double-down): On Monday, APL Apollo closed 21% lower, at ₹1,670. That's ₹430 less than Tata Steel pays the promoter, per share.
+LOCK-IN (double-down): On Monday, each APL Apollo share fell 21%. Wednesday, each share hit a 15% lower circuit. If you held ₹1 lakh of it on Friday, it was worth about ₹69,700 by Wednesday noon.
 BODY 1 — insight: the market didn't punish the steel, it punished the bill: ₹28,000 crore at 24.8 times a year's operating profit, paid with debt first and new shares later.
-REHOOK 1: Now follow the ₹28,000 crore, because Tata Steel doesn't keep it.
-BODY 2 — insight: Tata Steel gets ₹28,000 crore and spends up to ₹32,266 crore on APL's own shares: it swaps its tube business for control of APL (who buys the ₹18,000 crore of new shares is not reported, so no "APL pays for its own takeover" claim).
-REHOOK 2: So who's left holding the rest of APL Apollo?
-BODY 3 — insight: the promoter exits at ₹2,100 and the open offer takes only 26 of every 100 shares; the rest stay with holders the brokers now value at ₹1,345–₹1,459.
-CLOSING: The promoter is out at ₹2,100. You're still in.
+REHOOK 1: So who walks away happy?
+BODY 2 — insight: the promoter exits at ₹2,100; the open offer pays ₹2,301 but takes only 26% of APL; the rest stays with holders the brokers now value at ₹1,345–₹1,459.
+CLOSING: The promoter is out, but you're still in.
 CTA: Follow Rupee Mechanics, and read the next deal before the crowd does.
-
-Slide map for carousel.json `structure`: HOOK 1 · LOCK-IN 2 · BODY 1 3 · REHOOK 1 3 (last line) · BODY 2 4–5 · REHOOK 2 5 (last line) · BODY 3 6 · CLOSING 6 · CTA 7 · receipt 8.
 
 ## Brief
 - LENS: "deal + downgrades" (everyone) → follow the ₹28,000 crore: APL borrows it, Tata Steel spends it buying APL, the promoter exits at ₹2,100, holders like you keep the debt.
