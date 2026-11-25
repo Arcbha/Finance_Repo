@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif;background:#000}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.screen{mix-blend-mode:screen}
+.head{position:absolute;left:72px;top:150px;white-space:nowrap;line-height:1;font-family:'General Sans',Arial,sans-serif;
+  font-weight:500;font-size:132px;letter-spacing:0;color:#FFFFFF;font-kerning:normal}
+.head b{font-weight:700}
+.stamp{position:absolute;left:76px;white-space:nowrap;line-height:1;font-family:'Inter',Arial,sans-serif;font-weight:500;
+  font-size:30px;color:#F2D9CF;letter-spacing:0}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/ground.png" alt="">
+  <img class="layer" src="build/hand.png" alt="">
+  <img class="layer screen" src="build/trail.png" alt="">
+  <div class="head" id="h1" data-t="headline" data-hero
+       data-cite="₹2,100: Tube & Pipe India filing detail + CNBC 23 Nov · ₹1,478: NSE (Yahoo APLAPOLLO.NS 1-min ₹1,478.10) + BSE (APLAPOLLO.BO ₹1,478.65), 12:00 IST 25 Nov">Tata Steel<br>pays ₹2,100.<br>APL Apollo<br><b>crashed to</b><br><b>₹1,478.</b></div>
+  <div class="stamp" id="st" data-t="credit" data-cite="NSE feed via Yahoo APLAPOLLO.NS 1-min, 11:59–12:00 IST; BSE APLAPOLLO.BO 1-min">NSE, Wed 25 Nov, 12 PM</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#h1', 176);
+  const h = document.querySelector('#h1').getBoundingClientRect();
+  document.querySelector('#st').style.top = (h.bottom + 14) + 'px';
+};
+</script>
+</body></html>

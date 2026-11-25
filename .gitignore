@@ -30,3 +30,7 @@ studio/carousels/_*/
 
 # Epidemic Sound files (subscription licence; re-download by id from audio/es/manifest.json)
 studio/reels/*/audio/es/*.mp3
+
+# carousel bespoke slides: frame dumps rebuild from build/slides.html (tools/render_slides.py)
+studio/carousels/*/build/frames/
+studio/carousels/*/build/stills/

@@ -68,5 +68,37 @@
    "ground": "#121113",
    "accent": "#FF7A1A"
   }
+ ],
+ "apl-apollo-tata-steel": [
+  {
+   "slide": 1,
+   "look": "red-gold-hand-arrow",
+   "ground": "#A10007",
+   "accent": "#EBD083"
+  },
+  {
+   "slide": 2,
+   "look": "arrow-trail-chart",
+   "ground": "#0B0204",
+   "accent": "#EBD083"
+  },
+  {
+   "slide": 3,
+   "look": "glass-briefing-bento",
+   "ground": "#7E000B",
+   "accent": "#F5F4F3"
+  },
+  {
+   "slide": 4,
+   "look": "steel-pipe-price-ladder",
+   "ground": "#140706",
+   "accent": "#F2C98A"
+  },
+  {
+   "slide": 6,
+   "look": "glass-receipt-bento",
+   "ground": "#A10007",
+   "accent": "#EBD083"
+  }
  ]
 }

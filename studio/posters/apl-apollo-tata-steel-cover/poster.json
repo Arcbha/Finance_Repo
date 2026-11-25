@@ -1,0 +1,339 @@
+{
+ "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
+ "story": "apl-apollo-tata-steel",
+ "mode": "replicate",
+ "for": "carousel-cover",
+ "carousel": "apl-apollo-tata-steel",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/apl-apollo-tata-steel-cover/reference.png"
+ ],
+ "referenceImage": "reference.png",
+ "concepts": [
+  {
+   "name": "Summit and drop (CHOSEN)",
+   "leadRecipe": "light-trail (new, per-poster recipe) over a red-keyed hand (duotone + custom rim light)",
+   "ground": "the reference's saturated red rising to hot gold at the upper right; darker crimson behind the headline so white type holds >= 7:1",
+   "display": "General Sans 500, the bold phrase 700 (Poppins-class geometric like the reference), sentence case, no tracking",
+   "focal": "the fingertip at the summit where the glowing arrow snaps down",
+   "newMove": "light-trail arrow that reverses: rises under the hand, peaks at the fingertip, falls to a down-pointing head at the lower right, the light trail following the whole path",
+   "why": "one change from the reference carries the whole story: Tata Steel's ₹2,100 is the summit, ₹1,478 is where the price fell; the still shows the crash"
+  },
+  {
+   "name": "Finger follows the fall",
+   "leadRecipe": "light-trail + hand pointing down-right at the falling arrowhead",
+   "ground": "same red-gold",
+   "display": "General Sans",
+   "focal": "the arrowhead at the bottom",
+   "newMove": "descending trail as pointer target",
+   "why": "rejected: changes the hand's pose, and the editor asked to keep the reference's raised finger"
+  },
+  {
+   "name": "Two price tags on the path",
+   "leadRecipe": "light-trail with ₹2,100 tag at the peak and ₹1,478 at the arrowhead",
+   "ground": "same red-gold",
+   "display": "General Sans",
+   "focal": "split between the two tags",
+   "newMove": "figures riding the light path",
+   "why": "rejected: two focal points, and the reference's type block lives top-left, not on the arrow"
+  }
+ ],
+ "moves": [
+  "red-keyed-hand",
+  "light-trail-arrow",
+  "path-reversal",
+  "faint-rising-bars",
+  "sentence-case-one-bold",
+  "tone-on-tone-gradient-ground"
+ ],
+ "newMove": "light-trail-arrow (reversing: up to the fingertip, then down)",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "General Sans 500 / 700",
+  "body": "Inter"
+ },
+ "layers": [
+  {
+   "recipe": "red-ground",
+   "out": "ground.png",
+   "colors": {
+    "base": "#A10007",
+    "deep": "#7E000B",
+    "mid": "#CF0007",
+    "hot": "#E83C1A",
+    "glow": "#ED9C49"
+   },
+   "hot_at": [
+    1200,
+    170
+   ],
+   "hot_r": 640,
+   "peak": [
+    845,
+    742
+   ],
+   "peak_r": 300,
+   "peak_alpha": 0.35,
+   "deep_at": [
+    -80,
+    1250
+   ],
+   "deep_r": 900,
+   "keep": {
+    "poly": [
+     [
+      0,
+      0
+     ],
+     [
+      930,
+      0
+     ],
+     [
+      930,
+      660
+     ],
+     [
+      860,
+      700
+     ],
+     [
+      600,
+      900
+     ],
+     [
+      0,
+      920
+     ]
+    ],
+    "max": "#A10007",
+    "feather": 230
+   },
+   "bars": [
+    {
+     "x": 560,
+     "w": 66,
+     "top": 1000,
+     "bottom": 1350
+    },
+    {
+     "x": 660,
+     "w": 66,
+     "top": 905,
+     "bottom": 1350
+    },
+    {
+     "x": 890,
+     "w": 66,
+     "top": 790,
+     "bottom": 1350
+    },
+    {
+     "x": 990,
+     "w": 66,
+     "top": 900,
+     "bottom": 1350
+    }
+   ],
+   "bars_alpha": 0.26,
+   "grain": 0.008,
+   "seed": 7,
+   "glows": [
+    {
+     "at": [
+      1080,
+      1150
+     ],
+     "r": 760,
+     "color": "#CF0007",
+     "alpha": 0.7
+    },
+    {
+     "at": [
+      980,
+      560
+     ],
+     "r": 520,
+     "color": "#E83C1A",
+     "alpha": 0.45
+    }
+   ]
+  },
+  {
+   "recipe": "red-key-hand",
+   "out": "hand.png",
+   "photo": "assets/hand.png",
+   "crop_src": [
+    0,
+    0,
+    730,
+    1108
+   ],
+   "erase_src": [
+    [
+     40,
+     880,
+     160,
+     1080
+    ]
+   ],
+   "tip_src": [
+    468,
+    122
+   ],
+   "tip_css": [
+    838,
+    754
+   ],
+   "rotate": 34,
+   "zoom": 0.98,
+   "colors": {
+    "shadow": "#550005",
+    "lit": "#9F0003",
+    "warm": "#E8501F",
+    "rim": "#EBD083"
+   },
+   "light": [
+    845,
+    742
+   ],
+   "light_r": 380,
+   "gamma": 1.35,
+   "rim_px": 6,
+   "fade": [
+    [
+     470,
+     1250
+    ],
+    [
+     330,
+     1480
+    ]
+   ],
+   "mask_blur": 3,
+   "hi": 0.35,
+   "floor": 0.38
+  },
+  {
+   "recipe": "light-trail",
+   "out": "trail.png",
+   "rise": [
+    [
+     -40,
+     1150
+    ],
+    [
+     150,
+     1050
+    ],
+    [
+     300,
+     966
+    ],
+    [
+     450,
+     922
+    ],
+    [
+     600,
+     878
+    ],
+    [
+     845,
+     742
+    ]
+   ],
+   "end": [
+    990,
+    1190
+   ],
+   "colors": {
+    "core": "#F5F4F3",
+    "gold": "#EBD083",
+    "glow": "#ED9C49",
+    "trail": "#E8501F"
+   },
+   "core_w": 10,
+   "glow_w": 28,
+   "head_len": 92,
+   "head_deg": 34,
+   "start_i": 0.35,
+   "peak_bloom": 170,
+   "head_bloom": 120,
+   "streaks": [
+    [
+     46,
+     0.45
+    ],
+    [
+     104,
+     0.25
+    ]
+   ],
+   "seed": 3,
+   "exposure": 1.4,
+   "keep": {
+    "poly": [
+     [
+      40,
+      100
+     ],
+     [
+      840,
+      100
+     ],
+     [
+      840,
+      700
+     ],
+     [
+      560,
+      840
+     ],
+     [
+      40,
+      860
+     ]
+    ],
+    "feather": 110,
+    "strength": 0.92
+   },
+   "head_w": 1.6
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹2,100 a share: Tata Steel's price for the promoter's 26.38% of APL Apollo",
+   "cite": "Tube & Pipe India (filing detail) https://tubepipeindia.com/tata-steel-to-acquire/ · CNBC https://www.cnbc.com/2026/11/23/tata-steel-acquisition-deal-apl-india.html · BusinessToday 23+25 Nov"
+  },
+  {
+   "text": "₹1,478: APL Apollo at 12:00 IST, Wed 25 Nov 2026",
+   "cite": "NSE feed via Yahoo APLAPOLLO.NS 1-min: 11:59 close ₹1,478.10 · BSE via Yahoo APLAPOLLO.BO 1-min: ₹1,478.65 (within 0.1%)"
+  },
+  {
+   "text": "crashed: ₹2,121.60 (Fri 20 Nov close) → ₹1,478 (Wed 12 PM) = −30.3%",
+   "cite": "NSE bhavcopy + Yahoo APLAPOLLO.NS close 20 Nov ₹2,121.60 (studio/carousels/apl-apollo-tata-steel/notes.md)"
+  }
+ ],
+ "credits": [
+  "Hand: Justinkunimune / Wikimedia Commons, CC0 (Finger-counting to 5 from pointer.png)"
+ ],
+ "caption": "",
+ "coverTest": {
+  "claim": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
+  "tension": "crashed",
+  "anchor": "₹2,100 deal price vs ₹1,478 market price @ NSE, Wed 25 Nov, 12 PM",
+  "focal": "a raised index finger at the top of a glowing arrow that turns and falls",
+  "oneThing": "the buyer pays ₹2,100 a share while the market prices APL Apollo at ₹1,478",
+  "gap": "why is the market price ₹622 below what Tata Steel pays?",
+  "typePx": 132,
+  "contrast": 7.0,
+  "score": 5,
+  "style": "replicate: red-gold light-trail poster (editor reference 2026-11-25)"
+ }
+}
