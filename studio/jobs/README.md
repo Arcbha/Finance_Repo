@@ -29,7 +29,7 @@ Every multi-step run (`/reel`, `/carousel`, `/poster`, `/study`, long fixes) is 
 - **Automatic restart:**
   - *Cloud sessions (claude.ai/code, phone):* the **RM auto-resume** scheduled task (id in `autoresume.json`) starts a
     fresh session that runs `/resume`. Enabled while a job is open, disabled by `/resume` when none is left, so it
-    costs nothing when idle. Each firing that hits a still-active limit just fails; the next one, after the reset, resumes.
+    costs nothing when idle. Hourly at :50 UTC; a firing that hits a still-active limit just fails and the next one, after the reset, resumes. **Enable it right after `jobs.py start` in any cloud session** (`update_trigger` `enabled=true`). Fired sessions have no GitHub MCP: they push the job's branch, and the next interactive session opens the PR and merges.
   - *Codespace / own computer:* `npm run autoresume` (Claude Code) or `npm run autoresume -- --agent opencode`
     — runs `/resume`, reads the reset time from the limit message ("resets 3pm", `limit reached|<epoch>`), sleeps until
     then + 2 min and runs it again, until nothing is open. OpenRouter credits don't refill with time: it retries every
