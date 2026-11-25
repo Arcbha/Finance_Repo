@@ -455,6 +455,10 @@ def make_frame(s, overlay_png, out_png):
     src = s["clip"] if s["type"] in ("cover", "end") else s
     t, y = float(src["frame"]), float(src.get("y", 0.5))
     still = ROOT / "studio/reels" / src["src"] / "build/stills" / f"s_{t:05.2f}.png"
+    if (ROOT / src["src"]).suffix.lower() in (".png", ".jpg", ".jpeg"):   # a designed still (e.g. a bespoke slide page rendered at 2×)
+        still = ROOT / src["src"]
+        if not still.exists():
+            raise SpecError(f"clip: no still at {src['src']}")
     if still.exists():
         im = Image.open(still).convert("RGB")
     else:

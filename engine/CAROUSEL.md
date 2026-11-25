@@ -30,7 +30,7 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 | `compare` | `title`, `left` / `right` {`label`, `value`, `note`, `tone`, **`cite`**}, `vs` | before/after, A vs B |
 | `statement` | `text`, `note`, `kicker` | one sentence that turns the story |
 | `photo` | `image` (repo path, ≥ 1000 px short side), `title`, `note`, `kicker`, `credit` | a real asset, duotone with a scrim |
-| `clip` | `src` (studio reel slug or repo .mp4), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title`, optional `copy` [strings burnt into the shot, for the audit] | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
+| `clip` | `src` (studio reel slug, repo .mp4, or a repo .png/.jpg still with `"frame": 0`), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title`, optional `copy` [strings burnt into the shot, for the audit] | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
 | `end` | `line`, `cta` | last slide, always. Brand only, no third-party marks. |
 
 Every slide gets the top bar with the wordmark only and the footer (Swipe → on the cover). **Editor overrides (2026-11-25):** a post may carry `"editorOverrides": {"noMeme": "<editor quote>", "ctaOnLast": "<editor quote>"}` when the editor decides against a house default for that post (APL Apollo: "Remove the meme", "Have the last slide as Follow Rupee mechanics…"). The audit then wants 0 memes / the `cta` on the last slide, for that post only; the quote is the record.

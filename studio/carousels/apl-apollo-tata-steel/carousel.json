@@ -3,7 +3,7 @@
  "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
  "theme": "noir",
  "facts": "studio/carousels/apl-apollo-tata-steel/notes.md (two sources each) · prices: studio/carousels/apl-apollo-tata-steel/prices.json (NSE + Yahoo closes 24 Aug–23 Nov; Wed 25 Nov 12 PM cutoff)",
- "status": "v2 (editor 2026-11-25): meme removed · slide 2 on white · the ladder shows the holder's loss vs the open offer · last slide: existing shareholders + 'Follow Rupee Mechanics for such foresights in advance'",
+ "status": "v2 (editor 2026-11-25): meme removed · slide 2 on white · the ladder shows the holder's loss vs the open offer · last slide: existing shareholders + 'Follow Rupee Mechanics for such foresights in advance' · stills only (editor 2026-11-25: \"Its going to be a carousal with still images, dont render video\")",
  "structure": {
   "HOOK": 1,
   "LOCK-IN": 2,
@@ -40,9 +40,7 @@
    "slot": "data",
    "component": "LOCK-IN",
    "source": "data:light-trail",
-   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-2.mp4",
-   "from": 0,
-   "to": 5.2,
+   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-2.png",
    "y": 0.5,
    "copy": [
     "APL Apollo Tubes · NSE",
@@ -59,7 +57,8 @@
     "ground": "#FFF8F4",
     "accent": "#7E000B"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "frame": 0
   },
   {
    "type": "clip",
@@ -67,9 +66,7 @@
    "slot": "explainer",
    "component": "BODY 1",
    "source": "film-style:briefing-board",
-   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-3.mp4",
-   "from": 0,
-   "to": 4.9,
+   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-3.png",
    "y": 0.5,
    "copy": [
     "Why the stock fell",
@@ -85,7 +82,8 @@
    "palette": {
     "ground": "#7E000B",
     "accent": "#F5F4F3"
-   }
+   },
+   "frame": 0
   },
   {
    "type": "clip",
@@ -94,9 +92,7 @@
    "slot": "wild",
    "component": "BODY 2",
    "source": "claude:SteelPipeLadder × editor-ref:ig-DYSR3Q_oWuy",
-   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-4.mp4",
-   "from": 0,
-   "to": 5.0,
+   "src": "studio/carousels/apl-apollo-tata-steel/build/slide-4.png",
    "y": 0.5,
    "copy": [
     "Who gets which price",
@@ -104,17 +100,21 @@
     "Tata Steel pays the promoter ₹2,100 for its whole stake.",
     "The rest of your shares stay near the market price, ₹1,478.",
     "That's ₹823 a share below the offer.",
-    "₹2,301 open offer",
+    "₹2,301",
+    "open offer",
     "Promoter: out",
-    "₹1,478 market, Wed 12 PM",
-    "₹1,345–₹1,459 brokers' value",
+    "₹1,478",
+    "market, Wed 12 PM",
+    "₹1,345–₹1,459",
+    "brokers' value",
     "You"
    ],
    "cite": "notes.md: open offer 26% at ₹2,301.40 · promoter 26.38% at ₹2,100 · Wed 12 PM ₹1,478 (NSE + BSE) · gap ₹2,301.40 − ₹1,478 = ₹823 · brokers ₹1,345 (ICICI Securities), ₹1,420 (Axis Capital), ₹1,459 (Nuvama)",
    "palette": {
     "ground": "#140706",
     "accent": "#F2C98A"
-   }
+   },
+   "frame": 0
   },
   {
    "type": "end",
@@ -126,9 +126,8 @@
    "line": "The promoter is out, but existing shareholders are still in.",
    "cta": "Follow Rupee Mechanics for such foresights in advance.",
    "clip": {
-    "src": "studio/carousels/apl-apollo-tata-steel/build/slide-6.mp4",
-    "from": 0,
-    "to": 4.2,
+    "src": "studio/carousels/apl-apollo-tata-steel/build/slide-6.png",
+    "frame": 0,
     "y": 0.5
    },
    "copy": [
@@ -150,13 +149,6 @@
   "APL",
   "PM"
  ],
- "music": {
-  "track": "rm-synth-squeeze",
-  "start": 0,
-  "gain_db": -2,
-  "lufs": -14,
-  "_note": "CC0, composed in code (engine/synthwave.py); tension cue runs across the four video slides"
- },
  "editorOverrides": {
   "noMeme": "Remove the meme (editor 2026-11-25)",
   "ctaOnLast": "Have the last slide as Follow Rupee mechanics for such foresights in advance (editor 2026-11-25)"
