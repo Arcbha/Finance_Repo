@@ -6,6 +6,7 @@
 name: news
 on:
   push:
+    branches: [main]            # RM Inbox commits to main; session branches read links themselves (engine/article.py)
     paths: ['news/inbox/**/meta.json', 'news/queue/**', 'engine/article.py']
   workflow_dispatch:
 concurrency:
