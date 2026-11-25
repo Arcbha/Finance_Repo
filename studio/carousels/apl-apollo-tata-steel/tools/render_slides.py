@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the bespoke slides of the apl-apollo-tata-steel carousel (build/slides.html) to MP4s.
 
-  python3 studio/carousels/apl-apollo-tata-steel/tools/render_slides.py [2,3,4,6] [--still 6.0] [--fps 25]
+  python3 studio/carousels/apl-apollo-tata-steel/tools/render_slides.py [2,3,4,6] --still 99   → build/slide-N.png (the finished frame, 2×: the post is stills, editor 2026-11-25)
+  python3 studio/carousels/apl-apollo-tata-steel/tools/render_slides.py [2,3,4,6] [--still 6.0] [--fps 25]   (video, unused)
 
 Colour and data are injected from color.json / prices.json (iron gate: the page never types a colour).
 Frames are drawn at 2× (2160×2700) and scaled down with Lanczos to 1080×1350 (carousel supersampling).
@@ -39,9 +40,9 @@ async def render(n, fps, still):
         pg = await page_for(b, n)
         sec = pg.locator(f"#s{n}")
         if still is not None:
-            out = D / "build/stills" / f"slide-{n}_{still:.1f}.png"
+            out = D / "build" / f"slide-{n}.png" if still >= 99 else D / "build/stills" / f"slide-{n}_{still:.1f}.png"
             out.parent.mkdir(parents=True, exist_ok=True)
-            await pg.evaluate(f"seek({still})")
+            await pg.evaluate(f"seek({min(still, 20)})")
             await sec.screenshot(path=str(out))
             await b.close()
             print(out)

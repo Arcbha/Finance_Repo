@@ -50,7 +50,7 @@
   <div class="glass white" id="s2c2" style="left:546px;top:952px;width:462px;height:216px">
     <div class="in" style="left:30px;right:24px"><div class="tag fig">₹1 lakh from Friday was</div><div class="val fig">₹69,700</div><div class="tag" style="margin-top:8px">by Wednesday noon.</div></div>
   </div>
-  <div class="grain"></div><div class="vig"></div>
+  <div class="grain" style="opacity:.035;mix-blend-mode:multiply"></div>
 </section>
 
 <!-- ============ slide 3 · BODY 1 · glass briefing bento ============ -->
@@ -79,19 +79,19 @@
   <div class="grain"></div><div class="vig"></div>
 </section>
 
-<!-- ============ slide 4 · WILD · steel-pipe price ladder ============ -->
+<!-- ============ slide 4 · WILD · steel-pipe price ladder (editor 2026-11-25: show the holder's loss vs the open offer) ============ -->
 <section class="slide" id="s4">
   <div class="bg"></div>
   <div class="glow" id="s4g1"></div><div class="glow" id="s4g2"></div>
   <div class="kicker" id="s4k">Who gets which price</div>
-  <div class="h" id="s4h1" style="top:214px">Tata Steel pays</div>
-  <div class="h" id="s4h2" style="top:316px">the promoter</div>
-  <div class="hero" id="s4hero" style="top:428px;color:var(--accent)">₹2,100.</div>
+  <div class="h" id="s4h1" style="top:214px">The open offer</div>
+  <div class="h" id="s4h2" style="top:316px">pays ₹2,301 for</div>
+  <div class="hero" id="s4hero" style="top:428px;color:var(--accent);font-size:132px">26% of APL.</div>
   <svg id="s4lad" width="1080" height="1350"></svg>
   <div id="s4labels"></div>
-  <div class="body" id="s4b1" style="top:600px;width:480px">The open offer pays more, but takes only 26% of APL.</div>
-  <div class="body" id="s4b2" style="top:820px;width:480px">The rest stays with holders like you.</div>
-  <div class="body" id="s4b3" style="top:980px;width:470px;color:var(--type1);font-weight:800">The promoter is out, but you're still in.</div>
+  <div class="body" id="s4b1" style="top:592px;width:440px">Tata Steel pays the promoter ₹2,100 for its whole stake.</div>
+  <div class="body" id="s4b2" style="top:800px;width:440px">The rest of your shares stay near the market price, ₹1,478.</div>
+  <div class="body" id="s4b3" style="top:1008px;width:440px;color:var(--loss);font-weight:800">That's ₹823 a share below the offer.</div>
   <div class="grain"></div><div class="vig"></div>
 </section>
 
@@ -101,9 +101,10 @@
   <div class="glow" id="s6g1"></div><div class="glow" id="s6g2"></div>
   <svg id="s6bars" width="1080" height="1350"></svg>
   
-  <div class="h" id="s6h1" style="top:214px">The promoter</div>
-  <div class="h" id="s6h2" style="top:316px">is out, but</div>
-  <div class="hero" id="s6hero" style="top:428px;color:var(--accent);font-size:132px">you're still in.</div>
+  <div class="h" id="s6h1" style="top:214px">The promoter is</div>
+  <div class="h" id="s6h2" style="top:316px">out, but existing</div>
+  <div class="h" id="s6h3" style="top:418px">shareholders</div>
+  <div class="hero" id="s6hero" style="top:530px;color:var(--accent);font-size:132px">are still in.</div>
   <div id="s6tiles"></div>
   <div class="grain"></div><div class="vig"></div>
 </section>
@@ -117,7 +118,14 @@ const set = (k,v)=>root.setProperty(k,v);
 set('--type1',T.type1); set('--type2',T.type2); set('--type3',T.type3); set('--loss',T.loss); set('--accent',T.gold);
 set('--blur',C.glass.white.blur); set('--gw-fill',C.glass.white.fill); set('--gw-rim',C.glass.white.rim);
 set('--gg-fill',C.glass.gold_dark.fill); set('--gg-rim',C.glass.gold_dark.rim); set('--gg-base-a',rgba(C.glass.gold_dark.base,.72));
-const GROUND={s2:C.slides['2'].ground,s3:C.slides['3'].ground,s4:C.slides['4'].ground,s6:C.slides['6'].ground};
+document.addEventListener('DOMContentLoaded',()=>{});
+const GROUND={s2:C.slides['2'].ground,s3:C.slides['3'].ground,s4:C.slides['4'].ground,s6:C.slides['5'].ground};
+// slide 2 is the light slide (editor 2026-11-25: "white background … easy and light"): local tokens from color.json `light`
+const L=C.light; (function(){const s2=document.getElementById('s2').style;
+  s2.setProperty('--type1',L.ink); s2.setProperty('--type2',L.body); s2.setProperty('--type3',L.kicker); s2.setProperty('--loss',L.loss);
+  s2.setProperty('--gw-fill',L.glass_white.fill); s2.setProperty('--gw-rim',L.glass_white.rim);
+  s2.setProperty('--gg-fill',L.glass_warm.fill); s2.setProperty('--gg-rim',L.glass_warm.rim); s2.setProperty('--gg-base-a','transparent');
+  document.getElementById('s2c1').style.boxShadow=L.glass_warm.shadow; document.getElementById('s2c2').style.boxShadow=L.glass_white.shadow;})();
 for(const id in GROUND) document.querySelector(`#${id} .bg`).style.background=GROUND[id];
 
 // grain: one deterministic noise tile (seeded LCG), shifted per frame
@@ -134,6 +142,7 @@ function enter(el,t,a,d=.55,dx=-40){ // from the left, blur to sharp (never upwa
 function land(el,t,a,d=.35){ // hero lands whole: blur-to-sharp + tiny settle
   const p=prog(t,a,d), e=oq(p); el.style.opacity=clamp(p*2.2); el.style.transform=`translateX(${(1-e)*-24}px) scale(${1.04-.04*e})`; el.style.transformOrigin='0 60%'; el.style.filter=p<1?`blur(${(1-e)*10}px)`:'none';}
 function glow(el,x,y,r,col,a){el.style.left=(x-r)+'px';el.style.top=(y-r)+'px';el.style.width=el.style.height=(2*r)+'px';el.style.background=rgba(col,a)}
+function glowL(el,x,y,r,css){el.style.left=(x-r)+'px';el.style.top=(y-r)+'px';el.style.width=el.style.height=(2*r)+'px';el.style.background=css}
 function drift(t,ph,amp){return Math.sin(t*0.55+ph)*amp}
 function grainShift(sl,t){sl.querySelector('.grain').style.transform=`translate(${Math.round((t*37)%64)-32}px,${Math.round((t*23)%64)-32}px)`}
 const NS='http://www.w3.org/2000/svg';
@@ -149,39 +158,39 @@ const S2={};
   const d=pts.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');
   const defs=el('defs',{},svg);
   const g=el('linearGradient',{id:'s2tr',gradientUnits:'userSpaceOnUse',x1:X0,y1:0,x2:X1,y2:0},defs);
-  el('stop',{offset:'0','stop-color':T.trail_b,'stop-opacity':.55},g); el('stop',{offset:'.35','stop-color':T.glow},g);
-  el('stop',{offset:'.7','stop-color':T.gold},g); el('stop',{offset:'.9','stop-color':T.core},g); el('stop',{offset:'1','stop-color':T.loss},g);
+  el('stop',{offset:'0','stop-color':L.trail_a,'stop-opacity':.55},g); el('stop',{offset:'.35','stop-color':L.trail_a},g);
+  el('stop',{offset:'.7','stop-color':L.trail_head},g); el('stop',{offset:'.9','stop-color':L.trail_b},g); el('stop',{offset:'1','stop-color':L.loss},g);
   const f=el('filter',{id:'s2bl',x:'-20%',y:'-50%',width:'140%',height:'200%'},defs); el('feGaussianBlur',{stdDeviation:'9'},f);
   // ₹2,100 rail: Tata Steel's price, the thread from the cover
-  S2.rail=el('line',{x1:X0,x2:X1,y1:ys(2100),y2:ys(2100),stroke:T.gold,'stroke-width':2,'stroke-dasharray':'10 10',opacity:0},svg);
+  S2.rail=el('line',{x1:X0,x2:X1,y1:ys(2100),y2:ys(2100),stroke:L.rail,'stroke-width':2,'stroke-dasharray':'10 10',opacity:0},svg);
   S2.railTag=document.createElement('div'); S2.railTag.className='abs tag'; S2.railTag.textContent="Tata Steel's price";
-  Object.assign(S2.railTag.style,{left:X0+'px',top:(ys(2100)+12)+'px',color:T.gold,opacity:0}); document.getElementById('s2').appendChild(S2.railTag);
-  S2.glowPath=el('path',{d,fill:'none',stroke:'url(#s2tr)','stroke-width':16,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#s2bl)',opacity:.85},svg);
+  Object.assign(S2.railTag.style,{left:X0+'px',top:(ys(2100)+12)+'px',color:L.rail,opacity:0}); document.getElementById('s2').appendChild(S2.railTag);
+  S2.glowPath=el('path',{d,fill:'none',stroke:'url(#s2tr)','stroke-width':16,'stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#s2bl)',opacity:.35},svg);
   S2.path=el('path',{d,fill:'none',stroke:'url(#s2tr)','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
   S2.len=S2.path.getTotalLength(); for(const p of [S2.path,S2.glowPath]){p.setAttribute('stroke-dasharray',S2.len)}
-  S2.head=el('circle',{r:11,fill:T.core},svg); S2.headGlow=el('circle',{r:34,fill:T.glow,filter:'url(#s2bl)'},svg);
+  S2.head=el('circle',{r:11,fill:L.trail_head},svg); S2.headGlow=el('circle',{r:30,fill:L.trail_a,filter:'url(#s2bl)'},svg);
   // axis row: dates under the two ends + the 16 Nov high marker
-  const mk=(txt,x,y,anchor)=>{const e=document.createElement('div');e.className='abs tag';e.textContent=txt;Object.assign(e.style,{top:y+'px',color:T.type3});
+  const mk=(txt,x,y,anchor)=>{const e=document.createElement('div');e.className='abs tag';e.textContent=txt;Object.assign(e.style,{top:y+'px',color:L.kicker});
     if(anchor==='r'){e.style.right=(1080-x)+'px'}else e.style.left=x+'px'; document.getElementById('s2').appendChild(e);return e};
   S2.d0=mk('24 Aug',X0,Y1+18); S2.d1=mk('Wed 12 PM',X1,Y1+18,'r');
   const hiIdx=pts.indexOf(Math.max(...pts)); S2.hiX=xs(hiIdx); S2.hiY=ys(pts[hiIdx]);
-  S2.hiTag=mk('16 Nov high',S2.hiX-200,S2.hiY-48); S2.hiTag.style.color=T.type2;
+  S2.hiTag=mk('16 Nov high',S2.hiX-200,S2.hiY-48); S2.hiTag.style.color=L.body;
   S2.fracHi=hiIdx/(pts.length-1);
   // faint rising-then-falling bars behind (the cover's bars, stepping up then down)
   const bars=document.getElementById('s2bars'); S2.bars=[];
-  for(let i=0;i<9;i++){const h=[120,170,230,290,360,300,210,140,90][i];const b=el('rect',{x:120+i*96,y:900-h,width:58,height:h,rx:6,fill:T.bars,opacity:0},bars);S2.bars.push(b)}
+  for(let i=0;i<9;i++){const h=[120,170,230,290,360,300,210,140,90][i];const b=el('rect',{x:120+i*96,y:900-h,width:58,height:h,rx:6,fill:L.bars,opacity:0},bars);S2.bars.push(b)}
 })();
 function seek2(t){
   const s=document.getElementById('s2'); grainShift(s,t);
-  glow(document.getElementById('s2g1'),880+drift(t,0,40),260+drift(t,1,30),420,T.hot,.30);
-  glow(document.getElementById('s2g2'),160+drift(t,2,40),1180+drift(t,3,30),460,T.crimson,.45);
+  glowL(document.getElementById('s2g1'),880+drift(t,0,40),260+drift(t,1,30),420,L.glow[0]);
+  glowL(document.getElementById('s2g2'),160+drift(t,2,40),1180+drift(t,3,30),460,L.glow[1]);
   enter(document.getElementById('s2k'),t,0,.35); enter(document.getElementById('s2h1'),t,.4); enter(document.getElementById('s2h2'),t,.6);
   land(document.getElementById('s2hero'),t,3.05,.35);
-  S2.bars.forEach((b,i)=>b.setAttribute('opacity',(.10*oc(prog(t,.5+i*.06,.6))).toFixed(3)));
+  S2.bars.forEach((b,i)=>b.setAttribute('opacity',oc(prog(t,.5+i*.06,.6)).toFixed(3)));
   const rp=oc(prog(t,.9,.6)); S2.rail.setAttribute('opacity',(.7*rp).toFixed(3)); S2.railTag.style.opacity=rp;
-  const p=ioc(prog(t,1.0,2.1)); const L=S2.len*p;
-  for(const q of [S2.path,S2.glowPath]) q.setAttribute('stroke-dashoffset',(S2.len-L).toFixed(1));
-  const pt=S2.path.getPointAtLength(Math.max(.01,L));
+  const p=ioc(prog(t,1.0,2.1)); const drawn=S2.len*p;
+  for(const q of [S2.path,S2.glowPath]) q.setAttribute('stroke-dashoffset',(S2.len-drawn).toFixed(1));
+  const pt=S2.path.getPointAtLength(Math.max(.01,drawn));
   const breathe=1+.12*Math.sin(t*3.2);
   S2.head.setAttribute('cx',pt.x); S2.head.setAttribute('cy',pt.y); S2.head.setAttribute('r',(11*breathe).toFixed(2)); S2.head.setAttribute('opacity',p>0?1:0);
   S2.headGlow.setAttribute('cx',pt.x); S2.headGlow.setAttribute('cy',pt.y); S2.headGlow.setAttribute('opacity',p>0?.8:0);
@@ -230,27 +239,38 @@ const S4={};
   [[0,T.steel_dark],[.22,T.steel_base],[.45,T.steel_hi],[.6,T.steel_mid],[.86,T.steel_dark],[1,T.steel_rim]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},v));
   const h=el('linearGradient',{id:'pipeH',x1:0,y1:0,x2:0,y2:1},defs);  // rung: shaded top→bottom
   [[0,T.steel_rim],[.12,T.steel_mid],[.38,T.steel_hi],[.62,T.steel_base],[1,T.steel_dark]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},h));
-  const hg=el('linearGradient',{id:'pipeG',x1:0,y1:0,x2:0,y2:1},defs);  // the promoter's rung, lit gold
+  const hg=el('linearGradient',{id:'pipeG',x1:0,y1:0,x2:0,y2:1},defs);  // the open offer's rung, lit gold
   [[0,T.core],[.25,T.gold],[.6,T.glow],[1,T.trail_b]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},hg));
+  const hl=el('linearGradient',{id:'pipeL',x1:0,y1:0,x2:0,y2:1},defs);  // the market rung where holders stand, lit in the loss tone
+  [[0,T.core],[.3,T.loss],[1,T.loss_deep]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},hl));
   const f=el('filter',{id:'s4bl',x:'-30%',y:'-100%',width:'160%',height:'300%'},defs); el('feGaussianBlur',{stdDeviation:'10'},f);
-  const RX0=596, RX1=716, Y0=580, Y1=1168, top=2350, bot=1300;
+  const RX0=572, RX1=692, Y0=580, Y1=1168, top=2350, bot=1300;
   const ys=p=>Y0+(Y1-Y0)*(top-p)/(top-bot); S4.ys=ys;
   S4.railL=el('rect',{x:RX0-13,y:Y0-24,width:26,height:Y1-Y0+40,rx:13,fill:'url(#pipeV)'},svg);
   S4.railR=el('rect',{x:RX1-13,y:Y0-24,width:26,height:Y1-Y0+40,rx:13,fill:'url(#pipeV)'},svg);
-  // ghost rungs every ₹100 where nobody stands: the missing steps of the fall
   S4.ghost=[];for(let p=2200;p>=1500;p-=100){if(p===2100)continue;S4.ghost.push(el('rect',{x:RX0,y:ys(p)-5,width:RX1-RX0,height:10,rx:5,fill:T.steel_base,opacity:0},svg))}
-  const R=[{p:2301.4,lab:'₹2,301 open offer',sub:'',ly:ys(2301.4)},{p:2100,lab:'',sub:'',gold:true,ly:ys(2100)},
-           {p:1459,lab:'₹1,459 Nuvama',ly:1032},{p:1420,lab:'₹1,420 Axis Capital',ly:1080},{p:1345,lab:'₹1,345 ICICI',ly:1128}];
+  // the gap the holder doesn't get: open offer ₹2,301.40 → market ₹1,478 (bracket left of the ladder)
+  const gx=540, gy0=ys(2301.4), gy1=ys(1478);
+  S4.gap=el('path',{d:`M ${gx+14} ${gy0} L ${gx} ${gy0} L ${gx} ${gy1} L ${gx+14} ${gy1}`,stroke:T.loss,'stroke-width':4,fill:'none','stroke-linejoin':'round'},svg);
+  S4.gapLen=S4.gap.getTotalLength(); S4.gap.setAttribute('stroke-dasharray',S4.gapLen);
+  const R=[{p:2301.4,lab:'₹2,301|open offer',ly:ys(2301.4),k:'gold'},{p:2100,lab:'',ly:ys(2100)},
+           {p:1478,lab:'₹1,478|market, Wed 12 PM',ly:1004,k:'loss'},{p:1459,lab:'',ly:0},{p:1420,lab:'',ly:0},{p:1345,lab:'',ly:0}];
   const box=document.getElementById('s4labels'); S4.rungs=[];
-  R.forEach((r,i)=>{const y=ys(r.p);
-    const glowR=r.gold?el('rect',{x:RX0-10,y:y-18,width:RX1-RX0+20,height:36,rx:18,fill:T.glow,filter:'url(#s4bl)',opacity:0},svg):null;
-    const rung=el('rect',{x:RX0-6,y:y-9,width:RX1-RX0+12,height:18,rx:9,fill:r.gold?'url(#pipeG)':'url(#pipeH)'},svg);
-    const lead=el('path',{d:`M ${RX1+16} ${y} L ${RX1+36} ${y} L ${RX1+52} ${r.ly} L ${RX1+64} ${r.ly}`,stroke:r.gold?T.gold:T.type3,'stroke-width':2,fill:'none',opacity:0},svg);
-    const lab=document.createElement('div');lab.className='abs tag fig';lab.textContent=r.lab;
-    Object.assign(lab.style,{left:(RX1+74)+'px',top:(r.ly-17)+'px',color:r.gold?T.gold:T.type2,fontWeight:r.gold?700:600,whiteSpace:'nowrap'});box.appendChild(lab);
-    S4.rungs.push({rung,lead,lab,glowR,y,gold:r.gold})});
-  // the two people on the ladder
-  const pill=(txt,cls)=>{const d=document.createElement('div');d.className='glass '+cls;d.innerHTML=`<div style="position:relative;padding:10px 22px;font:700 28px/1.2 Satoshi,sans-serif;white-space:nowrap">${txt}</div>`;
+  R.forEach((r)=>{const y=ys(r.p);
+    const glowR=r.k?el('rect',{x:RX0-10,y:y-18,width:RX1-RX0+20,height:36,rx:18,fill:r.k==='gold'?T.glow:T.loss,filter:'url(#s4bl)',opacity:0},svg):null;
+    const rung=el('rect',{x:RX0-6,y:y-9,width:RX1-RX0+12,height:18,rx:9,fill:r.k==='gold'?'url(#pipeG)':r.k==='loss'?'url(#pipeL)':'url(#pipeH)'},svg);
+    let lead=null,lab=null;
+    if(r.lab){lead=el('path',{d:`M ${RX1+16} ${y} L ${RX1+36} ${y} L ${RX1+52} ${r.ly} L ${RX1+64} ${r.ly}`,stroke:r.k==='gold'?T.gold:T.type2,'stroke-width':2,fill:'none',opacity:0},svg);
+      const [fg,desc]=r.lab.split('|'); lab=document.createElement('div');lab.className='abs tag';
+      lab.innerHTML=`<span class="fig" style="font-weight:700;color:${r.k==='gold'?T.gold:T.type1}">${fg}</span><br><span style="color:${T.type2}">${desc}</span>`;
+      Object.assign(lab.style,{left:(RX1+74)+'px',top:(r.ly-17)+'px',whiteSpace:'nowrap'});box.appendChild(lab)}
+    S4.rungs.push({rung,lead,lab,glowR,y})});
+  // the brokers' three rungs share one bracket + label
+  const by0=ys(1459), by1=ys(1345), bx=RX1+22;
+  S4.bk=el('path',{d:`M ${bx} ${by0} L ${bx+14} ${by0} L ${bx+14} ${by1} L ${bx} ${by1} M ${bx+14} ${(by0+by1)/2+4} L ${RX1+64} ${1104}`,stroke:T.type3,'stroke-width':2,fill:'none',opacity:0},svg);
+  S4.bkLab=document.createElement('div');S4.bkLab.className='abs tag';S4.bkLab.innerHTML=`<span class="fig" style="font-weight:700;color:${T.type1}">₹1,345–₹1,459</span><br><span style="color:${T.type2}">brokers' value</span>`;
+  Object.assign(S4.bkLab.style,{left:(RX1+74)+'px',top:'1087px',whiteSpace:'nowrap'});box.appendChild(S4.bkLab);
+  const pill=(txt,cls)=>{const d=document.createElement('div');d.className='glass '+cls;d.innerHTML=`<div style="position:relative;padding:8px 20px;font:700 28px/1.2 Satoshi,sans-serif;white-space:nowrap">${txt}</div>`;
     Object.assign(d.style,{borderRadius:'28px'});box.appendChild(d);return d};
   S4.prom=pill('Promoter: out','gold'); S4.you=pill('You','white');
   S4.RX0=RX0; S4.RX1=RX1;
@@ -261,39 +281,41 @@ function seek4(t){
   glow(document.getElementById('s4g2'),220+drift(t,2.4,40),1200+drift(t,.8,30),420,T.crimson,.50);
   enter(document.getElementById('s4k'),t,0,.35); enter(document.getElementById('s4h1'),t,.4); enter(document.getElementById('s4h2'),t,.6);
   land(document.getElementById('s4hero'),t,.95,.35);
-  // rails slide in from the left, then rungs one by one (top → bottom)
   const rp=oc(prog(t,1.1,.6)); for(const r of [S4.railL,S4.railR]){r.setAttribute('transform',`translate(${(-60*(1-rp)).toFixed(1)} 0)`);r.setAttribute('opacity',rp)}
   S4.ghost.forEach((g,i)=>g.setAttribute('opacity',(.22*oc(prog(t,1.5+i*.04,.4))).toFixed(3)));
-  S4.rungs.forEach((r,i)=>{const a=1.6+i*.28, p=oc(prog(t,a,.45));
+  S4.rungs.forEach((r,i)=>{const a=1.5+i*.18, p=oc(prog(t,a,.45));
     r.rung.setAttribute('transform',`translate(${(-50*(1-p)).toFixed(1)} 0)`); r.rung.setAttribute('opacity',p);
-    r.lead.setAttribute('opacity',oc(prog(t,a+.2,.3))); enter(r.lab,t,a+.2,.4,-24);
+    if(r.lead){r.lead.setAttribute('opacity',oc(prog(t,a+.2,.3))); enter(r.lab,t,a+.2,.4,-24)}
     if(r.glowR) r.glowR.setAttribute('opacity',(.75*oc(prog(t,a+.1,.5))*(0.85+.15*Math.sin(t*3))).toFixed(3));});
-  // the promoter sits on the ₹2,100 rung, then steps off the ladder to the right
-  const yP=S4.rungs[1].y, yY=S4.ys(1300)-26;
-  const pin=oc(prog(t,2.0,.4)), out=ioc(prog(t,3.1,.9));
-  // starts sitting on its rung over the ladder, then steps off to the right and stays readable: "Promoter: out"
-  Object.assign(S4.prom.style,{left:(S4.RX0-24+out*(S4.RX1+60-(S4.RX0-24)))+'px',top:(yP-29)+'px',opacity:pin.toFixed(3)});
-  const yin=oc(prog(t,3.7,.5));
-  Object.assign(S4.you.style,{left:(S4.RX0-130+(1-yin)*-40)+'px',top:(yY-30)+'px',opacity:yin});
-  enter(document.getElementById('s4b1'),t,1.3); enter(document.getElementById('s4b2'),t,2.6); enter(document.getElementById('s4b3'),t,4.0);
+  S4.bk.setAttribute('opacity',oc(prog(t,2.6,.4))); enter(S4.bkLab,t,2.6,.4,-24);
+  // promoter sits on ₹2,100, then steps off to the right ("out")
+  const yP=S4.rungs[1].y, pin=oc(prog(t,1.9,.4)), out=ioc(prog(t,2.7,.8));
+  Object.assign(S4.prom.style,{left:(S4.RX0-24+out*(S4.RX1+60-(S4.RX0-24)))+'px',top:(yP-27)+'px',opacity:pin.toFixed(3)});
+  // you stand on the market rung; then the gap to the offer draws down beside the ladder
+  const yM=S4.rungs[2].y, yin=oc(prog(t,3.2,.45));
+  Object.assign(S4.you.style,{left:(S4.RX0+12+(1-yin)*-40)+'px',top:(yM-27)+'px',opacity:yin});
+  const gp=ioc(prog(t,3.6,.7)); S4.gap.setAttribute('stroke-dashoffset',(S4.gapLen*(1-gp)).toFixed(1)); S4.gap.setAttribute('opacity',gp>0?1:0);
+  enter(document.getElementById('s4b1'),t,1.3); enter(document.getElementById('s4b2'),t,3.0); enter(document.getElementById('s4b3'),t,3.9);
 }
 
 // ------------------------------------------------------------ slide 6 · receipt
 const S6={};
 (function(){
   const tiles=[
-    ["Tata\u00a0Steel's tube units go to APL\u00a0Apollo for",'₹28,000 crore.','gold'],
-    ["The promoter's 26.38% stake goes to Tata\u00a0Steel at",'₹2,100 a share.','white'],
-    ['The open offer buys up to 26% of APL at','₹2,301.40 a share.','white'],
-    ['At noon on Wednesday, APL\u00a0Apollo traded at','₹1,478 on NSE.','gold'],
-    ['Brokers value each share at','₹1,345 to ₹1,459.','gold'],
-    ['Follow','Rupee Mechanics','white brand']];
+    ["Tube units go to APL\u00a0Apollo for",'₹28,000 crore.','gold'],
+    ['The promoter sells 26.38% of APL at','₹2,100 a share.','white'],
+    ['The open offer buys 26% of APL at','₹2,301.40 a share.','white'],
+    ['At noon on Wednesday, APL\u00a0Apollo traded at','₹1,478.','gold']];
   const box=document.getElementById('s6tiles'); S6.t=[];
   tiles.forEach(([tag,val,cls],i)=>{const c=i%2, r=Math.floor(i/2);
-    const d=document.createElement('div'); d.className='glass '+cls.split(' ')[0];
-    Object.assign(d.style,{left:(72+c*480)+'px',top:(594+r*186)+'px',width:'456px',height:'170px'});
-    d.innerHTML=`<div class="in" style="top:24px"><div class="tag ${tag.includes('₹')?'fig':''}">${tag}</div><div class="val44 fig" style="margin-top:6px;color:${cls.includes('brand')?T.gold:T.type1};font-family:'General Sans',sans-serif;font-weight:600">${val}</div></div>`;
+    const d=document.createElement('div'); d.className='glass '+cls;
+    Object.assign(d.style,{left:(72+c*480)+'px',top:(680+r*178)+'px',width:'456px',height:'162px'});
+    d.innerHTML=`<div class="in" style="top:22px"><div class="tag">${tag}</div><div class="val44 fig" style="margin-top:6px;color:${T.type1};font-family:'General Sans',sans-serif;font-weight:600">${val}</div></div>`;
     box.appendChild(d); S6.t.push(d)});
+  const cta=document.createElement('div'); cta.className='glass gold';
+  Object.assign(cta.style,{left:'72px',top:'1036px',width:'936px',height:'136px'});
+  cta.innerHTML=`<div class="in" style="top:22px"><div class="val44" style="color:${T.type1}"><b style="color:${T.gold};font-family:'General Sans',sans-serif;font-weight:700">Follow Rupee Mechanics</b> for such foresights in advance.</div></div>`;
+  box.appendChild(cta); S6.t.push(cta);
   const bars=document.getElementById('s6bars'); S6.bars=[];
   for(let i=0;i<9;i++){const h=[100,150,210,270,330,270,190,130,80][i];S6.bars.push(el('rect',{x:110+i*98,y:590-h,width:60,height:h,rx:6,fill:T.bars,opacity:0},bars))}
 })();
@@ -302,10 +324,10 @@ function seek6(t){
   glow(document.getElementById('s6g1'),900+drift(t,.7,40),300+drift(t,1.9,30),440,T.hot,.38);
   glow(document.getElementById('s6g2'),200+drift(t,2.9,40),1150+drift(t,.4,30),460,T.crimson_deep,.6);
   S6.bars.forEach((b,i)=>b.setAttribute('opacity',(.12*oc(prog(t,.3+i*.05,.6))).toFixed(3)));
-  enter(document.getElementById('s6h1'),t,.35); enter(document.getElementById('s6h2'),t,.55);
-  land(document.getElementById('s6hero'),t,.95,.35);
-  S6.t.forEach((d,i)=>enter(d,t,1.4+i*.22,.5));
-  const brand=S6.t[5]; const gl=prog(t,3.0,.8); brand.style.boxShadow=`0 30px 60px rgba(0,0,0,.35), 0 0 ${Math.round(60*Math.sin(Math.PI*gl))}px ${rgba(T.gold,.45)}`;
+  enter(document.getElementById('s6h1'),t,.35); enter(document.getElementById('s6h2'),t,.5); enter(document.getElementById('s6h3'),t,.65);
+  land(document.getElementById('s6hero'),t,1.0,.35);
+  S6.t.forEach((d,i)=>enter(d,t,1.45+i*.25,.5));
+  const brand=S6.t[4]; const gl=prog(t,3.0,.8); brand.style.boxShadow=`0 30px 60px rgba(0,0,0,.35), 0 0 ${Math.round(60*Math.sin(Math.PI*gl))}px ${rgba(T.gold,.45)}`;
 }
 
 // ------------------------------------------------------------ driver

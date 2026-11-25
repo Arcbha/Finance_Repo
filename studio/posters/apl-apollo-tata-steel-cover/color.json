@@ -4,7 +4,8 @@
   "quote": "Same red golden pallete and arrow colour",
   "reference": "studio/posters/apl-apollo-tata-steel-cover/reference.png",
   "bento_note": "use bento box glass morhism in further slides, dont over do but use it in visual inventory",
-  "bento_reference": "studio/posters/apl-apollo-tata-steel-cover/reference-bento.png"
+  "bento_reference": "studio/posters/apl-apollo-tata-steel-cover/reference-bento.png",
+  "slide2_note": "make the second slide white background based so that visual looks easy and light."
  },
  "theme": "red-gold-crash",
  "accent": "#EBD083",
@@ -75,8 +76,8 @@
    "accent": "#EBD083"
   },
   "2": {
-   "ground": "#0B0204",
-   "accent": "#EBD083"
+   "ground": "#FFF8F4",
+   "accent": "#7E000B"
   },
   "3": {
    "ground": "#7E000B",
@@ -87,11 +88,6 @@
    "accent": "#F2C98A"
   },
   "5": {
-   "ground": "#0B0204",
-   "accent": "#EBD083",
-   "note": "native photo meme, no palette"
-  },
-  "6": {
    "ground": "#A10007",
    "accent": "#EBD083"
   }
@@ -160,7 +156,24 @@
   "rgba(235,208,131,0.38)",
   "rgba(11,2,4,0.55)",
   "#2A140A",
-  "#140706"
+  "#140706",
+  "#FFF8F4",
+  "#2A0508",
+  "#5A1A1E",
+  "#8A3A3A",
+  "#C4000B",
+  "#D9300F",
+  "#C2200A",
+  "#F9D8C6",
+  "rgba(232,89,26,0.10)",
+  "rgba(255,255,255,0.72)",
+  "rgba(161,0,7,0.14)",
+  "rgba(126,0,11,0.16)",
+  "rgba(255,214,190,0.55)",
+  "rgba(232,80,31,0.28)",
+  "rgba(161,0,7,0.18)",
+  "rgba(237,156,73,0.28)",
+  "rgba(232,60,26,0.18)"
  ],
  "grade_vf": "eq=contrast=1.05:saturation=1.06,colorbalance=rs=0.03:bs=-0.02:rh=0.03:bh=-0.03,vignette=PI/6",
  "explainer": {
@@ -172,5 +185,45 @@
   "accent_role": "gold arrow = price line / trail / accent",
   "counter_role": "loss red for -21% and cuts"
  },
- "why": "Editor palette measured from reference (crimson #A10007 left to hot #E83C1A top-right, arrow core #F5F4F3 into gold #EBD083). Headline ground kept <= #B50006 for >=7:1; gold glow only at the arrow peak. Follow-on slides: near-black with red-gold glow, glass cards."
+ "why": "Editor palette measured from reference (crimson #A10007 left to hot #E83C1A top-right, arrow core #F5F4F3 into gold #EBD083). Headline ground kept <= #B50006 for >=7:1; gold glow only at the arrow peak. Follow-on slides: near-black with red-gold glow, glass cards.",
+ "light": {
+  "ground": "#FFF8F4",
+  "ink": "#2A0508",
+  "body": "#5A1A1E",
+  "kicker": "#8A3A3A",
+  "loss": "#C4000B",
+  "accent": "#D9300F",
+  "trail_a": "#E8501F",
+  "trail_b": "#A10007",
+  "trail_head": "#C2200A",
+  "rail": "#A10007",
+  "bars": "rgba(232,89,26,0.10)",
+  "glass_white": {
+   "fill": "rgba(255,255,255,0.72)",
+   "rim": "rgba(161,0,7,0.14)",
+   "shadow": "0 18px 50px rgba(126,0,11,0.16)"
+  },
+  "glass_warm": {
+   "fill": "rgba(255,214,190,0.55)",
+   "rim": "rgba(232,80,31,0.28)",
+   "shadow": "0 18px 50px rgba(161,0,7,0.18)"
+  },
+  "glow": [
+   "rgba(237,156,73,0.28)",
+   "rgba(232,60,26,0.18)"
+  ]
+ },
+ "light_contrasts": {
+  "ink": 17.79,
+  "body": 12.48,
+  "kicker": 7.28,
+  "loss": 5.96,
+  "accent": 4.56,
+  "trail_a": 3.57,
+  "trail_b": 7.94,
+  "trail_head": 5.7,
+  "rail": 7.94,
+  "loss_on_warm": 4.67,
+  "ink_on_warm": 13.94
+ }
 }

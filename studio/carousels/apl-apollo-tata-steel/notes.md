@@ -7,12 +7,12 @@ fetches, per brief). Every on-screen figure below has two independent sources; p
 ## Structure
 HOOK: Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (double-down): On Monday, each APL Apollo share fell 21%. Wednesday, each share hit a 15% lower circuit. If you held ₹1 lakh of it on Friday, it was worth about ₹69,700 by Wednesday noon.
+LOCK-IN (double-down): On Monday, each APL Apollo share fell 21%. Wednesday, each share hit a 15% lower circuit. ₹1 lakh from Friday was ₹69,700 by Wednesday noon.
 BODY 1 — insight: the market didn't punish the steel, it punished the bill: ₹28,000 crore at 24.8 times a year's operating profit, paid with debt first and new shares later.
 REHOOK 1: So who walks away happy?
-BODY 2 — insight: the promoter exits at ₹2,100; the open offer pays ₹2,301 but takes only 26% of APL; the rest stays with holders the brokers now value at ₹1,345–₹1,459.
-CLOSING: The promoter is out, but you're still in.
-CTA: Follow Rupee Mechanics, and read the next deal before the crowd does.
+BODY 2 — insight: the open offer pays ₹2,301 but only for 26% of APL; the promoter gets ₹2,100 for its whole stake; the rest of your shares stay near ₹1,478, ₹823 a share below the offer.
+CLOSING: The promoter is out, but existing shareholders are still in.
+CTA: Follow Rupee Mechanics for such foresights in advance.
 
 ## Brief
 - LENS: "deal + downgrades" (everyone) → follow the ₹28,000 crore: APL borrows it, Tata Steel spends it buying APL, the promoter exits at ₹2,100, holders like you keep the debt.
@@ -115,3 +115,5 @@ CTA: Follow Rupee Mechanics, and read the next deal before the crowd does.
 | ₹1 lakh on Friday → Wed 12 PM | ₹1,00,000 × 1,478 / 2,121.60 = ₹69,664 → "about ₹69,700" (69700) | from the two prices | — |
 | vs Tata Steel's ₹2,100 to the promoter | ₹622 below; ₹2,100 is 42% above ₹1,478 (computed) | — | — |
 NSE's own site could not be read from this machine (refused); the editor can confirm the 12 PM NSE print from any app.
+
+| Gap: open offer vs Wed 12 PM price | ₹2,301.40 − ₹1,478 = ₹823.40 → "₹823 a share" (823) | open offer row (filings + 2 outlets) | 12 PM row (NSE + BSE) |
