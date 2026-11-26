@@ -1,28 +1,117 @@
 {
   "chosen_by": "colorist",
+  "mode": "replicate family (editor 2026-11-26): same inks as the cover; replaces the kraft/cyan palette",
   "signals": {
-    "move": "policy shock: tariff proposed 12.5% -> 25%, relief path to 17% on a deal (Jan 2027); a threat with a ceiling and a floor, not a crash",
-    "news": "trade policy / Section 301 probe, 14 countries; sober, bureaucratic, tense",
-    "brand": "none; US government vs India, no brand colour to echo",
-    "sector": "chemicals, textiles, capital goods: freight, cartons, customs paper, stamped manifests",
-    "moment": "run-up to a Jan 2027 trade deal; Indian exporter's desk",
-    "hook_word": "DOUBLED: a stamp slammed on a shipping carton"
+    "move": "policy threat with a ceiling and floor: up to 25%, 17% with a deal vs 18% for four rivals",
+    "news": "trade policy / tariff proposal; tense, sober",
+    "brand": "none; the editor's reference sets the palette",
+    "sector": "exporters: chemicals, textiles, capital goods, pharma",
+    "moment": "post-market, 26 Nov 2026 closes",
+    "hook_word": "25% (huge condensed headline)"
   },
-  "direction_extended": "Editor's cover inspiration teaches: two-ink screenprint on warm paper, one hot ink owning big shapes, near-black as the second ink, grain. Extended into NEW territory: kraft cardboard ground (customs/freight world) with near-black ink and a cold signal-cyan stamp as the one hot ink, instead of cream + red (red/cream already used by recent posts and reels).",
   "theme": "paper",
-  "accent": "#00C2D1",
-  "counter": "#F2E6CF",
-  "ground": ["#C9A56F", "#B8935B"],
-  "ink": "#16120D",
-  "type": "#16120D",
-  "type_on_dark": "#F2E6CF",
-  "explainer": {
-    "ground": ["#16120D", "#221B12"],
-    "type": "#F2E6CF",
-    "accent_role": "cyan stamp/line carries over: the 17% relief path and the key figures",
-    "counter_role": "cream #F2E6CF for the 25% threat numerals and plates"
+  "accent": "#F3554A",
+  "counter": "#F8C4A8",
+  "ground": [
+    "#F3E2C8",
+    "#EFDCC0"
+  ],
+  "ink": "#1A0505",
+  "type": "#1A0505",
+  "type_on_dark": "#F3E2C8",
+  "inks": {
+    "paper": "#F3E2C8",
+    "red": "#F3554A",
+    "deep_red": "#BA342F",
+    "shadow": "#1A0505",
+    "oxblood": "#3E0B0A",
+    "highlight": "#F8C4A8"
   },
-  "approved": ["#00C2D1", "#F2E6CF", "#C9A56F", "#B8935B", "#16120D", "#221B12", "#E3C896", "#7A5B33", "rgba(22,18,13,0.14)", "rgba(22,18,13,0.55)", "rgba(0,194,209,0.18)", "rgba(242,230,207,0.12)"],
-  "grade_vf": "eq=contrast=1.07:saturation=1.04:gamma=0.98,colorbalance=rs=0.02:bs=-0.03:rh=0.02:bh=0.01,noise=alls=7:allf=t",
-  "why": "Kraft carton + ink black says freight and customs; cyan is the one cold hot-ink, the opposite of the usual tariff red, used on dark plates for contrast."
+  "grounds": {
+    "paper": {
+      "ground": "#F3E2C8",
+      "ink": "#1A0505",
+      "hot": "#F3554A",
+      "small_accent": "#BA342F",
+      "gain": "#1F6B4A",
+      "loss": "#B3261E",
+      "chrome": "#1A0505",
+      "wordmark": "#F3554A",
+      "swipe": "#BA342F"
+    },
+    "red": {
+      "ground": "#F3554A",
+      "ink": "#1A0505",
+      "hot": "#F3E2C8",
+      "small_accent": "#1A0505",
+      "gain": "#1A0505",
+      "loss": "#1A0505",
+      "chrome": "#1A0505",
+      "wordmark": "#F3E2C8",
+      "swipe": "#1A0505"
+    },
+    "oxblood": {
+      "ground": "#3E0B0A",
+      "ink": "#F3E2C8",
+      "hot": "#F3554A",
+      "small_accent": "#F8C4A8",
+      "gain": "#7FD6A0",
+      "loss": "#FF8A7A",
+      "chrome": "#F3E2C8",
+      "wordmark": "#F3554A",
+      "swipe": "#F8C4A8"
+    },
+    "shadow": {
+      "ground": "#1A0505",
+      "ink": "#F3E2C8",
+      "hot": "#F3554A",
+      "small_accent": "#F8C4A8",
+      "gain": "#7FD6A0",
+      "loss": "#F3554A",
+      "chrome": "#F3E2C8",
+      "wordmark": "#F3554A",
+      "swipe": "#F8C4A8"
+    }
+  },
+  "slide_roles": {
+    "cover": "paper (poster)",
+    "price/stock slides": "alternate paper and oxblood; red ground only for the one big-number slide",
+    "wild slide": "red ground, shadow-ink figures",
+    "meme": "shadow or paper",
+    "CTA / receipt": "paper then oxblood",
+    "rule": "neighbours never share a ground"
+  },
+  "gain": {
+    "on_paper": "#1F6B4A (5.07:1)",
+    "on_oxblood_or_shadow": "#7FD6A0 (9.6 / 11.3:1)",
+    "on_red": "none; use #1A0505 ink with an up arrow glyph"
+  },
+  "loss": {
+    "on_paper": "#B3261E (5.14:1)",
+    "on_oxblood": "#FF8A7A (7.29:1)",
+    "on_shadow": "#F3554A (5.81:1)",
+    "on_red": "#1A0505 ink with a down arrow glyph"
+  },
+  "contrast_notes": "on red ground: body #1A0505 (5.81); cream #F3E2C8 only for huge type (2.66, decorative). #F3554A on paper is display only; small text there is #BA342F (4.56) or #1A0505.",
+  "approved": [
+    "#F3E2C8",
+    "#EFDCC0",
+    "#F3554A",
+    "#BA342F",
+    "#1A0505",
+    "#3E0B0A",
+    "#812522",
+    "#DD554A",
+    "#F8C4A8",
+    "#1F6B4A",
+    "#B3261E",
+    "#7FD6A0",
+    "#FF8A7A",
+    "rgba(26,5,5,0.55)",
+    "rgba(26,5,5,0.14)",
+    "rgba(243,85,74,0.18)",
+    "rgba(243,226,200,0.12)"
+  ],
+  "grade_vf": "eq=contrast=1.04:saturation=1.02,noise=alls=5:allf=t",
+  "why": "One screenprint family: cream paper, vermilion and oxblood grounds; gain/loss are a deep green and brick red that read on each ground."
 }

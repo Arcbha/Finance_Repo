@@ -1,11 +1,59 @@
 {
   "chosen_by": "colorist",
-  "thread_of": "studio/carousels/news-20261126-1717/color.json",
-  "accent": "#00C2D1",
-  "counter": "#F2E6CF",
-  "ground": ["#C9A56F", "#B8935B"],
-  "ink": "#16120D",
-  "type": "#16120D",
-  "approved": ["#00C2D1", "#F2E6CF", "#C9A56F", "#B8935B", "#16120D", "#221B12", "#E3C896", "#7A5B33", "rgba(22,18,13,0.14)", "rgba(22,18,13,0.55)", "rgba(0,194,209,0.18)", "rgba(242,230,207,0.12)"],
-  "why": "Two-ink screenprint on kraft: ink-black figures/type, one cyan stamp ink for the tariff number. Cyan sits on ink-black blocks (never directly on kraft) for contrast. Cream is the third paper-white for highlights only."
+  "mode": "replicate (editor 2026-11-26): palette measured from the editor's reference, no novelty rotation",
+  "signals": {
+    "move": "policy threat with a ceiling and floor: up to 25%, 17% with a deal vs 18% for four rivals",
+    "news": "trade policy / tariff proposal; tense, sober",
+    "brand": "none; the editor's reference sets the palette",
+    "sector": "exporters: chemicals, textiles, capital goods, pharma",
+    "moment": "post-market, 26 Nov 2026 closes",
+    "hook_word": "25% (huge condensed headline)"
+  },
+  "measured_from": "studio/posters/news-20261126-1717-cover/reference.jpg",
+  "theme": "paper",
+  "paper": "#F3E2C8",
+  "accent": "#F3554A",
+  "ink": "#F3554A",
+  "counter": "#F8C4A8",
+  "shadow_ink": "#1A0505",
+  "oxblood": "#3E0B0A",
+  "mid": "#BA342F",
+  "highlight": "#F8C4A8",
+  "ground": [
+    "#F3E2C8",
+    "#EFDCC0"
+  ],
+  "type": "#F3554A",
+  "type_small": "#BA342F",
+  "type_on_dark": "#F3E2C8",
+  "figure_ramp": [
+    "#1A0505",
+    "#3E0B0A",
+    "#812522",
+    "#BA342F",
+    "#DD554A",
+    "#F3554A",
+    "#F8C4A8"
+  ],
+  "figure_ramp_note": "duotone map for Trump photo: black->#1A0505, shadows->#3E0B0A/#812522, mid->#BA342F, lights->#F3554A, highlights->#F8C4A8; stipple/grain in shadow ink",
+  "contrast": {
+    "red_on_paper": 2.66,
+    "deep_red_on_paper": 4.56,
+    "note": "#F3554A on paper is display-only (>=3:1 not met, same as reference, size >=200px); credit lines/small text use #BA342F (4.56) or #1A0505 (15.5)"
+  },
+  "approved": [
+    "#F3E2C8",
+    "#EFDCC0",
+    "#F3554A",
+    "#BA342F",
+    "#1A0505",
+    "#3E0B0A",
+    "#812522",
+    "#DD554A",
+    "#F8C4A8",
+    "rgba(26,5,5,0.55)",
+    "rgba(243,85,74,0.18)"
+  ],
+  "grade_vf": "eq=contrast=1.04:saturation=1.02,noise=alls=5:allf=t",
+  "why": "Replicate mode: paper, vermilion ink and near-black oxblood shadow measured off the reference; the figure is one red ramp."
 }
