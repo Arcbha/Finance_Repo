@@ -14,6 +14,8 @@ on WHICH branch, and what the next step was.
                                             (--agent / --progress feed RM Inbox's live bar: who is working, how far)
     python3 engine/jobs.py beat [<id>]                          heartbeat + commit + push (long stages: every ~20 min)
     python3 engine/jobs.py block <id> "<what the editor must decide>"   waiting on the editor (paid credits, sign-off)
+                                            (RM Inbox's live bar shows it: answered in the app for GitHub runs; a chat run
+                                            shows "Open the chat" — the job records where it runs and the chat's link)
     python3 engine/jobs.py unblock <id>
     python3 engine/jobs.py done <id> [--note "…"]
     python3 engine/jobs.py next [--any]     → "RESUME <id> …" for the job to continue, or "NONE"
@@ -65,10 +67,22 @@ def load(i):
     return json.loads(p.read_text())
 
 
+def where():
+    """where this run lives, for RM Inbox: a GitHub Action, a claude.ai chat (with its link), or a computer/codespace"""
+    if os.environ.get("GITHUB_ACTIONS"):
+        return {"where": "github"}
+    sid = os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "")
+    if sid:
+        return {"where": "chat", "session_url": "https://claude.ai/code/session_" + sid.removeprefix("cse_")}
+    return {"where": "computer"}
+
+
 def save(j, msg):
     JOBS.mkdir(parents=True, exist_ok=True)
     j["updated"] = now()
     j["branch"] = branch()
+    j.pop("session_url", None)
+    j.update(where())
     (JOBS / f"{j['id']}.json").write_text(json.dumps(j, indent=1, ensure_ascii=False) + "\n")
     checkpoint(msg)
 
@@ -191,6 +205,8 @@ def main():
     elif a.cmd == "block":
         j = load(A[0]); j["status"] = "blocked"; j["blocked"] = " ".join(A[1:]) or "needs the editor"
         history(j, "blocked", j["blocked"]); save(j, f"job {A[0]}: waiting on the editor")
+        if j.get("where") == "chat":
+            print(f"RM Inbox shows this question with a button that opens this chat: {j['session_url']}")
     elif a.cmd == "unblock":
         j = load(A[0]); j["status"] = "open"; j.pop("blocked", None)
         history(j, "unblocked"); save(j, f"job {A[0]}: unblocked")
