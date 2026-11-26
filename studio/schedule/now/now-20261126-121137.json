@@ -2,6 +2,10 @@
   "mode": "brief",
   "note": "first live test from Claude Code",
   "added": "2026-11-26T12:11:37+05:30",
-  "status": "pending",
-  "by": "claude-code-test"
+  "status": "failed",
+  "by": "claude-code-test",
+  "started": "2026-11-26T12:12:51+05:30",
+  "result": "news/morning/2026-11-26/brief-1212.json",
+  "finished": "2026-11-26T12:13:30+05:30",
+  "error": "The CLAUDE_CODE_OAUTH_TOKEN secret isn't set on Finance_Repo. One-time: run `claude setup-token` in the codespace terminal, copy the token, then GitHub → Finance_Repo → Settings → Secrets and variables → Actions → New repository secret named CLAUDE_CODE_OAUTH_TOKEN. Then tap Top 5 now again."
 }
