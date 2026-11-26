@@ -752,6 +752,40 @@ ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD
 CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
 
 
+# the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8): posts made before the rule keep their covers
+COVER_STORY_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel",
+                             "market-rally-nov25"}
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+def cover_story_problems(ct, cover, rest):
+    norm = lambda t: re.sub(r"[\s,*_^]+", " ", str(t)).lower().strip()
+    st, probs = ct.get("story") or {}, []
+    for k in ("news", "shows"):
+        if not st.get(k): probs.append(f"coverTest.story.{k} missing")
+    anchors = [a for a in (st.get("anchor") or []) if str(a).strip()]
+    if not anchors: probs.append("coverTest.story.anchor empty (1–3 terms from the news: the subject, a key figure)")
+    on_cover = norm(" ".join([str(cover.get(k, "")) for k in ("title", "kicker", "sub", "figure", "figureLabel")] + [str(st.get("shows", ""))]))
+    after = norm(" ".join(_strings(rest)))
+    for a in anchors:
+        if norm(a) not in on_cover: probs.append(f"anchor '{a}' not on the cover (title/kicker/sub/shows)")
+        if norm(a) not in after: probs.append(f"anchor '{a}' not in the slides that follow")
+    for n, r in enumerate(ct.get("inspiration") or [], 1):
+        if not (isinstance(r, dict) and r.get("ref") and r.get("took") and r.get("ours")):
+            probs.append(f"inspiration[{n}] needs ref + took (the grammar) + ours (from this story)")
+    return probs
+
+
 # the solo follow slide (editor 2026-11-25, studio/follow/README.md): every post made after the rule ends on it; these came before
 FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}
 
@@ -1086,6 +1120,13 @@ def audit(slug, d, spec, slides, theme, meas):
     if int(ct.get("score", 0)) < 5: probs.append(f"3-second test {ct.get('score', 0)}/5")
     check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",
           "studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5")
+    # the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8): the cover's picture comes from the news the slides tell;
+    # references / editor visuals lend the treatment only. Every coverTest.story.anchor must be on the cover AND in the slides after it
+    if slug not in COVER_STORY_GRANDFATHERED:
+        cs = cover_story_problems(ct, cov, slides[1:])
+        st = ct.get("story") or {}
+        check("Cover drives the story", not cs, "; ".join(cs) or f"shows: {st.get('shows', '')} · anchors {', '.join(st.get('anchor', []))} on the cover and in the slides",
+              "studio/COVER-PLAYBOOK.md §8: the focal object comes from this news; coverTest.story {news, shows, anchor[]} + inspiration[] {ref, took, ours}")
     # cover budget (COVER-PLAYBOOK §6, E-042): the object is the poster, the type is a few loud words. Measured on the burnt-in text of
     # the cover's final frame (brand chrome and the object's own print excluded): ≤ 12 words in ≤ 3 groups; heroShare ≥ 35 % when declared
     sx = SHOT_TXT.get(0) or []
