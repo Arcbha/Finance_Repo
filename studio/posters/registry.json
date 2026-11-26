@@ -462,27 +462,32 @@
   "for": "post",
   "carousel": "trump-tariff-exporters",
   "story": "trump-tariff-exporters",
-  "recipe": "textile-heat",
+  "recipe": "textile-puppet",
   "recipes": [
-   "textile-heat",
+   "textile-puppet",
+   "map-screen",
    "paper-ground"
   ],
   "moves": [
    "two-pass-screenprint",
-   "heat-haze-sun",
+   "goods-on-marionette-strings",
    "code-drawn-textiles",
+   "violet-screened-map",
+   "blue-knots",
    "made-in-india-woven-label",
    "hero-figure-in-ink",
-   "open-left-text-column"
+   "open-left-text-column",
+   "strings-from-off-frame"
   ],
-  "newMove": "heat-haze-sun",
+  "newMove": "goods-on-marionette-strings",
   "palette": {
    "ground": "#FBFAF7",
-   "ink": "#E2492D",
-   "shadow": "#4A160E",
-   "type": "#17141A",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
    "accent": "#2D6A9F",
-   "secondary": "#85599C"
+   "type": "#17141A"
   },
   "fonts": {
    "display": "Sofia Sans Extra Condensed 860",
