@@ -302,6 +302,14 @@ def main():
         for kind, iid, x in d:
             slug = start(iid)
             build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler")
+        # references the editor sent (RM Inbox → References) are studied at the next run (editor 2026-11-27)
+        idx = ROOT / "references/index.json"
+        new = [c["id"] for c in (json.loads(idx.read_text()).get("cards", []) if idx.exists() else []) if not c.get("studied") or c.get("rerouted")]
+        busy = any(json.loads(q.read_text()).get("kind") == "study" and json.loads(q.read_text()).get("status") in ("pending", "running", "limited")
+                   for q in (ROOT / "studio/schedule/build").glob("*.json"))
+        if new and not busy:
+            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
+            d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
     elif a.cmd == "start":
         start(A[0])

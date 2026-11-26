@@ -72,5 +72,5 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 ## 6. Do-not list
 - Never type a colour the colorist hasn't approved (`studio/posters/<slug>/color.json`; render is blocked otherwise).
 - Never carry over a reference's brand name, logo, copy text or its person/character (replicate mode included).
-- Never an AI-generated likeness of a real person; a real, licensed photo with its credit.
+- Never an AI-generated likeness of a real person; a real photo (any source — licences are held, P12) with its source URL.
 - Never a figure without two sources (`data-cite` or `facts[]`).

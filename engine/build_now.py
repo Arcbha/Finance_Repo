@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "revise", "rate", "resume")
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "revise", "rate", "resume", "study")   # study: /study on new references (queued by the hourly scheduler)
 
 
 def now():
@@ -91,7 +91,7 @@ def prepare():
 
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
-    if kind in ("rate", "resume"):
+    if kind in ("rate", "resume", "study"):
         return ok, "", ""
     if kind == "revise":
         for k in ("carousel", "poster"):

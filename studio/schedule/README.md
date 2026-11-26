@@ -132,3 +132,7 @@ bookmarks that have pictures.
 **Setup for the second account:** on each account run `claude setup-token`, then Finance_Repo → Settings → Secrets and variables →
 Actions → New repository secret: `CLAUDE_TOKEN_A` (first account) and `CLAUDE_TOKEN_B` (second). Nothing else changes; until then
 the original secret is used alone.
+
+## 2026-11-27 additions
+- **Study from the app:** RM Inbox → **References** (its own tab). The hourly scheduler (`schedule.py github-queue`) queues one build-now request of kind `study` whenever `references/index.json` has unstudied or re-routed cards and no study request is waiting; build-now pulls the reference videos from LFS and runs `/study`.
+- **Cover art picker:** Pre & Post → Choose cover art writes the same `studio/artwork/bm-<id>-<slot>/` as before, in one commit per choice (the old one deleted in the same commit); "No cover art" deletes it.
