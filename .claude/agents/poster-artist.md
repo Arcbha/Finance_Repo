@@ -40,7 +40,11 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
    studio/posters/<slug>`), then resumes you for **Phase B** (steps 4–8): build only with the tokens in `color.json`; a colour you
    need that isn't there goes back as a request (`approve`), never into the code. `engine/poster.py render` refuses to build until
    `python3 engine/color_gate.py` passes. Neutrals (black, white, greys) are free.
-4. **Assets.** A real, licensed photo of the subject (Wikimedia Commons first: `engine/assets.py` helpers, `commons_url()`),
+4. **Assets — covers are code-built (editor 2026-11-26, FIRM):** "For cover generally go with the code build as we need customised options and generic internet images won't do."
+   The cover's art is built in code (SVG / canvas / three.js / recipes): the scene, props, hands, maps, objects and the illustration treatment are drawn
+   for THIS story, never a downloaded stock or web image used as the picture. A licensed photo may serve only as raw material for a real person's
+   likeness (face/torso), redrawn into the post's illustration style; everything around it is code-built.
+   Otherwise: a real, licensed photo of the subject (Wikimedia Commons first: `engine/assets.py` helpers, `commons_url()`),
    chosen by gaze/pose for the concept (a straight-to-lens design needs a frontal photo). Save to `studio/posters/<slug>/assets/`,
    credit in `credits[]` and notes.md. Logos only as small marks, never on a carousel cover's chrome zones.
 5. **Scaffold + layers.** `python3 engine/poster.py new <slug> [--cover <carousel>] [--replicate]`. Pin landmarks with

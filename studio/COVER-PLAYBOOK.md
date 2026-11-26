@@ -89,6 +89,12 @@ Instagram shows slide 1 in the profile grid, and for a video its first frame (no
 (`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
 aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (under 20 px of air after the crop) fails. Audit "Grid thumbnail" measures the burnt-in text.
 
+## 7b. Covers are code-built (editor 2026-11-26, FIRM)
+Editor: "For cover generally go with the code build as we need customised options and generic internet images won't do." Every cover's art is
+built in code for this story (scenes, props, hands, maps, objects, the illustration treatment). Internet images never stand in as the picture;
+a licensed photo of a real person is raw material for the likeness only, redrawn in the cover's style. Record `coverTest.build: "code"` and
+list in notes.md what is drawn vs what photo (if any) feeds the likeness.
+
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
 but make things basis the news that follows." Refined the same day, on the green-bull cover (`market-rally-nov25`): "not necessary all
