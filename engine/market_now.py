@@ -157,10 +157,10 @@ def finish(rid, code):
         if log and Path(log).exists():
             said = " ".join(Path(log).read_text(errors="ignore").split())[-300:]
         if "invalid api key" in said.lower() or "authentication" in said.lower():
-            err = (f"Claude couldn't sign in: “{said}”. The secret's value is wrong — paste it again (the whole sk-ant-… text, "
+            err = (f"Claude couldn't sign in: “{said}”. The OAuth token in the secret is wrong or expired — make a fresh one with `claude setup-token` and paste it (the whole sk-ant-oat… text, "
                    "nothing else) in Finance_Repo → Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY → Update.")
-        elif "credit" in said.lower() or "billing" in said.lower() or "budget" in said.lower():
-            err = f"Claude stopped: “{said}”. Check the API account's credits (console.anthropic.com → Billing), then tap again."
+        elif re.search(r"usage limit|limit reached|rate.?limit|resets?", said, re.I):
+            err = f"Your Claude plan's usage limit was reached (“{said[-120:]}”). Tap Top 5 now again after it resets."
         else:
             err = (f"Claude finished without writing the brief" + (f": “{said}”" if said else "") + ". Tap again; if it repeats, "
                    "open the market-now run in GitHub → Actions.")
