@@ -40,12 +40,12 @@
   {
    "type": "cover",
    "poster": "trump-tariff-exporters-cover",
-   "title": "Trump turns up the heat",
+   "title": "Trump pulls the strings",
    "kicker": "टैरिफ · up to 25%",
    "slot": "signature",
    "component": "HOOK",
-   "look": "two-pass-ink-screen-hero",
-   "source": "poster-artist: two-pass screenprint hero cover (editor ref: Dragon Ball hero posters, inspiration)",
+   "look": "ink-puppeteer-hero",
+   "source": "poster-artist: code-built ink puppeteer hero (editor ref: Dragon Ball hero posters, inspiration; Trump likeness from the official portrait)",
    "palette": {
     "ground": "#F1E6CC",
     "accent": "#2D6A9F"
@@ -91,14 +91,13 @@
     "60%",
     "Welspun Living earns about 60% of its revenue in the US.",
     "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.",
-    "Textiles are not alone in the line.",
-    "Made in India (woven label, object print)"
+    "Shrimp, chemicals and solar stand next in line."
    ],
    "slot": "wild",
    "wild": true,
    "component": "BODY 1",
-   "look": "halftone-textile-heat",
-   "source": "poster-artist: cover-art continuation, red-ink halftone textiles",
+   "look": "marionette-export-goods",
+   "source": "poster-artist: code-built continuation, export goods on puppet strings",
    "palette": {
     "ground": "#FBFAF7",
     "accent": "#2D6A9F"
@@ -147,7 +146,7 @@
     "“More a tactic to apply pressure on India.”",
     "Ventura's Vinit Bolinjkar",
     "Near-term volatility, pressure on earnings.",
-    "On 26 Nov, Welspun Living closed up 1.4%. Nifty Chemicals rose 0.9%."
+    "On 26 Nov, Welspun Living’s share price closed 1.4% higher. Nifty Chemicals: a rise of 0.9% on the day."
    ],
    "slot": "proof",
    "component": "BODY 3",
@@ -171,10 +170,14 @@
     "25%",
     "With a deal",
     "17%",
-    "Comments due 5 Jan 2027",
-    "US hearing from 25 Jan 2027",
-    "On the list: textiles, seafood, chemicals, solar, engineering",
-    "Spared: IT services, medicines",
+    "Comments due",
+    "By 5 Jan 2027.",
+    "US hearing",
+    "From 25 Jan 2027.",
+    "On the list",
+    "Textiles, seafood, chemicals, solar and engineering.",
+    "Spared",
+    "IT services and medicines.",
     "Save this and check back after the 25 January hearing."
    ],
    "slot": "data",
@@ -214,5 +217,5 @@
    "chromeInk": "dark"
   }
  ],
- "caption": "Trump turns up the heat on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance."
+ "caption": "Trump pulls the strings on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance."
 }
