@@ -1,5 +1,5 @@
 {
- "title": "Trump turns up the heat",
+ "title": "Trump pulls the strings",
  "story": "trump-tariff-exporters",
  "mode": "learn",
  "for": "carousel-cover",
@@ -15,425 +15,466 @@
  ],
  "concepts": [
   {
-   "name": "D · the puppeteer (editor brief)",
-   "recipe": "ink-screen-figure + map-screen",
-   "ground": "cream paper",
-   "display": "Sofia Sans Extra Condensed 860",
-   "focal": "front-facing Trump with a marionette crossbar, India hanging on strings",
-   "newMove": "marionette-map",
-   "why": "the editor's picture: who holds the strings, and over what"
+   "name": "A · the puppeteer (editor scene)",
+   "recipe": "ink-art (photo + code-drawn tone maps) over paper-grain",
+   "ground": "warm cream poster paper, quiet grain, nothing behind the figure",
+   "display": "League Gothic, wdth 85, sentence case",
+   "focal": "Trump's two hands on wooden control bars, strings taut to a raised India on a globe",
+   "newMove": "code-drawn-puppeteer-hands",
+   "why": "the news is leverage: a proposed US rate that India's exporters must dance to; hands + strings + India say it without a chart"
   },
   {
-   "name": "A · the man at the stove",
-   "recipe": "ink-screen-figure (two-pass screenprint)",
-   "ground": "warm cream poster paper, quiet, printed",
-   "display": "Sofia Sans Extra Condensed 860",
-   "focal": "Trump's profile head, printed in heat-red ink, staring right at a vertical Devanagari line 'heat on exports'",
-   "newMove": "two-pass-screenprint",
-   "why": "the man who sets the rate IS the heat: his face is printed in the burning ink; his gaze lands on the exporters (the Devanagari line) - mix of literal (the person) and metaphor (heat)"
+   "name": "B · the tag on the map",
+   "recipe": "ink-art figure, one giant price tag",
+   "ground": "cream, a red heat bloom at the foot",
+   "display": "Sofia Sans Extra Condensed",
+   "focal": "a huge '25%' price tag tied to India's coast, Trump behind it, small",
+   "newMove": "price-tag-as-seal",
+   "why": "literal rate, but the person shrinks and the tag reads as retail, not policy"
   },
   {
-   "name": "B · thermometer seal",
-   "recipe": "halftone-field + a giant thermometer seal",
-   "ground": "cream paper with a red heat bloom from the bottom",
+   "name": "C · the shadow over the coast",
+   "recipe": "ink-art figure + cast shadow",
+   "ground": "cream with a long violet shadow",
    "display": "League Gothic",
-   "focal": "a round thermometer dial reading 25 / 17, Trump small inside the seal",
-   "newMove": "dial-seal",
-   "why": "literal rate, but the person shrinks and two numbers split the focus"
-  },
-  {
-   "name": "C · the stamp hand",
-   "recipe": "duotone",
-   "ground": "cream",
-   "display": "Antonio",
-   "focal": "a tariff stamp pressing on a stack of export cartons",
-   "newMove": "stamp-pressing-cartons",
-   "why": "good metaphor but no hero figure: the editor asked for the hero-cover genre"
+   "focal": "Trump's silhouette casting a shadow across India's western coast and ports",
+   "newMove": "figure-casts-map-shadow",
+   "why": "strong mood, but a shadow says 'threat' without the control the story is about (a deal can lower it to 17%)"
   }
  ],
+ "chosen": "A",
  "moves": [
-  "marionette-map",
-  "two-pass-screenprint",
-  "body-window-dissolve",
-  "rotated-devanagari-spine",
-  "sun-seal-emblem",
-  "bilingual-tag-stack",
-  "accent-plate-word",
-  "crown-overlaps-headline"
+  "code-drawn-puppeteer-hands",
+  "stepped-ink-illustration",
+  "raised-map-on-lit-globe",
+  "strings-tied-to-states",
+  "hanging-price-tags",
+  "tall-condensed-title-stack",
+  "crown-overlaps-headline",
+  "upright-devanagari-column",
+  "control-cross-emblem",
+  "bilingual-label-stack",
+  "paper-knockout-behind-figure"
  ],
- "newMove": "marionette-map",
+ "newMove": "code-drawn-puppeteer-hands",
  "palette": {
   "ground": "#F1E6CC",
   "ink": "#E2492D",
   "shadow": "#4A160E",
   "secondary": "#85599C",
+  "secondary_shadow": "#3A2347",
   "accent": "#2D6A9F",
   "type": "#4A160E"
  },
  "fonts": {
-  "display": "Sofia Sans Extra Condensed 860",
-  "body": "Satoshi 500/700",
+  "display": "League Gothic (wdth 85)",
+  "body": "Satoshi 700",
   "devanagari": "Mukta 800/600"
  },
  "layers": [
   {
-   "recipe": "paper-ground",
+   "recipe": "paper-grain",
    "out": "paper.png",
    "paper": "#F1E6CC",
-   "cloud": 0.045,
-   "fibre": 0.022,
-   "grain": 3.0,
-   "seed": 5,
-   "light": {
-    "center": [
-     0.45,
-     0.4
-    ],
-    "amount": 0.08
-   },
-   "slope": [
-    0.08,
-    0.14
-   ]
+   "cloud": 0.03,
+   "grain": 3.2,
+   "fibre": 0.025,
+   "seed": 7
   },
   {
-   "recipe": "ink-screen-figure",
-   "out": "figure.png",
-   "mask_out": "figure-mask.png",
-   "photo": "assets/trump-official-2025.jpg",
-   "polygon": [
-    [
-     0,
-     3300
-    ],
-    [
-     0,
-     2086
-    ],
-    [
-     191,
-     2001
-    ],
-    [
-     382,
-     1916
-    ],
-    [
-     552,
-     1789
-    ],
-    [
-     680,
-     1725
-    ],
-    [
-     680,
-     1640
-    ],
-    [
-     616,
-     1555
-    ],
-    [
-     574,
-     1400
-    ],
-    [
-     550,
-     1308
-    ],
-    [
-     558,
-     1150
-    ],
-    [
-     574,
-     991
-    ],
-    [
-     590,
-     833
-    ],
-    [
-     598,
-     675
-    ],
-    [
-     637,
-     548
-    ],
-    [
-     701,
-     437
-    ],
-    [
-     796,
-     374
-    ],
-    [
-     922,
-     311
-    ],
-    [
-     1112,
-     279
-    ],
-    [
-     1350,
-     271
-    ],
-    [
-     1587,
-     287
-    ],
-    [
-     1746,
-     342
-    ],
-    [
-     1872,
-     422
-    ],
-    [
-     2000,
-     501
-    ],
-    [
-     2078,
-     564
-    ],
-    [
-     2141,
-     643
-    ],
-    [
-     2141,
-     722
-    ],
-    [
-     2078,
-     833
-    ],
-    [
-     2031,
-     960
-    ],
-    [
-     2015,
-     1087
-    ],
-    [
-     2000,
-     1182
-    ],
-    [
-     1983,
-     1308
-    ],
-    [
-     1891,
-     1385
-    ],
-    [
-     1912,
-     1512
-    ],
-    [
-     1870,
-     1619
-    ],
-    [
-     1806,
-     1725
-    ],
-    [
-     1785,
-     1895
-    ],
-    [
-     1912,
-     1959
-    ],
-    [
-     2125,
-     2022
-    ],
-    [
-     2337,
-     2107
-    ],
-    [
-     2550,
-     2171
-    ],
-    [
-     2550,
-     3300
-    ]
-   ],
-   "wisps": {
-    "band": 0
-   },
-   "feather": 2.5,
-   "place": {
-    "src": [
-     0,
-     0
-    ],
-    "css": [
-     207.6,
-     331.0
-    ],
-    "zoom": 0.262
-   },
-   "levels": {
-    "black": 0.02,
-    "white": 0.8,
-    "gamma": 1.0,
-    "local": 0.7,
-    "local_blur": 90
-   },
-   "mid": {
-    "color": "#E2492D",
-    "angle": 15,
-    "pitch": 4.6,
-    "from": 0.1,
-    "to": 0.46
-   },
-   "deep": {
-    "color": "#4A160E",
-    "angle": 75,
-    "pitch": 4.6,
-    "from": 0.3,
-    "to": 0.82,
-    "offset": [
-     0.6,
-     0.4
-    ]
-   },
-   "grain": 0.05,
-   "seed": 11,
-   "smooth": 3,
-   "window": {
-    "center": [
-     560,
-     690
-    ],
-    "radius": [
-     360,
-     450
-    ],
-    "hard": 0.6
-   }
-  },
-  {
-   "recipe": "map-screen",
-   "out": "map.png",
-   "svg": "assets/india-map.svg",
-   "box": [
-    410,
-    1048,
-    300,
-    300
-   ],
-   "anchors": [
-    "jk",
-    "gj",
-    "ar",
-    "mp"
-   ],
-   "anchors_out": "map-anchors.json",
-   "tone": {
-    "top": 0.26,
-    "bottom": 0.74,
-    "noise": 0.12
-   },
-   "edge": 1.3,
-   "mid": {
-    "color": "#85599C",
-    "angle": 45,
-    "pitch": 4.0,
-    "from": 0.06,
-    "to": 0.42
-   },
-   "deep": {
-    "color": "#3A2347",
-    "angle": 105,
-    "pitch": 4.0,
-    "from": 0.44,
-    "to": 0.98,
-    "offset": [
-     0.5,
-     0.4
-    ]
-   },
-   "bars": [
+   "recipe": "svg-tone",
+   "out": "t-suit.png",
+   "page": "art/props.html",
+   "rev": 1,
+   "groups": [
     {
-     "x": 360,
-     "y": 985,
-     "w": 400,
-     "h": 18,
-     "r": 9,
-     "tone": 0.45
+     "name": "suit",
+     "out": "t-suit.png"
     },
     {
-     "x": 551,
-     "y": 945,
-     "w": 18,
-     "h": 96,
-     "r": 9,
-     "tone": 0.45
+     "name": "arms",
+     "out": "t-arms.png"
+    },
+    {
+     "name": "globe",
+     "out": "t-globe.png"
+    },
+    {
+     "name": "india",
+     "out": "t-india.png"
+    },
+    {
+     "name": "bars",
+     "out": "t-bars.png"
+    },
+    {
+     "name": "hands",
+     "out": "t-hands.png"
     }
    ],
-   "seed": 13
+   "anchors_out": "anchors.json"
+  },
+  {
+   "recipe": "ink-art",
+   "out": "art.png",
+   "mask_out": "art-mask.png",
+   "paper": "#F1E6CC",
+   "inks": {
+    "red": {
+     "deep": "#4A160E",
+     "mid": "#E2492D"
+    },
+    "violet": {
+     "deep": "#3A2347",
+     "mid": "#85599C"
+    }
+   },
+   "levels": [
+    0.24,
+    0.4,
+    0.58,
+    0.78
+   ],
+   "hatch": {
+    "pitch": 3.8,
+    "angle1": 32,
+    "angle3": -58,
+    "cov1": 0.32,
+    "cov3": 0.42,
+    "wobble": 0.6
+   },
+   "grain": 0.08,
+   "seed": 21,
+   "stack": [
+    {
+     "kind": "tone",
+     "name": "suit",
+     "file": "t-suit.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "photo",
+     "name": "trump",
+     "photo": "assets/trump-official-2025.jpg",
+     "polygon": [
+      [
+       0,
+       3300
+      ],
+      [
+       0,
+       2086
+      ],
+      [
+       191,
+       2001
+      ],
+      [
+       382,
+       1916
+      ],
+      [
+       552,
+       1800
+      ],
+      [
+       680,
+       1730
+      ],
+      [
+       650,
+       1590
+      ],
+      [
+       560,
+       1430
+      ],
+      [
+       536,
+       1270
+      ],
+      [
+       550,
+       1090
+      ],
+      [
+       570,
+       910
+      ],
+      [
+       590,
+       750
+      ],
+      [
+       610,
+       610
+      ],
+      [
+       680,
+       470
+      ],
+      [
+       780,
+       380
+      ],
+      [
+       940,
+       310
+      ],
+      [
+       1140,
+       280
+      ],
+      [
+       1360,
+       274
+      ],
+      [
+       1580,
+       286
+      ],
+      [
+       1740,
+       340
+      ],
+      [
+       1880,
+       430
+      ],
+      [
+       2020,
+       520
+      ],
+      [
+       2080,
+       600
+      ],
+      [
+       2100,
+       690
+      ],
+      [
+       2080,
+       790
+      ],
+      [
+       2060,
+       890
+      ],
+      [
+       2030,
+       1010
+      ],
+      [
+       2010,
+       1150
+      ],
+      [
+       2000,
+       1270
+      ],
+      [
+       1970,
+       1350
+      ],
+      [
+       1930,
+       1370
+      ],
+      [
+       1910,
+       1470
+      ],
+      [
+       1880,
+       1590
+      ],
+      [
+       1820,
+       1710
+      ],
+      [
+       1790,
+       1890
+      ],
+      [
+       1900,
+       1950
+      ],
+      [
+       2400,
+       2120
+      ],
+      [
+       2550,
+       2175
+      ],
+      [
+       2550,
+       3300
+      ]
+     ],
+     "anchor_src": [
+      1390,
+      1360
+     ],
+     "anchor_css": [
+      540,
+      735
+     ],
+     "zoom": 0.235,
+     "ink": "red",
+     "levels_in": {
+      "black": 0.04,
+      "white": 0.92,
+      "gamma": 1.0
+     },
+     "local": {
+      "amount": 0.3,
+      "radius": 60
+     },
+     "light": [
+      {
+       "type": "band",
+       "y": 735,
+       "h": 32,
+       "amount": 0.22,
+       "x0": 385,
+       "x1": 695
+      },
+      {
+       "type": "side",
+       "x0": 510,
+       "x1": 660,
+       "amount": 0.5
+      },
+      {
+       "type": "top",
+       "y0": 860,
+       "y1": 990,
+       "amount": 0.35
+      }
+     ],
+     "lines": {
+      "thr": 0.035,
+      "fine": 1.7,
+      "wide": 5.5,
+      "soft": 0.025,
+      "from_raw": true,
+      "open": 1
+     },
+     "contour": 3,
+     "smooth": 3,
+     "soften": 1.0,
+     "work": 0.24,
+     "levels": [
+      0.3,
+      0.46,
+      0.63,
+      0.82
+     ]
+    },
+    {
+     "kind": "tone",
+     "name": "arms",
+     "file": "t-arms.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "tone",
+     "name": "globe",
+     "file": "t-globe.png",
+     "ink": "violet",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "tone",
+     "name": "india",
+     "file": "t-india.png",
+     "ink": "violet",
+     "smooth": 1,
+     "soften": 0.4
+    },
+    {
+     "kind": "tone",
+     "name": "bars",
+     "file": "t-bars.png",
+     "ink": "violet",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "tone",
+     "name": "hands",
+     "file": "t-hands.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.6,
+     "gain": 0.9
+    }
+   ]
   }
  ],
  "html": "poster.html",
  "facts": [
   {
    "text": "up to 25%",
-   "cite": "notes R-F2: USTR India notice (S11) + Wiley client alert (S2); article. 17% with a deal: R-F3"
+   "cite": "R-F2 (studio/carousels/trump-tariff-exporters/notes.md): USTR India Section 301 notice (S11) + Wiley client alert (S2)"
+  },
+  {
+   "text": "25%",
+   "cite": "R-F2: S11 + S2"
+  },
+  {
+   "text": "17%",
+   "cite": "R-F3: USTR notice (S11) + S1 + S4"
   }
  ],
  "credits": [
-  "Photo: Official presidential portrait of Donald J. Trump (January 2025), The White House, via Wikimedia Commons, public domain (US federal work)",
-  "Map: @svg-maps/india by MapSVG, CC BY 4.0 (outline unaltered)"
+  "Photo: Official presidential portrait of Donald J. Trump (January 2025), The White House, via Wikimedia Commons, public domain (US federal government work); rendered as an ink illustration, features unaltered",
+  "Map: @svg-maps/india by MapSVG, CC BY 4.0 (official outline incl. all of J&K and Ladakh; outline unaltered)"
  ],
- "caption": "Trump turns up the heat: the US proposes up to 25% on Indian goods. Who is closest to the fire? Swipe.",
+ "caption": "Trump pulls the strings: the US proposes up to 25% on Indian goods, 17% with a deal. Which exporters dance first? Swipe. Photo: The White House (public domain). Map: MapSVG, CC BY 4.0.",
  "coverTest": {
-  "claim": "Trump turns up the heat",
-  "tension": "heat",
-  "focal": "Donald Trump, front-facing, working a marionette crossbar whose strings hold the map of India",
-  "oneThing": "Trump is pulling India's export strings with a tariff threat",
-  "gap": "on whom, and how hot?",
-  "typePx": 160,
-  "contrast": 12.0,
+  "claim": "Trump pulls the strings",
+  "tension": "pulls the strings",
+  "focal": "Trump's two hands on wooden puppet controls, strings pulled taut to India on a globe",
+  "oneThing": "A US tariff threat puts India's exporters on Trump's strings",
+  "gap": "On whose strings, and who dances first? (slide 2: the rates; slide 3: textiles)",
+  "typePx": 245,
+  "contrast": 11.99,
+  "claim_ok": true,
   "score": 5,
-  "style": "hero-cover screenprint poster: red figure, violet marionette map, one blue accent",
+  "heroShare": 62,
+  "style": "illustrated ink poster (Dragon Ball trio grammar): one-hue stepped ink figure, tall condensed title stack top-left, upright Devanagari column, thin emblem, label stack",
+  "contrastNote": "title #4A160E on #F1E6CC 12.0:1; tags white on #2D6A9F 5.7:1 (30 px bold, object print); Devanagari column #E2492D 96 px display",
   "story": {
-   "news": "The US proposes tariffs of up to 25% on Indian goods (17% with a deal); textiles, seafood, chemicals, solar and engineering exporters feel it, IT services and medicines are spared",
-   "shows": "front-facing Trump in red two-pass halftone holding a violet marionette crossbar; strings with blue knots run down to the whole map of India hanging like a puppet; 'heat' on a blue plate; Devanagari 'निर्यात पर आँच' down the right",
-   "mode": "mix",
-   "why": "literal man who sets the rate + the marionette metaphor: India's exporters dance to a US tariff decision; the heat word names the pressure"
+   "news": "The US proposes tariffs of up to 25% on Indian goods (17% if a trade deal is signed); textiles, shrimp, chemicals and solar exporters are most exposed",
+   "shows": "front-facing Trump in red ink towering behind a violet globe, both hands working wooden marionette controls; taut strings tie to a raised India; blue 'Tariffs', '25%', '17%' and '%' price tags hang round the coast",
+   "mode": "metaphor",
+   "why": "the rate is leverage, not yet a fall: India's exporters move when Washington pulls; the price tags name the lever"
   },
   "inspiration": [
    {
     "ref": "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
-    "took": "hero-cover grammar: cream paper, one big figure in a screenprint ink, condensed title top-left, vertical non-Latin column, thin emblem, tiny tag stack",
-    "ours": "front-facing Trump (public-domain portrait), the marionette India map, sentence case, Devanagari spine, sun seal"
+    "took": "the poster grammar: cream paper, one towering figure in a single stepped ink with hard shadow shapes and fine hatching, tall condensed two-line title top-left overlapped by the head, vertical non-Latin column right, thin round emblem, tiny two-entry label stack with rules",
+    "ours": "Trump from the public-domain portrait inked in code, puppeteer hands + controls drawn in code, globe with raised India, Devanagari column 'डोर ट्रम्प के हाथ', control-cross emblem, sentence-case claim"
    },
    {
     "ref": "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp",
-    "took": "the trio's three inks (red-orange, blue, violet) as one family",
-    "ours": "colorist's 60/30/10 mix: red figure, violet map + strings, blue knots + the plate word"
+    "took": "the trio's three inks as one family, one hue per figure",
+    "ours": "colorist's 60/30/10: red ink = Trump + hands, violet ink = globe, India, controls, strings; blue = tags, knots, emblem dot"
    },
    {
-    "ref": "editor note 2026-11-26",
-    "took": "Trump from the front puppeteering the India map; contrasting accent",
-    "ours": "crossbar + strings drawn in code in the same halftone; blue only on knots and 'heat'"
+    "ref": "editor scene brief 2026-11-26",
+    "took": "front-facing puppeteer, hands raised forward and down, strings to a raised India on a 3D globe, tariff tags round the coast, symmetric",
+    "ours": "drama from light only (split light, shadow band over the brow, dark collar); no feature altered"
    }
-  ],
-  "contrastNote": "title #4A160E on #F1E6CC 12.0:1; the plate word 'heat' white on #2D6A9F 5.9:1 (accent, 160+ px display)"
- },
- "chosen": "D"
+  ]
+ }
 }

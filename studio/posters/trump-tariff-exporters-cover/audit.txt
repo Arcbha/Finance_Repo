@@ -1,16 +1,16 @@
 ✓ Size: 2160×2700
-✓ Type style: Satoshi + Sofia Sans Extra Condensed · no squeezed type
+✓ Type style: League Gothic + Satoshi · no squeezed type
 ✓ Fonts: all loaded
-✓ Text roles: 3 measured
+✓ Text roles: 8 measured
 ✓ Text in frame: all inside
 ✓ Figures cited: every figure has a source
-✓ Credit: credits travel to the carousel caption/receipt
-✓ One focal point: 1 data-hero · Trump turns up the heat
+✓ Credit: no photo
+✓ One focal point: 1 data-hero · Trump pulls the strings
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-✓ Cover budget: 12 words · 2 groups
+✓ Cover budget: 12 words · 1 groups
 ✓ Cover test: 5/5 · Trump turns up the heat
 ✓ Cover story: mix · shows: front-facing Trump in red two-pass halftone holding a violet marionette crossbar; strings with blue knots run down to the whole map of India hanging like a puppet; 'heat' on a blue plate; Devanagari 'निर्यात पर आँच' down the right
 ✓ Taste references: 2 (studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp, studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp)
-✓ New move: marionette-map
+✗ New move: none declared  → every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
 ✓ Rotation: vs trump-tariff-exporters-s7: different

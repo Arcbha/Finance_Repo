@@ -3,61 +3,103 @@
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
+/* colour tokens: color.json (colorist) mix 60/30/10 — red ink #E2492D / #4A160E (Trump, hands) · violet #85599C / #3A2347
+   (globe, India, bars, strings) · blue #2D6A9F (tags, knots, emblem dot) · cream #F1E6CC ground · title ink #4A160E */
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F1E6CC}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-/* tokens: color.json (colorist) mix 60/30/10 — red #E2492D/#4A160E figure · violet #85599C/#3A2347 map+strings · blue #2D6A9F accent · paper #F1E6CC */
-.knock{background:url(build/paper.png) 0 0/1080px 1350px;-webkit-mask:url(build/figure-mask.png) 0 0/1080px 1350px;mask:url(build/figure-mask.png) 0 0/1080px 1350px}
-.head{position:absolute;left:72px;top:0;font-family:'Sofia Sans Extra Condensed',Arial,sans-serif;font-weight:860;color:#4A160E;line-height:1;white-space:nowrap}
-.head span.l{display:block}
-.plate{display:inline-block;line-height:0.84;background:#2D6A9F;color:#FFFFFF;padding:0 0.09em 0.02em;margin-left:0.04em;border-radius:0.03em}
-.spine{position:absolute;right:72px;writing-mode:vertical-rl;font-family:'Mukta',sans-serif;font-weight:800;color:#E2492D;line-height:1;white-space:nowrap}
-.seal{position:absolute;left:908px;top:136px;width:100px;height:100px}
-.tags{position:absolute;left:72px;bottom:118px;width:190px;color:#4A160E}
-.tag{border-top:1.5px solid #85599C;padding-top:10px;margin-top:20px}
-.tag .dv{font-family:'Mukta',sans-serif;font-weight:600;font-size:19px;line-height:1.15}
-.tag .en{font-family:'Satoshi',sans-serif;font-weight:700;font-size:21px;line-height:1.2}
+.knock{background:url(build/paper.png) 0 0/1080px 1350px;-webkit-mask:url(build/art-mask.png) 0 0/1080px 1350px luminance;mask:url(build/art-mask.png) 0 0/1080px 1350px luminance;mask-mode:luminance}
+#h1{position:absolute;left:72px;top:0;font-family:'League Gothic',Arial,sans-serif;font-weight:400;font-stretch:85%;color:#4A160E;white-space:nowrap}
+#h1 .l{position:absolute;left:0;display:block;line-height:1}
+.spine{position:absolute;right:72px;width:150px;text-align:right;font-family:'Mukta',sans-serif;font-weight:800;color:#E2492D;font-size:96px;line-height:0.98}
+.spine span{display:block;white-space:nowrap}
+.seal{position:absolute;left:928px;top:140px;width:80px;height:80px}
+.labs{position:absolute;left:72px;top:566px;width:220px;color:#4A160E}
+.lab{border-top:1.5px solid #4A160E;padding-top:7px;margin-bottom:14px;width:150px}
+.lab div{white-space:nowrap;font-size:28px;line-height:1.12}
+.lab .dv{font-family:'Mukta',sans-serif;font-weight:600}
+.lab .en{font-family:'Satoshi',sans-serif;font-weight:700}
+.tag{position:absolute;height:44px;padding:0 14px 0 31px;background:#2D6A9F;color:#FFFFFF;font-family:'Satoshi',sans-serif;font-weight:700;font-size:30px;line-height:44px;
+     white-space:nowrap;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);transform-origin:16px 50%}
+.tag::before{content:'';position:absolute;left:11px;top:17px;width:10px;height:10px;border-radius:50%;background:#F1E6CC}
+.tag.s{height:34px;line-height:34px;font-size:24px;padding:0 10px 0 26px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.tag.s::before{left:9px;top:12px;width:9px;height:9px}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/paper.png" alt="">
-  <div class="head" id="h1" data-t="headline" data-hero><span class="l" id="l1">Trump turns</span><span class="l" id="l2">up the <span class="plate">heat</span></span></div>
-  <div class="spine" id="sp" data-t="copy" lang="hi">निर्यात पर आँच</div>
-  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="none" stroke="#E2492D" stroke-width="1.6"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="42"/></g>
-    <g id="rays" stroke="#E2492D" stroke-width="2.2" stroke-linecap="round"></g>
-    <circle cx="50" cy="50" r="13" fill="#E2492D"/>
+  <svg class="seal" viewBox="0 0 80 80" aria-hidden="true">
+    <g fill="none" stroke="#4A160E" stroke-width="1.6"><circle cx="40" cy="40" r="38.5"/><circle cx="40" cy="40" r="33"/>
+      <path d="M 18,40 L 62,40 M 40,18 L 40,62" stroke-width="3" stroke-linecap="round"/></g>
+    <g fill="#4A160E"><circle cx="18" cy="40" r="3.2"/><circle cx="62" cy="40" r="3.2"/><circle cx="40" cy="18" r="3.2"/><circle cx="40" cy="62" r="3.2"/></g>
+    <circle cx="40" cy="40" r="7" fill="#2D6A9F"/>
   </svg>
-  <div class="layer knock"></div>
-  <img class="layer" src="build/figure.png" alt="">
-  <svg class="layer" id="strings" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
-  <img class="layer" src="build/map.png" alt="">
-  <svg class="layer" id="knots" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
-  <div class="tags" data-t="object">
-    <div class="tag"><div class="dv" lang="hi">ट्रम्प</div><div class="en">Donald Trump</div></div>
-    <div class="tag" data-cite="notes R-F2 (USTR India notice S11 + Wiley S2)"><div class="dv" lang="hi">टैरिफ</div><div class="en">up to 25%</div></div>
+  <div class="spine" id="sp" data-t="copy" lang="hi"><span>डोर</span><span>ट्रम्प</span><span>के</span><span>हाथ</span></div>
+  <div class="labs" data-t="object" data-cite="R-F2: USTR India notice (S11) + Wiley client alert (S2), studio/carousels/trump-tariff-exporters/notes.md">
+    <div class="lab"><div class="dv" lang="hi">ट्रम्प</div><div class="en">Donald Trump</div></div>
+    <div class="lab"><div class="dv" lang="hi">टैरिफ</div><div class="en">up to 25%</div></div>
   </div>
+  <div id="h1" data-t="headline" data-hero><span class="l" id="l1">Trump pulls</span><span class="l" id="l2">the strings</span></div>
+  <div class="layer knock"></div>
+  <img class="layer" src="build/art.png" alt="">
+  <svg class="layer" id="strings" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+  <div class="layer" id="tags"></div>
 </div>
 <script>
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
-(function(){const g=document.getElementById('rays');for(let i=0;i<16;i++){const a=i*Math.PI/8,r1=20,r2=i%2?30:35;
- el('line',{x1:50+r1*Math.cos(a),y1:50+r1*Math.sin(a),x2:50+r2*Math.cos(a),y2:50+r2*Math.sin(a)},g);}})();
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l1', 620);
-  document.querySelectorAll('#h1 .l').forEach(s => s.style.fontSize = px + 'px');
-  const h = document.getElementById('h1'); h.style.fontSize = px + 'px'; h.style.lineHeight = '0.9'; h.style.top = '122px';
-  const sp = document.getElementById('sp'); sp.style.fontSize = '96px'; sp.style.top = '560px';
-  // marionette strings: crossbar ends (map-screen bars) → region anchors of the map, knots in the accent
-  const A = (await (await fetch('build/map-anchors.json')).json()).anchors;
-  const S = document.getElementById('strings'), K = document.getElementById('knots');
-  const pairs = [[[369, 994], A.gj], [[751, 994], A.ar], [[560, 953], A.jk], [[560, 1033], A.mp]];
-  for (const [[x1, y1], [x2, y2]] of pairs) {
-    el('line', {x1, y1, x2, y2, stroke: '#3A2347', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.9}, S);
-    el('line', {x1: x1 - 0.8, y1, x2: x2 - 0.8, y2, stroke: '#85599C', 'stroke-width': 1.2, 'stroke-linecap': 'round'}, S);
-    el('circle', {cx: x2, cy: y2, r: 9, fill: '#2D6A9F', stroke: '#FFFFFF', 'stroke-width': 2}, K);
-    el('circle', {cx: x1, cy: y1, r: 5, fill: '#2D6A9F'}, K);
+  // title: two short lines, a tall extra-condensed stack top-left; the crown of the head only touches line 2's foot
+  const px = PK.fitWidth('#l1', 610);
+  const h1 = document.getElementById('h1'), l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+  l2.style.fontSize = px + 'px'; h1.style.fontSize = px + 'px';
+  // cap metrics (the width axis does not move the cap height): canvas without the stretch value
+  const c = document.createElement('canvas').getContext('2d'); c.font = `400 ${px}px 'League Gothic'`;
+  const m = c.measureText('H'), cap = m.actualBoundingBoxAscent;
+  const off = (px - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - cap;
+  const Y1 = 140, Y2 = Y1 + cap + Math.round(cap * 0.12);
+  // the headline box hugs the caps (top = cap top − 6), so the measured box stays out of the wordmark band
+  h1.style.top = (Y1 - 6) + 'px'; l1.style.top = (6 - off) + 'px'; l2.style.top = (Y2 - Y1 + 6 - off) + 'px';
+  h1.style.width = Math.max(l1.offsetWidth, l2.offsetWidth) + 'px'; h1.style.height = Math.round(Y2 - Y1 + 6 + cap * 1.26) + 'px';
+  window.__title = {px, cap, base2: Y2 + cap};
+  const sp = document.getElementById('sp'); sp.style.top = '236px';
+
+  // strings: rod ends → points inside India's states (anchors from the tone-map page)
+  const A = await (await fetch('build/anchors.json')).json();
+  const I = A.india, [L, R] = A.bars;
+  const S = document.getElementById('strings');
+  const strings = [[L.outer, I.gj], [L.inner, I.jk], [L.near, I.kl], [R.outer, I.ar], [R.inner, I.wb], [R.near, I.tn]];
+  const at = (s, t) => [s[0][0] + (s[1][0] - s[0][0]) * t, s[0][1] + (s[1][1] - s[0][1]) * t];
+  for (const [[x1, y1], [x2, y2]] of strings) {
+    el('line', {x1, y1, x2, y2, stroke: '#3A2347', 'stroke-width': 3.4, 'stroke-linecap': 'round'}, S);
+    el('line', {x1: x1 - 0.9, y1: y1 - 0.4, x2: x2 - 0.9, y2: y2 - 0.4, stroke: '#85599C', 'stroke-width': 1.3, 'stroke-linecap': 'round'}, S);
+  }
+  for (const [[x1, y1], [x2, y2]] of strings) {
+    el('circle', {cx: x2, cy: y2, r: 7, fill: '#2D6A9F', stroke: '#3A2347', 'stroke-width': 2}, S);
+    el('circle', {cx: x1, cy: y1, r: 4.5, fill: '#2D6A9F'}, S);
+  }
+  // tags hang off the strings round the coast: a short thread, then the tag
+  const T = document.getElementById('tags');
+  const tags = [
+    {s: 0, t: 0.74, text: 'Tariffs', rot: 24, drop: 22},
+    {s: 3, t: 0.66, text: '25%', rot: 20, drop: 22, cite: 'R-F2: USTR India notice (S11) + Wiley (S2)'},
+    {s: 5, t: 0.56, text: '17%', rot: 26, drop: 26, cite: 'R-F3: USTR notice (S11) + S1 + S4'},
+    {s: 2, t: 0.6, text: '%', rot: 30, drop: 18, small: 1},
+    {s: 4, t: 0.62, text: '%', rot: 18, drop: 16, small: 1},
+  ];
+  for (const g of tags) {
+    const [x, y] = at(strings[g.s], g.t);
+    const hx = x, hy = y + g.drop;
+    el('line', {x1: x, y1: y, x2: hx, y2: hy, stroke: '#3A2347', 'stroke-width': 1.8}, S);
+    el('circle', {cx: x, cy: y, r: 3.6, fill: '#2D6A9F'}, S);
+    const d = document.createElement('div');
+    d.className = 'tag' + (g.small ? ' s' : ''); d.textContent = g.text; d.setAttribute('data-t', 'object');
+    if (g.cite) d.setAttribute('data-cite', g.cite);
+    T.appendChild(d);
+    const h = d.offsetHeight;
+    d.style.left = (hx - 16) + 'px'; d.style.top = (hy - h / 2) + 'px';
+    d.style.transform = `rotate(${g.rot}deg)`;
   }
 };
 </script>
