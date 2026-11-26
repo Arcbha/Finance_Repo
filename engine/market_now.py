@@ -111,9 +111,9 @@ def finish(rid, code):
     out = ROOT / r["result"]
     err = None
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("ANTHROPIC_API_KEY"):
-        err = ("The CLAUDE_CODE_OAUTH_TOKEN secret isn't set on Finance_Repo. One-time: run `claude setup-token` in the codespace "
-               "terminal, copy the token, then GitHub → Finance_Repo → Settings → Secrets and variables → Actions → New repository "
-               "secret named CLAUDE_CODE_OAUTH_TOKEN. Then tap Top 5 now again.")
+        err = ("GitHub gave the run no CLAUDE_CODE_OAUTH_TOKEN. It must be in Finance_Repo → Settings → Secrets and variables → "
+               "Actions → Secrets tab → Repository secrets (not the Codespaces page, not the Variables tab, not an Environment), "
+               "named exactly CLAUDE_CODE_OAUTH_TOKEN. If it's missing there, make one with `claude setup-token` and add it; then tap Top 5 now again.")
     elif not out.exists():
         err = f"Claude finished (exit {code}) without writing the brief. Open the market-now run in GitHub Actions for the log, then tap again."
     else:

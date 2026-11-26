@@ -124,6 +124,10 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
 - Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox. Unattended runs land with `jobs.py merge` (automerge Action). Spec: `studio/schedule/README.md`. **Top 5 now** button (RM Inbox → Plan): `.github/workflows/market-now.yml` runs Claude Code headless (secret `CLAUDE_CODE_OAUTH_TOKEN`) → `news/morning/<date>/brief-<HHMM>.json`.
 
+## Bookmarks (editor, 2026-11-26)
+
+- `bookmarks/` is the editor's private shelf (RM Inbox → Add → Bookmark). Never read it, study it or learn from it unless the editor asks for a specific bookmark. References for the AI live in `references/` only.
+
 ## When something new goes wrong
 
 Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`. A failure recorded only in the log will be missed again.
