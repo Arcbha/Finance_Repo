@@ -23,14 +23,18 @@
   {
    "stage": "colour",
    "at": "2026-11-26T12:32:00Z"
+  },
+  {
+   "stage": "copy",
+   "at": "2026-11-26T12:56:43Z"
   }
  ],
  "command": "/poster news-20261126-1717-cover replicate + screenprint slides (editor: Goku poster style)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "updated": "2026-11-26T12:32:06Z",
+ "stage": "copy",
+ "updated": "2026-11-26T12:56:43Z",
  "branch": "ccr-fbc30c80-ju4rjq",
- "next": "poster-artist replicate cover (Trump, two-ink screenprint), then screenprint slides 2-7",
+ "next": "cover (poster-artist replicate) → screenprint slides 2-7 from notes.md ## Slides → carousel.json → render + audit",
  "heartbeat": "2026-11-26T12:32:06Z"
 }
