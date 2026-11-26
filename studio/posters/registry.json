@@ -466,26 +466,22 @@
   "for": "post",
   "carousel": "trump-tariff-exporters",
   "story": "trump-tariff-exporters",
-  "recipe": "textile-puppet",
+  "recipe": "paper-grain",
   "recipes": [
-   "textile-puppet",
-   "map-screen",
-   "haze-screen",
-   "paper-ground"
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
   ],
   "moves": [
-   "two-pass-screenprint",
-   "goods-on-marionette-strings",
-   "code-drawn-textiles",
-   "violet-screened-map",
-   "blue-knots",
-   "made-in-india-woven-label",
-   "hero-figure-in-ink",
+   "export-goods-dangle-as-marionettes",
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
    "open-left-text-column",
-   "strings-from-off-frame",
-   "stage-light-dot-haze"
+   "accent-word-blue"
   ],
-  "newMove": "goods-on-marionette-strings",
+  "newMove": "export-goods-dangle-as-marionettes",
   "palette": {
    "ground": "#FBFAF7",
    "primary": "#E2492D",
@@ -496,12 +492,12 @@
    "type": "#17141A"
   },
   "fonts": {
-   "display": "Sofia Sans Extra Condensed 860",
+   "display": "Sofia Sans Extra Condensed 860/900",
    "body": "Satoshi 500/700"
   },
   "references": [
    "studio/posters/trump-tariff-exporters-cover/poster.jpg",
-   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
   ],
   "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
   "rating": null,

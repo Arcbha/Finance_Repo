@@ -1,74 +1,48 @@
-# trump-tariff-exporters-cover · learn mode (editor visuals as inspiration) · carousel-cover · 2026-11-26
+# trump-tariff-exporters-cover · v4 (from scratch, 2026-11-26)
 
 ## Brief
-Hero-cover genre, slide 1 of `trump-tariff-exporters`. Fresh design (editor: no reuse of any earlier creation; only the photo file
-was taken from the earlier poster folder). News in one line: the US proposes tariffs of up to 25% on Indian goods (17% with a deal);
-textiles, seafood, chemicals, solar and engineering exporters feel the heat, IT services and medicines are spared.
+Editor rejected v3 (photo-halftone Trump + small violet map): "Donald Trump art more like this … more look like Goku Vegeta Trunks artwork".
+Scene: front-facing Trump towering, both hands raised forward and down like a puppeteer on wooden controls, taut strings to a raised India on a
+3D globe, 'Tariffs' / % / price tags round the coast, symmetric, dramatic contrast. Code-built (COVER-PLAYBOOK §7b): `coverTest.build: "code"`.
 
-## Facts
-| on poster | source A | source B |
+## Facts (two sources each; full table in studio/carousels/trump-tariff-exporters/notes.md)
+| on the poster | fact | sources |
 |---|---|---|
-| "up to 25%" (tag) | USTR India notice (carousel notes R-F2, S11) | Wiley client alert (R-F2, S2); article |
-No other figure on the cover. 17% (R-F3) is for slide 2.
+| "up to 25%" (label), "25%" tag | proposed US rate on Indian goods | R-F2: USTR India Section 301 notice (S11) + Wiley client alert (S2) |
+| "17%" tag | rate if a trade deal is signed | R-F3: USTR notice (S11) + S1 + S4 |
 
-## Photo
-`assets/trump-arlington-profile.jpg`: Wikimedia Commons "File:SD attends Memorial Day event at Arlington (34841776631).jpg",
-DoD photo by Sgt. Amber I. Smith, U.S. Army; public domain (US federal work). Strong right-facing profile, head slightly lowered.
-Cut-out: hand-traced polygon (source px, in poster.json) + Chaikin smoothing (3) + bright-wisp band (44 src px, lum > 0.36). No rembg in this session.
+## Drawn vs photo
+- Photo (likeness only): assets/trump-official-2025.jpg, official White House portrait, Jan 2025, Wikimedia Commons, public domain (US federal work).
+  Used for the head, collar and upper suit only; inked by recipes/ink_art.py (5 stepped tones, hatching, drawn lines). No feature moved or warped;
+  the drama is light: split light across the face, a shadow band over the brow, the collar falling to shadow.
+- Drawn in code (art/props.html tone maps → ink_art): shoulders past the photo edge, raised arms, cuffs, both hands, wooden T-controls, globe +
+  graticule, raised India with its edge and cast shadow; in the page: strings, knots, price tags, emblem, paper (recipes/paper_grain.py).
+- Map: assets/india-map.svg, @svg-maps/india by MapSVG, CC BY 4.0, official outline incl. all of J&K and Ladakh, unaltered (only scaled).
 
 ## References
-- cover-inspiration-1.webp (editor): hero-cover grammar — cream paper, one figure in one ink family, cut by the bottom, tall condensed
-  title top-left with the crown touching line 2, vertical non-Latin column, thin round emblem, tiny two-entry label stack.
-- cover-inspiration-2.webp (editor): the series logic — same layout re-inked per character, so the ink carries the meaning; ours: ink = tariff heat.
-Ours: Trump in profile (not from behind), rotated Devanagari spine (not upright glyphs) set in his gaze line, sun seal, sentence case,
-title in the deep ink (12.0:1 on cream) because the red ink is only 3.2:1.
+- cover-inspiration-1.webp (Vegeta/Trunks): one hue per figure, stepped ink with hard shadow shapes, tall condensed 2-line title top-left touched
+  by the head, vertical non-Latin column right, thin emblem top-right, tiny rule-separated label stack.
+- cover-inspiration-2.webp (Goku): the red figure's density (dark dominates, paper only as highlights); the trio = our 60/30/10 ink mix.
+- compare.jpg = Vegeta | Goku | ours.
 
-## Concepts (A chosen)
-- A · the man at the stove: two-pass screenprint of Trump, gaze on "निर्यात पर आँच" — mix; the man who sets the rate is the heat. Chosen.
-- B · thermometer seal (25/17 dial): splits focus between two numbers; person too small.
-- C · stamp on export cartons: no hero figure, off the editor's genre.
-
-## Halftone recipe (reusable for slide 3 on white) — `recipes/ink_screen_figure.py`
-Two AM screens (euclidean-like spot, cos+cos): mid ink #E2492D at 15°, deep ink #4A160E at 75°, pitch 4.6 CSS px both, deep pass
-offset (0.6, 0.4) px (misregistration). Tone = 1 − luminance after local contrast (gain 0.7, blur 70 src px) and levels
-(black 0.02, white 0.68, gamma 1.0). Mid coverage ramps tone 0.10→0.46, deep 0.30→0.82; highlights stay paper. Grain 0.05, seed 11.
-Dissolve: radial zone centre (0,1270) CSS, radius (560,430), hard 0.55 — the shoulder melts into paper behind the tag stack.
-Place: src (0,0) → CSS (19,410), zoom 0.40. `mask_out` writes an alpha mask for a paper knock-out under the figure (so the hair
-overlapping the title shows paper, not letters). On a white ground: same params, paper = the white token; the figure layer is RGBA.
-Ground: `recipes/paper_ground.py` (paper token × neutral cloud 0.03 / fibre 0.022 / grain 3).
+## Concepts
+A puppeteer (chosen: the editor's scene, leverage not a fall) · B giant 25% tag (retail, person shrinks) · C shadow over the coast (threat without control).
 
 ## Loops
-1. Knock-out layer covered the whole page (L-mode mask has no alpha) → mask written as RGBA alpha.
-2. Deeper shadows (deep 0.36), wider shoulder dissolve; figure up to 388 → hair covered 35 % of "heat".
-3. Figure to 410 (crown touches ~15 % of "heat"); deep 0.30; polygon top-right retraced (it included ~100 src px of dark door).
-4. Chaikin smoothing on the polygon (faceted back of head gone); tag width 190; levels white 0.68 for heavier, reference-like weight.
-Remaining differences vs the reference (deliberate): sentence case + dark title (house rules), profile not back view, larger tags (phone), no signature mark (brand lives in the carousel chrome).
+1. pipeline up: posterised photo + tone-map props; hands read as jar lids → redrew hand (fingers over the rod, thumb inside), raised arms as lit tubes.
+2. face blotchy → tone shaped at 0.24 scale, lines from raw detail with a despeckle; India state seams removed (user-space gradient).
+3. title switched to League Gothic wdth 85 (tall stack like the reference); head lowered so the crown only touches line 2's foot.
+4. vs reference: figure too bright → photo levels darker (deep ink 56 % of the figure), hands darker; tags enlarged; strings re-paired so none cross.
 
 ## New move
-`two-pass-screenprint`: red screen + deep screen at two angles, mis-registered, highlights = paper.
+code-drawn-puppeteer-hands: hands, controls and props drawn as grey tone maps and inked through the same stepped-ink recipe as the photo figure.
 
 ## Open doubts
-- The tag stack is `data-t="object"` (the figure's caption label); as copy it would push the budget over 12 words.
-- Cover budget word count splits Devanagari at matras (regex `\w` misses combining marks): "निर्यात पर आँच" counts 7, not 3. Engine fix for the engineer.
-- Title is not the reference's single ink (red fails contrast ≥ 7); red lives in the figure, spine and seal.
+- Face is a posterised photo under ink, not a hand-drawn line illustration; it reads as Trump at phone size but is blotchier than the reference.
+- Label stack marked data-t="object" (like the reference's tag furniture), so the cover budget counts title + Devanagari column only.
+- The audit's word regex splits Devanagari at vowel signs ('डोर ट्रम्प के हाथ' counts as 8 words): engine fix for the caller.
 
-## Lessons (proposals for POSTERS.md)
-- A two-pass screen (mid ink + deep ink at two angles, slight misregistration) turns a photo into a print with one recipe; tone ramps overlap (mid 0.10–0.46, deep 0.30–0.82) so shadows read as ink over ink.
-- A figure that overlaps the title needs a paper knock-out under it, or its highlights show the letters through.
-- Hand-traced cut-outs: retrace against a brightened gridded crop and smooth with Chaikin; check the crown edge at full size for background pixels.
-- A profile gaze can carry the composition: set the non-Latin line in the gaze's leading room.
-
-## Rebuild v2 (editor feedback 2026-11-26): front-facing puppeteer + 60/30/10 accent
-Editor: "The cover doesnt have contrasting acent … Art should have Trump from the front facing pupeterring the India map. Mix primary 60% secondary 30% and ascent colour 10%."
-- Photo now `assets/trump-official-2025.jpg`: official presidential portrait (Jan 2025), The White House, Wikimedia Commons, public domain (US federal work). Polygon traced on gridded crops, Chaikin 3, no wisp band (white flag stripes would leak in).
-- Figure: same two-pass red screen (mid #E2492D 15°, deep #4A160E 75°, pitch 4.6), levels white 0.80, place src(0,0)→CSS(207.6,331), zoom 0.262; new `window` param (ellipse centre (560,690), radius (360,450), hard 0.6) dissolves the body outward.
-- Map: new recipe `recipes/map_screen.py`: parses the @svg-maps m/l/z paths itself, fills the whole outline unaltered (incl. J&K + Ladakh, islands), violet two-pass screen (#85599C 45°, #3A2347 105°, pitch 4.0), deep rim; box [410,1048,300,300]; also screens the marionette crossbar (bars) and writes region-centroid anchors (jk, gj, ar, mp) → build/map-anchors.json. Credit: @svg-maps/india by MapSVG, CC BY 4.0.
-- Strings: page SVG, #3A2347 + #85599C hairline, from crossbar ends to the anchors; knots #2D6A9F with a white rim. Accent also = "heat" on a #2D6A9F plate, white text.
-- Measured ink share (non-ground pixels at 540 px): red family 67 % · violet family 24 % · blue 9 % — on the 60/30/10 brief.
-- Headline 620 px wide (≈ 161 px) to give the figure room; title contrast 12.0:1, plate word 5.9:1 (white on blue, large display).
-- For slide 3: the strings continue down from the map's knots to the goods; reuse map_screen (anchors) + ink_screen_figure.
-### Lessons
-- A marionette needs very little drawing: one cross-shaped bar in the second ink, 3–4 straight strings, accent knots where they tie; the map's region centroids make honest attach points.
-- 60/30/10 can be measured: classify non-ground pixels to the palette tokens at thumbnail size before delivery.
-- Carousel audit fixes: Devanagari spine 88 → 96 px (type ladder: heading 96); paper ground gets a raking light (`slope` [0.08, 0.14] + light pool 0.08 + cloud 0.045 in paper_ground.py) → depth_of flat 0.65 → 0.38 (≤ 0.55).
-- Lesson: a flat cream ground fails "Depth" by itself (paper ≈ 80 % of the frame); a raking paper light of ~±10 % across the sheet fixes it without new colour.
+## Lessons
+- Draw props as greyscale tone maps and ink them with the figure's recipe: drawn and photographed parts then share one illustration language.
+- Shape photo tone at a coarse scale (≈0.25) and take lines from full detail: clean shadow planes plus drawn creases, no skin blotches.
+- Avoid canvas font strings with font-stretch (PK.capTop breaks on a wdth axis); measure caps without the stretch value.

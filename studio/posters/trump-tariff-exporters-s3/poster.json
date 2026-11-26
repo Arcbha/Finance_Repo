@@ -12,51 +12,48 @@
  "scale": 2,
  "references": [
   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
-  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
  ],
  "concepts": [
   {
-   "name": "A · the goods on strings",
-   "recipe": "textile-puppet (code-drawn goods, two-pass red screen) + map-screen (violet two-pass India map) + page strings/knots",
-   "ground": "white follow-on paper, quiet, printed",
-   "display": "Sofia Sans Extra Condensed 860 (cover face)",
-   "focal": "India's export goods (towels + shirt stack, shrimp, drum, solar panel) hanging like marionettes on violet strings from the India map, whose own strings drop in from the cover's crossbar above the frame",
-   "newMove": "goods-on-marionette-strings",
-   "why": "continues the cover's puppet (Trump works the crossbar, India hangs) one level down: the strings reach the goods, and the towels and shirts hang lowest and heaviest, they feel it first"
+   "name": "A · the goods on the strings (editor brief)",
+   "recipe": "paper-grain + ink-art over svg-tone tone maps",
+   "ground": "lit white paper, the cover's language on a lighter sheet",
+   "display": "Sofia Sans Extra Condensed 860/900 (the carousel's house face)",
+   "focal": "Trump's two hands at the top edge working the controls; towels, a shirt, a shrimp, a drum and a solar panel dangle like marionettes above India",
+   "newMove": "export-goods-dangle-as-marionettes",
+   "why": "the cover said who pulls; this slide shows what hangs: textiles first (towels, shirts), the rest in line"
   },
   {
-   "name": "B · cut strings",
-   "recipe": "textile-puppet",
+   "name": "B · the towel stack as a bar chart",
+   "recipe": "ink-art towels stacked to export-share heights",
    "ground": "white",
    "display": "Sofia Sans Extra Condensed",
-   "focal": "the towel stack dropping as one string snaps",
-   "newMove": "snapped-string",
-   "why": "implies the tariff already hit; nothing applies until after the 25 Jan 2027 hearing"
+   "focal": "stacked towels reading as bars",
+   "newMove": "goods-as-bars",
+   "why": "one figure only (60%) - a chart of one bar is a picture of a number"
   },
   {
-   "name": "C · the sun over the stack (v1)",
-   "recipe": "textile-heat",
+   "name": "C · the shirt on a scale",
+   "recipe": "ink-art shirt on a balance pan, 25% weight",
    "ground": "white",
    "display": "Sofia Sans Extra Condensed",
-   "focal": "towel stack in front of a heat-haze sun",
-   "newMove": "heat-haze-sun",
-   "why": "editor asked for the puppet continuity and the 60/30/10 colour mix; v1 had no secondary/accent in the art"
+   "focal": "a shirt weighed against a tariff weight",
+   "newMove": "tariff-weight-on-scale",
+   "why": "good image, but drops the puppeteer thread from the cover"
   }
  ],
  "chosen": "A",
  "moves": [
-  "two-pass-screenprint",
-  "goods-on-marionette-strings",
-  "code-drawn-textiles",
-  "violet-screened-map",
-  "blue-knots",
-  "made-in-india-woven-label",
-  "hero-figure-in-ink",
+  "export-goods-dangle-as-marionettes",
+  "hands-reprise-from-cover",
+  "stepped-ink-illustration",
+  "raised-map-on-lit-globe",
+  "arms-enter-from-top-edge",
   "open-left-text-column",
-  "strings-from-off-frame",
-  "stage-light-dot-haze"
+  "accent-word-blue"
  ],
- "newMove": "goods-on-marionette-strings",
+ "newMove": "export-goods-dangle-as-marionettes",
  "palette": {
   "ground": "#FBFAF7",
   "primary": "#E2492D",
@@ -67,155 +64,160 @@
   "type": "#17141A"
  },
  "fonts": {
-  "display": "Sofia Sans Extra Condensed 860",
+  "display": "Sofia Sans Extra Condensed 860/900",
   "body": "Satoshi 500/700"
  },
  "layers": [
   {
-   "recipe": "textile-puppet",
-   "out": "art.png",
-   "panel_out": "panel.png",
-   "stack": {
-    "cx": 785,
-    "bottom": 1060,
-    "towels": [
-     {
-      "w": 404,
-      "h": 76,
-      "dx": 0,
-      "tone": 0.3
-     },
-     {
-      "w": 392,
-      "h": 72,
-      "dx": -9,
-      "tone": 0.12
-     },
-     {
-      "w": 408,
-      "h": 76,
-      "dx": 8,
-      "tone": 0.34
-     },
-     {
-      "w": 388,
-      "h": 70,
-      "dx": -4,
-      "tone": 0.14
-     }
-    ],
-    "shirt": {
-     "w": 366,
-     "top_h": 112,
-     "front_h": 30,
-     "collar": 0.82
-    }
-   },
-   "shrimp": {
-    "cx": 608,
-    "cy": 476,
-    "r": 24,
-    "rot": -20
-   },
-   "drum": {
-    "cx": 858,
-    "top": 436,
-    "w": 60,
-    "h": 84
-   },
-   "panel": {
-    "cx": 968,
-    "cy": 438,
-    "w": 104,
-    "h": 58,
-    "tilt": 16,
-    "color": "#2D6A9F",
-    "angle": 45
-   },
-   "mid": {
-    "color": "#E2492D",
-    "angle": 15,
-    "pitch": 4.6,
-    "from": 0.1,
-    "to": 0.46
-   },
-   "deep": {
-    "color": "#4A160E",
-    "angle": 75,
-    "pitch": 4.6,
-    "from": 0.3,
-    "to": 0.82,
-    "offset": [
-     0.6,
-     0.4
-    ]
-   },
-   "grain": 0.04,
-   "seed": 7
-  },
-  {
-   "recipe": "map-screen",
-   "out": "map.png",
-   "mask": "assets/india-map-mask.png",
-   "box": {
-    "x": 650,
-    "y": 140,
-    "w": 340
-   },
-   "tone": {
-    "base": 0.3,
-    "slope": 0.3
-   },
-   "mid": {
-    "color": "#85599C",
-    "angle": 15,
-    "pitch": 4.6
-   },
-   "deep": {
-    "color": "#3A2347",
-    "angle": 75,
-    "pitch": 4.6,
-    "offset": [
-     0.6,
-     0.4
-    ]
-   },
-   "grain": 0.04,
-   "seed": 3
-  },
-  {
-   "recipe": "haze-screen",
-   "out": "haze.png",
-   "color": "#85599C",
-   "center": [
-    800,
-    430
-   ],
-   "radius": [
-    640,
-    760
-   ],
-   "peak": 0.26,
-   "floor": 0.05,
-   "angle": 15,
-   "pitch": 4.6,
-   "grain": 0.03,
-   "seed": 4
-  },
-  {
-   "recipe": "paper-ground",
+   "recipe": "paper-grain",
    "out": "paper.png",
    "paper": "#FBFAF7",
-   "cloud": 0.02,
-   "fibre": 0.016,
-   "grain": 2.5,
+   "cloud": 0.04,
+   "grain": 2.6,
+   "fibre": 0.02,
    "seed": 9,
    "light": {
-    "x": 900,
-    "y": 60,
-    "r": 1500,
-    "amp": 0.1
+    "center": [
+     0.42,
+     0.38
+    ],
+    "radius": 0.62,
+    "amount": 0.085
    }
+  },
+  {
+   "recipe": "svg-tone",
+   "out": "t-arms.png",
+   "page": "art/props.html",
+   "rev": 1,
+   "groups": [
+    {
+     "name": "arms",
+     "out": "t-arms.png"
+    },
+    {
+     "name": "globe",
+     "out": "t-globe.png"
+    },
+    {
+     "name": "india",
+     "out": "t-india.png"
+    },
+    {
+     "name": "goods",
+     "out": "t-goods.png"
+    },
+    {
+     "name": "solar",
+     "out": "t-solar.png"
+    },
+    {
+     "name": "bars",
+     "out": "t-bars.png"
+    },
+    {
+     "name": "hands",
+     "out": "t-hands.png"
+    }
+   ],
+   "anchors_out": "anchors.json"
+  },
+  {
+   "recipe": "ink-art",
+   "out": "art.png",
+   "mask_out": "art-mask.png",
+   "paper": "#FBFAF7",
+   "inks": {
+    "red": {
+     "deep": "#4A160E",
+     "mid": "#E2492D"
+    },
+    "violet": {
+     "deep": "#3A2347",
+     "mid": "#85599C"
+    },
+    "blue": {
+     "deep": "#17141A",
+     "mid": "#2D6A9F"
+    }
+   },
+   "levels": [
+    0.2,
+    0.36,
+    0.56,
+    0.76
+   ],
+   "hatch": {
+    "pitch": 3.8,
+    "angle1": 32,
+    "angle3": -58,
+    "cov1": 0.32,
+    "cov3": 0.42,
+    "wobble": 0.6
+   },
+   "grain": 0.08,
+   "seed": 31,
+   "stack": [
+    {
+     "kind": "tone",
+     "name": "globe",
+     "file": "t-globe.png",
+     "ink": "violet",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "tone",
+     "name": "india",
+     "file": "t-india.png",
+     "ink": "violet",
+     "smooth": 1,
+     "soften": 0.4
+    },
+    {
+     "kind": "tone",
+     "name": "goods",
+     "file": "t-goods.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.5,
+     "gain": 0.88
+    },
+    {
+     "kind": "tone",
+     "name": "solar",
+     "file": "t-solar.png",
+     "ink": "blue",
+     "smooth": 3,
+     "soften": 0.5
+    },
+    {
+     "kind": "tone",
+     "name": "arms",
+     "file": "t-arms.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.6,
+     "gain": 0.9
+    },
+    {
+     "kind": "tone",
+     "name": "bars",
+     "file": "t-bars.png",
+     "ink": "violet",
+     "smooth": 3,
+     "soften": 0.6
+    },
+    {
+     "kind": "tone",
+     "name": "hands",
+     "file": "t-hands.png",
+     "ink": "red",
+     "smooth": 3,
+     "soften": 0.6,
+     "gain": 0.78
+    }
+   ]
   }
  ],
  "html": "poster.html",
@@ -225,8 +227,7 @@
   "60%",
   "Welspun Living earns about 60% of its revenue in the US.",
   "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.",
-  "Shrimp, chemicals and solar stand next in line.",
-  "Made in India (woven label, object print)"
+  "Shrimp, chemicals and solar stand next in line."
  ],
  "facts": [
   {
@@ -241,6 +242,6 @@
  "credits": [
   "India map: @svg-maps/india by MapSVG, CC BY 4.0 (official outline incl. all of J&K and Ladakh; outline unaltered)"
  ],
- "caption": "Textiles feel the tariff heat first: Welspun Living earns about 60% of its revenue in the US. Map: @svg-maps/india by MapSVG, CC BY 4.0.",
- "creditIn": "caption"
+ "creditIn": "caption",
+ "caption": "Textiles feel the tariff first: Welspun Living earns about 60% of its revenue in the US. Map: @svg-maps/india by MapSVG, CC BY 4.0."
 }

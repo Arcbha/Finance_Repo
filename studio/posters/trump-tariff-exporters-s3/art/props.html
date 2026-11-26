@@ -1,0 +1,237 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- TONE MAP for recipes/svg_tone.py: greys only (black = deepest ink, white = bare paper). ink-art inks each data-group
+     in its colour (color.json). Coordinates = the 1080 × 1350 poster, CSS px. -->
+<style>*{margin:0;padding:0}html,body{width:1080px;height:1350px;background:transparent;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs id="defs"></defs></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const S = document.getElementById('s'), D = document.getElementById('defs');
+const g = t => { const v = Math.round(Math.max(0, Math.min(1, t)) * 255); return `rgb(${v},${v},${v})`; };
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] !== undefined) e.setAttribute(k, at[k]); (parent || S).appendChild(e); return e; };
+const grp = (name, at = {}) => el('g', Object.assign({'data-group': name}, at));
+// gradients: lin('id', x1,y1,x2,y2, [[offset, tone], ...]) (objectBoundingBox)
+const lin = (id, x1, y1, x2, y2, stops) => { const e = el('linearGradient', {id, x1, y1, x2, y2}, D); stops.forEach(([o, t]) => el('stop', {offset: o, 'stop-color': g(t)}, e)); return `url(#${id})`; };
+const rad = (id, cx, cy, r, stops, fx, fy) => { const e = el('radialGradient', {id, cx, cy, r, fx: fx ?? cx, fy: fy ?? cy}, D); stops.forEach(([o, t]) => el('stop', {offset: o, 'stop-color': g(t)}, e)); return `url(#${id})`; };
+
+// ------------------------------------------------------------------ layout (CSS px): slide 3, the closer view
+const SC = 1.1;                                     // the hands are nearer than on the cover
+const HAND = [[680, 250], [935, 205]];
+const GLOBE = {cx: 880, cy: 1430, r: 440};
+const INDIA = {x: 786, y: 1030, h: 212};
+const ARM = {wrist: [-4, -146]};
+
+function side(build, name, [x, y], mirror) {
+  const G = grp(name);
+  build(el('g', {transform: `translate(${x},${y}) scale(${mirror ? -SC : SC},${SC})`}, G));
+}
+
+// ------------------------------------------------------------------ arms: sleeves come down from above the frame
+function armTop(G) {
+  const [wx, wy] = ARM.wrist;
+  const fo = [[wx + 70, -420, 58], [wx + 40, -300, 56], [wx + 12, -200, 54], [wx, wy - 20, 52]];
+  el('path', {d: tube(fo), fill: g(0.08), stroke: g(0), 'stroke-width': 3}, G);
+  el('path', {d: tube(fo.map(([x, y, w]) => [x - w * 0.7, y, w * 0.24])), fill: g(0.5)}, G);
+  el('path', {d: tube(fo.map(([x, y, w]) => [x - w * 0.82, y, w * 0.07])), fill: g(0.8)}, G);
+  el('path', {d: `M ${wx + 8},-300 C ${wx + 26},-290 ${wx + 40},-276 ${wx + 46},-258`, fill: 'none', stroke: g(0), 'stroke-width': 4, 'stroke-linecap': 'round'}, G);
+  el('path', {d: `M ${wx - 48},${wy - 30} C ${wx - 28},${wy - 52} ${wx + 30},${wy - 54} ${wx + 52},${wy - 34} L ${wx + 54},${wy - 4} C ${wx + 30},${wy - 16} ${wx - 30},${wy - 14} ${wx - 50},${wy + 2} Z`,
+              fill: lin('cuff', 0, 0, 0, 1, [[0, 0.97], [0.55, 0.9], [1, 0.6]]), stroke: g(0), 'stroke-width': 2.6}, G);
+}
+
+// ------------------------------------------------------------------ India's export goods, hung like marionettes (local: tie point at 0,0)
+const at = (G, x, y, s = 1) => el('g', {transform: `translate(${x},${y}) scale(${s})`}, G);
+function towels(G) {                                   // three folded towels, a woven border stripe on each
+  for (let i = 2; i >= 0; i--) {
+    const y = 8 + i * 32, w = 150 - i * 4;
+    el('rect', {x: -w / 2, y, width: w, height: 36, rx: 14, fill: lin('tw' + i, 0, 0, 0, 1, [[0, 0.92], [0.45, 0.74], [1, 0.36]]), stroke: g(0), 'stroke-width': 2.4}, G);
+    el('path', {d: `M ${-w / 2 + 6},${y + 6} C ${-w / 2 - 4},${y + 18} ${-w / 2 + 4},${y + 30} ${-w / 2 + 14},${y + 33}`, fill: 'none', stroke: g(0.18), 'stroke-width': 3}, G);
+    el('rect', {x: w / 2 - 40, y: y + 2, width: 9, height: 32, fill: g(0.22)}, G);
+    el('rect', {x: w / 2 - 26, y: y + 2, width: 4, height: 32, fill: g(0.22)}, G);
+    for (let k = -w / 2 + 22; k < w / 2 - 48; k += 9) el('path', {d: `M ${k},${y + 10} L ${k + 3},${y + 24}`, stroke: g(0.6), 'stroke-width': 1.2}, G);
+  }
+  el('path', {d: 'M -4,0 L -10,12 M 4,0 L 10,12', stroke: g(0), 'stroke-width': 2.4}, G);
+}
+function shirt(G) {                                    // a collared shirt, hung from its collar
+  el('path', {d: 'M -44,18 L -80,40 L -68,86 L -48,76 L -50,176 L 50,176 L 48,76 L 68,86 L 80,40 L 44,18 C 24,28 -24,28 -44,18 Z',
+              fill: lin('sh', 0, 0, 1, 0.3, [[0, 0.84], [0.45, 0.66], [0.75, 0.4], [1, 0.16]]), stroke: g(0), 'stroke-width': 2.6}, G);
+  el('path', {d: 'M -48,76 L -40,52 M 48,76 L 40,52', stroke: g(0.2), 'stroke-width': 2.4}, G);
+  el('path', {d: 'M 30,100 C 34,130 30,150 36,172 M -20,110 C -24,136 -18,156 -24,172', fill: 'none', stroke: g(0.25), 'stroke-width': 2.4}, G);
+  el('path', {d: 'M -24,16 L 0,46 L 24,16 L 14,6 L 0,24 L -14,6 Z', fill: g(0.95), stroke: g(0), 'stroke-width': 2.2}, G);
+  el('path', {d: 'M 0,46 L 0,176', stroke: g(0.2), 'stroke-width': 2.4}, G);
+  for (const y of [70, 100, 130, 160]) el('circle', {cx: 6, cy: y, r: 3.4, fill: g(0.95), stroke: g(0), 'stroke-width': 1.4}, G);
+  el('rect', {x: -40, y: 92, width: 26, height: 22, rx: 3, fill: 'none', stroke: g(0.25), 'stroke-width': 2}, G);
+}
+function drum(G) {                                     // a ribbed chemical drum with a blank hazard diamond
+  el('path', {d: 'M -46,16 L -46,124 C -46,138 46,138 46,124 L 46,16 Z', fill: lin('dr', 0, 0, 1, 0, [[0, 0.62], [0.25, 0.86], [0.55, 0.5], [1, 0.12]]), stroke: g(0), 'stroke-width': 2.6}, G);
+  el('ellipse', {cx: 0, cy: 16, rx: 46, ry: 12, fill: g(0.9), stroke: g(0), 'stroke-width': 2.6}, G);
+  el('ellipse', {cx: 18, cy: 14, rx: 8, ry: 3, fill: g(0.3)}, G);
+  for (const y of [52, 92]) el('path', {d: `M -46,${y} C -46,${y + 12} 46,${y + 12} 46,${y}`, fill: 'none', stroke: g(0), 'stroke-width': 3}, G);
+  el('path', {d: 'M -8,58 L 8,72 L -8,86 L -24,72 Z', fill: g(0.97), stroke: g(0), 'stroke-width': 2}, G);
+  el('path', {d: 'M -8,64 L -8,76 M -8,80 L -8,81', stroke: g(0), 'stroke-width': 2.4}, G);
+  el('path', {d: 'M 0,0 L -30,10 M 0,0 L 30,10', stroke: g(0), 'stroke-width': 2}, G);
+}
+function shrimp(G) {                                   // a curled shrimp, segments shading to the tail
+  const segs = 7;
+  for (let i = segs - 1; i >= 0; i--) {
+    const a = Math.PI * (0.05 + i * 0.13), R = 48;
+    const x = 40 - R * Math.sin(a) * 1.3, y = 30 + R * (1 - Math.cos(a)) * 0.9;
+    const s = 30 - i * 2.6;
+    el('ellipse', {cx: x, cy: y, rx: s, ry: s * 0.78, transform: `rotate(${-a * 57 + 20} ${x} ${y})`,
+                   fill: lin('sp' + i, 0, 0, 0, 1, [[0, 0.9], [0.5, 0.62], [1, 0.22]]), stroke: g(0), 'stroke-width': 2.2}, G);
+  }
+  el('path', {d: 'M -34,112 L -62,128 L -44,104 L -60,96 Z', fill: g(0.55), stroke: g(0), 'stroke-width': 2.2}, G);
+  el('circle', {cx: 58, cy: 22, r: 4.5, fill: g(0)}, G);
+  el('path', {d: 'M 66,18 C 96,-6 120,-2 140,10 M 64,24 C 100,14 118,22 134,40', fill: 'none', stroke: g(0), 'stroke-width': 1.8}, G);
+  for (let i = 0; i < 5; i++) el('path', {d: `M ${30 - i * 14},${58 + i * 6} l ${-4},${16}`, stroke: g(0.1), 'stroke-width': 2}, G);
+}
+function solar(G) {                                    // a tilted solar panel (blue ink)
+  el('path', {d: 'M -80,24 L 70,10 L 84,104 L -70,120 Z', fill: lin('so', 0, 0, 1, 1, [[0, 0.62], [0.5, 0.4], [1, 0.16]]), stroke: g(0), 'stroke-width': 3}, G);
+  for (let i = 1; i < 4; i++) { const t = i / 4; el('path', {d: `M ${-80 + 150 * t},${24 - 14 * t} L ${-70 + 154 * t},${120 - 16 * t}`, stroke: g(0.9), 'stroke-width': 1.8}, G); }
+  for (let j = 1; j < 3; j++) { const t = j / 3; el('path', {d: `M ${-80 + 10 * t},${24 + 96 * t} L ${70 + 14 * t},${10 + 94 * t}`, stroke: g(0.9), 'stroke-width': 1.8}, G); }
+  el('path', {d: 'M -40,22 L -10,19 L -40,118 L -62,120 Z', fill: g(1), opacity: 0.45}, G);
+  el('path', {d: 'M 0,0 L -70,22 M 0,0 L 64,10', stroke: g(0), 'stroke-width': 2}, G);
+}
+// placements: tie point (CSS px) and scale
+const GOODS = {towels: [585, 712, 1], shirt: [680, 452, 0.95], drum: [818, 360, 0.95], shrimp: [915, 425, 1.18], solar: [985, 640, 0.95]};
+
+// a tube along a centre line: [[x, y, halfWidth], ...] → closed outline (round end caps)
+function tube(pts) {
+  const L = [], R = [];
+  pts.forEach((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const n = Math.hypot(dx, dy); dx /= n; dy /= n;
+    L.push([p[0] - dy * p[2], p[1] + dx * p[2]]); R.push([p[0] + dy * p[2], p[1] - dx * p[2]]);
+  });
+  const f = q => q[0].toFixed(1) + ',' + q[1].toFixed(1);
+  const e0 = pts[0][2], e1 = pts[pts.length - 1][2];
+  return 'M ' + f(L[0]) + ' L ' + L.slice(1).map(f).join(' L ') + ` A ${e1},${e1} 0 0 0 ` + f(R[R.length - 1]) + ' L ' + R.slice(0, -1).reverse().map(f).join(' L ') + ` A ${e0},${e0} 0 0 0 ` + f(L[0]) + ' Z';
+}
+// the lit side of a tube: a strip along the edge facing up
+function litStrip(pts, frac) {
+  return tube(pts.map(([x, y, w]) => [x, y - w * (1 - frac / 2) * 0.98, w * frac / 2]));
+}
+// ------------------------------------------------------------------ the control: a wooden cross (violet), held at its centre
+function bar(G) {
+  // depth bar: from the grip toward the lens, ends below the hand
+  el('path', {d: 'M -11,6 L 11,6 L 16,96 L -16,96 Z', fill: lin('dbar', 0, 0, 1, 0, [[0, 0.8], [0.35, 0.62], [0.7, 0.3], [1, 0.12]]), stroke: g(0), 'stroke-width': 2}, G);
+  el('ellipse', {cx: 0, cy: 96, rx: 16, ry: 7, fill: g(0.88), stroke: g(0), 'stroke-width': 2}, G);
+  el('ellipse', {cx: 0, cy: 96, rx: 7, ry: 3, fill: 'none', stroke: g(0.45), 'stroke-width': 1.4}, G);
+  // main bar: a turned rod
+  el('rect', {x: -134, y: -12, width: 268, height: 25, rx: 12.5, fill: lin('mbar', 0, 0, 0, 1, [[0, 0.5], [0.16, 0.92], [0.34, 0.68], [0.7, 0.3], [1, 0.08]]), stroke: g(0), 'stroke-width': 2.2}, G);
+  for (const [y, x1, x2] of [[-3, -118, -74], [4, -100, -78], [-1, 74, 116], [6, 82, 104]])
+    el('path', {d: `M ${x1},${y} C ${(x1 + x2) / 2},${y - 2} ${(x1 + x2) / 2},${y + 2} ${x2},${y}`, fill: 'none', stroke: g(0.28), 'stroke-width': 1.4}, G);
+  for (const x of [-122, 122]) el('circle', {cx: x, cy: 18, r: 5, fill: 'none', stroke: g(0.05), 'stroke-width': 2.6}, G);
+}
+
+// ------------------------------------------------------------------ the hand: back of the hand to us, fingers hooked down over the rod
+function hand(G0) {
+  const G = el('g', {transform: 'rotate(-6)'}, G0);
+  // back of the hand: wrist (y -150) → knuckles (y -66); lit from above
+  el('path', {d: 'M -44,-156 C -14,-166 24,-166 48,-154 C 60,-124 66,-96 66,-64 C 34,-54 -36,-54 -66,-64 C -64,-98 -56,-128 -44,-156 Z',
+              fill: lin('back', 0, 0, 0, 1, [[0, 0.9], [0.6, 0.82], [1, 0.7]]), stroke: g(0), 'stroke-width': 2.6}, G);
+  el('path', {d: 'M -44,-156 C -56,-128 -64,-98 -66,-64 L -44,-60 C -44,-94 -38,-126 -28,-160 Z', fill: g(0.12)}, G);           // outer shadow plane
+  el('path', {d: 'M -10,-158 C -20,-128 -26,-100 -26,-66 L -8,-62 C -8,-96 -2,-126 6,-160 Z', fill: g(0.6), opacity: 0.8}, G);  // mid plane
+  for (const [x1, x2] of [[-18, -40], [4, -12], [22, 16], [38, 42]])
+    el('path', {d: `M ${x1},-146 C ${(x1 + x2) / 2},-118 ${x2},-98 ${x2},-78`, fill: 'none', stroke: g(0.42), 'stroke-width': 2.4, 'stroke-linecap': 'round'}, G);
+  // thumb: inner side, down along the rod
+  el('path', {d: 'M 50,-118 C 72,-100 82,-68 80,-36 C 78,-12 70,6 58,10 C 48,10 44,2 48,-8 C 56,-30 56,-62 44,-90 Z',
+              fill: lin('thumb', 0, 0, 1, 0, [[0, 0.78], [0.55, 0.5], [1, 0.14]]), stroke: g(0), 'stroke-width': 2.6}, G);
+  el('path', {d: 'M 50,-14 C 56,-8 66,-8 72,-16', fill: 'none', stroke: g(0.12), 'stroke-width': 2.2}, G);
+  // fingers, pinky (outer) → index (inner), touching: knuckle (lit) → middle segment over the rod → curl under (dark)
+  const F = [[-48, 5, 27, 76], [-20, 2, 31, 88], [10, -1, 31, 92], [38, -3, 28, 86]];
+  F.forEach(([x, rot, w, h]) => {
+    const f = el('g', {transform: `translate(${x},-74) rotate(${rot})`}, G);
+    el('rect', {x: -w / 2, y: 0, width: w, height: h, rx: w / 2 - 1,
+                fill: lin('fin' + x, 0, 0, 0, 1, [[0, 0.94], [0.3, 0.84], [0.42, 0.6], [0.7, 0.5], [0.86, 0.24], [1, 0.06]]), stroke: g(0), 'stroke-width': 2.6}, f);
+    el('ellipse', {cx: -w * 0.08, cy: 10, rx: w * 0.3, ry: 6, fill: g(1)}, f);                                 // knuckle light
+    el('path', {d: `M ${-w / 2 + 4},${h * 0.4} C ${-w / 5},${h * 0.46} ${w / 5},${h * 0.46} ${w / 2 - 4},${h * 0.4}`, fill: 'none', stroke: g(0.12), 'stroke-width': 2.4}, f);
+    el('path', {d: `M ${-w / 2 + 6},${h * 0.43} C ${-w / 6},${h * 0.5} ${w / 6},${h * 0.5} ${w / 2 - 6},${h * 0.43}`, fill: 'none', stroke: g(0.3), 'stroke-width': 1.4}, f);
+    el('path', {d: `M ${w / 2 - 4},12 L ${w / 2 - 4},${h - 14}`, stroke: g(0.14), 'stroke-width': 5, 'stroke-linecap': 'round'}, f);     // side shadow
+  });
+  // the fold under the knuckles
+  el('path', {d: 'M -62,-66 C -30,-58 30,-58 62,-68', fill: 'none', stroke: g(0.2), 'stroke-width': 3}, G);
+}
+
+// ------------------------------------------------------------------ globe: lit cap on top, graticule, India's cast shadow
+function globe() {
+  const G = grp('globe');
+  const {cx, cy, r} = GLOBE;
+  el('circle', {cx, cy, r, fill: rad('gl', 0.5, 0.14, 0.62, [[0, 0.7], [0.35, 0.5], [0.62, 0.26], [0.85, 0.1], [1, 0.03]], 0.5, 0.08), stroke: g(0), 'stroke-width': 3}, G);
+  // graticule: orthographic sphere, India's latitude (≈ 22° N) on the visible cap
+  const tau = -21 * Math.PI / 180, lon0 = 80;
+  const P = (lat, lon) => {
+    const f = lat * Math.PI / 180, l = (lon - lon0) * Math.PI / 180;
+    const x = Math.cos(f) * Math.sin(l), y = Math.sin(f), z = Math.cos(f) * Math.cos(l);
+    const y2 = y * Math.cos(tau) - z * Math.sin(tau), z2 = z * Math.cos(tau) + y * Math.sin(tau);
+    return [cx + r * x, cy - r * y2, z2];
+  };
+  const line = (pts, w, t) => {
+    let d = '', pen = false;
+    for (const [x, y, z] of pts) { if (z > 0.02) { d += (pen ? ' L ' : ' M ') + x.toFixed(1) + ',' + y.toFixed(1); pen = true; } else pen = false; }
+    if (d) el('path', {d, fill: 'none', stroke: g(t), 'stroke-width': w}, G);
+  };
+  for (let lat = -60; lat <= 75; lat += 15) line(Array.from({length: 181}, (_, i) => P(lat, lon0 - 90 + i)), lat === 0 ? 3 : 1.8, lat === 0 ? 0.0 : 0.16);
+  for (let lon = lon0 - 90; lon <= lon0 + 90; lon += 15) line(Array.from({length: 181}, (_, i) => P(-90 + i, lon)), 1.8, 0.16);
+  // terminator: hard shadow shapes down both flanks
+  el('path', {d: `M ${cx - r},${cy} A ${r},${r} 0 0 1 ${cx - r * 0.72},${cy - r * 0.69} C ${cx - r * 0.5},${cy - r * 0.42} ${cx - r * 0.56},${cy - r * 0.1} ${cx - r * 0.62},${cy} Z`, fill: g(0.02), opacity: 0.55}, G);
+  el('path', {d: `M ${cx + r},${cy} A ${r},${r} 0 0 0 ${cx + r * 0.72},${cy - r * 0.69} C ${cx + r * 0.5},${cy - r * 0.42} ${cx + r * 0.56},${cy - r * 0.1} ${cx + r * 0.62},${cy} Z`, fill: g(0.02), opacity: 0.55}, G);
+  return G;
+}
+
+async function india(globeG) {
+  const txt = await (await fetch('../assets/india-map.svg')).text();
+  const src = new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
+  const vb = src.getAttribute('viewBox').split(/[ ,]+/).map(Number);
+  const k = INDIA.h / vb[3], w = vb[2] * k;
+  INDIA.w = w;
+  const paths = [...src.querySelectorAll('path')].map(p => ({id: p.id, d: p.getAttribute('d')}));
+  const shape = (parent, at, dx = 0, dy = 0) => {
+    const gg = el('g', Object.assign({transform: `translate(${INDIA.x + dx},${INDIA.y + dy}) scale(${k})`}, at), parent);
+    paths.forEach(p => el('path', {d: p.d, id: at.ids ? 'in-' + p.id : undefined}, gg));
+    gg.removeAttribute('ids');
+    return gg;
+  };
+  // cast shadow on the globe (the map is raised)
+  const f = el('filter', {id: 'blur', x: '-20%', y: '-20%', width: '140%', height: '140%'}, D); el('feGaussianBlur', {stdDeviation: 7}, f);
+  shape(globeG, {fill: g(0), stroke: g(0), 'stroke-width': 2 / k, filter: 'url(#blur)', opacity: 0.85}, 10, 22);
+  const G = grp('india');
+  for (let i = 12; i >= 1; i--) shape(G, {fill: g(i > 9 ? 0.0 : 0.14), stroke: g(i > 9 ? 0.0 : 0.14), 'stroke-width': 1.4 / k}, 0, i);   // the raised edge
+  shape(G, {fill: g(0), stroke: g(0), 'stroke-width': 4.4 / k});                                               // coastline (outer stroke only shows)
+  const ig = el('linearGradient', {id: 'ing', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 160, y2: vb[3]}, D);
+  [[0, 0.97], [0.55, 0.88], [1, 0.72]].forEach(([o, t]) => el('stop', {offset: o, 'stop-color': g(t)}, ig));
+  const top = shape(G, {fill: 'url(#ing)', stroke: 'url(#ing)', 'stroke-width': 1.2 / k, ids: 1});
+  // anchors: a point inside each named state, CSS px
+  const inside = id => {
+    const p = document.getElementById('in-' + id); if (!p) return null;
+    const b = p.getBBox(), m = p.getCTM(), pt = S.createSVGPoint();
+    let best = null, bd = 1e9;
+    for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) {
+      pt.x = b.x + b.width * i / 24; pt.y = b.y + b.height * j / 24;
+      if (!p.isPointInFill(pt)) continue;
+      const dd = (i - 12) ** 2 + (j - 12) ** 2; if (dd < bd) { bd = dd; best = [pt.x, pt.y]; }
+    }
+    if (!best) return null;
+    return [+(m.a * best[0] + m.c * best[1] + m.e).toFixed(1), +(m.b * best[0] + m.d * best[1] + m.f).toFixed(1)];
+  };
+  const A = {};
+  for (const p of paths) A[p.id] = inside(p.id);
+  return {anchors: A, box: [INDIA.x, INDIA.y, +w.toFixed(1), INDIA.h]};
+}
+
+window.ready = async () => {
+  side(armTop, 'arms', HAND[0], false); side(armTop, 'arms', HAND[1], true);
+  const gl = globe();
+  const ind = await india(gl);
+  side(bar, 'bars', HAND[0], false); side(bar, 'bars', HAND[1], true);
+  side(hand, 'hands', HAND[0], false); side(hand, 'hands', HAND[1], true);
+  const R = grp('goods'), B = grp('solar');
+  for (const [n, f] of [['towels', towels], ['shirt', shirt], ['drum', drum], ['shrimp', shrimp]]) { const [x, y, s] = GOODS[n]; f(at(R, x, y, s)); }
+  { const [x, y, s] = GOODS.solar; solar(at(B, x, y, s)); }
+  const ends = HAND.map(([x, y], i) => { const m = i ? -1 : 1; return {outer: [x - m * 122 * SC, y + 23 * SC], inner: [x + m * 122 * SC, y + 23 * SC], near: [x, y + 103 * SC]}; });
+  // where each good's string leaves it, toward India (CSS px)
+  const foot = {towels: [585, 820], shirt: [680, 620], drum: [818, 488], shrimp: [900, 556], solar: [990, 750]};
+  window.anchors = {india: ind.anchors, indiaBox: ind.box, bars: ends, goods: GOODS, foot, globe: GLOBE};
+};
+</script>
+</body></html>
