@@ -1,0 +1,163 @@
+{
+ "story": "trump-tariff-exporters",
+ "title": "Trump turns up the heat",
+ "theme": "paper",
+ "supersample": 2,
+ "facts": "studio/carousels/trump-tariff-exporters/notes.md",
+ "fonts": {
+  "head": "Sofia Sans Extra Condensed",
+  "body": "Satoshi"
+ },
+ "acronyms": [
+  "US",
+  "IT",
+  "SRF",
+  "PI",
+  "NSE"
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
+  ],
+  "REHOOK 1": 3,
+  "BODY 2": [
+   4
+  ],
+  "REHOOK 2": 4,
+  "BODY 3": [
+   5
+  ],
+  "CLOSING": 6,
+  "CTA": 6
+ },
+ "editorOverrides": {
+  "lightGrounds": "In follow on slides I want more twoards white background."
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "trump-tariff-exporters-cover",
+   "title": "Trump turns up the heat",
+   "kicker": "टैरिफ · up to 25%",
+   "slot": "signature",
+   "component": "HOOK",
+   "look": "two-pass-ink-screen-hero",
+   "source": "poster-artist: two-pass screenprint hero cover (editor ref: Dragon Ball hero posters, inspiration)",
+   "palette": {
+    "ground": "#F1E6CC",
+    "accent": "#E2492D"
+   },
+   "cite": "notes.md R-F2",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/trump-tariff-exporters-s2/poster.png",
+   "frame": 0,
+   "copy": [],
+   "slot": "data",
+   "component": "LOCK-IN",
+   "look": "heat-scale-rate-board",
+   "source": "data:heat thermometer",
+   "palette": {
+    "ground": "#FBFAF7",
+    "accent": "#2D6A9F"
+   },
+   "cite": "notes.md R-F2 R-F3 R-F5",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/trump-tariff-exporters-s3/poster.png",
+   "frame": 0,
+   "copy": [],
+   "slot": "wild",
+   "wild": true,
+   "component": "BODY 1",
+   "look": "halftone-textile-heat",
+   "source": "poster-artist: cover-art continuation, red-ink halftone textiles",
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#2D6A9F"
+   },
+   "cite": "notes.md R-F14 A1",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/trump-tariff-exporters-s4/poster.png",
+   "frame": 0,
+   "copy": [],
+   "slot": "proof",
+   "component": "BODY 2",
+   "look": "exporter-watch-list",
+   "source": "proof:analyst watch-list typeset",
+   "palette": {
+    "ground": "#FBFAF7",
+    "accent": "#2D6A9F"
+   },
+   "cite": "notes.md A1 A2 R-F8",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/trump-tariff-exporters-s5/poster.png",
+   "frame": 0,
+   "copy": [],
+   "slot": "proof",
+   "component": "BODY 3",
+   "look": "two-reads-split-page",
+   "source": "proof:two analyst quotes + closes",
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#2D6A9F"
+   },
+   "cite": "notes.md A3 A4 R-F12 R-F17",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/trump-tariff-exporters-s6/poster.png",
+   "frame": 0,
+   "copy": [],
+   "slot": "data",
+   "component": "CLOSING",
+   "look": "tariff-receipt-stub",
+   "source": "data:receipt stub",
+   "palette": {
+    "ground": "#FBFAF7",
+    "accent": "#2D6A9F"
+   },
+   "cite": "notes.md R-F2 R-F3 R-F7",
+   "receipt": true,
+   "cta": "Save this and check back after the 25 January hearing.",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "end",
+   "follow": "big-break-down",
+   "line": "Something big just hit the market?",
+   "cta": "Follow Rupee Mechanics. We break it down in a few slides.",
+   "clip": {
+    "src": "studio/posters/trump-tariff-exporters-s7/poster.png",
+    "frame": 0
+   },
+   "copy": [
+    "Something big just hit the market?",
+    "Follow Rupee Mechanics. We break it down in a few slides."
+   ],
+   "slot": "signature-return",
+   "component": "CTA",
+   "look": "cooling-sun-follow",
+   "source": "poster-artist: the cover's sun seal, cooled",
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#2D6A9F"
+   },
+   "chromeInk": "dark"
+  }
+ ],
+ "caption": "Trump turns up the heat on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance."
+}
