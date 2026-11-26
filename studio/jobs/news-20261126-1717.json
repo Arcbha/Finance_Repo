@@ -14,12 +14,17 @@
   {
    "stage": "done",
    "at": "2026-11-26T12:17:30Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-11-26T12:30:26Z",
+   "note": "/poster news-20261126-1717-cover replicate + screenprint slides (editor: Goku poster style)"
   }
  ],
- "command": "/carousel news-20261126-1717",
+ "command": "/poster news-20261126-1717-cover replicate + screenprint slides (editor: Goku poster style)",
  "pipeline": "carousel",
- "status": "done",
+ "status": "open",
  "stage": "done",
- "updated": "2026-11-26T12:17:30Z",
- "branch": "main"
+ "updated": "2026-11-26T12:30:26Z",
+ "branch": "ccr-fbc30c80-ju4rjq"
 }
