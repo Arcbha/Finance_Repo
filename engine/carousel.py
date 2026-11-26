@@ -743,7 +743,7 @@ VAGUE = {r"\bcapped\b(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "cappe
 
 
 def english_problems(s, texts):
-    if (s.get("slot") not in ("explainer", "proof", "signature-return", "data") and not str(s.get("component", "")).startswith("BODY")) or s["type"] == "meme":
+    if (s.get("slot") not in ("explainer", "proof", "signature-return", "data", "signature-follow") and not str(s.get("component", "")).startswith("BODY")) or s["type"] == "meme":
         return []
     bad = []
     for x in texts:
@@ -802,6 +802,44 @@ def cover_story_problems(ct):
 FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}
 
 
+# the follow slide moves to slide 3 (editor 2026-11-27, studio/follow/README.md "Slide 3"): every post made after this rule
+# carries TWO signature artworks — the cover, and slide 3 = its regular story text over a signature background art plus
+# "Follow Rupee Mechanics" with an arrow toward Instagram's Follow button. The post then closes CTA second-last, receipt last.
+FOLLOW3_GRANDFATHERED = FOLLOW_GRANDFATHERED | {"market-rally-nov25", "market-top5-nov26", "news-20261126-1717"}
+FOLLOW_ARROWS = ("up-left", "up", "up-right")          # Instagram shows "Follow" beside the page name above the post (top left)
+TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its text readable over the art
+
+
+def follow3_problems(slug, slides):
+    import follow as F
+    if len(slides) < 5:
+        return [f"{len(slides)} slides: the follow slide sits on slide 3 and the post still needs a CTA (second-last) and the receipt (last) — ≥ 5 slides"]
+    s3, probs = slides[2], []
+    if s3.get("slot") != "signature-follow":
+        probs.append(f"slide 3 is `{s3.get('slot')}`, not `signature-follow` (the second signature art + the follow call)")
+    line = s3.get("follow")
+    lines = {l["id"]: l for l in F.lib()["lines"]}
+    if line not in lines:
+        probs.append("slide 3 has no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
+    elif line in F.resting(slug):
+        probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+    burnt = " ".join(str(x) for x in (s3.get("copy") or [s3.get("title", ""), s3.get("line", ""), s3.get("cta", "")]))
+    if "Follow Rupee Mechanics" not in burnt:
+        probs.append("no \"Follow Rupee Mechanics\" on slide 3")
+    if s3.get("followArrow") not in FOLLOW_ARROWS:
+        probs.append(f"slide 3 has no `followArrow` ({' | '.join(FOLLOW_ARROWS)}): the arrow points to where Instagram shows Follow")
+    if s3.get("textOn") not in TEXT_ON:
+        probs.append(f"slide 3 has no `textOn` ({' | '.join(TEXT_ON)}): how its text stays readable over the art")
+    if not s3.get("art"):
+        probs.append("slide 3 has no `art` (the signature background: what it shows and how it complements the slide's text)")
+    if s3.get("receipt") or s3.get("type") == "meme" or s3.get("wild"):
+        probs.append("slide 3 doubles as the receipt / a meme / the wild slide")
+    ends = [str(i) for i, x in enumerate(slides, 1) if x.get("type") == "end" and i != 3]
+    if ends:
+        probs.append(f"a separate follow/end slide on {', '.join(ends)}: the follow call lives on slide 3 now")
+    return probs
+
+
 def follow_problems(slug, slides):
     import follow as F
     last, probs = slides[-1], []
@@ -845,7 +883,10 @@ def audit(slug, d, spec, slides, theme, meas):
     lo, hi = LIMITS["slides"]
     check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
     check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
-    check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
+    if slug in FOLLOW3_GRANDFATHERED:
+        check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
+    else:                                            # editor 2026-11-27: follow on slide 3; the post closes on the receipt
+        check("Closes on the receipt", bool(slides[-1].get("receipt")), "receipt" if slides[-1].get("receipt") else slides[-1]["type"], "the last slide is the receipt (`receipt: true`)")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
     over, heavy, multi, low, outside, counts = [], [], [], [], [], []
@@ -854,7 +895,7 @@ def audit(slug, d, spec, slides, theme, meas):
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
         if i - 1 in SHOT_TXT:
             n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
-        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
+        cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
         counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:
             heavy.append(f"{i}:{n_words}>{cap}")
@@ -1168,8 +1209,13 @@ def audit(slug, d, spec, slides, theme, meas):
     fw = []
     if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
     ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
-    follow_rule = slug not in FOLLOW_GRANDFATHERED
-    if follow_rule and len(slides) >= 4:
+    follow3 = slug not in FOLLOW3_GRANDFATHERED
+    follow_rule = slug not in FOLLOW_GRANDFATHERED and not follow3
+    if follow3 and len(slides) >= 5:
+        # editor 2026-11-27: follow on slide 3, then the classic close — CTA second-last, receipt last
+        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
+        if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
+    elif follow_rule and len(slides) >= 4:
         # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
         if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
     elif len(slides) >= 4 and slides[-1]["type"] == "end":
@@ -1179,6 +1225,10 @@ def audit(slug, d, spec, slides, theme, meas):
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
+    if follow3:
+        fp = follow3_problems(slug, slides)
+        check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",
+              "slide 3 = `signature-follow`: its story text over a second signature art, \"Follow Rupee Mechanics\", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)")
     if follow_rule:
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
@@ -1193,6 +1243,8 @@ def audit(slug, d, spec, slides, theme, meas):
     cnt = lambda k: slots.count(k)
     if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
     if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
+    if slug not in FOLLOW3_GRANDFATHERED and (len(slots) < 3 or slots[2] != "signature-follow" or cnt("signature-follow") != 1):
+        probs.append("slide 3 must be the one `signature-follow` (the second signature art, with the follow call)")
     if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
     if cnt("meme") > 1: probs.append(f"{cnt('meme')} memes (at most 1)")   # memes are optional: the editor adds them by hand (2026-11-26)
     if cnt("data") < 1: probs.append("no data slide")
@@ -1205,7 +1257,7 @@ def audit(slug, d, spec, slides, theme, meas):
     for s in slides:
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
-    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
+    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
     try:
         tr = music_track(spec)
         if tr:
@@ -1260,6 +1312,7 @@ def preview(slug, d, spec, files, ok):
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ preview → studio/previews/carousels/{slug}/ ({len(slides)} slides) + studio/previews/index.json")
+    sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
 
 
 # ---------------------------------------------------------------- main

@@ -67,76 +67,8 @@
    "critic": "—",
    "mp4": "studio/previews/amd-google-epyc-rally-c.mp4",
    "poster": "studio/previews/amd-google-epyc-rally-c.jpg",
-   "mb": 1.0,
+   "mb": 1,
    "rendered": "2026-11-10T13:52:10Z"
-  },
-  {
-   "slug": "amd-google-epyc-rally-b",
-   "title": "amd-google-epyc-rally-b",
-   "section": "first part only",
-   "angle": "",
-   "theme": "paper",
-   "captions": "play",
-   "moves": 23,
-   "duration": 9.83,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/amd-google-epyc-rally-b.mp4",
-   "poster": "studio/previews/amd-google-epyc-rally-b.jpg",
-   "mb": 0.5,
-   "rendered": "2026-11-10T13:42:14Z"
-  },
-  {
-   "slug": "amd-google-epyc-rally-a",
-   "title": "amd-google-epyc-rally-a",
-   "section": "first part only",
-   "angle": "",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 23,
-   "duration": 9.83,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/amd-google-epyc-rally-a.mp4",
-   "poster": "studio/previews/amd-google-epyc-rally-a.jpg",
-   "mb": 0.4,
-   "rendered": "2026-11-10T13:40:31Z"
-  },
-  {
-   "slug": "amd-google-epyc-rally-d",
-   "title": "amd-google-epyc-rally-d",
-   "section": "first part only",
-   "angle": "",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 23,
-   "duration": 9.83,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/amd-google-epyc-rally-d.mp4",
-   "poster": "studio/previews/amd-google-epyc-rally-d.jpg",
-   "mb": 0.3,
-   "rendered": "2026-11-10T11:23:29Z"
-  },
-  {
-   "slug": "amd-google-epyc-rally",
-   "title": "amd-google-epyc-rally",
-   "section": "first part only",
-   "angle": "",
-   "theme": "ember",
-   "captions": "play",
-   "moves": 23,
-   "duration": 9.83,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/amd-google-epyc-rally.mp4",
-   "poster": "studio/previews/amd-google-epyc-rally.jpg",
-   "mb": 0.5,
-   "rendered": "2026-11-10T08:11:53Z"
   },
   {
    "slug": "nvidia-huang-nasdaq-rebound",
@@ -178,7 +110,7 @@
    "theme": "noir",
    "captions": "play",
    "moves": 0,
-   "duration": 4.0,
+   "duration": 4,
    "timing": "estimate",
    "audit": "—",
    "critic": "—",
@@ -218,118 +150,6 @@
    "poster": "studio/previews/us-stocks-sol-open-hook.jpg",
    "mb": 0.5,
    "rendered": "2026-11-05T17:54:10Z"
-  },
-  {
-   "slug": "sun-pharma-q2-open-hook",
-   "title": "sun-pharma-q2-open-hook",
-   "angle": "a paradox in numbers. The shares went up while profit fell 36 %.",
-   "theme": "launch",
-   "captions": "play",
-   "moves": 0,
-   "duration": 3.5,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/sun-pharma-q2-open-hook.mp4",
-   "poster": "studio/previews/sun-pharma-q2-open-hook.jpg",
-   "mb": 0.3,
-   "rendered": "2026-11-05T17:53:39Z"
-  },
-  {
-   "slug": "alphabet-q3-cash-burn-open",
-   "title": "alphabet-q3-cash-burn-open",
-   "angle": "big-tech drama. Google's cash machine burned cash two quarters running, and the stock had its worst day in years.",
-   "theme": "ember",
-   "captions": "play",
-   "moves": 0,
-   "duration": 3.0,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/alphabet-q3-cash-burn-open.mp4",
-   "poster": "studio/previews/alphabet-q3-cash-burn-open.jpg",
-   "mb": 0.2,
-   "rendered": "2026-11-03T13:46:16Z"
-  },
-  {
-   "slug": "us-stocks-sol-open",
-   "title": "us-stocks-sol-open",
-   "angle": "personal, long-term money. Your US gain is earned in dollars but comes home in rupees.",
-   "theme": "paper",
-   "captions": "play",
-   "moves": 0,
-   "duration": 3.0,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/us-stocks-sol-open.mp4",
-   "poster": "studio/previews/us-stocks-sol-open.jpg",
-   "mb": 0.3,
-   "rendered": "2026-11-03T13:46:14Z"
-  },
-  {
-   "slug": "sun-pharma-q2-open",
-   "title": "sun-pharma-q2-open",
-   "angle": "a paradox in numbers. The shares went up while profit fell 36 %.",
-   "theme": "launch",
-   "captions": "play",
-   "moves": 0,
-   "duration": 3.0,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/sun-pharma-q2-open.mp4",
-   "poster": "studio/previews/sun-pharma-q2-open.jpg",
-   "mb": 0.2,
-   "rendered": "2026-11-03T13:46:08Z"
-  },
-  {
-   "slug": "sun-pharma-q2",
-   "title": "sun-pharma-q2",
-   "angle": "",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 0,
-   "duration": 48.484,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/sun-pharma-q2.mp4",
-   "poster": "studio/previews/sun-pharma-q2.jpg",
-   "mb": 1.2,
-   "rendered": "2026-11-01T18:29:10Z"
-  },
-  {
-   "slug": "us-stocks-sol",
-   "title": "us-stocks-sol",
-   "angle": "the gain you see in dollars is not the gain that lands in your Indian bank — one rupee's round trip.",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 0,
-   "duration": 49.3,
-   "timing": "estimate",
-   "audit": "—",
-   "critic": "—",
-   "mp4": "studio/previews/us-stocks-sol.mp4",
-   "poster": "studio/previews/us-stocks-sol.jpg",
-   "mb": 0.7,
-   "rendered": "2026-11-01T08:47:25Z"
-  },
-  {
-   "slug": "alphabet-q3-cash-burn",
-   "title": "alphabet-q3-cash-burn",
-   "angle": "/ idea / signature unchanged:** the machine that always paid Google's shareholders now eats their money; one object (the Google cash machine in the monsoon night); `AtmNight` opens and closes the loop. v4 adds a kinetic AI beat, 26 tagged assets, one repeatable ₹ note and a four-size type ladder with subtitle hand-offs.",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 23,
-   "duration": 51.791,
-   "timing": "estimate",
-   "audit": "PASS",
-   "critic": "PASS",
-   "mp4": "studio/previews/alphabet-q3-cash-burn.mp4",
-   "poster": "studio/previews/alphabet-q3-cash-burn.jpg",
-   "mb": 4.3,
-   "rendered": "2026-10-30T12:08:48Z"
   },
   {
    "slug": "fed-fomc-2027-schedule",
@@ -424,7 +244,7 @@
    "critic": "PASS",
    "mp4": "studio/previews/vodafone-idea-q2.mp4",
    "poster": "studio/previews/vodafone-idea-q2.jpg",
-   "mb": 3.0,
+   "mb": 3,
    "rendered": "2026-10-22T07:43:06Z"
   },
   {
@@ -524,38 +344,6 @@
    "rendered": "2026-10-19T17:04:30Z"
   },
   {
-   "slug": "jio-ipo-subtitle",
-   "title": "Jio Platforms prices India's largest IPO ever (₹30,213 Cr at the ₹1,119 cap)",
-   "angle": "two words carry the story, EVER and *just*. The voice says this is the biggest IPO India has ever had, then admits it sells just 2.9% of Jio and that one lot costs ₹13,428. The record is huge, but the slice on sale is small.",
-   "theme": "ember",
-   "captions": "play",
-   "moves": 4,
-   "duration": 29.8,
-   "timing": "estimate",
-   "audit": "FAIL",
-   "critic": "ESCALATE",
-   "mp4": "studio/previews/jio-ipo-subtitle.mp4",
-   "poster": "studio/previews/jio-ipo-subtitle.jpg",
-   "mb": 1.6,
-   "rendered": "2026-10-19T17:04:09Z"
-  },
-  {
-   "slug": "jio-ipo-camera",
-   "title": "Jio Platforms prices India's largest IPO ever (₹30,213 Cr at the ₹1,119 cap)",
-   "angle": "the record is the wide shot and the retail investor is the close-up. ₹30,213 Cr is the biggest IPO India has had, but what is actually on sale is a 2.9% sliver, and you get in for ₹13,428.",
-   "theme": "noir",
-   "captions": "play",
-   "moves": 5,
-   "duration": 28.0,
-   "timing": "estimate",
-   "audit": "PASS",
-   "critic": "PASS",
-   "mp4": "studio/previews/jio-ipo-camera.mp4",
-   "poster": "studio/previews/jio-ipo-camera.jpg",
-   "mb": 1.8,
-   "rendered": "2026-10-19T16:49:28Z"
-  },
-  {
    "slug": "cxmt-memory-shock",
    "title": "Micron's 3",
    "angle": "",
@@ -570,250 +358,9 @@
    "poster": "studio/previews/cxmt-memory-shock.jpg",
    "mb": 1.5,
    "rendered": "2026-10-19T16:17:20Z"
-  },
-  {
-   "slug": "jio-ipo",
-   "title": "Jio Platforms prices India's largest IPO ever (₹30,213 Cr at the ₹1,119 cap)",
-   "angle": "the biggest number in Indian IPO history shrinks, shot by shot, to the one line a retail investor actually pays: ₹30,213 Cr, a 2.9% sliver of Jio, then ₹13,428 for one lot.",
-   "theme": "launch",
-   "captions": "plain",
-   "moves": 0,
-   "duration": 28.0,
-   "timing": "estimate",
-   "audit": "PASS",
-   "critic": "PASS",
-   "mp4": "studio/previews/jio-ipo.mp4",
-   "poster": "studio/previews/jio-ipo.jpg",
-   "mb": 1.6,
-   "rendered": "2026-10-19T16:11:57Z"
   }
  ],
  "carousels": [
-  {
-   "slug": "trump-tariff-exporters",
-   "kind": "carousel",
-   "title": "Trump turns up the heat",
-   "theme": "paper",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/01.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/02.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/03.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/04.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/05.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/06.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/trump-tariff-exporters/07.jpg",
-     "full": "studio/carousels/trump-tariff-exporters/out/07.png"
-    }
-   ],
-   "caption": "Trump pulls the strings on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance.\nPhoto: Official presidential portrait of Donald J. Trump (January 2025), The White House, via Wikimedia Commons, public domain (US federal government work); rendered as an ink illustration, features unaltered\nMap: @svg-maps/india by MapSVG, CC BY 4.0 (official outline incl. all of J&K and Ladakh; outline unaltered)",
-   "rendered": "2026-11-26T21:09:05Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-cover",
-   "kind": "poster",
-   "title": "Trump pulls the strings",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-cover.jpg",
-     "full": "studio/posters/trump-tariff-exporters-cover/poster.jpg"
-    }
-   ],
-   "caption": "Trump pulls the strings: the US proposes up to 25% on Indian goods, 17% with a deal. Which exporters dance first? Swipe. Photo: The White House (public domain). Map: MapSVG, CC BY 4.0.",
-   "rendered": "2026-11-26T21:08:23Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s3",
-   "kind": "poster",
-   "title": "Towels and shirts feel it first",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s3.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s3/poster.jpg"
-    }
-   ],
-   "caption": "Textiles feel the tariff first: Welspun Living earns about 60% of its revenue in the US. Map: @svg-maps/india by MapSVG, CC BY 4.0.",
-   "rendered": "2026-11-26T21:06:05Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s6",
-   "kind": "poster",
-   "title": "One signature decides how hot it gets",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s6.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s6/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T16:00:20Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s5",
-   "kind": "poster",
-   "title": "One sees a bluff, one sees bruises",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s5.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s5/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T16:00:15Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s4",
-   "kind": "poster",
-   "title": "The heat spreads to shrimp and solar",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s4.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s4/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T16:00:11Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s2",
-   "kind": "poster",
-   "title": "A deal turns the threat into an edge",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s2.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s2/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T16:00:06Z"
-  },
-  {
-   "slug": "trump-tariff-exporters-s7",
-   "kind": "poster",
-   "title": "Something big just hit the market?",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/trump-tariff-exporters-s7.jpg",
-     "full": "studio/posters/trump-tariff-exporters-s7/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T15:52:25Z"
-  },
-  {
-   "slug": "news-20261126-1717",
-   "kind": "carousel",
-   "title": "25% or 17%?",
-   "theme": "noir",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/01.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/02.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/03.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/04.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/05.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/06.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/07.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/08.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/08.png"
-    }
-   ],
-   "caption": "Today's close, 26 November. The US proposed tariffs of up to 25% on Indian goods, or 17% with a trade deal. That is second-highest of 14 economies without a deal, and lower than Bangladesh, Vietnam and China with one.\n\nMedicines are exempt; towels, chemicals and cables are not. Six of the seven exposed stocks still closed higher, and Nifty Chemicals rose 0.86% against the Nifty 50's 0.25%.\n\nIndia and the US agreed an interim framework in February. Comments close 5 January, the hearing opens 25 January. Save this and check back then.\n\nFor education, not advice. Prices: NSE closes, checked on Yahoo Finance.\nOfficial White House portrait of President Donald J. Trump, January 2025, via Wikimedia Commons, public domain as U.S. federal government work.\nIndia silhouette adapted from geo-countries / Natural Earth: https://github.com/datasets/geo-countries",
-   "rendered": "2026-11-26T14:26:19Z"
-  },
-  {
-   "slug": "news-20261126-1717-cover",
-   "kind": "poster",
-   "title": "25% or 17%?",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/news-20261126-1717-cover.jpg",
-     "full": "studio/posters/news-20261126-1717-cover/poster.jpg"
-    }
-   ],
-   "caption": "The US priced India's exports twice: up to 25%, or 17% with a trade deal.",
-   "rendered": "2026-11-26T13:17:11Z"
-  },
   {
    "slug": "market-top5-nov26",
    "kind": "carousel",
@@ -864,22 +411,6 @@
    ],
    "caption": "26,000 stopped the Nifty again, 25 points short.\n\nThe Nifty touched 25,975 on Thursday, slipped below Wednesday's close, and ended at 25,884.50, up 0.25%. The Sensex closed at 84,328.59, up 390 points. On tariff day, IT shares led, with the Nifty IT index up 3.66% and closing at its high. Schaeffler's parent sold shares in block deals and the stock still rose; LG's parent has until 31 December to sell up to 2%, and its shares fell 3.32%. Oil kept climbing, and the rupee and bond prices slipped. Gold and silver bounced. US markets were shut for Thanksgiving.\n\nFriday starts at the same wall, with dearer oil.\n\nSave this, and check it against Friday's opening bell. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nIndex levels from NSE. Every figure checked on two sources. Not investment advice. We explain; you decide.",
    "rendered": "2026-11-26T12:29:06Z"
-  },
-  {
-   "slug": "market-top5-nov26-cover",
-   "kind": "poster",
-   "title": "26,000 stopped the Nifty again, 25 points short.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/market-top5-nov26-cover.jpg",
-     "full": "studio/posters/market-top5-nov26-cover/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-26T12:27:57Z"
   },
   {
    "slug": "market-rally-nov25",
@@ -938,22 +469,6 @@
    "rendered": "2026-11-25T11:38:14Z"
   },
   {
-   "slug": "market-rally-nov25-cover",
-   "kind": "poster",
-   "title": "AI money got scared. Sensex jumped 1,502.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/market-rally-nov25-cover.jpg",
-     "full": "studio/posters/market-rally-nov25-cover/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-25T11:33:41Z"
-  },
-  {
    "slug": "apl-apollo-tata-steel",
    "kind": "carousel",
    "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
@@ -988,22 +503,6 @@
    ],
    "caption": "Tata Steel is paying APL Apollo's promoter ₹2,100 a share. Its open offer pays ₹2,301, but only for 26% of the company. At noon on Wednesday, the market price was ₹1,478.\n\nSwipe to see the ₹28,000 crore bill, and why existing shareholders are ₹823 a share below the offer on the rest.\n\nThe promoter is out. Existing shareholders are still in.\n\nFollow Rupee Mechanics for such foresights in advance.\n\nPrices from NSE and Yahoo Finance, deal terms from exchange filings. Not investment advice. We explain; you decide.\nHand: Justinkunimune / Wikimedia Commons, CC0 (Finger-counting to 5 from pointer.png)",
    "rendered": "2026-11-25T07:48:09Z"
-  },
-  {
-   "slug": "apl-apollo-tata-steel-cover",
-   "kind": "poster",
-   "title": "Tata Steel pays ₹2,100. APL Apollo crashed to ₹1,478.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/apl-apollo-tata-steel-cover.jpg",
-     "full": "studio/posters/apl-apollo-tata-steel-cover/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-25T07:31:33Z"
   },
   {
    "slug": "nvidia-real-doomsday",

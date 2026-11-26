@@ -31,6 +31,7 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 2. **Taste.** `python3 engine/poster.py check <slug>`. Pick 2–3 reference cards (learn mode) and say in one line each what you
    take (the grammar, never the look). Replicate mode: sample the reference with PIL (ground, ink, highlight, card fills, dot pitch,
    type sizes as fractions of the width) and write the numbers into notes.md first.
+**Two signatures per carousel (editor 2026-11-27):** you make the cover AND slide 3's art (`<slug>-s3`, `slot: signature-follow`): an original artwork that complements the cover and sits behind slide 3's own story text, leaving open space / a scrim / a plate so the text reads at full contrast, plus "Follow Rupee Mechanics" with the post's follow line and a drawn arrow pointing up toward the top-left (where Instagram shows Follow beside our page name). Colours from color.json only. Spec: engine/CAROUSEL.md § Slide 3.
 3. **Three concepts** into poster.json `concepts[]` (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
    why it fits the story. Choose one; `moves[]` lists every move the poster uses, `newMove` the one no earlier poster used
    (learn mode: required; replicate: the new recipe if any).
@@ -42,9 +43,9 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
    `python3 engine/color_gate.py` passes. Neutrals (black, white, greys) are free.
 4. **Assets — covers are code-built (editor 2026-11-26, FIRM):** "For cover generally go with the code build as we need customised options and generic internet images won't do."
    The cover's art is built in code (SVG / canvas / three.js / recipes): the scene, props, hands, maps, objects and the illustration treatment are drawn
-   for THIS story, never a downloaded stock or web image used as the picture. A licensed photo may serve only as raw material for a real person's
+   for THIS story, never a downloaded stock or web image used as the picture. A photo may serve only as raw material for a real person's
    likeness (face/torso), redrawn into the post's illustration style; everything around it is code-built.
-   Otherwise: a real, licensed photo of the subject (Wikimedia Commons first: `engine/assets.py` helpers, `commons_url()`),
+   That likeness photo: a real photo of the subject from anywhere on the internet — the best one for the concept, licences are held (editor 2026-11-27, PLAYBOOK P12); `engine/assets.py` helpers / `commons_url()` are one source among many,
    chosen by gaze/pose for the concept (a straight-to-lens design needs a frontal photo). Save to `studio/posters/<slug>/assets/`,
    credit in `credits[]` and notes.md. Logos only as small marks, never on a carousel cover's chrome zones.
 5. **Scaffold + layers.** `python3 engine/poster.py new <slug> [--cover <carousel>] [--replicate]`. Pin landmarks with
@@ -59,7 +60,7 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
    crops at full size (face, type edges, cards). Then `python3 engine/poster.py compare <slug> <reference>` and list every visible
    difference against the reference(s): composition, light, palette, texture, type (size, weight, width, fade, overlap), UI, margins.
    Fix and re-render. At most 4 loops; never weaken a gate.
-8. **Notes.** `studio/posters/<slug>/notes.md`: brief · facts table with both sources · photo source + licence · references used and
+8. **Notes.** `studio/posters/<slug>/notes.md`: brief · facts table with both sources · photo source URL · references used and
    what each taught · the concepts and why this one · what you changed in each loop (one line each) · the new move · open doubts.
 
 ## Carousel cover mode

@@ -4,10 +4,12 @@ description: Run every scheduled post whose time has come (studio/schedule) — 
 Scheduled runs (editor 2026-11-25: "scheduling the backend of a post for a run in the future"). Spec: `studio/schedule/README.md`.
 
 1. `python3 engine/schedule.py ingest` (anything RM Inbox queued that the Action hasn't processed), then `python3 engine/schedule.py due`.
+   Carousel, poster, premarket and postmarket runs are NOT listed: the hourly GitHub scheduler (`.github/workflows/schedule.yml` → build-now, with Claude account failover) runs them since 2026-11-26; `due` here lists reels and custom runs only.
    `NONE` → `python3 engine/jobs.py next`: `RESUME …` → run `/resume`; otherwise end silently.
 2. For each `DUE` line, oldest first, one at a time:
    - `python3 engine/schedule.py start <id>` → prints the slug.
    - kind `premarket` → `/premarket <date>`.
+   - kind `postmarket` → `/postmarket <date>`.
    - kind `carousel` / `poster` / `reel` → the item's `links` first (`python3 engine/article.py <url> --slug <slug> --kind <kind>` for each; the first is the story, the rest are leads), its `brief` into `news/inbox/<slug>/meta.json` notes, its `artwork` ids → `python3 engine/schedule.py art use <id> <slug>`; then `/carousel <slug>`, `/poster <slug>` or `/reel <slug>` (visual mode only, never voice).
    - kind `custom` → do what its `brief` says, within the house rules.
    - Finished → `python3 engine/schedule.py finish <id>`; failed → `finish <id> --failed "<one line>"`.

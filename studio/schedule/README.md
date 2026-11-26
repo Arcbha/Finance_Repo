@@ -10,7 +10,7 @@
 |---|---|---|
 | Artwork shelf | `studio/artwork/<id>/art.<ext>` + `art.json` (use_on date or `next`, slot, role, note, status) | `engine/schedule.py art add/list/pick/use` |
 | Future runs | `studio/schedule/items/<id>.json` (kind, run_at IST, links, brief, artwork, status) | `engine/schedule.py add/list/due/start/finish` |
-| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST, skips `market-holidays.json` | same |
+| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST · `postmarket`: Mon–Fri 17:45 IST (off until switched on); both skip `market-holidays.json` | same |
 | Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint RSS, Google News searches since the last 15:30 close; feeds and weights in `morning.json`) | `engine/morning.py gather` |
 | The clock | **RM scheduler** scheduled task: 07:45 · 12:45 · 17:45 · 21:45 IST → fresh cloud session → `/run-due` | id in `studio/schedule/scheduler.json` |
 | Landing on main | unattended runs call `jobs.py merge <slug>` → `.github/workflows/automerge.yml` merges the branch | RM Inbox previews read main |
@@ -19,6 +19,8 @@
   IPOs; two sources each; no buy/sell calls) → today's saved artwork goes in (cover / WILD / slide) → `/carousel` end to end →
   preview in RM Inbox → push notification "Pre-market post ready for review", aimed at ≈ 9:00 before the 9:15 open.
   Starts 07:45 rather than 08:00 so the carousel is ready before the open.
+- **17:45 IST, market days (when on):** `/postmarket` → `morning.py gather --session post` (news since the 09:15 open) → the session's
+  4–5 events + tomorrow's set-up → artwork with `slot: postmarket` → `/carousel postmarket-<date>`.
 - **Any other scheduled run** starts at the first scheduler slot after its time (≤ 5 h late at most; 12:45/17:45/21:45 IST).
   Scheduled from the chat, it also gets its own one-shot scheduled task at the exact minute.
 - Nothing is ever posted to Instagram by itself, and no credits are spent: voice, paid SFX and editor sign-offs stop the
@@ -41,7 +43,7 @@ meta.json (show it, offer screenshot upload).
 | Field | Values → JSON |
 |---|---|
 | Use for | Next morning post → `"use_on": "next"` · A date (picker) → `"YYYY-MM-DD"` · Just keep it → `null` |
-| Slot | Pre-market post → `"premarket"` · Any post → `"any"` |
+| Slot | Pre-market post → `"premarket"` · Post-market post → `"postmarket"` · Any post → `"any"` |
 | Use as | Cover → `"cover"` · WILD slide → `"wild"` · A slide → `"slide"` · Claude decides → `"any"` |
 | Title, Note | free text (the note is the brief: "make the bull the cover, keep the red") |
 
@@ -55,7 +57,7 @@ Errors: `studio/artwork/queue/<stem>.error.txt` (Retry = delete it; Remove = del
 Commit `studio/schedule/queue/<stem>.json` =
 `{"kind", "run_at": "YYYY-MM-DD HH:MM", "tz": "Asia/Kolkata", "links": [], "brief", "artwork": [ids], "slug"}`.
 Upcoming view: `studio/schedule/items/*.json` (status pending / started / done / failed / cancelled; Cancel = set
-`"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Morning switch: `recurring.json` → `runs[id=premarket].enabled`.
+`"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Switches: `recurring.json` → `runs[id=premarket|postmarket].enabled`.
 Changing the morning time there also needs the RM scheduler task moved (ask Claude) — the clock fires at 07:45 / 12:45 / 17:45 / 21:45 IST.
 
 ## Top 5 now (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the top 5 news")
@@ -84,3 +86,53 @@ does the same from the chat.
   A full carousel is a big run and can reach the plan's 5-hour usage limit: the work so far is saved; tap Build now again after
   the reset to continue.
 - No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
+
+## RM Inbox layout (editor 2026-11-26)
+Tabs: **Pre & Post** · **Newsroom** · **Bookmarks** · **Studio** · **More**. There is no separate artwork upload any more
+("make saving easy … only bookmark tab"): every picture is saved as a bookmark, and every artwork picker lists the
+bookmarks that have pictures.
+- **Pick a bookmark as artwork** (Pre/Post cover, Schedule artwork): one commit writes `studio/artwork/bm-<bookmark id>/`
+  `art.json` + the bookmark's first picture (its blob reused) — `{"id": "bm-<id>", "file", "title", "note", "status": "saved",
+  "use_on": "next"|null, "slot": "premarket|postmarket|any", "for": "cover", "by": "rm-inbox", "bookmark": "<id>"}`. Pre/Post:
+  one per post; tapping it again (or picking another) deletes that folder. Runs take it with `art pick <date> --slot …`.
+- **Pre & Post → Build now** commits `studio/schedule/build/build-<IST stamp>-<kind>-<date>.json` `{"slug": "<kind>-<date>",
+  "kind": "premarket|postmarket", …}` → the build-now Action runs `/premarket` or `/postmarket` for today at once.
+- **Newsroom** — News (cover art reference: upload or a bookmark → `studio/editor-assets/<slug>/cover-inspiration.<ext>`,
+  meta.json `cover_ref` + `cover_bookmark`), Schedule (+ the scheduled list), Reference.
+- **Studio** — newest version per post only (`engine/previews.py`) and **Delete** per post.
+
+## Carousels end to end from RM Inbox (editor 2026-11-26)
+> "Let's target carousels only … so that everything can be done from there."
+
+| In the app | Request (`studio/schedule/build/<stem>.json`, kind) | What runs |
+|---|---|---|
+| Newsroom → Send & build now | `carousel` / `poster` | `/carousel` or `/poster` end to end |
+| Pre & Post → Build now | `premarket` / `postmarket` | `/premarket` or `/postmarket` for today |
+| Pre & Post → Top 5 now → Make it a carousel | `carousel` (story `top5-<stamp>`, leads = the brief's sources) | `/carousel` |
+| Studio → Edit… (sheet: words in place, areas drawn on the slide + action, colour mood or exact colour, replace picture, notes) | `revise` + `"edits"` + `<stem>-slideN.png` (marked) / `-picture.*` | apply exactly those edits (colour: moods → colorist, exact colour → editor palette), re-render, audit |
+| Studio → Edit… → Save caption | — (writes `caption` in carousel.json + previews index) | nothing to rebuild |
+| Studio → Published / Not posted | `rate` | `/rate` |
+| Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
+| Live bar → Needs you in the Claude app → Open the chat | — (job on a `claude/*` branch, `where: chat`, `session_url`) | you answer in that chat |
+| Live bar → Retry | same kind again | — |
+| Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` | build-now |
+
+- **build-now** runs requests oldest first, one at a time, and dispatches itself again while any wait.
+- **Claude accounts** (`engine/claude_run.sh`, `engine/accounts.py`, state `studio/schedule/accounts.json`): secrets
+  `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
+  notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
+  session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
+  is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
+  tried last, never skipped.
+- **Live bar:** `engine/live_push.sh` force-pushes `live.json` (stage, agent, progress, account, trail) as the only commit of the
+  `live` branch every ~40 s during a run; the app polls it (20 s while something runs, 90 s idle) together with the request
+  files and blocked jobs (`studio/jobs/*.json` `status: blocked`). Agents report with `jobs.py stage … --agent <who> --progress "n/m"`.
+- `/run-due` (claude.ai RM scheduler) now runs only reels and custom items; carousel kinds belong to the GitHub scheduler.
+
+**Setup for the second account:** on each account run `claude setup-token`, then Finance_Repo → Settings → Secrets and variables →
+Actions → New repository secret: `CLAUDE_TOKEN_A` (first account) and `CLAUDE_TOKEN_B` (second). Nothing else changes; until then
+the original secret is used alone.
+
+## 2026-11-27 additions
+- **Study from the app:** RM Inbox → **References** (its own tab). The hourly scheduler (`schedule.py github-queue`) queues one build-now request of kind `study` whenever `references/index.json` has unstudied or re-routed cards and no study request is waiting; build-now pulls the reference videos from LFS and runs `/study`.
+- **Cover art picker:** Pre & Post → Choose cover art writes the same `studio/artwork/bm-<id>-<slot>/` as before, in one commit per choice (the old one deleted in the same commit); "No cover art" deletes it.

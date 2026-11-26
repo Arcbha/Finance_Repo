@@ -9,6 +9,7 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | Slot | What it is | Who makes it | Per post | Rotation memory |
 |---|---|---|---|---|
 | `signature` | A bespoke Claude creation for THIS story, built from its own material: the money shot (sugar crystal → plastic pellet). Story-specific, never a library piece. | Claude (director / reel-local shot) | **exactly 1**, the cover | `studio/novelty.json`: a move never repeats |
+| `signature-follow` | **The second signature art (editor 2026-11-27):** an original artwork for this post behind slide 3's own story text, complementing the cover, with "Follow Rupee Mechanics" and an arrow toward Instagram's Follow button (engine/CAROUSEL.md § Slide 3). | poster-artist | **exactly 1, slide 3** | `studio/follow` rotation |
 | `signature-return` | The signature comes back, changed, to close the loop (the heap, half lit). | Claude | 0–1, the last slide | — |
 | `wild` | The editor's unique visual asset or style reference, fused into a look never seen (CRT dot-matrix × pink phosphor). Crazy, unique to this post. | from the editor (`studio/editor-assets/<post>/`) or proposed by Claude from the reference library when none is given; built by Claude | **exactly 1**, where attention dips (≈ slide 3) | `studio/carousels/wild-looks.json`: a look is used once, ever |
 | `meme` | Pop culture in its native format and font, with our story's words. Everything allowed. | **added by the editor by hand** (editor 2026-11-26: "remove the rule of meme, I will add those manually"); agents never add or suggest one | **0 by default**; at most 1 when the editor adds it | `studio/memes/used.json`: a format rests 6 posts |
@@ -33,14 +34,14 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 ## 3. Mix rules (audit "Slot mix")
 - Every slide declares `slot`, the rulebook `component` it carries, `look` and `source` in carousel.json.
   `source` examples: `claude:CrystalPellet` · `editor-ref:<card id or file>` · `meme:<format id>` · `film-style:<slug>` · `data:<medium>` · `proof:<what>`.
-- Counts: exactly 1 `signature` (slide 1), exactly 1 `wild` (and it is the slide with `"wild": true`), no `meme` from an agent
+- Counts: exactly 1 `signature` (slide 1), exactly 1 `signature-follow` (slide 3, posts from 2026-11-27), exactly 1 `wild` (and it is the slide with `"wild": true`), no `meme` from an agent
   (the editor adds one by hand when they want it, 2026-11-26), ≥ 1 `data`, 1–2 `explainer` with different film styles.
 - Neighbours never share a `look` (audit "Look rotation"); every swipe changes at least two of ground, medium and scale.
 - A `meme` the editor adds never sits on slide 1 or the last slide.
 - **One lesson, one look** (editor 2026-11-17: "step one is coming very nicely but step 2 looks totally different"): the steps of one
   explanation stay in one look (one slide, or a continuous sequence); never switch styles mid-lesson.
 - **Order (editor 2026-11-17):** after the explainer comes the close + CTA; nothing new after it.
-- **Last slide (editor 2026-11-25):** the solo follow slide (studio/follow/README.md); the receipt sits right before it.
+- **Follow on slide 3 (editor 2026-11-27):** slide 3 is the `signature-follow`; the post closes CTA second-last, receipt last. (Posts of 2026-11-25 → 26: the solo follow slide last, the receipt before it.)
 
 ## 4. The planning step (before any build)
 `/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:

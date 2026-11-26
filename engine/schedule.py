@@ -4,20 +4,26 @@ where I can save an artwork to be used in, for example, tomorrow morning's post 
 run in the future").
 
 ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
-    python3 engine/schedule.py art add <file> [--use-on YYYY-MM-DD|next] [--slot premarket|any] [--for cover|wild|slide|any]
+    python3 engine/schedule.py art add <file> [--use-on YYYY-MM-DD|next] [--slot premarket|postmarket|any] [--for cover|wild|slide|any]
                                               [--title "…"] [--note "what to do with it"]
     python3 engine/schedule.py art list [--all]
-    python3 engine/schedule.py art pick <date> [--slot premarket]   → JSON: unused artwork meant for that run
+    python3 engine/schedule.py art pick <date> [--slot premarket|postmarket]   → JSON: unused artwork meant for that run
                                      (dated that day, or "next" for that slot — the next run takes it)
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
                                      poster-artist read editor art) and marks it used by <slug>
 
 SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/schedule/recurring.json
-    python3 engine/schedule.py add <carousel|poster|reel|premarket|custom> --at "YYYY-MM-DD HH:MM" [--tz Asia/Kolkata]
+    python3 engine/schedule.py add <carousel|poster|reel|premarket|postmarket|custom> --at "YYYY-MM-DD HH:MM" [--tz Asia/Kolkata]
                                    [--slug S] [--brief "…"] [--link URL]… [--art ID]…
     python3 engine/schedule.py list [--all]
-    python3 engine/schedule.py due [--now ISO]     → "DUE <id> · <kind> · …" lines (one-off items and today's
-                                                     recurring runs whose time has come), or "NONE"
+    python3 engine/schedule.py due [--now ISO] [--runner claude|github|all]
+                                                   → "DUE <id> · <kind> · …" lines (one-off items and today's
+                                                     recurring runs whose time has come), or "NONE". Default runner
+                                                     "claude" (/run-due) leaves out the kinds GitHub runs.
+    python3 engine/schedule.py github-queue [--now ISO]   → the hourly GitHub scheduler (.github/workflows/schedule.yml,
+                                                     editor 2026-11-26 "carousels: everything from the app"): every due
+                                                     carousel / poster / premarket / postmarket run is started and handed
+                                                     to the build-now Action as a request (Claude account failover there)
     python3 engine/schedule.py start <id>          → marks it started (recurring: writes runs/<date>-<rid>.json); prints the slug
     python3 engine/schedule.py finish <id> [--failed "why"] · cancel <id>
     python3 engine/schedule.py ingest              → RM Inbox's queues: studio/artwork/queue/<stem>.json (+ the file it
@@ -36,7 +42,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCH, ART = ROOT / "studio/schedule", ROOT / "studio/artwork"
 ITEMS, RUNS = SCH / "items", SCH / "runs"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ["carousel", "poster", "reel", "premarket", "custom"]
+KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "custom"]
+GITHUB_KINDS = {"carousel", "poster", "premarket", "postmarket"}     # run on GitHub by the hourly scheduler, not by /run-due
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".heif", ".avif", ".tif", ".tiff", ".psd", ".mp4", ".m4v", ".mov", ".webm", ".pdf"}
 
@@ -155,12 +162,17 @@ def add(kind, at, tz="Asia/Kolkata", slug=None, brief="", links=(), art=(), by="
     return item
 
 
-def recurring():
+def recurring(all_runs=False):
     p = SCH / "recurring.json"
-    return [r for r in (rj(p).get("runs", []) if p.exists() else []) if r.get("enabled", True)]
+    return [r for r in (rj(p).get("runs", []) if p.exists() else []) if all_runs or r.get("enabled", True)]
 
 
-def due(now):
+def due(now, runner="all"):
+    keep = lambda k: runner == "all" or (k in GITHUB_KINDS) == (runner == "github")
+    return [d for d in _due(now) if keep(d[2]["kind"])]
+
+
+def _due(now):
     out = []
     for p in sorted(ITEMS.glob("*.json")):
         it = rj(p)
@@ -185,14 +197,15 @@ def start(iid):
     if p.exists():
         it = rj(p); it.update(status="started", started=stamp())
         it["slug"] = it["slug"] or f"{it['kind']}-{iid[:8]}"
-        wj(p, it); print(it["slug"]); return
+        wj(p, it); print(it["slug"]); return it["slug"]
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", iid)
-    r = next((r for r in recurring() if m and r["id"] == m.group(2)), None)
+    r = next((r for r in recurring(all_runs=True) if m and r["id"] == m.group(2)), None)   # Build now works with the switch off
     if not r:
         sys.exit(f"no scheduled item or recurring run {iid}")
     slug = r.get("slug_pattern", "{id}-{date}").format(id=r["id"], date=m.group(1))
     wj(RUNS / f"{iid}.json", {"id": iid, "recurring": r["id"], "date": m.group(1), "slug": slug, "status": "started", "started": stamp()})
     print(slug)
+    return slug
 
 
 def finish(iid, failed=None, cancel=False):
@@ -236,7 +249,8 @@ def ingest():
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest"])
+    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue"])
+    ap.add_argument("--runner", default="claude", choices=["claude", "github", "all"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--use-on"); ap.add_argument("--slot", default=None); ap.add_argument("--for", dest="role", default="any")
     ap.add_argument("--title", default=""); ap.add_argument("--note", default="")
@@ -274,12 +288,29 @@ def main():
             print(f"recurring {r['id']} · {r['kind']} · {r.get('days')} {r['at']} {r.get('tz', 'Asia/Kolkata')}")
     elif a.cmd == "due":
         now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
-        d = due(now)
+        d = due(now, a.runner)
         if not d:
             print("NONE"); return
         for kind, iid, x in d:
             print(f"DUE {iid} · {x['kind']} · " + (f"recurring {x['id']} for {x['date']}" if kind == "recurring"
                   else f"at {x['run_at']} · slug {x.get('slug') or '—'} · {len(x.get('links', []))} link(s) · art {','.join(x.get('artwork', [])) or '—'}"))
+    elif a.cmd == "github-queue":
+        sys.path.insert(0, str(ROOT / "engine"))
+        import build_now
+        now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
+        d = due(now, "github")
+        for kind, iid, x in d:
+            slug = start(iid)
+            build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler")
+        # references the editor sent (RM Inbox → References) are studied at the next run (editor 2026-11-27)
+        idx = ROOT / "references/index.json"
+        new = [c["id"] for c in (json.loads(idx.read_text()).get("cards", []) if idx.exists() else []) if not c.get("studied") or c.get("rerouted")]
+        busy = any(json.loads(q.read_text()).get("kind") == "study" and json.loads(q.read_text()).get("status") in ("pending", "running", "limited")
+                   for q in (ROOT / "studio/schedule/build").glob("*.json"))
+        if new and not busy:
+            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
+            d = d + [("study", "study", {})]
+        print(f"QUEUED {len(d)}")
     elif a.cmd == "start":
         start(A[0])
     elif a.cmd in ("finish", "cancel"):

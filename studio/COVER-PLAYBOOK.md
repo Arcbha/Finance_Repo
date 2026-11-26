@@ -39,10 +39,11 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 |---|---|---|---|
 | 1 | open a loop: create the itch, never finish the thought | swipe rate | HOOK (cover, the `signature`) |
 | 2 | **the densest slide**: deliver the first payoff fast, treat it as a second cover | dwell time | LOCK-IN as `data` or `proof` |
-| 3 … n-2 | delay + deliver: one idea a slide, end each mid-thought | completion | BODY 1/2/3 + rehooks (wild, explainer, proof) |
-| 2nd-last | **the receipt** (from 2026-11-25): the whole story compressed into one savable, shareable frame | saves, shares | `receipt: true` (a soft save/send line allowed) |
-| last | **the solo follow slide** (editor 2026-11-25): one reason to follow Rupee Mechanics, nothing else | follows | `end` + `follow` line id, studio/follow/README.md |
-This refines SCRIPT-RULEBOOK §8. **From 2026-11-25 (editor: "follow ruppe mehcnaics as the last solo slide"):** the receipt is second-last and the last slide is the solo follow slide (studio/follow/README.md, audit "Follow slide"); posts made before that keep the old order.
+| 3 | **the second signature + the follow call** (editor 2026-11-27): the slide's own story text over a signature background art that complements it, plus "Follow Rupee Mechanics" and an arrow toward Instagram's Follow button | follows (caught at peak interest) | `slot: signature-follow`, `follow` line id, `followArrow`, `textOn`, `art` — studio/follow/README.md § Slide 3 |
+| 4 … n-2 | delay + deliver: one idea a slide, end each mid-thought | completion | BODY 1/2/3 + rehooks (wild, explainer, proof) |
+| 2nd-last | **the CTA**: save / send to a friend, grown from the last line | saves, shares | `cta` |
+| last | **the receipt**: the whole story compressed into one savable, shareable frame | saves, shares | `receipt: true` |
+This refines SCRIPT-RULEBOOK §8. **From 2026-11-27 (editor: now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it):** the follow call moves to slide 3 as the post's second signature art, and the close returns to CTA second-last, receipt last (audits "Follow on slide 3", "Closes on the receipt", "Carousel framework"). Before that, **from 2026-11-25 (editor: "follow ruppe mehcnaics as the last solo slide"):** the receipt is second-last and the last slide is the solo follow slide (studio/follow/README.md, audit "Follow slide"); posts made before that keep the old order.
 
 ## 4. The 3-second test (5/5 or don't post)
 Can a stranger read it involuntarily (big enough)? · Is there ONE focal point? · Is it a claim, not decoration? · Under 10 words? ·
@@ -54,7 +55,7 @@ Reposting with a better cover is always allowed.
 "coverTest": {"oneThing": "…", "typePx": 132, "contrast": 12.4, "claim": true, "gap": "…", "tension": "squeezing",
               "focal": "one glossy capsule, three-quarter view", "heroShare": 40, "style": "product-hero poster", "score": 5}
 ```
-Slide-level (from 2026-11-25): the second-last slide has `"receipt": true`; the last slide is `end` with `"follow": "<line id>"` (studio/follow/lines.json).
+Slide-level (from 2026-11-27): slide 3 has `"slot": "signature-follow"`, `"follow": "<line id>"`, `"followArrow": "up-left"`, `"textOn"`, `"art"`; the second-last slide has `"cta"`; the last has `"receipt": true`. (2026-11-25 → 26 posts: receipt second-last, solo `end` + `follow` last.)
 
 ## 6. Product-hero covers (editor reference ig-DfTr86vkwrr, 2026-11-19; rewritten 2026-11-21 after the Red Bull review, E-042)
 The editor's "after" frames look premium because the OBJECT is the poster and the type is a few loud words beside it. Our first pill cover

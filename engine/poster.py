@@ -233,7 +233,7 @@ def audit(slug, d, spec, m, png):
     else:
         cr_ok = not photos or (bool(spec.get("credits")) and (burnt or spec.get("creditIn") == "caption"))
         cr_seen = ("burnt in" if burnt else "in the caption") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
-    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <author> / <source>, <licence>"] and a data-t="credit" line (or creditIn: "caption")')
+    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption")')
     heroes = [x for x in T if x["hero"]]
     check("One focal point", len(heroes) <= 1, f"{len(heroes)} data-hero" + (f" · {heroes[0]['text'][:24]}" if heroes else ""), "one data-hero at most")
 
@@ -324,6 +324,7 @@ def preview(slug, d, spec, ok):
     idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]   # RM Inbox → Studio → Carousels lists it with Share / Save
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
 
 
 def cmd_render(slug, no_preview=False):
