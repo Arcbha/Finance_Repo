@@ -17,8 +17,8 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
 2. **Slot plan (studio/VISUAL-MATRIX.md §4):** write the slot table (slide · component · slot · look · source · idea) into the storyboard: `python3 engine/film_style.py suggest $1 --carousel` (explainers), `python3 engine/meme.py suggest $1` (one meme, every post), the wild from `studio/editor-assets/$1/` (else propose two fusions from the reference library), three signature concepts. Every slide in carousel.json carries `slot`, `component`, `look`, `source`.
 3. **Cover = the poster-artist's slide (editor 2026-11-24).** Run the **poster-artist** (phase A → colorist `choose studio/posters/$1-cover` → phase B, as in /poster): "cover $1" with the carousel's
    facts (notes.md), the claim and the slot plan. **The cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8):** brief it with the news in one line
-   and the slides that follow; the visuals provided (references, editor artwork) are inspiration for the treatment, the subject comes from this news
-   (`coverTest.story` + `inspiration[]`, gate "Cover drives the story"). It builds `studio/posters/$1-cover/` (palette from the colorist, in step with the carousel's own color.json) in carousel-cover mode (COVER-PLAYBOOK, chrome zones,
+   and the slides that follow; the overall picture drives the context (literal, a metaphor charged with this story, or a mix; vary it), the visuals
+   provided are inspiration for the treatment (`coverTest.story` {news, shows, mode, why} + `inspiration[]`, gate "Cover drives the story"). It builds `studio/posters/$1-cover/` (palette from the colorist, in step with the carousel's own color.json) in carousel-cover mode (COVER-PLAYBOOK, chrome zones,
    grid crop, cover budget, its own coverTest) until `python3 engine/poster.py render $1-cover` passes. Slide 1 in carousel.json is then
    `{"type": "cover", "poster": "$1-cover", "title": "<the claim>", "slot": "signature", "look": "<its lead recipe>", …}`: the carousel
    inherits the poster's coverTest and adds its photo credit to the caption (gate "Poster cover"). A clip-frame cover from a companion

@@ -252,10 +252,11 @@ def audit(slug, d, spec, m, png):
               "studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest")
         if slug not in COVER_STORY_GRANDFATHERED:   # the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8)
             st = ct.get("story") or {}
-            sp = [f"story.{k}" for k in ("news", "shows") if not st.get(k)] + ([] if st.get("anchor") else ["story.anchor"])
+            sp = [f"story.{k}" for k in ("news", "shows", "why") if not str(st.get(k, "")).strip()]
+            sp += [] if st.get("mode") in ("literal", "metaphor", "mix") else ["story.mode (literal|metaphor|mix)"]
             sp += [f"inspiration[{n}] needs ref/took/ours" for n, r in enumerate(ct.get("inspiration") or [], 1)
                    if not (isinstance(r, dict) and r.get("ref") and r.get("took") and r.get("ours"))]
-            check("Cover story", not sp, f"shows: {st.get('shows', '')} · anchors: {', '.join(st.get('anchor', []))}" if not sp else "missing: " + ", ".join(sp),
+            check("Cover story", not sp, f"{st.get('mode')} · shows: {st.get('shows', '')}" if not sp else "missing: " + ", ".join(sp),
                   "studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only")
 
     reg = {k: v for k, v in registry().items() if k != slug}
@@ -366,6 +367,13 @@ def cmd_check(slug):
         lk, lv = sorted(reg.items(), key=lambda kv: kv[1].get("date", ""))[-1]
         pal = lv.get('palette') if isinstance(lv.get('palette'), dict) else {}
         print(f"last: {lk} · lead recipe {lv.get('recipe')} · ground {pal.get('ground') or 'color.json'} → change at least one")
+    routes = []                         # the cover drives the story (COVER-PLAYBOOK §8): literal / metaphor / mix, varied post to post
+    for k, v in sorted(reg.items(), key=lambda kv: kv[1].get("date", "")):
+        pj = POSTERS / k / "poster.json"
+        st = (json.loads(pj.read_text()).get("coverTest") or {}).get("story") or {} if pj.exists() else {}
+        if st.get("mode"): routes.append(f"{k} {st['mode']}")
+    if routes:
+        print("cover routes (vary them): " + " · ".join(routes[-4:]))
     rated = [(k, v) for k, v in reg.items() if v.get("rating")]
     for k, v in sorted(rated, key=lambda kv: -kv[1]["rating"])[:3]:
         print(f"best rated: {k} {v['rating']}/5 · {v.get('notes') or ''}")
@@ -448,7 +456,7 @@ def cmd_new(slug, cover=None, replicate=False):
             "layers": [], "html": "poster.html", "facts": [], "credits": [], "caption": ""}
     if cover:
         spec["coverTest"] = {"claim": "", "tension": "", "focal": "", "oneThing": "", "gap": "", "typePx": 0, "contrast": 0, "score": 0, "style": "",
-                             "story": {"news": "", "shows": "", "anchor": [], "slides": []}, "inspiration": []}
+                             "story": {"news": "", "shows": "", "mode": "", "why": ""}, "inspiration": []}
     spec = {k: v for k, v in spec.items() if v is not None}
     (d / "poster.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     (d / "poster.html").write_text(TEMPLATE_HTML)
