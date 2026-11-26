@@ -90,7 +90,7 @@ jobs:
           python - > /tmp/prompt.md <<'PY'
           import os
           t = open("engine/prompts/build-now.md").read()
-          for k in ("SLUG", "KIND", "NOTE", "ITEM"):
+          for k in ("SLUG", "KIND", "NOTE", "ITEM", "REQ"):
               t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
           print(t)
           PY

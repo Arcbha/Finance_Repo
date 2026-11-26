@@ -109,9 +109,11 @@ bookmarks that have pictures.
 | Newsroom → Send & build now | `carousel` / `poster` | `/carousel` or `/poster` end to end |
 | Pre & Post → Build now | `premarket` / `postmarket` | `/premarket` or `/postmarket` for today |
 | Pre & Post → Top 5 now → Make it a carousel | `carousel` (story `top5-<stamp>`, leads = the brief's sources) | `/carousel` |
-| Studio → Fix… | `revise` + the fix note | apply exactly that fix, re-render, audit |
+| Studio → Edit… (sheet: words in place, areas drawn on the slide + action, colour mood or exact colour, replace picture, notes) | `revise` + `"edits"` + `<stem>-slideN.png` (marked) / `-picture.*` | apply exactly those edits (colour: moods → colorist, exact colour → editor palette), re-render, audit |
+| Studio → Edit… → Save caption | — (writes `caption` in carousel.json + previews index) | nothing to rebuild |
 | Studio → Published / Not posted | `rate` | `/rate` |
 | Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
+| Live bar → Needs you in the Claude app → Open the chat | — (job on a `claude/*` branch, `where: chat`, `session_url`) | you answer in that chat |
 | Live bar → Retry | same kind again | — |
 | Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` | build-now |
 
