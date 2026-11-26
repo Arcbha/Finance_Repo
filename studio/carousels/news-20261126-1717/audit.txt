@@ -1,5 +1,5 @@
 PASS
-carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 13:34 UTC
+carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 13:38 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
@@ -17,7 +17,7 @@ carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 13:34 UTC
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · two-ink-screenprint-portrait → two-ink-rate-board → loupe-fine-print-stamp → printed-export-goods → ruled-close-ledger → meme → signed-tariff-receipt → screenprint-follow · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · loupe-fine-print-stamp (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · replicate of the editor's reference — editorOverrides.replicate: “The visuals are very bad what happened and not as per what we are doing. I am attaching it now again (the Goku poster: this chat is for the trump story with the goku art style)” · repeats vs history: slide 1 ≈ balrampur-chini-pla-plant slide 3 (ground ΔE 5, accent ΔE 15); slide 1 ≈ apl-apollo-tata-steel slide 2 (ground ΔE 14, accent ΔE 19); slide 4 ≈ balrampur-chini-pla-plant slide 3 (ground ΔE 5, accent ΔE 11) · want no slide repeats a recent post's ground + accent, unless the editor asked to replicate a reference (palette follows it); neighbours' grounds differ (T17)
+✓ Palette rotation · replicate of the editor's reference — editorOverrides.replicate: “The visuals are very bad what happened and not as per what we are doing. I am attaching it now again (the Goku poster: this chat is for the trump story with the goku art style)” · repeats vs history: slide 1 ≈ apl-apollo-tata-steel slide 2 (ground ΔE 14, accent ΔE 19) · want no slide repeats a recent post's ground + accent, unless the editor asked to replicate a reference (palette follows it); neighbours' grounds differ (T17)
 ✓ Font rotation · Anton is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Depth (not flat) · cinema/flat 1: 4.1/45% · 2: 3.8/24% · 3: 3.6/48% · 4: 3.0/17% · 5: 3.8/52% · 7: 2.8/25% · 8: 3.5/34% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
