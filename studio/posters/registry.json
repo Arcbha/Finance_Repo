@@ -143,5 +143,34 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "news-20261126-1717-cover": {
+  "date": "2026-11-26",
+  "title": "25% or 17%?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "two-ink-screenprint-on-kraft",
+   "misregistered-stamp-ink",
+   "headline-overlaps-figure",
+   "corner-roundel"
+  ],
+  "newMove": "misregistered-stamp-ink",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Anton 400 (condensed)",
+   "body": "Inter 600"
+  },
+  "references": [
+   "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

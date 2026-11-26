@@ -590,6 +590,22 @@
  ],
  "carousels": [
   {
+   "slug": "news-20261126-1717-cover",
+   "kind": "poster",
+   "title": "25% or 17%?",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/news-20261126-1717-cover.jpg",
+     "full": "studio/posters/news-20261126-1717-cover/poster.jpg"
+    }
+   ],
+   "caption": "The US priced India's exports twice: up to 25%, or 17% with a trade deal.",
+   "rendered": "2026-11-26T11:59:11Z"
+  },
+  {
    "slug": "market-top5-nov26",
    "kind": "carousel",
    "title": "Five things could stop the Nifty before its record.",
