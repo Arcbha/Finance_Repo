@@ -716,7 +716,8 @@ def ladder_problems(items):
 def depth_of(path):
     """the reels' Netflix-vs-Discovery measure (style_audit.py, T17) on one slide: flat share + cinema score"""
     import numpy as np
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", "fps=1,scale=108:135", "-frames:v", "12", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    vf = "scale=108:135" if str(path).lower().endswith((".png", ".jpg", ".jpeg")) else "fps=1,scale=108:135"   # fps=1 on a still gives 0 frames (E-050)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", vf, "-frames:v", "12", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     if not raw:
         return None
     F = np.frombuffer(raw, np.uint8).reshape(-1, 135, 108, 3).astype(float)

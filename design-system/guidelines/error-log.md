@@ -730,4 +730,5 @@ Devanagari column set as 16 px text scaled up measured as 16 px. A comma list of
 **Cause:** `shot_text` measured only poster covers and reel clips; the end-slide template predates the ladder (E-039).
 **Rule:** a poster still used as a slide is measured from its own `measure.json` (words, ladder, plain English, as for a poster cover);
 the end slide uses 96 / 44 / 28; display type is set at its real size, never scaled up from a small one; a table label that only lists
-names is a label, not a statement. Check: engine/carousel.py (shot_text for studio/posters stills; english_problems name_list).
+names is a label, not a statement; the depth gate measures stills too (its `fps=1` filter gave 0 frames on a PNG, so it passed
+every still slide unmeasured). Check: engine/carousel.py (depth_of on stills; shot_text for studio/posters stills; english_problems name_list).
