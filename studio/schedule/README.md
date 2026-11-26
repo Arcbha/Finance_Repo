@@ -65,7 +65,7 @@ RM Inbox → Plan → **Market now** → *Top 5 now* (optional focus note) commi
 point; no buy/sell calls) → `news/morning/<date>/brief-<HHMM>.json` + `.md`, checked by `engine/market_now.py finish`
 (exactly 5 points, sources, no calls) → the request gets `status: done|failed` (+ `error` in plain words) and the page shows the
 5 points (≈ 3 min). *Make it a carousel* schedules a carousel from the brief at the next scheduler slot.
-- **One-time setup:** repository secret `CLAUDE_CODE_OAUTH_TOKEN` = the output of `claude setup-token` (codespace terminal). It runs
-  on the editor's Claude plan (counts toward its usage limit; no API credits). Without it the request fails with that instruction.
+- **Auth:** Actions repository secret `ANTHROPIC_API_KEY` (editor 2026-11-26) or `CLAUDE_CODE_OAUTH_TOKEN`. A Claude plan token (`sk-ant-oat…`,
+  `claude setup-token`) runs on the plan; an API key (`sk-ant-api…`) is billed per run, capped at $2 a run (`--max-budget-usd 2`).
 - From the chat: `python3 engine/market_now.py request --note "…"` + push to main, or just ask for the top 5 here.
 - Claude in the Action gets Read/Write/Edit/Glob/Grep/WebFetch/WebSearch and two engine scripts; no git credentials.
