@@ -714,9 +714,10 @@ Check: carousel audit "Say what happened" (engine/carousel.py); poster/reel copy
 **Symptom:** RM Inbox "Build now" for news-20261126-1717: meta.json "url" held the Mint app's share text ("<headline> https://… Download
 mint app … https://bit.ly/…"), so the news Action read 0 links and build-now started with no article; the editor's cover-art reference
 (a poster) was uploaded in the screenshots box and would have been read as the news. The news Action also crashed on `git add` of the
-missing `studio/artwork` folder.
+missing `studio/artwork` folder, and build-now's Tools step failed before Claude ran: `ubuntu-latest` is now Ubuntu 26.04, where
+Playwright 1.56 cannot install chromium's dependencies.
 **Cause:** every reader checked `url.startswith("http")`; nothing pulled the link out of pasted text. `git add` named a path that may not exist.
 **Rule:** the link is whatever URL is inside the pasted text, shorteners/app-download links skipped (`engine/article.py link_of`, used by
 `--pending`, the CLI and build-now's wait); the pasted text is kept as `url_pasted`. Artwork belongs in
-`studio/editor-assets/<slug>/cover-inspiration.*`, never `news/inbox/<slug>/NN.jpg`. Workflows add only folders that exist.
+`studio/editor-assets/<slug>/cover-inspiration.*`, never `news/inbox/<slug>/NN.jpg`. Workflows add only folders that exist. Workflows that install Playwright run on a pinned `ubuntu-24.04`, never `ubuntu-latest`.
 Check: audit-before-publish G0b "Story input".
