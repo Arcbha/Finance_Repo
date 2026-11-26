@@ -118,9 +118,25 @@
    "px": 44,
    "l": 72,
    "r": 1008,
-   "t": 1000,
-   "b": 1158.390625,
+   "t": 928,
+   "b": 1086.390625,
    "cite": "R-F12 (NSE bhavcopy S13 + Yahoo S14) · R-F17 (NSE S22 + Yahoo S14)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Send this to a friend who holds export stocks.",
+   "px": 44,
+   "l": 72,
+   "r": 1008,
+   "t": 1112,
+   "b": 1164.796875,
+   "cite": "",
    "bleed": false,
    "hero": false,
    "fams": [
