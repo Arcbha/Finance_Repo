@@ -36,14 +36,18 @@
   {
    "stage": "v2-facts",
    "at": "2026-11-26T12:11:01Z"
+  },
+  {
+   "stage": "v2-slides",
+   "at": "2026-11-26T12:13:40Z"
   }
  ],
  "command": "/carousel market-top5-nov26 (v2: closing prices)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "v2-facts",
- "updated": "2026-11-26T12:11:01Z",
+ "stage": "v2-slides",
+ "updated": "2026-11-26T12:13:40Z",
  "branch": "claude/sweet-meitner-t8j9be",
  "heartbeat": "2026-11-26T07:20:38Z",
- "next": "cover v2 (poster-artist) + slides v2 + carousel.json v2 → render → audit"
+ "next": "cover v2 (poster-artist) → engine/carousel.py render + audit → merge → show"
 }
