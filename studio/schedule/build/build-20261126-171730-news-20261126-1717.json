@@ -3,6 +3,9 @@
   "kind": "carousel",
   "note": "",
   "added": "2026-11-26T11:47:30.696Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "failed",
+  "by": "rm-inbox",
+  "started": "2026-11-26T17:18:30+05:30",
+  "error": "the run ended (skipped) without a render",
+  "finished": "2026-11-26T17:19:25+05:30"
 }
