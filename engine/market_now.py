@@ -10,6 +10,7 @@ engine/prompts/market-now.md, and commits news/morning/<date>/brief-<HHMM>.{json
     python3 engine/market_now.py prepare                  CI: pick the newest pending request → GITHUB_OUTPUT (id, date, hhmm, phase, note, out)
     python3 engine/market_now.py finish <id> <exit code>  CI: validate the brief, render the .md, mark the request done/failed
     python3 engine/market_now.py show [<path>]            print a brief (default: the newest)
+    python3 engine/market_now.py audit <path>             re-check a brief: every figure on two allowed sources (writes it back)
 """
 import json, os, re, sys
 from datetime import datetime, time
@@ -80,7 +81,11 @@ def prepare():
 def render(b):
     lines = [f"# Market now · {b.get('date')} {b.get('time_ist')} IST · {b.get('market_phase')}", "", f"**{b.get('headline', '')}**", ""]
     for n, pt in enumerate(b.get("points", []), 1):
-        lines += [f"{n}. **{pt.get('title')}** — {pt.get('what')}", f"   Why it matters: {pt.get('why')}"]
+        a = pt.get("audit") or {}
+        flag = "" if not a else (" ✓ two sources" if a.get("status") == "two-source" else
+                                 " ⚠ check: " + ", ".join(filter(None, [("one source for " + ", ".join(a.get("single_source", []))) if a.get("single_source") else "",
+                                                                         ("not Mint/ET/primary: " + ", ".join(a.get("outside_sources", []))) if a.get("outside_sources") else ""])))
+        lines += [f"{n}. **{pt.get('title')}** — {pt.get('what')}{flag}", f"   Why it matters: {pt.get('why')}"]
         if pt.get("watch"):
             lines.append(f"   Watch: {', '.join(pt['watch'])}")
         lines += [f"   - {s.get('outlet')}: {s.get('url')}" for s in pt.get("sources", [])] + [""]
@@ -103,6 +108,38 @@ def check(b):
     if not str(b.get("headline", "")).strip():
         errs.append("missing headline")
     return errs
+
+
+def audit(b):
+    """every figure in a point's 'what' must appear on two of its sources (different sites); sources must be allowed domains"""
+    import importlib.util
+    from urllib.parse import urlparse
+    spec = importlib.util.spec_from_file_location("article", ROOT / "engine/article.py")
+    article = importlib.util.module_from_spec(spec); spec.loader.exec_module(article)
+    allowed = json.loads((ROOT / "studio/schedule/morning.json").read_text()).get("allowed_domains", [])
+    cache = {}
+    def text(u):
+        if u not in cache:
+            try:
+                d, _ = article.read(u)
+                cache[u] = (" ".join(d["paragraphs"]) + " " + d["headline"] + " " + d["summary"]).replace(",", "")
+            except Exception:
+                cache[u] = None
+        return cache[u]
+    site = lambda u: ".".join(urlparse(u).netloc.lower().removeprefix("www.").split(".")[-3:]) if "indiatimes" in u else urlparse(u).netloc.lower().removeprefix("www.")
+    for pt in b.get("points", []):
+        srcs = [s.get("url", "") for s in pt.get("sources", [])]
+        bad = [u for u in srcs if not any(urlparse(u).netloc.lower().endswith(d) for d in allowed)]
+        figs = sorted({n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*\.?\d*", pt.get("what", "")) if len(n.replace(",", "").rstrip(".")) >= 3})
+        single, unread = [], [u for u in srcs if text(u) is None]
+        for f in figs:
+            sites = {site(u) for u in srcs if text(u) and f in text(u)}
+            if len(sites) < 2:
+                single.append(f)
+        pt["audit"] = {"status": "two-source" if not single and not bad else "check", "single_source": single,
+                       "outside_sources": bad, "unreadable": unread}
+    b["audited"] = datetime.now(IST).isoformat(timespec="minutes")
+    return b
 
 
 def finish(rid, code):
@@ -134,6 +171,11 @@ def finish(rid, code):
             if errs:
                 err = "The brief failed its check: " + "; ".join(errs[:4])
             else:
+                try:
+                    b = audit(b)
+                    out.write_text(json.dumps(b, indent=2, ensure_ascii=False) + "\n")
+                except Exception as e:
+                    print(f"(audit skipped: {e})")
                 out.with_suffix(".md").write_text(render(b))
         except json.JSONDecodeError as e:
             err = f"The brief isn't valid JSON ({e})."
@@ -154,6 +196,9 @@ def show(path=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "audit":
+        pth = Path(a[1]); b = audit(json.loads(pth.read_text())); pth.write_text(json.dumps(b, indent=2, ensure_ascii=False) + "\n")
+        pth.with_suffix(".md").write_text(render(b)); print(render(b)); sys.exit(0)
     if not a or a[0] not in ("request", "prepare", "finish", "show"):
         sys.exit(__doc__)
     if a[0] == "request":

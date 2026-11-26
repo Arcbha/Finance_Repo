@@ -108,5 +108,40 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "market-top5-nov26-cover": {
+  "date": "2026-11-26",
+  "title": "Five things could stop the Nifty before its record.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "market-top5-nov26",
+  "story": "market-top5-nov26",
+  "recipe": "dusk-isle",
+  "recipes": [
+   "dusk-isle"
+  ],
+  "moves": [
+   "flat-vector-dusk-world",
+   "tethered-ballast",
+   "flag-on-the-headline-word",
+   "glass-dome-city",
+   "banded-dusk-sky",
+   "drifting-sale-tags",
+   "light-sentence-title-in-sky"
+  ],
+  "newMove": "tethered-ballast",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Switzer 300",
+   "body": "Switzer 400"
+  },
+  "references": [
+   "studio/editor-assets/market-top5-nov26/cover-inspiration.png",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/market-top5-nov26-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

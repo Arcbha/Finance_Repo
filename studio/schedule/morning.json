@@ -1,73 +1,70 @@
 {
-  "about": "Feeds and topic weights for engine/morning.py (pre-market post). Edit freely; weights are a shortlist, the storyteller decides.",
+  "about": "Feeds and topic weights for engine/morning.py (Top 5 now + the pre-market post). Streamlined sources (editor 2026-11-26): Mint and ET section feeds only — no general Google News. Facts are confirmed on Mint/ET pages and primary sources (NSE, BSE, RBI, SEBI, company filings) — see 'allowed_domains'.",
   "feeds": [
     {
-      "outlet": "ET",
-      "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
-    },
-    {
-      "outlet": "ET",
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146842.cms"
-    },
-    {
       "outlet": "Mint",
+      "section": "markets",
       "url": "https://www.livemint.com/rss/markets"
     },
     {
       "outlet": "Mint",
+      "section": "companies",
       "url": "https://www.livemint.com/rss/companies"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "Mint",
+      "section": "economy",
+      "url": "https://www.livemint.com/rss/economy"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=stocks+to+watch+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "Mint",
+      "section": "industry",
+      "url": "https://www.livemint.com/rss/industry"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=GIFT+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "Mint",
+      "section": "news",
+      "url": "https://www.livemint.com/rss/news"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Sensex+Nifty+outlook+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "markets",
+      "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=FII+DII+data+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "stocks",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rssfeeds/2146842.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Q2+results+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "economy",
+      "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=RBI+policy+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "commodities",
+      "url": "https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=Wall+Street+overnight+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "forex",
+      "url": "https://economictimes.indiatimes.com/markets/forex/rssfeeds/1150221130.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=crude+oil+price+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "ipo",
+      "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=rupee+dollar+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "corporate",
+      "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/rssfeeds/2143429.cms"
     },
     {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=IPO+opens+today+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
-    },
-    {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=block+deal+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
-    },
-    {
-      "outlet": "Google News",
-      "url": "https://news.google.com/rss/search?q=SEBI+order+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+      "outlet": "ET",
+      "section": "bonds",
+      "url": "https://economictimes.indiatimes.com/markets/bonds/rssfeeds/2146846.cms"
     }
   ],
   "topics": {
@@ -205,5 +202,14 @@
     "mutual fund sip",
     "horoscope",
     "quiz"
+  ],
+  "allowed_domains": [
+    "livemint.com",
+    "economictimes.indiatimes.com",
+    "nseindia.com",
+    "bseindia.com",
+    "rbi.org.in",
+    "sebi.gov.in",
+    "pib.gov.in"
   ]
 }
