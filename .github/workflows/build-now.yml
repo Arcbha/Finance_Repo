@@ -1,8 +1,9 @@
 # RM Inbox → Add → News → "Send & build now" (editor 2026-11-26): the story (link and/or screenshots), an optional note and an
 # optional cover-art reference, then the whole post builds itself here: Claude Code headless runs the house /carousel, /poster
 # or /reel (visual) pipeline with its agents (engine/prompts/build-now.md) and the result is pushed to main → RM Inbox → Studio.
-# Auth: the ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN) repository secret. An API key is billed per run, capped by
-# BUILD_BUDGET_USD (repository variable, default 12). Claude gets no git credentials; the last step saves even a partial run.
+# Auth: the ANTHROPIC_API_KEY repository secret holds the editor's Claude plan OAuth token (sk-ant-oat…; passed as
+# CLAUDE_CODE_OAUTH_TOKEN): runs use the Pro plan's usage, no per-run billing. A build that hits the plan's usage limit stops;
+# the last step saves the partial run and Build now again continues it. Claude gets no git credentials.
 name: build-now
 on:
   push:
@@ -63,7 +64,6 @@ jobs:
         env:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
-          BUDGET: ${{ vars.BUILD_BUDGET_USD || '12' }}
           SLUG: ${{ steps.req.outputs.slug }}
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
@@ -79,7 +79,7 @@ jobs:
               t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
           print(t)
           PY
-          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text --max-budget-usd "$BUDGET" \
+          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text \
             --allowedTools Read Write Edit Glob Grep WebFetch WebSearch Agent Skill TodoWrite \
               "Bash(python3:*)" "Bash(python:*)" "Bash(node:*)" "Bash(npm run:*)" "Bash(ffmpeg:*)" "Bash(ffprobe:*)" \
               "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(mv:*)" \

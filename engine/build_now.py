@@ -5,7 +5,7 @@ cover-art reference from the phone, and the post builds itself on GitHub right a
 RM Inbox → Add → News → "Send & build now" commits news/inbox/<slug>/ (meta.json with "kind", "notes"), optionally
 studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<stem>.json =
 {"slug", "kind": "carousel|poster|reel", "note", "added", "status": "pending"}.
-.github/workflows/build-now.yml runs Claude Code headless with engine/prompts/build-now.md (the full /carousel, /poster or
+.github/workflows/build-now.yml runs Claude Code headless (the editor's Claude plan OAuth token) with engine/prompts/build-now.md (the full /carousel, /poster or
 /reel visual pipeline, agents included) and pushes the result to main, where RM Inbox → Studio shows it.
 
     python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"]
@@ -94,8 +94,8 @@ def finish(rid, outcome):
             r["summary"] = said[-300:]
     else:
         why = said or f"the run ended ({outcome}) without a render"
-        if re.search(r"budget|max.?budget", why, re.I):
-            why = "It stopped at the cost cap before finishing. The work so far is saved; tap Build now again to continue."
+        if re.search(r"usage limit|limit reached|rate.?limit|resets?", why, re.I):
+            why = "Your Claude plan's usage limit was reached mid-build. The work so far is saved; tap Build now again after it resets to continue."
         r.update(status="failed", error=why[-400:])
     r["finished"] = now()
     wj(p, r)

@@ -1,8 +1,9 @@
 # RM Inbox → Plan → "Top 5 now" (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the
 # top 5 news / generate 5 points for the current market"). The button commits studio/schedule/now/<stem>.json; this run
 # gathers the news, runs Claude Code headless (engine/prompts/market-now.md) and commits news/morning/<date>/brief-<HHMM>.*.
-# Auth: repository secret ANTHROPIC_API_KEY (editor 2026-11-26) or CLAUDE_CODE_OAUTH_TOKEN. Either may hold a Claude plan token
-# (sk-ant-oat…, `claude setup-token`, uses the plan) or an API key (sk-ant-api…, billed per run, capped by --max-budget-usd).
+# Auth: the repository secret ANTHROPIC_API_KEY holds the editor's Claude plan OAuth token (sk-ant-oat…, `claude setup-token`;
+# editor 2026-11-26: "It's not a API key, it's a OAuth token"). Runs use the Pro plan's usage — no per-run billing.
+# The workflow passes it as CLAUDE_CODE_OAUTH_TOKEN (whitespace trimmed); a CLAUDE_CODE_OAUTH_TOKEN secret works too.
 # Claude gets read/write/web tools and two engine scripts only, and no git credentials (persist-credentials: false).
 name: market-now
 on:
@@ -53,7 +54,7 @@ jobs:
           if [ -z "$T" ]; then echo "::error::neither ANTHROPIC_API_KEY nor CLAUDE_CODE_OAUTH_TOKEN is set as an Actions repository secret"; exit 1; fi
           case "$T" in
             sk-ant-oat*) export CLAUDE_CODE_OAUTH_TOKEN="$T"; echo "auth: Claude plan token" ;;
-            *)           export ANTHROPIC_API_KEY="$T"; echo "auth: API key (billed per run, capped at \$2)" ;;
+            *)           export ANTHROPIC_API_KEY="$T"; echo "auth: not an sk-ant-oat token — passed as an API key" ;;
           esac
           unset OAUTH_SECRET KEY_SECRET T
           python - > /tmp/prompt.md <<'PY'
@@ -63,7 +64,7 @@ jobs:
               t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
           print(t)
           PY
-          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text --max-budget-usd 2 \
+          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text \
             --allowedTools Read Write Edit Glob Grep WebFetch WebSearch "Bash(python3 engine/article.py:*)" "Bash(python engine/article.py:*)" "Bash(python3 engine/morning.py:*)" \
             | tee /tmp/claude.txt
       - name: Check, render, record

@@ -65,8 +65,9 @@ RM Inbox → Plan → **Market now** → *Top 5 now* (optional focus note) commi
 point; no buy/sell calls) → `news/morning/<date>/brief-<HHMM>.json` + `.md`, checked by `engine/market_now.py finish`
 (exactly 5 points, sources, no calls) → the request gets `status: done|failed` (+ `error` in plain words) and the page shows the
 5 points (≈ 3 min). *Make it a carousel* schedules a carousel from the brief at the next scheduler slot.
-- **Auth:** Actions repository secret `ANTHROPIC_API_KEY` (editor 2026-11-26) or `CLAUDE_CODE_OAUTH_TOKEN`. A Claude plan token (`sk-ant-oat…`,
-  `claude setup-token`) runs on the plan; an API key (`sk-ant-api…`) is billed per run, capped at $2 a run (`--max-budget-usd 2`).
+- **Auth:** the Actions repository secret `ANTHROPIC_API_KEY` holds the editor's **Claude plan OAuth token** (`sk-ant-oat…`, made with
+  `claude setup-token`; editor 2026-11-26: "It's not a API key, it's a OAuth token"). Runs use the Pro plan's usage — no per-run
+  billing; a run that hits the plan's usage limit says so. A secret named `CLAUDE_CODE_OAUTH_TOKEN` works too.
 - From the chat: `python3 engine/market_now.py request --note "…"` + push to main, or just ask for the top 5 here.
 - Claude in the Action gets Read/Write/Edit/Glob/Grep/WebFetch/WebSearch and two engine scripts; no git credentials.
 
@@ -79,6 +80,7 @@ the link, installs the studio engine + Chromium + ffmpeg + Claude Code, runs `en
 /poster or /reel-visual command, agents included, unattended), and pushes the result to main → RM Inbox → Studio; the request
 gets `status: done|failed` (+ `verdict` / `error`), shown in Today → Coming up. `python3 engine/build_now.py request <slug>`
 does the same from the chat.
-- Auth: the `ANTHROPIC_API_KEY` secret (plan token or API key). An API key is billed per run, capped by the repository
-  variable `BUILD_BUDGET_USD` (default 12). Stopped at the cap → the work so far is saved; tap Build now again to continue.
+- Auth: the same `ANTHROPIC_API_KEY` secret = the Claude plan OAuth token: builds use the Pro plan's usage, no per-run billing.
+  A full carousel is a big run and can reach the plan's 5-hour usage limit: the work so far is saved; tap Build now again after
+  the reset to continue.
 - No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
