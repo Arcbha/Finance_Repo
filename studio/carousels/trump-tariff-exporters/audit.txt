@@ -1,10 +1,10 @@
-FAIL — 7 gate(s)
-carousel trump-tariff-exporters · 7 slides · theme paper · 2026-11-26 15:55 UTC
+PASS
+carousel trump-tariff-exporters · 7 slides · theme paper · 2026-11-26 21:09 UTC
 ✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
-✓ Cover headline · 5 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:12/38 2:34/60 3:37/60 4:45/60 5:43/60 6:49/60 7:17/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Cover headline · 4 words · want ≤ 9
+✓ Words per slide · words/limit per slide 1:11/38 2:34/60 3:38/60 4:45/60 5:50/60 6:52/60 7:17/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -12,22 +12,22 @@ carousel trump-tariff-exporters · 7 slides · theme paper · 2026-11-26 15:55 U
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (LiveMint, Livemint, Mint, Vaamanaa Sethi, livemint, livemint.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: name the lock-in type — `LOCK-IN (<type>): …`, type one of contrast, double-down, magic-box, objection, proof, transformation (§4); rulebook: the `HOOK` sentence isn't in the narration word for word: “Trump turns up the heat on India's exporters.”; rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “And textiles are not alone in the line.” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-✗ Say what happened · slide 3: 'Textiles are not alone in the line.' · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · two-pass-ink-screen-hero → heat-scale-rate-board → halftone-textile-heat → exporter-watch-list → two-reads-split-page → tariff-receipt-stub → cooling-sun-follow · want every slide declares `look`; neighbours never share one
-✓ Wild slide · halftone-textile-heat (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✗ Palette rotation · slide 1 ≈ news-20261126-1717 slide 1 (ground ΔE 2, accent ΔE 18); slide 1 ≈ news-20261126-1717 slide 4 (ground ΔE 2, accent ΔE 11); slide 1 ≈ news-20261126-1717 slide 6 (ground ΔE 2, accent ΔE 18); slide 1 ≈ news-20261126-1717 slide 7 (ground ΔE 2, accent ΔE 11) · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
-✗ Font rotation · Sofia Sans Extra Condensed already used by the last post (Anton) — same family of face (condensed): it reads as the same font · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
-✗ Type ladder · slide 1: 92px 'निर्यात पर आँच' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✗ Depth (not flat) · slide 1 flat 57% · cinema 2.85; slide 3 flat 63% · cinema 1.86 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
-✗ Plain English · slide 2: % of what? 'Bangladesh, Cambodia, Thailand 18%'; % of what? 'China, Vietnam 20%'; % of what? 'No deal 25%' | slide 4: not a full sentence: 'Chemicals SRF Navin Fluorine PI Industri'; not a full sentence: 'Seafood Apex Frozen Foods Avanti Feeds W'; not a full sentence: 'Solar Waaree Energies Premier Energies' | slide 5: % of what? 'On 26 Nov, Welspun Living closed up 1.4%' | slide 6: not a full sentence: 'Comments due 5 Jan 2027'; % of what? 'No deal 25%'; not a full sentence: 'On the list: textiles, seafood, chemical' · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+✓ Look rotation · ink-puppeteer-hero → heat-scale-rate-board → marionette-export-goods → exporter-watch-list → two-reads-split-page → tariff-receipt-stub → cooling-sun-follow · want every slide declares `look`; neighbours never share one
+✓ Wild slide · marionette-export-goods (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✓ Palette rotation · 7 palettes, new vs 40 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · Sofia Sans Extra Condensed repeats (the last post (Anton) — same family of face (condensed): it reads as the same font) — editorOverrides.sameFont: “Keep condensed (override) — editor 2026-11-26, chat: keep Sofia Sans Extra Condensed to match the Dragon Ball hero-poster reference” · want the headline face rests 6 posts unless the editor asks for the same type (quoted in editorOverrides.sameFont)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Depth (not flat) · cinema/flat 1: 4.1/0% · 2: 2.1/39% · 3: 2.9/33% · 4: 1.8/25% · 5: 1.9/29% · 6: 2.1/29% · 7: 2.4/39% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · trump-tariff-exporters-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 · hero-cover screenprint poster (single figure, two inks on cream) · focal: Donald Trump's head in profile, printed in red ink, looking right · tension: heat · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✓ Cover drives the story · mix · shows: Trump in profile, printed in the heat-red ink, staring at a vertical Devanagari line 'निर्यात पर आँच' (heat on exports); a sun seal; tag 'up to 25%' · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 12 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover test · 5/5 · illustrated ink poster (Dragon Ball trio grammar): one-hue stepped ink figure, tall condensed title stack top-left, upright Devanagari column, thin emblem, label stack · focal: Trump's two hands on wooden puppet controls, strings pulled taut to India on a globe · tension: pulls the strings · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · metaphor · shows: front-facing Trump in red ink towering behind a violet globe, both hands working wooden marionette controls; taut strings tie to a raised India; blue 'Tariffs', '25%', '17%' and '%' price tags hang round the coast; Devanagari column 'निर्यात की डोर' (the strings of exports) · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 11 words · 1 groups · hero 62 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Follow slide · solo follow slide · line `big-break-down` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · wild · proof · proof · data · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
