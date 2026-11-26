@@ -69,3 +69,16 @@ point; no buy/sell calls) → `news/morning/<date>/brief-<HHMM>.json` + `.md`, c
   `claude setup-token`) runs on the plan; an API key (`sk-ant-api…`) is billed per run, capped at $2 a run (`--max-budget-usd 2`).
 - From the chat: `python3 engine/market_now.py request --note "…"` + push to main, or just ask for the top 5 here.
 - Claude in the Action gets Read/Write/Edit/Glob/Grep/WebFetch/WebSearch and two engine scripts; no git credentials.
+
+## Build now (editor 2026-11-26: "get the above three, both optional")
+RM Inbox → Add → News now takes an optional **Note** (→ meta.json `notes`) and an optional **Cover art reference** (→
+`studio/editor-assets/<slug>/cover-inspiration.<ext>` + note.md, meta.json `cover_ref`; inspiration for the cover's treatment,
+never its subject — COVER-PLAYBOOK §8). **Send & build now** also commits `studio/schedule/build/build-<IST stamp>-<slug>.json`
+`{"slug", "kind", "note", "added", "status": "pending"}` → `.github/workflows/build-now.yml`: waits for the news Action to read
+the link, installs the studio engine + Chromium + ffmpeg + Claude Code, runs `engine/prompts/build-now.md` (the house /carousel,
+/poster or /reel-visual command, agents included, unattended), and pushes the result to main → RM Inbox → Studio; the request
+gets `status: done|failed` (+ `verdict` / `error`), shown in Today → Coming up. `python3 engine/build_now.py request <slug>`
+does the same from the chat.
+- Auth: the `ANTHROPIC_API_KEY` secret (plan token or API key). An API key is billed per run, capped by the repository
+  variable `BUILD_BUDGET_USD` (default 12). Stopped at the cap → the work so far is saved; tap Build now again to continue.
+- No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
