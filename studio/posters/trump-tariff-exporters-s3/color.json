@@ -29,7 +29,8 @@
   "shadow": "#4A160E",
   "mid": "#E2492D",
   "highlight": "#F1E6CC",
-  "note": "single-ink duotone: figure + title + emblem all in primary; shadows go to the dark shade"
+  "note": "single-ink duotone: figure + title + emblem all in primary; shadows go to the dark shade",
+  "secondary_shadow": "#3A2347"
  },
  "plate": {
   "light": "#FBFAF7",
@@ -50,9 +51,39 @@
   "#17141A",
   "#4A4550",
   "#4A160E",
-  "#E4DCC8"
+  "#E4DCC8",
+  "#3A2347"
  ],
  "grade_vf": "eq=contrast=1.03:saturation=1.02,colorbalance=rs=0.01:bs=0.01:rh=0.01:bh=-0.01,noise=alls=4:allf=t",
  "why": "Editor's Dragon Ball trio: Goku red-orange = tariff heat (primary ink), Vegeta denim blue = accent (cool counter to the heat, best contrast on white), Trunks dusty violet = secondary.",
- "note": "slide 3: light follow-on ground, same ink art language"
+ "note": "slide 3: light follow-on ground, same ink art language",
+ "mix": {
+  "rule": "60/30/10 applies to the NON-ground ink area (cream/white ground and #17141A title ink excluded).",
+  "primary_60": {
+   "hex": "#E2492D",
+   "shadow": "#4A160E",
+   "elements": "Trump figure (two-pass red halftone, shadows #4A160E), big shapes/emblem, goods on s3 (towels, shirt, shrimp, drum bodies)"
+  },
+  "secondary_30": {
+   "hex": "#85599C",
+   "shadow": "#3A2347",
+   "elements": "India map fill, puppet strings/crossbar, second halftone pass on map/goods shadows, labels/chips/rules"
+  },
+  "accent_10": {
+   "hex": "#2D6A9F",
+   "elements": "the single contrast hit: string knots/joints where they tie to the map, one claim word on a blue plate (white text), solar panel on s3, small seal. Never a large area."
+  },
+  "type_allowed": {
+   "title_on_cream": "#17141A (14:1) or #4A160E (11:1)",
+   "secondary_text": "#4A4550",
+   "on_blue_plate": "#FFFFFF (5.9:1, large only)",
+   "on_violet_plate": "#FFFFFF (5.4:1)",
+   "art_only": [
+    "#E2492D (3.3:1 on cream, art and huge display only)",
+    "#85599C on cream (art, rules; labels only on white)",
+    "#2D6A9F on cream 4.7:1 (art, knots; not title)",
+    "#3A2347 shadow (art)"
+   ]
+  }
+ }
 }

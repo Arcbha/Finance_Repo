@@ -29,7 +29,7 @@ def tint(img, colour, alpha):
     return img * (1 - alpha[..., None]) + c * alpha[..., None]
 
 
-def screen(D, pitch, angle=15.0, soft=1.0):
+def screen(D, pitch, angle=15.0, soft=1.0, rmax=0.72):
     """AM halftone coverage for a density map D (H, W, 0..1) on device px: round dots on a rotated grid, radius ∝ sqrt(D),
     density sampled at each cell centre (crisp dots), anti-aliased over `soft` px."""
     H, W = D.shape
@@ -42,7 +42,7 @@ def screen(D, pitch, angle=15.0, soft=1.0):
     cy = (cu * np.sin(a) + cv * np.cos(a)) * pitch
     Dc = D[np.clip(cy, 0, H - 1).astype(int), np.clip(cx, 0, W - 1).astype(int)]
     dist = np.hypot(u - cu, v - cv) * pitch
-    r = pitch * 0.72 * np.sqrt(np.clip(Dc, 0, 1))
+    r = pitch * rmax * np.sqrt(np.clip(Dc, 0, 1))
     return np.clip((r - dist) / soft + 0.5, 0, 1) * (Dc > 0.015)
 
 

@@ -7,48 +7,58 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-/* tokens: color.json (colorist) — ink #E2492D · shadow ink #4A160E · paper #F1E6CC */
+/* tokens: color.json (colorist) mix 60/30/10 — red #E2492D/#4A160E figure · violet #85599C/#3A2347 map+strings · blue #2D6A9F accent · paper #F1E6CC */
 .knock{background:url(build/paper.png) 0 0/1080px 1350px;-webkit-mask:url(build/figure-mask.png) 0 0/1080px 1350px;mask:url(build/figure-mask.png) 0 0/1080px 1350px}
 .head{position:absolute;left:72px;top:0;font-family:'Sofia Sans Extra Condensed',Arial,sans-serif;font-weight:860;color:#4A160E;line-height:1;white-space:nowrap}
-.head span{display:block}
+.head span.l{display:block}
+.plate{display:inline-block;line-height:0.84;background:#2D6A9F;color:#FFFFFF;padding:0 0.09em 0.02em;margin-left:0.04em;border-radius:0.03em}
 .spine{position:absolute;right:72px;writing-mode:vertical-rl;font-family:'Mukta',sans-serif;font-weight:800;color:#E2492D;line-height:1;white-space:nowrap}
 .seal{position:absolute;left:908px;top:136px;width:100px;height:100px}
 .tags{position:absolute;left:72px;bottom:118px;width:190px;color:#4A160E}
-.tag{border-top:1.5px solid #4A160E;padding-top:10px;margin-top:20px}
+.tag{border-top:1.5px solid #85599C;padding-top:10px;margin-top:20px}
 .tag .dv{font-family:'Mukta',sans-serif;font-weight:600;font-size:19px;line-height:1.15}
 .tag .en{font-family:'Satoshi',sans-serif;font-weight:700;font-size:21px;line-height:1.2}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/paper.png" alt="">
-  <div class="head" id="h1" data-t="headline" data-hero><span id="l1">Trump turns</span><span id="l2">up the heat</span></div>
+  <div class="head" id="h1" data-t="headline" data-hero><span class="l" id="l1">Trump turns</span><span class="l" id="l2">up the <span class="plate">heat</span></span></div>
   <div class="spine" id="sp" data-t="copy" lang="hi">निर्यात पर आँच</div>
   <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="none" stroke="#E2492D" stroke-width="1.6">
-      <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="42"/>
-    </g>
+    <g fill="none" stroke="#E2492D" stroke-width="1.6"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="42"/></g>
     <g id="rays" stroke="#E2492D" stroke-width="2.2" stroke-linecap="round"></g>
     <circle cx="50" cy="50" r="13" fill="#E2492D"/>
   </svg>
   <div class="layer knock"></div>
   <img class="layer" src="build/figure.png" alt="">
+  <svg class="layer" id="strings" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+  <img class="layer" src="build/map.png" alt="">
+  <svg class="layer" id="knots" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
   <div class="tags" data-t="object">
     <div class="tag"><div class="dv" lang="hi">ट्रम्प</div><div class="en">Donald Trump</div></div>
     <div class="tag" data-cite="notes R-F2 (USTR India notice S11 + Wiley S2)"><div class="dv" lang="hi">टैरिफ</div><div class="en">up to 25%</div></div>
   </div>
 </div>
 <script>
-// sun rays for the seal (deterministic)
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
 (function(){const g=document.getElementById('rays');for(let i=0;i<16;i++){const a=i*Math.PI/8,r1=20,r2=i%2?30:35;
- const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',50+r1*Math.cos(a));l.setAttribute('y1',50+r1*Math.sin(a));
- l.setAttribute('x2',50+r2*Math.cos(a));l.setAttribute('y2',50+r2*Math.sin(a));g.appendChild(l);}})();
+ el('line',{x1:50+r1*Math.cos(a),y1:50+r1*Math.sin(a),x2:50+r2*Math.cos(a),y2:50+r2*Math.sin(a)},g);}})();
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l1', 790); PK.matchSize('#l2', '#l1');
-  const h = document.getElementById('h1'); h.style.fontSize = px + 'px';
-  document.querySelectorAll('#h1 span').forEach(s => s.style.fontSize = px + 'px');
-  h.style.lineHeight = '0.9';
-  h.style.top = '128px';
-  const sp = document.getElementById('sp'); sp.style.fontSize = '92px'; sp.style.top = '690px';
+  const px = PK.fitWidth('#l1', 620);
+  document.querySelectorAll('#h1 .l').forEach(s => s.style.fontSize = px + 'px');
+  const h = document.getElementById('h1'); h.style.fontSize = px + 'px'; h.style.lineHeight = '0.9'; h.style.top = '122px';
+  const sp = document.getElementById('sp'); sp.style.fontSize = '96px'; sp.style.top = '560px';
+  // marionette strings: crossbar ends (map-screen bars) → region anchors of the map, knots in the accent
+  const A = (await (await fetch('build/map-anchors.json')).json()).anchors;
+  const S = document.getElementById('strings'), K = document.getElementById('knots');
+  const pairs = [[[369, 994], A.gj], [[751, 994], A.ar], [[560, 953], A.jk], [[560, 1033], A.mp]];
+  for (const [[x1, y1], [x2, y2]] of pairs) {
+    el('line', {x1, y1, x2, y2, stroke: '#3A2347', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.9}, S);
+    el('line', {x1: x1 - 0.8, y1, x2: x2 - 0.8, y2, stroke: '#85599C', 'stroke-width': 1.2, 'stroke-linecap': 'round'}, S);
+    el('circle', {cx: x2, cy: y2, r: 9, fill: '#2D6A9F', stroke: '#FFFFFF', 'stroke-width': 2}, K);
+    el('circle', {cx: x1, cy: y1, r: 5, fill: '#2D6A9F'}, K);
+  }
 };
 </script>
 </body></html>

@@ -11,6 +11,7 @@ params
   mid     {color: "#…", angle: 15, pitch: 4.6, from: 0.10, to: 0.52}     (CSS px pitch; coverage ramps from→to in tone)
   deep    {color: "#…", angle: 75, pitch: 4.6, from: 0.50, to: 0.92, offset: [0.6, 0.4]}
   dissolve [{center:[x,y], radius:[rx,ry], hard: 0.35}]  (CSS px; coverage → 0 inside, eased out to the radius)
+  window  {center:[x,y], radius:[rx,ry], hard: 0.6}     (CSS px; the inverse: coverage kept inside, dots shrink to 0 at the radius)
   grain 0.06   seed 11   out "figure.png"
 """
 import numpy as np
@@ -47,7 +48,7 @@ def build(p, ctx):
     # silhouette in source px
     m = Image.new("L", im.size, 0)
     ImageDraw.Draw(m).polygon(chaikin([tuple(xy) for xy in p["polygon"]], p.get("smooth", 3)), fill=255)
-    if p.get("wisps"):
+    if p.get("wisps") and p["wisps"].get("band", 0) > 0:
         wp = p["wisps"]
         band = np.asarray(m.filter(ImageFilter.MaxFilter(2 * (wp.get("band", 40) // 2) + 1))).astype(np.float32) / 255
         lum = np.asarray(im.convert("L")).astype(np.float32) / 255
@@ -78,6 +79,10 @@ def build(p, ctx):
         (cx, cy), (rx, ry) = dz["center"], dz["radius"]
         r = np.sqrt(((X - cx * s) / (rx * s)) ** 2 + ((Y - cy * s) / (ry * s)) ** 2)
         keep *= smooth((r - dz.get("hard", 0.35)) / (1 - dz.get("hard", 0.35)))
+    if p.get("window"):                        # keep only inside an ellipse: the body dissolves outward into the paper
+        wd = p["window"]; (cx, cy), (rx, ry) = wd["center"], wd["radius"]
+        r = np.sqrt(((X - cx * s) / (rx * s)) ** 2 + ((Y - cy * s) / (ry * s)) ** 2)
+        keep *= 1 - smooth((r - wd.get("hard", 0.6)) / (1 - wd.get("hard", 0.6)))
     md, dp = p["mid"], p["deep"]
     cm = smooth((tone - md["from"]) / (md["to"] - md["from"])) * keep
     cd = smooth((tone - dp["from"]) / (dp["to"] - dp["from"])) * keep

@@ -33,11 +33,11 @@ CTA: Save this and check back after the 25 January hearing.
 
 ## Structure
 (7 slides: cover · lock-in · body 1 (art) · body 2 · body 3 · receipt + CTA · Follow solo — rulebook §8)
-HOOK: Trump turns up the heat on India's exporters.
+HOOK: Trump turns up the heat
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (data): 25% with no deal, 17% with one; rivals sit at 18–20%. A deal turns the threat into an edge.
+LOCK-IN (contrast): A deal turns the threat into an edge. 25% with no deal, 17% with one; rivals sit at 18–20%. A deal turns the threat into an edge.
 BODY 1 — insight: The heat has an address: textiles first. Welspun Living earns about 60% of its revenue in the US.
-REHOOK 1: And textiles are not alone in the line.
+REHOOK 1: Shrimp, chemicals and solar stand next in line.
 BODY 2 — insight: Seafood, chemicals, solar and engineering are on the list too; IT services and medicines are not.
 REHOOK 2: So are the experts worried?
 BODY 3 — insight: Two analysts, two reads: a pressure tactic vs real volatility. On the day, the exposed stocks closed higher.

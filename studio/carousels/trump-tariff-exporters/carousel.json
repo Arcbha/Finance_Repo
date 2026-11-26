@@ -33,7 +33,8 @@
   "CTA": 6
  },
  "editorOverrides": {
-  "lightGrounds": "In follow on slides I want more twoards white background."
+  "lightGrounds": "In follow on slides I want more twoards white background.",
+  "sameFont": "Keep condensed (override) — editor 2026-11-26, chat: keep Sofia Sans Extra Condensed to match the Dragon Ball hero-poster reference"
  },
  "slides": [
   {
@@ -47,7 +48,7 @@
    "source": "poster-artist: two-pass screenprint hero cover (editor ref: Dragon Ball hero posters, inspiration)",
    "palette": {
     "ground": "#F1E6CC",
-    "accent": "#E2492D"
+    "accent": "#2D6A9F"
    },
    "cite": "notes.md R-F2",
    "chromeInk": "dark"
@@ -56,7 +57,19 @@
    "type": "clip",
    "src": "studio/posters/trump-tariff-exporters-s2/poster.png",
    "frame": 0,
-   "copy": [],
+   "copy": [
+    "Proposed US tariff · 25 Nov",
+    "A deal turns the threat into an edge.",
+    "No deal",
+    "25%",
+    "With a deal",
+    "17%",
+    "Bangladesh, Cambodia, Thailand",
+    "18%",
+    "China, Vietnam",
+    "20%",
+    "So who stands closest to the heat?"
+   ],
    "slot": "data",
    "component": "LOCK-IN",
    "look": "heat-scale-rate-board",
@@ -72,14 +85,22 @@
    "type": "clip",
    "src": "studio/posters/trump-tariff-exporters-s3/poster.png",
    "frame": 0,
-   "copy": [],
+   "copy": [
+    "Textiles",
+    "Towels and shirts feel it first.",
+    "60%",
+    "Welspun Living earns about 60% of its revenue in the US.",
+    "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.",
+    "Textiles are not alone in the line.",
+    "Made in India (woven label, object print)"
+   ],
    "slot": "wild",
    "wild": true,
    "component": "BODY 1",
    "look": "halftone-textile-heat",
    "source": "poster-artist: cover-art continuation, red-ink halftone textiles",
    "palette": {
-    "ground": "#FFFFFF",
+    "ground": "#FBFAF7",
     "accent": "#2D6A9F"
    },
    "cite": "notes.md R-F14 A1",
@@ -89,7 +110,20 @@
    "type": "clip",
    "src": "studio/posters/trump-tariff-exporters-s4/poster.png",
    "frame": 0,
-   "copy": [],
+   "copy": [
+    "Who else is on the list",
+    "The heat spreads to shrimp and solar.",
+    "Seafood",
+    "Apex Frozen Foods, Avanti Feeds, Waterbase",
+    "Chemicals",
+    "SRF, Navin Fluorine, PI Industries",
+    "Solar",
+    "Waaree Energies, Premier Energies",
+    "Engineering",
+    "Cummins India, Thermax",
+    "Spared: IT services and medicines.",
+    "So are the experts worried?"
+   ],
    "slot": "proof",
    "component": "BODY 2",
    "look": "exporter-watch-list",
@@ -105,7 +139,16 @@
    "type": "clip",
    "src": "studio/posters/trump-tariff-exporters-s5/poster.png",
    "frame": 0,
-   "copy": [],
+   "copy": [
+    "Two analysts, two reads",
+    "One sees a bluff, one sees bruises.",
+    "“",
+    "Geojit's V K Vijayakumar",
+    "“More a tactic to apply pressure on India.”",
+    "Ventura's Vinit Bolinjkar",
+    "Near-term volatility, pressure on earnings.",
+    "On 26 Nov, Welspun Living closed up 1.4%. Nifty Chemicals rose 0.9%."
+   ],
    "slot": "proof",
    "component": "BODY 3",
    "look": "two-reads-split-page",
@@ -121,7 +164,19 @@
    "type": "clip",
    "src": "studio/posters/trump-tariff-exporters-s6/poster.png",
    "frame": 0,
-   "copy": [],
+   "copy": [
+    "Save this",
+    "One signature decides how hot it gets.",
+    "No deal",
+    "25%",
+    "With a deal",
+    "17%",
+    "Comments due 5 Jan 2027",
+    "US hearing from 25 Jan 2027",
+    "On the list: textiles, seafood, chemicals, solar, engineering",
+    "Spared: IT services, medicines",
+    "Save this and check back after the 25 January hearing."
+   ],
    "slot": "data",
    "component": "CLOSING",
    "look": "tariff-receipt-stub",

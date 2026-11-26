@@ -57,3 +57,16 @@ Remaining differences vs the reference (deliberate): sentence case + dark title 
 - A figure that overlaps the title needs a paper knock-out under it, or its highlights show the letters through.
 - Hand-traced cut-outs: retrace against a brightened gridded crop and smooth with Chaikin; check the crown edge at full size for background pixels.
 - A profile gaze can carry the composition: set the non-Latin line in the gaze's leading room.
+
+## Rebuild v2 (editor feedback 2026-11-26): front-facing puppeteer + 60/30/10 accent
+Editor: "The cover doesnt have contrasting acent … Art should have Trump from the front facing pupeterring the India map. Mix primary 60% secondary 30% and ascent colour 10%."
+- Photo now `assets/trump-official-2025.jpg`: official presidential portrait (Jan 2025), The White House, Wikimedia Commons, public domain (US federal work). Polygon traced on gridded crops, Chaikin 3, no wisp band (white flag stripes would leak in).
+- Figure: same two-pass red screen (mid #E2492D 15°, deep #4A160E 75°, pitch 4.6), levels white 0.80, place src(0,0)→CSS(207.6,331), zoom 0.262; new `window` param (ellipse centre (560,690), radius (360,450), hard 0.6) dissolves the body outward.
+- Map: new recipe `recipes/map_screen.py`: parses the @svg-maps m/l/z paths itself, fills the whole outline unaltered (incl. J&K + Ladakh, islands), violet two-pass screen (#85599C 45°, #3A2347 105°, pitch 4.0), deep rim; box [410,1048,300,300]; also screens the marionette crossbar (bars) and writes region-centroid anchors (jk, gj, ar, mp) → build/map-anchors.json. Credit: @svg-maps/india by MapSVG, CC BY 4.0.
+- Strings: page SVG, #3A2347 + #85599C hairline, from crossbar ends to the anchors; knots #2D6A9F with a white rim. Accent also = "heat" on a #2D6A9F plate, white text.
+- Measured ink share (non-ground pixels at 540 px): red family 67 % · violet family 24 % · blue 9 % — on the 60/30/10 brief.
+- Headline 620 px wide (≈ 161 px) to give the figure room; title contrast 12.0:1, plate word 5.9:1 (white on blue, large display).
+- For slide 3: the strings continue down from the map's knots to the goods; reuse map_screen (anchors) + ink_screen_figure.
+### Lessons
+- A marionette needs very little drawing: one cross-shaped bar in the second ink, 3–4 straight strings, accent knots where they tie; the map's region centroids make honest attach points.
+- 60/30/10 can be measured: classify non-ground pixels to the palette tokens at thumbnail size before delivery.
