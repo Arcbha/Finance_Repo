@@ -14,7 +14,7 @@ Compared with the last post: **market-top5-nov26**. Written by engine/carousel.p
 | Slide 5 | `cloud-isle-oil-rig` #0A3B4C / #FFD48A | `ruled-close-ledger` #3E0B0A / #7FD6A0 | ✓ ground ΔE 45 · accent ΔE 50 |
 | Slide 6 | `dusk-bullion-arcs` #F4C6C0 / #7A2459 | `meme` (meme:jethalal-shock) | ✓ meme format jethalal-shock |
 | Slide 7 | — | `signed-tariff-receipt` #F3E2C8 / #F3554A | ✓ |
-| Slide 8 | `dusk-ticket-islands` #241547 / #FFC46B | `ink-follow` (follow slide) | ✓  |
+| Slide 8 | `dusk-ticket-islands` #241547 / #FFC46B | `screenprint-follow` #1A0505 / #F3554A | ✓ ground ΔE 35 · accent ΔE 56 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
@@ -25,4 +25,4 @@ Compared with the last post: **market-top5-nov26**. Written by engine/carousel.p
 | 4 → 5 | `printed-export-goods` | `ruled-close-ledger` | 83 | 102 |
 | 5 → 6 | `ruled-close-ledger` | `meme` | photo | — |
 | 6 → 7 | `meme` | `signed-tariff-receipt` | photo | — |
-| 7 → 8 | `signed-tariff-receipt` | `ink-follow` | photo | — |
+| 7 → 8 | `signed-tariff-receipt` | `screenprint-follow` | 89 | 0 |

@@ -1004,7 +1004,12 @@ def audit(slug, d, spec, slides, theme, meas):
             light = all(delta_e(pl["ground"], "#FFFFFF") < 25 for _, pl in pals)
             if light:
                 nb = []
-        check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
+        rep = (spec.get("editorOverrides") or {}).get("replicate")   # replicate mode (AGENTS.md): the palette follows the editor's reference,
+        if hits and rep and not nb:                                    # so a repeat vs history is reported, not failed; neighbours still differ
+            check("Palette rotation", True, f"replicate of the editor's reference — editorOverrides.replicate: “{rep}” · repeats vs history: " + "; ".join(hits[:3]),
+                  "no slide repeats a recent post's ground + accent, unless the editor asked to replicate a reference (palette follows it); neighbours' grounds differ (T17)")
+        else:
+         check("Palette rotation", not hits and not nb, "; ".join(hits + [f"neighbours share a ground: {x}" for x in nb]) or f"{len(pals)} palettes, new vs {len(hist)} recent post slides / reels",
               "no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)")
     # font rotation: the headline face rests 6 posts and must not be in the last 5 reels' shots; the body is the editor's fixed voice
     head = (spec.get("fonts") or {}).get("head")
