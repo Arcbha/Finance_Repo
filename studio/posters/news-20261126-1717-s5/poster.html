@@ -1,55 +1,12 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
-<style>
-/* colours: studio/carousels/news-20261126-1717/color.json (colorist) — copied to ./color.json */
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#3E0B0A}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.k{position:absolute;left:72px;top:150px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2;color:#F8C4A8;white-space:nowrap}
-.h{position:absolute;left:72px;top:214px;width:936px;font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;font-size:96px;line-height:102px;color:#F3E2C8;text-wrap:balance}
-.b{font-family:'Satoshi',sans-serif;font-weight:600;font-size:44px;line-height:1.15;color:#F3E2C8}
-.f{font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800}
-.tg{font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2}
-
-.ledger{position:absolute;left:72px;top:548px;width:936px}
-.l{display:grid;grid-template-columns:auto 1fr 170px 150px;align-items:baseline;height:56px;border-bottom:1.5px solid #812522}
-.l .dots{border-bottom:3px dotted #812522;margin:0 14px 10px}
-.l .c,.l .m{text-align:right}
-.l .c{color:#F3E2C8}
-.cipla{margin-top:14px;border-top:2px solid #F3554A}
-.idx{position:absolute;left:72px;top:1052px;color:#F8C4A8}
-.last{position:absolute;left:72px;top:1112px;width:936px;font-weight:700}
-.margin{position:absolute;left:44px;top:540px;width:12px;height:560px}
-
-</style></head>
-<body><div class="stage">
-<svg width="0" height="0" style="position:absolute"><defs>
-<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="n"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.35" result="m"/>
-<feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs></svg>
-<img class="layer" src="build/ground.png" alt="">
-<div class="k" data-t="copy">NSE close, 26 Nov</div>
-<div class="h" data-t="headline">Six of the seven exposed stocks closed <span style="color:#7FD6A0">higher</span> on 26 November.</div>
-<svg class="margin" viewBox="0 0 12 560" preserveAspectRatio="none"><path d="M2 0V560M9 0V560" stroke="#F3554A" stroke-width="2.2" filter="url(#rough)"/></svg>
-<div class="ledger" data-cite="F12">
-<div class="l"><span class="b" data-t="copy">Navin Fluorine</span><span class="dots"></span><span class="b f c" data-t="figure">₹10,270</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+3.2%</span></div>
-<div class="l"><span class="b" data-t="copy">Welspun Living</span><span class="dots"></span><span class="b f c" data-t="figure">₹280</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+1.4%</span></div>
-<div class="l"><span class="b" data-t="copy">PI Industries</span><span class="dots"></span><span class="b f c" data-t="figure">₹1,591</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+1.0%</span></div>
-<div class="l"><span class="b" data-t="copy">Cummins India</span><span class="dots"></span><span class="b f c" data-t="figure">₹4,101</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+0.8%</span></div>
-<div class="l"><span class="b" data-t="copy">Thermax</span><span class="dots"></span><span class="b f c" data-t="figure">₹2,676</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+0.5%</span></div>
-<div class="l"><span class="b" data-t="copy">SRF</span><span class="dots"></span><span class="b f c" data-t="figure">₹2,516</span><span class="b f m" data-t="figure" style="color:#F3E2C8">+0.0%</span></div>
-<div class="l"><span class="b" data-t="copy">KEI</span><span class="dots"></span><span class="b f c" data-t="figure">₹3,646</span><span class="b f m" data-t="figure" style="color:#FF8A7A">−0.2%</span></div>
-<div class="l cipla"><span class="b" data-t="copy">Cipla (shielded)</span><span class="dots"></span><span class="b f c" data-t="figure">₹1,450</span><span class="b f m" data-t="figure" style="color:#7FD6A0">+1.2%</span></div>
-</div>
-<div class="idx tg" data-t="copy" data-cite="F17">Nifty Chemicals <span class="f">+0.9%</span> · Nifty 50 <span class="f">+0.3%</span></div>
-<div class="last b" data-t="copy">Is the market already pricing in the deal?</div>
-<img class="layer" src="build/grain.png" alt=""></div>
-<script>window.posterReady = async () => { await PK.fonts(); };</script>
-</body></html>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/engine/runtime/fonts/library.css"><script src="/engine/runtime/poster-kit.js"></script><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#F3E2C8}.page{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(145deg,#F3E2C8 35%,#EFDCC0 100%);color:#1A0505;font-family:'Satoshi',sans-serif}.k{position:absolute;top:150px;left:86px;color:#BA342F;font:700 28px/1.2 'Satoshi',sans-serif}.headline{position:absolute;top:215px;left:86px;width:908px;font:800 96px/1.02 'Archivo',sans-serif;font-stretch:62%;letter-spacing:0}.red{color:#BA342F}.body{font:600 44px/1.16 'Satoshi',sans-serif}.small{font:600 28px/1.2 'Satoshi',sans-serif}.figure{font:800 48px/1 'Archivo',sans-serif;font-stretch:62%}.hair{position:absolute;left:86px;right:86px;height:2px;background:#BA342F}.footer{position:absolute;left:86px;bottom:100px;right:86px}.badge{position:absolute;right:86px;top:150px;border:2px solid #BA342F;color:#BA342F;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font:700 20px 'Satoshi',sans-serif}
+.grid{position:absolute;top:545px;left:86px;width:908px;display:grid;grid-template-columns:1fr 1fr;column-gap:55px;row-gap:0}.stock{height:118px;border-top:2px solid #BA342F;padding:14px 0 0}.name{font:700 28px/1.05 'Satoshi',sans-serif}.values{display:flex;gap:24px;align-items:baseline;margin-top:8px}.price{font:800 44px/1 'Archivo',sans-serif;font-stretch:62%}.move{font:800 44px/1 'Archivo',sans-serif;font-stretch:62%;color:#BA342F}.idx{position:absolute;top:1065px;left:86px;width:908px;border-top:2px solid #1A0505;padding-top:20px;font:600 28px/1.2 'Satoshi',sans-serif}.last{position:absolute;top:1160px;left:86px;font:700 44px/1.2 'Satoshi',sans-serif}
+</style></head><body><div class="page"><div class="k" data-t="copy">NSE close · 26 Nov</div><div class="badge">05</div><div class="headline" data-t="headline">Six of seven exposed<br>stocks closed <span class="red">higher.</span></div><div class="grid" data-cite="F12">
+<div class="stock"><div class="name" data-t="copy">Navin Fluorine</div><div class="values"><span class="price" data-t="figure">₹10,270</span><span class="move" data-t="figure">+3.2%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">Welspun Living</div><div class="values"><span class="price" data-t="figure">₹280</span><span class="move" data-t="figure">+1.4%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">PI Industries</div><div class="values"><span class="price" data-t="figure">₹1,591</span><span class="move" data-t="figure">+1.0%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">Cummins India</div><div class="values"><span class="price" data-t="figure">₹4,101</span><span class="move" data-t="figure">+0.8%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">Thermax</div><div class="values"><span class="price" data-t="figure">₹2,676</span><span class="move" data-t="figure">+0.5%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">SRF</div><div class="values"><span class="price" data-t="figure">₹2,516</span><span class="move" data-t="figure">+0.0%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">KEI</div><div class="values"><span class="price" data-t="figure">₹3,646</span><span class="move" data-t="figure">−0.2%</span></div></div>
+<div class="stock"><div class="name" data-t="copy">Cipla (shielded)</div><div class="values"><span class="price" data-t="figure">₹1,450</span><span class="move" data-t="figure">+1.2%</span></div></div></div><div class="idx" data-t="copy" data-cite="F17">Nifty Chemicals +0.9% &nbsp;·&nbsp; Nifty 50 +0.3%</div><div class="last" data-t="copy">Is the market already pricing in the deal?</div></div><script>window.posterReady=async()=>{await PK.fonts()};</script></body></html>

@@ -168,10 +168,9 @@
   "newMove": "posterised-ink-planes-from-photo",
   "palette": "colour tokens come from color.json (the colorist, replicate mode): paper #F3E2C8/#EFDCC0, figure_ramp, headline #812522, column/roundel #F3554A, small type #BA342F",
   "fonts": {
-   "display": "Anton 400, scaleX-compressed",
-   "devanagari": "Mukta 600",
-   "body": "Inter 500",
-   "signature": "Instrument Serif italic"
+   "display": "Archivo Black extra-condensed",
+   "body": "Satoshi",
+   "devanagari": "Mukta"
   },
   "references": [
    "reference.jpg"
@@ -188,24 +187,21 @@
   "for": "post",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": "halftone-field",
-  "recipes": [
-   "halftone-field",
-   "grain-overlay"
-  ],
+  "recipe": null,
+  "recipes": [],
   "moves": [
    "rate-board-hot-ink-band",
    "registration-marks"
   ],
   "newMove": "rate-board-hot-ink-band",
   "palette": {
-   "ground": "#3E0B0A",
+   "ground": "#F3E2C8",
    "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
   },
   "fonts": {
-   "display": "Anton",
+   "display": "Archivo extra-condensed",
    "body": "Satoshi",
-   "figures": "Anton (has ₹)"
+   "figures": "Archivo extra-condensed (has ₹)"
   },
   "references": [
    "studio/posters/news-20261126-1717-cover/poster.png",
@@ -258,11 +254,8 @@
   "for": "post",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": "halftone-field",
-  "recipes": [
-   "halftone-field",
-   "grain-overlay"
-  ],
+  "recipe": null,
+  "recipes": [],
   "moves": [
    "printed-goods-icons",
    "shielded-dashed-aside"
@@ -273,9 +266,9 @@
    "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
   },
   "fonts": {
-   "display": "Anton",
+   "display": "Archivo extra-condensed",
    "body": "Satoshi",
-   "figures": "Anton (has ₹)"
+   "figures": "Archivo extra-condensed (has ₹)"
   },
   "references": [
    "studio/posters/news-20261126-1717-cover/poster.png",
@@ -293,24 +286,21 @@
   "for": "post",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": "halftone-field",
-  "recipes": [
-   "halftone-field",
-   "grain-overlay"
-  ],
+  "recipe": null,
+  "recipes": [],
   "moves": [
    "ledger-dotted-leaders",
    "red-margin-double-rule"
   ],
   "newMove": "ledger-dotted-leaders",
   "palette": {
-   "ground": "#3E0B0A",
+   "ground": "#F3E2C8",
    "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
   },
   "fonts": {
-   "display": "Anton",
+   "display": "Archivo extra-condensed",
    "body": "Satoshi",
-   "figures": "Anton (has ₹)"
+   "figures": "Archivo extra-condensed (has ₹)"
   },
   "references": [
    "studio/posters/news-20261126-1717-cover/poster.png",
@@ -328,11 +318,8 @@
   "for": "post",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": "halftone-field",
-  "recipes": [
-   "halftone-field",
-   "grain-overlay"
-  ],
+  "recipe": null,
+  "recipes": [],
   "moves": [
    "torn-receipt-slip",
    "red-signature-scrawl"
@@ -343,9 +330,9 @@
    "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
   },
   "fonts": {
-   "display": "Anton",
+   "display": "Archivo extra-condensed",
    "body": "Satoshi",
-   "figures": "Anton (has ₹)"
+   "figures": "Archivo extra-condensed (has ₹)"
   },
   "references": [
    "studio/posters/news-20261126-1717-cover/poster.png",
@@ -363,29 +350,61 @@
   "for": "post",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": "halftone-field",
-  "recipes": [
-   "halftone-field",
-   "grain-overlay"
-  ],
+  "recipe": null,
+  "recipes": [],
   "moves": [
    "rm-ring-mark",
    "series-close-star-roundel"
   ],
   "newMove": "rm-ring-mark",
   "palette": {
-   "ground": "#1A0505",
+   "ground": "#F3E2C8",
    "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
   },
   "fonts": {
-   "display": "Anton",
-   "body": "Satoshi"
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi",
+   "figures": "Archivo extra-condensed (has ₹)"
   },
   "references": [
    "studio/posters/news-20261126-1717-cover/poster.png",
    "studio/posters/news-20261126-1717-cover/reference.jpg"
   ],
   "file": "studio/posters/news-20261126-1717-s8/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s6": {
+  "date": "2026-11-26",
+  "title": "The tariff decision is still ahead.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "proposal-document",
+   "review-seal"
+  ],
+  "newMove": "proposal-under-review",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json"
+  },
+  "fonts": {
+   "display": "Archivo extra-condensed",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s6/poster.png",
   "rating": null,
   "published": null,
   "notes": null

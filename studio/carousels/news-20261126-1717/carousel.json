@@ -61,42 +61,32 @@
    "src": "studio/posters/news-20261126-1717-s2/poster.png",
    "frame": 0,
    "copy": [
-    "Proposed top US tariff rates, 25 Nov",
+    "Proposed US tariffs · 25 Nov",
     "A deal moves India from second-worst to lowest on this board.",
     "No deal",
-    "With a deal",
-    "Vietnam",
-    "35%",
-    "20%",
-    "India",
-    "25%",
-    "17%",
-    "China",
-    "20%",
-    "–",
-    "Bangladesh,",
-    "Cambodia, Indonesia,",
-    "Malaysia, Thailand",
-    "18%",
-    "–",
-    "India today",
-    "10%",
-    "India's new rate would replace today's tariff, rather than stack on it."
+    "With deal",
+    "Vietnam 35% 20%",
+    "India 25% 17%",
+    "China 20% –",
+    "Bangladesh, Cambodia, Indonesia, Malaysia, Thailand 18% –",
+    "India today 10%",
+    "The new rate would replace today’s tariff."
    ],
    "slot": "data",
    "component": "LOCK-IN",
    "look": "two-ink-rate-board",
    "source": "poster-artist: screenprint still s2",
    "palette": {
-    "ground": "#3E0B0A",
-    "accent": "#F3554A"
+    "ground": "#F3E2C8",
+    "accent": "#BA342F"
    },
    "cite": "notes.md F2 F3 F4 F5 F6",
    "chromeColors": {
-    "wm": "#F3E2C8",
+    "wm": "#1A0505",
     "brand": "#F3554A",
-    "swipe": "#F8C4A8"
-   }
+    "swipe": "#BA342F"
+   },
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -111,18 +101,18 @@
    ],
    "slot": "wild",
    "component": "BODY 1",
-   "look": "loupe-fine-print-stamp",
-   "source": "poster-artist: screenprint still s3",
+   "look": "signature-and-proposal",
+   "source": "poster-artist: proposal and pen illustration",
    "palette": {
-    "ground": "#F3554A",
-    "accent": "#1A0505"
+    "ground": "#F3E2C8",
+    "accent": "#BA342F"
    },
    "cite": "notes.md F3 F6 F13",
    "wild": true,
    "chromeColors": {
     "wm": "#1A0505",
-    "brand": "#F3E2C8",
-    "swipe": "#1A0505"
+    "brand": "#F3554A",
+    "swipe": "#BA342F"
    },
    "chromeInk": "dark"
   },
@@ -132,10 +122,10 @@
    "frame": 0,
    "copy": [
     "Who pays the gap",
-    "The tariff skips medicines and lands on towels, chemicals, cables.",
-    "Welspun Living earns about 60% of its revenue in the US.",
-    "PI Industries earns about 80% of its revenue from exports.",
-    "KEI earns 15% of its revenue abroad.",
+    "The tariff lands on towels, chemicals and cables.",
+    "60% of Welspun Living’s revenue comes from the US, approximately.",
+    "80% of PI Industries’ revenue comes from exports, approximately.",
+    "15% of KEI’s revenue comes from exports.",
     "Shielded",
     "Cipla and other drugmakers",
     "So how did they close on 26 November?"
@@ -146,7 +136,7 @@
    "source": "poster-artist: screenprint still s4",
    "palette": {
     "ground": "#F3E2C8",
-    "accent": "#F3554A"
+    "accent": "#BA342F"
    },
    "cite": "notes.md F8 F14 F15 F16",
    "chromeInk": "dark",
@@ -161,36 +151,17 @@
    "src": "studio/posters/news-20261126-1717-s5/poster.png",
    "frame": 0,
    "copy": [
-    "NSE close, 26 Nov",
-    "Six of the seven exposed stocks closed higher on 26 November.",
-    "Navin Fluorine",
-    "₹10,270",
-    "+3.2%",
-    "Welspun Living",
-    "₹280",
-    "+1.4%",
-    "PI Industries",
-    "₹1,591",
-    "+1.0%",
-    "Cummins India",
-    "₹4,101",
-    "+0.8%",
-    "Thermax",
-    "₹2,676",
-    "+0.5%",
-    "SRF",
-    "₹2,516",
-    "+0.0%",
-    "KEI",
-    "₹3,646",
-    "−0.2%",
-    "Cipla (shielded)",
-    "₹1,450",
-    "+1.2%",
-    "Nifty Chemicals",
-    "+0.9%",
-    "Nifty 50",
-    "+0.3%",
+    "NSE close · 26 Nov",
+    "Six of seven exposed stocks closed higher.",
+    "Navin Fluorine ₹10,270 +3.2%",
+    "Welspun Living ₹280 +1.4%",
+    "PI Industries ₹1,591 +1.0%",
+    "Cummins India ₹4,101 +0.8%",
+    "Thermax ₹2,676 +0.5%",
+    "SRF ₹2,516 +0.0%",
+    "KEI ₹3,646 −0.2%",
+    "Cipla (shielded) ₹1,450 +1.2%",
+    "Nifty Chemicals +0.9% · Nifty 50 +0.3%",
     "Is the market already pricing in the deal?"
    ],
    "slot": "data",
@@ -198,41 +169,41 @@
    "look": "ruled-close-ledger",
    "source": "poster-artist: screenprint still s5",
    "palette": {
-    "ground": "#3E0B0A",
-    "accent": "#7FD6A0"
+    "ground": "#F3E2C8",
+    "accent": "#BA342F"
    },
    "cite": "notes.md F12 F17 (NSE + Yahoo)",
    "chromeColors": {
-    "wm": "#F3E2C8",
-    "brand": "#F3554A",
-    "swipe": "#F8C4A8"
-   }
-  },
-  {
-   "type": "meme",
-   "look": "meme",
-   "slot": "meme",
-   "component": "REHOOK 3",
-   "source": "meme:jethalal-shock",
-   "format": "jethalal-shock",
-   "captions": {
-    "bar": "Bangladesh's towel exporters, when India signs at 17%"
-   },
-   "under": "With a deal, India pays 1 point less than Bangladesh.",
-   "next": "Send this to the friend who holds export stocks.",
-   "cta": "Send this to the friend who holds export stocks.",
-   "chromeColors": {
     "wm": "#1A0505",
     "brand": "#F3554A",
-    "swipe": "#BA342F",
-    "ground": "#F3E2C8",
-    "ink": "#1A0505"
+    "swipe": "#BA342F"
    },
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s6/poster.png",
+   "frame": 0,
+   "copy": [
+    "What happens next",
+    "The tariff decision is still ahead.",
+    "The US has invited public comments ahead of a January hearing."
+   ],
+   "slot": "explainer",
+   "component": "REHOOK 3",
+   "look": "proposal-under-review",
+   "source": "poster-artist: proposal and clock",
+   "cite": "notes.md F7",
    "palette": {
     "ground": "#F3E2C8",
     "accent": "#BA342F"
    },
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#1A0505",
+    "brand": "#F3554A",
+    "swipe": "#BA342F"
+   }
   },
   {
    "type": "clip",
@@ -242,16 +213,11 @@
     "What to watch",
     "Eight points of tax hang on one signature.",
     "Same factories, same goods.",
-    "No deal",
-    "25%",
-    "With a deal",
-    "17%",
-    "5 Jan 2027",
-    "comments due",
-    "25 Jan 2027",
-    "US hearing opens",
+    "No deal 25%",
+    "With a deal 17%",
+    "5 Jan 2027 Comments due",
+    "25 Jan 2027 US hearing opens",
     "Rubio, October: “very, very close.”",
-    "For these stocks, the deal headline and the January dates matter most.",
     "Save this and check back after the 25 January hearing."
    ],
    "slot": "proof",
@@ -260,7 +226,7 @@
    "source": "poster-artist: screenprint still s7",
    "palette": {
     "ground": "#F3E2C8",
-    "accent": "#F3554A"
+    "accent": "#BA342F"
    },
    "cite": "notes.md F2 F3 F7 F10",
    "chromeInk": "dark",
@@ -281,27 +247,29 @@
    "look": "screenprint-follow",
    "source": "poster-artist: screenprint still s8",
    "chromeColors": {
-    "wm": "#F3E2C8",
+    "wm": "#1A0505",
     "brand": "#F3554A",
-    "swipe": "#F8C4A8"
+    "swipe": "#BA342F"
    },
    "clip": {
     "src": "studio/posters/news-20261126-1717-s8/poster.png",
     "frame": 0
    },
    "palette": {
-    "ground": "#1A0505",
-    "accent": "#F3554A"
+    "ground": "#F3E2C8",
+    "accent": "#BA342F"
    },
    "copy": [
     "Missed today's market? A few slides, and you're caught up.",
     "Follow Rupee Mechanics for daily capital market updates."
-   ]
+   ],
+   "chromeInk": "dark"
   }
  ],
  "caption": "Today's close, 26 November. The US proposed tariffs of up to 25% on Indian goods, or 17% with a trade deal. That is second-highest of 14 economies without a deal, and lower than Bangladesh, Vietnam and China with one.\n\nMedicines are exempt; towels, chemicals and cables are not. Six of the seven exposed stocks still closed higher, and Nifty Chemicals rose 0.86% against the Nifty 50's 0.25%.\n\nIndia and the US agreed an interim framework in February. Comments close 5 January, the hearing opens 25 January. Save this and check back then.\n\nFor education, not advice. Prices: NSE closes, checked on Yahoo Finance.",
  "editorOverrides": {
-  "replicate": "The visuals are very bad what happened and not as per what we are doing. I am attaching it now again (the Goku poster: this chat is for the trump story with the goku art style)",
-  "coverInk": "Use beige or light cream more in follow on slides with red shade as per poster."
+  "replicate": "mix of the three editor-provided screenprint cover references; light follow-on slides with generous open space",
+  "coverInk": "Use beige or light cream more in follow on slides with red shade as per poster.",
+  "lightGrounds": "for further slides use white more with this paleete only"
  }
 }

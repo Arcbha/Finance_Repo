@@ -5,7 +5,7 @@
  "for": "post",
  "carousel": "news-20261126-1717",
  "slide": 5,
- "ground": "oxblood",
+ "ground": "paper",
  "look": "ruled-close-ledger",
  "wild": false,
  "size": [
@@ -23,7 +23,7 @@
  ],
  "newMove": "ledger-dotted-leaders",
  "palette": {
-  "ground": "#3E0B0A",
+  "ground": "#F3E2C8",
   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
  },
  "fonts": {
@@ -31,49 +31,7 @@
   "body": "Satoshi",
   "figures": "Archivo extra-condensed (has ₹)"
  },
- "layers": [
-  {
-   "recipe": "halftone-field",
-   "out": "ground.png",
-   "paper": [
-    "#3E0B0A",
-    "#3E0B0A"
-   ],
-   "ink": [
-    "#1A0505",
-    "#812522"
-   ],
-   "pitch": 4.5,
-   "tone0": 0.3,
-   "glow": {
-    "center": [
-     700,
-     820
-    ],
-    "radius": [
-     620,
-     520
-    ],
-    "amount": 0.42,
-    "spray": 0.3
-   },
-   "noise": 0.28,
-   "bottom": 0.0,
-   "grain": 3.0,
-   "seed": 51
-  },
-  {
-   "recipe": "grain-overlay",
-   "out": "grain.png",
-   "dark": "#1A0505",
-   "dark_density": 0.03,
-   "dark_alpha": 0.5,
-   "light": "#F3E2C8",
-   "light_density": 0.01,
-   "light_alpha": 0.2,
-   "seed": 52
-  }
- ],
+ "layers": [],
  "html": "poster.html",
  "facts": [
   {
@@ -87,8 +45,8 @@
  ],
  "credits": [],
  "copy": [
-  "NSE close, 26 Nov",
-  "Six of the seven exposed stocks closed higher on 26 November.",
+  "NSE close · 26 Nov",
+  "Six of seven exposed stocks closed higher.",
   "Navin Fluorine ₹10,270 +3.2%",
   "Welspun Living ₹280 +1.4%",
   "PI Industries ₹1,591 +1.0%",

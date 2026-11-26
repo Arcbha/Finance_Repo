@@ -139,3 +139,7 @@ From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `r
 Slide count 3–10 · opens on a cover · closes on the end card · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
 one number, one place · source never shown · end card clean · photo resolution.
+
+## Slide 3 artwork (editor 2026-11-26)
+
+Every new carousel has an original follow-on artwork on slide 3. It complements the cover and supplements the specific slide text; give both the art and the text enough open space to read comfortably.

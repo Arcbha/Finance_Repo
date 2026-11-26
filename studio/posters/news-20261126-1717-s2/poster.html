@@ -1,65 +1,10 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
-<style>
-/* colours: studio/carousels/news-20261126-1717/color.json (colorist) — copied to ./color.json */
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#3E0B0A}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.k{position:absolute;left:72px;top:150px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2;color:#F8C4A8;white-space:nowrap}
-.h{position:absolute;left:72px;top:214px;width:936px;font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;font-size:96px;line-height:102px;color:#F3E2C8;text-wrap:balance}
-.b{font-family:'Satoshi',sans-serif;font-weight:600;font-size:44px;line-height:1.15;color:#F3E2C8}
-.f{font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800}
-.tg{font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2}
-
-.board{position:absolute;left:72px;top:556px;width:936px}
-.thead,.row{display:grid;grid-template-columns:1fr 236px 236px;align-items:center}
-.thead{height:38px;color:#F8C4A8}
-.thead span{text-align:right}
-.row{position:relative;min-height:56px;border-top:2px solid #F3E2C8}
-.row .n{text-align:right;color:#F3E2C8}
-.row .n{justify-self:end;white-space:nowrap}
-.row .n:nth-child(2),.row.india .n:nth-of-type(2){margin-right:34px}
-.thead span:nth-child(2){padding-right:34px}
-.row .b{color:#F3E2C8}
-.row.long .b:first-child{font-size:44px;line-height:48px;padding:4px 0;text-wrap:balance;max-width:470px}
-.row.india{min-height:130px;border-top:none;margin:2px 0}
-.row.india .b,.row.india .n{color:#1A0505;position:relative}
-.row.india .b{font-weight:800}
-.hero{font-size:120px;line-height:1}
-.band{position:absolute;left:-18px;top:0;width:972px;height:130px}
-.after{border-top:2px solid #F3E2C8}
-.last{position:absolute;left:72px;top:1078px;width:936px;text-wrap:balance}
-.mark{position:absolute;width:26px;height:26px}
-
-</style></head>
-<body><div class="stage">
-<svg width="0" height="0" style="position:absolute"><defs>
-<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="n"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.35" result="m"/>
-<feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs></svg>
-<img class="layer" src="build/ground.png" alt="">
-<div class="k" data-t="copy">Proposed top US tariff rates, 25 Nov</div>
-<div class="h" data-t="headline">A deal moves India from <span style="color:#F3554A">second-worst</span> to lowest on this board.</div>
-<div class="board">
-<div class="thead"><span></span><span class="tg" data-t="copy">No deal</span><span class="tg" data-t="copy">With a deal</span></div>
-<div class="row " data-cite="F5"><span class="b" data-t="copy">Vietnam</span><span class="b f n" data-t="figure">35%</span><span class="b f n" data-t="figure">20%</span></div>
-<div class="row india" data-cite="F2, F3"><svg class="band" viewBox="0 0 972 130" preserveAspectRatio="none"><rect x="3" y="3" width="966" height="124" fill="#F3554A" filter="url(#rough)"/><rect x="3" y="3" width="966" height="124" fill="#DD554A" filter="url(#worn)" opacity="0.9"/></svg><span class="b" data-t="copy">India</span><span class="hero f n" data-t="figure" data-hero>25%</span><span class="hero f n" data-t="figure">17%</span></div>
-<div class="row  after" data-cite="F5"><span class="b" data-t="copy">China</span><span class="b f n" data-t="figure">20%</span><span class="b f n" data-t="figure">–</span></div>
-<div class="row long" data-cite="F5"><span class="b" data-t="copy">Bangladesh, Cambodia, Indonesia, Malaysia, Thailand</span><span class="b f n" data-t="figure">18%</span><span class="b f n" data-t="figure">–</span></div>
-<div class="row " data-cite="F4"><span class="b" data-t="copy">India today</span><span class="b f n" data-t="figure">10%</span><span></span></div>
-</div>
-<svg class="mark" style="left:40px;top:532px" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#F8C4A8" stroke-width="1.5"/><path d="M13 0V26M0 13H26" stroke="#F8C4A8" stroke-width="1.5"/></svg>
-<svg class="mark" style="left:1014px;top:532px" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#F8C4A8" stroke-width="1.5"/><path d="M13 0V26M0 13H26" stroke="#F8C4A8" stroke-width="1.5"/></svg>
-<svg class="mark" style="left:40px;top:1044px" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#F8C4A8" stroke-width="1.5"/><path d="M13 0V26M0 13H26" stroke="#F8C4A8" stroke-width="1.5"/></svg>
-<svg class="mark" style="left:1014px;top:1044px" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#F8C4A8" stroke-width="1.5"/><path d="M13 0V26M0 13H26" stroke="#F8C4A8" stroke-width="1.5"/></svg>
-<div class="last b" data-t="copy" data-cite="F2">India&#39;s new rate would replace today&#39;s tariff, rather than stack on it.</div>
-<img class="layer" src="build/grain.png" alt=""></div>
-<script>window.posterReady = async () => { await PK.fonts(); };</script>
-</body></html>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/engine/runtime/fonts/library.css"><script src="/engine/runtime/poster-kit.js"></script><style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#F3E2C8}.page{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(145deg,#F3E2C8 35%,#EFDCC0 100%);color:#1A0505;font-family:'Satoshi',sans-serif}.k{position:absolute;top:150px;left:86px;color:#BA342F;font:700 28px/1.2 'Satoshi',sans-serif}.headline{position:absolute;top:215px;left:86px;width:908px;font:800 96px/1.02 'Archivo',sans-serif;font-stretch:62%;letter-spacing:0}.red{color:#BA342F}.body{font:600 44px/1.16 'Satoshi',sans-serif}.small{font:600 28px/1.2 'Satoshi',sans-serif}.figure{font:800 44px/1 'Archivo',sans-serif;font-stretch:62%}.hair{position:absolute;left:86px;right:86px;height:2px;background:#BA342F}.footer{position:absolute;left:86px;bottom:100px;right:86px}.badge{position:absolute;right:86px;top:150px;border:2px solid #BA342F;color:#BA342F;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font:700 20px 'Satoshi',sans-serif}
+.board{position:absolute;top:575px;left:86px;width:908px}.cols,.row{display:grid;grid-template-columns:1fr 176px 176px;align-items:center}.cols{height:56px;border-bottom:2px solid #1A0505;color:#BA342F}.row{min-height:88px;border-bottom:1px solid #BA342F}.row span:nth-child(n+2),.cols span:nth-child(n+2){text-align:right}.india{background:#F8C4A8;padding:0 16px;margin:0 -16px}.india .figure{font-size:96px}.countries{font:600 28px/1.14 'Satoshi',sans-serif}.note{position:absolute;top:1110px;left:86px;width:908px;font:600 44px/1.2 'Satoshi',sans-serif}
+</style></head><body><div class="page"><div class="k" data-t="copy">Proposed US tariffs · 25 Nov</div><div class="badge">02</div><div class="headline" data-t="headline">A deal moves India<br>from second-worst<br>to <span class="red">lowest on this board.</span></div>
+<div class="board"><div class="cols small"><span></span><span data-t="copy">No deal</span><span data-t="copy">With deal</span></div>
+<div class="row body" data-cite="F5"><span data-t="copy">Vietnam</span><span class="figure" data-t="figure">35%</span><span class="figure" data-t="figure">20%</span></div>
+<div class="row india body" data-cite="F2 F3"><span data-t="copy">India</span><span class="figure" data-t="figure" data-hero>25%</span><span class="figure" data-t="figure">17%</span></div>
+<div class="row body" data-cite="F5"><span data-t="copy">China</span><span class="figure" data-t="figure">20%</span><span class="figure" data-t="figure">–</span></div>
+<div class="row" data-cite="F5"><span class="countries" data-t="copy">Bangladesh, Cambodia, Indonesia,<br>Malaysia, Thailand</span><span class="figure" data-t="figure">18%</span><span class="figure" data-t="figure">–</span></div>
+<div class="row body" data-cite="F4"><span data-t="copy">India today</span><span class="figure" data-t="figure">10%</span><span></span></div></div><div class="note" data-t="copy" data-cite="F2">The new rate would replace today’s tariff.</div></div><script>window.posterReady=async()=>{await PK.fonts()};</script></body></html>

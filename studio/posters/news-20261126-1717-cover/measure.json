@@ -1,14 +1,30 @@
 {
  "texts": [
   {
+   "role": "copy",
+   "text": "India's proposed US tariffs",
+   "px": 27,
+   "l": 74,
+   "r": 407,
+   "t": 154,
+   "b": 190,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
    "role": "headline",
    "text": "25% or 17%?",
-   "px": 220,
-   "l": 72,
-   "r": 602.40625,
-   "t": 118,
-   "b": 558,
-   "cite": "Kelley Drye + Wiley + CM Trade Law (notes.md F2, F3)",
+   "px": 185,
+   "l": 70,
+   "r": 522,
+   "t": 201,
+   "b": 522.875,
+   "cite": "notes F2 F3",
    "bleed": false,
    "hero": true,
    "fams": [
@@ -18,97 +34,17 @@
   },
   {
    "role": "copy",
-   "text": "ट्र म्प टै रि फ",
-   "px": 96,
-   "l": 874,
-   "r": 1024,
-   "t": 752,
-   "b": 1245,
+   "text": "India",
+   "px": 44,
+   "l": 959,
+   "r": 1007,
+   "t": 500,
+   "b": 610,
    "cite": "",
    "bleed": false,
    "hero": false,
    "fams": [
-    "Mukta"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "credit",
-   "text": "डोनाल्ड ट्रम्प",
-   "px": 19,
-   "l": 72,
-   "r": 151,
-   "t": 1004,
-   "b": 1023,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Mukta"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "credit",
-   "text": "Donald Trump",
-   "px": 22,
-   "l": 72,
-   "r": 215.328125,
-   "t": 1032,
-   "b": 1054,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Satoshi"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "credit",
-   "text": "धारा 301",
-   "px": 19,
-   "l": 72,
-   "r": 133,
-   "t": 1124,
-   "b": 1143,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Mukta"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "credit",
-   "text": "Section 301",
-   "px": 22,
-   "l": 72,
-   "r": 190.21875,
-   "t": 1152,
-   "b": 1174,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Satoshi"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "credit",
-   "text": "Rupee Mechanics",
-   "px": 27,
-   "l": 72,
-   "r": 282,
-   "t": 1222,
-   "b": 1249,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Satoshi"
+    "Archivo"
    ],
    "squeeze": 0
   }

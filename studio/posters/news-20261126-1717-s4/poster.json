@@ -31,48 +31,7 @@
   "body": "Satoshi",
   "figures": "Archivo extra-condensed (has ₹)"
  },
- "layers": [
-  {
-   "recipe": "halftone-field",
-   "out": "ground.png",
-   "paper": [
-    "#F3E2C8",
-    "#EFDCC0"
-   ],
-   "ink": [
-    "#F8C4A8",
-    "#F3554A"
-   ],
-   "pitch": 6,
-   "tone0": 0.1,
-   "glow": {
-    "center": [
-     1040,
-     1220
-    ],
-    "radius": [
-     820,
-     720
-    ],
-    "amount": 0.72,
-    "spray": 0.35
-   },
-   "noise": 0.16,
-   "bottom": 0.0,
-   "grain": 2.5,
-   "seed": 41
-  },
-  {
-   "recipe": "grain-overlay",
-   "out": "grain.png",
-   "dark": "#1A0505",
-   "dark_density": 0.02,
-   "dark_alpha": 0.35,
-   "light": "#F3E2C8",
-   "light_density": 0.0,
-   "seed": 42
-  }
- ],
+ "layers": [],
  "html": "poster.html",
  "facts": [
   {
@@ -91,10 +50,10 @@
  "credits": [],
  "copy": [
   "Who pays the gap",
-  "The tariff skips medicines and lands on towels, chemicals, cables.",
-  "Welspun Living earns about 60% of its revenue in the US.",
-  "PI Industries earns about 80% of its revenue from exports.",
-  "KEI earns 15% of its revenue abroad.",
+  "The tariff lands on towels, chemicals and cables.",
+  "60% of Welspun Living’s revenue comes from the US, approximately.",
+  "80% of PI Industries’ revenue comes from exports, approximately.",
+  "15% of KEI’s revenue comes from exports.",
   "Shielded",
   "Cipla and other drugmakers",
   "So how did they close on 26 November?"

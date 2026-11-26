@@ -1,46 +1,42 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<script src="/engine/runtime/poster-kit.js"></script>
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css"><script src="/engine/runtime/poster-kit.js"></script>
 <style>
-/* colours: studio/carousels/news-20261126-1717/color.json (colorist) — copied to ./color.json */
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#F3554A}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.k{position:absolute;left:72px;top:150px;font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2;color:#1A0505;white-space:nowrap}
-.h{position:absolute;left:72px;top:214px;width:936px;font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;font-size:96px;line-height:102px;color:#1A0505;text-wrap:balance}
-.b{font-family:'Satoshi',sans-serif;font-weight:600;font-size:44px;line-height:1.15;color:#1A0505}
-.f{font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800}
-.tg{font-family:'Satoshi',sans-serif;font-weight:700;font-size:28px;line-height:1.2}
-
-.sheet{position:absolute;left:60px;top:548px;width:560px;height:340px;transform:rotate(-3deg)}
-.loupe{position:absolute;left:560px;top:540px;width:380px;height:380px}
-.stamp{position:absolute;left:615px;top:658px;width:270px;height:148px;display:flex;align-items:center;justify-content:center;
-  font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:900;font-size:124px;line-height:1;color:#BA342F;transform:rotate(-9deg);
-  border:7px solid #BA342F;border-radius:22px;filter:url(#rough)}
-.h .hl{background:linear-gradient(transparent 0 22px,#F3E2C8 22px 124px,transparent 124px);padding:0 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.body{position:absolute;left:72px;top:940px;width:936px;text-wrap:balance}
-.last{position:absolute;left:72px;top:1112px;width:936px;font-weight:800}
-
-</style></head>
-<body><div class="stage">
-<svg width="0" height="0" style="position:absolute"><defs>
-<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"/>
-<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="n"/>
-<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.35" result="m"/>
-<feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs></svg>
-<img class="layer" src="build/ground.png" alt="">
-<div class="k" data-t="copy">Fine print</div>
-<div class="h" data-t="headline">The US wrote India&#39;s <span class="hl">discount</span> into the proposal.</div>
-<svg class="sheet" viewBox="0 0 560 340"><rect x="6" y="8" width="548" height="326" fill="#1A0505" opacity="0.55"/><rect x="0" y="0" width="548" height="326" fill="#F3E2C8" filter="url(#rough2)"/><rect x="30" y="34" width="412" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="47" width="208" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="73" width="344" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="86" width="352" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="112" width="353" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="138" width="361" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="151" width="345" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="164" width="249" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="177" width="155" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="190" width="213" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="203" width="231" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="229" width="345" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="242" width="466" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="255" width="446" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="268" width="376" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="281" width="406" height="5" fill="#1A0505" opacity="0.78"/><rect x="30" y="294" width="444" height="5" fill="#1A0505" opacity="0.78"/></svg>
-<svg class="loupe" viewBox="0 0 380 380"><defs><clipPath id="lens"><circle cx="190" cy="190" r="168"/></clipPath></defs><line x1="318" y1="318" x2="372" y2="372" stroke="#1A0505" stroke-width="34" stroke-linecap="round"/><g clip-path="url(#lens)"><rect width="380" height="380" fill="#F3E2C8"/><rect x="20" y="40" width="180" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="220" y="40" width="105" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="26" y="74" width="257" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="297" y="74" width="61" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="20" y="108" width="237" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="277" y="108" width="59" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="26" y="142" width="275" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="315" y="142" width="93" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="20" y="176" width="160" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="200" y="176" width="49" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="20" y="244" width="292" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="332" y="244" width="113" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="26" y="278" width="230" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="270" y="278" width="83" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="20" y="312" width="327" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="367" y="312" width="84" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="26" y="346" width="302" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect x="342" y="346" width="103" height="13" rx="2" fill="#1A0505" opacity="0.85"/><rect width="380" height="380" fill="#F8C4A8" filter="url(#worn)" opacity="0.6"/></g><circle cx="190" cy="190" r="170" fill="none" stroke="#1A0505" stroke-width="20"/><path d="M78 120 A130 130 0 0 1 150 66" fill="none" stroke="#F3E2C8" stroke-width="9" stroke-linecap="round" opacity="0.9"/></svg>
-<div class="stamp" data-t="figure" data-hero data-cite="F3">17%</div>
-<div class="body b" data-t="copy" data-cite="F13, F3">For <span class="f">11</span> of the <span class="f">14</span> economies, the second rate is a penalty. India&#39;s is a reward for signing, already on paper.</div>
-<div class="last b" data-t="copy" data-cite="F6">Those <span class="f">8</span> points hit some exporters harder.</div>
-<img class="layer" src="build/grain.png" alt=""></div>
-<script>window.posterReady = async () => { await PK.fonts(); };</script>
-</body></html>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1350px;overflow:hidden;background:#F3E2C8}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden}.layer{position:absolute;inset:0;width:100%;height:100%}
+.kicker{position:absolute;top:150px;left:84px;color:#BA342F;font:700 28px/1.2 Satoshi,sans-serif}
+.head{position:absolute;top:216px;left:84px;width:915px;color:#1A0505;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:800;font-size:96px;line-height:1.04}
+.head span{color:#BA342F}.art{position:absolute;left:98px;top:450px;width:884px;height:510px}
+.rate{position:absolute;left:322px;top:622px;color:#BA342F;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:160px;line-height:1;transform:rotate(-7deg)}
+.body{position:absolute;left:84px;top:970px;width:908px;color:#1A0505;font:600 44px/1.16 Satoshi,sans-serif;text-wrap:balance}
+.last{position:absolute;left:84px;top:1160px;width:908px;color:#1A0505;font:800 44px/1.16 Satoshi,sans-serif}
+</style></head><body><div class="stage"><img class="layer" src="build/ground.png" alt="">
+<div class="kicker" data-t="copy">Fine print</div>
+<div class="head" data-t="headline">The US wrote India's <span>discount</span> into the proposal.</div>
+<!-- A signed proposal and an oversized nib: the lower rate exists on paper, but depends on a signature. -->
+<svg class="art" viewBox="0 0 884 510" aria-hidden="true"><defs>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#812522" opacity=".65"/></pattern>
+</defs>
+<g transform="translate(94 40) rotate(-7 330 220)">
+<path d="M35 29 L572 29 L659 116 L659 426 L35 426 Z" fill="#3E0B0A" opacity=".16" transform="translate(14 17)"/>
+<path d="M35 29 L572 29 L659 116 L659 426 L35 426 Z" fill="#F8C4A8" stroke="#812522" stroke-width="5"/>
+<path d="M572 29 L572 116 L659 116" fill="none" stroke="#812522" stroke-width="5"/>
+<path d="M83 84 H450 M83 109 H380 M83 136 H441" stroke="#812522" stroke-width="6" opacity=".55"/>
+<path d="M83 293 H482 M83 316 H427" stroke="#812522" stroke-width="5" opacity=".55"/>
+<path d="M83 365 C120 330 135 390 169 358 S210 356 229 372 S263 350 292 357" fill="none" stroke="#BA342F" stroke-width="8" stroke-linecap="round"/>
+<path d="M73 385 H310" stroke="#812522" stroke-width="3"/>
+<circle cx="514" cy="334" r="54" fill="none" stroke="#BA342F" stroke-width="5"/>
+<circle cx="514" cy="334" r="43" fill="url(#dots)" opacity=".45"/>
+<path d="M489 334 L505 350 L541 316" fill="none" stroke="#BA342F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<!-- Hero pen lands at the signature, in two inks like the reference posters. -->
+<g transform="translate(580 135) rotate(39 115 190)">
+<path d="M69 -44 H155 Q171 -44 171 -28 V278 L112 373 L53 278 V-28 Q53 -44 69 -44Z" fill="#3E0B0A"/>
+<path d="M70 -25 H115 V268 H70Z" fill="#BA342F"/><path d="M115 -25 H154 V268 H115Z" fill="#812522"/>
+<path d="M60 277 H164 L112 373Z" fill="#BA342F"/><path d="M89 279 H136 L112 343Z" fill="#F8C4A8"/>
+<path d="M112 280 V342" stroke="#3E0B0A" stroke-width="5"/><circle cx="112" cy="300" r="6" fill="#3E0B0A"/>
+<path d="M55 42 H169 M55 56 H169" stroke="#F8C4A8" stroke-width="5"/>
+</g></svg>
+<div class="rate" data-t="figure" data-hero data-cite="F3">17%</div>
+<div class="body" data-t="copy" data-cite="F13, F3">For 11 of the 14 economies, the second rate is a penalty. India's is a reward for signing, already on paper.</div>
+<div class="last" data-t="copy" data-cite="F6">Those 8 points hit some exporters harder.</div>
+<img class="layer" src="build/grain.png" alt=""></div><script>window.posterReady=async()=>{await PK.fonts()};</script></body></html>

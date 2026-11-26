@@ -35,14 +35,19 @@
   {
    "stage": "slides",
    "at": "2026-11-26T13:32:52Z"
+  },
+  {
+   "stage": "render-v4",
+   "at": "2026-11-26T14:26:59Z",
+   "note": "Redesigned per editor; type and poster checks pass; carousel depth gate flags requested light open backgrounds."
   }
  ],
  "command": "/poster news-20261126-1717-cover replicate + screenprint slides (editor: Goku poster style)",
  "pipeline": "carousel",
- "status": "open",
- "stage": "slides",
- "updated": "2026-11-26T13:39:08Z",
- "branch": "ccr-fbc30c80-ju4rjq",
- "next": "s8 follow still → palette → final render + audit → editor picks headline ink → PR + merge",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T14:26:59Z",
+ "branch": "main",
+ "next": "Editor review in RM Inbox; depth gate reports light-background conflict.",
  "heartbeat": "2026-11-26T13:39:08Z"
 }

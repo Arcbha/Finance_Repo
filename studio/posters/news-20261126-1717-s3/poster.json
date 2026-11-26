@@ -5,8 +5,8 @@
  "for": "post",
  "carousel": "news-20261126-1717",
  "slide": 3,
- "ground": "red",
- "look": "loupe-fine-print-stamp",
+ "ground": "paper",
+ "look": "signature-and-proposal",
  "wild": true,
  "size": [
   1080,
@@ -18,12 +18,12 @@
   "studio/posters/news-20261126-1717-cover/poster.png"
  ],
  "moves": [
-  "loupe-magnifies-fine-print",
-  "rubber-stamp-hero"
+  "proposal-and-pen-hero",
+  "screenprint-ink-grain"
  ],
- "newMove": "loupe-magnifies-fine-print",
+ "newMove": "proposal-and-pen-hero",
  "palette": {
-  "ground": "#F3554A",
+  "ground": "#F3E2C8",
   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
  },
  "fonts": {
@@ -33,43 +33,25 @@
  },
  "layers": [
   {
-   "recipe": "halftone-field",
+   "recipe": "paper-flat",
    "out": "ground.png",
    "paper": [
-    "#F3554A",
-    "#F3554A"
+    "#F3E2C8",
+    "#EFDCC0"
    ],
-   "ink": [
-    "#BA342F",
-    "#BA342F"
-   ],
-   "pitch": 5,
-   "tone0": 0.18,
-   "glow": {
-    "center": [
-     1080,
-     60
-    ],
-    "radius": [
-     900,
-     820
-    ],
-    "amount": 0.75,
-    "spray": 0.35
-   },
-   "noise": 0.3,
-   "bottom": 0.0,
-   "grain": 3.0,
+   "blotch": 0.24,
+   "scale": 420,
+   "grain": 1.2,
    "seed": 31
   },
   {
    "recipe": "grain-overlay",
    "out": "grain.png",
    "dark": "#1A0505",
-   "dark_density": 0.028,
-   "dark_alpha": 0.45,
+   "dark_density": 0.008,
+   "dark_alpha": 0.2,
    "light": "#F3E2C8",
-   "light_density": 0.015,
+   "light_density": 0.005,
    "light_alpha": 0.3,
    "seed": 32
   }

@@ -5,7 +5,7 @@
  "for": "post",
  "carousel": "news-20261126-1717",
  "slide": 2,
- "ground": "oxblood",
+ "ground": "paper",
  "look": "two-ink-rate-board",
  "wild": false,
  "size": [
@@ -23,7 +23,7 @@
  ],
  "newMove": "rate-board-hot-ink-band",
  "palette": {
-  "ground": "#3E0B0A",
+  "ground": "#F3E2C8",
   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
  },
  "fonts": {
@@ -31,49 +31,7 @@
   "body": "Satoshi",
   "figures": "Archivo extra-condensed (has ₹)"
  },
- "layers": [
-  {
-   "recipe": "halftone-field",
-   "out": "ground.png",
-   "paper": [
-    "#3E0B0A",
-    "#3E0B0A"
-   ],
-   "ink": [
-    "#1A0505",
-    "#812522"
-   ],
-   "pitch": 4.5,
-   "tone0": 0.3,
-   "glow": {
-    "center": [
-     700,
-     820
-    ],
-    "radius": [
-     620,
-     520
-    ],
-    "amount": 0.42,
-    "spray": 0.3
-   },
-   "noise": 0.28,
-   "bottom": 0.0,
-   "grain": 3.0,
-   "seed": 21
-  },
-  {
-   "recipe": "grain-overlay",
-   "out": "grain.png",
-   "dark": "#1A0505",
-   "dark_density": 0.03,
-   "dark_alpha": 0.5,
-   "light": "#F3E2C8",
-   "light_density": 0.012,
-   "light_alpha": 0.25,
-   "seed": 22
-  }
- ],
+ "layers": [],
  "html": "poster.html",
  "facts": [
   {
@@ -91,16 +49,16 @@
  ],
  "credits": [],
  "copy": [
-  "Proposed top US tariff rates, 25 Nov",
+  "Proposed US tariffs · 25 Nov",
   "A deal moves India from second-worst to lowest on this board.",
   "No deal",
-  "With a deal",
+  "With deal",
   "Vietnam 35% 20%",
   "India 25% 17%",
   "China 20% –",
   "Bangladesh, Cambodia, Indonesia, Malaysia, Thailand 18% –",
   "India today 10%",
-  "India's new rate would replace today's tariff, rather than stack on it."
+  "The new rate would replace today’s tariff, not add to it."
  ],
  "caption": "Story slide 2 of news-20261126-1717 (carousel clip still, frame 0)"
 }
