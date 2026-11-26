@@ -11,7 +11,7 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | `signature` | A bespoke Claude creation for THIS story, built from its own material: the money shot (sugar crystal → plastic pellet). Story-specific, never a library piece. | Claude (director / reel-local shot) | **exactly 1**, the cover | `studio/novelty.json`: a move never repeats |
 | `signature-return` | The signature comes back, changed, to close the loop (the heap, half lit). | Claude | 0–1, the last slide | — |
 | `wild` | The editor's unique visual asset or style reference, fused into a look never seen (CRT dot-matrix × pink phosphor). Crazy, unique to this post. | from the editor (`studio/editor-assets/<post>/`) or proposed by Claude from the reference library when none is given; built by Claude | **exactly 1**, where attention dips (≈ slide 3) | `studio/carousels/wild-looks.json`: a look is used once, ever |
-| `meme` | Pop culture in its native format and font, with our story's words. Everything allowed. | suggested by Claude from `studio/memes/` (the editor grows the library), copy by the storyteller | **exactly 1**, usually REHOOK 1 | `studio/memes/used.json`: a format rests 6 posts |
+| `meme` | Pop culture in its native format and font, with our story's words. Everything allowed. | **added by the editor by hand** (editor 2026-11-26: "remove the rule of meme, I will add those manually"); agents never add or suggest one | **0 by default**; at most 1 when the editor adds it | `studio/memes/used.json`: a format rests 6 posts |
 | `data` | The numbers as an infographic in a NEW material each post (grains, syrup, crates…): price, results, size of the bet. | Claude | **≥ 1** (the price slide is mandatory for a listed company) | the data medium is logged in carousel.json `source` (`data:<medium>`); a medium rests 3 posts |
 | `explainer` | An animation from the Claude style library (Lemo-Opuscar: instruction manual, circuit board…) that teaches the mechanism. | the film-style skill (`engine/film_style.py`) | **1–2**, different styles and categories, **or 0 when the wild slide carries the lesson** (its `component` is a BODY) | `studio/ledger/film-style.json`: a style rests 12, a category 3 |
 | `proof` | A real document or real-world asset, typeset by us (a tender sheet, a filing table, a product): evidence, not decoration. | Claude, from the two-source facts | 0–2 | — |
@@ -22,35 +22,35 @@ gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md �
 | HOOK (cover) | `signature` | — |
 | LOCK-IN | `data` (the price) | `proof` |
 | BODY 1 | `wild` (insight) + `explainer` (proof) | `data`, `proof` |
-| REHOOK 1 | `meme` (the rehook line sits at its foot) | the rehook line on the slide before the meme |
+| REHOOK 1 | the last line of BODY 1's slide | — |
 | BODY 2 | `proof` (insight) + `explainer` (proof) | `data`, `wild` |
 | REHOOK 2 | the last line of BODY 2's slide | — |
 | CLOSING + CTA | `signature-return` | `data` |
-The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: signature · data · proof · wild (the lesson) · meme · signature-return (end card).
+The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: signature · data · proof · wild (the lesson) · meme · signature-return (end card) — its meme was from before the 2026-11-26 rule; memes are now added by the editor by hand.
 
 **Cover (slide 1 `signature`) also passes `studio/COVER-PLAYBOOK.md`** (editor 2026-11-18): one focal point, huge claim type, contrast ≥ 7; its poster grammar is learned from the 50-design-styles reference (ig-DTuwsd6DuuV), never copied.
 
 ## 3. Mix rules (audit "Slot mix")
 - Every slide declares `slot`, the rulebook `component` it carries, `look` and `source` in carousel.json.
   `source` examples: `claude:CrystalPellet` · `editor-ref:<card id or file>` · `meme:<format id>` · `film-style:<slug>` · `data:<medium>` · `proof:<what>`.
-- Counts: exactly 1 `signature` (slide 1), exactly 1 `wild` (and it is the slide with `"wild": true`), exactly 1 `meme`,
-  ≥ 1 `data`, 1–2 `explainer` with different film styles.
+- Counts: exactly 1 `signature` (slide 1), exactly 1 `wild` (and it is the slide with `"wild": true`), no `meme` from an agent
+  (the editor adds one by hand when they want it, 2026-11-26), ≥ 1 `data`, 1–2 `explainer` with different film styles.
 - Neighbours never share a `look` (audit "Look rotation"); every swipe changes at least two of ground, medium and scale.
-- The `meme` never sits on slide 1 or the last slide.
+- A `meme` the editor adds never sits on slide 1 or the last slide.
 - **One lesson, one look** (editor 2026-11-17: "step one is coming very nicely but step 2 looks totally different"): the steps of one
   explanation stay in one look (one slide, or a continuous sequence); never switch styles mid-lesson.
-- **Order (editor 2026-11-17):** after the explainer and the meme comes the close + CTA; nothing new after the meme.
+- **Order (editor 2026-11-17):** after the explainer comes the close + CTA; nothing new after it.
 - **Last slide (editor 2026-11-25):** the solo follow slide (studio/follow/README.md); the receipt sits right before it.
 
 ## 4. The planning step (before any build)
 `/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:
 `slide · component · slot · look · source · one-line idea`, then:
 1. `python3 engine/film_style.py suggest <slug> --carousel` → the explainer(s).
-2. `python3 engine/meme.py suggest <slug>` → three meme formats that fit the story (the editor may swap).
+2. (No meme: the editor adds memes by hand, 2026-11-26.)
 3. The wild: `studio/editor-assets/<slug>/` if the editor dropped something; else propose two fusions from the reference
    library (cards tagged visual/style) and pick the stronger.
 4. The signature: three concepts from the story's own material (the director's hook concepts), keep the strongest.
-Then build. After the editor accepts: `film_style.py record … --carousel`, `meme.py record <slug> <format>`, and the wild look is
+Then build. After the editor accepts: `film_style.py record … --carousel`, and the wild look is
 already registered by the render.
 
 ## 5. Where things live

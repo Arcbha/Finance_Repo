@@ -48,8 +48,8 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
   references (e.g. CRT dot-matrix × pink phosphor), never one reused. Its `look` is registered in
   `studio/carousels/wild-looks.json` on first render and **no other post may use it again**. Put it where attention dips (slide 3).
 - **What stays constant is the type system and the one colour thread** (below). The visuals rotate; the voice and typography don't.
-- **One pop-culture slide** (a meme in its own native format and font) when the story allows: the channel is markets + pop culture.
-  Rebuild the meme's layout and lettering with our story's words; the meme's own format beats our type system on that slide only.
+- **Memes are the editor's** (editor 2026-11-26: "remove the rule of meme, I will add those manually"): agents never add a meme slide. The `meme` slide type stays for the editor's own: in its
+  native format and font, with the story's words; the meme's own format beats our type system on that slide only.
 
 ## Type system (house typography for carousels)
 | Role | Face | Size (1080 × 1350) | Line height · tracking | Use |
