@@ -1,0 +1,18 @@
+{
+ "id": "market-top5-nov26",
+ "started": "2026-11-26T07:02:39Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-26T07:02:39Z",
+   "note": "/carousel market-top5-nov26"
+  }
+ ],
+ "command": "/carousel market-top5-nov26",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "colorist choose → storyteller facts → slot plan → poster-artist cover → carousel.json → render",
+ "updated": "2026-11-26T07:02:39Z",
+ "branch": "claude/sweet-meitner-t8j9be"
+}
