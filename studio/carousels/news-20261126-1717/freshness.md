@@ -5,7 +5,7 @@ Compared with the last post: **market-top5-nov26**. Written by engine/carousel.p
 ## Post vs last post
 | | last post | this post | fresh? |
 |---|---|---|---|
-| Headline face | Zodiak | Anton | ✓ new |
+| Headline face | Zodiak | Archivo | ✓ new |
 | Body face | Satoshi | Satoshi | = fixed by the editor (roster.fixed.body) |
 | Slide 1 | `dusk-isle` #5B2D7E / #FFC46B | `two-ink-screenprint-portrait` #F3E2C8 / #BA342F | ✓ ground ΔE 89 · accent ΔE 60 |
 | Slide 2 | `dusk-altimeter` #1B1233 / #FFC46B | `two-ink-rate-board` #3E0B0A / #F3554A | ✓ ground ΔE 35 · accent ΔE 56 |

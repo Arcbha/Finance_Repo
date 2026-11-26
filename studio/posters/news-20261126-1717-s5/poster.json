@@ -27,9 +27,9 @@
   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
  },
  "fonts": {
-  "display": "Anton",
+  "display": "Archivo extra-condensed",
   "body": "Satoshi",
-  "figures": "Anton (has ₹)"
+  "figures": "Archivo extra-condensed (has ₹)"
  },
  "layers": [
   {
@@ -44,20 +44,20 @@
     "#812522"
    ],
    "pitch": 4.5,
-   "tone0": 0.16,
+   "tone0": 0.3,
    "glow": {
     "center": [
-     80,
-     120
-    ],
-    "radius": [
-     980,
+     700,
      820
     ],
-    "amount": 0.78,
-    "spray": 0.4
+    "radius": [
+     620,
+     520
+    ],
+    "amount": 0.42,
+    "spray": 0.3
    },
-   "noise": 0.22,
+   "noise": 0.28,
    "bottom": 0.0,
    "grain": 3.0,
    "seed": 51

@@ -5,12 +5,16 @@
    "text": "NSE close, 26 Nov",
    "px": 28,
    "l": 72,
-   "r": 309.875,
+   "r": 309,
    "t": 150,
    "b": 183.59375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "headline",
@@ -22,19 +26,27 @@
    "b": 520,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Navin Fluorine",
    "px": 44,
    "l": 72,
-   "r": 361.921875,
-   "t": 551,
-   "b": 601.59375,
+   "r": 365,
+   "t": 548,
+   "b": 598.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -42,11 +54,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 548,
-   "b": 598.59375,
+   "t": 549,
+   "b": 599.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -54,23 +70,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 548,
-   "b": 598.59375,
+   "t": 549,
+   "b": 599.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Welspun Living",
    "px": 44,
    "l": 72,
-   "r": 377.53125,
-   "t": 607,
-   "b": 657.59375,
+   "r": 380,
+   "t": 604,
+   "b": 654.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -78,11 +102,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 604,
-   "b": 654.59375,
+   "t": 605,
+   "b": 655.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -90,23 +118,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 604,
-   "b": 654.59375,
+   "t": 605,
+   "b": 655.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "PI Industries",
    "px": 44,
    "l": 72,
-   "r": 319.421875,
-   "t": 663,
-   "b": 713.59375,
+   "r": 323,
+   "t": 660,
+   "b": 710.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -114,11 +150,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 660,
-   "b": 710.59375,
+   "t": 661,
+   "b": 711.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -126,23 +166,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 660,
-   "b": 710.59375,
+   "t": 661,
+   "b": 711.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Cummins India",
    "px": 44,
    "l": 72,
-   "r": 374.015625,
-   "t": 719,
-   "b": 769.59375,
+   "r": 375,
+   "t": 716,
+   "b": 766.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -150,11 +198,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 716,
-   "b": 766.59375,
+   "t": 717,
+   "b": 767.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -162,23 +214,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 716,
-   "b": 766.59375,
+   "t": 717,
+   "b": 767.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Thermax",
    "px": 44,
    "l": 72,
-   "r": 248,
-   "t": 775,
-   "b": 825.59375,
+   "r": 249,
+   "t": 772,
+   "b": 822.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -186,11 +246,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 772,
-   "b": 822.59375,
+   "t": 773,
+   "b": 823.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -198,23 +262,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 772,
-   "b": 822.59375,
+   "t": 773,
+   "b": 823.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "SRF",
    "px": 44,
    "l": 72,
-   "r": 151.515625,
-   "t": 831,
-   "b": 881.59375,
+   "r": 151,
+   "t": 828,
+   "b": 878.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -222,11 +294,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 828,
-   "b": 878.59375,
+   "t": 829,
+   "b": 879.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -234,23 +310,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 828,
-   "b": 878.59375,
+   "t": 829,
+   "b": 879.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "KEI",
    "px": 44,
    "l": 72,
-   "r": 139.0625,
-   "t": 887,
-   "b": 937.59375,
+   "r": 139,
+   "t": 884,
+   "b": 934.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -258,11 +342,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 884,
-   "b": 934.59375,
+   "t": 885,
+   "b": 935.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -270,23 +358,31 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 884,
-   "b": 934.59375,
+   "t": 885,
+   "b": 935.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Cipla (shielded)",
    "px": 44,
    "l": 72,
-   "r": 383.390625,
-   "t": 959,
-   "b": 1009.59375,
+   "r": 388,
+   "t": 956,
+   "b": 1006.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -294,11 +390,15 @@
    "px": 44,
    "l": 688,
    "r": 858,
-   "t": 956,
-   "b": 1006.59375,
+   "t": 957,
+   "b": 1007.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
@@ -306,23 +406,32 @@
    "px": 44,
    "l": 858,
    "r": 1008,
-   "t": 956,
-   "b": 1006.59375,
+   "t": 957,
+   "b": 1007.59375,
    "cite": "F12",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Nifty Chemicals +0.9% · Nifty 50 +0.3%",
    "px": 28,
    "l": 72,
-   "r": 568.03125,
+   "r": 550,
    "t": 1052,
    "b": 1086.59375,
    "cite": "F17",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -334,7 +443,11 @@
    "b": 1162.59375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   }
  ],
  "failedFonts": []

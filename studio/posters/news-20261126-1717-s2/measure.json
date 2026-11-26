@@ -5,12 +5,16 @@
    "text": "Proposed top US tariff rates, 25 Nov",
    "px": 28,
    "l": 72,
-   "r": 540.875,
+   "r": 543,
    "t": 150,
    "b": 183.59375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "headline",
@@ -22,7 +26,11 @@
    "b": 520,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -34,7 +42,11 @@
    "b": 591.796875,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -46,7 +58,11 @@
    "b": 591.796875,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -58,31 +74,43 @@
    "b": 648.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "35%",
    "px": 44,
-   "l": 648.015625,
+   "l": 669,
    "r": 738,
    "t": 597.703125,
    "b": 648.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "20%",
    "px": 44,
-   "l": 918.015625,
+   "l": 940,
    "r": 1008,
    "t": 597.703125,
    "b": 648.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -94,31 +122,43 @@
    "b": 742.296875,
    "cite": "F2, F3",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "25%",
    "px": 120,
-   "l": 492.609375,
+   "l": 553,
    "r": 738,
    "t": 657,
    "b": 777,
    "cite": "F2, F3",
    "bleed": false,
-   "hero": true
+   "hero": true,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "17%",
    "px": 120,
-   "l": 782.234375,
+   "l": 835,
    "r": 1008,
    "t": 657,
    "b": 777,
    "cite": "F2, F3",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -130,31 +170,43 @@
    "b": 838.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "20%",
    "px": 44,
-   "l": 648.015625,
+   "l": 670,
    "r": 738,
    "t": 787.703125,
    "b": 838.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "–",
    "px": 44,
-   "l": 994.3125,
+   "l": 994,
    "r": 1008,
    "t": 787.703125,
    "b": 838.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -166,31 +218,43 @@
    "b": 994,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "18%",
    "px": 44,
-   "l": 655.21875,
+   "l": 673,
    "r": 738,
    "t": 892.703125,
    "b": 943.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "–",
    "px": 44,
-   "l": 994.3125,
+   "l": 994,
    "r": 1008,
    "t": 892.703125,
    "b": 943.296875,
    "cite": "F5",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -202,19 +266,27 @@
    "b": 1048.296875,
    "cite": "F4",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "figure",
    "text": "10%",
    "px": 44,
-   "l": 655.21875,
+   "l": 672,
    "r": 738,
    "t": 997.703125,
    "b": 1048.296875,
    "cite": "F4",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -226,7 +298,11 @@
    "b": 1179.1875,
    "cite": "F2",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   }
  ],
  "failedFonts": []

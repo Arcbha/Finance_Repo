@@ -10,31 +10,43 @@
    "b": 520,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
    "text": "Rupee Mechanics",
    "px": 44,
    "l": 234,
-   "r": 688,
+   "r": 690,
    "t": 626.90625,
    "b": 677.5,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
    "text": "Capital markets, in under a minute.",
    "px": 28,
    "l": 234,
-   "r": 688,
+   "r": 690,
    "t": 683.5,
    "b": 717.09375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -46,7 +58,11 @@
    "b": 1111.1875,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   }
  ],
  "failedFonts": []

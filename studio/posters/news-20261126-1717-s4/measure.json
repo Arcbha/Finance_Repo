@@ -5,12 +5,16 @@
    "text": "Who pays the gap",
    "px": 28,
    "l": 72,
-   "r": 308.015625,
+   "r": 310,
    "t": 150,
    "b": 183.59375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "headline",
@@ -19,10 +23,14 @@
    "l": 72,
    "r": 1008,
    "t": 214,
-   "b": 622,
+   "b": 520,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -31,10 +39,15 @@
    "l": 196,
    "r": 1008,
    "t": 646,
-   "b": 750.1875,
+   "b": 748.1875,
    "cite": "F14",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -42,11 +55,16 @@
    "px": 44,
    "l": 196,
    "r": 1008,
-   "t": 762.1875,
-   "b": 866.375,
+   "t": 760.1875,
+   "b": 862.375,
    "cite": "F15",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -54,23 +72,32 @@
    "px": 44,
    "l": 196,
    "r": 1008,
-   "t": 901.578125,
-   "b": 955.171875,
+   "t": 898.578125,
+   "b": 950.171875,
    "cite": "F16",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Archivo"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
    "text": "Shielded",
    "px": 28,
    "l": 196,
-   "r": 332.90625,
+   "r": 330,
    "t": 1011,
    "b": 1053.59375,
    "cite": "F8",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -82,7 +109,11 @@
    "b": 1110.1875,
    "cite": "F8",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
   },
   {
    "role": "copy",
@@ -91,10 +122,15 @@
    "l": 72,
    "r": 1008,
    "t": 1128,
-   "b": 1181.59375,
+   "b": 1179.59375,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Archivo"
+   ],
+   "squeeze": 0
   }
  ],
  "failedFonts": []
