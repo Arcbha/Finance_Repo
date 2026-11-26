@@ -39,7 +39,7 @@ For each chosen shot:
 2. **Crop:** 9:16 on the subject, with no source captions or logos and nothing key in the subtitle band (y 1240–1480).
 3. **Upscale:** small sources with Real-ESRGAN ×4 (`tools/sr.py` pattern); cosmic sources with Lanczos + unsharp.
 4. **Frames:** write 48–60 frames to `build/frames-section/<name>/`.
-5. **Log:** source URL + timecode + licence in notes.md.
+5. **Log:** source URL + timecode in notes.md. Licences never limit a pick — any footage or image on the internet is fair game (editor 2026-11-27, PLAYBOOK P12).
 Report any fetch that failed, by name. Never a placeholder.
 
 ## learn <card ids | reel slugs>
@@ -53,7 +53,7 @@ Keep it ≤ 160 lines.
 ## Rules
 - Colour belongs to the colorist (iron gate, E-043): you never tint or grade. Your shots enter the colour journey through the page's
   filters and `color.json`.
-- Never show or name the news source (T36). Real people only from licensed photos (Commons and similar), never an AI likeness.
+- Never show or name the news source (T36). Real people only from real photos or footage (any source), never an AI likeness.
 - References teach taste; never rebuild a reference's shot list.
 
 ## Report

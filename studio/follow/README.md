@@ -1,10 +1,18 @@
-# The follow slide: golden for every post from 2026-11-25
+# The follow call: on slide 3 from 2026-11-27 (was: the last solo slide, 2026-11-25 → 26)
 
 Editor 2026-11-25, verbatim: "implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide. … Also come up with
 new creatives on why to foloow us, for latest capital kmarket upts, latest foresightns, for anything big hanppening etc. make a rule."
 (It grew out of the APL Apollo carousel, whose last slide carried "Follow Rupee Mechanics for such foresights in advance.")
 
-## The rule
+## Slide 3 (editor 2026-11-27) — supersedes rules 1–2 below
+
+Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it".
+
+- The follow call moves to **slide 3**, which becomes the post's **second signature art** (`slot: signature-follow`): the slide keeps its own story text, the signature artwork sits in the background and complements it, and the follow line (this library, `follow` id, same rotation) + **"Follow Rupee Mechanics"** sit on it with an **arrow pointing up toward the top-left**, where Instagram shows *Follow* beside the page name for viewers who don't follow us (`followArrow`).
+- Rules 3–6 still hold (reels, one line per post rotating, looks like the post, voice). Rule 1's "no figures" no longer applies (slide 3 carries its story); rule 2 is replaced: the close is CTA second-last, receipt last.
+- carousel.json, the gate and an example: engine/CAROUSEL.md § Slide 3.
+
+## The rule (2026-11-25 → 26 posts)
 1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
    Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.
 2. **The receipt moves to second-last** (`receipt: true`): the whole story in one savable frame, then the follow slide.

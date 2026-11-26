@@ -31,7 +31,7 @@ Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (on
 | `statement` | `text`, `note`, `kicker` | one sentence that turns the story |
 | `photo` | `image` (repo path, ≥ 1000 px short side), `title`, `note`, `kicker`, `credit` | a real asset, duotone with a scrim |
 | `clip` | `src` (studio reel slug, repo .mp4, or a repo .png/.jpg still with `"frame": 0`), `from`, `to` (2–60 s), `y` (0 top … 1 bottom of a 9:16 source), `title`, optional `copy` [strings burnt into the shot, for the audit] | a video slide cut from a reel, cropped to 4:5, chrome burnt in |
-| `end` | `line`, `cta`, **`follow`** (a studio/follow/lines.json id) | last slide, always: **the solo follow slide** (editor 2026-11-25, studio/follow/README.md: one reason to follow Rupee Mechanics, no figures; the receipt is the slide before it). Brand only, no third-party marks. Gate "Follow slide". |
+| `end` | `line`, `cta`, **`follow`** (a studio/follow/lines.json id) | **posts before 2026-11-27 only** — from 2026-11-27 the follow call lives on slide 3 (§ Slide 3 below) and there is no separate end slide. Old rule: last slide, always: **the solo follow slide** (editor 2026-11-25, studio/follow/README.md: one reason to follow Rupee Mechanics, no figures; the receipt is the slide before it). Brand only, no third-party marks. Gate "Follow slide". |
 
 Every slide gets the top bar with the wordmark only and the footer (Swipe → on the cover). **Editor overrides (2026-11-25):** a post may carry `"editorOverrides": {"noMeme": "<editor quote>", "ctaOnLast": "<editor quote>", "sameFont": "<editor quote>"}` when the editor decides against a house default for that post (APL Apollo: "Remove the meme", "Have the last slide as Follow Rupee mechanics…"). The audit then wants 0 memes / the `cta` on the last slide, for that post only; the quote is the record.
 
@@ -136,10 +136,20 @@ From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `r
 - **One colour spike inside a dark run** (slide 12 saturated orange among near-black slides), then a quiet 90%-empty close: ask in one line, then a quote slide. Use the spike for the offer/turn, once.
 
 ## Audit (audit.txt)
-Slide count 3–10 · opens on a cover · closes on the end card · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
+Slide count 3–10 (≥ 5 from 2026-11-27) · opens on a cover · closes on the receipt (posts before 2026-11-27: on the end card) · follow on slide 3 · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
 one number, one place · source never shown · end card clean · photo resolution.
 
-## Slide 3 artwork (editor 2026-11-26)
+## Slide 3: the second signature + the follow call (editor 2026-11-26 / 27)
 
-Every new carousel has an original follow-on artwork on slide 3. It complements the cover and supplements the specific slide text; give both the art and the text enough open space to read comfortably.
+Editor 2026-11-27: "now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it".
+
+Every new carousel has **two signature artworks**: the cover (slide 1, `signature`) and **slide 3 (`signature-follow`)** — an original artwork made for this post by the poster-artist that complements the cover and sits **behind** the slide's own story text (slide 3 still carries its BODY/rehook copy). Give the text open space, a scrim or a plate (`textOn`) so it reads at full contrast (audit "Text contrast"); the art supports the words, never fights them. On the same slide: **"Follow Rupee Mechanics"** with the post's follow line (studio/follow/lines.json, `follow` id, rotation as before) and an **arrow pointing up toward the top-left**, where Instagram shows *Follow* next to the page name for people who don't follow us yet (`followArrow`: `up-left`, or `up` / `up-right` if the layout needs it). The arrow is part of the art (drawn, not an emoji), in the post's palette (colorist). No separate follow/end slide; the post closes CTA second-last, receipt last.
+
+```json
+{"type": "clip", "slot": "signature-follow", "component": "BODY 1", "src": "studio/posters/<slug>-s3/poster.png",
+ "art": "the bull's shadow stretched across the trading floor, behind the text", "textOn": "scrim",
+ "follow": "foresight-risk", "followArrow": "up-left",
+ "copy": ["<the slide's story lines>", "Spot the risk before the price does.", "Follow Rupee Mechanics"]}
+```
+Gate "Follow on slide 3" (engine/carousel.py `follow3_problems`): slot, follow line not resting, "Follow Rupee Mechanics", `followArrow`, `textOn`, `art`, not the receipt/meme/wild, no separate end slide, ≥ 5 slides. Posts made before 2026-11-27 are exempt (`FOLLOW3_GRANDFATHERED`).

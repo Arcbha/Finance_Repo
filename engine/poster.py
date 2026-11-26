@@ -233,7 +233,7 @@ def audit(slug, d, spec, m, png):
     else:
         cr_ok = not photos or (bool(spec.get("credits")) and (burnt or spec.get("creditIn") == "caption"))
         cr_seen = ("burnt in" if burnt else "in the caption") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
-    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <author> / <source>, <licence>"] and a data-t="credit" line (or creditIn: "caption")')
+    check("Credit", cr_ok, cr_seen, 'credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption")')
     heroes = [x for x in T if x["hero"]]
     check("One focal point", len(heroes) <= 1, f"{len(heroes)} data-hero" + (f" · {heroes[0]['text'][:24]}" if heroes else ""), "one data-hero at most")
 

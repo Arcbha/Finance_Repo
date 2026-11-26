@@ -70,6 +70,16 @@ jobs:
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config user.name  "rm-studio[bot]"
           git config user.email "rm-studio-bot@users.noreply.github.com"
+      - name: Reference videos (study runs)
+        if: steps.req.outputs.kind == 'study'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git lfs install --local >/dev/null
+          git remote add auth "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" 2>/dev/null || true
+          git lfs pull auth -I "references/inbox/*.mp4,references/inbox/*/*.mp4,references/cards/*/clip.mp4" || echo "::warning::lfs pull failed — the studier works from sheets"
+          git remote remove auth
+          pip install -q -r requirements.txt 2>/dev/null || true
       - name: Claude builds the post
         id: claude
         if: steps.req.outputs.slug != ''
