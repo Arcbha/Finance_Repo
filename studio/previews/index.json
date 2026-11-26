@@ -67,7 +67,7 @@
    "critic": "—",
    "mp4": "studio/previews/amd-google-epyc-rally-c.mp4",
    "poster": "studio/previews/amd-google-epyc-rally-c.jpg",
-   "mb": 1.0,
+   "mb": 1,
    "rendered": "2026-11-10T13:52:10Z"
   },
   {
@@ -110,7 +110,7 @@
    "theme": "noir",
    "captions": "play",
    "moves": 0,
-   "duration": 4.0,
+   "duration": 4,
    "timing": "estimate",
    "audit": "—",
    "critic": "—",
@@ -244,7 +244,7 @@
    "critic": "PASS",
    "mp4": "studio/previews/vodafone-idea-q2.mp4",
    "poster": "studio/previews/vodafone-idea-q2.jpg",
-   "mb": 3.0,
+   "mb": 3,
    "rendered": "2026-10-22T07:43:06Z"
   },
   {
@@ -361,57 +361,6 @@
   }
  ],
  "carousels": [
-  {
-   "slug": "news-20261126-1717",
-   "kind": "carousel",
-   "title": "25% or 17%?",
-   "theme": "noir",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/01.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/02.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/03.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/04.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/05.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/06.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/07.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/news-20261126-1717/08.jpg",
-     "full": "studio/carousels/news-20261126-1717/out/08.png"
-    }
-   ],
-   "caption": "Today's close, 26 November. The US proposed tariffs of up to 25% on Indian goods, or 17% with a trade deal. That is second-highest of 14 economies without a deal, and lower than Bangladesh, Vietnam and China with one.\n\nMedicines are exempt; towels, chemicals and cables are not. Six of the seven exposed stocks still closed higher, and Nifty Chemicals rose 0.86% against the Nifty 50's 0.25%.\n\nIndia and the US agreed an interim framework in February. Comments close 5 January, the hearing opens 25 January. Save this and check back then.\n\nFor education, not advice. Prices: NSE closes, checked on Yahoo Finance.\nOfficial White House portrait of President Donald J. Trump, January 2025, via Wikimedia Commons, public domain as U.S. federal government work.\nIndia silhouette adapted from geo-countries / Natural Earth: https://github.com/datasets/geo-countries",
-   "rendered": "2026-11-26T14:26:19Z"
-  },
   {
    "slug": "market-top5-nov26",
    "kind": "carousel",
