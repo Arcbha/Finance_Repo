@@ -4,16 +4,16 @@ where I can save an artwork to be used in, for example, tomorrow morning's post 
 run in the future").
 
 ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
-    python3 engine/schedule.py art add <file> [--use-on YYYY-MM-DD|next] [--slot premarket|any] [--for cover|wild|slide|any]
+    python3 engine/schedule.py art add <file> [--use-on YYYY-MM-DD|next] [--slot premarket|postmarket|any] [--for cover|wild|slide|any]
                                               [--title "…"] [--note "what to do with it"]
     python3 engine/schedule.py art list [--all]
-    python3 engine/schedule.py art pick <date> [--slot premarket]   → JSON: unused artwork meant for that run
+    python3 engine/schedule.py art pick <date> [--slot premarket|postmarket]   → JSON: unused artwork meant for that run
                                      (dated that day, or "next" for that slot — the next run takes it)
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
                                      poster-artist read editor art) and marks it used by <slug>
 
 SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/schedule/recurring.json
-    python3 engine/schedule.py add <carousel|poster|reel|premarket|custom> --at "YYYY-MM-DD HH:MM" [--tz Asia/Kolkata]
+    python3 engine/schedule.py add <carousel|poster|reel|premarket|postmarket|custom> --at "YYYY-MM-DD HH:MM" [--tz Asia/Kolkata]
                                    [--slug S] [--brief "…"] [--link URL]… [--art ID]…
     python3 engine/schedule.py list [--all]
     python3 engine/schedule.py due [--now ISO]     → "DUE <id> · <kind> · …" lines (one-off items and today's
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCH, ART = ROOT / "studio/schedule", ROOT / "studio/artwork"
 ITEMS, RUNS = SCH / "items", SCH / "runs"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ["carousel", "poster", "reel", "premarket", "custom"]
+KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "custom"]
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".heif", ".avif", ".tif", ".tiff", ".psd", ".mp4", ".m4v", ".mov", ".webm", ".pdf"}
 

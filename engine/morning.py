@@ -3,7 +3,9 @@
 "at 8 AM fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which
 are useful for a trader/investor").
 
-    python3 engine/morning.py gather [--date YYYY-MM-DD] [--top 15]
+    python3 engine/morning.py gather [--date YYYY-MM-DD] [--top 15] [--session pre|post]
+        --session post (editor 2026-11-26, the post-market post): news since that day's 09:15 open instead of the last
+        close → news/morning/<date>/post-candidates.json + .md
         reads every feed in studio/schedule/morning.json (Mint + ET section RSS — streamlined, editor 2026-11-26) for news since the last
         market close (15:30 IST of the previous trading day), clusters the same story across outlets, scores it and
         writes news/morning/<date>/candidates.json + candidates.md (the shortlist; the storyteller picks the final 4–5)
@@ -117,10 +119,11 @@ def score(g, cfg, now):
     return round(s, 1), why, newest
 
 
-def gather(day, top):
+def gather(day, top, session="pre"):
     cfg = json.loads(CFG.read_text())
     now = datetime.now(IST)
-    since = last_close(day)
+    since = last_close(day) if session == "pre" else datetime(day.year, day.month, day.day, 9, 15, tzinfo=IST)
+    pre = "" if session == "pre" else "post-"
     items, errors = [], []
     for f in cfg["feeds"]:
         try:
@@ -147,16 +150,16 @@ def gather(day, top):
     folder.mkdir(parents=True, exist_ok=True)
     data = {"date": day.isoformat(), "gathered": now.isoformat(timespec="minutes"), "since": since.isoformat(),
             "items_read": len(items), "fresh": len(uniq), "feed_errors": errors, "candidates": ranked[:top]}
-    (folder / "candidates.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
-    md = [f"# Pre-market candidates · {day.isoformat()} (gathered {now:%H:%M} IST, news since {since:%a %d %b %H:%M})",
+    (folder / f"{pre}candidates.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    md = [f"# {'Pre' if session == 'pre' else 'Post'}-market candidates · {day.isoformat()} (gathered {now:%H:%M} IST, news since {since:%a %d %b %H:%M})",
           f"{len(items)} items read, {len(uniq)} fresh, {len(ranked)} stories. Feed errors: {len(errors)}.", ""]
     for n, r in enumerate(ranked[:top], 1):
         md += [f"{n}. **{r['headline']}** — score {r['score']} ({', '.join(r['why'])})",
                f"   outlets: {', '.join(r['outlets'])}", *[f"   - {l}" for l in r["links"]], ""]
     if errors:
         md += ["## Feed errors", *[f"- {e}" for e in errors]]
-    (folder / "candidates.md").write_text("\n".join(md) + "\n")
-    print(f"✓ {len(items)} items · {len(uniq)} fresh since {since:%a %H:%M} · top {min(top, len(ranked))} → {folder.relative_to(ROOT)}/candidates.md")
+    (folder / f"{pre}candidates.md").write_text("\n".join(md) + "\n")
+    print(f"✓ {len(items)} items · {len(uniq)} fresh since {since:%a %H:%M} · top {min(top, len(ranked))} → {folder.relative_to(ROOT)}/{pre}candidates.md")
     for n, r in enumerate(ranked[:min(top, 8)], 1):
         print(f"  {n}. [{r['score']}] {r['headline'][:90]} ({len(r['outlets'])} outlets)")
     for e in errors:
@@ -166,7 +169,7 @@ def gather(day, top):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["gather"])
-    ap.add_argument("--date"); ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--date"); ap.add_argument("--top", type=int, default=15); ap.add_argument("--session", choices=["pre", "post"], default="pre")
     a = ap.parse_args()
     day = datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else datetime.now(IST).date()
-    gather(day, a.top)
+    gather(day, a.top, a.session)

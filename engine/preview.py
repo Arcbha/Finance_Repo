@@ -66,6 +66,7 @@ def make(slug, src=None):
     idx["reels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ {mp4.relative_to(ROOT)} · {entry['mb']} MB · {entry['theme']} · audit {audit} · critic {critic}")
+    sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
 
 
 if __name__ == "__main__":

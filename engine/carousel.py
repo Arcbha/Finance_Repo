@@ -1260,6 +1260,7 @@ def preview(slug, d, spec, files, ok):
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ preview → studio/previews/carousels/{slug}/ ({len(slides)} slides) + studio/previews/index.json")
+    sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
 
 
 # ---------------------------------------------------------------- main

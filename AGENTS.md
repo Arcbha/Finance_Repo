@@ -120,13 +120,14 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 
 ## Schedule · artwork shelf · pre-market post (editor, 2026-11-25)
 
-- Artwork saved for a later post (chat or RM Inbox → Artwork): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
+- Artwork saved for a later post (chat or RM Inbox → Saved Artwork): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|postmarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
-- Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox. Unattended runs land with `jobs.py merge` (automerge Action). Spec: `studio/schedule/README.md`. **Top 5 now** button (RM Inbox → Plan): `.github/workflows/market-now.yml` runs Claude Code headless (secret `ANTHROPIC_API_KEY` = the editor's Claude plan OAuth token, not a billed API key) → `news/morning/<date>/brief-<HHMM>.json`. **Build now** (RM Inbox → Add → News, optional note + cover art): `.github/workflows/build-now.yml` runs the whole /carousel · /poster · /reel-visual pipeline headless (`engine/build_now.py`; same plan token, Pro usage limits apply).
+- Post-market post (editor 2026-11-26): `/postmarket` at 17:45 IST on market days once switched on (RM Inbox → Pre & Post): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`. RM Inbox → Studio keeps the newest version per post (`engine/previews.py prune`, runs after every preview) and has Delete.
+- Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox. Unattended runs land with `jobs.py merge` (automerge Action). Spec: `studio/schedule/README.md`. **Top 5 now** button (RM Inbox → Pre & Post): `.github/workflows/market-now.yml` runs Claude Code headless (secret `ANTHROPIC_API_KEY` = the editor's Claude plan OAuth token, not a billed API key) → `news/morning/<date>/brief-<HHMM>.json`. **Build now** (RM Inbox → Newsroom → News, optional note + cover art: upload or saved artwork): `.github/workflows/build-now.yml` runs the whole /carousel · /poster · /reel-visual pipeline headless (`engine/build_now.py`; same plan token, Pro usage limits apply).
 
 ## Bookmarks (editor, 2026-11-26)
 
-- `bookmarks/` is the editor's private shelf (RM Inbox → Saved: paste a link or screenshots). Never read it, study it or learn from it unless the editor asks for a specific bookmark. References for the AI live in `references/` only.
+- `bookmarks/` is the editor's private shelf (RM Inbox → Saved Artwork → Bookmarks: paste a link or screenshots). Never read it, study it or learn from it unless the editor asks for a specific bookmark. References for the AI live in `references/` only.
 
 ## When something new goes wrong
 
