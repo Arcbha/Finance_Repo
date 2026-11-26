@@ -10,13 +10,16 @@
   {
    "stage": "render",
    "at": "2026-11-26T12:16:59Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-26T12:17:30Z"
   }
  ],
  "command": "/carousel news-20261126-1717",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "updated": "2026-11-26T12:16:59Z",
- "branch": "main",
- "next": "type ladder gate open"
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T12:17:30Z",
+ "branch": "main"
 }
