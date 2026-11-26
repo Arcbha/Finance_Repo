@@ -126,7 +126,7 @@ Run `npm run qa -- <slug>` if the QA pack is stale, then `npm run audit -- <slug
 
 ## Bookmarks (editor, 2026-11-26)
 
-- `bookmarks/` is the editor's private shelf (RM Inbox → Add → Bookmark). Never read it, study it or learn from it unless the editor asks for a specific bookmark. References for the AI live in `references/` only.
+- `bookmarks/` is the editor's private shelf (RM Inbox → Saved: paste a link or screenshots). Never read it, study it or learn from it unless the editor asks for a specific bookmark. References for the AI live in `references/` only.
 
 ## When something new goes wrong
 
