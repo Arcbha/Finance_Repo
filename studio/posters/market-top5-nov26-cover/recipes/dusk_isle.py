@@ -15,7 +15,7 @@ params
   island     {"cx", "deck_y", "rx", "ry", "rim", "dome_rx", "dome_ry"}
   ballast    [{"kind": "stamp|drop|ingots|tag", "at": [x, y] (object centre), "s" (scale about the centre), "anchor": [x, y] (rope start on the rock; omit = drifting), tag: "rot", "string"}]
   grain      neutral noise amplitude in 8-bit levels (3)
-  ceiling    {"y0", "y1", "alpha", "glints": [x…], "gap_x"} a glass slab across the frame + the gap bracket to the mast tip
+  ceiling    {"y0", "y1", "alpha", "glints": [x…], "gap_x" (bracket x offset from the mast)} a glass slab across the frame + the gap bracket to the mast tip
   island.mast {"top", "flag_w", "flag_h"}: a mast through the dome apex with a pennant (the hero's flag)
   hide_hero  true = draw the world without the island group (to measure the hero share by difference)
 """
@@ -183,16 +183,16 @@ def build(p, ctx):
 
         r2 = np.random.default_rng(int(p.get("seed", 1)) + 7)
 
-        def block(x, w, base, h, face, side, lit=0.55, spire=False):
+        def block(x, w, base, h, face, side, lit=0.55, spire=False, sign=0):
             d.polygon(P([(x + w, base), (x + w + w * 0.28, base - 8), (x + w + w * 0.28, base - h - 8), (x + w, base - h)]), fill=pal[side])
             d.rectangle(box(x, base - h, x + w, base), fill=pal[face])
             d.polygon(P([(x, base - h), (x + w, base - h), (x + w + w * 0.28, base - h - 8), (x + w * 0.28, base - h - 8)]), fill=pal["cloud_shadow0"])
             cols = max(1, int((w - 6) // 9))
             for row in range(int((h - 12) // 13)):
                 for c in range(cols):
-                    if r2.random() < lit:
-                        wx = x + 5 + c * 9
-                        wy = base - h + 9 + row * 13
+                    wx = x + 5 + c * 9
+                    wy = base - h + 9 + row * 13
+                    if r2.random() < lit and wy > base - h + sign:
                         d.rectangle(box(wx, wy, wx + 4, wy + 6.5), fill=pal["window"])
             if spire:
                 d.line(P([(x + w / 2, base - h), (x + w / 2, base - h - spire)]), fill=pal["rim"], width=int(2.2 * K))
@@ -205,7 +205,7 @@ def build(p, ctx):
                 bx_, bw, frac, face, side = blk[:5]
                 h = max(18, hmax(bx_ + bw / 2, base) * frac)
                 block(bx_, bw, base, h, face, side, lit=blk[5] if len(blk) > 5 else row.get("lit", 0.55),
-                      spire=row.get("spire", {}).get(str(bx_), False))
+                      spire=row.get("spire", {}).get(str(bx_), False), sign=blk[6] if len(blk) > 6 else 0)
                 anchors.setdefault("blocks", []).append([bx_, round(base - h, 1), bw, round(base, 1)])
         # gardens + trees (mint, tiny)
         for gx, gy, gw, gh in isl.get("gardens", []):
@@ -232,7 +232,8 @@ def build(p, ctx):
         if isl.get("mast"):                                # the island's flag: a mast through the dome apex, pennant at its tip
             ms = isl["mast"]
             ax, ay = icx, dy - dry
-            d.line(P([(ax, ay + 30), (ax, ms["top"] + 4)]), fill=pal["glass"], width=int(3.4 * K))
+            y_base = min((b[1] for b in anchors.get("blocks", [])), default=ay + 30)    # the mast stands on the tallest tower
+            d.line(P([(ax, y_base), (ax, ms["top"] + 4)]), fill=pal["glass"], width=int(3.4 * K))
             d.ellipse(box(ax - 9, ay - 4, ax + 9, ay + 4), fill=pal["rim"])
             d.ellipse(box(ax - 4, ms["top"], ax + 4, ms["top"] + 8), fill=pal["glass"])
             fw, fh = ms.get("flag_w", 56), ms.get("flag_h", 30)
@@ -311,6 +312,7 @@ def build(p, ctx):
     if not p.get("hide_hero"):
         hero()
 
+    T[:] = [0.0, 0.0, 1.0]
     if p.get("ceiling"):                                 # a glass ceiling across the frame (the level the hero can't pass)
         c = p["ceiling"]
         d.rectangle(box(-4, c["y0"], ctx.W / ctx.scale + 4, c["y1"]), fill=A("glass", c.get("alpha", 0.16)))
@@ -320,9 +322,10 @@ def build(p, ctx):
             d.line(P([(gx, c["y1"] - 2), (gx + 10, c["y0"] + 2)]), fill=A("glass", 0.45), width=int(2 * K))
             d.line(P([(gx + 8, c["y1"] - 2), (gx + 14, c["y0"] + 5)]), fill=A("glass", 0.3), width=int(1.4 * K))
         if c.get("gap_x") and anchors.get("mast"):        # gap bracket between the flag tip and the ceiling
-            gx, top = c["gap_x"], anchors["mast"][1]
-            d.line(P([(gx, c["y1"] + 3), (gx, top + 2)]), fill=pal["rope"], width=int(1.8 * K))
-            d.line(P([(gx - 6, top + 2), (gx + 6, top + 2)]), fill=pal["rope"], width=int(1.8 * K))
+            gx, top = anchors["mast"][0] + c["gap_x"], anchors["mast"][1]
+            d.line(P([(gx, c["y1"] + 2), (gx, top + 4)]), fill=pal["rim"], width=int(2 * K))
+            d.line(P([(gx - 6, c["y1"] + 2), (gx + 6, c["y1"] + 2)]), fill=pal["rim"], width=int(2 * K))
+            d.line(P([(gx - 6, top + 4), (gx + 6, top + 4)]), fill=pal["rim"], width=int(2 * K))
         anchors["ceiling"] = [c["y0"], c["y1"]]
     T[:] = [0.0, 0.0, 1.0]
 

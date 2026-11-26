@@ -1,5 +1,5 @@
 {
- "title": "Five things could stop the Nifty before its record.",
+ "title": "26,000 stopped the Nifty again, 25 points short.",
  "story": "market-top5-nov26",
  "mode": "learn",
  "for": "carousel-cover",
@@ -15,9 +15,20 @@
  ],
  "concepts": [
   {
+   "id": "V2",
+   "name": "Glass ceiling at 26,000 (closing wrap)",
+   "chosen": true,
+   "lead": "dusk-isle (+ ceiling, mast, gap bracket)",
+   "ground": "the same dusk sky; a thin cream glass slab right under the title, across the whole frame",
+   "display": "Switzer 300, 124 px, three lines",
+   "focal": "the Nifty island-city rising, its IT tower lit to the top, the flag on its mast stopped a hair under the glass ceiling marked 26,000",
+   "newMove": "glass-ceiling-stop (a translucent ceiling marked with the level; the hero's flag tip stops just under it, with a gap bracket)",
+   "why": "The close settled the morning's question: the Nifty climbed to 25,975 and 26,000 turned it back for a second day. The ceiling is the level, the flag tip is the day's high, the bracket is the 25 points. The IT tower carries the city up (IT +3.66%), the SOLD/SALE tags drift off (Schaeffler's parent sold; LG's can sell until 31 Dec), the oil drop carries an up-arrow (oil kept climbing), the gold and silver bars bounce."
+  },
+  {
    "id": "A",
    "name": "Ballast island",
-   "chosen": true,
+   "chosen": false,
    "lead": "dusk-isle (new recipe: flat-vector dusk world, banded sky, sun halo, layered lit clouds, one island-city under a glass dome, tethered ballast)",
    "ground": "a dusk sky that keeps sinking into night: deep indigo-violet behind the title, warming to a low sun glow behind the island, a lit cloud sea, dark front clouds at the foot",
    "display": "Switzer 300 (clean neo-grotesque, light, sentence case, no tracking), as the previous cover",
@@ -50,14 +61,15 @@
  ],
  "moves": [
   "flat-vector-dusk-world",
-  "tethered-ballast",
-  "flag-on-the-headline-word",
-  "glass-dome-city",
-  "banded-dusk-sky",
+  "glass-ceiling-stop",
+  "flag-tip-under-the-line",
+  "gap-bracket",
+  "lit-it-tower",
   "drifting-sale-tags",
+  "banded-dusk-sky",
   "light-sentence-title-in-sky"
  ],
- "newMove": "tethered-ballast",
+ "newMove": "glass-ceiling-stop",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
   "display": "Switzer 300",
@@ -130,7 +142,7 @@
    "sun": {
     "c": [
      540,
-     1088
+     1140
     ],
     "r": 200,
     "halo": [
@@ -202,60 +214,60 @@
    },
    "island": {
     "cx": 540,
-    "deck_y": 960,
+    "deck_y": 1010,
     "rx": 545,
     "ry": 70,
     "rim": 40,
-    "dome_rx": 505,
-    "dome_ry": 380,
+    "dome_rx": 525,
+    "dome_ry": 354,
     "tip": [
      561.8,
-     1335
+     1420
     ],
     "rock": [
      [
       53.2,
-      1066.1
+      1122.8
      ],
      [
       158.5,
-      1128.3
+      1191.5
      ],
      [
       231.1,
-      1187.8
+      1257.3
      ],
      [
       358.4,
-      1233.1
+      1307.4
      ],
      [
       467.4,
-      1281.2
+      1360.5
      ],
      [
       561.8,
-      1335.0
+      1420.0
      ],
      [
       630.9,
-      1284.1
+      1363.7
      ],
      [
       758.0,
-      1238.8
+      1313.7
      ],
      [
       867.0,
-      1185.0
+      1254.2
      ],
      [
       976.0,
-      1119.9
+      1182.2
      ],
      [
       1039.6,
-      1063.3
+      1119.7
      ]
     ],
     "facets": [
@@ -264,27 +276,27 @@
       "pts": [
        [
         2.2,
-        1016.4
+        1067.8
        ],
        [
         231.1,
-        995.3
+        1044.5
        ],
        [
         358.4,
-        1233.1
+        1307.4
        ],
        [
         231.1,
-        1187.8
+        1257.3
        ],
        [
         158.5,
-        1128.3
+        1191.5
        ],
        [
         53.2,
-        1066.1
+        1122.8
        ]
       ]
      },
@@ -293,19 +305,19 @@
       "pts": [
        [
         467.4,
-        995.3
+        1044.5
        ],
        [
         649.0,
-        995.3
+        1044.5
        ],
        [
         561.8,
-        1335.0
+        1420.0
        ],
        [
         467.4,
-        1281.2
+        1360.5
        ]
       ]
      },
@@ -314,23 +326,23 @@
       "pts": [
        [
         830.6,
-        995.3
+        1044.5
        ],
        [
         1077.8,
-        1016.4
+        1067.8
        ],
        [
         1039.6,
-        1063.3
+        1119.7
        ],
        [
         976.0,
-        1119.9
+        1182.2
        ],
        [
         867.0,
-        1185.0
+        1254.2
        ]
       ]
      },
@@ -339,97 +351,96 @@
       "pts": [
        [
         649.0,
-        995.3
+        1044.5
        ],
        [
         830.6,
-        995.3
+        1044.5
        ],
        [
         758.0,
-        1238.8
+        1313.7
        ],
        [
         630.9,
-        1284.1
+        1363.7
        ]
       ]
      }
     ],
     "city": [
      {
-      "base": 933.8,
+      "base": 983.8,
       "lit": 0.45,
-      "spire": {
-       "531": 38
-      },
       "blocks": [
        [
-        136,
-        56,
+        120,
+        58,
         0.55,
         "plate",
         "island1"
        ],
        [
-        209,
-        65,
+        196,
+        68,
         0.7,
         "island0",
         "island1"
        ],
        [
-        295,
-        59,
+        285,
+        61,
         0.8,
         "plate",
         "island1"
        ],
        [
-        372,
-        72,
+        365,
+        75,
         0.9,
         "island0",
         "island1"
        ],
        [
-        468,
-        49,
+        465,
+        51,
         0.95,
         "plate",
         "island1"
        ],
        [
-        531,
-        65,
+        506,
+        68,
         1.0,
         "island0",
-        "island1"
+        "island1",
+        0.97,
+        46
        ],
        [
-        620,
-        56,
+        623,
+        58,
         0.9,
         "plate",
         "island1"
        ],
        [
-        694,
-        72,
+        700,
+        75,
         0.8,
         "island0",
         "island1"
        ],
        [
-        787,
-        59,
+        797,
+        61,
         0.7,
         "plate",
         "island1"
        ],
        [
-        863,
-        65,
+        876,
+        68,
         0.55,
         "island0",
         "island1"
@@ -437,54 +448,54 @@
       ]
      },
      {
-      "base": 996.5,
+      "base": 1046.5,
       "lit": 0.6,
       "blocks": [
        [
-        176,
-        75,
+        162,
+        78,
         0.35,
         "sky1",
         "island0"
        ],
        [
-        285,
-        65,
+        275,
+        68,
         0.45,
         "cloud_shadow0",
         "island0"
        ],
        [
-        387,
+        381,
+        88,
+        0.5,
+        "sky1",
+        "island0"
+       ],
+       [
+        507,
+        61,
+        0.62,
+        "cloud_shadow0",
+        "island0"
+       ],
+       [
+        596,
         85,
         0.5,
         "sky1",
         "island0"
        ],
        [
-        508,
-        59,
-        0.62,
-        "cloud_shadow0",
-        "island0"
-       ],
-       [
-        594,
-        82,
-        0.5,
-        "sky1",
-        "island0"
-       ],
-       [
-        713,
-        69,
+        720,
+        72,
         0.42,
         "cloud_shadow0",
         "island0"
        ],
        [
-        812,
-        79,
+        823,
+        82,
         0.33,
         "sky1",
         "island0"
@@ -494,200 +505,229 @@
     ],
     "gardens": [
      [
-      231.1,
-      1015.4,
+      218.9,
+      1065.4,
       32.7,
       7.0
      ],
      [
-      467.4,
-      1021.2,
+      464.5,
+      1071.2,
       25.5,
       5.6
      ],
      [
-      730.8,
-      1018.3,
+      738.4,
+      1068.3,
       36.4,
       7.0
      ],
      [
-      912.4,
-      1006.7,
+      927.1,
+      1056.7,
       25.5,
       5.6
      ]
     ],
     "trees": [
      [
-      203.9,
-      1011.0,
+      190.6,
+      1061.0,
       10.5
      ],
      [
-      336.6,
-      1019.8,
+      328.5,
+      1069.8,
       9.0
      ],
      [
-      440.1,
-      1022.7,
+      436.1,
+      1072.7,
       10.5
      ],
      [
-      670.8,
-      1021.2,
+      676.0,
+      1071.2,
       9.0
      ],
      [
-      776.1,
-      1018.3,
+      785.5,
+      1068.3,
       10.5
      ],
      [
-      939.6,
-      1003.8,
+      955.4,
+      1053.8,
       9.0
      ]
-    ]
+    ],
+    "mast": {
+     "top": 624,
+     "flag_w": 56,
+     "flag_h": 30
+    }
    },
    "ballast": [
     {
-     "kind": "stamp",
-     "at": [
-      110,
-      1170
-     ],
-     "h": 40,
-     "anchor": [
-      110,
-      1097
-     ],
-     "s": 1.3
-    },
-    {
      "kind": "drop",
      "at": [
-      258,
-      1222
+      128,
+      1196
      ],
      "r": 30,
-     "flare": 30,
+     "flare": 0,
+     "arrow": true,
+     "s": 1.3,
+     "h": 40,
      "anchor": [
-      214,
-      1170
+      128,
+      1110
      ],
      "tie": [
-      240,
-      1208
-     ],
-     "s": 1.3
+      128,
+      1145
+     ]
     },
     {
      "kind": "ingots",
      "at": [
-      940,
-      1205
+      962,
+      1182
      ],
      "h": 40,
+     "s": 1.25,
      "anchor": [
-      940,
-      1142
+      962,
+      1108
      ],
      "silver": [
-      972,
-      1250
+      976,
+      1228
      ],
-     "s": 1.3
+     "bounce": true
     },
     {
      "kind": "tag",
      "at": [
-      975,
-      640
+      980,
+      722
      ],
      "w": 58,
      "h": 84,
      "rot": 18,
+     "s": 1.25,
      "string": [
       [
-       960,
-       606
+       965,
+       688
       ],
       [
-       944,
-       622
+       949,
+       704
       ],
       [
-       936,
-       646
+       941,
+       728
       ]
-     ],
-     "s": 1.25
+     ]
     },
     {
      "kind": "tag",
      "at": [
-      1032,
-      585
+      1036,
+      660
      ],
      "w": 44,
      "h": 64,
      "rot": -16,
+     "s": 1.1,
      "string": [
       [
-       1026,
-       566
-      ],
-      [
-       1016,
-       582
+       1030,
+       641
       ],
       [
        1020,
-       600
+       657
+      ],
+      [
+       1024,
+       675
       ]
-     ],
-     "s": 1.1
+     ]
     }
-   ]
+   ],
+   "ceiling": {
+    "y0": 586,
+    "y1": 604,
+    "alpha": 0.2,
+    "glints": [
+     150,
+     330,
+     770,
+     905
+    ],
+    "gap_x": -16
+   }
   }
  ],
  "html": "poster.html",
  "facts": [
   {
-   "text": "Nifty 2.1% below its record high (record 26,373.2 intraday, 5 Jan 2026; close 25,819.25 on Wed 25 Nov 2026)",
-   "cite": "NSE ind_close_all_05012026.csv + 25112026.csv; Mint 'Nifty recovers Monday's losses…' 25 Nov (notes.md N1, N3)"
+   "text": "Nifty high 25,974.95 on Thu 26 Nov 2026: 25.05 points under 26,000 (Wednesday's high 25,951.65, 48 points short: 'again')",
+   "cite": "NSE MA261126.csv (high/low) + Mint Nifty 50 index page (high 25974.95); Wed: NSE ind_close_all_25112026 + Mint (notes.md K2, v1 N2)"
   },
   {
-   "text": "US proposed tariff up to 25% on Indian goods (17% with a deal), 25 Nov 2026",
-   "cite": "Mint 'US proposes extra tariffs of up to 25%…' 25 Nov + ET 'US to cap India tariff at 17%…' 26 Nov (notes.md T1)"
+   "text": "Nifty close 25,884.50, +0.25%",
+   "cite": "NSE MA261126.csv + Mint and ET Nifty 50 index pages (notes.md K1)"
   },
   {
-   "text": "Brent back near $95 a barrel by 8 am IST Thu 26 Nov 2026",
-   "cite": "ET 'Oil Price Today (November 26)…' ($94.66) + Mint/Reuters 'Indian shares set to extend gains…' ($94.7) (notes.md C2)"
+   "text": "Nifty IT +3.66%, closed at its high",
+   "cite": "NSE MA261126.csv + ET Nifty IT index page (notes.md I1)"
   },
   {
-   "text": "Thursday, 26 November 2026 (post date)",
-   "cite": "calendar"
+   "text": "Schaeffler parent sold in block deals; LG Electronics India −3.32%; oil kept climbing; gold and silver bounced",
+   "cite": "notes.md B8 (NSE trade record + company filing), B6 (NSE + ET), oil/metals summary (words only, no figures on the cover)"
+  },
+  {
+   "text": "Thursday, 26 November 2026 · close",
+   "cite": "calendar; market close 3:30 pm IST"
   }
  ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "Five things could stop the Nifty before its record.",
-  "tension": "stop",
-  "focal": "one floating island-city (the Nifty), lit windows under a wide glass dome that fills the lower 60 % of the frame, just below a gold flag planted on the word 'record.'",
-  "oneThing": "The Nifty is close to its record, and five things today could hold it back.",
-  "gap": "Which of the five pulls hardest, and does the Nifty get to its record?",
-  "typePx": 122,
-  "contrast": 8.85,
+  "claim": "26,000 stopped the Nifty again, 25 points short.",
+  "tension": "stopped",
+  "focal": "the Nifty island-city rising, its lit IT tower and flag mast stopped just under a glass ceiling marked 26,000",
+  "oneThing": "The Nifty hit the 26,000 wall for a second day and closed just under it.",
+  "gap": "What stopped it, what carried it, and does Friday break the wall?",
+  "typePx": 124,
+  "contrast": 9.05,
   "score": 5,
-  "style": "flat-vector dusk illustration (editor's visual language, learn mode): one floating island-city over a lit cloud sea, light sentence-case Switzer title in the violet sky",
+  "style": "flat-vector dusk illustration (editor's visual language, learn mode): the island-city under a glass ceiling, light sentence-case Switzer title on the violet sky",
   "anchor": "",
-  "heroShare": 40,
-  "heroShareMethod": "measured by difference, measure_hero.py: the world layer built twice from poster.json (as rendered vs hide_hero: no island, city, dome, rock, ropes or ballast); every device pixel that changes by more than 6 levels belongs to the hero group (build/hero-mask.png). Hero group 40.2 % of the frame (island + dome + rock + ropes + the five objects); island alone 38.2 %. Re-measured 2026-11-26 after the 1.8x island rebuild",
-  "contrastMethod": "cream title #FFF3E4 against the 99th-percentile luminance of build/world.png inside the title box: worst 8.85, median 11.18; kicker (28 px) 12.25 (measure_hero.py)",
-  "objects": "slide order: (1) the island near the record flag, (2) the rubber stamp printed 25% (US tariff), (3) the oil drop with a flare printed $95, (4) a gold bar with a smaller silver bar, (5) two SALE tags drifting off the island (parents selling stakes)"
+  "heroShare": 39.5,
+  "story": {
+   "news": "The Nifty climbed to 25,975 on Thursday, 25 points under 26,000, was turned back there for a second day and closed at 25,884.50 (+0.25%); IT carried the gain, Schaeffler's parent sold, LG fell, oil kept climbing, gold and silver bounced",
+   "shows": "a floating island-city (the Nifty) rising in a dusk sky, its fully lit IT tower and flag mast stopped a hair under a glass ceiling marked 26,000, a small bracket marking the gap; SOLD and SALE tags drift off its flank, an oil drop with an up-arrow and a bouncing gold and silver bar hang beneath",
+   "mode": "mix",
+   "why": "the ceiling is the 26,000 level itself (literal, labelled) and the island is the index (metaphor): the flag tip stopping under the glass is today's high falling 25 points short; the lit tower, the tags, the oil drop and the bars are today's five forces as small objects, so the picture could not front another day's post"
+  },
+  "inspiration": [
+   {
+    "ref": "studio/editor-assets/market-top5-nov26/cover-inspiration.png",
+    "took": "flat-vector floating island-city under a glass dome, sunset sky bands, a small kicker over one big light title, generous sky",
+    "ours": "one island (the Nifty) stopped under a glass ceiling at 26,000, with today's forces as objects; our words and data"
+   },
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "Synthwave / Vector-Minimalism grammar: one disc of light behind one silhouette, empty sky around the type",
+    "ours": "the sun halo behind the island so the rock reads as a silhouette"
+   }
+  ],
+  "heroShareMethod": "measured by difference, measure_hero.py: the world layer built twice from poster.json (as rendered vs hide_hero: no island, city, dome, mast, rock, ropes or objects; the glass ceiling stays in both); every device pixel that changes by more than 6 levels is hero (build/hero-mask.png). Hero group 39.5 % (island + dome + mast + flag + rock + ropes + oil drop + gold/silver bars + 2 tags); island alone 38.1 %. Measured 2026-11-26 on cover v2",
+  "contrastMethod": "cream title #FFF3E4 against the 99th-percentile luminance of build/world.png inside the title box: worst 9.05, median 11.40; kicker (28 px) 12.25 (measure_hero.py)",
+  "kickerNote": "kicker '26 November · close' (the brief's 'Thursday, 26 November · close' + the 8-word claim counts 13 words in the poster audit, which splits 26,000 in two)"
  }
 }

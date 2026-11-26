@@ -1,10 +1,10 @@
-FAIL — 1 gate(s)
-carousel market-top5-nov26 · 9 slides · theme noir · 2026-11-26 12:14 UTC
+PASS
+carousel market-top5-nov26 · 9 slides · theme noir · 2026-11-26 12:18 UTC
 ✓ Slide count · 9 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
 ✓ Cover headline · 8 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:12/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:22/38 8:0/60 9:0/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:11/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:22/38 8:0/60 9:0/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -25,9 +25,9 @@ carousel market-top5-nov26 · 9 slides · theme noir · 2026-11-26 12:14 UTC
 ✓ Shareable · every video slide has audio · 7 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · market-top5-nov26-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 · flat-vector dusk illustration (editor's visual language, learn mode): one floating island-city over a lit cloud sea, light sentence-case Switzer title in the violet sky · focal: one floating island-city (the Nifty), lit windows under a wide glass dome that fills the lower 60 % of the frame, just below a gold flag planted on the word 'record.' · tension: stop · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✗ Cover drives the story · coverTest.story.news missing (the news in one line); coverTest.story.shows missing (what the picture shows); coverTest.story.why missing (how the picture tells this news); coverTest.story.mode '' (literal | metaphor | mix) · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 12 words · 1 groups · hero 40 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover test · 5/5 · flat-vector dusk illustration (editor's visual language, learn mode): the island-city under a glass ceiling, light sentence-case Switzer title on the violet sky · focal: the Nifty island-city rising, its lit IT tower and flag mast stopped just under a glass ceiling marked 26,000 · tension: stopped · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · mix · shows: a floating island-city (the Nifty) rising in a dusk sky, its fully lit IT tower and flag mast stopped a hair under a glass ceiling marked 26,000, a small bracket marking the gap; SOLD and SALE tags drift off its flank, an oil drop with an up-arrow and a bouncing gold and silver bar hang beneath · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 12 words · 1 groups · hero 39.5 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Follow slide · solo follow slide · line `big-calm` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · explainer · proof · wild · data · meme · data · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)

@@ -111,7 +111,7 @@
  },
  "market-top5-nov26-cover": {
   "date": "2026-11-26",
-  "title": "Five things could stop the Nifty before its record.",
+  "title": "26,000 stopped the Nifty again, 25 points short.",
   "mode": "learn",
   "for": "carousel-cover",
   "carousel": "market-top5-nov26",
@@ -122,14 +122,15 @@
   ],
   "moves": [
    "flat-vector-dusk-world",
-   "tethered-ballast",
-   "flag-on-the-headline-word",
-   "glass-dome-city",
-   "banded-dusk-sky",
+   "glass-ceiling-stop",
+   "flag-tip-under-the-line",
+   "gap-bracket",
+   "lit-it-tower",
    "drifting-sale-tags",
+   "banded-dusk-sky",
    "light-sentence-title-in-sky"
   ],
-  "newMove": "tethered-ballast",
+  "newMove": "glass-ceiling-stop",
   "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
   "fonts": {
    "display": "Switzer 300",

@@ -1,3 +1,36 @@
+# v2: closing wrap (26 Nov, after the 3:30 pm close)
+The morning cover (v1) is saved in `morning-v1/` (poster.jpg, poster.json, v1.html, recipes, notes.md, audit).
+
+- Brief: "Finalise the story we made today with closing prices and data." Claim (verbatim, 8 words): "26,000 stopped the Nifty again, 25 points short."
+- Kicker: "26 November · close" (28 px). The brief's "Thursday, 26 November · close" plus the claim counts 13 words in the poster audit, because its counter splits 26,000 into two words. Dropping "Thursday" keeps the budget at 12 without weakening the gate.
+- Facts (two sources each, studio/carousels/market-top5-nov26/notes.md):
+
+| Fact | Source A | Source B |
+|---|---|---|
+| high 25,974.95, 25.05 points under 26,000 (K2); Wednesday's high 25,951.65, 48 points short, hence "again" | NSE MA261126.csv | Mint index page |
+| IT +3.66%, closed at its high (I1) | NSE | ET |
+| Schaeffler's parent sold (B8) | NSE trade record | company filing |
+| LG −3.32% (B6) | NSE | ET |
+| oil climbing, metals bounce | words only, no figures | |
+
+- Picture (mix):
+  - the island is the Nifty;
+  - a thin glass ceiling across the frame, marked 26,000, sits right under the title;
+  - the flag's mast rises from the fully lit IT tower through the dome apex, and its tip stops just under the glass;
+  - an I-beam bracket marked "25 pts" shows the gap;
+  - SOLD and SALE tags drift off the dome;
+  - an oil drop with an up-arrow and bouncing gold and silver bars hang below.
+- New move: `glass-ceiling-stop`. Also new: `flag-tip-under-the-line` and `gap-bracket` (the v2 equivalent of v1's flag on the word).
+- Measured: hero group 39.5 %, island alone 38.1 % (measure_hero.py, by difference). Title contrast 9.05 worst / 11.40 median; kicker 12.25. Gold family 1.9 %.
+- Loops (v2):
+  1. First build: the gap bracket was a stray tick far from its label. The mast now stands on the IT tower, the bracket is an I-beam beside the mast and the 26,000 label sits at the ceiling's left.
+  2. The ceiling and bracket were drawn under the last tag's scale transform, which shifted them about 50 px. The transform now resets first.
+- Audits: the poster audit passes, including "Cover story". `engine/carousel.py market-top5-nov26 --audit` shows 0 ✗.
+- Registry: the entry for this slug now carries v2's moves; v1's `tethered-ballast` lives on in morning-v1/poster.json.
+- Lessons:
+  - A level is a place: draw the price level as a glass slab across the frame, and stop the hero's tip under it with a labelled gap bracket. The headline's number and the picture then say the same thing.
+  - Reset any per-object transform before drawing scene-wide elements in a recipe; a leftover scale shifts them silently.
+
 # market-top5-nov26-cover: notes (poster-artist, 26 Nov 2026)
 
 ## Brief

@@ -40,14 +40,18 @@
   {
    "stage": "v2-slides",
    "at": "2026-11-26T12:13:40Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-26T12:18:51Z",
+   "note": "v2 closing wrap, 9 slides, audit PASS"
   }
  ],
  "command": "/carousel market-top5-nov26 (v2: closing prices)",
  "pipeline": "carousel",
- "status": "open",
- "stage": "v2-slides",
- "updated": "2026-11-26T12:14:36Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T12:18:51Z",
  "branch": "claude/sweet-meitner-t8j9be",
- "heartbeat": "2026-11-26T12:14:36Z",
- "next": "cover v2 (poster-artist) → engine/carousel.py render + audit → merge → show"
+ "heartbeat": "2026-11-26T12:14:36Z"
 }
