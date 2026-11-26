@@ -1,0 +1,39 @@
+{
+ "id": "market-top5-nov26",
+ "started": "2026-11-26T07:02:39Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-26T07:02:39Z",
+   "note": "/carousel market-top5-nov26"
+  },
+  {
+   "stage": "color",
+   "at": "2026-11-26T07:05:17Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-26T07:12:52Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-26T07:20:15Z"
+  },
+  {
+   "stage": "fixes",
+   "at": "2026-11-26T07:31:46Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-26T07:38:20Z",
+   "note": "9 slides, audit PASS, preview in RM Inbox"
+  }
+ ],
+ "command": "/carousel market-top5-nov26",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T07:38:20Z",
+ "branch": "claude/sweet-meitner-t8j9be",
+ "heartbeat": "2026-11-26T07:20:38Z"
+}

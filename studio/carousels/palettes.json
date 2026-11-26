@@ -150,5 +150,55 @@
    "ground": "#D9EFE3",
    "accent": "#00A86B"
   }
+ ],
+ "market-top5-nov26": [
+  {
+   "slide": 1,
+   "look": "dusk-isle",
+   "ground": "#5B2D7E",
+   "accent": "#FFC46B"
+  },
+  {
+   "slide": 2,
+   "look": "dusk-altimeter",
+   "ground": "#1B1233",
+   "accent": "#FFC46B"
+  },
+  {
+   "slide": 3,
+   "look": "dusk-rate-bars",
+   "ground": "#E4DAF4",
+   "accent": "#5B2D7E"
+  },
+  {
+   "slide": 4,
+   "look": "cloud-isle-oil-rig",
+   "ground": "#3A2563",
+   "accent": "#FFD48A"
+  },
+  {
+   "slide": 5,
+   "look": "dusk-bullion-arcs",
+   "ground": "#0A3B4C",
+   "accent": "#FFD48A"
+  },
+  {
+   "slide": 6,
+   "look": "dusk-stake-cards",
+   "ground": "#F4C6C0",
+   "accent": "#7A2459"
+  },
+  {
+   "slide": 8,
+   "look": "dusk-ticket-islands",
+   "ground": "#241547",
+   "accent": "#FFC46B"
+  },
+  {
+   "slide": 9,
+   "look": "dusk-sunrise-follow",
+   "ground": "#FFA46B",
+   "accent": "#5B2D7E"
+  }
  ]
 }
