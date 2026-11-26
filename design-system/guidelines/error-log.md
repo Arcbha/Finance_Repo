@@ -740,3 +740,11 @@ the palette-history rule failed the reference's own palette. Editor: "Use beige 
 **Rule:** an engine-drawn slide takes the post's ground + ink through `chromeColors` {ground, ink} (approved hexes only); the editor's
 choice of ink over a house gate is recorded verbatim in `editorOverrides` (`coverInk`, `replicate`) and the audit reports the measured
 value instead of failing. Check: engine/carousel.py + engine/poster.py (coverInk, replicate, chromeColors.ground/ink).
+
+## E-052 · 2026-11-26 · Faux-condensed headline and four type families on a cover
+**Symptom:** the news-20261126-1717 cover squeezed Anton to 69 % width with scaleX to mimic the reference's extra-condensed gothic and
+mixed Anton, Inter, Instrument Serif and Mukta. Editor: "a cheap copy", "do font style audit as well".
+**Cause:** no gate looked at how type was set, only at its size and case.
+**Rule:** never squeeze type; use a true condensed cut (Archivo at font-stretch 62 %, wght 800–900, has ₹; League Gothic, Antonio and
+Sofia Sans Extra Condensed added to the roster for gothic poster work). Two families (headline + Satoshi) plus the Devanagari pairing.
+Check: engine/poster.py "Type style" (measures each text's families and any ancestor scaleX ≠ scaleY).

@@ -126,7 +126,11 @@ MEASURE_JS = """() => {
     const cite = e.closest('[data-cite]');
     out.push({ role: e.getAttribute('data-t') || 'copy', text: e.innerText.replace(/\\s+/g, ' ').trim(), px: parseFloat(c.fontSize),
                l: r.left, r: r.right, t: r.top, b: r.bottom, cite: cite ? cite.getAttribute('data-cite') : '',
-               bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero') });
+               bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero'),
+               fams: [...new Set([e, ...e.querySelectorAll('*')].filter(k => k.textContent.trim()).map(k => getComputedStyle(k).fontFamily.split(',')[0].replace(/["']/g, '').trim()))],
+               squeeze: (() => { let k = e, sx = 1, sy = 1; while (k && k !== document.body) { const t = getComputedStyle(k).transform;
+                 if (t && t !== 'none') { const m = new DOMMatrixReadOnly(t); sx *= Math.hypot(m.a, m.b); sy *= Math.hypot(m.c, m.d) } k = k.parentElement }
+                 return Math.abs(sx / sy - 1) > 0.02 ? +(sx / sy).toFixed(3) : 0 })() });
   }
   const fonts = [...document.fonts].filter(f => f.status === 'error').map(f => f.family);
   return { texts: out, failedFonts: fonts };
@@ -196,6 +200,13 @@ def audit(slug, d, spec, m, png):
 
     im = Image.open(png)
     check("Size", im.size == (w * spec["scale"], h * spec["scale"]), f"{im.size[0]}×{im.size[1]}", f"{w * spec['scale']}×{h * spec['scale']}")
+    # type style (editor 2026-11-26 "do font style audit", E-052): no faux-condensed type (a scaleX squeeze distorts the strokes and reads
+    # cheap — use a true condensed cut, e.g. Archivo at font-stretch 62 %), and ≤ 2 families + the Devanagari pairing (CAROUSEL.md type system)
+    DEVA = {"Mukta", "Tiro Devanagari Hindi"}
+    fams = sorted({f for x in m["texts"] if x.get("role") != "chrome" for f in x.get("fams", [])} - DEVA)
+    sq = [f"'{x['text'][:18]}' ×{x['squeeze']}" for x in m["texts"] if x.get("squeeze")]
+    check("Type style", len(fams) <= 2 and not sq, f"{' + '.join(fams) or '—'}" + (f" · squeezed: {', '.join(sq[:3])}" if sq else " · no squeezed type"),
+          "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
     check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
           "use a family from engine/runtime/fonts/library.css")
     T = m["texts"]

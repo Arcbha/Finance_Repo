@@ -624,6 +624,68 @@
    ],
    "rupee": true,
    "devanagari": false
+  },
+  "league-gothic": {
+   "family": "League Gothic",
+   "source": "google",
+   "gdir": "ofl/leaguegothic",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "extra-condensed",
+    "classic gothic",
+    "poster",
+    "screenprint"
+   ],
+   "fit": [
+    "policy",
+    "macro",
+    "poster"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "antonio": {
+   "family": "Antonio",
+   "source": "google",
+   "gdir": "ofl/antonio",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "condensed",
+    "refined gothic",
+    "editorial poster"
+   ],
+   "fit": [
+    "policy",
+    "markets",
+    "poster"
+   ],
+   "rupee": false,
+   "devanagari": false
+  },
+  "sofia-sans-extra-condensed": {
+   "family": "Sofia Sans Extra Condensed",
+   "source": "google",
+   "gdir": "ofl/sofiasansextracondensed",
+   "roles": [
+    "headline"
+   ],
+   "feel": [
+    "extra-condensed",
+    "heavy gothic",
+    "poster",
+    "screenprint"
+   ],
+   "fit": [
+    "policy",
+    "macro",
+    "poster"
+   ],
+   "rupee": false,
+   "devanagari": false
   }
  }
 }

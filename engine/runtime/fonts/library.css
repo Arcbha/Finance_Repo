@@ -63,3 +63,7 @@
 @font-face{font-family:'SF Pro Text';src:url(lib/sf-pro/SF-Pro-Text-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:block}
 @font-face{font-family:'SF Pro Text';src:url(lib/sf-pro/SF-Pro-Text-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:'SF Pro Text';src:url(lib/sf-pro/SF-Pro-Text-Semibold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'League Gothic';src:url(lib/league-gothic/LeagueGothic%5Bwdth%5D.ttf) format('truetype');font-weight:400;font-style:normal;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:'Antonio';src:url(lib/antonio/Antonio%5Bwght%5D.ttf) format('truetype');font-weight:100 700;font-style:normal;font-display:block}
+@font-face{font-family:'Sofia Sans Extra Condensed';src:url(lib/sofia-sans-extra-condensed/SofiaSansExtraCondensed-Italic%5Bwght%5D.ttf) format('truetype');font-weight:1 1000;font-style:italic;font-display:block}
+@font-face{font-family:'Sofia Sans Extra Condensed';src:url(lib/sofia-sans-extra-condensed/SofiaSansExtraCondensed%5Bwght%5D.ttf) format('truetype');font-weight:1 1000;font-style:normal;font-display:block}
