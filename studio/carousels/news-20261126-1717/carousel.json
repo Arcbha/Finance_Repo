@@ -1,0 +1,34 @@
+{
+  "story": "news-20261126-1717",
+  "title": "25% or 17%?",
+  "theme": "paper",
+  "supersample": 2,
+  "facts": "studio/carousels/news-20261126-1717/notes.md",
+  "fonts": {"head": "Anton", "body": "Satoshi"},
+  "acronyms": ["US", "CTA", "USTR"],
+  "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 4, "BODY 2": [5], "REHOOK 2": 6, "CLOSING": 7, "CTA": 7},
+  "coverTest": {
+    "claim": "25% or 17%?", "tension": "or", "typePx": 276, "contrast": 8, "score": 5,
+    "focal": "one kraft export carton under a black 25% stamp and a cyan 17% stamp",
+    "oneThing": "The US gave India two tariff prices; a trade deal picks the lower one.",
+    "gap": "Which one will India get, and what separates them? (slide 2 answers)",
+    "story": {
+      "news": "US proposes tariffs on India of up to 25%, or 17% if a trade deal is signed",
+      "shows": "an export carton with both tariff rates stamped on it",
+      "mode": "mix",
+      "why": "literal goods in a carton plus the stamp metaphor for the two rates; the slides explain the 25 vs 17 choice"
+    },
+    "inspiration": [{"ref": "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg", "took": "two-ink screenprint on warm paper, huge condensed headline overlapping the figure, small corner roundel, grain", "ours": "kraft carton with a black 25% stamp and a misregistered cyan 17% stamp; Anton headline"}]
+  },
+  "slides": [
+    {"type": "cover", "poster": "news-20261126-1717-cover", "title": "25% or 17%?", "kicker": "India's exports, priced twice", "slot": "signature", "component": "HOOK", "look": "kraft-stamp-screenprint", "source": "poster-artist: carton + two stamps", "palette": {"ground": "#C9A56F", "accent": "#00C2D1"}},
+    {"type": "statement", "kicker": "The proposal", "text": "It is a price list. India gets to pick the *line*.", "note": "The US trade office proposed new tariffs on 14 economies on 25 November. For India: up to 25%, or 17% with a trade deal.", "cite": "notes.md F1, F2, F3 (Kelley Drye + Wiley)", "slot": "explainer", "component": "LOCK-IN", "look": "ink-ledger-dark", "source": "claude:statement on ink", "palette": {"ground": "#16120D", "accent": "#00C2D1"}},
+    {"type": "compare", "kicker": "Without a deal", "title": "India pays 7 points more than its rivals", "left": {"label": "India, no deal", "value": "25%", "tone": "neg", "note": "Up to, on all goods", "cite": "notes.md F2 (Kelley Drye + Wiley)"}, "right": {"label": "Bangladesh, Indonesia, Malaysia, Thailand", "value": "18%", "note": "Proposed rate", "cite": "notes.md F5 (Kelley Drye + CM Trade Law)"}, "slot": "data", "component": "BODY 1", "look": "kraft-two-column", "source": "data:compare", "palette": {"ground": "#C9A56F", "accent": "#16120D"}},
+    {"type": "figure", "kicker": "Today versus the proposal", "value": "10% to 25%", "label": "India pays 10% extra today. The proposal lifts it to *up to 25%*.", "note": "But sign one deal, and the same goods flip from the worst seat to the best.", "tone": "neg", "cite": "notes.md F4 (USTR + Deccan Herald), F2", "slot": "explainer", "component": "REHOOK 1", "look": "ink-big-figure", "source": "data:figure", "palette": {"ground": "#221B12", "accent": "#00C2D1"}},
+    {"type": "steps", "kicker": "The reward is on paper", "title": "The 17% is written into the proposal", "items": [{"text": "India with a trade deal", "value": "*^17%*", "cite": "notes.md F3 (Kelley Drye + Wiley)"}, {"text": "The four rivals", "value": "18%", "cite": "notes.md F5 (Kelley Drye + CM Trade Law)"}, {"text": "Vietnam, even with its own deal", "value": "20%", "cite": "notes.md F5 (Kelley Drye + CM Trade Law)"}], "wild": true, "slot": "wild", "component": "BODY 2", "look": "customs-manifest-stampsheet", "source": "claude:manifest sheet fusion with the cover's stamp ink", "palette": {"ground": "#E3C896", "accent": "#16120D"}},
+    {"type": "meme", "look": "meme", "slot": "meme", "component": "REHOOK 2", "source": "meme:jethalal-shock", "format": "jethalal-shock", "captions": {"bar": "Exporter, when 25% becomes 17% for one signature"}, "under": "Nothing takes effect before the 25 January hearing.", "next": "Send this to the friend who holds export stocks.", "cta": "Send this to the friend who holds export stocks."},
+    {"type": "compare", "kicker": "The receipt", "title": "Eight points hang on one signature", "left": {"label": "No deal", "value": "25%", "tone": "neg", "note": "7 points above four rivals at 18%", "cite": "notes.md F2, F5, F6"}, "right": {"label": "With a deal", "value": "17%", "tone": "pos", "note": "1 point below them. Hearing from 25 Jan 2027.", "cite": "notes.md F3, F5, F6, F7"}, "receipt": true, "cta": "Save this and check back after the 25 January hearing.", "slot": "proof", "component": "CLOSING", "look": "kraft-receipt", "source": "proof:receipt compare", "palette": {"ground": "#B8935B", "accent": "#16120D"}},
+    {"type": "end", "follow": "foresight-risk", "line": "Same factories, same goods. One signature.", "cta": "Follow", "slot": "signature-return", "component": "CLOSING", "look": "ink-follow", "source": "follow slide", "palette": {"ground": "#16120D", "accent": "#00C2D1"}}
+  ],
+  "caption": "The US proposed new tariffs on 14 economies on 25 November. For India: up to 25%, or 17% if India and the US sign a trade deal. Rivals Bangladesh, Indonesia, Malaysia and Thailand face 18%.\n\nSame factories, same goods. Eight points of tax hang on one signature. Nothing takes effect before the public hearing that starts on 25 January 2027.\n\nSave this and check back after the hearing. Send it to the friend who holds export stocks.\n\nFor education, not advice.\n\nSources: law-firm notes on the US trade office's proposal, trade-office press releases."
+}

@@ -1,0 +1,53 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "India's exports, priced twice",
+   "px": 28,
+   "l": 72,
+   "r": 453,
+   "t": 148.5,
+   "b": 176.5,
+   "cite": "USTR proposal 25 Nov 2026 (notes.md F1)",
+   "bleed": false,
+   "hero": false
+  },
+  {
+   "role": "headline",
+   "text": "25% or 17%?",
+   "px": 276.078,
+   "l": 72,
+   "r": 934,
+   "t": 196.453125,
+   "b": 704.421875,
+   "cite": "India up to 25%, 17% with a deal: Kelley Drye + Wiley (notes.md F2, F3)",
+   "bleed": false,
+   "hero": true
+  },
+  {
+   "role": "object",
+   "text": "17%",
+   "px": 104,
+   "l": 586.8895263671875,
+   "r": 793.1104736328125,
+   "t": 946.5053100585938,
+   "b": 1073.49462890625,
+   "cite": "17% with a deal: Kelley Drye + Wiley (notes.md F3)",
+   "bleed": false,
+   "hero": false
+  },
+  {
+   "role": "object",
+   "text": "25%",
+   "px": 80,
+   "l": 351.80743408203125,
+   "r": 528.1925659179688,
+   "t": 931.28173828125,
+   "b": 1038.71826171875,
+   "cite": "up to 25% without a deal: Kelley Drye + Wiley (notes.md F2)",
+   "bleed": false,
+   "hero": false
+  }
+ ],
+ "failedFonts": []
+}
