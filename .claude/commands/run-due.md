@@ -8,6 +8,7 @@ Scheduled runs (editor 2026-11-25: "scheduling the backend of a post for a run i
 2. For each `DUE` line, oldest first, one at a time:
    - `python3 engine/schedule.py start <id>` → prints the slug.
    - kind `premarket` → `/premarket <date>`.
+   - kind `postmarket` → `/postmarket <date>`.
    - kind `carousel` / `poster` / `reel` → the item's `links` first (`python3 engine/article.py <url> --slug <slug> --kind <kind>` for each; the first is the story, the rest are leads), its `brief` into `news/inbox/<slug>/meta.json` notes, its `artwork` ids → `python3 engine/schedule.py art use <id> <slug>`; then `/carousel <slug>`, `/poster <slug>` or `/reel <slug>` (visual mode only, never voice).
    - kind `custom` → do what its `brief` says, within the house rules.
    - Finished → `python3 engine/schedule.py finish <id>`; failed → `finish <id> --failed "<one line>"`.

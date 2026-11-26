@@ -1,5 +1,5 @@
 {
-  "about": "Recurring runs for engine/schedule.py due. The RM scheduler scheduled task fires 07:45 / 12:45 / 17:45 / 21:45 IST and runs /run-due.",
+  "about": "Recurring runs for engine/schedule.py due. The RM scheduler scheduled task fires 07:45 / 12:45 / 17:45 / 21:45 IST and runs /run-due. premarket = the 07:45 morning post; postmarket = the 17:45 after-the-close post (RM Inbox → Pre & Post switches).",
   "runs": [
     {
       "id": "premarket",
@@ -11,8 +11,27 @@
       "late_after_min": 150,
       "slug_pattern": "premarket-{date}",
       "output": "carousel",
-      "stories": [4, 5],
+      "stories": [
+        4,
+        5
+      ],
       "enabled": true
+    },
+    {
+      "id": "postmarket",
+      "kind": "postmarket",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "at": "17:45",
+      "tz": "Asia/Kolkata",
+      "late_after_min": 150,
+      "slug_pattern": "postmarket-{date}",
+      "output": "carousel",
+      "stories": [
+        4,
+        5
+      ],
+      "enabled": false
     }
   ]
 }

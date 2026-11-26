@@ -10,7 +10,7 @@
 |---|---|---|
 | Artwork shelf | `studio/artwork/<id>/art.<ext>` + `art.json` (use_on date or `next`, slot, role, note, status) | `engine/schedule.py art add/list/pick/use` |
 | Future runs | `studio/schedule/items/<id>.json` (kind, run_at IST, links, brief, artwork, status) | `engine/schedule.py add/list/due/start/finish` |
-| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST, skips `market-holidays.json` | same |
+| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST · `postmarket`: Mon–Fri 17:45 IST (off until switched on); both skip `market-holidays.json` | same |
 | Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint RSS, Google News searches since the last 15:30 close; feeds and weights in `morning.json`) | `engine/morning.py gather` |
 | The clock | **RM scheduler** scheduled task: 07:45 · 12:45 · 17:45 · 21:45 IST → fresh cloud session → `/run-due` | id in `studio/schedule/scheduler.json` |
 | Landing on main | unattended runs call `jobs.py merge <slug>` → `.github/workflows/automerge.yml` merges the branch | RM Inbox previews read main |
@@ -19,6 +19,8 @@
   IPOs; two sources each; no buy/sell calls) → today's saved artwork goes in (cover / WILD / slide) → `/carousel` end to end →
   preview in RM Inbox → push notification "Pre-market post ready for review", aimed at ≈ 9:00 before the 9:15 open.
   Starts 07:45 rather than 08:00 so the carousel is ready before the open.
+- **17:45 IST, market days (when on):** `/postmarket` → `morning.py gather --session post` (news since the 09:15 open) → the session's
+  4–5 events + tomorrow's set-up → artwork with `slot: postmarket` → `/carousel postmarket-<date>`.
 - **Any other scheduled run** starts at the first scheduler slot after its time (≤ 5 h late at most; 12:45/17:45/21:45 IST).
   Scheduled from the chat, it also gets its own one-shot scheduled task at the exact minute.
 - Nothing is ever posted to Instagram by itself, and no credits are spent: voice, paid SFX and editor sign-offs stop the
@@ -41,7 +43,7 @@ meta.json (show it, offer screenshot upload).
 | Field | Values → JSON |
 |---|---|
 | Use for | Next morning post → `"use_on": "next"` · A date (picker) → `"YYYY-MM-DD"` · Just keep it → `null` |
-| Slot | Pre-market post → `"premarket"` · Any post → `"any"` |
+| Slot | Pre-market post → `"premarket"` · Post-market post → `"postmarket"` · Any post → `"any"` |
 | Use as | Cover → `"cover"` · WILD slide → `"wild"` · A slide → `"slide"` · Claude decides → `"any"` |
 | Title, Note | free text (the note is the brief: "make the bull the cover, keep the red") |
 
@@ -55,7 +57,7 @@ Errors: `studio/artwork/queue/<stem>.error.txt` (Retry = delete it; Remove = del
 Commit `studio/schedule/queue/<stem>.json` =
 `{"kind", "run_at": "YYYY-MM-DD HH:MM", "tz": "Asia/Kolkata", "links": [], "brief", "artwork": [ids], "slug"}`.
 Upcoming view: `studio/schedule/items/*.json` (status pending / started / done / failed / cancelled; Cancel = set
-`"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Morning switch: `recurring.json` → `runs[id=premarket].enabled`.
+`"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Switches: `recurring.json` → `runs[id=premarket|postmarket].enabled`.
 Changing the morning time there also needs the RM scheduler task moved (ask Claude) — the clock fires at 07:45 / 12:45 / 17:45 / 21:45 IST.
 
 ## Top 5 now (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the top 5 news")
@@ -84,3 +86,16 @@ does the same from the chat.
   A full carousel is a big run and can reach the plan's 5-hour usage limit: the work so far is saved; tap Build now again after
   the reset to continue.
 - No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
+
+## RM Inbox layout (editor 2026-11-26)
+Tabs: **Pre & Post** · **Newsroom** · **Saved Artwork** · **Studio** · **More**.
+- **Pre & Post** — Market now (Top 5), the Pre-market and Post-market switches (`recurring.json`), and per post an
+  **Artwork** picker from the shelf: picking one rewrites that `studio/artwork/<id>/art.json` to `"use_on": "next"`,
+  `"slot": "premarket|postmarket"`, `"for": "cover"` (one per post; the earlier pick goes back to `use_on: null, slot: any`).
+  The run takes it with `art pick <date> --slot …`. Coming up is gone from this tab.
+- **Newsroom** — News (detailed story form), Schedule (with its scheduled list + Cancel), Reference. News' cover art
+  reference is an upload **or** a shelf artwork: the page copies the shelf file's blob to
+  `studio/editor-assets/<slug>/cover-inspiration.<ext>` (same contract as an upload) and adds `meta.json` `"cover_art": "<id>"`.
+- **Saved Artwork** — Save artwork + the shelf (`studio/artwork/`), and the editor's Bookmarks (`bookmarks/`, never read).
+- **Studio** — newest version per post only (`engine/previews.py` family rule; prune runs after every preview write) and a
+  **Delete** button per post: removes its `studio/previews/index.json` entry and its preview files (never the source folders).
