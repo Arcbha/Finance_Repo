@@ -1,0 +1,108 @@
+# RM Inbox → Add → News → "Send & build now" (editor 2026-11-26): the story (link and/or screenshots), an optional note and an
+# optional cover-art reference, then the whole post builds itself here: Claude Code headless runs the house /carousel, /poster
+# or /reel (visual) pipeline with its agents (engine/prompts/build-now.md) and the result is pushed to main → RM Inbox → Studio.
+# Auth: the ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN) repository secret. An API key is billed per run, capped by
+# BUILD_BUDGET_USD (repository variable, default 12). Claude gets no git credentials; the last step saves even a partial run.
+name: build-now
+on:
+  push:
+    branches: [main]
+    paths: ['studio/schedule/build/**']
+  workflow_dispatch:
+concurrency:
+  group: build-now
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Pick the request
+        id: req
+        run: python engine/build_now.py prepare
+      - name: Wait for the story link to be read (the news Action runs on the same commit)
+        if: steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ steps.req.outputs.slug }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          cp "studio/schedule/build/${{ steps.req.outputs.id }}.json" /tmp/req.json
+          for i in $(seq 1 16); do
+            git fetch -q --depth=1 "$url" main && git reset -q --hard FETCH_HEAD
+            cp /tmp/req.json "studio/schedule/build/${{ steps.req.outputs.id }}.json"    # keep our "running" mark
+            m="news/inbox/$SLUG/meta.json"
+            if [ -f "$m" ] && python -c "import json,sys;j=json.load(open('$m'));sys.exit(0 if (not (j.get('url') or '').startswith('http')) or j.get('read') or j.get('read_error') else 1)"; then echo "story ready"; break; fi
+            echo "waiting for the link to be read… ($i)"; sleep 15
+          done
+      - name: Tools (studio engine, browser, ffmpeg, Claude Code)
+        if: steps.req.outputs.slug != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q -r requirements-studio.txt beautifulsoup4
+          python -m playwright install --with-deps chromium >/dev/null
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+          git config user.name  "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+      - name: Claude builds the post
+        id: claude
+        if: steps.req.outputs.slug != ''
+        continue-on-error: true
+        timeout-minutes: 130
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET: ${{ vars.BUILD_BUDGET_USD || '12' }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          KIND: ${{ steps.req.outputs.kind }}
+          NOTE: ${{ steps.req.outputs.note }}
+        run: |
+          T="$(printf '%s' "${OAUTH_SECRET:-$KEY_SECRET}" | tr -d '[:space:]')"
+          if [ -z "$T" ]; then echo "::error::no ANTHROPIC_API_KEY / CLAUDE_CODE_OAUTH_TOKEN secret"; exit 1; fi
+          case "$T" in sk-ant-oat*) export CLAUDE_CODE_OAUTH_TOKEN="$T" ;; *) export ANTHROPIC_API_KEY="$T" ;; esac
+          unset OAUTH_SECRET KEY_SECRET T
+          python - > /tmp/prompt.md <<'PY'
+          import os
+          t = open("engine/prompts/build-now.md").read()
+          for k in ("SLUG", "KIND", "NOTE"):
+              t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
+          print(t)
+          PY
+          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text --max-budget-usd "$BUDGET" \
+            --allowedTools Read Write Edit Glob Grep WebFetch WebSearch Agent Skill TodoWrite \
+              "Bash(python3:*)" "Bash(python:*)" "Bash(node:*)" "Bash(npm run:*)" "Bash(ffmpeg:*)" "Bash(ffprobe:*)" \
+              "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(mv:*)" \
+              "Bash(rm:*)" "Bash(find:*)" "Bash(grep:*)" "Bash(curl:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" \
+            | tee /tmp/claude.txt
+      - name: Check and record
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
+      - name: Save to main
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "build-now: ${{ steps.req.outputs.kind }} ${{ steps.req.outputs.slug }}"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && exit 0
+            git pull -q --rebase "$url" main; sleep $((i*3))
+          done
+          exit 1
