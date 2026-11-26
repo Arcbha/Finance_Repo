@@ -46,8 +46,8 @@
  "pipeline": "carousel",
  "status": "open",
  "stage": "v2-slides",
- "updated": "2026-11-26T12:13:40Z",
+ "updated": "2026-11-26T12:14:36Z",
  "branch": "claude/sweet-meitner-t8j9be",
- "heartbeat": "2026-11-26T07:20:38Z",
+ "heartbeat": "2026-11-26T12:14:36Z",
  "next": "cover v2 (poster-artist) → engine/carousel.py render + audit → merge → show"
 }
