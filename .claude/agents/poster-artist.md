@@ -60,11 +60,11 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 
 ## Carousel cover mode
 **The cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8).** Read the carousel's notes.md and slot plan FIRST and write the
-news in one line; every concept's focal point comes from it (the company's product, the deal's prices, the place, the person, the
-mechanism the slides explain), so the cover alone tells a stranger what the post is about. The visuals provided (reference cards, editor
-artwork, the 50-styles grammar) are inspiration for the treatment only: rebuild the idea from this news, never their subject. Fill
-`coverTest.story` {news, shows, anchor[1–3], slides} and, when a reference or editor visual was used, `coverTest.inspiration[]`
-{ref, took, ours}. Each anchor must be on the cover and in the slides that follow (audits "Cover story" / "Cover drives the story").
+news in one line. The overall picture must give a stranger its context and impact in one glance: literal (the story's own object),
+metaphor charged with THIS story (exemplar: the green bull flicking the red AI chip, `market-rally-nov25-cover`) or a mix. Vary the route
+across posts; the slides need not repeat what the cover shows. The visuals provided (reference cards, editor artwork, the 50-styles grammar)
+lend the treatment only; the idea comes from the news. Fill `coverTest.story` {news, shows, mode: literal|metaphor|mix, why} and, when a
+reference or editor visual was used, `coverTest.inspiration[]` {ref, took, ours} (audits "Cover story" / "Cover drives the story").
 COVER-PLAYBOOK in full: the claim (≤ 10 words, a tension word) is the headline, one focal point, type ≥ 120 px, contrast ≥ 7, a gap
 that pulls to slide 2, the 3-second test scored honestly. Fill poster.json `coverTest` (claim, tension, focal, oneThing, gap, typePx,
 contrast, score, style). Leave the top 110 px and bottom 92 px empty (the carousel's wordmark and Swipe →), text ≥ 54 px (aim 72)

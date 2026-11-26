@@ -768,18 +768,16 @@ def _strings(x):
             yield from _strings(v)
 
 
-def cover_story_problems(ct, cover, rest):
-    norm = lambda t: re.sub(r"[\s,*_^]+", " ", str(t)).lower().strip()
+STORY_MODES = ("literal", "metaphor", "mix")
+
+
+def cover_story_problems(ct):
+    # the overall picture carries the context (literal, a metaphor charged with this story, or a mix); the slides need not repeat it.
+    # Recorded, not keyword-matched: the judgement is the 3-second test (editor 2026-11-26, the green-bull cover)
     st, probs = ct.get("story") or {}, []
-    for k in ("news", "shows"):
-        if not st.get(k): probs.append(f"coverTest.story.{k} missing")
-    anchors = [a for a in (st.get("anchor") or []) if str(a).strip()]
-    if not anchors: probs.append("coverTest.story.anchor empty (1–3 terms from the news: the subject, a key figure)")
-    on_cover = norm(" ".join([str(cover.get(k, "")) for k in ("title", "kicker", "sub", "figure", "figureLabel")] + [str(st.get("shows", ""))]))
-    after = norm(" ".join(_strings(rest)))
-    for a in anchors:
-        if norm(a) not in on_cover: probs.append(f"anchor '{a}' not on the cover (title/kicker/sub/shows)")
-        if norm(a) not in after: probs.append(f"anchor '{a}' not in the slides that follow")
+    for k, why in (("news", "the news in one line"), ("shows", "what the picture shows"), ("why", "how the picture tells this news")):
+        if not str(st.get(k, "")).strip(): probs.append(f"coverTest.story.{k} missing ({why})")
+    if st.get("mode") not in STORY_MODES: probs.append(f"coverTest.story.mode '{st.get('mode', '')}' (literal | metaphor | mix)")
     for n, r in enumerate(ct.get("inspiration") or [], 1):
         if not (isinstance(r, dict) and r.get("ref") and r.get("took") and r.get("ours")):
             probs.append(f"inspiration[{n}] needs ref + took (the grammar) + ours (from this story)")
@@ -1126,12 +1124,12 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",
           "studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5")
     # the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8): the cover's picture comes from the news the slides tell;
-    # references / editor visuals lend the treatment only. Every coverTest.story.anchor must be on the cover AND in the slides after it
+    # literal, metaphor or a mix; references / editor visuals lend the treatment only
     if slug not in COVER_STORY_GRANDFATHERED:
-        cs = cover_story_problems(ct, cov, slides[1:])
+        cs = cover_story_problems(ct)
         st = ct.get("story") or {}
-        check("Cover drives the story", not cs, "; ".join(cs) or f"shows: {st.get('shows', '')} · anchors {', '.join(st.get('anchor', []))} on the cover and in the slides",
-              "studio/COVER-PLAYBOOK.md §8: the focal object comes from this news; coverTest.story {news, shows, anchor[]} + inspiration[] {ref, took, ours}")
+        check("Cover drives the story", not cs, "; ".join(cs) or f"{st.get('mode')} · shows: {st.get('shows', '')}",
+              "studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}")
     # cover budget (COVER-PLAYBOOK §6, E-042): the object is the poster, the type is a few loud words. Measured on the burnt-in text of
     # the cover's final frame (brand chrome and the object's own print excluded): ≤ 12 words in ≤ 3 groups; heroShare ≥ 35 % when declared
     sx = SHOT_TXT.get(0) or []

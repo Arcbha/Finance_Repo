@@ -20,7 +20,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | 5 | **Leave a gap** | tease the answer, never give it away: the cover opens the question slide 2 starts to answer | `coverTest.gap` (the open question, in one line) |
 | + | **Tension word** | one word that bites: squeezing, costing, nobody, quietly, before, killing, mistake… | a tension word in the title (list in carousel.py, or `coverTest.tension`) |
 | + | **One focal point** | one object or one number owns the frame; everything else is quiet. **A stranger must name it in one second**: an everyday object (a capsule, a pill strip, a rupee note), never a specialist one (a lathe chuck "is not making sense", editor 2026-11-18). Who is doing what is labelled on the object ("US buyer" on each jaw) | `coverTest.focal` (what it is, in plain words) |
-| + | **Drive the story** (editor 2026-11-26) | the cover's picture IS the news that follows: its focal object, scene and number come from this story (the company, its product, the deal, the mechanism slides 2+ explain), so a stranger who sees only the cover knows what the post is about. Reference visuals the editor provides are inspiration for the grammar (light, crop, treatment, type mood), never the subject: rebuild the idea from this story's facts (§8) | `coverTest.story` (`news`, `shows`, `anchor[]`) · `coverTest.inspiration[]` when a reference was used |
+| + | **Drive the story** (editor 2026-11-26) | the overall picture gives a stranger the context of the news that follows, in one glance. How is open, and varies post to post: literal (the story's own product, the deal's two prices, the place), metaphor (a symbol charged with THIS story, e.g. the green bull flicking a red AI chip off the frame = "AI money got scared, the Sensex jumped") or a mix. The slides need not repeat what the cover shows; the cover's job is the impact and the context. Visuals provided lend the treatment, the idea comes from the news (§8) | `coverTest.story` (`news`, `shows`, `mode`, `why`) · `inspiration[]` when a reference was used |
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
@@ -91,24 +91,26 @@ aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (u
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
-but make things basis the news that follows."
-- **Start from the slides, not the references.** Before any concept, write the news in one line (what slides 2+ say) and pick the
-  cover's focal object from it: the company's own product, the deal's two prices, the factory, the person, the mechanism slide 3 draws.
-  A generic market picture (bull, candles, rupee rain) that could front any story fails.
-- **Context in one glance.** The cover shows *what* the story is about and *where the tension sits*; the slides answer *why* and *how
-  much*. The cover's subject, number and tension word reappear in the slides that follow (the gap opens on the cover, slide 2 starts
-  closing it).
+but make things basis the news that follows." Refined the same day, on the green-bull cover (`market-rally-nov25`): "not necessary all
+the following elements will come but the visual drives the impact … overall picture should drive the context. It should be a mix,
+sometime this, sometimes that."
+- **The overall picture carries the context.** Seeing only the cover, a stranger knows roughly what happened and feels the tension.
+  It is judged as a whole picture, not a checklist: the slides need not repeat the cover's object, and the cover need not show the
+  slides' elements.
+- **Literal, metaphor or a mix, and vary it.** Literal: the story's own object (the product, the two prices, the plant, the person).
+  Metaphor: a symbol charged with THIS story, so it could not front another post unchanged. Exemplar: the green bull (`market-rally-nov25`).
+  A bull alone says "markets went up"; the bull's horn flicking a red AI chip off the frame says "AI money got scared and ran into India".
+  Mix: a symbol built from the story's own object. Don't let every cover take the same route (`poster.py check` lists the last covers' modes).
+- **Fails:** a picture that is decoration, a stock market symbol with nothing of this story in it, or a copy of a reference's subject.
 - **Visuals provided = inspiration.** Reference cards, editor artwork (`studio/editor-assets/<slug>/`, the artwork shelf) and the 50-styles
-  grammar set the treatment (crop, light, texture, type mood, composition). The object, words, figures and scene are rebuilt from this
-  news. Write one line per reference: what it lent (grammar) and what is ours (from the story). Replicate mode (AGENTS.md) still swaps
-  in our subject, words and data.
-- **Gate** (`engine/carousel.py` "Cover drives the story", `engine/poster.py` "Cover story"):
+  grammar set the treatment (crop, light, texture, type mood, composition). The idea comes from this news. Write one line per reference:
+  what it lent (grammar) and what is ours. Replicate mode (AGENTS.md) still swaps in our subject, words and data.
+- **Record** (audits "Cover drives the story" in `engine/carousel.py`, "Cover story" in `engine/poster.py`: the fields are present; the
+  judgement is the 3-second test):
   ```json
-  "coverTest": {…, "story": {"news": "Tata Steel pays ₹2,100 a share for a stake in APL Apollo",
-                             "shows": "a steel tube tagged ₹2,100 beside a ₹1,478 market price tag",
-                             "anchor": ["APL Apollo", "₹2,100"], "slides": [2, 3]},
-                   "inspiration": [{"ref": "ig-DfTr86vkwrr", "took": "object-as-poster, tone-on-tone light", "ours": "the steel tube and the two prices"}]}
+  "coverTest": {…, "story": {"news": "AI money fled US tech and landed in Indian stocks; the Sensex rose 1,502",
+                             "shows": "a giant green bull's head, horn flicking a red AI chip off the frame",
+                             "mode": "metaphor", "why": "bull = the rally, the flicked chip = the AI scare it shrugged off"},
+                   "inspiration": [{"ref": "<card id | editor file>", "took": "riso cut-out, two inks", "ours": "the bull + the AI chip, from the story"}]}
   ```
-  Every `anchor` (the story's subject, a key figure: 1–3 terms) must appear on the cover (title, kicker, sub or `shows`) AND in the
-  slides that follow. `inspiration[]` is required when a reference or editor visual was used; each entry names `took` and `ours`.
-
+  `mode` is `literal`, `metaphor` or `mix`. `inspiration[]` is required when a reference or editor visual was used.
