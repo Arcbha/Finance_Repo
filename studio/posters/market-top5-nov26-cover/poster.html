@@ -4,16 +4,54 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#241547}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#241547;font-family:'Switzer',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;white-space:nowrap;font-family:'Switzer','Helvetica Neue',Arial,sans-serif;letter-spacing:0;font-kerning:normal;line-height:1}
+.kicker{left:72px;font-size:34px;font-weight:400;color:#FFD9A0}
+.title{left:72px;font-size:124px;font-weight:300;color:#FFF3E4;display:flex;flex-direction:column}
+.title span.l{display:block;line-height:1}
+.print{transform:translate(-50%,-50%);font-weight:600;line-height:1;text-align:center}
+#flag{position:absolute;left:0;top:0;overflow:visible}
 </style></head>
 <body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+  <img class="layer" src="build/world.png" alt="">
+  <svg id="flag" width="80" height="110" viewBox="0 0 80 110">
+    <rect x="0" y="6" width="3.4" height="104" fill="#FFF3E4"/>
+    <circle cx="1.7" cy="5" r="4.2" fill="#FFF3E4"/>
+    <path d="M3.4 9 L64 26 L3.4 43 Z" fill="#FFC46B"/>
+  </svg>
+  <div class="t kicker" id="k" data-t="copy" data-cite="post date: Thursday 26 November 2026">Thursday, 26 November</div>
+  <div class="t title" id="title" data-t="headline" data-hero
+       data-cite="record 26,373.2 (NSE 5 Jan 2026 high) vs 25,819.25 close Wed 25 Nov: NSE ind_close_all + Mint (notes.md N1, N3)">
+    <span class="l" id="l1">Five things could</span>
+    <span class="l" id="l2">stop the Nifty</span>
+    <span class="l" id="l3">before its recor<span id="dd">d</span>.</span>
+  </div>
+  <div class="t print" data-t="object" style="left:468px;top:1207px;font-size:28px;color:#FF8A78"
+       data-cite="US proposed tariff up to 25%, 25 Nov 2026: Mint + ET (notes.md T1)">25%</div>
+  <div class="t print" data-t="object" style="left:700px;top:1213px;font-size:23px;color:#FF8A78"
+       data-cite="Brent near $95 by 8 am IST Thu 26 Nov: ET + Mint/Reuters (notes.md C2)">$95</div>
+  <div class="t print" data-t="object" style="left:964.5px;top:847.6px;font-size:17.5px;color:#FFF3E4;transform:translate(-50%,-50%) rotate(18deg)">SALE</div>
+  <div class="t print" data-t="object" style="left:1024.3px;top:736px;font-size:13px;color:#FFF3E4;transform:translate(-50%,-50%) rotate(-16deg)">SALE</div>
 </div>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+window.posterReady = async () => {
+  await PK.fonts();
+  const size = PK.fitWidth('#l3', 920);
+  for (const id of ['#l1', '#l2', '#title']) document.querySelector(id).style.fontSize = size + 'px';
+  document.querySelector('#title').style.gap = (0.05 * size) + 'px';
+  PK.capTop('#k', 158);
+  const top1 = 226;
+  PK.capTop('#title', top1);
+  // the record flag stands on the stem of the "d" in "record."
+  const capH = PK.capHeight('#l3'), ascD = PK.capHeight('#l3', 'd');
+  const l3 = document.querySelector('#l3').getBoundingClientRect(), l1 = document.querySelector('#l1').getBoundingClientRect();
+  const capTop3 = top1 + (l3.top - l1.top);
+  const r = document.querySelector('#dd').getBoundingClientRect();
+  const f = document.querySelector('#flag');
+  f.style.left = (r.right - 0.1135 * size - 1.7) + 'px';
+  f.style.top = (capTop3 - (ascD - capH) - 110 + 1 - 0.3135 * size) + 'px';
+};
 </script>
 </body></html>

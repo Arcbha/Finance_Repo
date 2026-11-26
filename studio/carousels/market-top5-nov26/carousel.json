@@ -39,11 +39,11 @@
   {
    "type": "cover",
    "poster": "market-top5-nov26-cover",
-   "look": "dusk-island-world",
+   "look": "dusk-isle",
    "slot": "signature",
    "component": "HOOK",
    "source": "editor-ref:studio/editor-assets/market-top5-nov26/cover-inspiration.png (visual language, learn mode)",
-   "kicker": "Thursday, 26 November · five things",
+   "kicker": "Thursday, 26 November",
    "title": "Five things could stop the Nifty before its record.",
    "sub": "",
    "palette": {
@@ -62,14 +62,14 @@
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
-    "1 of 5 · the market",
-    "The Nifty is 2.1% below its record high.",
+    "First: the market",
+    "The Nifty is 2.1% short of its record high.",
     "Record high",
     "26,373",
     "Wednesday close",
     "25,819",
-    "It closed Wednesday up 1.85% in one day.",
-    "It has gained 12% this month.",
+    "It added 1.85% of its value on Wednesday alone.",
+    "It has added 12% of its value this month.",
     "After the close, Washington moved."
    ],
    "cite": "notes.md N3 (2.1% from the 26,373.2 intraday record, NSE + Mint), N1 (25,819.25, +1.85%: NSE + Mint + ET), N4 (12% this month, NSE + Mint)",
@@ -89,15 +89,15 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "2 of 5 · the US tariff",
+    "Second: the US tariff",
     "The US proposed a tariff on Indian goods.",
     "25%",
-    "Up to, as proposed",
+    "The rate the US proposed.",
     "17%",
-    "Capped, if India signs a trade deal",
+    "The rate if India signs a trade deal.",
     "Hearings start on 25 January 2027.",
-    "Software is not a good, so Indian IT shares rose on Thursday.",
-    "The tariff is months away. The oil bill is not."
+    "It covers goods only, so Indian IT shares rose on Thursday.",
+    "The tariff is months away. The oil bill is due now."
    ],
    "cite": "notes.md T1 (up to 25%, 17% cap with a deal: Mint + ET), T3/T4 (proposal; hearings 25 Jan 2027: Mint + ET), T6/T7 (goods only; IT shares rose: Mint + ET)",
    "palette": {
@@ -117,10 +117,10 @@
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
-    "3 of 5 · oil",
+    "Third: oil",
     "Brent is back",
     "$95",
-    "a barrel, by 8 am on Thursday",
+    "Price per barrel at 8 am on Thursday.",
     "It was below $90 earlier this week.",
     "Dearer oil weighs on the rupee.",
     "The same night, gold hit its lowest level in over a year."
@@ -142,10 +142,10 @@
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
-    "4 of 5 · gold and silver",
+    "Fourth: gold and silver",
     "Gold fell, then bounced.",
     "₹1,23,673",
-    "MCX gold, 10 grams, Thursday's high",
+    "MCX gold for 10 grams hit this on Thursday.",
     "On Wednesday, gold fell below $3,500 an ounce.",
     "Silver bounced harder than gold.",
     "The last test is closer to home: two parent companies are selling."
@@ -167,16 +167,16 @@
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "5 of 5 · two parents selling",
+    "Fifth: two parents selling",
     "Two parents are selling Indian shares.",
     "LG Electronics India",
     "83%",
-    "LG's stake by 31 December, from 85%",
+    "LG's share of the company by 31 December, from 85%.",
     "Schaeffler India",
     "6%",
-    "reported sale, about ₹3,188 crore",
+    "A reported sale worth about ₹3,188 crore.",
     "The public must hold at least a quarter of a listed company.",
-    "For LG, the reason is a rule, not the business."
+    "For LG, a listing rule forces the sale."
    ],
    "cite": "notes.md B1 (LG up to 2% by 31 Dec, 85% → 83%: Mint + ET citing LG's filing), B2 (25% minimum public shareholding: Mint + ET), B4 (Schaeffler AG up to 6%, about ₹3,188 crore, reported: Mint + ET)",
    "palette": {

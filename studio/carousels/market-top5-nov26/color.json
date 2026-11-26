@@ -61,7 +61,9 @@
  "approved": [
   "#064A38",
   "#085440",
+  "#0A3B4C",
   "#10283A",
+  "#104A5E",
   "#16384F",
   "#1B1233",
   "#241547",
@@ -72,6 +74,7 @@
   "#4A3068",
   "#5B2D7E",
   "#6FE6C0",
+  "#7A2459",
   "#8A3708",
   "#8A4A93",
   "#8E1A14",
@@ -79,9 +82,13 @@
   "#B24A86",
   "#BFD3DE",
   "#CDBFE0",
+  "#D6C8EE",
+  "#E4DAF4",
   "#E8728F",
+  "#EDB4B4",
   "#F0707A",
   "#F3CFD2",
+  "#F4C6C0",
   "#FBE3E0",
   "#FF8A78",
   "#FF9A86",
@@ -123,22 +130,22 @@
   },
   "3": {
    "ground": [
-    "#FFE9D2",
-    "#FFD9B8"
+    "#E4DAF4",
+    "#D6C8EE"
    ],
    "ink": "#2B1A4A",
    "soft": "#4A3068",
-   "accent": "#8A3708",
+   "accent": "#5B2D7E",
    "gain": "#085440",
    "loss": "#A01E18",
    "shape": [
     "#FF9A86",
     "#FFC9A0",
-    "#5B2D7E"
+    "#8A4A93"
    ],
    "palette": {
-    "ground": "#FFE9D2",
-    "accent": "#8A3708"
+    "ground": "#E4DAF4",
+    "accent": "#5B2D7E"
    }
   },
   "4": {
@@ -165,8 +172,8 @@
   },
   "5": {
    "ground": [
-    "#10283A",
-    "#16384F"
+    "#0A3B4C",
+    "#104A5E"
    ],
    "ink": "#FFF3E4",
    "soft": "#BFD3DE",
@@ -179,18 +186,18 @@
     "#2C5670"
    ],
    "palette": {
-    "ground": "#10283A",
+    "ground": "#0A3B4C",
     "accent": "#FFD48A"
    }
   },
   "6": {
    "ground": [
-    "#FBE3E0",
-    "#F3CFD2"
+    "#F4C6C0",
+    "#EDB4B4"
    ],
    "ink": "#2B1A4A",
    "soft": "#4A3068",
-   "accent": "#8A3708",
+   "accent": "#7A2459",
    "gain": "#085440",
    "loss": "#A01E18",
    "shape": [
@@ -199,8 +206,8 @@
     "#2B1A4A"
    ],
    "palette": {
-    "ground": "#FBE3E0",
-    "accent": "#8A3708"
+    "ground": "#F4C6C0",
+    "accent": "#7A2459"
    }
   },
   "8": {

@@ -1,5 +1,5 @@
 {
- "title": "",
+ "title": "Five things could stop the Nifty before its record.",
  "story": "market-top5-nov26",
  "mode": "learn",
  "for": "carousel-cover",
@@ -9,29 +9,694 @@
   1350
  ],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
+ "references": [
+  "studio/editor-assets/market-top5-nov26/cover-inspiration.png",
+  "ig-DTuwsd6DuuV"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Ballast island",
+   "chosen": true,
+   "lead": "dusk-isle (new recipe: flat-vector dusk world, banded sky, sun halo, layered lit clouds, one island-city under a glass dome, tethered ballast)",
+   "ground": "a dusk sky that keeps sinking into night: deep indigo-violet behind the title, warming to a low sun glow behind the island, a lit cloud sea, dark front clouds at the foot",
+   "display": "Switzer 300 (clean neo-grotesque, light, sentence case, no tracking), as the previous cover",
+   "focal": "one floating island-city (the Nifty), lit windows under a glass dome, just under a small gold flag planted on the word 'record.'",
+   "newMove": "tethered-ballast (the story's pressures hang as ballast under the hero on taut ropes, in slide order, pulling against its rise)",
+   "why": "Five things between the Nifty and its record become literal: the city floats up toward the flag on the headline, and the tariff stamp, the burning oil drop and the gold-and-silver bars hang off it while two sale tags drift away. A stranger reads 'held down, almost there' in one glance; which weight pulls hardest is the gap slide 2 starts to answer."
+  },
+  {
+   "id": "B",
+   "name": "Balloon with sandbags",
+   "chosen": false,
+   "lead": "dusk-isle",
+   "ground": "same dusk sky",
+   "display": "Switzer 300",
+   "focal": "a hot-air balloon printed NIFTY rising toward a peak flag, five sandbags on its basket",
+   "newMove": "tethered-ballast",
+   "why": "Clear, but a balloon is a toy and loses the editor's island-city language; the sandbags can't show what each pressure is without labels (budget)."
+  },
+  {
+   "id": "C",
+   "name": "Kite string",
+   "chosen": false,
+   "lead": "dusk-isle",
+   "ground": "dusk sky, stronger wind bands",
+   "display": "Switzer 300",
+   "focal": "a kite (the Nifty) near a summit, its string snagged on five objects",
+   "newMove": "snagged-string",
+   "why": "Elegant, but snagged objects read as clutter before they read as pressure, and a kite sits small in the frame (weak focal point)."
+  }
+ ],
+ "moves": [
+  "flat-vector-dusk-world",
+  "tethered-ballast",
+  "flag-on-the-headline-word",
+  "glass-dome-city",
+  "banded-dusk-sky",
+  "drifting-sale-tags",
+  "light-sentence-title-in-sky"
+ ],
+ "newMove": "tethered-ballast",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "",
-  "body": "Inter"
+  "display": "Switzer 300",
+  "body": "Switzer 400"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "dusk-isle",
+   "out": "world.png",
+   "seed": 26,
+   "ss": 2,
+   "grain": 3,
+   "stars": 70,
+   "pal": {
+    "sky0": "#241547",
+    "sky1": "#5B2D7E",
+    "sky2": "#B24A86",
+    "sky3": "#F0707A",
+    "sky4": "#FFA46B",
+    "sky5": "#FFD48A",
+    "cloud_lit0": "#FFC9A0",
+    "cloud_lit1": "#FF9A86",
+    "cloud_lit2": "#E8728F",
+    "cloud_shadow0": "#8A4A93",
+    "cloud_shadow1": "#5B2D7E",
+    "cloud_shadow2": "#3A2563",
+    "island0": "#3A2563",
+    "island1": "#241547",
+    "plate": "#2F1D52",
+    "glass": "#FFF3E4",
+    "rim": "#FFE3B8",
+    "window": "#FFC46B",
+    "green": "#6FE6C0",
+    "gold": "#FFC46B",
+    "gold_top": "#FFD48A",
+    "gold_end": "#FFA46B",
+    "counter": "#FF8A78",
+    "oil": "#1B1233",
+    "rope": "#CDBFE0",
+    "silver": "#B4B4B4",
+    "silver_top": "#DCDCDC",
+    "silver_end": "#8C8C8C"
+   },
+   "sky": [
+    [
+     0,
+     "sky0"
+    ],
+    [
+     560,
+     "sky1"
+    ],
+    [
+     790,
+     "sky2"
+    ],
+    [
+     880,
+     "sky3"
+    ],
+    [
+     950,
+     "sky4"
+    ],
+    [
+     1010,
+     "sky5"
+    ]
+   ],
+   "sun": {
+    "c": [
+     652,
+     1000
+    ],
+    "r": 150,
+    "halo": [
+     230,
+     420
+    ]
+   },
+   "clouds": {
+    "wisps": [
+     [
+      -60,
+      660,
+      330,
+      22
+     ],
+     [
+      880,
+      700,
+      260,
+      18
+     ],
+     [
+      120,
+      770,
+      200,
+      14
+     ]
+    ],
+    "far_top": 985,
+    "far_base": 1200,
+    "mid": [
+     {
+      "x0": 300,
+      "x1": 900,
+      "top": 1150,
+      "base": 1500,
+      "rmin": 30,
+      "rmax": 60,
+      "seed": 11
+     },
+     {
+      "x0": -60,
+      "x1": 380,
+      "top": 1035,
+      "base": 1500,
+      "rmin": 40,
+      "rmax": 90,
+      "seed": 5
+     },
+     {
+      "x0": 830,
+      "x1": 1140,
+      "top": 1025,
+      "base": 1500,
+      "rmin": 40,
+      "rmax": 95,
+      "seed": 8
+     }
+    ],
+    "front": [
+     {
+      "x0": -60,
+      "x1": 560,
+      "top": 1262,
+      "rmin": 30,
+      "rmax": 70,
+      "seed": 21
+     },
+     {
+      "x0": 480,
+      "x1": 1140,
+      "top": 1272,
+      "rmin": 34,
+      "rmax": 74,
+      "seed": 23
+     }
+    ]
+   },
+   "island": {
+    "cx": 640,
+    "deck_y": 880,
+    "rx": 300,
+    "ry": 48,
+    "rim": 28,
+    "dome_rx": 282,
+    "dome_ry": 250,
+    "tip": [
+     652,
+     1150
+    ],
+    "rock": [
+     [
+      372,
+      960
+     ],
+     [
+      430,
+      1004
+     ],
+     [
+      470,
+      1046
+     ],
+     [
+      540,
+      1078
+     ],
+     [
+      600,
+      1112
+     ],
+     [
+      652,
+      1150
+     ],
+     [
+      690,
+      1114
+     ],
+     [
+      760,
+      1082
+     ],
+     [
+      820,
+      1044
+     ],
+     [
+      880,
+      998
+     ],
+     [
+      915,
+      958
+     ]
+    ],
+    "facets": [
+     {
+      "c": "plate",
+      "pts": [
+       [
+        344,
+        902
+       ],
+       [
+        470,
+        910
+       ],
+       [
+        540,
+        1078
+       ],
+       [
+        470,
+        1046
+       ],
+       [
+        430,
+        1004
+       ],
+       [
+        372,
+        960
+       ]
+      ]
+     },
+     {
+      "c": "island0",
+      "pts": [
+       [
+        600,
+        910
+       ],
+       [
+        700,
+        910
+       ],
+       [
+        652,
+        1150
+       ],
+       [
+        600,
+        1112
+       ]
+      ]
+     },
+     {
+      "c": "island0",
+      "pts": [
+       [
+        800,
+        910
+       ],
+       [
+        936,
+        902
+       ],
+       [
+        915,
+        958
+       ],
+       [
+        880,
+        998
+       ],
+       [
+        820,
+        1044
+       ]
+      ]
+     },
+     {
+      "c": "plate",
+      "pts": [
+       [
+        700,
+        910
+       ],
+       [
+        800,
+        910
+       ],
+       [
+        760,
+        1082
+       ],
+       [
+        690,
+        1114
+       ]
+      ]
+     }
+    ],
+    "city": [
+     {
+      "base": 862,
+      "lit": 0.45,
+      "spire": {
+       "635": 24
+      },
+      "blocks": [
+       [
+        418,
+        34,
+        0.55,
+        "plate",
+        "island1"
+       ],
+       [
+        458,
+        40,
+        0.7,
+        "island0",
+        "island1"
+       ],
+       [
+        505,
+        36,
+        0.8,
+        "plate",
+        "island1"
+       ],
+       [
+        548,
+        44,
+        0.9,
+        "island0",
+        "island1"
+       ],
+       [
+        600,
+        30,
+        0.95,
+        "plate",
+        "island1"
+       ],
+       [
+        635,
+        40,
+        1.0,
+        "island0",
+        "island1"
+       ],
+       [
+        684,
+        34,
+        0.9,
+        "plate",
+        "island1"
+       ],
+       [
+        725,
+        44,
+        0.8,
+        "island0",
+        "island1"
+       ],
+       [
+        776,
+        36,
+        0.7,
+        "plate",
+        "island1"
+       ],
+       [
+        818,
+        40,
+        0.55,
+        "island0",
+        "island1"
+       ]
+      ]
+     },
+     {
+      "base": 905,
+      "lit": 0.6,
+      "blocks": [
+       [
+        440,
+        46,
+        0.35,
+        "sky1",
+        "island0"
+       ],
+       [
+        500,
+        40,
+        0.45,
+        "cloud_shadow0",
+        "island0"
+       ],
+       [
+        556,
+        52,
+        0.5,
+        "sky1",
+        "island0"
+       ],
+       [
+        622,
+        36,
+        0.62,
+        "cloud_shadow0",
+        "island0"
+       ],
+       [
+        670,
+        50,
+        0.5,
+        "sky1",
+        "island0"
+       ],
+       [
+        735,
+        42,
+        0.42,
+        "cloud_shadow0",
+        "island0"
+       ],
+       [
+        790,
+        48,
+        0.33,
+        "sky1",
+        "island0"
+       ]
+      ]
+     }
+    ],
+    "gardens": [
+     [
+      470,
+      918,
+      18,
+      5
+     ],
+     [
+      600,
+      922,
+      14,
+      4
+     ],
+     [
+      745,
+      920,
+      20,
+      5
+     ],
+     [
+      845,
+      912,
+      14,
+      4
+     ]
+    ],
+    "trees": [
+     [
+      455,
+      915,
+      7
+     ],
+     [
+      528,
+      921,
+      6
+     ],
+     [
+      585,
+      923,
+      7
+     ],
+     [
+      712,
+      922,
+      6
+     ],
+     [
+      770,
+      920,
+      7
+     ],
+     [
+      860,
+      910,
+      6
+     ]
+    ]
+   },
+   "ballast": [
+    {
+     "kind": "stamp",
+     "at": [
+      468,
+      1172
+     ],
+     "h": 40,
+     "anchor": [
+      450,
+      1025
+     ],
+     "s": 1.3
+    },
+    {
+     "kind": "drop",
+     "at": [
+      700,
+      1196
+     ],
+     "r": 30,
+     "flare": 30,
+     "anchor": [
+      640,
+      1138
+     ],
+     "tie": [
+      680,
+      1186
+     ],
+     "s": 1.3
+    },
+    {
+     "kind": "ingots",
+     "at": [
+      832,
+      1150
+     ],
+     "h": 40,
+     "anchor": [
+      790,
+      1063
+     ],
+     "silver": [
+      846,
+      1198
+     ],
+     "s": 1.3
+    },
+    {
+     "kind": "tag",
+     "at": [
+      978,
+      836
+     ],
+     "w": 58,
+     "h": 84,
+     "rot": 18,
+     "string": [
+      [
+       960,
+       800
+      ],
+      [
+       944,
+       812
+      ],
+      [
+       936,
+       836
+      ]
+     ],
+     "s": 1.25
+    },
+    {
+     "kind": "tag",
+     "at": [
+      1016,
+      724
+     ],
+     "w": 44,
+     "h": 64,
+     "rot": -16,
+     "string": [
+      [
+       1006,
+       700
+      ],
+      [
+       996,
+       716
+      ],
+      [
+       1000,
+       734
+      ]
+     ],
+     "s": 1.2
+    }
+   ]
+  }
+ ],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {
+   "text": "Nifty 2.1% below its record high (record 26,373.2 intraday, 5 Jan 2026; close 25,819.25 on Wed 25 Nov 2026)",
+   "cite": "NSE ind_close_all_05012026.csv + 25112026.csv; Mint 'Nifty recovers Monday's losses…' 25 Nov (notes.md N1, N3)"
+  },
+  {
+   "text": "US proposed tariff up to 25% on Indian goods (17% with a deal), 25 Nov 2026",
+   "cite": "Mint 'US proposes extra tariffs of up to 25%…' 25 Nov + ET 'US to cap India tariff at 17%…' 26 Nov (notes.md T1)"
+  },
+  {
+   "text": "Brent back near $95 a barrel by 8 am IST Thu 26 Nov 2026",
+   "cite": "ET 'Oil Price Today (November 26)…' ($94.66) + Mint/Reuters 'Indian shares set to extend gains…' ($94.7) (notes.md C2)"
+  },
+  {
+   "text": "Thursday, 26 November 2026 (post date)",
+   "cite": "calendar"
+  }
+ ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": ""
+  "claim": "Five things could stop the Nifty before its record.",
+  "tension": "stop",
+  "focal": "one floating island-city (the Nifty) with lit windows under a glass dome, just below a gold flag planted on the word 'record.'",
+  "oneThing": "The Nifty is close to its record, and five things today could hold it back.",
+  "gap": "Which of the five pulls hardest, and does the Nifty get to its record?",
+  "typePx": 122,
+  "contrast": 8.85,
+  "score": 5,
+  "style": "flat-vector dusk illustration (editor's visual language, learn mode): one floating island-city over a lit cloud sea, light sentence-case Switzer title in the violet sky",
+  "anchor": "",
+  "heroShare": 16,
+  "heroShareMethod": "island + dome + rock area from the recipe geometry / frame (dome half-ellipse 282x250, deck 300x48 + 28 rim, rock polygon). An illustration cover: COVER-PLAYBOOK section 6 (product hero at 35 % or more) is not the brief here; the island is still the largest and brightest-detailed shape",
+  "contrastMethod": "cream title #FFF3E4 against the 99th-percentile luminance of build/world.png inside the title box (worst 8.85, median 11.18); kicker 12.2",
+  "objects": "slide order: (1) the island near the record flag, (2) the rubber stamp printed 25% (US tariff), (3) the oil drop with a flare printed $95, (4) a gold bar with a smaller silver bar, (5) two SALE tags drifting off the island (parents selling stakes)"
  }
 }

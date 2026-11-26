@@ -24,11 +24,11 @@ Ledger: hook opening "five things could", CTA "save this and check…", last lin
 ## Structure
 HOOK: Five things could stop the Nifty before its record.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof): The Nifty is 2.1% below its record high. It closed Wednesday at 25,819, up 1.85% in one day.
+LOCK-IN (proof): The Nifty is 2.1% short of its record high. It closed Wednesday at 25,819, up 1.85% in one day.
 BODY 1 — insight: the month's 12% climb is foreign money in big companies; smaller companies sat Wednesday out, and the climb stalled just under 26,000.
 REHOOK 1: After the close, Washington moved.
 BODY 2 — insight: the 25% US tariff is a proposal with hearings in January, and it hits goods, not software, so Indian IT shares rose on Thursday.
-REHOOK 2: The tariff is months away. The oil bill is not.
+REHOOK 2: The tariff is months away. The oil bill is due now.
 BODY 3 — insight: cheap oil was one of Wednesday's two supports, and it has already turned back near $95, which leans on the rupee.
 REHOOK 3: The same night, gold hit its lowest level in over a year.
 BODY 4 — insight: gold fell on hot US inflation and bounced anyway; silver bounced harder, and analysts still call it a bounce, not a turn.
