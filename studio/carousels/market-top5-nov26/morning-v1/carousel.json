@@ -1,0 +1,256 @@
+{
+ "story": "market-top5-nov26",
+ "title": "Five things could stop the Nifty before its record.",
+ "theme": "noir",
+ "facts": "studio/carousels/market-top5-nov26/notes.md (every on-screen figure on two pages: Mint, ET or a primary source)",
+ "status": "v1 (editor 2026-11-26): carousel from the Top 5 now brief, made without asking; cover art = visual language; type = the previous post's clean system",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 2,
+  "REHOOK 1": 2,
+  "BODY 2": 3,
+  "REHOOK 2": 3,
+  "BODY 3": 4,
+  "REHOOK 3": 4,
+  "BODY 4": 5,
+  "REHOOK 4": 5,
+  "BODY 5": 6,
+  "CLOSING": 8,
+  "CTA": 8
+ },
+ "fonts": {
+  "head": "Zodiak",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "editorOverrides": {
+  "sameFont": "Use the same font style as previous post which was clena (editor 2026-11-26)"
+ },
+ "acronyms": [
+  "US",
+  "IT",
+  "MCX",
+  "LG",
+  "CTA",
+  "AG"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "market-top5-nov26-cover",
+   "look": "dusk-isle",
+   "slot": "signature",
+   "component": "HOOK",
+   "source": "editor-ref:studio/editor-assets/market-top5-nov26/cover-inspiration.png (visual language, learn mode)",
+   "kicker": "Thursday, 26 November",
+   "title": "Five things could stop the Nifty before its record.",
+   "sub": "",
+   "palette": {
+    "ground": "#5B2D7E",
+    "accent": "#FFC46B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "dusk-altimeter",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "source": "data:altimeter",
+   "src": "studio/carousels/market-top5-nov26/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "First: the market",
+    "The Nifty is 2.1% short of its record high.",
+    "Record high",
+    "26,373",
+    "Wednesday close",
+    "25,819",
+    "It added 1.85% of its value on Wednesday alone.",
+    "It has added 12% of its value this month.",
+    "After the close, Washington moved."
+   ],
+   "cite": "notes.md N3 (2.1% from the 26,373.2 intraday record, NSE + Mint), N1 (25,819.25, +1.85%: NSE + Mint + ET), N4 (12% this month, NSE + Mint)",
+   "palette": {
+    "ground": "#1B1233",
+    "accent": "#FFC46B"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "dusk-rate-bars",
+   "slot": "explainer",
+   "component": "BODY 2",
+   "source": "claude:rate-bars on a dusk horizon",
+   "src": "studio/carousels/market-top5-nov26/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Second: the US tariff",
+    "The US proposed a tariff on Indian goods.",
+    "25%",
+    "The rate the US proposed.",
+    "17%",
+    "The rate if India signs a trade deal.",
+    "Hearings start on 25 January 2027.",
+    "It covers goods only, so Indian IT shares rose on Thursday.",
+    "The tariff is months away. The oil bill is due now."
+   ],
+   "cite": "notes.md T1 (up to 25%, 17% cap with a deal: Mint + ET), T3/T4 (proposal; hearings 25 Jan 2027: Mint + ET), T6/T7 (goods only; IT shares rose: Mint + ET)",
+   "palette": {
+    "ground": "#E4DAF4",
+    "accent": "#5B2D7E"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "cloud-isle-oil-rig",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 3",
+   "source": "claude:floating oil-rig island × editor-ref:cover-inspiration.png (flat-vector dusk world)",
+   "src": "studio/carousels/market-top5-nov26/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "Third: oil",
+    "Brent is back",
+    "$95",
+    "Price per barrel at 8 am on Thursday.",
+    "It was below $90 earlier this week.",
+    "Dearer oil weighs on the rupee.",
+    "The same night, gold hit its lowest level in over a year."
+   ],
+   "cite": "notes.md C2 (Brent near $95 by 8 am Thu: ET + Mint), C1 (below $90 earlier this week: ET + Mint), C4 (oil and the rupee: ET + Mint)",
+   "palette": {
+    "ground": "#3A2563",
+    "accent": "#FFD48A"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "dusk-bullion-arcs",
+   "slot": "data",
+   "component": "BODY 4",
+   "source": "data:bullion stacks + bounce arcs",
+   "src": "studio/carousels/market-top5-nov26/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "Fourth: gold and silver",
+    "Gold fell, then bounced.",
+    "₹1,23,673",
+    "MCX gold for 10 grams hit this on Thursday.",
+    "On Wednesday, gold fell below $3,500 an ounce.",
+    "Silver bounced harder than gold.",
+    "The last test is closer to home: two parent companies are selling."
+   ],
+   "cite": "notes.md G4 (MCX gold ₹1,23,673 per 10 g, Thursday morning high: Mint + ET), G1/G2 (below $3,500, first since Sept 2025: Mint + ET), G6 (silver bounced harder: Mint + ET)",
+   "palette": {
+    "ground": "#0A3B4C",
+    "accent": "#FFD48A"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "dusk-stake-cards",
+   "slot": "proof",
+   "component": "BODY 5",
+   "source": "data:stake cards + drifting price tags",
+   "src": "studio/carousels/market-top5-nov26/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "copy": [
+    "Fifth: two parents selling",
+    "Two parents are selling Indian shares.",
+    "LG Electronics India",
+    "83%",
+    "LG's share of the company by 31 December, from 85%.",
+    "Schaeffler India",
+    "6%",
+    "A reported sale worth about ₹3,188 crore.",
+    "The public must hold at least a quarter of a listed company.",
+    "For LG, a listing rule forces the sale."
+   ],
+   "cite": "notes.md B1 (LG up to 2% by 31 Dec, 85% → 83%: Mint + ET citing LG's filing), B2 (25% minimum public shareholding: Mint + ET), B4 (Schaeffler AG up to 6%, about ₹3,188 crore, reported: Mint + ET)",
+   "palette": {
+    "ground": "#F4C6C0",
+    "accent": "#7A2459"
+   }
+  },
+  {
+   "type": "meme",
+   "look": "meme",
+   "slot": "meme",
+   "component": "REHOOK 4",
+   "source": "meme:jethalal-shock",
+   "format": "jethalal-shock",
+   "captions": {
+    "bar": "NIFTY NEAR A RECORD, THEN OIL, TARIFFS, GOLD AND TWO SELLERS SHOW UP"
+   },
+   "under": "Five tests on one Thursday.",
+   "next": "Here's the whole day in five lines."
+  },
+  {
+   "type": "clip",
+   "look": "dusk-ticket-islands",
+   "slot": "data",
+   "component": "CLOSING",
+   "source": "data:receipt card",
+   "receipt": true,
+   "cta": "Save this, and check at 3:30 pm which of the five moved the market.",
+   "src": "studio/carousels/market-top5-nov26/build/slide-8.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "Thursday, 26 November",
+    "The day in five lines.",
+    "The Nifty sits under its record.",
+    "The US proposed a tariff.",
+    "Oil turned dearer.",
+    "Gold fell, then bounced.",
+    "Two parents are selling shares.",
+    "The record is within reach. Watch oil and Washington first.",
+    "Save this, and check at 3:30 pm which of the five moved the market."
+   ],
+   "cite": "notes.md: summary of N3, T1, C2, G1/G4, B1/B4 (no new figures)",
+   "palette": {
+    "ground": "#241547",
+    "accent": "#FFC46B"
+   }
+  },
+  {
+   "type": "end",
+   "look": "dusk-sunrise-follow",
+   "slot": "signature-return",
+   "component": "CTA",
+   "source": "follow:big-calm",
+   "follow": "big-calm",
+   "line": "When markets shake, we show the numbers.",
+   "cta": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+   "clip": {
+    "src": "studio/carousels/market-top5-nov26/build/slide-9.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "chromeInk": "dark",
+   "copy": [
+    "When markets shake, we show the numbers.",
+    "Follow Rupee Mechanics for calm, clear takes on the big days.",
+    "Rupee Mechanics"
+   ],
+   "palette": {
+    "ground": "#FFA46B",
+    "accent": "#5B2D7E"
+   }
+  }
+ ],
+ "caption": "Five things could stop the Nifty before its record.\n\nThe Nifty closed Wednesday at 25,819, up 1.85%, and sits 2.1% below its record high. Then five things showed up: a US proposal of up to 25% tariffs on Indian goods (17% with a trade deal), Brent back near $95, gold below $3,500 before a bounce, and two foreign parents, LG and Schaeffler, selling Indian shares.\n\nThe record is within reach. Watch oil and Washington first.\n\nSave this, and check at 3:30 pm which of the five moved the market. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nIndex levels from NSE. Every figure checked on two sources. Schaeffler's sale is reported, not yet announced. Not investment advice. We explain; you decide."
+}

@@ -15,6 +15,8 @@ params
   island     {"cx", "deck_y", "rx", "ry", "rim", "dome_rx", "dome_ry"}
   ballast    [{"kind": "stamp|drop|ingots|tag", "at": [x, y] (object centre), "s" (scale about the centre), "anchor": [x, y] (rope start on the rock; omit = drifting), tag: "rot", "string"}]
   grain      neutral noise amplitude in 8-bit levels (3)
+  ceiling    {"y0", "y1", "alpha", "glints": [x…], "gap_x" (bracket x offset from the mast)} a glass slab across the frame + the gap bracket to the mast tip
+  island.mast {"top", "flag_w", "flag_h"}: a mast through the dome apex with a pennant (the hero's flag)
   hide_hero  true = draw the world without the island group (to measure the hero share by difference)
 """
 import math
@@ -30,6 +32,7 @@ def build(p, ctx):
     rng = np.random.default_rng(int(p.get("seed", 1)))
     pal = {k: tuple(int(v) for v in hex_rgb(h)) for k, h in p["pal"].items()}
 
+    anchors = {}
     T = [0.0, 0.0, 1.0]                                  # object transform: scale s about (cx, cy), for the ballast
 
     def tf(x, y):
@@ -180,16 +183,16 @@ def build(p, ctx):
 
         r2 = np.random.default_rng(int(p.get("seed", 1)) + 7)
 
-        def block(x, w, base, h, face, side, lit=0.55, spire=False):
+        def block(x, w, base, h, face, side, lit=0.55, spire=False, sign=0):
             d.polygon(P([(x + w, base), (x + w + w * 0.28, base - 8), (x + w + w * 0.28, base - h - 8), (x + w, base - h)]), fill=pal[side])
             d.rectangle(box(x, base - h, x + w, base), fill=pal[face])
             d.polygon(P([(x, base - h), (x + w, base - h), (x + w + w * 0.28, base - h - 8), (x + w * 0.28, base - h - 8)]), fill=pal["cloud_shadow0"])
             cols = max(1, int((w - 6) // 9))
             for row in range(int((h - 12) // 13)):
                 for c in range(cols):
-                    if r2.random() < lit:
-                        wx = x + 5 + c * 9
-                        wy = base - h + 9 + row * 13
+                    wx = x + 5 + c * 9
+                    wy = base - h + 9 + row * 13
+                    if r2.random() < lit and wy > base - h + sign:
                         d.rectangle(box(wx, wy, wx + 4, wy + 6.5), fill=pal["window"])
             if spire:
                 d.line(P([(x + w / 2, base - h), (x + w / 2, base - h - spire)]), fill=pal["rim"], width=int(2.2 * K))
@@ -198,9 +201,12 @@ def build(p, ctx):
 
         for row in isl["city"]:
             base = row["base"]
-            for bx_, bw, frac, face, side in row["blocks"]:
+            for blk in row["blocks"]:
+                bx_, bw, frac, face, side = blk[:5]
                 h = max(18, hmax(bx_ + bw / 2, base) * frac)
-                block(bx_, bw, base, h, face, side, lit=row.get("lit", 0.55), spire=row.get("spire", {}).get(str(bx_), False))
+                block(bx_, bw, base, h, face, side, lit=blk[5] if len(blk) > 5 else row.get("lit", 0.55),
+                      spire=row.get("spire", {}).get(str(bx_), False), sign=blk[6] if len(blk) > 6 else 0)
+                anchors.setdefault("blocks", []).append([bx_, round(base - h, 1), bw, round(base, 1)])
         # gardens + trees (mint, tiny)
         for gx, gy, gw, gh in isl.get("gardens", []):
             d.ellipse(box(gx - gw, gy - gh, gx + gw, gy + gh), fill=pal["green"])
@@ -223,6 +229,16 @@ def build(p, ctx):
         d.arc(box(icx - drx + 22, dy - dry + 22, icx + drx - 22, dy + dry - 22), 205, 248, fill=A("glass", 0.55), width=int(9 * K))
         d.arc(box(icx - drx + 44, dy - dry + 44, icx + drx - 44, dy + dry - 44), 210, 228, fill=A("glass", 0.35), width=int(4 * K))
         d.arc(box(icx - drx, dy - ry * 0.9, icx + drx, dy + ry * 0.9), 0, 180, fill=A("rim", 0.9), width=int(2.5 * K))
+        if isl.get("mast"):                                # the island's flag: a mast through the dome apex, pennant at its tip
+            ms = isl["mast"]
+            ax, ay = icx, dy - dry
+            y_base = min((b[1] for b in anchors.get("blocks", [])), default=ay + 30)    # the mast stands on the tallest tower
+            d.line(P([(ax, y_base), (ax, ms["top"] + 4)]), fill=pal["glass"], width=int(3.4 * K))
+            d.ellipse(box(ax - 9, ay - 4, ax + 9, ay + 4), fill=pal["rim"])
+            d.ellipse(box(ax - 4, ms["top"], ax + 4, ms["top"] + 8), fill=pal["glass"])
+            fw, fh = ms.get("flag_w", 56), ms.get("flag_h", 30)
+            d.polygon(P([(ax + 1.7, ms["top"] + 6), (ax + 1.7 + fw, ms["top"] + 6 + fh / 2), (ax + 1.7, ms["top"] + 6 + fh)]), fill=pal["window"])
+            anchors["mast"] = [ax, ms["top"]]
 
         # ---------------------------------------------------------------- ballast
         def rot(pts, c, deg):
@@ -257,8 +273,9 @@ def build(p, ctx):
                 cyd = y + 10
                 tipy = cyd - r * 2.05
                 fl = b.get("flare", 30)
-                d.polygon(P([(x, tipy - fl), (x + 11, tipy - fl * 0.35), (x + 7, tipy + 2), (x - 7, tipy + 2), (x - 12, tipy - fl * 0.45)]), fill=pal["counter"])
-                d.polygon(P([(x + 1, tipy - fl * 0.62), (x + 6, tipy - fl * 0.2), (x, tipy + 2), (x - 6, tipy - fl * 0.25)]), fill=pal["window"])
+                if fl:
+                    d.polygon(P([(x, tipy - fl), (x + 11, tipy - fl * 0.35), (x + 7, tipy + 2), (x - 7, tipy + 2), (x - 12, tipy - fl * 0.45)]), fill=pal["counter"])
+                    d.polygon(P([(x + 1, tipy - fl * 0.62), (x + 6, tipy - fl * 0.2), (x, tipy + 2), (x - 6, tipy - fl * 0.25)]), fill=pal["window"])
                 d.polygon(P([(x, tipy), (x + r * 0.86, cyd - r * 0.5), (x - r * 0.86, cyd - r * 0.5)]), fill=pal["oil"])
                 d.ellipse(box(x - r, cyd - r, x + r, cyd + r), fill=pal["oil"])
                 d.arc(box(x - r + 5, cyd - r + 5, x + r - 5, cyd + r - 5), 150, 215, fill=A("glass", 0.5), width=int(4 * K))
@@ -266,12 +283,20 @@ def build(p, ctx):
                 d.line(P([(x, tipy), (x - r * 0.86, cyd - r * 0.5)]), fill=A("rope", 0.6), width=int(1.6 * K))
                 d.line(P([(x, tipy), (x + r * 0.86, cyd - r * 0.5)]), fill=A("rope", 0.6), width=int(1.6 * K))
                 d.arc(box(x - r, cyd - r, x + r, cyd + r), -30, 210, fill=A("rope", 0.6), width=int(1.6 * K))
+                if b.get("arrow"):                         # price climbing: an up-chevron on the drop
+                    d.line(P([(x, cyd + 14), (x, cyd - 14)]), fill=pal["counter"], width=int(4 * K))
+                    d.line(P([(x - 11, cyd - 3), (x, cyd - 15), (x + 11, cyd - 3)]), fill=pal["counter"], width=int(4 * K), joint="curve")
             elif k == "ingots":                                # gold bar + a smaller silver bar hung under it
                 ingot(x, top, y, 1.0, "gold_top", "gold", "gold_end")
                 sx, sy0 = b.get("silver", [x + 14, y + 40])
                 d.line(P([(x, y + 26), (sx, sy0 - 4)]), fill=A("rope", 0.85), width=int(2 * K))
                 ingot(sx, sy0 - 4, sy0 + 10, 0.62, "silver_top", "silver", "silver_end")
                 d.line(P([(x - 24, top + 6), (x, top - 2), (x + 24, top + 6)]), fill=A("rope", 0.85), width=int(2 * K))
+            if b.get("bounce"):                            # bounce: motion arcs beside the bars
+                for side in (-1, 1):
+                    cxm = x + side * 64
+                    d.arc(box(cxm - 12, y - 6, cxm + 12, y + 18), 300 if side > 0 else 120, 60 if side > 0 else 240, fill=A("rope", 0.8), width=int(2.2 * K))
+                    d.arc(box(cxm - 6 + side * 10, y - 14, cxm + 18 + side * 10, y + 26), 300 if side > 0 else 120, 60 if side > 0 else 240, fill=A("rope", 0.55), width=int(2 * K))
             elif k == "tag":                                   # price tag with a hole, drifting (rotated), loose string
                 tw, th = b.get("w", 64), b.get("h", 92)
                 c = (x, top + 18)
@@ -286,6 +311,22 @@ def build(p, ctx):
 
     if not p.get("hide_hero"):
         hero()
+
+    T[:] = [0.0, 0.0, 1.0]
+    if p.get("ceiling"):                                 # a glass ceiling across the frame (the level the hero can't pass)
+        c = p["ceiling"]
+        d.rectangle(box(-4, c["y0"], ctx.W / ctx.scale + 4, c["y1"]), fill=A("glass", c.get("alpha", 0.16)))
+        d.line(P([(-4, c["y0"]), (ctx.W / ctx.scale + 4, c["y0"])]), fill=A("rim", 0.75), width=int(2 * K))
+        d.line(P([(-4, c["y1"]), (ctx.W / ctx.scale + 4, c["y1"])]), fill=A("rim", 0.95), width=int(2.6 * K))
+        for gx in c.get("glints", []):
+            d.line(P([(gx, c["y1"] - 2), (gx + 10, c["y0"] + 2)]), fill=A("glass", 0.45), width=int(2 * K))
+            d.line(P([(gx + 8, c["y1"] - 2), (gx + 14, c["y0"] + 5)]), fill=A("glass", 0.3), width=int(1.4 * K))
+        if c.get("gap_x") and anchors.get("mast"):        # gap bracket between the flag tip and the ceiling
+            gx, top = anchors["mast"][0] + c["gap_x"], anchors["mast"][1]
+            d.line(P([(gx, c["y1"] + 2), (gx, top + 4)]), fill=pal["rim"], width=int(2 * K))
+            d.line(P([(gx - 6, c["y1"] + 2), (gx + 6, c["y1"] + 2)]), fill=pal["rim"], width=int(2 * K))
+            d.line(P([(gx - 6, top + 4), (gx + 6, top + 4)]), fill=pal["rim"], width=int(2 * K))
+        anchors["ceiling"] = [c["y0"], c["y1"]]
     T[:] = [0.0, 0.0, 1.0]
 
     # ---------------------------------------------------------------- front bank (dark, lit rim)
@@ -301,3 +342,6 @@ def build(p, ctx):
         n = np.random.default_rng(int(p.get("seed", 1)) + 99).normal(0, amp, (ctx.H, ctx.W, 1)).astype(np.float32)
         arr = arr + n
     Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").save(ctx.out(p["out"]))
+    if not p.get("hide_hero") and p.get("ballast"):
+        import json
+        ctx.out("anchors.json").write_text(json.dumps(anchors))

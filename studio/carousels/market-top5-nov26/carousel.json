@@ -1,9 +1,9 @@
 {
  "story": "market-top5-nov26",
- "title": "Five things could stop the Nifty before its record.",
+ "title": "26,000 stopped the Nifty again, 25 points short.",
  "theme": "noir",
- "facts": "studio/carousels/market-top5-nov26/notes.md (every on-screen figure on two pages: Mint, ET or a primary source)",
- "status": "v1 (editor 2026-11-26): carousel from the Top 5 now brief, made without asking; cover art = visual language; type = the previous post's clean system",
+ "facts": "studio/carousels/market-top5-nov26/notes.md (v2 closing table; every on-screen figure on two pages: Mint, ET, NSE/BSE)",
+ "status": "v2 (editor 2026-11-26: \"Finalise the story we made today with closing prices and data\"): the closing wrap; v1 morning kept in morning-v1/",
  "structure": {
   "HOOK": 1,
   "LOCK-IN": 2,
@@ -28,12 +28,13 @@
   "sameFont": "Use the same font style as previous post which was clena (editor 2026-11-26)"
  },
  "acronyms": [
-  "US",
-  "IT",
-  "MCX",
-  "LG",
+  "AG",
   "CTA",
-  "AG"
+  "HCLTech",
+  "IT",
+  "LG",
+  "MCX",
+  "US"
  ],
  "slides": [
   {
@@ -43,8 +44,8 @@
    "slot": "signature",
    "component": "HOOK",
    "source": "editor-ref:studio/editor-assets/market-top5-nov26/cover-inspiration.png (visual language, learn mode)",
-   "kicker": "Thursday, 26 November",
-   "title": "Five things could stop the Nifty before its record.",
+   "kicker": "26 November · close",
+   "title": "26,000 stopped the Nifty again, 25 points short.",
    "sub": "",
    "palette": {
     "ground": "#5B2D7E",
@@ -56,23 +57,24 @@
    "look": "dusk-altimeter",
    "slot": "data",
    "component": "LOCK-IN",
-   "source": "data:altimeter",
+   "source": "data:altimeter + close",
    "src": "studio/carousels/market-top5-nov26/build/slide-2.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
     "First: the market",
-    "The Nifty is 2.1% short of its record high.",
-    "Record high",
+    "Stopped again at the wall.",
+    "Record",
     "26,373",
-    "Wednesday close",
-    "25,819",
-    "It added 1.85% of its value on Wednesday alone.",
-    "It has added 12% of its value this month.",
-    "After the close, Washington moved."
+    "25,884.50",
+    "Thursday close",
+    "The Nifty touched 25,975, then slipped below Wednesday's close.",
+    "It gained 0.25% of its value on the day.",
+    "A climb of 1.9% would take it to a new record.",
+    "On tariff day, the Nifty's top gainers were mostly IT companies."
    ],
-   "cite": "notes.md N3 (2.1% from the 26,373.2 intraday record, NSE + Mint), N1 (25,819.25, +1.85%: NSE + Mint + ET), N4 (12% this month, NSE + Mint)",
+   "cite": "notes.md K1 (close 25,884.50, +0.25%: NSE + Mint + ET), K2 (high 25,974.95, below Wednesday's close intraday: NSE + ET), K3 (1.9% to the 26,373.20 record: NSE + Mint, computed), K8 (IT among top gainers: NSE + ET)",
    "palette": {
     "ground": "#1B1233",
     "accent": "#FFC46B"
@@ -80,26 +82,25 @@
   },
   {
    "type": "clip",
-   "look": "dusk-rate-bars",
+   "look": "dusk-rising-columns",
    "slot": "explainer",
    "component": "BODY 2",
-   "source": "claude:rate-bars on a dusk horizon",
+   "source": "claude:rising columns on a lavender dusk",
    "src": "studio/carousels/market-top5-nov26/build/slide-3.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
     "Second: the US tariff",
-    "The US proposed a tariff on Indian goods.",
-    "25%",
-    "The rate the US proposed.",
-    "17%",
-    "The rate if India signs a trade deal.",
-    "Hearings start on 25 January 2027.",
-    "It covers goods only, so Indian IT shares rose on Thursday.",
-    "The tariff is months away. The oil bill is due now."
+    "IT shares led the day.",
+    "+3.66%",
+    "Nifty IT gain, Thursday",
+    "The proposed US tariff is on goods. IT companies sell services.",
+    "The IT index closed at its high for the day.",
+    "HCLTech gained over 6% of its value.",
+    "Two foreign parents were selling Indian shares the same day."
    ],
-   "cite": "notes.md T1 (up to 25%, 17% cap with a deal: Mint + ET), T3/T4 (proposal; hearings 25 Jan 2027: Mint + ET), T6/T7 (goods only; IT shares rose: Mint + ET)",
+   "cite": "notes.md T8 (tariff on goods: Mint + ET), I1 (Nifty IT +3.66% to 33,386.95, closed at its high: NSE + ET), K8 (HCLTech over 6%: NSE 6.42% + ET 6%)",
    "palette": {
     "ground": "#E4DAF4",
     "accent": "#5B2D7E"
@@ -107,25 +108,26 @@
   },
   {
    "type": "clip",
-   "look": "cloud-isle-oil-rig",
-   "wild": true,
-   "slot": "wild",
+   "look": "dusk-stake-cards",
+   "slot": "proof",
    "component": "BODY 3",
-   "source": "claude:floating oil-rig island × editor-ref:cover-inspiration.png (flat-vector dusk world)",
+   "source": "data:stake cards + drifting tags",
    "src": "studio/carousels/market-top5-nov26/build/slide-4.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
-    "Third: oil",
-    "Brent is back",
-    "$95",
-    "Price per barrel at 8 am on Thursday.",
-    "It was below $90 earlier this week.",
-    "Dearer oil weighs on the rupee.",
-    "The same night, gold hit its lowest level in over a year."
+    "Third: two parents selling",
+    "Their shares split ways.",
+    "LG Electronics India",
+    "−3.32%",
+    "Its parent has until 31 December to sell up to 2% of the company.",
+    "Schaeffler India",
+    "+2.8%",
+    "Its parent sold shares in block deals on Thursday, below Wednesday's price.",
+    "The risk that grew all day was oil."
    ],
-   "cite": "notes.md C2 (Brent near $95 by 8 am Thu: ET + Mint), C1 (below $90 earlier this week: ET + Mint), C4 (oil and the rupee: ET + Mint)",
+   "cite": "notes.md B6 (LG −3.32% to ₹1,758.10: NSE + ET), B1 (up to 2% by 31 Dec: Mint + ET citing the filing), B7 (Schaeffler +2.8% to ₹3,701.70: NSE + ET), B8 (block deals executed below Wednesday's price: NSE trade record + company Form B to NSE; words only)",
    "palette": {
     "ground": "#3A2563",
     "accent": "#FFD48A"
@@ -133,24 +135,25 @@
   },
   {
    "type": "clip",
-   "look": "dusk-bullion-arcs",
-   "slot": "data",
+   "look": "cloud-isle-oil-rig",
+   "wild": true,
+   "slot": "wild",
    "component": "BODY 4",
-   "source": "data:bullion stacks + bounce arcs",
+   "source": "claude:floating oil-rig island × editor-ref:cover-inspiration.png (flat-vector dusk world)",
    "src": "studio/carousels/market-top5-nov26/build/slide-5.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
-    "Fourth: gold and silver",
-    "Gold fell, then bounced.",
-    "₹1,23,673",
-    "MCX gold for 10 grams hit this on Thursday.",
-    "On Wednesday, gold fell below $3,500 an ounce.",
-    "Silver bounced harder than gold.",
-    "The last test is closer to home: two parent companies are selling."
+    "Fourth: oil",
+    "Oil kept climbing.",
+    "$95",
+    "Brent, 8 am",
+    "Brent, the global oil price per barrel, kept climbing after 8 am.",
+    "Dearer oil pushed the rupee and government bond prices lower.",
+    "Meanwhile, gold and silver bounced back from their lows."
    ],
-   "cite": "notes.md G4 (MCX gold ₹1,23,673 per 10 g, Thursday morning high: Mint + ET), G1/G2 (below $3,500, first since Sept 2025: Mint + ET), G6 (silver bounced harder: Mint + ET)",
+   "cite": "notes.md C2 (Brent near $95 at 8 am: ET + Mint), C6 (kept climbing: words), R4/R5 (rupee and bond prices lower: NSE + ET, words)",
    "palette": {
     "ground": "#0A3B4C",
     "accent": "#FFD48A"
@@ -158,27 +161,24 @@
   },
   {
    "type": "clip",
-   "look": "dusk-stake-cards",
-   "slot": "proof",
+   "look": "dusk-bullion-arcs",
+   "slot": "data",
    "component": "BODY 5",
-   "source": "data:stake cards + drifting price tags",
+   "source": "data:bullion stacks + bounce arcs",
    "src": "studio/carousels/market-top5-nov26/build/slide-6.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "dark",
    "copy": [
-    "Fifth: two parents selling",
-    "Two parents are selling Indian shares.",
-    "LG Electronics India",
-    "83%",
-    "LG's share of the company by 31 December, from 85%.",
-    "Schaeffler India",
-    "6%",
-    "A reported sale worth about ₹3,188 crore.",
-    "The public must hold at least a quarter of a listed company.",
-    "For LG, a listing rule forces the sale."
+    "Fifth: gold and silver",
+    "Silver bounced harder than gold.",
+    "+3.2%",
+    "MCX silver price, midday",
+    "Gold rose about 1.2% of its price by then.",
+    "Analysts said the outlook stays cautious.",
+    "These are midday readings from MCX, India's commodity exchange."
    ],
-   "cite": "notes.md B1 (LG up to 2% by 31 Dec, 85% → 83%: Mint + ET citing LG's filing), B2 (25% minimum public shareholding: Mint + ET), B4 (Schaeffler AG up to 6%, about ₹3,188 crore, reported: Mint + ET)",
+   "cite": "notes.md G8 (MCX silver +3.2%, gold +1.2% by midday: Mint 11:01 + ET 14:14), G9 (analysts' cautious outlook, as theirs: Mint + ET)",
    "palette": {
     "ground": "#F4C6C0",
     "accent": "#7A2459"
@@ -192,10 +192,10 @@
    "source": "meme:jethalal-shock",
    "format": "jethalal-shock",
    "captions": {
-    "bar": "NIFTY NEAR A RECORD, THEN OIL, TARIFFS, GOLD AND TWO SELLERS SHOW UP"
+    "bar": "THE NIFTY, WALKING INTO THE SAME WALL FOR A SECOND DAY"
    },
-   "under": "Five tests on one Thursday.",
-   "next": "Here's the whole day in five lines."
+   "under": "Same wall, second day.",
+   "next": "Here's the whole close on one card."
   },
   {
    "type": "clip",
@@ -204,23 +204,23 @@
    "component": "CLOSING",
    "source": "data:receipt card",
    "receipt": true,
-   "cta": "Save this, and check at 3:30 pm which of the five moved the market.",
+   "cta": "Save this, and check it against Friday's opening bell.",
    "src": "studio/carousels/market-top5-nov26/build/slide-8.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "light",
    "copy": [
     "Thursday, 26 November",
-    "The day in five lines.",
-    "The Nifty sits under its record.",
-    "The US proposed a tariff.",
-    "Oil turned dearer.",
-    "Gold fell, then bounced.",
-    "Two parents are selling shares.",
-    "The record is within reach. Watch oil and Washington first.",
-    "Save this, and check at 3:30 pm which of the five moved the market."
+    "The close in five lines.",
+    "The Nifty stalled under its wall again.",
+    "IT shares led on tariff day.",
+    "One parent sold; one has until December.",
+    "Oil climbed, and the rupee slipped.",
+    "Gold and silver bounced.",
+    "Friday starts at the same wall, with dearer oil.",
+    "Save this, and check it against Friday's opening bell."
    ],
-   "cite": "notes.md: summary of N3, T1, C2, G1/G4, B1/B4 (no new figures)",
+   "cite": "notes.md: summary of K1–K3, I1, B6–B8, C6/R4, G8 (no new figures)",
    "palette": {
     "ground": "#241547",
     "accent": "#FFC46B"
@@ -252,5 +252,5 @@
    }
   }
  ],
- "caption": "Five things could stop the Nifty before its record.\n\nThe Nifty closed Wednesday at 25,819, up 1.85%, and sits 2.1% below its record high. Then five things showed up: a US proposal of up to 25% tariffs on Indian goods (17% with a trade deal), Brent back near $95, gold below $3,500 before a bounce, and two foreign parents, LG and Schaeffler, selling Indian shares.\n\nThe record is within reach. Watch oil and Washington first.\n\nSave this, and check at 3:30 pm which of the five moved the market. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nIndex levels from NSE. Every figure checked on two sources. Schaeffler's sale is reported, not yet announced. Not investment advice. We explain; you decide."
+ "caption": "26,000 stopped the Nifty again, 25 points short.\n\nThe Nifty touched 25,975 on Thursday, slipped below Wednesday's close, and ended at 25,884.50, up 0.25%. The Sensex closed at 84,328.59, up 390 points. On tariff day, IT shares led, with the Nifty IT index up 3.66% and closing at its high. Schaeffler's parent sold shares in block deals and the stock still rose; LG's parent has until 31 December to sell up to 2%, and its shares fell 3.32%. Oil kept climbing, and the rupee and bond prices slipped. Gold and silver bounced. US markets were shut for Thanksgiving.\n\nFriday starts at the same wall, with dearer oil.\n\nSave this, and check it against Friday's opening bell. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nIndex levels from NSE. Every figure checked on two sources. Not investment advice. We explain; you decide."
 }

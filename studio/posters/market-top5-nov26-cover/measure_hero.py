@@ -33,7 +33,7 @@ none = build(out="_m_none.png", hide_hero=True)
 island = build(out="_m_island.png", ballast=[])
 hero = np.abs(full - none).max(2) > 6
 isl = np.abs(island - none).max(2) > 6
-print(f"hero group (island + dome + rock + ropes + 5 objects): {hero.mean() * 100:.1f} % of the frame")
+print(f"hero group (island + dome + mast + rock + ropes + objects): {hero.mean() * 100:.1f} % of the frame")
 print(f"island alone (dome + city + deck + rock):              {isl.mean() * 100:.1f} %")
 Image.fromarray((hero * 255).astype(np.uint8)).save(ctx.out("hero-mask.png"))
 for n in ("_m_full.png", "_m_none.png", "_m_island.png"):
