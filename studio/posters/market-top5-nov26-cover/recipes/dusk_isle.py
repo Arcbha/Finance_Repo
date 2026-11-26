@@ -15,6 +15,7 @@ params
   island     {"cx", "deck_y", "rx", "ry", "rim", "dome_rx", "dome_ry"}
   ballast    [{"kind": "stamp|drop|ingots|tag", "at": [x, y] (object centre), "s" (scale about the centre), "anchor": [x, y] (rope start on the rock; omit = drifting), tag: "rot", "string"}]
   grain      neutral noise amplitude in 8-bit levels (3)
+  hide_hero  true = draw the world without the island group (to measure the hero share by difference)
 """
 import math
 import numpy as np
@@ -145,138 +146,146 @@ def build(p, ctx):
         bank(cl["x0"], cl["x1"], cl["top"], cl["base"], cl["rmin"], cl["rmax"], cl["seed"], top_c=pal["cloud_lit1"],
              bot_c=pal["cloud_lit2"], rim_c=pal["cloud_lit0"], rim_w=3, shade_c=pal["cloud_shadow0"], shade_w=0)
 
-    # ---------------------------------------------------------------- island
-    isl = p["island"]
-    icx, dy, rx, ry, rim_h = isl["cx"], isl["deck_y"], isl["rx"], isl["ry"], isl["rim"]
-    tip = isl["tip"]
-    rock = [(icx - rx + 4, dy + 22)] + [tuple(q) for q in isl["rock"]] + [(icx + rx - 4, dy + 22)]
-    d.polygon(P(rock), fill=pal["island1"])
-    for f in isl["facets"]:
-        d.polygon(P(f["pts"]), fill=pal[f["c"]])
-    # backlight: warm rim on the rock's silhouette
-    d.line(P(rock[1:-1]), fill=A("cloud_lit1", 0.9), width=int(2.4 * K), joint="curve")
-    # deck rim band + deck top
-    d.ellipse(box(icx - rx, dy + rim_h - ry, icx + rx, dy + rim_h + ry), fill=pal["sky1"])
-    d.rectangle(box(icx - rx, dy, icx + rx, dy + rim_h), fill=pal["sky1"])
-    d.arc(box(icx - rx, dy + rim_h - ry, icx + rx, dy + rim_h + ry), 0, 180, fill=pal["cloud_shadow0"], width=int(2 * K))
-    # rim lights along the band
-    for i in range(23):
-        t = -0.92 + i * (1.84 / 22)
-        x = icx + rx * t
-        y = dy + rim_h * 0.55 + ry * math.sqrt(max(0, 1 - t * t))
-        d.ellipse(box(x - 2.2, y - 2.2, x + 2.2, y + 2.2), fill=A("window", 0.85))
-    d.ellipse(box(icx - rx, dy - ry, icx + rx, dy + ry), fill=pal["plate"])
-    d.arc(box(icx - rx, dy - ry, icx + rx, dy + ry), 180, 360, fill=pal["sky2"], width=int(2 * K))
+    def hero():                                          # the island, its city + dome, and the ballast (hide_hero skips it: hero-share measure)
+        nonlocal d
+        # ---------------------------------------------------------------- island
+        isl = p["island"]
+        icx, dy, rx, ry, rim_h = isl["cx"], isl["deck_y"], isl["rx"], isl["ry"], isl["rim"]
+        tip = isl["tip"]
+        rock = [(icx - rx + 4, dy + 22)] + [tuple(q) for q in isl["rock"]] + [(icx + rx - 4, dy + 22)]
+        d.polygon(P(rock), fill=pal["island1"])
+        for f in isl["facets"]:
+            d.polygon(P(f["pts"]), fill=pal[f["c"]])
+        # backlight: warm rim on the rock's silhouette
+        d.line(P(rock[1:-1]), fill=A("cloud_lit1", 0.9), width=int(2.4 * K), joint="curve")
+        # deck rim band + deck top
+        d.ellipse(box(icx - rx, dy + rim_h - ry, icx + rx, dy + rim_h + ry), fill=pal["sky1"])
+        d.rectangle(box(icx - rx, dy, icx + rx, dy + rim_h), fill=pal["sky1"])
+        d.arc(box(icx - rx, dy + rim_h - ry, icx + rx, dy + rim_h + ry), 0, 180, fill=pal["cloud_shadow0"], width=int(2 * K))
+        # rim lights along the band
+        for i in range(23):
+            t = -0.92 + i * (1.84 / 22)
+            x = icx + rx * t
+            y = dy + rim_h * 0.55 + ry * math.sqrt(max(0, 1 - t * t))
+            d.ellipse(box(x - 2.2, y - 2.2, x + 2.2, y + 2.2), fill=A("window", 0.85))
+        d.ellipse(box(icx - rx, dy - ry, icx + rx, dy + ry), fill=pal["plate"])
+        d.arc(box(icx - rx, dy - ry, icx + rx, dy + ry), 180, 360, fill=pal["sky2"], width=int(2 * K))
 
-    # city: two rows of blocks inside the dome
-    drx, dry = isl["dome_rx"], isl["dome_ry"]
+        # city: two rows of blocks inside the dome
+        drx, dry = isl["dome_rx"], isl["dome_ry"]
 
-    def hmax(x, base):
-        u = (x - icx) / drx
-        return 0 if abs(u) >= 1 else dry * math.sqrt(1 - u * u) * 0.86 - (dy - base)
+        def hmax(x, base):
+            u = (x - icx) / drx
+            return 0 if abs(u) >= 1 else dry * math.sqrt(1 - u * u) * 0.86 - (dy - base)
 
-    r2 = np.random.default_rng(int(p.get("seed", 1)) + 7)
+        r2 = np.random.default_rng(int(p.get("seed", 1)) + 7)
 
-    def block(x, w, base, h, face, side, lit=0.55, spire=False):
-        d.polygon(P([(x + w, base), (x + w + w * 0.28, base - 8), (x + w + w * 0.28, base - h - 8), (x + w, base - h)]), fill=pal[side])
-        d.rectangle(box(x, base - h, x + w, base), fill=pal[face])
-        d.polygon(P([(x, base - h), (x + w, base - h), (x + w + w * 0.28, base - h - 8), (x + w * 0.28, base - h - 8)]), fill=pal["cloud_shadow0"])
-        cols = max(1, int((w - 6) // 9))
-        for row in range(int((h - 12) // 13)):
-            for c in range(cols):
-                if r2.random() < lit:
-                    wx = x + 5 + c * 9
-                    wy = base - h + 9 + row * 13
-                    d.rectangle(box(wx, wy, wx + 4, wy + 6.5), fill=pal["window"])
-        if spire:
-            d.line(P([(x + w / 2, base - h), (x + w / 2, base - h - spire)]), fill=pal["rim"], width=int(2.2 * K))
-            sx, sy_ = x + w / 2, base - h - spire
-            d.ellipse(box(sx - 4, sy_ - 4, sx + 4, sy_ + 4), fill=pal["window"])
+        def block(x, w, base, h, face, side, lit=0.55, spire=False):
+            d.polygon(P([(x + w, base), (x + w + w * 0.28, base - 8), (x + w + w * 0.28, base - h - 8), (x + w, base - h)]), fill=pal[side])
+            d.rectangle(box(x, base - h, x + w, base), fill=pal[face])
+            d.polygon(P([(x, base - h), (x + w, base - h), (x + w + w * 0.28, base - h - 8), (x + w * 0.28, base - h - 8)]), fill=pal["cloud_shadow0"])
+            cols = max(1, int((w - 6) // 9))
+            for row in range(int((h - 12) // 13)):
+                for c in range(cols):
+                    if r2.random() < lit:
+                        wx = x + 5 + c * 9
+                        wy = base - h + 9 + row * 13
+                        d.rectangle(box(wx, wy, wx + 4, wy + 6.5), fill=pal["window"])
+            if spire:
+                d.line(P([(x + w / 2, base - h), (x + w / 2, base - h - spire)]), fill=pal["rim"], width=int(2.2 * K))
+                sx, sy_ = x + w / 2, base - h - spire
+                d.ellipse(box(sx - 4, sy_ - 4, sx + 4, sy_ + 4), fill=pal["window"])
 
-    for row in isl["city"]:
-        base = row["base"]
-        for bx_, bw, frac, face, side in row["blocks"]:
-            h = max(18, hmax(bx_ + bw / 2, base) * frac)
-            block(bx_, bw, base, h, face, side, lit=row.get("lit", 0.55), spire=row.get("spire", {}).get(str(bx_), False))
-    # gardens + trees (mint, tiny)
-    for gx, gy, gw, gh in isl.get("gardens", []):
-        d.ellipse(box(gx - gw, gy - gh, gx + gw, gy + gh), fill=pal["green"])
-    for tx, ty, tr in isl.get("trees", []):
-        d.line(P([(tx, ty), (tx, ty - tr * 1.2)]), fill=pal["island1"], width=int(2 * K))
-        d.ellipse(box(tx - tr, ty - tr * 2.6, tx + tr, ty - tr * 0.6), fill=pal["green"])
+        for row in isl["city"]:
+            base = row["base"]
+            for bx_, bw, frac, face, side in row["blocks"]:
+                h = max(18, hmax(bx_ + bw / 2, base) * frac)
+                block(bx_, bw, base, h, face, side, lit=row.get("lit", 0.55), spire=row.get("spire", {}).get(str(bx_), False))
+        # gardens + trees (mint, tiny)
+        for gx, gy, gw, gh in isl.get("gardens", []):
+            d.ellipse(box(gx - gw, gy - gh, gx + gw, gy + gh), fill=pal["green"])
+        for tx, ty, tr in isl.get("trees", []):
+            d.line(P([(tx, ty), (tx, ty - tr * 1.2)]), fill=pal["island1"], width=int(2 * K))
+            d.ellipse(box(tx - tr, ty - tr * 2.6, tx + tr, ty - tr * 0.6), fill=pal["green"])
 
-    # glass dome
-    dome = box(icx - drx, dy - dry, icx + drx, dy + dry)
-    m = Image.new("L", (W, H), 0)
-    md = ImageDraw.Draw(m)
-    md.pieslice(dome, 180, 360, fill=int(0.10 * 255))
-    inner = box(icx - drx + 16, dy - dry + 16, icx + drx - 16, dy + dry - 16)
-    md.pieslice(dome, 180, 360, fill=int(0.22 * 255))
-    md.pieslice(inner, 180, 360, fill=int(0.08 * 255))
-    img.paste(pal["glass"], (0, 0), m)
-    del m
-    d = ImageDraw.Draw(img, "RGBA")
-    d.arc(dome, 180, 360, fill=pal["rim"], width=int(3 * K))
-    d.arc(box(icx - drx + 22, dy - dry + 22, icx + drx - 22, dy + dry - 22), 205, 248, fill=A("glass", 0.55), width=int(9 * K))
-    d.arc(box(icx - drx + 44, dy - dry + 44, icx + drx - 44, dy + dry - 44), 210, 228, fill=A("glass", 0.35), width=int(4 * K))
-    d.arc(box(icx - drx, dy - ry * 0.9, icx + drx, dy + ry * 0.9), 0, 180, fill=A("rim", 0.9), width=int(2.5 * K))
+        # glass dome
+        dome = box(icx - drx, dy - dry, icx + drx, dy + dry)
+        m = Image.new("L", (W, H), 0)
+        md = ImageDraw.Draw(m)
+        md.pieslice(dome, 180, 360, fill=int(0.10 * 255))
+        inner = box(icx - drx + 16, dy - dry + 16, icx + drx - 16, dy + dry - 16)
+        md.pieslice(dome, 180, 360, fill=int(0.22 * 255))
+        md.pieslice(inner, 180, 360, fill=int(0.08 * 255))
+        img.paste(pal["glass"], (0, 0), m)
+        del m
+        d = ImageDraw.Draw(img, "RGBA")
+        d.arc(dome, 180, 360, fill=pal["rim"], width=int(3 * K))
+        d.arc(box(icx - drx + 22, dy - dry + 22, icx + drx - 22, dy + dry - 22), 205, 248, fill=A("glass", 0.55), width=int(9 * K))
+        d.arc(box(icx - drx + 44, dy - dry + 44, icx + drx - 44, dy + dry - 44), 210, 228, fill=A("glass", 0.35), width=int(4 * K))
+        d.arc(box(icx - drx, dy - ry * 0.9, icx + drx, dy + ry * 0.9), 0, 180, fill=A("rim", 0.9), width=int(2.5 * K))
 
-    # ---------------------------------------------------------------- ballast
-    def rot(pts, c, deg):
-        a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
-        return [(c[0] + (u - c[0]) * ca - (v - c[1]) * sa, c[1] + (u - c[0]) * sa + (v - c[1]) * ca) for u, v in pts]
+        # ---------------------------------------------------------------- ballast
+        def rot(pts, c, deg):
+            a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
+            return [(c[0] + (u - c[0]) * ca - (v - c[1]) * sa, c[1] + (u - c[0]) * sa + (v - c[1]) * ca) for u, v in pts]
 
-    def ingot(x, top, y, s, c_top, c_face, c_end):
-        d.polygon(P([(x - 30 * s, top + 6 * s), (x + 30 * s, top + 6 * s), (x + 40 * s, top + 24 * s), (x - 40 * s, top + 24 * s)]), fill=pal[c_top])
-        d.polygon(P([(x - 40 * s, top + 24 * s), (x + 40 * s, top + 24 * s), (x + 48 * s, top + 24 * s + (y + 26 - top - 24) * s),
-                     (x - 48 * s, top + 24 * s + (y + 26 - top - 24) * s)]), fill=pal[c_face])
-        d.polygon(P([(x + 40 * s, top + 24 * s), (x + 30 * s, top + 6 * s), (x + 36 * s, top + 6 * s), (x + 54 * s, top + 24 * s + (y + 20 - top - 24) * s),
-                     (x + 48 * s, top + 24 * s + (y + 26 - top - 24) * s)]), fill=pal[c_end])
+        def ingot(x, top, y, s, c_top, c_face, c_end):
+            d.polygon(P([(x - 30 * s, top + 6 * s), (x + 30 * s, top + 6 * s), (x + 40 * s, top + 24 * s), (x - 40 * s, top + 24 * s)]), fill=pal[c_top])
+            d.polygon(P([(x - 40 * s, top + 24 * s), (x + 40 * s, top + 24 * s), (x + 48 * s, top + 24 * s + (y + 26 - top - 24) * s),
+                         (x - 48 * s, top + 24 * s + (y + 26 - top - 24) * s)]), fill=pal[c_face])
+            d.polygon(P([(x + 40 * s, top + 24 * s), (x + 30 * s, top + 6 * s), (x + 36 * s, top + 6 * s), (x + 54 * s, top + 24 * s + (y + 20 - top - 24) * s),
+                         (x + 48 * s, top + 24 * s + (y + 26 - top - 24) * s)]), fill=pal[c_end])
 
-    for b in p["ballast"]:
-        x, y = b["at"]
-        top = y - b.get("h", 40) / 2
-        T[:] = [x, y, float(b.get("s", 1.0))]
-        if b.get("anchor"):
-            ax, ay = b["anchor"]
-            tx, ty = tf(*b.get("tie", (x, top)))
-            d.line([(ax * K, ay * K), (tx, ty)], fill=A("rope", 0.95), width=int(2.8 * K))
-        k = b["kind"]
-        if k == "stamp":                                   # rubber stamp: knob, neck, block
-            d.ellipse(box(x - 14, top - 2, x + 14, top + 26), fill=pal["island1"])
-            d.arc(box(x - 14, top - 2, x + 14, top + 26), 200, 290, fill=pal["cloud_shadow0"], width=int(2 * K))
-            d.rectangle(box(x - 7, top + 22, x + 7, top + 36), fill=pal["island0"])
-            d.rounded_rectangle(box(x - 48, top + 34, x + 48, y + 40), radius=6 * K, fill=pal["island1"])
-            d.rectangle(box(x - 48, y + 33, x + 48, y + 40), fill=pal["island0"])
-            d.line(P([(x - 42, top + 36), (x + 42, top + 36)]), fill=pal["cloud_shadow0"], width=int(2 * K))
-        elif k == "drop":                                  # oil drop with a flare flame on its tip
-            r = b.get("r", 32)
-            cyd = y + 10
-            tipy = cyd - r * 2.05
-            fl = b.get("flare", 30)
-            d.polygon(P([(x, tipy - fl), (x + 11, tipy - fl * 0.35), (x + 7, tipy + 2), (x - 7, tipy + 2), (x - 12, tipy - fl * 0.45)]), fill=pal["counter"])
-            d.polygon(P([(x + 1, tipy - fl * 0.62), (x + 6, tipy - fl * 0.2), (x, tipy + 2), (x - 6, tipy - fl * 0.25)]), fill=pal["window"])
-            d.polygon(P([(x, tipy), (x + r * 0.86, cyd - r * 0.5), (x - r * 0.86, cyd - r * 0.5)]), fill=pal["oil"])
-            d.ellipse(box(x - r, cyd - r, x + r, cyd + r), fill=pal["oil"])
-            d.arc(box(x - r + 5, cyd - r + 5, x + r - 5, cyd + r - 5), 150, 215, fill=A("glass", 0.5), width=int(4 * K))
-            d.arc(box(x - r, cyd - r, x + r, cyd + r), 300, 30, fill=pal["cloud_shadow0"], width=int(2 * K))
-        elif k == "ingots":                                # gold bar + a smaller silver bar hung under it
-            ingot(x, top, y, 1.0, "gold_top", "gold", "gold_end")
-            sx, sy0 = b.get("silver", [x + 14, y + 40])
-            d.line(P([(x, y + 26), (sx, sy0 - 4)]), fill=A("rope", 0.85), width=int(2 * K))
-            ingot(sx, sy0 - 4, sy0 + 10, 0.62, "silver_top", "silver", "silver_end")
-            d.line(P([(x - 24, top + 6), (x, top - 2), (x + 24, top + 6)]), fill=A("rope", 0.85), width=int(2 * K))
-        elif k == "tag":                                   # price tag with a hole, drifting (rotated), loose string
-            tw, th = b.get("w", 64), b.get("h", 92)
-            c = (x, top + 18)
-            pts = rot([(x, top), (x + tw / 2, top + 22), (x + tw / 2, top + th), (x - tw / 2, top + th), (x - tw / 2, top + 22)], c, b.get("rot", 0))
-            d.polygon(P(pts), fill=pal["island1"])
-            d.line(P([pts[1], pts[2]]), fill=pal["cloud_shadow0"], width=int(2 * K))
-            hc = rot([(x, top + 19)], c, b.get("rot", 0))[0]
-            d.ellipse(box(hc[0] - 5, hc[1] - 5, hc[0] + 5, hc[1] + 5), fill=pal["rope"])
-            if b.get("string"):
-                d.line(P([hc] + [tuple(q) for q in b["string"]]), fill=A("rope", 0.7), width=int(1.8 * K), joint="curve")
+        for b in p["ballast"]:
+            x, y = b["at"]
+            top = y - b.get("h", 40) / 2
+            T[:] = [x, y, float(b.get("s", 1.0))]
+            if b.get("anchor"):
+                ax, ay = b["anchor"]
+                tx, ty = tf(*b.get("tie", (x, top)))
+                d.line([(ax * K, ay * K), (tx, ty)], fill=A("rope", 0.95), width=int(2.8 * K))
+            k = b["kind"]
+            if k == "stamp":                                   # rubber stamp: knob, neck, block
+                d.ellipse(box(x - 14, top - 2, x + 14, top + 26), fill=pal["island1"])
+                d.arc(box(x - 14, top - 2, x + 14, top + 26), 200, 290, fill=pal["cloud_shadow0"], width=int(2 * K))
+                d.rectangle(box(x - 7, top + 22, x + 7, top + 36), fill=pal["island0"])
+                d.rounded_rectangle(box(x - 48, top + 34, x + 48, y + 40), radius=6 * K, fill=pal["island1"])
+                d.rectangle(box(x - 48, y + 33, x + 48, y + 40), fill=pal["island0"])
+                d.line(P([(x - 42, top + 36), (x + 42, top + 36)]), fill=pal["cloud_shadow0"], width=int(2 * K))
+            elif k == "drop":                                  # oil drop with a flare flame on its tip
+                r = b.get("r", 32)
+                cyd = y + 10
+                tipy = cyd - r * 2.05
+                fl = b.get("flare", 30)
+                d.polygon(P([(x, tipy - fl), (x + 11, tipy - fl * 0.35), (x + 7, tipy + 2), (x - 7, tipy + 2), (x - 12, tipy - fl * 0.45)]), fill=pal["counter"])
+                d.polygon(P([(x + 1, tipy - fl * 0.62), (x + 6, tipy - fl * 0.2), (x, tipy + 2), (x - 6, tipy - fl * 0.25)]), fill=pal["window"])
+                d.polygon(P([(x, tipy), (x + r * 0.86, cyd - r * 0.5), (x - r * 0.86, cyd - r * 0.5)]), fill=pal["oil"])
+                d.ellipse(box(x - r, cyd - r, x + r, cyd + r), fill=pal["oil"])
+                d.arc(box(x - r + 5, cyd - r + 5, x + r - 5, cyd + r - 5), 150, 215, fill=A("glass", 0.5), width=int(4 * K))
+                d.arc(box(x - r, cyd - r, x + r, cyd + r), 300, 30, fill=pal["cloud_shadow0"], width=int(2 * K))
+                d.line(P([(x, tipy), (x - r * 0.86, cyd - r * 0.5)]), fill=A("rope", 0.6), width=int(1.6 * K))
+                d.line(P([(x, tipy), (x + r * 0.86, cyd - r * 0.5)]), fill=A("rope", 0.6), width=int(1.6 * K))
+                d.arc(box(x - r, cyd - r, x + r, cyd + r), -30, 210, fill=A("rope", 0.6), width=int(1.6 * K))
+            elif k == "ingots":                                # gold bar + a smaller silver bar hung under it
+                ingot(x, top, y, 1.0, "gold_top", "gold", "gold_end")
+                sx, sy0 = b.get("silver", [x + 14, y + 40])
+                d.line(P([(x, y + 26), (sx, sy0 - 4)]), fill=A("rope", 0.85), width=int(2 * K))
+                ingot(sx, sy0 - 4, sy0 + 10, 0.62, "silver_top", "silver", "silver_end")
+                d.line(P([(x - 24, top + 6), (x, top - 2), (x + 24, top + 6)]), fill=A("rope", 0.85), width=int(2 * K))
+            elif k == "tag":                                   # price tag with a hole, drifting (rotated), loose string
+                tw, th = b.get("w", 64), b.get("h", 92)
+                c = (x, top + 18)
+                pts = rot([(x, top), (x + tw / 2, top + 22), (x + tw / 2, top + th), (x - tw / 2, top + th), (x - tw / 2, top + 22)], c, b.get("rot", 0))
+                d.polygon(P(pts), fill=pal["island1"])
+                d.line(P([pts[1], pts[2]]), fill=pal["cloud_shadow0"], width=int(2 * K))
+                hc = rot([(x, top + 19)], c, b.get("rot", 0))[0]
+                d.ellipse(box(hc[0] - 5, hc[1] - 5, hc[0] + 5, hc[1] + 5), fill=pal["rope"])
+                if b.get("string"):
+                    d.line(P([hc] + [tuple(q) for q in b["string"]]), fill=A("rope", 0.7), width=int(1.8 * K), joint="curve")
 
+
+    if not p.get("hide_hero"):
+        hero()
     T[:] = [0.0, 0.0, 1.0]
 
     # ---------------------------------------------------------------- front bank (dark, lit rim)

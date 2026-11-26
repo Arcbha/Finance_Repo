@@ -129,13 +129,13 @@
    ],
    "sun": {
     "c": [
-     652,
-     1000
+     540,
+     1088
     ],
-    "r": 150,
+    "r": 200,
     "halo": [
-     230,
-     420
+     300,
+     540
     ]
    },
    "clouds": {
@@ -163,27 +163,18 @@
     "far_base": 1200,
     "mid": [
      {
-      "x0": 300,
-      "x1": 900,
-      "top": 1150,
-      "base": 1500,
-      "rmin": 30,
-      "rmax": 60,
-      "seed": 11
-     },
-     {
       "x0": -60,
-      "x1": 380,
-      "top": 1035,
+      "x1": 400,
+      "top": 1060,
       "base": 1500,
       "rmin": 40,
       "rmax": 90,
       "seed": 5
      },
      {
-      "x0": 830,
+      "x0": 700,
       "x1": 1140,
-      "top": 1025,
+      "top": 1050,
       "base": 1500,
       "rmin": 40,
       "rmax": 95,
@@ -193,78 +184,78 @@
     "front": [
      {
       "x0": -60,
-      "x1": 560,
-      "top": 1262,
-      "rmin": 30,
-      "rmax": 70,
+      "x1": 420,
+      "top": 1296,
+      "rmin": 28,
+      "rmax": 60,
       "seed": 21
      },
      {
-      "x0": 480,
+      "x0": 660,
       "x1": 1140,
-      "top": 1272,
-      "rmin": 34,
-      "rmax": 74,
+      "top": 1300,
+      "rmin": 30,
+      "rmax": 62,
       "seed": 23
      }
     ]
    },
    "island": {
-    "cx": 640,
-    "deck_y": 880,
-    "rx": 300,
-    "ry": 48,
-    "rim": 28,
-    "dome_rx": 282,
-    "dome_ry": 250,
+    "cx": 540,
+    "deck_y": 960,
+    "rx": 545,
+    "ry": 70,
+    "rim": 40,
+    "dome_rx": 505,
+    "dome_ry": 380,
     "tip": [
-     652,
-     1150
+     561.8,
+     1335
     ],
     "rock": [
      [
-      372,
-      960
+      53.2,
+      1066.1
      ],
      [
-      430,
-      1004
+      158.5,
+      1128.3
      ],
      [
-      470,
-      1046
+      231.1,
+      1187.8
      ],
      [
-      540,
-      1078
+      358.4,
+      1233.1
      ],
      [
-      600,
-      1112
+      467.4,
+      1281.2
      ],
      [
-      652,
-      1150
+      561.8,
+      1335.0
      ],
      [
-      690,
-      1114
+      630.9,
+      1284.1
      ],
      [
-      760,
-      1082
+      758.0,
+      1238.8
      ],
      [
-      820,
-      1044
+      867.0,
+      1185.0
      ],
      [
-      880,
-      998
+      976.0,
+      1119.9
      ],
      [
-      915,
-      958
+      1039.6,
+      1063.3
      ]
     ],
     "facets": [
@@ -272,28 +263,28 @@
       "c": "plate",
       "pts": [
        [
-        344,
-        902
+        2.2,
+        1016.4
        ],
        [
-        470,
-        910
+        231.1,
+        995.3
        ],
        [
-        540,
-        1078
+        358.4,
+        1233.1
        ],
        [
-        470,
-        1046
+        231.1,
+        1187.8
        ],
        [
-        430,
-        1004
+        158.5,
+        1128.3
        ],
        [
-        372,
-        960
+        53.2,
+        1066.1
        ]
       ]
      },
@@ -301,20 +292,20 @@
       "c": "island0",
       "pts": [
        [
-        600,
-        910
+        467.4,
+        995.3
        ],
        [
-        700,
-        910
+        649.0,
+        995.3
        ],
        [
-        652,
-        1150
+        561.8,
+        1335.0
        ],
        [
-        600,
-        1112
+        467.4,
+        1281.2
        ]
       ]
      },
@@ -322,24 +313,24 @@
       "c": "island0",
       "pts": [
        [
-        800,
-        910
+        830.6,
+        995.3
        ],
        [
-        936,
-        902
+        1077.8,
+        1016.4
        ],
        [
-        915,
-        958
+        1039.6,
+        1063.3
        ],
        [
-        880,
-        998
+        976.0,
+        1119.9
        ],
        [
-        820,
-        1044
+        867.0,
+        1185.0
        ]
       ]
      },
@@ -347,98 +338,98 @@
       "c": "plate",
       "pts": [
        [
-        700,
-        910
+        649.0,
+        995.3
        ],
        [
-        800,
-        910
+        830.6,
+        995.3
        ],
        [
-        760,
-        1082
+        758.0,
+        1238.8
        ],
        [
-        690,
-        1114
+        630.9,
+        1284.1
        ]
       ]
      }
     ],
     "city": [
      {
-      "base": 862,
+      "base": 933.8,
       "lit": 0.45,
       "spire": {
-       "635": 24
+       "531": 38
       },
       "blocks": [
        [
-        418,
-        34,
+        136,
+        56,
         0.55,
         "plate",
         "island1"
        ],
        [
-        458,
-        40,
+        209,
+        65,
         0.7,
         "island0",
         "island1"
        ],
        [
-        505,
-        36,
+        295,
+        59,
         0.8,
         "plate",
         "island1"
        ],
        [
-        548,
-        44,
+        372,
+        72,
         0.9,
         "island0",
         "island1"
        ],
        [
-        600,
-        30,
+        468,
+        49,
         0.95,
         "plate",
         "island1"
        ],
        [
-        635,
-        40,
+        531,
+        65,
         1.0,
         "island0",
         "island1"
        ],
        [
-        684,
-        34,
+        620,
+        56,
         0.9,
         "plate",
         "island1"
        ],
        [
-        725,
-        44,
+        694,
+        72,
         0.8,
         "island0",
         "island1"
        ],
        [
-        776,
-        36,
+        787,
+        59,
         0.7,
         "plate",
         "island1"
        ],
        [
-        818,
-        40,
+        863,
+        65,
         0.55,
         "island0",
         "island1"
@@ -446,54 +437,54 @@
       ]
      },
      {
-      "base": 905,
+      "base": 996.5,
       "lit": 0.6,
       "blocks": [
        [
-        440,
-        46,
+        176,
+        75,
         0.35,
         "sky1",
         "island0"
        ],
        [
-        500,
-        40,
+        285,
+        65,
         0.45,
         "cloud_shadow0",
         "island0"
        ],
        [
-        556,
-        52,
+        387,
+        85,
         0.5,
         "sky1",
         "island0"
        ],
        [
-        622,
-        36,
+        508,
+        59,
         0.62,
         "cloud_shadow0",
         "island0"
        ],
        [
-        670,
-        50,
+        594,
+        82,
         0.5,
         "sky1",
         "island0"
        ],
        [
-        735,
-        42,
+        713,
+        69,
         0.42,
         "cloud_shadow0",
         "island0"
        ],
        [
-        790,
-        48,
+        812,
+        79,
         0.33,
         "sky1",
         "island0"
@@ -503,60 +494,60 @@
     ],
     "gardens": [
      [
-      470,
-      918,
-      18,
-      5
+      231.1,
+      1015.4,
+      32.7,
+      7.0
      ],
      [
-      600,
-      922,
-      14,
-      4
+      467.4,
+      1021.2,
+      25.5,
+      5.6
      ],
      [
-      745,
-      920,
-      20,
-      5
+      730.8,
+      1018.3,
+      36.4,
+      7.0
      ],
      [
-      845,
-      912,
-      14,
-      4
+      912.4,
+      1006.7,
+      25.5,
+      5.6
      ]
     ],
     "trees": [
      [
-      455,
-      915,
-      7
+      203.9,
+      1011.0,
+      10.5
      ],
      [
-      528,
-      921,
-      6
+      336.6,
+      1019.8,
+      9.0
      ],
      [
-      585,
-      923,
-      7
+      440.1,
+      1022.7,
+      10.5
      ],
      [
-      712,
-      922,
-      6
+      670.8,
+      1021.2,
+      9.0
      ],
      [
-      770,
-      920,
-      7
+      776.1,
+      1018.3,
+      10.5
      ],
      [
-      860,
-      910,
-      6
+      939.6,
+      1003.8,
+      9.0
      ]
     ]
    },
@@ -564,56 +555,56 @@
     {
      "kind": "stamp",
      "at": [
-      468,
-      1172
+      110,
+      1170
      ],
      "h": 40,
      "anchor": [
-      450,
-      1025
+      110,
+      1097
      ],
      "s": 1.3
     },
     {
      "kind": "drop",
      "at": [
-      700,
-      1196
+      258,
+      1222
      ],
      "r": 30,
      "flare": 30,
      "anchor": [
-      640,
-      1138
+      214,
+      1170
      ],
      "tie": [
-      680,
-      1186
+      240,
+      1208
      ],
      "s": 1.3
     },
     {
      "kind": "ingots",
      "at": [
-      832,
-      1150
+      940,
+      1205
      ],
      "h": 40,
      "anchor": [
-      790,
-      1063
+      940,
+      1142
      ],
      "silver": [
-      846,
-      1198
+      972,
+      1250
      ],
      "s": 1.3
     },
     {
      "kind": "tag",
      "at": [
-      978,
-      836
+      975,
+      640
      ],
      "w": 58,
      "h": 84,
@@ -621,15 +612,15 @@
      "string": [
       [
        960,
-       800
+       606
       ],
       [
        944,
-       812
+       622
       ],
       [
        936,
-       836
+       646
       ]
      ],
      "s": 1.25
@@ -637,27 +628,27 @@
     {
      "kind": "tag",
      "at": [
-      1016,
-      724
+      1032,
+      585
      ],
      "w": 44,
      "h": 64,
      "rot": -16,
      "string": [
       [
-       1006,
-       700
+       1026,
+       566
       ],
       [
-       996,
-       716
+       1016,
+       582
       ],
       [
-       1000,
-       734
+       1020,
+       600
       ]
      ],
-     "s": 1.2
+     "s": 1.1
     }
    ]
   }
@@ -686,7 +677,7 @@
  "coverTest": {
   "claim": "Five things could stop the Nifty before its record.",
   "tension": "stop",
-  "focal": "one floating island-city (the Nifty) with lit windows under a glass dome, just below a gold flag planted on the word 'record.'",
+  "focal": "one floating island-city (the Nifty), lit windows under a wide glass dome that fills the lower 60 % of the frame, just below a gold flag planted on the word 'record.'",
   "oneThing": "The Nifty is close to its record, and five things today could hold it back.",
   "gap": "Which of the five pulls hardest, and does the Nifty get to its record?",
   "typePx": 122,
@@ -694,9 +685,9 @@
   "score": 5,
   "style": "flat-vector dusk illustration (editor's visual language, learn mode): one floating island-city over a lit cloud sea, light sentence-case Switzer title in the violet sky",
   "anchor": "",
-  "heroShare": 16,
-  "heroShareMethod": "island + dome + rock area from the recipe geometry / frame (dome half-ellipse 282x250, deck 300x48 + 28 rim, rock polygon). An illustration cover: COVER-PLAYBOOK section 6 (product hero at 35 % or more) is not the brief here; the island is still the largest and brightest-detailed shape",
-  "contrastMethod": "cream title #FFF3E4 against the 99th-percentile luminance of build/world.png inside the title box (worst 8.85, median 11.18); kicker 12.2",
+  "heroShare": 40,
+  "heroShareMethod": "measured by difference, measure_hero.py: the world layer built twice from poster.json (as rendered vs hide_hero: no island, city, dome, rock, ropes or ballast); every device pixel that changes by more than 6 levels belongs to the hero group (build/hero-mask.png). Hero group 40.2 % of the frame (island + dome + rock + ropes + the five objects); island alone 38.2 %. Re-measured 2026-11-26 after the 1.8x island rebuild",
+  "contrastMethod": "cream title #FFF3E4 against the 99th-percentile luminance of build/world.png inside the title box: worst 8.85, median 11.18; kicker (28 px) 12.25 (measure_hero.py)",
   "objects": "slide order: (1) the island near the record flag, (2) the rubber stamp printed 25% (US tariff), (3) the oil drop with a flare printed $95, (4) a gold bar with a smaller silver bar, (5) two SALE tags drifting off the island (parents selling stakes)"
  }
 }

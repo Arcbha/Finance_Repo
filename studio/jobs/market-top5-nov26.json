@@ -22,14 +22,18 @@
   {
    "stage": "fixes",
    "at": "2026-11-26T07:31:46Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-26T07:38:20Z",
+   "note": "9 slides, audit PASS, preview in RM Inbox"
   }
  ],
  "command": "/carousel market-top5-nov26",
  "pipeline": "carousel",
- "status": "open",
- "stage": "fixes",
- "next": "cover hero ≥35% + kicker 28px (poster-artist running) → carousel.py render + audit",
- "updated": "2026-11-26T07:31:46Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T07:38:20Z",
  "branch": "claude/sweet-meitner-t8j9be",
  "heartbeat": "2026-11-26T07:20:38Z"
 }
