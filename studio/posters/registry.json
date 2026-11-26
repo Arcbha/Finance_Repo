@@ -148,26 +148,33 @@
  "news-20261126-1717-cover": {
   "date": "2026-11-26",
   "title": "25% or 17%?",
-  "mode": "learn",
+  "mode": "replicate",
   "for": "carousel-cover",
   "carousel": "news-20261126-1717",
   "story": "news-20261126-1717",
-  "recipe": null,
-  "recipes": [],
-  "moves": [
-   "two-ink-screenprint-on-kraft",
-   "misregistered-stamp-ink",
-   "headline-overlaps-figure",
-   "corner-roundel"
+  "recipe": "screenprint-figure",
+  "recipes": [
+   "screenprint-figure",
+   "paper-flat"
   ],
-  "newMove": "misregistered-stamp-ink",
-  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "moves": [
+   "posterised-ink-planes-from-photo",
+   "painted-body-extension",
+   "figure-in-front-of-headline",
+   "vertical-devanagari-column",
+   "story-roundel-stars",
+   "credit-stack-rules"
+  ],
+  "newMove": "posterised-ink-planes-from-photo",
+  "palette": "colour tokens come from color.json (the colorist, replicate mode): paper #F3E2C8/#EFDCC0, figure_ramp, headline #812522, column/roundel #F3554A, small type #BA342F",
   "fonts": {
-   "display": "Anton 400 (condensed)",
-   "body": "Inter 600"
+   "display": "Anton 400, scaleX-compressed",
+   "devanagari": "Mukta 600",
+   "body": "Inter 500",
+   "signature": "Instrument Serif italic"
   },
   "references": [
-   "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg"
+   "reference.jpg"
   ],
   "file": "studio/posters/news-20261126-1717-cover/poster.png",
   "rating": null,

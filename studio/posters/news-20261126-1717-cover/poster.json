@@ -1,7 +1,7 @@
 {
  "title": "25% or 17%?",
  "story": "news-20261126-1717",
- "mode": "learn",
+ "mode": "replicate",
  "for": "carousel-cover",
  "carousel": "news-20261126-1717",
  "size": [
@@ -9,81 +9,828 @@
   1350
  ],
  "scale": 2,
- "references": [
-  "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg"
- ],
+ "referenceImage": "reference.jpg",
+ "references": [],
  "concepts": [
   {
    "id": "A",
-   "name": "Two stamps, one carton",
+   "name": "The man who sets the rate, head bowed",
    "chosen": true,
-   "lead": "hand-built SVG screenprint (kraft, ink, one cyan ink)",
-   "focal": "a kraft export carton under two customs stamps: a black 25% ring, a cyan 17% ring pressed misregistered",
-   "newMove": "misregistered-stamp-ink",
-   "why": "India's tariff has two prices on one signature; the carton is the exporter's goods, the stamps are the two outcomes."
+   "lead": "screenprint-figure (poster recipe: posterised multi-ink print of a real photo, stipple shadows, painted body extension)",
+   "ground": "flat warm cream paper, almost no grain (as sampled)",
+   "display": "Anton, compressed to the reference's ~0.34 cap-width letters",
+   "focal": "Donald Trump in profile to the right, head bowed, printed in red ink with oxblood shadows, in front of the claim",
+   "newMove": "posterised-ink-planes-from-photo",
+   "why": "The tariff is one man's proposal; his bowed profile in the reference's pose makes the cover read as a decision being weighed: 25% or 17%."
   },
   {
    "id": "B",
-   "name": "Price tag on a container",
+   "name": "Back turned, Bastille Day pose",
    "chosen": false,
-   "focal": "a shipping container with a swinging tag",
-   "why": "Generic; no choice shown."
+   "lead": "screenprint-figure on a mirrored 3/4-away seated photo",
+   "focal": "Trump seen from behind, turned to his right",
+   "why": "Closest body angle to the reference but needs mirroring, a talking mouth and a chair removed; the Arlington profile keeps the reference's bowed head and solemn mood."
+  },
+  {
+   "id": "C",
+   "name": "Two rates on the jacket",
+   "chosen": false,
+   "lead": "screenprint-figure + two printed rate tags on the jacket",
+   "focal": "the figure wearing two tags",
+   "why": "Adds a second idea to a one-figure poster; the reference's power is its restraint."
   }
  ],
  "moves": [
-  "two-ink-screenprint-on-kraft",
-  "misregistered-stamp-ink",
-  "headline-overlaps-figure",
-  "corner-roundel"
+  "posterised-ink-planes-from-photo",
+  "painted-body-extension",
+  "figure-in-front-of-headline",
+  "vertical-devanagari-column",
+  "story-roundel-stars",
+  "credit-stack-rules"
  ],
- "newMove": "misregistered-stamp-ink",
- "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "newMove": "posterised-ink-planes-from-photo",
+ "palette": "colour tokens come from color.json (the colorist, replicate mode): paper #F3E2C8/#EFDCC0, figure_ramp, headline #812522, column/roundel #F3554A, small type #BA342F",
  "fonts": {
-  "display": "Anton 400 (condensed)",
-  "body": "Inter 600"
+  "display": "Anton 400, scaleX-compressed",
+  "devanagari": "Mukta 600",
+  "body": "Inter 500",
+  "signature": "Instrument Serif italic"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "screenprint-figure",
+   "out": "figure.png",
+   "photo": "assets/trump-arlington-profile.jpg",
+   "anchor_src": [
+    1894,
+    1456
+   ],
+   "anchor_css": [
+    910,
+    730
+   ],
+   "zoom": 0.27,
+   "ramp": "figure_ramp",
+   "cuts": [
+    0.08,
+    0.19,
+    0.32,
+    0.48,
+    0.66,
+    0.92
+   ],
+   "tone": {
+    "lo": 1,
+    "hi": 99.7,
+    "gamma": 0.9,
+    "local": 1.0,
+    "local_r": 45,
+    "bilateral": 3,
+    "sigma_c": 20,
+    "sigma_s": 4,
+    "smooth": 5,
+    "blur": 0.8
+   },
+   "stipple": {
+    "amp": 0.1,
+    "size": 1.0,
+    "shadow": 0.22,
+    "shadow_below": 0.36,
+    "clean": 5
+   },
+   "keyline": {
+    "width": 1.2,
+    "index": 0
+   },
+   "fade_edges": {
+    "bottom": 90,
+    "left": 40
+   },
+   "extend": {
+    "poly": [
+     [
+      407,
+      714
+     ],
+     [
+      367,
+      723
+     ],
+     [
+      333,
+      736
+     ],
+     [
+      311,
+      754
+     ],
+     [
+      297,
+      782
+     ],
+     [
+      288,
+      830
+     ],
+     [
+      282,
+      900
+     ],
+     [
+      277,
+      985
+     ],
+     [
+      272,
+      1095
+     ],
+     [
+      269,
+      1230
+     ],
+     [
+      267,
+      1460
+     ],
+     [
+      871,
+      1460
+     ],
+     [
+      863,
+      1280
+     ],
+     [
+      853,
+      1150
+     ],
+     [
+      841,
+      1030
+     ],
+     [
+      715,
+      930
+     ],
+     [
+      555,
+      810
+     ],
+     [
+      445,
+      730
+     ]
+    ],
+    "smooth": true,
+    "feather": 20,
+    "base": 0.15,
+    "light": {
+     "from": [
+      315,
+      1130
+     ],
+     "to": [
+      871,
+      1130
+     ],
+     "amount": 0.1,
+     "power": 2.0
+    },
+    "noise": 0.1,
+    "scale": 120,
+    "folds": {
+     "scale": 24,
+     "stretch": 8,
+     "amount": 0.07
+    },
+    "planes": [
+     {
+      "poly": [
+       [
+        315,
+        754
+       ],
+       [
+        299,
+        782
+       ],
+       [
+        290,
+        830
+       ],
+       [
+        284,
+        900
+       ],
+       [
+        279,
+        985
+       ],
+       [
+        274,
+        1095
+       ],
+       [
+        271,
+        1230
+       ],
+       [
+        269,
+        1460
+       ],
+       [
+        315,
+        1460
+       ],
+       [
+        315,
+        1230
+       ],
+       [
+        319,
+        1095
+       ],
+       [
+        325,
+        985
+       ],
+       [
+        333,
+        900
+       ],
+       [
+        341,
+        830
+       ],
+       [
+        349,
+        790
+       ]
+      ],
+      "tone": 0.07,
+      "soft": 4
+     },
+     {
+      "poly": [
+       [
+        411,
+        720
+       ],
+       [
+        467,
+        720
+       ],
+       [
+        515,
+        754
+       ],
+       [
+        455,
+        776
+       ],
+       [
+        395,
+        760
+       ],
+       [
+        345,
+        742
+       ]
+      ],
+      "tone": 0.34,
+      "soft": 3
+     },
+     {
+      "poly": [
+       [
+        615,
+        876
+       ],
+       [
+        705,
+        945
+       ],
+       [
+        805,
+        990
+       ],
+       [
+        841,
+        1030
+       ],
+       [
+        853,
+        1150
+       ],
+       [
+        863,
+        1280
+       ],
+       [
+        871,
+        1460
+       ],
+       [
+        753,
+        1460
+       ],
+       [
+        741,
+        1340
+       ],
+       [
+        725,
+        1230
+       ],
+       [
+        709,
+        1120
+       ],
+       [
+        691,
+        1020
+       ],
+       [
+        671,
+        930
+       ],
+       [
+        645,
+        880
+       ]
+      ],
+      "tone": 0.3,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        615,
+        876
+       ],
+       [
+        705,
+        945
+       ],
+       [
+        775,
+        980
+       ],
+       [
+        715,
+        980
+       ],
+       [
+        655,
+        935
+       ]
+      ],
+      "tone": 0.12,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        805,
+        992
+       ],
+       [
+        843,
+        1036
+       ],
+       [
+        855,
+        1150
+       ],
+       [
+        865,
+        1280
+       ],
+       [
+        871,
+        1460
+       ],
+       [
+        853,
+        1460
+       ],
+       [
+        845,
+        1290
+       ],
+       [
+        835,
+        1160
+       ],
+       [
+        821,
+        1050
+       ]
+      ],
+      "tone": 0.44,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        435,
+        790
+       ],
+       [
+        515,
+        758
+       ],
+       [
+        595,
+        770
+       ],
+       [
+        641,
+        830
+       ],
+       [
+        667,
+        930
+       ],
+       [
+        687,
+        1020
+       ],
+       [
+        705,
+        1120
+       ],
+       [
+        721,
+        1230
+       ],
+       [
+        735,
+        1340
+       ],
+       [
+        747,
+        1460
+       ],
+       [
+        575,
+        1460
+       ],
+       [
+        559,
+        1330
+       ],
+       [
+        543,
+        1220
+       ],
+       [
+        527,
+        1110
+       ],
+       [
+        509,
+        1010
+       ],
+       [
+        485,
+        910
+       ],
+       [
+        455,
+        830
+       ]
+      ],
+      "tone": 0.27,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        555,
+        766
+       ],
+       [
+        605,
+        776
+       ],
+       [
+        643,
+        836
+       ],
+       [
+        669,
+        934
+       ],
+       [
+        689,
+        1022
+       ],
+       [
+        705,
+        1120
+       ],
+       [
+        721,
+        1230
+       ],
+       [
+        735,
+        1340
+       ],
+       [
+        747,
+        1460
+       ],
+       [
+        655,
+        1460
+       ],
+       [
+        641,
+        1350
+       ],
+       [
+        627,
+        1240
+       ],
+       [
+        611,
+        1130
+       ],
+       [
+        597,
+        1030
+       ],
+       [
+        581,
+        930
+       ],
+       [
+        567,
+        840
+       ]
+      ],
+      "tone": 0.37,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        605,
+        780
+       ],
+       [
+        645,
+        840
+       ],
+       [
+        671,
+        936
+       ],
+       [
+        691,
+        1025
+       ],
+       [
+        705,
+        1120
+       ],
+       [
+        721,
+        1230
+       ],
+       [
+        735,
+        1340
+       ],
+       [
+        747,
+        1460
+       ],
+       [
+        705,
+        1460
+       ],
+       [
+        687,
+        1360
+       ],
+       [
+        673,
+        1260
+       ],
+       [
+        663,
+        1160
+       ],
+       [
+        651,
+        1070
+       ],
+       [
+        635,
+        980
+       ],
+       [
+        621,
+        890
+       ],
+       [
+        609,
+        830
+       ]
+      ],
+      "tone": 0.52,
+      "soft": 0
+     },
+     {
+      "poly": [
+       [
+        441,
+        800
+       ],
+       [
+        449,
+        800
+       ],
+       [
+        491,
+        910
+       ],
+       [
+        515,
+        1010
+       ],
+       [
+        531,
+        1110
+       ],
+       [
+        547,
+        1220
+       ],
+       [
+        563,
+        1330
+       ],
+       [
+        579,
+        1460
+       ],
+       [
+        569,
+        1460
+       ],
+       [
+        553,
+        1330
+       ],
+       [
+        537,
+        1220
+       ],
+       [
+        521,
+        1115
+       ],
+       [
+        505,
+        1015
+       ],
+       [
+        481,
+        915
+       ]
+      ],
+      "tone": 0.03,
+      "soft": 0,
+      "smooth": false
+     }
+    ]
+   },
+   "seed": 5,
+   "lift": {
+    "poly": [
+     [
+      315,
+      720
+     ],
+     [
+      485,
+      720
+     ],
+     [
+      715,
+      935
+     ],
+     [
+      885,
+      995
+     ],
+     [
+      885,
+      1460
+     ],
+     [
+      255,
+      1460
+     ]
+    ],
+    "amount": 0.16,
+    "feather": 34
+   },
+   "paint_over": {
+    "poly": [
+     [
+      255,
+      720
+     ],
+     [
+      467,
+      720
+     ],
+     [
+      535,
+      788
+     ],
+     [
+      615,
+      876
+     ],
+     [
+      705,
+      945
+     ],
+     [
+      805,
+      990
+     ],
+     [
+      885,
+      1005
+     ],
+     [
+      885,
+      1470
+     ],
+     [
+      255,
+      1470
+     ]
+    ],
+    "feather": 14
+   }
+  },
+  {
+   "recipe": "paper-flat",
+   "out": "paper.png",
+   "paper": [
+    "#F3E2C8",
+    "#EFDCC0"
+   ],
+   "blotch": 0.35,
+   "scale": 420,
+   "grain": 2.2,
+   "seed": 11
+  }
+ ],
  "html": "poster.html",
  "facts": [
   {
-   "text": "US proposes up to 25% on India, 17% with a trade deal (25 Nov 2026)",
-   "cite": "Kelley Drye + Wiley (notes.md F2, F3)"
+   "text": "US proposes up to 25% on all Indian goods, 17% with a trade deal (USTR Section 301, 25 Nov 2026)",
+   "cite": "Kelley Drye + Wiley + CM Trade Law (notes.md F2, F3)"
   },
   {
-   "text": "Public hearing from 25 Jan 2027",
-   "cite": "Kelley Drye + Wiley (notes.md F7)"
+   "text": "Section 301 overcapacity tariffs proposed on 14 economies (25 Nov 2026)",
+   "cite": "Kelley Drye + Wiley (notes.md F1)"
   }
  ],
- "credits": [],
+ "credits": [
+  "Photo: Tech. Sgt. Brigitte N. Brantley, U.S. Air Force / U.S. Department of Defense (via Wikimedia Commons, 'SD attends Memorial Day event at Arlington'), public domain as a U.S. federal work; Flickr licence CC BY 2.0"
+ ],
  "caption": "The US priced India's exports twice: up to 25%, or 17% with a trade deal.",
  "coverTest": {
   "claim": "25% or 17%?",
   "tension": "or",
-  "focal": "one kraft export carton under a black 25% stamp and a cyan 17% stamp",
+  "focal": "Donald Trump in profile, head bowed, printed in red ink in front of the two rates",
   "oneThing": "The US gave India two tariff prices; a trade deal picks the lower one.",
   "gap": "Which one will India get, and what separates them? (slide 2 answers)",
-  "typePx": 340,
-  "contrast": 8,
+  "typePx": 262,
+  "contrast": 7.44,
   "score": 5,
-  "style": "two-ink screenprint poster on warm paper (editor's inspiration, treatment only), flat inks, grain, condensed headline overlapping the figure",
+  "style": "two-ink screenprint poster (replicate of the editor's reference): cream paper, compressed heavy headline, posterised red figure in front of it, vertical native-script column, roundel, credit stack",
   "story": {
-   "news": "US proposes tariffs on India of up to 25%, or 17% if a trade deal is signed",
-   "shows": "an export carton with both tariff rates stamped on it",
-   "mode": "mix",
-   "why": "literal goods in a carton plus the stamp metaphor for the two rates; the slides explain the 25 vs 17 choice",
-   "inspiration": [
-    {
-     "ref": "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg",
-     "took": "two-ink screenprint on warm paper, huge condensed headline overlapping the figure, small corner roundel, grain",
-     "ours": "kraft carton with a black 25% stamp and a misregistered cyan 17% stamp; Anton headline"
-    }
-   ]
+   "news": "The US proposes tariffs on India of up to 25%, or 17% if a trade deal is signed; four Asian rivals face 18%",
+   "shows": "Donald Trump, head bowed in profile, in front of the two rates 25% or 17%; a roundel of 14 stars for the 14 economies in the probe; 'Trump tariff' in Devanagari down the side",
+   "mode": "literal",
+   "why": "the man whose administration sets the rate, weighing it, beside the two numbers India is choosing between"
   },
   "inspiration": [
    {
-    "ref": "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg",
-    "took": "two-ink screenprint on warm paper, huge condensed headline overlapping the figure, small corner roundel, grain",
-    "ours": "kraft carton with a black 25% stamp and a misregistered cyan 17% stamp; Anton headline"
+    "ref": "studio/posters/news-20261126-1717-cover/reference.jpg",
+    "took": "replicate: cream paper, two-line compressed heavy red headline top-left, a three-quarter-away bowed figure printed in red ink with oxblood stipple shadows in front of the type, vertical native-script column at the right edge, thin roundel with stars, ruled credit stack bottom-left",
+    "ours": "Donald Trump (real DoD photo), the claim 25% or 17%?, 'ट्रम्प टैरिफ' down the side, 14 stars for the 14 economies, Devanagari + English name/section labels, Rupee Mechanics signature"
    }
   ]
  }

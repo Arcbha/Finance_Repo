@@ -27,14 +27,18 @@
   {
    "stage": "copy",
    "at": "2026-11-26T12:56:43Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-26T13:12:45Z"
   }
  ],
  "command": "/poster news-20261126-1717-cover replicate + screenprint slides (editor: Goku poster style)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "copy",
- "updated": "2026-11-26T12:56:43Z",
+ "stage": "cover",
+ "updated": "2026-11-26T13:12:45Z",
  "branch": "ccr-fbc30c80-ju4rjq",
- "next": "cover (poster-artist replicate) → screenprint slides 2-7 from notes.md ## Slides → carousel.json → render + audit",
+ "next": "fix ट्र conjunct + painted body; screenprint slides 2-7 from notes.md ## Slides; editor picks headline ink (deep red vs vermilion)",
  "heartbeat": "2026-11-26T12:32:06Z"
 }

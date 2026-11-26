@@ -9,13 +9,17 @@ params
   ramp        list of hex, darkest first (color.json figure_ramp; token name "figure_ramp" reads it from color.json)
   cuts        tone thresholds between ramp steps (len(ramp)-1), 0-1, after the tone curve
   tone        {lo: 2, hi: 99.5 (percentiles inside the mask), gamma: 1.0, local: 0.9 (local contrast), local_r: 60 (CSS px),
+               bilateral: 3 (passes), sigma_c: 22, sigma_s: 5 (CSS px) — edge-preserving planes (OpenCV),
                smooth: 5 (median size, device px, odd), blur: 1.2 (CSS px, before the cut)}
   stipple     {amp: 0.10 (tone jitter at plane borders), size: 1.0 (grain cell, CSS px), shadow: 0.22 (dark-dot density in shadows),
-               shadow_below: 0.40 (tone under which shadow dots appear)}
+               shadow_below: 0.40 (tone under which shadow dots appear), clean: 0 (median size: lone specks inside a plane removed)}
   keyline     {width: 1.4 (CSS px), index: 0 (ramp step)} — a thin ink contour around the silhouette, null = none
   extend      {poly: [[x,y],...] (CSS px, the body past the photo), feather: 40 (CSS px, crossfade into the photo),
                base: 0.10, light: {from: [x0,y0], to: [x1,y1], amount: 0.45} (a linear light ramp across the extension),
-               noise: 0.18, scale: 90 (CSS px), planes: [{poly: [[x,y]...], tone: 0.55}] (hard light planes, e.g. a lapel or sleeve)}
+               noise: 0.18, scale: 90 (CSS px), folds: {scale: 40, stretch: 6, amount: 0.12} (vertical cloth streaks),
+               smooth: true (Catmull-Rom contour), planes: [{poly: [[x,y]...], tone: 0.55}] (hard light planes, e.g. a lapel or sleeve)}
+  paint_over  {poly: [[x,y],...], feather: 20} — inside it the painted extension replaces the photo (keeps head/collar real)
+  lift        {poly: [[x,y],...], amount: 0.14, feather: 30} — darks inside the region rise toward amount (the photo part only)
   fade_edges  {bottom: 0 (CSS px of the photo's bottom edge that fades into the extension), left: 0}
   seed 5
 """
@@ -31,11 +35,31 @@ def _tokens(ctx, v):
     return v
 
 
-def _poly(ctx, pts):
+def _spline(pts, n=24):
+    """closed Catmull-Rom through the points: an organic contour from a few CSS points"""
+    P = np.array(pts, np.float32); out = []
+    for i in range(len(P)):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[(i + 1) % len(P)], P[(i + 2) % len(P)]
+        for t in np.linspace(0, 1, n, endpoint=False):
+            t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    return [tuple(q) for q in out]
+
+
+def _poly(ctx, pts, smooth=False):
     s = ctx.scale
     im = Image.new("L", (ctx.W, ctx.H), 0)
-    ImageDraw.Draw(im).polygon([(x * s, y * s) for x, y in pts], fill=255)
+    ImageDraw.Draw(im).polygon([(x * s, y * s) for x, y in (_spline(pts) if smooth else pts)], fill=255)
     return im
+
+
+def _folds(rng, W, H, scale, stretch):
+    """anisotropic noise: long vertical streaks, like cloth folds"""
+    w, h = max(4, int(W / scale)), max(4, int(H / scale / stretch))
+    n = rng.random((h, w)).astype(np.float32)
+    im = Image.fromarray((n * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(scale / 4))
+    a = np.asarray(im).astype(np.float32) / 255
+    return (a - a.mean()) / max(1e-3, a.std()) * 0.5
 
 
 def build(p, ctx):
@@ -77,6 +101,10 @@ def build(p, ctx):
     L = put(lum)
     A = put(a_src)
     E = put(wgt * (a_src > 0.02))
+    po = p.get("paint_over")                                 # region where the painted body replaces the photo (e.g. a black suit)
+    if po:
+        pm = np.asarray(_poly(ctx, po["poly"], po.get("smooth", False)).filter(ImageFilter.GaussianBlur(po.get("feather", 20) * s))).astype(np.float32) / 255
+        E = E * (1 - pm)
 
     # local contrast: push each pixel away from its neighbourhood mean (this is what makes light planes read as shapes)
     r = t.get("local_r", 60) * s
@@ -86,11 +114,15 @@ def build(p, ctx):
     mean = np.where(msk > 0.05, mean / np.maximum(msk, 0.05), L)
     L = np.clip(L + t.get("local", 0.9) * (L - mean), 0, 1)
     L = L ** t.get("gamma", 1.0)
+    lf = p.get("lift")                                       # lift the darks inside a region (a black suit prints as dark red, not black)
+    if lf:
+        lm = np.asarray(_poly(ctx, lf["poly"], lf.get("smooth", False)).filter(ImageFilter.GaussianBlur(lf.get("feather", 30) * s))).astype(np.float32) / 255
+        L = L * (1 - lm) + (lf["amount"] + (1 - lf["amount"]) * L) * lm
 
     # painted extension: the body continues past the photo (dark base + light ramp + soft noise + hard planes)
     ex = p.get("extend")
     if ex:
-        P = np.asarray(_poly(ctx, ex["poly"])).astype(np.float32) / 255
+        P = np.asarray(_poly(ctx, ex["poly"], ex.get("smooth", True))).astype(np.float32) / 255
         Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
         tone = np.full((H, W), ex.get("base", 0.10), np.float32)
         if ex.get("light"):
@@ -99,8 +131,11 @@ def build(p, ctx):
             u = np.clip(((X - x0 * s) * dx + (Y - y0 * s) * dy) / (dx * dx + dy * dy), 0, 1)
             tone += u ** ex["light"].get("power", 1.6) * ex["light"].get("amount", 0.45)
         tone += (fbm(rng, W, H, ex.get("scale", 90) * s, 3) - 0.5) * ex.get("noise", 0.18)
+        if ex.get("folds"):
+            fo = ex["folds"]
+            tone += _folds(rng, W, H, fo.get("scale", 40) * s, fo.get("stretch", 6)) * fo.get("amount", 0.12)
         for pl in ex.get("planes", []):
-            pm = np.asarray(_poly(ctx, pl["poly"]).filter(ImageFilter.GaussianBlur(pl.get("soft", 0) * s))).astype(np.float32) / 255
+            pm = np.asarray(_poly(ctx, pl["poly"], pl.get("smooth", True)).filter(ImageFilter.GaussianBlur(pl.get("soft", 0) * s))).astype(np.float32) / 255
             tone = tone * (1 - pm) + pl["tone"] * pm
         f = ex.get("feather", 40) * s
         # crossfade: photo where its edge weight is 1, extension elsewhere inside the polygon
@@ -110,10 +145,14 @@ def build(p, ctx):
         A = np.maximum(A, P)
 
     # edge-preserving smoothing → clean planes, then a small blur so plane borders are smooth curves, not pixels
-    Lq = Image.fromarray((np.clip(L, 0, 1) * 255).astype(np.uint8))
+    import cv2
+    L8 = (np.clip(L, 0, 1) * 255).astype(np.uint8)
+    for _ in range(int(t.get("bilateral", 3))):            # edge-preserving: flat planes, crisp borders between them
+        L8 = cv2.bilateralFilter(L8, 0, t.get("sigma_c", 22), t.get("sigma_s", 5) * s)
     ms = int(t.get("smooth", 5)) | 1
     if ms > 1:
-        Lq = Lq.filter(ImageFilter.MedianFilter(ms))
+        L8 = cv2.medianBlur(L8, ms)
+    Lq = Image.fromarray(L8)
     if t.get("blur", 1.2):
         Lq = Lq.filter(ImageFilter.GaussianBlur(t.get("blur", 1.2) * s))
     L = np.asarray(Lq).astype(np.float32) / 255
@@ -127,6 +166,13 @@ def build(p, ctx):
     ramp = [hex_rgb(c) for c in _tokens(ctx, p["ramp"])]
     cuts = p.get("cuts") or list(np.linspace(0, 1, len(ramp) + 1)[1:-1])
     idx = np.digitize(Lj, cuts)
+    if st.get("clean", 0):                                   # remove lone specks inside a plane (keep border stipple)
+        base = np.digitize(L, cuts).astype(np.uint8)
+        base = cv2.medianBlur(base, int(st["clean"]) | 1)
+        near = np.zeros(L.shape, bool)
+        for c in cuts:
+            near |= np.abs(L - c) < st.get("amp", 0.10) * 0.5
+        idx = np.where(near, idx, base)
     # extra shadow-ink dots in the dark planes (the reference's stipple shadows)
     g2 = rng.random((H // cell + 1, W // cell + 1)).astype(np.float32)
     g2 = np.kron(g2, np.ones((cell, cell), np.float32))[:H, :W]

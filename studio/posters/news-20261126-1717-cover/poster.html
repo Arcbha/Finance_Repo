@@ -3,57 +3,62 @@
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
+/* colours: color.json (colorist, replicate mode) — paper #F3E2C8 · headline #812522 · column/roundel #F3554A · small type #BA342F */
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#C9A56F}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(165deg,#C9A56F 0%,#C9A56F 45%,#B8935B 100%);font-family:'Inter',Arial,sans-serif}
-.svg{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.t{position:absolute;white-space:nowrap;line-height:1;letter-spacing:0;font-kerning:normal}
-.head{left:72px;font-family:'Anton','Archivo',Arial,sans-serif;font-weight:400;color:#16120D;display:flex;flex-direction:column}
-.head span{display:block;line-height:.92}
-.kick{left:72px;font-family:'Inter',Arial,sans-serif;font-size:28px;font-weight:600;color:#16120D}
-.vert{font-family:'Inter',Arial,sans-serif;font-size:24px;font-weight:600;color:#16120D;transform-origin:0 0;transform:rotate(90deg)}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F3E2C8}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%}
+.head{position:absolute;left:72px;top:118px;white-space:nowrap;line-height:241px;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:262px;
+    color:#812522;transform-origin:0 0;letter-spacing:-0.005em}
+.col{position:absolute;left:880px;top:806px;width:140px;height:440px;font-family:'Mukta',sans-serif;font-weight:500;color:#F3554A}
+.col span{position:absolute;left:0;width:140px;text-align:center;line-height:1;font-size:100px;white-space:nowrap}
+.roundel{position:absolute;left:921px;top:124px;width:92px;height:92px}
+.stack{position:absolute;left:72px;top:0;width:300px;height:1350px;color:#BA342F}
+.stack i{position:absolute;left:0;height:2px;background:#BA342F}
+.stack .nat{position:absolute;left:0;font-family:'Mukta',sans-serif;font-weight:500;font-size:19px;line-height:1;white-space:nowrap}
+.stack .lat{position:absolute;left:0;font-family:'Inter',sans-serif;font-weight:500;font-size:22px;line-height:1;white-space:nowrap;letter-spacing:0.005em}
+.stack .sig{position:absolute;left:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:27px;line-height:1;white-space:nowrap}
 </style></head>
 <body><div class="stage">
-<svg class="svg" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 0.55 -0.12"/>
-    </filter>
-    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
-  </defs>
-  <ellipse cx="640" cy="1215" rx="400" ry="26" fill="rgba(22,18,13,0.14)"/>
-  <polygon points="300,880 430,775 890,775 760,880" fill="#E3C896"/>
-  <polygon points="760,880 890,775 890,1085 760,1190" fill="#7A5B33"/>
-  <rect x="300" y="880" width="460" height="310" fill="#B8935B"/>
-  <polygon points="520,880 650,775 730,775 600,880" fill="rgba(242,230,207,0.12)"/>
-  <rect x="520" y="880" width="80" height="310" fill="rgba(242,230,207,0.12)"/>
-  
-  <g transform="rotate(-10 440 985)" filter="url(#rough)">
-    <circle cx="440" cy="985" r="100" fill="none" stroke="#16120D" stroke-width="12"/>
-    <circle cx="440" cy="985" r="82" fill="none" stroke="#16120D" stroke-width="3"/>
-  </g>
-  <g transform="rotate(7 690 1010)" filter="url(#rough)">
-    <circle cx="696" cy="1016" r="112" fill="none" stroke="#16120D" stroke-width="12" opacity=".9"/>
-    <circle cx="690" cy="1010" r="112" fill="rgba(0,194,209,0.18)" stroke="#00C2D1" stroke-width="14"/>
-    <circle cx="690" cy="1010" r="92" fill="none" stroke="#00C2D1" stroke-width="3"/>
-  </g>
-  <rect width="1080" height="1350" filter="url(#grain)" opacity=".55"/>
-  <g transform="translate(900 960)"><circle r="46" fill="none" stroke="#16120D" stroke-width="3"/><circle r="36" fill="none" stroke="#16120D" stroke-width="1.5"/></g>
-</svg>
-<div class="t kick" id="k" data-t="copy" data-cite="USTR proposal 25 Nov 2026 (notes.md F1)">India's exports, priced twice</div>
-<div class="t head" id="title" data-t="headline" data-hero data-cite="India up to 25%, 17% with a deal: Kelley Drye + Wiley (notes.md F2, F3)">
-  <span id="l1">25% or</span><span id="l2">17%?</span>
+  <img class="layer" src="build/paper.png" alt="">
+  <div class="head" id="head" data-t="headline" data-hero data-cite="Kelley Drye + Wiley + CM Trade Law (notes.md F2, F3)">25% or<br>17%?</div>
+  <img class="layer" src="build/figure.png" alt="">
+  <svg class="roundel" viewBox="0 0 92 92" aria-hidden="true">
+    <circle cx="46" cy="46" r="44.5" fill="none" stroke="#F3554A" stroke-width="2"/>
+    <g fill="#F3554A" id="stars"></g>
+  </svg>
+  <div class="col" data-t="copy" id="col">
+    <span>ट्र</span><span>म्प</span><span>टै</span><span>रि</span><span>फ</span>
+  </div>
+  <div class="stack">
+    <i style="top:948px;width:32px"></i>
+    <div class="nat" data-t="credit" style="top:1004px">डोनाल्ड ट्रम्प</div>
+    <div class="lat" data-t="credit" style="top:1032px">Donald Trump</div>
+    <i style="top:1092px;width:32px"></i>
+    <div class="nat" data-t="credit" style="top:1124px">धारा 301</div>
+    <div class="lat" data-t="credit" style="top:1152px">Section 301</div>
+    <i style="top:1204px;width:64px"></i>
+    <div class="sig" data-t="credit" style="top:1222px">Rupee Mechanics</div>
+  </div>
 </div>
-<div class="t" id="s1" data-t="object" style="left:690px;top:1010px;transform:translate(-50%,-50%) rotate(7deg);font-family:'Anton',Arial,sans-serif;font-size:104px;color:#00C2D1" data-cite="17% with a deal: Kelley Drye + Wiley (notes.md F3)">17%</div>
-<div class="t" id="s2" data-t="object" style="left:440px;top:985px;transform:translate(-50%,-50%) rotate(-10deg);font-family:'Anton',Arial,sans-serif;font-size:80px;color:#16120D" data-cite="up to 25% without a deal: Kelley Drye + Wiley (notes.md F2)">25%</div>
 <script>
+// 14 stars in rows of 5-4-5: the 14 economies in the Section 301 overcapacity proposal (notes.md F1)
+(function () {
+  const g = document.getElementById('stars'), star = (cx, cy, r) => {
+    let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r;
+      d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d + 'Z'); g.appendChild(p); };
+  const rows = [[5, 32], [4, 46], [5, 60]], dx = 12.5;
+  for (const [n, y] of rows) for (let i = 0; i < n; i++) star(46 + (i - (n - 1) / 2) * dx, y, 5.4);
+})();
 window.posterReady = async () => {
   await PK.fonts();
-  const size = Math.min(PK.fitWidth('#l1', 880), 330);
-  for (const id of ['#l1','#l2','#title']) document.querySelector(id).style.fontSize = size + 'px';
-  PK.capTop('#k', 158);
-  PK.capTop('#title', 330);
+  // two stacked lines (cap ~228 px, pitch 241 px; top set so the first cap line sits at y 124, checked on the PNG),
+  // compressed to the reference's narrow letters: line 1 = 560 px wide
+  const h = document.getElementById('head');
+  h.style.transform = `scaleX(${560 / h.offsetWidth})`;
+  // vertical column: five aksharas (ट्र म्प · टै रि फ), step 82, a word gap after the second
+  [...document.querySelectorAll('#col span')].forEach((s, i) => { s.style.top = (i * 82 + (i >= 2 ? 16 : 0)) + 'px'; });
 };
 </script>
-</div></body></html>
+</body></html>
