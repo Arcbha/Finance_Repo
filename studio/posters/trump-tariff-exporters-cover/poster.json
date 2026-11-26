@@ -86,11 +86,15 @@
    "seed": 5,
    "light": {
     "center": [
-     0.52,
-     0.5
+     0.45,
+     0.4
     ],
-    "amount": 0.16
-   }
+    "amount": 0.08
+   },
+   "slope": [
+    0.08,
+    0.14
+   ]
   },
   {
    "recipe": "ink-screen-figure",

@@ -76,7 +76,7 @@
    "panel_out": "panel.png",
    "stack": {
     "cx": 785,
-    "bottom": 1085,
+    "bottom": 1060,
     "towels": [
      {
       "w": 404,
@@ -106,14 +106,15 @@
     "shirt": {
      "w": 366,
      "top_h": 112,
-     "front_h": 30
+     "front_h": 30,
+     "collar": 0.82
     }
    },
    "shrimp": {
-    "cx": 612,
-    "cy": 470,
-    "r": 30,
-    "rot": -10
+    "cx": 610,
+    "cy": 478,
+    "r": 34,
+    "rot": -20
    },
    "drum": {
     "cx": 858,
@@ -188,7 +189,13 @@
    "cloud": 0.02,
    "fibre": 0.016,
    "grain": 2.5,
-   "seed": 9
+   "seed": 9,
+   "light": {
+    "x": 900,
+    "y": 60,
+    "r": 1500,
+    "amp": 0.13
+   }
   }
  ],
  "html": "poster.html",

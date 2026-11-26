@@ -70,3 +70,5 @@ Editor: "The cover doesnt have contrasting acent … Art should have Trump from 
 ### Lessons
 - A marionette needs very little drawing: one cross-shaped bar in the second ink, 3–4 straight strings, accent knots where they tie; the map's region centroids make honest attach points.
 - 60/30/10 can be measured: classify non-ground pixels to the palette tokens at thumbnail size before delivery.
+- Carousel audit fixes: Devanagari spine 88 → 96 px (type ladder: heading 96); paper ground gets a raking light (`slope` [0.08, 0.14] + light pool 0.08 + cloud 0.045 in paper_ground.py) → depth_of flat 0.65 → 0.38 (≤ 0.55).
+- Lesson: a flat cream ground fails "Depth" by itself (paper ≈ 80 % of the frame); a raking paper light of ~±10 % across the sheet fixes it without new colour.

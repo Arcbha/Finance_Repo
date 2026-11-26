@@ -89,13 +89,14 @@ def build(p, ctx):
         t = t + np.exp(-((X - xc) / 3.0) ** 2) * 0.30 + smooth((np.abs(X - cx) - half * 0.84) / 40) * 0.14
     ccx, ccy = cx, ty0 + sh_["top_h"] * 0.30
     # collar: a folded band (ring), the inside of the neck in shade, darker toward the front edge
-    eo = ell(X, Y, ccx, ccy, 74, 25); ei = ell(X, Y, ccx, ccy - 4, 52, 12)
-    t = np.where(eo < 1, 0.20 + 0.22 * np.clip((Y - ccy + 27) / 54, 0, 1), t)
-    t = np.where(ei < 1, 0.34 + 0.30 * np.clip((Y - ccy + 16) / 24, 0, 1), t)
+    cf = sh_.get("collar", 1.0)
+    eo = ell(X, Y, ccx, ccy, 74 * cf, 25 * cf); ei = ell(X, Y, ccx, ccy - 4 * cf, 52 * cf, 12 * cf)
+    t = np.where(eo < 1, 0.20 + 0.22 * np.clip((Y - ccy + 27 * cf) / (54 * cf), 0, 1), t)
+    t = np.where(ei < 1, 0.34 + 0.30 * np.clip((Y - ccy + 16 * cf) / (24 * cf), 0, 1), t)
     t = t + np.exp(-((eo - 1) * 16) ** 2) * 0.55 + np.exp(-((ei - 1) * 14) ** 2) * 0.35
     # collar points: two big wings falling forward and out from the front of the collar
     for side in (-1, 1):
-        px = side * (X - ccx); py = Y - (ccy + 14)
+        px = side * (X - ccx) / cf; py = (Y - (ccy + 14 * cf)) / cf
         # triangle (4,0) (78,10) (14,46)
         def sgn(ax, ay, bx, by):
             return (px - bx) * (ay - by) - (ax - bx) * (py - by)
@@ -108,16 +109,16 @@ def build(p, ctx):
         sh2 = (~inside) & (np.abs(d2) / L < 6) & (px > 10) & (px < 80) & (py > 0) & (py < 52)
         t = np.where(sh2, t + 0.25, t)
     # placket + buttons
-    pk = (np.abs(X - ccx) < 10) & (Y > ccy + 30) & (Y < ty1)
+    pk = (np.abs(X - ccx) < 10) & (Y > ccy + 30 * cf) & (Y < ty1)
     t = np.where(pk, t + 0.06, t)
-    t = t + (np.exp(-((X - ccx - 10) / 1.3) ** 2) + np.exp(-((X - ccx + 10) / 1.3) ** 2)) * ((Y > ccy + 30) & (Y < ty1)) * 0.45
-    for by in np.linspace(ccy + 50, ty1 - 14, 3):
+    t = t + (np.exp(-((X - ccx - 10) / 1.3) ** 2) + np.exp(-((X - ccx + 10) / 1.3) ** 2)) * ((Y > ccy + 30 * cf) & (Y < ty1)) * 0.45
+    for by in np.linspace(ccy + 50 * cf, ty1 - 14, 3):
         t = np.where(ell(X, Y, ccx, by, 4.8, 3.4) < 1, 0.9, t)
     # chest pocket: full outline with a stitched hem
-    pq = (X > ccx - 150) & (X < ccx - 88) & (Y > ccy + 40) & (Y < ccy + 80)
-    pin = (X > ccx - 147) & (X < ccx - 91) & (Y > ccy + 43) & (Y < ccy + 77)
+    pq = (X > ccx - 150 * cf) & (X < ccx - 88 * cf) & (Y > ccy + 40 * cf) & (Y < ccy + 80 * cf)
+    pin = (X > ccx - 150 * cf + 3) & (X < ccx - 88 * cf - 3) & (Y > ccy + 40 * cf + 3) & (Y < ccy + 80 * cf - 3)
     t = np.where(pq & ~pin, 0.62, t)
-    t = np.where(pin & (Y < ccy + 50), t + 0.14, t)
+    t = np.where(pin & (Y < ccy + 40 * cf + 10), t + 0.14, t)
     over(np.clip(t, 0, 1), top)
 
     # ---- shrimp: a curled body of tapering segments, a tail fan, two antennae
@@ -129,7 +130,7 @@ def build(p, ctx):
     a0, a1 = np.deg2rad(-200), np.deg2rad(40)                    # head at a0, tail at a1 (clockwise curl)
     f = np.clip((np.mod(ang - a0, 2 * np.pi)) / (a1 - a0 + 2 * np.pi * (a1 < a0)), 0, 1.2)
     on = np.mod(ang - a0, 2 * np.pi) <= (a1 - a0) % (2 * np.pi)
-    thick = R * (0.55 - 0.40 * f)
+    thick = R * (0.95 - 0.62 * f)
     body = on & (np.abs(rad - R) < thick / 2)
     ab = np.clip(0.5 - (np.abs(rad - R) - thick / 2) * s, 0, 1) * on
     across = np.clip((rad - R) / np.maximum(thick / 2, 1e-3), -1, 1)
@@ -142,8 +143,16 @@ def build(p, ctx):
     fa = np.arctan2(fy, fx) - (ta + np.pi / 2)
     fa = np.mod(fa + np.pi, 2 * np.pi) - np.pi
     fr = np.sqrt(fx ** 2 + fy ** 2)
-    fan = (np.abs(fa) < 0.55) & (fr < R * 0.42)
-    over(np.where(fan, 0.30 + 0.35 * (fr / (R * 0.42)) + 0.25 * (np.abs(np.sin(fa * 9)) > 0.85), 0).astype(np.float32), fan.astype(np.float32))
+    fan = (np.abs(fa) < 0.62) & (fr < R * 0.55)
+    over(np.where(fan, 0.30 + 0.35 * (fr / (R * 0.55)) + 0.25 * (np.abs(np.sin(fa * 9)) > 0.85), 0).astype(np.float32), fan.astype(np.float32))
+    # swimmerets: short strokes on the inner side of the curl
+    for q in np.linspace(0.12, 0.62, 6):
+        ang_q = a0 + q * ((a1 - a0) % (2 * np.pi))
+        r_in = R - R * (0.95 - 0.62 * q) / 2
+        for l_ in np.linspace(0, R * 0.32, 14):
+            lx, ly = (r_in - l_) * np.cos(ang_q + l_ / R * 0.5), (r_in - l_) * np.sin(ang_q + l_ / R * 0.5)
+            m = ((xr - lx) ** 2 + (yr - ly) ** 2 < 1.3 ** 2)
+            tone = np.where(m, 0.8, tone); A = np.where(m, 1.0, A)
     # head: a darker cap + eye; antennae as thin long arcs
     hx, hy = R * np.cos(a0), R * np.sin(a0)
     hd = np.sqrt((xr - hx) ** 2 + (yr - hy) ** 2)

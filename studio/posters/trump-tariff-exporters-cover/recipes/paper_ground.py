@@ -1,6 +1,6 @@
 """paper-ground — flat poster paper: one paper colour, soft cloudy unevenness (±tone), fibre streaks and fine grain.
 Neutral variation only (multiplies the paper toward darker/lighter), so no new colour enters.
-params  paper "#…"   light {center:[0.5,0.45] (fractions), amount: 0.12}   cloud 0.035   fibre 0.025   grain 3.0   seed 5   out "paper.png" """
+params  paper "#…"   light {center:[0.5,0.45] (fractions), amount: 0.12}   slope [sx, sy] 0.08   cloud 0.035   fibre 0.025   grain 3.0   seed 5   out "paper.png" """
 import numpy as np
 from PIL import Image, ImageFilter
 from poster_recipes._common import hex_rgb, fbm, save_rgb
@@ -19,5 +19,7 @@ def build(p, ctx):
     lc = p.get("light", {"center": [0.5, 0.45], "amount": 0.0})          # paper light: a soft pool of light, falling off to the edges
     r2 = ((X / W - lc["center"][0]) / 0.75) ** 2 + ((Y / H - lc["center"][1]) / 0.75) ** 2
     lit = lc.get("amount", 0.0) * (0.35 - r2)
+    sl = p.get("slope", [0.0, 0.0])                                       # a raking light across the sheet (fraction of paper per frame)
+    lit = lit + sl[0] * (0.5 - X / W) + sl[1] * (0.5 - Y / H)
     img = base * (1 + cloud + fib + lit)[..., None] + rng.standard_normal((H, W, 1)).astype(np.float32) * p.get("grain", 3.0)
     save_rgb(img, ctx.out(p["out"]))
