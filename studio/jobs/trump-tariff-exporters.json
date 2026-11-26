@@ -6,12 +6,17 @@
    "stage": "start",
    "at": "2026-11-26T15:25:29Z",
    "note": "/carousel trump-tariff-exporters"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-26T15:27:00Z"
   }
  ],
  "command": "/carousel trump-tariff-exporters",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-11-26T15:25:29Z",
- "branch": "claude/affectionate-goldberg-hqw73p"
+ "stage": "facts",
+ "updated": "2026-11-26T15:27:00Z",
+ "branch": "claude/affectionate-goldberg-hqw73p",
+ "next": "colorist choose carousel + cover, then poster-artist cover + slide-3 art"
 }
