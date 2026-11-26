@@ -29,8 +29,8 @@
   "BODY 3": [
    5
   ],
-  "CLOSING": 6,
-  "CTA": 6
+  "CTA": 5,
+  "CLOSING": 6
  },
  "editorOverrides": {
   "lightGrounds": "In follow on slides I want more twoards white background.",
@@ -93,8 +93,7 @@
     "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.",
     "Shrimp, chemicals and solar stand next in line."
    ],
-   "slot": "wild",
-   "wild": true,
+   "slot": "signature-follow",
    "component": "BODY 1",
    "look": "marionette-export-goods",
    "source": "poster-artist: code-built continuation, export goods on puppet strings",
@@ -103,7 +102,11 @@
     "accent": "#2D6A9F"
    },
    "cite": "notes.md R-F14 A1",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "follow": "big-break-down",
+   "followArrow": "up-left",
+   "textOn": "open-space",
+   "art": "Trump's drawn hands work two control bars; violet strings drop to the globe and India, with towels, a shirt, a drum, a shrimp and a solar panel dangling as marionettes, on the right, leaving the left column open for the copy"
   },
   {
    "type": "clip",
@@ -123,16 +126,17 @@
     "Spared: IT services and medicines.",
     "So are the experts worried?"
    ],
-   "slot": "proof",
+   "slot": "wild",
    "component": "BODY 2",
-   "look": "exporter-watch-list",
+   "look": "halftone-sector-stamps-manifest",
    "source": "proof:analyst watch-list typeset",
    "palette": {
     "ground": "#FBFAF7",
     "accent": "#2D6A9F"
    },
    "cite": "notes.md A1 A2 R-F8",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "wild": true
   },
   {
    "type": "clip",
@@ -157,7 +161,8 @@
     "accent": "#2D6A9F"
    },
    "cite": "notes.md A3 A4 R-F12 R-F17",
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "cta": "Send this to a friend who holds export stocks."
   },
   {
    "type": "clip",
@@ -191,29 +196,6 @@
    "cite": "notes.md R-F2 R-F3 R-F7",
    "receipt": true,
    "cta": "Save this and check back after the 25 January hearing.",
-   "chromeInk": "dark"
-  },
-  {
-   "type": "end",
-   "follow": "big-break-down",
-   "line": "Something big just hit the market?",
-   "cta": "Follow Rupee Mechanics. We break it down in a few slides.",
-   "clip": {
-    "src": "studio/posters/trump-tariff-exporters-s7/poster.png",
-    "frame": 0
-   },
-   "copy": [
-    "Something big just hit the market?",
-    "Follow Rupee Mechanics. We break it down in a few slides."
-   ],
-   "slot": "signature-return",
-   "component": "CTA",
-   "look": "cooling-sun-follow",
-   "source": "poster-artist: the cover's sun seal, cooled",
-   "palette": {
-    "ground": "#FFFFFF",
-    "accent": "#2D6A9F"
-   },
    "chromeInk": "dark"
   }
  ],

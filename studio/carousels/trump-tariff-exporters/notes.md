@@ -32,7 +32,7 @@ CTA: Save this and check back after the 25 January hearing.
 | X2 | "Feb: tariffs cut to 18% from 50%" | article | conflicts with R-F4 (10% Section 301 today) | ✗ excluded |
 
 ## Structure
-(7 slides: cover · lock-in · body 1 (art) · body 2 · body 3 · receipt + CTA · Follow solo — rulebook §8)
+(6 slides: cover · lock-in · body 1 (signature-follow art) · body 2 (wild) · body 3 + CTA · receipt — rulebook §8, follow on slide 3 per editor 2026-11-27)
 HOOK: Trump pulls the strings
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): A deal turns the threat into an edge. 25% with no deal, 17% with one; rivals sit at 18–20%. A deal turns the threat into an edge.
@@ -42,7 +42,7 @@ BODY 2 — insight: Seafood, chemicals, solar and engineering are on the list to
 REHOOK 2: So are the experts worried?
 BODY 3 — insight: Two analysts, two reads: a pressure tactic vs real volatility. On the day, the exposed stocks closed higher.
 CLOSING: One signature decides how hot it gets.
-CTA: Save this and check back after the 25 January hearing.
+CTA: Send this to a friend who holds export stocks.
 Beat chain: cover: heat → BUT a deal makes it an edge (2) → THEREFORE who is closest to the fire? textiles (3) → BUT they're not alone (4) → THEREFORE do experts worry? split; market shrugged (5) → BUT January decides (6). No "and then".
 
 ## Slides (copy; every figure cited)
