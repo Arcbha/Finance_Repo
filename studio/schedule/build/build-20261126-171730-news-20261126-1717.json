@@ -3,9 +3,9 @@
   "kind": "carousel",
   "note": "",
   "added": "2026-11-26T11:47:30.696Z",
-  "status": "failed",
+  "status": "superseded",
   "by": "rm-inbox",
   "started": "2026-11-26T17:18:30+05:30",
-  "error": "the run ended (skipped) without a render",
+  "error": "Wrong inputs (share text in the link box, cover art as screenshot) and the runner's Ubuntu 26.04 broke the Playwright install \u2014 fixed and rebuilt as build-20261126-172047.",
   "finished": "2026-11-26T17:19:25+05:30"
 }

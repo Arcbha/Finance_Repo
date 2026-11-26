@@ -39,6 +39,11 @@ verify it.
 - [ ] `color.json` written by the colorist (`chosen_by: colorist`), or the editor's palette recorded verbatim (`chosen_by: editor` + `editor_palette`).
 - [ ] `python3 engine/color_gate.py <dir>` passes: every non-neutral colour in the build is in `color.json`.
 
+## G0b · Story input (E-049)
+
+- [ ] `news/inbox/<slug>/meta.json` "url" is a bare link that was read (`read` set, `article.md` present), not pasted share text.
+- [ ] Every `news/inbox/<slug>/NN.jpg` is a screenshot of the news; artwork / cover references sit in `studio/editor-assets/<slug>/`.
+
 ## G11 · Cinematic trailer (studio/TRAILER-PLAYBOOK.md; E-044–E-047)
 
 - [ ] Words hold: every subtitle is a full spoken sentence, each word on its spoken time, held until the next sentence (no cue < 0.9 s).
