@@ -13,7 +13,10 @@
  "counter": "#FF8A78",
  "gain": "#6FE6C0",
  "loss": "#FF8A78",
- "ground": ["#1B1233", "#2B1A4A"],
+ "ground": [
+  "#1B1233",
+  "#2B1A4A"
+ ],
  "base": "#1B1233",
  "type": "#FFF3E4",
  "type_soft": "#CDBFE0",
@@ -21,11 +24,29 @@
  "plate": "#2F1D52",
  "hairline": "rgba(255,243,228,0.18)",
  "cover": {
-  "sky": ["#241547", "#5B2D7E", "#B24A86", "#F0707A", "#FFA46B", "#FFD48A"],
+  "sky": [
+   "#241547",
+   "#5B2D7E",
+   "#B24A86",
+   "#F0707A",
+   "#FFA46B",
+   "#FFD48A"
+  ],
   "sky_note": "top-to-horizon: night indigo, violet, magenta-rose, coral, apricot, pale gold; stars in #FFF3E4 at under 40% alpha, top third only",
-  "cloud_lit": ["#FFC9A0", "#FF9A86", "#E8728F"],
-  "cloud_shadow": ["#8A4A93", "#5B2D7E", "#3A2563"],
-  "island_ground": ["#3A2563", "#241547"],
+  "cloud_lit": [
+   "#FFC9A0",
+   "#FF9A86",
+   "#E8728F"
+  ],
+  "cloud_shadow": [
+   "#8A4A93",
+   "#5B2D7E",
+   "#3A2563"
+  ],
+  "island_ground": [
+   "#3A2563",
+   "#241547"
+  ],
   "dome_glass": "rgba(255,243,228,0.22)",
   "dome_rim": "#FFE3B8",
   "city_windows": "#FFC46B",
@@ -37,6 +58,191 @@
   "title_note": "light-weight Zodiak in #FFF3E4 sits on the violet-rose band (contrast over 7 against #5B2D7E), never over the pale-gold horizon"
  },
  "grade_vf": "eq=contrast=1.05:saturation=1.08:gamma=0.98,colorbalance=rs=0.02:bs=0.04:rh=0.04:bh=-0.03,noise=alls=3:allf=t",
- "approved": ["#1B1233", "#2B1A4A", "#FFC46B", "#FF8A78", "#6FE6C0", "#FFF3E4", "#CDBFE0", "#3A2563", "#2F1D52", "rgba(255,243,228,0.18)", "#241547", "#5B2D7E", "#B24A86", "#F0707A", "#FFA46B", "#FFD48A", "#FFC9A0", "#FF9A86", "#E8728F", "#8A4A93", "rgba(255,243,228,0.22)", "#FFE3B8", "#FFD9A0"],
- "why": "Dusk-glass: the cover's flat-vector sunset (indigo to violet to coral to apricot) is extrapolated, not copied: deeper aubergine night, a mint garden note, honey-gold as the single accent. News slides sit on the aubergine night end of the same sky so type is cream at about 15:1, soft type about 9:1, mint gain about 11:1, coral loss about 7:1. Different family from the previous carousel's light paper and emerald."
+ "approved": [
+  "#064A38",
+  "#085440",
+  "#10283A",
+  "#16384F",
+  "#1B1233",
+  "#241547",
+  "#2B1A4A",
+  "#2C5670",
+  "#2F1D52",
+  "#3A2563",
+  "#4A3068",
+  "#5B2D7E",
+  "#6FE6C0",
+  "#8A3708",
+  "#8A4A93",
+  "#8E1A14",
+  "#A01E18",
+  "#B24A86",
+  "#BFD3DE",
+  "#CDBFE0",
+  "#E8728F",
+  "#F0707A",
+  "#F3CFD2",
+  "#FBE3E0",
+  "#FF8A78",
+  "#FF9A86",
+  "#FFA46B",
+  "#FFB4A6",
+  "#FFC46B",
+  "#FFC9A0",
+  "#FFD48A",
+  "#FFD9A0",
+  "#FFD9B8",
+  "#FFE3B8",
+  "#FFE9D2",
+  "#FFF3E4",
+  "rgba(255,243,228,0.18)",
+  "rgba(255,243,228,0.22)"
+ ],
+ "why": "Dusk-glass: the cover's flat-vector sunset (indigo to violet to coral to apricot) is extrapolated, not copied: deeper aubergine night, a mint garden note, honey-gold as the single accent. News slides sit on the aubergine night end of the same sky so type is cream at about 15:1, soft type about 9:1, mint gain about 11:1, coral loss about 7:1. Different family from the previous carousel's light paper and emerald.",
+ "slides": {
+  "2": {
+   "ground": [
+    "#1B1233",
+    "#241547",
+    "#2B1A4A"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#CDBFE0",
+   "accent": "#FFC46B",
+   "gain": "#6FE6C0",
+   "loss": "#FF8A78",
+   "shape": [
+    "#3A2563",
+    "#5B2D7E",
+    "#FFC46B"
+   ],
+   "palette": {
+    "ground": "#1B1233",
+    "accent": "#FFC46B"
+   }
+  },
+  "3": {
+   "ground": [
+    "#FFE9D2",
+    "#FFD9B8"
+   ],
+   "ink": "#2B1A4A",
+   "soft": "#4A3068",
+   "accent": "#8A3708",
+   "gain": "#085440",
+   "loss": "#A01E18",
+   "shape": [
+    "#FF9A86",
+    "#FFC9A0",
+    "#5B2D7E"
+   ],
+   "palette": {
+    "ground": "#FFE9D2",
+    "accent": "#8A3708"
+   }
+  },
+  "4": {
+   "ground": [
+    "#3A2563",
+    "#5B2D7E",
+    "#B24A86"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#FFE3B8",
+   "accent": "#FFD48A",
+   "gain": "#6FE6C0",
+   "loss": "#FFB4A6",
+   "shape": [
+    "#FFC9A0",
+    "#3A2563",
+    "#241547",
+    "#FFD48A"
+   ],
+   "palette": {
+    "ground": "#3A2563",
+    "accent": "#FFD48A"
+   }
+  },
+  "5": {
+   "ground": [
+    "#10283A",
+    "#16384F"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#BFD3DE",
+   "accent": "#FFD48A",
+   "gain": "#6FE6C0",
+   "loss": "#FF8A78",
+   "shape": [
+    "#FFD48A",
+    "#FFC46B",
+    "#2C5670"
+   ],
+   "palette": {
+    "ground": "#10283A",
+    "accent": "#FFD48A"
+   }
+  },
+  "6": {
+   "ground": [
+    "#FBE3E0",
+    "#F3CFD2"
+   ],
+   "ink": "#2B1A4A",
+   "soft": "#4A3068",
+   "accent": "#8A3708",
+   "gain": "#085440",
+   "loss": "#A01E18",
+   "shape": [
+    "#E8728F",
+    "#8A4A93",
+    "#2B1A4A"
+   ],
+   "palette": {
+    "ground": "#FBE3E0",
+    "accent": "#8A3708"
+   }
+  },
+  "8": {
+   "ground": [
+    "#241547",
+    "#2B1A4A",
+    "#3A2563"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#CDBFE0",
+   "accent": "#FFC46B",
+   "gain": "#6FE6C0",
+   "loss": "#FF8A78",
+   "shape": [
+    "#5B2D7E",
+    "#B24A86",
+    "#FFC46B"
+   ],
+   "palette": {
+    "ground": "#241547",
+    "accent": "#FFC46B"
+   }
+  },
+  "9": {
+   "ground": [
+    "#FFA46B",
+    "#FFD48A"
+   ],
+   "ink": "#2B1A4A",
+   "soft": "#3A2563",
+   "accent": "#5B2D7E",
+   "gain": "#064A38",
+   "loss": "#8E1A14",
+   "shape": [
+    "#F0707A",
+    "#FFC9A0",
+    "#2B1A4A"
+   ],
+   "palette": {
+    "ground": "#FFA46B",
+    "accent": "#5B2D7E"
+   }
+  }
+ }
 }

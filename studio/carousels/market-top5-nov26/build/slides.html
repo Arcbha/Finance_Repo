@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Market top 5 slides</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Bespoke still slides 2–6, 8, 9 of the market-top5-nov26 carousel (notes.md · Slide copy).
+  Visual language: the editor's cover art (flat-vector dusk world: floating islands over a sea of clouds, layered soft
+  gradients) carried from the cover into every slide. Every colour comes from color.json "slides" (window.C, injected by
+  tools/render_slides.py): iron gate, no hex typed here; white/black only as neutral light, shadow and grain.
+  Type: Zodiak headings + hero, Satoshi body and tags (the previous post's clean system, editor 2026-11-26).
+  Ladder: tag 28 · body 44 · heading 96 · one hero ≥ 118 a slide. One left edge x 72, content y 150–1180.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  .glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 80% 18%,rgba(255,255,255,.16),rgba(255,255,255,0) 62%),radial-gradient(120% 90% at 50% 60%,rgba(0,0,0,0) 55%,rgba(0,0,0,.22) 100%)}
+  .slide.light .glow{background:radial-gradient(70% 55% at 80% 15%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),radial-gradient(130% 100% at 50% 65%,rgba(0,0,0,0) 60%,rgba(0,0,0,.08) 100%)}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
+  .kicker{position:absolute;left:72px;top:150px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft)}
+  .h{position:absolute;left:72px;font:500 96px/102px 'Zodiak',serif;letter-spacing:0;white-space:nowrap;color:var(--ink)}
+  .hero{position:absolute;left:66px;font:600 200px/.86 'Zodiak',serif;letter-spacing:0;white-space:nowrap;color:var(--acc)}
+  .body{position:absolute;left:72px;width:864px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
+  .body.soft{color:var(--soft)}
+  .rehook{position:absolute;left:72px;width:900px;font:700 44px/1.15 'Satoshi',sans-serif;color:var(--acc);text-wrap:balance}
+  .tag{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .tag.r{font-family:'Zodiak',serif}
+  .mid{font:500 96px/1 'Zodiak',serif;position:absolute;white-space:nowrap}
+  .card{position:absolute;border-radius:28px;background:rgba(255,255,255,.42);box-shadow:0 30px 60px rgba(0,0,0,.14),0 4px 10px rgba(0,0,0,.08);backdrop-filter:blur(6px)}
+  .slide.dark .card{background:rgba(255,255,255,.07);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.08)}
+  .li{position:absolute;left:112px;width:840px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:24px;align-items:center;white-space:nowrap}
+  .dot{width:22px;height:22px;border-radius:50%;flex:none;background:var(--acc);box-shadow:0 0 0 8px rgba(255,255,255,.08)}
+  .pill{position:absolute;left:72px;padding:24px 34px;border-radius:999px;background:var(--acc);color:var(--btn);font:700 44px/1.1 'Satoshi',sans-serif;width:780px;text-wrap:balance}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+</svg>
+
+<!-- 2 · the market (data, LOCK-IN + BODY 1): an altimeter — the Nifty's island climbing toward the record flag -->
+<section class="slide dark" id="s2"><div class="bg"></div><div class="glow"></div><svg class="art" id="a2"></svg>
+  <div class="kicker">1 of 5 · the market</div>
+  <div class="h" style="top:214px">The Nifty is</div>
+  <div class="hero" style="top:330px">2.1%</div>
+  <div class="h" style="top:524px">below its</div>
+  <div class="h" style="top:626px">record high.</div>
+  <div class="tag" style="left:742px;top:206px">Record high</div>
+  <div class="tag r" style="left:742px;top:242px;color:var(--ink)">26,373</div>
+  <div class="tag" style="left:742px;top:560px">Wednesday close</div>
+  <div class="tag r" style="left:742px;top:596px;color:var(--ink)">25,819</div>
+  <div class="body" style="top:870px">It closed Wednesday up 1.85% in one day.</div>
+  <div class="body soft" style="top:950px">It has gained 12% this month.</div>
+  <div class="rehook" style="top:1086px">After the close, Washington moved.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 3 · the US tariff (explainer, BODY 2): two rate bars + the timeline -->
+<section class="slide light" id="s3"><div class="bg"></div><div class="glow"></div><svg class="art" id="a3"></svg>
+  <div class="kicker">2 of 5 · the US tariff</div>
+  <div class="h" style="top:214px">The US proposed</div>
+  <div class="h" style="top:316px">a tariff on</div>
+  <div class="h" style="top:418px">Indian goods.</div>
+  <div class="hero" style="top:550px;font-size:190px">25%</div>
+  <div class="tag" style="left:600px;top:668px">Up to, as proposed</div>
+  <div class="mid" style="left:72px;top:742px;color:var(--ink)">17%</div>
+  <div class="tag" style="left:600px;top:832px">Capped, if India signs a trade deal</div>
+  <div class="body" style="top:900px">Hearings start on 25 January 2027.</div>
+  <div class="body soft" style="top:966px;width:900px">Software is not a good, so Indian IT shares rose on Thursday.</div>
+  <div class="rehook" style="top:1104px;width:960px;white-space:nowrap">The tariff is months away. The oil bill is not.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 4 · oil (WILD, BODY 3): a floating oil-rig island in the cloud sea, its flare at dusk -->
+<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><svg class="art" id="a4"></svg>
+  <div class="kicker">3 of 5 · oil</div>
+  <div class="h" style="top:214px">Brent is back</div>
+  <div class="hero" style="top:330px;font-size:260px">$95</div>
+  <div class="tag" style="left:72px;top:568px">a barrel, by 8 am on Thursday</div>
+  <div class="body" style="top:690px;width:520px">It was below $90 earlier this week.</div>
+  <div class="body soft" style="top:820px;width:520px">Dearer oil weighs on the rupee.</div>
+  <div class="rehook" style="top:980px;width:620px">The same night, gold hit its lowest level in over a year.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 5 · gold and silver (data, BODY 4): two bullion stacks, silver's bounce arc higher -->
+<section class="slide dark" id="s5"><div class="bg"></div><div class="glow"></div><svg class="art" id="a5"></svg>
+  <div class="kicker">4 of 5 · gold and silver</div>
+  <div class="h" style="top:214px">Gold fell,</div>
+  <div class="h" style="top:316px">then bounced.</div>
+  <div class="hero" style="top:520px;font-size:150px">₹1,23,673</div>
+  <div class="tag" style="left:72px;top:672px">MCX gold, 10 grams, Thursday's high</div>
+  <div class="body" style="top:790px;width:560px">On Wednesday, gold fell below $3,500 an ounce.</div>
+  <div class="body soft" style="top:930px;width:560px">Silver bounced harder than gold.</div>
+  <div class="rehook" style="top:1072px;width:900px">The last test is closer to home: two parent companies are selling.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 6 · two parents selling (proof, BODY 5): two stake cards -->
+<section class="slide light" id="s6"><div class="bg"></div><div class="glow"></div><svg class="art" id="a6"></svg>
+  <div class="kicker">5 of 5 · two parents selling</div>
+  <div class="h" style="top:214px">Two parents</div>
+  <div class="h" style="top:316px">are selling</div>
+  <div class="h" style="top:418px">Indian shares.</div>
+  <div class="card" style="left:72px;top:566px;width:452px;height:330px"></div>
+  <div class="card" style="left:556px;top:566px;width:452px;height:330px"></div>
+  <div class="tag" style="left:108px;top:598px">LG Electronics India</div>
+  <div class="hero" style="left:102px;top:646px;font-size:150px">83%</div>
+  <div class="tag" style="left:108px;top:790px;white-space:normal;width:390px">LG's stake by 31 December, from 85%</div>
+  <div class="tag" style="left:592px;top:598px">Schaeffler India</div>
+  <div class="mid" style="left:590px;top:668px;color:var(--ink)">6%</div>
+  <div class="tag" style="left:592px;top:790px;white-space:normal;width:390px">reported sale, about <span style="font-family:'Zodiak',serif">₹3,188 crore</span></div>
+  <div class="body" style="top:946px">The public must hold at least a quarter of a listed company.</div>
+  <div class="rehook" style="top:1086px">For LG, the reason is a rule, not the business.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 8 · receipt (CLOSING + CTA): the day as five lit islands on one ticket -->
+<section class="slide dark" id="s8"><div class="bg"></div><div class="glow"></div><svg class="art" id="a8"></svg>
+  <div class="kicker">Thursday, 26 November</div>
+  <div class="h" style="top:214px">The day in</div>
+  <div class="h" style="top:316px">five lines.</div>
+  <div class="card" style="left:72px;top:470px;width:936px;height:420px"></div>
+  <div class="li" style="top:498px"><span class="dot"></span>The Nifty sits under its record.</div>
+  <div class="li" style="top:574px"><span class="dot"></span>The US proposed a tariff.</div>
+  <div class="li" style="top:650px"><span class="dot"></span>Oil turned dearer.</div>
+  <div class="li" style="top:726px"><span class="dot"></span>Gold fell, then bounced.</div>
+  <div class="li" style="top:802px"><span class="dot"></span>Two parents are selling shares.</div>
+  <div class="rehook" style="top:936px;color:var(--ink)">The record is within reach. Watch oil and Washington first.</div>
+  <div class="pill" style="top:1050px">Save this, and check at 3:30 pm which of the five moved the market.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 9 · follow (solo): sunrise over the cloud sea, one small island -->
+<section class="slide light" id="s9"><div class="bg"></div><div class="glow"></div><svg class="art" id="a9"></svg>
+  <div class="h" style="top:300px">When markets</div>
+  <div class="h" style="top:402px">shake, we show</div>
+  <div class="h" style="top:504px">the numbers.</div>
+  <div class="body" style="top:660px;width:760px">Follow Rupee Mechanics for calm, clear takes on the big days.</div>
+  <div class="tag" style="left:72px;top:820px;font-size:28px;color:var(--ink)">Rupee Mechanics</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<script>
+const S = n => (window.C.slides || {})[String(n)] || (window.C.slides || {})[n];
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e }
+function grad(svg, id, stops, x2 = 0, y2 = 1) {
+  let defs = svg.querySelector('defs') || el('defs', {}, svg);
+  const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs);
+  stops.forEach((c, i) => el('stop', { offset: (i / Math.max(1, stops.length - 1)), 'stop-color': c }, g));
+  return `url(#${id})`;
+}
+// a bank of overlapping puffs (deterministic): the cloud sea of the cover's world
+function clouds(svg, y, fill, op, seed, scale = 1) {
+  let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const g = el('g', { opacity: op }, svg);
+  for (let x = -80; x < 1180; x += 70 + r() * 70) el('circle', { cx: x, cy: y + r() * 40 * scale, r: (60 + r() * 70) * scale, fill }, g);
+  el('rect', { x: -100, y: y + 30 * scale, width: 1300, height: 1400, fill }, g);
+  return g;
+}
+// a floating island: lit top, a tapering rock underside
+function island(svg, cx, cy, w, top, rock, rock2) {
+  const g = el('g', {}, svg);
+  el('path', { d: `M${cx - w / 2} ${cy} L${cx + w / 2} ${cy} L${cx + w * 0.16} ${cy + w * 0.55} L${cx} ${cy + w * 0.9} L${cx - w * 0.2} ${cy + w * 0.5} Z`, fill: rock }, g);
+  el('path', { d: `M${cx} ${cy} L${cx + w / 2} ${cy} L${cx + w * 0.16} ${cy + w * 0.55} L${cx} ${cy + w * 0.9} Z`, fill: rock2, opacity: .8 }, g);
+  el('ellipse', { cx, cy, rx: w / 2, ry: w * 0.09, fill: top }, g);
+  return g;
+}
+function paint(n) {
+  const c = S(n); if (!c) return;
+  const sec = document.getElementById('s' + n);
+  sec.style.setProperty('--ink', c.ink); sec.style.setProperty('--soft', c.soft); sec.style.setProperty('--acc', c.accent);
+  sec.style.setProperty('--gain', c.gain); sec.style.setProperty('--loss', c.loss);
+  sec.style.setProperty('--btn', sec.classList.contains('dark') ? (S(n).ground || [])[0] : c.ink);
+  sec.querySelector('.bg').style.background = `linear-gradient(180deg, ${c.ground.join(', ')})`;
+  const svg = document.getElementById('a' + n), sh = c.shape || [];
+  ART[n] && ART[n](svg, c, sh);
+}
+const ART = {
+  2(svg, c, sh) {           // altimeter: track, record flag, the island at 25,819, the gap bracketed
+    clouds(svg, 1180, sh[1] || c.soft, .30, 3); clouds(svg, 1250, sh[2] || c.soft, .45, 11, 1.2);
+    const x = 700, top = 236, bot = 640;
+    el('line', { x1: x, y1: top - 10, x2: x, y2: 760, stroke: c.soft, 'stroke-width': 3, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round', opacity: .7 }, svg);
+    el('rect', { x: x - 10, y: top + 14, width: 20, height: bot - top - 14, rx: 10, fill: c.accent, opacity: .28 }, svg);
+    el('path', { d: `M${x} ${top - 40} L${x} ${top + 20} M${x} ${top - 40} L${x + 26} ${top - 30} L${x} ${top - 20}`, stroke: c.accent, 'stroke-width': 4, fill: c.accent, 'stroke-linejoin': 'round' }, svg);
+    island(svg, 900, 650, 160, sh[0] || c.accent, sh[2] || c.ground[1], sh[1] || c.ground[2]);
+    for (let i = 0; i < 6; i++) el('rect', { x: 830 + i * 20, y: 628 - (i % 3) * 16, width: 12, height: 32 + (i % 3) * 16, rx: 3, fill: sh[0] || c.accent, opacity: .9 }, svg);
+    el('circle', { cx: x, cy: bot, r: 14, fill: c.ink }, svg);
+  },
+  3(svg, c, sh) {           // two rate bars on a soft horizon; a dotted timeline
+    clouds(svg, 1230, sh[0] || c.soft, .35, 5);
+    const g1 = grad(svg, 'b3a', [c.accent, sh[1] || c.accent], 1, 0);
+    el('rect', { x: 600, y: 574, width: 25 * 16.3, height: 80, rx: 40, fill: g1 }, svg);
+    el('rect', { x: 600, y: 750, width: 17 * 16.3, height: 66, rx: 33, fill: c.ink, opacity: .82 }, svg);
+    el('rect', { x: 600 + 17 * 16.3, y: 750, width: 8 * 16.3, height: 66, rx: 33, fill: 'none', stroke: c.ink, 'stroke-width': 3, 'stroke-dasharray': '6 10', opacity: .5 }, svg);
+  },
+  4(svg, c, sh) {           // WILD: an oil rig on a floating island; its flare lights the clouds
+    clouds(svg, 1240, sh[0] || c.soft, .55, 7); clouds(svg, 1290, sh[1] || c.ground[0], .65, 13, 1.1); clouds(svg, 1340, sh[2] || c.ground[0], .9, 17, 1.3);
+    const cx = 830, cy = 680;
+    el('circle', { cx: cx + 40, cy: 330, r: 150, fill: sh[3] || c.accent, opacity: .18 }, svg);
+    island(svg, cx, cy, 320, sh[3] || c.accent, sh[2] || c.ground[0], sh[1] || c.ground[1]);
+    const legs = [[-90, 0], [90, 0], [-50, -220], [50, -220]];
+    el('path', { d: `M${cx - 90} ${cy - 10} L${cx - 40} ${cy - 330} M${cx + 90} ${cy - 10} L${cx + 40} ${cy - 330} M${cx - 70} ${cy - 110} L${cx + 70} ${cy - 110} M${cx - 56} ${cy - 210} L${cx + 56} ${cy - 210} M${cx - 70} ${cy - 110} L${cx + 56} ${cy - 210} M${cx + 70} ${cy - 110} L${cx - 56} ${cy - 210}`, stroke: c.ink, 'stroke-width': 9, 'stroke-linecap': 'round', fill: 'none' }, svg);
+    el('rect', { x: cx - 150, y: cy - 60, width: 300, height: 50, rx: 10, fill: sh[2] || c.ground[0] }, svg);
+    el('rect', { x: cx + 60, y: cy - 120, width: 120, height: 60, rx: 8, fill: c.ink, opacity: .9 }, svg);
+    for (let i = 0; i < 4; i++) el('rect', { x: cx + 72 + i * 26, y: cy - 104, width: 14, height: 14, rx: 2, fill: sh[3] || c.accent }, svg);
+    el('path', { d: `M${cx + 130} ${cy - 120} L${cx + 130} ${cy - 260} L${cx + 230} ${cy - 330}`, stroke: c.ink, 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, svg);
+    el('path', { d: `M${cx + 230} ${cy - 330} c 30 -40 10 -90 -6 -120 c 40 30 70 80 40 130 c -10 18 -24 22 -34 -10 z`, fill: sh[3] || c.accent }, svg);
+    el('path', { d: `M${cx + 232} ${cy - 334} c 12 -18 6 -44 -2 -60 c 20 16 30 40 16 62 z`, fill: c.ink, opacity: .25 }, svg);
+  },
+  5(svg, c, sh) {           // two bullion stacks with bounce arcs; silver's higher
+    clouds(svg, 1210, sh[1] || c.soft, .25, 21); clouds(svg, 1280, sh[2] || c.soft, .4, 23, 1.2);
+    const bar = (x, y, fill) => { el('path', { d: `M${x} ${y} l20 -26 h90 l20 26 z`, fill, opacity: .95 }, svg); el('path', { d: `M${x + 20} ${y - 26} h90 l-6 -10 h-78 z`, fill: '#fff', opacity: .25 }, svg) };
+    const gold = sh[0] || c.accent, silver = c.soft;
+    [[680, 1030], [800, 1030], [740, 1004]].forEach(([x, y]) => bar(x, y, gold));
+    [[870, 1030], [900, 1004]].forEach(([x, y]) => bar(x, y, silver));
+    el('path', { d: 'M660 800 Q 720 960 790 880 T 880 800', stroke: gold, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, svg);
+    el('path', { d: 'M820 830 Q 880 990 950 860 T 1004 720', stroke: silver, 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, svg);
+  },
+  6(svg, c, sh) {           // two drifting price tags over a pale cloud floor
+    clouds(svg, 1220, sh[0] || c.soft, .35, 29);
+    el('path', { d: 'M890 230 l90 0 l40 50 l-40 50 l-90 0 z', fill: c.accent, opacity: .85 }, svg);
+    el('circle', { cx: 910, cy: 280, r: 10, fill: c.ground[0] }, svg);
+    el('path', { d: 'M760 330 l80 0 l36 44 l-36 44 l-80 0 z', fill: c.ink, opacity: .75 }, svg);
+    el('circle', { cx: 778, cy: 374, r: 9, fill: c.ground[0] }, svg);
+  },
+  8(svg, c, sh) {           // five little islands on the horizon line
+    clouds(svg, 1190, sh[1] || c.soft, .25, 31); clouds(svg, 1260, sh[2] || c.soft, .4, 37, 1.2);
+    [[700, 300, 90], [800, 250, 70], [890, 320, 80], [980, 270, 60], [760, 380, 60]].forEach(([x, y, w]) => island(svg, x, y, w, sh[0] || c.accent, sh[2] || c.ground[1], sh[1] || c.ground[2]));
+  },
+  9(svg, c, sh) {           // sunrise: one island, the brand's small flag
+    el('circle', { cx: 820, cy: 1000, r: 260, fill: sh[0] || c.accent, opacity: .35 }, svg);
+    clouds(svg, 1050, sh[1] || c.soft, .45, 41); clouds(svg, 1170, sh[2] || c.soft, .6, 43, 1.2);
+    island(svg, 830, 930, 220, sh[0] || c.accent, sh[2] || c.ink, sh[1] || c.soft);
+    el('path', { d: 'M830 930 L830 820 L880 838 L830 856', stroke: c.ink, 'stroke-width': 5, fill: c.accent, 'stroke-linejoin': 'round' }, svg);
+  },
+};
+[2, 3, 4, 5, 6, 8, 9].forEach(paint);
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); }
+function seek() {}
+</script>
+</body></html>

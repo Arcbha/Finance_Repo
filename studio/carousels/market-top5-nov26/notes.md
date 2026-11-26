@@ -34,7 +34,7 @@ REHOOK 3: The same night, gold hit its lowest level in over a year.
 BODY 4 — insight: gold fell on hot US inflation and bounced anyway; silver bounced harder, and analysts still call it a bounce, not a turn.
 REHOOK 4: The last test is closer to home: two parent companies are selling.
 BODY 5 — insight: for LG the sale is forced by a rule, not by the business; Schaeffler's is reported, not yet announced by the company.
-CLOSING: The record is 2.1% away. Watch oil and Washington first.
+CLOSING: The record is within reach. Watch oil and Washington first.  (Claude 2026-11-26: "2.1%" lives on slide 2 only — one number, one place)
 CTA: Save this, and check at 3:30 pm which of the five moved the market.
 
 Slides: 1 cover (HOOK) · 2 point 1, markets (LOCK-IN + BODY 1, densest, ends on REHOOK 1) · 3 point 2, tariff (BODY 2 → REHOOK 2) · 4 point 3, oil (BODY 3 → REHOOK 3) · 5 point 4, gold (BODY 4 → REHOOK 4) · 6 point 5, parent stake sales (BODY 5) · 7 receipt + CLOSING + CTA (`receipt: true`, second-last) · 8 solo follow slide (`big-calm`).

@@ -14,14 +14,18 @@
   {
    "stage": "facts",
    "at": "2026-11-26T07:12:52Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-26T07:20:15Z"
   }
  ],
  "command": "/carousel market-top5-nov26",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "slot plan → poster-artist cover → slides.html → carousel.json → render",
- "updated": "2026-11-26T07:12:52Z",
+ "stage": "slides",
+ "next": "poster-artist cover (running) → engine/carousel.py render + audit → fix ≤3 loops → preview, PR, merge",
+ "updated": "2026-11-26T07:20:15Z",
  "branch": "claude/sweet-meitner-t8j9be",
  "heartbeat": "2026-11-26T07:06:06Z"
 }

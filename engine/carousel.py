@@ -980,8 +980,13 @@ def audit(slug, d, spec, slides, theme, meas):
         last = [v["head"] for k, v in freg.items() if k != slug][-1:]
         if last and cls(last[0]) == cls(head):
             rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
-        check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
-              "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
+        same = (spec.get("editorOverrides") or {}).get("sameFont")     # editor 2026-11-26: "Use the same font style as previous post which was clean"
+        if rep and same:
+            check("Font rotation", True, f"{head} repeats ({'; '.join(rep)}) — editorOverrides.sameFont: “{same}”",
+                  "the headline face rests 6 posts unless the editor asks for the same type (quoted in editorOverrides.sameFont)")
+        else:
+         check("Font rotation", not rep, (f"{head} already used by " + ", ".join(rep)) if rep else f"{head} is new vs the last 6 posts and 5 reels · body {(spec.get('fonts') or {}).get('body', 'Satoshi')} (fixed by the editor, roster.fixed.body = {fixed})",
+                      "the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)")
     # type ladder on every slide, burnt-in copy included (E-039): tag 28 · body 44 · heading 96 · one hero ≥ 118, nothing else
     tl_bad = []
     for i, (s, m) in enumerate(zip(slides, meas), 1):
