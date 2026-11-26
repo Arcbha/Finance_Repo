@@ -200,6 +200,15 @@ def extract(url, page):
     }
 
 
+def link_of(text):
+    """The article link inside whatever was pasted: an app's share text ("<headline> https://… Download mint app … https://bit.ly/…")
+    or a bare URL. Skips shorteners / app-download links; '' when there is no link (E-046)."""
+    found = [u.rstrip(".,;:)]}'\"") for u in re.findall(r"https?://[^\s<>\"']+", text or "")]
+    skip = re.compile(r"^https?://(bit\.ly|t\.co|tinyurl\.com|goo\.gl|lnkd\.in|onelink\.me|[^/]*\.app\.link|apps?\.apple\.com|play\.google\.com)(/|$)", re.I)
+    keep = [u for u in found if not skip.match(u)]
+    return (keep or found or [""])[0]
+
+
 def read(url):
     """→ (data, method). Plain fetch, then a browser if the plain page has no story."""
     errors = []
@@ -302,7 +311,11 @@ def pending():
     n = 0
     for mp in sorted(NEWS.glob("*/meta.json")):
         meta = json.loads(mp.read_text())
-        url = (meta.get("url") or "").strip()
+        raw = (meta.get("url") or "").strip()
+        url = link_of(raw)
+        if url and url != raw:                          # share text pasted into the link box → keep the link, note the rest
+            meta["url"], meta["url_pasted"] = url, raw
+            mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
         if url.startswith("http") and not meta.get("read") and not meta.get("read_error"):
             n += 1
             try:
@@ -326,7 +339,8 @@ if __name__ == "__main__":
         pending(); sys.exit(0)
     if a.leads:
         read_leads(a.leads); sys.exit(0)
-    if not a.url or not a.url.startswith("http"):
+    a.url = link_of(a.url)
+    if not a.url:
         sys.exit(__doc__)
     try:
         d, m = read(a.url)

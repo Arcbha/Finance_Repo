@@ -44,7 +44,7 @@ jobs:
             git fetch -q --depth=1 "$url" main && git reset -q --hard FETCH_HEAD
             cp /tmp/req.json "studio/schedule/build/${{ steps.req.outputs.id }}.json"    # keep our "running" mark
             m="news/inbox/$SLUG/meta.json"
-            if [ -f "$m" ] && python -c "import json,sys;j=json.load(open('$m'));sys.exit(0 if (not (j.get('url') or '').startswith('http')) or j.get('read') or j.get('read_error') else 1)"; then echo "story ready"; break; fi
+            if [ -f "$m" ] && python -c "import json,re,sys;j=json.load(open('$m'));sys.exit(0 if (not re.search(r'https?://',j.get('url') or '')) or j.get('read') or j.get('read_error') else 1)"; then echo "story ready"; break; fi
             echo "waiting for the link to be read… ($i)"; sleep 15
           done
       - name: Tools (studio engine, browser, ffmpeg, Claude Code)
