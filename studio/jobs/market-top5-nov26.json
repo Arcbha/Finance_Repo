@@ -10,14 +10,18 @@
   {
    "stage": "color",
    "at": "2026-11-26T07:05:17Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-26T07:12:52Z"
   }
  ],
  "command": "/carousel market-top5-nov26",
  "pipeline": "carousel",
  "status": "open",
- "stage": "color",
- "next": "storyteller facts (running) → slot plan → poster-artist cover",
- "updated": "2026-11-26T07:06:06Z",
+ "stage": "facts",
+ "next": "slot plan → poster-artist cover → slides.html → carousel.json → render",
+ "updated": "2026-11-26T07:12:52Z",
  "branch": "claude/sweet-meitner-t8j9be",
  "heartbeat": "2026-11-26T07:06:06Z"
 }
