@@ -408,5 +408,47 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "trump-tariff-exporters-cover": {
+  "date": "2026-11-26",
+  "title": "Trump turns up the heat",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-ground",
+  "recipes": [
+   "paper-ground",
+   "ink-screen-figure"
+  ],
+  "moves": [
+   "two-pass-screenprint",
+   "dot-dissolve-shoulder",
+   "gaze-at-the-spine",
+   "rotated-devanagari-spine",
+   "sun-seal-emblem",
+   "bilingual-tag-stack",
+   "crown-overlaps-headline"
+  ],
+  "newMove": "two-pass-screenprint",
+  "palette": {
+   "ground": "#F1E6CC",
+   "ink": "#E2492D",
+   "shadow": "#4A160E",
+   "type": "#4A160E"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/700",
+   "devanagari": "Mukta 800/600"
+  },
+  "references": [
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

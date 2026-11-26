@@ -1,0 +1,54 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Trump turns up the heat",
+   "px": 204.18,
+   "l": 72,
+   "r": 861.8125,
+   "t": 128,
+   "b": 495.53125,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Sofia Sans Extra Condensed"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "निर्यात पर आँच",
+   "px": 92,
+   "l": 916,
+   "r": 1008,
+   "t": 690,
+   "b": 1182.9375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Mukta"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "ट्रम्प Donald Trump टैरिफ up to 25%",
+   "px": 16,
+   "l": 72,
+   "r": 262,
+   "t": 1075.9375,
+   "b": 1232,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi",
+    "Mukta"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": []
+}

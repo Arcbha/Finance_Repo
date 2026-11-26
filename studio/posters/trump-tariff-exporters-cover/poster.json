@@ -1,5 +1,5 @@
 {
- "title": "",
+ "title": "Trump turns up the heat",
  "story": "trump-tariff-exporters",
  "mode": "learn",
  "for": "carousel-cover",
@@ -9,36 +9,462 @@
   1350
  ],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
- "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {
-  "display": "",
-  "body": "Inter"
- },
- "layers": [],
- "html": "poster.html",
- "facts": [],
- "credits": [],
- "caption": "",
- "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
-  "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+ "references": [
+  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
+  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+ ],
+ "concepts": [
+  {
+   "name": "A · the man at the stove",
+   "recipe": "ink-screen-figure (two-pass screenprint)",
+   "ground": "warm cream poster paper, quiet, printed",
+   "display": "Sofia Sans Extra Condensed 860",
+   "focal": "Trump's profile head, printed in heat-red ink, staring right at a vertical Devanagari line 'heat on exports'",
+   "newMove": "two-pass-screenprint",
+   "why": "the man who sets the rate IS the heat: his face is printed in the burning ink; his gaze lands on the exporters (the Devanagari line) - mix of literal (the person) and metaphor (heat)"
   },
-  "inspiration": []
- }
+  {
+   "name": "B · thermometer seal",
+   "recipe": "halftone-field + a giant thermometer seal",
+   "ground": "cream paper with a red heat bloom from the bottom",
+   "display": "League Gothic",
+   "focal": "a round thermometer dial reading 25 / 17, Trump small inside the seal",
+   "newMove": "dial-seal",
+   "why": "literal rate, but the person shrinks and two numbers split the focus"
+  },
+  {
+   "name": "C · the stamp hand",
+   "recipe": "duotone",
+   "ground": "cream",
+   "display": "Antonio",
+   "focal": "a tariff stamp pressing on a stack of export cartons",
+   "newMove": "stamp-pressing-cartons",
+   "why": "good metaphor but no hero figure: the editor asked for the hero-cover genre"
+  }
+ ],
+ "moves": [
+  "two-pass-screenprint",
+  "dot-dissolve-shoulder",
+  "gaze-at-the-spine",
+  "rotated-devanagari-spine",
+  "sun-seal-emblem",
+  "bilingual-tag-stack",
+  "crown-overlaps-headline"
+ ],
+ "newMove": "two-pass-screenprint",
+ "palette": {
+  "ground": "#F1E6CC",
+  "ink": "#E2492D",
+  "shadow": "#4A160E",
+  "type": "#4A160E"
+ },
+ "fonts": {
+  "display": "Sofia Sans Extra Condensed 860",
+  "body": "Satoshi 500/700",
+  "devanagari": "Mukta 800/600"
+ },
+ "layers": [
+  {
+   "recipe": "paper-ground",
+   "out": "paper.png",
+   "paper": "#F1E6CC",
+   "cloud": 0.03,
+   "fibre": 0.022,
+   "grain": 3.0,
+   "seed": 5
+  },
+  {
+   "recipe": "ink-screen-figure",
+   "out": "figure.png",
+   "mask_out": "figure-mask.png",
+   "photo": "assets/trump-arlington-profile.jpg",
+   "polygon": [
+    [
+     0,
+     2600
+    ],
+    [
+     0,
+     1562
+    ],
+    [
+     100,
+     1450
+    ],
+    [
+     187,
+     1387
+    ],
+    [
+     260,
+     1300
+    ],
+    [
+     290,
+     1230
+    ],
+    [
+     260,
+     1150
+    ],
+    [
+     225,
+     1100
+    ],
+    [
+     215,
+     1000
+    ],
+    [
+     240,
+     900
+    ],
+    [
+     285,
+     800
+    ],
+    [
+     330,
+     700
+    ],
+    [
+     380,
+     600
+    ],
+    [
+     460,
+     500
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     700,
+     300
+    ],
+    [
+     800,
+     240
+    ],
+    [
+     950,
+     190
+    ],
+    [
+     1100,
+     145
+    ],
+    [
+     1250,
+     118
+    ],
+    [
+     1300,
+     128
+    ],
+    [
+     1400,
+     155
+    ],
+    [
+     1502,
+     201
+    ],
+    [
+     1603,
+     252
+    ],
+    [
+     1704,
+     316
+    ],
+    [
+     1800,
+     390
+    ],
+    [
+     1896,
+     463
+    ],
+    [
+     1960,
+     518
+    ],
+    [
+     2016,
+     582
+    ],
+    [
+     2080,
+     646
+    ],
+    [
+     2126,
+     710
+    ],
+    [
+     2167,
+     784
+    ],
+    [
+     2195,
+     857
+    ],
+    [
+     2208,
+     931
+    ],
+    [
+     2204,
+     986
+    ],
+    [
+     2170,
+     1020
+    ],
+    [
+     2100,
+     1040
+    ],
+    [
+     2030,
+     1060
+    ],
+    [
+     1960,
+     1080
+    ],
+    [
+     1940,
+     1100
+    ],
+    [
+     1905,
+     1110
+    ],
+    [
+     1900,
+     1153
+    ],
+    [
+     1880,
+     1195
+    ],
+    [
+     1862,
+     1210
+    ],
+    [
+     1868,
+     1260
+    ],
+    [
+     1887,
+     1340
+    ],
+    [
+     1900,
+     1420
+    ],
+    [
+     1902,
+     1470
+    ],
+    [
+     1885,
+     1515
+    ],
+    [
+     1860,
+     1533
+    ],
+    [
+     1807,
+     1527
+    ],
+    [
+     1740,
+     1535
+    ],
+    [
+     1720,
+     1580
+    ],
+    [
+     1727,
+     1633
+    ],
+    [
+     1705,
+     1690
+    ],
+    [
+     1700,
+     1713
+    ],
+    [
+     1665,
+     1750
+    ],
+    [
+     1620,
+     1767
+    ],
+    [
+     1607,
+     1833
+    ],
+    [
+     1600,
+     1900
+    ],
+    [
+     1580,
+     1940
+    ],
+    [
+     1527,
+     1967
+    ],
+    [
+     1437,
+     2000
+    ],
+    [
+     1375,
+     2050
+    ],
+    [
+     1300,
+     2087
+    ],
+    [
+     1200,
+     2125
+    ],
+    [
+     1130,
+     2140
+    ],
+    [
+     1160,
+     2160
+    ],
+    [
+     1200,
+     2225
+    ],
+    [
+     1262,
+     2337
+    ],
+    [
+     1325,
+     2475
+    ],
+    [
+     1365,
+     2600
+    ]
+   ],
+   "wisps": {
+    "band": 44,
+    "lum": 0.36
+   },
+   "feather": 2.5,
+   "place": {
+    "src": [
+     0,
+     0
+    ],
+    "css": [
+     19,
+     410
+    ],
+    "zoom": 0.4
+   },
+   "levels": {
+    "black": 0.02,
+    "white": 0.68,
+    "gamma": 1.0,
+    "local": 0.7,
+    "local_blur": 70
+   },
+   "mid": {
+    "color": "#E2492D",
+    "angle": 15,
+    "pitch": 4.6,
+    "from": 0.1,
+    "to": 0.46
+   },
+   "deep": {
+    "color": "#4A160E",
+    "angle": 75,
+    "pitch": 4.6,
+    "from": 0.3,
+    "to": 0.82,
+    "offset": [
+     0.6,
+     0.4
+    ]
+   },
+   "dissolve": [
+    {
+     "center": [
+      0,
+      1270
+     ],
+     "radius": [
+      560,
+      430
+     ],
+     "hard": 0.55
+    }
+   ],
+   "grain": 0.05,
+   "seed": 11
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "up to 25%",
+   "cite": "notes R-F2: USTR India notice (S11) + Wiley client alert (S2); article. 17% with a deal: R-F3"
+  }
+ ],
+ "credits": [
+  "Photo: Sgt. Amber I. Smith, U.S. Army / U.S. Department of Defense, via Wikimedia Commons (File:SD attends Memorial Day event at Arlington (34841776631).jpg), public domain (US federal work)"
+ ],
+ "caption": "Trump turns up the heat: the US proposes up to 25% on Indian goods. Who is closest to the fire? Swipe.",
+ "coverTest": {
+  "claim": "Trump turns up the heat",
+  "tension": "heat",
+  "focal": "Donald Trump's head in profile, printed in red ink, looking right",
+  "oneThing": "Trump is raising the tariff heat on India's exporters",
+  "gap": "on whom, and how hot?",
+  "typePx": 204,
+  "contrast": 12.0,
+  "score": 5,
+  "style": "hero-cover screenprint poster (single figure, two inks on cream)",
+  "story": {
+   "news": "The US proposes tariffs of up to 25% on Indian goods (17% with a deal); textiles, seafood, chemicals, solar and engineering exporters feel it, IT services and medicines are spared",
+   "shows": "Trump in profile, printed in the heat-red ink, staring at a vertical Devanagari line 'निर्यात पर आँच' (heat on exports); a sun seal; tag 'up to 25%'",
+   "mode": "mix",
+   "why": "the man who sets the rate is the hero and the heat itself (literal person, metaphoric ink); his gaze lands on the exporters"
+  },
+  "inspiration": [
+   {
+    "ref": "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
+    "took": "hero-cover grammar: cream paper, one figure in one ink family, head lowered, cut by the bottom edge, tall condensed title top-left with the crown touching line 2, a vertical non-Latin column, a thin round emblem, a tiny two-entry label stack",
+    "ours": "Trump (a real public-domain photo), our words, a rotated Devanagari spine instead of upright glyphs, our sun seal, sentence case, dark-ink title for contrast"
+   },
+   {
+    "ref": "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp",
+    "took": "the series logic: the same layout re-inked per character, so the ink colour carries the meaning",
+    "ours": "the ink is the tariff heat (red-orange) printed in two passes (red screen + dark screen), the follow-on slide 3 keeps the recipe on white"
+   }
+  ]
+ },
+ "chosen": "A"
 }
