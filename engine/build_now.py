@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel")
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket")   # pre/post: RM Inbox → Pre & Post → Build now (slug <kind>-<date>)
 
 
 def now():
@@ -61,7 +61,7 @@ def prepare():
 
 def output_of(kind, slug):
     """(found, verdict line, preview path) for what the pipeline should have made"""
-    if kind == "carousel":
+    if kind in ("carousel", "premarket", "postmarket"):
         d = ROOT / "studio/carousels" / slug
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""

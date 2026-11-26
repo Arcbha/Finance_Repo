@@ -88,14 +88,15 @@ does the same from the chat.
 - No voice, no paid media, no posting; gates are fixed by the command's loops, never weakened.
 
 ## RM Inbox layout (editor 2026-11-26)
-Tabs: **Pre & Post** · **Newsroom** · **Saved Artwork** · **Studio** · **More**.
-- **Pre & Post** — Market now (Top 5), the Pre-market and Post-market switches (`recurring.json`), and per post an
-  **Artwork** picker from the shelf: picking one rewrites that `studio/artwork/<id>/art.json` to `"use_on": "next"`,
-  `"slot": "premarket|postmarket"`, `"for": "cover"` (one per post; the earlier pick goes back to `use_on: null, slot: any`).
-  The run takes it with `art pick <date> --slot …`. Coming up is gone from this tab.
-- **Newsroom** — News (detailed story form), Schedule (with its scheduled list + Cancel), Reference. News' cover art
-  reference is an upload **or** a shelf artwork: the page copies the shelf file's blob to
-  `studio/editor-assets/<slug>/cover-inspiration.<ext>` (same contract as an upload) and adds `meta.json` `"cover_art": "<id>"`.
-- **Saved Artwork** — Save artwork + the shelf (`studio/artwork/`), and the editor's Bookmarks (`bookmarks/`, never read).
-- **Studio** — newest version per post only (`engine/previews.py` family rule; prune runs after every preview write) and a
-  **Delete** button per post: removes its `studio/previews/index.json` entry and its preview files (never the source folders).
+Tabs: **Pre & Post** · **Newsroom** · **Bookmarks** · **Studio** · **More**. There is no separate artwork upload any more
+("make saving easy … only bookmark tab"): every picture is saved as a bookmark, and every artwork picker lists the
+bookmarks that have pictures.
+- **Pick a bookmark as artwork** (Pre/Post cover, Schedule artwork): one commit writes `studio/artwork/bm-<bookmark id>/`
+  `art.json` + the bookmark's first picture (its blob reused) — `{"id": "bm-<id>", "file", "title", "note", "status": "saved",
+  "use_on": "next"|null, "slot": "premarket|postmarket|any", "for": "cover", "by": "rm-inbox", "bookmark": "<id>"}`. Pre/Post:
+  one per post; tapping it again (or picking another) deletes that folder. Runs take it with `art pick <date> --slot …`.
+- **Pre & Post → Build now** commits `studio/schedule/build/build-<IST stamp>-<kind>-<date>.json` `{"slug": "<kind>-<date>",
+  "kind": "premarket|postmarket", …}` → the build-now Action runs `/premarket` or `/postmarket` for today at once.
+- **Newsroom** — News (cover art reference: upload or a bookmark → `studio/editor-assets/<slug>/cover-inspiration.<ext>`,
+  meta.json `cover_ref` + `cover_bookmark`), Schedule (+ the scheduled list), Reference.
+- **Studio** — newest version per post only (`engine/previews.py`) and **Delete** per post.
