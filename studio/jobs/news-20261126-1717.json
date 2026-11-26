@@ -6,12 +6,17 @@
    "stage": "start",
    "at": "2026-11-26T11:53:39Z",
    "note": "/carousel news-20261126-1717"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-26T11:54:51Z"
   }
  ],
  "command": "/carousel news-20261126-1717",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-11-26T11:53:39Z",
- "branch": "main"
+ "stage": "colour",
+ "updated": "2026-11-26T11:54:51Z",
+ "branch": "main",
+ "next": "facts notes, slot plan, cover poster"
 }
