@@ -1,0 +1,184 @@
+{
+ "title": "Towels and shirts feel it first",
+ "story": "trump-tariff-exporters",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "trump-tariff-exporters",
+ "slide": 3,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+ ],
+ "concepts": [
+  {
+   "name": "A · the hot stack",
+   "recipe": "textile-heat (code-drawn towels + shirt through the cover's two-pass screen) + paper-ground",
+   "ground": "white follow-on paper, quiet, same print feel as the cover",
+   "display": "Sofia Sans Extra Condensed 860 (cover face)",
+   "focal": "a stack of folded towels topped by a folded shirt, printed in the heat-red ink, with the cover's sun grown huge behind it and melting in heat haze",
+   "newMove": "heat-haze-sun",
+   "why": "continues the cover (same ink, same screen, same sun) and names the first to feel it: the towel and the shirt; the sun the cover held as a seal is now the heat on the goods"
+  },
+  {
+   "name": "B · the 25% label",
+   "recipe": "textile-heat close-up",
+   "ground": "white",
+   "display": "Sofia Sans Extra Condensed",
+   "focal": "a towel's woven care label printed '25%'",
+   "newMove": "woven-label-figure",
+   "why": "strong literal, but repeats the cover's number while this slide's number is 60% (Welspun's US share)"
+  },
+  {
+   "name": "C · shirt on a hanger in the sun",
+   "recipe": "textile-heat (hanger)",
+   "ground": "white",
+   "display": "Sofia Sans Extra Condensed",
+   "focal": "one shirt hanging in front of the sun",
+   "newMove": "hanger-silhouette",
+   "why": "elegant but loses 'towels', and Welspun is a towel/home-textile maker"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "two-pass-screenprint",
+  "heat-haze-sun",
+  "code-drawn-textiles",
+  "made-in-india-woven-label",
+  "hero-figure-in-ink",
+  "open-left-text-column"
+ ],
+ "newMove": "heat-haze-sun",
+ "palette": {
+  "ground": "#FBFAF7",
+  "ink": "#E2492D",
+  "shadow": "#4A160E",
+  "type": "#17141A",
+  "accent": "#2D6A9F",
+  "secondary": "#85599C"
+ },
+ "fonts": {
+  "display": "Sofia Sans Extra Condensed 860",
+  "body": "Satoshi 500/700"
+ },
+ "layers": [
+  {
+   "recipe": "textile-heat",
+   "out": "art.png",
+   "stack": {
+    "cx": 748,
+    "bottom": 1078,
+    "towels": [
+     {
+      "w": 478,
+      "h": 94,
+      "dx": 0,
+      "tone": 0.3
+     },
+     {
+      "w": 462,
+      "h": 90,
+      "dx": -10,
+      "tone": 0.12
+     },
+     {
+      "w": 482,
+      "h": 94,
+      "dx": 9,
+      "tone": 0.34
+     },
+     {
+      "w": 458,
+      "h": 88,
+      "dx": -5,
+      "tone": 0.14
+     }
+    ],
+    "shirt": {
+     "w": 430,
+     "top_h": 132,
+     "front_h": 36
+    }
+   },
+   "sun": {
+    "cx": 792,
+    "cy": 448,
+    "r": 226,
+    "tone": 0.44,
+    "halo": 0.16,
+    "haze": {
+     "start": 0.05,
+     "period": 30,
+     "grow": 0.42,
+     "wave": 5
+    },
+    "warp": {
+     "amp": 3.2,
+     "period": 18,
+     "edge": 9,
+     "edge_period": 24
+    }
+   },
+   "shadow": {
+    "rx": 300,
+    "ry": 24,
+    "tone": 0.55
+   },
+   "mid": {
+    "color": "#E2492D",
+    "angle": 15,
+    "pitch": 4.6,
+    "from": 0.1,
+    "to": 0.46
+   },
+   "deep": {
+    "color": "#4A160E",
+    "angle": 75,
+    "pitch": 4.6,
+    "from": 0.3,
+    "to": 0.82,
+    "offset": [
+     0.6,
+     0.4
+    ]
+   },
+   "grain": 0.04,
+   "seed": 7
+  },
+  {
+   "recipe": "paper-ground",
+   "out": "paper.png",
+   "paper": "#FBFAF7",
+   "cloud": 0.02,
+   "fibre": 0.016,
+   "grain": 2.5,
+   "seed": 9
+  }
+ ],
+ "html": "poster.html",
+ "copy": [
+  "Textiles",
+  "Towels and shirts feel it first.",
+  "60%",
+  "Welspun Living earns about 60% of its revenue in the US.",
+  "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.",
+  "Textiles are not alone in the line.",
+  "Made in India (woven label, object print)"
+ ],
+ "facts": [
+  {
+   "text": "Welspun Living earns about 60% of its revenue in the US.",
+   "cite": "R-F14 in studio/carousels/trump-tariff-exporters/notes.md (S15 + S16, 'about 60%')"
+  },
+  {
+   "text": "60%",
+   "cite": "R-F14 (S15 + S16)"
+  }
+ ],
+ "credits": [],
+ "caption": "Textiles feel the tariff heat first: Welspun Living earns about 60% of its revenue in the US."
+}

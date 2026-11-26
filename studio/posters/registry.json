@@ -450,5 +450,84 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "trump-tariff-exporters-s3": {
+  "date": "2026-11-26",
+  "title": "Towels and shirts feel it first",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "textile-heat",
+  "recipes": [
+   "textile-heat",
+   "paper-ground"
+  ],
+  "moves": [
+   "two-pass-screenprint",
+   "heat-haze-sun",
+   "code-drawn-textiles",
+   "made-in-india-woven-label",
+   "hero-figure-in-ink",
+   "open-left-text-column"
+  ],
+  "newMove": "heat-haze-sun",
+  "palette": {
+   "ground": "#FBFAF7",
+   "ink": "#E2492D",
+   "shadow": "#4A160E",
+   "type": "#17141A",
+   "accent": "#2D6A9F",
+   "secondary": "#85599C"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s2": {
+  "date": "2026-11-26",
+  "title": "A deal turns the threat into an edge",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "heat-scale-world",
+  "recipes": [
+   "heat-scale-world"
+  ],
+  "moves": [
+   "halftone-heat-scale",
+   "rates-as-positions",
+   "leader-to-mark",
+   "shimmer-off-the-hot-end"
+  ],
+  "newMove": "halftone-heat-scale",
+  "palette": {
+   "ground": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
