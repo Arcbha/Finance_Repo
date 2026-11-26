@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# engine/claude_run.sh <prompt file> <log file> [allowed tool …] — run Claude Code headless with account failover
+# (editor 2026-11-26). Tries each account engine/accounts.py orders (secrets CLAUDE_TOKEN_A, CLAUDE_TOKEN_B, then the
+# original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY as "main"); on a usage-limit notice it records the limit and runs the
+# same task again on the next account with a "continue from the files on disk" note. Writes the account in use to
+# /tmp/claude_account and the outcome to /tmp/claude_status: ok | failed | limited (every account at its limit).
+# Exit 0 ok · 1 failed · 75 limited.
+set -u
+PROMPT="$1"; LOG="$2"; shift 2
+declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
+have=(); for l in A B main; do t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
+unset CLAUDE_TOKEN_A CLAUDE_TOKEN_B OAUTH_SECRET KEY_SECRET
+if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > /tmp/claude_status; exit 1; fi
+: > "$LOG"; cp "$PROMPT" /tmp/claude_prompt.md
+for L in $(python3 engine/accounts.py order "${have[@]}"); do
+  echo "$L" > /tmp/claude_account; echo "── account $L"
+  T="${TOK[$L]}"
+  if [[ "$T" == sk-ant-oat* ]]; then export CLAUDE_CODE_OAUTH_TOKEN="$T"; unset ANTHROPIC_API_KEY; else export ANTHROPIC_API_KEY="$T"; unset CLAUDE_CODE_OAUTH_TOKEN; fi
+  claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits --output-format text --allowedTools "$@" 2>&1 | tee /tmp/claude_attempt.txt
+  rc=${PIPESTATUS[0]}; cat /tmp/claude_attempt.txt >> "$LOG"
+  if python3 engine/accounts.py is_limit /tmp/claude_attempt.txt; then
+    echo "── account $L hit its usage limit; retry after $(python3 engine/accounts.py limited "$L" /tmp/claude_attempt.txt)"
+    { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped at a usage limit on another account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages.\n'; } > /tmp/claude_prompt.md
+    continue
+  fi
+  python3 engine/accounts.py ok "$L"
+  if [ "$rc" -eq 0 ]; then echo ok > /tmp/claude_status; exit 0; fi
+  echo failed > /tmp/claude_status; exit 1
+done
+echo limited > /tmp/claude_status; exit 75

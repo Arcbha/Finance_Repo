@@ -10,7 +10,8 @@ Stage detection inside /reel, /carousel and /poster already works from the files
 on WHICH branch, and what the next step was.
 
     python3 engine/jobs.py start <id> "<command>" [--pipeline reel|carousel|poster|study|other] [--next "…"]
-    python3 engine/jobs.py stage <id> <stage> [--next "…"]      checkpoint: record the stage, commit + push
+    python3 engine/jobs.py stage <id> <stage> [--next "…"] [--agent who] [--progress "3/7"]   checkpoint: record the stage, commit + push
+                                            (--agent / --progress feed RM Inbox's live bar: who is working, how far)
     python3 engine/jobs.py beat [<id>]                          heartbeat + commit + push (long stages: every ~20 min)
     python3 engine/jobs.py block <id> "<what the editor must decide>"   waiting on the editor (paid credits, sign-off)
     python3 engine/jobs.py unblock <id>
@@ -78,6 +79,9 @@ def checkpoint(msg):
     if git("diff", "--cached", "--quiet").returncode:
         git("commit", "-q", "-m", msg)
     b = branch()
+    if os.environ.get("RM_JOBS_NO_PUSH"):                # GitHub Actions runs: the workflow saves at the end
+        print("✓ checkpoint committed (push left to the workflow)")
+        return True
     for k in range(4):
         r = git("push", "-q", "-u", "origin", b)
         if r.returncode == 0:
@@ -149,6 +153,7 @@ def main():
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--agent"); ap.add_argument("--progress")
     a = ap.parse_args()
     A = a.args
 
@@ -168,6 +173,7 @@ def main():
         if len(A) < 2:
             sys.exit("stage <id> <stage>")
         j = load(A[0]); j["stage"] = A[1]
+        j["agent"] = a.agent or ""; j["progress"] = a.progress or ""
         if a.next:
             j["next"] = a.next
         history(j, A[1], a.note)
@@ -176,6 +182,10 @@ def main():
         ids = A or [i for i, j in local_jobs().items() if j.get("status") == "open"]
         for i in ids:
             j = load(i); j["heartbeat"] = now()
+            if a.agent:
+                j["agent"] = a.agent
+            if a.progress:
+                j["progress"] = a.progress
             JOBS.joinpath(f"{i}.json").write_text(json.dumps(j | {"updated": now(), "branch": branch()}, indent=1, ensure_ascii=False) + "\n")
         checkpoint("jobs: heartbeat " + " ".join(ids))
     elif a.cmd == "block":

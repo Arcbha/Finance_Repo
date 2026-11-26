@@ -147,7 +147,7 @@ def finish(rid, code):
     r = json.loads(p.read_text())
     out = ROOT / r["result"]
     err = None
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("ANTHROPIC_API_KEY"):
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("HAS_TOKEN") != "true":
         err = ("GitHub gave the run no ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN). It must be in Finance_Repo → Settings → "
                "Secrets and variables → Actions → Secrets tab → Repository secrets (not the Codespaces page, not the Variables tab, "
                "not an Environment). Then tap Top 5 now again.")

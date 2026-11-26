@@ -10,7 +10,15 @@ studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<
 
     python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"]
     python3 engine/build_now.py prepare                  CI: newest pending request → GITHUB_OUTPUT (id, slug, kind, note)
-    python3 engine/build_now.py finish <id> <outcome>    CI: check the output exists, read its audit, mark done / failed
+    python3 engine/build_now.py finish <id> <outcome>    CI: check the output exists, read its audit, mark done / failed / limited
+    python3 engine/build_now.py more                     CI: "yes" if another request is waiting (the workflow re-dispatches itself)
+    python3 engine/build_now.py live <id>                CI: studio/live.json for RM Inbox's live bar (pushed to the `live` branch)
+
+Kinds (editor 2026-11-26, "carousels: everything from the app"): carousel · poster · reel (visual) · premarket · postmarket
+(today's run now) · revise (apply the editor's fix note to an existing carousel/poster and re-render) · rate (/rate it
+published or not) · resume (continue a job that stopped for the editor, with the editor's answer in "note").
+A request is taken oldest first. A run whose every Claude account hit its usage limit is marked "limited" with "retry_at";
+the workflow's half-hourly schedule picks it up again once that time has passed (engine/accounts.py).
 """
 import json, os, re, sys
 from datetime import datetime
@@ -20,7 +28,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel", "premarket", "postmarket")   # pre/post: RM Inbox → Pre & Post → Build now (slug <kind>-<date>)
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "revise", "rate", "resume")
 
 
 def now():
@@ -32,25 +40,47 @@ def wj(p, d):
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 
-def request(slug, kind="carousel", note=""):
+def request(slug, kind="carousel", note="", item="", by="chat"):
     if kind not in KINDS:
         sys.exit(f"kind must be one of {KINDS}")
-    if not (ROOT / "news/inbox" / slug).is_dir():
+    if kind in ("carousel", "poster", "reel") and not item and not (ROOT / "news/inbox" / slug).is_dir():
         sys.exit(f"no story at news/inbox/{slug}")
     stem = f"build-{datetime.now(IST):%Y%m%d-%H%M%S}-{slug}"[:90]
-    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, "added": now(), "status": "pending", "by": "chat"})
+    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), "added": now(), "status": "pending", "by": by})
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
 
+def waiting():
+    """requests to run, oldest first: pending, then limited ones whose retry time has passed"""
+    out = []
+    t = datetime.now(IST)
+    for p in sorted(Q.glob("*.json")):
+        r = json.loads(p.read_text())
+        st = r.get("status", "pending")
+        if st == "pending":
+            out.append((0, p))
+        elif st == "limited" and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
+            out.append((1, p))
+    return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
+
+
 def prepare():
-    pend = [p for p in sorted(Q.glob("*.json"), reverse=True) if json.loads(p.read_text()).get("status", "pending") == "pending"]
+    pend = waiting()
     if not pend:
         print("nothing pending"); sys.exit(0)
     p = pend[0]
     r = json.loads(p.read_text())
-    r.update(status="running", started=now())
+    resumed = r.get("status") == "limited"
+    r.update(status="running", started=now(), attempts=r.get("attempts", 0) + 1)
+    r.pop("error", None)
     wj(p, r)
-    vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": (r.get("note") or "").replace("\n", " ")[:400]}
+    note = (r.get("note") or "")
+    if r.get("verdict_rate"):
+        note = f"{r['verdict_rate']} — {note}"
+    if resumed:
+        note += " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)"
+    vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
+            "item": r.get("item", "")}
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -59,8 +89,17 @@ def prepare():
     print(json.dumps(vals))
 
 
-def output_of(kind, slug):
+def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
+    if kind in ("rate", "resume"):
+        return ok, "", ""
+    if kind == "revise":
+        for k in ("carousel", "poster"):
+            f, v, pv = output_of(k, slug)
+            out = ROOT / ("studio/carousels" if k == "carousel" else "studio/posters") / slug / ("out/01.png" if k == "carousel" else "poster.jpg")
+            if f and (not since or out.stat().st_mtime >= since):
+                return True, v, pv
+        return False, "", ""
     if kind in ("carousel", "premarket", "postmarket"):
         d = ROOT / "studio/carousels" / slug
         a = d / "audit.txt"
@@ -81,29 +120,61 @@ def output_of(kind, slug):
 def finish(rid, outcome):
     p = Q / f"{rid}.json"
     r = json.loads(p.read_text())
-    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"])
+    status = Path("/tmp/claude_status").read_text().strip() if Path("/tmp/claude_status").exists() else ""
+    acct = Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else ""
+    if acct:
+        r["account"] = acct
+    since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
+    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok")
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
         said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
-    if not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        r.update(status="failed", error="GitHub gave the run no ANTHROPIC_API_KEY (Finance_Repo → Settings → Secrets and variables → Actions).")
+    if status == "limited":
+        import subprocess
+        retry = subprocess.run([sys.executable, str(ROOT / "engine/accounts.py"), "retry_at"], capture_output=True, text=True).stdout.strip()
+        at = datetime.fromisoformat(retry).astimezone(IST) if retry else datetime.now(IST)
+        r.update(status="limited", retry_at=at.isoformat(timespec="seconds"),
+                 error=f"Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after {at:%H:%M} IST.")
+    elif not status and os.environ.get("HAS_TOKEN") != "true":
+        r.update(status="failed", error="GitHub gave the run no Claude token (Finance_Repo → Settings → Secrets and variables → Actions: CLAUDE_TOKEN_A / CLAUDE_TOKEN_B or CLAUDE_CODE_OAUTH_TOKEN).")
     elif found:
         r.update(status="done", verdict=verdict or "rendered", preview=preview)
         if said:
             r["summary"] = said[-300:]
     else:
         why = said or f"the run ended ({outcome}) without a render"
-        if re.search(r"usage limit|limit reached|rate.?limit|resets?", why, re.I):
-            why = "Your Claude plan's usage limit was reached mid-build. The work so far is saved; tap Build now again after it resets to continue."
         r.update(status="failed", error=why[-400:])
     r["finished"] = now()
     wj(p, r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
 
 
+def live(rid):
+    """studio/live.json — what is building right now, for RM Inbox's live bar (the workflow pushes it to the `live` branch)"""
+    r = json.loads((Q / f"{rid}.json").read_text()) if rid and (Q / f"{rid}.json").exists() else None
+    runs = []
+    if r:
+        j = {}
+        jp = ROOT / "studio/jobs" / f"{r['slug']}.json"
+        if jp.exists():
+            j = json.loads(jp.read_text())
+        acct = Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else ""
+        runs.append({"id": rid, "slug": r["slug"], "kind": r.get("kind"), "status": r.get("status"), "started": r.get("started"),
+                     "account": acct, "stage": j.get("stage", "starting"), "agent": j.get("agent", ""), "progress": j.get("progress", ""),
+                     "next": j.get("next", ""), "heartbeat": j.get("heartbeat") or j.get("updated", ""),
+                     "trail": [h["stage"] for h in j.get("history", [])][-8:], "error": r.get("error", "")})
+    out = {"updated": now(), "runs": runs, "queue": [p.stem for p in waiting()]}
+    (ROOT / "studio/live.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps(out)[:300])
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "more":
+        print("yes" if waiting() else "no"); sys.exit(0)
+    if a and a[0] == "live":
+        live(a[1] if len(a) > 1 else ""); sys.exit(0)
     if not a or a[0] not in ("request", "prepare", "finish"):
         sys.exit(__doc__)
     if a[0] == "request":
