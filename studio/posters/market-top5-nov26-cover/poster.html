@@ -34,8 +34,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#241547}
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  PK.capTop('#k', 158);
-  PK.capTop('#title', 214);
+  PK.capTop('#k', 150);
+  PK.capTop('#title', 244);   // editor 2026-11-26: the date sat too close to the headline
   const a = await (await fetch('build/anchors.json', {cache: 'no-store'})).json();
   const [mx, mtop] = a.mast, [c0, c1] = a.ceiling;   // mast x + tip y; ceiling top/bottom (CSS px)
   const lvl = document.querySelector('#lvl');                 // the level, marked under the glass, left of the mast
