@@ -1194,8 +1194,7 @@ def audit(slug, d, spec, slides, theme, meas):
     if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
     if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
     if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
-    want_meme = 0 if (spec.get("editorOverrides") or {}).get("noMeme") else 1
-    if cnt("meme") != want_meme: probs.append(f"{cnt('meme')} meme (want {want_meme}{', editorOverrides.noMeme' if not want_meme else ''})")
+    if cnt("meme") > 1: probs.append(f"{cnt('meme')} memes (at most 1)")   # memes are optional: the editor adds them by hand (2026-11-26)
     if cnt("data") < 1: probs.append("no data slide")
     wild_teaches = any(x == "wild" and str(slides[i].get("component", "")).startswith("BODY") for i, x in enumerate(slots))
     if not (0 if wild_teaches else 1) <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2, or a wild slide that carries a BODY)")
@@ -1206,7 +1205,7 @@ def audit(slug, d, spec, slides, theme, meas):
     for s in slides:
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
-    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)")
+    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
     try:
         tr = music_track(spec)
         if tr:
