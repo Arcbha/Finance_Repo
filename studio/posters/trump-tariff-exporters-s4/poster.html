@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* tokens: color.json (colorist) — type #17141A · type2 #4A4550 · accent #2D6A9F · violet #85599C (labels/rules) */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#17141A}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.kick{position:absolute;left:72px;top:150px;font-size:28px;line-height:1.2;font-weight:600;color:#85599C}
+.head{position:absolute;left:72px;top:196px;width:936px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;font-size:96px;line-height:0.98}
+.acc{color:#2D6A9F}
+.cell{position:absolute;width:400px;font-size:44px}
+.cell .tag{position:absolute;left:108px;top:30px;font-size:28px;line-height:1.2;font-weight:700;color:#85599C}
+.cell .names{position:absolute;left:0;top:102px;font-size:44px;line-height:1.18;font-weight:600}
+.rule{position:absolute;background:#85599C;opacity:.55}
+.spared{position:absolute;left:72px;top:1048px;font-size:44px;line-height:1.2;font-weight:500;color:#4A4550}
+.spared b{font-weight:700;color:#17141A}
+.last{position:absolute;left:72px;top:1112px;font-size:44px;line-height:1.2;font-weight:700}
+</style></head>
+<body><div class="stage">
+  <img class="layer" src="build/manifest.png" alt="">
+  <div class="kick" data-t="copy">Who else is on the list</div>
+  <div class="head" data-t="headline">The heat spreads to<br><span class="acc">shrimp</span> and solar.</div>
+
+  <div class="rule" style="left:540px;top:452px;width:1.5px;height:548px"></div>
+  <div class="rule" style="left:100px;top:728px;width:880px;height:1.5px"></div>
+
+  <div class="cell" style="left:112px;top:456px" ><div class="tag" data-t="copy">Seafood</div><div class="names" data-t="copy">Apex Frozen Foods,<br>Avanti Feeds,<br>Waterbase</div></div>
+  <div class="cell" style="left:572px;top:456px" ><div class="tag" data-t="copy">Chemicals</div><div class="names" data-t="copy">SRF,<br>Navin Fluorine,<br>PI Industries</div></div>
+  <div class="cell" style="left:112px;top:744px" ><div class="tag" data-t="copy">Solar</div><div class="names" data-t="copy">Waaree Energies,<br>Premier Energies</div></div>
+  <div class="cell" style="left:572px;top:744px" ><div class="tag" data-t="copy">Engineering</div><div class="names" data-t="copy">Cummins India,<br>Thermax</div></div>
+
+  <div class="spared" data-t="copy"><b>Spared:</b> IT services and medicines.</div>
+  <div class="last" data-t="copy">So are the experts worried?</div>
+</div>
+<script>window.posterReady = async () => { await PK.fonts(); };</script>
+</body></html>

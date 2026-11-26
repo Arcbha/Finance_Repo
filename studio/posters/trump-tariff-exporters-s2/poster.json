@@ -1,0 +1,123 @@
+{
+ "title": "A deal turns the threat into an edge",
+ "story": "trump-tariff-exporters",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "trump-tariff-exporters",
+ "slide": 2,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+  "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+ ],
+ "concepts": [
+  {
+   "name": "A · heat scale",
+   "recipe": "heat-scale-world",
+   "ground": "lit white paper, warm glow at the hot end",
+   "display": "Sofia Sans Extra Condensed 860",
+   "focal": "25% in red ink over the hot end of a halftone heat bar",
+   "newMove": "halftone-heat-scale",
+   "why": "the rates become positions on one heat bar: India's two rates bracket the rivals, so the deal visibly moves India to the cool end"
+  },
+  {
+   "name": "B · vertical thermometer",
+   "recipe": "paper + glass tube",
+   "ground": "white",
+   "display": "Sofia Sans Extra Condensed",
+   "focal": "a mercury column at 25",
+   "newMove": "mercury-column",
+   "why": "literal but the rival labels crowd a vertical tube"
+  },
+  {
+   "name": "C · rate cards",
+   "recipe": "cards",
+   "ground": "white",
+   "display": "Sofia",
+   "focal": "two cards 25 / 17",
+   "newMove": "—",
+   "why": "flat; loses the 'who stands closest to the heat' comparison"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "halftone-heat-scale",
+  "rates-as-positions",
+  "leader-to-mark",
+  "shimmer-off-the-hot-end"
+ ],
+ "newMove": "halftone-heat-scale",
+ "palette": {
+  "ground": "#FBFAF7",
+  "ink": "#E2492D",
+  "type": "#17141A",
+  "accent": "#2D6A9F"
+ },
+ "fonts": {
+  "display": "Sofia Sans Extra Condensed 860",
+  "body": "Satoshi 600/700"
+ },
+ "layers": [
+  {
+   "recipe": "heat-scale-world",
+   "out": "heat.png",
+   "paper": "#FBFAF7",
+   "ink": "#E2492D",
+   "shadow": "#4A160E",
+   "bar": [
+    72,
+    900,
+    1008,
+    964
+   ],
+   "glow": [
+    860,
+    620,
+    330
+   ],
+   "glowA": 0.12,
+   "pitch": 4.2,
+   "shimmer": 150,
+   "fall": 0.24,
+   "seed": 11
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "25%",
+   "cite": "R-F2: USTR India notice S11 + Wiley S2"
+  },
+  {
+   "text": "17%",
+   "cite": "R-F3: S11 + S1, S4"
+  },
+  {
+   "text": "18%",
+   "cite": "R-F5: S1 + S4"
+  },
+  {
+   "text": "20%",
+   "cite": "R-F5: S1 + S4"
+  }
+ ],
+ "credits": [],
+ "copy": [
+  "Proposed US tariff · 25 Nov",
+  "A deal turns the threat into an edge.",
+  "No deal",
+  "25%",
+  "With a deal",
+  "17%",
+  "Bangladesh, Cambodia, Thailand",
+  "18%",
+  "China, Vietnam",
+  "20%",
+  "So who stands closest to the heat?"
+ ],
+ "caption": ""
+}

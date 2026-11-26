@@ -1,0 +1,53 @@
+{
+ "id": "trump-tariff-exporters",
+ "started": "2026-11-26T15:25:29Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-26T15:25:29Z",
+   "note": "/carousel trump-tariff-exporters"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-26T15:27:00Z"
+  },
+  {
+   "stage": "color",
+   "at": "2026-11-26T15:30:57Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-26T15:41:16Z"
+  },
+  {
+   "stage": "carousel-json",
+   "at": "2026-11-26T15:41:52Z"
+  },
+  {
+   "stage": "s3",
+   "at": "2026-11-26T15:46:32Z"
+  },
+  {
+   "stage": "cover-v2",
+   "at": "2026-11-26T15:59:32Z"
+  },
+  {
+   "stage": "cover-v3-start",
+   "at": "2026-11-26T16:05:22Z"
+  },
+  {
+   "stage": "cover-v3-running",
+   "at": "2026-11-26T16:31:28Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-26T21:09:11Z"
+  }
+ ],
+ "command": "/carousel trump-tariff-exporters",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-26T21:09:11Z",
+ "branch": "claude/affectionate-goldberg-hqw73p"
+}

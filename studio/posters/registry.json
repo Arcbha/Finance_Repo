@@ -408,5 +408,288 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "trump-tariff-exporters-cover": {
+  "date": "2026-11-26",
+  "title": "Trump pulls the strings",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "code-drawn-puppeteer-hands",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "strings-tied-to-states",
+   "hanging-price-tags",
+   "tall-condensed-title-stack",
+   "crown-overlaps-headline",
+   "upright-devanagari-column",
+   "control-cross-emblem",
+   "bilingual-label-stack",
+   "paper-knockout-behind-figure"
+  ],
+  "newMove": "code-drawn-puppeteer-hands",
+  "palette": {
+   "ground": "#F1E6CC",
+   "ink": "#E2492D",
+   "shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#4A160E"
+  },
+  "fonts": {
+   "display": "League Gothic (wdth 85)",
+   "body": "Satoshi 700",
+   "devanagari": "Mukta 800/600"
+  },
+  "references": [
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s3": {
+  "date": "2026-11-26",
+  "title": "Towels and shirts feel it first",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "export-goods-dangle-as-marionettes",
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
+   "open-left-text-column",
+   "accent-word-blue",
+   "follow-arrow-to-top-left"
+  ],
+  "newMove": "export-goods-dangle-as-marionettes",
+  "palette": {
+   "ground": "#FBFAF7",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#17141A"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860/900",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s2": {
+  "date": "2026-11-26",
+  "title": "A deal turns the threat into an edge",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "heat-scale-world",
+  "recipes": [
+   "heat-scale-world"
+  ],
+  "moves": [
+   "halftone-heat-scale",
+   "rates-as-positions",
+   "leader-to-mark",
+   "shimmer-off-the-hot-end"
+  ],
+  "newMove": "halftone-heat-scale",
+  "palette": {
+   "ground": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s4": {
+  "date": "2026-11-26",
+  "title": "The heat spreads to shrimp and solar",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "manifest-desk",
+  "recipes": [
+   "manifest-desk"
+  ],
+  "moves": [
+   "halftone-sector-stamps",
+   "sheet-on-lit-desk",
+   "violet-hairline-cross",
+   "spared-line-under-the-sheet"
+  ],
+  "newMove": "halftone-sector-stamps",
+  "palette": {
+   "ground": "#FFFFFF",
+   "desk": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s4/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s5": {
+  "date": "2026-11-26",
+  "title": "One sees a bluff, one sees bruises",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "bruised-split",
+  "recipes": [
+   "bruised-split"
+  ],
+  "moves": [
+   "bruised-half-split",
+   "giant-red-quote-mark",
+   "paraphrase-without-quotes",
+   "pos-green-moves-in-a-sentence"
+  ],
+  "newMove": "bruised-half-split",
+  "palette": {
+   "ground": "#FBFAF7",
+   "slab": "#F1E6CC",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F",
+   "pos": "#1F7A5C"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-1.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s5/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s6": {
+  "date": "2026-11-26",
+  "title": "One signature decides how hot it gets",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "punched-ticket",
+  "recipes": [
+   "punched-ticket"
+  ],
+  "moves": [
+   "punched-ticket-notches",
+   "perforation-tear-line",
+   "halftone-heat-seal",
+   "label-value-rows"
+  ],
+  "newMove": "punched-ticket-notches",
+  "palette": {
+   "ground": "#FFFFFF",
+   "ticket": "#F1E6CC",
+   "ink": "#E2492D",
+   "type": "#17141A",
+   "accent": "#2D6A9F"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 600/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s6/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s7": {
+  "date": "2026-11-26",
+  "title": "Something big just hit the market?",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "setting-sun",
+  "recipes": [
+   "setting-sun"
+  ],
+  "moves": [
+   "setting-halftone-sun",
+   "seal-rings-cut-by-horizon",
+   "halftone-reflection-streaks",
+   "question-as-hero"
+  ],
+  "newMove": "setting-halftone-sun",
+  "palette": {
+   "ground": "#FBFAF7",
+   "ink": "#E2492D",
+   "type": "#17141A"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s7/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

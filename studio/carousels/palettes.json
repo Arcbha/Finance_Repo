@@ -250,5 +250,43 @@
    "ground": "#1A0505",
    "accent": "#F3554A"
   }
+ ],
+ "trump-tariff-exporters": [
+  {
+   "slide": 1,
+   "look": "ink-puppeteer-hero",
+   "ground": "#F1E6CC",
+   "accent": "#2D6A9F"
+  },
+  {
+   "slide": 2,
+   "look": "heat-scale-rate-board",
+   "ground": "#FBFAF7",
+   "accent": "#2D6A9F"
+  },
+  {
+   "slide": 3,
+   "look": "marionette-export-goods",
+   "ground": "#FBFAF7",
+   "accent": "#2D6A9F"
+  },
+  {
+   "slide": 4,
+   "look": "halftone-sector-stamps-manifest",
+   "ground": "#FBFAF7",
+   "accent": "#2D6A9F"
+  },
+  {
+   "slide": 5,
+   "look": "two-reads-split-page",
+   "ground": "#FFFFFF",
+   "accent": "#2D6A9F"
+  },
+  {
+   "slide": 6,
+   "look": "tariff-receipt-stub",
+   "ground": "#FBFAF7",
+   "accent": "#2D6A9F"
+  }
  ]
 }
