@@ -411,39 +411,43 @@
  },
  "trump-tariff-exporters-cover": {
   "date": "2026-11-26",
-  "title": "Trump turns up the heat",
+  "title": "Trump pulls the strings",
   "mode": "learn",
   "for": "carousel-cover",
   "carousel": "trump-tariff-exporters",
   "story": "trump-tariff-exporters",
-  "recipe": "paper-ground",
+  "recipe": "paper-grain",
   "recipes": [
-   "paper-ground",
-   "ink-screen-figure",
-   "map-screen"
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
   ],
   "moves": [
-   "marionette-map",
-   "two-pass-screenprint",
-   "body-window-dissolve",
-   "rotated-devanagari-spine",
-   "sun-seal-emblem",
-   "bilingual-tag-stack",
-   "accent-plate-word",
-   "crown-overlaps-headline"
+   "code-drawn-puppeteer-hands",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "strings-tied-to-states",
+   "hanging-price-tags",
+   "tall-condensed-title-stack",
+   "crown-overlaps-headline",
+   "upright-devanagari-column",
+   "control-cross-emblem",
+   "bilingual-label-stack",
+   "paper-knockout-behind-figure"
   ],
-  "newMove": "marionette-map",
+  "newMove": "code-drawn-puppeteer-hands",
   "palette": {
    "ground": "#F1E6CC",
    "ink": "#E2492D",
    "shadow": "#4A160E",
    "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
    "accent": "#2D6A9F",
    "type": "#4A160E"
   },
   "fonts": {
-   "display": "Sofia Sans Extra Condensed 860",
-   "body": "Satoshi 500/700",
+   "display": "League Gothic (wdth 85)",
+   "body": "Satoshi 700",
    "devanagari": "Mukta 800/600"
   },
   "references": [
