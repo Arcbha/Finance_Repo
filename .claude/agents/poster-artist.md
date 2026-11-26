@@ -31,7 +31,7 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 2. **Taste.** `python3 engine/poster.py check <slug>`. Pick 2–3 reference cards (learn mode) and say in one line each what you
    take (the grammar, never the look). Replicate mode: sample the reference with PIL (ground, ink, highlight, card fills, dot pitch,
    type sizes as fractions of the width) and write the numbers into notes.md first.
-3. **Three concepts** into poster.json `concepts[]`: lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
+3. **Three concepts** into poster.json `concepts[]` (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
    why it fits the story. Choose one; `moves[]` lists every move the poster uses, `newMove` the one no earlier poster used
    (learn mode: required; replicate: the new recipe if any).
 3b. **Colour = the colorist's (IRON GATE, E-043).** You never pick a colour. **Phase A ends here**: hand back the chosen concept
@@ -59,6 +59,12 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
    what each taught · the concepts and why this one · what you changed in each loop (one line each) · the new move · open doubts.
 
 ## Carousel cover mode
+**The cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8).** Read the carousel's notes.md and slot plan FIRST and write the
+news in one line; every concept's focal point comes from it (the company's product, the deal's prices, the place, the person, the
+mechanism the slides explain), so the cover alone tells a stranger what the post is about. The visuals provided (reference cards, editor
+artwork, the 50-styles grammar) are inspiration for the treatment only: rebuild the idea from this news, never their subject. Fill
+`coverTest.story` {news, shows, anchor[1–3], slides} and, when a reference or editor visual was used, `coverTest.inspiration[]`
+{ref, took, ours}. Each anchor must be on the cover and in the slides that follow (audits "Cover story" / "Cover drives the story").
 COVER-PLAYBOOK in full: the claim (≤ 10 words, a tension word) is the headline, one focal point, type ≥ 120 px, contrast ≥ 7, a gap
 that pulls to slide 2, the 3-second test scored honestly. Fill poster.json `coverTest` (claim, tension, focal, oneThing, gap, typePx,
 contrast, score, style). Leave the top 110 px and bottom 92 px empty (the carousel's wordmark and Swipe →), text ≥ 54 px (aim 72)

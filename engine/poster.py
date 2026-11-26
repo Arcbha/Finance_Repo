@@ -33,6 +33,9 @@ class SpecError(Exception):
 
 
 # ---------------------------------------------------------------- spec + context
+# covers made before "the cover drives the story" (editor 2026-11-26) keep theirs
+COVER_STORY_GRANDFATHERED = {"apl-apollo-tata-steel-cover", "market-rally-nov25-cover"}
+
 def load(slug):
     d = POSTERS / slug
     f = d / "poster.json"
@@ -247,6 +250,13 @@ def audit(slug, d, spec, m, png):
         if int(ct.get("score", 0)) < 5: probs.append(f"score {ct.get('score', 0)}/5")
         check("Cover test", not probs, "5/5 · " + str(ct.get("claim", "")) if not probs else "missing/low: " + ", ".join(probs),
               "studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest")
+        if slug not in COVER_STORY_GRANDFATHERED:   # the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8)
+            st = ct.get("story") or {}
+            sp = [f"story.{k}" for k in ("news", "shows") if not st.get(k)] + ([] if st.get("anchor") else ["story.anchor"])
+            sp += [f"inspiration[{n}] needs ref/took/ours" for n, r in enumerate(ct.get("inspiration") or [], 1)
+                   if not (isinstance(r, dict) and r.get("ref") and r.get("took") and r.get("ours"))]
+            check("Cover story", not sp, f"shows: {st.get('shows', '')} · anchors: {', '.join(st.get('anchor', []))}" if not sp else "missing: " + ", ".join(sp),
+                  "studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only")
 
     reg = {k: v for k, v in registry().items() if k != slug}
     if spec["mode"] == "learn":
@@ -437,7 +447,8 @@ def cmd_new(slug, cover=None, replicate=False):
             "concepts": [], "moves": [], "newMove": "", "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>", "fonts": {"display": "", "body": "Inter"},
             "layers": [], "html": "poster.html", "facts": [], "credits": [], "caption": ""}
     if cover:
-        spec["coverTest"] = {"claim": "", "tension": "", "focal": "", "oneThing": "", "gap": "", "typePx": 0, "contrast": 0, "score": 0, "style": ""}
+        spec["coverTest"] = {"claim": "", "tension": "", "focal": "", "oneThing": "", "gap": "", "typePx": 0, "contrast": 0, "score": 0, "style": "",
+                             "story": {"news": "", "shows": "", "anchor": [], "slides": []}, "inspiration": []}
     spec = {k: v for k, v in spec.items() if v is not None}
     (d / "poster.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     (d / "poster.html").write_text(TEMPLATE_HTML)

@@ -20,6 +20,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | 5 | **Leave a gap** | tease the answer, never give it away: the cover opens the question slide 2 starts to answer | `coverTest.gap` (the open question, in one line) |
 | + | **Tension word** | one word that bites: squeezing, costing, nobody, quietly, before, killing, mistake… | a tension word in the title (list in carousel.py, or `coverTest.tension`) |
 | + | **One focal point** | one object or one number owns the frame; everything else is quiet. **A stranger must name it in one second**: an everyday object (a capsule, a pill strip, a rupee note), never a specialist one (a lathe chuck "is not making sense", editor 2026-11-18). Who is doing what is labelled on the object ("US buyer" on each jaw) | `coverTest.focal` (what it is, in plain words) |
+| + | **Drive the story** (editor 2026-11-26) | the cover's picture IS the news that follows: its focal object, scene and number come from this story (the company, its product, the deal, the mechanism slides 2+ explain), so a stranger who sees only the cover knows what the post is about. Reference visuals the editor provides are inspiration for the grammar (light, crop, treatment, type mood), never the subject: rebuild the idea from this story's facts (§8) | `coverTest.story` (`news`, `shows`, `anchor[]`) · `coverTest.inspiration[]` when a reference was used |
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
@@ -87,3 +88,27 @@ borrowed the parts list (lead-in, sub copy, badge, pill) and got a text page wit
 Instagram shows slide 1 in the profile grid, and for a video its first frame (no choice). So the cover is a STILL of the finished poster
 (`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
 aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (under 20 px of air after the crop) fails. Audit "Grid thumbnail" measures the burnt-in text.
+
+## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
+Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
+but make things basis the news that follows."
+- **Start from the slides, not the references.** Before any concept, write the news in one line (what slides 2+ say) and pick the
+  cover's focal object from it: the company's own product, the deal's two prices, the factory, the person, the mechanism slide 3 draws.
+  A generic market picture (bull, candles, rupee rain) that could front any story fails.
+- **Context in one glance.** The cover shows *what* the story is about and *where the tension sits*; the slides answer *why* and *how
+  much*. The cover's subject, number and tension word reappear in the slides that follow (the gap opens on the cover, slide 2 starts
+  closing it).
+- **Visuals provided = inspiration.** Reference cards, editor artwork (`studio/editor-assets/<slug>/`, the artwork shelf) and the 50-styles
+  grammar set the treatment (crop, light, texture, type mood, composition). The object, words, figures and scene are rebuilt from this
+  news. Write one line per reference: what it lent (grammar) and what is ours (from the story). Replicate mode (AGENTS.md) still swaps
+  in our subject, words and data.
+- **Gate** (`engine/carousel.py` "Cover drives the story", `engine/poster.py` "Cover story"):
+  ```json
+  "coverTest": {…, "story": {"news": "Tata Steel pays ₹2,100 a share for a stake in APL Apollo",
+                             "shows": "a steel tube tagged ₹2,100 beside a ₹1,478 market price tag",
+                             "anchor": ["APL Apollo", "₹2,100"], "slides": [2, 3]},
+                   "inspiration": [{"ref": "ig-DfTr86vkwrr", "took": "object-as-poster, tone-on-tone light", "ours": "the steel tube and the two prices"}]}
+  ```
+  Every `anchor` (the story's subject, a key figure: 1–3 terms) must appear on the cover (title, kicker, sub or `shows`) AND in the
+  slides that follow. `inspiration[]` is required when a reference or editor visual was used; each entry names `took` and `ours`.
+

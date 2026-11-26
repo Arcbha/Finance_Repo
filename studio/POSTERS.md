@@ -47,6 +47,8 @@ Format: `P<n> [status, evidence] rule — why (source)`.
 - Text ≥ 54 px from the sides (aim 72): the profile grid crops 4:5 to 3:4.
 - ≤ 12 words in ≤ 3 groups (card labels and print on objects are `data-t="object"` and don't count).
 - Credits go to the carousel caption (the carousel adds them).
+- **The cover drives the story** (editor 2026-11-26, COVER-PLAYBOOK §8): the focal object, scene and figure come from the news the slides
+  tell; the visuals provided lend the treatment only. `coverTest.story` + `coverTest.inspiration[]`; each anchor on the cover and in the slides.
 
 ## 4. Recipes (engine/poster_recipes) — the toolkit grows with every poster
 | recipe | what | learned from |
