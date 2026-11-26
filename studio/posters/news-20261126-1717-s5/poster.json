@@ -1,0 +1,104 @@
+{
+ "title": "Six of the seven exposed stocks closed higher on 26 November.",
+ "story": "news-20261126-1717",
+ "mode": "replicate",
+ "for": "post",
+ "carousel": "news-20261126-1717",
+ "slide": 5,
+ "ground": "oxblood",
+ "look": "ruled-close-ledger",
+ "wild": false,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "referenceImage": "studio/posters/news-20261126-1717-cover/reference.jpg",
+ "references": [
+  "studio/posters/news-20261126-1717-cover/poster.png"
+ ],
+ "moves": [
+  "ledger-dotted-leaders",
+  "red-margin-double-rule"
+ ],
+ "newMove": "ledger-dotted-leaders",
+ "palette": {
+  "ground": "#3E0B0A",
+  "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+ },
+ "fonts": {
+  "display": "Anton",
+  "body": "Satoshi",
+  "figures": "Anton (has ₹)"
+ },
+ "layers": [
+  {
+   "recipe": "halftone-field",
+   "out": "ground.png",
+   "paper": [
+    "#3E0B0A",
+    "#3E0B0A"
+   ],
+   "ink": [
+    "#1A0505",
+    "#812522"
+   ],
+   "pitch": 4.5,
+   "tone0": 0.16,
+   "glow": {
+    "center": [
+     80,
+     120
+    ],
+    "radius": [
+     980,
+     820
+    ],
+    "amount": 0.78,
+    "spray": 0.4
+   },
+   "noise": 0.22,
+   "bottom": 0.0,
+   "grain": 3.0,
+   "seed": 51
+  },
+  {
+   "recipe": "grain-overlay",
+   "out": "grain.png",
+   "dark": "#1A0505",
+   "dark_density": 0.03,
+   "dark_alpha": 0.5,
+   "light": "#F3E2C8",
+   "light_density": 0.01,
+   "light_alpha": 0.2,
+   "seed": 52
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Navin Fluorine ₹10,270 +3.2% · Welspun Living ₹280 +1.4% · PI Industries ₹1,591 +1.0% · Cummins India ₹4,101 +0.8% · Thermax ₹2,676 +0.5% · SRF ₹2,516 +0.0% · KEI ₹3,646 −0.2% · Cipla ₹1,450 +1.2%",
+   "cite": "notes.md F12 (NSE closes 26 Nov, Yahoo + Screener)"
+  },
+  {
+   "text": "Nifty Chemicals +0.9% · Nifty 50 +0.3%",
+   "cite": "notes.md F17"
+  }
+ ],
+ "credits": [],
+ "copy": [
+  "NSE close, 26 Nov",
+  "Six of the seven exposed stocks closed higher on 26 November.",
+  "Navin Fluorine ₹10,270 +3.2%",
+  "Welspun Living ₹280 +1.4%",
+  "PI Industries ₹1,591 +1.0%",
+  "Cummins India ₹4,101 +0.8%",
+  "Thermax ₹2,676 +0.5%",
+  "SRF ₹2,516 +0.0%",
+  "KEI ₹3,646 −0.2%",
+  "Cipla (shielded) ₹1,450 +1.2%",
+  "Nifty Chemicals +0.9% · Nifty 50 +0.3%",
+  "Is the market already pricing in the deal?"
+ ],
+ "caption": "Story slide 5 of news-20261126-1717 (carousel clip still, frame 0)"
+}

@@ -721,3 +721,13 @@ Playwright 1.56 cannot install chromium's dependencies.
 `--pending`, the CLI and build-now's wait); the pasted text is kept as `url_pasted`. Artwork belongs in
 `studio/editor-assets/<slug>/cover-inspiration.*`, never `news/inbox/<slug>/NN.jpg`. Workflows add only folders that exist. Workflows that install Playwright run on a pinned `ubuntu-24.04`, never `ubuntu-latest`.
 Check: audit-before-publish G0b "Story input".
+
+## E-050 · 2026-11-26 · Poster stills used as slides went unaudited; the follow slide broke the type ladder
+**Symptom:** news-20261126-1717's screenprint slides (studio/posters/<slug>-sN/poster.png placed as `clip` stills) counted 0 words, and
+the type ladder and plain-English gates never read their text, so a slide could carry any size or a half-sentence and still pass.
+The engine's own `end` slide set its line at 88 px, wordmark 40 px, tagline 32 px: off the house ladder on every post. A stacked
+Devanagari column set as 16 px text scaled up measured as 16 px. A comma list of names in a table was read as a broken sentence.
+**Cause:** `shot_text` measured only poster covers and reel clips; the end-slide template predates the ladder (E-039).
+**Rule:** a poster still used as a slide is measured from its own `measure.json` (words, ladder, plain English, as for a poster cover);
+the end slide uses 96 / 44 / 28; display type is set at its real size, never scaled up from a small one; a table label that only lists
+names is a label, not a statement. Check: engine/carousel.py (shot_text for studio/posters stills; english_problems name_list).

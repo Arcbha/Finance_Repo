@@ -1,0 +1,97 @@
+{
+ "title": "Eight points of tax hang on one signature.",
+ "story": "news-20261126-1717",
+ "mode": "replicate",
+ "for": "post",
+ "carousel": "news-20261126-1717",
+ "slide": 7,
+ "ground": "paper",
+ "look": "signed-tariff-receipt",
+ "wild": false,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "referenceImage": "studio/posters/news-20261126-1717-cover/reference.jpg",
+ "references": [
+  "studio/posters/news-20261126-1717-cover/poster.png"
+ ],
+ "moves": [
+  "torn-receipt-slip",
+  "red-signature-scrawl"
+ ],
+ "newMove": "torn-receipt-slip",
+ "palette": {
+  "ground": "#F3E2C8",
+  "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+ },
+ "fonts": {
+  "display": "Anton",
+  "body": "Satoshi",
+  "figures": "Anton (has ₹)"
+ },
+ "layers": [
+  {
+   "recipe": "halftone-field",
+   "out": "ground.png",
+   "paper": [
+    "#F3E2C8",
+    "#EFDCC0"
+   ],
+   "ink": [
+    "#F8C4A8",
+    "#F3554A"
+   ],
+   "pitch": 6,
+   "tone0": 0.12,
+   "glow": {
+    "center": [
+     80,
+     1250
+    ],
+    "radius": [
+     700,
+     520
+    ],
+    "amount": 0.55,
+    "spray": 0.35
+   },
+   "noise": 0.14,
+   "bottom": 0.0,
+   "grain": 2.5,
+   "seed": 71
+  },
+  {
+   "recipe": "grain-overlay",
+   "out": "grain.png",
+   "dark": "#1A0505",
+   "dark_density": 0.02,
+   "dark_alpha": 0.35,
+   "light": "#F3E2C8",
+   "light_density": 0.0,
+   "seed": 72
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "No deal 25% · With a deal 17%",
+   "cite": "notes.md F2, F3"
+  }
+ ],
+ "credits": [],
+ "copy": [
+  "What to watch",
+  "Eight points of tax hang on one signature.",
+  "Same factories, same goods.",
+  "No deal 25%",
+  "With a deal 17%",
+  "5 Jan 2027 comments due",
+  "25 Jan 2027 US hearing opens",
+  "Rubio, October: “very, very close.”",
+  "For these stocks, the deal headline and the January dates matter most.",
+  "Save this and check back after the 25 January hearing."
+ ],
+ "caption": "Story slide 7 of news-20261126-1717 (carousel clip still, frame 0)"
+}

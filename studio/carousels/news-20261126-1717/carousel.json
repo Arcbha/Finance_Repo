@@ -21,39 +21,19 @@
   "HOOK": 1,
   "LOCK-IN": 2,
   "BODY 1": [
-   3,
-   4
+   3
   ],
   "REHOOK 1": 3,
   "BODY 2": [
+   4
+  ],
+  "REHOOK 2": 4,
+  "BODY 3": [
    5
   ],
-  "REHOOK 2": 6,
+  "REHOOK 3": 6,
   "CLOSING": 7,
   "CTA": 7
- },
- "coverTest": {
-  "claim": "25% or 17%?",
-  "tension": "or",
-  "typePx": 276,
-  "contrast": 8,
-  "score": 5,
-  "focal": "one kraft export carton under a black 25% stamp and a cyan 17% stamp",
-  "oneThing": "The US gave India two tariff prices; a trade deal picks the lower one.",
-  "gap": "Which one will India get, and what separates them? (slide 2 answers)",
-  "story": {
-   "news": "US proposes tariffs on India of up to 25%, or 17% if a trade deal is signed",
-   "shows": "an export carton with both tariff rates stamped on it",
-   "mode": "mix",
-   "why": "literal goods in a carton plus the stamp metaphor for the two rates; the slides explain the 25 vs 17 choice"
-  },
-  "inspiration": [
-   {
-    "ref": "studio/editor-assets/news-20261126-1717/cover-inspiration.jpg",
-    "took": "two-ink screenprint on warm paper, huge condensed headline overlapping the figure, small corner roundel, grain",
-    "ours": "kraft carton with a black 25% stamp and a misregistered cyan 17% stamp; Anton headline"
-   }
-  ]
  },
  "slides": [
   {
@@ -63,166 +43,225 @@
    "kicker": "India's exports, priced twice",
    "slot": "signature",
    "component": "HOOK",
-   "look": "kraft-stamp-screenprint",
-   "source": "poster-artist: carton + two stamps",
+   "look": "two-ink-screenprint-portrait",
+   "source": "poster-artist: replicate of the editor reference (Trump, two-ink screenprint)",
    "palette": {
-    "ground": "#C9A56F",
-    "accent": "#00C2D1"
-   }
+    "ground": "#F3E2C8",
+    "accent": "#BA342F"
+   },
+   "chromeColors": {
+    "wm": "#1A0505",
+    "brand": "#F3554A",
+    "swipe": "#BA342F"
+   },
+   "chromeInk": "dark"
   },
   {
-   "type": "compare",
-   "kicker": "Without a deal",
-   "title": "India pays 7 points more than its rivals",
-   "left": {
-    "label": "India, no deal",
-    "value": "25%",
-    "tone": "neg",
-    "note": "Up to, on all goods",
-    "cite": "notes.md F2 (Kelley Drye + Wiley)"
-   },
-   "right": {
-    "label": "Bangladesh, Indonesia, Malaysia, Thailand",
-    "value": "18%",
-    "note": "Proposed rate",
-    "cite": "notes.md F5 (Kelley Drye + CM Trade Law)"
-   },
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s2/poster.png",
+   "frame": 0,
+   "copy": [
+    "Proposed top US tariff rates, 25 Nov",
+    "A deal moves India from second-worst to lowest on this board.",
+    "No deal",
+    "With a deal",
+    "Vietnam",
+    "35%",
+    "20%",
+    "India",
+    "25%",
+    "17%",
+    "China",
+    "20%",
+    "–",
+    "Bangladesh,",
+    "Cambodia, Indonesia,",
+    "Malaysia, Thailand",
+    "18%",
+    "–",
+    "India today",
+    "10%",
+    "India's new rate would replace today's tariff, rather than stack on it."
+   ],
    "slot": "data",
    "component": "LOCK-IN",
-   "look": "kraft-two-column",
-   "source": "data:compare",
+   "look": "two-ink-rate-board",
+   "source": "poster-artist: screenprint still s2",
    "palette": {
-    "ground": "#16120D",
-    "accent": "#00C2D1"
+    "ground": "#3E0B0A",
+    "accent": "#F3554A"
+   },
+   "cite": "notes.md F2 F3 F4 F5 F6",
+   "chromeColors": {
+    "wm": "#F3E2C8",
+    "brand": "#F3554A",
+    "swipe": "#F8C4A8"
    }
   },
   {
-   "type": "statement",
-   "kicker": "Today's close",
-   "text": "The US priced India's exports twice. Here is how the *exposed* stocks closed.",
-   "note": "Thursday 26 November. One brokerage lists these names as sensitive to 25% versus 17%. Closing prices and the day move.",
-   "cite": "notes.md F1-F3 (Kelley Drye + Wiley); F12",
-   "slot": "explainer",
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s3/poster.png",
+   "frame": 0,
+   "copy": [
+    "Fine print",
+    "The US wrote India's discount into the proposal.",
+    "17%",
+    "For 11 of the 14 economies, the second rate is a penalty. India's is a reward for signing, already on paper.",
+    "Those 8 points hit some exporters harder."
+   ],
+   "slot": "wild",
    "component": "BODY 1",
-   "look": "ink-ledger-dark",
-   "source": "claude:statement on ink",
+   "look": "loupe-fine-print-stamp",
+   "source": "poster-artist: screenprint still s3",
    "palette": {
-    "ground": "#7A5B33",
-    "accent": "#F2E6CF"
+    "ground": "#F3554A",
+    "accent": "#1A0505"
+   },
+   "cite": "notes.md F3 F6 F13",
+   "wild": true,
+   "chromeColors": {
+    "wm": "#1A0505",
+    "brand": "#F3E2C8",
+    "swipe": "#1A0505"
+   },
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s4/poster.png",
+   "frame": 0,
+   "copy": [
+    "Who pays the gap",
+    "The tariff skips medicines and lands on towels, chemicals, cables.",
+    "Welspun Living earns about 60% of its revenue in the US.",
+    "PI Industries earns about 80% of its revenue from exports.",
+    "KEI earns 15% of its revenue abroad.",
+    "Shielded",
+    "Cipla and other drugmakers",
+    "So how did they close on 26 November?"
+   ],
+   "slot": "explainer",
+   "component": "BODY 2",
+   "look": "printed-export-goods",
+   "source": "poster-artist: screenprint still s4",
+   "palette": {
+    "ground": "#F3E2C8",
+    "accent": "#F3554A"
+   },
+   "cite": "notes.md F8 F14 F15 F16",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#1A0505",
+    "brand": "#F3554A",
+    "swipe": "#BA342F"
    }
   },
   {
-   "type": "steps",
-   "kicker": "Chemicals and textiles",
-   "title": "How they closed on 26 Nov",
-   "items": [
-    {
-     "text": "SRF",
-     "value": "₹2,516  +0.0%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "Navin Fluorine",
-     "value": "₹10,270  +3.1%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "PI Industries",
-     "value": "₹1,591  +1.0%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "Welspun Living",
-     "value": "₹280  +1.4%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    }
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s5/poster.png",
+   "frame": 0,
+   "copy": [
+    "NSE close, 26 Nov",
+    "Six of the seven exposed stocks closed higher on 26 November.",
+    "Navin Fluorine",
+    "₹10,270",
+    "+3.2%",
+    "Welspun Living",
+    "₹280",
+    "+1.4%",
+    "PI Industries",
+    "₹1,591",
+    "+1.0%",
+    "Cummins India",
+    "₹4,101",
+    "+0.8%",
+    "Thermax",
+    "₹2,676",
+    "+0.5%",
+    "SRF",
+    "₹2,516",
+    "+0.0%",
+    "KEI",
+    "₹3,646",
+    "−0.2%",
+    "Cipla (shielded)",
+    "₹1,450",
+    "+1.2%",
+    "Nifty Chemicals",
+    "+0.9%",
+    "Nifty 50",
+    "+0.3%",
+    "Is the market already pricing in the deal?"
    ],
    "slot": "data",
-   "component": "BODY 1",
-   "look": "ink-close-ledger",
-   "source": "data:steps ledger (closes)",
+   "component": "BODY 3",
+   "look": "ruled-close-ledger",
+   "source": "poster-artist: screenprint still s5",
    "palette": {
-    "ground": "#221B12",
-    "accent": "#00C2D1"
-   }
-  },
-  {
-   "type": "steps",
-   "kicker": "Capital goods and pharma",
-   "title": "Closing prices, 26 Nov",
-   "items": [
-    {
-     "text": "KEI Industries",
-     "value": "₹3,646  -0.2%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "Cummins India",
-     "value": "₹4,101  +0.8%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "Thermax",
-     "value": "₹2,676  +0.5%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    },
-    {
-     "text": "Cipla",
-     "value": "₹1,450  +1.2%",
-     "cite": "notes.md F12 (Yahoo Finance .NS + Screener, 26 Nov 2026 close)"
-    }
-   ],
-   "wild": true,
-   "slot": "wild",
-   "component": "BODY 2",
-   "look": "customs-manifest-stampsheet",
-   "source": "claude:manifest sheet fusion with the cover's stamp ink",
-   "palette": {
-    "ground": "#E3C896",
-    "accent": "#16120D"
+    "ground": "#3E0B0A",
+    "accent": "#7FD6A0"
+   },
+   "cite": "notes.md F12 F17 (NSE + Yahoo)",
+   "chromeColors": {
+    "wm": "#F3E2C8",
+    "brand": "#F3554A",
+    "swipe": "#F8C4A8"
    }
   },
   {
    "type": "meme",
    "look": "meme",
    "slot": "meme",
-   "component": "REHOOK 2",
+   "component": "REHOOK 3",
    "source": "meme:jethalal-shock",
    "format": "jethalal-shock",
    "captions": {
-    "bar": "Exporter, when 25% becomes 17% for one signature"
+    "bar": "Bangladesh's towel exporters, when India signs at 17%"
    },
-   "under": "Nothing takes effect before the 25 January hearing.",
+   "under": "With a deal, India pays 1 point less than Bangladesh.",
    "next": "Send this to the friend who holds export stocks.",
-   "cta": "Send this to the friend who holds export stocks."
+   "cta": "Send this to the friend who holds export stocks.",
+   "chromeColors": {
+    "wm": "#F3E2C8",
+    "brand": "#F3554A",
+    "swipe": "#F8C4A8"
+   }
   },
   {
-   "type": "compare",
-   "kicker": "The receipt",
-   "title": "Eight points hang on one signature",
-   "left": {
-    "label": "No deal",
-    "value": "25%",
-    "tone": "neg",
-    "note": "7 points above four rivals at 18%",
-    "cite": "notes.md F2, F5, F6"
-   },
-   "right": {
-    "label": "With a deal",
-    "value": "17%",
-    "tone": "pos",
-    "note": "1 point below them. Hearing from 25 Jan 2027.",
-    "cite": "notes.md F3, F5, F6, F7"
-   },
-   "receipt": true,
-   "cta": "Save this and check back after the 25 January hearing.",
+   "type": "clip",
+   "src": "studio/posters/news-20261126-1717-s7/poster.png",
+   "frame": 0,
+   "copy": [
+    "What to watch",
+    "Eight points of tax hang on one signature.",
+    "Same factories, same goods.",
+    "No deal",
+    "25%",
+    "With a deal",
+    "17%",
+    "5 Jan 2027",
+    "comments due",
+    "25 Jan 2027",
+    "US hearing opens",
+    "Rubio, October: “very, very close.”",
+    "For these stocks, the deal headline and the January dates matter most.",
+    "Save this and check back after the 25 January hearing."
+   ],
    "slot": "proof",
    "component": "CLOSING",
-   "look": "kraft-receipt",
-   "source": "proof:receipt compare",
+   "look": "signed-tariff-receipt",
+   "source": "poster-artist: screenprint still s7",
    "palette": {
-    "ground": "#7A5B33",
-    "accent": "#F2E6CF"
+    "ground": "#F3E2C8",
+    "accent": "#F3554A"
+   },
+   "cite": "notes.md F2 F3 F7 F10",
+   "chromeInk": "dark",
+   "receipt": true,
+   "chromeColors": {
+    "wm": "#1A0505",
+    "brand": "#F3554A",
+    "swipe": "#BA342F"
    }
   },
   {
@@ -234,11 +273,12 @@
    "component": "CLOSING",
    "look": "ink-follow",
    "source": "follow slide",
-   "palette": {
-    "ground": "#16120D",
-    "accent": "#00C2D1"
+   "chromeColors": {
+    "wm": "#F3E2C8",
+    "brand": "#F3554A",
+    "swipe": "#F8C4A8"
    }
   }
  ],
- "caption": "Today's close, 26 November. The US proposed new tariffs on 14 economies: for India, up to 25%, or 17% with a trade deal. Rivals Bangladesh, Indonesia, Malaysia and Thailand face 18%.\n\nHow the exposed names closed: SRF ₹2,516 (+0.0%), Navin Fluorine ₹10,270 (+3.1%), PI Industries ₹1,591 (+1.0%), Welspun Living ₹280 (+1.4%), KEI ₹3,646 (-0.2%), Cummins India ₹4,101 (+0.8%), Thermax ₹2,676 (+0.5%), Cipla ₹1,450 (+1.2%).\n\nNothing takes effect before the public hearing from 25 January 2027. Save this and check back then.\n\nFor education, not advice. Prices: NSE closes via Yahoo Finance and Screener. Tariffs: law-firm notes on the US trade office's proposal."
+ "caption": "Today's close, 26 November. The US proposed tariffs of up to 25% on Indian goods, or 17% with a trade deal. That is second-highest of 14 economies without a deal, and lower than Bangladesh, Vietnam and China with one.\n\nMedicines are exempt; towels, chemicals and cables are not. Six of the seven exposed stocks still closed higher, and Nifty Chemicals rose 0.86% against the Nifty 50's 0.25%.\n\nIndia and the US agreed an interim framework in February. Comments close 5 January, the hearing opens 25 January. Save this and check back then.\n\nFor education, not advice. Prices: NSE closes, checked on Yahoo Finance."
 }

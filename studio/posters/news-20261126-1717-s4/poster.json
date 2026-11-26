@@ -1,0 +1,103 @@
+{
+ "title": "The tariff skips medicines and lands on towels, chemicals, cables.",
+ "story": "news-20261126-1717",
+ "mode": "replicate",
+ "for": "post",
+ "carousel": "news-20261126-1717",
+ "slide": 4,
+ "ground": "paper",
+ "look": "printed-export-goods",
+ "wild": false,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "referenceImage": "studio/posters/news-20261126-1717-cover/reference.jpg",
+ "references": [
+  "studio/posters/news-20261126-1717-cover/poster.png"
+ ],
+ "moves": [
+  "printed-goods-icons",
+  "shielded-dashed-aside"
+ ],
+ "newMove": "printed-goods-icons",
+ "palette": {
+  "ground": "#F3E2C8",
+  "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+ },
+ "fonts": {
+  "display": "Anton",
+  "body": "Satoshi",
+  "figures": "Anton (has ₹)"
+ },
+ "layers": [
+  {
+   "recipe": "halftone-field",
+   "out": "ground.png",
+   "paper": [
+    "#F3E2C8",
+    "#EFDCC0"
+   ],
+   "ink": [
+    "#F8C4A8",
+    "#F3554A"
+   ],
+   "pitch": 6,
+   "tone0": 0.1,
+   "glow": {
+    "center": [
+     1040,
+     1220
+    ],
+    "radius": [
+     820,
+     720
+    ],
+    "amount": 0.72,
+    "spray": 0.35
+   },
+   "noise": 0.16,
+   "bottom": 0.0,
+   "grain": 2.5,
+   "seed": 41
+  },
+  {
+   "recipe": "grain-overlay",
+   "out": "grain.png",
+   "dark": "#1A0505",
+   "dark_density": 0.02,
+   "dark_alpha": 0.35,
+   "light": "#F3E2C8",
+   "light_density": 0.0,
+   "seed": 42
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Welspun Living about 60% of revenue in the US",
+   "cite": "notes.md F14"
+  },
+  {
+   "text": "PI Industries about 80% of revenue from exports",
+   "cite": "notes.md F15"
+  },
+  {
+   "text": "KEI 15% of revenue abroad",
+   "cite": "notes.md F16"
+  }
+ ],
+ "credits": [],
+ "copy": [
+  "Who pays the gap",
+  "The tariff skips medicines and lands on towels, chemicals, cables.",
+  "Welspun Living earns about 60% of its revenue in the US.",
+  "PI Industries earns about 80% of its revenue from exports.",
+  "KEI earns 15% of its revenue abroad.",
+  "Shielded",
+  "Cipla and other drugmakers",
+  "So how did they close on 26 November?"
+ ],
+ "caption": "Story slide 4 of news-20261126-1717 (carousel clip still, frame 0)"
+}

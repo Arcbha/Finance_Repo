@@ -335,10 +335,10 @@ def slide_html(s, n, N, T, transparent=False):
     elif t == "end" and s.get("clip"):              # a moving end card: closing line + CTA are burnt into our own footage; chrome only
         on_photo = True
     elif t == "end":
-        body = f'''{tx("h1", s["line"], st("font-size:88px"))}
+        body = f'''{tx("h1", s["line"], st("font-size:96px"))}
   <div style="margin-top:70px;display:flex;align-items:center;gap:26px"><div class="num" style="width:96px;height:96px;font-size:30px">RM</div>
-  <div><div class="wm" style="font-size:40px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
-  <div class="body sub" style="font-size:32px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
+  <div><div class="wm" style="font-size:44px" data-t data-bg="{bg}">{html.escape(BRAND['wordmark'][0])} <b>{html.escape(BRAND['wordmark'][1])}</b></div>
+  <div class="body sub" style="font-size:28px" data-t data-bg="{bg}">{html.escape(BRAND['tagline'])}</div></div></div>
   {tx("body", s.get("cta"), st("margin-top:64px;font-weight:600"))}'''
     if s.get("chromeInk") == "dark":                 # a light video slide: dark wordmark/footer (editor 2026-11-18, slide 2-3 contrast)
         on_photo = False
@@ -673,6 +673,12 @@ def shot_text(slides):
         src = s.get("clip") if s["type"] in ("cover", "end") else s
         if not isinstance(src, dict) or not src.get("src") or s["type"] == "meme":
             continue
+        pm = re.match(r"studio/posters/([^/]+)/poster\.(png|jpg)$", str(src["src"]))
+        if pm and (ROOT / "studio/posters" / pm.group(1) / "measure.json").exists():   # a poster still used as a slide: measure its own print (E-050)
+            mf = ROOT / "studio/posters" / pm.group(1) / "measure.json"
+            out[i] = [{"text": x["text"], "px": x["px"], "y": x["t"], "l": x["l"], "r": x["r"]}
+                      for x in json.loads(mf.read_text())["texts"] if x["role"] not in ("chrome", "credit", "object") and not x.get("bleed")]
+            continue
         reel = ROOT / "studio/reels" / src["src"]
         if not (reel / "build/timeline.json").exists():
             continue
@@ -736,7 +742,8 @@ def english_problems(s, texts):
     for x in texts:
         t = x.strip()
         n = words(t)
-        if n >= 5 and not re.search(r"[.!?…]['’”)]?$", t):
+        name_list = re.fullmatch(r"[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*(?:, (?:and )?[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*)+", t)   # a table label listing names (E-050)
+        if n >= 5 and not name_list and not re.search(r"[.!?…]['’”)]?$", t):
             bad.append(f"not a full sentence: '{t[:40]}'")
         if "%" in t and n >= 3 and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I):
             bad.append(f"% of what? '{t[:40]}'")

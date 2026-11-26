@@ -180,5 +180,214 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "news-20261126-1717-s2": {
+  "date": "2026-11-26",
+  "title": "A deal moves India from second-worst to lowest on this board.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "rate-board-hot-ink-band",
+   "registration-marks"
+  ],
+  "newMove": "rate-board-hot-ink-band",
+  "palette": {
+   "ground": "#3E0B0A",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s2/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s3": {
+  "date": "2026-11-26",
+  "title": "The US wrote India's discount into the proposal.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "loupe-magnifies-fine-print",
+   "rubber-stamp-hero"
+  ],
+  "newMove": "loupe-magnifies-fine-print",
+  "palette": {
+   "ground": "#F3554A",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s4": {
+  "date": "2026-11-26",
+  "title": "The tariff skips medicines and lands on towels, chemicals, cables.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "printed-goods-icons",
+   "shielded-dashed-aside"
+  ],
+  "newMove": "printed-goods-icons",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s4/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s5": {
+  "date": "2026-11-26",
+  "title": "Six of the seven exposed stocks closed higher on 26 November.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "ledger-dotted-leaders",
+   "red-margin-double-rule"
+  ],
+  "newMove": "ledger-dotted-leaders",
+  "palette": {
+   "ground": "#3E0B0A",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s5/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s7": {
+  "date": "2026-11-26",
+  "title": "Eight points of tax hang on one signature.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "torn-receipt-slip",
+   "red-signature-scrawl"
+  ],
+  "newMove": "torn-receipt-slip",
+  "palette": {
+   "ground": "#F3E2C8",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi",
+   "figures": "Anton (has ₹)"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s7/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "news-20261126-1717-s8": {
+  "date": "2026-11-26",
+  "title": "Missed today's market? A few slides, and you're caught up.",
+  "mode": "replicate",
+  "for": "post",
+  "carousel": "news-20261126-1717",
+  "story": "news-20261126-1717",
+  "recipe": "halftone-field",
+  "recipes": [
+   "halftone-field",
+   "grain-overlay"
+  ],
+  "moves": [
+   "rm-ring-mark",
+   "series-close-star-roundel"
+  ],
+  "newMove": "rm-ring-mark",
+  "palette": {
+   "ground": "#1A0505",
+   "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+  },
+  "fonts": {
+   "display": "Anton",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/posters/news-20261126-1717-cover/poster.png",
+   "studio/posters/news-20261126-1717-cover/reference.jpg"
+  ],
+  "file": "studio/posters/news-20261126-1717-s8/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

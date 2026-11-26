@@ -52,6 +52,11 @@ administration proposed the rate, beside the two rates). Recent covers: mix, met
    text element, top verified on the PNG (caps at y 123–351 / 364–592); figure moved (+15, +30) so the hair overlaps the "?" like the reference's spikes over DRAGON.
 6. Credit type down to the reference's scale (19 / 22 px). Compare loops: 3.
 
+7. Coordinator round 2: the column now stacks by akshara with tops from each akshara's ink box (Mukta 500, 88 px), so the rakar of ट्र
+   has its own room and reads ट्रम्प टैरिफ (checked on a PNG crop); the suit is now drawn (recipe: gradient planes + ink lines):
+   shoulder-top light, armhole seam, sleeve with a three-step lit face pinched at the elbow, dark sleeve-back shadow, the sleeve's
+   cast shadow on the chest, lapel face + roll shadow, armpit and elbow folds; the stray front stripe is gone. build/variant-vermilion.jpg re-rendered.
+
 ## New move
 `posterised-ink-planes-from-photo`: a real photo regrouped into hard-edged ink planes (local contrast + bilateral + cut into the colorist's ramp)
 with stipple only at plane borders and a shadow-dot sprinkle; plus `painted-body-extension` for a head-and-shoulders photo in a full-figure layout.
@@ -63,6 +68,9 @@ with stipple only at plane borders and a shadow-dot sprinkle; plus `painted-body
   rounder and further back, so a larger head would bury "17%?". Ours: head ~37 % of width, overlapping only the end of line 2.
 - The body is painted planes (suit + sleeve), simpler than the reference's drawn muscles and sash.
 - Roundel and credit stack sit lower than the reference's (carousel chrome: top 110 px / bottom 92 px stay empty); column is shorter (5 aksharas under the chin).
+
+## Story slides in the same language (coordinator round 2)
+studio/posters/news-20261126-1717-s2 · s3 (WILD) · s4 · s5 · s7 — each has color.json copied verbatim from the carousel's colorist file.
 
 ## Open doubts
 - Vermilion vs deep red headline (above).
@@ -76,4 +84,6 @@ with stipple only at plane borders and a shadow-dot sprinkle; plus `painted-body
 - A dark suit posterised from a photo prints as a black cloak; lift the darks inside the clothing region so it lands on the ramp's mid steps (the reference's gi is mid red).
 - A head-and-shoulders photo can carry a full-figure layout if the painted body uses the photo's light direction (lit sleeve front, dark back edge) and
   replaces the photo's suit from the collar down, so there is no seam.
+- poster.py audit crashes ("'str' object has no attribute 'get'") when two posters in a row share the lead recipe and `palette` is the
+  string the `new` template writes: Rotation calls palette.get("ground"). Use a dict palette {"ground": …} until the engineer guards it.
 - The cover contrast gate (≥ 7) and a vermilion-on-cream replicate conflict; render the gate-passing ink and give the editor the reference ink as a variant.

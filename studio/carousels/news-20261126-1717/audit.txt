@@ -1,10 +1,10 @@
 FAIL — 1 gate(s)
-carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 12:16 UTC
+carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 13:32 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the end card · end · want end
 ✓ Cover headline · 3 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:7/38 2:28/60 3:35/60 4:24/60 5:22/60 6:25/38 7:32/60 8:18/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:10/38 2:52/60 3:39/60 4:55/60 5:58/60 6:27/38 7:60/60 8:18/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -15,22 +15,22 @@ carousel news-20261126-1717 · 8 slides · theme noir · 2026-11-26 12:16 UTC
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · kraft-stamp-screenprint → kraft-two-column → ink-ledger-dark → ink-close-ledger → customs-manifest-stampsheet → meme → kraft-receipt → ink-follow · want every slide declares `look`; neighbours never share one
-✓ Wild slide · customs-manifest-stampsheet (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 7 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Look rotation · two-ink-screenprint-portrait → two-ink-rate-board → loupe-fine-print-stamp → printed-export-goods → ruled-close-ledger → meme → signed-tariff-receipt → ink-follow · want every slide declares `look`; neighbours never share one
+✓ Wild slide · loupe-fine-print-stamp (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✗ Palette rotation · no `palette` {ground, accent} on slide 8 · want every slide declares its palette; none repeats a recent post or reel
 ✓ Font rotation · Anton is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
-✗ Type ladder · slide 2: 76px 'India pays 7 points more', 104px '25%', 34px 'Up to, on all goods', 104px '18%'; slide 3: 92px 'The US priced India's ex'; slide 4: 76px 'How they closed on 26 No', 56px '₹2,516  +0.0%', 56px '₹10,270  +3.1%', 56px '₹1,591  +1.0%'; slide 5: 76px 'Closing prices, 26 Nov', 56px '₹3,646  -0.2%', 56px '₹4,101  +0.8%', 56px '₹2,676  +0.5%'; slide 7: 76px 'Eight points hang on one', 104px '25%', 34px '7 points above four riva', 104px '17%'; slide 8: 88px 'Missed today's market? A', 40px 'Rupee Mechanics', 32px 'Capital markets, in unde' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Depth (not flat) · cinema/flat  · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-✓ Shareable · every video slide has audio · 7 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
-✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Shareable · every video slide has audio · 16 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 56 px from an edge (22 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · news-20261126-1717-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 ·  · focal: one kraft export carton under a black 25% stamp and a cyan 17% stamp · tension: or · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✓ Cover drives the story · mix · shows: an export carton with both tariff rates stamped on it · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 7 words · 1 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover test · 5/5 · two-ink screenprint poster (replicate of the editor's reference): cream paper, compressed heavy headline, posterised red figure in front of it, vertical native-script column, roundel, credit stack · focal: Donald Trump in profile, head bowed, printed in red ink in front of the two rates · tension: or · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · literal · shows: Donald Trump, head bowed in profile, in front of the two rates 25% or 17%; a roundel of 14 stars for the 14 economies in the probe; 'Trump tariff' in Devanagari down the side · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 10 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Follow slide · solo follow slide · line `updates-caught-up` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
 ✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
-✓ Slot mix · signature · data · explainer · data · wild · meme · proof · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
+✓ Slot mix · signature · data · wild · explainer · data · meme · proof · signature-return · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 wild · 1 meme · ≥1 data · 1–2 explainer (or the wild carries a BODY)
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

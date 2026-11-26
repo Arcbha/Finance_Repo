@@ -17,7 +17,8 @@ params
   extend      {poly: [[x,y],...] (CSS px, the body past the photo), feather: 40 (CSS px, crossfade into the photo),
                base: 0.10, light: {from: [x0,y0], to: [x1,y1], amount: 0.45} (a linear light ramp across the extension),
                noise: 0.18, scale: 90 (CSS px), folds: {scale: 40, stretch: 6, amount: 0.12} (vertical cloth streaks),
-               smooth: true (Catmull-Rom contour), planes: [{poly: [[x,y]...], tone: 0.55}] (hard light planes, e.g. a lapel or sleeve)}
+               smooth: true (Catmull-Rom contour), lines: [{pts, width 3, width_end, index 0, smooth}] (drawn ink: seams, edges, folds),
+               planes (each {poly, tone | grad: [[x0,y0],[x1,y1],t0,t1], soft, smooth}): [{poly: [[x,y]...], tone: 0.55}] (hard light planes, e.g. a lapel or sleeve)}
   paint_over  {poly: [[x,y],...], feather: 20} — inside it the painted extension replaces the photo (keeps head/collar real)
   lift        {poly: [[x,y],...], amount: 0.14, feather: 30} — darks inside the region rise toward amount (the photo part only)
   fade_edges  {bottom: 0 (CSS px of the photo's bottom edge that fades into the extension), left: 0}
@@ -136,7 +137,14 @@ def build(p, ctx):
             tone += _folds(rng, W, H, fo.get("scale", 40) * s, fo.get("stretch", 6)) * fo.get("amount", 0.12)
         for pl in ex.get("planes", []):
             pm = np.asarray(_poly(ctx, pl["poly"], pl.get("smooth", True)).filter(ImageFilter.GaussianBlur(pl.get("soft", 0) * s))).astype(np.float32) / 255
-            tone = tone * (1 - pm) + pl["tone"] * pm
+            if pl.get("grad"):                               # a light ramp inside the plane: its cut falls inside → a stipple band
+                (gx0, gy0), (gx1, gy1), t0, t1 = pl["grad"]
+                gdx, gdy = (gx1 - gx0) * s, (gy1 - gy0) * s
+                gu = np.clip(((X - gx0 * s) * gdx + (Y - gy0 * s) * gdy) / (gdx * gdx + gdy * gdy), 0, 1)
+                pt = t0 + (t1 - t0) * gu
+            else:
+                pt = pl["tone"]
+            tone = tone * (1 - pm) + pt * pm
         f = ex.get("feather", 40) * s
         # crossfade: photo where its edge weight is 1, extension elsewhere inside the polygon
         wE = np.asarray(Image.fromarray((E * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(f / 3))).astype(np.float32) / 255
@@ -179,6 +187,26 @@ def build(p, ctx):
     sb = st.get("shadow_below", 0.40)
     dens = np.clip((sb - L) / sb, 0, 1) * st.get("shadow", 0.22)
     idx = np.where(g2 < dens, np.maximum(idx - 2, 0), idx)
+    # drawn ink lines (seams, lapel edge, folds): forced to a ramp step after the cut
+    if ex and ex.get("lines"):
+        for ln in ex["lines"]:
+            lm = Image.new("L", (W, H), 0)
+            pts = [(x * s, y * s) for x, y in ln["pts"]]
+            if ln.get("smooth", True) and len(pts) > 2:
+                P = np.array(pts, np.float32); dense = []
+                for i in range(len(P) - 1):
+                    p0, p1, p2, p3 = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
+                    for tt in np.linspace(0, 1, 16, endpoint=False):
+                        t2, t3 = tt * tt, tt * tt * tt
+                        dense.append(tuple(0.5 * ((2 * p1) + (-p0 + p2) * tt + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)))
+                dense.append(tuple(P[-1])); pts = dense
+            w0, w1 = ln.get("width", 3) * s, ln.get("width_end", ln.get("width", 3)) * s
+            dr = ImageDraw.Draw(lm)
+            for i in range(len(pts) - 1):                      # tapered stroke: width runs from width → width_end
+                w = w0 + (w1 - w0) * i / max(1, len(pts) - 2)
+                dr.line([pts[i], pts[i + 1]], fill=255, width=max(1, round(w)))
+                r_ = w / 2; dr.ellipse([pts[i][0] - r_, pts[i][1] - r_, pts[i][0] + r_, pts[i][1] + r_], fill=255)
+            idx = np.where(np.asarray(lm) > 127, ln.get("index", 0), idx)
     rgb = np.stack(ramp)[idx]
 
     # hard silhouette (screenprint edge, 1 px of anti-aliasing)

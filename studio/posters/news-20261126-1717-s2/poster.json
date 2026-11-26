@@ -1,0 +1,106 @@
+{
+ "title": "A deal moves India from second-worst to lowest on this board.",
+ "story": "news-20261126-1717",
+ "mode": "replicate",
+ "for": "post",
+ "carousel": "news-20261126-1717",
+ "slide": 2,
+ "ground": "oxblood",
+ "look": "two-ink-rate-board",
+ "wild": false,
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "referenceImage": "studio/posters/news-20261126-1717-cover/reference.jpg",
+ "references": [
+  "studio/posters/news-20261126-1717-cover/poster.png"
+ ],
+ "moves": [
+  "rate-board-hot-ink-band",
+  "registration-marks"
+ ],
+ "newMove": "rate-board-hot-ink-band",
+ "palette": {
+  "ground": "#3E0B0A",
+  "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+ },
+ "fonts": {
+  "display": "Anton",
+  "body": "Satoshi",
+  "figures": "Anton (has ₹)"
+ },
+ "layers": [
+  {
+   "recipe": "halftone-field",
+   "out": "ground.png",
+   "paper": [
+    "#3E0B0A",
+    "#3E0B0A"
+   ],
+   "ink": [
+    "#1A0505",
+    "#812522"
+   ],
+   "pitch": 4.5,
+   "tone0": 0.3,
+   "glow": {
+    "center": [
+     700,
+     820
+    ],
+    "radius": [
+     620,
+     520
+    ],
+    "amount": 0.42,
+    "spray": 0.3
+   },
+   "noise": 0.28,
+   "bottom": 0.0,
+   "grain": 3.0,
+   "seed": 21
+  },
+  {
+   "recipe": "grain-overlay",
+   "out": "grain.png",
+   "dark": "#1A0505",
+   "dark_density": 0.03,
+   "dark_alpha": 0.5,
+   "light": "#F3E2C8",
+   "light_density": 0.012,
+   "light_alpha": 0.25,
+   "seed": 22
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Vietnam 35% no deal, 20% with a deal; China 20%; Bangladesh, Cambodia, Indonesia, Malaysia, Thailand 18%",
+   "cite": "notes.md F5 (Kelley Drye + CM Trade Law)"
+  },
+  {
+   "text": "India 25% no deal, 17% with a deal",
+   "cite": "notes.md F2, F3"
+  },
+  {
+   "text": "India today 10%",
+   "cite": "notes.md F4"
+  }
+ ],
+ "credits": [],
+ "copy": [
+  "Proposed top US tariff rates, 25 Nov",
+  "A deal moves India from second-worst to lowest on this board.",
+  "No deal",
+  "With a deal",
+  "Vietnam 35% 20%",
+  "India 25% 17%",
+  "China 20% –",
+  "Bangladesh, Cambodia, Indonesia, Malaysia, Thailand 18% –",
+  "India today 10%",
+  "India's new rate would replace today's tariff, rather than stack on it."
+ ],
+ "caption": "Story slide 2 of news-20261126-1717 (carousel clip still, frame 0)"
+}

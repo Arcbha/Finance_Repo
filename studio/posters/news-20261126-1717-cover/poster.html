@@ -10,8 +10,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F3E2C8}
 .layer{position:absolute;left:0;top:0;width:100%;height:100%}
 .head{position:absolute;left:72px;top:118px;white-space:nowrap;line-height:241px;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:262px;
     color:#812522;transform-origin:0 0;letter-spacing:-0.005em}
-.col{position:absolute;left:880px;top:806px;width:140px;height:440px;font-family:'Mukta',sans-serif;font-weight:500;color:#F3554A}
-.col span{position:absolute;left:0;width:140px;text-align:center;line-height:1;font-size:100px;white-space:nowrap}
+.col{position:absolute;left:874px;top:752px;width:150px;height:493px;font-family:'Mukta',sans-serif;font-weight:500;font-size:96px;color:#F3554A}
+.col span{position:absolute;left:0;width:150px;text-align:center;line-height:1;font-size:96px;white-space:nowrap}
 .roundel{position:absolute;left:921px;top:124px;width:92px;height:92px}
 .stack{position:absolute;left:72px;top:0;width:300px;height:1350px;color:#BA342F}
 .stack i{position:absolute;left:0;height:2px;background:#BA342F}
@@ -57,8 +57,10 @@ window.posterReady = async () => {
   // compressed to the reference's narrow letters: line 1 = 560 px wide
   const h = document.getElementById('head');
   h.style.transform = `scaleX(${560 / h.offsetWidth})`;
-  // vertical column: five aksharas (ट्र म्प · टै रि फ), step 82, a word gap after the second
-  [...document.querySelectorAll('#col span')].forEach((s, i) => { s.style.top = (i * 82 + (i >= 2 ? 16 : 0)) + 'px'; });
+  // vertical column, stacked by akshara (grapheme cluster): ट्र · म्प · टै · रि · फ. Tops from each akshara's ink box (Mukta 500, 88 px:
+  // ट्र carries a rakar below its baseline, टै/रि carry matras above) so every unit gets the same 16 px of air and the word gap is 39 px.
+  const tops = [0, 100, 232, 332, 411];   // ×96/88 of the 88 px ink-box tops (house ladder: 96 px, E-050)
+  [...document.querySelectorAll('#col span')].forEach((s, i) => { s.style.top = tops[i] + 'px'; });
 };
 </script>
 </body></html>

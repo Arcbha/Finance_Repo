@@ -1,0 +1,86 @@
+{
+ "title": "Missed today's market? A few slides, and you're caught up.",
+ "story": "news-20261126-1717",
+ "mode": "replicate",
+ "for": "post",
+ "carousel": "news-20261126-1717",
+ "slide": 8,
+ "ground": "shadow",
+ "look": "screenprint-follow-roundel",
+ "wild": false,
+ "follow": "updates-caught-up",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "referenceImage": "studio/posters/news-20261126-1717-cover/reference.jpg",
+ "references": [
+  "studio/posters/news-20261126-1717-cover/poster.png"
+ ],
+ "moves": [
+  "rm-ring-mark",
+  "series-close-star-roundel"
+ ],
+ "newMove": "rm-ring-mark",
+ "palette": {
+  "ground": "#1A0505",
+  "tokens": "studio/carousels/news-20261126-1717/color.json (colorist), copied verbatim to ./color.json"
+ },
+ "fonts": {
+  "display": "Anton",
+  "body": "Satoshi"
+ },
+ "layers": [
+  {
+   "recipe": "halftone-field",
+   "out": "ground.png",
+   "paper": [
+    "#1A0505",
+    "#1A0505"
+   ],
+   "ink": [
+    "#1A0505",
+    "#3E0B0A"
+   ],
+   "pitch": 5,
+   "tone0": 0.1,
+   "glow": {
+    "center": [
+     820,
+     760
+    ],
+    "radius": [
+     760,
+     620
+    ],
+    "amount": 0.8,
+    "spray": 0.35
+   },
+   "noise": 0.2,
+   "bottom": 0.0,
+   "grain": 2.5,
+   "seed": 81
+  },
+  {
+   "recipe": "grain-overlay",
+   "out": "grain.png",
+   "dark": "#1A0505",
+   "dark_density": 0.0,
+   "light": "#F3E2C8",
+   "light_density": 0.018,
+   "light_alpha": 0.22,
+   "seed": 82
+  }
+ ],
+ "html": "poster.html",
+ "facts": [],
+ "credits": [],
+ "copy": [
+  "Missed today's market? A few slides, and you're caught up.",
+  "Rupee Mechanics",
+  "Capital markets, in under a minute.",
+  "Follow Rupee Mechanics for daily capital market updates."
+ ],
+ "caption": "Slide 8 (solo follow) of news-20261126-1717, carousel clip still, frame 0"
+}
