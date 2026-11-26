@@ -4,7 +4,7 @@
 are useful for a trader/investor").
 
     python3 engine/morning.py gather [--date YYYY-MM-DD] [--top 15]
-        reads every feed in studio/schedule/morning.json (ET + Mint RSS, Google News searches) for news since the last
+        reads every feed in studio/schedule/morning.json (Mint + ET section RSS — streamlined, editor 2026-11-26) for news since the last
         market close (15:30 IST of the previous trading day), clusters the same story across outlets, scores it and
         writes news/morning/<date>/candidates.json + candidates.md (the shortlist; the storyteller picks the final 4–5)
 
@@ -100,8 +100,9 @@ def cluster(items):
 
 def score(g, cfg, now):
     outlets = {i["outlet"].lower() for i in g["items"]}
+    sections = {(i["outlet"], i.get("section", "")) for i in g["items"]}
     text = " ".join(i["title"] + " " + i["summary"] for i in g["items"]).lower()
-    s, why = 3.0 * len(outlets), [f"{len(outlets)} outlet(s)"]
+    s, why = 5.0 * len(outlets) + 1.5 * len(sections), [f"{len(outlets)} outlet(s), {len(sections)} section(s)"]
     for topic, (w, words) in cfg["topics"].items():
         if any(re.search(r"\b" + re.escape(k) + r"\b", text) for k in words):
             s += w; why.append(topic)
@@ -123,7 +124,7 @@ def gather(day, top):
     items, errors = [], []
     for f in cfg["feeds"]:
         try:
-            items += parse_feed(fetch(f["url"]), f["outlet"])
+            items += [i | {"section": f.get("section", "")} for i in parse_feed(fetch(f["url"]), f["outlet"])]
         except Exception as e:
             errors.append(f"{f['outlet']} {f['url'][:70]}: {type(e).__name__} {str(e)[:80]}")
     fresh = [i for i in items if not i["published"] or datetime.fromisoformat(i["published"]) >= since]
