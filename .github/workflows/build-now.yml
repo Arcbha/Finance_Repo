@@ -1,20 +1,28 @@
 # RM Inbox → Add → News → "Send & build now" (editor 2026-11-26): the story (link and/or screenshots), an optional note and an
 # optional cover-art reference, then the whole post builds itself here: Claude Code headless runs the house /carousel, /poster
 # or /reel (visual) pipeline with its agents (engine/prompts/build-now.md) and the result is pushed to main → RM Inbox → Studio.
-# Auth: the ANTHROPIC_API_KEY repository secret holds the editor's Claude plan OAuth token (sk-ant-oat…; passed as
-# CLAUDE_CODE_OAUTH_TOKEN): runs use the Pro plan's usage, no per-run billing. A build that hits the plan's usage limit stops;
-# the last step saves the partial run and Build now again continues it. Claude gets no git credentials.
+# Auth (editor 2026-11-26, two Claude accounts): secrets CLAUDE_TOKEN_A, CLAUDE_TOKEN_B (`claude setup-token` on each account) and
+# the original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY. engine/claude_run.sh tries them in turn: an account at its usage limit
+# is recorded (studio/schedule/accounts.json) and the same task continues on the next one. All of them limited → the request is
+# "limited" with retry_at, the partial work is saved, and the half-hourly schedule below continues it by itself after the reset.
+# Queue: requests run oldest first, one at a time; after each run the workflow dispatches itself again while any wait.
+# Live bar: engine/live_push.sh pushes studio/live.json to the `live` branch every ~40 s (stage, agent, account).
+# Kinds: carousel · poster · reel (visual) · premarket · postmarket · revise · rate · resume (engine/build_now.py). Claude gets no
+# git credentials.
 name: build-now
 on:
   push:
     branches: [main]
     paths: ['studio/schedule/build/**']
   workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'          # picks up requests paused at a usage limit once their retry time has passed
 concurrency:
   group: build-now
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   build:
     runs-on: ubuntu-24.04          # pinned: ubuntu-latest moved to 26.04, where Playwright 1.56 cannot install chromium deps (E-049)
@@ -22,6 +30,7 @@ jobs:
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       TZ: Asia/Kolkata
+      RM_JOBS_NO_PUSH: '1' 
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
@@ -32,8 +41,13 @@ jobs:
       - name: Pick the request
         id: req
         run: python engine/build_now.py prepare
+      - name: Live bar — starting
+        if: steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/live_push.sh "${{ steps.req.outputs.id }}"
       - name: Wait for the story link to be read (the news Action runs on the same commit)
-        if: steps.req.outputs.slug != '' && steps.req.outputs.kind != 'premarket' && steps.req.outputs.kind != 'postmarket'
+        if: steps.req.outputs.slug != '' && (steps.req.outputs.kind == 'carousel' || steps.req.outputs.kind == 'poster' || steps.req.outputs.kind == 'reel') && steps.req.outputs.item == ''
         env:
           GH_TOKEN: ${{ github.token }}
           SLUG: ${{ steps.req.outputs.slug }}
@@ -64,32 +78,35 @@ jobs:
         env:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          GH_TOKEN: ${{ github.token }}
+          REQ: ${{ steps.req.outputs.id }}
+          ITEM: ${{ steps.req.outputs.item }}
           SLUG: ${{ steps.req.outputs.slug }}
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
         run: |
-          T="$(printf '%s' "${OAUTH_SECRET:-$KEY_SECRET}" | tr -d '[:space:]')"
-          if [ -z "$T" ]; then echo "::error::no ANTHROPIC_API_KEY / CLAUDE_CODE_OAUTH_TOKEN secret"; exit 1; fi
-          case "$T" in sk-ant-oat*) export CLAUDE_CODE_OAUTH_TOKEN="$T" ;; *) export ANTHROPIC_API_KEY="$T" ;; esac
-          unset OAUTH_SECRET KEY_SECRET T
           python - > /tmp/prompt.md <<'PY'
           import os
           t = open("engine/prompts/build-now.md").read()
-          for k in ("SLUG", "KIND", "NOTE"):
+          for k in ("SLUG", "KIND", "NOTE", "ITEM"):
               t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
           print(t)
           PY
-          claude -p "$(cat /tmp/prompt.md)" --permission-mode acceptEdits --output-format text \
-            --allowedTools Read Write Edit Glob Grep WebFetch WebSearch Agent Skill TodoWrite \
+          ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) & LIVE=$!
+          set +e
+          bash engine/claude_run.sh /tmp/prompt.md /tmp/claude.txt Read Write Edit Glob Grep WebFetch WebSearch Agent Skill TodoWrite \
               "Bash(python3:*)" "Bash(python:*)" "Bash(node:*)" "Bash(npm run:*)" "Bash(ffmpeg:*)" "Bash(ffprobe:*)" \
               "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(mv:*)" \
-              "Bash(rm:*)" "Bash(find:*)" "Bash(grep:*)" "Bash(curl:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" \
-            | tee /tmp/claude.txt
+              "Bash(rm:*)" "Bash(find:*)" "Bash(grep:*)" "Bash(curl:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)"
+          rc=$?
+          kill $LIVE 2>/dev/null
+          exit $rc
       - name: Check and record
         if: always() && steps.req.outputs.slug != ''
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
         run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
       - name: Save to main
         if: always() && steps.req.outputs.slug != ''
@@ -106,3 +123,15 @@ jobs:
             git pull -q --rebase "$url" main; sleep $((i*3))
           done
           exit 1
+      - name: Live bar — finished
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/live_push.sh "${{ steps.req.outputs.id }}"
+      - name: Next request
+        if: always() && steps.req.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
+          if [ "$(python engine/build_now.py more)" = "yes" ]; then gh workflow run build-now.yml --ref main -R "${{ github.repository }}"; fi

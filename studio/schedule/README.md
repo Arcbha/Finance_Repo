@@ -100,3 +100,33 @@ bookmarks that have pictures.
 - **Newsroom** — News (cover art reference: upload or a bookmark → `studio/editor-assets/<slug>/cover-inspiration.<ext>`,
   meta.json `cover_ref` + `cover_bookmark`), Schedule (+ the scheduled list), Reference.
 - **Studio** — newest version per post only (`engine/previews.py`) and **Delete** per post.
+
+## Carousels end to end from RM Inbox (editor 2026-11-26)
+> "Let's target carousels only … so that everything can be done from there."
+
+| In the app | Request (`studio/schedule/build/<stem>.json`, kind) | What runs |
+|---|---|---|
+| Newsroom → Send & build now | `carousel` / `poster` | `/carousel` or `/poster` end to end |
+| Pre & Post → Build now | `premarket` / `postmarket` | `/premarket` or `/postmarket` for today |
+| Pre & Post → Top 5 now → Make it a carousel | `carousel` (story `top5-<stamp>`, leads = the brief's sources) | `/carousel` |
+| Studio → Fix… | `revise` + the fix note | apply exactly that fix, re-render, audit |
+| Studio → Published / Not posted | `rate` | `/rate` |
+| Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
+| Live bar → Retry | same kind again | — |
+| Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` | build-now |
+
+- **build-now** runs requests oldest first, one at a time, and dispatches itself again while any wait.
+- **Claude accounts** (`engine/claude_run.sh`, `engine/accounts.py`, state `studio/schedule/accounts.json`): secrets
+  `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
+  notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
+  session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
+  is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
+  tried last, never skipped.
+- **Live bar:** `engine/live_push.sh` force-pushes `live.json` (stage, agent, progress, account, trail) as the only commit of the
+  `live` branch every ~40 s during a run; the app polls it (20 s while something runs, 90 s idle) together with the request
+  files and blocked jobs (`studio/jobs/*.json` `status: blocked`). Agents report with `jobs.py stage … --agent <who> --progress "n/m"`.
+- `/run-due` (claude.ai RM scheduler) now runs only reels and custom items; carousel kinds belong to the GitHub scheduler.
+
+**Setup for the second account:** on each account run `claude setup-token`, then Finance_Repo → Settings → Secrets and variables →
+Actions → New repository secret: `CLAUDE_TOKEN_A` (first account) and `CLAUDE_TOKEN_B` (second). Nothing else changes; until then
+the original secret is used alone.

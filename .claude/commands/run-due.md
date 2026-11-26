@@ -4,6 +4,7 @@ description: Run every scheduled post whose time has come (studio/schedule) — 
 Scheduled runs (editor 2026-11-25: "scheduling the backend of a post for a run in the future"). Spec: `studio/schedule/README.md`.
 
 1. `python3 engine/schedule.py ingest` (anything RM Inbox queued that the Action hasn't processed), then `python3 engine/schedule.py due`.
+   Carousel, poster, premarket and postmarket runs are NOT listed: the hourly GitHub scheduler (`.github/workflows/schedule.yml` → build-now, with Claude account failover) runs them since 2026-11-26; `due` here lists reels and custom runs only.
    `NONE` → `python3 engine/jobs.py next`: `RESUME …` → run `/resume`; otherwise end silently.
 2. For each `DUE` line, oldest first, one at a time:
    - `python3 engine/schedule.py start <id>` → prints the slug.

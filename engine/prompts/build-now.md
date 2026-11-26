@@ -10,6 +10,16 @@ The editor's input:
 
 Pre- / post-market (kind `premarket` or `postmarket`, slug `<kind>-<YYYY-MM-DD>`, editor 2026-11-26: "choose from the bookmarked one and rendering can begin"): there is no news/inbox folder yet — first `python3 engine/schedule.py start <YYYY-MM-DD>-<kind>` (so the scheduled run that day skips), then follow `.claude/commands/<kind>.md` for that date end to end (it gathers the news and picks the stories); the editor's picked artwork is on the shelf with `slot: <kind>` and `art pick` finds it. End with `python3 engine/schedule.py finish <YYYY-MM-DD>-<kind>` (`--failed "why"` if it failed).
 
+Scheduled run (item "{{ITEM}}", empty for a tap in the app): the hourly scheduler already ran `python3 engine/schedule.py start {{ITEM}}`. For a one-off item, read `studio/schedule/items/{{ITEM}}.json`: each of its `links` → `python3 engine/article.py <url> --slug {{SLUG}} --kind {{KIND}}` (the first is the story, the rest are leads), its `brief` into `news/inbox/{{SLUG}}/meta.json` "notes", each `artwork` id → `python3 engine/schedule.py art use <id> {{SLUG}}`. At the end `python3 engine/schedule.py finish {{ITEM}}` (or `--failed "why"`).
+
+Fix (kind `revise`, from RM Inbox → Studio → Fix): **{{SLUG}}** is an existing post — `studio/carousels/{{SLUG}}/carousel.json` (or `studio/posters/{{SLUG}}/` for a poster). The note is the editor's fix: apply exactly that (it outranks earlier choices, never the colour gate: a new colour goes to the colorist `approve`), touch nothing else, re-render with `python3 engine/carousel.py {{SLUG}}` (or `engine/poster.py render {{SLUG}}`; a cover fix re-renders the cover poster, then the carousel), and run the audit loop. Record the fix in the post's notes as an editor override.
+
+Rate (kind `rate`): run `.claude/commands/rate.md` for **{{SLUG}}** — the note starts with `published` or `not-published`, the rest is the editor's comment.
+
+Answer (kind `resume`): job **{{SLUG}}** (`studio/jobs/{{SLUG}}.json`) stopped with a question for the editor (`blocked`). Their answer: "{{NOTE}}". `python3 engine/jobs.py unblock {{SLUG}}`, then continue its command from its stage with that answer (work only from what is on this checkout).
+
+Live bar (RM Inbox shows who is working): at every stage run `python3 engine/jobs.py stage {{SLUG}} <stage> --agent <who is working now: storyteller, colorist, poster-artist, director, builder, critic, pacer, transitioner, or "engine"> --progress "<n/m when it applies, e.g. slide 3/7>" --next "<next step>"`; during a long step `python3 engine/jobs.py beat {{SLUG}} --agent <who> --progress "…"` every few minutes. Start the job first if it doesn't exist (`jobs.py start {{SLUG}} "<command>" --pipeline carousel`).
+
 Rules for this unattended run:
 - Never spend ElevenLabs or other paid media credits; a reel is built in visual mode only (no voice).
 - Never name or show the news source on screen (T36). No buy/sell calls.

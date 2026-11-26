@@ -1,0 +1,50 @@
+# The hourly scheduler for carousel-kind posts (editor 2026-11-26: "carousels: everything from the app"). At :45 IST every hour
+# it starts every due carousel / poster / premarket / postmarket run (studio/schedule: recurring.json + items from RM Inbox →
+# Newsroom → Schedule) and hands each to the build-now Action as a request — so they use the Claude account pool with
+# failover (engine/claude_run.sh) and show in RM Inbox's live bar. Reels and custom runs stay with /run-due (claude.ai RM scheduler).
+# No Claude here: a few seconds of Python when nothing is due.
+name: schedule
+on:
+  schedule:
+    - cron: '15 * * * *'            # :45 IST (GitHub may start it a few minutes late)
+  workflow_dispatch:
+concurrency:
+  group: schedule
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  due:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Queue what is due
+        id: q
+        run: |
+          python engine/schedule.py ingest
+          n=$(python engine/schedule.py github-queue | tee /dev/stderr | sed -n 's/^QUEUED //p')
+          echo "n=${n:-0}" >> "$GITHUB_OUTPUT"
+      - name: Commit, push, start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "rm-scheduler[bot]"
+          git config user.email "rm-scheduler-bot@users.noreply.github.com"
+          git add -A studio/schedule studio/artwork
+          if git diff --cached --quiet; then echo "nothing due"; exit 0; fi
+          git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && break
+            git pull -q --rebase "$url" main; sleep $((i*3))
+          done
+          # a push made with the workflow token starts no other workflow, so start build-now explicitly
+          if [ "${{ steps.q.outputs.n }}" != "0" ]; then gh workflow run build-now.yml --ref main -R "${{ github.repository }}"; fi
