@@ -49,7 +49,7 @@ jobs:
           NOTE: ${{ steps.req.outputs.note }}
           OUT: ${{ steps.req.outputs.out }}
         run: |
-          T="${OAUTH_SECRET:-$KEY_SECRET}"
+          T="$(printf '%s' "${OAUTH_SECRET:-$KEY_SECRET}" | tr -d '[:space:]')"   # a pasted secret often carries a space or newline
           if [ -z "$T" ]; then echo "::error::neither ANTHROPIC_API_KEY nor CLAUDE_CODE_OAUTH_TOKEN is set as an Actions repository secret"; exit 1; fi
           case "$T" in
             sk-ant-oat*) export CLAUDE_CODE_OAUTH_TOKEN="$T"; echo "auth: Claude plan token" ;;
@@ -71,7 +71,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python engine/market_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/market_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
       - name: Commit and push
         if: always()
         env:
