@@ -8,6 +8,8 @@ The editor's input:
 - Cover-art reference (optional): `studio/editor-assets/{{SLUG}}/cover-inspiration.*`. If it exists, it is inspiration for the cover's treatment (visual language, learn mode), never its subject: the cover's picture comes from the news the slides tell (COVER-PLAYBOOK §8, "the cover drives the story"), unless the note says "replicate".
 - Type: unless the note asks otherwise, follow the house rules (CAROUSEL.md font rotation). If the note asks for the same font as the previous post, record it as `editorOverrides.sameFont` with the editor's words.
 
+Pre- / post-market (kind `premarket` or `postmarket`, slug `<kind>-<YYYY-MM-DD>`, editor 2026-11-26: "choose from the bookmarked one and rendering can begin"): there is no news/inbox folder yet — first `python3 engine/schedule.py start <YYYY-MM-DD>-<kind>` (so the scheduled run that day skips), then follow `.claude/commands/<kind>.md` for that date end to end (it gathers the news and picks the stories); the editor's picked artwork is on the shelf with `slot: <kind>` and `art pick` finds it. End with `python3 engine/schedule.py finish <YYYY-MM-DD>-<kind>` (`--failed "why"` if it failed).
+
 Rules for this unattended run:
 - Never spend ElevenLabs or other paid media credits; a reel is built in visual mode only (no voice).
 - Never name or show the news source on screen (T36). No buy/sell calls.

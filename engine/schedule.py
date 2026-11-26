@@ -155,9 +155,9 @@ def add(kind, at, tz="Asia/Kolkata", slug=None, brief="", links=(), art=(), by="
     return item
 
 
-def recurring():
+def recurring(all_runs=False):
     p = SCH / "recurring.json"
-    return [r for r in (rj(p).get("runs", []) if p.exists() else []) if r.get("enabled", True)]
+    return [r for r in (rj(p).get("runs", []) if p.exists() else []) if all_runs or r.get("enabled", True)]
 
 
 def due(now):
@@ -187,7 +187,7 @@ def start(iid):
         it["slug"] = it["slug"] or f"{it['kind']}-{iid[:8]}"
         wj(p, it); print(it["slug"]); return
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", iid)
-    r = next((r for r in recurring() if m and r["id"] == m.group(2)), None)
+    r = next((r for r in recurring(all_runs=True) if m and r["id"] == m.group(2)), None)   # Build now works with the switch off
     if not r:
         sys.exit(f"no scheduled item or recurring run {iid}")
     slug = r.get("slug_pattern", "{id}-{date}").format(id=r["id"], date=m.group(1))

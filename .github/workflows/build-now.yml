@@ -33,7 +33,7 @@ jobs:
         id: req
         run: python engine/build_now.py prepare
       - name: Wait for the story link to be read (the news Action runs on the same commit)
-        if: steps.req.outputs.slug != ''
+        if: steps.req.outputs.slug != '' && steps.req.outputs.kind != 'premarket' && steps.req.outputs.kind != 'postmarket'
         env:
           GH_TOKEN: ${{ github.token }}
           SLUG: ${{ steps.req.outputs.slug }}
