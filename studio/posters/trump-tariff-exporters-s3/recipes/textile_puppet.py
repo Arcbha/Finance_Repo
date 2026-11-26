@@ -130,7 +130,7 @@ def build(p, ctx):
     a0, a1 = np.deg2rad(-200), np.deg2rad(40)                    # head at a0, tail at a1 (clockwise curl)
     f = np.clip((np.mod(ang - a0, 2 * np.pi)) / (a1 - a0 + 2 * np.pi * (a1 < a0)), 0, 1.2)
     on = np.mod(ang - a0, 2 * np.pi) <= (a1 - a0) % (2 * np.pi)
-    thick = R * (0.95 - 0.62 * f)
+    thick = R * (1.25 - 0.85 * f)
     body = on & (np.abs(rad - R) < thick / 2)
     ab = np.clip(0.5 - (np.abs(rad - R) - thick / 2) * s, 0, 1) * on
     across = np.clip((rad - R) / np.maximum(thick / 2, 1e-3), -1, 1)
@@ -148,7 +148,7 @@ def build(p, ctx):
     # swimmerets: short strokes on the inner side of the curl
     for q in np.linspace(0.12, 0.62, 6):
         ang_q = a0 + q * ((a1 - a0) % (2 * np.pi))
-        r_in = R - R * (0.95 - 0.62 * q) / 2
+        r_in = R - R * (1.25 - 0.85 * q) / 2
         for l_ in np.linspace(0, R * 0.32, 14):
             lx, ly = (r_in - l_) * np.cos(ang_q + l_ / R * 0.5), (r_in - l_) * np.sin(ang_q + l_ / R * 0.5)
             m = ((xr - lx) ** 2 + (yr - ly) ** 2 < 1.3 ** 2)
@@ -159,11 +159,13 @@ def build(p, ctx):
     head_a = np.clip(0.5 - (hd - R * 0.30) * s, 0, 1)
     over(np.clip(0.46 + 0.3 * (hd / (R * 0.3)), 0, 1).astype(np.float32), head_a)
     over(np.float32(0.95) * np.ones_like(X), (np.sqrt((xr - hx * 1.05) ** 2 + (yr - hy * 0.92 + 3) ** 2) < 3.2).astype(np.float32))
-    for k_, bend in ((1.0, 0.9), (0.8, 1.25)):
-        th = np.linspace(0, 1, 400)
-        ax_ = hx + (-np.cos(a0 + 0.3) * 0) + th * R * 2.1 * k_; ay_ = hy - np.sin(th * np.pi) * R * 0.5 * bend - th * R * 0.6
-        for x_, y_ in zip(ax_[::4], ay_[::4]):
-            m = ((xr - x_) ** 2 + (yr - y_) ** 2 < 1.4 ** 2)
+    # antennae: two long feelers trailing from the head, sweeping down and out under the curl
+    for k_ in (1.0, 0.82):
+        th = np.linspace(0, 1, 90)
+        ang_t = a0 - th * np.deg2rad(110 * k_)
+        rad_t = R * (1.15 + 0.9 * th * k_)
+        for x_, y_ in zip(rad_t * np.cos(ang_t), rad_t * np.sin(ang_t)):
+            m = ((xr - x_) ** 2 + (yr - y_) ** 2 < 1.3 ** 2)
             tone = np.where(m, 0.85, tone); A = np.where(m, 1.0, A)
     # ---- chemical drum: a cylinder with two rolling hoops, an elliptical lid and a bung
     dm = p["drum"]; dcx, dtop, dw, dh = dm["cx"], dm["top"], dm["w"], dm["h"]

@@ -30,13 +30,17 @@
   {
    "stage": "cover-v2",
    "at": "2026-11-26T15:59:32Z"
+  },
+  {
+   "stage": "cover-v3-start",
+   "at": "2026-11-26T16:05:22Z"
   }
  ],
  "command": "/carousel trump-tariff-exporters",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-v2",
- "updated": "2026-11-26T15:59:32Z",
+ "stage": "cover-v3-start",
+ "updated": "2026-11-26T16:05:22Z",
  "branch": "claude/affectionate-goldberg-hqw73p",
- "next": "wait s3 rebuild + s2/s4-s6 plain-English fixes, then carousel.py render, fix gates, PR+merge"
+ "next": "poster-artist rebuilding cover + s3 from scratch (code-built puppeteer, Dragon Ball ink look); then carousel.py render, gates, PR+merge"
 }

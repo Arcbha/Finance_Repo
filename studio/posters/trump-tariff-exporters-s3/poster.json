@@ -53,7 +53,8 @@
   "made-in-india-woven-label",
   "hero-figure-in-ink",
   "open-left-text-column",
-  "strings-from-off-frame"
+  "strings-from-off-frame",
+  "stage-light-dot-haze"
  ],
  "newMove": "goods-on-marionette-strings",
  "palette": {
@@ -111,9 +112,9 @@
     }
    },
    "shrimp": {
-    "cx": 610,
-    "cy": 478,
-    "r": 34,
+    "cx": 608,
+    "cy": 476,
+    "r": 24,
     "rot": -20
    },
    "drum": {
@@ -183,6 +184,25 @@
    "seed": 3
   },
   {
+   "recipe": "haze-screen",
+   "out": "haze.png",
+   "color": "#85599C",
+   "center": [
+    800,
+    430
+   ],
+   "radius": [
+    640,
+    760
+   ],
+   "peak": 0.26,
+   "floor": 0.05,
+   "angle": 15,
+   "pitch": 4.6,
+   "grain": 0.03,
+   "seed": 4
+  },
+  {
    "recipe": "paper-ground",
    "out": "paper.png",
    "paper": "#FBFAF7",
@@ -194,7 +214,7 @@
     "x": 900,
     "y": 60,
     "r": 1500,
-    "amp": 0.13
+    "amp": 0.1
    }
   }
  ],

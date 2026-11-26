@@ -466,6 +466,7 @@
   "recipes": [
    "textile-puppet",
    "map-screen",
+   "haze-screen",
    "paper-ground"
   ],
   "moves": [
@@ -477,7 +478,8 @@
    "made-in-india-woven-label",
    "hero-figure-in-ink",
    "open-left-text-column",
-   "strings-from-off-frame"
+   "strings-from-off-frame",
+   "stage-light-dot-haze"
   ],
   "newMove": "goods-on-marionette-strings",
   "palette": {
