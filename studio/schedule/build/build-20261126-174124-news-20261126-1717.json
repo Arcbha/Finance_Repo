@@ -3,7 +3,11 @@
   "kind": "carousel",
   "note": "POST-MARKET carousel (editor). A cancelled run left the colorist's color.json and a cover (studio/posters/news-20261126-1717-cover) for this same story: keep them if they pass, then write the slides and render. Frame it as today's close, not 'stocks to watch today'; every named stock at its 26 Nov 2026 closing price + day move, two sources each (meta.json notes). Render and audit.",
   "added": "2026-11-26T17:41:24+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
-  "started": "2026-11-26T17:42:31+05:30"
+  "started": "2026-11-26T17:42:31+05:30",
+  "verdict": "FAIL — 1 gate(s)",
+  "preview": "studio/carousels/news-20261126-1717/contact.jpg",
+  "summary": "news-20261126-1717 · carousel · audit FAIL (Type ladder) · 25% or 17%?",
+  "finished": "2026-11-26T17:48:01+05:30"
 }
