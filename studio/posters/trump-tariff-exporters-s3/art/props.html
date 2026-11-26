@@ -93,7 +93,7 @@ function solar(G) {                                    // a tilted solar panel (
   el('path', {d: 'M 0,0 L -70,22 M 0,0 L 64,10', stroke: g(0), 'stroke-width': 2}, G);
 }
 // placements: tie point (CSS px) and scale
-const GOODS = {towels: [585, 712, 1], shirt: [680, 452, 0.95], drum: [818, 360, 0.95], shrimp: [915, 425, 1.18], solar: [985, 640, 0.95]};
+const GOODS = {towels: [660, 742, 1], shirt: [680, 452, 0.95], drum: [818, 360, 0.95], shrimp: [915, 425, 1.18], solar: [985, 640, 0.95]};
 
 // a tube along a centre line: [[x, y, halfWidth], ...] → closed outline (round end caps)
 function tube(pts) {
@@ -230,7 +230,7 @@ window.ready = async () => {
   { const [x, y, s] = GOODS.solar; solar(at(B, x, y, s)); }
   const ends = HAND.map(([x, y], i) => { const m = i ? -1 : 1; return {outer: [x - m * 122 * SC, y + 23 * SC], inner: [x + m * 122 * SC, y + 23 * SC], near: [x, y + 103 * SC]}; });
   // where each good's string leaves it, toward India (CSS px)
-  const foot = {towels: [585, 820], shirt: [680, 620], drum: [818, 488], shrimp: [900, 556], solar: [990, 750]};
+  const foot = {towels: [660, 850], shirt: [680, 620], drum: [818, 488], shrimp: [900, 556], solar: [990, 750]};
   window.anchors = {india: ind.anchors, indiaBox: ind.box, bars: ends, goods: GOODS, foot, globe: GLOBE};
 };
 </script>

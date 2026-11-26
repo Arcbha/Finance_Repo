@@ -9,14 +9,18 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#FBFAF7}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#17141A}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.col{position:absolute;left:72px;top:146px;width:430px}
+.col{position:absolute;left:72px;top:146px;width:520px}
 .kick{font-weight:700;font-size:28px;line-height:1.1;color:#85599C}
-.h{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;font-size:96px;line-height:0.94;margin-top:16px}
+.h{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:860;font-size:88px;line-height:0.96;margin-top:12px;width:430px}
 .h .a{color:#2D6A9F}
-.hero{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:200px;line-height:0.86;color:#E2492D;margin-top:22px}
-.body{font-weight:500;font-size:44px;line-height:1.16;margin-top:14px}
-.small{font-weight:500;font-size:28px;line-height:1.3;color:#4A4550;margin-top:20px}
-.re{font-weight:700;font-size:44px;line-height:1.14;margin-top:28px;border-top:2px solid #85599C;padding-top:20px;width:400px}
+.hero{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:900;font-size:150px;line-height:0.86;color:#E2492D;margin-top:18px}
+.body{font-weight:500;font-size:44px;line-height:1.12;margin-top:10px;width:470px}
+.small{font-weight:500;font-size:28px;line-height:1.22;color:#4A4550;margin-top:12px;width:470px}
+.re{font-weight:700;font-size:28px;line-height:1.22;margin-top:10px;width:470px}
+.fol{margin-top:22px;border-top:2px solid #85599C;padding-top:16px;position:relative}
+.fh{font-weight:700;font-size:44px;line-height:1.1;width:470px}
+.fn{font-weight:800;font-size:44px;line-height:1.1;margin-top:6px;white-space:nowrap;display:inline-block}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/paper.png" alt="">
@@ -30,7 +34,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#FBFAF7}
     <div class="body" data-t="copy" data-cite="R-F14 (S15 + S16)">Welspun Living earns about 60% of its revenue in the US.</div>
     <div class="small" data-t="copy">Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident.</div>
     <div class="re" data-t="copy">Shrimp, chemicals and solar stand next in line.</div>
+    <div class="fol"><div class="fh" data-t="copy">Something big just hit the market?</div><div class="fn" id="fn" data-t="copy">Follow Rupee Mechanics</div></div>
   </div>
+  <svg id="arrow" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
 </div>
 <script>
 const NS = 'http://www.w3.org/2000/svg';
@@ -55,6 +61,14 @@ window.posterReady = async () => {
   }
   line(S, R.inner, I.up); el('circle', {cx: R.inner[0], cy: R.inner[1], r: 4.5, fill: '#2D6A9F'}, K);
   el('circle', {cx: I.up[0], cy: I.up[1], r: 6.5, fill: '#2D6A9F', stroke: '#3A2347', 'stroke-width': 2}, K);
+  // the follow arrow: a drawn stroke from the end of "Follow Rupee Mechanics", curling up toward the top-left (Instagram's Follow)
+  const r = document.getElementById('fn').getBoundingClientRect(), W = document.getElementById('arrow');
+  const x0 = r.right + 16, y0 = r.top + r.height * 0.6, x1 = x0 - 6, y1 = y0 - 160;
+  el('path', {d: `M ${x0},${y0} C ${x0 + 58},${y0 - 40} ${x1 + 76},${y1 + 66} ${x1},${y1}`, fill: 'none', stroke: '#2D6A9F', 'stroke-width': 6, 'stroke-linecap': 'round'}, W);
+  const a = Math.atan2(y1 - (y1 + 66), x1 - (x1 + 76));
+  const hd = (t) => [x1 + 26 * Math.cos(a + t), y1 + 26 * Math.sin(a + t)];
+  const [p1, p2] = [hd(Math.PI - 0.5), hd(Math.PI + 0.5)];
+  el('path', {d: `M ${p1[0]},${p1[1]} L ${x1},${y1} L ${p2[0]},${p2[1]}`, fill: 'none', stroke: '#2D6A9F', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, W);
   window.__colBottom = document.getElementById('col').getBoundingClientRect().bottom;
 };
 </script>

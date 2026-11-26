@@ -35,3 +35,6 @@ export-goods-dangle-as-marionettes: each good hangs on a drop from a control end
 
 ## Lessons
 - A white follow-on slide needs a lit-paper falloff, not just grain, to stay under the flat-share limit.
+
+## Follow call (house rule 2026-11-27, slide 3)
+- Follow line big-break-down: "Something big just hit the market?" + "Follow Rupee Mechanics" under the rehook (rehook now 28 px); a drawn blue arrow curls from the follow line up toward the top-left. Hero 150 px, heading 88 px to fit; towels moved right off the column. 46 words.
