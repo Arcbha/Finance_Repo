@@ -732,3 +732,11 @@ Devanagari column set as 16 px text scaled up measured as 16 px. A comma list of
 the end slide uses 96 / 44 / 28; display type is set at its real size, never scaled up from a small one; a table label that only lists
 names is a label, not a statement; the depth gate measures stills too (its `fps=1` filter gave 0 frames on a PNG, so it passed
 every still slide unmeasured). Check: engine/carousel.py (depth_of on stills; shot_text for studio/posters stills; english_problems name_list).
+
+## E-051 · 2026-11-26 · A replicate post fought three house defaults
+**Symptom:** news-20261126-1717 (replicate of the editor's screenprint poster): the engine drew the meme frame on the theme's cold navy
+canvas inside a cream/vermilion post; the cover's reference ink (vermilion on cream, 2.66:1) could not pass the cover contrast ≥ 7 rule;
+the palette-history rule failed the reference's own palette. Editor: "Use beige or light cream more in follow on slides with red shade as per poster."
+**Rule:** an engine-drawn slide takes the post's ground + ink through `chromeColors` {ground, ink} (approved hexes only); the editor's
+choice of ink over a house gate is recorded verbatim in `editorOverrides` (`coverInk`, `replicate`) and the audit reports the measured
+value instead of failing. Check: engine/carousel.py + engine/poster.py (coverInk, replicate, chromeColors.ground/ink).

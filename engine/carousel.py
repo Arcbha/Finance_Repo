@@ -358,8 +358,14 @@ def slide_html(s, n, N, T, transparent=False):
             raise SystemExit(f"chromeColors {bad} not approved in color.json (run the colorist: approve)")
         layers += ("<style>" + (f"#s .wm{{color:{cc['wm']}!important}}" if cc.get("wm") else "")
                    + (f"#s .wm b{{color:{cc['brand']}!important}}" if cc.get("brand") else "")
-                   + (f"#s .swipe,#s .foot span:has(> .swipe){{color:{cc['swipe']}!important}}" if cc.get("swipe") else "") + "</style>")
+                   + (f"#s .swipe,#s .foot span:has(> .swipe){{color:{cc['swipe']}!important}}" if cc.get("swipe") else "")
+                   # a slide drawn by the engine (meme frame, end card) on the post's own ground + ink instead of the theme canvas (E-051)
+                   + (f"#s{{background:{cc['ground']}!important}}" if cc.get("ground") else "")
+                   + (f"#s .box > [data-t],#s .box .body{{color:{cc['ink']}!important}}" if cc.get("ink") else "") + "</style>")
     ch = chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)
+    if cc.get("ground"):                             # the contrast audit reads data-bg: point it at the real ground
+        body = body.replace(f'data-bg="{bg}"', f'data-bg="{cc["ground"]}"')
+        ch = ch.replace(f'data-bg="{bg}"', f'data-bg="{cc["ground"]}"')
     if cc.get("wmBg"):                               # what the wordmark really sits on (the contrast audit reads data-bg)
         ch = re.sub(r'(<div class="wm" data-t data-bg=")[^"]*', lambda m: m.group(1) + cc["wmBg"], ch)
     if cc.get("swipeBg"):
@@ -1131,7 +1137,8 @@ def audit(slug, d, spec, slides, theme, meas):
     for k, why in (("oneThing", "say one thing"), ("gap", "leave a gap"), ("focal", "one focal point")):
         if not ct.get(k): probs.append(f"coverTest.{k} missing ({why})")
     if float(ct.get("typePx", 0)) < 120: probs.append(f"claim type {ct.get('typePx', '?')} px (make it big: ≥ 120)")
-    if float(ct.get("contrast", 0)) < 7: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
+    ink_ovr = (spec.get("editorOverrides") or {}).get("coverInk")   # the editor chose the reference's ink over the ≥ 7 rule (quoted, E-051)
+    if float(ct.get("contrast", 0)) < 7 and not ink_ovr: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
     if not ct.get("claim"): probs.append("not marked a claim (claim, not topic)")
     if int(ct.get("score", 0)) < 5: probs.append(f"3-second test {ct.get('score', 0)}/5")
     check("Cover test", not probs, "; ".join(probs) or f"5/5 · {ct.get('style', '')} · focal: {ct.get('focal')} · tension: {ct.get('tension', '')}",

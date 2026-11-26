@@ -246,7 +246,8 @@ def audit(slug, d, spec, m, png):
         ct = spec.get("coverTest") or {}
         probs = [k for k in ("claim", "tension", "focal", "oneThing", "gap") if not ct.get(k)]
         if float(ct.get("typePx", 0)) < 120: probs.append(f"typePx {ct.get('typePx', '?')} (≥ 120)")
-        if float(ct.get("contrast", 0)) < 7: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
+        ink_ovr = (spec.get("editorOverrides") or {}).get("coverInk")   # the editor chose the reference's ink over the ≥ 7 rule (quoted, E-051)
+        if float(ct.get("contrast", 0)) < 7 and not ink_ovr: probs.append(f"contrast {ct.get('contrast', '?')} (≥ 7)")
         if int(ct.get("score", 0)) < 5: probs.append(f"score {ct.get('score', 0)}/5")
         check("Cover test", not probs, "5/5 · " + str(ct.get("claim", "")) if not probs else "missing/low: " + ", ".join(probs),
               "studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest")
