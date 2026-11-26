@@ -46,13 +46,17 @@ Same factories, same goods. Eight points of tax now hang on one signature.
 
 ## Structure
 (8 slides: cover · lock-in · body 1 ×2 · body 2 ×2 · receipt + CTA · Follow solo — rulebook §8, editor 2026-11-25)
-HOOK: The US just priced India's exports twice: 25%, or 17%.
+HOOK: 25% or 17%?
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (contrast): Everyone reads this as a tariff hike. Look closer: it is a price list, and India gets to pick the line. (F2, F3)
+LOCK-IN (contrast): India pays 7 points more than its rivals.
 BODY 1 — insight: Without a deal, India becomes one of the most-taxed factories in Asia. Today Indian goods pay a 10% extra US tariff (F4); the proposal lifts that to up to 25% (F2), while Bangladesh, Indonesia, Malaysia and Thailand face 18% (F5). That is 7 points worse than the rivals who sell the same shirts and chemicals (F6).
-REHOOK 1: But sign one deal, and the same goods flip from the worst seat to the best one.
+REHOOK 1: The US priced India's exports twice. Here is how the exposed stocks closed.
 BODY 2 — insight: The 17% is written into the proposal itself, so the US has put the reward on paper (F3). At 17%, India pays 1 point less than those four rivals and 3 less than Vietnam even with its own deal (F5, F6). Rubio called the deal "very, very close" in October (F10); nothing takes effect before the 25 Jan 2027 hearing (F7).
 CLOSING: Same factories, same goods. Eight points of tax now hang on one signature.
 CTA: Save this and check back after the 25 January hearing; send it to the friend who holds export stocks.
 
 Slide map: 1 cover = HOOK · 2 = LOCK-IN · 3 = Body 1 insight (no-deal 25% vs rivals 18%) · 4 = Body 1 proof (10% today → 25%; ends on REHOOK 1) · 5 = Body 2 insight (17% written in) · 6 = Body 2 proof (17 vs 18 vs 20 table; Rubio quote; 25 Jan date) · 7 = receipt (two-row table: no deal 25% / deal 17% vs rivals 18%) + CLOSING + CTA · 8 = Follow Rupee Mechanics (studio/follow/lines.json).
+
+## F12 - closing prices, Thu 26 Nov 2026 (NSE), two sources each
+SRF 2,516.4 (+0.02%) | Navin Fluorine 10,270 (+3.15%) | PI Industries 1,591.2 (+0.96%) | Welspun Living 280.35 (+1.37%) | KEI 3,646 (-0.16%) | Cummins India 4,100.9 (+0.83%) | Thermax 2,675.8 (+0.47%) | Cipla 1,450 (+1.17%).
+Sources: Yahoo Finance .NS chart API + Screener.in (both match within 0.1%); prev closes (25 Nov) from Yahoo. NSE site blocks cloud fetches (403). Names from one brokerage's watchlist, no calls.

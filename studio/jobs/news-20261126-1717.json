@@ -6,12 +6,17 @@
    "stage": "start",
    "at": "2026-11-26T12:13:54Z",
    "note": "/carousel news-20261126-1717"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-26T12:16:59Z"
   }
  ],
  "command": "/carousel news-20261126-1717",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-11-26T12:13:54Z",
- "branch": "main"
+ "stage": "render",
+ "updated": "2026-11-26T12:16:59Z",
+ "branch": "main",
+ "next": "type ladder gate open"
 }
