@@ -115,7 +115,18 @@ def finish(rid, code):
                "Secrets and variables → Actions → Secrets tab → Repository secrets (not the Codespaces page, not the Variables tab, "
                "not an Environment). Then tap Top 5 now again.")
     elif not out.exists():
-        err = f"Claude finished (exit {code}) without writing the brief. Open the market-now run in GitHub Actions for the log, then tap again."
+        said = ""
+        log = os.environ.get("CLAUDE_LOG")
+        if log and Path(log).exists():
+            said = " ".join(Path(log).read_text(errors="ignore").split())[-300:]
+        if "invalid api key" in said.lower() or "authentication" in said.lower():
+            err = (f"Claude couldn't sign in: “{said}”. The secret's value is wrong — paste it again (the whole sk-ant-… text, "
+                   "nothing else) in Finance_Repo → Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY → Update.")
+        elif "credit" in said.lower() or "billing" in said.lower() or "budget" in said.lower():
+            err = f"Claude stopped: “{said}”. Check the API account's credits (console.anthropic.com → Billing), then tap again."
+        else:
+            err = (f"Claude finished without writing the brief" + (f": “{said}”" if said else "") + ". Tap again; if it repeats, "
+                   "open the market-now run in GitHub → Actions.")
     else:
         try:
             b = json.loads(out.read_text())
