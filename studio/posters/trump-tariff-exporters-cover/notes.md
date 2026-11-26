@@ -40,9 +40,13 @@ code-drawn-puppeteer-hands: hands, controls and props drawn as grey tone maps an
 ## Open doubts
 - Face is a posterised photo under ink, not a hand-drawn line illustration; it reads as Trump at phone size but is blotchier than the reference.
 - Label stack marked data-t="object" (like the reference's tag furniture), so the cover budget counts title + Devanagari column only.
-- The audit's word regex splits Devanagari at vowel signs ('डोर ट्रम्प के हाथ' counts as 8 words): engine fix for the caller.
+- The audit's word regex splits Devanagari at vowel signs (the column counts as 7 words): engine fix for the caller.
 
 ## Lessons
 - Draw props as greyscale tone maps and ink them with the figure's recipe: drawn and photographed parts then share one illustration language.
 - Shape photo tone at a coarse scale (≈0.25) and take lines from full detail: clean shadow planes plus drawn creases, no skin blotches.
 - Avoid canvas font strings with font-stretch (PK.capTop breaks on a wdth axis); measure caps without the stretch value.
+
+## Fix (coordinator, after v4)
+- Column 'डोर ट्रम्प के हाथ' → 'निर्यात की डोर' (the strings of exports): the ट्र rakar caret is correct Mukta shaping but, stacked one word a line, it floated into the next line and read as a stray mark. The new wording has no below-base conjunct.
+- Label stack moved up to y 540 and tightened; it now ends ≥ 24 px above the left arm.
