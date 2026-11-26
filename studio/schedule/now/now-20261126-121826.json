@@ -2,6 +2,10 @@
   "mode": "brief",
   "note": "live test with ANTHROPIC_API_KEY",
   "added": "2026-11-26T12:18:26+05:30",
-  "status": "pending",
-  "by": "claude-code-test"
+  "status": "failed",
+  "by": "claude-code-test",
+  "started": "2026-11-26T12:19:41+05:30",
+  "result": "news/morning/2026-11-26/brief-1219.json",
+  "finished": "2026-11-26T12:20:19+05:30",
+  "error": "Claude finished (exit success) without writing the brief. Open the market-now run in GitHub Actions for the log, then tap again."
 }
