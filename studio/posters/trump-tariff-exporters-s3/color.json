@@ -1,0 +1,58 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "policy threat: up to 25% US tariff (17% with a deal) - pending, not yet a fall",
+  "news": "trade policy / regulation: sober, printed, poster-like",
+  "brand": "no single brand; exporters as a group",
+  "sector": "textiles, seafood, chemicals, solar, engineering: dyes, ink, denim, print",
+  "moment": "editor brief: hero-cover poster genre, single-ink halftone on cream",
+  "hook_word": "tariff heat: red-orange ink burns"
+ },
+ "theme": "paper",
+ "primary": "#E2492D",
+ "ink_primary": "#E2492D",
+ "accent": "#2D6A9F",
+ "secondary": "#85599C",
+ "counter": "#2D6A9F",
+ "pos": "#1F7A5C",
+ "neg": "#D13A20",
+ "ground": [
+  "#FBFAF7",
+  "#FFFFFF"
+ ],
+ "ground_cover": "#F1E6CC",
+ "ground_follow": "#FBFAF7",
+ "ground_white": "#FFFFFF",
+ "type": "#17141A",
+ "type_secondary": "#4A4550",
+ "halftone": {
+  "shadow": "#4A160E",
+  "mid": "#E2492D",
+  "highlight": "#F1E6CC",
+  "note": "single-ink duotone: figure + title + emblem all in primary; shadows go to the dark shade"
+ },
+ "plate": {
+  "light": "#FBFAF7",
+  "light_edge": "#E4DCC8",
+  "dark": "#17141A",
+  "on_dark_text": "#FBFAF7"
+ },
+ "rules": "accent word = blue on white (5.7:1); primary red-orange only for cover art/title and big display (4.0:1 on white, large text only); violet = secondary labels/chips/rules (5.4:1); pos/neg tiers use pos/neg.",
+ "approved": [
+  "#E2492D",
+  "#2D6A9F",
+  "#85599C",
+  "#1F7A5C",
+  "#D13A20",
+  "#F1E6CC",
+  "#FBFAF7",
+  "#FFFFFF",
+  "#17141A",
+  "#4A4550",
+  "#4A160E",
+  "#E4DCC8"
+ ],
+ "grade_vf": "eq=contrast=1.03:saturation=1.02,colorbalance=rs=0.01:bs=0.01:rh=0.01:bh=-0.01,noise=alls=4:allf=t",
+ "why": "Editor's Dragon Ball trio: Goku red-orange = tariff heat (primary ink), Vegeta denim blue = accent (cool counter to the heat, best contrast on white), Trunks dusty violet = secondary.",
+ "note": "slide 3: light follow-on ground, same ink art language"
+}

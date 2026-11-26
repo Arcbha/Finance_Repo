@@ -44,3 +44,12 @@ BODY 3 — insight: Two analysts, two reads: a pressure tactic vs real volatilit
 CLOSING: One signature decides how hot it gets.
 CTA: Save this and check back after the 25 January hearing.
 Beat chain: cover: heat → BUT a deal makes it an edge (2) → THEREFORE who is closest to the fire? textiles (3) → BUT they're not alone (4) → THEREFORE do experts worry? split; market shrugged (5) → BUT January decides (6). No "and then".
+
+## Slides (copy; every figure cited)
+1 · cover (signature, HOOK) — poster-artist: trump-tariff-exporters-cover.
+2 · LOCK-IN (data) — kicker "Proposed US tariff · 25 Nov" · heading "A deal turns the threat into an *edge*." · board: No deal 25% · With a deal 17% (R-F2, R-F3) · rivals with a deal: Bangladesh, Cambodia, Thailand 18% · China, Vietnam 20% (R-F5) · last line "So who stands closest to the heat?"
+3 · BODY 1 (wild: cover-art continuation) — kicker "Textiles" · heading "Towels and shirts feel it *first*." · "Welspun Living earns about 60% of its revenue in the US." (R-F14) · "Also on the list: Gokaldas Exports, Pearl Global, Indo Count, Trident." (A1) · REHOOK "Textiles are not alone in the line."
+4 · BODY 2 (proof: the heat list) — kicker "Who else is on the list" · heading "The heat spreads to *shrimp* and solar." · Seafood: Apex Frozen Foods, Avanti Feeds, Waterbase · Chemicals: SRF, Navin Fluorine, PI Industries · Solar: Waaree Energies, Premier Energies · Engineering: Cummins India, Thermax (A1) · Spared: IT services and medicines (A2, R-F8) · REHOOK "So are the experts worried?"
+5 · BODY 3 (proof: two reads) — kicker "Two analysts, two reads" · heading "One sees a *bluff*, one sees bruises." · Geojit's V K Vijayakumar: "more a tactic to apply pressure on India" (A3) · Ventura's Vinit Bolinjkar: near-term volatility, pressure on earnings (A4) · "On 26 Nov, Welspun Living closed up 1.4%; Nifty Chemicals rose 0.9%." (R-F12, R-F17)
+6 · receipt (CLOSING + CTA) — heading "One signature decides how *hot* it gets." · No deal 25% · With a deal 17% · Comments due 5 Jan 2027 · Hearing from 25 Jan 2027 (R-F7) · On the list: textiles, seafood, chemicals, solar, engineering · Spared: IT services, medicines · CTA "Save this and check back after the 25 January hearing."
+7 · follow (end) — line id big-break-down: "Something big just hit the market?" / "Follow Rupee Mechanics. We break it down in a few slides."
