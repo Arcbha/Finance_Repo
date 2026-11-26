@@ -10,7 +10,11 @@
    "b": 600,
    "cite": "Kelley Drye + Wiley + CM Trade Law (notes.md F2, F3)",
    "bleed": false,
-   "hero": true
+   "hero": true,
+   "fams": [
+    "Anton"
+   ],
+   "squeeze": 0.691
   },
   {
    "role": "copy",
@@ -22,7 +26,11 @@
    "b": 1245,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Mukta"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
@@ -34,7 +42,11 @@
    "b": 1023,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Mukta"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
@@ -46,7 +58,11 @@
    "b": 1054,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
@@ -58,7 +74,11 @@
    "b": 1143,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Mukta"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
@@ -70,7 +90,11 @@
    "b": 1174,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
   },
   {
    "role": "credit",
@@ -82,7 +106,11 @@
    "b": 1249,
    "cite": "",
    "bleed": false,
-   "hero": false
+   "hero": false,
+   "fams": [
+    "Instrument Serif"
+   ],
+   "squeeze": 0
   }
  ],
  "failedFonts": []
