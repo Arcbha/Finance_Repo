@@ -1,0 +1,121 @@
+{
+ "date": "2026-11-27",
+ "edition": "evening",
+ "status": "menu",
+ "made": "2026-11-27T19:30:00+05:30",
+ "decide_by": "2026-11-27T19:30:00+05:30",
+ "excluded": [
+  {
+   "subject": "Nifty's best month, Brent $95, rupee 92.4, 10-yr 7.21%, RBI Dec 4 hike, gold slide",
+   "why": "pre-market slides 1-6"
+  },
+  {
+   "subject": "Sensex -989, rupee/oil/Fed drag, Waaree Renewable +20%, Manappuram/Muthoot on gold",
+   "why": "post-market slides 1-6"
+  },
+  {
+   "subject": "Rupee and bond yields as such",
+   "why": "covered in both roundups; the liquidity candidate is the money-market plumbing, a different angle"
+  }
+ ],
+ "top": "c1",
+ "candidates": [
+  {
+   "id": "c1",
+   "lens": "macro",
+   "subject": "Banking-system liquidity and the RBI's CRR U-turn",
+   "title": "India's banking cash just ran dry",
+   "why_today": "On Friday the RBI rolled back its 99% daily CRR rule from 1 December as system liquidity slid into deficit.",
+   "angle": "The roundups said 'RBI hikes on Dec 4'; this explains the other lever: about ₹11 trillion of surplus drained in ten weeks, and why short-term borrowing costs for NBFCs jump before any rate hike.",
+   "not_a_repeat": "Pre-market covered the 25 bp hike and the 10-yr yield; post-market covered rupee and oil. Neither mentioned liquidity, CRR, call rates or NBFC paper.",
+   "figures": [
+    "Liquidity: surplus of nearly ₹11 trillion on 13 Sep to a deficit of ₹47,641 crore on 26 Nov",
+    "3-month NBFC commercial paper yield up 80-83 bp to 8.03-8.05% (1 Oct-25 Nov)",
+    "AAA PSU/NBFC bond spreads 120-125 bp vs a normal 60-70 bp"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/rbi-reverses-daily-crr-rule-as-bank-liquidity-tightens-11795780978865.html"
+    },
+    {
+     "outlet": "RBI (primary: press release / liquidity data)",
+     "url": "https://www.rbi.org.in/"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "lens": "stock",
+   "subject": "APL Apollo Tubes and Tata Steel: the deal SEBI is now examining",
+   "title": "Tata Steel's ₹32,000 crore deal faces SEBI",
+   "why_today": "SEBI's chairman said on Friday the regulator is looking into the deal; APL Apollo is down about 30% since Sunday's announcement.",
+   "angle": "How a two-part structure (assets bought by APL Apollo, stake bought by Tata Steel) avoided the related-party vote, and what minority holders can and cannot do.",
+   "not_a_repeat": "Appeared only as a lead in post-market, never as a slide; this is the full mechanism, not a price move.",
+   "figures": [
+    "APL Apollo buys two businesses from Tata Steel for ₹28,000 crore, largely debt-funded",
+    "Tata Steel pays ₹15,510 crore for a 26.38% promoter stake; with a 26% open offer, outlay up to ₹32,266 crore",
+    "APL Apollo down just over 30% since the announcement (confirm close on NSE; post-market used 1,509.50 on 27 Nov, the menu's 21,481 is unverified)"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/news/sebi-to-look-into-tata-steel-apollo-apl-deal-over-minority-shareholder-concerns-11795765448786.html"
+    },
+    {
+     "outlet": "BSE/NSE exchange filings of both companies (primary)",
+     "url": "https://www.bseindia.com/corporates/ann.html"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "lens": "sector",
+   "subject": "Indian banks: Nifty Bank's 18% month",
+   "title": "Banks just had their best month in years",
+   "why_today": "All 14 Nifty Bank constituents rose in November; the index hit a record 65,193 on 23 Nov.",
+   "angle": "Why a rate hike helps banks (68% of floating loans sit on EBLR) while the tight liquidity in c1 raises their funding cost; and the PSU-vs-private valuation gap (1.2x vs 2.2x book).",
+   "not_a_repeat": "Roundups touched the Nifty's month and rates but never banks as a sector.",
+   "figures": [
+    "Nifty Bank +17.71% (9,560 points) in the month to 26 Nov vs Nifty 50 +14.3%",
+    "System credit growth 18-20% in Q2FY27 vs about 10-11% a year earlier",
+    "PSU banks about 1.2x price-to-book vs private banks about 2.2x"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/banking-stocks-hit-the-accelerator-nifty-bank-index-up-18-in-1-month-hdfc-bank-sbi-icici-bank-9-best-stocks-to-buy-11795758901361.html"
+    },
+    {
+     "outlet": "NSE India index data (primary)",
+     "url": "https://www.nseindia.com/"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "lens": "macro",
+   "subject": "The AI-trade unwind: South Korea's Kospi down 48%",
+   "title": "Korea's AI boom lost half its value",
+   "why_today": "Reported tonight: Kospi is 48% below its 9,385 record, and Korea's national pension fund lost 202 trillion won of assets in a quarter.",
+   "angle": "What a debt-funded chip boom unwinding looks like in a country that bet on it, and which channels (FII flows, IT and chip demand) reach an Indian portfolio.",
+   "not_a_repeat": "Roundups covered US/Fed fear and oil, not the Asian AI unwind.",
+   "figures": [
+    "Kospi 48% below its record high of 9,385",
+    "National Pension Service assets down 202 trillion won (about 11%) in the quarter to September: 1,866 to 1,664 trillion won",
+    "Goldman cut its 12-month Kospi target to 9,000 from 12,000"
+   ],
+   "sources": [
+    {
+     "outlet": "Mint (citing Bloomberg)",
+     "url": "https://www.livemint.com/market/stock-market-news/south-koreas-kospi-crashes-48-from-record-high-how-the-ai-trade-unwind-is-hitting-investors-and-pension-funds-11795784179412.html"
+    },
+    {
+     "outlet": "Korea Exchange / NPS statement (primary)",
+     "url": "https://global.krx.co.kr/"
+    }
+   ]
+  }
+ ],
+ "notes": "Figures from Mint reads on 2026-11-27; the primary second source must be confirmed at build time. Gold/RBI repatriation and IT stocks left out: gold is excluded by the pre-market, IT coverage was thin."
+}
