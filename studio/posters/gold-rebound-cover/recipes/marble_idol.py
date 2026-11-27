@@ -205,7 +205,7 @@ def build(p, ctx):
     wk = (smooth((t - 0.7) / 0.4) * 0.35)[..., None]
     col = col * (1 - wk) + warm * wk
     col += (Sg * 0.18)[..., None] * warm
-    rk = np.clip(Rg * 1.25, 0, 0.85)[..., None]
+    rk = np.clip(Rg * 1.7, 0, 0.85)[..., None]
     col = col * (1 - rk) + cool * rk
     rgba = np.dstack([np.clip(col, 0, 255), M * 255]).astype(np.uint8)
     im = Image.fromarray(rgba, "RGBA").resize((ctx.W, ctx.H), Image.LANCZOS)

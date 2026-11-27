@@ -11,13 +11,13 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#4A2A1A}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#F3EAD8}
 #art{position:absolute;left:0;top:0;width:1080px;height:1350px}
 #trim{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
-.col{position:absolute;left:72px;top:176px;width:540px}
+.col{position:absolute;left:72px;top:164px;width:540px}
 .kick{font-weight:700;font-size:28px;line-height:1.2;color:#B9AE9A}
 .h{font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:800;font-size:96px;line-height:102px;letter-spacing:0;margin-top:28px;color:#F3EAD8}
 .body{font-weight:500;font-size:44px;line-height:1.12;margin-top:32px;width:530px}
 .re{font-weight:700;font-size:44px;line-height:1.12;margin-top:28px;width:530px;color:#E0C068}
 /* the follow nudge: a black-lacquer jeweller's swing tag, gold-foil print, tied by a gold thread to the cover's chain */
-.tag{position:absolute;left:96px;top:1046px;width:440px;padding:22px 0 0 34px}
+.tag{position:absolute;left:96px;top:1072px;width:440px;padding:18px 0 0 34px}
 .tag .fl{font-weight:700;font-size:28px;line-height:34px;color:#E0C068}
 .tag .ln{font-weight:500;font-size:28px;line-height:34px;color:#E0C068;margin-top:4px}
 </style></head>
@@ -228,7 +228,7 @@ function fineChain(c, x, yEnd) {
 
 function swingTag(c, r) {
   // black-lacquer swing tag, chamfered right end with a gold eyelet; a thin foil rule inset; thread to the plinth chain
-  const x0 = r.left, y0 = r.top, x1 = r.right, y1 = y0 + 150, ch = 34, my = (y0 + y1) / 2;
+  const x0 = r.left, y0 = r.top, x1 = r.right, y1 = y0 + 128, ch = 30, my = (y0 + y1) / 2;
   const body = (i) => { c.beginPath(); c.moveTo(x0 + i + 4, y0 + i); c.lineTo(x1 - ch - i * 0.6, y0 + i); c.lineTo(x1 - i, my - 18); c.lineTo(x1 - i, my + 18); c.lineTo(x1 - ch - i * 0.6, y1 - i); c.lineTo(x0 + i + 4, y1 - i); c.quadraticCurveTo(x0 + i, y1 - i, x0 + i, y1 - i - 4); c.lineTo(x0 + i, y0 + i + 4); c.quadraticCurveTo(x0 + i, y0 + i, x0 + i + 4, y0 + i); c.closePath(); };
   c.save(); c.shadowColor = DEEP; c.shadowBlur = 26; c.shadowOffsetY = 10; body(0); c.fillStyle = M[3]; c.fill(); c.restore();
   body(0); c.fillStyle = vgrad(c, y0, y1, [[0, M[3]], [1, DEEP]]); c.fill();

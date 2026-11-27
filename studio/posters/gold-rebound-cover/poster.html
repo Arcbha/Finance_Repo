@@ -3,11 +3,47 @@
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
+/* colour tokens: color.json (colorist) — ground #0A0807 · type #F3EAD8 · type_secondary #B9AE9A · gold ramp #FFF1C2 / #F2D27A / #D4A12E
+   (the top line, "gilded") · tension word #7C8CFF (counter) */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.kick{position:absolute;left:74px;font-family:'Inter',sans-serif;font-weight:600;font-size:30px;line-height:1;color:#B9AE9A;white-space:nowrap}
+.kick b{color:#E0C068;font-weight:600}
+.h{position:absolute;left:72px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:#F3EAD8}
+.gild{background:linear-gradient(180deg,#FFF1C2 0%,#F2D27A 55%,#D4A12E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+.bill{color:#7C8CFF}
+#claim{position:absolute;left:0;top:0;width:1080px;height:1350px}
 </style></head>
-<body><div class="stage"><img class="layer" src="build/art.png" alt=""></div>
-<script>window.posterReady = async () => { await PK.fonts(); };</script>
+<body><div class="stage">
+  <img class="layer" src="build/art.png" alt="">
+  <div class="kick" id="k" data-t="copy" data-cite="G1: spot gold +1.6% on Fri 27 Nov — news/inbox/gold-rebound/article.md (para 1) + article-et.md (09:01:51 IST); studio/carousels/gold-rebound/notes.md">27 November · <b>Gold</b></div>
+  <div id="claim" data-t="headline" data-hero>
+    <div class="h" id="l1"><span class="gild">Gold’s holiday</span></div>
+    <div class="h" id="l2"><span class="gild">bounce</span></div>
+    <div class="h" id="l3">comes with a</div>
+    <div class="h" id="l4">Fed <span class="bill">bill.</span></div>
+  </div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const px = PK.fitWidth('#l1', 560);
+  for (const s of ['#l2', '#l4']) document.querySelector(s).style.fontSize = px + 'px';
+  document.querySelector('#l3').style.fontSize = Math.round(px * 0.56) + 'px';
+  const cap = PK.capHeight('#l1');
+  const k = document.getElementById('k'); k.style.top = '134px';
+  const y1 = 192, y2 = y1 + cap + Math.round(cap * 0.16);
+  PK.capTop('#l1', y1); PK.capTop('#l2', y2);
+  // bottom pair: last baseline sits on 1250 (footer starts at 1258)
+  const y4 = 1250 - cap, cap3 = PK.capHeight('#l3');
+  PK.capTop('#l4', y4); PK.capTop('#l3', y4 - Math.round(cap * 0.16) - cap3);
+  // the headline box hugs the four lines (top bar and footer stay clear)
+  const c = document.getElementById('claim');
+  c.style.top = (y1 - 8) + 'px'; c.style.height = (1258 - y1) + 'px';
+  for (const s of ['#l1', '#l2', '#l3', '#l4']) { const e = document.querySelector(s); e.style.top = (parseFloat(e.style.top) - (y1 - 8)) + 'px'; }
+  window.__t = {px, cap};
+};
+</script>
 </body></html>
