@@ -816,7 +816,9 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
      warns when a year has no list.
   7. RM Inbox: pre/post hints said 7:45 / 5:45 (real: 7:00 / 3:20), "last run" repeated on each refresh, and a deep dive's Build now
      overwrote the day's first deep dive.
-  8. The midday menu and midday build of 27 Nov never queued (`schedule.py missed`): GitHub dropped the crons, and no "RM kick"
-     scheduled task is visible to this account — the second clock (E-057) is not in place.
+  8. The midday menu and midday build of 27 Nov never queued (`schedule.py missed`): GitHub fired schedule.yml 2 times in ~25
+     slots, build-now's half-hourly cron 3 times in ~40, usage.yml never — and neither the "RM scheduler" (trig_01Q5hgg…, not
+     found) nor any "RM kick" task existed on the editor's account, so Monday 30 Nov would have posted nothing. Fixed: three RM
+     kick scheduled tasks (ids in studio/schedule/scheduler.json; fired once as a test) + GitHub timers moved off :00/:30.
 - Rule: every scheduler/failover change is tested by simulation (`schedule.py due|missed --now`, `accounts.py is_limit` on sample
   logs, the RM Inbox mocked-API test) before it ships.

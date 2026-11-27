@@ -6,10 +6,12 @@
 name: schedule
 on:
   schedule:
-    - cron: '15 * * * *'            # :45 IST (GitHub may start it a few minutes late)
-    - cron: '30 1 * * 1-5'          # 07:00 IST Mon–Fri — the pre-market carousel (editor 2026-11-27)
-    - cron: '50 9 * * 1-5'          # 15:20 IST Mon–Fri — the post-market carousel (editor 2026-11-27)
-    - cron: '0 5,6,13,14 * * 1-5'   # 10:30 / 11:30 / 18:30 / 19:30 IST — deep-dive menus and builds (studio/schedule/DEEPDIVE.md)
+    # Off the :00/:30 minutes, where GitHub drops most scheduled events (27 Nov: 2 of ~25 fired, E-057/E-059). Each timer
+    # fires a few minutes AFTER its run's start time, because schedule.py only queues a run once its time has come.
+    - cron: '17 * * * *'            # :47 IST hourly catch-up
+    - cron: '33 1 * * 1-5'          # 07:03 IST Mon–Fri — the pre-market carousel (run at 07:00)
+    - cron: '53 9 * * 1-5'          # 15:23 IST Mon–Fri — the post-market carousel (run at 15:20)
+    - cron: '3 5,6,13,14 * * 1-5'   # 10:33 / 11:33 / 18:33 / 19:33 IST — deep-dive menus and builds (studio/schedule/DEEPDIVE.md)
   workflow_dispatch:
 concurrency:
   group: schedule
