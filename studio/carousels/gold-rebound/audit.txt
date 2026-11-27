@@ -1,5 +1,5 @@
 PASS
-carousel gold-rebound · 9 slides · theme noir · 2026-11-27 08:15 UTC
+carousel gold-rebound · 9 slides · theme noir · 2026-11-27 08:16 UTC
 ✓ Slide count · 9 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last
@@ -17,10 +17,10 @@ carousel gold-rebound · 9 slides · theme noir · 2026-11-27 08:15 UTC
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · editor-statue-more-gold → hallmark-bar-ledger → held-breath-hourglass-swing-tag → assay-tile-shelf → gilt-icon-seesaw → tablet-sketch-three-dials → idol-after-hours → bullion-dealer-slip → struck-bullion-coin · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · gilt-icon-seesaw (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 9 palettes, new vs 44 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Palette rotation · 9 palettes, new vs 36 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Big Shoulders Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 2.8/51% · 2: 2.3/18% · 3: 3.6/53% · 4: 2.9/30% · 5: 3.4/24% · 6: 2.2/26% · 7: 2.5/39% · 8: 2.2/36% · 9: 3.2/28% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 2.8/51% · 2: 2.3/18% · 3: 3.6/51% · 4: 2.9/30% · 5: 3.4/24% · 6: 2.2/26% · 7: 2.5/39% · 8: 2.2/36% · 9: 3.2/28% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Shareable · every video slide has audio · 8 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)

@@ -227,8 +227,8 @@ function fineChain(c, x, yEnd) {
 }
 
 function swingTag(c, r) {
-  // black-lacquer swing tag, chamfered right end with a gold eyelet; a thin foil rule inset; thread to the plinth chain
-  const x0 = r.left, y0 = r.top, x1 = r.right, y1 = y0 + 142, ch = 32, my = (y0 + y1) / 2;
+  // polished gold swing tag, chamfered right end with a gold eyelet; a thin foil rule inset; thread to the plinth chain
+  const x0 = r.left, y0 = r.top, x1 = r.right, y1 = y0 + 160, ch = 32, my = (y0 + y1) / 2;
   const body = (i) => { c.beginPath(); c.moveTo(x0 + i + 4, y0 + i); c.lineTo(x1 - ch - i * 0.6, y0 + i); c.lineTo(x1 - i, my - 18); c.lineTo(x1 - i, my + 18); c.lineTo(x1 - ch - i * 0.6, y1 - i); c.lineTo(x0 + i + 4, y1 - i); c.quadraticCurveTo(x0 + i, y1 - i, x0 + i, y1 - i - 4); c.lineTo(x0 + i, y0 + i + 4); c.quadraticCurveTo(x0 + i, y0 + i, x0 + i + 4, y0 + i); c.closePath(); };
   c.save(); c.shadowColor = DEEP; c.shadowBlur = 26; c.shadowOffsetY = 10; body(0); c.fillStyle = G[2]; c.fill(); c.restore();
   body(0); c.fillStyle = vgrad(c, y0, y1, [[0, G[4]], [0.18, G[3]], [1, G[3]]]); c.fill();

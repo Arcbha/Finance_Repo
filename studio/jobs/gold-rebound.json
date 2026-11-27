@@ -58,18 +58,21 @@
   {
    "stage": "desk",
    "at": "2026-11-27T08:15:41Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T08:16:46Z"
   }
  ],
  "command": "/carousel gold-rebound",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "updated": "2026-11-27T08:15:41Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T08:16:46Z",
  "branch": "claude/hopeful-einstein-cjwm9o",
  "where": "chat",
  "agent": "desk-editor",
  "progress": "final",
- "next": "colorist slide-4 pair → carousel.py → desk-editor final → report + merge",
  "heartbeat": "2026-11-27T08:12:04Z",
  "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
 }
