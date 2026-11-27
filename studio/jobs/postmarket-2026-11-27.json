@@ -14,13 +14,17 @@
   {
    "stage": "done",
    "at": "2026-11-27T11:06:48Z"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-11-27T11:10:18Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
- "status": "done",
+ "status": "open",
  "stage": "done",
- "updated": "2026-11-27T11:06:48Z",
+ "updated": "2026-11-27T11:10:18Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
