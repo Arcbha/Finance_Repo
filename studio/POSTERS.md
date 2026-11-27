@@ -70,6 +70,7 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 4. `python3 engine/poster.py curve` shows the curve: moves per poster, cumulative distinct moves, ratings over time.
 
 ## 6. Do-not list
+- Never ship an image with an artist signature, watermark, stock/licence name or credit stamp burnt in (editor 2026-11-27: "remove the artist signature from the statue neck. Put a rule that if you ever see a signature or license name in a image remove it"). Inpaint a `-clean` copy before it goes into a layer (gold-rebound: the "Knj" mark on the statue's neck, removed with OpenCV inpaint).
 - Don't redraw a real sculpture or photographic hero in code when the editor hands over a real image for it (gold-rebound 2026-11-27, editor: "The statue you made is comically, carton whereeas my refernce was real statue type which could be used as Hero Image gnere for hte poster" · "use the statue in its same shape size manner … just have more gold on it"). A code-raymarched bust reads as a cartoon next to a real marble photo. Use the editor's image as the hero, and build any additions from its own pixels (clone/warp the real gold) or photoreal to match. COVER-PLAYBOOK §7c code-drawn faces suit illustrated styles, not a real-statue hero genre.
 - Never type a colour the colorist hasn't approved (`studio/posters/<slug>/color.json`; render is blocked otherwise).
 - Never carry over a reference's brand name, logo, copy text or its person/character (replicate mode included).

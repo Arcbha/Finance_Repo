@@ -88,3 +88,5 @@ from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/caro
 and the file path `studio/posters/<slug>/poster.jpg`.
 
 **Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.
+
+**Image marks** (editor 2026-11-27, E-056): before using any image, zoom in and remove any artist signature, watermark, stock/licence name or credit stamp burnt into it (inpaint a `-clean` copy, keep the original); check the render again.
