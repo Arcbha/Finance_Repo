@@ -839,6 +839,51 @@ def follow3_problems(slug, slides):
     return probs
 
 
+def size_fix(files):
+    """every slide is the cover's size, 1080×1350 portrait 4:5 (editor 2026-11-27: "all the images will be of same size portrait
+    wise … 4:5 … so that it remains consistent"). A 4:5 render at another pixel size (a 2× supersample) is scaled to 1080×1350
+    with Lanczos; anything that is not 4:5 is left as it is so the gate "Slide size" fails it — art is remade at 4:5, never
+    cropped blind."""
+    from PIL import Image
+    for f in files:
+        if not f.exists():
+            continue
+        if f.suffix == ".png":
+            im = Image.open(f)
+            if im.size != (W, H) and im.size[0] * H == im.size[1] * W:
+                im.convert("RGB").resize((W, H), Image.LANCZOS).save(f)
+        elif f.suffix == ".mp4":
+            w, h = video_size(f)
+            if (w, h) != (W, H) and w * H == h * W:
+                tmp = f.with_suffix(".resized.mp4")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-vf", f"scale={W}:{H}:flags=lanczos", "-c:v", "libx264", "-crf", "18",
+                                "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
+                tmp.replace(f)
+
+
+def video_size(f):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(f)],
+                       capture_output=True, text=True).stdout.strip()
+    try:
+        return tuple(int(x) for x in r.split(",")[:2])
+    except ValueError:
+        return (0, 0)
+
+
+def size_problems(d, n):
+    from PIL import Image
+    bad = []
+    for i in range(1, n + 1):
+        png, mp4 = d / "out" / f"{i:02d}.png", d / "out" / f"{i:02d}.mp4"
+        f = png if png.exists() else mp4 if mp4.exists() else None
+        if not f:
+            bad.append(f"slide {i}: no render"); continue
+        sz = Image.open(f).size if f.suffix == ".png" else video_size(f)
+        if tuple(sz) != (W, H):
+            bad.append(f"slide {i}: {sz[0]}×{sz[1]}" + ("" if sz[0] * H == sz[1] * W else " (not 4:5 — remake the art at 4:5)"))
+    return bad
+
+
 def follow_visible(d, slides, idxs):
     """read "Follow Rupee Mechanics" off the rendered slides (OCR) — the spec saying so is not enough (editor 2026-11-27)"""
     try:
@@ -1246,6 +1291,8 @@ def audit(slug, d, spec, slides, theme, meas):
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
+    sz = size_problems(d, len(slides))
+    check("Slide size", not sz, "; ".join(sz) or f"all {len(slides)} slides 1080×1350 (4:5)", "every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)")
     if follow_rule or follow3:
         fv = follow_visible(d, slides, ([2] if follow3 else []) + [len(slides) - 1])
         check("Follow visible", not fv, "; ".join(fv) or ("read on slides 3 and " if follow3 else "read on slide ") + str(len(slides)),
@@ -1406,6 +1453,7 @@ def main():
             if png.name.startswith("."):
                 png.unlink(missing_ok=True)
         if not a.audit:
+            size_fix(files)                          # every slide 1080×1350 (4:5), the cover's size
             contact(out, files, d / "contact.jpg")
             (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
         SHOT_TXT.clear(); SHOT_TXT.update(shot_text(slides))
