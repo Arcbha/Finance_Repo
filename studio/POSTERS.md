@@ -26,6 +26,8 @@ Format: `P<n> [status, evidence] rule — why (source)`.
 - P7 [candidate, 1] **Data as glass cards.** The story's figures live in 1–2 UI cards (one white, one dark translucent),
   bottom-right, ~20 % of the width each, number ≥ 45 px, date + closes under it. Every figure cited (two sources). — nvidia-real-doomsday
 
+- P14 [candidate, 1] **Draw props as greyscale tone maps and ink them with the figure's recipe**, so drawn and photographed parts share one illustration language; shape photo tone at ~0.25 scale, take lines from full detail (clean planes, no blotches). Newest move: code-drawn-puppeteer-hands. — trump-tariff-exporters-cover (4/5, published)
+
 ## 2. Process (how a poster gets made)
 - P8 [firm, editor] **Three concepts, build one.** Each concept names its lead recipe, ground, display face, the one focal point
   and the new move. Pick the one that fits the story *and* stretches the registry.
