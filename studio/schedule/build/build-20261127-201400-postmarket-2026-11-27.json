@@ -3,12 +3,15 @@
   "kind": "rate",
   "note": "published",
   "added": "2026-11-27T14:44:00.526Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-11-27T21:53:19+05:30",
   "attempts": 2,
   "account": "main",
   "retry_at": "2026-11-27T21:02:00+05:30",
-  "finished": "2026-11-27T20:47:37+05:30",
-  "kicked_at": "2026-11-27T21:52:08+05:30"
+  "finished": "2026-11-27T21:56:21+05:30",
+  "kicked_at": "2026-11-27T21:52:08+05:30",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "t `studio/journal/2026-11-27-postmarket-2026-11-27.md`. The journal flags an open item: the desk-editor asked for two layout fixes (slide 3 body text running into the skyline bars, slide 6 rising candles reading as APL Apollo rising). I didn't check whether they were applied before the post shipped."
 }
