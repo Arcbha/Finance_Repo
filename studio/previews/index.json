@@ -362,20 +362,55 @@
  ],
  "carousels": [
   {
-   "slug": "premarket-2026-11-27-cover",
-   "kind": "poster",
+   "slug": "premarket-2026-11-27",
+   "kind": "carousel",
    "title": "Nifty's best month in 6 years hits $95 oil",
-   "theme": "poster",
-   "audit": "PASS",
+   "theme": "noir",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/previews/posters/premarket-2026-11-27-cover.jpg",
-     "full": "studio/posters/premarket-2026-11-27-cover/poster.jpg"
+     "src": "studio/previews/carousels/premarket-2026-11-27/01.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/02.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/03.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/04.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/05.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/06.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/07.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-11-27/08.jpg",
+     "full": "studio/carousels/premarket-2026-11-27/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-11-27T02:12:12Z"
+   "caption": "Nifty's best month in 6 years hits $95 oil.\n\nThe Nifty 50 is up about 12.3% in November, on track for its best month since April 2020. Foreign investors bought about $15 billion of Indian shares to get it here. Now Brent crude is above $95 a barrel, the rupee ended Thursday near 92.4 per dollar, the cost of locking in a dollar rate for a year is the highest since 2022, and India's 10-year yield is about 7.21%. Gold briefly fell below $3,500 an ounce before rising back near $3,565.\n\nThe next date: the RBI announces its rate decision on December 4, and most economists expect a 25 basis point hike after October inflation went above 6%.\n\nStocks in focus: NSE (RBI nod for bond-index futures), the Tata Trusts dispute, Zydus (FDA letter), Texmaco (a ₹55.63 crore wagon order) and Tata Motors (ACGL is now a subsidiary).\n\nGift Nifty is near 25,990, pointing to a slightly lower open.\n\nNovember ran on foreign money. December's first test is oil, and the RBI on Dec 4.\n\nSave this and check it again on Dec 4, the day the RBI decides. Follow Rupee Mechanics for policy moves, explained in rupees.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide.",
+   "rendered": "2026-11-27T02:14:22Z"
   },
   {
    "slug": "trump-tariff-exporters",
