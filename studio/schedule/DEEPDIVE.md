@@ -25,13 +25,20 @@ Exactly ONE of:
 - **sector**: one industry (banks, IT, auto, pharma, cement, defence, PSU, power, metals, FMCG …): what is shifting for all of it;
 - **macro**: one economy-wide force (RBI/rates, inflation, rupee, crude, FII flows, GDP/IIP/trade data, the budget, a Fed/US/China/tariff development reaching India).
 
-## 3. Never a repeat — the agenda rule
-A deep dive is **never** the same story as that day's pre-market or post-market post, nor the other deep dive:
-- **Excluded subjects** (the menu lists what it excluded and why): every pick in `news/inbox/premarket-<date>/meta.json` and
+## 3. Usually not a repeat — the agenda rule
+By default a deep dive is a **different** story from that day's pre-market and post-market posts and the other deep dive. This is a
+strong default, not an absolute ban (editor 2026-11-27: "Not necessary — it could be Nasdaq crashed and we cover it in a single slide of post-market and also we do a deep dive. But usually we should not end up doing that."):
+- **The exception — the day's big story:** when one story is big enough to deserve both a roundup slide and a full explainer (Nasdaq
+  crashes, RBI surprises, a heavyweight's results shock the market), it may be the deep dive too. Then the deep dive must go far
+  beyond the roundup slide (the mechanism, history, who wins and loses, what to watch), and the menu says why in `not_a_repeat`
+  ("covered as one slide in post-market; big enough to explain in full because …"). At most one such candidate per menu, and not
+  on most days — the desk-editor pushes back if it becomes a habit (more than about once a week).
+- **Usually-excluded subjects** (the menu lists them and why): every pick in `news/inbox/premarket-<date>/meta.json` and
   `postmarket-<date>/meta.json` (and their `carousel.json` stories), the other edition's chosen subject
   (`news/deepdive/<date>/<edition>.json`), and any deep-dive subject of the **last 7 days** unless there is genuinely new news on it.
 - A company or theme that appeared as **one line** in a roundup may become a deep dive **only with a new angle** the roundup never
-  made (the menu says the angle in one line: "pre-market said X; this explains Y"). When in doubt, pick something else.
+  made (the menu says the angle in one line: "pre-market said X; this explains Y"). When in doubt, and the story isn't the day's
+  big one, pick something else.
 - **Different lenses on the same day**: if midday is a stock, the evening prefers a sector or macro (and the other way round), unless
   the day's biggest story clearly wins; the menu offers at least one stock/company, one sector and one macro candidate.
 - Midday leans **live** (in play in today's session); evening leans **reflective** (the thing worth understanding tonight).
