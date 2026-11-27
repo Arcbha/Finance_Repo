@@ -459,52 +459,6 @@
   "published": null,
   "notes": null
  },
- "trump-tariff-exporters-s3": {
-  "date": "2026-11-26",
-  "title": "Towels and shirts feel it first",
-  "mode": "learn",
-  "for": "post",
-  "carousel": "trump-tariff-exporters",
-  "story": "trump-tariff-exporters",
-  "recipe": "paper-grain",
-  "recipes": [
-   "paper-grain",
-   "svg-tone",
-   "ink-art"
-  ],
-  "moves": [
-   "export-goods-dangle-as-marionettes",
-   "hands-reprise-from-cover",
-   "stepped-ink-illustration",
-   "raised-map-on-lit-globe",
-   "arms-enter-from-top-edge",
-   "open-left-text-column",
-   "accent-word-blue",
-   "follow-arrow-to-top-left"
-  ],
-  "newMove": "export-goods-dangle-as-marionettes",
-  "palette": {
-   "ground": "#FBFAF7",
-   "primary": "#E2492D",
-   "primary_shadow": "#4A160E",
-   "secondary": "#85599C",
-   "secondary_shadow": "#3A2347",
-   "accent": "#2D6A9F",
-   "type": "#17141A"
-  },
-  "fonts": {
-   "display": "Sofia Sans Extra Condensed 860/900",
-   "body": "Satoshi 500/700"
-  },
-  "references": [
-   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
-   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
-  ],
-  "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
-  "rating": null,
-  "published": null,
-  "notes": null
- },
  "trump-tariff-exporters-s2": {
   "date": "2026-11-26",
   "title": "A deal turns the threat into an edge",
@@ -658,36 +612,93 @@
   "notes": null
  },
  "trump-tariff-exporters-s7": {
-  "date": "2026-11-26",
-  "title": "Something big just hit the market?",
+  "date": "2026-11-27",
+  "title": "Spot the risk before the price does",
   "mode": "learn",
   "for": "post",
   "carousel": "trump-tariff-exporters",
   "story": "trump-tariff-exporters",
-  "recipe": "setting-sun",
+  "recipe": "paper-grain",
   "recipes": [
-   "setting-sun"
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
   ],
   "moves": [
-   "setting-halftone-sun",
-   "seal-rings-cut-by-horizon",
-   "halftone-reflection-streaks",
-   "question-as-hero"
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
+   "open-left-text-column",
+   "accent-word-blue",
+   "follow-arrow-to-top-left",
+   "strings-fall-slack-sign-off"
   ],
-  "newMove": "setting-halftone-sun",
+  "newMove": "strings-fall-slack-sign-off",
   "palette": {
    "ground": "#FBFAF7",
-   "ink": "#E2492D",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
    "type": "#17141A"
   },
   "fonts": {
-   "display": "Sofia Sans Extra Condensed 860",
+   "display": "Sofia Sans Extra Condensed 860/900",
    "body": "Satoshi 500/700"
   },
   "references": [
-   "studio/posters/trump-tariff-exporters-cover/poster.jpg"
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
   ],
   "file": "studio/posters/trump-tariff-exporters-s7/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "trump-tariff-exporters-s3": {
+  "date": "2026-11-27",
+  "title": "Towels and shirts feel it first",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "trump-tariff-exporters",
+  "story": "trump-tariff-exporters",
+  "recipe": "paper-grain",
+  "recipes": [
+   "paper-grain",
+   "svg-tone",
+   "ink-art"
+  ],
+  "moves": [
+   "export-goods-dangle-as-marionettes",
+   "hands-reprise-from-cover",
+   "stepped-ink-illustration",
+   "raised-map-on-lit-globe",
+   "arms-enter-from-top-edge",
+   "open-left-text-column",
+   "accent-word-blue",
+   "follow-arrow-to-top-left"
+  ],
+  "newMove": "export-goods-dangle-as-marionettes",
+  "palette": {
+   "ground": "#FBFAF7",
+   "primary": "#E2492D",
+   "primary_shadow": "#4A160E",
+   "secondary": "#85599C",
+   "secondary_shadow": "#3A2347",
+   "accent": "#2D6A9F",
+   "type": "#17141A"
+  },
+  "fonts": {
+   "display": "Sofia Sans Extra Condensed 860/900",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/trump-tariff-exporters-cover/poster.jpg",
+   "studio/editor-assets/trump-tariff-exporters/cover-inspiration-2.webp"
+  ],
+  "file": "studio/posters/trump-tariff-exporters-s3/poster.png",
   "rating": null,
   "published": null,
   "notes": null

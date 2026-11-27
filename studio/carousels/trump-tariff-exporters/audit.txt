@@ -1,10 +1,10 @@
-PASS
-carousel trump-tariff-exporters · 6 slides · theme paper · 2026-11-26 21:14 UTC
-✓ Slide count · 6 · want 3–10
+FAIL — 2 gate(s)
+carousel trump-tariff-exporters · 7 slides · theme paper · 2026-11-27 09:06 UTC
+✓ Slide count · 7 · want 3–10
 ✓ Opens on a cover · cover · want cover
-✓ Closes on the receipt · receipt · want the last slide is the receipt (`receipt: true`)
+✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 4 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:11/38 2:34/60 3:47/60 4:45/60 5:59/60 6:52/60 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:11/38 2:34/60 3:47/60 4:45/60 5:59/60 6:52/60 7:12/38 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -15,22 +15,28 @@ carousel trump-tariff-exporters · 6 slides · theme paper · 2026-11-26 21:14 U
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · ink-puppeteer-hero → heat-scale-rate-board → marionette-export-goods → halftone-sector-stamps-manifest → two-reads-split-page → tariff-receipt-stub · want every slide declares `look`; neighbours never share one
+✓ Look rotation · ink-puppeteer-hero → heat-scale-rate-board → marionette-export-goods → halftone-sector-stamps-manifest → two-reads-split-page → tariff-receipt-stub → slack-strings-sign-off · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · halftone-sector-stamps-manifest (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 6 palettes, new vs 34 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
-✓ Font rotation · Sofia Sans Extra Condensed repeats (the last post (Anton) — same family of face (condensed): it reads as the same font) — editorOverrides.sameFont: “Keep condensed (override) — editor 2026-11-26, chat: keep Sofia Sans Extra Condensed to match the Dragon Ball hero-poster reference” · want the headline face rests 6 posts unless the editor asks for the same type (quoted in editorOverrides.sameFont)
+✓ Palette rotation · 7 palettes, new vs 39 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · Sofia Sans Extra Condensed repeats (the last post (Big Shoulders Display) — same family of face (condensed): it reads as the same font) — editorOverrides.sameFont: “Keep condensed (override) — editor 2026-11-26, chat: keep Sofia Sans Extra Condensed to match the Dragon Ball hero-poster reference” · want the headline face rests 6 posts unless the editor asks for the same type (quoted in editorOverrides.sameFont)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.1/0% · 2: 2.1/39% · 3: 2.9/30% · 4: 1.8/25% · 5: 2.0/29% · 6: 2.1/29% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.1/0% · 2: 2.1/39% · 3: 2.9/30% · 4: 1.8/25% · 5: 2.0/29% · 6: 2.1/29% · 7: 2.9/46% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-✓ Shareable · every video slide has audio · 8 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · trump-tariff-exporters-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · illustrated ink poster (Dragon Ball trio grammar): one-hue stepped ink figure, tall condensed title stack top-left, upright Devanagari column, thin emblem, label stack · focal: Trump's two hands on wooden puppet controls, strings pulled taut to India on a globe · tension: pulls the strings · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · metaphor · shows: front-facing Trump in red ink towering behind a violet globe, both hands working wooden marionette controls; taut strings tie to a raised India; blue 'Tariffs', '25%', '17%' and '%' price tags hang round the coast; Devanagari column 'निर्यात की डोर' (the strings of exports) · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 11 words · 1 groups · hero 62 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✗ Spacing · spacing couldn't be measured: Error Page.evaluate: SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✓ Slide size · all 7 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
+✓ Follow visible · read on slides 3 and 7 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
+✗ Follow arrow placement · slide 3 has no `followArrowTip` [x, y] (0–1 of the slide): where the drawn arrow ends · want slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us
+✓ Follow accent · slide 3's follow line in a contrasting accent, inside the slide's text · want "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
 ✓ Follow on slide 3 · slide 3 · line `big-break-down` · arrow up-left · text on open-space · want slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)
-✓ Carousel framework · cover opens the loop · slide 2 densest · CTA second-last · receipt last · want studio/COVER-PLAYBOOK.md §3: one job per slide
-✓ Slot mix · signature · data · signature-follow · wild · proof · data · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
+✓ Follow slide · solo follow slide · line `foresight-risk` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
+✓ Carousel framework · cover opens the loop · slide 2 densest · receipt second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
+✓ Slot mix · signature · data · signature-follow · wild · proof · data · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
