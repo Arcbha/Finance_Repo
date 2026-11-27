@@ -139,6 +139,14 @@ From `ig-DfTr86vkwrr` (8 slides, 1:1, lesson carousel; card `references/cards/ig
 - **Fixed three-part grid**: title / two-line lesson / before-after pair, repeated on slides 2-7; the cover is a cutout on white with one coloured block as focal point.
 - **Grey-to-black weight step in the title** (line 1 dark, line 2 mid-grey, same size) and a closing recap row with one CTA pill.
 
+## Slide 3 nudge + date label (editor 2026-11-27)
+
+Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in 3rd slide, follow us here placement — audit that in Instagram unfollowed pages will have a follow button there … don't show such a bold highlight again, Follow Rupee Mechanics for … maybe just a nice subtle footer; as it's the 3rd slide we don't want too much CTA, just nudge once."
+- **Slide 3 is a nudge, not a CTA:** "Follow Rupee Mechanics …" is a **subtle footer** — tag size (≤ 48 px), the bottom quarter, the colorist's contrasting footer accent (`slides.3.follow`), no box, no pill, no bold block — plus the small "Follow us here" with the drawn arrow at the top.
+- **Arrow placement:** Instagram shows **Follow** beside the page name in the header right above the post, for viewers who don't follow us. Slide 3 declares `followArrowTip: [x, y]` (0–1 of the slide) and the arrow ends at the top edge (y ≤ 0.10), x 0.25–0.60. Gate "Follow arrow placement".
+- **Date label (pre/post-market):** the cover and the receipt show `<D Month> · Open` (pre-market) or `<D Month> · Close` (post-market), e.g. "28 November · Open". Gate "Date label" reads both renders (OCR).
+- Gates: "Follow accent" now also wants the footer size and place.
+
 ## One size: 1080×1350, portrait 4:5 (editor 2026-11-27)
 
 Editor 2026-11-27: "all the images will be of same size portrait wise, which is the cover art one, 4:5, the longer portrait one, so that it remains consistent."

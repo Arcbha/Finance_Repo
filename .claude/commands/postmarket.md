@@ -19,6 +19,8 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 | 8 | `data` + `receipt` | tomorrow's set-up in one frame | the day's numbers + tomorrow's calendar (results, data, IPOs) |
 | 9 | `end` + `follow` | the solo follow slide | one follow line, no figures |
 
+**Date label, always (editor 2026-11-27):** the cover and the receipt show `<D Month> · Close` (e.g. "28 November · Close"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
+
 
 0. **Job:** `python3 engine/jobs.py start postmarket-<date> "/postmarket <date>" --pipeline carousel --next "gather"`. Market holiday → `jobs.py done`, one line, stop.
 1. **Gather:** `python3 engine/morning.py gather --date <date> --session post` → `news/morning/<date>/post-candidates.md`.

@@ -939,10 +939,65 @@ def follow_accent(d, i=2):
     cr = (max(lum(f_ink), lum(f_bg)) + .05) / (min(lum(f_ink), lum(f_bg)) + .05)
     dist = sum((m - n) ** 2 for m, n in zip(f_ink, o_ink)) ** .5
     probs = []
+    hs = [b[3] for _, b in fol]; tops = [b[1] for _, b in fol]
+    if max(hs) > 48:      # editor 2026-11-27: "don't show such a bold highlight … just a nice subtle footer; just nudge once"
+        probs.append(f"slide {i + 1}: the follow line is {max(hs)} px tall — slide 3 carries a subtle footer (tag size, ≤ 48 px), not a bold CTA")
+    if min(tops) < 0.72 * im.size[1]:
+        probs.append(f"slide {i + 1}: the follow line sits at y {min(tops)} — put it in the footer (bottom quarter of the slide)")
     if dist < 80:
         probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" is in the body colour (ink {f_ink} vs body {o_ink}) — set it in the post's contrasting accent")
     if cr < 3:
         probs.append(f"slide {i + 1}: the follow line reads only {cr:.1f}:1 on its ground (≥ 3:1)")
+    return probs
+
+
+IG_FOLLOW_ZONE = (0.25, 0.60, 0.10)   # x from–to, max y (0–1 of the slide): Instagram shows "Follow" beside the page name, in the
+                                       # header right above the post, for viewers who don't follow us (editor 2026-11-27)
+
+
+def arrow_problems(s3):
+    tip = s3.get("followArrowTip")
+    if not (isinstance(tip, (list, tuple)) and len(tip) == 2):
+        return ["slide 3 has no `followArrowTip` [x, y] (0–1 of the slide): where the drawn arrow ends"]
+    x, y = tip; x0, x1, ym = IG_FOLLOW_ZONE
+    probs = []
+    if not x0 <= x <= x1:
+        probs.append(f"the arrow ends at x {x:.2f} — Instagram's Follow button sits beside the page name at x {x0:.2f}–{x1:.2f} of the width")
+    if y > ym:
+        probs.append(f"the arrow ends at y {y:.2f} — it must reach the top edge (≤ {ym:.2f}): the Follow button is in the header above the post")
+    return probs
+
+
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def date_label_problems(d, slug, slides):
+    """pre/post-market posts show '<D Month> · Open' (pre) / '· Close' (post) on the cover and the receipt (editor 2026-11-27)"""
+    m = re.match(r"(premarket|postmarket)-(\d{4})-(\d{2})-(\d{2})$", slug)
+    if not m:
+        return []
+    want = "Open" if m.group(1) == "premarket" else "Close"
+    day = int(m.group(4)); month = MONTHS.split("|")[int(m.group(3)) - 1]
+    try:
+        import pytesseract
+        pytesseract.get_tesseract_version()
+    except Exception:
+        return ["OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract"]
+    from PIL import Image
+    probs = []
+    rec = next((k for k in range(len(slides) - 1, -1, -1) if slides[k].get("receipt")), len(slides) - 2)
+    for k, name in ((0, "cover"), (rec, "receipt")):
+        src = _ocr_png(d, k)
+        if not src:
+            probs.append(f"{name}: no render to read"); continue
+        im = Image.open(src).convert("L")
+        W_, H_ = im.size; bands = []           # small labels on busy art: read the slide in overlapping bands at 2×
+        for y0 in range(0, H_, 240):
+            b = im.crop((0, y0, W_, min(H_, y0 + 320))); b = b.resize((b.width * 2, b.height * 2))
+            bands += [pytesseract.image_to_string(b), pytesseract.image_to_string(b.point(lambda v: 255 - v))]
+        txt = " ".join(" ".join([pytesseract.image_to_string(im)] + bands).split())
+        if not re.search(rf"\b{day}\s+{month}\W{{0,6}}{want}\b", txt, re.I):
+            probs.append(f"{name} (slide {k + 1}): no \"{day} {month} · {want}\" on the render")
     return probs
 
 
@@ -1359,10 +1414,17 @@ def audit(slug, d, spec, slides, theme, meas):
         fv = follow_visible(d, slides, ([2] if follow3 else []) + [len(slides) - 1])
         check("Follow visible", not fv, "; ".join(fv) or ("read on slides 3 and " if follow3 else "read on slide ") + str(len(slides)),
               "\"Follow Rupee Mechanics\" readable on the rendered follow slides (OCR), not only in carousel.json")
+    dl = date_label_problems(d, slug, slides)
+    if re.match(r"(premarket|postmarket)-", slug):
+        check("Date label", not dl, "; ".join(dl) or "cover + receipt show the date · " + ("Open" if slug.startswith("pre") else "Close"),
+              "pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover and the receipt (editor 2026-11-27)")
     if follow3:
+        ap = arrow_problems(slides[2]) if len(slides) > 2 else ["no slide 3"]
+        check("Follow arrow placement", not ap, "; ".join(ap) or f"arrow ends at {slides[2].get('followArrowTip')} — Instagram's Follow button (header, beside the page name)",
+              "slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us")
         fa = follow_accent(d)
         check("Follow accent", not fa, "; ".join(fa) or "slide 3's follow line in a contrasting accent, inside the slide's text",
-              "\"Follow Rupee Mechanics\" on slide 3 is part of the slide's text, in the post's contrasting accent (colorist's color.json), ≥ 3:1 (editor 2026-11-27)")
+              "\"Follow Rupee Mechanics\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)")
     if follow3:
         fp = follow3_problems(slug, slides)
         check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",
