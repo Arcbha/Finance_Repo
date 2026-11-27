@@ -19,6 +19,8 @@ Editor: "a mix of macro-economic updates that are going to come today in India o
 | 8 | `data` + `receipt` | the morning in one savable frame | the calendar + the 4–5 numbers, a soft "save this" line |
 | 9 | `end` + `follow` | the solo follow slide | one follow line from lines.json, no figures |
 
+**Date label, always (editor 2026-11-27):** the cover and the receipt show `<D Month> · Open` (e.g. "28 November · Open"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
+
 
 0. **Job:** `python3 engine/jobs.py start premarket-<date> "/premarket <date>" --pipeline carousel --next "gather"`. A market holiday (`studio/schedule/market-holidays.json`, or NSE's holiday page says so) → `jobs.py done`, one line, stop.
 1. **Gather:** `python3 engine/morning.py gather --date <date>` → `news/morning/<date>/candidates.md`. Feed errors are fine if ≥ 3 feeds answered; otherwise say which and stop.

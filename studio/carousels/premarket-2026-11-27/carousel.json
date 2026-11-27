@@ -39,7 +39,7 @@
       "slot": "signature",
       "component": "HOOK",
       "source": "editor-ref:studio/editor-assets/premarket-2026-11-27/cover-bm-20261126-180916-shots-premarket.jpg (learn mode)",
-      "kicker": "Friday, 27 November",
+      "kicker": "27 November · Open",
       "title": "Nifty's best month in 6 years hits $95 oil",
       "sub": "",
       "palette": {
@@ -110,7 +110,12 @@
       "palette": {
         "ground": "#E8EDE4",
         "accent": "#546B00"
-      }
+      },
+      "followArrowTip": [
+        0.383,
+        0.061
+      ],
+      "followStyle": "footer"
     },
     {
       "type": "clip",
@@ -229,7 +234,7 @@
       "y": 0.5,
       "chromeInk": "dark",
       "copy": [
-        "Friday, 27 November",
+        "27 November · Open",
         "Friday's open, in one frame.",
         "Gift Nifty is near 25,990.",
         "Brent crude is above $95 a barrel.",

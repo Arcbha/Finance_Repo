@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-27 02:41 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-27 02:52 UTC · never edited by hand._
 
 Rupee Mechanics makes capital-market posts for Indian retail investors: carousels (pre-market, post-market, news), posters and reels. Claude Code runs a team of specialised agents; every post passes machine audits and the agents' judgement before it reaches Studio. Nothing is ever posted by itself — the editor posts from RM Inbox.
 
@@ -116,10 +116,10 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
-- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" inside the slide's text in a contrasting accent + an arrow toward Instagram's Follow button (top left); **and the post still ends on the solo follow slide** (receipt second-last, follow last — editor 2026-11-27: "make one rule s…
+- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover and…
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-## 5. Audit gates — carousel (40)
+## 5. Audit gates — carousel (42)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -159,7 +159,9 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover drives the story | studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours} |
 | Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
 | Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
-| Follow accent | "Follow Rupee Mechanics" on slide 3 is part of the slide's text, in the post's contrasting accent (colorist's color.json), ≥ 3:1 (editor 2026-11-27) |
+| Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover and the receipt (editor 2026-11-27) |
+| Follow arrow placement | slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us |
+| Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md) |
 | Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
 | Music licence | CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY |

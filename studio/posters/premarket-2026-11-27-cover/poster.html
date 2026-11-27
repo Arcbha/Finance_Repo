@@ -11,10 +11,12 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0D1114}
 .title{left:72px;font-family:'Bricolage Grotesque','Inter',Arial,sans-serif;font-size:124px;font-weight:700;letter-spacing:-2px;color:#F2F6EE;display:flex;flex-direction:column;text-shadow:0 0 38px rgba(212,240,60,0.22)}
 .title span{display:block;line-height:1.02}
 .title em{font-style:normal;color:#D4F03C}
+.kick{left:72px;font-family:'Inter',Arial,sans-serif;font-size:30px;font-weight:600;color:#F2F6EE;opacity:.82}  /* the date label: '<D Month> · Open' (editor 2026-11-27) */
 .lab{right:72px;text-align:right;font-weight:700;font-size:30px;letter-spacing:1px;color:#FF4F9A}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/world.png" alt="">
+  <div class="t kick" id="kick" data-t="kicker">27 November · Open</div>
   <div class="t title" id="title" data-t="headline" data-hero
        data-cite="Nifty +12.3% in Nov 2026, best month since Apr 2020; Brent above $95 (notes.md)">
     <span id="l1">Nifty's best</span>
@@ -26,6 +28,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0D1114}
 <script>
 window.posterReady = async () => {
   await PK.fonts();
+  PK.capTop('#kick', 140);
   PK.capTop('#title', 205);
   PK.capTop('#lab', 700);
 };
