@@ -6,6 +6,8 @@ new creatives on why to foloow us, for latest capital kmarket upts, latest fores
 
 ## Slide 3 (editor 2026-11-27) — in addition to the rules below
 
+Editor 2026-11-27: "Follow Rupee Mechanics should come on 3rd as part of other text in a contrasting accent, then an individual slide should also be coming at the end. That's the rules."
+
 Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it".
 
 - The follow call moves to **slide 3**, which becomes the post's **second signature art** (`slot: signature-follow`): the slide keeps its own story text, the signature artwork sits in the background and complements it, and the follow line (this library, `follow` id, same rotation) + **"Follow Rupee Mechanics"** sit on it with an **arrow pointing up toward the top-left**, where Instagram shows *Follow* beside the page name for viewers who don't follow us (`followArrow`).
