@@ -17,6 +17,7 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
     python3 engine/accounts.py limited <label> <log file>   → record the limit (reset time read from the message, else
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
+    python3 engine/accounts.py is_auth <log> / bad <label>  → an expired or revoked token: recorded, and the run moves to the next account
     python3 engine/accounts.py retry_at           → the earliest time any account may be free again (ISO), or now
 """
 import json, os, re, sys
@@ -27,6 +28,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "studio/schedule/accounts.json"
 IST = ZoneInfo("Asia/Kolkata")
+AUTH_RE = re.compile(r"oauth token has expired|invalid api key|please run /login|authentication_error|invalid (bearer|x-api-key)|token (was )?revoked|401\b.*(unauthori[sz]ed|authentication)", re.I)
 LIMIT_RE = re.compile(r"hit your (usage )?limit|(usage|session|weekly|5-hour|five-hour) limit|limit reached|limit will reset|out of (extra )?usage|resets? (at )?\d", re.I)
 
 
@@ -113,6 +115,11 @@ def main():
     elif a[:1] == ["retry_at"]:
         ts = [until(v) for v in acc.values() if until(v)]
         print(min(ts).isoformat(timespec="seconds") if ts else now().isoformat(timespec="seconds"))
+    elif a[:1] == ["is_auth"] and len(a) == 2:      # an expired / revoked token: skip to the next account (editor 2026-11-27 audit)
+        sys.exit(0 if AUTH_RE.search(Path(a[1]).read_text(errors="ignore")[-1200:]) else 1)
+    elif a[:1] == ["bad"] and len(a) == 2:
+        acc[a[1]] = {"bad_token_at": now().isoformat(timespec="seconds"), "note": "expired or revoked — run `claude setup-token` on this account and update its secret"}
+        save(d)
     elif a[:1] == ["is_limit"] and len(a) == 2:
         sys.exit(0 if LIMIT_RE.search(Path(a[1]).read_text(errors="ignore")[-600:]) else 1)   # the limit notice is the last thing Claude prints
     else:
