@@ -2,6 +2,7 @@
 name: poster-artist
 description: Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. Learn mode (default) studies the reference cards tagged poster and makes something new with one move no earlier poster used; replicate mode matches the editor's reference in detail with our own subject, words, data and brand. Builds layers from recipes, writes the poster page, renders with engine/poster.py, compares side by side, fixes, and records what it learned. Use from /poster, and from /carousel for the cover.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
+model: opus
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
