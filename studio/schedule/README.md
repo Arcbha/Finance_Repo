@@ -141,3 +141,16 @@ the original secret is used alone.
 ## 2026-11-27 additions
 - **Study from the app:** RM Inbox → **References** (its own tab). The hourly scheduler (`schedule.py github-queue`) queues one build-now request of kind `study` whenever `references/index.json` has unstudied or re-routed cards and no study request is waiting; build-now pulls the reference videos from LFS and runs `/study`.
 - **Cover art picker:** Pre & Post → Choose cover art writes the same `studio/artwork/bm-<id>-<slot>/` as before, in one commit per choice (the old one deleted in the same commit); "No cover art" deletes it.
+
+## Deep dives — four posts a day (editor 2026-11-27)
+Pre-market 07:00 · **midday deep dive** (menu 10:30 → build 11:30) · post-market 15:20 · **evening deep dive** (menu 18:30 → build 19:30),
+market days. The agenda, the never-a-repeat rule, the 8-slide format and the account plan: **`studio/schedule/DEEPDIVE.md`**.
+- Runs: `recurring.json` ids `midday-menu`, `midday`, `evening-menu`, `evening` (kinds `menu`, `midday`, `evening`; `account` = the
+  preferred Claude account); `schedule.yml` fires at exactly 10:30 / 11:30 / 18:30 / 19:30 IST; build-now runs them
+  (`/deepdive-menu`, `/deepdive`).
+- Menu file `news/deepdive/<date>/<midday|evening>.json` (DEEPDIVE §4). RM Inbox → Pre & Post shows it: **Build this** writes
+  `status: chosen`, `chosen`, `note`, `chosen_at` and a build request (`kind: midday|evening`, slug `<edition>-<date>`) in one commit;
+  **Skip today** writes `status: skipped`. At the build time `schedule.py github-queue` → `deepdive_skip`: chosen/building/built/skipped
+  → nothing; else `status: auto`, `chosen = top` → build. Evening only: every account < 15 % weekly → skipped.
+- The app's Midday / Evening switch sets `enabled` on both runs of that edition (menu + build).
+- Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `PREFER=<request prefer> accounts.py order`.

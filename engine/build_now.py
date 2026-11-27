@@ -15,7 +15,8 @@ studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<
     python3 engine/build_now.py live <id>                CI: studio/live.json for RM Inbox's live bar (pushed to the `live` branch)
 
 Kinds (editor 2026-11-26, "carousels: everything from the app"): carousel · poster · reel (visual) · premarket · postmarket
-(today's run now) · revise (apply the editor's fix note to an existing carousel/poster and re-render) · rate (/rate it
+(today's run now) · menu (a deep-dive menu, slug menu-<midday|evening>-<date>) · midday · evening (the deep dives,
+studio/schedule/DEEPDIVE.md) · revise (apply the editor's fix note to an existing carousel/poster and re-render) · rate (/rate it
 published or not) · resume (continue a job that stopped for the editor, with the editor's answer in "note").
 A request is taken oldest first. A run whose every Claude account hit its usage limit is marked "limited" with "retry_at";
 the workflow's half-hourly schedule picks it up again once that time has passed (engine/accounts.py).
@@ -28,7 +29,11 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "revise", "rate", "resume", "study")   # study: /study on new references (queued by the hourly scheduler)
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "revise", "rate", "resume", "study")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
+
+
+# the preferred Claude account per kind when a request names none (app taps) — studio/schedule/DEEPDIVE.md §6
+PREFER = {"premarket": "A", "postmarket": "A", "menu": "A", "midday": "B", "evening": "B"}
 
 
 def now():
@@ -40,13 +45,13 @@ def wj(p, d):
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 
-def request(slug, kind="carousel", note="", item="", by="chat"):
+def request(slug, kind="carousel", note="", item="", by="chat", prefer=""):
     if kind not in KINDS:
         sys.exit(f"kind must be one of {KINDS}")
     if kind in ("carousel", "poster", "reel") and not item and not (ROOT / "news/inbox" / slug).is_dir():
         sys.exit(f"no story at news/inbox/{slug}")
     stem = f"build-{datetime.now(IST):%Y%m%d-%H%M%S}-{slug}"[:90]
-    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), "added": now(), "status": "pending", "by": by})
+    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), **({"prefer": prefer} if prefer else {}), "added": now(), "status": "pending", "by": by})
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
 
@@ -80,7 +85,7 @@ def prepare():
     if resumed:
         note += " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)"
     vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
-            "item": r.get("item", "")}
+            "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), "")}
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -93,6 +98,11 @@ def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
     if kind in ("rate", "resume", "study"):
         return ok, "", ""
+    if kind == "menu":                                   # slug menu-<edition>-<date> → news/deepdive/<date>/<edition>.json
+        m = re.match(r"menu-(midday|evening)-(\d{4}-\d{2}-\d{2})$", slug)
+        f = ROOT / "news/deepdive" / m.group(2) / f"{m.group(1)}.json" if m else None
+        n = len(json.loads(f.read_text()).get("candidates", [])) if f and f.exists() else 0
+        return n > 0, f"{n} candidates" if n else "", ""
     if kind == "revise":
         for k in ("carousel", "poster"):
             f, v, pv = output_of(k, slug)
@@ -100,7 +110,7 @@ def output_of(kind, slug, since=None, ok=False):
             if f and (not since or out.stat().st_mtime >= since):
                 return True, v, pv
         return False, "", ""
-    if kind in ("carousel", "premarket", "postmarket"):
+    if kind in ("carousel", "premarket", "postmarket", "midday", "evening"):
         d = ROOT / "studio/carousels" / slug
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""

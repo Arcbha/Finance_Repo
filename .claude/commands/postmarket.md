@@ -4,7 +4,7 @@ argument-hint: "[YYYY-MM-DD] [notes]"
 ---
 Post-market post for **$1** (default: today, IST). Editor 2026-11-26: the Pre & Post tab "will take care of the carousel posts which cater to important events and trade setup … and events that happened in post market". Same pipeline as `/premarket` (`.claude/commands/premarket.md`) with these differences; never spends credits. Slug `postmarket-<date>`.
 
-## Format (editor 2026-11-27) — 9 slides, every post-market post
+## Format (editor 2026-11-27) — 8 slides, every post-market post (no summary slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required")
 Editor: "a similar one for post market: what happened during the day — stocks, events, etc." Built at 15:20 IST from the session's news (`morning.py gather --session post`); closing figures are confirmed on NSE/BSE after 15:30 before the post is called ready. Sources ET and Mint, second source for every figure, no buy/sell calls.
 
 | # | slot | job | what goes on it |
@@ -15,11 +15,10 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 | 4 | `data` | sectors | the 2 leading and 2 lagging sectors with their moves |
 | 5 | `wild` | the stock story of the day | the single biggest company move and why |
 | 6 | `explainer` | stocks in the news (4–6) | results, orders, deals, block deals, regulatory action — one plain sentence each, with the day's move |
-| 7 | `proof` | flows and the world | FII/DII provisional, rupee, Brent, US futures / Asia, events tonight that touch tomorrow |
-| 8 | `data` + `receipt` | tomorrow's set-up in one frame | the day's numbers + tomorrow's calendar (results, data, IPOs) |
-| 9 | `end` + `follow` | the solo follow slide | one follow line, no figures |
+| 7 | `proof` + `cta` | flows, the world and tomorrow (closing) | FII/DII provisional, rupee, Brent, US futures / Asia, tomorrow's calendar (results, data, IPOs) + one closing line and the CTA |
+| 8 | `end` + `follow` | the solo follow slide | one follow line, no figures |
 
-**Date label, always (editor 2026-11-27):** the cover and the receipt show `<D Month> · Close` (e.g. "28 November · Close"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
+**Date label, always (editor 2026-11-27):** the cover shows `<D Month> · Close` (e.g. "28 November · Close"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
 
 
 0. **Job:** `python3 engine/jobs.py start postmarket-<date> "/postmarket <date>" --pipeline carousel --next "gather"`. Market holiday → `jobs.py done`, one line, stop.
@@ -27,6 +26,6 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 2. **Pick 4–5 (storyteller agent):** what moved today and why — the close (Nifty/Sensex/Bank Nifty with two-source closes), sector and stock movers with the reason, results and orders announced in the session, FII/DII provisional flows, block/bulk deals, policy or global news that broke during the day — plus one "set-up for tomorrow" line (results due, events, global cues to watch). No buy/sell calls (SEBI). Two sources per figure; prices NSE + Yahoo. Writes `news/inbox/postmarket-<date>/meta.json` (`"kind": "carousel"`, story = "Post-market, <date>: …") + `article.md`. Checkpoint `jobs.py stage postmarket-<date> picks --next "artwork + carousel"`.
 2b. **Desk editor — picks (content quality, editor 2026-11-27):** run the **desk-editor** agent "picks postmarket-<date>"; apply its ≤ 3 changes (the storyteller re-picks), max 2 loops.
 3. **Artwork:** `python3 engine/schedule.py art auto <date> --slot postmarket` (same rule as /premarket step 3) → `art use <id> postmarket-<date>` for each (cover / wild / slide as in /premarket).
-4. **Carousel:** `/carousel postmarket-<date>` end to end in the **Format** above (9 slides); started at 15:20 IST, ready ≈ 16:30 IST once the closing figures are confirmed.
+4. **Carousel:** `/carousel postmarket-<date>` end to end in the **Format** above (8 slides); started at 15:20 IST, ready ≈ 16:30 IST once the closing figures are confirmed.
 4b. **Desk editor — final:** **desk-editor** "final postmarket-<date>" on the render; apply its fixes (max 2 loops). The post is ready only with the audit PASS **and** the desk-editor PASS.
 5. **Land it:** as /premarket step 5 (push: "Post-market post ready for review: …"). Step 6 (editor questions) as /premarket.

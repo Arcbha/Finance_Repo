@@ -808,6 +808,9 @@ FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharm
 # trump-tariff-exporters: "last slide is not of follow rupee mechanics one … make one rule so it doesn't get missed"):
 # receipt second-last, solo follow last. Both follow calls are also read off the rendered pictures (gate "Follow visible").
 FOLLOW3_GRANDFATHERED = FOLLOW_GRANDFATHERED | {"market-rally-nov25", "market-top5-nov26", "news-20261126-1717"}
+# no summary slide (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required"): every
+# post after these ends closing + CTA slide → solo follow slide; no slide is a `receipt` / recap
+RECEIPT_GRANDFATHERED = FOLLOW3_GRANDFATHERED | {"gold-rebound", "premarket-2026-11-27", "trump-tariff-exporters"}
 FOLLOW_ARROWS = ("up-left", "up", "up-right")          # Instagram shows "Follow" beside the page name above the post (top left)
 TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its text readable over the art
 
@@ -815,7 +818,7 @@ TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its t
 def follow3_problems(slug, slides):
     import follow as F
     if len(slides) < 5:
-        return [f"{len(slides)} slides: follow on slide 3, the receipt second-last and the solo follow slide last need ≥ 5 slides"]
+        return [f"{len(slides)} slides: follow on slide 3, the closing slide second-last and the solo follow slide last need ≥ 5 slides"]
     s3, probs = slides[2], []
     if s3.get("slot") != "signature-follow":
         probs.append(f"slide 3 is `{s3.get('slot')}`, not `signature-follow` (the second signature art + the follow call)")
@@ -990,7 +993,7 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 
 
 def date_label_problems(d, slug, slides):
-    """pre/post-market posts show '<D Month> · Open' (pre) / '· Close' (post) on the cover and the receipt (editor 2026-11-27)"""
+    """pre/post-market posts show '<D Month> · Open' (pre) / '· Close' (post) on the cover (+ the receipt on older posts) (editor 2026-11-27)"""
     m = re.match(r"(premarket|postmarket)-(\d{4})-(\d{2})-(\d{2})$", slug)
     if not m:
         return []
@@ -1003,8 +1006,8 @@ def date_label_problems(d, slug, slides):
         return ["OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract"]
     from PIL import Image
     probs = []
-    rec = next((k for k in range(len(slides) - 1, -1, -1) if slides[k].get("receipt")), len(slides) - 2)
-    for k, name in ((0, "cover"), (rec, "receipt")):
+    rec = next((k for k in range(len(slides) - 1, -1, -1) if slides[k].get("receipt")), None)
+    for k, name in ((0, "cover"),) + (((rec, "receipt"),) if slug in RECEIPT_GRANDFATHERED and rec is not None else ()):
         src = _ocr_png(d, k)
         if not src:
             probs.append(f"{name}: no render to read"); continue
@@ -1059,11 +1062,11 @@ def follow_problems(slug, slides):
     if "Rupee Mechanics" not in burnt:
         probs.append("no \"Follow Rupee Mechanics\" on the slide")
     if re.search(r"[₹%]|\d{2,}", burnt.replace("20%", "")):
-        probs.append("figures on the follow slide (it is solo: the receipt carries the numbers)")
+        probs.append("figures on the follow slide (it is solo: the numbers stay in the story slides)")
     if words(burnt) > 24:
         probs.append(f"{words(burnt)} words (≤ 24: one line + the follow)")
     if last.get("receipt"):
-        probs.append("the follow slide is marked `receipt`: the receipt is the slide before it")
+        probs.append("the follow slide is marked `receipt`")
     return probs
 
 
@@ -1091,7 +1094,7 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
     else:                                            # editor 2026-11-27: follow on slide 3 AND the solo follow slide last
         check("Closes on the follow slide", slides[-1]["type"] == "end" and bool(slides[-1].get("follow")), slides[-1]["type"] + (" + follow" if slides[-1].get("follow") else ""),
-              "the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last")
+              "the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
     over, heavy, multi, low, outside, counts = [], [], [], [], [], []
@@ -1416,7 +1419,13 @@ def audit(slug, d, spec, slides, theme, meas):
     ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
     follow3 = slug not in FOLLOW3_GRANDFATHERED
     follow_rule = slug not in FOLLOW_GRANDFATHERED              # the solo follow slide last: every post since 2026-11-25
-    if follow_rule and len(slides) >= 4:
+    no_receipt = slug not in RECEIPT_GRANDFATHERED
+    if follow_rule and no_receipt and len(slides) >= 4:
+        # editor 2026-11-27: no summary slide — closing + CTA second-last, the solo follow slide last
+        rc = [i + 1 for i, s in enumerate(slides) if s.get("receipt") or s.get("slot") in ("receipt", "summary", "recap")]
+        if rc: fw.append(f"slide {', '.join(map(str, rc))} is a summary/receipt slide — not used any more (editor 2026-11-27): end on the closing + CTA slide")
+        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta` (closing + CTA, then the solo follow slide)")
+    elif follow_rule and len(slides) >= 4:
         # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
         if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
     elif len(slides) >= 4 and slides[-1]["type"] == "end":
@@ -1441,8 +1450,8 @@ def audit(slug, d, spec, slides, theme, meas):
               "\"Follow Rupee Mechanics\" readable on the rendered follow slides (OCR), not only in carousel.json")
     dl = date_label_problems(d, slug, slides)
     if re.match(r"(premarket|postmarket)-", slug):
-        check("Date label", not dl, "; ".join(dl) or "cover + receipt show the date · " + ("Open" if slug.startswith("pre") else "Close"),
-              "pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover and the receipt (editor 2026-11-27)")
+        check("Date label", not dl, "; ".join(dl) or "the cover shows the date · " + ("Open" if slug.startswith("pre") else "Close"),
+              "pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)")
     if follow3:
         ap = arrow_problems(slides[2]) if len(slides) > 2 else ["no slide 3"]
         check("Follow arrow placement", not ap, "; ".join(ap) or f"arrow ends at {slides[2].get('followArrowTip')} — Instagram's Follow button (header, beside the page name)",
@@ -1458,7 +1467,7 @@ def audit(slug, d, spec, slides, theme, meas):
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
               "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
-    check("Carousel framework", not fw, "; ".join(fw) or ("cover opens the loop · slide 2 densest · receipt second-last · solo follow last" if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
+    check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]

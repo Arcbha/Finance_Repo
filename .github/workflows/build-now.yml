@@ -93,6 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
+          PREFER: ${{ steps.req.outputs.prefer }}
           SLUG: ${{ steps.req.outputs.slug }}
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}

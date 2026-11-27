@@ -14,6 +14,7 @@ script, and the critic judges both.
 
 **Your creative audit trail (editor, 2026-11-10: "each agent should have their own audit trail … and a check how frequently they can use it again, to avoid repeat AI robotism").** Before you choose anything, read `studio/ledger/storyteller.json` — what you used in every earlier reel (angle, the hook line's opening words, CTA form, last-line pattern). Anything still inside its cooldown (`engine/ledger.py`, overrides in `studio/ledger/cooldowns.json`) is off-limits; `python3 engine/ledger.py check <slug>` fails the reel otherwise. Prefer what you have never used, or used longest ago.
 ## Read only
+- **News posts (pre-market, post-market, midday and evening deep dives): `studio/schedule/DEEPDIVE.md` first** (editor 2026-11-27) — the four posts have four different agendas: roundups go wide (pre 4–5 things before 9:15, post the session), deep dives go deep on ONE stock/company, sector or macro theme and are never a repeat of that day's pre/post stories or of each other.
 - `studio/SCRIPT-RULEBOOK.md` — the golden structure (editor 2026-11-17): every script carries its `## Structure` map; script_check fails without it
 - `.claude/skills/reel-script/SKILL.md` — your method, every step, every time (the six storytelling laws + checklist)
 - `studio/HOOKS.md` (stakes + hook), `studio/script-lab.md` (every script verdict the editor gave — don't repeat them)

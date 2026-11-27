@@ -41,7 +41,7 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 - **One lesson, one look** (editor 2026-11-17: "step one is coming very nicely but step 2 looks totally different"): the steps of one
   explanation stay in one look (one slide, or a continuous sequence); never switch styles mid-lesson.
 - **Order (editor 2026-11-17):** after the explainer comes the close + CTA; nothing new after it.
-- **Follow twice (editor 2026-11-27):** slide 3 is the `signature-follow`, and the last slide is still the solo follow slide with the receipt right before it (gate "Follow visible" reads both renders).
+- **Follow twice (editor 2026-11-27):** slide 3 is the `signature-follow`, and the last slide is still the solo follow slide with the closing + CTA slide right before it (no summary slide — editor 2026-11-27) (gate "Follow visible" reads both renders).
 
 ## 4. The planning step (before any build)
 `/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:
