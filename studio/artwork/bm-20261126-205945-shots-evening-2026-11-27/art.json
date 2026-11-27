@@ -6,12 +6,14 @@
   "use_on": "2026-11-27",
   "slot": "evening",
   "for": "cover",
-  "status": "used",
+  "status": "released",
   "by": "auto",
   "bookmark": "20261126-205945-shots",
   "auto": true,
   "reused": false,
   "added": "2026-11-27T19:36:22+05:30",
   "used_by": "evening-2026-11-27",
-  "used_at": "2026-11-27T19:36:24+05:30"
+  "used_at": "2026-11-27T19:36:24+05:30",
+  "released_by": "editor",
+  "released_at": "2026-11-27T17:00:23.379Z"
 }
