@@ -362,6 +362,22 @@
  ],
  "carousels": [
   {
+   "slug": "gold-rebound-s3",
+   "kind": "poster",
+   "title": "The bounce came from a pause",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/gold-rebound-s3.jpg",
+     "full": "studio/posters/gold-rebound-s3/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-27T07:26:21Z"
+  },
+  {
    "slug": "premarket-2026-11-27",
    "kind": "carousel",
    "title": "Nifty's best month in 6 years hits $95 oil",

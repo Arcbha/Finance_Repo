@@ -723,5 +723,47 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "gold-rebound-s3": {
+  "date": "2026-11-27",
+  "title": "The bounce came from a pause",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "sand-frozen-mid-fall",
+   "canvas-drawn-gilded-object",
+   "chain-reprise-from-cover",
+   "slack-chain-over-plinth-edge",
+   "walnut-lamp-room",
+   "open-left-text-column",
+   "follow-arrow-to-top-left",
+   "accent-rehook-line",
+   "subtle-follow-footer"
+  ],
+  "newMove": "sand-frozen-mid-fall",
+  "palette": {
+   "ground": "#4A2A1A",
+   "deep": "#0A0807",
+   "accent": "#E0C068",
+   "type": "#F3EAD8",
+   "type_secondary": "#B9AE9A",
+   "rim": "#FFD9A0"
+  },
+  "fonts": {
+   "display": "Boska 700/600 italic",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/gold-rebound-cover/poster.html",
+   "studio/posters/trump-tariff-exporters-s3/poster.jpg"
+  ],
+  "file": "studio/posters/gold-rebound-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

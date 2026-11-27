@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* colour tokens: color.json (colorist, copied from studio/carousels/gold-rebound/color.json slides.3) —
+   ground walnut #4A2A1A · deep #0A0807 · accent/follow champagne #E0C068 · type #F3EAD8 / #B9AE9A ·
+   gold ramp #5C3D0A #9A6A14 #D4A12E #F2D27A #FFF1C2 · marble #E6DCCB #A89A84 #5B4F42 #1E1812 · rim #FFD9A0 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#4A2A1A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#F3EAD8}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#arrow{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
+.col{position:absolute;left:72px;top:150px;width:540px}
+.fus{font-weight:500;font-size:28px;line-height:1.2;color:#E0C068;display:inline-block}
+.kick{font-weight:700;font-size:28px;line-height:1.2;color:#B9AE9A;margin-top:40px}
+.h{font-family:'Boska',Georgia,serif;font-weight:700;font-size:96px;line-height:0.94;margin-top:28px;color:#F3EAD8}
+.h i{font-style:italic;font-weight:600}
+.body{font-weight:500;font-size:44px;line-height:1.12;margin-top:32px;width:530px}
+.re{font-weight:700;font-size:44px;line-height:1.12;margin-top:28px;width:530px;color:#E0C068}
+.foot{position:absolute;left:72px;top:1114px;width:520px;font-weight:500;font-size:28px;line-height:1.25;color:#E0C068}
+.foot b{font-weight:700}
+</style></head>
+<body><div class="stage">
+  <canvas id="art" width="2160" height="2700"></canvas>
+  <div class="col" id="col">
+    <div class="fus" id="fus" data-t="copy">Follow us here</div>
+    <div class="kick" data-t="copy">Why gold bounced</div>
+    <div class="h" data-t="headline" data-hero>The bounce<br>came from<br><i>a pause.</i></div>
+    <div class="body" data-t="copy" data-cite="D1 + D2 + D3 in studio/carousels/gold-rebound/notes.md (two sources each)">US markets shut on Thursday for Thanksgiving. The selloff in tech and AI shares paused. Selling of gold eased.</div>
+    <div class="re" data-t="copy" data-cite="S2 in studio/carousels/gold-rebound/notes.md (4.6 ÷ 1.6, G1 + S1)">Meanwhile, silver rose nearly three times as much as gold.</div>
+  </div>
+  <div class="foot" id="foot" data-t="copy"><b>Follow Rupee Mechanics:</b> markets move every day, we explain why.</div>
+  <svg id="arrow" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+</div>
+<script>
+// ---- seeded random (deterministic) ----
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const G = ['#5C3D0A', '#9A6A14', '#D4A12E', '#F2D27A', '#FFF1C2'];   // gold ramp
+const M = ['#E6DCCB', '#A89A84', '#5B4F42', '#1E1812'];              // marble
+const RIM = '#FFD9A0', WAL = '#4A2A1A', DEEP = '#0A0807';
+const CX = 848, TOP = 262, NECK = 668, BOT = 1062;                   // hourglass axis
+
+function hgrad(c, x0, x1, stops) { const g = c.createLinearGradient(x0, 0, x1, 0); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+function vgrad(c, y0, y1, stops) { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+const goldCyl = (c, x0, x1) => hgrad(c, x0, x1, [[0, G[0]], [0.22, G[1]], [0.5, G[2]], [0.74, G[3]], [0.86, RIM], [1, G[1]]]);
+
+function ground(c, R) {
+  c.fillStyle = WAL; c.fillRect(0, 0, 1080, 1350);
+  // warm lamp behind the glass
+  let g = c.createRadialGradient(CX + 30, 560, 10, CX + 30, 560, 520);
+  g.addColorStop(0, G[1]); g.addColorStop(1, 'transparent');
+  c.globalAlpha = 0.42; c.fillStyle = g; c.fillRect(0, 0, 1080, 1350); c.globalAlpha = 1;
+  // vignette to the deep ground
+  g = c.createRadialGradient(760, 600, 260, 640, 640, 1060);
+  g.addColorStop(0, 'transparent'); g.addColorStop(1, DEEP);
+  c.globalAlpha = 0.9; c.fillStyle = g; c.fillRect(0, 0, 1080, 1350); c.globalAlpha = 1;
+  // left scrim keeps the text column flat walnut
+  g = hgrad(c, 0, 700, [[0, WAL], [0.72, WAL], [1, 'transparent']]);
+  c.globalAlpha = 0.55; c.fillStyle = g; c.fillRect(0, 0, 700, 1350); c.globalAlpha = 1;
+}
+
+function plinth(c, R) {
+  const x0 = 600, yT = 1076, yF = 1102;
+  // top face
+  c.beginPath(); c.moveTo(x0 + 26, yT); c.lineTo(1080, yT); c.lineTo(1080, yF); c.lineTo(x0, yF); c.closePath();
+  c.fillStyle = hgrad(c, x0, 1080, [[0, M[2]], [0.45, M[1]], [0.8, M[0]], [1, M[1]]]); c.fill();
+  // front face
+  c.fillStyle = vgrad(c, yF, 1350, [[0, M[1]], [0.35, M[2]], [1, M[3]]]); c.fillRect(x0, yF, 480, 1350 - yF);
+  c.fillStyle = hgrad(c, x0, 1080, [[0, DEEP], [0.25, 'transparent'], [1, 'transparent']]);
+  c.globalAlpha = 0.6; c.fillRect(x0, yF, 480, 1350 - yF); c.globalAlpha = 1;
+  // veins
+  c.save(); c.beginPath(); c.rect(x0, yT, 480, 1350 - yT); c.clip();
+  for (let i = 0; i < 9; i++) {
+    let x = x0 + R() * 480, y = yT + R() * 60;
+    c.beginPath(); c.moveTo(x, y);
+    for (let k = 0; k < 7; k++) { const nx = x + (R() - 0.3) * 90, ny = y + 20 + R() * 40; c.quadraticCurveTo((x + nx) / 2 + (R() - 0.5) * 40, (y + ny) / 2, nx, ny); x = nx; y = ny; }
+    c.strokeStyle = i % 3 ? M[2] : M[3]; c.globalAlpha = 0.25 + R() * 0.3; c.lineWidth = 0.8 + R() * 1.6; c.stroke();
+  }
+  c.restore(); c.globalAlpha = 1;
+  // lit front edge
+  c.fillStyle = hgrad(c, x0, 1080, [[0, M[2]], [0.6, M[0]], [1, RIM]]); c.globalAlpha = 0.7; c.fillRect(x0, yF - 1, 480, 3); c.globalAlpha = 1;
+  // the hourglass's shadow
+  const sg = c.createRadialGradient(CX - 30, 1084, 10, CX - 30, 1084, 230);
+  sg.addColorStop(0, DEEP); sg.addColorStop(1, 'transparent');
+  c.save(); c.beginPath(); c.rect(x0, yT, 480, 1350 - yT); c.clip(); c.translate(0, 1082); c.scale(1, 0.1); c.globalAlpha = 0.75; c.fillStyle = DEEP; c.beginPath(); c.ellipse(CX - 40, 0, 230, 160, 0, 0, 7); c.fill(); c.restore();
+}
+
+function cap(c, y, h, rx) {
+  // a turned gold disc: side band + lit top face
+  c.fillStyle = goldCyl(c, CX - rx, CX + rx);
+  c.beginPath(); c.ellipse(CX, y + h, rx, 14, 0, 0, Math.PI); c.lineTo(CX - rx, y); c.ellipse(CX, y, rx, 14, 0, Math.PI, 0, true); c.closePath(); c.fill();
+  c.fillStyle = hgrad(c, CX - rx, CX + rx, [[0, G[1]], [0.55, G[3]], [0.85, G[4]], [1, G[2]]]);
+  c.beginPath(); c.ellipse(CX, y, rx, 14, 0, 0, 7); c.fill();
+  // moulding grooves
+  c.strokeStyle = G[0]; c.globalAlpha = 0.6; c.lineWidth = 1.6;
+  for (const f of [0.38, 0.7]) { c.beginPath(); c.ellipse(CX, y + h * f, rx, 14, 0, 0, Math.PI); c.stroke(); }
+  c.globalAlpha = 1;
+}
+
+function post(c, x) {
+  // a turned spindle: beads and coves, cylinder-lit from the right
+  const y0 = TOP + 34, y1 = BOT - 8, n = 120;
+  c.beginPath();
+  const prof = (t) => { const b = Math.abs(Math.sin(t * Math.PI * 5)); return 7.5 + 4.5 * Math.pow(b, 6) + (t < 0.06 || t > 0.94 ? 5 : 0) + 3 * Math.exp(-Math.pow((t - 0.5) / 0.05, 2)); };
+  for (let i = 0; i <= n; i++) { const t = i / n; c.lineTo(x - prof(t), y0 + (y1 - y0) * t); }
+  for (let i = n; i >= 0; i--) { const t = i / n; c.lineTo(x + prof(t), y0 + (y1 - y0) * t); }
+  c.closePath(); c.fillStyle = goldCyl(c, x - 16, x + 16); c.fill();
+}
+
+function bulbPath(c) {
+  c.beginPath();
+  c.moveTo(CX - 124, TOP + 30);
+  c.bezierCurveTo(CX - 178, TOP + 110, CX - 160, NECK - 150, CX - 13, NECK);
+  c.bezierCurveTo(CX - 160, NECK + 150, CX - 178, BOT - 110, CX - 124, BOT - 30);
+  c.lineTo(CX + 124, BOT - 30);
+  c.bezierCurveTo(CX + 178, BOT - 110, CX + 160, NECK + 150, CX + 13, NECK);
+  c.bezierCurveTo(CX + 160, NECK - 150, CX + 178, TOP + 110, CX + 124, TOP + 30);
+  c.closePath();
+}
+
+function sand(c, R) {
+  c.save(); bulbPath(c); c.clip();
+  // the glass interior, a shade darker than the room
+  c.fillStyle = DEEP; c.globalAlpha = 0.32; c.fillRect(CX - 200, TOP, 400, BOT - TOP); c.globalAlpha = 1;
+  // top sand: a shallow crater over the neck
+  c.beginPath(); c.moveTo(CX - 190, 500); c.quadraticCurveTo(CX - 70, 506, CX, 588); c.quadraticCurveTo(CX + 70, 506, CX + 190, 500); c.lineTo(CX + 190, NECK + 2); c.lineTo(CX - 190, NECK + 2); c.closePath();
+  c.fillStyle = hgrad(c, CX - 160, CX + 160, [[0, G[0]], [0.3, G[1]], [0.62, G[2]], [0.84, G[3]], [1, G[1]]]); c.fill();
+  // bottom mound
+  c.beginPath(); c.moveTo(CX - 200, BOT - 26); c.quadraticCurveTo(CX - 80, BOT - 50, CX - 4, 952); c.quadraticCurveTo(CX + 80, BOT - 50, CX + 200, BOT - 26); c.lineTo(CX + 200, BOT); c.lineTo(CX - 200, BOT); c.closePath();
+  c.fillStyle = hgrad(c, CX - 160, CX + 160, [[0, G[0]], [0.35, G[1]], [0.66, G[2]], [0.86, G[3]], [1, G[1]]]); c.fill();
+  // grain speckle, clipped to each heap
+  const topHeap = () => { c.beginPath(); c.moveTo(CX - 190, 500); c.quadraticCurveTo(CX - 70, 506, CX, 588); c.quadraticCurveTo(CX + 70, 506, CX + 190, 500); c.lineTo(CX + 190, NECK + 2); c.lineTo(CX - 190, NECK + 2); c.closePath(); };
+  const botHeap = () => { c.beginPath(); c.moveTo(CX - 200, BOT - 26); c.quadraticCurveTo(CX - 80, BOT - 50, CX - 4, 952); c.quadraticCurveTo(CX + 80, BOT - 50, CX + 200, BOT - 26); c.lineTo(CX + 200, BOT); c.lineTo(CX - 200, BOT); c.closePath(); };
+  for (const [heap, y0, y1] of [[topHeap, 500, NECK], [botHeap, 950, BOT]]) {
+    c.save(); heap(); c.clip();
+    for (let i = 0; i < 2400; i++) { c.fillStyle = R() < 0.5 ? G[0] : G[4]; c.globalAlpha = 0.18 + R() * 0.22; c.fillRect(CX - 190 + R() * 380, y0 + R() * (y1 - y0), 1.3, 1.3); }
+    c.restore();
+  }
+  c.globalAlpha = 1; c.restore();
+}
+
+function stream(c, R) {
+  // the held breath: the falling sand stopped mid-air — a short unbroken neck stream, then grains hanging apart, a gap above the mound
+  c.fillStyle = hgrad(c, CX - 3, CX + 3, [[0, G[1]], [0.5, G[3]], [1, G[2]]]);
+  c.fillRect(CX - 2.6, NECK - 6, 5.2, 58);
+  let y = NECK + 56, gap = 5;
+  while (y < 880) {
+    const spread = (y - NECK) * 0.03, r = 1.8 + R() * 1.9 + (y < 760 ? 0.6 : 0);
+    const x = CX + (R() - 0.5) * 2 * spread;
+    c.fillStyle = G[2]; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    c.fillStyle = G[4]; c.globalAlpha = 0.85; c.beginPath(); c.arc(x + r * 0.35, y - r * 0.35, r * 0.4, 0, 7); c.fill(); c.globalAlpha = 1;
+    y += gap; gap *= 1.075;
+  }
+  // a few loose grains caught off the line
+  for (let i = 0; i < 9; i++) { const yy = 740 + R() * 120, xx = CX + (R() - 0.5) * 14; c.fillStyle = G[3]; c.globalAlpha = 0.8; c.beginPath(); c.arc(xx, yy, 1 + R(), 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+}
+
+function glass(c) {
+  bulbPath(c); c.strokeStyle = M[0]; c.globalAlpha = 0.34; c.lineWidth = 2.4; c.stroke(); c.globalAlpha = 1;
+  // rim-light streaks on the right shoulder of each bulb, a cool thin one on the left
+  const streak = (pts, col, w, a) => { c.beginPath(); c.moveTo(...pts[0]); c.bezierCurveTo(...pts[1], ...pts[2], ...pts[3]); c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = a; c.lineCap = 'round'; c.stroke(); c.globalAlpha = 1; };
+  streak([[CX + 112, TOP + 70], [CX + 150, TOP + 130], [CX + 140, NECK - 180], [CX + 70, NECK - 70]], RIM, 7, 0.55);
+  streak([[CX + 112, TOP + 70], [CX + 150, TOP + 130], [CX + 140, NECK - 180], [CX + 70, NECK - 70]], G[4], 2, 0.9);
+  streak([[CX + 70, NECK + 70], [CX + 140, NECK + 180], [CX + 150, BOT - 130], [CX + 112, BOT - 70]], RIM, 7, 0.45);
+  streak([[CX + 70, NECK + 70], [CX + 140, NECK + 180], [CX + 150, BOT - 130], [CX + 112, BOT - 70]], G[4], 2, 0.8);
+  streak([[CX - 118, TOP + 90], [CX - 150, TOP + 160], [CX - 140, NECK - 190], [CX - 90, NECK - 100]], M[0], 2, 0.35);
+  streak([[CX - 90, NECK + 100], [CX - 140, NECK + 190], [CX - 150, BOT - 160], [CX - 118, BOT - 90]], M[0], 2, 0.3);
+}
+
+function chain(c, R) {
+  // a heavy gold chain (the cover's chains) slack on the plinth, its end slipped over the edge and hanging still
+  const pts = [];
+  const path = [[CX + 40, 1092], [CX - 120, 1094], [700, 1090], [628, 1096], [612, 1130], [610, 1220], [612, 1360]];
+  for (let i = 0; i < path.length - 1; i++) {
+    const [a, b] = [path[i], path[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let s = 0; s < L; s += 1) pts.push([a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L, Math.atan2(b[1] - a[1], b[0] - a[0])]);
+  }
+  const step = 25; let k = 0;
+  for (let i = 0; i < pts.length; i += step, k++) {
+    const [x, y, ang] = pts[i];
+    c.save(); c.translate(x, y); c.rotate(ang);
+    if (k % 2 === 0) {      // face-on oval link
+      c.lineWidth = 8; c.strokeStyle = G[0]; c.beginPath(); c.ellipse(0, 1.5, 19, 12, 0, 0, 7); c.stroke();
+      c.lineWidth = 6.5; c.strokeStyle = vgrad(c, -12, 12, [[0, G[4]], [0.3, G[3]], [0.6, G[2]], [1, G[0]]]); c.beginPath(); c.ellipse(0, 0, 19, 12, 0, 0, 7); c.stroke();
+      c.lineWidth = 1.6; c.strokeStyle = RIM; c.globalAlpha = 0.8; c.beginPath(); c.ellipse(0, 0, 19, 12, 0, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); c.globalAlpha = 1;
+    } else {                // edge-on link: a thick rounded bar
+      c.fillStyle = vgrad(c, -5, 5, [[0, G[3]], [0.45, G[2]], [1, G[0]]]);
+      c.beginPath(); c.roundRect(-19, -5, 38, 10, 5); c.fill();
+      c.fillStyle = G[4]; c.globalAlpha = 0.8; c.fillRect(-13, -3.5, 22, 1.6); c.globalAlpha = 1;
+    }
+    c.restore();
+  }
+}
+
+function grain(c, R) {
+  for (let i = 0; i < 70000; i++) { c.fillStyle = R() < 0.5 ? '#000000' : '#FFFFFF'; c.globalAlpha = 0.03 + R() * 0.035; c.fillRect(R() * 1080, R() * 1350, 1, 1); }
+  c.globalAlpha = 1;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+
+window.posterReady = async () => {
+  await PK.fonts();
+  const cv = document.getElementById('art'), c = cv.getContext('2d'); c.scale(2, 2);
+  const R = rng(1127);
+  ground(c, R); plinth(c, R);
+  post(c, CX - 168);                       // back-left spindle sits behind the glass
+  sand(c, R); stream(c, R); glass(c);
+  post(c, CX + 168);
+  { const b = c.createRadialGradient(CX, NECK + 60, 4, CX, NECK + 60, 170); b.addColorStop(0, G[3]); b.addColorStop(1, 'transparent');
+    c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.28; c.fillStyle = b; c.fillRect(CX - 180, NECK - 120, 360, 360); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  cap(c, TOP, 30, 188); cap(c, BOT - 30, 34, 192);
+  // finial on the top cap
+  c.fillStyle = goldCyl(c, CX - 16, CX + 16); c.beginPath(); c.ellipse(CX, TOP - 14, 16, 12, 0, 0, 7); c.fill();
+  chain(c, R); grain(c, R);
+  // "Follow us here": a drawn stroke from the label curling up-left to the top edge, where Instagram shows Follow
+  const r = document.getElementById('fus').getBoundingClientRect(), W = document.getElementById('arrow');
+  const s = [r.right + 14, r.top + r.height * 0.55], tip = [r.right + 58, 110];
+  const c1 = [s[0] + 70, s[1] + 4], c2 = [tip[0] + 30, tip[1] + 34];
+  el('path', {d: `M ${s[0]},${s[1]} C ${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${tip[0]},${tip[1]}`, fill: 'none', stroke: '#E0C068', 'stroke-width': 4.5, 'stroke-linecap': 'round'}, W);
+  const a = Math.atan2(tip[1] - c2[1], tip[0] - c2[0]);
+  const hd = (t) => [tip[0] + 22 * Math.cos(a + t), tip[1] + 22 * Math.sin(a + t)];
+  const [p1, p2] = [hd(Math.PI - 0.55), hd(Math.PI + 0.55)];
+  el('path', {d: `M ${p1[0]},${p1[1]} L ${tip[0]},${tip[1]} L ${p2[0]},${p2[1]}`, fill: 'none', stroke: '#E0C068', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, W);
+  window.__followArrowTip = [tip[0] / 1080, tip[1] / 1350];
+  window.__colBottom = document.getElementById('col').getBoundingClientRect().bottom;
+};
+</script>
+</body></html>
