@@ -1,0 +1,110 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Nifty +12.3% in the month, best in six years: a long sustained run, not a one-day spike; speed and momentum, tempered by pressures",
+  "news": "pre-market brief: macro pressures (Brent >$95, rupee ~92.4, RBI hike expected Dec 4, gold sliding) against a record month; sober but awake",
+  "brand": "no single company; any logo stays in its plate",
+  "sector": "broad index, crude, currency, bullion: long-exposure light trails over graphite, ticker-board signal light",
+  "moment": "Fri 27 Nov, market open dawn: cold pre-open blue-grey, first signal light arriving",
+  "hook_word": "OPEN / RUN: a fast streak of light, not a sunrise glow"
+ },
+ "theme": "first-light-citron",
+ "accent": "#D4F03C",
+ "counter": "#FF4F9A",
+ "gain": "#D4F03C",
+ "loss": "#FF4F9A",
+ "ground": ["#0D1114", "#162026"],
+ "base": "#0D1114",
+ "type": "#F2F6EE",
+ "type_soft": "#A9B8B6",
+ "tint": "#1D2B33",
+ "plate": "#131B20",
+ "hairline": "rgba(242,246,238,0.18)",
+ "cover": {
+  "sky": ["#0A0E11", "#10202A", "#1D3B46", "#4F7F82", "#B8D3C4", "#EAF2DC"],
+  "sky_note": "top-to-horizon pre-open: graphite, ink teal-slate, steel teal, sea-glass, pale fog; streak trails in citron",
+  "streaks": ["#D4F03C", "#9BB82A", "#F2F6EE"],
+  "title": "#F2F6EE",
+  "kicker": "#D4F03C",
+  "accent_share": "citron owns the speed streaks and one hero number, about 5-8% of the frame; one rose pressure sliver as counter",
+  "link": "studio/posters/premarket-2026-11-27-cover will get its own color.json via a later colorist choose; intended: this ground, citron streaks (inspired by the editor's long-exposure speed-streak reference, hue deliberately moved from orange to citron), rose counter"
+ },
+ "grade_vf": "eq=contrast=1.06:saturation=1.05:gamma=0.98,colorbalance=rs=-0.02:bs=0.04:rh=0.02:bh=-0.02,noise=alls=3:allf=t",
+ "approved": [
+  "#0A0E11",
+  "#0D1114",
+  "#10202A",
+  "#131B20",
+  "#162026",
+  "#1D2B33",
+  "#1D3B46",
+  "#4F7F82",
+  "#546B00",
+  "#9BB82A",
+  "#A9B8B6",
+  "#B8D3C4",
+  "#D4F03C",
+  "#DDE6DB",
+  "#E8EDE4",
+  "#EAF2DC",
+  "#F2F6EE",
+  "#FF4F9A",
+  "#FFD0E2",
+  "#FFE3EE",
+  "#9A1F58",
+  "#3B4A4F",
+  "rgba(242,246,238,0.18)"
+ ],
+ "why": "First-light citron: a cold graphite pre-open ground with one fast citron streak of light, extrapolated from the reference's speed-streak on black but moved off orange (amber/orange used in 3 of last 5 posts) into a cool, lime-yellow family. Rose counter for the pressures. Light fog slides alternate with graphite so no neighbours share a ground. Type F2F6EE on 0D1114 is ~17:1, citron ~14:1, rose ~6:1; olive 546B00 on fog ~5:1.",
+ "slides": {
+  "2": {
+   "ground": ["#0D1114", "#162026"],
+   "ink": "#F2F6EE", "soft": "#A9B8B6", "accent": "#D4F03C",
+   "gain": "#D4F03C", "loss": "#FF4F9A",
+   "shape": ["#1D2B33", "#4F7F82", "#D4F03C"],
+   "palette": {"ground": "#0D1114", "accent": "#D4F03C"}
+  },
+  "3": {
+   "ground": ["#E8EDE4", "#DDE6DB"],
+   "ink": "#10202A", "soft": "#3B4A4F", "accent": "#546B00",
+   "gain": "#546B00", "loss": "#9A1F58",
+   "shape": ["#B8D3C4", "#4F7F82", "#D4F03C"],
+   "palette": {"ground": "#E8EDE4", "accent": "#546B00"}
+  },
+  "4": {
+   "ground": ["#10202A", "#1D3B46"],
+   "ink": "#F2F6EE", "soft": "#B8D3C4", "accent": "#D4F03C",
+   "gain": "#D4F03C", "loss": "#FF4F9A",
+   "shape": ["#4F7F82", "#0D1114", "#D4F03C"],
+   "palette": {"ground": "#10202A", "accent": "#D4F03C"}
+  },
+  "5": {
+   "ground": ["#FFE3EE", "#FFD0E2"],
+   "ink": "#0D1114", "soft": "#3B4A4F", "accent": "#9A1F58",
+   "gain": "#546B00", "loss": "#9A1F58",
+   "shape": ["#FF4F9A", "#10202A", "#D4F03C"],
+   "palette": {"ground": "#FFE3EE", "accent": "#9A1F58"}
+  },
+  "6": {
+   "ground": ["#0A0E11", "#131B20"],
+   "ink": "#F2F6EE", "soft": "#A9B8B6", "accent": "#D4F03C",
+   "gain": "#D4F03C", "loss": "#FF4F9A",
+   "shape": ["#1D2B33", "#9BB82A", "#D4F03C"],
+   "palette": {"ground": "#0A0E11", "accent": "#D4F03C"}
+  },
+  "7": {
+   "ground": ["#E8EDE4", "#EAF2DC"],
+   "ink": "#10202A", "soft": "#3B4A4F", "accent": "#546B00",
+   "gain": "#546B00", "loss": "#9A1F58",
+   "shape": ["#B8D3C4", "#10202A", "#D4F03C"],
+   "palette": {"ground": "#E8EDE4", "accent": "#546B00"}
+  },
+  "8": {
+   "ground": ["#D4F03C", "#EAF2DC"],
+   "ink": "#0D1114", "soft": "#10202A", "accent": "#0D1114",
+   "gain": "#546B00", "loss": "#9A1F58",
+   "shape": ["#0D1114", "#4F7F82", "#F2F6EE"],
+   "palette": {"ground": "#D4F03C", "accent": "#0D1114"}
+  }
+ }
+}

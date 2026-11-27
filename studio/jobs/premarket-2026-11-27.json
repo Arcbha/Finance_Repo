@@ -14,17 +14,21 @@
   {
    "stage": "picks",
    "at": "2026-11-27T02:05:50Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-27T02:08:03Z"
   }
  ],
  "command": "/premarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "facts notes + colour",
- "updated": "2026-11-27T02:06:02Z",
+ "stage": "colour",
+ "next": "cover (poster-artist)",
+ "updated": "2026-11-27T02:08:03Z",
  "branch": "main",
  "where": "github",
  "agent": "colorist",
- "progress": "facts + colour",
+ "progress": "",
  "heartbeat": "2026-11-27T02:06:02Z"
 }
