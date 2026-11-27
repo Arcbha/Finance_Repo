@@ -1,5 +1,5 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 15:03 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 15:06 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
@@ -17,10 +17,10 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 15:03 UTC
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · stranded-boat-under-ghost-waterline → night-water-gauge → clay-sluice-gate → night-vessel-drain → rate-ladder-overshoot → earth-surplus-to-deficit → bone-calendar-ring → ultramarine-refill-follow · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · rate-ladder-overshoot (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 8 palettes, new vs 45 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Clash Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 3.3/7% · 2: 3.2/45% · 3: 3.4/21% · 4: 2.8/53% · 5: 2.3/25% · 6: 2.9/37% · 7: 3.3/27% · 8: 3.5/17% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 3.3/7% · 2: 3.2/45% · 3: 3.4/22% · 4: 2.8/53% · 5: 2.4/25% · 6: 2.9/37% · 7: 3.3/26% · 8: 3.5/17% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Shareable · every video slide has audio · 7 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)

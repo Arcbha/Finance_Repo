@@ -1,7 +1,7 @@
 {
  "date": "2026-11-27",
  "edition": "evening",
- "status": "building",
+ "status": "built",
  "made": "2026-11-27T19:30:00+05:30",
  "decide_by": "2026-11-27T19:30:00+05:30",
  "excluded": [
@@ -118,5 +118,6 @@
   }
  ],
  "notes": "Figures from Mint reads on 2026-11-27; the primary second source must be confirmed at build time. Gold/RBI repatriation and IT stocks left out: gold is excluded by the pre-market, IT coverage was thin.",
- "chosen": "c1"
+ "chosen": "c1",
+ "slug": "evening-2026-11-27"
 }
