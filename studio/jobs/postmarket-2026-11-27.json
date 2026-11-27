@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-11-27T10:47:09Z",
    "note": "/postmarket 2026-11-27"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-11-27T10:48:14Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "gather",
- "updated": "2026-11-27T10:47:09Z",
+ "stage": "picks",
+ "next": "desk-editor picks, then colorist + cover",
+ "updated": "2026-11-27T10:48:14Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "storyteller",
+ "progress": ""
 }
