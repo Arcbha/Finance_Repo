@@ -3,6 +3,12 @@
   "kind": "revise",
   "note": "Add the solo follow slide as the LAST slide (end + follow line from studio/follow/lines.json, not resting, different from slide 3's big-break-down); the receipt becomes second-last. Keep everything else. Rule E-053 / engine/CAROUSEL.md § Slide 3; gates Follow slide + Follow visible must pass. ALSO on slide 3: set 'Something big just hit the market? Follow Rupee Mechanics' in the post's contrasting accent from color.json (it is in the body colour now) — gate Follow accent must pass.",
   "added": "2026-11-27T07:41:06+05:30",
-  "status": "pending",
-  "by": "chat"
+  "status": "limited",
+  "by": "chat",
+  "started": "2026-11-27T08:00:32+05:30",
+  "attempts": 1,
+  "account": "main",
+  "retry_at": "2026-11-27T09:32:00+05:30",
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 09:32 IST.",
+  "finished": "2026-11-27T08:01:53+05:30"
 }
