@@ -61,7 +61,7 @@
     "Gold's price on Friday, to $3,622.91 an ounce.",
     "about 2%",
     "MCX gold",
-    "Gold futures on MCX, India's commodity exchange, rose about 2%.",
+    "Gold futures on MCX, India's commodity exchange, rose about 2% in price.",
     "about 2.7%",
     "This week",
     "Gold is up about 2.7% this week, as of Friday."
@@ -139,8 +139,8 @@
    "look": "assay-tile-shelf",
    "source": "data:assay element tiles",
    "palette": {
-    "ground": "#141B3A",
-    "accent": "#E0C068"
+    "ground": "#0D2230",
+    "accent": "#C8D8E8"
    },
    "cite": "notes.md S1 (+4.6%, $43.40) · P1 (platinum +2.6%) · P2 (palladium +3.3%) · P3 (weekly gains)",
    "chromeInk": "light"

@@ -1,5 +1,5 @@
 FAIL — 3 gate(s)
-carousel gold-rebound · 9 slides · theme noir · 2026-11-27 08:12 UTC
+carousel gold-rebound · 9 slides · theme noir · 2026-11-27 08:13 UTC
 ✓ Slide count · 9 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last

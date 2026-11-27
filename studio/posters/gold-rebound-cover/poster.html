@@ -30,13 +30,14 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 window.posterReady = async () => {
   await PK.fonts();
   // top block: three gilded lines in the dark beside the raised face; line step = the font size (line-height 1)
-  const px = PK.fitWidth('#l2', 268);
+  const px = 96;   // the house heading step (type ladder: tag 28 · body 44 · heading 96 · one hero); was fit-to-width 101
+  document.querySelector('#l2').style.fontSize = px + 'px';
   for (const s of ['#l1', '#l3']) document.querySelector(s).style.fontSize = px + 'px';
   const top = document.getElementById('top'); top.style.fontSize = px + 'px'; top.style.top = (132 + 30 + 30) + 'px';
   // bottom block: the claim's biggest line ("Fed bill.") on the darkened ground, bottom-right; 32 px between its two lines
   const big = Math.max(132, Math.round(px * 1.25));
   const l5 = document.getElementById('l5'), l4 = document.getElementById('l4');
-  l5.style.fontSize = big + 'px'; l4.style.fontSize = Math.round(big * 0.56) + 'px'; l4.style.marginBottom = '32px';
+  l5.style.fontSize = big + 'px'; l4.style.fontSize = '96px'; l4.style.marginBottom = '32px';
   const bot = document.getElementById('bot'); bot.style.fontSize = big + 'px';
   bot.style.top = (1256 - bot.offsetHeight) + 'px';
   window.__t = {px, big};
