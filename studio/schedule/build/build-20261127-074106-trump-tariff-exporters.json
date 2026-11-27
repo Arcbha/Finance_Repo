@@ -3,11 +3,14 @@
   "kind": "revise",
   "note": "Add the solo follow slide as the LAST slide (end + follow line from studio/follow/lines.json, not resting, different from slide 3's big-break-down); the receipt becomes second-last. Keep everything else. Rule E-053 / engine/CAROUSEL.md § Slide 3; gates Follow slide + Follow visible must pass. ALSO on slide 3: set 'Something big just hit the market? Follow Rupee Mechanics' in the post's contrasting accent from color.json (it is in the body colour now) — gate Follow accent must pass.",
   "added": "2026-11-27T07:41:06+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "started": "2026-11-27T14:32:07+05:30",
   "attempts": 2,
   "account": "main",
   "retry_at": "2026-11-27T09:32:00+05:30",
-  "finished": "2026-11-27T08:01:53+05:30"
+  "finished": "2026-11-27T14:36:19+05:30",
+  "verdict": "FAIL — 2 gate(s)",
+  "preview": "studio/carousels/trump-tariff-exporters/contact.jpg",
+  "summary": "ment:** slide 3 has no `followArrowTip`, and its arrow ends about 160 px above the footer. The gate wants the arrow to end at the top edge, so it needs a redesign that wasn't in this note. - **Not done:** the full audit loop, the desk-editor's final read and the `editorOverrides` entry for this fix."
 }
