@@ -1,0 +1,19 @@
+{
+ "id": "gold-rebound",
+ "started": "2026-11-27T07:18:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-27T07:18:36Z",
+   "note": "/carousel gold-rebound"
+  }
+ ],
+ "command": "/carousel gold-rebound",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-11-27T07:18:36Z",
+ "branch": "claude/hopeful-einstein-cjwm9o",
+ "where": "chat",
+ "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
+}
