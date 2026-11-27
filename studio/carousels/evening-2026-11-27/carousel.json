@@ -1,7 +1,7 @@
 {
  "story": "evening-2026-11-27",
  "title": "India's banking cash just ran dry",
- "theme": "paper",
+ "theme": "storybook",
  "facts": "studio/carousels/evening-2026-11-27/notes.md (every on-screen figure on two sources; row numbers in each cite)",
  "structure": {
   "HOOK": 1,
@@ -42,8 +42,8 @@
    "title": "Banks' ₹11 lakh crore cash cushion is gone.",
    "sub": "",
    "palette": {
-    "ground": "#EFE7DA",
-    "accent": "#3D2BFF"
+    "ground": "#B9798F",
+    "accent": "#FF7B5C"
    },
    "coverTest": {
     "claim": "Banks' ₹11 lakh crore cash cushion is gone.",
@@ -77,10 +77,10 @@
   },
   {
    "type": "clip",
-   "look": "night-water-gauge",
+   "look": "storybook-night-well",
    "slot": "data",
    "component": "LOCK-IN",
-   "source": "data:gauge fallen below zero",
+   "source": "data:painted night well, the water gauge below its coral zero mark",
    "src": "studio/carousels/evening-2026-11-27/build/slide-2.png",
    "frame": 0,
    "y": 0.5,
@@ -95,30 +95,26 @@
    ],
    "cite": "notes.md rows 11 (deficit ₹47,641 crore, RBI), 12 (call money 5.76% vs MSF 5.75%, RBI)",
    "palette": {
-    "ground": "#1A1260",
-    "accent": "#9FB0FF"
+    "ground": "#121C4A",
+    "accent": "#FF7B5C"
    }
   },
   {
    "type": "clip",
-   "look": "clay-sluice-gate",
+   "look": "storybook-dawn-sluice",
    "slot": "signature-follow",
    "component": "BODY 1",
-   "source": "claude:code-drawn clay sluice gate on a dam wall",
+   "source": "claude:painted dawn dam, figures turning the wheel that lifts the sluice",
    "src": "studio/carousels/evening-2026-11-27/build/slide-3.png",
    "frame": 0,
    "y": 0.5,
    "chromeInk": "dark",
-   "art": "a clay sluice gate on a dam wall, the gate lifted back, with a dotted line where the water stood, behind the text",
-   "textOn": "scrim",
+   "art": "a painted dawn dam: two small figures turn the wheel that lifts the sluice gate; the released jade water runs into the valley, behind the text on a soft mist",
+   "textOn": "mist plate",
    "follow": "macro-in-rupees",
    "followArrow": "up-left",
-   "followArrowTip": [
-    0.383,
-    0.061
-   ],
-   "followStyle": "starline",
-   "followForm": "dotted star-trail climbing from the sign-off to a four-point star at the top",
+   "followStyle": "kite",
+   "followForm": "kite string from the dam keeper's hand to the header; follow line painted on a riverbank signboard",
    "copy": [
     "The U-turn",
     "A rule built for a flood.",
@@ -130,16 +126,22 @@
    ],
    "cite": "notes.md rows 1 (floor 99% to 90% from 1 Dec), 2 (99% in October), 5-6 (FCNR-B, about $133 bn)",
    "palette": {
-    "ground": "#D9B97A",
-    "accent": "#2A1CC9"
-   }
+    "ground": "#F8D6D2",
+    "accent": "#C2364F"
+   },
+   "followPointer": "the sluice-keeper on the dam flies a coral kite; its string climbs the dam and runs along the top margin to Instagram's Follow button",
+   "followCarrier": "a painted wooden signboard staked on the river bank below the dam",
+   "followArrowTip": [
+    0.383,
+    0.061
+   ]
   },
   {
    "type": "clip",
-   "look": "night-vessel-drain",
+   "look": "storybook-four-canals",
    "slot": "explainer",
    "component": "REHOOK 1",
-   "source": "data:vessel level dropping through four marks",
+   "source": "data:painted night lake drained by four canals under the milky way",
    "src": "studio/carousels/evening-2026-11-27/build/slide-4.png",
    "frame": 0,
    "y": 0.5,
@@ -157,16 +159,16 @@
    ],
    "cite": "notes.md rows 15 (dollar sales, VRRR, OMOs, sell-buy swaps), 22 (RBI 4 Dec)",
    "palette": {
-    "ground": "#0B0A1F",
-    "accent": "#9FB0FF"
+    "ground": "#1F1640",
+    "accent": "#FF7B5C"
    }
   },
   {
    "type": "clip",
-   "look": "rate-ladder-overshoot",
+   "look": "storybook-sunrise-ledges",
    "slot": "wild",
    "component": "BODY 2",
-   "source": "claude:a rate ladder with the overnight marker above the emergency rate",
+   "source": "data:painted sunrise mountain, three ledges repo / emergency rate / overnight money",
    "src": "studio/carousels/evening-2026-11-27/build/slide-5.png",
    "frame": 0,
    "y": 0.5,
@@ -185,20 +187,20 @@
    ],
    "cite": "notes.md rows 12 (call money 5.76%, MSF 5.75%), 13 (repo 5.50%), explainer: NBFCs roll short-term paper",
    "palette": {
-    "ground": "#E7E4F2",
-    "accent": "#3D2BFF"
+    "ground": "#FFC98A",
+    "accent": "#A8302A"
    }
   },
   {
    "type": "clip",
-   "look": "earth-surplus-to-deficit",
+   "look": "storybook-flood-to-desert",
    "slot": "proof",
    "component": "REHOOK 2",
-   "source": "data:surplus bar and deficit bars around a zero line",
+   "source": "data:painted valley, September's flood turning into November's cracked bed, one cloud of RBI rain",
    "src": "studio/carousels/evening-2026-11-27/build/slide-6.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "copy": [
     "The swing",
     "From flood to shortfall.",
@@ -212,20 +214,20 @@
    ],
    "cite": "notes.md rows 14 (about ₹1.7 lakh crore, three auctions), 8 (surplus about ₹11 lakh crore, September), 9-10 (deficit 21 Nov, first in five months)",
    "palette": {
-    "ground": "#3A2A14",
-    "accent": "#9FB0FF"
+    "ground": "#D6EBE0",
+    "accent": "#C2364F"
    }
   },
   {
    "type": "clip",
-   "look": "bone-calendar-ring",
+   "look": "storybook-stargazer",
    "slot": "explainer",
    "component": "CLOSING",
-   "source": "claude:calendar page with the 4 ringed",
+   "source": "claude:painted stargazer reading the 4 Dec star ring",
    "src": "studio/carousels/evening-2026-11-27/build/slide-7.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "cta": "Save this. After 4 Dec, is overnight money still above 5.75% per year?",
    "copy": [
     "What to watch",
@@ -238,16 +240,16 @@
    ],
    "cite": "notes.md rows 1 (1 Dec), 22 (4 Dec), 21 (deficit Jan-Mar expected), 12 (5.75%)",
    "palette": {
-    "ground": "#EFE7DA",
-    "accent": "#3D2BFF"
+    "ground": "#173E7A",
+    "accent": "#FF7B5C"
    }
   },
   {
    "type": "end",
-   "look": "ultramarine-refill-follow",
+   "look": "storybook-moonlit-refill",
    "slot": "follow",
    "component": "CTA",
-   "source": "follow:updates-caught-up",
+   "source": "claude:painted moonlit river refilling, the boat Banks afloat",
    "follow": "updates-caught-up",
    "line": "Missed today's market? A few slides, and you're caught up.",
    "cta": "Follow Rupee Mechanics for daily capital market updates.",
@@ -262,10 +264,16 @@
    ],
    "chromeInk": "light",
    "palette": {
-    "ground": "#3D2BFF",
-    "accent": "#E0B45A"
+    "ground": "#0F3B3A",
+    "accent": "#FF7B5C"
+   },
+   "chromeColors": {
+    "wm": "#CDE6DD",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
    }
   }
  ],
- "caption": "The banking system ran out of spare cash.\n\nBanks held a surplus of about ₹11 lakh crore in September. By 26 November the system was ₹47,641 crore short, RBI data shows. Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.\n\nOn Friday the RBI eased its daily cash reserve rule: banks must now keep at least 90% of their requirement each day from 1 December, down from 99%. The CRR itself stays at 3% of deposits. The cash drained through dollar sales, reverse-repo auctions, bond sales and swaps, and the RBI has lent about ₹1.7 lakh crore in three repo auctions.\n\nWhy it matters: short-term borrowing got dearer before the RBI's 4 December decision, and NBFCs feel it first because they roll over short-term paper. Economists expect the deficit to last into January to March.\n\nSave this and check one number after 4 December: is overnight money still above 5.75% per year? Follow Rupee Mechanics for daily capital market updates.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide."
+ "caption": "The banking system ran out of spare cash.\n\nBanks held a surplus of about ₹11 lakh crore in September. By 26 November the system was ₹47,641 crore short, RBI data shows. Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.\n\nOn Friday the RBI eased its daily cash reserve rule: banks must now keep at least 90% of their requirement each day from 1 December, down from 99%. The CRR itself stays at 3% of deposits. The cash drained through dollar sales, reverse-repo auctions, bond sales and swaps, and the RBI has lent about ₹1.7 lakh crore in three repo auctions.\n\nWhy it matters: short-term borrowing got dearer before the RBI's 4 December decision, and NBFCs feel it first because they roll over short-term paper. Economists expect the deficit to last into January to March.\n\nSave this and check one number after 4 December: is overnight money still above 5.75% per year? Follow Rupee Mechanics for daily capital market updates.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide.",
+ "version": "v2 — storybook illustration (editor 2026-11-27, art style studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg)"
 }

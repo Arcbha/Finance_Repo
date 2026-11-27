@@ -1,26 +1,24 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<title>Evening deep dive 27 Nov slides</title>
+<title>Evening deep dive 27 Nov slides v2</title>
 <link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
 <!--
-  Bespoke still slides 2-8 of the evening-2026-11-27 carousel (banking liquidity, the RBI's CRR U-turn).
-  Visual language: the dry reservoir: ink-night gauges, a clay sluice, a rate ladder, ink and bone.
-  Every colour comes from color.json "slides" (window.C, injected by tools/render_slides.py): iron gate, no hex typed
-  here; white/black only as neutral light, shadow and grain.
-  Type: Clash Display (has the rupee sign) headings + hero, Satoshi body and tags.
-  Ladder: tag 28 · body 44 · heading 96 · one hero >= 118 a slide. One left edge x 72, content y 150-1180.
+  v2 (editor 2026-11-27): every slide is a storybook scene, in the art style of
+  studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg — flat-painterly layered land, stipple and grain,
+  deep starry skies and pastel dawns, small figures, text set into the calm part of the scene. Learned, not copied.
+  One journey: dry dusk (cover) → night well (2) → the sluice (3) → four canals (4) → the sunrise climb (5)
+  → flood to desert (6) → the stargazer (7) → the moonlit refill (8).
+  Every colour comes from color.json v2 "slides" (window.C, injected by tools/render_slides.py) — iron gate: no hex
+  typed here; white/black only as neutral light, shadow and grain.
+  Copy and text positions are v1's (facts, spacing and type ladder already passed): tag 28 · body 44 · heading 96 · one hero.
 -->
 <style>
   html,body{margin:0;padding:0;background:#000}
   .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
   .slide.on{display:block}
   .bg{position:absolute;inset:0}
-  .glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 82% 16%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%),radial-gradient(120% 90% at 50% 60%,rgba(0,0,0,0) 55%,rgba(0,0,0,.30) 100%)}
-  .slide.light .glow{background:radial-gradient(70% 55% at 82% 14%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),radial-gradient(130% 100% at 50% 65%,rgba(0,0,0,0) 60%,rgba(0,0,0,.08) 100%)}
-  .depth{position:absolute;inset:0;pointer-events:none;background:linear-gradient(158deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.42) 100%)}
-  .depthl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.16) 100%)}
   svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
-  .grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.13;mix-blend-mode:overlay;width:1080px;height:1350px}
   .kicker{position:absolute;left:72px;top:150px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
   .h{position:absolute;left:72px;font:600 96px/102px 'Clash Display','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--ink)}
   .hero{position:absolute;left:66px;font:700 200px/.86 'Clash Display','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--acc)}
@@ -28,31 +26,34 @@
   .body.soft{color:var(--soft)}
   .rehook{position:absolute;left:72px;width:900px;font:700 44px/1.15 'Satoshi',sans-serif;color:var(--acc);text-wrap:balance}
   .tag{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
-  .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:796px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+  .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:796px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
   .li{position:absolute;left:72px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:22px;align-items:center;white-space:nowrap}
   .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--acc)}
-  .scrim{position:absolute;inset:0}
+  .ink-shadow .h,.ink-shadow .hero,.ink-shadow .body,.ink-shadow .li,.ink-shadow .rehook,.ink-shadow .tag,.ink-shadow .kicker{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute">
-  <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
-  <filter id="gb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="60"/></filter>
+  <filter id="glowf" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
 </svg>
 
-<!-- 2 · lock-in (data): the shortfall -->
-<section class="slide dark" id="s2"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a2"></svg>
+<!-- 2 · lock-in (data): the night well — the village's water is below the zero mark -->
+<section class="slide ink-shadow" id="s2"><div class="bg"></div><svg class="art" id="a2"></svg>
   <div class="kicker">The shortfall, 26 November</div>
   <div class="h" style="top:214px">Banks ran short</div>
   <div class="h" style="top:316px">of cash.</div>
-  <div class="hero" style="top:462px;color:var(--loss)">₹47,641</div>
+  <div class="hero" style="top:462px;color:var(--acc)">₹47,641</div>
   <div class="tag" style="left:72px;top:668px">crore short in the banking system, RBI data shows.</div>
   <div class="body" style="top:738px;width:700px">Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.</div>
   <div class="body soft" style="top:960px;width:700px">Banks now borrow from the RBI every day to square their books.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 3 · signature-follow (BODY 1): the U-turn; Follow Rupee Mechanics + arrow -->
-<section class="slide light" id="s3"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a3"></svg><div class="scrim" id="sc3"></div>
+<!-- 3 · signature-follow (BODY 1): the sluice gate on a dawn-pink dam; Follow Rupee Mechanics + star trail -->
+<section class="slide" id="s3"><div class="bg"></div><svg class="art" id="a3"></svg>
   <div class="kicker">The U-turn</div>
   <div class="h" style="top:214px">A rule built</div>
   <div class="h" style="top:316px">for a flood.</div>
@@ -61,17 +62,17 @@
   <div class="body" style="top:660px;width:620px">In October, the RBI raised the daily floor to 99% of the requirement.</div>
   <div class="body" style="top:836px;width:700px">It was meant to soak up rupees from $133 billion of dollar deposits.</div>
   <div class="body soft" style="top:1016px;width:700px">From 1 December, the floor is 90% of the requirement again.</div>
-  <div class="tag" style="left:72px;top:1168px;color:var(--follow,var(--acc));font-weight:700">Follow Rupee Mechanics for policy moves, explained in rupees.</div>
-  <svg class="art" id="trail" viewBox="0 0 1080 1350"><g style="stroke:var(--follow);fill:none;stroke-width:5;stroke-linecap:round" stroke-dasharray="1 20"><path d="M1010 1180 C1060 900 1060 400 1020 160 C1000 100 700 96 440 88"/></g><g style="fill:var(--follow)"><circle cx="1010" cy="1180" r="9"/><circle cx="414" cy="86" r="13"/><path d="M414 56 L421 79 L444 86 L421 93 L414 116 L407 93 L384 86 L407 79Z"/></g></svg>
+  <div class="tag" style="left:72px;top:1168px;color:var(--follow,var(--acc));font-weight:700;z-index:2">Follow Rupee Mechanics for policy moves, explained in rupees.</div>
+  <svg class="art" id="trail" viewBox="0 0 1080 1350"></svg>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 4 · explainer: where the cash went; rehook -->
-<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a4"></svg>
+<!-- 4 · explainer: the lake drained four ways under the milky way -->
+<section class="slide ink-shadow" id="s4"><div class="bg"></div><svg class="art" id="a4"></svg>
   <div class="kicker">Where the cash went</div>
   <div class="h" style="top:214px">The flood drained</div>
   <div class="h" style="top:316px">four ways.</div>
-  <div class="hero" style="top:456px;color:var(--loss)">4</div>
+  <div class="hero" style="top:456px;color:var(--acc)">4</div>
   <div class="tag" style="left:72px;top:650px">RBI tools that pulled the surplus out.</div>
   <div class="li" style="top:724px"><span class="dot"></span>It sold dollars to steady the rupee.</div>
   <div class="li" style="top:794px"><span class="dot"></span>It ran reverse-repo auctions (VRRR).</div>
@@ -81,8 +82,8 @@
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 5 · WILD (BODY 2): the rate ladder, the hike before the hike -->
-<section class="slide light" id="s5"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a5"></svg>
+<!-- 5 · WILD (BODY 2): the sunrise climb — three ledges, the top one higher than the emergency rate -->
+<section class="slide" id="s5"><div class="bg"></div><svg class="art" id="a5"></svg>
   <div class="kicker">Cash got dearer first</div>
   <div class="h" style="top:214px">Cash costs more</div>
   <div class="h" style="top:316px">than the repo rate.</div>
@@ -93,20 +94,20 @@
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 6 · proof: the swing; rehook -->
-<section class="slide dark" id="s6"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a6"></svg>
+<!-- 6 · proof: from flood to desert, one cloud of RBI rain -->
+<section class="slide" id="s6"><div class="bg"></div><svg class="art" id="a6"></svg>
   <div class="kicker">The swing</div>
   <div class="h" style="top:214px">From flood</div>
   <div class="h" style="top:316px">to shortfall.</div>
-  <div class="hero" style="top:456px;font-size:118px;color:var(--acc)">₹1.7 lakh crore</div>
+  <div class="hero" style="top:456px;font-size:118px;color:var(--gain)">₹1.7 lakh crore</div>
   <div class="tag" style="left:72px;top:574px">The RBI lent this much in three repo auctions.</div>
   <div class="body" style="top:872px;width:900px">A surplus of about ₹11 lakh crore in September became a deficit by 21 Nov, the first in five months.</div>
   <div class="rehook" style="top:1070px;width:900px">So what is left for the RBI to pull on 4 December?</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 7 · closing + CTA -->
-<section class="slide light" id="s7"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a7"></svg>
+<!-- 7 · closing + CTA: the stargazer reads the date in the sky -->
+<section class="slide ink-shadow" id="s7"><div class="bg"></div><svg class="art" id="a7"></svg>
   <div class="kicker">What to watch</div>
   <div class="h" style="top:214px">What to watch</div>
   <div class="h" style="top:316px">next.</div>
@@ -118,12 +119,12 @@
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
-<!-- 8 · the solo follow slide. Line: updates-caught-up -->
-<section class="slide dark" id="s8"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a8"></svg>
+<!-- 8 · the solo follow slide: the river refills under the moon. Line: updates-caught-up -->
+<section class="slide ink-shadow" id="s8"><div class="bg"></div><svg class="art" id="a8"></svg>
   <div class="h fit" style="top:214px">Missed today's market?</div>
   <div class="h fit" style="top:316px">A few slides, and</div>
   <div class="h fit" style="top:418px">you're caught up.</div>
-  <div class="hero fit" style="top:660px;font-size:84px;color:var(--ink)">Follow Rupee Mechanics</div>
+  <div class="hero fit" style="top:660px;font-size:84px;color:var(--acc)">Follow Rupee Mechanics</div>
   <div class="body" style="top:790px;width:820px">for daily capital market updates.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
@@ -131,129 +132,322 @@
 <script>
 const S = n => (window.C.slides || {})[String(n)] || (window.C.slides || {})[n];
 const NS = 'http://www.w3.org/2000/svg';
+const W = 1080, H = 1350;
 function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e }
-function rng(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280 }
-function lgrad(svg, id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) {
-  let defs = svg.querySelector('defs') || el('defs', {}, svg);
-  const g = el('linearGradient', { id, x1, y1, x2, y2 }, defs);
-  stops.forEach((c, i) => el('stop', { offset: i / Math.max(1, stops.length - 1), 'stop-color': c[0] || c, 'stop-opacity': c[1] === undefined ? 1 : c[1] }, g));
+function rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647 }
+let gid = 0;
+function defs(svg) { return svg.querySelector('defs') || el('defs', {}, svg) }
+function lin(svg, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) {
+  const id = 'l' + (++gid), g = el('linearGradient', { id, x1, y1, x2, y2 }, defs(svg));
+  stops.forEach((c, i) => { const [col, op] = Array.isArray(c) ? c : [c, 1]; el('stop', { offset: i / Math.max(1, stops.length - 1), 'stop-color': col, 'stop-opacity': op }, g) });
   return `url(#${id})`;
 }
-function rgrad(svg, id, color, inner = .6, outer = 0) {
-  let defs = svg.querySelector('defs') || el('defs', {}, svg);
-  const g = el('radialGradient', { id }, defs);
-  el('stop', { offset: 0, 'stop-color': color, 'stop-opacity': inner }, g);
-  el('stop', { offset: .45, 'stop-color': color, 'stop-opacity': inner * .35 }, g);
-  el('stop', { offset: .75, 'stop-color': color, 'stop-opacity': inner * .1 }, g);
-  el('stop', { offset: 1, 'stop-color': color, 'stop-opacity': outer }, g);
+function rad(svg, col, op = .6, cx = .5, cy = .5) {
+  const id = 'r' + (++gid), g = el('radialGradient', { id, cx, cy, r: .5 }, defs(svg));
+  [[0, op], [.35, op * .5], [.7, op * .12], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': col, 'stop-opacity': a }, g));
   return `url(#${id})`;
 }
-function dust(svg, col, n, seed, ya, yb, xa = 0, xb = 1080) {
+// a painterly ridge: summed sines + seeded noise, closed to the bottom (or to `floor`)
+function ridgeD(y, amp, seed, opts = {}) {
+  const r = rng(seed), f = [r() * 6, r() * 6, r() * 6], k = opts.k || [1.3, 3.1, 7.7], x0 = opts.x0 ?? -20, x1 = opts.x1 ?? W + 20, floor = opts.floor ?? H + 20;
+  let d = '';
+  for (let x = x0, i = 0; x <= x1; x += 12, i++) {
+    const t = x / W, yy = y + amp * (Math.sin(t * Math.PI * k[0] + f[0]) * .6 + Math.sin(t * Math.PI * k[1] + f[1]) * .28 + Math.sin(t * Math.PI * k[2] + f[2]) * .12) + (opts.tilt || 0) * (t - .5);
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + yy.toFixed(1);
+  }
+  return d + `L${x1} ${floor}L${x0} ${floor}Z`;
+}
+function ridge(svg, y, amp, seed, fill, opts = {}) { return el('path', { d: ridgeD(y, amp, seed, opts), fill, filter: opts.nowob ? '' : 'url(#wob)', opacity: opts.op ?? 1 }, svg) }
+// stipple: tiny dots inside a path (clipped) — the reference's speckled shading
+function stipple(svg, d, col, n, seed, ya, yb, xa = 0, xb = W, rmax = 2.4, op = .5) {
+  const id = 'c' + (++gid), cp = el('clipPath', { id }, defs(svg)); el('path', { d }, cp);
+  const g = el('g', { 'clip-path': `url(#${id})` }, svg), r = rng(seed);
+  for (let i = 0; i < n; i++) { const y = ya + Math.pow(r(), .8) * (yb - ya); el('circle', { cx: xa + r() * (xb - xa), cy: y, r: .6 + r() * rmax, fill: col, opacity: op * (.4 + r() * .6) }, g) }
+  return g;
+}
+function stars(svg, cols, n, seed, ya, yb, xa = 0, xb = W, big = 6) {
   const r = rng(seed);
-  for (let i = 0; i < n; i++) el('circle', { cx: xa + r() * (xb - xa), cy: ya + r() * (yb - ya), r: .8 + r() * 2.2, fill: col, opacity: .2 + r() * .3 }, svg);
+  for (let i = 0; i < n; i++) {
+    const x = xa + r() * (xb - xa), y = ya + r() * (yb - ya), s = r(), c = cols[i % cols.length];
+    if (s > .985 && big) { spark(svg, x, y, 10 + r() * 14, c); continue }
+    el('circle', { cx: x, cy: y, r: s > .93 ? 2.6 : .7 + s * 1.4, fill: c, opacity: .35 + r() * .65 }, svg);
+  }
 }
-function txt(svg, x, y, s, fill, size = 28, w = 600, anchor = 'start') {
-  const t = el('text', { x, y, fill, 'font-family': 'Satoshi, sans-serif', 'font-size': size, 'font-weight': w, 'text-anchor': anchor }, svg); t.textContent = s; return t;
+function spark(svg, x, y, s, c) {   // four-point storybook star with a soft glow
+  el('circle', { cx: x, cy: y, r: s * 1.4, fill: rad(svg, c, .55) }, svg);
+  el('path', { d: `M${x} ${y - s}Q${x + s * .14} ${y - s * .14} ${x + s} ${y}Q${x + s * .14} ${y + s * .14} ${x} ${y + s}Q${x - s * .14} ${y + s * .14} ${x - s} ${y}Q${x - s * .14} ${y - s * .14} ${x} ${y - s}Z`, fill: c }, svg);
+}
+function milky(svg, cols, seed, x1, y1, x2, y2, width) {   // a soft band + dense speckle along a line
+  const g = el('g', {}, svg), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1);
+  el('ellipse', { cx, cy, rx: len / 2, ry: width * .5, fill: cols[0], opacity: .22, filter: 'url(#soft2)', transform: `rotate(${ang} ${cx} ${cy})` }, g);
+  el('ellipse', { cx, cy, rx: len / 2.4, ry: width * .2, fill: cols[1], opacity: .22, filter: 'url(#soft)', transform: `rotate(${ang} ${cx} ${cy})` }, g);
+  const r = rng(seed);
+  for (let i = 0; i < 900; i++) {
+    const t = r(), off = (r() + r() + r() - 1.5) * width * .55, x = x1 + (x2 - x1) * t - Math.sin(ang * Math.PI / 180) * off, y = y1 + (y2 - y1) * t + Math.cos(ang * Math.PI / 180) * off;
+    el('circle', { cx: x, cy: y, r: .5 + r() * 1.3, fill: cols[i % 2], opacity: .25 + r() * .55 }, g);
+  }
+}
+function cloud(svg, x, y, s, fill, shade, seed) {
+  const r = rng(seed), g = el('g', { filter: 'url(#wob)' }, svg);
+  const puffs = [[-1, .1, .55], [-.45, -.25, .7], [.15, -.4, .8], [.7, -.15, .62], [1.1, .12, .45], [.1, .15, .75]];
+  el('ellipse', { cx: x + s * .05, cy: y + s * .32, rx: s * 1.35, ry: s * .3, fill: shade }, g);
+  puffs.forEach(([dx, dy, rr]) => el('circle', { cx: x + dx * s, cy: y + dy * s, r: rr * s * (.9 + r() * .2), fill }, g));
+  el('ellipse', { cx: x, cy: y + s * .28, rx: s * 1.3, ry: s * .22, fill: shade, opacity: .9 }, g);
+  return g;
+}
+function bird(svg, x, y, s, c) { el('path', { d: `M${x - s} ${y}Q${x - s * .5} ${y - s * .55} ${x} ${y}Q${x + s * .5} ${y - s * .55} ${x + s} ${y}Q${x + s * .5} ${y - s * .25} ${x} ${y + s * .12}Q${x - s * .5} ${y - s * .25} ${x - s} ${y}Z`, fill: c }, svg) }
+// a small storybook figure: round head, cloak as a soft triangle, optional scarf
+function person(svg, x, y, s, body, cloth, skin, flip = 1) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${flip * s} ${s})` }, svg);
+  el('path', { d: 'M-16 0 C-14 -30 -10 -52 0 -58 C10 -52 14 -30 16 0Z', fill: body }, g);
+  if (cloth) el('path', { d: 'M-12 -44 C-4 -40 6 -40 12 -45 L16 -30 C10 -28 -4 -30 -14 -32Z', fill: cloth }, g);
+  el('circle', { cx: 0, cy: -68, r: 11, fill: skin || body }, g);
+  if (cloth) el('path', { d: 'M-12 -72 C-10 -84 10 -84 12 -72 C6 -76 -6 -76 -12 -72Z', fill: cloth }, g);
+  return g;
+}
+function plate(svg, x, y, w, h, fill) {   // a soft mist behind text: the calm part of the scene
+  el('rect', { x, y, width: w, height: h, rx: h / 2, fill, filter: 'url(#soft)' }, svg);
 }
 function paint(n) {
   const c = S(n); if (!c) return;
   const sec = document.getElementById('s' + n);
   sec.style.setProperty('--ink', c.ink); sec.style.setProperty('--soft', c.soft); sec.style.setProperty('--acc', c.accent);
-  sec.style.setProperty('--gain', c.gain); sec.style.setProperty('--loss', c.loss);
-  sec.style.setProperty('--btn', c.ground[0]);
+  sec.style.setProperty('--gain', c.counter); sec.style.setProperty('--loss', c.accent);
+  sec.style.setProperty('--btn', (c.land || c.land_dry || [c.ink])[0]);
   if (c.follow) sec.style.setProperty('--follow', c.follow);
-  sec.querySelector('.bg').style.background = `linear-gradient(180deg, ${c.ground.join(', ')})`;
-  const svg = document.getElementById('a' + n), sh = c.shape || [];
-  ART[n] && ART[n](svg, c, sh);
+  sec.querySelector('.bg').style.background = `linear-gradient(${c.sky_direction ? '100deg' : '180deg'}, ${c.sky.join(', ')})`;
+  ART[n](document.getElementById('a' + n), c);
 }
 const ART = {
-  2(svg, c, sh) {
-    el('circle', { cx: 140, cy: 1080, r: 520, fill: rgrad(svg, 'gx2', sh[2], .35) }, svg);
-    el('rect', { x: 0, y: 760, width: 1080, height: 590, fill: lgrad(svg, 'bd2', [[sh[0], 0], [sh[0], .7]]) }, svg);   // ink night: a water-level gauge, the level fallen below its zero line
-    dust(svg, c.ink, 40, 3, 20, 640);
-    el('circle', { cx: 900, cy: 900, r: 420, fill: rgrad(svg, 'g2', sh[2], .22) }, svg);
-    const x = 890, top = 680, bot = 1170, zero = 800;
-    el('rect', { x: x - 40, y: top, width: 80, height: bot - top, rx: 40, fill: sh[1], opacity: .8 }, svg);
-    el('rect', { x: x - 40, y: top, width: 80, height: bot - top, rx: 40, fill: 'none', stroke: sh[0], 'stroke-width': 4 }, svg);
-    for (let i = 0; i < 12; i++) el('line', { x1: x + 40, y1: top + 30 + i * 40, x2: x + 66, y2: top + 30 + i * 40, stroke: c.soft, 'stroke-width': i % 4 ? 3 : 5, opacity: .6 }, svg);
-    el('line', { x1: x - 150, y1: zero, x2: x + 74, y2: zero, stroke: sh[2], 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
-    el('rect', { x: x - 22, y: zero + 150, width: 44, height: bot - zero - 170, rx: 22, fill: c.loss, opacity: .9 }, svg);
-    el('circle', { cx: x, cy: zero + 150, r: 40, fill: c.loss, opacity: .25, filter: 'url(#gb)' }, svg);
-    txt(svg, x - 100, zero - 18, 'zero', c.soft, 28, 600);
-  },
-  3(svg, c, sh) {   // clay: a sluice gate in a canal wall, the gate lifted back to 90%
-    dust(svg, sh[1], 26, 5, 640, 1130, 560, 1040);
-    el('circle', { cx: 820, cy: 900, r: 360, fill: rgrad(svg, 'g3', sh[2], .22) }, svg);
-    // dam wall
-    el('rect', { x: 700, y: 760, width: 340, height: 380, rx: 14, fill: sh[1] }, svg);
-    for (let r = 0; r < 5; r++) el('line', { x1: 700, y1: 820 + r * 70, x2: 1040, y2: 820 + r * 70, stroke: sh[0], 'stroke-width': 3, opacity: .55 }, svg);
-    // gate slot
-    el('rect', { x: 790, y: 800, width: 110, height: 330, rx: 8, fill: c.ground[1] }, svg);
-    el('rect', { x: 782, y: 800, width: 126, height: 170, rx: 6, fill: sh[0] }, svg);
-    el('rect', { x: 782, y: 800, width: 126, height: 170, rx: 6, fill: 'none', stroke: sh[2], 'stroke-width': 5 }, svg);
-    el('line', { x1: 845, y1: 710, x2: 845, y2: 800, stroke: sh[1], 'stroke-width': 10 }, svg);
-    el('circle', { cx: 845, cy: 700, r: 28, fill: sh[2] }, svg);
-    // a thin ink line where the water used to stand
-    el('line', { x1: 690, y1: 760, x2: 1040, y2: 760, stroke: sh[2], 'stroke-width': 5, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round' }, svg);
-    el('rect', { x: 560, y: 1140, width: 520, height: 20, fill: sh[1] }, svg);
-  },
-  4(svg, c, sh) {
-    el('rect', { x: 0, y: 800, width: 1080, height: 550, fill: lgrad(svg, 'bd4', [[sh[0], 0], [sh[0], .9]]) }, svg);   // night: a vessel whose level has dropped through four marks
-    dust(svg, c.ink, 30, 8, 20, 520);
-    el('circle', { cx: 920, cy: 760, r: 380, fill: rgrad(svg, 'g4', sh[0], .4) }, svg);
-    const x = 840, w = 170, top = 470, bot = 1010;
-    el('rect', { x, y: top, width: w, height: bot - top, rx: 24, fill: sh[1], opacity: .75 }, svg);
-    el('rect', { x, y: top, width: w, height: bot - top, rx: 24, fill: 'none', stroke: sh[0], 'stroke-width': 5 }, svg);
-    for (let i = 0; i < 4; i++) {
-      const y = top + 50 + i * 100;
-      el('line', { x1: x - 18, y1: y, x2: x + w, y2: y, stroke: c.soft, 'stroke-width': 3, opacity: .5, 'stroke-dasharray': '4 10' }, svg);
+  2(svg, c) {   // NIGHT WELL — a village asleep, the well's gauge shows the water under its zero mark
+    milky(svg, c.milky, 21, 1180, -40, 380, 620, 260);
+    stars(svg, c.star_glow, 260, 5, 0, 880);
+    el('circle', { cx: 900, cy: 150, r: 220, fill: rad(svg, c.star_glow[0], .18) }, svg);
+    // far hills, layered by value
+    ridge(svg, 1010, 40, 11, c.land[3], { k: [1.1, 2.7, 6.1] });
+    stipple(svg, ridgeD(1010, 40, 11), c.milky[0], 260, 4, 960, 1350, 0, W, 1.6, .18);
+    ridge(svg, 1090, 30, 13, c.land[2]);
+    // village: little houses with warm windows
+    const r = rng(9);
+    for (let i = 0; i < 9; i++) {
+      const x = 20 + i * 80 + r() * 30, w = 54 + r() * 30, h = 50 + r() * 40, y = 1120 - r() * 12;
+      el('path', { d: `M${x} ${y}L${x} ${y - h}L${x + w / 2} ${y - h - 34}L${x + w} ${y - h}L${x + w} ${y}Z`, fill: c.walls }, svg);
+      if (r() > .3) el('rect', { x: x + w * .35, y: y - h * .7, width: 14, height: 18, rx: 3, fill: c.window_glow }, svg);
+      if (r() > .55) el('circle', { cx: x + w * .5, cy: y - h * .55, r: 26, fill: rad(svg, c.window_glow, .35) }, svg);
     }
-    el('rect', { x: x + 10, y: bot - 70, width: w - 20, height: 60, rx: 14, fill: sh[2] }, svg);
-    el('path', { d: `M${x + 40} ${top + 20} L ${x + 40} ${bot - 90}`, stroke: c.loss, 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
-    el('path', { d: `M${x + 18} ${bot - 118} L ${x + 40} ${bot - 84} L ${x + 62} ${bot - 118}`, stroke: c.loss, 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    ridge(svg, 1150, 22, 17, c.land[1]);
+    ridge(svg, 1250, 18, 19, c.land[0]);
+    stipple(svg, ridgeD(1150, 22, 17), c.soft, 380, 6, 1120, 1350, 0, W, 1.4, .12);
+    // the well (right): stone ring, a cutaway with the water far below a coral zero line
+    const x = 900, top = 760, rim = 1010;
+    el('ellipse', { cx: x, cy: 1205, rx: 210, ry: 26, fill: c.land[0], opacity: .7 }, svg);
+    el('rect', { x: x - 6, y: top - 10, width: 12, height: rim - top + 20, fill: c.figures.silhouette }, svg);           // posts
+    el('rect', { x: x - 132, y: top + 20, width: 12, height: rim - top - 20, fill: c.figures.silhouette }, svg);
+    el('rect', { x: x + 120, y: top + 20, width: 12, height: rim - top - 20, fill: c.figures.silhouette }, svg);
+    el('path', { d: `M${x - 160} ${top + 30}L${x} ${top - 40}L${x + 160} ${top + 30}Z`, fill: c.walls }, svg);          // roof
+    el('path', { d: `M${x - 160} ${top + 30}L${x} ${top - 40}L${x + 160} ${top + 30}`, fill: 'none', stroke: c.figures.silhouette, 'stroke-width': 6 }, svg);
+    el('rect', { x: x - 150, y: rim, width: 300, height: 190, rx: 18, fill: c.land[2] }, svg);                           // stone shaft
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) el('rect', { x: x - 146 + j * 60 + (i % 2) * 30, y: rim + 6 + i * 46, width: 54, height: 40, rx: 8, fill: c.walls, opacity: .75 }, svg);
+    el('ellipse', { cx: x, cy: rim, rx: 150, ry: 26, fill: c.land[0] }, svg);
+    // cutaway window into the shaft: gauge + the low water
+    el('rect', { x: x - 70, y: rim + 30, width: 140, height: 160, rx: 14, fill: c.sky[0] }, svg);
+    el('rect', { x: x - 70, y: rim + 158, width: 140, height: 32, rx: 8, fill: c.water.well_water }, svg);
+    el('rect', { x: x - 60, y: rim + 160, width: 60, height: 4, rx: 2, fill: c.water.glint }, svg);
+    for (let i = 0; i < 6; i++) el('line', { x1: x + 34, y1: rim + 40 + i * 22, x2: x + 60, y2: rim + 40 + i * 22, stroke: c.figures.gauge_marks, 'stroke-width': i % 3 ? 2 : 4, opacity: .8 }, svg);
+    el('line', { x1: x - 92, y1: rim + 62, x2: x + 92, y2: rim + 62, stroke: c.figures.zero_line, 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: x + 92, cy: rim + 62, r: 22, fill: rad(svg, c.figures.zero_line, .7) }, svg);
+    // bucket rope + a villager leaning over with a lantern-coral shawl
+    el('line', { x1: x, y1: top - 4, x2: x, y2: rim - 10, stroke: c.figures.gauge_marks, 'stroke-width': 3, opacity: .7 }, svg);
+    el('path', { d: `M${x - 16} ${rim - 14}L${x + 16} ${rim - 14}L${x + 12} ${rim + 8}L${x - 12} ${rim + 8}Z`, fill: c.figures.silhouette }, svg);
+    person(svg, 728, 1206, 1.5, c.figures.silhouette, c.figures.cloth, c.figures.silhouette, 1);
+    el('circle', { cx: 760, cy: 1110, r: 34, fill: rad(svg, c.window_glow, .55) }, svg);
+    el('circle', { cx: 760, cy: 1110, r: 7, fill: c.window_glow }, svg);
   },
-  5(svg, c, sh) {   // WILD: a rate ladder; the overnight marker has climbed through the top rung
-    const y = 1130, x0 = 72, x1 = 1008;
-    el('circle', { cx: 880, cy: 1060, r: 360, fill: rgrad(svg, 'g5', sh[2], .30) }, svg);
-    el('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: sh[1], 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
-    const marks = [[200, 'repo'], [560, 'emergency rate']];
-    marks.forEach(([x, s]) => { el('line', { x1: x, y1: y - 30, x2: x, y2: y + 30, stroke: sh[1], 'stroke-width': 6 }, svg); txt(svg, x, y + 66, s, c.soft, 28, 600, 'middle'); });
-    for (let i = 0; i < 10; i++) el('line', { x1: 200 + i * 80, y1: y - 12, x2: 200 + i * 80, y2: y + 12, stroke: sh[0], 'stroke-width': 3 }, svg);
-    el('path', { d: `M${590} ${y - 90} L ${590} ${y - 8}`, stroke: sh[2], 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
-    el('circle', { cx: 590, cy: y - 100, r: 26, fill: sh[2] }, svg);
-    el('circle', { cx: 590, cy: y - 100, r: 60, fill: sh[2], opacity: .22, filter: 'url(#gb)' }, svg);
-    txt(svg, 636, y - 90, 'overnight money', c.ink, 28, 700);
+  3(svg, c) {   // DAWN DAM — small figures turn the wheel that lifts the sluice; water spills into the jade valley
+    el('circle', { cx: 860, cy: 300, r: 320, fill: rad(svg, c.star_glow[1], .55) }, svg);
+    el('circle', { cx: 860, cy: 300, r: 66, fill: c.star_glow[0], opacity: .9 }, svg);
+    cloud(svg, 640, 150, 52, c.star_glow[0], c.sky[2], 4);
+    cloud(svg, 980, 520, 40, c.star_glow[0], c.sky[2], 6);
+    [[600, 250, 12], [640, 230, 9], [680, 262, 10]].forEach(([x, y, s]) => bird(svg, x, y, s, c.figures.body));
+    // hills behind the dam
+    ridge(svg, 820, 60, 31, c.land[0], { k: [1.2, 2.4, 5.5] });
+    stipple(svg, ridgeD(820, 60, 31), c.land[1], 300, 7, 760, 1100, 0, W, 1.8, .35);
+    ridge(svg, 930, 50, 33, c.land[1]);
+    // the dam (right)
+    const dx = 720, dy = 640, dw = 330, dh = 470;
+    el('path', { d: `M${dx} ${dy + dh}L${dx + 30} ${dy}L${dx + dw - 30} ${dy}L${dx + dw} ${dy + dh}Z`, fill: c.dam_stone[1], filter: 'url(#wob)' }, svg);
+    el('path', { d: `M${dx + 30} ${dy}L${dx + dw - 30} ${dy}L${dx + dw - 24} ${dy + 26}L${dx + 24} ${dy + 26}Z`, fill: c.dam_stone[0] }, svg);
+    for (let i = 1; i < 8; i++) el('line', { x1: dx + 20 + i * 2, y1: dy + i * 56, x2: dx + dw - 20 - i * 2, y2: dy + i * 56, stroke: c.dam_stone[2], 'stroke-width': 3, opacity: .45 }, svg);
+    stipple(svg, `M${dx} ${dy + dh}L${dx + 30} ${dy}L${dx + dw - 30} ${dy}L${dx + dw} ${dy + dh}Z`, c.dam_stone[2], 320, 8, dy, dy + dh, dx, dx + dw, 1.8, .35);
+    // the gate slot, the gate lifted (90%), water pouring out
+    const gx = dx + dw / 2 - 60;
+    el('rect', { x: gx, y: dy + 200, width: 120, height: dh - 200, fill: c.dam_stone[2] }, svg);
+    el('rect', { x: gx - 8, y: dy + 70, width: 136, height: 150, rx: 6, fill: c.figures.body }, svg);
+    for (let i = 0; i < 4; i++) el('line', { x1: gx - 8, y1: dy + 100 + i * 32, x2: gx + 128, y2: dy + 100 + i * 32, stroke: c.dam_stone[2], 'stroke-width': 4 }, svg);
+    el('path', { d: `M${gx} ${dy + 220}C${gx - 10} ${dy + 330} ${gx - 40} ${dy + 420} ${gx - 90} ${dy + dh + 40}L${gx + 210} ${dy + dh + 40}C${gx + 160} ${dy + 420} ${gx + 130} ${dy + 330} ${gx + 120} ${dy + 220}Z`, fill: c.water.released, filter: 'url(#wob)' }, svg);
+    for (let i = 0; i < 7; i++) el('path', { d: `M${gx + 14 + i * 15} ${dy + 230}C${gx + 10 + i * 16} ${dy + 330} ${gx - 10 + i * 20} ${dy + 400} ${gx - 40 + i * 30} ${dy + dh + 20}`, stroke: c.water.foam, 'stroke-width': 3, fill: 'none', opacity: .55 }, svg);
+    // the wheel on top + two figures turning it
+    const wx = dx + dw / 2, wy = dy - 40;
+    el('circle', { cx: wx, cy: wy, r: 44, fill: 'none', stroke: c.figures.body, 'stroke-width': 8 }, svg);
+    for (let a = 0; a < 6; a++) el('line', { x1: wx, y1: wy, x2: wx + 44 * Math.cos(a * Math.PI / 3), y2: wy + 44 * Math.sin(a * Math.PI / 3), stroke: c.figures.body, 'stroke-width': 5 }, svg);
+    el('line', { x1: wx, y1: wy, x2: wx, y2: dy + 72, stroke: c.figures.body, 'stroke-width': 8 }, svg);
+    person(svg, wx - 74, dy + 2, 1.05, c.figures.body, c.figures.scarf, c.figures.skin, 1);
+    person(svg, wx + 76, dy + 2, 1.05, c.figures.body, c.water.released, c.figures.skin, -1);
+    // foreground valley: the released water becomes a river; mist plate keeps the text calm
+    ridge(svg, 1110, 30, 35, c.land[2]);
+    el('path', { d: `M${gx - 90} ${dy + dh + 30}C${gx - 200} 1200 ${gx - 420} 1230 -20 1300L-20 1360L${gx + 40} 1360C${gx + 10} 1260 ${gx + 120} 1170 ${gx + 210} ${dy + dh + 30}Z`, fill: c.water.released, opacity: .95, filter: 'url(#wob)' }, svg);
+    ridge(svg, 1250, 22, 37, c.land[3]);
+    ridge(svg, 1310, 14, 39, c.land[4]);
+    stipple(svg, ridgeD(1110, 30, 35), c.land[4], 420, 9, 1080, 1350, 0, W, 1.6, .28);
+    plate(svg, 30, 640, 760, 560, c.plate);
   },
-  6(svg, c, sh) {
-    el('rect', { x: 0, y: 1000, width: 1080, height: 350, fill: lgrad(svg, 'bd6', [[sh[0], 0], [sh[0], .8]]) }, svg);   // dark earth: a surplus bar rising, the deficit bars hanging below the zero line
-    dust(svg, c.ink, 30, 12, 20, 560);
-    el('circle', { cx: 860, cy: 760, r: 420, fill: rgrad(svg, 'g6', sh[1], .25) }, svg);
-    const zero = 770;
-    el('line', { x1: 72, y1: zero, x2: 1008, y2: zero, stroke: c.soft, 'stroke-width': 3, opacity: .6 }, svg);
-    el('rect', { x: 150, y: zero - 130, width: 120, height: 130, rx: 10, fill: sh[2] }, svg);
-    el('rect', { x: 500, y: zero, width: 120, height: 14, rx: 6, fill: c.loss }, svg);
-    el('rect', { x: 850, y: zero, width: 120, height: 36, rx: 6, fill: c.loss }, svg);
-    txt(svg, 210, zero + 66, 'September', c.soft, 28, 600, 'middle');
-    txt(svg, 560, zero + 66, '21 Nov', c.soft, 28, 600, 'middle');
-    txt(svg, 910, zero + 66, '26 Nov', c.soft, 28, 600, 'middle');
+  4(svg, c) {   // FOUR CANALS — a night lake emptied four ways under the milky way
+    milky(svg, c.milky, 41, -60, 120, 1140, 760, 300);
+    stars(svg, c.star_glow, 300, 12, 0, 1000);
+    // mountains around the lake
+    ridge(svg, 1040, 70, 43, c.land[2], { k: [1.6, 3.3, 8.1] });
+    stipple(svg, ridgeD(1040, 70, 43), c.milky[0], 300, 13, 960, 1350, 0, W, 1.5, .2);
+    ridge(svg, 1130, 40, 45, c.land[1]);
+    // the lake at the centre-right, with four canals leaving it (the four tools)
+    const lx = 780, ly = 1235;
+    const canals = [[lx - 120, ly + 10, -40, 1200], [lx - 60, ly + 40, 200, 1380], [lx + 80, ly + 40, 900, 1380], [lx + 140, ly, 1120, 1180]];
+    canals.forEach(([x0, y0, x1, y1], i) => {
+      el('path', { d: `M${x0} ${y0}Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + (i % 2 ? -30 : 30)} ${x1} ${y1}`, stroke: c.water.canals, 'stroke-width': 26 - i * 2, fill: 'none', 'stroke-linecap': 'round' }, svg);
+      el('path', { d: `M${x0} ${y0}Q${(x0 + x1) / 2} ${(y0 + y1) / 2 + (i % 2 ? -30 : 30)} ${x1} ${y1}`, stroke: c.water.glint, 'stroke-width': 3, fill: 'none', 'stroke-dasharray': '18 26', opacity: .8 }, svg);
+    });
+    el('ellipse', { cx: lx, cy: ly, rx: 190, ry: 58, fill: c.water.lake, filter: 'url(#wob)' }, svg);
+    el('ellipse', { cx: lx, cy: ly + 6, rx: 120, ry: 22, fill: c.water.canals, opacity: .6 }, svg);
+    for (let i = 0; i < 5; i++) el('line', { x1: lx - 90 + i * 30, y1: ly - 18 + i * 8, x2: lx - 40 + i * 30, y2: ly - 18 + i * 8, stroke: c.water.glint, 'stroke-width': 3, opacity: .7 }, svg);
+    // a dried ring where the lake once reached
+    el('ellipse', { cx: lx, cy: ly, rx: 300, ry: 96, fill: 'none', stroke: c.figures.tool_markers, 'stroke-width': 3, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round', opacity: .55 }, svg);
+    // marker lanterns at the four canal heads
+    canals.forEach(([x0, y0]) => { el('circle', { cx: x0, cy: y0 - 26, r: 26, fill: rad(svg, c.accent, .8) }, svg); el('circle', { cx: x0, cy: y0 - 26, r: 7, fill: c.accent }, svg) });
+    plate(svg, 20, 690, 940, 420, c.plate);
   },
-  7(svg, c, sh) {   // bone: a calendar page with the 4 ringed
-    el('circle', { cx: 880, cy: 560, r: 480, fill: rgrad(svg, 'g7', sh[0], .5) }, svg);
-    const x = 790, y = 420, w = 220, h = 270;
-    el('rect', { x: x + 14, y: y + 22, width: w, height: h, rx: 28, fill: sh[1], opacity: .22, filter: 'url(#gb)' }, svg);
-    el('rect', { x, y, width: w, height: h, rx: 28, fill: sh[1] }, svg);
-    el('rect', { x, y, width: w, height: 70, rx: 28, fill: c.loss }, svg);
-    el('rect', { x, y: y + 40, width: w, height: 30, fill: c.loss }, svg);
-    for (let i = 0; i < 3; i++) el('circle', { cx: x + 44 + i * 66, cy: y + 4, r: 12, fill: sh[2] }, svg);
-    for (let r = 0; r < 3; r++) for (let q = 0; q < 5; q++) el('rect', { x: x + 20 + q * 36, y: y + 100 + r * 46, width: 22, height: 22, rx: 8, fill: sh[0], opacity: r === 1 && q === 3 ? 0 : .55 }, svg);
-    el('circle', { cx: x + 20 + 3 * 36 + 11, cy: y + 100 + 46 + 11, r: 26, fill: 'none', stroke: sh[2], 'stroke-width': 8 }, svg);
+  5(svg, c) {   // WILD · SUNRISE CLIMB — three ledges up a plum mountain; the climber stands on the highest
+    el('circle', { cx: 300, cy: 1040, r: 420, fill: rad(svg, c.sun_halo, .9) }, svg);
+    el('circle', { cx: 300, cy: 1040, r: 120, fill: c.sun }, svg);
+    for (let i = 0; i < 16; i++) { const a = -Math.PI + i * Math.PI / 15; el('line', { x1: 300 + 150 * Math.cos(a), y1: 1040 + 150 * Math.sin(a), x2: 300 + 520 * Math.cos(a), y2: 1040 + 520 * Math.sin(a), stroke: c.sun_halo, 'stroke-width': 10, opacity: .28, 'stroke-linecap': 'round' }, svg) }
+    cloud(svg, 900, 140, 46, c.sun, c.mist, 3);
+    [[620, 610, 11], [660, 590, 8], [700, 620, 9], [760, 580, 7]].forEach(([x, y, s]) => bird(svg, x, y, s, c.figures.birds));
+    // far ranges
+    ridge(svg, 1080, 50, 51, c.mist, { k: [1.4, 2.9, 6.6] });
+    ridge(svg, 1130, 40, 53, c.land[0]);
+    stipple(svg, ridgeD(1130, 40, 53), c.land[1], 260, 14, 1080, 1350, 0, W, 1.6, .35);
+    // the mountain with three ledges (right): 5.50 low · 5.75 · 5.76 the summit
+    const m = 'M470 1360 L560 1206 L700 1210 L720 1116 L815 1120 L828 996 L1100 990 L1100 1360Z';
+    el('path', { d: m, fill: c.land[3], filter: 'url(#wob)' }, svg);
+    stipple(svg, m, c.land[2], 520, 15, 980, 1350, 470, 1100, 2, .55);
+    const ledge = (x, y, w, col, label) => {
+      el('rect', { x, y: y - 12, width: w, height: 24, rx: 12, fill: col }, svg);
+      const t = el('text', { x: Math.min(x + 14, 1052 - label.length * 14.2), y: y + 52, fill: c.figures.rungs, 'font-family': 'Satoshi, sans-serif', 'font-size': 28, 'font-weight': 700 }, svg); t.textContent = label;
+      for (let k = 0; k < 4; k++) el('rect', { x: x + 10 + k * (w - 30) / 3, y: y + 12, width: 10, height: 120 - k * 6, fill: col, opacity: .35 }, svg);   // the ledge's shadow posts
+    };
+    ledge(560, 1206, 150, c.figures.ledge_5_50, 'repo');
+    ledge(720, 1116, 170, c.figures.ledge_5_75, 'emergency rate');
+    el('circle', { cx: 970, cy: 990, r: 110, fill: rad(svg, c.accent_on_mountain, .75) }, svg);
+    ledge(860, 992, 200, c.figures.ledge_5_76, 'overnight money');
+    person(svg, 990, 980, 1.35, c.figures.climber, c.accent_on_mountain, c.mist, -1);
+    // foreground: a stream and dark foothills
+    ridge(svg, 1300, 18, 55, c.land[1]);
+    el('path', { d: 'M-20 1300 C 160 1270 300 1320 470 1300 L480 1330 C 300 1340 160 1350 -20 1340Z', fill: c.water.stream, opacity: .9 }, svg);
+    ridge(svg, 1320, 12, 57, c.land[4]);
+    plate(svg, 30, 690, 960, 330, c.plate);
   },
-  8(svg, c, sh) {   // ultramarine: rising water level, the reservoir refilling in bands
-    el('circle', { cx: 880, cy: 300, r: 520, fill: rgrad(svg, 'g8', sh[2], .30) }, svg);
-    for (let i = 0; i < 5; i++) el('path', { d: `M0 ${1180 + i * 36} C 270 ${1150 + i * 36} 540 ${1210 + i * 36} 810 ${1170 + i * 36} S 1040 ${1160 + i * 36} 1080 ${1170 + i * 36} L1080 1350 L0 1350Z`, fill: sh[i % 2 ? 0 : 1], opacity: .8 }, svg);
+  6(svg, c) {   // FLOOD TO DESERT — left: September's lush flooded valley · right: November's cracked bed · one cloud of RBI rain
+    const lush = c.land_lush, dry = c.land_dry;
+    // far land, lush on the left fading to dry on the right
+    el('path', { d: ridgeD(700, 30, 61), fill: lin(svg, [lush[0], lush[0], dry[0], dry[0]], 0, 0, 1, 0), filter: 'url(#wob)' }, svg);
+    el('path', { d: ridgeD(790, 26, 63), fill: lin(svg, [lush[1], lush[1], dry[1], dry[1]], 0, 0, 1, 0), filter: 'url(#wob)' }, svg);
+    // the flood on the left, the water line falling to the right
+    el('path', { d: 'M-20 820 C 160 810 300 830 430 850 C 520 870 560 900 600 960 L-20 960Z', fill: c.water.flood, filter: 'url(#wob)' }, svg);
+    for (let i = 0; i < 6; i++) el('line', { x1: 40 + i * 70, y1: 850 + (i % 3) * 22, x2: 90 + i * 70, y2: 850 + (i % 3) * 22, stroke: c.water.shine, 'stroke-width': 3, opacity: .8 }, svg);
+    // trees on the lush side
+    const r = rng(7);
+    for (let i = 0; i < 7; i++) { const x = 30 + i * 62 + r() * 20, y = 790 + r() * 20, s = 22 + r() * 14; el('rect', { x: x - 3, y, width: 6, height: s, fill: lush[3] }, svg); el('circle', { cx: x, cy: y - s * .3, r: s * .8, fill: lush[2 + (i % 2)] }, svg) }
+    // the dry bed on the right: cracked clay in perspective
+    const bed = 'M540 1360 C 560 1080 620 930 700 860 C 820 830 960 830 1100 850 L1100 1360Z';
+    el('path', { d: bed, fill: dry[1], filter: 'url(#wob)' }, svg);
+    stipple(svg, bed, dry[3], 520, 16, 840, 1360, 540, 1100, 2, .4);
+    const rc = rng(23);
+    for (let i = 0; i < 30; i++) { let x = 600 + rc() * 480, y = 900 + rc() * 440, d = `M${x} ${y}`; for (let k = 0; k < 4; k++) { x += (rc() - .5) * 90; y += (rc() - .3) * 50; d += `L${x} ${y}` } el('path', { d, stroke: dry[4], 'stroke-width': 2 + rc() * 3, fill: 'none', opacity: .7, 'stroke-linecap': 'round' }, svg) }
+    // the cloud: the ₹1.7 lakh crore of repo money, raining on the dry side
+    cloud(svg, 860, 640, 70, c.figures.cloud, c.figures.cloud_shade, 8);
+    for (let i = 0; i < 14; i++) { const x = 790 + i * 11, y = 700 + (i % 4) * 16; el('line', { x1: x, y1: y, x2: x - 10, y2: y + 130 + (i % 3) * 30, stroke: c.water.rain, 'stroke-width': 3, opacity: .75, 'stroke-linecap': 'round' }, svg) }
+    el('ellipse', { cx: 830, cy: 880, rx: 70, ry: 14, fill: c.water.rain, opacity: .8 }, svg);
+    // the three dates on the land
+    const tag = (x, y, s) => { const t = el('text', { x, y, fill: c.ink, 'font-family': 'Satoshi, sans-serif', 'font-size': 28, 'font-weight': 700 }, svg); t.textContent = s };
+    tag(80, 760, 'September'); tag(620, 800, '21 Nov'); tag(940, 790, '26 Nov');
+    // a figure on the edge, looking at the dry side
+    person(svg, 520, 900, 1.2, c.figures.figure, c.accent, c.figures.cloud, 1);
+    // foreground lush bank (left) + dry stones (right)
+    ridge(svg, 1220, 28, 65, lush[3], { x1: 560 });
+    ridge(svg, 1300, 14, 67, dry[4], { x0: 540 });
+    plate(svg, 40, 860, 700, 300, c.plate);
+  },
+  7(svg, c) {   // THE STARGAZER — the date in the sky, read from a quiet hill
+    milky(svg, c.milky, 71, 1150, 60, -40, 820, 280);
+    stars(svg, c.star_glow, 320, 21, 0, 1150);
+    // a constellation drawn around the hero date (a ring of seven stars, the week to 4 Dec)
+    const cx = 560, cy = 470, R = 300, pts = [];
+    for (let i = 0; i < 7; i++) { const a = -Math.PI * .95 + i * Math.PI * .3; pts.push([cx + R * Math.cos(a) * 1.25, cy + R * Math.sin(a) * .55]) }
+    el('path', { d: 'M' + pts.map(p => p.join(' ')).join('L'), stroke: c.milky[1], 'stroke-width': 2, fill: 'none', 'stroke-dasharray': '3 10', opacity: .7 }, svg);
+    pts.forEach(([x, y], i) => spark(svg, x, y, i === 6 ? 22 : 10, i === 6 ? c.accent : c.star_glow[1]));
+    // hills + the stargazer with a coral cloak and a telescope pointed at the last star
+    ridge(svg, 1120, 50, 73, c.land[2], { k: [1.2, 2.2, 5.1] });
+    el('path', { d: 'M-20 1180 C 120 1160 260 1190 360 1220 L360 1360 L-20 1360Z', fill: c.water.far_river, opacity: .7, filter: 'url(#wob)' }, svg);
+    const hill = 'M520 1360 C 600 1240 760 1150 900 1150 C 1000 1150 1060 1170 1100 1190 L1100 1360Z';
+    el('path', { d: hill, fill: c.land[1], filter: 'url(#wob)' }, svg);
+    stipple(svg, hill, c.milky[0], 300, 22, 1140, 1360, 520, 1100, 1.5, .25);
+    ridge(svg, 1290, 20, 75, c.land[0]);
+    person(svg, 900, 1156, 1.6, c.figures.body, c.figures.cloak, c.figures.telescope, -1);
+    el('path', { d: 'M890 1056 L840 1014 L848 1004 L898 1046Z', fill: c.figures.telescope }, svg);
+    el('line', { x1: 872, y1: 1040, x2: 860, y2: 1156, stroke: c.figures.telescope, 'stroke-width': 4 }, svg);
+    el('line', { x1: 872, y1: 1040, x2: 892, y2: 1156, stroke: c.figures.telescope, 'stroke-width': 4 }, svg);
+    plate(svg, 20, 680, 980, 300, c.plate);
+  },
+  8(svg, c) {   // MOONLIT REFILL — the river comes back; the little boat 'Banks' floats again
+    el('circle', { cx: 930, cy: 1000, r: 260, fill: rad(svg, c.moon, .4) }, svg);
+    el('circle', { cx: 930, cy: 1000, r: 64, fill: c.moon }, svg);
+    el('circle', { cx: 908, cy: 986, r: 11, fill: c.moon_halo }, svg);
+    stars(svg, c.star_glow, 240, 31, 0, 900);
+    ridge(svg, 980, 50, 81, c.land[2], { k: [1.3, 2.6, 6.9] });
+    stipple(svg, ridgeD(980, 50, 81), c.soft, 240, 24, 930, 1350, 0, W, 1.4, .15);
+    ridge(svg, 1060, 30, 83, c.land[1]);
+    // the river widening toward us
+    const river = 'M600 1050 C 660 1060 700 1080 660 1110 C 600 1150 470 1170 470 1220 C 470 1280 640 1300 560 1360 L 900 1360 C 960 1300 690 1270 700 1225 C 712 1180 840 1150 820 1105 C 800 1075 720 1058 640 1050Z';
+    el('path', { d: river, fill: c.water.river, filter: 'url(#wob)' }, svg);
+    for (let i = 0; i < 9; i++) el('line', { x1: 520 + (i % 3) * 60, y1: 1150 + i * 22, x2: 600 + (i % 3) * 60, y2: 1150 + i * 22, stroke: c.water.shine, 'stroke-width': 3, opacity: .7 }, svg);
+    el('path', { d: 'M700 1120 L660 1360 L740 1360 L730 1120Z', fill: c.moon, opacity: .18 }, svg);   // moon path on the water
+    // the boat with its lantern
+    const bx = 600, by = 1235;
+    el('path', { d: `M${bx - 90} ${by}C${bx - 70} ${by + 34} ${bx + 70} ${by + 34} ${bx + 92} ${by}Z`, fill: c.figures.boat_hull }, svg);
+    el('line', { x1: bx + 40, y1: by, x2: bx + 40, y2: by - 70, stroke: c.figures.boat_hull, 'stroke-width': 4 }, svg);
+    el('circle', { cx: bx + 40, cy: by - 74, r: 40, fill: rad(svg, c.figures.lantern, .8) }, svg);
+    el('circle', { cx: bx + 40, cy: by - 74, r: 9, fill: c.figures.lantern }, svg);
+    const t = el('text', { x: bx - 40, y: by + 22, fill: c.land[0], 'font-family': 'Satoshi, sans-serif', 'font-size': 22, 'font-weight': 700 }, svg); t.textContent = 'Banks';
+    // reeds on both banks
+    const r = rng(5);
+    for (let i = 0; i < 40; i++) { const x = i < 20 ? r() * 360 : 760 + r() * 320, y = 1300 + r() * 50, h = 40 + r() * 70; el('path', { d: `M${x} ${y}Q${x + 6} ${y - h * .5} ${x + (r() - .5) * 30} ${y - h}`, stroke: c.land[0], 'stroke-width': 4, fill: 'none' }, svg) }
+    ridge(svg, 1320, 10, 85, c.land[0]);
+    plate(svg, 20, 620, 960, 260, c.plate);
   },
 };
 [2, 3, 4, 5, 6, 7, 8].forEach(paint);
+(function followKite() {   // slide 3 follow form (own world, E-058): the sluice-keeper's kite string climbs to Instagram's Follow
+  const c = S(3), t = document.getElementById('trail'), k = c.figures.scarf;
+  // the signboard on the river bank carries the follow line
+  el('rect', { x: 92, y: 1196, width: 12, height: 120, fill: c.dam_stone[2] }, t); el('rect', { x: 840, y: 1196, width: 12, height: 120, fill: c.dam_stone[2] }, t);
+  el('rect', { x: 52, y: 1152, width: 848, height: 58, rx: 10, fill: c.dam_stone[0], filter: 'url(#wob)' }, t);
+  el('rect', { x: 52, y: 1204, width: 848, height: 8, rx: 4, fill: c.dam_stone[1] }, t);
+  // the string: from the keeper's hand on the dam, up the right edge, along the top margin to the kite
+  el('path', { d: 'M812 590 C 880 520 1010 380 1000 220 C 992 120 820 96 452 100', stroke: c.figures.body, 'stroke-width': 2.5, fill: 'none', opacity: .75 }, t);
+  const x = 414, y = 82;                                    // followArrowTip [0.383, 0.061]
+  el('path', { d: `M${x} ${y - 34}L${x + 26} ${y}L${x} ${y + 40}L${x - 26} ${y}Z`, fill: k }, t);
+  el('path', { d: `M${x} ${y - 34}L${x} ${y + 40}M${x - 26} ${y}L${x + 26} ${y}`, stroke: c.sky[0], 'stroke-width': 2, opacity: .8 }, t);
+  el('path', { d: `M${x} ${y + 40} C ${x - 14} ${y + 62} ${x + 18} ${y + 80} ${x + 2} ${y + 104}`, stroke: k, 'stroke-width': 2.5, fill: 'none' }, t);
+  [[x - 6, y + 60], [x + 8, y + 82]].forEach(([bx, by]) => el('path', { d: `M${bx - 8} ${by - 6}L${bx + 8} ${by + 6}M${bx + 8} ${by - 6}L${bx - 8} ${by + 6}`, stroke: k, 'stroke-width': 3 }, t));
+})();
 function fitAll(sec) {
   sec.querySelectorAll('.fit').forEach(e => { let s = parseFloat(e.style.fontSize) || 96; while (e.scrollWidth > 936 && s > 40) { s -= 2; e.style.fontSize = s + 'px'; } });
 }
