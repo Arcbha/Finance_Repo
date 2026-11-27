@@ -26,16 +26,19 @@
   {
    "stage": "desk-editor",
    "at": "2026-11-27T11:19:03Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T11:29:16Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk-editor",
- "updated": "2026-11-27T11:19:03Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T11:29:16Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",
- "progress": "",
- "next": "final verdict"
+ "progress": ""
 }
