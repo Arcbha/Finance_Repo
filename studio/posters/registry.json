@@ -765,5 +765,43 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "gold-rebound-cover": {
+  "date": "2026-11-27",
+  "title": "Gold's holiday bounce comes with a Fed bill",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": "marble-idol",
+  "recipes": [
+   "marble-idol",
+   "gilded-idol"
+  ],
+  "moves": [
+   "raymarched-sdf-marble-bust",
+   "link-by-link-gold-chains",
+   "embossed-sun-medallion",
+   "engraved-hatch-in-stone-shadows",
+   "warm-key-cool-rim-split",
+   "gilded-gradient-type",
+   "claim-split-around-focal",
+   "dust-breaking-off-lit-edge",
+   "stone-cracks-and-grit",
+   "tension-word-in-counter-colour"
+  ],
+  "newMove": "raymarched-sdf-marble-bust",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Big Shoulders Display 800 (editor 2026-11-27: Boska rejected)",
+   "body": "Inter 600 (kicker)"
+  },
+  "references": [
+   "studio/editor-assets/gold-rebound/cover-inspiration.webp"
+  ],
+  "file": "studio/posters/gold-rebound-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

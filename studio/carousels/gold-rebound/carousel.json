@@ -54,19 +54,17 @@
    "frame": 0,
    "y": 0.5,
    "copy": [
-    "Gold, 25 to 27 November",
+    "Gold, 25–27 November",
     "Up from its lowest",
     "in over a year.",
     "+1.6%",
     "Gold's price on Friday, to $3,622.91 an ounce.",
     "about 2%",
     "MCX gold",
-    "Rise in gold futures on MCX,",
-    "India's commodity exchange.",
+    "Gold futures on MCX, India's commodity exchange, rose about 2%.",
     "about 2.7%",
     "This week",
-    "Gold's gain over the week,",
-    "on track as of Friday."
+    "Gold is up about 2.7% this week, as of Friday."
    ],
    "slot": "data",
    "component": "LOCK-IN",
@@ -141,7 +139,7 @@
    "look": "assay-tile-shelf",
    "source": "data:assay element tiles",
    "palette": {
-    "ground": "#13180E",
+    "ground": "#141B3A",
     "accent": "#E0C068"
    },
    "cite": "notes.md S1 (+4.6%, $43.40) · P1 (platinum +2.6%) · P2 (palladium +3.3%) · P3 (weekly gains)",
@@ -181,7 +179,7 @@
    "frame": 0,
    "y": 0.5,
    "copy": [
-    "What decides the next move",
+    "What decides the next move?",
     "An analyst names",
     "three dials.",
     "Ross Maxwell of VT Markets says the timing depends on “real interest rates, the US dollar and investment flows”.",

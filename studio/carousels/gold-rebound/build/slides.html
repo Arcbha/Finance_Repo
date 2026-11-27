@@ -52,11 +52,13 @@
 
 <!-- 2 · LOCK-IN (data): stamped gold bars on paper -->
 <section class="slide" id="s2" data-tone="light"><div class="bg"></div><div class="depthl"></div><svg class="art" id="a2"></svg>
-  <div class="kicker">Gold, 25 to 27 November</div>
+  <div class="kicker">Gold, 25–27 November</div>
   <div class="h" style="top:214px">Up from its lowest</div>
   <div class="h" style="top:316px">in over a year.</div>
   <div class="hero" style="top:456px">+1.6%</div>
   <div class="tag" style="left:72px;top:642px">Gold's price on Friday, to $3,622.91 an ounce.</div>
+  <div class="tagw" style="left:72px;top:1046px;width:420px">Gold futures on MCX, India's commodity exchange, rose about 2%.</div>
+  <div class="tagw" style="left:568px;top:1046px;width:420px">Gold is up about 2.7% this week, as of Friday.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -85,7 +87,7 @@
 
 <!-- 6 · BODY 4 (explainer, film-style ipad-sketch): three dials pencilled on one page -->
 <section class="slide" id="s6" data-tone="light"><div class="bg"></div><div class="depthl"></div><svg class="art" id="a6"></svg>
-  <div class="kicker">What decides the next move</div>
+  <div class="kicker">What decides the next move?</div>
   <div class="h" style="top:214px">An analyst names</div>
   <div class="h" style="top:316px">three dials.</div>
   <div class="body" style="top:454px;width:900px">Ross Maxwell of VT Markets says the timing depends on “real interest rates, the US dollar and investment flows”.</div>
@@ -100,7 +102,7 @@
   <div class="h" style="top:214px">Gold dressed up</div>
   <div class="h" style="top:316px">for a holiday.</div>
   <div class="body" style="top:454px;width:560px">Markets expect the Fed's bill next month.</div>
-  <div class="rehook" style="top:1032px;width:860px">Save this, and send it to the friend who buys gold every Dhanteras.</div>
+  <div class="rehook" style="top:1010px;width:520px">Save this, and send it to the friend who buys gold every Dhanteras.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -177,7 +179,6 @@ const ART = {
       // engraved label on the front face
       txt(g, label, { x: cx, y: y + h - 30, 'text-anchor': 'middle', fill: G[0], 'font-family': 'Satoshi', 'font-weight': 700, 'font-size': 28 });
       // caption under the bar
-      if (sub) sub.forEach((s, i) => txt(g, s, { x, y: y + h + 76 + i * 34, fill: k.soft, 'font-family': 'Satoshi', 'font-weight': 600, 'font-size': 28 }));
     };
     ingot(72, 760, 440, 230, 'i1', 'about 2%', 'MCX gold', ['Rise in gold futures on MCX,', "India's commodity exchange."]);
     ingot(568, 760, 440, 230, 'i2', 'about 2.7%', 'This week', ["Gold's gain over the week,", 'on track as of Friday.']);
@@ -185,7 +186,8 @@ const ART = {
 
   // 4 · moss-black: four assay tiles; bar height = Friday's rise; silver's tile lit
   4(svg, k) {
-    k.sec.querySelector('.bg').style.background = `radial-gradient(90% 70% at 70% 35%, ${C.slides['3'].ground} 0%, ${k.ground} 58%, ${C.ground[0]} 100%)`;
+    k.sec.querySelector('.bg').style.background = `radial-gradient(90% 70% at 70% 35%, ${k.ground} 0%, ${k.ground} 50%, ${C.ground[0]} 100%)`;
+    el('circle', { cx: 300, cy: 1150, r: 520, fill: rgrad(svg, 'g4c', C.rim_cool, .18) }, svg);
     el('circle', { cx: 760, cy: 420, r: 460, fill: rgrad(svg, 'g4a', C.rim_light, .22) }, svg);
     const tiles = [
       ['Ag', 'Silver', '+4.6%', 4.6, 'silver', true],
@@ -285,7 +287,7 @@ const ART = {
   // 7 · the idol after hours: the cover's statue returns, dimmed, one cool rim light (the bill arrives)
   7(svg, k) {
     k.sec.querySelector('.bg').style.background = `radial-gradient(70% 60% at 72% 58%, ${C.slides['3'].ground} 0%, ${k.ground} 55%, ${C.ground[0]} 100%)`;
-    if (window.STATUE) el('image', { href: window.STATUE, x: 330, y: 330, width: 820, height: 1025, preserveAspectRatio: 'xMidYMid slice', opacity: .78 }, svg);
+    if (window.STATUE) el('image', { href: window.STATUE, x: 470, y: 430, width: 760, height: 950, preserveAspectRatio: 'xMidYMid meet', opacity: .62 }, svg);
     el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: lgrad(svg, 'g7s', [[C.ground[0], .92], [C.ground[0], .55], [C.ground[0], .1], [C.ground[0], 0], [C.ground[0], .35]], 0, 0, 1, 0) }, svg);
     el('circle', { cx: 1020, cy: 420, r: 420, fill: rgrad(svg, 'g7c', C.rim_cool, .35) }, svg);
     el('circle', { cx: 760, cy: 980, r: 380, fill: rgrad(svg, 'g7g', G[2], .30) }, svg);
@@ -297,7 +299,9 @@ const ART = {
     k.sec.querySelector('.bg').style.background = `linear-gradient(170deg, ${k.ground} 0%, ${C.ground_light[0]} 60%, ${C.ground_light[2]} 100%)`;
     const x = 40, y = 460, w = 1000, h = 680;
     el('rect', { x: x + 6, y: y + 22, width: w, height: h, rx: 6, fill: '#000', opacity: .16, filter: 'url(#gb)' }, svg);
-    el('rect', { x, y, width: w, height: h, rx: 6, fill: '#FFFFFF', opacity: .72 }, svg);
+    el('rect', { x, y, width: w, height: h, rx: 6, fill: lgrad(svg, 'g8p', ['#FFFFFF', C.ground_light[1], C.ground_light[0], C.ground_light[2], C.ground_light[0]], 0, 0, 1, 1), opacity: .92 }, svg);
+    el('circle', { cx: 240, cy: 120, r: 520, fill: rgrad(svg, 'g8l', G[3], .55) }, svg);
+    el('circle', { cx: 1000, cy: 1300, r: 620, fill: rgrad(svg, 'g8d', M[2], .45) }, svg);
     for (let px = x + 14; px < x + w; px += 28) el('circle', { cx: px, cy: y, r: 7, fill: k.ground }, svg);
     for (let i = 0; i < 5; i++) {
       el('line', { x1: x + 32, y1: y + 148 + i * 124, x2: x + w - 32, y2: y + 148 + i * 124, stroke: M[1], 'stroke-width': 2, 'stroke-dasharray': '2 10', opacity: .9 }, svg);

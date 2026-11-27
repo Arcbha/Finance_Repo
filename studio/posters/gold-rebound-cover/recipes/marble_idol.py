@@ -176,13 +176,16 @@ def build(p, ctx):
     wrap = np.clip((nrm @ L + 0.35) / 1.35, 0, 1)
     sc = np.asarray(p["spot"]["c"], np.float32); sr = float(p["spot"]["r"])
     spot = np.exp(-(((P[:, 0] - sc[0]) ** 2 + (1.25 * (P[:, 1] - sc[1])) ** 2) / (2 * sr * sr)))
-    rim = np.clip(nrm @ Lr, 0, 1) * (1 - np.clip(nrm[:, 2], 0, 1)) ** 1.6
+    rim = np.clip(nrm @ Lr, 0, 1) * (1 - np.clip(nrm[:, 2], 0, 1)) ** 1.2 * ao ** 2
     Hh = (nrm + np.asarray([0, 0, 1], np.float32) + L); Hh /= np.linalg.norm(Hh, axis=1, keepdims=True)
     spec = np.clip(nrm @ (L + np.asarray([0, 0, 1], np.float32)) / np.linalg.norm(L + np.asarray([0, 0, 1], np.float32)), 0, 1) ** 24
     light = (0.86 * diff * sh + 0.10 * wrap) * spot * (0.35 + 0.65 * ao) + 0.025 * ao
     def grid(v, fill=0.0):
         g = np.full(N, fill, np.float32); g[hi] = v; return g.reshape(H, W)
     Lg, Rg, Sg = grid(light), grid(rim * (0.5 + 0.5 * ao)), grid(spec * sh * spot)
+    # march/shadow-ray misses leave isolated dark pits: a median pass over the light field removes them
+    from PIL import ImageFilter
+    Lg = np.asarray(Image.fromarray(Lg.astype(np.float32)).filter(ImageFilter.MedianFilter(7))) * (hit.reshape(H, W))
     Ag, Dg = grid(ao, 1.0), grid(P[:, 2], -420)
     Ng = np.zeros((N, 3), np.float32); Ng[hi] = nrm; Ng = Ng.reshape(H, W, 3)
     M = hit.reshape(H, W).astype(np.float32)
@@ -202,11 +205,13 @@ def build(p, ctx):
         m = ((t >= stops[i]) & ((t < stops[i + 1]) | (i == 3)))[..., None]
         col = np.where(m, ramp[i] * (1 - a) + ramp[i + 1] * a, col)
     warm, cool = hex_rgb(p["warm"]), hex_rgb(p["cool"])
-    wk = (smooth((t - 0.7) / 0.4) * 0.35)[..., None]
+    wk = (smooth((t - 0.4) / 0.5) * 0.4)[..., None]
     col = col * (1 - wk) + warm * wk
     col += (Sg * 0.18)[..., None] * warm
-    rk = np.clip(Rg * 1.7, 0, 0.85)[..., None]
+    rk = np.clip(Rg * 2.2, 0, 0.85)[..., None]
     col = col * (1 - rk) + cool * rk
     rgba = np.dstack([np.clip(col, 0, 255), M * 255]).astype(np.uint8)
     im = Image.fromarray(rgba, "RGBA").resize((ctx.W, ctx.H), Image.LANCZOS)
+    from PIL import ImageFilter as _F
+    r, g_, b, al = im.split(); im = Image.merge("RGBA", (r, g_, b, al.filter(_F.GaussianBlur(1.7))))
     im.save(ctx.out(p["out"]))

@@ -4,7 +4,7 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 /* colour tokens: color.json (colorist) — ground #0A0807 · type #F3EAD8 · type_secondary #B9AE9A · gold ramp #FFF1C2 / #F2D27A / #D4A12E
-   (the top line, "gilded") · tension word #7C8CFF (counter) */
+   (the top line, "gilded") · tension word #8FA8FF (rim_cool: the counter family, lifted for ≥ 7:1 on the ground) */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
@@ -13,8 +13,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 .kick b{color:#E0C068;font-weight:600}
 .h{position:absolute;left:72px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:#F3EAD8}
 .gild{background:linear-gradient(180deg,#FFF1C2 0%,#F2D27A 55%,#D4A12E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
-.bill{color:#7C8CFF}
-#claim{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.bill{color:#8FA8FF}
+#claim{position:absolute;left:0;top:0;width:1080px;height:1350px;font-family:'Big Shoulders Display',sans-serif;font-weight:800}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/art.png" alt="">
@@ -29,7 +29,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l1', 700);
+  const px = PK.fitWidth('#l1', 740);
   for (const s of ['#l2', '#l4']) document.querySelector(s).style.fontSize = px + 'px';
   document.querySelector('#l3').style.fontSize = Math.round(px * 0.56) + 'px';
   // cap heights off a canvas (the kit's shorthand carries font-stretch '100%', which canvas rejects)
@@ -53,6 +53,7 @@ window.posterReady = async () => {
   c.style.top = (y1 - 8) + 'px'; c.style.height = (1258 - y1) + 'px'; c.style.left = '72px'; c.style.width = (wMax - 72) + 'px';
   for (const s of ['#l1', '#l2', '#l3', '#l4']) document.querySelector(s).style.left = '0px';
   for (const s of ['#l1', '#l2', '#l3', '#l4']) { const e = document.querySelector(s); e.style.top = (parseFloat(e.style.top) - (y1 - 8)) + 'px'; }
+  c.style.fontSize = px + 'px';
   window.__t = {px, cap};
 };
 </script>

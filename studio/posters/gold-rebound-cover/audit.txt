@@ -9,9 +9,9 @@
 ✓ One focal point: 1 data-hero · Gold’s holiday bounce co
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-✓ Cover budget: 11 words · 2 groups
-✗ Cover test: missing/low: claim, tension, focal, oneThing, gap, typePx 0 (≥ 120), contrast 0 (≥ 7), score 0/5  → studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
-✗ Cover story: missing: story.news, story.shows, story.why, story.mode (literal|metaphor|mix)  → studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only
+✓ Cover budget: 11 words · 1 groups
+✓ Cover test: 5/5 · Gold's holiday bounce comes with a Fed bill.
+✓ Cover story: metaphor · shows: a classical marble bust on black, head thrown back toward a warm light, its chest loaded with heavy gold chains and a sun medallion; a cold blue light rims its far side; 'Gold's holiday bounce' gilded above, 'comes with a Fed bill.' below with 'bill.' in the cold blue
 ✓ Taste references: 1 (studio/editor-assets/gold-rebound/cover-inspiration.webp)
-✗ New move: none declared  → every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ New move: raymarched-sdf-marble-bust
 ✓ Rotation: vs gold-rebound-s3: different

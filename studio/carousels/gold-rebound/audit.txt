@@ -1,0 +1,42 @@
+FAIL — 4 gate(s)
+carousel gold-rebound · 9 slides · theme noir · 2026-11-27 07:55 UTC
+✓ Slide count · 9 · want 3–10
+✓ Opens on a cover · cover · want cover
+✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last
+✓ Cover headline · 8 words · want ≤ 9
+✓ Words per slide · words/limit per slide 1:11/38 2:0/60 3:48/60 4:0/60 5:0/60 6:0/60 7:0/60 8:0/60 9:0/38 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · clean (ET, ET Markets, ETMarkets, Economic Times, Jocelyn Fernandes, LiveMint, Livemint, Mint, livemint, livemint.com absent) · want never named or shown (T36)
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
+✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+✓ Look rotation · gilded-idol-chains → hallmark-bar-ledger → held-breath-hourglass-swing-tag → assay-tile-shelf → gilt-icon-seesaw → tablet-sketch-three-dials → idol-after-hours → bullion-dealer-slip → struck-bullion-coin · want every slide declares `look`; neighbours never share one
+✓ Wild slide · gilt-icon-seesaw (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✗ Palette rotation · neighbours share a ground: 3→4 · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · Big Shoulders Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✗ Depth (not flat) · slide 1 flat 68% · cinema 2.23; slide 8 flat 67% · cinema 0.82 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✗ Plain English · slide 2: not a full sentence: 'Gold's gain over the week,'; not a full sentence: 'Gold, 25 to 27 November'; not a full sentence: 'Rise in gold futures on MCX,' | slide 6: not a full sentence: 'What decides the next move' · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+✓ Shareable · every video slide has audio · 8 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Poster cover · gold-rebound-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
+✓ Cover test · 5/5 · engraved marble idol on vault black: code-raymarched bust, link-by-link gold, warm key + cool rim, condensed claim split round the chains · focal: three heavy gold chains (two Cuban links, a rope) and a sun medallion on a marble statue's chest · tension: bill · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · metaphor · shows: a classical marble bust on black, head thrown back toward a warm light, its chest loaded with heavy gold chains and a sun medallion; a cold blue light rims its far side; 'Gold's holiday bounce' gilded above, 'comes with a Fed bill.' below with 'bill.' in the cold blue · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 11 words · 1 groups · hero 48 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✗ Spacing · slide 1: tag→hero gap 4 px < 28 — “27 November · Gold” → “Gold’s holiday”; slide 1: lines overlap (-35 px) “Gold’s holiday” / “bounce”; slide 1: heading→hero gap -3 px < 32 — “comes with a” → “Fed bill.”; slide 2: tag→tag gap 3 px < 16 — “Rise in gold futures on ” → “India's commodity exchan”; slide 2: tag→tag gap 3 px < 16 — “Gold's gain over the wee” → “on track as of Friday.”; slide 3: tag→tag gap 4 px < 16 — “Follow Rupee Mechanics” → “Markets move every day.W” (+11 more) · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✓ Slide size · all 9 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
+✓ Follow visible · read on slides 3 and 9 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
+✓ Follow arrow placement · arrow ends at [0.356, 0.0] — Instagram's Follow button (header, beside the page name) · want slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us
+✓ Follow accent · slide 3's follow line in a contrasting accent, inside the slide's text · want "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
+✓ Follow on slide 3 · slide 3 · line `updates-why` · arrow up · text on scrim · want slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)
+✓ Follow slide · solo follow slide · line `commodity-wallet` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
+✓ Carousel framework · cover opens the loop · slide 2 densest · receipt second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
+✓ Slot mix · signature · data · signature-follow · data · wild · explainer · signature-return · data · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
+✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

@@ -12,20 +12,59 @@
  "references": [
   "studio/editor-assets/gold-rebound/cover-inspiration.webp"
  ],
- "concepts": [],
- "moves": [],
- "newMove": "",
+ "concepts": [
+  {
+   "name": "A · the gilded idol (editor treatment)",
+   "recipe": "marble-idol (SDF bust ray-marched in numpy) + gilded-idol (link-by-link gold, engraved hatch)",
+   "ground": "vault black, a low warm glow behind the chest; one warm key from upper left, a cool rim from the right for the Fed",
+   "display": "Big Shoulders Display 800 (editor, replaces Boska)",
+   "focal": "three heavy gold chains and a sun medallion on a marble chest",
+   "newMove": "raymarched-sdf-marble-bust",
+   "why": "gold is the old idol: the bounce dresses it up again, heavier than ever, while a cold light from the side (the Fed) waits; the claim splits round the chains, the bill lands under them"
+  },
+  {
+   "name": "B · the bill on a gold chain",
+   "recipe": "gilded-idol objects only",
+   "ground": "black velvet",
+   "display": "Big Shoulders Display 800",
+   "focal": "a gold Cuban chain whose clasp is a folded paper bill stamped 'Fed'",
+   "newMove": "paper-bill-as-clasp",
+   "why": "literal 'bill' but loses the idol/statue the editor asked for, and the paper reads as a joke, not a market"
+  },
+  {
+   "name": "C · the statue's shadow",
+   "recipe": "marble-idol",
+   "ground": "warm black with a long cool shadow",
+   "display": "Big Shoulders Display 800",
+   "focal": "the gilded statue lit warm, its long shadow on the wall cast by a cool light, in the shape of a rising-rate step chart",
+   "newMove": "shadow-as-rate-path",
+   "why": "says Fed clearly but splits the eye between statue and shadow; two focal points"
+  }
+ ],
+ "moves": [
+  "raymarched-sdf-marble-bust",
+  "link-by-link-gold-chains",
+  "embossed-sun-medallion",
+  "engraved-hatch-in-stone-shadows",
+  "warm-key-cool-rim-split",
+  "gilded-gradient-type",
+  "claim-split-around-focal",
+  "dust-breaking-off-lit-edge",
+  "stone-cracks-and-grit",
+  "tension-word-in-counter-colour"
+ ],
+ "newMove": "raymarched-sdf-marble-bust",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "Boska (variable, 500–700)",
-  "body": "Inter"
+  "display": "Big Shoulders Display 800 (editor 2026-11-27: Boska rejected)",
+  "body": "Inter 600 (kicker)"
  },
  "layers": [
   {
    "recipe": "marble-idol",
    "out": "statue.png",
    "geo": "geo.npz",
-   "res": 1.0,
+   "res": 1.25,
    "seed": 3,
    "shift": [
     30,
@@ -249,33 +288,59 @@
     ]
    ],
    "scrim": {
-    "y0": 990,
-    "y1": 1190,
-    "amount": 0.92
+    "y0": 930,
+    "y1": 1120,
+    "amount": 0.985
    },
-   "motes": 200
+   "motes": 420
   }
  ],
  "html": "poster.html",
- "facts": [],
- "credits": [],
- "caption": "",
- "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
-  "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+ "facts": [
+  {
+   "text": "Gold bounced on Friday 27 Nov (spot +1.6% to $3,622.91) after its lowest level in over a year on Wed 25 Nov",
+   "cite": "G1, G2 — studio/carousels/gold-rebound/notes.md: news/inbox/gold-rebound/article.md (para 1, Reuters/Bloomberg) + article-et.md (09:01:51 IST)"
   },
-  "inspiration": []
- }
+  {
+   "text": "The bounce came in the US Thanksgiving holiday lull (a pause in the AI/tech sell-off)",
+   "cite": "article.md para 3 + article-et.md 'Thanksgiving holiday lull eases selling pressure'"
+  },
+  {
+   "text": "Markets expect the Fed to raise rates next month and again in early 2027 (the 'bill')",
+   "cite": "F3 — article.md para 4 + article-et.md synopsis / 10:03:00 IST"
+  }
+ ],
+ "credits": [],
+ "caption": "Gold's holiday bounce comes with a Fed bill. Spot gold rose 1.6% on Friday after a one-year low; markets still expect the Fed to raise rates next month. Swipe for who pays it.",
+ "coverTest": {
+  "claim": "Gold's holiday bounce comes with a Fed bill.",
+  "claim_ok": true,
+  "tension": "bill",
+  "focal": "three heavy gold chains (two Cuban links, a rope) and a sun medallion on a marble statue's chest",
+  "oneThing": "Gold bounced on the holiday lull, but a Fed rate hike is still due",
+  "gap": "What bill, and who pays it? (slide 2: the bounce in numbers; slide 5: the Fed)",
+  "typePx": 132,
+  "contrast": 7.9,
+  "score": 5,
+  "heroShare": 48,
+  "style": "engraved marble idol on vault black: code-raymarched bust, link-by-link gold, warm key + cool rim, condensed claim split round the chains",
+  "build": "code",
+  "face": "code",
+  "drawn": "drawn in code: the whole statue (head, curls, face, neck, torso, broken arm) as a signed-distance sculpture ray-marched in numpy; chains, medallion, cracks, grit, hatching, dust; no photo anywhere",
+  "story": {
+   "news": "Gold bounced 1.6% on Friday 27 Nov after its lowest level in over a year, helped by the US holiday lull, while bets on another Fed rate hike next month still weigh on it",
+   "shows": "a classical marble bust on black, head thrown back toward a warm light, its chest loaded with heavy gold chains and a sun medallion; a cold blue light rims its far side; 'Gold's holiday bounce' gilded above, 'comes with a Fed bill.' below with 'bill.' in the cold blue",
+   "mode": "metaphor",
+   "why": "gold is the old idol: the bounce dresses it up again, heavier than ever; the cold rim light is the Fed's bill waiting on the other side"
+  },
+  "inspiration": [
+   {
+    "ref": "studio/editor-assets/gold-rebound/cover-inspiration.webp",
+    "took": "the treatment: a classical statue on black, light falling on the stone, gold chains on the chest, grit and dust",
+    "ours": "our own bust drawn in code (head thrown back to the upper left, broken right arm, crop at the chest), three chains + a sun medallion built link by link, engraved hatching, a cool Fed rim light and the split claim; no pose, crop or figure from the reference"
+   }
+  ],
+  "contrastNote": "measured on the render (text pixels vs the art within 6 px, 95th pct): 'Gold's holiday bounce' gilded 11.3–11.6:1 · 'comes with a Fed' #F3EAD8 14.6–15.1:1 · 'bill.' #8FA8FF 7.9:1 (the minimum)"
+ },
+ "chosen": "A"
 }

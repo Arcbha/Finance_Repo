@@ -169,14 +169,31 @@ def build(p, ctx):
     crk = np.asarray(cr.filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32) / 255
     lp = np.asarray(lip).astype(np.float32) / 255
     sc = sc * (1 - 0.75 * crk[..., None]) + warm * (0.10 * lp * smooth(light / 0.5))[..., None]
+    # engraved hatching in the stone's shadows: the bust reads as a print, never a photograph
+    hp = p.get("hatch", {"pitch": 4.2, "angle": 34, "amount": 0.42})
+    th = np.radians(hp["angle"])
+    wob = (fbm(rng, W, H, 40 * S, 2) - 0.5) * 2.2
+    ph = ((X * np.cos(th) + Y * np.sin(th)) / hp["pitch"] + wob) % 1.0
+    line = smooth((np.abs(ph - 0.5) - 0.18) / 0.12)            # 1 on the line core
+    tone = sc.mean(-1) / 255
+    shade = smooth((0.52 - tone) / 0.3) * (1 - smooth((0.08 - tone) / 0.06))
+    th2 = np.radians(hp["angle"] - 70)
+    ph2 = ((X * np.cos(th2) + Y * np.sin(th2)) / (hp["pitch"] * 1.15) + wob * 0.7) % 1.0
+    line2 = smooth((np.abs(ph2 - 0.5) - 0.2) / 0.12) * smooth((0.3 - tone) / 0.15)
+    sc = sc * (1 - hp["amount"] * np.maximum(line * shade, line2 * shade)[..., None])
     # dust breaking off the lit edge: erode the alpha with noise where the key grazes
     edgeN = fbm(rng, W, H, 14 * S, 3)
     m = sa[..., 0]
     soft = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 * S))).astype(np.float32) / 255
     rim_zone = smooth((0.62 - soft) / 0.25) * smooth((620 - X) / 200 + (700 - Y) / 600)
-    m2 = m * (1 - smooth((rim_zone * 0.9 - edgeN + 0.25) / 0.08) * (Y > 600))
+    m2 = m * (1 - smooth((rim_zone * 0.85 - edgeN) / 0.06) * (Y > 560))
     sa = m2[..., None]
     img = img * (1 - sa) + sc * sa
+
+    # ---- scrim: the lower body sinks into the ground so the claim sits on near-black
+    y0, y1 = p["scrim"]["y0"], p["scrim"]["y1"]
+    k = smooth((Y - y0) / (y1 - y0))[..., None] * p["scrim"].get("amount", 0.9)
+    img = img * (1 - k) + ground * k
 
     # ---- gold: chains, medallion, armlet → one z-buffered layer
     Lg = Layer(W, H)
@@ -248,7 +265,7 @@ def build(p, ctx):
     mo = Image.new("L", (W, H), 0); dm = ImageDraw.Draw(mo)
     for _ in range(p.get("motes", 260)):
         x, y = rng.uniform(0, 1080), rng.uniform(110, 1150)
-        lit = np.exp(-((x - 330) ** 2 + (y - 620) ** 2) / (2 * 200 ** 2))
+        lit = np.exp(-((x - 250) ** 2 + (y - 700) ** 2) / (2 * 170 ** 2)) + 0.15
         if rng.random() > lit * 1.1:
             continue
         r = rng.uniform(0.6, 2.4) * S
@@ -256,10 +273,6 @@ def build(p, ctx):
     mot = np.asarray(mo.filter(ImageFilter.GaussianBlur(0.8 * S))).astype(np.float32) / 255
     img = img * (1 - mot[..., None] * 0.8) + hex_rgb(p["mote"]) * (mot[..., None] * 0.8)
 
-    # ---- scrim: the lower body sinks into the ground so the claim sits on near-black
-    y0, y1 = p["scrim"]["y0"], p["scrim"]["y1"]
-    k = smooth((Y - y0) / (y1 - y0))[..., None] * p["scrim"].get("amount", 0.9)
-    img = img * (1 - k) + ground * k
     # vignette + grain
     vg = np.clip(1 - 0.35 * (((X - 540) / 760) ** 2 + ((Y - 600) / 900) ** 2), 0.5, 1)[..., None]
     img = ground + (img - ground) * vg
