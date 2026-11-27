@@ -17,6 +17,19 @@ Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and 
 - **Gate "Follow visible"**: OCR reads "Follow Rupee Mechanics" off the rendered slide 3 and last slide — the spec alone is not proof.
 - carousel.json, the gate and an example: engine/CAROUSEL.md § Slide 3.
 
+## Bad-taste vocabulary — never again (editor 2026-11-27, gold-rebound)
+
+Editor, verbatim: "Not liking the visuals of follow on slides. Dont modify it but change that altogether. remmeber this as bad taste vocabulary".
+These follow treatments are rejected as a *look*; the rules above (slide 3 nudge, pointer to the Follow button, solo last slide) still hold,
+but each post invents a new visual for them from its own world. Changing a colour or a curve of one of these is not a new design.
+- ✗ "Follow us here" in a small label beside a hand-drawn curved swoosh arrow that flicks up to the header (slide 3).
+- ✗ The follow nudge as a plain accent sentence footer under the body ("Follow Rupee Mechanics: markets move every day, we explain why.").
+- ✗ The solo follow slide as: follow line in heading type, then "Follow Rupee / Mechanics" stacked two lines in a big accent display face,
+  then a sub line, over a dark ground with a decorative motif strip (the gold chain catenary).
+- ✗ The same follow kit repeated post to post (label + arrow + sentence). A follow call is an object of the post's world
+  (gold-rebound: a jeweller's tag, a minted coin), the pointer part of that object.
+Also rejected the same day: Boska (fine high-contrast display serif) as the headline face (PLAYBOOK T61).
+
 ## The rule
 1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
    Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.

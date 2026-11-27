@@ -1,5 +1,5 @@
 {
- "title": "",
+ "title": "Gold's holiday bounce comes with a Fed bill",
  "story": "gold-rebound",
  "mode": "learn",
  "for": "carousel-cover",
@@ -9,16 +9,262 @@
   1350
  ],
  "scale": 2,
- "references": [],
+ "references": [
+  "studio/editor-assets/gold-rebound/cover-inspiration.webp"
+ ],
  "concepts": [],
  "moves": [],
  "newMove": "",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "",
+  "display": "Boska (variable, 500–700)",
   "body": "Inter"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "marble-idol",
+   "out": "statue.png",
+   "geo": "geo.npz",
+   "res": 1.0,
+   "seed": 3,
+   "shift": [
+    30,
+    55
+   ],
+   "head": {
+    "c": [
+     612,
+     452,
+     10
+    ],
+    "yaw": -58,
+    "pitch": 34,
+    "roll": 10,
+    "s": 1.12
+   },
+   "yaw": -16,
+   "key": [
+    -0.7,
+    -0.6,
+    0.38
+   ],
+   "rim": [
+    0.85,
+    -0.2,
+    -0.5
+   ],
+   "spot": {
+    "c": [
+     540,
+     760
+    ],
+    "r": 330
+   },
+   "ramp": [
+    "#0A0807",
+    "#1E1812",
+    "#5B4F42",
+    "#A89A84",
+    "#E6DCCB"
+   ],
+   "warm": "#FFD9A0",
+   "cool": "#8FA8FF"
+  },
+  {
+   "recipe": "gilded-idol",
+   "out": "art.png",
+   "statue": "statue.png",
+   "geo": "geo.npz",
+   "seed": 11,
+   "ground": "#0A0807",
+   "glow": "#1E1812",
+   "glow_at": [
+    560,
+    700,
+    480
+   ],
+   "gold": [
+    "#5C3D0A",
+    "#9A6A14",
+    "#D4A12E",
+    "#F2D27A",
+    "#FFF1C2"
+   ],
+   "warm": "#FFD9A0",
+   "cool": "#8FA8FF",
+   "stone_dark": "#1E1812",
+   "mote": "#FFD9A0",
+   "chains": [
+    {
+     "kind": "rope",
+     "pts": [
+      [
+       508,
+       735
+      ],
+      [
+       518,
+       880
+      ],
+      [
+       572,
+       945
+      ],
+      [
+       606,
+       958
+      ],
+      [
+       648,
+       948
+      ],
+      [
+       716,
+       890
+      ],
+      [
+       764,
+       780
+      ],
+      [
+       770,
+       716
+      ]
+     ],
+     "L": 20,
+     "W": 13,
+     "pitch": 0.42,
+     "z": 40
+    },
+    {
+     "kind": "curb",
+     "pts": [
+      [
+       515,
+       725
+      ],
+      [
+       530,
+       830
+      ],
+      [
+       600,
+       880
+      ],
+      [
+       690,
+       862
+      ],
+      [
+       748,
+       780
+      ],
+      [
+       758,
+       712
+      ]
+     ],
+     "L": 38,
+     "W": 26,
+     "z": 60
+    },
+    {
+     "kind": "curb",
+     "pts": [
+      [
+       522,
+       715
+      ],
+      [
+       546,
+       780
+      ],
+      [
+       610,
+       812
+      ],
+      [
+       688,
+       796
+      ],
+      [
+       736,
+       738
+      ],
+      [
+       746,
+       700
+      ]
+     ],
+     "L": 46,
+     "W": 31,
+     "z": 80
+    }
+   ],
+   "medallion": {
+    "c": [
+     606,
+     1018
+    ],
+    "r": 52,
+    "z": 70
+   },
+   "armlet": {
+    "a": [
+     50,
+     955
+    ],
+    "b": [
+     232,
+     938
+    ],
+    "w": 44
+   },
+   "cracks": [
+    [
+     [
+      200,
+      840
+     ],
+     40
+    ],
+    [
+     [
+      880,
+      880
+     ],
+     34
+    ],
+    [
+     [
+      650,
+      660
+     ],
+     16
+    ],
+    [
+     [
+      330,
+      1010
+     ],
+     28
+    ],
+    [
+     [
+      960,
+      760
+     ],
+     20
+    ]
+   ],
+   "scrim": {
+    "y0": 990,
+    "y1": 1190,
+    "amount": 0.92
+   },
+   "motes": 320
+  }
+ ],
  "html": "poster.html",
  "facts": [],
  "credits": [],

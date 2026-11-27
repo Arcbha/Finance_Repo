@@ -49,6 +49,7 @@ class Idol:
         self.HR = rot(h["yaw"], h["pitch"], h.get("roll", 0))          # head local → world
         self.TR = rot(p.get("yaw", 0), 0, 0)
         self.tc = np.asarray([555, 900, 0], np.float32)
+        self.shift = np.asarray(list(p.get("shift", [0, 0])) + [0], np.float32)
         rng = np.random.default_rng(p.get("seed", 3))
         # curls: points on the upper/back cranium (local frame), jittered sizes
         pts = []
@@ -85,11 +86,12 @@ class Idol:
         return d
 
     def sdf(self, p):
+        p = p - self.shift
         # torso (yawed about a vertical axis through the sternum)
         t = (p - self.tc) @ self.TR + self.tc
         d = ell(t, (552, 905, -70), (330, 300, 185))                        # ribcage
         for s, x in ((-1, 418), (1, 690)):
-            d = smin(d, ell(t, (x, 858, 34), (176, 118, 98)), 44)           # pectorals
+            d = smin(d, ell(t, (x, 858, 50), (176, 116, 98)), 30)           # pectorals
             d = smin(d, ell(t, (555 + s * 300, 920, -70), (118, 220, 140)), 50)   # lats
             d = smin(d, ell(t, (555 + s * 225, 1200, -40), (110, 200, 130)), 50)  # obliques
         d = smin(d, ell(t, (555, 1170, -30), (240, 280, 150)), 60)           # abdomen
@@ -173,7 +175,7 @@ def build(p, ctx):
     diff = np.clip(nrm @ L, 0, 1)
     wrap = np.clip((nrm @ L + 0.35) / 1.35, 0, 1)
     sc = np.asarray(p["spot"]["c"], np.float32); sr = float(p["spot"]["r"])
-    spot = np.exp(-(((P[:, 0] - sc[0]) ** 2 + (P[:, 1] - sc[1]) ** 2) / (2 * sr * sr)))
+    spot = np.exp(-(((P[:, 0] - sc[0]) ** 2 + (1.25 * (P[:, 1] - sc[1])) ** 2) / (2 * sr * sr)))
     rim = np.clip(nrm @ Lr, 0, 1) * (1 - np.clip(nrm[:, 2], 0, 1)) ** 1.6
     Hh = (nrm + np.asarray([0, 0, 1], np.float32) + L); Hh /= np.linalg.norm(Hh, axis=1, keepdims=True)
     spec = np.clip(nrm @ (L + np.asarray([0, 0, 1], np.float32)) / np.linalg.norm(L + np.asarray([0, 0, 1], np.float32)), 0, 1) ** 24
