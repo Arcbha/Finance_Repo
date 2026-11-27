@@ -235,6 +235,8 @@ def audit(slug, d, spec, m, png):
         cr_seen = ("burnt in" if burnt else "in the caption") if photos and cr_ok else ("no photo" if not photos else "photo without a credit")
     check("Credit", cr_ok, cr_seen, 'credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption")')
     heroes = [x for x in T if x["hero"]]
+    sz = list(spec.get("size") or [])
+    check("Size 4:5", sz == [1080, 1350], f"{sz[0]}×{sz[1]}" if len(sz) == 2 else "no size", "1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27)")
     check("One focal point", len(heroes) <= 1, f"{len(heroes)} data-hero" + (f" · {heroes[0]['text'][:24]}" if heroes else ""), "one data-hero at most")
 
     if spec["for"] == "carousel-cover":

@@ -139,8 +139,13 @@ From `ig-DfTr86vkwrr` (8 slides, 1:1, lesson carousel; card `references/cards/ig
 - **Fixed three-part grid**: title / two-line lesson / before-after pair, repeated on slides 2-7; the cover is a cutout on white with one coloured block as focal point.
 - **Grey-to-black weight step in the title** (line 1 dark, line 2 mid-grey, same size) and a closing recap row with one CTA pill.
 
+## One size: 1080×1350, portrait 4:5 (editor 2026-11-27)
+
+Editor 2026-11-27: "all the images will be of same size portrait wise, which is the cover art one, 4:5, the longer portrait one, so that it remains consistent."
+Every slide — cover, stills, video slides, poster-artist stills, editor art, photos — is exactly **1080×1350** (4:5), the cover's size. Make art at 4:5 from the start (posters `size: [1080, 1350]`); a 4:5 render at another pixel size (2× supersample) is scaled down by `size_fix` after rendering; anything not 4:5 fails gate **"Slide size"** and is remade at 4:5, never cropped blind. Posters: gate "Size 4:5".
+
 ## Audit (audit.txt)
-Slide count 3–10 (≥ 5 from 2026-11-27) · opens on a cover · closes on the solo follow slide · follow on slide 3 · follow visible (OCR) · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (receipt second-last, solo follow last) · cover headline ≤ 9 words · words per slide · one hero
+Slide count 3–10 (≥ 5 from 2026-11-27) · slide size 1080×1350 (4:5) · opens on a cover · closes on the solo follow slide · follow on slide 3 · follow visible (OCR) · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (receipt second-last, solo follow last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·
 one number, one place · source never shown · end card clean · photo resolution.
 
