@@ -2,7 +2,7 @@
 description: Deep-dive carousel — the midday or evening post on ONE subject (a stock/company, a sector or a macro theme) chosen from that edition's menu in RM Inbox (or the menu's top pick after an hour). 8 slides, no summary slide; usually not a repeat of the day's pre/post-market posts (DEEPDIVE §3).
 argument-hint: "<midday|evening> [YYYY-MM-DD] [note]"
 ---
-Deep dive, **$1** edition, **$2** (default today, IST). Slug `$1-<date>`. Read `studio/schedule/DEEPDIVE.md` first — the agenda, the lens, the usually-not-a-repeat rule and the 8-slide format (§5). Never spends credits.
+Deep dive, **$1** edition, **$2** (default today, IST). Slug `$1-<date>` — or the build request's slug when it carries a `-2`/`-3` suffix (a second deep dive that day; never overwrite the first). Read `studio/schedule/DEEPDIVE.md` first — the agenda, the lens, the usually-not-a-repeat rule and the 8-slide format (§5). Never spends credits.
 
 0. **Job:** `python3 engine/jobs.py start $1-<date> "/deepdive $1 <date>" --pipeline carousel --next "story"`.
 1. **The subject:** an **editor's link** in the build note ("Editor's story link: <url>", RM Inbox → Build now) is the subject — skip the menu (write `news/deepdive/<date>/$1.json` `"status": "building"`, `"chosen": "editor-link"` if the file exists) and go to step 2 with that link as the first source. Otherwise `news/deepdive/<date>/$1.json` → the candidate named in `chosen` (the editor's pick, status `chosen`) or else `top` (status `auto`); the editor's `note` there (and the build request's note) is a brief — follow it. Set `"status": "building"`. No menu file (the menu run failed) → run `/deepdive-menu $1 <date>` steps 1–3 yourself and take the top candidate.
