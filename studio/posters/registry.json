@@ -691,5 +691,37 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "premarket-2026-11-27-cover": {
+  "date": "2026-11-27",
+  "title": "Nifty's best month in 6 years hits $95 oil",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "premarket-2026-11-27",
+  "story": "premarket-2026-11-27",
+  "recipe": "speed-trails",
+  "recipes": [
+   "speed-trails"
+  ],
+  "moves": [
+   "strobe-candle-run",
+   "long-exposure-speed-streaks",
+   "rose-pressure-sliver",
+   "hot-core-candle",
+   "light-bloom-title-on-graphite"
+  ],
+  "newMove": "strobe-candle-run",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Bricolage Grotesque",
+   "body": "Inter"
+  },
+  "references": [
+   "studio/editor-assets/premarket-2026-11-27/cover-bm-20261126-180916-shots-premarket.jpg"
+  ],
+  "file": "studio/posters/premarket-2026-11-27-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

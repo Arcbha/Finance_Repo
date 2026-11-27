@@ -1,44 +1,103 @@
 {
- "title": "",
+ "title": "Nifty's best month in 6 years hits $95 oil",
  "story": "premarket-2026-11-27",
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "premarket-2026-11-27",
- "size": [
-  1080,
-  1350
- ],
+ "size": [1080, 1350],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
- "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {
-  "display": "",
-  "body": "Inter"
- },
- "layers": [],
+ "references": ["studio/editor-assets/premarket-2026-11-27/cover-bm-20261126-180916-shots-premarket.jpg"],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "Rally candles at speed, one oil sliver ahead",
+   "chosen": true,
+   "lead": "speed-trails",
+   "ground": "cold graphite sky sinking to pale sea-glass fog at the foot; citron long-exposure streaks rising 8 degrees",
+   "display": "Bricolage Grotesque 700, three lines, sentence case, soft light bloom",
+   "focal": "the last, biggest candle of a run of rising candles, hot-cored and trailing light, racing at a thin rose line",
+   "newMove": "strobe-candle-run (the month's rally drawn as ghost candles that step up and sharpen toward one lit candle, each with a one-sided motion trail)",
+   "why": "Literal chart object (a rising candle is the Nifty's best month) charged with speed from the editor's motion-blur art; the rose sliver is the Brent/rate pushback the slides unpack. A stranger reads: fast month, something in the way."
+  },
+  {
+   "id": "B",
+   "name": "Open-bell dawn",
+   "chosen": false,
+   "lead": "dusk-isle",
+   "ground": "dawn gradient",
+   "display": "Switzer",
+   "focal": "a bell struck at 9:15",
+   "newMove": "bell-ring-wave",
+   "why": "Says 'market opens' but not what the news is; also near the last cover's dusk world."
+  },
+  {
+   "id": "C",
+   "name": "Oil barrel against a rocket candle",
+   "chosen": false,
+   "lead": "cutout",
+   "ground": "flat graphite",
+   "display": "Archivo",
+   "focal": "a barrel blocking a candle",
+   "newMove": "barrel-block",
+   "why": "Too literal and static; loses the speed grammar of the saved art, and a barrel is a specialist object here."
+  }
+ ],
+ "moves": ["strobe-candle-run", "long-exposure-speed-streaks", "rose-pressure-sliver", "hot-core-candle", "light-bloom-title-on-graphite"],
+ "newMove": "strobe-candle-run",
+ "palette": "colour tokens come from color.json (the colorist)",
+ "fonts": {"display": "Bricolage Grotesque", "body": "Inter"},
+ "layers": [
+  {
+   "recipe": "speed-trails",
+   "out": "world.png",
+   "seed": 27,
+   "angle": -8,
+   "n_streaks": 170,
+   "n_bands": 9,
+   "streak_band": [760, 1300],
+   "streak_cols": ["streak0", "streak1", "streak2"],
+   "grain": 3,
+   "glow": [700, 1230],
+   "pal": {"fog": "#B8D3C4", "streak0": "#D4F03C", "streak1": "#9BB82A", "streak2": "#F2F6EE", "gain": "#D4F03C", "core": "#F2F6EE", "counter": "#FF4F9A",
+           "s0": "#0A0E11", "s1": "#10202A", "s2": "#1D3B46", "s3": "#4F7F82", "s4": "#B8D3C4", "s5": "#EAF2DC"},
+   "sky": [[0, "s0"], [420, "s1"], [760, "s2"], [1010, "s3"], [1200, "s4"], [1350, "s5"]],
+   "candles": [
+    [110, 1120, 1190, 1094, 1212, 46, 0.16, 70],
+    [225, 1085, 1169, 1055, 1191, 49, 0.26, 90],
+    [340, 1040, 1138, 1010, 1160, 52, 0.36, 110],
+    [455, 985, 1097, 947, 1119, 55, 0.46, 130],
+    [570, 925, 1051, 881, 1073, 58, 0.56, 150],
+    [685, 860, 1000, 810, 1022, 61, 0.66, 170],
+    [815, 800, 1050, 744, 1096, 92, 1.0, 330]
+   ],
+   "sliver": {"x": 968, "y0": 770, "y1": 1150, "w": 8}
+  }
+ ],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {"text": "Nifty 50 +12.3% in November 2026, strongest month since April 2020 (+14.6%)", "cite": "Mint pm-lead 26 Nov 2026 (news/inbox/premarket-2026-11-27/article.md); NSE index history (second source: see notes.md doubts)"},
+  {"text": "Brent crude above $95 a barrel", "cite": "Mint pm-lead2 26 Nov 2026 (above $96 Thu); Yahoo Finance BZ=F (second source: see notes.md doubts)"}
+ ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
+  "claim": "Nifty's best month in 6 years hits $95 oil",
+  "tension": "hits",
+  "focal": "one glowing rising candle racing at a thin rose line",
+  "oneThing": "the best month in six years is running into $95 oil",
+  "gap": "What does $95 oil, a weak rupee and an RBI hike do to the rally?",
+  "typePx": 124,
+  "contrast": 17,
+  "score": 5,
+  "style": "long-exposure speed poster",
   "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+    "news": "Nifty +12.3% in November, best month since April 2020, but Brent above $95, rupee near 92.4, RBI hike expected 4 Dec and Gift Nifty pointing to a soft open.",
+    "shows": "A run of rising candles speeding into the open, the last one blazing, with one thin rose line ahead as the oil and rate pushback.",
+    "mode": "mix",
+    "why": "The candle is the literal month, the speed streak is the momentum, the rose sliver is the metaphor for oil and rates in the way: context and impact in one glance."
   },
-  "inspiration": []
+  "inspiration": [
+   {"ref": "editor saved art: motion-blur speed streaks, glowing title, black top", "took": "diagonal long-exposure streaks, light bloom on the title, dark sky over hot ground", "ours": "citron streaks over graphite-to-fog, a candle run instead of a car, rose sliver"}
+  ]
  }
 }

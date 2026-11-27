@@ -4,16 +4,30 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0D1114}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0D1114;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;white-space:nowrap;line-height:1}
+.title{left:72px;font-family:'Bricolage Grotesque','Inter',Arial,sans-serif;font-size:124px;font-weight:700;letter-spacing:-2px;color:#F2F6EE;display:flex;flex-direction:column;text-shadow:0 0 38px rgba(212,240,60,0.22)}
+.title span{display:block;line-height:1.02}
+.title em{font-style:normal;color:#D4F03C}
+.lab{right:72px;text-align:right;font-weight:700;font-size:30px;letter-spacing:1px;color:#FF4F9A}
 </style></head>
 <body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+  <img class="layer" src="build/world.png" alt="">
+  <div class="t title" id="title" data-t="headline" data-hero
+       data-cite="Nifty +12.3% in Nov 2026, best month since Apr 2020; Brent above $95 (notes.md)">
+    <span id="l1">Nifty's best</span>
+    <span id="l2">month in 6 years</span>
+    <span id="l3">hits <em>$95 oil</em></span>
+  </div>
+  <div class="t lab" id="lab" data-t="object" data-cite="Brent above $95 (notes.md)">BRENT $95</div>
 </div>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#title', 205);
+  PK.capTop('#lab', 700);
+};
 </script>
 </body></html>

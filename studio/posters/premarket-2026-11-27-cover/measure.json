@@ -1,0 +1,37 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Nifty's best month in 6 years hits $95 oil",
+   "px": 124,
+   "l": 72,
+   "r": 953,
+   "t": 147.5,
+   "b": 526.90625,
+   "cite": "Nifty +12.3% in Nov 2026, best month since Apr 2020; Brent above $95 (notes.md)",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "BRENT $95",
+   "px": 30,
+   "l": 833,
+   "r": 1008,
+   "t": 689.5,
+   "b": 719.5,
+   "cite": "Brent above $95 (notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": []
+}
