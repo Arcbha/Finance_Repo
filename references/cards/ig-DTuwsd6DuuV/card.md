@@ -21,4 +21,9 @@ Cuts at: 1.2s, 2.1s, 3.03s, 4.07s, 4.93s, 5.73s, 6.77s, 7.8s, 8.73s, 9.67s, 10.6
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Numbered poster per cut** · 4.5–56s, one cut every ~1.1s · engine: PhotoHero or HeadlineProof, one framed poster + numbered label ("1 Swiss") hard-cut · pacing: new, contradicts 0-hard-cuts for list reels
+- **Fixed title and face stack** · 0–4.5s · engine: OpeningFigure with title top-left, talking-head inset under it · hook new
+- **Label above, tile centred** · all list cuts · engine: EntityCard (name 5% width-high above a 40%-wide tile, same position every cut so only the art changes) · layout supports V-consistency
+- **Style-matched sample per item** · e.g. 17 Synthwave, 22 Web 1.0 · engine: REQUEST: per-item sample art generated in the named style · new
+- **Repeat the CTA end frame** · 58.5–60s · engine: EndBrand, "Follow for more" serif headline plus face · end supports
+Fit: structure (fast listicle, 50 items at 1.1s, a rhythm for a Top-5 beat if cut to ~1.8s).

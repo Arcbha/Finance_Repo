@@ -21,4 +21,9 @@ Cuts at: 0.27s, 0.93s, 1.63s, 2.14s, 2.64s, 3.14s, 3.44s, 4.57s, 8.38s, 9.68s, 2
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Montage hook, 7 cuts in 4.6s** · 0–4.6s · engine: HeroObject cuts ~0.5s each under a fixed red banner "60+ FREE ... STYLES!" · hook new
+- **Talking head, then proof cutaway** · 4.6–41s · engine: PhotoHero (person) alternating with HeadlineProof / Dock screens at 1.1–2.5s · pacing supports
+- **Sticker label on each cutaway** · 11–21s · engine: captions theme variant, red plate label (ANIMATED BLUEPRINTS) pops in with each new sample, dims as it leaves · kinetic new
+- **Three toggles stack** · 29–36s · engine: StatCard rows with arrow-icon labels COLOR / FONT / PACING, same card swapped 3 ways · data-beat new
+- **Zoom-in CTA close** · 41–46s · engine: PhotoHero push 2-5%/s with "comment SKILL" plate · end supports
+Fit: hook, product, end (rapid showreel opener, then explain-by-screen).

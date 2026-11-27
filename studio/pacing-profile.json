@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-10",
+ "updated": "2026-11-27",
  "refs": [
   {
    "id": "ig-Cygo_jHLKMa",
@@ -25,7 +25,10 @@
    "hook_energy": 0.65,
    "contrast": 1.7,
    "still_share": 0.0,
-   "no_read_longest": 11.0
+   "no_read_longest": 11.0,
+   "tempo": 117.5,
+   "beat_sync": 0.33,
+   "onset_sync": 0.24
   },
   {
    "id": "ig-DTnc3oekwSC",
@@ -39,6 +42,19 @@
    "contrast": 2.37,
    "still_share": 0.07,
    "no_read_longest": 26.1
+  },
+  {
+   "id": "ig-DTuwsd6DuuV",
+   "duration": 60.03,
+   "hits_per_10s": 11.5,
+   "gap_median": 0.93,
+   "gap_cv": 0.39,
+   "metronome_share": 0.36,
+   "gap_longest": 1.53,
+   "hook_energy": 0.45,
+   "contrast": 2.33,
+   "still_share": 0.11,
+   "no_read_longest": 25.24
   },
   {
    "id": "ig-DUkha9OjG4K",
@@ -197,6 +213,19 @@
    "no_read_longest": 23.37
   },
   {
+   "id": "ig-Df2MObBNaak",
+   "duration": 45.98,
+   "hits_per_10s": 23.1,
+   "gap_median": 0.4,
+   "gap_cv": 0.37,
+   "metronome_share": 0.32,
+   "gap_longest": 1.03,
+   "hook_energy": 1.32,
+   "contrast": 4.22,
+   "still_share": 0.07,
+   "no_read_longest": 27.26
+  },
+  {
    "id": "ig-DfEBI1SFOQS",
    "duration": 74.7,
    "hits_per_10s": 20.9,
@@ -299,32 +328,6 @@
    "contrast": 1.29,
    "still_share": 0.0,
    "no_read_longest": 12.43
-  },
-  {
-   "id": "ig-DfWHoQrDbSZ/03",
-   "duration": 8.0,
-   "hits_per_10s": 13.8,
-   "gap_median": 0.4,
-   "gap_cv": 0.73,
-   "metronome_share": 0.17,
-   "gap_longest": 1.9,
-   "hook_energy": 1.16,
-   "contrast": 3.92,
-   "still_share": 0.25,
-   "no_read_longest": 5.0
-  },
-  {
-   "id": "ig-DfWHoQrDbSZ/08",
-   "duration": 8.0,
-   "hits_per_10s": 13.8,
-   "gap_median": 0.4,
-   "gap_cv": 0.73,
-   "metronome_share": 0.17,
-   "gap_longest": 1.9,
-   "hook_energy": 1.17,
-   "contrast": 4.04,
-   "still_share": 0.25,
-   "no_read_longest": 5.0
   },
   {
    "id": "ig-DfXTi-Yoveg",
@@ -431,6 +434,19 @@
    "no_read_longest": 8.63
   },
   {
+   "id": "x-2121312707588583455",
+   "duration": 20.07,
+   "hits_per_10s": 23.9,
+   "gap_median": 0.35,
+   "gap_cv": 0.36,
+   "metronome_share": 0.31,
+   "gap_longest": 0.75,
+   "hook_energy": 0.95,
+   "contrast": 3.56,
+   "still_share": 0.19,
+   "no_read_longest": 20.07
+  },
+  {
    "id": "x-sol-launch-1m",
    "duration": 104.13,
    "hits_per_10s": 17.5,
@@ -445,15 +461,16 @@
   }
  ],
  "gates": {
-  "gap_max": 1.23,
+  "gap_max": 1.08,
   "gap_cv_min": 0.33,
   "metronome_max": 0.26,
-  "hook_energy_min": 0.92,
+  "hook_energy_min": 0.86,
   "contrast_range": [
    2.0,
-   6.01
+   5.92
   ],
   "still_max": 0.1,
+  "still_run_max": 1.5,
   "beat_cv_min": 0.3,
   "sync_min": 0.6,
   "emph_hit_min": 0.6
@@ -465,7 +482,7 @@
   ],
   "gap_median": [
    0.3,
-   0.58
+   0.93
   ]
  }
 }

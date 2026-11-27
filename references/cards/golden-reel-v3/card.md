@@ -21,4 +21,10 @@ Cuts at: none
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · where (timestamp) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Blue open, paper body, blue close** · 0–3.5s, 28–28.9s · engine: OpeningFigure + EndBrand (blue canvas bookends, light body) · F1 supports
+- **Number grows through the hook** · 1–3s · engine: OpeningFigure prop: count -1.9% → -3.9% while the name sits still, sub-line fades in at 3s · F-hook new
+- **Stat card hands off to entity card** · 4–7s · engine: StatCard → EntityCard with LinkLine ("SAME WEEK") drawn between them; the first card shrinks up as the second types in · V-continuity supports
+- **Search typed to chart bars** · 16–24s · engine: SearchToChart (query "MU vs Nasda", bar fills red, second bar joins at "0.4 off", toggle flips) · data-beat new
+- **Chip pill row squeezes in** · 25–27s · engine: Dock (4 logo pills, CXMT outlined last) then a margin bar fills · proof supports
+- **Caption lower band constant** · whole · engine: captions theme, one accent word per cue (blue/red by sign) · F-caption supports
+Fit: hook, two-facts, proof, end (the house yardstick: every beat is a single data object in motion, zero hard cuts).

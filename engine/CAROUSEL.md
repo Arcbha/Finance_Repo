@@ -135,6 +135,10 @@ From `ig-DfKaOBqjUr4` (14 slides, 4:5, "Selected design skills, Part 2"; card `r
 - **Cover = giant 3-line heavy sans centred over a graded photo**, small script kicker above and "Part 2" below, micro-labels in the corners.
 - **One colour spike inside a dark run** (slide 12 saturated orange among near-black slides), then a quiet 90%-empty close: ask in one line, then a quote slide. Use the spike for the offer/turn, once.
 
+From `ig-DfTr86vkwrr` (8 slides, 1:1, lesson carousel; card `references/cards/ig-DfTr86vkwrr`; learn_for auto):
+- **Fixed three-part grid**: title / two-line lesson / before-after pair, repeated on slides 2-7; the cover is a cutout on white with one coloured block as focal point.
+- **Grey-to-black weight step in the title** (line 1 dark, line 2 mid-grey, same size) and a closing recap row with one CTA pill.
+
 ## Audit (audit.txt)
 Slide count 3–10 (≥ 5 from 2026-11-27) · opens on a cover · closes on the receipt (posts before 2026-11-27: on the end card) · follow on slide 3 · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (CTA second-last, receipt last) · cover headline ≤ 9 words · words per slide · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·

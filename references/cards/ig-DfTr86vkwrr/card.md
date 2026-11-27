@@ -20,4 +20,10 @@ Light = mean luminance 0–100 · Busy = edge pixels (text/graphic density) · E
 
 ## Techniques
 <!-- studier fills this via /study: 3–6 bullets. Each = technique · slide n (and timestamp for a video slide) · how our engine would do it (shot type / prop / new request) · PLAYBOOK rule it supports or contradicts. For still slides read: the slide-1 hook, layout grid, type scale and weight, colour, the one data form, how slide n hands off to n+1, the last slide. Then set "studied": true in references/index.json. -->
-_pending /study_
+- **Cutout on white hook** · slide 1 · engine: poster recipe cutout: B/W figure bottom-right, one red block as focal point, two-tone headline top-left at ~11% of the width (dark, then grey) · hook
+- **Fixed three-part grid** · slides 2–7 · engine: REQUEST: recipe "title / two-line lesson / before-after pair": title 8% of width, grey then black body, two cards from y 55% · carousel
+- **Before-after pair as the one data form** · slides 2–7 · engine: SplitFigure, plain left card vs upgraded right card, same object, tiny Before/After pills · carousel
+- **Grey-to-black weight step in title** · slides 2–8 · engine: poster type: line 1 black, line 2 mid-grey, same size · poster
+- **Closing recap icon row + save/follow bar** · slide 8 · engine: six icons in a row, save line, black pill CTA with arrow · end
+Poster move: second headline line fades to grey
+Fit: structure, results (one rule per slide with proof pair; maps to one fact + visual per slide).

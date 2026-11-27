@@ -10,16 +10,19 @@
   {
    "stage": "study",
    "at": "2026-11-27T00:35:53Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T00:55:56Z"
   }
  ],
  "command": "study",
  "pipeline": "carousel",
- "status": "open",
- "stage": "study",
- "updated": "2026-11-27T00:35:53Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T00:55:56Z",
  "branch": "main",
  "where": "github",
  "agent": "studier",
- "progress": "0/5",
- "next": "study 5 cards"
+ "progress": "0/5"
 }
