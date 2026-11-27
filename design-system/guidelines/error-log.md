@@ -777,3 +777,12 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: the editor's statue image carried the artist's signature ("Knj") on the neck; it stayed on the cover and slide 7 until the editor caught it.
 - Cause: images were checked for crop, resolution and licence, never for marks burnt into the picture.
 - Rule (editor 2026-11-27: "remove the artist signature from the statue neck. Put a rule that if you ever see a signature or license name in a image remove it"): every image is checked for a signature, watermark, stock/licence name, credit stamp or burnt-in logo before use; remove it in a `-clean` copy (inpaint, or crop) and use only that copy. Check: design-system/guidelines/audit-before-publish.md "Image marks", and the poster-artist / director / builder / broll-artist briefs.
+
+## E-057 · 2026-11-27 · The 15:20 post-market never started by itself
+
+- Symptom: no post-market carousel at 15:20 IST; the midday menu (10:30) and build (11:30) never ran either.
+- Cause: the only clock was GitHub's cron in `.github/workflows/schedule.yml`. GitHub drops scheduled events under load
+  (that workflow ran twice all day, 00:33 and 09:38 UTC); the 09:50 UTC timer never fired. The queue logic was fine.
+- Rule: every scheduled post has two independent clocks — GitHub cron + the claude.ai **RM kick** scheduled tasks running
+  `engine/kick.sh` (automerge lands `schedule: kick` commits and starts build-now). `schedule.py missed` reports any run
+  whose window closed unqueued; `/run-due` runs the kick first and reports misses in its notification.

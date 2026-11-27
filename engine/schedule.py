@@ -25,6 +25,7 @@ SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/sch
                                                    → "DUE <id> · <kind> · …" lines (one-off items and today's
                                                      recurring runs whose time has come), or "NONE". Default runner
                                                      "claude" (/run-due) leaves out the kinds GitHub runs.
+    python3 engine/schedule.py missed [--now ISO]         → today's recurring runs whose window closed unqueued (E-057)
     python3 engine/schedule.py github-queue [--now ISO]   → the hourly GitHub scheduler (.github/workflows/schedule.yml,
                                                      editor 2026-11-26 "carousels: everything from the app"): every due
                                                      carousel / poster / premarket / postmarket run is started and handed
@@ -241,6 +242,21 @@ def _due(now):
     return out
 
 
+def missed(now):
+    """Today's recurring runs whose late window has passed with no runs/<rid>.json (E-057)."""
+    today, out = now.date(), []
+    for r in recurring():
+        days = [DAYS[d] for d in r.get("days", "mon,tue,wed,thu,fri").split(",")]
+        if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()):
+            continue
+        hh, mm = map(int, r["at"].split(":"))
+        start_ = datetime(today.year, today.month, today.day, hh, mm, tzinfo=ZoneInfo(r.get("tz", "Asia/Kolkata")))
+        rid = f"{today.isoformat()}-{r['id']}"
+        if now > start_ + timedelta(minutes=r.get("late_after_min", 150)) and not (RUNS / f"{rid}.json").exists():
+            out.append(rid)
+    return out
+
+
 def start(iid):
     p = ITEMS / f"{iid}.json"
     if p.exists():
@@ -321,7 +337,7 @@ def deepdive_skip(date, edition):
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue"])
+    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed"])
     ap.add_argument("--runner", default="claude", choices=["claude", "github", "all"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--use-on"); ap.add_argument("--slot", default=None); ap.add_argument("--for", dest="role", default="any")
@@ -389,6 +405,12 @@ def main():
             build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
             d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
+    elif a.cmd == "missed":            # E-057: a recurring run whose window closed with nothing queued = the clocks failed
+        now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
+        miss = missed(now)
+        for rid in miss:
+            print(f"MISSED {rid} — its window closed and nothing queued it (GitHub cron and RM kick both failed)")
+        print(f"MISSED {len(miss)}" if miss else "MISSED none")
     elif a.cmd == "start":
         start(A[0])
     elif a.cmd in ("finish", "cancel"):
