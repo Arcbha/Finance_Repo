@@ -17,6 +17,8 @@
   .bg{position:absolute;inset:0}
   .glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 82% 16%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%),radial-gradient(120% 90% at 50% 60%,rgba(0,0,0,0) 55%,rgba(0,0,0,.30) 100%)}
   .slide.light .glow{background:radial-gradient(70% 55% at 82% 14%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),radial-gradient(130% 100% at 50% 65%,rgba(0,0,0,0) 60%,rgba(0,0,0,.08) 100%)}
+  .depth{position:absolute;inset:0;pointer-events:none;background:linear-gradient(158deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.42) 100%)}  /* neutral light → shadow: depth on the dark grounds (audit 'Depth') */
+  .depth2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 18% 88%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%),radial-gradient(55% 40% at 80% 30%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%)}
   svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
   .grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
   .kicker{position:absolute;left:72px;top:150px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
@@ -50,8 +52,8 @@
   <div class="h" style="top:316px">since April 2020.</div>
   <div class="hero" style="top:456px;font-size:200px">+12.3%</div>
   <div class="tag" style="left:72px;top:640px">That is the Nifty 50's gain this month.</div>
-  <div class="body" style="top:716px;width:560px">In April 2020, the Nifty 50 rose nearly 15% that month.</div>
-  <div class="body soft" style="top:850px;width:560px">Thursday it closed at 25,884.50, up 0.25% on Wednesday.</div>
+  <div class="body" style="top:716px;width:560px">In April 2020, it gained nearly 15% of its value.</div>
+  <div class="body soft" style="top:840px;width:560px">It closed Thursday at 25,884.50, up 0.25% of its value.</div>
   <div class="rehook" style="top:1040px">The money that powered it is the same money oil can scare off.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
@@ -70,7 +72,7 @@
 </section>
 
 <!-- 4 · proof (BODY 2): Brent gauge + rupee -->
-<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><svg class="art" id="a4"></svg>
+<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><div class="depth"></div><div class="depth2"></div><svg class="art" id="a4"></svg>
   <div class="kicker">Oil and the rupee</div>
   <div class="h" style="top:214px">Oil rose and</div>
   <div class="h" style="top:316px">the rupee sank.</div>
@@ -96,13 +98,13 @@
 </section>
 
 <!-- 6 · explainer (BODY 3): the RBI on Dec 4, five stocks in focus -->
-<section class="slide dark" id="s6"><div class="bg"></div><div class="glow"></div><svg class="art" id="a6"></svg>
+<section class="slide dark" id="s6"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a6"></svg>
   <div class="kicker">The RBI decision</div>
   <div class="h" style="top:214px">The RBI calls</div>
   <div class="h" style="top:316px">it on Dec 4.</div>
   <div class="hero" style="top:440px;font-size:160px">25 bp</div>
   <div class="tag" style="left:72px;top:590px">Most economists expect a hike of this size: 0.25 percentage point.</div>
-  <div class="body soft" style="top:640px;width:700px">October inflation went above the RBI's 6% inflation limit.</div>
+  <div class="body soft" style="top:640px;width:700px">October inflation went above 6%, the top of the RBI's target band.</div>
   <div class="tag" style="left:72px;top:786px;color:var(--acc);font-weight:700">Stocks in focus today</div>
   <div class="li" style="top:838px"><span class="dot"></span>NSE won RBI nod for bond-index futures.</div>
   <div class="li" style="top:896px"><span class="dot"></span>Tata Trusts' Vijay Singh sought a probe.</div>
@@ -133,9 +135,20 @@
   <div class="row" style="top:500px"><span>Gift Nifty is near <b>25,990.</b></span></div>
   <div class="row" style="top:576px"><span>Brent crude is above <b>$95</b> a barrel.</span></div>
   <div class="row" style="top:652px"><span>The rupee is near <b>₹92.4</b> per dollar.</span></div>
-  <div class="row" style="top:728px"><span>The 10-year bond yields <b>7.21%</b> a year.</span></div>
+  <div class="row" style="top:728px"><span>The 10-year bond pays <b>7.21%</b> of its price a year.</span></div>
   <div class="row" style="top:804px"><span>The RBI decides on <b>Dec 4.</b></span></div>
   <div class="body" style="top:950px;font-weight:700;width:880px">Gift Nifty points to a slightly lower open.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 9 · the solo follow slide (editor rule 2026-11-27: every carousel ends on it; receipt second-last). Line: global-here -->
+<section class="slide dark" id="s9"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a9"></svg>
+  <div class="h" style="top:214px">What happens abroad</div>
+  <div class="h" style="top:316px">reaches your</div>
+  <div class="h" style="top:418px">portfolio here.</div>
+  <div class="hero" style="top:640px;font-size:132px">Follow Rupee</div>
+  <div class="hero" style="top:772px;font-size:132px">Mechanics</div>
+  <div class="body" style="top:940px;width:820px">for global moves, in Indian terms.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -300,6 +313,11 @@ const ART = {
     el('path', { d: `M${x + 40} ${y + 40} h${w - 80} v${h - 130} l${-(w - 80) / 2} ${-52} l${-(w - 80) / 2} ${52} z`, fill: 'none', stroke: sh[2], 'stroke-width': 5, 'stroke-dasharray': '3 14', 'stroke-linecap': 'round' }, svg);
     el('path', { d: `M${x + 62} ${y + 130} l32 34 l52 -66`, stroke: sh[2], 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
   },
+  9(svg, c, sh) {   // deep teal: the post's long-exposure streaks rising out of the frame, one citron glow behind the follow line
+    el('circle', { cx: 300, cy: 760, r: 520, fill: rgrad(svg, 'g9', sh[2], .20) }, svg);
+    el('circle', { cx: 900, cy: 260, r: 420, fill: rgrad(svg, 'g9b', sh[0], .45) }, svg);
+    streaks(svg, [sh[0], sh[2], sh[1], sh[0]], 12, 97, 1000, 1300, .5, 4);
+  },
   8(svg, c, sh) {   // citron ground: a lit ticket card with a torn edge, light behind
     el('circle', { cx: 860, cy: 460, r: 560, fill: rgrad(svg, 'g8', '#fff', .55) }, svg);
     streaks(svg, [sh[1], sh[0], sh[2]], 9, 71, 960, 1250, .28, 3);
@@ -311,7 +329,7 @@ const ART = {
     for (let i = 0; i < 12; i++) el('circle', { cx: 112 + i * 76, cy: 462, r: 5, fill: sh[0], opacity: .5 }, svg);
   },
 };
-[2, 3, 4, 5, 6, 7, 8].forEach(paint);
+[2, 3, 4, 5, 6, 7, 8, 9].forEach(paint);
 function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); }
 function seek() {}
 </script>

@@ -7,6 +7,8 @@ name: schedule
 on:
   schedule:
     - cron: '15 * * * *'            # :45 IST (GitHub may start it a few minutes late)
+    - cron: '30 1 * * 1-5'          # 07:00 IST Mon–Fri — the pre-market carousel (editor 2026-11-27)
+    - cron: '50 9 * * 1-5'          # 15:20 IST Mon–Fri — the post-market carousel (editor 2026-11-27)
   workflow_dispatch:
 concurrency:
   group: schedule

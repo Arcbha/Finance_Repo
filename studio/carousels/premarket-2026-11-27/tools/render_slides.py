@@ -10,7 +10,7 @@ import asyncio, glob, json, sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
-SLIDES = [2, 3, 4, 5, 6, 7, 8]
+SLIDES = [2, 3, 4, 5, 6, 7, 8, 9]
 
 
 async def browser(p):
