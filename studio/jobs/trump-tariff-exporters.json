@@ -54,15 +54,20 @@
   {
    "stage": "done",
    "at": "2026-11-27T09:06:10Z"
+  },
+  {
+   "stage": "rate",
+   "at": "2026-11-27T09:09:11Z"
   }
  ],
  "command": "/carousel trump-tariff-exporters",
  "pipeline": "carousel",
  "status": "done",
- "stage": "done",
- "updated": "2026-11-27T09:06:10Z",
+ "stage": "rate",
+ "updated": "2026-11-27T09:09:11Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": ""
+ "agent": "learner",
+ "progress": "",
+ "next": "poster rate"
 }
