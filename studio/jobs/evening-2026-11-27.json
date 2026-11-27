@@ -14,16 +14,20 @@
   {
    "stage": "facts",
    "at": "2026-11-27T14:07:50Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-27T14:09:29Z"
   }
  ],
  "command": "/deepdive evening 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "notes.md facts table",
- "updated": "2026-11-27T14:07:50Z",
+ "stage": "colour",
+ "next": "storyteller notes, then cover",
+ "updated": "2026-11-27T14:09:29Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "colorist",
  "progress": ""
 }

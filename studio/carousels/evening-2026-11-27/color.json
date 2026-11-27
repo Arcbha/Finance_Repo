@@ -1,0 +1,130 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "banking-system liquidity swings from a ~₹11 trn surplus to a deficit: a reservoir drained, not a crash; parched and tight, not shouty red",
+  "news": "macro / policy: RBI CRR U-turn, NBFC funding costs rising; sober, dry, consequential",
+  "brand": "no single company; RBI/bank/NBFC logos stay in their plates and never set a token",
+  "sector": "banking plumbing: cheque-ink, vault paper, a dry reservoir bed; cash as water that has run out",
+  "moment": "Fri 27 Nov evening deep dive, after a pre- and post-market already told in dark grounds: this one opens in hard daylight on dry ground",
+  "hook_word": "RAN DRY: sun-bleached bone and cracked clay, with one last line of electric ink where the water used to be"
+ },
+ "theme": "dry-reservoir",
+ "accent": "#3D2BFF",
+ "accent_glow": "#8C7BFF",
+ "counter": "#7A4F00",
+ "counter_glow": "#E0B45A",
+ "gain": "#3D2BFF",
+ "loss": "#7A4F00",
+ "ground": ["#EFE7DA", "#E2D6C3"],
+ "base": "#EFE7DA",
+ "type": "#17142B",
+ "type_soft": "#5A5468",
+ "tint": "#D9CDB8",
+ "plate": "#F6F1E8",
+ "hairline": "rgba(23,20,43,0.16)",
+ "explainer": {
+  "ground": ["#0B0A1F", "#1A1638"],
+  "type": "#F3EEE4",
+  "accent_role": "the thread: cheque-ink ultramarine #3D2BFF is the water line/ink on bone (cover, light slides); on the ink-night slides it glows as #8C7BFF for the key number and the liquidity line",
+  "counter_role": "the drought: dark ochre #7A4F00 on light grounds, sand-ochre #E0B45A on dark, marks the deficit, the CRR squeeze and NBFC cost rises only"
+ },
+ "cover": {
+  "ground": ["#F6F1E8", "#EFE7DA", "#E2D6C3"],
+  "ground_note": "sun-bleached bone paper, lightest at the top; the editor's art was read for its light ground + one warm sculptural figure only, no hexes taken (its coral is moved to dry clay-ochre)",
+  "earth": ["#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14"],
+  "earth_note": "cracked reservoir bed / dried clay in the lower half: highlights D9B97A, mids C9A15A/A87E3E, crack shadows 6E4E22, deepest cracks 3A2A14",
+  "water_line": ["#3D2BFF", "#8C7BFF"],
+  "water_line_note": "one electric ink line or the last puddle/rupee sheen: the only neon, 3-6% of the frame",
+  "title": "#17142B",
+  "kicker": "#3D2BFF",
+  "date_label": "#5A5468",
+  "accent_share": "ultramarine owns the water line + one hero number (₹11 trn); ochre owns the cracks and the word 'deficit'; nothing else saturated"
+ },
+ "grade_vf": "eq=contrast=1.04:saturation=0.95:gamma=1.0,colorbalance=rs=-0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/7,noise=alls=4:allf=t",
+ "slides": {
+  "2": {
+   "ground": ["#0B0A1F", "#1A1638"],
+   "ink": "#F3EEE4",
+   "soft": "#B3ADC2",
+   "accent": "#8C7BFF",
+   "gain": "#8C7BFF",
+   "loss": "#E0B45A",
+   "shape": ["#2A2458", "#15132E", "#8C7BFF"],
+   "palette": {"ground": "#0B0A1F", "accent": "#8C7BFF"}
+  },
+  "3": {
+   "ground": ["#D9B97A", "#C9A15A"],
+   "ink": "#17142B",
+   "soft": "#3A2A14",
+   "accent": "#2A1CC9",
+   "gain": "#2A1CC9",
+   "loss": "#3A2A14",
+   "shape": ["#A87E3E", "#6E4E22", "#3D2BFF"],
+   "palette": {"ground": "#D9B97A", "accent": "#2A1CC9"},
+   "follow": "#2A1CC9"
+  },
+  "4": {
+   "ground": ["#15132E", "#2A2458"],
+   "ink": "#F3EEE4",
+   "soft": "#B3ADC2",
+   "accent": "#8C7BFF",
+   "gain": "#8C7BFF",
+   "loss": "#E0B45A",
+   "shape": ["#3B3478", "#0B0A1F", "#E0B45A"],
+   "palette": {"ground": "#15132E", "accent": "#8C7BFF"}
+  },
+  "5": {
+   "ground": ["#E7E4F2", "#DAD6EA"],
+   "ink": "#17142B",
+   "soft": "#4A4560",
+   "accent": "#3D2BFF",
+   "gain": "#3D2BFF",
+   "loss": "#7A4F00",
+   "shape": ["#B9B2DA", "#17142B", "#3D2BFF"],
+   "palette": {"ground": "#E7E4F2", "accent": "#3D2BFF"}
+  },
+  "6": {
+   "ground": ["#1C140A", "#2B1F10"],
+   "ink": "#F3EEE4",
+   "soft": "#C8B89A",
+   "accent": "#8C7BFF",
+   "gain": "#8C7BFF",
+   "loss": "#E0B45A",
+   "shape": ["#6E4E22", "#3A2A14", "#8C7BFF"],
+   "palette": {"ground": "#1C140A", "accent": "#8C7BFF"}
+  },
+  "7": {
+   "ground": ["#EFE7DA", "#E2D6C3"],
+   "ink": "#17142B",
+   "soft": "#5A5468",
+   "accent": "#3D2BFF",
+   "gain": "#3D2BFF",
+   "loss": "#7A4F00",
+   "shape": ["#C9A15A", "#17142B", "#3D2BFF"],
+   "palette": {"ground": "#EFE7DA", "accent": "#3D2BFF"}
+  },
+  "8": {
+   "ground": ["#3D2BFF", "#2A1CC9"],
+   "ink": "#F3EEE4",
+   "soft": "#D9D3F5",
+   "accent": "#E0B45A",
+   "gain": "#F3EEE4",
+   "loss": "#E0B45A",
+   "shape": ["#2A1CC9", "#8C7BFF", "#F3EEE4"],
+   "palette": {"ground": "#3D2BFF", "accent": "#E0B45A"},
+   "chromeColors": {"wm": "#D9D3F5", "brand": "#F3EEE4", "swipe": "#E0B45A"},
+   "chromeInk": "light"
+  }
+ },
+ "approved": [
+  "#F6F1E8", "#EFE7DA", "#E2D6C3", "#D9CDB8", "#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14", "#C8B89A",
+  "#1C140A", "#2B1F10",
+  "#0B0A1F", "#15132E", "#1A1638", "#2A2458", "#3B3478", "#17142B", "#4A4560", "#5A5468", "#B3ADC2", "#B9B2DA",
+  "#E7E4F2", "#DAD6EA", "#D9D3F5", "#F3EEE4",
+  "#3D2BFF", "#2A1CC9", "#8C7BFF",
+  "#7A4F00", "#E0B45A",
+  "rgba(23,20,43,0.16)", "rgba(23,20,43,0.55)", "rgba(243,238,228,0.18)", "rgba(243,238,228,0.55)", "rgba(11,10,31,0.6)", "rgba(61,43,255,0.25)"
+ ],
+ "why": "Dry reservoir: the day's third post opens in hard daylight instead of night. Sun-bleached bone and cracked clay say 'ran dry'; one electric cheque-ink ultramarine is the cash/water line, the single neon and the thread (ink on bone, lavender glow on ink-night explainer slides); a dark ochre counter marks the deficit and the squeeze instead of red. Moves off today's premarket (citron/rose/graphite-teal) and postmarket (cyan/ember/navy): new accent family (violet-ultramarine, never used), light hook ground, warm-earth plus violet-ink explainer grounds. Contrast: 3D2BFF on EFE7DA ~5.7:1, 17142B on EFE7DA ~15:1, 7A4F00 on EFE7DA ~5.3:1, 8C7BFF on 0B0A1F ~5.9:1, E0B45A on 0B0A1F ~10:1, 2A1CC9 on D9B97A ~5.3:1, F3EEE4 on 3D2BFF ~6:1.",
+ "previous": "postmarket-2026-11-27 (nightfall cyan/ember/navy) and premarket-2026-11-27 (citron/rose/graphite) - no shared accent, counter or ground"
+}
