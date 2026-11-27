@@ -749,7 +749,7 @@ mixed Anton, Inter, Instrument Serif and Mukta. Editor: "a cheap copy", "do font
 Sofia Sans Extra Condensed added to the roster for gothic poster work). Two families (headline + Satoshi) plus the Devanagari pairing.
 Check: engine/poster.py "Type style" (measures each text's families and any ancestor scaleX ≠ scaleY).
 
-### E-053 · The last slide lost its "Follow Rupee Mechanics" (2026-11-27)
+## E-053 · 2026-11-27 · The last slide lost its "Follow Rupee Mechanics"
 **Symptom:** trump-tariff-exporters ended on the receipt; editor: "last slide is not of follow rupee mechanics one, why that. Make one
 rule around it so it doesn't get missed."
 **Cause:** the 2026-11-27 slide-3 rule was written as a *move* (follow to slide 3, receipt last) instead of an *addition*; and the
