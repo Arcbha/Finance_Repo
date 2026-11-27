@@ -362,20 +362,55 @@
  ],
  "carousels": [
   {
-   "slug": "evening-2026-11-27-cover",
-   "kind": "poster",
-   "title": "Banks' ₹11 lakh crore cash cushion is gone.",
-   "theme": "poster",
-   "audit": "PASS",
+   "slug": "evening-2026-11-27",
+   "kind": "carousel",
+   "title": "India's banking cash just ran dry",
+   "theme": "paper",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/previews/posters/evening-2026-11-27-cover.jpg",
-     "full": "studio/posters/evening-2026-11-27-cover/poster.jpg"
+     "src": "studio/previews/carousels/evening-2026-11-27/01.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/02.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/03.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/04.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/05.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/06.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/07.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-27/08.jpg",
+     "full": "studio/carousels/evening-2026-11-27/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-11-27T14:20:08Z"
+   "caption": "The banking system ran out of spare cash.\n\nBanks held a surplus of about ₹11 lakh crore in September. By 26 November the system was ₹47,641 crore short, RBI data shows. Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.\n\nOn Friday the RBI eased its daily cash reserve rule: banks must now keep at least 90% of their requirement each day from 1 December, down from 99%. The CRR itself stays at 3% of deposits. The cash drained through dollar sales, reverse-repo auctions, bond sales and swaps, and the RBI has lent about ₹1.7 lakh crore in three repo auctions.\n\nWhy it matters: short-term borrowing got dearer before the RBI's 4 December decision, and NBFCs feel it first because they roll over short-term paper. Economists expect the deficit to last into January to March.\n\nSave this and check one number after 4 December: is overnight money above the 5.75% emergency rate? Follow Rupee Mechanics for daily capital market updates.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide.",
+   "rendered": "2026-11-27T14:30:53Z"
   },
   {
    "slug": "postmarket-2026-11-27",

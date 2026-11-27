@@ -1,0 +1,271 @@
+{
+ "story": "evening-2026-11-27",
+ "title": "India's banking cash just ran dry",
+ "theme": "paper",
+ "facts": "studio/carousels/evening-2026-11-27/notes.md (every on-screen figure on two sources; row numbers in each cite)",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 4,
+  "BODY 2": 5,
+  "REHOOK 2": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "fonts": {
+  "head": "Clash Display",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "CTA",
+  "CRR",
+  "RBI",
+  "NBFC",
+  "NBFCs",
+  "VRRR",
+  "OMOs",
+  "FCNR",
+  "MSF",
+  "US",
+  "NSE"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-11-27-cover",
+   "look": "stranded-boat-under-ghost-waterline",
+   "slot": "signature",
+   "component": "HOOK",
+   "kicker": "",
+   "title": "Banks' ₹11 lakh crore cash cushion is gone.",
+   "sub": "",
+   "palette": {
+    "ground": "#EFE7DA",
+    "accent": "#3D2BFF"
+   },
+   "coverTest": {
+    "claim": "Banks' ₹11 lakh crore cash cushion is gone.",
+    "tension": "gone",
+    "focal": "a wooden rowing boat painted 'Banks', stranded on a cracked dry reservoir bed far below an electric-blue line where the water stood in September",
+    "oneThing": "the banking system's ₹11 lakh crore of spare cash has run out",
+    "gap": "Where did ₹11 lakh crore go in two months, and what does a cash-dry banking system cost you?",
+    "typePx": 236,
+    "contrast": 15,
+    "score": 5,
+    "style": "code-drawn landscape illustration poster, bone and clay with one electric ink line",
+    "route": "own",
+    "routeWhy": "the editor's art (a taped sculptural head on a light ground with coral rays) has no subject that fits a liquidity story, so only its treatment is borrowed: light ground, one warm solid hero lit from the side, rays radiating behind it; our own composition, everything drawn in code",
+    "build": "code",
+    "story": {
+     "news": "India's banking cash ran dry: system liquidity swung from about ₹11 lakh crore surplus in September to a ₹47,641 crore deficit on 26 Nov, and the RBI eased its daily CRR floor from 99% to 90% from 1 Dec",
+     "shows": "a drained reservoir: a wooden boat named 'Banks' listing on cracked clay, the reservoir's banks ringed by the levels the water fell through, and one electric-blue line high above marking September's water level; a small marker on the bed reads 'now: deficit'",
+     "mode": "metaphor",
+     "why": "liquidity is the system's water: the line = the ₹11 lakh crore September surplus, the dry cracked bed = today's deficit, the stranded boat = the banks that now borrow from the RBI every day"
+    },
+    "inspiration": [
+     {
+      "ref": "studio/editor-assets/evening-2026-11-27/cover-bm-20261126-205945-shots-evening-2026-11-27.jpg",
+      "took": "treatment only: a light, airy ground, one warm solid hero lit from the side with a soft cast shadow, coral rays fanning out behind the figure",
+      "ours": "route own: the rays become drying cracks fanning out from a stranded boat on a reservoir bed, the coral becomes the colorist's dry clay-ochre, the electric line is the September water level; no head, tape, copy, handle, logo or signature carried over (no pixels used)"
+     }
+    ]
+   },
+   "source": "own:code-built drained reservoir (route own)",
+   "copy": []
+  },
+  {
+   "type": "clip",
+   "look": "night-water-gauge",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "source": "data:gauge fallen below zero",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "The shortfall, 26 November",
+    "Banks ran short of cash.",
+    "₹47,641",
+    "crore short in the banking system, RBI data shows.",
+    "Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.",
+    "Banks now borrow from the RBI every day to square their books."
+   ],
+   "cite": "notes.md rows 11 (deficit ₹47,641 crore, RBI), 12 (call money 5.76% vs MSF 5.75%, RBI)",
+   "palette": {
+    "ground": "#0B0A1F",
+    "accent": "#8C7BFF"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "clay-sluice-gate",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "source": "claude:code-drawn clay sluice gate on a dam wall",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "art": "a clay sluice gate on a dam wall, the gate lifted back, with a dotted line where the water stood, behind the text",
+   "textOn": "scrim",
+   "follow": "macro-in-rupees",
+   "followArrow": "up-left",
+   "followArrowTip": [
+    0.383,
+    0.061
+   ],
+   "followStyle": "starline",
+   "followForm": "dotted star-trail climbing from the sign-off to a four-point star at the top",
+   "copy": [
+    "The U-turn",
+    "A rule built for a flood.",
+    "99% to 90% of the cash banks must hold, every day.",
+    "In October, the RBI raised the daily floor to 99% of the requirement.",
+    "It soaked up a $133 billion flood of dollar deposits.",
+    "From 1 December, the floor is 90% of the requirement again.",
+    "Follow Rupee Mechanics for policy moves, explained in rupees."
+   ],
+   "cite": "notes.md rows 1 (floor 99% to 90% from 1 Dec), 2 (99% in October), 5-6 (FCNR-B, about $133 bn)",
+   "palette": {
+    "ground": "#D9B97A",
+    "accent": "#2A1CC9"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "night-vessel-drain",
+   "slot": "explainer",
+   "component": "REHOOK 1",
+   "source": "data:vessel level dropping through four marks",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "Where the cash went",
+    "The flood drained four ways.",
+    "4",
+    "RBI tools that pulled the surplus out.",
+    "It sold dollars to steady the rupee.",
+    "It ran reverse-repo auctions (VRRR).",
+    "It sold bonds (OMOs).",
+    "It swapped dollars (sell-buy swaps).",
+    "Money got dearer before the RBI's 4 December decision."
+   ],
+   "cite": "notes.md rows 15 (dollar sales, VRRR, OMOs, sell-buy swaps), 22 (RBI 4 Dec)",
+   "palette": {
+    "ground": "#15132E",
+    "accent": "#8C7BFF"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "rate-ladder-overshoot",
+   "slot": "wild",
+   "component": "BODY 2",
+   "source": "claude:a rate ladder with the overnight marker above the emergency rate",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "wild": true,
+   "copy": [
+    "Cash got dearer first",
+    "Cash costs more before the hike.",
+    "5.76%",
+    "Overnight money cost this on 26 November, RBI data shows.",
+    "That is above the repo rate of 5.50% and the emergency rate of 5.75%.",
+    "NBFCs feel it first, because they live on short-term paper.",
+    "repo",
+    "emergency rate",
+    "overnight money"
+   ],
+   "cite": "notes.md rows 12 (call money 5.76%, MSF 5.75%), 13 (repo 5.50%), explainer: NBFCs roll short-term paper",
+   "palette": {
+    "ground": "#E7E4F2",
+    "accent": "#3D2BFF"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "earth-surplus-to-deficit",
+   "slot": "proof",
+   "component": "REHOOK 2",
+   "source": "data:surplus bar and deficit bars around a zero line",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "copy": [
+    "The swing",
+    "From flood to shortfall.",
+    "₹1.7 lakh crore",
+    "The RBI lent this much in three repo auctions.",
+    "A surplus of about ₹11 lakh crore in September became a deficit by 21 Nov, the first in five months.",
+    "So what is left for the RBI to pull on 4 December?",
+    "September",
+    "21 Nov",
+    "26 Nov"
+   ],
+   "cite": "notes.md rows 14 (about ₹1.7 lakh crore, three auctions), 8 (surplus about ₹11 lakh crore, September), 9-10 (deficit 21 Nov, first in five months)",
+   "palette": {
+    "ground": "#1C140A",
+    "accent": "#8C7BFF"
+   }
+  },
+  {
+   "type": "clip",
+   "look": "bone-calendar-ring",
+   "slot": "explainer",
+   "component": "CLOSING",
+   "source": "claude:calendar page with the 4 ringed",
+   "src": "studio/carousels/evening-2026-11-27/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "cta": "Save this. After 4 Dec, is overnight money above the emergency rate of 5.75%?",
+   "copy": [
+    "What to watch",
+    "Cash leads, rates follow.",
+    "4 Dec",
+    "RBI decision: watch its liquidity stance.",
+    "On 1 December, the daily floor returns to 90% of the requirement.",
+    "The RBI sets the rate. The cash shortage sets the price of money first.",
+    "Save this. After 4 Dec, is overnight money above the emergency rate of 5.75%?"
+   ],
+   "cite": "notes.md rows 1 (1 Dec), 22 (4 Dec), 21 (deficit Jan-Mar expected), 12 (5.75%)",
+   "palette": {
+    "ground": "#EFE7DA",
+    "accent": "#3D2BFF"
+   }
+  },
+  {
+   "type": "end",
+   "look": "ultramarine-refill-follow",
+   "slot": "follow",
+   "component": "CTA",
+   "source": "follow:updates-caught-up",
+   "follow": "updates-caught-up",
+   "line": "Missed today's market? A few slides, and you're caught up.",
+   "cta": "Follow Rupee Mechanics for daily capital market updates.",
+   "clip": {
+    "src": "studio/carousels/evening-2026-11-27/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "copy": [
+    "Missed today's market? A few slides, and you're caught up.",
+    "Follow Rupee Mechanics for daily capital market updates."
+   ],
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#3D2BFF",
+    "accent": "#E0B45A"
+   }
+  }
+ ],
+ "caption": "The banking system ran out of spare cash.\n\nBanks held a surplus of about ₹11 lakh crore in September. By 26 November the system was ₹47,641 crore short, RBI data shows. Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.\n\nOn Friday the RBI eased its daily cash reserve rule: banks must now keep at least 90% of their requirement each day from 1 December, down from 99%. The CRR itself stays at 3% of deposits. The cash drained through dollar sales, reverse-repo auctions, bond sales and swaps, and the RBI has lent about ₹1.7 lakh crore in three repo auctions.\n\nWhy it matters: short-term borrowing got dearer before the RBI's 4 December decision, and NBFCs feel it first because they roll over short-term paper. Economists expect the deficit to last into January to March.\n\nSave this and check one number after 4 December: is overnight money above the emergency rate of 5.75%? Follow Rupee Mechanics for daily capital market updates.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide."
+}

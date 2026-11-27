@@ -33,9 +33,10 @@
  "status": "open",
  "stage": "slides",
  "next": "build slides 2-8, carousel.json, render",
- "updated": "2026-11-27T14:20:33Z",
+ "updated": "2026-11-27T14:37:01Z",
  "branch": "main",
  "where": "github",
  "agent": "director",
- "progress": ""
+ "progress": "slides build",
+ "heartbeat": "2026-11-27T14:37:01Z"
 }

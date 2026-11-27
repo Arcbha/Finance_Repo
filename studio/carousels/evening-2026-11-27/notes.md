@@ -67,7 +67,7 @@ HOOK: Banks' ₹11 lakh crore cash cushion is gone.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (double-down): On 26 November, banks were short ₹47,641 crore, RBI data shows. Overnight money cost 5.76%, above even the RBI's 5.75% emergency rate.
 BODY 1 — insight: the RBI just loosened a cash rule it wrote for a flood, a week before it is expected to tighten — because the flood is over. (slide 3: the 99% daily floor from October goes back to 90% from 1 Dec; the $133 billion dollar-deposit flood that made it necessary; + Follow Rupee Mechanics) → slide 4: how CRR works and where ₹11 lakh crore went (dollar sales, VRRR, OMOs, sell-buy swaps).
-REHOOK 1: The RBI's rate hasn't moved since October. The price of borrowing already has.
+REHOOK 1: Money got dearer before the RBI's 4 December decision.
 BODY 2 — insight: the shortage is a rate hike before the rate hike — and it hits NBFCs first, because they live on short-term paper, not deposits. (slide 5, wild: overnight 5.76% vs repo 5.50%; T-bills ~5.9%; NBFC 3-month paper near 8% per trades [single-source, see #17]; Reddy's spread quote attributed) → slide 6 proof: the swing — about ₹11 lakh crore surplus in September → ₹12,825 crore short on 21 Nov (first deficit in five months) → ₹47,641 crore short on 26 Nov; the RBI lent about ₹1.7 lakh crore in three auctions.
 REHOOK 2: So what is left for the RBI to pull on 4 December?
 BODY 3 — insight: the daily-floor cut is temporary breathing room, not new money; economists see December spending help briefly, then a deficit through March. (slide 7: 1 Dec · 4 Dec · December spending · Jan–Mar; Sengupta's ₹4 trillion core-liquidity line)
