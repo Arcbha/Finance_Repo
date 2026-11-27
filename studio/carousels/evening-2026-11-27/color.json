@@ -1,131 +1,584 @@
 {
  "chosen_by": "colorist",
+ "version": "v2",
+ "v1": "color-v1.json (dry-reservoir bone/ultramarine, retired 2026-11-27)",
  "signals": {
-  "move": "banking-system liquidity swings from a ~₹11 trn surplus to a deficit: a reservoir drained, not a crash; parched and tight, not shouty red",
-  "news": "macro / policy: RBI CRR U-turn, NBFC funding costs rising; sober, dry, consequential",
-  "brand": "no single company; RBI/bank/NBFC logos stay in their plates and never set a token",
-  "sector": "banking plumbing: cheque-ink, vault paper, a dry reservoir bed; cash as water that has run out",
-  "moment": "Fri 27 Nov evening deep dive, after a pre- and post-market already told in dark grounds: this one opens in hard daylight on dry ground",
-  "hook_word": "RAN DRY: sun-bleached bone and cracked clay, with one last line of electric ink where the water used to be"
+  "move": "liquidity swings from a ~₹11 lakh cr surplus to a ₹47,641 cr deficit: a drought told as a storybook, dusk → night → dawn → moonlit refill",
+  "news": "macro/policy (RBI CRR floor, call money above MSF, 4 Dec decision): sober but here told as a fable, so warm lantern-light not alarm red",
+  "brand": "no company; RBI/bank marks never set a token",
+  "sector": "banking plumbing as water: reservoirs, wells, sluices, canals",
+  "moment": "Fri 27 Nov evening deep dive; editor's storybook style reference (pastel-to-deep gradients, starry blues, mint hills, sun-ochre, coral)",
+  "hook_word": "RAN DRY: a lantern-coral glow on a parched dusk, the water a jade memory"
  },
- "theme": "dry-reservoir",
- "accent": "#3D2BFF",
- "accent_glow": "#8C7BFF",
- "counter": "#7A4F00",
- "counter_glow": "#E0B45A",
- "gain": "#3D2BFF",
- "loss": "#7A4F00",
- "ground": ["#EFE7DA", "#E2D6C3"],
- "base": "#EFE7DA",
- "type": "#17142B",
- "type_soft": "#5A5468",
- "tint": "#D9CDB8",
- "plate": "#F6F1E8",
- "hairline": "rgba(23,20,43,0.16)",
+ "theme": "storybook-drought-nocturne",
+ "idea": "One storybook journey from a parched golden dusk to a moonlit refill: every slide its own painted sky, the thread is a lantern coral (the squeeze: deficit, rate spike, the follow call) against jade water (liquidity, the repo, the refill).",
+ "accent": "#FF7B5C",
+ "accent_on_light": "#C2364F",
+ "accent_on_warm": "#A8302A",
+ "counter": "#5ED6A8",
+ "counter_on_light": "#1A6B56",
+ "gain": "#5ED6A8",
+ "loss": "#FF7B5C",
+ "ground": [
+  "#2E2358",
+  "#B9798F",
+  "#FCE2B0"
+ ],
+ "base": "#B9798F",
+ "type": "#FFF3E4",
+ "type_dark": "#2A1B3D",
+ "type_soft": "#E6D6EE",
+ "type_soft_dark": "#5B4A6E",
+ "grain": {
+  "on_dark": "rgba(255,243,228,0.08)",
+  "on_light": "rgba(42,27,61,0.07)",
+  "note": "soft stipple in the art itself, 5-9% alpha; no second grain in grade_vf beyond a whisper"
+ },
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,colorbalance=rs=0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.02,vignette=PI/8,noise=alls=3:allf=t",
  "explainer": {
-  "ground": ["#0B0A1F", "#1A1638"],
-  "type": "#F3EEE4",
-  "accent_role": "the thread: cheque-ink ultramarine #3D2BFF is the water line/ink on bone (cover, light slides); on the dark slides (2 deep-reservoir ultramarine, 4 ink-night, 6 dried mud) it glows as cold water-glint #9FB0FF for the key number and the liquidity line; #8C7BFF stays on the cover's water line only",
-  "revision": "2026-11-27 approve: Palette rotation vs reel amd-google-epyc-rally (#B07CFF) - dark-slide glow #8C7BFF -> #9FB0FF (accent dE 39), slide 2 ground -> #1A1260/#2A1F8A, slide 6 ground -> #3A2A14/#4A3418; all three clear the last 5 posts + 5 reels",
-  "counter_role": "the drought: dark ochre #7A4F00 on light grounds, sand-ochre #E0B45A on dark, marks the deficit, the CRR squeeze and NBFC cost rises only"
+  "ground": [
+   "#121C4A",
+   "#1F1640"
+  ],
+  "type": "#FFF3E4",
+  "accent_role": "lantern coral #FF7B5C is the thread: the boat's lantern on the cover, the zero line, the overnight 5.76 ledge, the 4 Dec label, the follow call; on light skies it deepens to #C2364F / #A8302A",
+  "counter_role": "jade #5ED6A8 (deep #1A6B56 on light) is the water/liquidity: ghost line, well water, canals, repo rain, the refill"
  },
- "cover": {
-  "ground": ["#F6F1E8", "#EFE7DA", "#E2D6C3"],
-  "ground_note": "sun-bleached bone paper, lightest at the top; the editor's art was read for its light ground + one warm sculptural figure only, no hexes taken (its coral is moved to dry clay-ochre)",
-  "earth": ["#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14"],
-  "earth_note": "cracked reservoir bed / dried clay in the lower half: highlights D9B97A, mids C9A15A/A87E3E, crack shadows 6E4E22, deepest cracks 3A2A14",
-  "water_line": ["#3D2BFF", "#8C7BFF"],
-  "water_line_note": "one electric ink line or the last puddle/rupee sheen: the only neon, 3-6% of the frame",
-  "title": "#17142B",
-  "kicker": "#3D2BFF",
-  "date_label": "#5A5468",
-  "accent_share": "ultramarine owns the water line + one hero number (₹11 trn); ochre owns the cracks and the word 'deficit'; nothing else saturated"
- },
- "grade_vf": "eq=contrast=1.04:saturation=0.95:gamma=1.0,colorbalance=rs=-0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/7,noise=alls=4:allf=t",
+ "rules": "pastel-to-deep: light slides 3/5/6 keep their darkest land ≤ #2A1B3D-#1F5A4E for a true black point; dark slides 2/4/7/8 keep stars ≤ 3% of the frame; coral ≤ 5% per slide, jade ≤ 12%; no pure white, no pure black in the art",
  "slides": {
+  "1": {
+   "scene": "cover: dry reservoir at golden dusk, stranded boat 'Banks', ghost line of September's water, first stars",
+   "sky": [
+    "#2E2358",
+    "#5A3F78",
+    "#B9798F",
+    "#F2A98A",
+    "#FCE2B0"
+   ],
+   "sun": "#FFD58A",
+   "land": [
+    "#E8B470",
+    "#C98A50",
+    "#9A5E3C",
+    "#6A3A30",
+    "#3A2232"
+   ],
+   "water": {
+    "ghost_line": "rgba(159,232,200,0.45)",
+    "ghost_line_solid": "#9FE8C8",
+    "last_puddle": "#5ED6A8"
+   },
+   "figures": {
+    "boat_hull": "#FFF3E4",
+    "boat_shade": "#6A3A30",
+    "boat_name": "#2A1B3D",
+    "lantern_flag": "#FF7B5C"
+   },
+   "star_glow": [
+    "#FFE9B8",
+    "#FFF8E6",
+    "rgba(255,233,184,0.35)"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#E6D6EE",
+   "accent": "#FF7B5C",
+   "counter": "#5ED6A8",
+   "plate": "rgba(46,35,88,0.55)",
+   "chromeInk": "light",
+   "text_zone": "title + date label in the upper violet sky (#2E2358-#5A3F78): cream 11:1/7.9:1, coral 5.5:1",
+   "palette": {
+    "ground": "#B9798F",
+    "accent": "#FF7B5C"
+   }
+  },
   "2": {
-   "ground": ["#120C45", "#2A1F8A"],
-   "ink": "#F3EEE4",
-   "soft": "#B9B2DA",
-   "accent": "#9FB0FF",
-   "gain": "#9FB0FF",
-   "loss": "#E0B45A",
-   "shape": ["#2A1F8A", "#120C45", "#9FB0FF"],
-   "palette": {"ground": "#1A1260", "accent": "#9FB0FF"}
+   "scene": "night village square, a well with a water gauge below zero",
+   "sky": [
+    "#0A1238",
+    "#121C4A",
+    "#1E2C66",
+    "#2E4386"
+   ],
+   "milky": [
+    "#8FA2D8",
+    "#D9E0F5"
+   ],
+   "land": [
+    "#0E1430",
+    "#1B2350",
+    "#26305E",
+    "#343B6E"
+   ],
+   "walls": "#3E3F78",
+   "window_glow": "#FFD58A",
+   "water": {
+    "well_water": "#5ED6A8",
+    "glint": "#BDF2DC"
+   },
+   "figures": {
+    "silhouette": "#6C5A8E",
+    "cloth": "#FF7B5C",
+    "gauge_marks": "#FFF3E4",
+    "zero_line": "#FF7B5C"
+   },
+   "star_glow": [
+    "#FFE9B8",
+    "#FFF8E6"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#C9C3E6",
+   "accent": "#FF7B5C",
+   "counter": "#5ED6A8",
+   "plate": "rgba(10,18,56,0.62)",
+   "chromeInk": "light",
+   "text_zone": "₹47,641 cr in coral on #121C4A 6.4:1; body cream 14.9:1",
+   "palette": {
+    "ground": "#121C4A",
+    "accent": "#FF7B5C"
+   }
   },
   "3": {
-   "ground": ["#D9B97A", "#C9A15A"],
-   "ink": "#17142B",
-   "soft": "#3A2A14",
-   "accent": "#2A1CC9",
-   "gain": "#2A1CC9",
-   "loss": "#3A2A14",
-   "shape": ["#A87E3E", "#6E4E22", "#3D2BFF"],
-   "palette": {"ground": "#D9B97A", "accent": "#2A1CC9"},
-   "follow": "#2A1CC9"
+   "scene": "morning dam, small figures lifting a sluice gate (CRR floor 99%→90%); follow footer",
+   "sky": [
+    "#FDEBE4",
+    "#F8D6D2",
+    "#F3C6CC",
+    "#E9E2CF"
+   ],
+   "land": [
+    "#CDEBD8",
+    "#93D0B3",
+    "#56A88C",
+    "#2F7D6B",
+    "#1F5A4E"
+   ],
+   "dam_stone": [
+    "#E6D8C6",
+    "#B8A794",
+    "#7E6E66"
+   ],
+   "water": {
+    "released": "#4FB59A",
+    "foam": "#F4FBF6"
+   },
+   "figures": {
+    "body": "#4A3360",
+    "scarf": "#C2364F",
+    "skin": "#E0A27E"
+   },
+   "star_glow": [
+    "#FFF8E6",
+    "#FFE3A0"
+   ],
+   "ink": "#2A1B3D",
+   "soft": "#5B4A6E",
+   "accent": "#C2364F",
+   "counter": "#1A6B56",
+   "follow": "#1A6B56",
+   "plate": "rgba(253,235,228,0.78)",
+   "chromeInk": "dark",
+   "text_zone": "text in the pink-cream sky: plum ink 11.8:1, rose-coral 3.95:1 (large numbers only), follow footer deep jade 4.7:1 (the contrasting accent)",
+   "palette": {
+    "ground": "#F8D6D2",
+    "accent": "#C2364F"
+   }
   },
   "4": {
-   "ground": ["#0B0A1F", "#1A1638"],
-   "ink": "#F3EEE4",
-   "soft": "#B3ADC2",
-   "accent": "#9FB0FF",
-   "gain": "#9FB0FF",
-   "loss": "#E0B45A",
-   "shape": ["#2A2458", "#15132E", "#E0B45A"],
-   "palette": {"ground": "#0B0A1F", "accent": "#9FB0FF"}
+   "scene": "a lake drained by four canals in four directions under a milky way (four RBI tools)",
+   "sky": [
+    "#120B2C",
+    "#1F1640",
+    "#33245E",
+    "#4C3C82"
+   ],
+   "milky": [
+    "#8E86C8",
+    "#D9D2F2"
+   ],
+   "land": [
+    "#16102E",
+    "#2A1E4A",
+    "#3A2B5C"
+   ],
+   "water": {
+    "lake": "#1D4A5C",
+    "canals": "#2E7A82",
+    "glint": "#5ED6A8"
+   },
+   "figures": {
+    "tool_markers": "#FFF3E4",
+    "labels": "#FFF3E4"
+   },
+   "star_glow": [
+    "#FFE9B8",
+    "#FFF8E6",
+    "rgba(217,210,242,0.4)"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#CFC6E8",
+   "accent": "#FF7B5C",
+   "counter": "#5ED6A8",
+   "plate": "rgba(18,11,44,0.6)",
+   "chromeInk": "light",
+   "text_zone": "coral 6.6:1 on #1F1640; jade marks the water leaving",
+   "palette": {
+    "ground": "#1F1640",
+    "accent": "#FF7B5C"
+   }
   },
   "5": {
-   "ground": ["#E7E4F2", "#DAD6EA"],
-   "ink": "#17142B",
-   "soft": "#4A4560",
-   "accent": "#3D2BFF",
-   "gain": "#3D2BFF",
-   "loss": "#7A4F00",
-   "shape": ["#B9B2DA", "#17142B", "#3D2BFF"],
-   "palette": {"ground": "#E7E4F2", "accent": "#3D2BFF"}
+   "scene": "WILD: sunrise mountain path/ladder with three ledges (repo 5.50 · emergency 5.75 · overnight 5.76)",
+   "sky": [
+    "#FFF0C8",
+    "#FFD99A",
+    "#FFC98A",
+    "#F6A07A",
+    "#E07C78"
+   ],
+   "sun": "#FFF6DA",
+   "sun_halo": "#FFE3A0",
+   "mist": "#F6D3C2",
+   "land": [
+    "#C48AA6",
+    "#9A6290",
+    "#6E4378",
+    "#432A58",
+    "#2A1B3D"
+   ],
+   "water": {
+    "stream": "#4FB59A"
+   },
+   "figures": {
+    "climber": "#2A1B3D",
+    "ledge_5_50": "#1A6B56",
+    "ledge_5_75": "#5B3A55",
+    "ledge_5_76": "#FF7B5C",
+    "birds": "#2A1B3D",
+    "rungs": "#FFF3E4"
+   },
+   "star_glow": [
+    "#FFF6DA"
+   ],
+   "ink": "#2A1B3D",
+   "soft": "#5B3A55",
+   "accent": "#A8302A",
+   "accent_on_mountain": "#FF7B5C",
+   "counter": "#1A6B56",
+   "plate": "rgba(255,240,200,0.78)",
+   "chromeInk": "dark",
+   "text_zone": "text on the sunrise sky: plum 10.6:1, ember 5.0:1; the 5.76 ledge glows coral only on the deep mountain #432A58 (never on #6E4378); footer corner on mist #F6D3C2 (11.4:1)",
+   "palette": {
+    "ground": "#FFC98A",
+    "accent": "#A8302A"
+   }
   },
   "6": {
-   "ground": ["#3A2A14", "#4A3418"],
-   "ink": "#F3EEE4",
-   "soft": "#C8B89A",
-   "accent": "#9FB0FF",
-   "gain": "#9FB0FF",
-   "loss": "#E0B45A",
-   "shape": ["#6E4E22", "#1C140A", "#9FB0FF"],
-   "palette": {"ground": "#3A2A14", "accent": "#9FB0FF"}
+   "scene": "split land: lush flooded September valley turning into cracked November desert; a cloud lets a little rain (₹1.7 lakh cr repo)",
+   "sky": [
+    "#DDF1EA",
+    "#CDE8DE",
+    "#EFE4C8",
+    "#EBC890"
+   ],
+   "sky_direction": "left→right",
+   "land_lush": [
+    "#9FDDB8",
+    "#5FB894",
+    "#2F8A6E",
+    "#1C5A4C"
+   ],
+   "land_dry": [
+    "#EFCB8E",
+    "#D9A066",
+    "#B07446",
+    "#7A4A30",
+    "#4E2E22"
+   ],
+   "water": {
+    "flood": "#3BA58A",
+    "shine": "#F4FBF6",
+    "rain": "#3BA58A"
+   },
+   "figures": {
+    "cloud": "#F7F1EA",
+    "cloud_shade": "#D9D0E2",
+    "figure": "#2A1B3D"
+   },
+   "star_glow": [
+    "#FFF8E6"
+   ],
+   "ink": "#2A1B3D",
+   "soft": "#5B4A6E",
+   "accent": "#C2364F",
+   "counter": "#1A6B56",
+   "plate": "rgba(247,241,234,0.82)",
+   "chromeInk": "dark",
+   "text_zone": "plum 12.7:1 on mint; the deficit in rose-coral 4.3:1 (large type), the ₹1.7 lakh cr rain in deep jade 5.1:1",
+   "palette": {
+    "ground": "#D6EBE0",
+    "accent": "#C2364F"
+   }
   },
   "7": {
-   "ground": ["#EFE7DA", "#E2D6C3"],
-   "ink": "#17142B",
-   "soft": "#5A5468",
-   "accent": "#3D2BFF",
-   "gain": "#3D2BFF",
-   "loss": "#7A4F00",
-   "shape": ["#C9A15A", "#17142B", "#3D2BFF"],
-   "palette": {"ground": "#EFE7DA", "accent": "#3D2BFF"}
+   "scene": "a stargazer on a hill reading a constellation that forms '4 Dec'",
+   "sky": [
+    "#0B2050",
+    "#123A72",
+    "#173E7A",
+    "#1D5A9A",
+    "#2F78B8"
+   ],
+   "milky": [
+    "#BFD8FF",
+    "#EAF2FF"
+   ],
+   "land": [
+    "#0A2A2E",
+    "#123B3E",
+    "#0F4A44"
+   ],
+   "water": {
+    "far_river": "#2E7A82"
+   },
+   "figures": {
+    "cloak": "#FF7B5C",
+    "body": "#2A1B3D",
+    "telescope": "#FFF3E4"
+   },
+   "star_glow": [
+    "#FFE9B8",
+    "#FFF8E6",
+    "rgba(255,233,184,0.55)"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#CFE0F5",
+   "accent": "#FF7B5C",
+   "counter": "#5ED6A8",
+   "plate": "rgba(11,32,80,0.6)",
+   "chromeInk": "light",
+   "text_zone": "constellation stars/lines star-cream; the '4 Dec' label coral 4.4:1 on #123A72; body cream on plate",
+   "palette": {
+    "ground": "#173E7A",
+    "accent": "#FF7B5C"
+   }
   },
   "8": {
-   "ground": ["#3D2BFF", "#2A1CC9"],
-   "ink": "#F3EEE4",
-   "soft": "#D9D3F5",
-   "accent": "#E0B45A",
-   "gain": "#F3EEE4",
-   "loss": "#E0B45A",
-   "shape": ["#2A1CC9", "#8C7BFF", "#F3EEE4"],
-   "palette": {"ground": "#3D2BFF", "accent": "#E0B45A"},
-   "chromeColors": {"wm": "#D9D3F5", "brand": "#F3EEE4", "swipe": "#E0B45A"},
-   "chromeInk": "light"
+   "scene": "follow slide: the river refilling under a moonlit sky, the boat afloat",
+   "sky": [
+    "#141436",
+    "#1C2A4E",
+    "#1A4650",
+    "#1F6A62"
+   ],
+   "moon": "#FFF6DA",
+   "moon_halo": "rgba(255,246,218,0.25)",
+   "land": [
+    "#0A2A2E",
+    "#0F3B3A",
+    "#123B3E"
+   ],
+   "water": {
+    "river": "#5ED6A8",
+    "shine": "#BDF2DC"
+   },
+   "figures": {
+    "boat_hull": "#FFF3E4",
+    "lantern": "#FF7B5C"
+   },
+   "star_glow": [
+    "#FFE9B8",
+    "#FFF8E6"
+   ],
+   "ink": "#FFF3E4",
+   "soft": "#CDE6DD",
+   "accent": "#FF7B5C",
+   "counter": "#5ED6A8",
+   "plate": "rgba(15,59,58,0.6)",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#CDE6DD",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
+   },
+   "text_zone": "follow call in coral 4.8:1 on #0F3B3A, cream 5.8:1 even on the jade horizon",
+   "palette": {
+    "ground": "#0F3B3A",
+    "accent": "#FF7B5C"
+   }
   }
  },
+ "cover": {
+  "ground": [
+   "#2E2358",
+   "#5A3F78",
+   "#B9798F",
+   "#F2A98A",
+   "#FCE2B0"
+  ],
+  "land": [
+   "#E8B470",
+   "#C98A50",
+   "#9A5E3C",
+   "#6A3A30",
+   "#3A2232"
+  ],
+  "title": "#FFF3E4",
+  "kicker": "#FF7B5C",
+  "date_label": "#E6D6EE",
+  "water": {
+   "ghost_line": "rgba(159,232,200,0.45)",
+   "ghost_line_solid": "#9FE8C8",
+   "last_puddle": "#5ED6A8"
+  },
+  "figures": {
+   "boat_hull": "#FFF3E4",
+   "boat_shade": "#6A3A30",
+   "boat_name": "#2A1B3D",
+   "lantern_flag": "#FF7B5C"
+  },
+  "star_glow": [
+   "#FFE9B8",
+   "#FFF8E6",
+   "rgba(255,233,184,0.35)"
+  ],
+  "sun": "#FFD58A",
+  "plate": "rgba(46,35,88,0.55)"
+ },
  "approved": [
-  "#F6F1E8", "#EFE7DA", "#E2D6C3", "#D9CDB8", "#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14", "#C8B89A",
-  "#1C140A", "#2B1F10",
-  "#0B0A1F", "#15132E", "#1A1638", "#2A2458", "#3B3478", "#17142B", "#4A4560", "#5A5468", "#B3ADC2", "#B9B2DA",
-  "#E7E4F2", "#DAD6EA", "#D9D3F5", "#F3EEE4",
-  "#3D2BFF", "#2A1CC9", "#8C7BFF", "#9FB0FF", "#1A1260", "#2A1F8A", "#120C45", "#4A3418",
-  "#7A4F00", "#E0B45A",
-  "rgba(23,20,43,0.16)", "rgba(23,20,43,0.55)", "rgba(243,238,228,0.18)", "rgba(243,238,228,0.55)", "rgba(11,10,31,0.6)", "rgba(61,43,255,0.25)"
+  "#0A1238",
+  "#0A2A2E",
+  "#0B2050",
+  "#0E1430",
+  "#0F3B3A",
+  "#0F4A44",
+  "#120B2C",
+  "#121C4A",
+  "#123A72",
+  "#123B3E",
+  "#141436",
+  "#16102E",
+  "#173E7A",
+  "#1A4650",
+  "#1A6B56",
+  "#1B2350",
+  "#1C2A4E",
+  "#1C5A4C",
+  "#1D4A5C",
+  "#1D5A9A",
+  "#1E2C66",
+  "#1F1640",
+  "#1F5A4E",
+  "#1F6A62",
+  "#26305E",
+  "#2A1B3D",
+  "#2A1E4A",
+  "#2E2358",
+  "#2E4386",
+  "#2E7A82",
+  "#2F78B8",
+  "#2F7D6B",
+  "#2F8A6E",
+  "#33245E",
+  "#343B6E",
+  "#3A2232",
+  "#3A2B5C",
+  "#3BA58A",
+  "#3E3F78",
+  "#432A58",
+  "#4A3360",
+  "#4C3C82",
+  "#4E2E22",
+  "#4FB59A",
+  "#56A88C",
+  "#5A3F78",
+  "#5B3A55",
+  "#5B4A6E",
+  "#5ED6A8",
+  "#5FB894",
+  "#6A3A30",
+  "#6C5A8E",
+  "#6E4378",
+  "#7A4A30",
+  "#7E6E66",
+  "#8E86C8",
+  "#8FA2D8",
+  "#93D0B3",
+  "#9A5E3C",
+  "#9A6290",
+  "#9FDDB8",
+  "#9FE8C8",
+  "#A8302A",
+  "#B07446",
+  "#B8A794",
+  "#B9798F",
+  "#BDF2DC",
+  "#BFD8FF",
+  "#C2364F",
+  "#C48AA6",
+  "#C98A50",
+  "#C9C3E6",
+  "#CDE6DD",
+  "#CDE8DE",
+  "#CDEBD8",
+  "#CFC6E8",
+  "#CFE0F5",
+  "#D6EBE0",
+  "#D9A066",
+  "#D9D0E2",
+  "#D9D2F2",
+  "#D9E0F5",
+  "#DDF1EA",
+  "#E07C78",
+  "#E0A27E",
+  "#E6D6EE",
+  "#E6D8C6",
+  "#E8B470",
+  "#E9E2CF",
+  "#EAF2FF",
+  "#EBC890",
+  "#EFCB8E",
+  "#EFE4C8",
+  "#F2A98A",
+  "#F3C6CC",
+  "#F4FBF6",
+  "#F6A07A",
+  "#F6D3C2",
+  "#F7F1EA",
+  "#F8D6D2",
+  "#FCE2B0",
+  "#FDEBE4",
+  "#FF7B5C",
+  "#FFC98A",
+  "#FFD58A",
+  "#FFD99A",
+  "#FFE3A0",
+  "#FFE9B8",
+  "#FFF0C8",
+  "#FFF3E4",
+  "#FFF6DA",
+  "#FFF8E6",
+  "rgba(10,18,56,0.62)",
+  "rgba(11,32,80,0.6)",
+  "rgba(15,59,58,0.6)",
+  "rgba(159,232,200,0.45)",
+  "rgba(18,11,44,0.6)",
+  "rgba(217,210,242,0.4)",
+  "rgba(247,241,234,0.82)",
+  "rgba(253,235,228,0.78)",
+  "rgba(255,123,92,0.35)",
+  "rgba(255,233,184,0.35)",
+  "rgba(255,233,184,0.55)",
+  "rgba(255,240,200,0.78)",
+  "rgba(255,243,228,0.08)",
+  "rgba(255,243,228,0.18)",
+  "rgba(255,243,228,0.55)",
+  "rgba(255,246,218,0.25)",
+  "rgba(42,27,61,0.07)",
+  "rgba(42,27,61,0.16)",
+  "rgba(42,27,61,0.55)",
+  "rgba(46,35,88,0.55)",
+  "rgba(94,214,168,0.35)"
  ],
- "why": "Dry reservoir: the day's third post opens in hard daylight instead of night. Sun-bleached bone and cracked clay say 'ran dry'; one electric cheque-ink ultramarine is the cash/water line, the single neon and the thread (ink on bone, lavender glow on ink-night explainer slides); a dark ochre counter marks the deficit and the squeeze instead of red. Moves off today's premarket (citron/rose/graphite-teal) and postmarket (cyan/ember/navy): new accent family (violet-ultramarine, never used), light hook ground, warm-earth plus violet-ink explainer grounds. Contrast: 3D2BFF on EFE7DA ~5.7:1, 17142B on EFE7DA ~15:1, 7A4F00 on EFE7DA ~5.3:1, 8C7BFF on 0B0A1F ~5.9:1, E0B45A on 0B0A1F ~10:1, 2A1CC9 on D9B97A ~5.3:1, F3EEE4 on 3D2BFF ~6:1.",
- "previous": "postmarket-2026-11-27 (nightfall cyan/ember/navy) and premarket-2026-11-27 (citron/rose/graphite) - no shared accent, counter or ground"
+ "why": "Editor's storybook style learned as grammar (pastel skies falling into deep starry blues, mint/jade hills, sun-ochre, coral), not its hexes: each slide paints its own sky, light (3,5,6) and dark (2,4,7,8) alternating after the dusk cover, one lantern-coral thread and one jade water counter. New vs v1 (bone/ultramarine) and the last 5 posts/reels: coral is used by none of them as an accent; nearest is postmarket's #E8845A as a ground (different role). Contrast: body ≥ 4.5:1 on every text zone (see slides.*.text_zone), accent ≥ 3:1.",
+ "previous": "v1 of this post (dry reservoir bone/ultramarine); premarket-2026-11-27 citron/teal; postmarket-2026-11-27 cyan/navy"
 }

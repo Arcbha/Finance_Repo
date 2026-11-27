@@ -1,35 +1,102 @@
 {
  "chosen_by": "colorist",
+ "version": "v2",
+ "v1": "color-v1.json",
  "signals": {
-  "move": "liquidity swings from a ~₹11 trn surplus to a deficit: a drained reservoir, parched not red",
-  "news": "RBI CRR U-turn, NBFC funding costs: sober policy/macro",
-  "brand": "no single company; no logo sets a colour",
-  "sector": "banking plumbing: cheque-ink, vault paper, dry reservoir bed",
-  "moment": "Fri 27 Nov evening deep dive: daylight after two dark posts",
-  "hook_word": "RAN DRY: bone, cracked clay, one last line of electric ink"
+  "move": "liquidity swings from a ~₹11 lakh cr surplus to a ₹47,641 cr deficit: a drought told as a storybook, dusk → night → dawn → moonlit refill",
+  "news": "macro/policy (RBI CRR floor, call money above MSF, 4 Dec decision): sober but here told as a fable, so warm lantern-light not alarm red",
+  "brand": "no company; RBI/bank marks never set a token",
+  "sector": "banking plumbing as water: reservoirs, wells, sluices, canals",
+  "moment": "Fri 27 Nov evening deep dive; editor's storybook style reference (pastel-to-deep gradients, starry blues, mint hills, sun-ochre, coral)",
+  "hook_word": "RAN DRY: a lantern-coral glow on a parched dusk, the water a jade memory"
  },
- "theme": "dry-reservoir",
- "accent": "#3D2BFF",
- "counter": "#7A4F00",
- "ground": ["#F6F1E8", "#EFE7DA", "#E2D6C3"],
- "base": "#EFE7DA",
- "type": "#17142B",
- "type_soft": "#5A5468",
- "cover": {
-  "ground_note": "sun-bleached bone paper, lightest at top; editor art read for its light ground + one warm sculptural figure only, its coral moved to dry clay-ochre",
-  "earth": ["#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14"],
-  "water_line": ["#3D2BFF", "#8C7BFF"],
-  "title": "#17142B",
-  "kicker": "#3D2BFF",
-  "date_label": "#5A5468",
-  "accent_share": "ultramarine owns the water line + one hero number, 3-6%; ochre owns the cracks and 'deficit'; nothing else saturated"
- },
- "grade_vf": "eq=contrast=1.04:saturation=0.95:gamma=1.0,colorbalance=rs=-0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.03,vignette=PI/7,noise=alls=4:allf=t",
- "approved": [
-  "#F6F1E8", "#EFE7DA", "#E2D6C3", "#D9CDB8", "#D9B97A", "#C9A15A", "#A87E3E", "#6E4E22", "#3A2A14",
-  "#17142B", "#5A5468", "#3D2BFF", "#2A1CC9", "#8C7BFF", "#7A4F00", "#E0B45A", "#F3EEE4",
-  "rgba(23,20,43,0.16)", "rgba(23,20,43,0.55)", "rgba(61,43,255,0.25)"
+ "theme": "storybook-drought-nocturne",
+ "accent": "#FF7B5C",
+ "counter": "#5ED6A8",
+ "ground": [
+  "#2E2358",
+  "#5A3F78",
+  "#B9798F",
+  "#F2A98A",
+  "#FCE2B0"
  ],
- "why": "Dry-reservoir cover in step with the carousel: bone paper over a cracked clay bed, one cheque-ink ultramarine water line as the only neon, dark ochre for the deficit. Title 17142B on bone ~15:1, ultramarine ~5.7:1, ochre ~5.3:1.",
+ "base": "#B9798F",
+ "type": "#FFF3E4",
+ "type_dark": "#2A1B3D",
+ "type_soft": "#E6D6EE",
+ "cover": {
+  "ground": [
+   "#2E2358",
+   "#5A3F78",
+   "#B9798F",
+   "#F2A98A",
+   "#FCE2B0"
+  ],
+  "land": [
+   "#E8B470",
+   "#C98A50",
+   "#9A5E3C",
+   "#6A3A30",
+   "#3A2232"
+  ],
+  "title": "#FFF3E4",
+  "kicker": "#FF7B5C",
+  "date_label": "#E6D6EE",
+  "water": {
+   "ghost_line": "rgba(159,232,200,0.45)",
+   "ghost_line_solid": "#9FE8C8",
+   "last_puddle": "#5ED6A8"
+  },
+  "figures": {
+   "boat_hull": "#FFF3E4",
+   "boat_shade": "#6A3A30",
+   "boat_name": "#2A1B3D",
+   "lantern_flag": "#FF7B5C"
+  },
+  "star_glow": [
+   "#FFE9B8",
+   "#FFF8E6",
+   "rgba(255,233,184,0.35)"
+  ],
+  "sun": "#FFD58A",
+  "plate": "rgba(46,35,88,0.55)"
+ },
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,colorbalance=rs=0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.02,vignette=PI/8,noise=alls=3:allf=t",
+ "palette": {
+  "ground": "#B9798F",
+  "accent": "#FF7B5C"
+ },
+ "chromeInk": "light",
+ "approved": [
+  "#2A1B3D",
+  "#2E2358",
+  "#3A2232",
+  "#5A3F78",
+  "#5ED6A8",
+  "#6A3A30",
+  "#9A5E3C",
+  "#9FE8C8",
+  "#B9798F",
+  "#C98A50",
+  "#E6D6EE",
+  "#E8B470",
+  "#F2A98A",
+  "#FCE2B0",
+  "#FF7B5C",
+  "#FFD58A",
+  "#FFE9B8",
+  "#FFF3E4",
+  "#FFF8E6",
+  "rgba(159,232,200,0.45)",
+  "rgba(255,123,92,0.35)",
+  "rgba(255,233,184,0.35)",
+  "rgba(255,243,228,0.18)",
+  "rgba(255,243,228,0.55)",
+  "rgba(42,27,61,0.16)",
+  "rgba(42,27,61,0.55)",
+  "rgba(46,35,88,0.55)",
+  "rgba(94,214,168,0.35)"
+ ],
+ "why": "Storybook golden-dusk cover in step with the carousel v2: violet-to-peach sky, sun-ochre dry bed, jade ghost line of September's water, one lantern-coral glow. Title cream 11:1 on the violet sky, coral 5.5:1.",
  "carousel": "evening-2026-11-27"
 }

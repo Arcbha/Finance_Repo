@@ -27,7 +27,6 @@ SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/sch
                                                    → "DUE <id> · <kind> · …" lines (one-off items and today's
                                                      recurring runs whose time has come), or "NONE". Default runner
                                                      "claude" (/run-due) leaves out the kinds GitHub runs.
-    python3 engine/schedule.py skip|unskip YYYY-MM-DD    → no automatic posts that day (studio/schedule/pause.json; RM Inbox → Skip a day)
     python3 engine/schedule.py missed [--now ISO]         → today's recurring runs whose window closed unqueued (E-057)
     python3 engine/schedule.py github-queue [--now ISO]   → the hourly GitHub scheduler (.github/workflows/schedule.yml,
                                                      editor 2026-11-26 "carousels: everything from the app"): every due
@@ -281,9 +280,7 @@ def _due(now):
         it = rj(p)
         if it["status"] == "pending" and datetime.fromisoformat(it["run_at"]) <= now:
             out.append(("item", it["id"], it))
-    today = now.date()
-    if today.isoformat() in skipped():                 # RM Inbox → Pre & Post → "Skip a day" (editor 2026-11-27)
-        return out
+    today = now.date()                                 # no "skip a day": each of the four posts has its own switch (editor 2026-11-27)
     for r in recurring():
         days = [DAYS[d] for d in r.get("days", "mon,tue,wed,thu,fri").split(",")]
         if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()):
@@ -297,23 +294,12 @@ def _due(now):
     return out
 
 
-PAUSE = SCH / "pause.json"
-
-
-def skipped():
-    """dates (YYYY-MM-DD, IST) on which none of the recurring posts run — pre, post, both deep-dive menus and builds."""
-    try:
-        return set(rj(PAUSE).get("skip_dates", [])) if PAUSE.exists() else set()
-    except Exception:
-        return set()
-
-
 def missed(now):
     """Today's recurring runs whose late window has passed with no runs/<rid>.json (E-057)."""
     today, out = now.date(), []
     for r in recurring():
         days = [DAYS[d] for d in r.get("days", "mon,tue,wed,thu,fri").split(",")]
-        if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()) or today.isoformat() in skipped():
+        if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()):
             continue
         hh, mm = map(int, r["at"].split(":"))
         start_ = datetime(today.year, today.month, today.day, hh, mm, tzinfo=ZoneInfo(r.get("tz", "Asia/Kolkata")))
@@ -403,7 +389,7 @@ def deepdive_skip(date, edition):
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed", "skip", "unskip"])
+    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed"])
     ap.add_argument("--runner", default="claude", choices=["claude", "github", "all"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--use-on"); ap.add_argument("--slot", default=None); ap.add_argument("--for", dest="role", default="any")
@@ -466,27 +452,27 @@ def main():
                     slug = start(iid); finish(iid, cancel=True); print(f"SKIP {iid}: {why}"); continue
             slug = start(iid)
             build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler", prefer=x.get("account", ""))
-        # references the editor sent (RM Inbox → References) are studied at the next run (editor 2026-11-27)
+        # references the editor sent (RM Inbox → Learning center) are studied at the next run (editor 2026-11-27)
         idx = ROOT / "references/index.json"
         new = [c["id"] for c in (json.loads(idx.read_text()).get("cards", []) if idx.exists() else []) if not c.get("studied") or c.get("rerouted")]
-        busy = any(json.loads(q.read_text()).get("kind") == "study" and json.loads(q.read_text()).get("status") in ("pending", "running", "limited")
-                   for q in (ROOT / "studio/schedule/build").glob("*.json"))
+        # one study at a time, and at most one every 6 hours: a study that failed or left a card unstudied must not
+        # re-queue itself every hour and burn the Claude plan (audit 2026-11-27)
+        recent = now - timedelta(hours=6)
+        studies = [json.loads(q.read_text()) for q in (ROOT / "studio/schedule/build").glob("*.json") if '"study"' in q.read_text()]
+        busy = any(s.get("kind") == "study" and (s.get("status") in ("pending", "running", "limited")
+                   or datetime.fromisoformat(s.get("added") or "2000-01-01T00:00:00+05:30") > recent) for s in studies)
         if new and not busy:
             build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
             d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
-    elif a.cmd in ("skip", "unskip"):   # no recurring post on that day (RM Inbox writes the same file)
-        j = rj(PAUSE) if PAUSE.exists() else {"about": "Days with no automatic posts (pre, post, deep dives). RM Inbox → Pre & Post → Skip a day.", "skip_dates": []}
-        d = set(j.get("skip_dates", []))
-        (d.add if a.cmd == "skip" else d.discard)(A[0])
-        j["skip_dates"] = sorted(x for x in d if x >= now_ist().date().isoformat())
-        wj(PAUSE, j); print("skipped:", ", ".join(j["skip_dates"]) or "none")
     elif a.cmd == "missed":            # E-057: a recurring run whose window closed with nothing queued = the clocks failed
         now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
         miss = missed(now)
         for rid in miss:
             print(f"MISSED {rid} — its window closed and nothing queued it (GitHub cron and RM kick both failed)")
         print(f"MISSED {len(miss)}" if miss else "MISSED none")
+        if str(now.year) not in rj(SCH / "market-holidays.json"):
+            print(f"WARN no NSE holiday list for {now.year} in studio/schedule/market-holidays.json — posts will run on holidays")
     elif a.cmd == "start":
         start(A[0])
     elif a.cmd in ("finish", "cancel"):

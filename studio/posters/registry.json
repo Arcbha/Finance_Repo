@@ -854,26 +854,29 @@
   "for": "carousel-cover",
   "carousel": "evening-2026-11-27",
   "story": "evening-2026-11-27",
-  "recipe": "dry-bed",
+  "recipe": "storybook-reservoir",
   "recipes": [
-   "dry-bed"
+   "storybook-reservoir"
   ],
   "moves": [
+   "storybook-stipple-layer-painter",
    "stranded-boat-under-ghost-waterline",
    "perspective-voronoi-crackle-bed",
-   "receding-terrace-rings",
-   "crack-rays-from-hero",
-   "object-name-on-hull",
-   "level-marker-labels"
+   "terrace-rings-as-old-levels",
+   "milky-speckle-band",
+   "banded-low-sun",
+   "tiny-figures-for-scale",
+   "single-lantern-glow",
+   "object-name-on-hull"
   ],
-  "newMove": "stranded-boat-under-ghost-waterline",
+  "newMove": "storybook-stipple-layer-painter",
   "palette": "colour tokens come from color.json (the colorist)",
   "fonts": {
    "display": "Clash Display 600",
-   "body": "Inter 600 (object labels)"
+   "body": "Inter 700 (object print)"
   },
   "references": [
-   "studio/editor-assets/evening-2026-11-27/cover-bm-20261126-205945-shots-evening-2026-11-27.jpg"
+   "studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg"
   ],
   "file": "studio/posters/evening-2026-11-27-cover/poster.png",
   "rating": null,

@@ -798,3 +798,27 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Rule: COVER-PLAYBOOK §7e (choose by fit, a visible thread, full freedom — guidance, "Art lineage" is a ◦ note); `art settle` marks
   art used only if the final post shows it; gate "Header contrast (pixels)"; `followPointer`/`followCarrier` + no echo of the last 8
   posts (studio/follow/pointers.json). Checks: engine/carousel.py chrome_pixel_contrast, follow_novelty; engine/schedule.py art settle.
+
+## E-059 · 2026-11-27 · Production-only bugs in the unattended build pipeline (audit of the last 3 days)
+- Symptom (audit, editor: "test for bugs which will not come without doing actual production"): found by simulating the clocks, the
+  failover and the app against a mocked GitHub — none of them shows in a single manual run.
+- Causes and fixes:
+  1. A finished build whose last lines mention "weekly limit" / "usage limit" (the evening weekly guard, our own rules) was read as a
+     usage-limit stop → the whole post re-ran on the next account. `accounts.py is_limit <log> <rc>`: an exit-0 run is limited only
+     when its last line is the CLI's own notice (NOTICE_RE).
+  2. An expired/revoked token had no retry time, so `order` put it first on every run. Bad tokens now go last.
+  3. Pre/post/menu requests preferred account "A", which does not exist → no preference. Now "main" (Account Google).
+  4. The "running" mark stayed local for the whole 2-hour build; main still said "pending", so the RM kick nudged the same request and
+     the build's final push hit a rebase conflict on that file → the build was lost. build-now.yml pushes "running" at once and its
+     save step rebases with `-X theirs` (fallback merge). A request stuck "running" > 3 h (runner died) is retried (≤ 3 attempts).
+  5. A study request that failed or left a card unstudied re-queued itself every hour. Now at most one study per 6 hours.
+  6. NSE holiday list had only 24 Nov for 2026 → the pre-market would have run on Christmas. 25 Dec added; `schedule.py missed`
+     warns when a year has no list.
+  7. RM Inbox: pre/post hints said 7:45 / 5:45 (real: 7:00 / 3:20), "last run" repeated on each refresh, and a deep dive's Build now
+     overwrote the day's first deep dive.
+  8. The midday menu and midday build of 27 Nov never queued (`schedule.py missed`): GitHub fired schedule.yml 2 times in ~25
+     slots, build-now's half-hourly cron 3 times in ~40, usage.yml never — and neither the "RM scheduler" (trig_01Q5hgg…, not
+     found) nor any "RM kick" task existed on the editor's account, so Monday 30 Nov would have posted nothing. Fixed: three RM
+     kick scheduled tasks (ids in studio/schedule/scheduler.json; fired once as a test) + GitHub timers moved off :00/:30.
+- Rule: every scheduler/failover change is tested by simulation (`schedule.py due|missed --now`, `accounts.py is_limit` on sample
+  logs, the RM Inbox mocked-API test) before it ships.

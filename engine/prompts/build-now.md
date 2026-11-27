@@ -26,7 +26,7 @@ Fix (kind `revise`, from RM Inbox → Studio → Fix): **{{SLUG}}** is an existi
   - `note` (per slide) and `edits.note` (whole post): free-text changes, same rules.
   Re-render only what changed where the engine allows, then the carousel, then the audit loop.
 
-Study (kind `study`, queued by the hourly scheduler when RM Inbox → References sent something new): run `.claude/commands/study.md` end to end (studier + the routed learn agents + `engine/reference_audit.py`). The videos are already pulled from LFS by the workflow. Report with `jobs.py stage {{SLUG}} <stage> --agent studier|pacer|transitioner|colorist|storyteller`.
+Study (kind `study`, queued by the hourly scheduler when RM Inbox → Learning center sent something new): run `.claude/commands/study.md` end to end (studier + the routed learn agents + `engine/reference_audit.py`). The videos are already pulled from LFS by the workflow. Report with `jobs.py stage {{SLUG}} <stage> --agent studier|pacer|transitioner|colorist|storyteller`.
 
 Rate (kind `rate`): run `.claude/commands/rate.md` for **{{SLUG}}** — the note starts with `published` or `not-published`, the rest is the editor's comment.
 

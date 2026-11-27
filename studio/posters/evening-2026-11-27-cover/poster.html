@@ -4,92 +4,23 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#EFE7DA}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#EFE7DA;font-family:'Inter',Arial,sans-serif}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#2E2358}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#2E2358;font-family:'Inter',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
 .t{position:absolute;white-space:nowrap;line-height:1}
-.title{left:72px;font-family:'Clash Display','Inter',Arial,sans-serif;font-weight:600;letter-spacing:-1px;color:#17142B}
-.title em{font-style:normal;color:#3D2BFF}
-#l1,#l2{font-size:96px}
-#l1{top:128px}
-#l2{top:226px}
-#l3{top:362px;font-size:236px;letter-spacing:-6px}
+.title{left:70px;font-family:'Clash Display','Inter',Arial,sans-serif;font-weight:600;color:#FFF3E4}
+.title em{font-style:normal;color:#FFD58A}
+#l1,#l2{font-size:96px;letter-spacing:0}
+#l1{top:118px}
+#l2{top:216px}
+#l3{top:346px;font-size:236px;letter-spacing:0}
 .lab{font-family:'Inter',Arial,sans-serif;font-weight:700}
 </style></head>
 <body><div class="stage">
-  <img class="layer" src="build/bed.png" alt="">
+  <img class="layer" src="build/scene.png" alt="">
 
-  <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-      <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
-      <filter id="soft2" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
-      <linearGradient id="hull" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#A87E3E"/><stop offset=".55" stop-color="#6E4E22"/><stop offset="1" stop-color="#3A2A14"/>
-      </linearGradient>
-      <linearGradient id="strake" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#E0B45A"/><stop offset=".6" stop-color="#C9A15A"/><stop offset="1" stop-color="#A87E3E"/>
-      </linearGradient>
-    </defs>
-
-    <!-- September's water line: the one electric line, where the water stood -->
-    <path id="wl" d="M0,800 L3,797 L6,794 L10,790 L14,786 L18,781 L22,776 L27,770 L32,765 L38,759 L43,753 L49,747 L55,741 L61,735 L68,729 L74,724 L81,718 L88,713 L95,708 L103,704 L110,700 L118,696 L126,693 L134,690 L142,686 L151,683 L160,681 L169,678 L178,675 L187,673 L197,670 L207,668 L217,666 L227,664 L237,662 L247,660 L258,658 L268,657 L279,655 L289,653 L300,652 L311,651 L322,649 L333,648 L345,647 L356,646 L368,646 L380,645 L392,644 L405,644 L417,643 L429,643 L442,643 L454,643 L466,642 L479,642 L491,642 L504,642 L516,642 L528,642 L540,642 L552,642 L564,642 L576,642 L589,642 L601,642 L614,642 L626,643 L638,643 L651,643 L663,643 L675,644 L688,644 L700,645 L712,646 L724,646 L735,647 L747,648 L758,649 L769,651 L780,652 L791,653 L801,655 L812,657 L822,658 L833,660 L843,662 L853,664 L863,666 L873,668 L883,670 L893,673 L902,675 L911,678 L920,681 L929,683 L938,686 L946,690 L954,693 L962,696 L970,700 L977,704 L985,708 L992,713 L999,718 L1006,724 L1012,729 L1019,735 L1025,741 L1031,747 L1037,753 L1042,759 L1048,765 L1053,770 L1058,776 L1062,781 L1066,786 L1070,790 L1074,794 L1077,797 L1080,800" fill="none"/>
-    <use href="#wl" stroke="rgba(61,43,255,0.25)" stroke-width="22" filter="url(#glow)"/>
-    <use href="#wl" stroke="#3D2BFF" stroke-width="6"/>
-    <use href="#wl" stroke="#8C7BFF" stroke-width="1.6"/>
-    <!-- level tick + label on the far bank -->
-    <line x1="820" y1="658" x2="820" y2="634" stroke="#3D2BFF" stroke-width="3"/>
-
-    <!-- level marker on the bed: a staff stake with a sign -->
-    <g id="stake">
-      <ellipse cx="236" cy="1012" rx="40" ry="7" fill="rgba(23,20,43,0.16)" filter="url(#soft2)"/>
-      <rect x="228" y="890" width="14" height="124" fill="#F3EEE4"/>
-      <rect x="236" y="890" width="6" height="124" fill="#D9CDB8"/>
-      <g stroke="#17142B" stroke-width="3"><line x1="228" y1="930" x2="238" y2="930"/><line x1="228" y1="950" x2="234" y2="950"/><line x1="228" y1="970" x2="238" y2="970"/><line x1="228" y1="990" x2="234" y2="990"/></g>
-      <rect x="132" y="852" width="210" height="58" rx="6" fill="#F3EEE4" transform="rotate(-4 236 880)"/>
-      <rect x="132" y="906" width="210" height="4" fill="#D9CDB8" transform="rotate(-4 236 880)"/>
-    </g>
-
-    <!-- ===== the boat: 'Banks', stranded, listing ===== -->
-    <ellipse cx="650" cy="1132" rx="300" ry="26" fill="rgba(23,20,43,0.55)" filter="url(#soft)"/>
-    <path d="M400,1122 C500,1146 700,1140 820,1084" fill="none" stroke="rgba(23,20,43,0.55)" stroke-width="12" stroke-linecap="round" filter="url(#soft2)"/>
-    <g id="boat" transform="rotate(-3 630 1080)">
-      <!-- hull side -->
-      <path d="M360,1020 C520,1068 760,1060 905,960 C892,1004 864,1046 824,1086 C700,1150 480,1152 392,1124 Z" fill="url(#hull)"/>
-      <!-- upper strake -->
-      <path d="M360,1020 C520,1068 760,1060 905,960 L899,984 C756,1084 520,1092 366,1046 Z" fill="url(#strake)"/>
-      <!-- plank seams -->
-      <path d="M368,1048 C520,1094 756,1086 898,986" fill="none" stroke="#3A2A14" stroke-width="3" opacity=".7"/>
-      <path d="M376,1080 C520,1124 740,1112 872,1032" fill="none" stroke="#3A2A14" stroke-width="3" opacity=".5"/>
-      <path d="M384,1104 C520,1140 720,1132 846,1062" fill="none" stroke="#3A2A14" stroke-width="3" opacity=".4"/>
-      <!-- flaking paint -->
-      <g fill="#D9B97A" opacity=".55">
-        <path d="M430,1088 l26,-4 l10,10 l-20,6 z"/><path d="M560,1112 l34,-2 l-6,12 l-22,2 z"/><path d="M780,1074 l18,-10 l6,10 l-16,8 z"/>
-      </g>
-      <!-- interior (seen from above) -->
-      <path d="M372,1000 C520,990 760,976 905,960 C760,1060 520,1068 360,1020 Z" fill="#3A2A14"/>
-      <path d="M372,1000 C520,990 760,976 905,960 C760,988 520,1004 378,1014 Z" fill="#6E4E22"/>
-      <!-- thwarts -->
-      <path d="M512,1050 L548,1052 L560,992 L528,994 Z" fill="#A87E3E"/>
-      <path d="M512,1050 L548,1052 L550,1044 L514,1042 Z" fill="#6E4E22"/>
-      <path d="M716,1036 L748,1030 L752,980 L724,984 Z" fill="#A87E3E"/>
-      <path d="M716,1036 L748,1030 L749,1022 L718,1028 Z" fill="#6E4E22"/>
-      <!-- transom -->
-      <path d="M360,1020 L372,1000 L380,1006 L368,1026 Z" fill="#C9A15A"/>
-      <!-- gunwale rail, lit -->
-      <path d="M360,1020 C520,1068 760,1060 905,960" fill="none" stroke="#E0B45A" stroke-width="7" stroke-linecap="round"/>
-      <path d="M372,1000 C520,990 760,976 905,960" fill="none" stroke="#C9A15A" stroke-width="5" stroke-linecap="round"/>
-      <!-- stem cap -->
-      <circle cx="905" cy="961" r="6" fill="#3A2A14"/>
-    </g>
-  </svg>
-
-  <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:overlay">
-
-  <!-- printed matter on the objects -->
-  <div class="t lab" id="wlab" data-t="object" style="left:832px;top:622px;font-size:26px;color:#3D2BFF">September</div>
-  <div class="t lab" id="sign" data-t="object" style="left:146px;top:866px;font-size:29px;color:#7A4F00;transform:rotate(-4deg);transform-origin:90px 14px">now: deficit</div>
-  <div class="t lab" id="name" data-t="object" style="left:628px;top:1072px;font-size:40px;color:#F3EEE4;letter-spacing:1px;transform:rotate(-9deg);transform-origin:0 0">Banks</div>
+  <div class="t lab" id="wlab" data-t="object" style="left:858px;top:752px;font-size:22px;color:#9FE8C8;transform:rotate(9deg);transform-origin:0 0">September</div>
+  <div class="t lab" id="name" data-t="object" style="left:650px;top:1076px;font-size:44px;color:#2A1B3D;letter-spacing:1px;transform:rotate(-16deg);transform-origin:0 0">Banks</div>
 
   <div class="t title" id="l1" data-t="headline" data-cite="about ₹11 lakh crore surplus in September 2026: story article + The Open Press + alt-alpha (notes.md #8)">Banks' <em>₹11 lakh</em></div>
   <div class="t title" id="l2" data-t="headline"><em>crore</em> cash cushion</div>

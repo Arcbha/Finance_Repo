@@ -1,5 +1,5 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 15:06 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 19:14 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
@@ -9,31 +9,33 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-27 15:06 UTC
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
 ✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+◦ Art lineage · route own · style-ref-storybook.jpg (editor) → storybook grammar: dusk-to-starry sky with a milky speckle band and sparkle stars, la · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
+✓ Header contrast (pixels) · wordmark + footer readable on the real pixels · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (LiveMint, Livemint, Mint, Subhana Shaikh, livemint, livemint.com absent) · want never named or shown (T36)
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · stranded-boat-under-ghost-waterline → night-water-gauge → clay-sluice-gate → night-vessel-drain → rate-ladder-overshoot → earth-surplus-to-deficit → bone-calendar-ring → ultramarine-refill-follow · want every slide declares `look`; neighbours never share one
-✓ Wild slide · rate-ladder-overshoot (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✓ Look rotation · storybook-dusk-reservoir → storybook-night-well → storybook-dawn-sluice → storybook-four-canals → storybook-sunrise-ledges → storybook-flood-to-desert → storybook-stargazer → storybook-moonlit-refill · want every slide declares `look`; neighbours never share one
+✓ Wild slide · storybook-sunrise-ledges (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Clash Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 3.3/7% · 2: 3.2/45% · 3: 3.4/22% · 4: 2.8/53% · 5: 2.4/25% · 6: 2.9/37% · 7: 3.3/26% · 8: 3.5/17% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 3.6/0% · 2: 3.4/32% · 3: 3.0/11% · 4: 3.1/42% · 5: 3.6/20% · 6: 3.0/0% · 7: 3.7/14% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-✓ Shareable · every video slide has audio · 7 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
-✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 70 px from an edge (36 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · evening-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 · code-drawn landscape illustration poster, bone and clay with one electric ink line · focal: a wooden rowing boat painted 'Banks', stranded on a cracked dry reservoir bed far below an electric-blue line where the water stood in September · tension: gone · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✓ Cover drives the story · metaphor · shows: a drained reservoir: a wooden boat named 'Banks' listing on cracked clay, the reservoir's banks ringed by the levels the water fell through, and one electric-blue line high above marking September's water level; a small marker on the bed reads 'now: deficit' · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 8 words · 3 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover test · 5/5 · storybook painterly illustration · focal: a cream rowing boat painted 'Banks', stranded on a sun-cracked reservoir bed under a jade line where September's water stood, its coral lantern the one warm light · tension: gone · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · metaphor · shows: a drained reservoir at golden dusk: a cream rowing boat painted 'Banks' listing on cracked clay, a jade line high on the walls where September's water stood, terrace rings of the levels it fell through, a last jade puddle, two tiny figures pointing up at the line, a coral lantern on the boat and the first stars coming out · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 8 words · 3 groups · hero 45 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
 ✓ Follow visible · read on slides 3 and 8 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
 ✓ Follow arrow placement · arrow ends at [0.383, 0.061] — Instagram's Follow button (header, beside the page name) · want slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us
 ✓ Follow accent · slide 3's follow line in a contrasting accent, inside the slide's text · want "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
-✓ Follow on slide 3 · slide 3 · line `macro-in-rupees` · arrow up-left · text on scrim · want slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)
+✓ Follow on slide 3 · slide 3 · line `macro-in-rupees` · arrow up-left · text on plate · want slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)
 ✓ Follow slide · solo follow slide · line `updates-caught-up` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
 ✓ Carousel framework · cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · signature-follow · explainer · wild · proof · explainer · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand

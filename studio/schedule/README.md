@@ -159,17 +159,18 @@ market days. The agenda, the never-a-repeat rule, the 8-slide format and the acc
 
 GitHub drops most scheduled-workflow events (27 Nov: `schedule.yml` ran twice in ~20 expected slots; the 15:20 post-market
 timer and the 10:30/11:30 deep-dive timers never fired). So every GitHub-kind run has a second clock: the claude.ai
-scheduled tasks **RM kick** (07:01, 15:21 and 10:31/11:31/18:31/19:31 IST, Mon–Fri) run `engine/kick.sh`, which does what
+scheduled tasks **RM kick** (07:02, 15:22 and 10:32/11:32/18:32/19:32 IST, Mon–Fri) fire "kick" into the **RM clock** session (it has the repo and push access; a fresh scheduled session has neither) — ids in `scheduler.json`, re-created 2026-11-27, E-059 run `engine/kick.sh`, which does what
 `schedule.yml` does — `schedule.py ingest` + `github-queue` — and pushes the queue as a `schedule: kick` commit on a
 claude/ branch; the automerge Action merges it into main and starts build-now. Both clocks are idempotent
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
 `python3 engine/schedule.py missed` lists today's runs whose window closed unqueued; kick.sh prints it every time.
 
-## Skip a day · artwork from bookmarks · Claude accounts (editor 2026-11-27)
+## Turning posts off · artwork from bookmarks · Claude accounts (editor 2026-11-27)
 
-- **Skip a day:** `studio/schedule/pause.json` `{"skip_dates": ["YYYY-MM-DD"]}` — on those days none of the four recurring
-  posts (pre, midday menu+build, post, evening menu+build) is queued. RM Inbox → Pre & Post → Skip a day (one tap for the
-  next market day, or any date; × to undo). Build now still works. `schedule.py skip|unskip <date>` does the same.
+- **No "skip a day"** (removed, editor 2026-11-27: "Remove skips a day thing. If something off had to be done we will do it
+  from 4 different posts"): to stop a post, use that post's own switch in RM Inbox → Pre & Post (pre-market, midday deep dive,
+  post-market, evening deep dive → `recurring.json` `enabled`); a deep dive can also be skipped for today from its menu.
+  `studio/schedule/pause.json` is gone and nothing reads it.
 - **Artwork = bookmarks:** a scheduled run takes the editor's pick, else the oldest unused bookmark picture — never one that
   was used before. None left → no artwork (code-built cover) and `studio/artwork/status.json` `missed` + `exhausted`, which
   RM Inbox shows as a notification at the top. The "shelf" (`studio/artwork/`) is only the copy of the picture a post took.

@@ -1,6 +1,7 @@
 {
-  "about": "NSE trading holidays (YYYY-MM-DD). The pre-market run skips these; verify against NSE's holiday list each January.",
+  "about": "NSE trading holidays (YYYY-MM-DD). Recurring market-day posts skip these. 2026-12-25 Christmas from NSE's 2026 circular (audit 2026-11-27). Add next year's list from NSE's circular each December \u2014 schedule.py missed warns when the year has none.",
   "2026": [
-    "2026-11-24"
+    "2026-11-24",
+    "2026-12-25"
   ]
 }

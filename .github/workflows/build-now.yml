@@ -16,7 +16,7 @@ on:
     paths: ['studio/schedule/build/**']
   workflow_dispatch:
   schedule:
-    - cron: '7,37 * * * *'          # picks up requests paused at a usage limit once their retry time has passed
+    - cron: '11,41 * * * *'         # picks up requests paused at a usage limit once their retry time has passed
 concurrency:
   group: build-now
   cancel-in-progress: false
@@ -40,7 +40,19 @@ jobs:
         with: { node-version: '22' }
       - name: Pick the request
         id: req
-        run: python engine/build_now.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python engine/build_now.py prepare
+          # land the "running" mark on main now (audit 2026-11-27): until the end of a 2-hour build main still said
+          # "pending", so the RM kick nudged the same request, its final push conflicted on that file and the build was lost
+          f=$(ls -t studio/schedule/build/*.json 2>/dev/null | head -1)
+          if [ -n "$f" ] && ! git diff --quiet -- studio/schedule/build; then
+            git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
+            git add studio/schedule/build && git commit -q -m "build-now: running $(basename "$f" .json)"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+            for i in 1 2 3; do git push -q "$url" HEAD:main && break; git pull -q --rebase -X theirs "$url" main; sleep $((i*3)); done || true
+          fi
       - name: Live bar — starting
         if: steps.req.outputs.slug != ''
         env:
@@ -131,7 +143,10 @@ jobs:
           url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           for i in 1 2 3 4; do
             git push -q "$url" HEAD:main && exit 0
-            git pull -q --rebase "$url" main; sleep $((i*3))
+            # -X theirs = this build's version wins a file both sides touched (its request file, accounts.json): a rebase
+            # conflict here used to drop the whole 2-hour build (audit 2026-11-27)
+            git pull -q --rebase -X theirs "$url" main || { git rebase --abort 2>/dev/null; git pull -q --no-rebase -X ours "$url" main; }
+            sleep $((i*3))
           done
           exit 1
       - name: Live bar — finished
