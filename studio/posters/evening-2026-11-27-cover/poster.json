@@ -1,0 +1,70 @@
+{
+ "title": "Banks' ₹11 lakh crore cash cushion is gone.",
+ "story": "evening-2026-11-27",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-27",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["studio/editor-assets/evening-2026-11-27/cover-bm-20261126-205945-shots-evening-2026-11-27.jpg"],
+ "concepts": [
+  {"id": "A", "name": "Drained reservoir: a boat named Banks stranded under September's water line", "chosen": true, "lead": "dry-bed",
+   "ground": "sun-bleached bone sky over a far dry ridge; the reservoir's banks as receding clay terrace rings; a sun-cracked clay bed in perspective; one electric-ink line where the water stood in September (colorist's dry-reservoir brief)",
+   "display": "Clash Display 600, three lines, sentence case, the last line ('is gone.') the largest",
+   "focal": "a wooden rowing boat with 'Banks' painted on its bow, listing on the cracked bed, the water line far above it",
+   "newMove": "stranded-boat-under-ghost-waterline (the hero sits far below an electric line that marks where its water used to be: the gap between line and hull IS the drained ₹11 lakh crore)",
+   "why": "Liquidity is literally 'water in the system'. A stranger reads 'the banks' water is gone, they're stuck on dry ground' in one glance; the September line and the 'now: deficit' marker carry the swing without a chart."},
+  {"id": "B", "name": "A flat-sat cash cushion on a bank-vault floor", "chosen": false, "lead": "vault-floor",
+   "ground": "pale vault paper", "display": "Funnel Display", "focal": "a deflated cushion stamped ₹11 lakh crore",
+   "newMove": "deflated-cushion-prop", "why": "Literal to the headline word, but a cushion says comfort, not money-is-scarce; weaker context."},
+  {"id": "C", "name": "RBI tap dripping into an empty bank bucket", "chosen": false, "lead": "tap-drip",
+   "ground": "bone wall", "display": "Syne", "focal": "a single drop from a tap over a dry bucket",
+   "newMove": "single-drop-hero", "why": "Tells the RBI-injection half, not the vanished surplus; two actors split the focal point."}
+ ],
+ "moves": ["stranded-boat-under-ghost-waterline", "perspective-voronoi-crackle-bed", "receding-terrace-rings", "crack-rays-from-hero", "object-name-on-hull", "level-marker-labels"],
+ "newMove": "stranded-boat-under-ghost-waterline",
+ "palette": "colour tokens come from color.json (the colorist)",
+ "fonts": {"display": "Clash Display 600", "body": "Inter 600 (object labels)"},
+ "layers": [
+  {"recipe": "dry-bed", "out": "bed.png", "grain_out": "grain.png", "grain_alpha": 22, "seed": 1127, "grain": 5,
+   "vy": 600, "fh": 600, "f": 900, "ridge_y": 600,
+   "water": [[0, 800], [110, 700], [300, 652], [540, 642], [780, 652], [970, 700], [1080, 800]],
+   "bed": [[0, 1080], [130, 880], [320, 790], [540, 774], [760, 790], [950, 880], [1080, 1080]],
+   "rings": 8, "hub": [640, 1070], "du": 0.19, "dv": 0.085, "crack_w": 0.05,
+   "pal": {"sky_top": "#F6F1E8", "sky_low": "#EFE7DA", "ridge_far": "#E2D6C3", "ridge": "#D9CDB8",
+           "bank_hi": "#D9B97A", "bank_lo": "#A87E3E", "ring_line": "#6E4E22",
+           "plate_hi": "#D9B97A", "plate": "#C9A15A", "plate_lo": "#A87E3E", "crack": "#6E4E22", "crack_deep": "#3A2A14", "haze": "#E2D6C3"}}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "Banks' cash surplus (system liquidity) peaked at about ₹11 lakh crore in September 2026", "cite": "story article (nearly ₹11 trillion, 13 Sep) + The Open Press 27 Nov (about Rs 11.16 lakh crore in September) + alt-alpha (record Rs 11.2 trillion, 6 Sep) — studio/carousels/evening-2026-11-27/notes.md #8"},
+  {"text": "Liquidity turned to deficit: ₹12,825 crore short on 21 Nov, ₹47,641 crore short on 26 Nov", "cite": "RBI PR 2026-2027/1574 (Money Market Operations, 26 Nov) + story article + Lapaas Voice — notes.md #9, #11"}
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "Banks' ₹11 lakh crore cash cushion is gone.",
+  "tension": "gone",
+  "focal": "a wooden rowing boat painted 'Banks', stranded on a cracked dry reservoir bed far below an electric-blue line where the water stood in September",
+  "oneThing": "the banking system's ₹11 lakh crore of spare cash has run out",
+  "gap": "Where did ₹11 lakh crore go in two months, and what does a cash-dry banking system cost you?",
+  "typePx": 236,
+  "contrast": 15,
+  "score": 5,
+  "style": "code-drawn landscape illustration poster, bone and clay with one electric ink line",
+  "route": "own",
+  "routeWhy": "the editor's art (a taped sculptural head on a light ground with coral rays) has no subject that fits a liquidity story, so only its treatment is borrowed: light ground, one warm solid hero lit from the side, rays radiating behind it; our own composition, everything drawn in code",
+  "build": "code",
+  "story": {
+   "news": "India's banking cash ran dry: system liquidity swung from about ₹11 lakh crore surplus in September to a ₹47,641 crore deficit on 26 Nov, and the RBI eased its daily CRR floor from 99% to 90% from 1 Dec",
+   "shows": "a drained reservoir: a wooden boat named 'Banks' listing on cracked clay, the reservoir's banks ringed by the levels the water fell through, and one electric-blue line high above marking September's water level; a small marker on the bed reads 'now: deficit'",
+   "mode": "metaphor",
+   "why": "liquidity is the system's water: the line = the ₹11 lakh crore September surplus, the dry cracked bed = today's deficit, the stranded boat = the banks that now borrow from the RBI every day"
+  },
+  "inspiration": [
+   {"ref": "studio/editor-assets/evening-2026-11-27/cover-bm-20261126-205945-shots-evening-2026-11-27.jpg",
+    "took": "treatment only: a light, airy ground, one warm solid hero lit from the side with a soft cast shadow, coral rays fanning out behind the figure",
+    "ours": "route own: the rays become drying cracks fanning out from a stranded boat on a reservoir bed, the coral becomes the colorist's dry clay-ochre, the electric line is the September water level; no head, tape, copy, handle, logo or signature carried over (no pixels used)"}
+  ]
+ }
+}
