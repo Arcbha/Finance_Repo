@@ -222,8 +222,8 @@ def art_settle(slug):
         return []
     out = []
     for a in art_all():
-        if a.get("used_by") != slug or a.get("status") not in ("picked", "used", "released"):
-            continue
+        if a.get("used_by") != slug or a.get("status") not in ("picked", "used", "released") or a.get("released_by") == "editor":
+            continue                     # RM Inbox → Artwork → "Use again" (editor 2026-11-27) is never flipped back
         shows = a["id"] in blob
         new = "used" if shows else ("saved" if a.get("by") in ("rm-inbox", "chat") else "released")
         if new != a["status"]:

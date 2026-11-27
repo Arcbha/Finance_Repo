@@ -178,3 +178,9 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
   limit mid-run → the same task continues on the next account from the files on disk; every account limited and the first
   reset ≤ 40 min away → the run waits for it; otherwise the request is parked until its reset and restarted by the build-now
   cron or the RM kick (`engine/kick.sh` nudges parked requests whose reset has passed).
+- **RM Inbox → Artwork** (editor 2026-11-27): two sections only, Not used / Used (screenshots and uploads are the same). **Use again**
+  sets that bookmark's `studio/artwork/*/art.json` to `status: released`, `released_by: editor`; the picker offers it again and
+  `art settle` never flips it back.
+- **Build now with a link** (pre, post, midday, evening): the request carries `link` and a note starting "Editor's story link: <url>";
+  deep dives build that story instead of the menu pick, pre/post include it as a must-include story; cover art chosen for that run
+  (slot premarket|postmarket|midday|evening) is in `art auto` picks.
