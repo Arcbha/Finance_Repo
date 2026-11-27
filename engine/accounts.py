@@ -2,6 +2,8 @@
 """engine/accounts.py — which Claude account a GitHub run uses (editor, 2026-11-26: "2 Claude Code accounts to have more
 tokens … if it falls with token exhaustion automatically switch to the next account").
 
+Names (editor 2026-11-27): "main" (CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY) = **Account Google**, tried first;
+"B" (CLAUDE_TOKEN_B / ANTHROPIC_API_KEY_2) = **Account Outlook**; "A" (CLAUDE_TOKEN_A) = Account A, if ever added.
 Accounts are GitHub Actions secrets: CLAUDE_TOKEN_A, CLAUDE_TOKEN_B (each made with `claude setup-token` on that account),
 plus the original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY as "main". engine/claude_run.sh asks for an order, runs
 Claude with the first token, and on a usage-limit message marks that account limited and continues the SAME task with the
@@ -18,6 +20,7 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
     python3 engine/accounts.py is_auth <log> / bad <label>  → an expired or revoked token: recorded, and the run moves to the next account
+    python3 engine/accounts.py wait_s             → seconds until the first account is free again (claude_run.sh waits ≤ 40 min)
     python3 engine/accounts.py retry_at           → the earliest time any account may be free again (ISO), or now
 """
 import json, os, re, sys
@@ -112,6 +115,9 @@ def main():
     elif a[:1] == ["ok"] and len(a) == 2:
         acc[a[1]] = {"last_ok": now().isoformat(timespec="seconds")}
         save(d)
+    elif a[:1] == ["wait_s"]:            # seconds until the first limited account is free again (0 = one is free now)
+        ts = [until(v) for v in acc.values() if until(v)]
+        print(max(0, int((min(ts) - now()).total_seconds())) if ts else 0)
     elif a[:1] == ["retry_at"]:
         ts = [until(v) for v in acc.values() if until(v)]
         print(min(ts).isoformat(timespec="seconds") if ts else now().isoformat(timespec="seconds"))
