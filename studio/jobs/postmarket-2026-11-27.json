@@ -34,16 +34,19 @@
   {
    "stage": "rate",
    "at": "2026-11-27T16:24:33Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T16:26:16Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
  "status": "done",
- "stage": "rate",
- "updated": "2026-11-27T16:24:33Z",
+ "stage": "done",
+ "updated": "2026-11-27T16:26:16Z",
  "branch": "main",
  "where": "github",
  "agent": "learner",
- "progress": "",
- "next": "journal and rating"
+ "progress": ""
 }
