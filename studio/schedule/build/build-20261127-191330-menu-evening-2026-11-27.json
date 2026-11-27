@@ -5,8 +5,13 @@
   "item": "2026-11-27-evening-menu",
   "prefer": "A",
   "added": "2026-11-27T19:13:30+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-11-27T19:15:45+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "verdict": "4 candidates",
+  "preview": "",
+  "summary": "The desk-editor is still reviewing, so I'm waiting for its notification. menu-evening-2026-11-27 · menu · audit PASS (no carousel built; desk-editor picks PASS after 2 edits) · top: India's banking cash just ran dry",
+  "finished": "2026-11-27T19:18:25+05:30"
 }
