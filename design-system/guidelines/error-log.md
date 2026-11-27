@@ -757,3 +757,13 @@ follow gates only read carousel.json, never the rendered pixels.
 **Rule:** the follow call appears twice in every carousel — slide 3 (`signature-follow`, art + arrow) and the solo follow slide last,
 receipt second-last. A rule change is never allowed to drop an existing editor rule unless the editor says so.
 Check: engine/carousel.py "Follow slide" + "Closes on the follow slide" + **"Follow visible"** (OCR of the rendered slide 3 and last slide).
+
+## E-054 · 2026-11-27 · Spacing: the date label crowded the cover headline (the second time) · Instagram squared the later slides
+**Symptom:** premarket-2026-11-27's cover put "27 November · Open" 12 px INTO the headline's line box; slide 2's chart labels touched
+the rehook; slide 6's list was cramped. Editor: "the second time we have made this mistake". Separately, Instagram showed the later
+slides as squares with black bars although every file was 1080×1350.
+**Cause:** no one owned spacing — the gates measured size, contrast and safe area, never the gaps between blocks; the share step
+sent 0.9–1.5 MB PNGs, which Instagram's share flow square-crops after the first slides.
+**Rule:** the spacer agent plans and fixes spacing on every carousel (house scale, consistent across slides); RM Inbox shares every
+still as an exact 1080×1350 JPEG.
+Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jpeg` before the share sheet.

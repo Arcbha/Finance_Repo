@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-27 02:52 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-27 06:39 UTC · never edited by hand._
 
 Rupee Mechanics makes capital-market posts for Indian retail investors: carousels (pre-market, post-market, news), posters and reels. Claude Code runs a team of specialised agents; every post passes machine audits and the agents' judgement before it reaches Studio. Nothing is ever posted by itself — the editor posts from RM Inbox.
 
@@ -9,7 +9,7 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 - **Two sources for every figure**, the news source never named on screen, no buy/sell calls (SEBI).
 - **Every editor rule is a check.** A rule that can be missed gets an audit gate and an error-log entry.
 
-## 2. The agents (15)
+## 2. The agents (16)
 | agent | model | job |
 |---|---|---|
 | **broll-artist** |  | Chooses and prepares the B-roll of a cinematic reel or trailer — per sentence, a literal pick (the story's own people, products, places, proof) and a metaphorical, larger-than-life pick (nebula, deep field, launches, industry, Earth at night…) that carries the line's idea at a bigger scale and expan… |
@@ -24,6 +24,7 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 | **pacer** | sonnet | Owns the reel's PACING — rhythm of hits, beat lengths, energy arc, stop-start stillness and (after the voice) whether visual hits land on the words. |
 | **poster-artist** |  | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
 | **setpiece-director** | opus | Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes the industry's own object or process (price as a flight path, a launch GO/NO-GO board, a seismograph), explaining the business mechanism the… |
+| **spacer** | sonnet | Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook and footer. |
 | **storyteller** | opus | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagram Reel / TikTok — by the house skill .claude/skills/reel-script/SKILL.md and its six storytelling laws. |
 | **studier** | sonnet | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
 | **transitioner** | sonnet | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
@@ -115,11 +116,12 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 ### Studio rules (carousels, posters, reels)
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
+- **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover and…
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-## 5. Audit gates — carousel (42)
+## 5. Audit gates — carousel (43)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -141,6 +143,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Shareable | every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
+| Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
 | Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
 | Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |

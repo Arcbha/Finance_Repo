@@ -1,5 +1,5 @@
 PASS
-carousel premarket-2026-11-27 · 9 slides · theme noir · 2026-11-27 02:51 UTC
+carousel premarket-2026-11-27 · 9 slides · theme noir · 2026-11-27 06:39 UTC
 ✓ Slide count · 9 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last
@@ -20,14 +20,15 @@ carousel premarket-2026-11-27 · 9 slides · theme noir · 2026-11-27 02:51 UTC
 ✓ Palette rotation · 9 palettes, new vs 35 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Bricolage Grotesque is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.0/3% · 2: 2.8/42% · 3: 2.0/49% · 4: 2.6/44% · 5: 2.4/46% · 6: 2.6/32% · 7: 3.1/49% · 8: 2.3/19% · 9: 3.2/23% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.0/3% · 2: 2.8/42% · 3: 2.0/50% · 4: 2.6/45% · 5: 2.4/46% · 6: 2.5/32% · 7: 3.1/49% · 8: 2.3/19% · 9: 3.2/23% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Shareable · every video slide has audio · 8 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · premarket-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · long-exposure speed poster · focal: one glowing rising candle racing at a thin rose line · tension: hits · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · mix · shows: A run of rising candles speeding into the open, the last one blazing, with one thin rose line ahead as the oil and rate pushback. · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 12 words · 1 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover budget · 12 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ✓ Slide size · all 9 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
 ✓ Follow visible · read on slides 3 and 9 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
 ✓ Date label · cover + receipt show the date · Open · want pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover and the receipt (editor 2026-11-27)
