@@ -5,8 +5,13 @@
   "item": "2026-11-27-postmarket",
   "prefer": "A",
   "added": "2026-11-27T16:14:10+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-11-27T16:15:54+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-11-27/contact.jpg",
+  "summary": "** NSE India returns 403 from this machine, so the closes come from Yahoo plus Mint's 3 PM piece, and the rupee from ET plus Yahoo. FPI buying (~$16 bn) is ET only. - **Left out:** India VIX, sector percentages and Brent are not on any slide, because they were single-source or the sources disagreed.",
+  "finished": "2026-11-27T16:36:56+05:30"
 }
