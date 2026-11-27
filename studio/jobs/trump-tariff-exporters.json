@@ -42,12 +42,17 @@
   {
    "stage": "done",
    "at": "2026-11-26T21:09:11Z"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-11-27T09:03:09Z"
   }
  ],
  "command": "/carousel trump-tariff-exporters",
  "pipeline": "carousel",
- "status": "done",
+ "status": "open",
  "stage": "done",
- "updated": "2026-11-26T21:09:11Z",
- "branch": "claude/affectionate-goldberg-hqw73p"
+ "updated": "2026-11-27T09:03:09Z",
+ "branch": "main",
+ "where": "github"
 }
