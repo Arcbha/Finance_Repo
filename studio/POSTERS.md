@@ -27,6 +27,7 @@ Format: `P<n> [status, evidence] rule — why (source)`.
   bottom-right, ~20 % of the width each, number ≥ 45 px, date + closes under it. Every figure cited (two sources). — nvidia-real-doomsday
 
 - P14 [candidate, 1] **Draw props as greyscale tone maps and ink them with the figure's recipe**, so drawn and photographed parts share one illustration language; shape photo tone at ~0.25 scale, take lines from full detail (clean planes, no blotches). Newest move: code-drawn-puppeteer-hands. — trump-tariff-exporters-cover (4/5, published)
+- P15 [candidate, 1] **A bookmarked two-rivals picture maps onto bull vs bear.** Keep the composition, let posture carry the result (tall and smug vs slumped), swap the machines for story props (barrels = oil, cracked coin = rupee). Newest move: shutter-half-down-close. — postmarket-2026-11-27-cover (4/5, published)
 
 ## 2. Process (how a poster gets made)
 - P8 [firm, editor] **Three concepts, build one.** Each concept names its lead recipe, ground, display face, the one focal point
@@ -60,6 +61,7 @@ Format: `P<n> [status, evidence] rule — why (source)`.
 | halftone-field | tone-driven dot screen, glow + spray, figure halo, bottom darkening, letter dots tile | nvidia-real-doomsday |
 | cutout | natural-colour cutout with soft drop shadow | starter |
 | duotone | photo on two inks, cover-fit | starter |
+| garage-close | one-point flat pit garage, ceiling panels going dark, half-down shutter + ember, riso grain | postmarket-2026-11-27-cover |
 A poster may write its own recipe in `studio/posters/<slug>/recipes/<name>.py` (same `build(p, ctx)` contract). When the poster
 rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and adds a row here.
 

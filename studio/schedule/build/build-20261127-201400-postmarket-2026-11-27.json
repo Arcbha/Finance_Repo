@@ -3,6 +3,12 @@
   "kind": "rate",
   "note": "published",
   "added": "2026-11-27T14:44:00.526Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "limited",
+  "by": "rm-inbox",
+  "started": "2026-11-27T20:45:28+05:30",
+  "attempts": 1,
+  "account": "main",
+  "retry_at": "2026-11-27T21:02:00+05:30",
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 21:02 IST.",
+  "finished": "2026-11-27T20:47:37+05:30"
 }
