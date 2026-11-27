@@ -1408,6 +1408,13 @@ def audit(slug, d, spec, slides, theme, meas):
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
+    try:                                             # editor 2026-11-27: line and block spacing, measured in each slide's page
+        sys.path.insert(0, str(ROOT / "engine")); import spacing as SP
+        spp = SP.problems(SP.measure(slug))
+    except Exception as e:
+        spp = [f"spacing couldn't be measured: {type(e).__name__} {str(e)[:120]}"]
+    check("Spacing", not spp, "; ".join(spp[:6]) + (f" (+{len(spp) - 6} more)" if len(spp) > 6 else "") or "every gap on the house scale, consistent across slides",
+          "no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)")
     sz = size_problems(d, len(slides))
     check("Slide size", not sz, "; ".join(sz) or f"all {len(slides)} slides 1080×1350 (4:5)", "every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)")
     if follow_rule or follow3:

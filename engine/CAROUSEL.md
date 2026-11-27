@@ -147,6 +147,9 @@ Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in
 - **Date label (pre/post-market):** the cover and the receipt show `<D Month> · Open` (pre-market) or `<D Month> · Close` (post-market), e.g. "28 November · Open". Gate "Date label" reads both renders (OCR).
 - Gates: "Follow accent" now also wants the footer size and place.
 
+## Spacing (editor 2026-11-27) — the spacer agent
+Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.md`, measured by `engine/spacing.py` in each slide's own page): no overlaps; kicker/date → heading 28 px, heading → figure 32, figure → caption 12, caption → body 24, heading → body 32, body → section label 32, list items 16; the same pair keeps the same gap on every slide (±16 px). Gate "Spacing". **Sharing:** RM Inbox sends every still to Instagram as an exact 1080×1350 JPEG.
+
 ## One size: 1080×1350, portrait 4:5 (editor 2026-11-27)
 
 Editor 2026-11-27: "all the images will be of same size portrait wise, which is the cover art one, 4:5, the longer portrait one, so that it remains consistent."
