@@ -42,18 +42,22 @@
   {
    "stage": "audit",
    "at": "2026-11-27T07:58:36Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-11-27T08:11:52Z"
   }
  ],
  "command": "/carousel gold-rebound",
  "pipeline": "carousel",
  "status": "open",
- "stage": "audit",
- "updated": "2026-11-27T07:58:36Z",
+ "stage": "spacing",
+ "updated": "2026-11-27T08:11:52Z",
  "branch": "claude/hopeful-einstein-cjwm9o",
  "where": "chat",
- "agent": "poster-artist",
- "progress": "cover redo",
- "next": "cover = editor's statue + photoreal extra gold (poster-artist) → spacer fix → carousel.py → desk-editor final → report + merge",
+ "agent": "spacer",
+ "progress": "spacing",
+ "next": "spacer fix → carousel.py render + audit → desk-editor final → report + merge",
  "heartbeat": "2026-11-27T07:57:41Z",
  "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
 }

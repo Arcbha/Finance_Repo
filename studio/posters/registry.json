@@ -773,24 +773,22 @@
   "for": "carousel-cover",
   "carousel": "gold-rebound",
   "story": "gold-rebound",
-  "recipe": "marble-idol",
+  "recipe": "editor-gold",
   "recipes": [
-   "marble-idol",
-   "gilded-idol"
+   "editor-gold"
   ],
   "moves": [
-   "raymarched-sdf-marble-bust",
-   "link-by-link-gold-chains",
-   "embossed-sun-medallion",
-   "engraved-hatch-in-stone-shadows",
-   "warm-key-cool-rim-split",
+   "photo-chain-cloned-into-longer-drops",
+   "mirrored-ground-extension",
+   "contact-shadow-under-added-gold",
+   "warm-haze-behind-figure",
    "gilded-gradient-type",
    "claim-split-around-focal",
-   "dust-breaking-off-lit-edge",
-   "stone-cracks-and-grit",
-   "tension-word-in-counter-colour"
+   "right-aligned-claim-blocks",
+   "tension-word-in-counter-colour",
+   "soft-elliptical-text-shade"
   ],
-  "newMove": "raymarched-sdf-marble-bust",
+  "newMove": "photo-chain-cloned-into-longer-drops",
   "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
   "fonts": {
    "display": "Big Shoulders Display 800 (editor 2026-11-27: Boska rejected)",

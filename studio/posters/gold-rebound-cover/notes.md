@@ -12,35 +12,35 @@ Cover for the gold-rebound carousel. News: on Fri 27 Nov 2026 gold bounced 1.6% 
 | F3 Fed expected to hike next month + early 2027 | article.md para 4 | article-et.md synopsis / 10:03:00 IST |
 Full table: studio/carousels/gold-rebound/notes.md (G1–G3, F1–F4).
 
-## Photo
-None. The statue (head, face, curls, neck, torso, broken arm) is a signed-distance sculpture ray-marched in numpy (recipes/marble_idol.py); a generic classical figure, no likeness. Chains, medallion, cracks, grit, hatching, dust: recipes/gilded_idol.py.
+## Art (editor override, 2026-11-27)
+Editor: "The statute is not good. Dont render a fresh composition the iamge I had shared , use the statue in its same shape size manner and use that as cover art just have more gold on it" and "The statue you made is comically, carton whereeas my refernce was real statue type which could be used as Hero Image gnere for hte poster".
+- Art = studio/editor-assets/gold-rebound/cover-inspiration.webp (copy: assets/editor-statue.webp, 762×835), the editor's asset, licences held. Upscaled once (Lanczos ×1.417 to 1080 wide, image top at y 120), no redraw; shape, pose, crop, lighting unchanged (compare.jpg). The artist's mark on the image is left as it was.
+- Ground: the photo's own edge rows mirrored into the 120 px above and 47 px below, blurred to tone + grain, graded into #0A0807; warm haze (#5B4F42, wisps #FFD9A0) behind the bust, vignette; soft elliptical shade under each claim block.
+- More gold (recipes/editor_gold.py): the photo's own chain (gold hue mask inside a band round its two strands) mesh-warped into two longer drops, pinned at the neck, dropped 58 / 118 src px and widened 0.30 / 0.62 so the links thicken as they hang; each takes the stone's local light, a contact shadow down-right, the photo's grain; the original chain is laid back on top.
+- recipes/marble_idol.py + gilded_idol.py: the rejected code-drawn bust, kept as history, not used by any layer.
 
-## References
-- studio/editor-assets/gold-rebound/cover-inspiration.webp (editor): took the treatment (statue on black, light on stone, gold chains on the chest, grit). Ours: own bust, pose (head thrown back to the upper left toward the claim), crop at the chest, broken right arm, three chains + sun medallion, engraved hatching, cool Fed rim light, split claim.
-- No poster-tagged reference cards exist in references/index.json.
+## Loops (after the override)
+1. Strip-unroll strands (chain texture re-laid on new curves): holes and stone patches → gap fill → smeared; tube shading → read as satin tubes with a chain print. Dropped.
+2. Whole-chain mesh-warp clones: real links; sepia stone fringe → stricter hue mask (g/b > 1.45) and a band round the strands' centrelines.
+3. Layout: claim top-right beside the raised face (3 gilded lines, line step = font size), "comes with a / Fed bill." bottom-right 32 px apart, kicker 30 px above; "bounce" over the right shoulder (2.3:1) → smaller top block + shade → 11.3:1.
+4. Depth: haze colour #1E1812 was too close to the ground (flat 65 %) → #5B4F42 at 0.6 → flat 51.9 %, cinema 2.76.
 
-## Concepts
-A · gilded idol (chosen) — metaphor: the bounce dresses the old idol in gold again; a cold rim from the right is the Fed's bill. B · paper bill as a chain clasp (too jokey, drops the idol). C · statue's shadow as a rate step chart (two focal points).
-
-## Loops
-1. First render: head looked down (pitch sign), armlet a flat bar, stone read as terrazzo (black alpha holes from the dust erosion), chains thin cable links → fixed pitch, dropped armlet, edge-only erosion, bigger Cuban links.
-2. Type switched to Big Shoulders Display 800 (editor); kit capTop fails on canvas font shorthand with font-stretch "100%" → own canvas cap metrics; claim box hugs the lines (grid crop gate).
-3. Gold given a real environment (softbox + hot spot + black floor + horizon line); median pass removes march pits; engraved hatching in stone shadows; alpha softened (jaggies); scrim moved under the gold so the medallion stays bright and the bottom lines sit on near-black.
-4. Warmer stone mid-tones, denser dust off the lit shoulder; compare.jpg vs the editor's image.
+## Measured
+Depth (carousel measure): flat 51.9 % · cinema 2.76. Contrast: gilded 11.3–12.3 · cream 14.0–15.5 · "bill." 8.6 · kicker 7.0. Largest claim line 132 px. Spacing: kicker → claim 30 px, lines step = font size, "comes with a" → "Fed bill." 32 px.
 
 ## Colour
-All from color.json. Tension word "bill." uses #8FA8FF (rim_cool token) instead of the tension_word token #7C8CFF: #7C8CFF measures 6.6:1 on the ground, #8FA8FF 8.0:1 (COVER-PLAYBOOK contrast ≥ 7). **Colorist: please confirm or approve a different tension-word colour.**
-Measured contrast (text pixels vs the art within 6 px): gilded top 11.3–11.6 · cream 14.4–15.1 · "bill." 8.0.
+All from color.json. "bill." uses #8FA8FF (rim_cool) instead of tension_word #7C8CFF (6.6:1 on the ground; #8FA8FF 8.6:1 here). Colorist to confirm.
 
 ## New move
-raymarched-sdf-marble-bust: a full figure (face included) sculpted as signed-distance primitives and ray-marched in numpy with soft shadows + occlusion, then printed with engraved hatching — no photo at all.
+photo-chain-cloned-into-longer-drops: more jewellery made from the photo's own gold, mesh-warped (pinned at the neck, dropped and widened) so it stays photographic.
 
 ## Open doubts
-- The face is stylised (blank eye, smooth planes); it reads as a statue at phone size but is softer than the reference's carved detail; curls read as beads up close.
-- Curb links read as heavy oval links rather than a true diamond-cut Cuban.
-- Hero share counted as the statue (48 %); the chains themselves are ~9 % of the frame but are the only saturated, brightest element.
+- At 1:1 the clones' left side near the shoulder shows a short stretched column of links; at phone size it reads as layered chains.
+- The haze lifts the statue's deepest shadows slightly (the lit stone is untouched).
+- coverTest.story.mode is "metaphor" (the engine accepts literal|metaphor|mix); "editor art" is recorded in story.art and inspiration[].mode.
 
 ## Lessons (proposals for POSTERS.md)
-- A code-raymarched SDF figure (numpy, ortho, ~2 min at 1.25×) is a viable route for any statue/figure cover; profile and three-quarter-up views hide SDF faces' weakness, frontal faces expose it.
-- Gold only reads as metal with an environment: a softbox + hot spot + black floor + a dark horizon line in the reflection; flat Lambert gold reads as mustard.
-- PK.capTop/capHeight break when computed font-stretch is "100%" (canvas rejects the shorthand): measure caps on a canvas with an explicit `800 <px>px 'Family'`.
+- When the editor's own art is the picture, extend it with its own mirrored edge rows (blurred to tone + regrained), never stretch or crop the subject.
+- More jewellery on a photo: clone the photo's own piece and mesh-warp it (pinned at the anchor, dropped + widened); unrolling it into a strip and re-laying it on new curves reads as a printed tube.
+- The depth gate counts pixels within 14 levels of the median: a haze one ramp step above a near-black ground does nothing; lift it by ~40 levels behind the subject.
+- PK.capTop/capHeight break when computed font-stretch is "100%" (canvas rejects the shorthand); line-height-1 block lines avoid the need.

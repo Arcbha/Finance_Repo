@@ -3,59 +3,43 @@
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
-/* colour tokens: color.json (colorist) — ground #0A0807 · type #F3EAD8 · type_secondary #B9AE9A · gold ramp #FFF1C2 / #F2D27A / #D4A12E
-   (the top line, "gilded") · tension word #8FA8FF (rim_cool: the counter family, lifted for ≥ 7:1 on the ground) */
+/* colour tokens: color.json (colorist) — ground #0A0807 · type #F3EAD8 · type_secondary #B9AE9A · accent #E0C068 · gold ramp
+   #FFF1C2 / #F2D27A / #D4A12E (the gilded top lines) · tension word #8FA8FF (rim_cool, ≥ 7:1 on the ground) */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.kick{position:absolute;left:74px;font-family:'Inter',sans-serif;font-weight:600;font-size:30px;line-height:1;color:#B9AE9A;white-space:nowrap}
+.kick{position:absolute;right:72px;top:132px;font-family:'Inter',sans-serif;font-weight:600;font-size:30px;line-height:1;color:#B9AE9A;white-space:nowrap;text-align:right}
 .kick b{color:#E0C068;font-weight:600}
-.h{position:absolute;left:72px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:#F3EAD8}
-.gild{background:linear-gradient(180deg,#FFF1C2 0%,#F2D27A 55%,#D4A12E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+.blk{position:absolute;right:72px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-align:right}
+.h{display:block;line-height:1;white-space:nowrap;color:#F3EAD8}
+.gild{background:linear-gradient(180deg,#FFF1C2 0%,#F2D27A 55%,#D4A12E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:6px}
 .bill{color:#8FA8FF}
-#claim{position:absolute;left:0;top:0;width:1080px;height:1350px;font-family:'Big Shoulders Display',sans-serif;font-weight:800}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/art.png" alt="">
   <div class="kick" id="k" data-t="copy" data-cite="G1: spot gold +1.6% on Fri 27 Nov — news/inbox/gold-rebound/article.md (para 1) + article-et.md (09:01:51 IST); studio/carousels/gold-rebound/notes.md">27 November · <b>Gold</b></div>
-  <div id="claim" data-t="headline" data-hero>
-    <div class="h" id="l1"><span class="gild">Gold’s holiday</span></div>
-    <div class="h" id="l2"><span class="gild">bounce</span></div>
-    <div class="h" id="l3">comes with a</div>
-    <div class="h" id="l4">Fed <span class="bill">bill.</span></div>
+  <div class="blk" id="top" data-t="headline" data-hero>
+    <span class="h gild" id="l1">Gold’s</span><span class="h gild" id="l2">holiday</span><span class="h gild" id="l3">bounce</span>
+  </div>
+  <div class="blk" id="bot" data-t="headline">
+    <span class="h" id="l4">comes with a</span><span class="h" id="l5">Fed <span class="bill">bill.</span></span>
   </div>
 </div>
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l1', 740);
-  for (const s of ['#l2', '#l4']) document.querySelector(s).style.fontSize = px + 'px';
-  document.querySelector('#l3').style.fontSize = Math.round(px * 0.56) + 'px';
-  // cap heights off a canvas (the kit's shorthand carries font-stretch '100%', which canvas rejects)
-  const cv = document.createElement('canvas').getContext('2d');
-  const capOf = q => { cv.font = `800 ${q}px 'Big Shoulders Display'`; return cv.measureText('H').actualBoundingBoxAscent; };
-  const topFor = (sel, y) => { const e = document.querySelector(sel), q = parseFloat(e.style.fontSize || getComputedStyle(e).fontSize);
-    cv.font = `800 ${q}px 'Big Shoulders Display'`; const m = cv.measureText('H');
-    const half = (q - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
-    e.style.top = (y - (half + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent)) + 'px'; };
-  PK.capTop = (sel, y) => topFor(sel, y); PK.capHeight = sel => capOf(parseFloat(document.querySelector(sel).style.fontSize));
-  const cap = capOf(px), p3 = Math.round(px * 0.56);
-  // line boxes (line-height 1): kicker → claim ≥ 28 px, line step = the font size (no box overlaps), bottom pair 32 px apart
-  const k = document.getElementById('k'); k.style.top = '132px';
-  const t1 = 132 + 30 + 30, t2 = t1 + px;
-  const t4 = 1256 - px, t3 = t4 - 32 - p3;
-  const set = (sel, t) => document.querySelector(sel).style.top = t + 'px';
-  set('#l1', t1); set('#l2', t2); set('#l3', t3); set('#l4', t4);
-  const y1 = t1 + 8;
-  // the headline box hugs the four lines (top bar and footer stay clear)
-  const c = document.getElementById('claim');
-  const wMax = Math.max(...['#l1', '#l2', '#l3', '#l4'].map(s => document.querySelector(s).getBoundingClientRect().right));
-  c.style.top = (y1 - 8) + 'px'; c.style.height = (1258 - y1) + 'px'; c.style.left = '72px'; c.style.width = (wMax - 72) + 'px';
-  for (const s of ['#l1', '#l2', '#l3', '#l4']) document.querySelector(s).style.left = '0px';
-  for (const s of ['#l1', '#l2', '#l3', '#l4']) { const e = document.querySelector(s); e.style.top = (parseFloat(e.style.top) - (y1 - 8)) + 'px'; }
-  c.style.fontSize = px + 'px';
-  window.__t = {px, cap};
+  // top block: three gilded lines in the dark beside the raised face; line step = the font size (line-height 1)
+  const px = PK.fitWidth('#l2', 268);
+  for (const s of ['#l1', '#l3']) document.querySelector(s).style.fontSize = px + 'px';
+  const top = document.getElementById('top'); top.style.fontSize = px + 'px'; top.style.top = (132 + 30 + 30) + 'px';
+  // bottom block: the claim's biggest line ("Fed bill.") on the darkened ground, bottom-right; 32 px between its two lines
+  const big = Math.max(132, Math.round(px * 1.25));
+  const l5 = document.getElementById('l5'), l4 = document.getElementById('l4');
+  l5.style.fontSize = big + 'px'; l4.style.fontSize = Math.round(big * 0.56) + 'px'; l4.style.marginBottom = '32px';
+  const bot = document.getElementById('bot'); bot.style.fontSize = big + 'px';
+  bot.style.top = (1256 - bot.offsetHeight) + 'px';
+  window.__t = {px, big};
 };
 </script>
 </body></html>
