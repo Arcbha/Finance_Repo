@@ -96,6 +96,10 @@ built in code for this story (scenes, props, hands, maps, objects, the illustrat
 a licensed photo of a real person is raw material for the likeness only, redrawn in the cover's style. Record `coverTest.build: "code"` and
 list in notes.md what is drawn vs what photo (if any) feeds the likeness.
 
+## 7c. Faces drawn in code (editor 2026-11-27, FIRM)
+Editor 2026-11-27, on the Trump tariff art: "if you are using code to manually draw and do artwork like the effect and hands etc., which was good, you can also draw the face and all through it, since we are going to do a high-fi page and such pages require their own customisation when needed and not bonded by generic images."
+**Faces may be drawn in code too.** The house creatives may draw a person's face, head, hands and body entirely in code (SVG paths, canvas, shaders, three.js, numpy layers), in the post's own illustration style — the same craft as the hands and effects. A photo is optional: at most a reference for proportions and pose, never required and never pasted in. What stays: it reads as artwork (illustrated, stylised — never a photoreal fake that could pass as a photograph, never an AI-generated image), and it never shows a real person saying or doing something they did not as if it were real. Record `coverTest.face: "code"` when the face is drawn, `"photo-ref"` when a photo fed it. Applies to covers, slide-3 signature art and every poster.
+
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
 but make things basis the news that follows." Refined the same day, on the green-bull cover (`market-rally-nov25`): "not necessary all

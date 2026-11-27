@@ -155,7 +155,7 @@ class, weight, width, tracking, size, line breaks, opacity, what overlaps it), U
 shadows) and their positions. Build a side-by-side (reference | ours) and fix every visible difference before
 delivering. What stays ours: the words, the data (two sources, as always), the subject, and our brand; never carry
 over the reference's brand name, logo, copy text or its person/character. Prefer a real photo of a real
-person (any source on the web, URL in notes) over an AI-generated likeness.
+person (any source on the web, URL in notes) or a face drawn in code (COVER-PLAYBOOK §7c) over an AI-generated likeness.
 
 ## Studio pipeline (golden "Launch Language") — separate from the Remotion flow above
 
@@ -170,6 +170,7 @@ The studio is a second production line that runs alongside the Remotion flow: an
   `python3 engine/compare.py <mp4> <reference.mp4>` · `python3 engine/rhythm.py all <card id>` (reference beats + word timing; `npm run studio:media-setup` once).
 - Engine libraries (opt-in per reel, `shotlist.libs`): **three** (3D + bloom/depth of field/grain), **gsap** (SplitText, MorphSVG, DrawSVG, MotionPath — paused timelines only), **lottie**; plus springs, seeded random and particles — `engine/MOTION-KIT.md` § Libraries. Skills: `.claude/skills/motion-design` (motion vocabulary), `.claude/skills/anatomy` (machine figures for set pieces), Remotion's official skills via `npm run skills:remotion` (each has a STUDIO.md where it adapts).
 - Shot types and objects: `engine/shots.json` (the only source of truth; unknown types are rejected).
+- **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" inside the slide's text in a contrasting accent + an arrow toward Instagram's Follow button (top left); **and the post still ends on the solo follow slide** (receipt second-last, follow last — editor 2026-11-27: "make one rule so it doesn't get missed"). Both follow calls must be readable on the rendered slides: gate "Follow visible" reads them with OCR. Spec engine/CAROUSEL.md § Slide 3; gates "Follow on slide 3", "Follow accent", "Follow slide", "Follow visible".
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it. The visuals provided are inspiration for the treatment, never the idea. Spec `studio/COVER-PLAYBOOK.md` §8; poster-artist + /carousel; gates "Cover drives the story" / "Cover story".
