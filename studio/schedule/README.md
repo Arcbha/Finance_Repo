@@ -159,7 +159,7 @@ market days. The agenda, the never-a-repeat rule, the 8-slide format and the acc
 
 GitHub drops most scheduled-workflow events (27 Nov: `schedule.yml` ran twice in ~20 expected slots; the 15:20 post-market
 timer and the 10:30/11:30 deep-dive timers never fired). So every GitHub-kind run has a second clock: the claude.ai
-scheduled tasks **RM kick** (07:02, 15:22 and 10:32/11:32/18:32/19:32 IST, Mon–Fri; ids in `scheduler.json`, re-created 2026-11-27 — E-059) run `engine/kick.sh`, which does what
+scheduled tasks **RM kick** (07:02, 15:22 and 10:32/11:32/18:32/19:32 IST, Mon–Fri) fire "kick" into the **RM clock** session (it has the repo and push access; a fresh scheduled session has neither) — ids in `scheduler.json`, re-created 2026-11-27, E-059 run `engine/kick.sh`, which does what
 `schedule.yml` does — `schedule.py ingest` + `github-queue` — and pushes the queue as a `schedule: kick` commit on a
 claude/ branch; the automerge Action merges it into main and starts build-now. Both clocks are idempotent
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
