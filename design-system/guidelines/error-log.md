@@ -748,3 +748,12 @@ mixed Anton, Inter, Instrument Serif and Mukta. Editor: "a cheap copy", "do font
 **Rule:** never squeeze type; use a true condensed cut (Archivo at font-stretch 62 %, wght 800–900, has ₹; League Gothic, Antonio and
 Sofia Sans Extra Condensed added to the roster for gothic poster work). Two families (headline + Satoshi) plus the Devanagari pairing.
 Check: engine/poster.py "Type style" (measures each text's families and any ancestor scaleX ≠ scaleY).
+
+## E-053 · 2026-11-27 · The last slide lost its "Follow Rupee Mechanics"
+**Symptom:** trump-tariff-exporters ended on the receipt; editor: "last slide is not of follow rupee mechanics one, why that. Make one
+rule around it so it doesn't get missed."
+**Cause:** the 2026-11-27 slide-3 rule was written as a *move* (follow to slide 3, receipt last) instead of an *addition*; and the
+follow gates only read carousel.json, never the rendered pixels.
+**Rule:** the follow call appears twice in every carousel — slide 3 (`signature-follow`, art + arrow) and the solo follow slide last,
+receipt second-last. A rule change is never allowed to drop an existing editor rule unless the editor says so.
+Check: engine/carousel.py "Follow slide" + "Closes on the follow slide" + **"Follow visible"** (OCR of the rendered slide 3 and last slide).

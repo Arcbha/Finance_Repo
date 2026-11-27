@@ -7,7 +7,7 @@ automatically be removed", plus a Delete button in the app).
     python3 engine/previews.py delete <slug>…    drop these posts from Studio (index entry + preview files)
 
 A "version" is the same post under a variant suffix: <slug>-a … -h, -v2, -alt, -open, -open-hook, -hook3, -mix, -subtitle,
--camera, -broll. A carousel's cover poster (<slug>-cover) goes as soon as its carousel <slug> is in the index. Only the
+-camera, -broll. A carousel's cover and slide posters (<slug>-cover, <slug>-s3 …) go as soon as their carousel <slug> is in the index. Only the
 small preview copies under studio/previews/ are removed; the reel / carousel / poster folders and their renders stay, so
 re-running the preview step brings a post back. engine/preview.py, carousel.py and poster.py call prune() after every
 write; RM Inbox's Delete button edits index.json and removes the same files directly.
@@ -56,7 +56,9 @@ def prune_index(idx):
         keep, seen = [], set()
         for e in lst:
             fam = family(e["slug"])
-            cover_of = e["slug"][:-6] if e["slug"].endswith("-cover") else None
+            import re as _re
+            m = _re.match(r"(.+)-(?:cover|s\d+)$", e["slug"])
+            cover_of = m.group(1) if m else None          # a carousel's cover / slide poster (<slug>-cover, <slug>-s3)
             if fam in seen or (key == "carousels" and cover_of in slugs):
                 dropped.append(e)
                 continue

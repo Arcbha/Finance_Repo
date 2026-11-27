@@ -802,9 +802,11 @@ def cover_story_problems(ct):
 FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}
 
 
-# the follow slide moves to slide 3 (editor 2026-11-27, studio/follow/README.md "Slide 3"): every post made after this rule
-# carries TWO signature artworks — the cover, and slide 3 = its regular story text over a signature background art plus
-# "Follow Rupee Mechanics" with an arrow toward Instagram's Follow button. The post then closes CTA second-last, receipt last.
+# the follow call on slide 3 (editor 2026-11-27, studio/follow/README.md "Slide 3"): every post made after this rule carries TWO
+# signature artworks — the cover, and slide 3 = its regular story text over a signature background art plus "Follow Rupee
+# Mechanics" with an arrow toward Instagram's Follow button — AND still ends on the solo follow slide (editor 2026-11-27, on
+# trump-tariff-exporters: "last slide is not of follow rupee mechanics one … make one rule so it doesn't get missed"):
+# receipt second-last, solo follow last. Both follow calls are also read off the rendered pictures (gate "Follow visible").
 FOLLOW3_GRANDFATHERED = FOLLOW_GRANDFATHERED | {"market-rally-nov25", "market-top5-nov26", "news-20261126-1717"}
 FOLLOW_ARROWS = ("up-left", "up", "up-right")          # Instagram shows "Follow" beside the page name above the post (top left)
 TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its text readable over the art
@@ -813,7 +815,7 @@ TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its t
 def follow3_problems(slug, slides):
     import follow as F
     if len(slides) < 5:
-        return [f"{len(slides)} slides: the follow slide sits on slide 3 and the post still needs a CTA (second-last) and the receipt (last) — ≥ 5 slides"]
+        return [f"{len(slides)} slides: follow on slide 3, the receipt second-last and the solo follow slide last need ≥ 5 slides"]
     s3, probs = slides[2], []
     if s3.get("slot") != "signature-follow":
         probs.append(f"slide 3 is `{s3.get('slot')}`, not `signature-follow` (the second signature art + the follow call)")
@@ -834,9 +836,31 @@ def follow3_problems(slug, slides):
         probs.append("slide 3 has no `art` (the signature background: what it shows and how it complements the slide's text)")
     if s3.get("receipt") or s3.get("type") == "meme" or s3.get("wild"):
         probs.append("slide 3 doubles as the receipt / a meme / the wild slide")
-    ends = [str(i) for i, x in enumerate(slides, 1) if x.get("type") == "end" and i != 3]
-    if ends:
-        probs.append(f"a separate follow/end slide on {', '.join(ends)}: the follow call lives on slide 3 now")
+    return probs
+
+
+def follow_visible(d, slides, idxs):
+    """read "Follow Rupee Mechanics" off the rendered slides (OCR) — the spec saying so is not enough (editor 2026-11-27)"""
+    try:
+        import pytesseract
+        pytesseract.get_tesseract_version()
+    except Exception:
+        return ["OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract (a gate that can't be verified fails)"]
+    from PIL import Image
+    probs = []
+    for i in idxs:
+        n = f"{i + 1:02d}"
+        png, mp4 = d / "out" / f"{n}.png", d / "out" / f"{n}.mp4"
+        src = png if png.exists() else None
+        if not src and mp4.exists():
+            src = Path("/tmp") / f"rm-ocr-{d.name}-{n}.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.5", "-i", str(mp4), "-frames:v", "1", str(src)], check=False)
+        if not src or not src.exists():
+            probs.append(f"slide {i + 1}: no render to read"); continue
+        im = Image.open(src).convert("L")
+        txt = " ".join(" ".join(pytesseract.image_to_string(x) for x in (im, im.point(lambda v: 255 - v))).split())
+        if not re.search(r"follow\W*rupee\W*mechanics", txt, re.I):
+            probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" not visible on the render")
     return probs
 
 
@@ -885,8 +909,9 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
     if slug in FOLLOW3_GRANDFATHERED:
         check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
-    else:                                            # editor 2026-11-27: follow on slide 3; the post closes on the receipt
-        check("Closes on the receipt", bool(slides[-1].get("receipt")), "receipt" if slides[-1].get("receipt") else slides[-1]["type"], "the last slide is the receipt (`receipt: true`)")
+    else:                                            # editor 2026-11-27: follow on slide 3 AND the solo follow slide last
+        check("Closes on the follow slide", slides[-1]["type"] == "end" and bool(slides[-1].get("follow")), slides[-1]["type"] + (" + follow" if slides[-1].get("follow") else ""),
+              "the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
     over, heavy, multi, low, outside, counts = [], [], [], [], [], []
@@ -1210,12 +1235,8 @@ def audit(slug, d, spec, slides, theme, meas):
     if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
     ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
     follow3 = slug not in FOLLOW3_GRANDFATHERED
-    follow_rule = slug not in FOLLOW_GRANDFATHERED and not follow3
-    if follow3 and len(slides) >= 5:
-        # editor 2026-11-27: follow on slide 3, then the classic close — CTA second-last, receipt last
-        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
-        if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
-    elif follow_rule and len(slides) >= 4:
+    follow_rule = slug not in FOLLOW_GRANDFATHERED              # the solo follow slide last: every post since 2026-11-25
+    if follow_rule and len(slides) >= 4:
         # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
         if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
     elif len(slides) >= 4 and slides[-1]["type"] == "end":
@@ -1225,6 +1246,10 @@ def audit(slug, d, spec, slides, theme, meas):
         if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
     elif len(slides) >= 4:
         fw.append("no end card yet (CTA + receipt unchecked)")
+    if follow_rule or follow3:
+        fv = follow_visible(d, slides, ([2] if follow3 else []) + [len(slides) - 1])
+        check("Follow visible", not fv, "; ".join(fv) or ("read on slides 3 and " if follow3 else "read on slide ") + str(len(slides)),
+              "\"Follow Rupee Mechanics\" readable on the rendered follow slides (OCR), not only in carousel.json")
     if follow3:
         fp = follow3_problems(slug, slides)
         check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",
@@ -1233,7 +1258,7 @@ def audit(slug, d, spec, slides, theme, meas):
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
               "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
-    check("Carousel framework", not fw, "; ".join(fw) or "cover opens the loop · slide 2 densest · CTA second-last · receipt last",
+    check("Carousel framework", not fw, "; ".join(fw) or ("cover opens the loop · slide 2 densest · receipt second-last · solo follow last" if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]
