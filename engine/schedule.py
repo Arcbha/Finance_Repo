@@ -9,6 +9,11 @@ ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
     python3 engine/schedule.py art list [--all]
     python3 engine/schedule.py art pick <date> [--slot premarket|postmarket]   → JSON: unused artwork meant for that run
                                      (dated that day, or "next" for that slot — the next run takes it)
+    python3 engine/schedule.py art auto <date> --slot premarket|postmarket   → the artwork a scheduled pre/post run takes
+                                     (editor 2026-11-27): the one the editor chose (art pick) or else the OLDEST UNUSED picture in
+                                     RM Inbox → Artwork (bookmarks/ with screenshots); when every picture is used, the least
+                                     recently used one again. Writes studio/artwork/status.json (unused count, exhausted) for the
+                                     app's "save more artwork" prompt. Only the picked picture is copied; nothing else is read.
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
                                      poster-artist read editor art) and marks it used by <slug>
 
@@ -130,6 +135,50 @@ def art_pick(date, slot):
         if (dated and a.get("slot") in (slot, "any")) or nxt:
             out.append(a | {"path": f"studio/artwork/{a['id']}/{a['file']}"})
     return out
+
+
+BM = ROOT / "bookmarks"
+
+
+def art_auto(date, slot):
+    picks = art_pick(date, slot)
+    bms = []
+    for p in sorted(BM.glob("*/bookmark.json")) if BM.exists() else []:
+        try:
+            b = rj(p)
+        except Exception:
+            continue
+        imgs = [i for i in b.get("images", []) if (p.parent / i).is_file()]
+        if imgs:
+            bms.append(b | {"_img": p.parent / imgs[0]})
+    bms.sort(key=lambda b: b.get("added", b["id"]))
+    arts = art_all()
+    used_at = {}
+    for a in arts:
+        if a.get("bookmark") and a.get("status") == "used":
+            used_at[a["bookmark"]] = max(used_at.get(a["bookmark"], ""), a.get("used_at", ""))
+    unused = [b for b in bms if b["id"] not in used_at]
+    reused = False
+    if not picks and bms:
+        if unused:
+            b = unused[0]
+        else:
+            b = min(bms, key=lambda x: used_at.get(x["id"], "")); reused = True
+        aid = f"bm-{b['id']}-{slot}-{date}"[:90]
+        d = ART / aid
+        d.mkdir(parents=True, exist_ok=True)
+        f = f"art{b['_img'].suffix.lower()}"
+        shutil.copyfile(b["_img"], d / f)
+        meta = {"id": aid, "file": f, "title": (b.get("note") or b["id"])[:60], "note": b.get("note", ""), "use_on": date, "slot": slot,
+                "for": "cover", "status": "saved", "by": "auto", "bookmark": b["id"], "auto": True, "reused": reused, "added": stamp()}
+        wj(d / "art.json", meta)
+        picks = [meta | {"path": f"studio/artwork/{aid}/{f}"}]
+        if not reused:
+            unused = unused[1:]
+    status = {"pictures": len(bms), "unused": len(unused), "exhausted": not unused, "reused_last": reused, "updated": stamp(),
+              "about": "RM Inbox → Artwork: pictures not yet used in a post. 0 → the app asks for more artwork; runs re-use the oldest-used."}
+    wj(ART / "status.json", status)
+    return picks
 
 
 def art_use(aid, slug):
@@ -269,6 +318,8 @@ def main():
                 if a.all or x["status"] == "saved":
                     print(f"{x['status']:6} {x['id']} · use on {x.get('use_on') or '—'} ({x.get('slot')}) · for {x.get('for')} · {x.get('note') or x.get('title')}"
                           + (f" · used by {x['used_by']}" if x.get("used_by") else ""))
+        elif sub == "auto":
+            print(json.dumps(art_auto(A[1], a.slot or "premarket"), indent=2, ensure_ascii=False))
         elif sub == "pick":
             print(json.dumps(art_pick(A[1], a.slot or "premarket"), indent=2, ensure_ascii=False))
         elif sub == "use":

@@ -4,6 +4,22 @@ argument-hint: "[YYYY-MM-DD] [notes]"
 ---
 Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.
 
+## Format (editor 2026-11-27) — 9 slides, every pre-market post
+Editor: "a mix of macro-economic updates that are going to come today in India or the US market (which may impact India), geopolitical things working out, and then some specific stock events." Sources: ET and Mint (their RSS, `engine/morning.py`) for the news; every figure confirmed on a second source (NSE/BSE, RBI, SEBI, company filings, or the other outlet). No buy/sell calls, no targets (SEBI).
+
+| # | slot | job | what goes on it |
+|---|---|---|---|
+| 1 | `signature` | cover: the ONE theme of the morning | the biggest thing that sets today's tone, as a claim + tension word (COVER-PLAYBOOK) |
+| 2 | `data` | the set-up in numbers (lock-in) | GIFT Nifty vs last close, US close (Dow/Nasdaq), Brent, rupee, yesterday's FII/DII net — one frame |
+| 3 | `signature-follow` | global & US events today that reach India | US data due tonight (CPI/jobs/Fed speakers, IST times), big US earnings, the Fed/dollar/yields link + **Follow Rupee Mechanics** in the accent |
+| 4 | `proof` | India macro today | data releases (CPI, IIP, GDP, trade), RBI/SEBI/government actions, IPOs opening or listing — each with its time (IST) |
+| 5 | `wild` | geopolitics working out | war/ceasefire, tariffs and trade deals, oil supply, China — and the one line on how it reaches Indian stocks |
+| 6 | `explainer` | stocks in focus (4–6) | results, orders, deals, block deals, regulatory news — one plain sentence each, company names, no tips |
+| 7 | `explainer` | what to watch through the day | the 3–4 moments with IST times (results after market, US data at 7 pm, a court/RBI decision) |
+| 8 | `data` + `receipt` | the morning in one savable frame | the calendar + the 4–5 numbers, a soft "save this" line |
+| 9 | `end` + `follow` | the solo follow slide | one follow line from lines.json, no figures |
+
+
 0. **Job:** `python3 engine/jobs.py start premarket-<date> "/premarket <date>" --pipeline carousel --next "gather"`. A market holiday (`studio/schedule/market-holidays.json`, or NSE's holiday page says so) → `jobs.py done`, one line, stop.
 1. **Gather:** `python3 engine/morning.py gather --date <date>` → `news/morning/<date>/candidates.md`. Feed errors are fine if ≥ 3 feeds answered; otherwise say which and stop.
 2. **Pick 4–5 (storyteller agent):** "Pre-market picks for <date> from news/morning/<date>/candidates.json — no script yet." Rules for the pick:
@@ -11,7 +27,9 @@ Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the 
    - Each pick: one line what happened, one line why it matters at the open (the stock/sector/index it touches), two sources (read with `python3 engine/article.py <url> --slug premarket-<date>` for the first, the second outlet's link from the cluster or a fresh search; Google News links are redirects — find the outlet's own page). Prices from NSE + Yahoo as always. No buy/sell calls (SEBI).
    - Writes `news/inbox/premarket-<date>/meta.json` (`"kind": "carousel"`, story = "Pre-market, <date>: …", the picks, `leads`) and `article.md` (the picks with figures and sources). Never names an outlet on screen (T36).
    - Checkpoint: `jobs.py stage premarket-<date> picks --next "artwork + carousel"`.
-3. **Artwork saved for today:** `python3 engine/schedule.py art pick <date> --slot premarket`. For each: `python3 engine/schedule.py art use <id> premarket-<date>` (→ `studio/editor-assets/premarket-<date>/`). `for: cover` → the poster-artist builds the cover from it (editor-supplied art, its note is the brief); `wild` → the WILD slide; `slide`/`any` → the director places it where it fits. None → the normal cover/wild flow.
-4. **Carousel:** run `/carousel premarket-<date>` (`.claude/commands/carousel.md`) end to end — colorist, slot plan, cover, slides, render, audit, RM Inbox preview — with one slide per pick plus the usual cover, CTA, follow and receipt slides. Keep the run tight: it should be ready before 9:00 IST.
+2b. **Desk editor — picks (content quality, editor 2026-11-27):** run the **desk-editor** agent "picks premarket-<date>"; apply its ≤ 3 changes (the storyteller re-picks), max 2 loops.
+3. **Artwork (editor 2026-11-27: every run takes an artwork):** `python3 engine/schedule.py art auto <date> --slot premarket` — the editor's chosen cover art, else the oldest unused picture in RM Inbox → Artwork, else (all used) the least recently used one again. For each: `python3 engine/schedule.py art use <id> premarket-<date>` (→ `studio/editor-assets/premarket-<date>/`). `for: cover` → the poster-artist builds the cover from it (editor-supplied art, its note is the brief); `wild` → the WILD slide; `slide`/`any` → the director places it where it fits. None → the normal cover/wild flow.
+4. **Carousel:** run `/carousel premarket-<date>` (`.claude/commands/carousel.md`) end to end — colorist, slot plan, cover, slides, render, audit, RM Inbox preview — in the **Format** above (9 slides; the picks fill slides 3–7). Keep the run tight: it should be ready before 9:00 IST.
+4b. **Desk editor — final:** **desk-editor** "final premarket-<date>" on the render; apply its fixes (max 2 loops). The post is ready only with the audit PASS **and** the desk-editor PASS.
 5. **Land it:** `python3 engine/jobs.py done premarket-<date>`; interactive session → PR + merge; scheduled run → `python3 engine/jobs.py merge premarket-<date>` (the automerge Action puts it on main so RM Inbox shows it). Push notification (one line): "Pre-market post ready for review: <n> stories — <3-word gist each>". It is never posted to Instagram by itself; the editor shares it from RM Inbox.
 6. Anything that needs the editor (paid voice, an unclear pick, colour without color.json) → `jobs.py block premarket-<date> "<question>"`, notify, stop.

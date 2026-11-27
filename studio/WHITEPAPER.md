@@ -1,0 +1,272 @@
+# Rupee Mechanics — the studio rulebook
+_Generated from the repo by engine/whitepaper.py · 2026-11-27 02:41 UTC · never edited by hand._
+
+Rupee Mechanics makes capital-market posts for Indian retail investors: carousels (pre-market, post-market, news), posters and reels. Claude Code runs a team of specialised agents; every post passes machine audits and the agents' judgement before it reaches Studio. Nothing is ever posted by itself — the editor posts from RM Inbox.
+
+## 1. Principles
+- **The library expands the horizon; it never limits creativity.** References teach taste; agents make something of their own (replicate mode only when the editor asks).
+- **Colour is the colorist's — iron gate.** Nobody else chooses a colour; `engine/color_gate.py` blocks any colour it never approved.
+- **Two sources for every figure**, the news source never named on screen, no buy/sell calls (SEBI).
+- **Every editor rule is a check.** A rule that can be missed gets an audit gate and an error-log entry.
+
+## 2. The agents (15)
+| agent | model | job |
+|---|---|---|
+| **broll-artist** |  | Chooses and prepares the B-roll of a cinematic reel or trailer — per sentence, a literal pick (the story's own people, products, places, proof) and a metaphorical, larger-than-life pick (nebula, deep field, launches, industry, Earth at night…) that carries the line's idea at a bigger scale and expan… |
+| **builder** | haiku | Builds a studio reel from its plan — fetches fresh assets (contact sheet), compiles, renders checking stills then the final preview MP4, runs the style audit, and applies the critic's fixes to the shot list. |
+| **colorist** | sonnet | Owns COLOUR and GRADE — chooses each reel's palette and grade before the director builds, judges the render's colour, and learns colour taste from the references the editor shares. |
+| **critic** | sonnet | Judges a rendered studio reel against the house style — reads the style audit, compares the per-shot sheet against golden (and one exemplar), and sends back at most 5 concrete shot-list fixes. |
+| **desk-editor** | sonnet | Owns CONTENT QUALITY of news posts (pre-market, post-market and every news carousel) — the editor-in-chief's desk. |
+| **director** | opus | Turns the storyteller's script into a studio reel's visuals. |
+| **explainer-director** | opus | Section 2 (EXPLAINER, the turn at 2.5–4.5 s → ~10–12 s) of a studio reel — designs THE TURN out of the hook and the explainer's first frames in a second design language that is different (≥ 2 axes) yet related (≥ 1 visible thread) to the hook (T47), carrying the facts (price vs reference, result, ne… |
+| **hook-director** | opus | Section 1 (HOOK, 0 → the turn, ~3 s) of a studio reel — chooses the hook's design language, writes 3 concepts, builds the strongest as a reel-local shot that stops a muted thumb (company by 0.5 s, the stake word's one impact, the figure whole), declares opener {design_language, company, texts, moves… |
+| **learner** | sonnet | Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicted = demoted, ≤150 lines) and promotes published reels to exemplars. |
+| **pacer** | sonnet | Owns the reel's PACING — rhythm of hits, beat lengths, energy arc, stop-start stillness and (after the voice) whether visual hits land on the words. |
+| **poster-artist** |  | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
+| **setpiece-director** | opus | Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes the industry's own object or process (price as a flight path, a launch GO/NO-GO board, a seismograph), explaining the business mechanism the… |
+| **storyteller** | opus | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagram Reel / TikTok — by the house skill .claude/skills/reel-script/SKILL.md and its six storytelling laws. |
+| **studier** | sonnet | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
+| **transitioner** | sonnet | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
+
+## 3. Commands (21)
+| command | what it does |
+|---|---|
+| `/audio` | After the visual green-light — write the SFX cue sheet, generate SFX, mix master.wav |
+| `/audit` | Audit before publish — machine gates + vision check. |
+| `/build` | Builder writes/updates Reel.tsx from the storyboard and checks stills |
+| `/carousel` | Studio carousel — a 4:5 Instagram carousel (still slides + optional video slides cut from a reel) from news/inbox/<slug> or an existing studio reel's facts. |
+| `/color` | Colour — run the colorist on any reel, carousel or page folder (choose · approve · check). |
+| `/consolidate` | Studio weekly — learner re-reads the journal, merges PLAYBOOK rules, recalibrates audit targets from exemplars, ranks engine requests |
+| `/critique` | Studio — run the style audit + critic, pacer and transitioner on a rendered reel, apply fixes (max 2 loops total) |
+| `/handoff` | End-of-session handoff — rewrite studio/STATE.md so the next chat starts with full context, then save and merge |
+| `/new-reel` | Start a new reel — scaffold the folder and show rotation history |
+| `/poster` | Studio poster — a 4:5 poster-art post (or a carousel cover) by the poster-artist: taste from references, one new move per poster, two-source data, rendered + audited, preview in RM Inbox. |
+| `/postmarket` | Post-market post — gathers ET, Mint and Google News since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). |
+| `/premarket` | Pre-market post — gathers ET, Mint and Google News since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). |
+| `/rate` | Studio — rate a reel; the learner writes the journal, updates PLAYBOOK evidence and promotes published reels to exemplars |
+| `/reel` | Studio reel — news/inbox/<slug> → script (automatic checks, no approval stop) → visual preview on free estimated timings → audit + critic. |
+| `/render` | Render the final MP4 and build the QA pack |
+| `/resume` | Resume unfinished studio work after a usage limit, a reclaimed container or a restart — finds the open job in studio/jobs (on any branch), merges its work and continues at its stage. |
+| `/run-due` | Run every scheduled post whose time has come (studio/schedule) — the RM scheduler scheduled task calls this at 07:45, 12:45, 17:45 and 21:45 IST; also safe to run by hand. |
+| `/script` | Director writes the script, prices.json, reel.json and sources assets for a reel |
+| `/storyboard` | Director writes storyboard.md from the measured timings |
+| `/study` | Studio — study new references once (reels, images, carousels in references/inbox not yet studied) |
+| `/vo` | Generate the ONE continuous VO take + timings + captions (spends ElevenLabs credits) |
+
+## 4. House rules
+
+### Reply protocol
+- Crisp. One line per point. No preamble, no recap, no explaining the workflow back.
+
+### Script rules
+- **Golden rulebook: `studio/SCRIPT-RULEBOOK.md`** (editor 2026-11-17): every script follows its structure (hook · lock-in · body 1 · rehook · body 2 · [rehook · body 3] · closing · CTA) and carries its `## Structure` map; `engine/script_check.py` gates it.
+- `[beat]` markers: hook → context → **price** (mandatory for a listed company) → sowhat → end.
+- Rhythm, not fragments: mix short punches, medium fact lines and one long builder (studio T20).
+- `<break time="Xs" />` between clauses: 0.15–0.25 before a number · 0.3–0.45 between clauses · 0.6–0.8 between beats · 1.0–1.2 only before the single biggest number.
+- Caption emphasis in the script: `*accent*`, `*^gain*`, `*_loss*` — one per clause.
+- Emphasise a spoken word by CAPITALS, not punctuation.
+- Pronunciation alias: `{₹3,600 Cr|3,600 crore rupees}` — captions show the left, the voice says the right.
+
+### Data rules (price-action-beat.md is the full spec)
+- Every price/date: read off **NSE India** AND **Yahoo Finance** (`.NS`), both recorded in `prices.json.checks` with `nse` and `yahoo` values; they must agree within 0.1% or the number doesn't ship.
+- `prices.json` holds the plotted closes; `<PriceLine>` **computes** the % from them — never type a % by hand.
+- Window endpoints (first date + `splitDate`) must be in `checks`.
+- Other on-screen figures (deal size, headcount): two sources each, in notes.md.
+- You fetch the data yourself (webfetch). If a source is unreachable, say which, and ask the user to paste the two closes.
+
+### Visual rules
+- **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
+- **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.).
+- **Every frame in motion at every moment** except a ≤1.5s read-breather at its tail; ambient (drift, grain, ticker) never stops.
+- **Text colour = tier** (`tier="hero|primary|secondary|tertiary|pos|neg|accent"`), never a hex.
+- **Ticker**: `<TickerTape>` with symbols relevant to *this* story; `y` must differ from the last two reels; 45–110 px/s.
+- **Assets**: ≥2 real assets (person photo, company mark, counterparty mark, product, filing header).
+- **Captions**: `<CaptionTrack cues={captions} accentColor={cfg.accent} …/>` mounted from the first build.
+- **End card**: `<EndCard>` in the `end` beat.
+- Safe zone: content inside `<Safe>` (top 250 · bottom 420 · left 70 · right 193).
+
+### Colour — the colorist's, iron gate (editor, 2026-11-24)
+- Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
+- OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
+- Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
+
+### Stories by link · work that survives usage limits (editor, 2026-11-25)
+- A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it).
+- Every multi-step run is a job: `python3 engine/jobs.py start|stage|beat|block|done` — `stage` commits + pushes, so a usage limit loses at most one stage.
+
+### Schedule · artwork shelf · pre-market post (editor, 2026-11-25)
+- Artwork saved for a later post (chat, or a bookmark picked in RM Inbox): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|postmarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
+- A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
+- **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run with Claude account failover (`engine/claude_run.sh`, secrets `CLAUDE_TOKEN_A`/`_B`) and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
+- Post-market post (editor 2026-11-26): `/postmarket` at 17:45 IST on market days once switched on (RM Inbox → Pre & Post): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
+- Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox.
+
+### Bookmarks (editor, 2026-11-26)
+- `bookmarks/` is the editor's private shelf (RM Inbox → Bookmarks: paste a link or screenshots).
+
+### When something new goes wrong
+- Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
+
+### References — for learning taste, never for copying (editor, 2026-11-10)
+- **The library expands the horizon; it never limits creativity** (editor, 2026-11-10).
+- Every reference the editor shares — reels, carousels, images, hooks, motion, pacing, transitions, colour, type, sound — is **only for learning**.
+- **Exception — replicate mode (editor, 2026-11-24).** When the editor hands over a reference and asks to *replicate* it ("replicate like", "strongly inspired, don't use own creativity", "picture perfect like this"), the learning-only rule above is suspended for that piece.
+
+### Studio rules (carousels, posters, reels)
+- **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
+- **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
+- **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
+- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" inside the slide's text in a contrasting accent + an arrow toward Instagram's Follow button (top left); **and the post still ends on the solo follow slide** (receipt second-last, follow last — editor 2026-11-27: "make one rule s…
+- **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
+
+## 5. Audit gates — carousel (40)
+Every carousel render runs these; one ✗ = not ready.
+| gate | wants |
+|---|---|
+| Slide count |  |
+| Opens on a cover | cover |
+| Cover headline |  |
+| Words per slide |  |
+| One hero per slide | ≤ 1 hero figure |
+| Text fits its box | no clipped text |
+| Safe area |  |
+| Text contrast | WCAG AA |
+| Every figure cited | cite on every value |
+| One number, one place | a hero figure appears once |
+| Type case | no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md) |
+| Say what happened | headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048) |
+| Type ladder | only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md) |
+| Depth (not flat) | every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md) |
+| Plain English | explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10) |
+| Shareable | every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
+| Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
+| Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
+| Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
+| Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
+| Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |
+| End hold | Instagram loops: the full frame stays readable before the loop |
+| End card clean | no third-party marks |
+| Photo resolution | ≥ 1000 px |
+| Closes on the end card | end |
+| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last |
+| Source never shown | never named or shown (T36) |
+| Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
+| Look rotation | every slide declares `look`; neighbours never share one |
+| Wild slide | ≥ 1 `wild: true` slide in a look no other post used |
+| Palette rotation | every slide declares its palette; none repeats a recent post or reel |
+| Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
+| Poster cover | python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption |
+| Cover drives the story | studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours} |
+| Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
+| Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
+| Follow accent | "Follow Rupee Mechanics" on slide 3 is part of the slide's text, in the post's contrasting accent (colorist's color.json), ≥ 3:1 (editor 2026-11-27) |
+| Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md) |
+| Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
+| Music licence | CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY |
+
+## 6. Audit gates — poster (19)
+| gate | wants |
+|---|---|
+| Size |  |
+| Type style | ≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut) |
+| Fonts | use a family from engine/runtime/fonts/library.css |
+| Text roles | mark every text element data-t="headline|copy|figure|object|credit|chrome" |
+| Text in frame | only display type marked data-bleed may run off the frame |
+| Figures cited | data-cite on the element, or a facts[] entry {text, cite} (two sources, as in notes.md) |
+| Credit | credits ["Photo: <source>"] (any source — licences are held, P12) and a data-t="credit" line (or creditIn: "caption") |
+| Size 4:5 | 1080×1350 portrait 4:5 — every poster, cover and slide the same size (editor 2026-11-27) |
+| One focal point | one data-hero at most |
+| Grid crop | the profile grid crops 34 px a side: keep cover text ≥ 54 px (aim 72) from the left/right edges |
+| Carousel chrome zones |  |
+| Cover budget | studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object) |
+| Cover test | studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest |
+| Taste references | learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path |
+| New move | every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[] |
+| Reference image | replicate mode: referenceImage (the editor's reference, saved in the poster folder) |
+| Side-by-side | python3 engine/poster.py compare <slug> |
+| Rotation | two posters in a row never share the lead recipe AND the ground colour |
+| Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
+
+## 7. Taste & quality rules (PLAYBOOK, 76)
+Learned from the editor's ratings; evidence counts in studio/PLAYBOOK.md.
+- P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
+- P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.
+- P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic.
+- P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high").
+- P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off.
+- P11 Fresh every reel: never reuse the previous reels' signature device or shot order (the audit's Freshness check compares shot sequences); a story's variants must differ from each other as much as from other stories.
+- P4 Assets: logos SVG or ≥800px; photos ≥1200px on the short side.
+- P5 Fresh hero visuals every reel; never reuse a previous reel's hero asset (asset ledger enforces it).
+- P6 Every figure on screen is a `prices:` reference or has two sources in notes.
+- P7 Visuals only for now — no SFX or mix work.
+- P13 New every reel (editor, 2026-10-20: "20 reels must look like one studio, each with its own new thing"): ≥ 1 visual device the studio has never shown — a shot, background, texture, caption style, transition or camera idea — built in the reel's own code, declared in `shotlist.novelty`, recorded in…
+- P14 No stagnation: ≥ 35% of each reel's runtime in shots written for it; ≤ 2 stock cards that ran in 2 of the last 3 reels (HeadlineProof / EndBrand exempt).
+- P15 Model plan (editor, 2026-10-20: "target each area of reel / Visuals / Script / VO / SFX one by one with Opus and then create a system around it by which we can bring other agents to do it at same level and then move to the next target area").
+- P12 Licences: work as if every licence is held (editor, 2026-10-20; extended 2026-11-15 to software: "Dont worry about licenses or burecraric issues about any software").
+- P16 No letter-spacing, no ALL CAPS, anywhere (editor, 2026-11-18: "it's AI slop looking"): type keeps its face's own spacing (letter-spacing 0, never tracked out or squeezed) and sentence case; never uppercase transforms or caps typed into copy.
+- T1 Netflix, not Discovery. The editor rejected all-A-roll cards ("discovery mode"), one-device reels ("ember only stretched the word play") and re-skins ("the same CXMT 3 squares + a 4th").
+- T2 B-roll is a quarter of the reel: 20–28 % for news/price reels; **floor 8 % for explainer reels** where graphics carry a worked example (T35) (`[−1: us-stocks-3-risks-v2: 10 % after a graphics explainer, editor "better"]`; P10's old ≥ 25 % now defers here) (vodafone-idea-q2's 31% / 5 photos read a…
+- T3 Subtitles carry rhythm like 'Subtitle play 1' — a reference, not a template (see T10): serif only for the feeling word; wipe over photos (one line); karaoke for short lines; run for asides.
+- T4 Camera hooks (levels now a ratchet under T11): `captions.camera: phrase` + ≤6 moves.
+- T5 Opus writes its own signature shots (reel-local) — the library is a floor.
+- T6 Captions over photos read white (engine does it); a caption plate never shows empty (wipe bar grows with words).
+- T8 Never explain the visual metaphor — let the visuals talk (bajaj-ireda-jfs-q2, 2026-10-20: "the root / fruit context was nice unique… but saying it again and again explicitly made it look awkward… You dont have to explain the visuals, you have to make the visuals talking").
+- T7 Text never glitches (spacex-earnings 9.9–10.1 s, editor-spotted): figures and money never go through a scramble/typing effect (the telemetry caption showed "13.6%" as "ZF.C%"); a counting number or a running clock never sits inside a motion-blurred span (a punch at 'six' doubled the digits "−13.1…
+- T9 Signature shot returns (vodafone-idea-q2, 2026-10-22: "The TV tower graphics … was cool.
+- T10 Signature subtitle (vodafone-idea-q2, 2026-10-22: "Figure out Subtitle play also a signature shot.
+- T11 Camera grammar v2 (crude-oil-sensex-nifty, 2026-10-22: "each image keeps getting in and out … robotic output").
+- T12 Subtitle cadence (varmora-granito-q2: "gives a nausea") — superseded for new reels by T33 (even lines, 2–3 word reveals).
+- T13 A named sector is followed by its players (same reel: "Airline and Paint Margins … should be followed with stock names of top 2–3 players … and their stock performance").
+- T14 Photos render as checked (same reel: the BSE tower showed sideways — an EXIF rotation tag Chrome obeys and the contact sheet ignored).
+- T15 Stakes, not slides (editor, 2026-10-22: "Netflix not Discovery … not PPT presentations … there has to be stakes for the user … in first 2 seconds … a story or FOMO factor or advice factor … asking a question or making it a thriller").
+- T16 Visual hook (same day, research in HOOKS.md): frame 0 already in motion, the stake readable muted by 0.5 s, one accent at 0.2–0.5 s; a pattern interrupt (new world / photo / scale jump) at 2.5–5 s; a new device every 5–8 s.
+- T17 Netflix, not Discovery — measured (ai-credit-spreads, 2026-10-23: "the beige background is similar to last time … signature shot and signature subtitle were not that enticing … didn't look like Netflix vs Discovery").
+- T18 End card and name tags read on any world (ai-credit-spreads, 2026-10-23: "fix the tagline and name tags").
+- T19 Scripts by the house skill (editor, 2026-10-29: "the script is still off … create your own video script skill … so that we bring further for analysis and keep improving … not make AI slop … only Insta Reels of 30–60 secs and TikTok-level concepts").
+- T20 The six storytelling laws, every financial-news script (editor, 2026-10-29: "every time we do something with financial news we must follow the principles of this video … the game is made on script and not on edit … tight Netflix-type script, else it's boring").
+- T21 Full spoken sentences, a hook that names the subject (editor, 2026-10-29, on polymarket v4: "How does the user get hooked with this line?" [Your cricket bet still goes through.
+- T22 Text cards hold long enough to read (editor, 2026-10-29, on polymarket-india: two quote cards flashed 0.8–1.0 s before the next photo covered them).
+- T23 On-screen word budget (editor, 2026-10-30, alphabet-q3-cash-burn: "Too much text along with subtitles.
+- T24 No scale or method notes on screen (same reel: "Don't have to explain scales" — the QuarterWell footnote "one lamp per quarter · green lamps not to scale · red bars to scale with each other").
+- T25 Visuals and subtitles explain; a label is a heading, not a sentence (same reel; supersedes V12's on-screen glosses).
+- T26 Hook creativity (same reel, on the CashGauge diagram opening at 0:06: "The opening shot is not interesting"; "enhance creativity for hook").
+- T28 Kinetic energy + repeatable assets (same verdict: "kinetic motion … we tend to keep the assets repeatable and some kinetic energy like this motion video would be good").
+- T37 A-roll spine (editor, 2026-11-01: "I want to change the visual style — what we are making is only B-roll; we still lack the A-roll and the right inspiration … learn from this how the structuring should be"; card `references/cards/ig-DfKFK7RJdjl`).
+- T38 Builds, not replaces (same verdict). ONE diagram accumulates across chapters: each spoken step adds a node/object on its word (ref cadence ≈ 1.7 s), older ones dim, nothing is thrown away until the recap; the reel ends by folding the spine into a recap of its chapters (bead runs the rows, ticks…
+- T39 Caption as headline (same verdict). The subtitle sits at a fixed top position as the reel's headline (ref y ≈ 0.15 H), building as spoken in 2–3-word reveals (T33; the ref's word-by-word is not copied), key words boxed: pale fill, 1 px hairline, 4 corner handles, serif-italic for concept words,…
+- T40 Opening poster hook, first ~3 s (editor, 2026-11-03: "I have sent a video to study the design language, colour, font etc.
+- T41 Name the company in the hook (editor, 2026-11-05, on the three cinematic hooks: "You did what I asked but you didn't apply the cinematic brain … no important text coming, just random gibberish … the name of the company should be coming to drive context").
+- T42 Every word has a job (same verdict: "every text that comes on the frames has to have a purpose with the larger news").
+- T43 HOOK LEAGUE (editor, 2026-11-10, nvidia-huang-nasdaq-rebound: "I want that level of visual hook in the beginning … traditional finance channels don't make graphics like this"; rewritten 2026-11-10 as grammar, not moves: "the library expands the horizon, it never limits creativity").
+- T44 Inspiration, not copy (same verdict: "for inspiration and not for copy-pasting … how do we make 5–10–50 similar designs at this league").
+- T45 Hook, then second frames, section by section (same verdict: "work on the opening visual hook and the second frames … Netflix type.
+- T46 A-roll kinetic is not an infographic (editor: "again B-roll animations … where is that [A-roll kinetic]?").
+- T47 THE TURN — hook language, then a different but related explainer language (editor, 2026-11-11, on balrampur v1: "The first 3 second will be visual hook … after 3 second it needs be of different visual but related language, it cannot be same like balrampur chini else we lose people.
+- T48 THREE SECTIONS, THREE DIRECTORS (editor, 2026-11-11: "make sections … as different director has to learn about different sections.
+- T49 Every post/reel is a mix, never one look (editor, 2026-11-17, balrampur carousel: "not every slide will be of the same visual asset since we need to break pattern … a crazy visual style unique in every post"; "repeat boring ppt").
+- T50 Craft floor for type and frame (same week: "placing and text alignment, space alignment is very nooby"; "any text gradient at least 4 step"; "remove the line which shows how many frames, remove count of slides"; "remove meme word").
+- T51 Plain words, named units, no slop ending (same week: "India just banned sugar for fuel is difficult to understand… sugar is banned from ethanol"; "hasn't sold a kilo yet?
+- T27 Asset count (editor, 2026-10-30, on ref x-sol-launch-1m: "see the number of assets introduced, you should have a count of assets also as a check.
+- T29 Type ladder + hand-off (same verdict: "font size play of typography when on signature shots it matches and then text coming up on subtitle … harmony between typography / subtitle and visual assets").
+- T30 Reference motion, measured not guessed (editor, 2026-10-30: "vendor it and wire it in", on the reanimate skill; first measurement: alphabet-q3-cash-burn's BuildOut snaps every 0.40 s vs the Sol reference montage's 0.53 s).
+- T31 Script voice, no AI slop (editor, 2026-10-31, us-stocks-3-risks: "the script English is written the AI way with a lot of slop").
+- T32 Eased motion (same reel: "Meta/Nvidia slides do not follow any easy in-out patterns, very childish edit").
+- T33 Subtitle rhythm (same reel: "sometimes 4 words come together, sometimes one").
+- T34 Kinetic language end-to-end (same reel: "rather than using a portion kinetic we are still making videos the older way").
+- T35 Explain first, then B-roll (same reel: "graphics should be more explanatory, and once explained then do B-roll").
+- T36 Never name or show the news source (editor standing order, 2026-11-01: "Never mention Mint or whatever source I give you.").
+- T52 Narrate a great event in full spoken sentences, and show the same sentence in the subtitles, word by word on the voice ("this is how full sentences should be spoken out and used in subtitles"); no small written fragments.
+- T53 Words move at reading speed, pictures cut fast: words are their own track, held until read and carried across cuts ("text remains at easy speed since that gives the context").
+- T54 Metaphorical, larger-than-life B-roll per sentence (nebula, deep field, launches, industry, Earth at night) beside the literal proof; the broll-artist picks it (studio/BROLL.md).
+- T55 A colour journey that means something (cold → B&W past → colour floods back at the drop → premium vivid end), one accent thread, by the colorist; bright, never pale.
+- T56 No AI English: give a feeling a concrete subject ("your portfolio bled for weeks", never "you felt it"); the honest catch ("still 31% below its October peak") is the second insight, not a disclaimer.
+- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a Rupee Mechanics follow screen with motion to the last frame and one on-topic CTA sentence.
+- T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX.
+- T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
+- T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.
+
+## 8. Where the rules live
+- `AGENTS.md` / `CLAUDE.md` — house rules · `.claude/agents/` — agents · `.claude/commands/` — commands
+- `engine/CAROUSEL.md`, `studio/VISUAL-MATRIX.md`, `studio/COVER-PLAYBOOK.md`, `studio/SCRIPT-RULEBOOK.md`, `studio/follow/README.md` — carousel rules
+- `design-system/guidelines/error-log.md` — every mistake and the rule it became · `studio/schedule/README.md` — schedules and the app contract
