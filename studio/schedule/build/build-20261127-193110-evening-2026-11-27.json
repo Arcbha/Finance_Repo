@@ -5,8 +5,13 @@
   "item": "2026-11-27-evening",
   "prefer": "B",
   "added": "2026-11-27T19:31:10+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-11-27T19:34:52+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "verdict": "PASS",
+  "preview": "studio/carousels/evening-2026-11-27/contact.jpg",
+  "summary": "ides. - **Colour:** the colorist re-approved the palette for slides 2, 4 and 6 after a rotation clash with a recent reel. On slide 2 I swapped the ground order to two already-approved colours. I didn't send that swap back to the colorist. - **Push:** nothing was pushed; the workflow saves the files.",
+  "finished": "2026-11-27T20:44:09+05:30"
 }
