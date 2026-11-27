@@ -125,7 +125,7 @@ bookmarks that have pictures.
   is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
   tried last, never skipped.
 - **Usage left** (editor 2026-11-27): `.github/workflows/usage.yml` (every 3 h, RM Inbox → Pre & Post → Claude usage left →
-  Refresh, and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
+  Refresh → `repository_dispatch` `usage-refresh`, only Contents write needed; a change to the check on main; and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
   `{updated, accounts:[{label, ok, session:{left, resets_at}, weekly:{left, resets_at}, error?, limited_until?}]}` (% left, ISO
   UTC) → `engine/usage_push.sh` force-pushes it as the only commit of the `usage` branch. Source: the undocumented
   `/api/oauth/usage` that Claude Code's /usage reads, else the `anthropic-ratelimit-unified-*` headers of a 1-token Haiku call.
