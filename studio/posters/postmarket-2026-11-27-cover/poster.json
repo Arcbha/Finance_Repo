@@ -6,45 +6,33 @@
  "carousel": "postmarket-2026-11-27",
  "size": [1080, 1350],
  "scale": 2,
- "references": ["studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg"],
+ "references": ["studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg"],
+ "editorOverride": "2026-11-27 fix job: the cover must come from the bookmarked garage artwork (two rivals facing off) -> bulls vs bears at the close; replaces the v1 nightfall-constellation cover",
  "concepts": [
-  {"id": "A", "name": "The Sensex constellation loses its last star", "chosen": true, "lead": "nightfall-constellation",
-   "ground": "grainy storybook nightfall: night ink to cobalt to haze, a thin ember horizon (crude) under layered hills",
-   "display": "Cabinet Grotesk 800, three lines, sentence case",
-   "focal": "one cyan shooting star breaking off the end of a star-chart line and falling toward the ember horizon",
-   "newMove": "constellation-chart-falling-star (the day's index line drawn as a constellation; its last star has broken loose and falls, an empty dashed ring left where it hung)",
-   "why": "A stranger reads 'the Sensex line fell out of the sky at dusk'; pumpjacks on the ridge = oil, a rupee coin setting = the weak rupee, nightfall = the close. Charged with this day; could not front another post unchanged."},
-  {"id": "B", "name": "Rupee sun setting into an oil sea", "chosen": false, "lead": "duotone", "ground": "ember dusk over a black sea",
-   "display": "Clash Display", "focal": "a rupee coin sun half-sunk into a sea of crude", "newMove": "coin-sunset",
-   "why": "Strong, but says only 'rupee' and loses the index fall that is the headline."},
-  {"id": "C", "name": "Fed eagle snatching a candle", "chosen": false, "lead": "code illustration", "ground": "cold cobalt",
-   "display": "Big Shoulders Display", "focal": "an eagle claw lifting a red candle", "newMove": "talon-candle",
-   "why": "The Fed is a third of the story; a US symbol fronting an Indian close misleads at a glance."}
+  {"id": "A", "name": "Pit garage at the close: bear vs bull face-off", "chosen": true, "lead": "garage-close",
+   "ground": "flat storybook pit garage at night: near ceiling lights already out (night ink under the title), the last far rows still glowing ember, a shutter half down with the evening ember under it, a periwinkle floor",
+   "display": "Cabinet Grotesk 800, three lines, sentence case (kept from v1)",
+   "focal": "the face-off: a smug terracotta bear in an ember-striped race suit, arms crossed on crude barrels, towering over a slumped slate bull leaning on a cracked, tilting rupee coin; the day's falling cyan neon line between their faces",
+   "newMove": "shutter-half-down-close (the back wall's rolling shutter caught half-way down = the session closing, the evening's ember showing under it)",
+   "why": "The editor's two-rivals garage becomes the market's two rivals at 15:30: the bear won the day (taller, smug, sitting on the oil that hurt), the bull slumps against a cracked rupee, the neon line between them falls, the shutter comes down. A stranger reads 'bears beat bulls today, because of the rupee and oil' in one glance."},
+  {"id": "B", "name": "Bull and bear on the starting grid, bear's lights green", "chosen": false, "lead": "garage-close",
+   "ground": "night track", "display": "Clash Display", "focal": "two race machines on a grid, the bear already ahead",
+   "newMove": "grid-start-lights", "why": "Reads as a race about to start, not a day that already closed."},
+  {"id": "C", "name": "Bear refuels with crude while the bull's pit board shows 92.99", "chosen": false, "lead": "garage-close",
+   "ground": "lit garage", "display": "Big Shoulders Display", "focal": "a bear at a crude fuel pump",
+   "newMove": "crude-fuel-pump", "why": "Two focal points (pump and board) and more numbers than the 12-word budget allows."}
  ],
- "moves": ["constellation-chart-falling-star", "empty-dashed-star-slot", "storybook-layered-ridges", "pumpjack-ridge-silhouettes", "setting-rupee-coin", "speckled-milky-way-band"],
- "newMove": "constellation-chart-falling-star",
+ "moves": ["shutter-half-down-close", "lights-going-out-ceiling", "one-point-garage-perspective", "rival-face-off-flat-figures", "cracked-rupee-coin-prop", "crude-barrel-throne", "neon-index-line-on-shutter"],
+ "newMove": "shutter-half-down-close",
  "palette": "colour tokens come from color.json (the colorist)",
- "fonts": {"display": "Cabinet Grotesk 800", "body": "Inter 600 (kicker)"},
+ "fonts": {"display": "Cabinet Grotesk 800", "body": "Inter 700 (kicker)"},
  "layers": [
-  {"recipe": "nightfall-constellation", "out": "world.png", "seed": 1127, "grain": 6,
-   "pal": {"s0": "#060E1E", "s1": "#0F1F3D", "s2": "#22346A", "s3": "#3F5A9A", "s4": "#8A9CC8", "s5": "#E8845A", "s6": "#F3B48E",
-           "haze": "#8A9CC8", "star": "#EEF1F8", "ember": "#E8845A", "emberhot": "#F3B48E",
-           "streak0": "#5CE1FF", "streak1": "#B8F2FF", "streak2": "#EEF1F8", "pump": "#0B1630",
-           "coin": "#E8845A", "coinrim": "#A8461F", "l0": "#2A2F4F", "l1": "#14244A", "l2": "#0B1630",
-           "l0t": "#3F5A9A", "l1t": "#1E2C55", "l2t": "#12203F"},
-   "sky": [[0, "s0"], [330, "s1"], [640, "s2"], [860, "s3"], [960, "s4"], [1020, "s5"], [1060, "s6"]],
-   "ember": {"y0": 900, "y1": 1050, "x": 820, "col": "ember", "hot": "emberhot"},
-   "milky": {"p0": [1180, 40], "p1": [330, 1000], "width": 120},
-   "stars_n": 460, "star_floor": 900,
-   "constellation": [[110, 782], [218, 744], [318, 774], [428, 722], [536, 756], [636, 706], [742, 738]],
-   "slot": [836, 690], "head": [908, 968],
-   "coin": {"x": 262, "y": 1022, "r": 92, "col": "coin", "rim": "coinrim", "glow": "ember"},
-   "ridges": [
-    {"pts": [[0, 1062], [120, 1050], [260, 1068], [420, 1046], [560, 1060], [700, 1040], [860, 1058], [1000, 1044], [1080, 1052]], "col": "l0", "top": "l0t"},
-    {"pts": [[0, 1120], [160, 1098], [330, 1132], [520, 1104], [700, 1140], [880, 1110], [1080, 1128]], "col": "l1", "top": "l1t"},
-    {"pts": [[0, 1206], [200, 1180], [420, 1214], [640, 1186], [860, 1222], [1080, 1196]], "col": "l2", "top": "l2t"}
-   ],
-   "pumps": [[560, 1060, 0.9], [700, 1041, 0.7], [1010, 1045, 0.8]]}
+  {"recipe": "garage-close", "out": "room.png", "grain_out": "grain.png", "grain_alpha": 26, "seed": 1127, "grain": 7,
+   "vp": [540, 800], "back": [270, 680, 810, 905], "shutter_y": 822, "rows": 9, "cols": 8, "lit_from": 3,
+   "pal": {"ceil": "#0F1F3D", "ceil_dark": "#081428", "grid": "#22346A", "panel_off": "#14244A", "panel_lit": "#E8845A",
+           "panel_hot": "#F3B48E", "wall_l": "#14244A", "wall_r": "#12203F", "wall_line": "#0B1630", "back": "#081428",
+           "slat": "#1E2C55", "slat_line": "#14244A", "ember": "#E8845A", "ember_hot": "#F3B48E",
+           "floor_far": "#22346A", "floor_near": "#8A9CC8", "floor_line": "#22346A"}}
  ],
  "html": "poster.html",
  "facts": [
@@ -56,26 +44,27 @@
  "coverTest": {
   "claim": "Sensex sheds 989 as rupee, oil and Fed bite",
   "tension": "bite",
-  "focal": "one cyan shooting star falling out of a star-chart line toward a glowing horizon",
-  "oneThing": "the Sensex fell 989 points because the rupee, oil and the Fed hit at once",
+  "focal": "the bear-vs-bull face-off at the close: the bear towering on crude barrels, the bull slumped on a cracked rupee coin, a falling cyan neon line between them",
+  "oneThing": "the bears won today: the Sensex fell 989 points because the rupee, oil and the Fed hit at once",
   "gap": "Why did a weak rupee and a US Fed fear drag Indian stocks down, and what comes before the RBI on 4 Dec?",
   "typePx": 120,
   "contrast": 17,
   "score": 5,
-  "style": "storybook nightfall illustration poster",
-  "route": "own",
+  "style": "flat storybook garage illustration poster",
+  "route": "mix",
+  "routeWhy": "the editor asked for this bookmark's picture: its composition is kept almost as-is (one-point garage, drop-ceiling lights, two rivals leaning back and facing off across the centre, type over the gap) because the face-off IS the session close; everything in it is redrawn in code and customised for the day (bull vs bear, crude barrels, cracked rupee, falling neon line, shutter half down); no driver, car, team, sponsor, copy or signature carried over",
   "build": "code",
-  "face": "none",
+  "face": "code",
   "story": {
    "news": "Sensex fell 989 points to 83,339 and the Nifty 1% to 25,607 as the rupee hit 92.99, crude stayed firm and Fed-hike fear spread",
-   "shows": "At nightfall the day's index line hangs as a constellation; its last star breaks off and falls as a cyan shooting star toward an ember horizon where oil pumpjacks nod and a rupee coin sets",
+   "shows": "In a pit garage at the close, a smug bear in an ember-striped race suit sits on crude barrels, arms crossed, facing down a slumped bull leaning on a cracked rupee coin; the day's index line falls in cyan neon on the shutter between them, the shutter half down, the lights going out",
    "mode": "mix",
-   "why": "the constellation is the literal Sensex line, the falling star is the fall, the pumpjacks and the setting rupee are the causes, nightfall is the close"
+   "why": "bear vs bull = the session's result (bears won), crude barrels = firm oil, the cracked tilting rupee = the weak rupee, the falling neon line = the Sensex, the shutter coming down and the lights going out = the close"
   },
   "inspiration": [
-   {"ref": "studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg",
-    "took": "storybook night-sky treatment: grainy speckled milky way, four-point stars, layered illustrated hills, dusk gradient",
-    "ours": "own route: the Sensex line as a constellation losing its last star, pumpjacks and a setting rupee coin on the ridge; no figure, animal or text from the book"}
+   {"ref": "studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg",
+    "took": "composition and treatment of the bookmarked garage art (heavy copy, per the editor): one-point garage, checker of ceiling light panels, rivals leaning back on their machines and facing off across the centre, flat storybook figures with stripe piping, riso grain",
+    "ours": "route mix: the rivals become a bear and a bull drawn in code, the cars become crude barrels and a cracked rupee coin, a falling neon index line and a half-closed shutter make it the 27 Nov close; colours from the colorist's color.json; no drivers, cars, team or sponsor marks, copy text, UI or JMSTUDIO signature (signature inpainted out of assets/garage-ref-clean.png)"}
   ]
  }
 }

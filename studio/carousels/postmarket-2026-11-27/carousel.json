@@ -34,7 +34,7 @@
     {
       "type": "cover",
       "poster": "postmarket-2026-11-27-cover",
-      "look": "falling-star-dusk",
+      "look": "garage-faceoff-close",
       "slot": "signature",
       "component": "HOOK",
       "kicker": "27 November · Close",
@@ -47,31 +47,32 @@
       "coverTest": {
         "claim": "Sensex sheds 989 as rupee, oil and Fed bite",
         "tension": "bite",
-        "focal": "one cyan shooting star falling out of a star-chart line toward a glowing horizon",
-        "oneThing": "the Sensex fell 989 points because the rupee, oil and the Fed hit at once",
+        "focal": "the bear-vs-bull face-off at the close: the bear towering on crude barrels, the bull slumped on a cracked rupee coin, a falling cyan neon line between them",
+        "oneThing": "the bears won today: the Sensex fell 989 points because the rupee, oil and the Fed hit at once",
         "gap": "Why did a weak rupee and a US Fed fear drag Indian stocks down, and what comes before the RBI on 4 Dec?",
         "typePx": 120,
         "contrast": 17,
         "score": 5,
-        "style": "storybook nightfall illustration poster",
-        "route": "own",
+        "style": "flat storybook garage illustration poster",
+        "route": "mix",
+        "routeWhy": "the editor asked for this bookmark's picture: its composition is kept almost as-is (one-point garage, drop-ceiling lights, two rivals leaning back and facing off across the centre, type over the gap) because the face-off IS the session close; everything in it is redrawn in code and customised for the day (bull vs bear, crude barrels, cracked rupee, falling neon line, shutter half down); no driver, car, team, sponsor, copy or signature carried over",
         "build": "code",
-        "face": "none",
+        "face": "code",
         "story": {
           "news": "Sensex fell 989 points to 83,339 and the Nifty 1% to 25,607 as the rupee hit 92.99, crude stayed firm and Fed-hike fear spread",
-          "shows": "At nightfall the day's index line hangs as a constellation; its last star breaks off and falls as a cyan shooting star toward an ember horizon where oil pumpjacks nod and a rupee coin sets",
+          "shows": "In a pit garage at the close, a smug bear in an ember-striped race suit sits on crude barrels, arms crossed, facing down a slumped bull leaning on a cracked rupee coin; the day's index line falls in cyan neon on the shutter between them, the shutter half down, the lights going out",
           "mode": "mix",
-          "why": "the constellation is the literal Sensex line, the falling star is the fall, the pumpjacks and the setting rupee are the causes, nightfall is the close"
+          "why": "bear vs bull = the session's result (bears won), crude barrels = firm oil, the cracked tilting rupee = the weak rupee, the falling neon line = the Sensex, the shutter coming down and the lights going out = the close"
         },
         "inspiration": [
           {
-            "ref": "studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg",
-            "took": "storybook night-sky treatment: grainy speckled milky way, four-point stars, layered illustrated hills, dusk gradient",
-            "ours": "own route: the Sensex line as a constellation losing its last star, pumpjacks and a setting rupee coin on the ridge; no figure, animal or text from the book"
+            "ref": "studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg",
+            "took": "composition and treatment of the bookmarked garage art (heavy copy, per the editor): one-point garage, checker of ceiling light panels, rivals leaning back on their machines and facing off across the centre, flat storybook figures with stripe piping, riso grain",
+            "ours": "route mix: the rivals become a bear and a bull drawn in code, the cars become crude barrels and a cracked rupee coin, a falling neon index line and a half-closed shutter make it the 27 Nov close; colours from the colorist's color.json; no drivers, cars, team or sponsor marks, copy text, UI or JMSTUDIO signature (signature inpainted out of assets/garage-ref-clean.png)"
           }
         ]
       },
-      "source": "own:code-built constellation (editor-ref learn mode)",
+      "source": "own:code-built garage face-off (editor bookmark, route mix, editor override 2026-11-27)",
       "copy": []
     },
     {

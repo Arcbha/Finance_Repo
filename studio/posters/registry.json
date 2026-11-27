@@ -820,26 +820,27 @@
   "for": "carousel-cover",
   "carousel": "postmarket-2026-11-27",
   "story": "postmarket-2026-11-27",
-  "recipe": "nightfall-constellation",
+  "recipe": "garage-close",
   "recipes": [
-   "nightfall-constellation"
+   "garage-close"
   ],
   "moves": [
-   "constellation-chart-falling-star",
-   "empty-dashed-star-slot",
-   "storybook-layered-ridges",
-   "pumpjack-ridge-silhouettes",
-   "setting-rupee-coin",
-   "speckled-milky-way-band"
+   "shutter-half-down-close",
+   "lights-going-out-ceiling",
+   "one-point-garage-perspective",
+   "rival-face-off-flat-figures",
+   "cracked-rupee-coin-prop",
+   "crude-barrel-throne",
+   "neon-index-line-on-shutter"
   ],
-  "newMove": "constellation-chart-falling-star",
+  "newMove": "shutter-half-down-close",
   "palette": "colour tokens come from color.json (the colorist)",
   "fonts": {
    "display": "Cabinet Grotesk 800",
-   "body": "Inter 600 (kicker)"
+   "body": "Inter 700 (kicker)"
   },
   "references": [
-   "studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg"
+   "studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg"
   ],
   "file": "studio/posters/postmarket-2026-11-27-cover/poster.png",
   "rating": null,

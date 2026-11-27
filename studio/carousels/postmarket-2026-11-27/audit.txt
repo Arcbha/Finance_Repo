@@ -1,5 +1,5 @@
 PASS
-carousel postmarket-2026-11-27 · 8 slides · theme noir · 2026-11-27 11:06 UTC
+carousel postmarket-2026-11-27 · 8 slides · theme noir · 2026-11-27 11:18 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
@@ -15,18 +15,18 @@ carousel postmarket-2026-11-27 · 8 slides · theme noir · 2026-11-27 11:06 UTC
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · falling-star-dusk → night-index-slide → dusk-sun-skyline → yield-rupee-cross → solar-lattice-flare → gold-lender-candles → calendar-ring-ember → ember-dusk-follow · want every slide declares `look`; neighbours never share one
+✓ Look rotation · garage-faceoff-close → night-index-slide → dusk-sun-skyline → yield-rupee-cross → solar-lattice-flare → gold-lender-candles → calendar-ring-ember → ember-dusk-follow · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · solar-lattice-flare (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Boska is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 3.7/14% · 2: 2.9/27% · 3: 3.2/55% · 4: 2.9/39% · 5: 2.2/40% · 6: 2.7/32% · 7: 3.5/33% · 8: 3.8/29% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 3.7/25% · 2: 2.9/27% · 3: 3.2/55% · 4: 2.9/39% · 5: 2.2/40% · 6: 2.7/32% · 7: 3.5/33% · 8: 3.8/29% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Shareable · every video slide has audio · 6 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 72 px from an edge (38 px clear of the grid crop) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · postmarket-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 · storybook nightfall illustration poster · focal: one cyan shooting star falling out of a star-chart line toward a glowing horizon · tension: bite · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✓ Cover drives the story · mix · shows: At nightfall the day's index line hangs as a constellation; its last star breaks off and falls as a cyan shooting star toward an ember horizon where oil pumpjacks nod and a rupee coin sets · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover test · 5/5 · flat storybook garage illustration poster · focal: the bear-vs-bull face-off at the close: the bear towering on crude barrels, the bull slumped on a cracked rupee coin, a falling cyan neon line between them · tension: bite · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · mix · shows: In a pit garage at the close, a smug bear in an ember-striped race suit sits on crude barrels, arms crossed, facing down a slumped bull leaning on a cracked rupee coin; the day's index line falls in cyan neon on the shutter between them, the shutter half down, the lights going out · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 12 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)

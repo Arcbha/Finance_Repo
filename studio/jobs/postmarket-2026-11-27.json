@@ -22,16 +22,20 @@
   {
    "stage": "cover",
    "at": "2026-11-27T11:10:31Z"
+  },
+  {
+   "stage": "desk-editor",
+   "at": "2026-11-27T11:19:03Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover",
- "updated": "2026-11-27T11:10:31Z",
+ "stage": "desk-editor",
+ "updated": "2026-11-27T11:19:03Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "cover 1/1",
- "next": "re-render carousel, audit, desk-editor"
+ "agent": "desk-editor",
+ "progress": "",
+ "next": "final verdict"
 }

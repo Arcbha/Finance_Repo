@@ -7,7 +7,7 @@ Compared with the last post: **gold-rebound**. Written by engine/carousel.py on 
 |---|---|---|---|
 | Headline face | Big Shoulders Display | Boska | ✓ new |
 | Body face | Satoshi | Satoshi | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | `editor-statue-more-gold` #0A0807 / #E0C068 | `falling-star-dusk` #081428 / #5CE1FF | ✓ ground ΔE 16 · accent ΔE 79 |
+| Slide 1 | `editor-statue-more-gold` #0A0807 / #E0C068 | `garage-faceoff-close` #081428 / #5CE1FF | ✓ ground ΔE 16 · accent ΔE 79 |
 | Slide 2 | `hallmark-bar-ledger` #EFE7D6 / #8A5A00 | `night-index-slide` #22346A / #5CE1FF | ✓ ground ΔE 82 · accent ΔE 96 |
 | Slide 3 | `held-breath-hourglass-swing-tag` #4A2A1A / #E0C068 | `dusk-sun-skyline` #E6E8EE / #8F3A18 | ✓ ground ΔE 75 · accent ΔE 55 |
 | Slide 4 | `assay-tile-shelf` #0D2230 / #C8D8E8 | `yield-rupee-cross` #0F1F3D / #5CE1FF | ✓ ground ΔE 13 · accent ΔE 30 |
@@ -19,7 +19,7 @@ Compared with the last post: **gold-rebound**. Written by engine/carousel.py on 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
 |---|---|---|---|---|
-| 1 → 2 | `falling-star-dusk` | `night-index-slide` | 27 | 0 |
+| 1 → 2 | `garage-faceoff-close` | `night-index-slide` | 27 | 0 |
 | 2 → 3 | `night-index-slide` | `dusk-sun-skyline` | 76 | 100 |
 | 3 → 4 | `dusk-sun-skyline` | `yield-rupee-cross` | 82 | 100 |
 | 4 → 5 | `yield-rupee-cross` | `solar-lattice-flare` | 73 | 100 |

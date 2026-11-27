@@ -12,11 +12,155 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#081428}
 .title span{display:block;line-height:1.0}
 .title em{font-style:normal;color:#5CE1FF}
 .kick{left:72px;font-family:'Inter',Arial,sans-serif;font-size:44px;font-weight:700;color:#5CE1FF}
-.lab{font-family:'Inter',Arial,sans-serif;font-size:26px;font-weight:600;color:#A3AECB}
-.rupee{font-family:'Inter',Arial,sans-serif;font-size:78px;font-weight:700;color:#A8461F;text-align:center;width:120px}
 </style></head>
 <body><div class="stage">
-  <img class="layer" src="build/world.png" alt="">
+  <img class="layer" src="build/room.png" alt="">
+
+  <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="coinClip"><ellipse cx="0" cy="0" rx="118" ry="168"/></clipPath>
+    </defs>
+
+    <!-- outside, under the half-closed shutter: Dalal Street's skyline against the evening ember -->
+    <path d="M284,905 V884 h22 v-14 h18 v22 h14 v-36 h26 v30 h12 v-18 h30 v40 h16 v-26 h22 v-30 h10 v-10 h12 v10 h10 v44 h20 v-20 h28 v30 h14 v-48 h34 v40 h18 v-22 h24 v30 h20 v-34 h16 v-12 h14 v46 h22 v-24 h26 v34 h16 v-18 h30 v20 V905 Z" fill="#22346A" fill-opacity=".85"/>
+    <!-- the day's index line in neon on the shutter, falling between the rivals -->
+    <g id="neon">
+      <g stroke="#0B1630" stroke-width="3">
+        <line x1="420" y1="700" x2="420" y2="716"/><line x1="664" y1="788" x2="664" y2="804"/>
+      </g>
+      <polyline points="420,716 458,728 492,710 528,742 562,734 598,772 632,766 664,804" fill="none" stroke="#5CE1FF" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" opacity=".45" filter="url(#glow)"/>
+      <polyline points="420,716 458,728 492,710 528,742 562,734 598,772 632,766 664,804" fill="none" stroke="#5CE1FF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="420,716 458,728 492,710 528,742 562,734 598,772 632,766 664,804" fill="none" stroke="#B8F2FF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M664,804 l-22,-2 l14,-16 z" fill="#5CE1FF"/>
+    </g>
+
+    <!-- floor shadows -->
+    <ellipse cx="300" cy="1236" rx="210" ry="26" fill="#081428" fill-opacity=".55" filter="url(#soft)"/>
+    <ellipse cx="840" cy="1240" rx="250" ry="28" fill="#081428" fill-opacity=".6" filter="url(#soft)"/>
+
+    <!-- ===== BULL'S PROP: a cracked rupee coin standing on edge, tilting away ===== -->
+    <g transform="translate(150 1048) rotate(-11)">
+      <ellipse cx="-30" cy="6" rx="118" ry="168" fill="#A8461F"/>
+      <rect x="-30" y="-162" width="30" height="330" fill="#A8461F"/>
+      <g fill="#081428" fill-opacity=".35">
+        <rect x="-30" y="-150" width="6" height="300"/><rect x="-16" y="-158" width="6" height="318"/>
+      </g>
+      <ellipse cx="0" cy="0" rx="118" ry="168" fill="#E8845A"/>
+      <ellipse cx="0" cy="0" rx="96" ry="142" fill="none" stroke="#F3B48E" stroke-width="7"/>
+      <g clip-path="url(#coinClip)">
+        <ellipse cx="38" cy="-58" rx="60" ry="110" fill="#F3B48E" fill-opacity=".35"/>
+      </g>
+      <!-- the rupee sign, embossed -->
+      <g fill="none" stroke="#A8461F" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-40,-62 H44"/><path d="M-40,-30 H44"/>
+        <path d="M-40,-62 C34,-62 34,6 -40,6 L38,82"/>
+      </g>
+      <!-- the crack -->
+      <path d="M78,-122 L52,-78 L70,-54 L36,-8 L54,22 L18,64 L30,96 L4,140" fill="none" stroke="#081428" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M78,-122 L52,-78 L70,-54 L36,-8 L54,22 L18,64 L30,96 L4,140" fill="none" stroke="#F3B48E" stroke-width="2" stroke-linejoin="round" transform="translate(4 2)" opacity=".7"/>
+    </g>
+
+    <!-- ===== BULL (left, slumped, facing right) ===== -->
+    <g id="bull">
+      <!-- legs, crossed at the ankle, feet forward -->
+      <path d="M248,1004 Q300,1112 344,1214" fill="none" stroke="#14244A" stroke-width="58" stroke-linecap="round"/>
+      <path d="M268,996 Q336,1100 398,1206" fill="none" stroke="#1E2C55" stroke-width="58" stroke-linecap="round"/>
+      <path d="M292,990 Q356,1092 420,1196" fill="none" stroke="#B8F2FF" stroke-width="5" stroke-linecap="round"/>
+      <!-- hooves / boots -->
+      <path d="M318,1206 h58 a14,14 0 0 1 0,28 h-66 z" fill="#0B1630"/>
+      <path d="M376,1198 h62 a14,14 0 0 1 0,28 h-70 z" fill="#0B1630"/>
+      <!-- back arm on the coin -->
+      <path d="M236,858 Q196,930 206,996" fill="none" stroke="#14244A" stroke-width="44" stroke-linecap="round"/>
+      <ellipse cx="206" cy="1002" rx="22" ry="18" fill="#3F5A9A"/>
+      <!-- torso, slumped -->
+      <path d="M216,1012 C200,950 198,884 222,842 C250,826 300,824 334,840 C352,890 334,962 312,1012 Z" fill="#1E2C55"/>
+      <path d="M216,1012 C200,950 198,884 222,842 C230,900 240,960 262,1012 Z" fill="#14244A"/>
+      <path d="M318,846 C340,900 326,966 306,1010" fill="none" stroke="#B8F2FF" stroke-width="5" stroke-linecap="round"/>
+      <rect x="214" y="992" width="102" height="18" rx="6" fill="#0B1630"/>
+      <!-- front arm, hand hanging -->
+      <path d="M322,856 Q350,930 312,990" fill="none" stroke="#22346A" stroke-width="44" stroke-linecap="round"/>
+      <path d="M340,870 Q362,934 330,984" fill="none" stroke="#B8F2FF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="310" cy="998" rx="22" ry="19" fill="#8A9CC8"/>
+      <!-- collar -->
+      <path d="M236,840 Q280,826 326,838 L322,852 Q280,842 240,856 Z" fill="#0B1630"/>
+      <!-- head, lowered, facing right -->
+      <path d="M266,768 C262,728 286,708 326,710 C358,712 384,734 398,762 C410,786 418,806 410,824 C400,842 376,846 352,840 C320,834 296,834 280,822 C268,808 266,790 266,768 Z" fill="#8A9CC8"/>
+      <path d="M280,822 C296,834 320,834 352,840 C376,846 400,842 410,824 C396,834 368,834 340,826 C312,818 290,812 274,800 Z" fill="#3F5A9A"/>
+      <!-- far horn, ear, near horn -->
+      <path d="M332,716 C336,690 352,670 378,662 C364,680 356,698 352,720 Z" fill="#A3AECB"/>
+      <path d="M284,744 C258,736 234,744 222,760 C242,768 266,764 286,758 Z" fill="#3F5A9A"/>
+      <path d="M290,722 C276,684 290,652 326,640 C310,664 308,690 316,716 Z" fill="#EEF1F8"/>
+      <!-- muzzle, nostril, ring -->
+      <ellipse cx="396" cy="806" rx="24" ry="28" fill="#A3AECB"/>
+      <ellipse cx="404" cy="800" rx="5" ry="7" fill="#0B1630"/>
+      <circle cx="406" cy="826" r="11" fill="none" stroke="#F3B48E" stroke-width="5"/>
+      <!-- worried eye under a sagging brow -->
+      <ellipse cx="350" cy="762" rx="7" ry="8" fill="#0B1630"/>
+      <path d="M334,748 Q348,744 364,752" fill="none" stroke="#0B1630" stroke-width="5" stroke-linecap="round"/>
+      <path d="M352,758 Q350,752 344,754" fill="none" stroke="#EEF1F8" stroke-width="2" opacity=".8"/>
+    </g>
+
+    <!-- ===== BEAR'S PROP: crude barrels ===== -->
+    <g id="barrels">
+      <!-- back barrel -->
+      <rect x="960" y="954" width="160" height="262" rx="8" fill="#22346A"/>
+      <ellipse cx="1040" cy="954" rx="80" ry="20" fill="#14244A"/>
+      <g stroke="#14244A" stroke-width="7"><line x1="960" y1="1030" x2="1120" y2="1030"/><line x1="960" y1="1140" x2="1120" y2="1140"/></g>
+      <!-- front barrel -->
+      <rect x="836" y="1000" width="176" height="242" rx="8" fill="#3F5A9A"/>
+      <rect x="836" y="1000" width="40" height="242" fill="#8A9CC8" fill-opacity=".35"/>
+      <rect x="970" y="1000" width="42" height="242" fill="#081428" fill-opacity=".3"/>
+      <g stroke="#22346A" stroke-width="8"><line x1="836" y1="1066" x2="1012" y2="1066"/><line x1="836" y1="1176" x2="1012" y2="1176"/></g>
+      <ellipse cx="924" cy="1000" rx="88" ry="22" fill="#22346A"/>
+      <ellipse cx="924" cy="998" rx="76" ry="16" fill="#14244A"/>
+      <circle cx="958" cy="996" r="7" fill="#0B1630"/>
+      <!-- oil drop mark + a drip of crude over the lip -->
+      <path d="M924,1092 C910,1112 902,1124 902,1136 a22,22 0 0 0 44,0 C946,1124 938,1112 924,1092 Z" fill="#0B1630"/>
+      <path d="M884,1002 q4,26 0,40 a6,6 0 0 0 12,0 q-4,-14 0,-40 z" fill="#0B1630"/>
+    </g>
+
+    <!-- ===== BEAR (right, standing tall, arms crossed, facing left) ===== -->
+    <g id="bear">
+      <!-- legs, feet planted forward -->
+      <path d="M852,990 Q790,1100 724,1212" fill="none" stroke="#0B1630" stroke-width="66" stroke-linecap="round"/>
+      <path d="M876,996 Q840,1108 790,1214" fill="none" stroke="#14244A" stroke-width="66" stroke-linecap="round"/>
+      <path d="M846,976 Q810,1086 762,1200" fill="none" stroke="#E8845A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M858,984 Q822,1094 774,1206" fill="none" stroke="#E8845A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M672,1200 h70 a16,16 0 0 1 0,32 h-80 z" fill="#060E1E"/>
+      <path d="M740,1204 h70 a16,16 0 0 1 0,32 h-80 z" fill="#060E1E"/>
+      <!-- torso, broad -->
+      <path d="M786,1008 C752,950 728,880 736,808 C770,784 846,782 884,800 C902,870 892,950 868,1008 Z" fill="#14244A"/>
+      <path d="M868,1008 C892,950 902,870 884,800 C872,860 866,940 840,1008 Z" fill="#0B1630"/>
+      <rect x="782" y="986" width="92" height="20" rx="6" fill="#060E1E"/>
+      <!-- crossed arms -->
+      <path d="M736,858 C760,920 870,922 894,852 L898,900 C870,956 762,956 738,906 Z" fill="#1E2C55"/>
+      <path d="M744,880 C770,928 862,930 890,876" fill="none" stroke="#E8845A" stroke-width="5"/>
+      <path d="M744,894 C770,942 862,944 890,890" fill="none" stroke="#E8845A" stroke-width="5"/>
+      <circle cx="744" cy="888" r="22" fill="#A8461F"/>
+      <circle cx="890" cy="872" r="22" fill="#A8461F"/>
+      <path d="M736,872 q-8,8 -2,18 M740,866 q-10,8 -6,20" fill="none" stroke="#081428" stroke-opacity=".5" stroke-width="2.5"/>
+      <!-- collar -->
+      <path d="M752,806 Q810,788 872,800 L868,816 Q810,806 756,822 Z" fill="#060E1E"/>
+      <!-- head: ears, skull, snout -->
+      <circle cx="846" cy="652" r="26" fill="#A8461F"/><circle cx="846" cy="652" r="13" fill="#081428" fill-opacity=".45"/>
+      <circle cx="792" cy="644" r="22" fill="#A8461F"/><circle cx="792" cy="644" r="11" fill="#081428" fill-opacity=".45"/>
+      <ellipse cx="810" cy="716" rx="80" ry="72" fill="#A8461F"/>
+      <path d="M744,756 C770,792 846,800 884,752 C870,784 834,800 800,798 C776,796 756,782 744,756 Z" fill="#081428" fill-opacity=".35"/>
+      <ellipse cx="740" cy="742" rx="48" ry="33" fill="#F3B48E"/>
+      <ellipse cx="704" cy="730" rx="14" ry="11" fill="#060E1E"/>
+      <path d="M708,758 Q728,770 752,760" fill="none" stroke="#A8461F" stroke-width="4" stroke-linecap="round"/>
+      <!-- smug half-lidded eye, raised brow -->
+      <ellipse cx="770" cy="704" rx="8" ry="6" fill="#060E1E"/>
+      <path d="M760,700 Q770,694 782,700" fill="none" stroke="#A8461F" stroke-width="6" stroke-linecap="round"/>
+      <path d="M754,684 Q770,676 788,682" fill="none" stroke="#060E1E" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="830" cy="690" rx="30" ry="20" fill="#F3B48E" fill-opacity=".18"/>
+    </g>
+  </svg>
+
+  <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:overlay">
+
   <div class="t kick" id="kick" data-t="kicker">27 November · Close</div>
   <div class="t title" id="title" data-t="headline" data-hero
        data-cite="Sensex -989.33 to 83,339.26 on 27 Nov 2026: Yahoo ^BSESN + Mint (notes.md #2); causes Mint + ET (#4, #7)">
@@ -24,16 +168,12 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#081428}
     <span id="l2">as rupee, oil</span>
     <span id="l3">and Fed bite</span>
   </div>
-  <div class="t lab" id="lab" data-t="object" style="left:96px">Sensex</div>
-  <div class="t rupee" id="rupee" data-t="object" style="left:202px">₹</div>
 </div>
 <script>
 window.posterReady = async () => {
   await PK.fonts();
   PK.capTop('#kick', 130);
   PK.capTop('#title', 250);
-  PK.capTop('#lab', 818);
-  PK.capTop('#rupee', 966);
 };
 </script>
 </body></html>

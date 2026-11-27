@@ -28,3 +28,9 @@ REHOOK 2: Reportedly, SEBI is looking at the Tata Steel deal.
 BODY 3 — insight: Manappuram and Muthoot Finance rose as gold recovered; SEBI is reportedly looking at the Tata Steel deal for APL Apollo. (slide 6)
 CLOSING: A weak rupee sold the day; the next test has a date.
 CTA: Save this for the 4 Dec RBI decision.
+
+## Editor override — cover (2026-11-27, fix job)
+- Editor: the cover must come from the bookmarked artwork `studio/editor-assets/postmarket-2026-11-27/cover-20261127-20261127-122411-shots.jpg` (flat garage, two rivals facing off). Rebuilt `postmarket-2026-11-27-cover` under COVER-PLAYBOOK §7d, route **mix**: the reference's composition, redrawn in code as the close. A smug bear in an ember-striped suit sits on crude barrels, a slumped bull leans on a cracked rupee coin, a cyan neon index line falls on a half-closed shutter, and the garage lights go out.
+- Kept: title "Sensex sheds 989 as rupee, oil and Fed bite", kicker "27 November · Close", facts as above.
+- Nothing carried over: F1 team/sponsor logos, the reference's copy, the screenshot's UI. The JMSTUDIO signature is inpainted out (`studio/posters/postmarket-2026-11-27-cover/assets/garage-ref-clean.png`, original kept), and the render was checked: no reference pixels are used.
+- Colours: only tokens already in the colorist's color.json. Slide 1 `look` → `garage-faceoff-close`, and its coverTest was synced from the poster.
