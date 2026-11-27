@@ -18,15 +18,20 @@
   {
    "stage": "unblocked",
    "at": "2026-11-27T11:10:18Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-27T11:10:31Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "done",
- "updated": "2026-11-27T11:10:18Z",
+ "stage": "cover",
+ "updated": "2026-11-27T11:10:31Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
- "progress": ""
+ "agent": "poster-artist",
+ "progress": "cover 1/1",
+ "next": "re-render carousel, audit, desk-editor"
 }
