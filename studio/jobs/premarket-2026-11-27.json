@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-11-27T02:05:07Z",
    "note": "/premarket 2026-11-27"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-11-27T02:05:25Z"
   }
  ],
  "command": "/premarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "gather",
- "updated": "2026-11-27T02:05:07Z",
+ "stage": "gather",
+ "next": "picks",
+ "updated": "2026-11-27T02:05:25Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "engine",
+ "progress": ""
 }
