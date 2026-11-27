@@ -1,0 +1,69 @@
+{
+ "texts": [
+  {
+   "role": "kicker",
+   "text": "27 November · Close",
+   "px": 44,
+   "l": 72,
+   "r": 517,
+   "t": 112.5,
+   "b": 156.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Sensex sheds 989 as rupee, oil and Fed bite",
+   "px": 120,
+   "l": 72,
+   "r": 1007,
+   "t": 194.5,
+   "b": 554.5,
+   "cite": "Sensex -989.33 to 83,339.26 on 27 Nov 2026: Yahoo ^BSESN + Mint (notes.md #2); causes Mint + ET (#4, #7)",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Cabinet Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Sensex",
+   "px": 26,
+   "l": 96,
+   "r": 187,
+   "t": 809.5,
+   "b": 835.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 78,
+   "l": 202,
+   "r": 322,
+   "t": 931.5,
+   "b": 1009.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": []
+}

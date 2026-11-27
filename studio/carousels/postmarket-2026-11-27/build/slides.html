@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Post-market 27 Nov slides</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Bespoke still slides 2-8 of the postmarket-2026-11-27 carousel.
+  Visual language: nightfall ink: a dusk-to-night storybook, one cold falling-star line, an ember horizon.
+  Every colour comes from color.json "slides" (window.C, injected by tools/render_slides.py): iron gate, no hex typed
+  here; white/black only as neutral light, shadow and grain.
+  Type: Boska (serif, has the rupee sign) headings + hero, Satoshi body and tags.
+  Ladder: tag 28 · body 44 · heading 96 · one hero >= 118 a slide. One left edge x 72, content y 150-1180.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  .glow{position:absolute;inset:0;background:radial-gradient(70% 55% at 82% 16%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%),radial-gradient(120% 90% at 50% 60%,rgba(0,0,0,0) 55%,rgba(0,0,0,.30) 100%)}
+  .slide.light .glow{background:radial-gradient(70% 55% at 82% 14%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),radial-gradient(130% 100% at 50% 65%,rgba(0,0,0,0) 60%,rgba(0,0,0,.08) 100%)}
+  .depth{position:absolute;inset:0;pointer-events:none;background:linear-gradient(158deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.42) 100%)}
+  .depth2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 18% 88%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%),radial-gradient(55% 40% at 80% 30%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%)}
+  .depthl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.16) 100%)}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
+  .kicker{position:absolute;left:72px;top:150px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .h{position:absolute;left:72px;font:700 96px/102px 'Boska',serif;letter-spacing:0;white-space:nowrap;color:var(--ink)}
+  .hero{position:absolute;left:66px;font:700 200px/.86 'Boska',serif;letter-spacing:0;white-space:nowrap;color:var(--acc)}
+  .body{position:absolute;left:72px;width:864px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
+  .body.soft{color:var(--soft)}
+  .rehook{position:absolute;left:72px;width:900px;font:700 44px/1.15 'Satoshi',sans-serif;color:var(--acc);text-wrap:balance}
+  .tag{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .rs{font-family:'Boska',serif;font-weight:700}
+  .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:800px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+  .row{position:absolute;left:72px;width:864px;display:flex;justify-content:space-between;align-items:baseline;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap}
+  .row b{font:700 44px/1.15 'Boska',serif;color:var(--acc)}
+  .row b.neg{color:var(--loss)}
+  .row b.pos{color:var(--gain)}
+  .li{position:absolute;left:72px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:22px;align-items:center;white-space:nowrap}
+  .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--acc)}
+  .scrim{position:absolute;inset:0}
+  .rule{position:absolute;left:72px;width:864px;height:2px;background:var(--soft);opacity:.35}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="gb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="gb2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+</svg>
+
+<!-- 2 · lock-in (data): the close -->
+<section class="slide dark" id="s2"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a2"></svg>
+  <div class="kicker">The close, 27 November</div>
+  <div class="h" style="top:214px">The Nifty slid</div>
+  <div class="h" style="top:316px">into the close.</div>
+  <div class="hero" style="top:456px;color:var(--loss)">−1.07%</div>
+  <div class="tag" style="left:72px;top:676px">The Nifty 50 fell this much of its value.</div>
+  <div class="body" style="top:744px;width:900px">The Nifty 50 closed at <b>25,607.20</b> points.</div>
+  <div class="body" style="top:834px;width:900px">The Sensex lost 989 points to <b>83,339.26</b>, which is 1.17% of its value.</div>
+  <div class="body soft" style="top:1000px;width:900px">Bank Nifty fell 0.78% of its value, to <b>63,040.90</b>.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 3 · signature-follow (BODY 1): why it fell; Follow Rupee Mechanics + arrow -->
+<section class="slide light" id="s3"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a3"></svg><div class="scrim" id="sc3"></div><svg class="art" id="a3b"></svg>
+  <div class="kicker">Why it fell</div>
+  <div class="h" style="top:214px">Three worries</div>
+  <div class="h" style="top:316px">sold the market.</div>
+  <div class="hero" style="top:466px;font-size:132px;color:var(--loss)">Rupee. Oil. Fed.</div>
+  <div class="body" style="top:630px;width:640px">A weak rupee hurt first.</div>
+  <div class="body" style="top:700px;width:760px">Inflation fear and Fed&#8209;hike talk added to it.</div>
+  <div class="body soft" style="top:830px;width:600px">A long US weekend made traders close their bets.</div>
+  <div class="tag" style="left:72px;top:1168px;color:var(--follow,var(--acc));font-weight:700">Follow Rupee Mechanics for foresights on the stories that matter.</div>
+  <svg class="art" id="trail" viewBox="0 0 1080 1350"><g style="stroke:var(--follow);fill:none;stroke-width:5;stroke-linecap:round" stroke-dasharray="1 20"><path d="M1010 1180 C1060 900 1060 400 1020 160 C1000 100 700 96 440 88"/></g><g style="fill:var(--follow)"><circle cx="1010" cy="1180" r="9"/><circle cx="414" cy="86" r="13"/><path d="M414 56 L421 79 L444 86 L421 93 L414 116 L407 93 L384 86 L407 79Z"/></g></svg>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 4 · rehook: rupee and rates -->
+<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><div class="depth"></div><div class="depth2"></div><svg class="art" id="a4"></svg>
+  <div class="kicker">The rupee and rates</div>
+  <div class="h" style="top:214px">The rupee fell</div>
+  <div class="h" style="top:316px">as yields rose.</div>
+  <div class="hero" style="top:456px;color:var(--loss)"><span class="rs">₹</span>92.99</div>
+  <div class="tag" style="left:72px;top:690px">The rupee closed at this per US dollar, 0.6% weaker.</div>
+  <div class="body" style="top:760px;width:700px">Foreign funds still bought about <span class="rs">$16 billion</span> of Indian stocks in November.</div>
+  <div class="body soft" style="top:950px;width:760px">The 10-year bond pays 7.27% of its price a year, at 10 am.</div>
+  <div class="rehook" style="top:1070px;width:880px">The RBI decides on 4 Dec. Will it hike?</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 5 · WILD (BODY 2): Waaree Renewable, a solar lattice rising into a sunburst -->
+<section class="slide light" id="s5"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a5"></svg>
+  <div class="kicker">Waaree Renewable</div>
+  <div class="h" style="top:214px">A solar order</div>
+  <div class="h" style="top:316px">lit the shares.</div>
+  <div class="hero" style="top:456px">+20%</div>
+  <div class="tag" style="left:72px;top:676px">The share price rose about 20% of its value that day.</div>
+  <div class="body" style="top:742px;width:760px">It won a 120 MWp solar order. The value is undisclosed.</div>
+  <div class="body soft" style="top:880px;width:760px">MWp means megawatts of peak solar power.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 6 · explainer (BODY 3): stocks in the news -->
+<section class="slide dark" id="s6"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a6"></svg>
+  <div class="kicker">Stocks in the news</div>
+  <div class="h" style="top:214px">Gold lifted</div>
+  <div class="h" style="top:316px">two lenders.</div>
+  <div class="hero" style="top:452px;font-size:160px;color:var(--gain)">+3.1%</div>
+  <div class="tag" style="left:72px;top:640px">Manappuram closed this much higher as gold recovered.</div>
+  <div class="body" style="top:704px;width:640px">Muthoot Finance rose 2.0% of its price too.</div>
+  <div class="tag" style="left:72px;top:850px;color:var(--acc);font-weight:700">APL Apollo Tubes</div>
+  <div class="body" style="top:908px;width:900px">It fell 28% of its price in a week, then closed 1.9% higher.</div>
+  <div class="body soft" style="top:1030px;width:900px">Reportedly, SEBI is looking at the Tata Steel deal.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 7 · closing + CTA -->
+<section class="slide light" id="s7"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a7"></svg>
+  <div class="kicker">The closing line</div>
+  <div class="h" style="top:214px">A weak rupee</div>
+  <div class="h" style="top:316px">sold the day.</div>
+  <div class="hero" style="top:470px">4 Dec</div>
+  <div class="tag" style="left:72px;top:700px">RBI rate decision</div>
+  <div class="body" style="top:776px;width:640px">A quarter-point hike is expected. The next test has a date.</div>
+  <div class="pill" style="top:960px;width:864px">Save this for the 4 Dec RBI decision.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<!-- 8 · the solo follow slide. Line: big-calm -->
+<section class="slide dark" id="s8"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a8"></svg>
+  <div class="h" style="top:214px">When markets shake,</div>
+  <div class="h" style="top:316px">we show the</div>
+  <div class="h" style="top:418px">numbers.</div>
+  <div class="hero" style="top:660px;font-size:92px">Follow Rupee Mechanics</div>
+  <div class="body" style="top:800px;width:820px">for calm, clear takes on the big days.</div>
+  <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+</section>
+
+<script>
+const S = n => (window.C.slides || {})[String(n)] || (window.C.slides || {})[n];
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e }
+function rng(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280 }
+function lgrad(svg, id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) {
+  let defs = svg.querySelector('defs') || el('defs', {}, svg);
+  const g = el('linearGradient', { id, x1, y1, x2, y2 }, defs);
+  stops.forEach((c, i) => el('stop', { offset: i / Math.max(1, stops.length - 1), 'stop-color': c[0] || c, 'stop-opacity': c[1] === undefined ? 1 : c[1] }, g));
+  return `url(#${id})`;
+}
+function rgrad(svg, id, color, inner = .6, outer = 0) {
+  let defs = svg.querySelector('defs') || el('defs', {}, svg);
+  const g = el('radialGradient', { id }, defs);
+  el('stop', { offset: 0, 'stop-color': color, 'stop-opacity': inner }, g);
+  el('stop', { offset: .45, 'stop-color': color, 'stop-opacity': inner * .35 }, g);
+  el('stop', { offset: .75, 'stop-color': color, 'stop-opacity': inner * .1 }, g);
+  el('stop', { offset: 1, 'stop-color': color, 'stop-opacity': outer }, g);
+  return `url(#${id})`;
+}
+// stars: deterministic speckle in the upper part
+function stars(svg, col, n, seed, ya, yb, xa = 0, xb = 1080) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) el('circle', { cx: xa + r() * (xb - xa), cy: ya + r() * (yb - ya), r: .8 + r() * 2.2, fill: col, opacity: .25 + r() * .3 }, svg);
+}
+// a falling-star streak: glow + thin core, head at (x1,y1)
+function fall(svg, col, core, x0, y0, x1, y1, w = 6) {
+  const d = `M${x0} ${y0} L ${x1} ${y1}`;
+  el('path', { d, stroke: col, 'stroke-width': w * 3, 'stroke-linecap': 'round', opacity: .35, filter: 'url(#gb)' }, svg);
+  el('path', { d, stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', opacity: .9 }, svg);
+  el('path', { d, stroke: core, 'stroke-width': w * .35, 'stroke-linecap': 'round' }, svg);
+  el('circle', { cx: x1, cy: y1, r: w * 1.6, fill: core }, svg);
+}
+function skyline(svg, fill, n, seed, base, hmax, x0 = 0, x1 = 1080) {
+  const r = rng(seed); let x = x0;
+  while (x < x1) { const w = 36 + r() * 54, h = 40 + r() * hmax; el('rect', { x, y: base - h, width: w, height: h + 400, fill }, svg); x += w + 4 + r() * 8; }
+}
+function paint(n) {
+  const c = S(n); if (!c) return;
+  const sec = document.getElementById('s' + n);
+  sec.style.setProperty('--ink', c.ink); sec.style.setProperty('--soft', c.soft); sec.style.setProperty('--acc', c.accent);
+  sec.style.setProperty('--gain', c.gain); sec.style.setProperty('--loss', c.loss);
+  sec.style.setProperty('--btn', c.ground[0]);
+  if (c.follow) sec.style.setProperty('--follow', c.follow);
+  sec.querySelector('.bg').style.background = `linear-gradient(180deg, ${c.ground.join(', ')})`;
+  const svg = document.getElementById('a' + n), sh = c.shape || [];
+  ART[n] && ART[n](svg, c, sh);
+}
+const ART = {
+  2(svg, c, sh) {   // night: the day's index line sliding down in the top right, a falling star, an ember horizon + skyline
+    const K = window.C;
+    stars(svg, c.ink, 46, 3, 20, 700);
+    el('circle', { cx: 880, cy: 360, r: 440, fill: rgrad(svg, 'g2', sh[2], .22) }, svg);
+    // index line (descending, with a late dip), area under it
+    const pts = [[600, 220], [660, 214], [720, 250], [780, 238], [840, 300], [900, 330], [950, 398], [1008, 470]];
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    el('path', { d, stroke: sh[2], 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    el('circle', { cx: 1008, cy: 470, r: 14, fill: c.loss }, svg);
+    el('circle', { cx: 1008, cy: 470, r: 34, fill: c.loss, opacity: .3, filter: 'url(#gb)' }, svg);
+    fall(svg, sh[2], c.ink, 700, 40, 840, 190, 5);
+    // ember horizon + skyline
+    el('rect', { x: 0, y: 1150, width: 1080, height: 200, fill: lgrad(svg, 'em2', [[K.counter, 0], [K.counter, .5]]) }, svg);
+    skyline(svg, sh[0], 0, 9, 1290, 110);
+  },
+  3(svg, c, sh) {   // light moon-ash: a dusk sun sinking behind a skyline on the right; scrim keeps text clear
+    el('circle', { cx: 960, cy: 960, r: 340, fill: sh[2], opacity: .9 }, svg);
+    el('circle', { cx: 960, cy: 960, r: 560, fill: rgrad(svg, 'g3', sh[2], .5) }, svg);
+    for (let i = 0; i < 6; i++) el('rect', { x: 500, y: 880 + i * 40, width: 700, height: 4 + i * 4, fill: sh[0] }, svg);
+    skyline(svg, sh[1], 0, 14, 1090, 300, 520, 1100);
+    el('rect', { x: 0, y: 1146, width: 1080, height: 80, fill: c.ground[1] }, svg);
+    const sc = document.getElementById('sc3');
+    sc.style.background = `linear-gradient(90deg, ${c.ground[0]} 0%, ${c.ground[0]} 30%, rgba(230,232,238,0) 66%)`;
+    sc.style.opacity = .93;
+    const b = document.getElementById('a3b');
+  },
+  4(svg, c, sh) {   // dusk cobalt: rising yield line crossing a falling rupee line
+    stars(svg, c.ink, 30, 8, 20, 500);
+    el('circle', { cx: 860, cy: 520, r: 420, fill: rgrad(svg, 'g4', sh[0], .4) }, svg);
+    const x0 = 700, x1 = 1008;
+    el('line', { x1: x0, y1: 640, x2: x1, y2: 640, stroke: c.soft, 'stroke-width': 2, opacity: .5 }, svg);
+    const up = [[700, 600], [760, 590], [820, 560], [880, 500], [950, 420], [1008, 350]];
+    const dn = [[700, 360], [760, 380], [820, 420], [880, 480], [950, 540], [1008, 600]];
+    const path = a => a.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    el('path', { d: path(up), stroke: sh[2], 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    el('path', { d: path(dn), stroke: c.loss, 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    el('circle', { cx: 1008, cy: 350, r: 13, fill: sh[2] }, svg);
+    el('circle', { cx: 1008, cy: 600, r: 13, fill: c.loss }, svg);
+    // ember horizon
+    el('rect', { x: 0, y: 1190, width: 1080, height: 160, fill: lgrad(svg, 'em4', [[c.loss, 0], [c.loss, .45]]) }, svg);
+    skyline(svg, sh[1], 0, 31, 1300, 90);
+  },
+  5(svg, c, sh) {   // WILD: solar lattice. Panels in a perspective grid climbing to a sunburst of rays
+    const cx = 930, cy = 250;
+    el('circle', { cx, cy, r: 520, fill: rgrad(svg, 'g5', sh[2], .45) }, svg);
+    for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, r0 = 90, r1 = 150 + (i % 3) * 45; el('line', { x1: cx + Math.cos(a) * r0, y1: cy + Math.sin(a) * r0, x2: cx + Math.cos(a) * r1, y2: cy + Math.sin(a) * r1, stroke: sh[1], 'stroke-width': i % 3 ? 3 : 6, 'stroke-linecap': 'round', opacity: .4 }, svg); }
+    el('circle', { cx, cy, r: 90, fill: sh[1] }, svg);
+    el('circle', { cx, cy, r: 58, fill: sh[2] }, svg);
+    // perspective panel grid from the horizon at y 640 down to 1300
+    const hz = 1010, vx = 800;
+    for (let i = 0; i <= 12; i++) { const bx = -900 + i * 220; el('line', { x1: vx + (bx - vx) * .18, y1: hz, x2: bx, y2: 1380, stroke: sh[0], 'stroke-width': 3, opacity: .7 }, svg); }
+    for (let j = 0; j < 9; j++) { const t = Math.pow(j / 8, 1.8), y = hz + t * 340; el('line', { x1: 0, y1: y, x2: 1080, y2: y, stroke: sh[0], 'stroke-width': 3, opacity: .7 }, svg); }
+    el('rect', { x: 0, y: 1000, width: 1080, height: 350, fill: lgrad(svg, 'fd5', [[c.ground[0], 0], [c.ground[1], .0]]) }, svg);
+    // glint on one panel
+    el('polygon', { points: '660,1080 760,1080 790,1130 640,1130', fill: sh[2], opacity: .6 }, svg);
+    // a rising arrow (the +20%)
+    el('path', { d: 'M780 1290 L 860 1210 L 910 1250 L 1008 1130', stroke: c.accent, 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+  },
+  6(svg, c, sh) {   // night: gold-recovery bars rising as ember candles beside the list; a thin guide line
+    stars(svg, c.ink, 36, 12, 20, 600);
+    el('circle', { cx: 860, cy: 360, r: 420, fill: rgrad(svg, 'g6', sh[1], .25) }, svg);
+    const base = 1180, bars = [[96, sh[0]], [150, sh[1]], [210, sh[1]], [140, sh[0]], [270, sh[2]]];
+    bars.forEach(([h, f], i) => {
+      const x = 640 + i * 70;
+      el('line', { x1: x + 22, y1: base - h - 40, x2: x + 22, y2: base + 20, stroke: f, 'stroke-width': 4, opacity: .7 }, svg);
+      el('rect', { x, y: base - h, width: 44, height: h, rx: 6, fill: f }, svg);
+    });
+    el('line', { x1: 620, y1: base + 20, x2: 1008, y2: base + 20, stroke: c.soft, 'stroke-width': 2, opacity: .5 }, svg);
+    el('rect', { x: 0, y: 1230, width: 1080, height: 120, fill: lgrad(svg, 'em6', [[sh[1], 0], [sh[1], .35]]) }, svg);
+  },
+  7(svg, c, sh) {   // light moon-ash: a calendar page with the 4 ringed, a bookmark ribbon
+    el('circle', { cx: 880, cy: 560, r: 480, fill: rgrad(svg, 'g7', sh[0], .5) }, svg);
+    const x = 700, y = 330, w = 300, h = 380;
+    el('rect', { x: x + 14, y: y + 22, width: w, height: h, rx: 28, fill: sh[1], opacity: .22, filter: 'url(#gb)' }, svg);
+    el('rect', { x, y, width: w, height: h, rx: 28, fill: sh[1] }, svg);
+    el('rect', { x, y, width: w, height: 90, rx: 28, fill: c.loss }, svg);
+    el('rect', { x, y: y + 50, width: w, height: 40, fill: c.loss }, svg);
+    for (let i = 0; i < 3; i++) el('circle', { cx: x + 60 + i * 90, cy: y + 4, r: 12, fill: sh[2] }, svg);
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 5; q++) el('rect', { x: x + 30 + q * 50, y: y + 130 + r * 58, width: 30, height: 30, rx: 8, fill: sh[0], opacity: r === 1 && q === 3 ? 0 : .55 }, svg);
+    el('circle', { cx: x + 30 + 3 * 50 + 15, cy: y + 130 + 58 + 15, r: 34, fill: 'none', stroke: sh[2], 'stroke-width': 8 }, svg);
+    el('path', { d: `M${x + 220} ${y + 340} h56 v90 l-28 -22 l-28 22 z`, fill: sh[2] }, svg);
+  },
+  8(svg, c, sh) {   // ember dusk end: a skyline and one falling star out of frame
+    el('circle', { cx: 880, cy: 300, r: 520, fill: rgrad(svg, 'g8', '#fff', .35) }, svg);
+    fall(svg, sh[1], sh[2], 800, 60, 1010, 280, 6);
+    skyline(svg, sh[0], 0, 55, 1300, 160);
+    el('rect', { x: 0, y: 1300, width: 1080, height: 50, fill: sh[0] }, svg);
+  },
+};
+[2, 3, 4, 5, 6, 7, 8].forEach(paint);
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); }
+function seek() {}
+</script>
+</body></html>

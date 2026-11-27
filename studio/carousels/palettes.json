@@ -400,5 +400,55 @@
    "ground": "#0A0807",
    "accent": "#E0C068"
   }
+ ],
+ "postmarket-2026-11-27": [
+  {
+   "slide": 1,
+   "look": "falling-star-dusk",
+   "ground": "#081428",
+   "accent": "#5CE1FF"
+  },
+  {
+   "slide": 2,
+   "look": "night-index-slide",
+   "ground": "#22346A",
+   "accent": "#5CE1FF"
+  },
+  {
+   "slide": 3,
+   "look": "dusk-sun-skyline",
+   "ground": "#E6E8EE",
+   "accent": "#8F3A18"
+  },
+  {
+   "slide": 4,
+   "look": "yield-rupee-cross",
+   "ground": "#0F1F3D",
+   "accent": "#5CE1FF"
+  },
+  {
+   "slide": 5,
+   "look": "solar-lattice-flare",
+   "ground": "#C9D2E6",
+   "accent": "#8F3A18"
+  },
+  {
+   "slide": 6,
+   "look": "gold-lender-candles",
+   "ground": "#060E1E",
+   "accent": "#5CE1FF"
+  },
+  {
+   "slide": 7,
+   "look": "calendar-ring-ember",
+   "ground": "#F1F2F6",
+   "accent": "#5A1F0A"
+  },
+  {
+   "slide": 8,
+   "look": "ember-dusk-follow",
+   "ground": "#E8845A",
+   "accent": "#081428"
+  }
  ]
 }

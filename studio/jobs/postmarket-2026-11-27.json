@@ -10,14 +10,17 @@
   {
    "stage": "picks",
    "at": "2026-11-27T10:48:14Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T11:06:48Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
- "status": "open",
- "stage": "picks",
- "next": "desk-editor picks, then colorist + cover",
- "updated": "2026-11-27T10:48:14Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T11:06:48Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",

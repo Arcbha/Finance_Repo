@@ -1,0 +1,81 @@
+{
+ "title": "Sensex sheds 989 as rupee, oil and Fed bite",
+ "story": "postmarket-2026-11-27",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "postmarket-2026-11-27",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg"],
+ "concepts": [
+  {"id": "A", "name": "The Sensex constellation loses its last star", "chosen": true, "lead": "nightfall-constellation",
+   "ground": "grainy storybook nightfall: night ink to cobalt to haze, a thin ember horizon (crude) under layered hills",
+   "display": "Cabinet Grotesk 800, three lines, sentence case",
+   "focal": "one cyan shooting star breaking off the end of a star-chart line and falling toward the ember horizon",
+   "newMove": "constellation-chart-falling-star (the day's index line drawn as a constellation; its last star has broken loose and falls, an empty dashed ring left where it hung)",
+   "why": "A stranger reads 'the Sensex line fell out of the sky at dusk'; pumpjacks on the ridge = oil, a rupee coin setting = the weak rupee, nightfall = the close. Charged with this day; could not front another post unchanged."},
+  {"id": "B", "name": "Rupee sun setting into an oil sea", "chosen": false, "lead": "duotone", "ground": "ember dusk over a black sea",
+   "display": "Clash Display", "focal": "a rupee coin sun half-sunk into a sea of crude", "newMove": "coin-sunset",
+   "why": "Strong, but says only 'rupee' and loses the index fall that is the headline."},
+  {"id": "C", "name": "Fed eagle snatching a candle", "chosen": false, "lead": "code illustration", "ground": "cold cobalt",
+   "display": "Big Shoulders Display", "focal": "an eagle claw lifting a red candle", "newMove": "talon-candle",
+   "why": "The Fed is a third of the story; a US symbol fronting an Indian close misleads at a glance."}
+ ],
+ "moves": ["constellation-chart-falling-star", "empty-dashed-star-slot", "storybook-layered-ridges", "pumpjack-ridge-silhouettes", "setting-rupee-coin", "speckled-milky-way-band"],
+ "newMove": "constellation-chart-falling-star",
+ "palette": "colour tokens come from color.json (the colorist)",
+ "fonts": {"display": "Cabinet Grotesk 800", "body": "Inter 600 (kicker)"},
+ "layers": [
+  {"recipe": "nightfall-constellation", "out": "world.png", "seed": 1127, "grain": 6,
+   "pal": {"s0": "#060E1E", "s1": "#0F1F3D", "s2": "#22346A", "s3": "#3F5A9A", "s4": "#8A9CC8", "s5": "#E8845A", "s6": "#F3B48E",
+           "haze": "#8A9CC8", "star": "#EEF1F8", "ember": "#E8845A", "emberhot": "#F3B48E",
+           "streak0": "#5CE1FF", "streak1": "#B8F2FF", "streak2": "#EEF1F8", "pump": "#0B1630",
+           "coin": "#E8845A", "coinrim": "#A8461F", "l0": "#2A2F4F", "l1": "#14244A", "l2": "#0B1630",
+           "l0t": "#3F5A9A", "l1t": "#1E2C55", "l2t": "#12203F"},
+   "sky": [[0, "s0"], [330, "s1"], [640, "s2"], [860, "s3"], [960, "s4"], [1020, "s5"], [1060, "s6"]],
+   "ember": {"y0": 900, "y1": 1050, "x": 820, "col": "ember", "hot": "emberhot"},
+   "milky": {"p0": [1180, 40], "p1": [330, 1000], "width": 120},
+   "stars_n": 460, "star_floor": 900,
+   "constellation": [[110, 782], [218, 744], [318, 774], [428, 722], [536, 756], [636, 706], [742, 738]],
+   "slot": [836, 690], "head": [908, 968],
+   "coin": {"x": 262, "y": 1022, "r": 92, "col": "coin", "rim": "coinrim", "glow": "ember"},
+   "ridges": [
+    {"pts": [[0, 1062], [120, 1050], [260, 1068], [420, 1046], [560, 1060], [700, 1040], [860, 1058], [1000, 1044], [1080, 1052]], "col": "l0", "top": "l0t"},
+    {"pts": [[0, 1120], [160, 1098], [330, 1132], [520, 1104], [700, 1140], [880, 1110], [1080, 1128]], "col": "l1", "top": "l1t"},
+    {"pts": [[0, 1206], [200, 1180], [420, 1214], [640, 1186], [860, 1222], [1080, 1196]], "col": "l2", "top": "l2t"}
+   ],
+   "pumps": [[560, 1060, 0.9], [700, 1041, 0.7], [1010, 1045, 0.8]]}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "Sensex closed 83,339.26, down 989.33 points (-1.17%) on 27 Nov 2026", "cite": "Yahoo Finance ^BSESN close; Mint 3 PM live: Sensex down over 900 (studio/carousels/postmarket-2026-11-27/notes.md #2)"},
+  {"text": "Reasons: weak rupee (92.99/$), firm crude, Fed-hike fear", "cite": "Mint + ET (notes.md #4, #7); rupee: ET close 92.99, Yahoo USDINR 92.98"}
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "Sensex sheds 989 as rupee, oil and Fed bite",
+  "tension": "bite",
+  "focal": "one cyan shooting star falling out of a star-chart line toward a glowing horizon",
+  "oneThing": "the Sensex fell 989 points because the rupee, oil and the Fed hit at once",
+  "gap": "Why did a weak rupee and a US Fed fear drag Indian stocks down, and what comes before the RBI on 4 Dec?",
+  "typePx": 120,
+  "contrast": 17,
+  "score": 5,
+  "style": "storybook nightfall illustration poster",
+  "route": "own",
+  "build": "code",
+  "face": "none",
+  "story": {
+   "news": "Sensex fell 989 points to 83,339 and the Nifty 1% to 25,607 as the rupee hit 92.99, crude stayed firm and Fed-hike fear spread",
+   "shows": "At nightfall the day's index line hangs as a constellation; its last star breaks off and falls as a cyan shooting star toward an ember horizon where oil pumpjacks nod and a rupee coin sets",
+   "mode": "mix",
+   "why": "the constellation is the literal Sensex line, the falling star is the fall, the pumpjacks and the setting rupee are the causes, nightfall is the close"
+  },
+  "inspiration": [
+   {"ref": "studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg",
+    "took": "storybook night-sky treatment: grainy speckled milky way, four-point stars, layered illustrated hills, dusk gradient",
+    "ours": "own route: the Sensex line as a constellation losing its last star, pumpjacks and a setting rupee coin on the ridge; no figure, animal or text from the book"}
+  ]
+ }
+}

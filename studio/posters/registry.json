@@ -812,5 +812,38 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-11-27-cover": {
+  "date": "2026-11-27",
+  "title": "Sensex sheds 989 as rupee, oil and Fed bite",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-11-27",
+  "story": "postmarket-2026-11-27",
+  "recipe": "nightfall-constellation",
+  "recipes": [
+   "nightfall-constellation"
+  ],
+  "moves": [
+   "constellation-chart-falling-star",
+   "empty-dashed-star-slot",
+   "storybook-layered-ridges",
+   "pumpjack-ridge-silhouettes",
+   "setting-rupee-coin",
+   "speckled-milky-way-band"
+  ],
+  "newMove": "constellation-chart-falling-star",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Cabinet Grotesk 800",
+   "body": "Inter 600 (kicker)"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-11-27/cover-bm-20261126-173349-shots-postmarket-2026-11-27.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-11-27-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
