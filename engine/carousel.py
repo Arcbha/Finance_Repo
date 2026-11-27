@@ -379,7 +379,7 @@ def slide_html(s, n, N, T, transparent=False):
 # ---------------------------------------------------------------- render
 MEASURE_JS = """() => [...document.querySelectorAll('[data-t]')].filter(e => e.textContent.trim()).map(e => {
   const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-  const kids = [...e.querySelectorAll('span')].map(k => getComputedStyle(k).color);
+  const kids = [...e.querySelectorAll('span,b,strong')].map(k => getComputedStyle(k).color);
   return {text: e.textContent.trim(), x: r.left, y: r.top, w: r.width, h: r.height, size: parseFloat(cs.fontSize),
           weight: parseInt(cs.fontWeight), color: cs.color, kids,
           ls: [e, ...e.querySelectorAll('*')].map(k => getComputedStyle(k)).filter(c => c.letterSpacing !== 'normal' && parseFloat(c.letterSpacing) !== 0).length,
@@ -847,10 +847,89 @@ def follow3_problems(slug, slides):
             probs.append("slide 3 uses the rejected \"Follow us here\" + swoosh-arrow kit (studio/BAD-VISUAL-VOCABULARY.md V-01): invent the pointer as an object of this post's world")
         if s3.get("followStyle") == "footer":
             probs.append("slide 3 `followStyle: footer` is the rejected plain sentence footer (studio/BAD-VISUAL-VOCABULARY.md V-01): give the nudge a form from this post's world")
+        if slug not in NOVELTY_GRANDFATHERED:          # built before the follow no-repeat rule (2026-11-27 evening); seeded in pointers.json
+            probs += follow_novelty(slug, s3)
         last = slides[-1]
         copyN = [str(x).strip() for x in (last.get("copy") or [])]
         if "Follow Rupee" in copyN and "Mechanics" in copyN:
             probs.append("the solo follow slide stacks \"Follow Rupee / Mechanics\" as a big two-line block (studio/BAD-VISUAL-VOCABULARY.md V-01)")
+    return probs
+
+
+POINTERS = ROOT / "studio/follow/pointers.json"
+NOVELTY_GRANDFATHERED = {"gold-rebound", "postmarket-2026-11-27", "evening-2026-11-27"}
+PLAIN_CARRIERS = {"", "footer", "sentence", "text", "line", "plain", "none", "caption", "footer line", "footer sentence"}
+STOP = set("a an the of to on in at by with from and or its it is up into onto over for that this which as".split())
+
+
+def _kw(t):
+    return {w for w in re.findall(r"[a-z]+", str(t).lower()) if w not in STOP and len(w) > 2}
+
+
+def chrome_pixel_contrast(d, slides, meas, pad=14):
+    from PIL import Image
+    wm = f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}"
+    lum = lambda c: 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+    import numpy as np
+
+    def lin(a):
+        a = a / 255.0
+        return np.where(a <= 0.03928, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    low = []
+    for i, (s, m) in enumerate(zip(slides, meas), 1):
+        f = d / "out" / f"{i:02d}.png"
+        if not f.exists():
+            continue
+        im = np.asarray(Image.open(f).convert("RGB").resize((W, H)), dtype=float)
+        L = lum(lin(im))
+        for x in m:
+            t = x["text"]
+            if not (t == wm or t == BRAND.get("tagline") or t.startswith("Swipe") or re.fullmatch(r"\d\d / \d\d", t)):
+                continue
+            x0, y0 = max(0, int(x["x"]) - pad), max(0, int(x["y"]) - pad)
+            x1, y1 = min(W, int(x["x"] + x["w"]) + pad), min(H, int(x["y"] + x["h"]) + pad)
+            ring = np.ones((y1 - y0, x1 - x0), bool)
+            ring[pad:-pad or None, pad:-pad or None] = False          # only the band around the text: what it sits on
+            bg = L[y0:y1, x0:x1][ring]
+            if bg.size == 0:
+                continue
+            for c in [x["color"], *x["kids"]]:
+                rgb = np.array(css_rgb(c), dtype=float)
+                lt = float(lum(lin(rgb)))
+                ratio = (np.maximum(lt, bg) + 0.05) / (np.minimum(lt, bg) + 0.05)
+                r10 = float(np.percentile(ratio, 10))
+                if r10 < 3.0:
+                    low.append(f"{i} “{t[:16]}” {c} {r10:.1f}:1")
+                    break
+    return low
+
+
+def follow_novelty(slug, s3, rest=8):
+    """slide 3's follow call is invented per post (editor 2026-11-27: "this dotted star going upwards was also repeated design
+    from previous post. Why our creativity is limited"): `followPointer` (what points to Instagram's Follow — object + path) and
+    `followCarrier` (what the "Follow Rupee Mechanics" line sits on or in — never a plain sentence footer), and neither the
+    style, the pointer nor the carrier may echo any of the last `rest` posts (studio/follow/pointers.json)."""
+    probs = []
+    ptr, car, sty = str(s3.get("followPointer", "")).strip(), str(s3.get("followCarrier", "")).strip(), str(s3.get("followStyle", "")).strip()
+    if len(_kw(ptr)) < 3:
+        probs.append("slide 3 has no `followPointer` (what in this post's world points to Instagram's Follow, and how — e.g. \"the crane's hook cable pulled up to the header\")")
+    if car.lower() in PLAIN_CARRIERS:
+        probs.append("slide 3 has no `followCarrier` (the object the \"Follow Rupee Mechanics\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)")
+    reg = json.loads(POINTERS.read_text()) if POINTERS.exists() else {"posts": {}}
+    posts = reg.setdefault("posts", {})
+    recent = sorted(((v.get("at", ""), k, v) for k, v in posts.items() if k != slug), reverse=True)[:rest]
+    for _, k, v in recent:
+        if sty and sty.lower() not in ("object",) and sty.lower() == str(v.get("style", "")).lower():
+            probs.append(f"slide 3 `followStyle: {sty}` repeats {k} — invent a new follow form for this post")
+        for name, mine, theirs in (("pointer", ptr, v.get("pointer", "")), ("carrier", car, v.get("carrier", ""))):
+            a_, b_ = _kw(mine), _kw(theirs)
+            if a_ and b_ and len(a_ & b_) / len(a_ | b_) >= 0.5:
+                probs.append(f"slide 3's follow {name} \"{mine[:50]}\" echoes {k} (\"{str(theirs)[:50]}\") — make one of this post's own world")
+    if ptr or car:
+        posts[slug] = {"at": posts.get(slug, {}).get("at") or datetime.now().astimezone().isoformat(timespec="seconds"),
+                       "style": sty, "pointer": ptr, "carrier": car}
+        POINTERS.parent.mkdir(parents=True, exist_ok=True)
+        POINTERS.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n")
     return probs
 
 
@@ -1086,6 +1165,9 @@ def audit(slug, d, spec, slides, theme, meas):
         fails += 0 if ok else 1
         rows.append(f"{'✓' if ok else '✗'} {name} · {seen} · want {want}")
 
+    def note(name, seen, want):                      # guidance, never a fail (editor 2026-11-27: "guidelines are guidelines and not rules")
+        rows.append(f"◦ {name} · {seen} · guide {want}")
+
     N = len(slides)
     lo, hi = LIMITS["slides"]
     check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
@@ -1132,6 +1214,19 @@ def audit(slug, d, spec, slides, theme, meas):
     check("Text fits its box", not over, "; ".join(over) or "no overflow", "no clipped text")
     check("Safe area", not outside, "; ".join(outside) or f"all inside {MARGIN} px margins", f"text inside {MARGIN} px sides")
     check("Text contrast", not low, "; ".join(low) or "all ≥ 4.5:1 (large ≥ 3:1)", "WCAG AA")
+    # the wordmark, count and footer measured on the rendered pixels around them, not the declared background (editor
+    # 2026-11-27: "the contrast of Mechanics header is weird" — a near-white "Rupee" over a cream cover passed on data-bg)
+    chrome_low = chrome_pixel_contrast(d, slides, meas)
+    ct0 = slides[0].get("coverTest") or {}
+    eart = [x for x in (ct0.get("inspiration") or []) if "editor-assets/" in str(x.get("ref", ""))]
+    if eart:
+        pdir = ROOT / "studio/posters" / str(slides[0].get("poster", "")) if slides[0].get("poster") else None
+        has_side = bool(pdir and (pdir / "lineage.jpg").exists())
+        note("Art lineage", (f"route {ct0.get('route', '—')} · " + (ct0.get("lineage") or "no coverTest.lineage yet")[:120]
+                             + (" · lineage.jpg ✓" if has_side else " · no lineage.jpg")),
+             "COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it")
+    check("Header contrast (pixels)", not chrome_low, "; ".join(chrome_low) or "wordmark + footer readable on the real pixels",
+          "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)")
     uncited = []
     for i, s in enumerate(slides, 1):
         vals = [s] if s["type"] == "figure" else [s["left"], s["right"]] if s["type"] == "compare" else [it for it in s.get("items", []) if it.get("value")] if s["type"] == "steps" else []
@@ -1547,6 +1642,12 @@ def preview(slug, d, spec, files, ok):
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ preview → studio/previews/carousels/{slug}/ ({len(slides)} slides) + studio/previews/index.json")
     sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
+    try:                                     # bookmark art: used only if this post shows it, else released (editor 2026-11-27)
+        from schedule import art_settle
+        for line in art_settle(slug):
+            print("  artwork " + line)
+    except Exception as e:
+        print(f"  artwork settle skipped: {e}")
 
 
 # ---------------------------------------------------------------- main

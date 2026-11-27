@@ -116,6 +116,24 @@ Choose by the story's context and the 3-second test, not by habit; vary it post 
 (`own` | `heavy-copy` | `as-is` | `real-photo` | `mix`) and one line of why in `inspiration[].ours`.
 What still holds: never the reference's brand name, logo or copy text; never an AI-generated likeness or photoreal fake of a real
 person, and never a real person shown doing what they didn't; colour still goes through the colorist; the cover still drives the story (§8).
+
+## 7e. Bookmarks — chosen by fit, a visible thread, full creative freedom (editor 2026-11-27: "guidelines are guidelines and not rules. It should expand the horizon and not limit")
+Context: the 27 Nov evening cover took the oldest bookmark (a taped sculptural head) for a bank-liquidity story, borrowed only its
+"treatment", and the result shared nothing a viewer could see; the post-market's storybook page went the same way and was then
+replaced. Two fixes, both guidance for the artist, not fences:
+- **Choose by fit.** A scheduled run gets every unused bookmark as a candidate (`schedule.py art auto` → `candidates`). After the
+  stories are picked, look at each picture and choose the one whose subject, mood, composition or drawing style can carry *today's*
+  story (`art choose <bookmark> <date> --slot <slot> --note "why it fits"`). If none fits, take none — the bookmarks wait for a
+  better story and the cover is made in code. A forced match is worse than no match.
+- **Leave a thread the editor can see.** The editor picked that picture because something in it moved them. Whatever route you
+  take (§7d — own, heavy copy, as-is, mix, all open), aim for at least one thing a viewer would recognise from it: the composition,
+  the drawing style or texture, a figure's pose, the palette treatment, the light, the mood, the world. Then go further than the
+  picture did — that is the point. Record `coverTest.lineage` (one line: what carried over and what you added) and build a
+  side-by-side `studio/posters/<slug>-cover/lineage.jpg` (bookmark | our cover) so the editor sees the thread. Going fully your
+  own way is allowed when it is clearly the better post; say in `lineage` what the picture opened up and why the story wanted more.
+- **Used means on the post.** `art use` only reserves a picture; `art settle` (run by carousel.py) marks it used if the final post
+  shows it and releases it otherwise, so a replaced or set-aside picture is offered again.
+The audit shows "Art lineage" as a note (◦), never a fail.
 This overrides "code-built only" (§7b), "a photo is raw material only" (§7c) and "never copy a reference's subject" wherever they appear.
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)

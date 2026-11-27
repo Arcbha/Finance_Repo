@@ -57,7 +57,7 @@ strong default, not an absolute ban (editor 2026-11-27: "Not necessary — it co
 ```
 RM Inbox → Pre & Post shows it as a newsletter. **Build this** (with an optional note) → `status: chosen` + a build request.
 **Skip today** → `status: skipped`. No choice by `decide_by` → the scheduler takes `top` (`status: auto`) and builds it with the
-next artwork on the shelf (`schedule.py art auto <date> --slot <edition>`; slot `any` art is taken too).
+bookmark that fits the subject (`schedule.py art auto <date> --slot <edition>` → candidates → `art choose`, COVER-PLAYBOOK §7e; slot `any` art is taken too).
 
 ## 5. The deep-dive carousel (8 slides, no summary slide)
 | # | slot | job |
