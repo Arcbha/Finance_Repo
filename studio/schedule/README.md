@@ -115,7 +115,7 @@ bookmarks that have pictures.
 | Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
 | Live bar → Needs you in the Claude app → Open the chat | — (job on a `claude/*` branch, `where: chat`, `session_url`) | you answer in that chat |
 | Live bar → Retry | same kind again | — |
-| Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` | build-now |
+| Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` **and** the RM kick scheduled tasks → `engine/kick.sh` (E-057) | build-now |
 
 - **build-now** runs requests oldest first, one at a time, and dispatches itself again while any wait.
 - **Claude accounts** (`engine/claude_run.sh`, `engine/accounts.py`, state `studio/schedule/accounts.json`): secrets
@@ -154,3 +154,13 @@ market days. The agenda, the never-a-repeat rule, the 8-slide format and the acc
   → nothing; else `status: auto`, `chosen = top` → build. Evening only: every account < 15 % weekly → skipped.
 - The app's Midday / Evening switch sets `enabled` on both runs of that edition (menu + build).
 - Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `PREFER=<request prefer> accounts.py order`.
+
+## Two clocks (E-057, 2026-11-27)
+
+GitHub drops most scheduled-workflow events (27 Nov: `schedule.yml` ran twice in ~20 expected slots; the 15:20 post-market
+timer and the 10:30/11:30 deep-dive timers never fired). So every GitHub-kind run has a second clock: the claude.ai
+scheduled tasks **RM kick** (07:01, 15:21 and 10:31/11:31/18:31/19:31 IST, Mon–Fri) run `engine/kick.sh`, which does what
+`schedule.yml` does — `schedule.py ingest` + `github-queue` — and pushes the queue as a `schedule: kick` commit on a
+claude/ branch; the automerge Action merges it into main and starts build-now. Both clocks are idempotent
+(`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
+`python3 engine/schedule.py missed` lists today's runs whose window closed unqueued; kick.sh prints it every time.

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# engine/kick.sh — the second clock for scheduled posts (E-057, editor 2026-11-27: "it's a simple instruction").
+# GitHub drops most cron events of .github/workflows/schedule.yml (27 Nov: 2 runs out of ~20; the 07:00 and 15:20 timers
+# never fired), so claude.ai scheduled tasks (RM kick · 07:01 / 10:31 / 11:31 / 15:21 / 18:31 / 19:31 IST, Mon–Fri) run
+# this too. It does exactly what schedule.yml does — queue every due run for build-now — and lands it on a claude/ branch
+# whose commit starts "schedule: kick"; the automerge Action merges that into main and starts build-now.
+# Safe to run any time and any number of times: a run already queued has studio/schedule/runs/<date>-<id>.json.
+set -euo pipefail
+main() {   # whole body parsed before the checkout below can rewrite this file
+cd "$(git rev-parse --show-toplevel)"
+export TZ=Asia/Kolkata
+branch=$(git rev-parse --abbrev-ref HEAD)
+case "$branch" in claude/*) ;; *) branch="claude/kick-$(date +%Y%m%d-%H%M)";; esac
+git fetch -q origin main
+git checkout -q -B "$branch" FETCH_HEAD
+python3 engine/schedule.py ingest
+out=$(python3 engine/schedule.py github-queue)
+echo "$out"
+n=$(sed -n 's/^QUEUED //p' <<<"$out")
+python3 engine/schedule.py missed || true
+if [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork)" ]; then
+  echo "KICK nothing due"; exit 0
+fi
+git add -A studio/schedule studio/artwork
+git commit -q -m "schedule: kick — ${n} run(s) queued for build-now"
+ok=""
+for i in 1 2 3 4; do git push -q -u origin "HEAD:$branch" && ok=1 && break; sleep $((i*4)); done
+if [ -z "$ok" ]; then branch="claude/kick-$(date +%Y%m%d-%H%M%S)"; git push -q -u origin "HEAD:$branch"; fi
+echo "KICK queued ${n} on $branch — automerge lands it on main and starts build-now"
+}
+main "$@"; exit
