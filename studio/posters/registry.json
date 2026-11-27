@@ -723,5 +723,83 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "gold-rebound-s3": {
+  "date": "2026-11-27",
+  "title": "The bounce came from a pause",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "sand-frozen-mid-fall",
+   "canvas-drawn-gilded-object",
+   "chain-reprise-from-cover",
+   "slack-chain-over-plinth-edge",
+   "walnut-lamp-room",
+   "open-left-text-column",
+   "accent-rehook-line",
+   "jewellers-swing-tag-follow",
+   "hallmark-charm-chain-pointer"
+  ],
+  "newMove": "sand-frozen-mid-fall",
+  "palette": {
+   "ground": "#4A2A1A",
+   "deep": "#0A0807",
+   "accent": "#E0C068",
+   "type": "#F3EAD8",
+   "type_secondary": "#B9AE9A",
+   "rim": "#FFD9A0"
+  },
+  "fonts": {
+   "display": "Big Shoulders Display 800",
+   "body": "Satoshi 500/700"
+  },
+  "references": [
+   "studio/posters/gold-rebound-cover/poster.html",
+   "studio/posters/trump-tariff-exporters-s3/poster.jpg"
+  ],
+  "file": "studio/posters/gold-rebound-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "gold-rebound-cover": {
+  "date": "2026-11-27",
+  "title": "Gold's holiday bounce comes with a Fed bill",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "gold-rebound",
+  "story": "gold-rebound",
+  "recipe": "editor-gold",
+  "recipes": [
+   "editor-gold"
+  ],
+  "moves": [
+   "photo-chain-cloned-into-longer-drops",
+   "mirrored-ground-extension",
+   "contact-shadow-under-added-gold",
+   "warm-haze-behind-figure",
+   "gilded-gradient-type",
+   "claim-split-around-focal",
+   "right-aligned-claim-blocks",
+   "tension-word-in-counter-colour",
+   "soft-elliptical-text-shade"
+  ],
+  "newMove": "photo-chain-cloned-into-longer-drops",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Big Shoulders Display 800 (editor 2026-11-27: Boska rejected)",
+   "body": "Inter 600 (kicker)"
+  },
+  "references": [
+   "studio/editor-assets/gold-rebound/cover-inspiration.webp"
+  ],
+  "file": "studio/posters/gold-rebound-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

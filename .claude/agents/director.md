@@ -89,3 +89,5 @@ Two variants, named by the caller:
 ## Report
 - Phase A: narration · open questions · planned shots.
 - Phase B: `✓ compiled · <n> shots · <duration>s · cut: <what>` and the techniques used.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

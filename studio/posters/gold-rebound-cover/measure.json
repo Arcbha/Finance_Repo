@@ -1,0 +1,53 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "27 November · Gold",
+   "px": 30,
+   "l": 721.796875,
+   "r": 1008,
+   "t": 132,
+   "b": 162,
+   "cite": "G1: spot gold +1.6% on Fri 27 Nov — news/inbox/gold-rebound/article.md (para 1) + article-et.md (09:01:51 IST); studio/carousels/gold-rebound/notes.md",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Gold’s holiday bounce",
+   "px": 96,
+   "l": 742.171875,
+   "r": 1008,
+   "t": 192,
+   "b": 480,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Big Shoulders Display"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "comes with a Fed bill.",
+   "px": 132,
+   "l": 526.21875,
+   "r": 1008,
+   "t": 996,
+   "b": 1256,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Big Shoulders Display"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": []
+}

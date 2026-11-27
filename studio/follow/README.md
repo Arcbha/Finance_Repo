@@ -17,6 +17,9 @@ Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and 
 - **Gate "Follow visible"**: OCR reads "Follow Rupee Mechanics" off the rendered slide 3 and last slide — the spec alone is not proof.
 - carousel.json, the gate and an example: engine/CAROUSEL.md § Slide 3.
 
+## Bad visual vocabulary
+The rejected follow looks (label + swoosh arrow, plain sentence footer, stacked "Follow Rupee / Mechanics" end slide) are entry V-01 of `studio/BAD-VISUAL-VOCABULARY.md`: the rules here still hold, the look is invented per post.
+
 ## The rule
 1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
    Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.

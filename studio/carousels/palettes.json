@@ -344,5 +344,61 @@
    "ground": "#1F5C63",
    "accent": "#D4F03C"
   }
+ ],
+ "gold-rebound": [
+  {
+   "slide": 1,
+   "look": "editor-statue-more-gold",
+   "ground": "#0A0807",
+   "accent": "#E0C068"
+  },
+  {
+   "slide": 2,
+   "look": "hallmark-bar-ledger",
+   "ground": "#EFE7D6",
+   "accent": "#8A5A00"
+  },
+  {
+   "slide": 3,
+   "look": "held-breath-hourglass-swing-tag",
+   "ground": "#4A2A1A",
+   "accent": "#E0C068"
+  },
+  {
+   "slide": 4,
+   "look": "assay-tile-shelf",
+   "ground": "#0D2230",
+   "accent": "#C8D8E8"
+  },
+  {
+   "slide": 5,
+   "look": "gilt-icon-seesaw",
+   "ground": "#C9962B",
+   "accent": "#0A0807"
+  },
+  {
+   "slide": 6,
+   "look": "tablet-sketch-three-dials",
+   "ground": "#D6CEBF",
+   "accent": "#3340C8"
+  },
+  {
+   "slide": 7,
+   "look": "idol-after-hours",
+   "ground": "#1E1510",
+   "accent": "#E0C068"
+  },
+  {
+   "slide": 8,
+   "look": "bullion-dealer-slip",
+   "ground": "#F4EEDC",
+   "accent": "#8A5A00"
+  },
+  {
+   "slide": 9,
+   "look": "struck-bullion-coin",
+   "ground": "#0A0807",
+   "accent": "#E0C068"
+  }
  ]
 }

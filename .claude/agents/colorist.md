@@ -57,3 +57,5 @@ Run `python3 engine/color_gate.py <dir>`. For each colour it lists: keep it (it 
 choose: `colorist chose <slug> · accent <hex> · counter <hex> · ground <hex> · grade <one line>`.
 check: `colorist <n>/2 · PASS|FIX|ESCALATE · <gates failed> · <k> fixes`, then the fix lines.
 learn: `colorist learned <n> reference(s) · COLOR.md <k> rules · gates: <changes>`.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

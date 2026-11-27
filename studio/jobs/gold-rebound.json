@@ -1,0 +1,78 @@
+{
+ "id": "gold-rebound",
+ "started": "2026-11-27T07:18:36Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-27T07:18:36Z",
+   "note": "/carousel gold-rebound"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-27T07:19:45Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-27T07:20:44Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T07:27:28Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T07:32:52Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T07:33:31Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T07:38:16Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-11-27T07:56:33Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-11-27T07:57:15Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-11-27T07:58:36Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-11-27T08:11:52Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-11-27T08:12:19Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-11-27T08:13:42Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-27T08:15:41Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T08:16:46Z"
+  }
+ ],
+ "command": "/carousel gold-rebound",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T08:16:46Z",
+ "branch": "claude/hopeful-einstein-cjwm9o",
+ "where": "chat",
+ "agent": "desk-editor",
+ "progress": "final",
+ "heartbeat": "2026-11-27T08:12:04Z",
+ "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
+}

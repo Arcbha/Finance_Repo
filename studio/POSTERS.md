@@ -70,6 +70,7 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 4. `python3 engine/poster.py curve` shows the curve: moves per poster, cumulative distinct moves, ratings over time.
 
 ## 6. Do-not list
+- Don't redraw a real sculpture or photographic hero in code when the editor hands over a real image for it (gold-rebound 2026-11-27, editor: "The statue you made is comically, carton whereeas my refernce was real statue type which could be used as Hero Image gnere for hte poster" · "use the statue in its same shape size manner … just have more gold on it"). A code-raymarched bust reads as a cartoon next to a real marble photo. Use the editor's image as the hero, and build any additions from its own pixels (clone/warp the real gold) or photoreal to match. COVER-PLAYBOOK §7c code-drawn faces suit illustrated styles, not a real-statue hero genre.
 - Never type a colour the colorist hasn't approved (`studio/posters/<slug>/color.json`; render is blocked otherwise).
 - Never carry over a reference's brand name, logo or copy text (replicate mode included). Its figure, pose and composition may be copied heavily and customised when that looks best (COVER-PLAYBOOK §7d).
 - Never an AI-generated likeness of a real person. A face is either drawn in code in the post's illustration style (editor 2026-11-27, COVER-PLAYBOOK §7c — stylised, never a photoreal fake) or fed by a real photo (any source, P12) with its source URL.

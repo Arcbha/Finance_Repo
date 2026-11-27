@@ -1,0 +1,286 @@
+{
+ "story": "gold-rebound",
+ "title": "Gold's holiday bounce comes with a Fed bill",
+ "theme": "noir",
+ "supersample": 2,
+ "facts": "studio/carousels/gold-rebound/notes.md (A = Mint, B = ET; editor 2026-11-27: these two only; every on-screen figure in both)",
+ "fonts": {
+  "head": "Big Shoulders Display",
+  "body": "Satoshi"
+ },
+ "acronyms": [
+  "US",
+  "AI",
+  "MCX",
+  "VT",
+  "Fed",
+  "Ag",
+  "Pd",
+  "Pt",
+  "Au"
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 3,
+  "BODY 2": 4,
+  "REHOOK 2": 4,
+  "BODY 3": 5,
+  "REHOOK 3": 5,
+  "BODY 4": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "gold-rebound-cover",
+   "title": "Gold's holiday bounce comes with a Fed bill.",
+   "kicker": "27 November · Gold",
+   "slot": "signature",
+   "component": "HOOK",
+   "look": "editor-statue-more-gold",
+   "source": "editor art: the editor's statue (studio/editor-assets/gold-rebound/cover-inspiration.webp) as it is, more gold added in code by the poster-artist",
+   "palette": {
+    "ground": "#0A0807",
+    "accent": "#E0C068"
+   },
+   "cite": "notes.md G1 G2 F3"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "Gold, 25–27 November",
+    "Up from its lowest",
+    "in over a year.",
+    "+1.6%",
+    "Gold's price on Friday, to $3,622.91 an ounce.",
+    "about 2%",
+    "MCX gold",
+    "The price of gold futures on MCX, India's commodity exchange, rose about 2%.",
+    "about 2.7%",
+    "This week",
+    "Gold is up about 2.7% this week, as of Friday."
+   ],
+   "slot": "data",
+   "component": "LOCK-IN",
+   "look": "hallmark-bar-ledger",
+   "source": "data:stamped gold bars",
+   "palette": {
+    "ground": "#EFE7D6",
+    "accent": "#8A5A00"
+   },
+   "cite": "notes.md G1 (+1.6%, $3,622.91) · G2 (lowest in over a year, Wed) · G5 (MCX about 2%) · G3 (week about 2.7%)",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/gold-rebound-s3/poster.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "Why gold bounced",
+    "The bounce came from a pause.",
+    "US markets shut on Thursday for Thanksgiving. The selloff in tech and AI shares paused. Selling of gold eased.",
+    "Meanwhile, silver rose nearly three times as much as gold.",
+    "Follow Rupee Mechanics",
+    "Markets move every day. We explain why."
+   ],
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "look": "held-breath-hourglass-swing-tag",
+   "source": "poster-artist: code-built gilded hourglass, sand stopped mid-fall, the cover's chain on the plinth",
+   "palette": {
+    "ground": "#4A2A1A",
+    "accent": "#E0C068"
+   },
+   "cite": "notes.md D1 D2 D3 S2",
+   "chromeInk": "light",
+   "art": "a gilded hourglass on marble whose gold sand has stopped mid-fall, the cover's chain slack over the plinth edge; the follow call is a polished gold jeweller's swing tag tied to that chain, and a fine gold chain with a hallmark charm hangs from the top edge toward Instagram's Follow",
+   "textOn": "scrim",
+   "follow": "updates-why",
+   "followArrow": "up",
+   "followArrowTip": [
+    0.356,
+    0.0
+   ],
+   "followStyle": "object"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "The other metals",
+    "Silver led",
+    "the bounce.",
+    "+4.6%",
+    "Silver's price on Friday, to $43.40 an ounce.",
+    "Ag",
+    "Silver",
+    "Pd",
+    "Palladium",
+    "+3.3%",
+    "Pt",
+    "Platinum",
+    "+2.6%",
+    "Au",
+    "Gold",
+    "All four are on track for a weekly gain.",
+    "The force that pushed gold down is still in place."
+   ],
+   "slot": "data",
+   "component": "BODY 2",
+   "look": "assay-tile-shelf",
+   "source": "data:assay element tiles",
+   "palette": {
+    "ground": "#0D2230",
+    "accent": "#C8D8E8"
+   },
+   "cite": "notes.md S1 (+4.6%, $43.40) · P1 (platinum +2.6%) · P2 (palladium +3.3%) · P3 (weekly gains)",
+   "chromeInk": "light"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "The Fed's bill",
+    "Higher rates",
+    "weigh on gold.",
+    "US growth and inflation ran hot.",
+    "Markets expect Fed hikes next month and in early 2027.",
+    "Fed rates",
+    "Gold",
+    "Gold pays zero interest.",
+    "So what decides whether this bounce lasts?"
+   ],
+   "slot": "wild",
+   "wild": true,
+   "component": "BODY 3",
+   "look": "gilt-icon-seesaw",
+   "source": "claude: Byzantine gold-leaf icon panel × mechanical balance (rates as weights)",
+   "palette": {
+    "ground": "#C9962B",
+    "accent": "#0A0807"
+   },
+   "cite": "notes.md F1 F2 F3 F4",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "What decides the next move?",
+    "An analyst names",
+    "three dials.",
+    "Ross Maxwell of VT Markets says the timing depends on “real interest rates, the US dollar and investment flows”.",
+    "Real rates",
+    "US dollar",
+    "Flows",
+    "Real interest rates mean interest rates after inflation.",
+    "Investors remain cautious."
+   ],
+   "slot": "explainer",
+   "component": "BODY 4",
+   "look": "tablet-sketch-three-dials",
+   "source": "film-style:ipad-sketch",
+   "palette": {
+    "ground": "#D6CEBF",
+    "accent": "#3340C8"
+   },
+   "cite": "notes.md Q1 Q2 X1",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "The closing line",
+    "Gold dressed up for a holiday.",
+    "Markets expect the Fed's bill next month.",
+    "Save this, and send it to a friend who holds gold."
+   ],
+   "slot": "signature-return",
+   "component": "CLOSING",
+   "look": "idol-after-hours",
+   "source": "editor art: the editor's statue returns, dimmed, its own single chain only (the extra gold came off)",
+   "palette": {
+    "ground": "#1E1510",
+    "accent": "#E0C068"
+   },
+   "cite": "notes.md F3 (closing line, no new figures)",
+   "cta": "Save this, and send it to a friend who holds gold.",
+   "chromeInk": "light"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/gold-rebound/build/slide-8.png",
+   "frame": 0,
+   "y": 0.5,
+   "copy": [
+    "27 November · Gold",
+    "The week,",
+    "on one slip.",
+    "Wednesday: gold's lowest in over a year.",
+    "Friday: a US holiday pause lifted it.",
+    "Silver bounced hardest of the four metals.",
+    "Markets expect a Fed rate hike next month.",
+    "Next: real rates, the dollar and flows.",
+    "Fri",
+    "27 Nov"
+   ],
+   "slot": "data",
+   "component": "CLOSING",
+   "look": "bullion-dealer-slip",
+   "source": "data:dealer slip",
+   "receipt": true,
+   "palette": {
+    "ground": "#F4EEDC",
+    "accent": "#8A5A00"
+   },
+   "cite": "notes.md: summary of G2, D1, S2, F3, Q1 (no new figures)",
+   "chromeInk": "dark"
+  },
+  {
+   "type": "end",
+   "follow": "commodity-wallet",
+   "line": "Gold, oil, metals: the moves that reach your wallet.",
+   "cta": "Follow Rupee Mechanics for commodity moves, explained.",
+   "clip": {
+    "src": "studio/carousels/gold-rebound/build/slide-9.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "copy": [
+    "Gold, oil, metals: the moves that reach your wallet.",
+    "Follow Rupee Mechanics for commodity moves, explained.",
+    "Rupee Mechanics",
+    "Gold · oil · metals · explained"
+   ],
+   "slot": "follow",
+   "component": "CTA",
+   "look": "struck-bullion-coin",
+   "source": "follow:commodity-wallet · claude: a minted bullion coin with the brand struck on its face",
+   "palette": {
+    "ground": "#0A0807",
+    "accent": "#E0C068"
+   },
+   "chromeInk": "light"
+  }
+ ],
+ "caption": "Gold's holiday bounce comes with a Fed bill.\n\nOn Friday, gold rose 1.6% to $3,622.91 an ounce, after touching its lowest price in over a year on Wednesday. Gold futures on MCX rose about 2%, and silver jumped 4.6%.\n\nThe lift came from a pause: US markets shut for Thanksgiving, and the selloff in tech and AI shares took a break. The weight is still there. Strong US growth and faster October inflation have markets expecting Fed rate hikes next month and again in early 2027, and gold pays zero interest.\n\nWhat decides the next move, says Ross Maxwell of VT Markets: real interest rates, the US dollar and investment flows.\n\nSave this, and send it to a friend who holds gold.\n\nAnalyst views quoted are theirs. For education, not advice. Prices are Friday's, as of midday India time.",
+ "editorOverrides": {
+  "editorArt": "The statute is not good. Dont render a fresh composition the iamge I had shared , use the statue in its same shape size manner and use that as cover art just have more gold on it"
+ }
+}

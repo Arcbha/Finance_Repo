@@ -1,0 +1,25 @@
+# Bad visual vocabulary
+
+Visual moves the editor has named **bad taste**. Never used again in any pipeline (carousels, posters, reels, pages), not even
+modified: changing a colour, a curve or a size of one of these is not a new design. Every agent that designs a visual
+(poster-artist, director and section directors, builder, broll-artist, colorist, Claude Code) reads this file before designing.
+
+**What goes here, and what doesn't (editor 2026-11-27: "make a bad visual vocabularly and not all rejections goes there"):**
+only a visual the editor explicitly marks as bad taste ("remember this as bad taste vocabulary", "bad taste", "never this look
+again"). An ordinary rejection or fix of one post ("change the font", "move this", "not this one") is NOT an entry: it is fixed in
+that post and, if it teaches a rule, goes to PLAYBOOK / the error log as usual. When unsure, don't add it; ask.
+
+Each entry: what the look is · where it was used · the editor's words · the date.
+
+## Entries
+
+### V-01 · The follow kit (2026-11-27, gold-rebound)
+Editor, verbatim: "Not liking the visuals of follow on slides. Dont modify it but change that altogether. remmeber this as bad taste vocabulary".
+- ✗ A small "Follow us here" label beside a hand-drawn curved swoosh arrow that flicks up to the header (carousel slide 3).
+- ✗ The follow nudge as a plain accent sentence footer under the body ("Follow Rupee Mechanics: markets move every day, we explain why.").
+- ✗ The solo follow slide as: follow line in heading type, then "Follow Rupee / Mechanics" stacked on two lines in a big accent
+  display face, then a sub line, over a dark ground with a decorative motif strip (e.g. a chain catenary).
+- ✗ One follow kit repeated post to post (label + arrow + sentence).
+- Instead: the follow rules (studio/follow/README.md: slide 3 nudge, a pointer to Instagram's Follow button, the solo last slide)
+  still hold, but each post invents its follow call as an object of its own world (gold-rebound: a struck bullion coin; a jeweller's tag).
+- Checked by: engine/carousel.py `follow3_problems` (gate "Follow on slide 3").

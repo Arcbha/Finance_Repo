@@ -836,7 +836,25 @@ def follow3_problems(slug, slides):
         probs.append("slide 3 has no `art` (the signature background: what it shows and how it complements the slide's text)")
     if s3.get("receipt") or s3.get("type") == "meme" or s3.get("wild"):
         probs.append("slide 3 doubles as the receipt / a meme / the wild slide")
+    # bad visual vocabulary V-01 (studio/BAD-VISUAL-VOCABULARY.md, editor 2026-11-27, gold-rebound; PLAYBOOK T61):
+    # the label + swoosh arrow + sentence follow kit and the stacked "Follow Rupee / Mechanics" end slide are never used again
+    if slug not in BADTASTE_GRANDFATHERED:
+        copy3 = [str(x).strip().lower() for x in (s3.get("copy") or [])]
+        if any(c.startswith("follow us here") for c in copy3):
+            probs.append("slide 3 uses the rejected \"Follow us here\" + swoosh-arrow kit (studio/BAD-VISUAL-VOCABULARY.md V-01): invent the pointer as an object of this post's world")
+        if s3.get("followStyle") == "footer":
+            probs.append("slide 3 `followStyle: footer` is the rejected plain sentence footer (studio/BAD-VISUAL-VOCABULARY.md V-01): give the nudge a form from this post's world")
+        last = slides[-1]
+        copyN = [str(x).strip() for x in (last.get("copy") or [])]
+        if "Follow Rupee" in copyN and "Mechanics" in copyN:
+            probs.append("the solo follow slide stacks \"Follow Rupee / Mechanics\" as a big two-line block (studio/BAD-VISUAL-VOCABULARY.md V-01)")
     return probs
+
+
+# posts made before the bad-visual-vocabulary ruling of 2026-11-27 (gold-rebound) keep their follow kit
+BADTASTE_GRANDFATHERED = {"premarket-2026-11-27", "trump-tariff-exporters", "news-20261126-1717", "market-top5-nov26",
+                          "market-rally-nov25", "apl-apollo-tata-steel", "balrampur-chini-pla-plant", "pharma-us-pricing-edge",
+                          "us-stocks-3-risks"}
 
 
 def size_fix(files):
