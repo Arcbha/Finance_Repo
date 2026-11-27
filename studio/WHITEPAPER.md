@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-27 07:44 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-27 09:39 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -27,8 +27,8 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 ### Rulebooks
 | file | rules |
 |---|---|
-| `engine/CAROUSEL.md` | the carousel spec: slide types, house type system, slide 3, follow slide, receipt |
-| `studio/SCRIPT-RULEBOOK.md §8–10` | the story on slides: cover = hook (≤ 9 words), rehooks, CTA second-last, receipt last, plain English |
+| `engine/CAROUSEL.md` | the carousel spec: slide types, house type system, slide 3, follow slide, no summary slide |
+| `studio/SCRIPT-RULEBOOK.md §8–10` | the story on slides: cover = hook (≤ 9 words), rehooks, closing + CTA second-last, solo follow last, no summary slide, plain English |
 | `studio/VISUAL-MATRIX.md` | the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's) |
 | `studio/COVER-PLAYBOOK.md` | the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story |
 | `studio/POSTERS.md` | the poster-artist's taste memory (covers and posters) |
@@ -66,6 +66,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
 - **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run with Claude account failover (`engine/claude_run.sh`, secrets `CLAUDE_TOKEN_A`/`_B`) and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
 - Post-market post (editor 2026-11-26): `/postmarket` at 17:45 IST on market days once switched on (RM Inbox → Pre & Post): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
+- **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 10:30 → your pick or the top pick → build 11:30), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
 - Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox.
 
 #### Bookmarks (editor, 2026-11-26)
@@ -84,7 +85,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
 - **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
-- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover and…
+- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover (gat…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
@@ -118,7 +119,7 @@ Every carousel render runs these; one ✗ = not ready.
 | End card clean | no third-party marks |
 | Photo resolution | ≥ 1000 px |
 | Closes on the end card | end |
-| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the receipt is second-last |
+| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last |
 | Source never shown | never named or shown (T36) |
 | Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
 | Look rotation | every slide declares `look`; neighbours never share one |
@@ -129,7 +130,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover drives the story | studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours} |
 | Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
 | Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
-| Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover and the receipt (editor 2026-11-27) |
+| Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27) |
 | Follow arrow placement | slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us |
 | Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md) |
@@ -159,7 +160,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 
-### Taste & quality (PLAYBOOK, 76)
+### Taste & quality (PLAYBOOK, 77)
 Learned from the editor's ratings; they apply to every post.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -237,6 +238,7 @@ Learned from the editor's ratings; they apply to every post.
 - T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX.
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.
+- T61 Bad visual vocabulary lives in `studio/BAD-VISUAL-VOCABULARY.md` (editor 2026-11-27: "make a bad visual vocabularly and not all rejections goes there"): read it before designing any visual; only looks the editor explicitly calls bad taste go in (first entry V-01, the follow kit, gold-rebound).
 
 ## Reels
 Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on estimated timings → `/reel <slug> voice`) and the **Remotion** reel (9:16, script → VO → storyboard → build → SFX → mix → render → audit). Ready = audit PASS + critic + pacer + transitioner PASS.
@@ -321,6 +323,8 @@ Memory agents (both formats): studier (sonnet).
 - You fetch the data yourself (webfetch). If a source is unreachable, say which, and ask the user to paste the two closes.
 
 #### Visual rules
+- **Bad visual vocabulary** (editor 2026-11-27): `studio/BAD-VISUAL-VOCABULARY.md` lists the looks the editor called bad taste: never used again, not even modified.
+- **No signatures or licence marks in any image** (editor 2026-11-27: "remove the artist signature from the statue neck.
 - **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
 - **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.).
 - **Every frame in motion at every moment** except a ≤1.5s read-breather at its tail; ambient (drift, grain, ticker) never stops.
@@ -348,7 +352,7 @@ Memory agents (both formats): studier (sonnet).
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 
-### Taste & quality (PLAYBOOK, 76)
+### Taste & quality (PLAYBOOK, 77)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -426,3 +430,4 @@ The same PLAYBOOK as carousels.
 - T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX.
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.
+- T61 Bad visual vocabulary lives in `studio/BAD-VISUAL-VOCABULARY.md` (editor 2026-11-27: "make a bad visual vocabularly and not all rejections goes there"): read it before designing any visual; only looks the editor explicitly calls bad taste go in (first entry V-01, the follow kit, gold-rebound).
