@@ -13,6 +13,7 @@ python3 engine/claude_usage.py >/dev/null 2>&1 || true     # fresh usage left �
 unset CLAUDE_TOKEN_A CLAUDE_TOKEN_B OAUTH_SECRET KEY_SECRET
 if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > /tmp/claude_status; exit 1; fi
 : > "$LOG"; cp "$PROMPT" /tmp/claude_prompt.md
+limited=""; badtok=""
 for L in $(python3 engine/accounts.py order "${have[@]}"); do
   echo "$L" > /tmp/claude_account; echo "── account $L"
   T="${TOK[$L]}"
@@ -20,12 +21,18 @@ for L in $(python3 engine/accounts.py order "${have[@]}"); do
   claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits --output-format text --allowedTools "$@" 2>&1 | tee /tmp/claude_attempt.txt
   rc=${PIPESTATUS[0]}; cat /tmp/claude_attempt.txt >> "$LOG"
   if python3 engine/accounts.py is_limit /tmp/claude_attempt.txt; then
+    limited=1
     echo "── account $L hit its usage limit; retry after $(python3 engine/accounts.py limited "$L" /tmp/claude_attempt.txt)"
     { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped at a usage limit on another account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages.\n'; } > /tmp/claude_prompt.md
     continue
+  fi
+  if [ "$rc" -ne 0 ] && python3 engine/accounts.py is_auth /tmp/claude_attempt.txt; then
+    echo "::warning::Claude account $L: token expired or revoked — trying the next account (run claude setup-token on it and update its secret)"
+    python3 engine/accounts.py bad "$L"; badtok=1; continue
   fi
   python3 engine/accounts.py ok "$L"
   if [ "$rc" -eq 0 ]; then echo ok > /tmp/claude_status; exit 0; fi
   echo failed > /tmp/claude_status; exit 1
 done
+if [ -z "${limited:-}" ] && [ -n "${badtok:-}" ]; then echo "::error::every Claude token is expired or revoked"; echo failed > /tmp/claude_status; exit 1; fi
 echo limited > /tmp/claude_status; exit 75
