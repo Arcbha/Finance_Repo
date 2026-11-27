@@ -287,7 +287,12 @@ const ART = {
   // 7 · the idol after hours: the cover's statue returns, dimmed, one cool rim light (the bill arrives)
   7(svg, k) {
     k.sec.querySelector('.bg').style.background = `radial-gradient(70% 60% at 72% 58%, ${C.slides['3'].ground} 0%, ${k.ground} 55%, ${C.ground[0]} 100%)`;
-    if (window.STATUE) el('image', { href: window.STATUE, x: 470, y: 430, width: 760, height: 950, preserveAspectRatio: 'xMidYMid meet', opacity: .62 }, svg);
+    if (window.STATUE) {   // the editor's statue (editor 2026-11-27: use the shared statue as it is), fading into the dark at its edges
+      const mg = el('radialGradient', { id: 'm7g', cx: .5, cy: .45, r: .55 }, defs(svg));
+      [[0, 1], [.6, .9], [.85, .35], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': a }, mg));
+      const m = el('mask', { id: 'm7' }, defs(svg)); el('rect', { x: 420, y: 440, width: 700, height: 920, fill: 'url(#m7g)' }, m);
+      el('image', { href: window.STATUE, x: 420, y: 440, width: 700, height: 767, preserveAspectRatio: 'xMidYMid meet', opacity: .7, mask: 'url(#m7)' }, svg);
+    }
     el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: lgrad(svg, 'g7s', [[C.ground[0], .92], [C.ground[0], .55], [C.ground[0], .1], [C.ground[0], 0], [C.ground[0], .35]], 0, 0, 1, 0) }, svg);
     el('circle', { cx: 1020, cy: 420, r: 420, fill: rgrad(svg, 'g7c', C.rim_cool, .35) }, svg);
     el('circle', { cx: 760, cy: 980, r: 380, fill: rgrad(svg, 'g7g', G[2], .30) }, svg);

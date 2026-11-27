@@ -195,6 +195,31 @@ def build(p, ctx):
     k = smooth((Y - y0) / (y1 - y0))[..., None] * p["scrim"].get("amount", 0.9)
     img = img * (1 - k) + ground * k
 
+    # ---- haze: a warm light volume behind the bust, smoke in the lower half and upper right (depth, not a flat vault);
+    #      the claim's ground is kept near-black (keep-out boxes, feathered) so the type holds ≥ 7:1
+    hz_p = p.get("haze")
+    if hz_p:
+        smoke = fbm(rng, W, H, hz_p.get("scale", 280) * S, 5)
+        smoke = smooth((smoke - 0.32) / 0.5)
+        wisp = smooth((fbm(rng, W, H, 120 * S, 4) - 0.5) / 0.25)
+        gx_, gy_, gr_ = hz_p["glow"]
+        vol = 0.75 * np.exp(-((X - gx_) ** 2 + (Y - gy_) ** 2) / (2 * gr_ ** 2))
+        vol += 0.8 * smooth((Y - hz_p["low_y"]) / 380)
+        ux0, uy1 = hz_p["upright"]
+        vol += 0.7 * smooth((X - ux0) / 260) * smooth((uy1 - Y) / 320)
+        vol = np.clip(vol, 0, 1) * (0.35 + 0.65 * smoke)
+        keep = np.zeros((H, W), np.float32)
+        for (x0, y0, x1, y1) in hz_p["keep"]:
+            fe = hz_p.get("feather", 40)
+            keep = np.maximum(keep, smooth((X - x0 + fe) / fe) * smooth((x1 + fe - X) / fe) * smooth((Y - y0 + fe) / fe) * smooth((y1 + fe - Y) / fe))
+        vol *= 1 - 0.88 * keep
+        bodyw = 1 - sa[..., 0] * (1 - smooth((Y - y0) / (y1 - y0)) * 0.9)     # stone keeps its light; the sunk lower body takes haze
+        hcol = hex_rgb(hz_p["color"]); wcol = hex_rgb(hz_p["wisp_color"])
+        k1 = (vol * bodyw * hz_p.get("amount", 1.0))[..., None]
+        img = img * (1 - k1) + hcol * k1
+        k2 = (vol * wisp * bodyw * hz_p.get("wisp", 0.1))[..., None]
+        img = img + (wcol - img) * k2
+
     # ---- gold: chains, medallion, armlet → one z-buffered layer
     Lg = Layer(W, H)
     for ch in p["chains"]:

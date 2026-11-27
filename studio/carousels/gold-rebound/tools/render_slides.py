@@ -26,7 +26,7 @@ async def render(n):
     async with async_playwright() as p:
         b = await browser(p)
         pg = await b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
-        await pg.add_init_script(f"window.C={json.dumps(json.loads((D / 'color.json').read_text()))};window.STATUE='../../../posters/gold-rebound-cover/build/statue.png';")
+        await pg.add_init_script(f"window.C={json.dumps(json.loads((D / 'color.json').read_text()))};window.STATUE='../../../editor-assets/gold-rebound/cover-inspiration.webp';")
         await pg.goto((D / "build/slides.html").as_uri())
         await pg.evaluate("document.fonts.ready")
         await pg.evaluate(f"show({n})")

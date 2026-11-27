@@ -40,13 +40,14 @@ window.posterReady = async () => {
     const half = (q - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
     e.style.top = (y - (half + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent)) + 'px'; };
   PK.capTop = (sel, y) => topFor(sel, y); PK.capHeight = sel => capOf(parseFloat(document.querySelector(sel).style.fontSize));
-  const cap = capOf(px);
-  const k = document.getElementById('k'); k.style.top = '134px';
-  const y1 = 192, y2 = y1 + cap + Math.round(cap * 0.16);
-  PK.capTop('#l1', y1); PK.capTop('#l2', y2);
-  // bottom pair: last baseline sits on 1250 (footer starts at 1258)
-  const y4 = 1250 - cap, cap3 = PK.capHeight('#l3');
-  PK.capTop('#l4', y4); PK.capTop('#l3', y4 - Math.round(cap * 0.16) - cap3);
+  const cap = capOf(px), p3 = Math.round(px * 0.56);
+  // line boxes (line-height 1): kicker → claim ≥ 28 px, line step = the font size (no box overlaps), bottom pair 32 px apart
+  const k = document.getElementById('k'); k.style.top = '132px';
+  const t1 = 132 + 30 + 30, t2 = t1 + px;
+  const t4 = 1256 - px, t3 = t4 - 32 - p3;
+  const set = (sel, t) => document.querySelector(sel).style.top = t + 'px';
+  set('#l1', t1); set('#l2', t2); set('#l3', t3); set('#l4', t4);
+  const y1 = t1 + 8;
   // the headline box hugs the four lines (top bar and footer stay clear)
   const c = document.getElementById('claim');
   const wMax = Math.max(...['#l1', '#l2', '#l3', '#l4'].map(s => document.querySelector(s).getBoundingClientRect().right));
