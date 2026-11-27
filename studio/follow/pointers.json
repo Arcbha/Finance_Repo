@@ -1,0 +1,29 @@
+{
+ "about": "Slide 3 follow forms of recent posts (editor 2026-11-27: no repeated follow design). engine/carousel.py follow_novelty writes it; a new post's followStyle / followPointer / followCarrier may not echo the last 8.",
+ "posts": {
+  "premarket-2026-11-27": {
+   "at": "2026-11-27T08:07:00+05:30",
+   "style": "footer",
+   "pointer": "hand-drawn curved swoosh arrow flicking up to the header beside a Follow us here label",
+   "carrier": "plain accent sentence footer under the body"
+  },
+  "gold-rebound": {
+   "at": "2026-11-27T13:40:00+05:30",
+   "style": "object",
+   "pointer": "the cover's gold chain running slack up to the header",
+   "carrier": "a jeweller's swing tag polish cloth on the hourglass plinth"
+  },
+  "postmarket-2026-11-27": {
+   "at": "2026-11-27T16:55:00+05:30",
+   "style": "starline",
+   "pointer": "four-point star with a dotted trail curving up to the header",
+   "carrier": "plain accent sentence footer under the body"
+  },
+  "evening-2026-11-27": {
+   "at": "2026-11-27T20:40:00+05:30",
+   "style": "starline",
+   "pointer": "four-point star with a dotted trail curving up to the header",
+   "carrier": "plain accent sentence footer under the body"
+  }
+ }
+}

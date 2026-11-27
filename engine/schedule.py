@@ -9,14 +9,15 @@ ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
     python3 engine/schedule.py art list [--all]
     python3 engine/schedule.py art pick <date> [--slot premarket|postmarket]   → JSON: unused artwork meant for that run
                                      (dated that day, or "next" for that slot — the next run takes it)
-    python3 engine/schedule.py art auto <date> --slot premarket|postmarket   → the artwork a scheduled pre/post run takes
-                                     (editor 2026-11-27): the one the editor chose (art pick) or else the OLDEST UNUSED picture in
-                                     RM Inbox → Bookmarks — that is what bookmarks are for. A picture is never re-used: none
-                                     unused → no artwork (the cover is code-built) and studio/artwork/status.json says so, which the
-                                     app shows as a notification at the top ("No unused bookmark for <run>"). Only the picked
-                                     picture is copied; nothing else in bookmarks/ is read.
+    python3 engine/schedule.py art auto <date> --slot <slot>   → JSON {"picks", "candidates"}: the editor's chosen art (picks), else
+                                     every unused bookmark picture (candidates) for the poster-artist to choose BY FIT with the
+                                     day's story (editor 2026-11-27: "fix all 5") — never the oldest by default
+    python3 engine/schedule.py art choose <bookmark id> <date> --slot <slot> [--image 02.jpg] --note "why it fits"
+                                     → copies that picture onto the shelf and prints its artwork id (then `art use`)
+    python3 engine/schedule.py art settle <slug>   → after the render: art the post really shows → used; art it doesn't show →
+                                     released (the bookmark is unused again; an editor pick goes back to saved). carousel.py runs it.
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
-                                     poster-artist read editor art) and marks it used by <slug>
+                                     poster-artist read editor art) and reserves it for <slug> (status picked; `art settle` decides used or released)
 
 SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/schedule/recurring.json
     python3 engine/schedule.py add <carousel|poster|reel|premarket|postmarket|custom> --at "YYYY-MM-DD HH:MM" [--tz Asia/Kolkata]
@@ -119,6 +120,11 @@ def art_add(src, use_on=None, slot="any", role="any", title="", note="", by="cha
     shutil.copyfile(src, d / f"art{src.suffix.lower()}")
     meta = {"id": aid, "file": f"art{src.suffix.lower()}", "title": title or src.stem, "note": note, "use_on": use_on,
             "slot": slot, "for": role, "status": "saved", "by": by, "added": added or stamp(), "original_name": src.name}
+    try:                                     # a picture taken from bookmarks/<id>/ keeps its bookmark id (never offered twice)
+        rel = src.resolve().relative_to(BM.resolve())
+        meta.update(bookmark=rel.parts[0], image=rel.parts[-1])
+    except ValueError:
+        pass
     wj(d / "art.json", meta)
     print(f"✓ artwork {aid} saved" + (f" for {use_on} ({slot})" if use_on else " (on the shelf, no date)"))
     return meta
@@ -143,9 +149,8 @@ def art_pick(date, slot):
 BM = ROOT / "bookmarks"
 
 
-def art_auto(date, slot):
-    picks = art_pick(date, slot)
-    bms = []
+def _bookmarks():
+    out = []
     for p in sorted(BM.glob("*/bookmark.json")) if BM.exists() else []:
         try:
             b = rj(p)
@@ -153,34 +158,81 @@ def art_auto(date, slot):
             continue
         imgs = [i for i in b.get("images", []) if (p.parent / i).is_file()]
         if imgs:
-            bms.append(b | {"_img": p.parent / imgs[0]})
-    bms.sort(key=lambda b: b.get("added", b["id"]))
-    arts = art_all()
-    used_at = {}
-    for a in arts:
-        if a.get("bookmark") and a.get("status") == "used":
-            used_at[a["bookmark"]] = max(used_at.get(a["bookmark"], ""), a.get("used_at", ""))
-    unused = [b for b in bms if b["id"] not in used_at]
-    reused = False                               # editor 2026-11-27: a bookmark is never used twice
+            out.append(b | {"_dir": p.parent, "_imgs": imgs})
+    return sorted(out, key=lambda b: b.get("added", b["id"]))
+
+
+def _taken():
+    """bookmark ids already on a post (used) or reserved by a run in progress (picked)"""
+    return {a["bookmark"] for a in art_all() if a.get("bookmark") and a.get("status") in ("used", "picked")}
+
+
+def art_auto(date, slot):
+    """editor 2026-11-27: bookmarks are chosen BY FIT with the day's story, never the oldest by default, and never re-used.
+    Returns {"picks": the editor's chosen art for this run, "candidates": every unused bookmark picture}. The run's
+    poster-artist looks at the candidates after the stories are picked and runs `art choose` for the one that fits (or none:
+    the bookmarks then wait for a better story). No candidates at all → status.json missed → the app's notification."""
+    picks = art_pick(date, slot)
+    taken = _taken()
+    bms = _bookmarks()
+    unused = [b for b in bms if b["id"] not in taken]
+    cands = [{"bookmark": b["id"], "added": b.get("added", ""), "note": b.get("note", ""), "url": b.get("url", ""),
+              "images": [str((b["_dir"] / i).relative_to(ROOT)) for i in b["_imgs"]]} for b in unused]
     missing = not picks and not unused
-    if not picks and unused:
-        b = unused[0]
-        aid = f"bm-{b['id']}-{slot}-{date}"[:90]
-        d = ART / aid
-        d.mkdir(parents=True, exist_ok=True)
-        f = f"art{b['_img'].suffix.lower()}"
-        shutil.copyfile(b["_img"], d / f)
-        meta = {"id": aid, "file": f, "title": (b.get("note") or b["id"])[:60], "note": b.get("note", ""), "use_on": date, "slot": slot,
-                "for": "cover", "status": "saved", "by": "auto", "bookmark": b["id"], "auto": True, "reused": reused, "added": stamp()}
-        wj(d / "art.json", meta)
-        picks = [meta | {"path": f"studio/artwork/{aid}/{f}"}]
-        unused = unused[1:]
     status = {"pictures": len(bms), "unused": len(unused), "exhausted": not unused, "reused_last": False, "updated": stamp(),
               "missed": {"date": date, "slot": slot} if missing else None,
               "about": "RM Inbox → Bookmarks: pictures not yet used in a post. 0 → the app shows a notification to save more; "
                        "a run with none (missed) builds its cover in code. Pictures are never re-used (editor 2026-11-27)."}
     wj(ART / "status.json", status)
-    return picks
+    return {"picks": picks, "candidates": [] if picks else cands}
+
+
+def art_choose(bid, date, slot, image=None, why=""):
+    d0 = BM / bid
+    b = next((x for x in _bookmarks() if x["id"] == bid), None)
+    if not b:
+        sys.exit(f"no bookmark {bid} with a picture")
+    if bid in _taken():
+        sys.exit(f"bookmark {bid} is already on a post or reserved by another run — choose another")
+    img = image or b["_imgs"][0]
+    if img not in b["_imgs"]:
+        sys.exit(f"{bid} has no picture {img} ({', '.join(b['_imgs'])})")
+    aid = f"bm-{bid}-{slot}-{date}"[:90]
+    d = ART / aid
+    d.mkdir(parents=True, exist_ok=True)
+    f = f"art{Path(img).suffix.lower()}"
+    shutil.copyfile(d0 / img, d / f)
+    wj(d / "art.json", {"id": aid, "file": f, "title": (b.get("note") or bid)[:60], "note": why or b.get("note", ""), "use_on": date,
+                        "slot": slot, "for": "cover", "status": "saved", "by": "choose", "bookmark": bid, "image": img,
+                        "why": why, "auto": True, "added": stamp()})
+    print(aid)
+    return aid
+
+
+def art_settle(slug):
+    """art a post really shows → used; art it was given but doesn't show (a replaced cover, art the artist set aside) →
+    released, so the bookmark counts as unused again (editor 2026-11-27: the storybook page burnt by a replaced cover)."""
+    texts = []
+    for p in [ROOT / "studio/carousels" / slug / "carousel.json", *sorted((ROOT / "studio/posters").glob(f"{slug}*/poster.json")),
+              *sorted((ROOT / "studio/posters").glob(f"{slug}*/poster.html")), ROOT / "studio/posters" / slug / "poster.json"]:
+        if p.exists():
+            texts.append(p.read_text(errors="ignore"))
+    blob = "\n".join(texts)
+    if not blob:
+        return []
+    out = []
+    for a in art_all():
+        if a.get("used_by") != slug or a.get("status") not in ("picked", "used", "released"):
+            continue
+        shows = a["id"] in blob
+        new = "used" if shows else ("saved" if a.get("by") in ("rm-inbox", "chat") else "released")
+        if new != a["status"]:
+            a["status"] = new
+            if new == "saved":
+                a.pop("used_by", None)
+            wj(ART / a["id"] / "art.json", a)
+        out.append(f"{a['id']}: {new}")
+    return out
 
 
 def art_use(aid, slug):
@@ -195,7 +247,7 @@ def art_use(aid, slug):
     note = dst / "note.md"
     line = f"- `{name}` — artwork {aid} ({a.get('for')}): {a.get('note') or a.get('title')}\n"
     note.write_text((note.read_text() if note.exists() else f"# Editor art for {slug}\n\n") + line)
-    a.update(status="used", used_by=slug, used_at=stamp())
+    a.update(status="picked", used_by=slug, used_at=stamp())      # "used" only once the post shows it (art settle)
     wj(p, a)
     print(f"✓ {aid} → studio/editor-assets/{slug}/{name}")
 
@@ -359,7 +411,7 @@ def main():
     ap.add_argument("--at"); ap.add_argument("--tz", default="Asia/Kolkata"); ap.add_argument("--slug")
     ap.add_argument("--brief", default=""); ap.add_argument("--link", action="append", default=[])
     ap.add_argument("--art", action="append", default=[]); ap.add_argument("--now"); ap.add_argument("--all", action="store_true")
-    ap.add_argument("--failed")
+    ap.add_argument("--failed"); ap.add_argument("--image")
     a = ap.parse_args()
     A = a.args
     if a.cmd == "art":
@@ -373,6 +425,10 @@ def main():
                           + (f" · used by {x['used_by']}" if x.get("used_by") else ""))
         elif sub == "auto":
             print(json.dumps(art_auto(A[1], a.slot or "premarket"), indent=2, ensure_ascii=False))
+        elif sub == "choose":
+            art_choose(A[1], A[2], a.slot or "any", a.image, a.note)
+        elif sub == "settle":
+            print("\n".join(art_settle(A[1])) or "nothing to settle")
         elif sub == "pick":
             print(json.dumps(art_pick(A[1], a.slot or "premarket"), indent=2, ensure_ascii=False))
         elif sub == "use":

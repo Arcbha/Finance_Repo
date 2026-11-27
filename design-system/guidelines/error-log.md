@@ -786,3 +786,15 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Rule: every scheduled post has two independent clocks — GitHub cron + the claude.ai **RM kick** scheduled tasks running
   `engine/kick.sh` (automerge lands `schedule: kick` commits and starts build-now). `schedule.py missed` reports any run
   whose window closed unqueued; `/run-due` runs the kick first and reports misses in its notification.
+
+## E-058 · 2026-11-27 · Bookmark art with no visible link · a burnt bookmark · a white header on cream · a repeated follow kit
+- Symptom (editor): the evening cover had no correlation with its bookmark (taped head → drained reservoir); the storybook bookmark showed
+  "used" on the post-market but wasn't on it; "Rupee" near-invisible on the cream cover; the star + dotted trail on slide 3 repeated
+  the previous post. "Why our creativity is limited and refreshing?"
+- Cause: (1) the picker took the oldest bookmark, not one that fits the story, and §7d let the artist borrow only a "treatment";
+  (2) `art use` marked art used before the post was final, so a replaced cover burnt it; (3) the contrast gate measured the declared
+  `data-bg` (black for a cover picture), not the pixels; (4) the follow gate blocked one exact kit by its text, so builders settled on
+  a new kit ("starline") and the evening run copied the post-market's.
+- Rule: COVER-PLAYBOOK §7e (choose by fit, a visible thread, full freedom — guidance, "Art lineage" is a ◦ note); `art settle` marks
+  art used only if the final post shows it; gate "Header contrast (pixels)"; `followPointer`/`followCarrier` + no echo of the last 8
+  posts (studio/follow/pointers.json). Checks: engine/carousel.py chrome_pixel_contrast, follow_novelty; engine/schedule.py art settle.

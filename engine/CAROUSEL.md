@@ -146,6 +146,13 @@ Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in
 - **Arrow placement:** Instagram shows **Follow** beside the page name in the header right above the post, for viewers who don't follow us. Slide 3 declares `followArrowTip: [x, y]` (0–1 of the slide) and the arrow ends at the top edge (y ≤ 0.10), x 0.25–0.60. Gate "Follow arrow placement".
 - **Date label (pre/post-market):** the cover shows `<D Month> · Open` (pre-market) or `<D Month> · Close` (post-market), e.g. "28 November · Open". Gate "Date label" reads the cover render (OCR).
 - Gates: "Follow accent" now also wants the footer size and place.
+- **Never the same follow form twice in a row (editor 2026-11-27: "this dotted star going upwards was also repeated design from previous post"):**
+  slide 3 declares `followPointer` (what in this post's world points to Instagram's Follow, and how) and `followCarrier` (the object the
+  "Follow Rupee Mechanics" line sits on or in — a tag, a stamp, a ticket stub; never a plain sentence footer, V-01). Neither they nor
+  `followStyle` may echo the last 8 posts (`studio/follow/pointers.json`, gate "Follow on slide 3"). The four-point star + dotted trail
+  (27 Nov post-market and evening) is now spent.
+- **Header contrast on pixels:** gate "Header contrast (pixels)" measures the wordmark, count and footer against the rendered pixels
+  around them (10th percentile ≥ 3:1). Over a picture, set the slide's `chromeColors` (colorist-approved) so the wordmark reads.
 
 ## Spacing (editor 2026-11-27) — the spacer agent
 Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.md`, measured by `engine/spacing.py` in each slide's own page): no overlaps; kicker/date → heading 28 px, heading → figure 32, figure → caption 12, caption → body 24, heading → body 32, body → section label 32, list items 16; the same pair keeps the same gap on every slide (±16 px). Gate "Spacing". **Sharing:** RM Inbox sends every still to Instagram as an exact 1080×1350 JPEG.
