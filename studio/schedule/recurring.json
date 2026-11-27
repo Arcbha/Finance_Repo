@@ -16,7 +16,7 @@
         5
       ],
       "enabled": true,
-      "account": "A"
+      "account": "main"
     },
     {
       "id": "postmarket",
@@ -33,7 +33,7 @@
         5
       ],
       "enabled": true,
-      "account": "A"
+      "account": "main"
     },
     {
       "id": "midday-menu",
@@ -42,7 +42,7 @@
       "late_after_min": 60,
       "slug_pattern": "menu-midday-{date}",
       "edition": "midday",
-      "account": "A",
+      "account": "main",
       "days": "mon,tue,wed,thu,fri",
       "market_days": true,
       "tz": "Asia/Kolkata",
@@ -70,7 +70,7 @@
       "late_after_min": 60,
       "slug_pattern": "menu-evening-{date}",
       "edition": "evening",
-      "account": "A",
+      "account": "main",
       "days": "mon,tue,wed,thu,fri",
       "market_days": true,
       "tz": "Asia/Kolkata",

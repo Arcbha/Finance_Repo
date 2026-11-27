@@ -12,10 +12,10 @@ pre-market, post-market, midday or evening work.
 
 | Post | Time (IST, market days) | Job | Shape | Account |
 |---|---|---|---|---|
-| **Pre-market** | 07:00 build | the **morning roundup**: the 4–5 things to know before 9:15 | many stories, one frame each | A |
-| **Midday deep dive** | menu 10:30 → build 11:30 | **one subject that is in play today**, explained to the bone: why it is moving / mattering *now*, the mechanism, what to watch | one subject, 8 slides | B |
-| **Post-market** | 15:20 build | the **session roundup**: what the market did today and why, tomorrow's set-up | many stories, one frame each | A |
-| **Evening deep dive** | menu 18:30 → build 19:30 | **one slower, bigger read** — the "newsletter" post: a company's business/results/deal, a sector's structural shift, or a macro theme, with history and context; what it means for an investor over months, not minutes | one subject, 8 slides | B |
+| **Pre-market** | 07:00 build | the **morning roundup**: the 4–5 things to know before 9:15 | many stories, one frame each | Google |
+| **Midday deep dive** | menu 10:30 → build 11:30 | **one subject that is in play today**, explained to the bone: why it is moving / mattering *now*, the mechanism, what to watch | one subject, 8 slides | Outlook |
+| **Post-market** | 15:20 build | the **session roundup**: what the market did today and why, tomorrow's set-up | many stories, one frame each | Google |
+| **Evening deep dive** | menu 18:30 → build 19:30 | **one slower, bigger read** — the "newsletter" post: a company's business/results/deal, a sector's structural shift, or a macro theme, with history and context; what it means for an investor over months, not minutes | one subject, 8 slides | Outlook |
 
 Roundups go **wide** (many stories, one frame each). Deep dives go **deep** (one subject, every slide adds a layer).
 
@@ -75,7 +75,7 @@ the outlet never named on screen. A post is ready only with the engine audit PAS
 
 ## 6. Accounts (Claude plan usage)
 A carousel uses about half of one account's 5-hour window. Each post has a preferred account (table above) so that each carousel
-starts a fresh window: A → 07:00, 15:20 (+ the two menus); B → 11:30, 19:30. Before a run, `engine/claude_usage.py` reads both
+starts a fresh window: Account Google (`main`) → 07:00, 15:20 (+ the two menus); Account Outlook (`B`) → 11:30, 19:30. Before a run, `engine/claude_usage.py` reads both
 accounts; the preferred one is used unless it has < 60 % of its 5-hour window left, then the account with more left
 (engine/accounts.py `order`). Every account at its limit → the run waits and continues by itself after the reset.
 **Weekly guard:** when every account has < 15 % of its weekly limit left, the evening deep dive is skipped that day (pre, post and

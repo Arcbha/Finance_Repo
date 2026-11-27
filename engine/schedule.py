@@ -11,9 +11,10 @@ ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
                                      (dated that day, or "next" for that slot — the next run takes it)
     python3 engine/schedule.py art auto <date> --slot premarket|postmarket   → the artwork a scheduled pre/post run takes
                                      (editor 2026-11-27): the one the editor chose (art pick) or else the OLDEST UNUSED picture in
-                                     RM Inbox → Artwork (bookmarks/ with screenshots); when every picture is used, the least
-                                     recently used one again. Writes studio/artwork/status.json (unused count, exhausted) for the
-                                     app's "save more artwork" prompt. Only the picked picture is copied; nothing else is read.
+                                     RM Inbox → Bookmarks — that is what bookmarks are for. A picture is never re-used: none
+                                     unused → no artwork (the cover is code-built) and studio/artwork/status.json says so, which the
+                                     app shows as a notification at the top ("No unused bookmark for <run>"). Only the picked
+                                     picture is copied; nothing else in bookmarks/ is read.
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
                                      poster-artist read editor art) and marks it used by <slug>
 
@@ -25,6 +26,7 @@ SCHEDULED RUNS — studio/schedule/items/<id>.json, recurring runs in studio/sch
                                                    → "DUE <id> · <kind> · …" lines (one-off items and today's
                                                      recurring runs whose time has come), or "NONE". Default runner
                                                      "claude" (/run-due) leaves out the kinds GitHub runs.
+    python3 engine/schedule.py skip|unskip YYYY-MM-DD    → no automatic posts that day (studio/schedule/pause.json; RM Inbox → Skip a day)
     python3 engine/schedule.py missed [--now ISO]         → today's recurring runs whose window closed unqueued (E-057)
     python3 engine/schedule.py github-queue [--now ISO]   → the hourly GitHub scheduler (.github/workflows/schedule.yml,
                                                      editor 2026-11-26 "carousels: everything from the app"): every due
@@ -159,12 +161,10 @@ def art_auto(date, slot):
         if a.get("bookmark") and a.get("status") == "used":
             used_at[a["bookmark"]] = max(used_at.get(a["bookmark"], ""), a.get("used_at", ""))
     unused = [b for b in bms if b["id"] not in used_at]
-    reused = False
-    if not picks and bms:
-        if unused:
-            b = unused[0]
-        else:
-            b = min(bms, key=lambda x: used_at.get(x["id"], "")); reused = True
+    reused = False                               # editor 2026-11-27: a bookmark is never used twice
+    missing = not picks and not unused
+    if not picks and unused:
+        b = unused[0]
         aid = f"bm-{b['id']}-{slot}-{date}"[:90]
         d = ART / aid
         d.mkdir(parents=True, exist_ok=True)
@@ -174,10 +174,11 @@ def art_auto(date, slot):
                 "for": "cover", "status": "saved", "by": "auto", "bookmark": b["id"], "auto": True, "reused": reused, "added": stamp()}
         wj(d / "art.json", meta)
         picks = [meta | {"path": f"studio/artwork/{aid}/{f}"}]
-        if not reused:
-            unused = unused[1:]
-    status = {"pictures": len(bms), "unused": len(unused), "exhausted": not unused, "reused_last": reused, "updated": stamp(),
-              "about": "RM Inbox → Artwork: pictures not yet used in a post. 0 → the app asks for more artwork; runs re-use the oldest-used."}
+        unused = unused[1:]
+    status = {"pictures": len(bms), "unused": len(unused), "exhausted": not unused, "reused_last": False, "updated": stamp(),
+              "missed": {"date": date, "slot": slot} if missing else None,
+              "about": "RM Inbox → Bookmarks: pictures not yet used in a post. 0 → the app shows a notification to save more; "
+                       "a run with none (missed) builds its cover in code. Pictures are never re-used (editor 2026-11-27)."}
     wj(ART / "status.json", status)
     return picks
 
@@ -229,6 +230,8 @@ def _due(now):
         if it["status"] == "pending" and datetime.fromisoformat(it["run_at"]) <= now:
             out.append(("item", it["id"], it))
     today = now.date()
+    if today.isoformat() in skipped():                 # RM Inbox → Pre & Post → "Skip a day" (editor 2026-11-27)
+        return out
     for r in recurring():
         days = [DAYS[d] for d in r.get("days", "mon,tue,wed,thu,fri").split(",")]
         if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()):
@@ -242,12 +245,23 @@ def _due(now):
     return out
 
 
+PAUSE = SCH / "pause.json"
+
+
+def skipped():
+    """dates (YYYY-MM-DD, IST) on which none of the recurring posts run — pre, post, both deep-dive menus and builds."""
+    try:
+        return set(rj(PAUSE).get("skip_dates", [])) if PAUSE.exists() else set()
+    except Exception:
+        return set()
+
+
 def missed(now):
     """Today's recurring runs whose late window has passed with no runs/<rid>.json (E-057)."""
     today, out = now.date(), []
     for r in recurring():
         days = [DAYS[d] for d in r.get("days", "mon,tue,wed,thu,fri").split(",")]
-        if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()):
+        if today.weekday() not in days or (r.get("market_days") and today.isoformat() in holidays()) or today.isoformat() in skipped():
             continue
         hh, mm = map(int, r["at"].split(":"))
         start_ = datetime(today.year, today.month, today.day, hh, mm, tzinfo=ZoneInfo(r.get("tz", "Asia/Kolkata")))
@@ -337,7 +351,7 @@ def deepdive_skip(date, edition):
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed"])
+    ap.add_argument("cmd", choices=["art", "add", "list", "due", "start", "finish", "cancel", "ingest", "github-queue", "missed", "skip", "unskip"])
     ap.add_argument("--runner", default="claude", choices=["claude", "github", "all"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--use-on"); ap.add_argument("--slot", default=None); ap.add_argument("--for", dest="role", default="any")
@@ -405,6 +419,12 @@ def main():
             build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
             d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
+    elif a.cmd in ("skip", "unskip"):   # no recurring post on that day (RM Inbox writes the same file)
+        j = rj(PAUSE) if PAUSE.exists() else {"about": "Days with no automatic posts (pre, post, deep dives). RM Inbox → Pre & Post → Skip a day.", "skip_dates": []}
+        d = set(j.get("skip_dates", []))
+        (d.add if a.cmd == "skip" else d.discard)(A[0])
+        j["skip_dates"] = sorted(x for x in d if x >= now_ist().date().isoformat())
+        wj(PAUSE, j); print("skipped:", ", ".join(j["skip_dates"]) or "none")
     elif a.cmd == "missed":            # E-057: a recurring run whose window closed with nothing queued = the clocks failed
         now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
         miss = missed(now)
