@@ -884,6 +884,68 @@ def size_problems(d, n):
     return bad
 
 
+def _ocr_png(d, i):
+    n = f"{i + 1:02d}"
+    png, mp4 = d / "out" / f"{n}.png", d / "out" / f"{n}.mp4"
+    if png.exists():
+        return png
+    if mp4.exists():
+        src = Path("/tmp") / f"rm-ocr-{d.name}-{n}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.5", "-i", str(mp4), "-frames:v", "1", str(src)], check=False)
+        return src if src.exists() else None
+    return None
+
+
+def follow_accent(d, i=2):
+    """slide 3's "Follow Rupee Mechanics" sits in the slide's text in a CONTRASTING ACCENT (editor 2026-11-27: "Follow Rupee
+    Mechanics should come on 3rd as part of other text in a contrasting accent"): its ink must differ clearly from the body
+    ink and read ≥ 3:1 on its ground. Measured on the render (OCR word boxes → the ink inside each box)."""
+    try:
+        import pytesseract
+        pytesseract.get_tesseract_version()
+    except Exception:
+        return ["OCR unavailable — install it: apt-get install -y tesseract-ocr && pip install pytesseract"]
+    from PIL import Image
+    src = _ocr_png(d, i)
+    if not src:
+        return [f"slide {i + 1}: no render to read"]
+    im = Image.open(src).convert("RGB")
+    D = pytesseract.image_to_data(im, output_type=pytesseract.Output.DICT)
+    words = [(D["text"][k], (D["left"][k], D["top"][k], D["width"][k], D["height"][k])) for k in range(len(D["text"]))
+             if D["text"][k].strip() and float(D["conf"][k]) > 50 and D["width"][k] > 2 and D["height"][k] > 2]
+    med = lambda L: tuple(sorted(ch)[len(ch) // 2] for ch in zip(*L)) if L else None
+    def ink(box):
+        x, y, w, h = box
+        c = im.crop((x, y, x + w, y + h)); px = list(c.getdata())
+        border = [c.getpixel((u, 0)) for u in range(w)] + [c.getpixel((u, h - 1)) for u in range(w)]
+        bg = med(border)
+        far = [q for q in px if sum((m - n) ** 2 for m, n in zip(q, bg)) > 90 ** 2]
+        return (med(far), bg) if far else (None, bg)
+    fol = []
+    for k in range(len(words)):
+        if re.match(r"follow\W+rupee\W+mechanics", " ".join(w[0] for w in words[k:k + 3]).lower()):
+            fol = words[k:k + 3]; break
+    if not fol:
+        return [f"slide {i + 1}: \"Follow Rupee Mechanics\" not found on the render"]
+    others = [w for w in words if w not in fol and len(w[0]) > 3]
+    fi = [ink(b) for _, b in fol]; oi = [ink(b)[0] for _, b in others]
+    f_ink, f_bg = med([x[0] for x in fi if x[0]]), med([x[1] for x in fi])
+    o_ink = med([x for x in oi if x])
+    if not f_ink or not o_ink:
+        return [f"slide {i + 1}: couldn't read the text colours"]
+    def lum(c):
+        c = [v / 255 for v in c]; c = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    cr = (max(lum(f_ink), lum(f_bg)) + .05) / (min(lum(f_ink), lum(f_bg)) + .05)
+    dist = sum((m - n) ** 2 for m, n in zip(f_ink, o_ink)) ** .5
+    probs = []
+    if dist < 80:
+        probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" is in the body colour (ink {f_ink} vs body {o_ink}) — set it in the post's contrasting accent")
+    if cr < 3:
+        probs.append(f"slide {i + 1}: the follow line reads only {cr:.1f}:1 on its ground (≥ 3:1)")
+    return probs
+
+
 def follow_visible(d, slides, idxs):
     """read "Follow Rupee Mechanics" off the rendered slides (OCR) — the spec saying so is not enough (editor 2026-11-27)"""
     try:
@@ -1297,6 +1359,10 @@ def audit(slug, d, spec, slides, theme, meas):
         fv = follow_visible(d, slides, ([2] if follow3 else []) + [len(slides) - 1])
         check("Follow visible", not fv, "; ".join(fv) or ("read on slides 3 and " if follow3 else "read on slide ") + str(len(slides)),
               "\"Follow Rupee Mechanics\" readable on the rendered follow slides (OCR), not only in carousel.json")
+    if follow3:
+        fa = follow_accent(d)
+        check("Follow accent", not fa, "; ".join(fa) or "slide 3's follow line in a contrasting accent, inside the slide's text",
+              "\"Follow Rupee Mechanics\" on slide 3 is part of the slide's text, in the post's contrasting accent (colorist's color.json), ≥ 3:1 (editor 2026-11-27)")
     if follow3:
         fp = follow3_problems(slug, slides)
         check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",

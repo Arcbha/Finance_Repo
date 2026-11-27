@@ -1,7 +1,7 @@
 {
   "slug": "trump-tariff-exporters",
   "kind": "revise",
-  "note": "Add the solo follow slide as the LAST slide (end + follow line from studio/follow/lines.json, not resting, different from slide 3's big-break-down); the receipt becomes second-last. Keep everything else. Rule E-053 / engine/CAROUSEL.md § Slide 3; gates Follow slide + Follow visible must pass.",
+  "note": "Add the solo follow slide as the LAST slide (end + follow line from studio/follow/lines.json, not resting, different from slide 3's big-break-down); the receipt becomes second-last. Keep everything else. Rule E-053 / engine/CAROUSEL.md § Slide 3; gates Follow slide + Follow visible must pass. ALSO on slide 3: set 'Something big just hit the market? Follow Rupee Mechanics' in the post's contrasting accent from color.json (it is in the body colour now) — gate Follow accent must pass.",
   "added": "2026-11-27T07:41:06+05:30",
   "status": "pending",
   "by": "chat"
