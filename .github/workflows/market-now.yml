@@ -83,3 +83,13 @@ jobs:
             git pull -q --rebase "$url" main; sleep $((i*3))
           done
           exit 1
+      - name: Usage left (RM Inbox)
+        if: always()
+        continue-on-error: true
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/claude_usage.py && bash engine/usage_push.sh

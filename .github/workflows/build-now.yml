@@ -145,3 +145,13 @@ jobs:
         run: |
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
           if [ "$(python engine/build_now.py more)" = "yes" ]; then gh workflow run build-now.yml --ref main -R "${{ github.repository }}"; fi
+      - name: Usage left (RM Inbox)
+        if: always()
+        continue-on-error: true
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/claude_usage.py && bash engine/usage_push.sh

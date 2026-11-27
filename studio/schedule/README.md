@@ -124,6 +124,11 @@ bookmarks that have pictures.
   session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
   is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
   tried last, never skipped.
+- **Usage left** (editor 2026-11-27): `.github/workflows/usage.yml` (every 3 h, RM Inbox → Pre & Post → Claude usage left →
+  Refresh, and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
+  `{updated, accounts:[{label, ok, session:{left, resets_at}, weekly:{left, resets_at}, error?, limited_until?}]}` (% left, ISO
+  UTC) → `engine/usage_push.sh` force-pushes it as the only commit of the `usage` branch. Source: the undocumented
+  `/api/oauth/usage` that Claude Code's /usage reads, else the `anthropic-ratelimit-unified-*` headers of a 1-token Haiku call.
 - **Live bar:** `engine/live_push.sh` force-pushes `live.json` (stage, agent, progress, account, trail) as the only commit of the
   `live` branch every ~40 s during a run; the app polls it (20 s while something runs, 90 s idle) together with the request
   files and blocked jobs (`studio/jobs/*.json` `status: blocked`). Agents report with `jobs.py stage … --agent <who> --progress "n/m"`.
