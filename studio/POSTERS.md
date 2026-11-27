@@ -71,6 +71,6 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 
 ## 6. Do-not list
 - Never type a colour the colorist hasn't approved (`studio/posters/<slug>/color.json`; render is blocked otherwise).
-- Never carry over a reference's brand name, logo, copy text or its person/character (replicate mode included).
+- Never carry over a reference's brand name, logo or copy text (replicate mode included). Its figure, pose and composition may be copied heavily and customised when that looks best (COVER-PLAYBOOK §7d).
 - Never an AI-generated likeness of a real person. A face is either drawn in code in the post's illustration style (editor 2026-11-27, COVER-PLAYBOOK §7c — stylised, never a photoreal fake) or fed by a real photo (any source, P12) with its source URL.
 - Never a figure without two sources (`data-cite` or `facts[]`).

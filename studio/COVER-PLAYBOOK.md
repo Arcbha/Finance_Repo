@@ -90,15 +90,33 @@ Instagram shows slide 1 in the profile grid, and for a video its first frame (no
 (`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
 aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (under 20 px of air after the crop) fails. Audit "Grid thumbnail" measures the burnt-in text.
 
-## 7b. Covers are code-built (editor 2026-11-26, FIRM)
+## 7b. Covers are code-built (editor 2026-11-26, default — §7d decides per post)
 Editor: "For cover generally go with the code build as we need customised options and generic internet images won't do." Every cover's art is
-built in code for this story (scenes, props, hands, maps, objects, the illustration treatment). Internet images never stand in as the picture;
-a licensed photo of a real person is raw material for the likeness only, redrawn in the cover's style. Record `coverTest.build: "code"` and
-list in notes.md what is drawn vs what photo (if any) feeds the likeness.
+built in code for this story (scenes, props, hands, maps, objects, the illustration treatment). Code-built is the default, not a fence: §7d (editor 2026-11-27) lets a real photo or the reference's own picture
+be the picture when that looks best for the post. Record `coverTest.build` (`code` | `photo` | `reference` | `mix`) and
+list in notes.md what is drawn vs what photo or reference image is used.
 
 ## 7c. Faces drawn in code (editor 2026-11-27, FIRM)
 Editor 2026-11-27, on the Trump tariff art: "if you are using code to manually draw and do artwork like the effect and hands etc., which was good, you can also draw the face and all through it, since we are going to do a high-fi page and such pages require their own customisation when needed and not bonded by generic images."
-**Faces may be drawn in code too.** The house creatives may draw a person's face, head, hands and body entirely in code (SVG paths, canvas, shaders, three.js, numpy layers), in the post's own illustration style — the same craft as the hands and effects. A photo is optional: at most a reference for proportions and pose, never required and never pasted in. What stays: it reads as artwork (illustrated, stylised — never a photoreal fake that could pass as a photograph, never an AI-generated image), and it never shows a real person saying or doing something they did not as if it were real. Record `coverTest.face: "code"` when the face is drawn, `"photo-ref"` when a photo fed it. Applies to covers, slide-3 signature art and every poster.
+**Faces may be drawn in code too.** The house creatives may draw a person's face, head, hands and body entirely in code (SVG paths, canvas, shaders, three.js, numpy layers), in the post's own illustration style — the same craft as the hands and effects. A photo is optional here; when the post looks best with a real photo, §7d allows using it as the picture. What stays: it reads as artwork (illustrated, stylised — never a photoreal fake that could pass as a photograph, never an AI-generated image), and it never shows a real person saying or doing something they did not as if it were real. Record `coverTest.face: "code"` when the face is drawn, `"photo-ref"` when a photo fed it. Applies to covers, slide-3 signature art and every poster.
+
+## 7d. Inspiration is a creative choice, not a fence (editor 2026-11-27, FIRM)
+Editor 2026-11-27: "when I give for inspiration, you can make your own pose crop and composition or you can heavily copy the one given or
+you can use a real person image as well, depending on the context of the post and what's looking best. This is not a hard-based rule. You
+have to make a creative choice of what's best — for example the marble statue for the gold one, you can actually take it as it is and maybe
+improve or customise it."
+When the editor hands over a visual (reference, artwork shelf, bookmark, `studio/editor-assets/<slug>/`), pick the route that looks best
+for THIS post — no route is the default and none is forbidden:
+- **Own** — our own pose, crop and composition, learning the grammar from the visual.
+- **Heavy copy** — take the given picture's subject, pose, crop and composition largely as it is (the marble statue for the gold post),
+  then improve or customise it for the story: re-light, re-grade, add the story's object, data and type.
+- **As-is / real image** — use the given image itself, or a real photo of a real person (any source, URL in notes), as the picture.
+- **Mix** — any combination (a real photo inside code-built art, a copied figure in our own scene).
+Choose by the story's context and the 3-second test, not by habit; vary it post to post. Record `coverTest.route`
+(`own` | `heavy-copy` | `as-is` | `real-photo` | `mix`) and one line of why in `inspiration[].ours`.
+What still holds: never the reference's brand name, logo or copy text; never an AI-generated likeness or photoreal fake of a real
+person, and never a real person shown doing what they didn't; colour still goes through the colorist; the cover still drives the story (§8).
+This overrides "code-built only" (§7b), "a photo is raw material only" (§7c) and "never copy a reference's subject" wherever they appear.
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
@@ -112,10 +130,10 @@ sometime this, sometimes that."
   Metaphor: a symbol charged with THIS story, so it could not front another post unchanged. Exemplar: the green bull (`market-rally-nov25`).
   A bull alone says "markets went up"; the bull's horn flicking a red AI chip off the frame says "AI money got scared and ran into India".
   Mix: a symbol built from the story's own object. Don't let every cover take the same route (`poster.py check` lists the last covers' modes).
-- **Fails:** a picture that is decoration, a stock market symbol with nothing of this story in it, or a copy of a reference's subject.
+- **Fails:** a picture that is decoration, a stock market symbol with nothing of this story in it, or a reference copied with nothing of this story added (a heavy copy is fine when it is customised for the story, §7d).
 - **Visuals provided = inspiration.** Reference cards, editor artwork (`studio/editor-assets/<slug>/`, the artwork shelf) and the 50-styles
-  grammar set the treatment (crop, light, texture, type mood, composition). The idea comes from this news. Write one line per reference:
-  what it lent (grammar) and what is ours. Replicate mode (AGENTS.md) still swaps in our subject, words and data.
+  grammar set the treatment (crop, light, texture, type mood, composition), or, when it looks best, the picture itself (§7d: own · heavy copy ·
+  as-is · real photo · mix). The idea comes from this news. Write one line per reference: what it lent and what is ours. Replicate mode (AGENTS.md) still swaps in our subject, words and data.
 - **Record** (audits "Cover drives the story" in `engine/carousel.py`, "Cover story" in `engine/poster.py`: the fields are present; the
   judgement is the 3-second test):
   ```json
