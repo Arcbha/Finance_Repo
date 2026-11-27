@@ -1,12 +1,12 @@
 {
-  "about": "Recurring runs for engine/schedule.py due. The RM scheduler scheduled task fires 07:45 / 12:45 / 17:45 / 21:45 IST and runs /run-due. premarket = the 07:45 morning post; postmarket = the 17:45 after-the-close post (RM Inbox → Pre & Post switches).",
+  "about": "Recurring runs, started on GitHub by .github/workflows/schedule.yml (exact timers at 07:00 and 15:20 IST, plus hourly at :45) → build-now (editor 2026-11-27: 'each time on 7 AM and 3:20 PM Claude will auto kick the pre-market and post-market carousel and start building by taking an artwork'). premarket = 07:00 before the 9:15 open; postmarket = 15:20, the session just before the 15:30 close. Switches: RM Inbox → Pre & Post.",
   "runs": [
     {
       "id": "premarket",
       "kind": "premarket",
       "days": "mon,tue,wed,thu,fri",
       "market_days": true,
-      "at": "07:45",
+      "at": "07:00",
       "tz": "Asia/Kolkata",
       "late_after_min": 150,
       "slug_pattern": "premarket-{date}",
@@ -22,9 +22,9 @@
       "kind": "postmarket",
       "days": "mon,tue,wed,thu,fri",
       "market_days": true,
-      "at": "17:45",
+      "at": "15:20",
       "tz": "Asia/Kolkata",
-      "late_after_min": 150,
+      "late_after_min": 120,
       "slug_pattern": "postmarket-{date}",
       "output": "carousel",
       "stories": [

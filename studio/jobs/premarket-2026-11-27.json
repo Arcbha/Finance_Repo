@@ -26,17 +26,22 @@
   {
    "stage": "cover",
    "at": "2026-11-27T02:12:27Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-27T02:37:55Z",
+   "note": "PASS 38/38: follow on slide 3 (accent) + solo follow slide 9, receipt slide 8, 1080x1350; finished in chat on account 2"
   }
  ],
  "command": "/premarket 2026-11-27",
  "pipeline": "carousel",
- "status": "open",
- "stage": "cover",
- "next": "slides + render",
- "updated": "2026-11-27T02:12:49Z",
- "branch": "main",
- "where": "github",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-27T02:37:55Z",
+ "branch": "claude/tender-einstein-23xvy6",
+ "where": "chat",
  "agent": "director",
  "progress": "slide 7/8",
- "heartbeat": "2026-11-27T02:12:49Z"
+ "heartbeat": "2026-11-27T02:12:49Z",
+ "session_url": "https://claude.ai/code/session_016sHFEFkrFeTSWaMStcZ3Vi"
 }

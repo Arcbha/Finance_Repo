@@ -288,5 +288,61 @@
    "ground": "#FBFAF7",
    "accent": "#2D6A9F"
   }
+ ],
+ "premarket-2026-11-27": [
+  {
+   "slide": 1,
+   "look": "speed-trails",
+   "ground": "#4F7F82",
+   "accent": "#D4F03C"
+  },
+  {
+   "slide": 2,
+   "look": "citron-streak-bars",
+   "ground": "#0D1114",
+   "accent": "#D4F03C"
+  },
+  {
+   "slide": 3,
+   "look": "coin-river-fog",
+   "ground": "#E8EDE4",
+   "accent": "#546B00"
+  },
+  {
+   "slide": 4,
+   "look": "brent-gauge-teal",
+   "ground": "#10202A",
+   "accent": "#D4F03C"
+  },
+  {
+   "slide": 5,
+   "look": "isobar-pressure-chart",
+   "ground": "#9CC7C2",
+   "accent": "#0F3D47"
+  },
+  {
+   "slide": 6,
+   "look": "date-dial-list",
+   "ground": "#0A0E11",
+   "accent": "#D4F03C"
+  },
+  {
+   "slide": 7,
+   "look": "bookmark-ribbon-fog",
+   "ground": "#E8EDE4",
+   "accent": "#546B00"
+  },
+  {
+   "slide": 8,
+   "look": "torn-ticket-citron",
+   "ground": "#D4F03C",
+   "accent": "#0D1114"
+  },
+  {
+   "slide": 9,
+   "look": "teal-streak-follow",
+   "ground": "#1F5C63",
+   "accent": "#D4F03C"
+  }
  ]
 }

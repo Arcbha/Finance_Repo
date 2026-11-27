@@ -3,13 +3,15 @@
   "kind": "premarket",
   "note": "",
   "added": "2026-11-27T02:02:58.708Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-11-27T07:33:42+05:30",
   "attempts": 1,
   "account": "main",
   "retry_at": "2026-11-27T09:32:00+05:30",
   "error": "",
-  "finished": "2026-11-27T07:59:35+05:30",
-  "taken_by": "claude chat (account 2) — editor 2026-11-27: start the pre-market carousel here"
+  "finished": "2026-11-27T08:07:55+05:30",
+  "taken_by": "claude chat (account 2) — editor 2026-11-27: start the pre-market carousel here",
+  "verdict": "PASS — finished in the Claude chat (account 2) after the GitHub run paused at the usage limit",
+  "preview": "studio/carousels/premarket-2026-11-27/contact.jpg"
 }

@@ -54,8 +54,10 @@ HOOK: Nifty's best month in 6 years hits $95 oil
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): The Nifty is up about 12.3% this month, its best run since April 2020. The money that powered it is the same money oil can scare off.
 BODY 1 — insight: the rally is borrowed money. Foreign investors left the AI trade and bought about $15 billion of Indian shares in November. (slide 3, the signature art with "Follow Rupee Mechanics")
-REHOOK 1: The money came in fast. The bill for it is arriving faster.BODY 2 — insight: oil, the rupee and bond yields all read the same warning. Brent is above $95, the rupee is near 92.4, the cost of hedging dollars is the highest since 2022, and the 10-year yield is 7.21%. Gold slipped below $3,500 on US Fed hike bets. (slides 4-5)
-REHOOK 2: The market's next big test has a date: December 4.BODY 3 — insight: Dec 4 is the RBI's decision, and most economists expect a 25 bp hike because inflation went above 6% in October. Stocks with news today: NSE (bond-index futures nod), the Tata Trusts dispute, Zydus (FDA letter), Texmaco (₹55.63 crore order), Tata Motors (ACGL now a subsidiary). (slide 6)
+REHOOK 1: The money came in fast. The bill for it is arriving faster.
+BODY 2 — insight: oil, the rupee and bond yields all read the same warning. Brent is above $95, the rupee is near 92.4, the cost of hedging dollars is the highest since 2022, and the 10-year yield is 7.21%. Gold slipped below $3,500 on US Fed hike bets. (slides 4-5)
+REHOOK 2: The market's next big test has a date: December 4.
+BODY 3 — insight: Dec 4 is the RBI's decision, and most economists expect a 25 bp hike because inflation went above 6% in October. Stocks with news today: NSE (bond-index futures nod), the Tata Trusts dispute, Zydus (FDA letter), Texmaco (₹55.63 crore order), Tata Motors (ACGL now a subsidiary). (slide 6)
 CLOSING: November ran on foreign money. December's first test is oil, and the RBI on Dec 4.
 CTA: Save this and check it again on Dec 4, the day the RBI decides.
 
