@@ -1,5 +1,5 @@
 {
-  "about": "Recurring runs, started on GitHub by .github/workflows/schedule.yml (exact timers at 07:00 and 15:20 IST, plus hourly at :45) → build-now (editor 2026-11-27: 'each time on 7 AM and 3:20 PM Claude will auto kick the pre-market and post-market carousel and start building by taking an artwork'). premarket = 07:00 before the 9:15 open; postmarket = 15:20, the session just before the 15:30 close. Switches: RM Inbox → Pre & Post.",
+  "about": "Recurring runs, started on GitHub by .github/workflows/schedule.yml (exact timers at 07:00 and 15:20 IST, plus hourly at :45) → build-now (editor 2026-11-27: 'each time on 7 AM and 3:20 PM Claude will auto kick the pre-market and post-market carousel and start building by taking an artwork'). premarket = 07:00 before the 9:15 open; postmarket = 15:20, the session just before the 15:30 close. Switches: RM Inbox → Pre & Post. Deep dives (editor 2026-11-27, studio/schedule/DEEPDIVE.md): a menu at 10:30 / 18:30 (RM Inbox → Pre & Post, choose one), the build at 11:30 / 19:30 — the editor's pick, else the menu's top pick. `account` = the preferred Claude account (engine/accounts.py order). The midday/evening switches in the app turn the menu and its build on/off together.",
   "runs": [
     {
       "id": "premarket",
@@ -15,7 +15,8 @@
         4,
         5
       ],
-      "enabled": true
+      "enabled": true,
+      "account": "A"
     },
     {
       "id": "postmarket",
@@ -31,6 +32,63 @@
         4,
         5
       ],
+      "enabled": true,
+      "account": "A"
+    },
+    {
+      "id": "midday-menu",
+      "kind": "menu",
+      "at": "10:30",
+      "late_after_min": 60,
+      "slug_pattern": "menu-midday-{date}",
+      "edition": "midday",
+      "account": "A",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "tz": "Asia/Kolkata",
+      "output": "carousel",
+      "enabled": true
+    },
+    {
+      "id": "midday",
+      "kind": "midday",
+      "at": "11:30",
+      "late_after_min": 150,
+      "slug_pattern": "midday-{date}",
+      "edition": "midday",
+      "account": "B",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "tz": "Asia/Kolkata",
+      "output": "carousel",
+      "enabled": true
+    },
+    {
+      "id": "evening-menu",
+      "kind": "menu",
+      "at": "18:30",
+      "late_after_min": 60,
+      "slug_pattern": "menu-evening-{date}",
+      "edition": "evening",
+      "account": "A",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "tz": "Asia/Kolkata",
+      "output": "carousel",
+      "enabled": true
+    },
+    {
+      "id": "evening",
+      "kind": "evening",
+      "at": "19:30",
+      "late_after_min": 150,
+      "slug_pattern": "evening-{date}",
+      "edition": "evening",
+      "account": "B",
+      "days": "mon,tue,wed,thu,fri",
+      "market_days": true,
+      "tz": "Asia/Kolkata",
+      "output": "carousel",
       "enabled": true
     }
   ]

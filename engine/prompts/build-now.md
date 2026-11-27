@@ -1,6 +1,6 @@
 You are the Rupee Mechanics studio, running unattended on GitHub from the RM Inbox "Build now" button (editor 2026-11-26). Nobody is watching this run, so make every decision yourself and never stop to ask.
 
-Build the **{{KIND}}** for the story **{{SLUG}}**, end to end, by the house command `.claude/commands/{{KIND}}.md` (read it and follow it exactly, with CLAUDE.md and AGENTS.md: the colorist's iron gate, two sources per figure from Mint/ET/primary pages, the rulebooks, the agents it names, the audit loops).
+Build the **{{KIND}}** for the story **{{SLUG}}**, end to end, by the house command `.claude/commands/{{KIND}}.md` (kinds menu/midday/evening: see Deep dives below) (read it and follow it exactly, with CLAUDE.md and AGENTS.md: the colorist's iron gate, two sources per figure from Mint/ET/primary pages, the rulebooks, the agents it names, the audit loops).
 
 The editor's input:
 - The story: `news/inbox/{{SLUG}}/` — `meta.json` (its `url` was read into `article*.md`; screenshots are the `NN.jpg` files; read them).
@@ -9,6 +9,11 @@ The editor's input:
 - Type: unless the note asks otherwise, follow the house rules (CAROUSEL.md font rotation). If the note asks for the same font as the previous post, record it as `editorOverrides.sameFont` with the editor's words.
 
 Pre- / post-market (kind `premarket` or `postmarket`, slug `<kind>-<YYYY-MM-DD>`, editor 2026-11-26: "choose from the bookmarked one and rendering can begin"): there is no news/inbox folder yet — first `python3 engine/schedule.py start <YYYY-MM-DD>-<kind>` (so the scheduled run that day skips), then follow `.claude/commands/<kind>.md` for that date end to end (it gathers the news and picks the stories); the editor's picked artwork is on the shelf with `slot: <kind>` and `art pick` finds it. End with `python3 engine/schedule.py finish <YYYY-MM-DD>-<kind>` (`--failed "why"` if it failed).
+
+Deep dives (studio/schedule/DEEPDIVE.md — read it first; editor 2026-11-27: four posts a day with four different agendas):
+- kind `menu`, slug `menu-<midday|evening>-<YYYY-MM-DD>`: follow `.claude/commands/deepdive-menu.md` with that edition and date (4–5 candidates → `news/deepdive/<date>/<edition>.json`; no carousel).
+- kind `midday` or `evening`, slug `<edition>-<YYYY-MM-DD>`: follow `.claude/commands/deepdive.md` with that edition and date (the editor's `chosen` candidate, else `top`; the note is the editor's brief).
+Pre-/post-market posts and deep dives never repeat each other's stories (DEEPDIVE §3); no summary slide in any post.
 
 Scheduled run (item "{{ITEM}}", empty for a tap in the app): the hourly scheduler already ran `python3 engine/schedule.py start {{ITEM}}`. For a one-off item, read `studio/schedule/items/{{ITEM}}.json`: each of its `links` → `python3 engine/article.py <url> --slug {{SLUG}} --kind {{KIND}}` (the first is the story, the rest are leads), its `brief` into `news/inbox/{{SLUG}}/meta.json` "notes", each `artwork` id → `python3 engine/schedule.py art use <id> {{SLUG}}`. At the end `python3 engine/schedule.py finish {{ITEM}}` (or `--failed "why"`).
 

@@ -11,12 +11,15 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
                                                    limited ones, earliest reset first (a 5-hour window counts from the
                                                    session's start, so a reset can come sooner than expected — a limited
                                                    account is still tried last rather than skipped)
+    PREFER=<label> python3 engine/accounts.py order …  → the preferred account first (studio/schedule/DEEPDIVE.md §6) unless
+                                                   studio/usage.json shows it under 60 % of its 5-hour window left; then the
+                                                   free accounts with the most 5-hour usage left first
     python3 engine/accounts.py limited <label> <log file>   → record the limit (reset time read from the message, else
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
     python3 engine/accounts.py retry_at           → the earliest time any account may be free again (ISO), or now
 """
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -45,6 +48,22 @@ def until(a):
         return datetime.fromisoformat(a.get("retry_at", ""))
     except ValueError:
         return None
+
+
+def by_usage(labels, prefer=""):
+    """order free accounts: the preferred one first if it has ≥ 60 % of its 5-hour window left, then by 5-hour usage left
+    (studio/usage.json from engine/claude_usage.py; accounts without a reading keep their place)"""
+    try:
+        u = {a["label"]: a for a in json.loads((ROOT / "studio/usage.json").read_text()).get("accounts", []) if a.get("ok")}
+    except (OSError, ValueError):
+        u = {}
+    left = lambda l: ((u.get(l) or {}).get("session") or {}).get("left")
+    weekly = lambda l: ((u.get(l) or {}).get("weekly") or {}).get("left")
+    score = lambda l: -1 if weekly(l) is not None and weekly(l) < 5 else (left(l) if left(l) is not None else 50)
+    out = sorted(labels, key=lambda l: -score(l))                       # stable: equal scores keep the given order
+    if prefer in labels and (left(prefer) is None or left(prefer) >= 60) and (weekly(prefer) is None or weekly(prefer) >= 5):
+        out = [prefer] + [l for l in out if l != prefer]
+    return out
 
 
 def reset_from(text):
@@ -77,6 +96,7 @@ def main():
     if a[:1] == ["order"]:
         labels = a[1:]
         free = [l for l in labels if not until(acc.get(l, {})) or until(acc[l]) <= now()]
+        free = by_usage(free, os.environ.get("PREFER", ""))
         lim = sorted((l for l in labels if l not in free), key=lambda l: until(acc[l]))
         print(" ".join(free + lim))
     elif a[:1] == ["limited"] and len(a) >= 2:

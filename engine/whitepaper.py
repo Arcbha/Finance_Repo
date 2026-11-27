@@ -96,8 +96,8 @@ CAROUSEL_STEPS = [
     ("learner", "On `/rate`: journal entry, PLAYBOOK evidence counts, exemplars."),
 ]
 CAROUSEL_RULEBOOKS = [
-    ("engine/CAROUSEL.md", "the carousel spec: slide types, house type system, slide 3, follow slide, receipt"),
-    ("studio/SCRIPT-RULEBOOK.md §8–10", "the story on slides: cover = hook (≤ 9 words), rehooks, CTA second-last, receipt last, plain English"),
+    ("engine/CAROUSEL.md", "the carousel spec: slide types, house type system, slide 3, follow slide, no summary slide"),
+    ("studio/SCRIPT-RULEBOOK.md §8–10", "the story on slides: cover = hook (≤ 9 words), rehooks, closing + CTA second-last, solo follow last, no summary slide, plain English"),
     ("studio/VISUAL-MATRIX.md", "the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's)"),
     ("studio/COVER-PLAYBOOK.md", "the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story"),
     ("studio/POSTERS.md", "the poster-artist's taste memory (covers and posters)"),

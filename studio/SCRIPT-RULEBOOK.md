@@ -66,7 +66,7 @@ Make the turn clean: a forced "but wait, there's more" reads as corny. In a 30�
   the friend it's about, check back on a named date. Never a buy/sell call (SEBI).
 
 ## 8. Carousels (one component per slide, the swipe is the rehook)
-**Cover + framework: `studio/COVER-PLAYBOOK.md` (editor 2026-11-18)**: the cover is a bold claim + tension word + one focal point + huge type + contrast (3-second test 5/5); slide 2 is the densest payoff; the CTA sits on the second-last slide; the last slide is the receipt (the story in one savable frame + brand/Follow). **From 2026-11-25 (editor):** the receipt is second-last and the last slide is a solo "Follow Rupee Mechanics" slide, one line from `studio/follow/lines.json` (studio/follow/README.md).
+**Cover + framework: `studio/COVER-PLAYBOOK.md` (editor 2026-11-18)**: the cover is a bold claim + tension word + one focal point + huge type + contrast (3-second test 5/5); slide 2 is the densest payoff; the CTA sits on the second-last slide; the last slide is the receipt (the story in one savable frame + brand/Follow). **From 2026-11-25 (editor):** the receipt is second-last and the last slide is a solo "Follow Rupee Mechanics" slide, one line from `studio/follow/lines.json` (studio/follow/README.md). **From 2026-11-27 (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required"):** no summary/receipt slide — the closing line + CTA sit on the second-last slide, the solo follow slide is last.
 | Slide | Component |
 |---|---|
 | 1 cover | Hook (≤ 9 words, the four S's) |
@@ -74,7 +74,7 @@ Make the turn clean: a forced "but wait, there's more" reads as corny. In a 30�
 | 3–4 | Body 1 (insight slide, then a proof slide) |
 | end of 4 | Rehook 1 = the slide's last line, which makes the swipe necessary |
 | 5–6 | Body 2 (and its proof) |
-| 7 | Rehook 2 → Body 3, or the save-worthy summary |
+| 7 | Rehook 2 → Body 3 (never a summary slide) |
 | last | Closing line + CTA |
 
 ## 9. The structure map (required, in script.md above `## Narration`; storyboards and carousels carry it too)

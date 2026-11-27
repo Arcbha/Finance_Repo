@@ -47,8 +47,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCH, ART = ROOT / "studio/schedule", ROOT / "studio/artwork"
 ITEMS, RUNS = SCH / "items", SCH / "runs"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "custom"]
-GITHUB_KINDS = {"carousel", "poster", "premarket", "postmarket"}     # run on GitHub by the hourly scheduler, not by /run-due
+KINDS = ["carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "custom"]
+GITHUB_KINDS = {"carousel", "poster", "premarket", "postmarket", "menu", "midday", "evening"}   # menu/midday/evening: studio/schedule/DEEPDIVE.md     # run on GitHub by the hourly scheduler, not by /run-due
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
 IMG = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".heic", ".heif", ".avif", ".tif", ".tiff", ".psd", ".mp4", ".m4v", ".mov", ".webm", ".pdf"}
 
@@ -295,6 +295,29 @@ def ingest():
     print(f"{n} RM Inbox item(s) ingested")
 
 
+# ---------------------------------------------------------------- deep dives (studio/schedule/DEEPDIVE.md)
+def deepdive_skip(date, edition):
+    """why the scheduled deep-dive build must not start (None = build): the editor already chose (built from the app) or
+    skipped it, or (evening only) every Claude account is under 15 % of its weekly limit. Otherwise the menu's top pick → auto."""
+    p = ROOT / "news/deepdive" / date / f"{edition}.json"
+    m = rj(p) if p.exists() else {}
+    st = m.get("status", "")
+    if st in ("chosen", "building", "built"):
+        return f"already {st} from RM Inbox"
+    if st == "skipped":
+        return "skipped by the editor"
+    if edition == "evening":
+        u = ROOT / "studio/usage.json"
+        accs = [a for a in (rj(u).get("accounts", []) if u.exists() else []) if a.get("ok") and a.get("weekly")]
+        if accs and all((a["weekly"].get("left") or 0) < 15 for a in accs):
+            if m:
+                m.update(status="skipped", skipped_why="every Claude account under 15 % of its weekly limit"); wj(p, m)
+            return "weekly guard: every Claude account under 15 % of its weekly limit"
+    if m.get("candidates"):
+        m.update(status="auto", chosen=m.get("top") or m["candidates"][0]["id"], chosen_at=stamp(), by="scheduler"); wj(p, m)
+    return None
+
+
 # ---------------------------------------------------------------- cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -351,8 +374,12 @@ def main():
         now = datetime.fromisoformat(a.now).astimezone(IST) if a.now else now_ist()
         d = due(now, "github")
         for kind, iid, x in d:
+            if x["kind"] in ("midday", "evening"):            # deep dive (DEEPDIVE.md §4): the editor's pick or the menu's top
+                why = deepdive_skip(x["date"], x["kind"])
+                if why:
+                    slug = start(iid); finish(iid, cancel=True); print(f"SKIP {iid}: {why}"); continue
             slug = start(iid)
-            build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler")
+            build_now.request(slug, x["kind"], x.get("brief", ""), iid, by="scheduler", prefer=x.get("account", ""))
         # references the editor sent (RM Inbox → References) are studied at the next run (editor 2026-11-27)
         idx = ROOT / "references/index.json"
         new = [c["id"] for c in (json.loads(idx.read_text()).get("cards", []) if idx.exists() else []) if not c.get("studied") or c.get("rerouted")]

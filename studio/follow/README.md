@@ -13,7 +13,7 @@ Editor 2026-11-27: "Follow Rupee Mechanics should come on 3rd as part of other t
 Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it".
 
 - The follow call moves to **slide 3**, which becomes the post's **second signature art** (`slot: signature-follow`): the slide keeps its own story text, the signature artwork sits in the background and complements it, and the follow line (this library, `follow` id, same rotation) + **"Follow Rupee Mechanics"** sit on it with an **arrow pointing up toward the top-left**, where Instagram shows *Follow* beside the page name for viewers who don't follow us (`followArrow`).
-- **Rules 1–6 below all still hold**: the post still ENDS on the solo follow slide, receipt second-last (Editor 2026-11-27, on trump-tariff-exporters: "the last slide is not of follow rupee mechanics one, why that. Make one rule around it so it doesn't get missed."). The follow call appears twice: slide 3 (with its story, figures allowed there) and the solo last slide (no figures).
+- **Rules 1–6 below all still hold**: the post still ENDS on the solo follow slide, the closing + CTA slide second-last (no summary/receipt slide — editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required") (Editor 2026-11-27, on trump-tariff-exporters: "the last slide is not of follow rupee mechanics one, why that. Make one rule around it so it doesn't get missed."). The follow call appears twice: slide 3 (with its story, figures allowed there) and the solo last slide (no figures).
 - **Gate "Follow visible"**: OCR reads "Follow Rupee Mechanics" off the rendered slide 3 and last slide — the spec alone is not proof.
 - carousel.json, the gate and an example: engine/CAROUSEL.md § Slide 3.
 
@@ -23,8 +23,7 @@ The rejected follow looks (label + swoosh arrow, plain sentence footer, stacked 
 ## The rule
 1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
    Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.
-2. **The receipt moves to second-last** (`receipt: true`): the whole story in one savable frame, then the follow slide.
-   The old "CTA on the second-last slide" (COVER-PLAYBOOK §3) is replaced by this.
+2. **Closing + CTA second-last** (`cta`), then the follow slide. **No summary / receipt slide** from 2026-11-27 (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required"); 2025-11-25 → 11-27 posts had a receipt there.
 3. **Reels end the same way.** The trailer bar already closes on a Rupee Mechanics follow screen (TRAILER-PLAYBOOK, Nvidia v8).
    Pick its line from this library too.
 4. **One line per post, rotating.** `python3 engine/follow.py suggest <slug>` ranks lines for the story (deal, results, IPO, macro,
@@ -43,12 +42,12 @@ The rejected follow looks (label + swoosh arrow, plain sentence footer, stacked 
  "line": "Spot the risk before the price does.", "cta": "Follow Rupee Mechanics for foresights on the stories that matter.",
  "copy": ["Spot the risk before the price does.", "Follow Rupee Mechanics for foresights on the stories that matter."]}
 ```
-The slide before it carries `"receipt": true`.
+The slide before it carries the closing line + `"cta"` (no `"receipt"` slide).
 
 ## The gate
 `engine/carousel.py` audit **"Follow slide"**: last slide is `end` with a `follow` id from `lines.json` that is not resting, carries
-"Follow Rupee Mechanics", has no ₹/%/figures, ≤ 24 words, and is not itself the receipt; "Carousel framework" wants the receipt on
-the second-last slide. Posts made before the rule (us-stocks-3-risks, balrampur-chini-pla-plant, pharma-us-pricing-edge,
+"Follow Rupee Mechanics", has no ₹/%/figures, ≤ 24 words, and is not a receipt; "Carousel framework" wants the closing + CTA on
+the second-last slide and no summary/receipt slide (`RECEIPT_GRANDFATHERED` exempts earlier posts). Posts made before the rule (us-stocks-3-risks, balrampur-chini-pla-plant, pharma-us-pricing-edge,
 apl-apollo-tata-steel) are exempt (`FOLLOW_GRANDFATHERED`).
 
 ## The lines (24, in `lines.json`)
