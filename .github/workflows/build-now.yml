@@ -89,7 +89,7 @@ jobs:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
           GH_TOKEN: ${{ github.token }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
@@ -117,7 +117,7 @@ jobs:
       - name: Check and record
         if: always() && steps.req.outputs.slug != ''
         env:
-          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
         run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
       - name: Save to main
         if: always() && steps.req.outputs.slug != ''
@@ -153,6 +153,6 @@ jobs:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
           GH_TOKEN: ${{ github.token }}
         run: python3 engine/claude_usage.py && bash engine/usage_push.sh

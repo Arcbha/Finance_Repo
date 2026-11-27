@@ -119,7 +119,7 @@ bookmarks that have pictures.
 
 - **build-now** runs requests oldest first, one at a time, and dispatches itself again while any wait.
 - **Claude accounts** (`engine/claude_run.sh`, `engine/accounts.py`, state `studio/schedule/accounts.json`): secrets
-  `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
+  `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (or `ANTHROPIC_API_KEY_2`) (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
   notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
   session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
   is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
