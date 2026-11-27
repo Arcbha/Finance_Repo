@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-27 06:39 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-27 07:38 UTC · never edited by hand._
 
 Rupee Mechanics makes capital-market posts for Indian retail investors: carousels (pre-market, post-market, news), posters and reels. Claude Code runs a team of specialised agents; every post passes machine audits and the agents' judgement before it reaches Studio. Nothing is ever posted by itself — the editor posts from RM Inbox.
 
@@ -22,14 +22,60 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 | **hook-director** | opus | Section 1 (HOOK, 0 → the turn, ~3 s) of a studio reel — chooses the hook's design language, writes 3 concepts, builds the strongest as a reel-local shot that stops a muted thumb (company by 0.5 s, the stake word's one impact, the figure whole), declares opener {design_language, company, texts, moves… |
 | **learner** | sonnet | Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicted = demoted, ≤150 lines) and promotes published reels to exemplars. |
 | **pacer** | sonnet | Owns the reel's PACING — rhythm of hits, beat lengths, energy arc, stop-start stillness and (after the voice) whether visual hits land on the words. |
-| **poster-artist** |  | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
+| **poster-artist** | opus | Makes single-image poster art — a 4:5 poster post, or slide 1 (the cover) of a carousel — from a story, a brief and taste references. |
 | **setpiece-director** | opus | Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes the industry's own object or process (price as a flight path, a launch GO/NO-GO board, a seismograph), explaining the business mechanism the… |
 | **spacer** | sonnet | Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook and footer. |
 | **storyteller** | opus | Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagram Reel / TikTok — by the house skill .claude/skills/reel-script/SKILL.md and its six storytelling laws. |
 | **studier** | sonnet | Studies new references ONCE each — reels, images and carousels (pictures and/or videos). |
 | **transitioner** | sonnet | Owns TRANSITIONS and EASING — how every scene hand-off, B-roll cut and entrance moves (duration, cubic-bezier curve, overshoot, cut vs eased). |
 
-## 3. Commands (21)
+## 3. Carousels — rulebook and agents
+Every carousel (news, pre-market, post-market) is 1080×1350 (4:5), built by `/carousel`, `/premarket` or `/postmarket` → `engine/carousel.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
+
+### Agents, in pipeline order
+| step | agent | model | does |
+|---|---|---|---|
+| 1 | **storyteller** | opus | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 2 | **desk-editor** | sonnet | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
+| 3 | **colorist** | sonnet | `choose`: the carousel's palette (iron gate) before carousel.json; cover gets its own, in step. |
+| 4 | **poster-artist** | opus | Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer. |
+| 5 | **spacer** | sonnet | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
+| 6 | **desk-editor** | sonnet | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
+
+Reel-only agents (never on a carousel): hook-director, explainer-director, setpiece-director, director, builder, critic, pacer, transitioner, broll-artist.
+
+### Carousel rulebooks
+| file | rules |
+|---|---|
+| `engine/CAROUSEL.md` | the carousel spec: slide types, house type system, slide 3, follow slide, receipt |
+| `studio/SCRIPT-RULEBOOK.md §8–10` | the story on slides: cover = hook (≤ 9 words), rehooks, CTA second-last, receipt last, plain English |
+| `studio/VISUAL-MATRIX.md` | the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's) |
+| `studio/COVER-PLAYBOOK.md` | the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story |
+| `studio/follow/README.md` | the follow calls: slide 3 footer + arrow, the solo follow slide at the end |
+| `.claude/commands/premarket.md · postmarket.md` | the 9-slide pre-market and post-market formats |
+
+### Carousel commands
+| command | what it does |
+|---|---|
+| `/carousel` | Studio carousel — a 4:5 Instagram carousel (still slides + optional video slides cut from a reel) from news/inbox/<slug> or an existing studio reel's facts. |
+| `/color` | Colour — run the colorist on any reel, carousel or page folder (choose · approve · check). |
+| `/poster` | Studio poster — a 4:5 poster-art post (or a carousel cover) by the poster-artist: taste from references, one new move per poster, two-source data, rendered + audited, preview in RM Inbox. |
+| `/postmarket` | Post-market post — gathers ET, Mint and Google News since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). |
+| `/premarket` | Pre-market post — gathers ET, Mint and Google News since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). |
+| `/resume` | Resume unfinished studio work after a usage limit, a reclaimed container or a restart — finds the open job in studio/jobs (on any branch), merges its work and continues at its stage. |
+| `/run-due` | Run every scheduled post whose time has come (studio/schedule) — the RM scheduler scheduled task calls this at 07:45, 12:45, 17:45 and 21:45 IST; also safe to run by hand. |
+
+### Carousel house rules
+- **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
+- **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
+- **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
+- **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
+- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover and…
+- **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
+
+Audit gates (43): section 6 below.
+
+## 4. Commands (21)
 | command | what it does |
 |---|---|
 | `/audio` | After the visual green-light — write the SFX cue sheet, generate SFX, mix master.wav |
@@ -54,7 +100,7 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 | `/study` | Studio — study new references once (reels, images, carousels in references/inbox not yet studied) |
 | `/vo` | Generate the ONE continuous VO take + timings + captions (spends ElevenLabs credits) |
 
-## 4. House rules
+## 5. House rules
 
 ### Reply protocol
 - Crisp. One line per point. No preamble, no recap, no explaining the workflow back.
@@ -121,7 +167,7 @@ Rupee Mechanics makes capital-market posts for Indian retail investors: carousel
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA) + an arrow ending where Instagram shows Follow (header, gate "Follow arrow placement"); pre/post-market posts show "<D Month> · Open/Close" on the cover and…
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-## 5. Audit gates — carousel (43)
+## 6. Audit gates — carousel (43)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -169,7 +215,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
 | Music licence | CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY |
 
-## 6. Audit gates — poster (19)
+## 7. Audit gates — poster (19)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -192,7 +238,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 
-## 7. Taste & quality rules (PLAYBOOK, 76)
+## 8. Taste & quality rules (PLAYBOOK, 76)
 Learned from the editor's ratings; evidence counts in studio/PLAYBOOK.md.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -271,7 +317,7 @@ Learned from the editor's ratings; evidence counts in studio/PLAYBOOK.md.
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.
 
-## 8. Where the rules live
+## 9. Where the rules live
 - `AGENTS.md` / `CLAUDE.md` — house rules · `.claude/agents/` — agents · `.claude/commands/` — commands
 - `engine/CAROUSEL.md`, `studio/VISUAL-MATRIX.md`, `studio/COVER-PLAYBOOK.md`, `studio/SCRIPT-RULEBOOK.md`, `studio/follow/README.md` — carousel rules
 - `design-system/guidelines/error-log.md` — every mistake and the rule it became · `studio/schedule/README.md` — schedules and the app contract

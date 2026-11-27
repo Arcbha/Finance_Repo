@@ -76,6 +76,26 @@ def playbook():
     return [first(l[2:], 300) for l in p.read_text().splitlines() if re.match(r"- [PT]\d+ ", l)]
 
 
+# Carousels in one place (editor 2026-11-27: "a separate section for carousels so it's easy to see the carousel rulebook
+# and the agents that work on it"). Pipeline order and owners mirror .claude/commands/carousel.md, premarket.md, postmarket.md.
+CAROUSEL_STEPS = [
+    ("storyteller", "Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks)."),
+    ("desk-editor", "News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe)."),
+    ("colorist", "`choose`: the carousel's palette (iron gate) before carousel.json; cover gets its own, in step."),
+    ("poster-artist", "Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer."),
+    ("spacer", "`plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate \"Spacing\")."),
+    ("desk-editor", "`final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes."),
+]
+CAROUSEL_RULEBOOKS = [
+    ("engine/CAROUSEL.md", "the carousel spec: slide types, house type system, slide 3, follow slide, receipt"),
+    ("studio/SCRIPT-RULEBOOK.md §8–10", "the story on slides: cover = hook (≤ 9 words), rehooks, CTA second-last, receipt last, plain English"),
+    ("studio/VISUAL-MATRIX.md", "the slot plan: one signature, one never-reused wild, data, explainers (memes are the editor's)"),
+    ("studio/COVER-PLAYBOOK.md", "the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story"),
+    ("studio/follow/README.md", "the follow calls: slide 3 footer + arrow, the solo follow slide at the end"),
+    (".claude/commands/premarket.md · postmarket.md", "the 9-slide pre-market and post-market formats"),
+]
+
+
 def main():
     ag = []
     for p in sorted((ROOT / ".claude/agents").glob("*.md")):
@@ -96,20 +116,35 @@ def main():
          "- **Every editor rule is a check.** A rule that can be missed gets an audit gate and an error-log entry.", "",
          f"## 2. The agents ({len(ag)})", "| agent | model | job |", "|---|---|---|"]
     L += [f"| **{n}** | {m} | {d} |" for n, m, d in ag]
-    L += ["", f"## 3. Commands ({len(cmds)})", "| command | what it does |", "|---|---|"]
+    am = {n: m for n, m, _ in ag}
+    L += ["", "## 3. Carousels — rulebook and agents",
+          "Every carousel (news, pre-market, post-market) is 1080×1350 (4:5), built by `/carousel`, `/premarket` or `/postmarket` "
+          "→ `engine/carousel.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).",
+          "", "### Agents, in pipeline order", "| step | agent | model | does |", "|---|---|---|---|"]
+    L += [f"| {i} | **{n}** | {am.get(n, '')} | {d} |" for i, (n, d) in enumerate(CAROUSEL_STEPS, 1)]
+    L += ["", "Reel-only agents (never on a carousel): hook-director, explainer-director, setpiece-director, director, builder, critic, pacer, transitioner, broll-artist.",
+          "", "### Carousel rulebooks", "| file | rules |", "|---|---|"]
+    L += [f"| `{f}` | {d} |" for f, d in CAROUSEL_RULEBOOKS]
+    L += ["", "### Carousel commands", "| command | what it does |", "|---|---|"]
+    L += [f"| `{n}` | {d} |" for n, d in cmds if n in ("/carousel", "/premarket", "/postmarket", "/poster", "/color", "/run-due", "/resume")]
+    L += ["", "### Carousel house rules"]
+    L += [f"- {x}" for title, items in agents_md_sections() if title.startswith("Studio rules") for x in items
+          if re.search(r"carousel|slide|cover|spacing|desk-editor|one size", x, re.I)]
+    L += ["", f"Audit gates ({len(gates(ROOT / 'engine/carousel.py'))}): section 6 below."]
+    L += ["", f"## 4. Commands ({len(cmds)})", "| command | what it does |", "|---|---|"]
     L += [f"| `{n}` | {d} |" for n, d in cmds]
-    L += ["", "## 4. House rules"]
+    L += ["", "## 5. House rules"]
     for title, items in agents_md_sections():
         L += ["", f"### {title}"] + [f"- {x}" for x in items]
     cg, pg = gates(ROOT / "engine/carousel.py"), gates(ROOT / "engine/poster.py")
-    L += ["", f"## 5. Audit gates — carousel ({len(cg)})", "Every carousel render runs these; one ✗ = not ready.", "| gate | wants |", "|---|---|"]
+    L += ["", f"## 6. Audit gates — carousel ({len(cg)})", "Every carousel render runs these; one ✗ = not ready.", "| gate | wants |", "|---|---|"]
     L += [f"| {n} | {w} |" for n, w in cg]
-    L += ["", f"## 6. Audit gates — poster ({len(pg)})", "| gate | wants |", "|---|---|"]
+    L += ["", f"## 7. Audit gates — poster ({len(pg)})", "| gate | wants |", "|---|---|"]
     L += [f"| {n} | {w} |" for n, w in pg]
     pb = playbook()
-    L += ["", f"## 7. Taste & quality rules (PLAYBOOK, {len(pb)})", "Learned from the editor's ratings; evidence counts in studio/PLAYBOOK.md."]
+    L += ["", f"## 8. Taste & quality rules (PLAYBOOK, {len(pb)})", "Learned from the editor's ratings; evidence counts in studio/PLAYBOOK.md."]
     L += [f"- {x}" for x in pb]
-    L += ["", "## 8. Where the rules live",
+    L += ["", "## 9. Where the rules live",
           "- `AGENTS.md` / `CLAUDE.md` — house rules · `.claude/agents/` — agents · `.claude/commands/` — commands",
           "- `engine/CAROUSEL.md`, `studio/VISUAL-MATRIX.md`, `studio/COVER-PLAYBOOK.md`, `studio/SCRIPT-RULEBOOK.md`, `studio/follow/README.md` — carousel rules",
           "- `design-system/guidelines/error-log.md` — every mistake and the rule it became · `studio/schedule/README.md` — schedules and the app contract", ""]
