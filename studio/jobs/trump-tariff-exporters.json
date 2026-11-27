@@ -46,13 +46,20 @@
   {
    "stage": "unblocked",
    "at": "2026-11-27T09:03:09Z"
+  },
+  {
+   "stage": "rerender",
+   "at": "2026-11-27T09:03:30Z"
   }
  ],
  "command": "/carousel trump-tariff-exporters",
  "pipeline": "carousel",
  "status": "open",
- "stage": "done",
- "updated": "2026-11-27T09:03:09Z",
+ "stage": "rerender",
+ "updated": "2026-11-27T09:03:30Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "engine",
+ "progress": "",
+ "next": "render + audit"
 }

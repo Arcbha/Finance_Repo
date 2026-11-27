@@ -200,6 +200,21 @@
    "receipt": true,
    "cta": "Save this and check back after the 25 January hearing.",
    "chromeInk": "dark"
+  },
+  {
+   "type": "end",
+   "slot": "follow",
+   "component": "CTA",
+   "source": "follow:foresight-risk",
+   "follow": "foresight-risk",
+   "line": "Spot the risk before the price does.",
+   "cta": "Follow Rupee Mechanics for the next market story, in plain English.",
+   "palette": {
+    "ground": "#FBFAF7",
+    "accent": "#2D6A9F"
+   },
+   "chromeInk": "dark",
+   "cite": "studio/follow/lines.json"
   }
  ],
  "caption": "Trump pulls the strings on India's exporters.\n\nThe US has proposed tariffs of up to 25% on Indian goods, or 17% if India signs a trade deal. With a deal, India would sit below Bangladesh, Cambodia and Thailand at 18%, and China and Vietnam at 20%.\n\nTextiles feel it first: Welspun Living earns about 60% of its revenue in the US. Analysts also name seafood, chemicals, solar and engineering exporters. IT services and medicines are spared.\n\nNothing applies yet. Comments are due 5 January; the US hearing opens 25 January. Save this and check back after it.\n\nAnalyst views quoted are theirs. For education, not advice. Prices: NSE closes, checked on Yahoo Finance."
