@@ -3,8 +3,13 @@
   "kind": "study",
   "note": "5 reference(s) waiting: golden-reel-v3, ig-DTuwsd6DuuV, ig-Df2MObBNaak, ig-DfTr86vkwrr, x-2121312707588583455",
   "added": "2026-11-27T06:03:52+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-11-27T06:04:31+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "* I rebuilt the pacing and transitions profiles from the 35 video references that have an mp4 on this checkout. - **Records added:** I wrote inbox records for ig-DTuwsd6DuuV and ig-DfTr86vkwrr, and added an ig-DfTr86vkwrr entry to `engine/CAROUSEL.md`. The audit had flagged both as having no record.",
+  "finished": "2026-11-27T06:26:06+05:30"
 }
