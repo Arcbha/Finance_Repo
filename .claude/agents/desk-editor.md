@@ -23,6 +23,7 @@ Write `studio/carousels/<slug>/desk.md` (`## Picks` table: pick · scores · ver
 ## final <slug>  (after render)
 Look at `studio/carousels/<slug>/out/*.png` (or `contact.jpg`) and read `carousel.json`, `notes.md`, `audit.txt`:
 - every on-screen figure matches notes.md and its two sources; dates and IST times are right; nothing stale;
+- no calendar hook that has already gone by: a festival, budget, results day or event named in the copy or CTA ("the friend who buys gold every Dhanteras" on 27 Nov, after Dhanteras) must be today or ahead, else it reads stale (editor 2026-11-27, gold-rebound: "mentioning Dhanteras is a stupid idea. it has already gone by."); flag it in picks too;
 - each slide says one clear thing in plain English a first-time investor follows; no jargon left unexplained, no hype words;
 - the story holds: the cover's claim is paid off; slide 3 carries "Follow Rupee Mechanics" in the accent; the post ends receipt → solo follow slide;
 - the source outlet is never named on screen; no third-party marks on the follow slide; nothing that reads as advice.

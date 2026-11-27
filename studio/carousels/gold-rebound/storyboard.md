@@ -12,7 +12,7 @@ Story in one line: gold bounced 1.6% on Friday off its lowest price in over a ye
 | 4 | BODY 2 + REHOOK 2 | data | assay-tile-shelf | data:assay element tiles | the metals shelf as four assay tiles (Au, Ag, Pt, Pd) on moss-black, silver's tile tallest — silver led |
 | 5 | BODY 3 + REHOOK 3 | wild | gilt-icon-seesaw | claude: Byzantine gold-leaf icon panel × mechanical balance (rates as weights) | on a beaten gold-leaf ground, an incised icon-style balance: the Fed's rate weights press down, the gold bar side rises costlier to hold |
 | 6 | BODY 4 | explainer | tablet-sketch-three-dials | film-style:ipad-sketch | one pencil page on stone paper: three sketched dials (real rates, dollar, flows), half-coloured, a quote pencilled beside them |
-| 7 | CLOSING + CTA | signature-return | idol-after-hours | claude: the cover's statue returns, dimmed to walnut dark, one cool rim light: the bill arrives | closing line + Dhanteras CTA |
+| 7 | CLOSING + CTA | signature-return | idol-after-hours | claude: the cover's statue returns, dimmed to walnut dark, one cool rim light: the bill arrives | closing line + save/send CTA |
 | 8 | receipt | data | bullion-dealer-slip | data:dealer slip | the story in one savable frame, sentences only, no new figures |
 | 9 | follow | follow | champagne-glint-follow | follow:commodity-wallet | solo follow slide |
 

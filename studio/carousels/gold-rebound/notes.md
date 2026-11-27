@@ -11,7 +11,7 @@ No chart: neither source gives a price series, so there is no prices.json. Every
 - AUDIENCE: Indian retail investors who own gold in any form, and the ones thinking of buying after a 2% up-day.
 - LENS (what the bounce means for a gold holder): look at *why* it bounced and *what* still weighs on it. The lift came from a pause (a US holiday, a break in the AI/tech selloff, easing selling). The weight stays (US growth and inflation running hot → rate hikes expected next month and in early 2027 → holding a metal that pays no interest costs more). Silver bounced hardest, nearly three times gold's gain. What decides the next move, in an analyst's own words: real interest rates, the US dollar and investment flows.
 - LAST LINE (loops to the cover's gilded statue in heavy gold chains, "dressed in gold"): **Gold dressed up for a holiday. Markets expect the Fed's bill next month.**
-- CTA (save/send, on-topic, no buy/sell): **Save this, and send it to the friend who buys gold every Dhanteras.**
+- CTA (save/send, on-topic, no buy/sell): **Save this, and send it to a friend who holds gold.**
 - FOLLOW (slide 9): `commodity-wallet` ("Gold, oil, metals: the moves that reach your wallet." / "Follow Rupee Mechanics for commodity moves, explained."), top of `engine/follow.py suggest gold-rebound`.
 - SEBI: no buy/sell/hold call anywhere. The experts' "buy on dips / SIP" advice (source B only) stays off: it is single-source and it is advice.
 
@@ -19,7 +19,7 @@ No chart: neither source gives a price series, so there is no prices.json. Every
 1. **Gold's holiday bounce comes with a Fed bill.** (8 words) **KEPT.** Subject first word; stake is the "bill" (the rate hikes still due); the chains on the statue are that bill made visible, and the closing line pays it off word for word ("the Fed's bill"). Tension word: "bill" (declare it in `coverTest.tension`; it is not in the engine's built-in list).
 2. "Gold bounced on a holiday. The Fed still waits." (9): clear, but "waits" is soft and the picture of chains has nothing to land on.
 3. "Gold rose 1.6% while Wall Street took a holiday." (9): true and concrete, but no stake for the viewer, it reads as a headline.
-Ledger: hook opening "gold s holiday", CTA "save this and send it to the friend who buys gold every dhanteras", last line "gold dressed up" are all unused in studio/ledger/storyteller.json.
+Ledger: hook opening "gold s holiday", CTA "save this and send it to a friend who holds gold", last line "gold dressed up" are all unused in studio/ledger/storyteller.json.
 
 ## Beat chain (BUT / THEREFORE)
 Gold fell to its lowest in over a year on Wednesday → BUT on Friday it bounced 1.6%, about 2% on MCX in India → BUT the bounce came from a pause (US holiday, tech selloff on hold, selling eased) → THEREFORE it says little about the trend; meanwhile silver jumped nearly three times as much → BUT the force that pushed gold down is still there (hot US growth and inflation, Fed hikes expected) → THEREFORE holding gold, which pays no interest, costs more as rates rise → THEREFORE the next move hangs on rates, the dollar and investment flows → closing: dressed up for a holiday, the bill comes next month.
@@ -36,7 +36,7 @@ BODY 3 — insight: the US economy ran hot, and that is bad news for gold. US gr
 REHOOK 3: So what decides whether this bounce lasts?
 BODY 4 — insight: an analyst names the three things to watch, and a holiday is none of them. Ross Maxwell of VT Markets says the timing depends on "real interest rates, the US dollar and investment flows". Real interest rates mean interest rates after inflation. Investors remain cautious.
 CLOSING: Gold dressed up for a holiday. Markets expect the Fed's bill next month.
-CTA: Save this, and send it to the friend who buys gold every Dhanteras.
+CTA: Save this, and send it to a friend who holds gold.
 
 Slides: 1 cover (HOOK; kicker "27 November · gold") · 2 lock-in, densest payoff (LOCK-IN: the four numbers, low → bounce → MCX → week) · 3 signature-follow art slide (BODY 1 text over original art, "Follow Rupee Mechanics" footer; ends on REHOOK 1) · 4 silver and the metals (BODY 2; ends on REHOOK 2) · 5 the Fed (BODY 3; ends on REHOOK 3) · 6 what decides it (BODY 4) · 7 closing + CTA (CLOSING + CTA) · 8 receipt (`receipt: true`, the story in one savable frame, second-last) · 9 solo follow (`commodity-wallet`).
 `structure` for carousel.json: {"HOOK": 1, "LOCK-IN": 2, "BODY 1": 3, "REHOOK 1": 3, "BODY 2": 4, "REHOOK 2": 4, "BODY 3": 5, "REHOOK 3": 5, "BODY 4": 6, "CLOSING": 7, "CTA": 7}.
