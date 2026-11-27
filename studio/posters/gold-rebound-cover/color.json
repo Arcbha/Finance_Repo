@@ -1,0 +1,57 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "gold +1.6% bounce off a 1-year low; silver +4.6% - a relief bounce, not a trend",
+  "news": "macro: US holiday pause lifted prices, Fed hike bets still weigh",
+  "brand": "no company; the metal itself is the subject, gold kept literal",
+  "sector": "bullion: gold bars, chains, marble, vault dark, ledger paper",
+  "moment": "Friday 27 Nov 2026, US Thanksgiving pause, wedding-season gold buying in India",
+  "hook_word": "REBOUND / bill due: opulent but fragile, warm metal with a cold counter"
+ },
+ "theme": "ink",
+ "accent": "#E0C068",
+ "counter": "#7C8CFF",
+ "type": "#F3EAD8",
+ "type_secondary": "#B9AE9A",
+ "gold_ramp": [
+  "#5C3D0A",
+  "#9A6A14",
+  "#D4A12E",
+  "#F2D27A",
+  "#FFF1C2"
+ ],
+ "rim_light": "#FFD9A0",
+ "rim_cool": "#8FA8FF",
+ "marble": [
+  "#E6DCCB",
+  "#A89A84",
+  "#5B4F42",
+  "#1E1812"
+ ],
+ "ground": [
+  "#0A0807",
+  "#1E1812"
+ ],
+ "ground_cover": "#0A0807",
+ "tension_word": "#7C8CFF",
+ "grade_vf": "eq=contrast=1.08:saturation=1.05:gamma=0.97,colorbalance=rs=0.02:bs=0.03:rm=0.02:rh=0.04:bh=-0.03,vignette=PI/4.5,noise=alls=5:allf=t",
+ "approved": [
+  "#0A0807",
+  "#1E1812",
+  "#5B4F42",
+  "#5C3D0A",
+  "#7C8CFF",
+  "#8FA8FF",
+  "#9A6A14",
+  "#A89A84",
+  "#B9AE9A",
+  "#D4A12E",
+  "#E0C068",
+  "#E6DCCB",
+  "#F2D27A",
+  "#F3EAD8",
+  "#FFD9A0",
+  "#FFF1C2"
+ ],
+ "why": "Cover: near-black warm ground, marble statue in stone mid-tones lit by a warm rim (#FFD9A0) with a faint cool kick (#8FA8FF), 5-stop gold ramp for chains and headline gradient, periwinkle counter reserved for the tension word. Gold owns <=5% beyond the chains; split-tone warm highlights, cool-blue-tinged blacks. Accent is champagne gold #E0C068 (paler, slightly green-shifted) so it clears the last amber posts/reels in palette rotation; the deeper metallic #D4A12E lives only in the gold ramp."
+}

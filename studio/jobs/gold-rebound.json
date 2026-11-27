@@ -10,17 +10,21 @@
   {
    "stage": "facts",
    "at": "2026-11-27T07:19:45Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-27T07:20:44Z"
   }
  ],
  "command": "/carousel gold-rebound",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "updated": "2026-11-27T07:19:45Z",
+ "stage": "colour",
+ "updated": "2026-11-27T07:20:44Z",
  "branch": "claude/hopeful-einstein-cjwm9o",
  "where": "chat",
- "agent": "storyteller",
+ "agent": "poster-artist",
  "progress": "",
- "next": "storyteller notes.md + colorist color.json, then poster-artist cover",
+ "next": "poster-artist cover; storyteller notes.md; then slot plan + slides",
  "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
 }

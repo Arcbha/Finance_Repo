@@ -1,0 +1,113 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "gold +1.6% bounce off a 1-year low; silver +4.6% - a relief bounce, not a trend",
+  "news": "macro: US holiday pause lifted prices, Fed hike bets still weigh",
+  "brand": "no company; the metal itself is the subject, gold kept literal",
+  "sector": "bullion: gold bars, chains, marble, vault dark, ledger paper",
+  "moment": "Friday 27 Nov 2026, US Thanksgiving pause, wedding-season gold buying in India",
+  "hook_word": "REBOUND / bill due: opulent but fragile, warm metal with a cold counter"
+ },
+ "theme": "ink",
+ "accent": "#E0C068",
+ "counter": "#7C8CFF",
+ "type": "#F3EAD8",
+ "type_secondary": "#B9AE9A",
+ "gold_ramp": [
+  "#5C3D0A",
+  "#9A6A14",
+  "#D4A12E",
+  "#F2D27A",
+  "#FFF1C2"
+ ],
+ "rim_light": "#FFD9A0",
+ "rim_cool": "#8FA8FF",
+ "marble": [
+  "#E6DCCB",
+  "#A89A84",
+  "#5B4F42",
+  "#1E1812"
+ ],
+ "ground": [
+  "#0A0807",
+  "#4A2A1A"
+ ],
+ "ground_light": [
+  "#EFE7D6",
+  "#F4EEDC",
+  "#D6CEBF"
+ ],
+ "slides": {
+  "1": {
+   "ground": "#0A0807",
+   "accent": "#E0C068"
+  },
+  "2": {
+   "ground": "#EFE7D6",
+   "accent": "#8A5A00"
+  },
+  "3": {
+   "ground": "#4A2A1A",
+   "accent": "#E0C068"
+  },
+  "4": {
+   "ground": "#13180E",
+   "accent": "#E0C068"
+  },
+  "5": {
+   "ground": "#C9962B",
+   "accent": "#0A0807"
+  },
+  "6": {
+   "ground": "#D6CEBF",
+   "accent": "#3340C8"
+  },
+  "7": {
+   "ground": "#1E1510",
+   "accent": "#E0C068"
+  },
+  "8": {
+   "ground": "#F4EEDC",
+   "accent": "#8A5A00"
+  },
+  "9": {
+   "ground": "#0A0807",
+   "accent": "#E0C068"
+  }
+ },
+ "approved": [
+  "#0A0807",
+  "#13180E",
+  "#141B3A",
+  "#1E1510",
+  "#1E1812",
+  "#3340C8",
+  "#4A2A1A",
+  "#5B4F42",
+  "#5C3D0A",
+  "#7C8CFF",
+  "#8A5A00",
+  "#8FA8FF",
+  "#9A6A14",
+  "#A89A84",
+  "#B9AE9A",
+  "#C9962B",
+  "#D4A12E",
+  "#D6CEBF",
+  "#E0C068",
+  "#E6B450",
+  "#E6DCCB",
+  "#EFE7D6",
+  "#F2D27A",
+  "#F3EAD8",
+  "#F4EEDC",
+  "#FFD9A0",
+  "#FFF1C2"
+ ],
+ "follow": {
+  "slide": 3,
+  "footer_accent": "#E0C068",
+  "on_ground": "#4A2A1A"
+ },
+ "why": "Opulent but fragile: real metallic gold on warm-black and stone, with one cold periwinkle-indigo counter for the Fed bill. Dark and light grounds alternate; accent gold darkens to #8A5A00 on paper for contrast. Accent is champagne gold #E0C068 (paler, slightly green-shifted) so it clears the last amber posts/reels in palette rotation; the deeper metallic #D4A12E lives only in the gold ramp."
+}
