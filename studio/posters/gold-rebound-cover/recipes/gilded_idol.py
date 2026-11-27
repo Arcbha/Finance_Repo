@@ -32,10 +32,12 @@ def gold_shade(nx, ny, nz, ramp, cool, kd=1.0):
     n = np.stack([nx, ny, nz], -1); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-6)
     R = 2 * n[..., 2:3] * n - np.asarray([0, 0, 1], np.float32)
     key = np.asarray([-0.62, -0.62, 0.48], np.float32); key /= np.linalg.norm(key)
-    box = np.exp(-np.sum((R - key) ** 2, -1) / 0.22)
-    sky = smooth((-R[..., 1] + 0.25) / 0.9) * 0.55          # upper half brighter
-    floor = smooth((R[..., 1] - 0.15) / 0.6)                # lower half reflects the black room
-    v = np.clip(0.12 + sky * 0.6 + box * 1.0 - floor * 0.25, 0, 1.25) * kd
+    box = np.exp(-np.sum((R - key) ** 2, -1) / 0.16)
+    hot = np.exp(-np.sum((R - key) ** 2, -1) / 0.025)
+    sky = smooth((-R[..., 1] + 0.05) / 0.7) * 0.42          # upper half brighter
+    floor = smooth((R[..., 1] + 0.05) / 0.35)               # lower half reflects the black room
+    band = np.exp(-((R[..., 1] - 0.02) / 0.07) ** 2) * 0.25  # dark horizon line, the metal's crisp edge
+    v = np.clip(0.16 + sky + box * 0.75 + hot * 0.6 - floor * 0.3 - band, 0, 1.3) * kd
     stops = np.asarray([0.0, 0.22, 0.48, 0.74, 1.0])
     col = np.zeros(v.shape + (3,), np.float32)
     for i in range(4):
@@ -78,7 +80,7 @@ class Layer:
             return
         nz = np.sqrt(np.clip(1 - t * t, 0, 1))
         # facet the crown a little (diamond-cut curb): flatten the top third
-        nz = np.where(nz > 0.86, 0.86 + (nz - 0.86) * 0.25, nz)
+        nz = np.where(nz > 0.93, 0.93 + (nz - 0.93) * 0.3, nz)
         lx, ly = gx / gl * t, gy / gl * t
         # tilt about the across axis
         ct, st = np.cos(tilt), np.sin(tilt)
@@ -138,14 +140,14 @@ def build(p, ctx):
     # posterise the light a touch (illustrated, not photographic): pull every tone toward 7 steps
     lum = sc.mean(-1, keepdims=True) + 1e-3
     q = np.round(lum / 255 * 7) / 7 * 255
-    sc = sc * (0.72 + 0.28 * (q / lum))
+    sc = sc * (0.9 + 0.1 * (q / lum))
     # grit: specks + pits + mottled dirt in the hollows
     hf = fbm(rng, W, H, 2.2 * S, 2)
-    specks = smooth((hf - 0.70) / 0.06) * smooth((fbm(rng, W, H, 60 * S, 3) - 0.45) / 0.2)
+    specks = smooth((hf - 0.74) / 0.05) * smooth((fbm(rng, W, H, 60 * S, 3) - 0.45) / 0.2)
     dirt = fbm(rng, W, H, 120 * S, 4)
     ao = up(geo["ao"])
     grime = np.clip((1 - ao) * 1.4 + (dirt - 0.5) * 0.5, 0, 1)
-    sc = sc * (1 - 0.45 * specks[..., None]) * (1 - 0.28 * grime[..., None])
+    sc = sc * (1 - 0.3 * specks[..., None]) * (1 - 0.28 * grime[..., None])
     sc = sc * (1 - 0.12 * grime[..., None]) + sdark * 0.12 * grime[..., None]
     # cracks: random walks, dark line + lit lip
     cr = Image.new("L", (W, H), 0); lip = Image.new("L", (W, H), 0)
@@ -171,7 +173,7 @@ def build(p, ctx):
     edgeN = fbm(rng, W, H, 14 * S, 3)
     m = sa[..., 0]
     soft = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10 * S))).astype(np.float32) / 255
-    rim_zone = smooth((0.92 - soft) / 0.3) * smooth((620 - X) / 200 + (700 - Y) / 600)
+    rim_zone = smooth((0.62 - soft) / 0.25) * smooth((620 - X) / 200 + (700 - Y) / 600)
     m2 = m * (1 - smooth((rim_zone * 0.9 - edgeN + 0.25) / 0.08) * (Y > 600))
     sa = m2[..., None]
     img = img * (1 - sa) + sc * sa
@@ -192,7 +194,7 @@ def build(p, ctx):
             j = (int(cy / S), int(cx / S))
             kd = 0.55 + 0.45 * float(geo["shadow"][min(j[0], geo["shadow"].shape[0] - 1), min(j[1], geo["shadow"].shape[1] - 1)]) ** 0.5
             if ch["kind"] == "curb":
-                Lg.link(cx, cy, ang + (0.10 if k % 2 else -0.10), Lk / 2, Wd / 2, Wd * 0.27, ch["z"], 0.5, kd)
+                Lg.link(cx, cy, ang + (0.32 if k % 2 else -0.32), Lk / 2, Wd / 2, Wd * 0.2, ch["z"] + (1.5 if k % 2 else 0), 0.42, kd)
             else:  # rope: short links at 45°
                 Lg.link(cx, cy, ang + 0.8, Lk / 2, Wd / 2, Wd * 0.17, ch["z"], 0.3, kd)
             k += 1

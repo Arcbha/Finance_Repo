@@ -1,15 +1,15 @@
 ✓ Size: 2160×2700
-✓ Type style: — · no squeezed type
+✓ Type style: Big Shoulders Display + Inter · no squeezed type
 ✓ Fonts: all loaded
-✗ Text roles: no [data-t] elements  → mark every text element data-t="headline|copy|figure|object|credit|chrome"
+✓ Text roles: 2 measured
 ✓ Text in frame: all inside
 ✓ Figures cited: every figure has a source
 ✓ Credit: no photo
 ✓ Size 4:5: 1080×1350
-✓ One focal point: 0 data-hero
+✓ One focal point: 1 data-hero · Gold’s holiday bounce co
 ✓ Grid crop: all text ≥ 54 px from the sides
 ✓ Carousel chrome zones: top bar + footer left to the carousel
-✓ Cover budget: 0 words · 0 groups
+✓ Cover budget: 11 words · 2 groups
 ✗ Cover test: missing/low: claim, tension, focal, oneThing, gap, typePx 0 (≥ 120), contrast 0 (≥ 7), score 0/5  → studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
 ✗ Cover story: missing: story.news, story.shows, story.why, story.mode (literal|metaphor|mix)  → studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only
 ✓ Taste references: 1 (studio/editor-assets/gold-rebound/cover-inspiration.webp)

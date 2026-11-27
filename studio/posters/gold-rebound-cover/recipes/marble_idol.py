@@ -191,9 +191,9 @@ def build(p, ctx):
     rng = np.random.default_rng(p.get("seed", 3))
     veins = fbm(rng, W, H, 260 * res, 5)
     vein = np.abs(np.sin((X * 0.9 + Y * 0.45) / 38 + veins * 9.0))
-    vein = 1 - 0.07 * (1 - smooth(vein / 0.12))
+    vein = 1 - 0.0 * (1 - smooth(vein / 0.12))
     mott = 0.9 + 0.2 * fbm(rng, W, H, 90 * res, 4)
-    t = np.clip(Lg * mott * vein, 0, 1.15)
+    t = np.clip(Lg * 1.22 * mott * vein, 0, 1.15)
     ramp = [hex_rgb(h) for h in p["ramp"]]
     stops = np.asarray([0.0, 0.10, 0.30, 0.62, 0.95])
     col = np.zeros((H, W, 3), np.float32)

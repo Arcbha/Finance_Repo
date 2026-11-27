@@ -29,10 +29,18 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A0807}
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l1', 560);
+  const px = PK.fitWidth('#l1', 700);
   for (const s of ['#l2', '#l4']) document.querySelector(s).style.fontSize = px + 'px';
   document.querySelector('#l3').style.fontSize = Math.round(px * 0.56) + 'px';
-  const cap = PK.capHeight('#l1');
+  // cap heights off a canvas (the kit's shorthand carries font-stretch '100%', which canvas rejects)
+  const cv = document.createElement('canvas').getContext('2d');
+  const capOf = q => { cv.font = `800 ${q}px 'Big Shoulders Display'`; return cv.measureText('H').actualBoundingBoxAscent; };
+  const topFor = (sel, y) => { const e = document.querySelector(sel), q = parseFloat(e.style.fontSize || getComputedStyle(e).fontSize);
+    cv.font = `800 ${q}px 'Big Shoulders Display'`; const m = cv.measureText('H');
+    const half = (q - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+    e.style.top = (y - (half + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent)) + 'px'; };
+  PK.capTop = (sel, y) => topFor(sel, y); PK.capHeight = sel => capOf(parseFloat(document.querySelector(sel).style.fontSize));
+  const cap = capOf(px);
   const k = document.getElementById('k'); k.style.top = '134px';
   const y1 = 192, y2 = y1 + cap + Math.round(cap * 0.16);
   PK.capTop('#l1', y1); PK.capTop('#l2', y2);
@@ -41,7 +49,9 @@ window.posterReady = async () => {
   PK.capTop('#l4', y4); PK.capTop('#l3', y4 - Math.round(cap * 0.16) - cap3);
   // the headline box hugs the four lines (top bar and footer stay clear)
   const c = document.getElementById('claim');
-  c.style.top = (y1 - 8) + 'px'; c.style.height = (1258 - y1) + 'px';
+  const wMax = Math.max(...['#l1', '#l2', '#l3', '#l4'].map(s => document.querySelector(s).getBoundingClientRect().right));
+  c.style.top = (y1 - 8) + 'px'; c.style.height = (1258 - y1) + 'px'; c.style.left = '72px'; c.style.width = (wMax - 72) + 'px';
+  for (const s of ['#l1', '#l2', '#l3', '#l4']) document.querySelector(s).style.left = '0px';
   for (const s of ['#l1', '#l2', '#l3', '#l4']) { const e = document.querySelector(s); e.style.top = (parseFloat(e.style.top) - (y1 - 8)) + 'px'; }
   window.__t = {px, cap};
 };

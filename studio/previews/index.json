@@ -362,22 +362,6 @@
  ],
  "carousels": [
   {
-   "slug": "gold-rebound-s3",
-   "kind": "poster",
-   "title": "The bounce came from a pause",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/gold-rebound-s3.jpg",
-     "full": "studio/posters/gold-rebound-s3/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-27T07:33:46Z"
-  },
-  {
    "slug": "gold-rebound-cover",
    "kind": "poster",
    "title": "Gold's holiday bounce comes with a Fed bill",
@@ -391,7 +375,23 @@
     }
    ],
    "caption": "",
-   "rendered": "2026-11-27T07:32:49Z"
+   "rendered": "2026-11-27T07:37:45Z"
+  },
+  {
+   "slug": "gold-rebound-s3",
+   "kind": "poster",
+   "title": "The bounce came from a pause",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/gold-rebound-s3.jpg",
+     "full": "studio/posters/gold-rebound-s3/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-27T07:36:47Z"
   },
   {
    "slug": "premarket-2026-11-27",

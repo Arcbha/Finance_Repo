@@ -41,3 +41,18 @@ sand-frozen-mid-fall — the hourglass stream breaks into grains hanging apart w
 ## Lessons
 - A "pause" story reads fastest as a physical process stopped mid-motion (grains spaced apart, a gap before landing), not a stopped clock.
 - On a dark slide-3 ground, tag-size accent footer at 28 px reads as a nudge; leave ≥ 48 px above it.
+
+## Rework 2026-11-27 (editor: heading font + follow visuals, bad-taste vocabulary V-01 / T61)
+- Headline: Boska rejected → Big Shoulders Display 800, sentence case, 96/102, no tracking; italic dropped (face has none).
+- Follow kit removed (no "Follow us here" label, no swoosh arrow, no sentence footer). New follow = objects of the jeweller's window:
+  a polished gold swing tag (gold ramp #F2D27A/#FFF1C2, engraved in #5C3D0A) tied by a gold thread to the cover's chain on the plinth,
+  "Follow Rupee Mechanics" + "Markets move every day. / We explain why." at 28 px, y 1087–1193; pointer = a fine gold chain hanging
+  from the top edge at x 384 (0.356) ending in a hallmark shield charm (struck triangle, no words) at y ≈ 140, above the kicker.
+- Loop 1: black-lacquer tag with foil #E0C068 print → gate "Follow accent" failed (the rehook line shares the accent, so the body
+  median ink read gold). Loop 2: tag line in #B9AE9A → same fail. Loop 3: gold tag, dark engraved ink → PASS (ink far from body, ~6.9:1).
+- followArrowTip [0.356, 0.0], followArrow "up", followStyle "object".
+
+## Lessons
+- When the rehook line already wears the accent, a follow call in the same accent fails "Follow accent": put the follow on its own
+  object with its own ink (dark engraving on metal) rather than a third accent sentence.
+- A follow pointer can be an object hanging from the top edge (chain + charm) — the top end is the tip; no arrowhead, no label.
