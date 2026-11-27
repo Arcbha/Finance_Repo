@@ -1,7 +1,7 @@
 {
  "story": "evening-2026-11-27",
  "title": "India's banking cash just ran dry",
- "theme": "storybook",
+ "theme": "paper",
  "facts": "studio/carousels/evening-2026-11-27/notes.md (every on-screen figure on two sources; row numbers in each cite)",
  "structure": {
   "HOOK": 1,
@@ -35,7 +35,7 @@
   {
    "type": "cover",
    "poster": "evening-2026-11-27-cover",
-   "look": "stranded-boat-under-ghost-waterline",
+   "look": "storybook-dusk-reservoir",
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
@@ -48,32 +48,39 @@
    "coverTest": {
     "claim": "Banks' ₹11 lakh crore cash cushion is gone.",
     "tension": "gone",
-    "focal": "a wooden rowing boat painted 'Banks', stranded on a cracked dry reservoir bed far below an electric-blue line where the water stood in September",
+    "focal": "a cream rowing boat painted 'Banks', stranded on a sun-cracked reservoir bed under a jade line where September's water stood, its coral lantern the one warm light",
     "oneThing": "the banking system's ₹11 lakh crore of spare cash has run out",
     "gap": "Where did ₹11 lakh crore go in two months, and what does a cash-dry banking system cost you?",
     "typePx": 236,
-    "contrast": 15,
+    "contrast": 9,
     "score": 5,
-    "style": "code-drawn landscape illustration poster, bone and clay with one electric ink line",
+    "style": "storybook painterly illustration",
     "route": "own",
-    "routeWhy": "the editor's art (a taped sculptural head on a light ground with coral rays) has no subject that fits a liquidity story, so only its treatment is borrowed: light ground, one warm solid hero lit from the side, rays radiating behind it; our own composition, everything drawn in code",
+    "routeWhy": "the editor's style reference is a storybook spread with no subject for a liquidity story, so only its grammar is learned (layered painterly landscape, stipple and grain, dusk-to-starry gradient sky, tiny figures for scale, text set into the sky); our own scene, everything drawn in code",
     "build": "code",
     "story": {
      "news": "India's banking cash ran dry: system liquidity swung from about ₹11 lakh crore surplus in September to a ₹47,641 crore deficit on 26 Nov, and the RBI eased its daily CRR floor from 99% to 90% from 1 Dec",
-     "shows": "a drained reservoir: a wooden boat named 'Banks' listing on cracked clay, the reservoir's banks ringed by the levels the water fell through, and one electric-blue line high above marking September's water level; a small marker on the bed reads 'now: deficit'",
+     "shows": "a drained reservoir at golden dusk: a cream rowing boat painted 'Banks' listing on cracked clay, a jade line high on the walls where September's water stood, terrace rings of the levels it fell through, a last jade puddle, two tiny figures pointing up at the line, a coral lantern on the boat and the first stars coming out",
      "mode": "metaphor",
-     "why": "liquidity is the system's water: the line = the ₹11 lakh crore September surplus, the dry cracked bed = today's deficit, the stranded boat = the banks that now borrow from the RBI every day"
+     "why": "liquidity is the banking system's water: the jade line = the ₹11 lakh crore September surplus, the dry bed = today's deficit, the stranded boat = banks that now borrow from the RBI every day; dusk = the end of easy money, the lantern = they're still waiting it out"
     },
     "inspiration": [
      {
-      "ref": "studio/editor-assets/evening-2026-11-27/cover-bm-20261126-205945-shots-evening-2026-11-27.jpg",
-      "took": "treatment only: a light, airy ground, one warm solid hero lit from the side with a soft cast shadow, coral rays fanning out behind the figure",
-      "ours": "route own: the rays become drying cracks fanning out from a stranded boat on a reservoir bed, the coral becomes the colorist's dry clay-ochre, the electric line is the September water level; no head, tape, copy, handle, logo or signature carried over (no pixels used)"
+      "ref": "studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg",
+      "took": "the grammar only: flat-painterly layered landscape with stipple/grain shading, a gradient dusk-to-starry sky with a milky speckle band and four-point sparkle stars, depth by value (far pale, near deep), tiny figures for scale, the title set into the sky",
+      "ours": "our own scene and story (a dry reservoir, a boat named Banks, September's jade water line, a lantern), the colorist's v2 tokens, no figure, animal, copy or layout from the spread; painted in numpy, no pixels used"
      }
-    ]
+    ],
+    "heroShare": 45,
+    "lineage": "style-ref-storybook.jpg (editor) → storybook grammar: dusk-to-starry sky with a milky speckle band and sparkle stars, layered pale-to-deep hills, stipple/grain shading, tiny figures for scale, title set in the sky; studio/posters/evening-2026-11-27-cover/lineage.jpg"
    },
-   "source": "own:code-built drained reservoir (route own)",
-   "copy": []
+   "source": "own:code-built storybook dusk reservoir (route own)",
+   "copy": [],
+   "chromeColors": {
+    "wm": "#E6D6EE",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
+   }
   },
   {
    "type": "clip",
@@ -97,6 +104,11 @@
    "palette": {
     "ground": "#121C4A",
     "accent": "#FF7B5C"
+   },
+   "chromeColors": {
+    "wm": "#C9C3E6",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
    }
   },
   {
@@ -110,7 +122,7 @@
    "y": 0.5,
    "chromeInk": "dark",
    "art": "a painted dawn dam: two small figures turn the wheel that lifts the sluice gate; the released jade water runs into the valley, behind the text on a soft mist",
-   "textOn": "mist plate",
+   "textOn": "plate",
    "follow": "macro-in-rupees",
    "followArrow": "up-left",
    "followStyle": "kite",
@@ -161,6 +173,11 @@
    "palette": {
     "ground": "#1F1640",
     "accent": "#FF7B5C"
+   },
+   "chromeColors": {
+    "wm": "#CFC6E8",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
    }
   },
   {
@@ -242,6 +259,11 @@
    "palette": {
     "ground": "#173E7A",
     "accent": "#FF7B5C"
+   },
+   "chromeColors": {
+    "wm": "#CFE0F5",
+    "brand": "#FFF3E4",
+    "swipe": "#FF7B5C"
    }
   },
   {

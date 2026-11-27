@@ -208,7 +208,7 @@ def build(p, ctx):
         m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(S * 0.5))).astype(np.float32) / 255
         paint(m, vgrad([(y0, C(top_col)), (y1, C(bot_col))]))
         depth = np.clip((Y - ytop[None, :]) / 40.0, 0, 1)
-        stipple(m, depth * st * (0.6 + 0.8 * N2), C(st_col), 1)
+        stipple(m, depth * st * (0.3 + 0.8 * N2) * 0.6, C(st_col), 1)
         if rim:
             edge = m * np.clip(1 - (Y - ytop[None, :]) / 3.0, 0, 1)
             paint(edge, C(rim), 0.7)
@@ -219,15 +219,16 @@ def build(p, ctx):
     # ------------------------------------------------------------------ reservoir bowl
     R = _cr(p["rim"], 900); WL = _cr(p["water"], 900); B = _cr(p["bed"], 900)
     yR, yW, yB = _yat(R, xs)[None, :], _yat(WL, xs)[None, :], _yat(B, xs)[None, :]
+    yB = yB + (5 * np.sin(xs / 41.0) + 3 * np.sin(xs / 23.0 + 1.0) + 1.5 * np.sin(xs / 13.0 + 2.0))[None, :]
     bowl = np.clip((Y - yR) * S / 1.5, 0, 1)
     # the bleached zone between rim and the old water line: sun-ochre, dry scrub dots
     paint(bowl, vgrad([(700, C("land0")), (900, C("land1")), (1250, C("land2"))]))
-    stipple(bowl * (Y < yW), np.clip((Y - yR) / np.maximum(yW - yR, 1), 0, 1) * 0.55 * (0.5 + N2), C("land1"), 1)
+    stipple(bowl * (Y < yW), np.clip((Y - yR) / np.maximum(yW - yR, 1), 0, 1) * 0.3 * (0.4 + N2), C("land1"), 1)
     # side walls darker toward the frame edges (they face away from the low sun)
     side = np.clip(np.abs(X - 540) / 540, 0, 1) ** 1.6
     paint(bowl * side * 0.55, C("land2"))
-    stipple(bowl, side * 0.45, C("land3"), 1)
-    stipple(bowl, side * 0.35 * (Y > yW), C("land3"), 1, False)
+    stipple(bowl, side * 0.25 * (0.4 + N2), C("land3"), 1)
+    stipple(bowl, side * 0.15 * (Y > yW), C("land3"), 1, False)
     # terrace rings: the levels the water fell through
     tW = np.clip((Y - yW) / np.maximum(yB - yW, 1), 0, 1)
     under = bowl * (Y >= yW) * (Y <= yB + 2)
@@ -235,7 +236,7 @@ def build(p, ctx):
     ringphase = (tW * n) % 1.0
     ringdark = np.clip((ringphase - 0.72) / 0.28, 0, 1)
     paint(under * ringdark, C("land2"), 0.28)
-    stipple(under, ringdark * 0.45 + 0.08 * tW, C("land3"), 1)
+    stipple(under, ringdark * 0.3, C("land3"), 1)
     ring_lines = [WL * (1 - k / n) + B * (k / n) for k in range(1, n)]
     paint(lines([rl for rl in ring_lines], 1.0, 0.8) * under, C("land3"), 0.35)
     # jade memory: a faint stipple of the old water under the line, fading downward
@@ -297,14 +298,15 @@ def build(p, ctx):
     m3 = bedm[..., None]
     img = img * (1 - m3) + full * m3
     shade_bed = np.zeros((H, W), np.float32)
-    shade_bed[sub] = (lip * 0.45 + far[..., 0] * 0.25) * (0.6 + 0.8 * N2[sub])
+    shade_bed[sub] = (lip * 0.3 + far[..., 0] * 0.12) * (0.5 + 0.8 * N2[sub])
     stipple(bedm, shade_bed, C("land2"), 1)
     # glow on the far bed from the low sun (lighter speckle toward the far edge)
     glowb = np.zeros((H, W), np.float32)
     glowb[sub] = (1 - far[..., 0]) * np.exp(-((Xs - sx) / 300) ** 2) * 0.55
     stipple(bedm, glowb, C("sky4"), 1)
     # near-bed darkening
-    stipple(bedm, np.clip((Y - 1120) / 160, 0, 1) * 0.55, C("land3"), 1)
+    paint(bedm * np.clip((Y - 1120) / 180, 0, 1) * 0.35, C("land3"))
+    stipple(bedm, np.clip((Y - 1120) / 160, 0, 1) * 0.25, C("land3"), 1)
 
     # September's water line: jade glow + a fine bright core
     wl_pts = [tuple(q) for q in WL[::3]]
@@ -363,7 +365,8 @@ def build(p, ctx):
         pl.append(rot([tuple(g * (1 - t) + kk * t) for g, kk in zip(gun, keel)]))
     paint(lines(pl, 1.2, 0.5) * hm, C("hull_shade"), 0.9)
     yy_rel = np.clip((Y - gy0) / (gy1 - gy0), 0, 1)
-    stipple(hm, yy_rel ** 1.6 * 0.55, C("sky2"), 1, True, 0.4)
+    paint(hm * yy_rel ** 1.5 * 0.35, C("sky2"))
+    stipple(hm, yy_rel ** 1.6 * 0.25, C("sky2"), 1, True, 0.35)
     stipple(hm, (1 - yy_rel) * 0.25, C("sky3"), 1, True, 0.5)
     stipple(hm, np.clip((X - bt["gunwale"][-1][0] + 120) / 120, 0, 1) * 0.0 + np.clip((bt["gunwale"][0][0] + 90 - X) / 90, 0, 1) * 0.5, C("sky1"), 1)
     # a band stripe under the gunwale
@@ -375,8 +378,9 @@ def build(p, ctx):
     # interior (seen from above)
     inn = rot(list(map(tuple, gun)) + list(map(tuple, inner[::-1])))
     im_ = poly(inn, 0.5)
-    paint(im_, vgrad([(gy0 - 30, C("land2")), (gy0 + 30, C("boat_in"))]))
-    stipple(im_, np.full((H, W), 0.4), C("land4"), 1)
+    paint(im_, vgrad([(gy0 - 10, C("land2")), (gy0 + 60, C("boat_in"))]))
+    paint(lines([rot([tuple(g * (1 - t) + q * t) for g, q in zip(gun, inner)]) for t in (0.33, 0.66)], 1.2, 0.4) * im_, C("land4"), 0.6)
+    stipple(im_, np.full((H, W), 0.25), C("land4"), 1)
     for th in bt.get("thwarts", []):
         paint(poly(rot(th), 0.4), C("land1"))
         paint(lines([rot(th[:2])], 2.0, 0.3), C("land0"), 0.8)
@@ -445,7 +449,7 @@ def build(p, ctx):
                 paint(ellipse(bx_ + lean * 0.92, by_ - hh * 0.92, 2.2, 7, 0.3), C("land3"))
 
     # ------------------------------------------------------------------ global grain + soft vignette
-    gr = (rng.random((H, W)).astype(np.float32) - 0.5) * p.get("grain", 14)
+    gr = (rng.random((H, W)).astype(np.float32) - 0.5) * p.get("grain", 10)
     img += gr[..., None]
     vig = np.clip(((X - 540) / 760) ** 2 + ((Y - 760) / 980) ** 2, 0, 1)
     img = img * (1 - 0.16 * vig[..., None]) + C("ink")[None, None] * 0.16 * vig[..., None]

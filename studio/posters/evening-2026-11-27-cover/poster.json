@@ -69,7 +69,7 @@
    "recipe": "storybook-reservoir",
    "out": "scene.png",
    "seed": 1127,
-   "grain": 14,
+   "grain": 10,
    "tok": {
     "sky0": "cover.ground.0",
     "sky1": "cover.ground.1",
@@ -395,19 +395,19 @@
     "inner": [
      [
       388,
-      1026
+      1040
      ],
      [
       520,
-      1010
+      1034
      ],
      [
       700,
-      1000
+      1024
      ],
      [
       850,
-      996
+      1012
      ],
      [
       892,
@@ -417,38 +417,38 @@
     "thwarts": [
      [
       [
-       516,
-       1078
-      ],
-      [
-       546,
-       1078
-      ],
-      [
-       548,
-       1012
-      ],
-      [
        520,
-       1012
+       1080
+      ],
+      [
+       538,
+       1080
+      ],
+      [
+       540,
+       1036
+      ],
+      [
+       522,
+       1036
       ]
      ],
      [
       [
-       690,
+       694,
        1072
       ],
       [
-       720,
-       1070
+       712,
+       1071
       ],
       [
-       722,
-       1000
+       714,
+       1026
       ],
       [
-       694,
-       1000
+       696,
+       1026
       ]
      ]
     ],
@@ -489,15 +489,15 @@
      ],
      [
       388,
-      1026
+      1040
      ],
      [
       372,
-      1030
+      1044
      ],
      [
       370,
-      1062
+      1066
      ],
      [
       396,
@@ -647,6 +647,7 @@
     "ours": "our own scene and story (a dry reservoir, a boat named Banks, September's jade water line, a lantern), the colorist's v2 tokens, no figure, animal, copy or layout from the spread; painted in numpy, no pixels used"
    }
   ],
-  "heroShare": 45
+  "heroShare": 45,
+  "lineage": "style-ref-storybook.jpg (editor) → storybook grammar: dusk-to-starry sky with a milky speckle band and sparkle stars, layered pale-to-deep hills, stipple/grain shading, tiny figures for scale, title set in the sky; studio/posters/evening-2026-11-27-cover/lineage.jpg"
  }
 }

@@ -35,3 +35,17 @@ A (chosen) drained reservoir, boat 'Banks' stranded under September's electric w
 ## Lessons
 - Log-polar Voronoi around the hero's ground point makes a crack/ray field converge on the focal object with no seam (duplicate seeds ±2π); perspective cancels the cell growth.
 - A level line (water mark, high-water ring) plus a small "now" marker tells a swing story (surplus → deficit) without a chart or a second number on the cover.
+
+## v2 rebuild (editor 2026-11-27): storybook dusk
+- Brief: re-render in the editor's storybook art style (`studio/editor-assets/evening-2026-11-27/style-ref-storybook.jpg`), colorist v2 tokens only; claim unchanged ("Banks' ₹11 lakh crore cash cushion is gone.", tension "gone").
+- Facts unchanged (facts[] in poster.json, two sources each, carousel notes.md #8, #9, #11).
+- Reference taught: layered flat-painterly landscape, stipple sprayed toward each layer's shade side, depth by value, a milky speckle band + four-point sparkles, tiny figures for scale, text set into the sky. Nothing of its figures, copy or layout used.
+- Concepts: A storybook dry reservoir (chosen), B dried village well, C river of notes (see poster.json). A wins: the water line shows the scale of what's gone.
+- Build: one deterministic numpy recipe `recipes/storybook_reservoir.py` (reads every colour by token path from color.json; no scipy, jittered-grid Voronoi for the cracked bed). Old `dry_bed.py` removed.
+- Loops: v1 stipple too coarse/hard, bowl read as an arena → finer soft stipple, smooth shade before stipple, darker framing near rim; v2 boat a banana with a flat interior → rowboat with transom, shallower interior, lantern ×1.6 on a pole in the boat; v3 walls/bed noisy → stipple densities halved, grain 10; v4 sawtooth bed edge → low-frequency wobble, thinner thwarts.
+- New move: storybook-stipple-layer-painter.
+- Open doubts: the bowl walls are still wide plain ochre; the boat side is lavender-shaded cream (dusk shade token) rather than pure cream.
+
+## Lessons
+- Storybook texture = smooth shade first, then a sparse SOFT stipple (blurred 1 css px dots) on top; hard pixel dots at high density read as digital noise, not paint.
+- Keep the title on the deepest sky band: push the dusk gradient low (violet to y≈470) so cream type holds ≥ 8:1 while the warm band stays for the horizon.
