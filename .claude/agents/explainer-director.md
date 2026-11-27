@@ -25,3 +25,5 @@ Never open the journal, other reels' files or `golden/`.
 
 ## Report (≤ 6 lines)
 language · turn device + word · threads/differences · each beat · gates · assumptions.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

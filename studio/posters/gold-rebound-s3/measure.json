@@ -2,28 +2,12 @@
  "texts": [
   {
    "role": "copy",
-   "text": "Follow us here",
-   "px": 28,
-   "l": 72,
-   "r": 252.6875,
-   "t": 150,
-   "b": 183.59375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Satoshi"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
    "text": "Why gold bounced",
    "px": 28,
    "l": 72,
    "r": 612,
-   "t": 223.59375,
-   "b": 257.1875,
+   "t": 176,
+   "b": 209.59375,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -38,13 +22,13 @@
    "px": 96,
    "l": 72,
    "r": 612,
-   "t": 285.1875,
-   "b": 555.890625,
+   "t": 237.59375,
+   "b": 543.59375,
    "cite": "",
    "bleed": false,
    "hero": true,
    "fams": [
-    "Boska"
+    "Big Shoulders Display"
    ],
    "squeeze": 0
   },
@@ -54,8 +38,8 @@
    "px": 44,
    "l": 72,
    "r": 602,
-   "t": 587.890625,
-   "b": 883.484375,
+   "t": 575.59375,
+   "b": 871.1875,
    "cite": "D1 + D2 + D3 in studio/carousels/gold-rebound/notes.md (two sources each)",
    "bleed": false,
    "hero": false,
@@ -70,8 +54,8 @@
    "px": 44,
    "l": 72,
    "r": 602,
-   "t": 911.484375,
-   "b": 1059.28125,
+   "t": 899.1875,
+   "b": 1046.984375,
    "cite": "S2 in studio/carousels/gold-rebound/notes.md (4.6 ÷ 1.6, G1 + S1)",
    "bleed": false,
    "hero": false,
@@ -82,12 +66,28 @@
   },
   {
    "role": "copy",
-   "text": "Follow Rupee Mechanics: markets move every day, we explain why.",
+   "text": "Follow Rupee Mechanics",
    "px": 28,
-   "l": 72,
-   "r": 592,
-   "t": 1114,
-   "b": 1184,
+   "l": 130,
+   "r": 536,
+   "t": 1068,
+   "b": 1102,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Markets move every day. We explain why.",
+   "px": 28,
+   "l": 130,
+   "r": 536,
+   "t": 1106,
+   "b": 1174,
    "cite": "",
    "bleed": false,
    "hero": false,

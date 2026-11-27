@@ -70,7 +70,7 @@ class Idol:
         d = smin(d, ell(q, (0, 146, 76), (44, 32, 34)), 24)                 # chin
         for s in (-1, 1):
             d = smin(d, ell(q, (s * 56, 36, 70), (34, 26, 28)), 18)         # cheekbones
-            d = smin(d, ell(q, (s * 116, 22, -20), (14, 38, 26)), 10)       # ears
+            d = smin(d, ell(q, (s * 114, 24, -22), (11, 30, 20)), 10)       # ears
         d = smin(d, cap(q, (-58, -6, 102), (58, -6, 102), 16), 20)          # brow ridge
         for s in (-1, 1):
             d = smax(d, -ell(q, (s * 38, 12, 112), (26, 13, 10)), 8)        # sockets
@@ -164,7 +164,7 @@ def build(p, ctx):
             break
         ia = np.nonzero(act)[0]
         d = idol.sdf(base[ia] + L * tt[ia, None])
-        sh[ia] = np.minimum(sh[ia], np.clip(10 * d / tt[ia], 0, 1))
+        sh[ia] = np.minimum(sh[ia], np.clip(6 * d / tt[ia], 0, 1))
         tt[ia] += np.clip(d, 2, 40)
     sh = smooth(sh)
     # occlusion

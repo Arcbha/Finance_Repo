@@ -22,17 +22,21 @@
   {
    "stage": "slides",
    "at": "2026-11-27T07:32:52Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-27T07:33:31Z"
   }
  ],
  "command": "/carousel gold-rebound",
  "pipeline": "carousel",
  "status": "open",
  "stage": "slides",
- "updated": "2026-11-27T07:32:52Z",
+ "updated": "2026-11-27T07:33:31Z",
  "branch": "claude/hopeful-einstein-cjwm9o",
  "where": "chat",
  "agent": "poster-artist",
  "progress": "8/9",
- "next": "slide 3 follow redo (poster-artist) + cover (Big Shoulders) → slide 7 statue → render + audit",
+ "next": "slide 3 follow redo + cover → slide 7 → render + audit",
  "session_url": "https://claude.ai/code/session_016sHFEFbyCYuD5hm2ukJRN4"
 }

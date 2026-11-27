@@ -140,12 +140,12 @@ def build(p, ctx):
     q = np.round(lum / 255 * 7) / 7 * 255
     sc = sc * (0.72 + 0.28 * (q / lum))
     # grit: specks + pits + mottled dirt in the hollows
-    hf = fbm(rng, W, H, 7 * S, 2)
-    specks = smooth((hf - 0.66) / 0.08)
+    hf = fbm(rng, W, H, 2.2 * S, 2)
+    specks = smooth((hf - 0.70) / 0.06) * smooth((fbm(rng, W, H, 60 * S, 3) - 0.45) / 0.2)
     dirt = fbm(rng, W, H, 120 * S, 4)
     ao = up(geo["ao"])
     grime = np.clip((1 - ao) * 1.4 + (dirt - 0.5) * 0.5, 0, 1)
-    sc = sc * (1 - 0.55 * specks[..., None] * 0.6) * (1 - 0.35 * grime[..., None])
+    sc = sc * (1 - 0.45 * specks[..., None]) * (1 - 0.28 * grime[..., None])
     sc = sc * (1 - 0.12 * grime[..., None]) + sdark * 0.12 * grime[..., None]
     # cracks: random walks, dark line + lit lip
     cr = Image.new("L", (W, H), 0); lip = Image.new("L", (W, H), 0)
@@ -192,7 +192,7 @@ def build(p, ctx):
             j = (int(cy / S), int(cx / S))
             kd = 0.55 + 0.45 * float(geo["shadow"][min(j[0], geo["shadow"].shape[0] - 1), min(j[1], geo["shadow"].shape[1] - 1)]) ** 0.5
             if ch["kind"] == "curb":
-                Lg.link(cx, cy, ang + (0.12 if k % 2 else -0.12), Lk / 2, Wd / 2, Wd * 0.2, ch["z"], 0.42, kd)
+                Lg.link(cx, cy, ang + (0.10 if k % 2 else -0.10), Lk / 2, Wd / 2, Wd * 0.27, ch["z"], 0.5, kd)
             else:  # rope: short links at 45°
                 Lg.link(cx, cy, ang + 0.8, Lk / 2, Wd / 2, Wd * 0.17, ch["z"], 0.3, kd)
             k += 1
@@ -246,7 +246,7 @@ def build(p, ctx):
     mo = Image.new("L", (W, H), 0); dm = ImageDraw.Draw(mo)
     for _ in range(p.get("motes", 260)):
         x, y = rng.uniform(0, 1080), rng.uniform(110, 1150)
-        lit = np.exp(-((x - 420) ** 2 + (y - 420) ** 2) / (2 * 380 ** 2))
+        lit = np.exp(-((x - 330) ** 2 + (y - 620) ** 2) / (2 * 200 ** 2))
         if rng.random() > lit * 1.1:
             continue
         r = rng.uniform(0.6, 2.4) * S

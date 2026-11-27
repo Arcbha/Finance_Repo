@@ -10,28 +10,27 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#4A2A1A}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;color:#F3EAD8}
 #art{position:absolute;left:0;top:0;width:1080px;height:1350px}
-#arrow{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
-.col{position:absolute;left:72px;top:150px;width:540px}
-.fus{font-weight:500;font-size:28px;line-height:1.2;color:#E0C068;display:inline-block}
-.kick{font-weight:700;font-size:28px;line-height:1.2;color:#B9AE9A;margin-top:40px}
-.h{font-family:'Boska',Georgia,serif;font-weight:700;font-size:96px;line-height:0.94;margin-top:28px;color:#F3EAD8}
-.h i{font-style:italic;font-weight:600}
+#trim{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
+.col{position:absolute;left:72px;top:176px;width:540px}
+.kick{font-weight:700;font-size:28px;line-height:1.2;color:#B9AE9A}
+.h{font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:800;font-size:96px;line-height:102px;letter-spacing:0;margin-top:28px;color:#F3EAD8}
 .body{font-weight:500;font-size:44px;line-height:1.12;margin-top:32px;width:530px}
 .re{font-weight:700;font-size:44px;line-height:1.12;margin-top:28px;width:530px;color:#E0C068}
-.foot{position:absolute;left:72px;top:1114px;width:520px;font-weight:500;font-size:28px;line-height:1.25;color:#E0C068}
-.foot b{font-weight:700}
+/* the follow nudge: a black-lacquer jeweller's swing tag, gold-foil print, tied by a gold thread to the cover's chain */
+.tag{position:absolute;left:96px;top:1046px;width:440px;padding:22px 0 0 34px}
+.tag .fl{font-weight:700;font-size:28px;line-height:34px;color:#E0C068}
+.tag .ln{font-weight:500;font-size:28px;line-height:34px;color:#E0C068;margin-top:4px}
 </style></head>
 <body><div class="stage">
   <canvas id="art" width="2160" height="2700"></canvas>
   <div class="col" id="col">
-    <div class="fus" id="fus" data-t="copy">Follow us here</div>
     <div class="kick" data-t="copy">Why gold bounced</div>
-    <div class="h" data-t="headline" data-hero>The bounce<br>came from<br><i>a pause.</i></div>
+    <div class="h" data-t="headline" data-hero>The bounce<br>came from<br>a pause.</div>
     <div class="body" data-t="copy" data-cite="D1 + D2 + D3 in studio/carousels/gold-rebound/notes.md (two sources each)">US markets shut on Thursday for Thanksgiving. The selloff in tech and AI shares paused. Selling of gold eased.</div>
     <div class="re" data-t="copy" data-cite="S2 in studio/carousels/gold-rebound/notes.md (4.6 ÷ 1.6, G1 + S1)">Meanwhile, silver rose nearly three times as much as gold.</div>
   </div>
-  <div class="foot" id="foot" data-t="copy"><b>Follow Rupee Mechanics:</b> markets move every day, we explain why.</div>
-  <svg id="arrow" viewBox="0 0 1080 1350" aria-hidden="true"></svg>
+  <canvas id="trim" width="2160" height="2700"></canvas>
+  <div class="tag" id="tag"><div class="fl" data-t="copy">Follow Rupee Mechanics</div><div class="ln" data-t="copy">Markets move every day.<br>We explain why.</div></div>
 </div>
 <script>
 // ---- seeded random (deterministic) ----
@@ -199,6 +198,54 @@ function grain(c, R) {
   c.globalAlpha = 1;
 }
 
+function fineChain(c, x, yEnd) {
+  // fine cable chain: small alternating face-on / edge-on links, straight down from above the frame
+  const L = 9;
+  for (let y = -6, k = 0; y < yEnd; y += L, k++) {
+    if (k % 2 === 0) {
+      c.lineWidth = 2.6; c.strokeStyle = G[0]; c.beginPath(); c.ellipse(x + 0.6, y + 0.6, 3.4, 6, 0, 0, 7); c.stroke();
+      c.lineWidth = 2; c.strokeStyle = vgrad(c, y - 6, y + 6, [[0, G[4]], [0.4, G[3]], [1, G[1]]]); c.beginPath(); c.ellipse(x, y, 3.4, 6, 0, 0, 7); c.stroke();
+    } else {
+      c.fillStyle = hgrad(c, x - 1.6, x + 1.6, [[0, G[1]], [0.5, G[4]], [1, G[2]]]); c.beginPath(); c.roundRect(x - 1.5, y - 6, 3, 12, 1.5); c.fill();
+    }
+  }
+  // jump ring + the hallmark charm: a small gold shield with the struck triangle mark
+  const cy = yEnd + 16;
+  c.lineWidth = 2.2; c.strokeStyle = G[3]; c.beginPath(); c.arc(x, yEnd + 2, 3.6, 0, 7); c.stroke();
+  c.save(); c.translate(x, cy);
+  const shield = () => { c.beginPath(); c.moveTo(-11, -10); c.lineTo(11, -10); c.lineTo(11, 2); c.quadraticCurveTo(11, 11, 0, 16); c.quadraticCurveTo(-11, 11, -11, 2); c.closePath(); };
+  c.shadowColor = DEEP; c.shadowBlur = 8; c.shadowOffsetY = 3; shield();
+  c.fillStyle = hgrad(c, -11, 11, [[0, G[1]], [0.45, G[3]], [0.7, G[4]], [1, G[2]]]); c.fill();
+  c.shadowColor = 'transparent';
+  c.lineWidth = 1.2; c.strokeStyle = G[0]; shield(); c.stroke();
+  c.beginPath(); c.moveTo(0, -5); c.lineTo(6, 6); c.lineTo(-6, 6); c.closePath(); c.lineWidth = 1.6; c.strokeStyle = G[0]; c.stroke();
+  c.restore();
+  // a glint where the chain leaves the frame
+  const gl = c.createRadialGradient(x, 2, 0, x, 2, 26); gl.addColorStop(0, RIM); gl.addColorStop(1, 'transparent');
+  c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.5; c.fillStyle = gl; c.fillRect(x - 30, 0, 60, 30); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  return x;
+}
+
+function swingTag(c, r) {
+  // black-lacquer swing tag, chamfered right end with a gold eyelet; a thin foil rule inset; thread to the plinth chain
+  const x0 = r.left, y0 = r.top, x1 = r.right, y1 = y0 + 150, ch = 34, my = (y0 + y1) / 2;
+  const body = (i) => { c.beginPath(); c.moveTo(x0 + i + 4, y0 + i); c.lineTo(x1 - ch - i * 0.6, y0 + i); c.lineTo(x1 - i, my - 18); c.lineTo(x1 - i, my + 18); c.lineTo(x1 - ch - i * 0.6, y1 - i); c.lineTo(x0 + i + 4, y1 - i); c.quadraticCurveTo(x0 + i, y1 - i, x0 + i, y1 - i - 4); c.lineTo(x0 + i, y0 + i + 4); c.quadraticCurveTo(x0 + i, y0 + i, x0 + i + 4, y0 + i); c.closePath(); };
+  c.save(); c.shadowColor = DEEP; c.shadowBlur = 26; c.shadowOffsetY = 10; body(0); c.fillStyle = M[3]; c.fill(); c.restore();
+  body(0); c.fillStyle = vgrad(c, y0, y1, [[0, M[3]], [1, DEEP]]); c.fill();
+  c.lineWidth = 1.4; c.strokeStyle = G[1]; c.globalAlpha = 0.9; body(0); c.stroke();
+  c.lineWidth = 1; c.strokeStyle = G[2]; c.globalAlpha = 0.6; body(9); c.stroke(); c.globalAlpha = 1;
+  // eyelet
+  const ex = x1 - 26;
+  c.fillStyle = hgrad(c, ex - 11, ex + 11, [[0, G[0]], [0.5, G[3]], [1, G[1]]]); c.beginPath(); c.arc(ex, my, 10, 0, 7); c.fill();
+  c.fillStyle = WAL; c.beginPath(); c.arc(ex, my, 5, 0, 7); c.fill();
+  // gold thread from the eyelet to a link of the cover's chain hanging over the plinth edge
+  const cx = 611, cy = 1150;
+  c.beginPath(); c.moveTo(ex, my); c.bezierCurveTo(ex + 20, my + 30, cx - 26, cy + 10, cx - 4, cy);
+  c.lineWidth = 2.4; c.strokeStyle = G[1]; c.stroke();
+  c.beginPath(); c.moveTo(ex, my - 1); c.bezierCurveTo(ex + 20, my + 29, cx - 26, cy + 9, cx - 4, cy - 1);
+  c.lineWidth = 1; c.strokeStyle = G[3]; c.stroke();
+}
+
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
 
@@ -216,16 +263,12 @@ window.posterReady = async () => {
   // finial on the top cap
   c.fillStyle = goldCyl(c, CX - 16, CX + 16); c.beginPath(); c.ellipse(CX, TOP - 14, 16, 12, 0, 0, 7); c.fill();
   chain(c, R); grain(c, R);
-  // "Follow us here": a drawn stroke from the label curling up-left to the top edge, where Instagram shows Follow
-  const r = document.getElementById('fus').getBoundingClientRect(), W = document.getElementById('arrow');
-  const s = [r.right + 14, r.top + r.height * 0.55], tip = [r.right + 58, 110];
-  const c1 = [s[0] + 70, s[1] + 4], c2 = [tip[0] + 30, tip[1] + 34];
-  el('path', {d: `M ${s[0]},${s[1]} C ${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${tip[0]},${tip[1]}`, fill: 'none', stroke: '#E0C068', 'stroke-width': 4.5, 'stroke-linecap': 'round'}, W);
-  const a = Math.atan2(tip[1] - c2[1], tip[0] - c2[0]);
-  const hd = (t) => [tip[0] + 22 * Math.cos(a + t), tip[1] + 22 * Math.sin(a + t)];
-  const [p1, p2] = [hd(Math.PI - 0.55), hd(Math.PI + 0.55)];
-  el('path', {d: `M ${p1[0]},${p1[1]} L ${tip[0]},${tip[1]} L ${p2[0]},${p2[1]}`, fill: 'none', stroke: '#E0C068', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, W);
-  window.__followArrowTip = [tip[0] / 1080, tip[1] / 1350];
+  // the follow nudge, drawn from the jeweller's window (no label, no arrow): a fine chain hangs from the top edge
+  // (its top end = the pointer to Instagram's Follow) ending in a hallmark charm; the swing tag is tied to the cover's chain
+  const t = document.getElementById('trim').getContext('2d'); t.scale(2, 2);
+  const tipX = fineChain(t, 384, 112);
+  swingTag(t, document.getElementById('tag').getBoundingClientRect());
+  window.__followArrowTip = [tipX / 1080, 0];
   window.__colBottom = document.getElementById('col').getBoundingClientRect().bottom;
 };
 </script>

@@ -74,6 +74,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 
 ## Visual rules
 
+- **Bad visual vocabulary** (editor 2026-11-27): `studio/BAD-VISUAL-VOCABULARY.md` lists the looks the editor called bad taste: never used again, not even modified. Only explicit bad-taste verdicts go there, not every rejection.
 - **Colour comes from the colorist** (`reels/<slug>/color.json`, iron gate above): canvas, accent and plate choices included.
 - **Background: `<ReelCanvas>` always.** One canvas (white/paper/grey/black/ink/navy) + one pattern for the whole reel, plus one *new* background move per reel (`layers` prop: two cell sizes of the same grid, etc.). Record canvas/pattern/side/tickerY/backgroundMove in `reel.json`. Rotation: not the same canvas as the previous two reels; pair not repeated within five; ≥2 light and ≥2 dark per five; never three in a row on one side (`npm run new` prints history; the audit enforces it).
 - **Every frame in motion at every moment** except a ≤1.5s read-breather at its tail; ambient (drift, grain, ticker) never stops. Nothing travels upward into place.

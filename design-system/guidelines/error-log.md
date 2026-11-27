@@ -768,7 +768,7 @@ sent 0.9–1.5 MB PNGs, which Instagram's share flow square-crops after the firs
 still as an exact 1080×1350 JPEG.
 Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jpeg` before the share sheet.
 
-## E-055 · 2026-11-27 · The follow kit became bad taste (gold-rebound)
+## E-055 · 2026-11-27 · The follow kit became bad visual vocabulary (gold-rebound)
 - Symptom: the editor rejected the follow visuals on slide 3 and the solo last slide ("Not liking the visuals of follow on slides. Dont modify it but change that altogether. remmeber this as bad taste vocabulary") and the Boska headline face ("The heading font style is bad").
 - Cause: one follow kit (a "Follow us here" label + hand-drawn swoosh arrow, a plain accent sentence footer, a stacked "Follow Rupee / Mechanics" end slide) was reused post to post, so it read as a template; Boska's fine hairlines read as weak at Instagram size.
-- Rule: PLAYBOOK T61 + studio/follow/README.md § Bad-taste vocabulary. Each post invents its follow call as an object of its own world; Boska is never a headline (roster `editor_rejected`). Check: engine/carousel.py follow3_problems (gate "Follow on slide 3") fails "Follow us here", `followStyle: footer` and the stacked end-slide block.
+- Rule: studio/BAD-VISUAL-VOCABULARY.md V-01 (the follow kit; PLAYBOOK T61). Each post invents its follow call as an object of its own world. Boska is an ordinary rejection for that post (roster note), not bad-visual vocabulary. Check: engine/carousel.py follow3_problems (gate "Follow on slide 3") fails "Follow us here", `followStyle: footer` and the stacked end-slide block.

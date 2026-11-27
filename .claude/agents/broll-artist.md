@@ -60,3 +60,5 @@ Keep it ≤ 160 lines.
 - pick: `broll-artist picked <slug> · <n> sentences · metaphor share <x>% · new metaphor: <name> · ledger updated`
 - fetch: `broll-artist fetched <n>/<m> · failed: <names or none>`
 - learn: `broll-artist learned <n> source(s) · BROLL.md <k> rules`
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

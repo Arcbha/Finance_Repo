@@ -39,3 +39,5 @@ pair (on the scale above, e.g. kicker→heading 30, heading→figure 38, figure�
    step 1 until it prints ✓, then `python3 engine/carousel.py <slug>` (gate "Spacing").
 4. Look at the rendered slides yourself (contact.jpg): the gaps must also look right, not only measure right.
 Report with `python3 engine/jobs.py stage <slug> spacing --agent spacer --progress "<n> slides"`; return PASS or what is left.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

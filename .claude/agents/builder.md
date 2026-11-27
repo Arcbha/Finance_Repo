@@ -27,3 +27,5 @@ Each fix names a shot index, a field and a new value. Apply exactly those edits 
 
 ## Report
 `assets ✓/✗ · compile ✓ · render <seconds>s · audit PASS|FAIL (<failed check names>) · renders/<slug>.mp4`
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

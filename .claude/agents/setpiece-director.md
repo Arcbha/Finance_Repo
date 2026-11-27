@@ -27,3 +27,5 @@ Never open the journal, other reels' files (except the spacex benchmark shot) or
 
 ## Report (≤ 6 lines)
 industry · device · how the data drives it · entry/exit · gates · assumptions.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.

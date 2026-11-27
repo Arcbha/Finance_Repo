@@ -86,3 +86,5 @@ from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/caro
 ## Report (final message, phone-readable)
 `<slug> · <mode> · <for> · lead recipe · new move · audit PASS|FAIL (✗ gates) · loops n` then one line per lesson for POSTERS.md,
 and the file path `studio/posters/<slug>/poster.jpg`.
+
+**Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.
