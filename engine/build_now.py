@@ -33,7 +33,7 @@ KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midda
 
 
 # the preferred Claude account per kind when a request names none (app taps) — studio/schedule/DEEPDIVE.md §6
-PREFER = {"premarket": "A", "postmarket": "A", "menu": "A", "midday": "B", "evening": "B"}
+PREFER = {"premarket": "main", "postmarket": "main", "menu": "main", "midday": "B", "evening": "B"}   # main = Account Google (audit 2026-11-27: "A" named no account)
 
 
 def now():
@@ -56,14 +56,21 @@ def request(slug, kind="carousel", note="", item="", by="chat", prefer=""):
 
 
 def waiting():
-    """requests to run, oldest first: pending, then limited ones whose retry time has passed"""
+    """requests to run, oldest first: pending, then limited ones whose retry time has passed, then "running" ones whose
+    runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them)"""
     out = []
     t = datetime.now(IST)
     for p in sorted(Q.glob("*.json")):
-        r = json.loads(p.read_text())
+        try:
+            r = json.loads(p.read_text())
+        except ValueError:
+            continue
         st = r.get("status", "pending")
         if st == "pending":
             out.append((0, p))
+        elif st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600 \
+                and r.get("attempts", 1) < 3:
+            out.append((2, p))
         elif st == "limited" and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
             out.append((1, p))
     return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
@@ -75,7 +82,7 @@ def prepare():
         print("nothing pending"); sys.exit(0)
     p = pend[0]
     r = json.loads(p.read_text())
-    resumed = r.get("status") == "limited"
+    resumed = r.get("status") in ("limited", "running")
     r.update(status="running", started=now(), attempts=r.get("attempts", 0) + 1)
     r.pop("error", None)
     wj(p, r)

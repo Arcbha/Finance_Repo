@@ -39,7 +39,8 @@ def main():
     lang_refs = {r for l in langs.values() for r in l.get("refs", [])}
     motifs = {k for k in J("studio/hook-motifs.json", {}) if not k.startswith("_")}
     texts = {n: R(n) for n in ["studio/PLAYBOOK.md", "studio/HOOKS.md", "studio/COLOR.md", "studio/PACING.md", "studio/TRANSITIONS.md",
-                               "studio/script-lab.md", "engine/CAROUSEL.md", "studio/design-languages.json", "studio/hook-motifs.json"]}
+                               "studio/script-lab.md", "engine/CAROUSEL.md", "studio/design-languages.json", "studio/hook-motifs.json",
+                               "studio/POSTERS.md", "studio/BROLL.md", "studio/EXPLAINER.md", "studio/SETPIECES.md"]}
     rows, stuck = [], 0
     for c in sorted(ix, key=lambda c: c.get("added") or ""):
         cid = c["id"]
@@ -68,6 +69,8 @@ def main():
                 "second": [("pacing", cid in pacing), ("transitions", cid in easing), ("HOOKS §7", cid in texts["studio/HOOKS.md"])],
                 "color": [("colour", cid in colour)], "pacing": [("pacing", cid in pacing)], "transitions": [("transitions", cid in easing)],
                 "script": [("script-lab", cid in texts["studio/script-lab.md"])], "carousel": [("CAROUSEL.md", cid in texts["engine/CAROUSEL.md"])],
+                "poster": [("POSTERS.md", cid in texts["studio/POSTERS.md"])], "broll": [("BROLL.md", cid in texts["studio/BROLL.md"])],
+                "explainer": [("EXPLAINER.md", cid in texts["studio/EXPLAINER.md"])], "setpiece": [("SETPIECES.md", cid in texts["studio/SETPIECES.md"])],
                 "auto": [("any store", cid in pacing | easing | colour | lang_refs | motifs or any(cid in t for t in texts.values()))]}
         gaps += [f"not learned by {n}" for n, ok in need.get(route, need["auto"]) if not ok]
         usable = [Path(n).name for n, t in texts.items() if cid in t] + (["profiles"] if cid in pacing | easing | colour else [])

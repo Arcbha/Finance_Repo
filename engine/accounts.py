@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "studio/schedule/accounts.json"
 IST = ZoneInfo("Asia/Kolkata")
 AUTH_RE = re.compile(r"oauth token has expired|invalid api key|please run /login|authentication_error|invalid (bearer|x-api-key)|token (was )?revoked|401\b.*(unauthori[sz]ed|authentication)", re.I)
+NOTICE_RE = re.compile(r"^\W*(claude (ai )?usage limit reached|you'?ve (hit|reached) your (usage |session |weekly )?limit|you have (hit|reached) your|(5-hour|session|weekly|usage) limit (reached|hit)|.*limit reached\|\d{10})", re.I)   # the CLI's own notice line
 LIMIT_RE = re.compile(r"hit your (usage )?limit|(usage|session|weekly|5-hour|five-hour) limit|limit reached|limit will reset|out of (extra )?usage|resets? (at )?\d", re.I)
 
 
@@ -100,10 +101,11 @@ def main():
     acc = d.setdefault("accounts", {})
     if a[:1] == ["order"]:
         labels = a[1:]
-        free = [l for l in labels if not until(acc.get(l, {})) or until(acc[l]) <= now()]
+        bad = lambda l: bool(acc.get(l, {}).get("bad_token_at"))       # expired/revoked token: try it last until it works again
+        free = [l for l in labels if not bad(l) and (not until(acc.get(l, {})) or until(acc[l]) <= now())]
         free = by_usage(free, os.environ.get("PREFER", ""))
-        lim = sorted((l for l in labels if l not in free), key=lambda l: until(acc[l]))
-        print(" ".join(free + lim))
+        lim = sorted((l for l in labels if l not in free and not bad(l)), key=lambda l: until(acc[l]))
+        print(" ".join(free + lim + [l for l in labels if bad(l)]))
     elif a[:1] == ["limited"] and len(a) >= 2:
         text = Path(a[2]).read_text(errors="ignore")[-4000:] if len(a) > 2 and Path(a[2]).exists() else ""
         r = reset_from(text)
@@ -126,8 +128,15 @@ def main():
     elif a[:1] == ["bad"] and len(a) == 2:
         acc[a[1]] = {"bad_token_at": now().isoformat(timespec="seconds"), "note": "expired or revoked — run `claude setup-token` on this account and update its secret"}
         save(d)
-    elif a[:1] == ["is_limit"] and len(a) == 2:
-        sys.exit(0 if LIMIT_RE.search(Path(a[1]).read_text(errors="ignore")[-600:]) else 1)   # the limit notice is the last thing Claude prints
+    elif a[:1] == ["is_limit"] and len(a) in (2, 3):
+        # the limit notice is the last thing Claude prints. A run that exited 0 is limited only when its LAST line is the
+        # notice itself: a finished post's summary may mention "usage limit" / "weekly limit" (the evening weekly guard,
+        # build-now's own rules) and must not be re-run on the next account (audit 2026-11-27)
+        txt = Path(a[1]).read_text(errors="ignore")
+        rc = int(a[2]) if len(a) == 3 and a[2].lstrip("-").isdigit() else 1
+        last = ([l for l in txt.strip().splitlines() if l.strip()] or [""])[-1]
+        hit = LIMIT_RE.search(txt[-600:]) if rc != 0 else NOTICE_RE.search(last)
+        sys.exit(0 if hit else 1)
     else:
         print(__doc__)
         sys.exit(2)

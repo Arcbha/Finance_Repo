@@ -22,7 +22,7 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     if [[ "$T" == sk-ant-oat* ]]; then export CLAUDE_CODE_OAUTH_TOKEN="$T"; unset ANTHROPIC_API_KEY; else export ANTHROPIC_API_KEY="$T"; unset CLAUDE_CODE_OAUTH_TOKEN; fi
     claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits --output-format text --allowedTools "$@" 2>&1 | tee /tmp/claude_attempt.txt
     rc=${PIPESTATUS[0]}; cat /tmp/claude_attempt.txt >> "$LOG"
-    if python3 engine/accounts.py is_limit /tmp/claude_attempt.txt; then
+    if python3 engine/accounts.py is_limit /tmp/claude_attempt.txt "$rc"; then
       limited=1
       echo "── account $L hit its usage limit; retry after $(python3 engine/accounts.py limited "$L" /tmp/claude_attempt.txt)"
       { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped at a usage limit on another account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages.\n'; } > /tmp/claude_prompt.md
