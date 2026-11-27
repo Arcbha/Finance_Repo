@@ -30,15 +30,20 @@
   {
    "stage": "done",
    "at": "2026-11-27T11:29:16Z"
+  },
+  {
+   "stage": "rate",
+   "at": "2026-11-27T16:24:33Z"
   }
  ],
  "command": "/postmarket 2026-11-27",
  "pipeline": "carousel",
  "status": "done",
- "stage": "done",
- "updated": "2026-11-27T11:29:16Z",
+ "stage": "rate",
+ "updated": "2026-11-27T16:24:33Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": ""
+ "agent": "learner",
+ "progress": "",
+ "next": "journal and rating"
 }
