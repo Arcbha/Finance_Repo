@@ -18,17 +18,21 @@
   {
    "stage": "colour",
    "at": "2026-11-27T02:08:03Z"
+  },
+  {
+   "stage": "notes",
+   "at": "2026-11-27T02:08:47Z"
   }
  ],
  "command": "/premarket 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "cover (poster-artist)",
- "updated": "2026-11-27T02:08:28Z",
+ "stage": "notes",
+ "next": "slides 2-8 (director) + cover",
+ "updated": "2026-11-27T02:08:47Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
- "progress": "facts notes",
+ "progress": "",
  "heartbeat": "2026-11-27T02:08:28Z"
 }
