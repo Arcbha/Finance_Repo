@@ -5,6 +5,8 @@
   "item": "2026-11-27-postmarket",
   "prefer": "A",
   "added": "2026-11-27T16:14:10+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-11-27T16:15:54+05:30",
+  "attempts": 1
 }
