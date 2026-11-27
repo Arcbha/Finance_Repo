@@ -18,16 +18,20 @@
   {
    "stage": "colour",
    "at": "2026-11-27T14:09:29Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-27T14:12:34Z"
   }
  ],
  "command": "/deepdive evening 2026-11-27",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "storyteller notes, then cover",
- "updated": "2026-11-27T14:09:29Z",
+ "stage": "cover",
+ "next": "cover poster",
+ "updated": "2026-11-27T14:12:34Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
+ "agent": "poster-artist",
  "progress": ""
 }
