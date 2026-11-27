@@ -34,3 +34,6 @@ CTA: Save this for the 4 Dec RBI decision.
 - Kept: title "Sensex sheds 989 as rupee, oil and Fed bite", kicker "27 November · Close", facts as above.
 - Nothing carried over: F1 team/sponsor logos, the reference's copy, the screenshot's UI. The JMSTUDIO signature is inpainted out (`studio/posters/postmarket-2026-11-27-cover/assets/garage-ref-clean.png`, original kept), and the render was checked: no reference pixels are used.
 - Colours: only tokens already in the colorist's color.json. Slide 1 `look` → `garage-faceoff-close`, and its coverTest was synced from the poster.
+
+## Editor override (revise, 2026-11-27)
+Cover rebuilt from bookmarked garage-faceoff art (bulls vs bears at the close), signature removed, no F1 marks; colours via colorist approve. Desk-editor final: figures, story and follow rules PASS; two art-placement nits (slide 3 body text beside bars, slide 6 candles beside APL) left untouched as outside the editor note.
