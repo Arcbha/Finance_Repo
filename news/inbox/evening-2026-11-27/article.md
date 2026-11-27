@@ -1,5 +1,5 @@
 <!-- fetched-from-link -->
-# Article (read from the link, 2026-11-27 14:06 UTC, plain fetch) — input only: never name or show the source (T36).
+# Article (read from the link, 2026-11-27 14:07 UTC, plain fetch) — input only: never name or show the source (T36).
 Link: https://www.livemint.com/market/rbi-reverses-daily-crr-rule-as-bank-liquidity-tightens-11795780978865.html
 Published: 2026-11-27T18:14:02+05:30 · updated 2026-11-27T18:14:02+05:30
 Headline: RBI rolls back tighter daily CRR requirement as banking liquidity slips into deficit
