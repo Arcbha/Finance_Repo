@@ -18,6 +18,12 @@ out=$(python3 engine/schedule.py github-queue)
 echo "$out"
 n=$(sed -n 's/^QUEUED //p' <<<"$out")
 python3 engine/schedule.py missed || true
+# requests parked at a usage limit whose reset has passed, or pending ones whose start was lost: nudge the oldest so the
+# commit below lands on main and automerge starts build-now (smart switching, editor 2026-11-27)
+w=$(python3 -c "import sys,json;sys.path.insert(0,'engine');import build_now as b;from datetime import datetime;w=b.waiting()
+if w:
+    j=json.loads(w[0].read_text());j['kicked_at']=datetime.now().astimezone().isoformat(timespec='seconds');w[0].write_text(json.dumps(j,indent=2)+'\\n');print(w[0].stem)")
+[ -n "$w" ] && echo "KICK nudged $w" && n=$(( ${n:-0} + 1 ))
 if [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; then
   echo "KICK nothing due"; exit 0
 fi

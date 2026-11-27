@@ -95,8 +95,8 @@ def check(tok):
 
 
 def main():
-    toks = {"A": os.environ.get("CLAUDE_TOKEN_A", ""), "B": os.environ.get("CLAUDE_TOKEN_B", ""),
-            "main": os.environ.get("OAUTH_SECRET") or os.environ.get("KEY_SECRET", "")}
+    toks = {"main": os.environ.get("OAUTH_SECRET") or os.environ.get("KEY_SECRET", ""),     # Account Google — first
+            "B": os.environ.get("CLAUDE_TOKEN_B", ""), "A": os.environ.get("CLAUDE_TOKEN_A", "")}  # Account Outlook, then A
     lim = {}
     try:
         lim = json.loads((ROOT / "studio/schedule/accounts.json").read_text()).get("accounts", {})

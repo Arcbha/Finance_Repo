@@ -164,3 +164,17 @@ scheduled tasks **RM kick** (07:01, 15:21 and 10:31/11:31/18:31/19:31 IST, Mon�
 claude/ branch; the automerge Action merges it into main and starts build-now. Both clocks are idempotent
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
 `python3 engine/schedule.py missed` lists today's runs whose window closed unqueued; kick.sh prints it every time.
+
+## Skip a day · artwork from bookmarks · Claude accounts (editor 2026-11-27)
+
+- **Skip a day:** `studio/schedule/pause.json` `{"skip_dates": ["YYYY-MM-DD"]}` — on those days none of the four recurring
+  posts (pre, midday menu+build, post, evening menu+build) is queued. RM Inbox → Pre & Post → Skip a day (one tap for the
+  next market day, or any date; × to undo). Build now still works. `schedule.py skip|unskip <date>` does the same.
+- **Artwork = bookmarks:** a scheduled run takes the editor's pick, else the oldest unused bookmark picture — never one that
+  was used before. None left → no artwork (code-built cover) and `studio/artwork/status.json` `missed` + `exhausted`, which
+  RM Inbox shows as a notification at the top. The "shelf" (`studio/artwork/`) is only the copy of the picture a post took.
+- **Accounts:** `main` = **Account Google** (tried first), `B` = **Account Outlook**, `A` if ever added. Each request
+  starts on its preferred account if that has ≥ 60 % of its 5-hour window left, else on the one with the most left; a usage
+  limit mid-run → the same task continues on the next account from the files on disk; every account limited and the first
+  reset ≤ 40 min away → the run waits for it; otherwise the request is parked until its reset and restarted by the build-now
+  cron or the RM kick (`engine/kick.sh` nudges parked requests whose reset has passed).
