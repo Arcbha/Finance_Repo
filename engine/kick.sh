@@ -18,10 +18,10 @@ out=$(python3 engine/schedule.py github-queue)
 echo "$out"
 n=$(sed -n 's/^QUEUED //p' <<<"$out")
 python3 engine/schedule.py missed || true
-if [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork)" ]; then
+if [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; then
   echo "KICK nothing due"; exit 0
 fi
-git add -A studio/schedule studio/artwork
+git add -A studio/schedule studio/artwork news/deepdive
 git commit -q -m "schedule: kick — ${n} run(s) queued for build-now"
 ok=""
 for i in 1 2 3 4; do git push -q -u origin "HEAD:$branch" && ok=1 && break; sleep $((i*4)); done

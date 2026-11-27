@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name  "rm-scheduler[bot]"
           git config user.email "rm-scheduler-bot@users.noreply.github.com"
-          git add -A studio/schedule studio/artwork studio/WHITEPAPER.md
+          git add -A studio/schedule studio/artwork studio/WHITEPAPER.md news/deepdive
           if git diff --cached --quiet; then echo "nothing due"; exit 0; fi
           git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"
           url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
