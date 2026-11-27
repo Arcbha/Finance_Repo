@@ -1,6 +1,7 @@
 # Claude usage left per account (editor 2026-11-27: "I want to know usage left only … and when it refreshes back").
 # engine/claude_usage.py asks Anthropic for each token secret's 5-hour and weekly usage (% left + reset time) and
 # engine/usage_push.sh puts studio/usage.json on the `usage` branch → RM Inbox → Pre & Post → "Claude usage left".
+# Account B = secret CLAUDE_TOKEN_B or ANTHROPIC_API_KEY_2 (editor 2026-11-27).
 # Runs every 3 hours, after every build-now / market-now run, when this check itself changes on main, and on RM Inbox's Refresh
 # button: the page sends a repository_dispatch "usage-refresh" (needs only Contents write on the app's token — no Actions
 # permission, no commit).
@@ -31,7 +32,7 @@ jobs:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
         run: python3 engine/claude_usage.py
       - name: Push to the usage branch
         env:

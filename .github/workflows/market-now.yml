@@ -45,7 +45,7 @@ jobs:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
           DATE: ${{ steps.req.outputs.date }}
           HHMM: ${{ steps.req.outputs.hhmm }}
           PHASE: ${{ steps.req.outputs.phase }}
@@ -65,7 +65,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
         run: CLAUDE_LOG=/tmp/claude.txt python engine/market_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.claude.outcome }}" || true
       - name: Commit and push
         if: always()
@@ -90,6 +90,6 @@ jobs:
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
           GH_TOKEN: ${{ github.token }}
         run: python3 engine/claude_usage.py && bash engine/usage_push.sh
