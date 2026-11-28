@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-11-28T19:54:15Z",
    "note": "/deepdive evening 2026-11-29"
+  },
+  {
+   "stage": "story",
+   "at": "2026-11-28T19:54:38Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "story",
- "updated": "2026-11-28T19:54:15Z",
+ "stage": "story",
+ "next": "notes + colour",
+ "updated": "2026-11-28T19:54:38Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "storyteller",
+ "progress": ""
 }
