@@ -26,14 +26,17 @@
   {
    "stage": "desk",
    "at": "2026-11-28T19:00:30Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-28T19:07:24Z"
   }
  ],
  "command": "editor notes on evening-2026-11-28: rules (no slide-3 arrow, slide-3 echoes the cover character, contrast) + re-render",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "next": "desk-editor final, then merge + report",
- "updated": "2026-11-28T19:00:33Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-28T19:07:27Z",
  "branch": "claude/lucid-mayer-o1xi52",
  "where": "chat",
  "agent": "desk-editor",
