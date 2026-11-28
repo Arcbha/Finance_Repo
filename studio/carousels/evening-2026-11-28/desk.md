@@ -26,3 +26,18 @@ Fixes
 3. Slide 4: heading "A flat base made it louder." covers only the top half; the JM Financial / Shriram bars below are a second idea under the wrong heading. Either retitle to cover both ("Two things made it louder.") or move the lender block to the slide's own sub-label "Why Shriram" so the heading is not contradicted. Not a figure issue.
 
 Optional (no re-loop needed): slide 3 "Festive demand may add more." — Diwali is past; the ministry text (F16) also names the wedding season, so "Wedding-season demand may add more." avoids a stale festival hook.
+
+## Final (desk-editor, 2026-11-28, loop 3)
+
+Verdict: 1 FIX (not PASS until done). Engine audit PASS does not catch it.
+
+Checked OK: caption now attributes the lender line to JM Financial; slide 4 heading "Two things made it louder." matches both halves; slide 7 "Q2 GDP, ministry est. 7.35% per year." names who and stays on one line; no other change.
+
+Fixes
+1. Slide 3: "Wedding-season demand may add more." wraps to two lines and the sage 6% ceiling line runs straight through the second line ("demand may add more." is struck through). Make it fit on one line above the line (e.g. "Wedding demand may add more.", about the length of the old text) or shorten to "Wedding season may add more." Re-render and re-look.
+
+Minor, no loop needed: slide 7 row 1 ends at about x=1012, 5 px past the CTA button's right edge (1007); trimming to "Q2 GDP, ministry est. 7.35%" would clear it only if "per year" can be spared, otherwise leave.
+
+## Final (desk-editor, 2026-11-28, loop 4)
+
+Verdict: PASS. Slide 3 "Wedding demand may add more." sits on one line clear of the 6% rule; follow footer in accent, no arrow. All earlier fixes verified (caption attribution, slide 4 heading, slide 7 "ministry est."). Engine audit PASS + desk-editor PASS = ready.

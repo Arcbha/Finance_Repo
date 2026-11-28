@@ -1065,15 +1065,23 @@ def follow_accent(d, i=2):
         c = [v / 255 for v in c]; c = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in c]
         return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
     cr = (max(lum(f_ink), lum(f_bg)) + .05) / (min(lum(f_ink), lum(f_bg)) + .05)
-    dist = sum((m - n) ** 2 for m, n in zip(f_ink, o_ink)) ** .5
+    def lab(c):                                      # CIE L*a*b* (D65): colour difference as the eye sees it
+        c = [v / 255 for v in c]; c = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c]
+        X, Y, Z = ((.4124 * c[0] + .3576 * c[1] + .1805 * c[2]) / .95047, .2126 * c[0] + .7152 * c[1] + .0722 * c[2],
+                   (.0193 * c[0] + .1192 * c[1] + .9505 * c[2]) / 1.08883)
+        f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+        return 116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))
+    # ΔE76, not RGB distance (2026-11-28): RGB called sage-on-lilac (ΔE 33, plainly another colour) "the body colour" and let
+    # white vs light grey (ΔE 16, the same ink family) count as contrasting
+    dist = sum((m - n) ** 2 for m, n in zip(lab(f_ink), lab(o_ink))) ** .5
     probs = []
     hs = [b[3] for _, b in fol]; tops = [b[1] for _, b in fol]
     if max(hs) > 48:      # editor 2026-11-27: "don't show such a bold highlight … just a nice subtle footer; just nudge once"
         probs.append(f"slide {i + 1}: the follow line is {max(hs)} px tall — slide 3 carries a subtle footer (tag size, ≤ 48 px), not a bold CTA")
     if min(tops) < 0.72 * im.size[1]:
         probs.append(f"slide {i + 1}: the follow line sits at y {min(tops)} — put it in the footer (bottom quarter of the slide)")
-    if dist < 80:
-        probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" is in the body colour (ink {f_ink} vs body {o_ink}) — set it in the post's contrasting accent")
+    if dist < 25:
+        probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" is in the body colour (ink {f_ink} vs body {o_ink}, ΔE {dist:.0f} < 25) — set it in the post's contrasting accent")
     if cr < 3:
         probs.append(f"slide {i + 1}: the follow line reads only {cr:.1f}:1 on its ground (≥ 3:1)")
     return probs
