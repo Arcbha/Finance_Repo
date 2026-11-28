@@ -1,16 +1,145 @@
-{"date":"2026-11-29","edition":"evening","status":"menu","made":"2026-11-29T00:35:00+05:30","decide_by":null,"requested":true,
-"note":"Sunday: no session today; menu built from Fri 27 Nov close and weekend news, for the week ahead (RBI policy 4 Dec).",
-"excluded":[
-{"subject":"India inflation above the RBI's 6% ceiling","why":"evening 28 Nov deep dive (built); only the policy-day bond angle is offered below"},
-{"subject":"Gold-loan lenders as bullion slides","why":"evening 28 Nov menu c2"},
-{"subject":"Banking liquidity and the CRR U-turn","why":"evening 27 Nov deep dive"},
-{"subject":"APL Apollo / Tata Steel SEBI probe","why":"evening 27 Nov menu c2"},
-{"subject":"Nifty Bank's 18% month","why":"evening 27 Nov menu c3"},
-{"subject":"Kospi / AI-trade unwind","why":"evening 27 Nov menu c4"}],
-"top":"c1",
-"candidates":[
-{"id":"c1","lens":"stock","subject":"Kalyan Jewellers","title":"Gold fell 30%. Kalyan Jewellers rose 85%.","why_today":"Bullion is down about 30% from its January record yet the jeweller has surged and HSBC sees another 28% upside; the stock is a Monday talking point.","angle":"Why a falling gold price can help a jeweller (inventory, making charges, debt, store roll-out) and the one scenario where it hurts.","not_a_repeat":"Last night's gold item was about gold-loan lenders' collateral risk; this is the other side of the gold trade, a retailer's P&L.","figures":["Gold ~30% below the 29 Jan record (₹1,25,350 vs ₹1,80,779 per 10 g)","Kalyan up 85% in 6 months, 878% in 5 years; Kalyan +36% YTD","HSBC target: 28% upside"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/after-an-85-surge-in-6-months-hsbc-sees-another-28-upside-in-jewellery-stock-kalyan-jewellers-up-878-in-5-years-11795857586886.html"},{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/tbz-pc-jewellers-kalyan-titan-gold-price-down-30-from-peak-but-these-jewellery-stocks-soar-up-to-244-in-2026-ytd-11795852433989.html"},{"outlet":"NSE India (primary price check at build)","url":"https://www.nseindia.com/get-quotes/equity?symbol=KALYANKJIL"}]},
-{"id":"c2","lens":"macro","subject":"RBI's 4 December policy: how big a hike is priced in","title":"The bond market is betting on a bigger hike","why_today":"The benchmark 10-year yield closed at 7.265% with Brent at $96.8, a week before the policy decision.","angle":"What a 25 bp versus a larger hike does through bond yields to home-loan EMIs, FD rates and debt-fund returns, and which signals (OIS, T-bills) the market is reading.","not_a_repeat":"28 Nov covered inflation crossing 6%; this is the rate-path consequence a week before the decision, with the mechanism and history. Close to the day's theme, flagged.","figures":["10-year benchmark yield 7.2650%, +8 bp on the week","Brent +4.6% to $96.8; US 10-year 4.9036%","Most economists expect +25 bp; Deutsche Bank and Nomura see room for more"],"sources":[{"outlet":"ET","url":"https://economictimes.indiatimes.com/markets/bonds/india-bonds-slump-as-oil-spike-adds-to-rbi-hike-bets/articleshow/136221243.cms"},{"outlet":"ET","url":"https://economictimes.indiatimes.com/markets/bonds/bond-market-to-stay-cautious-ahead-of-rbi-policy-equirus/articleshow/136240295.cms"},{"outlet":"RBI (primary, policy calendar)","url":"https://www.rbi.org.in"}]},
-{"id":"c3","lens":"macro","subject":"8th Pay Commission and the FY28 fiscal deficit","title":"The pay award that could cost ₹3 lakh crore","why_today":"A Deutsche Bank outlook published on Saturday says implementing the award could add at least ₹3 lakh crore to FY28 spending.","angle":"How a pay commission turns into arrears, deficit maths and bond supply, and which listed names feel it (consumer, auto, housing demand) versus the government's borrowing cost.","not_a_repeat":"Not in any pre/post-market post or recent deep dive; new this weekend.","figures":["At least ₹3 lakh crore extra spend (Deutsche Bank)","FY28 fiscal deficit seen at 4.3% of GDP","Delaying to 2028 shifts the cost into larger arrears"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/news/india/8th-pay-commission-centres-expenditure-in-fy28-may-rise-by-3-lakh-crore-warns-a-report-what-did-it-reveal-11795879825707.html"},{"outlet":"Finance Ministry / Budget documents (primary, at build)","url":"https://www.indiabudget.gov.in"}]},
-{"id":"c4","lens":"sector","subject":"IPO market structure: a SEBI exchange for pre-IPO shares","title":"SEBI wants a real market for pre-IPO shares","why_today":"The SEBI chairman said on Saturday a consultation paper is coming on a dedicated platform for pre-IPO trading.","angle":"Who trades pre-IPO paper today (grey market, unlisted platforms), what a regulated venue changes for price discovery and listing-day pops, and what safeguards matter.","not_a_repeat":"Regulatory structure, not a market move; untouched by the roundups.","figures":["Platform limited to companies preparing an IPO, not lakhs of unlisted firms","Consultation paper expected soon; no timeline","Sits beside SEBI's curbs on IPO GMP"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/sebi-planning-a-new-exchange-for-pre-ipo-shares-consultation-paper-to-be-released-soon-says-chairman-tuhin-kanta-11795865814182.html"},{"outlet":"SEBI (primary, circulars and press releases)","url":"https://www.sebi.gov.in"}]}
-]}
+{
+  "date": "2026-11-29",
+  "edition": "evening",
+  "status": "chosen",
+  "made": "2026-11-29T00:35:00+05:30",
+  "decide_by": null,
+  "requested": true,
+  "note": "",
+  "excluded": [
+    {
+      "subject": "India inflation above the RBI's 6% ceiling",
+      "why": "evening 28 Nov deep dive (built); only the policy-day bond angle is offered below"
+    },
+    {
+      "subject": "Gold-loan lenders as bullion slides",
+      "why": "evening 28 Nov menu c2"
+    },
+    {
+      "subject": "Banking liquidity and the CRR U-turn",
+      "why": "evening 27 Nov deep dive"
+    },
+    {
+      "subject": "APL Apollo / Tata Steel SEBI probe",
+      "why": "evening 27 Nov menu c2"
+    },
+    {
+      "subject": "Nifty Bank's 18% month",
+      "why": "evening 27 Nov menu c3"
+    },
+    {
+      "subject": "Kospi / AI-trade unwind",
+      "why": "evening 27 Nov menu c4"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "Kalyan Jewellers",
+      "title": "Gold fell 30%. Kalyan Jewellers rose 85%.",
+      "why_today": "Bullion is down about 30% from its January record yet the jeweller has surged and HSBC sees another 28% upside; the stock is a Monday talking point.",
+      "angle": "Why a falling gold price can help a jeweller (inventory, making charges, debt, store roll-out) and the one scenario where it hurts.",
+      "not_a_repeat": "Last night's gold item was about gold-loan lenders' collateral risk; this is the other side of the gold trade, a retailer's P&L.",
+      "figures": [
+        "Gold ~30% below the 29 Jan record (₹1,25,350 vs ₹1,80,779 per 10 g)",
+        "Kalyan up 85% in 6 months, 878% in 5 years; Kalyan +36% YTD",
+        "HSBC target: 28% upside"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/after-an-85-surge-in-6-months-hsbc-sees-another-28-upside-in-jewellery-stock-kalyan-jewellers-up-878-in-5-years-11795857586886.html"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/tbz-pc-jewellers-kalyan-titan-gold-price-down-30-from-peak-but-these-jewellery-stocks-soar-up-to-244-in-2026-ytd-11795852433989.html"
+        },
+        {
+          "outlet": "NSE India (primary price check at build)",
+          "url": "https://www.nseindia.com/get-quotes/equity?symbol=KALYANKJIL"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "macro",
+      "subject": "RBI's 4 December policy: how big a hike is priced in",
+      "title": "The bond market is betting on a bigger hike",
+      "why_today": "The benchmark 10-year yield closed at 7.265% with Brent at $96.8, a week before the policy decision.",
+      "angle": "What a 25 bp versus a larger hike does through bond yields to home-loan EMIs, FD rates and debt-fund returns, and which signals (OIS, T-bills) the market is reading.",
+      "not_a_repeat": "28 Nov covered inflation crossing 6%; this is the rate-path consequence a week before the decision, with the mechanism and history. Close to the day's theme, flagged.",
+      "figures": [
+        "10-year benchmark yield 7.2650%, +8 bp on the week",
+        "Brent +4.6% to $96.8; US 10-year 4.9036%",
+        "Most economists expect +25 bp; Deutsche Bank and Nomura see room for more"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-slump-as-oil-spike-adds-to-rbi-hike-bets/articleshow/136221243.cms"
+        },
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/bond-market-to-stay-cautious-ahead-of-rbi-policy-equirus/articleshow/136240295.cms"
+        },
+        {
+          "outlet": "RBI (primary, policy calendar)",
+          "url": "https://www.rbi.org.in"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "8th Pay Commission and the FY28 fiscal deficit",
+      "title": "The pay award that could cost ₹3 lakh crore",
+      "why_today": "A Deutsche Bank outlook published on Saturday says implementing the award could add at least ₹3 lakh crore to FY28 spending.",
+      "angle": "How a pay commission turns into arrears, deficit maths and bond supply, and which listed names feel it (consumer, auto, housing demand) versus the government's borrowing cost.",
+      "not_a_repeat": "Not in any pre/post-market post or recent deep dive; new this weekend.",
+      "figures": [
+        "At least ₹3 lakh crore extra spend (Deutsche Bank)",
+        "FY28 fiscal deficit seen at 4.3% of GDP",
+        "Delaying to 2028 shifts the cost into larger arrears"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/india/8th-pay-commission-centres-expenditure-in-fy28-may-rise-by-3-lakh-crore-warns-a-report-what-did-it-reveal-11795879825707.html"
+        },
+        {
+          "outlet": "Finance Ministry / Budget documents (primary, at build)",
+          "url": "https://www.indiabudget.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "IPO market structure: a SEBI exchange for pre-IPO shares",
+      "title": "SEBI wants a real market for pre-IPO shares",
+      "why_today": "The SEBI chairman said on Saturday a consultation paper is coming on a dedicated platform for pre-IPO trading.",
+      "angle": "Who trades pre-IPO paper today (grey market, unlisted platforms), what a regulated venue changes for price discovery and listing-day pops, and what safeguards matter.",
+      "not_a_repeat": "Regulatory structure, not a market move; untouched by the roundups.",
+      "figures": [
+        "Platform limited to companies preparing an IPO, not lakhs of unlisted firms",
+        "Consultation paper expected soon; no timeline",
+        "Sits beside SEBI's curbs on IPO GMP"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/sebi-planning-a-new-exchange-for-pre-ipo-shares-consultation-paper-to-be-released-soon-says-chairman-tuhin-kanta-11795865814182.html"
+        },
+        {
+          "outlet": "SEBI (primary, circulars and press releases)",
+          "url": "https://www.sebi.gov.in"
+        }
+      ]
+    }
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-11-28T19:51:33.000Z",
+  "by": "claude-chat"
+}
