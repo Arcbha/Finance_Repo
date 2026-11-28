@@ -31,16 +31,20 @@
    "stage": "adopted",
    "at": "2026-11-28T20:32:01Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "spacer",
+   "at": "2026-11-28T20:32:05Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "spacer, audit, desk-editor",
- "updated": "2026-11-28T20:32:01Z",
+ "stage": "spacer",
+ "next": "audit, desk-editor",
+ "updated": "2026-11-28T20:32:05Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "spacer",
  "progress": ""
 }
