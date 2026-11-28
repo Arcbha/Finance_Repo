@@ -17,6 +17,7 @@ Poster **$1**. Never spends credits.
    write `references/inbox/$1-ref.json` = `{"note": "<what the editor liked>", "tags": ["poster"], "learn_for": "poster"}`,
    run `python3 engine/ingest.py references/inbox/$1-ref/`, then the **studier** on that card before the poster-artist starts.
    Replicate mode: copy the image to `studio/posters/$1/reference.<ext>` (`referenceImage`); no study needed.
+2b. **Pop culture (editor 2026-11-28, studio/POPCULTURE.md):** run the **pop-wit** agent "pick $1 poster" → `studio/posters/$1/popculture.json`; a cue is part of the poster-artist's brief (line + visual as minimal inspiration), `null` → the usual poster. poster.py settles it on a PASS render.
 3. **Phase A:** run the **poster-artist**: "poster $1" (or "poster $1 replicate") + the brief + `$2…` notes → facts, taste, three
    concepts, the chosen one and a colour brief. **Colour:** run the **colorist** "choose studio/posters/$1" with that brief (iron gate:
    an editor palette in hexes goes in verbatim). **Phase B:** resume the same poster-artist (SendMessage) with "build $1".

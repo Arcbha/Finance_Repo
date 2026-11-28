@@ -191,3 +191,14 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 - **Build now with a link** (pre, post, midday, evening): the request carries `link` and a note starting "Editor's story link: <url>";
   deep dives build that story instead of the menu pick, pre/post include it as a must-include story; cover art chosen for that run
   (slot premarket|postmarket|midday|evening) is in `art auto` picks.
+
+## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
+
+The page writes straight to `studio/popculture/<id>/` in one commit (no queue, no Action), like bookmarks:
+- `cue.json` = `{"id", "name", "note", "images": ["01.jpg", …], "added": ISO, "by": "rm-inbox", "archived": false, "uses": []}`;
+  id = `YYYYMMDD-HHMMSS-<name slug>` (IST). Pictures `01.jpg …` beside it.
+- The page may set `archived` true/false and delete a cue folder that has no `uses`; it never edits `uses` (the engine owns them:
+  `{slug, date, status: picked|used, how}`).
+- State shown: archived → Archived · a `picked` use → In progress (<slug>) · last `used` date + `cooldown_days`
+  (`studio/popculture/config.json`, default 14) in the future → Used <date> · back <date> · else Ready.
+Engine and rules: `engine/popculture.py`, `studio/POPCULTURE.md`.

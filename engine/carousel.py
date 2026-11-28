@@ -1757,6 +1757,13 @@ def preview(slug, d, spec, files, ok):
             print("  artwork " + line)
     except Exception as e:
         print(f"  artwork settle skipped: {e}")
+    if ok:                                   # pop-culture cue: used once the post renders PASS with it (editor 2026-11-28)
+        try:
+            from popculture import settle as pop_settle
+            for line in pop_settle(slug):
+                print("  pop culture " + line)
+        except Exception as e:
+            print(f"  pop-culture settle skipped: {e}")
 
 
 # ---------------------------------------------------------------- main
