@@ -105,3 +105,19 @@ a hook / rehook sentence that isn't actually in the narration.
 - **Every abstract claim gets its example.** "drugs few companies can copy, like this asthma inhaler", never "hard to copy" alone.
 - **No open-ended slogans** ("X is next"): close the thought in the same sentence.
 - Short beats long: one idea per sentence, ≤ 16 words, everyday words. Fuller is not longer; it is specific.
+
+## 11. Macro made practical: cause → effect → named companies (editor 2026-11-28, FIRM: carousel audit "Practical")
+"It doesn't mention how it's going to impact the balance sheet or P&L of banks … how it becomes a relatable news for someone who
+holds a bank. Not in language 'if you hold this stock the…' but in the same slide mentioning that Banks' P&L is now expected to
+be… Always take a theoretical news to practical terms: mention bank names, a few, and which bank has shortfalls or which bank's
+stock price went up or down, so a theoretical macro news becomes practical news with cause and effects."
+- **Every macro / policy / sector post lands on named companies.** At least one slide (usually BODY 2 or the proof slide) names
+  2–4 listed companies the story hits, with the measure that makes them exposed (loan-to-deposit ratio, CD borrowing, debt, export
+  share …) — two sources per figure, as always.
+- **Say the P&L / balance-sheet effect in a plain statement, in the same slide as the cause.** "Banks pay more for money while
+  most loans don't reprice until a rate hike, so their interest margins are expected to shrink", then who most. Attributed
+  estimates ("analysts at X expect …") when there is one; never our own forecast.
+- **Show what the market already did.** The named stocks' moves (and the sector index) over the story's days, from NSE + Yahoo
+  closes in `notes.md` checks, up or down — the cause, then the effect, then the price.
+- **Never "if you hold this stock" / "your shares"**, never buy/sell/hold language: statements about the companies, not advice.
+- The desk-editor checks it in `picks` and `final`; the carousel audit's "Practical" gate looks for named companies on a macro post.
