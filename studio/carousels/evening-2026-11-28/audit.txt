@@ -1,11 +1,11 @@
-FAIL — 2 gate(s)
-carousel evening-2026-11-28 · 8 slides · theme paper · 2026-11-28 18:54 UTC
+PASS
+carousel evening-2026-11-28 · 8 slides · theme paper · 2026-11-28 19:00 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 7 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:8/38 2:39/50 3:43/50 4:45/50 5:33/38 6:31/50 7:37/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:8/38 2:39/50 3:43/50 4:45/50 5:33/38 6:31/50 7:35/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -23,7 +23,7 @@ carousel evening-2026-11-28 · 8 slides · theme paper · 2026-11-28 18:54 UTC
 ✓ Palette rotation · 8 palettes, new vs 39 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Fraunces is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✗ Depth (not flat) · slide 2 flat 79% · cinema 0.91; slide 4 flat 81% · cinema 0.94; slide 5 flat 58% · cinema 1.57; slide 7 flat 81% · cinema 1.05 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.0/53% · 2: 2.2/31% · 3: 3.3/43% · 4: 2.2/47% · 5: 2.7/50% · 6: 2.9/21% · 7: 2.2/38% · 8: 3.5/54% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Practical · macro → Shriram Finance, Nestlé India · effect on slide 4 · moves on screen · want a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)
 ✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
@@ -33,7 +33,7 @@ carousel evening-2026-11-28 · 8 slides · theme paper · 2026-11-28 18:54 UTC
 ✓ Cover drives the story · mix · shows: a giant glass thermometer whose mercury tip has just broken a sage ruled line marked 6%, the line cracked and heat blooming above it in thermal-camera bands; a small startled creature-suit investor leaps back with gloved hands up, 6.09% arched over his head like his name · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 9 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-✗ Whitespace · slide 7: 12 lines of body text, 36% of the height is text · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace)
+✓ Whitespace · lines/text-height per slide 1:4l/53% 2:10l/54% 3:7l/39% 4:10l/47% 5:9l/48% 6:4l/42% 7:10l/32% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)

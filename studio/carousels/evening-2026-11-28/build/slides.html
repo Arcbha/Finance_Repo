@@ -84,7 +84,7 @@
     <div class="kicker">The week ahead</div>
     <div class="h fit">Three dates decide.</div>
     <div class="rail">
-      <div class="li"><b>30 Nov</b><span>Q2 GDP: govt sees 7.35%</span></div>
+      <div class="li"><b>30 Nov</b><span>Q2 GDP, est. 7.35% per year.</span></div>
       <div class="li"><b>4 Dec</b><span>RBI decision</span></div>
       <div class="li"><b>14 Dec</b><span>November CPI</span></div>
     </div>
@@ -107,7 +107,7 @@ const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600) => { const 
 const grad = (svg, id, stops, x2 = 0, y2 = 1) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, d); stops.forEach((c, i) => el('stop', { offset: i / (stops.length - 1), 'stop-color': c }, g)); return id; };
 const rad = (svg, id, stops, cx = .5, cy = .5, r = .5) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('radialGradient', { id, cx, cy, r }, d); stops.forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); return id; };
 const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
-  g.style.background = `linear-gradient(180deg, ${c.ground[0]}, ${c.ground[1]})`;
+  g.style.background = `linear-gradient(${c.ground_angle ?? 180}deg, ${c.ground_stops ? c.ground_stops.map(([h, p]) => h + ' ' + Math.round(p * 100) + '%').join(', ') : c.ground[0] + ', ' + c.ground[1]})`;
   s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
   s.style.setProperty('--btn', n === 8 || n === 3 ? C.slides[1].ink : C.type); s.style.setProperty('--plate', C.plate); s.style.setProperty('--sage', c.gain); };
 [2, 3, 4, 5, 6, 7, 8].forEach(ground);
@@ -117,13 +117,13 @@ document.getElementById('s8').querySelector('.pill').style.color = S(8).ground[0
 document.getElementById('s3').style.setProperty('--btn', S(3).ground[0]);
 const depth = (svg, n) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = c.depth || {};   // colorist 2026-11-28: depth tokens per slide
   const vm = dp.vignette_max ?? 0.62, gm = dp.glow_max ?? 0.55, gc = 'glow' in dp ? dp.glow : c.accent;
-  const rg = el('radialGradient', { id: 'vg' + n, cx: .5, cy: .42, r: .75 }, d);
-  [[0, 0], [.4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#000', 'stop-opacity': a }, rg));
+  const rg = el('radialGradient', { id: 'vg' + n, cx: dp.vignette_cx ?? .5, cy: dp.vignette_cy ?? .42, r: dp.vignette_r ?? .75 }, d);
+  [[0, 0], [dp.vignette_inner ?? .4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': dp.vignette_color || '#000', 'stop-opacity': a }, rg));
   const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild.nextSibling || null);
   if (gc) { const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
     [[0, gm], [.6, gm * 0.4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gc, 'stop-opacity': a }, gl));
-    el('circle', { cx: 880, cy: 1010, r: 760, fill: 'url(#gl' + n + ')' }, g); }
-  for (let i = 0; i < 9; i++) el('ellipse', { cx: 900, cy: 1000, rx: 160 + i * 90, ry: 110 + i * 70, fill: 'none', stroke: dp.rings || c.soft, 'stroke-width': 1.5, opacity: dp.rings_opacity ?? .16 }, g);
+    el('circle', { cx: dp.glow_x ?? 880, cy: dp.glow_y ?? 1010, r: dp.glow_r ?? 760, fill: 'url(#gl' + n + ')' }, g); }
+  for (let i = 0; i < 9; i++) el('ellipse', { cx: dp.rings_x ?? 900, cy: dp.rings_y ?? 1000, rx: 160 + i * 90, ry: 110 + i * 70, fill: 'none', stroke: dp.rings || c.soft, 'stroke-width': 1.5, opacity: dp.rings_opacity ?? .16 }, g);
   el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
 const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
 
