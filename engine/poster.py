@@ -306,7 +306,7 @@ def audit(slug, d, spec, m, png):
             if isinstance(pal, dict) and pal.get("ground"):
                 return str(pal["ground"]).lower()
             lp = (layers[0].get("pal") or {}) if layers else {}
-            return "|".join(str(lp.get(k, "")).lower() for k in ("ground_top", "ground_mid", "ground_bot", "ground"))
+            return "|".join(str(lp.get(k, "")).lower() for k in ("ground_top", "ground_mid", "ground_bot", "ground", "sky_top", "sky_bot", "bg"))
         try:
             lspec = json.loads((POSTERS / lk / "poster.json").read_text())
         except Exception:  # noqa: BLE001

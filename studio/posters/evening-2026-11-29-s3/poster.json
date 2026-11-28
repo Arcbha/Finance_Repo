@@ -1,0 +1,58 @@
+{
+ "title": "Slide 3 art: the cover's brass peacock perches at the counter while the jeweller sets its sapphire and buyers walk back in",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "evening-2026-11-29",
+ "slide": 3,
+ "slot": "signature-follow",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["studio/posters/evening-2026-11-29-cover/poster.jpg"],
+ "concepts": [
+  {"id": "A", "name": "After the bow: the peacock perches on the counter's end, the jeweller sets the sapphire into a necklace, shoppers walk back in", "chosen": true,
+   "lead": "dry-brush-night",
+   "ground": "the cover's bottle-green velvet night one step lighter (slide-3 ground tokens), a lit cusped shop door at left, one hanging brass lamp over the counter; the upper left kept dark and open for the slide's text",
+   "display": "none on the art (slides.html sets the text in Familjen Grotesk + Satoshi)",
+   "focal": "the lit sapphire being set into the necklace on a velvet bust, the small brass peacock bending its head to watch",
+   "newMove": "giant-shrinks-to-a-shop-guest (the cover's colossus returns at counter scale, calm, two tail settings lit again)",
+   "why": "Slide 3 says buyers came back as gold eased: the gold peacock, no longer looming, sits at the counter like a regular; the stone it handed down becomes a sale; three silhouettes walk in through the door. Same world (velvet night, tarnished brass, one sapphire light), a new beat."},
+  {"id": "B", "name": "Peacock as a shop sign over a queue", "chosen": false, "lead": "dry-brush-night", "ground": "same",
+   "display": "none", "focal": "the peacock mounted flat on a shop sign, a queue under it", "newMove": "mascot-as-signboard",
+   "why": "A sign is static decoration; the character stops acting, which §9 asks it to do."},
+  {"id": "C", "name": "Peacock lifting its tail to light the shop", "chosen": false, "lead": "dry-brush-night", "ground": "same",
+   "display": "none", "focal": "the fan raised again, its settings glowing over shoppers", "newMove": "tail-as-chandelier",
+   "why": "A raised fan would fill the upper half and fight the text; and it says gold recovered, which it did not."}
+ ],
+ "chosen": "A",
+ "moves": ["cover-character-returns-as-actor", "giant-shrinks-to-a-shop-guest", "perched-hanging-tail", "stone-set-into-necklace-bust",
+           "silhouettes-through-a-lit-cusped-door", "beaded-threshold-rail-carries-the-follow", "open-upper-left-text-field", "dry-brush-night-ground"],
+ "newMove": "giant-shrinks-to-a-shop-guest",
+ "palette": "colour tokens come from color.json (the colorist; slide-3 file)",
+ "fonts": {"display": "none on the art", "body": "slide text in slides.html: Familjen Grotesk (head) + Satoshi (body)"},
+ "layers": [
+  {"recipe": "dry-brush-night", "out": "ground.png", "grain_out": "grain.png", "grain_alpha": 22, "seed": 1293,
+   "hill": [[-20, 1072], [300, 1070], [700, 1071], [1100, 1069]],
+   "pool": [790, 1100, 260, 60, 0.22],
+   "streaks": [[-40, 300, 600, 120, 70, 0.4], [520, 520, 1120, 360, 50, 0.3]],
+   "pal": {"sky_top": "#12291F", "sky_bot": "#183526", "streak": "#183526", "hill_hi": "#183526", "hill": "#12291F", "hill_lo": "#0C1A14", "pool": "#2C47C8"}}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "Titan said buyers returned to stores from 31 Oct as gold eased (the shoppers walking back in)", "cite": "F11 in studio/carousels/evening-2026-11-29/notes.md (Mint + Q2 earnings-call summaries)"},
+  {"text": "Kalyan: strong volume growth in the first 40 days of Q3 (the sale at the counter)", "cite": "F11 in studio/carousels/evening-2026-11-29/notes.md"},
+  {"text": "Kalyan Q2 FY27 profit +64% to ₹427 crore (slide text only)", "cite": "F5 in studio/carousels/evening-2026-11-29/notes.md (Mint + Free Press Journal)"}
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "art": "the cover's tarnished-brass temple peacock, redrawn in code at counter scale, perched on the end of a jeweller's counter with its tail hanging down (two settings lit again), bending its head to watch the tiny jeweller set the sapphire into a necklace on a velvet bust; three shoppers' silhouettes walk back in through a lit cusped shop door; a beaded brass threshold rail along the floor carries the follow footer; upper left dark and open for the text",
+ "look": "peacock-tray-follow",
+ "textOn": "open-space",
+ "coverEcho": {
+  "element": "the tarnished-brass temple-jewellery peacock (and its sapphire, and the tiny jeweller)",
+  "cover": "a giant, neck bowed from the top of the frame to the ground, dropping the lit sapphire into the jeweller's raised hand; tail settings all empty",
+  "s3": "small and calm, perched on the end of the jeweller's counter, tail hanging down with two settings lit again, head bent to watch the jeweller set that sapphire into a necklace on a velvet bust",
+  "context": "slide 3 says buyers came back as gold eased (Titan: from 31 Oct; Kalyan: strong volumes in Q3's first 40 days): the gold no longer looms, it sits at the counter like a regular while the stone becomes a sale and shoppers walk back in"
+ }
+}

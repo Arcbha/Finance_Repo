@@ -22,16 +22,20 @@
   {
    "stage": "slides",
    "at": "2026-11-28T20:12:01Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-28T20:22:05Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "next": "slide 3, render, audit",
- "updated": "2026-11-28T20:12:01Z",
+ "stage": "render",
+ "next": "spacer, audit, desk-editor",
+ "updated": "2026-11-28T20:22:05Z",
  "branch": "main",
  "where": "github",
- "agent": "builder",
+ "agent": "engine",
  "progress": ""
 }

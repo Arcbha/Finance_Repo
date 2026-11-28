@@ -37,7 +37,7 @@
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
-   "title": "",
+   "title": "Gold fell 30%. Kalyan rose 86%.",
    "sub": "",
    "source": "claude:poster-artist cover",
    "chromeInk": "light",
@@ -51,22 +51,33 @@
     "accent": "#5A7BFF"
    },
    "coverTest": {
-    "claim": "",
-    "tension": "",
-    "focal": "",
-    "oneThing": "",
-    "gap": "",
-    "typePx": 0,
-    "contrast": 0,
-    "score": 0,
-    "style": "",
+    "claim": "Gold fell 30%. Kalyan rose 86%.",
+    "tension": "fell",
+    "focal": "a giant brass peacock bowing its neck down to drop one glowing blue gem into a tiny person's raised hand",
+    "oneThing": "gold fell about 30% and the jeweller's stock rose 86% anyway",
+    "gap": "How does a gold seller gain while gold falls, and what could turn it?",
+    "typePx": 123,
+    "contrast": 11.6,
+    "score": 5,
+    "style": "storybook dry-brush night poster: tarnished brass creature, one sapphire light, catalogue serif",
+    "route": "code-rebuild",
+    "build": "code",
+    "face": "code",
+    "routeWhy": "the bookmark is a 498 px painting; its pixels can't ship (§7f), its vocabulary carries the story: a giant pale creature leaning from the top-right down to a tiny figure on a curved green hill, a star of light between them, dry-brush texture on a dark sky. Rebuilt in code at full size with the story's creature (a temple-jewellery peacock = gold) and object (a sapphire).",
+    "lineage": "note: bent — the editor saw the peacock as the positive news touching the portfolio; here the peacock is gold itself, and its bow IS the good news: gold bending down (fell 30%) hands the jeweller the jewel (rose 86%). Carried over: the giant creature from the top-right bending its long neck down to a tiny figure on a dark-green curved hill, the star-like light between them with a brushed trail, long storybook legs, the dry-brush night texture. Added: temple-jewellery brass with granulation beads and tarnish, a tail of empty stone settings, the sapphire as the one lit hue, the trail rising (not falling), the claim in a jeweller's serif.",
     "story": {
-     "news": "",
-     "shows": "",
-     "mode": "",
-     "why": ""
+     "news": "Gold is down about 30% from its January record, yet Kalyan Jewellers' stock is up 86% in six months",
+     "shows": "a giant tarnished-brass temple-jewellery peacock bowing its neck from the top of the frame to the ground to drop one lit sapphire into a tiny jeweller's raised hand on a velvet hill",
+     "mode": "metaphor",
+     "why": "the peacock is gold (the metal Kalyan sells, in its own temple-jewellery form): its bow is the 30% fall; the sapphire it hands down is the jeweller's rise, the only lit thing in the frame; its empty tail settings say the metal lost its shine while the hand that makes things gained"
     },
-    "inspiration": []
+    "inspiration": [
+     {
+      "ref": "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg",
+      "took": "giant creature bowing from the top-right to a tiny figure on a curved green hill, a star of light between them with a brushed trail, dry-brush night texture",
+      "ours": "route code-rebuild: all drawn in code at full size; the creature becomes a brass temple-jewellery peacock (gold), the star a cut sapphire (Kalyan's rise), the trail rises; no pixels of the bookmark"
+     }
+    ]
    }
   },
   {
@@ -117,12 +128,22 @@
    "art": "the poster-artist's slide-3 art, open space behind the text",
    "textOn": "open-space",
    "follow": "foresight-risk",
-   "coverEcho": true,
+   "followCarrier": "the shop floor's beaded brass threshold rail, the accent follow line set into the floor under it",
+   "coverEcho": {
+    "element": "the tarnished-brass temple-jewellery peacock (and its sapphire, and the tiny jeweller)",
+    "cover": "a giant, neck bowed from the top of the frame to the ground, dropping the lit sapphire into the jeweller's raised hand; tail settings all empty",
+    "s3": "small and calm, perched on the end of the jeweller's counter, tail hanging down with two settings lit again, head bent to watch the jeweller set that sapphire into a necklace on a velvet bust",
+    "context": "slide 3 says buyers came back as gold eased: the gold no longer looms, it sits at the counter like a regular while the stone becomes a sale and shoppers walk back in"
+   },
    "copy": [
     "What happened",
-    "Follow Rupee Mechanics"
+    "Buyers came back as gold eased.",
+    "Titan said shoppers returned to stores from 31 October. Kalyan saw strong volume growth in the first 40 days of this quarter.",
+    "Its July–September profit rose 64%, to ₹427 crore.",
+    "Follow Rupee Mechanics",
+    "for foresights on the stories that matter."
    ],
-   "cite": "notes.md rows F1-F7 (slide 3 text is the poster-artist's)",
+   "cite": "notes.md rows F5 (Q2 profit +64% to ₹427 crore), F11 (Titan from 31 Oct; Kalyan first 40 days of Q3)",
    "chromeColors": {
     "wm": "#A9BBB0",
     "brand": "#EEF2EC",

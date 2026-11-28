@@ -1,0 +1,49 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Open",
+   "px": 21,
+   "l": 129.5,
+   "r": 178.5,
+   "t": 852,
+   "b": 879,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

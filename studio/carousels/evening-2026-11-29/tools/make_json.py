@@ -37,9 +37,16 @@ cover = {"type": "cover", "poster": f"{SLUG}-cover", "look": ct.get("look", pj.g
 
 slide3 = clip(3, look=poster(f"{SLUG}-s3").get("look", "peacock-tray-follow"), slot="signature-follow", component="BODY 1",
               source="claude:poster-artist slide-3 art", art="the poster-artist's slide-3 art, open space behind the text", textOn="open-space",
-              follow="foresight-risk", coverEcho=True,
-              copy=["What happened", "Follow Rupee Mechanics"],
-              cite="notes.md rows F1-F7 (slide 3 text is the poster-artist's)")
+              follow="foresight-risk",
+              followCarrier="the shop floor's beaded brass threshold rail, the accent follow line set into the floor under it",
+              coverEcho={"element": "the tarnished-brass temple-jewellery peacock (and its sapphire, and the tiny jeweller)",
+                         "cover": "a giant, neck bowed from the top of the frame to the ground, dropping the lit sapphire into the jeweller's raised hand; tail settings all empty",
+                         "s3": "small and calm, perched on the end of the jeweller's counter, tail hanging down with two settings lit again, head bent to watch the jeweller set that sapphire into a necklace on a velvet bust",
+                         "context": "slide 3 says buyers came back as gold eased: the gold no longer looms, it sits at the counter like a regular while the stone becomes a sale and shoppers walk back in"},
+              copy=["What happened", "Buyers came back as gold eased.",
+                    "Titan said shoppers returned to stores from 31 October. Kalyan saw strong volume growth in the first 40 days of this quarter.",
+                    "Its July–September profit rose 64%, to ₹427 crore.", "Follow Rupee Mechanics", "for foresights on the stories that matter."],
+              cite="notes.md rows F5 (Q2 profit +64% to ₹427 crore), F11 (Titan from 31 Oct; Kalyan first 40 days of Q3)")
 
 slides = [
     cover,

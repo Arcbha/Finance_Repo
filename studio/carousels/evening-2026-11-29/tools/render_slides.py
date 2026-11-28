@@ -5,13 +5,14 @@
 
 Colour is injected from color.json (iron gate: the page never types a colour).
 Frames are drawn at 2× (2160×2700) and scaled down by carousel.py (supersampling).
-Slide 3 is the poster-artist's (studio/posters/evening-2026-11-29-s3), not built here.
+Slide 3: the poster-artist's art (studio/posters/evening-2026-11-29-s3/poster.png) under the slide's text + follow footer (#s3),
+as evening-2026-11-28 did; re-render the poster first (python3 engine/poster.py render evening-2026-11-29-s3).
 """
 import asyncio, glob, json, sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1]
-SLIDES = [2, 4, 5, 6, 7, 8]
+SLIDES = [2, 3, 4, 5, 6, 7, 8]
 
 
 async def browser(p):

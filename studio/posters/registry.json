@@ -985,5 +985,40 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-11-29-s3": {
+  "date": "2026-11-28",
+  "title": "Slide 3 art: the cover's brass peacock perches at the counter while the jeweller sets its sapphire and buyers walk back in",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "dry-brush-night",
+  "recipes": [
+   "dry-brush-night"
+  ],
+  "moves": [
+   "cover-character-returns-as-actor",
+   "giant-shrinks-to-a-shop-guest",
+   "perched-hanging-tail",
+   "stone-set-into-necklace-bust",
+   "silhouettes-through-a-lit-cusped-door",
+   "beaded-threshold-rail-carries-the-follow",
+   "open-upper-left-text-field",
+   "dry-brush-night-ground"
+  ],
+  "newMove": "giant-shrinks-to-a-shop-guest",
+  "palette": "colour tokens come from color.json (the colorist; slide-3 file)",
+  "fonts": {
+   "display": "none on the art",
+   "body": "slide text in slides.html: Familjen Grotesk (head) + Satoshi (body)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
