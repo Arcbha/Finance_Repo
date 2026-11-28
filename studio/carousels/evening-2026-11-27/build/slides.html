@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<title>Evening deep dive 27 Nov slides v2</title>
+<title>Evening deep dive slides v3 (posts 29 Nov)</title>
 <link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
 <!--
   v2 (editor 2026-11-27): every slide is a storybook scene, in the art style of
@@ -29,6 +29,9 @@
   .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:796px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
   .li{position:absolute;left:72px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:22px;align-items:center;white-space:nowrap}
   .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--acc)}
+  .col{position:absolute;left:72px;display:flex;flex-direction:column;gap:30px}
+  .col .body,.col .rehook,.col .pill{position:static}
+  .col[data-greedy] .body{text-wrap:wrap}
   .ink-shadow .h,.ink-shadow .hero,.ink-shadow .body,.ink-shadow .li,.ink-shadow .rehook,.ink-shadow .tag,.ink-shadow .kicker{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 </style></head>
 <body>
@@ -47,8 +50,10 @@
   <div class="h" style="top:316px">of cash.</div>
   <div class="hero" style="top:462px;color:var(--acc)">₹47,641</div>
   <div class="tag" style="left:72px;top:668px">crore short in the banking system, RBI data shows.</div>
-  <div class="body" style="top:738px;width:700px">Overnight money cost 5.76% interest a year, above the RBI's emergency rate of 5.75%.</div>
-  <div class="body soft" style="top:960px;width:700px">Banks now borrow from the RBI every day to square their books.</div>
+  <div class="col" style="top:738px;width:680px">
+    <div class="body">Banks now borrow from the RBI every day to square their books.</div>
+    <div class="body soft">Dearer money eats into their margins: what they earn on loans minus what they pay for funds.</div>
+  </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -88,9 +93,12 @@
   <div class="h" style="top:214px">Cash costs more</div>
   <div class="h" style="top:316px">than the repo rate.</div>
   <div class="hero" style="top:456px">5.76%</div>
-  <div class="tag" style="left:72px;top:650px">Overnight money cost this on 26 November, RBI data shows.</div>
-  <div class="body" style="top:724px;width:860px">That tops the repo rate of 5.50% a year and the emergency rate of 5.75% a year.</div>
-  <div class="body soft" style="top:872px;width:860px">NBFCs feel it first, because they live on short-term paper.</div>
+  <div class="tag" style="left:72px;top:650px;white-space:normal;width:900px">Overnight money cost this on 26 November, above the RBI's emergency rate of 5.75% a year.</div>
+  <div class="col" style="top:742px;width:936px" data-greedy>
+    <div class="body">Banks pay more for money now; most loan rates reset later, so margins shrink.</div>
+    <div class="body">ICICI Bank expects costlier deposits to squeeze its margin most in October–December.</div>
+    <div class="body soft" style="width:720px">Analysts see HDFC Bank, Axis Bank and IDFC First as most exposed: each lent ₹95–97 of every ₹100 of deposits.</div>
+  </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -101,8 +109,11 @@
   <div class="h" style="top:316px">to shortfall.</div>
   <div class="hero" style="top:456px;font-size:118px;color:var(--gain)">₹1.7 lakh crore</div>
   <div class="tag" style="left:72px;top:574px">The RBI lent this much in three repo auctions.</div>
-  <div class="body" style="top:872px;width:900px">A surplus of about ₹11 lakh crore in September became a deficit by 21 Nov, the first in five months.</div>
-  <div class="rehook" style="top:1070px;width:900px">So what is left for the RBI to pull on 4 December?</div>
+  <div class="col" style="top:802px;width:900px">
+    <div class="body">September's ₹11 lakh crore of spare cash turned into a shortfall by 21 Nov.</div>
+    <div class="body">From 20 to 27 November, Bank Nifty fell 2.5%; PNB and Canara Bank share prices fell over 5%. HDFC Bank's share price, among the most stretched, rose 1.3%.</div>
+    <div class="rehook">So what is left for the RBI to pull on 4 December?</div>
+  </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -113,9 +124,12 @@
   <div class="h" style="top:316px">next.</div>
   <div class="hero" style="top:456px">4 Dec</div>
   <div class="tag" style="left:72px;top:650px">RBI decision: watch its liquidity stance.</div>
-  <div class="body" style="top:716px;width:864px">On 1 December, the daily floor returns to 90% of the requirement.</div>
-  <div class="body" style="top:870px;width:864px">The RBI sets the rate. The cash shortage sets the price of money first.</div>
-  <div class="pill" style="top:1010px">Save this. After 4 Dec, is overnight money still above 5.75% per year?</div>
+  <div class="col" style="top:712px;width:790px">
+    <div class="body">On 1 December, the daily floor returns to 90% of the requirement.</div>
+    <div class="body">In January, October–December results show the margin effect at HDFC Bank, Axis Bank and ICICI Bank.</div>
+    <div class="body soft">The RBI sets the rate. The cash shortage sets the price of money first.</div>
+    <div class="pill" style="width:796px">Save this. After 4 Dec, is overnight money still above 5.75% per year?</div>
+  </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -335,24 +349,23 @@ const ART = {
     ridge(svg, 1130, 40, 53, c.land[0]);
     stipple(svg, ridgeD(1130, 40, 53), c.land[1], 260, 14, 1080, 1350, 0, W, 1.6, .35);
     // the mountain with three ledges (right): 5.50 low · 5.75 · 5.76 the summit
-    const m = 'M470 1360 L560 1206 L700 1210 L720 1116 L815 1120 L828 996 L1100 990 L1100 1360Z';
+    const m = 'M690 1360 L800 1336 L812 1278 L815 1200 L822 1124 L1100 1116 L1100 1360Z';
     el('path', { d: m, fill: c.land[3], filter: 'url(#wob)' }, svg);
-    stipple(svg, m, c.land[2], 520, 15, 980, 1350, 470, 1100, 2, .55);
-    const ledge = (x, y, w, col, label) => {
-      el('rect', { x, y: y - 12, width: w, height: 24, rx: 12, fill: col }, svg);
-      const t = el('text', { x: Math.min(x + 14, 1052 - label.length * 14.2), y: y + 52, fill: c.figures.rungs, 'font-family': 'Satoshi, sans-serif', 'font-size': 28, 'font-weight': 700 }, svg); t.textContent = label;
-      for (let k = 0; k < 4; k++) el('rect', { x: x + 10 + k * (w - 30) / 3, y: y + 12, width: 10, height: 120 - k * 6, fill: col, opacity: .35 }, svg);   // the ledge's shadow posts
+    stipple(svg, m, c.land[2], 360, 15, 1110, 1350, 690, 1100, 2, .55);
+    const ledge = (x, y, w, col, label, inkcol) => {   // the label sits on its ledge
+      el('rect', { x, y: y - 22, width: w, height: 44, rx: 22, fill: col }, svg);
+      const t = el('text', { x: x + w / 2, y: y + 10, fill: inkcol, 'font-family': 'Satoshi, sans-serif', 'font-size': 28, 'font-weight': 700, 'text-anchor': 'middle' }, svg); t.textContent = label;
     };
-    ledge(560, 1206, 150, c.figures.ledge_5_50, 'repo');
-    ledge(720, 1116, 170, c.figures.ledge_5_75, 'emergency rate');
-    el('circle', { cx: 970, cy: 990, r: 110, fill: rad(svg, c.accent_on_mountain, .75) }, svg);
-    ledge(860, 992, 200, c.figures.ledge_5_76, 'overnight money');
-    person(svg, 990, 980, 1.35, c.figures.climber, c.accent_on_mountain, c.mist, -1);
+    ledge(940, 1300, 124, c.figures.ledge_5_50, 'repo', c.figures.rungs);
+    ledge(836, 1220, 224, c.figures.ledge_5_75, 'emergency rate', c.figures.rungs);
+    el('circle', { cx: 940, cy: 1140, r: 120, fill: rad(svg, c.accent_on_mountain, .7) }, svg);
+    ledge(822, 1140, 242, c.figures.ledge_5_76, 'overnight money', c.figures.climber);
+    person(svg, 1040, 1116, 1.2, c.figures.climber, c.accent_on_mountain, c.mist, -1);
     // foreground: a stream and dark foothills
-    ridge(svg, 1300, 18, 55, c.land[1]);
+    ridge(svg, 1330, 10, 55, c.land[1]);
     el('path', { d: 'M-20 1300 C 160 1270 300 1320 470 1300 L480 1330 C 300 1340 160 1350 -20 1340Z', fill: c.water.stream, opacity: .9 }, svg);
     ridge(svg, 1320, 12, 57, c.land[4]);
-    plate(svg, 30, 690, 960, 330, c.plate);
+    plate(svg, 20, 690, 820, 580, c.plate);
   },
   6(svg, c) {   // FLOOD TO DESERT — left: September's lush flooded valley · right: November's cracked bed · one cloud of RBI rain
     const lush = c.land_lush, dry = c.land_dry;
@@ -383,7 +396,7 @@ const ART = {
     // foreground lush bank (left) + dry stones (right)
     ridge(svg, 1220, 28, 65, lush[3], { x1: 560 });
     ridge(svg, 1300, 14, 67, dry[4], { x0: 540 });
-    plate(svg, 40, 860, 700, 300, c.plate);
+    plate(svg, 30, 850, 900, 520, c.plate);
   },
   7(svg, c) {   // THE STARGAZER — the date in the sky, read from a quiet hill
     milky(svg, c.milky, 71, 1150, 60, -40, 820, 280);
@@ -434,6 +447,12 @@ const ART = {
   },
 };
 [2, 3, 4, 5, 6, 7, 8].forEach(paint);
+(function liftSwing() {   // slide 6 (v3): the land moves up 70 px so the longer copy fits; the bottom is filled with its own ground
+  const svg = document.getElementById('a6'), c = S(6), g = el('g', { transform: 'translate(0 -70)' });
+  [...svg.childNodes].filter(n => n.nodeName !== 'defs').forEach(n => g.appendChild(n)); svg.appendChild(g);
+  el('rect', { x: 0, y: 1250, width: 560, height: 110, fill: c.land_lush[3] }, svg); el('rect', { x: 540, y: 1250, width: 540, height: 110, fill: c.land_dry[4] }, svg);
+  svg.insertBefore(svg.lastChild, g); svg.insertBefore(svg.lastChild, g);
+})();
 (function followKite() {   // slide 3 follow form (own world, E-058): the sluice-keeper's kite string climbs to Instagram's Follow
   const c = S(3), t = document.getElementById('trail'), k = c.figures.scarf;
   // the signboard on the river bank carries the follow line

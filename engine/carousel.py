@@ -857,6 +857,8 @@ def follow3_problems(slug, slides):
 
 
 POINTERS = ROOT / "studio/follow/pointers.json"
+PRACTICAL_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel", "market-rally-nov25",
+                           "market-top5-nov26", "news-20261126-1717", "gold-rebound", "premarket-2026-11-27", "postmarket-2026-11-27", "trump-tariff-exporters"}   # before §11 (2026-11-28)
 NOVELTY_GRANDFATHERED = {"gold-rebound", "postmarket-2026-11-27", "evening-2026-11-27"}
 PLAIN_CARRIERS = {"", "footer", "sentence", "text", "line", "plain", "none", "caption", "footer line", "footer sentence"}
 STOP = set("a an the of to on in at by with from and or its it is up into onto over for that this which as".split())
@@ -1419,6 +1421,30 @@ def audit(slug, d, spec, slides, theme, meas):
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
     check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
           "explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)")
+    # macro made practical (editor 2026-11-28, SCRIPT-RULEBOOK §11): a macro / sector post names the listed companies it hits,
+    # says the P&L / balance-sheet effect on the same slide as the cause, and shows what their stocks did — never advice
+    notes_txt = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""
+    lens = str(spec.get("lens") or (re.search(r"Lens:\s*\**(macro|sector)", notes_txt, re.I) or [None, ""])[1]).lower()
+    if lens in ("macro", "sector") and slug not in PRACTICAL_GRANDFATHERED:
+        pr, pb = spec.get("practical") or {}, []
+        def slide_text(i):
+            return " ".join(x["text"] for x in SHOT_TXT[i - 1]) if i - 1 in SHOT_TXT else " ".join(str(x) for x in (slides[i - 1].get("copy") or []))
+        alltxt = " ".join(slide_text(i) for i in range(1, len(slides) + 1))
+        cos = pr.get("companies") or []
+        if len(cos) < 2:
+            pb.append("carousel.json has no `practical.companies` (2–4 listed companies this macro story hits)")
+        miss = [c for c in cos if c.lower() not in alltxt.lower()]
+        if miss:
+            pb.append("named but not on screen: " + ", ".join(miss))
+        es = pr.get("effectSlide")
+        if not es or not re.search(r"margin|profit|earning|interest income|balance sheet|P&L|funding cost|cost of funds|NIM", slide_text(int(es)), re.I):
+            pb.append("no slide says the P&L / balance-sheet effect in words (`practical.effectSlide`: margins, profit, earnings, funding costs …)")
+        if not re.search(r"\b(rose|fell|gained|lost|slipped|jumped|climbed|dropped|up|down)\b[^.]{0,40}\d+(\.\d+)?%|\d+(\.\d+)?%[^.]{0,30}\b(rise|fall|gain|loss|drop)", alltxt, re.I):
+            pb.append("no named stock's move (up/down x%) on screen")
+        if re.search(r"if you (hold|own)|your (shares|stock)|\b(buy|sell) (the|this|these)\b", alltxt, re.I):
+            pb.append("reads as advice ('if you hold …', buy/sell)")
+        check("Practical", not pb, " | ".join(pb) or f"{lens} → " + ", ".join(cos) + f" · effect on slide {es} · price moves on screen",
+              "a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)")
     # shareable: every video slide carries an audio stream and the post stays light (2026-11-19: "Post to Instagram is failing" — soundless
     # 7–11 Mbps slides, 42 MB in all; Instagram's Android importer rejects soundless video shares and big payloads stall the share sheet)
     sh_bad, total = [], 0
@@ -1615,6 +1641,25 @@ def audit(slug, d, spec, slides, theme, meas):
 
 
 # ---------------------------------------------------------------- preview (RM Inbox → Studio)
+
+def created_of(slug, idx, spec=None):
+    """when the post was first made (editor 2026-11-28: "put a creation time against a post in studio"): the post's own
+    `created`, else its job's start (studio/jobs/<slug>.json), else the first preview's time — never moved by a re-render"""
+    if spec and spec.get("created"):
+        return spec["created"]
+    old = next((e for e in idx.get("carousels", []) if e.get("slug") == slug), {})
+    if old.get("created"):
+        return old["created"]
+    jp = ROOT / "studio/jobs" / f"{slug}.json"
+    try:
+        j = json.loads(jp.read_text())
+        t = j.get("started") or (j.get("history") or [{}])[0].get("at")
+        if t:
+            return datetime.fromisoformat(t).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (OSError, ValueError, TypeError):
+        pass
+    return old.get("rendered") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
 def preview(slug, d, spec, files, ok):
     from PIL import Image
     out = ROOT / "studio/previews/carousels" / slug
@@ -1636,7 +1681,8 @@ def preview(slug, d, spec, files, ok):
     idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"version": 1, "reels": []}
     entry = {"slug": slug, "kind": "carousel", "title": spec.get("title") or plain(spec["slides"][0].get("title", slug)), "theme": spec.get("theme", "launch"),
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
-             "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+             "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
+             **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
     idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")

@@ -1,4 +1,6 @@
-# evening-2026-11-27 — facts + story (storyteller, 2026-11-27)
+# evening-2026-11-27 — facts + story (storyteller, 2026-11-27; v3 copy rewrite 2026-11-28, post dated 29 Nov 2026)
+
+v3 (editor 2026-11-28): "doesn't mention how it's going to impact the balance sheet or P&L of banks … mention bank names … which bank's stock price went up or down … change the date to 29th Nov." v2 copy kept as carousel-v2.json / notes-v2.md / caption-v2.txt. Chain now on screen: cash dry (s2) → overnight money above the emergency rate (s5) → banks pay more for money while loan rates reset later = margin squeeze, ICICI Bank's peak this quarter, HDFC Bank / Axis Bank / IDFC First most stretched (s5) → bank shares the week after (s6) → January results to watch (s7).
 
 Evening deep dive, 8 slides (studio/schedule/DEEPDIVE.md §5). Lens: **macro** — banking-system liquidity and the RBI's daily-CRR U-turn.
 Not a repeat: pre-market covered Nifty's month, Brent, rupee, 10-yr, the expected 25 bp hike; post-market covered Sensex, rupee/oil/Fed.
@@ -9,7 +11,7 @@ No outlet is named on screen (T36). On screen say "RBI data shows" only for the 
 - STAKE: India's banks have gone from about ₹11 lakh crore of spare cash to borrowing from the RBI every day, and short-term borrowing already costs more before the 4 Dec decision.
 - QUESTION: Why did the RBI loosen a cash rule a week before it is expected to tighten?
 - ANGLE: the other lever. The repo rate is the headline; the amount of cash in the system sets what money really costs. When the cash runs out, overnight money, T-bills and NBFC paper all get dearer before any hike.
-- AUDIENCE: retail investors who hold bank/NBFC stocks, debt funds or FDs, and anyone with a floating-rate loan.
+- AUDIENCE: retail investors who hold bank/NBFC stocks (v3: the bank P&L effect and named banks are stated plainly on slides 2, 5, 6, 7 — never "if you hold this stock"), debt funds or FDs, and anyone with a floating-rate loan.
 - LENS: macro.
 - LAST LINE: "The RBI sets the rate. This winter, the cash shortage is setting the price of money first."
 - CTA: "Save this and check one number after 4 December: is overnight money still above 5.75%?"
@@ -51,6 +53,30 @@ Sources: M = the story article (news/inbox/evening-2026-11-27/article.md, 27 Nov
 | 25 | NBFCs lean on banks and short-term paper: bank loans 39.6% of NBFC borrowings at end-March 2026; CP borrowings ₹1.53 trn | Business Standard 25 Nov (RBI bulletin, via search extract) | — | SINGLE-SOURCE — background only, off screen |
 | 26 | The daily-floor cut frees roughly ₹65,000-68,000 crore on any given day (₹70,000 cr–₹1 lakh crore per fortnight) | Gujarat Samachar (treasury/analyst estimates) | — | SINGLE-SOURCE estimate — off screen. On screen say only "banks may now dip to 90% of the requirement on any one day" |
 
+| 27 | 27 Nov 3-day repo auction: banks bid ₹1,35,656 crore for ₹75,000 crore notified; ₹75,006 crore allotted, weighted average 5.66% | RBI PR 2026-2027/1576 "Result of the 3-day VRR auction held on November 27, 2026" | startupfortune.com 27 Nov ("Rs 1.35 lakh crore in bids for Rs 75,000 crore") | TWO-SOURCE — caption only ("about ₹1.36 lakh crore", "about ₹75,000 crore"). No Money Market Operations release for 27 Nov yet (RBI list checked 28 Nov: latest is 26 Nov) → 26 Nov stays the latest liquidity figure |
+| 28 | Mechanism: tight liquidity lifts banks' cost of funds (deposit competition, CDs, overnight money) while loan rates reset only later (repo-linked loans on their reset dates, MCLR loans slower) → net interest margin squeezed | Outlook Money 7 Oct 2026 (Purohit, InvestValue: deposit competition "could pressure NIMs"; Banerjee, SP Jain: "the next fight is for deposits"; PSBs' "sizeable MCLR-linked book") | The Tribune / ANI 22 Nov 2026 (YES Securities report: loan-rate reset "delayed towards the end of the quarter", benefit in Jan–Mar); multibagg Indian banks sector review Oct 2026 (margin recovery from Q4 FY27 as policy hikes reprice floating loans) | TWO-SOURCE (mechanism, slides 2 + 5) |
+| 29 | ICICI Bank expects its margin squeeze (costlier term/FCNR-B deposits) to be fullest in Q3 FY27 (Oct–Dec), improving after | The Tribune / ANI 22 Nov 2026 (YES Securities: ICICI Bank "expects the full FCNR(B) impact to squeeze margins in the December quarter", recovery in March quarter) | compoundingai.in Q2 FY27 earnings-call summary, 17 Oct 2026 (full FCNR-B effect in Q3, margins improve after); ICICI Q2 NIM 4.18% vs 4.36% Q1 (upstox, indmoney) | TWO-SOURCE. Driver is costlier deposits, not the shortfall itself — on screen worded as "its squeeze", after "banks pay more for money", never "because of the shortfall" |
+| 30 | HDFC Bank lent about ₹96.8 per ₹100 of deposits at end-Sep 2026 (gross advances ₹32.20 lakh crore / deposits ₹33.275 lakh crore) | ICICI Direct BFSI business-update note 9 Oct 2026 (CD ratio 96.8%) | sahi.com + psuconnect.in Q2 FY27 business update (₹32.20 lakh crore advances, ₹33,275 bn deposits → 96.8% computed) | TWO-SOURCE |
+| 31 | Axis Bank CD ratio (gross advances) 95.4% at end-Sep 2026, up from 92.7% in June | Motilal Oswal company update (via investmentguruindia) | ICICI Direct 9 Oct (95.4%); psuconnect (₹13.85 / ₹14.52 lakh crore → 95.4% computed) | TWO-SOURCE |
+| 32 | IDFC First Bank CD ratio about 97% at end-Sep 2026 | ICICI Direct 9 Oct (97.2%) | sahi.com business update (loans ₹3.14 lakh crore / deposits ₹3.24 lakh crore → ~97% computed) | TWO-SOURCE as "₹95–97 of every ₹100" across rows 30–32 |
+| 33 | SBI: gross advances ₹52.08 lakh crore (total ₹51.54 lakh crore), deposits ₹62.78 lakh crore at end-Sep 2026 → about ₹82–83 per ₹100 | 5paisa SBI Q2 FY27 (deposits ₹62.78 lakh crore, gross advances ₹52.08 lakh crore; domestic CD ratio 73.02%) | lapaasvoice 3 Nov 2026 (deposits ₹62.78 trn, total advances ₹51.54 trn) | TWO-SOURCE — caption only ("about ₹82–83") |
+| 34 | Banks lending close to 100% of deposits (and those on bulk/CD funding) face the most margin pressure; large PSBs with granular deposits better placed | Outlook Money 7 Oct 2026 (Banerjee, SP Jain; Purohit) | Kalkine / dccapital Substack on HDFC Bank's ~96.5% LDR as a funding test (Jun 2026) | TWO-SOURCE as a frame ("Most exposed"); it is an analysts' frame, not a forecast of ours |
+| 35 | Oct–Dec quarter bank results come in January (where the margin effect shows) | HDFC/ICICI/Axis reported Q2 on 17–18 Oct (sources rows 29–31); Q3 calendar pattern (mid-January) | — | Calendar expectation, not a dated event — worded "In January" with no day |
+
+## Price checks (NSE bhavcopy / ind_close_all vs Yahoo Finance .NS, fetched 28 Nov 2026; all agree to 0.00%)
+Window: Fri 20 Nov 2026 close → Fri 27 Nov 2026 close (24 Nov no session). No corporate actions in the window seen in the bhavcopy (same series, continuous closes). Yahoo 27 Nov = meta regularMarketPrice at 15:29 IST (daily bar null), NSE = ClsPric.
+| # | Symbol | 20 Nov NSE | 20 Nov Yahoo | 27 Nov NSE | 27 Nov Yahoo | Move | On screen |
+|---|---|---|---|---|---|---|---|
+| P1 | Nifty Bank (^NSEBANK) | 64,635.20 | 64,635.20 | 63,040.90 | 63,040.90 | −2.47% | "Bank Nifty fell 2.5%" (s6) |
+| P2 | PNB | 155.33 | 155.33 | 146.50 | 146.50 | −5.68% | "fell over 5%" (s6), −5.7% (caption) |
+| P3 | CANBK | 138.92 | 138.92 | 131.11 | 131.11 | −5.62% | "fell over 5%" (s6), −5.6% (caption) |
+| P4 | HDFCBANK | 846.00 | 846.00 | 857.25 | 857.25 | +1.33% | "rose 1.3%" (s6) |
+| P5 | AXISBANK | 1,446.00 | 1,446.00 | 1,380.10 | 1,380.10 | −4.56% | caption −4.6% |
+| P6 | SBIN | 1,165.10 | 1,165.10 | 1,123.90 | 1,123.90 | −3.54% | caption −3.5% |
+| P7 | Nifty PSU Bank / Nifty Private Bank (NSE only) | 9,881.05 / 31,671.75 | — | 9,491.80 / 30,932.10 | — | −3.94% / −2.34% | off screen |
+Also NSE = Yahoo for ICICIBANK 1,640.00→1,593.40 (−2.84%), INDUSINDBK 1,003.00→958.40 (−4.45%), BANDHANBNK 175.07→166.66 (−4.80%), KOTAKBANK 515.80→500.00 (−3.06%), BANKBARODA 287.00→274.90 (−4.22%), SHRIRAMFIN 972.00→923.50 (−4.99%), BAJFINANCE 1,122.00→1,080.00 (−3.74%) — off screen. IDFCFIRSTB 87.26→86.80 (−0.53%), AUBANK flat (NSE only).
+**Cause not attributed:** no source ties the week's bank-share fall to the liquidity shortfall (23 Nov fall reported as profit-booking after a rally; 27 Nov as crude, rupee). On screen the moves are stated in time order only ("the week after"), never "because". HDFC Bank rising while the most stretched is shown as the counter-fact it is.
+
 Unreachable: Business Standard (403 on every fetch), tradersunion (403). The RBI's own CRR notification was not found among the 27 Nov press releases (prid 64050-64061 checked); its wording is taken from Free Press Journal's quote of it.
 
 ## Explainer content (plain English, for slides 3, 4, 6, 7)
@@ -65,18 +91,19 @@ Unreachable: Business Standard (403 on every fetch), tradersunion (403). The RBI
 ## Structure
 HOOK: Banks' ₹11 lakh crore cash cushion is gone.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (double-down): On 26 November, banks were short ₹47,641 crore, RBI data shows. Overnight money cost 5.76%, above even the RBI's 5.75% emergency rate.
-BODY 1 — insight: the RBI just loosened a cash rule it wrote for a flood, a week before it is expected to tighten — because the flood is over. (slide 3: the 99% daily floor from October goes back to 90% from 1 Dec; the $133 billion dollar-deposit flood that made it necessary; + Follow Rupee Mechanics) → slide 4: how CRR works and where ₹11 lakh crore went (dollar sales, VRRR, OMOs, sell-buy swaps).
+LOCK-IN (double-down): On 26 November, banks were ₹47,641 crore short, RBI data shows. Banks now borrow from the RBI every day to square their books. Dearer money eats into their margins: what they earn on loans minus what they pay for funds.
+BODY 1 — insight: the RBI just loosened a cash rule it wrote for a flood, a week before it is expected to tighten — because the flood is over. (slide 3: the 99% daily floor from October goes back to 90% from 1 Dec; the $133 billion dollar-deposit flood that made it necessary; + Follow Rupee Mechanics) → slide 4: where ₹11 lakh crore went (dollar sales, VRRR, OMOs, sell-buy swaps).
 REHOOK 1: Money got dearer before the RBI's 4 December decision.
-BODY 2 — insight: the shortage is a rate hike before the rate hike — and it hits NBFCs first, because they live on short-term paper, not deposits. (slide 5, wild: overnight 5.76% vs repo 5.50%; T-bills ~5.9%; NBFC 3-month paper near 8% per trades [single-source, see #17]; Reddy's spread quote attributed) → slide 6 proof: the swing — about ₹11 lakh crore surplus in September → ₹12,825 crore short on 21 Nov (first deficit in five months) → ₹47,641 crore short on 26 Nov; the RBI lent about ₹1.7 lakh crore in three auctions.
+BODY 2 — insight: the shortage hits banks' profit before any hike helps it — funding costs rise now, loan rates reset later, so margins squeeze, hardest at banks that lend nearly every deposit rupee. (slide 5, wild: overnight 5.76% above the 5.75% emergency rate; ICICI Bank's squeeze peaks this quarter; HDFC Bank, Axis Bank, IDFC First lent ₹95–97 of every ₹100) → slide 6 proof: ₹11 lakh crore surplus → shortfall by 21 Nov; RBI lent about ₹1.7 lakh crore; Bank Nifty −2.5% the week after, PNB and Canara Bank over −5%, yet HDFC Bank +1.3%.
 REHOOK 2: So what is left for the RBI to pull on 4 December?
-BODY 3 — insight: the daily-floor cut is temporary breathing room, not new money; economists see December spending help briefly, then a deficit through March. (slide 7: 1 Dec · 4 Dec · December spending · Jan–Mar; Sengupta's ₹4 trillion core-liquidity line)
-CLOSING: The RBI sets the rate. This winter, the cash shortage is setting the price of money first.
-CTA: Save this and check one number after 4 December: is overnight money still above 5.75%?
+BODY 3 — insight: the daily-floor cut is breathing room, not new money; the cost shows up in bank results, not in the repo rate. (slide 7: 1 Dec floor back to 90%; 4 Dec liquidity stance; January Oct–Dec results at HDFC Bank, Axis Bank, ICICI Bank)
+CLOSING: The RBI sets the rate. The cash shortage sets the price of money first.
+CTA: Save this. After 4 Dec, is overnight money still above 5.75% per year?
 
-## Slide map (DEEPDIVE §5)
+## Slide map (DEEPDIVE §5) — v3: 2 adds the margin effect · 5 = rates → bank margins → named banks · 6 = swing + bank-share moves · 7 heading "Watch the cash, not just the rate." + January results
 1 `signature` cover — HOOK (₹11 lakh crore, "gone") · 2 `data`/`proof` — LOCK-IN: ₹47,641 crore short + 5.76% vs 5.75% · 3 `signature-follow` — BODY 1: the CRR U-turn (99% → 90% from 1 Dec, the $133 bn flood it was built for) + subtle "Follow Rupee Mechanics" footer and arrow · 4 `explainer` — the mechanism: what CRR and liquidity are, how ₹11 lakh crore came and went; last line = REHOOK 1 · 5 `wild` — BODY 2 insight: the hike before the hike, NBFCs first · 6 `data`/`proof` — the swing chart Sep → 21 Nov → 26 Nov + ₹1.7 lakh crore RBI lending; last line = REHOOK 2 · 7 `explainer` + `cta` — BODY 3 + what to watch (1 Dec, 4 Dec, December spending, Jan–Mar) + CLOSING + CTA · 8 `end` + `follow` — solo follow slide. No summary slide.
 
 ## Checklist + self-score
 - One subject, macro lens, not a repeat of the day's roundups ✓ · two non-obvious insights (loosening before tightening; the shortage as a hike before the hike, NBFCs first) ✓ · rehook before the midpoint (end of slide 4) ✓ · one CTA, on topic, a dated value ramp ✓ · no buy/sell call, hike only as "expected" ✓ · every on-screen % says of what ✓ · single-source figures kept off the cover and flagged ✓ · outlet never named ✓
 - Self-score: hook 4 · clarity 4 · surprise 4 · proof 4 (5 if #17 gets a second source) · CTA 4.
+- v3 (2026-11-28): bank P&L effect in plain statements (s2, s5), named banks with their measure (s5, caption), share moves both ways with NSE = Yahoo checks (s6, caption), dated results to watch (s7); no "if you hold" line, no buy/sell call; moves stated in time order, never as caused by the shortfall; every % says of what. Self-score: hook 4 · clarity 4 · surprise 5 (the most stretched big lender rose) · proof 5 · CTA 4.

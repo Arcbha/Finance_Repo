@@ -60,6 +60,10 @@ RM Inbox → Pre & Post shows it as a newsletter. **Build this** (with an option
 bookmark that fits the subject (`schedule.py art auto <date> --slot <edition>` → candidates → `art choose`, COVER-PLAYBOOK §7e; slot `any` art is taken too).
 
 ## 5. The deep-dive carousel (8 slides, no summary slide)
+
+A macro or sector deep dive is made practical (SCRIPT-RULEBOOK §11, editor 2026-11-28): named companies, the P&L / balance-sheet
+effect in the same slide as the cause, and what their stocks did.
+
 | # | slot | job |
 |---|---|---|
 | 1 | `signature` | cover: the claim about this ONE subject (COVER-PLAYBOOK) |
