@@ -15,3 +15,15 @@ Fixes:
 1. Slide 3, body line "It soaked up a $133 billion flood of dollar deposits." is wrong. The rule soaked up the rupees, not the dollars (notes row 5). Replace with: "It was meant to soak up the rupees from $133 billion of dollar deposits."
 2. Slide 5, heading "Cash costs more before the hike." presumes a hike (the hike is only expected). Replace with: "Cash already costs more than the RBI's rate." The caption's "got dearer before the RBI's 4 December decision" is fine.
 3. Slide 7, heading "Cash leads, rates follow." reads as a prediction. Replace with: "What to watch next." The CTA and closing line stay.
+
+## Final v3
+Verdict: 3 fixes (copy/fit only), then PASS. Figures match notes.md (P1-P4, rows 11-14, 28-34); dates right for 29 Nov; no outlet, no advice; follow rules intact.
+1. Slide 5: line "Overnight money cost this on 26 November, above the RBI emergency rate of" clipped at right edge; wrap so "5.75% a year." shows.
+2. Slide 6: last line "So what is left for the RBI to pull on 4 December?" runs off the bottom; tighten. Replace "lost 2.5% ... the week after" with "From 20 to 27 November, Bank Nifty fell 2.5%; PNB and Canara Bank fell over 5%. HDFC Bank, among the most stretched, rose 1.3%." (no cause implied).
+3. Slide 5: ICICI line -> "ICICI Bank expects costlier deposits to squeeze its margin most in this October-December quarter."; "Most exposed:" -> "Analysts see the most exposed as banks lending nearly every deposit rupee:" (row 34 is an analyst frame).
+
+### Final v3 — fixes applied (Claude Code, 2026-11-28)
+1. Slide 5 sub-line wraps inside the safe zone ("… emergency rate of 5.75% a year." shows whole).
+2. Slide 6: "From 20 to 27 November, Bank Nifty fell 2.5%; PNB and Canara Bank share prices fell over 5%. HDFC Bank's share price, among the most stretched, rose 1.3%." — dates only, no cause implied; the stack fits above the bottom.
+3. Slide 5: "ICICI Bank expects costlier deposits to squeeze its margin most in October–December." · "Analysts see HDFC Bank, Axis Bank and IDFC First as most exposed: each lent ₹95–97 of every ₹100 of deposits." (attributed to analysts, notes rows 30–34).
+Verdict after fixes: PASS (all three were the desk-editor's own wording or a trim of it; no figure changed). Audit PASS.
