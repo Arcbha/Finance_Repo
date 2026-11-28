@@ -28,6 +28,7 @@ Look at `studio/carousels/<slug>/out/*.png` (or `contact.jpg`) and read `carouse
 - macro made practical (SCRIPT-RULEBOOK §11, editor 2026-11-28): a macro/policy/sector post names 2–4 listed companies it hits, says the P&L / balance-sheet effect in a plain statement on the same slide as the cause, and shows the named stocks' moves — never "if you hold this stock" or advice. Named companies come FIRST; only when the news genuinely can't be tied to named companies may it fall back to the closest practical capital-market / sector impact (a sector index, yields, the rupee, FD or loan rates) with its figure and move — check `practical.fallback.why` holds up, and send it back if companies were findable;
 - the story holds: the cover's claim is paid off; slide 3 carries "Follow Rupee Mechanics" in the accent; the post ends closing + CTA → solo follow slide, with no summary/recap slide (editor 2026-11-27);
 - the source outlet is never named on screen; no third-party marks on the follow slide; nothing that reads as advice.
+The audit gates "Claims as sourced" and "Whitespace" (E-060) catch the mechanical cases; you still judge the rest.
 Append `## Final` to desk.md and return **PASS** or **≤ 3 fixes** naming the slide and the exact change. Max 2 loops; if a fix
 needs the editor (a judgement call on a contested figure), `python3 engine/jobs.py block <slug> "<question>"`.
 Report with `python3 engine/jobs.py stage <slug> desk --agent desk-editor --progress "picks|final"`.

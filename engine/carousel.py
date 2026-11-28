@@ -857,6 +857,8 @@ def follow3_problems(slug, slides):
 
 
 POINTERS = ROOT / "studio/follow/pointers.json"
+WHITESPACE_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel", "market-rally-nov25",
+                            "market-top5-nov26", "news-20261126-1717", "gold-rebound", "premarket-2026-11-27", "postmarket-2026-11-27", "trump-tariff-exporters"}   # before 2026-11-28
 PRACTICAL_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel", "market-rally-nov25",
                            "market-top5-nov26", "news-20261126-1717", "gold-rebound", "premarket-2026-11-27", "postmarket-2026-11-27", "trump-tariff-exporters"}   # before §11 (2026-11-28)
 NOVELTY_GRANDFATHERED = {"gold-rebound", "postmarket-2026-11-27", "evening-2026-11-27"}
@@ -1563,11 +1565,59 @@ def audit(slug, d, spec, slides, theme, meas):
         fw.append("no end card yet (CTA + receipt unchecked)")
     try:                                             # editor 2026-11-27: line and block spacing, measured in each slide's page
         sys.path.insert(0, str(ROOT / "engine")); import spacing as SP
-        spp = SP.problems(SP.measure(slug))
+        sp_res = SP.measure(slug)
+        spp = SP.problems(sp_res)
     except Exception as e:
+        sp_res = None
         spp = [f"spacing couldn't be measured: {type(e).__name__} {str(e)[:120]}"]
     check("Spacing", not spp, "; ".join(spp[:6]) + (f" (+{len(spp) - 6} more)" if len(spp) > 6 else "") or "every gap on the house scale, consistent across slides",
           "no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)")
+    # whitespace (editor 2026-11-28: "we have filled the slide with too much text … more whitespace"): measured on each slide's
+    # page — ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text, so the art and the air stay in
+    ws_bad, ws_seen = [], []
+    for r in sp_res or []:
+        bl = [b for b in r["blocks"] if b["fs"] >= 28]
+        small = sum(max(1, round((b["y1"] - b["y0"]) / (b["fs"] * 1.15))) for b in bl if b["fs"] <= 60)
+        cov, cur = 0, None
+        for a_, b_ in sorted((b["y0"], b["y1"]) for b in bl):
+            if cur and a_ <= cur[1]:
+                cur = (cur[0], max(cur[1], b_))
+            else:
+                cov += (cur[1] - cur[0]) if cur else 0
+                cur = (a_, b_)
+        cov = (cov + ((cur[1] - cur[0]) if cur else 0)) / 1350
+        ws_seen.append(f"{r['slide']}:{small}l/{cov:.0%}")
+        if small > 10 or cov > 0.60:
+            ws_bad.append(f"slide {r['slide']}: {small} lines of body text, {cov:.0%} of the height is text")
+    if sp_res is not None and slug not in WHITESPACE_GRANDFATHERED:
+        check("Whitespace", not ws_bad, "; ".join(ws_bad) or "lines/text-height per slide " + " ".join(ws_seen),
+              "≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace)")
+    # the audit never passes blind (2026-11-28: "Words per slide" read 0 words on bespoke stills and always passed): every slide
+    # that has copy must have been read by the word count and by the page measure
+    blind = []
+    read_pages = {r["slide"]: len(r["blocks"]) for r in (sp_res or [])}
+    for i, s_ in enumerate(slides, 1):
+        if s_.get("copy") and sp_res is not None and not read_pages.get(i):
+            blind.append(f"slide {i}: copy[] but no text measured on its page")
+    check("Audit read every slide", not blind, "; ".join(blind) or "every slide's text measured",
+          "a gate that reads nothing fails instead of passing (E-060)")
+    # claims as the sources allow (desk-editor 2026-11-28, v3 fixes): a stock move is never given a cause the notes don't hold,
+    # and a forecast / 'most exposed' / 'will hit' is attributed to whoever says it — never stated as our fact
+    cl_bad = []
+    move = re.compile(r"\b(fell|rose|gained|lost|slipped|jumped|climbed|dropped|surged|tumbled)\b[^.;]{0,40}\d+(\.\d+)?%", re.I)
+    cause = re.compile(r"\b(because|due to|on the back of|as a result|driven by|after the (shortfall|squeeze|deficit|shortage|rule|cut|hike)|the (week|day|session|month) after)\b", re.I)
+    fcast = re.compile(r"\b(will (hit|hurt|fall|rise|shrink|squeeze|cut|drop|lift|boost)|most exposed|set to (fall|rise|gain|lose)|likely to (fall|rise|gain|lose)|margin hit)\b", re.I)
+    attrib = re.compile(r"\b(analysts?|expects?|expected by|sees?|according to|said|says|estimates?|forecasts?|data shows|projects?|believes?|warns?)\b", re.I)
+    for i, s_ in enumerate(slides, 1):
+        for line in (s_.get("copy") or []):
+            for sent in re.split(r"(?<=[.!?])\s+", str(line)):
+                if move.search(sent) and cause.search(sent) and not (spec.get("practical") or {}).get("causeSourced"):
+                    cl_bad.append(f"slide {i}: a cause for a price move — '{sent[:60]}' (sources give dates only? set practical.causeSourced with the notes row)")
+                if fcast.search(sent) and not attrib.search(sent):
+                    cl_bad.append(f"slide {i}: a forecast stated as fact — '{sent[:60]}' (say who expects it)")
+    if slug not in WHITESPACE_GRANDFATHERED:
+        check("Claims as sourced", not cl_bad, "; ".join(cl_bad[:4]) or "no unsourced cause on a price move · forecasts attributed",
+              "price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)")
     sz = size_problems(d, len(slides))
     check("Slide size", not sz, "; ".join(sz) or f"all {len(slides)} slides 1080×1350 (4:5)", "every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)")
     if follow_rule or follow3:

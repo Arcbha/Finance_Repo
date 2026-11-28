@@ -1,5 +1,5 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 03:36 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 04:02 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
@@ -32,6 +32,9 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 03:36 UTC
 ✓ Cover drives the story · metaphor · shows: a drained reservoir at golden dusk: a cream rowing boat painted 'Banks' listing on cracked clay, a jade line high on the walls where September's water stood, terrace rings of the levels it fell through, a last jade puddle, two tiny figures pointing up at the line, a coral lantern on the boat and the first stars coming out · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 10 words · 3 groups · hero 45 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✓ Whitespace · lines/text-height per slide 1:3l/39% 2:4l/40% 3:7l/46% 4:8l/55% 5:9l/57% 6:9l/45% 7:9l/59% 8:1l/31% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace)
+✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
+✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
 ✓ Follow visible · read on slides 3 and 8 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
 ✓ Follow arrow placement · arrow ends at [0.383, 0.061] — Instagram's Follow button (header, beside the page name) · want slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us
