@@ -18,16 +18,20 @@
   {
    "stage": "cover",
    "at": "2026-11-28T20:01:04Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-28T20:12:01Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover",
- "next": "cover poster, s3 poster",
- "updated": "2026-11-28T20:01:04Z",
+ "stage": "slides",
+ "next": "slide 3, render, audit",
+ "updated": "2026-11-28T20:12:01Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "builder",
  "progress": ""
 }

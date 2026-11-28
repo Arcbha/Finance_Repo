@@ -1,0 +1,65 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Gold fell 30%.",
+   "px": 16,
+   "l": 72,
+   "r": 527,
+   "t": 146.5,
+   "b": 394.03125,
+   "cite": "F1: gold ~30% off its Jan 2026 peak (Mint MCX + ET/Bloomberg 28 Nov) · F2: KALYANKJIL.NS 354.75 (27 May) → 659.5 (27 Nov) = +85.9% (Yahoo) + Mint 86%",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "DM Serif Display"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Kalyan rose 86%.",
+   "px": 16,
+   "l": 72,
+   "r": 1014,
+   "t": 1126.5,
+   "b": 1250.265625,
+   "cite": "F2: KALYANKJIL.NS +85.9% in six months, Yahoo closes 354.75 → 659.5 + Mint (86%)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "DM Serif Display"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

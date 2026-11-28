@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Evening deep dive slides — peacock bench (29 Nov)</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Peacock bench: Kalyan Jewellers. Every colour is injected from color.json (window.C, by tools/render_slides.py) —
+  iron gate: no hex typed here; black/white only as neutral shadow and light.
+  Journey: split bars on brass (2) → [3 is the poster-artist's] → three levers on brass bench paper (4) → touchstone stacks, WILD (5, dark neelam)
+  → diverging peers on brass (6) → watch-list rail on green velvet (7) → brass-ring close (8).
+  Type ladder: tag 28 · body 44 · heading 96 · one hero 200. Head face: Familjen Grotesk (sans; last post was Fraunces serif).
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
+  .kicker{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap;margin-bottom:28px}
+  .h{font:700 96px/102px 'Familjen Grotesk','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
+  .hero{font:700 200px/.86 'Familjen Grotesk','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--acc);margin:0 0 28px -6px}
+  .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
+  .body.soft{color:var(--soft)}
+  .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
+  .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .lev{display:flex;gap:28px;margin-bottom:84px;align-items:flex-start}
+  .lev .n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--btn);font:700 44px/64px 'Familjen Grotesk','Satoshi',sans-serif;text-align:center}
+  .lev .t{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap}
+  .lev .d{font:600 28px/1.25 'Satoshi',sans-serif;color:var(--soft);margin-top:6px;white-space:nowrap}
+  .li{position:relative;margin-bottom:30px;margin-left:48px}
+  .li::before{content:'';position:absolute;left:-52px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
+  .li .t{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap}
+  .li .d{font:600 28px/1.25 'Satoshi',sans-serif;color:var(--soft);margin-top:4px;white-space:nowrap}
+  .rail{border-left:4px solid var(--acc);margin-left:24px;padding-top:6px;display:flex;flex-direction:column}
+  svg text{font-family:'Satoshi',sans-serif;font-weight:600}
+</style></head>
+<body>
+
+<section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
+  <div class="col">
+    <div class="kicker">The split</div>
+    <div class="h fit">Gold fell.<br>The stock didn't.</div>
+    <div class="hero">+86%</div>
+    <div class="body" style="width:820px">Kalyan Jewellers, in six months.</div>
+    <div class="body soft gap24" style="width:820px">Gold is about 30% below its January peak.</div>
+  </div></section>
+
+<section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
+  <div class="col">
+    <div class="kicker">The mechanism</div>
+    <div class="h fit">Three levers<br>when gold falls.</div>
+    <div class="lev" style="margin-top:40px"><div class="n">1</div><div><div class="t">Buyers return.</div><div class="d">Titan: shoppers back from 31 October.</div><div class="d">Kalyan: strong volumes in Q3's first 40 days.</div></div></div>
+    <div class="lev"><div class="n">2</div><div><div class="t">Gold loans shrink.</div><div class="d">Repaid in gold, so a lower price cuts the rupees owed.</div></div></div>
+    <div class="lev"><div class="n">3</div><div><div class="t">A duty hike paid.</div><div class="d">Duty rose 6% to 15% in May: a one-time ₹73 crore gain in Q2.</div></div></div>
+  </div></section>
+
+<section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
+  <div class="col">
+    <div class="kicker">The twist</div>
+    <div class="h fit">Gold falling<br>is not the risk.</div>
+    <div class="body" style="width:900px">Making charges are about 7–25% of gold's value. Cheaper gold shrinks them in rupees.</div>
+  </div></section>
+
+<section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
+  <div class="col">
+    <div class="kicker">The evidence</div>
+    <div class="h fit">Same gold,<br>different results.</div>
+  </div>
+  <div class="col" style="top:960px;width:880px">
+    <div class="body">Kalyan is also up 32% in the last month.</div>
+  </div></section>
+
+<section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
+  <div class="col">
+    <div class="kicker">What to watch</div>
+    <div class="h fit">Watch three things.</div>
+    <div class="rail">
+      <div class="li"><div class="t">December-quarter results</div><div class="d">Jan–Feb: inventory, margins, making charges</div></div>
+      <div class="li"><div class="t">Wedding-season volumes</div></div>
+      <div class="li"><div class="t">ATM's two more stores</div><div class="d">December quarter</div></div>
+    </div>
+    <div class="body" style="font-weight:700;margin-top:30px;width:900px">Gold fell. Kalyan didn't. The December quarter shows how long that lasts.</div>
+    <div class="pill gap32" style="width:936px">Save this. Cheaper gold or fatter making charges?</div>
+  </div></section>
+
+<section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
+  <div class="col" style="top:330px">
+    <div class="h fit">Up 20% or<br>down 20%,<br>we explain it.</div>
+    <div class="pill" style="width:860px;margin-top:24px">Follow Rupee Mechanics so a big move never catches you off guard.</div>
+  </div></section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = window.C || {};
+const S = n => C.slides[n];
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600) => { const t = el('text', { x, y, fill, 'font-size': size, 'text-anchor': anchor, 'font-weight': w }, p); t.textContent = s; return t; };
+const grad = (svg, id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('linearGradient', { id, x1, y1, x2, y2 }, d); stops.forEach((c, i) => el('stop', { offset: i / (stops.length - 1), 'stop-color': c }, g)); return id; };
+const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
+  g.style.background = `linear-gradient(${c.ground_angle ?? 180}deg, ${c.ground_stops ? c.ground_stops.map(([h, p]) => h + ' ' + Math.round(p * 100) + '%').join(', ') : c.ground[0] + ', ' + c.ground[1]})`;
+  s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
+  s.style.setProperty('--btn', c.ground[0]); };
+[2, 4, 5, 6, 7, 8].forEach(ground);
+const light = n => S(n).chromeInk === 'dark';
+// depth: colorist's depth tokens (slides 2/4); slides without their own reuse slide 4's brass tokens (light) or a soft default (dark)
+const depth = (svg, n, over = {}) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = Object.assign({}, c.depth || (light(n) ? S(4).depth : {}), over);
+  const vm = dp.vignette_max ?? 0.5, gm = dp.glow_max ?? 0.3, gc = 'glow' in dp ? dp.glow : c.accent;
+  const rg = el('radialGradient', { id: 'vg' + n, cx: dp.vignette_cx ?? .5, cy: dp.vignette_cy ?? .42, r: dp.vignette_r ?? .75 }, d);
+  [[0, 0], [dp.vignette_inner ?? .4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': dp.vignette_color || '#000', 'stop-opacity': a }, rg));
+  const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild.nextSibling || null);
+  if (gc) { const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
+    [[0, gm], [.6, gm * 0.4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gc, 'stop-opacity': a }, gl));
+    el('circle', { cx: dp.glow_x ?? 900, cy: dp.glow_y ?? 1150, r: dp.glow_r ?? 640, fill: 'url(#gl' + n + ')' }, g); }
+  el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
+const grain = (svg, over) => { const n = +svg.id.slice(1); depth(svg, n, over); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
+
+// ---- slide 2: split bars (brass). Kalyan +86% right of zero, gold about -30% left. Bar lengths are the figures (86 : 30). ----
+(function () {
+  const svg = document.getElementById('a2'), c = S(2), zero = 430, k = 6.5, y0 = 900;
+  el('rect', { x: zero, y: y0, width: 86 * k, height: 70, rx: 8, fill: c.accent }, svg);
+  el('rect', { x: zero - 30 * k, y: y0 + 150, width: 30 * k, height: 70, rx: 8, fill: c.loss }, svg);
+  el('line', { x1: zero, x2: zero, y1: y0 - 30, y2: y0 + 250, stroke: c.ink, 'stroke-width': 4 }, svg);
+  txt(svg, zero + 20, y0 - 8, 'Kalyan, six months', c.label, 28, 'start', 700);
+  txt(svg, zero + 86 * k - 20, y0 + 48, '+86%', c.shape[0], 44, 'end', 700);
+  txt(svg, 72, y0 + 142, 'Gold, from January peak', c.label, 28, 'start', 700);
+  txt(svg, zero + 20, y0 + 208, '−30%', c.loss, 44, 'start', 700);
+  grain(svg);
+})();
+
+// ---- slide 4: levers; a brass bench rail beside the numerals ----
+(function () {
+  const svg = document.getElementById('a4'), c = S(4);
+  el('line', { x1: 104, x2: 104, y1: 520, y2: 912, stroke: c.shape[0], 'stroke-width': 4 }, svg);
+  grain(svg);
+})();
+
+// ---- slide 5 (WILD, touchstone-streak-stacks): a jeweller's touchstone slab with gold and sapphire rub-streaks; the making charge rides
+//      on the gold as a stack: at the peak (index 100 + 25) and now (70 + 17.5). Index = illustration of 25% making charge and −30% gold. ----
+(function () {
+  const svg = document.getElementById('a5'), c = S(5), br = C.brass_ramp, gl = C.glint_ramp;
+  el('defs', {}, svg);
+  grad(svg, 'slab', [c.ground[1], c.ground[0]], 0, 0, 1, 1);
+  grad(svg, 'sb', [br[1], br[2], br[3]], 0, 0, 1, 0); grad(svg, 'ss', [gl[1], gl[2], gl[4]], 0, 0, 1, 0);
+  grad(svg, 'gold', [br[2], br[1]], 0, 0, 0, 1); grad(svg, 'chg', [gl[3], gl[2]], 0, 0, 0, 1);
+  const slab = el('g', { transform: 'translate(0 640) skewY(-3)' }, svg);
+  el('rect', { x: -40, y: 90, width: 1160, height: 470, rx: 28, fill: 'url(#slab)', stroke: c.soft, 'stroke-width': 2, opacity: .95 }, slab);
+  const streak = (x, y, len, w, id, o) => el('path', { d: `M${x} ${y} L${x + len} ${y - w * 0.15} L${x + len + 30} ${y} L${x + len} ${y + w * 0.4} Z`, fill: `url(#${id})`, opacity: o }, slab);
+  streak(40, 110, 300, 22, 'sb', .5); streak(500, 440, 520, 16, 'sb', .3); streak(700, 500, 340, 8, 'ss', .4); streak(560, 90, 440, 10, 'ss', .5);
+  grain(svg, { glow_x: 850, glow_y: 1000, glow_r: 560, glow_max: .22 });
+  const base = 1096, u = 3.0, w = 190;
+  const stack = (x, gold, chg, lab) => {
+    el('rect', { x, y: base - gold * u, width: w, height: gold * u, rx: 8, fill: 'url(#gold)' }, svg);
+    el('rect', { x, y: base - (gold + chg) * u, width: w, height: chg * u - 4, rx: 8, fill: 'url(#chg)' }, svg);
+    txt(svg, x, base + 42, lab, c.ink, 28, 'start', 700);
+  };
+  stack(96, 100, 25, 'Gold at peak'); stack(386, 70, 17.5, 'Gold now, −30%');
+  el('line', { x1: 72, x2: 640, y1: base + 2, y2: base + 2, stroke: c.ink, 'stroke-width': 3 }, svg);
+  txt(svg, 690, base - 235, 'Making charge', c.accent, 28, 'start', 700);
+  txt(svg, 690, base - 199, 'shrinks with gold', c.accent, 28, 'start', 700);
+  txt(svg, 690, base - 120, 'Gold in stock', c.loss, 28, 'start', 700);
+  txt(svg, 690, base - 84, 'is marked down too', c.loss, 28, 'start', 700);
+})();
+
+// ---- slide 6: diverging peers, 2026 so far (computed from the figures: Kalyan +36, Titan +15, Senco Gold −6) ----
+(function () {
+  const svg = document.getElementById('a6'), c = S(6), zero = 330, k = 13, y0 = 560, pitch = 112;
+  txt(svg, 72, y0 - 30, '2026 so far', c.ink, 28, 'start', 700);
+  el('line', { x1: zero, x2: zero, y1: y0 - 6, y2: y0 + 3 * pitch - 24, stroke: c.ink, 'stroke-width': 4 }, svg);
+  [['Kalyan Jewellers', 36], ['Titan', 15], ['Senco Gold', -6]].forEach(([n, v], i) => {
+    const y = y0 + i * pitch, w = Math.abs(v) * k, up = v > 0, col = i === 0 ? c.accent : up ? c.shape[1] : c.loss;
+    txt(svg, 72, y + 22, n, c.ink, 28, 'start', 700);
+    el('rect', { x: up ? zero : zero - w, y: y + 36, width: w, height: 48, rx: 6, fill: col }, svg);
+    if (up) txt(svg, zero + w + 18, y + 74, '+' + v + '%', col, 44, 'start', 700);
+    else txt(svg, zero + 18, y + 74, '−' + Math.abs(v) + '%', c.loss, 44, 'start', 700);
+  });
+  grain(svg);
+})();
+
+// ---- slide 7: watch-list rail is CSS (.rail)
+grain(document.getElementById('a7'));
+
+// ---- slide 8: brass-ring close: concentric brass rings with one sapphire glint ----
+(function () {
+  const svg = document.getElementById('a8'), c = S(8);
+  for (let i = 0; i < 8; i++) el('circle', { cx: 880, cy: 1180, r: 120 + i * 80, fill: 'none', stroke: c.shape[0], 'stroke-width': 3, opacity: .85 - i * .08 }, svg);
+  el('line', { x1: 0, x2: 1080, y1: 250, y2: 250, stroke: c.shape[2], 'stroke-width': 4 }, svg);
+  el('circle', { cx: 880, cy: 1180, r: 46, fill: c.accent }, svg);
+  grain(svg);
+})();
+
+function fitAll(sec) { sec.querySelectorAll('.fit').forEach(e => { let s = 96; e.style.fontSize = s + 'px'; while (e.scrollWidth > 936 && s > 40) { s -= 2; e.style.fontSize = s + 'px'; } }); }
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); fitAll(document.getElementById('s' + n)); }
+function seek() {}
+</script>
+</body></html>

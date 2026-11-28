@@ -362,6 +362,23 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-11-29-cover",
+   "kind": "poster",
+   "title": "Gold fell 30%. Kalyan rose 86%.",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/evening-2026-11-29-cover.jpg",
+     "full": "studio/posters/evening-2026-11-29-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-28T20:08:10Z",
+   "created": "2026-11-28T20:06:43Z"
+  },
+  {
    "slug": "evening-2026-11-28",
    "kind": "carousel",
    "title": "Inflation just broke the RBI's 6% ceiling",

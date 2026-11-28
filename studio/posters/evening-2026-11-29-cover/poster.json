@@ -1,0 +1,74 @@
+{
+ "title": "Gold fell 30%. Kalyan rose 86%.",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-29",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg"],
+ "concepts": [
+  {"id": "A", "name": "The bowing brass peacock drops a sapphire into the jeweller's hand", "chosen": true, "lead": "dry-brush-night",
+   "ground": "bottle-green velvet night, dry-brush streaks in the sky, a velvet hill with one cold light pool where the stone lands",
+   "display": "DM Serif Display (a jeweller's-catalogue serif)",
+   "focal": "a giant tarnished-brass temple-jewellery peacock bowing its neck all the way down to drop one lit sapphire into a tiny figure's raised hand",
+   "newMove": "bowing-giant-hands-down-the-stone",
+   "why": "gold is the peacock (temple jewellery, the metal itself): its neck bows from the top of the frame to the ground = gold fell; what it hands down is the jewel, the jeweller's rise, the only lit thing in the frame. The tail's settings are empty: the metal lost its shine, the value moved to the hand that makes things."},
+  {"id": "B", "name": "The jeweller's balance tips the wrong way", "chosen": false, "lead": "dry-brush-night", "ground": "velvet display tray",
+   "display": "Fraunces", "focal": "a goldsmith's balance: a matte gold bar on one pan, a lit sapphire on the other, the gem pan sitting heavier",
+   "newMove": "balance-weighs-craft-over-metal",
+   "why": "literal and clear, but a balance is a specialist object and it reads as 'value', not as a fall and a rise in time."},
+  {"id": "C", "name": "Melting bangle, rising flame", "chosen": false, "lead": "dry-brush-night", "ground": "dark forge",
+   "display": "Zodiak", "focal": "a gold bangle sagging as it melts while a sapphire flame climbs out of the crucible",
+   "newMove": "melting-bangle-flame",
+   "why": "melting reads as destruction; the story is that falling gold helps the jeweller, not that the jewellery is ruined."}
+ ],
+ "chosen": "A",
+ "moves": ["bowing-giant-hands-down-the-stone", "dry-brush-night-ground", "empty-stone-settings-in-the-tail", "granulation-beads-on-brass",
+           "sapphire-bounce-on-the-metal", "rising-brush-trail-to-the-stone", "tiny-figures-for-scale", "two-ink-figures-gold-vs-gem"],
+ "newMove": "bowing-giant-hands-down-the-stone",
+ "palette": "colour tokens come from color.json (the colorist)",
+ "fonts": {"display": "DM Serif Display 400", "body": "Inter (none on the cover)"},
+ "layers": [
+  {"recipe": "dry-brush-night", "out": "ground.png", "grain_out": "grain.png", "grain_alpha": 26, "seed": 1129,
+   "hill": [[-20, 1078], [180, 1046], [392, 1030], [560, 1040], [760, 1068], [1100, 1110]],
+   "pool": [420, 1040, 190, 70, 0.30],
+   "streaks": [[-40, 330, 520, 90, 70, 0.55], [-20, 470, 360, 300, 40, 0.4], [600, 1180, 1120, 980, 60, 0.35]],
+   "pal": {"sky_top": "#0A1A14", "sky_bot": "#12291F", "streak": "#183526", "hill_hi": "#183526", "hill": "#183526", "hill_lo": "#12291F", "pool": "#2C47C8"}}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "Gold is down about 30% from its January 2026 peak", "cite": "F1 in studio/carousels/evening-2026-11-29/notes.md: Mint (MCX ₹1,25,350 on 27 Nov vs ₹1,80,779 record on 29 Jan) + ET/Bloomberg 28 Nov ('gold collapsed 30% since its January peak')"},
+  {"text": "Kalyan Jewellers up 86% in six months (₹354.8 on 27 May → ₹659.5 on 27 Nov 2026)", "cite": "F2: Yahoo Finance KALYANKJIL.NS closes 354.75 → 659.5 (+85.9%, re-fetched 29 Nov) + Mint (86%)"}
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "coverTest": {
+  "claim": "Gold fell 30%. Kalyan rose 86%.",
+  "tension": "fell",
+  "focal": "a giant brass peacock bowing its neck down to drop one glowing blue gem into a tiny person's raised hand",
+  "oneThing": "gold fell about 30% and the jeweller's stock rose 86% anyway",
+  "gap": "How does a gold seller gain while gold falls, and what could turn it?",
+  "typePx": 123,
+  "contrast": 11.6,
+  "score": 5,
+  "style": "storybook dry-brush night poster: tarnished brass creature, one sapphire light, catalogue serif",
+  "route": "code-rebuild",
+  "build": "code",
+  "face": "code",
+  "routeWhy": "the bookmark is a 498 px painting; its pixels can't ship (§7f), its vocabulary carries the story: a giant pale creature leaning from the top-right down to a tiny figure on a curved green hill, a star of light between them, dry-brush texture on a dark sky. Rebuilt in code at full size with the story's creature (a temple-jewellery peacock = gold) and object (a sapphire).",
+  "lineage": "note: bent — the editor saw the peacock as the positive news touching the portfolio; here the peacock is gold itself, and its bow IS the good news: gold bending down (fell 30%) hands the jeweller the jewel (rose 86%). Carried over: the giant creature from the top-right bending its long neck down to a tiny figure on a dark-green curved hill, the star-like light between them with a brushed trail, long storybook legs, the dry-brush night texture. Added: temple-jewellery brass with granulation beads and tarnish, a tail of empty stone settings, the sapphire as the one lit hue, the trail rising (not falling), the claim in a jeweller's serif.",
+  "story": {
+   "news": "Gold is down about 30% from its January record, yet Kalyan Jewellers' stock is up 86% in six months",
+   "shows": "a giant tarnished-brass temple-jewellery peacock bowing its neck from the top of the frame to the ground to drop one lit sapphire into a tiny jeweller's raised hand on a velvet hill",
+   "mode": "metaphor",
+   "why": "the peacock is gold (the metal Kalyan sells, in its own temple-jewellery form): its bow is the 30% fall; the sapphire it hands down is the jeweller's rise, the only lit thing in the frame; its empty tail settings say the metal lost its shine while the hand that makes things gained"
+  },
+  "inspiration": [
+   {"ref": "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg",
+    "took": "giant creature bowing from the top-right to a tiny figure on a curved green hill, a star of light between them with a brushed trail, dry-brush night texture",
+    "ours": "route code-rebuild: all drawn in code at full size; the creature becomes a brass temple-jewellery peacock (gold), the star a cut sapphire (Kalyan's rise), the trail rises; no pixels of the bookmark"}
+  ]
+ }
+}
