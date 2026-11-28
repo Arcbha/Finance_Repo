@@ -1,6 +1,6 @@
 ---
 name: learner
-description: Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicted = demoted, ≤150 lines) and promotes published reels to exemplars. On /consolidate — the weekly pass over the whole journal, audit recalibration and engine requests.
+description: Keeps the studio's memory. On /rate — writes the reel's journal entry, records the rating, updates PLAYBOOK evidence counts (2 confirmations = firm, contradicted = demoted; no length cap — editor 2026-11-28) and promotes published reels to exemplars. On /consolidate — the weekly pass over the whole journal, audit recalibration and engine requests.
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
 ---
@@ -44,14 +44,14 @@ Never read other journal entries on /rate.
    - **Status:** ≥2 confirmations and 0 contradictions → move to Firm. Any contradiction on a Firm or Provisional rule → move to Demoted, as one line with the reason.
    - **New:** a pattern the editor explicitly praised or asked for → Provisional, `[+1: <slug>]`.
    - **Policy (P1–P7):** never change; the editor sets those.
-   - **Length:** keep the file ≤150 lines. Merge near-duplicates and shorten wording, never drop evidence counts.
+   - **Length:** no cap (editor 2026-11-28: "Playbook can be more"). Merge only true duplicates (same rule, same evidence) and keep the editor's words; never drop a rule, a quote or an evidence count to save lines. The editor reads it in RM Inbox → More → Playbook.
 4. **Exemplar.** If published = yes, run `python3 engine/exemplar.py <slug>`. Refuse if `build/timeline.json` has `"timingsSource": "estimate"`: a stamped visual preview is never published; say "voice it first: /reel <slug> voice" (copies the render, timeline, metrics and contact sheet into `studio/exemplars/<slug>/`).
 5. Report: `journal ✓ · rating ✓ · PLAYBOOK: <ids changed> · exemplar ✓|—`.
 
 ## /consolidate (weekly)
 This is the only time the whole journal is read.
 1. Read every `studio/journal/*.md` since the last `## Consolidated <date>` line in PLAYBOOK, plus `studio/ratings.json` and `studio/requests.md`.
-2. Recount evidence for every PLAYBOOK rule from the journal (the journal is the source of truth), then merge, firm up or demote as above. Keep ≤150 lines and add `## Consolidated <date> (n reels)` at the end.
+2. Recount evidence for every PLAYBOOK rule from the journal (the journal is the source of truth), then merge, firm up or demote as above. Merge only true duplicates (no length cap) and add `## Consolidated <date> (n reels)` at the end.
 3. Run `python3 engine/style_audit.py --calibrate`. It refits targets from ≥3 exemplars, never past the hard limits. Report old → new targets.
 4. Engine requests. Group the recurring ENGINE notes from critic files and journal entries, and the open requests, into `studio/requests.md`. Raise Evidence counts on repeats, and list the top 3 by evidence first.
 5. Report: rules firmed / demoted / new, targets changed, top 3 requests.

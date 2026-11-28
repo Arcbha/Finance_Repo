@@ -61,7 +61,7 @@ fed $11.6 · alphabet ≈ $49 (4 versions) · us-stocks ≈ $40 (2 versions + fi
 
 ## Open items
 - **broll-artist trained** (2026-11-24, first learn pass: 3 trailer refs + nvidia v8 → studio/BROLL.md 16 rules, 41 reference metaphors measured). Next: `pick` + `fetch` on the next cinematic reel; `learn` again after every rated trailer.
-- PLAYBOOK is 162 lines (cap 150) — next `/consolidate` merges lines (rules_check shows it as ◦).
+- PLAYBOOK has no line cap (editor 2026-11-28: "Playbook can be more"); the editor reads it in full in RM Inbox → More → Playbook.
 - **Rules check** (2026-11-28, E-061): `engine/rules_check.py` runs at SessionStart and in /handoff; a ✗ means two files disagree — fix first. NSE 2027 holidays go into `market-holidays.json` in December (it warns from 1 Dec).
 - Trailer tools live in the exemplar folder (`studio/reels/nvidia-comeback-trailer/tools/`); promote them to `engine/` when a second trailer needs them.
 - Old reels fail the new gates (craft floor, T36) — expected; fix each when it is next rebuilt, not now.

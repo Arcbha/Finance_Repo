@@ -1,7 +1,11 @@
 {
-  "about": "NSE trading holidays (YYYY-MM-DD). Recurring market-day posts skip these. 2026-12-25 Christmas from NSE's 2026 circular (audit 2026-11-27). Add next year's list from NSE's circular each December \u2014 schedule.py missed warns when the year has none.",
+  "about": "NSE trading holidays (YYYY-MM-DD), equity segment. Recurring market-day posts skip these (engine/schedule.py reads every year list). `names` labels them for RM Inbox → Pre & Post → Market calendar. 2026-12-25 Christmas from NSE's 2026 circular (audit 2026-11-27). NSE publishes next year's list in mid-December: add it as \"<year>\": [dates] + names, from NSE's circular (or two outlets that quote it) — engine/schedule.py missed and engine/rules_check.py warn from 1 December when it is missing.",
   "2026": [
     "2026-11-24",
     "2026-12-25"
-  ]
+  ],
+  "names": {
+    "2026-11-24": "Guru Nanak Jayanti",
+    "2026-12-25": "Christmas"
+  }
 }

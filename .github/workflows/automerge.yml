@@ -1,4 +1,4 @@
-# Unattended runs (RM scheduler, RM auto-resume) have no GitHub tools, so they can't open a PR. When such a run calls
+# Unattended runs (the RM kick clock session, build-now) have no GitHub PR tools, so they can't open a PR. When such a run calls
 # `python3 engine/jobs.py merge <id>`, its job file gets "merge_requested" and this Action merges the claude/ branch into
 # main — the editor's standing instruction (2026-10-19): merge claude/ branches into main without waiting. RM Inbox
 # previews and the codespace read main. A merge conflict is left alone and reported in the run summary.

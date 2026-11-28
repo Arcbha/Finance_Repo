@@ -23,5 +23,14 @@
     "session_id": "session_016sHFEGeT4bpcXW2wc2fskS",
     "title": "RM clock (scheduled post kicks — keep, don't archive)",
     "why": "a scheduled task that starts a FRESH session gets no Finance_Repo checkout and no git credentials (tested 2026-11-27: clone refused), so every kick fires into this one session, which has the repo attached and pushes claude/ branches"
-  }
+  },
+  "one_off": [
+    {
+      "trigger_id": "trig_015PdHjmm3QZKCNNYqJ6VR5q",
+      "name": "NSE 2027 holidays → market calendar",
+      "at": "2026-12-16 10:47 IST",
+      "into": "the RM clock session",
+      "why": "NSE publishes next year's holidays in mid-December (editor 2026-11-28: \"add NSE calendar\"); re-schedules itself a week later if the list isn't out"
+    }
+  ]
 }

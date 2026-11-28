@@ -180,7 +180,7 @@ def main():
     L += ["", "### House rules"] + rules(CAROUSEL_HOUSE, [x for x in studio if re.search(CAROUSEL_RX, x, re.I)])
     L += ["", f"### Audit gates — carousel ({len(cg)})", "Every carousel render runs these; one ✗ = not ready."] + table(cg)
     L += ["", f"### Audit gates — poster and cover ({len(pg)})"] + table(pg)
-    L += ["", f"### Taste & quality (PLAYBOOK, {len(pb)})", "Learned from the editor's ratings; they apply to every post."] + [f"- {x}" for x in pb]
+    L += ["", f"### Taste & quality (PLAYBOOK, {len(pb)})", "Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook."] + [f"- {x}" for x in pb]
     L += ["", "## Reels",
           "Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on estimated timings → `/reel <slug> voice`) and the "
           "**Remotion** reel (9:16, script → VO → storyboard → build → SFX → mix → render → audit). Ready = audit PASS + critic + pacer + transitioner PASS.",

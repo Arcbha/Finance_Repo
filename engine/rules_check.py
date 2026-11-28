@@ -173,7 +173,9 @@ tmo = max([h.get("timeout", 0) for h in hook if "jobs.py brief" in h.get("comman
 fetch_s = int(re.search(r'RM_JOB_FETCH_S", "(\d+)"', read("engine/jobs.py")).group(1)) if 'RM_JOB_FETCH_S' in read("engine/jobs.py") else 999
 check("SessionStart hook has time for jobs.py brief", tmo >= fetch_s + 20, f"hook timeout {tmo} s · fetch time-box {fetch_s} s")
 pl = len(read("studio/PLAYBOOK.md").splitlines())
-warn("PLAYBOOK ≤ 150 lines", pl <= 150, f"{pl} lines — the next /consolidate merges lines (learner)")
+check("PLAYBOOK has no line cap in the rules", not [l for f in ("studio/PLAYBOOK.md", ".claude/agents/learner.md", ".claude/commands/consolidate.md") for l in read(f).splitlines()
+          if re.search(r"≤ ?150 lines|keep (?:the file |this )?≤ ?150|must be ≤ ?150", l) and "POSTERS" not in l],
+      f"{pl} lines, no cap (editor 2026-11-28: \"Playbook can be more\")")
 sl = len(read("studio/STATE.md").splitlines())
 check("STATE ≤ 80 lines", sl <= 80, f"{sl} lines")
 
