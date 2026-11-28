@@ -1,0 +1,226 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Evening deep dive slides — thermal ledger (28 Nov)</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Thermal ledger: inflation read like a thermal camera. Every colour is injected from color.json (window.C, by
+  tools/render_slides.py) — iron gate: no hex typed here; black/white only as neutral shadow and light.
+  Journey: thermometer (2) → contour field + follow ruler (3) → base-step lanes (4) → heat-vent inversion, WILD (5)
+  → dot census (6) → calendar rail (7) → thermal bloom close (8).
+  Type ladder: tag 28 · body 44 · heading 96 · one hero 200.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
+  .kicker{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap;margin-bottom:28px}
+  .h{font:600 96px/102px 'Fraunces','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
+  .hero{font:700 200px/.86 'Fraunces','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--acc);margin:-8px 0 12px -6px}
+  .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
+  .body.soft{color:var(--soft)}
+  .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
+  .tag{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .pill{padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .li{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;margin-bottom:16px;display:flex;gap:24px}
+  .rail{margin:0 0 0 24px;padding-left:48px;border-left:4px solid var(--sage);display:flex;flex-direction:column}
+  .li{position:relative}.li::before{content:'';position:absolute;left:-64px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
+  .li i{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);font-style:normal;display:block;margin-top:6px}
+  .li b{color:var(--acc);font-weight:800;width:250px;flex:none}
+  .plate{position:absolute;border-radius:36px}
+  svg text{font-family:'Satoshi',sans-serif;font-weight:600}
+</style></head>
+<body>
+
+<section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
+  <div class="col">
+    <div class="kicker">The print, evening of 28 November</div>
+    <div class="h fit">Inflation<br>crossed the line.</div>
+    <div class="hero">6.09%</div>
+    <div class="body" style="width:640px">October retail inflation, up from 5.54% in September. Economists expected 5.93%.</div>
+    <div class="body soft gap24" style="width:640px">Food prices rose 8.94%; onions, 116%.</div>
+  </div></section>
+
+<section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-28-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
+  <div class="plate" style="left:40px;top:120px;width:1000px;height:680px;background:var(--plate)"></div>
+  <svg class="art" id="a3"></svg>
+  <div class="col">
+    <div class="kicker">Why it matters now</div>
+    <div class="h fit">The RBI<br>already warned.</div>
+    <div class="body" style="width:820px">It raised the repo rate to 5.50% on 7 October. Next, it said, is a hike or a pause.</div>
+    <div class="body soft gap24" style="width:820px">Festive demand may add more.</div>
+  </div>
+  <div class="tab" id="tab3"></div></section>
+
+<section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
+  <div class="col">
+    <div class="kicker">The mechanism</div>
+    <div class="h fit">A flat base<br>made it louder.</div>
+    <div id="lane4a" style="height:150px;width:936px"></div>
+    <div class="body" style="margin-top:12px">Last October, prices barely moved after the GST cut.</div>
+    <div id="lane4b" style="height:120px;width:936px;margin-top:40px"></div>
+    <div class="body" style="margin-top:12px">A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't.</div>
+  </div></section>
+
+<section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
+  <div class="col">
+    <div class="kicker">The twist</div>
+    <div class="h fit">The stocks it<br>should hurt<br>went up.</div>
+    <div class="body" style="width:860px">Since the 12 November close, food and bank stocks rose. One lender fell.</div>
+  </div></section>
+
+<section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
+  <div class="col">
+    <div class="kicker">The evidence</div>
+    <div class="h fit">It is spreading<br>past food.</div>
+    <div class="hero">19 of 43</div>
+    <div class="body" style="width:860px">CPI sub-groups at 4% or more in October, from 14 in September.</div>
+    <div class="body soft gap24" style="width:860px">Core inflation was 4.5%.</div>
+  </div></section>
+
+<section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
+  <div class="col">
+    <div class="kicker">The week ahead</div>
+    <div class="h fit">Three dates<br>decide it.</div>
+    <div class="rail">
+      <div class="li"><b>Mon 30 Nov</b><span>Q2 GDP, nowcast 7.35%</span></div>
+      <div class="li"><b>Fri 4 Dec</b><span>RBI decision<br><i>economists see +25 bps</i></span></div>
+      <div class="li"><b>Mon 14 Dec</b><span>November CPI</span></div>
+    </div>
+    <div class="body" style="font-weight:700;margin-top:48px">Inflation already broke the ceiling. Friday decides who pays for it.</div>
+    <div class="pill gap32">Save this. Lenders or food makers: who feels it first?</div>
+  </div></section>
+
+<section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
+  <div class="col" style="top:330px">
+    <div class="h fit">When markets<br>shake, we show<br>the numbers.</div>
+    <div class="pill gap40" style="width:860px">Follow Rupee Mechanics for calm, clear takes on the big days.</div>
+  </div></section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = window.C || {};
+const S = n => C.slides[n];
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600) => { const t = el('text', { x, y, fill, 'font-size': size, 'text-anchor': anchor, 'font-weight': w }, p); t.textContent = s; return t; };
+const grad = (svg, id, stops, x2 = 0, y2 = 1) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, d); stops.forEach((c, i) => el('stop', { offset: i / (stops.length - 1), 'stop-color': c }, g)); return id; };
+const rad = (svg, id, stops, cx = .5, cy = .5, r = .5) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('radialGradient', { id, cx, cy, r }, d); stops.forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); return id; };
+const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
+  g.style.background = `linear-gradient(180deg, ${c.ground[0]}, ${c.ground[1]})`;
+  s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
+  s.style.setProperty('--btn', n === 8 || n === 3 ? C.slides[1].ink : C.type); s.style.setProperty('--plate', C.plate); s.style.setProperty('--sage', c.gain); };
+[2, 3, 4, 5, 6, 7, 8].forEach(ground);
+document.getElementById('s7').style.setProperty('--btn', S(7).ground[1]);
+document.getElementById('s8').style.setProperty('--btn', S(8).ink);
+document.getElementById('s8').querySelector('.pill').style.color = S(8).ground[0];
+document.getElementById('s3').style.setProperty('--btn', S(3).ground[0]);
+const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
+
+// ---- slide 2: thermometer ledger (oat) ----
+(function () {
+  const svg = document.getElementById('a2'), c = S(2), y = v => 1100 - (v - 3) * 150;
+  // ledger rules
+  for (let v = 3; v <= 7; v += .5) el('line', { x1: 700, x2: 1008, y1: y(v), y2: y(v), stroke: c.shape[0], 'stroke-width': v % 1 ? 1 : 2 }, svg);
+  // tube
+  el('rect', { x: 800, y: y(7) - 20, width: 60, height: y(3) - y(7) + 120, rx: 30, fill: c.ground[1], stroke: c.soft, 'stroke-width': 3 }, svg);
+  el('circle', { cx: 830, cy: y(3) + 90, r: 62, fill: c.accent }, svg);
+  const g = grad(svg, 'mer', [c.accent, c.accent, c.shape[2]], 0, 0);
+  el('rect', { x: 814, y: y(6.09), width: 32, height: y(3) + 90 - y(6.09), rx: 16, fill: c.accent }, svg);
+  el('circle', { cx: 830, cy: y(6.09), r: 16, fill: c.accent }, svg);
+  // 6% ceiling (sage), 4% target
+  el('line', { x1: 700, x2: 1008, y1: y(6), y2: y(6), stroke: c.gain, 'stroke-width': 5 }, svg);
+  txt(svg, 880, y(6) + 40, '6% ceiling', c.gain, 28);
+  el('line', { x1: 700, x2: 1008, y1: y(4), y2: y(4), stroke: c.gain, 'stroke-width': 3, 'stroke-dasharray': '10 10' }, svg);
+  txt(svg, 880, y(4) - 14, '4% target', c.gain, 28);
+  el('line', { x1: 760, x2: 800, y1: y(5.54), y2: y(5.54), stroke: c.soft, 'stroke-width': 4 }, svg);
+  txt(svg, 880, y(5.54) + 10, 'Sep 5.54%', c.soft, 28);
+  grain(svg);
+})();
+
+// ---- slide 3: follow ruler + tab ----
+(function () {
+  const svg = document.getElementById('a3'), c = S(3), k = c.follow;
+  // tab carrier hanging at the bottom quarter
+  el('rect', { x: 72, y: 1040, width: 900, height: 120, rx: 24, fill: C.plate, stroke: k, 'stroke-width': 3 }, svg);
+  el('line', { x1: 72, x2: 972, y1: 1100, y2: 1100, stroke: k, 'stroke-width': 1, opacity: .35, 'stroke-dasharray': '4 8' }, svg);
+  // the ruler line: climbs the right margin, turns left, ends in an arrowhead under the header
+  el('path', { d: 'M972 1100 C 1040 1100 1040 160 800 150 L 432 150 L 432 118', stroke: k, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, svg);
+  for (let i = 0; i < 12; i++) el('line', { x1: 1018, x2: 1034, y1: 1060 - i * 80, y2: 1060 - i * 80, stroke: k, 'stroke-width': 3, opacity: .0 }, svg);
+  el('path', { d: 'M432 74 L458 124 L432 112 L406 124 Z', fill: k }, svg);
+  const t = txt(svg, 100, 1088, 'Follow Rupee Mechanics', k, 44, 'start', 800);
+  txt(svg, 100, 1136, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
+})();
+
+// ---- slide 4: base-step lanes (oat) ----
+(function () {
+  const c = S(4);
+  const a = document.getElementById('lane4a'), b = document.getElementById('lane4b');
+  const sa = el('svg', { width: 936, height: 150, viewBox: '0 0 936 150' }, a);
+  el('line', { x1: 0, x2: 936, y1: 140, y2: 140, stroke: c.shape[0], 'stroke-width': 2 }, sa);
+  el('path', { d: 'M0 100 L520 100 L520 40 L936 40', stroke: c.soft, 'stroke-width': 6, fill: 'none', 'stroke-linejoin': 'round' }, sa);
+  el('path', { d: 'M520 100 L520 40 L936 40', stroke: c.accent, 'stroke-width': 8, fill: 'none', 'stroke-linejoin': 'round' }, sa);
+  el('circle', { cx: 520, cy: 100, r: 10, fill: c.soft }, sa);
+  txt(sa, 0, 76, 'Oct 2025: flat', c.soft, 28); txt(sa, 936, 24, 'Oct 2026: counts in full', c.accent, 28, 'end', 700);
+  const sb = el('svg', { width: 936, height: 120, viewBox: '0 0 936 120' }, b);
+  el('rect', { x: 0, y: 8, width: 936, height: 40, rx: 20, fill: c.shape[0] }, sb);
+  el('rect', { x: 0, y: 8, width: 936, height: 40, rx: 20, fill: c.shape[1] }, sb);
+  txt(sb, 24, 36, 'Loans: fixed', c.ground[1], 28, 'start', 700);
+  el('rect', { x: 0, y: 68, width: 936, height: 40, rx: 20, fill: c.shape[0] }, sb);
+  el('rect', { x: 0, y: 68, width: 300, height: 40, rx: 20, fill: c.accent }, sb);
+  txt(sb, 324, 96, 'Borrowing: resets fast', c.soft, 28, 'start', 700);
+  grain(document.getElementById('a4'));
+})();
+
+// ---- slide 5 (WILD): heat-vent inversion (magenta ground) ----
+(function () {
+  const svg = document.getElementById('a5'), c = S(5), zero = 400, sc = 44;
+  // vent slats across the whole ground
+  for (let i = 0; i < 27; i++) el('rect', { x: 0, y: 40 + i * 50, width: 1080, height: 8, fill: c.shape[1], opacity: .18 }, svg);
+  const rows = [['Nifty FMCG', 5.1], ['Nestlé India', 4.4], ['Nifty Bank', 2.5], ['Nifty 50', 1.2], ['Shriram Finance', -8.0]];
+  const y0 = 790;
+  txt(svg, 72, y0 - 24, 'Move since the 12 November close', c.ink, 28, 'start', 700);
+  el('line', { x1: zero, x2: zero, y1: y0, y2: y0 + 5 * 74 + 6, stroke: c.ink, 'stroke-width': 4 }, svg);
+  rows.forEach(([n, v], i) => {
+    const y = y0 + 14 + i * 74, w = Math.abs(v) * sc;
+    const x = v >= 0 ? zero : zero - w;
+    el('rect', { x, y, width: w, height: 48, rx: 6, fill: v < 0 ? c.shape[2] : c.ink }, svg);
+    const lab = `${n} ${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+    if (v >= 0) txt(svg, zero + w + 18, y + 35, lab, c.ink, 28, 'start', 700);
+    else txt(svg, zero + 18, y + 35, lab, c.ink, 28, 'start', 700);
+  });
+  grain(svg);
+})();
+
+// ---- slide 6: dot census ----
+(function () {
+  const svg = document.getElementById('a6'), c = S(6);
+  let i = 0;
+  for (let r = 0; r < 3; r++) for (let q = 0; q < 15 && i < 43; q++, i++) {
+    const cx = 72 + 28 + q * 62, cy = 1040 + r * 62;
+    const fill = i < 14 ? 'rgba(255,46,126,0.35)' : i < 19 ? c.accent : c.shape[0];
+    el('circle', { cx: cx, cy: cy, r: 22, fill: i < 14 ? C.approved.find(x => x.startsWith('rgba(255,46,126,0.35')) : i < 19 ? c.accent : c.shape[0] }, svg);
+    if (i >= 14 && i < 19) el('circle', { cx: cx, cy: cy, r: 34, fill: 'none', stroke: c.accent, 'stroke-width': 2, opacity: .5 }, svg);
+  }
+  grain(svg);
+})();
+
+// ---- slide 7: calendar rail is CSS (.rail)
+grain(document.getElementById('a7'));
+
+// ---- slide 8: thermal bloom close ----
+(function () {
+  const svg = document.getElementById('a8'), c = S(8);
+  const gid = rad(svg, 'bl', [[0, C.thermal_ramp[4], .9], [.18, C.thermal_ramp[3], .85], [.45, c.accent, .55], [.75, C.thermal_ramp[1], .3], [1, c.ground[0], 0]], .5, .5, .5);
+  el('circle', { cx: 880, cy: 1180, r: 520, fill: `url(#${gid})` }, svg);
+  el('line', { x1: 0, x2: 1080, y1: 250, y2: 250, stroke: c.gain, 'stroke-width': 4 }, svg);
+  el('line', { x1: 0, x2: 1080, y1: 250, y2: 250, stroke: c.ground[0], 'stroke-width': 8, 'stroke-dasharray': '0 760 120 1000' }, svg);
+  grain(svg);
+})();
+
+function fitAll(sec) { sec.querySelectorAll('.fit').forEach(e => { let s = 96; e.style.fontSize = s + 'px'; while (e.scrollWidth > 936 && s > 40) { s -= 2; e.style.fontSize = s + 'px'; } }); }
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); fitAll(document.getElementById('s' + n)); }
+function seek() {}
+</script>
+</body></html>

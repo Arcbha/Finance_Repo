@@ -1,0 +1,51 @@
+{
+ "title": "Slide 3 art: the pressure is still building",
+ "story": "evening-2026-11-28",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "evening-2026-11-28",
+ "slide": 3,
+ "slot": "signature-follow",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["studio/posters/evening-2026-11-28-cover/poster.jpg"],
+ "concepts": [
+  {"id": "A", "name": "A pressure cooker on the gas, seen through a thermal camera", "chosen": true, "lead": "thermal-cooker",
+   "ground": "the cover's aubergine thermal ground, cold and open in the lower left for the slide's text",
+   "display": "none (no baked text; the carousel sets slide 3's story text and the follow footer)",
+   "focal": "a kitchen pressure cooker on a lit ring, its whistle weight the hottest point, steam curling up and away toward the top-left",
+   "newMove": "thermal-camera-posterised-object (an everyday object drawn only as a stepped heat field: no outlines, the shape comes from temperature)",
+   "why": "Slide 3 says the Finance Ministry expects festivals and weddings to push prices higher and the RBI has said only 'hike or pause' is ahead: pressure still building in every Indian kitchen, the whistle about to go on Friday. Same thermal lens as the cover, a different look (a heat image, not an outlined cartoon); the steam's curl runs up-left toward Instagram's Follow."},
+  {"id": "B", "name": "Wedding marigold garland glowing hot", "chosen": false, "lead": "thermal-cooker", "ground": "same",
+   "display": "none", "focal": "a marigold garland in thermal bands", "newMove": "thermal-garland",
+   "why": "Festive demand only; misses the RBI half of the slide."},
+  {"id": "C", "name": "The cover's suit character peeking at a calendar", "chosen": false, "lead": "isotherm-bloom", "ground": "same",
+   "display": "none", "focal": "the character and a 4 Dec page", "newMove": "calendar-peek",
+   "why": "Repeats the cover's look on slide 3; the brief asks for a different look."}
+ ],
+ "chosen": "A",
+ "moves": ["thermal-camera-posterised-object", "steam-curl-as-follow-pointer", "thermal-hud-corner-brackets", "open-lower-left-text-field"],
+ "newMove": "thermal-camera-posterised-object",
+ "palette": "colour tokens come from color.json (the colorist; same palette as the cover and the carousel)",
+ "fonts": {"display": "none", "body": "none (no baked text)"},
+ "layers": [
+  {"recipe": "thermal-cooker", "out": "heat.png", "seed": 2811, "grain": 5,
+   "center": [790, 440], "width": 300, "body_h": 200,
+   "plume": [[790, 330], [770, 262], [705, 222], [612, 200], [500, 166], [380, 116], [250, 70]],
+   "levels": [0.16, 0.3, 0.46, 0.62, 0.78, 0.9],
+   "contour_step": 0.05,
+   "pal": {"ground_top": "#1C0E22", "ground_bot": "#120A16", "contour": "#2E1636",
+           "bands": ["#3A0F3A", "#7A1450", "#B0124F", "#FF2E7E", "#FF8DB5", "#FFE1EC"]}}
+ ],
+ "html": "poster.html",
+ "facts": [
+  {"text": "(art only, no figures) Finance Ministry review 28 Nov: festive demand and weddings may push prices up; RBI: 'a rate hike or a pause'", "cite": "F16 (article.md + ET headline) and F12 (RBI press release) in studio/carousels/evening-2026-11-28/notes.md"}
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "art": "a pressure cooker on a lit gas ring seen through a thermal camera: stepped false-colour heat, the whistle weight the hottest point, steam curling up-left toward Instagram's Follow; the lower-left 60% stays cold and open for the slide's text",
+ "look": "thermal-camera kitchen",
+ "textOn": "open-space",
+ "followArrow": "up-left"
+}

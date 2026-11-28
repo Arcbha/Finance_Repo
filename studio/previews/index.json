@@ -362,6 +362,40 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-11-28-s3",
+   "kind": "poster",
+   "title": "Slide 3 art: the pressure is still building",
+   "theme": "poster",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/evening-2026-11-28-s3.jpg",
+     "full": "studio/posters/evening-2026-11-28-s3/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-28T14:50:13Z",
+   "created": "2026-11-28T14:50:13Z"
+  },
+  {
+   "slug": "evening-2026-11-28-cover",
+   "kind": "poster",
+   "title": "Inflation just broke the RBI’s 6% ceiling",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/evening-2026-11-28-cover.jpg",
+     "full": "studio/posters/evening-2026-11-28-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-28T14:48:51Z",
+   "created": "2026-11-28T14:46:57Z"
+  },
+  {
    "slug": "evening-2026-11-27",
    "kind": "carousel",
    "title": "India's banking cash just ran dry",

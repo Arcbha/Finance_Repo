@@ -1,0 +1,129 @@
+{
+ "texts": [
+  {
+   "role": "figure",
+   "text": "6 . 0 9 %",
+   "px": 100,
+   "l": 96,
+   "r": 566,
+   "t": 700,
+   "b": 900,
+   "cite": "F1: MoSPI CPI Oct 2026 via policyedge.in + Reuters/kfgo.com 12 Nov 2026 (notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "6%",
+   "px": 28,
+   "l": 806,
+   "r": 864,
+   "t": 704,
+   "b": 740,
+   "cite": "F3: RBI tolerance band 2–6% (ThePrint + policyedge.in)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "5%",
+   "px": 28,
+   "l": 782,
+   "r": 852,
+   "t": 808,
+   "b": 836,
+   "cite": "scale print (F3)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "4%",
+   "px": 28,
+   "l": 782,
+   "r": 852,
+   "t": 910,
+   "b": 938,
+   "cite": "scale print (F3)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "3%",
+   "px": 28,
+   "l": 782,
+   "r": 852,
+   "t": 1013,
+   "b": 1041,
+   "cite": "scale print (F3)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Inflation just broke the RBI’s 6% ceiling",
+   "px": 120,
+   "l": 72,
+   "r": 862,
+   "t": 114.5,
+   "b": 594.5,
+   "cite": "F1 6.09% Oct CPI (MoSPI via policyedge.in + Reuters/kfgo) · F2/F3 RBI 6% upper limit (ThePrint + policyedge.in)",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

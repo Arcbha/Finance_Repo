@@ -1,0 +1,36 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "October CPI 6.09%, through the RBI's 6% upper band",
+  "news": "macro / policy, week ahead of the 4 Dec RBI decision: sober, authoritative",
+  "brand": "none; no third-party mark sets a token",
+  "sector": "household prices as heat, read through a thermal lens",
+  "moment": "Sat 28 Nov evening deep dive cover",
+  "hook_word": "BREAKS: infra-magenta heat through a cold ruled line"
+ },
+ "theme": "thermal-ledger",
+ "carousel": "studio/carousels/evening-2026-11-28/color.json (same palette; this is slide 1)",
+ "accent": "#FF2E7E",
+ "counter": "#9CC59A",
+ "ground": ["#120A16", "#24102A", "#2E1636"],
+ "type": "#F4EEF0",
+ "type_soft": "#B9A9BC",
+ "glow": ["#3A0F3A", "#7A1450", "#FF2E7E", "#FF8DB5", "#FFE1EC"],
+ "ceiling": "#9CC59A",
+ "title": "#F4EEF0",
+ "kicker": "#FF2E7E",
+ "date_label": "#B9A9BC",
+ "plate": "rgba(18,10,22,0.62)",
+ "rules": "one thermal bloom (core #FFE1EC, rim #7A1450), 4-8% of the frame, rising through the sage ceiling hairline; title off-white, one hero number; no second saturated hue; true black point held in the aubergine ground",
+ "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=0.99,colorbalance=rs=0.02:bs=0.02:rh=-0.01:bh=0.02,vignette=PI/7,noise=alls=4:allf=t",
+ "approved": [
+  "#120A16", "#1C0E22", "#24102A", "#2E1636", "#3A0F3A", "#1A1220", "#4E4452",
+  "#7A1450", "#B0124F", "#E81F6E", "#FF2E7E", "#FF8DB5", "#FFE1EC",
+  "#9CC59A", "#C9D9C4", "#2F6B45",
+  "#EFEAE2", "#E6E0D6", "#F6F1EA", "#D9CFC6",
+  "#F4EEF0", "#B9A9BC", "#C9B8CC",
+  "rgba(18,10,22,0.62)", "rgba(244,238,240,0.18)", "rgba(244,238,240,0.55)", "rgba(26,18,32,0.12)",
+  "rgba(255,46,126,0.35)", "rgba(255,46,126,0.12)", "rgba(156,197,154,0.45)", "rgba(239,234,226,0.82)"
+ ],
+ "why": "Cover of the thermal-ledger carousel: near-black aubergine so the infra-magenta bloom pops in a feed (5.6:1 on base, the only saturated hue), sage ceiling line as the cold rule it breaks; type 17:1."
+}

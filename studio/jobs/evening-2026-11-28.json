@@ -29,9 +29,10 @@
  "status": "open",
  "stage": "facts",
  "next": "cover + slides",
- "updated": "2026-11-28T14:40:18Z",
+ "updated": "2026-11-28T14:50:15Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
- "progress": ""
+ "agent": "builder",
+ "progress": "slides 2,4-8 done; waiting s3+cover",
+ "heartbeat": "2026-11-28T14:50:15Z"
 }

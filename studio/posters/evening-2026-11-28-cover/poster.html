@@ -4,16 +4,205 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#120A16}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#120A16;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;white-space:nowrap;line-height:1}
+.title{left:72px;font-family:'Unbounded','Inter',Arial,sans-serif;font-size:120px;font-weight:800;width:max-content;color:#F4EEF0;
+       display:flex;flex-direction:column;text-shadow:0 2px 22px rgba(18,10,22,0.62)}
+.title span{display:block;line-height:1.0}
+.arch{position:absolute;left:96px;top:700px;width:470px;height:200px;font-family:'Unbounded','Inter',Arial,sans-serif;font-weight:900;font-size:100px;line-height:1}
+.arch span{position:absolute;display:block;line-height:1;transform-origin:50% 100%;white-space:pre}
+.arch.shadow span{color:#120A16;-webkit-text-stroke:22px #120A16;translate:5px 8px}
+.arch.fill span{color:#FF8DB5;-webkit-text-stroke:16px #7A1450;paint-order:stroke fill}
+.arch.inline span{color:transparent;-webkit-text-stroke:2.5px #FFE1EC;translate:-2px -3px;opacity:.85}
+.tick{position:absolute;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;text-align:right;width:70px}
+.tick.lo{color:#B9A9BC}
+.tick.hi{color:#9CC59A;background:#120A16;padding:4px 6px;border-radius:6px;width:auto}
 </style></head>
 <body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+  <img class="layer" src="build/ground.png" alt="">
+
+  <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+      <path id="arc" d="M86,889 A380,380 0 0 1 574,889"/>
+      <g id="glove">
+        <g fill="#F4EEF0" stroke="#120A16" stroke-width="6" stroke-linejoin="round">
+          <rect x="-9" y="-92" width="18" height="60" rx="9" transform="rotate(-34 0 -30)"/>
+          <rect x="-9" y="-100" width="18" height="66" rx="9" transform="rotate(-11 0 -30)"/>
+          <rect x="-9" y="-98" width="18" height="64" rx="9" transform="rotate(12 0 -30)"/>
+          <rect x="-9" y="-86" width="18" height="54" rx="9" transform="rotate(36 0 -30)"/>
+          <rect x="-9" y="-66" width="18" height="44" rx="9" transform="rotate(-78 0 -24)"/>
+          <ellipse cx="0" cy="-24" rx="30" ry="27"/>
+          <rect x="-26" y="-4" width="52" height="24" rx="9" fill="#C9D9C4"/>
+        </g>
+        <g fill="none" stroke="#B9A9BC" stroke-width="4" stroke-linecap="round">
+          <path d="M-10,-30 v14"/><path d="M2,-32 v16"/><path d="M14,-30 v14"/>
+        </g>
+      </g>
+    </defs>
+
+    <!-- ===== the RBI's 6% ceiling: the scale's 6 tick runs across the frame as a cold ruled line, broken at the tip ===== -->
+    <g stroke="#9CC59A" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M-10,720 H890 L900,714 L906,708"/>
+      <path d="M1090,720 H972 L962,713 L956,706"/>
+      <path d="M890,720 l-16,10 M878,720 l-22,-8 M972,720 l18,9 M984,720 l22,-6" stroke-width="2.5"/>
+    </g>
+    <g fill="#9CC59A">
+      <path d="M872,684 l12,-4 l-4,12 z"/><path d="M988,676 l10,6 l-11,5 z"/><path d="M850,658 l7,-7 l3,10 z"/>
+      <path d="M1005,648 l9,1 l-5,8 z"/>
+    </g>
+
+    <!-- ===== the thermometer (drawn with its 6 tick at 900,690, placed so the tick sits on the ceiling at 930,720) ===== -->
+    <g id="thermo" transform="translate(930 720) scale(0.93) translate(-900 -690)">
+      <!-- RBI band strip (2–6%) beside the tube -->
+      <rect x="958" y="690" width="10" height="390" rx="5" fill="rgba(156,197,154,0.45)"/>
+      <!-- ticks -->
+      <g stroke="#B9A9BC" stroke-width="4" stroke-linecap="round">
+        <line x1="826" y1="800" x2="846" y2="800"/><line x1="826" y1="910" x2="846" y2="910"/><line x1="826" y1="1020" x2="846" y2="1020"/>
+        <line x1="834" y1="745" x2="846" y2="745"/><line x1="834" y1="855" x2="846" y2="855"/><line x1="834" y1="965" x2="846" y2="965"/>
+      </g>
+      <!-- glass tube with a shattered top -->
+      <path d="M850,1060 V724 L858,712 L866,722 L874,704 L884,716 L896,698 L906,712 L918,700 L928,716 L940,706 L950,724 V1060 Z"
+            fill="rgba(244,238,240,0.18)" stroke="rgba(244,238,240,0.55)" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="860" y="740" width="9" height="300" rx="4.5" fill="rgba(244,238,240,0.55)"/>
+      <!-- glass shards in flight -->
+      <g fill="rgba(244,238,240,0.55)">
+        <path d="M842,662 l14,-18 l6,16 z"/><path d="M952,668 l18,-10 l-4,18 z"/><path d="M880,612 l10,-14 l6,12 z"/>
+        <path d="M938,598 l14,-4 l-6,12 z"/>
+      </g>
+      <!-- bulb -->
+      <circle cx="900" cy="1140" r="100" fill="rgba(244,238,240,0.18)" stroke="rgba(244,238,240,0.55)" stroke-width="6"/>
+      <circle cx="900" cy="1140" r="78" fill="#FF2E7E"/>
+      <!-- mercury column, tip just through the ceiling (6.09% on a 110 px-per-point scale: 10 px above the 6 line) -->
+      <rect x="876" y="704" width="48" height="400" fill="#FF2E7E"/>
+      <circle cx="900" cy="704" r="24" fill="#FF2E7E"/>
+      <rect x="884" y="712" width="10" height="380" rx="5" fill="#FF8DB5"/>
+      <ellipse cx="872" cy="1108" rx="20" ry="28" fill="#FF8DB5" transform="rotate(30 872 1108)"/>
+      <circle cx="864" cy="1098" r="6" fill="#FFE1EC"/>
+      <circle cx="892" cy="696" r="6" fill="#FFE1EC"/>
+      <!-- mercury droplets flung up through the break -->
+      <g fill="#FF2E7E">
+        <circle cx="872" cy="648" r="9"/><circle cx="928" cy="630" r="7"/><circle cx="902" cy="596" r="10"/><circle cx="950" cy="582" r="5"/>
+        <circle cx="858" cy="606" r="5"/>
+      </g>
+      <g fill="#FFE1EC"><circle cx="869" cy="645" r="3"/><circle cx="899" cy="592" r="3.4"/><circle cx="926" cy="628" r="2.4"/></g>
+    </g>
+
+    <!-- ===== the scared investor: a creature-suit cartoon drawn in code, leaping back, hands up ===== -->
+    <ellipse cx="320" cy="1240" rx="150" ry="16" fill="#120A16" fill-opacity=".7" filter="url(#soft)"/>
+    <g id="suit" transform="translate(330 1238) rotate(-7) scale(0.65)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- tail with spikes -->
+      <g fill="#E81F6E" stroke="#120A16" stroke-width="6">
+        <path d="M-128,-104 l-26,-28 l34,6 z"/><path d="M-170,-70 l-30,-22 l34,0 z"/><path d="M-208,-38 l-30,-14 l32,-6 z"/>
+      </g>
+      <path d="M-70,-160 C-130,-130 -190,-70 -250,-22 C-210,-12 -150,-30 -100,-70 C-82,-88 -68,-112 -58,-124 Z"
+            fill="#9CC59A" stroke="#120A16" stroke-width="7"/>
+      <!-- legs: back leg kicked back, front leg braced -->
+      <path d="M-40,-150 Q-60,-80 -82,-14" stroke="#120A16" stroke-width="66" fill="none"/>
+      <path d="M42,-150 Q50,-80 58,-14" stroke="#120A16" stroke-width="66" fill="none"/>
+      <path d="M-40,-150 Q-60,-80 -82,-14" stroke="#2F6B45" stroke-width="52" fill="none"/>
+      <path d="M42,-150 Q50,-80 58,-14" stroke="#9CC59A" stroke-width="52" fill="none"/>
+      <ellipse cx="-96" cy="-8" rx="46" ry="17" fill="#2F6B45" stroke="#120A16" stroke-width="6"/>
+      <ellipse cx="72" cy="-8" rx="46" ry="17" fill="#9CC59A" stroke="#120A16" stroke-width="6"/>
+      <!-- back spikes (hood ridge down the spine) -->
+      <g fill="#E81F6E" stroke="#120A16" stroke-width="6">
+        <path d="M-12,-438 L-4,-482 L28,-436 Z"/>
+        <path d="M-50,-430 L-66,-474 L-18,-440 Z"/>
+        <path d="M-82,-412 L-118,-440 L-60,-430 Z"/>
+        <path d="M-96,-378 L-140,-390 L-86,-408 Z"/>
+        <path d="M-98,-338 L-144,-342 L-96,-370 Z"/>
+        <path d="M-100,-294 L-146,-290 L-98,-326 Z"/>
+        <path d="M-104,-250 L-150,-238 L-101,-282 Z"/>
+        <path d="M-110,-202 L-154,-184 L-106,-236 Z"/>
+        <path d="M-112,-158 L-150,-134 L-112,-190 Z"/>
+      </g>
+      <!-- arms up (behind the body) -->
+      <path d="M-78,-258 Q-158,-330 -142,-470" stroke="#120A16" stroke-width="56" fill="none"/>
+      <path d="M84,-262 Q160,-350 124,-490" stroke="#120A16" stroke-width="56" fill="none"/>
+      <path d="M-78,-258 Q-158,-330 -142,-470" stroke="#2F6B45" stroke-width="42" fill="none"/>
+      <path d="M84,-262 Q160,-350 124,-490" stroke="#9CC59A" stroke-width="42" fill="none"/>
+      <!-- body + hood -->
+      <path d="M-88,-300 C-100,-400 -70,-442 0,-442 C70,-442 100,-400 92,-300 C110,-230 118,-170 100,-130 C80,-98 -80,-98 -100,-130 C-118,-170 -106,-230 -88,-300 Z"
+            fill="#9CC59A" stroke="#120A16" stroke-width="7"/>
+      <path d="M-88,-300 C-100,-400 -70,-442 0,-442 C-50,-430 -76,-390 -72,-300 C-84,-230 -84,-170 -70,-112 C-84,-116 -94,-122 -100,-130 C-118,-170 -106,-230 -88,-300 Z" fill="#2F6B45" fill-opacity=".55"/>
+      <ellipse cx="14" cy="-186" rx="58" ry="56" fill="#C9D9C4"/>
+      <g stroke="#2F6B45" stroke-width="4" fill="none"><path d="M-30,-196 q44,10 88,0"/><path d="M-26,-168 q40,10 80,0"/></g>
+      <!-- face window -->
+      <rect x="-52" y="-410" width="132" height="124" rx="38" fill="#2F6B45" stroke="#120A16" stroke-width="7"/>
+      <rect x="-42" y="-400" width="112" height="104" rx="30" fill="#FF8DB5" stroke="#120A16" stroke-width="5"/>
+      <ellipse cx="-24" cy="-330" rx="13" ry="8" fill="rgba(255,46,126,0.35)"/>
+      <ellipse cx="60" cy="-330" rx="11" ry="8" fill="rgba(255,46,126,0.35)"/>
+      <g fill="#E81F6E" stroke="none">
+        <circle cx="-30" cy="-340" r="2.6"/><circle cx="-20" cy="-334" r="2.6"/><circle cx="-32" cy="-328" r="2.6"/>
+        <circle cx="56" cy="-340" r="2.6"/><circle cx="66" cy="-334" r="2.6"/><circle cx="58" cy="-326" r="2.6"/>
+      </g>
+      <!-- wide eyes, looking up and right at the break -->
+      <ellipse cx="-6" cy="-366" rx="18" ry="24" fill="#F4EEF0" stroke="#120A16" stroke-width="5"/>
+      <ellipse cx="40" cy="-366" rx="18" ry="24" fill="#F4EEF0" stroke="#120A16" stroke-width="5"/>
+      <circle cx="2" cy="-374" r="6" fill="#120A16"/><circle cx="48" cy="-374" r="6" fill="#120A16"/>
+      <path d="M-24,-400 Q-8,-414 8,-404" fill="none" stroke="#120A16" stroke-width="5"/>
+      <path d="M24,-406 Q42,-418 60,-404" fill="none" stroke="#120A16" stroke-width="5"/>
+      <!-- open mouth, two teeth -->
+      <ellipse cx="18" cy="-318" rx="15" ry="16" fill="#3A0F3A" stroke="#120A16" stroke-width="5"/>
+      <rect x="8" y="-332" width="8" height="9" rx="2" fill="#F4EEF0"/><rect x="19" y="-332" width="8" height="9" rx="2" fill="#F4EEF0"/>
+      <!-- gloved hands, fingers splayed -->
+      <use href="#glove" transform="translate(-142 -462) rotate(-14)"/>
+      <use href="#glove" transform="translate(124 -482) rotate(10)"/>
+      <!-- startle lines + sweat -->
+      <g stroke="#F4EEF0" stroke-width="7" fill="none">
+        <path d="M-160,-404 l-36,-14"/><path d="M-168,-360 l-40,0"/><path d="M-160,-318 l-34,12"/>
+        <path d="M150,-414 l36,-18"/><path d="M164,-372 l40,-4"/>
+      </g>
+      <path d="M118,-330 c-10,14 -14,22 -14,28 a14,14 0 0 0 28,0 c0,-6 -4,-14 -14,-28 z" fill="#C9D9C4" stroke="#120A16" stroke-width="4"/>
+      <path d="M-128,-280 c-8,11 -11,18 -11,23 a11,11 0 0 0 22,0 c0,-5 -3,-12 -11,-23 z" fill="#C9D9C4" stroke="#120A16" stroke-width="4"/>
+    </g>
+
+  </svg>
+
+  <!-- ===== his name, arched over his head in outline bubble type: the number that scared him (letters set on an arc by JS) ===== -->
+  <div class="arch shadow" aria-hidden="true">6.09%</div>
+  <div class="arch fill" id="arch" data-t="figure" data-cite="F1: MoSPI CPI Oct 2026 via policyedge.in + Reuters/kfgo.com 12 Nov 2026 (notes.md)">6.09%</div>
+  <div class="arch inline" aria-hidden="true">6.09%</div>
+
+  <div class="tick hi" style="left:806px;top:704px" data-t="object" data-cite="F3: RBI tolerance band 2–6% (ThePrint + policyedge.in)">6%</div>
+  <div class="tick lo" style="left:782px;top:808px" data-t="object" data-cite="scale print (F3)">5%</div>
+  <div class="tick lo" style="left:782px;top:910px" data-t="object" data-cite="scale print (F3)">4%</div>
+  <div class="tick lo" style="left:782px;top:1013px" data-t="object" data-cite="scale print (F3)">3%</div>
+
+  <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:overlay">
+
+  <div class="t title" id="title" data-t="headline" data-hero
+       data-cite="F1 6.09% Oct CPI (MoSPI via policyedge.in + Reuters/kfgo) · F2/F3 RBI 6% upper limit (ThePrint + policyedge.in)">
+    <span>Inflation</span>
+    <span>just broke</span>
+    <span>the RBI’s</span>
+    <span>6% ceiling</span>
+  </div>
 </div>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#title', 170);
+  // set each arch copy's letters on a circle (centre 330,1180 in page px; baseline radius R), centred on the top
+  const CX = 330, CY = 1420, R = 600, TRACK = 6;
+  for (const box of document.querySelectorAll('.arch')) {
+    const txt = box.textContent; box.textContent = '';
+    const bl = box.offsetLeft, bt = box.offsetTop;
+    const spans = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; box.appendChild(s); return s; });
+    const ws = spans.map(s => s.getBoundingClientRect().width);
+    const total = ws.reduce((a, b) => a + b, 0) + TRACK * (ws.length - 1);
+    let acc = -total / 2;
+    spans.forEach((s, i) => {
+      const mid = acc + ws[i] / 2, a = mid / R, h = s.offsetHeight;
+      const x = CX + R * Math.sin(a), y = CY - R * Math.cos(a);
+      s.style.left = (x - ws[i] / 2 - bl) + 'px';
+      s.style.top = (y - h * 0.86 - bt) + 'px';
+      s.style.transform = `rotate(${a}rad)`;
+      acc += ws[i] + TRACK;
+    });
+  }
+};
 </script>
 </body></html>
