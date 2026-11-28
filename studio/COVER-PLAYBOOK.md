@@ -131,6 +131,14 @@ replaced. Two fixes, both guidance for the artist, not fences:
   picture did — that is the point. Record `coverTest.lineage` (one line: what carried over and what you added) and build a
   side-by-side `studio/posters/<slug>-cover/lineage.jpg` (bookmark | our cover) so the editor sees the thread. Going fully your
   own way is allowed when it is clearly the better post; say in `lineage` what the picture opened up and why the story wanted more.
+- **The editor's note is a voice in the room, not an order** (editor 2026-11-28: "Claude can take inspiration from it but it can
+  also reject that suggestion and craft something of its own so that I get a fresh AI creative touch … not hardbound either way
+  … it should not be a robot that just does what I noted"). A bookmark's `note` (written when saved, or edited later in RM Inbox
+  → Bookmarks) is the editor's idea for how to use the picture. Read it first and weigh it seriously — it is the best clue to why
+  the picture was saved — then decide like an art director: take it as given, bend it, combine it with your own idea, or set it
+  aside for a fresher one when today's story wants something else. Neither "always follow" nor "always differ" is the rule; the
+  better post is. Never treat it as a spec to execute literally. Say which way you went and why in `coverTest.lineage`
+  ("note: took / bent / set aside — because …"), so the editor sees it was heard.
 - **Used means on the post.** `art use` only reserves a picture; `art settle` (run by carousel.py) marks it used if the final post
   shows it and releases it otherwise, so a replaced or set-aside picture is offered again.
 The audit shows "Art lineage" as a note (◦), never a fail.
