@@ -329,6 +329,13 @@ def preview(slug, d, spec, ok):
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
     sys.path.insert(0, str(ROOT / "engine")); from previews import prune; prune(quiet=True)   # older versions leave RM Inbox → Studio
+    if ok and not slug.endswith("-cover"):   # a carousel cover settles with its carousel; pop-culture cue (editor 2026-11-28)
+        try:
+            from popculture import settle as pop_settle
+            for line in pop_settle(slug):
+                print("  pop culture " + line)
+        except Exception as e:
+            print(f"  pop-culture settle skipped: {e}")
 
 
 def cmd_render(slug, no_preview=False):
