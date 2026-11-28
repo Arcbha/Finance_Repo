@@ -362,38 +362,57 @@
  ],
  "carousels": [
   {
-   "slug": "evening-2026-11-29-s3",
-   "kind": "poster",
-   "title": "Slide 3 art: the cover's brass peacock perches at the counter while the jeweller sets its sapphire and buyers walk back in",
-   "theme": "poster",
-   "audit": "PASS",
+   "slug": "evening-2026-11-29",
+   "kind": "carousel",
+   "title": "Gold fell. Kalyan didn't.",
+   "theme": "noir",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/previews/posters/evening-2026-11-29-s3.jpg",
-     "full": "studio/posters/evening-2026-11-29-s3/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-11-28T20:17:10Z",
-   "created": "2026-11-28T20:16:02Z"
-  },
-  {
-   "slug": "evening-2026-11-29-cover",
-   "kind": "poster",
-   "title": "Gold fell 30%. Kalyan rose 86%.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
+     "src": "studio/previews/carousels/evening-2026-11-29/01.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/01.png"
+    },
     {
      "type": "image",
-     "src": "studio/previews/posters/evening-2026-11-29-cover.jpg",
-     "full": "studio/posters/evening-2026-11-29-cover/poster.jpg"
+     "src": "studio/previews/carousels/evening-2026-11-29/02.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/03.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/04.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/05.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/06.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/07.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-11-29/08.jpg",
+     "full": "studio/carousels/evening-2026-11-29/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-11-28T20:08:10Z",
-   "created": "2026-11-28T20:06:43Z"
+   "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers did not: up 86% in six months.\n\nThree levers: buyers return as gold eases, gold loans are repaid in gold so they shrink in rupees, and May's duty rise (6% to 15%) left a one-time ₹73 crore gain in Q2 profit (up 64% to ₹427 crore).\n\nThe twist: gold falling is not the risk. Making charges, about 7-25% of gold's value, shrink in rupees as gold gets cheaper, and the December quarter shows what it did to inventory and margins.\n\nIn 2026 so far: Kalyan +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so a big move never catches you off guard.\n\nNot investment advice.",
+   "rendered": "2026-11-28T20:23:52Z",
+   "created": "2026-11-28T19:54:15Z",
+   "postDate": "2026-11-29"
   },
   {
    "slug": "evening-2026-11-28",

@@ -1,0 +1,48 @@
+FAIL — 9 gate(s)
+carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-28 20:23 UTC
+✓ Slide count · 8 · want 3–10
+✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
+✓ Opens on a cover · cover · want cover
+✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
+✓ Cover headline · 6 words · want ≤ 9
+✗ Words per slide · 4:55>50, 5:40>38 · words/limit per slide 1:6/38 2:29/50 3:49/50 4:55/50 5:40/38 6:26/50 7:41/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ One hero per slide · ok · want ≤ 1 hero figure
+✓ Text fits its box · no overflow · want no clipped text
+✓ Safe area · all inside 72 px margins · want text inside 72 px sides
+✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
+◦ Art lineage · route code-rebuild · note: bent — the editor saw the peacock as the positive news touching the portfolio; here the peacock is gold itself, an · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
+✓ Header contrast (pixels) · wordmark + footer readable on the real pixels · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
+✓ Every figure cited · all cite notes · want cite on every value
+✓ One number, one place · no hero repeated · want a hero figure appears once
+✓ Source never shown · clean (LiveMint, Livemint, Mint, Pranati Deva, livemint, livemint.com absent) · want never named or shown (T36)
+✗ Script rulebook · rulebook: BODY 3 needs a `REHOOK 2:` before it (§1); rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “The real risk is not cheaper gold.” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
+✗ Say what happened · slide 2: 'Gold fell. The stock didn't.'; slide 5: 'Gold falling is not the risk.'; slide 7: 'Gold fell. Kalyan didn't. The December quart'; slide 8: 'Follow Rupee Mechanics so a big move never c' · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+✓ Look rotation · peacock-bench-cover → split-bars-brass → peacock-tray-follow → three-levers-bench → touchstone-streak-stacks → peer-diverging-bars → watch-rail-velvet → brass-ring-close · want every slide declares `look`; neighbours never share one
+✓ Wild slide · touchstone-streak-stacks (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
+✓ Palette rotation · 8 palettes, new vs 47 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Font rotation · Familjen Grotesk is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
+✗ Type ladder · slide 1: 16px 'Gold fell 30%.', 16px 'Kalyan rose 86%.' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✗ Depth (not flat) · slide 1 flat 68% · cinema 2.13; slide 2 flat 59% · cinema 1.28; slide 3 flat 56% · cinema 2.02; slide 4 flat 70% · cinema 0.95; slide 5 flat 67% · cinema 2.48; slide 6 flat 62% · cinema 1.04; slide 7 flat 58% · cinema 2.40 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✗ Plain English · slide 2: % of what? 'Gold is about 30% below its January peak' | slide 3: % of what? 'Its July–September profit rose 64%, to ₹' | slide 4: % of what? 'Duty rose 6% to 15% in May: a one-time ₹' | slide 6: % of what? 'Kalyan is also up 32% in the last month.' | slide 7: not a full sentence: 'Jan-Feb: inventory, margins, making char' · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
+✓ Shareable · every video slide has audio · 9 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 66 px from an edge (32 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Poster cover · evening-2026-11-29-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
+✓ Cover test · 5/5 · storybook dry-brush night poster: tarnished brass creature, one sapphire light, catalogue serif · focal: a giant brass peacock bowing its neck down to drop one glowing blue gem into a tiny person's raised hand · tension: fell · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · metaphor · shows: a giant tarnished-brass temple-jewellery peacock bowing its neck from the top of the frame to the ground to drop one lit sapphire into a tiny jeweller's raised hand on a velvet hill · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover budget · 6 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✗ Spacing · slide 1: blocks overlap (-23 px) — “Gold fell” / “30%.”; slide 3: body→tag gap 8 px < 32 — “Follow Rupee Mechanics” → “for foresights on the st”; slide 4: body→tag gap 6 px < 32 — “Buyers return.” → “Titan: shoppers back fro”; slide 4: tag→tag gap 6 px < 16 — “Titan: shoppers back fro” → “Kalyan: strong volumes i”; slide 4: body→tag gap 6 px < 32 — “Gold loans shrink.” → “Repaid in gold, so a low”; slide 4: body→tag gap 6 px < 32 — “A duty hike paid.” → “Duty rose 6% to 15% in M” (+6 more) · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✗ Whitespace · slide 4: 11 lines of body text, 41% of the height is text; slide 7: 11 lines of body text, 45% of the height is text · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace)
+✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
+✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
+✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
+✗ Follow visible · slide 3: "Follow Rupee Mechanics" not visible on the render · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
+✓ No follow arrow · slide 3's follow call is the accent line only · want no drawn arrow or pointer on slide 3 from 2026-11-28 (editor: 'stop showing arrow in 3rd slide now onwards')
+✓ Follow accent · slide 3's follow line in a contrasting accent, inside the slide's text · want "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)
+✓ Follow on slide 3 · slide 3 · line `foresight-risk` · arrow None · text on open-space · want slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)
+✓ Follow slide · solo follow slide · line `price-no-surprise` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
+✓ Carousel framework · cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
+✓ Slot mix · signature · data · signature-follow · explainer · wild · proof · explainer · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
+✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
+✓ End card clean · brand only · want no third-party marks
+✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px

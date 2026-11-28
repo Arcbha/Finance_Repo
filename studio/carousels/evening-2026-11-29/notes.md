@@ -41,5 +41,13 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 - 878% in five years: one source.
 - TBZ +244% (GRT takeover) is a different story.
 
-## Structure (SCRIPT-RULEBOOK §8–9, deep-dive format)
-1 HOOK cover · 2 LOCK-IN (86% vs −30%) · 3 BODY 1a what happened + follow · 4 BODY 1b the mechanism (three levers) · 5 REHOOK + BODY 2 the twist (the risk is making charges and the inventory mark) · 6 BODY 3 evidence (peers) · 7 CLOSING + CTA (what to watch) · 8 solo follow.
+## Structure
+HOOK: Gold fell 30%. Kalyan rose 86%.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
+BODY 1 — insight: buyers came back as gold eased, and three levers help a jeweller when gold falls: returning buyers, gold loans that shrink in rupees, and a one-time duty gain. (slides 3-4)
+REHOOK 1: The real risk is not cheaper gold.
+BODY 2 — insight: making charges are about 7 to 25% of gold value, so they shrink in rupees as gold falls, and the September quarter came before November's slide. (slide 5)
+BODY 3 — insight: in 2026 Kalyan rose 36%, Titan 15% and Senco Gold fell 6%: the same gold, different results. (slide 6)
+CLOSING: The December quarter shows how long it lasts.
+CTA: Save this. Cheaper gold or fatter making charges?
