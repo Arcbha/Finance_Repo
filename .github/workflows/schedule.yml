@@ -33,11 +33,15 @@ jobs:
         with: { python-version: '3.12' }
       - name: Queue what is due
         id: q
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"   # jobs.py autoqueue reads claude/* branches
           python engine/schedule.py ingest
           python engine/whitepaper.py || true          # RM Inbox → More → Rulebook stays in step with the repo
           n=$(python engine/schedule.py github-queue | tee /dev/stderr | sed -n 's/^QUEUED //p')
-          echo "n=${n:-0}" >> "$GITHUB_OUTPUT"
+          c=$(python engine/jobs.py autoqueue | tee /dev/stderr | sed -n 's/^QUEUED //p') || c=0   # chat runs that stopped → continue (2026-11-28)
+          echo "n=$(( ${n:-0} + ${c:-0} ))" >> "$GITHUB_OUTPUT"
       - name: Commit, push, start the build
         env:
           GH_TOKEN: ${{ github.token }}

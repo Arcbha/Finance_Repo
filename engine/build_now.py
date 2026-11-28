@@ -17,7 +17,8 @@ studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<
 Kinds (editor 2026-11-26, "carousels: everything from the app"): carousel · poster · reel (visual) · premarket · postmarket
 (today's run now) · menu (a deep-dive menu, slug menu-<midday|evening>-<date>) · midday · evening (the deep dives,
 studio/schedule/DEEPDIVE.md) · revise (apply the editor's fix note to an existing carousel/poster and re-render) · rate (/rate it
-published or not) · resume (continue a job that stopped for the editor, with the editor's answer in "note").
+published or not) · resume (continue a job that stopped for the editor, with the editor's answer in "note") · continue (a chat
+run that stopped — usage limit, closed chat — carried on here from its claude/ branch; queued by `jobs.py autoqueue`).
 A request is taken oldest first. A run whose every Claude account hit its usage limit is marked "limited" with "retry_at";
 the workflow's half-hourly schedule picks it up again once that time has passed (engine/accounts.py).
 """
@@ -29,7 +30,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 Q = ROOT / "studio/schedule/build"
 IST = ZoneInfo("Asia/Kolkata")
-KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "revise", "rate", "resume", "study")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
+KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "revise", "rate", "resume", "study", "continue")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
 
 
 # the preferred Claude account per kind when a request names none (app taps) — studio/schedule/DEEPDIVE.md §6
@@ -92,7 +93,7 @@ def prepare():
     if resumed:
         note += " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)"
     vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
-            "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), "")}
+            "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), ""), "branch": r.get("branch", "")}
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -103,7 +104,7 @@ def prepare():
 
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
-    if kind in ("rate", "resume", "study"):
+    if kind in ("rate", "resume", "study", "continue"):
         return ok, "", ""
     if kind == "menu":                                   # slug menu-<edition>-<date> → news/deepdive/<date>/<edition>.json
         m = re.match(r"menu-(midday|evening)-(\d{4}-\d{2}-\d{2})$", slug)

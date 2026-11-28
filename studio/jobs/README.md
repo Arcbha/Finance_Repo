@@ -29,10 +29,17 @@ Every multi-step run (`/reel`, `/carousel`, `/poster`, `/study`, long fixes) is 
 - **Automatic restart:**
   - *GitHub runs (build-now):* continue by themselves — a usage limit moves the task to the next Claude account, or parks the
     request until the reset; build-now's :11/:41 cron and every RM kick (`engine/kick.sh`) restart it.
-  - *Cloud chat sessions (claude.ai/code, phone):* **no automatic restart** — the old auto-resume task no longer exists
-    (`trig_01FaDVV7rsEMt3g5pD7dgc6D`, checked 2026-11-28), and a scheduled task that starts a fresh session
-    gets no Finance_Repo checkout or git credentials (`studio/schedule/scheduler.json`), so it couldn't resume anything. Open a
-    new chat after the reset: the SessionStart hook lists the job and the agent offers `/resume`.
+  - *Cloud chat sessions (claude.ai/code, phone) — restart by themselves* (editor 2026-11-28: "make chat runs restart
+    automatically too"): a chat job that is `open` (not blocked) with no checkpoint for 60 min (`RM_JOB_STALL_MIN`) is
+    handed to GitHub: `python3 engine/jobs.py autoqueue` — run by every RM kick (`engine/kick.sh`, incl. the every-2-hours
+    kick) and the hourly `schedule.yml` — writes a build-now request of kind `continue` (`branch`, `from_updated`). build-now
+    merges the chat's claude/ branch into main, runs `jobs.py adopt <id>` and the job's command from its stage, with account
+    failover and the usage-limit wait, then lands it on main. At most 3 continues per job (then `SKIP … needs a look`). A chat
+    that comes back after the hand-over is stopped by `jobs.py` itself at its next checkpoint ("build-now is continuing it"):
+    it tells the editor and stops (`RM_JOBS_FORCE=1` takes it back on purpose). So in a chat: checkpoint every stage, `beat`
+    during long renders, and `jobs.py block` before any question to the editor — an open job that sits silent for an hour is
+    taken as stopped. (The old RM auto-resume scheduled task, `trig_01FaDVV7rsEMt3g5pD7dgc6D`, no longer exists: a fresh scheduled
+    session gets no checkout.)
   - *Codespace / own computer:* `npm run autoresume` (Claude Code) or `npm run autoresume -- --agent opencode`
     — runs `/resume`, reads the reset time from the limit message ("resets 3pm", `limit reached|<epoch>`), sleeps until
     then + 2 min and runs it again, until nothing is open. OpenRouter credits don't refill with time: it retries every

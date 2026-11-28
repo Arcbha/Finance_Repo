@@ -851,3 +851,16 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   timing and the STATE/PLAYBOOK caps; every ✗ is fixed before other work. New gate "Format slides" (engine/carousel.py):
   pre-market, post-market and deep-dive posts are exactly 8 slides. `jobs.py` fetches branch tips only (depth 1 on a shallow
   checkout, time-boxed 25 s); hook timeout 60 s. A rule written in more than one place gets a check in rules_check.py.
+
+## E-062 · 2026-11-28 · Chat runs stopped at a usage limit waited for the editor · the job scan broke shallow checkouts
+- Symptom (editor): "chat runs … it should automatically [continue] if tokens expire". GitHub runs already continued by
+  themselves; a chat run stopped by a usage limit sat until the editor opened a new chat. Separately, the E-061 speed fix
+  fetched branch tips at depth 1 into the checkout (marking them shallow: a later push was refused as non-fast-forward, and
+  `jobs.py adopt` could find no merge base), and its first replacement, a side repo, couldn't fetch through the checkout's cut history.
+- Cause: no clock looked at chat jobs (the old auto-resume task was gone and a fresh scheduled session has no checkout); the
+  scan shared objects without sharing the checkout's shallow list.
+- Rule + checks: `jobs.py autoqueue` (every RM kick incl. a new every-2-hours kick, and hourly schedule.yml) hands a chat job
+  that is open with no checkpoint for 60 min to build-now (kind `continue`: merge its branch, adopt, carry on; ≤ 3 times per
+  job); a chat that comes back after the hand-over is stopped at its next checkpoint. The scan lives in `.git/jobs-scan.git`
+  with the checkout's shallow list. rules_check: autoqueue wired in both clocks, build-now knows `continue`, a kick fires
+  every ≤ 3 h every day.
