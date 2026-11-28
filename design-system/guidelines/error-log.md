@@ -822,3 +822,14 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
      kick scheduled tasks (ids in studio/schedule/scheduler.json; fired once as a test) + GitHub timers moved off :00/:30.
 - Rule: every scheduler/failover change is tested by simulation (`schedule.py due|missed --now`, `accounts.py is_limit` on sample
   logs, the RM Inbox mocked-API test) before it ships.
+
+## E-060 · 2026-11-28 · Gates that passed blind · too much text · unsourced cause and forecasts on the banking post
+- Symptom (editor): "Do the word check … it feels we have filled the slide with too much text … more whitespace". Slides 2–7 of
+  evening-2026-11-27 carried 49–74 words, yet "Words per slide" said 0 words and passed. The desk-editor then caught a stock
+  move given an implied cause ("the week after") and forecasts stated as fact ("most exposed", "will show … margin hit").
+- Cause: the word count read only engine-measured text; bespoke stills (clip slides from build/slides.html) had none, so the gate
+  counted 0. No gate measured whitespace, and no gate read claims for cause or attribution — only the desk-editor did.
+- Rule + checks (engine/carousel.py, all blocking): "Words per slide" counts copy[] on bespoke stills, cap 50 on body slides ·
+  "Audit read every slide" fails a slide with copy whose page yielded no measured text · "Whitespace" ≤ 10 lines of body/caption
+  text and ≤ 60 % of the slide's height carrying text · "Claims as sourced": no cause on a price move unless
+  practical.causeSourced, and every forecast / "most exposed" / "will hit" names who says it. Posts before 2026-11-28 exempt.
