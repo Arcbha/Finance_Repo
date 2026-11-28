@@ -43,3 +43,10 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Sorbet Ledger: pastel run on light-top gradient. · Paper Ink: bone paper, ink-navy type, signal-orange rule.
 - Violet Pit: violet-black, magenta-red accent, navy pool. · Raven & Powder: raven black, powder-blue support, poppy spike. [ig-DfZ4_dGIQ8a]
 - Sand & Moss: soft sand, mocha-green type, watermelon spike. [ig-DfXTi-Yoveg]
+
+## Editor verdicts (2026-11-28, evening-2026-11-28)
+- Coloured text must read: the sage counter (#2F6B45-like) used for text labels on the oat explainer ground "is less readable"
+  (slide 2). Colour on text only at ≥ 4.5:1 (small) / ≥ 3:1 (≥ 48 px) — measured, not assumed; small labels in a counter colour
+  go to the type colour, the counter stays on lines and marks.
+- The glow accent is never a full-slide ground (BAD-VISUAL-VOCABULARY V-02: the magenta slide 5, "so bad at contrast … bad colour
+  choice/shade").

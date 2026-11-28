@@ -58,3 +58,8 @@ apl-apollo-tata-steel) are exempt (`FOLLOW_GRANDFATHERED`).
 | anything big happening | "Something big just hit the market?" · "Big news. Clear numbers. No noise." · "When markets shake, we show the numbers." |
 | by story type | price move · deals · results · IPO · RBI/Fed/Budget · global · commodities · sectors |
 | trust and voice | "Two sources for every number. Always." · "Your portfolio deserves the full story." · "Finance, without the jargon." · "Save this. Then follow for the next one." |
+
+## 2026-11-28 · no arrow, the cover's character on slide 3 (editor, on evening-2026-11-28)
+"Stop showing arrow in 3rd slide now onwards, esp this long." Slide 3 has no arrow, pointer or ruler toward Instagram's Follow
+button: the follow call is the accent line in the slide's text only (gate "No follow arrow"). Slide 3's art brings back the
+cover's character in a new pose, in context (COVER-PLAYBOOK §9).

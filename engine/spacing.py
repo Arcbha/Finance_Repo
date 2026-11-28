@@ -47,8 +47,12 @@ JS = r"""
     const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (own && !['SCRIPT', 'STYLE'].includes(el.tagName)) {
       const r = el.getBoundingClientRect(), base = root.getBoundingClientRect();
+      // where the glyphs really are (a nowrap line can run past its own box and the frame — evening-2026-11-28 slide 7)
+      const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect();
       if (r.width > 2 && r.height > 2) out.push({ text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), fs: parseFloat(cs.fontSize),
-        x0: r.left - base.left, x1: r.right - base.left, y0: r.top - base.top, y1: r.bottom - base.top });
+        x0: r.left - base.left, x1: r.right - base.left, y0: r.top - base.top, y1: r.bottom - base.top,
+        tx0: (t.width ? t.left : r.left) - base.left, tx1: (t.width ? t.right : r.right) - base.left,
+        clipped: el.scrollWidth > el.clientWidth + 2 && ['hidden', 'clip'].includes(cs.overflowX), bleed: !!el.closest('[data-bleed]') });
       return;
     }
     [...el.children].forEach(walk);
@@ -128,9 +132,19 @@ def measure(slug):
     return res
 
 
+EDGE = 72                                                # CAROUSEL.md safe area: 72 px sides at 1080 wide
+
+
 def problems(res):
     probs, pairs = [], {}
     for r in res:
+        for bl in r["blocks"]:                           # text inside the frame (editor 2026-11-28: slide 7's line ran off the edge)
+            if bl.get("bleed"):
+                continue
+            m = EDGE if bl["fs"] > 32 else 24              # small chart/axis labels may sit closer; nothing may leave the frame
+            if bl.get("clipped") or bl.get("tx1", 0) > 1080 - m + 8 or bl.get("tx0", m) < m - 8:   # 8 px: glyph side bearings
+                probs.append(f"slide {r['slide']}: text outside the safe area ({round(bl.get('tx0', 0))}–{round(bl.get('tx1', 0))} px of 1080"
+                             + (", clipped" if bl.get("clipped") else "") + f") — “{bl['text'][:32]}”: rewrap or shorten")
         for g in r["gaps"]:
             if g["gap"] < -4 and not g["same"]:
                 probs.append(f"slide {r['slide']}: blocks overlap ({g['gap']} px) — “{g['from'][:24]}” / “{g['to'][:24]}”"); continue
