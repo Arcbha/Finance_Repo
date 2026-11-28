@@ -817,6 +817,11 @@ FOLLOW3_GRANDFATHERED = FOLLOW_GRANDFATHERED | {"market-rally-nov25", "market-to
 RECEIPT_GRANDFATHERED = FOLLOW3_GRANDFATHERED | {"gold-rebound", "premarket-2026-11-27", "trump-tariff-exporters"}
 FOLLOW_ARROWS = ("up-left", "up", "up-right")          # Instagram shows "Follow" beside the page name above the post (top left)
 TEXT_ON = ("open-space", "scrim", "plate")             # how slide 3 keeps its text readable over the art
+# no arrow on slide 3 from 2026-11-28 (editor, on evening-2026-11-28: "stop showing arrow in 3rd slide now onwards, esp this
+# long"): the follow call is the accent line in the slide's text only — no drawn arrow, pointer or ruler to Instagram's button.
+# These posts were made with an arrow and keep it.
+ARROW_ERA = {"evening-2026-11-27", "gold-rebound", "postmarket-2026-11-27", "premarket-2026-11-27", "trump-tariff-exporters"}
+ARROW_KEYS = ("followArrow", "followArrowTip", "followPointer")
 
 
 def follow3_problems(slug, slides):
@@ -835,12 +840,27 @@ def follow3_problems(slug, slides):
     burnt = " ".join(str(x) for x in (s3.get("copy") or [s3.get("title", ""), s3.get("line", ""), s3.get("cta", "")]))
     if "Follow Rupee Mechanics" not in burnt:
         probs.append("no \"Follow Rupee Mechanics\" on slide 3")
-    if s3.get("followArrow") not in FOLLOW_ARROWS:
-        probs.append(f"slide 3 has no `followArrow` ({' | '.join(FOLLOW_ARROWS)}): the arrow points to where Instagram shows Follow")
+    if slug in ARROW_ERA or slug in FOLLOW3_GRANDFATHERED:
+        if s3.get("followArrow") not in FOLLOW_ARROWS:
+            probs.append(f"slide 3 has no `followArrow` ({' | '.join(FOLLOW_ARROWS)}): the arrow points to where Instagram shows Follow")
+    elif any(s3.get(k) for k in ARROW_KEYS):
+        probs.append("slide 3 draws an arrow/pointer to Instagram's Follow — retired 2026-11-28 (editor: 'stop showing arrow in 3rd slide'): remove "
+                     + ", ".join(k for k in ARROW_KEYS if s3.get(k)) + " and the drawn arrow; the accent follow line alone")
     if s3.get("textOn") not in TEXT_ON:
         probs.append(f"slide 3 has no `textOn` ({' | '.join(TEXT_ON)}): how its text stays readable over the art")
     if not s3.get("art"):
         probs.append("slide 3 has no `art` (the signature background: what it shows and how it complements the slide's text)")
+    # the cover's character comes back on slide 3 (editor 2026-11-28, on evening-2026-11-28: "the 3rd slide visual rule needs to be
+    # better, like cover art — now it comes generic. A character or signature thing shown on the cover comes back in the 3rd slide,
+    # not in the same pose, in a different way, keeping the context"): coverEcho {element, cover, s3, context}
+    if slug not in ARROW_ERA and slug not in FOLLOW3_GRANDFATHERED:
+        ce = s3.get("coverEcho") or {}
+        el, cv, mine, ctx = (str(ce.get(k, "")).strip() for k in ("element", "cover", "s3", "context"))
+        if not (el and cv and mine and ctx):
+            probs.append("slide 3 has no `coverEcho` {element, cover, s3, context}: the cover's character / signature object comes back here "
+                         "in a new pose or role that acts out this slide's point (COVER-PLAYBOOK §9) — a generic texture is not a signature")
+        elif _kw(cv) and len(_kw(cv) & _kw(mine)) / len(_kw(cv) | _kw(mine)) >= 0.6:
+            probs.append(f"slide 3's `coverEcho.s3` repeats the cover's pose (\"{mine[:40]}\") — same character, a different pose, angle or action")
     if s3.get("receipt") or s3.get("type") == "meme" or s3.get("wild"):
         probs.append("slide 3 doubles as the receipt / a meme / the wild slide")
     # bad visual vocabulary V-01 (studio/BAD-VISUAL-VOCABULARY.md, editor 2026-11-27, gold-rebound; PLAYBOOK T61):
@@ -852,7 +872,7 @@ def follow3_problems(slug, slides):
         if s3.get("followStyle") == "footer":
             probs.append("slide 3 `followStyle: footer` is the rejected plain sentence footer (studio/BAD-VISUAL-VOCABULARY.md V-01): give the nudge a form from this post's world")
         if slug not in NOVELTY_GRANDFATHERED:          # built before the follow no-repeat rule (2026-11-27 evening); seeded in pointers.json
-            probs += follow_novelty(slug, s3)
+            probs += follow_novelty(slug, s3, need_pointer=slug in ARROW_ERA)
         last = slides[-1]
         copyN = [str(x).strip() for x in (last.get("copy") or [])]
         if "Follow Rupee" in copyN and "Mechanics" in copyN:
@@ -912,14 +932,14 @@ def chrome_pixel_contrast(d, slides, meas, pad=14):
     return low
 
 
-def follow_novelty(slug, s3, rest=8):
+def follow_novelty(slug, s3, rest=8, need_pointer=True):
     """slide 3's follow call is invented per post (editor 2026-11-27: "this dotted star going upwards was also repeated design
     from previous post. Why our creativity is limited"): `followPointer` (what points to Instagram's Follow — object + path) and
     `followCarrier` (what the "Follow Rupee Mechanics" line sits on or in — never a plain sentence footer), and neither the
     style, the pointer nor the carrier may echo any of the last `rest` posts (studio/follow/pointers.json)."""
     probs = []
     ptr, car, sty = str(s3.get("followPointer", "")).strip(), str(s3.get("followCarrier", "")).strip(), str(s3.get("followStyle", "")).strip()
-    if len(_kw(ptr)) < 3:
+    if need_pointer and len(_kw(ptr)) < 3:
         probs.append("slide 3 has no `followPointer` (what in this post's world points to Instagram's Follow, and how — e.g. \"the crane's hook cable pulled up to the header\")")
     if car.lower() in PLAIN_CARRIERS:
         probs.append("slide 3 has no `followCarrier` (the object the \"Follow Rupee Mechanics\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)")
@@ -1636,17 +1656,22 @@ def audit(slug, d, spec, slides, theme, meas):
     if re.match(r"(premarket|postmarket)-", slug):
         check("Date label", not dl, "; ".join(dl) or "the cover shows the date · " + ("Open" if slug.startswith("pre") else "Close"),
               "pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27)")
-    if follow3:
+    if follow3 and slug in ARROW_ERA:
         ap = arrow_problems(slides[2]) if len(slides) > 2 else ["no slide 3"]
         check("Follow arrow placement", not ap, "; ".join(ap) or f"arrow ends at {slides[2].get('followArrowTip')} — Instagram's Follow button (header, beside the page name)",
               "slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us")
+    if follow3 and slug not in ARROW_ERA and len(slides) > 2:
+        na = [k for k in ARROW_KEYS if slides[2].get(k)]
+        check("No follow arrow", not na, ("slide 3 declares " + ", ".join(na)) if na else "slide 3's follow call is the accent line only",
+              "no drawn arrow or pointer on slide 3 from 2026-11-28 (editor: 'stop showing arrow in 3rd slide now onwards')")
+    if follow3:
         fa = follow_accent(d)
         check("Follow accent", not fa, "; ".join(fa) or "slide 3's follow line in a contrasting accent, inside the slide's text",
               "\"Follow Rupee Mechanics\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)")
     if follow3:
         fp = follow3_problems(slug, slides)
         check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",
-              "slide 3 = `signature-follow`: its story text over a second signature art, \"Follow Rupee Mechanics\", `follow` line not resting, `followArrow`, `textOn`, `art` (studio/follow/README.md)")
+              "slide 3 = `signature-follow`: its story text over a second signature art, \"Follow Rupee Mechanics\", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)")
     if follow_rule:
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",

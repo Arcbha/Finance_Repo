@@ -23,3 +23,16 @@ Editor, verbatim: "Not liking the visuals of follow on slides. Dont modify it bu
 - Instead: the follow rules (studio/follow/README.md: slide 3 nudge, a pointer to Instagram's Follow button, the solo last slide)
   still hold, but each post invents its follow call as an object of its own world (gold-rebound: a struck bullion coin; a jeweller's tag).
 - Checked by: engine/carousel.py `follow3_problems` (gate "Follow on slide 3").
+
+### V-02 · Full-bleed hot magenta slide with dark text (2026-11-28, evening-2026-11-28 slide 5)
+Editor, verbatim: "5th slide's pink slide is so bad at contrast, readability and in general bad colour choice/shade".
+- ✗ A whole slide flooded in a saturated electric magenta/ultraviolet (#D63CFF-like) ground, with near-black type and dark bars on it.
+- ✗ The post's glow accent promoted to a full-slide ground for a "wild" inversion.
+- Instead: the glow accent stays a glow (a spot, a line, a number); a WILD slide changes form, not by pouring the accent over the
+  whole frame. Body text sits on a calm ground with ≥ 7:1 contrast.
+- Checked by: the colorist (`check`), and engine/color_check.py.
+
+### V-03 · The drawn arrow to the Follow button on slide 3 (2026-11-28, evening-2026-11-28)
+Editor, verbatim: "stop showing arrow in 3rd slide now onwards esp this long".
+- ✗ Any drawn arrow, ruler line or pointer climbing to Instagram's Follow button, especially a long one across the slide.
+- Checked by: engine/carousel.py gate "No follow arrow".

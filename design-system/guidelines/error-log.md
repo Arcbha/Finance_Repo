@@ -864,3 +864,10 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   job); a chat that comes back after the hand-over is stopped at its next checkpoint. The scan lives in `.git/jobs-scan.git`
   with the checkout's shallow list. rules_check: autoqueue wired in both clocks, build-now knows `continue`, a kick fires
   every ≤ 3 h every day.
+
+## E-063 · 2026-11-28 · A late copy fix pushed a line off the slide and every gate passed · evening-2026-11-28 slide 7
+- Symptom: the desk-editor's fix ("nowcast" → "Q2 GDP, Finance Ministry estimate: 7.35%") made a nowrap line run 284 px past the
+  right edge; audit PASS. The same miss already sat in premarket-2026-11-27 slide 8 (a line out of its card).
+- Cause: bespoke slides are PNGs to the carousel audit; engine/spacing.py measured only vertical gaps of element boxes.
+- Rule: engine/spacing.py now measures where the glyphs are (Range rects) and fails text outside the safe area (72 px; 24 px for
+  labels ≤ 32 px) or clipped by its box — gate "Spacing". Re-run the carousel after every desk-editor copy fix.

@@ -190,3 +190,16 @@ sometime this, sometimes that."
                    "inspiration": [{"ref": "<card id | editor file>", "took": "riso cut-out, two inks", "ours": "the bull + the AI chip, from the story"}]}
   ```
   `mode` is `literal`, `metaphor` or `mix`. `inspiration[]` is required when a reference or editor visual was used.
+
+## 9. Slide 3 brings the cover's character back (editor 2026-11-28, on evening-2026-11-28)
+Editor, verbatim: "the 3rd slide visual rule needs to be better like cover art. Now it comes generic. Make a rule that a character or
+signature thing shown on cover art comes back in 3rd slide, not in the same pose or something but in a different way, maintaining
+the contextual manner."
+- Slide 3's signature art is made like the cover (the poster-artist, the cover's style and world), not a generic background
+  texture: the cover's character, mascot or signature object returns.
+- **Different, not repeated:** a new pose, angle, scale or action — never a copy or crop of the cover. The thermal dino who jumped
+  back from the thermometer on the cover now, say, holds the RBI's rulebook up against the heat, or peers at the 7 Oct date.
+- **In context:** what it does acts out slide 3's own point (its text), so the art and the words tell the same beat.
+- The text still reads first (open space, scrim or plate), and there is no arrow (CAROUSEL.md § Slide 3).
+- Declare `coverEcho {"element": "the dino-suit investor", "cover": "hands up, leaping back", "s3": "…", "context": "…"}` on slide 3;
+  gate "Follow on slide 3" checks it is there and that the pose differs.
