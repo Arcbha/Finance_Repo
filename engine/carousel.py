@@ -1430,9 +1430,12 @@ def audit(slug, d, spec, slides, theme, meas):
         def slide_text(i):
             return " ".join(x["text"] for x in SHOT_TXT[i - 1]) if i - 1 in SHOT_TXT else " ".join(str(x) for x in (slides[i - 1].get("copy") or []))
         alltxt = " ".join(slide_text(i) for i in range(1, len(slides) + 1))
-        cos = pr.get("companies") or []
-        if len(cos) < 2:
-            pb.append("carousel.json has no `practical.companies` (2–4 listed companies this macro story hits)")
+        cos, fb = pr.get("companies") or [], pr.get("fallback") or {}
+        if len(cos) < 2 and not (fb.get("why") and fb.get("impact")):   # priority 1 = named companies (editor 2026-11-28)
+            pb.append("carousel.json has no `practical.companies` (2–4 listed companies this macro story hits — first priority); only if "
+                      "none can be tied to the news, `practical.fallback` {why, impact}: the closest capital-market / sector impact")
+        if len(cos) < 2 and fb.get("impact") and fb["impact"].lower() not in alltxt.lower():
+            pb.append(f"fallback impact '{fb['impact']}' is not on screen")
         miss = [c for c in cos if c.lower() not in alltxt.lower()]
         if miss:
             pb.append("named but not on screen: " + ", ".join(miss))
@@ -1440,10 +1443,10 @@ def audit(slug, d, spec, slides, theme, meas):
         if not es or not re.search(r"margin|profit|earning|interest income|balance sheet|P&L|funding cost|cost of funds|NIM", slide_text(int(es)), re.I):
             pb.append("no slide says the P&L / balance-sheet effect in words (`practical.effectSlide`: margins, profit, earnings, funding costs …)")
         if not re.search(r"\b(rose|fell|gained|lost|slipped|jumped|climbed|dropped|up|down)\b[^.]{0,40}\d+(\.\d+)?%|\d+(\.\d+)?%[^.]{0,30}\b(rise|fall|gain|loss|drop)", alltxt, re.I):
-            pb.append("no named stock's move (up/down x%) on screen")
+            pb.append("no named stock's (or, on the fallback, the sector / market measure's) move up/down x% on screen")
         if re.search(r"if you (hold|own)|your (shares|stock)|\b(buy|sell) (the|this|these)\b", alltxt, re.I):
             pb.append("reads as advice ('if you hold …', buy/sell)")
-        check("Practical", not pb, " | ".join(pb) or f"{lens} → " + ", ".join(cos) + f" · effect on slide {es} · price moves on screen",
+        check("Practical", not pb, " | ".join(pb) or f"{lens} → " + (", ".join(cos) if len(cos) >= 2 else f"fallback: {fb.get('impact')} ({fb.get('why')})") + f" · effect on slide {es} · moves on screen",
               "a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)")
     # shareable: every video slide carries an audio stream and the post stays light (2026-11-19: "Post to Instagram is failing" — soundless
     # 7–11 Mbps slides, 42 MB in all; Instagram's Android importer rejects soundless video shares and big payloads stall the share sheet)
