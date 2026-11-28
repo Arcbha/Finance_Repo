@@ -23,8 +23,9 @@
   .body.soft{color:var(--soft)}
   .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
   .tag{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
-  .pill{padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
   .li{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;margin-bottom:16px;display:flex;gap:24px}
+  .li span{white-space:normal;min-width:0}   /* a long line wraps inside the frame (E-063, slide 7) */
   .rail{margin:0 0 0 24px;padding-left:48px;border-left:4px solid var(--sage);display:flex;flex-direction:column}
   .li{position:relative}.li::before{content:'';position:absolute;left:-64px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
   .li i{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);font-style:normal;display:block;margin-top:6px}
@@ -116,14 +117,15 @@ document.getElementById('s7').style.setProperty('--btn', S(7).ground[1]);
 document.getElementById('s8').style.setProperty('--btn', S(8).ink);
 document.getElementById('s8').querySelector('.pill').style.color = S(8).ground[0];
 document.getElementById('s3').style.setProperty('--btn', S(3).ground[0]);
-const depth = (svg, n) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg);
+const depth = (svg, n) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = c.depth || {};   // colorist 2026-11-28: depth tokens per slide
+  const vm = dp.vignette_max ?? 0.62, gm = dp.glow_max ?? 0.55, gc = 'glow' in dp ? dp.glow : c.accent;
   const rg = el('radialGradient', { id: 'vg' + n, cx: .5, cy: .42, r: .75 }, d);
-  [[0, 0], [.4, 0.14], [1, 0.62]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#000', 'stop-opacity': a }, rg));
-  const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
-  [[0, .55], [.6, .22], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': c.accent, 'stop-opacity': a }, gl));
+  [[0, 0], [.4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#000', 'stop-opacity': a }, rg));
   const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild.nextSibling || null);
-  el('circle', { cx: 880, cy: 1010, r: 760, fill: 'url(#gl' + n + ')' }, g);
-  for (let i = 0; i < 9; i++) el('ellipse', { cx: 900, cy: 1000, rx: 160 + i * 90, ry: 110 + i * 70, fill: 'none', stroke: c.soft, 'stroke-width': 1.5, opacity: .16 }, g);
+  if (gc) { const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
+    [[0, gm], [.6, gm * 0.4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gc, 'stop-opacity': a }, gl));
+    el('circle', { cx: 880, cy: 1010, r: 760, fill: 'url(#gl' + n + ')' }, g); }
+  for (let i = 0; i < 9; i++) el('ellipse', { cx: 900, cy: 1000, rx: 160 + i * 90, ry: 110 + i * 70, fill: 'none', stroke: dp.rings || c.soft, 'stroke-width': 1.5, opacity: dp.rings_opacity ?? .16 }, g);
   el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
 const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
 
@@ -139,12 +141,12 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); c
   el('rect', { x: 814, y: y(6.09), width: 32, height: y(3) + 90 - y(6.09), rx: 16, fill: c.accent }, svg);
   el('circle', { cx: 830, cy: y(6.09), r: 16, fill: c.accent }, svg);
   // 6% ceiling (sage), 4% target
-  el('line', { x1: 700, x2: 1008, y1: y(6), y2: y(6), stroke: c.gain, 'stroke-width': 5 }, svg);
-  txt(svg, 880, y(6) - 14, '6% ceiling', c.gain, 28);
-  el('line', { x1: 700, x2: 1008, y1: y(4), y2: y(4), stroke: c.gain, 'stroke-width': 3, 'stroke-dasharray': '10 10' }, svg);
-  txt(svg, 880, y(4) - 14, '4% target', c.gain, 28);
+  el('line', { x1: 700, x2: 1008, y1: y(6), y2: y(6), stroke: c.line || c.gain, 'stroke-width': 5 }, svg);
+  txt(svg, 880, y(6) - 14, '6% ceiling', c.label || c.ink, 28, 'start', 700);
+  el('line', { x1: 700, x2: 1008, y1: y(4), y2: y(4), stroke: c.line || c.gain, 'stroke-width': 3, 'stroke-dasharray': '10 10' }, svg);
+  txt(svg, 880, y(4) - 14, '4% target', c.label || c.ink, 28, 'start', 700);
   el('line', { x1: 760, x2: 800, y1: y(5.54), y2: y(5.54), stroke: c.soft, 'stroke-width': 4 }, svg);
-  txt(svg, 880, y(5.54) + 24, 'Sep 5.54%', c.soft, 28);
+  txt(svg, 880, y(5.54) + 24, 'Sep 5.54%', c.label_soft || c.soft, 28, 'start', 700);
   grain(svg);
 })();
 
@@ -183,22 +185,23 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); c
   grain(document.getElementById('a4'));
 })();
 
-// ---- slide 5 (WILD): heat-vent inversion (magenta ground) ----
+// ---- slide 5 (WILD): the thermal camera's cold read (colorist 2026-11-28: slate ground, one hot bar; V-02 retired the magenta flood) ----
 (function () {
   const svg = document.getElementById('a5'), c = S(5), zero = 400, sc = 44;
   // vent slats across the whole ground
-  for (let i = 0; i < 27; i++) el('rect', { x: 0, y: 40 + i * 50, width: 1080, height: 8, fill: c.shape[1], opacity: .18 }, svg);
+  for (let i = 0; i < 27; i++) el('rect', { x: 0, y: 40 + i * 50, width: 1080, height: 8, fill: c.slat }, svg);
   const rows = [['Nifty FMCG', 5.1], ['Nestlé India', 4.4], ['Nifty Bank', 2.5], ['Nifty 50', 1.2], ['Shriram Finance', -8.0]];
   const y0 = 790;
   txt(svg, 72, y0 - 24, 'Move since the 12 November close', c.ink, 28, 'start', 700);
-  el('line', { x1: zero, x2: zero, y1: y0, y2: y0 + 5 * 74 + 6, stroke: c.ink, 'stroke-width': 4 }, svg);
+  el('line', { x1: zero, x2: zero, y1: y0, y2: y0 + 5 * 74 + 6, stroke: c.axis, 'stroke-width': 4 }, svg);
   rows.forEach(([n, v], i) => {
     const y = y0 + 14 + i * 74, w = Math.abs(v) * sc;
     const x = v >= 0 ? zero : zero - w;
-    el('rect', { x, y, width: w, height: 48, rx: 6, fill: v < 0 ? c.shape[2] : c.ink }, svg);
+    if (v < 0) el('rect', { x: x - 14, y: y - 14, width: w + 28, height: 76, rx: 18, fill: c.glow_halo }, svg);   // the one hot spot
+    el('rect', { x, y, width: w, height: 48, rx: 6, fill: v < 0 ? c.bar_down : c.bar_up }, svg);
     const lab = `${n} ${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
-    if (v >= 0) txt(svg, zero + w + 18, y + 35, lab, c.ink, 28, 'start', 700);
-    else txt(svg, zero + 18, y + 35, lab, c.ink, 28, 'start', 700);
+    if (v >= 0) txt(svg, zero + w + 18, y + 35, lab, c.bar_label, 28, 'start', 700);
+    else txt(svg, zero + 18, y + 35, lab, c.glow_core, 28, 'start', 700);
   });
   grain(svg);
 })();
@@ -210,7 +213,7 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); c
   for (let r = 0; r < 3; r++) for (let q = 0; q < 15 && i < 43; q++, i++) {
     const cx = 72 + 28 + q * 62, cy = 1040 + r * 62;
     const fill = i < 14 ? 'rgba(255,46,126,0.35)' : i < 19 ? c.accent : c.shape[0];
-    el('circle', { cx: cx, cy: cy, r: 22, fill: i < 14 ? C.approved.find(x => x.startsWith('rgba(255,46,126,0.35')) : i < 19 ? c.accent : c.shape[0] }, svg);
+    el('circle', { cx: cx, cy: cy, r: 22, fill: i < 14 ? S(6).dot_dim : i < 19 ? c.accent : c.shape[0] }, svg);
     if (i >= 14 && i < 19) el('circle', { cx: cx, cy: cy, r: 34, fill: 'none', stroke: c.accent, 'stroke-width': 2, opacity: .5 }, svg);
   }
   grain(svg);
