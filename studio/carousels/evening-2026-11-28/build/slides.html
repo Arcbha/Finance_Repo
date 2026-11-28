@@ -18,7 +18,7 @@
   .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
   .kicker{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap;margin-bottom:28px}
   .h{font:600 96px/102px 'Fraunces','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
-  .hero{font:700 200px/.86 'Fraunces','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--acc);margin:-8px 0 12px -6px}
+  .hero{font:700 200px/.86 'Fraunces','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--acc);margin:0 0 28px -6px}
   .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
   .body.soft{color:var(--soft)}
   .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
@@ -61,7 +61,7 @@
     <div id="lane4a" style="height:150px;width:936px"></div>
     <div class="body" style="margin-top:12px">Last October, prices barely moved after the GST cut.</div>
     <div id="lane4b" style="height:120px;width:936px;margin-top:40px"></div>
-    <div class="body" style="margin-top:12px">A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't.</div>
+    <div class="body" style="margin-top:60px">A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't.</div>
   </div></section>
 
 <section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
@@ -96,7 +96,7 @@
 <section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
   <div class="col" style="top:330px">
     <div class="h fit">When markets<br>shake, we show<br>the numbers.</div>
-    <div class="pill gap40" style="width:860px">Follow Rupee Mechanics for calm, clear takes on the big days.</div>
+    <div class="pill" style="width:860px">Follow Rupee Mechanics for calm, clear takes on the big days.</div>
   </div></section>
 
 <script>
@@ -131,11 +131,11 @@ const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg
   el('circle', { cx: 830, cy: y(6.09), r: 16, fill: c.accent }, svg);
   // 6% ceiling (sage), 4% target
   el('line', { x1: 700, x2: 1008, y1: y(6), y2: y(6), stroke: c.gain, 'stroke-width': 5 }, svg);
-  txt(svg, 880, y(6) + 40, '6% ceiling', c.gain, 28);
+  txt(svg, 880, y(6) - 14, '6% ceiling', c.gain, 28);
   el('line', { x1: 700, x2: 1008, y1: y(4), y2: y(4), stroke: c.gain, 'stroke-width': 3, 'stroke-dasharray': '10 10' }, svg);
   txt(svg, 880, y(4) - 14, '4% target', c.gain, 28);
   el('line', { x1: 760, x2: 800, y1: y(5.54), y2: y(5.54), stroke: c.soft, 'stroke-width': 4 }, svg);
-  txt(svg, 880, y(5.54) + 10, 'Sep 5.54%', c.soft, 28);
+  txt(svg, 880, y(5.54) + 24, 'Sep 5.54%', c.soft, 28);
   grain(svg);
 })();
 
@@ -143,14 +143,14 @@ const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg
 (function () {
   const svg = document.getElementById('a3'), c = S(3), k = c.follow;
   // tab carrier hanging at the bottom quarter
-  el('rect', { x: 72, y: 1040, width: 900, height: 120, rx: 24, fill: C.plate, stroke: k, 'stroke-width': 3 }, svg);
-  el('line', { x1: 72, x2: 972, y1: 1100, y2: 1100, stroke: k, 'stroke-width': 1, opacity: .35, 'stroke-dasharray': '4 8' }, svg);
+  el('rect', { x: 72, y: 1030, width: 900, height: 150, rx: 24, fill: C.plate, stroke: k, 'stroke-width': 3 }, svg);
+  el('line', { x1: 72, x2: 972, y1: 1112, y2: 1112, stroke: k, 'stroke-width': 1, opacity: .35, 'stroke-dasharray': '4 8' }, svg);
   // the ruler line: climbs the right margin, turns left, ends in an arrowhead under the header
   el('path', { d: 'M972 1100 C 1040 1100 1040 160 800 150 L 432 150 L 432 118', stroke: k, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, svg);
   for (let i = 0; i < 12; i++) el('line', { x1: 1018, x2: 1034, y1: 1060 - i * 80, y2: 1060 - i * 80, stroke: k, 'stroke-width': 3, opacity: .0 }, svg);
   el('path', { d: 'M432 74 L458 124 L432 112 L406 124 Z', fill: k }, svg);
-  const t = txt(svg, 100, 1088, 'Follow Rupee Mechanics', k, 44, 'start', 800);
-  txt(svg, 100, 1136, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
+  const t = txt(svg, 100, 1074, 'Follow Rupee Mechanics', k, 44, 'start', 800);
+  txt(svg, 100, 1152, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
 })();
 
 // ---- slide 4: base-step lanes (oat) ----

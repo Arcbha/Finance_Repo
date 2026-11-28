@@ -59,6 +59,9 @@ def build(p, ctx):
     hx0, hx1 = cx + hw - 10, cx + hw + 175
     hand = box(hx0, hx1, cy - 24, cy + 8, 14)
     heat = np.maximum(heat, hand * (0.48 - 0.3 * np.clip((xs - hx0) / (hx1 - hx0), 0, 1)))
+    # the lid's own handle, stacked above the body handle (the pressure cooker's tell)
+    lh = box(cx + hw - 40, cx + hw + 160, cy - 52, cy - 30, 11)
+    heat = np.maximum(heat, lh * (0.4 - 0.24 * np.clip((xs - cx - hw + 40) / 200, 0, 1)))
     # whistle stem + weight: the hottest point
     stem = box(cx - 10, cx + 10, cy - 58, cy - 10, 5)
     wt = box(cx - 24, cx + 24, cy - 104, cy - 56, 12)

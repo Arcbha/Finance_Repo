@@ -917,5 +917,36 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-11-28-s3": {
+  "date": "2026-11-28",
+  "title": "Slide 3 art: the pressure is still building",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-28",
+  "story": "evening-2026-11-28",
+  "recipe": "thermal-cooker",
+  "recipes": [
+   "thermal-cooker"
+  ],
+  "moves": [
+   "thermal-camera-posterised-object",
+   "steam-curl-as-follow-pointer",
+   "thermal-hud-corner-brackets",
+   "open-lower-left-text-field"
+  ],
+  "newMove": "thermal-camera-posterised-object",
+  "palette": "colour tokens come from color.json (the colorist; same palette as the cover and the carousel)",
+  "fonts": {
+   "display": "none",
+   "body": "none (no baked text)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-28-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-28-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
