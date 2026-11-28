@@ -150,8 +150,9 @@ still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `super
 - **Redraw** (the default): the parts you take — figure, pose, props, texture, composition — are rebuilt in code at full size; the
   small picture is only the guide, so its pixels never reach the post.
 - **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
-  link, the artist's page, a reverse image search) and use that. If none, upscale (Real-ESRGAN ×4 where installed, else Lanczos +
-  unsharp, then clean the artefacts) to at least its shown size × the render scale, and look at a 100 % crop before it ships.
+  link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
+  (Real-ESRGAN x4plus on this machine; `--lanczos` for the plain enlarge). Make both, look at a 100 % crop of each and keep the
+  cleaner one: the AI sharpens edges and texture but can smear fine repeating detail (chains, lettering), then clean the artefacts.
 - Gate "Picture resolution" (poster.py) fails any `<img>` the browser blows up past ×1.25; `data-lowres-ok` only for a deliberate
   pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
 - Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.

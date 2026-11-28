@@ -38,7 +38,7 @@ Nothing else.
 For each chosen shot:
 1. **Download or seek:** download into `studio/reels/<slug>/assets/clips/` (or seek remotely with ffmpeg for huge NASA masters).
 2. **Crop:** 9:16 on the subject, with no source captions or logos and nothing key in the subtitle band (y 1240–1480).
-3. **Upscale:** small sources with Real-ESRGAN ×4 (`tools/sr.py` pattern); cosmic sources with Lanczos + unsharp.
+3. **Upscale:** small sources with Real-ESRGAN ×4 (`python3 engine/upscale.py <file> --min-short 1920`); cosmic sources with Lanczos + unsharp.
 4. **Frames:** write 48–60 frames to `build/frames-section/<name>/`.
 5. **Log:** source URL + timecode in notes.md. Licences never limit a pick — any footage or image on the internet is fair game (editor 2026-11-27, PLAYBOOK P12).
 Report any fetch that failed, by name. Never a placeholder.
