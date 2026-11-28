@@ -62,7 +62,8 @@ bookmark that fits the subject (`schedule.py art auto <date> --slot <edition>` �
 ## 5. The deep-dive carousel (8 slides, no summary slide)
 
 A macro or sector deep dive is made practical (SCRIPT-RULEBOOK §11, editor 2026-11-28): named companies, the P&L / balance-sheet
-effect in the same slide as the cause, and what their stocks did.
+effect in the same slide as the cause, and what their stocks did — named companies first; only if the news can't be tied to
+named companies, the closest practical capital-market or sector impact (sector index, yields, rupee, FD/loan rates).
 
 | # | slot | job |
 |---|---|---|

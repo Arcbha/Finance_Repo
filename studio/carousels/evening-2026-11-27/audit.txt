@@ -1,5 +1,5 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:22 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:25 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
@@ -24,7 +24,7 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:22 UTC
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Depth (not flat) · cinema/flat 1: 3.6/0% · 2: 3.4/33% · 3: 3.0/11% · 4: 3.1/42% · 5: 3.1/19% · 6: 2.8/1% · 7: 3.7/12% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
-✓ Practical · macro → HDFC Bank, Axis Bank, IDFC First, ICICI Bank, PNB, Canara Bank · effect on slide 5 · price moves on screen · want a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)
+✓ Practical · macro → HDFC Bank, Axis Bank, IDFC First, ICICI Bank, PNB, Canara Bank · effect on slide 5 · moves on screen · want a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)
 ✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 70 px from an edge (36 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · evening-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption

@@ -111,7 +111,14 @@ a hook / rehook sentence that isn't actually in the narration.
 holds a bank. Not in language 'if you hold this stock the…' but in the same slide mentioning that Banks' P&L is now expected to
 be… Always take a theoretical news to practical terms: mention bank names, a few, and which bank has shortfalls or which bank's
 stock price went up or down, so a theoretical macro news becomes practical news with cause and effects."
-- **Every macro / policy / sector post lands on named companies.** At least one slide (usually BODY 2 or the proof slide) names
+- **Order of priority** (editor 2026-11-28: "this should be first priority; if the news is such that it cannot be put forth like
+  that, then it moves to the closest practical impact on the capital market or sector"):
+  1. **First priority — named listed companies** (below). Always try this first.
+  2. **Only if the news genuinely can't be tied to named companies** (no company is evidenced as hit, or the link would need a
+     guess): fall back to the **closest practical impact on the capital market or a sector** — a sector index (Bank Nifty, Nifty IT,
+     Nifty Auto …), bond yields, the rupee, FD / loan rates, fund flows — stated as cause → effect with its own figure and move
+     (two sources). Record why in `carousel.json` `practical.fallback` (`why` + `impact`). Never skip both.
+- **Every macro / policy / sector post lands on named companies** (priority 1). At least one slide (usually BODY 2 or the proof slide) names
   2–4 listed companies the story hits, with the measure that makes them exposed (loan-to-deposit ratio, CD borrowing, debt, export
   share …) — two sources per figure, as always.
 - **Say the P&L / balance-sheet effect in a plain statement, in the same slide as the cause.** "Banks pay more for money while
