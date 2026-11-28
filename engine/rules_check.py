@@ -192,6 +192,14 @@ docs_retry = [p for p in ["CLAUDE.md", "AGENTS.md", "studio/jobs/README.md", "st
               and want_sorted not in read(p)]
 check("build-now retry minutes in the docs", not docs_retry, (", ".join(docs_retry) + f" — cron fires {want_sorted} IST") if docs_retry else want_sorted)
 
+# ---------------------------------------------------------------- 5b · chat runs restart by themselves (editor 2026-11-28)
+check("Chat auto-restart · kick.sh runs jobs.py autoqueue", "jobs.py autoqueue" in read("engine/kick.sh"))
+check("Chat auto-restart · schedule.yml runs jobs.py autoqueue", "jobs.py autoqueue" in read(".github/workflows/schedule.yml"))
+check("Chat auto-restart · build-now knows kind continue", "\"continue\"" in read("engine/build_now.py") and "kind == 'continue'" in read(".github/workflows/build-now.yml")
+      and "kind `continue`" in read("engine/prompts/build-now.md"))
+every = [k for k in sched.get("kick", []) if re.search(r"\s\*(/[1-3])?\s+\*\s+\*\s+\*\s*$", k.get("cron", ""))]
+check("Chat auto-restart · a kick every ≤ 3 h, every day", bool(every), ", ".join(k["name"] for k in every) or "no RM kick task fires all day, every day (scheduler.json)")
+
 # ---------------------------------------------------------------- 6 · the account plan and the holiday list
 NAMES = {"main": "Google", "B": "Outlook", "A": "A"}
 dd = read("studio/schedule/DEEPDIVE.md")

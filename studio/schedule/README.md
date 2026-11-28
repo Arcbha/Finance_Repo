@@ -120,6 +120,7 @@ bookmarks that have pictures.
 | Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
 | Live bar → Needs you in the Claude app → Open the chat | — (job on a `claude/*` branch, `where: chat`, `session_url`) | you answer in that chat |
 | Live bar → Retry | same kind again | — |
+| (nothing — automatic) a chat job silent for 60 min | `continue` (`branch`, `from_updated`; by `jobs.py autoqueue` on every RM kick + hourly schedule.yml) | merge the chat's branch, `jobs.py adopt`, carry the job on (studio/jobs/README.md § 2) |
 | Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` **and** the RM kick scheduled tasks → `engine/kick.sh` (E-057) | build-now |
 
 - **build-now** runs requests oldest first, one at a time, and dispatches itself again while any wait.

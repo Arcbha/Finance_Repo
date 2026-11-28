@@ -7,7 +7,7 @@
 # "limited" with retry_at, the partial work is saved, and the half-hourly schedule below continues it by itself after the reset.
 # Queue: requests run oldest first, one at a time; after each run the workflow dispatches itself again while any wait.
 # Live bar: engine/live_push.sh pushes studio/live.json to the `live` branch every ~40 s (stage, agent, account).
-# Kinds: carousel · poster · reel (visual) · premarket · postmarket · revise · rate · resume (engine/build_now.py). Claude gets no
+# Kinds: carousel · poster · reel (visual) · premarket · postmarket · revise · rate · resume · continue (engine/build_now.py). Claude gets no
 # git credentials.
 name: build-now
 on:
@@ -73,6 +73,27 @@ jobs:
             if [ -f "$m" ] && python -c "import json,re,sys;j=json.load(open('$m'));sys.exit(0 if (not re.search(r'https?://',j.get('url') or '')) or j.get('read') or j.get('read_error') else 1)"; then echo "story ready"; break; fi
             echo "waiting for the link to be read… ($i)"; sleep 15
           done
+      - name: Bring in the chat run's branch (kind continue — jobs.py autoqueue, editor 2026-11-28)
+        if: steps.req.outputs.kind == 'continue'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BR: ${{ steps.req.outputs.branch }}
+        run: |
+          # the job's work lives on its claude/ branch: merge it into main here, then Claude carries the job on and
+          # "Save to main" lands both. History deep enough for a merge base: the last 30 days of both, then more if needed.
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          cp "studio/schedule/build/${{ steps.req.outputs.id }}.json" /tmp/req.json
+          git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
+          git fetch -q --shallow-since="$(date -d '30 days ago' +%F)" "$url" "+refs/heads/main:refs/remotes/o/main" "+refs/heads/$BR:refs/remotes/o/job"
+          git merge-base refs/remotes/o/main refs/remotes/o/job >/dev/null || git fetch -q --deepen=2000 "$url" "+refs/heads/main:refs/remotes/o/main" "+refs/heads/$BR:refs/remotes/o/job"
+          git checkout -q -B main refs/remotes/o/main
+          if ! git merge --no-edit -q -m "Merge $BR (chat run continued by build-now)" refs/remotes/o/job; then
+            git merge --abort
+            echo "Could not continue: $BR conflicts with main — open the chat and /resume it, or merge it by hand." > /tmp/claude.txt
+            exit 1
+          fi
+          cp /tmp/req.json "studio/schedule/build/${{ steps.req.outputs.id }}.json"    # keep our "running" mark
+          echo "✓ merged $BR into main"
       - name: Tools (studio engine, browser, ffmpeg, Claude Code)
         if: steps.req.outputs.slug != ''
         run: |

@@ -26,6 +26,12 @@ on WHICH branch, and what the next step was.
     python3 engine/jobs.py merge <id>       ask the automerge Action to merge this branch into main (scheduled runs have no
                                             GitHub tools; RM Inbox previews read main) — .github/workflows/automerge.yml
     python3 engine/jobs.py list | brief     brief = one block for the SessionStart hook (no output when nothing is open)
+    python3 engine/jobs.py autoqueue        chat runs restart by themselves (editor 2026-11-28: "make chat runs restart
+                                            automatically too"): every chat job that is open (not blocked) and untouched
+                                            for STALL_MIN (60) minutes gets a build-now request of kind "continue" — GitHub
+                                            merges the chat's branch and carries the job on, with account failover and the
+                                            usage-limit wait. Run by engine/kick.sh (RM kick) and schedule.yml; prints
+                                            "QUEUED <n>". At most 3 continues per job.
 
 A job is never resumed past a gate that needs the editor: those are `block`ed, and /resume reports them instead.
 """
@@ -36,6 +42,9 @@ from pathlib import Path
 ROOT = Path(os.environ.get("RM_JOBS_ROOT") or Path(__file__).resolve().parent.parent)   # override for tests
 JOBS = ROOT / "studio/jobs"
 LEASE_MIN = int(os.environ.get("RM_JOB_LEASE_MIN", "30"))
+STALL_MIN = int(os.environ.get("RM_JOB_STALL_MIN", "60"))   # a chat job untouched this long is continued on GitHub
+MAX_CONTINUES = 3
+BUILD = ROOT / "studio/schedule/build"
 FETCH_S = int(os.environ.get("RM_JOB_FETCH_S", "25"))
 
 
@@ -78,7 +87,40 @@ def where():
     return {"where": "computer"}
 
 
+def taken_over(jid, held=""):
+    """a chat that comes back after its job was handed to GitHub (autoqueue) must not run the same job twice: returns why,
+    or "" — a continue request for this job on main that is pending/running/limited, or main's copy run by GitHub later"""
+    if os.environ.get("GITHUB_ACTIONS") or os.environ.get("RM_JOBS_FORCE") or not os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID"):
+        return ""
+    scan = scan_git()
+    g = (lambda *a: subprocess.run(["git", "--git-dir", str(scan), *a], capture_output=True, text=True)) if scan else git
+    try:
+        subprocess.run(["git", *(["--git-dir", str(scan)] if scan else []), "fetch", "-q", *(["--depth=1"] if scan else []), "origin",
+                        "+refs/heads/main:refs/remotes/origin/main"], cwd=ROOT, capture_output=True, timeout=FETCH_S)
+    except subprocess.TimeoutExpired:
+        return ""
+    for n in g("ls-tree", "--name-only", "refs/remotes/origin/main:studio/schedule/build").stdout.split():
+        try:
+            r = json.loads(g("show", f"refs/remotes/origin/main:studio/schedule/build/{n}").stdout)
+        except Exception:
+            continue
+        if r.get("kind") == "continue" and r.get("slug") == jid and r.get("status") in ("pending", "running", "limited"):
+            return f"build-now is continuing it on GitHub (request {n[:-5]}, {r.get('status')})"
+    try:
+        m = json.loads(g("show", f"refs/remotes/origin/main:studio/jobs/{jid}.json").stdout)
+    except Exception:
+        return ""
+    # main's copy was moved on by GitHub after the checkpoint this chat holds (a /resume adopt holds main's copy: allowed)
+    if m.get("where") == "github" and m.get("status") in ("open", "done") and ts(m.get("updated", "")) > ts(held):
+        return f"GitHub took it over ({m.get('status')}, stage {m.get('stage')}, {m.get('updated')})"
+    return ""
+
+
 def save(j, msg):
+    why = taken_over(j["id"], j.get("updated", "")) if os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID") else ""
+    if why:
+        sys.exit(f"✗ job {j['id']}: {why}. Stop here and tell the editor; RM Inbox shows its progress. To take it back on purpose, "
+                 f"re-run with RM_JOBS_FORCE=1 (then the GitHub run must be stopped).")
     JOBS.mkdir(parents=True, exist_ok=True)
     j["updated"] = now()
     j["branch"] = branch()
@@ -132,6 +174,12 @@ def scan_git():
         subprocess.run(["git", "init", "-q", "--bare", str(scan)], capture_output=True)
         (scan / "objects/info").mkdir(parents=True, exist_ok=True)
         (scan / "objects/info/alternates").write_text(str(common / "objects") + "\n")
+    # the borrowed objects stop where the checkout's history is cut: the scan repo must know those cut points, or a fetch
+    # walks into missing parents ("remote did not send all necessary objects")
+    cut = set((common / "shallow").read_text().split()) if (common / "shallow").exists() else set()
+    have = set((scan / "shallow").read_text().split()) if (scan / "shallow").exists() else set()
+    if cut - have:
+        (scan / "shallow").write_text("".join(f"{c}\n" for c in sorted(cut | have)))
     url = git("remote", "get-url", "origin").stdout.strip()
     subprocess.run(["git", "--git-dir", str(scan), "remote", "remove", "origin"], capture_output=True)
     subprocess.run(["git", "--git-dir", str(scan), "remote", "add", "origin", url], capture_output=True)
@@ -191,10 +239,47 @@ def line(j):
             + (f" · next: {j['next']}" if j.get("next") else "") + (f" · BLOCKED: {j['blocked']}" if j.get("status") == "blocked" else ""))
 
 
+def autoqueue(jobs):
+    """chat jobs that stopped (open, not blocked, untouched for STALL_MIN) → one build-now "continue" request each"""
+    from zoneinfo import ZoneInfo
+    cut = datetime.now(timezone.utc) - timedelta(minutes=STALL_MIN)
+    reqs = []
+    for p in sorted(BUILD.glob("*.json")):
+        try:
+            reqs.append(json.loads(p.read_text()))
+        except ValueError:
+            pass
+    n = 0
+    for j in jobs.values():
+        if j.get("status") != "open" or j.get("where") != "chat" or ts(j.get("updated", "")) >= cut or not str(j.get("branch", "")).startswith("claude/"):
+            continue
+        mine = [r for r in reqs if r.get("kind") == "continue" and r.get("slug") == j["id"]]
+        if any(r.get("status") in ("pending", "running", "limited") for r in mine):
+            continue
+        if any(r.get("from_updated") == j.get("updated") for r in mine):      # already continued from this very checkpoint
+            continue
+        if len(mine) >= MAX_CONTINUES:
+            print(f"SKIP {j['id']}: continued {len(mine)} times already — needs a look (RM Inbox / /resume)")
+            continue
+        ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+        stem = f"build-{ist:%Y%m%d-%H%M%S}-continue-{j['id']}"[:90]
+        BUILD.mkdir(parents=True, exist_ok=True)
+        k = 2
+        while (BUILD / f"{stem}.json").exists():                    # never overwrite an earlier request's record
+            stem = f"build-{ist:%Y%m%d-%H%M%S}-{k}-continue-{j['id']}"[:90]; k += 1
+        (BUILD / f"{stem}.json").write_text(json.dumps({
+            "slug": j["id"], "kind": "continue", "branch": j["branch"], "from_updated": j.get("updated"),
+            "note": f"Chat run stopped at stage {j.get('stage')} (last checkpoint {j.get('updated')}); next: {j.get('next', '—')}",
+            "added": ist.isoformat(timespec="seconds"), "status": "pending", "by": "auto-resume"}, indent=2, ensure_ascii=False) + "\n")
+        print(f"CONTINUE {j['id']} from {j['branch']} (stage {j.get('stage')}, last checkpoint {j.get('updated')}) → {stem}")
+        n += 1
+    return n
+
+
 # ---------------------------------------------------------------- commands
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge"])
+    ap.add_argument("cmd", choices=["start", "stage", "beat", "block", "unblock", "done", "next", "adopt", "list", "brief", "merge", "autoqueue"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
@@ -213,7 +298,8 @@ def main():
             j["next"] = a.next
         history(j, "start", A[1])
         save(j, f"job {A[0]}: start — {A[1]}")
-        print(f"job {A[0]} open · auto-resume: if a scheduled task id is in studio/jobs/autoresume.json, enable it")
+        print(f"job {A[0]} open · if this chat stops (usage limit, closed tab) the job continues on GitHub after {STALL_MIN} min "
+              "without a checkpoint — so checkpoint every stage, and `jobs.py block` before waiting on the editor")
     elif a.cmd == "stage":
         if len(A) < 2:
             sys.exit("stage <id> <stage>")
@@ -272,6 +358,8 @@ def main():
             print("RESUME " + line(ready[0]))
         else:
             print("NONE" + (f" (still running elsewhere, lease {LEASE_MIN} min: " + ", ".join(j["id"] for j in open_) + ")" if open_ else ""))
+    elif a.cmd == "autoqueue":
+        print(f"QUEUED {autoqueue(all_jobs(not a.no_fetch))}")
     elif a.cmd in ("list", "brief"):
         jobs = all_jobs(not a.no_fetch)
         live = [j for j in jobs.values() if j.get("status") in ("open", "blocked")]

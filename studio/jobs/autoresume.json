@@ -3,5 +3,5 @@
  "trigger_id": null,
  "was": "trig_01FaDVV7rsEMt3g5pD7dgc6D (RM auto-resume) \u2014 not on the account (get_trigger: not found, audit 2026-11-28)",
  "why": "a scheduled task that starts a fresh session gets no Finance_Repo checkout and no git credentials (studio/schedule/scheduler.json), so it can't resume a job",
- "instead": "GitHub runs: build-now resumes itself (account failover, :07/:37 cron, RM kick nudges). Chat runs: /resume in a new chat (the SessionStart hook lists the job) or npm run autoresume in a codespace."
+ "instead": "GitHub runs: build-now resumes itself (account failover, :11/:41 cron, RM kick nudges). Chat runs (2026-11-28): jobs.py autoqueue on every RM kick + hourly schedule.yml hands a chat job silent for 60 min to build-now (kind continue). Codespace: npm run autoresume."
 }

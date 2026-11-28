@@ -2,7 +2,7 @@
 description: Resume unfinished studio work after a usage limit, a reclaimed container or a restart — finds the open job in studio/jobs (on any branch), merges its work and continues at its stage.
 argument-hint: "[job id]"
 ---
-Resume (editor 2026-11-25: "after the time limit the agents automatically start working again and resume where they left"). Rules: `studio/jobs/README.md`.
+Resume (editor 2026-11-25: "after the time limit the agents automatically start working again and resume where they left"). Rules: `studio/jobs/README.md`. A chat job left silent for an hour is also continued on GitHub by itself (`jobs.py autoqueue` → build-now `continue`); `/resume` is for continuing it here on purpose.
 
 1. `python3 engine/jobs.py next` (with `$1`: `python3 engine/jobs.py list` and take job `$1`).
    - `NONE` → reply `Nothing to resume.` plus any BLOCKED job from `python3 engine/jobs.py brief` (its question, one line each). Stop.
