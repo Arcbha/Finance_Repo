@@ -133,7 +133,14 @@ MEASURE_JS = """() => {
                  return Math.abs(sx / sy - 1) > 0.02 ? +(sx / sy).toFixed(3) : 0 })() });
   }
   const fonts = [...document.fonts].filter(f => f.status === 'error').map(f => f.family);
-  return { texts: out, failedFonts: fonts };
+  // pictures: how much the browser had to blow each <img> up (editor 2026-11-28: bookmarks come in small — never shown soft)
+  const imgs = [...document.images].filter(i => i.naturalWidth && i.getBoundingClientRect().width > 40).map(i => {
+    const r = i.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    return { src: (i.getAttribute('src') || '').split('/').pop().slice(0, 60), nat: [i.naturalWidth, i.naturalHeight],
+             shown: [Math.round(r.width), Math.round(r.height)], up: +Math.max(r.width * dpr / i.naturalWidth, r.height * dpr / i.naturalHeight).toFixed(2),
+             ok: i.hasAttribute('data-lowres-ok') };
+  });
+  return { texts: out, failedFonts: fonts, imgs };
 }"""
 
 
@@ -207,6 +214,9 @@ def audit(slug, d, spec, m, png):
     sq = [f"'{x['text'][:18]}' ×{x['squeeze']}" for x in m["texts"] if x.get("squeeze")]
     check("Type style", len(fams) <= 2 and not sq, f"{' + '.join(fams) or '—'}" + (f" · squeezed: {', '.join(sq[:3])}" if sq else " · no squeezed type"),
           "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
+    soft = [f"{i['src']} {i['nat'][0]}×{i['nat'][1]} shown {i['shown'][0]}×{i['shown'][1]} (×{i['up']})" for i in m.get("imgs", []) if i["up"] > 1.25 and not i["ok"]]
+    check("Picture resolution", not soft, "; ".join(soft[:3]) or f"{len(m.get('imgs', []))} picture(s), none blown up past ×1.25",
+          "a small picture is never shown soft: redraw it in code, find the high-res original, or upscale (Lanczos+unsharp / Real-ESRGAN) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
     check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
           "use a family from engine/runtime/fonts/library.css")
     T = m["texts"]

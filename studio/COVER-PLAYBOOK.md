@@ -144,6 +144,18 @@ replaced. Two fixes, both guidance for the artist, not fences:
 The audit shows "Art lineage" as a note (◦), never a fail.
 This overrides "code-built only" (§7b), "a photo is raw material only" (§7c) and "never copy a reference's subject" wherever they appear.
 
+## 7f. Small pictures come out full resolution (editor 2026-11-28: "I am uploading images in small resolution — Claude will redevelop parts of it as high resolution as per our benchmarks?")
+Bookmarks and editor art often arrive small (phone screenshots, saved thumbnails). Their size never limits the post: every post
+still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `supersample`). Whatever route §7d picks:
+- **Redraw** (the default): the parts you take — figure, pose, props, texture, composition — are rebuilt in code at full size; the
+  small picture is only the guide, so its pixels never reach the post.
+- **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
+  link, the artist's page, a reverse image search) and use that. If none, upscale (Real-ESRGAN ×4 where installed, else Lanczos +
+  unsharp, then clean the artefacts) to at least its shown size × the render scale, and look at a 100 % crop before it ships.
+- Gate "Picture resolution" (poster.py) fails any `<img>` the browser blows up past ×1.25; `data-lowres-ok` only for a deliberate
+  pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
+- Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.
+
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
 but make things basis the news that follows." Refined the same day, on the green-bull cover (`market-rally-nov25`): "not necessary all
