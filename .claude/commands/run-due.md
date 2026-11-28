@@ -1,5 +1,5 @@
 ---
-description: Run every scheduled post whose time has come (studio/schedule) — the RM scheduler scheduled task calls this at 07:45, 12:45, 17:45 and 21:45 IST; also safe to run by hand.
+description: Run every scheduled post whose time has come (studio/schedule) — reels and custom items only (pre/post-market and deep dives go through GitHub schedule.yml + RM kick → build-now); no scheduled task calls it now — run it by hand, or from a one-shot scheduled task made for a scheduled reel/custom item.
 ---
 Scheduled runs (editor 2026-11-25: "scheduling the backend of a post for a run in the future"). Spec: `studio/schedule/README.md`.
 

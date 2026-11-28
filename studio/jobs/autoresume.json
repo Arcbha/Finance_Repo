@@ -1,7 +1,7 @@
 {
- "trigger_id": "trig_01FaDVV7rsEMt3g5pD7dgc6D",
- "name": "RM auto-resume",
- "schedule": "hourly at :50 UTC, fresh cloud session running /resume",
- "enabled_when": "a job is open — enable it (update_trigger enabled=true) right after `jobs.py start` in a cloud session; /resume disables it when nothing is open",
- "limits": "fired sessions carry no connectors (no GitHub MCP): they run jobs.py merge <id>; .github/workflows/automerge.yml merges into main"
+ "status": "retired",
+ "trigger_id": null,
+ "was": "trig_01FaDVV7rsEMt3g5pD7dgc6D (RM auto-resume) \u2014 not on the account (get_trigger: not found, audit 2026-11-28)",
+ "why": "a scheduled task that starts a fresh session gets no Finance_Repo checkout and no git credentials (studio/schedule/scheduler.json), so it can't resume a job",
+ "instead": "GitHub runs: build-now resumes itself (account failover, :07/:37 cron, RM kick nudges). Chat runs: /resume in a new chat (the SessionStart hook lists the job) or npm run autoresume in a codespace."
 }

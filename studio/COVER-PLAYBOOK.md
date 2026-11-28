@@ -14,7 +14,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | # | Rule | What it means for us | Gate |
 |---|---|---|---|
 | 1 | **Say one thing** | one message; a second idea moves to slide 2 (no kicker that carries a second claim) | `coverTest.oneThing` (the single message, in one line) |
-| 2 | **Make it big** | readable on a phone at arm's length: the claim's largest line ≥ 120 px on the 1080 canvas, the claim ≤ 10 words | `coverTest.typePx` ≥ 120 · words ≤ 10 |
+| 2 | **Make it big** | readable on a phone at arm's length: the claim's largest line ≥ 120 px on the 1080 canvas, the claim ≤ 9 words (one limit everywhere: engine/carousel.py gate "Cover headline", 2026-11-28) | `coverTest.typePx` ≥ 120 · words ≤ 9 |
 | 3 | **Contrast is king** | dark ground + bright type (or the reverse); never mid-tone on mid-tone | `coverTest.contrast` ≥ 7 (measured ratio of claim type on its ground) |
 | 4 | **Claim, not topic** | "Three US buyers are squeezing India's drugmakers" provokes; "Indian pharma exports" describes | the title has a verb; `coverTest.claim` true |
 | 5 | **Leave a gap** | tease the answer, never give it away: the cover opens the question slide 2 starts to answer | `coverTest.gap` (the open question, in one line) |

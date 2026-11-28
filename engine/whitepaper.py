@@ -102,7 +102,7 @@ CAROUSEL_RULEBOOKS = [
     ("studio/COVER-PLAYBOOK.md", "the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story"),
     ("studio/POSTERS.md", "the poster-artist's taste memory (covers and posters)"),
     ("studio/follow/README.md", "the follow calls: slide 3 footer + arrow, the solo follow slide at the end"),
-    (".claude/commands/premarket.md · postmarket.md", "the 9-slide pre-market and post-market formats"),
+    (".claude/commands/premarket.md · postmarket.md", "the 8-slide pre-market and post-market formats"),
     ("studio/schedule/README.md", "schedules, the artwork shelf, build-now from the app"),
 ]
 CAROUSEL_CMDS = ["/carousel", "/premarket", "/postmarket", "/poster", "/color", "/run-due", "/resume", "/rate", "/study", "/consolidate"]

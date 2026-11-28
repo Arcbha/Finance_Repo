@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # engine/kick.sh — the second clock for scheduled posts (E-057, editor 2026-11-27: "it's a simple instruction").
 # GitHub drops most cron events of .github/workflows/schedule.yml (27 Nov: 2 runs out of ~20; the 07:00 and 15:20 timers
-# never fired), so claude.ai scheduled tasks (RM kick · 07:01 / 10:31 / 11:31 / 15:21 / 18:31 / 19:31 IST, Mon–Fri) run
+# never fired), so claude.ai scheduled tasks (RM kick · 07:02 / 10:32 / 11:32 / 15:22 / 18:32 / 19:32 IST, Mon–Fri — ids in studio/schedule/scheduler.json) run
 # this too. It does exactly what schedule.yml does — queue every due run for build-now — and lands it on a claude/ branch
 # whose commit starts "schedule: kick"; the automerge Action merges that into main and starts build-now.
 # Safe to run any time and any number of times: a run already queued has studio/schedule/runs/<date>-<id>.json.

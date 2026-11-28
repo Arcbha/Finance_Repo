@@ -1,7 +1,7 @@
 # The hourly scheduler for carousel-kind posts (editor 2026-11-26: "carousels: everything from the app"). At :45 IST every hour
 # it starts every due carousel / poster / premarket / postmarket / deep-dive menu / midday / evening run (studio/schedule: recurring.json + items from RM Inbox →
 # Newsroom → Schedule) and hands each to the build-now Action as a request — so they use the Claude account pool with
-# failover (engine/claude_run.sh) and show in RM Inbox's live bar. Reels and custom runs stay with /run-due (claude.ai RM scheduler).
+# failover (engine/claude_run.sh) and show in RM Inbox's live bar. Reels and custom runs stay with /run-due (no scheduled task: by hand or a one-shot task). Second clock: the RM kick tasks → engine/kick.sh.
 # No Claude here: a few seconds of Python when nothing is due.
 name: schedule
 on:

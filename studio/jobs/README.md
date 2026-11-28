@@ -27,9 +27,12 @@ Every multi-step run (`/reel`, `/carousel`, `/poster`, `/study`, long fixes) is 
   `main`, `jobs.py adopt` merges that branch into the new session's branch, and the job's command continues at its
   stage. A job touched in the last 30 min is still running somewhere and is left alone (`RM_JOB_LEASE_MIN`).
 - **Automatic restart:**
-  - *Cloud sessions (claude.ai/code, phone):* the **RM auto-resume** scheduled task (id in `autoresume.json`) starts a
-    fresh session that runs `/resume`. Enabled while a job is open, disabled by `/resume` when none is left, so it
-    costs nothing when idle. Hourly at :50 UTC; a firing that hits a still-active limit just fails and the next one, after the reset, resumes. **Enable it right after `jobs.py start` in any cloud session** (`update_trigger` `enabled=true`). Fired sessions have no GitHub MCP: they run `jobs.py merge <id>` and the automerge Action merges the branch into main.
+  - *GitHub runs (build-now):* continue by themselves — a usage limit moves the task to the next Claude account, or parks the
+    request until the reset; build-now's :11/:41 cron and every RM kick (`engine/kick.sh`) restart it.
+  - *Cloud chat sessions (claude.ai/code, phone):* **no automatic restart** — the old auto-resume task no longer exists
+    (`trig_01FaDVV7rsEMt3g5pD7dgc6D`, checked 2026-11-28), and a scheduled task that starts a fresh session
+    gets no Finance_Repo checkout or git credentials (`studio/schedule/scheduler.json`), so it couldn't resume anything. Open a
+    new chat after the reset: the SessionStart hook lists the job and the agent offers `/resume`.
   - *Codespace / own computer:* `npm run autoresume` (Claude Code) or `npm run autoresume -- --agent opencode`
     — runs `/resume`, reads the reset time from the limit message ("resets 3pm", `limit reached|<epoch>`), sleeps until
     then + 2 min and runs it again, until nothing is open. OpenRouter credits don't refill with time: it retries every

@@ -833,3 +833,21 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   "Audit read every slide" fails a slide with copy whose page yielded no measured text · "Whitespace" ≤ 10 lines of body/caption
   text and ≤ 60 % of the slide's height carrying text · "Claims as sourced": no cause on a price move unless
   practical.causeSourced, and every forecast / "most exposed" / "will hit" names who says it. Posts before 2026-11-28 exempt.
+
+## E-061 · 2026-11-28 · Rules that drifted apart — agents followed the stale copy
+- Symptom (editor): "when we run things sometimes rules are not followed or missed, and only when we ask questions it starts
+  working." The audit found the same rule written differently in different files: CLAUDE.md, AGENTS.md, STATE.md and the
+  /premarket, /postmarket and /run-due descriptions still said 07:45 / 17:45 IST and "RM scheduler → /run-due" after the posts
+  moved to 07:00 / 15:20 and the RM kick clock (the RM scheduler never existed, E-059); AGENTS.md said "9-slide formats" while
+  the commands said 8; the cover claim was "≤ 10 words" in COVER-PLAYBOOK, /carousel and the poster-artist but ≤ 9 in the gate;
+  /carousel, /poster and /reel told the agent to enable an auto-resume scheduled task that no longer exists; the build-now
+  prompt said deep dives "never repeat" pre/post stories while DEEPDIVE §3 allows the day's big story; docs said a :07/:37
+  retry cron that fires at :11/:41; sources still "ET, Mint and Google News" after 2026-11-26. The pre/post/deep-dive 8-slide
+  format was prose only, with no gate. The SessionStart hook (`jobs.py brief`, 40 s timeout) did a full fetch of every claude/*
+  branch on a fresh shallow checkout (~60 s, 3 GB), so it timed out and never showed open jobs.
+- Cause: a rule with a number, time or name lived in several files; each change updated some of them. Nothing compared them.
+- Rule + checks: `engine/rules_check.py` (runs in the SessionStart hook and /handoff) compares post times with both clocks,
+  formats and word limits with the engine gates, the account plan with recurring.json, retired names, agent models, hook
+  timing and the STATE/PLAYBOOK caps; every ✗ is fixed before other work. New gate "Format slides" (engine/carousel.py):
+  pre-market, post-market and deep-dive posts are exactly 8 slides. `jobs.py` fetches branch tips only (depth 1 on a shallow
+  checkout, time-boxed 25 s); hook timeout 60 s. A rule written in more than one place gets a check in rules_check.py.
