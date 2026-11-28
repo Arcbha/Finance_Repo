@@ -302,8 +302,17 @@ def audit(slug, d, spec, m, png):
     last = sorted(reg.items(), key=lambda kv: kv[1].get("date", ""))[-1:] if reg else []
     if last:
         lk, lv = last[0]
+        def _ground(pal, layers):          # palette may be a note string ("tokens from color.json"): read the lead layer's ground then
+            if isinstance(pal, dict) and pal.get("ground"):
+                return str(pal["ground"]).lower()
+            lp = (layers[0].get("pal") or {}) if layers else {}
+            return "|".join(str(lp.get(k, "")).lower() for k in ("ground_top", "ground_mid", "ground_bot", "ground"))
+        try:
+            lspec = json.loads((POSTERS / lk / "poster.json").read_text())
+        except Exception:  # noqa: BLE001
+            lspec = {}
         same = lv.get("recipe") == (spec["layers"][0]["recipe"] if spec["layers"] else "") and \
-            (lv.get("palette") or {}).get("ground", "").lower() == (spec.get("palette") or {}).get("ground", "").lower()
+            _ground(lv.get("palette"), lspec.get("layers") or []) == _ground(spec.get("palette"), spec.get("layers") or [])
         check("Rotation", not same or spec["mode"] == "replicate", f"vs {lk}: " + ("same lead recipe + ground" if same else "different"),
               "two posters in a row never share the lead recipe AND the ground colour")
     return "\n".join(rows) + "\n", ok

@@ -16,7 +16,10 @@
  "counter_on_light": "#2F6B45",
  "gain": "#9CC59A",
  "loss": "#D63CFF",
- "ground": ["#120A16", "#24102A"],
+ "ground": [
+  "#120A16",
+  "#24102A"
+ ],
  "base": "#120A16",
  "type": "#F4EEF0",
  "type_soft": "#B9A9BC",
@@ -25,17 +28,36 @@
  "tint": "#2E1636",
  "plate": "rgba(18,10,22,0.62)",
  "hairline": "rgba(244,238,240,0.18)",
- "thermal_ramp": ["#2A0E46", "#5E1A8A", "#D63CFF", "#E9A6FF", "#F7E8FF"],
+ "thermal_ramp": [
+  "#2A0E46",
+  "#5E1A8A",
+  "#D63CFF",
+  "#E9A6FF",
+  "#F7E8FF"
+ ],
  "ceiling_line": "#9CC59A",
  "explainer": {
-  "ground": ["#EFEAE2", "#E6E0D6"],
+  "ground": [
+   "#EFEAE2",
+   "#E6E0D6"
+  ],
   "type": "#1A1220",
   "accent_role": "ultraviolet is the thread: a glow on the dark cover/slides (the breach, 6.09%), deep violet ink #7E1C9E on oat slides (the one key number per slide)",
   "counter_role": "sage is the band and the calm: the 6% ceiling hairline, the 4% target, what stays inside; deep sage #2F6B45 on oat"
  },
  "cover": {
-  "ground": ["#120A16", "#24102A", "#2E1636"],
-  "glow": ["#2A0E46", "#5E1A8A", "#D63CFF", "#E9A6FF", "#F7E8FF"],
+  "ground": [
+   "#120A16",
+   "#24102A",
+   "#2E1636"
+  ],
+  "glow": [
+   "#2A0E46",
+   "#5E1A8A",
+   "#D63CFF",
+   "#E9A6FF",
+   "#F7E8FF"
+  ],
   "glow_note": "one mono-hue thermal bloom (core pale #F7E8FF, rim #5E1A8A) pushing up through the ceiling line, offset low-right, 4-8% of the frame; nothing else saturated",
   "ceiling": "#9CC59A",
   "ceiling_note": "the 6% ceiling as a single ruled sage hairline across the frame, broken where the glow passes",
@@ -46,14 +68,320 @@
  },
  "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=0.99,colorbalance=rs=0.02:bs=0.02:rh=-0.01:bh=0.02,vignette=PI/7,noise=alls=4:allf=t",
  "slides": {
-  "1": {"ground": ["#120A16", "#24102A"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#D63CFF", "counter": "#9CC59A", "palette": {"ground": "#120A16", "accent": "#D63CFF"}, "chromeInk": "light"},
-  "2": {"ground": ["#EFEAE2", "#E6E0D6"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#D9CFC6", "#2F6B45", "#7E1C9E"], "palette": {"ground": "#EFEAE2", "accent": "#7E1C9E"}, "chromeInk": "dark"},
-  "3": {"ground": ["#24102A", "#2A0E46"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2E1636", "#5E1A8A", "#E9A6FF"], "follow": "#9CC59A", "palette": {"ground": "#24102A", "accent": "#D63CFF"}, "chromeInk": "light"},
-  "4": {"ground": ["#E6E0D6", "#EFEAE2"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#C9D9C4", "#2F6B45", "#7E1C9E"], "palette": {"ground": "#E6E0D6", "accent": "#7E1C9E"}, "chromeInk": "dark"},
-  "5": {"ground": ["#D63CFF", "#C42EF0"], "ink": "#1A1220", "soft": "#2A0E46", "accent": "#1A1220", "gain": "#1A1220", "loss": "#1A1220", "shape": ["#E9A6FF", "#5E1A8A", "#F7E8FF"], "note_role": "WILD: the breach beat, the only slide where the heat owns the ground", "palette": {"ground": "#D63CFF", "accent": "#1A1220"}, "chromeInk": "dark"},
-  "6": {"ground": ["#120A16", "#1C0E22"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2E1636", "#9CC59A", "#D63CFF"], "palette": {"ground": "#120A16", "accent": "#D63CFF"}, "chromeInk": "light"},
-  "7": {"ground": ["#EFEAE2", "#F6F1EA"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#D9CFC6", "#1A1220", "#2F6B45"], "palette": {"ground": "#EFEAE2", "accent": "#7E1C9E"}, "chromeInk": "dark"},
-  "8": {"ground": ["#1C0E22", "#2E1636"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2A0E46", "#9CC59A", "#D63CFF"], "palette": {"ground": "#1C0E22", "accent": "#D63CFF"}, "chromeColors": {"wm": "#B9A9BC", "brand": "#F4EEF0", "swipe": "#D63CFF"}, "chromeInk": "light"}
+  "1": {
+   "ground": [
+    "#120A16",
+    "#24102A"
+   ],
+   "ink": "#F4EEF0",
+   "soft": "#B9A9BC",
+   "accent": "#D63CFF",
+   "counter": "#9CC59A",
+   "palette": {
+    "ground": "#120A16",
+    "accent": "#D63CFF"
+   },
+   "chromeInk": "light"
+  },
+  "2": {
+   "ground": [
+    "#EFEAE2",
+    "#E6E0D6"
+   ],
+   "ink": "#1A1220",
+   "soft": "#3D3442",
+   "accent": "#7E1C9E",
+   "gain": "#2F6B45",
+   "loss": "#7E1C9E",
+   "shape": [
+    "#D9CFC6",
+    "#2F6B45",
+    "#7E1C9E"
+   ],
+   "palette": {
+    "ground": "#EFEAE2",
+    "accent": "#7E1C9E"
+   },
+   "chromeInk": "dark",
+   "label": "#1A1220",
+   "label_soft": "#3D3442",
+   "line": "#2F6B45",
+   "label_plate": "rgba(239,234,226,0.82)",
+   "depth": {
+    "glow": "#5E1A8A",
+    "glow_max": 0.3,
+    "glow_x": 980,
+    "glow_y": 1380,
+    "glow_r": 720,
+    "rings": "#7E1C9E",
+    "rings_opacity": 0.1,
+    "rings_x": 960,
+    "rings_y": 1300,
+    "vignette_color": "#2A0E46",
+    "vignette_max": 0.3,
+    "vignette_cx": 0.35,
+    "vignette_cy": 0.35,
+    "vignette_r": 0.95,
+    "vignette_inner": 0.55,
+    "note": "depth lives low-right, under no type: a violet dusk pool (heat rising from below) + corner-weighted aubergine vignette; the text column stays on oat"
+   },
+   "fix_2026_11_28": "text never in sage: '6% ceiling' and '4% target' labels → label (#1A1220), 'Sep 5.54%' → label_soft; sage #2F6B45 = line token for the ceiling/target rules only (gain stays for marks)",
+   "ground_angle": 168,
+   "ground_stops": [
+    [
+     "#EFEAE2",
+     0
+    ],
+    [
+     "#E6E0D6",
+     0.66
+    ],
+    [
+     "#C9B8CC",
+     1
+    ]
+   ]
+  },
+  "3": {
+   "ground": [
+    "#24102A",
+    "#2A0E46"
+   ],
+   "ink": "#F4EEF0",
+   "soft": "#C9B8CC",
+   "accent": "#D63CFF",
+   "gain": "#9CC59A",
+   "loss": "#D63CFF",
+   "shape": [
+    "#2E1636",
+    "#5E1A8A",
+    "#E9A6FF"
+   ],
+   "follow": "#9CC59A",
+   "palette": {
+    "ground": "#24102A",
+    "accent": "#D63CFF"
+   },
+   "chromeInk": "light"
+  },
+  "4": {
+   "ground": [
+    "#E6E0D6",
+    "#EFEAE2"
+   ],
+   "ink": "#1A1220",
+   "soft": "#3D3442",
+   "accent": "#7E1C9E",
+   "gain": "#2F6B45",
+   "loss": "#7E1C9E",
+   "shape": [
+    "#C9D9C4",
+    "#2F6B45",
+    "#7E1C9E"
+   ],
+   "palette": {
+    "ground": "#E6E0D6",
+    "accent": "#7E1C9E"
+   },
+   "chromeInk": "dark",
+   "depth": {
+    "glow": "#5E1A8A",
+    "glow_max": 0.3,
+    "glow_x": 980,
+    "glow_y": 1380,
+    "glow_r": 720,
+    "rings": "#7E1C9E",
+    "rings_opacity": 0.1,
+    "rings_x": 960,
+    "rings_y": 1300,
+    "vignette_color": "#2A0E46",
+    "vignette_max": 0.3,
+    "vignette_cx": 0.35,
+    "vignette_cy": 0.35,
+    "vignette_r": 0.95,
+    "vignette_inner": 0.55,
+    "note": "depth lives low-right, under no type: a violet dusk pool (heat rising from below) + corner-weighted aubergine vignette; the text column stays on oat"
+   },
+   "ground_angle": 168,
+   "ground_stops": [
+    [
+     "#E6E0D6",
+     0
+    ],
+    [
+     "#EFEAE2",
+     0.66
+    ],
+    [
+     "#C9B8CC",
+     1
+    ]
+   ]
+  },
+  "5": {
+   "ground": [
+    "#2A3558",
+    "#222C4A"
+   ],
+   "ink": "#F4EEF0",
+   "soft": "#D9D2DE",
+   "accent": "#D63CFF",
+   "glow_core": "#F7E8FF",
+   "glow_halo": "rgba(214,60,255,0.35)",
+   "bar_up": "#9CC59A",
+   "bar_down": "#D63CFF",
+   "bar_label": "#F4EEF0",
+   "axis": "#D9D2DE",
+   "slat": "rgba(244,238,240,0.10)",
+   "gain": "#9CC59A",
+   "loss": "#D63CFF",
+   "shape": [
+    "#36416A",
+    "#9CC59A",
+    "#D63CFF"
+   ],
+   "depth": {
+    "glow": "#5E1A8A",
+    "glow_max": 0.35,
+    "glow_x": 900,
+    "glow_y": 1300,
+    "glow_r": 650,
+    "rings": "#D9D2DE",
+    "rings_opacity": 0.08,
+    "rings_x": 900,
+    "rings_y": 1150,
+    "vignette_color": "#0B0E1C",
+    "vignette_max": 0.5,
+    "vignette_cx": 0.35,
+    "vignette_cy": 0.3,
+    "vignette_r": 0.95,
+    "vignette_inner": 0.55,
+    "note": "no accent pour (V-02): a deep #5E1A8A pool low-right under the bars' empty side, cold diagonal ground; the only #D63CFF is the -8.0% bar + halo"
+   },
+   "note_role": "WILD by form, not by a flood: the thermal camera's COLD read. Slate-indigo ground (the cold end of the ironbow ramp) = where heat was expected and none showed: the stocks inflation should hurt went up (sage bars). One hot spot: Shriram Finance -8.0% as the only #D63CFF bar with a glow_halo, its figure in glow_core.",
+   "palette": {
+    "ground": "#2A3558",
+    "accent": "#D63CFF"
+   },
+   "chromeInk": "light",
+   "ground_angle": 165,
+   "ground_stops": [
+    [
+     "#36416A",
+     0
+    ],
+    [
+     "#2A3558",
+     0.38
+    ],
+    [
+     "#141A30",
+     1
+    ]
+   ]
+  },
+  "6": {
+   "ground": [
+    "#120A16",
+    "#1C0E22"
+   ],
+   "ink": "#F4EEF0",
+   "soft": "#B9A9BC",
+   "accent": "#D63CFF",
+   "gain": "#9CC59A",
+   "loss": "#D63CFF",
+   "shape": [
+    "#2E1636",
+    "#9CC59A",
+    "#D63CFF"
+   ],
+   "palette": {
+    "ground": "#120A16",
+    "accent": "#D63CFF"
+   },
+   "chromeInk": "light",
+   "dot_dim": "rgba(214,60,255,0.35)"
+  },
+  "7": {
+   "ground": [
+    "#EFEAE2",
+    "#F6F1EA"
+   ],
+   "ink": "#1A1220",
+   "soft": "#3D3442",
+   "accent": "#7E1C9E",
+   "gain": "#2F6B45",
+   "loss": "#7E1C9E",
+   "shape": [
+    "#D9CFC6",
+    "#1A1220",
+    "#2F6B45"
+   ],
+   "palette": {
+    "ground": "#EFEAE2",
+    "accent": "#7E1C9E"
+   },
+   "chromeInk": "dark",
+   "depth": {
+    "glow": "#5E1A8A",
+    "glow_max": 0.3,
+    "glow_x": 980,
+    "glow_y": 1380,
+    "glow_r": 720,
+    "rings": "#7E1C9E",
+    "rings_opacity": 0.1,
+    "rings_x": 960,
+    "rings_y": 1300,
+    "vignette_color": "#2A0E46",
+    "vignette_max": 0.3,
+    "vignette_cx": 0.35,
+    "vignette_cy": 0.35,
+    "vignette_r": 0.95,
+    "vignette_inner": 0.55,
+    "note": "depth lives low-right, under no type: a violet dusk pool (heat rising from below) + corner-weighted aubergine vignette; the text column stays on oat"
+   },
+   "ground_angle": 168,
+   "ground_stops": [
+    [
+     "#EFEAE2",
+     0
+    ],
+    [
+     "#F6F1EA",
+     0.66
+    ],
+    [
+     "#C9B8CC",
+     1
+    ]
+   ]
+  },
+  "8": {
+   "ground": [
+    "#1C0E22",
+    "#2E1636"
+   ],
+   "ink": "#F4EEF0",
+   "soft": "#C9B8CC",
+   "accent": "#D63CFF",
+   "gain": "#9CC59A",
+   "loss": "#D63CFF",
+   "shape": [
+    "#2A0E46",
+    "#9CC59A",
+    "#D63CFF"
+   ],
+   "palette": {
+    "ground": "#1C0E22",
+    "accent": "#D63CFF"
+   },
+   "chromeColors": {
+    "wm": "#B9A9BC",
+    "brand": "#F4EEF0",
+    "swipe": "#D63CFF"
+   },
+   "chromeInk": "light"
+  }
  },
  "contrasts": {
   "type_on_base": 17.0,
@@ -62,17 +390,78 @@
   "accent_on_light_on_oat": 6.3,
   "counter_on_light_on_oat": 5.2,
   "ink_on_oat": 16.0,
-  "ink_on_violet": 5.2
+  "ink_on_violet": 5.2,
+  "s2_label_ink_on_oat": 15.2,
+  "s2_label_ink_worst_rendered": 10.0,
+  "s2_sage_on_rendered_bg_old": 1.16,
+  "s5_ink_on_ground": 10.5,
+  "s5_ink_on_ground_bottom": 12.0,
+  "s5_soft_on_ground": 8.1,
+  "s5_glow_core_on_ground": 10.3,
+  "s5_ink_on_halo": 7.2,
+  "s5_bar_up_on_ground": 6.2,
+  "s5_bar_down_on_ground": 3.4,
+  "s3_follow_on_ground": 9.2,
+  "depth_gate_expected": {
+   "2": "flat 34% cinema 2.16",
+   "4": "flat 49% cinema 2.15",
+   "5": "flat 49% cinema 2.62",
+   "7": "flat 38% cinema 2.24"
+  },
+  "s2_soft_body_worst": 7.0,
+  "s2_sep_label_worst": 6.85,
+  "s2_ceiling_target_labels_worst": 11.0,
+  "s4_accent_label_worst": 5.5,
+  "s4_loans_label_worst": 5.3,
+  "s7_dates_worst": 6.6,
+  "s5_text_worst": 7.2
  },
  "approved": [
-  "#120A16", "#1C0E22", "#24102A", "#2E1636", "#2A0E46", "#1A1220", "#4E4452",
-  "#5E1A8A", "#7E1C9E", "#C42EF0", "#D63CFF", "#E9A6FF", "#F7E8FF",
-  "#9CC59A", "#C9D9C4", "#2F6B45",
-  "#EFEAE2", "#E6E0D6", "#F6F1EA", "#D9CFC6",
-  "#F4EEF0", "#B9A9BC", "#C9B8CC",
-  "rgba(18,10,22,0.62)", "rgba(244,238,240,0.18)", "rgba(244,238,240,0.55)", "rgba(26,18,32,0.12)",
-  "rgba(214,60,255,0.35)", "rgba(214,60,255,0.12)", "rgba(156,197,154,0.45)", "rgba(239,234,226,0.82)"
+  "#120A16",
+  "#1C0E22",
+  "#24102A",
+  "#2E1636",
+  "#2A0E46",
+  "#1A1220",
+  "#4E4452",
+  "#5E1A8A",
+  "#7E1C9E",
+  "#D63CFF",
+  "#E9A6FF",
+  "#F7E8FF",
+  "#9CC59A",
+  "#C9D9C4",
+  "#2F6B45",
+  "#EFEAE2",
+  "#E6E0D6",
+  "#F6F1EA",
+  "#D9CFC6",
+  "#F4EEF0",
+  "#B9A9BC",
+  "#C9B8CC",
+  "rgba(18,10,22,0.62)",
+  "rgba(244,238,240,0.18)",
+  "rgba(244,238,240,0.55)",
+  "rgba(26,18,32,0.12)",
+  "rgba(214,60,255,0.35)",
+  "rgba(214,60,255,0.12)",
+  "rgba(156,197,154,0.45)",
+  "rgba(239,234,226,0.82)",
+  "#2A3558",
+  "#222C4A",
+  "#36416A",
+  "#D9D2DE",
+  "#141A30",
+  "#0B0E1C",
+  "#3D3442",
+  "rgba(244,238,240,0.10)"
  ],
  "why": "Thermal ledger: inflation is heat, but told past red (red/coral/orange owned 4 of the last 6 posts): an ultraviolet thermal glow on a near-black aubergine ground, crossing a cold sage ceiling line. Sober oat-newsprint explainer slides alternate with the dark ones so no neighbours share a ground; slide 5 is the one violet-ground breach. New vs the last five: no coral, cyan, citron, champagne gold or red-orange; nearest accent is premarket's rose counter #FF4F9A (different role, and a graphite not aubergine ground). Rotation (loop 2): magenta #FF2E7E sat ΔE 6 from reel balrampur-chini-pla-plant's #FF3D8B and deep #B0124F ΔE 13 from evening-2026-11-27's #C2364F, so the heat moved up the ironbow ramp to ultraviolet #D63CFF / ink #7E1C9E: every slide's accent is now ΔE >= 20 from every recent post and reel.",
- "previous": "evening-2026-11-27 storybook coral/jade; postmarket-2026-11-27 cyan/ember navy; premarket-2026-11-27 citron/rose graphite; gold-rebound champagne/periwinkle; apl-apollo red-gold (editor)"
+ "previous": "evening-2026-11-27 storybook coral/jade; postmarket-2026-11-27 cyan/ember navy; premarket-2026-11-27 citron/rose graphite; gold-rebound champagne/periwinkle; apl-apollo red-gold (editor)",
+ "retired": {
+  "#C42EF0": "V-02 magenta slide-5 ground (editor 2026-11-28)",
+  "#D63CFF as a ground": "V-02",
+  "sage as text on oat": "editor 2026-11-28: 'less readable'"
+ },
+ "fixes_2026_11_28": "Slide 2 labels to ink; light-slide depth tokens (pale glow 0.12, vignette 0.08); slide 5 magenta ground retired → slate-indigo cold read, ink 10.5:1, glow only on the -8.0% bar. Slide 6 code must use rgba(214,60,255,0.35), not rgba(255,46,126,0.35). Slide 3 tokens unchanged; the dino-suit character uses the cover's tokens. Depth pass (gate 'Depth (not flat)'): ground_angle + ground_stops per slide, depth glow/vignette positioned away from the text column, light-slide soft → #3D3442, slide 5 slat 0.10."
 }

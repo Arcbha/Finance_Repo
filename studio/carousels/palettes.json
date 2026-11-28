@@ -516,7 +516,7 @@
   },
   {
    "slide": 3,
-   "look": "thermal-contour-field",
+   "look": "thermal-cartoon-shelter",
    "ground": "#24102A",
    "accent": "#D63CFF"
   },
@@ -528,9 +528,9 @@
   },
   {
    "slide": 5,
-   "look": "heat-vent-inversion",
-   "ground": "#D63CFF",
-   "accent": "#1A1220"
+   "look": "cold-read-bars",
+   "ground": "#2A3558",
+   "accent": "#D63CFF"
   },
   {
    "slide": 6,

@@ -80,3 +80,11 @@ rates ≥ 4, the learner promotes the recipe into `engine/poster_recipes/` and a
 - Never carry over a reference's brand name, logo or copy text (replicate mode included). Its figure, pose and composition may be copied heavily and customised when that looks best (COVER-PLAYBOOK §7d).
 - Never an AI-generated likeness of a real person. A face is either drawn in code in the post's illustration style (editor 2026-11-27, COVER-PLAYBOOK §7c — stylised, never a photoreal fake) or fed by a real photo (any source, P12) with its source URL.
 - Never a figure without two sources (`data-cite` or `facts[]`).
+
+## 2026-11-28 · evening-2026-11-28 (editor: "correct use of artwork"; slide 3 must echo the cover)
+- On slide 3 the cover's character acts out the slide's sentence with a prop taken from its text (the dino-suit investor braces
+  under the RBI's 7 Oct notice: "Next: hike / pause", both boxes unticked) — a character in action, not a background texture.
+- Keep the cover's world at the same coordinates (the 6% ceiling line at the same height) so the swipe reads as the same place,
+  a moment later.
+- Leave clear air between the slide's copy and the art's rules: a wrapped copy line ran into the 6% line and read as struck
+  through (desk-editor loop 3).

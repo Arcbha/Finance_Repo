@@ -1,332 +1,331 @@
 {
- "story": "evening-2026-11-28",
- "title": "Inflation just broke the RBI's 6% ceiling",
- "theme": "paper",
- "facts": "studio/carousels/evening-2026-11-28/notes.md",
- "structure": {
-  "HOOK": 1,
-  "LOCK-IN": 2,
-  "BODY 1": [
-   3,
-   4
+  "story": "evening-2026-11-28",
+  "title": "Inflation just broke the RBI's 6% ceiling",
+  "theme": "paper",
+  "facts": "studio/carousels/evening-2026-11-28/notes.md",
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3,
+      4
+    ],
+    "REHOOK 1": 5,
+    "BODY 2": 5,
+    "BODY 3": 6,
+    "CLOSING": 7,
+    "CTA": 7
+  },
+  "fonts": {
+    "head": "Fraunces",
+    "body": "Satoshi"
+  },
+  "supersample": 2,
+  "acronyms": [
+    "CPI",
+    "CTA",
+    "GDP",
+    "GST",
+    "FMCG",
+    "NSE",
+    "RBI",
+    "MPC",
+    "FY27",
+    "JM",
+    "CMD",
+    "Q2"
   ],
-  "REHOOK 1": 5,
-  "BODY 2": 5,
-  "BODY 3": 6,
-  "CLOSING": 7,
-  "CTA": 7
- },
- "fonts": {
-  "head": "Fraunces",
-  "body": "Satoshi"
- },
- "supersample": 2,
- "acronyms": [
-  "CPI",
-  "CTA",
-  "GDP",
-  "GST",
-  "FMCG",
-  "NSE",
-  "RBI",
-  "MPC",
-  "FY27",
-  "JM",
-  "CMD",
-  "Q2"
- ],
- "slides": [
-  {
-   "type": "cover",
-   "poster": "evening-2026-11-28-cover",
-   "look": "thermal-cover",
-   "slot": "signature",
-   "component": "HOOK",
-   "kicker": "",
-   "title": "Inflation just broke the RBI's 6% ceiling",
-   "sub": "",
-   "source": "claude:poster-artist thermal-camera cartoon cover",
-   "chromeInk": "light",
-   "chromeColors": {
-    "wm": "#B9A9BC",
-    "brand": "#F4EEF0",
-    "swipe": "#D63CFF"
-   },
-   "palette": {
-    "ground": "#120A16",
-    "accent": "#D63CFF"
-   },
-   "coverTest": {
-    "claim": "Inflation just broke the RBI’s 6% ceiling",
-    "tension": "broke",
-    "focal": "a giant thermometer whose mercury has just punched through a cracked 6% ceiling line, heat blooming above it",
-    "oneThing": "October's inflation, 6.09%, went past the RBI's 6% limit",
-    "gap": "What does the RBI do about it on Friday 4 Dec, and who pays?",
-    "typePx": 120,
-    "contrast": 15.6,
-    "score": 5,
-    "style": "thermal-camera cartoon poster: isotherm ground, outlined cartoon figure, arched bubble figure",
-    "route": "own",
-    "routeWhy": "the bookmark is a 512 px cartoon with a brand word arched over it; its pixels and word can't ship, but its vocabulary carries the story: a startled creature-suit figure with gloved hands up, outline bubble type arched over its head, green suit against pink face. Rebuilt from scratch in code at full size (§7f) in our own composition, beside the story's object (a thermometer breaking the 6% line).",
-    "build": "code",
-    "face": "code",
-    "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + violet); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
-    "story": {
-     "news": "Retail inflation hit 6.09% in October, through the RBI's 6% ceiling for the first time in this series; the RBI decides on Fri 4 Dec",
-     "shows": "a giant glass thermometer whose mercury tip has just broken a sage ruled line marked 6%, the line cracked and heat blooming above it in thermal-camera bands; a small startled creature-suit investor leaps back with gloved hands up, 6.09% arched over his head like his name",
-     "mode": "mix",
-     "why": "literal: the thermometer's own scale and the RBI's 6% line, the tip only just past it (6.09%); metaphor: heat = prices, the startled suit = the investor the editor's note describes, the number that scared him arched over his head"
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "evening-2026-11-28-cover",
+      "look": "thermal-cover",
+      "slot": "signature",
+      "component": "HOOK",
+      "kicker": "",
+      "title": "Inflation just broke the RBI's 6% ceiling",
+      "sub": "",
+      "source": "claude:poster-artist thermal-camera cartoon cover",
+      "chromeInk": "light",
+      "chromeColors": {
+        "wm": "#B9A9BC",
+        "brand": "#F4EEF0",
+        "swipe": "#D63CFF"
+      },
+      "palette": {
+        "ground": "#120A16",
+        "accent": "#D63CFF"
+      },
+      "coverTest": {
+        "claim": "Inflation just broke the RBI’s 6% ceiling",
+        "tension": "broke",
+        "focal": "a giant thermometer whose mercury has just punched through a cracked 6% ceiling line, heat blooming above it",
+        "oneThing": "October's inflation, 6.09%, went past the RBI's 6% limit",
+        "gap": "What does the RBI do about it on Friday 4 Dec, and who pays?",
+        "typePx": 120,
+        "contrast": 15.6,
+        "score": 5,
+        "style": "thermal-camera cartoon poster: isotherm ground, outlined cartoon figure, arched bubble figure",
+        "route": "own",
+        "routeWhy": "the bookmark is a 512 px cartoon with a brand word arched over it; its pixels and word can't ship, but its vocabulary carries the story: a startled creature-suit figure with gloved hands up, outline bubble type arched over its head, green suit against pink face. Rebuilt from scratch in code at full size (§7f) in our own composition, beside the story's object (a thermometer breaking the 6% line).",
+        "build": "code",
+        "face": "code",
+        "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + violet); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
+        "story": {
+          "news": "Retail inflation hit 6.09% in October, through the RBI's 6% ceiling for the first time in this series; the RBI decides on Fri 4 Dec",
+          "shows": "a giant glass thermometer whose mercury tip has just broken a sage ruled line marked 6%, the line cracked and heat blooming above it in thermal-camera bands; a small startled creature-suit investor leaps back with gloved hands up, 6.09% arched over his head like his name",
+          "mode": "mix",
+          "why": "literal: the thermometer's own scale and the RBI's 6% line, the tip only just past it (6.09%); metaphor: heat = prices, the startled suit = the investor the editor's note describes, the number that scared him arched over his head"
+        },
+        "inspiration": [
+          {
+            "ref": "studio/editor-assets/evening-2026-11-28/cover-bm-20261128-191440-shots-15-evening-2026-11-28.jpg",
+            "took": "the startled creature-suit cartoon (hands up, hood with back spikes, square face window, wide eyes, open mouth, freckles), outline bubble type arched over the head, green-and-pink pairing",
+            "ours": "route own: all redrawn in code at full size; the arched word becomes the figure 6.09%; the scene adds the story's thermometer breaking the RBI's 6% ceiling on a thermal-lens ground; no brand word, no pixels of the bookmark"
+          }
+        ]
+      }
     },
-    "inspiration": [
-     {
-      "ref": "studio/editor-assets/evening-2026-11-28/cover-bm-20261128-191440-shots-15-evening-2026-11-28.jpg",
-      "took": "the startled creature-suit cartoon (hands up, hood with back spikes, square face window, wide eyes, open mouth, freckles), outline bubble type arched over the head, green-and-pink pairing",
-      "ours": "route own: all redrawn in code at full size; the arched word becomes the figure 6.09%; the scene adds the story's thermometer breaking the RBI's 6% ceiling on a thermal-lens ground; no brand word, no pixels of the bookmark"
-     }
-    ]
-   }
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-2.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "dark",
-   "palette": {
-    "ground": "#EFEAE2",
-    "accent": "#7E1C9E"
-   },
-   "look": "thermometer-ledger-oat",
-   "slot": "data",
-   "component": "LOCK-IN",
-   "source": "data:thermometer ledger, 6.09% over the 6% ceiling",
-   "copy": [
-    "The print came in hot.",
-    "Inflation crossed the line.",
-    "6.09%",
-    "Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.",
-    "Food prices rose 8.94% per year; onions, 116%.",
-    "6% ceiling",
-    "4% target",
-    "Sep 5.54%"
-   ],
-   "cite": "notes.md rows F1 (6.09% Oct, 5.54% Sep), F4 (5.93% expected), F5 (food 8.94%), F6 (onions 116%), F3 (6% ceiling, 4% target)",
-   "chromeColors": {
-    "wm": "#1A1220",
-    "brand": "#1A1220",
-    "swipe": "#7E1C9E"
-   }
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-3.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "light",
-   "palette": {
-    "ground": "#24102A",
-    "accent": "#D63CFF"
-   },
-   "look": "thermal-contour-field",
-   "slot": "signature-follow",
-   "component": "BODY 1",
-   "source": "claude:thermal contour field behind the text",
-   "art": "the poster-artist's thermal contour art, open space behind the text on a plate",
-   "textOn": "plate",
-   "follow": "macro-in-rupees",
-   "followArrow": "up-left",
-   "followStyle": "ruler",
-   "followForm": "a sage ruler line climbs the right margin from the follow tab and ends in an arrowhead under the header",
-   "followPointer": "a sage ceiling-ruler line climbs the right margin and turns left to an arrowhead under the header, where Follow sits",
-   "followCarrier": "a ledger tab (outlined card with a dotted rule) at the bottom of the slide",
-   "followArrowTip": [
-    0.4,
-    0.06
-   ],
-   "copy": [
-    "Why it matters now",
-    "The RBI already warned.",
-    "It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.",
-    "Festive demand may add more.",
-    "Follow Rupee Mechanics",
-    "for policy moves, explained in rupees."
-   ],
-   "cite": "notes.md rows F11 (repo 5.50% on 7 Oct), F12 (hike or pause), F16 (festive demand)",
-   "chromeColors": {
-    "wm": "#B9A9BC",
-    "brand": "#F4EEF0",
-    "swipe": "#D63CFF"
-   }
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-4.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "dark",
-   "palette": {
-    "ground": "#E6E0D6",
-    "accent": "#7E1C9E"
-   },
-   "look": "base-step-lanes",
-   "slot": "explainer",
-   "component": "BODY 1b",
-   "source": "data:base-step lane and fixed-vs-floating bars",
-   "copy": [
-    "The mechanism",
-    "A flat base made it louder.",
-    "Last October: flat.",
-    "This October: counts in full.",
-    "Prices barely moved last October, after the GST cut.",
-    "Loans: fixed",
-    "Borrowing: resets fast",
-    "JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins: funding costs reset first."
-   ],
-   "cite": "notes.md rows F9 (flat base Oct 2025), F21 (Shriram fixed-rate), F22 (JM Financial: fixed-rate lenders most exposed)",
-   "chromeColors": {
-    "wm": "#1A1220",
-    "brand": "#1A1220",
-    "swipe": "#7E1C9E"
-   }
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-5.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "dark",
-   "palette": {
-    "ground": "#D63CFF",
-    "accent": "#1A1220"
-   },
-   "chromeColors": {
-    "wm": "#F4EEF0",
-    "brand": "#F4EEF0",
-    "swipe": "#F4EEF0"
-   },
-   "look": "heat-vent-inversion",
-   "slot": "wild",
-   "component": "REHOOK 1",
-   "wild": true,
-   "source": "data:heat-vent slats with a diverging bar chart",
-   "copy": [
-    "The twist",
-    "The stocks it should hurt went up.",
-    "Nestlé India's chief flagged high sugar and oil costs.",
-    "Nifty FMCG +5.1%",
-    "Nestlé India +4.4%",
-    "Nifty Bank +2.5%",
-    "Nifty 50 +1.2%",
-    "Shriram Finance −8.0%"
-   ],
-   "cite": "notes.md Prices table (12 Nov to 27 Nov closes, NSE + Yahoo agree): Nifty FMCG +5.1%, Nestlé India +4.4%, Nifty Bank +2.5%, Nifty 50 +1.2%, Shriram Finance −8.0%"
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-6.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "light",
-   "palette": {
-    "ground": "#120A16",
-    "accent": "#D63CFF"
-   },
-   "look": "dot-census-dusk",
-   "slot": "proof",
-   "component": "BODY 3",
-   "source": "data:43-dot census, 19 lit",
-   "copy": [
-    "The evidence",
-    "It is spreading past food.",
-    "19 of 43",
-    "CPI sub-groups rose 4% or more per year in October, up from 14 in September.",
-    "Core inflation was 4.5% per year."
-   ],
-   "cite": "notes.md rows F8 (19 of 43 sub-groups, from 14), F7 (core 4.5%)",
-   "chromeColors": {
-    "wm": "#B9A9BC",
-    "brand": "#F4EEF0",
-    "swipe": "#D63CFF"
-   }
-  },
-  {
-   "type": "clip",
-   "src": "studio/carousels/evening-2026-11-28/build/slide-7.png",
-   "frame": 0,
-   "y": 0.5,
-   "chromeInk": "dark",
-   "palette": {
-    "ground": "#EFEAE2",
-    "accent": "#7E1C9E"
-   },
-   "look": "calendar-ledger-rail",
-   "slot": "explainer",
-   "component": "CLOSING",
-   "source": "data:calendar rail",
-   "cta": "Save this. Lenders or food makers first?",
-   "copy": [
-    "The week ahead",
-    "Three dates decide.",
-    "30 Nov",
-    "Q2 GDP, Finance Ministry estimate: 7.35% per year.",
-    "4 Dec",
-    "RBI decision",
-    "14 Dec",
-    "November CPI",
-    "Friday decides who pays for it.",
-    "Save this. Lenders or food makers first?"
-   ],
-   "cite": "notes.md rows F18 (GDP Mon 30 Nov), F23 (Nestlé CMD on costs), F19 (nowcast 7.35%), F14 (MPC decision Fri 4 Dec), F15 (+25 bps expected), F20 (CPI 14 Dec)",
-   "chromeColors": {
-    "wm": "#1A1220",
-    "brand": "#1A1220",
-    "swipe": "#7E1C9E"
-   }
-  },
-  {
-   "type": "end",
-   "chromeInk": "light",
-   "palette": {
-    "ground": "#1C0E22",
-    "accent": "#D63CFF"
-   },
-   "look": "thermal-bloom-close",
-   "slot": "follow",
-   "component": "CTA",
-   "follow": "big-calm",
-   "line": "When markets shake, we show the numbers.",
-   "cta": "Follow Rupee Mechanics for calm, clear takes on the big days.",
-   "source": "claude:thermal bloom close",
-   "copy": [
-    "When markets shake, we show the numbers.",
-    "Follow Rupee Mechanics for calm, clear takes on the big days."
-   ],
-   "chromeColors": {
-    "wm": "#B9A9BC",
-    "brand": "#F4EEF0",
-    "swipe": "#D63CFF"
-   },
-   "clip": {
-    "src": "studio/carousels/evening-2026-11-28/build/slide-8.png",
-    "frame": 0,
-    "y": 0.5
-   }
-  }
- ],
- "caption": "Inflation broke the RBI's 6% ceiling, and the market has two days to get ready.\n\nRetail inflation was 6.09% in October, up from 5.54% in September, the first breach under the new CPI series. Part of the jump is a flat base: last October's prices barely moved after the GST cut.\n\nA hike hits fixed-rate lenders first. Since 12 November, Nifty FMCG is up 5.1% and Nifty Bank 2.5%, while Shriram Finance is down 8.0%.\n\nThe week ahead: Q2 GDP on Mon 30 Nov, the RBI decision on Fri 4 Dec (economists see +25 bps), November CPI on Mon 14 Dec.\n\nWhich feels it first: lenders or food makers? Tell us in the comments. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nNot investment advice.",
- "lens": "macro",
- "postDate": "2026-11-28",
- "practical": {
-  "companies": [
-   "Shriram Finance",
-   "Nestlé India"
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-2.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "dark",
+      "palette": {
+        "ground": "#EFEAE2",
+        "accent": "#7E1C9E"
+      },
+      "look": "thermometer-ledger-oat",
+      "slot": "data",
+      "component": "LOCK-IN",
+      "source": "data:thermometer ledger, 6.09% over the 6% ceiling",
+      "copy": [
+        "The print came in hot.",
+        "Inflation crossed the line.",
+        "6.09%",
+        "Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.",
+        "Food prices rose 8.94% per year; onions, 116%.",
+        "6% ceiling",
+        "4% target",
+        "Sep 5.54%"
+      ],
+      "cite": "notes.md rows F1 (6.09% Oct, 5.54% Sep), F4 (5.93% expected), F5 (food 8.94%), F6 (onions 116%), F3 (6% ceiling, 4% target)",
+      "chromeColors": {
+        "wm": "#1A1220",
+        "brand": "#1A1220",
+        "swipe": "#7E1C9E"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-3.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "palette": {
+        "ground": "#24102A",
+        "accent": "#D63CFF"
+      },
+      "look": "thermal-cartoon-shelter",
+      "slot": "signature-follow",
+      "component": "BODY 1",
+      "source": "poster-artist: studio/posters/evening-2026-11-28-s3 (cover's dino-suit investor, drawn in code)",
+      "art": "the cover's dino-suit investor, redrawn in code in the cover's style, crouched in a wide brace under the RBI's 7 Oct notice (Repo 5.50%; next: hike / pause, both unticked) held over his head as a shield, mercury dripping through the cracked sage 6% ceiling and splashing on it; thermal-lens aubergine ground; the upper left stays dark and open for the text",
+      "textOn": "open-space",
+      "follow": "macro-in-rupees",
+      "followStyle": "slip",
+      "followCarrier": "the RBI notice's tear-off reply slip: a dotted perforation rule with two punched holes, the accent follow line printed under it",
+      "copy": [
+        "Why it matters now",
+        "The RBI already warned.",
+        "It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.",
+        "Wedding demand may add more.",
+        "Follow Rupee Mechanics",
+        "for policy moves, explained in rupees."
+      ],
+      "cite": "notes.md rows F11 (repo 5.50% on 7 Oct), F12 (hike or pause), F16 (festive demand)",
+      "chromeColors": {
+        "wm": "#B9A9BC",
+        "brand": "#F4EEF0",
+        "swipe": "#D63CFF"
+      },
+      "coverEcho": {
+        "element": "the dino-suit investor (hooded creature suit, back spikes, square face window, white gloves)",
+        "cover": "hands up, leaping back from the thermometer, 6.09% arched over his head",
+        "s3": "crouched in a wide brace, holding the RBI's 7 Oct notice over his head as a shield while mercury drips through the cracked 6% ceiling, gritted teeth, eyes on the crack",
+        "context": "slide 3 says the RBI already warned (repo 5.50% on 7 Oct, next a hike or a pause): its notice is the investor's only cover against the heat, and both boxes are still unticked"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-4.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "dark",
+      "palette": {
+        "ground": "#E6E0D6",
+        "accent": "#7E1C9E"
+      },
+      "look": "base-step-lanes",
+      "slot": "explainer",
+      "component": "BODY 1b",
+      "source": "data:base-step lane and fixed-vs-floating bars",
+      "copy": [
+        "The mechanism",
+        "Two things made it louder.",
+        "Last October: flat.",
+        "This October: counts in full.",
+        "Prices barely moved last October, after the GST cut.",
+        "Loans: fixed",
+        "Borrowing: resets fast",
+        "JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins: funding costs reset first."
+      ],
+      "cite": "notes.md rows F9 (flat base Oct 2025), F21 (Shriram fixed-rate), F22 (JM Financial: fixed-rate lenders most exposed)",
+      "chromeColors": {
+        "wm": "#1A1220",
+        "brand": "#1A1220",
+        "swipe": "#7E1C9E"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-5.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "palette": {
+        "ground": "#2A3558",
+        "accent": "#D63CFF"
+      },
+      "chromeColors": {
+        "wm": "#F4EEF0",
+        "brand": "#F4EEF0",
+        "swipe": "#F4EEF0"
+      },
+      "look": "cold-read-bars",
+      "slot": "wild",
+      "component": "REHOOK 1",
+      "wild": true,
+      "source": "data:the thermal camera’s cold read — sage bars up, one hot bar down",
+      "copy": [
+        "The twist",
+        "The stocks it should hurt went up.",
+        "Nestlé India's chief flagged high sugar and oil costs.",
+        "Nifty FMCG +5.1%",
+        "Nestlé India +4.4%",
+        "Nifty Bank +2.5%",
+        "Nifty 50 +1.2%",
+        "Shriram Finance −8.0%"
+      ],
+      "cite": "notes.md Prices table (12 Nov to 27 Nov closes, NSE + Yahoo agree): Nifty FMCG +5.1%, Nestlé India +4.4%, Nifty Bank +2.5%, Nifty 50 +1.2%, Shriram Finance −8.0%"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-6.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "palette": {
+        "ground": "#120A16",
+        "accent": "#D63CFF"
+      },
+      "look": "dot-census-dusk",
+      "slot": "proof",
+      "component": "BODY 3",
+      "source": "data:43-dot census, 19 lit",
+      "copy": [
+        "The evidence",
+        "It is spreading past food.",
+        "19 of 43",
+        "CPI sub-groups rose 4% or more per year in October, up from 14 in September.",
+        "Core inflation was 4.5% per year."
+      ],
+      "cite": "notes.md rows F8 (19 of 43 sub-groups, from 14), F7 (core 4.5%)",
+      "chromeColors": {
+        "wm": "#B9A9BC",
+        "brand": "#F4EEF0",
+        "swipe": "#D63CFF"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/evening-2026-11-28/build/slide-7.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "dark",
+      "palette": {
+        "ground": "#EFEAE2",
+        "accent": "#7E1C9E"
+      },
+      "look": "calendar-ledger-rail",
+      "slot": "explainer",
+      "component": "CLOSING",
+      "source": "data:calendar rail",
+      "cta": "Save this. Lenders or food makers first?",
+      "copy": [
+        "The week ahead",
+        "Three dates decide.",
+        "30 Nov",
+        "Q2 GDP, ministry est. 7.35% per year.",
+        "4 Dec",
+        "RBI decision",
+        "14 Dec",
+        "November CPI",
+        "Friday decides who pays for it.",
+        "Save this. Lenders or food makers first?"
+      ],
+      "cite": "notes.md rows F18 (GDP Mon 30 Nov), F23 (Nestlé CMD on costs), F19 (nowcast 7.35%), F14 (MPC decision Fri 4 Dec), F15 (+25 bps expected), F20 (CPI 14 Dec)",
+      "chromeColors": {
+        "wm": "#1A1220",
+        "brand": "#1A1220",
+        "swipe": "#7E1C9E"
+      }
+    },
+    {
+      "type": "end",
+      "chromeInk": "light",
+      "palette": {
+        "ground": "#1C0E22",
+        "accent": "#D63CFF"
+      },
+      "look": "thermal-bloom-close",
+      "slot": "follow",
+      "component": "CTA",
+      "follow": "big-calm",
+      "line": "When markets shake, we show the numbers.",
+      "cta": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+      "source": "claude:thermal bloom close",
+      "copy": [
+        "When markets shake, we show the numbers.",
+        "Follow Rupee Mechanics for calm, clear takes on the big days."
+      ],
+      "chromeColors": {
+        "wm": "#B9A9BC",
+        "brand": "#F4EEF0",
+        "swipe": "#D63CFF"
+      },
+      "clip": {
+        "src": "studio/carousels/evening-2026-11-28/build/slide-8.png",
+        "frame": 0,
+        "y": 0.5
+      }
+    }
   ],
-  "effectSlide": 4,
-  "moves": [
-   "Shriram Finance -8.0%",
-   "Nestlé India +4.4%",
-   "Nifty FMCG +5.1%",
-   "Nifty Bank +2.5% (12→27 Nov)"
-  ]
- }
+  "caption": "Inflation broke the RBI's 6% ceiling, and the market has two days to get ready.\n\nRetail inflation was 6.09% in October, up from 5.54% in September, the first breach under the new CPI series. Part of the jump is a flat base: last October's prices barely moved after the GST cut.\n\nJM Financial says a hike hits fixed-rate lenders first. Since 12 November, Nifty FMCG is up 5.1% and Nifty Bank 2.5%, while Shriram Finance is down 8.0%.\n\nThe week ahead: Q2 GDP on Mon 30 Nov, the RBI decision on Fri 4 Dec (economists see +25 bps), November CPI on Mon 14 Dec.\n\nWhich feels it first: lenders or food makers? Tell us in the comments. Follow Rupee Mechanics for calm, clear takes on the big days.\n\nNot investment advice.",
+  "lens": "macro",
+  "postDate": "2026-11-28",
+  "practical": {
+    "companies": [
+      "Shriram Finance",
+      "Nestlé India"
+    ],
+    "effectSlide": 4,
+    "moves": [
+      "Shriram Finance -8.0%",
+      "Nestlé India +4.4%",
+      "Nifty FMCG +5.1%",
+      "Nifty Bank +2.5% (12→27 Nov)"
+    ]
+  }
 }

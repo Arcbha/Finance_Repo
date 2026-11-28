@@ -871,3 +871,8 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Cause: bespoke slides are PNGs to the carousel audit; engine/spacing.py measured only vertical gaps of element boxes.
 - Rule: engine/spacing.py now measures where the glyphs are (Range rects) and fails text outside the safe area (72 px; 24 px for
   labels ≤ 32 px) or clipped by its box — gate "Spacing". Re-run the carousel after every desk-editor copy fix.
+
+## E-064 · 2026-11-28 · "Follow accent" judged colour difference in RGB · evening-2026-11-28 slide 3
+- Symptom: a sage-green follow line on lilac-white body text (ΔE 33, plainly another colour) failed "Follow Accent" after an
+  unrelated copy change shifted the body-ink median; RGB distance 67 < 80. The same RGB test passed white vs light grey (72).
+- Rule: engine/carousel.py `follow_accent` measures CIE ΔE76 (≥ 25), the difference the eye sees.

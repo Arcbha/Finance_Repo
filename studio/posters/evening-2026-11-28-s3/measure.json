@@ -2,13 +2,109 @@
  "texts": [
   {
    "role": "object",
-   "text": "6.09%",
+   "text": "RBI",
+   "px": 46,
+   "l": 685.5276489257812,
+   "r": 761.7838134765625,
+   "t": 790.9378051757812,
+   "b": 843.505615234375,
+   "cite": "F11 (RBI policy, notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "7 Oct",
+   "px": 21,
+   "l": 883.5244750976562,
+   "r": 923.6151123046875,
+   "t": 774.6989135742188,
+   "b": 796.3634033203125,
+   "cite": "F11: repo raised 7 Oct (notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "figure",
+   "text": "Repo 5.50%",
+   "px": 38,
+   "l": 695.2449951171875,
+   "r": 863.7302856445312,
+   "t": 829.5402221679688,
+   "b": 890.7369384765625,
+   "cite": "F11: RBI repo rate 5.50% on 7 Oct 2026 (notes.md, two sources)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Next:",
+   "px": 30,
+   "l": 703.6148681640625,
+   "r": 764.0791015625,
+   "t": 895.8406372070312,
+   "b": 931.31103515625,
+   "cite": "F12: RBI said next is a hike or a pause (notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "hike",
+   "px": 30,
+   "l": 797.2109985351562,
+   "r": 845.3659057617188,
+   "t": 881.507568359375,
+   "b": 914.8074951171875,
+   "cite": "F12",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "pause",
+   "px": 30,
+   "l": 882.29833984375,
+   "r": 950.6871337890625,
+   "t": 862.9365844726562,
+   "b": 899.8042602539062,
+   "cite": "F12",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "6%",
    "px": 26,
-   "l": 846,
-   "r": 929,
-   "t": 300,
-   "b": 326,
-   "cite": "F1: 6.09% Oct CPI (MoSPI via policyedge.in + Reuters/kfgo, notes.md)",
+   "l": 982,
+   "r": 1037.296875,
+   "t": 712,
+   "b": 746,
+   "cite": "F3: RBI tolerance band 2–6% (ThePrint + policyedge.in)",
    "bleed": false,
    "hero": false,
    "fams": [
@@ -20,7 +116,20 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "heat.png",
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
    "nat": [
     2160,
     2700
