@@ -153,6 +153,14 @@ still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `super
   link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
   (Real-ESRGAN x4plus on this machine; `--lanczos` for the plain enlarge). Make both, look at a 100 % crop of each and keep the
   cleaner one: the AI sharpens edges and texture but can smear fine repeating detail (chains, lettering), then clean the artefacts.
+- **Not worth it? Rebuild it in code** (editor 2026-11-28: "the code making the exact statue again with full clarity and adding the
+  aspects it wanted"). When neither upscale holds up at 100 %, don't ship a soft picture and don't drop the idea: read the picture's
+  visual vocabulary (subject and silhouette, pose, composition and crop, light direction and what falls to black, material and
+  texture, palette treatment, line and grain, mood) and make it again from scratch in code at full resolution (SVG paths, canvas,
+  shaders, three.js, numpy layers — the §7b/§7c craft): the same statue, recognisably, now crisp, plus the aspects this post wants
+  (today's props, the story's metaphor, our type). The same goes for every saved artwork, not only statues. It reads as artwork
+  (never a photoreal fake of a real person), and the original's signature/watermark never comes along. Record
+  `coverTest.route: "code-rebuild"` and in `lineage` what was read from the picture and what was added.
 - Gate "Picture resolution" (poster.py) fails any `<img>` the browser blows up past ×1.25; `data-lowres-ok` only for a deliberate
   pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
 - Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.
