@@ -70,18 +70,17 @@ Not established: WHY Shriram fell 8% (no report found tying the 26–27 Nov drop
 - Oct 7 hike-day stock moves (upstox only) → out.
 - "First hike in nearly four years" (Reuters) vs "nearly three years" (other) → conflict, out.
 
-## Structure (8 slides — DEEPDIVE §5)
-HOOK (1 cover, signature): "Inflation just broke the RBI's 6% ceiling. On Friday, the RBI answers."
+## Structure
+HOOK: Inflation just broke the RBI's 6% ceiling
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof) (2 data): "6.09% in October, up from 5.54% in September. Economists expected 5.93%. Food prices rose 8.94%; onions 116%."
-BODY 1 — insight (3 signature-follow, context): the Finance Ministry warned on Saturday that festivals and the wedding season may push prices higher still; the RBI already raised the repo rate to 5.50% on 7 Oct and said "policy action ahead can only be a rate hike or a pause." + Follow Rupee Mechanics footer.
-BODY 1b — mechanism (4 explainer): Most of the jump is arithmetic: last October prices barely moved after the GST cut, so this October's rise counts in full. A rate hike then reaches lenders first: Shriram Finance lends at fixed rates while bank borrowing reprices fast, so its interest margin is squeezed until loans roll over (JM Financial: vehicle lenders most exposed, housing financiers best placed).
-REHOOK 1 (5 wild): "The stocks inflation should hurt went UP after the print."
-BODY 2 — insight (5 wild): Since 12 Nov, Nifty FMCG +5.1% and Nifty Bank +2.5% vs Nifty +1.2% — the food part was paid in October, when Nestlé fell 7.8% in a day after its CMD called food inflation "a reality". The exception: Shriram Finance −8.0%.
-BODY 3 — evidence (6 data/proof): history — first breach under the new series; last old-series breach Oct 2024 (6.2%); the RBI itself projected 6.0% for Oct–Dec; core 4.5%, 19 of 43 sub-groups above 4% — it is spreading beyond food.
-CLOSING (7 explainer + cta): the week: Mon 30 Nov Q2 GDP (nowcast 7.35%, Q1 7.8%) · 2–4 Dec MPC, decision Fri 4 Dec (DBS, ICRA expect +25 bps) · 14 Dec November CPI. LAST LINE: "Inflation already broke the ceiling. Friday decides who pays for it."
-CTA: "Which sector in your portfolio feels this first: lenders or food makers? Tell us in the comments."
-END (8): solo follow slide.
+LOCK-IN (proof): Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.
+BODY 1 — insight: the RBI already warned it would hike or pause, and a flat base made the print louder: prices barely moved last October, after the GST cut. (slides 3-4)
+REHOOK 1: The stocks it should hurt went up.
+BODY 2 — insight: since 12 November food and bank stocks rose while one fixed-rate lender fell; JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins as funding costs reset first. (slides 4-5)
+REHOOK 2: It is spreading past food.
+BODY 3 — insight: 19 of 43 CPI sub-groups rose 4% or more per year in October, up from 14; core inflation was 4.5% per year. (slide 6)
+CLOSING: Friday decides who pays for it.
+CTA: Save this. Lenders or food makers first?
 
 ## Practical (SCRIPT-RULEBOOK §11)
 Priority 1 met: Shriram Finance (fixed-rate lender, −8.0% since print), Nestlé India (food-cost warning, −7.8% on 15 Oct, +4.4% since print); sector indices Nifty FMCG / Nifty Bank as the market's verdict. Effect statements attributed (JM Financial, Nestlé CMD, brokerage margin estimates), never our forecast; never "if you hold".

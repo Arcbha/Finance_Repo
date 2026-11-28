@@ -28,7 +28,7 @@
   .rail{margin:0 0 0 24px;padding-left:48px;border-left:4px solid var(--sage);display:flex;flex-direction:column}
   .li{position:relative}.li::before{content:'';position:absolute;left:-64px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
   .li i{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);font-style:normal;display:block;margin-top:6px}
-  .li b{color:var(--acc);font-weight:800;width:250px;flex:none}
+  .li b{color:var(--acc);font-weight:800;width:160px;flex:none}
   .plate{position:absolute;border-radius:36px}
   svg text{font-family:'Satoshi',sans-serif;font-weight:600}
 </style></head>
@@ -36,11 +36,11 @@
 
 <section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
   <div class="col">
-    <div class="kicker">The print, evening of 28 November</div>
+    <div class="kicker">The print came in hot.</div>
     <div class="h fit">Inflation<br>crossed the line.</div>
     <div class="hero">6.09%</div>
-    <div class="body" style="width:640px">October retail inflation, up from 5.54% in September. Economists expected 5.93%.</div>
-    <div class="body soft gap24" style="width:640px">Food prices rose 8.94%; onions, 116%.</div>
+    <div class="body" style="width:640px">Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.</div>
+    <div class="body soft gap24" style="width:640px">Food prices rose 8.94% per year; onions, 116%.</div>
   </div></section>
 
 <section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-28-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
@@ -49,7 +49,7 @@
   <div class="col">
     <div class="kicker">Why it matters now</div>
     <div class="h fit">The RBI<br>already warned.</div>
-    <div class="body" style="width:820px">It raised the repo rate to 5.50% on 7 October. Next, it said, is a hike or a pause.</div>
+    <div class="body" style="width:820px">It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.</div>
     <div class="body soft gap24" style="width:820px">Festive demand may add more.</div>
   </div>
   <div class="tab" id="tab3"></div></section>
@@ -59,9 +59,9 @@
     <div class="kicker">The mechanism</div>
     <div class="h fit">A flat base<br>made it louder.</div>
     <div id="lane4a" style="height:150px;width:936px"></div>
-    <div class="body" style="margin-top:12px">Last October, prices barely moved after the GST cut.</div>
+    <div class="body" style="margin-top:12px">Prices barely moved last October, after the GST cut.</div>
     <div id="lane4b" style="height:120px;width:936px;margin-top:40px"></div>
-    <div class="body" style="margin-top:60px">A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't.</div>
+    <div class="body" style="margin-top:60px">JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins: funding costs reset first.</div>
   </div></section>
 
 <section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
@@ -76,21 +76,21 @@
     <div class="kicker">The evidence</div>
     <div class="h fit">It is spreading<br>past food.</div>
     <div class="hero">19 of 43</div>
-    <div class="body" style="width:860px">CPI sub-groups at 4% or more in October, from 14 in September.</div>
-    <div class="body soft gap24" style="width:860px">Core inflation was 4.5%.</div>
+    <div class="body" style="width:860px">CPI sub-groups rose 4% or more per year in October, up from 14 in September.</div>
+    <div class="body soft gap24" style="width:860px">Core inflation was 4.5% per year.</div>
   </div></section>
 
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
   <div class="col">
     <div class="kicker">The week ahead</div>
-    <div class="h fit">Three dates<br>decide it.</div>
+    <div class="h fit">Three dates decide.</div>
     <div class="rail">
-      <div class="li"><b>Mon 30 Nov</b><span>Q2 GDP, nowcast 7.35%</span></div>
-      <div class="li"><b>Fri 4 Dec</b><span>RBI decision<br><i>economists see +25 bps</i></span></div>
-      <div class="li"><b>Mon 14 Dec</b><span>November CPI</span></div>
+      <div class="li"><b>30 Nov</b><span>Q2 GDP nowcast: 7.35% per year.</span></div>
+      <div class="li"><b>4 Dec</b><span>RBI decision</span></div>
+      <div class="li"><b>14 Dec</b><span>November CPI</span></div>
     </div>
-    <div class="body" style="font-weight:700;margin-top:48px">Inflation already broke the ceiling. Friday decides who pays for it.</div>
-    <div class="pill gap32">Save this. Lenders or food makers: who feels it first?</div>
+    <div class="body" style="font-weight:700;margin-top:48px">Friday decides who pays for it.</div>
+    <div class="pill gap32" style="width:936px">Save this. Lenders or food makers first?</div>
   </div></section>
 
 <section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
@@ -116,7 +116,16 @@ document.getElementById('s7').style.setProperty('--btn', S(7).ground[1]);
 document.getElementById('s8').style.setProperty('--btn', S(8).ink);
 document.getElementById('s8').querySelector('.pill').style.color = S(8).ground[0];
 document.getElementById('s3').style.setProperty('--btn', S(3).ground[0]);
-const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
+const depth = (svg, n) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg);
+  const rg = el('radialGradient', { id: 'vg' + n, cx: .5, cy: .42, r: .75 }, d);
+  [[0, 0], [.4, 0.14], [1, 0.62]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#000', 'stop-opacity': a }, rg));
+  const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
+  [[0, .55], [.6, .22], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': c.accent, 'stop-opacity': a }, gl));
+  const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild.nextSibling || null);
+  el('circle', { cx: 880, cy: 1010, r: 760, fill: 'url(#gl' + n + ')' }, g);
+  for (let i = 0; i < 9; i++) el('ellipse', { cx: 900, cy: 1000, rx: 160 + i * 90, ry: 110 + i * 70, fill: 'none', stroke: c.soft, 'stroke-width': 1.5, opacity: .16 }, g);
+  el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
+const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
 
 // ---- slide 2: thermometer ledger (oat) ----
 (function () {
@@ -144,13 +153,14 @@ const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg
   const svg = document.getElementById('a3'), c = S(3), k = c.follow;
   // tab carrier hanging at the bottom quarter
   el('rect', { x: 72, y: 1030, width: 900, height: 150, rx: 24, fill: C.plate, stroke: k, 'stroke-width': 3 }, svg);
-  el('line', { x1: 72, x2: 972, y1: 1112, y2: 1112, stroke: k, 'stroke-width': 1, opacity: .35, 'stroke-dasharray': '4 8' }, svg);
+  el('line', { x1: 72, x2: 972, y1: 1112, y2: 1112, stroke: k, 'stroke-width': 0, opacity: 0 }, svg);
   // the ruler line: climbs the right margin, turns left, ends in an arrowhead under the header
   el('path', { d: 'M972 1100 C 1040 1100 1040 160 800 150 L 432 150 L 432 118', stroke: k, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, svg);
   for (let i = 0; i < 12; i++) el('line', { x1: 1018, x2: 1034, y1: 1060 - i * 80, y2: 1060 - i * 80, stroke: k, 'stroke-width': 3, opacity: .0 }, svg);
   el('path', { d: 'M432 74 L458 124 L432 112 L406 124 Z', fill: k }, svg);
-  const t = txt(svg, 100, 1074, 'Follow Rupee Mechanics', k, 44, 'start', 800);
-  txt(svg, 100, 1152, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
+  const t = txt(svg, 124, 1076, 'Follow Rupee Mechanics', k, 46, 'start', 700);
+  txt(svg, 124, 1152, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
+  depth(svg, 3);
 })();
 
 // ---- slide 4: base-step lanes (oat) ----
@@ -162,7 +172,7 @@ const grain = svg => { const d = svg.querySelector('defs') || el('defs', {}, svg
   el('path', { d: 'M0 100 L520 100 L520 40 L936 40', stroke: c.soft, 'stroke-width': 6, fill: 'none', 'stroke-linejoin': 'round' }, sa);
   el('path', { d: 'M520 100 L520 40 L936 40', stroke: c.accent, 'stroke-width': 8, fill: 'none', 'stroke-linejoin': 'round' }, sa);
   el('circle', { cx: 520, cy: 100, r: 10, fill: c.soft }, sa);
-  txt(sa, 0, 76, 'Oct 2025: flat', c.soft, 28); txt(sa, 936, 24, 'Oct 2026: counts in full', c.accent, 28, 'end', 700);
+  txt(sa, 0, 76, 'Last October: flat.', c.soft, 28); txt(sa, 936, 24, 'This October: counts in full.', c.accent, 28, 'end', 700);
   const sb = el('svg', { width: 936, height: 120, viewBox: '0 0 936 120' }, b);
   el('rect', { x: 0, y: 8, width: 936, height: 40, rx: 20, fill: c.shape[0] }, sb);
   el('rect', { x: 0, y: 8, width: 936, height: 40, rx: 20, fill: c.shape[1] }, sb);

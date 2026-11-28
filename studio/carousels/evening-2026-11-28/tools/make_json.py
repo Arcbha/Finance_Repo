@@ -9,7 +9,7 @@ C = json.loads((D / "color.json").read_text())
 SL = C["slides"]
 NOTES = "studio/carousels/evening-2026-11-28/notes.md"
 pal = lambda n: SL[str(n)]["palette"]
-chrome = lambda n: ({"wm": C["type_soft"], "brand": C["type"], "swipe": C["accent"]} if SL[str(n)].get("chromeInk") == "light" else None)
+chrome = lambda n: ({"wm": C["type_soft"], "brand": C["type"], "swipe": C["accent"]} if SL[str(n)].get("chromeInk") == "light" else {"wm": SL[str(n)]["ink"], "brand": SL[str(n)]["ink"], "swipe": SL[str(n)]["accent"]})
 
 
 def clip(n, **kw):
@@ -17,7 +17,7 @@ def clip(n, **kw):
          "chromeInk": SL[str(n)]["chromeInk"], "palette": pal(n)}
     s.update(kw)
     c = chrome(n)
-    if c:
+    if c and "chromeColors" not in kw:
         s["chromeColors"] = c
     return s
 
@@ -25,38 +25,39 @@ def clip(n, **kw):
 poster = json.loads((R / "studio/posters/evening-2026-11-28-cover/poster.json").read_text())
 ct = poster.get("coverTest", {})
 cover = {"type": "cover", "poster": "evening-2026-11-28-cover", "look": ct.get("look", poster.get("look", "thermal-cover")),
-         "slot": "signature", "component": "HOOK", "kicker": "", "title": "Inflation just broke the RBI's 6% ceiling", "sub": "",
+         "slot": "signature", "component": "HOOK", "kicker": "", "title": "Inflation just broke the RBI's 6% ceiling", "sub": "", "source": "claude:poster-artist thermal-camera cartoon cover",
+         "chromeInk": "light", "chromeColors": {"wm": C["type_soft"], "brand": C["type"], "swipe": C["accent"]},
          "palette": pal(1), "coverTest": ct}
 
 slides = [
     cover,
     clip(2, look="thermometer-ledger-oat", slot="data", component="LOCK-IN", source="data:thermometer ledger, 6.09% over the 6% ceiling",
-         copy=["The print, evening of 28 November", "Inflation crossed the line.", "6.09%", "October retail inflation, up from 5.54% in September. Economists expected 5.93%.",
-               "Food prices rose 8.94%; onions, 116%.", "6% ceiling", "4% target", "Sep 5.54%"],
+         copy=["The print came in hot.", "Inflation crossed the line.", "6.09%", "Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.",
+               "Food prices rose 8.94% per year; onions, 116%.", "6% ceiling", "4% target", "Sep 5.54%"],
          cite="notes.md rows F1 (6.09% Oct, 5.54% Sep), F4 (5.93% expected), F5 (food 8.94%), F6 (onions 116%), F3 (6% ceiling, 4% target)"),
     clip(3, look="thermal-contour-field", slot="signature-follow", component="BODY 1", source="claude:thermal contour field behind the text",
          art="the poster-artist's thermal contour art, open space behind the text on a plate", textOn="plate", follow="macro-in-rupees", followArrow="up-left",
          followStyle="ruler", followForm="a sage ruler line climbs the right margin from the follow tab and ends in an arrowhead under the header",
          followPointer="a sage ceiling-ruler line climbs the right margin and turns left to an arrowhead under the header, where Follow sits",
          followCarrier="a ledger tab (outlined card with a dotted rule) at the bottom of the slide", followArrowTip=[0.4, 0.06],
-         copy=["Why it matters now", "The RBI already warned.", "It raised the repo rate to 5.50% on 7 October. Next, it said, is a hike or a pause.",
+         copy=["Why it matters now", "The RBI already warned.", "It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.",
                "Festive demand may add more.", "Follow Rupee Mechanics", "for policy moves, explained in rupees."],
          cite="notes.md rows F11 (repo 5.50% on 7 Oct), F12 (hike or pause), F16 (festive demand)"),
     clip(4, look="base-step-lanes", slot="explainer", component="BODY 1b", source="data:base-step lane and fixed-vs-floating bars",
-         copy=["The mechanism", "A flat base made it louder.", "Oct 2025: flat", "Oct 2026: counts in full", "Last October, prices barely moved after the GST cut.",
-               "Loans: fixed", "Borrowing: resets fast", "A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't."],
+         copy=["The mechanism", "A flat base made it louder.", "Last October: flat.", "This October: counts in full.", "Prices barely moved last October, after the GST cut.",
+               "Loans: fixed", "Borrowing: resets fast", "JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins: funding costs reset first."],
          cite="notes.md rows F9 (flat base Oct 2025), F21 (Shriram fixed-rate), F22 (JM Financial: fixed-rate lenders most exposed)"),
-    clip(5, look="heat-vent-inversion", slot="wild", component="REHOOK 1", wild=True, source="data:heat-vent slats with a diverging bar chart",
+    clip(5, chromeColors={"wm": C["type"], "brand": C["type"], "swipe": C["type"]}, look="heat-vent-inversion", slot="wild", component="REHOOK 1", wild=True, source="data:heat-vent slats with a diverging bar chart",
          copy=["The twist", "The stocks it should hurt went up.", "Since the 12 November close, food and bank stocks rose. One lender fell.",
                "Nifty FMCG +5.1%", "Nestlé India +4.4%", "Nifty Bank +2.5%", "Nifty 50 +1.2%", "Shriram Finance −8.0%"],
          cite="notes.md Prices table (12 Nov to 27 Nov closes, NSE + Yahoo agree): Nifty FMCG +5.1%, Nestlé India +4.4%, Nifty Bank +2.5%, Nifty 50 +1.2%, Shriram Finance −8.0%"),
     clip(6, look="dot-census-dusk", slot="proof", component="BODY 3", source="data:43-dot census, 19 lit",
-         copy=["The evidence", "It is spreading past food.", "19 of 43", "CPI sub-groups at 4% or more in October, from 14 in September.", "Core inflation was 4.5%."],
+         copy=["The evidence", "It is spreading past food.", "19 of 43", "CPI sub-groups rose 4% or more per year in October, up from 14 in September.", "Core inflation was 4.5% per year."],
          cite="notes.md rows F8 (19 of 43 sub-groups, from 14), F7 (core 4.5%)"),
     clip(7, look="calendar-ledger-rail", slot="explainer", component="CLOSING", source="data:calendar rail",
-         cta="Save this. Lenders or food makers: who feels it first?",
-         copy=["The week ahead", "Three dates decide it.", "Mon 30 Nov", "Q2 GDP, nowcast 7.35%", "Fri 4 Dec", "RBI decision", "economists see +25 bps", "Mon 14 Dec", "November CPI",
-               "Inflation already broke the ceiling. Friday decides who pays for it.", "Save this. Lenders or food makers: who feels it first?"],
+         cta="Save this. Lenders or food makers first?",
+         copy=["The week ahead", "Three dates decide.", "30 Nov", "Q2 GDP nowcast: 7.35% per year.", "4 Dec", "RBI decision", "14 Dec", "November CPI",
+               "Friday decides who pays for it.", "Save this. Lenders or food makers first?"],
          cite="notes.md rows F18 (GDP Mon 30 Nov), F19 (nowcast 7.35%), F14 (MPC decision Fri 4 Dec), F15 (+25 bps expected), F20 (CPI 14 Dec)"),
     clip(8, look="thermal-bloom-close", slot="follow", component="CTA", type="end", follow="big-calm",
          line="When markets shake, we show the numbers.", cta="Follow Rupee Mechanics for calm, clear takes on the big days.",

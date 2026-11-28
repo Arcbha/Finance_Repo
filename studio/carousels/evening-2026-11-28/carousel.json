@@ -45,6 +45,13 @@
    "kicker": "",
    "title": "Inflation just broke the RBI's 6% ceiling",
    "sub": "",
+   "source": "claude:poster-artist thermal-camera cartoon cover",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#B9A9BC",
+    "brand": "#F4EEF0",
+    "swipe": "#FF2E7E"
+   },
    "palette": {
     "ground": "#120A16",
     "accent": "#FF2E7E"
@@ -94,16 +101,21 @@
    "component": "LOCK-IN",
    "source": "data:thermometer ledger, 6.09% over the 6% ceiling",
    "copy": [
-    "The print, evening of 28 November",
+    "The print came in hot.",
     "Inflation crossed the line.",
     "6.09%",
-    "October retail inflation, up from 5.54% in September. Economists expected 5.93%.",
-    "Food prices rose 8.94%; onions, 116%.",
+    "Retail prices rose 6.09% per year in October, from 5.54% in September. Economists expected 5.93%.",
+    "Food prices rose 8.94% per year; onions, 116%.",
     "6% ceiling",
     "4% target",
     "Sep 5.54%"
    ],
-   "cite": "notes.md rows F1 (6.09% Oct, 5.54% Sep), F4 (5.93% expected), F5 (food 8.94%), F6 (onions 116%), F3 (6% ceiling, 4% target)"
+   "cite": "notes.md rows F1 (6.09% Oct, 5.54% Sep), F4 (5.93% expected), F5 (food 8.94%), F6 (onions 116%), F3 (6% ceiling, 4% target)",
+   "chromeColors": {
+    "wm": "#1A1220",
+    "brand": "#1A1220",
+    "swipe": "#B0124F"
+   }
   },
   {
    "type": "clip",
@@ -134,7 +146,7 @@
    "copy": [
     "Why it matters now",
     "The RBI already warned.",
-    "It raised the repo rate to 5.50% on 7 October. Next, it said, is a hike or a pause.",
+    "It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.",
     "Festive demand may add more.",
     "Follow Rupee Mechanics",
     "for policy moves, explained in rupees."
@@ -163,14 +175,19 @@
    "copy": [
     "The mechanism",
     "A flat base made it louder.",
-    "Oct 2025: flat",
-    "Oct 2026: counts in full",
-    "Last October, prices barely moved after the GST cut.",
+    "Last October: flat.",
+    "This October: counts in full.",
+    "Prices barely moved last October, after the GST cut.",
     "Loans: fixed",
     "Borrowing: resets fast",
-    "A hike hits fixed-rate lenders first, like Shriram Finance. Their borrowing resets fast; their loans don't."
+    "JM Financial says fixed-rate lenders like Shriram Finance face squeezed margins: funding costs reset first."
    ],
-   "cite": "notes.md rows F9 (flat base Oct 2025), F21 (Shriram fixed-rate), F22 (JM Financial: fixed-rate lenders most exposed)"
+   "cite": "notes.md rows F9 (flat base Oct 2025), F21 (Shriram fixed-rate), F22 (JM Financial: fixed-rate lenders most exposed)",
+   "chromeColors": {
+    "wm": "#1A1220",
+    "brand": "#1A1220",
+    "swipe": "#B0124F"
+   }
   },
   {
    "type": "clip",
@@ -181,6 +198,11 @@
    "palette": {
     "ground": "#FF2E7E",
     "accent": "#1A1220"
+   },
+   "chromeColors": {
+    "wm": "#F4EEF0",
+    "brand": "#F4EEF0",
+    "swipe": "#F4EEF0"
    },
    "look": "heat-vent-inversion",
    "slot": "wild",
@@ -217,8 +239,8 @@
     "The evidence",
     "It is spreading past food.",
     "19 of 43",
-    "CPI sub-groups at 4% or more in October, from 14 in September.",
-    "Core inflation was 4.5%."
+    "CPI sub-groups rose 4% or more per year in October, up from 14 in September.",
+    "Core inflation was 4.5% per year."
    ],
    "cite": "notes.md rows F8 (19 of 43 sub-groups, from 14), F7 (core 4.5%)",
    "chromeColors": {
@@ -241,21 +263,25 @@
    "slot": "explainer",
    "component": "CLOSING",
    "source": "data:calendar rail",
-   "cta": "Save this. Lenders or food makers: who feels it first?",
+   "cta": "Save this. Lenders or food makers first?",
    "copy": [
     "The week ahead",
-    "Three dates decide it.",
-    "Mon 30 Nov",
-    "Q2 GDP, nowcast 7.35%",
-    "Fri 4 Dec",
+    "Three dates decide.",
+    "30 Nov",
+    "Q2 GDP nowcast: 7.35% per year.",
+    "4 Dec",
     "RBI decision",
-    "economists see +25 bps",
-    "Mon 14 Dec",
+    "14 Dec",
     "November CPI",
-    "Inflation already broke the ceiling. Friday decides who pays for it.",
-    "Save this. Lenders or food makers: who feels it first?"
+    "Friday decides who pays for it.",
+    "Save this. Lenders or food makers first?"
    ],
-   "cite": "notes.md rows F18 (GDP Mon 30 Nov), F19 (nowcast 7.35%), F14 (MPC decision Fri 4 Dec), F15 (+25 bps expected), F20 (CPI 14 Dec)"
+   "cite": "notes.md rows F18 (GDP Mon 30 Nov), F19 (nowcast 7.35%), F14 (MPC decision Fri 4 Dec), F15 (+25 bps expected), F20 (CPI 14 Dec)",
+   "chromeColors": {
+    "wm": "#1A1220",
+    "brand": "#1A1220",
+    "swipe": "#B0124F"
+   }
   },
   {
    "type": "end",

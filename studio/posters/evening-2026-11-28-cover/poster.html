@@ -11,10 +11,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#120A16}
 .title{left:72px;font-family:'Unbounded','Inter',Arial,sans-serif;font-size:120px;font-weight:800;width:max-content;color:#F4EEF0;
        display:flex;flex-direction:column;text-shadow:0 2px 22px rgba(18,10,22,0.62)}
 .title span{display:block;line-height:1.0}
-.arch{position:absolute;left:96px;top:700px;width:470px;height:200px;font-family:'Unbounded','Inter',Arial,sans-serif;font-weight:900;font-size:100px;line-height:1}
+.arch{position:absolute;left:96px;top:700px;width:470px;height:200px;font-family:'Unbounded','Inter',Arial,sans-serif;font-weight:900;font-size:96px;line-height:1}
 .arch span{position:absolute;display:block;line-height:1;transform-origin:50% 100%;white-space:pre}
 .arch.shadow span{color:#120A16;-webkit-text-stroke:22px #120A16;translate:5px 8px}
-.arch.fill span{color:#FF8DB5;-webkit-text-stroke:16px #7A1450;paint-order:stroke fill}
+.arch.fill span{color:#FF8DB5;-webkit-text-stroke:16px #7A1450;paint-order:stroke fill;text-shadow:5px 8px 0 #120A16}
 .arch.inline span{color:transparent;-webkit-text-stroke:2.5px #FFE1EC;translate:-2px -3px;opacity:.85}
 .tick{position:absolute;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;text-align:right;width:70px}
 .tick.lo{color:#B9A9BC}
@@ -162,9 +162,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#120A16}
   </svg>
 
   <!-- ===== his name, arched over his head in outline bubble type: the number that scared him (letters set on an arc by JS) ===== -->
-  <div class="arch shadow" aria-hidden="true">6.09%</div>
-  <div class="arch fill" id="arch" data-t="figure" data-cite="F1: MoSPI CPI Oct 2026 via policyedge.in + Reuters/kfgo.com 12 Nov 2026 (notes.md)">6.09%</div>
-  <div class="arch inline" aria-hidden="true">6.09%</div>
+  <svg id="arch" style="position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible" data-t="figure" data-cite="F1: MoSPI CPI Oct 2026 via policyedge.in + Reuters/kfgo.com 12 Nov 2026 (notes.md)"><defs><path id="arcp" d="M -270 1420 A 600 600 0 0 1 930 1420"/></defs><text font-family="Unbounded, Inter, Arial, sans-serif" font-weight="900" font-size="96" fill="#FF8DB5" stroke="#7A1450" stroke-width="16" paint-order="stroke fill" stroke-linejoin="round" style="filter:drop-shadow(5px 8px 0 #120A16)"><textPath href="#arcp" startOffset="50%" text-anchor="middle">6.09%</textPath></text></svg>
 
   <div class="tick hi" style="left:806px;top:704px" data-t="object" data-cite="F3: RBI tolerance band 2–6% (ThePrint + policyedge.in)">6%</div>
   <div class="tick lo" style="left:782px;top:808px" data-t="object" data-cite="scale print (F3)">5%</div>
@@ -185,24 +183,6 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#120A16}
 window.posterReady = async () => {
   await PK.fonts();
   PK.capTop('#title', 170);
-  // set each arch copy's letters on a circle (centre 330,1180 in page px; baseline radius R), centred on the top
-  const CX = 330, CY = 1420, R = 600, TRACK = 6;
-  for (const box of document.querySelectorAll('.arch')) {
-    const txt = box.textContent; box.textContent = '';
-    const bl = box.offsetLeft, bt = box.offsetTop;
-    const spans = [...txt].map(ch => { const s = document.createElement('span'); s.textContent = ch; box.appendChild(s); return s; });
-    const ws = spans.map(s => s.getBoundingClientRect().width);
-    const total = ws.reduce((a, b) => a + b, 0) + TRACK * (ws.length - 1);
-    let acc = -total / 2;
-    spans.forEach((s, i) => {
-      const mid = acc + ws[i] / 2, a = mid / R, h = s.offsetHeight;
-      const x = CX + R * Math.sin(a), y = CY - R * Math.cos(a);
-      s.style.left = (x - ws[i] / 2 - bl) + 'px';
-      s.style.top = (y - h * 0.86 - bt) + 'px';
-      s.style.transform = `rotate(${a}rad)`;
-      acc += ws[i] + TRACK;
-    });
-  }
 };
 </script>
 </body></html>
