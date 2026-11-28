@@ -24,8 +24,8 @@
   .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
   .tag{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
   .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
-  .li{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;margin-bottom:16px;display:flex;gap:24px}
-  .li span{white-space:normal;min-width:0}   /* a long line wraps inside the frame (E-063, slide 7) */
+  .li{font:600 40px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;margin-bottom:16px;display:flex;gap:24px}
+  .li span{white-space:nowrap}   /* one line per date; spacing.py fails it if it leaves the frame (E-063) */
   .rail{margin:0 0 0 24px;padding-left:48px;border-left:4px solid var(--sage);display:flex;flex-direction:column}
   .li{position:relative}.li::before{content:'';position:absolute;left:-64px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
   .li i{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);font-style:normal;display:block;margin-top:6px}
@@ -50,13 +50,13 @@
     <div class="kicker">Why it matters now</div>
     <div class="h fit">The RBI<br>already warned.</div>
     <div class="body" style="width:820px">It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.</div>
-    <div class="body soft gap24" style="width:820px">Festive demand may add more.</div>
+    <div class="body soft gap24" style="width:820px">Wedding-season demand may add more.</div>
   </div></section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
     <div class="kicker">The mechanism</div>
-    <div class="h fit">A flat base<br>made it louder.</div>
+    <div class="h fit">Two things<br>made it louder.</div>
     <div id="lane4a" style="height:150px;width:936px"></div>
     <div class="body" style="margin-top:12px">Prices barely moved last October, after the GST cut.</div>
     <div id="lane4b" style="height:120px;width:936px;margin-top:40px"></div>
@@ -84,7 +84,7 @@
     <div class="kicker">The week ahead</div>
     <div class="h fit">Three dates decide.</div>
     <div class="rail">
-      <div class="li"><b>30 Nov</b><span>Q2 GDP, est. 7.35% per year.</span></div>
+      <div class="li"><b>30 Nov</b><span>Q2 GDP, ministry est. 7.35% per year.</span></div>
       <div class="li"><b>4 Dec</b><span>RBI decision</span></div>
       <div class="li"><b>14 Dec</b><span>November CPI</span></div>
     </div>
