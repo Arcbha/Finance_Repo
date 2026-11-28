@@ -216,7 +216,7 @@ def audit(slug, d, spec, m, png):
           "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
     soft = [f"{i['src']} {i['nat'][0]}×{i['nat'][1]} shown {i['shown'][0]}×{i['shown'][1]} (×{i['up']})" for i in m.get("imgs", []) if i["up"] > 1.25 and not i["ok"]]
     check("Picture resolution", not soft, "; ".join(soft[:3]) or f"{len(m.get('imgs', []))} picture(s), none blown up past ×1.25",
-          "a small picture is never shown soft: redraw it in code, find the high-res original, or upscale (Lanczos+unsharp / Real-ESRGAN) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
+          "a small picture is never shown soft: redraw it in code, find the high-res original, or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
     check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
           "use a family from engine/runtime/fonts/library.css")
     T = m["texts"]

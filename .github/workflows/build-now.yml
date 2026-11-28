@@ -100,6 +100,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr >/dev/null
           pip install -q -r requirements-studio.txt beautifulsoup4
           python -m playwright install --with-deps chromium >/dev/null
+          python3 engine/upscale.py setup || true   # AI upscaler model (~62 MB); falls back to Lanczos if it can't download
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config user.name  "rm-studio[bot]"
           git config user.email "rm-studio-bot@users.noreply.github.com"
