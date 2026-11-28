@@ -36,6 +36,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("RM_JOBS_ROOT") or Path(__file__).resolve().parent.parent)   # override for tests
 JOBS = ROOT / "studio/jobs"
 LEASE_MIN = int(os.environ.get("RM_JOB_LEASE_MIN", "30"))
+FETCH_S = int(os.environ.get("RM_JOB_FETCH_S", "25"))
 
 
 def now():
@@ -120,7 +121,16 @@ def local_jobs():
 
 def remote_jobs():
     """the newest copy of every job on any claude/* branch or main (fetched from GitHub)"""
-    git("fetch", "-q", "origin", "+refs/heads/claude/*:refs/remotes/origin/claude/*", "+refs/heads/main:refs/remotes/origin/main")
+    # audit 2026-11-28: a cloud checkout is shallow, and a full fetch of every claude/* branch took ~60 s (and 3 GB) — longer
+    # than the SessionStart hook's timeout, so the hook never printed the open jobs. Only the branch tips are read here
+    # (ls-tree + show), so a shallow checkout fetches depth 1; the fetch is also time-boxed (local refs are used after that).
+    shallow = git("rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    try:
+        subprocess.run(["git", "fetch", "-q", *(["--depth=1"] if shallow else []), "origin",
+                        "+refs/heads/claude/*:refs/remotes/origin/claude/*", "+refs/heads/main:refs/remotes/origin/main"],
+                       cwd=ROOT, capture_output=True, text=True, timeout=FETCH_S)
+    except subprocess.TimeoutExpired:
+        print(f"(jobs: GitHub fetch took > {FETCH_S} s — showing the branches already fetched)", file=sys.stderr)
     refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude", "refs/remotes/origin/main").stdout.split()
     out = {}
     for ref in refs:

@@ -76,7 +76,7 @@ metaphor charged with THIS story (exemplar: the green bull flicking the red AI c
 across posts; the slides need not repeat what the cover shows. The visuals provided (reference cards, editor artwork, the 50-styles grammar)
 lend the treatment only; the idea comes from the news. Fill `coverTest.story` {news, shows, mode: literal|metaphor|mix, why} and, when a
 reference or editor visual was used, `coverTest.inspiration[]` {ref, took, ours} (audits "Cover story" / "Cover drives the story").
-COVER-PLAYBOOK in full: the claim (≤ 10 words, a tension word) is the headline, one focal point, type ≥ 120 px, contrast ≥ 7, a gap
+COVER-PLAYBOOK in full: the claim (≤ 9 words, a tension word; gate "Cover headline") is the headline, one focal point, type ≥ 120 px, contrast ≥ 7, a gap
 that pulls to slide 2, the 3-second test scored honestly. Fill poster.json `coverTest` (claim, tension, focal, oneThing, gap, typePx,
 contrast, score, style). Leave the top 110 px and bottom 92 px empty (the carousel's wordmark and Swipe →), text ≥ 54 px (aim 72)
 from the sides, ≤ 12 words in ≤ 3 groups. The audit checks all of it; `/carousel` re-checks it as gate "Poster cover".

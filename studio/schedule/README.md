@@ -10,21 +10,21 @@
 |---|---|---|
 | Artwork shelf | `studio/artwork/<id>/art.<ext>` + `art.json` (use_on date or `next`, slot, role, note, status) | `engine/schedule.py art add/list/pick/use` |
 | Future runs | `studio/schedule/items/<id>.json` (kind, run_at IST, links, brief, artwork, status) | `engine/schedule.py add/list/due/start/finish` |
-| Daily runs | `studio/schedule/recurring.json` — `premarket`: Mon–Fri 07:45 IST · `postmarket`: Mon–Fri 17:45 IST (off until switched on); both skip `market-holidays.json` | same |
-| Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint RSS, Google News searches since the last 15:30 close; feeds and weights in `morning.json`) | `engine/morning.py gather` |
-| The clock | **RM scheduler** scheduled task: 07:45 · 12:45 · 17:45 · 21:45 IST → fresh cloud session → `/run-due` | id in `studio/schedule/scheduler.json` |
+| Daily runs | `studio/schedule/recurring.json` (the source of truth) — `premarket` 07:00 · `midday-menu` 10:30 → `midday` 11:30 · `postmarket` 15:20 · `evening-menu` 18:30 → `evening` 19:30 IST, Mon–Fri; all skip `market-holidays.json` | same |
+| Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint section RSS since the last 15:30 close — no general Google News since 2026-11-26; feeds and weights in `morning.json`) | `engine/morning.py gather` |
+| The clocks | GitHub `.github/workflows/schedule.yml` (07:03 · 10:33 · 11:33 · 15:23 · 18:33 · 19:33 IST + hourly :47) **and** the **RM kick** scheduled tasks (07:02 · 10:32 · 11:32 · 15:22 · 18:32 · 19:32 IST) → the RM clock session → `engine/kick.sh` → build-now (§ Two clocks). The old RM scheduler (07:45/12:45/17:45/21:45 → `/run-due`) never existed on the account (E-059) | ids in `studio/schedule/scheduler.json` |
 | Landing on main | unattended runs call `jobs.py merge <slug>` → `.github/workflows/automerge.yml` merges the branch | RM Inbox previews read main |
 
-- **07:45 IST, market days:** `/premarket` → gather → the storyteller picks 4–5 (global cues, flows, stocks in focus, macro,
+- **07:00 IST, market days:** `/premarket` → gather → the storyteller picks 4–5 (global cues, flows, stocks in focus, macro,
   IPOs; two sources each; no buy/sell calls) → today's saved artwork goes in (cover / WILD / slide) → `/carousel` end to end →
   preview in RM Inbox → push notification "Pre-market post ready for review", aimed at ≈ 9:00 before the 9:15 open.
-  Starts 07:45 rather than 08:00 so the carousel is ready before the open.
-- **17:45 IST, market days (when on):** `/postmarket` → `morning.py gather --session post` (news since the 09:15 open) → the session's
-  4–5 events + tomorrow's set-up → artwork with `slot: postmarket` → `/carousel postmarket-<date>`.
-- **Any other scheduled run** starts at the first scheduler slot after its time (≤ 5 h late at most; 12:45/17:45/21:45 IST).
-  Scheduled from the chat, it also gets its own one-shot scheduled task at the exact minute.
+  Starts 07:00 (editor 2026-11-27) so the carousel is ready well before the open.
+- **15:20 IST, market days (when on):** `/postmarket` → `morning.py gather --session post` (news since the 09:15 open) → the session's
+  4–5 events + tomorrow's set-up (closing figures confirmed on NSE/BSE after 15:30) → artwork with `slot: postmarket` → `/carousel postmarket-<date>`.
+- **Any other scheduled run**: carousel/poster items are queued by the hourly GitHub scheduler (:47) or the next RM kick; reels and
+  custom items have no clock of their own — scheduled from the chat they get a one-shot scheduled task at the exact minute (→ `/run-due`).
 - Nothing is ever posted to Instagram by itself, and no credits are spent: voice, paid SFX and editor sign-offs stop the
-  run with a question (`jobs.py block`) and a push notification. Usage limit mid-run → RM auto-resume continues it.
+  run with a question (`jobs.py block`) and a push notification. Usage limit mid-run → build-now continues it on the next account, or after the reset (:11/:41 cron, RM kick).
 
 ## From the chat
 - "Save this for tomorrow's morning post as the cover: <note>" + the image → `python3 engine/schedule.py art add <file> --use-on <date> --slot premarket --for cover --note "…"` (`--use-on next` = whichever morning post comes next).
@@ -58,7 +58,7 @@ Commit `studio/schedule/queue/<stem>.json` =
 `{"kind", "run_at": "YYYY-MM-DD HH:MM", "tz": "Asia/Kolkata", "links": [], "brief", "artwork": [ids], "slug"}`.
 Upcoming view: `studio/schedule/items/*.json` (status pending / started / done / failed / cancelled; Cancel = set
 `"status": "cancelled"`), daily runs: `studio/schedule/runs/*.json`. Switches: `recurring.json` → `runs[id=premarket|postmarket].enabled`.
-Changing the morning time there also needs the RM scheduler task moved (ask Claude) — the clock fires at 07:45 / 12:45 / 17:45 / 21:45 IST.
+Changing a time there also needs `schedule.yml`'s timer and the RM kick task moved (ask Claude; `python3 engine/rules_check.py` flags a clock that no longer matches).
 
 ## Top 5 now (editor 2026-11-25: "an easy button that launches a Claude Code instruction to fetch the top 5 news")
 RM Inbox → Plan → **Market now** → *Top 5 now* (optional focus note) commits `studio/schedule/now/now-<IST stamp>.json`
@@ -122,7 +122,7 @@ bookmarks that have pictures.
   `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (or `ANTHROPIC_API_KEY_2`) (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
   notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
   session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
-  is `limited` with `retry_at`; build-now's half-hourly schedule (:07/:37) continues it by itself. Limited accounts are still
+  is `limited` with `retry_at`; build-now's half-hourly schedule (:11/:41) continues it by itself. Limited accounts are still
   tried last, never skipped.
 - **Usage left** (editor 2026-11-27): `.github/workflows/usage.yml` (every 3 h, RM Inbox → Pre & Post → Claude usage left →
   Refresh → `repository_dispatch` `usage-refresh`, only Contents write needed; a change to the check on main; and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
@@ -132,7 +132,7 @@ bookmarks that have pictures.
 - **Live bar:** `engine/live_push.sh` force-pushes `live.json` (stage, agent, progress, account, trail) as the only commit of the
   `live` branch every ~40 s during a run; the app polls it (20 s while something runs, 90 s idle) together with the request
   files and blocked jobs (`studio/jobs/*.json` `status: blocked`). Agents report with `jobs.py stage … --agent <who> --progress "n/m"`.
-- `/run-due` (claude.ai RM scheduler) now runs only reels and custom items; carousel kinds belong to the GitHub scheduler.
+- `/run-due` (no scheduled task calls it: by hand, or a one-shot task made for that item) runs only reels and custom items; carousel kinds belong to the GitHub scheduler + RM kick.
 
 **Setup for the second account:** on each account run `claude setup-token`, then Finance_Repo → Settings → Secrets and variables →
 Actions → New repository secret: `CLAUDE_TOKEN_A` (first account) and `CLAUDE_TOKEN_B` (second). Nothing else changes; until then
@@ -144,7 +144,7 @@ the original secret is used alone.
 
 ## Deep dives — four posts a day (editor 2026-11-27)
 Pre-market 07:00 · **midday deep dive** (menu 10:30 → build 11:30) · post-market 15:20 · **evening deep dive** (menu 18:30 → build 19:30),
-market days. The agenda, the never-a-repeat rule, the 8-slide format and the account plan: **`studio/schedule/DEEPDIVE.md`**.
+market days. The agenda, the usually-not-a-repeat rule (the day's big story is the exception), the 8-slide format and the account plan: **`studio/schedule/DEEPDIVE.md`**.
 - Runs: `recurring.json` ids `midday-menu`, `midday`, `evening-menu`, `evening` (kinds `menu`, `midday`, `evening`; `account` = the
   preferred Claude account); `schedule.yml` fires at exactly 10:30 / 11:30 / 18:30 / 19:30 IST; build-now runs them
   (`/deepdive-menu`, `/deepdive`).

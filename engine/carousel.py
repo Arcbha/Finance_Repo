@@ -799,6 +799,10 @@ def cover_story_problems(ct):
 
 
 # the solo follow slide (editor 2026-11-25, studio/follow/README.md): every post made after the rule ends on it; these came before
+# pre-market, post-market and both deep dives are 8 slides (editor 2026-11-27); premarket-2026-11-27 was built with 9 before the rule
+FORMAT_SLUG = re.compile(r"(premarket|postmarket|midday|evening)-\d{4}-\d{2}-\d{2}(-\d+)?$")
+FORMAT_SLIDES = 8
+FORMAT_GRANDFATHERED = {"premarket-2026-11-27"}
 FOLLOW_GRANDFATHERED = {"us-stocks-3-risks", "balrampur-chini-pla-plant", "pharma-us-pricing-edge", "apl-apollo-tata-steel"}
 
 
@@ -1175,6 +1179,10 @@ def audit(slug, d, spec, slides, theme, meas):
     N = len(slides)
     lo, hi = LIMITS["slides"]
     check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
+    fm = FORMAT_SLUG.match(slug)
+    if fm and slug not in FORMAT_GRANDFATHERED:   # the written formats were only prose (audit 2026-11-28): now a gate
+        check("Format slides", N == FORMAT_SLIDES, N, f"{FORMAT_SLIDES} — the {fm.group(1)} format (.claude/commands/premarket.md · "
+              "postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)")
     check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
     if slug in FOLLOW3_GRANDFATHERED:
         check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
@@ -1215,7 +1223,7 @@ def audit(slug, d, spec, slides, theme, meas):
                     low.append(f"{i} “{x['text'][:18]}” {r_:.1f}:1")
                     break
     check("Words per slide", not heavy, (", ".join(heavy) + " · ") * bool(heavy) + "words/limit per slide " + " ".join(counts),
-          f"≤ {LIMITS['slide_words']} a slide (≤ {LIMITS['explain_words']} on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ {LIMITS['heading_words']}")
+          f"≤ {LIMITS['slide_words']} a slide (≤ {LIMITS['explain_words']} on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ {LIMITS['heading_words']}")
     check("One hero per slide", not multi, ", ".join(multi) or "ok", "≤ 1 hero figure")
     check("Text fits its box", not over, "; ".join(over) or "no overflow", "no clipped text")
     check("Safe area", not outside, "; ".join(outside) or f"all inside {MARGIN} px margins", f"text inside {MARGIN} px sides")

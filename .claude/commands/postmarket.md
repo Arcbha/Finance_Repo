@@ -1,5 +1,5 @@
 ---
-description: Post-market post — gathers ET, Mint and Google News since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). Runs itself at 17:45 IST on market days via /run-due once switched on in RM Inbox → Pre & Post.
+description: Post-market post — gathers ET and Mint (section feeds) since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). Runs itself at 15:20 IST on market days (GitHub schedule.yml + the RM kick task → build-now) while its switch in RM Inbox → Pre & Post is on.
 argument-hint: "[YYYY-MM-DD] [notes]"
 ---
 Post-market post for **$1** (default: today, IST). Editor 2026-11-26: the Pre & Post tab "will take care of the carousel posts which cater to important events and trade setup … and events that happened in post market". Same pipeline as `/premarket` (`.claude/commands/premarket.md`) with these differences; never spends credits. Slug `postmarket-<date>`.

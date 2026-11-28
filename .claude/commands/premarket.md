@@ -1,5 +1,5 @@
 ---
-description: Pre-market post — gathers ET, Mint and Google News since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). Runs itself at 07:45 IST on market days via /run-due.
+description: Pre-market post — gathers ET and Mint (section feeds) since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). Runs itself at 07:00 IST on market days (GitHub schedule.yml + the RM kick task → build-now).
 argument-hint: "[YYYY-MM-DD] [notes]"
 ---
 Pre-market post for **$1** (default: today, IST). Editor 2026-11-25: "fetch the news items from ET, Mint and Google News, figure out the top 4–5 things before market start which are useful for a trader/investor." Spec: `studio/schedule/README.md`. Never spends credits. Slug `premarket-<date>`.

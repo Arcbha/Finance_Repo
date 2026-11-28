@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-27 19:12 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-28 04:49 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -33,18 +33,18 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 | `studio/COVER-PLAYBOOK.md` | the cover: claim + tension word, one focal point, huge type, contrast, 3-second test 5/5, drives the story |
 | `studio/POSTERS.md` | the poster-artist's taste memory (covers and posters) |
 | `studio/follow/README.md` | the follow calls: slide 3 footer + arrow, the solo follow slide at the end |
-| `.claude/commands/premarket.md · postmarket.md` | the 9-slide pre-market and post-market formats |
+| `.claude/commands/premarket.md · postmarket.md` | the 8-slide pre-market and post-market formats |
 | `studio/schedule/README.md` | schedules, the artwork shelf, build-now from the app |
 
 ### Commands
 | command | what it does |
 |---|---|
 | `/carousel` | Studio carousel — a 4:5 Instagram carousel (still slides + optional video slides cut from a reel) from news/inbox/<slug> or an existing studio reel's facts. |
-| `/premarket` | Pre-market post — gathers ET, Mint and Google News since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). |
-| `/postmarket` | Post-market post — gathers ET, Mint and Google News since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). |
+| `/premarket` | Pre-market post — gathers ET and Mint (section feeds) since the last close, picks the 4–5 things a trader/investor needs before 9:15, and builds the morning carousel (with any artwork saved for today). |
+| `/postmarket` | Post-market post — gathers ET and Mint (section feeds) since the 09:15 open, picks the 4–5 things that happened in the session and what to watch next, and builds the evening carousel (with any artwork saved for it). |
 | `/poster` | Studio poster — a 4:5 poster-art post (or a carousel cover) by the poster-artist: taste from references, one new move per poster, two-source data, rendered + audited, preview in RM Inbox. |
 | `/color` | Colour — run the colorist on any reel, carousel or page folder (choose · approve · check). |
-| `/run-due` | Run every scheduled post whose time has come (studio/schedule) — the RM scheduler scheduled task calls this at 07:45, 12:45, 17:45 and 21:45 IST; also safe to run by hand. |
+| `/run-due` | Run every scheduled post whose time has come (studio/schedule) — reels and custom items only (pre/post-market and deep dives go through GitHub schedule.yml + RM kick → build-now); no scheduled task calls it now — run it… |
 | `/resume` | Resume unfinished studio work after a usage limit, a reclaimed container or a restart — finds the open job in studio/jobs (on any branch), merges its work and continues at its stage. |
 | `/rate` | Studio — rate a reel; the learner writes the journal, updates PLAYBOOK evidence and promotes published reels to exemplars |
 | `/study` | Studio — study new references once (reels, images, carousels in references/inbox not yet studied) |
@@ -65,9 +65,9 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - Artwork saved for a later post (chat, or a bookmark picked in RM Inbox): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|postmarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
 - **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run with Claude account failover (`engine/claude_run.sh`, secrets `CLAUDE_TOKEN_A`/`_B`) and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
-- Post-market post (editor 2026-11-26): `/postmarket` at 17:45 IST on market days once switched on (RM Inbox → Pre & Post): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
+- Post-market post (editor 2026-11-26, time 2026-11-27): `/postmarket` at 15:20 IST on market days (switch: RM Inbox → Pre & Post; closing figures confirmed after 15:30): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
 - **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 10:30 → your pick or the top pick → build 11:30), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
-- Pre-market post: `/premarket` runs by itself at 07:45 IST on market days (RM scheduler → `/run-due`): ET + Mint + Google News since the last close (`engine/morning.py`) → 4–5 picks for traders/investors → carousel → RM Inbox.
+- Pre-market post: `/premarket` runs by itself at 07:00 IST on market days (GitHub `schedule.yml` + the RM kick scheduled task → build-now; `/run-due` no longer runs it): ET + Mint section feeds since the last close (`engine/morning.py`, no general Google News since 2026-11-26) → 4–5 picks for traders/investors → carousel → RM Inbox.
 
 #### Bookmarks (editor, 2026-11-26)
 - `bookmarks/` is the editor's private shelf (RM Inbox → Bookmarks: paste a link or screenshots).
@@ -89,7 +89,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (44)
+### Audit gates — carousel (49)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -113,12 +113,14 @@ Every carousel render runs these; one ✗ = not ready.
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
+| Audit read every slide | a gate that reads nothing fails instead of passing (E-060) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
 | Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
 | Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |
 | End hold | Instagram loops: the full frame stays readable before the loop |
 | End card clean | no third-party marks |
 | Photo resolution | ≥ 1000 px |
+| Format slides |  |
 | Closes on the end card | end |
 | Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last |
 | Source never shown | never named or shown (T36) |
@@ -127,9 +129,12 @@ Every carousel render runs these; one ✗ = not ready.
 | Wild slide | ≥ 1 `wild: true` slide in a look no other post used |
 | Palette rotation | every slide declares its palette; none repeats a recent post or reel |
 | Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
+| Practical | a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11) |
 | Poster cover | python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption |
 | Cover drives the story | studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours} |
 | Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
+| Whitespace | ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace) |
+| Claims as sourced | price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28) |
 | Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
 | Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27) |
 | Follow arrow placement | slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us |
@@ -260,7 +265,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 | 4 | **explainer-director** | opus | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
 | 5 | **setpiece-director** | opus | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
 | 6 | **director** | opus | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
-| 7 | **broll-artist** | session | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
+| 7 | **broll-artist** | opus | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
 | 8 | **builder** | haiku | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
 | 9 | **critic** | sonnet | Judges the render against golden + one exemplar: at most 5 shot-list fixes, 2 loops. |
 | 10 | **pacer** | sonnet | Rhythm, beat lengths, hits on words — PASS required to publish. |
