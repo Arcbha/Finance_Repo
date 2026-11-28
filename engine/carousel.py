@@ -30,7 +30,7 @@ THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
 WILD_REG = ROOT / "studio/carousels/wild-looks.json"      # look → the carousel that owns it (a wild look is used once, ever)
-LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 60}   # explain_words: full sentences need room (editor 2026-11-18)
+LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 50}   # explain_words: full sentences need room (editor 2026-11-18); 60 → 50 (editor 2026-11-28: "we have filled the slide with too much text")
 SHOT_TXT = {}
 
 
@@ -752,7 +752,7 @@ def english_problems(s, texts):
         name_list = re.fullmatch(r"[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*(?:, (?:and )?[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*)+", t)   # a table label listing names (E-050)
         if n >= 5 and not name_list and not re.search(r"[.!?…]['’”)]?$", t):
             bad.append(f"not a full sentence: '{t[:40]}'")
-        if "%" in t and n >= 3 and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I):
+        if "%" in t and n >= 3 and not re.fullmatch(r"[₹$]?[\d.,]+%?(?: to [₹$]?[\d.,]+%?)?", t) and not re.search(r"\bof\b|\bper\b|\bshare\b|\bmargin\b", t, re.I):   # a bare figure ("99% to 90%") is a hero, not a sentence
             bad.append(f"% of what? '{t[:40]}'")
         for pat, why in VAGUE.items():
             if re.search(pat, t, re.I):
@@ -1187,6 +1187,8 @@ def audit(slug, d, spec, slides, theme, meas):
                       (f"{BRAND['wordmark'][0]} {BRAND['wordmark'][1]}", BRAND["tagline"], "Swipe →"))
         if i - 1 in SHOT_TXT:
             n_words += sum(words(x["text"]) for x in SHOT_TXT[i - 1])
+        elif s["type"] == "clip" and not n_words:        # a bespoke still (clip with a .png): its words live in copy[] (audit 2026-11-28:
+            n_words = sum(words(str(x)) for x in (s.get("copy") or []))   # the gate counted 0 on such slides and always passed)
         cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
         counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:

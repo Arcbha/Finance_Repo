@@ -29,7 +29,7 @@
   .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:796px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
   .li{position:absolute;left:72px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:22px;align-items:center;white-space:nowrap}
   .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--acc)}
-  .col{position:absolute;left:72px;display:flex;flex-direction:column;gap:30px}
+  .col{position:absolute;left:72px;display:flex;flex-direction:column;gap:40px}
   .col .body,.col .rehook,.col .pill{position:static}
   .col[data-greedy] .body{text-wrap:wrap}
   .ink-shadow .h,.ink-shadow .hero,.ink-shadow .body,.ink-shadow .li,.ink-shadow .rehook,.ink-shadow .tag,.ink-shadow .kicker{text-shadow:0 2px 18px rgba(0,0,0,.35)}
@@ -50,9 +50,8 @@
   <div class="h" style="top:316px">of cash.</div>
   <div class="hero" style="top:462px;color:var(--acc)">₹47,641</div>
   <div class="tag" style="left:72px;top:668px">crore short in the banking system, RBI data shows.</div>
-  <div class="col" style="top:738px;width:680px">
-    <div class="body">Banks now borrow from the RBI every day to square their books.</div>
-    <div class="body soft">Dearer money eats into their margins: what they earn on loans minus what they pay for funds.</div>
+  <div class="col" style="top:744px;width:640px">
+    <div class="body">Banks now borrow from the RBI every day. That eats into their margins.</div>
   </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
@@ -63,10 +62,11 @@
   <div class="h" style="top:214px">A rule built</div>
   <div class="h" style="top:316px">for a flood.</div>
   <div class="hero" style="top:456px;font-size:132px;color:var(--acc)">99% to 90%</div>
-  <div class="tag" style="left:72px;top:600px">of the cash banks must hold, every day.</div>
-  <div class="body" style="top:660px;width:620px">In October, the RBI raised the daily floor to 99% of the requirement.</div>
-  <div class="body" style="top:836px;width:700px">It was meant to soak up rupees from $133 billion of dollar deposits.</div>
-  <div class="body soft" style="top:1016px;width:700px">From 1 December, the floor is 90% of the requirement again.</div>
+  <div class="tag" style="left:72px;top:600px">minimum of required cash, every day.</div>
+  <div class="col" style="top:668px;width:600px">
+    <div class="body">The October rule soaked up rupees from $133 billion of dollar deposits.</div>
+    <div class="body soft">From 1 December, the floor is 90% of the requirement again.</div>
+  </div>
   <div class="tag" style="left:72px;top:1168px;color:var(--acc);font-weight:700;z-index:2">Follow Rupee Mechanics for policy moves, explained in rupees.</div>
   <svg class="art" id="trail" viewBox="0 0 1080 1350"></svg>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
@@ -89,15 +89,13 @@
 
 <!-- 5 · WILD (BODY 2): the sunrise climb — three ledges, the top one higher than the emergency rate -->
 <section class="slide" id="s5"><div class="bg"></div><svg class="art" id="a5"></svg>
-  <div class="kicker">Cash got dearer first</div>
+  <div class="kicker">Overnight money, 26 November</div>
   <div class="h" style="top:214px">Cash costs more</div>
   <div class="h" style="top:316px">than the repo rate.</div>
   <div class="hero" style="top:456px">5.76%</div>
-  <div class="tag" style="left:72px;top:650px;white-space:normal;width:900px">Overnight money cost this on 26 November, above the RBI's emergency rate of 5.75% a year.</div>
-  <div class="col" style="top:742px;width:936px" data-greedy>
-    <div class="body">Banks pay more for money now; most loan rates reset later, so margins shrink.</div>
-    <div class="body">ICICI Bank expects costlier deposits to squeeze its margin most in October–December.</div>
-    <div class="body soft" style="width:720px">Analysts see HDFC Bank, Axis Bank and IDFC First as most exposed: each lent ₹95–97 of every ₹100 of deposits.</div>
+  <div class="col" style="top:680px;width:720px">
+    <div class="body">Banks pay more for money; loan rates reset later, so margins shrink.</div>
+    <div class="body soft">Analysts see HDFC Bank, Axis Bank and IDFC First as most exposed: they lend ₹95–97 of every ₹100 of deposits.</div>
   </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
@@ -108,27 +106,25 @@
   <div class="h" style="top:214px">From flood</div>
   <div class="h" style="top:316px">to shortfall.</div>
   <div class="hero" style="top:456px;font-size:118px;color:var(--gain)">₹1.7 lakh crore</div>
-  <div class="tag" style="left:72px;top:574px">The RBI lent this much in three repo auctions.</div>
-  <div class="col" style="top:802px;width:900px">
-    <div class="body">September's ₹11 lakh crore of spare cash turned into a shortfall by 21 Nov.</div>
-    <div class="body">From 20 to 27 November, Bank Nifty fell 2.5%; PNB and Canara Bank share prices fell over 5%. HDFC Bank's share price, among the most stretched, rose 1.3%.</div>
-    <div class="rehook">So what is left for the RBI to pull on 4 December?</div>
+  <div class="tag" style="left:72px;top:574px">Lent in three repo auctions.</div>
+  <div class="col" style="top:806px;width:820px">
+    <div class="body">Bank Nifty fell 2.5% from 20 to 27 Nov; PNB and Canara Bank share prices fell over 5%, HDFC Bank's rose 1.3%.</div>
+    <div class="rehook">So what can the RBI pull on 4 December?</div>
   </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
 <!-- 7 · closing + CTA: the stargazer reads the date in the sky -->
 <section class="slide ink-shadow" id="s7"><div class="bg"></div><svg class="art" id="a7"></svg>
-  <div class="kicker">What to watch</div>
-  <div class="h" style="top:214px">What to watch</div>
-  <div class="h" style="top:316px">next.</div>
+  <div class="kicker">Watch next</div>
+  <div class="h" style="top:214px">The cash sets</div>
+  <div class="h" style="top:316px">the price first.</div>
   <div class="hero" style="top:456px">4 Dec</div>
-  <div class="tag" style="left:72px;top:650px">RBI decision: watch its liquidity stance.</div>
-  <div class="col" style="top:712px;width:790px">
-    <div class="body">On 1 December, the daily floor returns to 90% of the requirement.</div>
-    <div class="body">In January, October–December results show the margin effect at HDFC Bank, Axis Bank and ICICI Bank.</div>
-    <div class="body soft">The RBI sets the rate. The cash shortage sets the price of money first.</div>
-    <div class="pill" style="width:796px">Save this. After 4 Dec, is overnight money still above 5.75% per year?</div>
+  <div class="tag" style="left:72px;top:650px">RBI decision.</div>
+  <div class="col" style="top:720px;width:780px">
+    <div class="body">1 December: the daily floor returns to 90% of the requirement.</div>
+    <div class="body">January results will show how HDFC Bank, Axis Bank and ICICI Bank's margins held.</div>
+    <div class="pill" style="width:740px">Save this. After 4 Dec, is overnight money still above 5.75% per year?</div>
   </div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>

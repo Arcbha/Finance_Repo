@@ -109,7 +109,7 @@ shot so the last frame is the complete picture (every label, figure and line on 
   sits at the same size on every slide ("Rupee Mechanics", the kicker, the heading, the content), so the post reads as one system.
 - **Depth:** every slide is a lit world, not a flat canvas with cards: ≤ 55 % of the frame one flat colour and cinema ≥ 1.6 (the reels'
   measure, studio/NETFLIX.md). Real light (3D, photo, a lit set), a gradient or a bokeh field behind, shadows, depth of field.
-- Burnt-in copy counts toward words per slide (≤ 38; ≤ 55 on explainer/proof/receipt slides, where full sentences need room).
+- Burnt-in copy counts toward words per slide (≤ 38; ≤ 50 on explainer/data/proof/body slides, where full sentences need room — editor 2026-11-28: "too much text"; bespoke stills are counted from copy[]). Whitespace is part of the design: aim well under the cap.
 
 ## Copy rules (the reel rules, adapted for reading)
 - **Golden rulebook first** (`studio/SCRIPT-RULEBOOK.md` §8): one component per slide (cover = hook, slide 2 = lock-in, body 1, rehook as the last line of the slide before body 2, body 2, closing + CTA — no summary slide, editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required"). carousel.json carries a `structure` map {component: slide number(s)}, and the carousel's notes.md carries the `## Structure` map (§9).

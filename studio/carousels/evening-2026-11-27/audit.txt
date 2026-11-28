@@ -1,10 +1,10 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:29 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 03:36 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 8 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:10/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:0/60 8:0/38 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:10/38 2:32/50 3:49/50 4:50/50 5:50/50 6:50/50 7:50/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -22,10 +22,10 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:29 UTC
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Clash Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 3.5/0% · 2: 3.4/33% · 3: 3.0/11% · 4: 3.1/42% · 5: 3.1/19% · 6: 2.8/1% · 7: 3.7/12% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 3.5/0% · 2: 3.3/33% · 3: 3.0/14% · 4: 3.1/42% · 5: 3.1/18% · 6: 2.8/8% · 7: 3.7/15% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Practical · macro → HDFC Bank, Axis Bank, IDFC First, ICICI Bank, PNB, Canara Bank · effect on slide 5 · moves on screen · want a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)
-✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 70 px from an edge (36 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · evening-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · storybook painterly illustration · focal: a cream rowing boat painted 'Banks', stranded on a sun-cracked reservoir bed under a jade line where September's water stood, its coral lantern the one warm light · tension: gone · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
