@@ -18,16 +18,20 @@
   {
    "stage": "colour",
    "at": "2026-11-28T14:34:08Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-11-28T14:40:18Z"
   }
  ],
  "command": "/deepdive evening 2026-11-28",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "facts",
- "updated": "2026-11-28T14:34:08Z",
+ "stage": "facts",
+ "next": "cover + slides",
+ "updated": "2026-11-28T14:40:18Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
+ "agent": "storyteller",
  "progress": ""
 }
