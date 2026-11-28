@@ -33,13 +33,29 @@
    "squeeze": 0
   },
   {
+   "role": "kicker",
+   "text": "29 November",
+   "px": 44,
+   "l": 72,
+   "r": 362.265625,
+   "t": 112,
+   "b": 156,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
    "role": "headline",
-   "text": "Banks' ₹11 lakh",
+   "text": "Banks' ₹11 lakh crore cash cushion",
    "px": 96,
    "l": 70,
-   "r": 741.0625,
-   "t": 118,
-   "b": 214,
+   "r": 980.09375,
+   "t": 196,
+   "b": 388,
    "cite": "about ₹11 lakh crore surplus in September 2026: story article + The Open Press + alt-alpha (notes.md #8)",
    "bleed": false,
    "hero": false,
@@ -50,28 +66,12 @@
   },
   {
    "role": "headline",
-   "text": "crore cash cushion",
-   "px": 96,
-   "l": 70,
-   "r": 980.09375,
-   "t": 216,
-   "b": 312,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "fams": [
-    "Clash Display"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "headline",
    "text": "is gone.",
-   "px": 236,
+   "px": 210,
    "l": 70,
-   "r": 940.140625,
-   "t": 346,
-   "b": 582,
+   "r": 844.28125,
+   "t": 420,
+   "b": 630,
    "cite": "",
    "bleed": false,
    "hero": true,
