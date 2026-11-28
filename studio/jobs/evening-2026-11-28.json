@@ -34,14 +34,17 @@
   {
    "stage": "render",
    "at": "2026-11-28T15:04:52Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-28T15:07:34Z"
   }
  ],
  "command": "/deepdive evening 2026-11-28",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "desk-editor final",
- "updated": "2026-11-28T15:04:52Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-28T15:07:34Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

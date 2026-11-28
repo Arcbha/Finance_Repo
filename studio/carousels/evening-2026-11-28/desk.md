@@ -1,0 +1,15 @@
+## Final (desk-editor, 2026-11-28, loop 1)
+
+Verdict: 2 FIXES (not yet PASS). Engine audit PASS.
+
+Checked
+- One subject in depth: yes. Inflation breaking the 6% ceiling; every slide adds a layer (print, RBI warning, base effect and lender mechanism, market reaction, spread across sub-groups, week-ahead dates). Not a roundup.
+- Not a repeat: evening 27 Nov was bank liquidity; postmarket 27 Nov only "inflation fear" in one line; premarket 27 Nov had a single line "October inflation went above 6%". This post is the full explainer with a new angle (flat base, market already paid). Acceptable. Overlap to watch: the 4 Dec RBI date was also in premarket 27 Nov; here it is the payoff, fine.
+- Figures match notes.md (6.09, 5.54, 5.93, 8.94, 116, 19 of 43, 4.5, 5.50, 7.35, prices table). Dates and weekdays right (30 Nov Mon, 4 Dec Fri, 14 Dec Mon). No stale calendar hook (festive demand on slide 3 is the ministry's forward-looking risk, not a past festival).
+- Source outlet not named; follow on slide 3 in accent; closing + CTA slide 7, solo follow slide 8, no recap slide. No advice language; forecasts attributed (JM Financial, economists).
+
+Fixes
+1. Slide 5 (or 4): Nestle India is named with a move (+4.4%) but its P&L effect is not on screen anywhere, only Shriram's is (slide 4). SCRIPT-RULEBOOK section 11 wants the effect statement for each named company beside the cause. Add one plain line attributed to the company, e.g. "Nestle India's chief said in October that sugar and edible oil costs stay high this quarter." (F23, two sources) in the slide 5 sub-line or slide 4; keep slide 5 within its 38-word cap, or drop Nestle from practical.companies and keep it as a sector-index-only slide.
+2. Slide 4 carries two ideas (flat base, then fixed-rate lender squeeze). Prefer one: either move the JM Financial / Shriram paragraph with the fixed-vs-reset bars to its own cause-and-effect line, or trim the base-effect lane to one short sentence so the Shriram mechanism is the clear second half. Also slide 7 "nowcast" is unexplained jargon: say "Q2 GDP, Finance Ministry estimate: 7.35% per year."
+
+Not applied by me: this session had no shell permission to run tools/make_json.py, render_slides.py or engine/carousel.py. Fixes to be applied by the caller, then re-run python3 engine/carousel.py evening-2026-11-28.
