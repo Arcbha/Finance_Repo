@@ -920,26 +920,28 @@
  },
  "evening-2026-11-28-s3": {
   "date": "2026-11-28",
-  "title": "Slide 3 art: the pressure is still building",
+  "title": "Slide 3 art: the dino-suit investor shelters under the RBI's notice",
   "mode": "learn",
   "for": "post",
   "carousel": "evening-2026-11-28",
   "story": "evening-2026-11-28",
-  "recipe": "thermal-cooker",
+  "recipe": "isotherm-bloom",
   "recipes": [
-   "thermal-cooker"
+   "isotherm-bloom"
   ],
   "moves": [
-   "thermal-camera-posterised-object",
-   "steam-curl-as-follow-pointer",
-   "thermal-hud-corner-brackets",
-   "open-lower-left-text-field"
+   "cover-character-returns-as-actor",
+   "notice-held-as-heat-shield",
+   "isotherm-contour-ground",
+   "cracked-ceiling-line-drip",
+   "cartoon-emanata-lines",
+   "open-upper-left-text-field"
   ],
-  "newMove": "thermal-camera-posterised-object",
+  "newMove": "cover-character-returns-as-actor",
   "palette": "colour tokens come from color.json (the colorist; same palette as the cover and the carousel)",
   "fonts": {
-   "display": "none",
-   "body": "none (no baked text)"
+   "display": "Unbounded 800 (notice header)",
+   "body": "Inter 700 (notice print)"
   },
   "references": [
    "studio/posters/evening-2026-11-28-cover/poster.jpg"
