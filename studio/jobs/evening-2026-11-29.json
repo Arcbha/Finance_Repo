@@ -1,0 +1,19 @@
+{
+ "id": "evening-2026-11-29",
+ "started": "2026-11-28T19:54:15Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-28T19:54:15Z",
+   "note": "/deepdive evening 2026-11-29"
+  }
+ ],
+ "command": "/deepdive evening 2026-11-29",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "story",
+ "updated": "2026-11-28T19:54:15Z",
+ "branch": "main",
+ "where": "github"
+}
