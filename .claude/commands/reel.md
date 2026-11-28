@@ -33,6 +33,8 @@ The visual mode builds and reviews the reel **section by section**. The first re
 
 **No approval stop.** The editor doesn't approve scripts; the checks in B do. The script is shown with the preview in F.
 
+**A2 — pop culture (editor 2026-11-28, studio/POPCULTURE.md).** Run the **pop-wit** agent "pick $1 reel" → `studio/reels/$1/popculture.json`. A cue → the storyteller folds its line into the hook/rehook ("apply popculture.json to the script for $1") and its `visual` goes to the hook-director's brief; `null` → nothing changes. After the final render: `python3 engine/popculture.py settle $1`.
+
 **B — free timings + script check.** `npm run vo -- $1 --studio --estimate` (no API call, no credits), then `python3 engine/script_check.py $1`.
 - ✓ → set `Status: approved` → C.
 - ✗ → send the failure lines verbatim to the **storyteller** ("fix the script for $1: …"), re-run B. At most 2 fixes. If it still fails, stop and show the editor the failures (the only time the run stops before the preview).
