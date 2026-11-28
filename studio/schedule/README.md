@@ -10,9 +10,9 @@
 |---|---|---|
 | Artwork shelf | `studio/artwork/<id>/art.<ext>` + `art.json` (use_on date or `next`, slot, role, note, status) | `engine/schedule.py art add/list/pick/use` |
 | Future runs | `studio/schedule/items/<id>.json` (kind, run_at IST, links, brief, artwork, status) | `engine/schedule.py add/list/due/start/finish` |
-| Daily runs | `studio/schedule/recurring.json` (the source of truth) — `premarket` 07:00 · `midday-menu` 10:30 → `midday` 11:30 · `postmarket` 15:20 · `evening-menu` 18:30 → `evening` 19:30 IST, Mon–Fri; all skip `market-holidays.json` | same |
+| Daily runs | `studio/schedule/recurring.json` (the source of truth) — `premarket` 07:00 · `midday-menu` 11:30 → `midday` 12:30 · `postmarket` 15:20 · `evening-menu` 18:30 → `evening` 19:30 IST, Mon–Fri; all skip `market-holidays.json` | same |
 | Pre-market news | `news/morning/<date>/candidates.{json,md}` (ET + Mint section RSS since the last 15:30 close — no general Google News since 2026-11-26; feeds and weights in `morning.json`) | `engine/morning.py gather` |
-| The clocks | GitHub `.github/workflows/schedule.yml` (07:03 · 10:33 · 11:33 · 15:23 · 18:33 · 19:33 IST + hourly :47) **and** the **RM kick** scheduled tasks (07:02 · 10:32 · 11:32 · 15:22 · 18:32 · 19:32 IST) → the RM clock session → `engine/kick.sh` → build-now (§ Two clocks). The old RM scheduler (07:45/12:45/17:45/21:45 → `/run-due`) never existed on the account (E-059) | ids in `studio/schedule/scheduler.json` |
+| The clocks | GitHub `.github/workflows/schedule.yml` (07:03 · 11:33 · 12:33 · 15:23 · 18:33 · 19:33 IST + hourly :47) **and** the **RM kick** scheduled tasks (07:02 · 11:32 · 12:32 · 15:22 · 18:32 · 19:32 IST) → the RM clock session → `engine/kick.sh` → build-now (§ Two clocks). The old RM scheduler (07:45/12:45/17:45/21:45 → `/run-due`) never existed on the account (E-059) | ids in `studio/schedule/scheduler.json` |
 | Landing on main | unattended runs call `jobs.py merge <slug>` → `.github/workflows/automerge.yml` merges the branch | RM Inbox previews read main |
 
 - **07:00 IST, market days:** `/premarket` → gather → the storyteller picks 4–5 (global cues, flows, stocks in focus, macro,
@@ -149,10 +149,10 @@ the original secret is used alone.
 - **Cover art picker:** Pre & Post → Choose cover art writes the same `studio/artwork/bm-<id>-<slot>/` as before, in one commit per choice (the old one deleted in the same commit); "No cover art" deletes it.
 
 ## Deep dives — four posts a day (editor 2026-11-27)
-Pre-market 07:00 · **midday deep dive** (menu 10:30 → build 11:30) · post-market 15:20 · **evening deep dive** (menu 18:30 → build 19:30),
+Pre-market 07:00 · **midday deep dive** (menu 11:30 → build 12:30) · post-market 15:20 · **evening deep dive** (menu 18:30 → build 19:30),
 market days. The agenda, the usually-not-a-repeat rule (the day's big story is the exception), the 8-slide format and the account plan: **`studio/schedule/DEEPDIVE.md`**.
 - Runs: `recurring.json` ids `midday-menu`, `midday`, `evening-menu`, `evening` (kinds `menu`, `midday`, `evening`; `account` = the
-  preferred Claude account); `schedule.yml` fires at exactly 10:30 / 11:30 / 18:30 / 19:30 IST; build-now runs them
+  preferred Claude account); `schedule.yml` fires at exactly 11:30 / 12:30 / 18:30 / 19:30 IST; build-now runs them
   (`/deepdive-menu`, `/deepdive`).
 - Menu file `news/deepdive/<date>/<midday|evening>.json` (DEEPDIVE §4). RM Inbox → Pre & Post shows it: **Build this** writes
   `status: chosen`, `chosen`, `note`, `chosen_at` and a build request (`kind: midday|evening`, slug `<edition>-<date>`) in one commit;
@@ -164,8 +164,8 @@ market days. The agenda, the usually-not-a-repeat rule (the day's big story is t
 ## Two clocks (E-057, 2026-11-27)
 
 GitHub drops most scheduled-workflow events (27 Nov: `schedule.yml` ran twice in ~20 expected slots; the 15:20 post-market
-timer and the 10:30/11:30 deep-dive timers never fired). So every GitHub-kind run has a second clock: the claude.ai
-scheduled tasks **RM kick** (07:02, 15:22 and 10:32/11:32/18:32/19:32 IST, Mon–Fri) fire "kick" into the **RM clock** session (it has the repo and push access; a fresh scheduled session has neither) — ids in `scheduler.json`, re-created 2026-11-27, E-059 run `engine/kick.sh`, which does what
+timer and the 11:30/12:30 deep-dive timers never fired). So every GitHub-kind run has a second clock: the claude.ai
+scheduled tasks **RM kick** (07:02, 15:22 and 11:32/12:32/18:32/19:32 IST, Mon–Fri) fire "kick" into the **RM clock** session (it has the repo and push access; a fresh scheduled session has neither) — ids in `scheduler.json`, re-created 2026-11-27, E-059 run `engine/kick.sh`, which does what
 `schedule.yml` does — `schedule.py ingest` + `github-queue` — and pushes the queue as a `schedule: kick` commit on a
 claude/ branch; the automerge Action merges it into main and starts build-now. Both clocks are idempotent
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.

@@ -110,7 +110,7 @@ for r in runs:   # every recurring kind has a command to run
 
 # times written next to a post name in the live docs must be today's times (or a clock offset, or a market time)
 times = {r["at"] for r in runs}
-ok_times = times | {fmt(x) for x in gh | kick} | {"09:15", "9:15", "15:30", "9:00", "09:00", "16:30", "8:00", "08:00", "11:30", "19:30"}
+ok_times = times | {fmt(x) for x in gh | kick} | {"09:15", "9:15", "15:30", "9:00", "09:00", "16:30", "8:00", "08:00", "11:30", "12:30", "19:30"}
 POST = re.compile(r"pre-?market|post-?market|midday|evening|deep.?dive|menu", re.I)
 stale = []
 for p in LIVE:
