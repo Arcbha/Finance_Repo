@@ -1,10 +1,10 @@
 PASS
-carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:25 UTC
+carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:29 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 8 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:8/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:0/60 8:0/38 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:10/38 2:0/60 3:0/60 4:0/60 5:0/60 6:0/60 7:0/60 8:0/38 · want ≤ 38 a slide (≤ 60 on explainer, data, proof, body and receipt slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -22,7 +22,7 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:25 UTC
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Clash Display is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 3.6/0% · 2: 3.4/33% · 3: 3.0/11% · 4: 3.1/42% · 5: 3.1/19% · 6: 2.8/1% · 7: 3.7/12% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 3.5/0% · 2: 3.4/33% · 3: 3.0/11% · 4: 3.1/42% · 5: 3.1/19% · 6: 2.8/1% · 7: 3.7/12% · 8: 3.6/42% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Practical · macro → HDFC Bank, Axis Bank, IDFC First, ICICI Bank, PNB, Canara Bank · effect on slide 5 · moves on screen · want a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11)
 ✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
@@ -30,7 +30,7 @@ carousel evening-2026-11-27 · 8 slides · theme paper · 2026-11-28 02:25 UTC
 ✓ Poster cover · evening-2026-11-27-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · storybook painterly illustration · focal: a cream rowing boat painted 'Banks', stranded on a sun-cracked reservoir bed under a jade line where September's water stood, its coral lantern the one warm light · tension: gone · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · metaphor · shows: a drained reservoir at golden dusk: a cream rowing boat painted 'Banks' listing on cracked clay, a jade line high on the walls where September's water stood, terrace rings of the levels it fell through, a last jade puddle, two tiny figures pointing up at the line, a coral lantern on the boat and the first stars coming out · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✓ Cover budget · 8 words · 3 groups · hero 45 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover budget · 10 words · 3 groups · hero 45 % · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
 ✓ Follow visible · read on slides 3 and 8 · want "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json
