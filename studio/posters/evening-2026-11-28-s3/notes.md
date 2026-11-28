@@ -1,9 +1,17 @@
-# evening-2026-11-28-s3 — slide-3 signature art
+# evening-2026-11-28-s3 — slide-3 signature art (remade 2026-11-28, COVER-PLAYBOOK §9)
 
-Slide 3's text: the Finance Ministry says festivals and weddings may push prices higher, and the RBI says a "rate hike or a pause" is ahead. The art is a pressure cooker on a lit gas ring, seen through a thermal camera. The whistle weight is the hottest point. Steam curls up and left toward Instagram's Follow (a natural pointer for the carousel's follow arrow). The lower-left 60% stays cold and open for the slide's text and the follow footer, which the carousel sets. No baked copy.
+Editor: "Stop showing arrow in 3rd slide now onwards esp this long" · "the 3rd slide visual rule needs to be better like cover art … a character or signature thing shown on cover art comes back in 3rd slide not in the same pose … maintaining the contextual manner."
 
-- Palette: the colorist's color.json for this carousel, copied unchanged (same tokens as the cover).
-- Look: a thermal-camera heat image with no outlines, which differs from the cover's outlined cartoon. HUD corner brackets and a crosshair frame the cooker. The camera's spot readout "6.09%" (26 px, object print, F1: MoSPI via policyedge.in + Reuters/kfgo) is the only text, because gate "Text roles" needs one [data-t] element.
-- New move: thermal-camera-posterised-object (recipe `recipes/thermal_cooker.py`).
-- Loops: 1) first render; 2) added the lid handle stacked over the body handle (the pressure-cooker tell), widened the crosshair, and moved the readout clear of it. Audit PASS.
-- Open doubt: the "6.09%" readout is small object print. Remove it if the carousel's slide-3 text already carries the figure and the gate allows an image with no text.
+- Slide 3's point: the RBI already warned (repo 5.50% on 7 Oct; next a hike or a pause); festive demand may add more.
+- Art: the cover's dino-suit investor (cover poster.html drawing reused: hood, spikes, face window, gloves, tail), now crouched in a wide brace with gritted teeth, holding the RBI's 7 Oct notice over his head as a shield. Mercury drips through the cracked sage 6% ceiling (the cover's line, same y) and splashes on the notice. Notice print: RBI · 7 Oct stamp · Repo 5.50% · Next: hike / pause, both unticked (F11, F12). The 6% chip (F3).
+- Ground: the cover's recipe `isotherm-bloom` (copied into recipes/), a slide-3 ground (mid/bottom #24102A → #2A0E46), small bloom at the crack (0.9% band 4+), upper left dark and open for the text.
+- Colour: carousel color.json tokens only. The cover's spike magenta #C42EF0 is retired in the carousel file, so the spikes use #D63CFF.
+- Follow: no arrow. On the slide (slides.html) a tear-off slip of the notice: a dotted perforation rule with two punched holes, the sage follow line (40 px) and its sub-line (28 px) under it.
+- Facts: F11 repo 5.50% on 7 Oct, F12 "hike or pause", F3 RBI band 2–6%; both sources in studio/carousels/evening-2026-11-28/notes.md.
+- Loops: 1) first pose, but the right glove covered "pause" and the notice was clipped at the right; 2) notice wider and less tilted, gloves gripping its lower corners, bent arms, character moved left, crack and bloom moved to x 880; 3) "7 Oct" stamp shrunk to fit its ring, rule shortened. Slide: removed the plate, the generic contour rings, the ruler arrow and the tab; tried a left scrim (it left a hard edge at y 120, so it was removed); footer raised for the 32 px body→tag gap.
+- Engine fix: poster.py "Rotation" crashed when `palette` was a note string. It now compares the lead layer's ground stops.
+- Old version (pressure cooker): replaced. thermal_cooker.py is left in recipes/ unused.
+
+## Lessons
+- Slide 3 is the cover's character acting out the slide's sentence: give him a prop from the slide's text (here the RBI's notice), not a background texture.
+- Keep the cover's world furniture at the same coordinates (the 6% ceiling at y 700/720) so the swipe reads as the same place, a moment later.

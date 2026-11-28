@@ -1,51 +1,149 @@
 {
- "title": "Slide 3 art: the pressure is still building",
+ "title": "Slide 3 art: the dino-suit investor shelters under the RBI's notice",
  "story": "evening-2026-11-28",
  "mode": "learn",
  "for": "post",
  "carousel": "evening-2026-11-28",
  "slide": 3,
  "slot": "signature-follow",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "scale": 2,
- "references": ["studio/posters/evening-2026-11-28-cover/poster.jpg"],
+ "references": [
+  "studio/posters/evening-2026-11-28-cover/poster.jpg"
+ ],
  "concepts": [
-  {"id": "A", "name": "A pressure cooker on the gas, seen through a thermal camera", "chosen": true, "lead": "thermal-cooker",
-   "ground": "the cover's aubergine thermal ground, cold and open in the lower left for the slide's text",
-   "display": "none (no baked text; the carousel sets slide 3's story text and the follow footer)",
-   "focal": "a kitchen pressure cooker on a lit ring, its whistle weight the hottest point, steam curling up and away toward the top-left",
-   "newMove": "thermal-camera-posterised-object (an everyday object drawn only as a stepped heat field: no outlines, the shape comes from temperature)",
-   "why": "Slide 3 says the Finance Ministry expects festivals and weddings to push prices higher and the RBI has said only 'hike or pause' is ahead: pressure still building in every Indian kitchen, the whistle about to go on Friday. Same thermal lens as the cover, a different look (a heat image, not an outlined cartoon); the steam's curl runs up-left toward Instagram's Follow."},
-  {"id": "B", "name": "Wedding marigold garland glowing hot", "chosen": false, "lead": "thermal-cooker", "ground": "same",
-   "display": "none", "focal": "a marigold garland in thermal bands", "newMove": "thermal-garland",
-   "why": "Festive demand only; misses the RBI half of the slide."},
-  {"id": "C", "name": "The cover's suit character peeking at a calendar", "chosen": false, "lead": "isotherm-bloom", "ground": "same",
-   "display": "none", "focal": "the character and a 4 Dec page", "newMove": "calendar-peek",
-   "why": "Repeats the cover's look on slide 3; the brief asks for a different look."}
+  {
+   "id": "A",
+   "name": "The cover's dino-suit investor braces under the RBI's 7 Oct notice, held up like a shield against the heat dripping through the broken 6% line",
+   "chosen": true,
+   "lead": "isotherm-bloom",
+   "ground": "the cover's thermal-lens aubergine, a shade warmer (slide 3 ground tokens); one small stepped bloom leaking down through the crack at the right; the top-left kept dark and open for the slide's text",
+   "display": "none on the art (the carousel sets the text); notice print in Unbounded 800 + Inter 700",
+   "focal": "the dino-suit investor crouched in a wide brace, both gloved hands holding the RBI's 7 Oct notice over his head, mercury drops splashing on it",
+   "newMove": "cover-character-returns-as-actor (the cover's mascot redrawn in a new pose that acts out the next slide's sentence)",
+   "why": "Slide 3 says the RBI already warned: it raised the repo to 5.50% on 7 Oct and said next is a hike or a pause. The RBI's move is the only cover the investor has against the heat; he hides under it, the boxes 'hike' and 'pause' both unticked, eyes on the crack. Same world as the cover (thermal ground, the sage 6% ceiling, the mercury), a new action."
+  },
+  {
+   "id": "B",
+   "name": "Dino peeking over the 5.50% line with a 'hike or pause?' card",
+   "chosen": false,
+   "lead": "isotherm-bloom",
+   "ground": "same",
+   "display": "none",
+   "focal": "the head and gloves over a ruled 5.50% line, a card held up",
+   "newMove": "peek-over-rate-line",
+   "why": "Reads as a quiz card; a second ruled line under the 6% one muddles the cover's single ceiling."
+  },
+  {
+   "id": "C",
+   "name": "Dino reading the notice by the glow of a festive diya",
+   "chosen": false,
+   "lead": "isotherm-bloom",
+   "ground": "same",
+   "display": "none",
+   "focal": "seated character reading, a lamp heating up beside him",
+   "newMove": "diya-thermal-bloom",
+   "why": "Puts the weight on festive demand, the slide's last and softest line; the RBI warning is the slide's point."
+  }
  ],
  "chosen": "A",
- "moves": ["thermal-camera-posterised-object", "steam-curl-as-follow-pointer", "thermal-hud-corner-brackets", "open-lower-left-text-field"],
- "newMove": "thermal-camera-posterised-object",
+ "moves": [
+  "cover-character-returns-as-actor",
+  "notice-held-as-heat-shield",
+  "isotherm-contour-ground",
+  "cracked-ceiling-line-drip",
+  "cartoon-emanata-lines",
+  "open-upper-left-text-field"
+ ],
+ "newMove": "cover-character-returns-as-actor",
  "palette": "colour tokens come from color.json (the colorist; same palette as the cover and the carousel)",
- "fonts": {"display": "none", "body": "none (no baked text)"},
+ "fonts": {
+  "display": "Unbounded 800 (notice header)",
+  "body": "Inter 700 (notice print)"
+ },
  "layers": [
-  {"recipe": "thermal-cooker", "out": "heat.png", "seed": 2811, "grain": 5,
-   "center": [790, 440], "width": 300, "body_h": 200,
-   "plume": [[790, 330], [770, 262], [705, 222], [612, 200], [500, 166], [380, 116], [250, 70]],
-   "levels": [0.16, 0.3, 0.46, 0.62, 0.78, 0.9],
+  {
+   "recipe": "isotherm-bloom",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "grain_alpha": 16,
+   "seed": 2812,
+   "grain": 5,
+   "center": [
+    880,
+    700
+   ],
+   "ceiling_y": 700,
+   "sx": 100,
+   "sy_up": 120,
+   "sy_down": 46,
+   "lobes": [
+    [
+     25,
+     -80,
+     0.5
+    ],
+    [
+     80,
+     -120,
+     0.3
+    ]
+   ],
+   "levels": [
+    0.16,
+    0.3,
+    0.46,
+    0.62,
+    0.78,
+    0.9
+   ],
    "contour_step": 0.05,
-   "pal": {"ground_top": "#1C0E22", "ground_bot": "#120A16", "contour": "#2E1636",
-           "bands": ["#2A0E46", "#5E1A8A", "#7E1C9E", "#D63CFF", "#E9A6FF", "#F7E8FF"]}}
+   "contour_from": 0.04,
+   "contour_to": 0.42,
+   "pal": {
+    "ground_top": "#120A16",
+    "ground_mid": "#24102A",
+    "ground_bot": "#2A0E46",
+    "contour": "#2E1636",
+    "bands": [
+     "#2A0E46",
+     "#5E1A8A",
+     "#7E1C9E",
+     "#D63CFF",
+     "#E9A6FF",
+     "#F7E8FF"
+    ]
+   }
+  }
  ],
  "html": "poster.html",
  "facts": [
-  {"text": "(art only, no figures) Finance Ministry review 28 Nov: festive demand and weddings may push prices up; RBI: 'a rate hike or a pause'", "cite": "F16 (article.md + ET headline) and F12 (RBI press release) in studio/carousels/evening-2026-11-28/notes.md"}
+  {
+   "text": "RBI raised the repo rate to 5.50% on 7 October 2026 (the notice's print)",
+   "cite": "F11 in studio/carousels/evening-2026-11-28/notes.md"
+  },
+  {
+   "text": "RBI: next is 'a rate hike or a pause' (the notice's unticked boxes)",
+   "cite": "F12 in studio/carousels/evening-2026-11-28/notes.md"
+  },
+  {
+   "text": "RBI 6% upper tolerance limit (the ceiling chip)",
+   "cite": "F2/F3 in studio/carousels/evening-2026-11-28/notes.md"
+  }
  ],
  "credits": [],
  "creditIn": "caption",
  "caption": "",
- "art": "a pressure cooker on a lit gas ring seen through a thermal camera: stepped false-colour heat, the whistle weight the hottest point, steam curling up-left toward Instagram's Follow; the lower-left 60% stays cold and open for the slide's text",
- "look": "thermal-camera kitchen",
+ "art": "the cover's dino-suit investor, redrawn in code, crouched in a wide brace under the RBI's 7 Oct notice (Repo 5.50%; next: hike / pause, both unticked) held over his head like a shield, mercury drops dripping through the cracked sage 6% ceiling and splashing on it; thermal-lens ground, upper-left dark and open for the slide's text",
+ "look": "thermal-cartoon-shelter",
  "textOn": "open-space",
- "followArrow": "up-left"
+ "coverEcho": {
+  "element": "the dino-suit investor (hooded creature suit, back spikes, square face window, white gloves)",
+  "cover": "hands up, leaping back from the thermometer, 6.09% arched over his head",
+  "s3": "crouched in a wide brace, holding the RBI's 7 Oct notice over his head as a shield while mercury drips through the cracked 6% ceiling, gritted teeth, eyes on the crack",
+  "context": "slide 3 says the RBI already warned (repo 5.50% on 7 Oct, next a hike or a pause): its notice is the investor's only cover against the heat, and both boxes are still unticked"
+ }
 }

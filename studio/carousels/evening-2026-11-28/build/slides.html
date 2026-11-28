@@ -5,7 +5,7 @@
 <!--
   Thermal ledger: inflation read like a thermal camera. Every colour is injected from color.json (window.C, by
   tools/render_slides.py) — iron gate: no hex typed here; black/white only as neutral shadow and light.
-  Journey: thermometer (2) → contour field + follow ruler (3) → base-step lanes (4) → heat-vent inversion, WILD (5)
+  Journey: thermometer (2) → dino under the RBI notice + tear-off follow slip (3) → base-step lanes (4) → heat-vent inversion, WILD (5)
   → dot census (6) → calendar rail (7) → thermal bloom close (8).
   Type ladder: tag 28 · body 44 · heading 96 · one hero 200.
 -->
@@ -45,15 +45,13 @@
   </div></section>
 
 <section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-28-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
-  <div class="plate" style="left:40px;top:120px;width:1000px;height:680px;background:var(--plate)"></div>
   <svg class="art" id="a3"></svg>
   <div class="col">
     <div class="kicker">Why it matters now</div>
     <div class="h fit">The RBI<br>already warned.</div>
     <div class="body" style="width:820px">It raised its repo rate to 5.50% per year on 7 October. Next, it said, is a hike or a pause.</div>
     <div class="body soft gap24" style="width:820px">Festive demand may add more.</div>
-  </div>
-  <div class="tab" id="tab3"></div></section>
+  </div></section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
@@ -86,7 +84,7 @@
     <div class="kicker">The week ahead</div>
     <div class="h fit">Three dates decide.</div>
     <div class="rail">
-      <div class="li"><b>30 Nov</b><span>Q2 GDP, Finance Ministry estimate: 7.35% per year.</span></div>
+      <div class="li"><b>30 Nov</b><span>Q2 GDP: govt sees 7.35%</span></div>
       <div class="li"><b>4 Dec</b><span>RBI decision</span></div>
       <div class="li"><b>14 Dec</b><span>November CPI</span></div>
     </div>
@@ -150,19 +148,16 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 8) depth(svg, n); c
   grain(svg);
 })();
 
-// ---- slide 3: follow ruler + tab ----
+// ---- slide 3: the cover's dino-suit investor under the RBI's notice (poster evening-2026-11-28-s3); follow = the notice's
+//      tear-off slip: a perforation rule and the accent line under it. No arrow (editor 2026-11-28, V-03).
 (function () {
   const svg = document.getElementById('a3'), c = S(3), k = c.follow;
-  // tab carrier hanging at the bottom quarter
-  el('rect', { x: 72, y: 1030, width: 900, height: 150, rx: 24, fill: C.plate, stroke: k, 'stroke-width': 3 }, svg);
-  el('line', { x1: 72, x2: 972, y1: 1112, y2: 1112, stroke: k, 'stroke-width': 0, opacity: 0 }, svg);
-  // the ruler line: climbs the right margin, turns left, ends in an arrowhead under the header
-  el('path', { d: 'M972 1100 C 1040 1100 1040 160 800 150 L 432 150 L 432 118', stroke: k, 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, svg);
-  for (let i = 0; i < 12; i++) el('line', { x1: 1018, x2: 1034, y1: 1060 - i * 80, y2: 1060 - i * 80, stroke: k, 'stroke-width': 3, opacity: .0 }, svg);
-  el('path', { d: 'M432 74 L458 124 L432 112 L406 124 Z', fill: k }, svg);
-  const t = txt(svg, 124, 1076, 'Follow Rupee Mechanics', k, 46, 'start', 700);
-  txt(svg, 124, 1152, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
-  depth(svg, 3);
+  // tear-off slip: perforation rule with two punched notches
+  el('line', { x1: 86, x2: 560, y1: 1062, y2: 1062, stroke: k, 'stroke-width': 3, 'stroke-dasharray': '2 12', 'stroke-linecap': 'round', opacity: .8 }, svg);
+  el('circle', { cx: 72, cy: 1062, r: 7, fill: 'none', stroke: k, 'stroke-width': 3, opacity: .8 }, svg);
+  el('circle', { cx: 574, cy: 1062, r: 7, fill: 'none', stroke: k, 'stroke-width': 3, opacity: .8 }, svg);
+  txt(svg, 72, 1124, 'Follow Rupee Mechanics', k, 40, 'start', 700);
+  txt(svg, 72, 1194, 'for policy moves, explained in rupees.', k, 28, 'start', 600);
 })();
 
 // ---- slide 4: base-step lanes (oat) ----
