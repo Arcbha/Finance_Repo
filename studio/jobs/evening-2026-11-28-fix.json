@@ -6,15 +6,21 @@
    "stage": "start",
    "at": "2026-11-28T16:09:14Z",
    "note": "editor notes on evening-2026-11-28: rules (no slide-3 arrow, slide-3 echoes the cover character, contrast) + re-render"
+  },
+  {
+   "stage": "rules",
+   "at": "2026-11-28T18:43:01Z"
   }
  ],
  "command": "editor notes on evening-2026-11-28: rules (no slide-3 arrow, slide-3 echoes the cover character, contrast) + re-render",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "rules",
- "updated": "2026-11-28T16:09:35Z",
+ "stage": "rules",
+ "next": "fix the post: colorist approve (slide 2 text, slide 5 ground) → poster-artist s3 with coverEcho, no arrow → slide 7 rewrap → render + audit → desk-editor",
+ "updated": "2026-11-28T18:43:26Z",
  "branch": "claude/lucid-mayer-o1xi52",
  "where": "chat",
+ "agent": "",
+ "progress": "",
  "session_url": "https://claude.ai/code/session_016sHFEG4TABSVPcYSWz7XMM"
 }
