@@ -119,26 +119,47 @@ def local_jobs():
     return {p.stem: json.loads(p.read_text()) for p in sorted(JOBS.glob("*.json")) if p.stem != "autoresume"}
 
 
+def scan_git():
+    """the git directory the job scan reads from. A shallow (cloud) checkout scans in its own bare repo .git/jobs-scan.git,
+    fetched at depth 1 and sharing objects with the checkout: a depth-1 fetch into the checkout itself marks the branch tips
+    shallow, after which a merge (jobs.py adopt) finds no merge base and a push is refused as non-fast-forward (audit
+    2026-11-28). A full checkout (codespace) scans its own refs, fetched in full as before."""
+    if git("rev-parse", "--is-shallow-repository").stdout.strip() != "true":
+        return None
+    common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
+    scan = common / "jobs-scan.git"
+    if not (scan / "HEAD").exists():
+        subprocess.run(["git", "init", "-q", "--bare", str(scan)], capture_output=True)
+        (scan / "objects/info").mkdir(parents=True, exist_ok=True)
+        (scan / "objects/info/alternates").write_text(str(common / "objects") + "\n")
+    url = git("remote", "get-url", "origin").stdout.strip()
+    subprocess.run(["git", "--git-dir", str(scan), "remote", "remove", "origin"], capture_output=True)
+    subprocess.run(["git", "--git-dir", str(scan), "remote", "add", "origin", url], capture_output=True)
+    return scan
+
+
 def remote_jobs():
     """the newest copy of every job on any claude/* branch or main (fetched from GitHub)"""
     # audit 2026-11-28: a cloud checkout is shallow, and a full fetch of every claude/* branch took ~60 s (and 3 GB) — longer
     # than the SessionStart hook's timeout, so the hook never printed the open jobs. Only the branch tips are read here
-    # (ls-tree + show), so a shallow checkout fetches depth 1; the fetch is also time-boxed (local refs are used after that).
-    shallow = git("rev-parse", "--is-shallow-repository").stdout.strip() == "true"
+    # (ls-tree + show), so a shallow checkout fetches them at depth 1 into its own scan repo; the fetch is time-boxed (the
+    # refs already fetched are used after that).
+    scan = scan_git()
+    g = (lambda *a: subprocess.run(["git", "--git-dir", str(scan), *a], capture_output=True, text=True)) if scan else git
     try:
-        subprocess.run(["git", "fetch", "-q", *(["--depth=1"] if shallow else []), "origin",
+        subprocess.run(["git", *(["--git-dir", str(scan)] if scan else []), "fetch", "-q", *(["--depth=1"] if scan else []), "origin",
                         "+refs/heads/claude/*:refs/remotes/origin/claude/*", "+refs/heads/main:refs/remotes/origin/main"],
                        cwd=ROOT, capture_output=True, text=True, timeout=FETCH_S)
     except subprocess.TimeoutExpired:
         print(f"(jobs: GitHub fetch took > {FETCH_S} s — showing the branches already fetched)", file=sys.stderr)
-    refs = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude", "refs/remotes/origin/main").stdout.split()
+    refs = g("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/claude", "refs/remotes/origin/main").stdout.split()
     out = {}
     for ref in refs:
-        names = git("ls-tree", "--name-only", f"{ref}:studio/jobs").stdout.split()
+        names = g("ls-tree", "--name-only", f"{ref}:studio/jobs").stdout.split()
         for n in names:
             if not n.endswith(".json") or n == "autoresume.json":
                 continue
-            r = git("show", f"{ref}:studio/jobs/{n}")
+            r = g("show", f"{ref}:studio/jobs/{n}")
             try:
                 j = json.loads(r.stdout)
             except Exception:
