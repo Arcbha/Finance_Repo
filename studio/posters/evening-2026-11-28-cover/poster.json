@@ -37,7 +37,7 @@
    "levels": [0.16, 0.3, 0.46, 0.62, 0.78, 0.9],
    "contour_step": 0.045, "contour_from": 0.04, "contour_to": 0.5,
    "pal": {"ground_top": "#120A16", "ground_mid": "#1C0E22", "ground_bot": "#24102A", "contour": "#2E1636",
-           "bands": ["#3A0F3A", "#7A1450", "#B0124F", "#FF2E7E", "#FF8DB5", "#FFE1EC"]}}
+           "bands": ["#2A0E46", "#5E1A8A", "#7E1C9E", "#D63CFF", "#E9A6FF", "#F7E8FF"]}}
  ],
  "html": "poster.html",
  "facts": [
@@ -61,7 +61,7 @@
   "routeWhy": "the bookmark is a 512 px cartoon with a brand word arched over it; its pixels and word can't ship, but its vocabulary carries the story: a startled creature-suit figure with gloved hands up, outline bubble type arched over its head, green suit against pink face. Rebuilt from scratch in code at full size (§7f) in our own composition, beside the story's object (a thermometer breaking the 6% line).",
   "build": "code",
   "face": "code",
-  "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + magenta); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
+  "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + violet); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
   "story": {
    "news": "Retail inflation hit 6.09% in October, through the RBI's 6% ceiling for the first time in this series; the RBI decides on Fri 4 Dec",
    "shows": "a giant glass thermometer whose mercury tip has just broken a sage ruled line marked 6%, the line cracked and heat blooming above it in thermal-camera bands; a small startled creature-suit investor leaps back with gloved hands up, 6.09% arched over his head like his name",

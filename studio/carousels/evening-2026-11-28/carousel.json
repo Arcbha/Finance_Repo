@@ -50,11 +50,11 @@
    "chromeColors": {
     "wm": "#B9A9BC",
     "brand": "#F4EEF0",
-    "swipe": "#FF2E7E"
+    "swipe": "#D63CFF"
    },
    "palette": {
     "ground": "#120A16",
-    "accent": "#FF2E7E"
+    "accent": "#D63CFF"
    },
    "coverTest": {
     "claim": "Inflation just broke the RBI’s 6% ceiling",
@@ -70,7 +70,7 @@
     "routeWhy": "the bookmark is a 512 px cartoon with a brand word arched over it; its pixels and word can't ship, but its vocabulary carries the story: a startled creature-suit figure with gloved hands up, outline bubble type arched over its head, green suit against pink face. Rebuilt from scratch in code at full size (§7f) in our own composition, beside the story's object (a thermometer breaking the 6% line).",
     "build": "code",
     "face": "code",
-    "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + magenta); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
+    "lineage": "note: took — the startled suit is the scared investor, as the editor suggested; carried over the hands-up startle pose, the hooded creature suit with back spikes and a square face window, the arched outline bubble type over the head (now the figure 6.09% instead of a name) and the green-suit / pink-face pairing (mapped onto the colorist's sage + violet); added the story's object: a thermometer whose mercury just pierces the RBI's ruled 6% ceiling, read through a thermal lens (stepped isotherm bloom), with cracked glass, flying mercury and startle lines.",
     "story": {
      "news": "Retail inflation hit 6.09% in October, through the RBI's 6% ceiling for the first time in this series; the RBI decides on Fri 4 Dec",
      "shows": "a giant glass thermometer whose mercury tip has just broken a sage ruled line marked 6%, the line cracked and heat blooming above it in thermal-camera bands; a small startled creature-suit investor leaps back with gloved hands up, 6.09% arched over his head like his name",
@@ -94,7 +94,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#EFEAE2",
-    "accent": "#B0124F"
+    "accent": "#7E1C9E"
    },
    "look": "thermometer-ledger-oat",
    "slot": "data",
@@ -114,7 +114,7 @@
    "chromeColors": {
     "wm": "#1A1220",
     "brand": "#1A1220",
-    "swipe": "#B0124F"
+    "swipe": "#7E1C9E"
    }
   },
   {
@@ -125,7 +125,7 @@
    "chromeInk": "light",
    "palette": {
     "ground": "#24102A",
-    "accent": "#FF2E7E"
+    "accent": "#D63CFF"
    },
    "look": "thermal-contour-field",
    "slot": "signature-follow",
@@ -155,7 +155,7 @@
    "chromeColors": {
     "wm": "#B9A9BC",
     "brand": "#F4EEF0",
-    "swipe": "#FF2E7E"
+    "swipe": "#D63CFF"
    }
   },
   {
@@ -166,7 +166,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#E6E0D6",
-    "accent": "#B0124F"
+    "accent": "#7E1C9E"
    },
    "look": "base-step-lanes",
    "slot": "explainer",
@@ -186,7 +186,7 @@
    "chromeColors": {
     "wm": "#1A1220",
     "brand": "#1A1220",
-    "swipe": "#B0124F"
+    "swipe": "#7E1C9E"
    }
   },
   {
@@ -196,7 +196,7 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#FF2E7E",
+    "ground": "#D63CFF",
     "accent": "#1A1220"
    },
    "chromeColors": {
@@ -229,7 +229,7 @@
    "chromeInk": "light",
    "palette": {
     "ground": "#120A16",
-    "accent": "#FF2E7E"
+    "accent": "#D63CFF"
    },
    "look": "dot-census-dusk",
    "slot": "proof",
@@ -246,7 +246,7 @@
    "chromeColors": {
     "wm": "#B9A9BC",
     "brand": "#F4EEF0",
-    "swipe": "#FF2E7E"
+    "swipe": "#D63CFF"
    }
   },
   {
@@ -257,7 +257,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#EFEAE2",
-    "accent": "#B0124F"
+    "accent": "#7E1C9E"
    },
    "look": "calendar-ledger-rail",
    "slot": "explainer",
@@ -280,7 +280,7 @@
    "chromeColors": {
     "wm": "#1A1220",
     "brand": "#1A1220",
-    "swipe": "#B0124F"
+    "swipe": "#7E1C9E"
    }
   },
   {
@@ -288,7 +288,7 @@
    "chromeInk": "light",
    "palette": {
     "ground": "#1C0E22",
-    "accent": "#FF2E7E"
+    "accent": "#D63CFF"
    },
    "look": "thermal-bloom-close",
    "slot": "follow",
@@ -304,7 +304,7 @@
    "chromeColors": {
     "wm": "#B9A9BC",
     "brand": "#F4EEF0",
-    "swipe": "#FF2E7E"
+    "swipe": "#D63CFF"
    },
    "clip": {
     "src": "studio/carousels/evening-2026-11-28/build/slide-8.png",

@@ -500,5 +500,55 @@
    "ground": "#0F3B3A",
    "accent": "#FF7B5C"
   }
+ ],
+ "evening-2026-11-28": [
+  {
+   "slide": 1,
+   "look": "thermal-cover",
+   "ground": "#120A16",
+   "accent": "#D63CFF"
+  },
+  {
+   "slide": 2,
+   "look": "thermometer-ledger-oat",
+   "ground": "#EFEAE2",
+   "accent": "#7E1C9E"
+  },
+  {
+   "slide": 3,
+   "look": "thermal-contour-field",
+   "ground": "#24102A",
+   "accent": "#D63CFF"
+  },
+  {
+   "slide": 4,
+   "look": "base-step-lanes",
+   "ground": "#E6E0D6",
+   "accent": "#7E1C9E"
+  },
+  {
+   "slide": 5,
+   "look": "heat-vent-inversion",
+   "ground": "#D63CFF",
+   "accent": "#1A1220"
+  },
+  {
+   "slide": 6,
+   "look": "dot-census-dusk",
+   "ground": "#120A16",
+   "accent": "#D63CFF"
+  },
+  {
+   "slide": 7,
+   "look": "calendar-ledger-rail",
+   "ground": "#EFEAE2",
+   "accent": "#7E1C9E"
+  },
+  {
+   "slide": 8,
+   "look": "thermal-bloom-close",
+   "ground": "#1C0E22",
+   "accent": "#D63CFF"
+  }
  ]
 }

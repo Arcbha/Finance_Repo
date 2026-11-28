@@ -6,16 +6,16 @@
   "brand": "no company; RBI/MoSPI marks stay in their plates and never set a token",
   "sector": "household prices as heat: a thermal-camera read of the kitchen basket, the ceiling as a cold ruled line",
   "moment": "Sat 28 Nov evening deep dive, the week before the RBI policy: prepare, don't panic",
-  "hook_word": "BREAKS / CROSSED: heat seen through a thermal lens, hotter than red, a magenta glow pushing through a cold line"
+  "hook_word": "BREAKS / CROSSED: heat seen through a thermal lens, hotter than red, a violet glow pushing through a cold line"
  },
  "theme": "thermal-ledger",
- "idea": "Thermal ledger: inflation read like a thermal camera. A near-black aubergine ground, one infra-magenta glow where the price heat pushes through the 6% ceiling (a cold sage hairline = the RBI's band and its 4% target, the calm). Explainer slides flip to oat newsprint with ink type, the magenta turning into a deep ink for the key number.",
- "accent": "#FF2E7E",
- "accent_on_light": "#B0124F",
+ "idea": "Thermal ledger: inflation read like a thermal camera. A near-black aubergine ground, one ultraviolet glow where the price heat pushes through the 6% ceiling (a cold sage hairline = the RBI's band and its 4% target, the calm). Explainer slides flip to oat newsprint with ink type, the violet turning into a deep ink for the key number.",
+ "accent": "#D63CFF",
+ "accent_on_light": "#7E1C9E",
  "counter": "#9CC59A",
  "counter_on_light": "#2F6B45",
  "gain": "#9CC59A",
- "loss": "#FF2E7E",
+ "loss": "#D63CFF",
  "ground": ["#120A16", "#24102A"],
  "base": "#120A16",
  "type": "#F4EEF0",
@@ -25,54 +25,54 @@
  "tint": "#2E1636",
  "plate": "rgba(18,10,22,0.62)",
  "hairline": "rgba(244,238,240,0.18)",
- "thermal_ramp": ["#3A0F3A", "#7A1450", "#FF2E7E", "#FF8DB5", "#FFE1EC"],
+ "thermal_ramp": ["#2A0E46", "#5E1A8A", "#D63CFF", "#E9A6FF", "#F7E8FF"],
  "ceiling_line": "#9CC59A",
  "explainer": {
   "ground": ["#EFEAE2", "#E6E0D6"],
   "type": "#1A1220",
-  "accent_role": "infra-magenta is the thread: a glow on the dark cover/slides (the breach, 6.09%), deep magenta ink #B0124F on oat slides (the one key number per slide)",
+  "accent_role": "ultraviolet is the thread: a glow on the dark cover/slides (the breach, 6.09%), deep violet ink #7E1C9E on oat slides (the one key number per slide)",
   "counter_role": "sage is the band and the calm: the 6% ceiling hairline, the 4% target, what stays inside; deep sage #2F6B45 on oat"
  },
  "cover": {
   "ground": ["#120A16", "#24102A", "#2E1636"],
-  "glow": ["#3A0F3A", "#7A1450", "#FF2E7E", "#FF8DB5", "#FFE1EC"],
-  "glow_note": "one mono-hue thermal bloom (core pale #FFE1EC, rim #7A1450) pushing up through the ceiling line, offset low-right, 4-8% of the frame; nothing else saturated",
+  "glow": ["#2A0E46", "#5E1A8A", "#D63CFF", "#E9A6FF", "#F7E8FF"],
+  "glow_note": "one mono-hue thermal bloom (core pale #F7E8FF, rim #5E1A8A) pushing up through the ceiling line, offset low-right, 4-8% of the frame; nothing else saturated",
   "ceiling": "#9CC59A",
   "ceiling_note": "the 6% ceiling as a single ruled sage hairline across the frame, broken where the glow passes",
   "title": "#F4EEF0",
-  "kicker": "#FF2E7E",
+  "kicker": "#D63CFF",
   "date_label": "#B9A9BC",
   "plate": "rgba(18,10,22,0.62)"
  },
  "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=0.99,colorbalance=rs=0.02:bs=0.02:rh=-0.01:bh=0.02,vignette=PI/7,noise=alls=4:allf=t",
  "slides": {
-  "1": {"ground": ["#120A16", "#24102A"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#FF2E7E", "counter": "#9CC59A", "palette": {"ground": "#120A16", "accent": "#FF2E7E"}, "chromeInk": "light"},
-  "2": {"ground": ["#EFEAE2", "#E6E0D6"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#B0124F", "gain": "#2F6B45", "loss": "#B0124F", "shape": ["#D9CFC6", "#2F6B45", "#B0124F"], "palette": {"ground": "#EFEAE2", "accent": "#B0124F"}, "chromeInk": "dark"},
-  "3": {"ground": ["#24102A", "#3A0F3A"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#FF2E7E", "gain": "#9CC59A", "loss": "#FF2E7E", "shape": ["#2E1636", "#7A1450", "#FF8DB5"], "follow": "#9CC59A", "palette": {"ground": "#24102A", "accent": "#FF2E7E"}, "chromeInk": "light"},
-  "4": {"ground": ["#E6E0D6", "#EFEAE2"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#B0124F", "gain": "#2F6B45", "loss": "#B0124F", "shape": ["#C9D9C4", "#2F6B45", "#B0124F"], "palette": {"ground": "#E6E0D6", "accent": "#B0124F"}, "chromeInk": "dark"},
-  "5": {"ground": ["#FF2E7E", "#E81F6E"], "ink": "#1A1220", "soft": "#3A0F3A", "accent": "#1A1220", "gain": "#1A1220", "loss": "#1A1220", "shape": ["#FF8DB5", "#7A1450", "#FFE1EC"], "note_role": "WILD: the breach beat, the only slide where the heat owns the ground", "palette": {"ground": "#FF2E7E", "accent": "#1A1220"}, "chromeInk": "dark"},
-  "6": {"ground": ["#120A16", "#1C0E22"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#FF2E7E", "gain": "#9CC59A", "loss": "#FF2E7E", "shape": ["#2E1636", "#9CC59A", "#FF2E7E"], "palette": {"ground": "#120A16", "accent": "#FF2E7E"}, "chromeInk": "light"},
-  "7": {"ground": ["#EFEAE2", "#F6F1EA"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#B0124F", "gain": "#2F6B45", "loss": "#B0124F", "shape": ["#D9CFC6", "#1A1220", "#2F6B45"], "palette": {"ground": "#EFEAE2", "accent": "#B0124F"}, "chromeInk": "dark"},
-  "8": {"ground": ["#1C0E22", "#2E1636"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#FF2E7E", "gain": "#9CC59A", "loss": "#FF2E7E", "shape": ["#3A0F3A", "#9CC59A", "#FF2E7E"], "palette": {"ground": "#1C0E22", "accent": "#FF2E7E"}, "chromeColors": {"wm": "#B9A9BC", "brand": "#F4EEF0", "swipe": "#FF2E7E"}, "chromeInk": "light"}
+  "1": {"ground": ["#120A16", "#24102A"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#D63CFF", "counter": "#9CC59A", "palette": {"ground": "#120A16", "accent": "#D63CFF"}, "chromeInk": "light"},
+  "2": {"ground": ["#EFEAE2", "#E6E0D6"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#D9CFC6", "#2F6B45", "#7E1C9E"], "palette": {"ground": "#EFEAE2", "accent": "#7E1C9E"}, "chromeInk": "dark"},
+  "3": {"ground": ["#24102A", "#2A0E46"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2E1636", "#5E1A8A", "#E9A6FF"], "follow": "#9CC59A", "palette": {"ground": "#24102A", "accent": "#D63CFF"}, "chromeInk": "light"},
+  "4": {"ground": ["#E6E0D6", "#EFEAE2"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#C9D9C4", "#2F6B45", "#7E1C9E"], "palette": {"ground": "#E6E0D6", "accent": "#7E1C9E"}, "chromeInk": "dark"},
+  "5": {"ground": ["#D63CFF", "#C42EF0"], "ink": "#1A1220", "soft": "#2A0E46", "accent": "#1A1220", "gain": "#1A1220", "loss": "#1A1220", "shape": ["#E9A6FF", "#5E1A8A", "#F7E8FF"], "note_role": "WILD: the breach beat, the only slide where the heat owns the ground", "palette": {"ground": "#D63CFF", "accent": "#1A1220"}, "chromeInk": "dark"},
+  "6": {"ground": ["#120A16", "#1C0E22"], "ink": "#F4EEF0", "soft": "#B9A9BC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2E1636", "#9CC59A", "#D63CFF"], "palette": {"ground": "#120A16", "accent": "#D63CFF"}, "chromeInk": "light"},
+  "7": {"ground": ["#EFEAE2", "#F6F1EA"], "ink": "#1A1220", "soft": "#4E4452", "accent": "#7E1C9E", "gain": "#2F6B45", "loss": "#7E1C9E", "shape": ["#D9CFC6", "#1A1220", "#2F6B45"], "palette": {"ground": "#EFEAE2", "accent": "#7E1C9E"}, "chromeInk": "dark"},
+  "8": {"ground": ["#1C0E22", "#2E1636"], "ink": "#F4EEF0", "soft": "#C9B8CC", "accent": "#D63CFF", "gain": "#9CC59A", "loss": "#D63CFF", "shape": ["#2A0E46", "#9CC59A", "#D63CFF"], "palette": {"ground": "#1C0E22", "accent": "#D63CFF"}, "chromeColors": {"wm": "#B9A9BC", "brand": "#F4EEF0", "swipe": "#D63CFF"}, "chromeInk": "light"}
  },
  "contrasts": {
   "type_on_base": 17.0,
-  "accent_on_base": 5.6,
+  "accent_on_base": 5.5,
   "counter_on_base": 9.9,
-  "accent_on_light_on_oat": 5.7,
+  "accent_on_light_on_oat": 6.3,
   "counter_on_light_on_oat": 5.2,
   "ink_on_oat": 16.0,
-  "ink_on_magenta": 5.1
+  "ink_on_violet": 5.2
  },
  "approved": [
-  "#120A16", "#1C0E22", "#24102A", "#2E1636", "#3A0F3A", "#1A1220", "#4E4452",
-  "#7A1450", "#B0124F", "#E81F6E", "#FF2E7E", "#FF8DB5", "#FFE1EC",
+  "#120A16", "#1C0E22", "#24102A", "#2E1636", "#2A0E46", "#1A1220", "#4E4452",
+  "#5E1A8A", "#7E1C9E", "#C42EF0", "#D63CFF", "#E9A6FF", "#F7E8FF",
   "#9CC59A", "#C9D9C4", "#2F6B45",
   "#EFEAE2", "#E6E0D6", "#F6F1EA", "#D9CFC6",
   "#F4EEF0", "#B9A9BC", "#C9B8CC",
   "rgba(18,10,22,0.62)", "rgba(244,238,240,0.18)", "rgba(244,238,240,0.55)", "rgba(26,18,32,0.12)",
-  "rgba(255,46,126,0.35)", "rgba(255,46,126,0.12)", "rgba(156,197,154,0.45)", "rgba(239,234,226,0.82)"
+  "rgba(214,60,255,0.35)", "rgba(214,60,255,0.12)", "rgba(156,197,154,0.45)", "rgba(239,234,226,0.82)"
  ],
- "why": "Thermal ledger: inflation is heat, but told past red (red/coral/orange owned 4 of the last 6 posts): an infra-magenta thermal glow on a near-black aubergine ground, crossing a cold sage ceiling line. Sober oat-newsprint explainer slides alternate with the dark ones so no neighbours share a ground; slide 5 is the one magenta-ground breach. New vs the last five: no coral, cyan, citron, champagne gold or red-orange; nearest accent is premarket's rose counter #FF4F9A (different role, ΔE ~16, and a graphite not aubergine ground).",
+ "why": "Thermal ledger: inflation is heat, but told past red (red/coral/orange owned 4 of the last 6 posts): an ultraviolet thermal glow on a near-black aubergine ground, crossing a cold sage ceiling line. Sober oat-newsprint explainer slides alternate with the dark ones so no neighbours share a ground; slide 5 is the one violet-ground breach. New vs the last five: no coral, cyan, citron, champagne gold or red-orange; nearest accent is premarket's rose counter #FF4F9A (different role, and a graphite not aubergine ground). Rotation (loop 2): magenta #FF2E7E sat ΔE 6 from reel balrampur-chini-pla-plant's #FF3D8B and deep #B0124F ΔE 13 from evening-2026-11-27's #C2364F, so the heat moved up the ironbow ramp to ultraviolet #D63CFF / ink #7E1C9E: every slide's accent is now ΔE >= 20 from every recent post and reel.",
  "previous": "evening-2026-11-27 storybook coral/jade; postmarket-2026-11-27 cyan/ember navy; premarket-2026-11-27 citron/rose graphite; gold-rebound champagne/periwinkle; apl-apollo red-gold (editor)"
 }

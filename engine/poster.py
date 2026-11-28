@@ -124,7 +124,7 @@ MEASURE_JS = """() => {
     const r = e.getBoundingClientRect(); if (!r.width) continue;
     const c = getComputedStyle(e);
     const cite = e.closest('[data-cite]');
-    out.push({ role: e.getAttribute('data-t') || 'copy', text: e.innerText.replace(/\\s+/g, ' ').trim(), px: parseFloat(c.fontSize),
+    out.push({ role: e.getAttribute('data-t') || 'copy', text: (e.innerText ?? e.textContent).replace(/\\s+/g, ' ').trim(), px: parseFloat(c.fontSize),
                l: r.left, r: r.right, t: r.top, b: r.bottom, cite: cite ? cite.getAttribute('data-cite') : '',
                bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero'),
                fams: [...new Set([e, ...e.querySelectorAll('*')].filter(k => k.textContent.trim()).map(k => getComputedStyle(k).fontFamily.split(',')[0].replace(/["']/g, '').trim()))],

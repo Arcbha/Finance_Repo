@@ -1,6 +1,6 @@
 # Colour — evening-2026-11-28 (thermal ledger)
 
-Idea: inflation read through a thermal lens; one infra-magenta heat pushes through a cold sage 6% ceiling.
+Idea: inflation read through a thermal lens; one ultraviolet heat pushes through a cold sage 6% ceiling.
 
 ## Signals
 - Move: CPI 6.09%, a line crossed, not a spike: urgent, not alarm.
@@ -8,16 +8,17 @@ Idea: inflation read through a thermal lens; one infra-magenta heat pushes throu
 - Brand: none; RBI/MoSPI marks stay in plates.
 - Sector: kitchen-basket prices as heat; the band as a ruled cold line.
 - Moment: Saturday evening, the week ahead: prepare.
-- Hook word: BREAKS: hotter than red, so magenta.
+- Hook word: BREAKS: hotter than red, so violet.
 
 ## Tokens
 - Ground #120A16 → #24102A aubergine-black (cover + dark slides); oat newsprint #EFEAE2 / #E6E0D6 (explainer slides).
-- Accent #FF2E7E infra-magenta: the breach glow, 6.09%, the swipe; deep ink #B0124F on oat. ≤ 5 % on dark.
+- Accent #D63CFF ultraviolet: the breach glow, 6.09%, the swipe; deep ink #7E1C9E on oat. ≤ 5 % on dark.
 - Counter #9CC59A sage: the 6% ceiling hairline, the 4% target; #2F6B45 on oat. Follow footer on slide 3.
-- Type #F4EEF0 on dark, #1A1220 on oat. Slide 5 (WILD) is the one magenta ground, ink type 5.1:1.
-- Grade: contrast 1.05, sat 1.05, faint magenta shadows / cool highlights, vignette PI/7, grain 4.
+- Type #F4EEF0 on dark, #1A1220 on oat. Slide 5 (WILD) is the one violet ground, ink type 5.1:1.
+- Grade: contrast 1.05, sat 1.05, faint violet shadows / cool highlights, vignette PI/7, grain 4.
 
 Turn: aubergine-black (#120A16) → oat newsprint (#EFEAE2), thread accent (glow → ink).
-Extended: COLOR.md "deep and pale of different temperature" pushed into a new pair (aubergine + oat) and a spike past the red family, into infrared magenta, which no seed palette shows.
+Extended: COLOR.md "deep and pale of different temperature" pushed into a new pair (aubergine + oat) and a spike past the red family, into infrared violet, which no seed palette shows.
+Rotation fix (loop 2): magenta #FF2E7E sat ΔE 6 from reel balrampur-chini-pla-plant's #FF3D8B and oat/#B0124F ΔE 13 from evening-2026-11-27's #C2364F; the heat moved one step along the ironbow ramp to ultraviolet (accent ΔE ≥ 20 vs every recent post/reel, grounds kept).
 Differs from evening-2026-11-27 (storybook coral/jade on violet-navy skies): no painted sky, no coral, a ruled newsletter ground.
 Draws on: COLOR.md "built, not poured", "60 / 30 / 10", "deep and pale of different temperature", "mono-hue radial glow", "Sober / paper", "split-tone" [ig-DfTYeRAArfs, ig-DfZ4_dGIQ8a, ig-De3FtvaIx4u, ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
