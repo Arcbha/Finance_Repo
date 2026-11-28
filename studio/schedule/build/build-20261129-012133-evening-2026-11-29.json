@@ -4,8 +4,13 @@
   "note": "",
   "prefer": "",
   "added": "2026-11-28T19:51:33.000Z",
-  "status": "running",
+  "status": "done",
   "by": "claude-chat",
   "started": "2026-11-29T01:22:49+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "FAIL — 4 gate(s)",
+  "preview": "studio/carousels/evening-2026-11-29/contact.jpg",
+  "summary": "spacer is still running in the background. I'm waiting for its completion notification before running the audit and the desk-editor pass. evening-2026-11-29 · carousel · audit FAIL (Script rulebook, Type ladder, Depth, Follow visible; desk-editor: 3 fixes, not PASS) · Gold fell 30%. Kalyan rose 86%.",
+  "finished": "2026-11-29T02:10:02+05:30"
 }
