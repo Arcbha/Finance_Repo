@@ -27,3 +27,12 @@ Verdict: 3 fixes (copy/fit only), then PASS. Figures match notes.md (P1-P4, rows
 2. Slide 6: "From 20 to 27 November, Bank Nifty fell 2.5%; PNB and Canara Bank share prices fell over 5%. HDFC Bank's share price, among the most stretched, rose 1.3%." — dates only, no cause implied; the stack fits above the bottom.
 3. Slide 5: "ICICI Bank expects costlier deposits to squeeze its margin most in October–December." · "Analysts see HDFC Bank, Axis Bank and IDFC First as most exposed: each lent ₹95–97 of every ₹100 of deposits." (attributed to analysts, notes rows 30–34).
 Verdict after fixes: PASS (all three were the desk-editor's own wording or a trim of it; no figure changed). Audit PASS.
+
+## Final v3.1
+Verdict: 2 fixes (copy only), then PASS.
+Passed: s2 figure and "RBI data shows" match notes rows 11, 28. s3 99% to 90% matches rows 1-2, $133 bn row 5-6. s5 5.76% above repo (rows 12-13); "Analysts see ... most exposed" stays attributed (rows 30-34); ICICI line gone from s5, now only s7. s6 moves by date only, match P1-P4 (NSE = Yahoo); no cause implied; ₹1.7 lakh crore row 14. 29 Nov date, 1 and 4 Dec ahead, no stale hook, no outlet, no advice. Less text reads clearly; one idea per slide.
+Fixes:
+1. Slide 7: "January results will show HDFC Bank, Axis Bank and ICICI Bank's margin hit." states a hit as fact; only ICICI's squeeze is sourced (row 29), HDFC/Axis is an analyst frame. -> "January results will show how HDFC Bank, Axis Bank and ICICI Bank's margins held."
+2. Slide 3 tag: "of required cash, held every day." -> "of required cash, kept every day." is not the issue; the 99%/90% is a daily minimum, so -> "minimum of required cash, every day." (CRR floor is "at least", not exact.)
+
+### Final v3.1 — fixes applied (Claude Code, 2026-11-28): slide 7 'January results will show how HDFC Bank, Axis Bank and ICICI Bank's margins held.' (kicker → 'Watch next' to stay ≤ 50 words); slide 3 tag 'minimum of required cash, every day.' → PASS.

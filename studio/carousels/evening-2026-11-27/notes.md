@@ -95,9 +95,9 @@ LOCK-IN (double-down): On 26 November, banks were ₹47,641 crore short, RBI dat
 BODY 1 — insight: the RBI just loosened a cash rule it wrote for a flood, a week before it is expected to tighten — because the flood is over. (slide 3: the 99% daily floor from October goes back to 90% from 1 Dec; the $133 billion dollar-deposit flood that made it necessary; + Follow Rupee Mechanics) → slide 4: where ₹11 lakh crore went (dollar sales, VRRR, OMOs, sell-buy swaps).
 REHOOK 1: Money got dearer before the RBI's 4 December decision.
 BODY 2 — insight: the shortage hits banks' profit before any hike helps it — funding costs rise now, loan rates reset later, so margins squeeze, hardest at banks that lend nearly every deposit rupee. (slide 5, wild: overnight 5.76% above the 5.75% emergency rate; ICICI Bank's squeeze peaks this quarter; HDFC Bank, Axis Bank, IDFC First lent ₹95–97 of every ₹100) → slide 6 proof: ₹11 lakh crore surplus → shortfall by 21 Nov; RBI lent about ₹1.7 lakh crore; Bank Nifty −2.5% the week after, PNB and Canara Bank over −5%, yet HDFC Bank +1.3%.
-REHOOK 2: So what is left for the RBI to pull on 4 December?
+REHOOK 2: So what can the RBI pull on 4 December?
 BODY 3 — insight: the daily-floor cut is breathing room, not new money; the cost shows up in bank results, not in the repo rate. (slide 7: 1 Dec floor back to 90%; 4 Dec liquidity stance; January Oct–Dec results at HDFC Bank, Axis Bank, ICICI Bank)
-CLOSING: The RBI sets the rate. The cash shortage sets the price of money first.
+CLOSING: The cash sets the price first.
 CTA: Save this. After 4 Dec, is overnight money still above 5.75% per year?
 
 ## Slide map (DEEPDIVE §5) — v3: 2 adds the margin effect · 5 = rates → bank margins → named banks · 6 = swing + bank-share moves · 7 heading "Watch the cash, not just the rate." + January results
