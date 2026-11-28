@@ -890,6 +890,7 @@ window.posterReady = async () => {
   await PK.fonts();
   PK.fitWidth('#l3', 936);
   PK.matchSize('#l1', '#l3'); PK.matchSize('#l2', '#l3');
+  document.querySelector('#l2').style.display='block';document.querySelector('#l2').style.marginTop='46px';
   PK.capTop('#title', 150);
   PK.capTop('#title2', 1130);
 };

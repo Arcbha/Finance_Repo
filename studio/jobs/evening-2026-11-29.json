@@ -35,14 +35,17 @@
   {
    "stage": "spacer",
    "at": "2026-11-28T20:32:05Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-28T20:39:54Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
- "status": "open",
- "stage": "spacer",
- "next": "audit, desk-editor",
- "updated": "2026-11-28T20:32:05Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-28T20:39:54Z",
  "branch": "main",
  "where": "github",
  "agent": "spacer",
