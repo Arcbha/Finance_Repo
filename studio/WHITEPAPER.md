@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-28 04:49 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-28 06:18 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -167,7 +167,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 
 ### Taste & quality (PLAYBOOK, 77)
-Learned from the editor's ratings; they apply to every post.
+Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
 - P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.

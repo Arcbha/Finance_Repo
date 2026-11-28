@@ -6,7 +6,7 @@ The studio's working memory. Per-reel agents read this file, `references/index.j
 Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** (type, calm surfaces, motion quality, no hard cuts). For **structure and ideas** the editor's taste and retention win: golden is one way to tell a story, not the only one (editor, 2026-10-19).
 
 **Evidence tags** `[+n −m: sources]`. Sources: `G` = golden v3 · `C` = v1→v3 contrast (`golden/contrast-v1-vs-v3.jpg`, `golden/metrics.json`) · `S` = MOTION-SYSTEM spec · `<slug>` = a rated reel · `ref:<id>` = a reference card.
-**Status:** Firm = ≥2 confirmations, 0 contradictions. Provisional = 1 confirmation. Demoted = contradicted (kept one line, with the reason). Learner keeps this ≤150 lines.
+**Status:** Firm = ≥2 confirmations, 0 contradictions. Provisional = 1 confirmation. Demoted = contradicted (kept one line, with the reason). No length cap (editor 2026-11-28: "Playbook can be more"): the learner merges only true duplicates, never drops a rule to save lines. Shown in full in RM Inbox → More → Playbook.
 
 ## Policy (owner-set — not evidence-weighted, never demoted)
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING. A stamped preview is never published.

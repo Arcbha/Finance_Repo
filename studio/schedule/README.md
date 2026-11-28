@@ -100,6 +100,11 @@ bookmarks that have pictures.
 - **Newsroom** — News (cover art reference: upload or a bookmark → `studio/editor-assets/<slug>/cover-inspiration.<ext>`,
   meta.json `cover_ref` + `cover_bookmark`), Schedule (+ the scheduled list), Reference.
 - **Studio** — newest version per post only (`engine/previews.py`) and **Delete** per post.
+- **Pre & Post → Market calendar** (editor 2026-11-28: "add NSE calendar"): reads `recurring.json` (the six runs' `at` + `enabled`) and
+  `market-holidays.json` (`"<year>": [dates]` lists = closed days the posts skip; `"names": {date: name}` = labels). Adding a year =
+  one list + its names; the page needs no change.
+- **More → Playbook** (editor 2026-11-28: "Playbook can be more, make sure it comes in app for me to see"): `studio/PLAYBOOK.md`
+  rendered in full, each `## ` section collapsible; read live, so every learner edit shows on the next open.
 
 ## Carousels end to end from RM Inbox (editor 2026-11-26)
 > "Let's target carousels only … so that everything can be done from there."
