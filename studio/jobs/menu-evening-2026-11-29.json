@@ -6,13 +6,20 @@
    "stage": "start",
    "at": "2026-11-28T18:59:26Z",
    "note": "deepdive-menu evening 2026-11-29"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-11-28T19:00:51Z"
   }
  ],
  "command": "deepdive-menu evening 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "updated": "2026-11-28T18:59:26Z",
+ "stage": "picks",
+ "updated": "2026-11-28T19:00:51Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "desk-editor",
+ "progress": "",
+ "next": "write final menu, jobs done"
 }
