@@ -3,8 +3,13 @@
   "kind": "rate",
   "note": "published",
   "added": "2026-11-29T03:32:39.354Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-11-29T09:03:47+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "evening-2026-11-29 · rate · audit PASS (none failed) · published — journal and rating saved, no PLAYBOOK rule changed, no exemplar. The commit is local only. The push failed with no GitHub credentials, as expected for this run, so the workflow has to save it.",
+  "finished": "2026-11-29T09:06:04+05:30"
 }
