@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-28 18:59 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-29 08:51 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -56,6 +56,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate).
 
 #### Stories by link · work that survives usage limits (editor, 2026-11-25)
 - A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it).
@@ -66,7 +67,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
 - **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run with Claude account failover (`engine/claude_run.sh`, secrets `CLAUDE_TOKEN_A`/`_B`) and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
 - Post-market post (editor 2026-11-26, time 2026-11-27): `/postmarket` at 15:20 IST on market days (switch: RM Inbox → Pre & Post; closing figures confirmed after 15:30): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
-- **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 10:30 → your pick or the top pick → build 11:30), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
+- **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 11:30 → your pick or the top pick → build 12:30; runs every day, weekends and NSE holidays included — editor 2026-11-29), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
 - Pre-market post: `/premarket` runs by itself at 07:00 IST on market days (GitHub `schedule.yml` + the RM kick scheduled task → build-now; `/run-due` no longer runs it): ET + Mint section feeds since the last close (`engine/morning.py`, no general Google News since 2026-11-26) → 4–5 picks for traders/investors → carousel → RM Inbox.
 
 #### Bookmarks (editor, 2026-11-26)
@@ -89,7 +90,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (50)
+### Audit gates — carousel (66)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -109,7 +110,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Type ladder | only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md) |
 | Depth (not flat) | every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md) |
 | Plain English | explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10) |
-| Shareable | every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
+| Shareable | every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it |
 | Grid thumbnail | the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a sid… |
 | Cover test | studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5 |
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
@@ -117,23 +118,39 @@ Every carousel render runs these; one ✗ = not ready.
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
 | Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
 | Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |
+| No sound | no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them |
 | End hold | Instagram loops: the full frame stays readable before the loop |
 | End card clean | no third-party marks |
 | Photo resolution | ≥ 1000 px |
 | Format slides |  |
 | Closes on the end card | end |
 | Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last |
+| Cover plain words | the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b) |
 | Source never shown | never named or shown (T36) |
 | Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
 | Look rotation | every slide declares `look`; neighbours never share one |
 | Wild slide | ≥ 1 `wild: true` slide in a look no other post used |
 | Palette rotation | every slide declares its palette; none repeats a recent post or reel |
 | Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
+| Full company names | every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
+| Two real sources | every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066) |
+| Jargon explained | a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
+| Art on every slide | every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29) |
+| Shape |  |
+| Slide kinds | every body slide is a different kind of slide from its neighbours (number, chart, sentence, quote, photo, data-art, character, quiz/answer …), ≥ 4 kinds a post — never a deck of heading + number + paragraph (SHAPES §3) |
+| No scaffold labels | no kicker that names the outline ('The twist', 'The evidence', 'What happened', 'What to watch'): the reader feels the story, never its skeleton (SHAPES §1) |
+| Open lines | every slide ends on a line that only the next swipe answers (openLine on the slide, `pays` on the next) — swipe tension (SHAPES §1) |
+| Insight + money | the insight leads (slide ≤ 3), one dinner-table number, one rupee-maths line (SHAPES §2) |
+| Art carries facts | no decorative corner props: each slide's art carries one fact (artFact), charts/data art fill ≥ half the slide (chartArea), ≥ 1 real photo a post (SHAPES §4) |
+| Body ≤ 25 words | under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6) |
+| Headline + CTA rest | template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6) |
+| Artwork shelf | the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e) |
+| Screenshot + loop | one slide passes the screenshot test (stands alone when forwarded); the deep-dive cover is a loop that opens and ends on the finished poster (SHAPES §5–6) |
 | Practical | a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11) |
 | Poster cover | python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption |
 | Cover drives the story | studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours} |
 | Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
-| Whitespace | ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace) |
+| Whitespace | ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29) |
 | Claims as sourced | price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28) |
 | Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
 | Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27) |
@@ -142,9 +159,9 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md) |
 | Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
-| Music licence | CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY |
+| Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 
-### Audit gates — poster and cover (20)
+### Audit gates — poster and cover (21)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -167,8 +184,9 @@ Every carousel render runs these; one ✗ = not ready.
 | Side-by-side | python3 engine/poster.py compare <slug> |
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
+| Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
 
-### Taste & quality (PLAYBOOK, 81)
+### Taste & quality (PLAYBOOK, 87)
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -251,6 +269,12 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T63 No arrow on slide 3 (editor 2026-11-28: "stop showing arrow in 3rd slide now onwards esp this long"); the accent follow line alone.
 - T64 Slide 3 brings the cover's character back in a new pose that acts out the slide's point, made like the cover, never a generic texture (editor 2026-11-28; COVER-PLAYBOOK §9, `coverEcho`).
 - T65 Coloured text must read (editor 2026-11-28: slide 2's green "less readable"; slide 5's magenta "so bad at contrast … bad colour choice"): counter/accent colours on text only at measured contrast; the glow accent never floods a slide (studio/COLOR.md, V-02).
+- T66 Cold reader: write every slide for someone who has never seen the news (editor 2026-11-29, evening-2026-11-29-2 v1: "The whole storyboard is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy"; slide 2 "assumes people know about the story,…
+- T67 Covers use plain words: no short forms, no vague claim (editor 2026-11-29: "Why build the market means what?
+- T68 When the story is about numbers, show the evidence list (editor 2026-11-29: "Slides should have shown one list of top IPOs and how their GMP was before listing and the listing price").
+- T69 Verbs no stronger than the source (desk-editor 2026-11-29, evening-2026-11-29-2: "hid" for an advisory, "traded"/"changed hands" for off-exchange quotes, "premium promised" for a quoted premium, "price" for a premium, unsourced "biggest").
+- T70 Art may be the artist's own when it draws something visually appealing with context (editor 2026-11-29: "Skipping artwork and doing their own is fine.
+- T71 Covers take both routes, alternating: abstract (a unique metaphor charged with the story — the bowing brass peacock, evening-2026-11-29) and direct (the story's own character doing it — the jeweller holding both stacks, evening-2026-11-29-v2); editor 2026-11-29: "the peacock was good … abstract…
 
 ## Reels
 Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on estimated timings → `/reel <slug> voice`) and the **Remotion** reel (9:16, script → VO → storyboard → build → SFX → mix → render → audit). Ready = audit PASS + critic + pacer + transitioner PASS.
@@ -351,6 +375,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate).
 
 #### When something new goes wrong
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
@@ -364,7 +389,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 
-### Taste & quality (PLAYBOOK, 81)
+### Taste & quality (PLAYBOOK, 87)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -447,3 +472,9 @@ The same PLAYBOOK as carousels.
 - T63 No arrow on slide 3 (editor 2026-11-28: "stop showing arrow in 3rd slide now onwards esp this long"); the accent follow line alone.
 - T64 Slide 3 brings the cover's character back in a new pose that acts out the slide's point, made like the cover, never a generic texture (editor 2026-11-28; COVER-PLAYBOOK §9, `coverEcho`).
 - T65 Coloured text must read (editor 2026-11-28: slide 2's green "less readable"; slide 5's magenta "so bad at contrast … bad colour choice"): counter/accent colours on text only at measured contrast; the glow accent never floods a slide (studio/COLOR.md, V-02).
+- T66 Cold reader: write every slide for someone who has never seen the news (editor 2026-11-29, evening-2026-11-29-2 v1: "The whole storyboard is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy"; slide 2 "assumes people know about the story,…
+- T67 Covers use plain words: no short forms, no vague claim (editor 2026-11-29: "Why build the market means what?
+- T68 When the story is about numbers, show the evidence list (editor 2026-11-29: "Slides should have shown one list of top IPOs and how their GMP was before listing and the listing price").
+- T69 Verbs no stronger than the source (desk-editor 2026-11-29, evening-2026-11-29-2: "hid" for an advisory, "traded"/"changed hands" for off-exchange quotes, "premium promised" for a quoted premium, "price" for a premium, unsourced "biggest").
+- T70 Art may be the artist's own when it draws something visually appealing with context (editor 2026-11-29: "Skipping artwork and doing their own is fine.
+- T71 Covers take both routes, alternating: abstract (a unique metaphor charged with the story — the bowing brass peacock, evening-2026-11-29) and direct (the story's own character doing it — the jeweller holding both stacks, evening-2026-11-29-v2); editor 2026-11-29: "the peacock was good … abstract…

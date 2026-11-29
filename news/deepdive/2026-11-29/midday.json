@@ -1,67 +1,136 @@
 {
   "date": "2026-11-29",
   "edition": "midday",
-  "status": "menu",
+  "status": "auto",
   "made": "2026-11-29T11:50:00+05:30",
   "decide_by": "2026-11-29T12:30:00+05:30",
   "note": "Sunday: NSE closed; figures are last close, framed as the week ahead.",
   "excluded": [
-    {"subject": "Kalyan Jewellers / gold slide", "why": "evening 29 Nov chosen c1 (and gold-loan lenders 28 Nov)"},
-    {"subject": "RBI 4 Dec policy: hike priced in", "why": "evening 29 Nov menu c2"},
-    {"subject": "8th Pay Commission and FY28 deficit", "why": "evening 29 Nov menu c3"},
-    {"subject": "SEBI pre-IPO share exchange", "why": "evening 29 Nov menu c4"},
-    {"subject": "India inflation above 6%", "why": "evening 28 Nov deep dive"},
-    {"subject": "Banking liquidity / CRR, Nifty Bank, Kospi, APL Apollo", "why": "deep dives and menus of the last 7 days"}
+    {
+      "subject": "Kalyan Jewellers / gold slide",
+      "why": "evening 29 Nov chosen c1 (and gold-loan lenders 28 Nov)"
+    },
+    {
+      "subject": "RBI 4 Dec policy: hike priced in",
+      "why": "evening 29 Nov menu c2"
+    },
+    {
+      "subject": "8th Pay Commission and FY28 deficit",
+      "why": "evening 29 Nov menu c3"
+    },
+    {
+      "subject": "SEBI pre-IPO share exchange",
+      "why": "evening 29 Nov menu c4"
+    },
+    {
+      "subject": "India inflation above 6%",
+      "why": "evening 28 Nov deep dive"
+    },
+    {
+      "subject": "Banking liquidity / CRR, Nifty Bank, Kospi, APL Apollo",
+      "why": "deep dives and menus of the last 7 days"
+    }
   ],
   "top": "c1",
   "candidates": [
     {
-      "id": "c1", "lens": "stock", "subject": "Tata Sons",
+      "id": "c1",
+      "lens": "stock",
+      "subject": "Tata Sons",
       "title": "Tata Sons may list. The board meets Monday.",
       "why_today": "The Tata Sons board is expected on 30 Nov to push the listing proposal, despite Noel Tata's opposition and the Bombay High Court refusing interim relief.",
       "angle": "What a listing of the holding company would change: who owns what (SDTT ~28%, SRTT ~23%), the RBI rule behind it, and how listed Tata group stocks are tied to it.",
       "not_a_repeat": "Only a stocks-to-watch line in pre-market; no roundup explained the holding structure or the listing fight.",
-      "figures": ["Board meeting 30 Nov 2026", "SDTT holds ~28% and SRTT ~23% of Tata Sons", "Bombay High Court ruling due January 2027"],
+      "figures": [
+        "Board meeting 30 Nov 2026",
+        "SDTT holds ~28% and SRTT ~23% of Tata Sons",
+        "Bombay High Court ruling due January 2027"
+      ],
       "sources": [
-        {"outlet": "Mint", "url": "https://www.livemint.com/companies/news/tata-sons-listing-back-on-the-table-board-set-to-push-ipo-proposal-despite-noel-tata-opposition-11795924540903.html"},
-        {"outlet": "RBI (primary; confirm at build)", "url": "https://www.rbi.org.in/"}
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/companies/news/tata-sons-listing-back-on-the-table-board-set-to-push-ipo-proposal-despite-noel-tata-opposition-11795924540903.html"
+        },
+        {
+          "outlet": "RBI (primary; confirm at build)",
+          "url": "https://www.rbi.org.in/"
+        }
       ]
     },
     {
-      "id": "c2", "lens": "macro", "subject": "Index flows: MSCI November review",
+      "id": "c2",
+      "lens": "macro",
+      "subject": "Index flows: MSCI November review",
       "title": "MSCI's reshuffle brings $2 billion into India Monday",
       "why_today": "Changes take effect Monday 30 Nov: India's MSCI EM weight goes 11.5% to 11.7%, with LIC, Coforge, Adani Green and Meesho entering.",
       "angle": "How passive money moves stocks on a fixed date: who gets the $630 million, who loses $119 million, and why the weight shift matters more than the headline.",
       "not_a_repeat": "No roundup carried the MSCI list; this is a mechanism explainer on passive flows.",
-      "figures": ["EM weight 11.5% to 11.7%, ~$2 billion inflow", "Coforge ~$630 million, LIC ~$468 million, Adani Green ~$348 million, Meesho ~$307 million", "PI Industries ~$119 million outflow; 168 constituents from 165"],
+      "figures": [
+        "EM weight 11.5% to 11.7%, ~$2 billion inflow",
+        "Coforge ~$630 million, LIC ~$468 million, Adani Green ~$348 million, Meesho ~$307 million",
+        "PI Industries ~$119 million outflow; 168 constituents from 165"
+      ],
       "sources": [
-        {"outlet": "Mint", "url": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html"},
-        {"outlet": "MSCI announcement (primary; confirm at build)", "url": "https://www.msci.com/"}
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/msci-rejig-alert-adani-green-coforge-groww-ntpc-lic-among-stocks-to-see-action-on-monday-november-30-check-list-11795928001522.html"
+        },
+        {
+          "outlet": "MSCI announcement (primary; confirm at build)",
+          "url": "https://www.msci.com/"
+        }
       ]
     },
     {
-      "id": "c3", "lens": "macro", "subject": "India's forex reserves",
+      "id": "c3",
+      "lens": "macro",
+      "subject": "India's forex reserves",
       "title": "Reserves hit a 16-week low. Gold did 92% of it.",
       "why_today": "RBI data on Friday: reserves fell $4.44 billion to $700.90 billion in the week to 20 Nov.",
       "angle": "Why reserves fall without the RBI selling a rupee: what is inside the $700.9 billion (gold $94.5 billion, FCAs $583.2 billion) and what it means for the rupee buffer.",
       "not_a_repeat": "Evening covers the jeweller and gold-loan angles; this is the RBI balance-sheet and rupee-buffer view.",
-      "figures": ["$700.90 billion, down $4.44 billion", "Gold reserves down $4.095 billion to $94.519 billion", "Still $12.794 billion above a year ago"],
+      "figures": [
+        "$700.90 billion, down $4.44 billion",
+        "Gold reserves down $4.095 billion to $94.519 billion",
+        "Still $12.794 billion above a year ago"
+      ],
       "sources": [
-        {"outlet": "Mint", "url": "https://www.livemint.com/economy/indias-forex-reserves-hit-16-week-low-gold-crash-accounts-for-92-of-weekly-decline-what-next-11795927659863.html"},
-        {"outlet": "RBI Weekly Statistical Supplement (primary)", "url": "https://www.rbi.org.in/"}
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/economy/indias-forex-reserves-hit-16-week-low-gold-crash-accounts-for-92-of-weekly-decline-what-next-11795927659863.html"
+        },
+        {
+          "outlet": "RBI Weekly Statistical Supplement (primary)",
+          "url": "https://www.rbi.org.in/"
+        }
       ]
     },
     {
-      "id": "c4", "lens": "sector", "subject": "Primary market (IPOs)",
+      "id": "c4",
+      "lens": "sector",
+      "subject": "Primary market (IPOs)",
       "title": "Five IPOs open this week. Eight more got SEBI's nod.",
       "why_today": "Five mainboard IPOs worth at least ₹2,061 crore run 30 Nov to 4 Dec, and SEBI cleared eight firms including Sterlite Electric and Svatantra Microfin.",
       "angle": "What the pipeline says about who is raising money now (diapers, medtech, microfinance) and how fresh issue versus offer-for-sale decides who gets the cash.",
       "not_a_repeat": "Evening c4 is SEBI's pre-IPO share exchange; this is the live issue calendar and pipeline.",
-      "figures": ["Five mainboard IPOs, at least ₹2,061 crore", "Swara Baby ₹799.88 crore, band ₹105-111", "Eight SEBI nods; plans top ₹4,870 crore"],
+      "figures": [
+        "Five mainboard IPOs, at least ₹2,061 crore",
+        "Swara Baby ₹799.88 crore, band ₹105-111",
+        "Eight SEBI nods; plans top ₹4,870 crore"
+      ],
       "sources": [
-        {"outlet": "ET", "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-over-rs-2000-crore-in-mainboard-offers-to-watch-this-week-5-issues-in-focus/articleshow/136259676.cms"},
-        {"outlet": "Mint", "url": "https://www.livemint.com/market/ipo/upcoming-ipos-sterlite-svatantra-among-8-firms-cleared-by-sebi-2-withdraw-fundraise-plans-top-rs-4-870-crore-11795925300986.html"}
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-over-rs-2000-crore-in-mainboard-offers-to-watch-this-week-5-issues-in-focus/articleshow/136259676.cms"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/ipo/upcoming-ipos-sterlite-svatantra-among-8-firms-cleared-by-sebi-2-withdraw-fundraise-plans-top-rs-4-870-crore-11795925300986.html"
+        }
       ]
     }
-  ]
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-11-29T14:21:30+05:30",
+  "by": "scheduler"
 }
