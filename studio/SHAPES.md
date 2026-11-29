@@ -12,6 +12,8 @@ carried the story across slides. The ceiling is the template, not the craft.
 **The library expands the horizon; it never limits creativity.** A shape is a spine, not a layout: two posts in the same shape
 must still look nothing alike.
 
+**In the app:** RM Inbox → More → Carousels shows this page, each shape's status (ready / resting / later) from `studio/shapes.json` + `studio/ledger/shapes.json` (written by engine/carousel.py on every PASS render of a post with a `shape`), and the always-on checks.
+
 ## How the layers mix
 1. **Always on** (§1, §2, §4, §6): every deep dive, no choosing.
 2. **The shape** (§3): ONE per post, picked from the story, rests 3 deep dives.
@@ -69,7 +71,7 @@ motion returns to it at 1: a drift, a breathing light, the character's one gestu
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
 
 ## 6. Memorable, not only correct (quality)
-- **Body ≤ 25 words** under the heading; labels drawn into the art (`labels`) and the CTA button don't count (gate "Body ≤ 25 words").
+- **Body ≤ 25 words** under the heading; labels drawn into the art (`labels`) and the CTA button don't count (gate "Body ≤ 25 words"). Labels have their own cap: ≤ 30 words and ≤ 12 lines a slide; tables and charts (kinds chart, data-art, versus, map) ≤ 45 words and ≤ 24 cells. Labels are captions: the full-sentence check skips them.
 - **Screenshot test:** one slide is built to be forwarded alone on WhatsApp (stands without the post: the claim, the number, our
   wordmark). `screenshot` {slide, why}; the desk-editor names it in its final.
 - **Headline rest list** (`studio/shapes.json` `headlineRest`): count-list headlines ("Three simple reasons.", "Watch three things.")

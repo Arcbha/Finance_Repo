@@ -30,7 +30,8 @@ THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
 WILD_REG = ROOT / "studio/carousels/wild-looks.json"      # look → the carousel that owns it (a wild look is used once, ever)
-LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 50, "label_words": 30}   # explain_words: full sentences need room (editor 2026-11-18); 60 → 50 (editor 2026-11-28: "we have filled the slide with too much text")
+LIMITS = {"slides": (3, 10), "cover_words": 9, "heading_words": 12, "slide_words": 38, "explain_words": 50, "label_words": 30, "label_words_data": 45, "label_lines": 12, "label_lines_data": 24}
+DATA_KINDS = ("chart", "data-art", "versus", "map")   # slide kinds whose labels are table cells / chart marks   # explain_words: full sentences need room (editor 2026-11-18); 60 → 50 (editor 2026-11-28: "we have filled the slide with too much text")
 SHOT_TXT = {}
 
 
@@ -1242,8 +1243,9 @@ def audit(slug, d, spec, slides, theme, meas):
             lab = {str(x) for x in (s.get("labels") or [])}            # labels inside the drawing are counted separately (editor 2026-11-29)
             n_words = sum(words(str(x)) for x in (s.get("copy") or []) if str(x) not in lab)   # the gate counted 0 on such slides and always passed)
             lw = sum(words(x) for x in lab)
-            if lw > LIMITS.get("label_words", 30):
-                heavy.append(f"{i}: labels {lw}>{LIMITS.get('label_words', 30)}")
+            lcap = LIMITS["label_words_data"] if s.get("kind") in DATA_KINDS else LIMITS["label_words"]   # a table/chart needs its cells (editor 2026-11-29)
+            if lw > lcap:
+                heavy.append(f"{i}: labels {lw}>{lcap}")
         cap = LIMITS["explain_words"] if s.get("slot") in ("explainer", "proof", "signature-return", "data", "signature-follow") or str(s.get("component", "")).startswith("BODY") else LIMITS["slide_words"]
         counts.append(f"{i}:{n_words}/{cap}")
         if n_words > cap:
@@ -1472,7 +1474,8 @@ def audit(slug, d, spec, slides, theme, meas):
         if i - 1 in SHOT_TXT:     # measured: statements are body/heading/hero size; tag-size text is a label and may stay one
             texts = [x["text"] for x in SHOT_TXT[i - 1] if x["px"] >= 40]
         else:
-            texts = [str(x) for x in (s.get("copy") or [])]
+            lab = {str(x) for x in (s.get("labels") or [])}      # labels drawn in the art are captions, not sentences (editor 2026-11-29)
+            texts = [str(x) for x in (s.get("copy") or []) if str(x) not in lab]
         b = english_problems(s, sorted(set(texts)))
         if b:
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
@@ -1838,8 +1841,9 @@ def audit(slug, d, spec, slides, theme, meas):
         lbl = [b for b in r["blocks"] if b.get("svg")]                 # labels drawn into the art: their own, lighter cap (editor 2026-11-29)
         bl = [b for b in r["blocks"] if b["fs"] >= 28 and not b.get("svg")]
         small = sum(max(1, round((b["y1"] - b["y0"]) / (b["fs"] * 1.15))) for b in bl if b["fs"] <= 60)
-        if len(lbl) > 12:
-            ws_bad.append(f"slide {r['slide']}: {len(lbl)} labels in the art (≤ 12)")
+        lcap = LIMITS["label_lines_data"] if (slides[r["slide"] - 1].get("kind") if r["slide"] <= len(slides) else None) in DATA_KINDS else LIMITS["label_lines"]
+        if len(lbl) > lcap:
+            ws_bad.append(f"slide {r['slide']}: {len(lbl)} labels in the art (≤ {lcap})")
         cov, cur = 0, None
         for a_, b_ in sorted((b["y0"], b["y1"]) for b in bl):
             if cur and a_ <= cur[1]:
@@ -2096,6 +2100,13 @@ def main():
             (d / "caption.txt").write_text((spec.get("caption", "").strip() + "\n") if spec.get("caption") else "")
         SHOT_TXT.clear(); SHOT_TXT.update(shot_text(slides))
         txt, ok = audit(a.slug, d, spec, slides, theme, meas)
+        if ok and spec.get("shape"):              # the shape ledger RM Inbox → More → Carousels reads (studio/SHAPES.md, editor 2026-11-29)
+            lp = ROOT / "studio/ledger/shapes.json"
+            led = json.loads(lp.read_text()) if lp.exists() else {}
+            led[a.slug] = {"shape": spec["shape"], "postDate": spec.get("postDate"), "title": slides[0].get("title", ""),
+                           "ctaKind": spec.get("ctaKind"), "kinds": [s.get("kind") for s in slides[1:-1]], "version": spec.get("version", "")}
+            lp.parent.mkdir(parents=True, exist_ok=True)
+            lp.write_text(json.dumps(dict(sorted(led.items(), key=lambda kv: str(kv[1].get("postDate")))), indent=1, ensure_ascii=False) + "\n")
         fr = freshness(a.slug, d, spec, slides)
         print(f"· freshness → {fr.relative_to(ROOT)}")
         print(txt.rstrip())

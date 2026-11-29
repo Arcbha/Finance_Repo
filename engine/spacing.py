@@ -100,7 +100,7 @@ def blocks_to_gaps(bl):
             continue
         b = min(below, key=lambda b: b["y0"])
         gaps.append({"from": a["text"], "to": b["text"], "pair": f"{ROLE(a['fs'], a['text'])}→{ROLE(b['fs'], b['text'])}", "same": ROLE(a["fs"], a["text"]) == ROLE(b["fs"], b["text"]) in ("heading", "hero", "body") and abs(a["fs"] - b["fs"]) < 2 and abs(a["x0"] - b["x0"]) < 6,
-                     "gap": round(b["y0"] - a["y1"]), "fs": max(a["fs"], b["fs"])})
+                     "gap": round(b["y0"] - a["y1"]), "fs": max(a["fs"], b["fs"]), "art": bool(a.get("svg") or b.get("svg"))})
     return gaps
 
 
@@ -158,7 +158,8 @@ def problems(res):
             need = SCALE.get(g["pair"], DEFAULT)
             if g["gap"] < need:
                 probs.append(f"slide {r['slide']}: {g['pair']} gap {g['gap']} px < {need} — “{g['from'][:24]}” → “{g['to'][:24]}”")
-            pairs.setdefault(g["pair"], []).append((r["slide"], g["gap"]))
+            if not g.get("art"):                    # labels drawn in the art are not the type hierarchy: no cross-slide consistency for them
+                pairs.setdefault(g["pair"], []).append((r["slide"], g["gap"]))
     for pair, v in pairs.items():
         if pair in HIERARCHY and len(v) >= 3:
             med = statistics.median(x for _, x in v)

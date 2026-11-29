@@ -38,15 +38,15 @@
     <div class="hero">₹2,000</div>
     <div class="body" style="width:900px">In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately.</div>
   </div>
-  <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">Who set that ₹2,000? Nobody official.</span></div></div>
+  <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">Who set that ₹2,000? Private deals did.</span></div></div>
 </section>
 
 <section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-29-2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
-    <div class="h">How a grey market<br>deal works.</div>
-    <div class="body" style="width:900px">Two people agree a price for IPO shares before listing. If one backs out, nothing makes it good.</div>
+    <div class="h">How grey market<br>deals work.</div>
+    <div class="body" style="width:900px">Two people agree a price for IPO shares before listing. If one backs out, the other bears the loss.</div>
   </div>
   <div class="col" style="top:1206px"><div class="open"><span class="hl">One-off? Here are five IPOs.</span></div></div>
 </section>
@@ -67,7 +67,7 @@
   </div>
   <svg class="art" id="a6"></svg>
   <div class="col">
-    <div class="h">SEBI’s answer:<br>a proper exchange.</div>
+    <div class="h">SEBI’s answer:<br>an exchange.</div>
     <div class="body" style="width:936px">On 28 November, SEBI’s chairman said it is working on a separate exchange for companies about to list.</div>
   </div>
   <div class="col" style="top:1206px"><div class="open"><span class="hl">What would change for you?</span></div></div>
@@ -75,7 +75,7 @@
 
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
   <div class="col">
-    <div class="h">Grey market today<br>vs an exchange.</div>
+    <div class="h">Grey market<br>vs an exchange.</div>
     <div class="body" style="width:936px">Today: private deals. SEBI’s planned exchange would add rules and disclosure.</div>
   </div>
   <div class="col" style="top:1020px"><div class="pill">Would you buy shares before listing on such an exchange? Yes or no, in the comments.</div></div>
@@ -134,7 +134,9 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
 })();
 
 // ---- 4 · steps: a handshake chain (agree → pay → hope), the last link open; the SBI Funds Management example as bars to scale
-(function () { const svg = document.getElementById('a4'), c = S(4); depth(4, svg);
+(function () { const svg = document.getElementById('a4'), c = S(4);
+  for (let k = 0; k < 12; k++) el('rect', { x: 36, y: 620 + k * 48, width: 1008, height: 24, fill: c.ink, opacity: .07 }, svg);   // the dealer's ledger page under the deal
+  depth(4, svg);
   const y = 720, link = (cx, open, label) => { const col = open ? c.accent : c.ink;
     el('rect', { x: cx - 120, y: y - 70, width: 240, height: 140, rx: 70, fill: 'none', stroke: col, 'stroke-width': 26, 'stroke-dasharray': open ? '560 110' : 'none', 'stroke-linecap': 'round' }, svg);
     txt(svg, cx, y + 150, label, c.ink, 28, 'middle', 700); };
@@ -155,7 +157,7 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
   el('rect', { x, y: y + 14, width: w, height: h, fill: '#000', opacity: .35 }, svg);
   el('rect', { x, y, width: w, height: h, fill: grad(svg, 'slip5', [[L.ground_stops[0][0], 0], [L.ground[1], 1]]) }, svg);
   for (let k = 0; k < 27; k++) el('circle', { cx: x + 20 + k * 40.5, cy: y, r: 9, fill: c.ground[0] }, svg);   // the slip's torn perforation
-  const cx1 = 700, cx2 = 920, top = y + 100;
+  const cx1 = 700, cx2 = 920, top = y + 120;
   txt(svg, 72, y + 70, 'IPO', L.soft, 28, 'start', 700); txt(svg, cx1, y + 70, 'Premium said', L.soft, 28, 'middle', 700); txt(svg, cx2, y + 70, 'Listing day', L.soft, 28, 'middle', 700);
   const rows = [['Bharat Coking Coal', '≈57%', '+96%', true], ['SBI Funds Management', '≈17%', '+7%', true], ['National Stock Exchange of India', '≈2–5%', '+1%', false],
                 ['Jio Platforms', '≈22%', '+21%', false], ['Lenskart Solutions', '≈2%', '−2%', true]];
@@ -166,7 +168,7 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
     txt(svg, cx2, ry, b, b.startsWith('−') ? L.loss : L.gain, 44, 'middle', 700, 'f');
     if (miss) el('ellipse', { cx: cx2, cy: ry - 14, rx: 92, ry: 38, fill: 'none', stroke: C.accent, 'stroke-width': 5, transform: `rotate(-4 ${cx2} ${ry - 14})` }, svg); });
   txt(svg, 72, y + h - 34, 'Circled: the premium missed the listing.', L.soft, 28, 'start', 600);
-  tag(svg, 820, 556, 'Exhibit D', 6, c);
+  tag(svg, 800, 1146, 'Exhibit D', -4, c);
   depth(5, svg);
 })();
 
@@ -175,11 +177,11 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
   document.getElementById('tone6a').style.background = c.shape[0]; document.getElementById('tone6b').style.display = 'none';
   el('rect', { x: 596, y: 636, width: 416, height: 528, fill: 'none', stroke: c.ink, 'stroke-width': 4 }, svg);
   const q = ['“A separate', 'exchange, a', 'trading exchange,', 'for pre-IPO', 'shares.”'];
-  q.forEach((t, i) => { const e = txt(svg, 72, 690 + i * 58, t, c.ink, 44, 'start', 700, 'f'); e.setAttribute('font-style', 'italic'); });
-  txt(svg, 72, 1000, 'Tuhin Kanta Pandey, SEBI chairman', c.soft, 28, 'start', 700);
-  txt(svg, 72, 1070, 'Next: a consultation paper,', c.ink, 28, 'start', 700);
-  txt(svg, 72, 1110, 'a draft the public can comment on.', c.ink, 28, 'start', 600);
-  txt(svg, 72, 1150, 'No date yet.', c.ink, 28, 'start', 600);
+  q.forEach((t, i) => { const e = txt(svg, 72, 680 + i * 56, t, c.ink, 44, 'start', 700, 'f'); e.setAttribute('font-style', 'italic'); });
+  txt(svg, 72, 994, 'Tuhin Kanta Pandey, SEBI chairman', c.soft, 28, 'start', 700);
+  txt(svg, 72, 1050, 'Next: a consultation paper,', c.ink, 28, 'start', 700);
+  txt(svg, 72, 1102, 'a draft the public can comment on.', c.ink, 28, 'start', 600);
+  txt(svg, 72, 1154, 'No date yet.', c.ink, 28, 'start', 600);
   tag(svg, 700, 590, 'Exhibit E', -4);
 })();
 
@@ -197,7 +199,7 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
     txt(svg, x + 32, y + 70, title, col, 44, 'start', 700, 'f');
     items.forEach((s, i) => txt(svg, x + 32, y + 250 + i * 52, s, c.ink, 28, 'start', 700)); };
   card(72, 'Today', ['Private deals', 'No settlement guarantee', 'No exchange to complain to'], c.loss, false);
-  card(564, 'Planned', ['Only firms about to list', 'More disclosure', 'Operator, date: not known'], c.gain, true);
+  card(564, 'Planned', ['Only firms about to list', 'More disclosure', 'Operator, date: to be decided'], c.gain, true);
   const tg = el('g', { transform: 'translate(360,610) rotate(8)' }, svg);
   el('path', { d: 'M0,14 L20,0 L44,0 L64,14 L64,110 L0,110 Z', fill: C.accent }, tg);
   el('circle', { cx: 32, cy: 18, r: 6, fill: c.ground[0] }, tg);

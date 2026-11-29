@@ -3,23 +3,165 @@
  "from": "2026-11-30",
  "rest": 3,
  "shapes": {
-  "case-file": {"for": "deep dive", "spine": "a puzzle on the cover → clues, one per slide → the reveal by slide 6", "bestFor": "something that looks wrong or odd"},
-  "your-money": {"for": "deep dive", "spine": "one reader's ₹1 lakh (or EMI, FD, SIP) carried through the story slide by slide", "bestFor": "rates, gold, tax, IPOs, anything that lands in a wallet"},
-  "panorama": {"for": "deep dive", "spine": "one continuous scene that scrolls across the slides (each slide's edge flows into the next)", "bestFor": "timelines, cycles, a chain of cause and effect"},
-  "versus": {"for": "deep dive", "spine": "a duel on every slide: two companies, two paths, bulls vs bears", "bestFor": "rivals, a split result, a debate"},
-  "zoom": {"for": "deep dive", "spine": "the cover shows the whole chart; each slide zooms into one event on it", "bestFor": "a price or macro move with a few turning points"},
-  "scoreboard": {"for": "roundup", "spine": "the session as a match: who scored, who lost", "status": "later"},
-  "map": {"for": "roundup", "spine": "where the money moved, place by place", "status": "later"},
-  "day-panorama": {"for": "roundup", "spine": "the day as one scene", "status": "later"},
-  "bulls-bears": {"for": "roundup", "spine": "each story as a bull vs bear exchange", "status": "later"}
+  "case-file": {
+   "for": "deep dive",
+   "spine": "a puzzle on the cover → clues, one per slide → the reveal by slide 6",
+   "bestFor": "something that looks wrong or odd"
+  },
+  "your-money": {
+   "for": "deep dive",
+   "spine": "one reader's ₹1 lakh (or EMI, FD, SIP) carried through the story slide by slide",
+   "bestFor": "rates, gold, tax, IPOs, anything that lands in a wallet"
+  },
+  "panorama": {
+   "for": "deep dive",
+   "spine": "one continuous scene that scrolls across the slides (each slide's edge flows into the next)",
+   "bestFor": "timelines, cycles, a chain of cause and effect"
+  },
+  "versus": {
+   "for": "deep dive",
+   "spine": "a duel on every slide: two companies, two paths, bulls vs bears",
+   "bestFor": "rivals, a split result, a debate"
+  },
+  "zoom": {
+   "for": "deep dive",
+   "spine": "the cover shows the whole chart; each slide zooms into one event on it",
+   "bestFor": "a price or macro move with a few turning points"
+  },
+  "scoreboard": {
+   "for": "roundup",
+   "spine": "the session as a match: who scored, who lost",
+   "status": "later"
+  },
+  "map": {
+   "for": "roundup",
+   "spine": "where the money moved, place by place",
+   "status": "later"
+  },
+  "day-panorama": {
+   "for": "roundup",
+   "spine": "the day as one scene",
+   "status": "later"
+  },
+  "bulls-bears": {
+   "for": "roundup",
+   "spine": "each story as a bull vs bear exchange",
+   "status": "later"
+  }
  },
- "kinds": ["number", "chart", "sentence", "quote", "photo", "data-art", "character", "quiz", "answer", "versus", "map", "steps", "document"],
- "bannedKickers": ["^the (twist|evidence|mechanism|split|swing|shortfall|u-turn|close|closing line|context|catch|takeaway|bottom line)\\.?$",
-                   "^what (happened|to watch|it means|this means)\\.?$", "^why (it|this) matters( now)?\\.?$", "^watch next\\.?$",
-                   "^the (week|day) ahead\\.?$", "^why .* (jumped|fell|rose|matters)\\.?$", "^(insight|explainer|context|evidence|proof)\\.?$"],
- "headlineRest": [{"id": "count-list", "pattern": "^(two|three|four|five|2|3|4|5) (simple |big |key |small )?(reasons|things|dates|worries|ways|signals|risks|numbers|questions)\\b", "rest": 3,
-                   "why": "'Three simple reasons.' / 'Three dates decide.' / 'Watch three things.' in almost every post (review 2026-11-29)"},
-                  {"id": "watch-n", "pattern": "^watch (two|three|four|these)", "rest": 3, "why": "same template ending"}],
- "ctaKinds": ["save-question", "send-to", "prediction", "quiz-answer", "comment-pick", "come-back"],
- "ctaRest": 2
+ "kinds": [
+  "number",
+  "chart",
+  "sentence",
+  "quote",
+  "photo",
+  "data-art",
+  "character",
+  "quiz",
+  "answer",
+  "versus",
+  "map",
+  "steps",
+  "document"
+ ],
+ "bannedKickers": [
+  "^the (twist|evidence|mechanism|split|swing|shortfall|u-turn|close|closing line|context|catch|takeaway|bottom line)\\.?$",
+  "^what (happened|to watch|it means|this means)\\.?$",
+  "^why (it|this) matters( now)?\\.?$",
+  "^watch next\\.?$",
+  "^the (week|day) ahead\\.?$",
+  "^why .* (jumped|fell|rose|matters)\\.?$",
+  "^(insight|explainer|context|evidence|proof)\\.?$"
+ ],
+ "headlineRest": [
+  {
+   "id": "count-list",
+   "pattern": "^(two|three|four|five|2|3|4|5) (simple |big |key |small )?(reasons|things|dates|worries|ways|signals|risks|numbers|questions)\\b",
+   "rest": 3,
+   "why": "'Three simple reasons.' / 'Three dates decide.' / 'Watch three things.' in almost every post (review 2026-11-29)"
+  },
+  {
+   "id": "watch-n",
+   "pattern": "^watch (two|three|four|these)",
+   "rest": 3,
+   "why": "same template ending"
+  }
+ ],
+ "ctaKinds": [
+  "save-question",
+  "send-to",
+  "prediction",
+  "quiz-answer",
+  "comment-pick",
+  "come-back"
+ ],
+ "ctaRest": 2,
+ "alwaysOn": [
+  {
+   "rule": "Insight first",
+   "what": "the non-obvious point leads, by slide 3"
+  },
+  {
+   "rule": "Dinner-table number",
+   "what": "one fact a reader repeats tonight"
+  },
+  {
+   "rule": "Rupee maths",
+   "what": "the story in a reader's rupees, once"
+  },
+  {
+   "rule": "Cold reader",
+   "what": "every slide says who, what, when: written for someone who never saw the news"
+  },
+  {
+   "rule": "Plain cover",
+   "what": "no short forms (only SEBI, RBI, IPO, US, UK, AI); the claim names what it is about"
+  },
+  {
+   "rule": "Open lines",
+   "what": "every slide ends on a line only the next swipe answers"
+  },
+  {
+   "rule": "No outline labels",
+   "what": "never 'The twist', 'The evidence', 'What to watch'"
+  },
+  {
+   "rule": "Art carries a fact",
+   "what": "no decorative props; charts fill half the slide; one real photo"
+  },
+  {
+   "rule": "Short body",
+   "what": "≤ 25 words under the heading; labels in the art counted separately (≤ 30)"
+  },
+  {
+   "rule": "Screenshot slide",
+   "what": "one slide stands alone when forwarded"
+  },
+  {
+   "rule": "Fresh headline + CTA",
+   "what": "'Three reasons' headlines rest 3 posts; the CTA kind rotates"
+  },
+  {
+   "rule": "Cover loops",
+   "what": "deep-dive covers are a 3–5 s loop that opens on the finished poster"
+  },
+  {
+   "rule": "Artwork shelf",
+   "what": "the editor's bookmarks are looked at; own art is fine if appealing and in context"
+  }
+ ],
+ "names": {
+  "case-file": "Case file",
+  "your-money": "Your ₹1 lakh",
+  "panorama": "Panorama",
+  "versus": "Versus",
+  "zoom": "The zoom",
+  "scoreboard": "Scoreboard",
+  "map": "Money map",
+  "day-panorama": "Day panorama",
+  "bulls-bears": "Bulls vs bears"
+ },
+ "status": {
+  "pilots": "Pilot 1 (case-file) rebuilt as v2 after the editor's verdict; next pilots wait for the editor (2026-11-29)"
+ }
 }

@@ -105,13 +105,13 @@ Not used in v2 (kept as facts): ₹1.95 lakh crore 2025 record (F9), Aug 2025 pi
 - Depositories discussed in Aug 2025 (DT Next only) — not used.
 
 ## Structure
-HOOK: Before an IPO lists, who really sets its price? (slide 1)
+HOOK: Who sets an IPO’s price before it lists?
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof): In September 2026, National Stock Exchange of India's shares changed hands privately near ₹2,000; its IPO price was ₹1,785. (slide 2)
-BODY 1 — insight: Grey market premium is the extra price paid before listing, off any exchange; on 23 November SEBI asked brokers to stop publishing it: no settlement guarantee. A deal is two people's word: 26 SBI Funds Management shares, ₹2,600 promised, ₹1,022 paid. (slides 3–4)
-REHOOK 1: Was SBI Funds Management a one-off? Here is the list.
-BODY 2 — evidence: five IPOs, premium vs listing day: Bharat Coking Coal ≈57% → +96%, SBI Funds Management ≈17% → +7%, National Stock Exchange of India ≈2–5% → +1%, Jio Platforms ≈22% → +21%, Lenskart Solutions ≈2% → −2%. (slide 5)
-REHOOK 2: If those prices are so unreliable, why build a market for them?
-BODY 3 — the plan: On 28 November SEBI chairman Tuhin Kanta Pandey said SEBI is working on a separate exchange for shares of companies about to list; a consultation paper first, no date. (slide 6)
-CLOSING: Today no guarantee and no one to complain to; on an exchange trades settle and companies share information; the rules aren't written yet. (slide 7)
+LOCK-IN (proof): In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately near ₹2,000; the IPO price was ₹1,785. (slide 2)
+BODY 1 — insight: the grey market premium is the extra over the IPO price; on 23 November SEBI asked brokers to stop quoting it (no settlement guarantee). A deal is two people's word: 26 SBI Funds Management shares, ₹2,600 promised, ₹1,022 paid. (slides 3–4)
+REHOOK 1: One-off? Here are five IPOs.
+BODY 2 — insight: the premium is a guess, not a price: Bharat Coking Coal ≈57% → +96%, SBI Funds Management ≈17% → +7%, National Stock Exchange of India ≈2–5% → +1%, Jio Platforms ≈22% → +21%, Lenskart Solutions ≈2% → −2%. (slide 5)
+REHOOK 2: So why would SEBI want an exchange for this?
+BODY 3 — insight: SEBI would rather bring the trade inside than only silence the number: on 28 November its chairman said it is working on a separate exchange for companies about to list; a consultation paper first, no date. (slide 6)
+CLOSING: Today: private deals. SEBI’s planned exchange would add rules and disclosure. (slide 7)
 CTA: Would you buy shares before listing on such an exchange? Yes or no, in the comments.
