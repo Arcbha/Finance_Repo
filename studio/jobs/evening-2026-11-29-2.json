@@ -6,15 +6,21 @@
    "stage": "start",
    "at": "2026-11-29T04:15:21Z",
    "note": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)"
+  },
+  {
+   "stage": "story",
+   "at": "2026-11-29T04:21:50Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "story: SEBI pre-IPO exchange facts",
- "updated": "2026-11-29T04:15:22Z",
+ "stage": "story",
+ "next": "colour → cover poster + loop → slides",
+ "updated": "2026-11-29T04:21:51Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
+ "agent": "storyteller",
+ "progress": "",
  "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
 }
