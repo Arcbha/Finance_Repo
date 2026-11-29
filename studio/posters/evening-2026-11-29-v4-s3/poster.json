@@ -1,0 +1,133 @@
+{
+ "title": "Kalyan Jewellers borrows gold, not rupees.",
+ "story": "",
+ "mode": "learn",
+ "for": "post",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-v4-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "from": "story",
+   "chosen": true,
+   "name": "The cover's diamond-eyed feather turned quill pen writes the bank's gold-loan slip: 'repay 10 grams', 27 May ₹1.58 lakh struck through, 27 Nov ₹1.25 lakh freshly inked",
+   "lead": "window-daylight",
+   "ground": "champagne daylight",
+   "display": "Bodoni Moda 800",
+   "focal": "the new, smaller rupee figure under the nib",
+   "newMove": "feather-turned-quill-writes-the-loan-slip",
+   "why": "the loan is owed in grams; the same 10 grams now cost fewer rupees: the slip shows it in two lines, and the feather that grew on the cover is the hand writing it"
+  },
+  {
+   "id": "B",
+   "from": "story",
+   "chosen": false,
+   "name": "The feather as a balance beam: 10 g of gold on one end, a shrinking pile of notes on the other",
+   "lead": "window-daylight",
+   "ground": "champagne",
+   "display": "Bodoni Moda",
+   "focal": "the beam",
+   "newMove": "feather-balance-beam",
+   "why": "a balance was v2/v3's slide-3 device; repeats"
+  },
+  {
+   "id": "C",
+   "from": "editor suggestion",
+   "chosen": false,
+   "name": "A peacock carrying a gold bar back to the bank, diamonds dropping",
+   "lead": "window-daylight",
+   "ground": "champagne",
+   "display": "Bodoni Moda",
+   "focal": "the bird",
+   "newMove": "peacock-returns-the-bar",
+   "why": "the full bird left the cover; the figures would need a second carrier"
+  }
+ ],
+ "moves": [
+  "feather-turned-quill-writes-the-loan-slip",
+  "struck-old-price-fresh-inked-new",
+  "cover-diamond-eye-returns-on-the-quill",
+  "window-light-bands-on-pearl",
+  "didone-heading-on-champagne"
+ ],
+ "newMove": "feather-turned-quill-writes-the-loan-slip",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-s3/color.json",
+ "fonts": {
+  "display": "Bodoni Moda 800 (heading)",
+  "body": "Satoshi 500/700 (body, open line, slip, follow footer)"
+ },
+ "layers": [
+  {
+   "recipe": "window-daylight",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "seed": 2911533,
+   "spot": [
+    880,
+    980,
+    460
+   ],
+   "spot_gain": 0.55,
+   "rays": [
+    [
+     60,
+     140,
+     0.18
+    ],
+    [
+     460,
+     90,
+     0.12
+    ]
+   ],
+   "ray_angle": 28,
+   "vignette": 0.2,
+   "grain_alpha": 18,
+   "pal": {
+    "top": "#FCF6EA",
+    "bot": "#F7ECD6",
+    "edge": "#F7ECD6",
+    "ground": "#FCF6EA"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Kalyan Jewellers borrows part of its gold from banks as gold metal loans, owed in gold: when gold is cheaper, the same grams cost fewer rupees to repay",
+   "cite": "notes.md F9: Mint (mechanism) + Kalyan Q2 coverage (gross debt is all gold metal loans: multibagg.ai, compoundingai.in)"
+  },
+  {
+   "text": "10 grams of gold on MCX: ₹1.58 lakh on 27 May 2026 (₹1,57,859), ₹1.25 lakh on 27 Nov 2026 (₹1,25,350; ₹1,26,000)",
+   "cite": "notes.md F14 (Business Today + Goodreturns) and F15 (Mint + The Open Press)"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "carousel": "evening-2026-11-29",
+ "slide": 3,
+ "slot": "signature-follow",
+ "look": "diamond-eyed-quill-writes-the-gold-loan",
+ "created": "2026-11-29",
+ "chosen": "A",
+ "creditIn": "caption",
+ "art": "the cover's diamond-eyed peacock feather, cut into a quill pen, writes on a bank's gold-loan slip: 'repay 10 grams', 27 May ₹1.58 lakh struck through, 27 Nov ₹1.25 lakh freshly inked under its nib",
+ "artFact": "the loan is owed in grams: the same 10 grams cost ₹1.58 lakh on 27 May and ₹1.25 lakh on 27 Nov (MCX)",
+ "textOn": "open-space",
+ "follow": "updates-why",
+ "followCarrier": "a quiet line on the champagne ground under the slip, in the brick-coral follow token",
+ "followPointer": "none (no arrow, 2026-11-28)",
+ "coverEcho": {
+  "element": "Kalyan Jewellers' peacock feather with the brilliant-cut diamond eye",
+  "cover": "standing tall from the knot, 1.86 × the ₹1 lakh ghost, its diamond throwing white fire",
+  "s3": "lying low and cut into a quill pen, nib down on the bank's gold-loan slip, writing the smaller rupee figure for the same 10 grams",
+  "context": "slide 3's point: the loan is owed in grams, so cheaper gold means fewer rupees to repay; the feather that grew is the hand that writes the cheaper repayment"
+ }
+}

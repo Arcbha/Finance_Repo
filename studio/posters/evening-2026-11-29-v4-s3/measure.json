@@ -1,0 +1,113 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Kalyan Jewellers borrows gold, not rupees.",
+   "px": 96,
+   "l": 72,
+   "r": 1012,
+   "t": 140,
+   "b": 433.71875,
+   "cite": "notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Bodoni Moda"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Banks lend it gold, paid back in grams. When gold is cheaper, those grams cost fewer rupees.",
+   "px": 44,
+   "l": 72,
+   "r": 992,
+   "t": 467.71875,
+   "b": 631.359375,
+   "cite": "notes.md F9",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Cheaper debt is one part. What about sales?",
+   "px": 44,
+   "l": 72,
+   "r": 992,
+   "t": 657.359375,
+   "b": 710.15625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Gold loan: repay 10 grams 27 May₹1.58 lakh 27 Nov₹1.25 lakh same grams · gold's price on MCX, for example",
+   "px": 38,
+   "l": 106,
+   "r": 518.47705078125,
+   "t": 905.8423461914062,
+   "b": 1094.2548828125,
+   "cite": "notes.md F14 (27 May MCX ₹1,57,859 / 10 g: Business Today + Goodreturns) and F15 (27 Nov MCX ₹1,25,350 / 10 g: Mint; ₹1,26,000: The Open Press)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Follow Rupee Mechanics · every big move, explained",
+   "px": 28,
+   "l": 72,
+   "r": 744.71875,
+   "t": 1222,
+   "b": 1260,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

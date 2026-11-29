@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹1 lakh",
+   "px": 21,
+   "l": 406.78594970703125,
+   "r": 472.61407470703125,
+   "t": 691.7000122070312,
+   "b": 717.7000122070312,
+   "cite": "notes.md F18: the same ₹1 lakh on 27 May",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 37.7,
+   "l": 244.08908081054688,
+   "r": 265.0890808105469,
+   "t": 1021.5999755859375,
+   "b": 1078.5999755859375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Bodoni Moda"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+   "px": 128,
+   "l": 72,
+   "r": 913.609375,
+   "t": 138,
+   "b": 510.78125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Bodoni Moda"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "NSE: KALYANKJIL",
+   "px": 26,
+   "l": 74,
+   "r": 299.96875,
+   "t": 536.78125,
+   "b": 571.78125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in gold about ₹80,000 −20%",
+   "px": 32,
+   "l": 72,
+   "r": 301.265625,
+   "t": 824.84375,
+   "b": 927.234375,
+   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in Kalyan Jewellers about ₹1.86 lakh +86%",
+   "px": 36,
+   "l": 691.125,
+   "r": 965.578125,
+   "t": 816.1875,
+   "b": 927.234375,
+   "cite": "notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh each 27 May → 27 Nov 2026",
+   "px": 23,
+   "l": 602,
+   "r": 808.5194702148438,
+   "t": 1128.4071044921875,
+   "b": 1203.712890625,
+   "cite": "notes.md F2, F14–F15: closes and MCX prices on these dates",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

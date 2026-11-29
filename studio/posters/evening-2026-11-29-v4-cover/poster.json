@@ -1,0 +1,160 @@
+{
+ "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-29",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "from": "story",
+   "chosen": true,
+   "name": "Three peacock quills tied at one knot, each as long as its ₹1 lakh on 27 Nov: a dotted ghost (₹1 lakh), gold's pewter quill at 0.79 drooping with a matte coin for an eye, Kalyan Jewellers' turquoise quill at 1.86 whose eye is cut as a brilliant diamond",
+   "lead": "window-daylight",
+   "ground": "pearl sea-glass morning light through a showroom window, two soft diagonal light bands, almost white behind the diamond",
+   "display": "Bodoni Moda 800 / 800 italic (a didone: jewellery-catalogue elegance, new to the registry)",
+   "focal": "the diamond set in the eye of the tallest feather",
+   "newMove": "feather-eye-cut-as-a-brilliant",
+   "why": "the reader's ₹1 lakh becomes a feather you can measure by eye (length = value), the split becomes two feathers from one knot, and the peacock + diamond the editor asked for are the gain itself: the feather that grew set a diamond in its eye, the one that shrank went pewter"
+  },
+  {
+   "id": "B",
+   "from": "story",
+   "chosen": false,
+   "name": "Two open ring boxes on a morning showroom tray: gold's ring a thin pewter band shrunk to 0.79 of its ring-gauge, Kalyan Jewellers' ring carrying a diamond whose area is 1.86 of the gauge",
+   "lead": "window-daylight",
+   "ground": "champagne tray",
+   "display": "Bodoni Moda",
+   "focal": "two rings",
+   "newMove": "ring-gauge-to-scale",
+   "why": "literal and pretty, but area scaling hides the 0.79 vs 1.86 gap and two boxes split the focus; no peacock"
+  },
+  {
+   "id": "C",
+   "from": "editor suggestion",
+   "chosen": false,
+   "name": "A whole peacock whose fanned tail is strung with diamonds sized to the two outcomes",
+   "lead": "window-daylight",
+   "ground": "pearl",
+   "display": "Bodoni Moda",
+   "focal": "the tail",
+   "newMove": "diamond-strung-tail",
+   "why": "too close to v3's lopsided train-as-chart (a recolour, not a new picture) and the bird competes with the data"
+  }
+ ],
+ "moves": [
+  "feather-eye-cut-as-a-brilliant",
+  "three-quills-one-knot-to-scale",
+  "dotted-ghost-quill-at-one-lakh",
+  "pewter-coin-eye-on-drooping-quill",
+  "marigold-thread-knot-tag",
+  "prism-glints-four-tints",
+  "didone-claim-on-pearl-daylight",
+  "window-light-bands-on-pearl"
+ ],
+ "newMove": "feather-eye-cut-as-a-brilliant",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-cover/color.json",
+ "fonts": {
+  "display": "Bodoni Moda 800 / 800 italic (claim, ₹ on the coin)",
+  "body": "Satoshi 500/700 (ticker tag, labels, knot tag)"
+ },
+ "layers": [
+  {
+   "recipe": "window-daylight",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "seed": 2911404,
+   "spot": [
+    830,
+    470,
+    520
+   ],
+   "spot_gain": 0.75,
+   "rays": [
+    [
+     -120,
+     120,
+     0.22
+    ],
+    [
+     260,
+     80,
+     0.16
+    ]
+   ],
+   "ray_angle": 28,
+   "vignette": 0.22,
+   "grain_alpha": 18,
+   "pal": {
+    "top": "#F4FAF7",
+    "bot": "#E8F1E4",
+    "edge": "#E8F1E4",
+    "ground": "#F4FAF7"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹1 lakh in Kalyan Jewellers on 27 May 2026 → about ₹1.86 lakh on 27 Nov 2026 (+86%: 354.8 → 659.5)",
+   "cite": "notes.md F2 + F18: Mint (86%) and Yahoo Finance KALYANKJIL.NS closes (+85.9%)"
+  },
+  {
+   "text": "₹1 lakh in gold on 27 May 2026 → about ₹80,000 on 27 Nov 2026 (about −20%: MCX ₹1,57,859 → ₹1,25,350 / ₹1,26,000)",
+   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May); Mint + The Open Press (27 Nov)"
+  },
+  {
+   "text": "Feather lengths to scale from one knot: ₹1 lakh = 500 px (dotted ghost); gold 0.794 × = 397 px; Kalyan Jewellers 1.859 × = 930 px; eye radius 0.1 × length",
+   "cite": "notes.md F18: the same two sources as the labels"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "tension": "shrank",
+  "focal": "a tall turquoise peacock feather whose eye is a cut diamond, beside a short grey drooping feather",
+  "oneThing": "the same ₹1 lakh put into gold fell to about ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
+  "gap": "How does a company that sells gold nearly double while gold falls?",
+  "typePx": 128,
+  "contrast": 12.7,
+  "score": 5,
+  "style": "flat editorial illustration drawn in code on pearl daylight: three quills to scale, a brilliant-cut feather eye, didone claim",
+  "route": "own",
+  "build": "code",
+  "face": "none",
+  "routeWhy": "no bookmark; the editor suggested 'peacock and diamonds' and banned v3's violet velvet; lengths must hold exact ratios (0.79, 1.00, 1.86), which only drawn feathers can",
+  "story": {
+   "news": "Between 27 May and 27 Nov 2026 gold fell about 20% while Kalyan Jewellers' shares rose 86%: ₹1 lakh became about ₹80,000 in gold and about ₹1.86 lakh in the jeweller",
+   "shows": "three peacock quills tied at one marigold knot with a tag '₹1 lakh each, 27 May → 27 Nov 2026': a dotted ghost quill at ₹1 lakh, gold's pewter quill shorter (0.79) and drooping with a matte coin for an eye, Kalyan Jewellers' turquoise quill nearly twice as long (1.86) whose eye is a cut brilliant throwing white fire",
+   "mode": "metaphor",
+   "why": "the feather is the money (length = value), the knot is 'same ₹1 lakh', the diamond eye is the jeweller's gain and the pewter coin is gold's loss; peacock and diamond are jewellery's own motifs, so the symbol is charged with this story"
+  },
+  "world": {
+   "place": "a jeweller's morning window where each ₹1 lakh is a peacock feather in a bouquet; Kalyan Jewellers is the feather that grew and set a diamond in its eye, gold the one that wilted to pewter",
+   "number": "feather length = rupees on 27 Nov: ghost quill 1.00 (₹1 lakh), gold 0.79 (about ₹80,000, −20%), Kalyan Jewellers 1.86 (about ₹1.86 lakh, +86%), all from one knot",
+   "props": "the marigold thread and jeweller's tag at the knot (₹1 lakh each, 27 May → 27 Nov 2026), prism glints, window light bands",
+   "headline": "one feather twice as tall as its dotted twin with a diamond for an eye, another short, grey and drooping: 'gold shrank, Kalyan Jewellers nearly doubled' without a word"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: flat editorial illustration, one object story, one light",
+    "ours": "three feathers to scale on pearl daylight, the eye cut as a brilliant, from the story's own numbers"
+   }
+  ],
+  "lineage": "no bookmark. Editor's suggestion 'peacock and diamonds': bent — not a bird but its feather, the diamond set as the feather's eye; v3's velvet + full bird + train arc retired (V-04)."
+ },
+ "look": "three-quills-one-knot-diamond-eye",
+ "created": "2026-11-29",
+ "chosen": "A",
+ "creditIn": "caption"
+}

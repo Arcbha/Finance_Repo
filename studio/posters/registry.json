@@ -1305,5 +1305,73 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-11-29-v4-cover": {
+  "date": "2026-11-29",
+  "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "window-daylight",
+  "recipes": [
+   "window-daylight"
+  ],
+  "moves": [
+   "feather-eye-cut-as-a-brilliant",
+   "three-quills-one-knot-to-scale",
+   "dotted-ghost-quill-at-one-lakh",
+   "pewter-coin-eye-on-drooping-quill",
+   "marigold-thread-knot-tag",
+   "prism-glints-four-tints",
+   "didone-claim-on-pearl-daylight",
+   "window-light-bands-on-pearl"
+  ],
+  "newMove": "feather-eye-cut-as-a-brilliant",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-cover/color.json",
+  "fonts": {
+   "display": "Bodoni Moda 800 / 800 italic (claim, ₹ on the coin)",
+   "body": "Satoshi 500/700 (ticker tag, labels, knot tag)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v4-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v4-s3": {
+  "date": "2026-11-29",
+  "title": "Kalyan Jewellers borrows gold, not rupees.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "",
+  "recipe": "window-daylight",
+  "recipes": [
+   "window-daylight"
+  ],
+  "moves": [
+   "feather-turned-quill-writes-the-loan-slip",
+   "struck-old-price-fresh-inked-new",
+   "cover-diamond-eye-returns-on-the-quill",
+   "window-light-bands-on-pearl",
+   "didone-heading-on-champagne"
+  ],
+  "newMove": "feather-turned-quill-writes-the-loan-slip",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-s3/color.json",
+  "fonts": {
+   "display": "Bodoni Moda 800 (heading)",
+   "body": "Satoshi 500/700 (body, open line, slip, follow footer)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v4-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v4-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
