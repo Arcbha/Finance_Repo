@@ -99,3 +99,7 @@ and the file path `studio/posters/<slug>/poster.jpg`.
 **Image marks** (editor 2026-11-27, E-056): before using any image, zoom in and remove any artist signature, watermark, stock/licence name or credit stamp burnt into it (inpaint a `-clean` copy, keep the original); check the render again.
 
 **Images never stop the work (editor 2026-11-29):** download real photos (people, places, products) from any website at once — official sites, news photos, Wikipedia/Commons, image search; if a site refuses (429/403/blocked), try the next source immediately. Never leave a photo undownloaded or ask whether to fetch it. Log the source URL in notes.md; remove watermarks/signatures (AGENTS.md).
+
+**Cover words (editor 2026-11-29, COVER-PLAYBOOK §1b):** no short forms in the claim (only SEBI, RBI, IPO, US, UK, AI), and the claim names what it is about — never "a market?".
+
+**Shelf or your own (editor 2026-11-29):** "Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context." Taking no bookmark is fine; what you draw instead must be visually appealing and carry the story's context on its own.

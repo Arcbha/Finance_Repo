@@ -1,0 +1,30 @@
+{
+ "id": "evening-2026-11-29-2-v2",
+ "started": "2026-11-29T05:09:22Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-29T05:09:22Z",
+   "note": "/deepdive v2 of evening-2026-11-29-2 (editor verdict)"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T05:17:59Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T05:26:40Z",
+   "note": "v2: audit PASS, desk PASS loop 2, Cold read: PASS"
+  }
+ ],
+ "command": "/deepdive v2 of evening-2026-11-29-2 (editor verdict)",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T05:26:44Z",
+ "branch": "ccr-bad316cd-cn4adn",
+ "where": "chat",
+ "agent": "builder",
+ "progress": "7/8",
+ "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
+}

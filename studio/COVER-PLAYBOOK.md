@@ -23,6 +23,13 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | + | **Full name + ticker** (editor 2026-11-29) | the company by its full listed name in the claim ("Kalyan Jewellers", never "Kalyan"); the NSE ticker on the cover small and quiet (tag size, soft ink, e.g. `NSE: KALYANKJIL` under the claim), never the headline | the cover's text; desk-editor final |
 | + | **Drive the story** (editor 2026-11-26) | the overall picture gives a stranger the context of the news that follows, in one glance. How is open, and varies post to post: literal (the story's own product, the deal's two prices, the place), metaphor (a symbol charged with THIS story, e.g. the green bull flicking a red AI chip off the frame = "AI money got scared, the Sensex jumped") or a mix. The slides need not repeat what the cover shows; the cover's job is the impact and the context. Visuals provided lend the treatment, the idea comes from the news (§8) | `coverTest.story` (`news`, `shows`, `mode`, `why`) · `inspiration[]` when a reference was used |
 
+
+### 1b. Plain words on the cover (editor 2026-11-29, FIRM: "Why build the market means what? What market, which market? Don't use short forms in cover. Make rule.")
+- No short forms on a cover: write the thing out (grey market premium, not GMP; National Stock Exchange of India, not NSE). Only
+  household names stay: SEBI, RBI, IPO, US, UK, AI. A stock post's quiet `NSE: <TICKER>` tag is a label, not the claim.
+- The claim names what it is about: never a vague "a market?", "this move", "the plan". A newcomer reading only the cover knows
+  what the post is about. Gate "Cover plain words".
+
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
 - Contrarian: "Stop doing ___. Do ___ instead.", "___ is overrated. Here's what works.", "Everything you learned about ___ is outdated."

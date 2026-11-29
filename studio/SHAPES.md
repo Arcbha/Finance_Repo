@@ -12,6 +12,8 @@ carried the story across slides. The ceiling is the template, not the craft.
 **The library expands the horizon; it never limits creativity.** A shape is a spine, not a layout: two posts in the same shape
 must still look nothing alike.
 
+**In the app:** RM Inbox → More → Carousels shows this page, each shape's status (ready / resting / later) from `studio/shapes.json` + `studio/ledger/shapes.json` (written by engine/carousel.py on every PASS render of a post with a `shape`), and the always-on checks.
+
 ## How the layers mix
 1. **Always on** (§1, §2, §4, §6): every deep dive, no choosing.
 2. **The shape** (§3): ONE per post, picked from the story, rests 3 deep dives.
@@ -59,7 +61,7 @@ kind; ≥ 4 kinds a post (gate "Slide kinds"). Kind is what the slide IS; `look`
 - ≥ 1 real photo a post (`photo`: the repo image of the real person, place or product; source URL in notes.md).
 - The cover's character may return on more slides than slide 3 when the shape wants it (panorama, versus).
 Gate "Art carries facts". The poster-artist and the desk-editor check by eye that the drawing really says the fact.
-- **The editor's artwork shelf is always looked at** (editor 2026-11-29): `schedule.py art auto` → the poster-artist chooses a bookmark by fit or none; carousel.json `artShelf` {bookmark | "none", why}. Gate "Artwork shelf".
+- **The editor's artwork shelf is always looked at** (editor 2026-11-29): `schedule.py art auto` → the poster-artist chooses a bookmark by fit or none; carousel.json `artShelf` {bookmark | "none", why}. Gate "Artwork shelf". Skipping the shelf and drawing our own is fine (editor 2026-11-29: "Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context") — the own art must be visually appealing AND carry the story's context.
 
 ## 5. The cover loop (motion)
 A deep dive's cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
@@ -69,7 +71,7 @@ motion returns to it at 1: a drift, a breathing light, the character's one gestu
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
 
 ## 6. Memorable, not only correct (quality)
-- **Body ≤ 25 words** under the heading; labels drawn into the art (`labels`) and the CTA button don't count (gate "Body ≤ 25 words").
+- **Body ≤ 25 words** under the heading; labels drawn into the art (`labels`) and the CTA button don't count (gate "Body ≤ 25 words"). Labels have their own cap: ≤ 30 words and ≤ 12 lines a slide; tables and charts (kinds chart, data-art, versus, map) ≤ 45 words and ≤ 24 cells. Labels are captions: the full-sentence check skips them.
 - **Screenshot test:** one slide is built to be forwarded alone on WhatsApp (stands without the post: the claim, the number, our
   wordmark). `screenshot` {slide, why}; the desk-editor names it in its final.
 - **Headline rest list** (`studio/shapes.json` `headlineRest`): count-list headlines ("Three simple reasons.", "Watch three things.")
@@ -82,13 +84,12 @@ verdict goes into §8 and the gates are tuned; the last two shapes open after th
 
 ## 8. Verdicts and tuning log
 **Pilot 1 — evening-2026-11-29-2 (case-file, SEBI's pre-IPO exchange), 2026-11-29.** Engine audit PASS; desk-editor 3 fixes
-(applied). Editor's verdict: pending. What the build taught (to tune after the editor's look):
+(applied). **Editor's verdict (2026-11-29): not ready** — "Why build the market means what?", short forms on the cover, slide 2 assumes the reader knows the story (when was NSE listing?), no list of IPOs' GMP vs listing price, slide 5 lacks context, slide 7's graphics carry little context: "the whole storyboard is written in a manner the viewer already knows the story". → SCRIPT-RULEBOOK §13 (cold reader), COVER-PLAYBOOK §1b (plain words), labels counted separately (≤ 30 words, ≤ 12 lines), regulation lens confirmed. v2 rebuilds the post. Next pilots: wait (editor). What the build taught (to tune after the editor's look):
 - Claim verbs must match the source's strength: "hid" (cover) and "traded" (slide 2) overstated an advisory and unlisted quotes →
   "wants GMP gone", "quoted near ₹2,000". A case-file's puzzle tempts drama; the desk catches it, the storyteller should too.
 - The insight was only implied on slide 2 (desk): the gate checks the slide number, not that the line is said. Next: the insight's
   words (or their gist) must be on screen by slide 3.
-- Data art fights the whitespace and words gates (labels count as lines). Pilot trimmed labels to fit; decide whether `labels`
-  stay counted (editor's "too much text") or get a separate, lighter cap.
+- Data art fights the whitespace and words gates → editor 2026-11-29: "keep counting separate": labels drawn in the art have their own cap (≤ 30 words, ≤ 12 lines a slide), body text keeps its own.
 - Regulation stories have no P&L effect to name: the "Practical" gate (macro/sector) didn't fit, so the post used lens
   `regulation` with the reader's rupee maths as its practical side. Confirm or add a regulation clause to SCRIPT-RULEBOOK §11.
 - The artwork shelf step was skipped in the run (editor caught it) → gate "Artwork shelf". The poster-artist looked at 50

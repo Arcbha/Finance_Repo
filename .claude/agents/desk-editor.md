@@ -34,3 +34,5 @@ The audit gates "Claims as sourced" and "Whitespace" (E-060) catch the mechanica
 Append `## Final` to desk.md and return **PASS** or **≤ 3 fixes** naming the slide and the exact change. Max 2 loops; if a fix
 needs the editor (a judgement call on a contested figure), `python3 engine/jobs.py block <slug> "<question>"`.
 Report with `python3 engine/jobs.py stage <slug> desk --agent desk-editor --progress "picks|final"`.
+
+**Cold read (editor 2026-11-29, SCRIPT-RULEBOOK §13):** in every final, read the post as someone who never saw the news, slide by slide, from any slide: does each event say who, what and when; does a quote follow our own plain sentence; does each graphic say what it shows; are there short forms on the cover. Write `Cold read: PASS` or list the slides that lost it (they count among your fixes). No PASS without `Cold read: PASS`.
