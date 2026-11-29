@@ -18,6 +18,20 @@ Read only `studio/posters/<slug>/notes.md` (its `## Lessons`), `studio/posters/<
 - Write the notes verbatim into the registry entry's `notes` (`python3 -c` edit of studio/posters/registry.json).
 - Keep POSTERS.md ≤ 150 lines (merge duplicates). Report: `poster <slug> · n/5 · POSTERS ids changed · recipe promoted ✓|—`.
 
+## Colour verdict (any /rate that carries `colour: <loved|fine|wrong> — «words»`, editor 2026-11-29)
+Rated posts teach the colorist the editor's colour taste. Read the post's `color.json` (idea, accent, counter, ground, seeds),
+`studio/palettes/shelf.json` (the command already added this palette) and `studio/COLOR.md`. Then edit `studio/COLOR.md` only:
+- **loved** → add the palette to "Palette library" as a NAMED palette (your name, its relationships: ground family, accent hue, spike
+  share, temperature split — not a hex list), tagged `[loved: <slug>]`; a second loved palette with the same relationship → a rule in
+  "Mood → palette family" or the grammar, `[loved: <slug>, <slug>]`.
+- **wrong** → one line in "Editor verdicts" with the editor's words verbatim and what to avoid as a relationship (not just the hexes;
+  the shelf already blocks the accent+ground pair). Only an explicit "bad taste" verdict also goes to BAD-VISUAL-VOCABULARY — that is
+  the editor's call, never yours.
+- **fine** → no COLOR.md change unless the words teach something; the shelf keeps it as evidence.
+Keep COLOR.md ≤ 80 lines (merge, keep the editor's words). Add `"colour": "<v>"` to this post's studio/ratings.json entry.
+`/rate colour <slug> …` (a carousel) does only this and appends `{"slug", "date", "published", "notes", "colour"}` to ratings.json.
+Report line gains `colour ✓ <v>` (or `colour —`).
+
 ## /rate <slug> "<notes>" [published yes|no]
 Read only:
 - `studio/reels/<slug>/notes.md` (techniques chosen and why, what was cut)
@@ -46,7 +60,7 @@ Never read other journal entries on /rate.
    - **Policy (P1–P7):** never change; the editor sets those.
    - **Length:** no cap (editor 2026-11-28: "Playbook can be more"). Merge only true duplicates (same rule, same evidence) and keep the editor's words; never drop a rule, a quote or an evidence count to save lines. The editor reads it in RM Inbox → More → Playbook.
 4. **Exemplar.** If published = yes, run `python3 engine/exemplar.py <slug>`. Refuse if `build/timeline.json` has `"timingsSource": "estimate"`: a stamped visual preview is never published; say "voice it first: /reel <slug> voice" (copies the render, timeline, metrics and contact sheet into `studio/exemplars/<slug>/`).
-5. Report: `journal ✓ · rating ✓ · PLAYBOOK: <ids changed> · exemplar ✓|—`.
+5. Report: `journal ✓ · rating ✓ · PLAYBOOK: <ids changed> · colour ✓ <v>|— · exemplar ✓|—`.
 
 ## /consolidate (weekly)
 This is the only time the whole journal is read.

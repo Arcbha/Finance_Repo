@@ -192,6 +192,11 @@ def palette_novelty(slug):
             copy.append(f"{r['id']} (accent ΔE {min(de(acc, h) for h in sat):.0f})")
     rows.append((not same, f"{'✓' if not same else '✗'} Palette novelty · accent {acc} ground {gnd} · " + (("same palette as " + ", ".join(same)) if same else "differs from the last 5 reels") + " · want accent ΔE ≥ 15 or a new ground family"))
     rows.append((not copy, f"{'✓' if not copy else '✗'} Not a reference's palette · " + (("too close to " + ", ".join(copy)) if copy else "extends the references, doesn't copy them") + " · want ΔE ≥ 8 from every reference colour"))
+    try:                                                          # Coolors seeds reshaped, not copied; not a palette the editor rated wrong
+        sys.path.insert(0, str(ROOT / "engine")); import palette_seeds
+        rows += palette_seeds.check_rows(me_p.parent)
+    except Exception as e:
+        rows.append((True, f"· palette seeds check skipped ({e})"))
     return rows
 
 

@@ -38,6 +38,12 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Chaptered facts: one hue per fact, hue-matched swatch chip. [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1]
 - Sober / paper: bone or sand ground, ink type, one spike ≤ 2 %. [ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
 
+## Seeds & the editor's shelf (editor 2026-11-29)
+- Live seeds: `engine/palette_seeds.py fetch <dir> --tags …` pulls ~24 trending Coolors palettes for the story's tags. Raw material:
+  take 1–3, reshape with this file (60/30/10, true black, tinted type, spike last); ≥ 3 tokens within ΔE 6 of one seed = copy (gate fails).
+- `studio/palettes/shelf.json`: every palette the editor rated in /rate. Loved = direction (lands below as a named palette), wrong = never
+  that accent+ground again (gate fails ΔE < 10), fine = evidence.
+
 ## Palette library (seed set — grow it, never repeat inside 5 reels)
 - Phosphor Room: jade neon, warm-black, teal pool. · Furnace Floor: ember rim, amber core on black.
 - Sorbet Ledger: pastel run on light-top gradient. · Paper Ink: bone paper, ink-navy type, signal-orange rule.

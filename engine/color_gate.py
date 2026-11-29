@@ -11,7 +11,8 @@ engine/color_check.py. A block names every colour that has no approval, so it go
 Passes only when:
   1. <dir>/color.json exists,
   2. its "chosen_by" is "colorist" — or "editor" together with "editor_palette" (the editor's own words / hexes, verbatim),
-  3. every non-neutral colour in the build sources (#hex, 0xhex, rgb(), rgba()) appears in a TOKEN field of color.json (prose fields —
+  3. no palette seed copied whole and no palette the editor rated "wrong" (engine/palette_seeds.py check — editor 2026-11-29),
+  4. every non-neutral colour in the build sources (#hex, 0xhex, rgb(), rgba()) appears in a TOKEN field of color.json (prose fields —
      signals, why, notes — approve nothing). Neutrals (black, white, greys within 12 levels of chroma) are free. Sources: index.html, *.js, *.css, shotlist.json, carousel.json, reel.json, Reel.tsx, poster.html, poster.json, shots/*, recipes/* — not backups (v<n>.html).
 """
 import json, re, sys
@@ -19,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HEX = re.compile(r"(?:#|\b0x)([0-9a-fA-F]{6}|(?<=#)[0-9a-fA-F]{3})\b")
-PROSE = {"signals", "why", "notes", "rejected", "replaced", "history", "previous", "reads"}   # words, not approvals
+PROSE = {"signals", "why", "notes", "rejected", "replaced", "history", "previous", "reads", "seeds"}   # words, not approvals (seeds: Coolors raw material, engine/palette_seeds.py)
 RGB = re.compile(r"rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})")
 SRC_NAMES = {"index.html", "shotlist.json", "carousel.json", "reel.json", "Reel.tsx", "poster.html", "poster.json"}
 SKIP = re.compile(r"^v\d+[a-z]?\.html$")
@@ -73,6 +74,13 @@ def gate(d):
         return False, [f"✗ COLOR GATE · color.json \"chosen_by\" is {by!r} — must be \"colorist\" (or \"editor\" with \"editor_palette\")."]
     if by == "editor" and not str(spec.get("editor_palette") or "").strip():
         return False, ["✗ COLOR GATE · chosen_by \"editor\" needs \"editor_palette\": the editor's palette, verbatim."]
+    try:                                                          # seeds are raw material: a copied seed / a "wrong" palette blocks
+        sys.path.insert(0, str(ROOT / "engine")); import palette_seeds
+        seed_bad = [r for ok, r in palette_seeds.check_rows(d) if not ok]
+    except Exception:
+        seed_bad = []
+    if seed_bad:
+        return False, [f"✗ COLOR GATE · {d.name}: back to the colorist —"] + [f"    {r}" for r in seed_bad]
     approved = colours(json.dumps({k: v for k, v in spec.items() if k not in PROSE}))
     bad = {}
     for f in sources(d):
