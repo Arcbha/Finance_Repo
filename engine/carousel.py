@@ -1156,7 +1156,9 @@ def follow_visible(d, slides, idxs):
         if not src or not src.exists():
             probs.append(f"slide {i + 1}: no render to read"); continue
         im = Image.open(src).convert("L")
-        txt = " ".join(" ".join(pytesseract.image_to_string(x) for x in (im, im.point(lambda v: 255 - v))).split())
+        lo = im.crop((0, im.height * 2 // 3, im.width, im.height)); lo = lo.resize((lo.width * 2, lo.height * 2))
+        bands = (im, im.crop((0, im.height // 2, im.width, im.height)), lo)   # whole page + the bottom half the follow footer lives in (E-066: busy art made the whole-page read "Rupes")
+        txt = " ".join(" ".join(pytesseract.image_to_string(x) for b in bands for x in (b, b.point(lambda v: 255 - v))).split())
         if not re.search(r"follow\W*rupee\W*mechanics", txt, re.I):
             probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" not visible on the render")
     return probs

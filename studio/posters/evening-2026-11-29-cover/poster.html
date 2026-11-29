@@ -11,11 +11,13 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A1A14}
    text-shadow:0 3px 26px rgba(10,26,20,0.62),0 1px 2px rgba(10,26,20,0.62)}
 .t span{display:block;line-height:1.0}
 .brass{color:#CDBE8E}
+.tk{position:absolute;left:72px;font:600 28px/1 'Inter',Arial,sans-serif;color:#A9BBB0;white-space:nowrap}
 .sap{color:#8FA6FF}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/ground.png" alt="">
   <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="moon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#183526" stop-opacity="1"/><stop offset="0.6" stop-color="#183526" stop-opacity="0.7"/><stop offset="1" stop-color="#183526" stop-opacity="0"/></radialGradient><radialGradient id="nite" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0F1F5C" stop-opacity="0.75"/><stop offset="0.6" stop-color="#0F1F5C" stop-opacity="0.45"/><stop offset="1" stop-color="#0F1F5C" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="300" r="560" fill="url(#nite)"/><circle cx="900" cy="640" r="560" fill="url(#moon)"/><circle cx="860" cy="560" r="620" fill="url(#moon)"/>
 <defs>
   <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#CDBE8E"/><stop offset="0.38" stop-color="#B59D5C"/><stop offset="0.78" stop-color="#6E5C2C"/><stop offset="1" stop-color="#3A3018"/>
@@ -878,26 +880,23 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A1A14}
 </g>
   </svg>
   <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:normal">
-  <svg class="layer" id="depthov" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"><defs>
-    <radialGradient id="dgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2C47C8" stop-opacity=".32"/><stop offset=".6" stop-color="#2C47C8" stop-opacity=".128"/><stop offset="1" stop-color="#2C47C8" stop-opacity="0"/></radialGradient>
-    <radialGradient id="dvg" cx=".55" cy=".45" r=".8"><stop offset="0" stop-color="#030806" stop-opacity="0"/><stop offset=".3" stop-color="#030806" stop-opacity=".132"/><stop offset="1" stop-color="#030806" stop-opacity=".6"/></radialGradient></defs>
-    <circle cx="420" cy="1010" r="720" fill="url(#dgl)"/><rect width="1080" height="1350" fill="url(#dvg)"/></svg>
   <div class="t" id="title" data-t="headline" data-hero style="left:72px" data-cite="F1: gold ~30% off its Jan 2026 peak (Mint MCX + ET/Bloomberg 28 Nov) · F2: KALYANKJIL.NS 354.75 (27 May) → 659.5 (27 Nov) = +85.9% (Yahoo) + Mint 86%">
     <span id="l1">Gold fell</span><span id="l2"><span class="brass" style="display:inline">30%.</span></span>
   </div>
   <div class="t" id="title2" data-t="headline" style="left:72px" data-cite="F2: KALYANKJIL.NS +85.9% in six months, Yahoo closes 354.75 → 659.5 + Mint (86%)">
-    <span id="l3">Kalyan rose <span class="sap" style="display:inline">86%.</span></span>
+    <span id="l3"><span id="l3a" style="display:inline;font-size:96px;line-height:0.86">Kalyan Jewellers</span><br>rose <span class="sap" style="display:inline">86%.</span></span>
   </div>
+  <div class="tk" id="ticker" data-t="kicker" data-cite="NSE symbol of Kalyan Jewellers India Ltd (KALYANKJIL; Yahoo KALYANKJIL.NS)">NSE: KALYANKJIL</div>
 </div>
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  PK.fitWidth('#l3', 936);
+  document.querySelector('#l3').style.fontSize='123px';
   PK.matchSize('#l1', '#l3'); PK.matchSize('#l2', '#l3');
   document.querySelector('#l2').style.display='block';document.querySelector('#l2').style.marginTop='46px';
-    { const fs = getComputedStyle(document.querySelector('#l3')).fontSize; document.querySelector('#title').style.fontSize = fs; document.querySelector('#title2').style.fontSize = fs; }
-  PK.capTop('#title', 208);
-  PK.capTop('#title2', 1185);
+  PK.capTop('#title', 150);
+  document.querySelector('#l3').style.lineHeight='0.86'; PK.capTop('#title2', 1028);
+  const tb=document.querySelector('#title').getBoundingClientRect(); document.querySelector('#ticker').style.top=(tb.bottom+36)+'px';
 };
 </script>
 </body></html>

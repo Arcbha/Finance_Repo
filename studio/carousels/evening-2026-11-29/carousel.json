@@ -1,6 +1,6 @@
 {
  "story": "evening-2026-11-29",
- "title": "Gold fell. Kalyan didn't.",
+ "title": "Gold fell. Kalyan Jewellers didn't.",
  "theme": "noir",
  "facts": "studio/carousels/evening-2026-11-29/notes.md",
  "structure": {
@@ -25,10 +25,11 @@
  "acronyms": [
   "ATM",
   "CTA",
+  "FY27",
+  "KALYANKJIL",
   "NSE",
   "Q2",
-  "Q3",
-  "FY27"
+  "Q3"
  ],
  "slides": [
   {
@@ -38,7 +39,7 @@
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
-   "title": "Gold fell 30%. Kalyan rose 86%.",
+   "title": "Gold fell 30%. Kalyan Jewellers rose 86%.",
    "sub": "",
    "source": "claude:poster-artist cover",
    "chromeInk": "light",
@@ -52,7 +53,7 @@
     "accent": "#5A7BFF"
    },
    "coverTest": {
-    "claim": "Gold fell 30%. Kalyan rose 86%.",
+    "claim": "Gold fell 30%. Kalyan Jewellers rose 86%.",
     "tension": "fell",
     "focal": "a giant brass peacock bowing its neck down to drop one glowing blue gem into a tiny person's raised hand",
     "oneThing": "gold fell about 30% and the jeweller's stock rose 86% anyway",
@@ -97,11 +98,11 @@
    "source": "data:diverging bars, Kalyan +86% vs gold about -30%",
    "copy": [
     "The split",
-    "Kalyan rose as gold fell.",
+    "Kalyan Jewellers rose as gold fell.",
     "+86%",
-    "Kalyan Jewellers, in six months.",
+    "Its share price, in six months.",
     "Gold is down 30% of its value since January.",
-    "Kalyan, six months",
+    "Kalyan Jewellers, six months",
     "Gold, from January peak",
     "-30%"
    ],
@@ -139,12 +140,12 @@
    "copy": [
     "What happened",
     "Buyers came back as gold eased.",
-    "Titan said shoppers returned from 31 October. Kalyan saw strong volumes in Q3's first 40 days.",
-    "Profit of ₹427 crore was up 64% on last year, with a one-time ₹73 crore gain.",
+    "Titan saw shoppers return from 31 October. Kalyan Jewellers saw strong sales in the first 40 days of October–December.",
+    "Its July–September profit of ₹427 crore was 64% above last year's.",
     "Follow Rupee Mechanics",
     "for foresights on the stories that matter."
    ],
-   "cite": "notes.md rows F5 (Q2 profit +64% to ₹427 crore), F6 (₹73 crore one-time gain), F11 (Titan from 31 Oct; Kalyan first 40 days of Q3)",
+   "cite": "notes.md rows F5 (Q2 profit +64% to ₹427 crore), F11 (Titan from 31 Oct; Kalyan first 40 days of Q3)",
    "chromeColors": {
     "wm": "#A9BBB0",
     "brand": "#EEF2EC",
@@ -161,21 +162,21 @@
     "ground": "#DCCFA6",
     "accent": "#13308C"
    },
-   "look": "three-levers-bench",
+   "look": "three-reasons-tray",
    "slot": "explainer",
    "component": "BODY 1b",
-   "source": "data:three numbered levers on a brass rail",
+   "source": "data:three numbered reasons on brass over the velvet tray",
    "copy": [
-    "The mechanism",
-    "Three levers when gold falls.",
-    "Buyers return.",
-    "Titan and Kalyan both saw shoppers return.",
-    "Gold loans shrink.",
-    "Repaid in gold, so a lower price cuts the rupees owed.",
-    "A duty hike paid.",
-    "A duty rise of 6% to 15% gave a one-time ₹73 crore gain."
+    "Why profit jumped",
+    "Three simple reasons.",
+    "Buyers came back.",
+    "Cheaper gold: the same budget buys more.",
+    "Its loans are in gold.",
+    "Borrowed in grams, so cheaper gold means fewer rupees owed.",
+    "A one-time land sale.",
+    "₹73 crore of the profit came from selling land, once."
    ],
-   "cite": "notes.md rows F11 (Titan 31 Oct, Kalyan first 40 days), F9 (gold metal loans), F6 (₹73 crore), F7 (duty 6% to 15%)",
+   "cite": "notes.md rows F11 (buyers returned), F9 (gold metal loans), F6 (₹73 crore one-time gain from a land sale: NiftyTrader + Kotak Neo)",
    "chromeColors": {
     "wm": "#3F4A3A",
     "brand": "#0C1A14",
@@ -192,21 +193,21 @@
     "ground": "#0C1430",
     "accent": "#8FA6FF"
    },
-   "look": "touchstone-streak-stacks",
+   "look": "coin-stack-lamp",
    "slot": "wild",
    "component": "REHOOK 1",
    "wild": true,
-   "source": "data:touchstone slab with gold and charge stacks (index)",
+   "source": "data:coin stacks under a jeweller's lamp (index illustration)",
    "copy": [
     "The twist",
     "Making charges are the risk.",
-    "Making charges are about 7-25% of gold's value. Cheaper gold shrinks them in rupees.",
-    "Gold at peak",
-    "Gold now, -30%",
-    "Making charge shrinks with gold",
-    "Jeweller's gold is worth less"
+    "A jeweller bills for gold plus work: the making charge. It is 7–25% of gold's price, so cheaper gold shrinks it.",
+    "Peak",
+    "Now, −30%",
+    "Making charge",
+    "Gold"
    ],
-   "cite": "notes.md rows F10 (making charges about 7-25%), F1 (gold -30%), F13 (Sep-quarter results came before November's slide); stacks are an index illustration (gold 100/70, charge 25% of gold)",
+   "cite": "notes.md rows F10 (making charges about 7-25%), F1 (gold -30%); stacks are an index illustration (gold 20/14 coins, charge 25% of gold)",
    "chromeColors": {
     "wm": "#A9BBB0",
     "brand": "#EEF2EC",
@@ -223,7 +224,7 @@
     "ground": "#E6DBB8",
     "accent": "#13308C"
    },
-   "look": "peer-diverging-bars",
+   "look": "peer-bars-ring-tray",
    "slot": "proof",
    "component": "BODY 3",
    "source": "data:diverging bars from the 2026 closes",
@@ -237,7 +238,7 @@
     "+15%",
     "Senco Gold",
     "-6%",
-    "Kalyan's share price is also up 32% in a month."
+    "Kalyan Jewellers is also up 32% of its price in the last month."
    ],
    "cite": "notes.md rows F3 (Kalyan +36%, Titan +15%, Senco -6% in 2026), F4 (Kalyan +32% one month)",
    "chromeColors": {
@@ -256,7 +257,7 @@
     "ground": "#0A1A14",
     "accent": "#5A7BFF"
    },
-   "look": "watch-rail-velvet",
+   "look": "watch-rail-lamp",
    "slot": "explainer",
    "component": "CLOSING",
    "source": "data:watch-list rail",
@@ -265,10 +266,11 @@
     "What to watch",
     "Watch three things.",
     "December-quarter results",
-    "Results in Jan-Feb show inventory and margins.",
-    "Kalyan's volumes holding up",
-    "ATM's two more stores",
-    "December quarter",
+    "Out in Jan–Feb: what cheaper gold did to margins.",
+    "Wedding-season sales",
+    "Are shoppers still buying through Nov–Dec?",
+    "ATM opens two more stores.",
+    "ATM is Akshaya Thanga Maligai, its low-price shops.",
     "Save this. Cheaper gold or fatter making charges?"
    ],
    "cite": "notes.md rows F13 (Dec-quarter results Jan-Feb), F11 (demand), F12 (ATM two more stores in Dec and Mar quarters)",
@@ -285,13 +287,13 @@
     "ground": "#E6DBB8",
     "accent": "#13308C"
    },
-   "look": "brass-ring-close",
+   "look": "ring-box-close",
    "slot": "follow",
    "component": "CTA",
    "follow": "price-no-surprise",
    "line": "Up 20% or down 20%, we explain it.",
    "cta": "Follow Rupee Mechanics so every big move makes sense.",
-   "source": "claude:brass-ring close",
+   "source": "claude:open velvet ring box on the brass bench",
    "copy": [
     "Up 20% or down 20%, we explain it.",
     "Follow Rupee Mechanics so every big move makes sense."
@@ -308,7 +310,7 @@
    }
   }
  ],
- "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers did not: up 86% in six months.\n\nThree levers: buyers return as gold eases, gold loans are repaid in gold so they shrink in rupees, and May's duty rise (6% to 15%) left a one-time ₹73 crore gain in Q2 profit (up 64% to ₹427 crore).\n\nThe twist: gold falling is not the risk. Making charges, about 7-25% of gold's value, shrink in rupees as gold gets cheaper, and the December quarter shows what it did to inventory and margins.\n\nIn 2026 so far: Kalyan +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
+ "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers (NSE: KALYANKJIL) did not: up 86% in six months.\n\nThree simple reasons: cheaper gold brought buyers back (the same budget buys more); its bank loans are in grams of gold, so cheaper gold means fewer rupees to repay; and ₹73 crore of its July–September profit (up 64% to ₹427 crore) came from a one-time land sale, not from selling jewellery.\n\nThe twist: a jeweller bills for gold plus work, the making charge, about 7-25% of gold's price. Cheaper gold shrinks that charge in rupees. The December-quarter results (Jan–Feb) show what it did to margins.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
  "lens": "stock",
  "postDate": "2026-11-29",
  "practical": {

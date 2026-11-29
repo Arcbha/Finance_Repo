@@ -19,7 +19,7 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 | F3 | Kalyan is up 36% in 2026 so far; Titan +15%, Senco Gold −6%. | Mint | Yahoo Finance .NS closes (Kalyan +35.9%, Titan +15.4%, Senco −5.8%) |
 | F4 | Kalyan is up 32% in one month (27 Oct to 27 Nov). | Mint (32%) | Yahoo (+31.9%) |
 | F5 | Q2 FY27 (Jul–Sep): Kalyan's consolidated profit rose 64% to ₹427 crore; revenue rose 31% to ₹10,322 crore. | Mint | Free Press Journal https://www.freepressjournal.in/business/kalyan-jewellers-q2-profit-surges-64-to-427-crore-revenue-climbs-31-to-10323-crore ; niftytrader.in |
-| F6 | ₹73 crore of that Q2 profit was a one-time (exceptional) gain, linked to a customs-duty change. | niftytrader.in https://www.niftytrader.in/markets/kalyan-jewellers-q2-fy27-land-gain/ | sahi.com (via search) ; the duty rise 6% to 15% in May 2026 is in Mint |
+| F6 | ₹73 crore (₹73.46 crore) of that Q2 profit was a one-time (exceptional) gain from selling investment-property land, not a duty gain (corrected 29 Nov after the editor's review; the v1 'duty hike' lever was wrong). | niftytrader.in https://www.niftytrader.in/markets/kalyan-jewellers-q2-fy27-land-gain/ | Kotak Neo https://www.kotakneo.com/news/stocks/kalyan-jewellers-q2-profit-rises-64-percent-to-427-crore/ |
 | F7 | India raised the gold import duty from 6% to 15% in May 2026. | Mint | consistent with F6's duty gain (Kalyan results coverage) |
 | F8 | Gold fell on higher bond yields, a stronger dollar and rate-hike expectations. | Mint | ET/Bloomberg ("expectations of a more hawkish US Federal Reserve") |
 | F9 | Large jewellers borrow part of their gold from banks as gold metal loans; the loans are denominated in gold, so a falling gold price shrinks what they owe (rupees). | Mint (mechanism) | Kalyan Q2 coverage: gross debt is all gold metal loans, ₹1,199 crore at 30 Sep (multibagg.ai, compoundingai.in) |
@@ -42,10 +42,10 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 - TBZ +244% (GRT takeover) is a different story.
 
 ## Structure
-HOOK: Gold fell 30%. Kalyan rose 86%.
+HOOK: Gold fell 30%. Kalyan Jewellers rose 86%.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
-BODY 1 — insight: buyers came back as gold eased, and three levers help a jeweller when gold falls: returning buyers, gold loans that shrink in rupees, and a one-time duty gain. (slides 3-4)
+BODY 1 — insight: buyers came back as gold eased; profit jumped for three simple reasons: returning buyers, gold loans repaid in grams (fewer rupees when gold is cheap), and a one-time ₹73 crore land sale. (slides 3-4)
 REHOOK 1: Making charges are the risk.
 BODY 2 — insight: making charges are about 7 to 25% of gold value, so they shrink in rupees as gold falls, and the September quarter came before November's slide. (slide 5)
 REHOOK 2: Same gold, different results.

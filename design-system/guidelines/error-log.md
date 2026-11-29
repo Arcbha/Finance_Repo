@@ -883,3 +883,13 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Cause: in a headless `claude -p` run the session ends when the model stops; a background subagent never reports back.
 - Rule: engine/prompts/build-now.md — every agent runs in the foreground (`run_in_background: false`), and a run is done only at
   audit PASS + desk-editor PASS or spent loop limits.
+
+## E-066 · 2026-11-29 · A wrong cause on screen, a short company name, a blind measure · evening-2026-11-29
+- Symptom: slide 4 said a duty hike gave Kalyan Jewellers a one-time ₹73 crore gain; it was a land sale (NiftyTrader, Kotak Neo).
+  The company was "Kalyan" on most slides; levers 2–3 were unclear to the editor. The audit FAILED 4 gates: the cover's type
+  read 16 px (poster.py measured the wrapper div, not the spans that hold the words), "Follow visible" read "Rupes" off busy
+  art, and the run ended before fixes (E-065).
+- Rules: SCRIPT-RULEBOOK §12 (explain like to a small child; full listed names; ticker small on the cover); storyteller step 4b;
+  desk-editor final checks a one-time item's WHAT against two sources. engine/poster.py measures the largest text-bearing
+  descendant's size; carousel.py "Follow visible" also reads the bottom half and the bottom third at 2×.
+

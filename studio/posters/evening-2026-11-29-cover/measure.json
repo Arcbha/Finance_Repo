@@ -3,11 +3,11 @@
   {
    "role": "headline",
    "text": "Gold fell 30%.",
-   "px": 123.769,
+   "px": 123,
    "l": 72,
-   "r": 527,
-   "t": 150.609375,
-   "b": 444.140625,
+   "r": 523.296875,
+   "t": 146.5,
+   "b": 438.5,
    "cite": "F1: gold ~30% off its Jan 2026 peak (Mint MCX + ET/Bloomberg 28 Nov) · F2: KALYANKJIL.NS 354.75 (27 May) → 659.5 (27 Nov) = +85.9% (Yahoo) + Mint 86%",
    "bleed": false,
    "hero": true,
@@ -18,17 +18,33 @@
   },
   {
    "role": "headline",
-   "text": "Kalyan rose 86%.",
-   "px": 123.769,
+   "text": "Kalyan Jewellers rose 86%.",
+   "px": 123,
    "l": 72,
-   "r": 1014,
-   "t": 1127.609375,
-   "b": 1251.375,
+   "r": 778.46875,
+   "t": 1024.5,
+   "b": 1253.265625,
    "cite": "F2: KALYANKJIL.NS +85.9% in six months, Yahoo closes 354.75 → 659.5 + Mint (86%)",
    "bleed": false,
    "hero": false,
    "fams": [
     "DM Serif Display"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "kicker",
+   "text": "NSE: KALYANKJIL",
+   "px": 28,
+   "l": 72,
+   "r": 317.3125,
+   "t": 474.5,
+   "b": 502.5,
+   "cite": "NSE symbol of Kalyan Jewellers India Ltd (KALYANKJIL; Yahoo KALYANKJIL.NS)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Inter"
    ],
    "squeeze": 0
   }
