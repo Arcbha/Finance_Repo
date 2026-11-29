@@ -1,0 +1,147 @@
+{
+ "title": "SEBI hid the pre-IPO price. Why build a market?",
+ "story": "evening-2026-11-29-2",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-29-2",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DfbUZW6Cw1U",
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-s3/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "The taped-over price tag in the back room, an Exchange door being built behind it",
+   "chosen": true,
+   "lead": "backroom-smoke",
+   "ground": "the kerb dealer's back room: graphite plaster and smoke, true black floor, one hot tag, the regulated room only as a cool seam of light at a half-built door",
+   "display": "Schibsted Grotesk 800 (a newsroom grotesque: an investigation headline)",
+   "focal": "one orange paper price tag hanging from a nail, its number taped over with grey tape",
+   "newMove": "gaffer-tape-over-the-figure",
+   "why": "the tag is GMP (the unofficial pre-IPO price); the tape is SEBI's 23 Nov advisory to stop publishing it; the half-lettered Exchange door with light at its seam is the 28 Nov plan to bring that trade inside a regulated exchange. Puzzle and both facts in one room."
+  },
+  {
+   "id": "B",
+   "name": "The chalk price wiped off a kerb blackboard while a ticker board is bolted up",
+   "chosen": false,
+   "lead": "backroom-smoke",
+   "ground": "street-corner dusk, a chalk board",
+   "display": "Instrument Serif",
+   "focal": "a duster wiping a chalked price off a blackboard",
+   "newMove": "duster-wipes-the-chalk-price",
+   "why": "clear for the advisory, but the ticker board half splits the frame into two focal points and a blackboard reads as a classroom, not a market."
+  },
+  {
+   "id": "C",
+   "name": "Two hands swap a share certificate under the table, a lit doorway's beam on them",
+   "chosen": false,
+   "lead": "backroom-smoke",
+   "ground": "under-the-table dark",
+   "display": "Familjen Grotesk",
+   "focal": "two code-drawn hands passing a folded share certificate",
+   "newMove": "under-the-table-handshake",
+   "why": "says grey market well, but not SEBI's silence on the number; hands were the trump-tariff cover's lead and slide 4 plans a handshake chain already."
+  }
+ ],
+ "moves": [
+  "gaffer-tape-over-the-figure",
+  "half-lettered-door-under-construction",
+  "light-seam-wedge-across-the-floor",
+  "tag-on-a-nail-string",
+  "back-room-smoke-drift",
+  "perspective-floorboards",
+  "claim-in-two-weights",
+  "dust-in-the-beam"
+ ],
+ "newMove": "gaffer-tape-over-the-figure",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Schibsted Grotesk 800 / 800 italic",
+  "body": "Schibsted Grotesk 700 (object print on the tag and the door)"
+ },
+ "layers": [
+  {
+   "recipe": "backroom-smoke",
+   "out": "ground.png",
+   "smoke_out": "smoke.png",
+   "grain_out": "grain.png",
+   "seed": 291129,
+   "floor_y": 1190,
+   "vp": [
+    690,
+    700
+   ],
+   "pad": 60,
+   "smoke_alpha": 0.34,
+   "grain_alpha": 46,
+   "pal": {
+    "wall_top": "#10151B",
+    "wall_bot": "#18202A",
+    "wash": "#222B36",
+    "floor_near": "#222B36",
+    "floor_far": "#12171D",
+    "seam": "#05070A",
+    "smoke": "#3B444C"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "SEBI advisory, 23 Nov 2026: GMP figures are unofficial, unverified and unregulated; publication may be discontinued (the tape on the tag)",
+   "cite": "F3 in studio/carousels/evening-2026-11-29-2/notes.md: SEBI PR No. 75/2026 (primary PDF) + Corplawupdates / Marketcalls"
+  },
+  {
+   "text": "SEBI chairman, 28 Nov 2026: SEBI is considering a trading exchange for pre-IPO shares (the Exchange door being built)",
+   "cite": "F1: Investing.com India + Marketcalls (+ Bloomberg headline)"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "SEBI hid the pre-IPO price. Why build a market?",
+  "tension": "hid",
+  "focal": "one orange price tag on a nail, its number covered with grey tape",
+  "oneThing": "SEBI asked the market to stop quoting the pre-IPO price, then said it plans an exchange for those shares",
+  "gap": "If SEBI wants the grey price gone, why give pre-IPO shares a market of their own?",
+  "typePx": 124,
+  "contrast": 15.9,
+  "score": 5,
+  "style": "case-file noir: a back room in graphite smoke, one evidence-orange tag, a cool seam of light at a half-built door, newsroom grotesque",
+  "route": "own",
+  "build": "code",
+  "face": "none",
+  "routeWhy": "no photo yet and no editor picture: the storyteller's idea (taped tag + an Exchange door being built) drawn in code for this story",
+  "story": {
+   "news": "SEBI asked the market on 23 Nov to stop publishing grey market premium figures, then its chairman said on 28 Nov it plans a regulated exchange for pre-IPO shares",
+   "shows": "an orange price tag labelled Pre-IPO price hangs from a nail in a smoky back room, its number taped over; behind it a door lettered Exchange is half painted, a ladder against it, cool light leaking from its edge across the floor toward the tag",
+   "mode": "mix",
+   "why": "the tag is the story's own object (the pre-IPO price, GMP); the tape is the advisory; the half-built lit door is the planned exchange: the question (why build a market for a price you hid?) is in the room"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DfbUZW6Cw1U",
+    "took": "a price struck out on a receipt card by an overprint, so the hidden number becomes the hook",
+    "ours": "the strike becomes two strips of grey tape over a code-drawn price tag; nothing of the reel's cards, type or colours"
+   },
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: film-noir poster, one light source, one object",
+    "ours": "our own back room, door and tag, drawn for this story"
+   },
+   {
+    "ref": "studio/posters/evening-2026-11-29-s3/poster.jpg",
+    "took": "exemplar of the house craft: an SVG world over a numpy ground, a cover object back on slide 3",
+    "ours": "the craft only; a different world, palette and object"
+   }
+  ]
+ },
+ "chosen": "A",
+ "creditIn": "caption"
+}

@@ -55,7 +55,7 @@ Word notes for the builder: on slide 7 the body uses "BSE" (a listed company by 
 - Jargon first-use: unlisted (2), GMP + grey market premium (3), grey market + settlement guarantee (4), consultation paper (5), lock-in (4, "locked in for six months" if the rupee line carries it). Added to studio/glossary.json.
 
 ## Photo
-- Tuhin Kanta Pandey, Wikimedia Commons, 1080×1080: https://commons.wikimedia.org/wiki/File:Tuhin_Kanta_Pandey.jpg (file https://upload.wikimedia.org/wikipedia/commons/5/52/Tuhin_Kanta_Pandey.jpg) → slide 5.
+- Tuhin Kanta Pandey, Wikimedia Commons, 1080×1080: https://commons.wikimedia.org/wiki/File:Tuhin_Kanta_Pandey.jpg (file https://upload.wikimedia.org/wikipedia/commons/5/52/Tuhin_Kanta_Pandey.jpg) → slide 5. Downloaded 2026-11-29 → assets/tuhin-kanta-pandey.jpg (no watermark).
 - Backup: SEBI Bhavan, Mumbai, Commons 2048×1536: https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg (file https://upload.wikimedia.org/wikipedia/commons/c/cc/SEBI_Bhavan.jpg).
 - NOT downloaded: upload.wikimedia.org returned HTTP 429 (too many requests) on 2026-11-29 04:19 UTC; the retry was blocked by the session's permission check. Download later into assets/ as `tuhin-kanta-pandey.jpg` / `sebi-bhavan.jpg`.
 

@@ -1,0 +1,142 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Excha",
+   "px": 40,
+   "l": 650,
+   "r": 771.53125,
+   "t": 693,
+   "b": 742,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "nge",
+   "px": 40,
+   "l": 772.5,
+   "r": 845.0625,
+   "t": 693,
+   "b": 742,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Pre-IPO price",
+   "px": 34,
+   "l": 306.4158935546875,
+   "r": 571.9711303710938,
+   "t": 809.5455322265625,
+   "b": 883.6826782226562,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 150,
+   "l": 303.1309814453125,
+   "r": 417.2122802734375,
+   "t": 913.841796875,
+   "b": 1129.424072265625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "SEBI hid the pre-IPO price.",
+   "px": 124,
+   "l": 72,
+   "r": 958.515625,
+   "t": 124.5,
+   "b": 372.5,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Why build a market?",
+   "px": 104,
+   "l": 72,
+   "r": 580.078125,
+   "t": 398.5,
+   "b": 606.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Schibsted Grotesk"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "smoke.png",
+   "nat": [
+    2400,
+    2940
+   ],
+   "shown": [
+    1200,
+    1470
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}
