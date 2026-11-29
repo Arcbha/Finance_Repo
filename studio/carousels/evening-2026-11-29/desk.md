@@ -37,3 +37,7 @@ Fixes:
 2. S5: the art is not to scale and says nothing by itself: both gold bars are the same size and both fee circles are the same size. Draw the 27 Nov gold bar at 0.79 of the 27 May bar and the fee circle at 0.79 by area/diameter ratio matching 12,500/15,800, so the shrink is visible (artFact).
 3. S3: heading "borrows gold, not rupees" is absolute; F9's debt figure is aggregator-only (Mint ₹3,701 crore conflicts). Soften to "Kalyan Jewellers borrows gold and repays in gold." (the carousel.json heading already says this; make the render match).
 Cold read: slide 5 (fix 2).
+
+## Final (v4, loop 2)
+Verdict: PASS. All three v4 fixes landed and re-read on the renders. Cover frame: headline "A gold jeweller's shares beat gold itself.", sub "(about -20%)" with the figures once, "27 May -> 27 Nov 2026", ticker NSE: KALYANKJIL. Caption matches the slides and carries the contract note. S5: Nov bar and fee coin are about 0.79 of May's (bar about 348/440 px, coin about 175/220 px). S3 heading reads "Kalyan Jewellers borrows gold and repays in gold." Cover budget fail is the editor's call.
+Cold read: PASS
