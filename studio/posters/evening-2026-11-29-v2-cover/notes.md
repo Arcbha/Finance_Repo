@@ -8,7 +8,7 @@ Look id `two-lakh-bundles-cover`. The reader's ₹1 lakh twice: gold shrinks (ma
 | On the poster | Source 1 | Source 2 |
 |---|---|---|
 | ₹1 lakh in Kalyan Jewellers → ₹1.86 lakh, +86% (27 May → 27 Nov 2026; 354.8 → 659.5) | Mint (86%) — F2 | Yahoo Finance KALYANKJIL.NS closes (+85.9%) — F2, F18 |
-| ₹1 lakh in gold → under ₹80,000, −20% (MCX ₹1,57,859 → ₹1,25,350 / ₹1,26,000) | Business Today 28 May + Goodreturns 27 May — F14 | Mint + The Open Press 28 Nov — F15; computed F16, F18 |
+| ₹1 lakh in gold → about ₹80,000, about −20% (MCX ₹1,57,859 → ₹1,25,350 / ₹1,26,000) | Business Today 28 May + Goodreturns 27 May — F14 | Mint + The Open Press 28 Nov — F15; computed F16, F18 |
 | Heights drawn to scale: gold pile 0.79 of its dashed ghost, note tower 1.86 of its ghost | F18 | F18 |
 
 No photo used (face and figure drawn in code). No logo.
@@ -40,3 +40,4 @@ A (chosen) the jeweller weighs the reader's two ₹1 lakh in open palms · B two
 ## Carousel audit fixes (coordinator)
 - Ticker tag 24 → 28 px (type ladder).
 - Depth: flat 66 % → 46 % (loop 43 %): velvet recipe gained fold_gain / diag / vignette and a four-stop tone map (fold valleys to the #050505 black point, crests to #183526), sheen alpha 64; counter front is now a #183526 → #0A1A14 → #050505 gradient with a double brass inlay line instead of the empty outlined box.
+- Desk editor: gold plaque now "about ₹80,000 · about −20%" ("about ₹80,000" at 34 px, "· about −20%" at the 28 px tag size on the same line); gold plaque 372 → 466 px wide, Kalyan Jewellers plaque 452 → 448 px (22 px gap between them). Flat 46 % (loop 43 %).

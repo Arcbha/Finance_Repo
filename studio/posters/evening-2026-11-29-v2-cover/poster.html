@@ -16,9 +16,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A1A14}
 .plaque{position:absolute;top:1172px;height:84px;padding:10px 18px 0;border:1.5px solid #6E5C2C;border-radius:6px;background:rgba(10,26,20,0.62);font-family:'Satoshi',Arial,sans-serif}
 .plaque .k{display:block;font-weight:500;font-size:21px;color:#A9BBB0;white-space:nowrap;line-height:1.1}
 .plaque .v{display:block;font-weight:700;white-space:nowrap;line-height:1.05;margin-top:4px}
-#pl{left:72px;width:372px}
+#pl{left:72px;width:466px}
+#pl .v .t{font-size:28px}
 #pl .v{font-size:34px;color:#B59D5C;margin-top:9px}
-#pr{right:72px;width:452px}
+#pr{right:72px;width:448px}
 #pr .v{font-size:48px;color:#8FA6FF}
 #date{position:absolute;top:1127px;left:0;width:1080px;text-align:center;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:18px;color:#3A3018;letter-spacing:0.03em}
 </style></head>
@@ -179,7 +180,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A1A14}
 <div id="claim" data-t="headline" data-cite="F2, F14–F18 (₹1 lakh maths, notes.md)"><span class="big">Same ₹1 lakh:</span><span class="rest">gold shrank,</span><span class="rest">Kalyan Jewellers</span><span class="rest">nearly doubled.</span></div>
 <div id="tag" data-t="copy">NSE: KALYANKJIL</div>
 <div id="date" data-t="object" data-cite="F2, F14, F15">27 May → 27 Nov 2026</div>
-<div class="plaque" id="pl" data-t="object" data-cite="F14, F15, F16, F18: MCX gold 27 May → 27 Nov (Business Today, Goodreturns; Mint, The Open Press)"><span class="k">₹1 lakh in gold</span><span class="v">under ₹80,000 · −20%</span></div>
+<div class="plaque" id="pl" data-t="object" data-cite="F14, F15, F16, F18: MCX gold 27 May → 27 Nov (Business Today, Goodreturns; Mint, The Open Press)"><span class="k">₹1 lakh in gold</span><span class="v">about ₹80,000<span class="t"> · about −20%</span></span></div>
 <div class="plaque" id="pr" data-t="object" data-hero data-cite="F2, F18: Mint (+86%) and Yahoo KALYANKJIL.NS 354.8 → 659.5"><span class="k">₹1 lakh in Kalyan Jewellers shares</span><span class="v">₹1.86 lakh · +86%</span></div>
 </div>
 <script>
@@ -188,7 +189,7 @@ const rnd = (() => { let s = 20261130; return () => (s = (s * 1664525 + 10139042
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
 const BASE = 965, H0 = 180, DX = 16, DY = -14;
 
-// gold: 6 biscuits = 0.79 of the start height (₹1 lakh → under ₹80,000)
+// gold: 6 biscuits = 0.79 of the start height (₹1 lakh → about ₹80,000)
 (() => {
   const g = document.getElementById('stackL');
   const w = 150, n = 6, t = H0 * 0.79 / n, cx = 205;
