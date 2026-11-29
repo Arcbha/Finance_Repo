@@ -335,6 +335,24 @@ def audit(slug, d, spec, m, png):
                    if not (isinstance(r, dict) and r.get("ref") and r.get("took") and r.get("ours"))]
             check("Cover story", not sp, f"{st.get('mode')} · shows: {st.get('shows', '')}" if not sp else "missing: " + ", ".join(sp),
                   "studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only")
+            # both routes, alternating (editor 2026-11-29: "the peacock was good … abstract from the news but unique creativity — we should
+            # do such designs as well along with such direct creativity as well of salesman in the image"): abstract = metaphor,
+            # direct = literal | mix; never three carousel covers in a row on one side
+            side = lambda m: "abstract" if m == "metaphor" else "direct" if m in ("literal", "mix") else None
+            prev = []
+            for k_, v_ in sorted(registry().items(), key=lambda kv: kv[1].get("date", "")):
+                pj_ = POSTERS / k_ / "poster.json"
+                if k_ == slug or v_.get("for") != "carousel-cover" or not pj_.exists():
+                    continue
+                m_ = ((json.loads(pj_.read_text()).get("coverTest") or {}).get("story") or {}).get("mode")
+                if side(m_):
+                    prev.append((k_, side(m_)))
+            last2, me = prev[-2:], side(st.get("mode"))
+            same = me and len(last2) == 2 and all(s_ == me for _, s_ in last2)
+            check("Cover route", not same, (f"{me} — and so were " + ", ".join(k_ for k_, _ in last2) + f": make this one {'direct' if me == 'abstract' else 'abstract'}")
+                  if same else f"{me} · last: " + (", ".join(f"{k_} {s_}" for k_, s_ in last2) or "none"),
+                  "COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own "
+                  "character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side")
 
     reg = {k: v for k, v in registry().items() if k != slug}
     if spec["mode"] == "learn":
@@ -470,6 +488,7 @@ def cmd_check(slug):
         if st.get("mode"): routes.append(f"{k} {st['mode']}")
     if routes:
         print("cover routes (vary them): " + " · ".join(routes[-4:]))
+        print("  abstract = metaphor (the bowing brass peacock) · direct = literal/mix (the jeweller holding both stacks): never three in a row on one side (COVER-PLAYBOOK §8b)")
     rated = [(k, v) for k, v in reg.items() if v.get("rating")]
     for k, v in sorted(rated, key=lambda kv: -kv[1]["rating"])[:3]:
         print(f"best rated: {k} {v['rating']}/5 · {v.get('notes') or ''}")

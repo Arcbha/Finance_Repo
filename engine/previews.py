@@ -52,14 +52,18 @@ def prune_index(idx):
     dropped = []
     for key in ("reels", "carousels"):
         lst = sorted(idx.get(key, []), key=lambda e: e.get("rendered", ""), reverse=True)
+        import re as _re
+        part = lambda s: _re.match(r"(.+?)(?:-v\d+)?-(?:cover|s\d+)$", s)   # a carousel's cover / slide poster (<slug>[-v2]-cover, <slug>[-v2]-s3)
         slugs = {e["slug"] for e in lst}
+        fams = {family(e["slug"]) for e in lst if not part(e["slug"])}
         keep, seen = [], set()
         for e in lst:
             fam = family(e["slug"])
-            import re as _re
-            m = _re.match(r"(.+)-(?:cover|s\d+)$", e["slug"])
-            cover_of = m.group(1) if m else None          # a carousel's cover / slide poster (<slug>-cover, <slug>-s3)
-            if fam in seen or (key == "carousels" and cover_of in slugs):
+            m = part(e["slug"])
+            if key == "carousels" and m and (m.group(1) in slugs or family(m.group(1)) in fams):
+                dropped.append(e)                         # its carousel shows it; a re-rendered cover never pushes the carousel out (2026-11-29)
+                continue
+            if fam in seen:
                 dropped.append(e)
                 continue
             seen.add(fam)
