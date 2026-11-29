@@ -601,56 +601,6 @@
    "accent": "#FF6A1F"
   }
  ],
- "evening-2026-11-29": [
-  {
-   "slide": 1,
-   "look": "two-lakh-bundles-cover",
-   "ground": "#0A1A14",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 2,
-   "look": "two-bundles-tray",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 3,
-   "look": "borrowed-gold-scale",
-   "ground": "#12291F",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 4,
-   "look": "results-sheet-stamp",
-   "ground": "#DCCFA6",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 5,
-   "look": "fee-coin-shrinks",
-   "ground": "#0C1430",
-   "accent": "#8FA6FF"
-  },
-  {
-   "slide": 6,
-   "look": "peers-from-one-baseline",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 7,
-   "look": "chairman-in-showroom",
-   "ground": "#0A1A14",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 8,
-   "look": "brass-ring-close",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  }
- ],
  "midday-2026-11-29": [
   {
    "slide": 1,
@@ -749,6 +699,56 @@
    "look": "blank-tag-bombay-house-lines",
    "ground": "#F0E3BF",
    "accent": "#FF66C4"
+  }
+ ],
+ "evening-2026-11-29": [
+  {
+   "slide": 1,
+   "look": "three-quills-one-knot-diamond-eye",
+   "ground": "#F4FAF7",
+   "accent": "#1FC7B0"
+  },
+  {
+   "slide": 2,
+   "look": "two-bundles-tray",
+   "ground": "#9DD1BE",
+   "accent": "#F2A81D"
+  },
+  {
+   "slide": 3,
+   "look": "diamond-eyed-quill-writes-the-gold-loan",
+   "ground": "#FCF6EA",
+   "accent": "#1FC7B0"
+  },
+  {
+   "slide": 4,
+   "look": "results-sheet-stamp",
+   "ground": "#F4D79B",
+   "accent": "#00503F"
+  },
+  {
+   "slide": 5,
+   "look": "fee-coin-shrinks",
+   "ground": "#0A3D3A",
+   "accent": "#7EE0CF"
+  },
+  {
+   "slide": 6,
+   "look": "peers-from-one-baseline",
+   "ground": "#E2F2E7",
+   "accent": "#13917F"
+  },
+  {
+   "slide": 7,
+   "look": "chairman-in-showroom",
+   "ground": "#132A26",
+   "accent": "#7EE0CF"
+  },
+  {
+   "slide": 8,
+   "look": "brass-ring-close",
+   "ground": "#F2F7EF",
+   "accent": "#B33A26"
   }
  ]
 }

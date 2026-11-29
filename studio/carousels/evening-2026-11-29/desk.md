@@ -41,3 +41,9 @@ Cold read: slide 5 (fix 2).
 ## Final (v4, loop 2)
 Verdict: PASS. All three v4 fixes landed and re-read on the renders. Cover frame: headline "A gold jeweller's shares beat gold itself.", sub "(about -20%)" with the figures once, "27 May -> 27 Nov 2026", ticker NSE: KALYANKJIL. Caption matches the slides and carries the contract note. S5: Nov bar and fee coin are about 0.79 of May's (bar about 348/440 px, coin about 175/220 px). S3 heading reads "Kalyan Jewellers borrows gold and repays in gold." Cover budget fail is the editor's call.
 Cold read: PASS
+
+### Final (v4) — the editor's cover-budget decision applied (Claude Code, 2026-11-29)
+Editor chose "Shorten the cover" (keep the 12-word gate). Cover now: "A gold jeweller’s shares beat gold itself." + NSE: KALYANKJIL; the
+numbers moved from the sub-heading onto the feathers as object labels ("Gold, 27 Nov · about ₹80,000 (about −20%)", "Kalyan Jewellers,
+27 Nov · ₹1.86 lakh (+86%)", the dotted feather "₹1 lakh, 27 May 2026", the knot "₹1 lakh each"); same figures as the desk-passed sub,
+slide 2 spells them out in full. Engine audit PASS (all gates). Cold read: PASS (unchanged figures; the cover reads alone).

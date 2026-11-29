@@ -37,6 +37,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - The sub-heading (body size) spells out the numbers behind it in full words: "₹1 lakh in Kalyan Jewellers shares became ₹1.86
   lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." Dates small.
 - Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
+- Keep the cover ≤ 12 words (§6 budget, editor 2026-11-29: "Shorten the cover"): when the numbers would overflow, set them on the picture's own objects (labels on the feathers, the bars, the tag) and spell them out again on slide 2 — never a long sub-heading block.
 
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".

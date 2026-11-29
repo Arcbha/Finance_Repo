@@ -19,14 +19,18 @@
   {
    "stage": "render",
    "at": "2026-11-29T16:13:45Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T16:26:51Z",
+   "note": "v4: audit PASS, desk PASS + cold read PASS, cover shortened (editor)"
   }
  ],
  "command": "Kalyan v4: fresh palette, feather world, plain cover sentence (editor 2026-11-29: 'render the whole post and close this')",
  "pipeline": "carousel",
- "status": "blocked",
- "stage": "render",
- "next": "desk loop 2 → editor: cover-budget gate decision → merge",
- "updated": "2026-11-29T16:13:51Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T16:27:01Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
  "agent": "desk-editor",

@@ -1,12 +1,12 @@
-FAIL — 1 gate(s)
-carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 16:13 UTC
+PASS
+carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 16:26 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 7 words · want ≤ 9
 ✓ Cover plain words · no short forms, nothing vague · want the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b)
-✓ Words per slide · words/limit per slide 1:38/38 2:31/50 3:40/50 4:31/50 5:29/38 6:29/50 7:31/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:9/38 2:31/50 3:40/50 4:31/50 5:29/38 6:29/50 7:31/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -23,7 +23,7 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 16:13 UTC
 ✓ Palette rotation · 8 palettes, new vs 45 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · General Sans is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 2.4/46% · 2: 2.5/20% · 3: 2.2/52% · 4: 2.5/21% · 5: 3.8/19% · 6: 2.3/51% · 7: 3.6/15% · 8: 3.0/38% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 2.3/51% · 2: 2.5/20% · 3: 2.2/52% · 4: 2.5/21% · 5: 3.8/19% · 6: 2.3/51% · 7: 3.6/15% · 8: 3.0/38% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · Kalyan Jewellers, Senco Gold in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Cover ticker · NSE: KALYANKJIL at 26px · want a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. 'NSE: KALYANKJIL' (editor 2026-11-29, COVER-PLAYBOOK §1)
@@ -45,9 +45,9 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 16:13 UTC
 ✓ Poster cover · evening-2026-11-29-v4-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · flat editorial illustration drawn in code on pearl daylight: three quills to scale, a brilliant-cut feather eye, one plain General Sans sentence + a spelled-out sub-heading · focal: a tall turquoise peacock feather whose eye is a cut diamond, beside a short grey drooping feather · tension: beat · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · metaphor · shows: three peacock quills tied at one marigold knot with a tag '₹1 lakh each': a dotted ghost quill at ₹1 lakh, gold's pewter quill shorter (0.79) and drooping with a matte coin for an eye, Kalyan Jewellers' turquoise quill nearly twice as long (1.86) whose eye is a cut brilliant throwing white fire · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
-✗ Cover budget · 38 words on the cover (≤ 12: lead-in · headline · action) · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
+✓ Cover budget · 9 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-✓ Whitespace · lines/text-height per slide 1:6l/49% 2:4l/30% 3:5l/41% 4:5l/42% 5:4l/30% 6:4l/30% 7:6l/37% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Whitespace · lines/text-height per slide 1:0l/26% 2:4l/30% 3:5l/41% 4:5l/42% 5:4l/30% 6:4l/30% 7:6l/37% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)

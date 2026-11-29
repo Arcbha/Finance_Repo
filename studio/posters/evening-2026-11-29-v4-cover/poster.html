@@ -21,7 +21,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .lab .v{display:block;font-weight:700;line-height:1.08;margin-top:4px}
 #labG .v{font-size:32px;color:#66685A}
 #labK .v{font-size:36px;color:#006B5A}
-#labG,#labK,#gl{display:none}  /* the sub-heading carries the two results once (one number, one place); the knot tag keeps the ₹1 lakh scale */
+#sub{display:none}  /* editor 2026-11-29 chose: shorten the cover (≤ 12 words) — the numbers sit on the feathers (object labels), the dates on the knot tag */
 #knotTag{position:absolute;font-family:'General Sans',Arial,sans-serif;transform-origin:0 0}
 #knotTag .a{display:block;font-weight:700;font-size:23px;color:#0C3530;line-height:1.1}
 #knotTag .b{display:block;font-weight:500;font-size:19px;color:#3E5F5A;line-height:1.2;margin-top:3px}
@@ -64,7 +64,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 <g id="knot"></g>
 <g id="glints"></g>
 <!-- ghost mark: the ₹1 lakh both feathers were on 27 May -->
-<text id="gl" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="21" fill="#3E5F5A" text-anchor="middle" data-t="object" data-cite="notes.md F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
+<text id="gl" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="21" fill="#3E5F5A" text-anchor="middle" data-t="object" data-cite="notes.md F18: the same ₹1 lakh on 27 May">₹1 lakh, 27 May 2026</text>
 <text id="coinR" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="40" fill="#66685A" text-anchor="middle" dominant-baseline="central" data-t="object">₹</text>
 </svg>
 <img class="layer" src="build/grain.png" alt="">
@@ -73,8 +73,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 <div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (about −20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
 <div id="tag" data-t="copy">NSE: KALYANKJIL</div>
 
-<div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">gold</span><span class="v">about ₹80,000</span><span class="v">−20%</span></div>
-<div class="lab" id="labK" data-t="object" data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers</span><span class="v">₹1.86 lakh</span><span class="v">+86%</span></div>
+<div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">Gold, 27 Nov</span><span class="v">about ₹80,000</span><span class="v">(about −20%)</span></div>
+<div class="lab" id="labK" data-t="object" data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers, 27 Nov</span><span class="v">₹1.86 lakh</span><span class="v">(+86%)</span></div>
 <div id="knotTag" data-t="object" data-cite="notes.md F2, F14–F15: closes and MCX prices on these dates"><span class="a">₹1 lakh each</span></div>
 
 <script>
@@ -242,7 +242,7 @@ window.posterReady = async () => {
   await PK.fonts();
   const c = document.getElementById('claim').getBoundingClientRect();
   const sb = document.getElementById('sub'); sb.style.top = (c.bottom + 32) + 'px';
-  document.getElementById('tag').style.top = (sb.getBoundingClientRect().bottom + 32) + 'px';
+  document.getElementById('tag').style.top = (c.bottom + 32) + 'px';
   // gold label sits above its drooping coin eye, left column
   const lg = document.getElementById('labG');
   lg.style.left = '72px'; lg.style.top = (gold.ey - 0.1 * L0 * SCALE.gold * 2.4 - 128) + 'px';
