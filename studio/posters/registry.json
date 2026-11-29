@@ -1306,6 +1306,7 @@
   "published": null,
   "notes": null
  },
+<<<<<<< HEAD
  "evening-2026-11-29-v4-cover": {
   "date": "2026-11-29",
   "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
@@ -1370,6 +1371,75 @@
    "studio/posters/evening-2026-11-29-v4-cover/poster.jpg"
   ],
   "file": "studio/posters/evening-2026-11-29-v4-s3/poster.png",
+=======
+ "midday-2026-11-29-v2-cover": {
+  "date": "2026-11-29",
+  "title": "Tata Sons may get a price tag",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-29-v2",
+  "story": "midday-2026-11-29-v2",
+  "recipe": "baize_night",
+  "recipes": [
+   "baize_night"
+  ],
+  "moves": [
+   "three-gazes-converge-on-the-focal",
+   "code-drawn-board-caricature-trio",
+   "code-drawn-bombay-house-facade",
+   "price-tag-tied-to-the-hq-mast",
+   "desk-nameplates-label-the-people",
+   "lit-and-dark-windows-at-night",
+   "claim-on-the-table-apron",
+   "baize-fibre-ground"
+  ],
+  "newMove": "three-gazes-converge-on-the-focal",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Sentient 700 (claim, '₹ ?', BOMBAY HOUSE)",
+   "body": "Satoshi 700 (tag 'Tata Sons', nameplates)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+   "studio/posters/midday-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-v2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-v2-s3": {
+  "date": "2026-11-29",
+  "title": "The board meets: Tata Sons' board at the baize, 30 Nov",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "midday-2026-11-29-v2",
+  "story": "midday-2026-11-29-v2",
+  "recipe": "baize_night",
+  "recipes": [
+   "baize_night"
+  ],
+  "moves": [
+   "over-the-shoulder-back-of-head-caricature",
+   "perspective-baize-table-diagonal",
+   "cover-tag-lies-on-the-table",
+   "court-stamp-at-the-table-edge",
+   "code-drawn-board-caricature-trio",
+   "cover-character-returns-as-actor"
+  ],
+  "newMove": "over-the-shoulder-back-of-head-caricature",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Sentient 700 ('₹ ?' on the tag)",
+   "body": "Satoshi 700 (stamp, name labels)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/midday-2026-11-29-v2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-v2-s3/poster.png",
+>>>>>>> origin/main
   "rating": null,
   "published": null,
   "notes": null

@@ -594,10 +594,17 @@ def delta_e(a, b):
     return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
 
 
+def same_post(a, b):
+    """a rebuild (<slug>-v2, -v3) replaces its earlier versions, which never publish: rotation gates compare a post with OTHER
+    posts, never with its own drafts (2026-11-29: midday-2026-11-29-v2 failed font/follow rotation against v1, the draft it replaces)"""
+    base = lambda x: re.sub(r"-v\d+$", "", str(x))
+    return base(a) == base(b)
+
+
 def palette_history(slug, n_posts=5, n_reels=5):
     """the slides of the last n carousels (palettes.json) + the last n reels' color.json (ground, accent)"""
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
-    hist = [(f"{k} slide {e['slide']}", e["ground"], e["accent"]) for k in list(reg)[-n_posts:] if k != slug for e in reg[k]]
+    hist = [(f"{k} slide {e['slide']}", e["ground"], e["accent"]) for k in [k for k in reg if not same_post(k, slug)][-n_posts:] for e in reg[k]]
     reels = sorted((ROOT / "studio/reels").glob("*/color.json"), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for c in reels:
         try:
@@ -611,7 +618,7 @@ def palette_history(slug, n_posts=5, n_reels=5):
 
 def font_history(slug, n_posts=6, n_reels=5):
     reg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-    used = [(k, v["head"]) for k, v in list(reg.items())[-n_posts:] if k != slug]
+    used = [(k, v["head"]) for k, v in [kv for kv in reg.items() if not same_post(kv[0], slug)][-n_posts:]]
     reels = sorted((p for p in (ROOT / "studio/reels").iterdir() if (p / "shots").is_dir()), key=lambda q: q.stat().st_mtime)[-n_reels:]
     for r in reels:
         if r.name.startswith(slug.split("-")[0]) and "carousel" in r.name:
@@ -954,7 +961,7 @@ def follow_novelty(slug, s3, rest=8, need_pointer=True):
         probs.append("slide 3 has no `followCarrier` (the object the \"Follow Rupee Mechanics\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)")
     reg = json.loads(POINTERS.read_text()) if POINTERS.exists() else {"posts": {}}
     posts = reg.setdefault("posts", {})
-    recent = sorted(((v.get("at", ""), k, v) for k, v in posts.items() if k != slug), reverse=True)[:rest]
+    recent = sorted(((v.get("at", ""), k, v) for k, v in posts.items() if not same_post(k, slug)), reverse=True)[:rest]
     for _, k, v in recent:
         if sty and sty.lower() not in ("object",) and sty.lower() == str(v.get("style", "")).lower():
             probs.append(f"slide 3 `followStyle: {sty}` repeats {k} — invent a new follow form for this post")
@@ -1439,7 +1446,7 @@ def audit(slug, d, spec, slides, theme, meas):
         cls = lambda fam: next((("serif" if "serif" in " ".join(f.get("feel", [])) else "condensed" if "condensed" in " ".join(f.get("feel", [])) else "sans")
                                 for f in roster["fonts"].values() if f.get("family", "").lower() == fam.lower()), "sans")
         freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
-        last = [v["head"] for k, v in freg.items() if k != slug][-1:]
+        last = [v["head"] for k, v in freg.items() if not same_post(k, slug)][-1:]
         if last and cls(last[0]) == cls(head):
             rep.append(f"the last post ({last[0]}) — same family of face ({cls(head)}): it reads as the same font")
         same = (spec.get("editorOverrides") or {}).get("sameFont")     # editor 2026-11-26: "Use the same font style as previous post which was clean"
