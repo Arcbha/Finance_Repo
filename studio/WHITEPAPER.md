@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-29 15:15 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-29 17:57 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -56,7 +56,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
-- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending palettes** into the palette library (`python3 engine/palette_seeds.py daily` → `studio/palettes/library.json` + `daily/<date>`; editor 2026-11-29: "over time every post should choose from it"); the colorist ranks the library for th…
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending** and **Color Hunt's popular + new** palettes into the palette library, self-balanced so no source holds more or less than its share (`palette_seeds.py audit` every 3 days checks sourcing, freshness and balance; editor 2026-11-29)…
 
 #### Stories by link · work that survives usage limits (editor, 2026-11-25)
 - A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it).
@@ -158,10 +158,10 @@ Every carousel render runs these; one ✗ = not ready.
 | No follow arrow | no drawn arrow or pointer on slide 3 from 2026-11-28 (editor: 'stop showing arrow in 3rd slide now onwards') |
 | Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md) |
-| Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
+| Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id that fits THIS story (else the general `stay-ahead`), not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 
-### Audit gates — poster and cover (21)
+### Audit gates — poster and cover (22)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -185,8 +185,9 @@ Every carousel render runs these; one ✗ = not ready.
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 | Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
+| Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
-### Taste & quality (PLAYBOOK, 87)
+### Taste & quality (PLAYBOOK, 89)
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -275,6 +276,8 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T69 Verbs no stronger than the source (desk-editor 2026-11-29, evening-2026-11-29-2: "hid" for an advisory, "traded"/"changed hands" for off-exchange quotes, "premium promised" for a quoted premium, "price" for a premium, unsourced "biggest").
 - T70 Art may be the artist's own when it draws something visually appealing with context (editor 2026-11-29: "Skipping artwork and doing their own is fine.
 - T71 Covers take both routes, alternating: abstract (a unique metaphor charged with the story — the bowing brass peacock, evening-2026-11-29) and direct (the story's own character doing it — the jeweller holding both stacks, evening-2026-11-29-v2); editor 2026-11-29: "the peacock was good … abstract…
+- T72 Creative independence: the studio invents the picture from the numbers, unprompted `[+1: market-top5-nov26]` FIRM (editor 2026-11-29, on the market-top5-nov26 cover, published, 343 views / 43 likes / 3 shares: "empower our workflows that they can independently create such visuals both in terms o…
+- T73 FIRM Plain-sentence cover (editor 2026-11-29, Kalyan v4: "your approach towards this line is very AI and not human.
 
 ## Reels
 Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on estimated timings → `/reel <slug> voice`) and the **Remotion** reel (9:16, script → VO → storyboard → build → SFX → mix → render → audit). Ready = audit PASS + critic + pacer + transitioner PASS.
@@ -375,7 +378,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
-- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending palettes** into the palette library (`python3 engine/palette_seeds.py daily` → `studio/palettes/library.json` + `daily/<date>`; editor 2026-11-29: "over time every post should choose from it"); the colorist ranks the library for th…
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending** and **Color Hunt's popular + new** palettes into the palette library, self-balanced so no source holds more or less than its share (`palette_seeds.py audit` every 3 days checks sourcing, freshness and balance; editor 2026-11-29)…
 
 #### When something new goes wrong
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
@@ -389,7 +392,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 
-### Taste & quality (PLAYBOOK, 87)
+### Taste & quality (PLAYBOOK, 89)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
@@ -478,3 +481,5 @@ The same PLAYBOOK as carousels.
 - T69 Verbs no stronger than the source (desk-editor 2026-11-29, evening-2026-11-29-2: "hid" for an advisory, "traded"/"changed hands" for off-exchange quotes, "premium promised" for a quoted premium, "price" for a premium, unsourced "biggest").
 - T70 Art may be the artist's own when it draws something visually appealing with context (editor 2026-11-29: "Skipping artwork and doing their own is fine.
 - T71 Covers take both routes, alternating: abstract (a unique metaphor charged with the story — the bowing brass peacock, evening-2026-11-29) and direct (the story's own character doing it — the jeweller holding both stacks, evening-2026-11-29-v2); editor 2026-11-29: "the peacock was good … abstract…
+- T72 Creative independence: the studio invents the picture from the numbers, unprompted `[+1: market-top5-nov26]` FIRM (editor 2026-11-29, on the market-top5-nov26 cover, published, 343 views / 43 likes / 3 shares: "empower our workflows that they can independently create such visuals both in terms o…
+- T73 FIRM Plain-sentence cover (editor 2026-11-29, Kalyan v4: "your approach towards this line is very AI and not human.
