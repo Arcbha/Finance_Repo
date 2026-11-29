@@ -38,3 +38,6 @@ studio/carousels/*/build/stills/
 studio/jobs/autoresume.log
 studio/live.json
 studio/usage.json
+
+# palette seeds: Coolors pages cached per day (engine/palette_seeds.py)
+studio/palettes/cache/
