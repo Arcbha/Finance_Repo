@@ -6,15 +6,21 @@
    "stage": "start",
    "at": "2026-11-29T06:09:49Z",
    "note": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T06:20:14Z"
   }
  ],
  "command": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "learner + story v2",
- "updated": "2026-11-29T06:09:50Z",
+ "stage": "slides",
+ "next": "cover + s3 (poster-artist) → render/audit → desk + cold read",
+ "updated": "2026-11-29T06:20:15Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
+ "agent": "builder",
+ "progress": "6/8",
  "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
 }
