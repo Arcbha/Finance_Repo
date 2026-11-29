@@ -10,14 +10,18 @@
   {
    "stage": "slides",
    "at": "2026-11-29T05:17:59Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T05:26:40Z",
+   "note": "v2: audit PASS, desk PASS loop 2, Cold read: PASS"
   }
  ],
  "command": "/deepdive v2 of evening-2026-11-29-2 (editor verdict)",
  "pipeline": "carousel",
- "status": "open",
- "stage": "slides",
- "next": "cover loop → render + audit → desk final with cold read",
- "updated": "2026-11-29T05:17:59Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T05:26:44Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
  "agent": "builder",

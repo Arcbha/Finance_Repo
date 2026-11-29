@@ -30,3 +30,9 @@ Verdict: 3 fixes (all wording), then PASS. Checked: slide 5 table vs F12-F16 mat
 3. Slide 4: "Premium promised: ₹2,600" is false, nobody promised it; it was the quoted premium. -> "Premium quoted: ≈₹2,600". "Listing day, 21 Jul: ₹1,022" does not say it is the gain -> "Listing-day gain, 21 Jul: ₹1,022". Line above: "26 SBI Funds Management shares at the ₹574 IPO price: ₹14,924." (so 574 and the lot show). Update artFact/caption alike.
 
 Cold read: slides 2, 3, 4 lost it (the same three fixes). Slides 1, 5-8 PASS.
+
+## Final (v2, loop 2)
+
+PASS. v2 fixes confirmed on out/02-04: slide 2 "quoted off-exchange" with no "biggest", label "Quoted price"; slide 3 "stop publishing this premium" (GMP explained at once, dated advisory); slide 4 "Premium quoted ≈₹2,600", "Listing-day gain, 21 Jul: ₹1,022", 26 x ₹574 = ₹14,924 shown. Slides 1, 5-8 unchanged from the v2 pass. Minor, not blocking: slide 2 hero ₹2,000 sits well with its label; slide 4 solid bar has no number inside, the label beside it carries it.
+
+Cold read: PASS

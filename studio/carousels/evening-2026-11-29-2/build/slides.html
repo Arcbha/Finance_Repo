@@ -34,11 +34,11 @@
 
 <section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
   <div class="col">
-    <div class="h">India’s biggest<br>exchange, priced<br>privately.</div>
+    <div class="h">An exchange’s<br>shares, quoted<br>off-exchange.</div>
     <div class="hero">₹2,000</div>
-    <div class="body" style="width:900px">In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately.</div>
+    <div class="body" style="width:900px">In September 2026, National Stock Exchange of India was about to list. That was its quoted price, off-exchange.</div>
   </div>
-  <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">Who set that ₹2,000? Private deals did.</span></div></div>
+  <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">Who set it? Off-exchange dealers.</span></div></div>
 </section>
 
 <section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-29-2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
@@ -127,7 +127,7 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
   el('rect', { x: X(1785), y: y - 22, width: X(2000) - X(1785), height: 44, fill: c.highlighter }, svg);
   el('line', { x1: X(2000), x2: X(2000), y1: y - 52, y2: y + 52, stroke: c.accent_ink, 'stroke-width': 8 }, svg);
   el('line', { x1: X(1785), x2: X(1785), y1: y - 52, y2: y + 52, stroke: c.ink, 'stroke-width': 5 }, svg);
-  txt(svg, X(2000), y - 70, 'Private price, early Sep: about ₹2,000', c.ink, 28, 'end', 700);
+  txt(svg, X(2000), y - 70, 'Quoted price, early Sep: about ₹2,000', c.ink, 28, 'end', 700);
   txt(svg, X(1785), y + 86, 'IPO price: ₹1,785', c.ink, 28, 'middle', 700);
   txt(svg, (X(1785) + X(2000)) / 2, y + 10, 'Gap: about ₹215 a share', c.ink, 28, 'middle', 700);
   tag(svg, 760, 1112, 'Exhibit A', -6);
@@ -143,12 +143,13 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
   link(232, false, 'Agree a price'); link(540, false, 'Pay privately'); link(848, true, 'Hope it settles');
   el('line', { x1: 352, x2: 420, y1: y, y2: y, stroke: c.ink, 'stroke-width': 26, 'stroke-linecap': 'round' }, svg);
   el('line', { x1: 660, x2: 728, y1: y, y2: y, stroke: c.ink, 'stroke-width': 26, 'stroke-linecap': 'round' }, svg);
-  const bx = 72, bw = 936, by = 980, P = bw, Q = bw * 1022 / 2600;
-  txt(svg, bx, by - 30, 'For example, 26 SBI Funds Management shares: ₹14,924.', c.ink, 28, 'start', 700);
+  const bx = 72, bw = 936, by = 1010, P = bw, Q = bw * 1022 / 2600;
+  txt(svg, bx, by - 82, 'For example: 26 SBI Funds Management shares', c.ink, 28, 'start', 700);
+  txt(svg, bx, by - 28, 'at the ₹574 IPO price = ₹14,924.', c.ink, 28, 'start', 700);
   el('rect', { x: bx, y: by, width: P, height: 64, rx: 8, fill: 'none', stroke: c.accent_ink, 'stroke-width': 4, 'stroke-dasharray': '14 10' }, svg);
-  txt(svg, bx + 24, by + 44, 'Premium promised: ₹2,600', c.accent_ink, 28, 'start', 700, 'f');
+  txt(svg, bx + 24, by + 44, 'Premium quoted: ≈₹2,600', c.accent_ink, 28, 'start', 700, 'f');
   el('rect', { x: bx, y: by + 96, width: Q, height: 64, rx: 8, fill: c.highlighter }, svg);
-  txt(svg, bx + Q + 24, by + 140, 'Listing day, 21 Jul: ₹1,022', c.ink, 28, 'start', 700, 'f');
+  txt(svg, bx + Q + 24, by + 140, 'Listing-day gain, 21 Jul: ₹1,022', c.ink, 28, 'start', 700, 'f');
 })();
 
 // ---- 5 · data-art (wild, the screenshot slide): a betting slip — the grey market's call vs what listing day paid, five IPOs; misses circled

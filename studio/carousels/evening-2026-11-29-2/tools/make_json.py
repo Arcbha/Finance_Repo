@@ -44,24 +44,24 @@ slide3 = clip(3, src=f"studio/posters/{SLUG}-s3/poster.png", kind="document", lo
 slides = [
     cover,
     clip(2, kind="number", look="price-ruler-file", slot="data", component="LOCK-IN", source="data:a price ruler ₹1,700–2,050 to scale",
-         heading="India’s biggest exchange, priced privately.", openLine="Who set that ₹2,000? Private deals did.",
-         pays="the cover's 'who sets an IPO's price before it lists?' → for National Stock Exchange of India, private deals did: near ₹2,000",
+         heading="An exchange’s shares, quoted off-exchange.", openLine="Who set it? Off-exchange dealers.",
+         pays="the cover's 'who sets an IPO's price before it lists?' → for National Stock Exchange of India, off-exchange dealers quoted near ₹2,000",
          art="a price ruler on the case-file sheet, the ₹1,785–2,000 gap shaded, Exhibit A tag", chartArea=0.25,
-         artFact="to scale: the ₹2,000 private price vs the ₹1,785 IPO price, the ₹215 a share gap shaded",
-         labels=["Private price, early Sep: about ₹2,000", "IPO price: ₹1,785", "Gap: about ₹215 a share", "Exhibit A"],
-         copy=["India’s biggest exchange, priced privately.", "₹2,000", "In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately.",
-               "Private price, early Sep: about ₹2,000", "IPO price: ₹1,785", "Gap: about ₹215 a share", "Exhibit A", "Who set that ₹2,000? Private deals did."],
+         artFact="to scale: the ₹2,000 quoted price vs the ₹1,785 IPO price, the ₹215 a share gap shaded",
+         labels=["Quoted price, early Sep: about ₹2,000", "IPO price: ₹1,785", "Gap: about ₹215 a share", "Exhibit A"],
+         copy=["An exchange’s shares, quoted off-exchange.", "₹2,000", "In September 2026, National Stock Exchange of India was about to list. That was its quoted price, off-exchange.",
+               "Quoted price, early Sep: about ₹2,000", "IPO price: ₹1,785", "Gap: about ₹215 a share", "Exhibit A", "Who set it? Off-exchange dealers."],
          cite="notes.md F8 (about ₹2,000 privately, early Sep 2026: Outlook Money + Invest with Mithun), F7 (IPO price ₹1,785; listed 24 Sep 2026)"),
     slide3,
     clip(4, kind="steps", look="trust-chain-file", slot="explainer", component="BODY 1b", source="data:a three-link chain, the last open; SBI Funds Management bars to scale",
          heading="How grey market deals work.", openLine="One-off? Here are five IPOs.",
          pays="slide 3's 'how does such a deal work?' → agree a price, pay privately, hope it settles",
-         art="a handshake chain, the last link open in orange; a dotted bar (premium promised) over a solid bar (listing day paid), to scale", chartArea=0.45,
-         artFact="the last link is open: nothing guarantees the deal; bars to scale: ₹2,600 premium promised vs ₹1,022 paid on listing day for 26 SBI Funds Management shares",
-         labels=["Agree a price", "Pay privately", "Hope it settles", "For example, 26 SBI Funds Management shares: ₹14,924.", "Premium promised: ₹2,600", "Listing day, 21 Jul: ₹1,022"],
+         art="a handshake chain, the last link open in orange; a dotted bar (premium quoted) over a solid bar (listing-day gain), to scale", chartArea=0.45,
+         artFact="the last link is open: nothing guarantees the deal; bars to scale: ≈₹2,600 premium quoted vs ₹1,022 listing-day gain on listing day for 26 SBI Funds Management shares",
+         labels=["Agree a price", "Pay privately", "Hope it settles", "For example: 26 SBI Funds Management shares", "at the ₹574 IPO price = ₹14,924.", "Premium quoted: ≈₹2,600", "Listing-day gain, 21 Jul: ₹1,022"],
          copy=["How grey market deals work.", "Two people agree a price for IPO shares before listing. If one backs out, the other bears the loss.",
-               "Agree a price", "Pay privately", "Hope it settles", "For example, 26 SBI Funds Management shares: ₹14,924.", "Premium promised: ₹2,600",
-               "Listing day, 21 Jul: ₹1,022", "One-off? Here are five IPOs."],
+               "Agree a price", "Pay privately", "Hope it settles", "For example: 26 SBI Funds Management shares", "at the ₹574 IPO price = ₹14,924.", "Premium quoted: ≈₹2,600",
+               "Listing-day gain, 21 Jul: ₹1,022", "One-off? Here are five IPOs."],
          cite="notes.md F4 (SEBI: no settlement guarantee), F13 (SBI Funds Management: IPO ₹574, lot 26, premium ₹96–105, opened ₹613.30 on 21 Jul 2026; 26 × ₹574 = ₹14,924; 26 × ≈₹100 ≈ ₹2,600; 26 × ₹39.30 = ₹1,022)"),
     clip(5, kind="data-art", look="betting-slip-scoreboard", slot="wild", component="REHOOK 1", wild=True, source="data:a betting slip, premium said vs listing day, five IPOs",
          heading="Premium said vs listing paid.", openLine="So why would SEBI want an exchange for this?",
@@ -109,7 +109,7 @@ for n in (2, 4, 5, 6, 7):
     slides[n - 1].setdefault("art", "")
 
 caption = ("Before an IPO lists, who sets its price? Often private deals in the grey market.\n\n"
-           "In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately near ₹2,000; the IPO price was ₹1,785.\n\n"
+           "In September 2026, National Stock Exchange of India was about to list. Off any exchange, its shares were quoted near ₹2,000; the IPO price was ₹1,785.\n\n"
            "On 23 November SEBI asked brokers to stop publishing grey market premiums: such deals carry \"no settlement guarantee or investor protection\".\n\n"
            "How close was the premium? Bharat Coking Coal: about 57% said, +96% on listing day. SBI Funds Management: about 17% said, +7%. "
            "National Stock Exchange of India: 2–5% said, +1%. Jio Platforms: about 22% said, +21%. Lenskart Solutions: about 2% said, −2%.\n\n"
@@ -125,7 +125,7 @@ data = {"story": SLUG, "title": "SEBI's pre-IPO exchange", "theme": "noir", "fac
         "shapeWhy": "who sets an IPO's price before it lists looks like a mystery: the post follows the clues (a private price, SEBI's advisory, how a deal works, the premium's record, SEBI's plan)",
         "insight": {"line": "Shares about to list already trade, privately and off any exchange, with no guarantee; SEBI wants that trade on a regulated exchange.", "slide": 2},
         "dinnerNumber": {"text": "+96%", "slide": 5, "cite": "F12"},
-        "rupeeMaths": {"text": "For example, 26 SBI Funds Management shares: ₹14,924.", "slide": 4},
+        "rupeeMaths": {"text": "at the ₹574 IPO price = ₹14,924.", "slide": 4},
         "screenshot": {"slide": 5, "why": "five named IPOs, the grey market premium vs the listing day, misses circled: it stands alone when forwarded"},
         "ctaKind": "comment-pick",
         "music": {"track": "rm-synth-squeeze", "start": 0, "gain_db": -2, "lufs": -16},

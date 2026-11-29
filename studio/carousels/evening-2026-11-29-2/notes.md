@@ -107,8 +107,8 @@ Not used in v2 (kept as facts): ₹1.95 lakh crore 2025 record (F9), Aug 2025 pi
 ## Structure
 HOOK: Who sets an IPO’s price before it lists?
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof): In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately near ₹2,000; the IPO price was ₹1,785. (slide 2)
-BODY 1 — insight: the grey market premium is the extra over the IPO price; on 23 November SEBI asked brokers to stop quoting it (no settlement guarantee). A deal is two people's word: 26 SBI Funds Management shares, ₹2,600 promised, ₹1,022 paid. (slides 3–4)
+LOCK-IN (proof): In September 2026, National Stock Exchange of India was about to list. Off any exchange, its shares were quoted near ₹2,000; the IPO price was ₹1,785. (slide 2)
+BODY 1 — insight: the grey market premium is the extra over the IPO price; on 23 November SEBI asked brokers to stop quoting it (no settlement guarantee). A deal is two people's word: 26 SBI Funds Management shares, ≈₹2,600 premium quoted, ₹1,022 listing-day gain. (slides 3–4)
 REHOOK 1: One-off? Here are five IPOs.
 BODY 2 — insight: the premium is a guess, not a price: Bharat Coking Coal ≈57% → +96%, SBI Funds Management ≈17% → +7%, National Stock Exchange of India ≈2–5% → +1%, Jio Platforms ≈22% → +21%, Lenskart Solutions ≈2% → −2%. (slide 5)
 REHOOK 2: So why would SEBI want an exchange for this?
