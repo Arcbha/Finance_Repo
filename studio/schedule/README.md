@@ -212,6 +212,13 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
   (read fresh, one commit) and hides it at once (match on `hex`). Every `palette_seeds.py` run drops it from the library (kept,
   flagged `"removed": true`, if a post used it), never saves it again from Coolors, and never offers it to a post. From the chat:
   `python3 engine/palette_seeds.py remove <id>`.
+- **Quality** (editor 2026-11-29: "some palettes are of same colour … I would usually want at least one colour to be different or of
+  contrast"): the engine saves a palette only if it has a contrasting colour (two hues ≥ 60° apart and ΔE ≥ 30, or a strong colour
+  against a neutral ≥ 30 lightness away; an all-dark low-range set fails). A palette whose colours all sit within ΔE 10 of a saved
+  one refreshes that one instead of being added. Tag pages keep their top 10 qualifying palettes, the daily run the top 20
+  qualifying. `palette_seeds.py tidy` cleans the library: near-duplicates merge into the first-saved id (`library.json` `merged`
+  `{old id: kept id}`, posts' `used_by` move with them) and one-hue palettes leave (a used one stays, flagged `"one_hue": true` —
+  the page hides it like `removed`). Editor uploads are never filtered or merged.
 
 ## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
 
