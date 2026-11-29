@@ -114,7 +114,7 @@ data = {"story": SLUG, "title": "Same ₹1 lakh: gold vs Kalyan Jewellers", "the
         "fonts": {"head": "Familjen Grotesk", "body": "Satoshi"}, "supersample": 2,
         "acronyms": ["ATM", "CTA", "NSE", "MCX", "Q2", "Q3", "FY27"],
         "slides": slides, "caption": caption, "lens": "stock", "postDate": "2026-11-30",
-        "version": "v2 — your-money shape, the cold reader (editor 2026-11-29: 'learn the mistakes … re-render the Kalyan one')",
+        "version": "v3 — the new colorist (Coolors seeds) + peacocks (editor 2026-11-29: 'generate the kalyan post with new coloursit skills woth peakcocks'); copy and facts as v2",
         "shape": "your-money",
         "shapeWhy": "gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart",
         "insight": {"line": "Kalyan Jewellers borrows gold and repays in gold: cheaper gold means fewer rupees to repay.", "slide": 3},

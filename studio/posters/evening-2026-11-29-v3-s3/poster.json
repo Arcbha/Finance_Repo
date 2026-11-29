@@ -61,7 +61,7 @@
   "text-on-the-counter-front"
  ],
  "newMove": "level-balance-same-gold-fewer-notes",
- "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-s3/color.json",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-s3/color.json",
  "fonts": {
   "display": "Familjen Grotesk 700 (heading)",
   "body": "Satoshi 500/700 (open line, follow footer, scale tags)"
@@ -81,12 +81,12 @@
    "pad": 0,
    "grain_alpha": 40,
    "pal": {
-    "deep": "#12291F",
-    "mid": "#183526",
-    "lift": "#3F4A3A",
-    "black": "#0A1A14",
-    "sheen": "#A9BBB0",
-    "ground": "#12291F",
+    "deep": "#111850",
+    "mid": "#1B2470",
+    "lift": "#34304E",
+    "black": "#080A2C",
+    "sheen": "#B8B6D4",
+    "ground": "#111850",
     "shade": "#050505"
    },
    "fold_gain": 0.45,

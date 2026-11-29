@@ -61,7 +61,7 @@
   "weighing-gesture-loop"
  ],
  "newMove": "twin-palms-same-sum-two-fates",
- "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-cover/color.json",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-cover/color.json",
  "fonts": {
   "display": "Familjen Grotesk 700 (claim)",
   "body": "Satoshi 500/700 (ticker tag, ghost marks, counter plaques)"
@@ -83,12 +83,12 @@
    "grain_alpha": 44,
    "sheen_alpha": 64,
    "pal": {
-    "deep": "#0A1A14",
-    "mid": "#12291F",
-    "lift": "#183526",
+    "deep": "#080A2C",
+    "mid": "#111850",
+    "lift": "#1B2470",
     "black": "#050505",
-    "sheen": "#A9BBB0",
-    "ground": "#0A1A14",
+    "sheen": "#B8B6D4",
+    "ground": "#080A2C",
     "shade": "#050505"
    },
    "fold_gain": 0.42,
