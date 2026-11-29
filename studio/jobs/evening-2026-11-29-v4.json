@@ -15,18 +15,22 @@
    "stage": "blocked",
    "at": "2026-11-29T16:08:18Z",
    "note": "Cover budget gate (≤ 12 words) vs the editor's plain sub-heading (COVER-PLAYBOOK §1c): allow one sub-heading line in the gate?"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-29T16:13:45Z"
   }
  ],
  "command": "Kalyan v4: fresh palette, feather world, plain cover sentence (editor 2026-11-29: 'render the whole post and close this')",
  "pipeline": "carousel",
  "status": "blocked",
- "stage": "slides",
- "next": "cover (plain sentence, General Sans, loop) + s3 → render/audit → desk + cold read → merge",
- "updated": "2026-11-29T16:08:22Z",
+ "stage": "render",
+ "next": "desk loop 2 → editor: cover-budget gate decision → merge",
+ "updated": "2026-11-29T16:13:51Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
- "agent": "builder",
- "progress": "6/8",
+ "agent": "desk-editor",
+ "progress": "",
  "blocked": "Cover budget gate (≤ 12 words) vs the editor's plain sub-heading (COVER-PLAYBOOK §1c): allow one sub-heading line in the gate?",
  "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
 }

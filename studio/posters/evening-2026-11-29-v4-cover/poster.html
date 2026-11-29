@@ -21,6 +21,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .lab .v{display:block;font-weight:700;line-height:1.08;margin-top:4px}
 #labG .v{font-size:32px;color:#66685A}
 #labK .v{font-size:36px;color:#006B5A}
+#labG,#labK,#gl{display:none}  /* the sub-heading carries the two results once (one number, one place); the knot tag keeps the ₹1 lakh scale */
 #knotTag{position:absolute;font-family:'General Sans',Arial,sans-serif;transform-origin:0 0}
 #knotTag .a{display:block;font-weight:700;font-size:23px;color:#0C3530;line-height:1.1}
 #knotTag .b{display:block;font-weight:500;font-size:19px;color:#3E5F5A;line-height:1.2;margin-top:3px}
@@ -68,12 +69,12 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 </svg>
 <img class="layer" src="build/grain.png" alt="">
 
-<div id="claim" data-t="headline"><span class="ln">A gold jeweller’s</span><span class="ln">shares <span class="gain">beat</span></span><span class="ln">gold itself.</span></div>
+<div id="claim" data-t="headline" data-hero><span class="ln">A gold jeweller’s</span><span class="ln">shares <span class="gain">beat</span></span><span class="ln">gold itself.</span></div>
 <div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (about −20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
 <div id="tag" data-t="copy">NSE: KALYANKJIL</div>
 
 <div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">gold</span><span class="v">about ₹80,000</span><span class="v">−20%</span></div>
-<div class="lab" id="labK" data-t="object" data-hero data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers</span><span class="v">₹1.86 lakh</span><span class="v">+86%</span></div>
+<div class="lab" id="labK" data-t="object" data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers</span><span class="v">₹1.86 lakh</span><span class="v">+86%</span></div>
 <div id="knotTag" data-t="object" data-cite="notes.md F2, F14–F15: closes and MCX prices on these dates"><span class="a">₹1 lakh each</span></div>
 
 <script>

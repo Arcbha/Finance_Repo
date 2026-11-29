@@ -2,23 +2,6 @@
  "texts": [
   {
    "role": "object",
-   "text": "₹1 lakh",
-   "px": 21,
-   "l": 411.09375,
-   "r": 480.90625,
-   "t": 751.4000244140625,
-   "b": 777.4000244140625,
-   "cite": "notes.md F18: the same ₹1 lakh on 27 May",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "General Sans"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
    "text": "₹",
    "px": 33.2,
    "l": 271.4750061035156,
@@ -44,7 +27,7 @@
    "b": 490,
    "cite": "",
    "bleed": false,
-   "hero": false,
+   "hero": true,
    "sub": false,
    "fams": [
     "General Sans"
@@ -79,40 +62,6 @@
    "cite": "",
    "bleed": false,
    "hero": false,
-   "sub": false,
-   "fams": [
-    "General Sans"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "gold about ₹80,000 −20%",
-   "px": 32,
-   "l": 72,
-   "r": 295.65625,
-   "t": 858.34375,
-   "b": 960.734375,
-   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "General Sans"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "Kalyan Jewellers ₹1.86 lakh +86%",
-   "px": 36,
-   "l": 670.59375,
-   "r": 842.75,
-   "t": 858.890625,
-   "b": 969.9375,
-   "cite": "notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5",
-   "bleed": false,
-   "hero": true,
    "sub": false,
    "fams": [
     "General Sans"
