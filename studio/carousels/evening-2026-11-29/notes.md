@@ -41,7 +41,7 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 - 878% in five years: one source.
 - TBZ +244% (GRT takeover) is a different story.
 
-## Structure
+## Structure v1 (published v1, superseded by v2 below)
 HOOK: Gold fell 30%. Kalyan Jewellers rose 86%.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
@@ -52,3 +52,65 @@ REHOOK 2: Same gold, different results.
 BODY 3 — insight: in 2026 Kalyan rose 36%, Titan 15% and Senco Gold fell 6%: the same gold, different results. (slide 6)
 CLOSING: The December quarter shows how long it lasts.
 CTA: Save this. Cheaper gold or fatter making charges?
+
+---
+
+# v2 — your-money rebuild (storyteller, 2026-11-29)
+
+Learning rebuild of the published v1 under SHAPES.md, SCRIPT-RULEBOOK §12–13, COVER-PLAYBOOK §1b and the pilot-1 desk lesson (verbs no stronger than the source). v1 above stays as it was. F7 (duty hike) is NOT used in v2: its second source was "consistent with", not a source (E-066).
+
+## New facts (two named sources each)
+| # | Fact | Source 1 | Source 2 |
+|---|---|---|---|
+| F14 | Gold on MCX (India's commodity exchange), 27 May 2026 close: ₹1,57,859 per 10 grams (June contract). | Business Today, 28 May 2026 https://www.businesstoday.in/amp/personal-finance/investment/story/gold-silver-rates-on-may-28-check-latest-prices-for-24k-22k-18k-in-delhi-mumbai-chennai-kolkata-533706-2026-05-28 | Goodreturns, 27 May 2026 live (MCX ≈ ₹1,56,959 mid-afternoon) https://www.goodreturns.in/news/gold-rates-silver-rates-today-27-05-2026-live-mcx-gold-silver-prices-24k-22k-18k-gold-prices-1511209.html ; NewsX 27 May (≈ ₹1,57,541 morning) |
+| F15 | Gold on MCX, 27 Nov 2026: ₹1,25,350 per 10 grams. | Mint (article-1/-2: "MCX gold futures stood at ₹1,25,350 per 10 grams on November 27") | The Open Press, 28 Nov 2026 ("MCX gold futures closed approximately … at ₹1,26,000 per 10 grams") https://theopenpress.in/article/gold-price-today-november-28-2026-22k-24k-rates |
+| F16 | Gold's six-month move, 27 May → 27 Nov 2026: about −20% (−20.6% on ₹1,25,350; −20.2% on ₹1,26,000). On screen: "about 20%". | F14 + F15 (computed from both pairs) | — (derived; both pairs round to 20%) |
+| F17 | Titan owns Tanishq, India's largest jewellery brand (cold-reader label "Titan, Tanishq's owner"). | Titan Company https://www.titancompany.in/brands/tanishq | Wikipedia https://en.wikipedia.org/wiki/Tanishq |
+| F18 | Rupee maths (illustrative, before tax and fees): ₹1 lakh in Kalyan Jewellers at ₹354.8 (27 May) → ₹1,85,880 at ₹659.5 (27 Nov) = "about ₹1.86 lakh"; ₹1 lakh in gold → ₹79,410 (F15 Mint) / ₹79,820 (F15 Open Press) = "about ₹80,000" (desk 2026-11-29: cross-contract, so "about", not "under"). | F2 (Yahoo closes + Mint 86%) | F14–F15 |
+| F19 | Making-charge example (illustrative, 10% charge sits inside every source's range, F10): 10 g at ₹1,57,859 → ₹15,786 ≈ "₹15,800"; at ₹1,25,350 → ₹12,535 ≈ "₹12,500". | F10 (Mint 7–25%; ClearTax; BankBazaar) | F14–F15 |
+
+Caveat: the two MCX gold prices are different contracts (June vs December futures), the usual way to read "gold's price" over months; the label says "gold price on MCX, India's commodity exchange". Nothing on screen claims gold's January peak in rupees (single source, kept off).
+
+Photo (≥ 1 real photo, SHAPES §4): `assets/kalyan-showroom-jammu.jpg` — Kalyan Jewellers' 200th showroom, Jammu (Aug 2023), source https://www.gulf-times.com/gulftimes/uploads/images/2023/08/21/68329.jpg (article https://www.gulf-times.com/article/666949/qatar/kalyan-jewellers-launches-200th-showroom-globally-at-jammu). It is a ribbon-cutting group (Hrithik Roshan centre): crop to the storefront/ribbon with the Kalyan Jewellers name, never imply the actor endorses anything; no watermark seen. Wikimedia Commons refused (429); a cleaner showroom interior may replace it.
+
+## Case plan v2 (your-money)
+shape: `your-money` · shapeWhy: gold is a wallet story — one reader's ₹1 lakh, put in gold or in the jeweller on the same day, explains the split better than any chart.
+Reader's ₹1 lakh in view on every slide: S2 states both, S3 the debt in grams, S4 the quarter that grew it, S5 the fee shrinking, S6 the peers' ₹1 lakh (+36 / +15 / −6), S7 what decides it next.
+
+Hooks (3): A "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled." (KEPT — names both, the money, a tension pair shrank/doubled; 9 words) · B "Gold lost 20%. Its jeweller gained 86%." ("its jeweller" is vague, fails §1b) · C "Which ₹1 lakh won: gold or a gold seller?" (no company, no number). Verb check: +86% = 1.86×, "nearly doubled" holds; if the desk wants it plainer: "Same ₹1 lakh: gold shrank, Kalyan Jewellers' shares grew 86%."
+
+| # | slot / kind | heading (≤ 8) | body (≤ 25) | labels | openLine → pays | artFact | cites |
+|---|---|---|---|---|---|---|---|
+| 1 | cover · signature | Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled. | — | tag `NSE: KALYANKJIL`; small "27 May → 27 Nov 2026" | the claim itself: how does a gold seller beat gold? | two equal ₹1 lakh bundles: one sinking into a melting gold bar, one lifted by a jeweller's tray | F2, F16 |
+| 2 | lock-in · `versus` | ₹1 lakh each, six months apart. | On 27 May you put ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers, India's listed jewellery chain. Here's 27 November. | "Gold (price on MCX, India's commodity exchange): under ₹80,000 · −20%" · "Kalyan Jewellers shares: about ₹1.86 lakh · +86%" · "For example only, before tax and fees." | "A gold seller, up while gold fell?" → S3 answers: its debt is in gold | two stacks of ₹ notes to scale, 0.79 vs 1.86 | F2, F14–F16, F18 |
+| 3 | signature-follow · `character` | Kalyan Jewellers borrows gold, not rupees. | Banks lend it gold, to be paid back in grams. When gold gets cheaper, those grams cost fewer rupees to repay. | footer "Follow Rupee Mechanics" (subtle, accent); coverEcho | "Cheaper debt is one part. What about sales?" → S4 shows the quarter's shoppers and profit | the cover's character handing back a smaller pile of rupees for the same gold bar on a bank's scale | F9 |
+| 4 | explainer · `document` | Its July–September quarter, line by line. | Kalyan Jewellers reported in November: more shoppers, more profit. One slice came only once, from selling land. | table: "Revenue ₹10,322 crore · +31%" · "Profit ₹427 crore · +64%" · "One-time gain ₹73 crore (sold a piece of land: won't repeat)" · "Oct–Nov: 'strong volume growth', the company said" | "But that quarter ended before November's gold slide." → S5 shows what the slide does to the fee | a typeset results sheet; the ₹73 crore line stamped "once" | F5, F6, F11, F13 |
+| 5 | wild · `data-art` | Cheaper gold shrinks the jeweller's fee too. | The making charge is what a jeweller bills for the work. It is a share of the gold's price, so it falls with gold. | "For example, 10 grams, 10% making charge:" · "27 May: gold ₹1.58 lakh → fee ₹15,800" · "27 Nov: gold ₹1.25 lakh → fee ₹12,500" · "Charges run up to 25% of gold's value" | "So is every jeweller's share winning?" → S6 the peers | a goldsmith's hammer-and-anvil fee coin shrinking as the bar beside it shrinks, the two sized to the figures | F10, F14, F15, F19 |
+| 6 | proof · `chart` | Same gold price. Different share prices. | Three listed jewellery chains, 1 January to 27 November 2026. Gold cost them all the same. Their shares split. | "Kalyan Jewellers +36%" · "Titan, Tanishq's owner +15%" · "Senco Gold −6%" · "₹1 lakh on 1 January: ₹1.36 / ₹1.15 / ₹0.94 lakh" | "The next real test has a date." → S7 gives it | three bars from one gold baseline, to scale, filling ≥ half the slide | F3, F17 |
+| 7 | closing + CTA · `photo` | The next test lands in January–February. | Kalyan Jewellers' October–December results, due January–February, are the first to count November's gold slide: shoppers, fees, gold loans. | CTA: "Send this to the friend who bought gold in May." | (CTA) | the real showroom photo, its door open: the next quarter's shoppers | F13, photo |
+| 8 | solo follow | Gold up or down, we explain your ₹1 lakh. | — | "Follow Rupee Mechanics so every big move makes sense." | — | — | — |
+
+Kinds: versus · character · document · data-art · chart · photo (6; neighbours differ). No outline kickers; kickers, if any, are dates ("27 May → 27 Nov", "Jul–Sep 2026", "1 Jan–27 Nov 2026").
+
+- insight: {line: "Kalyan Jewellers borrows gold, not rupees: cheaper gold means fewer rupees to repay.", slide: 3}
+- dinnerNumber: {text: "₹1 lakh in Kalyan Jewellers on 27 May: about ₹1.86 lakh by 27 Nov. In gold: under ₹80,000.", slide: 2, cite: F2, F14–F16, F18}
+- rupeeMaths: {text: "₹1 lakh → about ₹1.86 lakh (Kalyan Jewellers) vs under ₹80,000 (gold), 27 May–27 Nov 2026, for example, before tax and fees", slide: 2} (+ S5 fee ₹15,800 → ₹12,500, S6 ₹1.36 / ₹1.15 / ₹0.94 lakh)
+- screenshot: {slide: 2, why: both ₹1 lakh results, dates, company named, wordmark — stands alone on WhatsApp}
+- ctaKind: send-to (last two: comment-pick on evening-2026-11-29-2, save-question on v1)
+- lens: stock · no buy/sell/hold, no broker target (₹830 kept off), illustrative maths says "for example".
+
+## Structure
+HOOK: Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): On 27 May, ₹1 lakh in gold became about ₹80,000 by 27 November; ₹1 lakh in Kalyan Jewellers became about ₹1.86 lakh. (slide 2)
+BODY 1 — insight: Kalyan Jewellers borrows gold and repays in gold; when gold gets cheaper, the grams it owes cost fewer rupees to repay. (slide 3)
+BODY 2 — insight: the July–September quarter shows shoppers back and profit up 64%, but ₹73 crore came once, from selling land. (slide 4)
+REHOOK 1: But July–September ended before November’s gold slide.
+BODY 3 — insight: the making charge is a share of gold's price, so cheaper gold shrinks the jeweller's fee: for example ₹15,800 → ₹12,500 on 10 grams. (slide 5)
+REHOOK 2: Is every jeweller winning, then?
+BODY 4 — insight: in 2026 Kalyan Jewellers rose 36%, Titan 15%, Senco Gold fell 6%: the same gold, different results. (slide 6)
+CLOSING: Kalyan Jewellers' October–December results, due January–February, are the first to count November's gold slide.
+CTA: Send this to the friend who bought gold in May.
+
+## Photo v2 (2026-11-29)
+- T. S. Kalyanaraman, chairman and managing director of Kalyan Jewellers, seated in a showroom (Business Today, "Southern Might", 30 Sep 2020; photo Midhun Vijayan): https://www.businesstoday.in/amp/magazine/corporate/story/southern-might-274387-2020-09-30 · image https://akm-img-a-in.tosshub.com/businesstoday/images/story/202009/bt_54_55_1_660_011020042323.jpg → assets/kalyanaraman-family-bt.jpg (660×450) → Real-ESRGAN ×3 → assets/kalyanaraman-family-bt-up.png. No watermark. Replaces kalyan-showroom-jammu.jpg (a celebrity at the ribbon: reads as an endorsement).

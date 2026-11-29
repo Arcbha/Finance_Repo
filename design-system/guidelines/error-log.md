@@ -897,3 +897,23 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   "Art on every slide". engine/jobs.py `done` refuses a carousel without audit PASS + desk-editor final PASS. Verified: v1 of
   evening-2026-11-29 fails all five; v2 passes.
 
+
+## E-067 · 2026-11-29 · Storyboard written for a reader who already knows the story · evening-2026-11-29-2 v1
+- Symptom: editor: "The whole storyboard is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy"; slide 2 never said when the exchange was about to list, slide 5 and the second-last slide gave no context, the evidence list of IPOs (GMP vs listing price) was missing.
+- Cause: the story was written from inside the research; §12 (explain like to a small child) was applied to words, not to slide order and context.
+- Rule: SCRIPT-RULEBOOK §13 (cold reader); PLAYBOOK T66, T68. Check: desk-editor final must end "Cold read: PASS"; engine/jobs.py `done` refuses a carousel from 2026-11-30 without it.
+
+## E-068 · 2026-11-29 · Cover with a short form and a vague claim · evening-2026-11-29-2 v1
+- Symptom: cover "Why build the market?" with short forms; editor: "What market which market? Don't use shortforms in cover."
+- Cause: tension word chosen before the claim named its subject; acronyms assumed known.
+- Rule: COVER-PLAYBOOK §1b; PLAYBOOK T67. Check: carousel.py gate "Cover plain words" (short forms + vague phrases).
+
+## E-069 · 2026-11-29 · Claim verbs stronger than the source · evening-2026-11-29-2 v1/v2
+- Symptom: desk-editor: "hid" for an advisory, "traded"/"changed hands" for off-exchange quotes, "premium promised", "price" for a premium, unsourced "biggest" (regressed once in v2 loop 1).
+- Cause: the case-file voice rewards drama; wording was not checked against the source's own verb.
+- Rule: PLAYBOOK T69; storyteller picks the source's verb. Check: desk-editor final checks every verb and superlative against notes sources (3 fixes in v1, 3 in v2).
+
+## E-070 · 2026-11-29 · Artwork-shelf step skipped in the run · evening-2026-11-29-2
+- Symptom: the run never offered or recorded a bookmark choice; the editor caught it (own art is fine, skipping the step is not).
+- Cause: step lived only in prose, nothing failed when it was absent.
+- Rule: PLAYBOOK T70. Check: carousel.py gate "Artwork shelf" needs artShelf {bookmark|none, why}; poster-artist looked at ~50 bookmarks and took none, with a reason.

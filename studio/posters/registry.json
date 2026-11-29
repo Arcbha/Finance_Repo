@@ -1093,5 +1093,75 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-11-29-v2-cover": {
+  "date": "2026-11-29",
+  "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "twin-palms-same-sum-two-fates",
+   "ghost-outline-of-the-starting-height",
+   "velvet-drape-fold-ground",
+   "loupe-eyed-jeweller-drawn-in-code",
+   "matte-tarnish-stipple-on-gold",
+   "sapphire-set-in-the-note-strap",
+   "counter-plaque-figures",
+   "weighing-gesture-loop"
+  ],
+  "newMove": "twin-palms-same-sum-two-fates",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-cover/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (claim)",
+   "body": "Satoshi 500/700 (ticker tag, ghost marks, counter plaques)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-v2-s3": {
+  "date": "2026-11-29",
+  "title": "Kalyan Jewellers borrows gold and repays in gold.",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "velvet-drape",
+  "recipes": [
+   "velvet-drape"
+  ],
+  "moves": [
+   "level-balance-same-gold-fewer-notes",
+   "cover-character-in-three-quarter-turn",
+   "loupe-pushed-up-on-the-brow",
+   "ghost-outline-of-the-starting-height",
+   "velvet-drape-fold-ground",
+   "text-on-the-counter-front"
+  ],
+  "newMove": "level-balance-same-gold-fewer-notes",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-s3/color.json",
+  "fonts": {
+   "display": "Familjen Grotesk 700 (heading)",
+   "body": "Satoshi 500/700 (open line, follow footer, scale tags)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v2-cover/poster.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-v2-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
