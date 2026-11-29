@@ -1655,6 +1655,12 @@ def audit(slug, d, spec, slides, theme, meas):
             hb.append(f"ctaKind '{ck}' used by the last {SH['ctaRest']} posts")
         check("Headline + CTA rest", not hb, "; ".join(hb) or f"no resting headline pattern · CTA {ck} (last: {', '.join(str(x) for x in prev_ck)})",
               "template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6)")
+        # 8b · the editor's artwork shelf was looked at (editor 2026-11-29: "did it use any reference artwork from the app"): the cover
+        # records the bookmark it took, or "none" + why (COVER-PLAYBOOK §7e: chosen by fit, never forced)
+        sh_ = spec.get("artShelf") or {}
+        ok_ = bool(sh_.get("why")) and (sh_.get("bookmark") == "none" or (ROOT / "bookmarks" / str(sh_.get("bookmark"))).exists() or str(sh_.get("bookmark", "")).startswith("editor-pick"))
+        check("Artwork shelf", ok_, f"{sh_.get('bookmark')} — {sh_.get('why', '')}" if ok_ else "no artShelf {bookmark|none, why}: run `schedule.py art auto <date> --slot <edition>` and let the poster-artist choose by fit",
+              "the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)")
         # 9 · the screenshot slide + the cover loop
         ss = spec.get("screenshot") or {}
         xb = [] if ss.get("slide") and ss.get("why") and 2 <= int(ss["slide"]) <= N_ - 1 else ["screenshot {slide, why}: the one slide made to be sent on WhatsApp alone"]
