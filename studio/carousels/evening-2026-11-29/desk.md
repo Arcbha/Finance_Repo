@@ -14,3 +14,6 @@ Ruling (gold -20% / "under ₹80,000"): the -20% is fair as a rounded figure (bo
 1. Slides 1, 2, caption: gold wording softened + slide 2 dated/neutral.
 2. Slide 4: "that quarter" ambiguous.
 3. Slide 6: "Gold cost them all the same" is imprecise.
+
+### Loop 2 (29 Nov)
+Re-read slides 1, 2, 4, 6: all three fixes landed (cover and slide 2 "about", slide 2 dated, slide 4 "July-September ended", "Kalyan Jewellers said", slide 6 sentence). Slide 2 intro rewrite accepted. Verdict: PASS. Cold read: PASS.

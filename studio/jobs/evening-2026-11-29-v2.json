@@ -45,14 +45,18 @@
    "stage": "desk",
    "at": "2026-11-29T07:11:53Z",
    "note": "all desk fixes + cover plaque in; engine audit PASS; desk loop 2"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T07:12:08Z",
+   "note": "v2 your-money: audit PASS, desk PASS loop 2, Cold read: PASS"
   }
  ],
  "command": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "next": "cover + s3 (poster-artist) → render/audit → desk + cold read",
- "updated": "2026-11-29T07:11:54Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T07:12:09Z",
  "branch": "ccr-1f144d98-vc7wbc",
  "where": "chat",
  "agent": "desk-editor",
