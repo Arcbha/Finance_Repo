@@ -1305,5 +1305,42 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-11-29-v2-cover": {
+  "date": "2026-11-29",
+  "title": "Tata Sons may get a price tag",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-29-v2",
+  "story": "midday-2026-11-29-v2",
+  "recipe": "baize_night",
+  "recipes": [
+   "baize_night"
+  ],
+  "moves": [
+   "three-gazes-converge-on-the-focal",
+   "code-drawn-board-caricature-trio",
+   "code-drawn-bombay-house-facade",
+   "price-tag-tied-to-the-hq-mast",
+   "desk-nameplates-label-the-people",
+   "lit-and-dark-windows-at-night",
+   "claim-on-the-table-apron",
+   "baize-fibre-ground"
+  ],
+  "newMove": "three-gazes-converge-on-the-focal",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Sentient 700 (claim, '₹ ?', BOMBAY HOUSE)",
+   "body": "Satoshi 700 (tag 'Tata Sons', nameplates)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+   "studio/posters/midday-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-v2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

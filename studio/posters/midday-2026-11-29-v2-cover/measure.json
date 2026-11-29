@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "BOMBAY HOUSE",
+   "px": 23,
+   "l": 390.3046875,
+   "r": 689.6953125,
+   "t": 188,
+   "b": 217,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Tata Sons",
+   "px": 30,
+   "l": 472.68658447265625,
+   "r": 608.4830932617188,
+   "t": 373.89630126953125,
+   "b": 422.3540344238281,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹ ?",
+   "px": 150,
+   "l": 447.4683532714844,
+   "r": 654.8801879882812,
+   "t": 415.18707275390625,
+   "b": 623.1386108398438,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Noel Tata",
+   "px": 20,
+   "l": 153.5,
+   "r": 270.578125,
+   "t": 928,
+   "b": 966,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Venu Srinivasan",
+   "px": 20,
+   "l": 451,
+   "r": 628.890625,
+   "t": 928,
+   "b": 966,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "N. Chandrasekaran",
+   "px": 20,
+   "l": 761,
+   "r": 971.171875,
+   "t": 928,
+   "b": 966,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Tata Sons may get a price tag",
+   "px": 126,
+   "l": 72,
+   "r": 1008,
+   "t": 1006,
+   "b": 1247.90625,
+   "cite": "F1, F10, F13: board meets 30 Nov with listing on the agenda; RBI says Tata Sons must list",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

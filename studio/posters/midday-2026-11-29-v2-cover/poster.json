@@ -1,5 +1,5 @@
 {
- "title": "",
+ "title": "Tata Sons may get a price tag",
  "story": "midday-2026-11-29-v2",
  "mode": "learn",
  "for": "carousel-cover",
@@ -9,36 +9,159 @@
   1350
  ],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+  "studio/posters/midday-2026-11-29-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "chosen": true,
+   "name": "Bombay House at night, a blank paper price tag '₹ ?' tied to its mast and swinging over the board table; the three board members, drawn as caricatures, sit at the green baize and all look up at it",
+   "lead": "baize_night (own recipe) + code-drawn Bombay House + code-drawn caricature trio (people.js)",
+   "ground": "night baize: green-black sky over the HQ, the stone lit low from below, a felt-green table edge; one hot pink spike only on the price",
+   "display": "Sentient 700 (the carousel's head face)",
+   "focal": "the paper price tag '₹ ?' hanging from Bombay House's mast",
+   "newMove": "three-gazes-converge-on-the-focal",
+   "why": "people + place, as the editor asked: the HQ is Tata Sons' house, the tag on its mast is the listing, and the three men who decide Monday look up at the same blank number"
+  },
+  {
+   "id": "B",
+   "chosen": false,
+   "name": "The three heads in three lit windows of Bombay House's curved corner bay, one window still dark (Monday's vote), a price tag hanging off the sill",
+   "lead": "code-drawn facade",
+   "ground": "night facade, stone lit buff",
+   "display": "Sentient",
+   "focal": "the dark window",
+   "newMove": "heads-in-the-hq-windows",
+   "why": "charming, but the heads shrink to window size and the price tag becomes a second focal point"
+  },
+  {
+   "id": "C",
+   "chosen": false,
+   "name": "A tug of war over the price tag between Noel Tata and N. Chandrasekaran with Venu Srinivasan holding the middle of the rope",
+   "lead": "code-drawn figures",
+   "ground": "baize",
+   "display": "Sentient",
+   "focal": "the rope's knot",
+   "newMove": "rope-tug-over-the-tag",
+   "why": "rejected: shows real people doing what they did not (a physical fight); the boardroom dispute is a vote and a court case"
+  }
+ ],
+ "moves": [
+  "three-gazes-converge-on-the-focal",
+  "code-drawn-board-caricature-trio",
+  "code-drawn-bombay-house-facade",
+  "price-tag-tied-to-the-hq-mast",
+  "desk-nameplates-label-the-people",
+  "lit-and-dark-windows-at-night",
+  "claim-on-the-table-apron",
+  "baize-fibre-ground"
+ ],
+ "newMove": "three-gazes-converge-on-the-focal",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "",
-  "body": "Inter"
+  "display": "Sentient 700 (claim, '₹ ?', BOMBAY HOUSE)",
+  "body": "Satoshi 700 (tag 'Tata Sons', nameplates)"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "baize_night",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "grain_tile_alpha": 0.16,
+   "seed": 2911302,
+   "top": "#07140E",
+   "bottom": "#0F2A1E",
+   "pool": "#1C4A34",
+   "pool_at": [
+    540,
+    760,
+    620
+   ],
+   "pool_alpha": 0.5,
+   "felt_y": 940,
+   "felt": "#1C4A34",
+   "felt_dark": "#0F2A1E",
+   "felt_pool": "#1C4A34",
+   "felt_pool_at": [
+    540,
+    960,
+    500
+   ],
+   "felt_pool_alpha": 0.4,
+   "fibre_alpha": 0.07,
+   "vignette": 0.35,
+   "grain_alpha": 0.06,
+   "pal": {
+    "ground": "#07140E"
+   }
+  }
+ ],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {
+   "text": "Tata Sons board meets 30 Nov 2026 with listing on the agenda",
+   "cite": "notes.md F1: input article + ETV Bharat 27 Nov 2026"
+  },
+  {
+   "text": "RBI's upper-layer rule: Tata Sons must list (RBI wrote again Nov 2026)",
+   "cite": "notes.md F10, F13: RBI circular + ThePrint; Business Today + Moneylife"
+  },
+  {
+   "text": "Tata Sons is unlisted: no market price exists for it today",
+   "cite": "notes.md F15 + F9 (Business Standard, Business Today, Outlook Business)"
+  },
+  {
+   "text": "N. Chandrasekaran (chairman), Noel Tata (Tata Trusts chairman) and Venu Srinivasan (trusts' nominee) sit on the Tata Sons board",
+   "cite": "notes.md F19, F20: Tata Trusts; Outlook Business; Moneylife"
+  }
+ ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
+  "claim": "Tata Sons may get a price tag",
+  "tension": "may get a price tag",
+  "focal": "a paper price tag reading 'Tata Sons ₹ ?', tied to Bombay House's mast, swinging over the board table",
+  "oneThing": "Tata Sons, the unlisted company at the top of the Tata group, may list and get a market price for the first time",
+  "gap": "Who decides on Monday, and what would that price do to the Tata shares you own?",
+  "typePx": 126,
+  "contrast": 14.1,
+  "score": 5,
+  "style": "flat editorial caricature drawn in code: night facade, three sitters at green baize, one paper tag, serif claim on the table apron",
+  "route": "own",
+  "build": "code",
+  "face": "code",
+  "routeWhy": "no editor art and no bookmark (artShelf none); the editor's v1 verdict asked for the people and Bombay House: caricatures drawn in code from reference photos (likeness read, never traced) and the HQ drawn in code so all of it shares one illustration language",
   "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+   "news": "Tata Sons' board meets Mon 30 Nov with listing on the agenda: chairman N. Chandrasekaran (reappointed 4–1 on 17 Sep), Noel Tata (Tata Trusts chairman, voted against) and Venu Srinivasan (the trusts' nominee, voted for); the Bombay High Court let the meeting go on and RBI says Tata Sons must list",
+   "shows": "Bombay House at night with a blank paper price tag 'Tata Sons ₹ ?' tied to its mast; the three board members, drawn as caricatures with nameplates, sit at the green baize and all look up at it",
+   "mode": "mix",
+   "why": "literal people and place (the board, its HQ) with one symbol charged with this story: the tag on the house = a market price for Tata Sons, still blank; three faces turned to it = the decision sits with them"
   },
-  "inspiration": []
- }
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: one object owns the frame, flat editorial illustration, one light",
+    "ours": "a paper price tag on Bombay House's mast over a boardroom of three caricatures"
+   },
+   {
+    "ref": "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+    "took": "the direct exemplar: a code-drawn character in flat tone shapes with ink-line features, the counter as the foreground band",
+    "ours": "three real board members as likeness caricatures, the counter turned into the board table carrying the claim"
+   },
+   {
+    "ref": "studio/posters/midday-2026-11-29-cover/poster.jpg",
+    "took": "what to avoid (editor: 'plain notebook … visual dampener'): an object with no people or place",
+    "ours": "the blank '₹ ?' kept as the story's hook, now hung on the HQ in front of the people who decide"
+   }
+  ],
+  "lineage": "no bookmark offered (artShelf: none); the editor's v1 note ('Noel Tata, Venu and Chandrasekaran caricatures or Tata office Bombay House … in a very creative way') taken and bent: both, in one picture, the blank price tag kept from v1 as the thread"
+ },
+ "look": "bombay-house-night-board-trio-price-tag-on-the-mast",
+ "creditIn": "caption",
+ "chosen": "A",
+ "artShelf": "none",
+ "notesCaricature": "likeness references: assets chandrasekaran-2011.jpg + chandrasekaran-eu-visit.jpg (recent salt-and-pepper hair), noel-tata-banner.jpg, venu-srinivasan.jpg; reference only, no pixel of a photo in the art"
 }

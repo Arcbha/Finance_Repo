@@ -18,14 +18,18 @@
   {
    "stage": "slides-html",
    "at": "2026-11-29T13:26:22Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T13:32:47Z"
   }
  ],
  "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-html",
- "next": "render slides 2,4-8 (pip install running), then s3 composite, carousel.json, audit",
- "updated": "2026-11-29T13:26:23Z",
+ "stage": "slides",
+ "next": "wait poster-artist cover+s3, composite s3, make_json, carousel.py audit, spacer, desk-editor",
+ "updated": "2026-11-29T13:32:48Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
  "agent": "builder",
