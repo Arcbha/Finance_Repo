@@ -9,9 +9,9 @@ Arguments: $ARGUMENTS. The first word is the slug. The quoted text is the editor
 **Colour verdict — every post: reel, carousel, poster (editor 2026-11-29: the colorist learns from the editor's ratings).** Find the post
 folder with a `color.json` (`studio/carousels/<slug>`, `studio/posters/<slug>`, `studio/reels/<slug>` or `reels/<slug>`). Read the colour
 verdict from the notes: a `colour:` / `color:` line, or plain colour words ("love the colours", "palette is dull", "bad shade") →
-`loved` | `fine` | `wrong`, with the editor's words verbatim. In a chat, if the notes say nothing about colour, add it to the one question
-you ask: "Colour: loved / fine / wrong — and why?" (no answer = no colour verdict, carry on). In a build-now run nobody can answer: take it
-from the note or skip it. Then `python3 engine/palette_seeds.py shelf add <post dir> --verdict <v> --note "<the editor's words>"` and pass
+`loved` | `fine` | `wrong`, with the editor's words verbatim. **Never ask the editor for it** (editor 2026-11-29: "No, do the colour
+picking yourself"): judge it from the notes; notes silent on colour → published = `fine` (note "published, no colour comment"),
+not-published = no colour verdict. Then `python3 engine/palette_seeds.py shelf add <post dir> --verdict <v> --note "<the editor's words>"` and pass
 `colour: <v> — «<words>»` to the learner with the rest. A **carousel** (no poster.json, no studio/reels folder): run the learner with
 "/rate colour <slug> — colour: <v> — «<words>» — published: yes|no" (only when there is a colour verdict), show its line, save, done.
 

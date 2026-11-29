@@ -126,6 +126,30 @@ const guilloche = (svg, cx, cy, rings, col, op) => { const g = el('g', { opacity
     for (let a = 0; a <= 360; a += 3) { const t = a * Math.PI / 180, rr = r + 9 * Math.sin(t * 12 + i * .7);
       d += (a ? 'L' : 'M') + (cx + rr * Math.cos(t)).toFixed(1) + ' ' + (cy + rr * Math.sin(t)).toFixed(1); }
     el('path', { d: d + 'Z', fill: 'none', stroke: col, 'stroke-width': 1.6 }, g); } return g; };
+// ---- v3 (editor 2026-11-29: "with peacocks"): the peacock's train feather, drawn in code; colours = the colorist's peacock tokens ----
+const PK = () => C.peacock || (C.cover && C.cover.peacock) || {};
+let fid = 0;
+const feather = (svg, x, y, L, ang, op = 1, opt = {}) => { const P = PK(), tr = P.train || [C.tint, C.base], E = P.eye || {}, d = svg.querySelector('defs') || el('defs', {}, svg), id = 'fb' + (fid++);
+  const g = el('g', { transform: `translate(${x} ${y}) rotate(${ang})`, opacity: op }, svg);
+  const bg = el('linearGradient', { id, x1: 0, y1: 1, x2: 0, y2: 0 }, d);
+  [[0, tr[tr.length - 1]], [.55, tr[0]], [1, tr[Math.min(1, tr.length - 1)]]].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, bg));
+  // barbs: loose filaments, longest where the eye sits, drawn as thin curves both sides of the shaft
+  for (let i = 4; i < 64; i++) { const t = i / 64, yy = -L * t, w = L * .2 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (opt.wide || 1);
+    for (const s of [-1, 1]) el('path', { d: `M0 ${yy.toFixed(1)} Q${(s * w * .55).toFixed(1)} ${(yy - L * .02).toFixed(1)} ${(s * w).toFixed(1)} ${(yy - L * .06).toFixed(1)}`, fill: 'none', stroke: `url(#${id})`, 'stroke-width': Math.max(1.2, L / 260), opacity: .55 + .4 * t }, g); }
+  el('path', { d: `M0 0 Q${L * .03} ${-L * .5} 0 ${-L}`, fill: 'none', stroke: E.ring || tr[0], 'stroke-width': Math.max(2, L / 150), opacity: .9 }, g);
+  // the eye: outer halo, metallic ring, inner band, dark heart-shaped core, one catch-light
+  const ey = -L * .8, s = L * (opt.eye || 1);
+  el('ellipse', { cx: 0, cy: ey, rx: s * .15, ry: s * .2, fill: E.outer || tr[0] }, g);
+  el('ellipse', { cx: 0, cy: ey + s * .012, rx: s * .115, ry: s * .155, fill: E.ring || C.accent }, g);
+  el('ellipse', { cx: 0, cy: ey + s * .025, rx: s * .08, ry: s * .108, fill: E.inner || C.accent }, g);
+  el('path', { d: `M0 ${ey + s * .1} C${-s * .085} ${ey + s * .04} ${-s * .06} ${ey - s * .05} 0 ${ey - s * .02} C${s * .06} ${ey - s * .05} ${s * .085} ${ey + s * .04} 0 ${ey + s * .1} Z`, fill: E.core || C.base }, g);
+  el('ellipse', { cx: -s * .025, cy: ey - s * .005, rx: s * .012, ry: s * .02, fill: E.light || C.type, opacity: .7 }, g);
+  return g; };
+// an engraved feather eye on the brass sheet (replaces v2's round guilloché): concentric teardrops, low opacity, never behind small type
+const eyeEngrave = (svg, cx, cy, rings, col, op) => { const g = el('g', { opacity: op }, svg);
+  for (let i = 0; i < rings; i++) { const rx = 60 + i * 30, ry = 84 + i * 40;
+    el('path', { d: `M${cx} ${cy + ry} C${cx - rx * 1.25} ${cy + ry * .45} ${cx - rx} ${cy - ry * .9} ${cx} ${cy - ry} C${cx + rx} ${cy - ry * .9} ${cx + rx * 1.25} ${cy + ry * .45} ${cx} ${cy + ry} Z`, fill: 'none', stroke: col, 'stroke-width': 1.6 }, g); }
+  return g; };
 const tray = (svg, top, id) => { const br = C.brass_ramp, d = svg.querySelector('defs') || el('defs', {}, svg);
   grad(svg, 'tv' + id, [C.ground[1], C.base], 0, 0, 0, 1); grad(svg, 'rim' + id, [br[3], br[2], br[1]], 0, 0, 0, 1);
   el('rect', { x: 0, y: top, width: 1080, height: 1350 - top, fill: 'url(#tv' + id + ')' }, svg);
@@ -133,15 +157,18 @@ const tray = (svg, top, id) => { const br = C.brass_ramp, d = svg.querySelector(
   el('rect', { x: 0, y: top - 14, width: 1080, height: 22, fill: 'url(#rim' + id + ')' }, svg);
   for (let x = 18; x < 1080; x += 36) el('circle', { cx: x, cy: top - 3, r: 4, fill: br[4], opacity: .8 }, svg);
   el('rect', { x: 0, y: top + 8, width: 1080, height: 18, fill: C.base, opacity: .35 }, svg); };
-const brassWorld = (svg, n, trayTop, gx = 900, gy = 260) => {
-  guilloche(svg, gx, gy, 9, C.type_dark, .14);
-  guilloche(svg, gx, gy, 9, C.brass_ramp[1], .18);
+const brassWorld = (svg, n, trayTop, gx = 900, gy = 260, plumes = 'pair') => {
+  eyeEngrave(svg, gx, gy, 9, C.type_dark, .14);
+  eyeEngrave(svg, gx, gy, 9, C.brass_ramp[1], .18);
   // engraved sunburst from the top-right corner, like the lid lining of a jewellery box: alternate wedges in pale brass
   const sb = el('g', {}, svg), R = 2000, N = 36;
   for (let i = 0; i < N; i += 2) { const a0 = Math.PI / 2 + i * Math.PI / 2 / N, a1 = a0 + Math.PI / 2 / N;
     el('path', { d: `M1080 0 L${1080 + R * Math.cos(a0)} ${R * Math.sin(a0)} L${1080 + R * Math.cos(a1)} ${R * Math.sin(a1)} Z`, fill: C.brass_ramp[3], opacity: .7 }, sb); }
   guilloche(svg, 140, 1000, 7, C.brass_ramp[1], .14);
-  if (trayTop) tray(svg, trayTop, n); };
+  if (trayTop) { tray(svg, trayTop, n);
+    // peacock feathers laid on the velvet tray, eyes toward the middle, clear of the content above
+    if (plumes === 'pair' || plumes === 'left') feather(svg, -40, trayTop + 120, 520, 80, .96);
+    if (plumes === 'pair') feather(svg, 1120, trayTop + 70, 470, -98, .9); } };
 const ring = (svg, cx, cy, r, lit) => { const br = C.brass_ramp, gl = C.glint_ramp;
   el('ellipse', { cx, cy: cy + r * 1.05, rx: r * 1.1, ry: r * .22, fill: C.base, opacity: .55 }, svg);
   el('circle', { cx, cy, r, fill: 'none', stroke: br[1], 'stroke-width': r * .26 }, svg);
@@ -214,6 +241,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
     txt(svg, x, 930, gl, c.ink, 28, 'start', 700); txt(svg, x + 2 * cr + 20, 1070, fl, c.ink, 28, 'start', 700); };
   col(72, '27 May', 1.58, 15800, 'Gold: ₹1.58 lakh', 'Fee: ₹15,800');
   col(560, '27 November', 1.25, 12500, 'Gold: ₹1.25 lakh', 'Fee: ₹12,500');
+  feather(svg, 1010, 1420, 330, -14, .8); feather(svg, 1100, 1400, 260, -32, .6);   // a peacock's train trailing in at the corner
 })();
 
 // ---- slide 6 (chart): three jewellery chains from one gold baseline, 1 Jan → 27 Nov 2026, with the reader's ₹1 lakh in each ----
@@ -237,6 +265,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   document.getElementById('tone7a').style.background = c.soft; document.getElementById('tone7b').style.background = c.ground[0];
   el('defs', {}, svg); folds(svg, 7, .9, C.tint); grain(svg, { glow_x: 740, glow_y: 760, glow_r: 520, glow_max: .25 });
   el('rect', { x: 466, y: 556, width: 546, height: 478, rx: 10, fill: 'none', stroke: C.brass_ramp[2], 'stroke-width': 5 }, svg);
+  feather(svg, 300, 866, 290, -16, .95);   // one feather beside the portrait, like a quill in the showroom's pen-stand
   txt(svg, 72, 900, 'T. S. Kalyanaraman,', c.ink, 28, 'start', 700);
   txt(svg, 72, 952, 'chairman and managing', c.soft, 28, 'start', 600);
   txt(svg, 72, 1004, 'director, Kalyan Jewellers', c.soft, 28, 'start', 600);
@@ -245,7 +274,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
 // ---- slide 8: the brass bench close: an open velvet ring box on the tray, a sapphire ring lit inside it, the engraved sheet above ----
 (function () {
   const svg = document.getElementById('a8'), c = S(8), br = C.brass_ramp, gl = C.glint_ramp;
-  brassWorld(svg, 8, 1080, 900, 180);
+  brassWorld(svg, 8, 1080, 900, 180, 'left');
   const bx = 600, by = 1010;
   grad(svg, 'box8', [C.tint, C.base], 0, 0, 0, 1); grad(svg, 'lid8', [C.ground[1], C.tint], 0, 0, 0, 1);
   el('ellipse', { cx: bx + 190, cy: by + 300, rx: 300, ry: 34, fill: C.base, opacity: .6 }, svg);
