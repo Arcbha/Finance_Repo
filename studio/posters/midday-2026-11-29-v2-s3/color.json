@@ -13,13 +13,13 @@
    "p0359",
    "p0342"
   ],
-  "how": "p0359 Earthy Delight gave one relationship: a hot warm spike far across the wheel from a deep green, plus a pale sea-mint; its brick/vermilion pushed to a vote-pink #FF3D7F (no orange, last-5 had #FF6A1F) and its mint lifted to verdigris #8FD3BE. p0342 Earth Tones gave the deep green-black + buff pairing; its buff #C2A878 lightened into Bombay House stone #E8D6A8/#F0E3BF and its green-black dropped to a true black point #07140E. No other seed colour kept."
+  "how": "p0359 Earthy Delight gave one relationship: a hot warm spike far across the wheel from a deep green, plus a pale sea-mint; its brick/vermilion pushed to an orchid vote-pink #FF66C4 (no orange, last-5 had #FF6A1F) and its mint lifted to verdigris #8FD3BE. p0342 Earth Tones gave the deep green-black + buff pairing; its buff #C2A878 lightened into Bombay House stone #E8D6A8/#F0E3BF and its green-black dropped to a true black point #07140E. No other seed colour kept."
  },
  "theme": "boardroom-baize",
- "idea": "Boardroom baize and Bombay House stone: dark slides are the green baize of the boardroom table at night, light slides are the buff stone of the Tata HQ in daylight; one hot vote-pink marks the hand that tips it (the hero figure, Chandrasekaran's tie, the 4-1), verdigris (copper patina on old Bombay domes) is the other side: the trusts, the court, the January hearing.",
- "accent": "#FF3D7F",
- "accent_on_light": "#A3124A",
- "highlight": "#FFB0C6",
+ "idea": "Boardroom baize and Bombay House stone: dark slides are the green baize of the boardroom table at night, light slides are the buff stone of the Tata HQ in daylight; one hot orchid vote-pink marks the hand that tips it (the hero figure, Chandrasekaran's tie, the 4-1), verdigris (copper patina on old Bombay domes) is the other side: the trusts, the court, the January hearing.",
+ "accent": "#FF66C4",
+ "accent_on_light": "#9C1468",
+ "highlight": "#FFC2E4",
  "counter": "#8FD3BE",
  "counter_on_light": "#1A5E4D",
  "gain": "#9FE6A8",
@@ -40,11 +40,11 @@
  "hairline": "rgba(243,235,218,0.18)",
  "rule": "rgba(14,33,24,0.14)",
  "glow_ramp": [
-  "#7A0F33",
-  "#C8245C",
-  "#FF3D7F",
-  "#FF8FB2",
-  "#FFE1EA"
+  "#7A1356",
+  "#C93A92",
+  "#FF66C4",
+  "#FF9ED8",
+  "#FFE3F3"
  ],
  "skin": {
   "shadow": "#6E4030",
@@ -83,7 +83,7 @@
    "#F0E3BF"
   ],
   "type": "#0E2118",
-  "accent_role": "vote-pink is the thread: glow/rim on the baize-night slides, a pale pink band behind ink type (and deep raspberry #A3124A marks) on the stone slides",
+  "accent_role": "orchid vote-pink is the thread: glow/rim on the baize-night slides, a pale pink band behind ink type (and deep raspberry #9C1468 marks) on the stone slides",
   "counter_role": "verdigris #8FD3BE on dark / #1A5E4D on stone: the trusts, the court, RBI's rule; lines, brackets, rules; labels stay in type colour"
  },
  "cover": {
@@ -93,15 +93,15 @@
    "#1C4A34"
   ],
   "glow": [
-   "#7A0F33",
-   "#C8245C",
-   "#FF3D7F",
-   "#FF8FB2",
-   "#FFE1EA"
+   "#7A1356",
+   "#C93A92",
+   "#FF66C4",
+   "#FF9ED8",
+   "#FFE3F3"
   ],
   "glow_note": "pink only on the hero word/number and Chandrasekaran's one detail, 3-6 % of frame; Bombay House stone lit buff #E8D6A8 at ~20-30 % brightness from below",
   "title": "#F3EBDA",
-  "kicker": "#FF3D7F",
+  "kicker": "#FF66C4",
   "date_label": "#BDB59B",
   "counter": "#8FD3BE",
   "plate": "rgba(7,20,14,0.64)",
@@ -119,13 +119,13 @@
    ],
    "ink": "#F3EBDA",
    "soft": "#BDB59B",
-   "accent": "#FF3D7F",
+   "accent": "#FF66C4",
    "counter": "#8FD3BE",
    "gain": "#9FE6A8",
    "loss": "#FF9A84",
    "palette": {
     "ground": "#07140E",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "light",
    "duotone": {
@@ -141,16 +141,16 @@
    ],
    "ink": "#0E2118",
    "soft": "#3A4636",
-   "accent": "#A3124A",
-   "highlight": "#FFB0C6",
-   "highlight_note": "pale vote-pink band behind ink type on the one key figure, never pink text on stone",
+   "accent": "#9C1468",
+   "highlight": "#FFC2E4",
+   "highlight_note": "pale orchid vote-pink band behind ink type on the one key figure, never pink text on stone",
    "counter": "#1A5E4D",
    "gain": "#1E6B3A",
    "loss": "#A8321E",
    "rule": "rgba(14,33,24,0.14)",
    "palette": {
     "ground": "#E8D6A8",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "dark",
    "duotone": {
@@ -172,13 +172,13 @@
    ],
    "ink": "#F3EBDA",
    "soft": "#BDB59B",
-   "accent": "#FF3D7F",
+   "accent": "#FF66C4",
    "counter": "#8FD3BE",
    "gain": "#9FE6A8",
    "loss": "#FF9A84",
    "palette": {
     "ground": "#0F2A1E",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "light",
    "duotone": {
@@ -195,16 +195,16 @@
    ],
    "ink": "#0E2118",
    "soft": "#3A4636",
-   "accent": "#A3124A",
-   "highlight": "#FFB0C6",
-   "highlight_note": "pale vote-pink band behind ink type on the one key figure, never pink text on stone",
+   "accent": "#9C1468",
+   "highlight": "#FFC2E4",
+   "highlight_note": "pale orchid vote-pink band behind ink type on the one key figure, never pink text on stone",
    "counter": "#1A5E4D",
    "gain": "#1E6B3A",
    "loss": "#A8321E",
    "rule": "rgba(14,33,24,0.14)",
    "palette": {
     "ground": "#F0E3BF",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "dark",
    "duotone": {
@@ -227,20 +227,20 @@
    ],
    "ink": "#F3EBDA",
    "soft": "#D3CCB4",
-   "accent": "#FF3D7F",
+   "accent": "#FF66C4",
    "counter": "#8FD3BE",
    "gain": "#9FE6A8",
    "loss": "#FF9A84",
    "palette": {
     "ground": "#1C4A34",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "light",
    "duotone": {
     "shadow": "#06120C",
     "highlight": "#E8D6A8"
    },
-   "note_role": "WILD by ground: boardroom baize mid-green, stone type 8.5:1; pink only on figures >= 48 px (3.0:1 on #1C4A34)"
+   "note_role": "WILD by ground: boardroom baize mid-green, stone type 8.5:1; pink only on figures >= 48 px (3.82:1 on #1C4A34)"
   },
   "6": {
    "ground": [
@@ -249,16 +249,16 @@
    ],
    "ink": "#0E2118",
    "soft": "#3A4636",
-   "accent": "#A3124A",
-   "highlight": "#FFB0C6",
-   "highlight_note": "pale vote-pink band behind ink type on the one key figure, never pink text on stone",
+   "accent": "#9C1468",
+   "highlight": "#FFC2E4",
+   "highlight_note": "pale orchid vote-pink band behind ink type on the one key figure, never pink text on stone",
    "counter": "#1A5E4D",
    "gain": "#1E6B3A",
    "loss": "#A8321E",
    "rule": "rgba(14,33,24,0.14)",
    "palette": {
     "ground": "#E8D6A8",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "dark",
    "duotone": {
@@ -280,13 +280,13 @@
    ],
    "ink": "#F3EBDA",
    "soft": "#BDB59B",
-   "accent": "#FF3D7F",
+   "accent": "#FF66C4",
    "counter": "#8FD3BE",
    "gain": "#9FE6A8",
    "loss": "#FF9A84",
    "palette": {
     "ground": "#07140E",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "light",
    "duotone": {
@@ -301,16 +301,16 @@
    ],
    "ink": "#0E2118",
    "soft": "#3A4636",
-   "accent": "#A3124A",
-   "highlight": "#FFB0C6",
-   "highlight_note": "pale vote-pink band behind ink type on the one key figure, never pink text on stone",
+   "accent": "#9C1468",
+   "highlight": "#FFC2E4",
+   "highlight_note": "pale orchid vote-pink band behind ink type on the one key figure, never pink text on stone",
    "counter": "#1A5E4D",
    "gain": "#1E6B3A",
    "loss": "#A8321E",
    "rule": "rgba(14,33,24,0.14)",
    "palette": {
     "ground": "#F0E3BF",
-    "accent": "#FF3D7F"
+    "accent": "#FF66C4"
    },
    "chromeInk": "dark",
    "duotone": {
@@ -327,7 +327,7 @@
    "chromeColors": {
     "wm": "#3A4636",
     "brand": "#0E2118",
-    "swipe": "#A3124A"
+    "swipe": "#9C1468"
    },
    "role": "follow slide: the three caricatures"
   }
@@ -335,21 +335,21 @@
  "contrasts": {
   "type_on_base": 15.87,
   "type_soft_on_base": 9.19,
-  "accent_on_base": 5.58,
-  "accent_on_0F2A1E": 4.54,
-  "accent_on_baize_1C4A34": 3.0,
+  "accent_on_base": 7.13,
+  "accent_on_0F2A1E": 5.8,
+  "accent_on_baize_1C4A34": 3.82,
   "type_on_baize": 8.52,
   "counter_on_base": 10.96,
   "ink_on_stone": 11.7,
-  "accent_ink_on_stone": 5.33,
+  "accent_ink_on_stone": 5.39,
   "counter_ink_on_stone": "~4.9 (lines only)",
   "gain_on_stone": 4.54,
   "loss_on_stone": 4.65,
-  "ink_on_pink_band": 9.83,
+  "ink_on_pink_band": 11.28,
   "loss_dark": 9.15,
   "gain_dark": 12.87
  },
- "why": "v1 read the books and the editor found it a dampener; v2 is the room and the people. Pink on baize is a complementary temperature split (COLOR.md: deep + pale of different temperature, spike far on the wheel), stone gives the light grounds a real place. Novelty: pink #FF3D7F is far from the last 5 accents (cyan, lemon, champagne, turquoise, orange, violet-magenta); baize green-black and buff stone are ground families not in the last 5 (navy, maroon, brown-black, indigo, graphite, aubergine / blush, peach, oat, fog).",
+ "why": "v1 read the books and the editor found it a dampener; v2 is the room and the people. Pink on baize is a complementary temperature split (COLOR.md: deep + pale of different temperature, spike far on the wheel), stone gives the light grounds a real place. Novelty: pink #FF66C4 is far from the last 5 accents (cyan, lemon, champagne, turquoise, orange, violet-magenta); baize green-black and buff stone are ground families not in the last 5 (navy, maroon, brown-black, indigo, graphite, aubergine / blush, peach, oat, fog).",
  "previous": "midday-2026-11-29 v1 maroon/lemon on blush; evening-2026-11-29 lagoon/indigo; evening-2026-11-29-2 orange/graphite; gold-rebound champagne/brown-black; postmarket-2026-11-27 cyan/navy",
  "approved": [
   "#06120C",
@@ -364,15 +364,15 @@
   "#2B3B31",
   "#3A4636",
   "#6E4030",
-  "#7A0F33",
+  "#7A1356",
   "#8E8C80",
   "#8FD3BE",
+  "#9C1468",
   "#9FE6A8",
-  "#A3124A",
   "#A8321E",
   "#B5774F",
   "#BDB59B",
-  "#C8245C",
+  "#C93A92",
   "#D3CCB4",
   "#D9D4C6",
   "#DCA27C",
@@ -380,19 +380,20 @@
   "#F0E3BF",
   "#F1CBA6",
   "#F3EBDA",
-  "#FF3D7F",
-  "#FF8FB2",
+  "#FF66C4",
   "#FF9A84",
-  "#FFB0C6",
-  "#FFE1EA",
+  "#FF9ED8",
+  "#FFC2E4",
+  "#FFE3F3",
   "rgba(14,33,24,0.14)",
   "rgba(143,211,190,0.45)",
   "rgba(232,214,168,0.25)",
   "rgba(240,227,191,0.82)",
   "rgba(243,235,218,0.10)",
   "rgba(243,235,218,0.18)",
-  "rgba(255,61,127,0.30)",
-  "rgba(255,61,127,0.85)",
+  "rgba(255,102,196,0.30)",
+  "rgba(255,102,196,0.85)",
   "rgba(7,20,14,0.64)"
- ]
+ ],
+ "rotation_fix": "2026-11-29: accent #FF3D7F was \u0394E 7 from reel balrampur-chini-pla-plant's #FF3D8B on a near-black ground; moved to orchid #FF66C4 (\u0394E \u2265 22 from every recent accent), grounds kept"
 }
