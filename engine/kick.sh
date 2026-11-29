@@ -27,14 +27,21 @@ w=$(python3 -c "import sys,json;sys.path.insert(0,'engine');import build_now as 
 if w:
     j=json.loads(w[0].read_text());j['kicked_at']=datetime.now().astimezone().isoformat(timespec='seconds');w[0].write_text(json.dumps(j,indent=2)+'\\n');print(w[0].stem)")
 [ -n "$w" ] && echo "KICK nudged $w" && n=$(( ${n:-0} + 1 ))
-if [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; then
+# the day's top 20 Coolors trending palettes → studio/palettes/library.json, once a day (editor 2026-11-29: "everyday it should
+# go on coolers website … download top 20 trending palettes and save it"). This cloud session reaches Coolors; GitHub runners time out.
+pal=$(timeout 240 python3 engine/palette_seeds.py daily 2>/dev/null | tail -1 || true)
+echo "${pal:-✗ palettes daily · no answer}"
+p=0; [ -n "$(git status --porcelain studio/palettes)" ] && p=1
+if { [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; } && [ "$p" = "0" ]; then
   echo "KICK nothing due"; exit 0
 fi
-git add -A studio/schedule studio/artwork news/deepdive
-git commit -q -m "schedule: kick — ${n} run(s) queued for build-now"
+git add -A studio/schedule studio/artwork news/deepdive studio/palettes
+if [ "${n:-0}" = "0" ]; then git commit -q -m "schedule: kick — palettes $(date +%F)"
+else git commit -q -m "schedule: kick — ${n} run(s) queued for build-now"; fi
 ok=""
 for i in 1 2 3 4; do git push -q -u origin "HEAD:$branch" && ok=1 && break; sleep $((i*4)); done
 if [ -z "$ok" ]; then branch="claude/kick-$(date +%Y%m%d-%H%M%S)"; git push -q -u origin "HEAD:$branch"; fi
-echo "KICK queued ${n} on $branch — automerge lands it on main and starts build-now"
+if [ "${n:-0}" = "0" ]; then echo "KICK palettes saved on $branch — automerge lands it on main"
+else echo "KICK queued ${n} on $branch — automerge lands it on main and starts build-now"; fi
 }
 main "$@"; exit
