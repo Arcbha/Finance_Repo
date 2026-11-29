@@ -1,5 +1,5 @@
 PASS
-carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:11 UTC
+carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:16 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -23,7 +23,7 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:11 UTC
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Familjen Grotesk is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.0/43% · 2: 3.6/31% · 3: 3.4/39% · 4: 3.5/45% · 5: 3.7/35% · 6: 3.6/37% · 7: 3.2/47% · 8: 3.8/35% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.0/44% · 2: 3.6/31% · 3: 3.4/39% · 4: 3.5/45% · 5: 3.7/35% · 6: 3.6/37% · 7: 3.2/47% · 8: 3.8/35% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · Kalyan Jewellers, Senco Gold in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Cover ticker · NSE: KALYANKJIL at 28px · want a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. 'NSE: KALYANKJIL' (editor 2026-11-29, COVER-PLAYBOOK §1)
@@ -40,7 +40,7 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:11 UTC
 ✓ Headline + CTA rest · no resting headline pattern · CTA send-to (last: comment-pick, save-question) · want template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6)
 ✓ Artwork shelf · none — v2 of a published post: the post's own world (temple-jewellery brass bench) continues; the editor: own art is fine when appealing and in context · want the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e)
 ✓ Screenshot + loop · screenshot slide 2 · cover loops · want one slide passes the screenshot test (stands alone when forwarded); the deep-dive cover is a loop that opens and ends on the finished poster (SHAPES §5–6)
-✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Shareable · every video slide has audio · 10 MB in all · want every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 opens on its finished cover · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · evening-2026-11-29-v2-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · flat editorial illustration drawn in code on bottle-green velvet: matte tarnished gold against off-white notes, one sapphire glint, grotesk claim · focal: a jeweller holding two stacks at the same height: a short pile of dull gold biscuits and a tall tower of rupee note bundles with a blue gem on top · tension: shrank · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
@@ -58,7 +58,7 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:11 UTC
 ✓ Follow slide · solo follow slide · line `price-no-surprise` · want the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md)
 ✓ Carousel framework · cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · signature-follow · explainer · wild · proof · explainer · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
-✓ Music licence · Squeeze (Rupee Mechanics synthwave) · Rupee Mechanics (composed in code, engine/synthwave.py) · CC0 1.0 · want CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY
+✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks
 ✓ Photo resolution · all ≥ 1000 px short side · want ≥ 1000 px
