@@ -159,7 +159,7 @@ market days (midday: every day). The agenda, the usually-not-a-repeat rule (the 
   **Skip today** writes `status: skipped`. At the build time `schedule.py github-queue` → `deepdive_skip`: chosen/building/built/skipped
   → nothing; else `status: auto`, `chosen = top` → build. Evening only: every account < 15 % weekly → skipped.
 - The app's Midday / Evening switch sets `enabled` on both runs of that edition (menu + build).
-- Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `PREFER=<request prefer> accounts.py order`.
+- Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `accounts.py order` → the account with the most weekly usage left first (editor 2026-11-29; `prefer` is ignored).
 
 ## Two clocks (E-057, 2026-11-27)
 
@@ -180,8 +180,9 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 - **Artwork = bookmarks:** a scheduled run takes the editor's pick, else the oldest unused bookmark picture — never one that
   was used before. None left → no artwork (code-built cover) and `studio/artwork/status.json` `missed` + `exhausted`, which
   RM Inbox shows as a notification at the top. The "shelf" (`studio/artwork/`) is only the copy of the picture a post took.
-- **Accounts:** `main` = **Account Google** (tried first), `B` = **Account Outlook**, `A` if ever added. Each request
-  starts on its preferred account if that has ≥ 60 % of its 5-hour window left, else on the one with the most left; a usage
+- **Accounts:** `main` = **Account Google**, `B` = **Account Outlook**, `A` if ever added. Each request starts on the
+  account with the most **weekly** usage left (editor 2026-11-29; ties → more 5-hour window left, a spent 5-hour window goes
+  after); a usage
   limit mid-run → the same task continues on the next account from the files on disk; every account limited and the first
   reset ≤ 40 min away → the run waits for it; otherwise the request is parked until its reset and restarted by the build-now
   cron or the RM kick (`engine/kick.sh` nudges parked requests whose reset has passed).

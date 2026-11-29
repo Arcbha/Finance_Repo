@@ -10,7 +10,7 @@ pre-market, post-market, midday or evening work.
 
 ## 1. Four posts, four different jobs
 
-| Post | Time (IST, market days) | Job | Shape | Account |
+| Post | Time (IST, market days) | Job | Shape | Account (old plan — §6: most weekly left now wins) |
 |---|---|---|---|---|
 | **Pre-market** | 07:00 build | the **morning roundup**: the 4–5 things to know before 9:15 | many stories, one frame each | Google |
 | **Midday deep dive** | menu 11:30 → build 12:30 (every day — weekends and NSE holidays too) | **one subject that is in play today**, explained to the bone: why it is moving / mattering *now*, the mechanism, what to watch | one subject, 8 slides | Outlook |
@@ -82,9 +82,10 @@ Slugs `midday-<date>` and `evening-<date>`. Two sources per figure, ET/Mint + a 
 the outlet never named on screen. A post is ready only with the engine audit PASS and the desk-editor PASS.
 
 ## 6. Accounts (Claude plan usage)
-A carousel uses about half of one account's 5-hour window. Each post has a preferred account (table above) so that each carousel
-starts a fresh window: Account Google (`main`) → 07:00, 15:20 (+ the two menus); Account Outlook (`B`) → 12:30, 19:30. Before a run, `engine/claude_usage.py` reads both
-accounts; the preferred one is used unless it has < 60 % of its 5-hour window left, then the account with more left
-(engine/accounts.py `order`). Every account at its limit → the run waits and continues by itself after the reset.
+A carousel uses about half of one account's 5-hour window. **Every auto run starts on the account with the most WEEKLY usage
+left** (editor 2026-11-29: "For auto runs, place the account which has most weekly usage left use always that first"): before a
+run `engine/claude_usage.py` reads every account and `engine/accounts.py order` sorts them by weekly % left (ties → more 5-hour
+window left; an account whose 5-hour window is spent, < 5 % left, goes after the ones that can start now). The Account column
+above is history only; the per-post preference no longer decides. Every account at its limit → the run waits and continues by itself after the reset.
 **Weekly guard:** when every account has < 15 % of its weekly limit left, the evening deep dive is skipped that day (pre, post and
 midday still run). Watch the weekly bars in RM Inbox → Pre & Post → Claude usage left.

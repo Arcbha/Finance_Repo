@@ -2,20 +2,19 @@
 """engine/accounts.py — which Claude account a GitHub run uses (editor, 2026-11-26: "2 Claude Code accounts to have more
 tokens … if it falls with token exhaustion automatically switch to the next account").
 
-Names (editor 2026-11-27): "main" (CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY) = **Account Google**, tried first;
+Names (editor 2026-11-27): "main" (CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY) = **Account Google**;
 "B" (CLAUDE_TOKEN_B / ANTHROPIC_API_KEY_2) = **Account Outlook**; "A" (CLAUDE_TOKEN_A) = Account A, if ever added.
 Accounts are GitHub Actions secrets: CLAUDE_TOKEN_A, CLAUDE_TOKEN_B (each made with `claude setup-token` on that account),
 plus the original CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY as "main". engine/claude_run.sh asks for an order, runs
 Claude with the first token, and on a usage-limit message marks that account limited and continues the SAME task with the
 next one (the files on disk carry the progress). State: studio/schedule/accounts.json (committed by the workflow).
 
-    python3 engine/accounts.py order A B main     → the labels to try, best first: free accounts in the given order, then
+    python3 engine/accounts.py order A B main     → the labels to try, best first: free accounts by weekly usage left (most first), then
                                                    limited ones, earliest reset first (a 5-hour window counts from the
                                                    session's start, so a reset can come sooner than expected — a limited
                                                    account is still tried last rather than skipped)
-    PREFER=<label> python3 engine/accounts.py order …  → the preferred account first (studio/schedule/DEEPDIVE.md §6) unless
-                                                   studio/usage.json shows it under 60 % of its 5-hour window left; then the
-                                                   free accounts with the most 5-hour usage left first
+                                                   Free accounts are ordered by WEEKLY usage left, most first (editor
+                                                   2026-11-29); a spent 5-hour window (< 5 % left) goes after; PREFER is ignored
     python3 engine/accounts.py limited <label> <log file>   → record the limit (reset time read from the message, else
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
@@ -57,19 +56,19 @@ def until(a):
 
 
 def by_usage(labels, prefer=""):
-    """order free accounts: the preferred one first if it has ≥ 60 % of its 5-hour window left, then by 5-hour usage left
-    (studio/usage.json from engine/claude_usage.py; accounts without a reading keep their place)"""
+    """order free accounts: the most WEEKLY usage left first, always (editor 2026-11-29: "For auto runs, place the account
+    which has most weekly usage left use always that first"); ties → more 5-hour window left. An account whose 5-hour window
+    is spent (< 5 % left) can't start now, so it goes after the ones that can. Readings from studio/usage.json
+    (engine/claude_usage.py, read just before every run); an account without a reading counts as 50 % and keeps its place.
+    `prefer` (the old per-post account plan) no longer decides anything."""
     try:
         u = {a["label"]: a for a in json.loads((ROOT / "studio/usage.json").read_text()).get("accounts", []) if a.get("ok")}
     except (OSError, ValueError):
         u = {}
-    left = lambda l: ((u.get(l) or {}).get("session") or {}).get("left")
-    weekly = lambda l: ((u.get(l) or {}).get("weekly") or {}).get("left")
-    score = lambda l: -1 if weekly(l) is not None and weekly(l) < 5 else (left(l) if left(l) is not None else 50)
-    out = sorted(labels, key=lambda l: -score(l))                       # stable: equal scores keep the given order
-    if prefer in labels and (left(prefer) is None or left(prefer) >= 60) and (weekly(prefer) is None or weekly(prefer) >= 5):
-        out = [prefer] + [l for l in out if l != prefer]
-    return out
+    pct = lambda l, k: ((u.get(l) or {}).get(k) or {}).get("left")
+    val = lambda l, k: pct(l, k) if pct(l, k) is not None else 50
+    spent = lambda l: pct(l, "session") is not None and pct(l, "session") < 5
+    return sorted(labels, key=lambda l: (spent(l), -val(l, "weekly"), -val(l, "session")))   # stable: ties keep the given order
 
 
 def reset_from(text):

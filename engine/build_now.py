@@ -33,7 +33,8 @@ IST = ZoneInfo("Asia/Kolkata")
 KINDS = ("carousel", "poster", "reel", "premarket", "postmarket", "menu", "midday", "evening", "revise", "rate", "resume", "study", "continue")   # menu/midday/evening: studio/schedule/DEEPDIVE.md   # study: /study on new references (queued by the hourly scheduler)
 
 
-# the preferred Claude account per kind when a request names none (app taps) — studio/schedule/DEEPDIVE.md §6
+# the old preferred Claude account per kind — recorded on the request only; accounts.py order now ignores it and starts on
+# the account with the most weekly usage left (editor 2026-11-29, studio/schedule/DEEPDIVE.md §6)
 PREFER = {"premarket": "main", "postmarket": "main", "menu": "main", "midday": "B", "evening": "B"}   # main = Account Google (audit 2026-11-27: "A" named no account)
 
 

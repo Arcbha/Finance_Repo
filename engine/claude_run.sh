@@ -8,9 +8,9 @@
 set -u
 PROMPT="$1"; LOG="$2"; shift 2
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
-have=(); for l in main B A; do   # Google first, then Outlook, then A (editor 2026-11-27)
+have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
-python3 engine/claude_usage.py >/dev/null 2>&1 || true     # fresh usage left → accounts.py order (PREFER = the request's preferred account)
+python3 engine/claude_usage.py >/dev/null 2>&1 || true     # fresh usage left → accounts.py order: most WEEKLY usage left first (editor 2026-11-29)
 unset CLAUDE_TOKEN_A CLAUDE_TOKEN_B OAUTH_SECRET KEY_SECRET
 if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > /tmp/claude_status; exit 1; fi
 : > "$LOG"; cp "$PROMPT" /tmp/claude_prompt.md
