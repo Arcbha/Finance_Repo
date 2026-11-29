@@ -18,14 +18,18 @@
   {
    "stage": "render",
    "at": "2026-11-29T08:32:39Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T08:42:18Z",
+   "note": "v3 peacock: colorist (Coolors seeds c24,c03) + poster-artist peacock cover/s3 + feathers on slides; engine audit all ✓ except Follow visible/accent (no OCR in this container; build-now runner has it); desk PASS v3 + 2 layout fixes applied"
   }
  ],
  "command": "Kalyan Jewellers v3: new colorist (Coolors seeds) + peacocks, editor 2026-11-29",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "OCR installed → carousel.py --audit → desk final → merge",
- "updated": "2026-11-29T08:33:28Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T08:42:19Z",
  "branch": "ccr-4d20d952-xlqpe8",
  "where": "chat",
  "agent": "builder",

@@ -159,7 +159,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#111850}
 <path id="ghostR" d="" fill="none" stroke="#F5EDE6" stroke-width="2" stroke-dasharray="7 6" opacity="0.85"/>
 <circle id="may" cx="0" cy="0" r="0.1" fill="none"/>
 <!-- the scale's tags -->
-<circle id="anchorL" cx="365" cy="928" r="0.1" fill="none"/><circle id="anchorR" cx="725" cy="928" r="0.1" fill="none"/>
+<circle id="anchorL" cx="365" cy="928" r="0.1" fill="none"/><circle id="anchorR" cx="765" cy="928" r="0.1" fill="none"/>
 </g>
 
 <!-- ===== the cover's peacock, back: it walks in along the bank's counter and audits the gold pan, beak at the biscuits ===== -->
@@ -310,7 +310,8 @@ window.posterReady = async () => {
   let a = box('anchorL'); put('tagL', a.x, a.y, 0.5, 0);
   a = box('anchorR'); put('tagR', a.x, a.y, 0.5, 0);
   a = box('bankPlate'); put('bank', a.x + a.width / 2, a.y + a.height / 2 + 1, 0.5, 0.5);
-  a = box('may'); put('mayL', a.x, a.y, 1, 0.5);
+  a = box('ghostR'); { const pole = box('bank'), gapL = pole.x + pole.width / 2 + 12, gapR = a.x;
+    put('mayL', (gapL + gapR) / 2, a.y + a.height / 2, 0.5, 0.5); }   // v3: centred between the pole and the dashed May stack (desk 2026-11-29)
   const f = document.getElementById('follow').getBoundingClientRect(), y = (f.top + f.bottom) / 2 + 1;
   const L = document.getElementById('inlayL'), D = document.getElementById('inlayD');
   L.setAttribute('x1', (f.right + 34).toFixed(1)); L.setAttribute('y1', y.toFixed(1)); L.setAttribute('y2', y.toFixed(1));
