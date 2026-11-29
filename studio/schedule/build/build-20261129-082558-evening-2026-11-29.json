@@ -1,0 +1,8 @@
+{
+  "slug": "evening-2026-11-29",
+  "kind": "revise",
+  "note": "Finish this post: the first run stopped early (E-065) with the spacer still in the background. Run every agent in the foreground. 1) spacer fix; 2) fix the 4 failing gates: Script rulebook (REHOOK 2 before BODY 3; REHOOK 1 sentence word for word in the narration), Type ladder (slide 1's 16 px words — only 28/44/96 + one hero), Depth (not flat) on the flat slides via the colorist's depth tokens, Follow visible (slide 3's 'Follow Rupee Mechanics' must read on the render, accent footer, ≥ 3:1); also the small grey text on slides 4, 5 and 7 must meet the type ladder and contrast; 3) python3 engine/carousel.py until audit PASS; 4) desk-editor final (max 2 loops) and record it in desk.md. Keep the cover, the peacock on slide 3, and the story. Editor's 2026-11-28 rules apply: no arrow on slide 3, coverEcho, readable coloured text, nothing off the slide or struck through by art.",
+  "added": "2026-11-29T02:55:58.000Z",
+  "status": "pending",
+  "by": "claude-chat"
+}
