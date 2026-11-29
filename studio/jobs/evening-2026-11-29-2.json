@@ -30,14 +30,18 @@
   {
    "stage": "desk",
    "at": "2026-11-29T04:55:19Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T04:55:31Z",
+   "note": "shape pilot 1 (case-file): audit PASS, desk PASS loop 2"
   }
  ],
  "command": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "next": "desk-editor final → fixes → done",
- "updated": "2026-11-29T04:55:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T04:55:32Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
  "agent": "desk-editor",
