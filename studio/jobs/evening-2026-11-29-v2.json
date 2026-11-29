@@ -15,17 +15,22 @@
    "stage": "adopted",
    "at": "2026-11-29T06:27:22Z",
    "note": "from ccr-bad316cd-cn4adn into ccr-1f144d98-vc7wbc"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-29T06:27:50Z",
+   "note": "resumed in session_018j86vv: cover loop + s3 art"
   }
  ],
  "command": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
+ "stage": "cover",
  "next": "cover + s3 (poster-artist) → render/audit → desk + cold read",
- "updated": "2026-11-29T06:27:22Z",
+ "updated": "2026-11-29T06:27:51Z",
  "branch": "ccr-1f144d98-vc7wbc",
  "where": "chat",
- "agent": "builder",
+ "agent": "poster-artist",
  "progress": "6/8",
  "session_url": "https://claude.ai/code/session_018j86vvAywRB96HQwyvF9cu"
 }
