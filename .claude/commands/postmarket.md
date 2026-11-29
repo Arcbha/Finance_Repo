@@ -30,3 +30,5 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 4. **Carousel:** `/carousel postmarket-<date>` end to end in the **Format** above (8 slides); started at 15:20 IST, ready ≈ 16:30 IST once the closing figures are confirmed.
 4b. **Desk editor — final:** **desk-editor** "final postmarket-<date>" on the render; apply its fixes (max 2 loops). The post is ready only with the audit PASS **and** the desk-editor PASS.
 5. **Land it:** as /premarket step 5 (push: "Post-market post ready for review: …"). Step 6 (editor questions) as /premarket.
+
+**Creative independence (editor 2026-11-29, COVER-PLAYBOOK §10):** the poster-artist invents the cover's world from the day's numbers on its own (no editor input needed): the headline number as a physical thing, the other stories as props, `coverTest.world` written; gate "Data becomes a world".

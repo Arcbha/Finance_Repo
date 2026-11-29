@@ -353,6 +353,20 @@ def audit(slug, d, spec, m, png):
                   if same else f"{me} · last: " + (", ".join(f"{k_} {s_}" for k_, s_ in last2) or "none"),
                   "COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own "
                   "character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side")
+            # the data becomes a world (editor 2026-11-29, on market-top5-nov26's glass ceiling: "empower our workflows that they can
+            # independently create such visuals both in terms of thinking and visual independence … they were not prompted from my
+            # side but it went to make it itself"): the artist writes the world it invented — COVER-PLAYBOOK §10. New covers only.
+            born = spec.get("created") or (registry().get(slug) or {}).get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            if str(born) >= "2026-11-30" or ct.get("world"):
+                w_ = ct.get("world") or {}
+                wp = [k_ for k_ in ("place", "number", "headline") if not str(w_.get(k_, "")).strip()]
+                own = [c_ for c_ in (spec.get("concepts") or []) if isinstance(c_, dict) and str(c_.get("from", "")).lower() == "story"]
+                if not own:
+                    wp.append("no concept invented from the story alone (concepts[].from = \"story\")")
+                check("Data becomes a world", not wp, (f"{w_.get('place')} · number: {w_.get('number')}") if not wp else "missing: " + ", ".join(wp),
+                      "COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in "
+                      "this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone "
+                      "tells the claim} and ≥ 1 concept made from the story with no reference")
 
     reg = {k: v for k, v in registry().items() if k != slug}
     if spec["mode"] == "learn":

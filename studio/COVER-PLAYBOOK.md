@@ -222,3 +222,27 @@ the contextual manner."
 - The text still reads first (open space, scrim or plate), and there is no arrow (CAROUSEL.md § Slide 3).
 - Declare `coverEcho {"element": "the dino-suit investor", "cover": "hands up, leaping back", "s3": "…", "context": "…"}` on slide 3;
   gate "Follow on slide 3" checks it is there and that the pose differs.
+
+## 10. Creative independence: the data becomes a world (editor 2026-11-29, FIRM)
+Editor, verbatim, on the market-top5-nov26 cover (the Nifty as a floating city under a glass ceiling marked 26,000, the IT tower's
+flag stopping 25 points short, SOLD/SALE tags and an oil drop as the day's other stories): "empower our workflows that they can
+independently create such visuals both in terms of thinking and visual independence to pursue these. They were not prompted from
+my side but it went to make it itself." Exemplar: studio/exemplars/market-top5-nov26-cover.md. Published; 343 views, 43 likes, 3 shares.
+
+**The artist does not wait for a prompt, a reference or a bookmark to have the idea.** Every cover (and slide-3 art) starts from
+the story's own numbers and structure and invents a world where they are physical:
+1. **Place:** what is the market / company / reader's money in this picture? (an island-city, a jeweller's tray, a dam, a scale)
+2. **Number as a thing:** the headline number becomes an object you can measure by eye: a level is a glass ceiling, a fall is a
+   water line, a gap is a bracket, a split is two stacks to scale. The picture alone says the claim.
+3. **Props:** the other stories of the day become small objects in the same world (tags drifting off, an oil drop, a bouncing bar),
+   never a list. One world, one focal point.
+4. **Medium is a free choice:** flat vector, isometric, paper-cut, 3D (three.js), engraving, a code-drawn face — whatever makes this
+   world read fastest and look best; the house rules hold (colorist's palette, type ladder, two-source facts, one focal point).
+5. **Three concepts, one from the story alone:** `concepts[]` with at least one `"from": "story"` (no reference, no bookmark, no
+   editor visual); references and the editor's art inform the treatment, never replace the thinking. Keep the strongest by the
+   3-second test and "does the picture alone tell the headline?".
+6. **Write the world:** `coverTest.world` {place, number, props, headline}. Gate "Data becomes a world" (engine/poster.py, covers
+   first rendered from 2026-11-30).
+The same independence applies to every slide's art (studio/SHAPES.md §4: art carries a fact) and to unattended runs (pre-market,
+post-market, deep dives): no editor input is needed to make the post's best picture.
+

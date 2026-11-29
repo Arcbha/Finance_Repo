@@ -37,3 +37,5 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
 **2026-11-29 gates (E-066, engine/CAROUSEL.md):** full company names everywhere (`practical.companies`), the NSE ticker small on a stock cover, two real sources per cited fact, jargon explained where it first appears (`studio/glossary.json`), `art` declared and drawn on every slide after the cover; `jobs.py done` needs audit PASS + desk-editor PASS.
 
 **Story shapes (editor 2026-11-29, studio/SHAPES.md):** deep dives pick a shape before the slot plan and carry the shape fields (engine/CAROUSEL.md § Story shapes); the shape gates apply from posts dated 2026-11-30.
+
+**Creative independence (editor 2026-11-29, COVER-PLAYBOOK §10):** the poster-artist invents the cover's world from the day's numbers on its own (no editor input needed): the headline number as a physical thing, the other stories as props, `coverTest.world` written; gate "Data becomes a world".

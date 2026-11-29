@@ -103,3 +103,5 @@ and the file path `studio/posters/<slug>/poster.jpg`.
 **Cover words (editor 2026-11-29, COVER-PLAYBOOK §1b):** no short forms in the claim (only SEBI, RBI, IPO, US, UK, AI), and the claim names what it is about — never "a market?".
 
 **Shelf or your own (editor 2026-11-29):** "Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context." Taking no bookmark is fine; what you draw instead must be visually appealing and carry the story's context on its own.
+
+**Creative independence (editor 2026-11-29, COVER-PLAYBOOK §10, FIRM):** you invent the picture yourself from the story's numbers — no prompt, reference or bookmark is needed to have the idea. Turn the headline number into a physical thing in one world (a level → a glass ceiling, a split → two stacks to scale), the day's other stories into props, pick the medium freely, write `coverTest.world` {place, number, props, headline}, and keep ≥ 1 concept `"from": "story"`. Exemplar: studio/exemplars/market-top5-nov26-cover.md (the Nifty city under the 26,000 glass ceiling). Gate "Data becomes a world".
