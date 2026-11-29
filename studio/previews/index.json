@@ -362,6 +362,40 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-11-29-cover",
+   "kind": "poster",
+   "title": "The Tata empire may get a price tag",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/midday-2026-11-29-cover.jpg",
+     "full": "studio/posters/midday-2026-11-29-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-29T09:35:28Z",
+   "created": "2026-11-29T09:35:28Z"
+  },
+  {
+   "slug": "midday-2026-11-29-s3",
+   "kind": "poster",
+   "title": "The Tata Sons ledger, open on the board's day",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/midday-2026-11-29-s3.jpg",
+     "full": "studio/posters/midday-2026-11-29-s3/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-11-29T09:35:23Z",
+   "created": "2026-11-29T09:35:20Z"
+  },
+  {
    "slug": "evening-2026-11-29",
    "kind": "carousel",
    "title": "Same ₹1 lakh: gold vs Kalyan Jewellers",

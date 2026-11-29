@@ -23,16 +23,20 @@
   {
    "stage": "plan",
    "at": "2026-11-29T09:22:53Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-29T09:39:38Z"
   }
  ],
  "command": "/deepdive midday 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "plan",
- "next": "cover (poster-artist)",
- "updated": "2026-11-29T09:22:53Z",
+ "stage": "cover",
+ "next": "slides html (builder)",
+ "updated": "2026-11-29T09:39:38Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "poster-artist",
  "progress": ""
 }

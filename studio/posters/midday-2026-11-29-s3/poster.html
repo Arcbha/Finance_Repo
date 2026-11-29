@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#16050A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#16050A}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <filter id="weave" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.22" numOctaves="2" seed="11"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="paperF" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="23"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="soft6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="soft12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+    <path d="M0 2.5 H5" stroke="#16050A" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M2.5 0 V5" stroke="#16050A" stroke-opacity="0.18" stroke-width="1"/>
+  </pattern>
+  <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#F7E1DC"/><stop offset="0.82" stop-color="#F2D6D0"/><stop offset="1" stop-color="#E8C7C0"/>
+  </linearGradient>
+  <linearGradient id="pageR" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#E8C7C0"/><stop offset="0.16" stop-color="#F2D6D0"/><stop offset="1" stop-color="#F7E1DC"/>
+  </linearGradient>
+  <linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5E3A3F" stop-opacity="0"/><stop offset="0.5" stop-color="#5E3A3F" stop-opacity="0.45"/><stop offset="1" stop-color="#5E3A3F" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="pageShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16050A" stop-opacity="0"/><stop offset="0.7" stop-color="#16050A" stop-opacity="0.05"/><stop offset="1" stop-color="#16050A" stop-opacity="0.32"/>
+  </linearGradient>
+  <radialGradient id="lampOnPage" cx="0.42" cy="0.42" r="0.6">
+    <stop offset="0" stop-color="#FFFBE0" stop-opacity="0.10"/><stop offset="1" stop-color="#FFFBE0" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sealG" cx="0.38" cy="0.34" r="0.7">
+    <stop offset="0" stop-color="#5A1424"/><stop offset="0.6" stop-color="#3D0A18"/><stop offset="1" stop-color="#16050A"/>
+  </radialGradient>
+  <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a4a4a"/><stop offset="0.35" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0e0e0e"/>
+  </linearGradient>
+  <linearGradient id="penCollar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a9a9a"/><stop offset="0.4" stop-color="#5c5c5c"/><stop offset="1" stop-color="#262626"/>
+  </linearGradient>
+  <linearGradient id="nibG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFBE0"/><stop offset="0.45" stop-color="#F2E14C"/><stop offset="1" stop-color="#C9B530"/>
+  </linearGradient>
+</defs>
+
+<!-- the loose cord on the desk (untied) and the broken seal: calm, low in the frame -->
+<g id="desk" opacity="0.9">
+  <path d="M560 1120 C 640 1180, 760 1100, 860 1150 S 1010 1230, 1100 1170" stroke="#16050A" stroke-opacity="0.6" stroke-width="10" fill="none" filter="url(#soft6)" transform="translate(0 8)"/>
+  <path d="M560 1120 C 640 1180, 760 1100, 860 1150 S 1010 1230, 1100 1170" stroke="#CDB6B0" stroke-opacity="0.55" stroke-width="7" fill="none"/>
+  <path d="M560 1120 c -30 -10, -52 6, -70 30" stroke="#CDB6B0" stroke-opacity="0.5" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- ===== the bahi-khata, open now: local coords, two pages 500 × 470, rotated on the desk ===== -->
+<g id="book" transform="translate(452 556) rotate(-10) scale(1.2)">
+  <rect x="-10" y="18" width="1040" height="500" rx="16" fill="#000" opacity="0.6" filter="url(#soft)"/>
+  <!-- the cloth covers under the pages -->
+  <rect x="-14" y="-12" width="1028" height="498" rx="10" fill="#5A1424"/>
+  <rect x="-14" y="-12" width="1028" height="498" rx="10" filter="url(#weave)" opacity="0.28" style="mix-blend-mode:soft-light"/>
+  <rect x="-14" y="-12" width="1028" height="498" rx="10" fill="url(#hatch)" opacity="0.6"/>
+  <!-- page stacks (edges) -->
+  <path d="M-4 470 L500 476 L1004 470 L1004 462 L500 468 L-4 462 Z" fill="#CDB6B0"/>
+  <!-- left page -->
+  <path id="pl" d="M0 0 Q250 -10 500 6 L500 468 Q250 458 0 462 Z" fill="url(#pageL)"/>
+  <!-- right page -->
+  <path d="M500 6 Q750 -10 1000 0 L1000 462 Q750 458 500 468 Z" fill="url(#pageR)"/>
+  <path d="M0 0 Q250 -10 500 6 Q750 -10 1000 0 L1000 462 Q750 458 500 468 Q250 458 0 462 Z" filter="url(#paperF)" opacity="0.08" style="mix-blend-mode:multiply"/>
+  <path d="M0 0 Q250 -10 500 6 Q750 -10 1000 0 L1000 462 Q750 458 500 468 Q250 458 0 462 Z" fill="url(#pageShade)"/>
+  <!-- ruling: blue-free, the colorist's ledger rule; a cloth-red margin and the amount columns -->
+  <g id="rules" stroke="#3D0A18" stroke-opacity="0.14" stroke-width="1.3"></g>
+  <g stroke="#5A1424" stroke-opacity="0.45" stroke-width="1.4">
+    <line x1="56" y1="20" x2="56" y2="452"/><line x1="61" y1="20" x2="61" y2="452"/>
+    <line x1="352" y1="20" x2="352" y2="452"/><line x1="440" y1="20" x2="440" y2="452"/>
+    <line x1="556" y1="20" x2="556" y2="452"/><line x1="561" y1="20" x2="561" y2="452"/>
+  </g>
+  <!-- the gutter -->
+  <rect x="470" y="0" width="60" height="470" fill="url(#gutter)"/>
+  <!-- the page head -->
+  <text x="80" y="58" font-family="'Sentient',Georgia,serif" font-style="italic" font-weight="600" font-size="36" fill="#2A0B11" data-t="object">Tata Sons</text>
+  <text x="396" y="58" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="700" font-size="30" fill="#5E3A3F" data-t="object">₹</text>
+  <text x="80" y="92" font-family="'Satoshi',Arial,sans-serif" font-weight="500" font-size="19" fill="#5E3A3F" data-t="object" data-cite="notes.md F1: input article + ETV Bharat (board meets 30 Nov 2026)">30 Nov · board meeting</text>
+  <!-- old entries: pen scribbles, no words -->
+  <g id="scribbles" stroke="#5E3A3F" stroke-opacity="0.45" stroke-width="2.2" fill="none" stroke-linecap="round"></g>
+  <!-- the one line: market price, amount blank -->
+  <text x="80" y="276" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="25" fill="#2A0B11" data-t="object">Market price</text>
+  <path d="M232 272 H 356" stroke="#5E3A3F" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <rect id="blank" x="362" y="252" width="70" height="30" rx="3" fill="none" stroke="#6E5C00" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <!-- the court's bracket in the margin: subject to final orders -->
+  <path d="M40 226 q-14 0 -14 14 v34 q0 8 -8 10 q8 2 8 10 v34 q0 14 14 14" stroke="#235E70" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <text x="80" y="310" font-family="'Satoshi',Arial,sans-serif" font-style="italic" font-weight="500" font-size="19" fill="#235E70" data-t="object" data-cite="notes.md F2: Bombay High Court, 27 Nov 2026 (ETV Bharat verbatim + input article)">subject to final orders</text>
+  <!-- the right page: earlier years, faint -->
+  <g id="scribblesR" stroke="#5E3A3F" stroke-opacity="0.32" stroke-width="2" fill="none" stroke-linecap="round"></g>
+  <!-- the lamp on the pages -->
+  <path d="M0 0 Q250 -10 500 6 Q750 -10 1000 0 L1000 462 Q750 458 500 468 Q250 458 0 462 Z" fill="url(#lampOnPage)"/>
+  <!-- the highlighter: nib hovering over the blank amount, not yet down -->
+  <g id="penShadow" opacity="0.38" filter="url(#soft12)"><path id="penShadowPath" d="" fill="#000"/></g>
+  <g id="pen">
+    <path id="nibGlow" d="" fill="#F2E14C" opacity="0.30" filter="url(#glowF)"/>
+    <path id="penPath" d="" fill="url(#penBody)"/>
+    <path id="collar" d="" fill="url(#penCollar)"/>
+    <path id="nib" d="" fill="url(#nibG)"/>
+    <path id="plug" d="" fill="url(#nibG)"/>
+    <path id="penHi" d="" fill="#ffffff" opacity="0.16"/>
+  </g>
+</g>
+</svg>
+</div>
+
+<script>
+const f1 = v => (+v).toFixed(1);
+const $ = id => document.getElementById(id);
+let S = 20261130; const rnd = () => ((S = (S * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+// ruled lines on both pages
+(() => { let h = ''; for (let y = 114; y < 452; y += 34) h += `<line x1="10" y1="${y}" x2="490" y2="${y}"/><line x1="510" y1="${y}" x2="990" y2="${y}"/>`;
+  $('rules').innerHTML = h; })();
+// handwriting-like scribbles on ruled rows (no words)
+function scribble(x0, x1, y) { let d = `M${x0} ${y}`; let x = x0;
+  while (x < x1) { const step = 6 + rnd() * 6; x += step; d += ` Q${f1(x - step / 2)} ${f1(y - 7 - rnd() * 6)} ${f1(x)} ${f1(y + (rnd() - 0.5) * 3)}`; if (rnd() < 0.12) { x += 10; d += ` M${f1(x)} ${y}`; } }
+  return `<path d="${d}"/>`; }
+(() => { let h = '';
+  for (const [y, a, b] of [[140, 80, 250], [174, 80, 300], [208, 80, 210]]) { h += scribble(a, b, y); h += scribble(366, 366 + 30 + rnd() * 34, y); }
+  for (const [y, a, b] of [[378, 80, 240], [412, 80, 280]]) { h += scribble(a, b, y); h += scribble(366, 420, y); }
+  $('scribbles').innerHTML = h;
+  let r = ''; for (let y = 140; y < 452; y += 34) { r += scribble(580, 580 + 120 + rnd() * 180, y); r += scribble(860, 940, y); }
+  $('scribblesR').innerHTML = r; })();
+// the broken wax seal: two halves of the cover's lumpy disc
+function half(sign) { let d = ''; for (let k = 0; k <= 18; k++) { const a = sign * Math.PI / 2 + k / 18 * Math.PI, r = 44 + 4 * Math.sin(5 * a + 0.7) + 3 * Math.sin(9 * a);
+  d += (k ? 'L' : 'M') + f1(r * Math.cos(a)) + ' ' + f1(r * Math.sin(a)) + ' '; }
+  return d + 'L 4 10 L -3 -2 L 5 -14 Z'; }
+
+
+// the highlighter: same pen as the cover, nib hovering above the blank amount box
+(() => { const len = 560, w = 50, r = w / 2;
+  $('penPath').setAttribute('d', `M86 ${-r} L${len - 22} ${-r} Q${len} ${-r} ${len} 0 Q${len} ${r} ${len - 22} ${r} L86 ${r} Z`);
+  $('penShadowPath').setAttribute('d', `M0 -8 L46 -18 L86 ${-r} L${len} ${-r} L${len} ${r} L86 ${r} L46 18 L0 8 Z`);
+  $('collar').setAttribute('d', `M44 -17 L86 ${-r} L100 ${-r} L100 ${r} L86 ${r} L44 17 Z`);
+  $('nib').setAttribute('d', `M2 -10 L44 -17 L44 17 L10 10 Z`);
+  $('nibGlow').setAttribute('d', `M-6 -16 L50 -24 L50 24 L4 16 Z`);
+  $('plug').setAttribute('d', `M${len - 70} ${-r} L${len - 22} ${-r} Q${len} ${-r} ${len} 0 Q${len} ${r} ${len - 22} ${r} L${len - 70} ${r} Z`);
+  $('penHi').setAttribute('d', `M100 ${-r + 6} L${len - 74} ${-r + 6} L${len - 74} ${-r + 13} L100 ${-r + 12} Z`);
+  const tipX = 424, tipY = 226, ang = -44;           // nib 20 px above the box's top-right, barrel up-right off the page
+  $('pen').setAttribute('transform', `translate(${tipX} ${tipY}) rotate(${ang})`);
+  $('penShadow').setAttribute('transform', `translate(${tipX + 34} ${tipY + 44}) rotate(${ang})`);
+})();
+
+window.posterReady = async () => { await PK.fonts(); };
+</script>
+</body></html>

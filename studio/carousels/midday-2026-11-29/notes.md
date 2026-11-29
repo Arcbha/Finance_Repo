@@ -57,3 +57,19 @@ Fri 27 Nov close (week from 20 Nov): TCS ₹2,572.50 (+8.3%) · Tata Chemicals �
 - NBFC / upper layer: a company that handles money like a lender or investor without being a bank; RBI puts the biggest ones (assets ≥ ₹1 lakh crore) in an "upper layer" with bank-like rules, including listing within 3 years.
 - Private limited (2017): shares can't be freely sold to outsiders; that limited what the Mistry family could do with its 18%.
 - Dividend: the part of profit a company pays its owners in cash.
+
+## Shape + slot plan (zoom: board meeting tomorrow → the ownership tree → your share) · fonts head Sentient, body Satoshi
+shape `zoom` · insight: the listed Tata companies own 12.1% of Tata Sons · dinner number ₹449 Cr → ₹30,705 Cr (≈68x) · rupee maths: 100 Tata Chemicals shares.
+| # | slot | component | job (body ≤ 25 words) |
+|---|---|---|---|
+| 1 | signature | HOOK | cover: a sealed red bahi-khata ledger, a lemon highlighter stroke over a blank price "₹ ?" · claim "The Tata empire may get a price tag" |
+| 2 | data | LOCK-IN | dinner number: 7 listed Tata companies paid ₹449 crore for 12.1% of Tata Sons; the books say ₹30,705 crore (≈68x) |
+| 3 | signature-follow | BODY 1 | what happened: board meets Mon 30 Nov, listing on the agenda; Bombay HC (27 Nov) refused to stop it, outcome "subject to our final orders"; hearing January 2027 · cover's ledger back in a new pose · follow footer |
+| 4 | explainer | BODY 1b | why listing: RBI upper-layer rule (assets ≥ ₹1 lakh crore → list within 3 years); named Sep 2022, deadline 30 Sep 2025 missed; surrender bid (Mar 2024) rejected Sep 2026 |
+| 5 | wild | REHOOK 1 | money runs both ways: TCS paid Tata Sons ₹28,291 crore in dividends FY26 (Tata Sons owns 71.74% of TCS) |
+| 6 | proof | BODY 3 | rupee maths: 100 Tata Chemicals shares = ₹66,205 (Fri close ₹662.05); its 2.53% slice of Tata Sons ≈ ₹6,400 crore at book; no market price today; a listing gives one, up or down |
+| 7 | explainer | CLOSING + CTA | watch: Mon 30 Nov board, any shareholder vote, January 2027 hearing; last line "Tomorrow a board votes on one company. The bill, or the bonus, lands in the ones you own."; CTA save |
+| 8 | end | CTA | solo follow slide |
+
+## Structure
+HOOK 1 · LOCK-IN 2 · BODY 1 3–4 · REHOOK 1 5 · BODY 2 6 · CLOSING 7 · CTA 7–8

@@ -1236,5 +1236,74 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-11-29-cover": {
+  "date": "2026-11-29",
+  "title": "The Tata empire may get a price tag",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-29",
+  "story": "midday-2026-11-29",
+  "recipe": "ledger-desk",
+  "recipes": [
+   "ledger-desk"
+  ],
+  "moves": [
+   "highlighter-stroke-on-a-blank-price",
+   "sealed-ledger-cord-and-wax",
+   "code-drawn-bahi-khata",
+   "cloth-weave-turbulence-texture",
+   "pasted-paper-label-on-object",
+   "pen-lift-hesitation-loop",
+   "claim-above-object-serif-stack"
+  ],
+  "newMove": "highlighter-stroke-on-a-blank-price",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/midday-2026-11-29-cover/color.json",
+  "fonts": {
+   "display": "Sentient 700 + 500 italic (claim, label print)",
+   "body": "Satoshi 700 (label 'Market price'); Tiro Devanagari Hindi (label 'बही खाता')"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/evening-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "midday-2026-11-29-s3": {
+  "date": "2026-11-29",
+  "title": "The Tata Sons ledger, open on the board's day",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "midday-2026-11-29",
+  "story": "midday-2026-11-29",
+  "recipe": "ledger-desk",
+  "recipes": [
+   "ledger-desk"
+  ],
+  "moves": [
+   "pen-hovers-over-an-empty-amount-box",
+   "cover-object-opened-on-slide-3",
+   "untied-cord-on-the-desk",
+   "court-bracket-in-the-ledger-margin",
+   "scribbled-entries-no-words",
+   "code-drawn-bahi-khata"
+  ],
+  "newMove": "pen-hovers-over-an-empty-amount-box",
+  "palette": "colour tokens come from color.json (the colorist): studio/posters/midday-2026-11-29-s3/color.json",
+  "fonts": {
+   "display": "Sentient 600 italic / 700 (page head, ₹ column)",
+   "body": "Satoshi 500/700 (page print)"
+  },
+  "references": [
+   "ig-DTuwsd6DuuV",
+   "studio/posters/midday-2026-11-29-cover/poster.jpg"
+  ],
+  "file": "studio/posters/midday-2026-11-29-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

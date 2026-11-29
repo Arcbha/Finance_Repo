@@ -1,0 +1,100 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "बही खाता",
+   "px": 30,
+   "l": 465.8695068359375,
+   "r": 578.2006225585938,
+   "t": 648.5621948242188,
+   "b": 695.592529296875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Tiro Devanagari Hindi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Tata Sons",
+   "px": 66,
+   "l": 365.77813720703125,
+   "r": 694.8662109375,
+   "t": 677.3309936523438,
+   "b": 801.81005859375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Market price",
+   "px": 25,
+   "l": 461.5562744140625,
+   "r": 620.1714477539062,
+   "t": 800.5354614257812,
+   "b": 850.3160400390625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹ ?",
+   "px": 120,
+   "l": 465.7174377441406,
+   "r": 637.215576171875,
+   "t": 826.4635620117188,
+   "b": 997.0910034179688,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Tata empire may get a price tag",
+   "px": 120.941,
+   "l": 72,
+   "r": 1008,
+   "t": 132,
+   "b": 358.9375,
+   "cite": "notes.md F1, F10–F13: board meets 30 Nov with listing on the agenda; RBI's upper-layer rule asks Tata Sons to list",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "title": "The Tata empire may get a price tag",
+ "story": "midday-2026-11-29",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-11-29",
+ "look": "sealed-bahi-khata-blank-price",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "chosen": true,
+   "name": "A sealed cloth-red bahi-khata labelled 'Tata Sons', a lemon highlighter stroke across a blank 'Market price ₹ ?'",
+   "lead": "ledger-desk (own recipe) + code-drawn ledger",
+   "ground": "a dark desk the night before a board meeting: maroon-black, one soft cloth-red pool, the book the only lit thing",
+   "display": "Sentient 700 / 500 italic (the carousel's head face)",
+   "focal": "the highlighted blank price '₹ ?' on the ledger's pasted label",
+   "newMove": "highlighter-stroke-on-a-blank-price",
+   "why": "the news is a private book about to get a public price: the ledger is Tata Sons' own books, the cord and wax seal say 'private', the highlighter marks the one number that does not exist yet"
+  },
+  {
+   "id": "B",
+   "chosen": false,
+   "name": "The Tata family tree drawn as ledger ruling, Tata Sons at the root with an empty price box",
+   "lead": "ledger-desk",
+   "ground": "blush ruled paper",
+   "display": "Sentient",
+   "focal": "the empty root box",
+   "newMove": "ownership-tree-in-ledger-ruling",
+   "why": "says 'tree' well but a stranger reads a diagram, not an object; slides 2–4 carry the tree"
+  },
+  {
+   "id": "C",
+   "chosen": false,
+   "name": "A blank paper price tag tied round Bombay House's flag mast",
+   "lead": "duotone photo",
+   "ground": "night city",
+   "display": "Sentient",
+   "focal": "a paper price tag",
+   "newMove": "price-tag-on-a-landmark",
+   "why": "a building with a sticker reads as clip-art; the ledger says 'the books', which is the post's insight (₹449 crore cost vs ₹30,705 crore book)"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "highlighter-stroke-on-a-blank-price",
+  "sealed-ledger-cord-and-wax",
+  "code-drawn-bahi-khata",
+  "cloth-weave-turbulence-texture",
+  "pasted-paper-label-on-object",
+  "pen-lift-hesitation-loop",
+  "claim-above-object-serif-stack"
+ ],
+ "newMove": "highlighter-stroke-on-a-blank-price",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/midday-2026-11-29-cover/color.json",
+ "fonts": {
+  "display": "Sentient 700 + 500 italic (claim, label print)",
+  "body": "Satoshi 700 (label 'Market price'); Tiro Devanagari Hindi (label 'बही खाता')"
+ },
+ "layers": [
+  {
+   "recipe": "ledger-desk",
+   "out": "ground.png",
+   "seed": 2911291,
+   "top": "#16050A",
+   "bottom": "#2A0812",
+   "ramp_gamma": 0.9,
+   "pool": "#5A1424",
+   "pool_at": [
+    60,
+    1330,
+    560
+   ],
+   "pool_alpha": 0.55,
+   "lamp": "#3D0A18",
+   "lamp_at": [
+    640,
+    820,
+    760
+   ],
+   "lamp_alpha": 0.7,
+   "streak_alpha": 0.1,
+   "vignette": 0.45,
+   "grain_alpha": 0.07,
+   "pal": {
+    "ground": "#16050A"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Tata Sons board meets 30 Nov 2026 with listing on the agenda",
+   "cite": "notes.md F1: input article + ETV Bharat 27 Nov 2026"
+  },
+  {
+   "text": "RBI's upper-layer rule: Tata Sons must list (rule Oct 2021; named Sep 2022; RBI wrote again Nov 2026)",
+   "cite": "notes.md F10, F11, F13: RBI circular + ThePrint; Business Today + Moneylife"
+  },
+  {
+   "text": "Tata Sons is unlisted: no market price exists for it today",
+   "cite": "notes.md F15 (private limited since 2017: Business Standard + Business Today) and F9 (book value only: Business Standard + Outlook Business)"
+  }
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "coverTest": {
+  "claim": "The Tata empire may get a price tag",
+  "tension": "may get a price tag",
+  "focal": "a sealed red cloth account book (bahi-khata) labelled 'Tata Sons', a yellow highlighter stroke across a blank 'Market price ₹ ?'",
+  "oneThing": "Tata Sons, the unlisted company at the top of the Tata group, may be listed and get a market price for the first time",
+  "gap": "What would that price be, and what does it do to the Tata shares you own?",
+  "typePx": 140,
+  "contrast": 16.8,
+  "score": 5,
+  "style": "flat editorial illustration drawn in code: a cloth-bound ledger on a night desk, serif claim, one fluorescent stroke",
+  "route": "own",
+  "build": "code",
+  "face": "none",
+  "routeWhy": "no editor art and no bookmark (artShelf none); the label, cord and blank price must be exact for this story, which only a drawn book can carry",
+  "story": {
+   "news": "Tata Sons' board meets on Mon 30 Nov with a listing on the agenda: RBI's rule says the group's unlisted holding company must list, and the Bombay High Court let the meeting go on",
+   "shows": "the Tata Sons account book still tied shut with cord and a wax seal, its label's 'Market price' left blank as '₹ ?' and already marked with a highlighter, the pen resting at the stroke's end as if about to write the number",
+   "mode": "mix",
+   "why": "a symbol built from the story's own object: Tata Sons' books (the ₹449 crore cost vs ₹30,705 crore book value the slides reveal); sealed = private for over a century, the blank highlighted price = the number a listing would write for the first time"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: one object as the poster, flat editorial illustration, one light",
+    "ours": "a code-drawn Indian bahi-khata with this story's label and blank price"
+   },
+   {
+    "ref": "studio/posters/evening-2026-11-29-cover/poster.jpg",
+    "took": "the editor's 'unique beats obvious' lesson: an Indian object carrying the story, never a stock arrow or coin pile",
+    "ours": "not a peacock or a jewel: the red ledger and a highlighter, a direct-side cover after an abstract one"
+   }
+  ],
+  "lineage": "no bookmark offered for this run (artShelf: none); fully our own picture, the colorist's bahi-khata-highlighter idea made literal"
+ }
+}
