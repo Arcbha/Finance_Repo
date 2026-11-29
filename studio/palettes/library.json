@@ -1,6 +1,6 @@
 {
  "about": "every Coolors trending palette saved by engine/palette_seeds.py daily (top 20 a day) and by post fetches; each post's colorist draws its seeds from here (editor 2026-11-29)",
- "next": 444,
+ "next": 516,
  "palettes": [
   {
    "id": "p0001",
@@ -12,15 +12,6 @@
     "#DDA15E",
     "#BC6C25"
    ],
-   "tags": [
-    "beige",
-    "coral",
-    "green",
-    "olive",
-    "peach",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/606c38-283618-fefae0-dda15e-bc6c25",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -29,7 +20,8 @@
    "pages": [
     "trending",
     "trending/earth",
-    "trending/green"
+    "trending/green",
+    "Coolors: Trending"
    ],
    "likes": "97.3K",
    "used_by": [],
@@ -51,21 +43,14 @@
     "#003049",
     "#669BBC"
    ],
-   "tags": [
-    "beige",
-    "bright",
-    "gray",
-    "maroon",
-    "navy",
-    "red"
-   ],
    "url": "https://coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 1,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "34.8K",
    "used_by": [],
@@ -87,21 +72,14 @@
     "#BDE0FE",
     "#A2D2FF"
    ],
-   "tags": [
-    "beige",
-    "cold",
-    "gray",
-    "pastel",
-    "pink",
-    "white"
-   ],
    "url": "https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 2,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "87.9K",
    "used_by": [],
@@ -115,7 +93,7 @@
   },
   {
    "id": "p0004",
-   "name": "untitled",
+   "name": "Rose · Lime · Brown",
    "hex": [
     "#724319",
     "#D88180",
@@ -123,21 +101,14 @@
     "#FEEAC7",
     "#CAD182"
    ],
-   "tags": [
-    "beige",
-    "brown",
-    "lime",
-    "peach",
-    "pink",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/724319-d88180-f7b1b0-feeac7-cad182",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 4,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "",
    "used_by": [],
@@ -159,22 +130,14 @@
     "#457B9D",
     "#1D3557"
    ],
-   "tags": [
-    "blue",
-    "bright",
-    "cold",
-    "mint",
-    "navy",
-    "red",
-    "white"
-   ],
    "url": "https://coolors.co/palette/e63946-f1faee-a8dadc-457b9d-1d3557",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 7,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "79K",
    "used_by": [],
@@ -196,21 +159,14 @@
     "#FFB703",
     "#FB8500"
    ],
-   "tags": [
-    "bright",
-    "cold",
-    "cyan",
-    "gold",
-    "navy",
-    "orange"
-   ],
    "url": "https://coolors.co/palette/8ecae6-219ebc-023047-ffb703-fb8500",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 8,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "67.7K",
    "used_by": [],
@@ -232,22 +188,14 @@
     "#FF5400",
     "#FFBD00"
    ],
-   "tags": [
-    "bright",
-    "magenta",
-    "neon",
-    "orange",
-    "purple",
-    "warm",
-    "yellow"
-   ],
    "url": "https://coolors.co/palette/390099-9e0059-ff0054-ff5400-ffbd00",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 10,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "17.3K",
    "used_by": [],
@@ -268,14 +216,6 @@
     "#E09F3E",
     "#9E2A2B",
     "#540B0E"
-   ],
-   "tags": [
-    "gold",
-    "maroon",
-    "olive",
-    "peach",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/335c67-fff3b0-e09f3e-9e2a2b-540b0e",
    "first_seen": "2026-11-29",
@@ -307,13 +247,6 @@
     "#E5E5E5",
     "#FFFFFF"
    ],
-   "tags": [
-    "black",
-    "bright",
-    "gold",
-    "navy",
-    "white"
-   ],
    "url": "https://coolors.co/palette/000000-14213d-fca311-e5e5e5-ffffff",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -342,20 +275,14 @@
     "#E36414",
     "#0F4C5C"
    ],
-   "tags": [
-    "bright",
-    "maroon",
-    "navy",
-    "orange",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/5f0f40-9a031e-fb8b24-e36414-0f4c5c",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 12,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "27.6K",
    "used_by": [],
@@ -377,13 +304,6 @@
     "#F2E8CF",
     "#BC4749"
    ],
-   "tags": [
-    "beige",
-    "green",
-    "lime",
-    "magenta",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/386641-6a994e-a7c957-f2e8cf-bc4749",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -391,7 +311,8 @@
    "best_rank": 15,
    "pages": [
     "trending",
-    "trending/green"
+    "trending/green",
+    "Coolors: Trending"
    ],
    "likes": "23K",
    "used_by": [],
@@ -413,21 +334,14 @@
     "#118AB2",
     "#073B4C"
    ],
-   "tags": [
-    "cold",
-    "cyan",
-    "gold",
-    "magenta",
-    "navy",
-    "turquoise"
-   ],
    "url": "https://coolors.co/palette/ef476f-ffd166-06d6a0-118ab2-073b4c",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
    "days_trending": 1,
    "best_rank": 16,
    "pages": [
-    "trending"
+    "trending",
+    "Coolors: Trending"
    ],
    "likes": "36.2K",
    "used_by": [],
@@ -448,15 +362,6 @@
     "#87C38F",
     "#F4F0BB",
     "#43291F"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "bright",
-    "green",
-    "mint",
-    "red",
-    "warm"
    ],
    "url": "https://coolors.co/palette/da2c38-226f54-87c38f-f4f0bb-43291f",
    "first_seen": "2026-11-29",
@@ -487,13 +392,6 @@
     "#F4A261",
     "#E76F51"
    ],
-   "tags": [
-    "coral",
-    "gold",
-    "navy",
-    "teal",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/264653-2a9d8f-e9c46a-f4a261-e76f51",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -521,13 +419,6 @@
     "#FEC3A6",
     "#EFE9AE",
     "#CDEAC0"
-   ],
-   "tags": [
-    "beige",
-    "mint",
-    "peach",
-    "pink",
-    "warm"
    ],
    "url": "https://coolors.co/palette/ffac81-ff928b-fec3a6-efe9ae-cdeac0",
    "first_seen": "2026-11-29",
@@ -557,13 +448,6 @@
     "#FFC300",
     "#FFD60A"
    ],
-   "tags": [
-    "black",
-    "bright",
-    "navy",
-    "neon",
-    "yellow"
-   ],
    "url": "https://coolors.co/palette/000814-001d3d-003566-ffc300-ffd60a",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -591,13 +475,6 @@
     "#73BA9B",
     "#003E1F",
     "#D90429"
-   ],
-   "tags": [
-    "bright",
-    "green",
-    "mint",
-    "red",
-    "white"
    ],
    "url": "https://coolors.co/palette/ef233c-d5f2e3-73ba9b-003e1f-d90429",
    "first_seen": "2026-11-29",
@@ -628,14 +505,6 @@
     "#72DDF7",
     "#F4F4ED"
    ],
-   "tags": [
-    "blue",
-    "cold",
-    "cyan",
-    "pink",
-    "violet",
-    "white"
-   ],
    "url": "https://coolors.co/palette/f7aef8-b388eb-8093f1-72ddf7-f4f4ed",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -663,14 +532,6 @@
     "#E26D5C",
     "#723D46",
     "#472D30"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "coral",
-    "maroon",
-    "peach",
-    "warm"
    ],
    "url": "https://coolors.co/palette/c9cba3-ffe1a8-e26d5c-723d46-472d30",
    "first_seen": "2026-11-29",
@@ -705,17 +566,6 @@
     "#98F5E1",
     "#B9FBC0"
    ],
-   "tags": [
-    "beige",
-    "cold",
-    "cyan",
-    "gray",
-    "mint",
-    "pastel",
-    "pink",
-    "turquoise",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/fbf8cc-fde4cf-ffcfd2-f1c0e8-cfbaf0-a3c4f3-90dbf4-8eecf5-98f5e1-b9fbc0",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -743,15 +593,6 @@
     "#ADC178",
     "#A98467",
     "#6C584C"
-   ],
-   "tags": [
-    "beige",
-    "lime",
-    "olive",
-    "warm",
-    "vintage",
-    "earth",
-    "green"
    ],
    "url": "https://coolors.co/palette/f0ead2-dde5b6-adc178-a98467-6c584c",
    "first_seen": "2026-11-29",
@@ -789,18 +630,6 @@
     "#FAA307",
     "#FFBA08"
    ],
-   "tags": [
-    "black",
-    "bright",
-    "gold",
-    "maroon",
-    "navy",
-    "neon",
-    "orange",
-    "red",
-    "warm",
-    "yellow"
-   ],
    "url": "https://coolors.co/palette/03071e-370617-6a040f-9d0208-d00000-dc2f02-e85d04-f48c06-faa307-ffba08",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -828,14 +657,6 @@
     "#432818",
     "#99582A",
     "#FFE6A7"
-   ],
-   "tags": [
-    "black",
-    "brown",
-    "maroon",
-    "peach",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/6f1d1b-bb9457-432818-99582a-ffe6a7",
    "first_seen": "2026-11-29",
@@ -872,15 +693,6 @@
     "#1E6091",
     "#184E77"
    ],
-   "tags": [
-    "blue",
-    "cold",
-    "cyan",
-    "lime",
-    "mint",
-    "teal",
-    "green"
-   ],
    "url": "https://coolors.co/palette/d9ed92-b5e48c-99d98c-76c893-52b69a-34a0a4-168aad-1a759f-1e6091-184e77",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -910,14 +722,6 @@
     "#FED9B7",
     "#F07167"
    ],
-   "tags": [
-    "beige",
-    "blue",
-    "coral",
-    "cyan",
-    "peach",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/0081a7-00afb9-fdfcdc-fed9b7-f07167",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -946,13 +750,6 @@
     "#F19C79",
     "#A44A3F"
    ],
-   "tags": [
-    "beige",
-    "brown",
-    "mint",
-    "peach",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/d4e09b-f6f4d2-cbdfbd-f19c79-a44a3f",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -973,22 +770,13 @@
   },
   {
    "id": "p0045",
-   "name": "untitled",
+   "name": "Yellow · Blue · Gray",
    "hex": [
     "#1C1C1C",
     "#F5F1E8",
     "#FFD400",
     "#3A5A80",
     "#8A8F98"
-   ],
-   "tags": [
-    "black",
-    "blue",
-    "bright",
-    "gray",
-    "neon",
-    "white",
-    "yellow"
    ],
    "url": "https://coolors.co/palette/1c1c1c-f5f1e8-ffd400-3a5a80-8a8f98",
    "first_seen": "2026-11-29",
@@ -1018,16 +806,6 @@
     "#FF7D00",
     "#78290F"
    ],
-   "tags": [
-    "beige",
-    "bright",
-    "green",
-    "maroon",
-    "navy",
-    "neon",
-    "orange",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/001524-15616d-ffecd1-ff7d00-78290f",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1056,13 +834,6 @@
     "#A0D2DB",
     "#C490D1"
    ],
-   "tags": [
-    "blue",
-    "cold",
-    "gray",
-    "magenta",
-    "maroon"
-   ],
    "url": "https://coolors.co/palette/b8336a-726da8-7d8cc4-a0d2db-c490d1",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1089,12 +860,6 @@
     "#702632",
     "#912F40",
     "#FFFFFA"
-   ],
-   "tags": [
-    "black",
-    "maroon",
-    "navy",
-    "white"
    ],
    "url": "https://coolors.co/palette/080705-40434e-702632-912f40-fffffa",
    "first_seen": "2026-11-29",
@@ -1123,15 +888,6 @@
     "#A63C06",
     "#710000"
    ],
-   "tags": [
-    "bright",
-    "maroon",
-    "neon",
-    "orange",
-    "red",
-    "warm",
-    "yellow"
-   ],
    "url": "https://coolors.co/palette/f4e409-eeba0b-c36f09-a63c06-710000",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1158,14 +914,6 @@
     "#C0B298",
     "#A4778B",
     "#AA4586"
-   ],
-   "tags": [
-    "beige",
-    "gray",
-    "mint",
-    "pink",
-    "warm",
-    "maroon"
    ],
    "url": "https://coolors.co/palette/a9ffcb-b6eea6-c0b298-a4778b-aa4586",
    "first_seen": "2026-11-29",
@@ -1194,14 +942,6 @@
     "#D5E68D",
     "#47A025"
    ],
-   "tags": [
-    "bright",
-    "lime",
-    "maroon",
-    "navy",
-    "red",
-    "warm"
-   ],
    "url": "https://coolors.co/palette/241023-6b0504-a3320b-d5e68d-47a025",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1221,21 +961,13 @@
   },
   {
    "id": "p0062",
-   "name": "untitled",
+   "name": "Plum · Mint · Rose",
    "hex": [
     "#DDFFF7",
     "#93E1D8",
     "#FFCAD4",
     "#AA4465",
     "#861657"
-   ],
-   "tags": [
-    "beige",
-    "magenta",
-    "mint",
-    "warm",
-    "white",
-    "maroon"
    ],
    "url": "https://coolors.co/palette/ddfff7-93e1d8-ffcad4-aa4465-861657",
    "first_seen": "2026-11-29",
@@ -1264,12 +996,6 @@
     "#5A2328",
     "#090302"
    ],
-   "tags": [
-    "beige",
-    "black",
-    "maroon",
-    "olive"
-   ],
    "url": "https://coolors.co/palette/c8bfc7-7a9b76-8a7e72-5a2328-090302",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1297,14 +1023,6 @@
     "#732C2C",
     "#420C14"
    ],
-   "tags": [
-    "beige",
-    "maroon",
-    "mint",
-    "peach",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/eff7cf-bad9b5-aba361-732c2c-420c14",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1325,21 +1043,13 @@
   },
   {
    "id": "p0081",
-   "name": "untitled",
+   "name": "Cream · Mint · Peach",
    "hex": [
     "#F3B391",
     "#F6D4BA",
     "#FEF9D7",
     "#FFF8AD",
     "#A4CC8F"
-   ],
-   "tags": [
-    "beige",
-    "mint",
-    "pastel",
-    "peach",
-    "warm",
-    "vintage"
    ],
    "url": "https://coolors.co/palette/f3b391-f6d4ba-fef9d7-fff8ad-a4cc8f",
    "first_seen": "2026-11-29",
@@ -1360,22 +1070,13 @@
   },
   {
    "id": "p0171",
-   "name": "untitled",
+   "name": "Brown · Mint · Sand",
    "hex": [
     "#B28257",
     "#DCD3B5",
     "#DCBCA7",
     "#E5E3E1",
     "#91A36E"
-   ],
-   "tags": [
-    "beige",
-    "brown",
-    "mint",
-    "pastel",
-    "warm",
-    "white",
-    "vintage"
    ],
    "url": "https://coolors.co/palette/b28257-dcd3b5-dcbca7-e5e3e1-91a36e",
    "first_seen": "2026-11-29",
@@ -1396,21 +1097,13 @@
   },
   {
    "id": "p0228",
-   "name": "untitled",
+   "name": "Plum · Brown · Navy",
    "hex": [
     "#39162C",
     "#72304B",
     "#262340",
     "#3A3D32",
     "#73692A"
-   ],
-   "tags": [
-    "black",
-    "brown",
-    "dark",
-    "maroon",
-    "navy",
-    "warm"
    ],
    "url": "https://coolors.co/palette/39162c-72304b-262340-3a3d32-73692a",
    "first_seen": "2026-11-29",
@@ -1431,19 +1124,12 @@
   },
   {
    "id": "p0237",
-   "name": "untitled",
+   "name": "Plum · Brown · Olive",
    "hex": [
     "#111111",
     "#5B1932",
     "#41432D",
     "#7A6131"
-   ],
-   "tags": [
-    "black",
-    "brown",
-    "dark",
-    "maroon",
-    "olive"
    ],
    "url": "https://coolors.co/palette/111111-5b1932-41432d-7a6131",
    "first_seen": "2026-11-29",
@@ -1464,19 +1150,13 @@
   },
   {
    "id": "p0238",
-   "name": "untitled",
+   "name": "Plum · Navy · Olive",
    "hex": [
     "#151629",
     "#202132",
     "#545863",
     "#352E61",
     "#6E212B"
-   ],
-   "tags": [
-    "dark",
-    "maroon",
-    "navy",
-    "olive"
    ],
    "url": "https://coolors.co/palette/151629-202132-545863-352e61-6e212b",
    "first_seen": "2026-11-29",
@@ -1497,7 +1177,7 @@
   },
   {
    "id": "p0284",
-   "name": "untitled",
+   "name": "Plum · Navy · Green",
    "hex": [
     "#783A3A",
     "#78613A",
@@ -1509,19 +1189,6 @@
     "#3A3A78",
     "#783A78",
     "#783A57"
-   ],
-   "tags": [
-    "blue",
-    "brown",
-    "cold",
-    "gray",
-    "green",
-    "maroon",
-    "navy",
-    "olive",
-    "purple",
-    "warm",
-    "dark"
    ],
    "url": "https://coolors.co/palette/783a3a-78613a-78783a-57783a-3a7857-3a6778-3a5778-3a3a78-783a78-783a57",
    "first_seen": "2026-11-29",
@@ -1542,7 +1209,7 @@
   },
   {
    "id": "p0291",
-   "name": "untitled",
+   "name": "Maroon · Brown · Green",
    "hex": [
     "#775E7A",
     "#3F6B30",
@@ -1550,16 +1217,6 @@
     "#004E77",
     "#6C2D00",
     "#000000"
-   ],
-   "tags": [
-    "black",
-    "blue",
-    "brown",
-    "dark",
-    "gray",
-    "green",
-    "maroon",
-    "warm"
    ],
    "url": "https://coolors.co/palette/775e7a-3f6b30-7b0000-004e77-6c2d00-000000",
    "first_seen": "2026-11-29",
@@ -1580,7 +1237,7 @@
   },
   {
    "id": "p0311",
-   "name": "untitled",
+   "name": "Maroon · Plum · Brown",
    "hex": [
     "#283618",
     "#606C38",
@@ -1590,15 +1247,6 @@
     "#142136",
     "#3D4F71",
     "#7B422C"
-   ],
-   "tags": [
-    "brown",
-    "dark",
-    "green",
-    "maroon",
-    "navy",
-    "olive",
-    "warm"
    ],
    "url": "https://coolors.co/palette/283618-606c38-640d14-5a1a30-38040e-142136-3d4f71-7b422c",
    "first_seen": "2026-11-29",
@@ -1627,15 +1275,6 @@
     "#D58936",
     "#F2F3AE"
    ],
-   "tags": [
-    "beige",
-    "black",
-    "coral",
-    "gold",
-    "maroon",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/3c1518-69140e-a44200-d58936-f2f3ae",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1662,15 +1301,6 @@
     "#F2A65A",
     "#F58549",
     "#772F1A"
-   ],
-   "tags": [
-    "brown",
-    "coral",
-    "gold",
-    "maroon",
-    "peach",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/585123-eec170-f2a65a-f58549-772f1a",
    "first_seen": "2026-11-29",
@@ -1699,14 +1329,6 @@
     "#E0DFD5",
     "#313638"
    ],
-   "tags": [
-    "beige",
-    "black",
-    "coral",
-    "gold",
-    "white",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/ef6461-e4b363-e8e9eb-e0dfd5-313638",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1733,14 +1355,6 @@
     "#9BC1BC",
     "#5CA4A9",
     "#E6EBE0"
-   ],
-   "tags": [
-    "beige",
-    "coral",
-    "mint",
-    "teal",
-    "white",
-    "earth"
    ],
    "url": "https://coolors.co/palette/ed6a5a-f4f1bb-9bc1bc-5ca4a9-e6ebe0",
    "first_seen": "2026-11-29",
@@ -1769,13 +1383,6 @@
     "#679436",
     "#A5BE00"
    ],
-   "tags": [
-    "blue",
-    "bright",
-    "lime",
-    "white",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/05668d-427aa1-ebf2fa-679436-a5be00",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1802,14 +1409,6 @@
     "#6E633D",
     "#C2A878",
     "#F1F5F2"
-   ],
-   "tags": [
-    "black",
-    "green",
-    "olive",
-    "peach",
-    "white",
-    "earth"
    ],
    "url": "https://coolors.co/palette/14281d-355834-6e633d-c2a878-f1f5f2",
    "first_seen": "2026-11-29",
@@ -1843,14 +1442,6 @@
     "#6BBF59",
     "#DDB771"
    ],
-   "tags": [
-    "black",
-    "cold",
-    "green",
-    "lime",
-    "peach",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/073b3a-0b6e4f-08a045-6bbf59-ddb771",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1877,14 +1468,6 @@
     "#C7CB85",
     "#E7A977",
     "#EBBE9B"
-   ],
-   "tags": [
-    "lime",
-    "maroon",
-    "mint",
-    "peach",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/502419-7ea172-c7cb85-e7a977-ebbe9b",
    "first_seen": "2026-11-29",
@@ -1913,14 +1496,6 @@
     "#A89F68",
     "#41521F"
    ],
-   "tags": [
-    "beige",
-    "green",
-    "olive",
-    "peach",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/f5fdc6-f5c396-d0b17a-a89f68-41521f",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -1947,14 +1522,6 @@
     "#AEBD93",
     "#BEE7B8",
     "#95969D"
-   ],
-   "tags": [
-    "brown",
-    "gray",
-    "mint",
-    "olive",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/4c2e05-7a8450-aebd93-bee7b8-95969d",
    "first_seen": "2026-11-29",
@@ -1983,14 +1550,6 @@
     "#C2C5BB",
     "#B4654A"
    ],
-   "tags": [
-    "beige",
-    "brown",
-    "cold",
-    "mint",
-    "teal",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/157a6e-499f68-77b28c-c2c5bb-b4654a",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2017,14 +1576,6 @@
     "#D36135",
     "#282B28",
     "#83BCA9"
-   ],
-   "tags": [
-    "black",
-    "brown",
-    "coral",
-    "green",
-    "mint",
-    "earth"
    ],
    "url": "https://coolors.co/palette/3e5641-a24936-d36135-282b28-83bca9",
    "first_seen": "2026-11-29",
@@ -2059,15 +1610,6 @@
     "#1B512D",
     "#1E2D24"
    ],
-   "tags": [
-    "black",
-    "cold",
-    "cyan",
-    "green",
-    "mint",
-    "purple",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/4c2c72-1be7ff-87b37a-5c9a55-1b512d-1e2d24",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2097,15 +1639,6 @@
     "#F2F2F2",
     "#FFFCFF"
    ],
-   "tags": [
-    "beige",
-    "black",
-    "bright",
-    "magenta",
-    "teal",
-    "white",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/353535-0a8f7b-ff5666-c8c6af-d7d0c8-f2f2f2-fffcff",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2132,14 +1665,6 @@
     "#FEFEE3",
     "#FFC9B9",
     "#D68C45"
-   ],
-   "tags": [
-    "beige",
-    "coral",
-    "green",
-    "peach",
-    "teal",
-    "earth"
    ],
    "url": "https://coolors.co/palette/2c6e49-4c956c-fefee3-ffc9b9-d68c45",
    "first_seen": "2026-11-29",
@@ -2168,15 +1693,6 @@
     "#BD632F",
     "#273E47"
    ],
-   "tags": [
-    "coral",
-    "gold",
-    "magenta",
-    "navy",
-    "peach",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/a4243b-d8c99b-d8973c-bd632f-273e47",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2203,14 +1719,6 @@
     "#EDDDD4",
     "#C44536",
     "#772E25"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "maroon",
-    "red",
-    "teal",
-    "earth"
    ],
    "url": "https://coolors.co/palette/283d3b-197278-edddd4-c44536-772e25",
    "first_seen": "2026-11-29",
@@ -2239,15 +1747,6 @@
     "#DD6031",
     "#311E10"
    ],
-   "tags": [
-    "beige",
-    "black",
-    "coral",
-    "lime",
-    "peach",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/ece4b7-d9dd92-eabe7c-dd6031-311e10",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2274,15 +1773,6 @@
     "#EFEBCE",
     "#D8A48F",
     "#BB8588"
-   ],
-   "tags": [
-    "beige",
-    "olive",
-    "pastel",
-    "peach",
-    "pink",
-    "warm",
-    "earth"
    ],
    "url": "https://coolors.co/palette/a3a380-d6ce93-efebce-d8a48f-bb8588",
    "first_seen": "2026-11-29",
@@ -2311,15 +1801,6 @@
     "#A9714B",
     "#E8985E"
    ],
-   "tags": [
-    "black",
-    "brown",
-    "coral",
-    "dark",
-    "olive",
-    "warm",
-    "earth"
-   ],
    "url": "https://coolors.co/palette/141204-262a10-54442b-a9714b-e8985e",
    "first_seen": "2026-11-29",
    "last_seen": "2026-11-29",
@@ -2339,21 +1820,12 @@
   },
   {
    "id": "p0411",
-   "name": "untitled",
+   "name": "Purple · Pink · Mint",
    "hex": [
     "#B26C92",
     "#7DA06A",
     "#729B79",
     "#6A0293"
-   ],
-   "tags": [
-    "bright",
-    "mint",
-    "olive",
-    "pink",
-    "purple",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/b26c92-7da06a-729b79-6a0293",
    "first_seen": "2026-11-29",
@@ -2374,21 +1846,13 @@
   },
   {
    "id": "p0412",
-   "name": "untitled",
+   "name": "Lime · Coral · Mint",
    "hex": [
     "#C4BAB0",
     "#3C6E71",
     "#70AE6E",
     "#BEEE62",
     "#F4743B"
-   ],
-   "tags": [
-    "beige",
-    "bright",
-    "coral",
-    "green",
-    "lime",
-    "mint"
    ],
    "url": "https://coolors.co/palette/c4bab0-3c6e71-70ae6e-beee62-f4743b",
    "first_seen": "2026-11-29",
@@ -2409,20 +1873,13 @@
   },
   {
    "id": "p0413",
-   "name": "untitled",
+   "name": "Blue · Green · Olive",
    "hex": [
     "#3A4616",
     "#3D6EB5",
     "#333A39",
     "#D9D2C2",
     "#8F936C"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "blue",
-    "green",
-    "olive"
    ],
    "url": "https://coolors.co/palette/3a4616-3d6eb5-333a39-d9d2c2-8f936c",
    "first_seen": "2026-11-29",
@@ -2443,23 +1900,13 @@
   },
   {
    "id": "p0414",
-   "name": "untitled",
+   "name": "Lime · Green · Blue",
    "hex": [
     "#817DD1",
     "#11A6A8",
     "#00660F",
     "#1ADA3A",
     "#4D1F0F"
-   ],
-   "tags": [
-    "blue",
-    "bright",
-    "cold",
-    "green",
-    "lime",
-    "maroon",
-    "neon",
-    "teal"
    ],
    "url": "https://coolors.co/palette/817dd1-11a6a8-00660f-1ada3a-4d1f0f",
    "first_seen": "2026-11-29",
@@ -2480,21 +1927,13 @@
   },
   {
    "id": "p0415",
-   "name": "untitled",
+   "name": "Magenta · Pink · Peach",
    "hex": [
     "#38584B",
     "#E79F64",
     "#E67DB2",
     "#C03461",
     "#6B875E"
-   ],
-   "tags": [
-    "green",
-    "magenta",
-    "olive",
-    "peach",
-    "pink",
-    "warm"
    ],
    "url": "https://coolors.co/palette/38584b-e79f64-e67db2-c03461-6b875e",
    "first_seen": "2026-11-29",
@@ -2515,22 +1954,13 @@
   },
   {
    "id": "p0417",
-   "name": "untitled",
+   "name": "Lime · Blue · Mint",
    "hex": [
     "#7CAD88",
     "#83ACA8",
     "#FAFAFA",
     "#8F6AAE",
     "#409714"
-   ],
-   "tags": [
-    "blue",
-    "bright",
-    "gray",
-    "lime",
-    "mint",
-    "white",
-    "green"
    ],
    "url": "https://coolors.co/palette/7cad88-83aca8-fafafa-8f6aae-409714",
    "first_seen": "2026-11-29",
@@ -2551,22 +1981,13 @@
   },
   {
    "id": "p0418",
-   "name": "untitled",
+   "name": "Red · Violet · Gold",
    "hex": [
     "#9D64E2",
     "#77E68A",
     "#849324",
     "#FFB30F",
     "#FD151B"
-   ],
-   "tags": [
-    "bright",
-    "gold",
-    "lime",
-    "red",
-    "violet",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/9d64e2-77e68a-849324-ffb30f-fd151b",
    "first_seen": "2026-11-29",
@@ -2587,22 +2008,13 @@
   },
   {
    "id": "p0419",
-   "name": "untitled",
+   "name": "Lime · Blue · Turquoise",
    "hex": [
     "#1263AA",
     "#302B27",
     "#69FFF1",
     "#63D471",
     "#63A46C"
-   ],
-   "tags": [
-    "black",
-    "blue",
-    "cold",
-    "lime",
-    "mint",
-    "turquoise",
-    "green"
    ],
    "url": "https://coolors.co/palette/1263aa-302b27-69fff1-63d471-63a46c",
    "first_seen": "2026-11-29",
@@ -2623,21 +2035,13 @@
   },
   {
    "id": "p0420",
-   "name": "untitled",
+   "name": "Lime · Teal · Cyan",
    "hex": [
     "#32CC00",
     "#2AFF53",
     "#00A06D",
     "#21ABB7",
     "#7CC112"
-   ],
-   "tags": [
-    "bright",
-    "cold",
-    "cyan",
-    "lime",
-    "teal",
-    "green"
    ],
    "url": "https://coolors.co/palette/32cc00-2aff53-00a06d-21abb7-7cc112",
    "first_seen": "2026-11-29",
@@ -2658,21 +2062,13 @@
   },
   {
    "id": "p0421",
-   "name": "untitled",
+   "name": "Gold · Plum · Rose",
    "hex": [
     "#7A2B69",
     "#EFC0E8",
     "#F1DB66",
     "#799567",
     "#506942"
-   ],
-   "tags": [
-    "gold",
-    "green",
-    "olive",
-    "pink",
-    "purple",
-    "warm"
    ],
    "url": "https://coolors.co/palette/7a2b69-efc0e8-f1db66-799567-506942",
    "first_seen": "2026-11-29",
@@ -2693,19 +2089,13 @@
   },
   {
    "id": "p0422",
-   "name": "untitled",
+   "name": "Pink · Mint · Green",
    "hex": [
     "#C74584",
     "#D55F98",
     "#4A7859",
     "#8FC7A9",
     "#F67280"
-   ],
-   "tags": [
-    "green",
-    "mint",
-    "pink",
-    "warm"
    ],
    "url": "https://coolors.co/palette/c74584-d55f98-4a7859-8fc7a9-f67280",
    "first_seen": "2026-11-29",
@@ -2726,22 +2116,13 @@
   },
   {
    "id": "p0423",
-   "name": "untitled",
+   "name": "Red · Lime · Beige",
    "hex": [
     "#9BE564",
     "#D7F75B",
     "#EADEDA",
     "#F02D3A",
     "#39393A"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "bright",
-    "lime",
-    "red",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/9be564-d7f75b-eadeda-f02d3a-39393a",
    "first_seen": "2026-11-29",
@@ -2762,21 +2143,13 @@
   },
   {
    "id": "p0424",
-   "name": "untitled",
+   "name": "Magenta · Gold · Mint",
    "hex": [
     "#C9A541",
     "#AF4A4F",
     "#D0ADA1",
     "#325C47",
     "#A1E0AD"
-   ],
-   "tags": [
-    "beige",
-    "gold",
-    "green",
-    "magenta",
-    "mint",
-    "warm"
    ],
    "url": "https://coolors.co/palette/c9a541-af4a4f-d0ada1-325c47-a1e0ad",
    "first_seen": "2026-11-29",
@@ -2797,23 +2170,13 @@
   },
   {
    "id": "p0425",
-   "name": "untitled",
+   "name": "Lime · Orange · Brown",
    "hex": [
     "#FF6E00",
     "#4C2B36",
     "#8D6346",
     "#DDF45B",
     "#C6F91F"
-   ],
-   "tags": [
-    "black",
-    "bright",
-    "brown",
-    "lime",
-    "neon",
-    "orange",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/ff6e00-4c2b36-8d6346-ddf45b-c6f91f",
    "first_seen": "2026-11-29",
@@ -2834,20 +2197,12 @@
   },
   {
    "id": "p0426",
-   "name": "untitled",
+   "name": "Lime · Gold · Blue",
    "hex": [
     "#C0E742",
     "#389DD7",
     "#F1C43C",
     "#8AC211"
-   ],
-   "tags": [
-    "blue",
-    "bright",
-    "gold",
-    "lime",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/c0e742-389dd7-f1c43c-8ac211",
    "first_seen": "2026-11-29",
@@ -2868,19 +2223,12 @@
   },
   {
    "id": "p0427",
-   "name": "untitled",
+   "name": "Red · Lime · Green",
    "hex": [
     "#7EAC43",
     "#E51D26",
     "#369447",
     "#FFFFFF"
-   ],
-   "tags": [
-    "bright",
-    "green",
-    "lime",
-    "red",
-    "white"
    ],
    "url": "https://coolors.co/palette/7eac43-e51d26-369447-ffffff",
    "first_seen": "2026-11-29",
@@ -2901,7 +2249,7 @@
   },
   {
    "id": "p0428",
-   "name": "untitled",
+   "name": "Lime · Yellow · Teal",
    "hex": [
     "#D1DD26",
     "#B9D43A",
@@ -2912,17 +2260,6 @@
     "#00A684",
     "#61C23E",
     "#049AA9"
-   ],
-   "tags": [
-    "bright",
-    "cold",
-    "cyan",
-    "lime",
-    "mint",
-    "teal",
-    "warm",
-    "yellow",
-    "green"
    ],
    "url": "https://coolors.co/palette/d1dd26-b9d43a-7ac142-12ac97-5cbf96-3d9b33-00a684-61c23e-049aa9",
    "first_seen": "2026-11-29",
@@ -2943,7 +2280,7 @@
   },
   {
    "id": "p0429",
-   "name": "untitled",
+   "name": "Lime · Red · Magenta",
    "hex": [
     "#0A8334",
     "#EF0804",
@@ -2955,16 +2292,6 @@
     "#F55B67",
     "#EC3E38",
     "#70ED4A"
-   ],
-   "tags": [
-    "bright",
-    "cold",
-    "gold",
-    "green",
-    "lime",
-    "magenta",
-    "red",
-    "warm"
    ],
    "url": "https://coolors.co/palette/0a8334-ef0804-03c93e-ea4029-0e981a-dda005-1ee308-f55b67-ec3e38-70ed4a",
    "first_seen": "2026-11-29",
@@ -2985,20 +2312,13 @@
   },
   {
    "id": "p0430",
-   "name": "untitled",
+   "name": "Mint · Gray · Black",
    "hex": [
     "#7F7CAF",
     "#111D13",
     "#9FB4C7",
     "#A1E5AB",
     "#ADF6B1"
-   ],
-   "tags": [
-    "black",
-    "cold",
-    "gray",
-    "mint",
-    "green"
    ],
    "url": "https://coolors.co/palette/7f7caf-111d13-9fb4c7-a1e5ab-adf6b1",
    "first_seen": "2026-11-29",
@@ -3019,23 +2339,13 @@
   },
   {
    "id": "p0431",
-   "name": "untitled",
+   "name": "Orange · Lime · Gray",
    "hex": [
     "#75525E",
     "#FF7518",
     "#93C296",
     "#E2FF8A",
     "#ECC2FF"
-   ],
-   "tags": [
-    "bright",
-    "gray",
-    "lime",
-    "mint",
-    "olive",
-    "orange",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/75525e-ff7518-93c296-e2ff8a-ecc2ff",
    "first_seen": "2026-11-29",
@@ -3056,22 +2366,13 @@
   },
   {
    "id": "p0432",
-   "name": "untitled",
+   "name": "Lime · Turquoise · Navy",
    "hex": [
     "#2DD881",
     "#1C0B19",
     "#4EA699",
     "#140D4F",
     "#6FEDB7"
-   ],
-   "tags": [
-    "black",
-    "cold",
-    "lime",
-    "navy",
-    "teal",
-    "turquoise",
-    "green"
    ],
    "url": "https://coolors.co/palette/2dd881-1c0b19-4ea699-140d4f-6fedb7",
    "first_seen": "2026-11-29",
@@ -3092,21 +2393,13 @@
   },
   {
    "id": "p0433",
-   "name": "untitled",
+   "name": "Rose · Olive · Navy",
    "hex": [
     "#2C0E37",
     "#979BC4",
     "#CE7B91",
     "#77894B",
     "#264027"
-   ],
-   "tags": [
-    "gray",
-    "green",
-    "navy",
-    "olive",
-    "pink",
-    "warm"
    ],
    "url": "https://coolors.co/palette/2c0e37-979bc4-ce7b91-77894b-264027",
    "first_seen": "2026-11-29",
@@ -3127,22 +2420,13 @@
   },
   {
    "id": "p0435",
-   "name": "untitled",
+   "name": "Purple · Teal · Peach",
    "hex": [
     "#3E4C35",
     "#348C69",
     "#E8A988",
     "#4C4799",
     "#202710"
-   ],
-   "tags": [
-    "black",
-    "olive",
-    "peach",
-    "purple",
-    "teal",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/3e4c35-348c69-e8a988-4c4799-202710",
    "first_seen": "2026-11-29",
@@ -3163,21 +2447,13 @@
   },
   {
    "id": "p0436",
-   "name": "untitled",
+   "name": "Purple · Mint · Green",
    "hex": [
     "#DBDCD8",
     "#002D90",
     "#060B11",
     "#31884F",
     "#60C882"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "cold",
-    "green",
-    "mint",
-    "purple"
    ],
    "url": "https://coolors.co/palette/dbdcd8-002d90-060b11-31884f-60c882",
    "first_seen": "2026-11-29",
@@ -3198,7 +2474,7 @@
   },
   {
    "id": "p0437",
-   "name": "untitled",
+   "name": "Purple · Blue · Green",
    "hex": [
     "#404545",
     "#214332",
@@ -3207,14 +2483,6 @@
     "#007934",
     "#AEAA6C",
     "#6E7645"
-   ],
-   "tags": [
-    "blue",
-    "cold",
-    "green",
-    "olive",
-    "peach",
-    "purple"
    ],
    "url": "https://coolors.co/palette/404545-214332-0046ad-0065bd-007934-aeaa6c-6e7645",
    "first_seen": "2026-11-29",
@@ -3235,21 +2503,13 @@
   },
   {
    "id": "p0438",
-   "name": "untitled",
+   "name": "Navy · Peach · Cream",
    "hex": [
     "#2E4B24",
     "#01295F",
     "#DAEFB3",
     "#437F97",
     "#F3BA91"
-   ],
-   "tags": [
-    "gray",
-    "green",
-    "mint",
-    "navy",
-    "peach",
-    "warm"
    ],
    "url": "https://coolors.co/palette/2e4b24-01295f-daefb3-437f97-f3ba91",
    "first_seen": "2026-11-29",
@@ -3270,20 +2530,13 @@
   },
   {
    "id": "p0439",
-   "name": "untitled",
+   "name": "Violet · Pink · Green",
    "hex": [
     "#264F2D",
     "#F07FCA",
     "#3B6039",
     "#E761D3",
     "#32482C"
-   ],
-   "tags": [
-    "bright",
-    "cold",
-    "green",
-    "pink",
-    "violet"
    ],
    "url": "https://coolors.co/palette/264f2d-f07fca-3b6039-e761d3-32482c",
    "first_seen": "2026-11-29",
@@ -3304,20 +2557,13 @@
   },
   {
    "id": "p0441",
-   "name": "untitled",
+   "name": "Green · Rose · Mint",
    "hex": [
     "#E6CFB2",
     "#FCBCB8",
     "#9ED0B3",
     "#386641",
     "#445552"
-   ],
-   "tags": [
-    "beige",
-    "green",
-    "mint",
-    "olive",
-    "peach"
    ],
    "url": "https://coolors.co/palette/e6cfb2-fcbcb8-9ed0b3-386641-445552",
    "first_seen": "2026-11-29",
@@ -3338,22 +2584,13 @@
   },
   {
    "id": "p0442",
-   "name": "untitled",
+   "name": "Mint · Peach · Plum",
    "hex": [
     "#F1BF98",
     "#D0FCB3",
     "#3B0D11",
     "#71677C",
     "#636940"
-   ],
-   "tags": [
-    "black",
-    "gray",
-    "mint",
-    "olive",
-    "peach",
-    "warm",
-    "green"
    ],
    "url": "https://coolors.co/palette/f1bf98-d0fcb3-3b0d11-71677c-636940",
    "first_seen": "2026-11-29",
@@ -3374,7 +2611,7 @@
   },
   {
    "id": "p0443",
-   "name": "untitled",
+   "name": "Green · Mint · Brown",
    "hex": [
     "#6D4432",
     "#BDBEA9",
@@ -3382,14 +2619,6 @@
     "#56876D",
     "#04724D",
     "#000000"
-   ],
-   "tags": [
-    "beige",
-    "black",
-    "brown",
-    "cold",
-    "green",
-    "mint"
    ],
    "url": "https://coolors.co/palette/6d4432-bdbea9-8db38b-56876d-04724d-000000",
    "first_seen": "2026-11-29",
@@ -3407,6 +2636,1955 @@
     "url": "https://coolors.co/palettes/trending/green",
     "via": "palette search for a post"
    }
+  },
+  {
+   "id": "p0444",
+   "name": "Coral · Purple · Gold",
+   "hex": [
+    "#16115E",
+    "#3730AA",
+    "#FF653F",
+    "#FFC85C"
+   ],
+   "url": "https://colorhunt.co/palette/16115e3730aaff653fffc85c",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 4,
+   "pages": [
+    "Color Hunt: Popular · this week",
+    "Color Hunt: Popular · this month",
+    "Color Hunt: New"
+   ],
+   "likes": "321",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this week",
+    "url": "https://colorhunt.co/palettes/popular/week",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0445",
+   "name": "Magenta · Plum · Navy",
+   "hex": [
+    "#1D356D",
+    "#52366F",
+    "#86396E",
+    "#C23E73"
+   ],
+   "url": "https://colorhunt.co/palette/1d356d52366f86396ec23e73",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 3,
+   "pages": [
+    "Color Hunt: Popular · this week",
+    "Color Hunt: New"
+   ],
+   "likes": "191",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this week",
+    "url": "https://colorhunt.co/palettes/popular/week",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0446",
+   "name": "Gray · Peach · Sky",
+   "hex": [
+    "#F4BAA3",
+    "#F4F0E2",
+    "#A6C8E2",
+    "#619DC6"
+   ],
+   "url": "https://colorhunt.co/palette/f4baa3f4f0e2a6c8e2619dc6",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 5,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "1023",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0447",
+   "name": "Violet · Pink · Purple",
+   "hex": [
+    "#542177",
+    "#8E1EA2",
+    "#D552A3",
+    "#98E8DE"
+   ],
+   "url": "https://colorhunt.co/palette/5421778e1ea2d552a398e8de",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 6,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "882",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0448",
+   "name": "Cream · Rose · Teal",
+   "hex": [
+    "#FFEFD2",
+    "#6AB0AF",
+    "#F5A89A",
+    "#FFF2A5"
+   ],
+   "url": "https://colorhunt.co/palette/ffefd26ab0aff5a89afff2a5",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 9,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "807",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0449",
+   "name": "Pink · Lime · White",
+   "hex": [
+    "#FA699E",
+    "#FF9FC7",
+    "#FFE7F0",
+    "#4ADD82"
+   ],
+   "url": "https://colorhunt.co/palette/fa699eff9fc7ffe7f04add82",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 10,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "799",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0450",
+   "name": "Red · Lime · Peach",
+   "hex": [
+    "#E00000",
+    "#FFA97B",
+    "#FFECCB",
+    "#9FED72"
+   ],
+   "url": "https://colorhunt.co/palette/e00000ffa97bffeccb9fed72",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 16,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "499",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0451",
+   "name": "Gold · Green · Brown",
+   "hex": [
+    "#CE7F20",
+    "#EEDFC7",
+    "#607938",
+    "#533416"
+   ],
+   "url": "https://colorhunt.co/palette/ce7f20eedfc7607938533416",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 18,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "477",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0452",
+   "name": "Red · Sky · Navy",
+   "hex": [
+    "#EFE8DD",
+    "#76ABAE",
+    "#303841",
+    "#FF5722"
+   ],
+   "url": "https://colorhunt.co/palette/efe8dd76abae303841ff5722",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 11,
+   "pages": [
+    "Color Hunt: Popular · this month",
+    "Color Hunt: New"
+   ],
+   "likes": "429",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0453",
+   "name": "Coral · Lime · Green",
+   "hex": [
+    "#F3F6F4",
+    "#7D8D39",
+    "#5B6E2C",
+    "#FF5A22"
+   ],
+   "url": "https://colorhunt.co/palette/f3f6f47d8d395b6e2cff5a22",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 21,
+   "pages": [
+    "Color Hunt: Popular · this month"
+   ],
+   "likes": "370",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0454",
+   "name": "Red · Orange · Gold",
+   "hex": [
+    "#396000",
+    "#DAB716",
+    "#FF671A",
+    "#FA3518"
+   ],
+   "url": "https://colorhunt.co/palette/396000dab716ff671afa3518",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 13,
+   "pages": [
+    "Color Hunt: Popular · this month",
+    "Color Hunt: New"
+   ],
+   "likes": "287",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this month",
+    "url": "https://colorhunt.co/palettes/popular/month",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0455",
+   "name": "Orange · Sand · Rose",
+   "hex": [
+    "#FF9808",
+    "#ECCEA8",
+    "#A98585",
+    "#494848"
+   ],
+   "url": "https://colorhunt.co/palette/ff9808eccea8a98585494848",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 8,
+   "pages": [
+    "Color Hunt: New"
+   ],
+   "likes": "245",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "New",
+    "url": "https://colorhunt.co/palettes/new",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0456",
+   "name": "Lime · Rose · Cream",
+   "hex": [
+    "#A8DF8E",
+    "#F0FFDF",
+    "#FFD8DF",
+    "#FFAAB8"
+   ],
+   "url": "https://colorhunt.co/palette/a8df8ef0ffdfffd8dfffaab8",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 4,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "8254",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0457",
+   "name": "Rose · Peach · Cream",
+   "hex": [
+    "#FF9A86",
+    "#FFB399",
+    "#FFD6A6",
+    "#FFF0BE"
+   ],
+   "url": "https://colorhunt.co/palette/ff9a86ffb399ffd6a6fff0be",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 15,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "5509",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0458",
+   "name": "Plum · Maroon · Sand",
+   "hex": [
+    "#810B38",
+    "#F1E2D1",
+    "#DCC3AA",
+    "#541A1A"
+   ],
+   "url": "https://colorhunt.co/palette/810b38f1e2d1dcc3aa541a1a",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 20,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "5171",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0459",
+   "name": "Blue · Pink · Sky",
+   "hex": [
+    "#FE9EC7",
+    "#F9F6C4",
+    "#89D4FF",
+    "#44ACFF"
+   ],
+   "url": "https://colorhunt.co/palette/fe9ec7f9f6c489d4ff44acff",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 37,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "4164",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0460",
+   "name": "Brown · Navy · Cream",
+   "hex": [
+    "#0A2947",
+    "#F3E4C9",
+    "#D3D4C0",
+    "#8B5E3C"
+   ],
+   "url": "https://colorhunt.co/palette/0a2947f3e4c9d3d4c08b5e3c",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 44,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3815",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0461",
+   "name": "Purple · Pink · Navy",
+   "hex": [
+    "#15173D",
+    "#982598",
+    "#E491C9",
+    "#F1E9E9"
+   ],
+   "url": "https://colorhunt.co/palette/15173d982598e491c9f1e9e9",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 51,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3592",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0462",
+   "name": "Gold · Navy · Gray",
+   "hex": [
+    "#1A3263",
+    "#547792",
+    "#FAB95B",
+    "#E8E2DB"
+   ],
+   "url": "https://colorhunt.co/palette/1a3263547792fab95be8e2db",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 54,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3562",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0463",
+   "name": "Mint · Rose · Cream",
+   "hex": [
+    "#D8A2A2",
+    "#FFDCDC",
+    "#FFF9D6",
+    "#8EA66B"
+   ],
+   "url": "https://colorhunt.co/palette/d8a2a2ffdcdcfff9d68ea66b",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 55,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3555",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0464",
+   "name": "Red · Coral · Lime",
+   "hex": [
+    "#FA5C5C",
+    "#FD8A6B",
+    "#FEC288",
+    "#FBEF76"
+   ],
+   "url": "https://colorhunt.co/palette/fa5c5cfd8a6bfec288fbef76",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 60,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3482",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0465",
+   "name": "Pink · Rose · Cream",
+   "hex": [
+    "#FE81D4",
+    "#FAACBF",
+    "#FBC3C1",
+    "#FFEABB"
+   ],
+   "url": "https://colorhunt.co/palette/fe81d4faacbffbc3c1ffeabb",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 62,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3452",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0466",
+   "name": "Pink · Lime · Peach",
+   "hex": [
+    "#F075AE",
+    "#F7DB91",
+    "#FFFDCE",
+    "#9BC264"
+   ],
+   "url": "https://colorhunt.co/palette/f075aef7db91fffdce9bc264",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 63,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3439",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0467",
+   "name": "Rose · Gray · Navy",
+   "hex": [
+    "#213C51",
+    "#6594B1",
+    "#DDAED3",
+    "#EEEEEE"
+   ],
+   "url": "https://colorhunt.co/palette/213c516594b1ddaed3eeeeee",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 64,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3432",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0468",
+   "name": "Rose · Peach · Mint",
+   "hex": [
+    "#FF9D9D",
+    "#FFC5AA",
+    "#EEF8CD",
+    "#BBF1D2"
+   ],
+   "url": "https://colorhunt.co/palette/ff9d9dffc5aaeef8cdbbf1d2",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 66,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3396",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0469",
+   "name": "Pink · Navy · White",
+   "hex": [
+    "#021A54",
+    "#FF85BB",
+    "#FFCEE3",
+    "#F5F5F5"
+   ],
+   "url": "https://colorhunt.co/palette/021a54ff85bbffcee3f5f5f5",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 67,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3370",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0470",
+   "name": "Turquoise · Sky · Blue",
+   "hex": [
+    "#093C5D",
+    "#3B7597",
+    "#6FD1D7",
+    "#5DF8D8"
+   ],
+   "url": "https://colorhunt.co/palette/093c5d3b75976fd1d75df8d8",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 69,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3328",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0471",
+   "name": "Peach · Sand · Olive",
+   "hex": [
+    "#FFEED6",
+    "#A5AF79",
+    "#827148",
+    "#E8A07C"
+   ],
+   "url": "https://colorhunt.co/palette/ffeed6a5af79827148e8a07c",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 70,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3316",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0472",
+   "name": "Red · Orange · Gold",
+   "hex": [
+    "#003049",
+    "#D62828",
+    "#F77F00",
+    "#FCBF49"
+   ],
+   "url": "https://colorhunt.co/palette/003049d62828f77f00fcbf49",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 73,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3272",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0473",
+   "name": "Magenta · Pink · Cream",
+   "hex": [
+    "#F13E93",
+    "#F891BB",
+    "#F9D0CD",
+    "#FAFFCB"
+   ],
+   "url": "https://colorhunt.co/palette/f13e93f891bbf9d0cdfaffcb",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 74,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3269",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0474",
+   "name": "Coral · Navy · White",
+   "hex": [
+    "#EAEFEF",
+    "#BFC9D1",
+    "#25343F",
+    "#FF9B51"
+   ],
+   "url": "https://colorhunt.co/palette/eaefefbfc9d125343fff9b51",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 76,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3221",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0475",
+   "name": "Peach · Gray · Sky",
+   "hex": [
+    "#F9E8A2",
+    "#B4E1EB",
+    "#95BDD7",
+    "#78A4CB"
+   ],
+   "url": "https://colorhunt.co/palette/f9e8a2b4e1eb95bdd778a4cb",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 79,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3168",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0476",
+   "name": "Coral · Gold · Peach",
+   "hex": [
+    "#5A9CB5",
+    "#FACE68",
+    "#FAAC68",
+    "#FA6868"
+   ],
+   "url": "https://colorhunt.co/palette/5a9cb5face68faac68fa6868",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 81,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3060",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0477",
+   "name": "Rose · Sky · Mint",
+   "hex": [
+    "#FFB6A6",
+    "#FFEBD3",
+    "#9BCEC1",
+    "#67A2C5"
+   ],
+   "url": "https://colorhunt.co/palette/ffb6a6ffebd39bcec167a2c5",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 82,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3060",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0478",
+   "name": "Maroon · Sand · Sky",
+   "hex": [
+    "#790D16",
+    "#E5D3AF",
+    "#F5EFE1",
+    "#AEC4D4"
+   ],
+   "url": "https://colorhunt.co/palette/790d16e5d3aff5efe1aec4d4",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 85,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3021",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0479",
+   "name": "Violet · Purple · Pink",
+   "hex": [
+    "#0E21A0",
+    "#4D2FB2",
+    "#B153D7",
+    "#F375C2"
+   ],
+   "url": "https://colorhunt.co/palette/0e21a04d2fb2b153d7f375c2",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 86,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3016",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0480",
+   "name": "Pink · Plum · Rose",
+   "hex": [
+    "#601D49",
+    "#BD5579",
+    "#EA9D9D",
+    "#FFEBB8"
+   ],
+   "url": "https://colorhunt.co/palette/601d49bd5579ea9d9dffebb8",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 87,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3011",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0481",
+   "name": "Magenta · Purple · Gold",
+   "hex": [
+    "#360185",
+    "#8F0177",
+    "#DE1A58",
+    "#F4B342"
+   ],
+   "url": "https://colorhunt.co/palette/3601858f0177de1a58f4b342",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 88,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3007",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0482",
+   "name": "Magenta · Maroon · Beige",
+   "hex": [
+    "#800020",
+    "#F3E6D5",
+    "#FFF9F2",
+    "#D45060"
+   ],
+   "url": "https://colorhunt.co/palette/800020f3e6d5fff9f2d45060",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 89,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3004",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0483",
+   "name": "Magenta · Gray · Beige",
+   "hex": [
+    "#BF4646",
+    "#EDDCC6",
+    "#FFF4EA",
+    "#7EACB5"
+   ],
+   "url": "https://colorhunt.co/palette/bf4646eddcc6fff4ea7eacb5",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 90,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "3001",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0484",
+   "name": "Magenta · Pink · Turquoise",
+   "hex": [
+    "#00F7FF",
+    "#B0FFFA",
+    "#FF0087",
+    "#FF7DB0"
+   ],
+   "url": "https://colorhunt.co/palette/00f7ffb0fffaff0087ff7db0",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 91,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2979",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0485",
+   "name": "Blue · Pink · Plum",
+   "hex": [
+    "#F8B2B2",
+    "#AF719D",
+    "#8B639B",
+    "#403D88"
+   ],
+   "url": "https://colorhunt.co/palette/f8b2b2af719d8b639b403d88",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 95,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2904",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0486",
+   "name": "Pink · Lime · Rose",
+   "hex": [
+    "#9ED3DC",
+    "#FEFD99",
+    "#FCB7C7",
+    "#CA6180"
+   ],
+   "url": "https://colorhunt.co/palette/9ed3dcfefd99fcb7c7ca6180",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 96,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2858",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0487",
+   "name": "Red · Gray · Sky",
+   "hex": [
+    "#DB1A1A",
+    "#FFF6F6",
+    "#8CC7C4",
+    "#2C687B"
+   ],
+   "url": "https://colorhunt.co/palette/db1a1afff6f68cc7c42c687b",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 97,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2799",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0488",
+   "name": "Coral · Cyan · Mint",
+   "hex": [
+    "#3F9AAE",
+    "#79C9C5",
+    "#FFE2AF",
+    "#F96E5B"
+   ],
+   "url": "https://colorhunt.co/palette/3f9aae79c9c5ffe2aff96e5b",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 100,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2753",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0489",
+   "name": "Yellow · Orange · Gray",
+   "hex": [
+    "#E87F24",
+    "#FFC81E",
+    "#FEFDDF",
+    "#73A5CA"
+   ],
+   "url": "https://colorhunt.co/palette/e87f24ffc81efefddf73a5ca",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 102,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2739",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0490",
+   "name": "Maroon · Black · Beige",
+   "hex": [
+    "#6D0808",
+    "#2D0000",
+    "#757D6F",
+    "#EEEAD7"
+   ],
+   "url": "https://colorhunt.co/palette/6d08082d0000757d6feeead7",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 103,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2736",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0491",
+   "name": "Coral · Cyan · Cream",
+   "hex": [
+    "#91C6BC",
+    "#4B9DA9",
+    "#F6F3C2",
+    "#E37434"
+   ],
+   "url": "https://colorhunt.co/palette/91c6bc4b9da9f6f3c2e37434",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 106,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2706",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0492",
+   "name": "Red · Coral · Gold",
+   "hex": [
+    "#FF5A5A",
+    "#FF8B5A",
+    "#FFA95A",
+    "#FFD45A"
+   ],
+   "url": "https://colorhunt.co/palette/ff5a5aff8b5affa95affd45a",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 107,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2694",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0493",
+   "name": "Red · Lime · Mint",
+   "hex": [
+    "#A82323",
+    "#FEFFD3",
+    "#BCD9A2",
+    "#6D9E51"
+   ],
+   "url": "https://colorhunt.co/palette/a82323feffd3bcd9a26d9e51",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 110,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2601",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0494",
+   "name": "Violet · Pink · Lime",
+   "hex": [
+    "#000000",
+    "#9929EA",
+    "#FF5FCF",
+    "#FAEB92"
+   ],
+   "url": "https://colorhunt.co/palette/0000009929eaff5fcffaeb92",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 112,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2574",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0495",
+   "name": "Orange · Green · Sand",
+   "hex": [
+    "#40513B",
+    "#628141",
+    "#E5D9B6",
+    "#E67E22"
+   ],
+   "url": "https://colorhunt.co/palette/40513b628141e5d9b6e67e22",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 114,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2554",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0496",
+   "name": "Rose · Teal · Navy",
+   "hex": [
+    "#FDB5CE",
+    "#132440",
+    "#16476A",
+    "#3B9797"
+   ],
+   "url": "https://colorhunt.co/palette/fdb5ce13244016476a3b9797",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 115,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2552",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0497",
+   "name": "Orange · Green · Navy",
+   "hex": [
+    "#F5FBE6",
+    "#215E61",
+    "#233D4D",
+    "#FE7F2D"
+   ],
+   "url": "https://colorhunt.co/palette/f5fbe6215e61233d4dfe7f2d",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 118,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2484",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0498",
+   "name": "Magenta · Pink · Turquoise",
+   "hex": [
+    "#FF3E9B",
+    "#FF88BA",
+    "#3A8B95",
+    "#66D0BC"
+   ],
+   "url": "https://colorhunt.co/palette/ff3e9bff88ba3a8b9566d0bc",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 119,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2466",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0499",
+   "name": "Navy · Mint · Cream",
+   "hex": [
+    "#281C59",
+    "#4E8D9C",
+    "#85C79A",
+    "#EDF7BD"
+   ],
+   "url": "https://colorhunt.co/palette/281c594e8d9c85c79aedf7bd",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 121,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2400",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0500",
+   "name": "Violet · Yellow · Blue",
+   "hex": [
+    "#362F4F",
+    "#5B23FF",
+    "#008BFF",
+    "#E4FF30"
+   ],
+   "url": "https://colorhunt.co/palette/362f4f5b23ff008bffe4ff30",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 122,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2388",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0501",
+   "name": "Lime · Turquoise · Peach",
+   "hex": [
+    "#6AECE1",
+    "#26CCC2",
+    "#FFF57E",
+    "#FFB76C"
+   ],
+   "url": "https://colorhunt.co/palette/6aece126ccc2fff57effb76c",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 123,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2384",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0502",
+   "name": "Red · Gold · Blue",
+   "hex": [
+    "#C00707",
+    "#FF4400",
+    "#FFB33F",
+    "#134E8E"
+   ],
+   "url": "https://colorhunt.co/palette/c00707ff4400ffb33f134e8e",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 124,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2378",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0503",
+   "name": "Magenta · Plum · Mint",
+   "hex": [
+    "#6E1A37",
+    "#AE2448",
+    "#72BAA9",
+    "#D5E7B5"
+   ],
+   "url": "https://colorhunt.co/palette/6e1a37ae244872baa9d5e7b5",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 127,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2356",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0504",
+   "name": "Purple · Cyan · Sky",
+   "hex": [
+    "#170C79",
+    "#EFE3CA",
+    "#56B6C6",
+    "#8ACBD0"
+   ],
+   "url": "https://colorhunt.co/palette/170c79efe3ca56b6c68acbd0",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 129,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2349",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0505",
+   "name": "Maroon · Olive · Sand",
+   "hex": [
+    "#7F2020",
+    "#869B7E",
+    "#C9CAAC",
+    "#F6F3EB"
+   ],
+   "url": "https://colorhunt.co/palette/7f2020869b7ec9caacf6f3eb",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 130,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2343",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0506",
+   "name": "Peach · Navy · Gray",
+   "hex": [
+    "#FFC570",
+    "#EFD2B0",
+    "#547792",
+    "#1A3263"
+   ],
+   "url": "https://colorhunt.co/palette/ffc570efd2b05477921a3263",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 132,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2336",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0507",
+   "name": "Orange · Cream · Black",
+   "hex": [
+    "#FAF3E1",
+    "#F5E7C6",
+    "#FA8112",
+    "#222222"
+   ],
+   "url": "https://colorhunt.co/palette/faf3e1f5e7c6fa8112222222",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 134,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2306",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0508",
+   "name": "Navy · Teal · Blue",
+   "hex": [
+    "#121358",
+    "#232F72",
+    "#2F578A",
+    "#36ADA3"
+   ],
+   "url": "https://colorhunt.co/palette/121358232f722f578a36ada3",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 135,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2292",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0509",
+   "name": "Coral · Sky · Blue",
+   "hex": [
+    "#576A8F",
+    "#B7BDF7",
+    "#FFF8DE",
+    "#FF7444"
+   ],
+   "url": "https://colorhunt.co/palette/576a8fb7bdf7fff8deff7444",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 136,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2250",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0510",
+   "name": "Red · Coral · Peach",
+   "hex": [
+    "#8A8635",
+    "#AA2B1D",
+    "#CC561E",
+    "#F3CF7A"
+   ],
+   "url": "https://colorhunt.co/palette/8a8635aa2b1dcc561ef3cf7a",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 137,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2244",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0511",
+   "name": "Pink · Purple · Peach",
+   "hex": [
+    "#FFF1D3",
+    "#FFB090",
+    "#CA5995",
+    "#5D1C6A"
+   ],
+   "url": "https://colorhunt.co/palette/fff1d3ffb090ca59955d1c6a",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 138,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2226",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0512",
+   "name": "Red · Sky · White",
+   "hex": [
+    "#F5F5F5",
+    "#DFF1F1",
+    "#BBD5DA",
+    "#FF0000"
+   ],
+   "url": "https://colorhunt.co/palette/f5f5f5dff1f1bbd5daff0000",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 139,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2201",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0513",
+   "name": "Blue · Sky · Mint",
+   "hex": [
+    "#30AFFF",
+    "#92EEFF",
+    "#D8FFC5",
+    "#C4F7CA"
+   ],
+   "url": "https://colorhunt.co/palette/30afff92eeffd8ffc5c4f7ca",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 141,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2199",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0514",
+   "name": "Red · Orange · Cyan",
+   "hex": [
+    "#DF301C",
+    "#FF9100",
+    "#FFF1D1",
+    "#00B7CD"
+   ],
+   "url": "https://colorhunt.co/palette/df301cff9100fff1d100b7cd",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 142,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2198",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
+  },
+  {
+   "id": "p0515",
+   "name": "Rose · Teal · Gray",
+   "hex": [
+    "#F4F0E4",
+    "#44A194",
+    "#537D96",
+    "#EC8F8D"
+   ],
+   "url": "https://colorhunt.co/palette/f4f0e444a194537d96ec8f8d",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "days_trending": 1,
+   "best_rank": 144,
+   "pages": [
+    "Color Hunt: Popular · this year"
+   ],
+   "likes": "2182",
+   "used_by": [],
+   "source": {
+    "name": "Color Hunt",
+    "page": "Popular · this year",
+    "url": "https://colorhunt.co/palettes/popular/year",
+    "via": "daily run"
+   },
+   "last_trending": "2026-11-29"
   }
  ],
  "merged": {
