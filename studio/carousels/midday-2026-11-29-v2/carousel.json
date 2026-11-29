@@ -1,0 +1,329 @@
+{
+ "story": "midday-2026-11-29",
+ "title": "Tata Sons may get a price tag",
+ "theme": "paper",
+ "facts": "studio/carousels/midday-2026-11-29-v2/notes.md",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3,
+   4
+  ],
+  "REHOOK 1": 5,
+  "BODY 2": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "fonts": {
+  "head": "Sentient",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "RBI",
+  "FY26",
+  "NSE",
+  "CTA"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "midday-2026-11-29-v2-cover",
+   "look": "bombay-house-boardroom",
+   "slot": "signature",
+   "component": "HOOK",
+   "kicker": "",
+   "title": "Tata Sons may get a price tag",
+   "sub": "",
+   "source": "claude:poster-artist Bombay House + caricatures cover",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#BDB59B",
+    "brand": "#F3EBDA",
+    "swipe": "#F3EBDA"
+   },
+   "palette": {
+    "ground": "#07140E",
+    "accent": "#FF3D7F"
+   },
+   "coverTest": {
+    "claim": "Tata Sons may get a price tag",
+    "tension": "may get a price tag",
+    "focal": "a paper price tag reading 'Tata Sons ₹ ?', tied to Bombay House's mast, swinging over the board table",
+    "oneThing": "Tata Sons, the unlisted company at the top of the Tata group, may list and get a market price for the first time",
+    "gap": "Who decides on Monday, and what would that price do to the Tata shares you own?",
+    "typePx": 126,
+    "contrast": 14.1,
+    "score": 5,
+    "style": "flat editorial caricature drawn in code: night facade, three sitters at green baize, one paper tag, serif claim on the table apron",
+    "route": "own",
+    "build": "code",
+    "face": "code",
+    "routeWhy": "no editor art and no bookmark (artShelf none); the editor's v1 verdict asked for the people and Bombay House: caricatures drawn in code from reference photos (likeness read, never traced) and the HQ drawn in code so all of it shares one illustration language",
+    "story": {
+     "news": "Tata Sons' board meets Mon 30 Nov with listing on the agenda: chairman N. Chandrasekaran (reappointed 4–1 on 17 Sep), Noel Tata (Tata Trusts chairman, voted against) and Venu Srinivasan (the trusts' nominee, voted for); the Bombay High Court let the meeting go on and RBI says Tata Sons must list",
+     "shows": "Bombay House at night with a blank paper price tag 'Tata Sons ₹ ?' tied to its mast; the three board members, drawn as caricatures with nameplates, sit at the green baize and all look up at it",
+     "mode": "mix",
+     "why": "literal people and place (the board, its HQ) with one symbol charged with this story: the tag on the house = a market price for Tata Sons, still blank; three faces turned to it = the decision sits with them"
+    },
+    "inspiration": [
+     {
+      "ref": "ig-DTuwsd6DuuV",
+      "took": "the 50-styles grammar: one object owns the frame, flat editorial illustration, one light",
+      "ours": "a paper price tag on Bombay House's mast over a boardroom of three caricatures"
+     },
+     {
+      "ref": "studio/posters/evening-2026-11-29-v2-cover/poster.jpg",
+      "took": "the direct exemplar: a code-drawn character in flat tone shapes with ink-line features, the counter as the foreground band",
+      "ours": "three real board members as likeness caricatures, the counter turned into the board table carrying the claim"
+     },
+     {
+      "ref": "studio/posters/midday-2026-11-29-cover/poster.jpg",
+      "took": "what to avoid (editor: 'plain notebook … visual dampener'): an object with no people or place",
+      "ours": "the blank '₹ ?' kept as the story's hook, now hung on the HQ in front of the people who decide"
+     }
+    ],
+    "lineage": "no bookmark offered (artShelf: none); the editor's v1 note ('Noel Tata, Venu and Chandrasekaran caricatures or Tata office Bombay House … in a very creative way') taken and bent: both, in one picture, the blank price tag kept from v1 as the thread"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E8D6A8",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#0E2118",
+    "brand": "#0E2118",
+    "swipe": "#A3124A"
+   },
+   "look": "sixty-eight-coins",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "art": "a grid of 68 coins on Bombay House stone: the ₹449 Cr paid is one pink coin, the book value is all 68",
+   "source": "data:cost vs book value as 1 coin vs 68 coins",
+   "artFact": "₹30,705 Cr book ÷ ₹449 Cr cost ≈ 68",
+   "copy": [
+    "What the books say",
+    "Seven Tata firms paid ₹449 crore.",
+    "₹30,705 Cr",
+    "Tata Sons is the unlisted holding company that owns the group. Their 12.1% of it is booked at about 68 times the cost."
+   ],
+   "cite": "notes.md rows 8 (12.1%, seven listed Tata companies), 9 (₹449.13 Cr cost, ₹30,705 Cr book, Mar 2025); Derived: 30,705 / 449.13 ≈ 68"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#0F2A1E",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#BDB59B",
+    "brand": "#F3EBDA",
+    "swipe": "#FF3D7F"
+   },
+   "look": "boardroom-baize-vote",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "source": "poster-artist: studio/posters/midday-2026-11-29-v2-s3",
+   "art": "the Tata Sons boardroom on 30 Nov: the three men from the cover around the green baize table, drawn in code",
+   "textOn": "open-space",
+   "follow": "updates-why",
+   "followStyle": "ink",
+   "followCarrier": "a plain verdigris line at the foot of the boardroom",
+   "copy": [
+    "What happened",
+    "The board meets.",
+    "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
+    "The High Court refused to stop it on 27 Nov.",
+    "Listing means its shares trade on the stock exchange.",
+    "Follow Rupee Mechanics",
+    "for the day's biggest market story, in plain English."
+   ],
+   "coverEcho": {
+    "element": "the three caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan)",
+    "cover": "outside Bombay House under the blank price tag",
+    "s3": "inside, around the baize table for Monday's meeting",
+    "context": "the board that decides whether the price gets written"
+   },
+   "cite": "notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused interim relief, 27 Nov), 19-20 (the three men, their roles)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F0E3BF",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#0E2118",
+    "brand": "#0E2118",
+    "swipe": "#A3124A"
+   },
+   "look": "bombay-house-rbi-stamp",
+   "slot": "explainer",
+   "component": "BODY 1b",
+   "art": "a duotone photo of Bombay House, Tata Sons' head office, under an RBI stamp 'List within 3 years', the four dates on a rail",
+   "source": "photo:assets/bombay-house-hq.jpg (Wikimedia Commons) + data:RBI rail",
+   "photo": "studio/carousels/midday-2026-11-29-v2/assets/bombay-house-hq.jpg",
+   "copy": [
+    "RBI says: list it.",
+    "RBI treats Tata Sons as a big non-bank lender. Those must list within 3 years.",
+    "Sep 2022: RBI named it a top-tier lender.",
+    "Mar 2024: It asked to drop its licence.",
+    "30 Sep 2025: The deadline passed.",
+    "Sep 2026: RBI said no."
+   ],
+   "cite": "notes.md rows 10 (RBI rule), 11 (Sep 2022, deadline 30 Sep 2025 missed), 12 (Mar 2024 request, rejected Sep 2026)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#1C4A34",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#BDB59B",
+    "brand": "#F3EBDA",
+    "swipe": "#FF3D7F"
+   },
+   "look": "river-of-notes-two-buildings",
+   "slot": "wild",
+   "component": "REHOOK 1",
+   "wild": true,
+   "art": "on the boardroom baize, a river of pink rupee notes flies from the drawn Tata Consultancy Services tower to a drawn Bombay House; a thin verdigris thread runs back",
+   "source": "claude:drawn buildings + dividend river",
+   "artFact": "₹28,291 Cr dividends TCS → Tata Sons, FY26",
+   "copy": [
+    "The twist",
+    "The money runs both ways.",
+    "₹28,291 Cr",
+    "Tata Consultancy Services paid Tata Sons this in dividends for FY26. Tata Sons owns 71.74% of it."
+   ],
+   "cite": "notes.md rows 16 (71.74% of Tata Consultancy Services), 17 (₹28,291 Cr dividend, FY26)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E8D6A8",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#0E2118",
+    "brand": "#0E2118",
+    "swipe": "#A3124A"
+   },
+   "look": "share-certificate-blank-tag",
+   "slot": "proof",
+   "component": "BODY 2",
+   "art": "a Tata Chemicals share certificate for 100 shares with its 2.53% slice of Tata Sons and a blank '₹ ?' price tag on a string",
+   "source": "claude:drawn share certificate",
+   "artFact": "2.53% of Tata Sons ≈ ₹6,400 Cr at book, no market price",
+   "copy": [
+    "Your share, in rupees",
+    "100 Tata Chemicals shares.",
+    "₹66,205",
+    "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value."
+   ],
+   "cite": "notes.md rows 8 (Tata Chemicals 2.53%), 9 (Tata Sons book ~₹2.54 lakh crore); Prices (Tata Chemicals ₹662.05, 27 Nov, NSE + Yahoo agree); Derived: 100 × 662.05; 2.53% × 2.54 lakh Cr"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29-v2/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#07140E",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#BDB59B",
+    "brand": "#F3EBDA",
+    "swipe": "#FF3D7F"
+   },
+   "look": "two-chairmen-duotone",
+   "slot": "explainer",
+   "component": "CLOSING",
+   "art": "duotone photos of the two chairmen side by side under the watch rail: N. Chandrasekaran (Tata Sons) with a pink bar, Noel Tata (Tata Trusts) with a verdigris bar",
+   "source": "photo:assets/chandrasekaran-2011.jpg (Wikimedia Commons) + assets/noel-tata-banner.jpg (tatatrusts.org)",
+   "photo": "studio/carousels/midday-2026-11-29-v2/assets/chandrasekaran-2011.jpg",
+   "cta": "Save this. Which Tata stock do you own?",
+   "copy": [
+    "Two dates to watch.",
+    "Mon 30 Nov: The board meets.",
+    "Jan 2027: The court hears the case.",
+    "Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.",
+    "Save this. Which Tata stock do you own?"
+   ],
+   "cite": "notes.md rows 1 (board 30 Nov), 2 (court: outcome subject to final orders), 3 (January 2027), 19-20 (the two chairmen)"
+  },
+  {
+   "type": "end",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F0E3BF",
+    "accent": "#FF3D7F"
+   },
+   "chromeColors": {
+    "wm": "#3A4636",
+    "brand": "#0E2118",
+    "swipe": "#A3124A"
+   },
+   "look": "blank-tag-bombay-house-lines",
+   "slot": "follow",
+   "component": "CTA",
+   "art": "the cover's blank '₹ ?' price tag hanging off a line drawing of Bombay House's facade",
+   "follow": "ipo-know-price",
+   "line": "New IPO? Know the price before you apply.",
+   "cta": "Follow Rupee Mechanics for every big listing, explained.",
+   "source": "claude:drawn tag + facade lines",
+   "copy": [
+    "New IPO? Know the price before you apply.",
+    "Follow Rupee Mechanics for every big listing, explained."
+   ],
+   "clip": {
+    "src": "studio/carousels/midday-2026-11-29-v2/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  }
+ ],
+ "caption": "Tata Sons may get a market price for the first time. Its board meets on Monday 30 November, with listing on the agenda. It is a split board: chairman N. Chandrasekaran was reappointed on 17 September by a 4–1 vote, and Noel Tata, who chairs Tata Trusts, voted against.\n\nSeven listed Tata companies paid ₹449 crore for their 12.1% of Tata Sons. Their books now carry it at ₹30,705 crore, about 68 times the cost. The money runs the other way too: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26.\n\nRBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\nYour share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\nWhich Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics for every big listing, explained.\n\nPhotos: Bombay House and N. Chandrasekaran, Wikimedia Commons; Noel Tata, Tata Trusts.\n\nNot investment advice.",
+ "lens": "company",
+ "postDate": "2026-11-29",
+ "practical": {
+  "companies": [],
+  "named": [
+   "Tata Sons",
+   "Tata Consultancy Services",
+   "Tata Chemicals"
+  ],
+  "effectSlide": 6,
+  "moves": [
+   "Tata Consultancy Services +8.3% (week to 27 Nov)",
+   "Tata Chemicals +3.6%",
+   "Tata Steel -7.9%"
+  ]
+ }
+}

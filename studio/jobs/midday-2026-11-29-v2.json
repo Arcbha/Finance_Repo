@@ -22,18 +22,22 @@
   {
    "stage": "slides",
    "at": "2026-11-29T13:32:47Z"
+  },
+  {
+   "stage": "audit-1",
+   "at": "2026-11-29T15:09:19Z"
   }
  ],
  "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "next": "wait poster-artist cover+s3, composite s3, make_json, carousel.py audit, spacer, desk-editor",
- "updated": "2026-11-29T15:06:53Z",
+ "stage": "audit-1",
+ "next": "colorist palette-rotation fix + poster-artist s3 layout → re-render posters + slides → carousel.py → desk-editor",
+ "updated": "2026-11-29T15:09:22Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
- "agent": "builder",
- "progress": "6/8",
+ "agent": "colorist",
+ "progress": "7/8",
  "heartbeat": "2026-11-29T15:06:53Z",
  "session_url": "https://claude.ai/code/session_016sHFEHANPGAM2YTM9Vdxib"
 }

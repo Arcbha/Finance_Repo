@@ -175,7 +175,8 @@ ${o.mouth === 'closed' ? `    <path d="M-30,62 C-14,70 14,70 30,62" fill="none" 
     <ellipse cx="-80" cy="10" rx="13" ry="24" fill="${C.lt}"/><ellipse cx="80" cy="10" rx="13" ry="24" fill="${C.hi}"/>
     <path d="M-80,-4 C-78,-12 -70,-16 -60,-16 M80,-4 C78,-12 70,-16 60,-16" fill="none" stroke="${C.greyS}" stroke-width="2.6"/>
     <path d="M-78,-20 C-88,-90 -50,-136 2,-138 C56,-138 90,-92 78,-20 C80,40 60,96 30,112 C10,118 -10,118 -30,112 C-60,96 -80,40 -78,-20 Z" fill="${C.grey}"/>
-    <path d="M-60,-90 C-40,-40 -34,20 -26,100 M-30,-120 C-18,-60 -12,20 -8,108 M4,-130 C8,-60 10,20 10,110 M36,-118 C30,-60 26,20 24,104 M64,-86 C50,-30 46,30 44,94" fill="none" stroke="${C.greyS}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-58,-96 C-30,-60 -40,10 -22,96 M-14,-126 C0,-70 -18,0 -4,104 M30,-122 C24,-70 40,10 22,100 M62,-80 C46,-30 60,30 44,88" fill="none" stroke="${C.greyS}" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M-70,-40 C-60,0 -64,40 -50,80 M50,-100 C70,-60 66,0 60,60" fill="none" stroke="${C.white}" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/>
     <path d="M-20,-128 C10,-136 44,-126 62,-104" fill="none" stroke="${C.white}" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
   </g>`;
   }
