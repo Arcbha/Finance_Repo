@@ -87,7 +87,7 @@ caption = ("Gold fell about 30% from its January peak. Kalyan Jewellers did not:
            "Which matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\n"
            "Not investment advice.")
 data = {"story": SLUG, "title": "Gold fell. Kalyan didn't.", "theme": "noir", "facts": NOTES,
-        "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 5, "BODY 2": 5, "BODY 3": 6, "CLOSING": 7, "CTA": 7},
+        "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 5, "BODY 2": 5, "REHOOK 2": 6, "BODY 3": 6, "CLOSING": 7, "CTA": 7},
         "fonts": {"head": "Familjen Grotesk", "body": "Satoshi"}, "supersample": 2,
         "acronyms": ["ATM", "CTA", "NSE", "Q2", "Q3", "FY27"],
         "slides": slides, "caption": caption, "lens": "stock", "postDate": "2026-11-29",
