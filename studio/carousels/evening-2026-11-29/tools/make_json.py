@@ -49,23 +49,23 @@ slides = [
          heading="₹1 lakh each, six months apart.", openLine="A gold seller, up while gold fell?",
          pays="the cover's claim → the two ₹1 lakh results, to scale, with dates",
          art="the reader's two ₹1 lakh bundles on the jeweller's tray, stacked to scale (0.79 vs 1.86, same scale), a dashed ₹1 lakh line", chartArea=0.5,
-         artFact="to scale: ₹1 lakh in gold → under ₹80,000 (−20%); ₹1 lakh in Kalyan Jewellers shares → ₹1.86 lakh (+86%), 27 May → 27 Nov 2026",
-         labels=["Gold", "under ₹80,000, −20%", "Kalyan Jewellers shares", "₹1.86 lakh, +86%", "₹1 lakh on 27 May", "For example only,", "before tax and fees."],
-         copy=["₹1 lakh each, six months apart.", "On 27 May, ₹1 lakh went into gold and ₹1 lakh into Kalyan Jewellers, India’s listed jewellery chain.",
-               "Gold", "under ₹80,000, −20%", "Kalyan Jewellers shares", "₹1.86 lakh, +86%", "₹1 lakh on 27 May", "For example only,", "before tax and fees.",
+         artFact="to scale: ₹1 lakh in gold → about ₹80,000 (about −20%); ₹1 lakh in Kalyan Jewellers shares → ₹1.86 lakh (+86%), 27 May → 27 Nov 2026",
+         labels=["Gold, about −20%", "about ₹80,000", "Kalyan Jewellers shares", "₹1.86 lakh, +86%", "₹1 lakh on 27 May", "For example only,", "before tax and fees."],
+         copy=["₹1 lakh each, six months apart.", "On 27 May, ₹1 lakh went into gold and ₹1 lakh into Kalyan Jewellers, a listed jewellery chain. Worth by 27 November:",
+               "Gold, about −20%", "about ₹80,000", "Kalyan Jewellers shares", "₹1.86 lakh, +86%", "₹1 lakh on 27 May", "For example only,", "before tax and fees.",
                "A gold seller, up while gold fell?"],
          cite="notes.md F2 (Kalyan Jewellers +86%, 27 May–27 Nov: Mint + Yahoo), F14 and F15 (gold on MCX ₹1,57,859 → ₹1,25,350/₹1,26,000: about −20%, computed; ₹1 lakh maths computed from these)"),
     slide3,
     clip(4, kind="document", look="results-sheet-stamp", slot="explainer", component="BODY 1b", source="proof:the July–September results typeset as a sheet",
-         heading="Kalyan Jewellers’ July–September, line by line.", openLine="But that quarter ended before November’s gold slide.",
+         heading="Kalyan Jewellers’ July–September, line by line.", openLine="But July–September ended before November’s gold slide.",
          pays="slide 3's 'what about sales?' → more shoppers, more profit, one one-time slice",
          art="the results typeset on an engraved brass sheet, the ₹73 crore line stamped 'once'", chartArea=0.3,
          artFact="the quarter's revenue (₹10,322 crore, up 31%) and profit (₹427 crore, up 64%); the ₹73 crore land sale stamped 'once'",
          labels=["Revenue", "₹10,322 crore, up 31%", "Profit", "₹427 crore, up 64%", "Land sale", "₹73 crore", "once",
-                 "October–December, first 40 days:", "“strong volume growth”, it said."],
+                 "October–December, first 40 days:", "“strong volume growth”, Kalyan Jewellers said."],
          copy=["Kalyan Jewellers’ July–September, line by line.", "Reported in November: more shoppers and more profit. One slice came only once, from selling land.",
                "Revenue", "₹10,322 crore, up 31%", "Profit", "₹427 crore, up 64%", "Land sale", "₹73 crore", "once",
-               "October–December, first 40 days:", "“strong volume growth”, it said.", "But that quarter ended before November’s gold slide."],
+               "October–December, first 40 days:", "“strong volume growth”, Kalyan Jewellers said.", "But July–September ended before November’s gold slide."],
          cite="notes.md F5 (Q2: revenue ₹10,322 crore +31%, profit ₹427 crore +64%), F6 (₹73 crore one-time land gain), F11 (first 40 days of Q3), F13"),
     clip(5, kind="data-art", look="fee-coin-shrinks", slot="wild", component="REHOOK 1", wild=True, source="data:gold bars and fee coins, each pair to scale",
          heading="Cheaper gold, smaller fee.", openLine="Is every jeweller winning, then?",
@@ -83,7 +83,7 @@ slides = [
          art="three bars from one gold baseline on the brass sheet, with the reader's ₹1 lakh in each", chartArea=0.5,
          artFact="1 Jan → 27 Nov 2026: Kalyan Jewellers +36% (₹1 lakh → ₹1.36 lakh), Titan +15% (₹1.15 lakh), Senco Gold −6% (₹0.94 lakh), bars to scale",
          labels=["Kalyan Jewellers", "+36%", "₹1 lakh → ₹1.36 lakh", "Titan, Tanishq’s owner", "+15%", "₹1 lakh → ₹1.15 lakh", "Senco Gold", "−6%", "₹1 lakh → ₹0.94 lakh"],
-         copy=["Same gold, different results.", "Three listed jewellery chains, 1 January to 27 November 2026. Gold cost them all the same.",
+         copy=["Same gold, different results.", "Three listed jewellery chains, 1 January to 27 November 2026. The same gold market, three different share moves.",
                "Kalyan Jewellers", "+36%", "₹1 lakh → ₹1.36 lakh", "Titan, Tanishq’s owner", "+15%", "₹1 lakh → ₹1.15 lakh", "Senco Gold", "−6%", "₹1 lakh → ₹0.94 lakh",
                "The next real test has a date."],
          cite="notes.md F3 (2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold −6%: Mint + Yahoo), F17 (Titan owns Tanishq)"),
@@ -102,13 +102,13 @@ slides = [
      "source": "claude:brass-ring close", "copy": ["Gold up or down, we explain your money.", "Follow Rupee Mechanics so every big move makes sense."],
      "chromeColors": SL["8"]["chromeColors"], "clip": {"src": f"studio/carousels/{SLUG}/build/slide-8.png", "frame": 0, "y": 0.5}},
 ]
-caption = ("On 27 May, ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers shares. By 27 November: gold under ₹80,000 (about −20%), "
+caption = ("On 27 May, ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers shares. By 27 November: gold about ₹80,000 (about −20%), "
            "Kalyan Jewellers about ₹1.86 lakh (+86%). For example only, before tax and fees.\n\n"
            "Why a gold seller rose while gold fell: Kalyan Jewellers borrows gold and repays in gold, so cheaper gold means fewer rupees to repay. "
            "Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\n"
            "The catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\n"
            "In 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\n"
-           "Send this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.")
+           "Send this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nGold prices are MCX futures: the 27 May June contract close (₹1,57,859 per 10 g) against the 27 November level (₹1,25,350–1,26,000), so the gold move is approximate.\n\nNot investment advice.")
 data = {"story": SLUG, "title": "Same ₹1 lakh: gold vs Kalyan Jewellers", "theme": "noir", "facts": NOTES,
         "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 5, "BODY 2": 5, "REHOOK 2": 6, "BODY 3": 6, "CLOSING": 7, "CTA": 7},
         "fonts": {"head": "Familjen Grotesk", "body": "Satoshi"}, "supersample": 2,
@@ -120,7 +120,7 @@ data = {"story": SLUG, "title": "Same ₹1 lakh: gold vs Kalyan Jewellers", "the
         "shapeWhy": "gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart",
         "insight": {"line": "Kalyan Jewellers borrows gold and repays in gold: cheaper gold means fewer rupees to repay.", "slide": 3},
         "dinnerNumber": {"text": "₹1.86 lakh, +86%", "slide": 2, "cite": "F2, F18"},
-        "rupeeMaths": {"text": "under ₹80,000, −20%", "slide": 2},
+        "rupeeMaths": {"text": "about ₹80,000, about −20%", "slide": 2},
         "screenshot": {"slide": 2, "why": "both ₹1 lakh results with dates, the company named, our wordmark: stands alone on WhatsApp"},
         "ctaKind": "send-to",
         "artShelf": {"bookmark": "none", "why": "v2 of a published post: the post's own world (temple-jewellery brass bench) continues; the editor: own art is fine when appealing and in context"},

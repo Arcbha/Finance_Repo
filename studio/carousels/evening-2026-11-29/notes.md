@@ -66,7 +66,7 @@ Learning rebuild of the published v1 under SHAPES.md, SCRIPT-RULEBOOK §12–13,
 | F15 | Gold on MCX, 27 Nov 2026: ₹1,25,350 per 10 grams. | Mint (article-1/-2: "MCX gold futures stood at ₹1,25,350 per 10 grams on November 27") | The Open Press, 28 Nov 2026 ("MCX gold futures closed approximately … at ₹1,26,000 per 10 grams") https://theopenpress.in/article/gold-price-today-november-28-2026-22k-24k-rates |
 | F16 | Gold's six-month move, 27 May → 27 Nov 2026: about −20% (−20.6% on ₹1,25,350; −20.2% on ₹1,26,000). On screen: "about 20%". | F14 + F15 (computed from both pairs) | — (derived; both pairs round to 20%) |
 | F17 | Titan owns Tanishq, India's largest jewellery brand (cold-reader label "Titan, Tanishq's owner"). | Titan Company https://www.titancompany.in/brands/tanishq | Wikipedia https://en.wikipedia.org/wiki/Tanishq |
-| F18 | Rupee maths (illustrative, before tax and fees): ₹1 lakh in Kalyan Jewellers at ₹354.8 (27 May) → ₹1,85,880 at ₹659.5 (27 Nov) = "about ₹1.86 lakh"; ₹1 lakh in gold → ₹79,410 (F15 Mint) / ₹79,820 (F15 Open Press) = "under ₹80,000" (true on both). | F2 (Yahoo closes + Mint 86%) | F14–F15 |
+| F18 | Rupee maths (illustrative, before tax and fees): ₹1 lakh in Kalyan Jewellers at ₹354.8 (27 May) → ₹1,85,880 at ₹659.5 (27 Nov) = "about ₹1.86 lakh"; ₹1 lakh in gold → ₹79,410 (F15 Mint) / ₹79,820 (F15 Open Press) = "about ₹80,000" (desk 2026-11-29: cross-contract, so "about", not "under"). | F2 (Yahoo closes + Mint 86%) | F14–F15 |
 | F19 | Making-charge example (illustrative, 10% charge sits inside every source's range, F10): 10 g at ₹1,57,859 → ₹15,786 ≈ "₹15,800"; at ₹1,25,350 → ₹12,535 ≈ "₹12,500". | F10 (Mint 7–25%; ClearTax; BankBazaar) | F14–F15 |
 
 Caveat: the two MCX gold prices are different contracts (June vs December futures), the usual way to read "gold's price" over months; the label says "gold price on MCX, India's commodity exchange". Nothing on screen claims gold's January peak in rupees (single source, kept off).
@@ -102,10 +102,10 @@ Kinds: versus · character · document · data-art · chart · photo (6; neighbo
 ## Structure
 HOOK: Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof): On 27 May, ₹1 lakh in gold became under ₹80,000 by 27 November; ₹1 lakh in Kalyan Jewellers became about ₹1.86 lakh. (slide 2)
+LOCK-IN (proof): On 27 May, ₹1 lakh in gold became about ₹80,000 by 27 November; ₹1 lakh in Kalyan Jewellers became about ₹1.86 lakh. (slide 2)
 BODY 1 — insight: Kalyan Jewellers borrows gold and repays in gold; when gold gets cheaper, the grams it owes cost fewer rupees to repay. (slide 3)
 BODY 2 — insight: the July–September quarter shows shoppers back and profit up 64%, but ₹73 crore came once, from selling land. (slide 4)
-REHOOK 1: But that quarter ended before November's gold slide.
+REHOOK 1: But July–September ended before November’s gold slide.
 BODY 3 — insight: the making charge is a share of gold's price, so cheaper gold shrinks the jeweller's fee: for example ₹15,800 → ₹12,500 on 10 grams. (slide 5)
 REHOOK 2: Is every jeweller winning, then?
 BODY 4 — insight: in 2026 Kalyan Jewellers rose 36%, Titan 15%, Senco Gold fell 6%: the same gold, different results. (slide 6)

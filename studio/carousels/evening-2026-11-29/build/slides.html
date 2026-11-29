@@ -45,7 +45,7 @@
 <section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
   <div class="col">
     <div class="h">₹1 lakh each,<br>six months apart.</div>
-    <div class="body" style="width:900px">On 27 May, ₹1 lakh went into gold and ₹1 lakh into Kalyan Jewellers, India’s listed jewellery chain.</div>
+    <div class="body" style="width:900px">On 27 May, ₹1 lakh went into gold and ₹1 lakh into Kalyan Jewellers, a listed jewellery chain. Worth by 27 November:</div>
   </div>
   <div class="col" style="top:1090px"><div class="open"><span class="hl">A gold seller, up while gold fell?</span></div></div></section>
 
@@ -56,7 +56,7 @@
     <div class="h">Kalyan Jewellers’<br>July–September,<br>line by line.</div>
     <div class="body" style="width:900px">Reported in November: more shoppers and more profit. One slice came only once, from selling land.</div>
   </div>
-  <div class="col" style="top:1084px"><div class="open"><span class="hl">But that quarter ended before November’s gold slide.</span></div></div></section>
+  <div class="col" style="top:1084px"><div class="open"><span class="hl">But July–September ended before November’s gold slide.</span></div></div></section>
 
 <section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
   <div class="col">
@@ -68,7 +68,7 @@
 <section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
   <div class="col">
     <div class="h">Same gold,<br>different results.</div>
-    <div class="body" style="width:900px">Three listed jewellery chains, 1 January to 27 November 2026. Gold cost them all the same.</div>
+    <div class="body" style="width:900px">Three listed jewellery chains, 1 January to 27 November 2026. The same gold market, three different share moves.</div>
   </div>
   <div class="col" style="top:1052px"><div class="open"><span class="hl">The next real test has a date.</span></div></div></section>
 
@@ -174,7 +174,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
     el('rect', { x: x + 120, y: base - h, width: 60, height: h, fill: C.brass_ramp[3], opacity: .55 }, svg);   // the bank band
     const ly = up ? base - h - 92 : base + 48;
     txt(svg, x, ly, lab1, c.ink, 28, 'start', 700); txt(svg, x, ly + 76, lab2, up ? C.gain_on_light : C.loss_on_light, 44, 'start', 700, 'f'); };
-  bundle(110, 0.79, C.brass_ramp[2], 'Gold', 'under ₹80,000, −20%', false);
+  bundle(110, 0.79, C.brass_ramp[2], 'Gold, about −20%', 'about ₹80,000', false);
   bundle(600, 1.86, C.tint, 'Kalyan Jewellers shares', '₹1.86 lakh, +86%', true);
   el('line', { x1: 80, x2: 1000, y1: base - U, y2: base - U, stroke: c.ink, 'stroke-width': 3, 'stroke-dasharray': '12 10' }, svg);
   txt(svg, 80, base - U - 14, '₹1 lakh on 27 May', c.soft, 28, 'start', 700);
@@ -196,7 +196,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   el('rect', { x: -10, y: -40, width: 150, height: 62, rx: 8, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, st);
   txt(st, 65, 4, 'once', c.accent, 44, 'middle', 700, 'f');
   txt(svg, x + 36, y + 312, 'October–December, first 40 days:', c.ink, 28, 'start', 600);
-  txt(svg, x + 36, y + 364, '“strong volume growth”, it said.', c.ink, 28, 'start', 600);
+  txt(svg, x + 36, y + 364, '“strong volume growth”, Kalyan Jewellers said.', c.ink, 28, 'start', 600);
   grain(svg);
 })();
 

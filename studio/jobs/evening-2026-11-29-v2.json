@@ -35,6 +35,11 @@
    "stage": "desk",
    "at": "2026-11-29T07:04:57Z",
    "note": "engine audit PASS; desk final + cold read next"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-29T07:06:43Z",
+   "note": "desk fixes 1-3 applied to slides 2/4/6 + caption; cover plaque 'about ₹80,000' with poster-artist"
   }
  ],
  "command": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29",
@@ -42,10 +47,10 @@
  "status": "open",
  "stage": "desk",
  "next": "cover + s3 (poster-artist) → render/audit → desk + cold read",
- "updated": "2026-11-29T07:04:58Z",
+ "updated": "2026-11-29T07:06:44Z",
  "branch": "ccr-1f144d98-vc7wbc",
  "where": "chat",
- "agent": "desk-editor",
+ "agent": "poster-artist",
  "progress": "8/8",
  "session_url": "https://claude.ai/code/session_018j86vvAywRB96HQwyvF9cu"
 }
