@@ -27,3 +27,13 @@ Fixes:
 2. S3: the "in May" label floats beside the "Bank" tag and is crossed by the scale pole; fold it into the tag ("Bank, in May") or move it off the pole. The "Repay: fewer rupees" label also overlaps the stand's base; shift it right a few px.
 Checked OK: peacock art does not hurt legibility on 2-8 (feathers sit in the tray band, clear of text); slide 3 peacock beside the gold pan supports the "same grams" line; follow line on slide 3 in accent, solo follow slide 8, no recap, no outlet named, no advice, no stale calendar hook.
 Audit note: "Follow visible" and "Follow accent" fail only because OCR (tesseract) is not installed here; both follow lines are visible on slides 3 and 8 in the renders. Install tesseract and re-run the audit before publish.
+
+## Final (v4, 29 Nov)
+Verdict: 3 fixes. Cold read: slide 5 loses (fix 2); 1-4, 6-8 hold.
+Checked OK: cover/slide 2 figures vs F2/F14-F16/F18 (+86%, 1.86 lakh, about 80,000, dates); S4 sheet vs F5/F6/F11 (land sale ₹73 crore stamped "once", correctly not a duty gain; "Kalyan Jewellers said" attributes the 40-day line); S5 10% example vs F10/F19 (₹15,800 / ₹12,500, "up to 25%"); S6 vs F3/F17 (+36/+15/-6, Titan labelled Tanishq's owner); S7 photo caption matches notes (T. S. Kalyanaraman, chairman and MD, Business Today photo); follow line on S3, solo follow S8, no recap, no outlet, no advice or target, no stale calendar hook. Cover budget fail left to the editor.
+Rulings: (a) "about" on -20%: the sub says "(-20%)" flat; both pairs give 20.2-20.6% so the figure holds, but the contract roll (June vs Dec futures) deserves the word: write "(about -20%)" as slide 2 does; the caption note already covers the contract. No further on-screen note needed. (b) "a gold stock": not fair, it reads as a gold miner/ETF; use "A gold jeweller's shares beat gold itself." (still plain, claim kept; if the 128 px line breaks badly: "Jeweller's shares beat gold itself.").
+Fixes:
+1. S1 cover: headline to "A gold jeweller's shares beat gold itself." (the sub's "Kalyan Jewellers shares" then names it); sub "-20%" to "about -20%".
+2. S5: the art is not to scale and says nothing by itself: both gold bars are the same size and both fee circles are the same size. Draw the 27 Nov gold bar at 0.79 of the 27 May bar and the fee circle at 0.79 by area/diameter ratio matching 12,500/15,800, so the shrink is visible (artFact).
+3. S3: heading "borrows gold, not rupees" is absolute; F9's debt figure is aggregator-only (Mint ₹3,701 crore conflicts). Soften to "Kalyan Jewellers borrows gold and repays in gold." (the carousel.json heading already says this; make the render match).
+Cold read: slide 5 (fix 2).

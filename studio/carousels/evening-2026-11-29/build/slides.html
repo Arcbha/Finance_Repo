@@ -239,7 +239,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   el('defs', {}, svg); folds(svg, 5, .6, C.tint); grain(svg, { glow_x: 540, glow_y: 900, glow_r: 640, glow_max: .28 });
   txt(svg, 72, 600, 'For example: 10 grams, 10% making charge.', c.ink, 28, 'start', 700);
   txt(svg, 72, 656, 'Charges run up to 25% of gold’s value.', c.soft, 28, 'start', 600);
-  const col = (x, date, gold, fee, gl, fl) => { const bw = 420 * gold / 1.58, cr = 105 * Math.sqrt(fee / 15800);
+  const col = (x, date, gold, fee, gl, fl) => { const bw = 440 * gold / 1.58, cr = 110 * fee / 15800;   // linear: the 27 Nov bar and coin are 0.79 of 27 May's
     el('rect', { x, y: 740, width: bw, height: 150, rx: 10, fill: br[2], stroke: br[0], 'stroke-width': 3 }, svg);
     el('rect', { x: x + 10, y: 750, width: bw - 20, height: 30, rx: 6, fill: br[4], opacity: .5 }, svg);
     el('circle', { cx: x + cr, cy: 1060, r: cr, fill: C.accent, stroke: br[1], 'stroke-width': 4 }, svg);

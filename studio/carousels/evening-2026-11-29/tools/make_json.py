@@ -12,7 +12,7 @@ SLUG = "evening-2026-11-29"
 NOTES = f"studio/carousels/{SLUG}/notes.md"
 pal = lambda n: SL[str(n)]["palette"]
 chrome = lambda n: ({"wm": C["type_soft"], "brand": C["type"], "swipe": C["accent"]} if SL[str(n)].get("chromeInk") == "light"
-                    else {"wm": SL[str(n)]["soft"], "brand": SL[str(n)]["ink"], "swipe": SL[str(n)]["accent"]})
+                    else {"wm": SL[str(n)]["soft"], "brand": SL[str(n)]["ink"], "swipe": SL[str(n)].get("accent_ink") or SL[str(n)]["accent"]})
 
 
 def clip(n, **kw):
@@ -102,14 +102,14 @@ slides = [
      "source": "claude:brass-ring close", "copy": ["Gold up or down, we explain your money.", "Follow Rupee Mechanics so every big move makes sense."],
      "chromeColors": SL["8"]["chromeColors"], "clip": {"src": f"studio/carousels/{SLUG}/build/slide-8.png", "frame": 0, "y": 0.5}},
 ]
-caption = ("A gold stock beat gold itself. ₹1 lakh put into Kalyan Jewellers shares on 27 May became about ₹1.86 lakh by 27 November (+86%). "
+caption = ("A gold jeweller’s shares beat gold itself. ₹1 lakh put into Kalyan Jewellers shares on 27 May became about ₹1.86 lakh by 27 November (+86%). "
            "The same ₹1 lakh put into gold fell to about ₹80,000 (about −20%). For example only, before tax and fees.\n\n"
            "Why a gold seller rose while gold fell: Kalyan Jewellers borrows gold and repays in gold, so cheaper gold means fewer rupees to repay. "
            "Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\n"
            "The catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\n"
            "In 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\n"
            "Send this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nGold prices are MCX futures: the 27 May June contract close (₹1,57,859 per 10 g) against the 27 November level (₹1,25,350–1,26,000), so the gold move is approximate.\n\nNot investment advice.")
-data = {"story": SLUG, "title": "A gold stock beat gold itself", "theme": "noir", "facts": NOTES,
+data = {"story": SLUG, "title": "A gold jeweller’s shares beat gold itself", "theme": "noir", "facts": NOTES,
         "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": [3, 4], "REHOOK 1": 5, "BODY 2": 5, "REHOOK 2": 6, "BODY 3": 6, "CLOSING": 7, "CTA": 7},
         "fonts": {"head": "General Sans", "body": "Satoshi"}, "supersample": 2,
         "acronyms": ["ATM", "CTA", "NSE", "MCX", "Q2", "Q3", "FY27"],

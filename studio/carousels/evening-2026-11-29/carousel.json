@@ -1,6 +1,6 @@
 {
  "story": "evening-2026-11-29",
- "title": "Same ₹1 lakh: gold vs Kalyan Jewellers",
+ "title": "A gold jeweller’s shares beat gold itself",
  "theme": "noir",
  "facts": "studio/carousels/evening-2026-11-29/notes.md",
  "structure": {
@@ -18,7 +18,7 @@
   "CTA": 7
  },
  "fonts": {
-  "head": "Familjen Grotesk",
+  "head": "General Sans",
   "body": "Satoshi"
  },
  "supersample": 2,
@@ -34,60 +34,62 @@
  "slides": [
   {
    "type": "cover",
-   "poster": "evening-2026-11-29-v3-cover",
-   "look": "lopsided-peacock-train-cover",
+   "poster": "evening-2026-11-29-v4-cover",
+   "look": "three-quills-one-knot-diamond-eye",
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
-   "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+   "title": "A gold jeweller’s shares beat gold itself.",
    "sub": "",
    "source": "claude:poster-artist cover (loop)",
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "chromeColors": {
-    "wm": "#B8B6D4",
-    "brand": "#F5EDE6",
-    "swipe": "#24DED4"
+    "wm": "#3E5F5A",
+    "brand": "#0C3530",
+    "swipe": "#006B5A"
    },
    "palette": {
-    "ground": "#080A2C",
-    "accent": "#24DED4"
+    "ground": "#F4FAF7",
+    "accent": "#1FC7B0"
    },
    "coverTest": {
-    "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
-    "tension": "shrank",
-    "focal": "a peacock on the jeweller's counter whose fanned train is lopsided: the gold half short and drooping, the Kalyan Jewellers half nearly twice the dashed ₹1 lakh arc with one lit turquoise eye",
-    "oneThing": "the same ₹1 lakh put into gold fell to about ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
-    "gap": "How does a company that sells gold nearly double while gold falls?",
-    "typePx": 132,
-    "contrast": 15.8,
+    "claim": "A gold jeweller’s shares beat gold itself.",
+    "tension": "beat",
+    "focal": "a tall turquoise peacock feather whose eye is a cut diamond, beside a short grey drooping feather",
+    "oneThing": "₹1 lakh in Kalyan Jewellers shares became ₹1.86 lakh (+86%); the same ₹1 lakh in gold fell to about ₹80,000 (about −20%), 27 May → 27 Nov 2026",
+    "gap": "How does a company that sells gold beat gold itself?",
+    "typePx": 128,
+    "contrast": 12.7,
     "score": 5,
-    "style": "flat editorial illustration drawn in code on neck-indigo velvet: a living peacock, bronze-green train, matte copper eye rings, one lit turquoise eye, grotesk claim",
+    "style": "flat editorial illustration drawn in code on pearl daylight: three quills to scale, a brilliant-cut feather eye, one plain General Sans sentence + a spelled-out sub-heading",
     "route": "own",
     "build": "code",
     "face": "none",
-    "routeWhy": "editor brief v3 'with peacocks' and no bookmark (artShelf: none); the halves must hold exact reaches (0.79 and 1.86 of the same arc), which only a drawn train can; the peacock is drawn in code in the house flat manner, no photo",
+    "routeWhy": "no bookmark; the editor suggested 'peacock and diamonds' and banned v3's violet velvet; lengths must hold exact ratios (0.79, 1.00, 1.86), which only drawn feathers can",
     "story": {
-     "news": "Between 27 May and 27 Nov 2026 gold fell about 20% while Kalyan Jewellers' shares rose 86%: ₹1 lakh became about ₹80,000 in gold and about ₹1.86 lakh in the jeweller",
-     "shows": "a peacock standing on a jeweller's brass-railed counter fans a lopsided train against one dashed '₹1 lakh' arc: the left half, over the gold plaque (about ₹80,000 · about −20%), stops short of the arc and droops, its eyes matte copper rings; the right half, over the Kalyan Jewellers plaque (₹1.86 lakh · +86%), reaches nearly twice the arc, its eyes turquoise, one fully lit; the bird looks up at that lit eye",
+     "news": "Between 27 May and 27 Nov 2026 a gold stock beat gold itself: Kalyan Jewellers' shares rose 86% (₹1 lakh → ₹1.86 lakh) while gold fell about 20% (₹1 lakh → about ₹80,000)",
+     "shows": "three peacock quills tied at one marigold knot with a tag '₹1 lakh each': a dotted ghost quill at ₹1 lakh, gold's pewter quill shorter (0.79) and drooping with a matte coin for an eye, Kalyan Jewellers' turquoise quill nearly twice as long (1.86) whose eye is a cut brilliant throwing white fire",
      "mode": "metaphor",
-     "why": "the peacock's eye is the story in one object (copper-gold ring = the metal that fell, turquoise heart = the jeweller that rose), the train halves carry the reader's two ₹1 lakh to scale, and the plaques give the figures; it plants slide 2's question: how does a gold seller's half grow while gold's half shrinks?"
+     "why": "the feather is the money (length = value), the knot is 'same ₹1 lakh', the diamond eye is the jeweller's gain and the pewter coin is gold's loss; peacock and diamond are jewellery's own motifs, so the symbol is charged with this story"
+    },
+    "world": {
+     "place": "a jeweller's morning window where each ₹1 lakh is a peacock feather in a bouquet; Kalyan Jewellers is the feather that grew and set a diamond in its eye, gold the one that wilted to pewter",
+     "number": "feather length = rupees on 27 Nov: ghost quill 1.00 (₹1 lakh), gold 0.79 (about ₹80,000, −20%), Kalyan Jewellers 1.86 (about ₹1.86 lakh, +86%), all from one knot",
+     "props": "the marigold thread and jeweller's tag at the knot (₹1 lakh each), prism glints, window light bands",
+     "headline": "'A gold jeweller’s shares beat gold itself.' — the jeweller's feather stands nearly twice as tall as its dotted ₹1 lakh twin with a diamond for an eye, gold's is short, grey and drooping; the sub-heading spells the two numbers out"
     },
     "inspiration": [
      {
       "ref": "ig-DTuwsd6DuuV",
       "took": "the 50-styles grammar: flat editorial illustration, one object story, one light",
-      "ours": "a living peacock on our velvet counter, its train turned into a to-scale comparison"
-     },
-     {
-      "ref": "studio/posters/evening-2026-11-29-cover/poster.jpg",
-      "took": "the editor's verdict on v1 ('the peacock was good … abstract but unique'): the peacock as the abstract carrier of a gold-vs-gem story",
-      "ours": "not v1's giant brass bird bowing to a tiny man: a real-plumage peacock whose own train is the chart, lit by the colorist's v3 eye palette"
+      "ours": "three feathers to scale on pearl daylight, the eye cut as a brilliant, from the story's own numbers"
      }
     ],
-    "lineage": "no bookmark (carousel artShelf: none). v3 of the post: the editor asked for the new colorist palette 'with peacocks'. The v2 jeweller-with-stacks retires from the cover (he stays on slide 3); the peacock carries the cover and returns on slide 3 auditing the gold pan at the bank's balance."
+    "lineage": "no bookmark. Editor's suggestion 'peacock and diamonds': bent — not a bird but its feather, the diamond set as the feather's eye; v3's velvet + full bird + train arc retired (V-04).",
+    "sub": "₹1 lakh in Kalyan Jewellers shares became ₹1.86 lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (about −20%). 27 May → 27 Nov 2026"
    },
    "clip": {
-    "src": "studio/posters/evening-2026-11-29-v3-cover/loop.mp4",
+    "src": "studio/posters/evening-2026-11-29-v4-cover/loop.mp4",
     "from": 0,
     "to": 4,
     "y": 0.5
@@ -101,8 +103,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
+    "ground": "#9DD1BE",
+    "accent": "#F2A81D"
    },
    "kind": "versus",
    "look": "two-bundles-tray",
@@ -138,51 +140,52 @@
    ],
    "cite": "notes.md F2 (Kalyan Jewellers +86%, 27 May–27 Nov: Mint + Yahoo), F14 and F15 (gold on MCX ₹1,57,859 → ₹1,25,350/₹1,26,000: about −20%, computed; ₹1 lakh maths computed from these)",
    "chromeColors": {
-    "wm": "#2E2944",
-    "brand": "#120F30",
-    "swipe": "#00515A"
+    "wm": "#133A35",
+    "brand": "#0C3530",
+    "swipe": "#004A3D"
    }
   },
   {
    "type": "clip",
-   "src": "studio/posters/evening-2026-11-29-v3-s3/poster.png",
+   "src": "studio/posters/evening-2026-11-29-v4-s3/poster.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "palette": {
-    "ground": "#111850",
-    "accent": "#24DED4"
+    "ground": "#FCF6EA",
+    "accent": "#1FC7B0"
    },
    "kind": "character",
-   "look": "peacock-audits-the-gold-pan",
+   "look": "diamond-eyed-quill-writes-the-gold-loan",
    "slot": "signature-follow",
    "component": "BODY 1",
    "source": "claude:poster-artist slide-3 art",
-   "art": "the cover's peacock walks in from the left along the bank's counter, its closed train lifted up-left out of frame, and bends its neck to put its beak at the gold biscuits on the balance; the jeweller sets the last of a short pile of notes on the other pan, a dashed ghost of the taller May pile above",
+   "art": "the cover's diamond-eyed peacock feather, cut into a quill pen, writes on a bank's gold-loan slip: 'repay 10 grams', 27 May ₹1.58 lakh struck through, 27 Nov ₹1.25 lakh freshly inked under its nib",
    "textOn": "open-space",
-   "follow": "foresight-risk",
-   "followCarrier": "inlaid into the bank counter's velvet front under its brass rail, set as the counter's own lettering beside a thin brass inlay line",
+   "follow": "updates-why",
+   "followCarrier": "a quiet line on the champagne ground under the slip, in the brick-coral follow token",
    "coverEcho": {
-    "element": "the peacock (drawn in code: indigo neck, turquoise-tipped crest, bronze-green train with copper-ringed eyes)",
-    "cover": "standing on the jeweller's counter, train fanned lopsided against the dashed ₹1 lakh arc, looking up at its one lit eye",
-    "s3": "walking in along the bank's counter, train closed and lifted out of frame, neck bent like a question mark, beak at the gold biscuits on the balance's pan",
-    "context": "a gold metal loan: the grams owed stay the same (the peacock audits them), fewer rupees settle them when gold is cheaper"
+    "element": "Kalyan Jewellers' peacock feather with the brilliant-cut diamond eye",
+    "cover": "standing tall from the knot, 1.86 × the ₹1 lakh ghost, its diamond throwing white fire",
+    "s3": "lying low and cut into a quill pen, nib down on the bank's gold-loan slip, writing the smaller rupee figure for the same 10 grams",
+    "context": "slide 3's point: the loan is owed in grams, so cheaper gold means fewer rupees to repay; the feather that grew is the hand that writes the cheaper repayment"
    },
-   "artFact": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper",
+   "artFact": "the loan is owed in grams: the same 10 grams cost ₹1.58 lakh on 27 May and ₹1.25 lakh on 27 Nov (MCX)",
    "heading": "Kalyan Jewellers borrows gold and repays in gold.",
    "openLine": "Cheaper debt is one part. What about sales?",
    "pays": "slide 2's 'a gold seller, up while gold fell?' → its debt is in gold: cheaper gold, smaller debt",
    "copy": [
     "Kalyan Jewellers borrows gold and repays in gold.",
-    "",
+    "Banks lend it gold, paid back in grams. When gold is cheaper, those grams cost fewer rupees.",
     "Cheaper debt is one part. What about sales?",
-    "Follow Rupee Mechanics"
+    "Follow Rupee Mechanics",
+    "every big move, explained"
    ],
    "cite": "notes.md F9 (gold metal loans, two sources)",
    "chromeColors": {
-    "wm": "#B8B6D4",
-    "brand": "#F5EDE6",
-    "swipe": "#24DED4"
+    "wm": "#3E5F5A",
+    "brand": "#0C3530",
+    "swipe": "#006B5A"
    }
   },
   {
@@ -192,8 +195,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#E8C6B2",
-    "accent": "#00515A"
+    "ground": "#F4D79B",
+    "accent": "#00503F"
    },
    "kind": "document",
    "look": "results-sheet-stamp",
@@ -233,9 +236,9 @@
    ],
    "cite": "notes.md F5 (Q2: revenue ₹10,322 crore +31%, profit ₹427 crore +64%), F6 (₹73 crore one-time land gain), F11 (first 40 days of Q3), F13",
    "chromeColors": {
-    "wm": "#2E2944",
-    "brand": "#120F30",
-    "swipe": "#00515A"
+    "wm": "#1A3F39",
+    "brand": "#0C3530",
+    "swipe": "#00503F"
    }
   },
   {
@@ -245,8 +248,8 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#1A0F0B",
-    "accent": "#7FEDE3"
+    "ground": "#0A3D3A",
+    "accent": "#7EE0CF"
    },
    "kind": "data-art",
    "look": "fee-coin-shrinks",
@@ -285,9 +288,9 @@
    ],
    "cite": "notes.md F10 (making charges up to 25%), F14 and F15 (gold 27 May / 27 Nov; the 10% example computed: ₹15,786 ≈ ₹15,800, ₹12,535 ≈ ₹12,500)",
    "chromeColors": {
-    "wm": "#B8B6D4",
-    "brand": "#F5EDE6",
-    "swipe": "#24DED4"
+    "wm": "#B7D3CC",
+    "brand": "#F4FAF7",
+    "swipe": "#1FC7B0"
    }
   },
   {
@@ -297,8 +300,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
+    "ground": "#E2F2E7",
+    "accent": "#13917F"
    },
    "kind": "chart",
    "look": "peers-from-one-baseline",
@@ -338,9 +341,9 @@
    ],
    "cite": "notes.md F3 (2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold −6%: Mint + Yahoo), F17 (Titan owns Tanishq)",
    "chromeColors": {
-    "wm": "#2E2944",
-    "brand": "#120F30",
-    "swipe": "#00515A"
+    "wm": "#284843",
+    "brand": "#0C3530",
+    "swipe": "#00503F"
    }
   },
   {
@@ -350,8 +353,8 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#080A2C",
-    "accent": "#24DED4"
+    "ground": "#132A26",
+    "accent": "#7EE0CF"
    },
    "kind": "photo",
    "look": "chairman-in-showroom",
@@ -379,17 +382,17 @@
    ],
    "cite": "notes.md F13 (Dec-quarter results Jan–Feb), photo: Business Today 2020 (notes.md § Photo v2)",
    "chromeColors": {
-    "wm": "#B8B6D4",
-    "brand": "#F5EDE6",
-    "swipe": "#24DED4"
+    "wm": "#B7D3CC",
+    "brand": "#F4FAF7",
+    "swipe": "#1FC7B0"
    }
   },
   {
    "type": "end",
    "chromeInk": "dark",
    "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
+    "ground": "#F2F7EF",
+    "accent": "#B33A26"
    },
    "look": "brass-ring-close",
    "slot": "follow",
@@ -405,9 +408,9 @@
     "Follow Rupee Mechanics so every big move makes sense."
    ],
    "chromeColors": {
-    "wm": "#34304E",
-    "brand": "#120F30",
-    "swipe": "#00515A"
+    "wm": "#284843",
+    "brand": "#0C3530",
+    "swipe": "#B33A26"
    },
    "clip": {
     "src": "studio/carousels/evening-2026-11-29/build/slide-8.png",
@@ -416,10 +419,10 @@
    }
   }
  ],
- "caption": "On 27 May, ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers shares. By 27 November: gold about ₹80,000 (about −20%), Kalyan Jewellers about ₹1.86 lakh (+86%). For example only, before tax and fees.\n\nWhy a gold seller rose while gold fell: Kalyan Jewellers borrows gold and repays in gold, so cheaper gold means fewer rupees to repay. Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\nThe catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\nSend this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nGold prices are MCX futures: the 27 May June contract close (₹1,57,859 per 10 g) against the 27 November level (₹1,25,350–1,26,000), so the gold move is approximate.\n\nNot investment advice.",
+ "caption": "A gold jeweller’s shares beat gold itself. ₹1 lakh put into Kalyan Jewellers shares on 27 May became about ₹1.86 lakh by 27 November (+86%). The same ₹1 lakh put into gold fell to about ₹80,000 (about −20%). For example only, before tax and fees.\n\nWhy a gold seller rose while gold fell: Kalyan Jewellers borrows gold and repays in gold, so cheaper gold means fewer rupees to repay. Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\nThe catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\nSend this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nGold prices are MCX futures: the 27 May June contract close (₹1,57,859 per 10 g) against the 27 November level (₹1,25,350–1,26,000), so the gold move is approximate.\n\nNot investment advice.",
  "lens": "stock",
  "postDate": "2026-11-30",
- "version": "v3 — the new colorist (Coolors seeds) + peacocks (editor 2026-11-29: 'generate the kalyan post with new coloursit skills woth peakcocks'); copy and facts as v2",
+ "version": "v4 — the morning-window palette (Coolors seeds) and the feather world the editor approved (2026-11-29: 'This visual direction works'); the cover as one plain sentence + the numbers (COVER-PLAYBOOK §1c); General Sans (Bodoni Moda broke)",
  "shape": "your-money",
  "shapeWhy": "gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart",
  "insight": {

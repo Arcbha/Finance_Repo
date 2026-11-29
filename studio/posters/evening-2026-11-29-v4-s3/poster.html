@@ -24,6 +24,16 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#FCF6EA}
 </style></head>
 <body><div class="stage">
 <img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="windowlight">
+  <!-- morning window light (depth): soft daylight panes across the ground + the window's shade at the edges; neutral white + the colorist's shadow token -->
+  <defs><linearGradient id="wlShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/><stop offset=".55" stop-color="rgba(12,53,48,0.14)" stop-opacity=".0"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/></linearGradient>
+  <radialGradient id="wlCorner" cx=".05" cy=".02" r=".5"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="-260,0 40,0 760,1350 460,1350" fill="#FFFFFF" opacity=".55"/>
+  <polygon points="220,0 330,0 1050,1350 940,1350" fill="#FFFFFF" opacity=".4"/>
+  <polygon points="560,0 820,0 1540,1350 1280,1350" fill="#FFFFFF" opacity=".5"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlShade)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlCorner)"/>
+</svg>
 <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
 <defs>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
@@ -46,7 +56,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#FCF6EA}
 </svg>
 <img class="layer" src="build/grain.png" alt="">
 
-<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span class="ln">Kalyan Jewellers</span><span class="ln">borrows gold,</span><span class="ln gain">not rupees.</span></div>
+<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span class="ln">Kalyan Jewellers</span><span class="ln">borrows gold and</span><span class="ln gain">repays in gold.</span></div>
 <div id="b" data-t="copy" data-cite="notes.md F9">Banks lend it gold, paid back in grams. When gold is cheaper, those grams cost fewer rupees.</div>
 <div id="open" data-t="copy">Cheaper debt is one part. What about sales?</div>
 <div id="slip" data-t="object" data-cite="notes.md F14 (27 May MCX ₹1,57,859 / 10 g: Business Today + Goodreturns) and F15 (27 Nov MCX ₹1,25,350 / 10 g: Mint; ₹1,26,000: The Open Press)"><span class="hd">Gold loan: repay 10 grams</span><span class="row"><span class="d">27 May</span><span class="old">₹1.58 lakh</span></span><span class="row"><span class="d">27 Nov</span><span class="new">₹1.25 lakh</span></span><span class="ft">same grams · gold's price on MCX, for example</span></div>

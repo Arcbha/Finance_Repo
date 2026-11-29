@@ -7,7 +7,7 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-#claim{position:absolute;left:72px;top:136px;font-family:'General Sans',Arial,sans-serif;font-weight:700;font-size:128px;line-height:1.0;letter-spacing:-0.02em;color:#0C3530}
+#claim{position:absolute;left:72px;top:136px;font-family:'General Sans',Arial,sans-serif;font-weight:700;font-size:118px;line-height:1.0;letter-spacing:0;color:#0C3530}
 #claim .ln{display:block;white-space:nowrap}
 #claim .gain{color:#006B5A}
 #sub{position:absolute;left:72px;width:540px;font-family:'General Sans',Arial,sans-serif;font-weight:500;font-size:44px;line-height:1.2;color:#0C3530}
@@ -27,6 +27,16 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 </style></head>
 <body><div class="stage">
 <img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="windowlight">
+  <!-- morning window light (depth): soft daylight panes across the ground + the window's shade at the edges; neutral white + the colorist's shadow token -->
+  <defs><linearGradient id="wlShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/><stop offset=".55" stop-color="rgba(12,53,48,0.14)" stop-opacity=".0"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/></linearGradient>
+  <radialGradient id="wlCorner" cx=".05" cy=".02" r=".5"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="-260,0 40,0 760,1350 460,1350" fill="#FFFFFF" opacity=".55"/>
+  <polygon points="220,0 330,0 1050,1350 940,1350" fill="#FFFFFF" opacity=".4"/>
+  <polygon points="560,0 820,0 1540,1350 1280,1350" fill="#FFFFFF" opacity=".5"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlShade)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlCorner)"/>
+</svg>
 <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
 <defs>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
@@ -58,8 +68,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 </svg>
 <img class="layer" src="build/grain.png" alt="">
 
-<div id="claim" data-t="headline"><span class="ln">A gold stock</span><span class="ln"><span class="gain">beat</span> gold itself.</span></div>
-<div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (−20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
+<div id="claim" data-t="headline"><span class="ln">A gold jeweller’s</span><span class="ln">shares <span class="gain">beat</span></span><span class="ln">gold itself.</span></div>
+<div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (about −20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
 <div id="tag" data-t="copy">NSE: KALYANKJIL</div>
 
 <div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">gold</span><span class="v">about ₹80,000</span><span class="v">−20%</span></div>
@@ -230,8 +240,8 @@ function threadD(w) { return `M${K.x + 14},${K.y - 10} C${K.x + 40},${f1(K.y + 4
 window.posterReady = async () => {
   await PK.fonts();
   const c = document.getElementById('claim').getBoundingClientRect();
-  const sb = document.getElementById('sub'); sb.style.top = (c.bottom + 24) + 'px';
-  document.getElementById('tag').style.top = (sb.getBoundingClientRect().bottom + 10) + 'px';
+  const sb = document.getElementById('sub'); sb.style.top = (c.bottom + 32) + 'px';
+  document.getElementById('tag').style.top = (sb.getBoundingClientRect().bottom + 32) + 'px';
   // gold label sits above its drooping coin eye, left column
   const lg = document.getElementById('labG');
   lg.style.left = '72px'; lg.style.top = (gold.ey - 0.1 * L0 * SCALE.gold * 2.4 - 128) + 'px';

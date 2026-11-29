@@ -2,7 +2,7 @@
  "texts": [
   {
    "role": "headline",
-   "text": "Kalyan Jewellers borrows gold, not rupees.",
+   "text": "Kalyan Jewellers borrows gold and repays in gold.",
    "px": 96,
    "l": 72,
    "r": 1012,
@@ -11,6 +11,7 @@
    "cite": "notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
     "General Sans"
    ],
@@ -27,6 +28,7 @@
    "cite": "notes.md F9",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
     "Satoshi"
    ],
@@ -43,6 +45,7 @@
    "cite": "",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
     "Satoshi"
    ],
@@ -59,6 +62,7 @@
    "cite": "notes.md F14 (27 May MCX ₹1,57,859 / 10 g: Business Today + Goodreturns) and F15 (27 Nov MCX ₹1,25,350 / 10 g: Mint; ₹1,26,000: The Open Press)",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
     "Satoshi"
    ],
@@ -75,6 +79,7 @@
    "cite": "",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
     "Satoshi"
    ],
