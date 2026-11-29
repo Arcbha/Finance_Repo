@@ -39,8 +39,12 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Sober / paper: bone or sand ground, ink type, one spike ≤ 2 %. [ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
 
 ## Seeds & the editor's shelf (editor 2026-11-29)
-- Live seeds: `engine/palette_seeds.py fetch <dir> --tags …` pulls ~24 trending Coolors palettes for the story's tags. Raw material:
-  take 1–3, reshape with this file (60/30/10, true black, tinted type, spike last); ≥ 3 tokens within ΔE 6 of one seed = copy (gate fails).
+- **Palette library** (editor 2026-11-29: "everyday … download top 20 trending palettes and save it. Over time every post should choose
+  from it"): `palette_seeds.py daily` saves Coolors' top 20 trending each day (RM kick, engine/kick.sh) → `studio/palettes/library.json`
+  (+ `daily/<date>.json/.jpg`). `fetch <dir> --tags …` ranks the library for the story (tag fit, trending now, days trending, not used by
+  the last 5 posts) → ~24 seeds, ids p…. Every post draws on ≥ 1 (`seeds.used`, gate fails otherwise) and the use is logged in the
+  library. Raw material: take 1–3, reshape with this file (60/30/10, true black, tinted type, spike last); ≥ 3 tokens within ΔE 6 of
+  one seed = copy (gate fails).
 - `studio/palettes/shelf.json`: every palette the editor rated in /rate. Loved = direction (lands below as a named palette), wrong = never
   that accent+ground again (gate fails ΔE < 10), fine = evidence.
 

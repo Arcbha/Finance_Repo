@@ -6,7 +6,7 @@ name: automerge
 on:
   push:
     branches: ['claude/**']
-    paths: ['studio/jobs/**', 'studio/schedule/build/**']   # build/: engine/kick.sh, the RM kick clock (E-057)
+    paths: ['studio/jobs/**', 'studio/schedule/build/**', 'studio/palettes/**']   # build/ + palettes/: engine/kick.sh, the RM kick clock (E-057; daily Coolors palettes 2026-11-29)
 concurrency:
   group: automerge-main
   cancel-in-progress: false

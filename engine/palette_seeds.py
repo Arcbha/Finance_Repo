@@ -7,7 +7,15 @@ colorist choice of colour … connect it to colour palette website … use coolo
           (coolors.co/palettes/trending and /trending/<tag>), read in a headless browser; cached per day in studio/palettes/cache/.
           If Coolors can't be reached, falls back to Colormind (seeded with --hex); if both fail it writes an empty seed set —
           seeds never block a post.
-    python3 engine/palette_seeds.py check <dir|slug>      exit 1 = a seed copied whole, or a palette the editor called wrong
+    python3 engine/palette_seeds.py daily [--n 20] [--force]
+        → the day's top 20 Coolors trending palettes (coolors.co/palettes/trending, page order = trending rank) saved to
+          studio/palettes/daily/<IST date>.json + .jpg and merged into the permanent library studio/palettes/library.json
+          (editor 2026-11-29: "everyday it should go on coolors website … download top 20 trending palettes and save it. Over
+          time every post should choose from it"). Once a day; run by engine/kick.sh (the RM kick cloud sessions reach Coolors,
+          GitHub runners time out) and tried by schedule.yml. Exit 2 = Coolors unreachable, nothing saved.
+    python3 engine/palette_seeds.py library [--tags maroon,dark]   the library, ranked as a post's fetch would rank it
+    python3 engine/palette_seeds.py check <dir|slug>      exit 1 = a seed copied whole, a palette the editor called wrong,
+                                                          or no library palette used (when the seeds came from the library)
     python3 engine/palette_seeds.py shelf add <dir|slug> --verdict loved|fine|wrong [--note "the editor's words"]
     python3 engine/palette_seeds.py shelf list [--verdict loved|fine|wrong]
     python3 engine/palette_seeds.py tags                  the Coolors tags (colours + moods) the colorist can ask for
@@ -22,12 +30,15 @@ The shelf (studio/palettes/shelf.json) holds every palette the editor rated in /
 again (its accent+ground pair), fine = neutral evidence. The learner adds to it; the colorist reads it before choosing.
 """
 import argparse, json, math, re, shutil, subprocess, sys, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "studio/palettes/cache"
 SHELF = ROOT / "studio/palettes/shelf.json"
+LIB = ROOT / "studio/palettes/library.json"
+DAILY = ROOT / "studio/palettes/daily"
+IST = timezone(timedelta(hours=5, minutes=30))
 CORE = ("accent", "counter", "ground", "base", "type", "gain", "loss")
 COLOURS = ["red", "orange", "brown", "yellow", "green", "turquoise", "blue", "violet", "pink", "gray", "black", "white",
            "navy", "teal", "mint", "olive", "gold", "beige", "maroon", "coral", "lime", "cyan", "purple", "magenta", "peach"]
@@ -143,6 +154,150 @@ def coolors(tags):
     return got
 
 
+# ── the library: every trending palette ever saved, one entry per palette (editor 2026-11-29) ─────────────────────────────
+NAMED = {"red": "d62828", "maroon": "6a040f", "coral": "ff7f50", "orange": "f77f00", "peach": "ffcba4", "brown": "7f4f24",
+         "beige": "e9dcc9", "gold": "d4a017", "yellow": "ffd60a", "olive": "6b705c", "lime": "a7c957", "green": "2d6a4f",
+         "mint": "95d5b2", "teal": "1b998b", "turquoise": "40e0d0", "cyan": "00b4d8", "blue": "0077b6", "navy": "0b1f3a",
+         "violet": "7b2cbf", "purple": "5a189a", "magenta": "c9184a", "pink": "ff8fab", "gray": "8d99ae", "black": "111111",
+         "white": "f8f9fa"}
+
+
+def today_ist():
+    return datetime.now(IST).strftime("%Y-%m-%d")
+
+
+def auto_tags(hexes):
+    """colour words (nearest named colour of each swatch) + moods (dark / pastel / bright / warm / cold / monochromatic)"""
+    tags, labs = set(), [lab(h) for h in hexes]
+    for h in hexes:
+        tags.add(min(NAMED, key=lambda n: de(h, NAMED[n])))
+    L = sum(l[0] for l in labs) / len(labs)
+    C = [math.hypot(l[1], l[2]) for l in labs]
+    if L < 38: tags.add("dark")
+    if L > 72 and max(C) < 40: tags.add("pastel")
+    if max(C) > 70: tags.add("bright")
+    if max(C) > 85 and min(l[0] for l in labs) < 25: tags.add("neon")
+    warm = sum(1 for l, c in zip(labs, C) if c > 15 and l[1] + l[2] > 0)
+    cold = sum(1 for l, c in zip(labs, C) if c > 15 and l[1] + l[2] <= 0)
+    if warm >= 3: tags.add("warm")
+    if cold >= 3: tags.add("cold")
+    hues = [math.degrees(math.atan2(l[2], l[1])) % 360 for l, c in zip(labs, C) if c > 15]
+    if len(hues) >= 3 and max(hues) - min(hues) < 40: tags.add("monochromatic")
+    return sorted(tags)
+
+
+def lib_load():
+    if LIB.exists(): return json.loads(LIB.read_text())
+    return {"about": "every Coolors trending palette saved by engine/palette_seeds.py daily (top 20 a day) and by post fetches; "
+                     "each post's colorist draws its seeds from here (editor 2026-11-29)", "next": 1, "palettes": []}
+
+
+def lib_save(lib):
+    LIB.parent.mkdir(parents=True, exist_ok=True)
+    LIB.write_text(json.dumps(lib, indent=1, ensure_ascii=False) + "\n")
+
+
+def lib_merge(lib, cards, page, day, rank=False):
+    """add/refresh cards in the library → [ids in card order]"""
+    by_key = {tuple(p["hex"]): p for p in lib["palettes"]}
+    ids = []
+    for i, c in enumerate(cards):
+        hx = ["#" + norm(h).upper() for h in c.get("hex", []) if norm(h)]
+        if len(hx) < 3: continue
+        p = by_key.get(tuple(hx))
+        if not p:
+            p = {"id": f"p{lib['next']:04d}", "name": c.get("name") or "untitled", "hex": hx, "tags": auto_tags(hx),
+                 "url": "https://coolors.co/palette/" + "-".join(h[1:].lower() for h in hx), "first_seen": day,
+                 "last_seen": day, "days_trending": 0, "best_rank": None, "pages": [], "likes": "", "used_by": []}
+            lib["next"] += 1; lib["palettes"].append(p); by_key[tuple(hx)] = p
+        if c.get("likes"): p["likes"] = c["likes"]
+        if page not in p["pages"]: p["pages"].append(page)
+        tag = page.split("/", 1)[1] if "/" in page else None
+        if tag and tag not in p["tags"]: p["tags"].append(tag)
+        if rank:
+            if p.get("last_trending") != day: p["days_trending"] = p.get("days_trending", 0) + 1
+            p["last_trending"] = day
+            p["best_rank"] = min(i + 1, p["best_rank"] or 999)
+        p["last_seen"] = max(p["last_seen"], day)
+        ids.append(p["id"])
+    return ids
+
+
+def recent_used(lib, posts=5):
+    """palette ids used by the last `posts` posts"""
+    uses = sorted(((u["date"], u["slug"], p["id"]) for p in lib["palettes"] for u in p.get("used_by", [])), reverse=True)
+    slugs, ids = [], set()
+    for d_, slug, pid in uses:
+        if slug not in slugs:
+            if len(slugs) >= posts: break
+            slugs.append(slug)
+        ids.add(pid)
+    return ids
+
+
+def lib_rank(lib, tags, exclude=None):
+    """score: tag fit · trending today/recently · days on the trending list · not used by the last 5 posts"""
+    day = today_ist()
+    recent = recent_used(lib)
+    def age(d_):
+        try: return (datetime.strptime(day, "%Y-%m-%d") - datetime.strptime(d_, "%Y-%m-%d")).days
+        except Exception: return 99
+    out = []
+    for p in lib["palettes"]:
+        if exclude and p["id"] in exclude: continue
+        hit = sum(1 for t in tags if t in p.get("tags", []))
+        sc = 3 * hit + (2 if age(p.get("last_trending", "")) == 0 else 1 if age(p.get("last_seen", "")) <= 7 else 0)
+        sc += min(p.get("days_trending", 0), 5) * 0.3 - (4 if p["id"] in recent else 0)
+        out.append((sc, likes(p.get("likes")), p))
+    return [p for _, _, p in sorted(out, key=lambda t: (-t[0], -t[1]))]
+
+
+def daily(a):
+    day = today_ist()
+    f = DAILY / f"{day}.json"
+    if f.exists() and not a.force:
+        print(f"– palettes daily · {day} already saved ({len(json.loads(f.read_text())['palettes'])}) · library "
+              f"{len(lib_load()['palettes'])}"); return
+    cards = scrape(["https://coolors.co/palettes/trending"]).get("https://coolors.co/palettes/trending", [])
+    cards = [c for c in cards if len([h for h in c.get("hex", []) if norm(h)]) >= 3][:a.n]
+    if not cards:
+        print(f"✗ palettes daily · {day} · Coolors unreachable — nothing saved (library keeps {len(lib_load()['palettes'])})")
+        sys.exit(2)
+    lib = lib_load()
+    before = len(lib["palettes"])
+    ids = lib_merge(lib, cards, "trending", day, rank=True)
+    lib_save(lib)
+    byid = {p["id"]: p for p in lib["palettes"]}
+    rows = [{"rank": i + 1, **{k: byid[pid][k] for k in ("id", "name", "hex", "tags", "url")}, "likes": byid[pid].get("likes", "")}
+            for i, pid in enumerate(ids)]
+    DAILY.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"date": day, "source": "https://coolors.co/palettes/trending", "fetched": datetime.now(IST).isoformat(timespec="minutes"),
+                             "palettes": rows}, indent=1, ensure_ascii=False) + "\n")
+    sheet(rows, DAILY / f"{day}.jpg")
+    print(f"✓ palettes daily · {day} · top {len(rows)} trending saved · {len(lib['palettes']) - before} new · library {len(lib['palettes'])}")
+
+
+def library_cmd(a):
+    lib = lib_load()
+    tags = [t.strip().lower() for t in (a.tags or "").split(",") if t.strip()]
+    for p in lib_rank(lib, tags)[:a.n]:
+        print(f"{p['id']} · {' '.join(p['hex'])} · {p['name'][:24]:<24} · trending {p.get('days_trending', 0)}d · "
+              f"tags {','.join(p.get('tags', []))} · used {len(p.get('used_by', []))}")
+    print(f"– {len(lib['palettes'])} palettes in the library")
+
+
+def record_use(d, spec):
+    """color.json seeds.used → the library's used_by (idempotent)"""
+    used = (spec.get("seeds") or {}).get("used") if isinstance(spec.get("seeds"), dict) else None
+    if not used or not LIB.exists(): return
+    lib, changed = lib_load(), False
+    day = datetime.fromtimestamp((d / "color.json").stat().st_mtime, IST).strftime("%Y-%m-%d")
+    for p in lib["palettes"]:
+        if p["id"] in used and not any(u["slug"] == d.name for u in p.get("used_by", [])):
+            p.setdefault("used_by", []).append({"slug": d.name, "date": day}); changed = True
+    if changed: lib_save(lib)
+
+
 def likes(s):
     m = re.search(r"([\d.,]+)\s*([KkMm]?)", s or "")
     if not m: return 0
@@ -189,43 +344,40 @@ def sheet(seeds, out):
 
 
 def fetch(a):
+    """seeds for one post: the story's tag pages live (merged into the library), then the whole library ranked for the tags"""
     d = resolve(a.dir)
     tags = [t.strip().lower() for t in (a.tags or "").split(",") if t.strip()]
+    day = today_ist()
     pages = coolors(tags)
-    seen, seeds = set(), []
-    for pgn in [f"trending/{t}" for t in tags] + ["trending"]:          # the asked-for tags first, then the overall trend
-        for c in sorted(pages.get(pgn, []), key=lambda c: -likes(c.get("likes"))):
-            hx = [norm(h) for h in c.get("hex", []) if norm(h)]
-            key = tuple(hx)
-            if len(hx) < 3 or key in seen: continue
-            seen.add(key)
-            seeds.append({"name": c.get("name") or "untitled", "hex": ["#" + h.upper() for h in hx], "likes": c.get("likes", ""),
-                          "page": pgn, "url": "https://coolors.co/palette/" + "-".join(hx)})
-    source = "coolors.co"
-    if not seeds:
-        seeds, source = colormind(a.hex), "colormind.io (Coolors unreachable)"
-        for s in seeds: s["hex"] = ["#" + h for h in s["hex"]]
-    # keep the trend wide: at most n, the per-tag best first, then the overall trending list
-    per = max(4, a.n // max(1, len(tags) + 1))
-    picked, count = [], {}
-    for s in seeds:
-        if count.get(s["page"], 0) < per: picked.append(s); count[s["page"]] = count.get(s["page"], 0) + 1
-    for s in seeds:
-        if len(picked) >= a.n: break
-        if s not in picked: picked.append(s)
-    picked = picked[:a.n]
-    for i, s in enumerate(picked): s["id"] = f"c{i + 1:02d}"
+    lib = lib_load()
+    for pgn, cards in pages.items():
+        if cards: lib_merge(lib, cards, pgn, day, rank=(pgn == "trending"))
+    source = "studio/palettes/library.json (Coolors trending, saved daily)"
+    live = sum(len(c) for c in pages.values())
+    if lib["palettes"]:
+        lib_save(lib)
+        picked = [dict(p) for p in lib_rank(lib, tags)[:a.n]]
+        from_lib = True
+    else:
+        picked = colormind(a.hex)
+        for i, s_ in enumerate(picked): s_["hex"] = ["#" + h for h in s_["hex"]]; s_["id"] = f"c{i + 1:02d}"
+        source, from_lib = "colormind.io (Coolors unreachable, library empty)", False
     shelf = json.loads(SHELF.read_text()) if SHELF.exists() else {"palettes": []}
     brief = {v: [{k: p.get(k) for k in ("slug", "date", "accent", "ground", "note")} for p in shelf["palettes"] if p.get("verdict") == v][-6:]
              for v in ("loved", "wrong")}
-    out = {"fetched": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "source": source, "tags": tags,
-           "rule": "raw material, never the answer: reshape 1–3 seeds with COLOR.md; a palette within ΔE 6 of a seed on ≥ 3 tokens fails",
-           "seeds": [{k: s[k] for k in ("id", "name", "hex", "likes", "page", "url") if k in s} for s in picked], "shelf": brief}
+    recent = recent_used(lib) if from_lib else set()
+    out = {"fetched": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "source": source, "library": from_lib,
+           "live_today": live, "tags": tags,
+           "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; "
+                   "≥ 3 tokens within ΔE 6 of one seed fails",
+           "seeds": [{k: s_[k] for k in ("id", "name", "hex", "tags", "likes", "days_trending", "last_seen", "url") if k in s_}
+                     | ({"used_recently": True} if s_["id"] in recent else {}) for s_ in picked], "shelf": brief}
     (d / "palette-seeds.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     sh = sheet(picked, d / "palette-seeds.jpg") if picked else None
-    print(f"{'✓' if picked else '–'} palette seeds · {len(picked)} from {source} · tags {', '.join(tags) or '(trending only)'} · "
-          f"{(d / 'palette-seeds.json').relative_to(ROOT)}" + (f" + {Path(sh).name}" if sh else "")
-          + f" · shelf: {len(brief['loved'])} loved, {len(brief['wrong'])} wrong")
+    try: where = (d / "palette-seeds.json").relative_to(ROOT)
+    except ValueError: where = d / "palette-seeds.json"
+    print(f"{'✓' if picked else '✗'} palette seeds · {len(picked)} from {source} · live today {live} · tags {', '.join(tags) or '(trending only)'} · "
+          f"{where}" + (f" + {Path(sh).name}" if sh else "") + f" · shelf: {len(brief['loved'])} loved, {len(brief['wrong'])} wrong")
 
 
 # ── check ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -243,7 +395,15 @@ def check_rows(d):
         for s in seeds:
             hit = sum(1 for t in toks if any(de(t, h) < 6 for h in s["hex"]))
             if hit >= 3: copied.append(f"{s['id']} {s['name']} ({hit} tokens)")
+        meta = json.loads(sf.read_text())
         used = (spec.get("seeds") or {}).get("used") if isinstance(spec.get("seeds"), dict) else None
+        if meta.get("library") and seeds:
+            ids = {s["id"] for s in seeds} | ({p["id"] for p in lib_load()["palettes"]} if LIB.exists() else set())
+            ok_used = [u for u in (used or []) if u in ids]
+            rows.append((bool(ok_used), f"✓ Library palette used · {', '.join(ok_used)}" if ok_used else
+                         "✗ No library palette used · every post draws on ≥ 1 palette from studio/palettes/library.json — put its id "
+                         "(p…) in color.json seeds.used and reshape it (editor 2026-11-29)"))
+            if ok_used: record_use(d, spec)
         rows.append((not copied, ("✗ Seed copied whole · " + ", ".join(copied) + " — reshape it: keep at most 2 of its colours, build the rest from the story")
                      if copied else f"✓ Seeds reshaped, not copied · {len(seeds)} seeds · used {', '.join(used) if used else 'none'}"))
         if used is None:
@@ -302,9 +462,13 @@ def main():
     sa = ss.add_parser("add"); sa.add_argument("dir"); sa.add_argument("--verdict", required=True, choices=("loved", "fine", "wrong")); sa.add_argument("--note")
     sl = ss.add_parser("list"); sl.add_argument("--verdict", choices=("loved", "fine", "wrong"))
     sp.add_parser("tags")
+    dl = sp.add_parser("daily"); dl.add_argument("--n", type=int, default=20); dl.add_argument("--force", action="store_true")
+    lb = sp.add_parser("library"); lb.add_argument("--tags", default=""); lb.add_argument("--n", type=int, default=30)
     a = ap.parse_args()
     if a.cmd == "fetch": fetch(a)
     elif a.cmd == "check": check(a)
+    elif a.cmd == "daily": daily(a)
+    elif a.cmd == "library": library_cmd(a)
     elif a.cmd == "tags": print("colours:", ", ".join(COLOURS)); print("moods:  ", ", ".join(MOODS))
     elif a.sub == "add": shelf_add(a)
     else: shelf_list(a)
