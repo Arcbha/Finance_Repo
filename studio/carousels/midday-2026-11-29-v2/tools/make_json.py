@@ -44,7 +44,7 @@ slides = [
     clip(3, look="boardroom-baize-vote", slot="signature-follow", component="BODY 1", source="poster-artist: studio/posters/midday-2026-11-29-v2-s3",
          art="the Tata Sons boardroom on 30 Nov: the three men from the cover around the green baize table, drawn in code",
          textOn="open-space", follow="updates-why", followStyle="ink", followCarrier="an orchid-pink line at the foot of the boardroom, its tail in verdigris",
-         copy=["What happened", "The board meets.", "Mon 30 Nov: the board weighs listing, so its shares trade on the stock exchange.",
+         copy=["What happened", "The board meets.", "Mon 30 Nov: the board weighs listing, which would put its shares on the stock exchange.",
                "Tata Trusts, against Chandrasekaran's reappointment, asked the High Court to stop it. It refused on 27 Nov.", "Follow Rupee Mechanics", "for the day's biggest market story, in plain English."],
          coverEcho={"element": "the three caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan)", "cover": "outside Bombay House under the blank price tag",
                     "s3": "inside, around the baize table for Monday's meeting", "context": "the board that decides whether the price gets written"},

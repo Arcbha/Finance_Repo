@@ -10,3 +10,9 @@ Fixes (3):
 
 Cold read: slides 3, 5, 7 lost it (fixes 1, 3).
 Verdict: 3 FIXES
+
+## Final (v2, re-check)
+Fix 1 done: role labels on s3 and s7, Trusts' case named, stamp clear of Noel Tata. Fix 2 done: s6 states the effect (market price replaces book value, up or down) and the +3.6% with "no source ties it to this news". Fix 3 done: s5 "The cash flows up to Tata Sons." matches the drawn arrow.
+Non-blocking nits: s3 "the board weighs listing, so its shares trade..." reads as if trading follows automatically; prefer "weighs listing (shares trading on the stock exchange)" next time. s6 certificate caption sits on the certificate's inner border line; nudge up a few px if re-rendering anyway.
+Cold read: PASS
+Verdict: PASS

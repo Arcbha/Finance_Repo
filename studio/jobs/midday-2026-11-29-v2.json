@@ -38,14 +38,18 @@
   {
    "stage": "desk-recheck",
    "at": "2026-11-29T15:18:31Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T15:19:44Z",
+   "note": "v2: caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan) + Bombay House cover/s3 by poster-artist; real photos on slides 4 and 7; palette from Coolors library p0359+p0342 (orchid fix vs balrampur); engine audit PASS + desk PASS"
   }
  ],
  "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk-recheck",
- "next": "desk-editor PASS → done, save, PR + merge",
- "updated": "2026-11-29T15:18:32Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T15:19:45Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
  "agent": "desk-editor",
