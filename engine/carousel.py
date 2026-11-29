@@ -1228,7 +1228,7 @@ def audit(slug, d, spec, slides, theme, meas):
     # forms in cover. Make rule.") — household names only (COVER-PLAYBOOK §1b); posts from 2026-11-30
     if str(spec.get("postDate") or "0") >= "2026-11-30":
         COVER_OK = {"SEBI", "RBI", "IPO", "IPOs", "US", "UK", "AI"}
-        ctxt = " ".join([str(slides[0].get(k, "")) for k in ("title", "kicker", "sub")] + [x["text"] for x in SHOT_TXT.get(0, []) if x.get("px", 0) >= 40])
+        ctxt = " ".join([str(slides[0].get(k, "")) for k in ("title", "kicker", "sub")] + [x["text"] for x in SHOT_TXT.get(0, []) if x.get("px", 0) >= 40 and not re.match(r"\s*(NSE|BSE):", x["text"])])   # the quiet ticker tag is a label (COVER-PLAYBOOK §1)
         sf = sorted({t for t in re.findall(r"\b[A-Z][A-Z0-9&]{1,}s?\b", plain(ctxt)) if t not in COVER_OK})
         vague = re.findall(r"\b(?:a|the|this|that) (?:market|thing|move|deal|plan|number|rule)\?", plain(ctxt), re.I)
         check("Cover plain words", not sf and not vague, ("short forms: " + ", ".join(sf) if sf else "") + ("; vague: " + ", ".join(vague) if vague else "") or "no short forms, nothing vague",
