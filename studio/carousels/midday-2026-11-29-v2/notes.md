@@ -1,4 +1,4 @@
-# midday-2026-11-29 — Tata Sons: what listing the holding company changes (facts, no script)
+# midday-2026-11-29-v2 — Tata Sons: what listing the holding company changes (facts, no script)
 
 Input: news/inbox/midday-2026-11-29/article.md (never name or show the outlet on screen — T36). Sunday, NSE closed: prices = Friday 27 Nov close, framed as the week ahead.
 
@@ -32,6 +32,8 @@ Input: news/inbox/midday-2026-11-29/article.md (never name or show the outlet on
 | 15 | **21 Sep 2017** AGM: shareholders voted to turn Tata Sons into a private limited company, Mistry family (~18%) opposed (needed 75%) | Business Standard 22 Sep 2017 https://www.business-standard.com/article/companies/tata-sons-shareholders-vote-for-going-private-117092200058_1.html | Business Today 22 Sep 2017 https://www.businesstoday.in/amp/latest/corporate/story/tata-sons-wins-shareholders-approval-to-become-a-private-limited-company-major-setback-for-cyrus-mistry-81725-2017-09-22 ; input article (Ratan Tata's decision) |
 | 16 | Tata Sons owns **71.74%** of TCS | Business Today 28 Jul 2026 https://www.businesstoday.in/latest/corporate/story/why-tata-sons-got-rs28291-cr-from-tcs-in-fy26-down-from-rs32184-cr-in-fy25-545722-2026-07-28 | Trendlyne shareholding https://trendlyne.com/equity/share-holding/1372/TCS/30-09-2024/tata-consultancy-services-ltd/ (Tata Sons 71.74%, 2,59,54,99,419 sh) |
 | 17 | TCS dividend to Tata Sons **₹28,291 crore FY26** (FY25 ₹32,184 crore) | Business Today 28 Jul 2026 | Outlook Business 28 Jul 2026 https://www.outlookbusiness.com/corporate/tcs-payout-to-tata-sons-drops-12-in-fy26-steepest-fall-since-covid |
+| 19 | The 17 Sep 2026 vote was **4–1**: Noel Tata (Tata Trusts' nominee) voted against; Venu Srinivasan (joint nominee of the two biggest trusts) voted for | Outlook Business https://www.outlookbusiness.com/corporate/noel-tata-opposes-chandrasekarans-return-tata-trusts-calls-extension-illegal | Moneylife https://www.moneylife.in/article/noel-tata-challenges-chandrasekarans-reappointment-raises-questions-over-tvs-dealings/82028.html ; YourStory Oct 2026 https://yourstory.com/2026/10/noel-tata-challenges-resolution-reappoint-chandrasekaran-tata-sons-chairman |
+| 20 | Noel Tata is chairman of Tata Trusts and sits on the Tata Sons board; Venu Srinivasan (TVS) sits on the Tata Sons board as a trusts nominee; Chandrasekaran is chairman of Tata Sons | Tata Trusts https://tatatrusts.org/about-tatatrusts/noel-n-tata | Outlook Business https://www.outlookbusiness.com/corporate/tata-sons-vs-noel-tata-voting-math-behind-boardroom-battle-explained |
 | 18 | Listed holding-company peers: Bajaj Holdings, Pilani Investments, JSW Holdings, TVS Holdings are listed | Business Standard 13 Oct 2025 | Outlook Business 14 Oct 2025 |
 
 Derived (from two-sourced inputs): ₹30,705 / ₹449.13 ≈ 68x; Tata Chemicals 2.53% × ₹2.54 lakh Cr ≈ ₹6,400 Cr book.
@@ -50,6 +52,13 @@ Fri 27 Nov close (week from 20 Nov): TCS ₹2,572.50 (+8.3%) · Tata Chemicals �
 - `chandrasekaran-2011.jpg` — older portrait, backup — https://commons.wikimedia.org/wiki/File:Natarajan_Chandrasekaran_-_India_Economic_Summit_2011.jpg
 - `bombay-house-hq.jpg` — Bombay House, Tata HQ, Mumbai — https://commons.wikimedia.org/wiki/File:Bombay_House,_Tata_Group_Headquarters_in_Mumbai.jpg
 - `bombay-house-mast.jpg` — Bombay House facade/mast — https://commons.wikimedia.org/wiki/File:Bombay_house_mast.jpg
+
+## v2 assets (editor 2026-11-29: "could have used Noel Tata, Venu and Chandrasekaran caricatures or the Tata office Bombay House")
+- `noel-tata-banner.jpg` — Noel N. Tata, official portrait (right side of the banner) — https://tatatrusts.org/images/know-us/leadership/noel-n-tata/noel-n-tata-banner-desktop.webp (page https://tatatrusts.org/about-tatatrusts/noel-n-tata)
+- `noel-tata-1.jpg`, `noel-tata-2.jpg` — Noel Tata on stage; quote text + Tata Trusts mark burnt in → caricature reference only, never shown — same page
+- `venu-srinivasan.jpg` — Venu Srinivasan, official portrait — https://www.tvsmotor.com/-/media/Feature/About-US/Board-Of-Directors/detail-page/venu-srinivasan-desk-detail.jpg (page https://www.tvsmotor.com/About-Us/Board-Of-Directors/Venu-Srinivasan)
+- Wikimedia refused this machine (HTTP 429) for Bombay High Court / more portraits; Bombay House photos from v1 carry the place.
+- Asset plan v2: ≥ 2 real assets ON slides — Bombay House photo (slides 4 + 7), Chandrasekaran photo (slide 2 or 6); the three people as code-drawn caricatures (cover, slide 3, slide 8); every asset used or noted here as reference-only.
 
 ## Plain-words glossary (SCRIPT-RULEBOOK §12)
 - Holding company: a company whose main job is owning shares of other companies (Tata Sons owns big pieces of TCS, Tata Steel, Titan…).
