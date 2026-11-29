@@ -951,41 +951,6 @@
   "published": null,
   "notes": null
  },
- "evening-2026-11-29-cover": {
-  "date": "2026-11-28",
-  "title": "Gold fell 30%. Kalyan rose 86%.",
-  "mode": "learn",
-  "for": "carousel-cover",
-  "carousel": "evening-2026-11-29",
-  "story": "evening-2026-11-29",
-  "recipe": "dry-brush-night",
-  "recipes": [
-   "dry-brush-night"
-  ],
-  "moves": [
-   "bowing-giant-hands-down-the-stone",
-   "dry-brush-night-ground",
-   "empty-stone-settings-in-the-tail",
-   "granulation-beads-on-brass",
-   "sapphire-bounce-on-the-metal",
-   "rising-brush-trail-to-the-stone",
-   "tiny-figures-for-scale",
-   "two-ink-figures-gold-vs-gem"
-  ],
-  "newMove": "bowing-giant-hands-down-the-stone",
-  "palette": "colour tokens come from color.json (the colorist)",
-  "fonts": {
-   "display": "DM Serif Display 400",
-   "body": "Inter (none on the cover)"
-  },
-  "references": [
-   "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg"
-  ],
-  "file": "studio/posters/evening-2026-11-29-cover/poster.png",
-  "rating": null,
-  "published": null,
-  "notes": null
- },
  "evening-2026-11-29-s3": {
   "date": "2026-11-28",
   "title": "Slide 3 art: the cover's brass peacock perches at the counter while the jeweller sets its sapphire and buyers walk back in",
@@ -1017,6 +982,41 @@
    "studio/posters/evening-2026-11-29-cover/poster.jpg"
   ],
   "file": "studio/posters/evening-2026-11-29-s3/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-cover": {
+  "date": "2026-11-29",
+  "title": "Gold fell 30%. Kalyan rose 86%.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-11-29",
+  "story": "evening-2026-11-29",
+  "recipe": "dry-brush-night",
+  "recipes": [
+   "dry-brush-night"
+  ],
+  "moves": [
+   "bowing-giant-hands-down-the-stone",
+   "dry-brush-night-ground",
+   "empty-stone-settings-in-the-tail",
+   "granulation-beads-on-brass",
+   "sapphire-bounce-on-the-metal",
+   "rising-brush-trail-to-the-stone",
+   "tiny-figures-for-scale",
+   "two-ink-figures-gold-vs-gem"
+  ],
+  "newMove": "bowing-giant-hands-down-the-stone",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "DM Serif Display 400",
+   "body": "Inter (none on the cover)"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-11-29/cover-bm-20261128-191440-shots-40-evening-2026-11-29.jpg"
+  ],
+  "file": "studio/posters/evening-2026-11-29-cover/poster.png",
   "rating": null,
   "published": null,
   "notes": null

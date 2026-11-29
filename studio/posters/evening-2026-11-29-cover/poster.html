@@ -878,6 +878,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0A1A14}
 </g>
   </svg>
   <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:normal">
+  <svg class="layer" id="depthov" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"><defs>
+    <radialGradient id="dgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2C47C8" stop-opacity=".32"/><stop offset=".6" stop-color="#2C47C8" stop-opacity=".128"/><stop offset="1" stop-color="#2C47C8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dvg" cx=".55" cy=".45" r=".8"><stop offset="0" stop-color="#030806" stop-opacity="0"/><stop offset=".3" stop-color="#030806" stop-opacity=".132"/><stop offset="1" stop-color="#030806" stop-opacity=".6"/></radialGradient></defs>
+    <circle cx="420" cy="1010" r="720" fill="url(#dgl)"/><rect width="1080" height="1350" fill="url(#dvg)"/></svg>
   <div class="t" id="title" data-t="headline" data-hero style="left:72px" data-cite="F1: gold ~30% off its Jan 2026 peak (Mint MCX + ET/Bloomberg 28 Nov) · F2: KALYANKJIL.NS 354.75 (27 May) → 659.5 (27 Nov) = +85.9% (Yahoo) + Mint 86%">
     <span id="l1">Gold fell</span><span id="l2"><span class="brass" style="display:inline">30%.</span></span>
   </div>
@@ -891,8 +895,9 @@ window.posterReady = async () => {
   PK.fitWidth('#l3', 936);
   PK.matchSize('#l1', '#l3'); PK.matchSize('#l2', '#l3');
   document.querySelector('#l2').style.display='block';document.querySelector('#l2').style.marginTop='46px';
-  PK.capTop('#title', 150);
-  PK.capTop('#title2', 1130);
+    { const fs = getComputedStyle(document.querySelector('#l3')).fontSize; document.querySelector('#title').style.fontSize = fs; document.querySelector('#title2').style.fontSize = fs; }
+  PK.capTop('#title', 208);
+  PK.capTop('#title2', 1185);
 };
 </script>
 </body></html>

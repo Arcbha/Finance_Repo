@@ -52,8 +52,8 @@
   <div class="col">
     <div class="kicker">What happened</div>
     <div class="h fit">Buyers came back<br>as gold eased.</div>
-    <div class="body" style="width:820px">Titan said shoppers returned to stores from 31 October. Kalyan saw strong volumes in this quarter's first 40 days.</div>
-    <div class="body soft gap24" style="width:820px">Its July–September profit rose <span class="fig">64%</span>, to <span class="fig">₹427 crore</span>.</div>
+    <div class="body" style="width:820px">Titan said shoppers returned from 31 October. Kalyan saw strong volumes in Q3's first 40 days.</div>
+    <div class="body soft gap24" style="width:820px">Profit of <span class="fig">₹427 crore</span> was up <span class="fig">64%</span> on last year, with a one-time <span class="fig">₹73 crore</span> gain.</div>
   </div></section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
@@ -78,7 +78,7 @@
     <div class="h fit">Same gold,<br>different results.</div>
   </div>
   <div class="col" style="top:960px;width:880px">
-    <div class="body">Kalyan is also up 32% of its price in the last month.</div>
+    <div class="body">Kalyan's share price is also up 32% in a month.</div>
   </div></section>
 
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
@@ -87,7 +87,7 @@
     <div class="h fit">Watch three things.</div>
     <div class="rail">
       <div class="li"><div class="t">December-quarter results</div><div class="d">Results in Jan–Feb show inventory and margins.</div></div>
-      <div class="li"><div class="t">Wedding-season volumes</div></div>
+      <div class="li"><div class="t">Kalyan's volumes holding up</div></div>
       <div class="li"><div class="t">ATM's two more stores</div><div class="d">December quarter</div></div>
     </div>
     <div class="pill gap32" style="width:936px">Save this. Cheaper gold or fatter making charges?</div>
@@ -113,13 +113,6 @@ const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = 
 [2, 3, 4, 5, 6, 7, 8].forEach(ground);
 document.getElementById('g3').style.background = 'none';   // slide 3's ground is the poster-artist's art (poster evening-2026-11-29-s3)
 
-// ---- slide 3: the cover's peacock perched at the counter (poster evening-2026-11-29-s3); follow = set into the shop floor under the
-//      beaded brass threshold rail drawn in the art (y 1070). No arrow, no pointer (editor 2026-11-28, V-03). ----
-(function () {
-  const svg = document.getElementById('a3'), c = S(3), k = c.follow;
-  txt(svg, 72, 1136, 'Follow Rupee Mechanics', k, 40, 'start', 700);
-  txt(svg, 72, 1206, 'for foresights on the stories that matter.', k, 28, 'start', 600);
-})();
 const light = n => S(n).chromeInk === 'dark';
 // depth: colorist's depth tokens (slides 2/4); slides without their own reuse slide 4's brass tokens (light) or a soft default (dark)
 const depth = (svg, n, over = {}) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = Object.assign({}, c.depth || (light(n) ? S(4).depth : {}), over);
@@ -133,6 +126,14 @@ const depth = (svg, n, over = {}) => { const c = S(n), d = svg.querySelector('de
   el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
 const grain = (svg, over) => { const n = +svg.id.slice(1); depth(svg, n, over); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
 
+// ---- slide 3: the cover's peacock perched at the counter (poster evening-2026-11-29-s3); follow = set into the shop floor under the
+//      beaded brass threshold rail drawn in the art (y 1070). No arrow, no pointer (editor 2026-11-28, V-03). ----
+(function () {
+  const svg = document.getElementById('a3'), c = S(3), k = c.follow;
+  depth(svg, 3);   // colorist's slide-3 depth overlay, above the art and below the follow text
+  txt(svg, 72, 1170, 'Follow Rupee Mechanics', k, 44, 'start', 700);
+  txt(svg, 72, 1242, 'for foresights on the stories that matter.', k, 28, 'start', 700);
+})();
 // ---- slide 2: split bars (brass). Kalyan +86% right of zero, gold about -30% left. Bar lengths are the figures (86 : 30). ----
 (function () {
   const svg = document.getElementById('a2'), c = S(2), zero = 430, k = 6.5, y0 = 900;
@@ -174,10 +175,10 @@ const grain = (svg, over) => { const n = +svg.id.slice(1); depth(svg, n, over); 
   };
   stack(96, 100, 25, 'Gold at peak'); stack(386, 70, 17.5, 'Gold now, −30%');
   el('line', { x1: 72, x2: 640, y1: base + 2, y2: base + 2, stroke: c.ink, 'stroke-width': 3 }, svg);
-  txt(svg, 690, base - 249, 'Making charge', c.accent, 28, 'start', 700);
-  txt(svg, 690, base - 185, 'shrinks with gold', c.accent, 28, 'start', 700);
-  txt(svg, 690, base - 120, 'Gold stock', c.loss, 28, 'start', 700);
-  txt(svg, 690, base - 62, 'is marked down too', c.loss, 28, 'start', 700);
+  txt(svg, 690, base - 272, 'Making charge', c.label_accent, 28, 'start', 700);
+  txt(svg, 690, base - 220, 'shrinks with gold', c.label_accent, 28, 'start', 700);
+  txt(svg, 690, base - 130, 'Jeweller\'s gold', c.loss, 28, 'start', 700);
+  txt(svg, 690, base - 78, 'is worth less', c.loss, 28, 'start', 700);
 })();
 
 // ---- slide 6: diverging peers, 2026 so far (computed from the figures: Kalyan +36, Titan +15, Senco Gold −6) ----

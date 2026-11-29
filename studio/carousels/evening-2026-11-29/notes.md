@@ -46,8 +46,9 @@ HOOK: Gold fell 30%. Kalyan rose 86%.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
 BODY 1 — insight: buyers came back as gold eased, and three levers help a jeweller when gold falls: returning buyers, gold loans that shrink in rupees, and a one-time duty gain. (slides 3-4)
-REHOOK 1: The real risk is not cheaper gold.
+REHOOK 1: Making charges are the risk.
 BODY 2 — insight: making charges are about 7 to 25% of gold value, so they shrink in rupees as gold falls, and the September quarter came before November's slide. (slide 5)
+REHOOK 2: Same gold, different results.
 BODY 3 — insight: in 2026 Kalyan rose 36%, Titan 15% and Senco Gold fell 6%: the same gold, different results. (slide 6)
 CLOSING: The December quarter shows how long it lasts.
 CTA: Save this. Cheaper gold or fatter making charges?
