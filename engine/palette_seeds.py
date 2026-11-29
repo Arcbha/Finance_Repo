@@ -20,6 +20,10 @@ colorist choice of colour … connect it to colour palette website … use coolo
           once. RM Inbox → Artwork → Palettes writes the same folder; every engine run (lib_load) joins new uploads to the
           library, reads the colours off the shot if the page sent none, and drops a removed upload no post has used.
           Editor palettes rank above trending ones for every post.
+    python3 engine/palette_seeds.py remove <id> [--note "…"]   take a palette off the shelf for good (editor 2026-11-29: "option if i
+          want to delete a pallate shortlisted by agent"): studio/palettes/removed.json (RM Inbox → Palettes → Delete writes the
+          same file) — the library drops it (kept, flagged `removed`, if a post already used it), the daily/search runs never
+          save it again and no post is offered it.
     python3 engine/palette_seeds.py check <dir|slug>      exit 1 = a seed copied whole, a palette the editor called wrong,
                                                           or no library palette used (when the seeds came from the library)
     python3 engine/palette_seeds.py shelf add <dir|slug> --verdict loved|fine|wrong [--note "the editor's words"]
@@ -45,6 +49,7 @@ SHELF = ROOT / "studio/palettes/shelf.json"
 LIB = ROOT / "studio/palettes/library.json"
 DAILY = ROOT / "studio/palettes/daily"
 UPLOADS = ROOT / "studio/palettes/uploads"
+REMOVED = ROOT / "studio/palettes/removed.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 CORE = ("accent", "counter", "ground", "base", "type", "gain", "loss")
 COLOURS = ["red", "orange", "brown", "yellow", "green", "turquoise", "blue", "violet", "pink", "gray", "black", "white",
@@ -260,13 +265,32 @@ def ingest_uploads(lib):
     return changed
 
 
+def removed_keys():
+    """studio/palettes/removed.json → set of hex tuples the editor deleted (RM Inbox or `remove`)"""
+    try: rows = json.loads(REMOVED.read_text()).get("removed", []) if REMOVED.exists() else []
+    except Exception: return set()
+    return {tuple("#" + norm(h).upper() for h in r.get("hex", []) if norm(h)) for r in rows if r.get("hex")}
+
+
+def apply_removed(lib):
+    """deleted palettes leave the library; one a post already used stays for its record, flagged `removed` (never offered)"""
+    keys, changed = removed_keys(), 0
+    if not keys: return 0
+    for p in list(lib["palettes"]):
+        if tuple(p["hex"]) not in keys or p.get("removed"): continue
+        if p.get("used_by"): p["removed"] = True
+        else: lib["palettes"].remove(p)
+        changed += 1
+    return changed
+
+
 def lib_load():
     if LIB.exists(): lib = json.loads(LIB.read_text())
     else: lib = {"about": "every Coolors trending palette saved by engine/palette_seeds.py daily (top 20 a day) and by post fetches, "
                           "plus the editor's own palettes uploaded as screenshots (RM Inbox → Artwork → Palettes); each palette's "
                           "`source` says where it was saved from; each post's colorist draws its seeds from here (editor 2026-11-29)",
                  "next": 1, "palettes": []}
-    if backfill_sources(lib) + ingest_uploads(lib): lib_save(lib)
+    if backfill_sources(lib) + ingest_uploads(lib) + apply_removed(lib): lib_save(lib)
     return lib
 
 
@@ -278,10 +302,11 @@ def lib_save(lib):
 def lib_merge(lib, cards, page, day, rank=False, via=None):
     """add/refresh cards in the library → [ids in card order]"""
     by_key = {tuple(p["hex"]): p for p in lib["palettes"]}
+    gone = removed_keys()
     ids = []
     for i, c in enumerate(cards):
         hx = ["#" + norm(h).upper() for h in c.get("hex", []) if norm(h)]
-        if len(hx) < 3: continue
+        if len(hx) < 3 or tuple(hx) in gone: continue
         p = by_key.get(tuple(hx))
         if not p:
             p = {"id": f"p{lib['next']:04d}", "name": c.get("name") or "untitled", "hex": hx, "tags": auto_tags(hx),
@@ -323,7 +348,7 @@ def lib_rank(lib, tags, exclude=None):
         except Exception: return 99
     out = []
     for p in lib["palettes"]:
-        if exclude and p["id"] in exclude: continue
+        if (exclude and p["id"] in exclude) or p.get("removed"): continue
         hit = sum(1 for t in tags if t in p.get("tags", []))
         sc = 3 * hit + (2 if age(p.get("last_trending", "")) == 0 else 1 if age(p.get("last_seen", "")) <= 7 else 0)
         sc += min(p.get("days_trending", 0), 5) * 0.3 - (4 if p["id"] in recent else 0) + (4 if p.get("editor") else 0)
@@ -434,6 +459,21 @@ def upload(a):
     p = next((p for p in lib_load()["palettes"] if p.get("upload") == uid), None)
     if not p: sys.exit(f"✗ palette upload: couldn't read ≥ 3 colours off {img.name} — pass --hex")
     print(f"✓ palette upload · {p['id']} · {' '.join(p['hex'])} · studio/palettes/uploads/{uid}/")
+
+
+def remove(a):
+    lib = lib_load()
+    p = next((p for p in lib["palettes"] if p["id"] == a.id or p.get("upload") == a.id), None)
+    if not p: sys.exit(f"✗ palette remove: no palette {a.id} in the library")
+    data = json.loads(REMOVED.read_text()) if REMOVED.exists() else {
+        "about": "palettes the editor deleted (RM Inbox → Artwork → Palettes → Delete, or `palette_seeds.py remove`): never saved "
+                 "again, never offered to a post (editor 2026-11-29)", "removed": []}
+    data["removed"].append({"id": p["id"], "name": p.get("name", ""), "hex": p["hex"], "at": datetime.now(IST).isoformat(timespec="seconds"),
+                            "by": "chat", "note": a.note or ""})
+    REMOVED.parent.mkdir(parents=True, exist_ok=True)
+    REMOVED.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    apply_removed(lib); lib_save(lib)
+    print(f"✓ palette removed · {p['id']} · {' '.join(p['hex'])}{' · kept flagged (used by a post)' if p.get('used_by') else ''}")
 
 
 def fetch(a):
@@ -558,12 +598,14 @@ def main():
     dl = sp.add_parser("daily"); dl.add_argument("--n", type=int, default=20); dl.add_argument("--force", action="store_true")
     lb = sp.add_parser("library"); lb.add_argument("--tags", default=""); lb.add_argument("--n", type=int, default=30)
     up = sp.add_parser("upload"); up.add_argument("image"); up.add_argument("--name"); up.add_argument("--note"); up.add_argument("--hex")
+    rm = sp.add_parser("remove"); rm.add_argument("id"); rm.add_argument("--note")
     a = ap.parse_args()
     if a.cmd == "fetch": fetch(a)
     elif a.cmd == "check": check(a)
     elif a.cmd == "daily": daily(a)
     elif a.cmd == "library": library_cmd(a)
     elif a.cmd == "upload": upload(a)
+    elif a.cmd == "remove": remove(a)
     elif a.cmd == "tags": print("colours:", ", ".join(COLOURS)); print("moods:  ", ", ".join(MOODS))
     elif a.sub == "add": shelf_add(a)
     else: shelf_list(a)

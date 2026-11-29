@@ -206,7 +206,12 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
   them itself. Every `engine/palette_seeds.py` run (`lib_load`, e.g. the RM kick's `daily`) joins new uploads to the library
   (`editor: true`, `upload: <id>`, tag `editor`), ranked above trending palettes for every post. Until then the page shows the upload
   as "waiting". From the chat: `python3 engine/palette_seeds.py upload <image> [--name] [--note] [--hex]`.
-- **Delete:** the page deletes an upload folder only when its library entry has no `used_by`; the engine then drops the entry.
+- **Delete** (every palette — editor 2026-11-29: "option if i want to delete a pallate shortlisted by agent"): an unused upload
+  of the editor's → the page deletes its folder, the engine drops the entry. Any other palette (agent-saved, or an upload a post
+  used) → the page appends `{id, name, hex[], at, by: "rm-inbox", note}` to `studio/palettes/removed.json` `{"removed": [...]}`
+  (read fresh, one commit) and hides it at once (match on `hex`). Every `palette_seeds.py` run drops it from the library (kept,
+  flagged `"removed": true`, if a post used it), never saves it again from Coolors, and never offers it to a post. From the chat:
+  `python3 engine/palette_seeds.py remove <id>`.
 
 ## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
 
