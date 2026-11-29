@@ -35,7 +35,7 @@ on WHICH branch, and what the next step was.
 
 A job is never resumed past a gate that needs the editor: those are `block`ed, and /resume reports them instead.
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -283,7 +283,7 @@ def main():
     ap.add_argument("args", nargs="*")
     ap.add_argument("--pipeline", default="other"); ap.add_argument("--next"); ap.add_argument("--note", default="")
     ap.add_argument("--any", action="store_true"); ap.add_argument("--no-fetch", action="store_true")
-    ap.add_argument("--agent"); ap.add_argument("--progress")
+    ap.add_argument("--agent"); ap.add_argument("--progress"); ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     A = a.args
 
@@ -328,7 +328,18 @@ def main():
         j = load(A[0]); j["status"] = "open"; j.pop("blocked", None)
         history(j, "unblocked"); save(j, f"job {A[0]}: unblocked")
     elif a.cmd == "done":
-        j = load(A[0]); j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
+        j = load(A[0])
+        cd = ROOT / "studio/carousels" / A[0]
+        if cd.is_dir() and (cd / "carousel.json").exists() and not a.force:   # E-065/E-066: a carousel is done only at audit PASS + desk-editor PASS
+            au = (cd / "audit.txt").read_text(errors="ignore") if (cd / "audit.txt").exists() else ""
+            dk = (cd / "desk.md").read_text(errors="ignore") if (cd / "desk.md").exists() else ""
+            fin = dk.rsplit("## Final", 1)[1] if "## Final" in dk else ""
+            verdicts = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bfixes\b", fin)
+            why = ([] if au.startswith("PASS") else ["audit.txt is not PASS (run python3 engine/carousel.py " + A[0] + ")"]) + \
+                  ([] if verdicts and verdicts[-1] == "PASS" else ["desk.md has no final desk-editor PASS (run the desk-editor: final " + A[0] + ")"])
+            if why:
+                sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
+        j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
         history(j, "done", a.note); save(j, f"job {A[0]}: done")
     elif a.cmd == "merge":
         j = load(A[0]); j["merge_requested"] = now()

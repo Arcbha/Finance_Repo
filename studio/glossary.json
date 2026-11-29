@@ -1,0 +1,32 @@
+{
+ "_why": "Trade words a 12-year-old wouldn't know (SCRIPT-RULEBOOK §12, editor 2026-11-29: 'explain any point like you are explaining a small child'). The first slide that uses a term must explain it in the same sentence: ':', ' is ', ' are ', ' means ', '(', ' — ', ' so ' or ', which'. Gate 'Jargon explained' (engine/carousel.py). 'plain' lists phrasings that already explain themselves. Add a term the first time a reader could stumble on it.",
+ "terms": {
+  "making charge": {"plain": []},
+  "gold metal loan": {"plain": []},
+  "gold loan": {"plain": ["loans are in gold", "borrowed in grams"]},
+  "exceptional": {"plain": []},
+  "one-time gain": {"plain": ["came from selling"]},
+  "inventory": {"plain": ["gold in stock", "unsold gold"]},
+  "margin": {"plain": ["profit margin", "profit per", "what cheaper gold did to margins"]},
+  "ebitda": {"plain": []},
+  "import duty": {"plain": ["tax on imported"]},
+  "customs duty": {"plain": ["tax on imported"]},
+  "repo rate": {"plain": []},
+  "bond yield": {"plain": []},
+  "yields": {"plain": []},
+  "net interest margin": {"plain": []},
+  "casa": {"plain": []},
+  "loan-to-deposit": {"plain": []},
+  "capex": {"plain": []},
+  "free float": {"plain": []},
+  "fii": {"plain": []},
+  "dii": {"plain": []},
+  "same-store sales": {"plain": []},
+  "operating leverage": {"plain": []},
+  "mark-to-market": {"plain": []},
+  "hedging": {"plain": []},
+  "rerating": {"plain": []},
+  "p/e": {"plain": []},
+  "book value": {"plain": []}
+ }
+}

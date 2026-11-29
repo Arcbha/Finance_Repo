@@ -164,6 +164,19 @@ Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.m
 Editor 2026-11-27: "all the images will be of same size portrait wise, which is the cover art one, 4:5, the longer portrait one, so that it remains consistent."
 Every slide — cover, stills, video slides, poster-artist stills, editor art, photos — is exactly **1080×1350** (4:5), the cover's size. Make art at 4:5 from the start (posters `size: [1080, 1350]`); a 4:5 render at another pixel size (2× supersample) is scaled down by `size_fix` after rendering; anything not 4:5 fails gate **"Slide size"** and is remade at 4:5, never cropped blind. Posters: gate "Size 4:5".
 
+## The 2026-11-29 gates (editor's review of evening-2026-11-29, E-066) — new posts from postDate 2026-11-29
+- **Full company names** — every company by its full listed name on every slide, the cover and the caption ("Kalyan Jewellers",
+  never "Kalyan"); list them in `practical.companies` (a stock post must).
+- **Cover ticker** — a `lens: "stock"` cover shows `NSE: <SYMBOL>` small and quiet (≤ 44 px, `data-t="kicker"` on a poster cover).
+- **Two real sources** — every notes.md `F` row a slide cites has two named sources (outlet / URL) in its two source columns;
+  "via search", "consistent with", "logic of", "same family", "inferred" are not sources. A one-time item names WHAT it was.
+- **Jargon explained** — a trade word from `studio/glossary.json` is explained in the sentence that first uses it (`:`, is, means,
+  so, a bracket), or phrased plainly ("loans are in gold"). Add new words to the glossary the first time a reader could stumble.
+- **Art on every slide** — every slide after the cover declares `art` (the drawn world behind the copy) and shows it; a
+  plain-colour ground with text and bars only is out ("too boring", "plain colour").
+- **Done means done** — `jobs.py done <slug>` refuses a carousel until audit.txt is PASS and desk.md's last `## Final` verdict is
+  PASS (`--force --note "why"` only when the loop limits are spent).
+
 ## Audit (audit.txt)
 Slide count 3–10 (≥ 5 from 2026-11-27) · slide size 1080×1350 (4:5) · opens on a cover · closes on the solo follow slide · follow on slide 3 · follow visible (OCR) · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (receipt second-last, solo follow last) · cover headline ≤ 9 words · words per slide (bespoke stills counted from copy[]) · whitespace (≤ 10 body lines, ≤ 60 % of the height text) · audit read every slide · claims as sourced (no unsourced cause on a price move, forecasts attributed) · practical (macro → named companies) · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·

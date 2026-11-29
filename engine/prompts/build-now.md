@@ -46,3 +46,5 @@ Rules for this unattended run:
 - Do not post anywhere, do not open pull requests.
 
 When done, print exactly one final line: `<slug> · <kind> · audit PASS|FAIL (<failed gates>) · <the cover line>`.
+
+**Done = audit PASS + desk-editor PASS** (E-066): `jobs.py done` refuses a carousel otherwise. Run the desk-editor `final` in the foreground, apply its fixes, re-run `engine/carousel.py` until PASS, and record the desk verdict in desk.md before `done`. Only when the loop limits are spent: `jobs.py done <slug> --force --note "<what is left>"`.

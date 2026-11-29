@@ -111,7 +111,8 @@
     "wm": "#3F4A3A",
     "brand": "#0C1A14",
     "swipe": "#13308C"
-   }
+   },
+   "art": "a jeweller's engraved brass sunburst sheet over the green velvet display tray"
   },
   {
    "type": "clip",
@@ -127,7 +128,7 @@
    "slot": "signature-follow",
    "component": "BODY 1",
    "source": "claude:poster-artist slide-3 art",
-   "art": "the poster-artist's slide-3 art, open space behind the text",
+   "art": "the poster-artist's shop: the cover's peacock perched at the jeweller's counter, buyers walking in",
    "textOn": "open-space",
    "follow": "foresight-risk",
    "followCarrier": "the shop floor's beaded brass threshold rail, the accent follow line set into the floor under it",
@@ -181,7 +182,8 @@
     "wm": "#3F4A3A",
     "brand": "#0C1A14",
     "swipe": "#13308C"
-   }
+   },
+   "art": "engraved brass sunburst sheet, the velvet tray and one lit sapphire ring"
   },
   {
    "type": "clip",
@@ -201,18 +203,19 @@
    "copy": [
     "The twist",
     "Making charges are the risk.",
-    "A jeweller bills for gold plus work: the making charge. It is 7–25% of gold's price, so cheaper gold shrinks it.",
+    "A jeweller bills for gold plus work: the making charge. It can be up to 25% of gold's price, so cheaper gold shrinks it.",
     "Peak",
     "Now, −30%",
     "Making charge",
     "Gold"
    ],
-   "cite": "notes.md rows F10 (making charges about 7-25%), F1 (gold -30%); stacks are an index illustration (gold 20/14 coins, charge 25% of gold)",
+   "cite": "notes.md rows F10 (making charge up to about 25% of gold value: Mint + ClearTax/BankBazaar), F1 (gold -30%); stacks are an index illustration (gold 20/14 coins, charge 25% of gold)",
    "chromeColors": {
     "wm": "#A9BBB0",
     "brand": "#EEF2EC",
     "swipe": "#5A7BFF"
-   }
+   },
+   "art": "coin stacks (gold + sapphire making-charge coins) under a jeweller's lamp on velvet drapes"
   },
   {
    "type": "clip",
@@ -245,7 +248,8 @@
     "wm": "#3F4A3A",
     "brand": "#0C1A14",
     "swipe": "#13308C"
-   }
+   },
+   "art": "engraved brass sunburst sheet over a velvet tray of three rings, Kalyan Jewellers' lit"
   },
   {
    "type": "clip",
@@ -278,7 +282,8 @@
     "wm": "#A9BBB0",
     "brand": "#EEF2EC",
     "swipe": "#5A7BFF"
-   }
+   },
+   "art": "green velvet drapes under a jeweller's hanging lamp"
   },
   {
    "type": "end",
@@ -307,10 +312,11 @@
     "src": "studio/carousels/evening-2026-11-29/build/slide-8.png",
     "frame": 0,
     "y": 0.5
-   }
+   },
+   "art": "an open velvet ring box with a lit sapphire ring on the brass bench"
   }
  ],
- "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers (NSE: KALYANKJIL) did not: up 86% in six months.\n\nThree simple reasons: cheaper gold brought buyers back (the same budget buys more); its bank loans are in grams of gold, so cheaper gold means fewer rupees to repay; and ₹73 crore of its July–September profit (up 64% to ₹427 crore) came from a one-time land sale, not from selling jewellery.\n\nThe twist: a jeweller bills for gold plus work, the making charge, about 7-25% of gold's price. Cheaper gold shrinks that charge in rupees. The December-quarter results (Jan–Feb) show what it did to margins.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
+ "caption": "Gold fell about 30% from its January peak. Kalyan Jewellers (NSE: KALYANKJIL) did not: up 86% in six months.\n\nThree simple reasons: cheaper gold brought buyers back (the same budget buys more); its bank loans are in grams of gold, so cheaper gold means fewer rupees to repay; and ₹73 crore of its July–September profit (up 64% to ₹427 crore) came from a one-time land sale, not from selling jewellery.\n\nThe twist: a jeweller bills for gold plus work, the making charge, up to about 25% of gold's price. Cheaper gold shrinks that charge in rupees. The December-quarter results (Jan–Feb) show what it did to margins.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold -6%.\n\nWhich matters more: cheaper gold or fatter making charges? Tell us in the comments. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
  "lens": "stock",
  "postDate": "2026-11-29",
  "practical": {

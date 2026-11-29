@@ -33,3 +33,5 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
    - ✗ gates or something you can see is off (crowding, an orphan word, a weak cover) → fix the JSON, re-run. At most 3 loops; if a gate still fails, report it — never weaken a gate.
    - `python3 engine/script_check.py` rules apply to the copy by eye: no slop list, clauses ≤ 10 words.
 6. **Report** (phone-readable, nothing else): the cover line, the slide list (one line each: type · the words), the audit verdict, and "RM Inbox → Studio → Carousels → Share / Save". Then `npm run save -- "carousel: $1"`, PR from the working branch and merge it into `main` yourself (standing instruction) so the Studio tab shows it.
+
+**2026-11-29 gates (E-066, engine/CAROUSEL.md):** full company names everywhere (`practical.companies`), the NSE ticker small on a stock cover, two real sources per cited fact, jargon explained where it first appears (`studio/glossary.json`), `art` declared and drawn on every slide after the cover; `jobs.py done` needs audit PASS + desk-editor PASS.

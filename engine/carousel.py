@@ -1463,6 +1463,74 @@ def audit(slug, d, spec, slides, theme, meas):
             en_bad.append(f"slide {i}: " + "; ".join(b[:3]))
     check("Plain English", not en_bad, " | ".join(en_bad) or "full sentences · every % says of what · no vague shorthand",
           "explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)")
+    # ---- 2026-11-29 rules (editor's review of evening-2026-11-29, E-066). New posts only: older posts keep their verdicts.
+    if str(spec.get("postDate") or "9999") >= "2026-11-29":
+        copy_by = []                                  # (slide no., text) for every line a reader sees, burnt-in copy and the cover included
+        for i_, s_ in enumerate(slides, 1):
+            copy_by += [(i_, str(x).replace("*", "")) for x in (s_.get("copy") or [])]
+            copy_by += [(i_, str(s_.get(k, ""))) for k in ("title", "sub", "kicker", "line", "cta") if s_.get(k)]
+            copy_by += [(i_, x["text"]) for x in SHOT_TXT.get(i_ - 1, [])]
+        cap_txt = str(spec.get("caption", ""))
+        # full company names: "Kalyan Jewellers", never "Kalyan" — on slides, the cover and the caption (SCRIPT-RULEBOOK §12)
+        cos = [c for c in ((spec.get("practical") or {}).get("companies") or []) if len(c.split()) > 1]
+        fn_bad = []
+        for c in cos:
+            first, rest = c.split()[0], " ".join(c.split()[1:])
+            pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)})(?!\s+{re.escape(rest)})", re.I)
+            for i_, t in copy_by + [("caption", cap_txt)]:
+                if pat.search(t) and not re.search(rf"\b{re.escape(c)}\b", t[pat.search(t).start():], re.I):
+                    fn_bad.append(f"slide {i_}: '{first}' alone — write '{c}' ('{t[:40]}')")
+        lens_ = str(spec.get("lens", "")).lower()
+        if lens_ == "stock" and not cos and not (spec.get("practical") or {}).get("companies"):
+            fn_bad.append("a stock post: list the companies' full listed names in practical.companies")
+        check("Full company names", not fn_bad, "; ".join(sorted(set(fn_bad))[:4]) or (", ".join(cos) or "no multi-word names") + " in full everywhere",
+              "every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)")
+        # the cover of a stock post shows the NSE ticker, small and quiet (COVER-PLAYBOOK §1)
+        if lens_ == "stock":
+            cov = SHOT_TXT.get(0, []) + [{"text": str(slides[0].get(k, "")), "px": 28} for k in ("ticker",) if slides[0].get(k)]
+            tk = [x for x in cov if re.search(r"\b(NSE|BSE):\s?[A-Z0-9&-]{2,}", x["text"])]
+            ok = tk and all(x["px"] <= 44 for x in tk)
+            check("Cover ticker", bool(ok), (f"{tk[0]['text']} at {tk[0]['px']:.0f}px" if tk else "no 'NSE: <SYMBOL>' on the cover"),
+                  "a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. 'NSE: KALYANKJIL' (editor 2026-11-29, COVER-PLAYBOOK §1)")
+        # every fact a slide cites stands on two real sources — 'via search', 'consistent with', 'logic of' are not sources
+        # (evening-2026-11-29: a land-sale gain went on screen as a duty gain on the strength of 'sahi.com (via search)')
+        notes_all = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""
+        rows_ = {m.group(1): m.group(0) for m in re.finditer(r"^\|\s*(F\d+)\s*\|.*$", notes_all, re.M)}
+        cited = sorted({f for s_ in slides for f in re.findall(r"\bF\d+\b", str(s_.get("cite", "")) + " " + json.dumps(s_.get("coverTest", {})))}, key=lambda x: int(x[1:]))
+        weak = re.compile(r"via search|consistent with|logic of|inferred|assumed|same family|not found|unverified|single source|\?\s*\|", re.I)
+        src_bad = []
+        for f in cited:
+            r = rows_.get(f)
+            if not r:
+                continue
+            cells = [c.strip() for c in r.strip().strip("|").split("|")]
+            srcs = cells[2:4] if len(cells) >= 4 else []
+            if len(srcs) < 2 or any(not c or c in ("-", "—") or weak.search(c) for c in srcs):
+                src_bad.append(f"{f}: '{' | '.join(srcs)[:70]}'")
+        check("Two real sources", not src_bad, "; ".join(src_bad[:4]) or f"{len(cited)} cited facts, each with two named sources",
+              "every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)")
+        # jargon explained the first time it appears (studio/glossary.json, SCRIPT-RULEBOOK §12)
+        gl = json.loads((ROOT / "studio/glossary.json").read_text())["terms"]
+        seen_t, jg_bad = set(), []
+        defn = re.compile(r":|\bis\b|\bare\b|\bmeans\b|\(|\s—\s|\bso\b|, which\b", re.I)
+        for i_, t in copy_by:
+            for sent in re.split(r"(?<=[.!?])\s+", t):
+                low = sent.lower()
+                for term, spec_t in gl.items():
+                    if term in seen_t or not re.search(rf"\b{re.escape(term)}s?\b", low):
+                        continue
+                    seen_t.add(term)
+                    if i_ == 1 or any(ph in low for ph in spec_t.get("plain", [])) or defn.search(sent):
+                        continue
+                    jg_bad.append(f"slide {i_}: '{term}' unexplained ('{sent[:40]}')")
+        check("Jargon explained", not jg_bad, "; ".join(jg_bad[:4]) or "every trade word explained where it first appears",
+              "a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)")
+        # every slide after the cover carries an art object, never a plain-colour ground (editor 2026-11-29: "5th and 6th slide
+        # background is too boring", "last slide is also plain colour")
+        art_bad = [f"slide {i_}" for i_, s_ in enumerate(slides, 1) if i_ > 1 and s_["type"] != "meme"
+                   and (not str(s_.get("art", "")).strip() or str(s_.get("art")).strip().lower() in ("none", "no", "-"))]
+        check("Art on every slide", not art_bad, ", ".join(art_bad) + " — no `art`" if art_bad else "every slide names its drawn world",
+              "every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29)")
     # macro made practical (editor 2026-11-28, SCRIPT-RULEBOOK §11): a macro / sector post names the listed companies it hits,
     # says the P&L / balance-sheet effect on the same slide as the cause, and shows what their stocks did — never advice
     notes_txt = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""
