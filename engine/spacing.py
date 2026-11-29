@@ -53,7 +53,7 @@ JS = r"""
       if (r.width > 2 && r.height > 2) out.push({ text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60), fs: parseFloat(cs.fontSize),
         x0: r.left - base.left, x1: r.right - base.left, y0: r.top - base.top, y1: r.bottom - base.top,
         tx0: (t.width ? t.left : r.left) - base.left, tx1: (t.width ? t.right : r.right) - base.left,
-        clipped: el.scrollWidth > el.clientWidth + 2 && ['hidden', 'clip'].includes(cs.overflowX), bleed: !!el.closest('[data-bleed]') });
+        clipped: el.scrollWidth > el.clientWidth + 2 && ['hidden', 'clip'].includes(cs.overflowX), bleed: !!el.closest('[data-bleed]'), svg: !!el.closest('svg') });
       return;
     }
     [...el.children].forEach(walk);

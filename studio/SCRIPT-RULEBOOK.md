@@ -141,3 +141,21 @@ stock price went up or down, so a theoretical macro news becomes practical news 
   Gold", never a short form ("Kalyan"). The cover carries the NSE ticker too, small and quiet (tag size, soft ink), never as the
   headline: `NSE: KALYANKJIL` (COVER-PLAYBOOK §1).
 
+## 13. The cold reader: every slide explains the story to someone who never saw the news (editor 2026-11-29, FIRM, on evening-2026-11-29-2)
+"The whole story board is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy."
+"Second slide English is weird: it assumes people know about the story; it should say when NSE was about to get listed."
+"5th slide has what context? Not able to get it from the English." "Second last slide graphics drive less context."
+- Write for a reader who has never heard of this news, and arrives at any slide. Every event a slide mentions carries its
+  **who, what and when** in the same slide ("In September, National Stock Exchange of India was about to list on the stock market.
+  Before that, its shares changed hands privately at about ₹2,000."), never "its", "the plan", "it" pointing at a story the
+  reader is assumed to know.
+- A quote never stands alone: say first, in our words, what was announced and why it matters; the quote supports it.
+- Graphics carry context, not decoration: a versus/compare slide says in words what each side is and what it means for the reader.
+- Evidence over assertion: when the story is about a number (a grey-market premium, a listing gain), show the real list — e.g. the
+  biggest recent IPOs with their grey-market premium before listing vs the actual listing price — two sources per row.
+- The desk-editor's final runs the **cold read** (reads the post as someone who never saw the news) and writes `Cold read: PASS`
+  or the slides that lost it; `jobs.py done` refuses a post from 2026-11-30 without `Cold read: PASS`.
+
+**Regulation stories (editor 2026-11-29: "Yes"):** a regulation story with no sourced company P&L effect (§11) makes itself
+practical through the reader's own money: one rupee-maths line (SHAPES §2); lens `regulation` in carousel.json.
+

@@ -337,6 +337,12 @@ def main():
             verdicts = re.findall(r"\bPASS\b|\b\d+ fix(?:es)?\b|\bfixes\b", fin)
             why = ([] if au.startswith("PASS") else ["audit.txt is not PASS (run python3 engine/carousel.py " + A[0] + ")"]) + \
                   ([] if verdicts and verdicts[-1] == "PASS" else ["desk.md has no final desk-editor PASS (run the desk-editor: final " + A[0] + ")"])
+            try:                                  # editor 2026-11-29: "the whole story board is written in manner viewer already knows the story"
+                pdate = str(json.loads((cd / "carousel.json").read_text()).get("postDate") or "")
+            except Exception:  # noqa: BLE001
+                pdate = ""
+            if pdate >= "2026-11-30" and not re.search(r"Cold read:\s*PASS", fin):
+                why.append("the desk-editor's final has no 'Cold read: PASS' (SCRIPT-RULEBOOK §13: a reader who never saw the news follows every slide)")
             if why:
                 sys.exit("not done: " + "; ".join(why) + " — or, when the loop limits are spent, `done --force --note \"why\"`")
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
