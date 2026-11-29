@@ -650,5 +650,55 @@
    "ground": "#E6DBB8",
    "accent": "#13308C"
   }
+ ],
+ "midday-2026-11-29": [
+  {
+   "slide": 1,
+   "look": "bahi-khata-highlighter",
+   "ground": "#16050A",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 2,
+   "look": "ledger-cost-vs-book-bars",
+   "ground": "#F2D6D0",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 3,
+   "look": "open-ledger-empty-price-box",
+   "ground": "#3D0A18",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 4,
+   "look": "rbi-window-rail",
+   "ground": "#F7E1DC",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 5,
+   "look": "stitched-cloth-two-way-money",
+   "ground": "#5A1424",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 6,
+   "look": "book-vs-empty-market-bar",
+   "ground": "#16050A",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 7,
+   "look": "ledger-watch-rail",
+   "ground": "#F2D6D0",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 8,
+   "look": "ledger-glow-close",
+   "ground": "#2A0812",
+   "accent": "#F2E14C"
+  }
  ]
 }
