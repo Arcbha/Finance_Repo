@@ -2,18 +2,102 @@
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
+<script src="/studio/posters/midday-2026-11-29-v2-cover/people.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#07140E}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#07140E}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.name{position:absolute;top:1006px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:20px;color:#BDB59B;white-space:nowrap;letter-spacing:0.01em}
 </style></head>
 <body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D6A8" stop-opacity="0"/><stop offset="0.6" stop-color="#E8D6A8" stop-opacity="0.03"/><stop offset="1" stop-color="#E8D6A8" stop-opacity="0.12"/></linearGradient>
+  <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07140E" stop-opacity="0.15"/><stop offset="1" stop-color="#07140E" stop-opacity="0.55"/></linearGradient>
+  <linearGradient id="feltTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2A1E"/><stop offset="1" stop-color="#1C4A34"/></linearGradient>
+  <linearGradient id="tagG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E3BF"/><stop offset="0.7" stop-color="#F0E3BF"/><stop offset="1" stop-color="#E8D6A8"/></linearGradient>
+  <radialGradient id="lampPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8D6A8" stop-opacity="0.16"/><stop offset="1" stop-color="#E8D6A8" stop-opacity="0"/></radialGradient>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0.10 0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="figShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="10"/><feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="flatShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="4" dy="6"/><feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="inkRough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+  </filter>
+</defs>
+
+<!-- the boardroom wall inside Bombay House: dark panelling, a dado rail, a low lamp pool over the table -->
+<rect x="0" y="0" width="1080" height="940" fill="url(#wall)"/>
+<g id="panels" stroke="#E8D6A8" stroke-width="1.2" opacity="0.07"></g>
+<rect x="-10" y="640" width="1100" height="5" fill="#E8D6A8" opacity="0.10"/>
+<ellipse cx="540" cy="900" rx="560" ry="220" fill="url(#lampPool)"/>
+
+<!-- the three board members, seated face to face down the baize -->
+<g id="people" filter="url(#figShadow)">
+  <g id="pVenu" transform="translate(560 770) scale(0.9)"></g>
+  <g id="pNoel" transform="translate(178 738) scale(1.06)"></g>
+  <g id="pChandra" transform="translate(902 750) scale(0.98)"></g>
+</g>
+
+<!-- the table: felt top seen a little from above, rail, apron -->
+<rect x="-10" y="920" width="1100" height="64" fill="url(#feltTop)"/>
+<rect x="-10" y="920" width="1100" height="2.5" fill="#E8D6A8" opacity="0.2"/>
+<rect x="-10" y="984" width="1100" height="10" fill="#07140E"/>
+<rect x="-10" y="994" width="1100" height="2" fill="#E8D6A8" opacity="0.18"/>
+<rect x="-10" y="996" width="1100" height="360" fill="#0F2A1E"/>
+<rect x="-10" y="996" width="1100" height="360" fill="url(#apron)"/>
+
+<!-- the cover's price tag, now lying on the table, its string trailing over the edge; the High Court's stamp across it -->
+<g id="tagFlat" filter="url(#flatShadow)">
+  <path d="M640,958 C700,968 742,990 760,1040 C770,1066 764,1090 776,1112" fill="none" stroke="#E8D6A8" stroke-width="2.4" opacity="0.8"/>
+  <g transform="translate(560 952) scale(1 0.42) rotate(-80)">
+    <path d="M-60,-161 L60,-161 L126,-103 L126,147 C126,155 120,161 112,161 L-112,161 C-120,161 -126,155 -126,147 L-126,-103 Z" fill="url(#tagG)"/>
+    <path d="M-60,-161 L60,-161 L126,-103 L126,147 C126,155 120,161 112,161 L-112,161 C-120,161 -126,155 -126,147 L-126,-103 Z" fill="#000" filter="url(#paper)"/>
+    <circle cx="0" cy="-127" r="15" fill="#BDB59B"/><circle cx="0" cy="-127" r="9" fill="#0F2A1E"/>
+  </g>
+  <text x="556" y="972" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="700" font-size="58" fill="#C8245C" transform="translate(0 0)" data-t="object">₹ ?</text>
+  <g transform="translate(588 944) rotate(-7)" filter="url(#inkRough)" data-cite="F2: ETV Bharat (verbatim) + input article">
+    <rect x="-82" y="-24" width="164" height="44" rx="4" fill="none" stroke="#8FD3BE" stroke-width="3" opacity="0.92"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.2" fill="#8FD3BE" opacity="0.95" data-t="object">HIGH COURT · 27 NOV</text>
+    <text x="0" y="12" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.6" fill="#8FD3BE" opacity="0.95" data-t="object">SUBJECT TO FINAL ORDERS</text>
+  </g>
+</g>
+<g id="hands"></g>
+</svg>
+<img class="layer" src="build/grain.png" alt="">
+<div class="name" id="nN" data-t="object">Noel Tata</div>
+<div class="name" id="nV" data-t="object">Venu Srinivasan</div>
+<div class="name" id="nC" data-t="object">N. Chandrasekaran</div>
 </div>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+const P = window.RM_PEOPLE, C = P.C;
+document.getElementById('pNoel').innerHTML = P.bust({w: 150, skin: C.hi, skinS: C.lt, square: C.verd}) + `<g transform="rotate(3)">${P.noel({gaze: [1, 0.15], mouth: 'closed'})}</g>`;
+document.getElementById('pChandra').innerHTML = P.bust({w: 158, skin: C.lt, skinS: C.mid, tie: C.pink, tieKnot: C.pinkD}) + `<g transform="rotate(-3)">${P.chandra({gaze: [-1, 0.15], mouth: 'closed'})}</g>`;
+document.getElementById('pVenu').innerHTML = P.bust({w: 150, skin: C.mid, skinS: C.sh, tie: C.stone, tieStripe: C.greyS}) + `<g transform="translate(0 6) rotate(0)">${P.venu({gaze: [0.15, 1]})}</g>`;
+(() => {
+  const h = document.getElementById('hands');
+  const put = (x, y, s, skin, skinS, flip) => h.insertAdjacentHTML('beforeend', `<g transform="translate(${x} ${y}) scale(${s})">${P.hand(skin, skinS, flip)}</g>`);
+  put(112, 952, 0.95, C.hi, C.lt, true); put(262, 948, 0.95, C.hi, C.lt, false);      // Noel: hands flat, leaning in
+  put(452, 950, 0.82, C.mid, C.sh, true); put(680, 952, 0.82, C.mid, C.sh, false);    // Venu: either side of the tag
+  put(838, 950, 0.9, C.lt, C.mid, true); put(972, 950, 0.9, C.lt, C.mid, false);      // Chandrasekaran
+  const NS = 'http://www.w3.org/2000/svg', pan = document.getElementById('panels');
+  for (let x = 60; x < 1080; x += 192) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', 660); r.setAttribute('width', 150); r.setAttribute('height', 250); r.setAttribute('rx', 4); r.setAttribute('fill', 'none'); pan.appendChild(r); }
+})();
+window.posterReady = async () => {
+  await PK.fonts();
+  const place = (id, cx) => { const e = document.getElementById(id); e.style.left = (cx - e.offsetWidth / 2) + 'px'; };
+  place('nN', 182); place('nV', 560); place('nC', 900);
+};
 </script>
 </body></html>

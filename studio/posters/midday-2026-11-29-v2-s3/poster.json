@@ -1,6 +1,6 @@
 {
- "title": "",
- "story": "",
+ "title": "The board meets: Tata Sons' board at the baize, 30 Nov",
+ "story": "midday-2026-11-29-v2",
  "mode": "learn",
  "for": "post",
  "size": [
@@ -8,18 +8,52 @@
   1350
  ],
  "scale": 2,
- "references": [],
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/midday-2026-11-29-v2-cover/poster.jpg"
+ ],
  "concepts": [],
  "moves": [],
  "newMove": "",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "",
-  "body": "Inter"
+  "display": "Sentient 700 ('₹ ?' on the tag)",
+  "body": "Satoshi 700 (stamp, name labels)"
  },
- "layers": [],
+ "layers": [
+  {
+   "recipe": "baize_night",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "grain_tile_alpha": 0.16,
+   "seed": 2911303,
+   "top": "#07140E",
+   "bottom": "#0F2A1E",
+   "pool": "#1C4A34",
+   "pool_at": [
+    540,
+    860,
+    560
+   ],
+   "pool_alpha": 0.45,
+   "felt_y": 920,
+   "felt": "#1C4A34",
+   "felt_dark": "#0F2A1E",
+   "fibre_alpha": 0.07,
+   "vignette": 0.3,
+   "grain_alpha": 0.06,
+   "pal": {
+    "ground": "#0F2A1E"
+   }
+  }
+ ],
  "html": "poster.html",
  "facts": [],
  "credits": [],
- "caption": ""
+ "caption": "",
+ "carousel": "midday-2026-11-29-v2",
+ "slide": 3,
+ "slot": "signature-follow",
+ "look": "boardroom-side-on-tag-on-the-table-court-stamp",
+ "creditIn": "caption"
 }

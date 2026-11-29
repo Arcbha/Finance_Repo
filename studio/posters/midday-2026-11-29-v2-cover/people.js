@@ -55,13 +55,17 @@
     <path d="M-60,-27 L-44,-27" stroke="${C.white}" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
     <!-- nose -->
     <path d="M2,0 C4,16 10,28 14,34 C10,42 -2,44 -10,40 C-16,42 -24,38 -22,30" fill="none" stroke="${C.sh}" stroke-width="3.4" stroke-linecap="round"/>
-    <!-- the broad smile -->
+${o.mouth === 'closed' ? `    <path d="M-40,58 C-20,74 20,74 40,58" fill="none" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-46,54 C-48,58 -46,62 -42,64 M46,54 C48,58 46,62 42,64" fill="none" stroke="${C.mid}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-20,84 C-8,88 8,88 20,84" fill="none" stroke="${C.mid}" stroke-width="2.6" stroke-linecap="round"/>
+` : `    <!-- the broad smile -->
     <path d="M-50,52 C-28,58 28,58 50,52 C40,76 18,86 0,86 C-18,86 -40,76 -50,52 Z" fill="${C.line}"/>
     <path d="M-46,54 C-24,60 24,60 46,54 L42,66 C20,71 -20,71 -42,66 Z" fill="${C.white}"/>
     <path d="M-26,78 C-12,86 12,86 26,78 C16,84 -16,84 -26,78 Z" fill="${C.mid}"/>
     <path d="M-58,44 C-62,58 -58,70 -50,78" fill="none" stroke="${C.mid}" stroke-width="3.4" stroke-linecap="round"/>
     <path d="M58,44 C62,58 58,70 50,78" fill="none" stroke="${C.mid}" stroke-width="3.4" stroke-linecap="round"/>
     <path d="M-52,52 C-54,50 -54,48 -51,46 M52,52 C54,50 54,48 51,46" stroke="${C.sh}" stroke-width="3" stroke-linecap="round"/>
+`}
   </g>`;
   }
 
@@ -88,10 +92,13 @@
     <path d="M-8,-20 Q0,-24 8,-20 M-58,-22 L-74,-16 M58,-22 L74,-16" fill="none" stroke="${C.greyS}" stroke-width="2.2"/>
     <!-- the long straight nose -->
     <path d="M4,-14 C6,8 12,26 14,36 C8,44 -4,44 -10,40" fill="none" stroke="${C.mid}" stroke-width="3.4" stroke-linecap="round"/>
-    <!-- grin -->
+${o.mouth === 'closed' ? `    <path d="M-30,62 C-14,70 14,70 30,62" fill="none" stroke="${C.line}" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M-40,48 C-44,58 -42,66 -36,72 M40,48 C44,58 42,66 36,72" fill="none" stroke="${C.lt}" stroke-width="3" stroke-linecap="round"/>
+` : `    <!-- grin -->
     <path d="M-36,56 C-18,62 18,62 36,56 C30,78 14,86 0,86 C-14,86 -30,78 -36,56 Z" fill="${C.line}"/>
     <path d="M-33,58 C-16,63 16,63 33,58 L30,68 C14,72 -14,72 -30,68 Z" fill="${C.white}"/>
     <path d="M-46,46 C-50,58 -46,68 -40,74 M46,46 C50,58 46,68 40,74" fill="none" stroke="${C.lt}" stroke-width="3" stroke-linecap="round"/>
+`}
   </g>`;
   }
 
@@ -149,5 +156,28 @@
     return `<g class="bust">${s}</g>`;
   }
 
-  window.RM_PEOPLE = { C, chandra, noel, venu, bust };
+  // a hand resting flat on the table (seen from the front, fingers toward the viewer), x mirrored with flip
+  function hand(skin, skinS, flip) {
+    return `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-40,-6 C-20,-16 22,-16 40,-8 C50,-2 50,10 40,14 C16,20 -18,20 -40,14 C-50,10 -50,-2 -40,-6 Z" fill="${skin}"/>
+      <path d="M-22,4 L-22,16 M-6,4 L-6,18 M10,4 L10,18 M26,2 L26,14" stroke="${skinS}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M40,-8 C52,-12 60,-6 56,2 C52,6 44,4 40,2" fill="${skin}"/></g>`;
+  }
+  // Noel Tata seen from behind (over-the-shoulder on slide 3): silver hair swept back to the nape, the glasses' arms over the ears
+  function noelBack(o) {
+    const w = o.w || 170;
+    return `<g class="noel-back">
+    <path d="M-${w},420 C-${w},260 -${w - 30},200 -60,176 L60,176 C${w - 30},200 ${w},260 ${w},420 Z" fill="${C.suit}"/>
+    <path d="M-${w - 20},250 C-${w - 40},210 -110,190 -60,178 C-90,200 -110,240 -116,300 Z" fill="${C.suitL}" opacity="0.7"/>
+    <path d="M-10,180 L-14,420" stroke="${C.line}" stroke-width="2.4" opacity="0.5"/>
+    <path d="M-52,150 C-30,166 30,166 52,150 L60,184 C30,196 -30,196 -60,184 Z" fill="${C.shirt}"/>
+    <path d="M-40,96 L40,96 L46,160 L-46,160 Z" fill="${C.lt}"/>
+    <path d="M-40,120 C-20,130 20,130 40,120" fill="none" stroke="${C.mid}" stroke-width="2.4" opacity="0.7"/>
+    <ellipse cx="-80" cy="10" rx="13" ry="24" fill="${C.lt}"/><ellipse cx="80" cy="10" rx="13" ry="24" fill="${C.hi}"/>
+    <path d="M-80,-4 C-78,-12 -70,-16 -60,-16 M80,-4 C78,-12 70,-16 60,-16" fill="none" stroke="${C.greyS}" stroke-width="2.6"/>
+    <path d="M-78,-20 C-88,-90 -50,-136 2,-138 C56,-138 90,-92 78,-20 C80,40 60,96 30,112 C10,118 -10,118 -30,112 C-60,96 -80,40 -78,-20 Z" fill="${C.grey}"/>
+    <path d="M-60,-90 C-40,-40 -34,20 -26,100 M-30,-120 C-18,-60 -12,20 -8,108 M4,-130 C8,-60 10,20 10,110 M36,-118 C30,-60 26,20 24,104 M64,-86 C50,-30 46,30 44,94" fill="none" stroke="${C.greyS}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-20,-128 C10,-136 44,-126 62,-104" fill="none" stroke="${C.white}" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  </g>`;
+  }
+  window.RM_PEOPLE = { C, chandra, noel, venu, bust, hand, noelBack };
 })();

@@ -29,11 +29,11 @@
  "status": "open",
  "stage": "slides",
  "next": "wait poster-artist cover+s3, composite s3, make_json, carousel.py audit, spacer, desk-editor",
- "updated": "2026-11-29T13:32:48Z",
+ "updated": "2026-11-29T15:06:53Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
  "agent": "builder",
  "progress": "6/8",
- "heartbeat": "2026-11-29T13:21:24Z",
+ "heartbeat": "2026-11-29T15:06:53Z",
  "session_url": "https://claude.ai/code/session_016sHFEHANPGAM2YTM9Vdxib"
 }

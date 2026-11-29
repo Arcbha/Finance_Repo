@@ -1,0 +1,129 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹ ?",
+   "px": 58,
+   "l": 518.9921875,
+   "r": 593.0078125,
+   "t": 916,
+   "b": 991,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Sentient"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "HIGH COURT · 27 NOV",
+   "px": 12.5,
+   "l": 507.3409118652344,
+   "r": 666.2216796875,
+   "t": 916.4998168945312,
+   "b": 951.6492309570312,
+   "cite": "F2: ETV Bharat (verbatim) + input article",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "SUBJECT TO FINAL ORDERS",
+   "px": 12.5,
+   "l": 497.44012451171875,
+   "r": 680.2660522460938,
+   "t": 931.903076171875,
+   "b": 969.9925537109375,
+   "cite": "F2: ETV Bharat (verbatim) + input article",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Noel Tata",
+   "px": 20,
+   "l": 137.5,
+   "r": 226.578125,
+   "t": 1006,
+   "b": 1033,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Venu Srinivasan",
+   "px": 20,
+   "l": 485,
+   "r": 634.890625,
+   "t": 1006,
+   "b": 1033,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "N. Chandrasekaran",
+   "px": 20,
+   "l": 809,
+   "r": 991.171875,
+   "t": 1006,
+   "b": 1033,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}
