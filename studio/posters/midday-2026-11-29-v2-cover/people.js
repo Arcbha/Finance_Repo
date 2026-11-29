@@ -6,7 +6,7 @@
   const C = {
     sh: '#6E4030', mid: '#B5774F', lt: '#DCA27C', hi: '#F1CBA6',
     grey: '#D9D4C6', greyS: '#8E8C80', suit: '#16231C', suitL: '#2B3B31', shirt: '#F3EBDA', line: '#0E2118',
-    pink: '#FF3D7F', pinkD: '#C8245C', verd: '#8FD3BE', stone: '#E8D6A8', stoneL: '#F0E3BF',
+    pink: '#FF66C4', pinkD: '#C93A92', verd: '#8FD3BE', stone: '#E8D6A8', stoneL: '#F0E3BF',
     hairD: '#3a3a3a', hairM: '#5c5c5c', hairL: '#9a9a9a', white: '#F3EBDA',
   };
   const f = (n) => (+n).toFixed(1);

@@ -43,7 +43,7 @@ slides = [
          cite="notes.md rows 8 (12.1%, seven listed Tata companies), 9 (₹449.13 Cr cost, ₹30,705 Cr book, Mar 2025); Derived: 30,705 / 449.13 ≈ 68"),
     clip(3, look="boardroom-baize-vote", slot="signature-follow", component="BODY 1", source="poster-artist: studio/posters/midday-2026-11-29-v2-s3",
          art="the Tata Sons boardroom on 30 Nov: the three men from the cover around the green baize table, drawn in code",
-         textOn="open-space", follow="updates-why", followStyle="ink", followCarrier="a plain verdigris line at the foot of the boardroom",
+         textOn="open-space", follow="updates-why", followStyle="ink", followCarrier="an orchid-pink line at the foot of the boardroom, its tail in verdigris",
          copy=["What happened", "The board meets.", "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
                "The High Court refused to stop it on 27 Nov.", "Listing means its shares trade on the stock exchange.", "Follow Rupee Mechanics", "for the day's biggest market story, in plain English."],
          coverEcho={"element": "the three caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan)", "cover": "outside Bombay House under the blank price tag",
