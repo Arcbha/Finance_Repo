@@ -1,0 +1,20 @@
+{
+ "id": "evening-2026-11-29-2-v2",
+ "started": "2026-11-29T05:09:22Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-29T05:09:22Z",
+   "note": "/deepdive v2 of evening-2026-11-29-2 (editor verdict)"
+  }
+ ],
+ "command": "/deepdive v2 of evening-2026-11-29-2 (editor verdict)",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "story v2: IPO list + cold-read rewrite",
+ "updated": "2026-11-29T05:09:23Z",
+ "branch": "ccr-bad316cd-cn4adn",
+ "where": "chat",
+ "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
+}
