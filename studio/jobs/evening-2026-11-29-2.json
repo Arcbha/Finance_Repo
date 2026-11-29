@@ -22,14 +22,18 @@
   {
    "stage": "render",
    "at": "2026-11-29T04:45:00Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-29T04:45:42Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
+ "stage": "desk",
  "next": "desk-editor final → fixes → done",
- "updated": "2026-11-29T04:45:01Z",
+ "updated": "2026-11-29T04:45:43Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
  "agent": "desk-editor",
