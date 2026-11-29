@@ -10,18 +10,22 @@
   {
    "stage": "assets",
    "at": "2026-11-29T13:18:55Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-29T13:22:00Z"
   }
  ],
  "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "assets",
- "next": "colorist choose from the palette library",
- "updated": "2026-11-29T13:21:24Z",
+ "stage": "colour",
+ "next": "poster-artist cover + s3 (caricatures, Bombay House); builder slides 2,4-8 with photos",
+ "updated": "2026-11-29T13:22:01Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
- "agent": "storyteller",
+ "agent": "colorist",
  "progress": "",
- "session_url": "https://claude.ai/code/session_016sHFEHANPGAM2YTM9Vdxib",
- "heartbeat": "2026-11-29T13:21:24Z"
+ "heartbeat": "2026-11-29T13:21:24Z",
+ "session_url": "https://claude.ai/code/session_016sHFEHANPGAM2YTM9Vdxib"
 }
