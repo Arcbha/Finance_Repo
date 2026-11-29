@@ -39,13 +39,18 @@
   {
    "stage": "done",
    "at": "2026-11-28T20:39:54Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-11-29T03:00:01Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive evening 2026-11-29",
  "pipeline": "carousel",
- "status": "done",
+ "status": "open",
  "stage": "done",
- "updated": "2026-11-28T20:39:54Z",
+ "updated": "2026-11-29T03:00:01Z",
  "branch": "main",
  "where": "github",
  "agent": "spacer",
