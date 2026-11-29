@@ -1,0 +1,73 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "flat-to-mixed week (TCS +8.3 %, Tata Steel -7.9 %, no move tied to the news): no gain/loss colour leads; the drama is a price that does not exist yet",
+  "news": "governance / regulation / possible listing: board vote tomorrow, High Court behind it, RBI's listing rule; sober and tense, with a hidden-value reveal (Rs 449 Cr cost vs Rs 30,705 Cr book)",
+  "brand": "Tata blue deliberately countered and kept only inside logo plates: the story is the holding company's books, not the brand",
+  "sector": "a century-old holding company: account books, the red cloth-bound bahi-khata ledger, ruled pages, a highlighter on the line the books barely show",
+  "moment": "Sunday midday, market shut, the night before a board meeting: read the books before Monday",
+  "hook_word": "PRICE (for the first time): a highlighter stroke across a sealed red ledger, the number made visible"
+ },
+ "seeds": {
+  "used": [],
+  "how": "none: Coolors timed out on all 5 tag pages and colormind returned 403 (fetch empty; tags maroon, vintage, dark, earth); built from COLOR.md alone"
+ },
+ "theme": "bahi-khata-highlighter",
+ "carousel": "studio/carousels/midday-2026-11-29/color.json (same palette; this is slide 1)",
+ "accent": "#F2E14C",
+ "counter": "#9CC8D6",
+ "ground": [
+  "#16050A",
+  "#3D0A18",
+  "#5A1424"
+ ],
+ "type": "#F6EEE4",
+ "type_soft": "#CDB6B0",
+ "glow": [
+  "#6E5C00",
+  "#C9B530",
+  "#F2E14C",
+  "#FBF3A8",
+  "#FFFBE0"
+ ],
+ "title": "#F6EEE4",
+ "kicker": "#F2E14C",
+ "date_label": "#CDB6B0",
+ "plate": "rgba(22,5,10,0.62)",
+ "rules": "one highlighter stroke (core #FFFBE0, body #F2E14C, rim #C9B530) across the one hero word/number, 3-6 % of the frame; cloth-red #5A1424 only as a soft pool at one edge; nothing else saturated; title ivory, one hero; counter ice-slate only as a thin line or the court mark; Tata blue stays inside the logo plate",
+ "grade_vf": "eq=contrast=1.07:saturation=1.07:gamma=0.99,colorbalance=rs=0.03:bs=0.01:rh=-0.01:bh=0.01,vignette=PI/6,noise=alls=5:allf=t",
+ "approved": [
+  "#16050A",
+  "#1D6A47",
+  "#235E70",
+  "#2A0812",
+  "#2A0B11",
+  "#3D0A18",
+  "#5A1424",
+  "#5E3A3F",
+  "#6E5C00",
+  "#8EE3B4",
+  "#9CC8D6",
+  "#B0172F",
+  "#C9B530",
+  "#CDB6B0",
+  "#E3CFC9",
+  "#E8C7C0",
+  "#F2D6D0",
+  "#F2E14C",
+  "#F6EEE4",
+  "#F7E1DC",
+  "#FBF3A8",
+  "#FF8FA3",
+  "#FFFBE0",
+  "rgba(22,5,10,0.62)",
+  "rgba(246,238,228,0.18)",
+  "rgba(246,238,228,0.10)",
+  "rgba(61,10,24,0.14)",
+  "rgba(242,225,76,0.85)",
+  "rgba(242,225,76,0.30)",
+  "rgba(156,200,214,0.45)",
+  "rgba(247,225,220,0.82)"
+ ],
+ "why": "Tata Sons is a private book about to get a public price; the Indian red ledger + highlighter makes that literal and stays neutral on gain/loss. Novelty: lemon #F2E14C is dE >= 21 from every accent of the last 14 posts (nearest citron #D4F03C 21.2, champagne #E0C068 27.7); blush-rose paper and cloth-red mid are new ground families (recent: oat/cream/mint papers, aubergine/forest/navy/graphite darks); counter ice-slate sits dE 13 from postmarket's #A8BEDF counter but has a different job."
+}
