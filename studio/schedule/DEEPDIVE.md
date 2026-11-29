@@ -61,6 +61,8 @@ bookmark that fits the subject (`schedule.py art auto <date> --slot <edition>` �
 
 ## 5. The deep-dive carousel (8 slides, no summary slide)
 
+**Shapes (editor 2026-11-29, studio/SHAPES.md):** the table below is the default job order; a deep dive now picks a story shape first (case-file · your-money · panorama · versus · zoom) and its slides follow that spine inside these slots (slide 3 follow, CTA on 7, solo follow on 8 stay).
+
 A macro or sector deep dive is made practical (SCRIPT-RULEBOOK §11, editor 2026-11-28): named companies, the P&L / balance-sheet
 effect in the same slide as the cause, and what their stocks did — named companies first; only if the news can't be tied to
 named companies, the closest practical capital-market or sector impact (sector index, yields, rupee, FD/loan rates).

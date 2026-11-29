@@ -93,3 +93,5 @@ Two variants, named by the caller:
 **Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.
 
 **Image marks** (editor 2026-11-27, E-056): before using any image, zoom in and remove any artist signature, watermark, stock/licence name or credit stamp burnt into it (inpaint a `-clean` copy, keep the original); check the render again.
+
+**Images never stop the work (editor 2026-11-29):** download real photos (people, places, products) from any website at once — official sites, news photos, Wikipedia/Commons, image search; if a site refuses (429/403/blocked), try the next source immediately. Never leave a photo undownloaded or ask whether to fetch it. Log the source URL in notes.md; remove watermarks/signatures (AGENTS.md).

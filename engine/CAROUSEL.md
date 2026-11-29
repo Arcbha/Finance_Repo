@@ -177,6 +177,12 @@ Every slide — cover, stills, video slides, poster-artist stills, editor art, p
 - **Done means done** — `jobs.py done <slug>` refuses a carousel until audit.txt is PASS and desk.md's last `## Final` verdict is
   PASS (`--force --note "why"` only when the loop limits are spent).
 
+## Story shapes — deep dives (editor 2026-11-29, studio/SHAPES.md) — posts dated from 2026-11-30
+carousel.json adds: `shape`, `shapeWhy`, `insight` {line, slide ≤ 3}, `dinnerNumber` {text, slide, cite}, `rupeeMaths` {text, slide},
+`screenshot` {slide, why}, `ctaKind`; every slide after the cover `artFact`; body slides `kind`, `heading`, `openLine` (the next slide
+`pays`), data slides `chartArea`; one slide `photo`. Slide 1 loops (`engine/poster.py loop`, SHAPES §5). Gates: Shape · Slide kinds ·
+No scaffold labels · Open lines · Insight + money · Art carries facts · Body ≤ 25 words · Headline + CTA rest · Screenshot + loop.
+
 ## Audit (audit.txt)
 Slide count 3–10 (≥ 5 from 2026-11-27) · slide size 1080×1350 (4:5) · opens on a cover · closes on the solo follow slide · follow on slide 3 · follow visible (OCR) · palette rotation · font rotation · cover test (studio/COVER-PLAYBOOK.md) · cover drives the story (§8: news · shows · literal/metaphor/mix · why; inspiration logged) · carousel framework (receipt second-last, solo follow last) · cover headline ≤ 9 words · words per slide (bespoke stills counted from copy[]) · whitespace (≤ 10 body lines, ≤ 60 % of the height text) · audit read every slide · claims as sourced (no unsourced cause on a price move, forecasts attributed) · practical (macro → named companies) · one hero
 per slide · text fits its box · safe area (72 px sides) · text contrast (WCAG AA, large ≥ 3:1) · every figure cited ·

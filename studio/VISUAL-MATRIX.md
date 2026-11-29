@@ -5,6 +5,8 @@ matrix decides *what each slide is*: which kind of visual, who makes it, and how
 Every carousel (and every reel's sections) is planned against it **before anything is built**, and `engine/carousel.py`
 gates it (audit "Slot mix"). Type and colour stay constant (engine/CAROUSEL.md → Type system); slots rotate.
 
+**Story shapes (editor 2026-11-29): `studio/SHAPES.md`.** A deep dive first picks its shape (case-file · your-money · panorama · versus · zoom) and gives every body slide a `kind` (number, chart, sentence, quote, photo, data-art …); the slots below still apply on top. Art carries a fact; the cover loops.
+
 ## 1. The slots
 | Slot | What it is | Who makes it | Per post | Rotation memory |
 |---|---|---|---|---|

@@ -11,6 +11,7 @@ numpy layers), never an AI-generated likeness — and you may draw faces yoursel
 evidence for `studio/POSTERS.md`.
 
 ## Briefs you get
+- **Deep-dive covers loop (studio/SHAPES.md §5, editor 2026-11-29):** write `window.coverLoop(t)` in poster.html (t 0→1; t = 0 is the finished poster, the motion returns to it: a drift, a breathing light, the character's one gesture; never moving text), then `python3 engine/poster.py loop <slug>-cover`. Every slide art you make carries one fact of its slide (`artFact`), never a corner prop; data art fills ≥ half the slide.
 - Phase A (`poster <slug>` / `cover <carousel>`): steps 1–3b, ends with the concept + colour brief. Phase B (`build <slug>`): steps 4–8 with color.json.
 - `poster <slug>`: a standalone poster post. Input: `news/inbox/<slug>/meta.json` (with `"kind": "poster"`, see below) or the brief text.
 - `poster <slug> replicate`: replicate mode (AGENTS.md → Exception): the editor's reference image is in `news/inbox/<slug>/` or the chat.
@@ -96,3 +97,5 @@ and the file path `studio/posters/<slug>/poster.jpg`.
 **Bad visual vocabulary** (editor 2026-11-27): read `studio/BAD-VISUAL-VOCABULARY.md` before designing; never use an entry, not even modified. Only the editor adds entries (explicit "bad taste" verdicts), never an ordinary rejection.
 
 **Image marks** (editor 2026-11-27, E-056): before using any image, zoom in and remove any artist signature, watermark, stock/licence name or credit stamp burnt into it (inpaint a `-clean` copy, keep the original); check the render again.
+
+**Images never stop the work (editor 2026-11-29):** download real photos (people, places, products) from any website at once — official sites, news photos, Wikipedia/Commons, image search; if a site refuses (429/403/blocked), try the next source immediately. Never leave a photo undownloaded or ask whether to fetch it. Log the source URL in notes.md; remove watermarks/signatures (AGENTS.md).

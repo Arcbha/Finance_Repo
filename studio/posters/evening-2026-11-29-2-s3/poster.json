@@ -1,0 +1,127 @@
+{
+ "title": "Slide 3: the cover's taped price tag, now filed as an exhibit clipped to SEBI's 23 Nov advisory",
+ "story": "evening-2026-11-29-2",
+ "mode": "learn",
+ "for": "post",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/evening-2026-11-29-2-cover/poster.jpg",
+  "ig-DfbUZW6Cw1U"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "The tag filed as an exhibit: clipped to the advisory page, its name now readable (GMP), SEBI's three words highlighted",
+   "chosen": true,
+   "lead": "backroom-smoke",
+   "ground": "the same back room seen from above: the desk top, one step lighter",
+   "display": "Zodiak 800 (the post's face)",
+   "focal": "the orange tag, still taped, clipped to a typeset advisory page",
+   "newMove": "cover-tag-filed-as-exhibit",
+   "why": "the cover hid the tag's name and number; slide 3 names it (GMP) and shows who taped it: SEBI's 23 Nov advisory, with its own three words highlighted"
+  },
+  {
+   "id": "B",
+   "name": "A hand peels the tape off and the number is chalk-wiped",
+   "chosen": false,
+   "lead": "backroom-smoke",
+   "ground": "back room",
+   "display": "Zodiak",
+   "focal": "a hand at the tape",
+   "newMove": "peeling-tape-reveal",
+   "why": "reveals the number: the advisory is about not publishing it, so the reveal says the opposite"
+  },
+  {
+   "id": "C",
+   "name": "The tag swinging in front of a pinned notice on the wall",
+   "chosen": false,
+   "lead": "backroom-smoke",
+   "ground": "back room wall",
+   "display": "Zodiak",
+   "focal": "tag + notice",
+   "newMove": "notice-pinned-behind-tag",
+   "why": "the same pose as the cover (hanging): §9 wants a new pose"
+  }
+ ],
+ "moves": [
+  "cover-tag-filed-as-exhibit",
+  "cover-character-returns-as-actor",
+  "typeset-advisory-page",
+  "highlighter-on-sebi-words",
+  "binder-clip-holds-the-exhibit",
+  "cover-tape-kept-on-the-exhibit",
+  "open-upper-left-text-field",
+  "case-file-custody-line-carries-the-follow"
+ ],
+ "newMove": "cover-tag-filed-as-exhibit",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Zodiak 800 (heading, the advisory page)",
+  "body": "Satoshi 500/700 (body, open line, follow footer)"
+ },
+ "layers": [
+  {
+   "recipe": "backroom-smoke",
+   "out": "ground.png",
+   "smoke_out": "smoke.png",
+   "grain_out": "grain.png",
+   "seed": 291130,
+   "floor_y": 1500,
+   "vp": [
+    540,
+    400
+   ],
+   "pad": 40,
+   "smoke_alpha": 0.22,
+   "grain_alpha": 40,
+   "pal": {
+    "wall_top": "#18202A",
+    "wall_bot": "#222B36",
+    "wash": "#2A3440",
+    "floor_near": "#222B36",
+    "floor_far": "#18202A",
+    "seam": "#10151B",
+    "smoke": "#3B444C",
+    "ground": "#18202A"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "SEBI advisory PR No. 75/2026, 23 Nov 2026: GMP figures are \"unofficial, unverified, and unregulated\"; publication \"may be discontinued across the securities market\"",
+   "cite": "F3 in studio/carousels/evening-2026-11-29-2/notes.md: SEBI primary PDF + Corplawupdates / Marketcalls"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "carousel": "evening-2026-11-29-2",
+ "slide": 3,
+ "slot": "signature-follow",
+ "kind": "document",
+ "chosen": "A",
+ "creditIn": "caption",
+ "art": "the cover's orange price tag, still taped over its number, now lying flat as an exhibit: a black binder clip pins it to a typeset page of SEBI's 23 Nov advisory (PR No. 75/2026) on the back-room desk; the tag's label now reads GMP; SEBI's own words 'unofficial, unverified, and unregulated' are highlighted on the page",
+ "artFact": "SEBI's 23 Nov advisory (PR No. 75/2026) calls GMP figures 'unofficial, unverified, and unregulated' and says their publication may be discontinued: the taped GMP tag is clipped to that page, the words highlighted",
+ "look": "exhibit-clipped-to-advisory",
+ "textOn": "open-space",
+ "follow": "trust-two-sources",
+ "followCarrier": "the case file's chain-of-custody line: a hairline with evidence tick marks and 'Exhibit B' at its end, the follow line typed on it in the follow accent",
+ "coverEcho": {
+  "element": "the orange price tag with grey tape over its number",
+  "cover": "hanging from a nail in the back room, swinging, its label 'Pre-IPO price', the number taped over",
+  "s3": "taken down and filed: lying flat, clipped by a binder clip to SEBI's advisory page; its label now reads GMP, the tape still on",
+  "context": "slide 3 names what the cover hid (GMP) and who taped it (SEBI's 23 Nov advisory: 'unofficial, unverified, and unregulated')"
+ },
+ "copy": [
+  "SEBI asks market firms to drop one number.",
+  "GMP, grey market premium, is the extra over the IPO price before listing. SEBI, 23 Nov: “unofficial, unverified, and unregulated.”",
+  "So how does it trade?",
+  "Follow Rupee Mechanics",
+  "for market news you can check."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "evening-2026-11-29-2",
+ "started": "2026-11-29T04:15:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-29T04:15:21Z",
+   "note": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)"
+  },
+  {
+   "stage": "story",
+   "at": "2026-11-29T04:21:50Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-29T04:22:24Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T04:33:37Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-11-29T04:45:00Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-29T04:45:42Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-29T04:55:19Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T04:55:31Z",
+   "note": "shape pilot 1 (case-file): audit PASS, desk PASS loop 2"
+  }
+ ],
+ "command": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T04:55:32Z",
+ "branch": "ccr-bad316cd-cn4adn",
+ "where": "chat",
+ "agent": "desk-editor",
+ "progress": "final",
+ "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
+}

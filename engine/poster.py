@@ -180,6 +180,59 @@ async def shoot(d, spec, out_png):
     return m
 
 
+async def shoot_loop(d, spec, frames_dir, seconds, fps):
+    """the cover loop (editor 2026-11-29, studio/SHAPES.md §5): poster.html exposes window.coverLoop(t), t in [0, 1); t = 0 is the
+    finished poster and the motion returns to it at t = 1, so the video opens AND ends on the still (grid thumbnail)."""
+    from playwright.async_api import async_playwright
+    port = serve()
+    w, h = spec["size"]
+    async with async_playwright() as p:
+        try:
+            b = await p.chromium.launch()
+        except Exception:  # noqa: BLE001
+            import glob
+            exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
+            if not exe:
+                raise
+            b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=int(spec["scale"]))
+        await pg.goto(f"http://127.0.0.1:{port}/{d.relative_to(ROOT).as_posix()}/{spec['html']}")
+        await pg.wait_for_load_state("networkidle")
+        await pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
+        if not await pg.evaluate("typeof window.coverLoop === 'function'"):
+            raise SpecError("poster.html has no window.coverLoop(t): a cover loop needs it (t 0→1, t = 0 is the finished poster)")
+        n = int(round(seconds * fps))
+        for k in range(n):
+            await pg.evaluate(f"async () => {{ await window.coverLoop({k / n}); }}")
+            await pg.screenshot(path=str(frames_dir / f"f{k:04d}.png"), type="png")
+        await b.close()
+    return n
+
+
+def cmd_loop(slug, seconds=4.0, fps=25):
+    """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png."""
+    import subprocess, tempfile
+    import numpy as np
+    from PIL import Image
+    d, spec = load(slug)
+    if not (d / "poster.png").exists():
+        raise SpecError(f"render the still first: python3 engine/poster.py render {slug}")
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        n = asyncio.run(shoot_loop(d, spec, td, seconds, fps))
+        a = np.asarray(Image.open(td / "f0000.png").convert("RGB").resize((216, 270)), float)
+        b = np.asarray(Image.open(d / "poster.png").convert("RGB").resize((216, 270)), float)
+        diff = float(np.abs(a - b).mean())
+        out = d / "loop.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
+                        f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
+                        "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
+    ok = diff <= 8          # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
+    print(f"{'✓' if ok else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
+          + ("" if ok else " — coverLoop(0) must draw the finished poster"))
+    return ok
+
+
 # ---------------------------------------------------------------- audit
 NUM = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
 
@@ -513,6 +566,7 @@ def main():
     s = sub.add_parser("check"); s.add_argument("slug")
     s = sub.add_parser("grid"); s.add_argument("photo"); s.add_argument("--box"); s.add_argument("--step", type=int, default=100)
     s = sub.add_parser("render"); s.add_argument("slug"); s.add_argument("--no-preview", action="store_true")
+    s = sub.add_parser("loop"); s.add_argument("slug"); s.add_argument("--seconds", type=float, default=4.0); s.add_argument("--fps", type=int, default=25)
     s = sub.add_parser("compare"); s.add_argument("slug"); s.add_argument("ref", nargs="?")
     sub.add_parser("curve")
     s = sub.add_parser("rate"); s.add_argument("slug"); s.add_argument("score", type=int, choices=range(1, 6)); s.add_argument("pub", nargs="?", choices=["published", "not-published"])
@@ -522,6 +576,7 @@ def main():
         elif a.cmd == "check": cmd_check(a.slug)
         elif a.cmd == "grid": cmd_grid(a.photo, a.box, a.step)
         elif a.cmd == "render": sys.exit(0 if cmd_render(a.slug, a.no_preview) else 1)
+        elif a.cmd == "loop": sys.exit(0 if cmd_loop(a.slug, a.seconds, a.fps) else 1)
         elif a.cmd == "compare": cmd_compare(a.slug, a.ref)
         elif a.cmd == "curve": cmd_curve()
         elif a.cmd == "rate": cmd_rate(a.slug, a.score, a.pub)

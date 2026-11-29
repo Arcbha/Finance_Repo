@@ -1,0 +1,142 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Excha",
+   "px": 40,
+   "l": 650,
+   "r": 786.0399169921875,
+   "t": 692,
+   "b": 743,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "nge",
+   "px": 40,
+   "l": 786.7999877929688,
+   "r": 864.7687377929688,
+   "t": 692,
+   "b": 743,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Grey-market price",
+   "px": 26,
+   "l": 292.37310791015625,
+   "r": 586.6410522460938,
+   "t": 815.9378662109375,
+   "b": 883.2575073242188,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 150,
+   "l": 302.92193603515625,
+   "r": 433.4650573730469,
+   "t": 910.1884765625,
+   "b": 1133.402099609375,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "SEBI wants GMP gone.",
+   "px": 120,
+   "l": 72,
+   "r": 820.453125,
+   "t": 126.5,
+   "b": 366.5,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Why build a market?",
+   "px": 96,
+   "l": 72,
+   "r": 620.984375,
+   "t": 392.5,
+   "b": 584.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Zodiak"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "smoke.png",
+   "nat": [
+    2400,
+    2940
+   ],
+   "shown": [
+    1200,
+    1470
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

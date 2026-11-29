@@ -27,6 +27,13 @@
   "hedging": {"plain": []},
   "rerating": {"plain": []},
   "p/e": {"plain": []},
-  "book value": {"plain": []}
+  "book value": {"plain": []},
+  "gmp": {"plain": ["grey market premium"]},
+  "grey market": {"plain": ["outside any exchange", "off any exchange"]},
+  "consultation paper": {"plain": ["a draft the public can comment on"]},
+  "unlisted": {"plain": ["not on any exchange"]},
+  "settlement guarantee": {"plain": ["nobody makes sure"]},
+  "lock-in": {"plain": ["locked in for six months"]},
+  "price discovery": {"plain": []}
  }
 }
