@@ -10,3 +10,9 @@ Verdict: 3 fixes, then PASS. Facts, sources, dates, rupee maths (8 x 2,000 = 16,
 Notes (not blocking): slide 4 "Here, a dealer's word does" is editorial on top of F4; soften to "Here, SEBI says, nothing does." if space allows. Insight (pre-IPO trade already exists; SEBI moves it inside an exchange) is non-obvious and right, but it is only implied on slide 2; slide 5's quote is where it lands. Slide 3 chain-of-custody reads "Exhibit 1" while others are lettered A, D, E, F: make it "Exhibit B".
 
 Shape checks: case-file spine holds (puzzle on cover, clue 2 market exists, 3 the advisory, 4 the mechanism, 5 reveal, 6 context, 7 unknown). Open lines pull ("Why now?", "But the rulebook is still blank." strongest). Drawings say their artFact (taped tag, ruler to scale, open third link, doorway, certificate stack). Screenshot slide 2 stands alone once fix 2 removes the ambiguity.
+
+### Final — fixes applied (Claude Code, 2026-11-29)
+1. Cover: "SEBI wants GMP gone. Why build a market?" (the desk's line was 12 words, over the 9-word cover limit; GMP is exact to the advisory and slide 3 explains it at once); tag label "Grey-market price". Slide 3: "SEBI asks brokers, advisers to drop one number."
+2. Slide 2: "India's biggest exchange was priced off any exchange." · "National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO." · ruler label "₹2,000 quoted".
+3. Slide 7: "SEBI said in June: only recognised exchanges may run trading in to-be-listed shares. Who runs the new one: still open."
+Non-blocking: slide 4 "Here, you rely on the dealer."; slide 7 card "Trust in a dealer"; slide 3 "Exhibit B". Caption synced.

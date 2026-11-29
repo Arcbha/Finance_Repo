@@ -68,9 +68,9 @@ Word notes for the builder: on slide 7 the body uses "BSE" (a listed company by 
 - Depositories discussed in Aug 2025 (DT Next only) — not used.
 
 ## Structure
-HOOK: SEBI hid the pre-IPO price. Why build a market?
+HOOK: SEBI wants GMP gone. Why build a market?
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (proof): National Stock Exchange of India's shares traded off any exchange at about ₹2,000; its IPO price was ₹1,785 and its first trade ₹1,800. (slide 2)
+LOCK-IN (proof): National Stock Exchange of India's shares were quoted off any exchange near ₹2,000; its IPO price was ₹1,785 and its first trade ₹1,800. (slide 2)
 BODY 1 — insight: SEBI's 23 Nov advisory calls GMP "unofficial, unverified, and unregulated"; a grey market deal runs on a dealer's word, with no settlement guarantee: 8 shares cost ₹16,000 off-exchange vs ₹14,280 in the IPO. (slides 3–4)
 REHOOK 1: A trading exchange, for pre-IPO shares.
 BODY 2 — insight: 2025 was India's biggest IPO year (₹1.95 lakh crore); SEBI floated a pilot venue in August 2025. (slide 6)

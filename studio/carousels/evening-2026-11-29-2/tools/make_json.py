@@ -31,7 +31,7 @@ pj = poster(f"{SLUG}-cover")
 ct = pj.get("coverTest", {})
 s3 = poster(f"{SLUG}-s3")
 cover = {"type": "cover", "poster": f"{SLUG}-cover", "look": ct.get("look", "evidence-tag-backroom"), "slot": "signature", "component": "HOOK",
-         "kicker": "", "title": pj.get("title", "SEBI hid the pre-IPO price. Why build a market?"), "sub": "",
+         "kicker": "", "title": pj.get("title", "SEBI wants GMP gone. Why build a market?"), "sub": "",
          "source": "claude:poster-artist cover (loop)", "chromeInk": "light", "chromeColors": chrome(1), "palette": pal(1), "coverTest": ct,
          "clip": {"src": f"studio/posters/{SLUG}-cover/loop.mp4", "from": 0, "to": 4, "y": 0.5}, "hold": 2.5}
 slide3 = clip(3, src=f"studio/posters/{SLUG}-s3/poster.png", kind="document", look=s3.get("look", "advisory-stamp-backroom"), slot="signature-follow", component="BODY 1",
@@ -44,13 +44,13 @@ slide3 = clip(3, src=f"studio/posters/{SLUG}-s3/poster.png", kind="document", lo
 slides = [
     cover,
     clip(2, kind="number", look="price-ruler-file", slot="data", component="LOCK-IN", source="data:a price ruler ₹1,700–2,050 to scale",
-         heading="The exchange's shares traded outside it.", openLine="So who said ₹2,000 was fair?",
+         heading="India's biggest exchange was priced off any exchange.", openLine="So who said ₹2,000 was fair?",
          pays="the cover's 'why build a market?' → one already exists: the exchange's own shares traded off any exchange at about ₹2,000",
          art="a price ruler on the lit file, the ₹1,800–2,000 gap highlighted, Exhibit A tag", chartArea=0.25,
          artFact="to scale: ₹2,000 off-exchange vs ₹1,800 first trade vs ₹1,785 IPO price; the ₹200 a share gap highlighted",
-         labels=["₹2,000 off-exchange", "₹1,800 first trade", "₹1,785 IPO price", "₹200 a share", "Exhibit A"],
-         copy=["The exchange's shares traded outside it.", "₹2,000", "National Stock Exchange of India's price off any exchange, before its IPO.",
-               "₹2,000 off-exchange", "₹1,800 first trade", "₹1,785 IPO price", "₹200 a share", "Exhibit A", "So who said ₹2,000 was fair?"],
+         labels=["₹2,000 quoted", "₹1,800 first trade", "₹1,785 IPO price", "₹200 a share", "Exhibit A"],
+         copy=["India's biggest exchange was priced off any exchange.", "₹2,000", "National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO.",
+               "₹2,000 quoted", "₹1,800 first trade", "₹1,785 IPO price", "₹200 a share", "Exhibit A", "So who said ₹2,000 was fair?"],
          cite="notes.md F8 (about ₹2,000 off-exchange, Outlook Money + Invest with Mithun), F7 (IPO ₹1,785, first trade ₹1,800 on BSE)"),
     slide3,
     clip(4, kind="steps", look="trust-chain-file", slot="explainer", component="BODY 1b", source="data:a three-link chain, the third open; ₹ bars to scale",
@@ -60,7 +60,7 @@ slides = [
          artFact="the third link is open: no settlement guarantee; bars to scale: ₹16,000 off-exchange vs ₹14,280 in the IPO, ₹1,720 more",
          labels=["Pay a dealer", "Wait for shares", "Hope they arrive",
                  "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.", "₹16,000", "₹14,280", "₹1,720 more"],
-         copy=["Grey market deals run on trust.", "An exchange guarantees the swap of shares and money. Here, a dealer's word does.",
+         copy=["Grey market deals run on trust.", "An exchange guarantees the swap of shares and money. Here, you rely on the dealer.",
                "Pay a dealer", "Wait for shares", "Hope they arrive",
                "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.", "₹16,000", "₹14,280", "₹1,720 more",
                "Now picture it on a real exchange."],
@@ -87,10 +87,10 @@ slides = [
     clip(7, kind="versus", look="now-later-cards", slot="explainer", component="CLOSING", source="data:now vs later cards",
          heading="Grey market now. Exchange later?", cta="National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.",
          art="two cards, the dark alley's 'now' and the lit floor's 'later', Exhibit F", chartArea=0.5,
-         artFact="what each side runs on: now a dealer's word, in the dark card; later exchange rules, in the lit one",
-         labels=["Now", "A dealer's word", "Later", "Exchange rules"],
-         copy=["Grey market now. Exchange later?", "Only a recognised exchange may run it, SEBI says. Who and when: still open.",
-               "Now", "A dealer's word", "Later", "Exchange rules",
+         artFact="what each side runs on: now trust in a dealer, in the dark card; later exchange rules, in the lit one",
+         labels=["Now", "Trust in a dealer", "Later", "Exchange rules"],
+         copy=["Grey market now. Exchange later?", "SEBI said in June: only recognised exchanges may run trading in to-be-listed shares. Who runs the new one: still open.",
+               "Now", "Trust in a dealer", "Later", "Exchange rules",
                "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick."],
          cite="notes.md F4 (now: no guarantee, no redressal, no price discovery), F2 (safeguards, disclosure), F5 (June: only recognised exchanges), F11 (operator, timeline unknown)"),
     {"type": "end", "chromeInk": SL["8"]["chromeInk"], "palette": pal(8), "look": "open-door-close", "slot": "follow", "component": "CTA", "follow": "ipo-know-price",
@@ -103,9 +103,9 @@ slides = [
 for n in (2, 4, 5, 6, 7):
     slides[n - 1].setdefault("art", "")
 
-caption = ("Before its IPO, National Stock Exchange of India's shares changed hands off any exchange at about ₹2,000. "
+caption = ("Before its IPO, National Stock Exchange of India's shares were quoted off any exchange near ₹2,000. "
            "The IPO price was ₹1,785. The first trade on listing day: ₹1,800.\n\n"
-           "On 23 November SEBI asked everyone to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". "
+           "On 23 November SEBI asked brokers and advisers to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". "
            "Five days later its chairman said SEBI is looking at \"a trading exchange, for pre-IPO shares\", only for companies preparing an IPO. "
            "A consultation paper comes first; no timeline yet.\n\n"
            "Why it matters: a grey market deal has no settlement guarantee and no one to complain to. "

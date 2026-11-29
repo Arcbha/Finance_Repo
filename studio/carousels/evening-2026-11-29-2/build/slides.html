@@ -34,9 +34,9 @@
 
 <section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
   <div class="col">
-    <div class="h">The exchange's<br>shares traded<br>outside it.</div>
+    <div class="h">India's biggest<br>exchange was priced<br>off any exchange.</div>
     <div class="hero">₹2,000</div>
-    <div class="body" style="width:900px">National Stock Exchange of India's price off any exchange, before its IPO.</div>
+    <div class="body" style="width:900px">National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO.</div>
   </div>
   <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">So who said ₹2,000 was fair?</span></div></div>
 </section>
@@ -46,7 +46,7 @@
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
     <div class="h">Grey market deals<br>run on trust.</div>
-    <div class="body" style="width:900px">An exchange guarantees the swap of shares and money. Here, a dealer's word does.</div>
+    <div class="body" style="width:900px">An exchange guarantees the swap of shares and money. Here, you rely on the dealer.</div>
   </div>
   <div class="col" style="top:1180px"><div class="open"><span class="hl">Now picture it on a real exchange.</span></div></div>
 </section>
@@ -79,9 +79,9 @@
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
   <div class="col">
     <div class="h">Grey market now.<br>Exchange later?</div>
-    <div class="body" style="width:900px">Only a recognised exchange may run it, SEBI says. Who and when: still open.</div>
+    <div class="body" style="width:936px">SEBI said in June: only recognised exchanges may run trading in to-be-listed shares. Who runs the new one: still open.</div>
   </div>
-  <div class="col" style="top:960px"><div class="pill">National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.</div></div>
+  <div class="col" style="top:990px"><div class="pill">National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.</div></div>
 </section>
 
 <section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
@@ -131,7 +131,7 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
   el('rect', { x: X(1800), y: y - 22, width: X(2000) - X(1800), height: 44, fill: c.highlighter }, svg);   // what a grey-market buyer paid above the first trade
   const mark = (v, col, w) => el('line', { x1: X(v), x2: X(v), y1: y - 52, y2: y + 52, stroke: col, 'stroke-width': w }, svg);
   mark(2000, c.accent_ink, 8); mark(1800, c.ink, 5); mark(1785, c.ink, 3);
-  txt(svg, X(2000), y - 70, '₹2,000 off-exchange', c.ink, 28, 'end', 700);
+  txt(svg, X(2000), y - 70, '₹2,000 quoted', c.ink, 28, 'end', 700);
   txt(svg, X(1800) - 14, y - 70, '₹1,800 first trade', c.ink, 28, 'end', 700);
   txt(svg, X(1785) - 14, y + 86, '₹1,785 IPO price', c.soft, 28, 'end', 600);
   txt(svg, (X(1800) + X(2000)) / 2, y + 10, '₹200 a share', c.ink, 28, 'middle', 700);
@@ -187,12 +187,12 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
 (function () { const svg = document.getElementById('a7'), c = S(7);
   el('polygon', { points: '700,0 1080,0 1080,1350 560,1350', fill: grad(svg, 'shaft7', [['#FFFFFF', 0, .10], ['#FFFFFF', 1, .02]], 0, 0, 1, 1) }, svg);
   depth(7, svg);
-  const y = 600, h = 240, card = (x, title, items, col, lit) => {
+  const y = 650, h = 220, card = (x, title, items, col, lit) => {
     el('rect', { x, y, width: 444, height: h, rx: 24, fill: lit ? (C.slides['1'].seam || c.ink) : C.plate, stroke: col, 'stroke-width': 4, opacity: lit ? .1 : 1 }, svg);
     el('rect', { x, y, width: 444, height: h, rx: 24, fill: 'none', stroke: col, 'stroke-width': 4 }, svg);
     txt(svg, x + 32, y + 70, title, col, 44, 'start', 700, 'f');
     items.forEach((s, i) => { txt(svg, x + 32, y + 150 + i * 72, s, c.ink, 28, 'start', 700); el('circle', { cx: x + 412, cy: y + 140 + i * 72, r: 10, fill: col }, svg); }); };
-  card(72, 'Now', ['A dealer\'s word'], c.loss, false);
+  card(72, 'Now', ['Trust in a dealer'], c.loss, false);
   card(564, 'Later', ['Exchange rules'], c.gain, true);
   })();
 
