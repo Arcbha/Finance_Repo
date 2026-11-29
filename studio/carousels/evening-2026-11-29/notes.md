@@ -41,7 +41,7 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 - 878% in five years: one source.
 - TBZ +244% (GRT takeover) is a different story.
 
-## Structure
+## Structure v1 (published v1, superseded by v2 below)
 HOOK: Gold fell 30%. Kalyan Jewellers rose 86%.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
@@ -99,15 +99,15 @@ Kinds: versus · character · document · data-art · chart · photo (6; neighbo
 - ctaKind: send-to (last two: comment-pick on evening-2026-11-29-2, save-question on v1)
 - lens: stock · no buy/sell/hold, no broker target (₹830 kept off), illustrative maths says "for example".
 
-## Structure v2
+## Structure
 HOOK: Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): On 27 May, ₹1 lakh in gold became under ₹80,000 by 27 November; ₹1 lakh in Kalyan Jewellers became about ₹1.86 lakh. (slide 2)
-BODY 1 — insight: Kalyan Jewellers borrows gold, not rupees; when gold gets cheaper, the grams it owes cost fewer rupees to repay. (slide 3)
+BODY 1 — insight: Kalyan Jewellers borrows gold and repays in gold; when gold gets cheaper, the grams it owes cost fewer rupees to repay. (slide 3)
 BODY 2 — insight: the July–September quarter shows shoppers back and profit up 64%, but ₹73 crore came once, from selling land. (slide 4)
 REHOOK 1: But that quarter ended before November's gold slide.
 BODY 3 — insight: the making charge is a share of gold's price, so cheaper gold shrinks the jeweller's fee: for example ₹15,800 → ₹12,500 on 10 grams. (slide 5)
-REHOOK 2: So is every jeweller's share winning?
+REHOOK 2: Is every jeweller winning, then?
 BODY 4 — insight: in 2026 Kalyan Jewellers rose 36%, Titan 15%, Senco Gold fell 6%: the same gold, different results. (slide 6)
 CLOSING: Kalyan Jewellers' October–December results, due January–February, are the first to count November's gold slide.
 CTA: Send this to the friend who bought gold in May.

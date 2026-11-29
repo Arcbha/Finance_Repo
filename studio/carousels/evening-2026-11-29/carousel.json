@@ -53,7 +53,7 @@
     "accent": "#5A7BFF"
    },
    "coverTest": {
-    "claim": true,
+    "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
     "tension": "shrank",
     "focal": "a jeweller holding two stacks at the same height: a short pile of dull gold biscuits and a tall tower of rupee note bundles with a blue gem on top",
     "oneThing": "the same ₹1 lakh put into gold fell to under ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
@@ -84,20 +84,7 @@
       "ours": "a different world (velvet, not smoke), a character, not an object"
      }
     ],
-    "lineage": "no bookmark (carousel artShelf: none; v2 of a published post keeps the post's velvet-and-brass world). The v1 peacock is retired; the new signature is the jeweller, who returns on slide 3 at the bank's scale.",
-    "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
-    "heroShare": 38,
-    "anchor": "₹1 lakh → under ₹80,000 (gold) vs ₹1 lakh → ₹1.86 lakh (Kalyan Jewellers), 27 May → 27 Nov 2026",
-    "dateLabel": "none: evening deep dive (the Open/Close label is for pre/post-market covers only, engine/CAROUSEL.md)",
-    "ticker": "NSE: KALYANKJIL (tag size, soft ink, under the claim)",
-    "loop": "studio/posters/evening-2026-11-29-v2-cover/loop.mp4: the jeweller weighs the two stacks (gold side dips, the tower lifts, his brow rises), the sapphire glints twice, velvet sheen drifts; text never moves; frame 0 = poster.png",
-    "test3s": {
-     "readable": "claim's top line 132 px, the rest 80 px, off-white on the black-green velvet 15.8:1",
-     "oneFocal": "the two stacks in the jeweller's palms (the tower with the one sapphire glint)",
-     "claimNotDecoration": "verb pair shrank / nearly doubled, both sides named",
-     "under10Words": "9 words",
-     "wouldStop": "two equal palms, two very unequal piles: the eye compares before it reads"
-    }
+    "lineage": "no bookmark (carousel artShelf: none; v2 of a published post keeps the post's velvet-and-brass world). The v1 peacock is retired; the new signature is the jeweller, who returns on slide 3 at the bank's scale."
    },
    "clip": {
     "src": "studio/posters/evening-2026-11-29-v2-cover/loop.mp4",
@@ -125,7 +112,7 @@
    "heading": "₹1 lakh each, six months apart.",
    "openLine": "A gold seller, up while gold fell?",
    "pays": "the cover's claim → the two ₹1 lakh results, to scale, with dates",
-   "art": "the reader's two ₹1 lakh bundles on the jeweller's tray, stacked to scale (0.79 vs 1.86), a dashed ₹1 lakh line",
+   "art": "the reader's two ₹1 lakh bundles on the jeweller's tray, stacked to scale (0.79 vs 1.86, same scale), a dashed ₹1 lakh line",
    "chartArea": 0.5,
    "artFact": "to scale: ₹1 lakh in gold → under ₹80,000 (−20%); ₹1 lakh in Kalyan Jewellers shares → ₹1.86 lakh (+86%), 27 May → 27 Nov 2026",
    "labels": [
@@ -171,7 +158,7 @@
    "slot": "signature-follow",
    "component": "BODY 1",
    "source": "claude:poster-artist slide-3 art",
-   "art": "the cover's character on a bank's scale, handing back fewer rupees for the same gold",
+   "art": "the cover's jeweller at a bank's brass balance, setting a short pile of rupee notes against the same gold biscuits; a dashed ghost of the taller May pile above",
    "textOn": "open-space",
    "follow": "foresight-risk",
    "followCarrier": "inlaid into the bank counter's velvet front under its brass rail, set as the counter's own lettering beside a thin brass inlay line",
@@ -182,13 +169,14 @@
     "context": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper"
    },
    "artFact": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper",
-   "heading": "Kalyan Jewellers borrows gold, not rupees.",
+   "heading": "Kalyan Jewellers borrows gold and repays in gold.",
    "openLine": "Cheaper debt is one part. What about sales?",
    "pays": "slide 2's 'a gold seller, up while gold fell?' → its debt is in gold: cheaper gold, smaller debt",
    "copy": [
-    "Kalyan Jewellers borrows gold, not rupees.",
+    "Kalyan Jewellers borrows gold and repays in gold.",
     "",
-    "Cheaper debt is one part. What about sales?"
+    "Cheaper debt is one part. What about sales?",
+    "Follow Rupee Mechanics"
    ],
    "cite": "notes.md F9 (gold metal loans, two sources)",
    "chromeColors": {
@@ -223,11 +211,11 @@
     "₹10,322 crore, up 31%",
     "Profit",
     "₹427 crore, up 64%",
-    "One-time gain",
-    "₹73 crore, from selling land",
+    "Land sale",
+    "₹73 crore",
     "once",
     "October–December, first 40 days:",
-    "“strong volume growth”, the company said."
+    "“strong volume growth”, it said."
    ],
    "copy": [
     "Kalyan Jewellers’ July–September, line by line.",
@@ -236,11 +224,11 @@
     "₹10,322 crore, up 31%",
     "Profit",
     "₹427 crore, up 64%",
-    "One-time gain",
-    "₹73 crore, from selling land",
+    "Land sale",
+    "₹73 crore",
     "once",
     "October–December, first 40 days:",
-    "“strong volume growth”, the company said.",
+    "“strong volume growth”, it said.",
     "But that quarter ended before November’s gold slide."
    ],
    "cite": "notes.md F5 (Q2: revenue ₹10,322 crore +31%, profit ₹427 crore +64%), F6 (₹73 crore one-time land gain), F11 (first 40 days of Q3), F13",
@@ -407,13 +395,13 @@
    "slot": "follow",
    "component": "CTA",
    "follow": "price-no-surprise",
-   "line": "Gold up or down, we explain your ₹1 lakh.",
+   "line": "Gold up or down, we explain your money.",
    "cta": "Follow Rupee Mechanics so every big move makes sense.",
    "art": "an open velvet ring box on the brass tray, a sapphire ring lit inside it",
    "artFact": "the jeweller's tray, closed on a lit ring: the story's world, at rest",
    "source": "claude:brass-ring close",
    "copy": [
-    "Gold up or down, we explain your ₹1 lakh.",
+    "Gold up or down, we explain your money.",
     "Follow Rupee Mechanics so every big move makes sense."
    ],
    "chromeColors": {
@@ -428,14 +416,20 @@
    }
   }
  ],
- "caption": "On 27 May, ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers shares. By 27 November: gold under ₹80,000 (about −20%), Kalyan Jewellers about ₹1.86 lakh (+86%). For example only, before tax and fees.\n\nWhy a gold seller rose while gold fell: Kalyan Jewellers borrows gold, not rupees, so cheaper gold means fewer rupees to repay. Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\nThe catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\nSend this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
+ "caption": "On 27 May, ₹1 lakh in gold and ₹1 lakh in Kalyan Jewellers shares. By 27 November: gold under ₹80,000 (about −20%), Kalyan Jewellers about ₹1.86 lakh (+86%). For example only, before tax and fees.\n\nWhy a gold seller rose while gold fell: Kalyan Jewellers borrows gold and repays in gold, so cheaper gold means fewer rupees to repay. Its July–September quarter: revenue ₹10,322 crore (up 31%), profit ₹427 crore (up 64%), including a one-time ₹73 crore gain from selling land.\n\nThe catch: the making charge is a share of gold's price, so it shrinks when gold falls. 10 grams at a 10% charge: ₹15,800 in May, ₹12,500 in November.\n\nIn 2026 so far: Kalyan Jewellers +36%, Titan (Tanishq's owner) +15%, Senco Gold −6%. The October–December results, due January–February, are the next test.\n\nSend this to the friend who bought gold in May. Follow Rupee Mechanics so every big move makes sense.\n\nNot investment advice.",
+ "music": {
+  "track": "rm-synth-squeeze",
+  "start": 0,
+  "gain_db": -2,
+  "lufs": -16
+ },
  "lens": "stock",
  "postDate": "2026-11-30",
  "version": "v2 — your-money shape, the cold reader (editor 2026-11-29: 'learn the mistakes … re-render the Kalyan one')",
  "shape": "your-money",
  "shapeWhy": "gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart",
  "insight": {
-  "line": "Kalyan Jewellers borrows gold, not rupees: cheaper gold means fewer rupees to repay.",
+  "line": "Kalyan Jewellers borrows gold and repays in gold: cheaper gold means fewer rupees to repay.",
   "slide": 3
  },
  "dinnerNumber": {

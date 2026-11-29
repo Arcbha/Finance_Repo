@@ -87,7 +87,7 @@
 
 <section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
   <div class="col" style="top:330px">
-    <div class="h">Gold up or down,<br>we explain<br>your ₹1 lakh.</div>
+    <div class="h">Gold up or down,<br>we explain<br>your money.</div>
     <div class="pill" style="width:860px;margin-top:0">Follow Rupee Mechanics so every big move makes sense.</div>
   </div></section>
 
@@ -166,37 +166,37 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
 
 // ---- slide 2 (versus): the reader's two ₹1 lakh bundles on the tray, to scale: gold 0.79, Kalyan Jewellers 1.86 (27 May → 27 Nov) ----
 (function () {
-  const svg = document.getElementById('a2'), c = S(2), base = 930, U = 150;
+  const svg = document.getElementById('a2'), c = S(2), base = 930, U = 128;
   brassWorld(svg, 2, 1150, 930, 200);
   const bundle = (x, v, col, lab1, lab2, up) => { const h = U * v, n = Math.round(h / 22);
     el('ellipse', { cx: x + 150, cy: base + 10, rx: 190, ry: 20, fill: C.base, opacity: .5 }, svg);
     for (let k = 0; k < n; k++) el('rect', { x: x + (k % 2 ? 6 : 0), y: base - (k + 1) * 22, width: 300, height: 20, rx: 4, fill: col, stroke: C.base, 'stroke-width': 1.5, opacity: .96 }, svg);
     el('rect', { x: x + 120, y: base - h, width: 60, height: h, fill: C.brass_ramp[3], opacity: .55 }, svg);   // the bank band
-    const ly = up ? base - h - 58 : base + 48;
-    txt(svg, x, ly, lab1, c.ink, 28, 'start', 700); txt(svg, x, ly + 46, lab2, up ? C.gain_on_light : C.loss_on_light, 44, 'start', 700, 'f'); };
+    const ly = up ? base - h - 92 : base + 48;
+    txt(svg, x, ly, lab1, c.ink, 28, 'start', 700); txt(svg, x, ly + 76, lab2, up ? C.gain_on_light : C.loss_on_light, 44, 'start', 700, 'f'); };
   bundle(110, 0.79, C.brass_ramp[2], 'Gold', 'under ₹80,000, −20%', false);
   bundle(600, 1.86, C.tint, 'Kalyan Jewellers shares', '₹1.86 lakh, +86%', true);
   el('line', { x1: 80, x2: 1000, y1: base - U, y2: base - U, stroke: c.ink, 'stroke-width': 3, 'stroke-dasharray': '12 10' }, svg);
   txt(svg, 80, base - U - 14, '₹1 lakh on 27 May', c.soft, 28, 'start', 700);
-  txt(svg, 600, base + 48, 'For example only,', c.soft, 28, 'start', 600); txt(svg, 600, base + 86, 'before tax and fees.', c.soft, 28, 'start', 600);
+  txt(svg, 600, base + 48, 'For example only,', c.soft, 28, 'start', 600); txt(svg, 600, base + 104, 'before tax and fees.', c.soft, 28, 'start', 600);
   grain(svg);
 })();
 
 // ---- slide 4 (document): the July–September results as a typeset sheet; the one-time land gain stamped "once" ----
 (function () {
-  const svg = document.getElementById('a4'), c = S(4), x = 72, y = 680, w = 936, h = 380;
+  const svg = document.getElementById('a4'), c = S(4), x = 72, y = 680, w = 936, h = 400;
   brassWorld(svg, 4, 1210, 930, 200);
   el('rect', { x: x + 10, y: y + 14, width: w, height: h, rx: 8, fill: C.base, opacity: .35 }, svg);
   el('rect', { x, y, width: w, height: h, rx: 8, fill: C.plate_light || C.brass_ramp[4], stroke: c.ink, 'stroke-width': 2 }, svg);
-  const rows = [['Revenue', '₹10,322 crore, up 31%'], ['Profit', '₹427 crore, up 64%'], ['One-time gain', '₹73 crore, from selling land']];
+  const rows = [['Revenue', '₹10,322 crore, up 31%'], ['Profit', '₹427 crore, up 64%'], ['Land sale', '₹73 crore']];
   rows.forEach(([a, b], i) => { const ry = y + 70 + i * 80;
     el('line', { x1: x + 30, x2: x + w - 30, y1: ry + 26, y2: ry + 26, stroke: c.ink, 'stroke-width': 1.5, opacity: .25 }, svg);
     txt(svg, x + 36, ry, a, c.ink, 28, 'start', 700); txt(svg, x + w - 36, ry, b, i === 2 ? c.soft : c.ink, 28, 'end', 700); });
-  const st = el('g', { transform: `translate(${x + 380},${y + 240}) rotate(-8)` }, svg);
+  const st = el('g', { transform: `translate(${x + 380},${y + 226}) rotate(-8)` }, svg);
   el('rect', { x: -10, y: -40, width: 150, height: 62, rx: 8, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, st);
   txt(st, 65, 4, 'once', c.accent, 44, 'middle', 700, 'f');
   txt(svg, x + 36, y + 312, 'October–December, first 40 days:', c.ink, 28, 'start', 600);
-  txt(svg, x + 36, y + 352, '“strong volume growth”, the company said.', c.ink, 28, 'start', 600);
+  txt(svg, x + 36, y + 364, '“strong volume growth”, it said.', c.ink, 28, 'start', 600);
   grain(svg);
 })();
 
@@ -205,7 +205,7 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   const svg = document.getElementById('a5'), c = S(5), br = C.brass_ramp;
   el('defs', {}, svg); folds(svg, 5, .6, C.tint); grain(svg, { glow_x: 540, glow_y: 900, glow_r: 640, glow_max: .28 });
   txt(svg, 72, 600, 'For example: 10 grams, 10% making charge.', c.ink, 28, 'start', 700);
-  txt(svg, 72, 640, 'Charges run up to 25% of gold’s value.', c.soft, 28, 'start', 600);
+  txt(svg, 72, 656, 'Charges run up to 25% of gold’s value.', c.soft, 28, 'start', 600);
   const col = (x, date, gold, fee, gl, fl) => { const bw = 420 * gold / 1.58, cr = 105 * Math.sqrt(fee / 15800);
     el('rect', { x, y: 740, width: bw, height: 150, rx: 10, fill: br[2], stroke: br[0], 'stroke-width': 3 }, svg);
     el('rect', { x: x + 10, y: 750, width: bw - 20, height: 30, rx: 6, fill: br[4], opacity: .5 }, svg);
@@ -223,10 +223,10 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   el('line', { x1: zero, x2: zero, y1: y0 - 10, y2: y0 + 3 * pitch - 40, stroke: c.ink, 'stroke-width': 4 }, svg);
   [['Kalyan Jewellers', 36, '₹1 lakh → ₹1.36 lakh'], ['Titan, Tanishq’s owner', 15, '₹1 lakh → ₹1.15 lakh'], ['Senco Gold', -6, '₹1 lakh → ₹0.94 lakh']].forEach(([n, v, r], i) => {
     const y = y0 + i * pitch, w = Math.abs(v) * k, up = v > 0, col = i === 0 ? c.accent : up ? C.gain_on_light : C.loss_on_light;
-    txt(svg, 72, y + 22, n, c.ink, 28, 'start', 700);
+    txt(svg, 72, y + 8, n, c.ink, 28, 'start', 700);
     el('rect', { x: up ? zero : zero - w, y: y + 40, width: w, height: 56, rx: 6, fill: col }, svg);
     txt(svg, up ? zero + w + 18 : zero + 18, y + 84, (up ? '+' : '−') + Math.abs(v) + '%', up ? col : C.loss_on_light, 44, 'start', 700, 'f');
-    txt(svg, 1008, y + 22, r, c.soft, 28, 'end', 700);
+    txt(svg, 1008, y + 8, r, c.soft, 28, 'end', 700);
   });
   grain(svg);
 })();
@@ -238,8 +238,8 @@ const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { 
   el('defs', {}, svg); folds(svg, 7, .9, C.tint); grain(svg, { glow_x: 740, glow_y: 760, glow_r: 520, glow_max: .25 });
   el('rect', { x: 466, y: 556, width: 546, height: 478, rx: 10, fill: 'none', stroke: C.brass_ramp[2], 'stroke-width': 5 }, svg);
   txt(svg, 72, 900, 'T. S. Kalyanaraman,', c.ink, 28, 'start', 700);
-  txt(svg, 72, 950, 'chairman and managing', c.soft, 28, 'start', 600);
-  txt(svg, 72, 1000, 'director, Kalyan Jewellers', c.soft, 28, 'start', 600);
+  txt(svg, 72, 952, 'chairman and managing', c.soft, 28, 'start', 600);
+  txt(svg, 72, 1004, 'director, Kalyan Jewellers', c.soft, 28, 'start', 600);
 })();
 
 // ---- slide 8: the brass bench close: an open velvet ring box on the tray, a sapphire ring lit inside it, the engraved sheet above ----

@@ -1,28 +1,28 @@
 # Freshness · evening-2026-11-29
 
-Compared with the last post: **evening-2026-11-28**. Written by engine/carousel.py on every render.
+Compared with the last post: **evening-2026-11-29-2**. Written by engine/carousel.py on every render.
 
 ## Post vs last post
 | | last post | this post | fresh? |
 |---|---|---|---|
-| Headline face | Fraunces | Familjen Grotesk | ✓ new |
+| Headline face | Zodiak | Familjen Grotesk | ✓ new |
 | Body face | Satoshi | Satoshi | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | `thermal-cover` #120A16 / #D63CFF | `peacock-bench-cover` #0A1A14 / #5A7BFF | ✓ ground ΔE 15 · accent ΔE 54 |
-| Slide 2 | `thermometer-ledger-oat` #EFEAE2 / #7E1C9E | `split-bars-brass` #E6DBB8 / #13308C | ✓ ground ΔE 15 · accent ΔE 33 |
-| Slide 3 | `thermal-cartoon-shelter` #24102A / #D63CFF | `peacock-tray-follow` #12291F / #5A7BFF | ✓ ground ΔE 34 · accent ΔE 54 |
-| Slide 4 | `base-step-lanes` #E6E0D6 / #7E1C9E | `three-reasons-tray` #DCCFA6 / #13308C | ✓ ground ΔE 18 · accent ΔE 33 |
-| Slide 5 | `cold-read-bars` #2A3558 / #D63CFF | `coin-stack-lamp` #0C1430 / #8FA6FF | ✓ ground ΔE 16 · accent ΔE 72 |
-| Slide 6 | `dot-census-dusk` #120A16 / #D63CFF | `peer-bars-ring-tray` #E6DBB8 / #13308C | ✓ ground ΔE 87 · accent ΔE 66 |
-| Slide 7 | `calendar-ledger-rail` #EFEAE2 / #7E1C9E | `watch-rail-lamp` #0A1A14 / #5A7BFF | ✓ ground ΔE 86 · accent ΔE 42 |
-| Slide 8 | `thermal-bloom-close` #1C0E22 / #D63CFF | `ring-box-close` #E6DBB8 / #13308C | ✓ ground ΔE 88 · accent ΔE 66 |
+| Slide 1 | `evidence-tag-backroom` #10151B / #FF6A1F | `two-lakh-bundles-cover` #0A1A14 / #5A7BFF | ✓ ground ΔE 10 · accent ΔE 137 |
+| Slide 2 | `price-ruler-file` #E8EBE6 / #FF6A1F | `two-bundles-tray` #E6DBB8 / #13308C | ✓ ground ΔE 17 · accent ΔE 128 |
+| Slide 3 | `exhibit-clipped-to-advisory` #18202A / #FF6A1F | `borrowed-gold-scale` #12291F / #5A7BFF | ✓ ground ΔE 17 · accent ΔE 137 |
+| Slide 4 | `trust-chain-file` #DDE3DF / #FF6A1F | `results-sheet-stamp` #DCCFA6 / #13308C | ✓ ground ΔE 22 · accent ΔE 128 |
+| Slide 5 | `betting-slip-scoreboard` #141B2B / #FF6A1F | `fee-coin-shrinks` #0C1430 / #8FA6FF | ✓ ground ΔE 10 · accent ΔE 118 |
+| Slide 6 | `chairman-beside-his-words` #F4F5F1 / #FF6A1F | `peers-from-one-baseline` #E6DBB8 / #13308C | ✓ ground ΔE 19 · accent ΔE 128 |
+| Slide 7 | `today-planned-cards` #10151B / #FF6A1F | `chairman-in-showroom` #0A1A14 / #5A7BFF | ✓ ground ΔE 10 · accent ΔE 137 |
+| Slide 8 | `open-door-close` #E8EBE6 / #FF6A1F | `brass-ring-close` #E6DBB8 / #13308C | ✓ ground ΔE 17 · accent ΔE 128 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
 |---|---|---|---|---|
-| 1 → 2 | `peacock-bench-cover` | `split-bars-brass` | 82 | 35 |
-| 2 → 3 | `split-bars-brass` | `peacock-tray-follow` | 75 | 35 |
-| 3 → 4 | `peacock-tray-follow` | `three-reasons-tray` | 72 | 35 |
-| 4 → 5 | `three-reasons-tray` | `coin-stack-lamp` | 87 | 48 |
-| 5 → 6 | `coin-stack-lamp` | `peer-bars-ring-tray` | 89 | 48 |
-| 6 → 7 | `peer-bars-ring-tray` | `watch-rail-lamp` | 82 | 35 |
-| 7 → 8 | `watch-rail-lamp` | `ring-box-close` | 82 | 35 |
+| 1 → 2 | `two-lakh-bundles-cover` | `two-bundles-tray` | 82 | 35 |
+| 2 → 3 | `two-bundles-tray` | `borrowed-gold-scale` | 75 | 35 |
+| 3 → 4 | `borrowed-gold-scale` | `results-sheet-stamp` | 72 | 35 |
+| 4 → 5 | `results-sheet-stamp` | `fee-coin-shrinks` | 87 | 48 |
+| 5 → 6 | `fee-coin-shrinks` | `peers-from-one-baseline` | 89 | 48 |
+| 6 → 7 | `peers-from-one-baseline` | `chairman-in-showroom` | 82 | 35 |
+| 7 → 8 | `chairman-in-showroom` | `brass-ring-close` | 82 | 35 |

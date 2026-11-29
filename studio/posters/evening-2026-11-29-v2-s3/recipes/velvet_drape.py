@@ -3,7 +3,7 @@ bends with height, so the cloth gathers toward a rail at the top), a lit pool be
 the claim sits (`dark_top`), velvet pile (fine anisotropic noise) and a separate RGBA grain layer for the top of the stack,
 plus an RGBA sheen layer (light along the fold crests only, `pad` px wider each side) that the cover loop can drift.
 Deterministic (seeded), numpy + PIL; every colour from p["pal"] (color.json tokens).
-params: out, grain_out, sheen_out, seed, spot[x,y,r], dark_top, pad, grain_alpha, sheen_alpha,
+params: out, grain_out, sheen_out, seed, spot[x,y,r], dark_top, pad, grain_alpha, sheen_alpha, fold_gain, diag, vignette,
         pal{deep, mid, lift, black, sheen}"""
 import numpy as np
 from PIL import Image
@@ -47,10 +47,14 @@ def build(p, ctx):
     d = np.sqrt(((xs - sx) / 1.0) ** 2 + ((ys - sy) / 1.15) ** 2) / sr
     spot = np.clip(1 - d, 0, 1) ** 1.6
 
-    # tone: 0 = deep, 1 = lift
-    tone = 0.2 + 0.55 * spot + 0.13 * crest * (0.35 + 0.65 * spot) - 0.12 * trough
+    # tone: 0 = deep, 1 = lift. The folds keep modelling the cloth everywhere (also in the darker claim band), so the
+    # ground is a lit drape, not a flat field (carousel gate "Depth": ≤ 55 % one flat colour)
+    fg = float(p.get("fold_gain", 0.13))
     top = smooth((p["dark_top"] - ys) / p["dark_top"])           # the claim band falls toward deep
-    tone = tone * (1 - 0.65 * top)
+    base = (0.2 + 0.55 * spot) * (1 - 0.65 * top)
+    folds = fg * (crest * (0.45 + 0.55 * spot) - 0.9 * trough) * (1 - 0.35 * top)
+    diag = float(p.get("diag", 0.0)) * (xs / Wc - ys / Hc)        # a slow tonal slope across the drape
+    tone = base + folds + diag
     pile = _noise(rng, H, W, 6 * S, 1 * S) * 0.035 + _noise(rng, H, W, 1 * S, 1 * S) * 0.02
     tone = np.clip(tone + pile, 0, 1)[:, :, None]
     lo = np.clip(tone / 0.5, 0, 1)
@@ -60,7 +64,7 @@ def build(p, ctx):
     # corners to the true black point
     vx = (xs / Wc - 0.5) * 2; vy = (ys / Hc - 0.48) * 2
     vig = smooth((np.sqrt(vx ** 2 * 0.8 + vy ** 2 * 0.7) - 0.75) / 0.6)[:, :, None]
-    img = img + (pal["black"] - img) * (vig * 0.7)
+    img = img + (pal["black"] - img) * (vig * float(p.get("vignette", 0.7)))
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(ctx.out(p["out"]))
 
     # grain: print speckle, neutral light/dark
