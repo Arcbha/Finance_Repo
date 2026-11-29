@@ -14,6 +14,12 @@ colorist choice of colour … connect it to colour palette website … use coolo
           time every post should choose from it"). Once a day; run by engine/kick.sh (the RM kick cloud sessions reach Coolors,
           GitHub runners time out) and tried by schedule.yml. Exit 2 = Coolors unreachable, nothing saved.
     python3 engine/palette_seeds.py library [--tags maroon,dark]   the library, ranked as a post's fetch would rank it
+    python3 engine/palette_seeds.py upload <image> [--name "…"] [--note "…"] [--hex 0B1F3A,…]
+        → the editor's own palette from a screenshot (editor 2026-11-29: "a button that i can ss a palette and upload for it to be
+          considered in the palette choices"): studio/palettes/uploads/<id>/ (shot + palette.json), joined to the library at
+          once. RM Inbox → Artwork → Palettes writes the same folder; every engine run (lib_load) joins new uploads to the
+          library, reads the colours off the shot if the page sent none, and drops a removed upload no post has used.
+          Editor palettes rank above trending ones for every post.
     python3 engine/palette_seeds.py check <dir|slug>      exit 1 = a seed copied whole, a palette the editor called wrong,
                                                           or no library palette used (when the seeds came from the library)
     python3 engine/palette_seeds.py shelf add <dir|slug> --verdict loved|fine|wrong [--note "the editor's words"]
@@ -38,6 +44,7 @@ CACHE = ROOT / "studio/palettes/cache"
 SHELF = ROOT / "studio/palettes/shelf.json"
 LIB = ROOT / "studio/palettes/library.json"
 DAILY = ROOT / "studio/palettes/daily"
+UPLOADS = ROOT / "studio/palettes/uploads"
 IST = timezone(timedelta(hours=5, minutes=30))
 CORE = ("accent", "counter", "ground", "base", "type", "gain", "loss")
 COLOURS = ["red", "orange", "brown", "yellow", "green", "turquoise", "blue", "violet", "pink", "gray", "black", "white",
@@ -186,10 +193,81 @@ def auto_tags(hexes):
     return sorted(tags)
 
 
+def coolors_source(page, via):
+    """where a Coolors palette was saved from (editor 2026-11-29: "in the palette library mention the source of it")"""
+    tag = page.split("/", 1)[1] if "/" in page else None
+    return {"name": "Coolors", "page": "Trending" + (f" / {tag}" if tag else ""), "url": f"https://coolors.co/palettes/{page}",
+            "via": via}
+
+
+def backfill_sources(lib):
+    n = 0
+    for p in lib["palettes"]:
+        if p.get("source"): continue
+        pages = p.get("pages") or ["trending"]
+        pg = "trending" if "trending" in pages else pages[0]
+        p["source"] = coolors_source(pg, "daily top 20" if pg == "trending" else "palette search for a post"); n += 1
+    return n
+
+
+def shot_colours(img, k=6):
+    """the main colours of a palette screenshot, left → right (Coolors-style stripes) — fallback when the page sent none"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return []
+    im = Image.open(img).convert("RGB"); im.thumbnail((160, 160))
+    q = im.quantize(colors=k + 2, method=Image.Quantize.MEDIANCUT)
+    pal, w, h = q.getpalette(), q.width, q.height
+    px = list(q.get_flattened_data() if hasattr(q, "get_flattened_data") else q.getdata()); total = len(px)
+    stats = {}
+    for i, c in enumerate(px):
+        s_ = stats.setdefault(c, [0, 0]); s_[0] += 1; s_[1] += i % w
+    out = []
+    for c, (cnt, xs) in sorted(stats.items(), key=lambda t: -t[1][0]):
+        if cnt / total < 0.03: continue
+        hx = "%02X%02X%02X" % tuple(pal[c * 3:c * 3 + 3])
+        if any(de(hx, o[1]) < 8 for o in out): continue
+        out.append((xs / cnt, hx))
+        if len(out) >= k: break
+    return ["#" + hx for _, hx in sorted(out)]
+
+
+def ingest_uploads(lib):
+    """studio/palettes/uploads/<id>/palette.json (RM Inbox or `upload`) → library entries; removed uploads leave unless used"""
+    changed, have = 0, {p["upload"]: p for p in lib["palettes"] if p.get("upload")}
+    live = set()
+    for pj in sorted(UPLOADS.glob("*/palette.json")) if UPLOADS.is_dir() else []:
+        try: u = json.loads(pj.read_text())
+        except Exception: continue
+        uid = u.get("id") or pj.parent.name
+        live.add(uid)
+        if uid in have: continue
+        hx = ["#" + norm(h).upper() for h in u.get("hex", []) if norm(h)]
+        shot = pj.parent / u["file"] if u.get("file") else None
+        if len(hx) < 3 and shot and shot.exists(): hx = shot_colours(shot)
+        if len(hx) < 3: continue
+        day = str(u.get("added") or today_ist())[:10]
+        p = {"id": f"p{lib['next']:04d}", "name": u.get("name") or "My palette", "hex": hx,
+             "tags": sorted(set(auto_tags(hx)) | {"editor"}), "url": "https://coolors.co/palette/" + "-".join(h[1:].lower() for h in hx),
+             "first_seen": day, "last_seen": day, "days_trending": 0, "best_rank": None, "pages": ["editor"], "likes": "",
+             "used_by": [], "editor": True, "upload": uid, "note": u.get("note", ""),
+             "source": {"name": "Your screenshot", "page": "RM Inbox upload", "url": None, "via": "editor upload",
+                        "file": str(shot.relative_to(ROOT)) if shot else None}}
+        lib["next"] += 1; lib["palettes"].append(p); changed += 1
+    gone = [p for p in lib["palettes"] if p.get("upload") and p["upload"] not in live and not p.get("used_by")]
+    for p in gone: lib["palettes"].remove(p); changed += 1
+    return changed
+
+
 def lib_load():
-    if LIB.exists(): return json.loads(LIB.read_text())
-    return {"about": "every Coolors trending palette saved by engine/palette_seeds.py daily (top 20 a day) and by post fetches; "
-                     "each post's colorist draws its seeds from here (editor 2026-11-29)", "next": 1, "palettes": []}
+    if LIB.exists(): lib = json.loads(LIB.read_text())
+    else: lib = {"about": "every Coolors trending palette saved by engine/palette_seeds.py daily (top 20 a day) and by post fetches, "
+                          "plus the editor's own palettes uploaded as screenshots (RM Inbox → Artwork → Palettes); each palette's "
+                          "`source` says where it was saved from; each post's colorist draws its seeds from here (editor 2026-11-29)",
+                 "next": 1, "palettes": []}
+    if backfill_sources(lib) + ingest_uploads(lib): lib_save(lib)
+    return lib
 
 
 def lib_save(lib):
@@ -197,7 +275,7 @@ def lib_save(lib):
     LIB.write_text(json.dumps(lib, indent=1, ensure_ascii=False) + "\n")
 
 
-def lib_merge(lib, cards, page, day, rank=False):
+def lib_merge(lib, cards, page, day, rank=False, via=None):
     """add/refresh cards in the library → [ids in card order]"""
     by_key = {tuple(p["hex"]): p for p in lib["palettes"]}
     ids = []
@@ -208,7 +286,8 @@ def lib_merge(lib, cards, page, day, rank=False):
         if not p:
             p = {"id": f"p{lib['next']:04d}", "name": c.get("name") or "untitled", "hex": hx, "tags": auto_tags(hx),
                  "url": "https://coolors.co/palette/" + "-".join(h[1:].lower() for h in hx), "first_seen": day,
-                 "last_seen": day, "days_trending": 0, "best_rank": None, "pages": [], "likes": "", "used_by": []}
+                 "last_seen": day, "days_trending": 0, "best_rank": None, "pages": [], "likes": "", "used_by": [],
+                 "source": coolors_source(page, via or ("daily top 20" if page == "trending" else "palette search for a post"))}
             lib["next"] += 1; lib["palettes"].append(p); by_key[tuple(hx)] = p
         if c.get("likes"): p["likes"] = c["likes"]
         if page not in p["pages"]: p["pages"].append(page)
@@ -247,7 +326,7 @@ def lib_rank(lib, tags, exclude=None):
         if exclude and p["id"] in exclude: continue
         hit = sum(1 for t in tags if t in p.get("tags", []))
         sc = 3 * hit + (2 if age(p.get("last_trending", "")) == 0 else 1 if age(p.get("last_seen", "")) <= 7 else 0)
-        sc += min(p.get("days_trending", 0), 5) * 0.3 - (4 if p["id"] in recent else 0)
+        sc += min(p.get("days_trending", 0), 5) * 0.3 - (4 if p["id"] in recent else 0) + (4 if p.get("editor") else 0)
         out.append((sc, likes(p.get("likes")), p))
     return [p for _, _, p in sorted(out, key=lambda t: (-t[0], -t[1]))]
 
@@ -265,7 +344,7 @@ def daily(a):
         sys.exit(2)
     lib = lib_load()
     before = len(lib["palettes"])
-    ids = lib_merge(lib, cards, "trending", day, rank=True)
+    ids = lib_merge(lib, cards, "trending", day, rank=True, via="daily top 20")
     lib_save(lib)
     byid = {p["id"]: p for p in lib["palettes"]}
     rows = [{"rank": i + 1, **{k: byid[pid][k] for k in ("id", "name", "hex", "tags", "url")}, "likes": byid[pid].get("likes", "")}
@@ -282,7 +361,7 @@ def library_cmd(a):
     tags = [t.strip().lower() for t in (a.tags or "").split(",") if t.strip()]
     for p in lib_rank(lib, tags)[:a.n]:
         print(f"{p['id']} · {' '.join(p['hex'])} · {p['name'][:24]:<24} · trending {p.get('days_trending', 0)}d · "
-              f"tags {','.join(p.get('tags', []))} · used {len(p.get('used_by', []))}")
+              f"tags {','.join(p.get('tags', []))} · used {len(p.get('used_by', []))} · from {p['source']['name']} {p['source']['page']}")
     print(f"– {len(lib['palettes'])} palettes in the library")
 
 
@@ -338,9 +417,23 @@ def sheet(seeds, out):
         for j, h in enumerate(s["hex"]):
             h = norm(h)
             dr.rectangle([int(x0 + 5 + j * w), y0 + 5, int(x0 + 5 + (j + 1) * w), y0 + 80], fill=tuple(int(h[k:k + 2], 16) for k in (0, 2, 4)))
-        dr.text((x0 + 6, y0 + 90), f"{s['id']}  {s['name'][:32]}", fill=(30, 30, 30), font=font)
+        dr.text((x0 + 6, y0 + 90), f"{s['id']}  {'★ yours · ' if s.get('editor') else ''}{s['name'][:32]}", fill=(30, 30, 30), font=font)
     img.save(out, quality=90)
     return out
+
+
+def upload(a):
+    img = Path(a.image)
+    if not img.is_file(): sys.exit(f"✗ palette upload: no file {img}")
+    uid = datetime.now(IST).strftime("%Y%m%d-%H%M%S") + "-" + (re.sub(r"[^a-z0-9]+", "-", (a.name or "palette").lower()).strip("-")[:40] or "palette")
+    d = UPLOADS / uid; d.mkdir(parents=True, exist_ok=True)
+    name = "shot" + (img.suffix.lower() or ".jpg"); shutil.copy(img, d / name)
+    hx = ["#" + norm(h).upper() for h in (a.hex or "").split(",") if norm(h)]
+    (d / "palette.json").write_text(json.dumps({"id": uid, "name": a.name or "My palette", "note": a.note or "", "hex": hx, "file": name,
+                                                "added": datetime.now(IST).isoformat(timespec="seconds"), "by": "chat"}, indent=1) + "\n")
+    p = next((p for p in lib_load()["palettes"] if p.get("upload") == uid), None)
+    if not p: sys.exit(f"✗ palette upload: couldn't read ≥ 3 colours off {img.name} — pass --hex")
+    print(f"✓ palette upload · {p['id']} · {' '.join(p['hex'])} · studio/palettes/uploads/{uid}/")
 
 
 def fetch(a):
@@ -351,7 +444,7 @@ def fetch(a):
     pages = coolors(tags)
     lib = lib_load()
     for pgn, cards in pages.items():
-        if cards: lib_merge(lib, cards, pgn, day, rank=(pgn == "trending"))
+        if cards: lib_merge(lib, cards, pgn, day, rank=(pgn == "trending"), via=f"palette search for {d.name}")
     source = "studio/palettes/library.json (Coolors trending, saved daily)"
     live = sum(len(c) for c in pages.values())
     if lib["palettes"]:
@@ -370,7 +463,7 @@ def fetch(a):
            "live_today": live, "tags": tags,
            "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; "
                    "≥ 3 tokens within ΔE 6 of one seed fails",
-           "seeds": [{k: s_[k] for k in ("id", "name", "hex", "tags", "likes", "days_trending", "last_seen", "url") if k in s_}
+           "seeds": [{k: s_[k] for k in ("id", "name", "hex", "tags", "likes", "days_trending", "last_seen", "url", "editor", "note", "source") if k in s_}
                      | ({"used_recently": True} if s_["id"] in recent else {}) for s_ in picked], "shelf": brief}
     (d / "palette-seeds.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     sh = sheet(picked, d / "palette-seeds.jpg") if picked else None
@@ -464,11 +557,13 @@ def main():
     sp.add_parser("tags")
     dl = sp.add_parser("daily"); dl.add_argument("--n", type=int, default=20); dl.add_argument("--force", action="store_true")
     lb = sp.add_parser("library"); lb.add_argument("--tags", default=""); lb.add_argument("--n", type=int, default=30)
+    up = sp.add_parser("upload"); up.add_argument("image"); up.add_argument("--name"); up.add_argument("--note"); up.add_argument("--hex")
     a = ap.parse_args()
     if a.cmd == "fetch": fetch(a)
     elif a.cmd == "check": check(a)
     elif a.cmd == "daily": daily(a)
     elif a.cmd == "library": library_cmd(a)
+    elif a.cmd == "upload": upload(a)
     elif a.cmd == "tags": print("colours:", ", ".join(COLOURS)); print("moods:  ", ", ".join(MOODS))
     elif a.sub == "add": shelf_add(a)
     else: shelf_list(a)

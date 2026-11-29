@@ -45,6 +45,10 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
   the last 5 posts) → ~24 seeds, ids p…. Every post draws on ≥ 1 (`seeds.used`, gate fails otherwise) and the use is logged in the
   library. Raw material: take 1–3, reshape with this file (60/30/10, true black, tinted type, spike last); ≥ 3 tokens within ΔE 6 of
   one seed = copy (gate fails).
+- **The editor's own palettes** (editor 2026-11-29: "a button that I can ss a palette and upload for it to be considered"): RM Inbox →
+  Artwork → Palettes uploads a screenshot → `studio/palettes/uploads/<id>/` → joined to the library (tag `editor`, "★ yours" on the
+  sheet) and ranked above trending ones. Treat one as the editor's direction for the post's mood, still reshaped, never copied whole.
+  Every library entry's `source` names where it was saved from (Coolors page + daily run / a post's search, or the editor's upload).
 - `studio/palettes/shelf.json`: every palette the editor rated in /rate. Loved = direction (lands below as a named palette), wrong = never
   that accent+ground again (gate fails ΔE < 10), fine = evidence.
 
