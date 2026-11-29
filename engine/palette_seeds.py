@@ -106,7 +106,15 @@ def scrape(urls):
         from playwright.sync_api import sync_playwright
         out = {}
         with sync_playwright() as p:
-            b = p.chromium.launch(); pg = b.new_page()
+            try:
+                b = p.chromium.launch()
+            except Exception:  # noqa: BLE001 — cloud machines ship a different Chromium revision (poster.py does the same)
+                import glob
+                exe = next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
+                if not exe:
+                    raise
+                b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            pg = b.new_page()
             for u in urls:
                 try:
                     pg.goto(u, wait_until="domcontentloaded", timeout=60000)
