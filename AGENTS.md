@@ -93,7 +93,7 @@ VO before animation is cheap (≈ one script’s worth of ElevenLabs characters,
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render. Any new colour mid-build goes to `approve`, never straight into the code.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
-- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate). `/rate` asks for a colour verdict (loved / fine / wrong) → `studio/palettes/shelf.json` + the learner writes it into `studio/COLOR.md`; a "wrong" accent+ground never comes back (gate).
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate). `/rate` judges a colour verdict from the editor's notes, never asks (loved / fine / wrong; silent publish = fine) → `studio/palettes/shelf.json` + the learner writes it into `studio/COLOR.md`; a "wrong" accent+ground never comes back (gate).
 
 ## Remotion rules (replace the old Claude-Design export rules)
 

@@ -29,15 +29,15 @@ def poster(name):
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-pj = poster(f"{SLUG}-v2-cover")
+pj = poster(f"{SLUG}-v3-cover")
 ct = pj.get("coverTest", {})
-s3 = poster(f"{SLUG}-v2-s3")
-cover = {"type": "cover", "poster": f"{SLUG}-v2-cover", "look": ct.get("look", pj.get("look", "two-lakh-bundles-cover")),
+s3 = poster(f"{SLUG}-v3-s3")
+cover = {"type": "cover", "poster": f"{SLUG}-v3-cover", "look": ct.get("look", pj.get("look", "two-lakh-bundles-cover")),
          "slot": "signature", "component": "HOOK", "kicker": "", "title": pj.get("title", "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled."), "sub": "",
          "source": "claude:poster-artist cover (loop)", "chromeInk": "light", "chromeColors": chrome(1), "palette": pal(1), "coverTest": ct,
-         "clip": {"src": f"studio/posters/{SLUG}-v2-cover/loop.mp4", "from": 0, "to": 4, "y": 0.5}, "hold": 2.5}
+         "clip": {"src": f"studio/posters/{SLUG}-v3-cover/loop.mp4", "from": 0, "to": 4, "y": 0.5}, "hold": 2.5}
 s3c = s3.get("copy", ["Kalyan Jewellers borrows gold and repays in gold.", "", "Cheaper debt is one part. What about sales?", "Follow Rupee Mechanics"])
-slide3 = clip(3, src=f"studio/posters/{SLUG}-v2-s3/poster.png", kind="character", look=s3.get("look", "borrowed-gold-scale"), slot="signature-follow", component="BODY 1",
+slide3 = clip(3, src=f"studio/posters/{SLUG}-v3-s3/poster.png", kind="character", look=s3.get("look", "borrowed-gold-scale"), slot="signature-follow", component="BODY 1",
               source="claude:poster-artist slide-3 art", art=s3.get("art", "the cover's character on a bank's scale, handing back fewer rupees for the same gold"), textOn="open-space",
               follow=s3.get("follow", "foresight-risk"), followCarrier=s3.get("followCarrier", "inlaid into the bank counter's velvet front under its brass rail, set as the counter's own lettering beside a thin brass inlay line"), coverEcho=s3.get("coverEcho", {}),
               artFact=s3.get("artFact", "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper"),
@@ -114,7 +114,7 @@ data = {"story": SLUG, "title": "Same ₹1 lakh: gold vs Kalyan Jewellers", "the
         "fonts": {"head": "Familjen Grotesk", "body": "Satoshi"}, "supersample": 2,
         "acronyms": ["ATM", "CTA", "NSE", "MCX", "Q2", "Q3", "FY27"],
         "slides": slides, "caption": caption, "lens": "stock", "postDate": "2026-11-30",
-        "version": "v2 — your-money shape, the cold reader (editor 2026-11-29: 'learn the mistakes … re-render the Kalyan one')",
+        "version": "v3 — the new colorist (Coolors seeds) + peacocks (editor 2026-11-29: 'generate the kalyan post with new coloursit skills woth peakcocks'); copy and facts as v2",
         "shape": "your-money",
         "shapeWhy": "gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart",
         "insight": {"line": "Kalyan Jewellers borrows gold and repays in gold: cheaper gold means fewer rupees to repay.", "slide": 3},

@@ -1,0 +1,321 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#111850}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#111850}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#h{position:absolute;left:72px;top:128px;font-family:'Familjen Grotesk',Arial,sans-serif;font-weight:700;font-size:96px;line-height:1.02;color:#F5EDE6;letter-spacing:-0.015em}
+#h span{display:block;white-space:nowrap}
+#open{position:absolute;left:72px;top:1060px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.18;color:#F5EDE6}
+#open span{display:block;white-space:nowrap}
+#follow{position:absolute;left:72px;top:1208px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#B5F6EF;letter-spacing:0.01em}
+.lab{position:absolute;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
+.ptag{padding:9px 16px 10px;border:1.5px solid #7A5228;border-radius:6px;background:rgba(8,10,44,0.62);color:#F5EDE6}
+#bank{color:#3A2410}
+#mayL{color:#F5EDE6}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <linearGradient id="goldFront" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C2904E"/><stop offset="0.3" stop-color="#DAB29A"/><stop offset="0.72" stop-color="#C2904E"/><stop offset="1" stop-color="#7A5228"/>
+  </linearGradient>
+  <linearGradient id="goldTop" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#C2904E"/><stop offset="0.6" stop-color="#DAB29A"/><stop offset="1" stop-color="#C2904E"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#DAB29A"/><stop offset="0.45" stop-color="#C2904E"/><stop offset="1" stop-color="#7A5228"/>
+  </linearGradient>
+  <linearGradient id="brassH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7A5228"/><stop offset="0.4" stop-color="#DAB29A"/><stop offset="1" stop-color="#7A5228"/>
+  </linearGradient>
+  <linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1B2470"/><stop offset="0.4" stop-color="#080A2C"/><stop offset="1" stop-color="#050505"/>
+  </linearGradient>
+  <linearGradient id="noteEdge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#B8B6D4"/><stop offset="0.25" stop-color="#F5EDE6"/><stop offset="1" stop-color="#F5EDE6"/>
+  </linearGradient>
+  <linearGradient id="vestG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#34304E"/><stop offset="0.6" stop-color="#34304E"/><stop offset="1" stop-color="#1B2470"/>
+  </linearGradient>
+  <linearGradient id="counterShadow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#050505" stop-opacity="0"/><stop offset="1" stop-color="#050505" stop-opacity="0.5"/>
+  </linearGradient>
+  <pattern id="edges" width="8" height="3.4" patternUnits="userSpaceOnUse">
+    <rect width="8" height="3.4" fill="none"/><line x1="0" y1="3" x2="8" y2="3" stroke="#B8B6D4" stroke-width="0.9" stroke-opacity="0.75"/>
+  </pattern>
+  <filter id="figShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="16" dy="14"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="tarnish" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -1.15" result="m"/>
+    <feFlood flood-color="#3A2410" flood-opacity="0.22" result="c"/>
+    <feComposite in="c" in2="m" operator="in" result="sp"/>
+    <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge>
+  </filter>
+  <linearGradient id="trainS" gradientUnits="userSpaceOnUse" x1="80" y1="930" x2="-30" y2="690">
+    <stop offset="0" stop-color="#101A0E"/><stop offset="0.5" stop-color="#24361C"/><stop offset="1" stop-color="#3E5A2A"/>
+  </linearGradient>
+  <linearGradient id="breastS" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2346B8"/><stop offset="0.35" stop-color="#152A8C"/><stop offset="1" stop-color="#0A1050"/>
+  </linearGradient>
+  <linearGradient id="neckS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0A1050"/><stop offset="0.5" stop-color="#152A8C"/><stop offset="1" stop-color="#2346B8"/>
+  </linearGradient>
+  <linearGradient id="wingS" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7A5228"/><stop offset="1" stop-color="#3A2410"/>
+  </linearGradient>
+</defs>
+
+<g id="scene" transform="translate(35 0) translate(540 1004) scale(1.05) translate(-540 -1004)">
+<!-- ===== the bank's balance ===== -->
+<g id="balance" filter="url(#figShadow)">
+  <!-- strings behind the pans' loads -->
+  <g stroke="#7A5228" stroke-width="2.4">
+    <line x1="365" y1="614" x2="275" y2="878"/><line x1="365" y1="614" x2="455" y2="878"/>
+    <line x1="725" y1="614" x2="635" y2="878"/><line x1="725" y1="614" x2="815" y2="878"/>
+  </g>
+  <!-- pillar, base, fulcrum, pointer -->
+  <rect x="470" y="972" width="150" height="34" rx="4" fill="url(#brass)"/>
+  <rect x="496" y="948" width="98" height="28" rx="4" fill="url(#brassH)"/>
+  <rect x="535" y="612" width="20" height="340" fill="url(#brassH)"/>
+  <path d="M515,566 A30,30 0 0 1 575,566" fill="none" stroke="#7A5228" stroke-width="3"/>
+  <line x1="545" y1="603" x2="545" y2="552" stroke="#DAB29A" stroke-width="4" stroke-linecap="round"/>
+  <rect x="357" y="600" width="376" height="12" rx="6" fill="url(#brass)"/>
+  <circle cx="365" cy="606" r="9" fill="#C2904E"/><circle cx="725" cy="606" r="9" fill="#C2904E"/>
+  <circle cx="545" cy="604" r="15" fill="url(#brass)"/><circle cx="545" cy="604" r="5" fill="#7A5228"/>
+  <!-- the bank's plate on the pillar -->
+  <rect id="bankPlate" x="488" y="698" width="114" height="42" rx="4" fill="#C2904E" stroke="#7A5228" stroke-width="2"/>
+  <!-- pans (back rims) -->
+  <ellipse cx="365" cy="878" rx="92" ry="14" fill="#7A5228"/>
+  <ellipse cx="725" cy="878" rx="92" ry="14" fill="#7A5228"/>
+  <g id="loadL"></g>
+  <g id="loadR"></g>
+  <!-- pans (front bowls) -->
+  <path d="M273,878 C286,922 444,922 457,878 C440,890 290,890 273,878 Z" fill="url(#brass)"/>
+  <path d="M633,878 C646,922 804,922 817,878 C800,890 650,890 633,878 Z" fill="url(#brass)"/>
+</g>
+
+<!-- ===== the jeweller, back for his gold loan ===== -->
+<g id="figure" filter="url(#figShadow)">
+  <!-- far arm resting on the counter -->
+  <path d="M1060,820 L1030,960 L962,994" fill="none" stroke="#B8B6D4" stroke-width="52" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M948,982 C934,982 926,996 934,1004 L972,1006 L976,986 Z" fill="#DAB29A"/>
+  <!-- torso -->
+  <path d="M866,742 C900,708 1012,702 1066,728 L1100,1010 L842,1010 Z" fill="#F5EDE6"/>
+  <path d="M872,748 C890,726 908,720 922,718 L922,824 L944,716 C990,714 1036,720 1064,736 L1092,1010 L852,1010 Z" fill="url(#vestG)"/>
+  <path d="M922,718 L922,824 L944,716" fill="none" stroke="#1B2470" stroke-width="3"/>
+  <circle cx="930" cy="852" r="5" fill="#C2904E"/><circle cx="932" cy="896" r="5" fill="#C2904E"/><circle cx="934" cy="940" r="5" fill="#C2904E"/>
+  <!-- neck + collar -->
+  <path d="M922,660 L968,660 L974,724 L918,724 Z" fill="#DAB29A"/>
+  <path d="M912,716 C934,708 960,708 982,714 L984,734 C960,728 934,728 910,736 Z" fill="#F5EDE6"/>
+  <path d="M910,736 C934,728 960,728 984,734" stroke="#B8B6D4" stroke-width="2" fill="none"/>
+  <!-- head, three-quarter to the left -->
+  <g transform="translate(-2 12)">
+  <ellipse cx="994" cy="618" rx="10" ry="17" fill="#DAB29A"/>
+  <ellipse cx="946" cy="610" rx="50" ry="63" fill="#E8C6B2"/>
+  <path d="M960,548 C992,556 998,600 994,630 C990,662 972,672 952,673 C972,660 980,636 980,610 C980,580 974,560 960,548 Z" fill="#DAB29A"/>
+  <path d="M903,600 C894,620 886,634 896,642 C902,646 912,643 915,637 L911,602 Z" fill="#E8C6B2"/>
+  <path d="M897,640 C902,643 908,642 912,638" fill="none" stroke="#C2904E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M898,606 C896,566 920,544 952,544 C990,544 1004,574 997,622 C993,600 989,590 982,583 C964,592 930,588 909,577 C904,586 900,596 898,606 Z" fill="#161616"/>
+  <!-- the loupe, pushed up on its band -->
+  <path d="M902,588 C930,580 968,582 996,596" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="924" cy="580" rx="15" ry="11" fill="#161616" stroke="#7A5228" stroke-width="4"/>
+  <ellipse cx="921" cy="578" rx="6" ry="4" fill="#34304E"/>
+  <!-- eyes, looking down at the pan -->
+  <path d="M907,604 Q918,598 928,603" fill="none" stroke="#161616" stroke-width="6" stroke-linecap="round"/>
+  <path d="M940,602 Q954,594 968,602" fill="none" stroke="#161616" stroke-width="6" stroke-linecap="round"/>
+  <path d="M942,618 C948,612 962,612 966,618 C960,623 948,623 942,618 Z" fill="#F5EDE6"/>
+  <circle cx="948" cy="619" r="4.6" fill="#161616"/>
+  <path d="M941,617 C948,610 962,610 967,617" fill="none" stroke="#6B4014" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M910,619 C914,615 922,615 925,619 C921,622 914,622 910,619 Z" fill="#F5EDE6"/>
+  <circle cx="914" cy="620" r="3.6" fill="#161616"/>
+  <!-- moustache + mouth -->
+  <path d="M902,655 C910,646 920,647 926,651 C932,647 944,646 952,655 C957,659 962,656 964,650 C961,664 947,666 938,662 C932,660 928,658 926,658 C924,658 921,660 916,662 C908,665 896,663 894,652 C896,657 899,658 902,655 Z" fill="#161616"/>
+  <path d="M916,672 Q926,677 936,670" fill="none" stroke="#6B4014" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- near arm reaching to the pan -->
+  <path d="M884,756 L858,884 L796,792" fill="none" stroke="#B8B6D4" stroke-width="56" stroke-linejoin="round" stroke-linecap="round" transform="translate(4 5)"/>
+  <path d="M884,756 L858,884 L796,792" fill="none" stroke="#F5EDE6" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="held"></g>
+  <!-- the hand on the last bundle, setting it down -->
+  <path d="M816,770 C808,756 792,754 780,760 L776,794 C784,802 802,804 816,796 Z" fill="#E8C6B2"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M784,764 L754,765" stroke="#C2904E" stroke-width="11"/><path d="M784,764 L754,765" stroke="#E8C6B2" stroke-width="8.5"/>
+    <path d="M784,772 L750,773" stroke="#C2904E" stroke-width="11"/><path d="M784,772 L750,773" stroke="#E8C6B2" stroke-width="8.5"/>
+    <path d="M786,786 L768,800" stroke="#C2904E" stroke-width="11"/><path d="M786,786 L768,800" stroke="#E8C6B2" stroke-width="8.5"/>
+  </g>
+  <path d="M780,760 C778,770 778,784 780,794" fill="none" stroke="#DAB29A" stroke-width="3"/>
+</g>
+<!-- the May pile, dashed: one bundle more than now -->
+<path id="ghostR" d="" fill="none" stroke="#F5EDE6" stroke-width="2" stroke-dasharray="7 6" opacity="0.85"/>
+<circle id="may" cx="0" cy="0" r="0.1" fill="none"/>
+<!-- the scale's tags -->
+<circle id="anchorL" cx="365" cy="928" r="0.1" fill="none"/><circle id="anchorR" cx="765" cy="928" r="0.1" fill="none"/>
+</g>
+
+<!-- ===== the cover's peacock, back: it walks in along the bank's counter and audits the gold pan, beak at the biscuits ===== -->
+<g id="peacock" filter="url(#figShadow)">
+  <!-- the closed train, lifted as it walks: one plume rising up-left out of the frame, its eyes shingled along it -->
+  <path id="plume" d="" fill="url(#trainS)"/>
+  <g id="plumeQuills" stroke="#7E8C44" stroke-width="1.2" fill="none" opacity="0.4"></g>
+  <g id="trainEyes"></g>
+  <!-- legs -->
+  <g stroke="#8A7B6A" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M118,956 L112,1001"/><path d="M150,954 L160,1001"/>
+    <path d="M112,1001 L94,1004 M112,1001 L124,1005" stroke-width="5"/>
+    <path d="M160,1001 L146,1005 M160,1001 L178,1004" stroke-width="5"/>
+  </g>
+  <path d="M114,980 L108,982 M156,978 L162,980" stroke="#4A3F36" stroke-width="3" stroke-linecap="round"/>
+  <!-- body, leaning toward the pan -->
+  <path d="M70,900 C80,862 130,846 168,862 C192,874 198,904 186,930 C172,958 140,970 108,970 C84,970 66,958 60,940 C56,926 62,912 70,900 Z" fill="url(#breastS)" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+  <path d="M76,906 C94,892 128,892 148,906 C154,926 144,950 124,960 C100,966 82,958 72,944 C66,930 68,916 76,906 Z" fill="url(#wingS)"/>
+  <g stroke="#3A2410" stroke-width="2.4" fill="none" opacity="0.85">
+    <path d="M80,916 C98,914 116,918 138,928"/><path d="M76,932 C96,932 114,936 134,946"/><path d="M80,948 C96,950 108,954 120,960"/>
+  </g>
+  <path d="M92,904 C110,904 126,910 140,920" stroke="#C2904E" stroke-width="1.6" fill="none" opacity="0.5"/>
+  <!-- neck: stretched up and forward, then bent down to the pan like a question mark -->
+  <path d="M150,872 C156,840 168,808 194,786 C214,770 238,764 256,768 L262,790 C244,788 226,794 212,806 C194,822 186,846 184,880 Z" fill="url(#neckS)" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+  <path d="M178,872 C178,846 186,822 204,804 C218,792 236,784 252,782" fill="none" stroke="#3FA9C8" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+  <!-- head, tipped down at the biscuits -->
+  <g transform="rotate(22 266 782)">
+    <g stroke="#152A8C" stroke-width="2" stroke-linecap="round">
+      <path d="M258,768 L242,738"/><path d="M262,766 L252,733"/><path d="M266,765 L264,731"/><path d="M270,766 L276,733"/><path d="M274,768 L286,738"/>
+      <g fill="#24DED4" stroke="none"><circle cx="242" cy="737" r="3.8"/><circle cx="252" cy="732" r="3.8"/><circle cx="264" cy="730" r="4"/><circle cx="276" cy="732" r="3.8"/><circle cx="286" cy="737" r="3.8"/></g>
+    </g>
+    <ellipse cx="270" cy="780" rx="21" ry="16" fill="#152A8C" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+    <path d="M254,780 C258,770 270,766 280,768" fill="none" stroke="#F5EDE6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M262,790 C270,788 280,784 287,776" fill="none" stroke="#F5EDE6" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="275" cy="777" r="4" fill="#03040F"/><circle cx="276" cy="776" r="1.3" fill="#F5EDE6"/>
+    <path d="M287,772 L310,776 L288,785 Z" fill="#8A7B6A"/>
+    <path d="M288,778 L305,777" stroke="#4A3F36" stroke-width="1.3"/>
+  </g>
+</g>
+
+<!-- the counter in front -->
+<rect x="0" y="976" width="1080" height="28" fill="url(#counterShadow)"/>
+<rect x="-10" y="1004" width="1100" height="26" fill="url(#brass)"/>
+<rect x="-10" y="1030" width="1100" height="330" fill="url(#counterFront)"/>
+<line x1="-10" y1="1031" x2="1090" y2="1031" stroke="#3A2410" stroke-width="2"/>
+<!-- the counter's brass inlay, carrying the follow line as its own lettering -->
+<g id="inlay"><line id="inlayL" x1="0" y1="0" x2="1080" y2="0" stroke="#7A5228" stroke-width="1.6"/><circle id="inlayD" cx="0" cy="0" r="4" fill="#C2904E"/></g>
+</svg>
+<img class="layer" src="build/grain.png" alt="">
+
+<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span>Kalyan Jewellers</span><span>borrows gold and</span><span>repays in gold.</span></div>
+<div class="lab ptag" id="tagL" data-t="object">Gold owed: same grams</div>
+<div class="lab ptag" id="tagR" data-t="object">Repay: fewer rupees</div>
+<div class="lab" id="bank" data-t="object">Bank</div>
+<div class="lab" id="mayL" data-t="object">in May</div>
+<div id="open" data-t="copy"><span>Cheaper debt is one part.</span><span>What about sales?</span></div>
+<div id="follow" data-t="copy">Follow Rupee Mechanics</div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const rnd = (() => { let s = 20261131; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; })();
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const DX = 14, DY = -12, BASE = 874;
+
+// the same gold biscuits as on the cover (same grams owed)
+(() => {
+  const g = el('g', {filter: 'url(#tarnish)'}, document.getElementById('loadL'));
+  const w = 128, n = 6, t = 19, cx = 358;
+  for (let i = 0; i < n; i++) {
+    const j = (rnd() - 0.5) * 6, x0 = cx - w / 2 + j, y1 = BASE - i * t, y0 = y1 - t;
+    el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y1 + DY} L${x0 + w},${y1} Z`, fill: '#7A5228'}, g);
+    el('rect', {x: x0, y: y0, width: w, height: t, rx: 2.5, fill: 'url(#goldFront)'}, g);
+    el('line', {x1: x0 + 3, y1: y0 + 1.2, x2: x0 + w - 3, y2: y0 + 1.2, stroke: '#DAB29A', 'stroke-width': 1.3, 'stroke-opacity': 0.45}, g);
+    el('line', {x1: x0, y1: y1 - 0.6, x2: x0 + w, y2: y1 - 0.6, stroke: '#3A2410', 'stroke-width': 1.5}, g);
+    if (i === n - 1) {
+      el('path', {d: `M${x0},${y0} L${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + DX},${y0 + DY} Z`, fill: 'url(#goldTop)'}, g);
+      el('path', {d: `M${x0 + 24},${y0 - 3} L${x0 + w - 18},${y0 - 3} L${x0 + w - 11},${y0 - 9} L${x0 + 31},${y0 - 9} Z`, fill: 'none', stroke: '#7A5228', 'stroke-width': 1.3}, g);
+    }
+  }
+})();
+
+// rupee bundles: 3 on the pan + the 4th in his hand; the ghost is the May pile (gold 1.26× dearer then: ₹1,57,859 vs ₹1,25,350 per 10 g)
+const bundle = (g, x0, y0, w, t, top) => {
+  el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y0 + t + DY} L${x0 + w},${y0 + t} Z`, fill: '#B8B6D4'}, g);
+  el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y0 + t + DY} L${x0 + w},${y0 + t} Z`, fill: 'url(#edges)'}, g);
+  el('rect', {x: x0, y: y0, width: w, height: t, fill: 'url(#noteEdge)'}, g);
+  el('rect', {x: x0, y: y0, width: w, height: t, fill: 'url(#edges)'}, g);
+  el('rect', {x: x0 + w / 2 - 10, y: y0, width: 22, height: t, fill: '#E8C6B2'}, g);
+  el('line', {x1: x0, y1: y0 + t - 0.5, x2: x0 + w, y2: y0 + t - 0.5, stroke: '#34304E', 'stroke-width': 1.3}, g);
+  if (top) {
+    el('path', {d: `M${x0},${y0} L${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + DX},${y0 + DY} Z`, fill: '#F5EDE6'}, g);
+    el('path', {d: `M${x0 + w / 2 - 10},${y0} L${x0 + w / 2 + 12},${y0} L${x0 + w / 2 + 12 + DX},${y0 + DY} L${x0 + w / 2 - 10 + DX},${y0 + DY} Z`, fill: '#E8C6B2'}, g);
+  }
+};
+(() => {
+  const g = document.getElementById('loadR');
+  const w = 128, t = 24, cx = 718;
+  for (let i = 0; i < 3; i++) { const j = (rnd() - 0.5) * 6; bundle(g, cx - w / 2 + j, BASE - (i + 1) * t, w, t, i === 2); }
+  // the 4th, a hair above the pile, tilted as it is set down
+  const h = el('g', {transform: `rotate(-2.5 ${cx + w / 2} ${BASE - 3 * t})`}, document.getElementById('held'));
+  bundle(h, cx - w / 2 + 3, BASE - 4 * t - 3, w, t, true);
+  // ghost of the May pile: 4 bundles × 1.26
+  const gh = 4 * t * 1.26, x0 = cx - w / 2 - 2, x1 = cx + w / 2 + 2, yt = BASE - gh, yn = BASE - 4 * t - 3;
+  document.getElementById('ghostR').setAttribute('d',
+    `M${x0},${yn} L${x0},${yt} L${x1},${yt} L${x1},${yn} M${x0},${yt} L${x0 + DX},${yt + DY} L${x1 + DX},${yt + DY} L${x1},${yt} M${x1 + DX},${yt + DY} L${x1 + DX},${yn + DY}`);
+  const m = document.getElementById('may');
+  m.setAttribute('cx', (x0 - 12).toFixed(1)); m.setAttribute('cy', (yt + (yn - yt) / 2).toFixed(1));
+})();
+
+// the peacock's closed train: a plume from the rump (82,926) rising up-left out of frame; eyes shingled along it, all muted
+// (no lit eye on this slide: its turquoise is the crest and the follow line)
+(() => {
+  const R0 = [82, 926], ang = Math.atan2(700 - 926, -40 - 82), ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+  const at = (d, o) => [R0[0] + ux * d + nx * o, R0[1] + uy * d + ny * o];
+  const half = d => 16 + 46 * Math.min(1, d / 200);
+  const L = [], Rr = [];
+  for (let d = 0; d <= 320; d += 16) { L.push(at(d, half(d))); Rr.push(at(d, -half(d))); }
+  document.getElementById('plume').setAttribute('d', 'M' + L.concat(Rr.reverse()).map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' L') + ' Z');
+  const q = document.getElementById('plumeQuills');
+  for (const o of [-0.7, -0.35, 0, 0.35, 0.7]) {
+    const pts = []; for (let d = 6; d <= 320; d += 20) pts.push(at(d, o * half(d)));
+    el('path', {d: 'M' + pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' L')}, q);
+  }
+  const g = document.getElementById('trainEyes'), deg = ang * 180 / Math.PI;
+  const spots = [];
+  for (const [d, k] of [[70, 0], [112, 1], [154, 0], [196, 1], [238, 0], [280, 1]]) {
+    const offs = k ? [-0.5, 0.5] : [-0.95, 0, 0.95];
+    for (const o of offs) spots.push([d, o * half(d) * 0.62]);
+  }
+  for (const [d, o] of spots) {
+    const [x, y] = at(d, o), w = 16 + d * 0.035, l = w * 1.3;
+    const e = el('g', {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg + 90).toFixed(1)})`, opacity: 0.5}, g);
+    for (let k = 0; k < 9; k++) { const t = (-80 + k * 20) * Math.PI / 180, sx = 0.5 * w * Math.sin(t), sy = -0.5 * l * Math.cos(t);
+      el('line', {x1: sx, y1: sy, x2: sx + 0.25 * l * Math.sin(t), y2: sy - 0.25 * l * Math.cos(t), stroke: '#7E8C44', 'stroke-width': 1.2, 'stroke-linecap': 'round'}, e); }
+    el('ellipse', {cx: 0, cy: 0, rx: w / 2, ry: l / 2, fill: '#7E8C44'}, e);
+    el('ellipse', {cx: 0, cy: l * 0.05, rx: w * 0.4, ry: l * 0.38, fill: '#C2904E'}, e);
+    el('ellipse', {cx: 0, cy: l * 0.1, rx: w * 0.29, ry: l * 0.28, fill: '#24DED4'}, e);
+    el('path', {d: `M0,${l * 0.3} C${-w * 0.24},${l * 0.14} ${-w * 0.2},${-l * 0.08} 0,${l * 0.04} C${w * 0.2},${-l * 0.08} ${w * 0.24},${l * 0.14} 0,${l * 0.3} Z`, fill: '#120B3A'}, e);
+    el('circle', {cx: -w * 0.07, cy: l * 0.03, r: 1.4, fill: '#E4FFFB', opacity: 0.7}, e);
+  }
+})();
+
+window.posterReady = async () => {
+  await PK.fonts();
+  const box = id => document.getElementById(id).getBoundingClientRect();
+  const put = (id, x, y, ax, ay) => { const e = document.getElementById(id), r = e.getBoundingClientRect();
+    e.style.left = (x - ax * r.width).toFixed(1) + 'px'; e.style.top = (y - ay * r.height).toFixed(1) + 'px'; };
+  let a = box('anchorL'); put('tagL', a.x, a.y, 0.5, 0);
+  a = box('anchorR'); put('tagR', a.x, a.y, 0.5, 0);
+  a = box('bankPlate'); put('bank', a.x + a.width / 2, a.y + a.height / 2 + 1, 0.5, 0.5);
+  a = box('ghostR'); { const pole = box('bank'), gapL = pole.x + pole.width / 2 + 12, gapR = a.x;
+    put('mayL', (gapL + gapR) / 2, a.y + a.height / 2, 0.5, 0.5); }   // v3: centred between the pole and the dashed May stack (desk 2026-11-29)
+  const f = document.getElementById('follow').getBoundingClientRect(), y = (f.top + f.bottom) / 2 + 1;
+  const L = document.getElementById('inlayL'), D = document.getElementById('inlayD');
+  L.setAttribute('x1', (f.right + 34).toFixed(1)); L.setAttribute('y1', y.toFixed(1)); L.setAttribute('y2', y.toFixed(1));
+  D.setAttribute('cx', (f.right + 22).toFixed(1)); D.setAttribute('cy', y.toFixed(1));
+};
+</script>
+</body></html>

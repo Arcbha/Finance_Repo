@@ -17,3 +17,13 @@ Ruling (gold -20% / "under ₹80,000"): the -20% is fair as a rounded figure (bo
 
 ### Loop 2 (29 Nov)
 Re-read slides 1, 2, 4, 6: all three fixes landed (cover and slide 2 "about", slide 2 dated, slide 4 "July-September ended", "Kalyan Jewellers said", slide 6 sentence). Slide 2 intro rewrite accepted. Verdict: PASS. Cold read: PASS.
+
+## Final (v3 peacock, 29 Nov)
+Verdict: 2 small fixes, no story or figure change. Cold read: PASS.
+Copy, figures and sources unchanged from v2 (all re-read on the renders: 80,000 / -20% / 1.86 lakh / +86% on slides 1-2; slides 4-7 as v2). Colour left to the colorist.
+Cover honesty: holds. The gold half stops inside the dashed arc (about 0.8x) and is smaller, the Kalyan half runs well past it (about 1.9x), the plaques carry the exact figures, "about" kept. Caveat (not a fix): the right half is also taller and wider, so by area it looks more than 1.86x; acceptable as a metaphor because the plaques and the arc label carry the real numbers. The lit eye on the Kalyan side is the focal point; the arc is labelled "Rs 1 lakh".
+Fixes:
+1. S1 cover, bottom plaques: the "Rs 1.86 lakh . +86%" line touches the plaque's bottom edge and "Swipe ->" sits on the plaque border. Add a few px of padding inside the plaque and move Swipe clear below it.
+2. S3: the "in May" label floats beside the "Bank" tag and is crossed by the scale pole; fold it into the tag ("Bank, in May") or move it off the pole. The "Repay: fewer rupees" label also overlaps the stand's base; shift it right a few px.
+Checked OK: peacock art does not hurt legibility on 2-8 (feathers sit in the tray band, clear of text); slide 3 peacock beside the gold pan supports the "same grams" line; follow line on slide 3 in accent, solo follow slide 8, no recap, no outlet named, no advice, no stale calendar hook.
+Audit note: "Follow visible" and "Follow accent" fail only because OCR (tesseract) is not installed here; both follow lines are visible on slides 3 and 8 in the renders. Install tesseract and re-run the audit before publish.
