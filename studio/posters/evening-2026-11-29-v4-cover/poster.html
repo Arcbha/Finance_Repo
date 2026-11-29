@@ -7,19 +7,21 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-#claim{position:absolute;left:72px;top:138px;font-family:'Bodoni Moda',Georgia,serif;color:#0C3530;font-variation-settings:'opsz' 96}
-#claim span{display:block;white-space:nowrap}
-#claim .big{font-weight:800;font-size:128px;line-height:1;letter-spacing:-0.015em;margin-bottom:18px}
-#claim .rest{font-weight:700;font-size:70px;line-height:1.08}
-#claim .loss{color:#66685A;display:inline}
-#claim .gain{color:#006B5A;font-style:italic;font-weight:800}
-#tag{position:absolute;left:74px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:26px;color:#3E5F5A;letter-spacing:0.02em}
-.lab{position:absolute;font-family:'Satoshi',Arial,sans-serif;white-space:nowrap}
+#claim{position:absolute;left:72px;top:136px;font-family:'General Sans',Arial,sans-serif;font-weight:700;font-size:128px;line-height:1.0;letter-spacing:-0.02em;color:#0C3530}
+#claim .ln{display:block;white-space:nowrap}
+#claim .gain{color:#006B5A}
+#sub{position:absolute;left:72px;width:540px;font-family:'General Sans',Arial,sans-serif;font-weight:500;font-size:44px;line-height:1.2;color:#0C3530}
+#sub b{font-weight:700}
+#sub .up{color:#006B5A}
+#sub .dn{color:#66685A}
+#sub .when{display:block;margin-top:14px;font-weight:500;font-size:26px;line-height:1.2;color:#3E5F5A}
+#tag{position:absolute;left:72px;font-family:'General Sans',Arial,sans-serif;font-weight:600;font-size:26px;color:#3E5F5A;letter-spacing:0.02em}
+.lab{position:absolute;font-family:'General Sans',Arial,sans-serif;white-space:nowrap}
 .lab .k{display:block;font-weight:500;font-size:22px;color:#3E5F5A;line-height:1.15}
 .lab .v{display:block;font-weight:700;line-height:1.08;margin-top:4px}
 #labG .v{font-size:32px;color:#66685A}
 #labK .v{font-size:36px;color:#006B5A}
-#knotTag{position:absolute;font-family:'Satoshi',Arial,sans-serif;transform-origin:0 0}
+#knotTag{position:absolute;font-family:'General Sans',Arial,sans-serif;transform-origin:0 0}
 #knotTag .a{display:block;font-weight:700;font-size:23px;color:#0C3530;line-height:1.1}
 #knotTag .b{display:block;font-weight:500;font-size:19px;color:#3E5F5A;line-height:1.2;margin-top:3px}
 </style></head>
@@ -51,17 +53,18 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
 <g id="knot"></g>
 <g id="glints"></g>
 <!-- ghost mark: the ₹1 lakh both feathers were on 27 May -->
-<text id="gl" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="21" fill="#3E5F5A" text-anchor="middle" data-t="object" data-cite="notes.md F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
-<text id="coinR" font-family="'Bodoni Moda',Georgia,serif" font-weight="800" font-size="40" fill="#66685A" text-anchor="middle" dominant-baseline="central" data-t="object">₹</text>
+<text id="gl" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="21" fill="#3E5F5A" text-anchor="middle" data-t="object" data-cite="notes.md F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
+<text id="coinR" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="40" fill="#66685A" text-anchor="middle" dominant-baseline="central" data-t="object">₹</text>
 </svg>
 <img class="layer" src="build/grain.png" alt="">
 
-<div id="claim" data-t="headline"><span class="big">Same ₹1 lakh:</span><span class="rest">gold <span class="loss">shrank,</span></span><span class="rest">Kalyan Jewellers</span><span class="rest gain">nearly doubled.</span></div>
+<div id="claim" data-t="headline"><span class="ln">A gold stock</span><span class="ln"><span class="gain">beat</span> gold itself.</span></div>
+<div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (−20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
 <div id="tag" data-t="copy">NSE: KALYANKJIL</div>
 
-<div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">₹1 lakh in gold</span><span class="v">about ₹80,000</span><span class="v">−20%</span></div>
-<div class="lab" id="labK" data-t="object" data-hero data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">₹1 lakh in Kalyan Jewellers</span><span class="v">about ₹1.86 lakh</span><span class="v">+86%</span></div>
-<div id="knotTag" data-t="object" data-cite="notes.md F2, F14–F15: closes and MCX prices on these dates"><span class="a">₹1 lakh each</span><span class="b">27 May → 27 Nov 2026</span></div>
+<div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">gold</span><span class="v">about ₹80,000</span><span class="v">−20%</span></div>
+<div class="lab" id="labK" data-t="object" data-hero data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers</span><span class="v">₹1.86 lakh</span><span class="v">+86%</span></div>
+<div id="knotTag" data-t="object" data-cite="notes.md F2, F14–F15: closes and MCX prices on these dates"><span class="a">₹1 lakh each</span></div>
 
 <script>
 const NS = 'http://www.w3.org/2000/svg';
@@ -73,7 +76,7 @@ const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return se
 
 // the knot: all three quills leave one point (the same ₹1 lakh)
 const K = {x: 486, y: 1232};
-const L0 = 500;                      // ₹1 lakh = 520 px of feather
+const L0 = 440;                      // ₹1 lakh = 440 px of feather (v5: smaller unit so the plain sub-heading reads clear)
 const SCALE = {ghost: 1.0, gold: 0.794, kalyan: 1.859};   // F18: ₹79,410 / ₹1,85,880 per ₹1 lakh
 
 function curve(o) {
@@ -194,15 +197,16 @@ const kal = feather(document.getElementById('fKalyan'), {kind: 'diamond', theta:
 (() => { const t = document.getElementById('coinR'); t.setAttribute('x', f1(gold.ex)); t.setAttribute('y', f1(gold.ey + 2));
   t.setAttribute('font-size', f1(0.1 * L0 * SCALE.gold * 0.95)); })();
 
+function threadD(w) { return `M${K.x + 14},${K.y - 10} C${K.x + 40},${f1(K.y + 4 + 9 * w)} ${K.x + 60},${f1(K.y - 4 + 6 * w)} ${K.x + 82},${K.y - 4}`; }
 // the knot: a marigold thread wound round the three quills, its tag hanging right
 (() => {
   const g = document.getElementById('knot');
   for (let i = 0; i < 5; i++) el('path', {d: `M${K.x - 16},${K.y - 30 + i * 6} q16,-7 32,0`, fill: 'none', stroke: '#F2A81D', 'stroke-width': 3.2, 'stroke-linecap': 'round'}, g);
-  el('path', {d: `M${K.x + 14},${K.y - 10} C${K.x + 40},${K.y + 4} ${K.x + 60},${K.y - 4} ${K.x + 82},${K.y - 26}`, fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, g);
+  el('path', {id: 'thread', d: threadD(0), fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, g);
   // tag plate
-  const tg = el('g', {transform: `translate(${K.x + 80} ${K.y - 92}) rotate(-7)`}, g);
-  el('rect', {x: 0, y: 0, width: 262, height: 78, rx: 10, fill: '#FFFFFF', stroke: '#0C3530', 'stroke-opacity': 0.16, 'stroke-width': 1.5}, tg);
-  el('circle', {cx: 18, cy: 39, r: 6, fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, tg);
+  const tg = el('g', {transform: `translate(${K.x + 80} ${K.y - 70}) rotate(-7)`}, g);
+  el('rect', {x: 0, y: 0, width: 196, height: 52, rx: 10, fill: '#FFFFFF', stroke: '#0C3530', 'stroke-opacity': 0.16, 'stroke-width': 1.5}, tg);
+  el('circle', {cx: 18, cy: 26, r: 6, fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, tg);
 })();
 
 // prism glints (≤ 1 % of the frame): white fire on the cut, three tints around it
@@ -210,8 +214,13 @@ const kal = feather(document.getElementById('fKalyan'), {kind: 'diamond', theta:
   const g = document.getElementById('glints');
   const R = 0.1 * L0 * SCALE.kalyan, a = rad(kal.ang - 90);
   const ux = Math.cos(a), uy = Math.sin(a);
-  star(g, kal.ex - 0.3 * R, kal.ey - 0.34 * R, 40, '#FFFFFF', 0);
-  star(g, kal.ex - 0.3 * R, kal.ey - 0.34 * R, 16, '#FFFFFF', 45);
+  const m = el('g', {id: 'gMain', transform: `translate(${f1(kal.ex - 0.3 * R)} ${f1(kal.ey - 0.34 * R)})`}, g);
+  const mi = el('g', {id: 'gMainS'}, m);
+  star(mi, 0, 0, 40, '#FFFFFF', 0);
+  star(mi, 0, 0, 16, '#FFFFFF', 45);
+  const tr = el('g', {id: 'gTravel', opacity: 0}, g);
+  star(tr, 0, 0, 22, '#FFFFFF', 0);
+  star(tr, 0, 0, 9, '#FFFFFF', 45);
   star(g, kal.ex + 0.95 * R, kal.ey - 1.25 * R, 14, '#FFF4B8', 10);
   star(g, kal.ex - 1.35 * R, kal.ey - 0.7 * R, 10, '#FFE3C9', 0);
   star(g, kal.ex + 1.5 * R, kal.ey + 0.55 * R, 9, '#D8FBF5', 20);
@@ -221,7 +230,8 @@ const kal = feather(document.getElementById('fKalyan'), {kind: 'diamond', theta:
 window.posterReady = async () => {
   await PK.fonts();
   const c = document.getElementById('claim').getBoundingClientRect();
-  document.getElementById('tag').style.top = (c.bottom + 26) + 'px';
+  const sb = document.getElementById('sub'); sb.style.top = (c.bottom + 24) + 'px';
+  document.getElementById('tag').style.top = (sb.getBoundingClientRect().bottom + 10) + 'px';
   // gold label sits above its drooping coin eye, left column
   const lg = document.getElementById('labG');
   lg.style.left = '72px'; lg.style.top = (gold.ey - 0.1 * L0 * SCALE.gold * 2.4 - 128) + 'px';
@@ -231,7 +241,24 @@ window.posterReady = async () => {
   lk.style.left = (qx + 34) + 'px'; lk.style.top = (qy - 60) + 'px';
   // knot tag text on the plate
   const kt = document.getElementById('knotTag');
-  kt.style.left = (K.x + 80 + 36) + 'px'; kt.style.top = (K.y - 92 + 13) + 'px'; kt.style.transform = 'rotate(-7deg)';
+  kt.style.left = (K.x + 80 + 36) + 'px'; kt.style.top = (K.y - 70 + 12) + 'px'; kt.style.transform = 'rotate(-7deg)';
+};
+
+// the cover loop (t 0→1, t = 0 = the finished poster): Kalyan Jewellers' feather sways from the knot, a glint runs across
+// the diamond and the main star breathes, the knot's thread tail swings; gold's feather stays still (wilted); no text moves
+window.coverLoop = (t) => {
+  const s1 = Math.sin(2 * Math.PI * t);
+  const a = 1.1 * s1;
+  const tf = a ? `rotate(${a.toFixed(3)} ${K.x} ${K.y})` : '';
+  document.getElementById('fKalyan').setAttribute('transform', tf);
+  document.getElementById('glints').setAttribute('transform', tf);
+  document.getElementById('gMainS').setAttribute('transform', t ? `scale(${(1 + 0.3 * Math.sin(4 * Math.PI * t)).toFixed(4)}) rotate(${(12 * s1).toFixed(2)})` : '');
+  const R = 0.1 * L0 * SCALE.kalyan, u = Math.max(0, Math.min(1, (t - 0.15) / 0.55));
+  const gx = kal.ex + (-0.55 + 1.1 * u) * R, gy = kal.ey + (-0.5 + 1.0 * u) * R * 0.9;
+  const tr = document.getElementById('gTravel');
+  tr.setAttribute('transform', `translate(${f1(gx)} ${f1(gy)}) rotate(${(90 * u).toFixed(1)})`);
+  tr.setAttribute('opacity', (Math.sin(Math.PI * u) ** 2).toFixed(3));
+  document.getElementById('thread').setAttribute('d', threadD(s1));
 };
 </script>
 </div>

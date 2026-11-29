@@ -4,47 +4,67 @@
    "role": "object",
    "text": "₹1 lakh",
    "px": 21,
-   "l": 406.78594970703125,
-   "r": 472.61407470703125,
-   "t": 691.7000122070312,
-   "b": 717.7000122070312,
+   "l": 411.09375,
+   "r": 480.90625,
+   "t": 751.4000244140625,
+   "b": 777.4000244140625,
    "cite": "notes.md F18: the same ₹1 lakh on 27 May",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Satoshi"
+    "General Sans"
    ],
    "squeeze": 0
   },
   {
    "role": "object",
    "text": "₹",
-   "px": 37.7,
-   "l": 244.08908081054688,
-   "r": 265.0890808105469,
-   "t": 1021.5999755859375,
-   "b": 1078.5999755859375,
+   "px": 33.2,
+   "l": 271.4750061035156,
+   "r": 292.7250061035156,
+   "t": 1051.199951171875,
+   "b": 1093.199951171875,
    "cite": "",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Bodoni Moda"
+    "General Sans"
    ],
    "squeeze": 0
   },
   {
    "role": "headline",
-   "text": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+   "text": "A gold stock beat gold itself.",
    "px": 128,
    "l": 72,
-   "r": 913.609375,
-   "t": 138,
-   "b": 510.78125,
+   "r": 996.3125,
+   "t": 136,
+   "b": 392,
    "cite": "",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Bodoni Moda"
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "₹1 lakh in Kalyan Jewellers shares became ₹1.86 lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%). 27 May → 27 Nov 2026",
+   "px": 44,
+   "l": 72,
+   "r": 612,
+   "t": 416,
+   "b": 725.171875,
+   "cite": "notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "General Sans"
    ],
    "squeeze": 0
   },
@@ -52,63 +72,67 @@
    "role": "copy",
    "text": "NSE: KALYANKJIL",
    "px": 26,
-   "l": 74,
-   "r": 299.96875,
-   "t": 536.78125,
-   "b": 571.78125,
+   "l": 72,
+   "r": 304.421875,
+   "t": 735.171875,
+   "b": 770.171875,
    "cite": "",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Satoshi"
+    "General Sans"
    ],
    "squeeze": 0
   },
   {
    "role": "object",
-   "text": "₹1 lakh in gold about ₹80,000 −20%",
+   "text": "gold about ₹80,000 −20%",
    "px": 32,
    "l": 72,
-   "r": 301.265625,
-   "t": 824.84375,
-   "b": 927.234375,
+   "r": 295.65625,
+   "t": 858.34375,
+   "b": 960.734375,
    "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Satoshi"
+    "General Sans"
    ],
    "squeeze": 0
   },
   {
    "role": "object",
-   "text": "₹1 lakh in Kalyan Jewellers about ₹1.86 lakh +86%",
+   "text": "Kalyan Jewellers ₹1.86 lakh +86%",
    "px": 36,
-   "l": 691.125,
-   "r": 965.578125,
-   "t": 816.1875,
-   "b": 927.234375,
+   "l": 670.59375,
+   "r": 842.75,
+   "t": 858.890625,
+   "b": 969.9375,
    "cite": "notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5",
    "bleed": false,
    "hero": true,
+   "sub": false,
    "fams": [
-    "Satoshi"
+    "General Sans"
    ],
    "squeeze": 0
   },
   {
    "role": "object",
-   "text": "₹1 lakh each 27 May → 27 Nov 2026",
+   "text": "₹1 lakh each",
    "px": 23,
    "l": 602,
-   "r": 808.5194702148438,
-   "t": 1128.4071044921875,
-   "b": 1203.712890625,
+   "r": 739.2472534179688,
+   "t": 1157.5267333984375,
+   "b": 1199.1082763671875,
    "cite": "notes.md F2, F14–F15: closes and MCX prices on these dates",
    "bleed": false,
    "hero": false,
+   "sub": false,
    "fams": [
-    "Satoshi"
+    "General Sans"
    ],
    "squeeze": 0
   }

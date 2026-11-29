@@ -1,325 +1,103 @@
 {
- "fetched": "2026-11-29T08:03Z",
- "source": "coolors.co",
+ "fetched": "2026-11-29T13:34Z",
+ "source": "studio/palettes/library.json (Coolors trending, saved daily)",
+ "library": true,
+ "live_today": 970,
  "tags": [
   "teal",
-  "navy",
   "gold",
-  "dark"
+  "wedding",
+  "bright",
+  "spring",
+  "turquoise",
+  "white"
  ],
- "rule": "raw material, never the answer: reshape 1–3 seeds with COLOR.md; a palette within ΔE 6 of a seed on ≥ 3 tokens fails",
+ "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; ≥ 3 tokens within ΔE 6 of one seed fails",
  "seeds": [
   {
-   "id": "c01",
-   "name": "Sunny Beach Day",
+   "id": "p0206",
+   "name": "Tropical Sunrise",
    "hex": [
-    "#264653",
-    "#2A9D8F",
-    "#E9C46A",
-    "#F4A261",
-    "#E76F51"
+    "#FF9F1C",
+    "#FFBF69",
+    "#FFFFFF",
+    "#CBF3F0",
+    "#2EC4B6"
    ],
-   "likes": "124.3K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/264653-2a9d8f-e9c46a-f4a261-e76f51"
+   "tags": [
+    "bright",
+    "gold",
+    "orange",
+    "turquoise",
+    "white",
+    "teal"
+   ],
+   "likes": "25.6K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/ff9f1c-ffbf69-ffffff-cbf3f0-2ec4b6"
   },
   {
-   "id": "c02",
-   "name": "Refreshing Summer Fun",
-   "hex": [
-    "#8ECAE6",
-    "#219EBC",
-    "#023047",
-    "#FFB703",
-    "#FB8500"
-   ],
-   "likes": "67.7K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/8ecae6-219ebc-023047-ffb703-fb8500"
-  },
-  {
-   "id": "c03",
-   "name": "Ocean Pearl Delight",
-   "hex": [
-    "#006D77",
-    "#83C5BE",
-    "#EDF6F9",
-    "#FFDDD2",
-    "#E29578"
-   ],
-   "likes": "52.2K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/006d77-83c5be-edf6f9-ffddd2-e29578"
-  },
-  {
-   "id": "c04",
-   "name": "Ocean Blue Serenity",
+   "id": "p0790",
+   "name": "Mango Splash Escape",
    "hex": [
     "#03045E",
-    "#023E8A",
-    "#0077B6",
-    "#0096C7",
-    "#00B4D8",
-    "#48CAE4",
-    "#90E0EF",
-    "#ADE8F4",
-    "#CAF0F8"
+    "#FA8500",
+    "#F4BD65",
+    "#FFFFFF",
+    "#99EDE7",
+    "#2EC4B6",
+    "#009191"
    ],
-   "likes": "41.2K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/03045e-023e8a-0077b6-0096c7-00b4d8-48cae4-90e0ef-ade8f4-caf0f8"
-  },
-  {
-   "id": "c05",
-   "name": "Pastel Dreamland Adventure",
-   "hex": [
-    "#CDB4DB",
-    "#FFC8DD",
-    "#FFAFCC",
-    "#BDE0FE",
-    "#A2D2FF"
-   ],
-   "likes": "87.9K",
-   "page": "trending/navy",
-   "url": "https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff"
-  },
-  {
-   "id": "c06",
-   "name": "Watermelon Sorbet",
-   "hex": [
-    "#EF476F",
-    "#FFD166",
-    "#06D6A0",
-    "#118AB2",
-    "#073B4C"
-   ],
-   "likes": "36.2K",
-   "page": "trending/navy",
-   "url": "https://coolors.co/palette/ef476f-ffd166-06d6a0-118ab2-073b4c"
-  },
-  {
-   "id": "c07",
-   "name": "Fiery Ocean",
-   "hex": [
-    "#780000",
-    "#C1121F",
-    "#FDF0D5",
-    "#003049",
-    "#669BBC"
-   ],
-   "likes": "34.8K",
-   "page": "trending/navy",
-   "url": "https://coolors.co/palette/780000-c1121f-fdf0d5-003049-669bbc"
-  },
-  {
-   "id": "c08",
-   "name": "Purple Raindrops",
-   "hex": [
-    "#F72585",
-    "#B5179E",
-    "#7209B7",
-    "#560BAD",
-    "#480CA8",
-    "#3A0CA3",
-    "#3F37C9",
-    "#4361EE",
-    "#4895EF",
-    "#4CC9F0"
-   ],
-   "likes": "25.3K",
-   "page": "trending/navy",
-   "url": "https://coolors.co/palette/f72585-b5179e-7209b7-560bad-480ca8-3a0ca3-3f37c9-4361ee-4895ef-4cc9f0"
-  },
-  {
-   "id": "c09",
-   "name": "Midnight Sky",
-   "hex": [
-    "#00296B",
-    "#003F88",
-    "#00509D",
-    "#FDC500",
-    "#FFD500"
-   ],
-   "likes": "12K",
-   "page": "trending/gold",
-   "url": "https://coolors.co/palette/00296b-003f88-00509d-fdc500-ffd500"
-  },
-  {
-   "id": "c10",
-   "name": "Spring Green Harmony",
-   "hex": [
-    "#007F5F",
-    "#2B9348",
-    "#55A630",
-    "#80B918",
-    "#AACC00",
-    "#BFD200",
-    "#D4D700",
-    "#DDDF00",
-    "#EEEF20",
-    "#FFFF3F"
-   ],
-   "likes": "11.3K",
-   "page": "trending/gold",
-   "url": "https://coolors.co/palette/007f5f-2b9348-55a630-80b918-aacc00-bfd200-d4d700-dddf00-eeef20-ffff3f"
-  },
-  {
-   "id": "c11",
-   "name": "untitled",
-   "hex": [
-    "#000275",
-    "#0022CC",
-    "#F5BC02",
-    "#F5D000"
+   "tags": [
+    "bright",
+    "cold",
+    "gold",
+    "mint",
+    "orange",
+    "purple",
+    "teal",
+    "turquoise",
+    "white"
    ],
    "likes": "4",
-   "page": "trending/gold",
-   "url": "https://coolors.co/palette/000275-0022cc-f5bc02-f5d000"
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/03045e-fa8500-f4bd65-ffffff-99ede7-2ec4b6-009191"
   },
   {
-   "id": "c12",
+   "id": "p0823",
    "name": "untitled",
    "hex": [
-    "#95A300",
-    "#EFFF3D",
-    "#333333"
+    "#A75596",
+    "#F19D1D",
+    "#052421",
+    "#0A4742",
+    "#0F6B63",
+    "#17A398",
+    "#A6F2EC",
+    "#C9F7F4",
+    "#EDFCFB"
+   ],
+   "tags": [
+    "black",
+    "bright",
+    "cold",
+    "gold",
+    "green",
+    "mint",
+    "pink",
+    "teal",
+    "white",
+    "turquoise"
    ],
    "likes": "4",
-   "page": "trending/gold",
-   "url": "https://coolors.co/palette/95a300-efff3d-333333"
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/a75596-f19d1d-052421-0a4742-0f6b63-17a398-a6f2ec-c9f7f4-edfcfb"
   },
   {
-   "id": "c13",
-   "name": "Midnight Magic",
-   "hex": [
-    "#3A015C",
-    "#4F0147",
-    "#35012C",
-    "#290025",
-    "#11001C"
-   ],
-   "likes": "3,286",
-   "page": "trending/dark",
-   "url": "https://coolors.co/palette/3a015c-4f0147-35012c-290025-11001c"
-  },
-  {
-   "id": "c14",
-   "name": "Warm Earth Tones",
-   "hex": [
-    "#774936",
-    "#6E4230",
-    "#653A2A",
-    "#5C3324",
-    "#532C1E",
-    "#4A2419",
-    "#411D13",
-    "#38160D",
-    "#2F0E07",
-    "#260701"
-   ],
-   "likes": "1,500",
-   "page": "trending/dark",
-   "url": "https://coolors.co/palette/774936-6e4230-653a2a-5c3324-532c1e-4a2419-411d13-38160d-2f0e07-260701"
-  },
-  {
-   "id": "c15",
-   "name": "untitled",
-   "hex": [
-    "#2B2622",
-    "#434343",
-    "#524E4C",
-    "#383330",
-    "#4B4138"
-   ],
-   "likes": "",
-   "page": "trending/dark",
-   "url": "https://coolors.co/palette/2b2622-434343-524e4c-383330-4b4138"
-  },
-  {
-   "id": "c16",
-   "name": "untitled",
-   "hex": [
-    "#254730",
-    "#470E2C",
-    "#2D6C7B",
-    "#162936"
-   ],
-   "likes": "",
-   "page": "trending/dark",
-   "url": "https://coolors.co/palette/254730-470e2c-2d6c7b-162936"
-  },
-  {
-   "id": "c17",
-   "name": "Olive Garden Feast",
-   "hex": [
-    "#606C38",
-    "#283618",
-    "#FEFAE0",
-    "#DDA15E",
-    "#BC6C25"
-   ],
-   "likes": "97.3K",
-   "page": "trending",
-   "url": "https://coolors.co/palette/606c38-283618-fefae0-dda15e-bc6c25"
-  },
-  {
-   "id": "c18",
-   "name": "Golden Summer Fields",
-   "hex": [
-    "#CCD5AE",
-    "#E9EDC9",
-    "#FEFAE0",
-    "#FAEDCD",
-    "#D4A373"
-   ],
-   "likes": "84.8K",
-   "page": "trending",
-   "url": "https://coolors.co/palette/ccd5ae-e9edc9-fefae0-faedcd-d4a373"
-  },
-  {
-   "id": "c19",
-   "name": "Summer Ocean Breeze",
-   "hex": [
-    "#E63946",
-    "#F1FAEE",
-    "#A8DADC",
-    "#457B9D",
-    "#1D3557"
-   ],
-   "likes": "79K",
-   "page": "trending",
-   "url": "https://coolors.co/palette/e63946-f1faee-a8dadc-457b9d-1d3557"
-  },
-  {
-   "id": "c20",
-   "name": "Black & Gold Elegance",
-   "hex": [
-    "#000000",
-    "#14213D",
-    "#FCA311",
-    "#E5E5E5",
-    "#FFFFFF"
-   ],
-   "likes": "54.4K",
-   "page": "trending",
-   "url": "https://coolors.co/palette/000000-14213d-fca311-e5e5e5-ffffff"
-  },
-  {
-   "id": "c21",
-   "name": "Earthy Green",
-   "hex": [
-    "#CAD2C5",
-    "#84A98C",
-    "#52796F",
-    "#354F52",
-    "#2F3E46"
-   ],
-   "likes": "38.2K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/cad2c5-84a98c-52796f-354f52-2f3e46"
-  },
-  {
-   "id": "c22",
+   "id": "p0011",
    "name": "Dark Sunset",
    "hex": [
     "#335C67",
@@ -328,41 +106,569 @@
     "#9E2A2B",
     "#540B0E"
    ],
+   "tags": [
+    "gold",
+    "maroon",
+    "olive",
+    "peach",
+    "warm",
+    "teal",
+    "wedding",
+    "white"
+   ],
    "likes": "31.3K",
-   "page": "trending/teal",
+   "days_trending": 1,
+   "last_seen": "2026-11-29",
    "url": "https://coolors.co/palette/335c67-fff3b0-e09f3e-9e2a2b-540b0e"
   },
   {
-   "id": "c23",
-   "name": "Summer Dream",
+   "id": "p0048",
+   "name": "Sunny Beach Day",
    "hex": [
-    "#0081A7",
-    "#00AFB9",
-    "#FDFCDC",
-    "#FED9B7",
-    "#F07167"
+    "#001524",
+    "#15616D",
+    "#FFECD1",
+    "#FF7D00",
+    "#78290F"
    ],
-   "likes": "28.7K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/0081a7-00afb9-fdfcdc-fed9b7-f07167"
+   "tags": [
+    "beige",
+    "bright",
+    "green",
+    "maroon",
+    "navy",
+    "neon",
+    "orange",
+    "warm",
+    "teal",
+    "wedding",
+    "white"
+   ],
+   "likes": "15.8K",
+   "days_trending": 1,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/001524-15616d-ffecd1-ff7d00-78290f"
   },
   {
-   "id": "c24",
+   "id": "p0287",
+   "name": "Sweet Summer Melody",
+   "hex": [
+    "#F6BD60",
+    "#F7EDE2",
+    "#F5CAC3",
+    "#84A59D",
+    "#F28482"
+   ],
+   "tags": [
+    "beige",
+    "gold",
+    "gray",
+    "pink",
+    "warm",
+    "teal",
+    "wedding",
+    "spring"
+   ],
+   "likes": "46.1K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/f6bd60-f7ede2-f5cac3-84a59d-f28482"
+  },
+  {
+   "id": "p0202",
+   "name": "Ocean Sunset",
+   "hex": [
+    "#001219",
+    "#005F73",
+    "#0A9396",
+    "#94D2BD",
+    "#E9D8A6",
+    "#EE9B00",
+    "#CA6702",
+    "#BB3E03",
+    "#AE2012",
+    "#9B2226"
+   ],
+   "tags": [
+    "black",
+    "blue",
+    "bright",
+    "cold",
+    "gold",
+    "maroon",
+    "mint",
+    "orange",
+    "peach",
+    "red",
+    "teal",
+    "warm",
+    "white"
+   ],
+   "likes": "24.7K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/001219-005f73-0a9396-94d2bd-e9d8a6-ee9b00-ca6702-bb3e03-ae2012-9b2226"
+  },
+  {
+   "id": "p0218",
+   "name": "Candy Pop",
+   "hex": [
+    "#9B5DE5",
+    "#F15BB5",
+    "#FEE440",
+    "#00BBF9",
+    "#00F5D4"
+   ],
+   "tags": [
+    "bright",
+    "cold",
+    "cyan",
+    "pink",
+    "turquoise",
+    "violet",
+    "yellow",
+    "teal",
+    "spring"
+   ],
+   "likes": "23.6K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/9b5de5-f15bb5-fee440-00bbf9-00f5d4"
+  },
+  {
+   "id": "p0208",
+   "name": "Contrast Pop",
+   "hex": [
+    "#011627",
+    "#FDFFFC",
+    "#2EC4B6",
+    "#E71D36",
+    "#FF9F1C"
+   ],
+   "tags": [
+    "bright",
+    "navy",
+    "orange",
+    "red",
+    "turquoise",
+    "white",
+    "teal"
+   ],
+   "likes": "19.7K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/011627-fdfffc-2ec4b6-e71d36-ff9f1c"
+  },
+  {
+   "id": "p0205",
+   "name": "Oceanic Cactus",
+   "hex": [
+    "#1A535C",
+    "#4ECDC4",
+    "#F7FFF7",
+    "#FF6B6B",
+    "#FFE66D"
+   ],
+   "tags": [
+    "coral",
+    "green",
+    "turquoise",
+    "white",
+    "yellow",
+    "teal",
+    "spring"
+   ],
+   "likes": "18K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/1a535c-4ecdc4-f7fff7-ff6b6b-ffe66d"
+  },
+  {
+   "id": "p0203",
    "name": "Ocean Breeze",
    "hex": [
-    "#03045E",
-    "#0077B6",
-    "#00B4D8",
-    "#90E0EF",
-    "#CAF0F8"
+    "#16697A",
+    "#489FB5",
+    "#82C0CC",
+    "#EDE7E3",
+    "#FFA62B"
    ],
-   "likes": "28.6K",
-   "page": "trending/teal",
-   "url": "https://coolors.co/palette/03045e-0077b6-00b4d8-90e0ef-caf0f8"
+   "tags": [
+    "bright",
+    "cold",
+    "cyan",
+    "gold",
+    "green",
+    "white",
+    "teal"
+   ],
+   "likes": "10.3K",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/16697a-489fb5-82c0cc-ede7e3-ffa62b"
+  },
+  {
+   "id": "p0269",
+   "name": "Autumn Splendor",
+   "hex": [
+    "#F08700",
+    "#F49F0A",
+    "#EFCA08",
+    "#00A6A6",
+    "#BBDEF0"
+   ],
+   "tags": [
+    "bright",
+    "gold",
+    "orange",
+    "teal",
+    "warm",
+    "white",
+    "yellow"
+   ],
+   "likes": "3,239",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/f08700-f49f0a-efca08-00a6a6-bbdef0"
+  },
+  {
+   "id": "p0272",
+   "name": "Neon Skyline",
+   "hex": [
+    "#011627",
+    "#FF3366",
+    "#2EC4B6",
+    "#F6F7F8",
+    "#20A4F3"
+   ],
+   "tags": [
+    "blue",
+    "bright",
+    "magenta",
+    "navy",
+    "turquoise",
+    "white",
+    "teal"
+   ],
+   "likes": "2,839",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/011627-ff3366-2ec4b6-f6f7f8-20a4f3"
+  },
+  {
+   "id": "p0211",
+   "name": "Sugar Rush Bliss",
+   "hex": [
+    "#B7AD99",
+    "#FF4365",
+    "#030301",
+    "#00D9C0",
+    "#FFFFF3"
+   ],
+   "tags": [
+    "beige",
+    "black",
+    "bright",
+    "magenta",
+    "turquoise",
+    "white",
+    "teal"
+   ],
+   "likes": "2,045",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/b7ad99-ff4365-030301-00d9c0-fffff3"
+  },
+  {
+   "id": "p0472",
+   "name": "Rainbow Veteran Parade",
+   "hex": [
+    "#A0A34C",
+    "#912A01",
+    "#FE8601",
+    "#8198CC",
+    "#C77C83",
+    "#3C5013",
+    "#D4AA72",
+    "#F0BE5B",
+    "#ECEAEB",
+    "#C1BD8E"
+   ],
+   "tags": [
+    "beige",
+    "bright",
+    "gold",
+    "gray",
+    "green",
+    "lime",
+    "maroon",
+    "orange",
+    "peach",
+    "pink",
+    "warm",
+    "white",
+    "wedding"
+   ],
+   "likes": "2",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/a0a34c-912a01-fe8601-8198cc-c77c83-3c5013-d4aa72-f0be5b-eceaeb-c1bd8e"
+  },
+  {
+   "id": "p0251",
+   "name": "untitled",
+   "hex": [
+    "#000000",
+    "#55828B",
+    "#840032",
+    "#E59500",
+    "#F4F4F6",
+    "#FAF33E"
+   ],
+   "tags": [
+    "black",
+    "bright",
+    "gold",
+    "gray",
+    "maroon",
+    "warm",
+    "white",
+    "yellow",
+    "teal"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/000000-55828b-840032-e59500-f4f4f6-faf33e"
+  },
+  {
+   "id": "p0318",
+   "name": "untitled",
+   "hex": [
+    "#0E7C7B",
+    "#16324F",
+    "#37323E",
+    "#B4654A",
+    "#F6AE2D",
+    "#FDFFFF"
+   ],
+   "tags": [
+    "bright",
+    "brown",
+    "gold",
+    "navy",
+    "teal",
+    "white"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/0e7c7b-16324f-37323e-b4654a-f6ae2d-fdffff"
+  },
+  {
+   "id": "p0485",
+   "name": "Banana Picnic Sunshine",
+   "hex": [
+    "#444F05",
+    "#E3AD07",
+    "#EFB902",
+    "#F9E02D",
+    "#D3DB7B",
+    "#FDFF85",
+    "#FDFF9D",
+    "#FDFFB1",
+    "#FDFFD7",
+    "#FDFFFC"
+   ],
+   "tags": [
+    "beige",
+    "bright",
+    "brown",
+    "gold",
+    "lime",
+    "monochromatic",
+    "peach",
+    "warm",
+    "white",
+    "yellow",
+    "wedding"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/444f05-e3ad07-efb902-f9e02d-d3db7b-fdff85-fdff9d-fdffb1-fdffd7-fdfffc"
+  },
+  {
+   "id": "p0786",
+   "name": "untitled",
+   "hex": [
+    "#372ACB",
+    "#009FF5",
+    "#FFFFFF",
+    "#12A57C",
+    "#025849"
+   ],
+   "tags": [
+    "blue",
+    "bright",
+    "cold",
+    "green",
+    "teal",
+    "violet",
+    "white",
+    "turquoise"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/372acb-009ff5-ffffff-12a57c-025849"
+  },
+  {
+   "id": "p0792",
+   "name": "untitled",
+   "hex": [
+    "#0BB2AD",
+    "#005C52",
+    "#9FC030",
+    "#D5D58D",
+    "#FFFFFF"
+   ],
+   "tags": [
+    "bright",
+    "green",
+    "lime",
+    "teal",
+    "white",
+    "turquoise"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/0bb2ad-005c52-9fc030-d5d58d-ffffff"
+  },
+  {
+   "id": "p0811",
+   "name": "untitled",
+   "hex": [
+    "#19535F",
+    "#0B7A75",
+    "#BB9F06",
+    "#CBF3F0",
+    "#059DC7"
+   ],
+   "tags": [
+    "cold",
+    "cyan",
+    "gold",
+    "green",
+    "teal",
+    "white",
+    "turquoise"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/19535f-0b7a75-bb9f06-cbf3f0-059dc7"
+  },
+  {
+   "id": "p0821",
+   "name": "untitled",
+   "hex": [
+    "#004E49",
+    "#00726B",
+    "#00A79D",
+    "#7FBB54",
+    "#FDCF0A",
+    "#FFFFFF"
+   ],
+   "tags": [
+    "bright",
+    "cold",
+    "green",
+    "lime",
+    "teal",
+    "white",
+    "yellow",
+    "turquoise"
+   ],
+   "likes": "1",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/004e49-00726b-00a79d-7fbb54-fdcf0a-ffffff"
+  },
+  {
+   "id": "p0331",
+   "name": "untitled",
+   "hex": [
+    "#FFC300",
+    "#3D0C11",
+    "#FFFDE9",
+    "#FFD11A",
+    "#99FFFF"
+   ],
+   "tags": [
+    "bright",
+    "maroon",
+    "turquoise",
+    "warm",
+    "white",
+    "yellow",
+    "gold"
+   ],
+   "likes": "",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/ffc300-3d0c11-fffde9-ffd11a-99ffff"
+  },
+  {
+   "id": "p0337",
+   "name": "untitled",
+   "hex": [
+    "#38A1A8",
+    "#42D1DB",
+    "#E9F542",
+    "#919C05",
+    "#3B959C"
+   ],
+   "tags": [
+    "bright",
+    "cold",
+    "lime",
+    "teal",
+    "turquoise",
+    "yellow",
+    "gold"
+   ],
+   "likes": "",
+   "days_trending": 0,
+   "last_seen": "2026-11-29",
+   "url": "https://coolors.co/palette/38a1a8-42d1db-e9f542-919c05-3b959c"
   }
  ],
  "shelf": {
   "loved": [],
-  "wrong": []
+  "wrong": [
+   {
+    "slug": "evening-2026-11-29-v3-cover",
+    "date": "2026-11-29",
+    "accent": "#24DED4",
+    "ground": [
+     "#080A2C",
+     "#111850",
+     "#1B2470"
+    ],
+    "note": "editor 2026-11-29: \"its violet blue was v bad\""
+   },
+   {
+    "slug": "evening-2026-11-29",
+    "date": "2026-11-29",
+    "accent": "#24DED4",
+    "ground": [
+     "#080A2C",
+     "#111850"
+    ],
+    "note": "editor 2026-11-29: \"its violet blue was v bad\" (v3 navy/violet velvet)"
+   }
+  ]
  }
 }

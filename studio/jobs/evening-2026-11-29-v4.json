@@ -6,15 +6,21 @@
    "stage": "start",
    "at": "2026-11-29T15:37:15Z",
    "note": "Kalyan v4: fresh palette, feather world, plain cover sentence (editor 2026-11-29: 'render the whole post and close this')"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T15:45:16Z"
   }
  ],
  "command": "Kalyan v4: fresh palette, feather world, plain cover sentence (editor 2026-11-29: 'render the whole post and close this')",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "colour all slides + cover/s3 font + headline",
- "updated": "2026-11-29T15:37:19Z",
+ "stage": "slides",
+ "next": "cover (plain sentence, General Sans, loop) + s3 → render/audit → desk + cold read → merge",
+ "updated": "2026-11-29T15:45:18Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
+ "agent": "builder",
+ "progress": "6/8",
  "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
 }

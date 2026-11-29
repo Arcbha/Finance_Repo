@@ -126,7 +126,7 @@ MEASURE_JS = """() => {
     const cite = e.closest('[data-cite]');
     out.push({ role: e.getAttribute('data-t') || 'copy', text: (e.innerText ?? e.textContent).replace(/\\s+/g, ' ').trim(), px: Math.max(...[e, ...e.querySelectorAll('*')].filter(k => [...k.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(k => parseFloat(getComputedStyle(k).fontSize)), 0) || parseFloat(c.fontSize),   // the size the words are set in, not the wrapper's (E-066)
                l: r.left, r: r.right, t: r.top, b: r.bottom, cite: cite ? cite.getAttribute('data-cite') : '',
-               bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero'),
+               bleed: e.hasAttribute('data-bleed'), hero: e.hasAttribute('data-hero'), sub: e.hasAttribute('data-sub'),
                fams: [...new Set([e, ...e.querySelectorAll('*')].filter(k => k.textContent.trim()).map(k => getComputedStyle(k).fontFamily.split(',')[0].replace(/["']/g, '').trim()))],
                squeeze: (() => { let k = e, sx = 1, sy = 1; while (k && k !== document.body) { const t = getComputedStyle(k).transform;
                  if (t && t !== 'none') { const m = new DOMMatrixReadOnly(t); sx *= Math.hypot(m.a, m.b); sy *= Math.hypot(m.c, m.d) } k = k.parentElement }
@@ -312,12 +312,20 @@ def audit(slug, d, spec, m, png):
         check("Carousel chrome zones", not own and not zone, "top bar + footer left to the carousel" if not (own or zone) else
               "; ".join(filter(None, ["own chrome: " + ", ".join(own) if own else "", "text in the bar/footer zone: " + ", ".join(zone) if zone else ""])),
               f"the carousel overlays the wordmark (top {COVER_BAR} px) and Swipe → (bottom {COVER_FOOT} px): no data-t=chrome, nothing in those bands")
-        words = sum(len(re.findall(r"[\w₹$%'’+−-]+", x["text"])) for x in body)
+        # the editor's plain sub-heading under the claim (editor 2026-11-29: "mentioned below in sub-heading that Kalyan rose xx% vs xx%
+        # of gold … spell it out clearly as explaining to a 10-year-old"): only with editorOverrides.coverSub (the editor's words,
+        # verbatim); one data-sub copy line, body size (≤ 48 px), ≤ 30 words, kept out of the 12-word claim budget but still a group
+        sub_ovr = (spec.get("editorOverrides") or {}).get("coverSub")
+        subs = [x for x in body if x.get("sub")] if sub_ovr else []
+        nw = lambda x: len(re.findall(r"[\w₹$%'’+−-]+", x["text"]))
+        sub_ok = len(subs) <= 1 and all(x["role"] == "copy" and x["px"] <= 48 and nw(x) <= 30 for x in subs)
+        words = sum(nw(x) for x in body if x not in subs)
         grp = []
         for x in sorted(body, key=lambda e: e["t"]):
             if not grp or x["t"] - grp[-1]["t"] > 0.5 * max(grp[-1]["px"], x["px"]):
                 grp.append(x)
-        check("Cover budget", words <= 12 and len(grp) <= 3, f"{words} words · {len(grp)} groups",
+        check("Cover budget", words <= 12 and len(grp) <= 3 and sub_ok, f"{words} words · {len(grp)} groups"
+              + (f" · editor sub-heading {nw(subs[0])} words at {subs[0]['px']:.0f} px" if subs else "") + ("" if sub_ok else " · sub-heading must be 1 copy line ≤ 48 px, ≤ 30 words"),
               "studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)")
         ct = spec.get("coverTest") or {}
         probs = [k for k in ("claim", "tension", "focal", "oneThing", "gap") if not ct.get(k)]

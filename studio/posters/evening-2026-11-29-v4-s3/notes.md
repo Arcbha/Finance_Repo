@@ -18,3 +18,6 @@ The cover's diamond-eyed Kalyan Jewellers feather, cut into a quill pen, writes 
 3. slip shortened, nib widened, ink underline + drop added so the nib reads as writing, not an arrow (V-03).
 
 New move: feather-turned-quill-writes-the-loan-slip.
+
+## v5 revision (editor 2026-11-29)
+- Heading face Bodoni Moda 800 → General Sans 700 (96 px, -0.02em); the broken inner-word spacing ("borrow s") is gone; body 44 / footer 28 unchanged, nothing overlaps.

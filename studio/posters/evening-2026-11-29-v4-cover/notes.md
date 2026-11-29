@@ -33,3 +33,16 @@ New move: feather-eye-cut-as-a-brilliant. Display face Bodoni Moda (new to the r
 - Two posters of one post share moves: render the cover first or keep the newMove out of slide 3's moves (registry clash).
 
 Open doubts: the gold feather is small and pale by design; at grid size it may read as a smudge. The ghost quill's dotted line is faint.
+
+## v5 revision (editor 2026-11-29: "This visual direction works")
+- Font: Bodoni Moda broke spacing inside words ("Kaly an") → General Sans 700 claim, 500/700 sub, one family across the poster (labels, tag, ₹ on the coin). Zoomed at 2×: every word sets with normal spacing.
+- Claim: "A gold stock beat gold itself." (6 words, tension "beat") — the conclusion in one plain sentence, per the editor.
+- Sub-heading (44 px, data-sub, editorOverrides.coverSub quotes the editor): "₹1 lakh in Kalyan Jewellers shares became ₹1.86 lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." + "27 May → 27 Nov 2026" small; NSE: KALYANKJIL quiet at 26 px.
+- Feather labels made consistent with the sub (gold · about ₹80,000 · −20%; Kalyan Jewellers · ₹1.86 lakh · +86%); knot tag now "₹1 lakh each" (dates live in the sub).
+- Feather unit 500 → 440 px (all three to the same scale) so the sub-heading column clears the diamond feather and the ghost quill.
+- Engine: gate "Cover budget" learns editorOverrides.coverSub — one data-sub copy line ≤ 48 px, ≤ 30 words, outside the 12-word claim count, still a group.
+- Loop (coverLoop): Kalyan Jewellers' feather sways ±1.1° from the knot, a glint runs across the diamond table, the main star breathes, the knot's thread tail swings; gold's feather stays still (wilted). No text moves.
+
+## Lessons
+- A cover claim states the conclusion a 10-year-old can repeat; the numbers that prove it go in a plain sub-heading, not in a clever fragment ("Same ₹1 lakh:").
+- Check display faces at 2× for broken inner-word spacing before shipping (Bodoni Moda variable 'opsz' broke "Kaly an", "borrow s").
