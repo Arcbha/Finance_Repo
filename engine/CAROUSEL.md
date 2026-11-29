@@ -2,6 +2,8 @@
 
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
+**No sound in carousels** (editor 2026-11-29: "dont put sound in carousals we will do manually from insta"): never a `music` key, never a track or the source reel's sound; the editor adds music in Instagram. Video slides carry a SILENT audio track only (Instagram's share importer rejects soundless video). Gate "No sound".
+
 `python3 engine/carousel.py <slug>` renders `studio/carousels/<slug>/carousel.json` into 4:5 slides (1080×1350):
 `out/NN.png` (stills) and `out/NN.mp4` (video slides), `contact.jpg`, `audit.txt`, `caption.txt`, and the RM Inbox
 preview (Studio tab → Carousels, with a Share / Save button for the full-size files). Exit 1 = an audit gate failed.

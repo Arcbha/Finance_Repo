@@ -1,5 +1,7 @@
 # Music library (editor 2026-11-18: "open source synthwave audio embedded … which can be boosted")
 
+**Carousels never use it** (editor 2026-11-29: "dont put sound in carousals we will do manually from insta"): no `music` in carousel.json; gate "No sound". The library stays for reels.
+
 Music embedded in our own video files, so a post can be **boosted** (paid promotion): Instagram's in-app music library usually
 blocks boosting, our own track doesn't. Only licences that allow commercial use and edits: **CC0 · public domain · CC BY · CC BY-SA**.
 Never NC (non-commercial) or ND (no derivatives), and never a "CC0 vinyl rip" of a commercial album (mislabelled uploads are common
