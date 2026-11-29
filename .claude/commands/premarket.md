@@ -35,3 +35,5 @@ Editor: "a mix of macro-economic updates that are going to come today in India o
 4b. **Desk editor — final:** **desk-editor** "final premarket-<date>" on the render; apply its fixes (max 2 loops). The post is ready only with the audit PASS **and** the desk-editor PASS.
 5. **Land it:** `python3 engine/jobs.py done premarket-<date>`; interactive session → PR + merge; scheduled run → `python3 engine/jobs.py merge premarket-<date>` (the automerge Action puts it on main so RM Inbox shows it). Push notification (one line): "Pre-market post ready for review: <n> stories — <3-word gist each>". It is never posted to Instagram by itself; the editor shares it from RM Inbox.
 6. Anything that needs the editor (paid voice, an unclear pick, colour without color.json) → `jobs.py block premarket-<date> "<question>"`, notify, stop.
+
+**Creative independence (editor 2026-11-29, COVER-PLAYBOOK §10):** the poster-artist invents the cover's world from the day's numbers on its own (no editor input needed): the headline number as a physical thing, the other stories as props, `coverTest.world` written; gate "Data becomes a world".

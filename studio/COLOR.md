@@ -59,6 +59,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Sorbet Ledger: pastel run on light-top gradient. · Paper Ink: bone paper, ink-navy type, signal-orange rule.
 - Violet Pit: violet-black, magenta-red accent, navy pool. · Raven & Powder: raven black, powder-blue support, poppy spike. [ig-DfZ4_dGIQ8a]
 - Sand & Moss: soft sand, mocha-green type, watermelon spike. [ig-DfXTi-Yoveg]
+- Mor Pankh Morning [loved: evening-2026-11-29-v4-cover]: fresh morning window after the violet-blue V-04 — pale mint-white ground (#F4FAF7/#E8F1E4), one peacock-teal spike (#1FC7B0), warm-cool split. Editor: "This visual direction works".
 
 ## Editor verdicts (2026-11-28, evening-2026-11-28)
 - Coloured text must read: the sage counter (#2F6B45-like) used for text labels on the oat explainer ground "is less readable"

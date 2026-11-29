@@ -36,3 +36,13 @@ Editor, verbatim: "5th slide's pink slide is so bad at contrast, readability and
 Editor, verbatim: "stop showing arrow in 3rd slide now onwards esp this long".
 - ✗ Any drawn arrow, ruler line or pointer climbing to Instagram's Follow button, especially a long one across the slide.
 - Checked by: engine/carousel.py gate "No follow arrow".
+
+### V-04 · Navy / violet-blue velvet as the whole post's ground (2026-11-29, evening-2026-11-29 v3)
+Editor, verbatim: "its violet blue was v bad" (on the Kalyan Jewellers v3 cover and slides: navy-to-violet velvet curtains, royal
+blue glows, a blue-violet peacock body).
+- ✗ A post bathed in navy → violet-blue velvet (curtain folds, blue light shafts) as its ground, with royal-blue / periwinkle glows.
+- ✗ The same blue-violet family carried slide after slide as the "luxury" tone.
+- Instead: a refreshing tone from the palette library (studio/palettes, Coolors seeds), reshaped for the story; jewel colours used
+  as accents on a fresher ground, never a violet-blue wash.
+- Checked by: studio/palettes/shelf.json verdict "wrong" (engine/palette_seeds.py check: accent + ground within ΔE 10 fail) and the colorist.
+

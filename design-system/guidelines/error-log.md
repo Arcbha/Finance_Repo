@@ -944,3 +944,7 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
   the library (443 → 94: 348 one-hue dropped, 1 near-duplicate merged). Check: enforced in `lib_merge`/`fetch` itself, so no
   palette that fails can enter the library or a seed sheet.
 
+## E-075 · 2026-11-29 · Bodoni Moda renders with broken letter spacing in Chromium · evening-2026-11-29-v4
+- Symptom: gaps inside words on the cover ("Kaly an", "borrow s"); editor: "font is screwed. Change the font style."
+- Cause: unknown; likely the variable/optical-size build of Bodoni Moda in Chromium.
+- Rule: zoom every display word on the render before it ships; a face that breaks is flagged in studio/type/roster.json with "broken" until fixed and not picked. Bodoni Moda flagged "letter gaps in Chromium (2026-11-29)".

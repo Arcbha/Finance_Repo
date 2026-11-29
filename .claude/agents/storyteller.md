@@ -56,3 +56,5 @@ estimate + script_check, and log the editor's or critic's point in `studio/scrip
 **Images never stop the work (editor 2026-11-29):** download real photos (people, places, products) from any website at once — official sites, news photos, Wikipedia/Commons, image search; if a site refuses (429/403/blocked), try the next source immediately. Never leave a photo undownloaded or ask whether to fetch it. Log the source URL in notes.md; remove watermarks/signatures (AGENTS.md).
 
 **Cold reader (editor 2026-11-29, SCRIPT-RULEBOOK §13):** write every slide for someone who never saw the news: who, what and when on the slide itself; our plain sentence before any quote; show the real evidence list when the story is about numbers (e.g. recent IPOs: grey market premium before listing vs listing price, two sources per row). No short forms on the cover (COVER-PLAYBOOK §1b).
+
+**Picture thinking (editor 2026-11-29, COVER-PLAYBOOK §10):** with the facts, hand the artist the story's physical numbers — the level, the gap, the split, the before/after — so the cover can make the data a world (the 26,000 glass ceiling, 25 points short).

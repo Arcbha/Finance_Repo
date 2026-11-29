@@ -30,6 +30,15 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - The claim names what it is about: never a vague "a market?", "this move", "the plan". A newcomer reading only the cover knows
   what the post is about. Gate "Cover plain words".
 
+
+### 1c. One plain sentence, then the numbers (editor 2026-11-29, FIRM: "your approach towards this line is very AI and not human. It's very difficult to scroll-stop someone and make them understand by 'Same ₹1 lakh' headline. It should be either one simple sentence … and then mentioned below in sub-heading that Kalyan rose xx% vs xx% of gold … whatever you are inferring, spell it out clearly as explaining to a 10-year-old")
+- The cover claim is ONE plain sentence that states the conclusion you inferred, the way you'd say it to a 10-year-old:
+  "A gold stock beat gold itself." Never a compressed, clever or colon-split line ("Same ₹1 lakh: gold shrank, X nearly doubled.").
+- The sub-heading (body size) spells out the numbers behind it in full words: "₹1 lakh in Kalyan Jewellers shares became ₹1.86
+  lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." Dates small.
+- Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
+- Keep the cover ≤ 12 words (§6 budget, editor 2026-11-29: "Shorten the cover"): when the numbers would overflow, set them on the picture's own objects (labels on the feathers, the bars, the tag) and spell them out again on slide 2 — never a long sub-heading block.
+
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
 - Contrarian: "Stop doing ___. Do ___ instead.", "___ is overrated. Here's what works.", "Everything you learned about ___ is outdated."
@@ -222,3 +231,27 @@ the contextual manner."
 - The text still reads first (open space, scrim or plate), and there is no arrow (CAROUSEL.md § Slide 3).
 - Declare `coverEcho {"element": "the dino-suit investor", "cover": "hands up, leaping back", "s3": "…", "context": "…"}` on slide 3;
   gate "Follow on slide 3" checks it is there and that the pose differs.
+
+## 10. Creative independence: the data becomes a world (editor 2026-11-29, FIRM)
+Editor, verbatim, on the market-top5-nov26 cover (the Nifty as a floating city under a glass ceiling marked 26,000, the IT tower's
+flag stopping 25 points short, SOLD/SALE tags and an oil drop as the day's other stories): "empower our workflows that they can
+independently create such visuals both in terms of thinking and visual independence to pursue these. They were not prompted from
+my side but it went to make it itself." Exemplar: studio/exemplars/market-top5-nov26-cover.md. Published; 343 views, 43 likes, 3 shares.
+
+**The artist does not wait for a prompt, a reference or a bookmark to have the idea.** Every cover (and slide-3 art) starts from
+the story's own numbers and structure and invents a world where they are physical:
+1. **Place:** what is the market / company / reader's money in this picture? (an island-city, a jeweller's tray, a dam, a scale)
+2. **Number as a thing:** the headline number becomes an object you can measure by eye: a level is a glass ceiling, a fall is a
+   water line, a gap is a bracket, a split is two stacks to scale. The picture alone says the claim.
+3. **Props:** the other stories of the day become small objects in the same world (tags drifting off, an oil drop, a bouncing bar),
+   never a list. One world, one focal point.
+4. **Medium is a free choice:** flat vector, isometric, paper-cut, 3D (three.js), engraving, a code-drawn face — whatever makes this
+   world read fastest and look best; the house rules hold (colorist's palette, type ladder, two-source facts, one focal point).
+5. **Three concepts, one from the story alone:** `concepts[]` with at least one `"from": "story"` (no reference, no bookmark, no
+   editor visual); references and the editor's art inform the treatment, never replace the thinking. Keep the strongest by the
+   3-second test and "does the picture alone tell the headline?".
+6. **Write the world:** `coverTest.world` {place, number, props, headline}. Gate "Data becomes a world" (engine/poster.py, covers
+   first rendered from 2026-11-30).
+The same independence applies to every slide's art (studio/SHAPES.md §4: art carries a fact) and to unattended runs (pre-market,
+post-market, deep dives): no editor input is needed to make the post's best picture.
+

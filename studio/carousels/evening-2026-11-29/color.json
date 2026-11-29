@@ -1,669 +1,795 @@
 {
  "chosen_by": "colorist",
- "version": "v3",
- "v2": "color-v2.json (peacock bench, retired 2026-11-29)",
+ "version": "v4",
+ "theme": "mor-pankh-morning",
+ "v3": "retired 2026-11-29 (navy/violet, editor: \"its violet blue was v bad\", BAD-VISUAL-VOCABULARY V-04, shelf wrong); backup not kept in the post",
  "signals": {
-  "move": "a split move: gold about -30% from its January peak while Kalyan is +86% in six months (+32% in a month); one line falls, the other climbs, so two substances in one frame (a lit iridescent eye vs a matte metal ring), never red vs green",
-  "news": "stock lens on a commodity-linked retailer, results-driven (Q2 profit +64%) with a forward risk (making charges, the Dec-quarter inventory mark): confident, a display at dusk, not a trading screen",
-  "brand": "Kalyan's maroon-and-gold countered again: maroon only inside a logo plate; the brand's gold becomes the matte copper-gold ring of the feather eye (the metal that fell), never the hero",
-  "sector": "jewellery retail through the peacock, India's national bird and the oldest motif in Indian jewellery (meenakari enamel, temple work): neck indigo-cobalt, the eye's turquoise, the copper-gold eye ring, the bronze-green train, the pale quill",
-  "moment": "Sun 29 Nov evening deep dive in the wedding season (Nov-Dec), when the peacock is on every necklace and invitation; markets reopen Mon 30 Nov",
-  "hook_word": "DIDN'T (gold fell, Kalyan didn't): the feather eye that stays lit, an iridescent turquoise that does not care what the metal ring around it is worth"
+  "move": "split move: gold ~-30% from its January peak (quiet, cooling) vs Kalyan +86% in six months (lively): two text colours, a cool pewter that fades and a living peacock green that grows, never red vs green",
+  "news": "deep dive on a results-strong jeweller with a clever funding trick (gold metal loan): confident, clean, daylight; a showroom window in the morning, not a vault at night",
+  "brand": "Kalyan's maroon-and-gold countered: maroon only inside a logo plate; the brand's gold kept as the marigold feather eye, the one warm jewel",
+  "sector": "jewellery: diamonds (white fire, small prismatic glints on a clean ground), the peacock (India's oldest jewellery motif: teal/emerald feathers with a gold eye), gold as metal",
+  "moment": "Sun 29 Nov evening deep dive, wedding season; the editor asked for a refreshing tone after the v3 violet-blue (V-04)",
+  "hook_word": "DOUBLED (Kalyan) against SHRANK (gold): the green grows, the gold fades to pewter"
  },
- "theme": "mor-pankh-dusk",
- "idea": "Mor-pankh at dusk: the peacock's eye is the whole story in four bands. The dark slides are the neck at nightfall (indigo-black to a saturated cobalt step); Kalyan's rise is the eye's iridescent turquoise, the one lit thing; gold the metal is the eye's matte copper-gold ring, drawn without shine because it fell. Explainer slides flip to the pale rose quill (the feather's shaft) with indigo ink, the turquoise turning into a deep peacock-teal ink for the one key number. The twist slide sits in the copper-dark of the ring's shadow, turquoise set in copper like old meenakari.",
- "accent": "#24DED4",
- "accent_hi": "#7FEDE3",
- "accent_on_light": "#00515A",
- "counter": "#C2904E",
- "counter_on_light": "#6B4014",
- "gain": "#24DED4",
- "loss": "#C2904E",
- "gain_on_light": "#00515A",
- "loss_on_light": "#6B4014",
+ "seeds": {
+  "used": [
+   "p0823",
+   "p0206",
+   "p0205",
+   "p0202"
+  ],
+  "how": "p0823's mint-to-deep-teal ramp lightened into a pearl sea-glass ground and deepened into the ink; p0206's tropical orange pulled to a marigold for the feather eye/gold; p0205's coral darkened to a brick-coral for the follow footer; the pewter loss and the diamond prism glints are new; p0202 Ocean Sunset (new for the slides) gave two relationships: its sea-glass green and its cream became slide 2's jade sea-glass (deepened toward #9DD1BE) and slide 4's haldi paper (warmed and saturated to #F4D79B, ΔE 7 from its cream); nothing else taken"
+ },
+ "idea": "Mor-pankh at morning: a jeweller's window in daylight. Peacock-feather turquoise and a marigold eye carry Kalyan's rise; gold the metal that fell is drawn as cooled pewter; diamonds are white fire with tiny prism glints. The swipe walks through the light of one showroom: pearl sea-glass, jade glass, champagne, haldi paper, the deep peacock-ink vault, pale mint, a deep malachite portrait, pearl again.",
+ "key_semantics": "key names kept from v3 for the slide builder: counter / gain / loss / type / type_soft / plate / hairline = the versions for the two DARK slides (5, 7); *_on_light / type_dark / type_soft_dark / plate_light / hairline_dark = the light slides; base = the post's main (pearl) ground, so shadows must use 'shadow' or type_dark at low opacity, never base; brass_ramp = the GOLD ramp (marigold); glint_ramp = the feather turquoise ramp ending in diamond-mint",
+ "accent": "#1FC7B0",
+ "accent_hi": "#7EE0CF",
+ "accent_on_light": "#006B5A",
+ "counter": "#C9CBBE",
+ "counter_on_light": "#66685A",
+ "gain": "#7EE0CF",
+ "loss": "#C9CBBE",
+ "gain_on_light": "#006B5A",
+ "loss_on_light": "#66685A",
+ "gold": "#F2A81D",
+ "gold_text": "#875800",
+ "follow": "#B33A26",
+ "follow_small": "#8E2A1A",
  "ground": [
-  "#080A2C",
-  "#111850"
+  "#F4FAF7",
+  "#E8F1E4"
  ],
- "base": "#080A2C",
- "type": "#F5EDE6",
- "type_soft": "#B8B6D4",
- "type_dark": "#120F30",
- "type_soft_dark": "#2E2944",
- "tint": "#1B2470",
- "plate": "rgba(8,10,44,0.62)",
- "plate_light": "rgba(242,214,198,0.84)",
- "hairline": "rgba(245,237,230,0.18)",
- "hairline_dark": "rgba(18,15,48,0.16)",
+ "base": "#F4FAF7",
+ "type": "#F4FAF7",
+ "type_soft": "#B7D3CC",
+ "type_dark": "#0C3530",
+ "type_soft_dark": "#284843",
+ "tint": "#13917F",
+ "plate": "rgba(10,61,58,0.62)",
+ "plate_light": "rgba(255,255,255,0.72)",
+ "hairline": "rgba(244,250,247,0.18)",
+ "hairline_dark": "rgba(12,53,48,0.16)",
+ "shadow": "rgba(12,53,48,0.14)",
  "glint_ramp": [
-  "#05343F",
-  "#0B8A8E",
-  "#24DED4",
-  "#B5F6EF",
-  "#E4FFFB"
+  "#0E5E52",
+  "#13917F",
+  "#1FC7B0",
+  "#7EE0CF",
+  "#D8FBF5"
  ],
  "brass_ramp": [
-  "#3A2410",
-  "#7A5228",
-  "#C2904E",
-  "#DAB29A",
-  "#F2D6C6"
+  "#4E3300",
+  "#875800",
+  "#F2A81D",
+  "#F7C95E",
+  "#FFF4B8"
  ],
+ "diamond": [
+  "#FFFFFF",
+  "#D8FBF5",
+  "#FFE3C9",
+  "#FFF4B8"
+ ],
+ "pewter_fill": "#C9CBBE",
  "explainer": {
   "ground": [
-   "#F2D6C6",
-   "#E8C6B2"
+   "#FCF6EA",
+   "#F7ECD6"
   ],
-  "type": "#120F30",
-  "accent_role": "turquoise is the thread: the lit feather eye / glint on the indigo slides (Kalyan +86%, the craft), deep peacock-teal ink #00515A on the rose-quill slides (the one key number per slide, the making charge)",
-  "counter_role": "matte copper-gold is gold the metal: the falling gold line and '-30%' on dark (#C2904E), deep bronze #6B4014 on quill slides; lines and big figures only, small labels go to type"
+  "type": "#0C3530",
+  "accent_role": "feather turquoise is the thread: a glow/line/barb on every slide (#1FC7B0, ≤ 8% of a light frame, object only); as type it is the deep peacock green of each slide's gain token",
+  "counter_role": "pewter is gold the metal that fell: #66685A (#3C3E33/#45473B on jade/haldi) as type, #C9CBBE as fill, matte, no glow"
  },
  "cover": {
   "ground": [
-   "#080A2C",
-   "#111850",
-   "#1B2470"
+   "#F4FAF7",
+   "#E8F1E4"
   ],
   "glint": [
-   "#05343F",
-   "#0B8A8E",
-   "#24DED4",
-   "#B5F6EF",
-   "#E4FFFB"
+   "#0E5E52",
+   "#13917F",
+   "#1FC7B0",
+   "#7EE0CF",
+   "#D8FBF5"
   ],
-  "glint_note": "one lit feather eye / turquoise glint (core #E4FFFB, rim #0B8A8E) on the rising thing (Kalyan's stack, the peacock's eye), 2-5% of the frame; the only saturated hue",
+  "glint_note": "peacock-feather turquoise glow: feather barbs, the rising line, diamond-edge sheen; ≤ 8% of a light frame, object only, never a ground (V-02)",
   "metal": [
-   "#3A2410",
-   "#7A5228",
-   "#C2904E",
-   "#DAB29A"
+   "#4E3300",
+   "#875800",
+   "#F2A81D",
+   "#F7C95E"
   ],
-  "metal_note": "gold drawn matte copper-gold (no specular shine, no yellow glow): the eye ring, the metal that fell",
-  "title": "#F5EDE6",
-  "kicker": "#7FEDE3",
-  "date_label": "#B8B6D4",
-  "plate": "rgba(8,10,44,0.62)",
+  "metal_note": "the metal and the peacock feather's eye: fills, coins, eye-spots only (1.9:1, never type)",
+  "title": "#0C3530",
+  "kicker": "#006B5A",
+  "date_label": "#3E5F5A",
+  "plate": "rgba(255,255,255,0.72)",
   "depth": {
-   "glow": "#0B8A8E",
-   "glow_max": 0.32,
-   "glow_x": 420,
-   "glow_y": 1010,
-   "glow_r": 720,
-   "vignette_color": "#03040F",
-   "vignette_max": 0.6,
-   "vignette_cx": 0.55,
-   "vignette_cy": 0.45,
-   "vignette_r": 0.8,
-   "vignette_inner": 0.3,
-   "layer": "one overlay layer above the art, below all type: a radial glow (stops 0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) centred on the lit feather eye, then a radial vignette (objectBoundingBox; stops 0 -> 0, inner -> 0.22*max, 1 -> max)",
-   "note": "the lit feather eye throws a teal pool on the indigo; corners and top-right fall to near-black so the title and 'Kalyan rose 86%' sit on the deepest ground"
+   "glow": "#1FC7B0",
+   "glow_max": 0.1,
+   "glow_x": 700,
+   "glow_y": 420,
+   "glow_r": 620,
+   "vignette_color": "#0C3530",
+   "vignette_max": 0.06,
+   "vignette_cx": 0.4,
+   "vignette_cy": 0.3,
+   "vignette_r": 1.1,
+   "vignette_inner": 0.55,
+   "note": "the v4 cover as rendered (studio/posters/evening-2026-11-29-v4-cover): morning light, no dark corners"
   },
   "peacock": {
    "neck": [
-    "#0A1050",
-    "#152A8C",
-    "#2346B8",
-    "#3FA9C8"
+    "#0E5E52",
+    "#13917F",
+    "#1FC7B0",
+    "#7EE0CF"
    ],
-   "neck_note": "neck and breast: indigo to cobalt, darker and less saturated than the accent; the last stop #3FA9C8 is the iridescent sheen, a thin highlight along the neck curve only (≤ 1% of the frame)",
+   "neck_note": "if a body is drawn: deep feather green to turquoise, the last stop a thin sheen only; never blue/violet (V-04)",
    "train": [
-    "#3E5A2A",
-    "#7E8C44",
-    "#24361C",
-    "#101A0E"
+    "#13917F",
+    "#7EE0CF",
+    "#1FC7B0",
+    "#0E5E52"
    ],
-   "train_note": "order for build feather(): [0] mid barbs bronze-green, [1] tip sheen golden-green, [last] base near-black; muted on purpose so the eyes, not the plumage, carry the colour",
+   "train_note": "order for build feather(): [0] mid barbs, [1] tip sheen, [last] base; on light grounds the barbs read as line work",
    "eye": {
-    "core": "#120B3A",
-    "inner": "#24DED4",
-    "ring": "#C2904E",
-    "outer": "#7E8C44",
-    "light": "#E4FFFB"
+    "core": "#0E5E52",
+    "inner": "#13917F",
+    "ring": "#F2A81D",
+    "outer": "#7EE0CF",
+    "light": "#FFFFFF"
    },
-   "eye_note": "four bands outside-in: bronze-green halo, matte copper-gold ring (gold, the metal that fell: no shine), turquoise inner band (the accent: Kalyan's rise), indigo-violet heart-shaped core; one #E4FFFB catch-light per eye, max 1-2 fully lit eyes per frame, the rest at 35-60% opacity",
+   "eye_note": "v4 feather eye: mint halo, marigold ring (the one warm jewel), teal inner, deep green core, a white diamond catch-light; the gold here is Kalyan's gold, not the falling metal",
    "crest": [
-    "#152A8C",
-    "#24DED4"
+    "#13917F",
+    "#1FC7B0"
    ],
    "beak_legs": [
-    "#8A7B6A",
-    "#4A3F36"
+    "#66685A",
+    "#3C3E33"
    ],
-   "note": "draw the peacock in the house's flat-illustration manner (no photoreal sheen). The turquoise owns ≤ 5% of a dark frame: only lit eyes, the crest tips and the rising figure; the copper ring is matte. Never a full-bleed turquoise or cobalt fill (V-02)."
+   "note": "flat-illustration manner; turquoise ≤ 8% of a light frame, ≤ 5% of a dark one; never a full-bleed turquoise fill (V-02)"
   }
  },
- "grade_vf": "eq=contrast=1.07:saturation=1.08:gamma=0.99,colorbalance=rs=0.01:gs=-0.01:bs=0.03:rh=0.03:gh=0.00:bh=-0.03,vignette=PI/6,noise=alls=5:allf=t",
+ "peacock": {
+  "neck": [
+   "#0E5E52",
+   "#13917F",
+   "#1FC7B0",
+   "#7EE0CF"
+  ],
+  "neck_note": "if a body is drawn: deep feather green to turquoise, the last stop a thin sheen only; never blue/violet (V-04)",
+  "train": [
+   "#13917F",
+   "#7EE0CF",
+   "#1FC7B0",
+   "#0E5E52"
+  ],
+  "train_note": "order for build feather(): [0] mid barbs, [1] tip sheen, [last] base; on light grounds the barbs read as line work",
+  "eye": {
+   "core": "#0E5E52",
+   "inner": "#13917F",
+   "ring": "#F2A81D",
+   "outer": "#7EE0CF",
+   "light": "#FFFFFF"
+  },
+  "eye_note": "v4 feather eye: mint halo, marigold ring (the one warm jewel), teal inner, deep green core, a white diamond catch-light; the gold here is Kalyan's gold, not the falling metal",
+  "crest": [
+   "#13917F",
+   "#1FC7B0"
+  ],
+  "beak_legs": [
+   "#66685A",
+   "#3C3E33"
+  ],
+  "note": "flat-illustration manner; turquoise ≤ 8% of a light frame, ≤ 5% of a dark one; never a full-bleed turquoise fill (V-02)"
+ },
+ "grade_vf": "eq=contrast=1.03:saturation=1.06:gamma=1.01,colorbalance=rs=-0.02:gs=0.01:bs=0.02:rh=0.02:gh=0.01:bh=-0.01,vignette=PI/9,noise=alls=3:allf=t",
+ "grade_note": "airy daylight: gentle contrast, teal-cool shadows, warm-gold highlights, a whisper of vignette and grain 3; no dark corners, no blue cast; the slides' SVG grain stays ≤ .06 overlay so grain isn't doubled",
  "slides": {
   "1": {
    "ground": [
-    "#080A2C",
-    "#111850"
+    "#F4FAF7",
+    "#E8F1E4"
    ],
-   "ink": "#F5EDE6",
-   "soft": "#B8B6D4",
-   "accent": "#24DED4",
-   "counter": "#C2904E",
+   "ink": "#0C3530",
+   "soft": "#3E5F5A",
+   "accent": "#1FC7B0",
+   "accent_ink": "#006B5A",
+   "highlighter": "#F7C95E",
+   "gain": "#006B5A",
+   "loss": "#66685A",
+   "shape": [
+    "#1FC7B0",
+    "#F2A81D",
+    "#C9CBBE"
+   ],
    "palette": {
-    "ground": "#080A2C",
-    "accent": "#24DED4"
+    "ground": "#F4FAF7",
+    "accent": "#1FC7B0"
    },
-   "chromeInk": "light",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#3E5F5A",
+    "brand": "#0C3530",
+    "swipe": "#006B5A"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.32,
-    "glow_x": 420,
-    "glow_y": 1010,
-    "glow_r": 720,
-    "vignette_color": "#03040F",
-    "vignette_max": 0.6,
-    "vignette_cx": 0.55,
-    "vignette_cy": 0.45,
-    "vignette_r": 0.8,
-    "vignette_inner": 0.3,
-    "layer": "one overlay layer above the art, below all type: a radial glow (stops 0 -> glow_max, 0.6 -> 0.4*glow_max, 1 -> 0) centred on the lit feather eye, then a radial vignette (objectBoundingBox; stops 0 -> 0, inner -> 0.22*max, 1 -> max)",
-    "note": "the lit feather eye throws a teal pool on the indigo; corners and top-right fall to near-black so the title and 'Kalyan rose 86%' sit on the deepest ground"
-   }
+    "glow": "#1FC7B0",
+    "glow_max": 0.1,
+    "glow_x": 700,
+    "glow_y": 420,
+    "glow_r": 620,
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.06,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.55,
+    "note": "the v4 cover as rendered (studio/posters/evening-2026-11-29-v4-cover): morning light, no dark corners"
+   },
+   "role": "the v4 cover, tokens unchanged"
   },
   "2": {
    "ground": [
-    "#F2D6C6",
-    "#E8C6B2"
+    "#A9D8C7",
+    "#96CDB9"
    ],
-   "ink": "#120F30",
-   "soft": "#2E2944",
-   "accent": "#00515A",
-   "gain": "#00515A",
-   "loss": "#6B4014",
-   "shape": [
-    "#DAB29A",
-    "#6B4014",
-    "#00515A"
-   ],
-   "label": "#120F30",
-   "label_soft": "#2E2944",
-   "line": "#6B4014",
-   "label_plate": "rgba(242,214,198,0.84)",
-   "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
-   },
-   "chromeInk": "dark",
-   "ground_angle": 172,
+   "ground_angle": 175,
    "ground_stops": [
     [
-     "#F8E8DE",
+     "#A9D8C7",
      0
     ],
     [
-     "#F2D6C6",
-     0.35
+     "#9DD1BE",
+     0.5
     ],
     [
-     "#E8C6B2",
-     0.65
-    ],
-    [
-     "#DAB29A",
+     "#96CDB9",
      1
     ]
    ],
+   "ink": "#0C3530",
+   "soft": "#133A35",
+   "accent": "#1FC7B0",
+   "accent_ink": "#004A3D",
+   "highlighter": "#FFF4B8",
+   "gain": "#004A3D",
+   "loss": "#3C3E33",
+   "shape": [
+    "#13917F",
+    "#F2A81D",
+    "#C9CBBE"
+   ],
+   "gold_rim": "#875800",
+   "plate": "rgba(255,255,255,0.72)",
+   "palette": {
+    "ground": "#9DD1BE",
+    "accent": "#F2A81D"
+   },
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#133A35",
+    "brand": "#0C3530",
+    "swipe": "#004A3D"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.16,
-    "glow_x": 1000,
-    "glow_y": 1350,
-    "glow_r": 560,
-    "vignette_color": "#3A2410",
-    "vignette_max": 0.26,
-    "vignette_cx": 0.3,
-    "vignette_cy": 0.2,
-    "vignette_r": 1.05,
-    "vignette_inner": 0.5,
-    "note": "rose quill lit from the top-left: text sits on the two lightest stops (#F8E8DE-#F2D6C6); a faint peacock-teal pool bottom-right under no type and a soft copper-brown vignette give the tonal spread"
-   }
+    "glow": "#D8FBF5",
+    "glow_max": 0.22,
+    "glow_x": 820,
+    "glow_y": 1180,
+    "glow_r": 620,
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.1,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.55,
+    "note": "jade sea-glass, lighter at the top where the labels sit; a soft white-mint pool behind the Kalyan bundle"
+   },
+   "role": "versus: Kalyan's bundle in feather teal #13917F (rim #0E5E52), gold's bundle marigold #F2A81D with a #875800 rim (jade vs marigold is a hue split, the rim gives the edge); pewter #C9CBBE for the shrunk part; labels ink, figures gain/loss"
   },
   "3": {
    "ground": [
-    "#111850",
-    "#1B2470"
+    "#FCF6EA",
+    "#F7ECD6"
    ],
-   "ink": "#F5EDE6",
-   "soft": "#B8B6D4",
-   "accent": "#24DED4",
-   "gain": "#24DED4",
-   "loss": "#C2904E",
+   "ink": "#0C3530",
+   "soft": "#3E5F5A",
+   "accent": "#1FC7B0",
+   "accent_ink": "#006B5A",
+   "highlighter": "#F7C95E",
+   "gain": "#006B5A",
+   "loss": "#66685A",
    "shape": [
-    "#1B2470",
-    "#7A5228",
-    "#B5F6EF"
+    "#13917F",
+    "#F2A81D",
+    "#C9CBBE"
    ],
-   "follow": "#B5F6EF",
+   "follow": "#B33A26",
    "palette": {
-    "ground": "#111850",
-    "accent": "#24DED4"
+    "ground": "#FCF6EA",
+    "accent": "#1FC7B0"
    },
-   "chromeInk": "light",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#3E5F5A",
+    "brand": "#0C3530",
+    "swipe": "#006B5A"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.3,
-    "glow_x": 690,
-    "glow_y": 960,
+    "glow": "#1FC7B0",
+    "glow_max": 0.1,
+    "glow_x": 860,
+    "glow_y": 860,
     "glow_r": 620,
-    "vignette_color": "#03040F",
-    "vignette_max": 0.6,
-    "vignette_cx": 0.55,
-    "vignette_cy": 0.45,
-    "vignette_r": 0.8,
-    "vignette_inner": 0.3,
-    "layer": "same overlay construction as cover.depth, above the art, below the follow text",
-    "note": "the pool sits on the peacock's lit eye at the counter; the floor under the follow line darkens to indigo-black"
-   }
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.06,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.55,
+    "note": "the v4-s3 poster as rendered (studio/posters/evening-2026-11-29-v4-s3): champagne daylight"
+   },
+   "role": "the v4-s3 poster, tokens unchanged; follow footer brick-coral #B33A26"
   },
   "4": {
    "ground": [
-    "#E8C6B2",
-    "#F2D6C6"
+    "#FBE7BE",
+    "#F4D79B"
    ],
-   "ink": "#120F30",
-   "soft": "#2E2944",
-   "accent": "#00515A",
-   "gain": "#00515A",
-   "loss": "#6B4014",
-   "shape": [
-    "#DAB29A",
-    "#120F30",
-    "#00515A"
-   ],
-   "palette": {
-    "ground": "#E8C6B2",
-    "accent": "#00515A"
-   },
-   "chromeInk": "dark",
    "ground_angle": 172,
    "ground_stops": [
     [
-     "#F8E8DE",
+     "#FBE7BE",
      0
     ],
     [
-     "#F2D6C6",
-     0.35
+     "#F4D79B",
+     0.55
     ],
     [
-     "#E8C6B2",
-     0.65
-    ],
-    [
-     "#DAB29A",
+     "#EFCE8A",
      1
     ]
    ],
+   "ink": "#0C3530",
+   "soft": "#1A3F39",
+   "accent": "#1FC7B0",
+   "accent_ink": "#00503F",
+   "highlighter": "#7EE0CF",
+   "gain": "#00503F",
+   "loss": "#45473B",
+   "shape": [
+    "#FFF4B8",
+    "#0C3530",
+    "#13917F"
+   ],
+   "row_plate": "rgba(255,255,255,0.55)",
+   "hairline": "rgba(12,53,48,0.16)",
+   "palette": {
+    "ground": "#F4D79B",
+    "accent": "#00503F"
+   },
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#1A3F39",
+    "brand": "#0C3530",
+    "swipe": "#00503F"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.16,
-    "glow_x": 1000,
-    "glow_y": 1350,
-    "glow_r": 560,
-    "vignette_color": "#3A2410",
-    "vignette_max": 0.2,
-    "vignette_cx": 0.25,
-    "vignette_cy": 0.15,
-    "vignette_r": 1.25,
-    "vignette_inner": 0.5,
-    "note": "rose quill lit from the top-left: text sits on the two lightest stops (#F8E8DE-#F2D6C6); a faint peacock-teal pool bottom-right under no type and a soft copper-brown vignette give the tonal spread (milder, wider vignette for the lever captions at x 900, y 955)"
-   }
+    "glow": "#FFF4B8",
+    "glow_max": 0.12,
+    "glow_x": 900,
+    "glow_y": 1200,
+    "glow_r": 620,
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.08,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.55,
+    "note": "haldi-cream results paper (turmeric of the wedding season): sheet rows on #FFF4B8, one mint highlighter on the key line"
+   },
+   "role": "results sheet: a warm haldi paper, the one warm-light slide; mint highlighter #7EE0CF on the one key number (marigold would vanish here)"
   },
   "5": {
    "ground": [
-    "#1A0F0B",
-    "#2C1A12"
+    "#0A3D3A",
+    "#062826"
    ],
-   "ink": "#F5EDE6",
-   "soft": "#E6D5C8",
-   "accent": "#7FEDE3",
-   "gain": "#7FEDE3",
-   "loss": "#C2904E",
-   "shape": [
-    "#2C1A12",
-    "#C2904E",
-    "#7FEDE3"
-   ],
-   "palette": {
-    "ground": "#1A0F0B",
-    "accent": "#7FEDE3"
-   },
-   "chromeInk": "light",
-   "ground_angle": 160,
+   "ground_angle": 165,
    "ground_stops": [
     [
-     "#4A2C1C",
+     "#0E4844",
      0
     ],
     [
-     "#2C1A12",
-     0.35
+     "#0A3D3A",
+     0.4
     ],
     [
-     "#1A0F0B",
-     0.65
+     "#062826",
+     0.8
     ],
     [
-     "#0B0604",
+     "#041C1A",
      1
     ]
    ],
-   "note_role": "the twist slide (risk = making charges + the Dec-quarter inventory mark): wild by form, not by a flood (V-02). Copper-dark ground (the eye ring in shadow), the one warm-dark slide; matte copper-gold carries the inventory (gold in stock, marked down), pale turquoise marks the making charge, set in copper like meenakari. Body ink 14.4:1.",
-   "label_accent": "#B5F6EF",
+   "ink": "#F4FAF7",
+   "soft": "#C8E0DA",
+   "accent": "#7EE0CF",
+   "accent_ink": "#7EE0CF",
+   "gold_ink": "#F7C95E",
+   "highlighter": "#F7C95E",
+   "gain": "#7EE0CF",
+   "loss": "#C9CBBE",
+   "shape": [
+    "#F2A81D",
+    "#C9CBBE",
+    "#7EE0CF"
+   ],
+   "label_accent": "#F7C95E",
+   "gold_ramp": [
+    "#4E3300",
+    "#875800",
+    "#F2A81D",
+    "#F7C95E",
+    "#FFF4B8"
+   ],
+   "coin": {
+    "face": "#C9CBBE",
+    "rim": "#66685A",
+    "mark": "#0C3530"
+   },
+   "palette": {
+    "ground": "#0A3D3A",
+    "accent": "#7EE0CF"
+   },
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#C8E0DA",
+    "brand": "#F4FAF7",
+    "swipe": "#7EE0CF"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.36,
-    "glow_x": 300,
-    "glow_y": 1250,
-    "glow_r": 600,
-    "vignette_color": "#0A0503",
-    "vignette_max": 0.6,
-    "vignette_cx": 0.4,
-    "vignette_cy": 0.3,
+    "glow": "#F2A81D",
+    "glow_max": 0.22,
+    "glow_x": 380,
+    "glow_y": 1000,
+    "glow_r": 560,
+    "vignette_color": "#041C1A",
+    "vignette_max": 0.45,
+    "vignette_cx": 0.45,
+    "vignette_cy": 0.4,
     "vignette_r": 0.95,
-    "vignette_inner": 0.4,
-    "note": "copper dusk: a peacock-teal pool low-left behind the bars, away from the right-hand legend; a brown-black vignette closes the corners"
-   }
+    "vignette_inner": 0.45,
+    "note": "the wild slide: a deep peacock-ink vault shelf, gold bars (#F2A81D, highlights #FFF4B8, shadow #4E3300) throw a warm pool low-left; fee coins pewter #C9CBBE, never gold"
+   },
+   "role": "WILD by form: gold bars + fee coins on deep peacock ink (green-teal, never navy/violet: V-04); the accent stays the post thread (feather mint #7EE0CF: figures, the fee tally), gold is the object (bars, ≤ 12% of the frame), gold_ink #F7C95E for a gold-tinted word, never a flood (V-02)"
   },
   "6": {
    "ground": [
-    "#F2D6C6",
-    "#E8C6B2"
+    "#E2F2E7",
+    "#D0E9DA"
    ],
-   "ink": "#120F30",
-   "soft": "#2E2944",
-   "accent": "#00515A",
-   "gain": "#00515A",
-   "loss": "#6B4014",
-   "shape": [
-    "#DAB29A",
-    "#6B4014",
-    "#00515A"
-   ],
-   "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
-   },
-   "chromeInk": "dark",
-   "ground_angle": 172,
+   "ground_angle": 180,
    "ground_stops": [
     [
-     "#F8E8DE",
+     "#EAF6EE",
      0
     ],
     [
-     "#F2D6C6",
-     0.35
+     "#E2F2E7",
+     0.5
     ],
     [
-     "#E8C6B2",
-     0.65
-    ],
-    [
-     "#DAB29A",
+     "#D0E9DA",
      1
     ]
    ],
+   "ink": "#0C3530",
+   "soft": "#284843",
+   "accent": "#1FC7B0",
+   "accent_ink": "#00503F",
+   "highlighter": "#F7C95E",
+   "gain": "#00503F",
+   "loss": "#45473B",
+   "shape": [
+    "#13917F",
+    "#C9CBBE",
+    "#F2A81D"
+   ],
+   "grid": "rgba(12,53,48,0.08)",
+   "baseline": "#0C3530",
+   "palette": {
+    "ground": "#E2F2E7",
+    "accent": "#13917F"
+   },
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#284843",
+    "brand": "#0C3530",
+    "swipe": "#00503F"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.16,
-    "glow_x": 1000,
-    "glow_y": 1350,
-    "glow_r": 560,
-    "vignette_color": "#3A2410",
-    "vignette_max": 0.26,
-    "vignette_cx": 0.3,
-    "vignette_cy": 0.2,
-    "vignette_r": 1.05,
-    "vignette_inner": 0.5,
-    "note": "rose quill lit from the top-left: text sits on the two lightest stops (#F8E8DE-#F2D6C6); a faint peacock-teal pool bottom-right under no type and a soft copper-brown vignette give the tonal spread"
-   }
+    "glow": "#1FC7B0",
+    "glow_max": 0.14,
+    "glow_x": 860,
+    "glow_y": 1240,
+    "glow_r": 620,
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.08,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
+    "vignette_inner": 0.55,
+    "note": "pale mint chart paper; three bars: Kalyan teal #13917F, gold pewter #C9CBBE (stroke #66685A), third marigold #F2A81D (rim #875800)"
+   },
+   "role": "chart: pale mint, bar figures in gain/loss ink above each bar"
   },
   "7": {
    "ground": [
-    "#080A2C",
-    "#111850"
+    "#132A26",
+    "#0B1E1B"
    ],
-   "ink": "#F5EDE6",
-   "soft": "#D4D2EA",
-   "accent": "#24DED4",
-   "gain": "#24DED4",
-   "loss": "#C2904E",
-   "shape": [
-    "#1B2470",
-    "#C2904E",
-    "#24DED4"
-   ],
-   "palette": {
-    "ground": "#080A2C",
-    "accent": "#24DED4"
-   },
-   "chromeInk": "light",
    "ground_angle": 160,
    "ground_stops": [
     [
-     "#22318C",
+     "#1D3D37",
      0
     ],
     [
-     "#141C5C",
-     0.35
+     "#132A26",
+     0.4
     ],
     [
-     "#080A2C",
-     0.7
-    ],
-    [
-     "#04051A",
+     "#0B1E1B",
      1
     ]
    ],
+   "ink": "#F4FAF7",
+   "soft": "#C2D8D2",
+   "accent": "#7EE0CF",
+   "accent_ink": "#7EE0CF",
+   "highlighter": "#F7C95E",
+   "gain": "#7EE0CF",
+   "loss": "#C9CBBE",
+   "shape": [
+    "#13917F",
+    "#F2A81D",
+    "#7EE0CF"
+   ],
+   "duotone": {
+    "shadow": "#0C3530",
+    "highlight": "#F7ECD6",
+    "push": 0.03
+   },
+   "plate": "rgba(10,61,58,0.62)",
+   "palette": {
+    "ground": "#132A26",
+    "accent": "#7EE0CF"
+   },
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#C2D8D2",
+    "brand": "#F4FAF7",
+    "swipe": "#7EE0CF"
+   },
    "depth": {
-    "glow": "#0B8A8E",
-    "glow_max": 0.4,
-    "glow_x": 900,
-    "glow_y": 1220,
-    "glow_r": 680,
-    "vignette_color": "#02030C",
-    "vignette_max": 0.5,
-    "vignette_cx": 0.4,
-    "vignette_cy": 0.3,
+    "glow": "#F7ECD6",
+    "glow_max": 0.16,
+    "glow_x": 760,
+    "glow_y": 520,
+    "glow_r": 620,
+    "vignette_color": "#0B1E1B",
+    "vignette_max": 0.4,
+    "vignette_cx": 0.5,
+    "vignette_cy": 0.35,
     "vignette_r": 0.95,
-    "vignette_inner": 0.4,
-    "note": "the neck under a lamp: lit cobalt at the top falling to indigo-black; the teal pool low-right under the plate"
-   }
+    "vignette_inner": 0.45,
+    "note": "the chairman as a duotone (ink #0C3530 → champagne #F7ECD6), a champagne window-light on his face; type on the deep malachite-ink below"
+   },
+   "role": "photo slide: duotone of the chairman, deep malachite ink (greener and darker than slide 5's peacock ink)"
   },
   "8": {
    "ground": [
-    "#F2D6C6",
-    "#DAB29A"
+    "#F2F7EF",
+    "#E6EFE2"
    ],
-   "ink": "#120F30",
-   "soft": "#2E2944",
-   "accent": "#00515A",
+   "ground_angle": 180,
+   "ground_stops": [
+    [
+     "#F7FAF4",
+     0
+    ],
+    [
+     "#F2F7EF",
+     0.5
+    ],
+    [
+     "#E6EFE2",
+     1
+    ]
+   ],
+   "ink": "#0C3530",
+   "soft": "#284843",
+   "accent": "#B33A26",
+   "accent_ink": "#8E2A1A",
+   "highlighter": "#F7C95E",
    "shape": [
-    "#DAB29A",
-    "#120F30",
-    "#00515A"
+    "#F2A81D",
+    "#13917F",
+    "#B33A26"
    ],
+   "follow": "#B33A26",
    "palette": {
-    "ground": "#F2D6C6",
-    "accent": "#00515A"
-   },
-   "chromeColors": {
-    "wm": "#34304E",
-    "brand": "#120F30",
-    "swipe": "#00515A"
+    "ground": "#F2F7EF",
+    "accent": "#B33A26"
    },
    "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#284843",
+    "brand": "#0C3530",
+    "swipe": "#B33A26"
+   },
    "depth": {
-    "glow": "#0B8A8E",
+    "glow": "#FFE3C9",
     "glow_max": 0.12,
-    "glow_x": 980,
-    "glow_y": 1300,
-    "glow_r": 680,
-    "vignette_color": "#3A2410",
-    "vignette_max": 0.12,
-    "vignette_cx": 0.35,
-    "vignette_cy": 0.35,
-    "vignette_r": 0.95,
+    "glow_x": 540,
+    "glow_y": 760,
+    "glow_r": 620,
+    "vignette_color": "#0C3530",
+    "vignette_max": 0.06,
+    "vignette_cx": 0.4,
+    "vignette_cy": 0.3,
+    "vignette_r": 1.1,
     "vignette_inner": 0.55,
-    "note": "pinned (slide 8 keeps its own tokens so slide 4 can't move it)"
-   }
+    "note": "the follow slide bookends the cover's pearl: the follow call as an object of the world (a jeweller's tag / coin), brick-coral the one warm hit"
+   },
+   "role": "follow slide: brick-coral #B33A26 the follow call (large), #8E2A1A for small follow text; gold and teal only as the object"
   }
  },
  "contrasts": {
-  "type_on_base": 16.6,
-  "type_on_ground2": 14.3,
-  "type_soft_on_base": 9.8,
-  "type_soft_on_ground2": 8.4,
-  "type_soft_on_tint": 7.0,
-  "accent_on_base": 11.4,
-  "accent_on_ground2": 9.8,
-  "accent_hi_on_ground2": 11.9,
-  "s3_follow_on_ground2": 13.7,
-  "counter_on_base": 6.8,
-  "counter_on_ground2": 5.8,
-  "ink_on_quill_stops": "15.5 / 13.4 / 11.6 / 9.5 (#F8E8DE / #F2D6C6 / #E8C6B2 / #DAB29A)",
-  "soft_dark_on_quill": "12.0 top / 10.0 #F2D6C6 / 8.7 #E8C6B2 / 7.1 #DAB29A",
-  "accent_on_light_on_quill": "6.5 #F2D6C6 / 5.7 #E8C6B2 / 4.7 #DAB29A",
-  "counter_on_light_on_quill": "6.4 #F2D6C6 / 5.6 #E8C6B2 / 4.6 #DAB29A",
-  "wm_on_quill": 9.1,
-  "s5_ink": 14.4,
-  "s5_soft_top": 8.8,
-  "s5_soft_mid": 11.7,
-  "s5_accent": 12.0,
-  "s5_label_accent_top": 10.4,
-  "s5_counter": "5.9 mid / 4.4 top stop (figures >= 48 px only)",
-  "s7_soft_top": 7.5,
-  "s7_soft_mid": 10.5,
-  "s7_accent_top": 6.6,
-  "s7_counter_mid": 5.5,
-  "rule": "turquoise #24DED4 clears 4.5:1 everywhere on the indigo grounds, but stays a glint/figure colour (<= 5% of a dark frame); small coloured labels use accent_hi #7FEDE3 or type",
-  "rule_small": "28px labels: soft tokens >= 7:1 everywhere they sit; #00515A/#6B4014 on quill for figures >= 48px and marks, never small on the #DAB29A bottom band",
-  "depth_sim": "to be re-measured on the v3 render (depth_of(); gate flat <= .55, cinema >= 1.6)",
-  "ink_on_brass": 13.4,
-  "ink_on_brass_deep": 9.5,
-  "soft_dark_on_brass": 7.1,
-  "soft_dark_on_brass_light": 11.6,
-  "soft_dark_on_brass_deep": 7.1,
-  "accent_on_light_on_brass": 6.5,
-  "accent_on_light_on_brass_deep": 4.7,
-  "counter_on_light_on_brass": 6.4,
-  "counter_on_light_on_brass_deep": 4.6,
-  "accent_hi_on_s5": 12.0,
-  "glint_core_on_base": 18.3,
-  "s3_follow_on_floor": 16.0,
-  "s5_label_accent": 13.8,
-  "soft_dark_worst_s4_x900_y955": "about 8 (est. #2E2944 on #E8C6B2 under the 0.2 vignette; re-measure on render)",
-  "ink_on_brass_stops": "15.5 / 13.4 / 11.6 / 9.5",
-  "brass_note": "v3: 'brass' in these key names = the rose-quill grounds"
+  "per_slide_worst_stop": {
+   "1": {
+    "ink": 11.6,
+    "soft": 6.1,
+    "gain": 5.6,
+    "loss": 4.9,
+    "accent_ink": 5.6
+   },
+   "2": {
+    "ink": 7.5,
+    "soft": 7.0,
+    "gain": 5.7,
+    "loss": 6.1,
+    "accent_ink": 5.7
+   },
+   "3": {
+    "ink": 11.4,
+    "soft": 6.0,
+    "gain": 5.5,
+    "loss": 4.9,
+    "accent_ink": 5.5,
+    "follow": 5.0
+   },
+   "4": {
+    "ink": 8.8,
+    "soft": 7.6,
+    "gain": 6.2,
+    "loss": 6.3,
+    "accent_ink": 6.2
+   },
+   "5": {
+    "ink": 9.8,
+    "soft": 7.5,
+    "gain": 6.6,
+    "loss": 6.3,
+    "accent_ink": 6.6,
+    "label_accent": 6.6
+   },
+   "6": {
+    "ink": 10.4,
+    "soft": 7.8,
+    "gain": 7.4,
+    "loss": 7.4,
+    "accent_ink": 7.4
+   },
+   "7": {
+    "ink": 11.2,
+    "soft": 7.9,
+    "gain": 7.6,
+    "loss": 7.2,
+    "accent_ink": 7.6
+   },
+   "8": {
+    "ink": 11.4,
+    "soft": 8.5,
+    "accent_ink": 7.1,
+    "follow": 5.0
+   }
+  },
+  "neighbour_ground_dE76": {
+   "1-2": 25.7,
+   "2-3": 27.0,
+   "3-4": 28.7,
+   "4-5": 76.2,
+   "5-6": 72.3,
+   "6-7": 79.1,
+   "7-8": 81.9
+  },
+  "rule": "body ink ≥ 7:1 on every stop; soft ≥ 7:1 on built slides (1 and 3 keep the rendered posters' #3E5F5A at 6.5–6.6:1 for secondary lines); gain/loss ≥ 4.5:1 as text; gold #F2A81D and accent #1FC7B0 never type on light grounds"
  },
  "approved": [
-  "#00515A",
-  "#02030C",
-  "#03040F",
-  "#04051A",
-  "#05343F",
-  "#080A2C",
-  "#0A0503",
-  "#0A1050",
-  "#0B0604",
-  "#0B8A8E",
-  "#101A0E",
-  "#111850",
-  "#120B3A",
-  "#120F30",
-  "#141C5C",
-  "#152A8C",
-  "#1A0F0B",
-  "#1B2470",
-  "#22318C",
-  "#2346B8",
-  "#24361C",
-  "#24DED4",
-  "#2C1A12",
-  "#2E2944",
-  "#34304E",
-  "#3A2410",
-  "#3E5A2A",
-  "#3FA9C8",
-  "#4A2C1C",
-  "#4A3F36",
-  "#6B4014",
-  "#7A5228",
-  "#7E8C44",
-  "#7FEDE3",
-  "#8A7B6A",
-  "#B5F6EF",
-  "#B8B6D4",
-  "#C2904E",
-  "#D4D2EA",
-  "#DAB29A",
-  "#E4FFFB",
-  "#E6D5C8",
-  "#E8C6B2",
-  "#F2D6C6",
-  "#F5EDE6",
-  "#F8E8DE",
-  "rgba(18,15,48,0.08)",
-  "rgba(18,15,48,0.16)",
-  "rgba(194,144,78,0.18)",
-  "rgba(194,144,78,0.45)",
-  "rgba(242,214,198,0.84)",
-  "rgba(245,237,230,0.10)",
-  "rgba(245,237,230,0.18)",
-  "rgba(245,237,230,0.55)",
-  "rgba(36,222,212,0.12)",
-  "rgba(36,222,212,0.35)",
-  "rgba(8,10,44,0.62)"
+  "#004A3D",
+  "#00503F",
+  "#006B5A",
+  "#041C1A",
+  "#062826",
+  "#0A3D3A",
+  "#0B1E1B",
+  "#0C3530",
+  "#0E4844",
+  "#0E5E52",
+  "#132A26",
+  "#133A35",
+  "#13917F",
+  "#1A3F39",
+  "#1D3D37",
+  "#1FC7B0",
+  "#284843",
+  "#3C3E33",
+  "#3E5F5A",
+  "#45473B",
+  "#4E3300",
+  "#66685A",
+  "#7EE0CF",
+  "#875800",
+  "#8E2A1A",
+  "#96CDB9",
+  "#9DD1BE",
+  "#A9D8C7",
+  "#B33A26",
+  "#B7D3CC",
+  "#C2D8D2",
+  "#C8E0DA",
+  "#C9CBBE",
+  "#D0E9DA",
+  "#D8FBF5",
+  "#E2F2E7",
+  "#E6EFE2",
+  "#E8F1E4",
+  "#EAF6EE",
+  "#EFCE8A",
+  "#F2A81D",
+  "#F2F7EF",
+  "#F4D79B",
+  "#F4FAF7",
+  "#F7C95E",
+  "#F7ECD6",
+  "#F7FAF4",
+  "#FBE7BE",
+  "#FCF6EA",
+  "#FFE3C9",
+  "#FFF4B8",
+  "#FFFFFF",
+  "rgba(10,61,58,0.62)",
+  "rgba(102,104,90,0.25)",
+  "rgba(12,53,48,0.08)",
+  "rgba(12,53,48,0.14)",
+  "rgba(12,53,48,0.16)",
+  "rgba(179,58,38,0.12)",
+  "rgba(242,168,29,0.25)",
+  "rgba(244,250,247,0.18)",
+  "rgba(255,255,255,0.55)",
+  "rgba(255,255,255,0.72)",
+  "rgba(31,199,176,0.18)",
+  "rgba(31,199,176,0.35)"
  ],
- "why": "Mor-pankh at dusk: the story is 'gold fell, the jeweller didn't', and the peacock's eye already holds both: a matte copper-gold ring (gold, demoted) around an iridescent turquoise heart (Kalyan's rise, the only lit thing) on a neck-indigo night. Explainers flip to the pale rose quill with indigo ink (T47 thread: turquoise, a glint on indigo, deep peacock-teal ink on quill); the twist slide drops into the ring's copper-dark. vs v2 (bottle velvet + sapphire + brass): every family moved (green->indigo, sapphire->turquoise ΔE 100, olive brass->copper-gold ΔE 13, yellow brass paper->rose quill ΔE 12, neelam->copper-dark). vs the last five posts: nearest accent postmarket-27 cyan ΔE 25 / evening-27's jade counter ΔE 20; no violet (28), orange (29-2), steel blue (trump), citron (pre-27).",
- "previous": "v2 of this post: peacock bench (bottle-green velvet / sapphire / tarnished brass); evening-2026-11-29-2 evidence-tag orange on graphite; trump-tariff-exporters paper + steel blue; evening-2026-11-28 thermal ultraviolet/aubergine + oat; postmarket-2026-11-27 cyan/ember navy; premarket-2026-11-27 citron/rose graphite",
- "seeds": {
-  "used": [
-   "c24",
-   "c03"
-  ],
-  "how": "c24 Ocean Breeze gave the relationship 'one very deep ultramarine-indigo under one electric cyan spike'; reshaped: the indigo deepened to a near-black eye-core #080A2C (ΔE 39 from its #03045E) with a saturated neck step #111850, the spike rotated from cyan to the feather-eye turquoise #24DED4 (ΔE 31 from #00B4D8) and held to ≤5% of dark frames. c03 Ocean Pearl Delight gave the temperature split 'deep cool teal against a pale warm peach, with a copper'; reshaped: its peach became the rose-quill explainer ground #F2D6C6 (the one token within ΔE 6 of a seed), its deep teal became the turquoise thread's ink on light #00515A (ΔE 12 from #006D77), its copper was drained and moved toward old gold for the counter #C2904E (ΔE 21 from #E29578). Nothing else taken; 60/30/10 and the true black point are the house's."
- },
- "brass_ramp_note": "v3: the key keeps its v2 name for the build; it is now the copper-gold eye-ring ramp, its pale end = the rose-quill grounds",
- "grade_note": "indigo-violet shadows (bs +0.03, rs +0.01), copper-warm highlights (rh +0.03, bh -0.03), contrast 1.07, sat 1.08, vignette PI/6, grain 5 here only (the slides' own SVG grain is texture at .1 overlay, not a second encode grain)",
- "peacock": {
-  "neck": [
-   "#0A1050",
-   "#152A8C",
-   "#2346B8",
-   "#3FA9C8"
-  ],
-  "neck_note": "neck and breast: indigo to cobalt, darker and less saturated than the accent; the last stop #3FA9C8 is the iridescent sheen, a thin highlight along the neck curve only (≤ 1% of the frame)",
-  "train": [
-   "#3E5A2A",
-   "#7E8C44",
-   "#24361C",
-   "#101A0E"
-  ],
-  "train_note": "order for build feather(): [0] mid barbs bronze-green, [1] tip sheen golden-green, [last] base near-black; muted on purpose so the eyes, not the plumage, carry the colour",
-  "eye": {
-   "core": "#120B3A",
-   "inner": "#24DED4",
-   "ring": "#C2904E",
-   "outer": "#7E8C44",
-   "light": "#E4FFFB"
-  },
-  "eye_note": "four bands outside-in: bronze-green halo, matte copper-gold ring (gold, the metal that fell: no shine), turquoise inner band (the accent: Kalyan's rise), indigo-violet heart-shaped core; one #E4FFFB catch-light per eye, max 1-2 fully lit eyes per frame, the rest at 35-60% opacity",
-  "crest": [
-   "#152A8C",
-   "#24DED4"
-  ],
-  "beak_legs": [
-   "#8A7B6A",
-   "#4A3F36"
-  ],
-  "note": "draw the peacock in the house's flat-illustration manner (no photoreal sheen). The turquoise owns ≤ 5% of a dark frame: only lit eyes, the crest tips and the rising figure; the copper ring is matte. Never a full-bleed turquoise or cobalt fill (V-02)."
- }
+ "why": "The editor approved the v4 cover + slide 3 ('This visual direction works'); the carousel now lives in that morning showroom. Grounds alternate light ↔ jade ↔ champagne ↔ haldi ↔ deep peacock ink ↔ mint ↔ deep malachite ↔ pearl, every neighbour ΔE ≥ 25; two deep slides only (the wild vault and the portrait) and both green-teal, never navy/violet (V-04). One thread: feather turquoise; one warm jewel: marigold gold; one loss: pewter; one warm call: brick-coral follow.",
+ "previous": "v3 mor-pankh-dusk (navy/violet, wrong); v2 peacock bench (bottle velvet/sapphire/brass)"
 }

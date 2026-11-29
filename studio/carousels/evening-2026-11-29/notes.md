@@ -100,7 +100,7 @@ Kinds: versus · character · document · data-art · chart · photo (6; neighbo
 - lens: stock · no buy/sell/hold, no broker target (₹830 kept off), illustrative maths says "for example".
 
 ## Structure
-HOOK: Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.
+HOOK: A gold jeweller’s shares beat gold itself.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): On 27 May, ₹1 lakh in gold became about ₹80,000 by 27 November; ₹1 lakh in Kalyan Jewellers became about ₹1.86 lakh. (slide 2)
 BODY 1 — insight: Kalyan Jewellers borrows gold and repays in gold; when gold gets cheaper, the grams it owes cost fewer rupees to repay. (slide 3)

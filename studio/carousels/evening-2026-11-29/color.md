@@ -1,25 +1,22 @@
-# evening-2026-11-29 · colour v3 · Mor-pankh at dusk
-Idea: the peacock's eye tells the story in four bands. A matte copper-gold ring (gold, the metal that fell) circles a lit turquoise heart (Kalyan's rise), set against a neck-indigo night.
+# evening-2026-11-29 · colour v4 · Mor-pankh at morning (all 8 slides)
+Idea: a jeweller's window in daylight. Peacock-feather turquoise and a marigold eye carry Kalyan's rise. Gold, the metal that fell, is drawn as cooled pewter. Diamonds are white fire. The editor approved the v4 cover and slide 3 on 2026-11-29 ("This visual direction works"); v3's navy/violet look is retired (V-04, shelf wrong).
 
 ## Signals
-- Move: a split (gold -30% from its peak, Kalyan +86% in six months), so it reads as two substances, a lit eye against a matte ring, and never red vs green.
-- News: a stock lens with a forward risk (making charges, the Dec-quarter inventory mark). The mood is a display at dusk, confident and calm.
-- Brand: Kalyan's maroon and gold are countered on purpose. Maroon stays in the logo plate, and the brand's gold becomes the dull eye ring.
-- Sector: the peacock is the oldest motif in Indian jewellery (meenakari, temple work): indigo-cobalt neck, turquoise eye, copper-gold ring, bronze-green train, pale quill.
-- Moment: wedding season (Nov-Dec), when peacocks are on every necklace and invitation. Markets reopen Mon 30 Nov.
-- Hook word: DIDN'T. The feather eye stays lit whatever the metal ring around it is worth.
+- Move: a split. Gold is about -30% from its peak and Kalyan is +86%, so the loss is a quiet cool pewter and the gain a living peacock green, never red vs green.
+- News: a results-strong jeweller with a gold-metal-loan trick. The mood is clean, confident daylight.
+- Brand: maroon only in a logo plate. Kalyan's gold becomes the marigold feather eye.
+- Sector: diamonds (white fire, prism glints), the peacock motif, gold as metal. Moment: wedding season (haldi paper on slide 4). Hook word: DOUBLED vs SHRANK.
 
 ## Tokens
-- Dark ground #080A2C → #111850 (indigo eye core to a saturated cobalt neck step), tint #1B2470. Type #F5EDE6 warm ivory (16.6:1), soft #B8B6D4 (9.8:1).
-- Accent #24DED4 feather-eye turquoise (Kalyan's rise, lit eyes, the rising figure): 11.4:1 but kept to ≤ 5% of a dark frame. accent_hi #7FEDE3 for small labels. Glint ramp #05343F → #E4FFFB.
-- Counter #C2904E matte copper-gold, gold the metal (the falling line, -30%), 6.8:1; #6B4014 on quill. Lines and big figures only.
-- Explainer ground #F2D6C6 / #E8C6B2 / #DAB29A rose quill, the pale end of the copper ramp. Ink #120F30 (13.4:1), soft #2E2944, peacock-teal ink #00515A (6.5:1).
-- Slide 5 (the twist) uses a copper-dark ground #1A0F0B → #2C1A12 (the ring in shadow): turquoise set in copper like meenakari, copper-gold for the inventory. It is wild by form, not a flood (V-02).
-- Peacock (cover.peacock): neck #0A1050→#3FA9C8 sheen; train #3E5A2A / #7E8C44 / #101A0E, kept muted; eye core #120B3A · inner #24DED4 · ring #C2904E · outer #7E8C44 · light #E4FFFB.
-- Rhythm: indigo / quill / cobalt / quill / copper-dark / quill / lit indigo / quill (each neighbour flips light ↔ dark).
-- Grade: contrast 1.07, sat 1.08, indigo-violet shadows, copper-warm highlights, vignette PI/6, grain 5.
-Turn: indigo #080A2C → rose quill #F2D6C6, thread accent (turquoise: a lit eye on indigo, peacock-teal ink #00515A on quill).
-Seeds: c24 (deep ultramarine under one electric cyan spike → deepened to #080A2C, spike turned to turquoise) · c03 (deep teal against pale peach with a copper → rose quill #F2D6C6, teal ink #00515A, copper drained to old gold #C2904E); check ✓.
-Draws on: COLOR.md "a palette is built, not poured" (ground, support, one late spike), "deep and pale of different temperature", "grounds are not all black: saturated mid-dark (deep blue)", "coloured text must read" (verdict 2026-11-28), V-02 [ig-DfTYeRAArfs, ig-DfZ4_dGIQ8a, ig-DfXTi-Yoveg, ig-DdqPoiSxDj1, ig-De3FtvaIx4u]
-Direction extended: a saturated neck-cobalt ground and a turquoise-in-copper pairing, which the library never showed. The light ground is the pale end of the counter's own ramp.
-vs v2 (bottle velvet, sapphire, brass): every family moved (green → indigo, sapphire → turquoise ΔE 100, olive brass → copper-gold, yellow brass paper → rose quill, neelam → copper-dark). The nearest accent in the last 5 posts is postmarket-27 cyan, ΔE 25.
+- Slide grounds, every neighbour at least ΔE 25 apart: 1 pearl sea-glass #F4FAF7 · 2 jade glass #9DD1BE · 3 champagne #FCF6EA · 4 haldi paper #F4D79B · 5 deep peacock ink #0A3D3A (wild) · 6 pale mint #E2F2E7 · 7 deep malachite #132A26 (duotone of the chairman, #0C3530 to #F7ECD6) · 8 pearl #F2F7EF.
+- Ink #0C3530 on every light slide (7.5–11.6:1) and #F4FAF7 on the dark ones (9.8–11.2:1). Soft is set per slide, ≥ 7:1 on the built slides; slides 1 and 3 keep the rendered posters' #3E5F5A.
+- Thread: feather turquoise #1FC7B0, used for objects, lines and glows only (≤ 8% of a light frame). As text it becomes the slide's gain ink (#006B5A / #004A3D / #00503F on light, #7EE0CF on dark).
+- Gold #F2A81D is a fill only (bars, the feather eye, bundles), with #875800 as rim or gold text. brass_ramp is now the gold ramp #4E3300 → #FFF4B8.
+- Loss is pewter: #66685A as text (#3C3E33 on jade, #45473B on haldi and mint, #C9CBBE on dark), #C9CBBE as fill, matte.
+- Follow: brick-coral #B33A26 (slide 3 footer, slide 8 call, 5.0:1); #8E2A1A for small follow text.
+- Grade (v4): contrast 1.03, saturation 1.06, teal shadows and warm highlights, vignette PI/9, grain 3.
+Turn: pearl sea-glass #F4FAF7 → champagne #FCF6EA explainer, thread accent #1FC7B0 (feather turquoise) with gold #F2A81D as the one warm jewel.
+Seeds: p0823 (mint→teal ramp → pearl ground + ink) · p0206 (orange → marigold) · p0205 (coral → brick footer) · p0202 (sea-glass + cream → slide 2 jade, slide 4 haldi, reshaped); check ✓.
+Draws on: COLOR.md light ground flip, 60/30/10, value contrast beats hue contrast, tinted ink never #000, coloured text must read [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1, ig-DfQL7QTzb23, ig-DfXTi-Yoveg]
+Direction extended: an all-daylight post that walks through one showroom's light (glass, champagne, haldi, vault, portrait), with only two deep slides, both green-teal. Nothing in it is navy or violet.
+vs v3: every ground moved from indigo/rose-quill/copper-dark to pearl/jade/champagne/haldi/peacock ink. No slide repeats a recent post's or reel's ground and accent; slide 5's accent became mint so it doesn't repeat the eaaa reel's teal + amber.

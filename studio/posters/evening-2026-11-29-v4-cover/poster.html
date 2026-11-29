@@ -1,0 +1,276 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F4FAF7}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#claim{position:absolute;left:72px;top:136px;font-family:'General Sans',Arial,sans-serif;font-weight:700;font-size:118px;line-height:1.0;letter-spacing:0;color:#0C3530}
+#claim .ln{display:block;white-space:nowrap}
+#claim .gain{color:#006B5A}
+#sub{position:absolute;left:72px;width:540px;font-family:'General Sans',Arial,sans-serif;font-weight:500;font-size:44px;line-height:1.2;color:#0C3530}
+#sub b{font-weight:700}
+#sub .up{color:#006B5A}
+#sub .dn{color:#66685A}
+#sub .when{display:block;margin-top:14px;font-weight:500;font-size:26px;line-height:1.2;color:#3E5F5A}
+#tag{position:absolute;left:72px;font-family:'General Sans',Arial,sans-serif;font-weight:600;font-size:26px;color:#3E5F5A;letter-spacing:0.02em}
+.lab{position:absolute;font-family:'General Sans',Arial,sans-serif;white-space:nowrap}
+.lab .k{display:block;font-weight:500;font-size:22px;color:#3E5F5A;line-height:1.15}
+.lab .v{display:block;font-weight:700;line-height:1.08;margin-top:4px}
+#labG .v{font-size:32px;color:#66685A}
+#labK .v{font-size:36px;color:#006B5A}
+#sub{display:none}  /* editor 2026-11-29 chose: shorten the cover (≤ 12 words) — the numbers sit on the feathers (object labels), the dates on the knot tag */
+#knotTag{position:absolute;font-family:'General Sans',Arial,sans-serif;transform-origin:0 0}
+#knotTag .a{display:block;font-weight:700;font-size:23px;color:#0C3530;line-height:1.1}
+#knotTag .b{display:block;font-weight:500;font-size:19px;color:#3E5F5A;line-height:1.2;margin-top:3px}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="windowlight">
+  <!-- morning window light (depth): soft daylight panes across the ground + the window's shade at the edges; neutral white + the colorist's shadow token -->
+  <defs><linearGradient id="wlShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/><stop offset=".55" stop-color="rgba(12,53,48,0.14)" stop-opacity=".0"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/></linearGradient>
+  <radialGradient id="wlCorner" cx=".05" cy=".02" r=".5"><stop offset="0" stop-color="rgba(12,53,48,0.14)" stop-opacity="1"/><stop offset="1" stop-color="rgba(12,53,48,0.14)" stop-opacity="0"/></radialGradient></defs>
+  <polygon points="-260,0 40,0 760,1350 460,1350" fill="#FFFFFF" opacity=".55"/>
+  <polygon points="220,0 330,0 1050,1350 940,1350" fill="#FFFFFF" opacity=".4"/>
+  <polygon points="560,0 820,0 1540,1350 1280,1350" fill="#FFFFFF" opacity=".5"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlShade)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="url(#wlCorner)"/>
+</svg>
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#0C3530" flood-opacity="0.14"/>
+  </filter>
+  <radialGradient id="vaneK" cx="0.5" cy="0.55" r="0.6">
+    <stop offset="0" stop-color="#1FC7B0"/><stop offset="0.55" stop-color="#13917F"/><stop offset="1" stop-color="#0E5E52"/>
+  </radialGradient>
+  <radialGradient id="vaneG" cx="0.5" cy="0.55" r="0.6">
+    <stop offset="0" stop-color="#C9CBBE"/><stop offset="1" stop-color="#66685A"/>
+  </radialGradient>
+  <linearGradient id="table" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#D8FBF5"/><stop offset="1" stop-color="#7EE0CF"/>
+  </linearGradient>
+  <radialGradient id="haloGlow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#7EE0CF" stop-opacity="0.55"/><stop offset="0.6" stop-color="#7EE0CF" stop-opacity="0.18"/><stop offset="1" stop-color="#7EE0CF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="shadowed" filter="url(#soft)">
+  <g id="fGhost"></g>
+  <g id="fGold"></g>
+  <g id="fKalyan"></g>
+</g>
+<g id="knot"></g>
+<g id="glints"></g>
+<!-- ghost mark: the ₹1 lakh both feathers were on 27 May -->
+<text id="gl" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="21" fill="#3E5F5A" text-anchor="middle" data-t="object" data-cite="notes.md F18: the same ₹1 lakh on 27 May">₹1 lakh, 27 May 2026</text>
+<text id="coinR" font-family="'General Sans',Arial,sans-serif" font-weight="700" font-size="40" fill="#66685A" text-anchor="middle" dominant-baseline="central" data-t="object">₹</text>
+</svg>
+<img class="layer" src="build/grain.png" alt="">
+
+<div id="claim" data-t="headline" data-hero><span class="ln">A gold jeweller’s</span><span class="ln">shares <span class="gain">beat</span></span><span class="ln">gold itself.</span></div>
+<div id="sub" data-t="copy" data-sub data-cite="notes.md F2 + F18 (Mint 86% + Yahoo Finance KALYANKJIL.NS 354.8 → 659.5); F14, F15, F16, F18 (MCX 27 May: Business Today + Goodreturns; 27 Nov: Mint + The Open Press)">₹1 lakh in Kalyan Jewellers shares became <b class="up">₹1.86 lakh (+86%)</b>. The same ₹1 lakh in gold fell to <b class="dn">about ₹80,000 (about −20%)</b>.<span class="when">27 May → 27 Nov 2026</span></div>
+<div id="tag" data-t="copy">NSE: KALYANKJIL</div>
+
+<div class="lab" id="labG" data-t="object" data-cite="notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)"><span class="k">Gold, 27 Nov</span><span class="v">about ₹80,000</span><span class="v">(about −20%)</span></div>
+<div class="lab" id="labK" data-t="object" data-cite="notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5"><span class="k">Kalyan Jewellers, 27 Nov</span><span class="v">₹1.86 lakh</span><span class="v">(+86%)</span></div>
+<div id="knotTag" data-t="object" data-cite="notes.md F2, F14–F15: closes and MCX prices on these dates"><span class="a">₹1 lakh each</span></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, p) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; };
+const f1 = v => v.toFixed(1);
+const rad = d => d * Math.PI / 180;
+let seed = 2911404;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+// the knot: all three quills leave one point (the same ₹1 lakh)
+const K = {x: 486, y: 1232};
+const L0 = 440;                      // ₹1 lakh = 440 px of feather (v5: smaller unit so the plain sub-heading reads clear)
+const SCALE = {ghost: 1.0, gold: 0.794, kalyan: 1.859};   // F18: ₹79,410 / ₹1,85,880 per ₹1 lakh
+
+function curve(o) {
+  const d = [Math.sin(rad(o.theta)), -Math.cos(rad(o.theta))];
+  const P = s => [K.x + s * o.L * d[0], K.y + s * o.L * d[1] + o.droop * o.L * s * s];
+  const T = s => { const t = [o.L * d[0], o.L * d[1] + 2 * o.droop * o.L * s]; const m = Math.hypot(t[0], t[1]); return [t[0] / m, t[1] / m]; };
+  return {P, T};
+}
+
+function feather(g, o) {
+  const {P, T} = curve(o);
+  const R = o.R, sEye = 0.84;
+  const [ex, ey] = P(sEye), [tx, ty] = T(sEye);
+  const ang = Math.atan2(ty, tx) * 180 / Math.PI + 90;      // eye axis
+  // lower wisps: loose barbs along the quill
+  if (o.kind !== 'ghost') {
+    for (let s = 0.14; s < 0.62; s += 0.011) {
+      for (const side of [-1, 1]) {
+        if (o.wispSide && side !== o.wispSide && s < 0.58) continue;
+        const [x, y] = P(s), [ux, uy] = T(s);
+        const a = rad(side * (32 + 14 * rnd()));
+        const bx = ux * Math.cos(a) - uy * Math.sin(a), by = ux * Math.sin(a) + uy * Math.cos(a);
+        const len = o.L * (0.06 + 0.13 * s) * (0.55 + 0.45 * rnd()) * (o.wispK || 1);
+        const cx = x + bx * len * 0.55 + ux * len * 0.18, cy = y + by * len * 0.55 + uy * len * 0.18 + o.droop * 30;
+        const qx = x + bx * len + ux * len * 0.25, qy = y + by * len + uy * len * 0.25 + o.droop * 60;
+        el('path', {d: `M${f1(x)},${f1(y)} Q${f1(cx)},${f1(cy)} ${f1(qx)},${f1(qy)}`, fill: 'none', stroke: o.wisp[(rnd() * o.wisp.length) | 0],
+          'stroke-width': (0.8 + 0.6 * rnd()).toFixed(2), opacity: (0.45 + 0.35 * rnd()).toFixed(2), 'stroke-linecap': 'round'}, g);
+      }
+    }
+  }
+  // vane: the ovate feather head around the eye
+  const vg = el('g', {transform: `translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})`}, g);
+  const vw = R * 1.55, vt = R * 2.15, vb = R * 2.3;        // half-width, toward tip, toward quill
+  const vane = `M0,${f1(vb)} C${f1(vw * 0.9)},${f1(vb * 0.75)} ${f1(vw * 1.08)},${f1(-vt * 0.2)} ${f1(vw * 0.62)},${f1(-vt * 0.78)} C${f1(vw * 0.3)},${f1(-vt * 1.04)} ${f1(-vw * 0.3)},${f1(-vt * 1.04)} ${f1(-vw * 0.62)},${f1(-vt * 0.78)} C${f1(-vw * 1.08)},${f1(-vt * 0.2)} ${f1(-vw * 0.9)},${f1(vb * 0.75)} 0,${f1(vb)} Z`;
+  if (o.kind === 'ghost') {
+    el('path', {d: vane, fill: 'none', stroke: '#0C3530', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: 0.55}, vg);
+    el('ellipse', {cx: 0, cy: 0, rx: f1(R * 0.8), ry: f1(R), fill: 'none', stroke: '#0C3530', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', opacity: 0.55}, vg);
+  } else {
+    el('path', {d: vane, fill: o.vaneFill, opacity: o.vaneOp}, vg);
+    // barbs: fine strokes fanning from the axis to the vane edge
+    for (let i = 0; i < 64; i++) {
+      const v = -vt * 0.95 + (vb + vt * 0.95) * i / 63;      // along axis
+      for (const side of [-1, 1]) {
+        const k = v < 0 ? Math.sqrt(Math.max(0, 1 - (v / (vt * 1.0)) ** 2)) : Math.sqrt(Math.max(0, 1 - (v / vb) ** 2));
+        const w = vw * k * (1.02 + 0.14 * rnd());
+        if (w < 3) continue;
+        const ex2 = side * w, ey2 = v - w * 0.55;
+        el('path', {d: `M0,${f1(v + w * 0.12)} Q${f1(side * w * 0.5)},${f1(v - w * 0.1)} ${f1(ex2)},${f1(ey2)}`, fill: 'none',
+          stroke: o.barb[(rnd() * o.barb.length) | 0], 'stroke-width': (0.9 + 0.5 * rnd()).toFixed(2), opacity: (0.5 + 0.4 * rnd()).toFixed(2), 'stroke-linecap': 'round'}, vg);
+      }
+    }
+  }
+  // quill
+  const pts = []; for (let s = 0; s <= 1.0001; s += 0.02) pts.push(P(s));
+  const qd = 'M' + pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L');
+  if (o.kind === 'ghost') el('path', {d: qd, fill: 'none', stroke: '#0C3530', 'stroke-width': 2.2, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round', opacity: 0.55}, g);
+  else {
+    el('path', {d: qd, fill: 'none', stroke: o.quill[0], 'stroke-width': o.qw, 'stroke-linecap': 'round'}, g);
+    el('path', {d: qd, fill: 'none', stroke: o.quill[1], 'stroke-width': o.qw * 0.35, 'stroke-linecap': 'round', opacity: 0.8}, g);
+  }
+  // the eye
+  const eg = el('g', {transform: `translate(${f1(ex)} ${f1(ey)}) rotate(${f1(ang)})`}, g);
+  if (o.kind === 'diamond') diamondEye(eg, R);
+  if (o.kind === 'coin') coinEye(eg, R);
+  return {ex, ey, ang, P, T};
+}
+
+// Kalyan Jewellers' eye: the peacock eye cut as a brilliant (top view)
+function diamondEye(g, R) {
+  el('ellipse', {cx: 0, cy: 0, rx: f1(R * 1.9), ry: f1(R * 2.1), fill: 'url(#haloGlow)'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.1, rx: f1(R * 1.08), ry: f1(R * 1.32), fill: '#7EE0CF'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.05, rx: f1(R * 0.9), ry: f1(R * 1.06), fill: '#F2A81D'}, g);
+  el('ellipse', {cx: 0, cy: 0, rx: f1(R * 0.78), ry: f1(R * 0.86), fill: '#0E5E52'}, g);
+  const r = R * 0.72;
+  const P = (a, rr) => [rr * Math.cos(rad(a)), rr * Math.sin(rad(a))];
+  const ramp = ['#0E5E52', '#13917F', '#1FC7B0', '#7EE0CF', '#D8FBF5', '#FFFFFF'];
+  const shade = (a, bump) => { const l = 0.5 + 0.5 * Math.cos(rad(a - 225)); return ramp[Math.max(0, Math.min(5, Math.round(l * 4.2 + bump)))]; };
+  const poly = (ps, fill) => el('path', {d: 'M' + ps.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L') + ' Z', fill, stroke: '#FFFFFF', 'stroke-width': 0.9, 'stroke-opacity': 0.75, 'stroke-linejoin': 'round'}, g);
+  for (let k = 0; k < 8; k++) {
+    const a = 22.5 + 45 * k;
+    // upper girdle facets
+    poly([P(a - 22.5, r * 0.8), P(a - 22.5, r), P(a - 11.25, r * 1.0)], shade(a - 30, 0.4));
+    poly([P(a - 22.5, r * 0.8), P(a - 11.25, r), P(a, r)], shade(a - 12, -0.6));
+    // kite (bezel) facet
+    poly([P(a, r * 0.56), P(a - 22.5, r * 0.8), P(a, r), P(a + 22.5, r * 0.8)], shade(a, k % 2 ? 0.7 : -0.2));
+    // star facet
+    poly([P(a, r * 0.56), P(a + 45, r * 0.56), P(a + 22.5, r * 0.8)], shade(a + 22.5, 0.9));
+  }
+  const tab = []; for (let k = 0; k < 8; k++) tab.push(P(22.5 + 45 * k, r * 0.56));
+  el('path', {d: 'M' + tab.map(p => f1(p[0]) + ',' + f1(p[1])).join(' L') + ' Z', fill: 'url(#table)', stroke: '#FFFFFF', 'stroke-width': 1.2}, g);
+  // table reflection: two thin dark arrows of the pavilion seen through the table
+  el('circle', {cx: 0, cy: 0, r: f1(r), fill: 'none', stroke: '#F2A81D', 'stroke-width': 3}, g);
+}
+
+// gold's eye: a matte coin gone pewter
+function coinEye(g, R) {
+  el('ellipse', {cx: 0, cy: R * 0.1, rx: f1(R * 1.08), ry: f1(R * 1.3), fill: '#C9CBBE'}, g);
+  el('ellipse', {cx: 0, cy: R * 0.05, rx: f1(R * 0.92), ry: f1(R * 1.06), fill: '#66685A', opacity: 0.55}, g);
+  el('circle', {cx: 0, cy: 0, r: f1(R * 0.8), fill: '#C9CBBE', stroke: '#66685A', 'stroke-width': 2.4}, g);
+  el('circle', {cx: 0, cy: 0, r: f1(R * 0.62), fill: 'none', stroke: '#66685A', 'stroke-width': 1.2, 'stroke-dasharray': '1.5 3', opacity: 0.8}, g);
+}
+
+function star(g, x, y, s, fill, rot) {
+  const d = `M0,${-s} L${s * 0.1},${-s * 0.1} L${s},0 L${s * 0.1},${s * 0.1} L0,${s} L${-s * 0.1},${s * 0.1} L${-s},0 L${-s * 0.1},${-s * 0.1} Z`;
+  el('path', {d, fill, transform: `translate(${f1(x)} ${f1(y)}) rotate(${rot || 0})`}, g);
+}
+
+// ---- the three feathers, to scale
+const ghost = feather(document.getElementById('fGhost'), {kind: 'ghost', theta: -6, L: L0 * SCALE.ghost, droop: 0, R: 0.1 * L0});
+const gold = feather(document.getElementById('fGold'), {kind: 'coin', theta: -44, L: L0 * SCALE.gold, droop: 0.2, R: 0.1 * L0 * SCALE.gold,
+  vaneFill: 'url(#vaneG)', vaneOp: 0.55, barb: ['#66685A', '#C9CBBE'], wisp: ['#66685A', '#C9CBBE'], quill: ['#66685A', '#C9CBBE'], qw: 4, wispK: 0.8});
+const kal = feather(document.getElementById('fKalyan'), {kind: 'diamond', theta: 26, L: L0 * SCALE.kalyan, droop: -0.03, R: 0.1 * L0 * SCALE.kalyan,
+  vaneFill: 'url(#vaneK)', vaneOp: 0.9, barb: ['#7EE0CF', '#1FC7B0', '#13917F', '#0E5E52'], wisp: ['#1FC7B0', '#13917F', '#0E5E52'], quill: ['#0E5E52', '#7EE0CF'], qw: 6.5, wispSide: -1, wispK: 1.1});
+
+// ghost label above the dotted eye
+(() => { const [x, y] = ghost.P(1.0); const t = document.getElementById('gl'); t.setAttribute('x', f1(x + 6)); t.setAttribute('y', f1(y - 22)); })();
+// the ₹ struck on the pewter coin
+(() => { const t = document.getElementById('coinR'); t.setAttribute('x', f1(gold.ex)); t.setAttribute('y', f1(gold.ey + 2));
+  t.setAttribute('font-size', f1(0.1 * L0 * SCALE.gold * 0.95)); })();
+
+function threadD(w) { return `M${K.x + 14},${K.y - 10} C${K.x + 40},${f1(K.y + 4 + 9 * w)} ${K.x + 60},${f1(K.y - 4 + 6 * w)} ${K.x + 82},${K.y - 4}`; }
+// the knot: a marigold thread wound round the three quills, its tag hanging right
+(() => {
+  const g = document.getElementById('knot');
+  for (let i = 0; i < 5; i++) el('path', {d: `M${K.x - 16},${K.y - 30 + i * 6} q16,-7 32,0`, fill: 'none', stroke: '#F2A81D', 'stroke-width': 3.2, 'stroke-linecap': 'round'}, g);
+  el('path', {id: 'thread', d: threadD(0), fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, g);
+  // tag plate
+  const tg = el('g', {transform: `translate(${K.x + 80} ${K.y - 70}) rotate(-7)`}, g);
+  el('rect', {x: 0, y: 0, width: 196, height: 52, rx: 10, fill: '#FFFFFF', stroke: '#0C3530', 'stroke-opacity': 0.16, 'stroke-width': 1.5}, tg);
+  el('circle', {cx: 18, cy: 26, r: 6, fill: 'none', stroke: '#F2A81D', 'stroke-width': 2.4}, tg);
+})();
+
+// prism glints (≤ 1 % of the frame): white fire on the cut, three tints around it
+(() => {
+  const g = document.getElementById('glints');
+  const R = 0.1 * L0 * SCALE.kalyan, a = rad(kal.ang - 90);
+  const ux = Math.cos(a), uy = Math.sin(a);
+  const m = el('g', {id: 'gMain', transform: `translate(${f1(kal.ex - 0.3 * R)} ${f1(kal.ey - 0.34 * R)})`}, g);
+  const mi = el('g', {id: 'gMainS'}, m);
+  star(mi, 0, 0, 40, '#FFFFFF', 0);
+  star(mi, 0, 0, 16, '#FFFFFF', 45);
+  const tr = el('g', {id: 'gTravel', opacity: 0}, g);
+  star(tr, 0, 0, 22, '#FFFFFF', 0);
+  star(tr, 0, 0, 9, '#FFFFFF', 45);
+  star(g, kal.ex + 0.95 * R, kal.ey - 1.25 * R, 14, '#FFF4B8', 10);
+  star(g, kal.ex - 1.35 * R, kal.ey - 0.7 * R, 10, '#FFE3C9', 0);
+  star(g, kal.ex + 1.5 * R, kal.ey + 0.55 * R, 9, '#D8FBF5', 20);
+  star(g, kal.ex + 0.2 * R, kal.ey + 1.75 * R, 7, '#FFF4B8', 0);
+})();
+
+window.posterReady = async () => {
+  await PK.fonts();
+  const c = document.getElementById('claim').getBoundingClientRect();
+  const sb = document.getElementById('sub'); sb.style.top = (c.bottom + 32) + 'px';
+  document.getElementById('tag').style.top = (c.bottom + 32) + 'px';
+  // gold label sits above its drooping coin eye, left column
+  const lg = document.getElementById('labG');
+  lg.style.left = '72px'; lg.style.top = (gold.ey - 0.1 * L0 * SCALE.gold * 2.4 - 128) + 'px';
+  // Kalyan Jewellers' label right of its quill, mid-length
+  const [qx, qy] = kal.P(0.42);
+  const lk = document.getElementById('labK');
+  lk.style.left = (qx + 34) + 'px'; lk.style.top = (qy - 60) + 'px';
+  // knot tag text on the plate
+  const kt = document.getElementById('knotTag');
+  kt.style.left = (K.x + 80 + 36) + 'px'; kt.style.top = (K.y - 70 + 12) + 'px'; kt.style.transform = 'rotate(-7deg)';
+};
+
+// the cover loop (t 0→1, t = 0 = the finished poster): Kalyan Jewellers' feather sways from the knot, a glint runs across
+// the diamond and the main star breathes, the knot's thread tail swings; gold's feather stays still (wilted); no text moves
+window.coverLoop = (t) => {
+  const s1 = Math.sin(2 * Math.PI * t);
+  const a = 1.1 * s1;
+  const tf = a ? `rotate(${a.toFixed(3)} ${K.x} ${K.y})` : '';
+  document.getElementById('fKalyan').setAttribute('transform', tf);
+  document.getElementById('glints').setAttribute('transform', tf);
+  document.getElementById('gMainS').setAttribute('transform', t ? `scale(${(1 + 0.3 * Math.sin(4 * Math.PI * t)).toFixed(4)}) rotate(${(12 * s1).toFixed(2)})` : '');
+  const R = 0.1 * L0 * SCALE.kalyan, u = Math.max(0, Math.min(1, (t - 0.15) / 0.55));
+  const gx = kal.ex + (-0.55 + 1.1 * u) * R, gy = kal.ey + (-0.5 + 1.0 * u) * R * 0.9;
+  const tr = document.getElementById('gTravel');
+  tr.setAttribute('transform', `translate(${f1(gx)} ${f1(gy)}) rotate(${(90 * u).toFixed(1)})`);
+  tr.setAttribute('opacity', (Math.sin(Math.PI * u) ** 2).toFixed(3));
+  document.getElementById('thread').setAttribute('d', threadD(s1));
+};
+</script>
+</div>
+</body></html>

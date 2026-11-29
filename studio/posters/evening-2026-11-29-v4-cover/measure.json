@@ -1,0 +1,152 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹1 lakh, 27 May 2026",
+   "px": 21,
+   "l": 343.59375,
+   "r": 548.40625,
+   "t": 751.4000244140625,
+   "b": 777.4000244140625,
+   "cite": "notes.md F18: the same ₹1 lakh on 27 May",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹",
+   "px": 33.2,
+   "l": 271.4750061035156,
+   "r": 292.7250061035156,
+   "t": 1051.199951171875,
+   "b": 1093.199951171875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "A gold jeweller’s shares beat gold itself.",
+   "px": 118,
+   "l": 72,
+   "r": 1014.234375,
+   "t": 136,
+   "b": 490,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "NSE: KALYANKJIL",
+   "px": 26,
+   "l": 72,
+   "r": 304.421875,
+   "t": 522,
+   "b": 557,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Gold, 27 Nov about ₹80,000 (about −20%)",
+   "px": 32,
+   "l": 72,
+   "r": 295.65625,
+   "t": 858.34375,
+   "b": 960.734375,
+   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May MCX); Mint + The Open Press (27 Nov MCX)",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Kalyan Jewellers, 27 Nov ₹1.86 lakh (+86%)",
+   "px": 36,
+   "l": 670.59375,
+   "r": 916.90625,
+   "t": 858.890625,
+   "b": 969.9375,
+   "cite": "notes.md F2 + F18: Mint (86%) + Yahoo Finance KALYANKJIL.NS closes 354.8 → 659.5",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh each",
+   "px": 23,
+   "l": 602,
+   "r": 739.2472534179688,
+   "t": 1157.5267333984375,
+   "b": 1199.1082763671875,
+   "cite": "notes.md F2, F14–F15: closes and MCX prices on these dates",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "General Sans"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}
