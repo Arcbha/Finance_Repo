@@ -59,7 +59,7 @@ kind; ≥ 4 kinds a post (gate "Slide kinds"). Kind is what the slide IS; `look`
 - ≥ 1 real photo a post (`photo`: the repo image of the real person, place or product; source URL in notes.md).
 - The cover's character may return on more slides than slide 3 when the shape wants it (panorama, versus).
 Gate "Art carries facts". The poster-artist and the desk-editor check by eye that the drawing really says the fact.
-- **The editor's artwork shelf is always looked at** (editor 2026-11-29): `schedule.py art auto` → the poster-artist chooses a bookmark by fit or none; carousel.json `artShelf` {bookmark | "none", why}. Gate "Artwork shelf".
+- **The editor's artwork shelf is always looked at** (editor 2026-11-29): `schedule.py art auto` → the poster-artist chooses a bookmark by fit or none; carousel.json `artShelf` {bookmark | "none", why}. Gate "Artwork shelf". Skipping the shelf and drawing our own is fine (editor 2026-11-29: "Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context") — the own art must be visually appealing AND carry the story's context.
 
 ## 5. The cover loop (motion)
 A deep dive's cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
