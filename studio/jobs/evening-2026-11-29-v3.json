@@ -1,0 +1,20 @@
+{
+ "id": "evening-2026-11-29-v3",
+ "started": "2026-11-29T08:00:52Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-11-29T08:00:52Z",
+   "note": "Kalyan Jewellers v3: new colorist (Coolors seeds) + peacocks, editor 2026-11-29"
+  }
+ ],
+ "command": "Kalyan Jewellers v3: new colorist (Coolors seeds) + peacocks, editor 2026-11-29",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "colorist choose with seeds",
+ "updated": "2026-11-29T08:00:53Z",
+ "branch": "ccr-4d20d952-xlqpe8",
+ "where": "chat",
+ "session_url": "https://claude.ai/code/session_018j86vutS2fEhRXjskeD9FW"
+}

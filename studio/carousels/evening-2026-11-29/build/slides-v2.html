@@ -1,0 +1,267 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Evening deep dive slides — peacock bench (29 Nov)</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Peacock bench: Kalyan Jewellers. Every colour is injected from color.json (window.C, by tools/render_slides.py) —
+  iron gate: no hex typed here; black/white only as neutral shadow and light.
+  Journey: split bars on brass (2) → [3 is the poster-artist's] → three levers on brass bench paper (4) → touchstone stacks, WILD (5, dark neelam)
+  → diverging peers on brass (6) → watch-list rail on green velvet (7) → brass-ring close (8).
+  Type ladder: tag 28 · body 44 · heading 96 · one hero 200. Head face: Familjen Grotesk (sans; last post was Fraunces serif).
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
+  .kicker{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap;margin-bottom:28px}
+  .h{font:700 96px/102px 'Familjen Grotesk','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
+  .hero{font:700 200px/.86 'Familjen Grotesk','Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--acc);margin:0 0 28px -6px}
+  .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
+  .body.soft{color:var(--soft)}
+  .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
+  .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .lev{display:flex;gap:28px;margin-bottom:84px;align-items:flex-start}
+  .lev .n{flex:none;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--btn);font:700 44px/64px 'Familjen Grotesk','Satoshi',sans-serif;text-align:center}
+  .lev .t{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap}
+  .lev .d{font:600 28px/1.25 'Satoshi',sans-serif;color:var(--soft);margin-top:32px;white-space:nowrap}
+  .lev .d + .d{margin-top:16px}
+  .li{position:relative;margin-bottom:68px;margin-left:48px}
+  .li::before{content:'';position:absolute;left:-52px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
+  .li .t{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap}
+  .li .d.wrap{white-space:normal;width:800px}
+  .li .d{font:600 28px/1.25 'Satoshi',sans-serif;color:var(--soft);margin-top:32px;white-space:nowrap}
+  .rail{border-left:4px solid var(--acc);margin-left:24px;padding-top:6px;display:flex;flex-direction:column}
+  .fig{font-family:'Familjen Grotesk','Satoshi',sans-serif;font-weight:700}   /* Satoshi has no ₹: figures in the head face */
+  svg text{font-family:'Satoshi',sans-serif;font-weight:600}
+  svg text.f{font-family:'Familjen Grotesk','Satoshi',sans-serif;font-weight:700}
+  .open{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
+  .hl{background:var(--hl);padding:0 10px;margin:0 -10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+</style></head>
+<body>
+
+<section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
+  <div class="col">
+    <div class="h">₹1 lakh each,<br>six months apart.</div>
+    <div class="body" style="width:900px">On 27 May, ₹1 lakh each went into gold and Kalyan Jewellers. Here they are on 27 November.</div>
+  </div>
+  <div class="col" style="top:1090px"><div class="open"><span class="hl">A gold seller, up while gold fell?</span></div></div></section>
+
+<section class="slide" id="s3"><div class="bg" id="g3"></div><img src="../../../posters/evening-2026-11-29-v2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
+
+<section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
+  <div class="col">
+    <div class="h">Kalyan Jewellers’<br>July–September,<br>line by line.</div>
+    <div class="body" style="width:900px">Reported in November: more shoppers and more profit. One slice came only once, from selling land.</div>
+  </div>
+  <div class="col" style="top:1084px"><div class="open"><span class="hl">But July–September ended before November’s gold slide.</span></div></div></section>
+
+<section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
+  <div class="col">
+    <div class="h">Cheaper gold,<br>smaller fee.</div>
+    <div class="body" style="width:900px">The making charge is the jeweller’s fee for the work: a share of gold’s price, so it falls with gold.</div>
+  </div>
+  <div class="col" style="top:1236px"><div class="open" style="color:var(--acc)">Is every jeweller winning, then?</div></div></section>
+
+<section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
+  <div class="col">
+    <div class="h">Same gold,<br>different results.</div>
+    <div class="body" style="width:900px">Three listed jewellery chains, 1 January to 27 November 2026. The same gold market, three different share moves.</div>
+  </div>
+  <div class="col" style="top:1052px"><div class="open"><span class="hl">The next real test has a date.</span></div></div></section>
+
+<section class="slide" id="s7"><div class="bg" id="g7"></div>
+  <div id="photo7" style="position:absolute;left:470px;top:560px;width:538px;height:470px;overflow:hidden;border-radius:8px">
+    <img src="../assets/kalyanaraman-family-bt-up.png" style="position:absolute;left:-800px;top:-430px;width:2000px;height:1364px;filter:grayscale(1) contrast(1.08)">
+    <div id="tone7a" style="position:absolute;inset:0;mix-blend-mode:multiply"></div>
+    <div id="tone7b" style="position:absolute;inset:0;mix-blend-mode:screen"></div>
+  </div>
+  <svg class="art" id="a7"></svg>
+  <div class="col">
+    <div class="h">The next test:<br>January–February.</div>
+    <div class="body" style="width:936px">Kalyan Jewellers’ October–December results, due January–February, are the first to count November’s gold slide.</div>
+  </div>
+  <div class="col" style="top:1090px"><div class="pill">Send this to the friend who bought gold in May.</div></div></section>
+
+<section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
+  <div class="col" style="top:330px">
+    <div class="h">Gold up or down,<br>we explain<br>your money.</div>
+    <div class="pill" style="width:860px;margin-top:0">Follow Rupee Mechanics so every big move makes sense.</div>
+  </div></section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = window.C || {};
+const S = n => C.slides[n];
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600) => { const t = el('text', { x, y, fill, 'font-size': size, 'text-anchor': anchor, 'font-weight': w }, p); t.textContent = s; return t; };
+const grad = (svg, id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('linearGradient', { id, x1, y1, x2, y2 }, d); stops.forEach((c, i) => el('stop', { offset: i / (stops.length - 1), 'stop-color': c }, g)); return id; };
+const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
+  g.style.background = `linear-gradient(${c.ground_angle ?? 180}deg, ${c.ground_stops ? c.ground_stops.map(([h, p]) => h + ' ' + Math.round(p * 100) + '%').join(', ') : c.ground[0] + ', ' + c.ground[1]})`;
+  s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
+  s.style.setProperty('--btn', c.ground[0]); s.style.setProperty('--hl', C.brass_ramp[3]); };
+[2, 3, 4, 5, 6, 7, 8].forEach(ground);
+document.getElementById('g3').style.background = 'none';
+
+const light = n => S(n).chromeInk === 'dark';
+// depth: colorist's depth tokens (slides 2/4); slides without their own reuse slide 4's brass tokens (light) or a soft default (dark)
+const depth = (svg, n, over = {}) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = Object.assign({}, c.depth || (light(n) ? S(4).depth : {}), over);
+  const vm = dp.vignette_max ?? 0.5, gm = dp.glow_max ?? 0.3, gc = 'glow' in dp ? dp.glow : c.accent;
+  const rg = el('radialGradient', { id: 'vg' + n, cx: dp.vignette_cx ?? .5, cy: dp.vignette_cy ?? .42, r: dp.vignette_r ?? .75 }, d);
+  [[0, 0], [dp.vignette_inner ?? .4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': dp.vignette_color || '#000', 'stop-opacity': a }, rg));
+  const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild.nextSibling || null);
+  if (gc) { const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
+    [[0, gm], [.6, gm * 0.4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gc, 'stop-opacity': a }, gl));
+    el('circle', { cx: dp.glow_x ?? 900, cy: dp.glow_y ?? 1150, r: dp.glow_r ?? 640, fill: 'url(#gl' + n + ')' }, g); }
+  el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
+const grain = (svg, over) => { const n = +svg.id.slice(1); depth(svg, n, over); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
+
+
+// ---- shared world (2026-11-29 v2, editor: "5th and 6th background too boring", "last slide plain colour") ----
+// light slides: a jeweller's engraved (guilloché) brass sheet above, the green velvet display tray below; dark slides: velvet folds + lamp light.
+const guilloche = (svg, cx, cy, rings, col, op) => { const g = el('g', { opacity: op }, svg);
+  for (let i = 0; i < rings; i++) { const r = 90 + i * 34; let d = '';
+    for (let a = 0; a <= 360; a += 3) { const t = a * Math.PI / 180, rr = r + 9 * Math.sin(t * 12 + i * .7);
+      d += (a ? 'L' : 'M') + (cx + rr * Math.cos(t)).toFixed(1) + ' ' + (cy + rr * Math.sin(t)).toFixed(1); }
+    el('path', { d: d + 'Z', fill: 'none', stroke: col, 'stroke-width': 1.6 }, g); } return g; };
+const tray = (svg, top, id) => { const br = C.brass_ramp, d = svg.querySelector('defs') || el('defs', {}, svg);
+  grad(svg, 'tv' + id, [C.ground[1], C.base], 0, 0, 0, 1); grad(svg, 'rim' + id, [br[3], br[2], br[1]], 0, 0, 0, 1);
+  el('rect', { x: 0, y: top, width: 1080, height: 1350 - top, fill: 'url(#tv' + id + ')' }, svg);
+  for (let x = 40; x < 1080; x += 120) el('path', { d: `M${x} ${top + 30} Q${x + 60} ${top + 60} ${x + 120} ${top + 30} L${x + 120} 1350 L${x} 1350 Z`, fill: C.tint, opacity: .35 }, svg);
+  el('rect', { x: 0, y: top - 14, width: 1080, height: 22, fill: 'url(#rim' + id + ')' }, svg);
+  for (let x = 18; x < 1080; x += 36) el('circle', { cx: x, cy: top - 3, r: 4, fill: br[4], opacity: .8 }, svg);
+  el('rect', { x: 0, y: top + 8, width: 1080, height: 18, fill: C.base, opacity: .35 }, svg); };
+const brassWorld = (svg, n, trayTop, gx = 900, gy = 260) => {
+  guilloche(svg, gx, gy, 9, C.type_dark, .14);
+  guilloche(svg, gx, gy, 9, C.brass_ramp[1], .18);
+  // engraved sunburst from the top-right corner, like the lid lining of a jewellery box: alternate wedges in pale brass
+  const sb = el('g', {}, svg), R = 2000, N = 36;
+  for (let i = 0; i < N; i += 2) { const a0 = Math.PI / 2 + i * Math.PI / 2 / N, a1 = a0 + Math.PI / 2 / N;
+    el('path', { d: `M1080 0 L${1080 + R * Math.cos(a0)} ${R * Math.sin(a0)} L${1080 + R * Math.cos(a1)} ${R * Math.sin(a1)} Z`, fill: C.brass_ramp[3], opacity: .7 }, sb); }
+  guilloche(svg, 140, 1000, 7, C.brass_ramp[1], .14);
+  if (trayTop) tray(svg, trayTop, n); };
+const ring = (svg, cx, cy, r, lit) => { const br = C.brass_ramp, gl = C.glint_ramp;
+  el('ellipse', { cx, cy: cy + r * 1.05, rx: r * 1.1, ry: r * .22, fill: C.base, opacity: .55 }, svg);
+  el('circle', { cx, cy, r, fill: 'none', stroke: br[1], 'stroke-width': r * .26 }, svg);
+  el('circle', { cx, cy, r, fill: 'none', stroke: br[3], 'stroke-width': r * .12 }, svg);
+  el('path', { d: `M${cx - r * .7} ${cy - r * .7} A${r} ${r} 0 0 1 ${cx + r * .2} ${cy - r}`, fill: 'none', stroke: br[4], 'stroke-width': 3, opacity: .9 }, svg);
+  const sy = cy - r - r * .22, sc = r * .3, col = lit ? gl[2] : br[2], hi = lit ? gl[4] : br[4];
+  if (lit) { const d = svg.querySelector('defs') || el('defs', {}, svg), h = el('radialGradient', { id: 'halo' + cx }, d);
+    [[0, .7], [.4, .25], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gl[3], 'stop-opacity': a }, h));
+    el('circle', { cx, cy: sy, r: r * 1.3, fill: `url(#halo${cx})` }, svg); }
+  el('path', { d: `M${cx - sc} ${sy} L${cx - sc * .55} ${sy - sc * .6} L${cx + sc * .55} ${sy - sc * .6} L${cx + sc} ${sy} L${cx} ${sy + sc * .9} Z`, fill: col, stroke: lit ? gl[0] : br[0], 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  el('path', { d: `M${cx - sc * .4} ${sy - sc * .4} L${cx - sc * .1} ${sy - sc * .05}`, stroke: hi, 'stroke-width': 3 }, svg); };
+const sparkle = (svg, x, y, r, col, o = 1) => el('path', { d: `M${x} ${y - r} L${x + r * .14} ${y - r * .14} L${x + r} ${y} L${x + r * .14} ${y + r * .14} L${x} ${y + r} L${x - r * .14} ${y + r * .14} L${x - r} ${y} L${x - r * .14} ${y - r * .14} Z`, fill: col, opacity: o }, svg);
+const lamp = (svg, x, y, id, o = .22) => { const br = C.brass_ramp, d = svg.querySelector('defs') || el('defs', {}, svg), g = el('linearGradient', { id: 'cone' + id, x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  [[0, o], [1, 0]].forEach(([of, a]) => el('stop', { offset: of, 'stop-color': C.glint_ramp[4], 'stop-opacity': a }, g));
+  el('line', { x1: x, x2: x, y1: 0, y2: y - 40, stroke: br[2], 'stroke-width': 3 }, svg);
+  el('path', { d: `M${x - 40} ${y + 4} L${x - 420} 1350 L${x + 420} 1350 L${x + 40} ${y + 4} Z`, fill: `url(#cone${id})` }, svg);
+  el('path', { d: `M${x - 62} ${y} Q${x} ${y - 78} ${x + 62} ${y} Z`, fill: br[2], stroke: br[0], 'stroke-width': 2 }, svg);
+  el('ellipse', { cx: x, cy: y + 2, rx: 46, ry: 9, fill: C.glint_ramp[4] }, svg); };
+const folds = (svg, n, o = .5, col = C.base) => { for (let i = 0; i < 9; i++) { const x = i * 130 - 20, d = svg.querySelector('defs') || el('defs', {}, svg), g = el('linearGradient', { id: `fd${n}${i}`, x1: 0, y1: 0, x2: 1, y2: 0 }, d);
+    [[0, 0], [.5, o], [1, 0]].forEach(([of, a]) => el('stop', { offset: of, 'stop-color': col, 'stop-opacity': a }, g));
+    el('path', { d: `M${x} 0 C${x + 40} 400 ${x - 30} 900 ${x + 20} 1350 L${x + 90} 1350 C${x + 40} 900 ${x + 110} 400 ${x + 70} 0 Z`, fill: `url(#fd${n}${i})` }, svg); } };
+
+// ---- slide 2 (versus): the reader's two ₹1 lakh bundles on the tray, to scale: gold 0.79, Kalyan Jewellers 1.86 (27 May → 27 Nov) ----
+(function () {
+  const svg = document.getElementById('a2'), c = S(2), base = 930, U = 128;
+  brassWorld(svg, 2, 1150, 930, 200);
+  const bundle = (x, v, col, lab1, lab2, up) => { const h = U * v, n = Math.round(h / 22);
+    el('ellipse', { cx: x + 150, cy: base + 10, rx: 190, ry: 20, fill: C.base, opacity: .5 }, svg);
+    for (let k = 0; k < n; k++) el('rect', { x: x + (k % 2 ? 6 : 0), y: base - (k + 1) * 22, width: 300, height: 20, rx: 4, fill: col, stroke: C.base, 'stroke-width': 1.5, opacity: .96 }, svg);
+    el('rect', { x: x + 120, y: base - h, width: 60, height: h, fill: C.brass_ramp[3], opacity: .55 }, svg);   // the bank band
+    const ly = up ? base - h - 92 : base + 48;
+    txt(svg, x, ly, lab1, c.ink, 28, 'start', 700); txt(svg, x, ly + 76, lab2, up ? C.gain_on_light : C.loss_on_light, 44, 'start', 700, 'f'); };
+  bundle(110, 0.79, C.brass_ramp[2], 'Gold, about −20%', 'about ₹80,000', false);
+  bundle(600, 1.86, C.tint, 'Kalyan Jewellers shares', '₹1.86 lakh, +86%', true);
+  el('line', { x1: 80, x2: 1000, y1: base - U, y2: base - U, stroke: c.ink, 'stroke-width': 3, 'stroke-dasharray': '12 10' }, svg);
+  txt(svg, 80, base - U - 14, '₹1 lakh on 27 May', c.soft, 28, 'start', 700);
+  txt(svg, 600, base + 48, 'For example only,', c.soft, 28, 'start', 600); txt(svg, 600, base + 104, 'before tax and fees.', c.soft, 28, 'start', 600);
+  grain(svg);
+})();
+
+// ---- slide 4 (document): the July–September results as a typeset sheet; the one-time land gain stamped "once" ----
+(function () {
+  const svg = document.getElementById('a4'), c = S(4), x = 72, y = 680, w = 936, h = 400;
+  brassWorld(svg, 4, 1210, 930, 200);
+  el('rect', { x: x + 10, y: y + 14, width: w, height: h, rx: 8, fill: C.base, opacity: .35 }, svg);
+  el('rect', { x, y, width: w, height: h, rx: 8, fill: C.plate_light || C.brass_ramp[4], stroke: c.ink, 'stroke-width': 2 }, svg);
+  const rows = [['Revenue', '₹10,322 crore, up 31%'], ['Profit', '₹427 crore, up 64%'], ['Land sale', '₹73 crore']];
+  rows.forEach(([a, b], i) => { const ry = y + 70 + i * 80;
+    el('line', { x1: x + 30, x2: x + w - 30, y1: ry + 26, y2: ry + 26, stroke: c.ink, 'stroke-width': 1.5, opacity: .25 }, svg);
+    txt(svg, x + 36, ry, a, c.ink, 28, 'start', 700); txt(svg, x + w - 36, ry, b, i === 2 ? c.soft : c.ink, 28, 'end', 700); });
+  const st = el('g', { transform: `translate(${x + 380},${y + 226}) rotate(-8)` }, svg);
+  el('rect', { x: -10, y: -40, width: 150, height: 62, rx: 8, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, st);
+  txt(st, 65, 4, 'once', c.accent, 44, 'middle', 700, 'f');
+  txt(svg, x + 36, y + 312, 'October–December, first 40 days:', c.ink, 28, 'start', 600);
+  txt(svg, x + 36, y + 364, '“strong volume growth”, Kalyan Jewellers said.', c.ink, 28, 'start', 600);
+  grain(svg);
+})();
+
+// ---- slide 5 (WILD, data-art): the fee shrinks with the gold — two gold bars and two fee coins, each pair to scale ----
+(function () {
+  const svg = document.getElementById('a5'), c = S(5), br = C.brass_ramp;
+  el('defs', {}, svg); folds(svg, 5, .6, C.tint); grain(svg, { glow_x: 540, glow_y: 900, glow_r: 640, glow_max: .28 });
+  txt(svg, 72, 600, 'For example: 10 grams, 10% making charge.', c.ink, 28, 'start', 700);
+  txt(svg, 72, 656, 'Charges run up to 25% of gold’s value.', c.soft, 28, 'start', 600);
+  const col = (x, date, gold, fee, gl, fl) => { const bw = 420 * gold / 1.58, cr = 105 * Math.sqrt(fee / 15800);
+    el('rect', { x, y: 740, width: bw, height: 150, rx: 10, fill: br[2], stroke: br[0], 'stroke-width': 3 }, svg);
+    el('rect', { x: x + 10, y: 750, width: bw - 20, height: 30, rx: 6, fill: br[4], opacity: .5 }, svg);
+    el('circle', { cx: x + cr, cy: 1060, r: cr, fill: C.accent, stroke: br[1], 'stroke-width': 4 }, svg);
+    txt(svg, x, 712, date, c.soft, 28, 'start', 700);
+    txt(svg, x, 930, gl, c.ink, 28, 'start', 700); txt(svg, x + 2 * cr + 20, 1070, fl, c.ink, 28, 'start', 700); };
+  col(72, '27 May', 1.58, 15800, 'Gold: ₹1.58 lakh', 'Fee: ₹15,800');
+  col(560, '27 November', 1.25, 12500, 'Gold: ₹1.25 lakh', 'Fee: ₹12,500');
+})();
+
+// ---- slide 6 (chart): three jewellery chains from one gold baseline, 1 Jan → 27 Nov 2026, with the reader's ₹1 lakh in each ----
+(function () {
+  const svg = document.getElementById('a6'), c = S(6), zero = 400, k = 12, y0 = 610, pitch = 150;
+  brassWorld(svg, 6, 1150, 930, 220);
+  el('line', { x1: zero, x2: zero, y1: y0 - 10, y2: y0 + 3 * pitch - 40, stroke: c.ink, 'stroke-width': 4 }, svg);
+  [['Kalyan Jewellers', 36, '₹1 lakh → ₹1.36 lakh'], ['Titan, Tanishq’s owner', 15, '₹1 lakh → ₹1.15 lakh'], ['Senco Gold', -6, '₹1 lakh → ₹0.94 lakh']].forEach(([n, v, r], i) => {
+    const y = y0 + i * pitch, w = Math.abs(v) * k, up = v > 0, col = i === 0 ? c.accent : up ? C.gain_on_light : C.loss_on_light;
+    txt(svg, 72, y + 8, n, c.ink, 28, 'start', 700);
+    el('rect', { x: up ? zero : zero - w, y: y + 40, width: w, height: 56, rx: 6, fill: col }, svg);
+    txt(svg, up ? zero + w + 18 : zero + 18, y + 84, (up ? '+' : '−') + Math.abs(v) + '%', up ? col : C.loss_on_light, 44, 'start', 700, 'f');
+    txt(svg, 1008, y + 8, r, c.soft, 28, 'end', 700);
+  });
+  grain(svg);
+})();
+
+// ---- slide 7 (photo): the chairman in his showroom, duotone from the slide's tokens — the man whose next results decide it ----
+(function () {
+  const svg = document.getElementById('a7'), c = S(7);
+  document.getElementById('tone7a').style.background = c.soft; document.getElementById('tone7b').style.background = c.ground[0];
+  el('defs', {}, svg); folds(svg, 7, .9, C.tint); grain(svg, { glow_x: 740, glow_y: 760, glow_r: 520, glow_max: .25 });
+  el('rect', { x: 466, y: 556, width: 546, height: 478, rx: 10, fill: 'none', stroke: C.brass_ramp[2], 'stroke-width': 5 }, svg);
+  txt(svg, 72, 900, 'T. S. Kalyanaraman,', c.ink, 28, 'start', 700);
+  txt(svg, 72, 952, 'chairman and managing', c.soft, 28, 'start', 600);
+  txt(svg, 72, 1004, 'director, Kalyan Jewellers', c.soft, 28, 'start', 600);
+})();
+
+// ---- slide 8: the brass bench close: an open velvet ring box on the tray, a sapphire ring lit inside it, the engraved sheet above ----
+(function () {
+  const svg = document.getElementById('a8'), c = S(8), br = C.brass_ramp, gl = C.glint_ramp;
+  brassWorld(svg, 8, 1080, 900, 180);
+  const bx = 600, by = 1010;
+  grad(svg, 'box8', [C.tint, C.base], 0, 0, 0, 1); grad(svg, 'lid8', [C.ground[1], C.tint], 0, 0, 0, 1);
+  el('ellipse', { cx: bx + 190, cy: by + 300, rx: 300, ry: 34, fill: C.base, opacity: .6 }, svg);
+  el('path', { d: `M${bx + 20} ${by - 10} L${bx + 70} ${by - 230} L${bx + 330} ${by - 230} L${bx + 360} ${by - 10} Z`, fill: 'url(#lid8)', stroke: br[2], 'stroke-width': 5, 'stroke-linejoin': 'round' }, svg);
+  el('path', { d: `M${bx + 60} ${by - 30} L${bx + 96} ${by - 200} L${bx + 304} ${by - 200} L${bx + 326} ${by - 30} Z`, fill: C.ground[1], opacity: .9 }, svg);
+  el('rect', { x: bx, y: by, width: 380, height: 260, rx: 22, fill: 'url(#box8)', stroke: br[2], 'stroke-width': 5 }, svg);
+  el('rect', { x: bx + 30, y: by + 24, width: 320, height: 110, rx: 50, fill: C.ground[1], stroke: C.base, 'stroke-width': 4 }, svg);
+  el('line', { x1: bx + 190, x2: bx + 190, y1: by + 40, y2: by + 120, stroke: C.base, 'stroke-width': 6 }, svg);
+  ring(svg, bx + 190, by - 10, 78, true);
+  sparkle(svg, bx + 330, by - 170, 30, gl[4]); sparkle(svg, bx + 70, by - 120, 16, gl[3], .8); sparkle(svg, bx + 280, by - 60, 12, gl[4], .7);
+  el('line', { x1: 0, x2: 1080, y1: 250, y2: 250, stroke: c.shape[2], 'stroke-width': 4 }, svg);
+  grain(svg);
+})();
+
+function fitAll(sec) { sec.querySelectorAll('.fit').forEach(e => { let s = 96; e.style.fontSize = s + 'px'; while (e.scrollWidth > 936 && s > 40) { s -= 2; e.style.fontSize = s + 'px'; } }); }
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); fitAll(document.getElementById('s' + n)); }
+function seek() {}
+</script>
+</body></html>

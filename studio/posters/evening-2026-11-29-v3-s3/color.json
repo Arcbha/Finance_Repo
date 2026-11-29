@@ -1,0 +1,37 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "gold about -30% from its January peak; Kalyan +86% in six months",
+  "news": "stock lens: what happened, and the follow nudge",
+  "brand": "Kalyan's maroon only inside a logo plate; gold is the matte counter",
+  "sector": "green velvet display tray, temple-jewellery peacock, brass bench",
+  "moment": "Sun 29 Nov evening deep dive, slide 3",
+  "hook_word": "DIDN'T: sapphire stays lit beside matte gold"
+ },
+ "theme": "peacock-bench",
+ "carousel": "studio/carousels/evening-2026-11-29/color.json (same palette; this is slide 3)",
+ "accent": "#5A7BFF",
+ "accent_hi": "#8FA6FF",
+ "counter": "#B59D5C",
+ "ground": ["#12291F", "#183526"],
+ "base": "#12291F",
+ "ink": "#EEF2EC",
+ "soft": "#A9BBB0",
+ "type": "#EEF2EC",
+ "type_soft": "#A9BBB0",
+ "follow": "#8FA6FF",
+ "glint": ["#0F1F5C", "#2C47C8", "#5A7BFF", "#AFC0FF", "#E8EDFF"],
+ "metal": ["#3A3018", "#6E5C2C", "#B59D5C", "#CDBE8E", "#E6DBB8"],
+ "plate": "rgba(10,26,20,0.62)",
+ "hairline": "rgba(238,242,236,0.18)",
+ "rules": "slide-3 art on the lighter velvet #12291F → #183526 so it differs from the cover's #0A1A14; story text #EEF2EC (on the plate where art passes behind); the cover's character returns in the same matte-brass + sapphire-glint treatment; 'Follow Rupee Mechanics' footer in #8FA6FF (6.6:1 on #12291F, ΔE > 25 from the body ink), never an arrow (V-03); sapphire #5A7BFF only for figures >= 48 px and glints (4.2:1 here)",
+ "grade_vf": "eq=contrast=1.06:saturation=1.06:gamma=0.99,colorbalance=rs=-0.02:gs=0.02:bs=0.01:rh=0.02:gh=0.01:bh=-0.02,vignette=PI/6,noise=alls=5:allf=t",
+ "approved": [
+  "#0A1A14", "#12291F", "#183526", "#0C1A14", "#3F4A3A", "#EEF2EC", "#A9BBB0",
+  "#0F1F5C", "#2C47C8", "#5A7BFF", "#8FA6FF", "#AFC0FF", "#E8EDFF", "#13308C",
+  "#3A3018", "#6E5C2C", "#B59D5C", "#CDBE8E", "#DCCFA6", "#E6DBB8", "#5E4A1A",
+  "rgba(10,26,20,0.62)", "rgba(238,242,236,0.18)", "rgba(238,242,236,0.55)", "rgba(238,242,236,0.10)",
+  "rgba(90,123,255,0.35)", "rgba(90,123,255,0.12)", "rgba(181,157,92,0.45)", "rgba(181,157,92,0.18)"
+ ],
+ "why": "Slide 3 keeps the cover's world one step lighter; the follow nudge takes the pale sapphire so it contrasts with the off-white body without adding a second hue."
+}
