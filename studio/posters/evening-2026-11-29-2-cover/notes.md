@@ -40,3 +40,6 @@ Display Zodiak 800 + 800 italic (coordinator's rotation 2026-11-29: last post Fa
 
 ## Open doubts
 - "hid" is a strong verb for an advisory; the desk-editor should confirm it reads as a cover metaphor, not a fact claim.
+
+## Bookmarks (§7e)
+None taken. 50 unused candidates looked at (schedule.py art auto 2026-11-29 --slot evening). Closest: 20261128-191440-shots-04 (torch in the dark; note "Bad day and looking for a reason") — a second light and a character would split the one focal point; its note fits a falling-market day. 20261126-205945-shots (taped head, "Blinded by") echoes the tape but is another brand's ad face. Both stay on the shelf.

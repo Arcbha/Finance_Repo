@@ -1626,6 +1626,9 @@ def audit(slug, d, spec, slides, theme, meas):
             ls = [t for t in (str(x).replace("*", "") for x in (slides[i - 1].get("copy") or []))]
             h = heading_of(spec, i)
             skip = {h, str(slides[i - 1].get("cta", "")).replace("*", "")} | {str(x).replace("*", "") for x in (slides[i - 1].get("labels") or [])}
+            fi = next((k for k, t in enumerate(ls) if "Follow Rupee Mechanics" in t), None)       # slide 3's follow footer is a nudge, not body
+            if fi is not None:
+                skip |= set(ls[fi:fi + 2])
             n_ = sum(len(t.split()) for t in ls if t not in skip)     # art labels (`labels`) and the CTA button are not body copy
             if n_ > 25:
                 wb.append(f"slide {i}: {n_}")

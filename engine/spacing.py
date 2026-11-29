@@ -44,6 +44,7 @@ JS = r"""
   const walk = el => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return;
+    if (el.closest('[data-t="object"]')) return;   // print on a drawn object (a typeset page, a tag's label) is art, as in poster.py's measure
     const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (own && !['SCRIPT', 'STYLE'].includes(el.tagName)) {
       const r = el.getBoundingClientRect(), base = root.getBoundingClientRect();

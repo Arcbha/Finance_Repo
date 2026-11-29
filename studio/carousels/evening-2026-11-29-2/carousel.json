@@ -1,0 +1,443 @@
+{
+ "story": "evening-2026-11-29-2",
+ "title": "SEBI's pre-IPO exchange",
+ "theme": "noir",
+ "facts": "studio/carousels/evening-2026-11-29-2/notes.md",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3,
+   4
+  ],
+  "REHOOK 1": 5,
+  "BODY 2": 6,
+  "REHOOK 2": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "fonts": {
+  "head": "Zodiak",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "SEBI",
+  "IPO",
+  "IPOs",
+  "GMP",
+  "BSE",
+  "NSE"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "evening-2026-11-29-2-cover",
+   "look": "evidence-tag-backroom",
+   "slot": "signature",
+   "component": "HOOK",
+   "kicker": "",
+   "title": "SEBI hid the pre-IPO price. Why build a market?",
+   "sub": "",
+   "source": "claude:poster-artist cover (loop)",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#A9B2BA",
+    "brand": "#EEF0EC",
+    "swipe": "#FF8A4C"
+   },
+   "palette": {
+    "ground": "#10151B",
+    "accent": "#FF6A1F"
+   },
+   "coverTest": {
+    "claim": "SEBI hid the pre-IPO price. Why build a market?",
+    "tension": "hid",
+    "focal": "one orange price tag on a nail, its number covered with grey tape",
+    "oneThing": "SEBI asked the market to stop quoting the pre-IPO price, then said it plans an exchange for those shares",
+    "gap": "If SEBI wants the grey price gone, why give pre-IPO shares a market of their own?",
+    "typePx": 120,
+    "contrast": 15.9,
+    "score": 5,
+    "style": "case-file noir: a back room in graphite smoke, one evidence-orange tag, a cool seam of light at a half-built door, editorial serif",
+    "route": "own",
+    "build": "code",
+    "face": "none",
+    "routeWhy": "no photo yet and no editor picture: the storyteller's idea (taped tag + an Exchange door being built) drawn in code for this story",
+    "story": {
+     "news": "SEBI asked the market on 23 Nov to stop publishing grey market premium figures, then its chairman said on 28 Nov it plans a regulated exchange for pre-IPO shares",
+     "shows": "an orange price tag labelled Pre-IPO price hangs from a nail in a smoky back room, its number taped over; behind it a door lettered Exchange is half painted, a ladder against it, cool light leaking from its edge across the floor toward the tag",
+     "mode": "mix",
+     "why": "the tag is the story's own object (the pre-IPO price, GMP); the tape is the advisory; the half-built lit door is the planned exchange: the question (why build a market for a price you hid?) is in the room"
+    },
+    "inspiration": [
+     {
+      "ref": "ig-DfbUZW6Cw1U",
+      "took": "a price struck out on a receipt card by an overprint, so the hidden number becomes the hook",
+      "ours": "the strike becomes two strips of grey tape over a code-drawn price tag; nothing of the reel's cards, type or colours"
+     },
+     {
+      "ref": "ig-DTuwsd6DuuV",
+      "took": "the 50-styles grammar: film-noir poster, one light source, one object",
+      "ours": "our own back room, door and tag, drawn for this story"
+     },
+     {
+      "ref": "studio/posters/evening-2026-11-29-s3/poster.jpg",
+      "took": "exemplar of the house craft: an SVG world over a numpy ground, a cover object back on slide 3",
+      "ours": "the craft only; a different world, palette and object"
+     }
+    ],
+    "lineage": "no bookmark taken (§7e, 50 candidates looked at): closest was 20261128-191440-shots-04 (a creature shining a torch in the dark, note 'Bad day and looking for a reason') — a torch-lit search fits an investigation, but a second light and a character would split the one focal point (the taped tag) and its note fits a bad market day better; 20261126-205945-shots (a taped head, 'Blinded by') echoes the tape but is another brand's ad face. Both wait for a better story."
+   },
+   "clip": {
+    "src": "studio/posters/evening-2026-11-29-2-cover/loop.mp4",
+    "from": 0,
+    "to": 4,
+    "y": 0.5
+   },
+   "hold": 2.5
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29-2/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E8EBE6",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#3B444C",
+    "brand": "#12171D",
+    "swipe": "#A83800"
+   },
+   "kind": "number",
+   "look": "price-ruler-file",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "source": "data:a price ruler ₹1,700–2,050 to scale",
+   "heading": "The exchange's shares traded outside it.",
+   "openLine": "So who said ₹2,000 was fair?",
+   "pays": "the cover's 'why build a market?' → one already exists: the exchange's own shares traded off any exchange at about ₹2,000",
+   "art": "a price ruler on the lit file, the ₹1,800–2,000 gap highlighted, Exhibit A tag",
+   "chartArea": 0.25,
+   "artFact": "to scale: ₹2,000 off-exchange vs ₹1,800 first trade vs ₹1,785 IPO price; the ₹200 a share gap highlighted",
+   "labels": [
+    "₹2,000 off-exchange",
+    "₹1,800 first trade",
+    "₹1,785 IPO price",
+    "₹200 a share",
+    "Exhibit A"
+   ],
+   "copy": [
+    "The exchange's shares traded outside it.",
+    "₹2,000",
+    "National Stock Exchange of India's price off any exchange, before its IPO.",
+    "₹2,000 off-exchange",
+    "₹1,800 first trade",
+    "₹1,785 IPO price",
+    "₹200 a share",
+    "Exhibit A",
+    "So who said ₹2,000 was fair?"
+   ],
+   "cite": "notes.md F8 (about ₹2,000 off-exchange, Outlook Money + Invest with Mithun), F7 (IPO ₹1,785, first trade ₹1,800 on BSE)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/posters/evening-2026-11-29-2-s3/poster.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#18202A",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#A9B2BA",
+    "brand": "#EEF0EC",
+    "swipe": "#FF8A4C"
+   },
+   "kind": "document",
+   "look": "exhibit-clipped-to-advisory",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "source": "claude:poster-artist slide-3 art",
+   "art": "the cover's orange price tag, still taped over its number, now lying flat as an exhibit: a black binder clip pins it to a typeset page of SEBI's 23 Nov advisory (PR No. 75/2026) on the back-room desk; the tag's label now reads GMP; SEBI's own words 'unofficial, unverified, and unregulated' are highlighted on the page",
+   "textOn": "open-space",
+   "follow": "trust-two-sources",
+   "followCarrier": "the case file's chain-of-custody line: a hairline with evidence tick marks and 'Exhibit 1' at its end, the follow line typed on it in the follow accent",
+   "coverEcho": {
+    "element": "the orange price tag with grey tape over its number",
+    "cover": "hanging from a nail in the back room, swinging, its label 'Pre-IPO price', the number taped over",
+    "s3": "taken down and filed: lying flat, clipped by a binder clip to SEBI's advisory page; its label now reads GMP, the tape still on",
+    "context": "slide 3 names what the cover hid (GMP) and who taped it (SEBI's 23 Nov advisory: 'unofficial, unverified, and unregulated')"
+   },
+   "artFact": "SEBI's 23 Nov advisory (PR No. 75/2026) calls GMP figures 'unofficial, unverified, and unregulated' and says their publication may be discontinued: the taped GMP tag is clipped to that page, the words highlighted",
+   "heading": "SEBI asks everyone to drop one number.",
+   "openLine": "So how does it trade?",
+   "pays": "slide 2's 'who said ₹2,000 was fair?' → nobody official: SEBI calls the number unofficial, unverified, unregulated",
+   "copy": [
+    "SEBI asks everyone to drop one number.",
+    "GMP, grey market premium, is the extra over the IPO price before listing. SEBI, 23 Nov: “unofficial, unverified, and unregulated.”",
+    "So how does it trade?",
+    "Follow Rupee Mechanics",
+    "for market news you can check."
+   ],
+   "cite": "notes.md F3 (SEBI PR 75/2026, 23 Nov)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29-2/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#DDE3DF",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#3B444C",
+    "brand": "#12171D",
+    "swipe": "#A83800"
+   },
+   "kind": "steps",
+   "look": "trust-chain-file",
+   "slot": "explainer",
+   "component": "BODY 1b",
+   "source": "data:a three-link chain, the third open; ₹ bars to scale",
+   "heading": "Grey market deals run on trust.",
+   "openLine": "Now picture it on a real exchange.",
+   "pays": "slide 3's 'how does that trade even happen?' → a dealer, a wait, and no one to call",
+   "art": "a three-link chain, the third link open in orange; two bars of rupees to scale",
+   "chartArea": 0.45,
+   "artFact": "the third link is open: no settlement guarantee; bars to scale: ₹16,000 off-exchange vs ₹14,280 in the IPO, ₹1,720 more",
+   "labels": [
+    "Pay a dealer",
+    "Wait for shares",
+    "Hope they arrive",
+    "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
+    "₹16,000",
+    "₹14,280",
+    "₹1,720 more"
+   ],
+   "copy": [
+    "Grey market deals run on trust.",
+    "An exchange guarantees the swap of shares and money. Here, a dealer's word does.",
+    "Pay a dealer",
+    "Wait for shares",
+    "Hope they arrive",
+    "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
+    "₹16,000",
+    "₹14,280",
+    "₹1,720 more",
+    "Now picture it on a real exchange."
+   ],
+   "cite": "notes.md F4 (SEBI: no settlement guarantee, no redressal), F7 + F8 (8 shares × ₹2,000 = ₹16,000; × ₹1,785 = ₹14,280)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29-2/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#141B2B",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#B0BACB",
+    "brand": "#EEF0EC",
+    "swipe": "#FF8A4C"
+   },
+   "kind": "quote",
+   "look": "chairman-lit-doorway",
+   "slot": "wild",
+   "component": "REHOOK 1",
+   "wild": true,
+   "source": "photo:SEBI chairman in a lit doorway, duotone",
+   "photo": "studio/carousels/evening-2026-11-29-2/assets/tuhin-kanta-pandey.jpg",
+   "heading": "“A trading exchange, for pre-IPO shares.”",
+   "openLine": "Why now?",
+   "pays": "slide 4's 'picture it on a real exchange' → the chairman says exactly that",
+   "art": "the chairman's photo framed by a lit doorway in the dark back room, Exhibit D",
+   "chartArea": 0,
+   "artFact": "the man who regulates the market stands in the lit doorway: the off-book trade is being invited inside",
+   "labels": [
+    "Tuhin Kanta Pandey",
+    "SEBI chairman,",
+    "28 November",
+    "Exhibit D"
+   ],
+   "copy": [
+    "“A trading exchange, for pre-IPO shares.”",
+    "Only for companies preparing an IPO. First, a consultation paper: a draft the public can comment on.",
+    "Tuhin Kanta Pandey",
+    "SEBI chairman,",
+    "28 November",
+    "Exhibit D",
+    "Why now?"
+   ],
+   "cite": "notes.md F1 (Pandey 28 Nov, Investing.com + Marketcalls), F2 (only companies preparing an IPO)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29-2/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F4F5F1",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#3B444C",
+    "brand": "#12171D",
+    "swipe": "#A83800"
+   },
+   "kind": "data-art",
+   "look": "record-stack-timeline",
+   "slot": "data",
+   "component": "BODY 2",
+   "source": "data:a stack of IPO share certificates + a timeline",
+   "heading": "2025 was India's biggest IPO year.",
+   "openLine": "But the rulebook is still blank.",
+   "pays": "slide 5's 'why now?' → a record ₹1.95 lakh crore year, and a pilot idea from August 2025",
+   "art": "a tall stack of share certificates (the record year) and a timeline: Aug 2025 pilot idea → 28 Nov exchange → rulebook blank",
+   "chartArea": 0.5,
+   "artFact": "the record year as a towering certificate stack; the timeline ends on an empty dashed dot: the rulebook isn't written",
+   "labels": [
+    "Exhibit E: a record",
+    "Aug 2025",
+    "28 Nov",
+    "Rulebook?"
+   ],
+   "copy": [
+    "2025 was India's biggest IPO year.",
+    "₹1.95",
+    "lakh crore raised by IPOs, an all-time high.",
+    "SEBI first floated a pilot venue in August 2025.",
+    "Exhibit E: a record",
+    "Aug 2025",
+    "28 Nov",
+    "Rulebook?",
+    "But the rulebook is still blank."
+   ],
+   "cite": "notes.md F9 (₹1.95 lakh crore in 2025, Business Today + Deccan Chronicle), F6 (Aug 2025 pilot, Free Press Journal + DT Next), F11"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/evening-2026-11-29-2/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#10151B",
+    "accent": "#FF6A1F"
+   },
+   "chromeColors": {
+    "wm": "#A9B2BA",
+    "brand": "#EEF0EC",
+    "swipe": "#FF8A4C"
+   },
+   "kind": "versus",
+   "look": "now-later-cards",
+   "slot": "explainer",
+   "component": "CLOSING",
+   "source": "data:now vs later cards",
+   "heading": "Grey market now. Exchange later?",
+   "cta": "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.",
+   "art": "two cards, the dark alley's 'now' and the lit floor's 'later', Exhibit F",
+   "chartArea": 0.5,
+   "artFact": "what each side runs on: now a dealer's word, in the dark card; later exchange rules, in the lit one",
+   "labels": [
+    "Now",
+    "A dealer's word",
+    "Later",
+    "Exchange rules"
+   ],
+   "copy": [
+    "Grey market now. Exchange later?",
+    "Only a recognised exchange may run it, SEBI says. Who and when: still open.",
+    "Now",
+    "A dealer's word",
+    "Later",
+    "Exchange rules",
+    "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick."
+   ],
+   "cite": "notes.md F4 (now: no guarantee, no redressal, no price discovery), F2 (safeguards, disclosure), F5 (June: only recognised exchanges), F11 (operator, timeline unknown)"
+  },
+  {
+   "type": "end",
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#E8EBE6",
+    "accent": "#FF6A1F"
+   },
+   "look": "open-door-close",
+   "slot": "follow",
+   "component": "CTA",
+   "follow": "ipo-know-price",
+   "line": "New IPO? Know the price before you apply.",
+   "cta": "Follow Rupee Mechanics for every big listing, explained.",
+   "art": "the exchange door, open and lit, the evidence tag hanging inside",
+   "artFact": "the price tag now hangs inside a lit door: a price set in the open",
+   "source": "claude:open door close",
+   "copy": [
+    "New IPO? Know the price before you apply.",
+    "Follow Rupee Mechanics for every big listing, explained.",
+    "Price, in the open"
+   ],
+   "chromeColors": {
+    "wm": "#3B444C",
+    "brand": "#12171D",
+    "swipe": "#A83800"
+   },
+   "clip": {
+    "src": "studio/carousels/evening-2026-11-29-2/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  }
+ ],
+ "caption": "Before its IPO, National Stock Exchange of India's shares changed hands off any exchange at about ₹2,000. The IPO price was ₹1,785. The first trade on listing day: ₹1,800.\n\nOn 23 November SEBI asked everyone to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". Five days later its chairman said SEBI is looking at \"a trading exchange, for pre-IPO shares\", only for companies preparing an IPO. A consultation paper comes first; no timeline yet.\n\nWhy it matters: a grey market deal has no settlement guarantee and no one to complain to. For example, 8 shares at ₹2,000 cost ₹16,000; the same 8 in the IPO cost ₹14,280.\n\nNational Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
+ "lens": "regulation",
+ "postDate": "2026-11-30",
+ "shape": "case-file",
+ "shapeWhy": "the exchange that runs India's market had its own shares priced off any exchange: that looks wrong, so the post solves it clue by clue (Exhibits A–F)",
+ "insight": {
+  "line": "Pre-IPO shares already trade, in a grey market with no guarantee; SEBI is choosing to bring that trade inside an exchange, not only silence its number.",
+  "slide": 2
+ },
+ "dinnerNumber": {
+  "text": "₹2,000",
+  "slide": 2,
+  "cite": "F7, F8"
+ },
+ "rupeeMaths": {
+  "text": "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
+  "slide": 4
+ },
+ "screenshot": {
+  "slide": 2,
+  "why": "the claim, the ₹2,000 vs ₹1,785 ruler and our wordmark stand alone when forwarded"
+ },
+ "ctaKind": "comment-pick",
+ "music": {
+  "track": "rm-synth-squeeze",
+  "start": 0,
+  "gain_db": -2,
+  "lufs": -16
+ },
+ "artShelf": {
+  "bookmark": "none",
+  "why": "no bookmark taken (§7e, 50 candidates looked at): closest was 20261128-191440-shots-04 (a creature shining a torch in the dark, note 'Bad day and looking for a reason') — a torch-lit search fits an investigation, but a second light and a character would split the one focal point (the taped tag) and its note fits a bad market day better; 20261126-205945-shots (a taped head, 'Blinded by') echoes the tape but is another brand's ad face. Both wait for a better story."
+ },
+ "practical": {
+  "companies": [
+   "National Stock Exchange of India",
+   "BSE"
+  ],
+  "note": "a regulation story: the reader's money is the practical side (rupee maths); SEBI hasn't named an operator, so no P&L effect is claimed"
+ }
+}
