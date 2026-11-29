@@ -49,9 +49,8 @@
   <div class="col" id="c3">
     <div class="kicker">What happened</div>
     <div class="h fit">The board meets.</div>
-    <div class="body" style="width:560px">Tata Sons' board meets Mon 30 Nov, with listing on the agenda.</div>
-    <div class="body gap24" style="width:560px">The High Court refused to stop it on 27 Nov.</div>
-    <div class="body soft gap24" style="width:560px">Listing means its shares trade on the stock exchange.</div>
+    <div class="body" style="width:530px">Tata Sons' board meets Mon 30 Nov. On the agenda: listing, so its shares trade on the stock exchange.</div>
+    <div class="body soft gap24" style="width:530px">Tata Trusts asked the High Court to stop it, over Chandrasekaran's reappointment. It refused on 27 Nov.</div>
   </div>
   </section>
 
@@ -72,7 +71,7 @@
 <section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
   <div class="col">
     <div class="kicker">The twist</div>
-    <div class="h fit">The money runs<br>both ways.</div>
+    <div class="h fit">The cash flows up<br>to Tata Sons.</div>
     <div class="hero dark fit">₹28,291 Cr</div>
     <div class="body" style="width:900px">Tata Consultancy Services paid Tata Sons this in dividends for FY26. Tata Sons owns 71.74% of it.</div>
   </div></section>
@@ -81,19 +80,19 @@
   <div class="col">
     <div class="kicker">Your share, in rupees</div>
     <div class="h fit">100 Tata Chemicals<br>shares.</div>
-    <div class="hero band fit" style="margin-bottom:76px"><span>₹66,205</span></div>
-    <div class="body" style="width:900px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value.</div>
+    <div class="hero band fit" style="margin-bottom:56px"><span>₹66,205</span></div>
+    <div class="body" style="width:936px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. A listing would replace that with a market price, up or down.</div>
   </div></section>
 
 <section class="slide" id="s7"><div class="bg" id="g7"></div>
-  <div class="ph" style="left:72px;top:860px;width:450px;height:330px;border-radius:24px"><img src="chandra-dark.png" style="object-position:50% 22%"></div>
-  <div class="ph" style="left:558px;top:860px;width:450px;height:330px;border-radius:24px"><img src="noel-dark.png" style="object-position:50% 25%"></div>
+  <div class="ph" style="left:72px;top:840px;width:450px;height:300px;border-radius:24px"><img src="chandra-dark.png" style="object-position:50% 22%"></div>
+  <div class="ph" style="left:558px;top:840px;width:450px;height:300px;border-radius:24px"><img src="noel-dark.png" style="object-position:50% 25%"></div>
   <svg class="art" id="a7"></svg>
   <div class="col">
     <div class="h fit" style="margin-top:24px">Two dates to watch.</div>
     <div class="rail">
       <div class="li"><b>Mon 30 Nov</b><span>The board meets.</span></div>
-      <div class="li"><b>Jan 2027</b><span>The court hears the case.</span></div>
+      <div class="li"><b>Jan 2027</b><span>The court hears the Trusts’ case.</span></div>
     </div>
     <div class="body" style="font-weight:700;margin-top:32px;width:900px">Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.</div>
     <div class="pill gap32" style="width:936px">Save this. Which Tata stock do you own?</div>
@@ -201,18 +200,18 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); c
 
 // ---- slide 6: the share certificate, its slice of Tata Sons and the blank price tag ----
 (function () {
-  const svg = document.getElementById('a6'), c = S(6), y = 980, h = 270;
+  const svg = document.getElementById('a6'), c = S(6), y = 1110, h = 160;
   el('rect', { x: 72, y, width: 936, height: h, rx: 16, fill: c.ground[1], stroke: c.ink, 'stroke-width': 3 }, svg);
   for (let i = 0; i < 3; i++) el('rect', { x: 86 + i * 8, y: y + 14 + i * 8, width: 908 - i * 16, height: h - 28 - i * 16, rx: 10, fill: 'none', stroke: c.counter, 'stroke-width': 1.5, opacity: .6 }, svg);
-  let w = ''; for (let x = 120; x <= 620; x += 10) w += `${x === 120 ? 'M' : 'L'}${x} ${y + 150 + 10 * Math.sin(x / 18)}`; el('path', { d: w, stroke: c.counter, 'stroke-width': 2, fill: 'none', opacity: .7 }, svg);
-  txt(svg, 120, y + 80, 'Tata Chemicals · 100 shares', c.ink, 28, 'start', 800);
-  txt(svg, 120, y + 216, '2.53% of Tata Sons: ₹6,400 Cr at book', c.ink, 28, 'start', 700);
-  el('circle', { cx: 760, cy: y + 120, r: 70, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, svg);
-  el('circle', { cx: 760, cy: y + 120, r: 56, fill: 'none', stroke: c.accent, 'stroke-width': 2 }, svg);
-  txt(svg, 760, y + 130, 'Tata', c.accent, 28, 'middle', 800);
+  let w = ''; for (let x = 120; x <= 620; x += 10) w += `${x === 120 ? 'M' : 'L'}${x} ${y + 92 + 6 * Math.sin(x / 18)}`; el('path', { d: w, stroke: c.counter, 'stroke-width': 2, fill: 'none', opacity: .7 }, svg);
+  txt(svg, 120, y + 62, 'Tata Chemicals · 100 shares', c.ink, 28, 'start', 800);
+  txt(svg, 120, y + 134, 'This week +3.6%; no source ties it to this news', c.ink, 28, 'start', 700);
+  el('circle', { cx: 790, cy: y + 80, r: 52, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, svg);
+  el('circle', { cx: 790, cy: y + 80, r: 42, fill: 'none', stroke: c.accent, 'stroke-width': 2 }, svg);
+  txt(svg, 790, y + 90, 'Tata', c.accent, 28, 'middle', 800);
   // the price tag on a string: no market price yet
-  el('path', { d: `M830 ${y + 120} C 870 ${y + 150}, 880 ${y + 170}, 890 ${y + 190}`, stroke: c.ink, 'stroke-width': 3, fill: 'none' }, svg);
-  const g = el('g', { transform: `translate(900 ${y + 190}) rotate(14)` }, svg);
+  el('path', { d: `M842 ${y + 80} C 870 ${y + 95}, 880 ${y + 110}, 890 ${y + 120}`, stroke: c.ink, 'stroke-width': 3, fill: 'none' }, svg);
+  const g = el('g', { transform: `translate(900 ${y + 122}) rotate(10)` }, svg);
   el('path', { d: 'M-10 0 L30 -34 L120 -34 L120 34 L30 34 Z', fill: c.highlight, stroke: c.ink, 'stroke-width': 3 }, g);
   el('circle', { cx: 18, cy: 0, r: 7, fill: c.ground[1], stroke: c.ink, 'stroke-width': 2 }, g);
   txt(g, 76, 12, '₹ ?', c.ink, 36, 'middle', 800);
@@ -222,11 +221,11 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); c
 // ---- slide 7: the two chairmen, the two dates ----
 (function () {
   const svg = document.getElementById('a7'), c = S(7);
-  [[72, 'N. Chandrasekaran, Tata Sons'], [558, 'Noel Tata, Tata Trusts']].forEach(([x, l]) => {
-    el('rect', { x, y: 860, width: 450, height: 330, rx: 24, fill: 'none', stroke: c.hairline || c.soft, 'stroke-width': 2, opacity: .5 }, svg);
-    txt(svg, x, 1236, l, c.ink, 28, 'start', 700); });
-  el('rect', { x: 72, y: 1170, width: 450, height: 20, fill: c.accent }, svg);
-  el('rect', { x: 558, y: 1170, width: 450, height: 20, fill: c.counter }, svg);
+  [[72, 'N. Chandrasekaran', 'Tata Sons chairman'], [558, 'Noel Tata', 'Tata Trusts chairman']].forEach(([x, l, r]) => {
+    el('rect', { x, y: 840, width: 450, height: 300, rx: 24, fill: 'none', stroke: c.hairline || c.soft, 'stroke-width': 2, opacity: .5 }, svg);
+    txt(svg, x, 1188, l, c.ink, 28, 'start', 700); txt(svg, x, 1226, r, c.soft, 28, 'start', 600); });
+  el('rect', { x: 72, y: 1120, width: 450, height: 20, fill: c.accent }, svg);
+  el('rect', { x: 558, y: 1120, width: 450, height: 20, fill: c.counter }, svg);
   grain(svg);
 })();
 

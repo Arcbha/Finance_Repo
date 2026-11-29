@@ -8,7 +8,7 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#07140E}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#07140E}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.name{position:absolute;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:20px;color:#BDB59B;white-space:nowrap;letter-spacing:0.01em}
+.name{position:absolute;line-height:1.2;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:20px;color:#BDB59B;white-space:nowrap;letter-spacing:0.01em}
 </style></head>
 <body><div class="stage">
 <img class="layer" src="build/ground.png" alt="">
@@ -68,7 +68,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#07140E}
   </g>
   <text x="482" y="996" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="700" font-size="48" fill="#C93A92" transform="rotate(-20 482 980)" data-t="object">₹ ?</text>
 </g>
-<g transform="translate(640 1000) rotate(-27)" filter="url(#inkRough)" data-cite="F2: ETV Bharat (verbatim) + input article">
+<g transform="translate(575 1030) rotate(-27)" filter="url(#inkRough)" data-cite="F2: ETV Bharat (verbatim) + input article">
   <rect x="-86" y="-24" width="172" height="44" rx="4" fill="none" stroke="#8FD3BE" stroke-width="3" opacity="0.92"/>
   <text x="0" y="-5" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="1.2" fill="#8FD3BE" data-t="object">HIGH COURT · 27 NOV</text>
   <text x="0" y="12" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="0.6" fill="#8FD3BE" data-t="object">SUBJECT TO FINAL ORDERS</text>
@@ -79,9 +79,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#07140E}
 <g id="pNoel" filter="url(#figShadow)"></g>
 </svg>
 <img class="layer" src="build/grain.png" alt="">
-<div class="name" id="nN" data-t="object">Noel Tata</div>
-<div class="name" id="nV" data-t="object">Venu Srinivasan</div>
-<div class="name" id="nC" data-t="object">N. Chandrasekaran</div>
+<div class="name" id="nN" data-t="object">Noel Tata<br>Tata Trusts chairman</div>
+<div class="name" id="nV" data-t="object">Venu Srinivasan<br>Tata Sons director</div>
+<div class="name" id="nC" data-t="object">N. Chandrasekaran<br>Tata Sons chairman</div>
 </div>
 <script>
 const P = window.RM_PEOPLE, C = P.C;
@@ -99,7 +99,7 @@ document.getElementById('pNoel').innerHTML = `<g transform="translate(985 950) s
 window.posterReady = async () => {
   await PK.fonts();
   const put = (id, x, y, anchor) => { const e = document.getElementById(id); e.style.top = y + 'px'; e.style.left = (anchor === 'c' ? x - e.offsetWidth / 2 : x) + 'px'; };
-  put('nC', 880, 506, 'c'); put('nV', 650, 540, 'l'); put('nN', 900, 1150, 'l');
+  put('nC', 912, 468, 'c'); put('nV', 652, 524, 'l'); put('nN', 860, 1150, 'l');
 };
 </script>
 </body></html>

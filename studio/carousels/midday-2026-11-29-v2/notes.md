@@ -85,7 +85,7 @@ HOOK: Tata Sons may get a price tag
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): Seven Tata firms paid ₹449 crore for 12.1% of Tata Sons; the books carry it at ₹30,705 crore, about 68 times the cost.
 BODY 1 — insight: a board votes on Mon 30 Nov with listing on the agenda; the High Court refused to stop it; RBI says big non-bank lenders must list within 3 years and the deadline passed on 30 Sep 2025. (slides 3-4)
-REHOOK 1: The money runs both ways.
+REHOOK 1: The cash flows up to Tata Sons.
 BODY 2 — insight: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26, and 100 Tata Chemicals shares (₹66,205) carry a 2.53% slice of Tata Sons, about ₹6,400 crore at book value, with no market price today. (slides 5-6)
 CLOSING: Tomorrow a board votes on one company. The bill, or the bonus, lands in the ones you own.
 CTA: Save this. Which Tata stock do you own?

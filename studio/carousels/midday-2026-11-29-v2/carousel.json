@@ -143,9 +143,8 @@
    "copy": [
     "What happened",
     "The board meets.",
-    "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
-    "The High Court refused to stop it on 27 Nov.",
-    "Listing means its shares trade on the stock exchange.",
+    "Tata Sons' board meets Mon 30 Nov. On the agenda: listing, so its shares trade on the stock exchange.",
+    "Tata Trusts asked the High Court to stop it, over Chandrasekaran's reappointment. It refused on 27 Nov.",
     "Follow Rupee Mechanics",
     "for the day's biggest market story, in plain English."
    ],
@@ -155,7 +154,7 @@
     "s3": "inside, around the baize table for Monday's meeting",
     "context": "the board that decides whether the price gets written"
    },
-   "cite": "notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused interim relief, 27 Nov), 19-20 (the three men, their roles)"
+   "cite": "notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused the trusts interim relief, 27 Nov), 4 (their case: Chandrasekaran's reappointment), 19-20 (the three men, their roles)"
   },
   {
    "type": "clip",
@@ -212,7 +211,7 @@
    "artFact": "₹28,291 Cr dividends TCS → Tata Sons, FY26",
    "copy": [
     "The twist",
-    "The money runs both ways.",
+    "The cash flows up to Tata Sons.",
     "₹28,291 Cr",
     "Tata Consultancy Services paid Tata Sons this in dividends for FY26. Tata Sons owns 71.74% of it."
    ],
@@ -236,16 +235,16 @@
    "look": "share-certificate-blank-tag",
    "slot": "proof",
    "component": "BODY 2",
-   "art": "a Tata Chemicals share certificate for 100 shares with its 2.53% slice of Tata Sons and a blank '₹ ?' price tag on a string",
+   "art": "a Tata Chemicals share certificate for 100 shares with this week's +3.6% move on it and a blank '₹ ?' price tag on a string",
    "source": "claude:drawn share certificate",
    "artFact": "2.53% of Tata Sons ≈ ₹6,400 Cr at book, no market price",
    "copy": [
     "Your share, in rupees",
     "100 Tata Chemicals shares.",
     "₹66,205",
-    "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value."
+    "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. A listing would replace that with a market price, up or down."
    ],
-   "cite": "notes.md rows 8 (Tata Chemicals 2.53%), 9 (Tata Sons book ~₹2.54 lakh crore); Prices (Tata Chemicals ₹662.05, 27 Nov, NSE + Yahoo agree); Derived: 100 × 662.05; 2.53% × 2.54 lakh Cr"
+   "cite": "notes.md rows 8 (Tata Chemicals 2.53%), 9 (Tata Sons book ~₹2.54 lakh crore); Prices (Tata Chemicals ₹662.05, 27 Nov, NSE + Yahoo agree); Derived: 100 × 662.05; 2.53% × 2.54 lakh Cr; Prices: Tata Chemicals +3.6% week to 27 Nov, no source ties it to the news"
   },
   {
    "type": "clip",
@@ -272,7 +271,7 @@
    "copy": [
     "Two dates to watch.",
     "Mon 30 Nov: The board meets.",
-    "Jan 2027: The court hears the case.",
+    "Jan 2027: The court hears the Trusts’ case.",
     "Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.",
     "Save this. Which Tata stock do you own?"
    ],

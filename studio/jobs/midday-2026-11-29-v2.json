@@ -30,14 +30,18 @@
   {
    "stage": "render",
    "at": "2026-11-29T15:12:53Z"
+  },
+  {
+   "stage": "desk-fixes",
+   "at": "2026-11-29T15:17:00Z"
   }
  ],
  "command": "Tata Sons v2: people caricatures + Bombay House + real photos on slides, palette from the Coolors library (editor 2026-11-29)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "desk-editor final, then done + merge",
- "updated": "2026-11-29T15:12:54Z",
+ "stage": "desk-fixes",
+ "next": "desk-editor re-check",
+ "updated": "2026-11-29T15:17:01Z",
  "branch": "ccr-8cc2dcda-h64q8f",
  "where": "chat",
  "agent": "desk-editor",
