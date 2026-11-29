@@ -510,7 +510,9 @@ MUSIC_OK = ("cc0", "pdm", "by", "by-sa")   # boostable: commercial use + edits a
 
 
 def music_track(spec):
-    """carousel.json "music": {"track": id, "start": s, "gain_db": dB, "lufs": -14} → (meta, path, cfg) or None"""
+    """No sound in carousels (editor 2026-11-29: "dont put sound in carousals we will do manually from insta"): the editor adds
+    music in Instagram, so a carousel never embeds a track — `music` in carousel.json fails gate "No sound" and is ignored here."""
+    return None
     m = spec.get("music")
     if not m:
         return None
@@ -534,7 +536,11 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
     w, h = W, H                  # the 2× source and overlay are scaled DOWN here (supersampling), never shipped at 2×
     vf = (f"[0:v]scale={w}:-2:flags=lanczos,crop={w}:{h}:0:'(ih-{h})*{y}',setsar=1[v];[1:v]scale={w}:{h}:flags=lanczos[ov];[v][ov]overlay=0:0:format=auto{pad},format=yuv420p[o]")
     dur = (z - a) + max(0.0, hold)
-    ins, amap = [], ["-map", "0:a?"]
+    # no sound (editor 2026-11-29): drop the source's audio and lay a SILENT stereo track — Instagram's Android share importer
+    # still rejects soundless video (2026-11-19), and the editor adds the music in Instagram
+    ins = ["-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+    amap = ["-map", "2:a", "-shortest"]
+    music = None
     if music:
         mpath, mstart, cfg = music
         ins = ["-ss", f"{mstart:.3f}", "-t", f"{dur:.3f}", "-i", str(mpath)]
@@ -544,7 +550,7 @@ def make_clip(s, overlay_png, out_mp4, hold=HOLD_DEFAULT, music=None):
         amap = ["-map", "[a]"]
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{z - a}", "-i", str(src), "-i", str(overlay_png), *ins,
                         "-filter_complex", vf, "-map", "[o]", *amap, "-c:v", "libx264", *(["-crf", "18"] if SCALE[0] == 1 else ["-crf", "16", "-maxrate", "6M", "-bufsize", "12M"]), "-preset", "medium" if SCALE[0] == 1 else "slow", "-tune", "film",   # ≤ 6 Mbps: Instagram re-encodes anyway; big files stall the phone share sheet (2026-11-19)
-                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
+                        "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
     if r.returncode:
         raise SpecError("clip: ffmpeg failed — " + r.stderr.strip()[-300:])
 
@@ -1729,7 +1735,7 @@ def audit(slug, d, spec, slides, theme, meas):
     if total > 35 * 1024 * 1024:
         sh_bad.append(f"post is {total / 1048576:.0f} MB (> 35 MB)")
     check("Shareable", not sh_bad, "; ".join(sh_bad) or f"every video slide has audio · {total / 1048576:.0f} MB in all",
-          "every video slide carries an audio track (carousel.json music) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it")
+          "every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it")
     # grid thumbnail (2026-11-20: the profile grid showed a blank blue square): Instagram uses a carousel's first slide, and for a video
     # its FIRST frame, as the grid thumbnail; it can't be chosen. Slide 1 must be a still, or a video whose first frame is the finished cover.
     g_bad, f1 = "", d / "out" / ("01.mp4" if is_video(slides[0]) else "01.png")
@@ -1939,15 +1945,18 @@ def audit(slug, d, spec, slides, theme, meas):
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
     check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
-    try:
-        tr = music_track(spec)
-        if tr:
-            lic, cred = tr[0].get("license"), tr[0].get("credit", "")
-            okm = lic in MUSIC_OK and (lic not in ("by", "by-sa") or cred)
-            check("Music licence", okm, f"{tr[0].get('title')} · {tr[0].get('creator')} · {str(lic).upper()} {tr[0].get('license_version', '')}" + (f" · credit in caption" if cred else ""),
-                  "CC0 / public domain / CC BY / CC BY-SA (boostable), credited when BY")
-    except SpecError as e:
-        check("Music licence", False, str(e), "a track from studio/music")
+    snd = []
+    if spec.get("music"):
+        snd.append("carousel.json has `music` — remove it")
+    for i_, s_ in enumerate(slides, 1):
+        f_ = d / "out" / f"{i_:02d}.mp4"
+        if is_video(s_) and f_.exists():
+            r_ = subprocess.run(["ffmpeg", "-v", "info", "-i", str(f_), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+            mx = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", r_.stderr)
+            if mx and mx.group(1) != "-inf" and float(mx.group(1)) > -60:
+                snd.append(f"slide {i_} has sound (max {mx.group(1)} dB)")
+    check("No sound", not snd, "; ".join(snd) or "video slides carry a silent track only",
+          "no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them")
     short = [str(i) for i, s in enumerate(slides, 1) if is_video(s) and float(s.get("hold", 4.0 if s["type"] == "end" else HOLD_DEFAULT)) < 2.5]
     check("End hold", not short, ("hold < 2.5 s on slide " + ", ".join(short)) if short else "every video slide ends on a held last frame (≥ 2.5 s)", "Instagram loops: the full frame stays readable before the loop")
     third = [str(i) for i, s in enumerate(slides, 1) if s["type"] == "end" and (s.get("image") or s.get("logo"))]

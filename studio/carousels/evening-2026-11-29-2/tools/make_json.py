@@ -128,7 +128,7 @@ data = {"story": SLUG, "title": "SEBI's pre-IPO exchange", "theme": "noir", "fac
         "rupeeMaths": {"text": "at the ₹574 IPO price = ₹14,924.", "slide": 4},
         "screenshot": {"slide": 5, "why": "five named IPOs, the grey market premium vs the listing day, misses circled: it stands alone when forwarded"},
         "ctaKind": "comment-pick",
-        "music": {"track": "rm-synth-squeeze", "start": 0, "gain_db": -2, "lufs": -16},
+        
         "artShelf": {"bookmark": "none", "why": json.loads((R / f"studio/posters/{SLUG}-cover/poster.json").read_text())["coverTest"].get("lineage", "")},
         "practical": {"companies": ["National Stock Exchange of India", "SBI Funds Management", "Bharat Coking Coal", "Jio Platforms", "Lenskart Solutions"], "note": "a regulation story: the reader's money (the SBI Funds Management rupee maths) is the practical side (editor 2026-11-29)"}}
 (D / "carousel.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))

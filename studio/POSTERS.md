@@ -54,6 +54,10 @@ Format: `P<n> [status, evidence] rule — why (source)`.
   a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; references lend the treatment only.
   `coverTest.story` {news, shows, mode, why} + `inspiration[]`.
 
+- **Abstract and direct, both** (editor 2026-11-29, COVER-PLAYBOOK §8b): the bowing brass peacock (abstract, unique, removed from the
+  news) and the jeweller holding both stacks (direct, the story's own character) were both liked. Alternate them; never three covers in a
+  row on one side (gate "Cover route").
+
 ## 4. Recipes (engine/poster_recipes) — the toolkit grows with every poster
 | recipe | what | learned from |
 |---|---|---|

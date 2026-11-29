@@ -551,56 +551,6 @@
    "accent": "#D63CFF"
   }
  ],
- "evening-2026-11-29": [
-  {
-   "slide": 1,
-   "look": "peacock-bench-cover",
-   "ground": "#0A1A14",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 2,
-   "look": "split-bars-brass",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 3,
-   "look": "peacock-tray-follow",
-   "ground": "#12291F",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 4,
-   "look": "three-reasons-tray",
-   "ground": "#DCCFA6",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 5,
-   "look": "coin-stack-lamp",
-   "ground": "#0C1430",
-   "accent": "#8FA6FF"
-  },
-  {
-   "slide": 6,
-   "look": "peer-bars-ring-tray",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  },
-  {
-   "slide": 7,
-   "look": "watch-rail-lamp",
-   "ground": "#0A1A14",
-   "accent": "#5A7BFF"
-  },
-  {
-   "slide": 8,
-   "look": "ring-box-close",
-   "ground": "#E6DBB8",
-   "accent": "#13308C"
-  }
- ],
  "evening-2026-11-29-2": [
   {
    "slide": 1,
@@ -649,6 +599,106 @@
    "look": "open-door-close",
    "ground": "#E8EBE6",
    "accent": "#FF6A1F"
+  }
+ ],
+ "evening-2026-11-29": [
+  {
+   "slide": 1,
+   "look": "two-lakh-bundles-cover",
+   "ground": "#0A1A14",
+   "accent": "#5A7BFF"
+  },
+  {
+   "slide": 2,
+   "look": "two-bundles-tray",
+   "ground": "#E6DBB8",
+   "accent": "#13308C"
+  },
+  {
+   "slide": 3,
+   "look": "borrowed-gold-scale",
+   "ground": "#12291F",
+   "accent": "#5A7BFF"
+  },
+  {
+   "slide": 4,
+   "look": "results-sheet-stamp",
+   "ground": "#DCCFA6",
+   "accent": "#13308C"
+  },
+  {
+   "slide": 5,
+   "look": "fee-coin-shrinks",
+   "ground": "#0C1430",
+   "accent": "#8FA6FF"
+  },
+  {
+   "slide": 6,
+   "look": "peers-from-one-baseline",
+   "ground": "#E6DBB8",
+   "accent": "#13308C"
+  },
+  {
+   "slide": 7,
+   "look": "chairman-in-showroom",
+   "ground": "#0A1A14",
+   "accent": "#5A7BFF"
+  },
+  {
+   "slide": 8,
+   "look": "brass-ring-close",
+   "ground": "#E6DBB8",
+   "accent": "#13308C"
+  }
+ ],
+ "midday-2026-11-29": [
+  {
+   "slide": 1,
+   "look": "bahi-khata-highlighter",
+   "ground": "#16050A",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 2,
+   "look": "ledger-cost-vs-book-bars",
+   "ground": "#F2D6D0",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 3,
+   "look": "open-ledger-empty-price-box",
+   "ground": "#3D0A18",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 4,
+   "look": "rbi-window-rail",
+   "ground": "#F7E1DC",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 5,
+   "look": "stitched-cloth-two-way-money",
+   "ground": "#5A1424",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 6,
+   "look": "book-vs-empty-market-bar",
+   "ground": "#16050A",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 7,
+   "look": "ledger-watch-rail",
+   "ground": "#F2D6D0",
+   "accent": "#F2E14C"
+  },
+  {
+   "slide": 8,
+   "look": "ledger-glow-close",
+   "ground": "#2A0812",
+   "accent": "#F2E14C"
   }
  ]
 }

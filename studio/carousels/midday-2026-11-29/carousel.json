@@ -1,0 +1,321 @@
+{
+ "story": "midday-2026-11-29",
+ "title": "Tata Sons may get a price tag",
+ "theme": "paper",
+ "facts": "studio/carousels/midday-2026-11-29/notes.md",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3,
+   4
+  ],
+  "REHOOK 1": 5,
+  "BODY 2": 6,
+  "CLOSING": 7,
+  "CTA": 7
+ },
+ "fonts": {
+  "head": "Sentient",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "RBI",
+  "FY26",
+  "NSE",
+  "CTA"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "midday-2026-11-29-cover",
+   "look": "bahi-khata-highlighter",
+   "slot": "signature",
+   "component": "HOOK",
+   "kicker": "",
+   "title": "Tata Sons may get a price tag",
+   "sub": "",
+   "source": "claude:poster-artist bahi-khata ledger cover",
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F6EEE4"
+   },
+   "palette": {
+    "ground": "#16050A",
+    "accent": "#F2E14C"
+   },
+   "coverTest": {
+    "claim": "Tata Sons may get a price tag",
+    "tension": "may get a price tag",
+    "focal": "a sealed red cloth account book (bahi-khata) labelled 'Tata Sons', a yellow highlighter stroke across a blank 'Market price ₹ ?'",
+    "oneThing": "Tata Sons, the unlisted company at the top of the Tata group, may be listed and get a market price for the first time",
+    "gap": "What would that price be, and what does it do to the Tata shares you own?",
+    "typePx": 140,
+    "contrast": 16.8,
+    "score": 5,
+    "style": "flat editorial illustration drawn in code: a cloth-bound ledger on a night desk, serif claim, one fluorescent stroke",
+    "route": "own",
+    "build": "code",
+    "face": "none",
+    "routeWhy": "no editor art and no bookmark (artShelf none); the label, cord and blank price must be exact for this story, which only a drawn book can carry",
+    "story": {
+     "news": "Tata Sons' board meets on Mon 30 Nov with a listing on the agenda: RBI's rule says the group's unlisted holding company must list, and the Bombay High Court let the meeting go on",
+     "shows": "the Tata Sons account book still tied shut with cord and a wax seal, its label's 'Market price' left blank as '₹ ?' and already marked with a highlighter, the pen resting at the stroke's end as if about to write the number",
+     "mode": "mix",
+     "why": "a symbol built from the story's own object: Tata Sons' books (the ₹449 crore cost vs ₹30,705 crore book value the slides reveal); sealed = private for over a century, the blank highlighted price = the number a listing would write for the first time"
+    },
+    "inspiration": [
+     {
+      "ref": "ig-DTuwsd6DuuV",
+      "took": "the 50-styles grammar: one object as the poster, flat editorial illustration, one light",
+      "ours": "a code-drawn Indian bahi-khata with this story's label and blank price"
+     },
+     {
+      "ref": "studio/posters/evening-2026-11-29-cover/poster.jpg",
+      "took": "the editor's 'unique beats obvious' lesson: an Indian object carrying the story, never a stock arrow or coin pile",
+      "ours": "not a peacock or a jewel: the red ledger and a highlighter, a direct-side cover after an abstract one"
+     }
+    ],
+    "lineage": "no bookmark offered for this run (artShelf: none); fully our own picture, the colorist's bahi-khata-highlighter idea made literal"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F2D6D0",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#2A0B11",
+    "brand": "#2A0B11",
+    "swipe": "#6E5C00"
+   },
+   "look": "ledger-cost-vs-book-bars",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "art": "a ruled bahi-khata page with a tiny cost bar against a full book-value bar",
+   "source": "data:cost vs book value bars",
+   "copy": [
+    "What the books say",
+    "Seven Tata firms paid ₹449 crore.",
+    "₹30,705 Cr",
+    "Tata Sons is the unlisted holding company that owns the group. Their 12.1% of it is booked at about 68 times the cost.",
+    "The books carry it at ₹30,705 crore as of March 2025."
+   ],
+   "cite": "notes.md rows 8 (12.1%, seven listed Tata companies), 9 (₹449.13 Cr cost, ₹30,705 Cr book, Mar 2025)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#3D0A18",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F2E14C"
+   },
+   "look": "open-ledger-empty-price-box",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "source": "poster-artist: studio/posters/midday-2026-11-29-s3",
+   "art": "the cover's ledger lying open for the 30 Nov board meeting, the Market price amount box empty, highlighter hovering, 'subject to final orders' bracket",
+   "textOn": "open-space",
+   "follow": "updates-why",
+   "followStyle": "ink",
+   "followCarrier": "a plain accent line at the foot of the ledger desk, under the loose cord",
+   "copy": [
+    "What happened",
+    "The board meets.",
+    "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
+    "The High Court refused to stop it on 27 Nov.",
+    "Listing means its shares trade on the stock exchange.",
+    "Follow Rupee Mechanics",
+    "for the day's biggest market story, in plain English."
+   ],
+   "coverEcho": {
+    "element": "the sealed Tata Sons ledger and its highlighter",
+    "cover": "shut and sealed, price highlighted as a blank '₹ ?'",
+    "s3": "open on the 30 Nov board-meeting page, the amount box empty, pen hovering",
+    "context": "the price is about to be written, not written"
+   },
+   "cite": "notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused interim relief, 27 Nov)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F7E1DC",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#2A0B11",
+    "brand": "#2A0B11",
+    "swipe": "#6E5C00"
+   },
+   "look": "rbi-window-rail",
+   "slot": "explainer",
+   "component": "BODY 1b",
+   "art": "ruled ledger page with the four RBI dates on a rail and the 3-year window as a highlighted band",
+   "source": "data:RBI rail and 3-year window",
+   "copy": [
+    "RBI says: list it.",
+    "RBI treats Tata Sons as a big non-bank lender. Those must list within 3 years.",
+    "Sep 2022: RBI named it a top-tier lender.",
+    "Mar 2024: It asked to drop its licence.",
+    "30 Sep 2025: The deadline passed.",
+    "Sep 2026: RBI said no."
+   ],
+   "cite": "notes.md rows 10 (RBI rule), 11 (Sep 2022, deadline 30 Sep 2025 missed), 12 (Mar 2024 request, rejected Sep 2026), 14 (₹1 lakh crore test)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#5A1424",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F2E14C"
+   },
+   "look": "stitched-cloth-two-way-money",
+   "slot": "wild",
+   "component": "REHOOK 1",
+   "wild": true,
+   "art": "stitched bahi-khata cloth with two arrows between the two ledgers",
+   "source": "data:two-way money flow, stitched cloth",
+   "copy": [
+    "The twist",
+    "The money runs both ways.",
+    "₹28,291 Cr",
+    "Tata Consultancy Services paid Tata Sons this in dividends for FY26. Tata Sons owns 71.74% of it."
+   ],
+   "cite": "notes.md rows 16 (71.74% of Tata Consultancy Services), 17 (₹28,291 Cr dividend, FY26)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#16050A",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F2E14C"
+   },
+   "look": "book-vs-empty-market-bar",
+   "slot": "proof",
+   "component": "BODY 2",
+   "art": "a filled book-value bar above a dashed empty market-price bar",
+   "source": "data:book value vs missing market price",
+   "copy": [
+    "Your share, in rupees",
+    "100 Tata Chemicals shares.",
+    "₹66,205",
+    "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. Tata Steel and Tata Motors own 3.06% each.",
+    "A listing would give it a market price."
+   ],
+   "cite": "notes.md rows 8 (Tata Chemicals 2.53%), 9 (Tata Sons book ~₹2.54 lakh crore); Prices (Tata Chemicals ₹662.05, 27 Nov, NSE + Yahoo agree); Derived: 100 × 662.05; 2.53% × 2.54 lakh Cr"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/midday-2026-11-29/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "chromeInk": "dark",
+   "palette": {
+    "ground": "#F2D6D0",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#2A0B11",
+    "brand": "#2A0B11",
+    "swipe": "#6E5C00"
+   },
+   "look": "ledger-watch-rail",
+   "slot": "explainer",
+   "component": "CLOSING",
+   "art": "ruled ledger page with a three-step watch rail",
+   "source": "data:watch rail",
+   "cta": "Save this. Which Tata stock do you own?",
+   "copy": [
+    "Two dates to watch.",
+    "Mon 30 Nov: The board meets.",
+    "Jan 2027: The court hears the case.",
+    "Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.",
+    "Save this. Which Tata stock do you own?"
+   ],
+   "cite": "notes.md rows 1 (board 30 Nov), 2 (court: outcome subject to final orders), 3 (January 2027)"
+  },
+  {
+   "type": "end",
+   "chromeInk": "light",
+   "palette": {
+    "ground": "#2A0812",
+    "accent": "#F2E14C"
+   },
+   "chromeColors": {
+    "wm": "#CDB6B0",
+    "brand": "#F6EEE4",
+    "swipe": "#F2E14C"
+   },
+   "look": "ledger-glow-close",
+   "slot": "follow",
+   "component": "CTA",
+   "art": "ruled ledger lines under a soft lemon glow",
+   "follow": "ipo-know-price",
+   "line": "New IPO? Know the price before you apply.",
+   "cta": "Follow Rupee Mechanics for every big listing, explained.",
+   "source": "claude:ledger glow close",
+   "copy": [
+    "New IPO? Know the price before you apply.",
+    "Follow Rupee Mechanics for every big listing, explained."
+   ],
+   "clip": {
+    "src": "studio/carousels/midday-2026-11-29/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  }
+ ],
+ "caption": "Tata Sons may get a market price for the first time. Its board meets on Monday 30 November, with listing on the agenda.\n\nSeven listed Tata companies paid ₹449 crore for their 12.1% of Tata Sons. Their books now carry it at ₹30,705 crore, about 68 times the cost. The money runs the other way too: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26.\n\nRBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\nYour share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\nWhich Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
+ "lens": "company",
+ "postDate": "2026-11-29",
+ "practical": {
+  "companies": [],
+  "named": [
+   "Tata Sons",
+   "Tata Consultancy Services",
+   "Tata Chemicals"
+  ],
+  "effectSlide": 6,
+  "moves": [
+   "Tata Consultancy Services +8.3% (week to 27 Nov)",
+   "Tata Chemicals +3.6%",
+   "Tata Steel -7.9%"
+  ]
+ }
+}

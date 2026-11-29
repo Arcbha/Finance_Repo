@@ -199,6 +199,17 @@ sometime this, sometimes that."
   ```
   `mode` is `literal`, `metaphor` or `mix`. `inspiration[]` is required when a reference or editor visual was used.
 
+## 8b. Both routes: abstract and direct (editor 2026-11-29, on the two Kalyan Jewellers covers)
+Editor: "the peacock was good, I had liked the creativity of that. It was abstract from the news but was unique creativity. We should
+do such designs as well, along with such direct creativity as well of salesman in the image."
+- **Abstract** (`mode: metaphor`): a symbol nobody else would draw, charged with THIS story, one step removed from the news.
+  Exemplar: `evening-2026-11-29-cover`, a giant tarnished-brass temple-jewellery peacock bowing its neck to the ground (gold fell),
+  dropping one lit sapphire into a tiny figure's hand (the jeweller's rise). Unique beats obvious: never a stock bull, arrow or coin pile.
+- **Direct** (`mode: literal | mix`): the story's own character or object doing the story. Exemplar: `evening-2026-11-29-v2-cover`,
+  a loupe-eyed jeweller drawn in code holding the shrunken gold biscuits and the tower of rupee notes at one height, to scale.
+- **Both belong, and they alternate**: never three carousel covers in a row on one side (gate "Cover route" in `engine/poster.py`;
+  `poster.py check` prints the last routes). Each is judged by the 3-second test and by being unique, not by which side it is on.
+
 ## 9. Slide 3 brings the cover's character back (editor 2026-11-28, on evening-2026-11-28)
 Editor, verbatim: "the 3rd slide visual rule needs to be better like cover art. Now it comes generic. Make a rule that a character or
 signature thing shown on cover art comes back in 3rd slide, not in the same pose or something but in a different way, maintaining

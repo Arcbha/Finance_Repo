@@ -1,0 +1,236 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#16050A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#16050A}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#claim{position:absolute;left:72px;top:118px;width:936px;font-family:'Sentient',Georgia,serif;color:#F6EEE4}
+#claim span{display:block;white-space:nowrap;line-height:1}
+#l1{font-weight:700;font-size:140px;letter-spacing:-0.025em}
+#l2{font-weight:500;font-style:italic;font-size:88px;letter-spacing:-0.01em;margin-top:30px}
+#lamp{position:absolute;left:0;top:0;width:1080px;height:1350px;pointer-events:none}
+</style></head>
+<body><div class="stage">
+<img class="layer" src="build/ground.png" alt="">
+<svg class="layer" id="lamp" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lampG" cx="0.62" cy="0.58" r="0.5">
+      <stop offset="0" stop-color="#5A1424" stop-opacity="0.55"/><stop offset="1" stop-color="#5A1424" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect id="lampR" x="0" y="0" width="1080" height="1350" fill="url(#lampG)" opacity="0.8"/>
+</svg>
+
+<svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
+<defs>
+  <filter id="weave" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.22" numOctaves="2" seed="11" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+  </filter>
+  <filter id="mottle" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="paperF" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="21"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="soft6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="glowF" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+    <path d="M0 2.5 H5" stroke="#16050A" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M2.5 0 V5" stroke="#16050A" stroke-opacity="0.18" stroke-width="1"/>
+  </pattern>
+  <pattern id="leaves" width="700" height="4" patternUnits="userSpaceOnUse">
+    <rect width="700" height="4" fill="#F2D6D0"/><rect y="3" width="700" height="1" fill="#CDB6B0"/>
+  </pattern>
+  <pattern id="leavesV" width="4" height="900" patternUnits="userSpaceOnUse">
+    <rect width="4" height="900" fill="#F2D6D0"/><rect x="3" width="1" height="900" fill="#CDB6B0"/>
+  </pattern>
+  <linearGradient id="clothLight" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F6EEE4" stop-opacity="0.13"/>
+    <stop offset="0.45" stop-color="#F6EEE4" stop-opacity="0"/>
+    <stop offset="1" stop-color="#16050A" stop-opacity="0.55"/>
+  </linearGradient>
+  <linearGradient id="spineG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2A0812"/><stop offset="0.5" stop-color="#3D0A18"/><stop offset="1" stop-color="#2A0812"/>
+  </linearGradient>
+  <radialGradient id="sealG" cx="0.38" cy="0.34" r="0.7">
+    <stop offset="0" stop-color="#5A1424"/><stop offset="0.6" stop-color="#3D0A18"/><stop offset="1" stop-color="#16050A"/>
+  </radialGradient>
+  <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a4a4a"/><stop offset="0.35" stop-color="#2a2a2a"/><stop offset="1" stop-color="#0e0e0e"/>
+  </linearGradient>
+  <linearGradient id="penCollar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a9a9a"/><stop offset="0.4" stop-color="#5c5c5c"/><stop offset="1" stop-color="#262626"/>
+  </linearGradient>
+  <linearGradient id="nibG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFBE0"/><stop offset="0.45" stop-color="#F2E14C"/><stop offset="1" stop-color="#C9B530"/>
+  </linearGradient>
+  <linearGradient id="sheenG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFBE0" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFBE0" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFBE0" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="bandClip"><path id="bandPathC" d=""/></clipPath>
+</defs>
+
+<!-- ===== the sealed bahi-khata (local coords: 680 × 900, rotated on the desk) ===== -->
+<g id="book" transform="translate(214 466) rotate(-7 340 450)">
+  <!-- shadow on the desk -->
+  <rect x="26" y="40" width="700" height="920" rx="18" fill="#000" opacity="0.6" filter="url(#soft)"/>
+  <!-- back board + the page block, seen on the right and bottom edges -->
+  <rect x="16" y="22" width="684" height="900" rx="14" fill="#2A0812"/>
+  <rect x="10" y="12" width="680" height="900" rx="10" fill="url(#leaves)"/>
+  <rect x="660" y="30" width="30" height="880" fill="url(#leavesV)"/>
+  <rect x="10" y="12" width="680" height="900" rx="10" fill="#5E3A3F" opacity="0.18"/>
+  <!-- the front cover: cloth red, weave, light -->
+  <g id="cover">
+    <rect x="0" y="0" width="672" height="892" rx="12" fill="#5A1424"/>
+    <rect x="0" y="0" width="672" height="892" rx="12" filter="url(#mottle)" opacity="0.22" style="mix-blend-mode:multiply"/>
+    <rect x="0" y="0" width="672" height="892" rx="12" filter="url(#weave)" opacity="0.30" style="mix-blend-mode:soft-light"/>
+    <rect x="0" y="0" width="672" height="892" rx="12" fill="url(#hatch)" opacity="0.7"/>
+    <rect x="0" y="0" width="672" height="892" rx="12" fill="url(#clothLight)"/>
+    <!-- the stitched binding at the top -->
+    <rect x="0" y="0" width="672" height="58" rx="12" fill="url(#spineG)"/>
+    <path id="stitch" d="" stroke="#CDB6B0" stroke-width="3" stroke-linecap="round" opacity="0.8" fill="none"/>
+    <rect x="0" y="56" width="672" height="3" fill="#16050A" opacity="0.6"/>
+    <!-- gilt double border -->
+    <rect x="30" y="84" width="612" height="780" rx="6" fill="none" stroke="#C9B530" stroke-opacity="0.55" stroke-width="2.5"/>
+    <rect x="40" y="94" width="592" height="760" rx="4" fill="none" stroke="#C9B530" stroke-opacity="0.32" stroke-width="1.2"/>
+    <g id="corners" stroke="#C9B530" stroke-opacity="0.5" stroke-width="2" fill="none"></g>
+    <!-- the pasted label -->
+    <g id="label">
+      <rect x="138" y="150" width="400" height="388" rx="5" fill="#000" opacity="0.35" transform="translate(5 7)" filter="url(#soft6)"/>
+      <rect x="138" y="150" width="400" height="388" rx="5" fill="#F7E1DC"/>
+      <rect x="138" y="150" width="400" height="388" rx="5" filter="url(#paperF)" opacity="0.10" style="mix-blend-mode:multiply"/>
+      <rect x="152" y="164" width="372" height="360" rx="3" fill="none" stroke="#5E3A3F" stroke-width="1.6" opacity="0.7"/>
+      <text x="338" y="214" text-anchor="middle" font-family="'Tiro Devanagari Hindi',serif" font-size="30" fill="#5E3A3F" data-t="object">बही खाता</text>
+      <text x="338" y="294" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-style="italic" font-weight="600" font-size="66" fill="#2A0B11" data-t="object">Tata Sons</text>
+      <line x1="186" y1="324" x2="490" y2="324" stroke="#5E3A3F" stroke-width="1.4" opacity="0.8"/>
+      <text x="338" y="368" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="25" letter-spacing="0.5" fill="#5E3A3F" data-t="object">Market price</text>
+      <!-- the highlighter stroke: behind the blank price -->
+      <g id="hl">
+        <path id="bandGlow" d="" fill="#F2E14C" opacity="0.28" filter="url(#glowF)"/>
+        <path id="band" d="" fill="#F2E14C" opacity="0.96"/>
+        <rect x="190" y="404" width="24" height="84" rx="6" fill="#C9B530" opacity="0.26" transform="rotate(-1.5 202 446)"/>
+        <rect x="470" y="396" width="22" height="84" rx="6" fill="#C9B530" opacity="0.22" transform="rotate(-1.5 481 438)"/>
+        <path id="bandStreaks" d="" stroke="#C9B530" stroke-width="1.2" opacity="0.32" fill="none"/>
+        <g clip-path="url(#bandClip)"><rect id="sheen" x="-200" y="380" width="120" height="120" fill="url(#sheenG)" opacity="0"/></g>
+      </g>
+      <text id="price" x="338" y="484" text-anchor="middle" font-family="'Sentient',Georgia,serif" font-weight="700" font-size="120" fill="#2A0B11" data-t="object" data-hero>₹ ?</text>
+    </g>
+    <!-- the cord that keeps it shut: across the cover, a knot and a wax seal -->
+    <path d="M-8 646 C 160 640, 420 652, 680 644" stroke="#16050A" stroke-opacity="0.55" stroke-width="12" fill="none" transform="translate(0 7)" filter="url(#soft6)"/>
+    <path id="cord" d="M-8 646 C 160 640, 420 652, 680 644" stroke="#E8C7C0" stroke-width="9" fill="none"/>
+    <path id="cordTwist" d="" stroke="#CDB6B0" stroke-width="2" fill="none" opacity="0.9"/>
+    <path d="M470 652 C 468 700, 452 742, 430 786" stroke="#E8C7C0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M482 652 C 494 706, 512 748, 540 778" stroke="#E8C7C0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M430 786 l-8 22 M430 786 l2 24 M430 786 l10 20" stroke="#CDB6B0" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M540 778 l2 24 M540 778 l12 18 M540 778 l-8 22" stroke="#CDB6B0" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="482" cy="660" r="56" fill="#000" opacity="0.45" filter="url(#soft6)" transform="translate(4 8)"/>
+    <path id="seal" d="" fill="url(#sealG)"/>
+    <circle cx="476" cy="648" r="34" fill="none" stroke="#F6EEE4" stroke-opacity="0.18" stroke-width="2.5"/>
+    <circle cx="476" cy="648" r="26" fill="none" stroke="#16050A" stroke-opacity="0.55" stroke-width="2"/>
+    <g id="sealTicks" stroke="#16050A" stroke-opacity="0.5" stroke-width="2"></g>
+    <ellipse cx="462" cy="628" rx="14" ry="7" fill="#F6EEE4" opacity="0.14" transform="rotate(-30 462 628)"/>
+  </g>
+  <!-- the highlighter, cap off, lying on the cover with its nib at the end of the stroke -->
+  <g id="pen">
+    <g id="penShadow" opacity="0.55" filter="url(#soft6)">
+      <path id="penShadowPath" d="" fill="#000"/>
+    </g>
+    <g id="penBodyG">
+      <path id="penPath" d="" fill="url(#penBody)"/>
+      <path id="collar" d="" fill="url(#penCollar)"/>
+      <path id="nib" d="" fill="url(#nibG)"/>
+      <path id="plug" d="" fill="url(#nibG)"/>
+      <path id="penHi" d="" fill="#ffffff" opacity="0.16"/>
+    </g>
+  </g>
+</g>
+<defs><linearGradient id="footShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="0.9"/></linearGradient></defs>
+<rect x="0" y="1190" width="1080" height="160" fill="url(#footShade)"/>
+</svg>
+
+<div id="claim" data-t="headline" data-cite="notes.md F1, F10–F13: board meets 30 Nov with listing on the agenda; RBI's upper-layer rule asks Tata Sons to list"><span id="l1">Tata Sons</span><span id="l2">may get a price tag</span></div>
+</div>
+
+<script>
+const f1 = v => (+v).toFixed(1);
+const $ = id => document.getElementById(id);
+// seeded PRNG (nothing random at render: the same poster every time)
+let S = 20261129; const rnd = () => ((S = (S * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+// binding stitches
+(() => { let d = ''; for (let x = 26; x < 660; x += 30) d += `M${x} 28 l14 0 `; $('stitch').setAttribute('d', d); })();
+// gilt corner knots
+(() => { let d = ''; for (const [x, y, sx, sy] of [[40, 94, 1, 1], [632, 94, -1, 1], [40, 854, 1, -1], [632, 854, -1, -1]])
+  d += `M${x + sx * 4} ${y + sy * 40} q${sx * 30} ${-sy * 6} ${sx * 36} ${-sy * 36} q${sx * 6} ${sy * 30} ${sx * 36} ${sy * 36} `;
+  $('corners').innerHTML = `<path d="${d}"/>`; })();
+// cord twist hatch
+(() => { let d = ''; for (let x = 4; x < 672; x += 11) { const y = 646 - 6 + (x / 672) * 4 + 6 * Math.sin(x / 120) * 0; d += `M${x} ${f1(642 + (x/672)*2)} l6 9 `; } $('cordTwist').setAttribute('d', d); })();
+// wax seal: a lumpy disc
+(() => { const cx = 476, cy = 648; let d = '';
+  for (let k = 0; k <= 36; k++) { const a = k / 36 * 2 * Math.PI, r = 50 + 4 * Math.sin(5 * a + 0.7) + 3 * Math.sin(9 * a) + (k % 36 ? (rnd() - 0.5) * 3 : 0);
+    d += (k ? 'L' : 'M') + f1(cx + r * Math.cos(a)) + ' ' + f1(cy + r * Math.sin(a)) + ' '; }
+  $('seal').setAttribute('d', d + 'Z');
+  let t = ''; for (let k = 0; k < 24; k++) { const a = k / 24 * 2 * Math.PI; t += `<line x1="${f1(cx + 28 * Math.cos(a))}" y1="${f1(cy + 28 * Math.sin(a))}" x2="${f1(cx + 33 * Math.cos(a))}" y2="${f1(cy + 33 * Math.sin(a))}"/>`; }
+  $('sealTicks').innerHTML = t; })();
+
+// the highlighter band: a chisel stroke, slightly rising, ragged ends, behind "₹ ?"
+const BAND = { x0: 196, x1: 486, yc: 446, h: 86, rise: -8 };
+(() => { const { x0, x1, yc, h, rise } = BAND; const n = 24; let top = [], bot = [];
+  for (let k = 0; k <= n; k++) { const u = k / n, x = x0 + (x1 - x0) * u, y = yc + rise * u;
+    top.push([x, y - h / 2 + 2.2 * Math.sin(u * 17) + (rnd() - 0.5) * 1.6]); bot.push([x + 6, y + h / 2 + 2.0 * Math.sin(u * 13 + 1) + (rnd() - 0.5) * 1.6]); }
+  // ragged chisel ends
+  const L = [[x0 - 6, yc - h / 2 + 10], [x0 - 2, yc], [x0 - 8, yc + h / 2 - 8]], R = [[x1 + 10, yc + rise - h / 2 + 6], [x1 + 4, yc + rise + 4], [x1 + 14, yc + rise + h / 2 - 2]];
+  const pts = [...L.slice(0, 1), ...top, ...R, ...bot.reverse(), ...L.slice(1).reverse()];
+  const d = 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L') + ' Z';
+  $('band').setAttribute('d', d); $('bandGlow').setAttribute('d', d); $('bandPathC').setAttribute('d', d);
+  let s = ''; for (let k = 0; k < 2; k++) { const yy = yc - h / 2 + 7 + k * (h - 14); s += `M${x0 + 4} ${f1(yy)} C ${x0 + 90} ${f1(yy - 2)}, ${x1 - 90} ${f1(yy + rise + 2)}, ${x1} ${f1(yy + rise)} `; }
+  $('bandStreaks').setAttribute('d', s);
+})();
+
+// the pen in its own frame: x along the barrel (0 = nib tip), y across; placed at the band's right end, pointing back down-right
+const PEN = { tipX: BAND.x1 + 14, tipY: BAND.yc + BAND.rise + 30, ang: 34, len: 560, w: 50 };
+(() => { const { len, w } = PEN, r = w / 2;
+  const barrel = `M86 ${-r} L${len - 22} ${-r} Q${len} ${-r} ${len} 0 Q${len} ${r} ${len - 22} ${r} L86 ${r} Z`;
+  $('penPath').setAttribute('d', barrel);
+  $('penShadowPath').setAttribute('d', `M0 -8 L46 -18 L86 ${-r} L${len} ${-r} L${len} ${r} L86 ${r} L46 18 L0 8 Z`);
+  $('collar').setAttribute('d', `M44 -17 L86 ${-r} L100 ${-r} L100 ${r} L86 ${r} L44 17 Z`);
+  $('nib').setAttribute('d', `M2 -10 L44 -17 L44 17 L10 10 Z`);
+  $('plug').setAttribute('d', `M${len - 70} ${-r} L${len - 22} ${-r} Q${len} ${-r} ${len} 0 Q${len} ${r} ${len - 22} ${r} L${len - 70} ${r} Z`);
+  $('penHi').setAttribute('d', `M100 ${-r + 6} L${len - 74} ${-r + 6} L${len - 74} ${-r + 13} L100 ${-r + 12} Z`);
+})();
+function placePen(lift) {
+  const { tipX, tipY, ang, len } = PEN;
+  // lift: the nib rises off the page, pivoting on the barrel's back end
+  const a = ang - 3.2 * lift;
+  $('penBodyG').setAttribute('transform', `translate(${f1(tipX)} ${f1(tipY)}) rotate(${a.toFixed(3)} 0 0) translate(0 ${f1(-6 * lift)})`);
+  $('penShadow').setAttribute('transform', `translate(${f1(tipX + 10 + 16 * lift)} ${f1(tipY + 16 + 18 * lift)}) rotate(${ang.toFixed(3)} 0 0)`);
+  $('penShadow').setAttribute('opacity', (0.55 - 0.2 * lift).toFixed(3));
+}
+
+window.coverLoop = (t) => {
+  const w = 2 * Math.PI * t;
+  const env = Math.pow(Math.sin(Math.PI * t), 2);      // 0 at both ends: frame 0 = the poster
+  // the one gesture: the highlighter lifts off "₹ ?" as if to write tomorrow's number, hesitates, and settles back
+  placePen(env * (0.85 + 0.15 * Math.sin(3 * w)));
+  // a fluorescent sheen runs once along the stroke
+  const sx = BAND.x0 - 140 + (BAND.x1 - BAND.x0 + 280) * t;
+  $('sheen').setAttribute('x', f1(sx)); $('sheen').setAttribute('opacity', (0.55 * env).toFixed(3));
+  $('bandGlow').setAttribute('opacity', (0.28 + 0.14 * env).toFixed(3));
+  // the desk lamp breathes
+  $('lampR').setAttribute('opacity', (0.8 + 0.16 * Math.sin(w) * Math.sin(w)).toFixed(3));
+};
+
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.fitWidth('#l1', 936);
+  window.coverLoop(0);
+};
+</script>
+</body></html>

@@ -1,0 +1,152 @@
+{
+ "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-29",
+ "look": "lopsided-peacock-train-cover",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "One peacock, one train, two ₹1 lakh: the gold half shrank and droops, the Kalyan Jewellers half nearly doubled and carries the one lit eye",
+   "chosen": true,
+   "lead": "velvet-drape",
+   "ground": "the jeweller's back wall in neck-indigo velvet at dusk, one lit pool behind the bird, the claim band falling to the black point; a brass-railed counter in front",
+   "display": "Familjen Grotesk 700 (the carousel's head face)",
+   "focal": "a living peacock standing on the jeweller's counter, its train fanned lopsided against one dashed ghost arc: the left half (gold) reaches 0.79 of the arc, limp, its eyes matte copper rings; the right half (Kalyan Jewellers) reaches 1.86 of it, upright, turquoise eyes, one fully lit; the bird turns its head up to its lit eye",
+   "newMove": "lopsided-peacock-train-to-scale",
+   "why": "the colorist's palette is the peacock's own eye (copper-gold ring = the metal that fell, turquoise heart = Kalyan's rise), so the story fits inside one feather; 'same ₹1 lakh' is one train with one starting arc, the two fates are its halves drawn to scale; peacocks are the oldest motif in Indian jewellery and the wedding season's bird, so the metaphor is charged with this story, not pasted on; an abstract cover answers COVER-PLAYBOOK §8b after two direct covers"
+  },
+  {
+   "id": "B",
+   "name": "v2's jeweller holding the two stacks, a peacock fanning its train behind him",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "the v2 velvet",
+   "display": "Familjen Grotesk",
+   "focal": "the jeweller's palms and the peacock's train",
+   "newMove": "peacock-train-halo-behind-the-jeweller",
+   "why": "two focal points (the stacks and the train fight), the peacock becomes a backdrop sticker, and it is a third direct cover in a row (gate Cover route)"
+  },
+  {
+   "id": "C",
+   "name": "A peacock perched on the counter's brass rail dropping one dull copper feather while the turquoise ones stay in its train",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "velvet",
+   "display": "Familjen Grotesk",
+   "focal": "a falling feather",
+   "newMove": "moulted-copper-feather",
+   "why": "lovely, but a dropped feather says 'gold is gone', not 'gold shrank by a fifth'; no to-scale comparison of the same ₹1 lakh"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "lopsided-peacock-train-to-scale",
+  "dashed-ghost-arc-across-the-train",
+  "one-lit-eye-the-rest-muted",
+  "drooping-half-train",
+  "peacock-looks-up-at-its-lit-eye",
+  "code-drawn-living-peacock",
+  "velvet-drape-fold-ground",
+  "counter-plaque-figures",
+  "train-rattle-shimmer-loop"
+ ],
+ "newMove": "lopsided-peacock-train-to-scale",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-cover/color.json",
+ "fonts": {
+  "display": "Familjen Grotesk 700 (claim)",
+  "body": "Satoshi 500/700 (ticker tag, ghost mark, counter plaques)"
+ },
+ "layers": [
+  {
+   "recipe": "velvet-drape",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "sheen_out": "sheen.png",
+   "seed": 2911301,
+   "spot": [
+    560,
+    900,
+    640
+   ],
+   "dark_top": 620,
+   "pad": 60,
+   "grain_alpha": 44,
+   "sheen_alpha": 64,
+   "pal": {
+    "deep": "#080A2C",
+    "mid": "#111850",
+    "lift": "#1B2470",
+    "black": "#050505",
+    "sheen": "#B8B6D4",
+    "ground": "#080A2C",
+    "shade": "#050505"
+   },
+   "fold_gain": 0.42,
+   "diag": 0.1,
+   "vignette": 0.85
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹1 lakh in Kalyan Jewellers on 27 May 2026 → about ₹1.86 lakh on 27 Nov 2026 (+86%: 354.8 → 659.5)",
+   "cite": "notes.md F2 + F18: Mint (86%) and Yahoo Finance KALYANKJIL.NS closes (+85.9%)"
+  },
+  {
+   "text": "₹1 lakh in gold on 27 May 2026 → about ₹80,000 on 27 Nov 2026 (about −20%: MCX ₹1,57,859 → ₹1,25,350 / ₹1,26,000)",
+   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May); Mint + The Open Press (27 Nov)"
+  },
+  {
+   "text": "Train halves drawn to scale against one dashed ghost arc (R0 = 220 px): gold half 0.79 × R0, Kalyan Jewellers half 1.86 × R0",
+   "cite": "notes.md F18 (₹1 lakh → about ₹80,000 and ₹1.86 lakh): the same two sources as the plaques"
+  }
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "coverTest": {
+  "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "tension": "shrank",
+  "focal": "a peacock on the jeweller's counter whose fanned train is lopsided: the gold half short and drooping, the Kalyan Jewellers half nearly twice the dashed ₹1 lakh arc with one lit turquoise eye",
+  "oneThing": "the same ₹1 lakh put into gold fell to about ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
+  "gap": "How does a company that sells gold nearly double while gold falls?",
+  "typePx": 132,
+  "contrast": 15.8,
+  "score": 5,
+  "style": "flat editorial illustration drawn in code on neck-indigo velvet: a living peacock, bronze-green train, matte copper eye rings, one lit turquoise eye, grotesk claim",
+  "route": "own",
+  "build": "code",
+  "face": "none",
+  "routeWhy": "editor brief v3 'with peacocks' and no bookmark (artShelf: none); the halves must hold exact reaches (0.79 and 1.86 of the same arc), which only a drawn train can; the peacock is drawn in code in the house flat manner, no photo",
+  "story": {
+   "news": "Between 27 May and 27 Nov 2026 gold fell about 20% while Kalyan Jewellers' shares rose 86%: ₹1 lakh became about ₹80,000 in gold and about ₹1.86 lakh in the jeweller",
+   "shows": "a peacock standing on a jeweller's brass-railed counter fans a lopsided train against one dashed '₹1 lakh' arc: the left half, over the gold plaque (about ₹80,000 · about −20%), stops short of the arc and droops, its eyes matte copper rings; the right half, over the Kalyan Jewellers plaque (₹1.86 lakh · +86%), reaches nearly twice the arc, its eyes turquoise, one fully lit; the bird looks up at that lit eye",
+   "mode": "metaphor",
+   "why": "the peacock's eye is the story in one object (copper-gold ring = the metal that fell, turquoise heart = the jeweller that rose), the train halves carry the reader's two ₹1 lakh to scale, and the plaques give the figures; it plants slide 2's question: how does a gold seller's half grow while gold's half shrinks?"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: flat editorial illustration, one object story, one light",
+    "ours": "a living peacock on our velvet counter, its train turned into a to-scale comparison"
+   },
+   {
+    "ref": "studio/posters/evening-2026-11-29-cover/poster.jpg",
+    "took": "the editor's verdict on v1 ('the peacock was good … abstract but unique'): the peacock as the abstract carrier of a gold-vs-gem story",
+    "ours": "not v1's giant brass bird bowing to a tiny man: a real-plumage peacock whose own train is the chart, lit by the colorist's v3 eye palette"
+   }
+  ],
+  "lineage": "no bookmark (carousel artShelf: none). v3 of the post: the editor asked for the new colorist palette 'with peacocks'. The v2 jeweller-with-stacks retires from the cover (he stays on slide 3); the peacock carries the cover and returns on slide 3 auditing the gold pan at the bank's balance."
+ }
+}

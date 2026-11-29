@@ -917,3 +917,13 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: the run never offered or recorded a bookmark choice; the editor caught it (own art is fine, skipping the step is not).
 - Cause: step lived only in prose, nothing failed when it was absent.
 - Rule: PLAYBOOK T70. Check: carousel.py gate "Artwork shelf" needs artShelf {bookmark|none, why}; poster-artist looked at ~50 bookmarks and took none, with a reason.
+
+## E-071 · 2026-11-29 · Re-rendering a v2 cover removed its carousel from RM Inbox · evening-2026-11-29
+- Symptom: `poster.py render evening-2026-11-29-v2-cover` deleted `studio/previews/carousels/evening-2026-11-29/` and its index entry.
+- Cause: `previews.prune_index` matched covers by `<slug>-cover` only; `<slug>-v2-cover` shared the carousel's family, so the newer poster won "newest per family" and the carousel was dropped.
+- Rule: a carousel's cover/slide poster (`<slug>[-vN]-cover|-sN`) never counts toward a family and is the one dropped when its carousel exists. Check: engine/previews.py `prune_index` (tested: carousel kept, v2 cover dropped).
+
+## E-072 · 2026-11-29 · Colorist chose with zero Coolors palettes, silently · midday-2026-11-29
+- Symptom: palette-seeds.json had `seeds: []` — Coolors timed out on all 5 pages from the GitHub runner, colormind 403; the colorist built from COLOR.md alone and nothing told the editor.
+- Cause: seeds were fetched live per post, on GitHub runners Coolors doesn't answer, and an empty fetch was allowed ("seeds never block a post").
+- Rule: the RM kick (cloud session, reaches Coolors) saves the top 20 trending every day into `studio/palettes/library.json`; posts rank the library, not the live page. Check: `palette_seeds.check_rows` (colour gate) fails a library-backed post whose color.json `seeds.used` names no library palette.
