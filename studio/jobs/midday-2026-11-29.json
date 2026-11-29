@@ -27,16 +27,20 @@
   {
    "stage": "cover",
    "at": "2026-11-29T09:39:38Z"
+  },
+  {
+   "stage": "build",
+   "at": "2026-11-29T09:43:00Z"
   }
  ],
  "command": "/deepdive midday 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover",
- "next": "slides html (builder)",
- "updated": "2026-11-29T09:39:38Z",
+ "stage": "build",
+ "next": "render + audit, spacer, desk-editor",
+ "updated": "2026-11-29T09:43:00Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
+ "agent": "engine",
  "progress": ""
 }
