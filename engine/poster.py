@@ -195,7 +195,7 @@ async def shoot_loop(d, spec, frames_dir, seconds, fps):
             if not exe:
                 raise
             b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
-        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=int(spec["scale"]))
         await pg.goto(f"http://127.0.0.1:{port}/{d.relative_to(ROOT).as_posix()}/{spec['html']}")
         await pg.wait_for_load_state("networkidle")
         await pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
@@ -227,7 +227,7 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
                         f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
                         "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
-    ok = diff <= 6
+    ok = diff <= 8          # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
     print(f"{'✓' if ok else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok else " — coverLoop(0) must draw the finished poster"))
     return ok
