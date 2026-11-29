@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-29 08:51 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-29 15:15 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -56,7 +56,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
-- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate).
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending palettes** into the palette library (`python3 engine/palette_seeds.py daily` → `studio/palettes/library.json` + `daily/<date>`; editor 2026-11-29: "over time every post should choose from it"); the colorist ranks the library for th…
 
 #### Stories by link · work that survives usage limits (editor, 2026-11-25)
 - A link in the chat or RM Inbox is a story: `python3 engine/article.py <url> [--slug S] --kind reel|carousel|poster` reads it into `news/inbox/<slug>/` (RM Inbox links: the **news** Action does it).
@@ -375,7 +375,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 - Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
-- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): the colorist pulls trending Coolors palettes for the story's tags (`python3 engine/palette_seeds.py fetch <dir> --tags …` → `palette-seeds.json/.jpg`) and reshapes 1–3 of them, never copies one (≥ 3 tokens within ΔE 6 fails the gate).
+- **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending palettes** into the palette library (`python3 engine/palette_seeds.py daily` → `studio/palettes/library.json` + `daily/<date>`; editor 2026-11-29: "over time every post should choose from it"); the colorist ranks the library for th…
 
 #### When something new goes wrong
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
