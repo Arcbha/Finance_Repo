@@ -137,7 +137,7 @@
    "source": "poster-artist: studio/posters/midday-2026-11-29-v2-s3",
    "art": "the Tata Sons boardroom on 30 Nov: the three men from the cover around the green baize table, drawn in code",
    "textOn": "open-space",
-   "follow": "updates-why",
+   "follow": "macro-in-rupees",
    "followStyle": "ink",
    "followCarrier": "an orchid-pink line at the foot of the boardroom, its tail in verdigris",
    "copy": [
@@ -146,7 +146,7 @@
     "Mon 30 Nov: the board weighs listing, which would put its shares on the stock exchange.",
     "Tata Trusts, against Chandrasekaran's reappointment, asked the High Court to stop it. It refused on 27 Nov.",
     "Follow Rupee Mechanics",
-    "for the day's biggest market story, in plain English."
+    "for policy moves, explained in rupees."
    ],
    "coverEcho": {
     "element": "the three caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan)",
@@ -293,13 +293,13 @@
    "slot": "follow",
    "component": "CTA",
    "art": "the cover's blank '₹ ?' price tag hanging off a line drawing of Bombay House's facade",
-   "follow": "ipo-know-price",
-   "line": "New IPO? Know the price before you apply.",
-   "cta": "Follow Rupee Mechanics for every big listing, explained.",
+   "follow": "foresight-editor",
+   "line": "Read it before the market does.",
+   "cta": "Follow Rupee Mechanics for such foresights in advance.",
    "source": "claude:drawn tag + facade lines",
    "copy": [
-    "New IPO? Know the price before you apply.",
-    "Follow Rupee Mechanics for every big listing, explained."
+    "Read it before the market does.",
+    "Follow Rupee Mechanics for such foresights in advance."
    ],
    "clip": {
     "src": "studio/carousels/midday-2026-11-29-v2/build/slide-8.png",
@@ -308,7 +308,7 @@
    }
   }
  ],
- "caption": "Tata Sons may get a market price for the first time. Its board meets on Monday 30 November, with listing on the agenda. It is a split board: chairman N. Chandrasekaran was reappointed on 17 September by a 4–1 vote, and Noel Tata, who chairs Tata Trusts, voted against.\n\nSeven listed Tata companies paid ₹449 crore for their 12.1% of Tata Sons. Their books now carry it at ₹30,705 crore, about 68 times the cost. The money runs the other way too: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26.\n\nRBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\nYour share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\nWhich Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics for every big listing, explained.\n\nPhotos: Bombay House and N. Chandrasekaran, Wikimedia Commons; Noel Tata, Tata Trusts.\n\nNot investment advice.",
+ "caption": "Tata Sons may get a market price for the first time. Its board meets on Monday 30 November, with listing on the agenda. It is a split board: chairman N. Chandrasekaran was reappointed on 17 September by a 4–1 vote, and Noel Tata, who chairs Tata Trusts, voted against.\n\nSeven listed Tata companies paid ₹449 crore for their 12.1% of Tata Sons. Their books now carry it at ₹30,705 crore, about 68 times the cost. The money runs the other way too: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26.\n\nRBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\nYour share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\nWhich Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics to read it before the market does.\n\nPhotos: Bombay House and N. Chandrasekaran, Wikimedia Commons; Noel Tata, Tata Trusts.\n\nNot investment advice.",
  "lens": "company",
  "postDate": "2026-11-29",
  "practical": {
