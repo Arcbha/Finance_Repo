@@ -27,7 +27,8 @@
   "IPOs",
   "GMP",
   "BSE",
-  "NSE"
+  "NSE",
+  "SBI"
  ],
  "slides": [
   {
@@ -37,7 +38,7 @@
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
-   "title": "SEBI wants GMP gone. Why build a market?",
+   "title": "Who sets an IPO’s price before it lists?",
    "sub": "",
    "source": "claude:poster-artist cover (loop)",
    "chromeInk": "light",
@@ -51,8 +52,8 @@
     "accent": "#FF6A1F"
    },
    "coverTest": {
-    "claim": "SEBI wants GMP gone. Why build a market?",
-    "tension": "gone",
+    "claim": "Who sets an IPO’s price before it lists?",
+    "tension": "before",
     "focal": "one orange price tag on a nail, its number covered with grey tape",
     "oneThing": "SEBI asked the market to stop quoting the pre-IPO price, then said it plans an exchange for those shares",
     "gap": "If SEBI wants the grey price gone, why give pre-IPO shares a market of their own?",
@@ -117,31 +118,29 @@
    "slot": "data",
    "component": "LOCK-IN",
    "source": "data:a price ruler ₹1,700–2,050 to scale",
-   "heading": "India's biggest exchange, priced off-exchange.",
-   "openLine": "So who said ₹2,000 was fair?",
-   "pays": "the cover's 'why build a market?' → one already exists: the exchange's own shares traded off any exchange at about ₹2,000",
-   "art": "a price ruler on the lit file, the ₹1,800–2,000 gap highlighted, Exhibit A tag",
+   "heading": "India’s biggest exchange, priced privately.",
+   "openLine": "Who set that ₹2,000? Nobody official.",
+   "pays": "the cover's 'who sets an IPO's price before it lists?' → for National Stock Exchange of India, private deals did: near ₹2,000",
+   "art": "a price ruler on the case-file sheet, the ₹1,785–2,000 gap shaded, Exhibit A tag",
    "chartArea": 0.25,
-   "artFact": "to scale: ₹2,000 off-exchange vs ₹1,800 first trade vs ₹1,785 IPO price; the ₹200 a share gap highlighted",
+   "artFact": "to scale: the ₹2,000 private price vs the ₹1,785 IPO price, the ₹215 a share gap shaded",
    "labels": [
-    "₹2,000 quoted",
-    "₹1,800 first trade",
-    "₹1,785 IPO price",
-    "₹200 a share",
+    "Private price, early Sep: about ₹2,000",
+    "IPO price: ₹1,785",
+    "Gap: about ₹215 a share",
     "Exhibit A"
    ],
    "copy": [
-    "India's biggest exchange, priced off-exchange.",
+    "India’s biggest exchange, priced privately.",
     "₹2,000",
-    "National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO.",
-    "₹2,000 quoted",
-    "₹1,800 first trade",
-    "₹1,785 IPO price",
-    "₹200 a share",
+    "In September 2026, National Stock Exchange of India was about to list. Its shares were priced privately.",
+    "Private price, early Sep: about ₹2,000",
+    "IPO price: ₹1,785",
+    "Gap: about ₹215 a share",
     "Exhibit A",
-    "So who said ₹2,000 was fair?"
+    "Who set that ₹2,000? Nobody official."
    ],
-   "cite": "notes.md F8 (about ₹2,000 off-exchange, Outlook Money + Invest with Mithun), F7 (IPO ₹1,785, first trade ₹1,800 on BSE)"
+   "cite": "notes.md F8 (about ₹2,000 privately, early Sep 2026: Outlook Money + Invest with Mithun), F7 (IPO price ₹1,785; listed 24 Sep 2026)"
   },
   {
    "type": "clip",
@@ -174,13 +173,13 @@
     "context": "slide 3 names what the cover hid (GMP) and who taped it (SEBI's 23 Nov advisory: 'unofficial, unverified, and unregulated')"
    },
    "artFact": "SEBI's 23 Nov advisory (PR No. 75/2026) calls GMP figures 'unofficial, unverified, and unregulated' and says their publication may be discontinued: the taped GMP tag is clipped to that page, the words highlighted",
-   "heading": "SEBI asks market firms to drop one number.",
-   "openLine": "So how does it trade?",
+   "heading": "SEBI to brokers: stop quoting this price.",
+   "openLine": "How does such a deal work?",
    "pays": "slide 2's 'who said ₹2,000 was fair?' → nobody official: SEBI calls the number unofficial, unverified, unregulated",
    "copy": [
-    "SEBI asks market firms to drop one number.",
-    "GMP, grey market premium, is the extra over the IPO price before listing. SEBI, 23 Nov: “unofficial, unverified, and unregulated.”",
-    "So how does it trade?",
+    "SEBI to brokers: stop quoting this price.",
+    "It’s the grey market premium: the extra over the IPO price. SEBI, 23 November: “no settlement guarantee or investor protection.”",
+    "How does such a deal work?",
     "Follow Rupee Mechanics",
     "for market news you can check."
    ],
@@ -205,35 +204,33 @@
    "look": "trust-chain-file",
    "slot": "explainer",
    "component": "BODY 1b",
-   "source": "data:a three-link chain, the third open; ₹ bars to scale",
-   "heading": "Grey market deals run on trust.",
-   "openLine": "Now picture it on a real exchange.",
-   "pays": "slide 3's 'how does that trade even happen?' → a dealer, a wait, and no one to call",
-   "art": "a three-link chain, the third link open in orange; two bars of rupees to scale",
+   "source": "data:a three-link chain, the last open; SBI Funds Management bars to scale",
+   "heading": "How a grey market deal works.",
+   "openLine": "One-off? Here are five IPOs.",
+   "pays": "slide 3's 'how does such a deal work?' → agree a price, pay privately, hope it settles",
+   "art": "a handshake chain, the last link open in orange; a dotted bar (premium promised) over a solid bar (listing day paid), to scale",
    "chartArea": 0.45,
-   "artFact": "the third link is open: no settlement guarantee; bars to scale: ₹16,000 off-exchange vs ₹14,280 in the IPO, ₹1,720 more",
+   "artFact": "the last link is open: nothing guarantees the deal; bars to scale: ₹2,600 premium promised vs ₹1,022 paid on listing day for 26 SBI Funds Management shares",
    "labels": [
-    "Pay a dealer",
-    "Wait for shares",
-    "Hope they arrive",
-    "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
-    "₹16,000",
-    "₹14,280",
-    "₹1,720 more"
+    "Agree a price",
+    "Pay privately",
+    "Hope it settles",
+    "For example, 26 SBI Funds Management shares: ₹14,924.",
+    "Premium promised: ₹2,600",
+    "Listing day, 21 Jul: ₹1,022"
    ],
    "copy": [
-    "Grey market deals run on trust.",
-    "An exchange guarantees the swap of shares and money. Here, you trust the dealer.",
-    "Pay a dealer",
-    "Wait for shares",
-    "Hope they arrive",
-    "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
-    "₹16,000",
-    "₹14,280",
-    "₹1,720 more",
-    "Now picture it on a real exchange."
+    "How a grey market deal works.",
+    "Two people agree a price for IPO shares before listing. If one backs out, nothing makes it good.",
+    "Agree a price",
+    "Pay privately",
+    "Hope it settles",
+    "For example, 26 SBI Funds Management shares: ₹14,924.",
+    "Premium promised: ₹2,600",
+    "Listing day, 21 Jul: ₹1,022",
+    "One-off? Here are five IPOs."
    ],
-   "cite": "notes.md F4 (SEBI: no settlement guarantee, no redressal), F7 + F8 (8 shares × ₹2,000 = ₹16,000; × ₹1,785 = ₹14,280)"
+   "cite": "notes.md F4 (SEBI: no settlement guarantee), F13 (SBI Funds Management: IPO ₹574, lot 26, premium ₹96–105, opened ₹613.30 on 21 Jul 2026; 26 × ₹574 = ₹14,924; 26 × ≈₹100 ≈ ₹2,600; 26 × ₹39.30 = ₹1,022)"
   },
   {
    "type": "clip",
@@ -250,35 +247,66 @@
     "brand": "#EEF0EC",
     "swipe": "#FF8A4C"
    },
-   "kind": "quote",
-   "look": "chairman-lit-doorway",
+   "kind": "data-art",
+   "look": "betting-slip-scoreboard",
    "slot": "wild",
    "component": "REHOOK 1",
    "wild": true,
-   "source": "photo:SEBI chairman in a lit doorway, duotone",
-   "photo": "studio/carousels/evening-2026-11-29-2/assets/tuhin-kanta-pandey.jpg",
-   "heading": "“A trading exchange, for pre-IPO shares.”",
-   "openLine": "Why now?",
-   "pays": "slide 4's 'picture it on a real exchange' → the chairman says exactly that",
-   "art": "the chairman's photo framed by a lit doorway in the dark back room, Exhibit D",
-   "chartArea": 0,
-   "artFact": "the man who regulates the market stands in the lit doorway: the off-book trade is being invited inside",
+   "source": "data:a betting slip, premium said vs listing day, five IPOs",
+   "heading": "Premium said vs listing paid.",
+   "openLine": "So why would SEBI want an exchange for this?",
+   "pays": "slide 4's 'one-off?' → no: five IPOs, three misses circled",
+   "art": "a torn betting slip across the slide: five IPOs, the grey market's call vs the listing-day result, misses circled in orange",
+   "chartArea": 0.5,
+   "artFact": "the grey market premium just before listing vs the listing-day open for five IPOs; circled where it missed (Bharat Coking Coal, SBI Funds Management, Lenskart Solutions)",
    "labels": [
-    "Tuhin Kanta Pandey",
-    "SEBI chairman,",
-    "28 November",
+    "IPO",
+    "Premium said",
+    "Listing day",
+    "Bharat Coking Coal",
+    "≈57%",
+    "+96%",
+    "SBI Funds Management",
+    "≈17%",
+    "+7%",
+    "National Stock Exchange of India",
+    "≈2–5%",
+    "+1%",
+    "Jio Platforms",
+    "≈22%",
+    "+21%",
+    "Lenskart Solutions",
+    "≈2%",
+    "−2%",
+    "Circled: the premium missed the listing.",
     "Exhibit D"
    ],
    "copy": [
-    "“A trading exchange, for pre-IPO shares.”",
-    "Only for companies preparing an IPO. First, a consultation paper: a draft the public can comment on.",
-    "Tuhin Kanta Pandey",
-    "SEBI chairman,",
-    "28 November",
+    "Premium said vs listing paid.",
+    "Grey market premium just before listing, against the first trade on the exchange.",
+    "IPO",
+    "Premium said",
+    "Listing day",
+    "Bharat Coking Coal",
+    "≈57%",
+    "+96%",
+    "SBI Funds Management",
+    "≈17%",
+    "+7%",
+    "National Stock Exchange of India",
+    "≈2–5%",
+    "+1%",
+    "Jio Platforms",
+    "≈22%",
+    "+21%",
+    "Lenskart Solutions",
+    "≈2%",
+    "−2%",
+    "Circled: the premium missed the listing.",
     "Exhibit D",
-    "Why now?"
+    "So why would SEBI want an exchange for this?"
    ],
-   "cite": "notes.md F1 (Pandey 28 Nov, Investing.com + Marketcalls), F2 (only companies preparing an IPO)"
+   "cite": "notes.md F12 (Bharat Coking Coal), F13 (SBI Funds Management), F14 (National Stock Exchange of India), F15 (Jio Platforms), F16 (Lenskart Solutions): premium two sources, listing two sources each"
   },
   {
    "type": "clip",
@@ -295,35 +323,46 @@
     "brand": "#12171D",
     "swipe": "#A83800"
    },
-   "kind": "data-art",
-   "look": "record-stack-timeline",
-   "slot": "data",
+   "kind": "quote",
+   "look": "chairman-beside-his-words",
+   "slot": "proof",
    "component": "BODY 2",
-   "source": "data:a stack of IPO share certificates + a timeline",
-   "heading": "2025 was India's biggest IPO year.",
-   "openLine": "But the rulebook is still blank.",
-   "pays": "slide 5's 'why now?' → a record ₹1.95 lakh crore year, and a pilot idea from August 2025",
-   "art": "a tall stack of share certificates (the record year) and a timeline: Aug 2025 pilot idea → 28 Nov exchange → rulebook blank",
-   "chartArea": 0.5,
-   "artFact": "the record year as a towering certificate stack; the timeline ends on an empty dashed dot: the rulebook isn't written",
+   "source": "photo:SEBI chairman, duotone, beside his quote",
+   "photo": "studio/carousels/evening-2026-11-29-2/assets/tuhin-kanta-pandey.jpg",
+   "heading": "SEBI’s answer: a proper exchange.",
+   "openLine": "What would change for you?",
+   "pays": "slide 5's 'why would SEBI want an exchange for this?' → to bring these trades onto a regulated exchange",
+   "art": "the chairman's photo framed on the case-file sheet beside his words, Exhibit E",
+   "chartArea": 0,
+   "artFact": "who said it and what: SEBI's chairman, his own words, and the next step (a consultation paper, no date)",
    "labels": [
-    "Exhibit E: a record",
-    "Aug 2025",
-    "28 Nov",
-    "Rulebook?"
+    "“A separate",
+    "exchange, a",
+    "trading exchange,",
+    "for pre-IPO",
+    "shares.”",
+    "Tuhin Kanta Pandey, SEBI chairman",
+    "Next: a consultation paper,",
+    "a draft the public can comment on.",
+    "No date yet.",
+    "Exhibit E"
    ],
    "copy": [
-    "2025 was India's biggest IPO year.",
-    "₹1.95",
-    "lakh crore raised by IPOs, an all-time high.",
-    "SEBI first floated a pilot venue in August 2025.",
-    "Exhibit E: a record",
-    "Aug 2025",
-    "28 Nov",
-    "Rulebook?",
-    "But the rulebook is still blank."
+    "SEBI’s answer: a proper exchange.",
+    "On 28 November, SEBI’s chairman said it is working on a separate exchange for companies about to list.",
+    "“A separate",
+    "exchange, a",
+    "trading exchange,",
+    "for pre-IPO",
+    "shares.”",
+    "Tuhin Kanta Pandey, SEBI chairman",
+    "Next: a consultation paper,",
+    "a draft the public can comment on.",
+    "No date yet.",
+    "Exhibit E",
+    "What would change for you?"
    ],
-   "cite": "notes.md F9 (₹1.95 lakh crore in 2025, Business Today + Deccan Chronicle), F6 (Aug 2025 pilot, Free Press Journal + DT Next), F11"
+   "cite": "notes.md F1 (Pandey, 28 Nov: Investing.com + Marketcalls), F2 (only companies preparing an IPO), F11 (no timeline)"
   },
   {
    "type": "clip",
@@ -341,31 +380,39 @@
     "swipe": "#FF8A4C"
    },
    "kind": "versus",
-   "look": "now-later-cards",
+   "look": "today-planned-cards",
    "slot": "explainer",
    "component": "CLOSING",
-   "source": "data:now vs later cards",
-   "heading": "Grey market now. Exchange later?",
-   "cta": "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.",
-   "art": "two cards, the dark alley's 'now' and the lit floor's 'later', Exhibit F",
+   "source": "data:today vs planned cards",
+   "heading": "Grey market today vs an exchange.",
+   "cta": "Would you buy shares before listing on such an exchange? Yes or no, in the comments.",
+   "art": "two cards on the back-alley wall: today (dark, the cover's taped tag) and planned (lit, a door with a blank sign)",
    "chartArea": 0.5,
-   "artFact": "what each side runs on: now trust in a dealer, the cover's taped tag hanging in the dark card; later a lit exchange door whose sign is still blank: the operator isn't named",
+   "artFact": "what each side is: today private deals with no settlement guarantee and no exchange to complain to; planned an exchange only for firms about to list, more disclosure, operator and date not known",
    "labels": [
-    "Now",
-    "Trust in a dealer",
-    "Later",
-    "Operator: still open"
+    "Today",
+    "Private deals",
+    "No settlement guarantee",
+    "No exchange to complain to",
+    "Planned",
+    "Only firms about to list",
+    "More disclosure",
+    "Operator, date: not known"
    ],
    "copy": [
-    "Grey market now. Exchange later?",
-    "SEBI said in June: only recognised exchanges may trade to-be-listed shares.",
-    "Now",
-    "Trust in a dealer",
-    "Later",
-    "Operator: still open",
-    "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick."
+    "Grey market today vs an exchange.",
+    "Today: private deals. SEBI’s planned exchange would add rules and disclosure.",
+    "Today",
+    "Private deals",
+    "No settlement guarantee",
+    "No exchange to complain to",
+    "Planned",
+    "Only firms about to list",
+    "More disclosure",
+    "Operator, date: not known",
+    "Would you buy shares before listing on such an exchange? Yes or no, in the comments."
    ],
-   "cite": "notes.md F4 (now: no guarantee, no redressal, no price discovery), F2 (safeguards, disclosure), F5 (June: only recognised exchanges), F11 (operator, timeline unknown)"
+   "cite": "notes.md F4 (today: no settlement guarantee, no exchange redressal), F2 (only companies preparing an IPO; more disclosure), F11 (operator and timeline not known)"
   },
   {
    "type": "end",
@@ -400,27 +447,28 @@
    }
   }
  ],
- "caption": "Before its IPO, National Stock Exchange of India's shares were quoted off any exchange near ₹2,000. The IPO price was ₹1,785. The first trade on listing day: ₹1,800.\n\nOn 23 November SEBI asked brokers and advisers to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". Five days later its chairman said SEBI is looking at \"a trading exchange, for pre-IPO shares\", only for companies preparing an IPO. A consultation paper comes first; no timeline yet.\n\nWhy it matters: a grey market deal has no settlement guarantee and no one to complain to. For example, 8 shares at ₹2,000 cost ₹16,000; the same 8 in the IPO cost ₹14,280.\n\nNational Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
+ "caption": "Before an IPO lists, who sets its price? Often private deals in the grey market.\n\nIn September 2026, National Stock Exchange of India was about to list. Its shares were priced privately near ₹2,000; the IPO price was ₹1,785.\n\nOn 23 November SEBI asked brokers to stop publishing grey market premiums: such deals carry \"no settlement guarantee or investor protection\".\n\nHow close was the premium? Bharat Coking Coal: about 57% said, +96% on listing day. SBI Funds Management: about 17% said, +7%. National Stock Exchange of India: 2–5% said, +1%. Jio Platforms: about 22% said, +21%. Lenskart Solutions: about 2% said, −2%.\n\nOn 28 November SEBI's chairman said it is working on a separate exchange for companies about to list. A consultation paper comes first; no date yet.\n\nWould you buy shares before listing on such an exchange? Yes or no, in the comments. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
  "lens": "regulation",
  "postDate": "2026-11-30",
+ "version": "v2 — the editor's verdict 2026-11-29 (cold reader, plain cover, the IPO list)",
  "shape": "case-file",
- "shapeWhy": "the exchange that runs India's market had its own shares priced off any exchange: that looks wrong, so the post solves it clue by clue (Exhibits A–F)",
+ "shapeWhy": "who sets an IPO's price before it lists looks like a mystery: the post follows the clues (a private price, SEBI's advisory, how a deal works, the premium's record, SEBI's plan)",
  "insight": {
-  "line": "Pre-IPO shares already trade, in a grey market with no guarantee; SEBI is choosing to bring that trade inside an exchange, not only silence its number.",
+  "line": "Shares about to list already trade, privately and off any exchange, with no guarantee; SEBI wants that trade on a regulated exchange.",
   "slide": 2
  },
  "dinnerNumber": {
-  "text": "₹2,000",
-  "slide": 2,
-  "cite": "F7, F8"
+  "text": "+96%",
+  "slide": 5,
+  "cite": "F12"
  },
  "rupeeMaths": {
-  "text": "For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.",
+  "text": "For example, 26 SBI Funds Management shares: ₹14,924.",
   "slide": 4
  },
  "screenshot": {
-  "slide": 2,
-  "why": "the claim, the ₹2,000 vs ₹1,785 ruler and our wordmark stand alone when forwarded"
+  "slide": 5,
+  "why": "five named IPOs, the grey market premium vs the listing day, misses circled: it stands alone when forwarded"
  },
  "ctaKind": "comment-pick",
  "music": {
@@ -436,8 +484,11 @@
  "practical": {
   "companies": [
    "National Stock Exchange of India",
-   "BSE"
+   "SBI Funds Management",
+   "Bharat Coking Coal",
+   "Jio Platforms",
+   "Lenskart Solutions"
   ],
-  "note": "a regulation story: the reader's money is the practical side (rupee maths); SEBI hasn't named an operator, so no P&L effect is claimed"
+  "note": "a regulation story: the reader's money (the SBI Funds Management rupee maths) is the practical side (editor 2026-11-29)"
  }
 }
