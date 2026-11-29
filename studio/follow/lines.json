@@ -1,5 +1,5 @@
 {
- "_about": "Follow-slide lines (editor 2026-11-25: 'implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives on why to follow us, for latest capital market updates, latest foresights, for anything big happening'). One line per post on the solo follow slide; a line rests 8 posts (engine/follow.py). Plain Indian English, sentence case, no caps, no return promises or tips (SEBI). The editor adds lines here.",
+ "_about": "Follow-slide lines (editor 2026-11-25: 'implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives on why to follow us, for latest capital market updates, latest foresights, for anything big happening'). One line per post on the solo follow slide; a line rests 8 posts (engine/follow.py). Plain Indian English, sentence case, no caps, no return promises or tips (SEBI). The editor adds lines here. A line must fit THIS story (it shares a theme tag with it — editor 2026-11-29: 'Always mention a text which has a relevance to story'); when none fits, use `stay-ahead' (the editor's general line, never rests). Gate: 'Follow slide'.",
  "rest": 8,
  "lines": [
   {
@@ -232,6 +232,16 @@
    "fits": [
     "any"
    ]
+  },
+  {
+   "id": "stay-ahead",
+   "theme": "general",
+   "head": "For stock market news like this,",
+   "sub": "follow Rupee Mechanics to stay ahead.",
+   "fits": [
+    "any"
+   ],
+   "why": "editor 2026-11-29: the general line when no line fits the story; never rests"
   }
  ]
 }

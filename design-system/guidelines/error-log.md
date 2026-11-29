@@ -927,3 +927,8 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: palette-seeds.json had `seeds: []` — Coolors timed out on all 5 pages from the GitHub runner, colormind 403; the colorist built from COLOR.md alone and nothing told the editor.
 - Cause: seeds were fetched live per post, on GitHub runners Coolors doesn't answer, and an empty fetch was allowed ("seeds never block a post").
 - Rule: the RM kick (cloud session, reaches Coolors) saves the top 20 trending every day into `studio/palettes/library.json`; posts rank the library, not the live page. Check: `palette_seeds.check_rows` (colour gate) fails a library-backed post whose color.json `seeds.used` names no library palette.
+
+## E-073 · 2026-11-29 · Follow slide pitched IPOs on a story that isn't one · midday-2026-11-29(-v2)
+- Symptom: the Tata Sons post (a holding company that MAY list) ended "New IPO? Know the price before you apply." — the editor: "Ipo has what relevance to the tata story."
+- Cause: engine/follow.py tagged "listing" as `ipo`; a line only had to score, never to fit; slide 3's "day's biggest market story" line was generic too.
+- Rule: a follow line (slide 3 and the solo last slide) shares a theme tag with THIS story ("any" alone is not enough); none fits → the editor's general line `stay-ahead` ("For stock market news like this, follow Rupee Mechanics to stay ahead."), which never rests. Check: engine/carousel.py gates "Follow slide" / "Follow on slide 3" via follow.fits_story; "listing" no longer means IPO.

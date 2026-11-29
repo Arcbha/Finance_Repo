@@ -43,9 +43,9 @@ slides = [
          cite="notes.md rows 8 (12.1%, seven listed Tata companies), 9 (₹449.13 Cr cost, ₹30,705 Cr book, Mar 2025); Derived: 30,705 / 449.13 ≈ 68"),
     clip(3, look="boardroom-baize-vote", slot="signature-follow", component="BODY 1", source="poster-artist: studio/posters/midday-2026-11-29-v2-s3",
          art="the Tata Sons boardroom on 30 Nov: the three men from the cover around the green baize table, drawn in code",
-         textOn="open-space", follow="updates-why", followStyle="ink", followCarrier="an orchid-pink line at the foot of the boardroom, its tail in verdigris",
+         textOn="open-space", follow="macro-in-rupees", followStyle="ink", followCarrier="an orchid-pink line at the foot of the boardroom, its tail in verdigris",
          copy=["What happened", "The board meets.", "Mon 30 Nov: the board weighs listing, which would put its shares on the stock exchange.",
-               "Tata Trusts, against Chandrasekaran's reappointment, asked the High Court to stop it. It refused on 27 Nov.", "Follow Rupee Mechanics", "for the day's biggest market story, in plain English."],
+               "Tata Trusts, against Chandrasekaran's reappointment, asked the High Court to stop it. It refused on 27 Nov.", "Follow Rupee Mechanics", "for policy moves, explained in rupees."],
          coverEcho={"element": "the three caricatures (Chandrasekaran, Noel Tata, Venu Srinivasan)", "cover": "outside Bombay House under the blank price tag",
                     "s3": "inside, around the baize table for Monday's meeting", "context": "the board that decides whether the price gets written"},
          cite="notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused the trusts interim relief, 27 Nov), 4 (their case: Chandrasekaran's reappointment), 19-20 (the three men, their roles)"),
@@ -70,9 +70,9 @@ slides = [
          copy=["Two dates to watch.", "Mon 30 Nov: The board meets.", "Jan 2027: The court hears the Trusts’ case.",
                "Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.", "Save this. Which Tata stock do you own?"],
          cite="notes.md rows 1 (board 30 Nov), 2 (court: outcome subject to final orders), 3 (January 2027), 19-20 (the two chairmen)"),
-    clip(8, look="blank-tag-bombay-house-lines", slot="follow", component="CTA", type="end", art="the cover's blank '₹ ?' price tag hanging off a line drawing of Bombay House's facade", follow="ipo-know-price",
-         line="New IPO? Know the price before you apply.", cta="Follow Rupee Mechanics for every big listing, explained.",
-         source="claude:drawn tag + facade lines", copy=["New IPO? Know the price before you apply.", "Follow Rupee Mechanics for every big listing, explained."]),
+    clip(8, look="blank-tag-bombay-house-lines", slot="follow", component="CTA", type="end", art="the cover's blank '₹ ?' price tag hanging off a line drawing of Bombay House's facade", follow="foresight-editor",
+         line="Read it before the market does.", cta="Follow Rupee Mechanics for such foresights in advance.",
+         source="claude:drawn tag + facade lines", copy=["Read it before the market does.", "Follow Rupee Mechanics for such foresights in advance."]),
 ]
 slides[7].pop("src")
 slides[7]["clip"] = {"src": f"studio/carousels/{SLUG}/build/slide-8.png", "frame": 0, "y": 0.5}
@@ -84,7 +84,7 @@ caption = ("Tata Sons may get a market price for the first time. Its board meets
            "RBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. "
            "The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\n"
            "Your share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\n"
-           "Which Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics for every big listing, explained.\n\n"
+           "Which Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics to read it before the market does.\n\n"
            "Photos: Bombay House and N. Chandrasekaran, Wikimedia Commons; Noel Tata, Tata Trusts.\n\n"
            "Not investment advice.")
 data = {"story": "midday-2026-11-29", "title": "Tata Sons may get a price tag", "theme": "paper", "facts": NOTES,
