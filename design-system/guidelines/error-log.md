@@ -892,4 +892,8 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Rules: SCRIPT-RULEBOOK §12 (explain like to a small child; full listed names; ticker small on the cover); storyteller step 4b;
   desk-editor final checks a one-time item's WHAT against two sources. engine/poster.py measures the largest text-bearing
   descendant's size; carousel.py "Follow visible" also reads the bottom half and the bottom third at 2×.
+- Checks (engine/carousel.py, posts from 2026-11-29): "Full company names", "Cover ticker", "Two real sources" (weak second
+  sources like "via search" fail — the land-sale fact would have been caught), "Jargon explained" (studio/glossary.json),
+  "Art on every slide". engine/jobs.py `done` refuses a carousel without audit PASS + desk-editor final PASS. Verified: v1 of
+  evening-2026-11-29 fails all five; v2 passes.
 

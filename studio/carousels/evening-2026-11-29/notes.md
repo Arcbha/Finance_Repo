@@ -23,10 +23,10 @@ Editor brief: none (requested menu, top pick c1). Never name or show the outlet 
 | F7 | India raised the gold import duty from 6% to 15% in May 2026. | Mint | consistent with F6's duty gain (Kalyan results coverage) |
 | F8 | Gold fell on higher bond yields, a stronger dollar and rate-hike expectations. | Mint | ET/Bloomberg ("expectations of a more hawkish US Federal Reserve") |
 | F9 | Large jewellers borrow part of their gold from banks as gold metal loans; the loans are denominated in gold, so a falling gold price shrinks what they owe (rupees). | Mint (mechanism) | Kalyan Q2 coverage: gross debt is all gold metal loans, ₹1,199 crore at 30 Sep (multibagg.ai, compoundingai.in) |
-| F10 | Making charges are roughly 7%–25% of gold value at leading chains; a lower gold price means a smaller rupee making charge on the same design. | Mint | HSBC market checks via Mint: 5%–20% in Chennai (same family; second outlet not found, so show the range as "about 7–25%" only as a mechanism, no per-chain claim) |
+| F10 | Making charges run up to about 25% of the gold's value (Mint: about 7–25% at leading chains; others quote 3–25% or 8–25%): a lower gold price means a smaller rupee making charge on the same design. On screen only 'up to 25%' (the end every source agrees on). | Mint | ClearTax https://cleartax.in/s/gold-making-charges ; BankBazaar https://www.bankbazaar.com/gold-rate/making-and-wastage-charges-gold-jewellery.html |
 | F11 | Kalyan said the first 40 days of Q3 showed strong volume growth; Titan said buyers returned to stores from 31 Oct as gold eased. | Mint | Q2 earnings call summaries (compoundingai.in, 11 Nov: Q3 demand ahead of estimates, 25% FY27 revenue growth target) |
 | F12 | A new low-price brand, ATM (Akshaya Thanga Maligai), opened its first Chennai store in August 2026; two more stores each in the Dec and Mar quarters. | Mint | thecore.in https://www.thecore.in/business/kalyan-jewellers-akshaya-thanga-maligai-atm-tamil-nadu-brand-strategy-869337 ; Business Today (Aug 2026) |
-| F13 | The Sep-quarter results came before November's gold slide; December-quarter results (due Jan–Feb) show the effect on inventory and margins. | Mint | logic of the reporting calendar (Q2 = Jul–Sep) |
+| F13 | The Sep-quarter results came before November's gold slide; December-quarter results come out in Jan–Feb (last year's: 6 Feb 2026) and show the effect on inventory and margins. | Mint | Business Today, Kalyan Jewellers Q3 FY26 results on 6 Feb 2026 https://www.businesstoday.in/markets/stocks/story/kalyan-jewellers-q3-results-net-profit-surges-90-to-rs-416-crore-revenue-jumps-42-515015-2026-02-06 |
 
 ## Prices table (NSE unreachable from the cloud runner: nseindia.com returned no JSON; Yahoo + Mint agree within 0.1 pp)
 | Symbol | 27 May | 27 Oct | 31 Dec 25 | 27 Nov close | 6m | 1m | YTD |
@@ -47,7 +47,7 @@ HOOK: Gold fell 30%. Kalyan Jewellers rose 86%.
 LOCK-IN (proof): Kalyan Jewellers rose 86% in six months while gold sits about 30% below its January peak.
 BODY 1 — insight: buyers came back as gold eased; profit jumped for three simple reasons: returning buyers, gold loans repaid in grams (fewer rupees when gold is cheap), and a one-time ₹73 crore land sale. (slides 3-4)
 REHOOK 1: Making charges are the risk.
-BODY 2 — insight: making charges are about 7 to 25% of gold value, so they shrink in rupees as gold falls, and the September quarter came before November's slide. (slide 5)
+BODY 2 — insight: making charges can be up to 25% of gold's value, so they shrink in rupees as gold falls, and the September quarter came before November's slide. (slide 5)
 REHOOK 2: Same gold, different results.
 BODY 3 — insight: in 2026 Kalyan rose 36%, Titan 15% and Senco Gold fell 6%: the same gold, different results. (slide 6)
 CLOSING: The December quarter shows how long it lasts.

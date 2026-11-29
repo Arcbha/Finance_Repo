@@ -30,7 +30,7 @@ Never the engine code, other reels, the journal or golden/.
    `{"currency": "INR", "series": {"TICKER": {"display": "…", "points": [{"date","close"}, …]}}, "checks": [{"symbol","date","nse","yahoo"}, …], "figures": {}}`
    — agree within 0.1 % or it doesn't ship. Never estimate; if a source is down, say which.
 3. **Other figures, dates, laws, quotes** → `figures` with two independent sources each, or listed with both sources
-   in notes.md. Quotes in the source's own words, attributed by name.
+   in notes.md. Quotes in the source's own words, attributed by name. Both source cells name an outlet or URL; "via search", "consistent with", "logic of" are not sources (gate "Two real sources", E-066). A one-time / exceptional item: both sources must say WHAT it was (a land sale, a tax refund…).
 4. **The story, by the skill:** brief (STAKE, QUESTION, ANGLE, AUDIENCE, LENS, LAST LINE, CTA) → last line first →
    3 hook options (keep one, say why) → beats one per line linked by BUT / THEREFORE (zero "and then") → jagged
    rhythm → voice-note tone → `## AV script` table → `## Narration` block (beats, breaks, one *emphasis* per clause,
