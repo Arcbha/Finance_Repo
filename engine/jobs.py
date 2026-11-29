@@ -132,6 +132,10 @@ def save(j, msg):
 
 def checkpoint(msg):
     """commit everything and push the current branch (4 tries, backoff) — the container is temporary"""
+    um = git("diff", "--name-only", "--diff-filter=U").stdout.strip()
+    if um or (ROOT / ".git" / "MERGE_HEAD").exists() and um:
+        print("✗ checkpoint skipped: a merge is unresolved (" + ", ".join(um.split()[:4]) + ") — resolve it first; never commit conflict markers")
+        return False
     git("add", "-A")
     if git("diff", "--cached", "--quiet").returncode:
         git("commit", "-q", "-m", msg)
