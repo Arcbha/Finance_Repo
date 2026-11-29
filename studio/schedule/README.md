@@ -192,6 +192,21 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
   deep dives build that story instead of the menu pick, pre/post include it as a must-include story; cover art chosen for that run
   (slot premarket|postmarket|midday|evening) is in `art auto` picks.
 
+## Palette library (RM Inbox → Artwork → Palettes, editor 2026-11-29)
+
+> "install a section of colour palette which has been downloaded by agent … a button that I can ss a palette and upload for it to be
+> considered in the palette choices … mention the source of it where it was saved from"
+- **Read:** `studio/palettes/library.json` (raw; it outgrows the contents API's 1 MB) → `palettes[]` = `{id, name, hex[], tags, url,
+  first_seen, last_seen, days_trending, best_rank, likes, used_by[{slug, date}], source{name, page, url, via[, file]}[, editor, upload,
+  note]}`. `source.via` = `daily top 20` · `palette search for <slug>` · `palette search for a post` (older) · `editor upload`.
+- **Upload:** one commit, straight in (no queue, no Action): `studio/palettes/uploads/<id>/shot.jpg` + `palette.json` =
+  `{"id", "name", "note", "hex": ["#RRGGBB", …], "file": "shot.jpg", "added": ISO, "by": "rm-inbox"}`; id = `YYYYMMDD-HHMMSS-<name
+  slug>` (IST). The page reads the colours off the shot (the editor can drop/add swatches); `hex` may be empty — the engine then reads
+  them itself. Every `engine/palette_seeds.py` run (`lib_load`, e.g. the RM kick's `daily`) joins new uploads to the library
+  (`editor: true`, `upload: <id>`, tag `editor`), ranked above trending palettes for every post. Until then the page shows the upload
+  as "waiting". From the chat: `python3 engine/palette_seeds.py upload <image> [--name] [--note] [--hex]`.
+- **Delete:** the page deletes an upload folder only when its library entry has no `used_by`; the engine then drops the entry.
+
 ## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
 
 The page writes straight to `studio/popculture/<id>/` in one commit (no queue, no Action), like bookmarks:
