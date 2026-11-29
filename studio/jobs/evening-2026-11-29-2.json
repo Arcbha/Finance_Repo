@@ -10,17 +10,21 @@
   {
    "stage": "story",
    "at": "2026-11-29T04:21:50Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-29T04:22:24Z"
   }
  ],
  "command": "/deepdive evening 2026-11-29 — shape pilot 1 (case-file)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "story",
- "next": "colour → cover poster + loop → slides",
- "updated": "2026-11-29T04:21:51Z",
+ "stage": "colour",
+ "next": "cover poster + loop + s3 (poster-artist running) → slides 2,4–8 → spacer → render → desk final",
+ "updated": "2026-11-29T04:22:25Z",
  "branch": "ccr-bad316cd-cn4adn",
  "where": "chat",
- "agent": "storyteller",
+ "agent": "poster-artist",
  "progress": "",
  "session_url": "https://claude.ai/code/session_016sHFEGa1uvAwRuWDPfvKBM"
 }
