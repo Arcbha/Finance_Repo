@@ -7,11 +7,15 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#12291F}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#12291F}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-#h{position:absolute;left:72px;top:140px;font-family:'Familjen Grotesk',Arial,sans-serif;font-weight:700;font-size:80px;line-height:1.04;color:#EEF2EC;letter-spacing:-0.01em}
+#h{position:absolute;left:72px;top:128px;font-family:'Familjen Grotesk',Arial,sans-serif;font-weight:700;font-size:96px;line-height:1.02;color:#EEF2EC;letter-spacing:-0.015em}
 #h span{display:block;white-space:nowrap}
-#open{position:absolute;left:72px;top:1066px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:40px;line-height:1.2;color:#EEF2EC}
+#open{position:absolute;left:72px;top:1060px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.18;color:#EEF2EC}
 #open span{display:block;white-space:nowrap}
-#follow{position:absolute;left:72px;top:1196px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#8FA6FF;letter-spacing:0.01em}
+#follow{position:absolute;left:72px;top:1208px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#8FA6FF;letter-spacing:0.01em}
+.lab{position:absolute;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
+.ptag{padding:9px 16px 10px;border:1.5px solid #6E5C2C;border-radius:6px;background:rgba(10,26,20,0.62);color:#EEF2EC}
+#bank{color:#3A3018}
+#mayL{color:#EEF2EC}
 </style></head>
 <body><div class="stage">
 <img class="layer" src="build/ground.png" alt="">
@@ -30,7 +34,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#12291F}
     <stop offset="0" stop-color="#6E5C2C"/><stop offset="0.4" stop-color="#CDBE8E"/><stop offset="1" stop-color="#6E5C2C"/>
   </linearGradient>
   <linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#0A1A14"/><stop offset="1" stop-color="#0A1A14"/>
+    <stop offset="0" stop-color="#183526"/><stop offset="0.4" stop-color="#0A1A14"/><stop offset="1" stop-color="#050505"/>
   </linearGradient>
   <linearGradient id="noteEdge" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#A9BBB0"/><stop offset="0.25" stop-color="#EEF2EC"/><stop offset="1" stop-color="#EEF2EC"/>
@@ -77,8 +81,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#12291F}
   <circle cx="365" cy="606" r="9" fill="#B59D5C"/><circle cx="725" cy="606" r="9" fill="#B59D5C"/>
   <circle cx="545" cy="604" r="15" fill="url(#brass)"/><circle cx="545" cy="604" r="5" fill="#6E5C2C"/>
   <!-- the bank's plate on the pillar -->
-  <rect x="497" y="700" width="96" height="38" rx="4" fill="#B59D5C" stroke="#6E5C2C" stroke-width="2"/>
-  <text x="545" y="727" text-anchor="middle" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="22" fill="#3A3018" data-t="object">Bank</text>
+  <rect id="bankPlate" x="488" y="698" width="114" height="42" rx="4" fill="#B59D5C" stroke="#6E5C2C" stroke-width="2"/>
   <!-- pans (back rims) -->
   <ellipse cx="365" cy="878" rx="92" ry="14" fill="#6E5C2C"/>
   <ellipse cx="725" cy="878" rx="92" ry="14" fill="#6E5C2C"/>
@@ -142,14 +145,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#12291F}
 </g>
 <!-- the May pile, dashed: one bundle more than now -->
 <path id="ghostR" d="" fill="none" stroke="#EEF2EC" stroke-width="2" stroke-dasharray="7 6" opacity="0.85"/>
-<text id="may" x="640" y="760" text-anchor="end" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="20" fill="#EEF2EC" data-t="object">in May</text>
+<circle id="may" cx="0" cy="0" r="0.1" fill="none"/>
 <!-- the scale's tags -->
-<g font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="20" data-t="object">
-  <rect x="236" y="930" width="258" height="36" rx="5" fill="rgba(10,26,20,0.62)" stroke="#6E5C2C" stroke-width="1.4"/>
-  <text x="365" y="954" text-anchor="middle" fill="#EEF2EC">Gold owed: same grams</text>
-  <rect x="596" y="930" width="258" height="36" rx="5" fill="rgba(10,26,20,0.62)" stroke="#6E5C2C" stroke-width="1.4"/>
-  <text x="725" y="954" text-anchor="middle" fill="#EEF2EC">Rupees to repay: fewer</text>
-</g>
+<circle id="anchorL" cx="365" cy="928" r="0.1" fill="none"/><circle id="anchorR" cx="725" cy="928" r="0.1" fill="none"/>
 </g>
 
 <!-- the counter in front -->
@@ -162,7 +160,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#12291F}
 </svg>
 <img class="layer" src="build/grain.png" alt="">
 
-<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span>Kalyan Jewellers</span><span>borrows gold,</span><span>not rupees.</span></div>
+<div id="h" data-t="headline" data-cite="notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)"><span>Kalyan Jewellers</span><span>borrows gold and</span><span>repays in gold.</span></div>
+<div class="lab ptag" id="tagL" data-t="object">Gold owed: same grams</div>
+<div class="lab ptag" id="tagR" data-t="object">Repay: fewer rupees</div>
+<div class="lab" id="bank" data-t="object">Bank</div>
+<div class="lab" id="mayL" data-t="object">in May</div>
 <div id="open" data-t="copy"><span>Cheaper debt is one part.</span><span>What about sales?</span></div>
 <div id="follow" data-t="copy">Follow Rupee Mechanics</div>
 </div>
@@ -214,11 +216,18 @@ const bundle = (g, x0, y0, w, t, top) => {
   document.getElementById('ghostR').setAttribute('d',
     `M${x0},${yn} L${x0},${yt} L${x1},${yt} L${x1},${yn} M${x0},${yt} L${x0 + DX},${yt + DY} L${x1 + DX},${yt + DY} L${x1},${yt} M${x1 + DX},${yt + DY} L${x1 + DX},${yn + DY}`);
   const m = document.getElementById('may');
-  m.setAttribute('x', (x0 - 10).toFixed(1)); m.setAttribute('y', (yt + 14).toFixed(1));
+  m.setAttribute('cx', (x0 - 12).toFixed(1)); m.setAttribute('cy', (yt + (yn - yt) / 2).toFixed(1));
 })();
 
 window.posterReady = async () => {
   await PK.fonts();
+  const box = id => document.getElementById(id).getBoundingClientRect();
+  const put = (id, x, y, ax, ay) => { const e = document.getElementById(id), r = e.getBoundingClientRect();
+    e.style.left = (x - ax * r.width).toFixed(1) + 'px'; e.style.top = (y - ay * r.height).toFixed(1) + 'px'; };
+  let a = box('anchorL'); put('tagL', a.x, a.y, 0.5, 0);
+  a = box('anchorR'); put('tagR', a.x, a.y, 0.5, 0);
+  a = box('bankPlate'); put('bank', a.x + a.width / 2, a.y + a.height / 2 + 1, 0.5, 0.5);
+  a = box('may'); put('mayL', a.x, a.y, 1, 0.5);
   const f = document.getElementById('follow').getBoundingClientRect(), y = (f.top + f.bottom) / 2 + 1;
   const L = document.getElementById('inlayL'), D = document.getElementById('inlayD');
   L.setAttribute('x1', (f.right + 34).toFixed(1)); L.setAttribute('y1', y.toFixed(1)); L.setAttribute('y2', y.toFixed(1));

@@ -1,12 +1,12 @@
-FAIL — 7 gate(s)
-carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 06:55 UTC
+PASS
+carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 07:04 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 9 words · want ≤ 9
 ✓ Cover plain words · no short forms, nothing vague · want the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b)
-✗ Words per slide · 4: labels 31>30 · words/limit per slide 1:11/38 2:31/50 3:17/50 4:31/50 5:29/38 6:27/50 7:31/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:11/38 2:31/50 3:19/50 4:31/50 5:29/38 6:27/50 7:31/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -15,20 +15,20 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 06:55 UTC
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (LiveMint, Livemint, Mint, Pranati Deva, livemint, livemint.com absent) · want never named or shown (T36)
-✗ Script rulebook · rulebook: the `HOOK` sentence isn't in the narration word for word: “Gold fell 30%. Kalyan Jewellers rose 86%.”; rulebook: the `REHOOK 1` sentence isn't in the narration word for word: “Making charges are the risk.” · want studio/SCRIPT-RULEBOOK.md structure
+✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
-✗ Say what happened · slide 3: 'Kalyan Jewellers borrows gold, not rupees.' · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
+✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · two-lakh-bundles-cover → two-bundles-tray → borrowed-gold-scale → results-sheet-stamp → fee-coin-shrinks → peers-from-one-baseline → chairman-in-showroom → brass-ring-close · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · fee-coin-shrinks (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Familjen Grotesk is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
-✗ Type ladder · slide 1: 24px 'NSE: KALYANKJIL'; slide 3: 80px 'Kalyan Jewellers borrows', 40px 'Cheaper debt is one part' · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✗ Depth (not flat) · slide 1 flat 64% · cinema 2.97 · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
+✓ Depth (not flat) · cinema/flat 1: 4.0/43% · 2: 3.6/31% · 3: 3.4/39% · 4: 3.5/47% · 5: 3.7/35% · 6: 3.6/37% · 7: 3.2/47% · 8: 3.8/35% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · Kalyan Jewellers, Senco Gold in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
-✓ Cover ticker · NSE: KALYANKJIL at 24px · want a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. 'NSE: KALYANKJIL' (editor 2026-11-29, COVER-PLAYBOOK §1)
+✓ Cover ticker · NSE: KALYANKJIL at 28px · want a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. 'NSE: KALYANKJIL' (editor 2026-11-29, COVER-PLAYBOOK §1)
 ✓ Two real sources · 11 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
-✗ Jargon explained · slide 4: 'one-time gain' unexplained ('One-time gain') · want a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)
+✓ Jargon explained · every trade word explained where it first appears · want a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Art on every slide · every slide names its drawn world · want every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29)
 ✓ Shape · your-money — gold is a wallet story: one reader's ₹1 lakh, in gold or in the jeweller on the same day, explains the split better than any chart · want one story shape per deep dive from studio/SHAPES.md; a shape rests 3 deep dives
 ✓ Slide kinds · 2:versus · 3:character · 4:document · 5:data-art · 6:chart · want every body slide is a different kind of slide from its neighbours (number, chart, sentence, quote, photo, data-art, character, quiz/answer …), ≥ 4 kinds a post — never a deck of heading + number + paragraph (SHAPES §3)
@@ -46,8 +46,8 @@ carousel evening-2026-11-29 · 8 slides · theme noir · 2026-11-29 06:55 UTC
 ✓ Cover test · 5/5 · flat editorial illustration drawn in code on bottle-green velvet: matte tarnished gold against off-white notes, one sapphire glint, grotesk claim · focal: a jeweller holding two stacks at the same height: a short pile of dull gold biscuits and a tall tower of rupee note bundles with a blue gem on top · tension: shrank · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · mix · shows: a loupe-eyed jeweller behind a velvet counter holds out both palms at the same height: in one a short pile of dull, tarnished gold biscuits sitting inside a dashed ghost of its starting height; in the other a tower of rupee bundles nearly twice its ghost, a sapphire glinting in the top strap; counter plaques read under ₹80,000 · −20% and ₹1.86 lakh · +86% · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 11 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
-✗ Spacing · slide 2: tag→body gap 5 px < 24 — “Kalyan Jewellers shares” → “₹1.86 lakh, +86%”; slide 2: tag→body gap 5 px < 24 — “Gold” → “under ₹80,000, −20%”; slide 2: tag→tag gap 15 px < 16 — “For example only,” → “before tax and fees.”; slide 4: blocks overlap (-51 px) — “once” / “₹73 crore, came from sel”; slide 4: tag→body gap 14 px < 24 — ““strong volume growth”, ” → “But that quarter ended b”; slide 5: tag→tag gap 5 px < 16 — “For example: 10 grams, 1” → “Charges run up to 25% of” (+3 more) · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-✓ Whitespace · lines/text-height per slide 1:0l/28% 2:4l/30% 3:3l/28% 4:5l/42% 5:4l/30% 6:4l/30% 7:6l/37% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
+✓ Whitespace · lines/text-height per slide 1:1l/31% 2:4l/30% 3:3l/32% 4:5l/42% 5:4l/30% 6:4l/30% 7:6l/37% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)

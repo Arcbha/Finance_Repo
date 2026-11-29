@@ -36,3 +36,7 @@ A (chosen) the jeweller weighs the reader's two ₹1 lakh in open palms · B two
 ## Lessons (proposed for POSTERS.md)
 - A "same sum, two outcomes" story reads at once as two open palms at one height: the eye compares the piles before it reads the type.
 - A dashed ghost of the starting height makes "to scale" readable without a chart axis, and it carries across slides as a device (slide 3 reuses it).
+
+## Carousel audit fixes (coordinator)
+- Ticker tag 24 → 28 px (type ladder).
+- Depth: flat 66 % → 46 % (loop 43 %): velvet recipe gained fold_gain / diag / vignette and a four-stop tone map (fold valleys to the #050505 black point, crests to #183526), sheen alpha 64; counter front is now a #183526 → #0A1A14 → #050505 gradient with a double brass inlay line instead of the empty outlined box.

@@ -81,18 +81,19 @@
    "dark_top": 620,
    "pad": 60,
    "grain_alpha": 44,
-   "sheen_alpha": 60,
+   "sheen_alpha": 64,
    "pal": {
     "deep": "#0A1A14",
     "mid": "#12291F",
     "lift": "#183526",
     "black": "#050505",
     "sheen": "#A9BBB0",
-    "ground": "#0A1A14"
+    "ground": "#0A1A14",
+    "shade": "#050505"
    },
-   "fold_gain": 0.38,
-   "diag": 0.12,
-   "vignette": 0.9
+   "fold_gain": 0.42,
+   "diag": 0.1,
+   "vignette": 0.85
   }
  ],
  "html": "poster.html",

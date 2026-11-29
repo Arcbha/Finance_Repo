@@ -4,7 +4,7 @@ the claim sits (`dark_top`), velvet pile (fine anisotropic noise) and a separate
 plus an RGBA sheen layer (light along the fold crests only, `pad` px wider each side) that the cover loop can drift.
 Deterministic (seeded), numpy + PIL; every colour from p["pal"] (color.json tokens).
 params: out, grain_out, sheen_out, seed, spot[x,y,r], dark_top, pad, grain_alpha, sheen_alpha, fold_gain, diag, vignette,
-        pal{deep, mid, lift, black, sheen}"""
+        pal{deep, mid, lift, black, sheen, [shade]}"""
 import numpy as np
 from PIL import Image
 from poster_recipes._common import hex_rgb, smooth
@@ -57,10 +57,18 @@ def build(p, ctx):
     tone = base + folds + diag
     pile = _noise(rng, H, W, 6 * S, 1 * S) * 0.035 + _noise(rng, H, W, 1 * S, 1 * S) * 0.02
     tone = np.clip(tone + pile, 0, 1)[:, :, None]
-    lo = np.clip(tone / 0.5, 0, 1)
-    hi = np.clip((tone - 0.5) / 0.5, 0, 1)
-    img = pal["deep"] + (pal["mid"] - pal["deep"]) * lo
-    img = img + (pal["lift"] - img) * hi
+    if "shade" in pal:            # four stops: the fold valleys fall to the black point, the crests catch the lift
+        stops = [pal["shade"], pal["deep"], pal["mid"], pal["lift"]]
+        kk = np.clip(tone * 3, 0, 2.999)
+        i0 = np.floor(kk).astype(int)
+        fr = kk - i0
+        S0 = np.stack(stops)
+        img = S0[i0[..., 0]] + (S0[np.minimum(i0[..., 0] + 1, 3)] - S0[i0[..., 0]]) * fr
+    else:
+        lo = np.clip(tone / 0.5, 0, 1)
+        hi = np.clip((tone - 0.5) / 0.5, 0, 1)
+        img = pal["deep"] + (pal["mid"] - pal["deep"]) * lo
+        img = img + (pal["lift"] - img) * hi
     # corners to the true black point
     vx = (xs / Wc - 0.5) * 2; vy = (ys / Hc - 0.48) * 2
     vig = smooth((np.sqrt(vx ** 2 * 0.8 + vy ** 2 * 0.7) - 0.75) / 0.6)[:, :, None]

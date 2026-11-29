@@ -1,5 +1,5 @@
 {
- "title": "Kalyan Jewellers borrows gold, not rupees.",
+ "title": "Kalyan Jewellers borrows gold and repays in gold.",
  "story": "evening-2026-11-29",
  "mode": "learn",
  "for": "post",
@@ -7,7 +7,10 @@
  "slide": 3,
  "slot": "signature-follow",
  "look": "borrowed-gold-scale",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "scale": 2,
  "references": [
   "ig-DTuwsd6DuuV",
@@ -69,16 +72,34 @@
    "out": "ground.png",
    "grain_out": "grain.png",
    "seed": 2911303,
-   "spot": [620, 800, 620],
+   "spot": [
+    620,
+    800,
+    620
+   ],
    "dark_top": 520,
    "pad": 0,
    "grain_alpha": 40,
-   "pal": {"deep": "#12291F", "mid": "#183526", "lift": "#3F4A3A", "black": "#0A1A14", "sheen": "#A9BBB0", "ground": "#12291F"}
+   "pal": {
+    "deep": "#12291F",
+    "mid": "#183526",
+    "lift": "#3F4A3A",
+    "black": "#0A1A14",
+    "sheen": "#A9BBB0",
+    "ground": "#12291F",
+    "shade": "#050505"
+   },
+   "fold_gain": 0.45,
+   "diag": 0.08,
+   "vignette": 0.8
   }
  ],
  "html": "poster.html",
  "facts": [
-  {"text": "Kalyan Jewellers borrows part of its gold from banks as gold metal loans, owed in gold: when gold is cheaper, the same grams cost fewer rupees to repay", "cite": "notes.md F9: Mint (mechanism) + Kalyan Q2 coverage (gross debt is all gold metal loans: multibagg.ai, compoundingai.in)"}
+  {
+   "text": "Kalyan Jewellers borrows part of its gold from banks as gold metal loans, owed in gold: when gold is cheaper, the same grams cost fewer rupees to repay",
+   "cite": "notes.md F9: Mint (mechanism) + Kalyan Q2 coverage (gross debt is all gold metal loans: multibagg.ai, compoundingai.in)"
+  }
  ],
  "credits": [],
  "creditIn": "caption",

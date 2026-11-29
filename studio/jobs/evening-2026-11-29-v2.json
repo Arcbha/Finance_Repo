@@ -30,17 +30,22 @@
    "stage": "fixes",
    "at": "2026-11-29T06:58:01Z",
    "note": "gate fixes: slide 2/4/5/6/7 spacing, slide 4 jargon, follow slide figure-free, music, v2 structure map; poster-artist fixing cover depth + s3 type ladder/heading"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-11-29T07:04:57Z",
+   "note": "engine audit PASS; desk final + cold read next"
   }
  ],
  "command": "Kalyan Jewellers v2 under the shape rules (your-money), editor 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "fixes",
+ "stage": "desk",
  "next": "cover + s3 (poster-artist) → render/audit → desk + cold read",
- "updated": "2026-11-29T06:58:02Z",
+ "updated": "2026-11-29T07:04:58Z",
  "branch": "ccr-1f144d98-vc7wbc",
  "where": "chat",
- "agent": "poster-artist",
- "progress": "7/8",
+ "agent": "desk-editor",
+ "progress": "8/8",
  "session_url": "https://claude.ai/code/session_018j86vvAywRB96HQwyvF9cu"
 }
