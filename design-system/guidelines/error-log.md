@@ -927,3 +927,8 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: palette-seeds.json had `seeds: []` — Coolors timed out on all 5 pages from the GitHub runner, colormind 403; the colorist built from COLOR.md alone and nothing told the editor.
 - Cause: seeds were fetched live per post, on GitHub runners Coolors doesn't answer, and an empty fetch was allowed ("seeds never block a post").
 - Rule: the RM kick (cloud session, reaches Coolors) saves the top 20 trending every day into `studio/palettes/library.json`; posts rank the library, not the live page. Check: `palette_seeds.check_rows` (colour gate) fails a library-backed post whose color.json `seeds.used` names no library palette.
+
+## E-073 · 2026-11-29 · Bodoni Moda renders with broken letter spacing in Chromium · evening-2026-11-29-v4
+- Symptom: gaps inside words on the cover ("Kaly an", "borrow s"); editor: "font is screwed. Change the font style."
+- Cause: unknown; likely the variable/optical-size build of Bodoni Moda in Chromium.
+- Rule: zoom every display word on the render before it ships; a face that breaks is flagged in studio/type/roster.json with "broken" until fixed and not picked. Bodoni Moda flagged "letter gaps in Chromium (2026-11-29)".
