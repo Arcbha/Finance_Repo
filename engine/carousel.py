@@ -1625,7 +1625,8 @@ def audit(slug, d, spec, slides, theme, meas):
         for i in body_ix:
             ls = [t for t in (str(x).replace("*", "") for x in (slides[i - 1].get("copy") or []))]
             h = heading_of(spec, i)
-            n_ = sum(len(t.split()) for t in ls if t != h)
+            skip = {h, str(slides[i - 1].get("cta", "")).replace("*", "")} | {str(x).replace("*", "") for x in (slides[i - 1].get("labels") or [])}
+            n_ = sum(len(t.split()) for t in ls if t not in skip)     # art labels (`labels`) and the CTA button are not body copy
             if n_ > 25:
                 wb.append(f"slide {i}: {n_}")
         check("Body ≤ 25 words", not wb, ", ".join(wb) or "every body under 25 words",

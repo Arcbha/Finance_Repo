@@ -21,7 +21,7 @@
    "chosen": true,
    "lead": "backroom-smoke",
    "ground": "the kerb dealer's back room: graphite plaster and smoke, true black floor, one hot tag, the regulated room only as a cool seam of light at a half-built door",
-   "display": "Schibsted Grotesk 800 (a newsroom grotesque: an investigation headline)",
+   "display": "Zodiak 800 + italic (an editorial serif: an investigation headline)",
    "focal": "one orange paper price tag hanging from a nail, its number taped over with grey tape",
    "newMove": "gaffer-tape-over-the-figure",
    "why": "the tag is GMP (the unofficial pre-IPO price); the tape is SEBI's 23 Nov advisory to stop publishing it; the half-lettered Exchange door with light at its seam is the 28 Nov plan to bring that trade inside a regulated exchange. Puzzle and both facts in one room."
@@ -62,8 +62,8 @@
  "newMove": "gaffer-tape-over-the-figure",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "Schibsted Grotesk 800 / 800 italic",
-  "body": "Schibsted Grotesk 700 (object print on the tag and the door)"
+  "display": "Zodiak 800 / 800 italic (editorial serif: the investigation's headline face; coordinator rotation 2026-11-29)",
+  "body": "Zodiak 800 (object print on the tag and the door)"
  },
  "layers": [
   {
@@ -87,7 +87,8 @@
     "floor_near": "#222B36",
     "floor_far": "#12171D",
     "seam": "#05070A",
-    "smoke": "#3B444C"
+    "smoke": "#3B444C",
+    "ground": "#10151B"
    }
   }
  ],
@@ -110,10 +111,10 @@
   "focal": "one orange price tag on a nail, its number covered with grey tape",
   "oneThing": "SEBI asked the market to stop quoting the pre-IPO price, then said it plans an exchange for those shares",
   "gap": "If SEBI wants the grey price gone, why give pre-IPO shares a market of their own?",
-  "typePx": 124,
+  "typePx": 120,
   "contrast": 15.9,
   "score": 5,
-  "style": "case-file noir: a back room in graphite smoke, one evidence-orange tag, a cool seam of light at a half-built door, newsroom grotesque",
+  "style": "case-file noir: a back room in graphite smoke, one evidence-orange tag, a cool seam of light at a half-built door, editorial serif",
   "route": "own",
   "build": "code",
   "face": "none",

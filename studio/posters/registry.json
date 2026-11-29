@@ -1045,8 +1045,8 @@
   "newMove": "gaffer-tape-over-the-figure",
   "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
   "fonts": {
-   "display": "Schibsted Grotesk 800 / 800 italic",
-   "body": "Schibsted Grotesk 700 (object print on the tag and the door)"
+   "display": "Zodiak 800 / 800 italic (editorial serif: the investigation's headline face; coordinator rotation 2026-11-29)",
+   "body": "Zodiak 800 (object print on the tag and the door)"
   },
   "references": [
    "ig-DfbUZW6Cw1U",
@@ -1054,6 +1054,42 @@
    "studio/posters/evening-2026-11-29-s3/poster.jpg"
   ],
   "file": "studio/posters/evening-2026-11-29-2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
+ },
+ "evening-2026-11-29-2-s3": {
+  "date": "2026-11-29",
+  "title": "Slide 3: the cover's taped price tag, now filed as an exhibit clipped to SEBI's 23 Nov advisory",
+  "mode": "learn",
+  "for": "post",
+  "carousel": "evening-2026-11-29-2",
+  "story": "evening-2026-11-29-2",
+  "recipe": "backroom-smoke",
+  "recipes": [
+   "backroom-smoke"
+  ],
+  "moves": [
+   "cover-tag-filed-as-exhibit",
+   "cover-character-returns-as-actor",
+   "typeset-advisory-page",
+   "highlighter-on-sebi-words",
+   "binder-clip-holds-the-exhibit",
+   "gaffer-tape-over-the-figure",
+   "open-upper-left-text-field",
+   "case-file-custody-line-carries-the-follow"
+  ],
+  "newMove": "cover-tag-filed-as-exhibit",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Zodiak 800 (heading, the advisory page)",
+   "body": "Satoshi 500/700 (body, open line, follow footer)"
+  },
+  "references": [
+   "studio/posters/evening-2026-11-29-2-cover/poster.jpg",
+   "ig-DfbUZW6Cw1U"
+  ],
+  "file": "studio/posters/evening-2026-11-29-2-s3/poster.png",
   "rating": null,
   "published": null,
   "notes": null

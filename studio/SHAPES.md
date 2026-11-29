@@ -68,7 +68,7 @@ motion returns to it at 1: a drift, a breathing light, the character's one gestu
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
 
 ## 6. Memorable, not only correct (quality)
-- **Body ≤ 25 words** under the heading (gate "Body ≤ 25 words").
+- **Body ≤ 25 words** under the heading; labels drawn into the art (`labels`) and the CTA button don't count (gate "Body ≤ 25 words").
 - **Screenshot test:** one slide is built to be forwarded alone on WhatsApp (stands without the post: the claim, the number, our
   wordmark). `screenshot` {slide, why}; the desk-editor names it in its final.
 - **Headline rest list** (`studio/shapes.json` `headlineRest`): count-list headlines ("Three simple reasons.", "Watch three things.")

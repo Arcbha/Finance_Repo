@@ -1,0 +1,207 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Evening deep dive 2 slides — the evidence file (29 Nov)</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  Case file: SEBI's pre-IPO exchange. Shape pilot 1 (studio/SHAPES.md). Every colour is injected from color.json (window.C,
+  by tools/render_slides.py) — iron gate: no hex typed here; black/white only as neutral shadow and light.
+  Kinds: 2 number (price ruler) · 3 document (poster-artist) · 4 steps (the trust chain) · 5 quote (the chairman, wild)
+  · 6 data-art (the record stack + timeline) · 7 versus (now / later) · 8 follow (the door, open and lit).
+  Every drawing carries its slide's fact (artFact). Type ladder: tag 28 · body 44 · heading 96 · one hero.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
+  .h{font:700 96px/102px var(--hf),'Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
+  .h.q{font-style:italic}
+  .hero{font:700 200px/.86 var(--hf),'Satoshi',sans-serif;letter-spacing:0;white-space:nowrap;color:var(--key);margin:0 0 28px -6px}
+  .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
+  .body.soft{color:var(--soft)}
+  .open{font:700 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
+  .hl{background:var(--hl);padding:0 10px;margin:0 -10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .tag{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .gap24{margin-top:24px}.gap32{margin-top:32px}
+  .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:936px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .fig{font-family:var(--hf),'Satoshi',sans-serif;font-weight:700}   /* Satoshi has no ₹: figures in the head face */
+  svg text{font-family:'Satoshi',sans-serif;font-weight:600}
+  svg text.f{font-family:var(--hf),'Satoshi',sans-serif;font-weight:700}
+</style></head>
+<body>
+
+<section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
+  <div class="col">
+    <div class="h">The exchange's<br>own shares<br>skipped the<br>exchange.</div>
+    <div class="hero">₹2,000</div>
+    <div class="body" style="width:900px">National Stock Exchange of India's price off any exchange, before its IPO.</div>
+  </div>
+  <div class="col" style="top:1206px;width:936px"><div class="open"><span class="hl">So who said ₹2,000 was fair?</span></div></div>
+</section>
+
+<section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/evening-2026-11-29-2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
+
+<section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
+  <div class="col">
+    <div class="h">A grey market deal<br>runs on trust.</div>
+    <div class="body" style="width:900px">No settlement guarantee: no one makes sure the shares and money swap.</div>
+  </div>
+  <div class="col" style="top:1180px"><div class="open"><span class="hl">Now picture it on a real exchange.</span></div></div>
+</section>
+
+<section class="slide" id="s5"><div class="bg" id="g5"></div>
+  <div id="photo5" style="position:absolute;left:430px;top:700px;width:650px;height:650px;overflow:hidden">
+    <img src="../assets/tuhin-kanta-pandey.jpg" style="position:absolute;left:-125px;top:-20px;width:860px;height:860px;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.02)">
+    <div id="tone5a" style="position:absolute;inset:0;mix-blend-mode:multiply"></div>
+    <div id="tone5b" style="position:absolute;inset:0;mix-blend-mode:screen"></div>
+    <div id="fade5" style="position:absolute;inset:0"></div>
+  </div>
+  <svg class="art" id="a5"></svg>
+  <div class="col">
+    <div class="h q">“A trading<br>exchange, for<br>pre-IPO shares.”</div>
+    <div class="body" style="width:900px">Only for companies preparing an IPO. First, a consultation paper: a draft the public can comment on.</div>
+  </div>
+  <div class="col" style="top:1200px;width:340px"><div class="open" style="font-size:44px"><span style="color:var(--key2)">Why now?</span></div></div>
+</section>
+
+<section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
+  <div class="col">
+    <div class="h">2025 was India's<br>biggest IPO year.</div>
+    <div class="hero" style="font-size:220px">₹1.95</div>
+    <div class="body" style="width:470px">lakh crore raised by IPOs, an all-time high.</div>
+    <div class="body soft gap24" style="width:470px">SEBI first floated a pilot venue in August 2025.</div>
+  </div>
+  <div class="col" style="top:1180px;width:520px"><div class="open"><span class="hl">But the rulebook is still blank.</span></div></div>
+</section>
+
+<section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
+  <div class="col">
+    <div class="h">Grey market now.<br>An exchange later?</div>
+    <div class="body" style="width:900px">SEBI said in June only recognised exchanges may run such trading. It hasn't named one.</div>
+  </div>
+  <div class="col" style="top:1060px"><div class="pill">National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.</div></div>
+</section>
+
+<section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
+  <div class="col" style="top:250px">
+    <div class="h">New IPO? Know<br>the price before<br>you apply.</div>
+    <div class="pill" style="width:860px;margin-top:8px">Follow Rupee Mechanics for every big listing, explained.</div>
+  </div>
+</section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = window.C || {};
+const S = n => C.slides[n];
+document.documentElement.style.setProperty('--hf', `'${window.HF || 'Zodiak'}'`);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600, cls = '') => { const t = el('text', { x, y, fill, 'font-size': size, 'text-anchor': anchor, 'font-weight': w, class: cls }, p); t.textContent = s; return t; };
+const grad = (svg, id, stops, x1 = 0, y1 = 0, x2 = 0, y2 = 1) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('linearGradient', { id, x1, y1, x2, y2 }, d); stops.forEach(([c, o, op], i) => el('stop', { offset: o ?? i / (stops.length - 1), 'stop-color': c, 'stop-opacity': op ?? 1 }, g)); return `url(#${id})`; };
+const rgrad = (svg, id, stops) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('radialGradient', { id, cx: .5, cy: .5, r: .5 }, d); stops.forEach(([c, o, op]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': op }, g)); return `url(#${id})`; };
+const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
+  g.style.background = c.ground_stops ? `linear-gradient(${c.ground_angle ?? 180}deg, ${c.ground_stops.map(([h, p]) => h + ' ' + Math.round(p * 100) + '%').join(', ')})`
+                                      : `linear-gradient(180deg, ${c.ground[0]}, ${c.ground[1]})`;
+  s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
+  s.style.setProperty('--key', c.accent_ink || c.accent_text || c.accent); s.style.setProperty('--hl', c.highlighter || 'transparent');
+  s.style.setProperty('--key2', c.accent_text || c.accent_ink); s.style.setProperty('--btn', c.chromeInk === 'dark' ? c.ink : c.ground[0]); };
+[2, 4, 5, 6, 7, 8].forEach(ground);
+// depth (color.json slides.N.depth): a radial glow on the clue + a vignette, above the art, below the type
+const depth = (n, svg) => { const d = S(n).depth; if (!d) return;
+  el('circle', { cx: d.glow_x, cy: d.glow_y, r: d.glow_r, fill: rgrad(svg, 'gl' + n, [[d.glow, 0, d.glow_max], [d.glow, .6, d.glow_max * .4], [d.glow, 1, 0]]) }, svg);
+  el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: rgrad(svg, 'vg' + n, [[d.vignette_color, 0, 0], [d.vignette_color, d.vignette_inner, d.vignette_max * .22], [d.vignette_color, 1, d.vignette_max]]) }, svg); };
+// the evidence tag (the post's thread, cover → 8): an orange luggage tag on a string, ink text
+const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { transform: `translate(${x},${y}) rotate(${rot})` }, svg);
+  const w = 44 + label.length * 15;
+  el('path', { d: `M0,0 L${w},0 L${w + 26},26 L${w},52 L0,52 Z`, fill: C.accent }, g);
+  el('circle', { cx: w + 2, cy: 26, r: 7, fill: c.ground[0] }, g);
+  txt(g, 18, 36, label, C.slides['2'].ink, 26, 'start', 700); return g; };
+
+// ---- 2 · number: the price ruler. ₹2,000 off-exchange vs ₹1,800 first trade vs ₹1,785 IPO, to scale (1,700 → 2,050)
+(function () { const svg = document.getElementById('a2'), c = S(2); depth(2, svg);
+  // a horizontal price ruler, ₹1,700 → ₹2,050 across the column, to scale
+  const y = 1080, l = 72, r = 1008, lo = 1700, hi = 2050, X = v => l + (v - lo) / (hi - lo) * (r - l);
+  el('rect', { x: l, y: y - 22, width: r - l, height: 44, rx: 10, fill: c.shape[0] }, svg);
+  for (let v = 1700; v <= 2050; v += 50) el('line', { x1: X(v), x2: X(v), y1: y - 22, y2: y + 22, stroke: c.ink, 'stroke-width': v % 100 ? 2 : 4, opacity: .55 }, svg);
+  el('rect', { x: X(1800), y: y - 22, width: X(2000) - X(1800), height: 44, fill: c.highlighter }, svg);   // what a grey-market buyer paid above the first trade
+  const mark = (v, col, w) => el('line', { x1: X(v), x2: X(v), y1: y - 52, y2: y + 52, stroke: col, 'stroke-width': w }, svg);
+  mark(2000, c.accent_ink, 8); mark(1800, c.ink, 5); mark(1785, c.ink, 3);
+  txt(svg, X(2000), y - 70, '₹2,000 off-exchange', c.ink, 28, 'end', 700);
+  txt(svg, X(1800) - 14, y - 70, '₹1,800 first trade', c.ink, 28, 'end', 700);
+  txt(svg, X(1785) - 14, y + 86, '₹1,785 IPO price', c.soft, 28, 'end', 600);
+  txt(svg, (X(1800) + X(2000)) / 2, y + 10, '₹200 a share', c.ink, 28, 'middle', 700);
+  tag(svg, 720, 1118, 'Exhibit A', -6);
+})();
+
+// ---- 4 · steps: the trust chain. Three links; the third drawn open (no settlement guarantee). Rupee maths as two bars to scale.
+(function () { const svg = document.getElementById('a4'), c = S(4); depth(4, svg);
+  const y = 640, link = (cx, open, label, n) => { const col = open ? c.accent : c.ink;
+    el('rect', { x: cx - 120, y: y - 70, width: 240, height: 140, rx: 70, fill: 'none', stroke: col, 'stroke-width': 26, 'stroke-dasharray': open ? '560 110' : 'none', 'stroke-linecap': 'round' }, svg);
+    txt(svg, cx, y + 140, n, open ? c.accent_ink : c.soft, 28, 'middle', 700); txt(svg, cx, y + 178, label, c.ink, 28, 'middle', 700); };
+  link(232, false, 'Pay a dealer', '1'); link(540, false, 'Wait for shares', '2'); link(848, true, 'No one to call', '3');
+  el('line', { x1: 352, x2: 420, y1: y, y2: y, stroke: c.ink, 'stroke-width': 26, 'stroke-linecap': 'round' }, svg);
+  el('line', { x1: 660, x2: 728, y1: y, y2: y, stroke: c.ink, 'stroke-width': 26, 'stroke-linecap': 'round' }, svg);
+  tag(svg, 860, 470, 'Exhibit C', 14);
+  // ₹ maths: 8 shares, ₹16,000 off-exchange vs ₹14,280 in the IPO (bars to scale)
+  const bx = 72, bw = 936, by = 900, W16 = bw, W14 = bw * 14280 / 16000;
+  txt(svg, bx, by - 22, 'For example, 8 shares: ₹16,000 off-exchange, ₹14,280 in the IPO.', c.ink, 28, 'start', 700);
+  el('rect', { x: bx, y: by, width: W16, height: 64, rx: 8, fill: c.highlighter }, svg);
+  el('rect', { x: bx + W14, y: by, width: W16 - W14, height: 64, rx: 0, fill: c.accent }, svg);
+  txt(svg, bx + 24, by + 44, '₹16,000 off-exchange', c.ink, 28, 'start', 700, 'f');
+  el('rect', { x: bx, y: by + 88, width: W14, height: 64, rx: 8, fill: c.shape[0] }, svg);
+  txt(svg, bx + 24, by + 132, '₹14,280 in the IPO', c.ink, 28, 'start', 700, 'f');
+  txt(svg, bx + W14 + (W16 - W14) / 2, by + 132, '₹1,720', c.accent_ink, 28, 'middle', 700, 'f');
+})();
+
+// ---- 5 · quote (wild): the chairman in the lit doorway — the off-book trade walks inside. Duotone from the slide's tokens.
+(function () { const svg = document.getElementById('a5'), c = S(5);
+  document.getElementById('tone5a').style.background = c.soft; document.getElementById('tone5b').style.background = c.ground[0];
+  document.getElementById('fade5').style.background = `linear-gradient(90deg, ${c.ground[0]} 0%, transparent 22%), linear-gradient(0deg, ${c.ground[1]} 0%, transparent 18%)`;
+  const seam = C.slides['1'].seam || c.ink;
+  el('rect', { x: 446, y: 716, width: 618, height: 620, fill: 'none', stroke: seam, 'stroke-width': 6, opacity: .9 }, svg);   // the door frame, lit
+  el('polygon', { points: '446,716 1064,716 1080,680 430,680', fill: seam, opacity: .18 }, svg);
+  depth(5, svg);
+  tag(svg, 470, 750, 'Exhibit D', -6, c);
+  txt(svg, 72, 1000, 'Tuhin Kanta Pandey', c.ink, 28, 'start', 700); txt(svg, 72, 1040, 'SEBI chairman,', c.soft, 28, 'start', 600); txt(svg, 72, 1080, '28 November', c.soft, 28, 'start', 600);
+})();
+
+// ---- 6 · data-art: the record year as a stack of IPO share certificates (₹1.95 lakh crore) + the timeline to a blank rulebook
+(function () { const svg = document.getElementById('a6'), c = S(6); depth(6, svg);
+  const x0 = 680, w = 328, base = 1070;
+  for (let k = 0; k < 13; k++) { const y = base - k * 38;
+    el('rect', { x: x0 + (k % 2 ? 8 : -6), y: y - 32, width: w, height: 32, rx: 4, fill: k === 12 ? c.highlighter : c.shape[0], stroke: c.ink, 'stroke-width': 2, opacity: .95 }, svg);
+    el('line', { x1: x0 + 30, x2: x0 + w - 60, y1: y - 16, y2: y - 16, stroke: c.soft, 'stroke-width': 2, opacity: .4 }, svg); }
+  tag(svg, x0 - 10, base - 13 * 38 - 76, 'Exhibit E: a record', -6);
+  // timeline: Aug 2025 → 28 Nov 2026 → rulebook
+  const ty = 1150; el('line', { x1: 560, x2: 1008, y1: ty, y2: ty, stroke: c.ink, 'stroke-width': 4 }, svg);
+  [[560, 'Aug 2025', 'pilot idea'], [804, '28 Nov', 'an exchange'], [1008, 'Rulebook', 'blank']].forEach(([x, a, b], i) => {
+    el('circle', { cx: x, cy: ty, r: 12, fill: i === 2 ? 'none' : c.ink, stroke: c.ink, 'stroke-width': 4, 'stroke-dasharray': i === 2 ? '6 6' : 'none' }, svg);
+    txt(svg, x, ty + 50, a, c.ink, 28, i === 0 ? 'start' : i === 2 ? 'end' : 'middle', 700); txt(svg, x, ty + 86, b, c.soft, 28, i === 0 ? 'start' : i === 2 ? 'end' : 'middle', 600); });
+})();
+
+// ---- 7 · versus: the back alley (now) vs the lit floor (later); the operator's chair empty
+(function () { const svg = document.getElementById('a7'), c = S(7); depth(7, svg);
+  const y = 600, h = 360, card = (x, title, items, col, lit) => {
+    el('rect', { x, y, width: 444, height: h, rx: 24, fill: lit ? (C.slides['1'].seam || c.ink) : C.plate, stroke: col, 'stroke-width': 4, opacity: lit ? .1 : 1 }, svg);
+    el('rect', { x, y, width: 444, height: h, rx: 24, fill: 'none', stroke: col, 'stroke-width': 4 }, svg);
+    txt(svg, x + 32, y + 70, title, col, 44, 'start', 700, 'f');
+    items.forEach((s, i) => { txt(svg, x + 32, y + 150 + i * 72, s, c.ink, 28, 'start', 700); el('circle', { cx: x + 412, cy: y + 140 + i * 72, r: 10, fill: col }, svg); }); };
+  card(72, 'Now', ['No guarantee', 'No one to complain to', 'No real price-setting'], c.loss, false);
+  card(564, 'Later', ['Exchange rules', 'Disclosure', 'Investor safeguards'], c.gain, true);
+  txt(svg, 72, y + h + 52, 'Still unknown: who runs it, and when.', c.soft, 28, 'start', 700);
+  tag(svg, 820, 560, 'Exhibit F', 8, c);
+})();
+
+// ---- 8 · follow: the exchange door, now open and lit, the orange tag hanging inside (a price set in the open)
+(function () { const svg = document.getElementById('a8'), c = S(8); depth(8, svg);
+  const dx = 640, dy = 760, dw = 300, dh = 520;
+  el('rect', { x: dx - 30, y: dy - 30, width: dw + 60, height: dh + 30, fill: c.shape[0] }, svg);
+  el('rect', { x: dx, y: dy, width: dw, height: dh, fill: grad(svg, 'door8', [[c.ground_stops[0][0], 0], [c.highlighter, 1, .55]]) }, svg);
+  el('polygon', { points: `${dx},${dy} ${dx - 150},${dy + 60} ${dx - 150},${dy + dh + 40} ${dx},${dy + dh}`, fill: c.ink, opacity: .85 }, svg);
+  tag(svg, dx + 70, dy + 190, 'Price, in the open', 6);
+})();
+
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); }
+</script>
+</body></html>
