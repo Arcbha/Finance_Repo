@@ -209,6 +209,20 @@ for r in runs:
         m = re.search(r"\*\*" + re.escape(plan[r["id"]]) + r"\*\*[^\n]*\|\s*(\w+)\s*\|\s*$", dd, re.M)
         check(f"Account · {r['id']}", bool(m) and m.group(1) == NAMES.get(r["account"]),
               f"recurring.json {r['account']} ({NAMES.get(r['account'])}) · DEEPDIVE.md {m.group(1) if m else '?'}")
+# palette sourcing audit (editor 2026-11-29: "audit … after 3 days sourcing of palettes is working fine and … no one source
+# palettes are more or less"): engine/palette_seeds.py audit writes studio/palettes/audit.json every 3 days from the RM kick
+check("Palette audit · kick.sh runs palette_seeds.py audit", "palette_seeds.py audit" in read("engine/kick.sh"))
+try:
+    _pa = json.loads(read("studio/palettes/audit.json") or "{}")
+    from datetime import date as _d
+    _age = (_d.today() - _d.fromisoformat(_pa["date"])).days if _pa.get("date") else None
+except Exception:
+    _pa, _age = {}, None
+check("Palette audit · run in the last 7 days", _age is not None and _age <= 7,
+      f"last {_pa.get('date', 'never')}" + ("" if _age is not None and _age <= 7 else " — run python3 engine/palette_seeds.py audit --force"))
+check("Palette audit · last result clean", bool(_pa.get("ok")),
+      ("; ".join(r for r in _pa.get("rows", []) if r.startswith("✗")) or "no audit yet") if not _pa.get("ok") else
+      " · ".join(f"{k} {v}" for k, v in (_pa.get("mix") or {}).items()))
 from datetime import date
 hol = json.loads(read("studio/schedule/market-holidays.json") or "{}")
 today = date.today()

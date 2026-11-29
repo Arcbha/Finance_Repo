@@ -31,6 +31,9 @@ if w:
 # go on coolers website … download top 20 trending palettes and save it"). This cloud session reaches Coolors; GitHub runners time out.
 pal=$(timeout 240 python3 engine/palette_seeds.py daily 2>/dev/null | tail -1 || true)
 echo "${pal:-✗ palettes daily · no answer}"
+# every 3 days: sources working, fresh palettes arriving, no source over/under its share (editor 2026-11-29); skips in between
+aud=$(timeout 120 python3 engine/palette_seeds.py audit 2>/dev/null | tail -1 || true)
+echo "${aud:-✗ palette audit · no answer}"
 p=0; [ -n "$(git status --porcelain studio/palettes)" ] && p=1
 if { [ "${n:-0}" = "0" ] || [ -z "$(git status --porcelain studio/schedule studio/artwork news/deepdive)" ]; } && [ "$p" = "0" ]; then
   echo "KICK nothing due"; exit 0

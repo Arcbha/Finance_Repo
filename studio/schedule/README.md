@@ -199,7 +199,9 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 > considered in the palette choices … mention the source of it where it was saved from"
 - **Read:** `studio/palettes/library.json` (raw; it outgrows the contents API's 1 MB) → `palettes[]` = `{id, name, hex[], tags, url,
   first_seen, last_seen, days_trending, best_rank, likes, used_by[{slug, date}], source{name, page, url, via[, file]}[, editor, upload,
-  note]}`. `source.via` = `daily top 20` · `palette search for <slug>` · `palette search for a post` (older) · `editor upload`.
+  note, one_hue, removed]}` (no `tags` since 2026-11-29). `source.name` = `Coolors` · `Color Hunt` · `Your screenshot`; `source.via` =
+  `daily run` · `daily top 20` / `palette search for …` (older Coolors) · `editor upload`. `days_trending` = days on any source's list,
+  `best_rank` = best position on one.
 - **Upload:** one commit, straight in (no queue, no Action): `studio/palettes/uploads/<id>/shot.jpg` + `palette.json` =
   `{"id", "name", "note", "hex": ["#RRGGBB", …], "file": "shot.jpg", "added": ISO, "by": "rm-inbox"}`; id = `YYYYMMDD-HHMMSS-<name
   slug>` (IST). The page reads the colours off the shot (the editor can drop/add swatches); `hex` may be empty — the engine then reads
@@ -219,6 +221,12 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
   qualifying. `palette_seeds.py tidy` cleans the library: near-duplicates merge into the first-saved id (`library.json` `merged`
   `{old id: kept id}`, posts' `used_by` move with them) and one-hue palettes leave (a used one stays, flagged `"one_hue": true` —
   the page hides it like `removed`). Editor uploads are never filtered or merged.
+- **Sources + audit** (editor 2026-11-29: "add color hunt"; "audit … after 3 days sourcing of palettes is working fine and in the existing
+  library no one source palettes are more or less"): the daily run reads Coolors trending (top 20) and Color Hunt (popular week · month
+  top 10 · new top 5), halving an over-share source and topping up a short one from its back catalogue. `daily/<date>.json` =
+  `{date, fetched, sources: {<name>: {ok, seen, saved, new, lists}}, mix: {<name>: n}, palettes: [{source, list, rank, id, name, hex,
+  url, likes}]}`. `studio/palettes/audit.json` = `{date, ok, every_days: 3, mix, rows: ["✓ …" | "✗ …"]}` — written every 3 days by
+  `palette_seeds.py audit` (RM kick); the page shows it above the list. Seeds carry no tags.
 
 ## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
 
