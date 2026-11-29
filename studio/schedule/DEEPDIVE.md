@@ -13,7 +13,7 @@ pre-market, post-market, midday or evening work.
 | Post | Time (IST, market days) | Job | Shape | Account |
 |---|---|---|---|---|
 | **Pre-market** | 07:00 build | the **morning roundup**: the 4–5 things to know before 9:15 | many stories, one frame each | Google |
-| **Midday deep dive** | menu 10:30 → build 11:30 | **one subject that is in play today**, explained to the bone: why it is moving / mattering *now*, the mechanism, what to watch | one subject, 8 slides | Outlook |
+| **Midday deep dive** | menu 11:30 → build 12:30 (every day — weekends and NSE holidays too) | **one subject that is in play today**, explained to the bone: why it is moving / mattering *now*, the mechanism, what to watch | one subject, 8 slides | Outlook |
 | **Post-market** | 15:20 build | the **session roundup**: what the market did today and why, tomorrow's set-up | many stories, one frame each | Google |
 | **Evening deep dive** | menu 18:30 → build 19:30 | **one slower, bigger read** — the "newsletter" post: a company's business/results/deal, a sector's structural shift, or a macro theme, with history and context; what it means for an investor over months, not minutes | one subject, 8 slides | Outlook |
 
@@ -42,12 +42,13 @@ strong default, not an absolute ban (editor 2026-11-27: "Not necessary — it co
 - **Different lenses on the same day**: if midday is a stock, the evening prefers a sector or macro (and the other way round), unless
   the day's biggest story clearly wins; the menu offers at least one stock/company, one sector and one macro candidate.
 - Midday leans **live** (in play in today's session); evening leans **reflective** (the thing worth understanding tonight).
+- **Closed days** (editor 2026-11-29: "for leave days the mid day 2 posts to continue"): the midday menu + deep dive still run on weekends and NSE holidays (pre-market, post-market and evening don't). With no session, midday picks what the weekend/holiday news moved or what sets up the week ahead, or a slower company/sector/macro read; figures are the last close, never framed as "today's move".
 
-## 4. The menu (10:30 and 18:30)
+## 4. The menu (11:30 and 18:30)
 `/deepdive-menu <midday|evening> <date>` writes `news/deepdive/<date>/<edition>.json` — 4–5 candidates, ranked, top first:
 
 ```json
-{"date": "2026-11-28", "edition": "midday", "status": "menu", "made": "…+05:30", "decide_by": "2026-11-28T11:30:00+05:30",
+{"date": "2026-11-28", "edition": "midday", "status": "menu", "made": "…+05:30", "decide_by": "2026-11-28T12:30:00+05:30",
  "excluded": [{"subject": "RBI policy", "why": "pre-market slide 4"}],
  "top": "c1",
  "candidates": [{"id": "c1", "lens": "stock|sector|macro", "subject": "Tata Motors",
@@ -82,7 +83,7 @@ the outlet never named on screen. A post is ready only with the engine audit PAS
 
 ## 6. Accounts (Claude plan usage)
 A carousel uses about half of one account's 5-hour window. Each post has a preferred account (table above) so that each carousel
-starts a fresh window: Account Google (`main`) → 07:00, 15:20 (+ the two menus); Account Outlook (`B`) → 11:30, 19:30. Before a run, `engine/claude_usage.py` reads both
+starts a fresh window: Account Google (`main`) → 07:00, 15:20 (+ the two menus); Account Outlook (`B`) → 12:30, 19:30. Before a run, `engine/claude_usage.py` reads both
 accounts; the preferred one is used unless it has < 60 % of its 5-hour window left, then the account with more left
 (engine/accounts.py `order`). Every account at its limit → the run waits and continues by itself after the reset.
 **Weekly guard:** when every account has < 15 % of its weekly limit left, the evening deep dive is skipped that day (pre, post and
