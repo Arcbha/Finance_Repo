@@ -1,0 +1,129 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Bank",
+   "px": 22,
+   "l": 486.328125,
+   "r": 545.5590209960938,
+   "t": 659.4500122070312,
+   "b": 691.4500122070312,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "in May",
+   "px": 20,
+   "l": 557.0656127929688,
+   "r": 628.1290893554688,
+   "t": 708.4500122070312,
+   "b": 737.4500122070312,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Gold owed: same grams Rupees to repay: fewer",
+   "px": 20,
+   "l": 160.39999389648438,
+   "r": 871.0999450683594,
+   "t": 918.9000244140625,
+   "b": 960.2999877929688,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Kalyan Jewellers borrows gold, not rupees.",
+   "px": 80,
+   "l": 72,
+   "r": 644.40625,
+   "t": 140,
+   "b": 389.5625,
+   "cite": "notes.md F9 (gold metal loans: Mint + Kalyan Q2 coverage)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Cheaper debt is one part. What about sales?",
+   "px": 40,
+   "l": 72,
+   "r": 546.09375,
+   "t": 1066,
+   "b": 1162,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Follow Rupee Mechanics",
+   "px": 28,
+   "l": 72,
+   "r": 399.703125,
+   "t": 1196,
+   "b": 1234,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

@@ -52,7 +52,53 @@
     "ground": "#0A1A14",
     "accent": "#5A7BFF"
    },
-   "coverTest": {},
+   "coverTest": {
+    "claim": true,
+    "tension": "shrank",
+    "focal": "a jeweller holding two stacks at the same height: a short pile of dull gold biscuits and a tall tower of rupee note bundles with a blue gem on top",
+    "oneThing": "the same ₹1 lakh put into gold fell to under ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
+    "gap": "How does a company that sells gold nearly double while gold falls?",
+    "typePx": 132,
+    "contrast": 15.8,
+    "score": 5,
+    "style": "flat editorial illustration drawn in code on bottle-green velvet: matte tarnished gold against off-white notes, one sapphire glint, grotesk claim",
+    "route": "own",
+    "build": "code",
+    "face": "code",
+    "routeWhy": "no bookmark or editor picture for v2 (artShelf: none); the reader's two ₹1 lakh need exact heights (0.79 and 1.86 of the same start), which only a drawn scene can hold; the jeweller is invented, stylised, not a real person",
+    "story": {
+     "news": "Between 27 May and 27 Nov 2026 gold fell about 20% while Kalyan Jewellers' shares rose 86%: ₹1 lakh became under ₹80,000 in gold and about ₹1.86 lakh in the jeweller",
+     "shows": "a loupe-eyed jeweller behind a velvet counter holds out both palms at the same height: in one a short pile of dull, tarnished gold biscuits sitting inside a dashed ghost of its starting height; in the other a tower of rupee bundles nearly twice its ghost, a sapphire glinting in the top strap; counter plaques read under ₹80,000 · −20% and ₹1.86 lakh · +86%",
+     "mode": "mix",
+     "why": "literal money (the reader's two ₹1 lakh, to scale, with the figures) held by a symbol of the company (the jeweller), so the cover gives the result and plants the question slide 2 opens: a gold seller up while gold fell?"
+    },
+    "inspiration": [
+     {
+      "ref": "ig-DTuwsd6DuuV",
+      "took": "the 50-styles grammar: flat editorial illustration, one object story, one light",
+      "ours": "our own jeweller, stacks and counter, drawn for this story"
+     },
+     {
+      "ref": "studio/posters/evening-2026-11-29-2-cover/poster.jpg",
+      "took": "the house craft: an SVG world over a numpy ground, a coverLoop that returns to the still",
+      "ours": "a different world (velvet, not smoke), a character, not an object"
+     }
+    ],
+    "lineage": "no bookmark (carousel artShelf: none; v2 of a published post keeps the post's velvet-and-brass world). The v1 peacock is retired; the new signature is the jeweller, who returns on slide 3 at the bank's scale.",
+    "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+    "heroShare": 38,
+    "anchor": "₹1 lakh → under ₹80,000 (gold) vs ₹1 lakh → ₹1.86 lakh (Kalyan Jewellers), 27 May → 27 Nov 2026",
+    "dateLabel": "none: evening deep dive (the Open/Close label is for pre/post-market covers only, engine/CAROUSEL.md)",
+    "ticker": "NSE: KALYANKJIL (tag size, soft ink, under the claim)",
+    "loop": "studio/posters/evening-2026-11-29-v2-cover/loop.mp4: the jeweller weighs the two stacks (gold side dips, the tower lifts, his brow rises), the sapphire glints twice, velvet sheen drifts; text never moves; frame 0 = poster.png",
+    "test3s": {
+     "readable": "claim's top line 132 px, the rest 80 px, off-white on the black-green velvet 15.8:1",
+     "oneFocal": "the two stacks in the jeweller's palms (the tower with the one sapphire glint)",
+     "claimNotDecoration": "verb pair shrank / nearly doubled, both sides named",
+     "under10Words": "9 words",
+     "wouldStop": "two equal palms, two very unequal piles: the eye compares before it reads"
+    }
+   },
    "clip": {
     "src": "studio/posters/evening-2026-11-29-v2-cover/loop.mp4",
     "from": 0,
@@ -128,8 +174,13 @@
    "art": "the cover's character on a bank's scale, handing back fewer rupees for the same gold",
    "textOn": "open-space",
    "follow": "foresight-risk",
-   "followCarrier": "",
-   "coverEcho": {},
+   "followCarrier": "inlaid into the bank counter's velvet front under its brass rail, set as the counter's own lettering beside a thin brass inlay line",
+   "coverEcho": {
+    "element": "the loupe-eyed jeweller (Kalyan Jewellers, drawn in code) and his gold biscuits",
+    "cover": "front-on behind his velvet counter, both palms up at the same height, holding the shrunken gold biscuits and the tower of note bundles",
+    "s3": "turned three-quarter at a bank's brass balance, loupe pushed up on his brow, reaching across to set the last of a short pile of notes on one pan while the same gold biscuits sit on the other",
+    "context": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper"
+   },
    "artFact": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper",
    "heading": "Kalyan Jewellers borrows gold, not rupees.",
    "openLine": "Cheaper debt is one part. What about sales?",

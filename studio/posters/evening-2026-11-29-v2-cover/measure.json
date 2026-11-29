@@ -1,0 +1,158 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "₹1 lakh",
+   "px": 22,
+   "l": 314,
+   "r": 382.96875,
+   "t": 778,
+   "b": 805,
+   "cite": "F14–F18: the same ₹1 lakh on 27 May",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh",
+   "px": 22,
+   "l": 701.03125,
+   "r": 770,
+   "t": 770,
+   "b": 797,
+   "cite": "F2, F18: the same ₹1 lakh on 27 May",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+   "px": 132,
+   "l": 72,
+   "r": 875.234375,
+   "t": 130,
+   "b": 530.78125,
+   "cite": "F2, F14–F18 (₹1 lakh maths, notes.md)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Familjen Grotesk"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "NSE: KALYANKJIL",
+   "px": 24,
+   "l": 74,
+   "r": 289.796875,
+   "t": 560.78125,
+   "b": 592.78125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "27 May → 27 Nov 2026",
+   "px": 18,
+   "l": 0,
+   "r": 1080,
+   "t": 1127,
+   "b": 1151,
+   "cite": "F2, F14, F15",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in gold under ₹80,000 · −20%",
+   "px": 34,
+   "l": 72,
+   "r": 444,
+   "t": 1172,
+   "b": 1256,
+   "cite": "F14, F15, F16, F18: MCX gold 27 May → 27 Nov (Business Today, Goodreturns; Mint, The Open Press)",
+   "bleed": false,
+   "hero": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "₹1 lakh in Kalyan Jewellers shares ₹1.86 lakh · +86%",
+   "px": 48,
+   "l": 556,
+   "r": 1008,
+   "t": 1172,
+   "b": 1256,
+   "cite": "F2, F18: Mint (+86%) and Yahoo KALYANKJIL.NS 354.8 → 659.5",
+   "bleed": false,
+   "hero": true,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "sheen.png",
+   "nat": [
+    2400,
+    2700
+   ],
+   "shown": [
+    1200,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ]
+}

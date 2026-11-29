@@ -1,0 +1,143 @@
+{
+ "title": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+ "story": "evening-2026-11-29",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-11-29",
+ "look": "two-lakh-bundles-cover",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV",
+  "studio/posters/evening-2026-11-29-2-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "name": "The jeweller weighs the reader's two ₹1 lakh in his palms",
+   "chosen": true,
+   "lead": "velvet-drape",
+   "ground": "a jeweller's back wall hung in bottle-green velvet, one lit pool behind the figure, the claim band falling to the black point; a brass-railed velvet counter in front",
+   "display": "Familjen Grotesk 700 (the carousel's head face, so cover and slides speak one voice)",
+   "focal": "a loupe-eyed jeweller holding two stacks at the same height: left a short pile of dull gold biscuits inside a dashed ghost of where it began, right a tower of rupee bundles nearly twice its ghost, a sapphire set in the top strap",
+   "newMove": "twin-palms-same-sum-two-fates",
+   "why": "'same ₹1 lakh' is the symmetry of two open palms; the two fates are their heights against the same dashed start, drawn to scale (0.79 and 1.86); the jeweller is Kalyan Jewellers itself, so the tower in his hand reads as his shares and slide 3 can put him at the bank's scale"
+  },
+  {
+   "id": "B",
+   "name": "Two ₹1 lakh notes folded into boats on a velvet river, one sinking under a gold ingot",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "velvet folds read as water",
+   "display": "Familjen Grotesk",
+   "focal": "a paper boat sinking under a dull gold bar",
+   "newMove": "folded-note-boats",
+   "why": "pretty, but sinking/sailing says loss vs gain without the 'same sum' and needs a second focal for the rising boat; boats were the 27 Nov evening cover's world"
+  },
+  {
+   "id": "C",
+   "name": "A jeweller's hourglass: gold sand runs out of one bulb, rupee notes pile up in the other",
+   "chosen": false,
+   "lead": "velvet-drape",
+   "ground": "velvet tray in a single spot",
+   "display": "Familjen Grotesk",
+   "focal": "an hourglass, gold above, notes below",
+   "newMove": "hourglass-gold-to-notes",
+   "why": "reads as 'gold turned into money' (the wrong story: the two were separate bets); sand frozen mid-fall was used by an earlier poster"
+  }
+ ],
+ "chosen": "A",
+ "moves": [
+  "twin-palms-same-sum-two-fates",
+  "ghost-outline-of-the-starting-height",
+  "velvet-drape-fold-ground",
+  "loupe-eyed-jeweller-drawn-in-code",
+  "matte-tarnish-stipple-on-gold",
+  "sapphire-set-in-the-note-strap",
+  "counter-plaque-figures",
+  "weighing-gesture-loop"
+ ],
+ "newMove": "twin-palms-same-sum-two-fates",
+ "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v2-cover/color.json",
+ "fonts": {
+  "display": "Familjen Grotesk 700 (claim)",
+  "body": "Satoshi 500/700 (ticker tag, ghost marks, counter plaques)"
+ },
+ "layers": [
+  {
+   "recipe": "velvet-drape",
+   "out": "ground.png",
+   "grain_out": "grain.png",
+   "sheen_out": "sheen.png",
+   "seed": 2911301,
+   "spot": [
+    560,
+    900,
+    640
+   ],
+   "dark_top": 620,
+   "pad": 60,
+   "grain_alpha": 44,
+   "sheen_alpha": 38,
+   "pal": {
+    "deep": "#0A1A14",
+    "mid": "#12291F",
+    "lift": "#183526",
+    "black": "#050505",
+    "sheen": "#A9BBB0",
+    "ground": "#0A1A14"
+   }
+  }
+ ],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹1 lakh in Kalyan Jewellers on 27 May 2026 → about ₹1.86 lakh on 27 Nov 2026 (+86%: 354.8 → 659.5)",
+   "cite": "notes.md F2 + F18: Mint (86%) and Yahoo Finance KALYANKJIL.NS closes (+85.9%)"
+  },
+  {
+   "text": "₹1 lakh in gold on 27 May 2026 → under ₹80,000 on 27 Nov 2026 (about −20%: MCX ₹1,57,859 → ₹1,25,350 / ₹1,26,000)",
+   "cite": "notes.md F14, F15, F16, F18: Business Today + Goodreturns (27 May); Mint + The Open Press (27 Nov)"
+  }
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "coverTest": {
+  "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
+  "tension": "shrank",
+  "focal": "a jeweller holding two stacks at the same height: a short pile of dull gold biscuits and a tall tower of rupee note bundles with a blue gem on top",
+  "oneThing": "the same ₹1 lakh put into gold fell to under ₹80,000 while in Kalyan Jewellers shares it grew to about ₹1.86 lakh",
+  "gap": "How does a company that sells gold nearly double while gold falls?",
+  "typePx": 132,
+  "contrast": 15.8,
+  "score": 5,
+  "style": "flat editorial illustration drawn in code on bottle-green velvet: matte tarnished gold against off-white notes, one sapphire glint, grotesk claim",
+  "route": "own",
+  "build": "code",
+  "face": "code",
+  "routeWhy": "no bookmark or editor picture for v2 (artShelf: none); the reader's two ₹1 lakh need exact heights (0.79 and 1.86 of the same start), which only a drawn scene can hold; the jeweller is invented, stylised, not a real person",
+  "story": {
+   "news": "Between 27 May and 27 Nov 2026 gold fell about 20% while Kalyan Jewellers' shares rose 86%: ₹1 lakh became under ₹80,000 in gold and about ₹1.86 lakh in the jeweller",
+   "shows": "a loupe-eyed jeweller behind a velvet counter holds out both palms at the same height: in one a short pile of dull, tarnished gold biscuits sitting inside a dashed ghost of its starting height; in the other a tower of rupee bundles nearly twice its ghost, a sapphire glinting in the top strap; counter plaques read under ₹80,000 · −20% and ₹1.86 lakh · +86%",
+   "mode": "mix",
+   "why": "literal money (the reader's two ₹1 lakh, to scale, with the figures) held by a symbol of the company (the jeweller), so the cover gives the result and plants the question slide 2 opens: a gold seller up while gold fell?"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "the 50-styles grammar: flat editorial illustration, one object story, one light",
+    "ours": "our own jeweller, stacks and counter, drawn for this story"
+   },
+   {
+    "ref": "studio/posters/evening-2026-11-29-2-cover/poster.jpg",
+    "took": "the house craft: an SVG world over a numpy ground, a coverLoop that returns to the still",
+    "ours": "a different world (velvet, not smoke), a character, not an object"
+   }
+  ],
+  "lineage": "no bookmark (carousel artShelf: none; v2 of a published post keeps the post's velvet-and-brass world). The v1 peacock is retired; the new signature is the jeweller, who returns on slide 3 at the bank's scale."
+ }
+}
