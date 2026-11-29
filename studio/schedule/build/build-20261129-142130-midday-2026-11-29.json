@@ -5,6 +5,8 @@
   "item": "2026-11-29-midday",
   "prefer": "B",
   "added": "2026-11-29T14:21:30+05:30",
-  "status": "pending",
-  "by": "scheduler"
+  "status": "running",
+  "by": "scheduler",
+  "started": "2026-11-29T14:22:55+05:30",
+  "attempts": 1
 }
