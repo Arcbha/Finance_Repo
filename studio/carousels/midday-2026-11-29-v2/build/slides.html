@@ -1,0 +1,251 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Midday deep dive v2 — boardroom baize + Bombay House (29 Nov)</title>
+<link rel="stylesheet" href="../../../../engine/runtime/fonts/library.css">
+<!--
+  v2 (editor 2026-11-29): the people and the place — Bombay House photos, the two chairmen, drawn buildings, coins, a certificate. Every colour is injected from color.json (window.C, tools/render_slides.py);
+  iron gate: no hex typed here, black/white only as neutral shadow.
+  Type ladder: tag 28 · body 44 · heading 96 · one hero 200.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .slide.on{display:block}
+  .bg{position:absolute;inset:0}
+  svg.art{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:visible}
+  .col{position:absolute;left:72px;top:150px;width:936px;display:flex;flex-direction:column;align-items:flex-start}
+  .kicker{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap;margin-bottom:28px}
+  .h{max-width:936px;font:600 96px/102px 'Sentient','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin-bottom:32px}
+  .hero{max-width:936px;font:700 200px/.92 'Sentient','Satoshi',serif;letter-spacing:0;white-space:nowrap;color:var(--ink);margin:24px 0 32px -6px;position:relative}
+  .hero.dark{color:var(--acc)}
+  .hero.band{margin:48px 0 60px -6px}
+  .hero.band span{background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 92%,transparent 92%);padding:0 14px;margin-left:-14px}
+  .body{font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance;width:760px}
+  .body.soft{color:var(--soft)}
+  .gap24{margin-top:24px}.gap32{margin-top:32px}.gap40{margin-top:40px}
+  .pill{box-sizing:border-box;padding:24px 34px;border-radius:36px;background:var(--hl);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:820px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+  .li{font:600 40px/1.15 'Satoshi',sans-serif;color:var(--ink);white-space:nowrap;margin-bottom:16px;display:flex;gap:24px;position:relative}
+  .li span{white-space:nowrap}
+  .rail{margin:0 0 0 24px;padding-left:48px;border-left:4px solid var(--cnt);display:flex;flex-direction:column}
+  .li::before{content:'';position:absolute;left:-64px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--cnt)}
+  .li b{color:var(--ink);font-weight:800;width:250px;flex:none}
+  svg text{font-family:'Satoshi',sans-serif;font-weight:600}
+.ph{position:absolute;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag{position:absolute;font:700 28px/1.2 'Satoshi',sans-serif;white-space:nowrap}
+</style></head>
+<body>
+
+<section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
+  <div class="col">
+    <div class="kicker">What the books say</div>
+    <div class="h fit">Seven Tata firms<br>paid ₹449 crore.</div>
+    <div class="hero band fit"><span>₹30,705 Cr</span></div>
+    <div class="body" style="width:860px">Tata Sons is the unlisted holding company that owns the group. Their 12.1% of it is booked at about 68 times the cost.</div>
+  </div></section>
+
+<section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/midday-2026-11-29-v2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
+  <svg class="art" id="a3"></svg>
+  <div class="col" id="c3">
+    <div class="kicker">What happened</div>
+    <div class="h fit">The board meets.</div>
+    <div class="body" style="width:560px">Tata Sons' board meets Mon 30 Nov, with listing on the agenda.</div>
+    <div class="body gap24" style="width:560px">The High Court refused to stop it on 27 Nov.</div>
+    <div class="body soft gap24" style="width:560px">Listing means its shares trade on the stock exchange.</div>
+  </div>
+  </section>
+
+<section class="slide" id="s4"><div class="bg" id="g4"></div>
+  <div class="ph" id="p4" style="left:0;top:780px;width:1080px;height:570px"><img src="bh-stone.png" style="object-position:50% 38%"></div>
+  <svg class="art" id="a4"></svg>
+  <div class="col">
+    <div class="h fit" style="margin-top:24px">RBI says: list it.</div>
+    <div class="body" style="width:860px">RBI treats Tata Sons as a big non-bank lender. Those must list within 3 years.</div>
+    <div class="rail" style="margin-top:48px">
+      <div class="li"><b>Sep 2022</b><span>RBI named it a top-tier lender.</span></div>
+      <div class="li"><b>Mar 2024</b><span>It asked to drop its licence.</span></div>
+      <div class="li"><b>30 Sep 2025</b><span>The deadline passed.</span></div>
+      <div class="li"><b>Sep 2026</b><span>RBI said no.</span></div>
+    </div>
+  </div></section>
+
+<section class="slide" id="s5"><div class="bg" id="g5"></div><svg class="art" id="a5"></svg>
+  <div class="col">
+    <div class="kicker">The twist</div>
+    <div class="h fit">The money runs<br>both ways.</div>
+    <div class="hero dark fit">₹28,291 Cr</div>
+    <div class="body" style="width:900px">Tata Consultancy Services paid Tata Sons this in dividends for FY26. Tata Sons owns 71.74% of it.</div>
+  </div></section>
+
+<section class="slide" id="s6"><div class="bg" id="g6"></div><svg class="art" id="a6"></svg>
+  <div class="col">
+    <div class="kicker">Your share, in rupees</div>
+    <div class="h fit">100 Tata Chemicals<br>shares.</div>
+    <div class="hero band fit"><span>₹66,205</span></div>
+    <div class="body" style="width:900px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value.</div>
+  </div></section>
+
+<section class="slide" id="s7"><div class="bg" id="g7"></div>
+  <div class="ph" style="left:72px;top:860px;width:450px;height:330px;border-radius:24px"><img src="chandra-dark.png" style="object-position:50% 22%"></div>
+  <div class="ph" style="left:558px;top:860px;width:450px;height:330px;border-radius:24px"><img src="noel-dark.png" style="object-position:50% 25%"></div>
+  <svg class="art" id="a7"></svg>
+  <div class="col">
+    <div class="h fit" style="margin-top:24px">Two dates to watch.</div>
+    <div class="rail">
+      <div class="li"><b>Mon 30 Nov</b><span>The board meets.</span></div>
+      <div class="li"><b>Jan 2027</b><span>The court hears the case.</span></div>
+    </div>
+    <div class="body" style="font-weight:700;margin-top:32px;width:900px">Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.</div>
+    <div class="pill gap32" style="width:936px">Save this. Which Tata stock do you own?</div>
+  </div></section>
+
+<section class="slide" id="s8"><div class="bg" id="g8"></div><svg class="art" id="a8"></svg>
+  <div class="col" style="top:200px">
+    <div class="h fit">New IPO? Know<br>the price before<br>you apply.</div>
+    <div class="pill" style="width:860px">Follow Rupee Mechanics for every big listing, explained.</div>
+  </div></section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = window.C || {};
+const S = n => C.slides[n];
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, fill, size = 28, anchor = 'start', w = 600) => { const t = el('text', { x, y, fill, 'font-size': size, 'text-anchor': anchor, 'font-weight': w }, p); t.textContent = s; return t; };
+const rad = (svg, id, stops, cx = .5, cy = .5, r = .5) => { let d = svg.querySelector('defs') || el('defs', {}, svg); const g = el('radialGradient', { id, cx, cy, r }, d); stops.forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, g)); return id; };
+const ground = n => { const c = S(n), g = document.getElementById('g' + n), s = document.getElementById('s' + n);
+  g.style.background = `linear-gradient(180deg, ${c.ground[0]}, ${c.ground[1]})`;
+  s.style.setProperty('--ink', c.ink); s.style.setProperty('--soft', c.soft); s.style.setProperty('--acc', c.accent);
+  s.style.setProperty('--hl', c.highlight || c.accent); s.style.setProperty('--cnt', c.counter);
+  s.style.setProperty('--btn', C.type_dark); };
+[2, 3, 4, 5, 6, 7, 8].forEach(ground);
+document.getElementById('s8').style.setProperty('--btn', S(8).ink);
+document.getElementById('s3').style.setProperty('--btn', S(3).ground[0]);
+const depth = (svg, n) => { const c = S(n), d = svg.querySelector('defs') || el('defs', {}, svg), dp = c.depth || {};
+  const vm = dp.vignette_max ?? 0.5, gm = dp.glow_max ?? 0.3, gc = 'glow' in dp ? dp.glow : c.accent;
+  const rg = el('radialGradient', { id: 'vg' + n, cx: .5, cy: .42, r: .75 }, d);
+  [[0, 0], [.4, vm * 0.22], [1, vm]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': dp.vignette_color || '#000', 'stop-opacity': a }, rg));
+  const g = el('g', {}, svg); svg.insertBefore(g, svg.firstChild);
+  if (gc) { const gl = el('radialGradient', { id: 'gl' + n, cx: .5, cy: .5, r: .5 }, d);
+    [[0, gm], [.6, gm * 0.4], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': gc, 'stop-opacity': a }, gl));
+    el('circle', { cx: 900, cy: 1100, r: 700, fill: 'url(#gl' + n + ')' }, g); }
+  el('rect', { x: 0, y: 0, width: 1080, height: 1350, fill: 'url(#vg' + n + ')' }, svg); };
+const ruled = (svg, n, y0, y1) => { const c = S(n); for (let y = y0; y <= y1; y += 50) el('line', { x1: 0, x2: 1080, y1: y, y2: y, stroke: c.rule || c.soft, 'stroke-width': 1.5, opacity: c.rule ? 1 : .12 }, svg); };
+const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); const d = svg.querySelector('defs') || el('defs', {}, svg); const f = el('filter', { id: 'gr' }, d); el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.85', numOctaves: 2, seed: 7 }, f); el('feColorMatrix', { type: 'saturate', values: 0 }, f); el('rect', { x: 0, y: 0, width: 1080, height: 1350, filter: 'url(#gr)', opacity: .1, style: 'mix-blend-mode:overlay' }, svg); };
+
+
+// ---- slide 2: 68 coins — the ₹449 Cr paid is ONE coin, the book value is 68 of them ----
+(function () {
+  const svg = document.getElementById('a2'), c = S(2);
+  const x0 = 100, y0 = 980, dx = 52, dy = 56, r = 21;
+  for (let i = 0; i < 68; i++) {
+    const x = x0 + (i % 17) * dx, y = y0 + Math.floor(i / 17) * dy;
+    el('ellipse', { cx: x, cy: y + 5, rx: r, ry: r, fill: c.counter, opacity: .55 }, svg);
+    el('circle', { cx: x, cy: y, r, fill: i === 0 ? c.highlight : c.ground[1], stroke: c.ink, 'stroke-width': 3 }, svg);
+    el('circle', { cx: x, cy: y, r: r - 7, fill: 'none', stroke: c.ink, 'stroke-width': 1.5, opacity: .45 }, svg);
+  }
+  el('path', { d: `M${x0} ${y0 - 30} L${x0} ${y0 - 58}`, stroke: c.ink, 'stroke-width': 3 }, svg);
+  txt(svg, x0 - 22, y0 - 70, 'Paid: 1 coin, ₹449 Cr', c.ink, 28, 'start', 700);
+  txt(svg, 1008, y0 + 3 * dy + 76, 'Book value, Mar 2025: 68 coins', c.ink, 28, 'end', 700);
+  grain(svg);
+})();
+
+// ---- slide 3: follow footer (verdigris) over the poster-artist's boardroom ----
+(function () {
+  const svg = document.getElementById('a3'), c = S(3), k = c.follow;
+  txt(svg, 72, 1150, 'Follow Rupee Mechanics', k, 40, 'start', 700);
+  txt(svg, 72, 1200, "for the day's biggest market story, in plain English.", k, 28, 'start', 600);
+})();
+
+// ---- slide 4: Bombay House under RBI's stamp ----
+(function () {
+  const svg = document.getElementById('a4'), c = S(4), d = svg.querySelector('defs') || el('defs', {}, svg);
+  const lg = el('linearGradient', { id: 'f4', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  [[0, 1], [.35, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': c.ground[1], 'stop-opacity': a }, lg));
+  el('rect', { x: 0, y: 780, width: 1080, height: 570, fill: 'url(#f4)' }, svg);
+  const g = el('g', { transform: 'translate(760 1010) rotate(-9)' }, svg);
+  el('rect', { x: -230, y: -62, width: 460, height: 124, rx: 18, fill: c.ground[0], opacity: .9 }, g);
+  el('rect', { x: -230, y: -62, width: 460, height: 124, rx: 18, fill: 'none', stroke: c.accent, 'stroke-width': 7 }, g);
+  el('rect', { x: -216, y: -48, width: 432, height: 96, rx: 12, fill: 'none', stroke: c.accent, 'stroke-width': 2.5 }, g);
+  txt(g, 0, 16, 'List within 3 years', c.accent, 44, 'middle', 800);
+  el('rect', { x: 60, y: 1222, width: 548, height: 52, rx: 12, fill: c.ground[0] }, svg);
+  txt(svg, 78, 1258, "Bombay House, Tata Sons' head office", c.ink, 28, 'start', 700);
+  grain(svg);
+})();
+
+// ---- slide 5 (WILD): a river of rupee notes from the TCS tower to Bombay House, a thin verdigris thread back ----
+(function () {
+  const svg = document.getElementById('a5'), c = S(5), base = 1250;
+  // TCS: a glass tower
+  el('rect', { x: 96, y: base - 300, width: 190, height: 300, fill: c.ground[1], stroke: c.soft, 'stroke-width': 3 }, svg);
+  for (let r = 0; r < 11; r++) for (let k = 0; k < 4; k++) el('rect', { x: 112 + k * 42, y: base - 284 + r * 26, width: 30, height: 14, fill: c.counter, opacity: (r + k) % 3 ? .28 : .6 }, svg);
+  // Bombay House: a stone block with cornice and arched door
+  const bx = 720, bw = 290, bh = 250;
+  el('rect', { x: bx, y: base - bh, width: bw, height: bh, fill: c.soft, opacity: .92 }, svg);
+  el('rect', { x: bx - 12, y: base - bh - 18, width: bw + 24, height: 22, fill: c.ink }, svg);
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) el('rect', { x: bx + 20 + k * 45, y: base - bh + 22 + r * 46, width: 24, height: 30, fill: c.ground[1] }, svg);
+  el('path', { d: `M${bx + 120} ${base} v-44 a25 25 0 0 1 50 0 v44 Z`, fill: c.ground[1] }, svg);
+  // the river of notes (dividends) TCS → Tata Sons
+  const P = t => { const x = (1 - t) ** 2 * 290 + 2 * (1 - t) * t * 500 + t * t * 715, y = (1 - t) ** 2 * (base - 270) + 2 * (1 - t) * t * (base - 470) + t * t * (base - 230); return [x, y]; };
+  for (let i = 0; i < 16; i++) { const t = i / 15, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + .01)), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + (i % 2 ? 10 : -10);
+    const g = el('g', { transform: `translate(${x} ${y}) rotate(${a})` }, svg);
+    el('rect', { x: -26, y: -14, width: 52, height: 28, rx: 3, fill: c.accent }, g);
+    el('circle', { cx: 0, cy: 0, r: 8, fill: 'none', stroke: c.ground[1], 'stroke-width': 2.5 }, g); }
+  txt(svg, 505, base - 420, 'dividends, FY26', c.accent, 28, 'middle', 700);
+  // a thin dashed thread back: a say in the group
+  el('path', { d: `M715 ${base - 40} C 560 ${base - 10}, 440 ${base - 10}, 292 ${base - 40}`, stroke: c.counter, 'stroke-width': 4, fill: 'none', 'stroke-dasharray': '4 12', 'stroke-linecap': 'round' }, svg);
+  txt(svg, 505, base - 40, 'a say in the group', c.counter, 28, 'middle', 600);
+  txt(svg, 96, base + 40, 'Tata Consultancy Services', c.ink, 28, 'start', 700);
+  txt(svg, 1010, base + 40, 'Tata Sons', c.ink, 28, 'end', 700);
+  grain(svg);
+})();
+
+// ---- slide 6: the share certificate, its slice of Tata Sons and the blank price tag ----
+(function () {
+  const svg = document.getElementById('a6'), c = S(6), y = 980, h = 270;
+  el('rect', { x: 72, y, width: 936, height: h, rx: 16, fill: c.ground[1], stroke: c.ink, 'stroke-width': 3 }, svg);
+  for (let i = 0; i < 3; i++) el('rect', { x: 86 + i * 8, y: y + 14 + i * 8, width: 908 - i * 16, height: h - 28 - i * 16, rx: 10, fill: 'none', stroke: c.counter, 'stroke-width': 1.5, opacity: .6 }, svg);
+  let w = ''; for (let x = 120; x <= 620; x += 10) w += `${x === 120 ? 'M' : 'L'}${x} ${y + 150 + 10 * Math.sin(x / 18)}`; el('path', { d: w, stroke: c.counter, 'stroke-width': 2, fill: 'none', opacity: .7 }, svg);
+  txt(svg, 120, y + 80, 'Tata Chemicals · 100 shares', c.ink, 28, 'start', 800);
+  txt(svg, 120, y + 216, '2.53% of Tata Sons: ₹6,400 Cr at book', c.ink, 28, 'start', 700);
+  el('circle', { cx: 760, cy: y + 120, r: 70, fill: 'none', stroke: c.accent, 'stroke-width': 5 }, svg);
+  el('circle', { cx: 760, cy: y + 120, r: 56, fill: 'none', stroke: c.accent, 'stroke-width': 2 }, svg);
+  txt(svg, 760, y + 130, 'Tata', c.accent, 28, 'middle', 800);
+  // the price tag on a string: no market price yet
+  el('path', { d: `M830 ${y + 120} C 870 ${y + 150}, 880 ${y + 170}, 890 ${y + 190}`, stroke: c.ink, 'stroke-width': 3, fill: 'none' }, svg);
+  const g = el('g', { transform: `translate(900 ${y + 190}) rotate(14)` }, svg);
+  el('path', { d: 'M-10 0 L30 -34 L120 -34 L120 34 L30 34 Z', fill: c.highlight, stroke: c.ink, 'stroke-width': 3 }, g);
+  el('circle', { cx: 18, cy: 0, r: 7, fill: c.ground[1], stroke: c.ink, 'stroke-width': 2 }, g);
+  txt(g, 76, 12, '₹ ?', c.ink, 36, 'middle', 800);
+  grain(svg);
+})();
+
+// ---- slide 7: the two chairmen, the two dates ----
+(function () {
+  const svg = document.getElementById('a7'), c = S(7);
+  [[72, 'N. Chandrasekaran, Tata Sons'], [558, 'Noel Tata, Tata Trusts']].forEach(([x, l]) => {
+    el('rect', { x, y: 860, width: 450, height: 330, rx: 24, fill: 'none', stroke: c.hairline || c.soft, 'stroke-width': 2, opacity: .5 }, svg);
+    txt(svg, x, 1236, l, c.ink, 28, 'start', 700); });
+  el('rect', { x: 72, y: 1170, width: 450, height: 20, fill: c.accent }, svg);
+  el('rect', { x: 558, y: 1170, width: 450, height: 20, fill: c.counter }, svg);
+  grain(svg);
+})();
+
+// ---- slide 8: the price tag hanging off Bombay House, still blank ----
+(function () {
+  const svg = document.getElementById('a8'), c = S(8), bx = 120, by = 820;
+  for (let r = 0; r < 5; r++) for (let k = 0; k < 8; k++) el('rect', { x: bx + 20 + k * 108, y: by + 40 + r * 100, width: 46, height: 64, rx: 4, fill: 'none', stroke: c.ink, 'stroke-width': 2, opacity: .18 }, svg);
+  el('line', { x1: bx - 40, x2: bx + 900, y1: by, y2: by, stroke: c.ink, 'stroke-width': 4, opacity: .22 }, svg);
+  el('line', { x1: bx - 40, x2: bx + 900, y1: by + 14, y2: by + 14, stroke: c.ink, 'stroke-width': 2, opacity: .18 }, svg);
+  el('path', { d: `M760 ${by} C 770 ${by + 60}, 760 ${by + 110}, 742 ${by + 150}`, stroke: c.ink, 'stroke-width': 4, fill: 'none' }, svg);
+  const g = el('g', { transform: `translate(740 ${by + 160}) rotate(-12)` }, svg);
+  el('path', { d: 'M0 -14 L-70 30 L-70 230 L70 230 L70 30 Z', fill: c.highlight, stroke: c.ink, 'stroke-width': 4 }, g);
+  el('circle', { cx: 0, cy: 18, r: 10, fill: c.ground[0], stroke: c.ink, 'stroke-width': 3 }, g);
+  txt(g, 0, 150, '₹ ?', c.ink, 72, 'middle', 800);
+  grain(svg);
+})();
+
+function fitAll(sec) { sec.querySelectorAll('.fit').forEach(e => { let s = e.classList.contains('hero') ? 200 : 96; e.style.fontSize = s + 'px'; while (e.scrollWidth > 936 && s > 40) { s -= 2; e.style.fontSize = s + 'px'; } }); }
+function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', s.id === 's' + n)); fitAll(document.getElementById('s' + n)); }
+function seek() {}
+</script>
+</body></html>
