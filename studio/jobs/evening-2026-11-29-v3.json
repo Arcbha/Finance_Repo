@@ -10,17 +10,21 @@
   {
    "stage": "slides-peacock",
    "at": "2026-11-29T08:04:49Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-29T08:10:09Z"
   }
  ],
  "command": "Kalyan Jewellers v3: new colorist (Coolors seeds) + peacocks, editor 2026-11-29",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides-peacock",
- "next": "colorist palette → render slides, poster-artist cover+s3",
- "updated": "2026-11-29T08:04:50Z",
+ "stage": "slides",
+ "next": "poster-artist: v3 cover + s3 with peacocks, recoloured",
+ "updated": "2026-11-29T08:10:10Z",
  "branch": "ccr-4d20d952-xlqpe8",
  "where": "chat",
- "agent": "colorist",
- "progress": "1/6",
+ "agent": "poster-artist",
+ "progress": "2/6",
  "session_url": "https://claude.ai/code/session_018j86vutS2fEhRXjskeD9FW"
 }

@@ -44,13 +44,13 @@
    "source": "claude:poster-artist cover (loop)",
    "chromeInk": "light",
    "chromeColors": {
-    "wm": "#A9BBB0",
-    "brand": "#EEF2EC",
-    "swipe": "#5A7BFF"
+    "wm": "#B8B6D4",
+    "brand": "#F5EDE6",
+    "swipe": "#24DED4"
    },
    "palette": {
-    "ground": "#0A1A14",
-    "accent": "#5A7BFF"
+    "ground": "#080A2C",
+    "accent": "#24DED4"
    },
    "coverTest": {
     "claim": "Same ₹1 lakh: gold shrank, Kalyan Jewellers nearly doubled.",
@@ -101,8 +101,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#E6DBB8",
-    "accent": "#13308C"
+    "ground": "#F2D6C6",
+    "accent": "#00515A"
    },
    "kind": "versus",
    "look": "two-bundles-tray",
@@ -138,9 +138,9 @@
    ],
    "cite": "notes.md F2 (Kalyan Jewellers +86%, 27 May–27 Nov: Mint + Yahoo), F14 and F15 (gold on MCX ₹1,57,859 → ₹1,25,350/₹1,26,000: about −20%, computed; ₹1 lakh maths computed from these)",
    "chromeColors": {
-    "wm": "#1E281B",
-    "brand": "#0C1A14",
-    "swipe": "#13308C"
+    "wm": "#2E2944",
+    "brand": "#120F30",
+    "swipe": "#00515A"
    }
   },
   {
@@ -150,8 +150,8 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#12291F",
-    "accent": "#5A7BFF"
+    "ground": "#111850",
+    "accent": "#24DED4"
    },
    "kind": "character",
    "look": "borrowed-gold-scale",
@@ -180,9 +180,9 @@
    ],
    "cite": "notes.md F9 (gold metal loans, two sources)",
    "chromeColors": {
-    "wm": "#A9BBB0",
-    "brand": "#EEF2EC",
-    "swipe": "#5A7BFF"
+    "wm": "#B8B6D4",
+    "brand": "#F5EDE6",
+    "swipe": "#24DED4"
    }
   },
   {
@@ -192,8 +192,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#DCCFA6",
-    "accent": "#13308C"
+    "ground": "#E8C6B2",
+    "accent": "#00515A"
    },
    "kind": "document",
    "look": "results-sheet-stamp",
@@ -233,9 +233,9 @@
    ],
    "cite": "notes.md F5 (Q2: revenue ₹10,322 crore +31%, profit ₹427 crore +64%), F6 (₹73 crore one-time land gain), F11 (first 40 days of Q3), F13",
    "chromeColors": {
-    "wm": "#1E281B",
-    "brand": "#0C1A14",
-    "swipe": "#13308C"
+    "wm": "#2E2944",
+    "brand": "#120F30",
+    "swipe": "#00515A"
    }
   },
   {
@@ -245,8 +245,8 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#0C1430",
-    "accent": "#8FA6FF"
+    "ground": "#1A0F0B",
+    "accent": "#7FEDE3"
    },
    "kind": "data-art",
    "look": "fee-coin-shrinks",
@@ -285,9 +285,9 @@
    ],
    "cite": "notes.md F10 (making charges up to 25%), F14 and F15 (gold 27 May / 27 Nov; the 10% example computed: ₹15,786 ≈ ₹15,800, ₹12,535 ≈ ₹12,500)",
    "chromeColors": {
-    "wm": "#A9BBB0",
-    "brand": "#EEF2EC",
-    "swipe": "#5A7BFF"
+    "wm": "#B8B6D4",
+    "brand": "#F5EDE6",
+    "swipe": "#24DED4"
    }
   },
   {
@@ -297,8 +297,8 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#E6DBB8",
-    "accent": "#13308C"
+    "ground": "#F2D6C6",
+    "accent": "#00515A"
    },
    "kind": "chart",
    "look": "peers-from-one-baseline",
@@ -338,9 +338,9 @@
    ],
    "cite": "notes.md F3 (2026 so far: Kalyan Jewellers +36%, Titan +15%, Senco Gold −6%: Mint + Yahoo), F17 (Titan owns Tanishq)",
    "chromeColors": {
-    "wm": "#1E281B",
-    "brand": "#0C1A14",
-    "swipe": "#13308C"
+    "wm": "#2E2944",
+    "brand": "#120F30",
+    "swipe": "#00515A"
    }
   },
   {
@@ -350,8 +350,8 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#0A1A14",
-    "accent": "#5A7BFF"
+    "ground": "#080A2C",
+    "accent": "#24DED4"
    },
    "kind": "photo",
    "look": "chairman-in-showroom",
@@ -379,17 +379,17 @@
    ],
    "cite": "notes.md F13 (Dec-quarter results Jan–Feb), photo: Business Today 2020 (notes.md § Photo v2)",
    "chromeColors": {
-    "wm": "#A9BBB0",
-    "brand": "#EEF2EC",
-    "swipe": "#5A7BFF"
+    "wm": "#B8B6D4",
+    "brand": "#F5EDE6",
+    "swipe": "#24DED4"
    }
   },
   {
    "type": "end",
    "chromeInk": "dark",
    "palette": {
-    "ground": "#E6DBB8",
-    "accent": "#13308C"
+    "ground": "#F2D6C6",
+    "accent": "#00515A"
    },
    "look": "brass-ring-close",
    "slot": "follow",
@@ -405,9 +405,9 @@
     "Follow Rupee Mechanics so every big move makes sense."
    ],
    "chromeColors": {
-    "wm": "#3F4A3A",
-    "brand": "#0C1A14",
-    "swipe": "#13308C"
+    "wm": "#34304E",
+    "brand": "#120F30",
+    "swipe": "#00515A"
    },
    "clip": {
     "src": "studio/carousels/evening-2026-11-29/build/slide-8.png",

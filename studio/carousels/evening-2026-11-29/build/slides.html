@@ -49,7 +49,7 @@
   </div>
   <div class="col" style="top:1090px"><div class="open"><span class="hl">A gold seller, up while gold fell?</span></div></div></section>
 
-<section class="slide" id="s3"><div class="bg" id="g3"></div><img src="../../../posters/evening-2026-11-29-v2-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
+<section class="slide" id="s3"><div class="bg" id="g3"></div><img src="../../../posters/evening-2026-11-29-v3-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px"></section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
@@ -132,18 +132,23 @@ let fid = 0;
 const feather = (svg, x, y, L, ang, op = 1, opt = {}) => { const P = PK(), tr = P.train || [C.tint, C.base], E = P.eye || {}, d = svg.querySelector('defs') || el('defs', {}, svg), id = 'fb' + (fid++);
   const g = el('g', { transform: `translate(${x} ${y}) rotate(${ang})`, opacity: op }, svg);
   const bg = el('linearGradient', { id, x1: 0, y1: 1, x2: 0, y2: 0 }, d);
-  [[0, tr[tr.length - 1]], [.55, tr[0]], [1, tr[Math.min(1, tr.length - 1)]]].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, bg));
+  [[0, tr[tr.length - 1]], [.18, tr[0]], [.72, tr[Math.min(1, tr.length - 1)]], [1, tr[0]]].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, bg));
   // barbs: loose filaments, longest where the eye sits, drawn as thin curves both sides of the shaft
-  for (let i = 4; i < 64; i++) { const t = i / 64, yy = -L * t, w = L * .2 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (opt.wide || 1);
-    for (const s of [-1, 1]) el('path', { d: `M0 ${yy.toFixed(1)} Q${(s * w * .55).toFixed(1)} ${(yy - L * .02).toFixed(1)} ${(s * w).toFixed(1)} ${(yy - L * .06).toFixed(1)}`, fill: 'none', stroke: `url(#${id})`, 'stroke-width': Math.max(1.2, L / 260), opacity: .55 + .4 * t }, g); }
+  const N = 96;
+  for (let i = 6; i < N; i++) { const t = i / N, yy = -L * t, w = L * .24 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.12)), .8) * (opt.wide || 1);
+    for (const s of [-1, 1]) el('path', { d: `M0 ${yy.toFixed(1)} Q${(s * w * .5).toFixed(1)} ${(yy - L * .015).toFixed(1)} ${(s * w).toFixed(1)} ${(yy - L * .07 * (1 - t * .4)).toFixed(1)}`, fill: 'none', stroke: `url(#${id})`, 'stroke-width': Math.max(1.6, L / 190), 'stroke-linecap': 'round', opacity: .7 + .3 * t }, g); }
   el('path', { d: `M0 0 Q${L * .03} ${-L * .5} 0 ${-L}`, fill: 'none', stroke: E.ring || tr[0], 'stroke-width': Math.max(2, L / 150), opacity: .9 }, g);
   // the eye: outer halo, metallic ring, inner band, dark heart-shaped core, one catch-light
   const ey = -L * .8, s = L * (opt.eye || 1);
-  el('ellipse', { cx: 0, cy: ey, rx: s * .15, ry: s * .2, fill: E.outer || tr[0] }, g);
-  el('ellipse', { cx: 0, cy: ey + s * .012, rx: s * .115, ry: s * .155, fill: E.ring || C.accent }, g);
-  el('ellipse', { cx: 0, cy: ey + s * .025, rx: s * .08, ry: s * .108, fill: E.inner || C.accent }, g);
-  el('path', { d: `M0 ${ey + s * .1} C${-s * .085} ${ey + s * .04} ${-s * .06} ${ey - s * .05} 0 ${ey - s * .02} C${s * .06} ${ey - s * .05} ${s * .085} ${ey + s * .04} 0 ${ey + s * .1} Z`, fill: E.core || C.base }, g);
-  el('ellipse', { cx: -s * .025, cy: ey - s * .005, rx: s * .012, ry: s * .02, fill: E.light || C.type, opacity: .7 }, g);
+  // egg-shaped bands (narrow at the tip, full toward the base), each sitting lower than the last: the real eye's nesting
+  const egg = (dy, rx, ry, fill, extra = {}) => el('path', { d: `M0 ${ey + dy - ry} C${rx * .8} ${ey + dy - ry} ${rx * 1.05} ${ey + dy + ry * .2} ${rx * .55} ${ey + dy + ry * .8} C${rx * .25} ${ey + dy + ry * 1.05} ${-rx * .25} ${ey + dy + ry * 1.05} ${-rx * .55} ${ey + dy + ry * .8} C${-rx * 1.05} ${ey + dy + ry * .2} ${-rx * .8} ${ey + dy - ry} 0 ${ey + dy - ry} Z`, fill, ...extra }, g);
+  egg(0, s * .16, s * .2, E.outer || tr[0]);
+  egg(s * .02, s * .12, s * .15, E.ring || C.accent);
+  egg(s * .035, s * .085, s * .108, E.inner || C.accent);
+  // the heart: deep neck-blue, not a black pupil, with a cobalt sheen line — no catch-light (it read as an eyeball)
+  const nk = P.neck || [E.core || C.base, E.core || C.base];
+  el('path', { d: `M0 ${ey + s * .115} C${-s * .075} ${ey + s * .06} ${-s * .07} ${ey - s * .03} ${-s * .03} ${ey - s * .025} C${-s * .012} ${ey - s * .022} 0 ${ey - s * .005} 0 ${ey + s * .005} C0 ${ey - s * .005} ${s * .012} ${ey - s * .022} ${s * .03} ${ey - s * .025} C${s * .07} ${ey - s * .03} ${s * .075} ${ey + s * .06} 0 ${ey + s * .115} Z`, fill: E.core || C.base }, g);
+  el('path', { d: `M${-s * .035} ${ey + s * .01} Q${-s * .03} ${ey + s * .06} 0 ${ey + s * .09}`, fill: 'none', stroke: nk[1], 'stroke-width': Math.max(1.5, s / 160), opacity: .9 }, g);
   return g; };
 // an engraved feather eye on the brass sheet (replaces v2's round guilloché): concentric teardrops, low opacity, never behind small type
 const eyeEngrave = (svg, cx, cy, rings, col, op) => { const g = el('g', { opacity: op }, svg);
