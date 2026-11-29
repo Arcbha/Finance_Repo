@@ -39,14 +39,14 @@ slides = [
     cover,
     clip(2, look="ledger-cost-vs-book-bars", slot="data", component="LOCK-IN", art="a ruled bahi-khata page with a tiny cost bar against a full book-value bar",
          source="data:cost vs book value bars",
-         copy=["What the books say", "Seven Tata firms paid ₹449 crore.", "₹30,705 Cr", "Today's book value of their 12.1% of Tata Sons: about 68 times the cost.",
+         copy=["What the books say", "Seven Tata firms paid ₹449 crore.", "₹30,705 Cr", "Tata Sons is the unlisted holding company that owns the group. Their 12.1% of it is booked at about 68 times the cost.",
                "The books carry it at ₹30,705 crore as of March 2025."],
          cite="notes.md rows 8 (12.1%, seven listed Tata companies), 9 (₹449.13 Cr cost, ₹30,705 Cr book, Mar 2025)"),
     clip(3, look="open-ledger-empty-price-box", slot="signature-follow", component="BODY 1", source="poster-artist: studio/posters/midday-2026-11-29-s3",
          art="the cover's ledger lying open for the 30 Nov board meeting, the Market price amount box empty, highlighter hovering, 'subject to final orders' bracket",
          textOn="open-space", follow="updates-why", followStyle="ink", followCarrier="a plain accent line at the foot of the ledger desk, under the loose cord",
-         copy=["What happened", "Board votes tomorrow.", "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
-               "The High Court refused to stop it on 27 Nov.", "Follow Rupee Mechanics", "for the day's biggest market story, in plain English."],
+         copy=["What happened", "The board meets.", "Tata Sons' board meets Mon 30 Nov, with listing on the agenda.",
+               "The High Court refused to stop it on 27 Nov.", "Listing means its shares trade on the stock exchange.", "Follow Rupee Mechanics", "for the day's biggest market story, in plain English."],
          coverEcho={"element": "the sealed Tata Sons ledger and its highlighter", "cover": "shut and sealed, price highlighted as a blank '₹ ?'",
                     "s3": "open on the 30 Nov board-meeting page, the amount box empty, pen hovering", "context": "the price is about to be written, not written"},
          cite="notes.md rows 1 (board meets 30 Nov, listing on agenda), 2 (High Court refused interim relief, 27 Nov)"),
@@ -62,13 +62,13 @@ slides = [
          cite="notes.md rows 16 (71.74% of Tata Consultancy Services), 17 (₹28,291 Cr dividend, FY26)"),
     clip(6, look="book-vs-empty-market-bar", slot="proof", component="BODY 2", art="a filled book-value bar above a dashed empty market-price bar",
          source="data:book value vs missing market price",
-         copy=["Your share, in rupees", "100 Tata Chemicals shares.", "₹66,205", "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value.",
-               "Today it has no market price."],
+         copy=["Your share, in rupees", "100 Tata Chemicals shares.", "₹66,205", "Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. Tata Steel and Tata Motors own 3.06% each.",
+               "A listing would give it a market price."],
          cite="notes.md rows 8 (Tata Chemicals 2.53%), 9 (Tata Sons book ~₹2.54 lakh crore); Prices (Tata Chemicals ₹662.05, 27 Nov, NSE + Yahoo agree); Derived: 100 × 662.05; 2.53% × 2.54 lakh Cr"),
     clip(7, look="ledger-watch-rail", slot="explainer", component="CLOSING", art="ruled ledger page with a three-step watch rail", source="data:watch rail",
          cta="Save this. Which Tata stock do you own?",
-         copy=["Two dates to watch.", "Mon 30 Nov: The board meets.", "Jan 2027: The court gives final orders.",
-               "Tomorrow a board votes on one company. The bill, or the bonus, lands in the ones you own.", "Save this. Which Tata stock do you own?"],
+         copy=["Two dates to watch.", "Mon 30 Nov: The board meets.", "Jan 2027: The court hears the case.",
+               "Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.", "Save this. Which Tata stock do you own?"],
          cite="notes.md rows 1 (board 30 Nov), 2 (court: outcome subject to final orders), 3 (January 2027)"),
     clip(8, look="ledger-glow-close", slot="follow", component="CTA", type="end", art="ruled ledger lines under a soft lemon glow", follow="ipo-know-price",
          line="New IPO? Know the price before you apply.", cta="Follow Rupee Mechanics for every big listing, explained.",
@@ -83,7 +83,7 @@ caption = ("Tata Sons may get a market price for the first time. Its board meets
            "The money runs the other way too: Tata Consultancy Services paid Tata Sons ₹28,291 crore in dividends for FY26.\n\n"
            "RBI wants it listed within 3 years of being classed a large non-bank lender; that deadline passed on 30 September 2025. "
            "The Bombay High Court refused to stop Monday's meeting, and any outcome stays subject to its final orders, with a hearing in January 2027.\n\n"
-           "Your share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet.\n\n"
+           "Your share, as an example: 100 Tata Chemicals shares were ₹66,205 at Friday's close. The company's 2.53% of Tata Sons is about ₹6,400 crore at book value, with no market price yet; a listing would give it one. Tata Steel and Tata Motors own 3.06% each. Over the week to Friday's close Tata Chemicals rose 3.6% and Tata Steel fell 7.9%; no source ties those moves to this news.\n\n"
            "Which Tata stock do you own? Tell us in the comments. Follow Rupee Mechanics for every big listing, explained.\n\n"
            "Not investment advice.")
 data = {"story": SLUG, "title": "Tata Sons may get a price tag", "theme": "paper", "facts": NOTES,

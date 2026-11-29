@@ -35,14 +35,17 @@
   {
    "stage": "audit",
    "at": "2026-11-29T10:11:11Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-29T10:16:41Z"
   }
  ],
  "command": "/deepdive midday 2026-11-29",
  "pipeline": "carousel",
- "status": "open",
- "stage": "audit",
- "next": "desk-editor final",
- "updated": "2026-11-29T10:11:11Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-29T10:16:41Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",

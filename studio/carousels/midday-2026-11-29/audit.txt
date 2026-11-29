@@ -1,11 +1,11 @@
 PASS
-carousel midday-2026-11-29 · 8 slides · theme paper · 2026-11-29 10:11 UTC
+carousel midday-2026-11-29 · 8 slides · theme paper · 2026-11-29 10:16 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 7 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:7/38 2:37/50 3:39/50 4:46/50 5:26/38 6:34/50 7:43/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:7/38 2:46/50 3:48/50 4:46/50 5:26/38 6:44/50 7:41/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -19,10 +19,10 @@ carousel midday-2026-11-29 · 8 slides · theme paper · 2026-11-29 10:11 UTC
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · bahi-khata-highlighter → ledger-cost-vs-book-bars → open-ledger-empty-price-box → rbi-window-rail → stitched-cloth-two-way-money → book-vs-empty-market-bar → ledger-watch-rail → ledger-glow-close · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · stitched-cloth-two-way-money (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✓ Palette rotation · 8 palettes, new vs 45 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Palette rotation · 8 palettes, new vs 37 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Sentient is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.6/24% · 2: 2.3/47% · 3: 4.6/38% · 4: 1.9/49% · 5: 3.3/44% · 6: 3.7/33% · 7: 2.2/37% · 8: 3.9/38% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.6/24% · 2: 2.4/45% · 3: 4.6/37% · 4: 1.9/49% · 5: 3.3/44% · 6: 3.7/29% · 7: 2.2/37% · 8: 3.9/38% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · no multi-word names in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Two real sources · 0 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
@@ -35,7 +35,7 @@ carousel midday-2026-11-29 · 8 slides · theme paper · 2026-11-29 10:11 UTC
 ✓ Cover drives the story · mix · shows: the Tata Sons account book still tied shut with cord and a wax seal, its label's 'Market price' left blank as '₹ ?' and already marked with a highlighter, the pen resting at the stroke's end as if about to write the number · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 7 words · 1 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-✓ Whitespace · lines/text-height per slide 1:0l/22% 2:3l/42% 3:6l/29% 4:10l/29% 5:4l/41% 6:4l/42% 7:9l/33% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Whitespace · lines/text-height per slide 1:0l/22% 2:4l/46% 3:10l/46% 4:10l/29% 5:4l/41% 6:5l/46% 7:9l/33% 8:3l/34% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)

@@ -38,17 +38,17 @@
     <div class="kicker">What the books say</div>
     <div class="h fit">Seven Tata firms<br>paid ₹449 crore.</div>
     <div class="hero band fit"><span>₹30,705 Cr</span></div>
-    <div class="body" style="width:860px">Today's book value of their 12.1% of Tata Sons: about 68 times the cost.</div>
+    <div class="body" style="width:860px">Tata Sons is the unlisted holding company that owns the group. Their 12.1% of it is booked at about 68 times the cost.</div>
   </div></section>
 
 <section class="slide" id="s3"><div class="bg" id="g3"></div><img id="poster3" src="../../../posters/midday-2026-11-29-s3/poster.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
   <svg class="art" id="a3"></svg>
   <div class="col">
     <div class="kicker">What happened</div>
-    <div class="h fit">Board votes tomorrow.</div>
+    <div class="h fit">The board meets.</div>
     <div class="body" style="width:936px">Tata Sons' board meets Mon 30 Nov, with listing on the agenda.</div>
   </div>
-  <div class="body" style="position:absolute;left:72px;top:760px;width:330px">The High Court refused to stop it on 27 Nov.</div>
+  <div class="body" style="position:absolute;left:72px;top:640px;width:330px">The High Court refused to stop it on 27 Nov.<div style="margin-top:24px;color:var(--soft)">Listing means its shares trade on the stock exchange.</div></div>
   </section>
 
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
@@ -76,7 +76,7 @@
     <div class="kicker">Your share, in rupees</div>
     <div class="h fit">100 Tata Chemicals<br>shares.</div>
     <div class="hero dark fit">₹66,205</div>
-    <div class="body" style="width:860px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value.</div>
+    <div class="body" style="width:860px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. Tata Steel and Tata Motors own 3.06% each.</div>
   </div></section>
 
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
@@ -84,9 +84,9 @@
     <div class="h fit" style="margin-top:56px">Two dates to watch.</div>
     <div class="rail">
       <div class="li"><b>Mon 30 Nov</b><span>The board meets.</span></div>
-      <div class="li"><b>Jan 2027</b><span>The court gives final orders.</span></div>
+      <div class="li"><b>Jan 2027</b><span>The court hears the case.</span></div>
     </div>
-    <div class="body" style="font-weight:700;margin-top:40px;width:900px">Tomorrow a board votes on one company. The bill, or the bonus, lands in the ones you own.</div>
+    <div class="body" style="font-weight:700;margin-top:40px;width:900px">Tomorrow a board meets on one company. Its decision stays subject to the court's final orders.</div>
     <div class="pill gap32" style="width:936px">Save this. Which Tata stock do you own?</div>
   </div></section>
 
@@ -128,7 +128,7 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); c
   const svg = document.getElementById('a2'), c = S(2);
   ruled(svg, 2, 100, 1300);
   el('line', { x1: 56, x2: 56, y1: 0, y2: 1350, stroke: c.loss, 'stroke-width': 2, opacity: .5 }, svg);
-  const y0 = 910;
+  const y0 = 960;
   txt(svg, 72, y0, 'Paid', c.ink, 28, 'start', 700);
   el('rect', { x: 72, y: y0 + 20, width: 936, height: 40, rx: 8, fill: c.rule }, svg);
   el('rect', { x: 72, y: y0 + 20, width: 14, height: 40, rx: 4, fill: c.ink }, svg);
@@ -180,13 +180,13 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); c
 
 // ---- slide 6: book value bar vs the empty market-price bar ----
 (function () {
-  const svg = document.getElementById('a6'), c = S(6), y0 = 930;
+  const svg = document.getElementById('a6'), c = S(6), y0 = 960;
   txt(svg, 72, y0, '2.53% of Tata Sons, at book value', c.ink, 28, 'start', 700);
   el('rect', { x: 72, y: y0 + 20, width: 936, height: 52, rx: 10, fill: c.accent }, svg);
   txt(svg, 90, y0 + 58, '₹6,400 Cr', c.ground[0], 28, 'start', 700);
-  txt(svg, 72, y0 + 140, 'Today it has no market price.', c.ink, 28, 'start', 700);
-  el('rect', { x: 72, y: y0 + 160, width: 936, height: 52, rx: 10, fill: 'none', stroke: c.counter, 'stroke-width': 4, 'stroke-dasharray': '14 12' }, svg);
-  txt(svg, 90, y0 + 198, '₹ ?', c.counter, 28, 'start', 700);
+  txt(svg, 72, y0 + 120, 'A listing would give it a market price.', c.ink, 28, 'start', 700);
+  el('rect', { x: 72, y: y0 + 140, width: 936, height: 52, rx: 10, fill: 'none', stroke: c.counter, 'stroke-width': 4, 'stroke-dasharray': '14 12' }, svg);
+  txt(svg, 90, y0 + 178, '₹ ?', c.counter, 28, 'start', 700);
   grain(svg);
 })();
 
