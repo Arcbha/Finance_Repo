@@ -851,8 +851,13 @@ def follow3_problems(slug, slides):
     lines = {l["id"]: l for l in F.lib()["lines"]}
     if line not in lines:
         probs.append("slide 3 has no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
-    elif line in F.resting(slug):
+    elif line in F.resting(slug) and line != F.FALLBACK:
         probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+    if line in lines:
+        ok, tags = F.fits_story(slug, line)
+        if not ok:
+            probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
+                         f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
     burnt = " ".join(str(x) for x in (s3.get("copy") or [s3.get("title", ""), s3.get("line", ""), s3.get("cta", "")]))
     if "Follow Rupee Mechanics" not in burnt:
         probs.append("no \"Follow Rupee Mechanics\" on slide 3")
@@ -1189,8 +1194,13 @@ def follow_problems(slug, slides):
     lines = {l["id"]: l for l in F.lib()["lines"]}
     if line not in lines:
         probs.append("no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
-    elif line in F.resting(slug):
+    elif line in F.resting(slug) and line != F.FALLBACK:
         probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+    if line in lines:
+        ok, tags = F.fits_story(slug, line)
+        if not ok:
+            probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
+                         f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
     burnt = " ".join(str(x) for x in (last.get("copy") or [last.get("line", ""), last.get("cta", "")]))
     if "Rupee Mechanics" not in burnt:
         probs.append("no \"Follow Rupee Mechanics\" on the slide")
@@ -1926,7 +1936,7 @@ def audit(slug, d, spec, slides, theme, meas):
     if follow_rule:
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
-              "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
+              "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id that fits THIS story (else the general `stay-ahead`), not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
     check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)

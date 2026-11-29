@@ -928,7 +928,23 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Cause: seeds were fetched live per post, on GitHub runners Coolors doesn't answer, and an empty fetch was allowed ("seeds never block a post").
 - Rule: the RM kick (cloud session, reaches Coolors) saves the top 20 trending every day into `studio/palettes/library.json`; posts rank the library, not the live page. Check: `palette_seeds.check_rows` (colour gate) fails a library-backed post whose color.json `seeds.used` names no library palette.
 
-## E-073 · 2026-11-29 · Bodoni Moda renders with broken letter spacing in Chromium · evening-2026-11-29-v4
+## E-073 · 2026-11-29 · Follow slide pitched IPOs on a story that isn't one · midday-2026-11-29(-v2)
+- Symptom: the Tata Sons post (a holding company that MAY list) ended "New IPO? Know the price before you apply." — the editor: "Ipo has what relevance to the tata story."
+- Cause: engine/follow.py tagged "listing" as `ipo`; a line only had to score, never to fit; slide 3's "day's biggest market story" line was generic too.
+- Rule: a follow line (slide 3 and the solo last slide) shares a theme tag with THIS story ("any" alone is not enough); none fits → the editor's general line `stay-ahead` ("For stock market news like this, follow Rupee Mechanics to stay ahead."), which never rests. Check: engine/carousel.py gates "Follow slide" / "Follow on slide 3" via follow.fits_story; "listing" no longer means IPO.
+
+## E-074 — palette library full of one-colour sets and near-copies (2026-11-29)
+- Symptom: RM Inbox → Palettes showed nine shades of blue, ladders of browns and grey ramps, many near-identical; a post's seed sheet
+  repeated the same look. Editor: "some palettes are of same colour … I would usually want at least one colour to be different or of
+  contrast … for carousel slides it will not look good".
+- Cause: `palette_seeds.py` saved every card of every tag page (earthy/vintage pages are mostly monotone) and matched duplicates only
+  on exact hexes; the seed set took the top-ranked palettes with no variety check.
+- Rule: a palette is saved only with a contrasting colour (`one_hue()`), a near-copy (every colour within ΔE 10) refreshes the saved
+  one, tag pages keep their top 10, the seed set skips a palette sharing ≥ 3 close colours with one already picked; `tidy` cleaned
+  the library (443 → 94: 348 one-hue dropped, 1 near-duplicate merged). Check: enforced in `lib_merge`/`fetch` itself, so no
+  palette that fails can enter the library or a seed sheet.
+
+## E-075 · 2026-11-29 · Bodoni Moda renders with broken letter spacing in Chromium · evening-2026-11-29-v4
 - Symptom: gaps inside words on the cover ("Kaly an", "borrow s"); editor: "font is screwed. Change the font style."
 - Cause: unknown; likely the variable/optical-size build of Bodoni Moda in Chromium.
 - Rule: zoom every display word on the render before it ships; a face that breaks is flagged in studio/type/roster.json with "broken" until fixed and not picked. Bodoni Moda flagged "letter gaps in Chromium (2026-11-29)".

@@ -159,7 +159,7 @@ market days (midday: every day). The agenda, the usually-not-a-repeat rule (the 
   **Skip today** writes `status: skipped`. At the build time `schedule.py github-queue` → `deepdive_skip`: chosen/building/built/skipped
   → nothing; else `status: auto`, `chosen = top` → build. Evening only: every account < 15 % weekly → skipped.
 - The app's Midday / Evening switch sets `enabled` on both runs of that edition (menu + build).
-- Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `PREFER=<request prefer> accounts.py order`.
+- Accounts: `engine/claude_run.sh` reads usage first (`engine/claude_usage.py`), then `accounts.py order` → the account with the most weekly usage left first (editor 2026-11-29; `prefer` is ignored).
 
 ## Two clocks (E-057, 2026-11-27)
 
@@ -180,8 +180,9 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 - **Artwork = bookmarks:** a scheduled run takes the editor's pick, else the oldest unused bookmark picture — never one that
   was used before. None left → no artwork (code-built cover) and `studio/artwork/status.json` `missed` + `exhausted`, which
   RM Inbox shows as a notification at the top. The "shelf" (`studio/artwork/`) is only the copy of the picture a post took.
-- **Accounts:** `main` = **Account Google** (tried first), `B` = **Account Outlook**, `A` if ever added. Each request
-  starts on its preferred account if that has ≥ 60 % of its 5-hour window left, else on the one with the most left; a usage
+- **Accounts:** `main` = **Account Google**, `B` = **Account Outlook**, `A` if ever added. Each request starts on the
+  account with the most **weekly** usage left (editor 2026-11-29; ties → more 5-hour window left, a spent 5-hour window goes
+  after); a usage
   limit mid-run → the same task continues on the next account from the files on disk; every account limited and the first
   reset ≤ 40 min away → the run waits for it; otherwise the request is parked until its reset and restarted by the build-now
   cron or the RM kick (`engine/kick.sh` nudges parked requests whose reset has passed).
@@ -198,14 +199,34 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 > considered in the palette choices … mention the source of it where it was saved from"
 - **Read:** `studio/palettes/library.json` (raw; it outgrows the contents API's 1 MB) → `palettes[]` = `{id, name, hex[], tags, url,
   first_seen, last_seen, days_trending, best_rank, likes, used_by[{slug, date}], source{name, page, url, via[, file]}[, editor, upload,
-  note]}`. `source.via` = `daily top 20` · `palette search for <slug>` · `palette search for a post` (older) · `editor upload`.
+  note, one_hue, removed]}` (no `tags` since 2026-11-29). `source.name` = `Coolors` · `Color Hunt` · `Your screenshot`; `source.via` =
+  `daily run` · `daily top 20` / `palette search for …` (older Coolors) · `editor upload`. `days_trending` = days on any source's list,
+  `best_rank` = best position on one.
 - **Upload:** one commit, straight in (no queue, no Action): `studio/palettes/uploads/<id>/shot.jpg` + `palette.json` =
   `{"id", "name", "note", "hex": ["#RRGGBB", …], "file": "shot.jpg", "added": ISO, "by": "rm-inbox"}`; id = `YYYYMMDD-HHMMSS-<name
   slug>` (IST). The page reads the colours off the shot (the editor can drop/add swatches); `hex` may be empty — the engine then reads
   them itself. Every `engine/palette_seeds.py` run (`lib_load`, e.g. the RM kick's `daily`) joins new uploads to the library
   (`editor: true`, `upload: <id>`, tag `editor`), ranked above trending palettes for every post. Until then the page shows the upload
   as "waiting". From the chat: `python3 engine/palette_seeds.py upload <image> [--name] [--note] [--hex]`.
-- **Delete:** the page deletes an upload folder only when its library entry has no `used_by`; the engine then drops the entry.
+- **Delete** (every palette — editor 2026-11-29: "option if i want to delete a pallate shortlisted by agent"): an unused upload
+  of the editor's → the page deletes its folder, the engine drops the entry. Any other palette (agent-saved, or an upload a post
+  used) → the page appends `{id, name, hex[], at, by: "rm-inbox", note}` to `studio/palettes/removed.json` `{"removed": [...]}`
+  (read fresh, one commit) and hides it at once (match on `hex`). Every `palette_seeds.py` run drops it from the library (kept,
+  flagged `"removed": true`, if a post used it), never saves it again from Coolors, and never offers it to a post. From the chat:
+  `python3 engine/palette_seeds.py remove <id>`.
+- **Quality** (editor 2026-11-29: "some palettes are of same colour … I would usually want at least one colour to be different or of
+  contrast"): the engine saves a palette only if it has a contrasting colour (two hues ≥ 60° apart and ΔE ≥ 30, or a strong colour
+  against a neutral ≥ 30 lightness away; an all-dark low-range set fails). A palette whose colours all sit within ΔE 10 of a saved
+  one refreshes that one instead of being added. Tag pages keep their top 10 qualifying palettes, the daily run the top 20
+  qualifying. `palette_seeds.py tidy` cleans the library: near-duplicates merge into the first-saved id (`library.json` `merged`
+  `{old id: kept id}`, posts' `used_by` move with them) and one-hue palettes leave (a used one stays, flagged `"one_hue": true` —
+  the page hides it like `removed`). Editor uploads are never filtered or merged.
+- **Sources + audit** (editor 2026-11-29: "add color hunt"; "audit … after 3 days sourcing of palettes is working fine and in the existing
+  library no one source palettes are more or less"): the daily run reads Coolors trending (top 20) and Color Hunt (popular week · month
+  top 10 · new top 5), halving an over-share source and topping up a short one from its back catalogue. `daily/<date>.json` =
+  `{date, fetched, sources: {<name>: {ok, seen, saved, new, lists}}, mix: {<name>: n}, palettes: [{source, list, rank, id, name, hex,
+  url, likes}]}`. `studio/palettes/audit.json` = `{date, ok, every_days: 3, mix, rows: ["✓ …" | "✗ …"]}` — written every 3 days by
+  `palette_seeds.py audit` (RM kick); the page shows it above the list. Seeds carry no tags.
 
 ## Pop-culture shelf (RM Inbox → Artwork → Pop culture, editor 2026-11-28)
 

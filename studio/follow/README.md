@@ -21,6 +21,8 @@ Editor, verbatim: "now onwards will have 2 signature art: one on the cover, and 
 The rejected follow looks (label + swoosh arrow, plain sentence footer, stacked "Follow Rupee / Mechanics" end slide) are entry V-01 of `studio/BAD-VISUAL-VOCABULARY.md`: the rules here still hold, the look is invented per post.
 
 ## The rule
+
+**The line fits the story** (editor 2026-11-29: "Why tata news had this as the last image text. Ipo has what relevance to the tata story. Always mention a text which has a relevance to story; in case not, then mention for such stock market news follow Rupee Mechanics to stay ahead"): on slide 3 and on the solo last slide, the follow line shares a theme tag with THIS story (`python3 engine/follow.py suggest <slug>` lists only lines that fit; "any" alone is not enough). When none fits, use `stay-ahead` — "For stock market news like this, / follow Rupee Mechanics to stay ahead." — which never rests. Gates "Follow slide" / "Follow on slide 3" (E-073).
 1. **Every carousel ends on a solo follow slide.** The last slide does one job: give the viewer a reason to follow
    Rupee Mechanics. No figures, no receipt tiles, no story recap: one line from `lines.json` (head + sub) and the brand.
 2. **Closing + CTA second-last** (`cta`), then the follow slide. **No summary / receipt slide** from 2026-11-27 (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required"); 2025-11-25 → 11-27 posts had a receipt there.

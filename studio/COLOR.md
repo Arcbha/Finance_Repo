@@ -40,9 +40,11 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 
 ## Seeds & the editor's shelf (editor 2026-11-29)
 - **Palette library** (editor 2026-11-29: "everyday … download top 20 trending palettes and save it. Over time every post should choose
-  from it"): `palette_seeds.py daily` saves Coolors' top 20 trending each day (RM kick, engine/kick.sh) → `studio/palettes/library.json`
-  (+ `daily/<date>.json/.jpg`). `fetch <dir> --tags …` ranks the library for the story (tag fit, trending now, days trending, not used by
-  the last 5 posts) → ~24 seeds, ids p…. Every post draws on ≥ 1 (`seeds.used`, gate fails otherwise) and the use is logged in the
+  from it"; "add color hunt"): `palette_seeds.py daily` saves Coolors' top 20 trending and Color Hunt's popular (week, month) + new
+  each day (RM kick, engine/kick.sh), balancing the two sources → `studio/palettes/library.json` (+ `daily/<date>.json/.jpg`); only
+  palettes with a contrasting colour are kept. `fetch <dir>` ranks the library with NO tags (editor 2026-11-29: "remove that tags
+  logic"): on a list now, days on a list, likes, not used by the last 5 posts, dealt evenly across sources → ~24 seeds, ids p…; the
+  colorist chooses by eye for the story. `palette_seeds.py audit` (every 3 days) checks sources, freshness and balance. Every post draws on ≥ 1 (`seeds.used`, gate fails otherwise) and the use is logged in the
   library. Raw material: take 1–3, reshape with this file (60/30/10, true black, tinted type, spike last); ≥ 3 tokens within ΔE 6 of
   one seed = copy (gate fails).
 - **The editor's own palettes** (editor 2026-11-29: "a button that I can ss a palette and upload for it to be considered"): RM Inbox →
