@@ -1,0 +1,83 @@
+# Story shapes: one notch above (editor, 2026-11-29)
+
+Editor 2026-11-29: "Ideate how we can up our game in carousels now. We have achieved already a lot but we need to take it one
+notch above … pattern, content, format, content quality, visuals … make one level more interesting and engrossing." Then: "Rest we
+can start" (performance-data loop parked until the account is bigger).
+
+**Why:** review of the last six posts (Kalyan, CPI, banks' cash, 27 Nov post-market, tariffs, gold). Every post had the same
+skeleton (cover → six slides of kicker · heading · number · two lines · corner prop → save-this → follow). Each slide was
+polished; the post read as a deck. The best two (tariff puppet strings, flood-to-drought banks) were the ones whose art
+carried the story across slides. The ceiling is the template, not the craft.
+
+**The library expands the horizon; it never limits creativity.** A shape is a spine, not a layout: two posts in the same shape
+must still look nothing alike.
+
+## How the layers mix
+1. **Always on** (§1, §2, §4, §6): every deep dive, no choosing.
+2. **The shape** (§3): ONE per post, picked from the story, rests 3 deep dives.
+3. **Slide kinds** (§3): inside the shape, every body slide is a different kind from its neighbours.
+Story → shape → kinds → the always-on gates check the result. The visual matrix (signature · signature-follow · wild · data ·
+explainer · proof), the cover playbook, slide-3 follow and the solo follow slide all stay as they are.
+
+Scope now: **deep dives** (midday/evening), from posts dated 2026-11-30 (`studio/shapes.json` `from`). Roundups (pre/post-market)
+keep their 8-slide format; their shapes (scoreboard, map, day-panorama, bulls-bears) switch on after the deep-dive pilots.
+
+## 1. Swipe tension (pattern)
+- **No outline labels.** "The twist", "The evidence", "What happened", "What to watch", "Why it matters": the reader sees the outline
+  instead of feeling the story. A kicker, if any, is a date, a place, a name, never the outline. Gate "No scaffold labels".
+- **Open lines.** Every slide before the CTA ends on a line only the next swipe answers (`openLine` on the slide, `pays` on the next:
+  one clause on how it answers). A question, a cliffhanger number, a "but", a name not yet explained. Gate "Open lines".
+
+## 2. Depth (content)
+- **Insight first.** The non-obvious point leads: on the cover or by slide 3, never #2 of a list on slide 4 (Kalyan: "its loans are
+  in gold" was the post's best idea and sat at 22 px). `insight` {line, slide ≤ 3}.
+- **One dinner-table number.** The single fact a reader repeats tonight. `dinnerNumber` {text, slide, cite}; it is on screen.
+- **Rupee maths.** The story turned into a reader's rupees once ("₹1 lakh in May → ₹1.86 lakh", "₹40 lakh loan: EMI +₹1,240").
+  Illustrative maths says so ("for example"); never advice. `rupeeMaths` {text with ₹, slide}.
+- Where it fits: one line of history ("last time …"), the second-order winner, the counter-view on its own slide.
+Gate "Insight + money". The desk-editor judges whether the insight is really the non-obvious one.
+
+## 3. Shapes and slide kinds (format)
+| Shape | Spine | Best for |
+|---|---|---|
+| `case-file` | a puzzle on the cover → one clue per slide → the reveal by slide 6 | something that looks wrong or odd |
+| `your-money` | one reader's ₹1 lakh / EMI / FD carried through every slide | rates, gold, tax, IPOs |
+| `panorama` | one continuous scene scrolling across slides (edges flow into the next) | timelines, cycles, cause-and-effect chains |
+| `versus` | a duel on every slide: two companies, two paths, bulls vs bears | rivals, split results, debates |
+| `zoom` | the cover shows the whole chart; each slide zooms into one event | a move with a few turning points |
+carousel.json: `"shape"`, `"shapeWhy"` (one line). A shape rests 3 deep dives (gate "Shape").
+
+**Slide kinds** (`kind` on every body slide, slides 2 … CTA): `number` (one full-bleed figure) · `chart` · `sentence` (one line,
+nothing else) · `quote` (an attributed voice) · `photo` · `data-art` (the data drawn as the story's own object) · `character` ·
+`quiz` / `answer` (the next swipe reveals) · `versus` · `map` · `steps` · `document` (a real filing, typeset). Neighbours never share a
+kind; ≥ 4 kinds a post (gate "Slide kinds"). Kind is what the slide IS; `look` (VISUAL-MATRIX) is how it looks.
+
+## 4. Art carries a fact (visuals)
+- No decorative corner props (a ring, a lamp, skyline bars). Every slide's drawing encodes one fact of that slide: rates as a water
+  level, margins as a shrinking gold bar, tariffs as strings. `artFact` on every slide after the cover.
+- Data art and charts fill ≥ half the slide (`chartArea` ≥ 0.5 on chart / data-art / versus / map slides; `number` is exempt).
+- ≥ 1 real photo a post (`photo`: the repo image of the real person, place or product; source URL in notes.md).
+- The cover's character may return on more slides than slide 3 when the shape wants it (panorama, versus).
+Gate "Art carries facts". The poster-artist and the desk-editor check by eye that the drawing really says the fact.
+
+## 5. The cover loop (motion)
+A deep dive's cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
+motion returns to it at 1: a drift, a breathing light, the character's one gesture — never text moving), then
+`python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4` (fails if frame 0 ≠ poster.png). Slide 1:
+`{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4", "from": 0, "to": 4}, "hold": 2.5, …}`.
+The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
+
+## 6. Memorable, not only correct (quality)
+- **Body ≤ 25 words** under the heading (gate "Body ≤ 25 words").
+- **Screenshot test:** one slide is built to be forwarded alone on WhatsApp (stands without the post: the claim, the number, our
+  wordmark). `screenshot` {slide, why}; the desk-editor names it in its final.
+- **Headline rest list** (`studio/shapes.json` `headlineRest`): count-list headlines ("Three simple reasons.", "Watch three things.")
+  rest 3 posts. **CTA rotation:** `ctaKind` (save-question · send-to · prediction · quiz-answer · comment-pick · come-back) never the
+  same as the last 2 posts. Gate "Headline + CTA rest".
+
+## 7. Pilots and tuning
+Pilot 1: `evening-2026-11-29-2` (case-file, SEBI's pre-IPO exchange). Then your-money and panorama. After each pilot the editor's
+verdict goes into §8 and the gates are tuned; the last two shapes open after three pilots.
+
+## 8. Verdicts
+(empty)

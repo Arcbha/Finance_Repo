@@ -446,7 +446,9 @@ def is_frame(s):
     """a `clip` slide with "frame": t → a STILL slide: that one frame of the companion reel (its lossless render.py still when
     one exists at build/stills/s_<t>.png, else the frame from the MP4), chrome laid over it. A bespoke designed still."""
     if s["type"] == "cover" and s.get("poster"):
-        return True                                   # a poster-artist cover: studio/posters/<slug>/poster.png (engine/poster.py)
+        # a poster-artist cover: studio/posters/<slug>/poster.png (engine/poster.py) — a still, unless it carries a cover loop
+        # clip {src: studio/posters/<slug>/loop.mp4, from, to} (engine/poster.py loop; studio/SHAPES.md §5)
+        return not (isinstance(s.get("clip"), dict) and s["clip"].get("src") and s["clip"].get("frame") is None)
     if s["type"] in ("cover", "end") and isinstance(s.get("clip"), dict) and s["clip"].get("frame") is not None:
         return True                                   # a cover/end card shown as its finished frame (the Instagram grid thumbnail)
     return s["type"] == "clip" and s.get("frame") is not None
@@ -1531,6 +1533,134 @@ def audit(slug, d, spec, slides, theme, meas):
                    and (not str(s_.get("art", "")).strip() or str(s_.get("art")).strip().lower() in ("none", "no", "-"))]
         check("Art on every slide", not art_bad, ", ".join(art_bad) + " — no `art`" if art_bad else "every slide names its drawn world",
               "every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29)")
+    # ---- Shape gates (editor 2026-11-29: "one notch above" — studio/SHAPES.md, studio/shapes.json). Deep dives that declare a
+    # `shape` or are dated from shapes.json "from"; roundups (pre/post-market) join later.
+    SH = json.loads((ROOT / "studio/shapes.json").read_text())
+    is_dd = bool(re.match(r"(midday|evening)-\d{4}-\d{2}-\d{2}", slug))
+    if spec.get("shape") or (is_dd and str(spec.get("postDate") or "0") >= SH["from"]):
+        N_ = len(slides)
+        body_ix = list(range(2, N_ - 1))          # slides 2 … the CTA slide (cover and solo follow aside)
+        hist = []                                  # earlier posts, newest first: (slug, spec)
+        for f in (ROOT / "studio/carousels").glob("*/carousel.json"):
+            if f.parent.name == slug:
+                continue
+            try:
+                o = json.loads(f.read_text())
+            except Exception:  # noqa: BLE001
+                continue
+            if str(o.get("postDate") or "") and str(o.get("postDate")) <= str(spec.get("postDate") or "9999"):
+                hist.append((str(o.get("postDate")), f.stat().st_mtime, f.parent.name, o))
+        hist = [(n, o) for _, _, n, o in sorted(hist, reverse=True)]
+        def lines_of(o, i):
+            sl = o["slides"][i - 1]
+            return [str(x).replace("*", "") for x in (sl.get("copy") or [])] + [str(sl.get(k, "")) for k in ("title", "kicker", "sub", "text", "line", "cta") if sl.get(k)]
+        def heading_of(o, i):
+            sl = o["slides"][i - 1]
+            if sl.get("heading"):
+                return str(sl["heading"])
+            c = [str(x).replace("*", "") for x in (sl.get("copy") or [])]
+            return c[1] if len(c) > 1 else (c[0] if c else str(sl.get("title", "")))
+        # 1 · the shape: declared, known, a deep-dive shape, and rested
+        shp, why = spec.get("shape"), spec.get("shapeWhy", "")
+        dd_shapes = [k for k, v in SH["shapes"].items() if v["for"] == "deep dive"]
+        recent = [n for n, o in hist if o.get("shape") and re.match(r"(midday|evening)-", n)][:SH["rest"]]
+        recent_sh = [o.get("shape") for n, o in hist if o.get("shape") and re.match(r"(midday|evening)-", n)][:SH["rest"]]
+        sb = []
+        if shp not in dd_shapes:
+            sb.append(f"shape '{shp}' — one of {', '.join(dd_shapes)}")
+        if not why:
+            sb.append("no shapeWhy (why this story fits this shape, one line)")
+        if shp in recent_sh:
+            sb.append(f"'{shp}' rested: used by {recent[recent_sh.index(shp)]}")
+        check("Shape", not sb, "; ".join(sb) or f"{shp} — {why}", f"one story shape per deep dive from studio/SHAPES.md; a shape rests {SH['rest']} deep dives")
+        # 2 · slide kinds: every body slide declares its kind; neighbours differ; ≥ 4 kinds in the post
+        kinds = {i: slides[i - 1].get("kind") for i in body_ix}
+        kb = [f"slide {i}: kind '{k}'" for i, k in kinds.items() if k not in SH["kinds"]]
+        kb += [f"slides {i}/{i + 1} both '{kinds[i]}'" for i in body_ix[:-1] if kinds.get(i) and kinds.get(i) == kinds.get(i + 1)]
+        if len(set(kinds.values())) < 4:
+            kb.append(f"only {len(set(kinds.values()))} kinds")
+        check("Slide kinds", not kb, "; ".join(kb) or " · ".join(f"{i}:{k}" for i, k in kinds.items()),
+              "every body slide is a different kind of slide from its neighbours (number, chart, sentence, quote, photo, data-art, character, quiz/answer …), ≥ 4 kinds a post — never a deck of heading + number + paragraph (SHAPES §3)")
+        # 3 · no scaffolding labels ("The twist", "The evidence", "What to watch")
+        bk = [re.compile(x, re.I) for x in SH["bannedKickers"]]
+        lab = [f"slide {i}: '{t}'" for i in range(1, N_ + 1) for t in lines_of(spec, i) if any(r.search(t.strip()) for r in bk)]
+        check("No scaffold labels", not lab, "; ".join(lab[:4]) or "no outline labels on screen",
+              "no kicker that names the outline ('The twist', 'The evidence', 'What happened', 'What to watch'): the reader feels the story, never its skeleton (SHAPES §1)")
+        # 4 · open lines: every slide before the CTA slide ends on a line the next slide pays off
+        ob = []
+        for i in range(2, N_ - 2):
+            ol = str(slides[i - 1].get("openLine") or "")
+            if not ol:
+                ob.append(f"slide {i}: no openLine")
+            elif ol.replace("*", "") not in " ".join(lines_of(spec, i)):
+                ob.append(f"slide {i}: openLine not on the slide")
+            elif not slides[i].get("pays"):
+                ob.append(f"slide {i + 1}: no `pays` (how it answers slide {i}'s open line)")
+        if slides[0].get("type") == "cover" and not slides[1].get("pays"):
+            ob.append("slide 2: no `pays` (how it answers the cover)")
+        check("Open lines", not ob, "; ".join(ob[:4]) or f"slides 2–{N_ - 3} each end on an open line the next slide pays",
+              "every slide ends on a line that only the next swipe answers (openLine on the slide, `pays` on the next) — swipe tension (SHAPES §1)")
+        # 5 · insight first, the dinner-table number, rupee maths
+        ins, dn, rm = spec.get("insight") or {}, spec.get("dinnerNumber") or {}, spec.get("rupeeMaths") or {}
+        cb = []
+        if not ins.get("line") or int(ins.get("slide") or 99) > 3:
+            cb.append("insight {line, slide ≤ 3}: the non-obvious point leads, never sits at #2 of a list on slide 4")
+        if not dn.get("text") or not dn.get("cite") or not dn.get("slide") or str(dn.get("text", "")).replace("*", "") not in " ".join(lines_of(spec, int(dn["slide"]))):
+            cb.append("dinnerNumber {text, slide, cite}: the one fact people repeat, on its slide")
+        if not rm.get("text") or "₹" not in str(rm.get("text")) or not rm.get("slide") or str(rm.get("text")).replace("*", "") not in " ".join(lines_of(spec, int(rm["slide"]))):
+            cb.append("rupeeMaths {text with ₹, slide}: the story turned into a reader's rupees, on its slide")
+        check("Insight + money", not cb, "; ".join(cb) or f"insight on slide {ins.get('slide')} · dinner number on {dn.get('slide')} · ₹ maths on {rm.get('slide')}",
+              "the insight leads (slide ≤ 3), one dinner-table number, one rupee-maths line (SHAPES §2)")
+        # 6 · art carries a fact; data art is big; one real photo
+        ab = [f"slide {i}" for i in range(2, N_) if not str(slides[i - 1].get("artFact") or "").strip()]
+        big = [f"slide {i} {float(slides[i - 1].get('chartArea') or 0):.0%}" for i in body_ix if slides[i - 1].get("kind") in ("chart", "data-art", "number", "versus", "map")
+               and float(slides[i - 1].get("chartArea") or 0) < 0.5 and slides[i - 1].get("kind") != "number"]
+        ph = [i for i in range(1, N_ + 1) if slides[i - 1].get("photo") and (ROOT / str(slides[i - 1]["photo"])).exists()]
+        vb = (["no artFact (the fact the drawing encodes): " + ", ".join(ab)] if ab else []) + (["data art under half the slide: " + ", ".join(big)] if big else []) \
+            + ([] if ph else ["no real photo (a slide's `photo`: a repo image of the real person, place or product)"])
+        check("Art carries facts", not vb, "; ".join(vb) or f"every slide's art encodes a fact · data art ≥ 50% · photo on slide {ph[0]}",
+              "no decorative corner props: each slide's art carries one fact (artFact), charts/data art fill ≥ half the slide (chartArea), ≥ 1 real photo a post (SHAPES §4)")
+        # 7 · words: body copy ≤ 25 words under the heading
+        wb = []
+        for i in body_ix:
+            ls = [t for t in (str(x).replace("*", "") for x in (slides[i - 1].get("copy") or []))]
+            h = heading_of(spec, i)
+            n_ = sum(len(t.split()) for t in ls if t != h)
+            if n_ > 25:
+                wb.append(f"slide {i}: {n_}")
+        check("Body ≤ 25 words", not wb, ", ".join(wb) or "every body under 25 words",
+              "under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6)")
+        # 8 · headline rest list + CTA rotation
+        hb = []
+        for rule in SH["headlineRest"]:
+            r = re.compile(rule["pattern"], re.I)
+            mine = [i for i in range(1, N_ + 1) if r.search(heading_of(spec, i).strip())]
+            if len(mine) > 1:
+                hb.append(f"'{rule['id']}' twice (slides {mine})")
+            if mine:
+                prev = [n for n, o in hist[:rule["rest"]] if any(r.search(heading_of(o, j).strip()) for j in range(1, len(o["slides"]) + 1))]
+                if prev:
+                    hb.append(f"slide {mine[0]} '{heading_of(spec, mine[0])}' — '{rule['id']}' rests {rule['rest']} posts (used by {', '.join(prev)})")
+        ck = spec.get("ctaKind")
+        def cta_kind(o):
+            if o.get("ctaKind"):
+                return o["ctaKind"]
+            c = " ".join(str(sl.get("cta", "")) for sl in o["slides"][:-1])
+            return "save-question" if re.match(r"\s*save this", c, re.I) else ("send-to" if re.search(r"send this", c, re.I) else None)
+        prev_ck = [cta_kind(o) for _, o in hist[:SH["ctaRest"]]]
+        if ck not in SH["ctaKinds"]:
+            hb.append(f"ctaKind '{ck}' — one of {', '.join(SH['ctaKinds'])}")
+        elif ck in prev_ck:
+            hb.append(f"ctaKind '{ck}' used by the last {SH['ctaRest']} posts")
+        check("Headline + CTA rest", not hb, "; ".join(hb) or f"no resting headline pattern · CTA {ck} (last: {', '.join(str(x) for x in prev_ck)})",
+              "template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6)")
+        # 9 · the screenshot slide + the cover loop
+        ss = spec.get("screenshot") or {}
+        xb = [] if ss.get("slide") and ss.get("why") and 2 <= int(ss["slide"]) <= N_ - 1 else ["screenshot {slide, why}: the one slide made to be sent on WhatsApp alone"]
+        if not is_video(slides[0]):
+            xb.append("slide 1 is a still: a deep dive's cover is a 3–5 s loop (engine/poster.py loop → cover.clip)")
+        check("Screenshot + loop", not xb, "; ".join(xb) or f"screenshot slide {ss.get('slide')} · cover loops",
+              "one slide passes the screenshot test (stands alone when forwarded); the deep-dive cover is a loop that opens and ends on the finished poster (SHAPES §5–6)")
     # macro made practical (editor 2026-11-28, SCRIPT-RULEBOOK §11): a macro / sector post names the listed companies it hits,
     # says the P&L / balance-sheet effect on the same slide as the cause, and shows what their stocks did — never advice
     notes_txt = (d / "notes.md").read_text(errors="ignore") if (d / "notes.md").exists() else ""

@@ -35,3 +35,5 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
 6. **Report** (phone-readable, nothing else): the cover line, the slide list (one line each: type · the words), the audit verdict, and "RM Inbox → Studio → Carousels → Share / Save". Then `npm run save -- "carousel: $1"`, PR from the working branch and merge it into `main` yourself (standing instruction) so the Studio tab shows it.
 
 **2026-11-29 gates (E-066, engine/CAROUSEL.md):** full company names everywhere (`practical.companies`), the NSE ticker small on a stock cover, two real sources per cited fact, jargon explained where it first appears (`studio/glossary.json`), `art` declared and drawn on every slide after the cover; `jobs.py done` needs audit PASS + desk-editor PASS.
+
+**Story shapes (editor 2026-11-29, studio/SHAPES.md):** deep dives pick a shape before the slot plan and carry the shape fields (engine/CAROUSEL.md § Story shapes); the shape gates apply from posts dated 2026-11-30.

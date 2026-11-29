@@ -1,0 +1,25 @@
+{
+ "_doc": "Story shapes for carousels (editor 2026-11-29: 'take it one notch above … pattern, content, format, quality, visuals'). Rules: studio/SHAPES.md. Gates: engine/carousel.py § Shape gates. Deep dives now; roundups (pre/post-market) later.",
+ "from": "2026-11-30",
+ "rest": 3,
+ "shapes": {
+  "case-file": {"for": "deep dive", "spine": "a puzzle on the cover → clues, one per slide → the reveal by slide 6", "bestFor": "something that looks wrong or odd"},
+  "your-money": {"for": "deep dive", "spine": "one reader's ₹1 lakh (or EMI, FD, SIP) carried through the story slide by slide", "bestFor": "rates, gold, tax, IPOs, anything that lands in a wallet"},
+  "panorama": {"for": "deep dive", "spine": "one continuous scene that scrolls across the slides (each slide's edge flows into the next)", "bestFor": "timelines, cycles, a chain of cause and effect"},
+  "versus": {"for": "deep dive", "spine": "a duel on every slide: two companies, two paths, bulls vs bears", "bestFor": "rivals, a split result, a debate"},
+  "zoom": {"for": "deep dive", "spine": "the cover shows the whole chart; each slide zooms into one event on it", "bestFor": "a price or macro move with a few turning points"},
+  "scoreboard": {"for": "roundup", "spine": "the session as a match: who scored, who lost", "status": "later"},
+  "map": {"for": "roundup", "spine": "where the money moved, place by place", "status": "later"},
+  "day-panorama": {"for": "roundup", "spine": "the day as one scene", "status": "later"},
+  "bulls-bears": {"for": "roundup", "spine": "each story as a bull vs bear exchange", "status": "later"}
+ },
+ "kinds": ["number", "chart", "sentence", "quote", "photo", "data-art", "character", "quiz", "answer", "versus", "map", "steps", "document"],
+ "bannedKickers": ["^the (twist|evidence|mechanism|split|swing|shortfall|u-turn|close|closing line|context|catch|takeaway|bottom line)\\.?$",
+                   "^what (happened|to watch|it means|this means)\\.?$", "^why (it|this) matters( now)?\\.?$", "^watch next\\.?$",
+                   "^the (week|day) ahead\\.?$", "^why .* (jumped|fell|rose|matters)\\.?$", "^(insight|explainer|context|evidence|proof)\\.?$"],
+ "headlineRest": [{"id": "count-list", "pattern": "^(two|three|four|five|2|3|4|5) (simple |big |key |small )?(reasons|things|dates|worries|ways|signals|risks|numbers|questions)\\b", "rest": 3,
+                   "why": "'Three simple reasons.' / 'Three dates decide.' / 'Watch three things.' in almost every post (review 2026-11-29)"},
+                  {"id": "watch-n", "pattern": "^watch (two|three|four|these)", "rest": 3, "why": "same template ending"}],
+ "ctaKinds": ["save-question", "send-to", "prediction", "quiz-answer", "comment-pick", "come-back"],
+ "ctaRest": 2
+}

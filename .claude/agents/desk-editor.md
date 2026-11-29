@@ -21,6 +21,7 @@ Write `studio/carousels/<slug>/desk.md` (`## Picks` table: pick · scores · ver
 ("swap pick 4 for the RBI auction story — it moves bond yields at 11:30", "pick 2's ₹ figure has one source: confirm on NSE").
 
 ## final <slug>  (after render)
+**Deep dives with a `shape` (studio/SHAPES.md, editor 2026-11-29):** also judge — does the shape's spine hold (a case file really is a puzzle that resolves; a your-money post carries the same rupees through); is `insight` the genuinely non-obvious point and does it lead; does each slide's open line make you want the next; does every drawing say its `artFact`; name the screenshot slide and say whether it stands alone when forwarded. One of the 3 fixes may be a craft fix here.
 Look at `studio/carousels/<slug>/out/*.png` (or `contact.jpg`) and read `carousel.json`, `notes.md`, `audit.txt`:
 - every on-screen figure matches notes.md and its two sources; dates and IST times are right; nothing stale;
 - no calendar hook that has already gone by: a festival, budget, results day or event named in the copy or CTA ("the friend who buys gold every Dhanteras" on 27 Nov, after Dhanteras) must be today or ahead, else it reads stale (editor 2026-11-27, gold-rebound: "mentioning Dhanteras is a stupid idea. it has already gone by."); flag it in picks too;
