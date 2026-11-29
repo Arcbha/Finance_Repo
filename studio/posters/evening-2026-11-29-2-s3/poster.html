@@ -62,7 +62,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#18202A}
 <rect x="0" y="0" width="1080" height="1350" fill="url(#glow)" style="mix-blend-mode:screen"/>
 
 <!-- the advisory page, typeset (SEBI PR No. 75/2026, 23 Nov 2026) -->
-<g transform="translate(786 1050) rotate(-6)" filter="url(#drop)">
+<g transform="translate(786 1110) rotate(-6)" filter="url(#drop)">
   <rect x="-290" y="-330" width="580" height="760" fill="url(#page)"/>
   <g font-family="'Zodiak',Georgia,serif" fill="#12171D">
     <text x="-246" y="-272" font-size="17" font-weight="700" fill="#3B444C" data-t="object">Securities and Exchange Board of India</text>
@@ -90,7 +90,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#18202A}
 </g>
 
 <!-- the cover's tag, filed: lying flat, clipped to the page; its name now readable -->
-<g id="tag" transform="translate(392 664) rotate(12) scale(0.86)">
+<g id="tag" transform="translate(392 744) rotate(12) scale(0.86)">
   <path d="M0,104 C-40,90 -90,120 -120,190 C-140,240 -190,260 -240,250" stroke="#C9D1CC" stroke-width="2.6" fill="none" stroke-linecap="round"/>
   <g filter="url(#drop)">
     <path d="M-80,70 L80,70 L140,128 L140,432 Q140,442 130,442 L-130,442 Q-140,442 -140,432 L-140,128 Z" fill="url(#tagfill)" filter="url(#paper)"/>
@@ -112,7 +112,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#18202A}
   <g stroke="#F4F5F1" stroke-width="1.4" opacity="0.5" fill="none"><path d="M-18,266 L176,246"/><path d="M-8,340 L172,314"/></g>
 </g>
 <!-- the binder clip pinning tag to page -->
-<g transform="translate(470 1000) rotate(84)">
+<g transform="translate(470 1080) rotate(84)">
   <path d="M-46,-8 L46,-8 L40,58 L-40,58 Z" fill="#05070A"/>
   <path d="M-40,52 L40,52 L36,62 L-36,62 Z" fill="#2A3440"/>
   <path d="M-26,-8 C-34,-40 -20,-62 0,-62 C20,-62 34,-40 26,-8" stroke="#9AA5A0" stroke-width="6" fill="none"/>
@@ -121,16 +121,16 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#18202A}
 
 <!-- the case file's custody line: carries the follow footer -->
 <g stroke="#9FF2E2" stroke-width="1.6" opacity="0.7">
-  <line x1="72" y1="1086" x2="420" y2="1086"/>
-  <line x1="72" y1="1078" x2="72" y2="1094"/><line x1="160" y1="1081" x2="160" y2="1091"/><line x1="248" y1="1081" x2="248" y2="1091"/><line x1="336" y1="1081" x2="336" y2="1091"/><line x1="420" y1="1078" x2="420" y2="1094"/>
+  <line x1="72" y1="1196" x2="420" y2="1196"/>
+  <line x1="72" y1="1188" x2="72" y2="1204"/><line x1="160" y1="1191" x2="160" y2="1201"/><line x1="248" y1="1191" x2="248" y2="1201"/><line x1="336" y1="1191" x2="336" y2="1201"/><line x1="420" y1="1188" x2="420" y2="1204"/>
 </g>
 <rect x="0" y="0" width="1080" height="1350" fill="url(#vig)"/>
 </svg>
 <img class="layer" src="build/grain.png" alt="">
-<div class="t" id="head" data-t="headline" data-hero>SEBI asks brokers, advisers to drop one number.</div>
+<div class="t" id="head" data-t="headline" data-hero>SEBI asks market firms to drop one number.</div>
 <div class="t" id="body" data-t="copy">GMP, grey market premium, is the extra over the IPO price before listing. SEBI, 23&nbsp;Nov: <q>“unofficial, unverified, and unregulated.”</q></div>
 <div class="t" id="open" data-t="copy">So how does it trade?</div>
-<div class="t" id="follow" data-t="copy"><b>Follow Rupee Mechanics</b><br>for market news you can check.</div>
+<div class="t" id="follow" data-t="copy"><b>Follow Rupee Mechanics</b>for market news you can check.</div>
 <script>
 window.posterReady = async () => {
   await PK.fonts();
@@ -138,7 +138,7 @@ window.posterReady = async () => {
   const body = document.getElementById('body'); body.style.top = (hb.bottom + 32) + 'px';
   const bb = body.getBoundingClientRect();
   document.getElementById('open').style.top = (bb.bottom + 24) + 'px';
-  document.getElementById('follow').style.top = '1100px';
+  document.getElementById('follow').style.top = '1206px';
   const t = document.getElementById('hlt'); document.getElementById('hl').setAttribute('width', (t.getComputedTextLength() + 30).toFixed(1));
 };
 </script>

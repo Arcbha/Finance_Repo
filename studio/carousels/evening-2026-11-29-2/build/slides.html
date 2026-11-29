@@ -34,7 +34,7 @@
 
 <section class="slide" id="s2"><div class="bg" id="g2"></div><svg class="art" id="a2"></svg>
   <div class="col">
-    <div class="h">India's biggest<br>exchange was priced<br>off any exchange.</div>
+    <div class="h">India's biggest<br>exchange, priced<br>off-exchange.</div>
     <div class="hero">₹2,000</div>
     <div class="body" style="width:900px">National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO.</div>
   </div>
@@ -46,7 +46,7 @@
 <section class="slide" id="s4"><div class="bg" id="g4"></div><svg class="art" id="a4"></svg>
   <div class="col">
     <div class="h">Grey market deals<br>run on trust.</div>
-    <div class="body" style="width:900px">An exchange guarantees the swap of shares and money. Here, you rely on the dealer.</div>
+    <div class="body" style="width:900px">An exchange guarantees the swap of shares and money. Here, you trust the dealer.</div>
   </div>
   <div class="col" style="top:1180px"><div class="open"><span class="hl">Now picture it on a real exchange.</span></div></div>
 </section>
@@ -79,7 +79,7 @@
 <section class="slide" id="s7"><div class="bg" id="g7"></div><svg class="art" id="a7"></svg>
   <div class="col">
     <div class="h">Grey market now.<br>Exchange later?</div>
-    <div class="body" style="width:936px">SEBI said in June: only recognised exchanges may run trading in to-be-listed shares. Who runs the new one: still open.</div>
+    <div class="body" style="width:936px">SEBI said in June: only recognised exchanges may trade to-be-listed shares.</div>
   </div>
   <div class="col" style="top:990px"><div class="pill">National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.</div></div>
 </section>
@@ -185,15 +185,30 @@ const tag = (svg, x, y, label, rot = -8, c = S(2)) => { const g = el('g', { tran
 
 // ---- 7 · versus: the back alley (now) vs the lit floor (later); the operator's chair empty
 (function () { const svg = document.getElementById('a7'), c = S(7);
+  // the back alley's brick wall on the 'now' side (neutral white at low opacity), fading toward the lit floor
+  const wall = el('g', { opacity: 1 }, svg);
+  for (let r = 0; r < 34; r++) for (let k = -1; k < 9; k++) { const x = k * 120 + (r % 2 ? 60 : 0), y = r * 40;
+    if (x > 600) continue; const o = ((r * 7 + k * 3) % 5 === 0 ? .2 : (r + k) % 2 ? .13 : .06) * Math.max(0.2, 1 - x / 760);
+    el('rect', { x: x + 3, y: y + 3, width: 114, height: 34, rx: 3, fill: '#FFFFFF', opacity: o.toFixed(3) }, wall); }
   el('polygon', { points: '700,0 1080,0 1080,1350 560,1350', fill: grad(svg, 'shaft7', [['#FFFFFF', 0, .10], ['#FFFFFF', 1, .02]], 0, 0, 1, 1) }, svg);
   depth(7, svg);
-  const y = 650, h = 220, card = (x, title, items, col, lit) => {
+  const y = 620, h = 260, card = (x, title, items, col, lit) => {
     el('rect', { x, y, width: 444, height: h, rx: 24, fill: lit ? (C.slides['1'].seam || c.ink) : C.plate, stroke: col, 'stroke-width': 4, opacity: lit ? .1 : 1 }, svg);
     el('rect', { x, y, width: 444, height: h, rx: 24, fill: 'none', stroke: col, 'stroke-width': 4 }, svg);
     txt(svg, x + 32, y + 70, title, col, 44, 'start', 700, 'f');
     items.forEach((s, i) => { txt(svg, x + 32, y + 150 + i * 72, s, c.ink, 28, 'start', 700); el('circle', { cx: x + 412, cy: y + 140 + i * 72, r: 10, fill: col }, svg); }); };
   card(72, 'Now', ['Trust in a dealer'], c.loss, false);
-  card(564, 'Later', ['Exchange rules'], c.gain, true);
+  // Now: the cover's taped tag, hanging in the dark card · Later: a lit doorway, its sign still blank (operator open)
+  const tg = el('g', { transform: 'translate(352,676) rotate(8)' }, svg);
+  el('line', { x1: 30, y1: -30, x2: 30, y2: 0, stroke: c.soft, 'stroke-width': 3 }, tg);
+  el('path', { d: 'M0,14 L20,0 L44,0 L64,14 L64,110 L0,110 Z', fill: C.accent }, tg);
+  el('circle', { cx: 32, cy: 18, r: 6, fill: c.ground[0] }, tg);
+  el('rect', { x: -6, y: 52, width: 76, height: 22, fill: '#FFFFFF', opacity: .78, transform: 'rotate(-6 32 63)' }, tg);
+  const dx = 880, dy = 672;
+  el('rect', { x: dx - 8, y: dy - 26, width: 112, height: 22, rx: 4, fill: 'none', stroke: c.gain, 'stroke-width': 3, 'stroke-dasharray': '6 6' }, svg);
+  el('rect', { x: dx, y: dy, width: 96, height: 150, fill: grad(svg, 'door7', [['#FFFFFF', 0, .55], ['#FFFFFF', 1, .08]]) }, svg);
+  el('rect', { x: dx, y: dy, width: 96, height: 150, fill: 'none', stroke: c.gain, 'stroke-width': 3 }, svg);
+  card(564, 'Later', ['Operator: still open'], c.gain, true);
   })();
 
 // ---- 8 · follow: the exchange door, now open and lit, the orange tag hanging inside (a price set in the open)

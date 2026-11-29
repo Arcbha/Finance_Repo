@@ -37,7 +37,7 @@
    "slot": "signature",
    "component": "HOOK",
    "kicker": "",
-   "title": "SEBI hid the pre-IPO price. Why build a market?",
+   "title": "SEBI wants GMP gone. Why build a market?",
    "sub": "",
    "source": "claude:poster-artist cover (loop)",
    "chromeInk": "light",
@@ -51,8 +51,8 @@
     "accent": "#FF6A1F"
    },
    "coverTest": {
-    "claim": "SEBI hid the pre-IPO price. Why build a market?",
-    "tension": "hid",
+    "claim": "SEBI wants GMP gone. Why build a market?",
+    "tension": "gone",
     "focal": "one orange price tag on a nail, its number covered with grey tape",
     "oneThing": "SEBI asked the market to stop quoting the pre-IPO price, then said it plans an exchange for those shares",
     "gap": "If SEBI wants the grey price gone, why give pre-IPO shares a market of their own?",
@@ -66,7 +66,7 @@
     "routeWhy": "no photo yet and no editor picture: the storyteller's idea (taped tag + an Exchange door being built) drawn in code for this story",
     "story": {
      "news": "SEBI asked the market on 23 Nov to stop publishing grey market premium figures, then its chairman said on 28 Nov it plans a regulated exchange for pre-IPO shares",
-     "shows": "an orange price tag labelled Pre-IPO price hangs from a nail in a smoky back room, its number taped over; behind it a door lettered Exchange is half painted, a ladder against it, cool light leaking from its edge across the floor toward the tag",
+     "shows": "an orange price tag labelled Grey-market price hangs from a nail in a smoky back room, its number taped over; behind it a door lettered Exchange is half painted, a ladder against it, cool light leaking from its edge across the floor toward the tag",
      "mode": "mix",
      "why": "the tag is the story's own object (the pre-IPO price, GMP); the tape is the advisory; the half-built lit door is the planned exchange: the question (why build a market for a price you hid?) is in the room"
     },
@@ -117,24 +117,24 @@
    "slot": "data",
    "component": "LOCK-IN",
    "source": "data:a price ruler ₹1,700–2,050 to scale",
-   "heading": "The exchange's shares traded outside it.",
+   "heading": "India's biggest exchange, priced off-exchange.",
    "openLine": "So who said ₹2,000 was fair?",
    "pays": "the cover's 'why build a market?' → one already exists: the exchange's own shares traded off any exchange at about ₹2,000",
    "art": "a price ruler on the lit file, the ₹1,800–2,000 gap highlighted, Exhibit A tag",
    "chartArea": 0.25,
    "artFact": "to scale: ₹2,000 off-exchange vs ₹1,800 first trade vs ₹1,785 IPO price; the ₹200 a share gap highlighted",
    "labels": [
-    "₹2,000 off-exchange",
+    "₹2,000 quoted",
     "₹1,800 first trade",
     "₹1,785 IPO price",
     "₹200 a share",
     "Exhibit A"
    ],
    "copy": [
-    "The exchange's shares traded outside it.",
+    "India's biggest exchange, priced off-exchange.",
     "₹2,000",
-    "National Stock Exchange of India's price off any exchange, before its IPO.",
-    "₹2,000 off-exchange",
+    "National Stock Exchange of India's shares, quoted near ₹2,000 off any exchange before its IPO.",
+    "₹2,000 quoted",
     "₹1,800 first trade",
     "₹1,785 IPO price",
     "₹200 a share",
@@ -166,7 +166,7 @@
    "art": "the cover's orange price tag, still taped over its number, now lying flat as an exhibit: a black binder clip pins it to a typeset page of SEBI's 23 Nov advisory (PR No. 75/2026) on the back-room desk; the tag's label now reads GMP; SEBI's own words 'unofficial, unverified, and unregulated' are highlighted on the page",
    "textOn": "open-space",
    "follow": "trust-two-sources",
-   "followCarrier": "the case file's chain-of-custody line: a hairline with evidence tick marks and 'Exhibit 1' at its end, the follow line typed on it in the follow accent",
+   "followCarrier": "the case file's chain-of-custody line: a hairline with evidence tick marks and 'Exhibit B' at its end, the follow line typed on it in the follow accent",
    "coverEcho": {
     "element": "the orange price tag with grey tape over its number",
     "cover": "hanging from a nail in the back room, swinging, its label 'Pre-IPO price', the number taped over",
@@ -174,11 +174,11 @@
     "context": "slide 3 names what the cover hid (GMP) and who taped it (SEBI's 23 Nov advisory: 'unofficial, unverified, and unregulated')"
    },
    "artFact": "SEBI's 23 Nov advisory (PR No. 75/2026) calls GMP figures 'unofficial, unverified, and unregulated' and says their publication may be discontinued: the taped GMP tag is clipped to that page, the words highlighted",
-   "heading": "SEBI asks everyone to drop one number.",
+   "heading": "SEBI asks market firms to drop one number.",
    "openLine": "So how does it trade?",
    "pays": "slide 2's 'who said ₹2,000 was fair?' → nobody official: SEBI calls the number unofficial, unverified, unregulated",
    "copy": [
-    "SEBI asks everyone to drop one number.",
+    "SEBI asks market firms to drop one number.",
     "GMP, grey market premium, is the extra over the IPO price before listing. SEBI, 23 Nov: “unofficial, unverified, and unregulated.”",
     "So how does it trade?",
     "Follow Rupee Mechanics",
@@ -223,7 +223,7 @@
    ],
    "copy": [
     "Grey market deals run on trust.",
-    "An exchange guarantees the swap of shares and money. Here, a dealer's word does.",
+    "An exchange guarantees the swap of shares and money. Here, you trust the dealer.",
     "Pay a dealer",
     "Wait for shares",
     "Hope they arrive",
@@ -349,20 +349,20 @@
    "cta": "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick.",
    "art": "two cards, the dark alley's 'now' and the lit floor's 'later', Exhibit F",
    "chartArea": 0.5,
-   "artFact": "what each side runs on: now a dealer's word, in the dark card; later exchange rules, in the lit one",
+   "artFact": "what each side runs on: now trust in a dealer, the cover's taped tag hanging in the dark card; later a lit exchange door whose sign is still blank: the operator isn't named",
    "labels": [
     "Now",
-    "A dealer's word",
+    "Trust in a dealer",
     "Later",
-    "Exchange rules"
+    "Operator: still open"
    ],
    "copy": [
     "Grey market now. Exchange later?",
-    "Only a recognised exchange may run it, SEBI says. Who and when: still open.",
+    "SEBI said in June: only recognised exchanges may trade to-be-listed shares.",
     "Now",
-    "A dealer's word",
+    "Trust in a dealer",
     "Later",
-    "Exchange rules",
+    "Operator: still open",
     "National Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick."
    ],
    "cite": "notes.md F4 (now: no guarantee, no redressal, no price discovery), F2 (safeguards, disclosure), F5 (June: only recognised exchanges), F11 (operator, timeline unknown)"
@@ -400,7 +400,7 @@
    }
   }
  ],
- "caption": "Before its IPO, National Stock Exchange of India's shares changed hands off any exchange at about ₹2,000. The IPO price was ₹1,785. The first trade on listing day: ₹1,800.\n\nOn 23 November SEBI asked everyone to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". Five days later its chairman said SEBI is looking at \"a trading exchange, for pre-IPO shares\", only for companies preparing an IPO. A consultation paper comes first; no timeline yet.\n\nWhy it matters: a grey market deal has no settlement guarantee and no one to complain to. For example, 8 shares at ₹2,000 cost ₹16,000; the same 8 in the IPO cost ₹14,280.\n\nNational Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
+ "caption": "Before its IPO, National Stock Exchange of India's shares were quoted off any exchange near ₹2,000. The IPO price was ₹1,785. The first trade on listing day: ₹1,800.\n\nOn 23 November SEBI asked brokers and advisers to stop publishing grey market premium (GMP) figures: \"unofficial, unverified, and unregulated\". Five days later its chairman said SEBI is looking at \"a trading exchange, for pre-IPO shares\", only for companies preparing an IPO. A consultation paper comes first; no timeline yet.\n\nWhy it matters: a grey market deal has no settlement guarantee and no one to complain to. For example, 8 shares at ₹2,000 cost ₹16,000; the same 8 in the IPO cost ₹14,280.\n\nNational Stock Exchange of India, BSE or a new exchange: who should run it? Comment your pick. Follow Rupee Mechanics for every big listing, explained.\n\nNot investment advice.",
  "lens": "regulation",
  "postDate": "2026-11-30",
  "shape": "case-file",
