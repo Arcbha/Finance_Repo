@@ -49,8 +49,8 @@
   <div class="col" id="c3">
     <div class="kicker">What happened</div>
     <div class="h fit">The board meets.</div>
-    <div class="body" style="width:530px">Tata Sons' board meets Mon 30 Nov. On the agenda: listing, so its shares trade on the stock exchange.</div>
-    <div class="body soft gap24" style="width:530px">Tata Trusts asked the High Court to stop it, over Chandrasekaran's reappointment. It refused on 27 Nov.</div>
+    <div class="body" style="width:530px">Mon 30 Nov: the board weighs listing, so its shares trade on the stock exchange.</div>
+    <div class="body soft gap24" style="width:530px">Tata Trusts, against Chandrasekaran's reappointment, asked the High Court to stop it. It refused on 27 Nov.</div>
   </div>
   </section>
 
@@ -80,7 +80,7 @@
   <div class="col">
     <div class="kicker">Your share, in rupees</div>
     <div class="h fit">100 Tata Chemicals<br>shares.</div>
-    <div class="hero band fit" style="margin-bottom:56px"><span>₹66,205</span></div>
+    <div class="hero band fit" style="margin-bottom:68px"><span>₹66,205</span></div>
     <div class="body" style="width:936px">Friday's close was ₹662.05 a share. Tata Chemicals owns 2.53% of Tata Sons: about ₹6,400 crore at book value. A listing would replace that with a market price, up or down.</div>
   </div></section>
 
@@ -223,7 +223,7 @@ const grain = svg => { const n = +svg.id.slice(1); if (n !== 3) depth(svg, n); c
   const svg = document.getElementById('a7'), c = S(7);
   [[72, 'N. Chandrasekaran', 'Tata Sons chairman'], [558, 'Noel Tata', 'Tata Trusts chairman']].forEach(([x, l, r]) => {
     el('rect', { x, y: 840, width: 450, height: 300, rx: 24, fill: 'none', stroke: c.hairline || c.soft, 'stroke-width': 2, opacity: .5 }, svg);
-    txt(svg, x, 1188, l, c.ink, 28, 'start', 700); txt(svg, x, 1226, r, c.soft, 28, 'start', 600); });
+    txt(svg, x, 1188, l, c.ink, 28, 'start', 700); txt(svg, x, 1240, r, c.soft, 28, 'start', 600); });
   el('rect', { x: 72, y: 1120, width: 450, height: 20, fill: c.accent }, svg);
   el('rect', { x: 558, y: 1120, width: 450, height: 20, fill: c.counter }, svg);
   grain(svg);
