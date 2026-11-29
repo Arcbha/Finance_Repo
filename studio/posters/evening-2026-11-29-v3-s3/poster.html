@@ -11,7 +11,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#111850}
 #h span{display:block;white-space:nowrap}
 #open{position:absolute;left:72px;top:1060px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:44px;line-height:1.18;color:#F5EDE6}
 #open span{display:block;white-space:nowrap}
-#follow{position:absolute;left:72px;top:1208px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#7FEDE3;letter-spacing:0.01em}
+#follow{position:absolute;left:72px;top:1208px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;color:#B5F6EF;letter-spacing:0.01em}
 .lab{position:absolute;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
 .ptag{padding:9px 16px 10px;border:1.5px solid #7A5228;border-radius:6px;background:rgba(8,10,44,0.62);color:#F5EDE6}
 #bank{color:#3A2410}
@@ -56,14 +56,26 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#111850}
   <filter id="tarnish" x="-5%" y="-5%" width="110%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="n"/>
     <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -1.15" result="m"/>
-    <feFlood flood-color="#3A2410" flood-opacity="0.42" result="c"/>
+    <feFlood flood-color="#3A2410" flood-opacity="0.22" result="c"/>
     <feComposite in="c" in2="m" operator="in" result="sp"/>
     <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge>
   </filter>
+  <linearGradient id="trainS" gradientUnits="userSpaceOnUse" x1="80" y1="930" x2="-30" y2="690">
+    <stop offset="0" stop-color="#101A0E"/><stop offset="0.5" stop-color="#24361C"/><stop offset="1" stop-color="#3E5A2A"/>
+  </linearGradient>
+  <linearGradient id="breastS" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2346B8"/><stop offset="0.35" stop-color="#152A8C"/><stop offset="1" stop-color="#0A1050"/>
+  </linearGradient>
+  <linearGradient id="neckS" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0A1050"/><stop offset="0.5" stop-color="#152A8C"/><stop offset="1" stop-color="#2346B8"/>
+  </linearGradient>
+  <linearGradient id="wingS" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7A5228"/><stop offset="1" stop-color="#3A2410"/>
+  </linearGradient>
 </defs>
 
-<g id="scene" transform="translate(-30 0) translate(540 1004) scale(1.15) translate(-540 -1004)">
+<g id="scene" transform="translate(35 0) translate(540 1004) scale(1.05) translate(-540 -1004)">
 <!-- ===== the bank's balance ===== -->
 <g id="balance" filter="url(#figShadow)">
   <!-- strings behind the pans' loads -->
@@ -150,6 +162,44 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#111850}
 <circle id="anchorL" cx="365" cy="928" r="0.1" fill="none"/><circle id="anchorR" cx="725" cy="928" r="0.1" fill="none"/>
 </g>
 
+<!-- ===== the cover's peacock, back: it walks in along the bank's counter and audits the gold pan, beak at the biscuits ===== -->
+<g id="peacock" filter="url(#figShadow)">
+  <!-- the closed train, lifted as it walks: one plume rising up-left out of the frame, its eyes shingled along it -->
+  <path id="plume" d="" fill="url(#trainS)"/>
+  <g id="plumeQuills" stroke="#7E8C44" stroke-width="1.2" fill="none" opacity="0.4"></g>
+  <g id="trainEyes"></g>
+  <!-- legs -->
+  <g stroke="#8A7B6A" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M118,956 L112,1001"/><path d="M150,954 L160,1001"/>
+    <path d="M112,1001 L94,1004 M112,1001 L124,1005" stroke-width="5"/>
+    <path d="M160,1001 L146,1005 M160,1001 L178,1004" stroke-width="5"/>
+  </g>
+  <path d="M114,980 L108,982 M156,978 L162,980" stroke="#4A3F36" stroke-width="3" stroke-linecap="round"/>
+  <!-- body, leaning toward the pan -->
+  <path d="M70,900 C80,862 130,846 168,862 C192,874 198,904 186,930 C172,958 140,970 108,970 C84,970 66,958 60,940 C56,926 62,912 70,900 Z" fill="url(#breastS)" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+  <path d="M76,906 C94,892 128,892 148,906 C154,926 144,950 124,960 C100,966 82,958 72,944 C66,930 68,916 76,906 Z" fill="url(#wingS)"/>
+  <g stroke="#3A2410" stroke-width="2.4" fill="none" opacity="0.85">
+    <path d="M80,916 C98,914 116,918 138,928"/><path d="M76,932 C96,932 114,936 134,946"/><path d="M80,948 C96,950 108,954 120,960"/>
+  </g>
+  <path d="M92,904 C110,904 126,910 140,920" stroke="#C2904E" stroke-width="1.6" fill="none" opacity="0.5"/>
+  <!-- neck: stretched up and forward, then bent down to the pan like a question mark -->
+  <path d="M150,872 C156,840 168,808 194,786 C214,770 238,764 256,768 L262,790 C244,788 226,794 212,806 C194,822 186,846 184,880 Z" fill="url(#neckS)" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+  <path d="M178,872 C178,846 186,822 204,804 C218,792 236,784 252,782" fill="none" stroke="#3FA9C8" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+  <!-- head, tipped down at the biscuits -->
+  <g transform="rotate(22 266 782)">
+    <g stroke="#152A8C" stroke-width="2" stroke-linecap="round">
+      <path d="M258,768 L242,738"/><path d="M262,766 L252,733"/><path d="M266,765 L264,731"/><path d="M270,766 L276,733"/><path d="M274,768 L286,738"/>
+      <g fill="#24DED4" stroke="none"><circle cx="242" cy="737" r="3.8"/><circle cx="252" cy="732" r="3.8"/><circle cx="264" cy="730" r="4"/><circle cx="276" cy="732" r="3.8"/><circle cx="286" cy="737" r="3.8"/></g>
+    </g>
+    <ellipse cx="270" cy="780" rx="21" ry="16" fill="#152A8C" stroke="rgba(245,237,230,0.18)" stroke-width="1.6"/>
+    <path d="M254,780 C258,770 270,766 280,768" fill="none" stroke="#F5EDE6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M262,790 C270,788 280,784 287,776" fill="none" stroke="#F5EDE6" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="275" cy="777" r="4" fill="#03040F"/><circle cx="276" cy="776" r="1.3" fill="#F5EDE6"/>
+    <path d="M287,772 L310,776 L288,785 Z" fill="#8A7B6A"/>
+    <path d="M288,778 L305,777" stroke="#4A3F36" stroke-width="1.3"/>
+  </g>
+</g>
+
 <!-- the counter in front -->
 <rect x="0" y="976" width="1080" height="28" fill="url(#counterShadow)"/>
 <rect x="-10" y="1004" width="1100" height="26" fill="url(#brass)"/>
@@ -217,6 +267,39 @@ const bundle = (g, x0, y0, w, t, top) => {
     `M${x0},${yn} L${x0},${yt} L${x1},${yt} L${x1},${yn} M${x0},${yt} L${x0 + DX},${yt + DY} L${x1 + DX},${yt + DY} L${x1},${yt} M${x1 + DX},${yt + DY} L${x1 + DX},${yn + DY}`);
   const m = document.getElementById('may');
   m.setAttribute('cx', (x0 - 12).toFixed(1)); m.setAttribute('cy', (yt + (yn - yt) / 2).toFixed(1));
+})();
+
+// the peacock's closed train: a plume from the rump (82,926) rising up-left out of frame; eyes shingled along it, all muted
+// (no lit eye on this slide: its turquoise is the crest and the follow line)
+(() => {
+  const R0 = [82, 926], ang = Math.atan2(700 - 926, -40 - 82), ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+  const at = (d, o) => [R0[0] + ux * d + nx * o, R0[1] + uy * d + ny * o];
+  const half = d => 16 + 46 * Math.min(1, d / 200);
+  const L = [], Rr = [];
+  for (let d = 0; d <= 320; d += 16) { L.push(at(d, half(d))); Rr.push(at(d, -half(d))); }
+  document.getElementById('plume').setAttribute('d', 'M' + L.concat(Rr.reverse()).map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' L') + ' Z');
+  const q = document.getElementById('plumeQuills');
+  for (const o of [-0.7, -0.35, 0, 0.35, 0.7]) {
+    const pts = []; for (let d = 6; d <= 320; d += 20) pts.push(at(d, o * half(d)));
+    el('path', {d: 'M' + pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' L')}, q);
+  }
+  const g = document.getElementById('trainEyes'), deg = ang * 180 / Math.PI;
+  const spots = [];
+  for (const [d, k] of [[70, 0], [112, 1], [154, 0], [196, 1], [238, 0], [280, 1]]) {
+    const offs = k ? [-0.5, 0.5] : [-0.95, 0, 0.95];
+    for (const o of offs) spots.push([d, o * half(d) * 0.62]);
+  }
+  for (const [d, o] of spots) {
+    const [x, y] = at(d, o), w = 16 + d * 0.035, l = w * 1.3;
+    const e = el('g', {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg + 90).toFixed(1)})`, opacity: 0.5}, g);
+    for (let k = 0; k < 9; k++) { const t = (-80 + k * 20) * Math.PI / 180, sx = 0.5 * w * Math.sin(t), sy = -0.5 * l * Math.cos(t);
+      el('line', {x1: sx, y1: sy, x2: sx + 0.25 * l * Math.sin(t), y2: sy - 0.25 * l * Math.cos(t), stroke: '#7E8C44', 'stroke-width': 1.2, 'stroke-linecap': 'round'}, e); }
+    el('ellipse', {cx: 0, cy: 0, rx: w / 2, ry: l / 2, fill: '#7E8C44'}, e);
+    el('ellipse', {cx: 0, cy: l * 0.05, rx: w * 0.4, ry: l * 0.38, fill: '#C2904E'}, e);
+    el('ellipse', {cx: 0, cy: l * 0.1, rx: w * 0.29, ry: l * 0.28, fill: '#24DED4'}, e);
+    el('path', {d: `M0,${l * 0.3} C${-w * 0.24},${l * 0.14} ${-w * 0.2},${-l * 0.08} 0,${l * 0.04} C${w * 0.2},${-l * 0.08} ${w * 0.24},${l * 0.14} 0,${l * 0.3} Z`, fill: '#120B3A'}, e);
+    el('circle', {cx: -w * 0.07, cy: l * 0.03, r: 1.4, fill: '#E4FFFB', opacity: 0.7}, e);
+  }
 })();
 
 window.posterReady = async () => {

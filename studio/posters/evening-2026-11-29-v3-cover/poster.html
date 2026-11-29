@@ -28,147 +28,89 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#080A2C}
 <img id="sheen" src="build/sheen.png" alt="">
 <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg" id="art">
 <defs>
-  <linearGradient id="goldFront" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#C2904E"/><stop offset="0.3" stop-color="#DAB29A"/><stop offset="0.72" stop-color="#C2904E"/><stop offset="1" stop-color="#7A5228"/>
-  </linearGradient>
-  <linearGradient id="goldTop" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#C2904E"/><stop offset="0.6" stop-color="#DAB29A"/><stop offset="1" stop-color="#C2904E"/>
-  </linearGradient>
   <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#DAB29A"/><stop offset="0.45" stop-color="#C2904E"/><stop offset="1" stop-color="#7A5228"/>
   </linearGradient>
   <linearGradient id="counterFront" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#1B2470"/><stop offset="0.45" stop-color="#080A2C"/><stop offset="1" stop-color="#050505"/>
   </linearGradient>
-  <linearGradient id="noteEdge" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#B8B6D4"/><stop offset="0.25" stop-color="#F5EDE6"/><stop offset="1" stop-color="#F5EDE6"/>
-  </linearGradient>
-  <linearGradient id="vestG" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#1B2470"/><stop offset="0.55" stop-color="#34304E"/><stop offset="1" stop-color="#34304E"/>
-  </linearGradient>
   <linearGradient id="counterShadow" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#050505" stop-opacity="0"/><stop offset="1" stop-color="#050505" stop-opacity="0.55"/>
   </linearGradient>
-  <radialGradient id="gemGlow" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#24DED4" stop-opacity="0.42"/><stop offset="0.45" stop-color="#24DED4" stop-opacity="0.14"/><stop offset="1" stop-color="#24DED4" stop-opacity="0"/>
+  <!-- the train's mass: near-black at the root, bronze-green toward the tips (cover.peacock.train) -->
+  <radialGradient id="trainR" gradientUnits="userSpaceOnUse" cx="540" cy="1046" r="409">
+    <stop offset="0" stop-color="#101A0E"/><stop offset="0.4" stop-color="#24361C"/><stop offset="0.9" stop-color="#3E5A2A"/><stop offset="1" stop-color="#3E5A2A"/>
   </radialGradient>
-  <pattern id="edges" width="8" height="3.4" patternUnits="userSpaceOnUse">
-    <rect width="8" height="3.4" fill="none"/><line x1="0" y1="3" x2="8" y2="3" stroke="#B8B6D4" stroke-width="0.9" stroke-opacity="0.75"/>
-  </pattern>
-  <filter id="figShadow" x="-30%" y="-30%" width="160%" height="160%">
-    <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dx="-18" dy="16"/>
-    <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+  <radialGradient id="trainL" gradientUnits="userSpaceOnUse" cx="540" cy="1046" r="174">
+    <stop offset="0" stop-color="#101A0E"/><stop offset="0.5" stop-color="#24361C"/><stop offset="1" stop-color="#3E5A2A"/>
+  </radialGradient>
+  <linearGradient id="neckG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0A1050"/><stop offset="0.5" stop-color="#152A8C"/><stop offset="1" stop-color="#2346B8"/>
+  </linearGradient>
+  <linearGradient id="breastG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#152A8C"/><stop offset="0.6" stop-color="#0A1050"/><stop offset="1" stop-color="#0A1050"/>
+  </linearGradient>
+  <linearGradient id="wingG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7A5228"/><stop offset="1" stop-color="#3A2410"/>
+  </linearGradient>
+  <radialGradient id="litGlow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#24DED4" stop-opacity="0.35"/><stop offset="0.5" stop-color="#24DED4" stop-opacity="0.12"/><stop offset="1" stop-color="#24DED4" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="birdShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="-14" dy="14"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
     <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <filter id="tarnish" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -1.15" result="m"/>
-    <feFlood flood-color="#3A2410" flood-opacity="0.42" result="c"/>
-    <feComposite in="c" in2="m" operator="in" result="sp"/>
-    <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge>
-  </filter>
-  <filter id="soft4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
 
-<!-- ===== the jeweller (Kalyan Jewellers, a stylised figure drawn in code) ===== -->
-<g id="figure" filter="url(#figShadow)">
-  <!-- left arm (gold side): pivots at the shoulder -->
-  <g id="armL">
-    <path d="M444,892 L336,1016 L276,986" fill="none" stroke="#B8B6D4" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 6)"/>
-    <path d="M444,892 L336,1016 L276,986" fill="none" stroke="#F5EDE6" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M336,1016 L296,996" fill="none" stroke="#B8B6D4" stroke-width="2" opacity="0.8"/>
-    <g id="handL" transform="translate(205 965)">
-      <path class="palm" d="M64,4 C40,-3 -50,-4 -68,2 C-82,8 -80,24 -60,26 C-20,32 40,30 70,22 Z" fill="#E8C6B2"/>
-      <path d="M-60,26 C-20,32 40,30 70,22 L70,16 C40,24 -20,26 -60,20 Z" fill="#DAB29A"/>
-    </g>
-    <g id="stackL"></g>
-    <path id="ghostL" d="" fill="none" stroke="#B8B6D4" stroke-width="2" stroke-dasharray="8 7" opacity="0.75"/>
-    <g transform="translate(205 965)">
-      <path d="M-62,6 C-84,4 -92,-10 -84,-22 C-78,-29 -68,-25 -66,-16 L-60,2 Z" fill="#E8C6B2"/>
-      <path d="M-80,-8 C-76,-6 -70,-6 -66,-8" stroke="#C2904E" stroke-width="2" fill="none"/>
-      <path d="M44,8 C32,-4 18,-14 6,-12 C-3,-10 -1,-1 8,3 C18,9 30,13 44,16 Z" fill="#E8C6B2"/>
-      <path d="M8,3 C18,9 30,13 44,16" stroke="#C2904E" stroke-width="2" fill="none"/>
-    </g>
+<!-- ===== the peacock on the jeweller's counter: one train, two halves, drawn to scale ===== -->
+<g id="peacock">
+  <g id="train" filter="url(#birdShadow)">
+    <g id="trainLeft"></g>   <!-- gold's ₹1 lakh: 0.79 of the ghost, sagging, eyes matte copper -->
+    <g id="trainRight"></g>  <!-- Kalyan's ₹1 lakh: 1.86 of the ghost, eyes turquoise, one lit -->
   </g>
+  <!-- the ghost: where both halves began (the same ₹1 lakh, 27 May) -->
+  <path id="ghost" d="" fill="none" stroke="#F5EDE6" stroke-width="2.2" stroke-dasharray="9 7" opacity="0.8"/>
 
-  <!-- right arm (Kalyan Jewellers side) -->
-  <g id="armR">
-    <path d="M636,892 L744,1016 L804,986" fill="none" stroke="#B8B6D4" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 6)"/>
-    <path d="M636,892 L744,1016 L804,986" fill="none" stroke="#F5EDE6" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/>
-    <g transform="translate(875 965) scale(-1 1)">
-      <path d="M64,4 C40,-3 -50,-4 -68,2 C-82,8 -80,24 -60,26 C-20,32 40,30 70,22 Z" fill="#E8C6B2"/>
-      <path d="M-60,26 C-20,32 40,30 70,22 L70,16 C40,24 -20,26 -60,20 Z" fill="#DAB29A"/>
+  <g id="bird" filter="url(#birdShadow)" transform="translate(540 1124) scale(1.15) translate(-540 -1124)">
+    <!-- legs -->
+    <g stroke="#8A7B6A" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M528,1072 L522,1121"/><path d="M552,1072 L560,1121"/>
+      <path d="M522,1121 L506,1124 M522,1121 L532,1125" stroke-width="4"/>
+      <path d="M560,1121 L548,1125 M560,1121 L574,1124" stroke-width="4"/>
     </g>
-    <g id="stackR"></g>
-    <path id="ghostR" d="" fill="none" stroke="#B8B6D4" stroke-width="2" stroke-dasharray="8 7" opacity="0.75"/>
-    <g transform="translate(875 965) scale(-1 1)">
-      <path d="M-70,6 C-96,4 -104,-12 -96,-24 C-90,-31 -80,-27 -78,-18 L-70,2 Z" fill="#E8C6B2"/>
-      <path d="M-92,-10 C-88,-8 -82,-8 -78,-10" stroke="#C2904E" stroke-width="2" fill="none"/>
-      <path d="M44,8 C32,-4 18,-14 6,-12 C-3,-10 -1,-1 8,3 C18,9 30,13 44,16 Z" fill="#E8C6B2"/>
-      <path d="M8,3 C18,9 30,13 44,16" stroke="#C2904E" stroke-width="2" fill="none"/>
+    <path d="M525,1096 L520,1098 M555,1096 L560,1098" stroke="#4A3F36" stroke-width="3" stroke-linecap="round"/>
+    <!-- body: indigo breast, the barred copper wing folded on the side -->
+    <path d="M520,968 C500,990 494,1040 506,1068 C516,1086 560,1088 576,1070 C594,1048 590,1002 574,976 C562,958 534,954 520,968 Z" fill="url(#breastG)"/>
+    <path d="M512,996 C508,1030 512,1060 530,1078 C548,1084 566,1076 572,1058 C566,1030 548,1004 512,996 Z" fill="url(#wingG)"/>
+    <g stroke="#3A2410" stroke-width="2.2" fill="none" opacity="0.85">
+      <path d="M516,1014 C530,1018 546,1028 556,1040"/><path d="M516,1032 C530,1036 544,1046 554,1058"/><path d="M520,1050 C532,1054 542,1062 548,1072"/>
     </g>
-    <g id="gem" transform="translate(891 621)"><g id="gemScale" transform="scale(1.45)">
-      <ellipse cx="0" cy="0" rx="78" ry="78" fill="url(#gemGlow)"/>
-      <polygon points="0,-13 13,0 0,13 -13,0" fill="#0B8A8E"/>
-      <polygon points="0,-10 10,0 0,10 -10,0" fill="#24DED4"/>
-      <polygon points="0,-10 4,-2 0,4 -4,-2" fill="#B5F6EF"/>
-      <circle cx="-1" cy="-3" r="2.6" fill="#E4FFFB"/>
-      <g id="glint" transform="translate(3 -5)">
-        <path d="M0,-42 L3,-3 L40,0 L3,3 L0,40 L-3,3 L-40,0 L-3,-3 Z" fill="#E4FFFB" opacity="0.95"/>
-        <path d="M0,-18 L1.4,-1.4 L18,0 L1.4,1.4 L0,18 L-1.4,1.4 L-18,0 L-1.4,-1.4 Z" fill="#E4FFFB" transform="rotate(45)" opacity="0.8"/>
+    <path d="M534,1004 C546,1014 558,1030 566,1046" stroke="#C2904E" stroke-width="1.6" fill="none" opacity="0.5"/>
+    <!-- neck: an S rising to the head, one iridescent sheen line along its curve -->
+    <path d="M532,972 C522,946 528,924 548,904 C556,896 566,892 574,890 L588,898 C578,904 568,912 562,924 C552,944 560,962 572,978 Z" fill="url(#neckG)"/>
+    <path id="sheenLine" d="M566,972 C552,952 552,930 566,912 C572,904 580,898 586,896" fill="none" stroke="#3FA9C8" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+    <!-- head: turned up toward its one lit eye -->
+    <g id="head">
+      <g id="crest" stroke="#152A8C" stroke-width="1.8" stroke-linecap="round">
+        <path d="M574,876 L560,850"/><path d="M576,875 L568,846"/><path d="M579,875 L577,845"/><path d="M582,876 L586,846"/><path d="M585,878 L594,850"/>
+        <g fill="#24DED4" stroke="none"><circle cx="560" cy="849" r="3.4"/><circle cx="568" cy="845" r="3.4"/><circle cx="577" cy="844" r="3.6"/><circle cx="586" cy="845" r="3.4"/><circle cx="594" cy="849" r="3.4"/></g>
       </g>
-    </g></g>
-  </g>
-
-  <!-- torso: kurta under a Nehru waistcoat -->
-  <path d="M432,884 C470,852 610,852 648,884 L684,1146 L396,1146 Z" fill="#F5EDE6"/>
-  <path d="M440,888 C468,864 498,858 518,860 L540,968 L562,860 C582,858 612,864 640,888 L670,1146 L410,1146 Z" fill="url(#vestG)"/>
-  <path d="M518,860 L540,968 L562,860" fill="none" stroke="#1B2470" stroke-width="3"/>
-  <path d="M540,968 L540,1146" stroke="#1B2470" stroke-width="2.5"/>
-  <circle cx="548" cy="996" r="5" fill="#C2904E"/><circle cx="548" cy="1040" r="5" fill="#C2904E"/><circle cx="548" cy="1084" r="5" fill="#C2904E"/>
-  <path d="M590,946 L626,942" stroke="#1B2470" stroke-width="3" stroke-linecap="round"/>
-  <path d="M532,876 L540,966 L548,876" fill="none" stroke="#B8B6D4" stroke-width="2"/>
-  <!-- neck + mandarin collar -->
-  <path d="M516,792 L564,792 L570,852 L510,852 Z" fill="#DAB29A"/>
-  <path d="M516,800 C532,816 550,816 566,800 L567,818 C550,830 532,830 515,818 Z" fill="#C2904E" opacity="0.55"/>
-  <path d="M508,846 C528,840 552,840 572,846 L576,866 C552,860 528,860 504,866 Z" fill="#F5EDE6"/>
-  <path d="M504,866 C528,860 552,860 576,866" stroke="#B8B6D4" stroke-width="2" fill="none"/>
-
-  <!-- head -->
-  <g id="head">
-    <ellipse cx="488" cy="750" rx="10" ry="17" fill="#DAB29A"/>
-    <ellipse cx="592" cy="750" rx="10" ry="17" fill="#E8C6B2"/>
-    <ellipse cx="540" cy="742" rx="53" ry="65" fill="#E8C6B2"/>
-    <path d="M540,677 C500,680 487,720 489,750 C491,792 512,807 540,807 C516,796 506,772 506,746 C506,716 516,692 540,677 Z" fill="#DAB29A"/>
-    <!-- hair -->
-    <path d="M485,744 C479,690 504,664 541,663 C582,662 602,690 595,744 C591,724 587,708 579,699 C561,712 522,707 499,697 C492,712 489,728 485,744 Z" fill="#161616"/>
-    <path d="M520,668 C530,682 552,690 578,698" fill="none" stroke="#34304E" stroke-width="3" stroke-linecap="round"/>
-    <!-- brows: the right one lifts at the tower -->
-    <path d="M497,717 Q515,708 533,714" fill="none" stroke="#161616" stroke-width="6.5" stroke-linecap="round"/>
-    <path id="browR" d="M550,711 Q567,698 585,707" fill="none" stroke="#161616" stroke-width="6.5" stroke-linecap="round"/>
-    <!-- the jeweller's loupe in the left eye -->
-    <path d="M498,740 C504,726 532,726 538,740" fill="none" stroke="#C2904E" stroke-width="2.4"/>
-    <circle cx="518" cy="741" r="19" fill="#161616"/>
-    <circle cx="518" cy="741" r="19" fill="none" stroke="#7A5228" stroke-width="4.5"/>
-    <circle cx="518" cy="741" r="10" fill="#34304E"/>
-    <path d="M512,735 A8,8 0 0 1 523,734" fill="none" stroke="#B8B6D4" stroke-width="2.2" stroke-linecap="round"/>
-    <!-- the open eye, looking up at the tower -->
-    <path d="M550,740 C556,731 572,731 578,739 C572,746 556,747 550,740 Z" fill="#F5EDE6"/>
-    <circle id="pupil" cx="568" cy="737" r="5.2" fill="#161616"/>
-    <path d="M549,739 C556,729 572,729 579,738" fill="none" stroke="#6B4014" stroke-width="2.6" stroke-linecap="round"/>
-    <!-- nose, moustache, smile -->
-    <path d="M543,744 C548,760 550,771 541,777 C537,779 532,777 531,774" fill="none" stroke="#C2904E" stroke-width="3" stroke-linecap="round"/>
-    <path d="M512,789 C522,779 534,781 540,785 C546,781 558,779 568,789 C574,793 580,789 583,782 C579,797 563,799 552,795 C546,793 542,791 540,791 C538,791 534,793 528,795 C517,799 501,797 497,782 C500,789 506,793 512,789 Z" fill="#161616"/>
-    <path d="M526,806 Q540,814 556,804" fill="none" stroke="#6B4014" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="584" cy="888" rx="17" ry="14" fill="#152A8C" transform="rotate(-20 584 888)"/>
+      <path d="M572,888 C576,880 586,876 594,878" fill="none" stroke="#F5EDE6" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M578,896 C584,894 592,890 598,884" fill="none" stroke="#F5EDE6" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="588" cy="885" r="3.4" fill="#03040F"/>
+      <circle cx="589" cy="884" r="1.1" fill="#F5EDE6"/>
+      <path d="M597,880 L616,868 L600,889 Z" fill="#8A7B6A"/>
+      <path d="M598,884 L612,872" stroke="#4A3F36" stroke-width="1.2"/>
+    </g>
   </g>
 </g>
 
-<!-- ghost marks: where each ₹1 lakh began (the same height on both sides) -->
-<text id="gl" x="314" y="800" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="22" fill="#B8B6D4" data-t="object" data-cite="F14–F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
-<text id="gr" x="770" y="792" text-anchor="end" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="22" fill="#B8B6D4" data-t="object" data-cite="F2, F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
+<!-- ghost mark: where the same ₹1 lakh began, on both halves -->
+<text id="gl" x="330" y="916" text-anchor="end" font-family="'Satoshi',Arial,sans-serif" font-weight="700" font-size="22" fill="#B8B6D4" data-t="object" data-cite="F2, F14–F18: the same ₹1 lakh on 27 May">₹1 lakh</text>
 
-<!-- the counter in front -->
+<!-- the jeweller's counter in front -->
 <rect x="0" y="1100" width="1080" height="30" fill="url(#counterShadow)"/>
 <rect x="-10" y="1124" width="1100" height="28" fill="url(#brass)"/>
 <rect x="-10" y="1152" width="1100" height="210" fill="url(#counterFront)"/>
@@ -185,69 +127,106 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#080A2C}
 </div>
 <script>
 const NS = 'http://www.w3.org/2000/svg';
-const rnd = (() => { let s = 20261130; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; })();
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-const BASE = 965, H0 = 180, DX = 16, DY = -14;
+const f1 = v => (+v).toFixed(1);
+// one train fanned from the peacock's back; each half is one ₹1 lakh, its reach drawn to scale against the dashed ghost (R0)
+const CX = 540, CY = 1046, R0 = 220, RL = R0 * 0.79, RR = R0 * 1.86;   // gold → about ₹80,000 · Kalyan Jewellers → ₹1.86 lakh (F18)
+const rad = a => a * Math.PI / 180;
+const P = (r, a) => [CX + r * Math.cos(rad(a)), CY - r * Math.sin(rad(a))];
+const shimmer = [];          // the right half's eyes, for the loop
 
-// gold: 6 biscuits = 0.79 of the start height (₹1 lakh → about ₹80,000)
-(() => {
-  const g = document.getElementById('stackL');
-  const w = 150, n = 6, t = H0 * 0.79 / n, cx = 205;
-  const all = el('g', {filter: 'url(#tarnish)'}, g);
-  for (let i = 0; i < n; i++) {
-    const j = (rnd() - 0.5) * 7, x0 = cx - w / 2 + j, y1 = BASE - i * t, y0 = y1 - t;
-    el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y1 + DY} L${x0 + w},${y1} Z`, fill: '#7A5228'}, all);
-    el('rect', {x: x0, y: y0, width: w, height: t, rx: 2.5, fill: 'url(#goldFront)'}, all);
-    el('line', {x1: x0 + 3, y1: y0 + 1.2, x2: x0 + w - 3, y2: y0 + 1.2, stroke: '#DAB29A', 'stroke-width': 1.4, 'stroke-opacity': 0.45}, all);
-    el('line', {x1: x0, y1: y1 - 0.6, x2: x0 + w, y2: y1 - 0.6, stroke: '#3A2410', 'stroke-width': 1.6}, all);
-    if (i === n - 1) {
-      el('path', {d: `M${x0},${y0} L${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + DX},${y0 + DY} Z`, fill: 'url(#goldTop)'}, all);
-      el('path', {d: `M${x0 + 28},${y0 - 3} L${x0 + w - 22},${y0 - 3} L${x0 + w - 14},${y0 - 10} L${x0 + 36},${y0 - 10} Z`, fill: 'none', stroke: '#7A5228', 'stroke-width': 1.4}, all);
+// one feather eye (cover.peacock.eye, outside-in: bronze-green halo, matte copper ring, turquoise band, indigo heart, one catch-light)
+function eye(parent, x, y, a, w, l, o) {
+  const g = el('g', {transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(90 - a)})`, opacity: o.op}, parent);
+  if (o.vane) {
+    el('path', {d: `M0,${f1(1.9 * l)} C${f1(-0.2 * w)},${f1(0.9 * l)} ${f1(-0.66 * w)},${f1(0.1 * l)} ${f1(-0.6 * w)},${f1(-0.25 * l)} C${f1(-0.5 * w)},${f1(-0.62 * l)} ${f1(-0.16 * w)},${f1(-0.8 * l)} 0,${f1(-0.82 * l)} C${f1(0.16 * w)},${f1(-0.8 * l)} ${f1(0.5 * w)},${f1(-0.62 * l)} ${f1(0.6 * w)},${f1(-0.25 * l)} C${f1(0.66 * w)},${f1(0.1 * l)} ${f1(0.2 * w)},${f1(0.9 * l)} 0,${f1(1.9 * l)} Z`,
+      fill: '#3E5A2A', stroke: '#7E8C44', 'stroke-width': 1.1, 'stroke-opacity': 0.55}, g);
+  }
+  for (let k = 0; k < 11; k++) {             // loose barbs around the eye
+    const t = rad(-85 + k * 17), sx = 0.5 * w * Math.sin(t), sy = -0.5 * l * Math.cos(t), L = 0.26 * l;
+    el('line', {x1: f1(sx), y1: f1(sy), x2: f1(sx + L * Math.sin(t)), y2: f1(sy - L * Math.cos(t)), stroke: '#7E8C44', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: 0.7}, g);
+  }
+  el('ellipse', {cx: 0, cy: 0, rx: f1(0.5 * w), ry: f1(0.5 * l), fill: '#7E8C44'}, g);
+  el('ellipse', {cx: 0, cy: f1(0.05 * l), rx: f1(0.4 * w), ry: f1(0.38 * l), fill: '#C2904E'}, g);
+  el('ellipse', {cx: 0, cy: f1(0.1 * l), rx: f1(0.29 * w), ry: f1(0.28 * l), fill: '#24DED4', opacity: o.inner}, g);
+  const c = 0.12 * l, hw = 0.2 * w, h = 0.36 * l;
+  el('path', {d: `M0,${f1(c + 0.5 * h)} C${f1(-hw * 1.2)},${f1(c + 0.05 * h)} ${f1(-hw)},${f1(c - 0.55 * h)} 0,${f1(c - 0.22 * h)} C${f1(hw)},${f1(c - 0.55 * h)} ${f1(hw * 1.2)},${f1(c + 0.05 * h)} 0,${f1(c + 0.5 * h)} Z`, fill: '#120B3A'}, g);
+  el('circle', {cx: f1(-0.07 * w), cy: f1(0.03 * l), r: f1(Math.max(1.2, 0.055 * w)), fill: '#E4FFFB', opacity: o.lit ? 1 : 0.7}, g);
+  return g;
+}
+
+// one feather's vane, root to tip, its centreline bending by sag° toward the tip (the gold half droops)
+function vane(g, R, a, hw, sag, fill) {
+  const L = [], Rr = [], N = 22;
+  for (let i = 0; i <= N; i++) {
+    const s = 0.1 + 0.9 * i / N, r = s * R, aa = a + sag * s * s, [x, y] = P(r, aa);
+    const an = rad(aa + 90), nx = Math.cos(an), ny = -Math.sin(an);
+    const h = s < 0.86 ? hw * Math.sin(Math.PI / 2 * Math.min(1, (s - 0.1) / 0.72)) + 0.6 : hw * Math.sqrt(Math.max(0, (1 - s) / 0.14));
+    L.push([x + nx * h, y + ny * h]); Rr.push([x - nx * h, y - ny * h]);
+  }
+  const pts = L.concat(Rr.reverse()).map(([x, y]) => f1(x) + ',' + f1(y));
+  el('path', {d: 'M' + pts.join(' L') + ' Z', fill, stroke: '#101A0E', 'stroke-width': 1, 'stroke-opacity': 0.55}, g);
+  const q = [];
+  for (let i = 0; i <= 10; i++) { const s = 0.12 + 0.8 * i / 10, [x, y] = P(s * R, a + sag * s * s); q.push(f1(x) + ',' + f1(y)); }
+  el('path', {d: 'M' + q.join(' L'), fill: 'none', stroke: '#7E8C44', 'stroke-width': 1.1, opacity: 0.4}, g);
+}
+
+// one half of the train: a dark root, overlapping vanes, three rows of eyes; every feather tip ends exactly at R (to scale)
+function half(g, R, a0, a1, n, o) {
+  el('path', {d: `M${CX},${CY} L${P(0.5 * R, a0).map(f1)} A${f1(0.5 * R)},${f1(0.5 * R)} 0 0 0 ${P(0.5 * R, a1).map(f1)} Z`, fill: '#101A0E'}, g);
+  const step = (a1 - a0) / (n - 1), lo = o.l;
+  const rOut = (R - 0.82 * lo) / R;
+  for (let i = 0; i < n; i++) vane(g, R, a0 + i * step, 0.6 * 0.8 * R * rad(step), o.sag, o.fill);
+  for (let i = 0; i < n - 1; i++) vane(g, R * 0.8, a0 + (i + 0.5) * step, 0.5 * 0.64 * R * rad(step), o.sag * 0.8, o.fill);
+  const rows = [
+    {r: rOut * 0.52, k: n - 2, off: 1.0, s: 0.7, op: o.op[2]},
+    {r: rOut * 0.76, k: n - 1, off: 0.5, s: 0.85, op: o.op[1]},
+    {r: rOut, k: n, off: 0, s: 1, op: o.op[0], vane: true}];
+  for (const row of rows) for (let i = 0; i < row.k; i++) {
+    const a = a0 + (i + row.off) * step, ae = a + o.sag * row.r * row.r, [x, y] = P(row.r * R, ae);
+    const lit = o.lit && row.vane && i === o.lit;
+    if (lit) el('ellipse', {cx: f1(x), cy: f1(y), rx: 84, ry: 84, fill: 'url(#litGlow)', id: 'litGlowE'}, g);
+    const e = eye(g, x, y, ae + o.sag * 0.6 * row.r, o.w * row.s, o.l * row.s, {op: lit ? 1 : row.op, inner: o.inner, lit, vane: row.vane});
+    if (o.track) shimmer.push({e, base: lit ? 1 : row.op, a, lit});
+    if (lit) {
+      const s = el('g', {transform: `translate(${f1(x - 4)} ${f1(y - 3)})`}, g);
+      const gl = el('g', {id: 'glint'}, s);
+      el('path', {d: 'M0,-30 L2.4,-2.4 L30,0 L2.4,2.4 L0,30 L-2.4,2.4 L-30,0 L-2.4,-2.4 Z', fill: '#E4FFFB', opacity: 0.95}, gl);
+      el('path', {d: 'M0,-13 L1.2,-1.2 L13,0 L1.2,1.2 L0,13 L-1.2,1.2 L-13,0 L-1.2,-1.2 Z', fill: '#E4FFFB', transform: 'rotate(45)', opacity: 0.8}, gl);
     }
   }
-  // the dashed ghost of where it started
-  const x0 = cx - w / 2 - 6, x1 = cx + w / 2 + 6, yt = BASE - H0;
-  document.getElementById('ghostL').setAttribute('d',
-    `M${x0},${BASE - 4} L${x0},${yt} L${x1},${yt} L${x1},${BASE - 40} M${x0},${yt} L${x0 + DX},${yt + DY} L${x1 + DX},${yt + DY} L${x1},${yt} M${x1 + DX},${yt + DY} L${x1 + DX},${BASE - 70}`);
-})();
+}
 
-// Kalyan Jewellers: 11 note bundles = 1.86 of the start height (₹1 lakh → ₹1.86 lakh)
+// gold's half: short, sagging, its eyes the matte copper ring with the turquoise nearly gone
+half(document.getElementById('trainLeft'), RL, 100, 184, 9, {fill: 'url(#trainL)', w: 24, l: 31, sag: 14, inner: 0.22, op: [0.6, 0.55, 0.5]});
+// Kalyan Jewellers' half: long and upright, turquoise eyes at 42–60 %, one fully lit (the +86 %)
+half(document.getElementById('trainRight'), RR, -6, 90, 15, {fill: 'url(#trainR)', w: 34, l: 46, sag: 0, inner: 1, op: [0.6, 0.52, 0.42], lit: 10, track: true});
+
+// the ghost: one dashed arc at R0 across both halves
 (() => {
-  const g = document.getElementById('stackR');
-  const w = 170, n = 11, t = H0 * 1.86 / n, cx = 875;
-  for (let i = 0; i < n; i++) {
-    const j = (rnd() - 0.5) * 8, x0 = cx - w / 2 + j, y1 = BASE - i * t, y0 = y1 - t;
-    el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y1 + DY} L${x0 + w},${y1} Z`, fill: '#B8B6D4'}, g);
-    el('path', {d: `M${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + w + DX},${y1 + DY} L${x0 + w},${y1} Z`, fill: 'url(#edges)'}, g);
-    el('rect', {x: x0, y: y0, width: w, height: t, fill: 'url(#noteEdge)'}, g);
-    el('rect', {x: x0, y: y0, width: w, height: t, fill: 'url(#edges)'}, g);
-    el('rect', {x: x0 + w / 2 - 12, y: y0, width: 26, height: t, fill: '#E8C6B2'}, g);
-    el('line', {x1: x0 + w / 2 - 12, y1: y0, x2: x0 + w / 2 - 12, y2: y1, stroke: '#C2904E', 'stroke-width': 1}, g);
-    el('line', {x1: x0, y1: y1 - 0.5, x2: x0 + w, y2: y1 - 0.5, stroke: '#34304E', 'stroke-width': 1.4}, g);
-    if (i === n - 1) {
-      el('path', {d: `M${x0},${y0} L${x0 + w},${y0} L${x0 + w + DX},${y0 + DY} L${x0 + DX},${y0 + DY} Z`, fill: '#F5EDE6'}, g);
-      el('path', {d: `M${x0 + 10},${y0 - 2} L${x0 + w - 8},${y0 - 2} L${x0 + w + 4},${y0 - 12} L${x0 + 22},${y0 - 12} Z`, fill: 'none', stroke: '#B8B6D4', 'stroke-width': 1.2}, g);
-      el('path', {d: `M${x0 + w / 2 - 12},${y0} L${x0 + w / 2 + 14},${y0} L${x0 + w / 2 + 30},${y0 + DY} L${x0 + w / 2 + 4},${y0 + DY} Z`, fill: '#E8C6B2'}, g);
-      el('circle', {cx: x0 + 40, cy: y0 - 7, r: 4.5, fill: 'none', stroke: '#B8B6D4', 'stroke-width': 1.2}, g);
-      document.getElementById('gem').setAttribute('transform', `translate(${(x0 + w / 2 + 9).toFixed(1)} ${(y0 - 7).toFixed(1)})`);
-    }
-  }
-  const x0 = cx - w / 2 - 8, yt = BASE - H0;
-  document.getElementById('ghostR').setAttribute('d', `M${x0 - 4},${yt} L${x0 + w + 24},${yt}`);
+  const [x0, y0] = P(R0, 194), [x1, y1] = P(R0, -6);
+  document.getElementById('ghost').setAttribute('d', `M${f1(x0)},${f1(y0)} A${R0},${R0} 0 1 1 ${f1(x1)},${f1(y1)}`);
+  const [lx, ly] = P(R0 + 14, 150), t = document.getElementById('gl');
+  t.setAttribute('x', f1(lx)); t.setAttribute('y', f1(ly));
 })();
 
-const pivots = {L: [444, 892], R: [636, 892]};
 window.coverLoop = (t) => {
   const w = 2 * Math.PI * t;
-  const k = (1 - Math.cos(w)) / 2;               // 0 → 1 → 0: the weighing gesture
-  // the jeweller weighs them: the gold side dips, the tower lifts, then both settle back
-  document.getElementById('armL').setAttribute('transform', `rotate(${(-2.2 * k).toFixed(3)} ${pivots.L[0]} ${pivots.L[1]})`);
-  document.getElementById('armR').setAttribute('transform', `rotate(${(-2.6 * k).toFixed(3)} ${pivots.R[0]} ${pivots.R[1]})`);
-  document.getElementById('browR').setAttribute('transform', `translate(0 ${(-3.5 * k).toFixed(2)})`);
-  document.getElementById('pupil').setAttribute('cx', (568 + 1.6 * k).toFixed(2));
-  // the sapphire glints twice
-  const gl = 0.75 + 0.25 * Math.cos(2 * w);
-  document.getElementById('glint').setAttribute('transform', `translate(3 -5) scale(${gl.toFixed(3)}) rotate(${(8 * Math.sin(w)).toFixed(2)})`);
+  const k = (1 - Math.cos(w)) / 2;                     // 0 → 1 → 0
+  const env = Math.pow(Math.sin(Math.PI * t), 2);      // 0 at both ends: frame 0 = the poster
+  // the peacock lifts its head toward its lit eye and settles back
+  document.getElementById('head').setAttribute('transform', `rotate(${f1(-6 * k)} 574 892)`);
+  // the long half shivers (a peacock's train rattle), the short one stays limp
+  document.getElementById('trainRight').setAttribute('transform', `rotate(${(0.7 * Math.sin(2 * w)).toFixed(3)} ${CX} ${CY})`);
+  // a shimmer wave runs across the turquoise eyes, root side to tip side
+  for (const s of shimmer) {
+    if (s.lit) continue;
+    const ph = 0.5 + 0.5 * Math.cos(rad(s.a * 3) - w * 1.5);
+    s.e.setAttribute('opacity', (s.base + 0.16 * env * ph).toFixed(3));
+  }
+  // the lit eye glints twice
+  const gl = 0.72 + 0.28 * Math.cos(2 * w);
+  document.getElementById('glint').setAttribute('transform', `scale(${gl.toFixed(3)}) rotate(${(10 * Math.sin(w)).toFixed(2)})`);
   // velvet sheen drifts along the folds and returns
   document.getElementById('sheen').style.transform = `translateX(${(34 * Math.sin(w)).toFixed(2)}px)`;
 };

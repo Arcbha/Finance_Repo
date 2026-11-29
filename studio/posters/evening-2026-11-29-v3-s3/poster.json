@@ -6,7 +6,7 @@
  "carousel": "evening-2026-11-29",
  "slide": 3,
  "slot": "signature-follow",
- "look": "borrowed-gold-scale",
+ "look": "peacock-audits-the-gold-pan",
  "size": [
   1080,
   1350
@@ -14,53 +14,55 @@
  "scale": 2,
  "references": [
   "ig-DTuwsd6DuuV",
-  "studio/posters/evening-2026-11-29-v2-cover/poster.jpg"
+  "studio/posters/evening-2026-11-29-v3-cover/poster.jpg"
  ],
  "concepts": [
   {
    "id": "A",
-   "name": "The jeweller settles his gold loan on the bank's balance: same gold biscuits, a shorter pile of notes",
+   "name": "The cover's peacock walks in along the bank's counter and audits the gold pan while the jeweller settles his gold loan with fewer notes",
    "chosen": true,
    "lead": "velvet-drape",
-   "ground": "the same velvet one step lighter (the bank's side of the counter), a brass two-pan balance on the counter",
+   "ground": "the same velvet one step brighter (the colorist's #111850 → #1B2470 neck step), a brass two-pan balance on the bank's counter",
    "display": "Familjen Grotesk 700 (heading) + Satoshi (open line, follow footer, scale tags)",
-   "focal": "a level brass balance: the cover's gold biscuits on one pan, a short pile of rupee bundles on the other with a dashed ghost of the taller May pile above it, the jeweller setting the last bundle down",
-   "newMove": "level-balance-same-gold-fewer-notes",
-   "why": "a gold metal loan in one picture: what is owed is weighed in gold (the same biscuits), and the level beam shows fewer notes now settle it; the ghost repeats the cover's 'where it began' device"
+   "focal": "the level balance: the gold biscuits on one pan with the peacock's beak at them, a short pile of rupee bundles on the other with the dashed May ghost, the jeweller setting the last bundle down",
+   "newMove": "peacock-audits-the-gold-pan",
+   "why": "a gold metal loan is owed in grams: the peacock (the cover's gold-vs-Kalyan symbol) checks the grams on the gold pan, the 'Gold owed: same grams' tag sits under its beak, and the level beam shows fewer notes now settle it"
   },
   {
    "id": "B",
-   "name": "The jeweller hands a bank teller a gold bar through a grille and gets his IOU back torn smaller",
+   "name": "The peacock perched on the bank plate, its train hanging plumb as the balance's pointer",
    "chosen": false,
    "lead": "velvet-drape",
-   "ground": "teller window",
+   "ground": "velvet",
    "display": "Familjen Grotesk",
-   "focal": "a torn IOU slip",
-   "newMove": "iou-torn-smaller",
-   "why": "a second figure (the teller) splits the focus and the torn-receipt move has been used"
+   "focal": "the train as a plumb line",
+   "newMove": "train-as-plumb-pointer",
+   "why": "clever, but the hanging train covers 'in May' and the ghost, and a perched hanging tail was v1's slide-3 move"
   },
   {
    "id": "C",
-   "name": "A ledger page: debt written in grams, the rupee column shrinking line by line",
+   "name": "One copper-ringed feather laid on the rupee pan as the last 'note'",
    "chosen": false,
    "lead": "velvet-drape",
-   "ground": "ledger on velvet",
+   "ground": "velvet",
    "display": "Familjen Grotesk",
-   "focal": "a ledger column",
-   "newMove": "grams-ledger",
-   "why": "clear but no character: fails the slide-3 echo (COVER-PLAYBOOK §9)"
+   "focal": "a feather on the pan",
+   "newMove": "feather-as-payment",
+   "why": "a feather alone is a prop, not the cover's character, and it confuses what is being repaid"
   }
  ],
  "chosen": "A",
  "moves": [
+  "peacock-audits-the-gold-pan",
+  "closed-train-plume-out-of-frame",
   "level-balance-same-gold-fewer-notes",
-  "cover-character-in-three-quarter-turn",
+  "cover-character-returns-as-actor",
   "loupe-pushed-up-on-the-brow",
   "ghost-outline-of-the-starting-height",
   "velvet-drape-fold-ground",
   "text-on-the-counter-front"
  ],
- "newMove": "level-balance-same-gold-fewer-notes",
+ "newMove": "peacock-audits-the-gold-pan",
  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v3-s3/color.json",
  "fonts": {
   "display": "Familjen Grotesk 700 (heading)",
@@ -104,12 +106,12 @@
  "credits": [],
  "creditIn": "caption",
  "caption": "",
- "art": "the cover's jeweller at a bank's brass balance, setting a short pile of rupee notes against the same gold biscuits; a dashed ghost of the taller May pile above",
+ "art": "the cover's peacock walks in from the left along the bank's counter, its closed train lifted up-left out of frame, and bends its neck to put its beak at the gold biscuits on the balance; the jeweller sets the last of a short pile of notes on the other pan, a dashed ghost of the taller May pile above",
  "textOn": "open-space",
  "coverEcho": {
-  "element": "the loupe-eyed jeweller (Kalyan Jewellers, drawn in code) and his gold biscuits",
-  "cover": "front-on behind his velvet counter, both palms up at the same height, holding the shrunken gold biscuits and the tower of note bundles",
-  "s3": "turned three-quarter at a bank's brass balance, loupe pushed up on his brow, reaching across to set the last of a short pile of notes on one pan while the same gold biscuits sit on the other",
-  "context": "a gold metal loan: the same grams owed, fewer rupees to repay when gold is cheaper"
+  "element": "the peacock (drawn in code: indigo neck, turquoise-tipped crest, bronze-green train with copper-ringed eyes)",
+  "cover": "standing on the jeweller's counter, train fanned lopsided against the dashed ₹1 lakh arc, looking up at its one lit eye",
+  "s3": "walking in along the bank's counter, train closed and lifted out of frame, neck bent like a question mark, beak at the gold biscuits on the balance's pan",
+  "context": "a gold metal loan: the grams owed stay the same (the peacock audits them), fewer rupees settle them when gold is cheaper"
  }
 }
