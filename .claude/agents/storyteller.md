@@ -36,6 +36,9 @@ Never the engine code, other reels, the journal or golden/.
    rhythm → voice-note tone → `## AV script` table → `## Narration` block (beats, breaks, one *emphasis* per clause,
    aliases) → the every-time checklist and the self-score in notes.md (any score < 4 → rewrite).
    30–60 s (sweet spot 35–45), 75–150 words, ≤ 3 proof beats, one CTA, no buy/sell call (SEBI).
+4b. **Explain it like to a small child** (editor 2026-11-29, FIRM, SCRIPT-RULEBOOK §12): every point says what the thing is and
+   why it moves the money, in words a 12-year-old could repeat back; every mechanism gets its one-line "how"; every trade word
+   is defined on first use. Companies by their full listed name ("Kalyan Jewellers", never "Kalyan"); the ticker for the cover.
 5. **Check yourself:** `npm run vo -- <slug> --studio --estimate` (free) then `python3 engine/script_check.py <slug>`
    until ✓; set `Status: approved`. Don't run paid VO. On a rewrite, keep the old script as `script-v<n>.md`.
 6. **Return:** the brief lines, the 3 hooks (kept + why), the beat chain with its BUT/THEREFORE links, the narration

@@ -264,11 +264,13 @@ html,body{{width:1080px;height:1350px;overflow:hidden;background:{SKY0}}}
    text-shadow:0 3px 26px {PLATE},0 1px 2px {PLATE}}}
 .t span{{display:block;line-height:1.0}}
 .brass{{color:{M3}}}
+.tk{{position:absolute;left:72px;font:600 28px/1 'Inter',Arial,sans-serif;color:{SOFT};white-space:nowrap}}
 .sap{{color:{ACC_HI}}}
 </style></head>
 <body><div class="stage">
   <img class="layer" src="build/ground.png" alt="">
   <svg class="layer" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="moon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#183526" stop-opacity="1"/><stop offset="0.6" stop-color="#183526" stop-opacity="0.7"/><stop offset="1" stop-color="#183526" stop-opacity="0"/></radialGradient><radialGradient id="nite" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0F1F5C" stop-opacity="0.75"/><stop offset="0.6" stop-color="#0F1F5C" stop-opacity="0.45"/><stop offset="1" stop-color="#0F1F5C" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="300" r="560" fill="url(#nite)"/><circle cx="900" cy="640" r="560" fill="url(#moon)"/><circle cx="860" cy="560" r="620" fill="url(#moon)"/>
 {SVG}
   </svg>
   <img class="layer" src="build/grain.png" alt="" style="mix-blend-mode:normal">
@@ -276,16 +278,19 @@ html,body{{width:1080px;height:1350px;overflow:hidden;background:{SKY0}}}
     <span id="l1">Gold fell</span><span id="l2"><span class="brass" style="display:inline">30%.</span></span>
   </div>
   <div class="t" id="title2" data-t="headline" style="left:72px" data-cite="F2: KALYANKJIL.NS +85.9% in six months, Yahoo closes 354.75 → 659.5 + Mint (86%)">
-    <span id="l3">Kalyan rose <span class="sap" style="display:inline">86%.</span></span>
+    <span id="l3"><span id="l3a" style="display:inline;font-size:96px;line-height:0.86">Kalyan Jewellers</span><br>rose <span class="sap" style="display:inline">86%.</span></span>
   </div>
+  <div class="tk" id="ticker" data-t="kicker" data-cite="NSE symbol of Kalyan Jewellers India Ltd (KALYANKJIL; Yahoo KALYANKJIL.NS)">NSE: KALYANKJIL</div>
 </div>
 <script>
 window.posterReady = async () => {{
   await PK.fonts();
-  PK.fitWidth('#l3', 936);
+  document.querySelector('#l3').style.fontSize='123px';
   PK.matchSize('#l1', '#l3'); PK.matchSize('#l2', '#l3');
+  document.querySelector('#l2').style.display='block';document.querySelector('#l2').style.marginTop='46px';
   PK.capTop('#title', 150);
-  PK.capTop('#title2', 1130);
+  document.querySelector('#l3').style.lineHeight='0.86'; PK.capTop('#title2', 1028);
+  const tb=document.querySelector('#title').getBoundingClientRect(); document.querySelector('#ticker').style.top=(tb.bottom+36)+'px';
 }};
 </script>
 </body></html>

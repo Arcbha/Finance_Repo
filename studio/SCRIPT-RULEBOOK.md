@@ -128,3 +128,16 @@ stock price went up or down, so a theoretical macro news becomes practical news 
   closes in `notes.md` checks, up or down — the cause, then the effect, then the price.
 - **Never "if you hold this stock" / "your shares"**, never buy/sell/hold language: statements about the companies, not advice.
 - The desk-editor checks it in `picks` and `final`; the carousel audit's "Practical" gate looks for named companies on a macro post.
+
+## 12. Explain it like to a small child · full company names (editor 2026-11-29, FIRM, on evening-2026-11-29)
+"Second and third points are not clear. A new rule: explain any point that you are making like you are explaining a small child."
+"Always mention full names of the stock, like Kalyan Jewellers, not Kalyan."
+- **Every point a slide makes is explained in child-simple words**: what the thing is, then why it moves the money. A
+  mechanism a reader has to decode ("gold loans shrink", "a duty hike paid") gets its one-line "how": "Banks lend it gold,
+  paid back in grams. Cheaper gold means fewer rupees owed." Define every trade word on first use ("the making charge: what
+  a jeweller bills for the work").
+- Test: would a 12-year-old who has never bought a share repeat the point back correctly? If not, rewrite before the build.
+- **A company is always its full listed name** on every slide, the cover and the caption: "Kalyan Jewellers", "Titan", "Senco
+  Gold", never a short form ("Kalyan"). The cover carries the NSE ticker too, small and quiet (tag size, soft ink), never as the
+  headline: `NSE: KALYANKJIL` (COVER-PLAYBOOK §1).
+
