@@ -20,7 +20,7 @@
    "name": "The cover's diamond-eyed feather turned quill pen writes the bank's gold-loan slip: 'repay 10 grams', 27 May ₹1.58 lakh struck through, 27 Nov ₹1.25 lakh freshly inked",
    "lead": "window-daylight",
    "ground": "champagne daylight",
-   "display": "Bodoni Moda 800",
+   "display": "General Sans 700",
    "focal": "the new, smaller rupee figure under the nib",
    "newMove": "feather-turned-quill-writes-the-loan-slip",
    "why": "the loan is owed in grams; the same 10 grams now cost fewer rupees: the slip shows it in two lines, and the feather that grew on the cover is the hand writing it"
@@ -32,7 +32,7 @@
    "name": "The feather as a balance beam: 10 g of gold on one end, a shrinking pile of notes on the other",
    "lead": "window-daylight",
    "ground": "champagne",
-   "display": "Bodoni Moda",
+   "display": "General Sans",
    "focal": "the beam",
    "newMove": "feather-balance-beam",
    "why": "a balance was v2/v3's slide-3 device; repeats"
@@ -44,7 +44,7 @@
    "name": "A peacock carrying a gold bar back to the bank, diamonds dropping",
    "lead": "window-daylight",
    "ground": "champagne",
-   "display": "Bodoni Moda",
+   "display": "General Sans",
    "focal": "the bird",
    "newMove": "peacock-returns-the-bar",
    "why": "the full bird left the cover; the figures would need a second carrier"
@@ -60,7 +60,7 @@
  "newMove": "feather-turned-quill-writes-the-loan-slip",
  "palette": "colour tokens come from color.json (the colorist): studio/posters/evening-2026-11-29-v4-s3/color.json",
  "fonts": {
-  "display": "Bodoni Moda 800 (heading)",
+  "display": "General Sans 700 (heading; editor 2026-11-29: Bodoni Moda broke spacing inside words)",
   "body": "Satoshi 500/700 (body, open line, slip, follow footer)"
  },
  "layers": [

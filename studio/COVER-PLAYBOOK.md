@@ -30,6 +30,14 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - The claim names what it is about: never a vague "a market?", "this move", "the plan". A newcomer reading only the cover knows
   what the post is about. Gate "Cover plain words".
 
+
+### 1c. One plain sentence, then the numbers (editor 2026-11-29, FIRM: "your approach towards this line is very AI and not human. It's very difficult to scroll-stop someone and make them understand by 'Same ₹1 lakh' headline. It should be either one simple sentence … and then mentioned below in sub-heading that Kalyan rose xx% vs xx% of gold … whatever you are inferring, spell it out clearly as explaining to a 10-year-old")
+- The cover claim is ONE plain sentence that states the conclusion you inferred, the way you'd say it to a 10-year-old:
+  "A gold stock beat gold itself." Never a compressed, clever or colon-split line ("Same ₹1 lakh: gold shrank, X nearly doubled.").
+- The sub-heading (body size) spells out the numbers behind it in full words: "₹1 lakh in Kalyan Jewellers shares became ₹1.86
+  lakh (+86%). The same ₹1 lakh in gold fell to about ₹80,000 (−20%)." Dates small.
+- Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
+
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
 - Contrarian: "Stop doing ___. Do ___ instead.", "___ is overrated. Here's what works.", "Everything you learned about ___ is outdated."
