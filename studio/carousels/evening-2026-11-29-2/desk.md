@@ -20,3 +20,13 @@ Non-blocking: slide 4 "Here, you rely on the dealer."; slide 7 card "Trust in a 
 ## Final (loop 2)
 
 PASS. Cover, slide 2 (quoted, off any exchange, "₹2,000 quoted" label) and slide 7 (June dated, "Operator: still open") read right; caption synced. Deviations accepted: 9-word cover with GMP explained on slide 3; "SEBI asks market firms" for registered intermediaries.
+
+## Final (v2)
+
+Verdict: 3 fixes (all wording), then PASS. Checked: slide 5 table vs F12-F16 matches (57/+96, 17/+7, 2-5/+1, 22/+21, 2/-2; circles on the three misses fair); slide 4 maths right (26x574=14,924; ~100x26=2,600; 39.30x26=1,022); slide 3 date, PR 75/2026 quote and slide 5 date right; cover has only IPO/SEBI short forms; no outlet, no advice, no stale hook, follow on 3, solo follow last, caption synced.
+
+1. Slide 2: loop-1 wording regressed. F8 are off-exchange QUOTES (1,900-2,100), not private deals. Heading "India's biggest exchange, priced privately." -> "India's biggest exchange was quoted off-exchange." (also "biggest" is unsourced in notes: add a source or say "National Stock Exchange of India"). Body "Its shares were priced privately." -> "Its shares were quoted near ₹2,000 each, off any exchange." Label "Private price, early Sep" -> "Quoted price, early Sep". Bottom line "Private deals did." -> "Off-exchange dealers did."
+2. Slide 3: headline "stop quoting this price" is wrong on two counts: GMP is a premium not a price, and F3 is an advisory ("advised to refrain from publishing", "may be discontinued") to registered intermediaries. -> "SEBI to brokers: stop publishing this premium." (or "SEBI asks market firms to stop publishing this premium").
+3. Slide 4: "Premium promised: ₹2,600" is false, nobody promised it; it was the quoted premium. -> "Premium quoted: ≈₹2,600". "Listing day, 21 Jul: ₹1,022" does not say it is the gain -> "Listing-day gain, 21 Jul: ₹1,022". Line above: "26 SBI Funds Management shares at the ₹574 IPO price: ₹14,924." (so 574 and the lot show). Update artFact/caption alike.
+
+Cold read: slides 2, 3, 4 lost it (the same three fixes). Slides 1, 5-8 PASS.
