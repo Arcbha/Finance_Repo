@@ -2,7 +2,7 @@
 
 Capital-markets explainer reels (9:16, 1080×1920, 25–40s) for Indian retail investors.
 
-**Brand = The Rupee Magazine** (editor 2026-11-30: "We are changing the name Rupee Mechanics to The Rupee Magazine. Don't rerender any old post but keep it in mind to do from next time. Change the name in app and all the other places while content creation."): every new post, script, cover, wordmark (`engine/brand.json`), follow call and end card says **The Rupee Magazine**; posts made before 2026-11-30 keep Rupee Mechanics (`brand.json` `formerly.posts`, their audits read the old name) and are never re-rendered for the name. Instagram handle: keep the existing one until the editor gives the new handle.
+**Brand = The Rupee Magazine** (editor 2026-11-30: "We are changing the name Rupee Mechanics to The Rupee Magazine. Don't rerender any old post but keep it in mind to do from next time. Change the name in app and all the other places while content creation."): every new post, script, cover, wordmark (`engine/brand.json`), follow call and end card says **The Rupee Magazine**; posts made before 2026-11-30 keep Rupee Mechanics (`brand.json` `formerly.posts`, their audits read the old name) and are never re-rendered for the name. Instagram handle **@rupee.magazine** (editor 2026-11-30; `brand.json` `handle`).
 Stack: **Remotion** (React → MP4) · **ElevenLabs API** (voice + SFX, via scripts) · **FFmpeg** (mix, QA).
 Design system: `design-system/` (tokens, fonts, guidelines). Component library: `src/ds/` → read `src/ds/CATALOG.md`, never the `.tsx` files unless changing a component.
 
