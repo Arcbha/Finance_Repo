@@ -1,5 +1,5 @@
 # Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-29 17:57 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-11-30 09:57 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -72,6 +72,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 
 #### Bookmarks (editor, 2026-11-26)
 - `bookmarks/` is the editor's private shelf (RM Inbox → Bookmarks: paste a link or screenshots).
+- **The pictures are the editor's design taste — every post studies them, 60/40** (editor 2026-11-30: "the idea of artwork is also to give you reference of the design taste I have, so if you are not referring it it's fine, but when you are doing your own you should inspire from the design taste you have, both used and unused.
 
 #### When something new goes wrong
 - Append an entry to `design-system/guidelines/error-log.md` (symptom, cause, rule) **and** a check to `scripts/audit.mjs` or `design-system/guidelines/audit-before-publish.md`.
@@ -84,13 +85,16 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 #### Studio rules
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
+- **Freshness = the freshness agent** (editor 2026-11-30: "How many detectors we will make … find the reason why it lands back to such designs repetitive", E-077): before concepts it shows the last 5 posts and what rests (`engine/sameness.py brief`); after the render it names every visual element in plain words into `studio/carousels/sameness.json` and fails anything seen in ≥ 2 of the last 5 posts — any shape, prop, l…
+- **Layout rotates, only the type is fixed** (editor 2026-11-30, E-078): every carousel slide declares `layout` (engine/carousel.py LAYOUTS), gate "Layout rotation"; spacing stays consistent within a layout.
+- **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA), **no arrow from 2026-11-28** (gate "No follow arrow"), and the **cover's character back in a new pose, in context** (editor 2026-11-28, COVER-PLAYBOOK §9, `…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (66)
+### Audit gates — carousel (72)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -159,9 +163,15 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md) |
 | Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id that fits THIS story (else the general `stay-ahead`), not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
+| Theme tag retired | no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json |
+| Earth / noir budget |  |
+| Colour plan followed | build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide |
+| Artwork 60/40 | ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e) |
+| Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
+| Medium mix |  |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
 
-### Audit gates — poster and cover (22)
+### Audit gates — poster and cover (23)
 | gate | wants |
 |---|---|
 | Size |  |
@@ -185,6 +195,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 | Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
+| Editor art kept | COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat |
 | Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
 ### Taste & quality (PLAYBOOK, 89)
@@ -307,7 +318,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 
 Carousel-only agents (never on a reel): desk-editor, poster-artist, spacer.
 
-Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
+Memory agents (both formats): freshness (opus), pop-wit (sonnet), studier (sonnet).
 
 ### Rulebooks
 | file | rules |
@@ -390,6 +401,7 @@ Memory agents (both formats): pop-wit (sonnet), studier (sonnet).
 
 #### Studio rules
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
+- **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 
 ### Taste & quality (PLAYBOOK, 89)
