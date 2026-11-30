@@ -18,16 +18,20 @@
   {
    "stage": "cover",
    "at": "2026-11-30T01:46:20Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-11-30T01:50:21Z"
   }
  ],
  "command": "/premarket 2026-11-30",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover",
- "next": "carousel.json + render",
- "updated": "2026-11-30T01:46:20Z",
+ "stage": "slides",
+ "next": "carousel.json + notes.md + render",
+ "updated": "2026-11-30T01:50:21Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": ""
+ "agent": "builder",
+ "progress": "slide 7/8"
 }
