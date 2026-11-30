@@ -220,7 +220,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#BBCEDF",
-    "accent": "#9E2B2E"
+    "accent": "#6E1A2A"
    },
    "chromeColors": {
     "wm": "#0A2E33",
@@ -253,7 +253,7 @@
    },
    "copy": [
     "Two prices, one bag.",
-    "The US proposed a tax of 25% of the price, or 17% with a deal. Talks began on 30 Nov.",
+    "The US proposed a tax of 25% of the price, or 17% with a deal, on 25 Nov.",
     "What does that do to a shirt?",
     "Follow Rupee Mechanics",
     "for foresights on the stories that matter."
@@ -334,11 +334,11 @@
    "kind": "data-art",
    "motif": "led-board",
    "layout": "diagonal",
-   "medium": "texture",
+   "medium": "photo",
    "heading": "Deal: India pays the least.",
    "openLine": "Which Indian companies feel it?",
    "pays": "slide 6: four listed exporters, their US sales and their 25-27 Nov moves",
-   "art": "five strips of the tote's dyed cloth, length = each country's proposed rate; India's deal strip the shortest",
+   "art": "the coral tee from the cover photo as a full-bleed cotton field; the rates as strips of the tote’s dyed cloth",
    "artFact": "proposed rates: no deal Bangladesh 18, Cambodia 18, China 20, India 25, Vietnam 35; with a deal India 17 leads",
    "chartArea": 0.6,
    "labels": [
@@ -370,7 +370,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#BBCEDF",
-    "accent": "#9E2B2E"
+    "accent": "#6E1A2A"
    },
    "chromeColors": {
     "wm": "#0A2E33",
@@ -485,7 +485,7 @@
    "chromeInk": "dark",
    "palette": {
     "ground": "#DCE6EF",
-    "accent": "#9E2B2E"
+    "accent": "#6E1A2A"
    },
    "chromeColors": {
     "wm": "#0A2E33",
@@ -498,7 +498,7 @@
    "kind": "follow",
    "motif": "type",
    "layout": "centered-poster",
-   "medium": "photo",
+   "medium": "editor-art",
    "art": "the tote again, small, on the paler backdrop, above the follow line",
    "artFact": "",
    "follow": "foresight-editor",

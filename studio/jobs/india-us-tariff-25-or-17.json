@@ -18,14 +18,18 @@
   {
    "stage": "slides",
    "at": "2026-11-30T09:32:03Z"
+  },
+  {
+   "stage": "audit",
+   "at": "2026-11-30T09:40:30Z"
   }
  ],
  "command": "/deepdive redo of midday-2026-11-30 as india-us-tariff-25-or-17 (editor: no date in slug, this post only)",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "next": "colour fixes + audit",
- "updated": "2026-11-30T09:32:04Z",
+ "stage": "audit",
+ "next": "freshness + desk-editor",
+ "updated": "2026-11-30T09:40:31Z",
  "branch": "claude/gracious-goodall-e7f020",
  "where": "chat",
  "agent": "",
