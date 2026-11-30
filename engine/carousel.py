@@ -2265,6 +2265,20 @@ def audit(slug, d, spec, slides, theme, meas):
         mp, mc = medium_problems(slides)
         check("Medium mix", not mp, "; ".join(mp) or " · ".join(f"{k} {v}" for k, v in mc.items()),
               f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
+        # the whole post speaks the cover's language (editor 2026-11-30, E-080, on the tote cover: "Redo the full carousel" in the photo's
+        # look): when the cover is built on an editor picture that is a photo (coverTest.mode keep|reimagine, artMedium photo), the
+        # other slides stay in that world: picture slides are crops/composites of that photo, never a flat hand-drawn illustration
+        ct_ = dict(slides[0].get("coverTest") or {})
+        if slides[0].get("poster"):
+            pj_ = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
+            if pj_.exists():
+                ct_ = {**(json.loads(pj_.read_text()).get("coverTest") or {}), **ct_}
+        if ct_.get("mode") in ("keep", "reimagine") and str(ct_.get("artMedium", "")).lower() == "photo":
+            drawn_ = [str(i) for i, s_ in enumerate(slides[1:], 2) if s_.get("medium") in ("code-illustration", "isometric")]
+            check("Cover family", not drawn_, f"slides 2–{len(slides)} stay in the cover's photographic world" if not drawn_ else
+                  f"slide(s) {', '.join(drawn_)} are flat drawn illustration next to a photo cover",
+                  "COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; "
+                  "no flat code-drawn illustration beside it (editor 2026-11-30)")
         import sameness
         for name, ok, seen, want in sameness.problems(slug):
             check(name, ok, seen, want)
