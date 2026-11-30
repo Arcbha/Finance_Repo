@@ -26,3 +26,7 @@ If published but `studio/reels/<slug>/build/timeline.json` says `"timingsSource"
 Run the **learner** agent: "/rate <slug> — notes: «<notes>» — [colour: <v> — «<words>» —] published: yes|no".
 
 Show only its report line (journal ✓ · rating ✓ · PLAYBOOK ids changed · colour ✓|— · exemplar ✓|—) and, for each PLAYBOOK rule whose status changed, one line `<id>: <old> → <new> (<reason>)`. Add the tokens used. Then `npm run save -- "rate <slug>"`.
+
+**Repetition verdicts (editor 2026-11-30, E-078):** when the editor's notes call something repeated or "again" (a shape, a layout,
+an effect, a world), run `python3 engine/sameness.py flag "<the element in plain words>" --note "<the editor's words>"` for each:
+it rests for the next 10 posts whatever the counts say, and the engine maps future rewordings of it to the same element.

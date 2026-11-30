@@ -1,17 +1,251 @@
 {
+ "version": 2,
+ "elements": {
+  "E001": {
+   "name": "radial glow blob in a corner",
+   "aliases": [],
+   "concepts": [
+    "corner",
+    "glow"
+   ]
+  },
+  "E002": {
+   "name": "time-of-day light world (dawn, dusk, night sky)",
+   "aliases": [],
+   "concepts": [
+    "light",
+    "sky",
+    "time",
+    "world"
+   ]
+  },
+  "E003": {
+   "name": "dial or gauge",
+   "aliases": [],
+   "concepts": [
+    "dial"
+   ]
+  },
+  "E004": {
+   "name": "round target with crosshair",
+   "aliases": [],
+   "concepts": [
+    "crosshair",
+    "disc",
+    "target"
+   ]
+  },
+  "E005": {
+   "name": "speed streaks across the frame",
+   "aliases": [
+    "striped band along the foot",
+    "ribbon bands across the foot"
+   ],
+   "concepts": [
+    "frame",
+    "spe",
+    "streak"
+   ]
+  },
+  "E006": {
+   "name": "coin river",
+   "aliases": [
+    "coin grid"
+   ],
+   "concepts": [
+    "coin",
+    "river"
+   ]
+  },
+  "E007": {
+   "name": "sun disc on a horizon",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "horizon",
+    "sun"
+   ]
+  },
+  "E008": {
+   "name": "skyline of bars along the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "skyline"
+   ]
+  },
+  "E009": {
+   "name": "calendar icon",
+   "aliases": [],
+   "concepts": [
+    "calendar",
+    "icon"
+   ]
+  },
+  "E010": {
+   "name": "candlestick chart",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "chart"
+   ]
+  },
+  "E011": {
+   "name": "bull and bear mascots",
+   "aliases": [],
+   "concepts": [
+    "bear",
+    "bull",
+    "figure"
+   ]
+  },
+  "E012": {
+   "name": "cartoon mascot character",
+   "aliases": [],
+   "concepts": [
+    "cartoon",
+    "figure"
+   ]
+  },
+  "E013": {
+   "name": "thermometer",
+   "aliases": [],
+   "concepts": [
+    "thermometer"
+   ]
+  },
+  "E014": {
+   "name": "dot grid",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "grid"
+   ]
+  },
+  "E015": {
+   "name": "horizontal bar chart of peers",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chart",
+    "horizontal",
+    "peer"
+   ]
+  },
+  "E016": {
+   "name": "case-file paper documents with exhibit tags",
+   "aliases": [],
+   "concepts": [
+    "case-file",
+    "document",
+    "tags"
+   ]
+  },
+  "E017": {
+   "name": "price tag",
+   "aliases": [],
+   "concepts": [
+    "price",
+    "tag"
+   ]
+  },
+  "E018": {
+   "name": "framed duotone portrait beside a quote",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "photo",
+    "portrait",
+    "quote"
+   ]
+  },
+  "E019": {
+   "name": "chain links",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "link"
+   ]
+  },
+  "E020": {
+   "name": "boardroom figures drawn in code",
+   "aliases": [],
+   "concepts": [
+    "boardroom",
+    "figure"
+   ]
+  },
+  "E021": {
+   "name": "duotone building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "photo"
+   ]
+  },
+  "E022": {
+   "name": "share certificate",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "share"
+   ]
+  },
+  "E023": {
+   "name": "peacock feather motif",
+   "aliases": [],
+   "concepts": [
+    "feather",
+    "motif",
+    "peacock"
+   ]
+  },
+  "E024": {
+   "name": "round blocks",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "disc"
+   ]
+  },
+  "E025": {
+   "name": "dashed trajectory arc",
+   "aliases": [],
+   "concepts": [
+    "arc",
+    "dashed"
+   ]
+  },
+  "E026": {
+   "name": "figure drawn in code",
+   "aliases": [],
+   "concepts": [
+    "figure"
+   ]
+  }
+ },
  "posts": {
   "premarket-2026-11-27": {
-   "elements": [
+   "phrases": [
     "radial glow blob in a corner",
     "time-of-day light world (dawn, dusk, night sky)",
     "dial or gauge",
     "round target with crosshair",
     "speed streaks across the frame",
     "coin river"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E003",
+    "E004",
+    "E005",
+    "E006"
    ]
   },
   "postmarket-2026-11-27": {
-   "elements": [
+   "phrases": [
     "radial glow blob in a corner",
     "time-of-day light world (dawn, dusk, night sky)",
     "sun disc on a horizon",
@@ -19,50 +253,89 @@
     "calendar icon",
     "candlestick chart",
     "bull and bear mascots"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E011"
    ]
   },
   "evening-2026-11-27": {
-   "elements": [
+   "phrases": [
     "radial glow blob in a corner",
     "time-of-day light world (dawn, dusk, night sky)"
+   ],
+   "elements": [
+    "E001",
+    "E002"
    ]
   },
   "evening-2026-11-28": {
-   "elements": [
+   "phrases": [
     "radial glow blob in a corner",
     "cartoon mascot character",
     "thermometer",
     "dot grid",
     "horizontal bar chart of peers"
+   ],
+   "elements": [
+    "E001",
+    "E012",
+    "E013",
+    "E014",
+    "E015"
    ]
   },
   "evening-2026-11-29-2": {
-   "elements": [
+   "phrases": [
     "case-file paper documents with exhibit tags",
     "price tag",
     "framed duotone portrait beside a quote",
     "chain links"
+   ],
+   "elements": [
+    "E016",
+    "E017",
+    "E018",
+    "E019"
    ]
   },
   "midday-2026-11-29-v2": {
-   "elements": [
+   "phrases": [
     "boardroom figures drawn in code",
     "coin grid",
     "duotone building photo",
     "share certificate"
+   ],
+   "elements": [
+    "E020",
+    "E006",
+    "E021",
+    "E022"
    ]
   },
   "evening-2026-11-29": {
-   "elements": [
+   "phrases": [
     "peacock feather motif",
     "striped band along the foot",
     "framed duotone portrait beside a quote",
     "horizontal bar chart of peers",
     "round blocks"
+   ],
+   "elements": [
+    "E023",
+    "E005",
+    "E018",
+    "E015",
+    "E024"
    ]
   },
   "premarket-2026-11-30": {
-   "elements": [
+   "phrases": [
     "radial glow blob in a corner",
     "time-of-day light world (dawn, dusk, night sky)",
     "sun disc on a horizon",
@@ -70,6 +343,15 @@
     "ribbon bands across the foot",
     "dashed trajectory arc",
     "figure drawn in code"
+   ],
+   "elements": [
+    "E001",
+    "E002",
+    "E007",
+    "E008",
+    "E005",
+    "E025",
+    "E026"
    ]
   }
  }

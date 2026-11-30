@@ -178,7 +178,11 @@ def plan_problems(d, slides):
 
 ARTWORK_KINDS = re.compile(r"^(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})")
 ART_SHARE, ART_WINDOW = 0.6, 10
-MEDIA = {"code-illustration", "photo", "editor-art", "type", "document", "chart", "isometric", "3d", "texture", "collage", "map", "video"}
+MEDIA = {"code-illustration", "isometric", "photo", "archive", "editor-art", "type", "document", "chart", "3d", "shader", "engraving",
+         "riso", "collage", "texture", "map", "video"}
+SVG_MEDIA = {"code-illustration", "isometric"}                 # hand-written SVG drawing (editor 2026-11-30: "more ways than more SVG")
+RASTER_MEDIA = {"photo", "archive", "editor-art", "3d", "shader", "engraving", "riso", "collage", "texture", "video"}
+SVG_MAX, RASTER_MIN = 3, 2
 
 
 def _post_blob(slug, slides):
@@ -255,6 +259,54 @@ def artwork_problems(slug, slides):
     return probs
 
 
+# editor 2026-11-30: "Rotate the layout too, keep only the type fixed" — every slide declares its composition; the type system
+# (faces, ladder, weights) stays the house's. E-078.
+LAYOUTS = {
+    "stack-top-left",     # kicker → heading → hero → body from the top-left (the pre-2026-11-30 house layout)
+    "stack-bottom",       # the text block sits at the foot, the picture owns the upper two thirds
+    "centered-poster",    # one centred axis: a poster headline over / under a central picture
+    "statement",          # type only, huge, the words are the picture
+    "split-vertical",     # picture | text, a hard vertical edge
+    "split-horizontal",   # picture over text (or text over picture), a hard horizontal edge
+    "numeral-bleed",      # a giant cropped number bleeds off the frame; text tucked in the open corner
+    "full-bleed-caption", # a full-bleed picture with one caption line on a plate
+    "magazine-columns",   # two text columns + an inset picture, editorial
+    "cards-grid",         # 2–4 cards / tiles in a grid
+    "frame-in-frame",     # the picture inside an object or window (a phone, a ticket, a frame), text around it
+    "diagonal",           # the composition runs on a diagonal (a rising/falling axis)
+    "timeline-rail",      # dates / steps along a rail (vertical or horizontal)
+    "quote-portrait",     # a quote with its speaker's portrait
+    "annotated-object",   # an object in the centre with callout labels around it
+    "inset-zoom",         # a big picture with a magnified inset of one detail
+    "corner-stack",       # the text block tucked into one corner, the picture fills the rest
+    "map-callouts",       # a map with labelled points
+}
+
+
+def layout_problems(slug, slides):
+    from collections import Counter
+    probs = []
+    bad = [f"{i}:{s.get('layout') or '—'}" for i, s in enumerate(slides, 1) if s.get("layout") not in LAYOUTS]
+    if bad:
+        probs.append("missing/unknown layout " + ", ".join(bad))
+    c = Counter(s.get("layout") for s in slides if s.get("layout") in LAYOUTS)
+    over = [f"{k}×{v}" for k, v in c.items() if v > 2]
+    if over:
+        probs.append("one layout on > 2 slides: " + ", ".join(over))
+    nb = [f"{i}–{i + 1}" for i in range(1, len(slides)) if slides[i - 1].get("layout") and slides[i - 1].get("layout") == slides[i].get("layout")]
+    if nb:
+        probs.append("neighbours share a layout: slides " + ", ".join(nb))
+    reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    prev = [k for k in reg if not same_post(k, slug)][-1:]
+    if prev and slides and slides[0].get("layout"):
+        pj = ROOT / "studio/carousels" / prev[0] / "carousel.json"
+        if pj.exists():
+            pc = (json.loads(pj.read_text()).get("slides") or [{}])[0].get("layout")
+            if pc and pc == slides[0]["layout"]:
+                probs.append(f"cover layout {pc} = the last post's ({prev[0]})")
+    return probs, c
+
+
 def medium_problems(slides):
     """ONE MEDIUM was a root cause of repetition (E-077): every slide hand-drawn SVG → circles, arcs, bars, glows"""
     from collections import Counter
@@ -268,6 +320,12 @@ def medium_problems(slides):
     over = [f"{k}×{v}" for k, v in c.items() if v > 4]
     if over:
         probs.append("one medium on > 4 slides: " + ", ".join(over))
+    n_svg = sum(v for k, v in c.items() if k in SVG_MEDIA)
+    if n_svg > SVG_MAX:
+        probs.append(f"{n_svg} hand-drawn SVG slides (code-illustration/isometric), want ≤ {SVG_MAX}")
+    n_ras = sum(v for k, v in c.items() if k in RASTER_MEDIA)
+    if n_ras < RASTER_MIN:
+        probs.append(f"{n_ras} slides in a picture medium (photo, archive, editor art, 3d, shader, engraving, riso, collage, texture), want ≥ {RASTER_MIN}")
     return probs, c
 
 
@@ -2176,9 +2234,12 @@ def audit(slug, d, spec, slides, theme, meas):
         sh_, now_, _ = artwork_share(slug, slides)
         check("Artwork 60/40", not ap, "; ".join(ap) or f"{'uses a bookmark picture' if now_ else 'own cover, inspired by the taste sheet'} · share {sh_:.0%}",
               "≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)")
+        lp_, lc_ = layout_problems(slug, slides)
+        check("Layout rotation", not lp_, "; ".join(lp_) or " · ".join(f"{k} {v}" for k, v in lc_.items()),
+              "every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30)")
         mp, mc = medium_problems(slides)
         check("Medium mix", not mp, "; ".join(mp) or " · ".join(f"{k} {v}" for k, v in mc.items()),
-              f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides (E-077)")
+              f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
         import sameness
         for name, ok, seen, want in sameness.problems(slug):
             check(name, ok, seen, want)

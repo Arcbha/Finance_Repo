@@ -22,7 +22,14 @@ A detector per shape can't keep up; these work on the causes and learn new repea
     python3 engine/sameness.py record <slug> --elements "sun disc on a horizon; skyline of bars along the foot; …"
                                                  → the freshness agent's open-vocabulary list of this post's visual elements
     python3 engine/sameness.py check <slug>      → gate "Sameness review": review written, PASS, elements recorded, none resting
-    python3 engine/sameness.py ledger            → every post's elements
+    python3 engine/sameness.py ledger            → canonical elements (ids, names, aliases) + every post's elements
+    python3 engine/sameness.py echo <slug>       → composition similarity of the body slides vs the last 5 posts (no words)
+    python3 engine/sameness.py flag "<element>" [--note "…"]  → the editor called it repetitive: rests for the next 10 posts
+
+v2 (editor 2026-11-30: "The reviewer judges its own run … naming the same thing the same way … fix this", E-078): the ENGINE
+decides which names are the same element (synonyms, stems, weighted concepts, each element's defining shape), the reviewer judges
+blind (pictures only), the composition is also measured with no words, a measured echo the review missed fails the review, and
+the editor's own "this again" flags rest an element for 10 posts.
 
 The freshness agent (.claude/agents/freshness.md) looks at this post's contact sheet next to recent.jpg, names every visual element
 in plain words (shapes, props, compositions, textures, layouts, light effects — not colours: the colorist's gates own colour),
@@ -30,6 +37,7 @@ reuses the ledger's wording when it is the same element (so counts add up), and 
 grows by itself: whatever starts repeating next — not only circles — is caught after two posts.
 """
 import json, re, sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,8 +61,107 @@ def recent(slug, n):
     return list(keep.values())[-n:]
 
 
+# ---------------------------------------------------------------- the element ledger (v2: canonical ids, editor 2026-11-30)
+# "The reviewer judges its own run. Its weak point is naming the same thing the same way every time … fix this" — so the
+# ENGINE decides sameness of names, not the agent's memory: every phrase is reduced to canonical concepts (synonyms + stems)
+# and merged with an existing element when the concepts overlap; the agent can see and correct the mapping. E-078.
+STOP = set("a an the of on in at with and or to from by over under along across into its their this that every each one two "
+           "three big small large little thin thick soft hard full half top bottom left right upper lower behind front back "
+           "slide slides post drawn code shape shapes style look visual element his her next beside near as like is are".split())
+SYN = {   # word → concept (the first word of each group)
+    "sun": "sun sunrise sunset solar sunburst sunbeam sunline".split(),
+    "disc": "disc disk circle circles circular round orb sphere ball dot dots ring rings halo".split(),
+    "coin": "coin coins medallion token tokens".split(),
+    "dial": "dial dials gauge gauges meter speedometer clock clocks compass".split(),
+    "horizon": "horizon horizontal-line skyline-edge waterline".split(),
+    "skyline": "skyline skylines city cityscape buildings towers tower".split(),
+    "bars": "bar bars column columns histogram".split(),
+    "glow": "glow glows bloom blob blobs flare radial haze aura gradient-blob light-blob".split(),
+    "streak": "streak streaks ribbon ribbons band bands stripe stripes swoosh trail trails".split(),
+    "arc": "arc arcs trajectory curve curves parabola jump-arc".split(),
+    "dashed": "dashed dotted broken".split(),
+    "figure": "figure figures man woman person people character trader mascot investor".split(),
+    "portrait": "portrait headshot photo-portrait face".split(),
+    "quote": "quote quotation".split(),
+    "document": "document documents paper papers file files exhibit certificate receipt ticket form".split(),
+    "chart": "chart charts graph plot".split(),
+    "corner": "corner corners".split(),
+    "foot": "foot footer base bottom-edge floor".split(),
+    "time": "time-of-day night nightfall morning evening twilight daylight dawn dusk daybreak first-light".split(),
+    "frame": "frame framed border window".split(),
+    "grid": "grid grids lattice matrix tiles".split(),
+    "map": "map maps contour contours terrain topographic".split(),
+    "photo": "photo photos photograph picture image duotone".split(),
+}
+GENERIC = {"chart", "document", "figure", "bars", "frame", "grid", "corner", "foot", "dashed", "photo"}
+SOFT = {"disc", "horizon", "dashed"}                                          # shape words that describe, not define
+WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT else 1.5 if c in SYN else 0.4   # a shared specific shape decides
+
+
+def anchor(phrase):
+    """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…)"""
+    for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()):
+        c = W2C.get(w) or W2C.get(stem(w))
+        if c and c not in GENERIC and c not in SOFT:
+            return c
+    return None
+W2C = {w: c for c, ws in SYN.items() for w in ws}
+MERGE_AT = 0.6
+
+
+def stem(w):
+    for suf in ("ing", "ed", "es", "s"):
+        if len(w) > 4 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
+def concepts(phrase):
+    ws = re.findall(r"[a-z][a-z\-]*", phrase.lower())
+    out = set()
+    for w in ws:
+        if w in STOP:
+            continue
+        out.add(W2C.get(w) or W2C.get(stem(w)) or stem(w))
+    return out
+
+
 def ledger():
-    return json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": {}}
+    L = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": {}}
+    if "elements" not in L:                                   # v1 → v2: names become canonical elements
+        L = {"version": 2, "elements": {}, "posts": {k: {"phrases": v.get("elements", [])} for k, v in L.get("posts", {}).items()}}
+        for slug, v in L["posts"].items():
+            v["elements"] = [match(L, ph, create=True)[0] for ph in v["phrases"]]
+    return L
+
+
+def match(L, phrase, create=False, force_new=False):
+    """→ (element id, how) — the existing element whose concepts overlap most (Jaccard ≥ MERGE_AT), else a new one"""
+    c = concepts(phrase)
+    best, score = None, 0.0
+    if not force_new:
+        for eid, e in L["elements"].items():
+            for alias in [e["name"]] + e.get("aliases", []):
+                ca = concepts(alias)
+                shared = sum(WEIGHT(x) for x in c & ca)
+                tot = min(sum(WEIGHT(x) for x in c) or 1, sum(WEIGHT(x) for x in ca) or 1)
+                j = shared / tot if shared >= 0.9 else 0.0      # containment of weighted concepts: a short rewording still matches
+                if j > score:
+                    best, score = eid, j
+    if best and score >= MERGE_AT:
+        e = L["elements"][best]
+        if phrase not in [e["name"]] + e.get("aliases", []):
+            e.setdefault("aliases", []).append(phrase)
+        return best, f"same as {best} “{e['name']}” ({score:.2f})"
+    if not create:
+        return None, "new"
+    eid = f"E{len(L['elements']) + 1:03d}"
+    L["elements"][eid] = {"name": phrase, "aliases": [], "concepts": sorted(c)}
+    return eid, "new element"
+
+
+def save(L):
+    LEDGER.write_text(json.dumps(L, indent=1, ensure_ascii=False) + "\n")
 
 
 def key(e):
@@ -62,13 +169,36 @@ def key(e):
 
 
 def resting(slug):
-    """element → [posts] for elements in ≥ REST_AT of the last WINDOW posts"""
-    L = ledger()["posts"]
+    """element id → [posts] for elements in ≥ REST_AT of the last WINDOW posts, plus the editor's flags (rest FLAG_REST posts)"""
+    L = ledger()
     seen = {}
-    for p in recent(slug, WINDOW):
-        for e in L.get(p, {}).get("elements", []):
-            seen.setdefault(key(e), []).append(p)
-    return {e: ps for e, ps in seen.items() if len(set(ps)) >= REST_AT}
+    rec = recent(slug, max(WINDOW, FLAG_REST))
+    for p in rec[-WINDOW:]:
+        for e in L["posts"].get(p, {}).get("elements", []):
+            seen.setdefault(e, []).append(p)
+    out = {e: ps for e, ps in seen.items() if len(set(ps)) >= REST_AT}
+    for eid, e in L["elements"].items():
+        fl = e.get("flagged")
+        if fl and (fl["after"] not in rec or len(rec) - rec.index(fl["after"]) <= FLAG_REST):
+            out.setdefault(eid, []).append(f"editor flag {fl['at']}")
+    return out
+
+
+def name(L, eid):
+    return L["elements"].get(eid, {}).get("name", eid)
+
+
+FLAG_REST = 10
+
+
+def flag(phrase, note=""):
+    """the editor called something repetitive (/rate notes, chat): it rests for the next FLAG_REST posts whatever the counts say"""
+    L = ledger()
+    eid, how = match(L, phrase, create=True)
+    last = recent("", 1)
+    L["elements"][eid]["flagged"] = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "note": note, "after": last[-1] if last else ""}
+    save(L)
+    print(f"✓ {eid} “{name(L, eid)}” ({how}) rests for the next {FLAG_REST} posts")
 
 
 # ---------------------------------------------------------------- copied builds
@@ -131,11 +261,63 @@ def brief(slug):
 
 # ---------------------------------------------------------------- the freshness review
 def record(slug, elements):
+    """phrases → canonical elements; prints the mapping so the reviewer can correct a wrong merge with a trailing "!" (force new)"""
     L = ledger()
-    els = [key(e) for e in re.split(r"[;\n]", elements) if e.strip()]
-    L["posts"][slug] = {"elements": els}
-    LEDGER.write_text(json.dumps(L, indent=1, ensure_ascii=False) + "\n")
-    print(f"✓ {len(els)} elements recorded for {slug}")
+    ids, phrases = [], []
+    for ph in [x.strip() for x in re.split(r"[;\n]", elements) if x.strip()]:
+        force = ph.endswith("!")
+        ph = key(ph.rstrip("!"))
+        eid, how = match(L, ph, create=True, force_new=force)
+        also = [] if force else [k for k, e in L["elements"].items() if k != eid and anchor(e["name"]) and anchor(e["name"]) in concepts(ph)]
+        print(f"  · {ph}  →  {eid} ({how})" + (f"  + also {', '.join(f'{k} “{name(L, k)}”' for k in also)} (shares its defining shape)" if also else ""))
+        for k in [eid] + also:
+            if k not in ids:
+                ids.append(k)
+        phrases.append(ph)
+    L["posts"][slug] = {"elements": ids, "phrases": phrases}
+    save(L)
+    print(f"✓ {len(ids)} elements recorded for {slug} (a wrong merge: re-record that phrase with a trailing ! to keep it separate)")
+
+
+# ---------------------------------------------------------------- composition echo (measured, no words)
+def _desc(path):
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.open(path).convert("L").resize((216, 270)).filter(ImageFilter.GaussianBlur(1.5))
+    a = np.asarray(im, dtype=np.float32) / 255
+    gy, gx = np.gradient(a)
+    mag, ang = np.hypot(gx, gy), np.arctan2(gy, gx) % np.pi
+    H, W = a.shape
+    hs = []
+    for i in range(9):
+        for j in range(6):
+            sl = (slice(i * H // 9, (i + 1) * H // 9), slice(j * W // 6, (j + 1) * W // 6))
+            hs.append(np.histogram(ang[sl], bins=6, range=(0, np.pi), weights=mag[sl])[0])
+    g = np.concatenate(hs); g = g / (np.linalg.norm(g) + 1e-6)
+    lum = np.asarray(im.resize((6, 9)), dtype=np.float32).ravel(); lum = (lum - lum.mean()) / (lum.std() + 1e-6)
+    v = np.concatenate([g, 0.5 * lum / (np.linalg.norm(lum) + 1e-6)])
+    return v / np.linalg.norm(v)
+
+
+ECHO_POST, ECHO_PAIR = 0.75, 0.86      # calibrated 2026-11-30: copied-template posts 0.75–0.77, independent posts 0.60–0.74
+
+
+def echo(slug):
+    """[(other post, top-3 mean similarity of body slides, best pair (mine, theirs, sim))] against the last WINDOW posts"""
+    def body(p):
+        fs = sorted((CAR / p / "out").glob("*.png"))
+        return [(f, _desc(f)) for f in fs[1:-1]] if len(fs) > 2 else []
+    mine = body(slug)
+    out = []
+    if not mine:
+        return out
+    for o in recent(slug, WINDOW):
+        theirs = body(o)
+        if not theirs:
+            continue
+        sims = sorted(((float(a @ b), fa.stem, fb.stem) for fa, a in mine for fb, b in theirs), reverse=True)
+        out.append((o, round(sum(x[0] for x in sims[:3]) / 3, 3), sims[0]))
+    return out
 
 
 def problems(slug):
@@ -145,8 +327,15 @@ def problems(slug):
     hi = [f"{o} {v}" for o, v in sk if v > SKEL_MAX]
     rows.append(("Fresh build", not hi, ("overlaps " + ", ".join(hi)) if hi else (f"max overlap {max((v for _, v in sk), default=0)}" if sk else "no slide pages"),
                  f"page structure overlap ≤ {SKEL_MAX} with each of the last {SKEL_N} posts: write this post's slide pages from scratch, never from another post's build (E-077)"))
+    ec = echo(slug)
+    loud = [(o, m, b) for o, m, b in ec if m >= ECHO_POST or b[0] >= ECHO_PAIR]
+    rows.append(("Composition echo", not loud,
+                 "; ".join(f"looks like {o} (top-3 {m}, slide {b[1]} ≈ its {b[2]} {b[0]:.2f})" for o, m, b in loud) or
+                 (f"closest {max(ec, key=lambda x: x[1])[0]} {max(x[1] for x in ec)}" if ec else "no renders to compare"),
+                 f"measured, no words: body slides' composition vs the last {WINDOW} posts — top-3 mean < {ECHO_POST}, no pair ≥ {ECHO_PAIR} (rotate layout and medium)"))
+    L = ledger()
     rv = CAR / slug / "sameness.md"
-    els = ledger()["posts"].get(slug, {}).get("elements", [])
+    els = L["posts"].get(slug, {}).get("elements", [])
     rest = resting(slug)
     hit = [e for e in els if e in rest]
     verdict = re.search(r"^Verdict:\s*(PASS|FAIL)", rv.read_text(), re.M) if rv.exists() else None
@@ -161,9 +350,13 @@ def problems(slug):
     if not els:
         probs.append("no elements recorded (sameness.py record)")
     if hit:
-        probs.append("resting elements used: " + "; ".join(f"{e} ({', '.join(rest[e])})" for e in hit))
+        probs.append("resting elements used: " + "; ".join(f"{name(L, e)} ({', '.join(rest[e])})" for e in hit))
+    # the measurement keeps the reviewer honest: a post that measures close to another must share a named element with it
+    for o, m, b in ec:
+        if m >= ECHO_POST - 0.03 and els and not set(els) & set(L["posts"].get(o, {}).get("elements", [])):
+            probs.append(f"measured close to {o} (top-3 {m}) but the review names nothing they share — look again at slide {b[1]} vs {o} {b[2]}")
     rows.append(("Sameness review", not probs, "; ".join(probs) or f"PASS · {len(els)} elements, none resting ({len(rest)} resting)",
-                 "the freshness agent compares the render with the last 5 posts; nothing seen in ≥ 2 of them comes back"))
+                 "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"))
     return rows
 
 
@@ -178,20 +371,30 @@ def main():
         for o, v in skeleton(a[1]):
             print(f"{'✗' if v > SKEL_MAX else '✓'} {o}: {v}")
     elif cmd == "resting":
+        L = ledger()
         for e, ps in resting(a[1] if len(a) > 1 else "").items():
-            print(f"{e}  ({', '.join(ps)})")
+            print(f"{e} {name(L, e)}  ({', '.join(ps)})")
+    elif cmd == "flag":
+        flag(a[1], a[a.index("--note") + 1] if "--note" in a else "")
+    elif cmd == "echo":
+        for o, m, b in echo(a[1]):
+            print(f"{'✗' if m >= ECHO_POST or b[0] >= ECHO_PAIR else '✓'} {o}: top-3 {m} · best slide {b[1]} ≈ {b[2]} {b[0]:.3f}")
     elif cmd == "record":
         if "--elements" not in a:
             sys.exit("record <slug> --elements \"a; b; c\"")
         record(a[1], a[a.index("--elements") + 1])
     elif cmd == "check":
         rows = problems(a[1])
-        for name, ok, seen, want in rows:
-            print(f"{'✓' if ok else '✗'} {name} · {seen} · want {want}")
+        for gate, ok, seen, want in rows:
+            print(f"{'✓' if ok else '✗'} {gate} · {seen} · want {want}")
         sys.exit(0 if all(r[1] for r in rows) else 1)
     elif cmd == "ledger":
-        for p, v in ledger()["posts"].items():
-            print(f"{p}: {'; '.join(v.get('elements', []))}")
+        L = ledger()
+        print("Elements (use these names; the engine also merges synonyms):")
+        for eid, e in L["elements"].items():
+            print(f"  {eid} {e['name']}" + (f"  [aka {'; '.join(e['aliases'][:4])}]" if e.get("aliases") else "") + ("  [editor flag]" if e.get("flagged") else ""))
+        for p, v in L["posts"].items():
+            print(f"{p}: {', '.join(v.get('elements', []))}")
     else:
         sys.exit(__doc__)
 

@@ -108,6 +108,7 @@ def measure(slug):
     from playwright.sync_api import sync_playwright
     d, src = sources(slug)
     color = json.loads((d / "color.json").read_text()) if (d / "color.json").exists() else {}
+    lay = {n: s.get("layout", "") for n, s in enumerate(json.loads((d / "carousel.json").read_text())["slides"], 1)}
     srv = serve(); base = f"http://127.0.0.1:{srv.server_address[1]}/"
     res = []
     with sync_playwright() as p:
@@ -120,14 +121,15 @@ def measure(slug):
         pg.add_init_script(f"window.C={json.dumps(color)};")
         for n, html, sec in src:
             if not html or not html.exists():
-                res.append({"slide": n, "source": "engine layout", "blocks": [], "gaps": []}); continue
+                res.append({"slide": n, "source": "engine layout", "blocks": [], "gaps": [], "layout": lay.get(n, "")}); continue
             pg.goto(base + str(html.relative_to(ROOT)))
             pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
             sel = None
             if sec:
                 pg.evaluate(f"typeof show === 'function' && show({sec})"); sel = f"#s{sec}"
             bl = pg.evaluate(JS, sel)
-            res.append({"slide": n, "source": str(html.relative_to(ROOT)) + (f"#s{sec}" if sec else ""), "blocks": bl, "gaps": blocks_to_gaps(bl)})
+            res.append({"slide": n, "source": str(html.relative_to(ROOT)) + (f"#s{sec}" if sec else ""), "blocks": bl, "gaps": blocks_to_gaps(bl),
+                        "layout": lay.get(n, "")})
         b.close()
     srv.shutdown()
     return res
@@ -159,13 +161,14 @@ def problems(res):
             if g["gap"] < need:
                 probs.append(f"slide {r['slide']}: {g['pair']} gap {g['gap']} px < {need} — “{g['from'][:24]}” → “{g['to'][:24]}”")
             if not g.get("art"):                    # labels drawn in the art are not the type hierarchy: no cross-slide consistency for them
-                pairs.setdefault(g["pair"], []).append((r["slide"], g["gap"]))
-    for pair, v in pairs.items():
-        if pair in HIERARCHY and len(v) >= 3:
+                # consistency is kept within one layout (editor 2026-11-30: layouts rotate, only the type is fixed)
+                pairs.setdefault((r.get("layout", ""), g["pair"]), []).append((r["slide"], g["gap"]))
+    for (lay, pair), v in pairs.items():
+        if pair in HIERARCHY and len(v) >= (2 if lay else 3):
             med = statistics.median(x for _, x in v)
             off = [f"{s}:{x}" for s, x in v if abs(x - med) > CONSIST]
             if off:
-                probs.append(f"{pair} gaps differ across slides (median {med:.0f} px; off by > {CONSIST}: slide {', '.join(off)})")
+                probs.append(f"{pair} gaps differ across {'the ' + lay + ' slides' if lay else 'slides'} (median {med:.0f} px; off by > {CONSIST}: slide {', '.join(off)})")
     return probs
 
 
