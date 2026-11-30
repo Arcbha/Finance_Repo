@@ -39,7 +39,7 @@
       <div><div class="num" style="color:var(--soft)">18%</div><div class="lab" style="margin-top:20px">Bangladesh</div></div>
       <div><div class="num" style="color:var(--cnt)">25%</div><div class="lab" style="margin-top:20px">India, no deal</div></div>
     </div>
-    <div class="b" style="margin-top:48px;width:900px">Bangladesh pays 18% of the price. India 25%, or 17% if it signs.</div>
+    <div class="b" style="margin-top:48px;width:900px">Bangladesh would pay 18% of the price in tax. India 25%, or 17% if it signs.</div>
     <div class="open" style="margin-top:28px;width:820px">Who set these prices, and why now?</div>
   </div>
   <div class="vig"></div><div class="grain"></div>
@@ -88,8 +88,8 @@
     <div class="k" style="color:var(--ink)">Proposed US tariff, 25 Nov</div>
     <div class="h" style="margin-top:28px">Deal: India pays the least.</div>
   </div>
-  <div id="bars" class="abs" style="left:72px;top:452px;width:936px"></div>
-  <div class="abs open" style="left:72px;top:1222px;width:936px;color:var(--ink)">Which Indian companies feel it?</div>
+  <div id="bars" class="abs" style="left:72px;top:470px;width:936px"></div>
+  <div class="abs open" style="left:72px;top:1240px;width:936px;color:var(--ink)">Which Indian companies feel it?</div>
   <div class="vig"></div><div class="grain"></div>
 </div>
 
@@ -98,7 +98,7 @@
   <div class="studio"></div>
   <div class="ph" data-t="object" style="left:744px;top:0;width:336px;height:1350px;background-image:url(../assets/crops/strap-hi.png);background-size:auto 1350px;background-position:38% 0"></div>
   <div class="abs" style="left:72px;top:150px;width:620px">
-    <div class="k">Share prices, 25 to 27 Nov.</div>
+    <div class="k">Share price moves, 25 to 27 Nov close.</div>
     <div class="h" style="margin-top:28px">Who sells to the US?</div>
     <div id="rows" style="margin-top:40px"></div>
     <div class="lab" style="margin-top:24px">A US tax can cut profit. No source ties these moves to the talks.</div>
@@ -111,12 +111,12 @@
   <div class="ph" data-t="object" style="inset:0;background-image:url(../assets/crops/cloth-deep.png);background-size:cover;background-position:30% 60%;transform:scaleX(-1)"></div>
   <div class="col" style="top:150px">
     <div class="k">What decides it</div>
-    <div class="h" style="margin-top:28px">Talks end 2 December.</div>
+    <div class="h" style="margin-top:28px">India-US talks in New Delhi end 2 December.</div>
     <div style="margin-top:76px;display:grid;grid-template-columns:1fr 1fr;gap:36px">
       <div><div class="num" style="color:var(--acc)">17%</div><div class="b" style="margin-top:32px">With a deal.</div></div>
       <div><div class="num" style="color:var(--cnt)">25%</div><div class="b" style="margin-top:32px">Without one.</div></div>
     </div>
-    <div class="lab" style="margin-top:56px;width:900px;color:var(--soft)">Then: public comments by 5 Jan, hearings from 25 Jan. Steel, aluminium, car parts, medicines and chips have their own US duties.</div>
+    <div class="lab" style="margin-top:56px;width:900px;color:var(--soft)">Comments due 5 Jan, hearings 25 Jan. Steel, car parts, medicines and chips have their own US duties.</div>
   </div>
   <div class="abs" style="left:72px;top:1040px;width:936px;box-sizing:border-box;padding:28px 36px;border-radius:999px;background:var(--acc);color:var(--btn2);font:600 44px/1.15 'Inter',sans-serif;letter-spacing:-0.015em">Deal by 2 December: yes or no? Say it in the comments.</div>
   <div class="vig"></div><div class="grain"></div>
@@ -147,14 +147,15 @@ function vars(n){
   return v;
 }
 function build(){
-  // slide 5: horizontal strips of the bag's deep cloth, length = the proposed rate
+  // slide 5: type is the picture — each proposed rate a numeral, its size set by the rate; India's deal the only coral one
   const rows=[['Vietnam',35,0],['India, no deal',25,0],['China',20,0],['Bangladesh',18,0],['India, with a deal',17,1]];
-  const max=35, W=936;
-  document.getElementById('bars').innerHTML=rows.map(r=>{
-    const w=Math.round(W*r[1]/max);
-    return `<div style="margin-bottom:14px"><div class="lab" style="color:var(--ink);font-weight:${r[2]?700:500}">${r[0]}</div>
-      <div data-t="object" style="margin-top:8px;height:${r[2]?118:80}px;width:${w}px;border-radius:6px;background:url(../assets/crops/cloth-deep.png) center/cover;position:relative;box-shadow:0 10px 24px var(--shadow)">
-        <span class="${r[2]?'hero':'num'}" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:${r[2]?118:64}px;color:${r[2]?'var(--cardAcc)':'var(--cardInk)'}">${r[1]}%</span></div></div>`;
+  let y=0;
+  document.getElementById('bars').innerHTML=rows.map((r,i)=>{
+    const px=Math.round(6.6*r[1]), x=Math.round(i*58);
+    const h=`<div style="position:absolute;left:${x}px;top:${y}px;display:flex;align-items:baseline;gap:22px;white-space:nowrap">
+      <span data-t="object" style="font:600 ${px}px/0.86 'Inter',sans-serif;letter-spacing:-0.055em;color:${r[2]?'var(--cardAcc)':'var(--ink)'};${r[2]?'background:var(--plate);padding:10px 22px 14px 16px;border-radius:14px;box-shadow:0 14px 30px var(--shadow);':''}">${r[1]}%</span>
+      <span data-t="object" class="lab" style="color:var(--ink);font-weight:${r[2]?700:500}">${r[0]}</span></div>`;
+    y+=Math.round(px*0.86)+(r[2]?0:14); return h;
   }).join('');
   // slide 6: four exporters, % computed from prices.json
   const cos=[['Gokaldas Exports','75–80% of sales go to the US','GOKEX'],['Welspun Living','Over 60% of sales go to the US','WELSPUNLIV'],['Avanti Feeds','Shrimp exporter','AVANTIFEED'],['Apex Frozen Foods','Shrimp exporter','APEX']];

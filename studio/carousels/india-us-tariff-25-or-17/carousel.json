@@ -34,7 +34,7 @@
   "slide": 2
  },
  "dinnerNumber": {
-  "text": "Bangladesh pays 18% of the price. India 25%, or 17% if it signs.",
+  "text": "Bangladesh would pay 18% of the price in tax. India 25%, or 17% if it signs.",
   "slide": 2,
   "cite": "F1, F2, F4"
  },
@@ -207,7 +207,7 @@
     "Bangladesh",
     "25%",
     "India, no deal",
-    "Bangladesh pays 18% of the price. India 25%, or 17% if it signs.",
+    "Bangladesh would pay 18% of the price in tax. India 25%, or 17% if it signs.",
     "Who set these prices, and why now?"
    ],
    "cite": "notes.md F2 (17% if India reaches a trade agreement), F4 (Bangladesh up to 18%), F1 (25%)"
@@ -328,7 +328,7 @@
     "brand": "#0A2E33",
     "swipe": "#0A2E33"
    },
-   "look": "rates-as-dyed-cloth-strips",
+   "look": "rates-as-sized-numerals",
    "slot": "wild",
    "component": "REHOOK 1",
    "kind": "data-art",
@@ -338,8 +338,8 @@
    "heading": "Deal: India pays the least.",
    "openLine": "Which Indian companies feel it?",
    "pays": "slide 6: four listed exporters, their US sales and their 25-27 Nov moves",
-   "art": "the coral tee from the cover photo as a full-bleed cotton field; the rates as strips of the tote’s dyed cloth",
-   "artFact": "proposed rates: no deal Bangladesh 18, Cambodia 18, China 20, India 25, Vietnam 35; with a deal India 17 leads",
+   "art": "the five proposed rates as numerals stepping down a diagonal, each sized by its rate on the coral tee; India’s deal 17% the only coral numeral",
+   "artFact": "proposed rates: Vietnam 35, India no deal 25, China 20, Bangladesh 18, India with a deal 17 (numeral size = rate)",
    "chartArea": 0.6,
    "labels": [
     "Vietnam",
@@ -391,7 +391,7 @@
    "chartArea": 0.6,
    "artFact": "Gokaldas Exports +3.4%, Welspun Living +3.2%, Avanti Feeds +1.9%, Apex Frozen Foods +1.9% vs Nifty 50 -0.8% (25 to 27 Nov)",
    "labels": [
-    "Share prices, 25 to 27 Nov.",
+    "Share price moves, 25 to 27 Nov close.",
     "Gokaldas Exports",
     "75–80% of sales go to the US",
     "Welspun Living",
@@ -407,7 +407,7 @@
    ],
    "source": "the editor's tote photo, re-framed: the strap on the coral shoulder as a tall strip beside the stock list",
    "copy": [
-    "Share prices, 25 to 27 Nov.",
+    "Share price moves, 25 to 27 Nov close.",
     "Who sells to the US?",
     "Gokaldas Exports",
     "75–80% of sales go to the US",
@@ -449,7 +449,7 @@
    "motif": "timeline",
    "layout": "stack-top-left",
    "medium": "texture",
-   "heading": "Talks end 2 December.",
+   "heading": "India-US talks in New Delhi end 2 December.",
    "openLine": "",
    "art": "the two endings, 17% and 25%, on the tote’s deep-dyed cloth",
    "artFact": "2 Dec talks end; comments due 5 Jan 2027; hearings from 25 Jan 2027",
@@ -470,12 +470,12 @@
    "source": "type on the deep dye gradient: the two endings, the dates, the prediction CTA",
    "copy": [
     "What decides it",
-    "Talks end 2 December.",
+    "India-US talks in New Delhi end 2 December.",
     "17%",
     "With a deal.",
     "25%",
     "Without one.",
-    "Then: public comments by 5 Jan, hearings from 25 Jan. Steel, aluminium, car parts, medicines and chips have their own US duties.",
+    "Comments due 5 Jan, hearings 25 Jan. Steel, car parts, medicines and chips have their own US duties.",
     "Deal by 2 December: yes or no? Say it in the comments."
    ],
    "cite": "notes.md F3 (comments 5 Jan 2027, hearings from 25 Jan 2027), F7 (talks to 2 Dec), F5 (exclusions)"
