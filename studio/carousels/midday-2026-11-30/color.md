@@ -15,9 +15,9 @@ Idea: harbour and shrimp, one point. Cool harbour-teal water where India's one r
 - Accent #FF7A6B shrimp coral: India's rung, the 17, ≤ 5 % of frame, display sizes only on teal (3.4:1).
 - Counter #A6E3DA sea-glass: rivals' rungs and the no-deal 25%; on light slides deep teal #0F6670.
 - Type #FFF4EA shell cream (soft #BFE0DC) on teal; petrol ink #0A2E33 (soft #4A6468) on light.
-- Light world: shell blush #FDEDE4/#F8E1D6 (slides 2, 6), sea-glass #E4F1F2 (4), cream #FFF4EA (8, follow); coral ink #C8372E / #B8322A.
+- Light world: rose shell #FDEEF0/#F9E0E6 (slides 2, 6), sea-glass #E4F1F2 (4), rose paper #FFF4F5 (8, follow); one shrimp-rose ink #B8294A (5.0-5.7:1).
 - Slide 6 gains: coral ink + plus sign; Nifty fall: slate #4A6468 + minus sign.
-- Turn: harbour teal #09535C → shell blush #FDEDE4, thread accent (coral glow → coral ink).
+- Turn: harbour teal #09535C → rose shell #FDEEF0, thread accent (coral glow → shrimp-rose ink).
 - Grade: contrast 1.06, sat 1.09, teal-cool shadows / peach-warm highlights, vignette PI/6, light grain 4.
 
 Draws on: COLOR.md one family owns the accent, share 0.7-5 %, split-tone (cool shadows, warm highlights), light ground flip, tinted type never #fff, § Carousels away from noir and earth, coloured text ≥ 4.5:1 [ig-DfEBI1SFOQS, ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1, ig-DfXTi-Yoveg]

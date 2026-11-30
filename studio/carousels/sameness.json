@@ -144,7 +144,11 @@
   },
   "E017": {
    "name": "price tag",
-   "aliases": [],
+   "aliases": [
+    "price tag hanging on a string",
+    "hang tag on a string",
+    "shipping label tag"
+   ],
    "concepts": [
     "price",
     "tag"
@@ -223,6 +227,199 @@
    "concepts": [
     "figure"
    ]
+  },
+  "E027": {
+   "name": "(merged into E017) price tag hanging on a string (cover, slide 3, slide 5 tag rows, slide 8)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "hang",
+    "price",
+    "rows",
+    "str",
+    "tag"
+   ],
+   "merged_into": "E017"
+  },
+  "E028": {
+   "name": "shopping tote bag prop drawn in code (cover, slide 3)",
+   "aliases": [
+    "shopping tote bag prop"
+   ],
+   "concepts": [
+    "bag",
+    "cover",
+    "prop",
+    "shopp",
+    "tote"
+   ]
+  },
+  "E029": {
+   "name": "drawn arm and hand reaching in from the frame edge (cover, slide 3)",
+   "aliases": [
+    "drawn arm reaching in from the frame edge"
+   ],
+   "concepts": [
+    "arm",
+    "cover",
+    "edge",
+    "frame",
+    "hand",
+    "reach"
+   ]
+  },
+  "E030": {
+   "name": "giant numeral in a side column beside the headline (slide 2)",
+   "aliases": [
+    "giant numeral in a side column beside the headline"
+   ],
+   "concepts": [
+    "bars",
+    "giant",
+    "headline",
+    "numeral",
+    "side"
+   ]
+  },
+  "E031": {
+   "name": "split panel: light text panel beside a dark colour column (slide 2)",
+   "aliases": [
+    "split panel with a dark colour column"
+   ],
+   "concepts": [
+    "bars",
+    "colour",
+    "dark",
+    "light",
+    "panel",
+    "split",
+    "text"
+   ]
+  },
+  "E032": {
+   "name": "price comparison table card with rupee figures (slide 4)",
+   "aliases": [
+    "price comparison table card"
+   ],
+   "concepts": [
+    "card",
+    "comparison",
+    "figure",
+    "price",
+    "rupee",
+    "table"
+   ]
+  },
+  "E033": {
+   "name": "faded duotone photo of port cranes along the foot (slide 4)",
+   "aliases": [
+    "duotone port cranes photo along the foot"
+   ],
+   "concepts": [
+    "cran",
+    "fad",
+    "foot",
+    "photo",
+    "port"
+   ]
+  },
+  "E034": {
+   "name": "row of tags on a line as a ranking chart (slide 5)",
+   "aliases": [
+    "row of price tags on a line as a ranking chart"
+   ],
+   "concepts": [
+    "chart",
+    "line",
+    "rank",
+    "row",
+    "tags"
+   ]
+  },
+  "E035": {
+   "name": "2x2 grid of stock cards with up arrows and percent (slide 6)",
+   "aliases": [
+    "2x2 grid of stock cards"
+   ],
+   "concepts": [
+    "arrow",
+    "card",
+    "grid",
+    "percent",
+    "stock",
+    "up",
+    "x"
+   ]
+  },
+  "E036": {
+   "name": "index result bar along the foot (slide 6)",
+   "aliases": [
+    "index result bar along the foot"
+   ],
+   "concepts": [
+    "bars",
+    "foot",
+    "index",
+    "result"
+   ]
+  },
+  "E037": {
+   "name": "vertical timeline with dots (slide 7)",
+   "aliases": [
+    "vertical timeline with dots"
+   ],
+   "concepts": [
+    "disc",
+    "timeline",
+    "vertical"
+   ]
+  },
+  "E038": {
+   "name": "(merged into E017) price tag",
+   "aliases": [],
+   "concepts": [
+    "price",
+    "tag"
+   ],
+   "merged_into": "E017"
+  },
+  "E039": {
+   "name": "headline over a three-row list block on a light ground",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "ground",
+    "headline",
+    "light",
+    "list",
+    "three-row"
+   ]
+  },
+  "E040": {
+   "name": "key-dates list above the comment pill on the closing slide",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "clos",
+    "comment",
+    "key-dat",
+    "list",
+    "pill"
+   ]
+  },
+  "E041": {
+   "name": "top-left headline stack over body over one content block on a dark ground",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "body",
+    "content",
+    "dark",
+    "ground",
+    "headline",
+    "stack",
+    "top-left"
+   ]
   }
  },
  "posts": {
@@ -280,14 +477,16 @@
     "cartoon mascot character",
     "thermometer",
     "dot grid",
-    "horizontal bar chart of peers"
+    "horizontal bar chart of peers",
+    "key-dates list above the comment pill on the closing slide"
    ],
    "elements": [
     "E001",
     "E012",
     "E013",
     "E014",
-    "E015"
+    "E015",
+    "E040"
    ]
   },
   "evening-2026-11-29-2": {
@@ -309,13 +508,17 @@
     "boardroom figures drawn in code",
     "coin grid",
     "duotone building photo",
-    "share certificate"
+    "share certificate",
+    "price tag",
+    "key-dates list above the comment pill on the closing slide"
    ],
    "elements": [
     "E020",
     "E006",
     "E021",
-    "E022"
+    "E022",
+    "E017",
+    "E040"
    ]
   },
   "evening-2026-11-29": {
@@ -324,14 +527,16 @@
     "striped band along the foot",
     "framed duotone portrait beside a quote",
     "horizontal bar chart of peers",
-    "round blocks"
+    "round blocks",
+    "top-left headline stack over body over one content block on a dark ground"
    ],
    "elements": [
     "E023",
     "E005",
     "E018",
     "E015",
-    "E024"
+    "E024",
+    "E041"
    ]
   },
   "premarket-2026-11-30": {
@@ -342,7 +547,9 @@
     "skyline of bars along the foot",
     "ribbon bands across the foot",
     "dashed trajectory arc",
-    "figure drawn in code"
+    "figure drawn in code",
+    "headline over a three-row list block on a light ground",
+    "key-dates list above the comment pill on the closing slide"
    ],
    "elements": [
     "E001",
@@ -351,7 +558,43 @@
     "E008",
     "E005",
     "E025",
-    "E026"
+    "E026",
+    "E039",
+    "E040"
+   ]
+  },
+  "midday-2026-11-30": {
+   "elements": [
+    "E017",
+    "E034",
+    "E028",
+    "E029",
+    "E030",
+    "E031",
+    "E032",
+    "E033",
+    "E035",
+    "E036",
+    "E037",
+    "E039",
+    "E040",
+    "E041"
+   ],
+   "phrases": [
+    "price tag",
+    "row of price tags on a line as a ranking chart",
+    "shopping tote bag prop",
+    "drawn arm reaching in from the frame edge",
+    "giant numeral in a side column beside the headline",
+    "split panel with a dark colour column",
+    "price comparison table card",
+    "duotone port cranes photo along the foot",
+    "2x2 grid of stock cards",
+    "index result bar along the foot",
+    "vertical timeline with dots",
+    "headline over a three-row list block on a light ground",
+    "key-dates list above the comment pill on the closing slide",
+    "top-left headline stack over body over one content block on a dark ground"
    ]
   }
  }

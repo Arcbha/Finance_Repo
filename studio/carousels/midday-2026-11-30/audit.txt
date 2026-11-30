@@ -1,5 +1,5 @@
-FAIL — 3 gate(s)
-carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 2026-11-30 07:52 UTC
+FAIL — 1 gate(s)
+carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 2026-11-30 07:56 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -20,10 +20,10 @@ carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 202
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
 ✓ Look rotation · tote-bag-two-prices → giant-one-cropped → tote-on-the-quay → customs-slip-over-the-port → hang-tag-clothesline-queue → four-exporters-cards → clock-rail-prediction → made-in-india-tag-follow · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · hang-tag-clothesline-queue (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
-✗ Palette rotation · slide 2 ≈ evening-2026-11-29 slide 8 (ground ΔE 8, accent ΔE 9); slide 4 ≈ evening-2026-11-29 slide 8 (ground ΔE 6, accent ΔE 5); slide 6 ≈ evening-2026-11-29 slide 8 (ground ΔE 8, accent ΔE 9); slide 8 ≈ evening-2026-11-29 slide 8 (ground ΔE 6, accent ΔE 9) · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
+✓ Palette rotation · 8 palettes, new vs 45 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Instrument Sans is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.6/14% · 2: 3.5/53% · 3: 3.9/55% · 4: 2.0/39% · 5: 4.2/13% · 6: 4.0/27% · 7: 3.8/30% · 8: 3.9/47% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.6/14% · 2: 3.4/53% · 3: 3.9/55% · 4: 2.0/39% · 5: 4.2/13% · 6: 3.9/28% · 7: 3.8/30% · 8: 3.9/43% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · Gokaldas Exports, Welspun Living, Avanti Feeds, Apex Frozen Foods in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Two real sources · 10 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
@@ -59,7 +59,7 @@ carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 202
 ✓ Carousel framework · cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last · want studio/COVER-PLAYBOOK.md §3: one job per slide
 ✓ Slot mix · signature · data · signature-follow · explainer · wild · proof · explainer · follow · want studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand
 ✓ Theme tag retired · none — the colorist's color.json tokens drive the post · want no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json
-✗ Earth / noir budget · 3 earth grounds (warm black/espresso/brown/tan/stone) on slides [2, 6, 8] · want ≤ 2 earth grounds (warm black, espresso, brown, umber, tan, stone) · ≤ 4 dark grounds · no dark cover after a dark cover (studio/COLOR.md § Carousels)
+✓ Earth / noir budget · earth grounds — · dark grounds [3, 7] · want ≤ 2 earth grounds (warm black, espresso, brown, umber, tan, stone) · ≤ 4 dark grounds · no dark cover after a dark cover (studio/COLOR.md § Carousels)
 ✓ Colour plan followed · every slide's ground + accent = the colorist's slide plan (ΔE ≤ 10) · want build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 ✓ Motif declared · all slides · want every slide's carousel.json "motif" from engine/motif.py MOTIFS (the picture's main shape)
 ✓ Motif repeat · no motif > 2 slides · cover product vs last covers [None, None] · want no motif on > 2 slides; the cover's motif not one of the last 2 covers'
