@@ -83,6 +83,131 @@ def contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+# ---------------------------------------------------------------- 2026-11-30 rules (editor: "we decided to get away with this
+# noir earthy tags … also that round round design coming in slides we keep repeating") — E-076. Posts made before are exempt.
+GRANDFATHERED_1130 = {"apl-apollo-tata-steel", "balrampur-chini-pla-plant", "evening-2026-11-27", "evening-2026-11-28", "evening-2026-11-29",
+                      "evening-2026-11-29-2", "gold-rebound", "market-rally-nov25", "market-top5-nov26", "midday-2026-11-29", "midday-2026-11-29-v2",
+                      "news-20261126-1717", "pharma-us-pricing-edge", "postmarket-2026-11-27", "premarket-2026-11-27", "premarket-2026-11-30",
+                      "trump-tariff-exporters", "us-stocks-3-risks"}
+
+
+def post_theme(d):
+    """the engine-drawn parts of a post (chrome, engine slides, end card) take the colorist's own tokens from color.json — no theme
+    name. A neutral structure fills only non-colour switches; every colour comes from color.json (iron gate)."""
+    cj = d / "color.json"
+    c = json.loads(cj.read_text()) if cj.exists() else {}
+    g = c.get("ground") or c.get("base") or "#F4F4F2"
+    g = [g] if isinstance(g, str) else list(g)
+    ink = c.get("type") or ("#111111" if contrast(hex_rgb(g[0]), (255, 255, 255)) < 4.5 else "#FFFFFF")
+    dark = contrast(hex_rgb(g[0]), (0, 0, 0)) < contrast(hex_rgb(g[0]), (255, 255, 255))
+    acc = c.get("accent") or ink
+    sub = c.get("type_soft") or ink
+    on_acc = max((g[0], ink), key=lambda x: contrast(hex_rgb(x), hex_rgb(acc)))
+    rgb = lambda h: ",".join(str(v) for v in hex_rgb(h))
+    T = dict(THEMES["noir" if dark else "launch"])            # structure only (flags, caption modes) — colours replaced below
+    T.update({"label": f"post · {c.get('theme', 'colorist tokens')}", "dark": dark,
+              "canvas": [g[0], g[-1], g[-1]], "ink": ink, "inkRGB": rgb(ink), "sub": sub, "shadowRGB": "0,0,0",
+              "accent": acc, "accentRGB": rgb(acc), "accentHi": acc, "accentText": acc, "onAccent": on_acc,
+              "surf0": c.get("plate") or g[-1], "surf1": c.get("tint") or g[-1], "track": c.get("tint") or g[-1], "chip": c.get("plate") or g[-1],
+              "line": c.get("tint") or sub, "gain": c.get("gain") or acc, "gainRGB": rgb(c.get("gain") or acc), "gainHi": c.get("gain") or acc,
+              "loss": c.get("loss") or c.get("counter") or ink, "lossRGB": rgb(c.get("loss") or c.get("counter") or ink),
+              "lossHi": c.get("loss") or c.get("counter") or ink, "field": [acc, acc, acc], "fieldGlow": acc, "fieldDeep": acc,
+              "onField": on_acc, "onFieldRGB": rgb(on_acc)})
+    return T
+
+
+def ground_family(h):
+    """'earth' = the warm-black / espresso / brown / umber / tan / stone-beige family the editor retired as a default (2026-11-30);
+    'dark' = any ground at L* < 25. Measured in CIE L*a*b*."""
+    L, a, b = _lab(h)
+    C, hu = math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
+    earth = ((L < 30 and 10 <= hu <= 110 and C >= 1.5) or (30 <= L < 70 and 15 <= hu <= 100 and 6 <= C <= 40)
+             or (L >= 70 and 50 <= hu <= 100 and 5 <= C <= 26))
+    return {"earth": earth, "dark": L < 25, "L": L}
+
+
+EARTH_MAX, DARK_MAX = 2, 4
+MOTIF_MEAS = {}                  # slug → engine/motif.py probe result, written into studio/carousels/motifs.json when the post passes
+
+
+def ground_budget_problems(slug, slides):
+    """(earth/noir problems, cover problems) for the 'Earth / noir budget' gate"""
+    pal = [(i, (s.get("palette") or {}).get("ground")) for i, s in enumerate(slides, 1)]
+    pal = [(i, g) for i, g in pal if isinstance(g, str) and g.startswith("#")]
+    fam = {i: ground_family(g) for i, g in pal}
+    earth = [i for i in fam if fam[i]["earth"]]
+    dark = [i for i in fam if fam[i]["dark"]]
+    probs = []
+    if len(earth) > EARTH_MAX:
+        probs.append(f"{len(earth)} earth grounds (warm black/espresso/brown/tan/stone) on slides {earth}")
+    if len(dark) > DARK_MAX:
+        probs.append(f"{len(dark)} dark grounds on slides {dark}")
+    reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    prev = [k for k in reg if not same_post(k, slug)][-1:]
+    if prev and 1 in fam and fam[1]["dark"]:
+        pc = next((e["ground"] for e in reg[prev[0]] if e["slide"] == 1), None)
+        if pc and ground_family(pc)["dark"]:
+            probs.append(f"dark cover after a dark cover ({prev[0]} {pc})")
+    return probs, earth, dark
+
+
+def plan_problems(d, slides):
+    """the colorist's per-slide plan (color.json "slides": {"2": {"palette": {ground, accent}}, …}) must be what was built —
+    premarket-2026-11-30 planned dark 2/4/6 + paper 3/5/7 and shipped the opposite, unnoticed (E-076)"""
+    cj = d / "color.json"
+    c = json.loads(cj.read_text()) if cj.exists() else {}
+    plan = c.get("slides") or {}
+    if not plan:
+        return ["color.json has no per-slide plan (\"slides\": {\"2\": {\"palette\": {\"ground\", \"accent\"}}, …}) — colorist `choose` writes it"]
+    probs = []
+    for i, s in enumerate(slides, 1):
+        if i == 1 and s.get("poster"):
+            continue                                  # the cover's colours live in its poster's color.json
+        p = (plan.get(str(i)) or {})
+        pp = p.get("palette") or {"ground": (p.get("ground") or [None])[0] if isinstance(p.get("ground"), list) else p.get("ground"), "accent": p.get("accent")}
+        sp = s.get("palette") or {}
+        if not pp.get("ground"):
+            probs.append(f"slide {i}: not in the colorist's plan"); continue
+        for k in ("ground", "accent"):
+            if pp.get(k) and sp.get(k) and delta_e(pp[k], sp[k]) > 10:
+                probs.append(f"slide {i} {k} {sp[k]} ≠ plan {pp[k]}")
+            elif pp.get(k) and not sp.get(k):
+                probs.append(f"slide {i}: no palette.{k}")
+    return probs
+
+
+ARTWORK_KINDS = re.compile(r"^(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})")
+
+
+def artwork_problems(slug, slides):
+    """editor 2026-11-30 ("was no artwork referred?"): when a scheduled post was offered bookmark pictures, the cover records the
+    decision — the art it took, or none and why — in coverTest.artwork {offered, chose, why}. A silent 'none' fails."""
+    m = ARTWORK_KINDS.match(slug)
+    if not m or not slides:
+        return None
+    off = ROOT / "studio/artwork/offers" / f"{slug}.json"
+    if not off.exists():
+        return []                                     # no offer made for this post (no art auto run): nothing to record
+    o = json.loads(off.read_text())
+    if not o.get("candidates") and not o.get("picks"):
+        return []
+    ct = slides[0].get("coverTest") or {}
+    if slides[0].get("poster"):
+        pj = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
+        if pj.exists():
+            ct = {**(json.loads(pj.read_text()).get("coverTest") or {}), **ct}
+    aw = ct.get("artwork") or {}
+    probs = []
+    if not aw:
+        probs.append(f"{len(o.get('candidates') or [])} bookmark picture(s) offered, no coverTest.artwork decision recorded")
+    else:
+        if "chose" not in aw:
+            probs.append("coverTest.artwork.chose missing (the art id, or null)")
+        if not aw.get("chose") and len(str(aw.get("why", "")).split()) < 8:
+            probs.append("chose none without a reason (coverTest.artwork.why, ≥ 8 words: what was looked at and why none carried today's story)")
+    return probs
+
+
 def css_rgb(s):
     m = re.findall(r"[\d.]+", s)
     return tuple(int(float(v)) for v in m[:3]) if len(m) >= 3 else (0, 0, 0)
@@ -96,9 +221,13 @@ def load(slug):
         raise SpecError(f"{p.relative_to(ROOT)} not found — write it first (engine/CAROUSEL.md)")
     spec = json.loads(p.read_text())
     slides = spec.get("slides") or []
-    theme = spec.get("theme", "launch")
-    if theme not in THEMES or theme.startswith("_"):
-        raise SpecError(f"theme '{theme}' — use {', '.join(k for k in THEMES if not k.startswith('_'))}")
+    if slug in GRANDFATHERED_1130 and spec.get("theme"):      # posts made with an engine theme tag render as they were
+        theme = spec["theme"]
+        if theme not in THEMES or theme.startswith("_"):
+            raise SpecError(f"theme '{theme}' — use {', '.join(k for k in THEMES if not k.startswith('_'))}")
+    else:                                                     # editor 2026-11-30: no more noir/ember/paper tags — the colorist's tokens are the theme
+        THEMES["post"] = post_theme(d)
+        theme = "post"
     for i, s in enumerate(slides, 1):
         t = s.get("type")
         if t not in TYPES:
@@ -1962,6 +2091,27 @@ def audit(slug, d, spec, slides, theme, meas):
         if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
             probs.append(f"meme '{s['format']}' has no template.* yet")
     check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
+    if slug not in GRANDFATHERED_1130:               # editor 2026-11-30: away from noir / earthy, no repeated round design (E-076)
+        check("Theme tag retired", not spec.get("theme"), f"carousel.json theme '{spec['theme']}'" if spec.get("theme") else "none — the colorist's color.json tokens drive the post",
+              "no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json")
+        gb, earth, dark = ground_budget_problems(slug, slides)
+        check("Earth / noir budget", not gb, "; ".join(gb) or f"earth grounds {earth or '—'} · dark grounds {dark or '—'}",
+              f"≤ {EARTH_MAX} earth grounds (warm black, espresso, brown, umber, tan, stone) · ≤ {DARK_MAX} dark grounds · no dark cover after a dark cover (studio/COLOR.md § Carousels)")
+        pp = plan_problems(d, slides)
+        check("Colour plan followed", not pp, "; ".join(pp) or "every slide's ground + accent = the colorist's slide plan (ΔE ≤ 10)",
+              "build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide")
+        try:
+            import motif
+            meas_m = motif.probe(slug)
+        except Exception as e:                       # no browser: the declared motifs still gate
+            meas_m = None
+            note("Round shapes (measured)", f"probe skipped: {e}", "engine/motif.py probe needs Playwright + Chromium")
+        for name, ok, seen, want in motif.problems(slug, slides, meas_m):
+            check(name, ok, seen, want)
+        MOTIF_MEAS[slug] = meas_m
+        ap = artwork_problems(slug, slides)
+        if ap is not None:
+            check("Artwork decision", not ap, "; ".join(ap) or "recorded (coverTest.artwork)", "bookmark pictures offered → coverTest.artwork {offered, chose, why} (COVER-PLAYBOOK §7e)")
     snd = []
     if spec.get("music"):
         snd.append("carousel.json has `music` — remove it")
@@ -1987,7 +2137,7 @@ def audit(slug, d, spec, slides, theme, meas):
                     small.append(f"{i}: {im.size[0]}×{im.size[1]}")
     check("Photo resolution", not small, "; ".join(small) or "all ≥ 1000 px short side", "≥ 1000 px")
     verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)"
-    txt = f"{verdict}\ncarousel {slug} · {N} slides · theme {theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
+    txt = f"{verdict}\ncarousel {slug} · {N} slides · {'colour ' + T['label'].split('· ', 1)[-1] if theme == 'post' else 'theme ' + theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
     (d / "audit.txt").write_text(txt)
     return txt, not fails
 
@@ -2031,7 +2181,8 @@ def preview(slug, d, spec, files, ok):
                            "full": f"studio/carousels/{slug}/out/{f.name}"})
     idx_p = ROOT / "studio/previews/index.json"
     idx = json.loads(idx_p.read_text()) if idx_p.exists() else {"version": 1, "reels": []}
-    entry = {"slug": slug, "kind": "carousel", "title": spec.get("title") or plain(spec["slides"][0].get("title", slug)), "theme": spec.get("theme", "launch"),
+    entry = {"slug": slug, "kind": "carousel", "title": spec.get("title") or plain(spec["slides"][0].get("title", slug)),
+             "theme": spec.get("theme", "") if slug in GRANDFATHERED_1130 else "",     # no theme tags shown from 2026-11-30 (editor)
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
              "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
              **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
@@ -2149,6 +2300,9 @@ def main():
                 preg[a.slug] = [{"slide": n, "look": s.get("look"), **{k: s["palette"][k] for k in ("ground", "accent")}}
                                 for n, s in enumerate(slides, 1) if isinstance(s.get("palette"), dict)]
                 PALETTE_REG.write_text(json.dumps(preg, indent=1, ensure_ascii=False) + "\n")
+                if a.slug not in GRANDFATHERED_1130:  # the motif ledger: next posts' round-design budget reads it (E-076)
+                    import motif
+                    motif.record(a.slug, slides, MOTIF_MEAS.get(a.slug))
                 freg = json.loads(FONT_REG.read_text()) if FONT_REG.exists() else {}
                 freg.pop(a.slug, None)
                 freg[a.slug] = {**(spec.get("fonts") or {}), "at": datetime.now(timezone.utc).strftime("%Y-%m-%d")}

@@ -183,6 +183,10 @@ def art_auto(date, slot):
               "about": "RM Inbox → Bookmarks: pictures not yet used in a post. 0 → the app shows a notification to save more; "
                        "a run with none (missed) builds its cover in code. Pictures are never re-used (editor 2026-11-27)."}
     wj(ART / "status.json", status)
+    if slot in ("premarket", "postmarket", "midday", "evening"):   # the offer is on record: the post's cover must say what it did with it
+        wj(ART / "offers" / f"{slot}-{date}.json", {"slug": f"{slot}-{date}", "at": stamp(), "picks": [p.get("id") for p in picks],
+                                                    "candidates": [c["bookmark"] for c in cands] if not picks else [],
+                                                    "rule": "engine/carousel.py gate 'Artwork decision': coverTest.artwork {offered, chose, why} (editor 2026-11-30)"})
     return {"picks": picks, "candidates": [] if picks else cands}
 
 

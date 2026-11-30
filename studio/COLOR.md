@@ -12,7 +12,7 @@ Learned from 9 references: v1 set (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-pe
 - Gradients: soft two-stop, one hue sliding light-to-deep, plus blurred streak/bloom as the "emissive" texture; never flat sticker fills. [ig-DfGEE7DIvjU, ig-DfQL7QTzb23]
 
 ## Ground (measured)
-- Dark grounds: near-neutral, faintly violet-warm blacks; black point L* p2 ≤ 4 (measured 0–2.7); hooks ≥ 70 % dark. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u, ig-DfEBI1SFOQS]
+- Dark grounds (when a reel's hook is dark on purpose): near-neutral blacks; black point L* p2 ≤ 4 (measured 0–2.7). The v1 set's hooks were ≥ 70 % dark — a measurement of three references, not a default; carousels follow § Carousels. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u, ig-DfEBI1SFOQS]
 - Light/colour-led reels measure only 12–24 % dark pixels, contrast 86–99, chroma 14–23, black point 0–2.7: bright reels still keep a true black somewhere (type, stripe, object). [ig-DdqPoiSxDj1, ig-DfTYeRAArfs, ig-DfZ4_dGIQ8a]
 - Mono-hue radial glow (core hotter than rim) offset to an edge; moves per phrase, hue fixed. [ig-De3FtvaIx4u]
 - Light ground flip: pastel/paper L ≈ 85–90, chroma ≤ 11 with the hero object at full chroma; once as a deliberate hand-off. [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1]
@@ -67,3 +67,8 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
   go to the type colour, the counter stays on lines and marks.
 - The glow accent is never a full-slide ground (BAD-VISUAL-VOCABULARY V-02: the magenta slide 5, "so bad at contrast … bad colour
   choice/shade").
+
+## Carousels — away from noir and earth (editor 2026-11-30, premarket-2026-11-30)
+- "we decided to get away with this noir earthy tags": no engine theme names (launch/ember/noir/paper) on a carousel, and the warm-black/espresso/umber/tan/stone family is no longer a default. Gate "Earth / noir budget": ≤ 2 earth grounds, ≤ 4 dark grounds (L* < 25), no dark cover after a dark cover.
+- Why it kept coming back: fresh trending seeds were reshaped toward "a true black point" and sector materials (boardroom wood, bullion, dawn) became brown grounds. A material is texture or an accent idea, never the ground. Reach first for clean lights, fresh mid-tones and saturated colour fields (Mor Pankh Morning is the loved direction).
+- The per-slide plan in color.json `slides` is what gets built (gate "Colour plan followed").

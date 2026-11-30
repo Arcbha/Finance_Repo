@@ -13,13 +13,14 @@ preview (Studio tab → Carousels, with a Share / Save button for the full-size 
 {
   "story": "<news/inbox slug — the source guard reads its meta.json>",
   "title": "<working title>",
-  "theme": "launch | ember | noir | paper",
+  "_no_theme": "no `theme` from 2026-11-30 (editor: away from the noir/earthy tags) — the colorist's color.json tokens drive every engine-drawn part; gate \"Theme tag retired\"",
   "facts": "<where the two-source facts live, e.g. studio/reels/<slug>/notes.md>",
   "slides": [ … 3–10 slides … ],
   "caption": "<the Instagram post caption>"
 }
 ```
 Text fields take the script emphasis marks: `*accent*`, `*^gain*`, `*_loss*` (one per line).
+Every slide also declares `"motif"`: the main SHAPE of its picture, one word from `engine/motif.py` MOTIFS (studio/VISUAL-MATRIX.md §3, editor 2026-11-30).
 
 | type | fields | use |
 |---|---|---|
@@ -49,7 +50,7 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
 - **One WILD slide per post** (`"wild": true`): a crazy, never-seen visual style, a fusion inspired by the editor's style
   references (e.g. CRT dot-matrix × pink phosphor), never one reused. Its `look` is registered in
   `studio/carousels/wild-looks.json` on first render and **no other post may use it again**. Put it where attention dips (slide 3).
-- **What stays constant is the type system and the one colour thread** (below). The visuals rotate; the voice and typography don't.
+- **What stays constant is the type system and the one colour thread** (below). The visuals rotate; the voice and typography don't. A thread is a colour or an idea, never a repeated shape: the cover's sun/coin/disc is not every slide's ornament (editor 2026-11-30, VISUAL-MATRIX §3).
 - **Memes are the editor's** (editor 2026-11-26: "remove the rule of meme, I will add those manually"): agents never add a meme slide. The `meme` slide type stays for the editor's own: in its
   native format and font, with the story's words; the meme's own format beats our type system on that slide only.
 
@@ -95,6 +96,14 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
 **End hold (editor 2026-11-18, audit "End hold"):** Instagram loops every video slide and the most information arrives at the end, so each
 video slide ends on its finished last frame held still (`hold`, default 3 s; the end card 4 s; ≥ 2.5 s) before the loop restarts. Build the
 shot so the last frame is the complete picture (every label, figure and line on screen), and so it reads alone.
+
+## Away from noir/earth, no repeated round design (editor 2026-11-30, FIRM, E-076)
+"we decided to get away with this noir earthy tags … also that round round design coming in slides we keep repeating, how do we stop it and bring fresh angles". Gates (posts from 2026-11-30; `GRANDFATHERED_1130` in engine/carousel.py):
+- **"Theme tag retired"** — no `theme` in carousel.json; engine-drawn parts take color.json's tokens (`post_theme`).
+- **"Earth / noir budget"** — ≤ 2 earth grounds (warm black, espresso, brown, umber, tan, stone/beige), ≤ 4 dark grounds (L* < 25), no dark cover after a dark cover (studio/COLOR.md § Carousels).
+- **"Colour plan followed"** — every slide's `palette` = the colorist's color.json `slides` plan (ΔE ≤ 10); a change goes back to the colorist.
+- **"Motif declared" · "Motif repeat" · "Round shapes"** — engine/motif.py: every slide's `motif`; no motif on > 2 slides; the cover's motif not one of the last 2 covers'; ≤ 1 round slide (sun/coin/ring/dial/disc/arc — declared, or measured in the slide's page), 0 when each of the last 2 posts had one. Ledger `studio/carousels/motifs.json`. Fresh angles: studio/VISUAL-MATRIX.md §4b.
+- **"Artwork decision"** — a scheduled post offered bookmark pictures (`studio/artwork/offers/<slug>.json`) records `coverTest.artwork {offered, chose, why}` on its cover (COVER-PLAYBOOK §7e).
 
 ## Rotation memory: palettes + fonts (editor 2026-11-18, FIRM: audit "Palette rotation" + "Font rotation", E-037)
 - Every slide declares `"palette": {"ground": "#hex", "accent": "#hex"}`. No slide repeats a ground (ΔE < 25) + accent (ΔE < 20) pair from the last 5 posts
