@@ -252,3 +252,7 @@ The page writes straight to `studio/popculture/<id>/` in one commit (no queue, n
 - State shown: archived → Archived · a `picked` use → In progress (<slug>) · last `used` date + `cooldown_days`
   (`studio/popculture/config.json`, default 14) in the future → Used <date> · back <date> · else Ready.
 Engine and rules: `engine/popculture.py`, `studio/POPCULTURE.md`.
+
+## Notes (editor, 2026-11-30)
+
+RM Inbox → More → Notes is a plain textpad (no checklist). The text lives in `notes/notes.txt` on `main` (private repo; nothing in the studio reads or processes it). The page keeps a copy in the browser (`rm.notes`, plus `rm.notes.base` = last synced text), commits ~15 s after typing stops and when the page is hidden, and pulls on open. Both sides changed → remote text, then `— from this device —`, then the local text; nothing is lost.
