@@ -14,9 +14,9 @@ Idea: dip-dye lookbook. Every slide is another frame of the cover's studio shoot
 - Light ground #BBCEDF powder backdrop (alt #DCE6EF); deep ground #1D343B petrol dye (alt #2A474E); field #E78D81 tee coral (slide 5 only).
 - Dye stops #A5CFEA · #7AA4B1 · #59848C · #3F5D62 · #1D343B.
 - Type light #0A2E33 (8.96:1), soft #3A5862 (4.73:1); type deep #FFF4EA (12.1:1), soft #BFE0DC (9.3:1).
-- Accent #FF7A6B coral: 5.1:1 on petrol; on light it becomes ink #9E2B2E (4.58:1).
+- Accent #FF7A6B coral: 5.1:1 on petrol; on light it becomes ink wine #6E1A2A (7.05:1; was 9E2B2E, moved for rotation + OCR).
 - Counter (no-deal 25 %): #A5CFEA on deep, #2F5560 on light.
-- Slide 6: gains #9E2B2E with + and up mark; Nifty #3A5862 with - and down mark.
+- Slide 6: gains #6E1A2A with + and up mark; Nifty #3A5862 with - and down mark.
 - Plan: 1 #BBCEDF · 2 deep · 3 light · 4 deep · 5 coral field · 6 light · 7 deep · 8 #DCE6EF; neighbour dE 50-71.
 - Turn: powder #BBCEDF → petrol dye #1D343B, thread accent (printed coral → coral numerals → coral ink → coral field).
 - Grade: contrast 1.03, sat 1.04, gamma 1.01, cool shadows / faint warm highlights, vignette PI/8, grain 3.
