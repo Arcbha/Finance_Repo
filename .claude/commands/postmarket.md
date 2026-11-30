@@ -16,7 +16,7 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 | 5 | `wild` | the stock story of the day | the single biggest company move and why |
 | 6 | `explainer` | stocks in the news (4–6) | results, orders, deals, block deals, regulatory action — one plain sentence each, with the day's move |
 | 7 | `proof` + `cta` | flows, the world and tomorrow (closing) | FII/DII provisional, rupee, Brent, US futures / Asia, tomorrow's calendar (results, data, IPOs) + one closing line and the CTA |
-| 8 | `end` + `follow` | the solo follow slide | one follow line, no figures |
+| 8 | `end` + `follow` | the solo follow slide | the post's own follow head + sub, written from today's session (`follow.py check`, never a library or recent line), "Follow The Rupee Magazine", no figures |
 
 **Date label, always (editor 2026-11-27):** the cover shows `<D Month> · Close` (e.g. "28 November · Close"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
 
