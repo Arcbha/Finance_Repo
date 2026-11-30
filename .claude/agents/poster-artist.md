@@ -25,7 +25,7 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 ## Read only
 `studio/POSTERS.md` (in full) · `studio/posters/registry.json` via `python3 engine/poster.py check <slug>` · `references/index.json`
 (grep cards tagged `poster`, or the ids the brief names) and **at most 3** of their `card.md` + `sheet.jpg` · for a cover also
-`studio/COVER-PLAYBOOK.md` · the brief. Never the journal, never other posters' folders except the one exemplar you pick.
+`studio/COVER-PLAYBOOK.md` · the brief · **`studio/MEDIA.md`** (editor 2026-11-30: "more ways than more SVG" — photo, archive, engraving, riso, collage, 3D via `engine/runtime/stage3d.js`, GPU shaders via `engine/runtime/shader.js`, textures and models via `engine/library.py`; hand-drawn SVG is one medium among many). Never the journal, never other posters' folders except the one exemplar you pick — and never start your page from another post's build (gate "Fresh build").
 
 ## Steps
 1. **Facts.** Every figure on the poster has two sources (prices: NSE + Yahoo for Indian stocks; Yahoo + Nasdaq/exchange for US).

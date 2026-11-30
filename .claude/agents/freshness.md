@@ -22,16 +22,25 @@ for the rest).
    editor's taste sheet. The director and poster-artist read it before their concepts.
 
 ## review <slug>  (after the render, before the desk-editor's final)
+**Blind** (editor 2026-11-30: "The reviewer judges its own run … fix this"): judge the PICTURES only. Do not open carousel.json,
+storyboard, notes, look names, motif/medium fields or the builder's descriptions before step 4 — the builder's names are how a
+renamed sun passed. You and the builder may be the same model; the pictures and the engine's measurements are the referee.
 1. View `studio/carousels/<slug>/contact.jpg` and `recent.jpg` (run `brief` again if recent.jpg is missing).
 2. Name every visual element of THIS post in short plain phrases: shapes and props (sun disc on a horizon, dial or gauge, coin
    stack, skyline of bars along the foot), compositions (figure at the edge of a cliff, framed portrait beside a quote), textures
    and effects (radial glow blob in a corner, speed streaks, halftone), layout habits (headline over a giant numeral over body),
    worlds (time-of-day light world, case-file desk). Not colours. Not the house type system or the fixed chrome (wordmark, follow
    slide format, CTA pill) — those are the editor's constants.
-3. **Reuse the ledger's wording** (`python3 engine/sameness.py ledger`) whenever it is the same element, even renamed, recoloured or
-   redrawn — a "dawn sun line" IS "sun disc on a horizon". Counting only works if the same thing has the same name.
-4. `python3 engine/sameness.py record <slug> --elements "a; b; c"`.
-5. Compare with `python3 engine/sameness.py resting <slug>`. Any element of this post that is resting → FAIL, and say which slide
+3. Describe each element by its defining shape first (sun, coin, dial, glow, skyline, streak, portrait, quote…) plus where it sits.
+   Reuse the ledger's names when you recognise the element (`python3 engine/sameness.py ledger`), but you don't have to get the
+   wording right: **the engine maps every phrase to canonical elements** (synonyms, stems, the element's defining shape) and prints
+   the mapping — "dawn sun line over the ledge → E007 sun disc on a horizon + E002 time-of-day world".
+4. `python3 engine/sameness.py record <slug> --elements "a; b; c"`. Read the mapping: a wrong merge → record that phrase again
+   with a trailing `!` (kept separate); a missed merge → use the ledger's name.
+5. `python3 engine/sameness.py check <slug>` measures two things with no words: **Composition echo** (the body slides'
+   composition against the last 5 posts) and **Fresh build** (copied page structure). If the measurement says the post looks
+   like a recent one and your elements share nothing with it, the gate fails — look again at the slide pair it names.
+   Compare with `python3 engine/sameness.py resting <slug>` (it includes the editor's flags). Any element of this post that is resting → FAIL, and say which slide
    and what to do instead (one fresh angle each, from VISUAL-MATRIX §4b or the taste sheet). Also FAIL when the post as a whole
    would read as "the same post again" beside recent.jpg even if no single element rests (same world, same composition rhythm) —
    name the shared thing as an element so the ledger learns it.

@@ -69,13 +69,13 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
   except the wild slide's style face, and never mono for a sentence.
 - **Margins:** 72 px left/right (Instagram's 3:4 grid crop takes 34 px a side, plus breathing room). Top chrome bar at y 58;
   content box y 150–1180; spine y 1218; footer y 1256–1296. No text below 1180 or above 150 except the chrome.
-- **Alignment:** one flush-left, ragged-right column (asymmetric, never a centred stack), except the wild slide and the meme.
+- **Alignment:** set by the slide's `layout` (below): one alignment axis per slide (flush-left, flush-right or centred — centred only for `centered-poster` / `statement`), every text block snapping to it. *(Until 2026-11-30 every slide was one flush-left column: the editor rotated the layout — "Rotate the layout too, keep only the type fixed".)*
 - **Colour of type:** cream on dark grounds / molasses ink on light; ONE accent word per slide in the thread colour (amber = sugar);
   a second accent only where the story gives it a meaning (pink = lactic acid on the CRT slide).
 - **Layout grid (editor 2026-11-17: "placing, alignment, spacing very nooby" — FIRM):**
-  - ONE left edge: every line's *ink* starts on x 72 (big numerals are optically aligned: measure the glyph's left bearing and
+  - ONE edge per slide: every line's *ink* starts on the slide's alignment axis — x 72 for flush-left layouts — (big numerals are optically aligned: measure the glyph's left bearing and
     shift, never eyeball a different `left`). The right edge is x 1008; nothing (icons, end-point markers) pokes past it.
-  - Vertical rhythm on an 8 px scale: kicker top 150 · heading top 214 · heading lines step 102 · a hero sits tight under its
+  - Vertical rhythm on an 8 px scale (positions shown for `stack-top-left`; other layouts start their block where the layout puts it): kicker top 150 · heading top 214 · heading lines step 102 · a hero sits tight under its
     heading (hero line-height .82–.9, gap 8–16 px) · related items 12–24 px apart · groups 40–64 px apart · nothing below 1180.
   - Labels attach to what they label: dates and closes sit on the chart's axis row under its two ends; a legend row above the chart
     replaces floating chips; a tag never floats in empty space.
@@ -96,6 +96,16 @@ Every slide gets the top bar with the wordmark only and the footer (Swipe → on
 **End hold (editor 2026-11-18, audit "End hold"):** Instagram loops every video slide and the most information arrives at the end, so each
 video slide ends on its finished last frame held still (`hold`, default 3 s; the end card 4 s; ≥ 2.5 s) before the loop restarts. Build the
 shot so the last frame is the complete picture (every label, figure and line on screen), and so it reads alone.
+
+## Layout rotates, type stays (editor 2026-11-30: "Rotate the layout too, keep only the type fixed", E-078)
+- **Fixed:** the type system — faces (headline face rotation, Satoshi body), the type ladder, weights, tracking, colour tiers, the 8 px
+  rhythm, margins ≥ 72, labels attached to what they label, balanced breaks, the chrome (wordmark, footer, follow format).
+- **Rotates:** the composition. Every slide declares `"layout"` from `engine/carousel.py` LAYOUTS: stack-top-left · stack-bottom ·
+  centered-poster · statement · split-vertical · split-horizontal · numeral-bleed · full-bleed-caption · magazine-columns ·
+  cards-grid · frame-in-frame · diagonal · timeline-rail · quote-portrait · annotated-object · inset-zoom · corner-stack · map-callouts.
+- Gate **"Layout rotation"**: ≤ 2 slides per layout, neighbours never share one, the cover's layout ≠ the last post's cover layout.
+  Gap consistency (gate "Spacing") is now kept within each layout, not across different layouts. Gate "Composition echo"
+  (engine/sameness.py) measures whether the slides still look like a recent post's, with no words involved.
 
 ## Away from noir/earth, no repeated round design (editor 2026-11-30, FIRM, E-076)
 "we decided to get away with this noir earthy tags … also that round round design coming in slides we keep repeating, how do we stop it and bring fresh angles". Gates (posts from 2026-11-30; `GRANDFATHERED_1130` in engine/carousel.py):
@@ -171,7 +181,7 @@ Editor 2026-11-27: "always mention the date (28 November) · Open / Close … in
   around them (10th percentile ≥ 3:1). Over a picture, set the slide's `chromeColors` (colorist-approved) so the wordmark reads.
 
 ## Spacing (editor 2026-11-27) — the spacer agent
-Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.md`, measured by `engine/spacing.py` in each slide's own page): no overlaps; kicker/date → heading 28 px, heading → figure 32, figure → caption 12, caption → body 24, heading → body 32, body → section label 32, list items 16; the same pair keeps the same gap on every slide (±16 px). Gate "Spacing". **Sharing:** RM Inbox sends every still to Instagram as an exact 1080×1350 JPEG.
+Every slide's text blocks keep the house spacing scale (`.claude/agents/spacer.md`, measured by `engine/spacing.py` in each slide's own page): no overlaps; kicker/date → heading 28 px, heading → figure 32, figure → caption 12, caption → body 24, heading → body 32, body → section label 32, list items 16; the same pair keeps the same gap on every slide of the same layout (±16 px; layouts rotate — editor 2026-11-30). Gate "Spacing". **Sharing:** RM Inbox sends every still to Instagram as an exact 1080×1350 JPEG.
 
 ## One size: 1080×1350, portrait 4:5 (editor 2026-11-27)
 

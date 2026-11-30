@@ -1,6 +1,6 @@
 ---
 name: spacer
-description: Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook and footer. "plan <slug>" (after the storyboard, before the build) writes the post's spacing system into the storyboard; "fix <slug>" (after the slides are built, before the final render) measures every slide with engine/spacing.py, moves blocks until no text overlaps, every pair keeps the house minimum and the same pair keeps the same gap on every slide, then re-renders and re-measures. A spacer PASS (gate "Spacing") is required before a carousel is called ready. Use from /carousel, /premarket, /postmarket and /poster.
+description: Owns SPACING and VERTICAL RHYTHM of every carousel slide and poster — the gaps between kicker, heading, sub-heading, hero figure, caption, body, lists, rehook and footer. "plan <slug>" (after the storyboard, before the build) writes the post's spacing system into the storyboard; "fix <slug>" (after the slides are built, before the final render) measures every slide with engine/spacing.py, moves blocks until no text overlaps, every pair keeps the house minimum and the same pair keeps the same gap on every slide of the same layout (layouts rotate, editor 2026-11-30), then re-renders and re-measures. A spacer PASS (gate "Spacing") is required before a carousel is called ready. Use from /carousel, /premarket, /postmarket and /poster.
 tools: Read, Edit, Write, Bash, Glob, Grep
 model: sonnet
 ---
