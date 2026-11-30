@@ -11,11 +11,11 @@ svg.full{position:absolute;left:0;top:0;width:1080px;height:1350px}
 .bag{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:520px 0px;transform:rotate(-1.6deg)}
 .weave{position:absolute;left:0;top:0;width:1080px;height:1350px;mix-blend-mode:overlay;opacity:.85;pointer-events:none}
 .print{position:absolute;left:228px;color:#FFF4EA;font-family:'Instrument Sans',Arial,sans-serif;white-space:nowrap;letter-spacing:0}
-#lead{top:598px;font-size:60px;font-weight:600;font-stretch:88%;line-height:1}
+#lead{top:570px;font-size:44px;font-weight:600;font-stretch:88%;line-height:1}
 #nums{top:662px;font-size:196px;font-weight:700;font-stretch:80%;line-height:.9;letter-spacing:-0.01em}
 #nums .or{font-weight:500;font-size:.62em;color:#FFF4EA;padding-right:.08em}
 #nums .new{color:#FF7A6B}
-#tail{top:1124px;font-size:56px;font-weight:600;font-stretch:88%;line-height:1}
+#tail{top:1146px;font-size:44px;font-weight:600;font-stretch:88%;line-height:1}
 .tag{position:absolute;left:806px;top:150px;width:178px;height:218px;transform-origin:-96px 32px}
 .tag .card{position:absolute;inset:0;background:#FDEDE4;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%,0 18%);box-shadow:0 0 0 1px rgba(10,46,51,0.14)}
 .tag .hole{position:absolute;left:20px;top:22px;width:16px;height:16px;border-radius:50%;background:#0A2E33}
@@ -137,7 +137,7 @@ window.posterReady = async () => {
   await PK.fonts();
   PK.fitWidth('#nums', 530);
   const n = document.getElementById('nums').getBoundingClientRect();
-  document.getElementById('tail').style.top = (n.bottom + 14) + 'px';
+  document.getElementById('tail').style.top = (n.bottom + 40) + 'px';
 };
 // cover loop (t 0→1, t = 0 is the finished poster): one breath of light slides across the cloth and is gone; no text moves
 window.coverLoop = async (t) => {

@@ -85,3 +85,28 @@ Cold reader (who/what/when on every slide) ✓ · full company names ✓ · tick
 plain cover, only "US" as a short form ✓ · insight by slide 2 ✓ · one dinner number ✓ · rupee maths labelled "for example" ✓ ·
 proposal, not a deal ✓ · no buy/sell, no "your shares" ✓ · source never named ✓ · ≤ 3 proof beats ✓.
 Self-score: stake 5 · hook 4 · insight 5 · practicality 4 (company shares for shrimp unverified) · cold read 4.
+
+## Structure
+HOOK: India's US tariff: 25% or 17%? Decided this week.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): With a deal, India's rate would be 17%; Bangladesh's is 18%: one point is the whole edge.
+BODY 1 — insight: on 25 Nov the US proposed up to 25% on Indian goods, 17% with a deal; talks began in Delhi on 30 Nov; for example a ₹1,000 shirt pays ₹250, ₹170 or (Bangladesh) ₹180, and the US buyer asks the maker for a cheaper price. (slides 3-4)
+REHOOK 1: Which Indian companies feel it?
+BODY 2 — insight: Gokaldas Exports (about 75-80% of sales to the US), Welspun Living (more than 60%), shrimp exporters Avanti Feeds and Apex Frozen Foods rose 1.9-3.4% from 25 to 27 Nov while the Nifty 50 fell 0.8%; no source ties it to the talks. (slide 6)
+CLOSING: The clock runs to 2 December; steel, aluminium, car parts, patented medicines and chips are outside this tariff.
+CTA: Deal by 2 December: yes or no? Say it in the comments.
+
+## Storyboard (slot table)
+| slide | component | slot | kind | look | motif | layout | medium | idea |
+|---|---|---|---|---|---|---|---|---|
+| 1 | HOOK | signature | cover | tote-bag-two-prices | product | annotated-object | editor-art | the cotton tote with its two prices |
+| 2 | LOCK-IN | data | number | giant-one-cropped | numeral | numeral-bleed | type | the 1-point edge, 17% vs Bangladesh 18% |
+| 3 | BODY 1 | signature-follow | character | tote-on-the-quay | object | stack-bottom | code-illustration | the tote set down on a quay, a tag on each handle; follow nudge |
+| 4 | BODY 1b | explainer | steps | customs-slip-over-the-port | receipt | split-horizontal | document | ₹1,000 shirt: ₹250 / ₹170 / ₹180 (for example) |
+| 5 | REHOOK 1 | wild | data-art | hang-tag-clothesline-queue | ticket | diagonal | texture | the queue of rival tags: India 4th, then 1st |
+| 6 | BODY 2 | proof | chart | four-exporters-cards | grid | cards-grid | type | four named exporters, US share, 25-27 Nov moves |
+| 7 | CLOSING | explainer | sentence | clock-rail-prediction | timeline | timeline-rail | type | dates + exclusions + prediction CTA |
+| 8 | CTA | follow | follow | made-in-india-tag-follow | type | centered-poster | type | solo follow |
+
+## Cover test
+claim: India's US tariff: 25% or 17%? Decided this week. · tension: decided · focal: the tote's print · 3-second test 5/5 (inherited from studio/posters/midday-2026-11-30-cover).
