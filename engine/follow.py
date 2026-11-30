@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""engine/follow.py — the solo "Follow Rupee Mechanics" last slide: pick a line, keep lines rotating.
+"""engine/follow.py — the follow calls (slide 3's footer + the solo last slide): a fresh line per post, never a repeat.
 
-    python3 engine/follow.py suggest <slug> [--top 3]   → lines ranked for the story (deal, results, IPO, macro, price move …),
-                                                          resting lines listed apart
-    python3 engine/follow.py record <slug> <line id>    → studio/follow/used.json (a line rests `rest` posts, default 8)
+    python3 engine/follow.py suggest <slug> [--top 3]   → library lines as INSPIRATION for the story + the recent lines to avoid
+    python3 engine/follow.py check <slug>               → the novelty gate on this post's own follow lines (head, sub, slide 3)
+    python3 engine/follow.py record <slug> [line id]    → studio/follow/used.json (the ledger: id + the words actually used)
     python3 engine/follow.py list                       → id · theme · fits · head
 
 Editor 2026-11-25: "implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives
-on why to follow us, for latest capital market updates, latest foresights, for anything big happening". The rule:
-studio/follow/README.md; the audit gate "Follow slide" in engine/carousel.py.
+on why to follow us, for latest capital market updates, latest foresights, for anything big happening". Editor 2026-11-30:
+"Follow XX for such foresights in advance. This is being repeated, we need to change it to more dynamic." → from 2026-11-30
+every post writes its OWN follow lines from its own story (lines.json is inspiration, never copied) and the novelty gate
+fails a head/sub/slide-3 line that echoes any of the last WINDOW posts or a library line. Brand from 2026-11-30: The Rupee
+Magazine (engine/brand.json); posts made before keep "Rupee Mechanics" (brand.json `formerly.posts`), never re-rendered.
+Rules: studio/follow/README.md; gates "Follow slide" / "Follow on slide 3" in engine/carousel.py.
 """
 import argparse, json, re, sys
 from datetime import datetime, timezone
@@ -16,6 +20,63 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "studio/follow"
+CAROUSELS = ROOT / "studio/carousels"
+BRAND = json.loads((ROOT / "engine/brand.json").read_text())
+
+WINDOW, JACCARD, NGRAM = 15, 0.6, 4          # novelty: last 15 posts · token-set similarity ≥ 0.6 · a shared ≥ 4-word phrase
+OWN = "own"                                  # `follow: "own"` = the post wrote its own line (the default from 2026-11-30)
+STOP = set("a an the of to on in at by with from and or its it is up into onto over for that this which as we you your our be "
+           "are was so do does what how why when who before after every each one".split())
+BRAND_WORDS = {"follow", "the", "rupee", "magazine", "mechanics"}
+GENERIC = {"market", "markets", "stock", "stocks", "story", "stories", "news", "next", "time", "money", "move", "moves", "day",
+           "today", "big", "first", "new", "explained", "plain", "english", "india", "indian"}   # never the "tie to the story" on their own
+
+
+# ---------------------------------------------------------------- brand by post
+def legacy(slug):
+    """a post made under the old name (brand.json formerly.posts): it keeps "Rupee Mechanics" and the library-id follow rules"""
+    return str(slug) in set(BRAND.get("formerly", {}).get("posts", []))
+
+
+def brand_name(slug=None):
+    return BRAND["formerly"]["name"] if slug and legacy(slug) else BRAND["name"]
+
+
+def brand_wordmark(slug=None):
+    return BRAND["formerly"]["wordmark"] if slug and legacy(slug) else BRAND["wordmark"]
+
+
+def follow_phrase(slug=None):
+    return f"Follow {brand_name(slug)}"
+
+
+def phrase_rx(slug=None):
+    """OCR-tolerant regex for "Follow <brand>" ("The" may drop out of an OCR read)"""
+    ws = brand_name(slug).lower().split()
+    if ws[0] == "the":
+        return r"follow\W*(?:the\W*)?" + r"\W*".join(ws[1:])
+    return r"follow\W*" + r"\W*".join(ws)
+
+
+# ---------------------------------------------------------------- library (inspiration)
+def lib():
+    return json.loads((LIB / "lines.json").read_text())
+
+
+def used():
+    p = LIB / "used.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def resting(slug=None):
+    """library line ids used by the last `rest` posts (other than `slug`)"""
+    L, u = lib(), used()
+    recent = sorted(((v.get("at", ""), k, v.get("line")) for k, v in u.items() if k != slug and v.get("line") not in (None, OWN)),
+                    reverse=True)[: int(L.get("rest", 8))]
+    return {line for _, _, line in recent}
+
+
+FALLBACK = "stay-ahead"   # editor 2026-11-29: "in case not, then mention: for such stock market news follow Rupee Mechanics to stay ahead"
 
 # story tags from the post's own words (carousel.json, notes.md, news/inbox meta) → line `fits`
 TAGS = {
@@ -31,35 +92,21 @@ TAGS = {
 }
 
 
-def lib():
-    return json.loads((LIB / "lines.json").read_text())
-
-
-def used():
-    p = LIB / "used.json"
-    return json.loads(p.read_text()) if p.exists() else {}
-
-
-def resting(slug=None):
-    """line ids used by the last `rest` posts (other than `slug`)"""
-    L, u = lib(), used()
-    recent = sorted(((v.get("at", ""), k, v["line"]) for k, v in u.items() if k != slug), reverse=True)[: int(L.get("rest", 8))]
-    return {line for _, _, line in recent}
-
-
-FALLBACK = "stay-ahead"   # editor 2026-11-29: "in case not, then mention: for such stock market news follow Rupee Mechanics to stay ahead"
+def spec_of(slug):
+    cj = CAROUSELS / slug / "carousel.json"
+    try:
+        return json.loads(cj.read_text()) if cj.exists() else {}
+    except Exception:  # noqa: BLE001
+        return {}
 
 
 def story_text(slug):
     out, story = [], slug
-    cj = ROOT / "studio/carousels" / slug / "carousel.json"
-    if cj.exists():
-        try:
-            spec = json.loads(cj.read_text()); story = spec.get("story") or slug
-            out.append(" ".join(str(x) for s_ in spec.get("slides", [])[:-1] for x in (s_.get("copy") or [s_.get("title", "")])))
-        except Exception:  # noqa: BLE001
-            pass
-    for p in (ROOT / "studio/carousels" / slug / "script.md", ROOT / "studio/carousels" / slug / "notes.md", ROOT / "studio/reels" / slug / "script.md",
+    spec = spec_of(slug)
+    if spec:
+        story = spec.get("story") or slug
+        out.append(" ".join(str(x) for s_ in spec.get("slides", [])[:-1] for x in (s_.get("copy") or [s_.get("title", "")])))
+    for p in (CAROUSELS / slug / "script.md", CAROUSELS / slug / "notes.md", ROOT / "studio/reels" / slug / "script.md",
               ROOT / "news/inbox" / story / "meta.json", ROOT / "news/inbox" / story / "article.md"):
         if p.exists():
             out.append(p.read_text(errors="ignore")[:20000])
@@ -83,18 +130,127 @@ def fits_story(slug, line_id):
     return bool(l and tags & set(l["fits"])), tags
 
 
+# ---------------------------------------------------------------- the post's own lines + novelty (2026-11-30)
+def _toks(t):
+    return [w for w in re.findall(r"[a-z0-9']+", str(t).lower().replace("’", "'"))]
+
+
+def _core(t):
+    """words of a follow line without the brand call ("Follow The Rupee Magazine" never counts as a repeat)"""
+    return _toks(re.sub(r"(?:follow\W+)?(?:the\W+)?rupee\W+(?:magazine|mechanics)", " ", str(t).lower()))
+
+
+def _content(ws):
+    return {w for w in ws if w not in STOP and w not in BRAND_WORDS and len(w) > 2}
+
+
+def similar(a, b):
+    """near-identical: token-set similarity ≥ JACCARD, or a shared phrase of ≥ NGRAM words (with ≥ 2 content words in it)"""
+    wa, wb = _core(a), _core(b)
+    ca, cb = _content(wa), _content(wb)
+    if ca and cb and len(ca & cb) / len(ca | cb) >= JACCARD:
+        return f"{len(ca & cb) / len(ca | cb):.2f} word overlap"
+    grams = lambda ws: {tuple(ws[k:k + NGRAM]) for k in range(len(ws) - NGRAM + 1)}
+    for g in grams(wa) & grams(wb):
+        if len(_content(g)) >= 2:
+            return f"the phrase \"{' '.join(g)}\""
+    return None
+
+
+def post_id(slug):
+    b_ = re.sub(r"-v\d+$", "", str(slug))
+    return spec_of(slug).get("replaces") or b_
+
+
+def follow_texts(spec):
+    """the words a post used for its follow calls: head + sub (last slide) and slide 3's follow sentence"""
+    sl = spec.get("slides") or []
+    out = {}
+    if sl and sl[-1].get("type") == "end":
+        last = sl[-1]
+        copy = [str(x) for x in (last.get("copy") or [])]
+        out["head"] = str(last.get("line") or (copy[0] if copy else ""))
+        out["sub"] = str(last.get("cta") or (copy[1] if len(copy) > 1 else ""))
+    if len(sl) > 2:
+        s3 = next((str(x) for x in (sl[2].get("copy") or []) if re.match(r"\s*follow\b", str(x), re.I)), "")
+        if s3:
+            out["s3"] = s3
+    return {k: v for k, v in out.items() if v.strip()}
+
+
+def history(slug, n=WINDOW):
+    """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger"""
+    rows = {}
+    for cj in CAROUSELS.glob("*/carousel.json"):
+        k = cj.parent.name
+        if post_id(k) == post_id(slug):
+            continue
+        try:
+            sp = json.loads(cj.read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        t = follow_texts(sp)
+        if t:                                        # newest first: the post date, then the file's time
+            mt = datetime.fromtimestamp(cj.stat().st_mtime, timezone.utc)
+            rows[k] = ((str(sp.get("postDate") or mt.date()) + mt.strftime("T%H:%M:%S")), t)
+    for k, v in used().items():
+        if post_id(k) == post_id(slug):
+            continue
+        t = {x: v[x] for x in ("head", "sub", "s3") if v.get(x)}
+        if t:
+            rows[k] = (max(v.get("at", ""), rows.get(k, ("", {}))[0]), {**rows.get(k, ("", {}))[1], **t})
+    return [(k, at, t) for k, (at, t) in sorted(rows.items(), key=lambda kv: kv[1][0], reverse=True)[:n]]
+
+
+def novelty(slug, spec=None):
+    """the 2026-11-30 gate: this post's head, sub and slide-3 follow line are its own (not legacy posts)"""
+    spec = spec if spec is not None else spec_of(slug)
+    mine = follow_texts(spec)
+    probs = []
+    if not mine.get("head") or not mine.get("sub"):
+        probs.append("the follow slide needs its own `line` (head) and `cta` (sub)")
+    if (mine.get("head") or mine.get("sub")) and follow_phrase(slug).lower() not in (mine.get("head", "") + " " + mine.get("sub", "")).lower():
+        probs.append(f"no \"{follow_phrase(slug)}\" in the follow slide")
+    # each line must differ from the last WINDOW posts, from the library (inspiration, never copied) and from each other
+    others = [(f"{k} {w}", t) for k, _, ts in history(slug) for w, t in ts.items()]
+    others += [(f"library `{l['id']}` {w}", l[w]) for l in lib()["lines"] for w in ("head", "sub")]
+    for w, text in mine.items():
+        if w == "s3" and not _content(_core(text)):
+            continue                                  # a bare "Follow The Rupee Magazine" on slide 3 is the brand, not a line
+        for who, t in others:
+            why = similar(text, t)
+            if why:
+                probs.append(f"{w} \"{text[:60]}\" echoes {who} (\"{str(t)[:50]}\": {why}) — write a fresh line from this story")
+                break
+    if mine.get("s3") and _content(_core(mine["s3"])):
+        for w in ("head", "sub"):
+            if mine.get(w) and similar(mine["s3"], mine[w]):
+                probs.append(f"slide 3's follow line repeats the last slide's {w} — two different calls")
+    # tied to THIS post: the head + sub share a real word with the post's own slides
+    body = " ".join(str(x) for s_ in (spec.get("slides") or [])[:-1] for x in (s_.get("copy") or [s_.get("title", "")])
+                    if not re.match(r"\s*follow\b", str(x), re.I))
+    own = _content(_core(mine.get("head", "") + " " + mine.get("sub", ""))) - GENERIC
+    if own and not own & _content(_toks(body)):
+        probs.append(f"the follow head/sub share no word with this post's slides ({', '.join(sorted(own))[:80]}) — tie it to THIS subject")
+    return probs
+
+
+# ---------------------------------------------------------------- commands
 def suggest(slug, top=3):
     tags = story_tags(slug)
     rest = resting(slug)
     scored = []
     for l in lib()["lines"]:
         hit = len(tags & set(l["fits"]))
-        if hit and l["id"] != FALLBACK:
+        if hit and l["id"] != FALLBACK and not l.get("retired"):
             scored.append((hit, l))
     scored.sort(key=lambda x: -x[0])
-    print(f"Follow slide · {slug} · story tags: {', '.join(sorted(tags)) or '—'}")
+    print(f"Follow lines · {slug} · story tags: {', '.join(sorted(tags)) or '—'} · brand \"{brand_name(slug)}\"")
+    if not legacy(slug):
+        print("WRITE YOUR OWN head + sub from this story (what the reader gets next time on THIS theme). The library below is\n"
+              "inspiration only — copying a line, or echoing any of the last 15 posts, fails gate \"Follow slide\" (follow.py check).")
     fb = next(l for l in lib()["lines"] if l["id"] == FALLBACK)
-    scored.append((0, fb))                              # always offered last: the general line (never rests)
+    scored.append((0, fb))
     n = 0
     for sc, l in scored:
         if l["id"] in rest and l["id"] != FALLBACK:
@@ -105,31 +261,49 @@ def suggest(slug, top=3):
             break
     if rest:
         print("resting:", ", ".join(sorted(rest)))
+    if not legacy(slug):
+        print("recent lines — don't echo:")
+        for k, _, t in history(slug)[:8]:
+            print(f"  {k}: " + " | ".join(t.values())[:150])
 
 
-def record(slug, line):
+def check(slug):
+    if legacy(slug):
+        print(f"{slug}: made under the old name — library-id rules (gate \"Follow slide\"), no novelty gate"); return 0
+    p = novelty(slug)
+    print("\n".join(f"✗ {x}" for x in p) or f"✓ {slug}: follow lines are its own")
+    return 1 if p else 0
+
+
+def record(slug, line=None):
+    spec = spec_of(slug)
+    sl = spec.get("slides") or []
+    line = line or (sl[-1].get("follow") if sl else None) or OWN
     ids = {l["id"] for l in lib()["lines"]}
-    if line not in ids:
-        sys.exit(f"no line '{line}' in studio/follow/lines.json")
-    u = used(); u[slug] = {"line": line, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    (LIB / "used.json").write_text(json.dumps(u, indent=1) + "\n")
-    print(f"recorded {slug} → {line}")
+    if line not in ids and line != OWN:
+        sys.exit(f"no line '{line}' in studio/follow/lines.json (or '{OWN}')")
+    u = used(); u[slug] = {"line": line, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **follow_texts(spec)}
+    (LIB / "used.json").write_text(json.dumps(u, indent=1, ensure_ascii=False) + "\n")
+    print(f"recorded {slug} → {line}: " + " | ".join(follow_texts(spec).values()))
 
 
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("suggest"); s.add_argument("slug"); s.add_argument("--top", type=int, default=3)
-    r = sp.add_parser("record"); r.add_argument("slug"); r.add_argument("line")
+    c = sp.add_parser("check"); c.add_argument("slug")
+    r = sp.add_parser("record"); r.add_argument("slug"); r.add_argument("line", nargs="?")
     sp.add_parser("list")
     a = ap.parse_args()
     if a.cmd == "suggest":
         suggest(a.slug, a.top)
+    elif a.cmd == "check":
+        sys.exit(check(a.slug))
     elif a.cmd == "record":
         record(a.slug, a.line)
     else:
         for l in lib()["lines"]:
-            print(f"{l['id']:<22} {l['theme']:<13} {','.join(l['fits']):<28} {l['head']}")
+            print(f"{l['id']:<22} {l['theme']:<13} {','.join(l['fits']):<28} {l['head']}" + ("  (retired)" if l.get("retired") else ""))
 
 
 if __name__ == "__main__":

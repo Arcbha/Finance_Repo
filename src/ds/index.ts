@@ -1,4 +1,4 @@
-/* Rupee Mechanics component library for Remotion. Import everything from here:
+/* The Rupee Magazine component library for Remotion. Import everything from here:
      import { ReelCanvas, Beat, useVoice, HeroNumber, ... } from '../../src/ds';
    Read src/ds/CATALOG.md for what each piece is for — do not open the .tsx files
    unless you are changing a component. */

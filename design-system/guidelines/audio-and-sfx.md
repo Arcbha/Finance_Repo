@@ -1,4 +1,4 @@
-# Audio & SFX — Rupee Mechanics reels
+# Audio & SFX — The Rupee Magazine reels
 
 ## Workflow rule: never in the first draft
 

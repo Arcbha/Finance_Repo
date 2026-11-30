@@ -1,4 +1,4 @@
-# Rupee Mechanics — Studio PLAYBOOK
+# The Rupee Magazine — Studio PLAYBOOK
 
 > **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). Every rule, reference and library here is a direction to grow in, not a fence: learn the grammar, then go somewhere the references never went, in the right direction (the editor's taste, the story, these rules).
 
@@ -128,7 +128,7 @@ Spec: `golden/MOTION-SYSTEM.md`. The golden reel is the reference for **craft** 
 - T54 Metaphorical, larger-than-life B-roll per sentence (nebula, deep field, launches, industry, Earth at night) beside the literal proof; the broll-artist picks it (studio/BROLL.md). [+2: nvidia v7, v8]
 - T55 A colour journey that means something (cold → B&W past → colour floods back at the drop → premium vivid end), one accent thread, by the colorist; bright, never pale. [+2: nvidia v6 grade, v7 journey]
 - T56 No AI English: give a feeling a concrete subject ("your portfolio bled for weeks", never "you felt it"); the honest catch ("still 31% below its October peak") is the second insight, not a disclaimer. [+1: nvidia v8]
-- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a Rupee Mechanics follow screen with motion to the last frame and one on-topic CTA sentence. [+1: nvidia v8]
+- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a follow screen for The Rupee Magazine with motion to the last frame and one on-topic CTA sentence. [+1: nvidia v8]
 - T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX. [+2: nvidia v7, v8]
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters. Gate: carousel "Say what happened" (E-048). [+1: market-rally-nov25]
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context. It should be a mix"): literal, a metaphor charged with this story (the green bull flicking the red AI chip, market-rally-nov25) or a mix, varied post to post; the slides need not repeat the cover's elements; references and editor visuals lend the treatment only. COVER-PLAYBOOK §8; gates "Cover drives the story" / "Cover story". [+1: market-rally-nov25 (editor's example)]

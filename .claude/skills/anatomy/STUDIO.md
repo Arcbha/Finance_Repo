@@ -1,4 +1,4 @@
-# anatomy in the Rupee Mechanics studio
+# anatomy in The Rupee Magazine studio
 
 Vendored from skills.wheresryan.sh/anatomy (MIT, LICENSE kept) on 2026-11-15, from the editor's "20 GitHub repos" post.
 Left out: `.github/`, `tests/`, `evals/`, the built example `.html` pages (rebuild with `node examples/<name>/build.mjs`) and

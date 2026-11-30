@@ -1,4 +1,4 @@
-/* Rupee Mechanics tokens for Remotion.
+/* The Rupee Magazine tokens for Remotion.
    Imports the design-system token files unchanged, EXCEPT:
    - fonts.css  → fonts are loaded by src/ds/fonts.ts (delayRender-safe)
    - motion.css → CSS @keyframes are banned in Remotion (renders are frame-by-frame;

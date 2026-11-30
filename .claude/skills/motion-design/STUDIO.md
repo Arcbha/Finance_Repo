@@ -1,4 +1,4 @@
-# motion-design in the Rupee Mechanics studio
+# motion-design in The Rupee Magazine studio
 
 Vendored from github.com/LottieFiles/motion-design-skill (MIT, LICENSE kept) on 2026-11-15, from the editor's
 "20 GitHub repos" post.

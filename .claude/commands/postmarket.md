@@ -11,7 +11,7 @@ Editor: "a similar one for post market: what happened during the day — stocks,
 |---|---|---|---|
 | 1 | `signature` | cover: the day's verdict | what the market did and the one reason, as a claim + tension word |
 | 2 | `data` | the close (lock-in) | Nifty, Sensex, Bank Nifty with the % of their value, breadth (advances/declines), India VIX |
-| 3 | `signature-follow` | why it moved | the driver of the day (policy, global, flows, a heavyweight) + **Follow Rupee Mechanics** in the accent |
+| 3 | `signature-follow` | why it moved | the driver of the day (policy, global, flows, a heavyweight) + **Follow The Rupee Magazine** in the accent |
 | 4 | `data` | sectors | the 2 leading and 2 lagging sectors with their moves |
 | 5 | `wild` | the stock story of the day | the single biggest company move and why |
 | 6 | `explainer` | stocks in the news (4–6) | results, orders, deals, block deals, regulatory action — one plain sentence each, with the day's move |

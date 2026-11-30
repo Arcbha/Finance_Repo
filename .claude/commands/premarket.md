@@ -11,7 +11,7 @@ Editor: "a mix of macro-economic updates that are going to come today in India o
 |---|---|---|---|
 | 1 | `signature` | cover: the ONE theme of the morning | the biggest thing that sets today's tone, as a claim + tension word (COVER-PLAYBOOK) |
 | 2 | `data` | the set-up in numbers (lock-in) | GIFT Nifty vs last close, US close (Dow/Nasdaq), Brent, rupee, yesterday's FII/DII net — one frame |
-| 3 | `signature-follow` | global & US events today that reach India | US data due tonight (CPI/jobs/Fed speakers, IST times), big US earnings, the Fed/dollar/yields link + **Follow Rupee Mechanics** in the accent |
+| 3 | `signature-follow` | global & US events today that reach India | US data due tonight (CPI/jobs/Fed speakers, IST times), big US earnings, the Fed/dollar/yields link + **Follow The Rupee Magazine** in the accent |
 | 4 | `proof` | India macro today | data releases (CPI, IIP, GDP, trade), RBI/SEBI/government actions, IPOs opening or listing — each with its time (IST) |
 | 5 | `wild` | geopolitics working out | war/ceasefire, tariffs and trade deals, oil supply, China — and the one line on how it reaches Indian stocks |
 | 6 | `explainer` | stocks in focus (4–6) | results, orders, deals, block deals, regulatory news — one plain sentence each, company names, no tips |

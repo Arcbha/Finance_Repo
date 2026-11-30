@@ -1,4 +1,4 @@
-// Shared helpers for the Rupee Mechanics pipeline scripts. No dependencies beyond Node 22 + FFmpeg.
+// Shared helpers for The Rupee Magazine pipeline scripts. No dependencies beyond Node 22 + FFmpeg.
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';

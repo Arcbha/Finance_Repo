@@ -19,6 +19,10 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
     python3 engine/accounts.py is_auth <log> / bad <label>  → an expired or revoked token: recorded, and the run moves to the next account
+    python3 engine/accounts.py failed <label> <reason>  → any other failure (crash, timeout, overload/5xx, exit 0 without the post):
+                                                   recorded (last_fail_at, last_fail) and the run moves to the next account ONCE
+                                                   (editor 2026-11-30: "if a post creation gets failed, it should trigger other account")
+    AVOID=<label> … order …                       → that account goes last (build_now re-runs a failed request on another account)
     python3 engine/accounts.py wait_s             → seconds until the first account is free again (claude_run.sh waits ≤ 40 min)
     python3 engine/accounts.py retry_at           → the earliest time any account may be free again (ISO), or now
 """
@@ -104,7 +108,11 @@ def main():
         free = [l for l in labels if not bad(l) and (not until(acc.get(l, {})) or until(acc[l]) <= now())]
         free = by_usage(free, os.environ.get("PREFER", ""))
         lim = sorted((l for l in labels if l not in free and not bad(l)), key=lambda l: until(acc[l]))
-        print(" ".join(free + lim + [l for l in labels if bad(l)]))
+        out = free + lim + [l for l in labels if bad(l)]
+        avoid = os.environ.get("AVOID", "").strip()
+        if avoid in out and len(out) > 1:            # the account a failed request just used goes last
+            out = [l for l in out if l != avoid] + [avoid]
+        print(" ".join(out))
     elif a[:1] == ["limited"] and len(a) >= 2:
         text = Path(a[2]).read_text(errors="ignore")[-4000:] if len(a) > 2 and Path(a[2]).exists() else ""
         r = reset_from(text)
@@ -115,6 +123,9 @@ def main():
         print(retry.isoformat(timespec="seconds"))
     elif a[:1] == ["ok"] and len(a) == 2:
         acc[a[1]] = {"last_ok": now().isoformat(timespec="seconds")}
+        save(d)
+    elif a[:1] == ["failed"] and len(a) >= 2:        # a failed attempt that was not a limit or a bad token: keep any limit record
+        acc.setdefault(a[1], {}).update(last_fail_at=now().isoformat(timespec="seconds"), last_fail=" ".join(a[2:])[:200] or "failed")
         save(d)
     elif a[:1] == ["wait_s"]:            # seconds until the first limited account is free again (0 = one is free now)
         ts = [until(v) for v in acc.values() if until(v)]

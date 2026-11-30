@@ -207,7 +207,7 @@ def main():
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1:LRA=9", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "256k", str(out / "track.mp3")], check=True)
     wav.unlink()
-    meta = {"id": a.id, "title": a.title or f"Synthwave cue {a.id}", "creator": "Rupee Mechanics (composed in code, engine/synthwave.py)", "genre": ["synthwave", "retrowave"],
+    meta = {"id": a.id, "title": a.title or f"Synthwave cue {a.id}", "creator": "The Rupee Magazine (composed in code, engine/synthwave.py)", "genre": ["synthwave", "retrowave"],
             "license": "cc0", "license_version": "1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "source": "engine/synthwave.py",
             "params": {"bpm": a.bpm, "key": a.key + " minor", "bars": a.bars, "seed": a.seed, "progression": "i–VI–III–VII"},
             "credit": "", "duration": round(total, 2), "sections": {k: [round(v[0], 2), round(v[1], 2)] for k, v in sections.items()}, "boostable": True}

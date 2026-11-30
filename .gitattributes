@@ -4,3 +4,5 @@ references/inbox/*/*.mp4 filter=lfs diff=lfs merge=lfs -text
 references/cards/*/clip.mp4 filter=lfs diff=lfs merge=lfs -text
 studio/reels/*/renders/*.mp4 filter=lfs diff=lfs merge=lfs -text
 studio/exemplars/*/reel.mp4 filter=lfs diff=lfs merge=lfs -text
+# the Claude session-cost ledger is append-only: concurrent runs keep both lines (engine/claude_cost.py)
+studio/usage-runs.jsonl merge=union

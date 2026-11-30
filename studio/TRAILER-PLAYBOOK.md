@@ -22,7 +22,7 @@ is a rule below.
   - **Rehook:** before the drop ("Then, on Monday morning, the board voted him back.").
   - **Body 2:** the turn, plus the honest catch ("But zoom out, and you'll notice it's still 31% below its October peak.").
   - **Closing:** the title line ("He's back.").
-  - **CTA:** "Follow Rupee Mechanics, and catch the next big market story before the crowd does."
+  - **CTA:** "Follow The Rupee Magazine, and catch the next big market story before the crowd does."
 - **No AI English.** "If you held Nvidia, you felt it" was rejected. Give the feeling a concrete subject and verb: "your portfolio bled for
   weeks", "your portfolio felt that comeback, but it still has ground to make up".
 - **The honest catch is part of the hype**, not a disclaimer: a +31% day that is still 31% under the peak is the second insight.
@@ -117,7 +117,7 @@ Real-ESRGAN ×4 for small sources, frames to `build/frames-section/<name>` (`pre
   mint glow; the subject's cutout and the title emerge from it, the type behind the person; the last frames scale and blur into the
   glow, which becomes the follow screen's core.
 - **Follow screen ("very sexy coloured", colorist):**
-  - The Rupee Mechanics wordmark, letter by letter, with a light sweep.
+  - The Rupee Magazine wordmark, letter by letter, with a light sweep.
   - The tagline from `engine/brand.json`.
   - A Follow pill tapped by a fingertip (press, ripple) → "Following ✓".
   - Glass next-story cards gliding.

@@ -72,7 +72,7 @@ named companies, the closest practical capital-market or sector impact (sector i
 |---|---|---|
 | 1 | `signature` | cover: the claim about this ONE subject (COVER-PLAYBOOK) |
 | 2 | `data` / `proof` | lock-in: the one number that makes it matter today |
-| 3 | `signature-follow` | what happened / the context, + Follow Rupee Mechanics (engine/CAROUSEL.md § Slide 3) |
+| 3 | `signature-follow` | what happened / the context, + Follow The Rupee Magazine (engine/CAROUSEL.md § Slide 3) |
 | 4 | `explainer` | the mechanism: how it works (the business, the rate, the supply chain) |
 | 5 | `wild` | the non-obvious insight (rehook) — what most coverage missed |
 | 6 | `data` / `proof` | the evidence: history, peers, the trend |

@@ -1124,18 +1124,19 @@ def follow3_problems(slug, slides):
         probs.append(f"slide 3 is `{s3.get('slot')}`, not `signature-follow` (the second signature art + the follow call)")
     line = s3.get("follow")
     lines = {l["id"]: l for l in F.lib()["lines"]}
-    if line not in lines:
-        probs.append("slide 3 has no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
-    elif line in F.resting(slug) and line != F.FALLBACK:
-        probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
-    if line in lines:
-        ok, tags = F.fits_story(slug, line)
-        if not ok:
-            probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
-                         f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
+    if F.legacy(slug):                       # made before 2026-11-30: a library line id, rotating (the post's own lines from then on)
+        if line not in lines:
+            probs.append("slide 3 has no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
+        elif line in F.resting(slug) and line != F.FALLBACK:
+            probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+        if line in lines:
+            ok, tags = F.fits_story(slug, line)
+            if not ok:
+                probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
+                             f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
     burnt = " ".join(str(x) for x in (s3.get("copy") or [s3.get("title", ""), s3.get("line", ""), s3.get("cta", "")]))
-    if "Follow Rupee Mechanics" not in burnt:
-        probs.append("no \"Follow Rupee Mechanics\" on slide 3")
+    if F.follow_phrase(slug) not in burnt:
+        probs.append(f"no \"{F.follow_phrase(slug)}\" on slide 3")
     if slug in ARROW_ERA or slug in FOLLOW3_GRANDFATHERED:
         if s3.get("followArrow") not in FOLLOW_ARROWS:
             probs.append(f"slide 3 has no `followArrow` ({' | '.join(FOLLOW_ARROWS)}): the arrow points to where Instagram shows Follow")
@@ -1171,8 +1172,8 @@ def follow3_problems(slug, slides):
             probs += follow_novelty(slug, s3, need_pointer=slug in ARROW_ERA)
         last = slides[-1]
         copyN = [str(x).strip() for x in (last.get("copy") or [])]
-        if "Follow Rupee" in copyN and "Mechanics" in copyN:
-            probs.append("the solo follow slide stacks \"Follow Rupee / Mechanics\" as a big two-line block (studio/BAD-VISUAL-VOCABULARY.md V-01)")
+        if ("Follow Rupee" in copyN and "Mechanics" in copyN) or ("Follow The Rupee" in copyN and "Magazine" in copyN):
+            probs.append("the solo follow slide stacks the brand (\"Follow Rupee / Mechanics\") as a big two-line block (studio/BAD-VISUAL-VOCABULARY.md V-01)")
     return probs
 
 
@@ -1231,14 +1232,14 @@ def chrome_pixel_contrast(d, slides, meas, pad=14):
 def follow_novelty(slug, s3, rest=8, need_pointer=True):
     """slide 3's follow call is invented per post (editor 2026-11-27: "this dotted star going upwards was also repeated design
     from previous post. Why our creativity is limited"): `followPointer` (what points to Instagram's Follow — object + path) and
-    `followCarrier` (what the "Follow Rupee Mechanics" line sits on or in — never a plain sentence footer), and neither the
+    `followCarrier` (what the "Follow The Rupee Magazine" line sits on or in — never a plain sentence footer), and neither the
     style, the pointer nor the carrier may echo any of the last `rest` posts (studio/follow/pointers.json)."""
     probs = []
     ptr, car, sty = str(s3.get("followPointer", "")).strip(), str(s3.get("followCarrier", "")).strip(), str(s3.get("followStyle", "")).strip()
     if need_pointer and len(_kw(ptr)) < 3:
         probs.append("slide 3 has no `followPointer` (what in this post's world points to Instagram's Follow, and how — e.g. \"the crane's hook cable pulled up to the header\")")
     if car.lower() in PLAIN_CARRIERS:
-        probs.append("slide 3 has no `followCarrier` (the object the \"Follow Rupee Mechanics\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)")
+        probs.append("slide 3 has no `followCarrier` (the object the \"Follow The Rupee Magazine\" line sits on or in — a tag, a stamp, a ticket; a plain sentence footer is V-01)")
     reg = json.loads(POINTERS.read_text()) if POINTERS.exists() else {"posts": {}}
     posts = reg.setdefault("posts", {})
     recent = sorted(((v.get("at", ""), k, v) for k, v in posts.items() if not same_post(k, slug)), reverse=True)[:rest]
@@ -1321,7 +1322,7 @@ def _ocr_png(d, i):
 
 
 def follow_accent(d, i=2):
-    """slide 3's "Follow Rupee Mechanics" sits in the slide's text in a CONTRASTING ACCENT (editor 2026-11-27: "Follow Rupee
+    """slide 3's "Follow <brand>" sits in the slide's text in a CONTRASTING ACCENT (editor 2026-11-27: "Follow Rupee
     Mechanics should come on 3rd as part of other text in a contrasting accent"): its ink must differ clearly from the body
     ink and read ≥ 3:1 on its ground. Measured on the render (OCR word boxes → the ink inside each box)."""
     try:
@@ -1345,12 +1346,17 @@ def follow_accent(d, i=2):
         bg = med(border)
         far = [q for q in px if sum((m - n) ** 2 for m, n in zip(q, bg)) > 90 ** 2]
         return (med(far), bg) if far else (None, bg)
+    import follow as F
+    phrase = F.follow_phrase(d.name); nw = len(phrase.split())
     fol = []
     for k in range(len(words)):
-        if re.match(r"follow\W+rupee\W+mechanics", " ".join(w[0] for w in words[k:k + 3]).lower()):
-            fol = words[k:k + 3]; break
+        for n in (nw, nw - 1):                       # OCR may drop "The"
+            if re.fullmatch(F.phrase_rx(d.name) + r"\W*", " ".join(w[0] for w in words[k:k + n]).lower()):
+                fol = words[k:k + n]; break
+        if fol:
+            break
     if not fol:
-        return [f"slide {i + 1}: \"Follow Rupee Mechanics\" not found on the render"]
+        return [f"slide {i + 1}: \"{phrase}\" not found on the render"]
     others = [w for w in words if w not in fol and len(w[0]) > 3]
     fi = [ink(b) for _, b in fol]; oi = [ink(b)[0] for _, b in others]
     f_ink, f_bg = med([x[0] for x in fi if x[0]]), med([x[1] for x in fi])
@@ -1377,7 +1383,7 @@ def follow_accent(d, i=2):
     if min(tops) < 0.72 * im.size[1]:
         probs.append(f"slide {i + 1}: the follow line sits at y {min(tops)} — put it in the footer (bottom quarter of the slide)")
     if dist < 25:
-        probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" is in the body colour (ink {f_ink} vs body {o_ink}, ΔE {dist:.0f} < 25) — set it in the post's contrasting accent")
+        probs.append(f"slide {i + 1}: \"{phrase}\" is in the body colour (ink {f_ink} vs body {o_ink}, ΔE {dist:.0f} < 25) — set it in the post's contrasting accent")
     if cr < 3:
         probs.append(f"slide {i + 1}: the follow line reads only {cr:.1f}:1 on its ground (≥ 3:1)")
     return probs
@@ -1434,7 +1440,9 @@ def date_label_problems(d, slug, slides):
 
 
 def follow_visible(d, slides, idxs):
-    """read "Follow Rupee Mechanics" off the rendered slides (OCR) — the spec saying so is not enough (editor 2026-11-27)"""
+    """read "Follow <brand>" off the rendered slides (OCR) — the spec saying so is not enough (editor 2026-11-27); the brand is
+    The Rupee Magazine from 2026-11-30, "Rupee Mechanics" on the posts made before (engine/brand.json formerly.posts)"""
+    import follow as F
     try:
         import pytesseract
         pytesseract.get_tesseract_version()
@@ -1455,8 +1463,8 @@ def follow_visible(d, slides, idxs):
         lo = im.crop((0, im.height * 2 // 3, im.width, im.height)); lo = lo.resize((lo.width * 2, lo.height * 2))
         bands = (im, im.crop((0, im.height // 2, im.width, im.height)), lo)   # whole page + the bottom half the follow footer lives in (E-066: busy art made the whole-page read "Rupes")
         txt = " ".join(" ".join(pytesseract.image_to_string(x) for b in bands for x in (b, b.point(lambda v: 255 - v))).split())
-        if not re.search(r"follow\W*rupee\W*mechanics", txt, re.I):
-            probs.append(f"slide {i + 1}: \"Follow Rupee Mechanics\" not visible on the render")
+        if not re.search(F.phrase_rx(d.name), txt, re.I):
+            probs.append(f"slide {i + 1}: \"{F.follow_phrase(d.name)}\" not visible on the render")
     return probs
 
 
@@ -1467,18 +1475,21 @@ def follow_problems(slug, slides):
         return [f"the last slide is a `{last['type']}`, not the solo follow slide (`end` + `follow`)"]
     line = last.get("follow")
     lines = {l["id"]: l for l in F.lib()["lines"]}
-    if line not in lines:
-        probs.append("no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
-    elif line in F.resting(slug) and line != F.FALLBACK:
-        probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
-    if line in lines:
-        ok, tags = F.fits_story(slug, line)
-        if not ok:
-            probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
-                         f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
+    if F.legacy(slug):                       # made before 2026-11-30: a library line id, rotating
+        if line not in lines:
+            probs.append("no `follow` line id from studio/follow/lines.json (python3 engine/follow.py suggest " + slug + ")")
+        elif line in F.resting(slug) and line != F.FALLBACK:
+            probs.append(f"line `{line}` is resting (used in the last {F.lib().get('rest', 8)} posts)")
+        if line in lines:
+            ok, tags = F.fits_story(slug, line)
+            if not ok:
+                probs.append(f"line `{line}` (fits {', '.join(lines[line]['fits'])}) has nothing to do with this story (tags: {', '.join(sorted(tags)) or '—'}) — "
+                             f"use a line that fits the story, or the general `{F.FALLBACK}` (editor 2026-11-29, E-073)")
+    else:                                    # from 2026-11-30 (editor: "Follow XX for such foresights in advance. This is being
+        probs += F.novelty(slug, {"slides": slides})   # repeated, we need to change it to more dynamic"): its own lines, never an echo
     burnt = " ".join(str(x) for x in (last.get("copy") or [last.get("line", ""), last.get("cta", "")]))
-    if "Rupee Mechanics" not in burnt:
-        probs.append("no \"Follow Rupee Mechanics\" on the slide")
+    if F.brand_name(slug) not in burnt:
+        probs.append(f"no \"{F.follow_phrase(slug)}\" on the slide")
     if re.search(r"[₹%]|\d{2,}", burnt.replace("20%", "")):
         probs.append("figures on the follow slide (it is solo: the numbers stay in the story slides)")
     if words(burnt) > 24:
@@ -1940,7 +1951,7 @@ def audit(slug, d, spec, slides, theme, meas):
             ls = [t for t in (str(x).replace("*", "") for x in (slides[i - 1].get("copy") or []))]
             h = heading_of(spec, i)
             skip = {h, str(slides[i - 1].get("cta", "")).replace("*", "")} | {str(x).replace("*", "") for x in (slides[i - 1].get("labels") or [])}
-            fi = next((k for k, t in enumerate(ls) if "Follow Rupee Mechanics" in t), None)       # slide 3's follow footer is a nudge, not body
+            fi = next((k for k, t in enumerate(ls) if re.search(r"Follow (?:The Rupee Magazine|Rupee Mechanics)", t)), None)       # slide 3's follow footer is a nudge, not body
             if fi is not None:
                 skip |= set(ls[fi:fi + 2])
             n_ = sum(len(t.split()) for t in ls if t not in skip)     # art labels (`labels`) and the CTA button are not body copy
@@ -2187,7 +2198,7 @@ def audit(slug, d, spec, slides, theme, meas):
     if follow_rule or follow3:
         fv = follow_visible(d, slides, ([2] if follow3 else []) + [len(slides) - 1])
         check("Follow visible", not fv, "; ".join(fv) or ("read on slides 3 and " if follow3 else "read on slide ") + str(len(slides)),
-              "\"Follow Rupee Mechanics\" readable on the rendered follow slides (OCR), not only in carousel.json")
+              "\"Follow The Rupee Magazine\" (\"Rupee Mechanics\" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json")
     dl = date_label_problems(d, slug, slides)
     if re.match(r"(premarket|postmarket)-", slug):
         check("Date label", not dl, "; ".join(dl) or "the cover shows the date · " + ("Open" if slug.startswith("pre") else "Close"),
@@ -2203,15 +2214,15 @@ def audit(slug, d, spec, slides, theme, meas):
     if follow3:
         fa = follow_accent(d)
         check("Follow accent", not fa, "; ".join(fa) or "slide 3's follow line in a contrasting accent, inside the slide's text",
-              "\"Follow Rupee Mechanics\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)")
+              "\"Follow The Rupee Magazine\" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27)")
     if follow3:
         fp = follow3_problems(slug, slides)
         check("Follow on slide 3", not fp, "; ".join(fp) or f"slide 3 · line `{slides[2].get('follow')}` · arrow {slides[2].get('followArrow')} · text on {slides[2].get('textOn')}",
-              "slide 3 = `signature-follow`: its story text over a second signature art, \"Follow Rupee Mechanics\", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)")
+              "slide 3 = `signature-follow`: its story text over a second signature art, \"Follow The Rupee Magazine\" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md)")
     if follow_rule:
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
-              "the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id that fits THIS story (else the general `stay-ahead`), not resting, \"Follow Rupee Mechanics\", no figures, ≤ 24 words (studio/follow/README.md)")
+              "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)")
     check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
@@ -2390,6 +2401,8 @@ def main():
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)
         POST_FONTS.update(spec.get("fonts") or {})
         POST_CHROME.update(spec.get("chrome") or {})
+        import follow as F_
+        BRAND["wordmark"] = F_.brand_wordmark(a.slug)   # The Rupee Magazine from 2026-11-30; posts made before keep their old wordmark
         for cj in [d / "color.json"] + [ROOT / "studio/posters" / sl["poster"] / "color.json" for sl in slides if sl.get("poster")]:
             if cj.exists():
                 POST_APPROVED.update(h.upper() for h in json.loads(cj.read_text()).get("approved", []))
