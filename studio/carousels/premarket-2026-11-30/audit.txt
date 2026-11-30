@@ -1,11 +1,11 @@
 PASS
-carousel premarket-2026-11-30 · 8 slides · theme noir · 2026-11-30 01:58 UTC
+carousel premarket-2026-11-30 · 8 slides · theme noir · 2026-11-30 02:03 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the premarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 9 words · want ≤ 9
-✓ Words per slide · words/limit per slide 1:12/38 2:48/50 3:37/50 4:44/50 5:36/50 6:44/50 7:50/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:12/38 2:48/50 3:37/50 4:44/50 5:36/50 6:44/50 7:49/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides

@@ -78,16 +78,13 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#120C0A}
   <path d="M170 1050 Q 220 1000 270 1070 M270 1070 Q 370 990 470 1070 M470 1070 Q 520 1030 570 1070 M570 1070 Q 740 960 880 1068" fill="none" stroke="#F4ECDF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" opacity="0.9"/>
 </svg>
 <div class="fl a" id="f1" data-t="object" data-cite="JOLTS (Oct) and ISM manufacturing Tue 1 Dec, 10:00 ET = 20:30 IST: Mint US week-ahead + desk-editor time check; second source for the dates to confirm on the run"><b>Tue · 8:30 pm</b><span>JOLTS, ISM factories</span></div>
-<div class="fl a" id="f2" data-t="object" data-cite="ISM services Thu 3 Dec: Mint US week-ahead; second source to confirm on the run"><b>Thu</b><span>ISM services</span></div>
 <div class="fl b" id="f3" data-t="object" data-cite="US November jobs report Fri 4 Dec, 08:30 ET = 19:00 IST: Mint US week-ahead + desk-editor time check"><b>Fri · 7 pm</b><span>US jobs report</span></div>
 <div class="fl c" id="f4" data-t="object" data-cite="FOMC meeting 8-9 Dec 2026: Fed calendar (desk-editor verified) + Mint US week-ahead"><b>8-9 Dec</b><span>Fed meets</span></div>
-<div class="fl c" id="f5" data-t="object" data-cite="Salesforce and Marvell earnings this week: Mint US week-ahead; exact dates to confirm on the run">Salesforce, Marvell results</div>
 </div>
 <script>
 window.posterReady = async () => {
   await PK.fonts();
   const put = (id, x, y, right) => { const e = document.getElementById(id); e.style.left = (right ? x - e.offsetWidth : x) + 'px'; e.style.top = y + 'px'; };
-  put('f1', 274, 840); put('f2', 466, 920, true); put('f3', 574, 840); put('f4', 916, 920, true); put('f5', 1008, 770, true);
-};
+  put('f1', 274, 840); put('f3', 574, 840); put('f4', 916, 920, true);};
 </script>
 </body></html>
