@@ -129,7 +129,21 @@ bookmarks that have pictures.
   notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the
   session's start, so it can reset sooner) and the same task continues on the next account. Every account limited → the request
   is `limited` with `retry_at`; build-now's half-hourly schedule (:11/:41) continues it by itself. Limited accounts are still
-  tried last, never skipped.
+  tried last, never skipped. **A failed run fails over too** (editor 2026-11-30): a crash, non-zero exit, overload/5xx, an
+  attempt that ran out of the step's time (`CLAUDE_RUN_BUDGET_S`) or an exit 0 without the post (`CLAUDE_RUN_CHECK` →
+  `build_now.py check <id>`) is recorded (`accounts.json` `last_fail`, `last_fail_at`) and runs once more on the next account
+  with the continue note; if the run had no time or account left, `finish` sets the request `status: retry` with `avoid`
+  (that account goes last) and build-now runs it again. One failure retry per request; paid steps are never redone (the
+  note says `jobs.py block`).
+- **Session cost** (editor 2026-11-30): `claude_run.sh` reads the account's 5-hour % used before and after each attempt
+  (`engine/claude_cost.py`) → `/tmp/claude_cost.json`; `build_now.py finish` stores it as `cost` = `{session_pct, weekly_pct,
+  account, accounts, by_account:{<label>:{session_pct, weekly_pct, minutes}}, tokens:{input, output, cache_read, cache_write,
+  total}?, minutes, failovers?, window_reset?, kind, total_pct?, runs?}` on the request, the job (`studio/jobs/<slug>.json`) and
+  the post's entry in `studio/previews/index.json` (RM Inbox → Studio shows "54% of a session · Google"), and appends
+  `studio/usage-runs.jsonl` (`{at, kind, slug, account, accounts, session_pct, weekly_pct, tokens, minutes, status}`, one line
+  per run, union-merged; market-now as kind `top5`). % = used_after − used_before per attempt, summed over attempts and
+  accounts; a window that reset mid-attempt counts used_after + (100 − used_before) (an upper bound). Other runs on the same
+  account at the same time inflate it.
 - **Usage left** (editor 2026-11-27): `.github/workflows/usage.yml` (every 3 h, RM Inbox → Pre & Post → Claude usage left →
   Refresh → `repository_dispatch` `usage-refresh`, only Contents write needed; a change to the check on main; and the last step of every build-now / market-now run) runs `engine/claude_usage.py` → `studio/usage.json`
   `{updated, accounts:[{label, ok, session:{left, resets_at}, weekly:{left, resets_at}, error?, limited_until?}]}` (% left, ISO

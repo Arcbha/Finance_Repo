@@ -29,7 +29,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news/inbox"
-UA = "Mozilla/5.0 (compatible; RupeeMechanicsStudio/1.0; story reader)"
+UA = "Mozilla/5.0 (compatible; RupeeMagazineStudio/1.0; story reader)"
 MARK = "<!-- fetched-from-link -->"
 MIN_WORDS = 120                       # less than this → the page didn't give us the story
 PUBLISHERS = {                        # domain → how the editor would name it (source_guard needs the name)

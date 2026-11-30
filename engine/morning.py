@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "studio/schedule/morning.json"
 OUT = ROOT / "news/morning"
 IST = ZoneInfo("Asia/Kolkata")
-UA = "Mozilla/5.0 (compatible; RupeeMechanicsStudio/1.0; feed reader)"
+UA = "Mozilla/5.0 (compatible; RupeeMagazineStudio/1.0; feed reader)"
 STOP = set("a an the to of in on for and or is are as at by with after from its it this that be was were will has have "
            "today now how why what who should you your can may amid over up down vs new day check here live updates "
            "stock stocks share shares market markets india indian".split())

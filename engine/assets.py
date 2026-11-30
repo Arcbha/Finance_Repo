@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "studio/asset-ledger.json"
 FONT = ROOT / "engine/runtime/fonts/Inter-Variable.woff2"
-UA = "RupeeMechanicsStudio/1.0 (+https://github.com/Arcbha/rm-inbox)"
+UA = "RupeeMagazineStudio/1.0 (+https://github.com/Arcbha/rm-inbox)"
 LOGO_MIN, PHOTO_MIN = 800, 1200
 PHASH_SAME = 8          # Hamming distance at or below which two photos count as the same picture
 

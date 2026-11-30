@@ -71,7 +71,8 @@ def used():
 def resting(slug=None):
     """library line ids used by the last `rest` posts (other than `slug`)"""
     L, u = lib(), used()
-    recent = sorted(((v.get("at", ""), k, v.get("line")) for k, v in u.items() if k != slug and v.get("line") not in (None, OWN)),
+    recent = sorted(((v.get("at", ""), k, v.get("line")) for k, v in u.items()
+                     if k != slug and v.get("line") not in (None, OWN) and not v.get("backfill")),
                     reverse=True)[: int(L.get("rest", 8))]
     return {line for _, _, line in recent}
 

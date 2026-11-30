@@ -165,7 +165,7 @@ def summary(d=None):
     if not d or not d.get("attempts"):
         return None
     keys = ("session_pct", "weekly_pct", "account", "accounts", "by_account", "tokens", "minutes", "failovers", "window_reset", "finished")
-    return {k: d.get(k) for k in keys if d.get(k) not in (None, [], {}, False)}
+    return {k: d[k] for k in keys if d.get(k) is not None and d[k] is not False and d[k] != [] and d[k] != {}}
 
 
 def record(kind, slug, extra=None):
