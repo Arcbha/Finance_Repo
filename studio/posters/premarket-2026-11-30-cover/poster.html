@@ -9,7 +9,7 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#120C0A}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
 .layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
-#k{position:absolute;left:72px;top:140px;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:34px;line-height:1;letter-spacing:1.5px;color:#FF9A1F;white-space:nowrap}
+#k{position:absolute;left:72px;top:140px;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:0;color:#FF9A1F;white-space:nowrap}
 #h1{position:absolute;left:72px;top:200px;font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:800;color:#F4ECDF;white-space:nowrap;line-height:1.0;text-transform:none}
 #h1 span{display:block}
 .flag{position:absolute;white-space:nowrap;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:25px;line-height:1.15;padding:9px 14px 9px 14px;letter-spacing:.2px}
@@ -109,7 +109,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#120C0A}
 <script>
 window.posterReady = async () => {
   await PK.fonts();
-  const px = PK.fitWidth('#l2', 936);
+  const px = PK.fitWidth('#l2', 900);
   const h1 = document.getElementById('h1'); h1.style.fontSize = px + 'px';
   window.__title = {px};
   // flags hang off their poles

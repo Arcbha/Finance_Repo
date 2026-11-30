@@ -36,10 +36,6 @@
   ],
   "practical": {
     "companies": [
-      "Tata Sons",
-      "Tata Consultancy Services",
-      "Tata Steel",
-      "Tata Motors",
       "IIFL Finance",
       "Bajaj Finance"
     ]
@@ -57,7 +53,7 @@
       "sub": "",
       "palette": {
         "ground": "#120C0A",
-        "accent": "#FF9A1F"
+        "accent": "#F4ECDF"
       },
       "coverTest": {
         "claim": "Indian shares may open higher before RBI's rate decision",
@@ -99,21 +95,22 @@
       "src": "studio/carousels/premarket-2026-11-30/build/slide-2.png",
       "frame": 0,
       "y": 0.5,
-      "chromeInk": "light",
+      "chromeInk": "dark",
       "copy": [
         "Nifty 50, Friday's close",
         "Friday's slip, Monday's gap?",
         "25,607",
-        "The Nifty 50 closed here on Friday, down 1.07%.",
-        "The Sensex fell 1.17% to 83,339.",
+        "The Nifty 50 closed here on Friday, down 1.07% from Thursday.",
+        "The Sensex fell 1.17% from Thursday, to 83,339.",
         "GIFT Nifty indicates a gap-up at the open.",
         "A higher open still has to face a rate decision."
       ],
       "cite": "notes.md F1 (Nifty 25,607.20, -1.07%), F2 (Sensex 83,339.26, -1.17%), F3 (GIFT Nifty indicates a gap-up, no figure)",
       "palette": {
-        "ground": "#120C0A",
-        "accent": "#FF9A1F"
-      }
+        "ground": "#EEE5D8",
+        "accent": "#8E4400"
+      },
+      "art": "the cover's two ledges again: Friday's low ledge and Monday's higher dashed ledge with the sun in the gap, behind the numbers"
     },
     {
       "type": "clip",
@@ -135,19 +132,21 @@
       ],
       "cite": "notes.md F4 (US week: JOLTS and ISM Tue 1 Dec, jobs report Fri 4 Dec), F14 (IST times)",
       "palette": {
-        "ground": "#123A40",
-        "accent": "#FF9A1F"
+        "ground": "#1E1511",
+        "accent": "#7FB6C2"
       },
       "art": "the cover's trader, now standing still at the ledge at night with a hand to his brow, watching stepping stones across a night sea: Tue JOLTS/ISM 8:30 pm, Thu ISM services, Fri US jobs 7 pm, the Fed 8-9 Dec; behind the text",
       "textOn": "open-space",
       "follow": "global-here",
-      "followStyle": "footer",
+      "followStyle": "flag-on-pole",
       "coverEcho": {
         "element": "the trader in the cover's coat with the saffron scarf and briefcase",
         "cover": "mid-stride off Friday's ledge, jumping the gap toward Monday's higher ledge at dawn",
         "s3": "standing still at the ledge at night, hand shading his eyes, reading the stepping stones to the US shore",
         "context": "slide 3 is the global and US events: the stones are the releases that decide whether Monday's jump lands"
-      }
+      },
+      "followCarrier": "a thin pole like the cover's RBI signpost, the follow line hung on it as a flag, in the teal accent",
+      "followPointer": "none: the line stands quietly at the shore, no arrow"
     },
     {
       "type": "clip",
@@ -158,21 +157,21 @@
       "src": "studio/carousels/premarket-2026-11-30/build/slide-4.png",
       "frame": 0,
       "y": 0.5,
-      "chromeInk": "light",
+      "chromeInk": "dark",
       "copy": [
         "India macro",
         "The RBI decides on Friday.",
         "6.09%",
-        "October retail inflation, above the RBI's 6% upper limit.",
+        "Retail prices rose this much in October from a year ago, above the RBI's 6% limit.",
         "SBI Research expects a 0.50 point rate hike. That is its call, not the RBI's.",
-        "The government's monthly report warns inflation may rise further.",
         "The oil price decides how hard that bites."
       ],
-      "cite": "notes.md F5 (Oct inflation 6.09%), F6 (RBI decision Fri 4 Dec), F7 (SBI Research 50 bps call), F8 (monthly report)",
+      "cite": "notes.md F5 (Oct inflation 6.09%), F6 (RBI decision Fri 4 Dec), F7 (SBI Research 50 bps call)",
       "palette": {
-        "ground": "#1E1511",
-        "accent": "#FF9A1F"
-      }
+        "ground": "#E4D8C7",
+        "accent": "#8E4400"
+      },
+      "art": "a ruler drawn across the foot with the RBI's 6% limit as a wall and October's 6.09% a hair over it, a half sun behind"
     },
     {
       "type": "clip",
@@ -183,21 +182,22 @@
       "src": "studio/carousels/premarket-2026-11-30/build/slide-5.png",
       "frame": 0,
       "y": 0.5,
-      "chromeInk": "dark",
+      "chromeInk": "light",
       "copy": [
         "Geopolitics",
         "Oil's road to India.",
         "OPEC+",
         "The oil group met on Sunday to set its 2027 plan.",
         "The Iran war still disrupts Gulf oil exports.",
-        "Dearer crude feeds inflation, the rupee and bond yields."
+        "Dearer crude lifts prices, weakens the rupee and raises borrowing costs."
       ],
       "cite": "notes.md F9 (OPEC+ met Sunday 29 Nov), F10 (Iran war disrupting Gulf exports)",
       "palette": {
-        "ground": "#E4D8C7",
-        "accent": "#8E4400"
+        "ground": "#6B4A33",
+        "accent": "#FF9A1F"
       },
-      "wild": true
+      "wild": true,
+      "art": "a topographic contour map: Gulf shipping lanes sweeping across the sea to a pin on India, tankers as sand blocks"
     },
     {
       "type": "clip",
@@ -211,20 +211,20 @@
       "chromeInk": "light",
       "copy": [
         "Stocks in focus",
-        "Tata board, gold loans.",
+        "Tata Sons board, gold lenders.",
         "~30%",
-        "Gold's fall from its January peak. The RBI is checking gold loans.",
-        "Names to watch, no tips",
+        "Gold's fall from its January peak. The RBI is checking loans backed by gold.",
         "Tata Sons board meeting is in focus.",
         "Tata Consultancy Services and Tata Steel.",
         "Tata Motors.",
-        "IIFL Finance and Bajaj Finance: gold loans."
+        "IIFL Finance and Bajaj Finance lend against gold."
       ],
       "cite": "notes.md F11 (gold about 30% below January peak, RBI watching), F12 (IIFL Finance, Bajaj Finance), F13 (Tata Sons board; TCS, Tata Steel, Tata Motors)",
       "palette": {
         "ground": "#120C0A",
-        "accent": "#FF9A1F"
-      }
+        "accent": "#7FB6C2"
+      },
+      "art": "ticker-tape ribbons in saffron, gold and brown crossing the bottom of the slide under the list"
     },
     {
       "type": "clip",
@@ -238,21 +238,22 @@
       "chromeInk": "dark",
       "copy": [
         "What to watch",
-        "Four moments this week.",
+        "Four moments.",
         "9:15 am",
-        "The open: GIFT Nifty indicates a gap-up.",
-        "Today: Tata Sons board meeting in focus.",
-        "Tue, 8:30 pm: US job openings, factory data.",
-        "Fri 4 Dec: the RBI decides, US jobs at 7 pm.",
-        "A gap-up opens Monday. Friday's RBI decision sets the week.",
-        "Save this and check it again on Friday, 4 Dec, when the RBI decides."
+        "The open: gap-up indicated.",
+        "Today: Tata Sons board in focus.",
+        "Tue, 8:30 pm: US job data.",
+        "Fri 4 Dec: RBI decides; US jobs 7 pm.",
+        "Friday's RBI decision sets the week.",
+        "Save this, then check it on 4 Dec, RBI day."
       ],
       "cite": "notes.md F3 (gap-up indicated), F13 (board in focus), F14 (Tue 8:30 pm IST), F6 (RBI Fri 4 Dec), F4 (jobs Fri 7 pm IST)",
       "palette": {
         "ground": "#EEE5D8",
         "accent": "#8E4400"
       },
-      "cta": "Save this and check it again on Friday, 4 Dec, when the RBI decides."
+      "cta": "Save this, then check it on 4 Dec, RBI day.",
+      "art": "a rising half sun at the bottom right, the week's first light behind the save line"
     },
     {
       "type": "end",
@@ -280,8 +281,9 @@
       },
       "palette": {
         "ground": "#123A40",
-        "accent": "#FF9A1F"
-      }
+        "accent": "#F4ECDF"
+      },
+      "art": "the cover's dawn returns: a saffron half sun on a petrol horizon over a far skyline"
     }
   ],
   "caption": "Indian shares may open higher before RBI's rate decision.\n\nThe Nifty 50 closed Friday at 25,607, down 1.07%, and the Sensex fell 1.17% to 83,339. GIFT Nifty indicates a gap-up at the open.\n\nThe US week: job openings and factory data on Tuesday at 8:30 pm IST, the US jobs report on Friday at 7 pm IST, and the Fed meets on 8-9 December.\n\nThe RBI decides on Friday 4 December. October retail inflation was 6.09%, above its 6% upper limit, and SBI Research expects a 0.50 point hike (its call, not the RBI's).\n\nOPEC+ met on Sunday to set its 2027 plan while the Iran war still disrupts Gulf oil exports; dearer crude feeds inflation, the rupee and bond yields.\n\nIn focus: the Tata Sons board meeting (Tata Consultancy Services, Tata Steel, Tata Motors) and gold lenders IIFL Finance and Bajaj Finance as the RBI checks gold loans after gold fell about 30% from its January peak.\n\nSave this and check it again on Friday, 4 Dec, when the RBI decides. Follow Rupee Mechanics for global moves, in Indian terms.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide."

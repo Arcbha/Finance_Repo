@@ -26,7 +26,8 @@
   .body{position:absolute;left:72px;width:864px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
   .body.soft{color:var(--soft)}
   .rehook{position:absolute;left:72px;width:900px;font:700 44px/1.15 'Satoshi',sans-serif;color:var(--acc);text-wrap:balance}
-  .tag{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .tag{position:absolute;width:864px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft)}
+  .follow{position:absolute;left:72px;top:1168px;width:880px;padding-left:26px;border-left:4px solid var(--follow);font:700 28px/1.2 'Satoshi',sans-serif;color:var(--follow)}
   .pill{position:absolute;left:72px;padding:24px 34px;border-radius:36px;background:var(--acc);color:var(--btn);font:700 44px/1.12 'Satoshi',sans-serif;width:800px;text-wrap:balance;box-shadow:0 24px 50px rgba(0,0,0,.22)}
   .li{position:absolute;left:72px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);display:flex;gap:22px;align-items:center;white-space:nowrap}
   .dot{width:18px;height:18px;border-radius:50%;flex:none;background:var(--acc)}
@@ -39,15 +40,15 @@
 </svg>
 
 <!-- 2 · lock-in (data): Friday's close, Sensex, the indicated gap-up -->
-<section class="slide dark" id="s2"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a2"></svg>
+<section class="slide light" id="s2"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a2"></svg>
   <div class="kicker">Nifty 50, Friday's close</div>
   <div class="h" style="top:214px">Friday's slip,</div>
   <div class="h" style="top:316px">Monday's gap?</div>
   <div class="hero" style="top:456px">25,607</div>
-  <div class="tag" style="left:72px;top:640px">The Nifty 50 closed here on Friday, down 1.07%.</div>
-  <div class="body" style="top:716px;width:560px">The Sensex fell 1.17% to 83,339.</div>
-  <div class="body soft" style="top:840px;width:560px">GIFT Nifty indicates a gap-up at the open.</div>
-  <div class="rehook" style="top:1072px">A higher open still has to face a rate decision.</div>
+  <div class="tag" style="top:640px">The Nifty 50 closed here on Friday, down 1.07% from Thursday.</div>
+  <div class="body" style="top:716px;width:560px">The Sensex fell 1.17% from Thursday, to 83,339.</div>
+  <div class="body soft" style="top:870px;width:560px">GIFT Nifty indicates a gap-up at the open.</div>
+  <div class="rehook" style="top:1050px">A higher open still has to face a rate decision.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -57,63 +58,60 @@
   <div class="h" style="top:214px">The US week</div>
   <div class="h" style="top:316px">reaches India.</div>
   <div class="hero" style="top:456px;font-size:150px">Fri, 7 pm</div>
-  <div class="tag" style="left:72px;top:610px">US jobs report, 4 Dec, in IST.</div>
-  <div class="body" style="top:664px;width:620px">Job openings and factory data: Tuesday, 8:30 pm.</div>
-  <div class="tag" style="left:72px;top:1168px;color:var(--follow);font-weight:700">Follow Rupee Mechanics for global moves, in Indian terms.</div>
+  <div class="tag" style="top:610px">US jobs report, 4 Dec, in IST.</div>
+  <div class="body" style="top:682px;width:620px">Job openings and factory data: Tuesday, 8:30 pm.</div>
+  <div class="follow">Follow Rupee Mechanics for global moves, in Indian terms.</div>
 </section>
 
 <!-- 4 · proof: October inflation vs the RBI's 6% ceiling -->
-<section class="slide dark" id="s4"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a4"></svg>
+<section class="slide light" id="s4"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a4"></svg>
   <div class="kicker">India macro</div>
   <div class="h" style="top:214px">The RBI decides</div>
   <div class="h" style="top:316px">on Friday.</div>
   <div class="hero" style="top:456px">6.09%</div>
-  <div class="tag" style="left:72px;top:640px">October retail inflation, above the RBI's 6% upper limit.</div>
-  <div class="body" style="top:716px;width:760px">SBI Research expects a 0.50 point rate hike. That is its call, not the RBI's.</div>
-  <div class="body soft" style="top:900px;width:760px">The government's monthly report warns inflation may rise further.</div>
-  <div class="rehook" style="top:1020px">The oil price decides how hard that bites.</div>
+  <div class="tag" style="top:640px">Retail prices rose this much in October from a year ago, above the RBI's 6% limit.</div>
+  <div class="body" style="top:740px;width:760px">SBI Research expects a 0.50 point rate hike. That is its call, not the RBI's.</div>
+  <div class="rehook" style="top:960px">The oil price decides how hard that bites.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
 <!-- 5 · WILD (geopolitics): contour map, Gulf lanes to India -->
-<section class="slide light" id="s5"><div class="bg"></div><div class="glow"></div><svg class="art" id="a5"></svg>
+<section class="slide dark" id="s5"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a5"></svg>
   <div class="kicker">Geopolitics</div>
   <div class="h" style="top:214px">Oil's road</div>
   <div class="h" style="top:316px">to India.</div>
   <div class="hero" style="top:456px;font-size:150px">OPEC+</div>
-  <div class="tag" style="left:72px;top:600px">The oil group met on Sunday to set its 2027 plan.</div>
-  <div class="body" style="top:670px;width:640px">The Iran war still disrupts Gulf oil exports.</div>
-    <div class="rehook" style="top:790px;width:760px">Dearer crude feeds inflation, the rupee and bond yields.</div>
+  <div class="tag" style="top:604px">The oil group met on Sunday to set its 2027 plan.</div>
+  <div class="body" style="top:676px;width:640px">The Iran war still disrupts Gulf oil exports.</div>
+  <div class="rehook" style="top:800px;width:760px">Dearer crude lifts prices, weakens the rupee and raises borrowing costs.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
 <!-- 6 · explainer: stocks in focus -->
 <section class="slide dark" id="s6"><div class="bg"></div><div class="glow"></div><div class="depth"></div><svg class="art" id="a6"></svg>
   <div class="kicker">Stocks in focus</div>
-  <div class="h" style="top:214px">Tata board,</div>
-  <div class="h" style="top:316px">gold loans.</div>
+  <div class="h" style="top:214px">Tata Sons board,</div>
+  <div class="h" style="top:316px">gold lenders.</div>
   <div class="hero" style="top:452px;font-size:150px">~30%</div>
-  <div class="tag" style="left:72px;top:590px">Gold's fall from its January peak. The RBI is checking gold loans.</div>
-  <div class="tag" style="left:72px;top:690px;color:var(--acc);font-weight:700">Names to watch, no tips</div>
-  <div class="li" style="top:748px"><span class="dot"></span>Tata Sons board meeting is in focus.</div>
-  <div class="li" style="top:816px"><span class="dot"></span>Tata Consultancy Services and Tata Steel.</div>
-  <div class="li" style="top:884px"><span class="dot"></span>Tata Motors.</div>
-  <div class="li" style="top:952px"><span class="dot"></span>IIFL Finance and Bajaj Finance: gold loans.</div>
+  <div class="tag" style="top:604px">Gold's fall from its January peak. The RBI is checking loans backed by gold.</div>
+  <div class="li" style="top:724px"><span class="dot"></span>Tata Sons board meeting is in focus.</div>
+  <div class="li" style="top:792px"><span class="dot"></span>Tata Consultancy Services and Tata Steel.</div>
+  <div class="li" style="top:860px"><span class="dot"></span>Tata Motors.</div>
+  <div class="li" style="top:928px"><span class="dot"></span>IIFL Finance and Bajaj Finance lend against gold.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
 <!-- 7 · closing + CTA: the day in four moments -->
-<section class="slide light" id="s7"><div class="bg"></div><div class="glow"></div><svg class="art" id="a7"></svg>
+<section class="slide light" id="s7"><div class="bg"></div><div class="glow"></div><div class="depthl"></div><svg class="art" id="a7"></svg>
   <div class="kicker">What to watch</div>
-  <div class="h" style="top:214px">Four moments</div>
-  <div class="h" style="top:316px">this week.</div>
-  <div class="hero" style="top:452px;font-size:150px">9:15 am</div>
-  <div class="tag" style="left:72px;top:590px">The open: GIFT Nifty indicates a gap-up.</div>
-  <div class="li" style="top:660px;left:112px"><span>Today: Tata Sons board meeting in focus.</span></div>
-  <div class="li" style="top:728px;left:112px"><span>Tue, 8:30 pm: US job openings, factory data.</span></div>
-  <div class="li" style="top:796px;left:112px"><span>Fri 4 Dec: the RBI decides, US jobs at 7 pm.</span></div>
-  <div class="body" style="top:900px;width:840px;font-weight:700">A gap-up opens Monday. Friday's RBI decision sets the week.</div>
-  <div class="pill" style="top:1040px;width:864px">Save this and check it again on Friday, 4 Dec, when the RBI decides.</div>
+  <div class="h" style="top:214px">Four moments.</div>
+  <div class="hero" style="top:340px;font-size:150px">9:15 am</div>
+  <div class="tag" style="top:480px">The open: gap-up indicated.</div>
+  <div class="li" style="top:550px"><span class="dot"></span>Today: Tata Sons board in focus.</div>
+  <div class="li" style="top:618px"><span class="dot"></span>Tue, 8:30 pm: US job data.</div>
+  <div class="li" style="top:686px"><span class="dot"></span>Fri 4 Dec: RBI decides; US jobs 7 pm.</div>
+  <div class="body" style="top:810px;width:840px;font-weight:700">Friday's RBI decision sets the week.</div>
+  <div class="pill" style="top:960px;width:864px">Save this, then check it on 4 Dec, RBI day.</div>
   <svg class="grain"><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
 </section>
 
@@ -129,7 +127,8 @@
 </section>
 
 <script>
-const MAP = {3: '2', 8: '9'};
+const MAP = {2: '3', 3: '2', 4: '5', 5: '6', 6: '6', 7: '7', 8: '9'};
+const OV = {3: {accent: '#7FB6C2'}, 5: {ground: ['#3A2A21', '#6B4A33'], ink: '#F4ECDF', soft: '#E9D6B8', accent: '#FF9A1F', shape: ['#3A2A21', '#D9A441', '#FF9A1F']}, 6: {accent: '#7FB6C2'}, 8: {accent: '#F4ECDF'}};
 const S = n => (window.C.slides || {})[String(MAP[n] || n)];
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e }
@@ -151,12 +150,12 @@ function sun(svg, cx, cy, r, c1, c2, glow) {
   el('path', { d: `M${cx - r * .66} ${cy} A ${r * .66} ${r * .66} 0 0 1 ${cx + r * .66} ${cy} Z`, fill: c2, opacity: .6 }, svg);
 }
 function paint(n) {
-  const c = S(n); if (!c) return;
+  const c0 = S(n); if (!c0) return; const c = Object.assign({}, c0, OV[n] || {});
   const sec = document.getElementById('s' + n);
   sec.style.setProperty('--ink', c.ink); sec.style.setProperty('--soft', c.soft); sec.style.setProperty('--acc', c.accent);
   sec.style.setProperty('--btn', c.ground[0]);
   const bg = sec.querySelector('.bg'); if (bg) bg.style.background = `linear-gradient(180deg, ${c.ground.join(', ')})`;
-  if (n === 3) { sec.style.setProperty('--follow', c.accent); sec.style.setProperty('--ink', c.ink); }
+  if (n === 3) sec.style.setProperty('--follow', c.accent);
   const svg = document.getElementById('a' + n), sh = c.shape || [];
   ART[n] && ART[n](svg, c, sh);
 }
@@ -194,7 +193,7 @@ const ART = {
     lane(-20, 960, 80, sh[1]); lane(-20, 1060, 10, sh[1]); lane(-20, 1150, -70, sh[2]);
     for (let i = 0; i < 7; i++) { const t = (i + 1) / 8; el('rect', { x: 40 + 700 * t, y: 1050 + (r() - .5) * 90, width: 34, height: 18, rx: 4, fill: sh[2], opacity: .9 }, svg) }
     el('circle', { cx: 840, cy: 1060, r: 22, fill: c.accent }, svg); el('circle', { cx: 840, cy: 1060, r: 40, fill: 'none', stroke: c.accent, 'stroke-width': 3 }, svg);
-    text(svg, 790, 1130, 'India', c.ink, 28, 700); text(svg, 40, 930, 'Gulf', c.soft);
+    text(svg, 790, 1130, 'India', c.ink, 28, 700);
   },
   6(svg, c, sh) {   // ticker tape ribbons crossing the frame, saffron spool glow
     el('circle', { cx: 900, cy: 1180, r: 420, fill: rgrad(svg, 'g6', sh[2], .3) }, svg);
@@ -202,7 +201,6 @@ const ART = {
       const y = 1110 + i * 56;
       el('path', { d: `M-40 ${y + 70} C 300 ${y + 10}, 700 ${y + 120}, 1140 ${y - 40}`, stroke: [sh[1], sh[2], sh[0]][i], 'stroke-width': 30, fill: 'none', opacity: .75 }, svg);
     });
-    el('line', { x1: 72, y1: 676, x2: 1008, y2: 676, stroke: c.soft, 'stroke-width': 2, opacity: .4 }, svg);
   },
   7(svg, c, sh) {   // a sun dial: the week's arc rising right, four marks on a line
     sun(svg, 960, 1250, 150, sh[2], sh[1], sh[1]);
