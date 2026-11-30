@@ -244,7 +244,8 @@
   "E028": {
    "name": "shopping tote bag prop drawn in code (cover, slide 3)",
    "aliases": [
-    "shopping tote bag prop"
+    "shopping tote bag prop",
+    "shopping tote bag prop (cover, slide 3)"
    ],
    "concepts": [
     "bag",
@@ -257,7 +258,8 @@
   "E029": {
    "name": "drawn arm and hand reaching in from the frame edge (cover, slide 3)",
    "aliases": [
-    "drawn arm reaching in from the frame edge"
+    "drawn arm reaching in from the frame edge",
+    "drawn arm reaching in from the frame edge (cover, slide 3)"
    ],
    "concepts": [
     "arm",
@@ -284,7 +286,8 @@
   "E031": {
    "name": "split panel: light text panel beside a dark colour column (slide 2)",
    "aliases": [
-    "split panel with a dark colour column"
+    "split panel with a dark colour column",
+    "split panel with a dark colour column (slide 2)"
    ],
    "concepts": [
     "bars",
@@ -299,7 +302,8 @@
   "E032": {
    "name": "price comparison table card with rupee figures (slide 4)",
    "aliases": [
-    "price comparison table card"
+    "price comparison table card",
+    "price comparison table card (slide 4)"
    ],
    "concepts": [
     "card",
@@ -313,7 +317,8 @@
   "E033": {
    "name": "faded duotone photo of port cranes along the foot (slide 4)",
    "aliases": [
-    "duotone port cranes photo along the foot"
+    "duotone port cranes photo along the foot",
+    "duotone port cranes photo along the foot (slide 4)"
    ],
    "concepts": [
     "cran",
@@ -339,7 +344,8 @@
   "E035": {
    "name": "2x2 grid of stock cards with up arrows and percent (slide 6)",
    "aliases": [
-    "2x2 grid of stock cards"
+    "2x2 grid of stock cards",
+    "2x2 grid of stock cards (slide 6)"
    ],
    "concepts": [
     "arrow",
@@ -385,7 +391,9 @@
   },
   "E039": {
    "name": "headline over a three-row list block on a light ground",
-   "aliases": [],
+   "aliases": [
+    "headline over a three-row list block on a light ground (slide 4)"
+   ],
    "concepts": [
     "block",
     "ground",
@@ -409,7 +417,9 @@
   },
   "E041": {
    "name": "top-left headline stack over body over one content block on a dark ground",
-   "aliases": [],
+   "aliases": [
+    "top-left headline stack over body over one content block on a dark ground (slide 7)"
+   ],
    "concepts": [
     "block",
     "body",
@@ -419,6 +429,79 @@
     "headline",
     "stack",
     "top-left"
+   ]
+  },
+  "E047": {
+   "name": "flat adhesive parcel label with barcode stuck on the bag (cover, slide 3, slide 8)",
+   "aliases": [],
+   "concepts": [
+    "adhesive",
+    "bag",
+    "barcode",
+    "cover",
+    "flat",
+    "label",
+    "parcel",
+    "stuck"
+   ]
+  },
+  "E048": {
+   "name": "tariff rates printed on the bag face as ink (cover, slide 3)",
+   "aliases": [],
+   "concepts": [
+    "bag",
+    "cover",
+    "ink",
+    "portrait",
+    "print",
+    "rat",
+    "tariff"
+   ]
+  },
+  "E049": {
+   "name": "split-flap departure board in two columns (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "board",
+    "departure",
+    "split-flap"
+   ]
+  },
+  "E050": {
+   "name": "split screen deal over no deal halves (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "deal",
+    "halv",
+    "no",
+    "screen",
+    "split"
+   ]
+  },
+  "E051": {
+   "name": "horizontal date line with three dot stops (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "date",
+    "disc",
+    "horizontal",
+    "line",
+    "stop"
+   ]
+  },
+  "E052": {
+   "name": "two-option comparison above the yes/no comment pill on the closing slide (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "clos",
+    "comment",
+    "comparison",
+    "no",
+    "pill",
+    "two-option",
+    "yes"
    ]
   }
  },
@@ -565,36 +648,40 @@
   },
   "midday-2026-11-30": {
    "elements": [
-    "E017",
-    "E034",
     "E028",
     "E029",
+    "E047",
+    "E048",
     "E030",
     "E031",
     "E032",
     "E033",
+    "E039",
+    "E049",
     "E035",
     "E036",
-    "E037",
-    "E039",
-    "E040",
-    "E041"
+    "E050",
+    "E051",
+    "E041",
+    "E052"
    ],
    "phrases": [
-    "price tag",
-    "row of price tags on a line as a ranking chart",
-    "shopping tote bag prop",
-    "drawn arm reaching in from the frame edge",
-    "giant numeral in a side column beside the headline",
-    "split panel with a dark colour column",
-    "price comparison table card",
-    "duotone port cranes photo along the foot",
-    "2x2 grid of stock cards",
-    "index result bar along the foot",
-    "vertical timeline with dots",
-    "headline over a three-row list block on a light ground",
-    "key-dates list above the comment pill on the closing slide",
-    "top-left headline stack over body over one content block on a dark ground"
+    "shopping tote bag prop (cover, slide 3)",
+    "drawn arm reaching in from the frame edge (cover, slide 3)",
+    "flat adhesive parcel label with barcode stuck on the bag (cover, slide 3, slide 8)",
+    "tariff rates printed on the bag face as ink (cover, slide 3)",
+    "giant numeral in a side column beside the headline (slide 2)",
+    "split panel with a dark colour column (slide 2)",
+    "price comparison table card (slide 4)",
+    "duotone port cranes photo along the foot (slide 4)",
+    "headline over a three-row list block on a light ground (slide 4)",
+    "split-flap departure board in two columns (slide 5)",
+    "2x2 grid of stock cards (slide 6)",
+    "index result bar along the foot (slide 6)",
+    "split screen deal over no deal halves (slide 7)",
+    "horizontal date line with three dot stops (slide 7)",
+    "top-left headline stack over body over one content block on a dark ground (slide 7)",
+    "two-option comparison above the yes/no comment pill on the closing slide (slide 7)"
    ]
   }
  }
