@@ -144,7 +144,14 @@ replaced. Two fixes, both guidance for the artist, not fences:
   better story and the cover is made in code. A forced match is worse than no match.
 - **Record the decision, always** (editor 2026-11-30, after premarket-2026-11-30 looked past 50 unused pictures in silence: "was no
   artwork referred?"): the cover's `coverTest.artwork` = `{"offered": <n>, "looked": "<the 2–3 closest pictures, by bookmark id>",
-  "chose": "<art id>" | null, "why": "<what fit, or why none carried today's story>"}`. Gate "Artwork decision" fails a silent none.
+  "chose": "<art id>" | null, "why": "<what fit, or why none carried today's story>", "taste": {"from": ["<bookmark id>", …], "took": "…"}}`.
+- **60/40, and taste always** (editor 2026-11-30: "the idea of artwork is also to give you reference of the design taste I have … when
+  you are doing your own you should inspire from the design taste you have, both used and unused. Make rule that 60% you will use
+  artworks and 40% only yourself"). View the taste sheet (`schedule.py art taste <slug>`, every picture used and unused) before the
+  concepts. ≥ 60 % of the last 10 posts take a picture as the cover's base; the other 40 % are our own, inspired by the sheet —
+  name 1–3 bookmark ids and what you took (drawing style, texture, crop, light, palette treatment, composition, mood) in
+  `taste`. "Fits by story" still decides WHICH picture; the share decides WHETHER: while the share is under 60 %, pick the best fit
+  and bend it to the story (§7d routes). Gate "Artwork 60/40".
 - **Leave a thread the editor can see.** The editor picked that picture because something in it moved them. Whatever route you
   take (§7d — own, heavy copy, as-is, mix, all open), aim for at least one thing a viewer would recognise from it: the composition,
   the drawing style or texture, a figure's pose, the palette treatment, the light, the mood, the world. Then go further than the

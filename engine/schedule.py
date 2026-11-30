@@ -16,6 +16,9 @@ ARTWORK SHELF — studio/artwork/<id>/art.<ext> + art.json
                                      → copies that picture onto the shelf and prints its artwork id (then `art use`)
     python3 engine/schedule.py art settle <slug>   → after the render: art the post really shows → used; art it doesn't show →
                                      released (the bookmark is unused again; an editor pick goes back to saved). carousel.py runs it.
+    python3 engine/schedule.py art taste <slug>   → every bookmark picture (used + unused) on one sheet: <post>/taste-sheet.jpg +
+          taste.json — the editor's design taste, studied by every post; 60 % of posts take a picture, 40 % are our own but
+          inspired by it (editor 2026-11-30, COVER-PLAYBOOK §7e)
     python3 engine/schedule.py art use <id> <slug>   → copies it to studio/editor-assets/<slug>/ (where /carousel and the
                                      poster-artist read editor art) and reserves it for <slug> (status picked; `art settle` decides used or released)
 
@@ -186,8 +189,43 @@ def art_auto(date, slot):
     if slot in ("premarket", "postmarket", "midday", "evening"):   # the offer is on record: the post's cover must say what it did with it
         wj(ART / "offers" / f"{slot}-{date}.json", {"slug": f"{slot}-{date}", "at": stamp(), "picks": [p.get("id") for p in picks],
                                                     "candidates": [c["bookmark"] for c in cands] if not picks else [],
-                                                    "rule": "engine/carousel.py gate 'Artwork decision': coverTest.artwork {offered, chose, why} (editor 2026-11-30)"})
+                                                    "rule": "engine/carousel.py gate 'Artwork 60/40': coverTest.artwork {offered, chose, why, taste} (editor 2026-11-30)"})
     return {"picks": picks, "candidates": [] if picks else cands}
+
+
+def art_taste(slug, out_dir=None):
+    """editor 2026-11-30: "the idea of artwork is also to give you reference of the design taste I have … when you are doing your
+    own you should inspire from the design taste you have, both used and unused". Every bookmark picture (used and unused) on one
+    sheet for the poster-artist / director → <post dir>/taste-sheet.jpg + taste.json (bookmark id, used or not, the editor's note)."""
+    from PIL import Image, ImageDraw, ImageOps
+    d = Path(out_dir) if out_dir else next((p for p in (ROOT / "studio/carousels" / slug, ROOT / "studio/posters" / slug) if p.is_dir()),
+                                            ROOT / "studio/carousels" / slug)
+    d.mkdir(parents=True, exist_ok=True)
+    taken = _taken()
+    bms = _bookmarks()
+    items = [(b, img) for b in bms for img in b["_imgs"][:2]]          # up to 2 pictures a bookmark
+    if not items:
+        print("taste sheet: no bookmark pictures yet"); return None
+    tw, th, cols, g = 300, 375, 6, 12
+    rows = (len(items) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * (tw + g) + g, rows * (th + 40 + g) + g), (246, 246, 246))
+    dr = ImageDraw.Draw(sheet)
+    for k, (b, img) in enumerate(items):
+        x, y = g + (k % cols) * (tw + g), g + (k // cols) * (th + 40 + g)
+        try:
+            with Image.open(b["_dir"] / img) as im:
+                sheet.paste(ImageOps.fit(im.convert("RGB"), (tw, th)), (x, y))
+        except Exception:
+            continue
+        dr.text((x + 4, y + th + 6), f"{b['id'][:26]}{' · used' if b['id'] in taken else ''}", fill=(30, 30, 30), font_size=16)
+    sheet.save(d / "taste-sheet.jpg", quality=78)
+    wj(d / "taste.json", {"made": stamp(), "pictures": len(items), "bookmarks": [
+        {"id": b["id"], "used": b["id"] in taken, "note": b.get("note", ""), "images": b["_imgs"]} for b in bms],
+        "rule": "60% of posts take a bookmark picture as the cover's base (art choose); the other 40% are our own but inspired by "
+                "this taste — name 1–3 ids and what you took in coverTest.artwork.taste (COVER-PLAYBOOK §7e, editor 2026-11-30)"})
+    print(f"✓ taste sheet · {len(items)} pictures from {len(bms)} bookmarks ({sum(b['id'] in taken for b in bms)} used) → "
+          f"{d / 'taste-sheet.jpg'} + taste.json")
+    return d / "taste-sheet.jpg"
 
 
 def art_choose(bid, date, slot, image=None, why=""):
@@ -423,8 +461,10 @@ def main():
             print(json.dumps(art_pick(A[1], a.slot or "premarket"), indent=2, ensure_ascii=False))
         elif sub == "use":
             art_use(A[1], A[2])
+        elif sub == "taste":
+            art_taste(A[1])
         else:
-            sys.exit("art add|list|pick|use")
+            sys.exit("art add|list|pick|use|auto|choose|settle|taste")
     elif a.cmd == "add":
         if not A or not a.at:
             sys.exit("add <kind> --at 'YYYY-MM-DD HH:MM'")
