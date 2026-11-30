@@ -1,0 +1,105 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "India’s US tariff",
+   "px": 60,
+   "l": 244.8109893798828,
+   "r": 613.3432159423828,
+   "t": 595.6727294921875,
+   "b": 665.8965454101562,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Instrument Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "25% or 17%?",
+   "px": 239.636,
+   "l": 246.5979766845703,
+   "r": 778.9544830322266,
+   "t": 655.3613891601562,
+   "b": 1101.070556640625,
+   "cite": "US Trade Representative proposal, 25 Nov 2026 (up to 25%; 17% with a trade agreement) + Baker McKenzie / KPMG tables",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Instrument Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Decided this week.",
+   "px": 56,
+   "l": 259.24822998046875,
+   "r": 695.6422119140625,
+   "t": 1110.635009765625,
+   "b": 1178.759033203125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Instrument Sans"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Made in India",
+   "px": 26,
+   "l": 826,
+   "r": 923,
+   "t": 214,
+   "b": 270.15625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Ship to: United States",
+   "px": 18,
+   "l": 826,
+   "r": 936,
+   "t": 296,
+   "b": 339.1875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "weave.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1117,
+    1380
+   ],
+   "up": 1.03,
+   "ok": false
+  }
+ ]
+}

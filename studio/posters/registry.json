@@ -1504,5 +1504,40 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-11-30-cover": {
+  "date": "2026-11-30",
+  "title": "India's US tariff: 25% or 17%? Decided this week.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-11-30",
+  "story": "midday-2026-11-30",
+  "recipe": "cotton-weave",
+  "recipes": [
+   "cotton-weave"
+  ],
+  "moves": [
+   "headline-screenprinted-on-a-tote",
+   "headless-back-three-quarter-crop",
+   "dip-dye-gradient-cloth",
+   "plain-weave-overlay-map",
+   "exports-peek-from-the-bag",
+   "hang-tag-on-the-strap",
+   "sheen-breath-cover-loop"
+  ],
+  "newMove": "headline-screenprinted-on-a-tote",
+  "palette": "colour tokens come from color.json (the colorist): harbour-shrimp-one-point",
+  "fonts": {
+   "display": "Instrument Sans 600/700, width 80–88% (the print on the bag)",
+   "body": "Satoshi 500/700 (the hang tag)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-11-30/cover-bm-20261128-191440-shots-49-midday-2026-11-30.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/midday-2026-11-30-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
