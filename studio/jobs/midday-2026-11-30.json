@@ -35,14 +35,17 @@
    "stage": "adopted",
    "at": "2026-11-30T08:14:34Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-30T08:22:21Z"
   }
  ],
  "command": "/deepdive midday 2026-11-30",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "freshness review, desk-editor final",
- "updated": "2026-11-30T08:14:34Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-30T08:22:21Z",
  "branch": "main",
  "where": "github",
  "agent": "builder",

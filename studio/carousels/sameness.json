@@ -245,7 +245,8 @@
    "name": "shopping tote bag prop drawn in code (cover, slide 3)",
    "aliases": [
     "shopping tote bag prop",
-    "shopping tote bag prop (cover, slide 3)"
+    "shopping tote bag prop (cover, slide 3)",
+    "shopping tote bag with a made in india shipping label (cover, slide 3)"
    ],
    "concepts": [
     "bag",
@@ -259,7 +260,8 @@
    "name": "drawn arm and hand reaching in from the frame edge (cover, slide 3)",
    "aliases": [
     "drawn arm reaching in from the frame edge",
-    "drawn arm reaching in from the frame edge (cover, slide 3)"
+    "drawn arm reaching in from the frame edge (cover, slide 3)",
+    "drawn arm reaching in from the frame edge (cover)"
    ],
    "concepts": [
     "arm",
@@ -273,7 +275,8 @@
   "E030": {
    "name": "giant numeral in a side column beside the headline (slide 2)",
    "aliases": [
-    "giant numeral in a side column beside the headline"
+    "giant numeral in a side column beside the headline",
+    "giant numeral 1 beside headline (slide 2)"
    ],
    "concepts": [
     "bars",
@@ -303,7 +306,8 @@
    "name": "price comparison table card with rupee figures (slide 4)",
    "aliases": [
     "price comparison table card",
-    "price comparison table card (slide 4)"
+    "price comparison table card (slide 4)",
+    "receipt-style price card with three rupee rows (slide 4)"
    ],
    "concepts": [
     "card",
@@ -318,7 +322,9 @@
    "name": "faded duotone photo of port cranes along the foot (slide 4)",
    "aliases": [
     "duotone port cranes photo along the foot",
-    "duotone port cranes photo along the foot (slide 4)"
+    "duotone port cranes photo along the foot (slide 4)",
+    "faded port cranes photo at the foot (slide 4)",
+    "faded duotone port-cranes photo along the foot (slide 4)"
    ],
    "concepts": [
     "cran",
@@ -345,7 +351,8 @@
    "name": "2x2 grid of stock cards with up arrows and percent (slide 6)",
    "aliases": [
     "2x2 grid of stock cards",
-    "2x2 grid of stock cards (slide 6)"
+    "2x2 grid of stock cards (slide 6)",
+    "2x2 grid of company stat cards with up arrows (slide 6)"
    ],
    "concepts": [
     "arrow",
@@ -360,7 +367,8 @@
   "E036": {
    "name": "index result bar along the foot (slide 6)",
    "aliases": [
-    "index result bar along the foot"
+    "index result bar along the foot",
+    "index bar with down arrow at the foot (slide 6)"
    ],
    "concepts": [
     "bars",
@@ -372,7 +380,8 @@
   "E037": {
    "name": "vertical timeline with dots (slide 7)",
    "aliases": [
-    "vertical timeline with dots"
+    "vertical timeline with dots",
+    "three-date timeline with dots on a line (slide 7)"
    ],
    "concepts": [
     "disc",
@@ -433,7 +442,9 @@
   },
   "E047": {
    "name": "flat adhesive parcel label with barcode stuck on the bag (cover, slide 3, slide 8)",
-   "aliases": [],
+   "aliases": [
+    "flat adhesive parcel label with barcode, no string, no hang hole (cover, slide 3, slide 8)"
+   ],
    "concepts": [
     "adhesive",
     "bag",
@@ -446,21 +457,21 @@
    ]
   },
   "E048": {
-   "name": "tariff rates printed on the bag face as ink (cover, slide 3)",
-   "aliases": [],
+   "name": "export shipment world",
+   "aliases": [
+    "tariff percentages inked on the tote / export shipment world"
+   ],
    "concepts": [
-    "bag",
-    "cover",
-    "ink",
-    "portrait",
-    "print",
-    "rat",
-    "tariff"
+    "export",
+    "shipment",
+    "world"
    ]
   },
   "E049": {
    "name": "split-flap departure board in two columns (slide 5)",
-   "aliases": [],
+   "aliases": [
+    "split-flap departure board of tariff rates, two columns (slide 5)"
+   ],
    "concepts": [
     "bars",
     "board",
@@ -470,7 +481,9 @@
   },
   "E050": {
    "name": "split screen deal over no deal halves (slide 7)",
-   "aliases": [],
+   "aliases": [
+    "split screen, deal half over no-deal half (slide 7)"
+   ],
    "concepts": [
     "deal",
     "halv",
@@ -662,25 +675,23 @@
     "E036",
     "E050",
     "E051",
-    "E041",
     "E052"
    ],
    "phrases": [
     "shopping tote bag prop (cover, slide 3)",
-    "drawn arm reaching in from the frame edge (cover, slide 3)",
-    "flat adhesive parcel label with barcode stuck on the bag (cover, slide 3, slide 8)",
-    "tariff rates printed on the bag face as ink (cover, slide 3)",
+    "drawn arm reaching in from the frame edge (cover)",
+    "flat adhesive parcel label with barcode, no string, no hang hole (cover, slide 3, slide 8)",
+    "tariff percentages inked on the tote / export shipment world",
     "giant numeral in a side column beside the headline (slide 2)",
     "split panel with a dark colour column (slide 2)",
     "price comparison table card (slide 4)",
-    "duotone port cranes photo along the foot (slide 4)",
+    "faded duotone port-cranes photo along the foot (slide 4)",
     "headline over a three-row list block on a light ground (slide 4)",
     "split-flap departure board in two columns (slide 5)",
     "2x2 grid of stock cards (slide 6)",
     "index result bar along the foot (slide 6)",
-    "split screen deal over no deal halves (slide 7)",
+    "split screen, deal half over no-deal half (slide 7)",
     "horizontal date line with three dot stops (slide 7)",
-    "top-left headline stack over body over one content block on a dark ground (slide 7)",
     "two-option comparison above the yes/no comment pill on the closing slide (slide 7)"
    ]
   }

@@ -1,12 +1,12 @@
-FAIL — 1 gate(s)
-carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 2026-11-30 08:06 UTC
+PASS
+carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 2026-11-30 08:22 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last
 ✓ Cover headline · 9 words · want ≤ 9
 ✓ Cover plain words · no short forms, nothing vague · want the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b)
-✓ Words per slide · words/limit per slide 1:9/38 2:31/50 3:38/50 4:33/50 5:14/38 6:16/50 7:32/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:9/38 2:32/50 3:39/50 4:33/50 5:14/38 6:16/50 7:32/50 8:0/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -23,7 +23,7 @@ carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 202
 ✓ Palette rotation · 8 palettes, new vs 45 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ✓ Font rotation · Instrument Sans is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Depth (not flat) · cinema/flat 1: 4.7/13% · 2: 3.4/53% · 3: 3.8/49% · 4: 2.0/39% · 5: 3.5/33% · 6: 3.9/28% · 7: 3.9/13% · 8: 3.9/1% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Depth (not flat) · cinema/flat 1: 4.7/13% · 2: 3.4/52% · 3: 3.8/49% · 4: 2.0/39% · 5: 3.5/33% · 6: 3.9/28% · 7: 3.9/13% · 8: 3.9/1% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · Gokaldas Exports, Welspun Living, Avanti Feeds, Apex Frozen Foods in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Two real sources · 10 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
@@ -68,8 +68,8 @@ carousel midday-2026-11-30 · 8 slides · colour harbour-shrimp-one-point · 202
 ✓ Layout rotation · annotated-object 1 · numeral-bleed 1 · stack-bottom 1 · split-horizontal 2 · split-vertical 1 · cards-grid 1 · centered-poster 1 · want every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30)
 ✓ Medium mix · editor-art 1 · type 4 · code-illustration 1 · document 1 · texture 1 · want every slide's `medium` from ['3d', 'archive', 'chart', 'code-illustration', 'collage', 'document', 'editor-art', 'engraving', 'isometric', 'map', 'photo', 'riso', 'shader', 'texture', 'type', 'video']; ≥ 3 media, none on > 4 slides, ≤ 3 hand-drawn SVG, ≥ 2 picture media (studio/MEDIA.md, E-077)
 ✓ Fresh build · max overlap 0.17 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest evening-2026-11-29-2 0.714 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✗ Sameness review · review verdict is not PASS; resting elements used: price tag (evening-2026-11-29-2, midday-2026-11-29-v2); key-dates list above the comment pill on the closing slide (evening-2026-11-28, midday-2026-11-29-v2, premarket-2026-11-30) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest evening-2026-11-29-2 0.711 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✓ Sameness review · PASS · 15 elements, none resting (6 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

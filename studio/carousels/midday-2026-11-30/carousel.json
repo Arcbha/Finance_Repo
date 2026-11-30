@@ -180,7 +180,7 @@
    "motif": "numeral",
    "layout": "numeral-bleed",
    "medium": "type",
-   "heading": "With a deal, India would pay less than Bangladesh.",
+   "heading": "With a deal, India’s US tariff would be below Bangladesh’s.",
    "openLine": "Who set these prices, and why now?",
    "pays": "slide 3: on 25 Nov the US proposed the two prices; talks began in Delhi on 30 Nov",
    "art": "a giant cropped numeral 1 bleeding off the right edge in harbour teal: the one point between India's 17% and Bangladesh's 18%",
@@ -192,7 +192,7 @@
    ],
    "copy": [
     "25 November proposal",
-    "With a deal, India would pay less than Bangladesh.",
+    "With a deal, India’s US tariff would be below Bangladesh’s.",
     "Bangladesh 18% of the price. India 25%, or 17% if it signs.",
     "Who set these prices, and why now?",
     "One point apart: 17% and 18%"
@@ -233,7 +233,7 @@
    "followStyle": "stitch",
    "followCarrier": "a coral line under the story text, sewn on with a dashed stitch like a care label",
    "labels": [
-    "New Delhi · 30 November: talks begin",
+    "New Delhi · 30 Nov: US and Indian negotiators meet",
     "Made in India",
     "Ship to: United States"
    ],
@@ -244,9 +244,9 @@
     "context": "the proposal of 25 Nov and the Delhi talks of 30 Nov: the bag waits for its price"
    },
    "copy": [
-    "New Delhi · 30 November: talks begin",
+    "New Delhi · 30 Nov: US and Indian negotiators meet",
     "Two prices, one bag.",
-    "On 25 Nov the US proposed a tax of up to 25%, or 17% with a deal.",
+    "The US proposed a tax of 25%, or 17% with a deal. Most goods pay 10% extra now.",
     "What does that do to a shirt?",
     "Follow Rupee Mechanics for foresights on the stories that matter."
    ],
@@ -329,7 +329,7 @@
    "layout": "split-vertical",
    "medium": "texture",
    "wild": true,
-   "heading": "A deal puts India first.",
+   "heading": "Deal: lowest US tariff.",
    "openLine": "Which Indian companies feel it?",
    "pays": "slide 6: four listed exporters, their US sales and their 25-27 Nov moves",
    "art": "a departure board split hard into No deal | With a deal, five countries a row in split-flap cells; India's row is lit, 4th without a deal and 1st with one",
@@ -347,8 +347,8 @@
    ],
    "source": "claude:split-flap departure board over the cover's cotton weave",
    "copy": [
-    "Proposed rates, 25 Nov",
-    "A deal puts India first.",
+    "Proposed US tariff, 25 Nov",
+    "Deal: lowest US tariff.",
     "Which Indian companies feel it?"
    ],
    "cite": "notes.md F4 (Bangladesh, Cambodia 18%; China up to 20%; Vietnam up to 35%), F1, F2"
@@ -509,7 +509,7 @@
    }
   }
  ],
- "caption": "India's goods may pay 25% to enter the US, or 17% if India signs a trade deal. Talks are on in New Delhi from 30 to 2 December.\n\nIt is a proposal, not a deal. On 25 November the US Trade Representative proposed a tariff (a tax on imports) of up to 25% on Indian goods, 17% if India reaches a trade agreement. Bangladesh's proposed rate is 18%, China's up to 20%, Vietnam's up to 35%. So a deal would put India one point below Bangladesh. Comments on the proposal are due on 5 January 2027 and hearings begin on 25 January.\n\nFor example, on a ₹1,000 shirt the US tax would be ₹250 at 25%, ₹170 at 17% and ₹180 at Bangladesh's 18%. The US buyer pays it, then asks the maker for a cheaper price.\n\nGokaldas Exports gets about 75-80% of its sales from the US and Welspun Living more than 60%. The US is also India's biggest seafood buyer, about $2.3 billion in FY26: Avanti Feeds and Apex Frozen Foods are shrimp exporters. From 25 to 27 November Gokaldas Exports rose 3.4%, Welspun Living 3.2%, Avanti Feeds 1.9% and Apex Frozen Foods 1.9%, while the Nifty 50 fell 0.8%. No source ties those moves to the talks.\n\nSteel, aluminium, car parts, patented medicines and chips are outside this tariff.\n\nDeal by 2 December: yes or no? Say it in the comments. Follow Rupee Mechanics for foresights on the stories that matter.\n\nNot investment advice.",
+ "caption": "India's goods may pay 25% to enter the US, or 17% if India signs a trade deal. Talks are on in New Delhi from 30 November to 2 December.\n\nIt is a proposal, not a deal. On 25 November the US Trade Representative proposed a tariff (a tax on imports) of up to 25% on Indian goods, 17% if India reaches a trade agreement. Bangladesh's proposed rate is 18%, China's up to 20%, Vietnam's up to 35%. So a deal would put India one point below Bangladesh. Comments on the proposal are due on 5 January 2027 and hearings begin on 25 January.\n\nFor example, on a ₹1,000 shirt the US tax would be ₹250 at 25%, ₹170 at 17% and ₹180 at Bangladesh's 18%. The US buyer pays it, then asks the maker for a cheaper price.\n\nGokaldas Exports gets about 75-80% of its sales from the US and Welspun Living more than 60%. The US is also India's biggest seafood buyer, about $2.3 billion in FY26: Avanti Feeds and Apex Frozen Foods are shrimp exporters. From 25 to 27 November Gokaldas Exports rose 3.4%, Welspun Living 3.2%, Avanti Feeds 1.9% and Apex Frozen Foods 1.9%, while the Nifty 50 fell 0.8%. No source ties those moves to the talks.\n\nSteel, aluminium, car parts, patented medicines and chips are outside this tariff.\n\nDeal by 2 December: yes or no? Say it in the comments. Follow Rupee Mechanics for foresights on the stories that matter.\n\nNot investment advice.",
  "coverTest": {
   "claim": true,
   "tension": "decided",
