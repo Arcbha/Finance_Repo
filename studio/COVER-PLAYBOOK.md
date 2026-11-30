@@ -227,6 +227,15 @@ a fresh perspective: the picture's world is kept, its subject is recast as this 
   angle>"}`, `coverTest.artMedium` (the picture's medium), `coverTest.base` when the photo's pixels are used.
 - Pick it when the picture's world is right but its subject isn't this story.
 
+**The whole post follows the cover (editor 2026-11-30, on the tariff redo, E-080).** A photo cover (`artMedium: photo`) sets the post's
+language, not just slide 1: slides 2–8 are built from that photo and its world: crops and cut-outs of the photo itself (upscaled,
+`assets/crops/`), its dyed cloth / texture as grounds, its backdrop and its colours (the colorist measures the palette FROM the photo),
+the house type, studio light + grain. Never a flat code-drawn illustration beside it. Recipe that worked (india-us-tariff-25-or-17):
+crop the cleaned, upscaled photo (cloth, hand, sleeve, strap, bag) → each slide uses one crop as ground or window → a soft studio
+gradient + grain **under** the text (text must stay OCR-readable: a big dark photo block under small coloured text breaks the
+"Follow" gate: mask the photo away from the footer) → data as sized type (numerals, lists) rather than bar charts → colorist `approve` for any accent the
+photo's backdrop makes unreadable. Gate "Cover family" (carousel.py).
+
 Either mode: the editor's note is weighed as §7e says; colour still goes through the colorist (tokens that sit in the picture's own
 colours); never the picture's brand, copy or signature. Gate "Editor art kept" (engine/poster.py): mode declared; `keep` → the
 cleaned picture is an `<img>` in the poster; `reimagine` → `language.kept` + `language.fresh` written and `language.medium` =
