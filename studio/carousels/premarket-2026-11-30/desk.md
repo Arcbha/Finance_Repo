@@ -1,4 +1,6 @@
-# Desk-editor final: premarket-2026-11-30 (loop 2)
+# Desk-editor final: premarket-2026-11-30 (loop 3, with cold read)
+Facts re-verified on the rendered slides against notes.md (F3, F4, F6, F10, F13): no accuracy blockers, follow and CTA rules met, no tips.
+
+## Final
+Cold read: PASS - slides 5 and 6 now stand alone: slide 5 says the Iran war is ongoing and ties dearer crude to prices, rupee and borrowing costs; slide 6 gives each bullet its reason (Tata Sons board on restructuring/listing, its group firms, gold lenders, RBI checking gold-backed loans). Short bullets are clear. Slides 1-4, 7, 8 read cleanly in the contact sheet; follow slide is last, CTA on slide 7.
 Verdict: PASS
-Loop-1 fixes verified on the rendered slides: (1) slide 3 "Salesforce, Marvell results" removed; (2) "Thu ISM services" removed, labels now Tue JOLTS/ISM factories, Fri jobs report, 8-9 Dec Fed (all in F4); (3) slide 7 now "Tata Sons board in focus" with no day (matches F13).
-Rechecked: slide 7 RBI Fri 4 Dec matches F6; gap-up wording matches F3; follow and CTA rules met; no tips.

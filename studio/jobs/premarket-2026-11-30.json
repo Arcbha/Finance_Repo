@@ -34,14 +34,17 @@
   {
    "stage": "merge requested",
    "at": "2026-11-30T02:03:20Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-11-30T02:08:31Z"
   }
  ],
  "command": "/premarket 2026-11-30",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "desk-editor final",
- "updated": "2026-11-30T02:03:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-11-30T02:08:31Z",
  "branch": "main",
  "where": "github",
  "agent": "builder",
