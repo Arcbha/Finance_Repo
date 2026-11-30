@@ -174,7 +174,8 @@ This overrides "code-built only" (§7b), "a photo is raw material only" (§7c) a
 ## 7f. Small pictures come out full resolution (editor 2026-11-28: "I am uploading images in small resolution — Claude will redevelop parts of it as high resolution as per our benchmarks?")
 Bookmarks and editor art often arrive small (phone screenshots, saved thumbnails). Their size never limits the post: every post
 still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `supersample`). Whatever route §7d picks:
-- **Redraw** (the default): the parts you take — figure, pose, props, texture, composition — are rebuilt in code at full size; the
+- **A finished photo, mockup or poster is used, not redrawn** (editor 2026-11-30, §7g): upscale it below. **Redraw** (only for a sketch,
+  a drawing or an idea picture): the parts you take — figure, pose, props, texture, composition — are rebuilt in code at full size; the
   small picture is only the guide, so its pixels never reach the post.
 - **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
   link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
@@ -191,6 +192,22 @@ still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `super
 - Gate "Picture resolution" (poster.py) fails any `<img>` the browser blows up past ×1.25; `data-lowres-ok` only for a deliberate
   pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
 - Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.
+
+## 7g. Keep the editor's aesthetic — the picture is the base, not a brief (editor 2026-11-30, FIRM, E-079)
+Editor, on the tote-bag cover redrawn as flat SVG: "The artwork I had shared was already in the best shape just the text maybe needed
+to add … Just taking an idea of artwork like a girl holding the bag and drawing is not what we want to do, we want to use the same
+aesthetic play and design language as well."
+- When a bookmark / editor picture is chosen as the cover's base (`art choose`, 60 % share), take its **look**, not only its idea:
+  the photo, its light, material, crop, palette and type language stay. Our job is the story layer on it (the headline set in the
+  picture's own type style, the data, the brand chrome), plus only what its note asks.
+- Recipe: `python3 engine/upscale.py <art> --scale 4` → remove its old text, logos, signatures (inpaint/patch, `-clean.png`) →
+  frame to 1080×1350 @2× (full-bleed crop, or extend a flat ground) → `<img>` in poster.html → our type on it. Record
+  `coverTest.base` (that file), `route: "as-is" | "heavy-copy" | "mix"`, `build: "reference"`.
+- A code redraw (`code-rebuild` / `own`) only when the picture is itself a drawing or illustration (`coverTest.artIsDrawing: true`),
+  and then in the picture's own drawing style. Never a photo or mockup turned into flat 2D vector — bad vocabulary V-05.
+- Don't pile story props onto a picture that already reads; colour still goes through the colorist (pick tokens that sit in the
+  picture's own colours).
+- Gate "Editor art kept" (engine/poster.py).
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided

@@ -361,6 +361,24 @@ def audit(slug, d, spec, m, png):
                   if same else f"{me} · last: " + (", ".join(f"{k_} {s_}" for k_, s_ in last2) or "none"),
                   "COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own "
                   "character or object, the jeweller holding both stacks) both belong — never three covers in a row on one side")
+            # the editor's picture is kept, not redrawn flat (editor 2026-11-30, E-079, on the tote-bag cover: "The artwork I had
+            # shared was already in the best shape just the text maybe needed to add … we want to use the same aesthetic play and
+            # design language as well"): when an editor picture is the cover's base, its own pixels carry the post (as-is /
+            # heavy-copy / mix: upscaled, cleaned, our words in its type language); a code redraw only when the picture is itself
+            # a drawing (coverTest.artIsDrawing) — never a photo or mockup turned into flat 2D vector (BAD-VISUAL-VOCABULARY V-05).
+            born_ = str(spec.get("created") or "")
+            art_ = (ct.get("artwork") or {}).get("chose") or next((r for r in spec.get("references") or []
+                                                                    if "studio/editor-assets/" in str(r) or "studio/artwork/" in str(r)), None)
+            if art_ and born_ >= "2026-11-30":
+                html_ = (POSTERS / slug / spec.get("html", "poster.html")).read_text() if (POSTERS / slug / spec.get("html", "poster.html")).exists() else ""
+                base_ = str(ct.get("base") or "")
+                kp = []
+                if ct.get("route") in ("code-rebuild", "own") and not ct.get("artIsDrawing"):
+                    kp.append(f"route {ct.get('route')}: the editor's picture is a photo/mockup — use it (as-is · heavy-copy · mix), don't redraw it")
+                if ct.get("route") not in ("code-rebuild", "own") and not (base_ and base_ in html_):
+                    kp.append("coverTest.base (the upscaled, cleaned picture) is not an <img> in the poster")
+                check("Editor art kept", not kp, "; ".join(kp) or f"route {ct.get('route')} · base {base_ or 'drawing, redrawn'}",
+                      "COVER-PLAYBOOK §7g: the editor's picture is the base — upscale (engine/upscale.py), remove its old text/marks, set our words in its own type language")
             # the data becomes a world (editor 2026-11-29, on market-top5-nov26's glass ceiling: "empower our workflows that they can
             # independently create such visuals both in terms of thinking and visual independence … they were not prompted from my
             # side but it went to make it itself"): the artist writes the world it invented — COVER-PLAYBOOK §10. New covers only.

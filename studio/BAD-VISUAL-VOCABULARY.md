@@ -46,3 +46,11 @@ blue glows, a blue-violet peacock body).
   as accents on a fresher ground, never a violet-blue wash.
 - Checked by: studio/palettes/shelf.json verdict "wrong" (engine/palette_seeds.py check: accent + ground within ΔE 10 fail) and the colorist.
 
+
+### V-05 · Flat 2D vector redraw of the editor's photo — SVG people and hands (2026-11-30, midday-2026-11-30 cover v1)
+Editor, verbatim: "THe visual is so bad its same flat 2D hand drawn type of illustration which we wants to stop. The artwok I had shared was already in the best shape just the text maybe needed to add. See the hands you have drawn are actaully shitty. Just taking an idea of artwork like a girl holding the bag and draing is not what we wnat to do, we want to use the same aeasthic play and design language as well."
+- ✗ A flat-fill SVG person: headless torso as one flat shape, a stick-straight flat arm, a hand made of rounded-rect "fingers".
+- ✗ An editor photo or mockup (a real tote, a real model, real light and cloth) translated into flat 2D vector — same subject, the aesthetic thrown away.
+- ✗ Props added to "tell the story" on top of a picture that already told it (towel, collar, customs sticker on the tote).
+- Instead: the editor's picture itself is the base (COVER-PLAYBOOK §7g): upscale, remove its old text/marks, set our words in its own type language and colours; add only what the note asks.
+- Checked by: engine/poster.py gate "Editor art kept" (E-079).

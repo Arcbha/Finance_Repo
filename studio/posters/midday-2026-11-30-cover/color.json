@@ -70,8 +70,14 @@
   "rgba(10,46,51,0.14)",
   "rgba(7,63,71,0.6)",
   "rgba(255,122,107,0.35)",
-  "#FFF4F5"
+  "#FFF4F5",
+  "#BBCEDF"
  ],
  "carousel": "studio/carousels/midday-2026-11-30",
- "why": "Cover of the midday-2026-11-30 carousel, same palette (harbour-shrimp-one-point): a harbour-teal field (09535C to 127480, L* 32-45, mid-tone, not dark, after the dark premarket-2026-11-30 cover) where India's one coral rung (FF7A6B, ~5% of frame) slides down a sea-glass ladder (A6E3DA rivals, BFE0DC rungs, 073F47 shadow). Title FFF4EA 8.1:1; coral on display numerals only (3.4:1). Never a navy/violet wash (V-04), no flag colours. Approve 2026-11-30 (palette rotation + earth budget): the light world moved from earthy blush/cream FDEDE4/F8E1D6/FFF4EA + coral C8372E/B8322A to rose-shell paper FDEEF0/F9E0E6/FFF4F5 (hue < 50, not earth) + sea-glass E4F1F2, one shrimp-rose ink B8294A (dE >= 20 from evening-2026-11-29's B33A26); earth grounds 0; ink contrast 5.03-5.65:1, all >= the previous levels."
+ "why": "Cover of the midday-2026-11-30 carousel, same palette (harbour-shrimp-one-point): a harbour-teal field (09535C to 127480, L* 32-45, mid-tone, not dark, after the dark premarket-2026-11-30 cover) where India's one coral rung (FF7A6B, ~5% of frame) slides down a sea-glass ladder (A6E3DA rivals, BFE0DC rungs, 073F47 shadow). Title FFF4EA 8.1:1; coral on display numerals only (3.4:1). Never a navy/violet wash (V-04), no flag colours. Approve 2026-11-30 (palette rotation + earth budget): the light world moved from earthy blush/cream FDEDE4/F8E1D6/FFF4EA + coral C8372E/B8322A to rose-shell paper FDEEF0/F9E0E6/FFF4F5 (hue < 50, not earth) + sea-glass E4F1F2, one shrimp-rose ink B8294A (dE >= 20 from evening-2026-11-29's B33A26); earth grounds 0; ink contrast 5.03-5.65:1, all >= the previous levels.",
+ "cover_photo_ground": {
+  "hex": "#BBCEDF",
+  "source": "measured on studio/posters/midday-2026-11-30-cover/poster.png (2160x2700), mean of x110-170 y90-150 = rgb(187,206,223): the pale blue studio backdrop of the editor's own tote photo (bookmark 20261128-191440-shots-49), approved 2026-11-30 as found, not a new colorist choice",
+  "wordmark": "#0A2E33 on it 8.96:1"
+ }
 }

@@ -221,7 +221,13 @@
   "rgba(10,46,51,0.14)",
   "rgba(7,63,71,0.6)",
   "rgba(255,122,107,0.35)",
-  "#FFF4F5"
+  "#FFF4F5",
+  "#BBCEDF"
  ],
- "why": "Harbour and shrimp, one point: the deal is about shirts, towels and shrimp crossing the sea, so the hook world is cool harbour-teal water (a mid-dark colour field, L* 32-35, not black) where India's single rung is the one coral thing, the shrimp and the 1-point edge; the explainer flips to a warm shell-blush / sea-glass paper with the coral turned to ink. Extends COLOR.md's one-accent grammar into a new ground family (saturated teal field) and a coral accent absent from the last 5 posts (dE 33 from FF6A1F, 45 from FF9A1F, 87 from the last tariff post's 2D6A9F; 15 from the 26 Nov F3554A, outside the window, and on a different ground). Cover is mid-tone after today's dark espresso cover; dark grounds 2 (slides 3, 7), earth grounds 0. Type 8.1:1 / 10.7:1 on teal / petrol; coral 3.4:1 (display only) on 09535C, 4.6:1 on 073F47; shrimp-rose ink 4.6-4.8:1 on blush/cream, 5.2:1 on sea-glass; petrol ink 12.7:1; teal counter ink 5.8-6.1:1. Approve 2026-11-30 (palette rotation + earth budget): the light world moved from earthy blush/cream FDEDE4/F8E1D6/FFF4EA + coral C8372E/B8322A to rose-shell paper FDEEF0/F9E0E6/FFF4F5 (hue < 50, not earth) + sea-glass E4F1F2, one shrimp-rose ink B8294A (dE >= 20 from evening-2026-11-29's B33A26); earth grounds 0; ink contrast 5.03-5.65:1, all >= the previous levels."
+ "why": "Harbour and shrimp, one point: the deal is about shirts, towels and shrimp crossing the sea, so the hook world is cool harbour-teal water (a mid-dark colour field, L* 32-35, not black) where India's single rung is the one coral thing, the shrimp and the 1-point edge; the explainer flips to a warm shell-blush / sea-glass paper with the coral turned to ink. Extends COLOR.md's one-accent grammar into a new ground family (saturated teal field) and a coral accent absent from the last 5 posts (dE 33 from FF6A1F, 45 from FF9A1F, 87 from the last tariff post's 2D6A9F; 15 from the 26 Nov F3554A, outside the window, and on a different ground). Cover is mid-tone after today's dark espresso cover; dark grounds 2 (slides 3, 7), earth grounds 0. Type 8.1:1 / 10.7:1 on teal / petrol; coral 3.4:1 (display only) on 09535C, 4.6:1 on 073F47; shrimp-rose ink 4.6-4.8:1 on blush/cream, 5.2:1 on sea-glass; petrol ink 12.7:1; teal counter ink 5.8-6.1:1. Approve 2026-11-30 (palette rotation + earth budget): the light world moved from earthy blush/cream FDEDE4/F8E1D6/FFF4EA + coral C8372E/B8322A to rose-shell paper FDEEF0/F9E0E6/FFF4F5 (hue < 50, not earth) + sea-glass E4F1F2, one shrimp-rose ink B8294A (dE >= 20 from evening-2026-11-29's B33A26); earth grounds 0; ink contrast 5.03-5.65:1, all >= the previous levels.",
+ "cover_photo_ground": {
+  "hex": "#BBCEDF",
+  "source": "measured on studio/posters/midday-2026-11-30-cover/poster.png (2160x2700), mean of x110-170 y90-150 = rgb(187,206,223): the pale blue studio backdrop of the editor's own tote photo (bookmark 20261128-191440-shots-49), approved 2026-11-30 as found, not a new colorist choice",
+  "wordmark": "#0A2E33 on it 8.96:1"
+ }
 }

@@ -4,33 +4,16 @@
    "role": "headline",
    "text": "India’s US tariff",
    "px": 44,
-   "l": 244.0291748046875,
-   "r": 512.1536254882812,
-   "t": 570.475830078125,
-   "b": 621.9137573242188,
+   "l": 349.56890869140625,
+   "r": 656.9503173828125,
+   "t": 626.4847412109375,
+   "b": 673.6964721679688,
    "cite": "",
    "bleed": false,
    "hero": false,
    "sub": false,
    "fams": [
-    "Instrument Sans"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "headline",
-   "text": "25% or 17%?",
-   "px": 239.636,
-   "l": 246.5979766845703,
-   "r": 778.9544830322266,
-   "t": 655.3613891601562,
-   "b": 1101.070556640625,
-   "cite": "US Trade Representative proposal, 25 Nov 2026 (up to 25%; 17% with a trade agreement) + Baker McKenzie / KPMG tables",
-   "bleed": false,
-   "hero": true,
-   "sub": false,
-   "fams": [
-    "Instrument Sans"
+    "Inter"
    ],
    "squeeze": 0
   },
@@ -38,50 +21,16 @@
    "role": "headline",
    "text": "Decided this week.",
    "px": 44,
-   "l": 259.97418212890625,
-   "r": 601.0701904296875,
-   "t": 1139.27734375,
-   "b": 1192.7535400390625,
+   "l": 353.778564453125,
+   "r": 741.7805786132812,
+   "t": 1027.618408203125,
+   "b": 1075.6744384765625,
    "cite": "",
    "bleed": false,
    "hero": false,
    "sub": false,
    "fams": [
-    "Instrument Sans"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "Made in India",
-   "px": 28,
-   "l": 687.1029052734375,
-   "r": 860.7098999023438,
-   "t": 440.7112121582031,
-   "b": 475.1243896484375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Satoshi"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "Ship to: United States",
-   "px": 22,
-   "l": 688.275634765625,
-   "r": 906.780517578125,
-   "t": 495.75653076171875,
-   "b": 526.706787109375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Satoshi"
+    "Inter"
    ],
    "squeeze": 0
   }
@@ -89,16 +38,16 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "weave.png",
+   "src": "photo.png",
    "nat": [
     2160,
     2700
    ],
    "shown": [
-    1117,
-    1380
+    1080,
+    1350
    ],
-   "up": 1.03,
+   "up": 1,
    "ok": false
   }
  ]
