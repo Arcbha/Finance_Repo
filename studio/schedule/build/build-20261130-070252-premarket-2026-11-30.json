@@ -5,9 +5,14 @@
   "item": "2026-11-30-premarket",
   "prefer": "main",
   "added": "2026-11-30T07:02:52+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-11-30T07:02:56+05:30",
   "started": "2026-11-30T07:05:00+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "PASS",
+  "preview": "studio/carousels/premarket-2026-11-30/contact.jpg",
+  "summary": "premarket-2026-11-30 · premarket · audit PASS () · Indian shares may open higher before RBI's rate decision",
+  "finished": "2026-11-30T07:38:36+05:30"
 }
