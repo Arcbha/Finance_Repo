@@ -1,7 +1,7 @@
 {
  "date": "2026-11-30",
  "edition": "midday",
- "status": "building",
+ "status": "built",
  "made": "2026-11-30T11:50:00+05:30",
  "decide_by": "2026-11-30T12:30:00+05:30",
  "excluded": [
@@ -119,5 +119,6 @@
  ],
  "chosen": "c2",
  "chosen_at": "2026-11-30T12:32:41+05:30",
- "by": "scheduler"
+ "by": "scheduler",
+ "slug": "india-us-tariff-25-or-17"
 }
