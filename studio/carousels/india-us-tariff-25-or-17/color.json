@@ -1,0 +1,90 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "flat-to-hopeful: a proposal, not a shock; exporters +3.4/+3.2/+1.9/+1.9 % (25-27 Nov) while the Nifty fell 0.8 %. A 1-point edge: the coral stays warm and clear, never a blaze",
+  "news": "trade policy mid-negotiation (talks 30 Nov - 2 Dec): sober, airy, clean; a lookbook calm instead of a crisis palette",
+  "brand": "no brand owns it; tricolour and US red-white-blue avoided; the 'brand' of this post is the editor's approved cover photo, so every colour is lifted from that photo",
+  "sector": "garments, towels, shrimp: real cotton (the dip-dye tote, the coral tee, the cream shorts) and a pale studio backdrop; materials are the grounds only as photographed cloth, never brown",
+  "moment": "a Monday of talks in Delhi; no festival, results-season calm",
+  "hook_word": "25% OR 17%: the cover prints 17 in tee-coral on the deep end of the dye; the coral is the one warm thing in a cool cotton world"
+ },
+ "seeds": {
+  "used": ["p0007", "p0468"],
+  "how": "Measured on poster.png first (backdrop BBCEDF, dye A5CFEA > 7AA4B1 > 59848C > 3F5D62 > 1D343B, tee E78D81, shorts DFDEDA). p0007 gave one relationship: a single coral-red spike set against a pale aqua > steel blue > deep blue ladder; mapped onto the tote's dip-dye ladder (its hexes not taken, nearest token dE 6.8). p0468 gave coral-pink beside pale mint/sea-glass: taken as the tee-coral FIELD for the wild slide with sea-glass BFE0DC as the soft type on deep; its peach and lime dropped. Re-weighted 60 powder backdrop / 30 petrol dye / 10 coral (field slide aside)."
+ },
+ "theme": "dip-dye-lookbook",
+ "accent": "#FF7A6B",
+ "accent_note": "tee coral: 5.13:1 on petrol 1D343B (body-safe there), 1.6:1 on the backdrop so on light grounds the coral thread switches to the ink 9E2B2E",
+ "accent_ink_light": "#9E2B2E",
+ "counter": "#A5CFEA",
+ "counter_note": "the no-deal 25 %: the dye's pale sky end A5CFEA on deep grounds (7.9:1); on light grounds petrol 2F5560 (5.0:1); never coral",
+ "counter_ink_light": "#2F5560",
+ "gain": "#9E2B2E",
+ "loss": "#3A5862",
+ "gain_deep": "#FF7A6B",
+ "loss_deep": "#A5CFEA",
+ "gain_loss_note": "slide 6 (light): +3.4/+3.2/+1.9/+1.9 in coral ink 9E2B2E with + and an up mark (4.58:1); Nifty -0.8 in slate-petrol 3A5862 with - and a down mark (4.73:1). Colour never carries direction alone.",
+ "ground": ["#BBCEDF", "#1D343B"],
+ "base": "#BBCEDF",
+ "ground_light": "#BBCEDF",
+ "ground_light_alt": "#DCE6EF",
+ "ground_deep": "#1D343B",
+ "ground_deep_alt": "#2A474E",
+ "ground_field": "#E78D81",
+ "dye": ["#A5CFEA", "#7AA4B1", "#59848C", "#3F5D62", "#1D343B"],
+ "dye_stops": "A5CFEA 0% · 7AA4B1 30% · 59848C 50% · 3F5D62 72% · 1D343B 100% (top light, bottom deep, as the tote)",
+ "type": "#0A2E33",
+ "type_light": "#0A2E33",
+ "type_soft_light": "#3A5862",
+ "type_deep": "#FFF4EA",
+ "type_soft": "#BFE0DC",
+ "type_soft_deep": "#BFE0DC",
+ "plate_light": "#DCE6EF",
+ "plate_deep": "#2A474E",
+ "hairline_light": "rgba(10,46,51,0.18)",
+ "hairline_deep": "rgba(255,244,234,0.22)",
+ "shadow_light": "rgba(10,46,51,0.28)",
+ "chrome_light": "#0A2E33",
+ "chrome_deep": "#FFF4EA",
+ "vars": {
+  "light": {"g0": "#BBCEDF", "g1": "#DCE6EF", "ink": "#0A2E33", "soft": "#3A5862", "acc": "#9E2B2E", "paper": "#DCE6EF", "cnt": "#2F5560", "plate": "#DCE6EF", "hl": "rgba(10,46,51,0.18)", "tint": "#A5CFEA", "shadow": "rgba(10,46,51,0.28)", "btn": "#0A2E33", "cardInk": "#0A2E33", "cardSoft": "#3A5862", "cardAcc": "#9E2B2E", "shd": "rgba(10,46,51,0.28)"},
+  "deep": {"g0": "#3F5D62", "g1": "#1D343B", "ink": "#FFF4EA", "soft": "#BFE0DC", "acc": "#FF7A6B", "paper": "#2A474E", "cnt": "#A5CFEA", "plate": "#2A474E", "hl": "rgba(255,244,234,0.22)", "tint": "#59848C", "shadow": "rgba(10,46,51,0.5)", "btn": "#FFF4EA", "cardInk": "#0A2E33", "cardSoft": "#3A5862", "cardAcc": "#9E2B2E", "shd": "rgba(10,46,51,0.5)"},
+  "field": {"g0": "#E78D81", "g1": "#E78D81", "ink": "#0A2E33", "soft": "#0A2E33", "acc": "#1D343B", "paper": "#DCE6EF", "cnt": "#0A2E33", "plate": "#1D343B", "hl": "rgba(10,46,51,0.22)", "tint": "#BFE0DC", "shadow": "rgba(10,46,51,0.28)", "btn": "#0A2E33", "cardInk": "#FFF4EA", "cardSoft": "#BFE0DC", "cardAcc": "#FF7A6B", "shd": "rgba(10,46,51,0.28)"},
+  "note": "light = slides 3, 6, 8; deep = slides 2, 4, 7; field = slide 5. On the deep vars g0>g1 is the dye's lower half (gradient top to bottom). btn text = the opposite ink. cardInk/cardSoft/cardAcc = a pale DCE6EF card placed on a deep slide; on the field slide the card is the deep dye cut-out (1D343B) with cream type and coral."
+ },
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.01,colorbalance=rs=-0.02:gs=0.00:bs=0.03:rh=0.02:gh=0.01:bh=-0.01,vignette=PI/8,noise=alls=3:allf=t",
+ "grade_note": "studio-lookbook softness: low contrast, airy gamma, cool petrol shadows / faintly warm highlights for skin and the coral; light grain 3, a barely-there vignette; no crushed black point (the deepest token is the dye's 1D343B, L* 20)",
+ "cover": {
+  "ground": ["#BBCEDF"],
+  "title": "#FFF4EA",
+  "title_soft": "#BFE0DC",
+  "kicker": "#FF7A6B",
+  "chrome": "#0A2E33",
+  "note": "editor-approved tote photo, measured: backdrop BBCEDF, print FFF4EA / BFE0DC, 17 % in FF7A6B, chrome 0A2E33; unchanged"
+ },
+ "explainer": {
+  "ground": ["#1D343B", "#BBCEDF"],
+  "type": "#FFF4EA",
+  "accent_role": "coral thread: printed 17 on the cover > display numerals FF7A6B on the petrol dye > ink 9E2B2E on the powder backdrop > the coral tee itself as the wild slide's field",
+  "counter_role": "the no-deal 25 % in the dye's pale sky A5CFEA on deep, petrol 2F5560 on light"
+ },
+ "slides": {
+  "2": {"ground": ["#3F5D62", "#1D343B"], "ink": "#FFF4EA", "soft": "#BFE0DC", "accent": "#FF7A6B", "counter": "#A5CFEA", "palette": {"ground": "#1D343B", "accent": "#FF7A6B"}, "note": "full-bleed dip-dye cloth, deep half"},
+  "3": {"ground": ["#BBCEDF", "#C6D6E4"], "ink": "#0A2E33", "soft": "#3A5862", "accent": "#9E2B2E", "counter": "#2F5560", "follow": "#9E2B2E", "palette": {"ground": "#BBCEDF", "accent": "#9E2B2E"}, "note": "signature art: product photos (shirt, towels, shrimp) on the powder backdrop with the tote cut-out; follow footer in coral ink 9E2B2E (4.6:1)"},
+  "4": {"ground": ["#59848C", "#1D343B"], "ink": "#FFF4EA", "soft": "#BFE0DC", "accent": "#FF7A6B", "counter": "#A5CFEA", "palette": {"ground": "#1D343B", "accent": "#FF7A6B"}, "note": "dye cloth, mid-to-deep; type sits in the lower deep half (FFF4EA 12.1:1 on 1D343B, 4.9:1 at the 4B7177 band, keep type below it)"},
+  "5": {"ground": ["#E78D81", "#E08376"], "ink": "#0A2E33", "soft": "#0A2E33", "accent": "#1D343B", "counter": "#FFF4EA", "palette": {"ground": "#E78D81", "accent": "#1D343B"}, "note": "WILD: the coral tee as a full-bleed cotton field with the deep dye tote cut-out on it (the cover's own relationship, enlarged); petrol ink 5.9:1; cream only inside the tote cut-out"},
+  "6": {"ground": ["#BBCEDF", "#C6D6E4"], "ink": "#0A2E33", "soft": "#3A5862", "accent": "#9E2B2E", "counter": "#2F5560", "gain": "#9E2B2E", "loss": "#3A5862", "palette": {"ground": "#BBCEDF", "accent": "#9E2B2E"}},
+  "7": {"ground": ["#2A474E", "#1D343B"], "ink": "#FFF4EA", "soft": "#BFE0DC", "accent": "#FF7A6B", "counter": "#A5CFEA", "palette": {"ground": "#1D343B", "accent": "#FF7A6B"}, "note": "closing + CTA on the folded deep dye"},
+  "8": {"ground": ["#DCE6EF", "#E8EFF5"], "ink": "#0A2E33", "soft": "#3A5862", "accent": "#9E2B2E", "counter": "#2F5560", "palette": {"ground": "#DCE6EF", "accent": "#9E2B2E"}, "note": "solo follow slide: the backdrop lit brighter (L* 91)"}
+ },
+ "approved": [
+  "#BBCEDF", "#C6D6E4", "#DCE6EF", "#E8EFF5",
+  "#A5CFEA", "#7AA4B1", "#59848C", "#4B7177", "#3F5D62", "#2A474E", "#1D343B",
+  "#E78D81", "#E08376", "#DFDEDA",
+  "#FFF4EA", "#BFE0DC", "#FF7A6B", "#9E2B2E",
+  "#0A2E33", "#3A5862", "#2F5560",
+  "rgba(10,46,51,0.18)", "rgba(10,46,51,0.22)", "rgba(10,46,51,0.28)", "rgba(10,46,51,0.5)",
+  "rgba(255,244,234,0.22)", "rgba(255,122,107,0.35)", "rgba(187,206,223,0)"
+ ],
+ "why": "Dip-dye lookbook: every colour is the cover photo's own, measured, so slides 2-8 feel like more frames of the same studio shoot. Powder backdrop BBCEDF (L* 82) is the light world; the tote's petrol dye 1D343B (L* 20, blue-green, not earth, not navy/violet) the deep world, with the dye ladder as gradients; the tee coral is the single warm thread (display + body on petrol at 5.1:1, ink 9E2B2E on the backdrop at 4.6:1) and once a whole cotton field on the wild slide. Grounds alternate light/deep, neighbour dE 50-71 (>= 25). Dark grounds 3 (slides 2, 4, 7), earth 0, cover light. Differs from the midday-2026-11-30 version it replaces (harbour teal field 09535C + rose-shell paper + rose ink B8294A): powder-blue light world, a darker petrol dye, cotton coral field, ink 9E2B2E (dE 15 from B8294A, 14 from evening-2026-11-29's B33A26). The FF7A6B accent is shared with that post by design: it is printed on the editor-approved cover."
+}

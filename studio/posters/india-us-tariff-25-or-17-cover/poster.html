@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#09535C}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+/* the editor's tote photo itself (route as-is): Real-ESRGAN x4, the old print removed, full-bleed 4:5 */
+.photo{position:absolute;left:0;top:0;width:1080px;height:1350px}
+/* the print: flush-left neo-grotesk stack in the bag's dark half, like the photo's own print, set a touch onto the cloth */
+.print{position:absolute;left:352px;top:0;width:560px;height:1350px;transform-origin:352px 860px;transform:rotate(-0.6deg);
+  font-family:'Inter',Arial,sans-serif;color:#BFE0DC;white-space:nowrap;filter:blur(.25px);opacity:.96}
+.print div{position:absolute;left:0}
+#nums{top:0;left:0}
+#lead{top:626px;font-size:44px;font-weight:500;letter-spacing:-0.015em;line-height:1}
+#n1{top:700px;font-size:144px;font-weight:600;letter-spacing:-0.045em;line-height:.9;color:#FFF4EA}
+#n1 .or{font-size:.5em;font-weight:500;letter-spacing:-0.02em;color:#BFE0DC;padding-left:.12em}
+#n2{top:862px;font-size:144px;font-weight:600;letter-spacing:-0.045em;line-height:.9;color:#FF7A6B}
+#tail{top:1028px;font-size:44px;font-weight:500;letter-spacing:-0.015em;line-height:1}
+</style></head>
+<body><div class="stage"><div id="cam" style="position:absolute;inset:0;transform-origin:560px 860px">
+  <img class="photo" src="build/photo.png" alt="">
+  <div class="print">
+    <div id="lead" data-t="headline">India’s US tariff</div>
+    <div id="nums" data-t="figure" data-hero data-cite="notes.md F1, F2"><div id="n1">25%<span class="or">or</span></div>
+    <div id="n2">17%?</div></div>
+    <div id="tail" data-t="headline">Decided this week.</div>
+  </div>
+</div></div>
+<script>
+/* cover loop: a slow breathing push-in on the photo and its print; t = 0 and t = 1 are the finished poster */
+window.coverLoop = async (t) => {
+  const k = Math.sin(t * Math.PI) ** 2;
+  document.getElementById('cam').style.transform = `scale(${(1 + 0.035 * k).toFixed(4)})`;
+};
+</script>
+</body></html>
