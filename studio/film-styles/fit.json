@@ -1,5 +1,5 @@
 {
- "_about": "Hand-tagged fit of each Lemo-Opuscar style for Rupee Mechanics reels. prior 0-3 = how naturally it carries markets news (0 rarely, 3 made for it); sections = S2 explainer / S3 set piece; story/sector = vocabularies in engine/film_style.py. Hand fields: prior, sections, story, sector, idea. Auto fields (python3 engine/film_style.py index): name, category, tone, needs, demo.",
+ "_about": "Hand-tagged fit of each Lemo-Opuscar style for The Rupee Magazine reels. prior 0-3 = how naturally it carries markets news (0 rarely, 3 made for it); sections = S2 explainer / S3 set piece; story/sector = vocabularies in engine/film_style.py. Hand fields: prior, sections, story, sector, idea. Auto fields (python3 engine/film_style.py index): name, category, tone, needs, demo.",
  "styles": {
   "archive-lighttable": {
    "prior": 2,

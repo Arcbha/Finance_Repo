@@ -1,6 +1,6 @@
 ---
 name: film-style
-description: Choose and suggest the right film / animation style for a Rupee Mechanics reel section from the 99-style Lemo-Opuscar library (studio/film-styles), matched to the story and kept in rotation so no style repeats too often. Use at /reel stage C before the colorist and section directors, at /storyboard for Remotion reels, whenever the editor asks "which style / animation should this reel use", "suggest a style", "use one of the Lemo styles", or names a style for a reel.
+description: Choose and suggest the right film / animation style for a reel for The Rupee Magazine section from the 99-style Lemo-Opuscar library (studio/film-styles), matched to the story and kept in rotation so no style repeats too often. Use at /reel stage C before the colorist and section directors, at /storyboard for Remotion reels, whenever the editor asks "which style / animation should this reel use", "suggest a style", "use one of the Lemo styles", or names a style for a reel.
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). A style is a grammar to learn, not a template to fill: take its medium, motion signature and logic, then make frames its demo never showed, for this story.
 

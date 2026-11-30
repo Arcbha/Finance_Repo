@@ -1,4 +1,4 @@
-# reanimate in the Rupee Mechanics studio
+# reanimate in The Rupee Magazine studio
 
 Vendored from github.com/NiazMorshed2007/reanimate (MIT, LICENSE kept) on 2026-10-30 at the editor's request.
 The skill is written for websites; the studio uses it on **reference videos** to measure motion and to check that our

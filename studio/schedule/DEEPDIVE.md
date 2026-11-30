@@ -72,12 +72,12 @@ named companies, the closest practical capital-market or sector impact (sector i
 |---|---|---|
 | 1 | `signature` | cover: the claim about this ONE subject (COVER-PLAYBOOK) |
 | 2 | `data` / `proof` | lock-in: the one number that makes it matter today |
-| 3 | `signature-follow` | what happened / the context, + Follow Rupee Mechanics (engine/CAROUSEL.md § Slide 3) |
+| 3 | `signature-follow` | what happened / the context, + Follow The Rupee Magazine (engine/CAROUSEL.md § Slide 3) |
 | 4 | `explainer` | the mechanism: how it works (the business, the rate, the supply chain) |
 | 5 | `wild` | the non-obvious insight (rehook) — what most coverage missed |
 | 6 | `data` / `proof` | the evidence: history, peers, the trend |
 | 7 | `explainer` + `cta` | what it means and what to watch next (dates, levels, triggers) + the closing line and CTA |
-| 8 | `end` + `follow` | the solo follow slide |
+| 8 | `end` + `follow` | the solo follow slide: its own head + sub from this subject (studio/follow/README.md, `follow.py check`) |
 Slugs `midday-<date>` and `evening-<date>`. Two sources per figure, ET/Mint + a primary source, no buy/sell calls (SEBI),
 the outlet never named on screen. A post is ready only with the engine audit PASS and the desk-editor PASS.
 

@@ -167,7 +167,7 @@ def main():
         return ["| gate | wants |", "|---|---|"] + [f"| {n} | {w} |" for n, w in rows]
 
     used = {n for n, _ in CAROUSEL_STEPS} | {n for n, _ in REEL_STEPS}
-    L = ["# Rupee Mechanics — the studio rulebook",
+    L = ["# The Rupee Magazine — the studio rulebook",
          f"_Generated from the repo by engine/whitepaper.py · {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · never edited by hand._", "",
          "## Carousels",
          "Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` "

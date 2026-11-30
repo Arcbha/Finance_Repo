@@ -1,6 +1,6 @@
-# Rupee Mechanics Studio
+# The Rupee Magazine Studio
 
-A production setup for Rupee Mechanics reels: your design system running on **Remotion** (React → MP4), voice and SFX from the **ElevenLabs API** through scripts, and **OpenCode** agents on **cheap Chinese models** doing the work. It has no 5-hour lockout and no manual download/re-upload loop.
+A production setup for The Rupee Magazine reels: your design system running on **Remotion** (React → MP4), voice and SFX from the **ElevenLabs API** through scripts, and **OpenCode** agents on **cheap Chinese models** doing the work. It has no 5-hour lockout and no manual download/re-upload loop.
 
 ```
 news screenshot ─► /script (director) ─► /vo ─► /storyboard (director) ─► /build (builder) ─► npm run studio  (you look)
@@ -91,7 +91,7 @@ opencode.json             models + permissions
 .opencode/agents/         director · builder · auditor
 .opencode/commands/       /new-reel /script /vo /storyboard /build /audio /render /audit
 .devcontainer/            Codespaces setup: FFmpeg, OpenCode, Remotion; OpenCode web auto-starts on port 4096
-design-system/            your Rupee Mechanics system: tokens, fonts, guidelines (patched for this pipeline), reference assets
+design-system/            The Rupee Magazine's system: tokens, fonts, guidelines (patched for this pipeline), reference assets
 src/ds/                   the component library in Remotion (CATALOG.md = the index)
 scripts/                  vo · sfx · mix · remotion (studio/still/render) · qa · audit · new-reel
 reels/_template/          what /new-reel copies
@@ -111,5 +111,5 @@ reels/demo-acme/          complete worked example (fictional company, DEMO DATA 
 
 - This kit was assembled without internet access to the npm registry, so **`npm install` + Remotion haven't been run here**. The components, the demo reel and all the scripts were exercised in a stand-in harness (same React code, real Chrome, real FFmpeg): stills, a full 32s render, the mix, QA and the audit all ran. If the first `npm run studio` shows an error, paste it to the builder agent; it will be a small fix.
 - The model IDs are from OpenRouter's catalogue on 25 Sep 2026. Confirm them with `/models`.
-- Remotion is free for individuals and companies of up to 3 people. Check remotion.dev/license if Rupee Mechanics grows past that.
+- Remotion is free for individuals and companies of up to 3 people. Check remotion.dev/license if The Rupee Magazine grows past that.
 - Satoshi is under the ITF Free Font License (free, but read it before commercial use). Inter is OFL.

@@ -1,6 +1,6 @@
 # Price-action beat — required in every market-news reel
 
-Every Rupee Mechanics reel about a listed company must carry **one dedicated
+Every reel for The Rupee Magazine about a listed company must carry **one dedicated
 price-action screen**. It is not optional and it is not the same thing as a
 number dropped into another beat.
 
