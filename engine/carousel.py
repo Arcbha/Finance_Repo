@@ -844,11 +844,36 @@ def delta_e(a, b):
     return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
 
 
+_REPL = None
+
+
+def replaced_by():
+    """a redo under a new name (editor 2026-11-30: the tariff deep dive redone as india-us-tariff-25-or-17, "save it without the
+    date"): carousel.json / poster.json "replaces": "<old slug>" makes the old one a draft of the new — never a rival post"""
+    global _REPL
+    if _REPL is None:
+        _REPL = {}
+        for d_, name in ((ROOT / "studio/carousels", "carousel.json"), (ROOT / "studio/posters", "poster.json")):
+            for f_ in d_.glob(f"*/{name}"):
+                try:
+                    r_ = json.loads(f_.read_text()).get("replaces")
+                except Exception:  # noqa: BLE001
+                    continue
+                for old_ in ([r_] if isinstance(r_, str) else (r_ or [])):
+                    _REPL[re.sub(r"-v\d+$", "", old_)] = f_.parent.name
+    return _REPL
+
+
+def post_id(x):
+    b_ = re.sub(r"-v\d+$", "", str(x))
+    return replaced_by().get(b_, b_)
+
+
 def same_post(a, b):
-    """a rebuild (<slug>-v2, -v3) replaces its earlier versions, which never publish: rotation gates compare a post with OTHER
-    posts, never with its own drafts (2026-11-29: midday-2026-11-29-v2 failed font/follow rotation against v1, the draft it replaces)"""
-    base = lambda x: re.sub(r"-v\d+$", "", str(x))
-    return base(a) == base(b)
+    """a rebuild (<slug>-v2, -v3, or a renamed redo with "replaces") replaces its earlier versions, which never publish: rotation
+    gates compare a post with OTHER posts, never with its own drafts (2026-11-29: midday-2026-11-29-v2 failed font/follow rotation
+    against v1, the draft it replaces)"""
+    return post_id(a) == post_id(b)
 
 
 def palette_history(slug, n_posts=5, n_reels=5):
@@ -1831,7 +1856,7 @@ def audit(slug, d, spec, slides, theme, meas):
         body_ix = list(range(2, N_ - 1))          # slides 2 … the CTA slide (cover and solo follow aside)
         hist = []                                  # earlier posts, newest first: (slug, spec)
         for f in (ROOT / "studio/carousels").glob("*/carousel.json"):
-            if f.parent.name == slug:
+            if same_post(f.parent.name, slug):
                 continue
             try:
                 o = json.loads(f.read_text())

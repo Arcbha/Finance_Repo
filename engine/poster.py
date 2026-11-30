@@ -241,6 +241,15 @@ def registry():
     return json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
 
 
+def replaced(slug):
+    """the posters this one redoes under a new name (poster.json "replaces", editor 2026-11-30): its own drafts, never rivals"""
+    try:
+        r = json.loads((POSTERS / slug / "poster.json").read_text()).get("replaces")
+    except Exception:  # noqa: BLE001
+        return set()
+    return set([r] if isinstance(r, str) else (r or []))
+
+
 def ref_ids():
     try:
         return {c["id"] for c in json.loads(INDEX.read_text())["cards"]}
@@ -350,7 +359,7 @@ def audit(slug, d, spec, m, png):
             prev = []
             for k_, v_ in sorted(registry().items(), key=lambda kv: kv[1].get("date", "")):
                 pj_ = POSTERS / k_ / "poster.json"
-                if k_ == slug or v_.get("for") != "carousel-cover" or not pj_.exists():
+                if k_ == slug or k_ in replaced(slug) or v_.get("for") != "carousel-cover" or not pj_.exists():
                     continue
                 m_ = ((json.loads(pj_.read_text()).get("coverTest") or {}).get("story") or {}).get("mode")
                 if side(m_):
@@ -405,7 +414,7 @@ def audit(slug, d, spec, m, png):
                       "this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone "
                       "tells the claim} and ≥ 1 concept made from the story with no reference")
 
-    reg = {k: v for k, v in registry().items() if k != slug}
+    reg = {k: v for k, v in registry().items() if k != slug and k not in replaced(slug)}
     if spec["mode"] == "learn":
         refs = spec.get("references", [])
         known = ref_ids()

@@ -48,7 +48,16 @@ WINDOW, REST_AT, SKEL_N, SKEL_MAX = 5, 2, 6, 0.40
 
 
 def base(x):
-    return re.sub(r"-v\d+$", "", str(x))
+    """one post id: a -vN rebuild, or a renamed redo whose carousel.json says "replaces": "<old>" (editor 2026-11-30)"""
+    b = re.sub(r"-v\d+$", "", str(x))
+    for f in CAR.glob("*/carousel.json"):
+        try:
+            r = json.loads(f.read_text()).get("replaces")
+        except Exception:  # noqa: BLE001
+            continue
+        if b in ([r] if isinstance(r, str) else (r or [])):
+            return f.parent.name
+    return b
 
 
 def recent(slug, n):
