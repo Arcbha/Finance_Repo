@@ -142,6 +142,8 @@
   },
   "lineage": "Note taken as given: the bag's text replaced by the headline. Everything else is the editor's photo: crop, light, dip-dye cloth, coral shirt. v1 (a flat 2D code redraw) was rejected by the editor and replaced.",
   "contrastNote": "measured on poster.png: cream print vs the cloth between the letters; hero line 11.7, lead line 7.7, last line 12.7",
-  "base": "build/photo.png"
+  "base": "build/photo.png",
+  "mode": "keep",
+  "artMedium": "photo"
  }
 }

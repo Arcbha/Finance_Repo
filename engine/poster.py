@@ -366,6 +366,7 @@ def audit(slug, d, spec, m, png):
             # design language as well"): when an editor picture is the cover's base, its own pixels carry the post (as-is /
             # heavy-copy / mix: upscaled, cleaned, our words in its type language); a code redraw only when the picture is itself
             # a drawing (coverTest.artIsDrawing) — never a photo or mockup turned into flat 2D vector (BAD-VISUAL-VOCABULARY V-05).
+            # Two modes (editor 2026-11-30): keep = the picture as it is + our words; reimagine = its visual language, a fresh angle.
             born_ = str(spec.get("created") or "")
             art_ = (ct.get("artwork") or {}).get("chose") or next((r for r in spec.get("references") or []
                                                                     if "studio/editor-assets/" in str(r) or "studio/artwork/" in str(r)), None)
@@ -373,12 +374,22 @@ def audit(slug, d, spec, m, png):
                 html_ = (POSTERS / slug / spec.get("html", "poster.html")).read_text() if (POSTERS / slug / spec.get("html", "poster.html")).exists() else ""
                 base_ = str(ct.get("base") or "")
                 kp = []
-                if ct.get("route") in ("code-rebuild", "own") and not ct.get("artIsDrawing"):
-                    kp.append(f"route {ct.get('route')}: the editor's picture is a photo/mockup — use it (as-is · heavy-copy · mix), don't redraw it")
-                if ct.get("route") not in ("code-rebuild", "own") and not (base_ and base_ in html_):
-                    kp.append("coverTest.base (the upscaled, cleaned picture) is not an <img> in the poster")
-                check("Editor art kept", not kp, "; ".join(kp) or f"route {ct.get('route')} · base {base_ or 'drawing, redrawn'}",
-                      "COVER-PLAYBOOK §7g: the editor's picture is the base — upscale (engine/upscale.py), remove its old text/marks, set our words in its own type language")
+                mode_ = ct.get("mode") or ("keep" if ct.get("route") == "as-is" else None)   # §7g: keep (the tote) | reimagine (Dino TV, F1 garage)
+                lang_ = ct.get("language") or {}
+                photo_ = str(ct.get("artMedium") or ("illustration" if ct.get("artIsDrawing") else "photo")).lower() == "photo"
+                if mode_ not in ("keep", "reimagine"):
+                    kp.append('coverTest.mode missing: "keep" (the picture itself + our words) or "reimagine" (same visual language, fresh angle)')
+                elif mode_ == "keep":
+                    if not (base_ and base_ in html_):
+                        kp.append("keep: coverTest.base (the upscaled, cleaned picture) is not an <img> in the poster")
+                else:
+                    kp += [f"reimagine: coverTest.language.{k_} missing" for k_ in ("medium", "kept", "fresh") if not str(lang_.get(k_, "")).strip()]
+                    if lang_.get("medium") and ct.get("artMedium") and str(lang_["medium"]).lower() != str(ct["artMedium"]).lower():
+                        kp.append(f"reimagine changed the medium ({ct['artMedium']} → {lang_['medium']}): keep the picture's medium")
+                    if photo_ and not (base_ and base_ in html_):
+                        kp.append("reimagine of a photo: the photo must reach the poster as an <img> (coverTest.base), never a flat vector redraw (V-05)")
+                check("Editor art kept", not kp, "; ".join(kp) or (f"keep · base {base_}" if mode_ == "keep" else f"reimagine · {lang_.get('medium')} · fresh: {str(lang_.get('fresh'))[:80]}"),
+                      "COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat")
             # the data becomes a world (editor 2026-11-29, on market-top5-nov26's glass ceiling: "empower our workflows that they can
             # independently create such visuals both in terms of thinking and visual independence … they were not prompted from my
             # side but it went to make it itself"): the artist writes the world it invented — COVER-PLAYBOOK §10. New covers only.
