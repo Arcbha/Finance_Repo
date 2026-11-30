@@ -34,6 +34,27 @@
   .card .nm{font:700 44px/1.05 'Satoshi',sans-serif;color:var(--cardInk)}
   .card .sh{font:600 28px/1.2 'Satoshi',sans-serif;color:var(--cardSoft);margin-top:6px}
   .card .mv{position:absolute;left:26px;bottom:16px;font:700 96px/1 'Instrument Sans','Satoshi',sans-serif;font-stretch:80%;color:var(--cardAcc)}
+  /* departure board */
+  .bd{position:absolute;top:340px;width:456px;border-radius:16px;background:var(--plate);box-shadow:0 22px 44px var(--shadow);padding:18px 22px 14px;box-sizing:border-box}
+  .bd .hd{font:700 44px/1 'Satoshi',sans-serif;color:var(--ink);padding-bottom:14px;margin-bottom:12px;border-bottom:3px solid var(--hl)}
+  .bd .rw{display:flex;align-items:center;justify-content:space-between;height:104px;margin-bottom:8px;border-radius:10px;padding:0 10px 0 12px}
+  .bd .rw .cn{font:600 28px/1 'Satoshi',sans-serif;color:var(--soft)}
+  .bd .rw .fl{display:flex;gap:6px}
+  .bd .rw .fl i{position:relative;display:block;width:60px;height:96px;border-radius:7px;background:var(--tint);font:700 96px/96px 'Instrument Sans','Satoshi',sans-serif;font-style:normal;font-stretch:78%;color:var(--ink);text-align:center;overflow:hidden}
+  .bd .rw .fl i::after{content:'';position:absolute;left:0;right:0;top:47px;height:3px;background:var(--plate)}
+  .bd .rw.lit{background:var(--hl)}
+  .bd .rw.lit .cn{color:var(--ink);font-weight:700}
+  .bd .rw.lit .fl i{background:var(--acc);color:var(--plate)}
+  /* split screen */
+  .sp{position:absolute;left:72px;width:936px;box-sizing:border-box;padding:22px 30px}
+  .sp .t{font:700 96px/1 'Instrument Sans','Satoshi',sans-serif;font-stretch:84%}
+  .sp .u{font:600 28px/1.2 'Satoshi',sans-serif;margin-top:28px}
+  .stops{position:absolute;left:72px;top:600px;width:936px;height:150px}
+  .stops .ln{position:absolute;left:0;right:0;top:20px;height:6px;background:var(--ink)}
+  .stops .st{position:absolute;top:0;width:200px}
+  .stops .st i{display:block;width:46px;height:46px;border-radius:50%;background:var(--acc);border:6px solid var(--ink);box-sizing:border-box}
+  .stops .st b{display:block;font:800 44px/1 'Satoshi',sans-serif;color:var(--ink);margin-top:14px}
+  .stops .st span{display:block;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);margin-top:4px}
   .rail{position:relative;margin-left:22px;padding-left:44px;border-left:4px solid var(--cnt)}
   .rail .it{position:relative;font:600 44px/1.15 'Satoshi',sans-serif;margin-bottom:24px;color:var(--ink)}
   .rail .it::before{content:'';position:absolute;left:-58px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
@@ -56,9 +77,10 @@
 </div>
 
 <!-- ============ 3 · signature-follow · stack-bottom · the cover's tote, set down on the quay ============ -->
-<div class="s" id="s3" style="background:linear-gradient(180deg,var(--g0) 0%,var(--g1) 100%)">
+<div class="s" id="s3" style="background:linear-gradient(180deg,var(--g1) 0%,var(--shapeA) 100%)">
   <svg class="abs" data-t="object" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
     <defs>
+      <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
       <linearGradient id="dye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset=".35" stop-color="var(--tint)"/><stop offset="1" stop-color="var(--plate)"/></linearGradient>
       <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--shapeB)"/><stop offset="1" stop-color="var(--g0)"/></linearGradient>
     </defs>
@@ -82,24 +104,23 @@
       <path d="M368 318H712L726 566Q726 580 712 580H368Q354 580 354 566Z" fill="url(#dye)"/>
       <rect x="368" y="318" width="344" height="26" fill="var(--sea)" opacity=".85"/>
       <path d="M380 332H700" stroke="var(--g0)" stroke-width="3" stroke-dasharray="14 12" opacity=".5"/>
-      <g fill="var(--ink)"><text x="394" y="452" font-family="Instrument Sans" font-weight="700" font-size="82" style="font-stretch:78%">25%</text></g>
-      <g fill="var(--acc)"><text x="394" y="534" font-family="Instrument Sans" font-weight="700" font-size="82" style="font-stretch:78%">17%?</text></g>
+      <g fill="var(--ink)" filter="url(#ink)"><text x="394" y="452" font-family="Instrument Sans" font-weight="700" font-size="82" style="font-stretch:78%">25%</text></g>
+      <g fill="var(--acc)" filter="url(#ink)"><text x="394" y="534" font-family="Instrument Sans" font-weight="700" font-size="82" style="font-stretch:78%">17%?</text></g>
     </g>
-    <g>
-      <path d="M470 292C400 330 320 350 250 372" stroke="var(--ink)" stroke-width="3" fill="none"/>
-      <g transform="rotate(-14 250 372)"><rect x="170" y="372" width="170" height="104" rx="8" fill="var(--blush)"/><circle cx="190" cy="392" r="8" fill="var(--g0)"/>
-        <text x="186" y="432" font-family="Satoshi" font-weight="700" font-size="28" fill="var(--btn)">up to 25%</text><text x="186" y="462" font-family="Satoshi" font-weight="600" font-size="24" fill="var(--btn)">no deal</text></g>
-      <path d="M650 292C700 320 740 340 760 366" stroke="var(--ink)" stroke-width="3" fill="none"/>
-      <g transform="rotate(12 760 366)"><rect x="740" y="366" width="190" height="104" rx="8" fill="var(--acc)"/><circle cx="760" cy="386" r="8" fill="var(--g0)"/>
-        <text x="760" y="426" font-family="Satoshi" font-weight="700" font-size="28" fill="var(--btn)">17%</text><text x="760" y="456" font-family="Satoshi" font-weight="600" font-size="24" fill="var(--btn)">if India signs</text></g>
+    <g transform="rotate(4 560 420)">
+      <rect x="540" y="368" width="168" height="80" rx="4" fill="var(--blush)"/>
+      <text x="552" y="396" font-family="Satoshi" font-weight="700" font-size="22" fill="var(--btn)">Made in India</text>
+      <rect x="552" y="405" width="144" height="3" fill="var(--acc)"/>
+      <text x="552" y="432" font-family="Satoshi" font-weight="600" font-size="16" fill="var(--btn)">Ship to: United States</text>
     </g>
     </g>
   </svg>
   <div class="weave" style="opacity:.35"></div>
+  <div class="abs" data-t="object" style="left:36px;top:698px;width:1008px;height:524px;border-radius:26px;background:var(--plate);box-shadow:0 -10px 40px var(--shadow)"></div>
   <div class="col" style="top:716px">
     <div class="k" style="margin-bottom:28px">New Delhi · 30 November: talks begin</div>
     <div class="h" style="margin-bottom:32px">Two prices, one bag.</div>
-    <div class="b" style="width:900px">On 25 Nov the US proposed a tax of up to 25%, or 17% with a deal. <span style="color:var(--acc)">What does that do to a shirt?</span></div>
+    <div class="b" style="width:900px">On 25 Nov the US proposed a tax of up to 25%, or 17% with a deal. <span style="font-weight:800">What does that do to a shirt?</span></div>
     <div style="margin-top:32px;padding-top:14px;border-top:3px dashed var(--follow);font:700 28px/1.2 'Satoshi',sans-serif;color:var(--follow)">Follow Rupee Mechanics for foresights on the stories that matter.</div>
   </div>
 </div>
@@ -121,15 +142,15 @@
   </div>
 </div>
 
-<!-- ============ 5 · WILD · diagonal · the line of hang tags ============ -->
+<!-- ============ 5 · WILD · split-vertical · a departure board ============ -->
 <div class="s dk" id="s5">
   <div class="weave" style="opacity:.5"></div>
   <div class="col">
     <div class="k">Proposed rates, 25 Nov</div>
     <div class="h">A deal puts India <em>first</em>.</div>
   </div>
-  <div class="abs" id="queue" style="left:72px;top:0;width:936px;height:1350px;transform:rotate(-3deg) scale(.97);transform-origin:50% 50%"></div>
-  <div class="abs open" style="left:72px;top:1120px;width:936px">Which Indian companies feel it?</div>
+  <div id="board"></div>
+  <div class="abs open" style="left:72px;top:1052px;width:936px">Which Indian companies feel it?</div>
 </div>
 
 <!-- ============ 6 · proof · cards-grid ============ -->
@@ -145,20 +166,23 @@
   </div>
 </div>
 
-<!-- ============ 7 · closing + CTA · timeline-rail ============ -->
-<div class="s dk" id="s7">
+<!-- ============ 7 · closing + CTA · split-horizontal · a split screen, the dates are stops on the edge ============ -->
+<div class="s" id="s7" style="background:var(--g0)">
+  <div class="abs" data-t="object" style="left:0;right:0;top:712px;height:638px;background:linear-gradient(180deg,var(--tint) 0%,var(--g1) 100%)"></div>
   <div class="weave" style="opacity:.4"></div>
   <div class="col">
     <div class="k">What decides it</div>
-    <div class="h">The clock runs<br>to 2 December.</div>
-    <div class="rail" style="margin-top:8px">
-      <div class="it"><b>2 Dec</b> The US team's talks end.</div>
-      <div class="it"><b>5 Jan</b> Comments on the proposal are due.</div>
-      <div class="it" style="margin-bottom:0"><b>25 Jan</b> Hearings begin.</div>
-    </div>
-    <div class="lab" style="margin-top:44px;width:760px;text-wrap:balance;color:var(--soft);font-size:28px">Steel, aluminium, car parts, patented medicines and chips have their own US duties.</div>
-    <div class="pill" style="margin-top:56px;width:900px">Deal by 2 December: yes or no? Say it in the comments.</div>
+    <div class="h">Talks end 2 December.</div>
   </div>
+  <div class="sp" style="top:332px"><div class="t" style="color:var(--acc)">Deal by 2 Dec</div><div class="u" style="color:var(--soft)">India pays 17% of the price.</div></div>
+  <div class="stops" data-t="object" style="top:540px"><div class="ln"></div>
+    <div class="st" style="left:0"><i></i><b>2 Dec</b><span>talks end</span></div>
+    <div class="st" style="left:360px"><i></i><b>5 Jan</b><span>comments due</span></div>
+    <div class="st" style="left:736px"><i></i><b>25 Jan</b><span>hearings begin</span></div>
+  </div>
+  <div class="sp" style="top:736px"><div class="t" style="color:var(--ink)">No deal</div><div class="u" style="color:var(--ink)">India pays 25% of the price.</div></div>
+  <div class="abs lab" style="left:72px;top:944px;width:760px;text-wrap:balance;font-size:28px;color:var(--ink)">Steel, aluminium, car parts, patented medicines and chips have their own US duties.</div>
+  <div class="pill" style="position:absolute;left:72px;top:1040px;width:936px">Deal by 2 December: yes or no? Say it in the comments.</div>
 </div>
 
 <!-- ============ 8 · solo follow · centered-poster ============ -->
@@ -166,15 +190,12 @@
   <div class="abs" style="left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,var(--blk) 0%,var(--tint) 100%)"></div>
   <div class="weave" style="opacity:.45"></div>
   <svg class="abs" data-t="object" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350">
-    <line x1="540" y1="100" x2="540" y2="200" stroke="var(--paper)" stroke-width="4"/>
-    <g transform="rotate(7 540 200)">
-      <rect x="400" y="200" width="280" height="330" rx="14" fill="var(--paper)"/>
-      <circle cx="540" cy="234" r="14" fill="var(--blk)"/>
-      <text x="436" y="332" font-family="Satoshi" font-weight="700" font-size="44" fill="var(--ink)">Made in</text>
-      <text x="436" y="382" font-family="Satoshi" font-weight="700" font-size="44" fill="var(--ink)">India</text>
-      <rect x="436" y="406" width="208" height="4" fill="var(--acc)"/>
-      <text x="436" y="458" font-family="Satoshi" font-weight="600" font-size="28" fill="var(--soft)">Ship to:</text>
-      <text x="436" y="494" font-family="Satoshi" font-weight="600" font-size="28" fill="var(--soft)">United States</text>
+    <g transform="rotate(-2 540 360)">
+      <rect x="360" y="240" width="360" height="240" rx="6" fill="var(--paper)"/>
+      <text x="392" y="304" font-family="Satoshi" font-weight="700" font-size="44" fill="var(--ink)">Made in India</text>
+      <rect x="392" y="326" width="296" height="4" fill="var(--acc)"/>
+      <text x="392" y="372" font-family="Satoshi" font-weight="600" font-size="28" fill="var(--soft)">Ship to: United States</text>
+      <g fill="var(--ink)"><rect x="392" y="410" width="6" height="42"/><rect x="404" y="410" width="3" height="42"/><rect x="414" y="410" width="9" height="42"/><rect x="430" y="410" width="3" height="42"/><rect x="440" y="410" width="6" height="42"/><rect x="454" y="410" width="12" height="42"/><rect x="474" y="410" width="3" height="42"/><rect x="484" y="410" width="6" height="42"/><rect x="498" y="410" width="9" height="42"/><rect x="514" y="410" width="3" height="42"/><rect x="524" y="410" width="12" height="42"/><rect x="544" y="410" width="6" height="42"/><rect x="558" y="410" width="3" height="42"/><rect x="568" y="410" width="9" height="42"/><rect x="584" y="410" width="6" height="42"/><rect x="598" y="410" width="3" height="42"/><rect x="608" y="410" width="12" height="42"/></g>
     </g>
   </svg>
   <div class="col" style="top:700px;text-align:center">
@@ -197,21 +218,13 @@ function vars(n){
     '--blush':C.explainer.ground[0],'--sea':C.explainer.ground[1],'--skin':C.explainer.ground[0],'--skin2':C.slides['2'].ground[1]};
 }
 function build(){
-  const q=document.getElementById('queue');
-  const rows=[
-    {y:440,label:'No deal',note:'India is 4th of 5',tags:[['Bangladesh','18%'],['Cambodia','18%'],['China','20%'],['India','25%',1],['Vietnam','35%']]},
-    {y:806,label:'With a deal',note:'India is 1st of 5',tags:[['India','17%',1],['Bangladesh','18%'],['Cambodia','18%'],['China','20%'],['Vietnam','35%']]}];
-  const sway=[-3,2,-2,3,-1.5];
-  rows.forEach((r,ri)=>{
-    let h=`<div class="abs" data-t="object" style="left:-40px;top:${r.y-30}px;width:1016px;height:300px;border-radius:14px;background:var(--plate);opacity:.5"></div>`;
-    h+=`<div class="abs" data-t="object" style="left:0;top:${r.y-80}px;font:700 44px/1 Satoshi,sans-serif;color:var(--ink)">${r.label}<span style="font:600 28px/1 Satoshi,sans-serif;color:var(--soft);margin-left:20px">${r.note}</span></div>`;
-    h+=`<div class="abs" data-t="object" style="left:-30px;top:${r.y}px;width:996px;height:4px;background:var(--soft)"></div>`;
-    r.tags.forEach((t,i)=>{
-      const x=i*(176+14);
-      h+=`<div class="abs" data-t="object" style="left:${x+88}px;top:${r.y}px;width:3px;height:30px;background:var(--soft)"></div>`;
-      h+=`<div data-t="object" class="tag${t[2]?' in':''}" style="left:${x}px;top:${r.y+30}px;transform:rotate(${sway[(i+ri*2)%5]}deg);transform-origin:50% 0"><div class="hole"></div><div class="c">${t[0]}</div><div class="n">${t[1]}</div></div>`;
-    });
-    q.insertAdjacentHTML('beforeend',h);
+  const bd=document.getElementById('board');
+  const sets=[{x:72,t:'No deal',r:[['Bangladesh','18%'],['Cambodia','18%'],['China','20%'],['India','25%',1],['Vietnam','35%']]},
+              {x:552,t:'With a deal',r:[['India','17%',1],['Bangladesh','18%'],['Cambodia','18%'],['China','20%'],['Vietnam','35%']]}];
+  sets.forEach(b=>{
+    let h=`<div class="bd" data-t="object" style="left:${b.x}px"><div class="hd">${b.t}</div>`;
+    b.r.forEach(r=>{h+=`<div class="rw${r[2]?' lit':''}"><span class="cn">${r[0]}</span><span class="fl">${[...r[1]].map(c=>`<i>${c}</i>`).join('')}</span></div>`;});
+    bd.insertAdjacentHTML('beforeend',h+'</div>');
   });
   const cards=[['Gokaldas Exports','75–80% of sales go to the US','GOKEX'],['Welspun Living','Over 60% of sales go to the US','WELSPUNLIV'],['Avanti Feeds','Shrimp exporter','AVANTIFEED'],['Apex Frozen Foods','Shrimp exporter','APEX']];
   const el=document.getElementById('cards');
