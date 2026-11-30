@@ -52,5 +52,5 @@ Editor, verbatim: "THe visual is so bad its same flat 2D hand drawn type of illu
 - ✗ A flat-fill SVG person: headless torso as one flat shape, a stick-straight flat arm, a hand made of rounded-rect "fingers".
 - ✗ An editor photo or mockup (a real tote, a real model, real light and cloth) translated into flat 2D vector — same subject, the aesthetic thrown away.
 - ✗ Props added to "tell the story" on top of a picture that already told it (towel, collar, customs sticker on the tote).
-- Instead: the editor's picture itself is the base (COVER-PLAYBOOK §7g): upscale, remove its old text/marks, set our words in its own type language and colours; add only what the note asks.
+- Instead (COVER-PLAYBOOK §7g): mode `keep` — the editor's picture itself, upscaled, old text/marks removed, our words in its own type language; or mode `reimagine` — the same medium and visual language with a fresh angle (a photo stays photographic, a drawing is redrawn in its own style).
 - Checked by: engine/poster.py gate "Editor art kept" (E-079).

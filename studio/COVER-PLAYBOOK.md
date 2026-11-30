@@ -193,21 +193,44 @@ still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `super
   pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
 - Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.
 
-## 7g. Keep the editor's aesthetic — the picture is the base, not a brief (editor 2026-11-30, FIRM, E-079)
+## 7g. Keep the editor's aesthetic — two modes, both keep the look (editor 2026-11-30, FIRM, E-079)
 Editor, on the tote-bag cover redrawn as flat SVG: "The artwork I had shared was already in the best shape just the text maybe needed
 to add … Just taking an idea of artwork like a girl holding the bag and drawing is not what we want to do, we want to use the same
-aesthetic play and design language as well."
-- When a bookmark / editor picture is chosen as the cover's base (`art choose`, 60 % share), take its **look**, not only its idea:
-  the photo, its light, material, crop, palette and type language stay. Our job is the story layer on it (the headline set in the
-  picture's own type style, the data, the brand chrome), plus only what its note asks.
+aesthetic play and design language as well." On the redo: "This is good … This is what I wanted. Keep it like this." And: "keep the
+aesthetics but make it better or make it different. like you did with Dino TV in inflation post, Red Bull Mercedes F1 artwork post,
+you brought your fresh angle in those. By keeping the same visual artscape. The option should be use it in the same aesthetic manner
+like you did with bag OR same aesthetic language but bring in fresh/new perspective like above 2 examples."
+
+When a bookmark / editor picture is the cover's base (`art choose`, 60 % share), its **look is fixed**: medium, rendering, light,
+texture, crop grammar, colour relationships, type mood. Only two ways to use it, chosen per post by the story (record
+`coverTest.mode`):
+
+**Mode A — `keep` (the tote bag, midday-2026-11-30).** The picture itself is the cover; we add the story layer.
 - Recipe: `python3 engine/upscale.py <art> --scale 4` → remove its old text, logos, signatures (inpaint/patch, `-clean.png`) →
-  frame to 1080×1350 @2× (full-bleed crop, or extend a flat ground) → `<img>` in poster.html → our type on it. Record
-  `coverTest.base` (that file), `route: "as-is" | "heavy-copy" | "mix"`, `build: "reference"`.
-- A code redraw (`code-rebuild` / `own`) only when the picture is itself a drawing or illustration (`coverTest.artIsDrawing: true`),
-  and then in the picture's own drawing style. Never a photo or mockup turned into flat 2D vector — bad vocabulary V-05.
-- Don't pile story props onto a picture that already reads; colour still goes through the colorist (pick tokens that sit in the
-  picture's own colours).
-- Gate "Editor art kept" (engine/poster.py).
+  frame to 1080×1350 @2× (full-bleed crop, or extend a flat ground) → `<img>` in poster.html → our words set in the picture's own
+  type style where its own text was; plus only what the note asks. No props piled on a picture that already reads.
+- Record `coverTest.base` (that file), `route: "as-is"`, `build: "reference"`.
+- Pick it when the picture already says the story (the right object, the right mood) and only needs the words.
+
+**Mode B — `reimagine` (Dino TV inflation, evening-2026-11-28; the F1 garage, postmarket-2026-11-27).** Same visual language,
+a fresh perspective: the picture's world is kept, its subject is recast as this story's metaphor.
+- Kept from the picture: medium and rendering (flat storybook figures with stripe piping and riso grain stay that; a startled
+  creature-suit cartoon with arched bubble type stays that; a studio photo stays a photo), composition grammar (one-point garage,
+  rivals facing off across the centre; hands-up startle under an arched word), texture, light, palette relationships.
+- Made new: the subject and the scene: rivals become a bull and a bear, cars become barrels and a cracked rupee coin; the
+  startled suit becomes the scared investor, the arched name becomes the figure 6.09%, a thermometer breaks the RBI's 6% ceiling.
+  It should look like the same artist made a new piece for this story: better or different, never a downgrade.
+- **The medium never changes.** A drawing is redrawn in its own drawing style at full size (code); a photo stays photographic: our
+  composite on the cleaned, upscaled photo (relight, re-prop, swap the printed object, a real photo of the story's object cut in
+  with matched light), never a photo translated into flat 2D vector (bad vocabulary V-05).
+- Record `coverTest.language = {"medium": "photo|illustration|3d|print|…", "kept": "<what of the look stayed>", "fresh": "<the new
+  angle>"}`, `coverTest.artMedium` (the picture's medium), `coverTest.base` when the photo's pixels are used.
+- Pick it when the picture's world is right but its subject isn't this story.
+
+Either mode: the editor's note is weighed as §7e says; colour still goes through the colorist (tokens that sit in the picture's own
+colours); never the picture's brand, copy or signature. Gate "Editor art kept" (engine/poster.py): mode declared; `keep` → the
+cleaned picture is an `<img>` in the poster; `reimagine` → `language.kept` + `language.fresh` written and `language.medium` =
+`artMedium`, and a photo picture still reaches the poster as an `<img>`.
 
 ## 8. The cover drives the story (editor 2026-11-26, default for every carousel)
 Editor: "the cover of the carousel should visually drive the context of news that follows. Take inspiration from the visuals provided
