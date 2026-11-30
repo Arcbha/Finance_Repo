@@ -28,7 +28,9 @@ Every multi-step run (`/reel`, `/carousel`, `/poster`, `/study`, long fixes) is 
   stage. A job touched in the last 30 min is still running somewhere and is left alone (`RM_JOB_LEASE_MIN`).
 - **Automatic restart:**
   - *GitHub runs (build-now):* continue by themselves — a usage limit moves the task to the next Claude account, or parks the
-    request until the reset; build-now's :11/:41 cron and every RM kick (`engine/kick.sh`) restart it.
+    request until the reset; build-now's :11/:41 cron and every RM kick (`engine/kick.sh`) restart it. A run that fails
+    another way goes once to the next account (2026-11-30). The job record gets `cost` (the run's % of a Claude 5-hour
+    session, per account; studio/schedule/README.md § Session cost).
   - *Cloud chat sessions (claude.ai/code, phone) — restart by themselves* (editor 2026-11-28: "make chat runs restart
     automatically too"): a chat job that is `open` (not blocked) with no checkpoint for 60 min (`RM_JOB_STALL_MIN`) is
     handed to GitHub: `python3 engine/jobs.py autoqueue` — run by every RM kick (`engine/kick.sh`, incl. the every-2-hours

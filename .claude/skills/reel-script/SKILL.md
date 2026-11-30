@@ -1,11 +1,11 @@
 ---
 name: reel-script
-description: Write the script for a Rupee Mechanics reel — a 30–60 s Instagram Reel / TikTok on Indian markets news for retail investors. Stakes-first, spoken, AV two-column (VIDEO | AUDIO) plus the engine's narration block; no AI slop. Use for every studio reel script (director Phase A), every script rewrite, and when the editor asks for a script.
+description: Write the script for a reel for The Rupee Magazine — a 30–60 s Instagram Reel / TikTok on Indian markets news for retail investors. Stakes-first, spoken, AV two-column (VIDEO | AUDIO) plus the engine's narration block; no AI slop. Use for every studio reel script (director Phase A), every script rewrite, and when the editor asks for a script.
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 
 
-# Reel Script — Rupee Mechanics house skill (v3, 2026-10-29)
+# Reel Script — The Rupee Magazine house skill (v3, 2026-10-29)
 
 **Golden rulebook: `studio/SCRIPT-RULEBOOK.md`** (editor 2026-11-17): every script follows its structure (hook · lock-in · body 1 · rehook · body 2 · [rehook · body 3] · closing · CTA) and carries its `## Structure` map; `engine/script_check.py` gates it. Read it before Step 1, every time. Where this skill and the rulebook differ on structure, the rulebook wins; this skill keeps the voice, the six laws, the data and SEBI rules. Aim: turn ordinary market news into extraordinary stories: two non-obvious insights, not a recap of the headline.
 

@@ -1,12 +1,12 @@
 {
- "_about": "Follow-slide lines (editor 2026-11-25: 'implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives on why to follow us, for latest capital market updates, latest foresights, for anything big happening'). One line per post on the solo follow slide; a line rests 8 posts (engine/follow.py). Plain Indian English, sentence case, no caps, no return promises or tips (SEBI). The editor adds lines here. A line must fit THIS story (it shares a theme tag with it — editor 2026-11-29: 'Always mention a text which has a relevance to story'); when none fits, use `stay-ahead' (the editor's general line, never rests). Gate: 'Follow slide'.",
+ "_about": "Follow-line LIBRARY — inspiration only from 2026-11-30 (editor 2026-11-30: 'Follow XX for such foresights in advance. This is being repeated, we need to change it to more dynamic.'). Every post now writes its OWN head + sub from its own story (what the reader gets next time on THIS theme) and engine/follow.py check fails a line that echoes any of the last 15 posts' follow lines or a line below (token overlap ≥ 0.6 or a shared ≥ 4-word phrase). Read these for the tone and the kinds of promise, never copy one. Brand: The Rupee Magazine from 2026-11-30 (posts made before keep Rupee Mechanics and their ids below stay valid for their audits). `retired` lines are worn out: don't even riff on them. Original rule (editor 2026-11-25: 'implement a rule nowonwards that follow ruppe mehcnaics as the last solo slide … come up with new creatives on why to follow us, for latest capital market updates, latest foresights, for anything big happening'). Plain Indian English, sentence case, no caps, no return promises or tips (SEBI). A line must fit THIS story (editor 2026-11-29: 'Always mention a text which has a relevance to story'). Gates: 'Follow slide', 'Follow on slide 3'.",
  "rest": 8,
  "lines": [
   {
    "id": "updates-why",
    "theme": "updates",
    "head": "Markets move every day. We explain why.",
-   "sub": "Follow Rupee Mechanics for the day's biggest market story, in plain English.",
+   "sub": "Follow The Rupee Magazine for the day's biggest market story, in plain English.",
    "fits": [
     "any",
     "price-move"
@@ -16,7 +16,7 @@
    "id": "updates-one-story",
    "theme": "updates",
    "head": "One big market story, every day.",
-   "sub": "Follow Rupee Mechanics and never miss the move that matters.",
+   "sub": "Follow The Rupee Magazine and never miss the move that matters.",
    "fits": [
     "any"
    ]
@@ -25,7 +25,7 @@
    "id": "updates-caught-up",
    "theme": "updates",
    "head": "Missed today's market? A few slides, and you're caught up.",
-   "sub": "Follow Rupee Mechanics for daily capital market updates.",
+   "sub": "Follow The Rupee Magazine for daily capital market updates.",
    "fits": [
     "any",
     "macro"
@@ -35,17 +35,18 @@
    "id": "foresight-editor",
    "theme": "foresight",
    "head": "Read it before the market does.",
-   "sub": "Follow Rupee Mechanics for such foresights in advance.",
+   "sub": "Follow The Rupee Magazine for such foresights in advance.",
    "fits": [
     "deal",
     "any"
-   ]
+   ],
+   "retired": "editor 2026-11-30: 'Follow XX for such foresights in advance. This is being repeated' — worn out, never again"
   },
   {
    "id": "foresight-next-move",
    "theme": "foresight",
    "head": "Read the next move early.",
-   "sub": "Follow Rupee Mechanics for foresights on Indian markets, before the crowd.",
+   "sub": "Follow The Rupee Magazine to read the next move on Indian markets early.",
    "fits": [
     "any",
     "price-move"
@@ -55,7 +56,7 @@
    "id": "foresight-risk",
    "theme": "foresight",
    "head": "Spot the risk before the price does.",
-   "sub": "Follow Rupee Mechanics for foresights on the stories that matter.",
+   "sub": "Follow The Rupee Magazine and see the risk in the numbers first.",
    "fits": [
     "deal",
     "results",
@@ -66,7 +67,7 @@
    "id": "crowd-first",
    "theme": "foresight",
    "head": "Know the story before the crowd does.",
-   "sub": "Follow Rupee Mechanics and catch the next big market story first.",
+   "sub": "Follow The Rupee Magazine and catch the next big market story first.",
    "fits": [
     "any"
    ]
@@ -75,7 +76,7 @@
    "id": "big-break-down",
    "theme": "big-moves",
    "head": "Something big just hit the market?",
-   "sub": "Follow Rupee Mechanics. We break it down in a few slides.",
+   "sub": "Follow The Rupee Magazine. We break it down in a few slides.",
    "fits": [
     "any",
     "macro",
@@ -86,7 +87,7 @@
    "id": "big-clear-numbers",
    "theme": "big-moves",
    "head": "Big news. Clear numbers. No noise.",
-   "sub": "Follow Rupee Mechanics for the stories that move your money.",
+   "sub": "Follow The Rupee Magazine for the stories that move your money.",
    "fits": [
     "any"
    ]
@@ -95,7 +96,7 @@
    "id": "big-calm",
    "theme": "big-moves",
    "head": "When markets shake, we show the numbers.",
-   "sub": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+   "sub": "Follow The Rupee Magazine for calm, clear takes on the big days.",
    "fits": [
     "price-move",
     "macro",
@@ -106,7 +107,7 @@
    "id": "price-real-reason",
    "theme": "price-move",
    "head": "A stock crashed. Here's the real reason.",
-   "sub": "Follow Rupee Mechanics for the why behind every big move.",
+   "sub": "Follow The Rupee Magazine for the why behind every big move.",
    "fits": [
     "price-move"
    ]
@@ -115,7 +116,7 @@
    "id": "price-no-surprise",
    "theme": "price-move",
    "head": "Up 20% or down 20%, we explain it.",
-   "sub": "Follow Rupee Mechanics so a big move never catches you off guard.",
+   "sub": "Follow The Rupee Magazine so a big move never catches you off guard.",
    "fits": [
     "price-move",
     "results"
@@ -125,7 +126,7 @@
    "id": "deal-hidden-bill",
    "theme": "deals",
    "head": "Every big deal has a hidden bill.",
-   "sub": "Follow Rupee Mechanics. We find it in the numbers.",
+   "sub": "Follow The Rupee Magazine. We find it in the numbers.",
    "fits": [
     "deal"
    ]
@@ -134,7 +135,7 @@
    "id": "deal-who-gains",
    "theme": "deals",
    "head": "Takeovers, mergers, open offers: who really gains?",
-   "sub": "Follow Rupee Mechanics for every big deal, decoded.",
+   "sub": "Follow The Rupee Magazine for every big deal, decoded.",
    "fits": [
     "deal"
    ]
@@ -143,7 +144,7 @@
    "id": "results-decoded",
    "theme": "results",
    "head": "Results day? We read the numbers for you.",
-   "sub": "Follow Rupee Mechanics for quarterly results, decoded in a minute.",
+   "sub": "Follow The Rupee Magazine for quarterly results, decoded in a minute.",
    "fits": [
     "results"
    ]
@@ -152,7 +153,7 @@
    "id": "ipo-know-price",
    "theme": "ipo",
    "head": "New IPO? Know the price before you apply.",
-   "sub": "Follow Rupee Mechanics for every big listing, explained.",
+   "sub": "Follow The Rupee Magazine for every big listing, explained.",
    "fits": [
     "ipo"
    ]
@@ -161,7 +162,7 @@
    "id": "macro-in-rupees",
    "theme": "macro",
    "head": "RBI, Fed, Budget: what it means for you.",
-   "sub": "Follow Rupee Mechanics for policy moves, explained in rupees.",
+   "sub": "Follow The Rupee Magazine for policy moves, explained in rupees.",
    "fits": [
     "macro",
     "policy"
@@ -171,7 +172,7 @@
    "id": "global-here",
    "theme": "global",
    "head": "What happens abroad reaches your portfolio here.",
-   "sub": "Follow Rupee Mechanics for global moves, in Indian terms.",
+   "sub": "Follow The Rupee Magazine for global moves, in Indian terms.",
    "fits": [
     "global",
     "macro"
@@ -181,7 +182,7 @@
    "id": "commodity-wallet",
    "theme": "commodity",
    "head": "Gold, oil, metals: the moves that reach your wallet.",
-   "sub": "Follow Rupee Mechanics for commodity moves, explained.",
+   "sub": "Follow The Rupee Magazine for commodity moves, explained.",
    "fits": [
     "commodity"
    ]
@@ -190,7 +191,7 @@
    "id": "plain-no-jargon",
    "theme": "plain-english",
    "head": "Finance, without the jargon.",
-   "sub": "Follow Rupee Mechanics: market news the way a friend would explain it.",
+   "sub": "Follow The Rupee Magazine: market news the way a friend would explain it.",
    "fits": [
     "any"
    ]
@@ -199,7 +200,7 @@
    "id": "trust-two-sources",
    "theme": "trust",
    "head": "Two sources for every number. Always.",
-   "sub": "Follow Rupee Mechanics for market news you can check.",
+   "sub": "Follow The Rupee Magazine for market news you can check.",
    "fits": [
     "any"
    ]
@@ -208,7 +209,7 @@
    "id": "trust-headlines",
    "theme": "trust",
    "head": "Your portfolio deserves the full story.",
-   "sub": "Follow Rupee Mechanics for the numbers behind the headlines.",
+   "sub": "Follow The Rupee Magazine for the numbers behind the headlines.",
    "fits": [
     "any",
     "results"
@@ -218,7 +219,7 @@
    "id": "sector-story",
    "theme": "sector",
    "head": "One sector, one story, every number checked.",
-   "sub": "Follow Rupee Mechanics for the sector stories that move Dalal Street.",
+   "sub": "Follow The Rupee Magazine for the sector stories that move Dalal Street.",
    "fits": [
     "sector",
     "results"
@@ -228,20 +229,21 @@
    "id": "save-then-follow",
    "theme": "save",
    "head": "Save this. Then follow for the next one.",
-   "sub": "Rupee Mechanics: one market story at a time, explained simply.",
+   "sub": "The Rupee Magazine: one market story at a time, explained simply.",
    "fits": [
     "any"
-   ]
+   ],
+   "retired": "a stock sign-off with nothing from the story — worn out 2026-11-30"
   },
   {
    "id": "stay-ahead",
    "theme": "general",
    "head": "For stock market news like this,",
-   "sub": "follow Rupee Mechanics to stay ahead.",
+   "sub": "follow The Rupee Magazine to stay ahead.",
    "fits": [
     "any"
    ],
-   "why": "editor 2026-11-29: the general line when no line fits the story; never rests"
+   "why": "editor 2026-11-29: the general line when no line fits the story. From 2026-11-30 a post writes its own line instead (it may lean on this idea in its own words)"
   }
  ]
 }

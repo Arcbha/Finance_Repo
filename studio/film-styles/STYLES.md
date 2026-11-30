@@ -8,7 +8,7 @@
 
 **Choosing one:** the `film-style` skill (`.claude/skills/film-style/SKILL.md`) — `python3 engine/film_style.py suggest <slug>` ranks all 99 for the story and blocks styles still resting (a style rests 12 reels after use, its category 3). Fit tags: `fit.json`.
 
-## Shortlist for Rupee Mechanics
+## Shortlist for The Rupee Magazine
 
 | Style | Folder | Why it fits a markets reel |
 |---|---|---|

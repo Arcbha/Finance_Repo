@@ -11,12 +11,12 @@ Editor: "a mix of macro-economic updates that are going to come today in India o
 |---|---|---|---|
 | 1 | `signature` | cover: the ONE theme of the morning | the biggest thing that sets today's tone, as a claim + tension word (COVER-PLAYBOOK) |
 | 2 | `data` | the set-up in numbers (lock-in) | GIFT Nifty vs last close, US close (Dow/Nasdaq), Brent, rupee, yesterday's FII/DII net — one frame |
-| 3 | `signature-follow` | global & US events today that reach India | US data due tonight (CPI/jobs/Fed speakers, IST times), big US earnings, the Fed/dollar/yields link + **Follow Rupee Mechanics** in the accent |
+| 3 | `signature-follow` | global & US events today that reach India | US data due tonight (CPI/jobs/Fed speakers, IST times), big US earnings, the Fed/dollar/yields link + **Follow The Rupee Magazine** in the accent |
 | 4 | `proof` | India macro today | data releases (CPI, IIP, GDP, trade), RBI/SEBI/government actions, IPOs opening or listing — each with its time (IST) |
 | 5 | `wild` | geopolitics working out | war/ceasefire, tariffs and trade deals, oil supply, China — and the one line on how it reaches Indian stocks |
 | 6 | `explainer` | stocks in focus (4–6) | results, orders, deals, block deals, regulatory news — one plain sentence each, company names, no tips |
 | 7 | `explainer` + `cta` | what to watch through the day (closing) | the 3–4 moments with IST times (results after market, US data at 7 pm, a court/RBI decision) + one closing line and the CTA |
-| 8 | `end` + `follow` | the solo follow slide | one follow line from lines.json, no figures |
+| 8 | `end` + `follow` | the solo follow slide | the post's own follow head + sub, written from today's set-up (`follow.py check`, never a library or recent line), "Follow The Rupee Magazine", no figures |
 
 **Date label, always (editor 2026-11-27):** the cover shows `<D Month> · Open` (e.g. "28 November · Open"); gate "Date label". Slide 3's follow is a subtle footer + the arrow to Instagram's Follow button, not a bold CTA (engine/CAROUSEL.md § Slide 3 nudge).
 

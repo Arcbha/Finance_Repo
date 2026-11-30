@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { Easing, interpolate } from 'remotion';
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Rupee Mechanics motion vocabulary — the ONLY easing in a reel.
+   The Rupee Magazine motion vocabulary — the ONLY easing in a reel.
    Everything is a pure function of the frame number, so preview == render.
    Never use CSS animation / transition / @keyframes in a reel.
 

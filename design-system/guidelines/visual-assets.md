@@ -96,6 +96,6 @@ about the story.
 
 Logos and press photographs of other companies appear to *identify the subject
 of the story*. They are editorial use, not endorsement, and they never sit
-beside the Rupee Mechanics wordmark in a way that implies partnership. Flag
+beside The Rupee Magazine wordmark in a way that implies partnership. Flag
 every third-party asset in `notes.md` — see the existing flag on
 `assets/reference/crest-shield.png` in `readme.md`.

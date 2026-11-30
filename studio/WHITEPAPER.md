@@ -1,5 +1,5 @@
-# Rupee Mechanics — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-30 09:57 UTC · never edited by hand._
+# The Rupee Magazine — the studio rulebook
+_Generated from the repo by engine/whitepaper.py · 2026-11-30 12:23 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -90,11 +90,13 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Spacing = the spacer agent** (editor 2026-11-27, after the cover's date label crowded the headline — "the second time we have made this mistake"): it plans the post's gap table after the storyboard and fixes every slide before the final render; `engine/spacing.py` measures each slide's page (no overlaps, the house minimum per pair, the same gap on every slide) and gate "Spacing" fails the carousel otherwise.
 - **One size** (editor 2026-11-27): every carousel slide and poster is 1080×1350 portrait 4:5, the cover's size — art made at 4:5, never cropped blind; gates "Slide size" (carousel) and "Size 4:5" (poster).
-- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow Rupee Mechanics" as a subtle footer in a contrasting accent (a nudge, never a bold CTA), **no arrow from 2026-11-28** (gate "No follow arrow"), and the **cover's character back in a new pose, in context** (editor 2026-11-28, COVER-PLAYBOOK §9, `…
+- **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow The Rupee Magazine" as a subtle footer in a contrasting accent (a nudge, never a bold CTA), **no arrow from 2026-11-28** (gate "No follow arrow"), and the **cover's character back in a new pose, in context** (editor 2026-11-28, COVER-PLAYBOOK §9…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
+- **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
+- **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (72)
+### Audit gates — carousel (73)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -156,13 +158,13 @@ Every carousel render runs these; one ✗ = not ready.
 | Cover budget | studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once |
 | Whitespace | ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29) |
 | Claims as sourced | price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28) |
-| Follow visible | "Follow Rupee Mechanics" readable on the rendered follow slides (OCR), not only in carousel.json |
+| Follow visible | "Follow The Rupee Magazine" ("Rupee Mechanics" on posts before 2026-11-30) readable on the rendered follow slides (OCR), not only in carousel.json |
 | Date label | pre-market posts show '<D Month> · Open', post-market '<D Month> · Close', on the cover (editor 2026-11-27) |
 | Follow arrow placement | slide 3's drawn arrow ends at the top edge, x 0.25–0.60 of the width: where Instagram shows Follow for viewers who don't follow us |
 | No follow arrow | no drawn arrow or pointer on slide 3 from 2026-11-28 (editor: 'stop showing arrow in 3rd slide now onwards') |
-| Follow accent | "Follow Rupee Mechanics" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
-| Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow Rupee Mechanics", `follow` line not resting, `textOn`, `art`; no arrow from 2026-11-28 (studio/follow/README.md) |
-| Follow slide | the last slide is a solo `end` slide: `follow` = a studio/follow/lines.json id that fits THIS story (else the general `stay-ahead`), not resting, "Follow Rupee Mechanics", no figures, ≤ 24 words (studio/follow/README.md) |
+| Follow accent | "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
+| Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-2… |
+| Follow slide | the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The… |
 | Theme tag retired | no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json |
 | Earth / noir budget |  |
 | Colour plan followed | build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide |
@@ -170,6 +172,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
 | Medium mix |  |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
+| Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
 
 ### Audit gates — poster and cover (23)
 | gate | wants |
@@ -272,7 +275,7 @@ Learned from the editor's ratings; they apply to every post. Shortened here — 
 - T54 Metaphorical, larger-than-life B-roll per sentence (nebula, deep field, launches, industry, Earth at night) beside the literal proof; the broll-artist picks it (studio/BROLL.md).
 - T55 A colour journey that means something (cold → B&W past → colour floods back at the drop → premium vivid end), one accent thread, by the colorist; bright, never pale.
 - T56 No AI English: give a feeling a concrete subject ("your portfolio bled for weeks", never "you felt it"); the honest catch ("still 31% below its October peak") is the second insight, not a disclaimer.
-- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a Rupee Mechanics follow screen with motion to the last frame and one on-topic CTA sentence.
+- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a follow screen for The Rupee Magazine with motion to the last frame and one on-topic CTA sentence.
 - T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX.
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.
@@ -403,6 +406,7 @@ Memory agents (both formats): freshness (opus), pop-wit (sonnet), studier (sonne
 - **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
+- **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
 
 ### Taste & quality (PLAYBOOK, 89)
 The same PLAYBOOK as carousels.
@@ -478,7 +482,7 @@ The same PLAYBOOK as carousels.
 - T54 Metaphorical, larger-than-life B-roll per sentence (nebula, deep field, launches, industry, Earth at night) beside the literal proof; the broll-artist picks it (studio/BROLL.md).
 - T55 A colour journey that means something (cold → B&W past → colour floods back at the drop → premium vivid end), one accent thread, by the colorist; bright, never pale.
 - T56 No AI English: give a feeling a concrete subject ("your portfolio bled for weeks", never "you felt it"); the honest catch ("still 31% below its October peak") is the second insight, not a disclaimer.
-- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a Rupee Mechanics follow screen with motion to the last frame and one on-topic CTA sentence.
+- T57 The last 10 s drive to the brand: a creative title entrance (no hard switch), then a follow screen for The Rupee Magazine with motion to the last frame and one on-topic CTA sentence.
 - T58 Score in code to the cut: silence before the drop, the drop on the turning line, the key follows the colour (minor → major); synthwave / neo-noir mood welcome; mnowak transitions each with its Epidemic SFX.
 - T59 Headlines say what happened, never what didn't (editor 2026-11-25): active, specific and creative ("The AI scare paid India.", not "India didn't change today."); applies to headings, sub-headlines, rehooks and closers in reels, carousels and posters.
 - T60 The carousel cover's overall picture drives the context of the news that follows (editor 2026-11-26: "the visual drives the impact … overall picture should drive the context.

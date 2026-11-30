@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Rupee Mechanics reel production machine — Remotion + ElevenLabs + OpenCode",
+  "description": "The Rupee Magazine reel production machine — Remotion + ElevenLabs + OpenCode",
   "scripts": {
     "new": "node scripts/new-reel.mjs",
     "vo": "node scripts/vo.mjs",

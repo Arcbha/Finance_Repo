@@ -11,6 +11,7 @@ studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<
     python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"]
     python3 engine/build_now.py prepare                  CI: newest pending request → GITHUB_OUTPUT (id, slug, kind, note)
     python3 engine/build_now.py finish <id> <outcome>    CI: check the output exists, read its audit, mark done / failed / limited
+    python3 engine/build_now.py check <id>               CI: exit 0 if the request's output exists (claude_run.sh CLAUDE_RUN_CHECK)
     python3 engine/build_now.py more                     CI: "yes" if another request is waiting (the workflow re-dispatches itself)
     python3 engine/build_now.py live <id>                CI: studio/live.json for RM Inbox's live bar (pushed to the `live` branch)
 
@@ -21,6 +22,11 @@ published or not) · resume (continue a job that stopped for the editor, with th
 run that stopped — usage limit, closed chat — carried on here from its claude/ branch; queued by `jobs.py autoqueue`).
 A request is taken oldest first. A run whose every Claude account hit its usage limit is marked "limited" with "retry_at";
 the workflow's half-hourly schedule picks it up again once that time has passed (engine/accounts.py).
+A failed run (editor 2026-11-30: "If a post creation gets failed, it should trigger other account") is retried once on another
+account: inside the run by claude_run.sh, or — when the run had no time left or never got to retry — by `finish`, which puts
+the request back as "retry" with "avoid" = the account that failed (AVOID → accounts.py order puts it last). One retry per request.
+Session cost (editor 2026-11-30): `finish` stores /tmp/claude_cost.json (engine/claude_cost.py) as "cost" on the request, the
+job (studio/jobs/<slug>.json) and the post's entry in studio/previews/index.json, and appends studio/usage-runs.jsonl.
 """
 import json, os, re, sys
 from datetime import datetime
@@ -73,7 +79,7 @@ def waiting():
         elif st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600 \
                 and r.get("attempts", 1) < 3:
             out.append((2, p))
-        elif st == "limited" and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
+        elif st in ("limited", "retry") and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
             out.append((1, p))
     return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
 
@@ -84,7 +90,7 @@ def prepare():
         print("nothing pending"); sys.exit(0)
     p = pend[0]
     r = json.loads(p.read_text())
-    resumed = r.get("status") in ("limited", "running")
+    resumed = r.get("status") in ("limited", "running", "retry")
     r.update(status="running", started=now(), attempts=r.get("attempts", 0) + 1)
     r.pop("error", None)
     wj(p, r)
@@ -92,9 +98,12 @@ def prepare():
     if r.get("verdict_rate"):
         note = f"{r['verdict_rate']} — {note}"
     if resumed:
-        note += " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)"
+        note += (" (this request failed on another Claude account before: continue from studio/jobs and the files on disk, don't redo finished stages, never repeat a paid step)"
+                 if r.get("fail_retries") else
+                 " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)")
     vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
-            "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), ""), "branch": r.get("branch", "")}
+            "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), ""), "branch": r.get("branch", ""),
+            "avoid": r.get("avoid", "")}
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -164,9 +173,70 @@ def finish(rid, outcome):
     else:
         why = said or f"the run ended ({outcome}) without a render"
         r.update(status="failed", error=why[-400:])
+        cost = _cost_file()
+        retried = sum(1 for x in (cost or {}).get("attempts", []) if x.get("outcome") == "failed") >= 2   # claude_run.sh already used its retry
+        if status != "limited" and not retried and not r.get("fail_retries"):
+            r.update(status="retry", retry_at=now(), fail_retries=1, avoid=acct,
+                     error=f"Failed on {acct or 'one account'} — trying once more on another Claude account: {why[-300:]}")
     r["finished"] = now()
+    try:
+        _record_cost(r, since)
+    except Exception as e:      # noqa: BLE001 — the cost marker never fails a post
+        print(f"· cost not recorded: {type(e).__name__}: {e}")
     wj(p, r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
+
+
+def _cost_file():
+    try:
+        return json.loads(Path(os.environ.get("CLAUDE_COST", "/tmp/claude_cost.json")).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _record_cost(r, since=None):
+    """the run's Claude session cost → the request, the job, the post's preview entry and the ledger (editor 2026-11-30)"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import claude_cost
+    s = claude_cost.summary(_cost_file())
+    if not s:
+        return
+    slug, kind = r["slug"], r.get("kind", "carousel")
+    claude_cost.record(kind, slug, {"status": r.get("status")})
+    total, runs = claude_cost.total_for(slug)
+    s = {**s, "kind": kind, **({"total_pct": total, "runs": runs} if runs > 1 else {})}
+    r["cost"] = s
+    jp = ROOT / "studio/jobs" / f"{slug}.json"
+    if jp.exists():
+        try:
+            j = json.loads(jp.read_text()); j["cost"] = s; wj(jp, j)
+        except ValueError:
+            pass
+    ip = ROOT / "studio/previews/index.json"
+    if r.get("status") == "done" and ip.exists():
+        try:
+            idx = json.loads(ip.read_text())
+        except ValueError:
+            return
+        from previews import family
+        ts = lambda e: datetime.fromisoformat((e.get("rendered") or "1970-01-01T00:00:00+00:00").replace("Z", "+00:00")).timestamp()
+        rows = [e for k in ("carousels", "reels") for e in idx.get(k, [])]
+        hit = next((e for e in rows if e.get("slug") == slug), None)
+        if hit is None:          # saved under a variant (-v2 …): the newest one of this post rendered during the run
+            fam = [e for e in rows if family(e.get("slug", "")) == family(slug) and (not since or ts(e) >= since - 60)]
+            hit = max(fam, key=ts) if fam else None
+        if hit is not None:
+            hit["cost"] = s
+            ip.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+
+
+def check(rid):
+    """exit 0 when the request's output exists and is newer than its start (claude_run.sh asks after an exit-0 attempt)"""
+    r = json.loads((Q / f"{rid}.json").read_text())
+    since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
+    found, verdict, _ = output_of(r.get("kind", "carousel"), r["slug"], since, True)
+    print(("found " + (verdict or "")) if found else f"no output for {r.get('kind')} {r['slug']}")
+    sys.exit(0 if found else 1)
 
 
 def live(rid):
@@ -192,6 +262,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "more":
         print("yes" if waiting() else "no"); sys.exit(0)
+    if a and a[0] == "check" and len(a) > 1:
+        check(a[1])
     if a and a[0] == "live":
         live(a[1] if len(a) > 1 else ""); sys.exit(0)
     if not a or a[0] not in ("request", "prepare", "finish"):

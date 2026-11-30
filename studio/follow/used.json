@@ -1,6 +1,174 @@
 {
  "trump-tariff-exporters": {
   "line": "big-break-down",
-  "at": "2026-11-26T21:14:05+00:00"
+  "at": "2026-11-26T21:14:05+00:00",
+  "head": "Spot the risk before the price does.",
+  "sub": "Follow Rupee Mechanics for the next market story, in plain English.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics"
+ },
+ "evening-2026-11-28": {
+  "line": "big-calm",
+  "at": "2026-11-28T15:43:06+00:00",
+  "head": "When markets shake, we show the numbers.",
+  "sub": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "midday-2026-11-29-v2": {
+  "line": "foresight-editor",
+  "at": "2026-11-29T12:12:55+00:00",
+  "head": "Read it before the market does.",
+  "sub": "Follow Rupee Mechanics for such foresights in advance.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "market-rally-nov25": {
+  "line": "foresight-risk",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "Spot the risk before the price does.",
+  "sub": "Follow Rupee Mechanics for foresights on the stories that matter.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "market-top5-nov26": {
+  "line": "big-calm",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "When markets shake, we show the numbers.",
+  "sub": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "gold-rebound": {
+  "line": "commodity-wallet",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "Gold, oil, metals: the moves that reach your wallet.",
+  "sub": "Follow Rupee Mechanics for commodity moves, explained.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "apl-apollo-tata-steel": {
+  "line": "own",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "The promoter is out, but existing shareholders are still in.",
+  "sub": "Follow Rupee Mechanics for such foresights in advance.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "evening-2026-11-27": {
+  "line": "updates-caught-up",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "Missed today's market? A few slides, and you're caught up.",
+  "sub": "Follow Rupee Mechanics for daily capital market updates.",
+  "s3": "Follow Rupee Mechanics for policy moves, explained in rupees.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "balrampur-chini-pla-plant": {
+  "line": "own",
+  "at": "2026-11-29T15:43:06+00:00",
+  "head": "The mill pays today. The plastic starts selling in 2027.",
+  "sub": "Send this to the friend who owns sugar stocks.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "midday-2026-11-29": {
+  "line": "ipo-know-price",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "New IPO? Know the price before you apply.",
+  "sub": "Follow Rupee Mechanics for every big listing, explained.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "premarket-2026-11-27": {
+  "line": "global-here",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "What happens abroad reaches your portfolio here.",
+  "sub": "Follow Rupee Mechanics for global moves, in Indian terms.",
+  "s3": "Follow us here",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "pharma-us-pricing-edge": {
+  "line": "own",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "Cheap pills built India's drug giants.",
+  "sub": "Follow",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "news-20261126-1717": {
+  "line": "updates-caught-up",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "Missed today's market? A few slides, and you're caught up.",
+  "sub": "Follow Rupee Mechanics for daily capital market updates.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "postmarket-2026-11-27": {
+  "line": "big-calm",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "When markets shake, we show the numbers.",
+  "sub": "Follow Rupee Mechanics for calm, clear takes on the big days.",
+  "s3": "Follow Rupee Mechanics for foresights on the stories that matter.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "us-stocks-3-risks": {
+  "line": "own",
+  "at": "2026-11-29T15:43:07+00:00",
+  "head": "Your gain is in dollars. Your life is in *rupees*.",
+  "sub": "Send this to a friend buying US stocks.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "premarket-2026-11-30": {
+  "line": "macro-in-rupees",
+  "at": "2026-11-30T12:12:55+00:00",
+  "head": "RBI, Fed, Budget: what it means for you.",
+  "sub": "Follow Rupee Mechanics for policy moves, explained in rupees.",
+  "s3": "Follow Rupee Mechanics for global moves, in Indian terms.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "midday-2026-11-30": {
+  "line": "foresight-editor",
+  "at": "2026-11-30T12:12:55+00:00",
+  "head": "Read it before the market does.",
+  "sub": "Follow Rupee Mechanics for such foresights in advance.",
+  "s3": "Follow Rupee Mechanics for foresights on the stories that matter.",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "evening-2026-11-29": {
+  "line": "price-no-surprise",
+  "at": "2026-11-30T12:12:55+00:00",
+  "head": "Gold up or down, we explain your money.",
+  "sub": "Follow Rupee Mechanics so every big move makes sense.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "india-us-tariff-25-or-17": {
+  "line": "foresight-editor",
+  "at": "2026-11-30T12:12:55+00:00",
+  "head": "Read it before the market does.",
+  "sub": "Follow Rupee Mechanics for such foresights in advance.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
+ },
+ "evening-2026-11-29-2": {
+  "line": "ipo-know-price",
+  "at": "2026-11-30T15:43:06+00:00",
+  "head": "New IPO? Know the price before you apply.",
+  "sub": "Follow Rupee Mechanics for every big listing, explained.",
+  "s3": "Follow Rupee Mechanics",
+  "brand": "Rupee Mechanics",
+  "backfill": "2026-11-30: the words read from carousel.json for the novelty ledger; not a `record` (the old line rotation ignores it)"
  }
 }

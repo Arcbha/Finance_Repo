@@ -187,9 +187,9 @@ export function EndCard({ at = 0 }: { at?: number }) {
   return (
     <Safe justify="center" gap={34} style={{ alignItems: 'center', textAlign: 'center' }}>
       <Headline at={at} tier="hero" size={112} style={{ letterSpacing: '-0.04em', textTransform: 'uppercase' }}>
-        Rupee
+        The Rupee
         <br />
-        Mechanics
+        Magazine
       </Headline>
       <Label at={at + 12} tier="secondary" size={24}>Capital markets · in less than a minute</Label>
       <div
