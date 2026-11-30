@@ -177,35 +177,98 @@ def plan_problems(d, slides):
 
 
 ARTWORK_KINDS = re.compile(r"^(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})")
+ART_SHARE, ART_WINDOW = 0.6, 10
+MEDIA = {"code-illustration", "photo", "editor-art", "type", "document", "chart", "isometric", "3d", "texture", "collage", "map", "video"}
+
+
+def _post_blob(slug, slides):
+    texts = [(ROOT / "studio/carousels" / slug / "carousel.json").read_text(errors="ignore")] if (ROOT / "studio/carousels" / slug / "carousel.json").exists() else []
+    for s in slides:
+        if s.get("poster"):
+            for f in ("poster.json", "poster.html"):
+                q = ROOT / "studio/posters" / s["poster"] / f
+                if q.exists():
+                    texts.append(q.read_text(errors="ignore"))
+    return "\n".join(texts)
+
+
+def art_used_by():
+    """post slug → the bookmark/editor art ids it shows (studio/artwork/*/art.json, status used or picked)"""
+    out = {}
+    for f in (ROOT / "studio/artwork").glob("*/art.json"):
+        try:
+            a = json.loads(f.read_text())
+        except ValueError:
+            continue
+        if a.get("used_by") and a.get("status") in ("used", "picked"):
+            out.setdefault(a["used_by"], []).append(a["id"])
+    return out
+
+
+def artwork_share(slug, slides):
+    """(share incl. this post, uses_now, window posts) — editor 2026-11-30: 60 % of posts use the editor's artwork, 40 % our own"""
+    used = art_used_by()
+    blob = _post_blob(slug, slides)
+    now = any(i in blob for i in used.get(slug, []))
+    reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
+    keep = {}
+    for k in reg:
+        b = re.sub(r"-v\d+$", "", k)
+        if not same_post(k, slug):
+            keep.pop(b, None); keep[b] = k
+    prev = list(keep.values())[-(ART_WINDOW - 1):]
+    n_used = sum(1 for p in prev if used.get(p)) + (1 if now else 0)
+    return n_used / (len(prev) + 1), now, prev
 
 
 def artwork_problems(slug, slides):
-    """editor 2026-11-30 ("was no artwork referred?"): when a scheduled post was offered bookmark pictures, the cover records the
-    decision — the art it took, or none and why — in coverTest.artwork {offered, chose, why}. A silent 'none' fails."""
-    m = ARTWORK_KINDS.match(slug)
-    if not m or not slides:
-        return None
-    off = ROOT / "studio/artwork/offers" / f"{slug}.json"
-    if not off.exists():
-        return []                                     # no offer made for this post (no art auto run): nothing to record
-    o = json.loads(off.read_text())
-    if not o.get("candidates") and not o.get("picks"):
+    """editor 2026-11-30: "the idea of artwork is also to give you reference of the design taste I have … when you are doing your
+    own you should inspire from the design taste you have, both used and unused. Make rule that 60% you will use artworks and 40%
+    only yourself". Every new post records coverTest.artwork {offered, chose, why, taste}; a post that takes no picture names the
+    taste it drew on; and while fewer than 60 % of the last 10 posts used artwork, this one must (when unused pictures remain)."""
+    if not slides:
         return []
-    ct = slides[0].get("coverTest") or {}
+    ct = dict(slides[0].get("coverTest") or {})
     if slides[0].get("poster"):
         pj = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
         if pj.exists():
             ct = {**(json.loads(pj.read_text()).get("coverTest") or {}), **ct}
     aw = ct.get("artwork") or {}
     probs = []
+    share, now, prev = artwork_share(slug, slides)
+    st = ROOT / "studio/artwork/status.json"
+    unused = (json.loads(st.read_text()).get("unused", 0) if st.exists() else 0)
+    if not now and share < ART_SHARE and unused:
+        probs.append(f"artwork share {share:.0%} of the last {len(prev) + 1} posts (want ≥ {ART_SHARE:.0%}): this post takes a bookmark picture "
+                     f"({unused} unused; schedule.py art taste/auto/choose → art use)")
     if not aw:
-        probs.append(f"{len(o.get('candidates') or [])} bookmark picture(s) offered, no coverTest.artwork decision recorded")
+        probs.append("no coverTest.artwork {offered, chose, why, taste} on the cover")
     else:
         if "chose" not in aw:
             probs.append("coverTest.artwork.chose missing (the art id, or null)")
-        if not aw.get("chose") and len(str(aw.get("why", "")).split()) < 8:
-            probs.append("chose none without a reason (coverTest.artwork.why, ≥ 8 words: what was looked at and why none carried today's story)")
+        if not aw.get("chose"):
+            if len(str(aw.get("why", "")).split()) < 8:
+                probs.append("chose none without a reason (coverTest.artwork.why, ≥ 8 words)")
+            tz = aw.get("taste") or {}
+            if not tz.get("from") or len(str(tz.get("took", "")).split()) < 5:
+                probs.append("our own cover must still draw on the editor's taste: coverTest.artwork.taste {from: [1–3 bookmark ids], took: what you took}")
     return probs
+
+
+def medium_problems(slides):
+    """ONE MEDIUM was a root cause of repetition (E-077): every slide hand-drawn SVG → circles, arcs, bars, glows"""
+    from collections import Counter
+    bad = [f"{i}:{s.get('medium') or '—'}" for i, s in enumerate(slides, 1) if s.get("medium") not in MEDIA]
+    c = Counter(s.get("medium") for s in slides if s.get("medium") in MEDIA)
+    probs = []
+    if bad:
+        probs.append("missing/unknown medium " + ", ".join(bad))
+    if len(c) < 3:
+        probs.append(f"{len(c)} media ({', '.join(c) or '—'}), want ≥ 3")
+    over = [f"{k}×{v}" for k, v in c.items() if v > 4]
+    if over:
+        probs.append("one medium on > 4 slides: " + ", ".join(over))
+    return probs, c
 
 
 def css_rgb(s):
@@ -2110,8 +2173,15 @@ def audit(slug, d, spec, slides, theme, meas):
             check(name, ok, seen, want)
         MOTIF_MEAS[slug] = meas_m
         ap = artwork_problems(slug, slides)
-        if ap is not None:
-            check("Artwork decision", not ap, "; ".join(ap) or "recorded (coverTest.artwork)", "bookmark pictures offered → coverTest.artwork {offered, chose, why} (COVER-PLAYBOOK §7e)")
+        sh_, now_, _ = artwork_share(slug, slides)
+        check("Artwork 60/40", not ap, "; ".join(ap) or f"{'uses a bookmark picture' if now_ else 'own cover, inspired by the taste sheet'} · share {sh_:.0%}",
+              "≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)")
+        mp, mc = medium_problems(slides)
+        check("Medium mix", not mp, "; ".join(mp) or " · ".join(f"{k} {v}" for k, v in mc.items()),
+              f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides (E-077)")
+        import sameness
+        for name, ok, seen, want in sameness.problems(slug):
+            check(name, ok, seen, want)
     snd = []
     if spec.get("music"):
         snd.append("carousel.json has `music` — remove it")
