@@ -12,3 +12,10 @@ Engine: audit.txt still shows one gate failing, "Sameness review: review is olde
 Cold read: slides 2, 3, 4, 5, 6 pass; slide 7 loses it (fix 1). Cold read: PASS once fix 1 is applied.
 
 Verdict: 3 fixes (copy only, no re-art).
+
+## Final loop 2
+
+Slides 2, 5, 6, 7 re-read. Loop-1 fixes applied. Slide 5 (five rates as numerals) matches F1-F4 and stands alone when forwarded. Slide 7 dropping aluminium is accurate: F5 lists it as excluded, and "steel, car parts, medicines and chips" is a correct subset; the date line is ahead (5 Jan, 25 Jan). Slide 6 figures match F12. Engine audit PASS incl. Sameness review.
+Optional nit (not blocking): slide 2 closer "Who set these prices" - these are tariffs; "Who set these rates" is clearer.
+Cold read: PASS
+Verdict: PASS
