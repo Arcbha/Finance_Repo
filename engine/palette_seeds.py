@@ -591,7 +591,8 @@ def sheet(seeds, out):
         for j, h in enumerate(s["hex"]):
             h = norm(h)
             dr.rectangle([int(x0 + 5 + j * w), y0 + 5, int(x0 + 5 + (j + 1) * w), y0 + 80], fill=tuple(int(h[k:k + 2], 16) for k in (0, 2, 4)))
-        dr.text((x0 + 6, y0 + 90), f"{s['id']}  {'★ yours · ' if s.get('editor') else ''}{s['name'][:32]}", fill=(30, 30, 30), font=font)
+        # ids only — a name like "Earthy Tones" or "Autumn Harvest" works as a mood tag and steers the eye (editor 2026-11-30)
+        dr.text((x0 + 6, y0 + 90), f"{s['id']}{'  ★ yours' if s.get('editor') else ''}", fill=(30, 30, 30), font=font)
     img.save(out, quality=90)
     return out
 
@@ -646,7 +647,7 @@ def fetch(a):
     out = {"fetched": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "source": source, "library": from_lib, "mix": dealt,
            "rule": "draw on ≥ 1 library palette (ids p…); raw material, never the answer: reshape 1–3 with COLOR.md; "
                    "≥ 3 tokens within ΔE 6 of one seed fails",
-           "seeds": [{k: s_[k] for k in ("id", "name", "hex", "likes", "days_trending", "last_seen", "url", "editor", "note", "source") if k in s_}
+           "seeds": [{k: s_[k] for k in ("id", "hex", "likes", "days_trending", "last_seen", "url", "editor", "note", "source") if k in s_}   # no names: they act as mood tags (editor 2026-11-30)
                      | ({"used_recently": True} if s_["id"] in recent else {}) for s_ in picked], "shelf": brief}
     (d / "palette-seeds.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     sh = sheet(picked, d / "palette-seeds.jpg") if picked else None
@@ -753,7 +754,7 @@ def check_rows(d):
         copied = []
         for s in seeds:
             hit = sum(1 for t in toks if any(de(t, h) < 6 for h in s["hex"]))
-            if hit >= 3: copied.append(f"{s['id']} {s['name']} ({hit} tokens)")
+            if hit >= 3: copied.append(f"{s['id']} ({hit} tokens)")
         meta = json.loads(sf.read_text())
         used = (spec.get("seeds") or {}).get("used") if isinstance(spec.get("seeds"), dict) else None
         if meta.get("library") and seeds:

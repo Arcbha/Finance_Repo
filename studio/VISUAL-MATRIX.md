@@ -39,6 +39,9 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 - Counts: exactly 1 `signature` (slide 1), exactly 1 `signature-follow` (slide 3, posts from 2026-11-27), exactly 1 `wild` (and it is the slide with `"wild": true`), no `meme` from an agent
   (the editor adds one by hand when they want it, 2026-11-26), ≥ 1 `data`, 1–2 `explainer` with different film styles.
 - Neighbours never share a `look` (audit "Look rotation"); every swipe changes at least two of ground, medium and scale.
+- **Every slide declares `motif`** (editor 2026-11-30): the main SHAPE its picture is made of, one word from `engine/motif.py` MOTIFS (sun, coin, ring, dial · photo, portrait, figure · document, ticket, stamp · map, skyline, terrain · bars, candles, ruler, timeline · numeral, type, split-screen, collage, led-board…). A renamed look is still the same shape: the motif is what the gates read.
+- **Round budget** (editor 2026-11-30: "that round round design coming in slides we keep repeating"): ≤ 1 round slide per post (sun, coin, ring, dial, gauge, orb, globe, pie, contour rings, bubbles — declared, or measured in the slide's page by `engine/motif.py probe`), and none when each of the last 2 posts had one. No motif on more than 2 slides; the cover's motif is not either of the last 2 covers'. Gates "Motif declared", "Motif repeat", "Round shapes"; history in `studio/carousels/motifs.json`.
+- **Carry the idea, never the shape** (editor 2026-11-30): the cover's world threads through the post as an idea (the gap, the wait, the pressure) told in a new shape on each slide. The cover's character returns once, on slide 3 (coverEcho); its sun/coin/disc does not come back as every slide's ornament, and the follow slide does not "return the cover's dawn".
 - A `meme` the editor adds never sits on slide 1 or the last slide.
 - **One lesson, one look** (editor 2026-11-17: "step one is coming very nicely but step 2 looks totally different"): the steps of one
   explanation stay in one look (one slide, or a continuous sequence); never switch styles mid-lesson.
@@ -47,7 +50,7 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 
 ## 4. The planning step (before any build)
 `/carousel <slug>` (and `/reel` for its sections) writes a **slot plan** table into the storyboard first:
-`slide · component · slot · look · source · one-line idea`, then:
+`slide · component · slot · look · motif · source · one-line idea` (run `python3 engine/motif.py ledger` first: see what the last posts' shapes were), then:
 1. `python3 engine/film_style.py suggest <slug> --carousel` → the explainer(s).
 2. (No meme: the editor adds memes by hand, 2026-11-26.)
 3. The wild: `studio/editor-assets/<slug>/` if the editor dropped something; else propose two fusions from the reference
@@ -55,6 +58,20 @@ The balrampur-chini-pla-plant carousel (storyboard v5) is the worked example: si
 4. The signature: three concepts from the story's own material (the director's hook concepts), keep the strongest.
 Then build. After the editor accepts: `film_style.py record … --carousel`, and the wild look is
 already registered by the render.
+
+## 4b. Fresh angles (editor 2026-11-30: "how do we stop it and bring fresh angles")
+Reach here before drawing another disc. Each is a SHAPE family, so it also rotates through the motif ledger:
+- **Real photography, duotoned:** the RBI building, the BSE tower, a trading desk, the CEO, the factory floor, the port — any source on the web (AGENTS.md assets rule); a photo slide every post where the story has a place or a person.
+- **Typography as the picture:** a giant cropped numeral bleeding off the frame, a word built from the stock's own data, stacked condensed type with the photo inside the letters.
+- **Documents and objects, typeset by us:** the RBI policy statement page with one line highlighted, a share certificate, a boarding pass, a ration receipt, a courier label, a bank passbook.
+- **Isometric machines** (`.claude/skills/anatomy`): the mechanism as an object — a rate valve, a crude pipeline with gauges, a bond-yield press.
+- **Maps that aren't contours:** a metro-line diagram of the week's events, a shipping-route board, a subway-style supply chain.
+- **Split screen / before–after:** two halves with a hard edge (Friday | Monday, India | US), never a circle.
+- **Boards and screens:** a railway departure board of the week's dates, an LED ticker wall, a terminal screen, a scoreboard.
+- **Paper craft:** cut-paper layers, torn-paper collage, stamped ink, folded newspaper.
+- **Hands and people drawn in code** (COVER-PLAYBOOK §7c): a hand placing a domino, a figure on a staircase of bars.
+- **Annotated charts:** a hand-drawn line with margin notes, a candle chart with sticky notes, a bar chart made of real objects (cylinders of oil drums, stacks of notes photographed).
+- **Textures from the story:** sugar crystals, steel coil, fabric weave, circuit traces — photographed or macro, not drawn as rings.
 
 ## 5. Where things live
 `studio/memes/` (meme library: one folder per format, `format.json` + `template.*`) · `studio/editor-assets/<slug>/` (the editor's

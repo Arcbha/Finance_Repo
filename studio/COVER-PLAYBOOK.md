@@ -142,6 +142,9 @@ replaced. Two fixes, both guidance for the artist, not fences:
   stories are picked, look at each picture and choose the one whose subject, mood, composition or drawing style can carry *today's*
   story (`art choose <bookmark> <date> --slot <slot> --note "why it fits"`). If none fits, take none — the bookmarks wait for a
   better story and the cover is made in code. A forced match is worse than no match.
+- **Record the decision, always** (editor 2026-11-30, after premarket-2026-11-30 looked past 50 unused pictures in silence: "was no
+  artwork referred?"): the cover's `coverTest.artwork` = `{"offered": <n>, "looked": "<the 2–3 closest pictures, by bookmark id>",
+  "chose": "<art id>" | null, "why": "<what fit, or why none carried today's story>"}`. Gate "Artwork decision" fails a silent none.
 - **Leave a thread the editor can see.** The editor picked that picture because something in it moved them. Whatever route you
   take (§7d — own, heavy copy, as-is, mix, all open), aim for at least one thing a viewer would recognise from it: the composition,
   the drawing style or texture, a figure's pose, the palette treatment, the light, the mood, the world. Then go further than the
@@ -231,6 +234,9 @@ the contextual manner."
 - The text still reads first (open space, scrim or plate), and there is no arrow (CAROUSEL.md § Slide 3).
 - Declare `coverEcho {"element": "the dino-suit investor", "cover": "hands up, leaping back", "s3": "…", "context": "…"}` on slide 3;
   gate "Follow on slide 3" checks it is there and that the pose differs.
+- **The character returns, the shape doesn't** (editor 2026-11-30): slide 3 is the one place the cover's world comes back. Its
+  props that are round — the sun, a coin, a dial — do not travel to slides 2, 4…N or the follow slide; carry the idea in a new shape
+  there (VISUAL-MATRIX §3 "Carry the idea, never the shape", gate "Round shapes").
 
 ## 10. Creative independence: the data becomes a world (editor 2026-11-29, FIRM)
 Editor, verbatim, on the market-top5-nov26 cover (the Nifty as a floating city under a glass ceiling marked 26,000, the IT tower's
