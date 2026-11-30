@@ -125,7 +125,9 @@
   },
   "E015": {
    "name": "horizontal bar chart of peers",
-   "aliases": [],
+   "aliases": [
+    "horizontal bar chart of peers, country tariff bars over a photo (slide 5)"
+   ],
    "concepts": [
     "bars",
     "chart",
@@ -548,6 +550,107 @@
     "stack",
     "tote"
    ]
+  },
+  "E055": {
+   "name": "one photo cropped differently on every slide (photo-crop world)",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "differently",
+    "photo",
+    "photo-crop",
+    "world"
+   ]
+  },
+  "E056": {
+   "name": "out-of-focus blurred dyed-cloth photo as full-bleed background (slides 2, 7)",
+   "aliases": [
+    "out-of-focus dyed-cloth photo as full-bleed background (slides 2, 7)"
+   ],
+   "concepts": [
+    "background",
+    "blurr",
+    "dyed-cloth",
+    "full-ble",
+    "out-of-focu",
+    "photo"
+   ]
+  },
+  "E057": {
+   "name": "hand and tote corner photo crop on a pale ground, text above (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "corner",
+    "crop",
+    "ground",
+    "hand",
+    "pale",
+    "photo",
+    "text",
+    "tote"
+   ]
+  },
+  "E058": {
+   "name": "photo crop window card at the top of the slide (slide 4)",
+   "aliases": [
+    "framed photo card of the tote above a centred closing line (slide 8)",
+    "photo crop window card at the top (slide 4)",
+    "framed tote photo card above the closing line (slide 8)"
+   ],
+   "concepts": [
+    "card",
+    "crop",
+    "frame",
+    "photo"
+   ]
+  },
+  "E059": {
+   "name": "row of three big percentages under the headline (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "percentag",
+    "row"
+   ]
+  },
+  "E060": {
+   "name": "stock list rows with percent changes beside a vertical photo strip (slide 6)",
+   "aliases": [],
+   "concepts": [
+    "chang",
+    "list",
+    "percent",
+    "photo",
+    "rows",
+    "stock",
+    "strip",
+    "vertical"
+   ]
+  },
+  "E061": {
+   "name": "film grain over photographic grounds",
+   "aliases": [],
+   "concepts": [
+    "film",
+    "grain",
+    "ground",
+    "photographic"
+   ]
+  },
+  "E062": {
+   "name": "diagonal staircase of rate numerals sized by value, labels beside, one chip-highlighted (slide 5)",
+   "aliases": [],
+   "concepts": [
+    "chip-highlight",
+    "diagonal",
+    "label",
+    "numeral",
+    "rate",
+    "siz",
+    "staircase",
+    "value"
+   ]
   }
  },
  "posts": {
@@ -691,42 +794,35 @@
     "E040"
    ]
   },
-  "midday-2026-11-30": {
+  "india-us-tariff-25-or-17": {
    "elements": [
-    "E028",
     "E053",
     "E054",
-    "E048",
-    "E047",
-    "E030",
-    "E031",
+    "E055",
+    "E056",
+    "E057",
+    "E058",
     "E032",
-    "E033",
-    "E039",
-    "E049",
-    "E035",
-    "E036",
-    "E050",
-    "E051",
-    "E052"
+    "E059",
+    "E062",
+    "E060",
+    "E052",
+    "E061"
    ],
    "phrases": [
-    "shopping tote bag prop (cover, slide 3)",
     "real photo of a faceless person carrying the tote, cropped at chin and thigh (cover)",
     "headline printed on the tote as merch, two stacked numerals (cover)",
-    "export shipment world",
-    "flat adhesive parcel label with barcode (slide 3, slide 8)",
-    "giant numeral in a side column beside the headline (slide 2)",
-    "split panel with a dark colour column (slide 2)",
-    "price comparison table card (slide 4)",
-    "faded duotone port-cranes photo along the foot (slide 4)",
-    "headline over a three-row list block on a light ground (slide 4)",
-    "split-flap departure board in two columns (slide 5)",
-    "2x2 grid of stock cards (slide 6)",
-    "index result bar along the foot (slide 6)",
-    "split screen, deal half over no-deal half (slide 7)",
-    "horizontal date line with three dot stops (slide 7)",
-    "two-option comparison above the yes/no comment pill (slide 7)"
+    "one photo cropped differently on every slide (photo-crop world)",
+    "out-of-focus dyed-cloth photo as full-bleed background (slides 2, 7)",
+    "hand and tote corner photo crop on a pale ground, text above (slide 3)",
+    "photo crop window card at the top (slide 4)",
+    "framed tote photo card above the closing line (slide 8)",
+    "price comparison table card with rupee figures (slide 4)",
+    "row of three big percentages under the headline (slide 2)",
+    "diagonal staircase of rate numerals sized by value, labels beside, one chip-highlighted (slide 5)",
+    "stock list rows with percent changes beside a vertical photo strip (slide 6)",
+    "two-option comparison above the yes/no comment pill (slide 7)",
+    "film grain over photographic grounds"
    ]
   }
  }
