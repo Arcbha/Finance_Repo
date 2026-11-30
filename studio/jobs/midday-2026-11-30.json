@@ -14,16 +14,20 @@
   {
    "stage": "facts",
    "at": "2026-11-30T07:15:51Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-11-30T07:19:19Z"
   }
  ],
  "command": "/deepdive midday 2026-11-30",
  "pipeline": "carousel",
  "status": "open",
- "stage": "facts",
- "next": "pop-wit, freshness brief, colorist",
- "updated": "2026-11-30T07:15:51Z",
+ "stage": "colour",
+ "next": "cover (poster-artist)",
+ "updated": "2026-11-30T07:19:19Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "colorist",
  "progress": ""
 }

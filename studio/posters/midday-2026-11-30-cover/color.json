@@ -1,0 +1,77 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "flat-to-hopeful: no price shock, a proposal; the exporters rose ~2-3% (25-27 Nov) while the Nifty fell 0.8%. The size is a 1-point edge, so the accent is warm and clear, not a blaze",
+  "news": "regulation/trade policy, mid-negotiation (talks 30 Nov to 2 Dec): sober but with a clean, bright upside if the deal signs; never a crash palette",
+  "brand": "no single brand owns it (Gokaldas, Welspun Living, Avanti, Apex only as small logo plates); the flag-tricolour and the US red-white-blue deliberately avoided (no flag-war cliche)",
+  "sector": "garments, towels and shrimp travelling by sea: harbour water (the ground), shrimp coral (the accent), shell/cotton blush (the paper world); materials as accent and ground temperature, never a brown ground",
+  "moment": "a Monday of talks in Delhi, US team flies out 2 Dec; results-season calm, no festival",
+  "hook_word": "17% OR 25% / ONE POINT: the one rung that slides down the ladder; a single coral rung in cool harbour water"
+ },
+ "seeds": {
+  "used": [
+   "p0041",
+   "p0011"
+  ],
+  "how": "p0041 gave one relationship: cool petrol/teal water against a coral, with a peach-cream light; its teal deepened to a harbour field 09535C/0B5C66 (L* 32-35, a mid-dark colour field, not black), its coral lifted to a shrimp FF7A6B so it reads 3.4:1 on the teal, its cream warmed to a shell blush FDEDE4. p0011 gave a muted deep teal held against a madder red: taken as the light-slide coral ink C8372E / B8322A on blush and sea-glass; its mustard, cream and oxblood dropped. Re-weighted 60 harbour teal + shell light / 30 deep petrol + sea-glass / 10 coral."
+ },
+ "theme": "harbour-shrimp-one-point",
+ "accent": "#FF7A6B",
+ "counter": "#A6E3DA",
+ "gain": "#FF7A6B",
+ "loss": "#4A6468",
+ "ground": [
+  "#09535C",
+  "#0B5C66"
+ ],
+ "base": "#09535C",
+ "type": "#FFF4EA",
+ "type_soft": "#BFE0DC",
+ "tint": "#127480",
+ "plate": "#073F47",
+ "hairline": "rgba(255,244,234,0.22)",
+ "grade_vf": "eq=contrast=1.06:saturation=1.09:gamma=0.99,colorbalance=rs=-0.02:gs=0.01:bs=0.03:rh=0.03:gh=0.01:bh=-0.02,vignette=PI/6,noise=alls=4:allf=t",
+ "cover": {
+  "ground": [
+   "#09535C",
+   "#0B5C66",
+   "#127480"
+  ],
+  "ground_note": "harbour-teal field, darker at the top (09535C) opening to 127480 low in the frame like shallow water; never a navy/violet wash (V-04), never black",
+  "ladder": {
+   "rungs": "#BFE0DC",
+   "rivals": "#A6E3DA",
+   "india": "#FF7A6B",
+   "shadow": "#073F47"
+  },
+  "title": "#FFF4EA",
+  "kicker": "#FF7A6B",
+  "accent_share": "coral owns India's one rung and the 17 only, about 5% of the frame; the rivals' rungs and the 25% sit in pale sea-glass A6E3DA",
+  "title_note": "title FFF4EA on 09535C (8.1:1); coral only on display numerals >= 48 px (3.4:1), never body text"
+ },
+ "approved": [
+  "#09535C",
+  "#0B5C66",
+  "#127480",
+  "#073F47",
+  "#D3E8E9",
+  "#FFF4EA",
+  "#BFE0DC",
+  "#A6E3DA",
+  "#FF7A6B",
+  "#C8372E",
+  "#B8322A",
+  "#FDEDE4",
+  "#F8E1D6",
+  "#E4F1F2",
+  "#0A2E33",
+  "#0F6670",
+  "#4A6468",
+  "rgba(255,244,234,0.22)",
+  "rgba(10,46,51,0.14)",
+  "rgba(7,63,71,0.6)",
+  "rgba(255,122,107,0.35)"
+ ],
+ "carousel": "studio/carousels/midday-2026-11-30",
+ "why": "Cover of the midday-2026-11-30 carousel, same palette (harbour-shrimp-one-point): a harbour-teal field (09535C to 127480, L* 32-45, mid-tone, not dark, after the dark premarket-2026-11-30 cover) where India's one coral rung (FF7A6B, ~5% of frame) slides down a sea-glass ladder (A6E3DA rivals, BFE0DC rungs, 073F47 shadow). Title FFF4EA 8.1:1; coral on display numerals only (3.4:1). Never a navy/violet wash (V-04), no flag colours."
+}
