@@ -1537,5 +1537,38 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "india-us-tariff-25-or-17-cover": {
+  "date": "2026-11-30",
+  "title": "India's US tariff: 25% or 17%? Decided this week.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "india-us-tariff-25-or-17",
+  "story": "india-us-tariff-25-or-17",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "headline-screenprinted-on-a-tote",
+   "headless-back-three-quarter-crop",
+   "dip-dye-gradient-cloth",
+   "plain-weave-overlay-map",
+   "exports-peek-from-the-bag",
+   "flat-customs-label-on-the-bag",
+   "sheen-breath-cover-loop"
+  ],
+  "newMove": "headline-screenprinted-on-a-tote",
+  "palette": "colour tokens come from color.json (the colorist): harbour-shrimp-one-point",
+  "fonts": {
+   "display": "Instrument Sans 600/700, width 80–88% (the print on the bag)",
+   "body": "Satoshi 500/700 (the customs label)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-11-30/cover-bm-20261128-191440-shots-49-midday-2026-11-30.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/india-us-tariff-25-or-17-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
