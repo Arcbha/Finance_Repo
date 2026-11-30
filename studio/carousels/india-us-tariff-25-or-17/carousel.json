@@ -15,8 +15,8 @@
   "CTA": 7
  },
  "fonts": {
-  "head": "Instrument Sans",
-  "body": "Satoshi"
+  "head": "Inter",
+  "body": "Inter"
  },
  "supersample": 2,
  "acronyms": [
@@ -164,30 +164,30 @@
    "src": "studio/carousels/india-us-tariff-25-or-17/build/slide-2.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "palette": {
-    "ground": "#FDEEF0",
-    "accent": "#B8294A"
+    "ground": "#1D343B",
+    "accent": "#FF7A6B"
    },
    "chromeColors": {
-    "wm": "#0A2E33",
-    "brand": "#0A2E33",
-    "swipe": "#B8294A"
+    "wm": "#BFE0DC",
+    "brand": "#FFF4EA",
+    "swipe": "#FF7A6B"
    },
-   "look": "giant-one-cropped",
+   "look": "deep-dye-cloth-ground",
    "slot": "data",
    "component": "LOCK-IN",
    "kind": "number",
    "motif": "numeral",
-   "layout": "numeral-bleed",
-   "medium": "type",
+   "layout": "stack-top-left",
+   "medium": "photo",
    "heading": "With a deal, India’s US tariff would be below Bangladesh’s.",
    "openLine": "Who set these prices, and why now?",
    "pays": "slide 3: on 25 Nov the US proposed the two prices; talks began in Delhi on 30 Nov",
-   "art": "a giant cropped numeral 1 bleeding off the right edge in harbour teal: the one point between India's 17% and Bangladesh's 18%",
+   "art": "the tote's real deep-dyed cotton as a full-bleed ground, the three rates printed on it",
    "artFact": "17% (India with a deal) vs 18% (Bangladesh) = 1 point",
    "chartArea": 0.5,
-   "source": "type:a cropped numeral",
+   "source": "the editor's tote photo: the bag's deep dye, cropped and upscaled, as the ground",
    "labels": [
     "One point apart: 17% and 18%"
    ],
@@ -205,44 +205,38 @@
    "src": "studio/carousels/india-us-tariff-25-or-17/build/slide-3.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "palette": {
-    "ground": "#073F47",
-    "accent": "#FF7A6B"
+    "ground": "#BBCEDF",
+    "accent": "#9E2B2E"
    },
    "chromeColors": {
-    "wm": "#BFE0DC",
-    "brand": "#FFF4EA",
-    "swipe": "#FF7A6B"
+    "wm": "#0A2E33",
+    "brand": "#0A2E33",
+    "swipe": "#0A2E33"
    },
-   "look": "tote-on-the-quay",
+   "look": "tote-hand-closeup",
    "slot": "signature-follow",
    "component": "BODY 1",
    "kind": "character",
    "motif": "object",
-   "layout": "stack-bottom",
-   "medium": "code-illustration",
+   "layout": "split-horizontal",
+   "medium": "photo",
    "heading": "Two prices, one bag.",
    "openLine": "What does that do to a shirt?",
    "pays": "slide 4: a ₹1,000 shirt, taxed 25% or 17% at the US port",
-   "source": "claude: tote set down on a harbour quay, drawn in code with the cover's cotton weave",
+   "source": "the editor's tote photo, re-framed: the hand and the bag's lower corner on the studio backdrop",
    "textOn": "open-space",
-   "art": "the cover's cotton tote set down on a harbour quay, the arm that carried it lowering it, the two rates stamped in ink on the cloth and a flat customs label on the bag",
+   "art": "the cover's tote and the hand that carries it, closer, letting it swing on the pale-blue backdrop",
    "artFact": "the two proposed rates, 25% and 17%, stamped in ink on the bag",
    "chartArea": 0.5,
    "follow": "foresight-risk",
-   "followStyle": "stitch",
-   "followCarrier": "a coral line under the story text, sewn on with a dashed stitch like a care label",
-   "labels": [
-    "New Delhi · 30 Nov: US and Indian negotiators meet",
-    "Made in India",
-    "Ship to: United States"
-   ],
+   "followStyle": "plain-footer",
+   "followCarrier": "a quiet coral-ink line under the hand, at the foot of the slide",
    "coverEcho": {
-    "element": "the cotton tote bag with its two prices",
-    "cover": "hanging from a shoulder, bound for the US",
-    "s3": "set down on the quay, its two rates stamped in ink on the cloth, a flat customs label on the side",
-    "context": "the proposal of 25 Nov and the Delhi talks of 30 Nov: the bag waits for its price"
+    "element": "the cotton tote and the hand that carries it",
+    "cover": "hanging from a shoulder, seen from behind",
+    "s3": "closer: the hand lets the bag swing at its lower corner, the print out of frame — the same bag, a new moment"
    },
    "copy": [
     "New Delhi · 30 Nov: US and Indian negotiators meet",
@@ -258,27 +252,27 @@
    "src": "studio/carousels/india-us-tariff-25-or-17/build/slide-4.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "palette": {
-    "ground": "#E4F1F2",
-    "accent": "#B8294A"
+    "ground": "#1D343B",
+    "accent": "#FF7A6B"
    },
    "chromeColors": {
-    "wm": "#0A2E33",
-    "brand": "#0A2E33",
-    "swipe": "#B8294A"
+    "wm": "#BFE0DC",
+    "brand": "#FFF4EA",
+    "swipe": "#FF7A6B"
    },
-   "look": "customs-slip-over-the-port",
+   "look": "coral-tee-is-the-shirt",
    "slot": "explainer",
    "component": "BODY 1b",
    "kind": "steps",
    "motif": "receipt",
    "layout": "split-horizontal",
-   "medium": "document",
+   "medium": "photo",
    "heading": "The buyer pays the tax at the port.",
    "openLine": "Which rivals pay less? Line them up.",
    "pays": "slide 5: India against Bangladesh, Cambodia, China and Vietnam, no deal and deal",
-   "art": "a typeset customs slip over a faded duotone photo of the container cranes at Mumbai port",
+   "art": "the coral cotton tee from the cover photo as the ₹1,000 shirt, the tax rows below it",
    "artFact": "for example, a ₹1,000 shirt: 25% = ₹250, 17% = ₹170, Bangladesh's 18% = ₹180",
    "chartArea": 0.5,
    "photo": "studio/carousels/india-us-tariff-25-or-17/assets/ship.jpg",
@@ -291,7 +285,7 @@
     "Bangladesh: 18% of the price",
     "₹180"
    ],
-   "source": "photo:assets/ship.jpg (Wikimedia Commons, container ship at Mumbai) + document:customs slip",
+   "source": "the editor's tote photo, re-framed: the coral tee's sleeve and the strap = the ₹1,000 shirt",
    "copy": [
     "For example, a ₹1,000 shirt.",
     "The buyer pays the tax at the port.",
@@ -312,28 +306,27 @@
    "src": "studio/carousels/india-us-tariff-25-or-17/build/slide-5.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "palette": {
-    "ground": "#09535C",
-    "accent": "#FF7A6B"
+    "ground": "#E78D81",
+    "accent": "#1D343B"
    },
    "chromeColors": {
-    "wm": "#BFE0DC",
-    "brand": "#FFF4EA",
-    "swipe": "#FF7A6B"
+    "wm": "#0A2E33",
+    "brand": "#0A2E33",
+    "swipe": "#0A2E33"
    },
-   "look": "departure-board-no-deal-vs-deal",
+   "look": "rates-as-dyed-cloth-strips",
    "slot": "wild",
    "component": "REHOOK 1",
    "kind": "data-art",
    "motif": "led-board",
-   "layout": "split-vertical",
-   "medium": "texture",
-   "wild": true,
-   "heading": "Deal: lowest US tariff.",
+   "layout": "diagonal",
+   "medium": "photo",
+   "heading": "Deal: India pays the least.",
    "openLine": "Which Indian companies feel it?",
    "pays": "slide 6: four listed exporters, their US sales and their 25-27 Nov moves",
-   "art": "a departure board split hard into No deal | With a deal, five countries a row in split-flap cells; India's row is lit, 4th without a deal and 1st with one",
+   "art": "five strips of the tote's dyed cloth, length = each country's proposed rate; India's deal strip the shortest",
    "artFact": "proposed rates: no deal Bangladesh 18, Cambodia 18, China 20, India 25, Vietnam 35; with a deal India 17 leads",
    "chartArea": 0.6,
    "labels": [
@@ -346,13 +339,14 @@
     "Vietnam 35%",
     "India 17%"
    ],
-   "source": "claude:split-flap departure board over the cover's cotton weave",
+   "source": "data art: each proposed rate is a strip of the tote's real dyed cloth on the tee's coral",
    "copy": [
     "Proposed US tariff, 25 Nov",
     "Deal: lowest US tariff.",
     "Which Indian companies feel it?"
    ],
-   "cite": "notes.md F4 (Bangladesh, Cambodia 18%; China up to 20%; Vietnam up to 35%), F1, F2"
+   "cite": "notes.md F4 (Bangladesh, Cambodia 18%; China up to 20%; Vietnam up to 35%), F1, F2",
+   "wild": true
   },
   {
    "type": "clip",
@@ -361,25 +355,25 @@
    "y": 0.5,
    "chromeInk": "dark",
    "palette": {
-    "ground": "#FDEEF0",
-    "accent": "#B8294A"
+    "ground": "#BBCEDF",
+    "accent": "#9E2B2E"
    },
    "chromeColors": {
     "wm": "#0A2E33",
     "brand": "#0A2E33",
-    "swipe": "#B8294A"
+    "swipe": "#0A2E33"
    },
-   "look": "four-exporters-cards",
+   "look": "exporters-beside-the-strap",
    "slot": "proof",
    "component": "BODY 2",
    "kind": "chart",
    "motif": "grid",
-   "layout": "cards-grid",
-   "medium": "type",
+   "layout": "split-vertical",
+   "medium": "photo",
    "heading": "Who sells to the US?",
    "openLine": "",
    "pays": "slide 7: 2 Dec, 5 Jan, 25 Jan, and your call on the deal",
-   "art": "four company cards, each with its US share and its 25-27 Nov move computed from prices.json, a Nifty 50 strip beneath",
+   "art": "the tote strap on the coral shoulder, a tall photo strip beside the exporters' moves",
    "chartArea": 0.6,
    "artFact": "Gokaldas Exports +3.4%, Welspun Living +3.2%, Avanti Feeds +1.9%, Apex Frozen Foods +1.9% vs Nifty 50 -0.8% (25 to 27 Nov)",
    "labels": [
@@ -393,7 +387,7 @@
     "Nifty 50 fell",
     "A US tax can cut profit. No source ties the moves to the talks."
    ],
-   "source": "data:prices.json (NSE + Yahoo agree) cards",
+   "source": "the editor's tote photo, re-framed: the strap on the coral shoulder as a tall strip beside the stock list",
    "copy": [
     "Share prices, 25 to 27 Nov.",
     "Who sells to the US?",
@@ -422,7 +416,7 @@
    "y": 0.5,
    "chromeInk": "light",
    "palette": {
-    "ground": "#073F47",
+    "ground": "#1D343B",
     "accent": "#FF7A6B"
    },
    "chromeColors": {
@@ -430,16 +424,16 @@
     "brand": "#FFF4EA",
     "swipe": "#FF7A6B"
    },
-   "look": "split-screen-deal-or-not",
+   "look": "two-endings-on-deep-dye",
    "slot": "explainer",
    "component": "CLOSING",
    "kind": "versus",
    "motif": "timeline",
-   "layout": "split-horizontal",
+   "layout": "stack-top-left",
    "medium": "type",
    "heading": "Talks end 2 December.",
    "openLine": "",
-   "art": "a split screen, Deal by 2 Dec above and No deal below, the dates 2 Dec, 5 Jan, 25 Jan as stops on the line between them",
+   "art": "the two endings, 17% and 25%, over the three dates",
    "artFact": "2 Dec talks end; comments due 5 Jan 2027; hearings from 25 Jan 2027",
    "chartArea": 0.5,
    "cta": "Deal by 2 December: yes or no? Say it in the comments.",
@@ -455,7 +449,7 @@
     "No deal",
     "India pays 25% of the price."
    ],
-   "source": "type:a dated rail",
+   "source": "type on the deep dye gradient: the two endings, the dates, the prediction CTA",
    "copy": [
     "What decides it",
     "Talks end 2 December.",
@@ -476,29 +470,29 @@
   },
   {
    "type": "end",
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "palette": {
-    "ground": "#FFF4F5",
-    "accent": "#B8294A"
+    "ground": "#DCE6EF",
+    "accent": "#9E2B2E"
    },
    "chromeColors": {
-    "wm": "#BFE0DC",
-    "brand": "#FFF4EA",
-    "swipe": "#B8294A"
+    "wm": "#0A2E33",
+    "brand": "#0A2E33",
+    "swipe": "#0A2E33"
    },
-   "look": "made-in-india-label-follow",
+   "look": "follow-on-pale-backdrop",
    "slot": "follow",
    "component": "CTA",
    "kind": "follow",
    "motif": "type",
    "layout": "centered-poster",
    "medium": "type",
-   "art": "the cover's Made in India customs label, flat, with a barcode, above the follow line",
+   "art": "the follow line alone on the paler backdrop",
    "artFact": "",
    "follow": "foresight-editor",
    "line": "Read it before the market does.",
    "cta": "Follow Rupee Mechanics for such foresights in advance.",
-   "source": "claude:flat customs label + follow line",
+   "source": "type on the pale backdrop: the solo follow slide",
    "copy": [
     "Read it before the market does.",
     "Follow Rupee Mechanics for such foresights in advance."
