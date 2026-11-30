@@ -6,8 +6,8 @@ Dropped as unverified (single source): US index levels, Asian index levels, FII/
 ## Brief
 - STAKE: shares may open higher, but a rate decision on Friday is the catch.
 - LENS: what a trader needs before 9:15: the gap, the US week, the RBI date, oil, names in focus.
-- LAST LINE: "A gap-up opens Monday. Friday's RBI decision sets the week."
-- CTA: "Save this and check it again on Friday, 4 Dec, when the RBI decides."
+- LAST LINE: "Friday's RBI decision sets the week."
+- CTA: "Save this, then check it on 4 Dec, RBI day."
 
 ## Facts table (two named sources each)
 | # | Fact (slide-safe wording) | Source A | Source B | Status |
@@ -34,10 +34,10 @@ LOCK-IN (contrast): Friday's slip, Monday's gap? Nifty 50 closed 25,607, down 1.
 BODY 1 — insight: the US data week decides whether Monday's jump lands. (slide 3, signature art + Follow Rupee Mechanics)
 REHOOK 1: The oil price decides how hard that bites.
 BODY 2 — insight: the RBI decides Friday with inflation at 6.09%; oil's road to India feeds inflation, the rupee and yields. (slides 4-5)
-REHOOK 2: Dearer crude feeds inflation, the rupee and bond yields.
+REHOOK 2: Dearer crude lifts prices, weakens the rupee and raises borrowing costs.
 BODY 3 — insight: names in focus, no tips: Tata Sons board, gold lenders as the RBI checks gold loans. (slide 6)
-CLOSING: A gap-up opens Monday. Friday's RBI decision sets the week.
-CTA: Save this and check it again on Friday, 4 Dec, when the RBI decides.
+CLOSING: Friday's RBI decision sets the week.
+CTA: Save this, then check it on 4 Dec, RBI day.
 
 ## Slot plan + look rotation
 1 signature jump-arc-over-the-gap (dark) · 2 data two-ledges-sun-gap (dark espresso) · 3 signature-follow stepping-stones-across-the-night-sea (dark petrol art) · 4 proof inflation-ruler-6pct-wall (dark) · 5 WILD contour-lanes-gulf-to-india (light riso map; never reused) · 6 explainer ticker-tape-ribbons (dark) · 7 CTA sun-dial-four-moments (light) · 8 follow petrol-dawn-skyline-follow (petrol).
