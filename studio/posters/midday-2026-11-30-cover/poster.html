@@ -5,141 +5,34 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#09535C}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Instrument Sans',Arial,sans-serif;
-  background:linear-gradient(180deg,#09535C 0%,#0B5C66 52%,#127480 100%)}
-svg.full{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.bag{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:520px 0px;transform:rotate(-1.6deg)}
-.weave{position:absolute;left:0;top:0;width:1080px;height:1350px;mix-blend-mode:overlay;opacity:.85;pointer-events:none}
-.print{position:absolute;left:228px;color:#FFF4EA;font-family:'Instrument Sans',Arial,sans-serif;white-space:nowrap;letter-spacing:0}
-#lead{top:570px;font-size:44px;font-weight:600;font-stretch:88%;line-height:1}
-#nums{top:662px;font-size:196px;font-weight:700;font-stretch:80%;line-height:.9;letter-spacing:-0.01em}
-#nums .or{font-weight:500;font-size:.62em;color:#FFF4EA;padding-right:.08em}
-#nums .new{color:#FF7A6B}
-#tail{top:1146px;font-size:44px;font-weight:600;font-stretch:88%;line-height:1}
-.tag{position:absolute;left:668px;top:430px;width:262px;height:112px;background:#FDEEF0;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 0 0 1px rgba(10,46,51,0.14)}
-.tag .t1{position:absolute;left:20px;top:12px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.1;color:#0A2E33;white-space:nowrap}
-.tag .t2{position:absolute;left:20px;top:68px;font-family:'Satoshi',Arial,sans-serif;font-weight:500;font-size:22px;line-height:1.2;color:#4A6468;white-space:nowrap}
-.tag .rule{position:absolute;left:20px;right:20px;top:54px;height:3px;background:#B8294A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+/* the editor's tote photo itself (route as-is): Real-ESRGAN x4, the old print removed, full-bleed 4:5 */
+.photo{position:absolute;left:0;top:0;width:1080px;height:1350px}
+/* the print: flush-left neo-grotesk stack in the bag's dark half, like the photo's own print, set a touch onto the cloth */
+.print{position:absolute;left:352px;top:0;width:560px;height:1350px;transform-origin:352px 860px;transform:rotate(-0.6deg);
+  font-family:'Inter',Arial,sans-serif;color:#BFE0DC;white-space:nowrap;filter:blur(.25px);opacity:.96}
+.print div{position:absolute;left:0}
+#nums{top:0;left:0}
+#lead{top:626px;font-size:44px;font-weight:500;letter-spacing:-0.015em;line-height:1}
+#n1{top:700px;font-size:144px;font-weight:600;letter-spacing:-0.045em;line-height:.9;color:#FFF4EA}
+#n1 .or{font-size:.5em;font-weight:500;letter-spacing:-0.02em;color:#BFE0DC;padding-left:.12em}
+#n2{top:862px;font-size:144px;font-weight:600;letter-spacing:-0.045em;line-height:.9;color:#FF7A6B}
+#tail{top:1028px;font-size:44px;font-weight:500;letter-spacing:-0.015em;line-height:1}
 </style></head>
-<body><div class="stage">
-
-  <!-- the figure: a headless crop, back three-quarter, dark tee, the arm on the bag side (after the editor's tote bookmark) -->
-  <svg class="full" viewBox="0 0 1080 1350">
-    <defs>
-      <linearGradient id="tee" x1="0" y1="0" x2="1" y2="0.3">
-        <stop offset="0" stop-color="#0A2E33"/><stop offset="1" stop-color="#073F47"/>
-      </linearGradient>
-      <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="240" y2="0">
-        <stop offset="0" stop-color="#F9E0E6"/><stop offset="1" stop-color="#FDEEF0"/>
-      </linearGradient>
-      <linearGradient id="armshade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(10,46,51,0.14)"/><stop offset=".55" stop-color="rgba(10,46,51,0.14)" stop-opacity="0"/></linearGradient>
-      <linearGradient id="shorts" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#0F6670"/><stop offset="1" stop-color="#127480"/>
-      </linearGradient>
-    </defs>
-    <!-- far leg below the shorts -->
-    <path d="M905,1180 C930,1260 940,1320 944,1350 L1060,1350 C1056,1300 1050,1240 1044,1180 Z" fill="url(#skin)"/>
-    <path d="M905,1180 C930,1260 940,1320 944,1350 L962,1350 C956,1290 946,1236 930,1180 Z" fill="rgba(10,46,51,0.14)"/>
-    <!-- shorts -->
-    <path d="M880,720 L1080,700 L1080,1206 C1040,1214 960,1214 900,1204 Z" fill="url(#shorts)"/>
-    <path d="M1004,770 C1012,880 1016,1000 1020,1206" stroke="rgba(10,46,51,0.14)" stroke-width="4" fill="none"/>
-    <!-- torso / tee -->
-    <path d="M232,0 L1080,0 L1080,760 C1000,776 930,780 870,776 L330,760 C300,560 290,380 300,220 Z" fill="url(#tee)"/>
-    <!-- near sleeve -->
-    <path d="M300,40 C240,90 196,220 168,452 C210,476 262,488 316,486 C330,380 340,250 352,150 Z" fill="#0A2E33"/>
-    <path d="M168,452 C210,476 262,488 316,486" stroke="rgba(255,244,234,0.22)" stroke-width="3" fill="none"/>
-    <!-- far sleeve edge on the right -->
-    <path d="M1010,0 C1040,120 1060,260 1080,380 L1080,0 Z" fill="#073F47"/>
-    <!-- arm: forearm down the left of the bag, relaxed hand -->
-    <path d="M172,470 C150,630 118,800 86,962 L150,978 C178,806 228,640 300,488 Z" fill="url(#skin)"/>
-    
-    <g fill="url(#skin)" stroke="rgba(10,46,51,0.14)" stroke-width="2.5">
-      <rect x="146" y="1006" width="22" height="80" rx="11" transform="rotate(-8 157 1006)"/>
-      <rect x="124" y="1016" width="25" height="98" rx="12.5" transform="rotate(-3 136 1016)"/>
-      <rect x="100" y="1020" width="25" height="104" rx="12.5" transform="rotate(1 112 1020)"/>
-      <rect x="77" y="1014" width="25" height="90" rx="12.5" transform="rotate(5 89 1014)"/>
-    </g>
-    <path d="M90,930 L156,946 C164,980 168,1016 162,1042 C140,1052 104,1050 78,1038 C72,1004 78,964 90,930 Z" fill="url(#skin)"/>
-    <path d="M104,1036 C118,1042 134,1042 150,1036" stroke="rgba(10,46,51,0.14)" stroke-width="2" fill="none" stroke-linecap="round"/>
-  </svg>
-
-  <!-- the bag (sways as one cloth): straps, the exports peeking out, the body with its print -->
-  <div class="bag" id="bag">
-    <svg class="full" viewBox="0 0 1080 1350">
-      <defs>
-        <linearGradient id="cloth" gradientUnits="userSpaceOnUse" x1="0" y1="396" x2="0" y2="1232">
-          <stop offset="0" stop-color="#D3E8E9"/>
-          <stop offset="0.09" stop-color="#A6E3DA"/>
-          <stop offset="0.18" stop-color="#127480"/>
-          <stop offset="0.26" stop-color="#0B5C66"/>
-          <stop offset="0.36" stop-color="#073F47"/>
-          <stop offset="1" stop-color="#0A2E33"/>
-        </linearGradient>
-        <linearGradient id="strap" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="#D3E8E9"/><stop offset="1" stop-color="#E4F1F2"/>
-        </linearGradient>
-        <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="rgba(10,46,51,0.14)"/><stop offset=".12" stop-color="rgba(10,46,51,0)" stop-opacity="0"/>
-          <stop offset=".88" stop-color="rgba(10,46,51,0)" stop-opacity="0"/><stop offset="1" stop-color="rgba(10,46,51,0.14)"/>
-        </linearGradient>
-      </defs>
-      <!-- back strap (far handle) -->
-      <path d="M716,404 C700,250 640,90 600,-20 L652,-20 C690,90 752,250 766,404 Z" fill="#A6E3DA"/>
-      <!-- the exports in the bag: a folded towel and a shirt collar -->
-      <g>
-        <rect x="372" y="326" width="250" height="96" rx="14" fill="#FDEEF0"/>
-        <rect x="372" y="344" width="250" height="12" fill="#BFE0DC"/>
-        <rect x="372" y="364" width="250" height="5" fill="#BFE0DC"/>
-        <path d="M372,392 C470,400 540,398 622,390" stroke="rgba(10,46,51,0.14)" stroke-width="3" fill="none"/>
-        <path d="M600,420 L640,330 C680,344 720,346 760,330 L800,420 Z" fill="#E4F1F2"/>
-        <path d="M640,330 L700,392 L760,330 C720,346 680,344 640,330 Z" fill="#D3E8E9"/>
-        <path d="M640,330 L700,392 L760,330" stroke="rgba(10,46,51,0.14)" stroke-width="3" fill="none"/>
-        <line x1="700" y1="396" x2="700" y2="424" stroke="rgba(10,46,51,0.14)" stroke-width="3"/>
-      </g>
-      <!-- body -->
-      <path id="body" d="M150,402 L930,394 C934,640 940,920 946,1196 C946,1218 932,1228 912,1228 L186,1232 C166,1232 154,1220 154,1200 C150,940 148,660 150,402 Z" fill="url(#cloth)"/>
-      <path d="M150,402 L930,394 C934,640 940,920 946,1196 C946,1218 932,1228 912,1228 L186,1232 C166,1232 154,1220 154,1200 C150,940 148,660 150,402 Z" fill="url(#side)"/>
-      <!-- hem: folded top band + stitches -->
-      <path d="M150,402 L930,394 L930,446 L150,452 Z" fill="#E4F1F2" opacity=".55"/>
-      <path d="M156,440 L924,434" stroke="rgba(10,46,51,0.14)" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/>
-      <path d="M162,1216 L922,1212" stroke="rgba(255,244,234,0.22)" stroke-width="2" stroke-dasharray="9 7" fill="none"/>
-      <!-- front strap (near handle) over the shoulder -->
-      <path d="M296,446 C300,300 380,110 430,-20 L486,-20 C436,110 360,300 352,446 Z" fill="url(#strap)"/>
-      <path d="M306,446 C310,300 388,110 440,-20" stroke="rgba(10,46,51,0.14)" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/>
-      <rect x="290" y="404" width="68" height="52" fill="url(#strap)"/>
-      <path d="M296,412 L352,412 L352,450 L296,450 Z M296,412 L352,450 M352,412 L296,450" stroke="rgba(10,46,51,0.14)" stroke-width="2" fill="none"/>
-      <rect x="706" y="400" width="68" height="52" fill="#A6E3DA"/>
-      <path d="M712,408 L768,408 L768,446 L712,446 Z M712,408 L768,446 M768,408 L712,446" stroke="rgba(10,46,51,0.14)" stroke-width="2" fill="none"/>
-    </svg>
-    <!-- the print on the bag: the claim -->
-    <div class="print" id="lead" data-t="headline">India’s US tariff</div>
-    <div class="print" id="nums" data-t="headline" data-hero
-         data-cite="US Trade Representative proposal, 25 Nov 2026 (up to 25%; 17% with a trade agreement) + Baker McKenzie / KPMG tables">25% <span class="or">or</span><br><span class="new">17%?</span></div>
-    <div class="print" id="tail" data-t="headline">Decided this week.</div>
-    <div id="sheen" style="position:absolute;left:0;top:0;width:1080px;height:1350px;opacity:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,0.55) 42%,rgba(255,255,255,0) 54%);background-size:1080px 1350px;background-repeat:no-repeat;clip-path:path('M150,402 L930,394 C934,640 940,920 946,1196 C946,1218 932,1228 912,1228 L186,1232 C166,1232 154,1220 154,1200 C150,940 148,660 150,402 Z')"></div>
-    <img class="weave" src="build/weave.png" alt="" style="clip-path:path('M150,402 L930,394 C934,640 940,920 946,1196 C946,1218 932,1228 912,1228 L186,1232 C166,1232 154,1220 154,1200 C150,940 148,660 150,402 Z')">
+<body><div class="stage"><div id="cam" style="position:absolute;inset:0;transform-origin:560px 860px">
+  <img class="photo" src="build/photo.png" alt="">
+  <div class="print">
+    <div id="lead" data-t="headline">India’s US tariff</div>
+    <div id="nums" data-t="figure" data-hero data-cite="notes.md F1, F2"><div id="n1">25%<span class="or">or</span></div>
+    <div id="n2">17%?</div></div>
+    <div id="tail" data-t="headline">Decided this week.</div>
   </div>
-
-  <!-- a flat customs label stuck on the bag: the shipment's own paperwork -->
-  <div class="tag" id="tag">
-    <div class="t1" data-t="object">Made in India</div>
-    <div class="rule"></div>
-    <div class="t2" data-t="object">Ship to: United States</div>
-  </div>
-</div>
+</div></div>
 <script>
-window.posterReady = async () => {
-  await PK.fonts();
-  PK.fitWidth('#nums', 530);
-  const n = document.getElementById('nums').getBoundingClientRect();
-  document.getElementById('tail').style.top = (n.bottom + 40) + 'px';
-};
-// cover loop (t 0→1, t = 0 is the finished poster): one breath of light slides across the cloth and is gone; no text moves
+/* cover loop: a slow breathing push-in on the photo and its print; t = 0 and t = 1 are the finished poster */
 window.coverLoop = async (t) => {
-  const e = document.getElementById('sheen');
-  const k = Math.sin(t * Math.PI) ** 2;                     // 0 at t = 0 and t = 1
-  e.style.opacity = (0.9 * k).toFixed(3);
-  e.style.backgroundPosition = `${(-1200 + 1800 * t).toFixed(1)}px 0`;
+  const k = Math.sin(t * Math.PI) ** 2;
+  document.getElementById('cam').style.transform = `scale(${(1 + 0.035 * k).toFixed(4)})`;
 };
 </script>
 </body></html>

@@ -155,7 +155,7 @@ def match(L, phrase, create=False, force_new=False):
         return best, f"same as {best} “{e['name']}” ({score:.2f})"
     if not create:
         return None, "new"
-    eid = f"E{len(L['elements']) + 1:03d}"
+    eid = f"E{max([int(k[1:]) for k in L['elements'] if k[1:].isdigit()] + [0]) + 1:03d}"   # max+1: ids have gaps, len+1 overwrote E048
     L["elements"][eid] = {"name": phrase, "aliases": [], "concepts": sorted(c)}
     return eid, "new element"
 
