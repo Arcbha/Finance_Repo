@@ -1,0 +1,288 @@
+{
+  "story": "premarket-2026-11-30",
+  "title": "Indian shares may open higher before RBI's rate decision",
+  "theme": "noir",
+  "facts": "studio/carousels/premarket-2026-11-30/notes.md (every on-screen figure cited by row F1-F14)",
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": [
+      4,
+      5
+    ],
+    "REHOOK 2": 5,
+    "BODY 3": 6,
+    "CLOSING": 7,
+    "CTA": 7
+  },
+  "fonts": {
+    "head": "Tanker",
+    "body": "Satoshi"
+  },
+  "supersample": 2,
+  "acronyms": [
+    "RBI",
+    "US",
+    "IST",
+    "SBI",
+    "OPEC",
+    "GIFT",
+    "JOLTS",
+    "ISM",
+    "IIFL",
+    "NSE"
+  ],
+  "practical": {
+    "companies": [
+      "Tata Sons",
+      "Tata Consultancy Services",
+      "Tata Steel",
+      "Tata Motors",
+      "IIFL Finance",
+      "Bajaj Finance"
+    ]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "poster": "premarket-2026-11-30-cover",
+      "look": "jump-arc-over-the-gap",
+      "slot": "signature",
+      "component": "HOOK",
+      "source": "claude:flat-vector dawn chasm world (poster-artist, learn mode)",
+      "kicker": "30 November · Open",
+      "title": "Indian shares may open higher before RBI's rate decision",
+      "sub": "",
+      "palette": {
+        "ground": "#120C0A",
+        "accent": "#FF9A1F"
+      },
+      "coverTest": {
+        "claim": "Indian shares may open higher before RBI's rate decision",
+        "tension": "before",
+        "focal": "a trader stepping off a low cliff edge toward a higher one across a chasm, a half-sunk sun in the gap",
+        "oneThing": "Indian shares may open higher on Monday, but the RBI rate decision on Friday is the catch",
+        "gap": "Why would a higher open still worry anyone before Friday's RBI decision?",
+        "typePx": 136,
+        "contrast": 16.2,
+        "score": 5,
+        "style": "flat vector dawn world; Swiss-condensed claim in the sky (50-styles: poster, big type over a scene)",
+        "world": {
+          "place": "a cliff-edge at winter dawn over a chasm: the Nifty's two ledges",
+          "number": "25,607 is Friday's low ledge; the indicated gap-up is the higher ledge across the chasm, the arc is the jump",
+          "props": "cold teal mist and a fallen gold bar in the chasm (gold-loan scrutiny, gold down ~30%), an RBI signpost on the far side (Fri 4 Dec), a far skyline (the Tata Sons board day)",
+          "headline": "Indian shares may open higher before RBI's rate decision"
+        },
+        "story": {
+          "news": "Nifty fell 1.07% Friday; indicators point to a higher open Monday; RBI's rate decision Friday 4 Dec (a 50 bps hike is SBI Research's call), gold-loan scrutiny, Tata Sons board in focus",
+          "shows": "a trader jumping from Friday's low ledge toward a higher ledge across a dark chasm, the sun in the gap, an RBI signpost on the far side",
+          "mode": "mix",
+          "why": "the arc is the gap-up, the chasm's cold mist and the RBI plank are the risk that follows, the gold bar and skyline carry the day's other stories"
+        },
+        "inspiration": [
+          {
+            "ref": "ig-DTuwsd6DuuV",
+            "took": "big condensed type over a calm scene, one idea per poster",
+            "ours": "a cliff-gap dawn world drawn from the story's own numbers"
+          }
+        ]
+      }
+    },
+    {
+      "type": "clip",
+      "look": "two-ledges-sun-gap",
+      "slot": "data",
+      "component": "LOCK-IN",
+      "source": "data:Friday close vs indicated Monday ledge",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-2.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "copy": [
+        "Nifty 50, Friday's close",
+        "Friday's slip, Monday's gap?",
+        "25,607",
+        "The Nifty 50 closed here on Friday, down 1.07%.",
+        "The Sensex fell 1.17% to 83,339.",
+        "GIFT Nifty indicates a gap-up at the open.",
+        "A higher open still has to face a rate decision."
+      ],
+      "cite": "notes.md F1 (Nifty 25,607.20, -1.07%), F2 (Sensex 83,339.26, -1.17%), F3 (GIFT Nifty indicates a gap-up, no figure)",
+      "palette": {
+        "ground": "#120C0A",
+        "accent": "#FF9A1F"
+      }
+    },
+    {
+      "type": "clip",
+      "look": "stepping-stones-across-the-night-sea",
+      "slot": "signature-follow",
+      "component": "BODY 1",
+      "source": "claude:poster-artist art premarket-2026-11-30-s3 (stepping stones, the cover's trader returns)",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-3.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "copy": [
+        "US data this week",
+        "The US week reaches India.",
+        "Fri, 7 pm",
+        "US jobs report, 4 Dec, in IST.",
+        "Job openings and factory data: Tuesday, 8:30 pm.",
+        "Follow Rupee Mechanics for global moves, in Indian terms."
+      ],
+      "cite": "notes.md F4 (US week: JOLTS and ISM Tue 1 Dec, jobs report Fri 4 Dec), F14 (IST times)",
+      "palette": {
+        "ground": "#123A40",
+        "accent": "#FF9A1F"
+      },
+      "art": "the cover's trader, now standing still at the ledge at night with a hand to his brow, watching stepping stones across a night sea: Tue JOLTS/ISM 8:30 pm, Thu ISM services, Fri US jobs 7 pm, the Fed 8-9 Dec; behind the text",
+      "textOn": "open-space",
+      "follow": "global-here",
+      "followStyle": "footer",
+      "coverEcho": {
+        "element": "the trader in the cover's coat with the saffron scarf and briefcase",
+        "cover": "mid-stride off Friday's ledge, jumping the gap toward Monday's higher ledge at dawn",
+        "s3": "standing still at the ledge at night, hand shading his eyes, reading the stepping stones to the US shore",
+        "context": "slide 3 is the global and US events: the stones are the releases that decide whether Monday's jump lands"
+      }
+    },
+    {
+      "type": "clip",
+      "look": "inflation-ruler-6pct-wall",
+      "slot": "proof",
+      "component": "REHOOK 1",
+      "source": "data:ruler with the 6% limit wall and October's 6.09%",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-4.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "copy": [
+        "India macro",
+        "The RBI decides on Friday.",
+        "6.09%",
+        "October retail inflation, above the RBI's 6% upper limit.",
+        "SBI Research expects a 0.50 point rate hike. That is its call, not the RBI's.",
+        "The government's monthly report warns inflation may rise further.",
+        "The oil price decides how hard that bites."
+      ],
+      "cite": "notes.md F5 (Oct inflation 6.09%), F6 (RBI decision Fri 4 Dec), F7 (SBI Research 50 bps call), F8 (monthly report)",
+      "palette": {
+        "ground": "#1E1511",
+        "accent": "#FF9A1F"
+      }
+    },
+    {
+      "type": "clip",
+      "look": "contour-lanes-gulf-to-india",
+      "slot": "wild",
+      "component": "BODY 2",
+      "source": "claude:topographic contour map x risograph two-ink, Gulf shipping lanes sweeping to an India pin",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-5.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "dark",
+      "copy": [
+        "Geopolitics",
+        "Oil's road to India.",
+        "OPEC+",
+        "The oil group met on Sunday to set its 2027 plan.",
+        "The Iran war still disrupts Gulf oil exports.",
+        "Dearer crude feeds inflation, the rupee and bond yields."
+      ],
+      "cite": "notes.md F9 (OPEC+ met Sunday 29 Nov), F10 (Iran war disrupting Gulf exports)",
+      "palette": {
+        "ground": "#E4D8C7",
+        "accent": "#8E4400"
+      },
+      "wild": true
+    },
+    {
+      "type": "clip",
+      "look": "ticker-tape-ribbons",
+      "slot": "explainer",
+      "component": "BODY 3",
+      "source": "data:stocks list over ticker tape ribbons",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-6.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "light",
+      "copy": [
+        "Stocks in focus",
+        "Tata board, gold loans.",
+        "~30%",
+        "Gold's fall from its January peak. The RBI is checking gold loans.",
+        "Names to watch, no tips",
+        "Tata Sons board meeting is in focus.",
+        "Tata Consultancy Services and Tata Steel.",
+        "Tata Motors.",
+        "IIFL Finance and Bajaj Finance: gold loans."
+      ],
+      "cite": "notes.md F11 (gold about 30% below January peak, RBI watching), F12 (IIFL Finance, Bajaj Finance), F13 (Tata Sons board; TCS, Tata Steel, Tata Motors)",
+      "palette": {
+        "ground": "#120C0A",
+        "accent": "#FF9A1F"
+      }
+    },
+    {
+      "type": "clip",
+      "look": "sun-dial-four-moments",
+      "slot": "signature-return",
+      "component": "CTA",
+      "source": "data:four-moment list on a sun dial",
+      "src": "studio/carousels/premarket-2026-11-30/build/slide-7.png",
+      "frame": 0,
+      "y": 0.5,
+      "chromeInk": "dark",
+      "copy": [
+        "What to watch",
+        "Four moments this week.",
+        "9:15 am",
+        "The open: GIFT Nifty indicates a gap-up.",
+        "Today: Tata Sons board meeting in focus.",
+        "Tue, 8:30 pm: US job openings, factory data.",
+        "Fri 4 Dec: the RBI decides, US jobs at 7 pm.",
+        "A gap-up opens Monday. Friday's RBI decision sets the week.",
+        "Save this and check it again on Friday, 4 Dec, when the RBI decides."
+      ],
+      "cite": "notes.md F3 (gap-up indicated), F13 (board in focus), F14 (Tue 8:30 pm IST), F6 (RBI Fri 4 Dec), F4 (jobs Fri 7 pm IST)",
+      "palette": {
+        "ground": "#EEE5D8",
+        "accent": "#8E4400"
+      },
+      "cta": "Save this and check it again on Friday, 4 Dec, when the RBI decides."
+    },
+    {
+      "type": "end",
+      "look": "petrol-dawn-skyline-follow",
+      "slot": "follow",
+      "component": "CTA",
+      "source": "follow:macro-in-rupees",
+      "follow": "macro-in-rupees",
+      "line": "RBI, Fed, Budget: what it means for you.",
+      "cta": "Follow Rupee Mechanics for policy moves, explained in rupees.",
+      "clip": {
+        "src": "studio/carousels/premarket-2026-11-30/build/slide-8.png",
+        "frame": 0,
+        "y": 0.5
+      },
+      "copy": [
+        "RBI, Fed, Budget: what it means for you.",
+        "Follow Rupee Mechanics for policy moves, explained in rupees."
+      ],
+      "chromeInk": "light",
+      "chromeColors": {
+        "wm": "#BFD3D2",
+        "brand": "#F4ECDF",
+        "swipe": "#FF9A1F"
+      },
+      "palette": {
+        "ground": "#123A40",
+        "accent": "#FF9A1F"
+      }
+    }
+  ],
+  "caption": "Indian shares may open higher before RBI's rate decision.\n\nThe Nifty 50 closed Friday at 25,607, down 1.07%, and the Sensex fell 1.17% to 83,339. GIFT Nifty indicates a gap-up at the open.\n\nThe US week: job openings and factory data on Tuesday at 8:30 pm IST, the US jobs report on Friday at 7 pm IST, and the Fed meets on 8-9 December.\n\nThe RBI decides on Friday 4 December. October retail inflation was 6.09%, above its 6% upper limit, and SBI Research expects a 0.50 point hike (its call, not the RBI's).\n\nOPEC+ met on Sunday to set its 2027 plan while the Iran war still disrupts Gulf oil exports; dearer crude feeds inflation, the rupee and bond yields.\n\nIn focus: the Tata Sons board meeting (Tata Consultancy Services, Tata Steel, Tata Motors) and gold lenders IIFL Finance and Bajaj Finance as the RBI checks gold loans after gold fell about 30% from its January peak.\n\nSave this and check it again on Friday, 4 Dec, when the RBI decides. Follow Rupee Mechanics for global moves, in Indian terms.\n\nEvery figure checked on two sources. Not investment advice. We explain; you decide."
+}
