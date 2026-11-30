@@ -1,0 +1,30 @@
+{
+  "currency": "INR",
+  "_doc": "Window: Wed 25 Nov 2026 close (the last close before the USTR proposal, published 25 Nov 22:53 IST) -> Fri 27 Nov 2026 close. NSE = sec_bhavdata_full / ind_close_all CSVs (data/); Yahoo = v8 chart API .NS / ^NSEI. 24 Nov: no session on either source. 30 Nov is a live session: not a close, never plotted.",
+  "series": {
+    "GOKEX": {"display": "Gokaldas Exports", "points": [{"date": "2026-11-25", "close": 767.70}, {"date": "2026-11-26", "close": 737.25}, {"date": "2026-11-27", "close": 793.65}]},
+    "WELSPUNLIV": {"display": "Welspun Living", "points": [{"date": "2026-11-25", "close": 276.57}, {"date": "2026-11-26", "close": 280.35}, {"date": "2026-11-27", "close": 285.52}]},
+    "AVANTIFEED": {"display": "Avanti Feeds", "points": [{"date": "2026-11-25", "close": 697.50}, {"date": "2026-11-26", "close": 702.20}, {"date": "2026-11-27", "close": 710.80}]},
+    "APEX": {"display": "Apex Frozen Foods", "points": [{"date": "2026-11-25", "close": 277.95}, {"date": "2026-11-26", "close": 279.80}, {"date": "2026-11-27", "close": 283.25}]},
+    "NIFTY50": {"display": "Nifty 50", "points": [{"date": "2026-11-25", "close": 25819.25}, {"date": "2026-11-26", "close": 25884.50}, {"date": "2026-11-27", "close": 25607.20}]}
+  },
+  "checks": [
+    {"symbol": "GOKEX", "date": "2026-11-25", "nse": 767.70, "yahoo": 767.70},
+    {"symbol": "GOKEX", "date": "2026-11-26", "nse": 737.25, "yahoo": 737.25},
+    {"symbol": "GOKEX", "date": "2026-11-27", "nse": 793.65, "yahoo": 793.65},
+    {"symbol": "WELSPUNLIV", "date": "2026-11-25", "nse": 276.57, "yahoo": 276.57},
+    {"symbol": "WELSPUNLIV", "date": "2026-11-26", "nse": 280.35, "yahoo": 280.35},
+    {"symbol": "WELSPUNLIV", "date": "2026-11-27", "nse": 285.52, "yahoo": 285.52},
+    {"symbol": "AVANTIFEED", "date": "2026-11-25", "nse": 697.50, "yahoo": 697.50},
+    {"symbol": "AVANTIFEED", "date": "2026-11-26", "nse": 702.20, "yahoo": 702.20},
+    {"symbol": "AVANTIFEED", "date": "2026-11-27", "nse": 710.80, "yahoo": 710.80},
+    {"symbol": "APEX", "date": "2026-11-25", "nse": 277.95, "yahoo": 277.95},
+    {"symbol": "APEX", "date": "2026-11-26", "nse": 279.80, "yahoo": 279.80},
+    {"symbol": "APEX", "date": "2026-11-27", "nse": 283.25, "yahoo": 283.25},
+    {"symbol": "NIFTY50", "date": "2026-11-25", "nse": 25819.25, "yahoo": 25819.25},
+    {"symbol": "NIFTY50", "date": "2026-11-26", "nse": 25884.50, "yahoo": 25884.50},
+    {"symbol": "NIFTY50", "date": "2026-11-27", "nse": 25607.20, "yahoo": 25607.20}
+  ],
+  "corporateActions": [],
+  "figures": {}
+}
