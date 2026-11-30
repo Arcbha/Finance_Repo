@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* colour tokens: color.json (colorist) — espresso #120C0A/#1E1511/#2A1E18/#3A2A21/#6B4A33 · sand #E9D6B8 · cream type #F4ECDF
+   saffron #FF9A1F (sun line, scarf, kicker) · matte gold #D9A441 · slate-teal #7FB6C2/#123A40/#BFD3D2 (Friday's slip, RBI) */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#120C0A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#k{position:absolute;left:72px;top:140px;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:34px;line-height:1;letter-spacing:1.5px;color:#FF9A1F;white-space:nowrap}
+#h1{position:absolute;left:72px;top:200px;font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:800;color:#F4ECDF;white-space:nowrap;line-height:1.0;text-transform:none}
+#h1 span{display:block}
+.flag{position:absolute;white-space:nowrap;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:25px;line-height:1.15;padding:9px 14px 9px 14px;letter-spacing:.2px}
+.flag.a{background:#E9D6B8;color:#1E1511}
+.flag.b{background:#FF9A1F;color:#120C0A}
+.plank{position:absolute;white-space:nowrap;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:25px;line-height:1.2;background:#123A40;color:#BFD3D2;padding:11px 18px 11px 20px;transform-origin:0 50%}
+</style></head>
+<body><div class="stage">
+<svg class="layer" viewBox="0 0 1080 1350" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#120C0A"/><stop offset="0.43" stop-color="#1E1511"/>
+      <stop offset="0.58" stop-color="#3A2A21"/><stop offset="0.66" stop-color="#6B4A33"/>
+      <stop offset="0.71" stop-color="#D9A441"/><stop offset="0.75" stop-color="#E9D6B8"/>
+      <stop offset="1" stop-color="#E9D6B8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="540" cy="1010" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A1F" stop-opacity="0.75"/><stop offset="0.35" stop-color="#FF9A1F" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF9A1F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chasm" x1="0" y1="1000" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A2A21"/><stop offset="0.4" stop-color="#1E1511"/><stop offset="1" stop-color="#120C0A"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="1150" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FB6C2" stop-opacity="0"/><stop offset="0.55" stop-color="#7FB6C2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#123A40" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9A441"/><stop offset="1" stop-color="#8E4400"/>
+    </linearGradient>
+    <clipPath id="gapclip"><rect x="380" y="0" width="300" height="1350"/></clipPath>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <!-- the sun, half sunk behind the chasm: the gap-up as one saffron sun line + disc -->
+  <circle cx="530" cy="1020" r="190" fill="#FF9A1F" opacity="0.92"/>
+  <circle cx="530" cy="1020" r="150" fill="#FF9A1F"/>
+  <rect x="0" y="1010" width="1080" height="4" fill="#FF9A1F" opacity="0.9"/>
+  <!-- far haze hills + a distant skyline on the far side -->
+  <path d="M0 1030 L120 1000 L260 1018 L380 990 L560 1022 L740 985 L900 1005 L1080 980 L1080 1350 L0 1350Z" fill="#6B4A33" opacity="0.8"/>
+  <g fill="#3A2A21" transform="translate(-690 55)">
+    <rect x="720" y="925" width="26" height="70"/><rect x="752" y="900" width="30" height="95"/><rect x="788" y="940" width="22" height="55"/>
+    <rect x="816" y="915" width="34" height="80"/><rect x="858" y="948" width="24" height="47"/><rect x="890" y="930" width="28" height="65"/>
+  </g>
+  <g fill="#D9A441" opacity="0.7" transform="translate(-690 55)">
+    <rect x="758" y="912" width="4" height="5"/><rect x="766" y="924" width="4" height="5"/><rect x="824" y="928" width="4" height="5"/>
+    <rect x="834" y="942" width="4" height="5"/><rect x="897" y="944" width="4" height="5"/><rect x="727" y="940" width="4" height="5"/>
+  </g>
+  <!-- chasm -->
+  <rect x="380" y="1000" width="300" height="350" fill="url(#chasm)"/>
+  <rect x="380" y="1150" width="300" height="200" fill="url(#mist)"/>
+  <!-- the fallen gold bar (gold lenders' slump), half in the cold mist -->
+  <g transform="translate(470 1218) rotate(-22)" clip-path="url(#gapclip)">
+    <path d="M0 0 L120 0 L100 -34 L22 -34Z" fill="url(#gold)"/>
+    <path d="M0 0 L120 0 L120 30 L0 30Z" fill="#8E4400"/>
+    <path d="M22 -34 L100 -34 L96 -28 L26 -28Z" fill="#E9D6B8" opacity="0.55"/>
+  </g>
+  <rect x="380" y="1262" width="300" height="88" fill="#123A40" opacity="0.65"/>
+  <!-- left ledge: Friday's close, lower -->
+  <path d="M-10 1048 L120 1048 L300 1046 L392 1040 L400 1070 L384 1102 L396 1150 L380 1196 L392 1250 L372 1310 L384 1362 L-10 1362Z" fill="#1E1511"/>
+  <path d="M-10 1048 L392 1040 L396 1052 L-10 1060Z" fill="#6B4A33"/>
+  <path d="M-10 1048 L392 1040" stroke="#FF9A1F" stroke-width="3" fill="none" opacity="0.85"/>
+  <g stroke="#3A2A21" stroke-width="3" fill="none"><path d="M0 1130 L200 1118 L388 1124"/><path d="M0 1210 L180 1200 L376 1214"/><path d="M0 1290 L220 1280 L380 1292"/></g>
+  <!-- right ledge: Monday's indicated open, higher -->
+  <path d="M1090 962 L900 960 L700 958 L664 962 L672 1000 L656 1040 L670 1090 L650 1140 L664 1196 L646 1250 L660 1310 L650 1362 L1090 1362Z" fill="#1E1511"/>
+  <path d="M1090 962 L664 962 L668 975 L1090 978Z" fill="#6B4A33"/>
+  <path d="M1090 962 L664 962" stroke="#FF9A1F" stroke-width="3" fill="none" opacity="0.85"/>
+  <g stroke="#3A2A21" stroke-width="3" fill="none"><path d="M660 1060 L860 1050 L1080 1058"/><path d="M652 1150 L880 1142 L1080 1150"/><path d="M650 1240 L850 1232 L1080 1240"/></g>
+  <!-- the jump: one dashed saffron arc, Friday's edge to Monday's higher edge -->
+  <path d="M404 940 Q 540 640 676 944" fill="none" stroke="#F4ECDF" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 17"/>
+  <circle cx="676" cy="944" r="7" fill="#FF9A1F"/>
+  <!-- flag poles -->
+  <g stroke="#F4ECDF" stroke-width="4" stroke-linecap="round"><path d="M76 1050 L76 840"/><path d="M702 962 L702 800"/></g>
+  <!-- right ledge signpost: RBI, the cold counter -->
+  <g stroke="#BBA996" stroke-width="7" stroke-linecap="round"><path d="M968 962 L968 840"/></g>
+  <!-- the trader (cover character): mid-stride at the edge, facing the gap -->
+  <g transform="translate(372 1042) rotate(5)">
+    <g stroke="#120C0A" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-4 -112 L-22 -58 L-40 0" stroke-width="22"/>
+      <path d="M6 -112 L42 -84 L66 -54" stroke-width="22"/>
+    </g>
+    <path d="M-30 -196 Q-40 -150 -34 -96 L-40 -78 L36 -78 L28 -108 Q34 -160 24 -196 Z" fill="#120C0A"/>
+    <path d="M-34 -96 L-70 -70 L-40 -78Z" fill="#120C0A"/>
+    <g stroke="#120C0A" stroke-linecap="round" fill="none"><path d="M16 -186 L56 -170 L86 -176" stroke-width="12"/><path d="M-14 -186 L-28 -130" stroke-width="12"/></g>
+    <rect x="-52" y="-132" width="36" height="26" rx="3" fill="#120C0A"/><path d="M-42 -132 L-42 -140 L-26 -140 L-26 -132" stroke="#120C0A" stroke-width="5" fill="none"/>
+    <circle cx="2" cy="-216" r="16" fill="#120C0A"/><path d="M-14 -222 Q2 -240 22 -222 L30 -219 L-14 -219Z" fill="#120C0A"/>
+    <path d="M-2 -192 Q-38 -190 -64 -178 Q-92 -168 -112 -184" stroke="#FF9A1F" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M24 -196 L30 -150" stroke="#FF9A1F" stroke-width="2" opacity="0.8"/>
+  </g>
+</svg>
+<div id="k" data-t="copy" data-cite="post date: Monday 30 November 2026, before the 9:15 am open">30 November · Open</div>
+<div id="h1" data-t="headline" data-hero><span id="l1">Indian shares may</span><span id="l2">open higher before</span><span id="l3">RBI's rate decision</span></div>
+<div class="flag a" id="f1" data-t="object" data-cite="Nifty 50 close Fri 27 Nov 2026 25,607.20: Yahoo Finance ^NSEI + Mint pre-market outlook 30 Nov (notes.md)">Friday<br>25,607</div>
+<div class="flag b" id="f2" data-t="object" data-cite="GIFT Nifty indicates a gap-up at 06:40 IST (Mint); never the open itself">Monday: higher?</div>
+<div class="plank" id="p1" data-t="object" data-cite="RBI MPC decision Fri 4 Dec 2026: RBI FY27 calendar + Oct MPC minutes (desk-editor); a 50 bps hike is SBI Research's call">RBI decides<br>Fri 4 Dec</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const px = PK.fitWidth('#l2', 936);
+  const h1 = document.getElementById('h1'); h1.style.fontSize = px + 'px';
+  window.__title = {px};
+  // flags hang off their poles
+  const f1 = document.getElementById('f1'); f1.style.left = '80px'; f1.style.top = '840px';
+  const f2 = document.getElementById('f2'); f2.style.left = '706px'; f2.style.top = '796px';
+  const p1 = document.getElementById('p1'); p1.style.left = '970px'; p1.style.top = '872px'; p1.style.transform = 'rotate(0deg)';
+  // plank sits on the post, text must clear the right margin: shift the plank left of the post instead
+  p1.style.left = (968 - p1.offsetWidth - 8) + 'px'; p1.style.top = '876px';
+};
+</script>
+</body></html>

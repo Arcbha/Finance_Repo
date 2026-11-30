@@ -14,16 +14,20 @@
   {
    "stage": "artwork",
    "at": "2026-11-30T01:39:05Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-11-30T01:46:20Z"
   }
  ],
  "command": "/premarket 2026-11-30",
  "pipeline": "carousel",
  "status": "open",
- "stage": "artwork",
- "next": "carousel",
- "updated": "2026-11-30T01:39:05Z",
+ "stage": "cover",
+ "next": "carousel.json + render",
+ "updated": "2026-11-30T01:46:20Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
+ "agent": "poster-artist",
  "progress": ""
 }

@@ -1,0 +1,114 @@
+{
+ "title": "The week's US data, as stepping stones",
+ "story": "premarket-2026-11-30",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "premarket-2026-11-30",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/posters/premarket-2026-11-30-cover/poster.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "from": "story",
+   "name": "Stepping stones by the day",
+   "chosen": true,
+   "lead": "flat vector night sea (code)",
+   "ground": "dark espresso sky over a teal sea, US daylight glowing on the far shore",
+   "display": "Inter",
+   "focal": "the trader at the edge, hand to brow, watching a line of stones to the far shore",
+   "newMove": "release-dates-as-stepping-stones",
+   "why": "each US release is a stone placed by calendar day (Tue, Thu, Fri, then the Fed a week later as the widest stone), so the gaps between stones show how the week runs"
+  },
+  {
+   "id": "B",
+   "from": "story",
+   "name": "Night clock across the sea",
+   "chosen": false,
+   "lead": "clock",
+   "ground": "dark",
+   "display": "Inter",
+   "focal": "a clock with IST and ET hands",
+   "newMove": "two-clocks",
+   "why": "explains time zones, not the events"
+  },
+  {
+   "id": "C",
+   "from": "story",
+   "name": "Lighthouse beams",
+   "chosen": false,
+   "lead": "lighthouse",
+   "ground": "dark",
+   "display": "Inter",
+   "focal": "beams for each release",
+   "newMove": "beam-per-release",
+   "why": "pretty but the dates blur together"
+  }
+ ],
+ "moves": [
+  "release-dates-as-stepping-stones",
+  "trader-returns-hand-to-brow",
+  "far-shore-in-daylight",
+  "hop-path-dots-from-cover",
+  "open-top-for-text"
+ ],
+ "newMove": "release-dates-as-stepping-stones",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Inter 700 (labels only; the carousel sets the slide text)",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "JOLTS (Oct) and ISM manufacturing Tue 1 Dec, 10:00 ET = 20:30 IST",
+   "cite": "Mint US week-ahead + desk-editor time check (second source for the dates to confirm on the run)"
+  },
+  {
+   "text": "US November jobs report Fri 4 Dec, 08:30 ET = 19:00 IST",
+   "cite": "Mint US week-ahead + desk-editor time check"
+  },
+  {
+   "text": "Fed meets 8-9 Dec 2026",
+   "cite": "FOMC calendar (desk-editor) + Mint US week-ahead"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "",
+  "tension": "",
+  "focal": "",
+  "oneThing": "",
+  "gap": "",
+  "typePx": 0,
+  "contrast": 0,
+  "score": 0,
+  "style": "",
+  "story": {
+   "news": "",
+   "shows": "",
+   "mode": "",
+   "why": ""
+  },
+  "inspiration": []
+ },
+ "slide": 3,
+ "slot": "signature-follow",
+ "look": "stepping-stones-across-the-night-sea",
+ "textOn": "open-space",
+ "art": "the cover's trader, now standing still at the Monday ledge with a hand to his brow, watching stepping stones across a night sea: Tue JOLTS/ISM 8:30 pm, Thu ISM services, Fri US jobs 7 pm, the Fed 8-9 Dec a week on as the widest stone; Salesforce and Marvell results hang as a tag",
+ "artFact": "the week's US releases placed by calendar day: JOLTS and ISM Tue 20:30 IST, ISM services Thu, jobs report Fri 19:00 IST, Fed meeting 8-9 Dec",
+ "coverEcho": {
+  "element": "the trader in the cover's coat with the saffron scarf and briefcase",
+  "cover": "mid-stride off Friday's ledge, jumping the gap toward Monday's higher ledge at dawn",
+  "s3": "standing still at the ledge at night, hand shading his eyes, reading the stepping stones to the US shore",
+  "context": "slide 3 is the global and US events: the stones are the releases that decide whether Monday's jump lands"
+ }
+}

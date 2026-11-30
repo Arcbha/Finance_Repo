@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* colour tokens: color.json (colorist) — espresso ground #120C0A/#1E1511/#2A1E18/#3A2A21 · saffron #FF9A1F · matte gold #D9A441
+   slate-teal water #123A40/#0F5458/#7FB6C2/#BFD3D2 · cream #F4ECDF · sand #E9D6B8 */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#120C0A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.fl{position:absolute;white-space:nowrap;font-family:'Inter',Arial,sans-serif;line-height:1.18;padding:8px 13px;font-size:22px}
+.fl b{display:block;font-weight:700;font-size:23px}
+.fl span{display:block;font-weight:500}
+.fl.a{background:#E9D6B8;color:#1E1511}
+.fl.b{background:#FF9A1F;color:#120C0A}
+.fl.c{background:#123A40;color:#BFD3D2}
+</style></head>
+<body><div class="stage">
+<svg class="layer" viewBox="0 0 1080 1350" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#120C0A"/><stop offset="0.5" stop-color="#1E1511"/><stop offset="0.64" stop-color="#3A2A21"/>
+      <stop offset="0.69" stop-color="#6B4A33"/><stop offset="0.7" stop-color="#D9A441"/>
+    </linearGradient>
+    <radialGradient id="usday" cx="1000" cy="930" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9A441" stop-opacity="0.55"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="940" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F5458"/><stop offset="0.35" stop-color="#123A40"/><stop offset="1" stop-color="#120C0A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+  <rect width="1080" height="1350" fill="url(#usday)"/>
+  <g fill="#F4ECDF" opacity="0.55">
+    <circle cx="130" cy="60" r="2"/><circle cx="420" cy="90" r="2"/><circle cx="760" cy="70" r="2.4"/><circle cx="960" cy="120" r="2"/>
+    <circle cx="260" cy="470" r="1.8"/><circle cx="880" cy="430" r="1.8"/><circle cx="600" cy="520" r="1.6"/><circle cx="1010" cy="640" r="1.8"/>
+  </g>
+  <!-- far shore (the US, already in daylight) -->
+  <path d="M520 938 L640 922 L760 934 L880 912 L1000 926 L1080 916 L1080 940 L520 940Z" fill="#6B4A33" opacity="0.8"/>
+  <!-- sea -->
+  <rect x="0" y="940" width="1080" height="410" fill="url(#sea)"/>
+  <g stroke="#7FB6C2" stroke-width="2" opacity="0.35" fill="none">
+    <path d="M300 972 L420 972"/><path d="M600 984 L760 984"/><path d="M840 1000 L1000 1000"/><path d="M180 1150 L340 1150"/><path d="M700 1160 L900 1160"/><path d="M480 1230 L640 1230"/>
+  </g>
+  <rect x="0" y="940" width="1080" height="3" fill="#FF9A1F" opacity="0.8"/>
+  <!-- the Monday ledge (India, now) -->
+  <path d="M-10 1066 L206 1066 L222 1096 L208 1150 L222 1210 L206 1362 L-10 1362Z" fill="#1E1511"/>
+  <path d="M-10 1066 L222 1066 L224 1076 L-10 1080Z" fill="#6B4A33"/><path d="M-10 1066 L222 1066" stroke="#FF9A1F" stroke-width="3" opacity="0.85"/>
+  <!-- stepping stones: one per release, spaced to scale of days (100 px a day, Mon = x 170) -->
+  <g>
+    <g id="st1"><ellipse cx="270" cy="1100" rx="48" ry="20" fill="#2A1E18"/><ellipse cx="270" cy="1090" rx="48" ry="20" fill="#E9D6B8"/></g>
+    <g id="st2"><ellipse cx="470" cy="1100" rx="48" ry="20" fill="#2A1E18"/><ellipse cx="470" cy="1090" rx="48" ry="20" fill="#E9D6B8"/></g>
+    <g id="st3"><ellipse cx="570" cy="1100" rx="48" ry="20" fill="#2A1E18"/><ellipse cx="570" cy="1090" rx="48" ry="20" fill="#FF9A1F"/></g>
+    <g id="st4"><ellipse cx="920" cy="1104" rx="96" ry="26" fill="#2A1E18"/><ellipse cx="920" cy="1092" rx="96" ry="26" fill="#D9A441"/></g>
+  </g>
+  <!-- the days between, as faint ripples (Wed, Sat-Sun, the next Mon) -->
+  <g fill="none" stroke="#BFD3D2" stroke-width="2" opacity="0.4">
+    <ellipse cx="370" cy="1096" rx="22" ry="7"/><ellipse cx="670" cy="1096" rx="22" ry="7"/><ellipse cx="770" cy="1096" rx="22" ry="7"/><ellipse cx="480" cy="1180" rx="0" ry="0"/>
+  </g>
+  <!-- poles up to the flags -->
+  <g stroke="#F4ECDF" stroke-width="3" stroke-linecap="round">
+    <path d="M270 1080 L270 884"/><path d="M470 1080 L470 962"/><path d="M570 1080 L570 884"/><path d="M920 1076 L920 962"/>
+  </g>
+  <!-- the trader again: standing at the edge, hand to brow, watching the far shore (the cover's stride, now a pause) -->
+  <g transform="translate(120 1066)">
+    <g stroke="#120C0A" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-8 -124 L-12 -60 L-14 0" stroke-width="24"/><path d="M8 -124 L16 -62 L36 0" stroke-width="24"/>
+    </g>
+    <path d="M-32 -218 Q-42 -170 -36 -108 L-42 -88 L42 -88 L34 -120 Q38 -176 28 -218 Z" fill="#120C0A"/>
+    <g stroke="#120C0A" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 -206 L50 -234 L40 -256" stroke-width="12"/><path d="M-16 -206 L-30 -148" stroke-width="12"/></g>
+    <rect x="-56" y="-150" width="38" height="28" rx="3" fill="#120C0A"/><path d="M-46 -150 L-46 -158 L-28 -158 L-28 -150" stroke="#120C0A" stroke-width="5" fill="none"/>
+    <circle cx="6" cy="-240" r="17" fill="#120C0A"/><path d="M-10 -246 Q6 -264 28 -246 L36 -243 L-10 -243Z" fill="#120C0A"/>
+    <path d="M0 -214 Q-34 -204 -52 -176 Q-66 -156 -62 -130" stroke="#FF9A1F" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M28 -218 L34 -170" stroke="#FF9A1F" stroke-width="2" opacity="0.8"/>
+  </g>
+  <!-- the hop path across the stones -->
+  <path d="M170 1050 Q 220 1000 270 1070 M270 1070 Q 370 990 470 1070 M470 1070 Q 520 1030 570 1070 M570 1070 Q 740 960 880 1068" fill="none" stroke="#F4ECDF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" opacity="0.9"/>
+</svg>
+<div class="fl a" id="f1" data-t="object" data-cite="JOLTS (Oct) and ISM manufacturing Tue 1 Dec, 10:00 ET = 20:30 IST: Mint US week-ahead + desk-editor time check; second source for the dates to confirm on the run"><b>Tue · 8:30 pm</b><span>JOLTS, ISM factories</span></div>
+<div class="fl a" id="f2" data-t="object" data-cite="ISM services Thu 3 Dec: Mint US week-ahead; second source to confirm on the run"><b>Thu</b><span>ISM services</span></div>
+<div class="fl b" id="f3" data-t="object" data-cite="US November jobs report Fri 4 Dec, 08:30 ET = 19:00 IST: Mint US week-ahead + desk-editor time check"><b>Fri · 7 pm</b><span>US jobs report</span></div>
+<div class="fl c" id="f4" data-t="object" data-cite="FOMC meeting 8-9 Dec 2026: Fed calendar (desk-editor verified) + Mint US week-ahead"><b>8-9 Dec</b><span>Fed meets</span></div>
+<div class="fl c" id="f5" data-t="object" data-cite="Salesforce and Marvell earnings this week: Mint US week-ahead; exact dates to confirm on the run">Salesforce, Marvell results</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const put = (id, x, y, right) => { const e = document.getElementById(id); e.style.left = (right ? x - e.offsetWidth : x) + 'px'; e.style.top = y + 'px'; };
+  put('f1', 274, 840); put('f2', 466, 920, true); put('f3', 574, 840); put('f4', 916, 920, true); put('f5', 1008, 770, true);
+};
+</script>
+</body></html>

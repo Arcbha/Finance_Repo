@@ -1,0 +1,114 @@
+{
+ "title": "Indian shares may open higher before RBI's rate decision",
+ "story": "premarket-2026-11-30",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "premarket-2026-11-30",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "ig-DTuwsd6DuuV"
+ ],
+ "concepts": [
+  {
+   "id": "A",
+   "from": "story",
+   "name": "The gap as a chasm at dawn",
+   "chosen": true,
+   "lead": "hand-drawn SVG dawn world (code)",
+   "ground": "winter dawn: espresso sky down to a sand horizon, saffron sun half sunk in the chasm",
+   "display": "Big Shoulders Display 800",
+   "focal": "a trader mid-stride at Friday's lower ledge, dashed saffron jump arc to Monday's higher ledge across a chasm with the sun in it",
+   "newMove": "jump-arc-over-the-gap",
+   "why": "Friday's close is the low ledge, the indicated gap-up is the higher ledge; the arc is the jump, the cold teal mist below and the RBI plank on the far side are the catch"
+  },
+  {
+   "id": "B",
+   "from": "story",
+   "name": "Candle gap staircase",
+   "chosen": false,
+   "lead": "ink steps",
+   "ground": "dark",
+   "display": "Big Shoulders Display",
+   "focal": "two candlesticks with an empty step between",
+   "newMove": "candle-gap-steps",
+   "why": "a chart is the expected look, and a stranger cannot name it as a gap"
+  },
+  {
+   "id": "C",
+   "from": "story",
+   "name": "Opening gate at 9:15",
+   "chosen": false,
+   "lead": "gate",
+   "ground": "dark",
+   "display": "Big Shoulders Display",
+   "focal": "a shutter rolling up on a sun line",
+   "newMove": "shutter-sun-line",
+   "why": "nice dawn, but no number or catch"
+  }
+ ],
+ "moves": [
+  "jump-arc-over-the-gap",
+  "dawn-chasm-world",
+  "sun-half-sunk-in-the-gap",
+  "teal-mist-as-the-cold-counter",
+  "trader-silhouette-mid-stride"
+ ],
+ "newMove": "jump-arc-over-the-gap",
+ "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+ "fonts": {
+  "display": "Big Shoulders Display 800",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "Nifty 50 closed Fri 27 Nov 2026 at 25,607.20 (-1.07%)",
+   "cite": "Yahoo Finance ^NSEI + Mint pre-market outlook 30 Nov (NSE unreachable from cloud; recheck on the run)"
+  },
+  {
+   "text": "RBI MPC decision Fri 4 Dec 2026 (MPC meets 2-4 Dec)",
+   "cite": "RBI FY27 policy calendar + Oct MPC minutes (desk-editor verified)"
+  },
+  {
+   "text": "GIFT Nifty indicates a gap-up (shown as 'Monday: higher?', no figure)",
+   "cite": "Mint 30 Nov; second source not reachable, so no figure on the cover"
+  }
+ ],
+ "credits": [],
+ "caption": "",
+ "coverTest": {
+  "claim": "Indian shares may open higher before RBI's rate decision",
+  "tension": "before",
+  "focal": "a trader stepping off a low cliff edge toward a higher one across a chasm, a half-sunk sun in the gap",
+  "oneThing": "Indian shares may open higher on Monday, but the RBI rate decision on Friday is the catch",
+  "gap": "Why would a higher open still worry anyone before Friday's RBI decision?",
+  "typePx": 136,
+  "contrast": 16.2,
+  "score": 5,
+  "style": "flat vector dawn world; Swiss-condensed claim in the sky (50-styles: poster, big type over a scene)",
+  "world": {
+   "place": "a cliff-edge at winter dawn over a chasm: the Nifty's two ledges",
+   "number": "25,607 is Friday's low ledge; the indicated gap-up is the higher ledge across the chasm, the arc is the jump",
+   "props": "cold teal mist and a fallen gold bar in the chasm (gold-loan scrutiny, gold down ~30%), an RBI signpost on the far side (Fri 4 Dec), a far skyline (the Tata Sons board day)",
+   "headline": "Indian shares may open higher before RBI's rate decision"
+  },
+  "story": {
+   "news": "Nifty fell 1.07% Friday; indicators point to a higher open Monday; RBI's rate decision Friday 4 Dec (a 50 bps hike is SBI Research's call), gold-loan scrutiny, Tata Sons board in focus",
+   "shows": "a trader jumping from Friday's low ledge toward a higher ledge across a dark chasm, the sun in the gap, an RBI signpost on the far side",
+   "mode": "mix",
+   "why": "the arc is the gap-up, the chasm's cold mist and the RBI plank are the risk that follows, the gold bar and skyline carry the day's other stories"
+  },
+  "inspiration": [
+   {
+    "ref": "ig-DTuwsd6DuuV",
+    "took": "big condensed type over a calm scene, one idea per poster",
+    "ours": "a cliff-gap dawn world drawn from the story's own numbers"
+   }
+  ]
+ }
+}

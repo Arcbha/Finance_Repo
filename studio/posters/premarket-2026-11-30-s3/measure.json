@@ -1,0 +1,91 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "Tue · 8:30 pm JOLTS, ISM factories",
+   "px": 23,
+   "l": 274,
+   "r": 521,
+   "t": 840,
+   "b": 909.078125,
+   "cite": "JOLTS (Oct) and ISM manufacturing Tue 1 Dec, 10:00 ET = 20:30 IST: Mint US week-ahead + desk-editor time check; second source for the dates to confirm on the run",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Thu ISM services",
+   "px": 23,
+   "l": 303,
+   "r": 466,
+   "t": 920,
+   "b": 989.078125,
+   "cite": "ISM services Thu 3 Dec: Mint US week-ahead; second source to confirm on the run",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Fri · 7 pm US jobs report",
+   "px": 23,
+   "l": 574,
+   "r": 752,
+   "t": 840,
+   "b": 909.078125,
+   "cite": "US November jobs report Fri 4 Dec, 08:30 ET = 19:00 IST: Mint US week-ahead + desk-editor time check",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "8-9 Dec Fed meets",
+   "px": 23,
+   "l": 780,
+   "r": 916,
+   "t": 920,
+   "b": 989.078125,
+   "cite": "FOMC meeting 8-9 Dec 2026: Fed calendar (desk-editor verified) + Mint US week-ahead",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Salesforce, Marvell results",
+   "px": 22,
+   "l": 709,
+   "r": 1008,
+   "t": 770,
+   "b": 811.953125,
+   "cite": "Salesforce and Marvell earnings this week: Mint US week-ahead; exact dates to confirm on the run",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": []
+}
