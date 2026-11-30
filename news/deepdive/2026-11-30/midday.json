@@ -1,120 +1,123 @@
 {
- "date": "2026-11-30",
- "edition": "midday",
- "status": "menu",
- "made": "2026-11-30T11:50:00+05:30",
- "decide_by": "2026-11-30T12:30:00+05:30",
- "excluded": [
-  {
-   "subject": "Tata Sons listing / board meeting",
-   "why": "midday 29 Nov deep dive (built); pre-market 30 Nov pick 2"
-  },
-  {
-   "subject": "RBI December hike (SBI Research 50 bps), gold-loan scrutiny, OPEC+, GIFT Nifty set-up",
-   "why": "pre-market 30 Nov picks"
-  },
-  {
-   "subject": "Kalyan Jewellers, Nifty Bank, liquidity/CRR, inflation above 6%, Kospi, APL Apollo-Tata Steel SEBI review, Sun Pharma",
-   "why": "deep dives and menus of the last 7 days"
-  }
- ],
- "top": "c2",
- "candidates": [
-  {
-   "id": "c2",
-   "lens": "macro",
-   "subject": "India-US trade deal",
-   "title": "US negotiators landed in Delhi. A 17% cap is on the table.",
-   "why_today": "The US chief negotiator started 2-3 days of talks with Commerce Secretary Rajesh Agrawal on 30 Nov.",
-   "angle": "What 25% falling to 17% means in practice: which export sectors it protects, the edge over other Asian competitors, and what to watch when the talks end.",
-   "not_a_repeat": "Pre-market covered RBI, gold and Tata Sons; the trade talks are a fresh development from this morning.",
-   "figures": [
-    "USTR proposed 25% tariff, capped at 17% with a deal",
-    "Talks run 2-3 days from 30 Nov",
-    "Commerce Minister said last week the deal is nearing completion (confirm 17% and 25% on USTR/PIB before use; keep it a proposal, not a done deal)"
-   ],
-   "sources": [
+  "date": "2026-11-30",
+  "edition": "midday",
+  "status": "auto",
+  "made": "2026-11-30T11:50:00+05:30",
+  "decide_by": "2026-11-30T12:30:00+05:30",
+  "excluded": [
     {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-team-in-india-for-trade-pact-talks-official/articleshow/136282491.cms"
+      "subject": "Tata Sons listing / board meeting",
+      "why": "midday 29 Nov deep dive (built); pre-market 30 Nov pick 2"
     },
     {
-     "outlet": "USTR report (primary; confirm figures at build)",
-     "url": "https://ustr.gov/"
-    }
-   ]
-  },
-  {
-   "id": "c3",
-   "lens": "sector",
-   "subject": "Offshore drilling and oil services",
-   "title": "ONGC locked rigs for three years. One stock jumped 17%.",
-   "why_today": "Jindal Drilling surged 17% after ONGC awarded three-year contracts for two rigs on 30 Nov.",
-   "angle": "How rig day-rates turn into earnings: why a three-year contract changes the risk of a drilling company and who else in oil services is exposed to ONGC capex.",
-   "not_a_repeat": "Oil appeared only through OPEC+ in pre-market; rigs, day rates and ONGC's contracting have not been covered.",
-   "figures": [
-    "Jindal Star day rate about $55,172, Virtue-I about $54,632",
-    "Three-year contracts from ONGC",
-    "Stock up 17% on the day, down about 12% over three months"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/jindal-drilling-shares-surge-17-after-ongc-awards-2-rig-contracts-experts-see-further-upside-key-levels-to-watch-11796015621915.html"
+      "subject": "RBI December hike (SBI Research 50 bps), gold-loan scrutiny, OPEC+, GIFT Nifty set-up",
+      "why": "pre-market 30 Nov picks"
     },
     {
-     "outlet": "Jindal Drilling exchange filing on the ONGC award (primary; confirm at build)",
-     "url": "https://www.bseindia.com/"
+      "subject": "Kalyan Jewellers, Nifty Bank, liquidity/CRR, inflation above 6%, Kospi, APL Apollo-Tata Steel SEBI review, Sun Pharma",
+      "why": "deep dives and menus of the last 7 days"
     }
-   ]
-  },
-  {
-   "id": "c1",
-   "lens": "stock",
-   "subject": "ITC Hotels",
-   "title": "BAT is leaving ITC Hotels. Why the exit moves the stock.",
-   "why_today": "ITC Hotels jumped over 7% on 30 Nov on reports that BAT will sell its last 6.3% via a block deal at a floor of Rs 175.",
-   "angle": "The stock rises on the news of a seller: why a discounted block deal clears an overhang, how BAT got the stake in the 2025 demerger, and what the hotel business itself earns.",
-   "not_a_repeat": "Not in the 30 Nov pre-market picks, not a deep dive in the last 7 days; a live session mover.",
-   "figures": [
-    "BAT stake 6.3%, block deal about Rs 2,288 crore ($246 mn)",
-    "Floor Rs 175, a 5.2% discount to Friday's Rs 184.60 close",
-    "BAT sold 9% in Dec 2025; stock up 28% in 6 months"
-   ],
-   "sources": [
+  ],
+  "top": "c2",
+  "candidates": [
     {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/itc-hotels-shares-jump-7-as-bat-eyes-full-exit-via-rs-2-288-cr-block-deal-stock-up-28-in-6-months-buy-sell-or-hold-11796011495374.html"
+      "id": "c2",
+      "lens": "macro",
+      "subject": "India-US trade deal",
+      "title": "US negotiators landed in Delhi. A 17% cap is on the table.",
+      "why_today": "The US chief negotiator started 2-3 days of talks with Commerce Secretary Rajesh Agrawal on 30 Nov.",
+      "angle": "What 25% falling to 17% means in practice: which export sectors it protects, the edge over other Asian competitors, and what to watch when the talks end.",
+      "not_a_repeat": "Pre-market covered RBI, gold and Tata Sons; the trade talks are a fresh development from this morning.",
+      "figures": [
+        "USTR proposed 25% tariff, capped at 17% with a deal",
+        "Talks run 2-3 days from 30 Nov",
+        "Commerce Minister said last week the deal is nearing completion (confirm 17% and 25% on USTR/PIB before use; keep it a proposal, not a done deal)"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-team-in-india-for-trade-pact-talks-official/articleshow/136282491.cms"
+        },
+        {
+          "outlet": "USTR report (primary; confirm figures at build)",
+          "url": "https://ustr.gov/"
+        }
+      ]
     },
     {
-     "outlet": "NSE bulk/block deal data and ITC Hotels exchange filings (primary; confirm at build)",
-     "url": "https://www.nseindia.com/"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "lens": "macro",
-   "subject": "RBI hike and the bond market",
-   "title": "A 50 bps RBI hike could shake bonds and foreign flows.",
-   "why_today": "SBI Research warned on 30 Nov that a 50 bps December hike could trigger bond volatility and shift foreign flows.",
-   "angle": "Pre-market said how big a hike; this explains the transmission: bond yields, FPI debt flows, bank treasuries and what a 7.265% 10-year already prices.",
-   "not_a_repeat": "Big-story exception: the hike was one pre-market slide; the bond and flows mechanism was not explained. The only such candidate in this menu. Desk: weakest pick; RBI hike, inflation and CRR were pre-market 30 Nov and deep dives in the last 7 days, and the hike is an SBI Research forecast, not a decision. Choose only if nothing else fits.",
-   "figures": [
-    "SBI Research: 50 bps December hike",
-    "10-year yield 7.265% on Friday",
-    "CPI 6.09% in October"
-   ],
-   "sources": [
-    {
-     "outlet": "ET",
-     "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-policy-meeting-50-bps-december-rate-hike-could-trigger-bond-volatility-shift-foreign-flows-sbi-research-says/articleshow/136280998.cms"
+      "id": "c3",
+      "lens": "sector",
+      "subject": "Offshore drilling and oil services",
+      "title": "ONGC locked rigs for three years. One stock jumped 17%.",
+      "why_today": "Jindal Drilling surged 17% after ONGC awarded three-year contracts for two rigs on 30 Nov.",
+      "angle": "How rig day-rates turn into earnings: why a three-year contract changes the risk of a drilling company and who else in oil services is exposed to ONGC capex.",
+      "not_a_repeat": "Oil appeared only through OPEC+ in pre-market; rigs, day rates and ONGC's contracting have not been covered.",
+      "figures": [
+        "Jindal Star day rate about $55,172, Virtue-I about $54,632",
+        "Three-year contracts from ONGC",
+        "Stock up 17% on the day, down about 12% over three months"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/jindal-drilling-shares-surge-17-after-ongc-awards-2-rig-contracts-experts-see-further-upside-key-levels-to-watch-11796015621915.html"
+        },
+        {
+          "outlet": "Jindal Drilling exchange filing on the ONGC award (primary; confirm at build)",
+          "url": "https://www.bseindia.com/"
+        }
+      ]
     },
     {
-     "outlet": "RBI / MoSPI (primary; confirm at build)",
-     "url": "https://www.rbi.org.in/"
+      "id": "c1",
+      "lens": "stock",
+      "subject": "ITC Hotels",
+      "title": "BAT is leaving ITC Hotels. Why the exit moves the stock.",
+      "why_today": "ITC Hotels jumped over 7% on 30 Nov on reports that BAT will sell its last 6.3% via a block deal at a floor of Rs 175.",
+      "angle": "The stock rises on the news of a seller: why a discounted block deal clears an overhang, how BAT got the stake in the 2025 demerger, and what the hotel business itself earns.",
+      "not_a_repeat": "Not in the 30 Nov pre-market picks, not a deep dive in the last 7 days; a live session mover.",
+      "figures": [
+        "BAT stake 6.3%, block deal about Rs 2,288 crore ($246 mn)",
+        "Floor Rs 175, a 5.2% discount to Friday's Rs 184.60 close",
+        "BAT sold 9% in Dec 2025; stock up 28% in 6 months"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/itc-hotels-shares-jump-7-as-bat-eyes-full-exit-via-rs-2-288-cr-block-deal-stock-up-28-in-6-months-buy-sell-or-hold-11796011495374.html"
+        },
+        {
+          "outlet": "NSE bulk/block deal data and ITC Hotels exchange filings (primary; confirm at build)",
+          "url": "https://www.nseindia.com/"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "macro",
+      "subject": "RBI hike and the bond market",
+      "title": "A 50 bps RBI hike could shake bonds and foreign flows.",
+      "why_today": "SBI Research warned on 30 Nov that a 50 bps December hike could trigger bond volatility and shift foreign flows.",
+      "angle": "Pre-market said how big a hike; this explains the transmission: bond yields, FPI debt flows, bank treasuries and what a 7.265% 10-year already prices.",
+      "not_a_repeat": "Big-story exception: the hike was one pre-market slide; the bond and flows mechanism was not explained. The only such candidate in this menu. Desk: weakest pick; RBI hike, inflation and CRR were pre-market 30 Nov and deep dives in the last 7 days, and the hike is an SBI Research forecast, not a decision. Choose only if nothing else fits.",
+      "figures": [
+        "SBI Research: 50 bps December hike",
+        "10-year yield 7.265% on Friday",
+        "CPI 6.09% in October"
+      ],
+      "sources": [
+        {
+          "outlet": "ET",
+          "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-policy-meeting-50-bps-december-rate-hike-could-trigger-bond-volatility-shift-foreign-flows-sbi-research-says/articleshow/136280998.cms"
+        },
+        {
+          "outlet": "RBI / MoSPI (primary; confirm at build)",
+          "url": "https://www.rbi.org.in/"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ],
+  "chosen": "c2",
+  "chosen_at": "2026-11-30T12:32:41+05:30",
+  "by": "scheduler"
 }
