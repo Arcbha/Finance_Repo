@@ -283,7 +283,7 @@ def record(slug, line=None):
     ids = {l["id"] for l in lib()["lines"]}
     if line not in ids and line != OWN:
         sys.exit(f"no line '{line}' in studio/follow/lines.json (or '{OWN}')")
-    u = used(); u[slug] = {"line": line, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **follow_texts(spec)}
+    u = used(); u[slug] = {"line": line, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **follow_texts(spec), "brand": brand_name(slug)}
     (LIB / "used.json").write_text(json.dumps(u, indent=1, ensure_ascii=False) + "\n")
     print(f"recorded {slug} → {line}: " + " | ".join(follow_texts(spec).values()))
 
