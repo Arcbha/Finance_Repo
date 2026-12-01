@@ -223,6 +223,59 @@ def loop_motion(frames):
     return float(a.max()), float(a.mean())
 
 
+CONCEPT_KINDS = ("faithful", "push", "wild")
+
+
+def cmd_concepts(slug):
+    """the ceiling step (editor 2026-12-01: "increase its ceiling limit and push it right direction and prevent downside"):
+    before building, the poster-artist sketches 3 cover concepts in studio/posters/<slug>/concepts/ — `faithful` (inside the
+    art's language), `push` (same language, beats the reference in one named way: a better character, sharper acting, a
+    bigger idea — the Dino poster), `wild` (a fresh idea of our own, same floor). concepts.json:
+    {"concepts": [{"id": "a", "kind": "faithful|push|wild", "title", "idea", "beats", "html": "a.html"}], "chosen": "b", "why": "…"}
+    This renders each page at 1× → <id>.jpg, a sheet.jpg (the editor's art first, when there is one) for the judge, and the
+    editor's pick in RM Inbox (Studio → the post → Cover options)."""
+    from PIL import Image
+    d, spec = load(slug)
+    cd = d / "concepts"
+    cj = cd / "concepts.json"
+    if not cj.exists():
+        raise SpecError(f"no {cj.relative_to(ROOT)} — write 3 concepts first (faithful · push · wild)")
+    cs = json.loads(cj.read_text())
+    items = cs.get("concepts") or []
+    probs = []
+    if len(items) != 3:
+        probs.append(f"{len(items)} concepts, want 3")
+    kinds = [c.get("kind") for c in items]
+    if sorted(kinds) != sorted(CONCEPT_KINDS):
+        probs.append(f"kinds {kinds}, want one each of {', '.join(CONCEPT_KINDS)}")
+    for c in items:
+        if c.get("kind") in ("push", "wild") and len(str(c.get("beats", "")).split()) < 4:
+            probs.append(f"concept {c.get('id')}: `beats` — say how it goes beyond the reference (character, acting, idea, composition)")
+        if not (cd / str(c.get("html", ""))).exists():
+            probs.append(f"concept {c.get('id')}: no {c.get('html')}")
+    if probs:
+        raise SpecError("; ".join(probs))
+    w, h = spec["size"]
+    for c in items:
+        sub = {**spec, "html": f"concepts/{c['html']}", "scale": 1}
+        png = cd / f"{c['id']}.png"
+        asyncio.run(shoot(d, sub, png))
+        Image.open(png).convert("RGB").save(cd / f"{c['id']}.jpg", quality=84)
+        png.unlink()
+        c["src"] = f"{(cd / (c['id'] + '.jpg')).relative_to(ROOT).as_posix()}"
+    art = next(iter(sorted((ROOT / "studio/editor-assets").glob(f"{slug.removesuffix('-cover')}/cover-*.*"))), None) if (ROOT / "studio/editor-assets").exists() else None
+    tiles = ([Image.open(art).convert("RGB")] if art else []) + [Image.open(cd / f"{c['id']}.jpg") for c in items]
+    tw, th = 432, 540
+    sheet = Image.new("RGB", (tw * len(tiles) + 16 * (len(tiles) - 1), th), "white")
+    for i, t in enumerate(tiles):
+        t = t.copy(); t.thumbnail((tw, th)); sheet.paste(t, (i * (tw + 16), 0))
+    sheet.save(cd / "sheet.jpg", quality=85)
+    cj.write_text(json.dumps(cs, indent=1, ensure_ascii=False) + "\n")
+    print(f"✓ {len(items)} concepts → {(cd / 'sheet.jpg').relative_to(ROOT)}" + (f" (editor art first: {art.name})" if art else "")
+          + f" · chosen: {cs.get('chosen') or '— pick one, with why'}")
+    return True
+
+
 def cmd_loop(slug, seconds=4.0, fps=25):
     """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png."""
     import subprocess, tempfile
@@ -296,8 +349,14 @@ def audit(slug, d, spec, m, png):
     w, h = spec["size"]
     rows, ok = [], True
 
+    gt = ROOT / "studio/gates.json"
+    taste = set((json.loads(gt.read_text()) if gt.exists() else {}).get("poster_taste", []))
+
     def check(name, good, seen, want=""):
         nonlocal ok
+        if not good and name in taste:               # a taste signal, never a fail (studio/gates.json, editor 2026-12-01)
+            rows.append(f"◦ {name}: {seen}  → taste signal: fix it or say in notes.md why the poster is better without it · {want}")
+            return
         ok &= bool(good)
         rows.append(f"{'✓' if good else '✗'} {name}: {seen}" + ("" if good or not want else f"  → {want}"))
 
@@ -686,6 +745,7 @@ def main():
     s = sub.add_parser("grid"); s.add_argument("photo"); s.add_argument("--box"); s.add_argument("--step", type=int, default=100)
     s = sub.add_parser("render"); s.add_argument("slug"); s.add_argument("--no-preview", action="store_true")
     s = sub.add_parser("loop"); s.add_argument("slug"); s.add_argument("--seconds", type=float, default=4.0); s.add_argument("--fps", type=int, default=25)
+    s = sub.add_parser("concepts"); s.add_argument("slug")
     s = sub.add_parser("compare"); s.add_argument("slug"); s.add_argument("ref", nargs="?")
     sub.add_parser("curve")
     s = sub.add_parser("rate"); s.add_argument("slug"); s.add_argument("score", type=int, choices=range(1, 6)); s.add_argument("pub", nargs="?", choices=["published", "not-published"])
@@ -696,6 +756,7 @@ def main():
         elif a.cmd == "grid": cmd_grid(a.photo, a.box, a.step)
         elif a.cmd == "render": sys.exit(0 if cmd_render(a.slug, a.no_preview) else 1)
         elif a.cmd == "loop": sys.exit(0 if cmd_loop(a.slug, a.seconds, a.fps) else 1)
+        elif a.cmd == "concepts": cmd_concepts(a.slug)
         elif a.cmd == "compare": cmd_compare(a.slug, a.ref)
         elif a.cmd == "curve": cmd_curve()
         elif a.cmd == "rate": cmd_rate(a.slug, a.score, a.pub)

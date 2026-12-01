@@ -33,6 +33,10 @@ Carousel **$1**. Spec and copy rules: `engine/CAROUSEL.md` (read it once). Folde
 5. **Render + review — one batched round (editor 2026-12-01: "each carousel post should take only 50 % of the session"):**
    - `python3 engine/carousel.py $1` (≈ 1 min) with slide 1 as the cover **still**. Look at `contact.jpg` once.
    - **Review once, in parallel:** in ONE turn call the **freshness** agent "review $1" and the **desk-editor** "final $1" (both foreground, same message) while you read the audit's ✗ lines. Merge every finding (audit ✗, freshness, desk, what you saw) into one fix list.
+   - **Floor vs taste (editor 2026-12-01, `studio/gates.json`):** ✗ lines are the floor — always fixed. ◦ lines are taste signals —
+     weigh each against the post: fix it, or write one line in notes.md (`## Taste calls`) why the post is better without it. Never
+     flatten a strong idea to clear a ◦. The review also asks the ceiling question of the cover and slide 3: better than the
+     reference in one named way? If the answer is "no, only as good", say so in the report.
    - **Fix once:** apply the whole list, re-render once. A second round only for what is still ✗ (max 2 rounds in all — never one finding at a time). Still failing after round 2 → report it, `jobs.py done --force --note`; never weaken a gate.
    - **Then the cover moves, shot once, last:** `python3 engine/poster.py loop <cover slug>` (it must print ✓ visible motion: ≥ 10 % of the frame moves at the peak, ≥ 5 % on average — a big travel, turn, open or scene shift, not a hop or shimmer), add the loop `clip` to slide 1 (SHAPES §5), final `engine/carousel.py $1`. Gate "Cover moves" (every carousel from 2026-12-01). Never re-shoot the loop to try a fix.
    - `python3 engine/script_check.py` rules apply to the copy by eye: no slop list, clauses ≤ 10 words.

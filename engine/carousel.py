@@ -1525,12 +1525,20 @@ def allcaps(text, extra=()):
     return any(w.isupper() and not CAPS_OK.match(w) and w not in ok for w in re.findall(r"[A-Za-z]+\d*", text))
 
 
+GATE_TIERS = json.loads((ROOT / "studio/gates.json").read_text()) if (ROOT / "studio/gates.json").exists() else {}
+
+
 def audit(slug, d, spec, slides, theme, meas):
     T = THEMES[theme]
     rows, fails = [], 0
 
+    taste = set(GATE_TIERS.get("carousel_taste", []))
+
     def check(name, ok, seen, want):
         nonlocal fails
+        if not ok and name in taste:                 # a taste signal, never a fail (studio/gates.json, editor 2026-12-01)
+            rows.append(f"◦ {name} · {seen} · taste signal — fix it or say in notes.md why the post is better without it · {want}")
+            return
         fails += 0 if ok else 1
         rows.append(f"{'✓' if ok else '✗'} {name} · {seen} · want {want}")
 
@@ -2424,6 +2432,17 @@ def preview(slug, d, spec, files, ok):
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
              "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
              **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
+    s1 = spec["slides"][0] if spec.get("slides") else {}
+    if s1.get("poster"):          # the cover's 3 concepts → RM Inbox "Cover options" (editor 2026-12-01: "easy ui for me to chose one of the options of cover art")
+        pslug = s1["poster"] if isinstance(s1["poster"], str) else s1["poster"].get("slug")
+        cj = ROOT / "studio/posters" / str(pslug) / "concepts" / "concepts.json"
+        try:
+            cs = json.loads(cj.read_text()) if cj.exists() else None
+        except ValueError:
+            cs = None
+        if cs and cs.get("concepts"):
+            entry["coverOptions"] = {"poster": pslug, "chosen": cs.get("chosen"), "why": cs.get("why", ""),
+                                     "options": [{k: c.get(k) for k in ("id", "kind", "title", "idea", "beats", "src")} for c in cs["concepts"] if c.get("src")]}
     old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
     if old and old.get("cost") and not entry.get("cost"):
         entry["cost"] = old["cost"]                 # the Claude session % stays on the post when it is re-rendered (editor 2026-12-01)
