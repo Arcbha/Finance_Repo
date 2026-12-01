@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
     pg.goto(base + "studio/carousels/postmarket-2026-12-01/build/slides.html")
     pg.evaluate("async () => { await document.fonts.ready; await window.ready; }")
-    for n in range(2, 9):
+    for n in (2, 3):   # redo 2026-12-01: slides 2–3 only (editor: "Render only first 3 slides to check")
         pg.evaluate(f"show({n})")
         pg.wait_for_timeout(150)
         pg.screenshot(path=str(D / f"build/slide-{n}.png"))

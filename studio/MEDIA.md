@@ -2,8 +2,9 @@
 
 Editor: "Figure out more ways to do this than more SVG. Opus has great capabilities, not sure why we are getting stuck ourselves
 with SVG." Every slide that was hand-written SVG fell back on the cheapest primitives (circles, arcs, bar stacks, radial glows),
-so posts kept showing suns, coins, dials, skylines and glow blobs (E-077). SVG stays one tool among many: **≤ 3 hand-drawn SVG
-slides per post, ≥ 2 slides in a picture medium** (gate "Medium mix"; every slide declares `medium`).
+so posts kept showing suns, coins, dials, skylines and glow blobs (E-077). **From 2026-12-01 SVG illustration is stopped** (editor:
+"Can we stop svg illustration totally. Upscale images and use.", E-086, V-06): no slide draws a figure, prop or scene in SVG or 2D
+canvas; pictures are pixels (gate "No SVG illustration", floor). Charts stay charts on `medium: chart` slides; every slide declares `medium`.
 
 | medium (`medium`) | what it is | how |
 |---|---|---|
@@ -19,8 +20,8 @@ slides per post, ≥ 2 slides in a picture medium** (gate "Medium mix"; every sl
 | `type` | typography is the picture (a giant cropped numeral, a word built from the data) | the house type system (engine/CAROUSEL.md); no extra art |
 | `document` | a typeset real-world document (policy page, certificate, boarding pass, receipt) | HTML/CSS in the slide page; an `engrave` or `riso` pass on top makes it print |
 | `chart` | the data drawn as a chart | the slide page (SVG or canvas) — a data medium, not an illustration |
-| `map` | geography as the picture | `shader` terrain, an archive map (`loc`), or a drawn route |
-| `code-illustration` · `isometric` | hand-written SVG drawing (figures, objects, isometric machines via `.claude/skills/anatomy`) | at most 3 slides a post |
+| `map` | geography as the picture | `shader` terrain or an archive map (`loc`), the route as a thin furniture line |
+| ~~`code-illustration` · `isometric`~~ | hand-written SVG drawing — **stopped 2026-12-01 (E-086)**; posts made before keep them | never |
 | `video` | a moving slide cut from a reel | engine/CAROUSEL.md `clip` |
 
 Mixing is where it gets good: a `collage` of an archive print and a cut-out photo on a `shader` paper ground; a `3d` glass slab

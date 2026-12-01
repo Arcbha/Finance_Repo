@@ -107,15 +107,20 @@ Instagram shows slide 1 in the profile grid, and for a video its first frame (no
 (`"clip": {"src": …, "frame": <the held final frame>}`), or a video that opens on the finished poster. The grid crops to 3:4 (34 px a side):
 aim to keep cover text ≥ 72 px from the left/right edges; closer than 54 px (under 20 px of air after the crop) fails. Audit "Grid thumbnail" measures the burnt-in text.
 
-## 7b. Covers are code-built (editor 2026-11-26, default — §7d decides per post)
-Editor: "For cover generally go with the code build as we need customised options and generic internet images won't do." Every cover's art is
-built in code for this story (scenes, props, hands, maps, objects, the illustration treatment). Code-built is the default, not a fence: §7d (editor 2026-11-27) lets a real photo or the reference's own picture
-be the picture when that looks best for the post. Record `coverTest.build` (`code` | `photo` | `reference` | `mix`) and
-list in notes.md what is drawn vs what photo or reference image is used.
+## 7b. Covers are picture-built — no SVG illustration (editor 2026-12-01, E-086, FIRM; replaces "code-built" of 2026-11-26)
+Editor, on the motocross cover redrawn as flat vector: "Is it not the same 2d flat art? Where are coming back and back to this." Then:
+"Can we stop svg illustration totally. Upscale images and use."
+**Pictures are pixels.** The cover's picture is the editor's art (upscaled and used — §7f, §7g), a real photo, an archive print, an
+engraving/riso/collage/duotone pass over a photo, a 3D scene (stage3d: real models, paper, glass, metal, DOF) or a shader ground.
+Code still does everything around the picture: composition, crop, type, light, grade, motion, compositing, and furniture (rules,
+pills, ticks, a date dash — ≤ 24 SVG shapes). Code never draws the picture: no character, person, face, hand, animal, vehicle,
+prop or scene in SVG paths or 2D canvas, in any style. Charts are data and live on `medium: chart` slides only. Gate "No SVG
+illustration" (floor). Record `coverTest.build` (`reference` | `photo` | `archive` | `3d` | `shader` | `mix`).
 
-## 7c. Faces drawn in code (editor 2026-11-27, FIRM)
-Editor 2026-11-27, on the Trump tariff art: "if you are using code to manually draw and do artwork like the effect and hands etc., which was good, you can also draw the face and all through it, since we are going to do a high-fi page and such pages require their own customisation when needed and not bonded by generic images."
-**Faces may be drawn in code too.** The house creatives may draw a person's face, head, hands and body entirely in code (SVG paths, canvas, shaders, three.js, numpy layers), in the post's own illustration style — the same craft as the hands and effects. A photo is optional here; when the post looks best with a real photo, §7d allows using it as the picture. What stays: it reads as artwork (illustrated, stylised — never a photoreal fake that could pass as a photograph, never an AI-generated image), and it never shows a real person saying or doing something they did not as if it were real. Record `coverTest.face: "code"` when the face is drawn, `"photo-ref"` when a photo fed it. Applies to covers, slide-3 signature art and every poster.
+## 7c. Faces drawn in code — RETIRED (2026-12-01, E-086)
+The 2026-11-27 permission to draw faces, hands and people in code is withdrawn. People come from real photos (cut-out, duotone,
+engrave, riso, collage — any source on the web, URL in notes), from the editor's art itself, or from 3D models; never an AI or
+photoreal fake of a real person, never a real person shown doing what they didn't.
 
 ## 7d. Inspiration is a creative choice, not a fence (editor 2026-11-27, FIRM)
 Editor 2026-11-27: "when I give for inspiration, you can make your own pose crop and composition or you can heavily copy the one given or
@@ -128,7 +133,7 @@ for THIS post — no route is the default and none is forbidden:
 - **Heavy copy** — take the given picture's subject, pose, crop and composition largely as it is (the marble statue for the gold post),
   then improve or customise it for the story: re-light, re-grade, add the story's object, data and type.
 - **As-is / real image** — use the given image itself, or a real photo of a real person (any source, URL in notes), as the picture.
-- **Mix** — any combination (a real photo inside code-built art, a copied figure in our own scene).
+- **Mix** — any combination (a real photo cut into a 3D or shader scene, a copied figure in our own photographic scene).
 Choose by the story's context and the 3-second test, not by habit; vary it post to post. Record `coverTest.route`
 (`own` | `heavy-copy` | `as-is` | `real-photo` | `mix`) and one line of why in `inspiration[].ours`.
 What still holds: never the reference's brand name, logo or copy text; never an AI-generated likeness or photoreal fake of a real
@@ -169,26 +174,20 @@ replaced. Two fixes, both guidance for the artist, not fences:
 - **Used means on the post.** `art use` only reserves a picture; `art settle` (run by carousel.py) marks it used if the final post
   shows it and releases it otherwise, so a replaced or set-aside picture is offered again.
 The audit shows "Art lineage" as a note (◦), never a fail.
-This overrides "code-built only" (§7b), "a photo is raw material only" (§7c) and "never copy a reference's subject" wherever they appear.
+This overrides "a photo is raw material only" and "never copy a reference's subject" wherever they appear.
 
 ## 7f. Small pictures come out full resolution (editor 2026-11-28: "I am uploading images in small resolution — Claude will redevelop parts of it as high resolution as per our benchmarks?")
 Bookmarks and editor art often arrive small (phone screenshots, saved thumbnails). Their size never limits the post: every post
 still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `supersample`). Whatever route §7d picks:
-- **A finished photo, mockup or poster is used, not redrawn** (editor 2026-11-30, §7g): upscale it below. **Redraw** (only for a sketch,
-  a drawing or an idea picture): the parts you take — figure, pose, props, texture, composition — are rebuilt in code at full size; the
-  small picture is only the guide, so its pixels never reach the post.
+- **Every picture is used, never redrawn** (editor 2026-11-30 for photos; 2026-12-01 for drawings too, E-086: "Upscale images and
+  use."): a photo, mockup, poster, print or drawing — upscale it below and use its own pixels.
 - **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
   link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
   (Real-ESRGAN x4plus on this machine; `--lanczos` for the plain enlarge). Make both, look at a 100 % crop of each and keep the
   cleaner one: the AI sharpens edges and texture but can smear fine repeating detail (chains, lettering), then clean the artefacts.
-- **Not worth it? Rebuild it in code** (editor 2026-11-28: "the code making the exact statue again with full clarity and adding the
-  aspects it wanted"). When neither upscale holds up at 100 %, don't ship a soft picture and don't drop the idea: read the picture's
-  visual vocabulary (subject and silhouette, pose, composition and crop, light direction and what falls to black, material and
-  texture, palette treatment, line and grain, mood) and make it again from scratch in code at full resolution (SVG paths, canvas,
-  shaders, three.js, numpy layers — the §7b/§7c craft): the same statue, recognisably, now crisp, plus the aspects this post wants
-  (today's props, the story's metaphor, our type). The same goes for every saved artwork, not only statues. It reads as artwork
-  (never a photoreal fake of a real person), and the original's signature/watermark never comes along. Record
-  `coverTest.route: "code-rebuild"` and in `lineage` what was read from the picture and what was added.
+- **Upscale not clean enough? Still no redraw** (E-086). Try in order: both upscalers and the cleaner one; a second pass on the cleaned
+  result; a tighter crop shown smaller; a deliberate print finish that owns the softness (halftone / riso grain over the upscale,
+  `data-lowres-ok`); a different picture. A small picture is never licence to redraw it in code.
 - Gate "Picture resolution" (poster.py) fails any `<img>` the browser blows up past ×1.25; `data-lowres-ok` only for a deliberate
   pixel or halftone look. Carousel photo slides keep their ≥ 1000 px short-side gate.
 - Upload the largest copy you have anyway: RM Inbox keeps up to 2000 px a side.
@@ -220,11 +219,13 @@ a fresh perspective: the picture's world is kept, its subject is recast as this 
 - Made new: the subject and the scene: rivals become a bull and a bear, cars become barrels and a cracked rupee coin; the
   startled suit becomes the scared investor, the arched name becomes the figure 6.09%, a thermometer breaks the RBI's 6% ceiling.
   It should look like the same artist made a new piece for this story: better or different, never a downgrade.
-- **The medium never changes.** A drawing is redrawn in its own drawing style at full size (code); a photo stays photographic: our
+- **The medium never changes, and the pixels are the picture's own** (E-086). A drawing is re-composed from its own upscaled pixels —
+  crops, cut-outs, mirrored or re-arranged pieces, an extended ground, our type and data set in its label style — never redrawn in
+  code (the motocross print, V-06); a photo stays photographic: our
   composite on the cleaned, upscaled photo (relight, re-prop, swap the printed object, a real photo of the story's object cut in
   with matched light), never a photo translated into flat 2D vector (bad vocabulary V-05).
 - Record `coverTest.language = {"medium": "photo|illustration|3d|print|…", "kept": "<what of the look stayed>", "fresh": "<the new
-  angle>"}`, `coverTest.artMedium` (the picture's medium), `coverTest.base` when the photo's pixels are used.
+  angle>"}`, `coverTest.artMedium` (the picture's medium), `coverTest.base` — the upscaled picture, required as a visible `<img>` for keep and reimagine alike (gate "Editor art kept").
 - Pick it when the picture's world is right but its subject isn't this story.
 
 **One artist, one series — every editor-art cover, not only photos (editor 2026-12-01, E-082, on the origami GST post — "the same
@@ -293,7 +294,7 @@ do such designs as well, along with such direct creativity as well of salesman i
   Exemplar: `evening-2026-11-29-cover`, a giant tarnished-brass temple-jewellery peacock bowing its neck to the ground (gold fell),
   dropping one lit sapphire into a tiny figure's hand (the jeweller's rise). Unique beats obvious: never a stock bull, arrow or coin pile.
 - **Direct** (`mode: literal | mix`): the story's own character or object doing the story. Exemplar: `evening-2026-11-29-v2-cover`,
-  a loupe-eyed jeweller drawn in code holding the shrunken gold biscuits and the tower of rupee notes at one height, to scale.
+  a loupe-eyed jeweller holding the shrunken gold biscuits and the tower of rupee notes at one height, to scale (made before 2026-12-01 in code; today it would be a photographed or 3D jeweller — §7b, E-086).
 - **Both belong, and they alternate**: never three carousel covers in a row on one side (gate "Cover route" in `engine/poster.py`;
   `poster.py check` prints the last routes). Each is judged by the 3-second test and by being unique, not by which side it is on.
 

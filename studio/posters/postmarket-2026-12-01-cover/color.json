@@ -1,46 +1,126 @@
 {
  "chosen_by": "colorist",
- "theme": "lilac-fog-mulberry",
+ "theme": "print-slope-red-cobalt",
  "signals": {
-  "move": "Nifty -1%, mild drawdown",
-  "news": "profit booking, RBI hike fear, Tata Sons listing pop",
-  "brand": "Tata blue kept to logo plate only",
-  "sector": "index/macro: paper, ink",
-  "moment": "month-end after best November since 2020",
-  "hook_word": "BOOKED"
+  "move": "Nifty -0.98%, a sharp slide after best November since 2020",
+  "news": "profit booking, month-end",
+  "brand": "none",
+  "sector": "index/macro: printed editorial infographic",
+  "moment": "1 December close",
+  "hook_word": "BRAKES"
  },
  "seeds": {
-  "used": [
-   "p0461"
-  ],
-  "how": "p0461 deep indigo + orchid magenta + pale blush: indigo darkened to hook ground, magenta pushed to mulberry accent, blush turned into cool lilac fog explainer ground; teal counter is my own."
+  "from": "editor-art",
+  "art": "assets/art-x4-clean.png",
+  "how": "measured from the editor's print: red bar faces #E8141F, cobalt slope #084889/#0975B5, dust cloud #F7EBD3, bike yellow, ink black on white paper; red deepened to #D4121D for 4.5:1 type, cobalt kept, paper kept white with one cool tint."
  },
- "accent": "#B1249F",
- "counter": "#1E8F86",
+ "accent": "#D4121D",
+ "counter": "#0A4A8C",
  "ground": [
-  "#15123A",
-  "#1F1A52"
+  "#FFFFFF",
+  "#F1F5F9"
  ],
- "type": "#F4EEF8",
+ "type": "#111A2B",
  "explainer": {
   "ground": [
-   "#EFE9F3",
-   "#F7F3FA"
+   "#F1F5F9",
+   "#FFFFFF"
   ],
-  "type": "#1B1740",
-  "accent_role": "ink and line",
-  "counter_role": "gain marker (Tata listing)"
+  "type": "#111A2B",
+  "accent_role": "loss ink and slope line",
+  "counter_role": "gain ink and kicker"
  },
- "grade_vf": "eq=contrast=1.05:saturation=1.05,colorbalance=bs=0.03:rh=0.02,vignette=PI/6,noise=alls=5:allf=t",
- "why": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04,noise=alls=3:allf=t",
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#F1F5F9",
+    "accent": "#D4121D"
+   },
+   "ink": "#111A2B",
+   "gain": "#0975B5",
+   "loss": "#D4121D",
+   "chromeColors": {
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#0A3D78",
+    "accent": "#D4121D"
+   },
+   "ink": "#FFFFFF",
+   "scrim": "#0A3D78",
+   "follow": {
+    "accent": "#F5C400"
+   },
+   "chromeColors": {
+    "wm": "#FFFFFF",
+    "brand": "#F5C400",
+    "swipe": "#FFFFFF"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#0A4A8C"
+   },
+   "ink": "#111A2B"
+  },
+  "5": {
+   "palette": {
+    "ground": "#F1F5F9",
+    "accent": "#D4121D"
+   },
+   "ink": "#111A2B"
+  },
+  "6": {
+   "palette": {
+    "ground": "#0A3D78",
+    "accent": "#F5C400"
+   },
+   "ink": "#FFFFFF"
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#D4121D"
+   },
+   "ink": "#111A2B"
+  },
+  "8": {
+   "palette": {
+    "ground": "#0A3D78",
+    "accent": "#F5C400"
+   },
+   "ink": "#FFFFFF"
+  }
+ },
+ "cover": {
+  "headline": "#D4121D",
+  "kicker": "#0A4A8C",
+  "date": "#0A4A8C",
+  "dash": "#D4121D",
+  "chromeColors": {
+   "wm": "#111A2B",
+   "brand": "#0A4A8C",
+   "swipe": "#D4121D"
+  }
+ },
+ "why": "One artist one series: the editor's print palette (red faces, cobalt slope, white paper, yellow bike) carried to every slide; red=loss, cobalt=gain.",
  "approved": [
-  "#B1249F",
-  "#1E8F86",
-  "#15123A",
-  "#1F1A52",
-  "#F4EEF8",
-  "#EFE9F3",
-  "#F7F3FA",
-  "#1B1740"
+  "#D4121D",
+  "#0A4A8C",
+  "#0A3D78",
+  "#0975B5",
+  "#F1F5F9",
+  "#111A2B",
+  "#F5C400",
+  "#E8141F",
+  "#084889",
+  "#F7EBD3",
+  "#FFFFFF"
  ]
 }

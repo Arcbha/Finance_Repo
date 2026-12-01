@@ -33,3 +33,9 @@ New move: `stoppie-at-the-peak-bar`.
 ## Lessons
 - On a dark ground, outlined line-art characters need light outlines (the reference's black outlines vanish on indigo).
 - capTop assumes line-height 1; for a multi-line claim with tight leading, offset by ~0.37 × font size or split the lines.
+
+## Redo 2026-12-01 (editor rated v1 "wrong": the same 2D flat art) — keep mode, E-086
+- Base: bookmark 20261130-173110-shots-23 (246×199, no high-res original found on the web) → Real-ESRGAN ×4 → old % and quarter labels removed (patched from the neighbouring stripe texture; quarter labels and the black "3.8%" on white filled with the paper's own #FFFFFF; the cut-off dust band at the top feathered into the paper) → ×2 more → assets/art-x8-clean.png (1968×1592). Original kept as assets/art-original.jpg.
+- No drawing code: 0 SVG shapes, 0 canvas calls. Loop = the camera leans into the crash (scale 1 → 1.085 and back) on the picture's own pixels.
+- Taste calls: "Cover budget" 14 words — the figure −0.98% stays in the tail so the cover states the size of the fall in words rather than on the bars (the print's bars are not to our scale). "Data becomes a world" — keep mode: the editor's picture is the world; no number is drawn onto its bars because its shape is not the Nifty's.
+- Colours: the colorist measured them from the art (seeds.from editor-art): red #D4121D, cobalt #0A4A8C on the paper white.

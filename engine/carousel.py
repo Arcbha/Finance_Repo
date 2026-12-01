@@ -198,6 +198,75 @@ MEDIA = {"code-illustration", "isometric", "photo", "archive", "editor-art", "ty
 SVG_MEDIA = {"code-illustration", "isometric"}                 # hand-written SVG drawing (editor 2026-11-30: "more ways than more SVG")
 RASTER_MEDIA = {"photo", "archive", "editor-art", "3d", "shader", "engraving", "riso", "collage", "texture", "video"}
 SVG_MAX, RASTER_MIN = 3, 2
+# editor 2026-12-01 (E-086): "Can we stop svg illustration totally. Upscale images and use." — posts made from this time
+# have NO hand-drawn SVG/canvas slide (code-illustration, isometric); charts stay charts; pictures are pixels.
+NO_SVG_SINCE = "2026-12-01T00:00:00Z"
+SERIES_SINCE = "2026-12-01T00:00:00Z"   # "Same artist" for every post of the day (the 09:57Z post slipped under a 10:00Z cutoff)
+SVG_FURNITURE = 24
+
+
+def svg_sections(slug, slides):
+    """per slide, hand-drawn figure primitives in its source HTML: inline SVG shapes inside the slide's <section id="sN">
+    and 2D <canvas> elements (3D/shader canvases excepted) — the declared `medium` is not trusted alone (E-086)"""
+    out = {}
+    d = ROOT / "studio/carousels" / slug / "build"
+    pages = [f.read_text(errors="ignore") for f in sorted(d.glob("*.html"))] if d.exists() else []
+    for i, s in enumerate(slides, 1):
+        chunks = []
+        for pg in pages:
+            mm = re.search(rf'<section[^>]*\bid="s{i}"[^>]*>(.*?)(?=<section\b|</body>|$)', pg, re.S)
+            if mm:
+                chunks.append(mm.group(1))
+        own = []                                  # poster pages that paint this slide: slide 1's poster, <slug>-s<n>, a clip cut from a poster
+        if s.get("poster"):
+            own.append(s["poster"])
+        own.append(f"{slug}-s{i}")
+        own += re.findall(r"studio/posters/([\w.-]+)/", str(s.get("src", "")) + str((s.get("clip") or {}).get("src", "") if isinstance(s.get("clip"), dict) else ""))
+        own += re.findall(r"poster-artist art ([\w.-]+)", str(s.get("source", "")))
+        poster_page = False
+        for name in dict.fromkeys(own):
+            q = ROOT / "studio/posters" / name / "poster.html"
+            if q.exists():
+                chunks.append(q.read_text(errors="ignore"))
+                poster_page = True
+        blob = "\n".join(chunks)
+        if not blob:
+            continue
+        shapes = len(re.findall(r"<(path|circle|ellipse|polygon|polyline|line|rect)\b", blob, re.I))
+        gl = bool(re.search(r"stage3d|shader\.js|three(\.module)?(\.min)?\.js|webgl", blob))
+        canv = 0
+        if not gl and "<canvas" in blob:
+            ids = re.findall(r'<canvas[^>]*\bid="([^"]+)"', blob)
+            canv = max([canvas_calls(pg, i, ids) for pg in pages] + [0])
+            if poster_page:              # a poster page draws for one slide only: every drawing call counts
+                canv = max(canv, len(DRAW_CALL.findall(chunks[-1])))
+        out[i] = (shapes, canv)
+    return out
+
+
+DRAW_CALL = re.compile(r"\.(beginPath|arc|arcTo|bezierCurveTo|quadraticCurveTo|lineTo|ellipse|moveTo|roundRect)\(")
+CANVAS_DRAWN = 40       # static 2D drawing calls one slide's code may run (hatching, a gradient, grain) before it is a drawn figure
+
+
+def canvas_calls(page, n, ids):
+    """static count of 2D-canvas drawing calls reachable from slide n's draw code: function d<n>() or any function naming its
+    canvas id, plus every page function they call (transitively)"""
+    funcs, k = {}, 0
+    for mm in re.finditer(r"function\s+(\w+)\s*\([^)]*\)\s*\{", page):
+        a, depth, j = mm.end(), 1, mm.end()
+        while j < len(page) and depth:
+            depth += {"{": 1, "}": -1}.get(page[j], 0)
+            j += 1
+        funcs.setdefault(mm.group(1), page[a:j])
+    seeds = [f for f, b in funcs.items() if f == f"d{n}" or any(f"'{c}'" in b or f'"{c}"' in b for c in ids)]
+    seen, todo = set(), list(seeds)
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        todo += [g for g in re.findall(r"\b(\w+)\s*\(", funcs[f]) if g in funcs and g not in seen]
+    return sum(len(DRAW_CALL.findall(funcs[f])) for f in seen) if seeds else 0
 
 
 def _post_blob(slug, slides):
@@ -322,7 +391,7 @@ def layout_problems(slug, slides):
     return probs, c
 
 
-def medium_problems(slides, series=False):
+def medium_problems(slides, series=False, no_svg=False):
     """ONE MEDIUM was a root cause of repetition (E-077): every slide hand-drawn SVG → circles, arcs, bars, glows.
     series=True (the cover is built on the editor's artwork, editor 2026-12-01): the post is ONE artist's series in that art's
     medium — the mix rules don't apply (they pushed the origami post off the paper); gate "Same artist" judges it instead."""
@@ -332,6 +401,10 @@ def medium_problems(slides, series=False):
     probs = []
     if bad:
         probs.append("missing/unknown medium " + ", ".join(bad))
+    if no_svg:
+        drawn = [f"{i}:{s.get('medium')}" for i, s in enumerate(slides, 1) if s.get("medium") in SVG_MEDIA]
+        if drawn:
+            probs.append("SVG illustration is stopped (editor 2026-12-01): slide(s) " + ", ".join(drawn) + " — use the editor's art upscaled, a photo, archive print, 3D or shader")
     if series:
         return probs, c
     if len(c) < 3:
@@ -2339,10 +2412,21 @@ def audit(slug, d, spec, slides, theme, meas):
             _idx2 = json.loads((ROOT / "studio/previews/index.json").read_text())
         except (OSError, ValueError):
             _idx2 = {}
-        series_ = ct_.get("mode") in ("keep", "reimagine") and created_of(slug, _idx2, spec) >= COVER_MOTION_SINCE
-        mp, mc = medium_problems(slides, series_)
+        born2_ = created_of(slug, _idx2, spec)
+        series_ = ct_.get("mode") in ("keep", "reimagine") and born2_ >= SERIES_SINCE
+        nosvg_ = born2_ >= NO_SVG_SINCE
+        mp, mc = medium_problems(slides, series_, nosvg_)
         check("Medium mix", not mp, ("; ".join(mp) or ("one artist's series in the cover art's medium — " if series_ else "") + " · ".join(f"{k} {v}" for k, v in mc.items())),
               f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
+        if nosvg_:
+            # the code behind every slide, not only its label (E-086): figures drawn in SVG or 2D canvas fail; charts may draw
+            sv_ = svg_sections(slug, slides)
+            drawn2_ = [f"{i}: medium {s_.get('medium')}" for i, s_ in enumerate(slides, 1) if s_.get("medium") in SVG_MEDIA]
+            drawn2_ += [f"{i}: {a} SVG shapes, {c} 2D-canvas drawing calls" for i, (a, c) in sv_.items()
+                        if slides[i - 1].get("medium") != "chart" and (a > SVG_FURNITURE or c > CANVAS_DRAWN)]
+            check("No SVG illustration", not drawn2_, "; ".join(drawn2_) or f"{len(sv_)} slide source(s) scanned · no drawn figures",
+                  f"pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only "
+                  f"furniture (≤ {SVG_FURNITURE} shapes, ≤ {CANVAS_DRAWN} canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)")
         # the whole post speaks the cover's language (editor 2026-11-30, E-080, on the tote cover: "Redo the full carousel" in the photo's
         # look): when the cover is built on an editor picture that is a photo (coverTest.mode keep|reimagine, artMedium photo), the
         # other slides stay in that world: picture slides are crops/composites of that photo, never a flat hand-drawn illustration

@@ -52,5 +52,19 @@ Editor, verbatim: "THe visual is so bad its same flat 2D hand drawn type of illu
 - ✗ A flat-fill SVG person: headless torso as one flat shape, a stick-straight flat arm, a hand made of rounded-rect "fingers".
 - ✗ An editor photo or mockup (a real tote, a real model, real light and cloth) translated into flat 2D vector — same subject, the aesthetic thrown away.
 - ✗ Props added to "tell the story" on top of a picture that already told it (towel, collar, customs sticker on the tote).
-- Instead (COVER-PLAYBOOK §7g): mode `keep` — the editor's picture itself, upscaled, old text/marks removed, our words in its own type language; or mode `reimagine` — the same medium and visual language with a fresh angle (a photo stays photographic, a drawing is redrawn in its own style).
+- Instead (COVER-PLAYBOOK §7g): mode `keep` — the editor's picture itself, upscaled, old text/marks removed, our words in its own type language; or mode `reimagine` — the same medium and visual language with a fresh angle, made from the picture's own pixels (photo or drawing alike — never redrawn in code since 2026-12-01, V-06).
 - Checked by: engine/poster.py gate "Editor art kept" (E-079).
+
+### V-06 · Any figure drawn in SVG or 2D canvas — the editor's printed illustration rebuilt as flat vector (2026-12-01, postmarket-2026-12-01 cover, rated wrong)
+Editor, verbatim: "Is it not the same 2d flat art? Where are coming back and back to this." Then: "Can we stop svg illustration totally. Upscale images and use."
+- ✗ The editor's printed editorial illustration (halftone bar faces, real perspective, painted dust, detailed riders on white paper)
+  "reimagined" as code: flat gradient bars on indigo and a block-shaped SVG/canvas motocross rider — the idea kept, the look thrown away.
+- ✗ Any character, person, face, hand, animal, vehicle, prop or scene drawn with SVG paths or 2D-canvas calls, on a cover, a slide-3
+  signature or any slide — even "in the picture's own style". Code never draws the picture.
+- ✗ A 246 px bookmark taken as licence to redraw instead of upscaling.
+- Instead: pictures are pixels — the editor's art upscaled (`engine/upscale.py`) and used (keep, or reimagine from its own crops and
+  cut-outs), real photos, archive prints, engraving/riso/collage passes over photos, 3D (stage3d) or shaders. Code builds type,
+  layout, light, grade, motion and furniture (rules, pills, ticks ≤ 24 shapes); charts only on `medium: chart` slides.
+- Checked by: gate "No SVG illustration" (poster.py + carousel.py, floor) and "Editor art kept" (base `<img>` required for keep and
+  reimagine) — E-086.
+

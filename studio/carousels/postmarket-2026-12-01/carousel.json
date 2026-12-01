@@ -33,17 +33,17 @@
   {
    "type": "cover",
    "poster": "postmarket-2026-12-01-cover",
-   "look": "stoppie-on-hatched-bars",
+   "look": "keep-print-riders-off-the-bars",
    "slot": "signature",
    "component": "HOOK",
    "layout": "diagonal",
    "medium": "editor-art",
-   "motif": "bars",
+   "motif": "print",
    "source": "poster:postmarket-2026-12-01-cover",
    "chromeColors": {
-    "wm": "#F4EEF8",
-    "brand": "#1E8F86",
-    "swipe": "#F4EEF8"
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
    },
    "kicker": "1 December · Close",
    "title": "Nifty brakes hard after its best month since 2020",
@@ -126,18 +126,18 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#EFE9F3",
-    "accent": "#B1249F"
+    "ground": "#F1F5F9",
+    "accent": "#D4121D"
    },
-   "look": "split-edge-close",
+   "look": "print-red-face-slab",
    "slot": "data",
    "component": "LOCK-IN",
    "layout": "split-vertical",
-   "medium": "type",
-   "motif": "split-screen",
-   "source": "data:split screen, November's high | 1 Dec dip",
+   "medium": "editor-art",
+   "motif": "print-texture",
+   "source": "editor-art: the cover print's red bar face (upscaled crop) with our figures printed on it like its own labels",
    "chromeInk": "dark",
-   "art": "a hard vertical edge splits a hatched dark half (November's high) from a light half (the 1 December dip); the weekly Nifty closes run across it as a stepped line",
+   "art": "a full-height slab cut from the print's red striped bar face (dotted line, print texture); the 1 Dec figure printed on it in white, the way the print labels its bars",
    "copy": [
     "The close, 1 December",
     "Nifty trimmed November's gain.",
@@ -153,7 +153,12 @@
     "VIX is the market's fear gauge.",
     "15.77"
    ],
-   "cite": "notes.md rows 1 (Nifty 25,893.25, -0.98%, prev 26,150.55), 2 (Sensex 84,483.08, -0.63%), 3 (Bank Nifty 64,168.05, -0.96%), 4 (VIX 15.77)"
+   "cite": "notes.md rows 1 (Nifty 25,893.25, -0.98%, prev 26,150.55), 2 (Sensex 84,483.08, -0.63%), 3 (Bank Nifty 64,168.05, -0.96%), 4 (VIX 15.77)",
+   "chromeColors": {
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
+   }
   },
   {
    "type": "clip",
@@ -161,32 +166,32 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#15123A",
-    "accent": "#1E8F86"
+    "ground": "#FFFFFF",
+    "accent": "#F5C400"
    },
-   "look": "rider-boot-down-rate-week",
+   "look": "print-rider-alone-mid-tumble",
    "slot": "signature-follow",
    "component": "BODY 1",
    "layout": "stack-bottom",
-   "medium": "code-illustration",
-   "motif": "figure",
-   "source": "claude:the cover's rider, stopped",
-   "art": "the cover's Nifty rider, now stopped with a boot down on the 1 December bar, looking up at the dashed RBI 4 Dec bar",
-   "textOn": "scrim",
+   "medium": "editor-art",
+   "motif": "print-figure",
+   "source": "editor-art: the cover print's yellow rider (upscaled crop) over a cobalt band textured with the print's own blue stripes",
+   "art": "the print's second rider, alone and close, thrown off his yellow bike above the cobalt box; the story text on a deep cobalt band carrying the print's blue stripe texture",
+   "textOn": "panel",
    "follow": "own",
-   "chromeInk": "light",
-   "followCarrier": "a light ticket stub with notched ends, ink type, holding the follow line",
-   "followStyle": "ticket-stub",
+   "chromeInk": "dark",
+   "followCarrier": "none: the follow line sits as a quiet yellow footer on the cobalt band",
+   "followStyle": "plain-footer",
    "chromeColors": {
-    "wm": "#F4EEF8",
-    "brand": "#1E8F86",
-    "swipe": "#F4EEF8"
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
    },
    "coverEcho": {
-    "element": "the Nifty rider (plate 50) in teal, lilac and mulberry on the hatched bars",
-    "cover": "stoppie at the 30 Nov peak, rear wheel up, dust and grit",
-    "s3": "bike stopped upright, one boot down on the 1 Dec bar, helmet tilted up at the dashed RBI 4 Dec bar",
-    "context": "the day's pause: the market has stopped and is reading the next date, the RBI's 4 December decision"
+    "element": "the yellow rider from the cover print",
+    "cover": "one of two riders thrown off the falling bars, small, in the corner",
+    "s3": "the same rider alone, close and large, mid-tumble",
+    "context": "the profit booking is the throw: after the climb, sellers take money off the table"
    },
    "copy": [
     "Why it fell",

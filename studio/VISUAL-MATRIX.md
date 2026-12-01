@@ -71,7 +71,7 @@ Reach here before drawing another disc. Each is a SHAPE family, so it also rotat
 - **Split screen / before–after:** two halves with a hard edge (Friday | Monday, India | US), never a circle.
 - **Boards and screens:** a railway departure board of the week's dates, an LED ticker wall, a terminal screen, a scoreboard.
 - **Paper craft:** cut-paper layers, torn-paper collage, stamped ink, folded newspaper.
-- **Hands and people drawn in code** (COVER-PLAYBOOK §7c): a hand placing a domino, a figure on a staircase of bars.
+- **People as photographs** (COVER-PLAYBOOK §7c retired 2026-12-01, E-086): a cut-out photo of a hand placing a real domino, a 3D figure on a staircase of bars — never drawn in SVG.
 - **Annotated charts:** a hand-drawn line with margin notes, a candle chart with sticky notes, a bar chart made of real objects (cylinders of oil drums, stacks of notes photographed).
 - **Textures from the story:** sugar crystals, steel coil, fabric weave, circuit traces — photographed or macro, not drawn as rings.
 
