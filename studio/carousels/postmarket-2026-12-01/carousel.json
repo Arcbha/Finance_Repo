@@ -1,0 +1,343 @@
+{
+ "story": "postmarket-2026-12-01",
+ "title": "Nifty brakes hard after its best month since 2020",
+ "facts": "studio/carousels/postmarket-2026-12-01/notes.md (every on-screen figure cites its row; today's closes are Yahoo-only by editor override)",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 4,
+  "BODY 2": 5,
+  "BODY 3": 6,
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "fonts": {
+  "head": "Bricolage Grotesque",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "CTA",
+  "FIIs",
+  "RBI",
+  "VIX",
+  "NSE",
+  "US",
+  "bp",
+  "IT",
+  "FMCG",
+  "FII"
+ ],
+ "practical": {
+  "companies": [
+   "Tata Investment Corporation",
+   "Tata Chemicals"
+  ]
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "postmarket-2026-12-01-cover",
+   "look": "stoppie-on-hatched-bars",
+   "slot": "signature",
+   "component": "HOOK",
+   "layout": "diagonal",
+   "medium": "editor-art",
+   "motif": "bars",
+   "source": "poster:postmarket-2026-12-01-cover",
+   "kicker": "1 December · Close",
+   "title": "Nifty brakes hard after its best month since 2020",
+   "sub": "",
+   "coverTest": {
+    "claim": "Nifty brakes hard after its best month since 2020",
+    "tension": "brakes",
+    "focal": "a motocross rider (plate 50) braking so hard at the top bar that his back wheel lifts",
+    "oneThing": "After November's record climb, the Nifty stopped and gave a little back today",
+    "gap": "Is this a pause before the RBI on 4 December, or the start of a slide?",
+    "typePx": 160,
+    "contrast": 15.8,
+    "score": 5,
+    "style": "editorial infographic illustration: hatched 3D bars, outlined motocross rider, grit and dust puffs",
+    "dateLabel": "1 December · Close",
+    "route": "heavy-copy",
+    "routeWhy": "the bookmark's language (hatched bar-chart terrain + motocross riders) carries a climb-and-stop better than any photo; redrawn in code at full size because the picture is 246 px wide",
+    "mode": "reimagine",
+    "artMedium": "illustration",
+    "artIsDrawing": true,
+    "language": {
+     "medium": "illustration",
+     "kept": "bars as a 3D terrain with hatched flanks and solid fronts, an outlined motocross rider performing on the chart, dust puffs, condensed infographic labels on the bars",
+     "fresh": "the bars are the Nifty's real weekly November closes to scale; one rider (plate 50) does a stoppie at the 30 Nov peak, front tyre over the 1 Dec step, a dashed RBI 4 Dec bar beyond"
+    },
+    "character": {
+     "name": "the Nifty rider",
+     "look": "motocross rider: lilac helmet with a mulberry centre stripe and peak, ink goggles, lilac chin guard, teal jersey with a lilac band, ink pants with lilac knee guards, lilac boots; teal-and-lilac dirt bike, lilac number plate '50' (Nifty 50), ink knobby tyres, grey rims; thick ink outlines",
+     "cover": "stoppie: front brake locked at the lip of the 30 Nov bar, rear wheel up, arms locked, dust and grit spraying down onto the 1 Dec step",
+     "world": "hatched mulberry bar terrain of weekly closes (lilac top faces, hatched indigo flanks) on a deep indigo night with a lilac fog band; skid mark on the bar top; dashed unknown bar for the RBI's 4 Dec",
+     "for_s3": "the rider returns in a new action that acts slide 3's line (e.g. bike stopped, one boot down on the 1 Dec bar, looking up at the dashed RBI bar) - never the stoppie again"
+    },
+    "world": {
+     "place": "the Nifty's November as a motocross track of hatched bars, one per weekly close, climbing from 23,053 to 26,150",
+     "number": "the -0.98% drop is the 1 December bar one short step below the 30 November peak, drawn to scale",
+     "props": [
+      "skid mark on the top bar (profit booking)",
+      "dashed, unknown-height bar marked RBI · 4 Dec (rate-hike fear)",
+      "grit spraying down the step"
+     ],
+     "headline": "a rider braking hard at the very top of a record climb = Nifty brakes hard after its best month since 2020"
+    },
+    "story": {
+     "news": "The Nifty fell about 1% to 25,893 (Sensex -538 to 84,483) as investors booked profit after the best month since 2020, before the RBI's 4 December decision",
+     "shows": "November's weekly Nifty closes as a climbing bar terrain; a motocross rider brakes hard at the 30 Nov peak, front tyre over the lower 1 Dec step; the RBI's 4 Dec bar is a dashed unknown",
+     "mode": "mix",
+     "why": "real closes to scale, acted by one character: the stop after a huge climb is the day's story in one glance"
+    },
+    "inspiration": [
+     {
+      "ref": "bookmark 20261130-173110-shots-23",
+      "took": "hatched 3D bar terrain, motocross riders on a chart, dust puffs, condensed labels",
+      "ours": "real Nifty weekly closes rising, not falling; one rider doing a stoppie at the peak; RBI ghost bar; the colorist's indigo/mulberry/teal"
+     }
+    ],
+    "lineage": "bookmark 20261130-173110-shots-23 (falling growth bars, two motocross riders) -> reimagined: rising November bars, one rider braking at the top; side by side in lineage.jpg",
+    "artwork": {
+     "offered": 88,
+     "looked": "20261130-173110-shots-23, 20261128-191440-shots-02 (Booed by), 20261130-173110-shots-24 (bear on red)",
+     "chose": "bm-20261130-173110-shots-23-postmarket-2026-12-01",
+     "why": "its bars-as-terrain with riders makes the day's number a physical place; a 1% stop after a 13% month is a rider braking at the summit",
+     "taste": {
+      "from": [
+       "20261130-173110-shots-23"
+      ],
+      "took": "infographic as illustration: chart bars as a world a character rides"
+     }
+    }
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#EFE9F3",
+    "accent": "#B1249F"
+   },
+   "look": "split-edge-close",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "layout": "split-vertical",
+   "medium": "type",
+   "motif": "split-screen",
+   "source": "data:split screen, November's high | 1 Dec dip",
+   "chromeInk": "dark",
+   "art": "a hard vertical edge splits a hatched dark half (November's high) from a light half (the 1 December dip); the weekly Nifty closes run across it as a stepped line",
+   "copy": [
+    "The close, 1 December",
+    "Nifty trimmed November's gain",
+    "30 November",
+    "26,150.55",
+    "1 December",
+    "−0.98%",
+    "25,893.25",
+    "Sensex · −0.63%",
+    "84,483.08",
+    "Bank Nifty · −0.96%",
+    "64,168.05",
+    "VIX, the fear gauge",
+    "15.77"
+   ],
+   "cite": "notes.md rows 1 (Nifty 25,893.25, -0.98%, prev 26,150.55), 2 (Sensex 84,483.08, -0.63%), 3 (Bank Nifty 64,168.05, -0.96%), 4 (VIX 15.77)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#15123A",
+    "accent": "#1E8F86"
+   },
+   "look": "rider-boot-down-rate-week",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "layout": "stack-bottom",
+   "medium": "code-illustration",
+   "motif": "figure",
+   "source": "claude:the cover's rider, stopped",
+   "art": "the cover's Nifty rider, now stopped with a boot down on the 1 December bar, looking up at the dashed RBI 4 Dec bar",
+   "textOn": "scrim",
+   "follow": "own",
+   "chromeInk": "light",
+   "coverEcho": {
+    "element": "the Nifty rider (plate 50) in teal, lilac and mulberry on the hatched bars",
+    "cover": "stoppie at the 30 Nov peak, rear wheel up, dust and grit",
+    "s3": "bike stopped upright, one boot down on the 1 Dec bar, helmet tilted up at the dashed RBI 4 Dec bar",
+    "context": "the day's pause: the market has stopped and is reading the next date, the RBI's 4 December decision"
+   },
+   "copy": [
+    "Why it fell",
+    "Holders cashed in before rate week",
+    "November lifted the Sensex 14.18% and the Nifty 13.43%, so holders sold to lock in gains. The RBI decides on 4 December, the Fed on 9 December.",
+    "Follow The Rupee Magazine for the moves behind the month."
+   ],
+   "cite": "notes.md rows 5 (Sensex +14.18%, Nifty +13.43% in November), 8 (RBI 4 Dec), 9 (Fed 9 Dec)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#1F1A52",
+    "accent": "#1E8F86"
+   },
+   "look": "split-flap-sector-board",
+   "slot": "data",
+   "component": "REHOOK 1",
+   "layout": "stack-top-left",
+   "medium": "chart",
+   "motif": "board",
+   "source": "data:sector closes as a departure board",
+   "art": "a split-flap departure board of six sector rows, each with a mulberry bar sized to its fall",
+   "chromeInk": "light",
+   "copy": [
+    "Sectors at the close",
+    "No sector closed green",
+    "−1.96%",
+    "Nifty Auto, the weakest of the seven",
+    "Bank −0.96%",
+    "Metal −0.63%",
+    "IT −0.45%",
+    "Pharma −0.37%",
+    "Energy −0.16%",
+    "FMCG −0.01%",
+    "Two Tata stocks jumped anyway."
+   ],
+   "cite": "notes.md row 10 (Nifty Auto -1.96%, Bank -0.96%, Metal -0.63%, IT -0.45%, Pharma -0.37%, Energy -0.16%, FMCG -0.01%; none of the seven closed green)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#F7F3FA",
+    "accent": "#B1249F"
+   },
+   "look": "closing-note-on-ink-desk",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 2",
+   "layout": "frame-in-frame",
+   "medium": "document",
+   "motif": "document",
+   "source": "typeset:closing-note document",
+   "art": "a typeset closing note, tilted on an ink-hatched desk, stamped 'Closed higher'; no logos",
+   "chromeInk": "dark",
+   "copy": [
+    "Tata group",
+    "Tata stocks pop on a listing push",
+    "Closing note · 1 December 2026",
+    "Tata Sons, the group's parent company, listing push",
+    "+9.30%",
+    "Tata Investment Corporation",
+    "₹649.65",
+    "Tata Chemicals +3.95%",
+    "₹696.85 close",
+    "Closed higher",
+    "About $834 million was added across Tata group stocks."
+   ],
+   "cite": "notes.md row 11 (Tata Investment +9.30% ₹649.65, Tata Chemicals +3.95% ₹696.85; about $834 million added across Tata group stocks)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#15123A",
+    "accent": "#1E8F86"
+   },
+   "look": "rbi-duotone-rupee-flows",
+   "slot": "explainer",
+   "component": "BODY 3",
+   "layout": "split-horizontal",
+   "medium": "photo",
+   "motif": "duotone-photo",
+   "source": "web:Wikimedia Commons, Reserve Bank Of India - RBI Mumbai.jpg",
+   "art": "a duotone photograph of the RBI's Mumbai building over a dark hatched ground with a teal rule under it",
+   "chromeInk": "light",
+   "copy": [
+    "Rupee and foreign money",
+    "The rupee held as money poured in",
+    "₹92.51",
+    "per US dollar at the close",
+    "FIIs (foreign funds) bought over ₹1.44 lakh crore of Indian shares in November, a record."
+   ],
+   "cite": "notes.md rows 12 (rupee 92.51 per dollar), 7 (FIIs over ₹1.44 lakh crore in November, a record)"
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-01/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "palette": {
+    "ground": "#EFE9F3",
+    "accent": "#B1249F"
+   },
+   "look": "quarter-or-half-bars",
+   "slot": "proof",
+   "component": "CLOSING",
+   "layout": "split-vertical",
+   "medium": "chart",
+   "motif": "bars",
+   "source": "data:25 bp vs 50 bp bars",
+   "art": "two lit 3D bars, a quarter and a half, on a hairline baseline over a pale fog ground",
+   "chromeInk": "dark",
+   "copy": [
+    "What Friday could bring",
+    "Half a point or a quarter?",
+    "bp, a basis point, is 0.01 percentage point. The repo rate is what the RBI charges banks.",
+    "25 bp",
+    "50 bp",
+    "0.25 percentage point",
+    "Repo rate to 6%",
+    "The consensus, 40% odds",
+    "Nomura's call, 60% odds",
+    "The RBI speaks on 4 December."
+   ],
+   "cite": "notes.md row 8 (RBI 4 Dec; Nomura 50 bp, 60% odds, repo to 6%; the other 40% is 25 bp, the consensus)"
+  },
+  {
+   "type": "end",
+   "look": "bar-staircase-follow",
+   "slot": "follow",
+   "component": "CTA",
+   "layout": "statement",
+   "medium": "type",
+   "motif": "type",
+   "source": "follow:own",
+   "follow": "own",
+   "art": "a staircase of lit mulberry bars climbing to a dashed last step on an indigo ground",
+   "line": "Rates, rupee and the dates that move them.",
+   "cta": "Follow The Rupee Magazine before the next rate decision.",
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-01/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "palette": {
+    "ground": "#1F1A52",
+    "accent": "#1E8F86"
+   },
+   "chromeInk": "light",
+   "copy": [
+    "Rates, rupee and the dates that move them.",
+    "Follow The Rupee Magazine before the next rate decision."
+   ]
+  }
+ ],
+ "caption": "The Nifty braked after its best month since 2020.\n\nThe Nifty 50 fell 0.98% to 25,893.25. The Sensex closed at 84,483.08 (-0.63%) and Bank Nifty at 64,168.05 (-0.96%). India VIX, the fear gauge, read 15.77. None of the seven sectors we track closed green, with Auto the weakest at -1.96%. Holders cashed in after November added 14.18% to the Sensex and 13.43% to the Nifty.\n\nTwo Tata stocks rose on a listing push: Tata Investment Corporation +9.30% and Tata Chemicals +3.95%. The rupee closed at 92.51 per dollar, and FIIs bought over 1.44 lakh crore rupees of Indian shares in November, a record.\n\nNext: the RBI decides on 4 December (Nomura sees a 50 bp hike, 60% odds; 25 bp is the consensus), and the Fed meets on 9 December.\n\nPhoto: Reserve Bank of India, Mumbai, via Wikimedia Commons. Cover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
+}

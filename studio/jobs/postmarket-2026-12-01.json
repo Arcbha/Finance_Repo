@@ -36,18 +36,22 @@
   {
    "stage": "notes",
    "at": "2026-12-01T10:30:05Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-01T10:47:23Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "notes",
- "next": "pop-wit, poster-artist cover, carousel.json",
- "updated": "2026-12-01T10:30:05Z",
+ "stage": "slides",
+ "next": "carousel.py render + audit",
+ "updated": "2026-12-01T10:47:23Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
- "progress": "",
+ "agent": "builder",
+ "progress": "slide 8/8",
  "cost": {
   "session_pct": 6.0,
   "weekly_pct": 1.0,

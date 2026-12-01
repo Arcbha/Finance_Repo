@@ -1603,5 +1603,36 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-01-cover": {
+  "date": "2026-12-01",
+  "title": "Nifty brakes hard after its best month since 2020",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-01",
+  "story": "postmarket-2026-12-01",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "hatched-bar-terrain-to-scale",
+   "stoppie-at-the-peak-bar",
+   "skid-mark-on-the-top-face",
+   "grit-spray-off-the-lip",
+   "dashed-unknown-next-bar",
+   "print-on-the-bar-face"
+  ],
+  "newMove": "stoppie-at-the-peak-bar",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Antonio 700 (claim, bar print)",
+   "body": "Satoshi 700 (date label)"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-01/cover-bm-20261130-173110-shots-23-postmarket-2026-12-01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-01-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

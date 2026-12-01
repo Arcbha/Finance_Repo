@@ -1,0 +1,311 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#15123A}
+:root{--i1:#15123A;--i2:#1F1A52;--mul:#B1249F;--teal:#1E8F86;--cream:#F4EEF8;--fog:#EFE9F3;--fog2:#F7F3FA;--ink:#1B1740}
+.s{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;display:none}
+.s.on{display:block}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;white-space:normal}
+.k{font:700 28px/1.2 'Satoshi',Arial,sans-serif;left:72px;top:150px;white-space:nowrap}
+.h{text-wrap:balance;font:700 96px/1.04 'Bricolage Grotesque',Arial,sans-serif;left:72px;top:214px;width:936px}
+.hero{font:800 130px/.9 'Bricolage Grotesque',Arial,sans-serif;white-space:nowrap}
+.tag{font:700 28px/1.2 'Satoshi',Arial,sans-serif;white-space:nowrap}
+.b{font:600 44px/1.16 'Satoshi',Arial,sans-serif}
+.f{font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:700}
+.dark{color:var(--cream)} .light{color:var(--ink)}
+.acc-t{color:var(--teal)} .acc-m{color:var(--mul)}
+.obj{position:absolute;white-space:nowrap}
+</style></head>
+<body>
+
+<!-- ============ 2 · the close: split screen, hard edge ============ -->
+<section class="s light on" id="s2">
+  <canvas id="c2" width="2160" height="2700"></canvas>
+  <div class="t k">The close, 1 December</div>
+  <div class="t h" style="width:900px">Nifty trimmed November's gain</div>
+  <div class="t tag dark" style="left:72px;top:500px">30 November</div>
+  <div class="t b f dark" style="left:72px;top:558px">26,150.55</div>
+  <div class="t tag light" style="left:576px;top:500px">1 December</div>
+  <div class="t hero acc-m" style="left:576px;top:562px;font-size:120px">−0.98%</div>
+  <div class="t b f light" style="left:576px;top:716px">25,893.25</div>
+  <div class="t tag light" style="left:72px;top:1030px">Sensex · −0.63%</div>
+  <div class="t b f light" style="left:72px;top:1088px">84,483.08</div>
+  <div class="t tag light" style="left:384px;top:1030px">Bank Nifty · −0.96%</div>
+  <div class="t b f light" style="left:384px;top:1088px">64,168.05</div>
+  <div class="t tag light" style="left:726px;top:1030px">VIX, the fear gauge</div>
+  <div class="t b f light" style="left:726px;top:1088px">15.77</div>
+</section>
+
+<!-- ============ 3 · why it fell: the rider returns, stopped ============ -->
+<section class="s dark" id="s3">
+  <canvas id="c3" width="2160" height="2700"></canvas>
+  <div class="t k acc-t">Why it fell</div>
+  <div class="t h" style="top:556px">Holders cashed in before rate week</div>
+  <div class="t b" style="left:72px;top:788px;width:900px">November lifted the Sensex <span class="f">14.18%</span> and the Nifty <span class="f">13.43%</span>, so holders sold to lock in gains. The RBI decides on <span class="acc-t">4 December</span>, the Fed on <span class="acc-t">9 December</span>.</div>
+  <div class="t tag" id="fol3" style="left:72px;top:1126px;color:#F4EEF8;font-size:28px">Follow The Rupee Magazine for the moves behind the month.</div>
+</section>
+
+<!-- ============ 4 · sectors: departure board ============ -->
+<section class="s dark" id="s4">
+  <canvas id="c4" width="2160" height="2700"></canvas>
+  <div class="t k acc-t">Sectors at the close</div>
+  <div class="t h" style="width:700px">No sector closed green</div>
+  <div class="t hero" style="left:72px;top:446px">−1.96%</div>
+  <div class="t tag" style="left:72px;top:575px">Nifty Auto, the weakest of the seven</div>
+  <div class="t b" style="left:72px;top:1060px;color:#F4EEF8">Two Tata stocks jumped anyway.</div>
+</section>
+
+<!-- ============ 5 · wild: closing note on an ink desk ============ -->
+<section class="s light" id="s5">
+  <canvas id="c5" width="2160" height="2700"></canvas>
+  <div class="t k acc-m">Tata group</div>
+  <div class="t h" style="width:900px">Tata stocks pop on a listing push</div>
+  <div class="obj" id="card" style="left:150px;top:478px;width:780px;height:500px;transform:rotate(-1.4deg);transform-origin:50% 50%;background:#F7F3FA;box-shadow:0 22px 40px rgba(10,8,40,.55);color:#1B1740" data-t="object">
+    <div class="obj tag" style="left:40px;top:34px;color:#1B1740">Closing note · 1 December 2026</div>
+    <div class="obj" style="left:40px;top:80px;width:700px;height:3px;background:#1B1740"></div>
+    <div class="obj tag" style="left:40px;top:100px">Tata Sons, the group's parent company, listing push</div>
+    <div class="obj hero acc-m" style="left:40px;top:150px;font-size:130px;color:#B1249F">+9.30%</div>
+    <div class="obj b f" style="left:40px;top:274px;font-size:44px">Tata Investment Corporation</div>
+    <div class="obj b f" style="left:40px;top:330px;font-size:44px;color:#B1249F">₹649.65</div>
+    <div class="obj" style="left:40px;top:396px;width:700px;height:2px;background:#1B1740;opacity:.5"></div>
+    <div class="obj b f" style="left:40px;top:412px;font-size:44px">Tata Chemicals <span style="color:#B1249F">+3.95%</span></div>
+    <div class="obj tag" style="left:40px;top:464px;font-size:28px">₹696.85 close</div>
+    <div class="obj" style="left:500px;top:200px;width:240px;height:70px;border:5px solid #1E8F86;transform:rotate(-7deg);display:flex;align-items:center;justify-content:center;color:#1E8F86;font:800 32px/1 'Bricolage Grotesque',Arial,sans-serif">Closed higher</div>
+  </div>
+  <div class="t b light" style="left:72px;top:1046px;width:900px">About $834 million was added across Tata group stocks.</div>
+</section>
+
+<!-- ============ 6 · rupee and foreign money, over the RBI building ============ -->
+<section class="s dark" id="s6">
+  <canvas id="c6" width="2160" height="2700"></canvas>
+  <div class="t k acc-t">Rupee and foreign money</div>
+  <div class="t h" style="width:900px">The rupee held as money poured in</div>
+  <img id="ph" src="/studio/carousels/postmarket-2026-12-01/build/rbi-duo.jpg" style="position:absolute;left:72px;top:446px;width:936px;height:336px;display:block" alt="">
+  <div class="t hero" style="left:72px;top:812px">₹92.51</div>
+  <div class="t tag" style="left:72px;top:941px">per US dollar at the close</div>
+  <div class="t b" style="left:72px;top:999px;width:900px"><span class="acc-t">FIIs (foreign funds)</span> bought over <span class="f">₹1.44 lakh crore</span> of Indian shares in November, a record.</div>
+</section>
+
+<!-- ============ 7 · 25 bp or 50 bp ============ -->
+<section class="s light" id="s7">
+  <canvas id="c7" width="2160" height="2700"></canvas>
+  <div class="t k acc-m">What Friday could bring</div>
+  <div class="t h" style="width:900px">Half a point or a quarter?</div>
+  <div class="t tag" style="left:72px;top:438px;width:936px;white-space:normal;line-height:1.2">bp, a basis point, is 0.01 percentage point. The repo rate is what the RBI charges banks.</div>
+  <div class="t hero" style="left:72px;top:808px;font-size:130px">25 bp</div>
+  <div class="t hero acc-m" style="left:568px;top:808px;font-size:130px">50 bp</div>
+  <div class="t tag" style="left:72px;top:937px">0.25 percentage point</div>
+  <div class="t tag" style="left:568px;top:937px">Repo rate to 6%</div>
+  <div class="t b" style="left:72px;top:995px;width:440px">The consensus, 40% odds</div>
+  <div class="t b" style="left:568px;top:995px;width:440px">Nomura's call, 60% odds</div>
+  <div class="t b f" style="left:72px;top:1128px;width:936px;white-space:nowrap">The RBI speaks on 4 December.</div>
+</section>
+
+<!-- ============ 8 · the solo follow slide ============ -->
+<section class="s dark" id="s8">
+  <canvas id="c8" width="2160" height="2700"></canvas>
+  <div class="t h" style="top:360px;width:936px">Rates, rupee and the dates that move them.</div>
+  <div class="t b" style="left:72px;top:700px;width:900px;color:#F4EEF8">Follow <span class="f acc-t">The Rupee Magazine</span> before the next rate decision.</div>
+</section>
+
+<script>
+const C = {i1:'#15123A', i2:'#1F1A52', mul:'#B1249F', teal:'#1E8F86', cream:'#F4EEF8', fog:'#EFE9F3', fog2:'#F7F3FA', ink:'#1B1740'};
+function rng(seed){let s=seed>>>0;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
+function ctx(id){const g=document.getElementById(id).getContext('2d');g.setTransform(2,0,0,2,0,0);return g}
+function poly(g,p,fill){g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill()}
+function hatch(g,p,color,step,alpha){g.save();g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();g.strokeStyle=color;g.globalAlpha=alpha;g.lineWidth=2;const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);for(let x=Math.min(...xs)-2;x<Math.max(...xs)+2;x+=step){g.beginPath();g.moveTo(x,Math.min(...ys));g.lineTo(x,Math.max(...ys));g.stroke()}g.restore()}
+function vgrad(g,y0,y1,a,b,x0=0,w=1080){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(x0,y0,w,y1-y0)}
+function grain(id,amp){const c=document.getElementById(id),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);const r=rng(9),im=g.getImageData(0,0,2160,2700),d=im.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*amp;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(im,0,0)}
+
+// ---------- 2: hard vertical edge, a stepped line crossing it ----------
+function d2(){
+  const g=ctx('c2'); vgrad(g,0,1350,C.fog,C.fog2);
+  // light half: faint rule lines
+  g.save();g.strokeStyle=C.ink;g.globalAlpha=.07;g.lineWidth=2;for(let y=470;y<1000;y+=60){g.beginPath();g.moveTo(540,y);g.lineTo(1080,y);g.stroke()}g.restore();
+  // dark half (the high): hatched
+  vgrad(g,440,1000,C.i2,C.i1,0,540);
+  hatch(g,[[0,440],[540,440],[540,1000],[0,1000]],C.cream,9,.09);
+  // the hard edge
+  g.fillStyle=C.mul;g.fillRect(536,440,8,560);
+  // stepped line: weekly Nifty closes, high on the left, one step down on the right
+  const CL=[23053.10,25030.35,25144.30,25800.60,25607.20,26150.55,25893.25];
+  const X=[10,110,210,310,410,500,640], ys=v=>990-(v-22800)*(190/3400);
+  const trace=()=>{g.beginPath();CL.forEach((v,i)=>{const x=X[i],y=ys(v);i?g.lineTo(x,y):g.moveTo(x,y)})};
+  g.save();g.lineWidth=8;g.lineJoin='miter';
+  g.save();g.beginPath();g.rect(0,440,540,560);g.clip();trace();g.strokeStyle=C.teal;g.stroke();g.restore();
+  g.save();g.beginPath();g.rect(540,440,540,560);g.clip();trace();g.strokeStyle=C.ink;g.stroke();g.restore();
+  g.restore();
+  // square markers (peak and dip)
+  g.fillStyle=C.teal;g.fillRect(X[5]-8,ys(CL[5])-8,16,16);
+  g.fillStyle=C.mul;g.fillRect(X[6]-8,ys(CL[6])-8,16,16);
+  // below: hairline above the strip
+  g.fillStyle=C.ink;g.globalAlpha=.25;g.fillRect(72,1010,936,2);g.globalAlpha=1;
+  grain('c2',10);
+}
+
+// ---------- 3: the rider stopped, boot down, looking up at the dashed RBI bar ----------
+const R=50, OL=C.fog2;
+function d3(){
+  const g=ctx('c3');
+  vgrad(g,0,1350,C.i2,C.i1);
+  // fog band
+  const fb=g.createLinearGradient(0,250,0,560);fb.addColorStop(0,'rgba(239,233,243,0)');fb.addColorStop(.5,'rgba(239,233,243,.14)');fb.addColorStop(1,'rgba(239,233,243,0)');g.fillStyle=fb;g.fillRect(0,250,1080,310);
+  const BW=300,DX=30,DY=-20,B=1400;
+  function bar(x,y,dashed){
+    if(dashed){
+      g.save();g.strokeStyle=C.fog;g.lineWidth=3;g.setLineDash([12,9]);g.globalAlpha=.8;
+      g.beginPath();g.moveTo(x,B);g.lineTo(x,y);g.lineTo(x+DX,y+DY);g.lineTo(x+BW+DX,y+DY);g.stroke();g.beginPath();g.moveTo(x,y);g.lineTo(x+BW,y);g.stroke();g.restore();
+      hatch(g,[[x,y],[x+BW,y],[x+BW,B],[x,B]],C.cream,14,.1);return}
+    const side=[[x+BW,y],[x+BW+DX,y+DY],[x+BW+DX,B],[x+BW,B]];poly(g,side,C.i2);hatch(g,side,C.cream,7,.5);
+    poly(g,[[x,y],[x+DX,y+DY],[x+BW+DX,y+DY],[x+BW,y]],C.fog);
+    g.fillStyle=C.mul;g.fillRect(x,y,BW,B-y);
+    const sh=g.createLinearGradient(0,y,0,B);sh.addColorStop(0,'rgba(27,23,64,0)');sh.addColorStop(1,'rgba(27,23,64,.6)');g.fillStyle=sh;g.fillRect(x,y,BW,B-y);
+    g.strokeStyle=C.ink;g.lineWidth=2;g.globalAlpha=.5;g.strokeRect(x,y,BW,B-y);g.globalAlpha=1}
+  bar(-120,360,false);        // 30 Nov, the high
+  bar(300,440,false);        // 1 Dec, one step down
+  bar(640,340,true);         // RBI 4 Dec, height unknown
+  // labels on art
+  g.fillStyle=C.cream;g.font="700 26px 'Satoshi'";g.fillText('30 Nov',20,410);g.fillText('1 Dec',320,490);
+  g.font="700 44px 'Bricolage Grotesque'";g.fillText('?',700,420);
+  g.save();g.translate(1010,520);g.rotate(-Math.PI/2);g.font="700 26px 'Satoshi'";g.fillStyle=C.fog;g.fillText('RBI · 4 Dec',0,0);g.restore();
+  // scrim under the text block
+  const sc=g.createLinearGradient(0,520,0,640);sc.addColorStop(0,'rgba(21,18,58,0)');sc.addColorStop(1,'rgba(21,18,58,.82)');g.fillStyle=sc;g.fillRect(0,520,1080,120);
+  g.fillStyle='rgba(21,18,58,.82)';g.fillRect(0,640,1080,710);
+  // rider: front wheel on the lip of the 1 Dec bar, upright, boot down
+  const s=.8, fx=590, topY=440+DY/2;      // tyre contact on the top face
+  g.save();g.translate(fx,topY-R*s);g.scale(s,s);
+  rider(0,0,0,0.06,0.2);
+  g.restore();
+  grain('c3',10);
+}
+function wheel(g,cx,cy,spin){
+  g.save();g.translate(cx,cy);
+  g.fillStyle='#262626';g.beginPath();g.arc(0,0,R,0,7);g.fill();
+  for(let k=0;k<24;k++){const a=spin+k*Math.PI*2/24;g.save();g.rotate(a);g.fillStyle='#262626';g.fillRect(-5,-R-6,10,9);g.restore()}
+  g.strokeStyle=OL;g.lineWidth=2.5;g.globalAlpha=.55;g.beginPath();g.arc(0,0,R+4,0,7);g.stroke();g.globalAlpha=1;
+  g.fillStyle=C.i1;g.beginPath();g.arc(0,0,R-13,0,7);g.fill();
+  g.strokeStyle='#CFCFCF';g.lineWidth=5;g.beginPath();g.arc(0,0,R-15,0,7);g.stroke();
+  g.lineWidth=1.6;g.strokeStyle='#A8A8A8';for(let k=0;k<16;k++){const a=spin+k*Math.PI/8;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*(R-16),Math.sin(a)*(R-16));g.stroke()}
+  g.fillStyle='#E0E0E0';g.beginPath();g.arc(0,0,8,0,7);g.fill();g.restore()}
+function ik(a,b,l1,l2,bs){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5),ang=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));return[a[0]+Math.cos(ang+bs*c)*l1,a[1]+Math.sin(ang+bs*c)*l1]}
+function rider(cx,cy,theta,lean,spin){
+  const g=document.getElementById('c3').getContext('2d');
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const shape=(pts,fill,outline=true)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(outline){g.lineJoin='round';g.strokeStyle=OL;g.lineWidth=4;g.stroke()}g.fillStyle=fill;g.fill()};
+  const limb=(a,b,w,col,ol=true)=>{g.lineCap='round';if(ol){g.strokeStyle=OL;g.lineWidth=w+6;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
+  const inFrame=(x,y,rot,fn)=>{g.save();g.translate(x,y);g.rotate(rot);fn();g.restore()};
+  const W=(x,y)=>{const rx=x,ry=y-R;return[cx+rx*Math.cos(theta)-ry*Math.sin(theta),cy+rx*Math.sin(theta)+ry*Math.cos(theta)]};
+  const P=pts=>pts.map(p=>W(...p));
+  const fw=W(0,0),rw=W(-262,0),head=W(-74,-150),bars=W(-92,-192),hip=W(-196,-150),foot=W(-118,R-12);
+  wheel(g,...rw,spin);
+  limb(W(-262,0),W(-150,-52),13,'#9A9A9A');
+  shape(P([[-150,-60],[-268,-104],[-276,-92],[-158,-46]]),'#C8C8C8');
+  shape(P([[-184,-86],[-108,-92],[-100,-30],[-152,-18],[-188,-44]]),'#5E5E5E');
+  wheel(g,...fw,spin);
+  limb(W(-2,0),head,12,'#D8D8D8');limb(W(10,-6),W(-64,-150),7,'#B4B4B4',false);
+  shape(P([[-46,-62],[10,-74],[70,-62],[64,-52],[8,-62],[-42,-52]]),C.fog2);
+  limb(head,W(-160,-70),10,'#8E8E8E');
+  shape(P([[-66,-160],[-136,-152],[-176,-120],[-166,-96],[-112,-100],[-76,-124]]),C.teal);
+  shape(P([[-62,-150],[-104,-142],[-96,-128],[-70,-132]]),C.fog2,false);
+  shape(P([[-150,-132],[-292,-138],[-298,-124],[-160,-112]]),'#2B2B2B');
+  shape(P([[-200,-126],[-338,-148],[-326,-126],[-216,-100]]),C.teal);
+  shape(P([[-250,-130],[-326,-142],[-322,-134],[-254,-122]]),C.fog2,false);
+  shape(P([[-52,-148],[-84,-196],[-112,-180],[-86,-134]]),C.fog2);
+  inFrame(...W(-82,-164),theta-.15,()=>{g.fillStyle=C.ink;g.font="700 32px 'Antonio'";g.textAlign='center';g.textBaseline='middle';g.fillText('50',0,2)});
+  limb(head,bars,8,'#9A9A9A',false);
+  // rider: hip on the seat, torso upright, one boot flat on the bar top
+  const torso=104,shoulder=[hip[0]+Math.sin(lean)*torso,hip[1]-Math.cos(lean)*torso];
+  const knee=ik(hip,foot,104,104,-1), elbow=ik(shoulder,bars,86,84,1);
+  limb([shoulder[0]-6,shoulder[1]+4],[elbow[0]-8,elbow[1]+2],18,C.teal);limb([elbow[0]-8,elbow[1]+2],[bars[0]-6,bars[1]-4],16,C.teal);
+  limb(hip,knee,32,C.fog);limb(knee,foot,27,C.fog);
+  limb([lerp(knee[0],foot[0],.05),lerp(knee[1],foot[1],.05)],[lerp(knee[0],foot[0],.45),lerp(knee[1],foot[1],.45)],22,C.teal,false);
+  inFrame(foot[0],foot[1],0,()=>shape([[-16,-34],[14,-34],[18,-8],[40,0],[40,12],[-18,12]],'#D4D4D4'));
+  inFrame(...hip,lean,()=>{
+    const body=[[-30,14],[26,14],[32,-56],[28,-98],[-22,-110],[-34,-52]];shape(body,C.teal);
+    g.save();g.beginPath();body.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();g.fillStyle=C.fog;g.fillRect(-40,-24,80,14);g.fillStyle=C.ink;g.fillRect(-40,4,80,14);g.restore();
+    g.fillStyle=C.fog2;g.font="700 30px 'Antonio'";g.textAlign='center';g.fillText('50',-12,-54)});
+  limb(shoulder,elbow,22,C.teal);limb(elbow,bars,19,C.teal);
+  limb([lerp(elbow[0],bars[0],.7),lerp(elbow[1],bars[1],.7)],bars,21,C.fog,false);
+  g.fillStyle='#2B2B2B';g.beginPath();g.arc(bars[0],bars[1],13,0,7);g.fill();g.strokeStyle=OL;g.lineWidth=3;g.stroke();
+  const hx=shoulder[0]+Math.sin(lean)*44,hy=shoulder[1]-Math.cos(lean)*44;
+  inFrame(hx,hy,-.32,()=>{
+    g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.ellipse(0,0,38,41,0,0,7);g.fillStyle=C.fog;g.fill();g.stroke();
+    g.save();g.beginPath();g.ellipse(0,0,38,41,0,0,7);g.clip();g.fillStyle=C.mul;g.fillRect(-12,-48,14,96);g.restore();
+    shape([[12,-24],[64,-20],[60,-8],[16,-10]],C.mul);
+    shape([[6,-4],[42,-6],[44,14],[8,16]],'#262626');
+    g.fillStyle=C.fog2;g.globalAlpha=.85;g.fillRect(24,-1,10,4);g.globalAlpha=1;
+    shape([[14,20],[48,18],[40,42],[10,36]],C.fog2)});
+}
+
+// ---------- 4: the departure board ----------
+function d4(){
+  const g=ctx('c4');vgrad(g,0,1350,C.i2,C.i1);
+  hatch(g,[[0,0],[1080,0],[1080,1350],[0,1350]],C.cream,12,.04);
+  const rows=[['Bank',-.96],['Metal',-.63],['IT',-.45],['Pharma',-.37],['Energy',-.16],['FMCG',-.01]];
+  const y0=650,rh=56,gap=8;
+  rows.forEach(([n,v],i)=>{
+    const y=y0+i*(rh+gap);
+    vgrad(g,y,y+rh,'#2A2468','#15123A',72,936);
+    g.fillStyle='rgba(0,0,0,.45)';g.fillRect(72,y+rh/2-1,936,2);   // flap line
+    // bar proportional to the fall (to the Auto -1.96 scale)
+    g.fillStyle=C.mul;g.fillRect(500,y+10,Math.max(4,Math.abs(v)/1.96*300),rh-20);
+    g.fillStyle=C.cream;g.font="700 34px 'Satoshi'";g.textBaseline='middle';g.fillText(n,92,y+rh/2+1);
+    g.font="700 34px 'Bricolage Grotesque'";g.textAlign='right';g.fillText((v<0?'−':'')+Math.abs(v).toFixed(2)+'%',990,y+rh/2+1);g.textAlign='left';
+  });
+  grain('c4',10);
+}
+
+// ---------- 5: ink desk behind a typeset closing note ----------
+function d5(){
+  const g=ctx('c5');vgrad(g,0,1350,C.fog2,C.fog);
+  vgrad(g,440,1020,C.ink,C.i1);
+  hatch(g,[[0,440],[1080,440],[1080,1020],[0,1020]],C.cream,8,.07);
+  g.fillStyle=C.mul;g.fillRect(0,436,1080,6);
+  grain('c5',10);
+}
+// ---------- 6: dark ground with a lit edge, the photo sits on it ----------
+function d6(){
+  const g=ctx('c6');vgrad(g,0,1350,C.i1,C.i2);
+  hatch(g,[[0,0],[1080,0],[1080,1350],[0,1350]],C.cream,12,.035);
+  g.fillStyle=C.teal;g.fillRect(72,790,936,6);
+  grain('c6',10);
+}
+// ---------- 7: two bars, a quarter and a half ----------
+function d7(){
+  const g=ctx('c7');vgrad(g,0,1350,C.fog,C.fog2);
+  const base=782,DX=24,DY=-16,BW=200;
+  function bar(x,h,col){
+    const y=base-h;
+    const side=[[x+BW,y],[x+BW+DX,y+DY],[x+BW+DX,base],[x+BW,base]];poly(g,side,C.i2);hatch(g,side,C.cream,7,.5);
+    poly(g,[[x,y],[x+DX,y+DY],[x+BW+DX,y+DY],[x+BW,y]],C.fog2);
+    g.fillStyle=col;g.fillRect(x,y,BW,h);
+    g.strokeStyle=C.ink;g.lineWidth=2;g.globalAlpha=.5;g.strokeRect(x,y,BW,h);g.globalAlpha=1}
+  g.fillStyle=C.ink;g.globalAlpha=.18;g.fillRect(72,base,936,3);g.globalAlpha=1;
+  bar(72,115,C.ink);       // 25 bp
+  bar(568,230,C.mul);      // 50 bp
+  grain('c7',10);
+}
+// ---------- 8: the staircase of bars, the last one dashed ----------
+function d8(){
+  const g=ctx('c8');vgrad(g,0,1350,C.i2,C.i1);
+  const BW=120,DX=24,DY=-16,B=1400;
+  for(let i=0;i<8;i++){
+    const x=40+i*136,y=1180-i*38;
+    if(i===7){g.save();g.strokeStyle=C.fog;g.lineWidth=3;g.setLineDash([12,9]);g.globalAlpha=.8;g.beginPath();g.moveTo(x,B);g.lineTo(x,y-120);g.lineTo(x+BW,y-120);g.stroke();g.restore();continue}
+    const side=[[x+BW,y],[x+BW+DX,y+DY],[x+BW+DX,B],[x+BW,B]];poly(g,side,C.i2);hatch(g,side,C.cream,7,.5);
+    poly(g,[[x,y],[x+DX,y+DY],[x+BW+DX,y+DY],[x+BW,y]],C.fog);
+    g.fillStyle=C.mul;g.fillRect(x,y,BW,B-y);
+    const sh=g.createLinearGradient(0,y,0,B);sh.addColorStop(0,'rgba(27,23,64,0)');sh.addColorStop(1,'rgba(27,23,64,.55)');g.fillStyle=sh;g.fillRect(x,y,BW,B-y);
+  }
+  const sc=g.createLinearGradient(0,150,0,880);sc.addColorStop(0,'rgba(21,18,58,.0)');sc.addColorStop(1,'rgba(21,18,58,0)');
+  grain('c8',10);
+}
+function show(n){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==='s'+n))}
+window.ready=(async()=>{await document.fonts.ready;
+  await Promise.all(['700 26px Satoshi',"700 44px 'Bricolage Grotesque'","700 32px Antonio","700 34px Satoshi"].map(f=>document.fonts.load(f)));
+  d2();d3();d4();d5();d6();d7();d8();return true})();
+</script>
+</body></html>
