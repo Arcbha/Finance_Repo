@@ -85,13 +85,17 @@
    "stage": "adopted",
    "at": "2026-12-01T15:29:23Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-01T15:29:24Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
  "stage": "done",
- "updated": "2026-12-01T15:29:23Z",
+ "updated": "2026-12-01T15:29:24Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
