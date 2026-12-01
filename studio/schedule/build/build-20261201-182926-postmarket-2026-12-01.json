@@ -3,8 +3,41 @@
   "kind": "rate",
   "note": "wrong",
   "added": "2026-12-01T12:59:26.890Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T18:31:09+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "postmarket-2026-12-01 · rate · wrong · colour shelf ✓ (accent #B1249F on ground #15123A/#1F1A52 now blocked) · COLOR.md ✓ · journal and PLAYBOOK evidence skipped (the learner wrote only the colour line) · not LOVED",
+  "finished": "2026-12-01T18:32:53+05:30",
+  "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 4.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.5
+      }
+    },
+    "tokens": {
+      "input": 18,
+      "output": 2582,
+      "cache_read": 319258,
+      "cache_write": 73854,
+      "total": 395712
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-01T13:02:48+00:00",
+    "kind": "rate",
+    "total_pct": 80.0,
+    "runs": 5
+  }
 }
