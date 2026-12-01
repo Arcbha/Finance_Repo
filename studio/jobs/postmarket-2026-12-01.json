@@ -23,6 +23,11 @@
   {
    "stage": "picks",
    "at": "2026-12-01T10:28:38Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-01T10:28:57Z",
+   "note": "/postmarket 2026-12-01"
   }
  ],
  "command": "/postmarket 2026-12-01",
@@ -30,7 +35,7 @@
  "status": "open",
  "stage": "picks",
  "next": "second-source closes, desk picks, colorist, carousel",
- "updated": "2026-12-01T10:28:38Z",
+ "updated": "2026-12-01T10:28:57Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",

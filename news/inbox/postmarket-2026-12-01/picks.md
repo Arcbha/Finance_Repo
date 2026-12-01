@@ -8,3 +8,6 @@ Nifty 50 25,893.25 (prev 26,150.55, -0.98%) · Sensex 84,556.36 (prev 85,021.02,
 5. Rupee: past 92/$ (ET: ~91.70, +0.6%, ~3% gain in Nov); 10y yield 7.299%.
 Also: Indigo Paints +8% ahead of its 4 Dec board meet (buyback), Jio Platforms +27% from the IPO band, FII November buying ₹1.44 lakh cr (record).
 Tomorrow: RBI 4 Dec, Fed 9 Dec.
+
+## Second-source note (15:58 IST, editor "yes go ahead")
+Mint 12:09 report confirms previous closes (Sensex 85,021.02 = 84,232.81+788; Nifty 26,150.55 = 25,864.35+286) and the November gains, 26,373.20 high, RBI/Fed dates. No ET/Mint closing report indexed yet and NSE refuses this machine: TODAY'S closes ship Yahoo-only, on the editor's go-ahead; round to "about" where the slide allows and log it in notes.md as an editor override.
