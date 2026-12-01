@@ -5,7 +5,9 @@
   "item": "2026-12-01-midday",
   "prefer": "B",
   "added": "2026-12-01T12:33:13+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2026-12-01T12:33:19+05:30"
+  "kicked_at": "2026-12-01T12:33:19+05:30",
+  "started": "2026-12-01T12:36:59+05:30",
+  "attempts": 1
 }
