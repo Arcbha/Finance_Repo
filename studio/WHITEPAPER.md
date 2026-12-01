@@ -166,7 +166,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-2… |
 | Follow slide | the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The… |
 | Theme tag retired | no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json |
-| Earth / noir budget |  |
+| No earth / noir | no earth or noir ground on any slide (editor 2026-12-01) |
 | Colour plan followed | build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide |
 | Artwork 60/40 | ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e) |
 | Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
@@ -205,7 +205,7 @@ Every carousel render runs these; one ✗ = not ready.
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
-- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / paper (ember and noir retired 2026-12-01) — never the previous reel's theme.
 - P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic.
 - P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high").
 - P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off.
@@ -412,7 +412,7 @@ Memory agents (both formats): freshness (opus), pop-wit (sonnet), studier (sonne
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
-- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / paper (ember and noir retired 2026-12-01) — never the previous reel's theme.
 - P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic.
 - P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high").
 - P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off.

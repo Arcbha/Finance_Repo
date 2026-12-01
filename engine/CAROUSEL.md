@@ -110,7 +110,7 @@ shot so the last frame is the complete picture (every label, figure and line on 
 ## Away from noir/earth, no repeated round design (editor 2026-11-30, FIRM, E-076)
 "we decided to get away with this noir earthy tags … also that round round design coming in slides we keep repeating, how do we stop it and bring fresh angles". Gates (posts from 2026-11-30; `GRANDFATHERED_1130` in engine/carousel.py):
 - **"Theme tag retired"** — no `theme` in carousel.json; engine-drawn parts take color.json's tokens (`post_theme`).
-- **"Earth / noir budget"** — ≤ 2 earth grounds (warm black, espresso, brown, umber, tan, stone/beige), ≤ 4 dark grounds (L* < 25), no dark cover after a dark cover (studio/COLOR.md § Carousels).
+- **"No earth / noir"** (floor, editor 2026-12-01: "remove Earthy Noir bullshit from everywhere"): no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide. Posts before 2026-12-01 keep the old budget.
 - **"Colour plan followed"** — every slide's `palette` = the colorist's color.json `slides` plan (ΔE ≤ 10); a change goes back to the colorist.
 - **"Motif declared" · "Motif repeat" · "Round shapes"** — engine/motif.py: every slide's `motif`; no motif on > 2 slides; the cover's motif not one of the last 2 covers'; ≤ 1 round slide (sun/coin/ring/dial/disc/arc — declared, or measured in the slide's page), 0 when each of the last 2 posts had one. Ledger `studio/carousels/motifs.json`. Fresh angles: studio/VISUAL-MATRIX.md §4b.
 - **"Artwork 60/40"** — every post records `coverTest.artwork {offered, chose, why, taste}`; ≥ 60 % of the last 10 posts take an editor picture, the rest name the taste they drew on (COVER-PLAYBOOK §7e, editor 2026-11-30).

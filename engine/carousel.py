@@ -123,10 +123,19 @@ def ground_family(h):
     C, hu = math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
     earth = ((L < 30 and 10 <= hu <= 110 and C >= 1.5) or (30 <= L < 70 and 15 <= hu <= 100 and 6 <= C <= 40)
              or (L >= 70 and 50 <= hu <= 100 and 5 <= C <= 26))
-    return {"earth": earth, "dark": L < 25, "L": L}
+    noir = L < 22 and C < 10              # graphite / near-black / charcoal grounds — the "noir" look (editor 2026-12-01: banned)
+    return {"earth": earth, "noir": noir, "dark": L < 25, "L": L}
 
 
-EARTH_MAX, DARK_MAX = 2, 4
+EARTH_MAX, DARK_MAX = 2, 4                       # posts before 2026-12-01 only; from then: none at all
+NO_EARTH_NOIR_SINCE = "2026-12-01T11:00:00Z"
+
+
+def _preview_idx():
+    try:
+        return json.loads((ROOT / "studio/previews/index.json").read_text())
+    except (OSError, ValueError):
+        return {}
 MOTIF_MEAS = {}                  # slug → engine/motif.py probe result, written into studio/carousels/motifs.json when the post passes
 
 
@@ -138,6 +147,12 @@ def ground_budget_problems(slug, slides):
     earth = [i for i in fam if fam[i]["earth"]]
     dark = [i for i in fam if fam[i]["dark"]]
     probs = []
+    if created_of(slug, _preview_idx(), None) >= NO_EARTH_NOIR_SINCE:
+        # editor 2026-12-01: "remove Earthy Noir bullshit from everywhere": zero earth, zero noir grounds on any slide
+        noir = [i for i in fam if fam[i]["noir"]]
+        if earth: probs.append(f"earth grounds (warm black/espresso/brown/umber/tan/stone) on slides {earth}")
+        if noir: probs.append(f"noir grounds (black/graphite/charcoal) on slides {noir}")
+        return probs, earth, noir
     if len(earth) > EARTH_MAX:
         probs.append(f"{len(earth)} earth grounds (warm black/espresso/brown/tan/stone) on slides {earth}")
     if len(dark) > DARK_MAX:
@@ -2294,8 +2309,8 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Theme tag retired", not spec.get("theme"), f"carousel.json theme '{spec['theme']}'" if spec.get("theme") else "none — the colorist's color.json tokens drive the post",
               "no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json")
         gb, earth, dark = ground_budget_problems(slug, slides)
-        check("Earth / noir budget", not gb, "; ".join(gb) or f"earth grounds {earth or '—'} · dark grounds {dark or '—'}",
-              f"≤ {EARTH_MAX} earth grounds (warm black, espresso, brown, umber, tan, stone) · ≤ {DARK_MAX} dark grounds · no dark cover after a dark cover (studio/COLOR.md § Carousels)")
+        check("No earth / noir", not gb, "; ".join(gb) or "no earth or noir ground on any slide",
+              "no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'")
         pp = plan_problems(d, slides)
         check("Colour plan followed", not pp, "; ".join(pp) or "every slide's ground + accent = the colorist's slide plan (ΔE ≤ 10)",
               "build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide")
