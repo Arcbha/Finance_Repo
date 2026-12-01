@@ -19,8 +19,9 @@ Poster **$1**. Never spends credits.
    Replicate mode: copy the image to `studio/posters/$1/reference.<ext>` (`referenceImage`); no study needed.
 2b. **Pop culture (editor 2026-11-28, studio/POPCULTURE.md):** run the **pop-wit** agent "pick $1 poster" → `studio/posters/$1/popculture.json`; a cue is part of the poster-artist's brief (line + visual as minimal inspiration), `null` → the usual poster. poster.py settles it on a PASS render.
 3. **Phase A:** run the **poster-artist**: "poster $1" (or "poster $1 replicate") + the brief + `$2…` notes → facts, taste, three
-   concepts, the chosen one and a colour brief. **Colour:** run the **colorist** "choose studio/posters/$1" with that brief (iron gate:
-   an editor palette in hexes goes in verbatim). **Phase B:** resume the same poster-artist (SendMessage) with "build $1".
+   cover options (same art · new palette · wild, COVER-PLAYBOOK §11), the studio's pick and a colour brief. **Colour:** run the **colorist**
+   "choose studio/posters/$1" with that brief AND a second palette for option b (`color.json` "options".b) (iron gate:
+   an editor palette in hexes goes in verbatim). A chat run stops after `poster.py concepts` for the editor's pick (`jobs.py block`). **Phase B:** resume the same poster-artist (SendMessage) with "build $1".
 4. Check its audit line: `python3 engine/poster.py render $1` must exit 0. Look at `studio/posters/$1/poster.jpg` (and compare.jpg)
    yourself; anything visibly off → one more loop with the agent (max 2 from here).
 5. **Report** (phone-readable, nothing else): the image path, mode · new move · audit verdict, "RM Inbox → Studio → Carousels → Share / Save",

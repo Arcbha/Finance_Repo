@@ -337,3 +337,20 @@ the story's own numbers and structure and invents a world where they are physica
 The same independence applies to every slide's art (studio/SHAPES.md §4: art carries a fact) and to unattended runs (pre-market,
 post-market, deep dives): no editor input is needed to make the post's best picture.
 
+## 11. Three cover options — the editor chooses (editor 2026-12-01, FIRM)
+Editor: "you should give me 3 options … one could be same artstyle, other could be same artstyle different palette and third could be
+Wild creative … we can do this only cover and then I can choose and tell you which we want to go. That would be our general SOP and
+rules going onwards." Every cover (carousel, pre/post-market, deep dive, poster) comes as three options in
+`studio/posters/<slug>/concepts/` (`poster.py concepts`, RM Inbox → Studio → Cover options):
+- **a · same art** — the art style and its own palette: the editor's picture kept or reimagined from its own upscaled pixels (§7g);
+  on an own cover, the style taken from the taste sheet (§7e).
+- **b · new palette** — the same art style and composition in a second palette chosen by the colorist (`color.json` "options".b):
+  the same pixels recoloured (gradient map, channel remap, duotone), never redrawn. A palette the editor rated wrong for this
+  artwork stays out (shelf scope "art").
+- **c · wild** — a wild creative idea of our own for this story, any pixel medium (photo, archive print, riso/engrave/collage,
+  3D, shader, the editor's art used radically). Never SVG/canvas illustration (§7b).
+Only the cover gets options; the slides follow the chosen one (same art → as built; new palette → the post takes that palette;
+wild → slides re-made in the wild medium). Chat runs and redos stop after the options and wait for the editor's pick; scheduled
+runs build the studio's pick (a on editor art) so the post is on time, and the editor's "Use this cover" rebuilds it. Picks are
+logged in `studio/cover-picks.jsonl` so the studio learns which kind the editor prefers.
+

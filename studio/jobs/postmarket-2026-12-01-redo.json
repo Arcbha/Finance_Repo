@@ -47,14 +47,18 @@
   {
    "stage": "upscale-sop",
    "at": "2026-12-01T14:47:55Z"
+  },
+  {
+   "stage": "cover-options-sop",
+   "at": "2026-12-01T14:49:47Z"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
  "status": "open",
- "stage": "upscale-sop",
- "next": "cover options SOP (same-art / new-palette / wild) + 3 options for this cover",
- "updated": "2026-12-01T14:47:56Z",
+ "stage": "cover-options-sop",
+ "next": "options a/b/c for this cover, concepts render, preview, block for editor pick",
+ "updated": "2026-12-01T14:49:48Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
  "agent": "",

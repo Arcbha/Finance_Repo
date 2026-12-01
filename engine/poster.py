@@ -236,12 +236,17 @@ def loop_motion(frames):
     return float(a.max()), float(a.mean())
 
 
-CONCEPT_KINDS = ("faithful", "push", "wild")
+# three cover options (editor 2026-12-01: "when you give me 3 options one could be same artstyle, other could be same artstyle
+# different palette and third could be Wild creative … we can do this only cover and then I can choose"): COVER-PLAYBOOK §11
+CONCEPT_KINDS = ("same-art", "new-palette", "wild")
+LEGACY_KINDS = ("faithful", "push", "wild")          # posts before the 2026-12-01 SOP
 
 
 def cmd_concepts(slug):
     """the ceiling step (editor 2026-12-01: "increase its ceiling limit and push it right direction and prevent downside"):
-    before building, the poster-artist sketches 3 cover concepts in studio/posters/<slug>/concepts/ — `faithful` (inside the
+    before building, the poster-artist makes 3 cover options in studio/posters/<slug>/concepts/ (COVER-PLAYBOOK §11, editor
+    2026-12-01): `same-art` (the art style and its own palette) · `new-palette` (the same art style in the colorist's second palette,
+    color.json "options", concept field `palette`) · `wild` (a wild creative idea in any pixel medium). Before 2026-12-01: `faithful` (inside the
     art's language), `push` (same language, beats the reference in one named way: a better character, sharper acting, a
     bigger idea — the Dino poster), `wild` (a fresh idea of our own, same floor). concepts.json:
     {"concepts": [{"id": "a", "kind": "faithful|push|wild", "title", "idea", "beats", "html": "a.html"}], "chosen": "b", "why": "…"}
@@ -259,13 +264,22 @@ def cmd_concepts(slug):
     if len(items) != 3:
         probs.append(f"{len(items)} concepts, want 3")
     kinds = [c.get("kind") for c in items]
-    if sorted(kinds) != sorted(CONCEPT_KINDS):
-        probs.append(f"kinds {kinds}, want one each of {', '.join(CONCEPT_KINDS)}")
+    legacy = sorted(kinds) == sorted(LEGACY_KINDS)
+    if sorted(kinds) != sorted(CONCEPT_KINDS) and not legacy:
+        probs.append(f"kinds {kinds}, want one each of {', '.join(CONCEPT_KINDS)} (COVER-PLAYBOOK §11)")
+    pal_ok = set((json.loads((d / "color.json").read_text()).get("options") or {}).keys()) if (d / "color.json").exists() else set()
     for c in items:
         if c.get("kind") in ("push", "wild") and len(str(c.get("beats", "")).split()) < 4:
             probs.append(f"concept {c.get('id')}: `beats` — say how it goes beyond the reference (character, acting, idea, composition)")
-        if not (cd / str(c.get("html", ""))).exists():
+        if c.get("kind") == "new-palette" and c.get("palette") not in pal_ok:
+            probs.append(f"concept {c.get('id')}: `palette` must name the colorist's second palette in color.json \"options\" (have: {sorted(pal_ok) or 'none'})")
+        h_ = cd / str(c.get("html", ""))
+        if not h_.exists():
             probs.append(f"concept {c.get('id')}: no {c.get('html')}")
+        elif str(spec.get("created") or "") >= NO_SVG_SINCE:
+            sh_, cv_ = svg_illustration(h_.read_text(errors="ignore"))
+            if sh_ > SVG_FURNITURE or cv_:
+                probs.append(f"concept {c.get('id')}: drawn in SVG/canvas ({sh_} shapes, {cv_} canvas calls) — every option is pixels (E-086)")
     if probs:
         raise SpecError("; ".join(probs))
     w, h = spec["size"]

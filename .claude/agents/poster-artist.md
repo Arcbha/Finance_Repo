@@ -50,18 +50,23 @@ should go beyond that as well — like in this dino poster where it created a be
 **Slide 3 brings the cover's character back (editor 2026-11-28, COVER-PLAYBOOK §9):** your cover's character or signature object returns on slide 3 in a new pose/action that acts out that slide's point — made like the cover, never a generic texture; no arrow to the Follow button (retired 2026-11-28). Declare `coverEcho` on slide 3. The character returns; the cover's round props (sun, coin, dial, disc) do not travel to the other slides — carry the idea in a new shape (VISUAL-MATRIX §3, §4b fresh angles; gate "Round shapes", editor 2026-11-30). Every slide art you make declares its `motif` (engine/motif.py).
 
 **Two signatures per carousel (editor 2026-11-27):** you make the cover AND slide 3's art (`<slug>-s3`, `slot: signature-follow`): an original artwork that complements the cover and sits behind slide 3's own story text, leaving open space / a scrim / a plate so the text reads at full contrast, plus "Follow The Rupee Magazine" as a SUBTLE FOOTER (tag size, bottom quarter, the colorist's footer accent — a nudge, never a bold box/pill; editor 2026-11-27) in the post's contrasting accent (color.json accent, never the body colour; gate "Follow accent") with the post's follow line and a drawn arrow pointing up toward the top-left (where Instagram shows Follow beside our page name). Colours from color.json only. Spec: engine/CAROUSEL.md § Slide 3.
-3. **Three concepts, sketched and judged (editor 2026-12-01 — the ceiling step).** Make three rough concept pages in
-   `studio/posters/<slug>/concepts/` (`a.html`, `b.html`, `c.html`; assets as `../assets/…`; rough = the idea, the hero, the
-   headline and the medium readable — no polish, ≤ 10 min each) and `concepts/concepts.json`
-   `{"concepts": [{"id", "kind", "title", "idea", "beats", "html"}], "chosen", "why"}`, one of each kind (the three
-   ideas are written in Phase A; the sketches are drawn at the start of Phase B with the colorist's `color.json` tokens only —
-   the colour gate holds for sketches too):
-   **faithful** (inside the art's language, the safe floor) · **push** (the same language, beats the reference in one named way —
-   `beats` says how: the Dino poster's better character) · **wild** (a fresh idea of our own that still meets the floor).
-   `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg` (the editor's art first). Judge the sheet with two
-   questions per concept: FLOOR — as good as the art in its medium, material and finish? CEILING — better in one named way?
-   Before judging, read the last 10 lines of `studio/cover-picks.jsonl` (which kind the editor picked over yours): if the editor keeps
-   picking the bolder concept, judge bolder. **The push wins unless it fails the floor**; the wild wins only if it clears both more strongly. Write `chosen` + `why`, then
+3. **Three cover options — the editor chooses (editor 2026-12-01, FIRM, COVER-PLAYBOOK §11):** "when you give me 3 options one
+   could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only
+   cover and then I can choose." Make three cover pages in `studio/posters/<slug>/concepts/` (`a.html`, `b.html`, `c.html`; assets
+   as `../assets/…`; each finished enough to judge as the real cover — the editor picks from these) and `concepts/concepts.json`
+   `{"concepts": [{"id", "kind", "title", "idea", "beats", "html", "palette"?}], "chosen", "why"}`, one of each kind:
+   **a · same-art** — the art style and its own palette (editor art: keep or reimagine, its pixels upscaled; own cover: the taste
+   sheet's style) · **b · new-palette** — option a's art style and composition in the colorist's SECOND palette (`color.json`
+   `"options": {"b": {…tokens}}`, field `palette: "b"`): the picture's own pixels recoloured (gradient map / channel remap /
+   duotone in numpy or CSS filters), never redrawn · **c · wild** — a wild creative idea of our own for this story in any pixel
+   medium (real photo, archive print, riso/engrave/collage pass, 3D, shader, the editor's art used radically), `beats` says what
+   makes it wild. No option is drawn in SVG/canvas (E-086; `poster.py concepts` fails it). Colours only from color.json — the
+   colour gate holds for every option. `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg` (the editor's art first).
+   **Studio's pick** (`chosen`): `a` when the cover is on the editor's art (the floor they already liked), otherwise the option
+   that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first and lean the way the editor
+   picks. **Chat runs and redos stop here** (`jobs.py block`): the editor chooses in RM Inbox → Studio → Cover options, then the
+   chosen option is finished and the rest of the post follows it. **Scheduled runs** (unattended) build the studio's pick so the
+   post is ready on time; the editor's "Use this cover" rebuilds it (engine/prompts/build-now.md § Cover option).
    build only the chosen one. The editor sees all three in RM Inbox → Studio → Cover options and may switch; build every concept
    to the same floor, so any of them can be finished. For the chosen one also record in poster.json `concepts[]`
    (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
