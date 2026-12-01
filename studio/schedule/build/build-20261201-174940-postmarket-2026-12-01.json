@@ -3,8 +3,41 @@
   "kind": "rate",
   "note": "fine",
   "added": "2026-12-01T12:19:40.312Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T17:51:23+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "postmarket-2026-12-01 · rate · verdict fine · LOVED — · learner ✓ (colour fine on the shelf, ratings.json updated; no audit run, this was a rating only)",
+  "finished": "2026-12-01T17:53:01+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.3
+      }
+    },
+    "tokens": {
+      "input": 16,
+      "output": 1535,
+      "cache_read": 277800,
+      "cache_write": 68635,
+      "total": 347986
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-01T12:22:56+00:00",
+    "kind": "rate",
+    "total_pct": 74.0,
+    "runs": 3
+  }
 }
