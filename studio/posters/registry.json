@@ -1614,17 +1614,15 @@
   "recipe": null,
   "recipes": [],
   "moves": [
-   "hatched-bar-terrain-to-scale",
-   "stoppie-at-the-peak-bar",
-   "skid-mark-on-the-top-face",
-   "grit-spray-off-the-lip",
-   "dashed-unknown-next-bar",
-   "print-on-the-bar-face"
+   "keep-print-with-our-label-type",
+   "old-labels-removed",
+   "dust-feathered-into-paper",
+   "camera-leans-into-the-crash"
   ],
-  "newMove": "stoppie-at-the-peak-bar",
+  "newMove": "keep-print-with-our-label-type",
   "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
   "fonts": {
-   "display": "Antonio 700 (claim, bar print)",
+   "display": "Antonio 700/600 (claim, tail)",
    "body": "Satoshi 700 (date label)"
   },
   "references": [

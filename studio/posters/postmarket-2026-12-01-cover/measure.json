@@ -5,9 +5,9 @@
    "text": "1 December · Close",
    "px": 30,
    "l": 72,
-   "r": 402.8125,
-   "t": 112,
-   "b": 142,
+   "r": 401.3125,
+   "t": 110,
+   "b": 140,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,11 +20,11 @@
   {
    "role": "headline",
    "text": "NIFTY BRAKES HARD",
-   "px": 160,
-   "l": 68,
-   "r": 497.203125,
-   "t": 171.5,
-   "b": 617.890625,
+   "px": 172,
+   "l": 66,
+   "r": 890.28125,
+   "t": 156,
+   "b": 465.59375,
    "cite": "",
    "bleed": false,
    "hero": true,
@@ -36,217 +36,13 @@
   },
   {
    "role": "headline",
-   "text": "after its best month since 2020",
-   "px": 44,
-   "l": 72,
-   "r": 362,
-   "t": 648,
-   "b": 743.03125,
-   "cite": "Mint + Yahoo ^NSEI: November +13.43%, best month since March 2020",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "26,150",
-   "px": 40,
-   "l": 730,
-   "r": 831.40625,
-   "t": 794,
-   "b": 834,
-   "cite": "Yahoo ^NSEI close 30 Nov 2026 26,150.55; Mint prev close",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "30 NOV",
-   "px": 23,
-   "l": 730,
-   "r": 793.53125,
-   "t": 844,
-   "b": 867,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "25,893",
-   "px": 40,
-   "l": 870,
-   "r": 977.40625,
-   "t": 826.5625,
-   "b": 866.5625,
-   "cite": "Yahoo ^NSEI close 1 Dec 2026 25,893.25 (-0.98%)",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "−0.98%",
-   "px": 30,
-   "l": 870,
-   "r": 958,
-   "t": 876.5625,
-   "b": 906.5625,
-   "cite": "Yahoo ^NSEI 1 Dec 2026 -0.98%",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "1 DEC",
-   "px": 23,
-   "l": 870,
-   "r": 918.609375,
-   "t": 920.5625,
-   "b": 943.5625,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "30 OCT",
-   "px": 23,
-   "l": 30,
-   "r": 88.53125,
-   "t": 1222.296875,
-   "b": 1245.296875,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "6 NOV",
-   "px": 23,
-   "l": 170,
-   "r": 222.609375,
-   "t": 941.234375,
-   "b": 964.234375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "13 NOV",
-   "px": 23,
-   "l": 310,
-   "r": 372.53125,
-   "t": 925.03125,
-   "b": 948.03125,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "20 NOV",
-   "px": 23,
-   "l": 450,
-   "r": 513.53125,
-   "t": 831.734375,
-   "b": 854.734375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "27 NOV",
-   "px": 23,
-   "l": 590,
-   "r": 653.53125,
-   "t": 859.234375,
-   "b": 882.234375,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "?",
-   "px": 40,
-   "l": 1020,
-   "r": 1038.40625,
-   "t": 808.546875,
-   "b": 848.546875,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": false,
-   "fams": [
-    "Antonio"
-   ],
-   "squeeze": 0
-  },
-  {
-   "role": "object",
-   "text": "RBI · 4 DEC",
-   "px": 23,
-   "l": 1022,
-   "r": 1045,
-   "t": 931.421875,
-   "b": 1028.546875,
-   "cite": "",
+   "text": "−0.98% after its best month since 2020",
+   "px": 46,
+   "l": 410,
+   "r": 779.171875,
+   "t": 338,
+   "b": 435.5,
+   "cite": "Yahoo ^NSEI 1 Dec 2026 -0.98%; Mint + Yahoo: November +13.43%, best month since March 2020",
    "bleed": false,
    "hero": false,
    "sub": false,
@@ -257,5 +53,19 @@
   }
  ],
  "failedFonts": [],
- "imgs": []
+ "imgs": [
+  {
+   "src": "art-x8-clean.png",
+   "nat": [
+    1968,
+    1592
+   ],
+   "shown": [
+    1080,
+    874
+   ],
+   "up": 1.1,
+   "ok": false
+  }
+ ]
 }

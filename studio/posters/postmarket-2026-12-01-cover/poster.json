@@ -14,53 +14,39 @@
  ],
  "concepts": [
   {
-   "id": "b",
-   "kind": "push",
-   "from": "story",
-   "lead": "canvas-drawn hatched bar terrain + code-drawn motocross rider",
-   "ground": "deep indigo night, lilac fog haze along the bar tops",
-   "display": "Antonio 700 caps (claim, bar print) + Satoshi 700 (date label)",
-   "focal": "the plate-50 rider in a stoppie at the lip of the 30 Nov bar",
-   "newMove": "stoppie-at-the-peak-bar",
-   "why": "November's weekly closes are the terrain to scale; one rider brakes hard at the top as the market books profit; the RBI's 4 Dec bar waits dashed beyond"
+   "id": "k",
+   "kind": "faithful",
+   "from": "editor-art",
+   "lead": "the editor's printed motocross bar-chart illustration itself, upscaled ×8 and cleaned of its 2009–11 labels",
+   "ground": "the picture's own white paper",
+   "display": "Antonio 700 caps in the art's red, Antonio 600 in its cobalt, Satoshi 700 date",
+   "focal": "the two riders thrown off the falling bars",
+   "newMove": "keep-print-with-our-label-type",
+   "why": "redo after the editor's 'wrong': the print already says 'the ride after a record climb ends hard'; it only needs our words (keep, like the tote)"
   }
  ],
  "moves": [
-  "hatched-bar-terrain-to-scale",
-  "stoppie-at-the-peak-bar",
-  "skid-mark-on-the-top-face",
-  "grit-spray-off-the-lip",
-  "dashed-unknown-next-bar",
-  "print-on-the-bar-face"
+  "keep-print-with-our-label-type",
+  "old-labels-removed",
+  "dust-feathered-into-paper",
+  "camera-leans-into-the-crash"
  ],
- "newMove": "stoppie-at-the-peak-bar",
+ "newMove": "keep-print-with-our-label-type",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
  "fonts": {
-  "display": "Antonio 700 (claim, bar print)",
+  "display": "Antonio 700/600 (claim, tail)",
   "body": "Satoshi 700 (date label)"
  },
  "layers": [],
  "html": "poster.html",
  "facts": [
   {
-   "text": "26,150",
-   "cite": "Nifty 50 close 30 Nov 2026 26,150.55 - Yahoo ^NSEI + Mint (previous close)"
-  },
-  {
-   "text": "25,893",
-   "cite": "Nifty 50 close 1 Dec 2026 25,893.25 - Yahoo ^NSEI (editor override: close Yahoo-only)"
-  },
-  {
    "text": "−0.98%",
-   "cite": "Nifty 50 1 Dec 2026 -0.98% - Yahoo ^NSEI (editor override)"
+   "cite": "Nifty 50 1 Dec 2026 -0.98% (close 25,893.25 vs 26,150.55) - Yahoo ^NSEI (editor override: close Yahoo-only)"
   },
   {
    "text": "2020",
    "cite": "November 2026 Nifty +13.43%, best month since March 2020 - Mint + Yahoo closes"
-  },
-  {
-   "text": "bar heights (unlabelled): 30 Oct 23,053.10 · 6 Nov 25,030.35 · 13 Nov 25,144.30 · 20 Nov 25,800.60 · 27 Nov 25,607.20",
-   "cite": "Yahoo ^NSEI daily chart; Mint's +3,097.45 pts for November agrees with 30 Oct -> 30 Nov"
   }
  ],
  "credits": [],
@@ -68,67 +54,53 @@
  "coverTest": {
   "claim": "Nifty brakes hard after its best month since 2020",
   "tension": "brakes",
-  "focal": "a motocross rider (plate 50) braking so hard at the top bar that his back wheel lifts",
+  "focal": "two motocross riders thrown off a falling bar chart, dust trailing from the top",
   "oneThing": "After November's record climb, the Nifty stopped and gave a little back today",
   "gap": "Is this a pause before the RBI on 4 December, or the start of a slide?",
-  "typePx": 160,
+  "typePx": 172,
   "contrast": 15.8,
   "score": 5,
-  "style": "editorial infographic illustration: hatched 3D bars, outlined motocross rider, grit and dust puffs",
+  "style": "the editor's printed editorial infographic illustration itself (red and cobalt striped 3D bars, painted dust, riders mid-crash on white paper), upscaled",
   "dateLabel": "1 December · Close",
-  "route": "heavy-copy",
-  "routeWhy": "the bookmark's language (hatched bar-chart terrain + motocross riders) carries a climb-and-stop better than any photo; redrawn in code at full size because the picture is 246 px wide",
-  "mode": "reimagine",
+  "route": "as-is",
+  "routeWhy": "the editor rated the code redraw wrong ('the same 2d flat art'); the print already carries a ride that ends hard after a record climb, so it is used as it is, upscaled, with our words",
+  "mode": "keep",
   "artMedium": "illustration",
   "artIsDrawing": true,
   "language": {
    "medium": "illustration",
-   "kept": "bars as a 3D terrain with hatched flanks and solid fronts, an outlined motocross rider performing on the chart, dust puffs, condensed infographic labels on the bars",
-   "fresh": "the bars are the Nifty's real weekly November closes to scale; one rider (plate 50) does a stoppie at the 30 Nov peak, front tyre over the 1 Dec step, a dashed RBI 4 Dec bar beyond"
-  },
-  "character": {
-   "name": "the Nifty rider",
-   "look": "motocross rider: lilac helmet with a mulberry centre stripe and peak, ink goggles, lilac chin guard, teal jersey with a lilac band, ink pants with lilac knee guards, lilac boots; teal-and-lilac dirt bike, lilac number plate '50' (Nifty 50), ink knobby tyres, grey rims; thick ink outlines",
-   "cover": "stoppie: front brake locked at the lip of the 30 Nov bar, rear wheel up, arms locked, dust and grit spraying down onto the 1 Dec step",
-   "world": "hatched mulberry bar terrain of weekly closes (lilac top faces, hatched indigo flanks) on a deep indigo night with a lilac fog band; skid mark on the bar top; dashed unknown bar for the RBI's 4 Dec",
-   "for_s3": "the rider returns in a new action that acts slide 3's line (e.g. bike stopped, one boot down on the 1 Dec bar, looking up at the dashed RBI bar) - never the stoppie again"
-  },
-  "world": {
-   "place": "the Nifty's November as a motocross track of hatched bars, one per weekly close, climbing from 23,053 to 26,150",
-   "number": "the -0.98% drop is the 1 December bar one short step below the 30 November peak, drawn to scale",
-   "props": [
-    "skid mark on the top bar (profit booking)",
-    "dashed, unknown-height bar marked RBI · 4 Dec (rate-hike fear)",
-    "grit spraying down the step"
-   ],
-   "headline": "a rider braking hard at the very top of a record climb = Nifty brakes hard after its best month since 2020"
+   "kept": "the whole picture: its print texture, red/cobalt striped bar faces, dotted lines, painted dust, the two riders, the white paper",
+   "fresh": "its 2009–11 labels removed; our claim and figure set in its own label type (condensed bold, its red and cobalt) in the paper above the bars"
   },
   "story": {
-   "news": "The Nifty fell about 1% to 25,893 (Sensex -538 to 84,483) as investors booked profit after the best month since 2020, before the RBI's 4 December decision",
-   "shows": "November's weekly Nifty closes as a climbing bar terrain; a motocross rider brakes hard at the 30 Nov peak, front tyre over the lower 1 Dec step; the RBI's 4 Dec bar is a dashed unknown",
-   "mode": "mix",
-   "why": "real closes to scale, acted by one character: the stop after a huge climb is the day's story in one glance"
+   "news": "The Nifty fell 0.98% to 25,893 as investors booked profit after the best month since 2020, before the RBI's 4 December decision",
+   "shows": "riders thrown off a falling bar chart after a long high plateau: the hard stop after the climb",
+   "mode": "metaphor",
+   "why": "the picture is the day's mood in one glance; the exact figure sits in the words, never drawn to a wrong scale on the bars"
   },
   "inspiration": [
    {
     "ref": "bookmark 20261130-173110-shots-23",
-    "took": "hatched 3D bar terrain, motocross riders on a chart, dust puffs, condensed labels",
-    "ours": "real Nifty weekly closes rising, not falling; one rider doing a stoppie at the peak; RBI ghost bar; the colorist's indigo/mulberry/teal"
+    "took": "the picture itself (keep)",
+    "ours": "our words in its label type; its old data labels removed"
    }
   ],
-  "lineage": "bookmark 20261130-173110-shots-23 (falling growth bars, two motocross riders) -> reimagined: rising November bars, one rider braking at the top; side by side in lineage.jpg",
+  "lineage": "bookmark 20261130-173110-shots-23 kept as it is (keep mode): upscaled ×8, old % and quarter labels removed, our headline in its label type; side by side in lineage.jpg",
   "artwork": {
    "offered": 88,
    "looked": "20261130-173110-shots-23, 20261128-191440-shots-02 (Booed by), 20261130-173110-shots-24 (bear on red)",
    "chose": "bm-20261130-173110-shots-23-postmarket-2026-12-01",
-   "why": "its bars-as-terrain with riders makes the day's number a physical place; a 1% stop after a 13% month is a rider braking at the summit",
+   "why": "its riders flying off the top of a bar chart are the day in one picture; used as it is after the code redraw was rated wrong",
    "taste": {
     "from": [
      "20261130-173110-shots-23"
     ],
-    "took": "infographic as illustration: chart bars as a world a character rides"
+    "took": "the whole print: texture, colour, composition"
    }
-  }
+  },
+  "build": "reference",
+  "base": "assets/art-x8-clean.png",
+  "upscale": "Real-ESRGAN x4plus ×4 → cleaned (labels patched from the neighbouring stripe texture, dust band feathered into the paper) → ×2 more (1968×1592); no high-res original found on the web"
  },
  "created": "2026-12-01"
 }
