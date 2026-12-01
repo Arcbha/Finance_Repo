@@ -28,17 +28,21 @@
    "stage": "start",
    "at": "2026-12-01T10:28:57Z",
    "note": "/postmarket 2026-12-01"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-01T10:28:57Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
  "stage": "picks",
- "next": "second-source closes, desk picks, colorist, carousel",
+ "next": "desk picks, colorist, freshness brief, carousel",
  "updated": "2026-12-01T10:28:57Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "desk-editor",
  "progress": "",
  "cost": {
   "session_pct": 6.0,
