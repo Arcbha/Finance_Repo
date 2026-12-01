@@ -26,14 +26,18 @@
   {
    "stage": "slides",
    "at": "2026-12-01T13:39:03Z"
+  },
+  {
+   "stage": "render13",
+   "at": "2026-12-01T13:41:46Z"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
  "status": "open",
- "stage": "slides",
- "next": "render slides 2-3 once crops upscaled, contact sheet 1-3",
- "updated": "2026-12-01T13:39:04Z",
+ "stage": "render13",
+ "next": "editor reviews slides 1-3; then redo 4-8 in the series (old palette still on 4-8)",
+ "updated": "2026-12-01T13:41:47Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
  "agent": "",
