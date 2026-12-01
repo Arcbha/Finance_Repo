@@ -93,13 +93,17 @@
   {
    "stage": "render",
    "at": "2026-12-01T15:31:18Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-01T15:46:25Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "updated": "2026-12-01T15:31:18Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-01T15:46:25Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
@@ -131,6 +135,5 @@
   "kind": "rate",
   "total_pct": 80.0,
   "runs": 5
- },
- "next": "carousel.py, review"
+ }
 }

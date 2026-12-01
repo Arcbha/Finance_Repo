@@ -39,7 +39,9 @@
    "name": "speed streaks across the frame",
    "aliases": [
     "striped band along the foot",
-    "ribbon bands across the foot"
+    "ribbon bands across the foot",
+    "ribbed vertical stripe curtain texture in blue",
+    "vertical pinstripe curtain texture along the foot"
    ],
    "concepts": [
     "frame",
@@ -662,7 +664,8 @@
    "name": "motorbike rider character leaping a gap",
    "aliases": [
     "motorbike rider character",
-    "rider on a motorbike figure"
+    "rider on a motorbike figure",
+    "stunt motorbike rider figure on a stepped red bar ramp"
    ],
    "concepts": [
     "figure",
@@ -729,7 +732,9 @@
   },
   "E070": {
    "name": "stepped bar staircase along the foot",
-   "aliases": [],
+   "aliases": [
+    "stepped staircase of bars descending along the cover"
+   ],
    "concepts": [
     "bars",
     "foot",
@@ -740,7 +745,9 @@
   "E071": {
    "name": "dashed ghost box with question mark",
    "aliases": [
-    "dashed outline box with question mark"
+    "dashed outline box with question mark",
+    "dashed box with a question mark",
+    "dashed box with question mark"
    ],
    "concepts": [
     "box",
@@ -752,7 +759,10 @@
   },
   "E072": {
    "name": "tile heat-grid of sector cells",
-   "aliases": [],
+   "aliases": [
+    "tile heatmap grid of sector cells",
+    "heat-map tile grid of sectors"
+   ],
    "concepts": [
     "cell",
     "heat-grid",
@@ -813,6 +823,163 @@
     "bars",
     "comparison",
     "side"
+   ]
+  },
+  "E079": {
+   "name": "stunt rider on a motorbike cut from a print",
+   "aliases": [],
+   "concepts": [
+    "cut",
+    "motorbike",
+    "print",
+    "rider",
+    "stunt"
+   ]
+  },
+  "E080": {
+   "name": "vertical pleated ribbed curtain texture",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "pleat",
+    "ribb",
+    "texture",
+    "vertical"
+   ]
+  },
+  "E081": {
+   "name": "red cliff-slope staircase chart on the cover",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "cliff-slope",
+    "cover",
+    "red",
+    "staircase"
+   ]
+  },
+  "E082": {
+   "name": "split panel with a red numeral block",
+   "aliases": [
+    "split panel red numeral beside white column"
+   ],
+   "concepts": [
+    "block",
+    "numeral",
+    "panel",
+    "red",
+    "split"
+   ]
+  },
+  "E083": {
+   "name": "heat-tile grid of sector cells",
+   "aliases": [],
+   "concepts": [
+    "cell",
+    "grid",
+    "heat-tile",
+    "sector"
+   ]
+  },
+  "E084": {
+   "name": "white card with a big numeral",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "numeral",
+    "white"
+   ]
+  },
+  "E085": {
+   "name": "two-bar comparison chart",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "comparison",
+    "two-bar"
+   ]
+  },
+  "E086": {
+   "name": "follow line in the corner",
+   "aliases": [],
+   "concepts": [
+    "corner",
+    "follow",
+    "line"
+   ]
+  },
+  "E087": {
+   "name": "striped band along the foot",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "streak",
+    "strip"
+   ]
+  },
+  "E088": {
+   "name": "big red numeral over short body",
+   "aliases": [
+    "big red numeral beside body text"
+   ],
+   "concepts": [
+    "body",
+    "numeral",
+    "red",
+    "short"
+   ]
+  },
+  "E089": {
+   "name": "cut-out collage strip of bike parts",
+   "aliases": [],
+   "concepts": [
+    "bike",
+    "collage",
+    "cut-out",
+    "part",
+    "strip"
+   ]
+  },
+  "E090": {
+   "name": "ribbed vertical stripe curtain texture in blue",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "curtain",
+    "ribb",
+    "streak",
+    "texture",
+    "vertical"
+   ]
+  },
+  "E091": {
+   "name": "cut-out motorbike rider collage",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "cut-out",
+    "motorbike",
+    "rider"
+   ]
+  },
+  "E092": {
+   "name": "white card with big percentage",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "percentage",
+    "white"
+   ]
+  },
+  "E093": {
+   "name": "vertical pinstripe curtain texture along the foot",
+   "aliases": [],
+   "concepts": [
+    "curtain",
+    "foot",
+    "pinstripe",
+    "texture",
+    "vertical"
    ]
   }
  },
@@ -990,26 +1157,24 @@
   },
   "postmarket-2026-12-01": {
    "elements": [
-    "E008",
-    "E063",
-    "E037",
-    "E076",
-    "E066",
-    "E077",
-    "E078",
+    "E070",
+    "E091",
+    "E093",
+    "E072",
+    "E092",
+    "E085",
     "E071",
-    "E065"
+    "E088"
    ],
    "phrases": [
-    "bar skyline along the foot",
-    "rider on a motorbike figure",
-    "line chart with end dot",
-    "sector heat grid of tiles",
-    "paper note card with stamp",
-    "photo of a building in a frame",
-    "two bars side by side comparison",
-    "dashed outline box with question mark",
-    "giant numeral over body"
+    "stepped staircase of bars descending along the cover",
+    "cut-out motorbike rider collage",
+    "vertical pinstripe curtain texture along the foot",
+    "heat-map tile grid of sectors",
+    "white card with big percentage",
+    "two-bar comparison chart",
+    "dashed box with a question mark",
+    "big red numeral beside body text"
    ]
   }
  }

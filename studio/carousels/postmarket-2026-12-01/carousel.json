@@ -33,13 +33,13 @@
   {
    "type": "cover",
    "poster": "postmarket-2026-12-01-cover",
-   "look": "keep-print-riders-off-the-bars",
+   "look": "print-kept-riders-thrown-off-bars",
    "slot": "signature",
    "component": "HOOK",
    "layout": "diagonal",
    "medium": "editor-art",
-   "motif": "print",
-   "source": "poster:postmarket-2026-12-01-cover",
+   "motif": "bars",
+   "source": "editor-art: the editor's print, kept (upscaled, old labels removed), our headline in its label type",
    "chromeColors": {
     "wm": "#111A2B",
     "brand": "#0A4A8C",
@@ -51,74 +51,66 @@
    "coverTest": {
     "claim": "Nifty brakes hard after its best month since 2020",
     "tension": "brakes",
-    "focal": "a motocross rider (plate 50) braking so hard at the top bar that his back wheel lifts",
+    "focal": "two motocross riders thrown off a falling bar chart, dust trailing from the top",
     "oneThing": "After November's record climb, the Nifty stopped and gave a little back today",
     "gap": "Is this a pause before the RBI on 4 December, or the start of a slide?",
-    "typePx": 160,
+    "typePx": 172,
     "contrast": 15.8,
     "score": 5,
-    "style": "editorial infographic illustration: hatched 3D bars, outlined motocross rider, grit and dust puffs",
+    "style": "the editor's printed editorial infographic illustration itself (red and cobalt striped 3D bars, painted dust, riders mid-crash on white paper), upscaled",
     "dateLabel": "1 December · Close",
-    "route": "heavy-copy",
-    "routeWhy": "the bookmark's language (hatched bar-chart terrain + motocross riders) carries a climb-and-stop better than any photo; redrawn in code at full size because the picture is 246 px wide",
-    "mode": "reimagine",
+    "route": "as-is",
+    "routeWhy": "the editor rated the code redraw wrong ('the same 2d flat art'); the print already carries a ride that ends hard after a record climb, so it is used as it is, upscaled, with our words",
+    "mode": "keep",
     "artMedium": "illustration",
     "artIsDrawing": true,
     "language": {
      "medium": "illustration",
-     "kept": "bars as a 3D terrain with hatched flanks and solid fronts, an outlined motocross rider performing on the chart, dust puffs, condensed infographic labels on the bars",
-     "fresh": "the bars are the Nifty's real weekly November closes to scale; one rider (plate 50) does a stoppie at the 30 Nov peak, front tyre over the 1 Dec step, a dashed RBI 4 Dec bar beyond"
-    },
-    "character": {
-     "name": "the Nifty rider",
-     "look": "motocross rider: lilac helmet with a mulberry centre stripe and peak, ink goggles, lilac chin guard, teal jersey with a lilac band, ink pants with lilac knee guards, lilac boots; teal-and-lilac dirt bike, lilac number plate '50' (Nifty 50), ink knobby tyres, grey rims; thick ink outlines",
-     "cover": "stoppie: front brake locked at the lip of the 30 Nov bar, rear wheel up, arms locked, dust and grit spraying down onto the 1 Dec step",
-     "world": "hatched mulberry bar terrain of weekly closes (lilac top faces, hatched indigo flanks) on a deep indigo night with a lilac fog band; skid mark on the bar top; dashed unknown bar for the RBI's 4 Dec",
-     "for_s3": "the rider returns in a new action that acts slide 3's line (e.g. bike stopped, one boot down on the 1 Dec bar, looking up at the dashed RBI bar) - never the stoppie again"
-    },
-    "world": {
-     "place": "the Nifty's November as a motocross track of hatched bars, one per weekly close, climbing from 23,053 to 26,150",
-     "number": "the -0.98% drop is the 1 December bar one short step below the 30 November peak, drawn to scale",
-     "props": [
-      "skid mark on the top bar (profit booking)",
-      "dashed, unknown-height bar marked RBI · 4 Dec (rate-hike fear)",
-      "grit spraying down the step"
-     ],
-     "headline": "a rider braking hard at the very top of a record climb = Nifty brakes hard after its best month since 2020"
+     "kept": "the whole picture: its print texture, red/cobalt striped bar faces, dotted lines, painted dust, the two riders, the white paper",
+     "fresh": "its 2009–11 labels removed; our claim and figure set in its own label type (condensed bold, its red and cobalt) in the paper above the bars"
     },
     "story": {
-     "news": "The Nifty fell about 1% to 25,893 (Sensex -538 to 84,483) as investors booked profit after the best month since 2020, before the RBI's 4 December decision",
-     "shows": "November's weekly Nifty closes as a climbing bar terrain; a motocross rider brakes hard at the 30 Nov peak, front tyre over the lower 1 Dec step; the RBI's 4 Dec bar is a dashed unknown",
-     "mode": "mix",
-     "why": "real closes to scale, acted by one character: the stop after a huge climb is the day's story in one glance"
+     "news": "The Nifty fell 0.98% to 25,893 as investors booked profit after the best month since 2020, before the RBI's 4 December decision",
+     "shows": "riders thrown off a falling bar chart after a long high plateau: the hard stop after the climb",
+     "mode": "metaphor",
+     "why": "the picture is the day's mood in one glance; the exact figure sits in the words, never drawn to a wrong scale on the bars"
     },
     "inspiration": [
      {
       "ref": "bookmark 20261130-173110-shots-23",
-      "took": "hatched 3D bar terrain, motocross riders on a chart, dust puffs, condensed labels",
-      "ours": "real Nifty weekly closes rising, not falling; one rider doing a stoppie at the peak; RBI ghost bar; the colorist's indigo/mulberry/teal"
+      "took": "the picture itself (keep)",
+      "ours": "our words in its label type; its old data labels removed"
      }
     ],
-    "lineage": "bookmark 20261130-173110-shots-23 (falling growth bars, two motocross riders) -> reimagined: rising November bars, one rider braking at the top; side by side in lineage.jpg",
+    "lineage": "bookmark 20261130-173110-shots-23 kept as it is (keep mode): upscaled ×8, old % and quarter labels removed, our headline in its label type; side by side in lineage.jpg",
     "artwork": {
      "offered": 88,
      "looked": "20261130-173110-shots-23, 20261128-191440-shots-02 (Booed by), 20261130-173110-shots-24 (bear on red)",
      "chose": "bm-20261130-173110-shots-23-postmarket-2026-12-01",
-     "why": "its bars-as-terrain with riders makes the day's number a physical place; a 1% stop after a 13% month is a rider braking at the summit",
+     "why": "its riders flying off the top of a bar chart are the day in one picture; used as it is after the code redraw was rated wrong",
      "taste": {
       "from": [
        "20261130-173110-shots-23"
       ],
-      "took": "infographic as illustration: chart bars as a world a character rides"
+      "took": "the whole print: texture, colour, composition"
      }
-    }
+    },
+    "build": "reference",
+    "base": "assets/art-x8-clean.png",
+    "upscale": "Real-ESRGAN x4plus ×4 → cleaned (labels patched from the neighbouring stripe texture, dust band feathered into the paper) → ×2 more (1968×1592); no high-res original found on the web"
    },
+   "hold": 2.5,
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#D4121D"
+   },
+   "chromeInk": "dark",
+   "focal": "the two riders thrown off the falling red-and-blue bars",
    "clip": {
     "src": "studio/posters/postmarket-2026-12-01-cover/loop.mp4",
     "from": 0,
     "to": 4
-   },
-   "hold": 2.5
+   }
   },
   {
    "type": "clip",
@@ -134,7 +126,7 @@
    "component": "LOCK-IN",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "motif": "print-texture",
+   "motif": "texture",
    "source": "editor-art: the cover print's red bar face (upscaled crop) with our figures printed on it like its own labels",
    "chromeInk": "dark",
    "art": "a full-height slab cut from the print's red striped bar face (dotted line, print texture); the 1 Dec figure printed on it in white, the way the print labels its bars",
@@ -166,26 +158,26 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#FFFFFF",
-    "accent": "#F5C400"
+    "ground": "#0A3D78",
+    "accent": "#D4121D"
    },
    "look": "print-rider-alone-mid-tumble",
    "slot": "signature-follow",
    "component": "BODY 1",
    "layout": "stack-bottom",
    "medium": "editor-art",
-   "motif": "print-figure",
+   "motif": "figure",
    "source": "editor-art: the cover print's yellow rider (upscaled crop) over a cobalt band textured with the print's own blue stripes",
    "art": "the print's second rider, alone and close, thrown off his yellow bike above the cobalt box; the story text on a deep cobalt band carrying the print's blue stripe texture",
-   "textOn": "panel",
+   "textOn": "plate",
    "follow": "own",
-   "chromeInk": "dark",
-   "followCarrier": "none: the follow line sits as a quiet yellow footer on the cobalt band",
-   "followStyle": "plain-footer",
+   "chromeInk": "light",
+   "followCarrier": "a short yellow rule above a bold yellow note on the cobalt band",
+   "followStyle": "yellow-ruled-note-on-blue-band",
    "chromeColors": {
-    "wm": "#111A2B",
-    "brand": "#0A4A8C",
-    "swipe": "#D4121D"
+    "wm": "#FFFFFF",
+    "brand": "#F5C400",
+    "swipe": "#FFFFFF"
    },
    "coverEcho": {
     "element": "the yellow rider from the cover print",
@@ -207,22 +199,22 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#1F1A52",
-    "accent": "#1E8F86"
+    "ground": "#FFFFFF",
+    "accent": "#0A4A8C"
    },
    "look": "sector-tiles-in-print-red",
    "slot": "data",
    "component": "REHOOK 1",
    "layout": "stack-top-left",
-   "medium": "chart",
+   "medium": "editor-art",
    "motif": "grid",
    "source": "data:sector closes as red tiles, shaded by the size of the fall",
    "art": "six print-red tiles shaded by the size of each fall, over a strip cut from the print's cobalt slope along the foot",
-   "chromeInk": "light",
+   "chromeInk": "dark",
    "chromeColors": {
-    "wm": "#F4EEF8",
-    "brand": "#1E8F86",
-    "swipe": "#F4EEF8"
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
    },
    "copy": [
     "Sectors at the close",
@@ -245,8 +237,8 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#F7F3FA",
-    "accent": "#B1249F"
+    "ground": "#F1F5F9",
+    "accent": "#D4121D"
    },
    "look": "note-pinned-on-print-slope",
    "wild": true,
@@ -254,18 +246,23 @@
    "component": "BODY 2",
    "layout": "frame-in-frame",
    "medium": "editor-art",
-   "motif": "print-texture",
+   "motif": "stripes",
    "source": "editor-art: the print's cobalt slope as the whole ground, a typeset note pinned on it",
    "art": "the print's cobalt striped slope filling the slide under a deep-blue veil; a tilted white note with the Tata figure pinned on it",
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "copy": [
     "Tata group",
     "Tata stocks pop on a listing push.",
     "+9.30%",
     "Tata Sons, the group's holding company, is moving towards listing.",
-    "That lifted Tata Investment Corporation, which holds group shares, and Tata Chemicals."
+    "That lifted Tata Investment Corporation, which holds group shares, and Tata Chemicals, whose shares gained 3.95% of their value."
    ],
-   "cite": "notes.md row 11 (Tata Investment +9.30% ₹649.65, Tata Chemicals +3.95% ₹696.85; Tata Sons listing push)"
+   "cite": "notes.md row 11 (Tata Investment +9.30% ₹649.65, Tata Chemicals +3.95% ₹696.85; Tata Sons listing push)",
+   "chromeColors": {
+    "wm": "#FFFFFF",
+    "brand": "#F5C400",
+    "swipe": "#FFFFFF"
+   }
   },
   {
    "type": "clip",
@@ -273,22 +270,22 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#15123A",
-    "accent": "#1E8F86"
+    "ground": "#0A3D78",
+    "accent": "#F5C400"
    },
    "look": "print-rider-over-deep-blue",
    "slot": "explainer",
    "component": "BODY 3",
    "layout": "split-horizontal",
    "medium": "editor-art",
-   "motif": "print-texture",
+   "motif": "figure",
    "source": "editor-art: the print's red-bike rider and dust cloud, upscaled cut",
    "art": "the print's red-bike rider and dust cloud cut across the top, deep blue below carrying the rupee figure",
    "chromeInk": "light",
    "chromeColors": {
-    "wm": "#F4EEF8",
-    "brand": "#1E8F86",
-    "swipe": "#F4EEF8"
+    "wm": "#FFFFFF",
+    "brand": "#F5C400",
+    "swipe": "#FFFFFF"
    },
    "copy": [
     "Rupee and foreign money",
@@ -305,13 +302,13 @@
    "frame": 0,
    "y": 0.5,
    "palette": {
-    "ground": "#EFE9F3",
-    "accent": "#B1249F"
+    "ground": "#FFFFFF",
+    "accent": "#D4121D"
    },
    "look": "bars-cut-from-the-print",
    "slot": "proof",
    "component": "CLOSING",
-   "layout": "split-vertical",
+   "layout": "annotated-object",
    "medium": "editor-art",
    "motif": "bars",
    "source": "data:25 bp vs 50 bp bars filled with cuts of the print (blue slope, red face)",
@@ -323,11 +320,16 @@
     "bp: 0.01 percentage point. Repo rate: what the RBI charges banks.",
     "25 bp",
     "50 bp",
-    "0.25 percentage point. The consensus: odds of 40%.",
-    "Repo rate to 6% per year. Nomura sees odds of 60%.",
+    "A 25 bp rise has odds of 40%.",
+    "Nomura: 50 bp, odds of 60%, repo rate to 6%.",
     "The RBI speaks on 4 December."
    ],
-   "cite": "notes.md row 8 (RBI 4 Dec; Nomura 50 bp, 60% odds, repo to 6%; the other 40% is 25 bp, the consensus)"
+   "cite": "notes.md row 8 (RBI 4 Dec; Nomura 50 bp, 60% odds, repo to 6%; the other 40% is 25 bp, the consensus)",
+   "chromeColors": {
+    "wm": "#111A2B",
+    "brand": "#0A4A8C",
+    "swipe": "#D4121D"
+   }
   },
   {
    "type": "end",
@@ -348,14 +350,14 @@
     "y": 0.5
    },
    "palette": {
-    "ground": "#1F1A52",
-    "accent": "#1E8F86"
+    "ground": "#0A3D78",
+    "accent": "#F5C400"
    },
    "chromeInk": "light",
    "chromeColors": {
-    "wm": "#F4EEF8",
-    "brand": "#1E8F86",
-    "swipe": "#F4EEF8"
+    "wm": "#FFFFFF",
+    "brand": "#F5C400",
+    "swipe": "#FFFFFF"
    },
    "copy": [
     "Rates, rupee and the dates that move them.",
@@ -363,5 +365,5 @@
    ]
   }
  ],
- "caption": "The Nifty braked after its best month since 2020.\n\nThe Nifty 50 fell 0.98% to 25,893.25. The Sensex closed at 84,483.08 (-0.63%) and Bank Nifty at 64,168.05 (-0.96%). India VIX, the fear gauge, read 15.77. None of the seven sectors we track closed green, with Auto the weakest at -1.96%. Analysts read it as profit booking after November added 14.18% to the Sensex and 13.43% to the Nifty.\n\nTwo Tata stocks rose on a listing push: Tata Investment Corporation +9.30% and Tata Chemicals +3.95%. The rupee closed at 92.51 per dollar, and FIIs bought over 1.44 lakh crore rupees of Indian shares in November, a record.\n\nNext: the RBI decides on 4 December (Nomura sees a 50 bp hike, 60% odds; 25 bp is the consensus).\n\nPhoto: Reserve Bank of India, Mumbai, via Wikimedia Commons. Cover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
+ "caption": "The Nifty braked after its best month since 2020.\n\nThe Nifty 50 fell 0.98% to 25,893.25. The Sensex closed at 84,483.08 (-0.63%) and Bank Nifty at 64,168.05 (-0.96%). India VIX, the fear gauge, read 15.77. None of the seven sectors we track closed green, with Auto the weakest at -1.96%. Analysts read it as profit booking after November added 14.18% to the Sensex and 13.43% to the Nifty.\n\nTwo Tata stocks rose on a listing push: Tata Investment Corporation +9.30% and Tata Chemicals +3.95%. The rupee closed at 92.51 per dollar, and FIIs bought over 1.44 lakh crore rupees of Indian shares in November, a record.\n\nNext: the RBI decides on 4 December (Nomura sees a 50 bp hike, 60% odds; 25 bp is the consensus). Cover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
 }

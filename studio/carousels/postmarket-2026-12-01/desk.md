@@ -15,3 +15,19 @@ Same artist (slides 2/4/7 flat cards): taste call, not a blocker at loop 2. The 
 Open: audit "Sameness review" still fails (wants sameness.md; only freshness.md exists). Run the freshness agent review so the engine maps it; it is mechanical, not journalism.
 Cold read: PASS
 Verdict: PASS (desk), conditional on the sameness gate clearing.
+
+## Final (loop 3, latest render; loops capped at 2, so one mechanical fix plus editor flags)
+Fix (caption in carousel.json, and notes.md Assets): drop the "Photo: Reserve Bank of India, Mumbai, via Wikimedia Commons" credit. No RBI photo is on any slide now. Stale credit.
+Flags for the editor:
+- Slide 7 cold read is thin: never says the RBI may RAISE the repo rate, gives no current rate, and "the consensus: odds of 40%" beside Nomura 60% reads contradictory.
+- Slide 5 shows only Tata Investment +9.30%; Tata Chemicals +3.95% is in notes row 11 but not on the slide (RULEBOOK s11).
+- The rate decision names no rate-sensitive listed company; Bank Nifty -0.96% (slide 2) is the fallback, acceptable only if practical.fallback.why holds.
+- Cover: "brakes hard" over riders thrown off falling bars dramatises a 0.98% dip; the sub carries the real figure. coverTest text (lilac rider, rising bars, redrawn in code) no longer matches the kept print.
+- Same artist: slides 2, 4, 7, 8 are flat cards with cuts of the print; slides 3 and 6 keep its finish.
+- Ceiling: the cover is the editor print kept; it does not beat it.
+- Sameness gate still fails (stale review): run the freshness agent.
+Calendar hooks: none stale (RBI 4 Dec is ahead). Cold read: slide 7 loses it; others PASS.
+Verdict: 1 fix (caption credit) plus the sameness gate; slide 7 wording recommended.
+
+## Final (loop 3, applied)
+Verdict: PASS — fixes applied: caption RBI photo credit removed; slide 7 reworded (25 bp rise odds 40%, Nomura 50 bp 60%); slide 5 adds Tata Chemicals; coverTest now the kept print. Audit PASS.
