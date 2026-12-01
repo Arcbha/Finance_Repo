@@ -23,6 +23,17 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 `{"kind": "poster", "subject": "Jensen Huang", "headline": "Real Doomsday", "data": "NVDA up/down swings", "mode": "learn|replicate",
   "for": "post|carousel-cover", "refs": ["01.jpg", "<card id>"], "notes": "…"}`. Images in the folder are references (01.jpg …).
 
+## Raise the ceiling, keep the floor (editor 2026-12-01)
+Editor: "I have a fear that with our rules we cagehold the Opus capabilities to be creative. I want to increase its ceiling limit
+and push it right direction and prevent downside result … minimum visual criteria which is the artwork language, but often it
+should go beyond that as well — like in this dino poster where it created a better character than the artwork I had given."
+- **Start from the brief, not the rulebook:** the story, the editor's art, and `studio/LOVED.md` (the posts the editor loved and
+  WHY — read it first, in full; it is short). Then make. The audit tells you the rules afterwards: ✗ = the floor (facts, legibility,
+  size, brand, colour gate, the art's language, visible motion) — always fixed; ◦ = a taste signal (`studio/gates.json`) — weigh it,
+  fix it or write one line in notes.md why the poster is better without it. Never shrink an idea to pre-empt a taste signal.
+- **The bar is the reference, then beyond it.** Floor: at least as good as the editor's art in its own medium, material and finish.
+  Ceiling: better in one NAMED way — a better character, sharper acting of the number, a bigger idea, a braver composition.
+
 ## Read only
 `studio/POSTERS.md` (in full) · `studio/posters/registry.json` via `python3 engine/poster.py check <slug>` · `references/index.json`
 (grep cards tagged `poster`, or the ids the brief names) and **at most 3** of their `card.md` + `sheet.jpg` · for a cover also
@@ -38,7 +49,21 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 **Slide 3 brings the cover's character back (editor 2026-11-28, COVER-PLAYBOOK §9):** your cover's character or signature object returns on slide 3 in a new pose/action that acts out that slide's point — made like the cover, never a generic texture; no arrow to the Follow button (retired 2026-11-28). Declare `coverEcho` on slide 3. The character returns; the cover's round props (sun, coin, dial, disc) do not travel to the other slides — carry the idea in a new shape (VISUAL-MATRIX §3, §4b fresh angles; gate "Round shapes", editor 2026-11-30). Every slide art you make declares its `motif` (engine/motif.py).
 
 **Two signatures per carousel (editor 2026-11-27):** you make the cover AND slide 3's art (`<slug>-s3`, `slot: signature-follow`): an original artwork that complements the cover and sits behind slide 3's own story text, leaving open space / a scrim / a plate so the text reads at full contrast, plus "Follow The Rupee Magazine" as a SUBTLE FOOTER (tag size, bottom quarter, the colorist's footer accent — a nudge, never a bold box/pill; editor 2026-11-27) in the post's contrasting accent (color.json accent, never the body colour; gate "Follow accent") with the post's follow line and a drawn arrow pointing up toward the top-left (where Instagram shows Follow beside our page name). Colours from color.json only. Spec: engine/CAROUSEL.md § Slide 3.
-3. **Three concepts** into poster.json `concepts[]` (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
+3. **Three concepts, sketched and judged (editor 2026-12-01 — the ceiling step).** Make three rough concept pages in
+   `studio/posters/<slug>/concepts/` (`a.html`, `b.html`, `c.html`; assets as `../assets/…`; rough = the idea, the hero, the
+   headline and the medium readable — no polish, ≤ 10 min each) and `concepts/concepts.json`
+   `{"concepts": [{"id", "kind", "title", "idea", "beats", "html"}], "chosen", "why"}`, one of each kind (the three
+   ideas are written in Phase A; the sketches are drawn at the start of Phase B with the colorist's `color.json` tokens only —
+   the colour gate holds for sketches too):
+   **faithful** (inside the art's language, the safe floor) · **push** (the same language, beats the reference in one named way —
+   `beats` says how: the Dino poster's better character) · **wild** (a fresh idea of our own that still meets the floor).
+   `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg` (the editor's art first). Judge the sheet with two
+   questions per concept: FLOOR — as good as the art in its medium, material and finish? CEILING — better in one named way?
+   Before judging, read the last 10 lines of `studio/cover-picks.jsonl` (which kind the editor picked over yours): if the editor keeps
+   picking the bolder concept, judge bolder. **The push wins unless it fails the floor**; the wild wins only if it clears both more strongly. Write `chosen` + `why`, then
+   build only the chosen one. The editor sees all three in RM Inbox → Studio → Cover options and may switch; build every concept
+   to the same floor, so any of them can be finished. For the chosen one also record in poster.json `concepts[]`
+   (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
    why it fits the story. Choose one; `moves[]` lists every move the poster uses, `newMove` the one no earlier poster used
    (learn mode: required; replicate: the new recipe if any).
 3b. **Colour = the colorist's (IRON GATE, E-043).** You never pick a colour. **Phase A ends here**: hand back the chosen concept
