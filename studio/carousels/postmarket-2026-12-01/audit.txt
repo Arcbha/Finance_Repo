@@ -1,5 +1,5 @@
-FAIL — 1 gate(s)
-carousel postmarket-2026-12-01 · 8 slides · colour lilac-fog-mulberry · 2026-12-01 10:56 UTC
+PASS
+carousel postmarket-2026-12-01 · 8 slides · colour lilac-fog-mulberry · 2026-12-01 11:01 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the postmarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -28,8 +28,8 @@ carousel postmarket-2026-12-01 · 8 slides · colour lilac-fog-mulberry · 2026-
 ✓ Two real sources · 0 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
 ✓ Jargon explained · every trade word explained where it first appears · want a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Art on every slide · every slide names its drawn world · want every slide after the cover declares `art` (the drawn object/world behind the copy: a ring tray, coin stacks under a lamp…) and shows it — never a plain-colour ground with text and bars only (editor 2026-11-29)
-✓ Shareable · every video slide has audio · 11 MB in all · want every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
-✓ Grid thumbnail · slide 1 is a still: the grid shows the finished cover · cover text 68 px from an edge (34 px clear of the grid crop; aim ≥ 72) · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
+✓ Shareable · every video slide has audio · 13 MB in all · want every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
+✓ Grid thumbnail · slide 1 opens on its finished cover · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · postmarket-2026-12-01-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
 ✓ Cover test · 5/5 · editorial infographic illustration: hatched 3D bars, outlined motocross rider, grit and dust puffs · focal: a motocross rider (plate 50) braking so hard at the top bar that his back wheel lifts · tension: brakes · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
 ✓ Cover drives the story · mix · shows: November's weekly Nifty closes as a climbing bar terrain; a motocross rider brakes hard at the 30 Nov peak, front tyre over the lower 1 Dec step; the RBI's 4 Dec bar is a dashed unknown · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
@@ -58,7 +58,7 @@ carousel postmarket-2026-12-01 · 8 slides · colour lilac-fog-mulberry · 2026-
 ✓ Medium mix · editor-art 1 · type 2 · code-illustration 1 · chart 2 · document 1 · photo 1 · want every slide's `medium` from ['3d', 'archive', 'chart', 'code-illustration', 'collage', 'document', 'editor-art', 'engraving', 'isometric', 'map', 'photo', 'riso', 'shader', 'texture', 'type', 'video']; ≥ 3 media, none on > 4 slides, ≤ 3 hand-drawn SVG, ≥ 2 picture media (studio/MEDIA.md, E-077)
 ✓ Fresh build · max overlap 0.08 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
 ✓ Composition echo · closest evening-2026-11-28 0.707 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✗ Sameness review · no sameness.md (freshness agent: review <slug>); resting elements used: horizontal bar chart of peers (evening-2026-11-28, evening-2026-11-29) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Sameness review · PASS · 9 elements, none resting (6 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

@@ -69,7 +69,8 @@
   "E008": {
    "name": "skyline of bars along the foot",
    "aliases": [
-    "skyline of rising bars along the foot"
+    "skyline of rising bars along the foot",
+    "bar skyline along the foot"
    ],
    "concepts": [
     "bars",
@@ -387,7 +388,8 @@
    "aliases": [
     "vertical timeline with dots",
     "three-date timeline with dots on a line (slide 7)",
-    "line chart with endpoint dot"
+    "line chart with endpoint dot",
+    "line chart with end dot"
    ],
    "concepts": [
     "disc",
@@ -659,7 +661,8 @@
   "E063": {
    "name": "motorbike rider character leaping a gap",
    "aliases": [
-    "motorbike rider character"
+    "motorbike rider character",
+    "rider on a motorbike figure"
    ],
    "concepts": [
     "figure",
@@ -736,7 +739,9 @@
   },
   "E071": {
    "name": "dashed ghost box with question mark",
-   "aliases": [],
+   "aliases": [
+    "dashed outline box with question mark"
+   ],
    "concepts": [
     "box",
     "dashed",
@@ -781,6 +786,33 @@
     "line",
     "road",
     "step"
+   ]
+  },
+  "E076": {
+   "name": "sector heat grid of tiles",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "heat",
+    "sector"
+   ]
+  },
+  "E077": {
+   "name": "photo of a building in a frame",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "frame",
+    "photo"
+   ]
+  },
+  "E078": {
+   "name": "two bars side by side comparison",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "comparison",
+    "side"
    ]
   }
  },
@@ -958,26 +990,26 @@
   },
   "postmarket-2026-12-01": {
    "elements": [
-    "E070",
+    "E008",
     "E063",
-    "E071",
     "E037",
-    "E072",
+    "E076",
     "E066",
-    "E073",
-    "E074",
-    "E075"
+    "E077",
+    "E078",
+    "E071",
+    "E065"
    ],
    "phrases": [
-    "stepped bar staircase along the foot",
-    "motorbike rider character",
-    "dashed ghost box with question mark",
-    "line chart with endpoint dot",
-    "tile heat-grid of sector cells",
+    "bar skyline along the foot",
+    "rider on a motorbike figure",
+    "line chart with end dot",
+    "sector heat grid of tiles",
     "paper note card with stamp",
-    "duotone building photo under a big numeral",
-    "two vertical comparison bars",
-    "dashed road line with a step"
+    "photo of a building in a frame",
+    "two bars side by side comparison",
+    "dashed outline box with question mark",
+    "giant numeral over body"
    ]
   }
  }

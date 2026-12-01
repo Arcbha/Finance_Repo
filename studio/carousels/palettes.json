@@ -800,5 +800,49 @@
    "ground": "#123A40",
    "accent": "#F4ECDF"
   }
+ ],
+ "postmarket-2026-12-01": [
+  {
+   "slide": 2,
+   "look": "split-edge-close",
+   "ground": "#EFE9F3",
+   "accent": "#B1249F"
+  },
+  {
+   "slide": 3,
+   "look": "rider-boot-down-rate-week",
+   "ground": "#15123A",
+   "accent": "#1E8F86"
+  },
+  {
+   "slide": 4,
+   "look": "sector-heat-tiles",
+   "ground": "#1F1A52",
+   "accent": "#1E8F86"
+  },
+  {
+   "slide": 5,
+   "look": "closing-note-on-ink-desk",
+   "ground": "#F7F3FA",
+   "accent": "#B1249F"
+  },
+  {
+   "slide": 6,
+   "look": "rbi-duotone-rupee-flows",
+   "ground": "#15123A",
+   "accent": "#1E8F86"
+  },
+  {
+   "slide": 7,
+   "look": "quarter-or-half-bars",
+   "ground": "#EFE9F3",
+   "accent": "#B1249F"
+  },
+  {
+   "slide": 8,
+   "look": "empty-road-dashed-step",
+   "ground": "#1F1A52",
+   "accent": "#1E8F86"
+  }
  ]
 }

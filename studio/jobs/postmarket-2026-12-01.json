@@ -56,14 +56,17 @@
   {
    "stage": "loop",
    "at": "2026-12-01T10:56:34Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-01T11:01:30Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
- "status": "open",
- "stage": "loop",
- "next": "cover loop, final render, done",
- "updated": "2026-12-01T10:56:34Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-01T11:01:30Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",

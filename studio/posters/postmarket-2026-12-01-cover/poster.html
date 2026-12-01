@@ -277,6 +277,19 @@ window.posterReady = async () => {
   place();
   draw(0);
 };
-window.coverLoop = async (t) => { draw(t % 1); };
+window.coverLoop = async (t) => {      // camera rides with the rider: zoom + pan peak mid-loop; t = 0 is the still
+  t = t % 1; const k = Math.pow(Math.sin(Math.PI * t), 2), s = state(t);
+  const z = 1 + 0.45 * k, px = s.x - 120, py = s.y - 140, tx = (540 - px) * 0.7 * k, ty = (760 - py) * 0.5 * k;
+  g.setTransform(2, 0, 0, 2, 0, 0); ground();
+  g.setTransform(2 * z, 0, 0, 2 * z, 2 * (px - px * z + tx), 2 * (py - py * z + ty));
+  for (let i = 0; i < 7; i++) bar(i, CL[i]);
+  ghost();
+  skid(X0 + 5 * PITCH + 10, s.x, yOf(CL[5]) - 9, s.skid);
+  const r = rider(s.x, s.y, s.theta, s.lean, s.spin);
+  dust(r.contact, s.dust, 11);
+  g.setTransform(1, 0, 0, 1, 0, 0); grain();
+  const op = String(Math.max(0, 1 - k * 5));
+  document.querySelectorAll('.obj').forEach(e => { e.style.opacity = op; });
+};
 </script>
 </body></html>
