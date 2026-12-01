@@ -8,3 +8,10 @@ Also: sameness review is missing (freshness agent). Fed 9 Dec has one source.
 Ceiling: the cover does not beat the bookmark's original; it wins on real weekly closes to scale.
 Screenshot slide: 2. It stands alone.
 Cold read: slides 3 and 5 lose it (fixes 1 and 2).
+
+## Final (loop 2)
+Fixes 1 and 2 hold: slide 3 follow line reads (OCR ok), cause attributed to analysts; slide 5 explains Tata Sons and the listing; Fed 9 Dec gone; Yahoo-only closes accepted under editor override.
+Same artist (slides 2/4/7 flat cards): taste call, not a blocker at loop 2. The cover's hatch-and-outline world is carried by slides 3 and 6 only; flagged for the editor.
+Open: audit "Sameness review" still fails (wants sameness.md; only freshness.md exists). Run the freshness agent review so the engine maps it; it is mechanical, not journalism.
+Cold read: PASS
+Verdict: PASS (desk), conditional on the sameness gate clearing.

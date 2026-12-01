@@ -52,18 +52,22 @@
   {
    "stage": "render2",
    "at": "2026-12-01T10:56:10Z"
+  },
+  {
+   "stage": "loop",
+   "at": "2026-12-01T10:56:34Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render2",
- "next": "freshness + desk-editor review, cover loop",
- "updated": "2026-12-01T10:56:10Z",
+ "stage": "loop",
+ "next": "cover loop, final render, done",
+ "updated": "2026-12-01T10:56:34Z",
  "branch": "main",
  "where": "github",
- "agent": "builder",
- "progress": "slide 8/8",
+ "agent": "poster-artist",
+ "progress": "",
  "cost": {
   "session_pct": 6.0,
   "weekly_pct": 1.0,

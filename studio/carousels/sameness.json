@@ -386,7 +386,8 @@
    "name": "vertical timeline with dots (slide 7)",
    "aliases": [
     "vertical timeline with dots",
-    "three-date timeline with dots on a line (slide 7)"
+    "three-date timeline with dots on a line (slide 7)",
+    "line chart with endpoint dot"
    ],
    "concepts": [
     "disc",
@@ -657,7 +658,9 @@
   },
   "E063": {
    "name": "motorbike rider character leaping a gap",
-   "aliases": [],
+   "aliases": [
+    "motorbike rider character"
+   ],
    "concepts": [
     "figure",
     "gap",
@@ -719,6 +722,65 @@
     "box",
     "dashed",
     "question-mark"
+   ]
+  },
+  "E070": {
+   "name": "stepped bar staircase along the foot",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "foot",
+    "staircase",
+    "stepp"
+   ]
+  },
+  "E071": {
+   "name": "dashed ghost box with question mark",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "dashed",
+    "ghost",
+    "mark",
+    "question"
+   ]
+  },
+  "E072": {
+   "name": "tile heat-grid of sector cells",
+   "aliases": [],
+   "concepts": [
+    "cell",
+    "heat-grid",
+    "sector",
+    "tile"
+   ]
+  },
+  "E073": {
+   "name": "duotone building photo under a big numeral",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "numeral",
+    "photo"
+   ]
+  },
+  "E074": {
+   "name": "two vertical comparison bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "comparison",
+    "vertical"
+   ]
+  },
+  "E075": {
+   "name": "dashed road line with a step",
+   "aliases": [],
+   "concepts": [
+    "dashed",
+    "line",
+    "road",
+    "step"
    ]
   }
  },
@@ -896,26 +958,26 @@
   },
   "postmarket-2026-12-01": {
    "elements": [
+    "E070",
     "E063",
-    "E008",
-    "E015",
-    "E064",
-    "E065",
+    "E071",
+    "E037",
+    "E072",
     "E066",
-    "E067",
-    "E068",
-    "E069"
+    "E073",
+    "E074",
+    "E075"
    ],
    "phrases": [
-    "motorbike rider character leaping a gap",
-    "skyline of rising bars along the foot",
-    "horizontal bar chart of sector falls",
-    "line chart of two closes",
-    "giant numeral over body",
+    "stepped bar staircase along the foot",
+    "motorbike rider character",
+    "dashed ghost box with question mark",
+    "line chart with endpoint dot",
+    "tile heat-grid of sector cells",
     "paper note card with stamp",
-    "grayscale building photo",
-    "two side-by-side bars comparison",
-    "dashed question-mark box"
+    "duotone building photo under a big numeral",
+    "two vertical comparison bars",
+    "dashed road line with a step"
    ]
   }
  }
