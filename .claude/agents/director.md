@@ -2,7 +2,7 @@
 name: director
 description: Turns the storyteller's script into a studio reel's visuals. Phase B (visual) — assets.json + fetch, shotlist.json and reel-local shots on free estimated timings; Phase B (voice) — re-anchor on the real take with voiceCut. Uses PLAYBOOK + 2–3 technique cards. Use from /reel.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
-model: opus
+model: sonnet
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 

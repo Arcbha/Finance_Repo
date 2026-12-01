@@ -2,7 +2,7 @@
 name: storyteller
 description: Writes the story of a studio reel — the facts (two-source prices and figures), the lens, the stakes and the script (AV table + narration) for a 30–60 s Instagram Reel / TikTok — by the house skill .claude/skills/reel-script/SKILL.md and its six storytelling laws. Phase A of /reel; script rewrites; script fixes from the critic. Hands a locked-in script to the director, who does the visuals.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
-model: opus
+model: sonnet
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 

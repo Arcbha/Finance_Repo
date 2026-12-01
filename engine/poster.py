@@ -211,6 +211,18 @@ async def shoot_loop(d, spec, frames_dir, seconds, fps):
     return n
 
 
+LOOP_PEAK, LOOP_MEAN = 0.10, 0.05      # editor 2026-12-01: "the initial slides needs to have motion, probably a good visible motion"
+
+
+def loop_motion(frames):
+    """how much of the frame moves: (peak, mean) share of pixels that differ from frame 0 by > 24 levels (216×270 grey).
+    Measured 2026-12-01 on the 9 loops so far: 7 moved ≤ 4 % (invisible on a phone), the visible ones 10.7 % / 5.7 %."""
+    import numpy as np
+    F = np.asarray(frames, float)
+    a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
+    return float(a.max()), float(a.mean())
+
+
 def cmd_loop(slug, seconds=4.0, fps=25):
     """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png."""
     import subprocess, tempfile
@@ -225,14 +237,19 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         a = np.asarray(Image.open(td / "f0000.png").convert("RGB").resize((216, 270)), float)
         b = np.asarray(Image.open(d / "poster.png").convert("RGB").resize((216, 270)), float)
         diff = float(np.abs(a - b).mean())
+        peak, mean = loop_motion([np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))])
         out = d / "loop.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
                         f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
                         "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
-    ok = diff <= 8          # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
-    print(f"{'✓' if ok else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
-          + ("" if ok else " — coverLoop(0) must draw the finished poster"))
-    return ok
+    ok0 = diff <= 8         # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
+    moves = peak >= LOOP_PEAK and mean >= LOOP_MEAN
+    (d / "loop.json").write_text(json.dumps({"peak": round(peak, 3), "mean": round(mean, 3), "frames": n, "seconds": seconds}) + "\n")
+    print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
+          + ("" if ok0 else " — coverLoop(0) must draw the finished poster"))
+    print(f"{'✓' if moves else '✗'} visible motion · peak {peak:.0%} of the frame moves · mean {mean:.0%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.0%} mean"
+          + ("" if moves else " — a bigger move: the hero object travels, turns, opens or the scene shifts; a small hop or shimmer is invisible on a phone"))
+    return ok0 and moves
 
 
 # ---------------------------------------------------------------- audit

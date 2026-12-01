@@ -2,7 +2,7 @@
 name: hook-director
 description: Section 1 (HOOK, 0 → the turn, ~3 s) of a studio reel — chooses the hook's design language, writes 3 concepts, builds the strongest as a reel-local shot that stops a muted thumb (company by 0.5 s, the stake word's one impact, the figure whole), declares opener {design_language, company, texts, moves} and passes hook_check + hook_novelty. Learns from studio/HOOKS.md §0/§6 and the hook registry. Use from /reel stage C (first of the three section directors).
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
-model: opus
+model: sonnet
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed. References are for learning taste, never for copying (AGENTS.md).
 

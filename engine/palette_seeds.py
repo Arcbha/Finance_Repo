@@ -757,7 +757,12 @@ def check_rows(d):
             if hit >= 3: copied.append(f"{s['id']} ({hit} tokens)")
         meta = json.loads(sf.read_text())
         used = (spec.get("seeds") or {}).get("used") if isinstance(spec.get("seeds"), dict) else None
-        if meta.get("library") and seeds:
+        from_art = isinstance(spec.get("seeds"), dict) and spec["seeds"].get("from") == "editor-art"
+        if from_art:
+            # editor 2026-12-01 (E-082): a post built on the editor's artwork is one artist's series — its palette is measured
+            # from that picture (seeds.from = "editor-art", seeds.art = the file), so no trending library palette is required
+            rows.append((True, f"✓ Palette from the editor's artwork · {spec['seeds'].get('art', '')} — library seed not required"))
+        elif meta.get("library") and seeds:
             lb = lib_load() if LIB.exists() else {"palettes": []}
             ids = {s["id"] for s in seeds} | {p["id"] for p in lb["palettes"]} | set(lb.get("merged", {}))
             ok_used = [u for u in (used or []) if u in ids]

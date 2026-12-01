@@ -2,7 +2,7 @@
 name: explainer-director
 description: Section 2 (EXPLAINER, the turn at 2.5–4.5 s → ~10–12 s) of a studio reel — designs THE TURN out of the hook and the explainer's first frames in a second design language that is different (≥ 2 axes) yet related (≥ 1 visible thread) to the hook (T47), carrying the facts (price vs reference, result, news; charts welcome); declares shotlist.explainer and passes turn_check. Learns from studio/EXPLAINER.md. Use from /reel stage C (second of the three section directors).
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
-model: opus
+model: sonnet
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). Learn the grammar, then make something the library never showed. References are for learning taste, never for copying (AGENTS.md).
 

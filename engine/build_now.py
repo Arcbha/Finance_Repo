@@ -220,7 +220,7 @@ def _record_cost(r, since=None):
         except ValueError:
             pass
     ip = ROOT / "studio/previews/index.json"
-    if r.get("status") == "done" and ip.exists():
+    if ip.exists():       # every run with a preview shows its cost, done or not (editor 2026-12-01: "under each post … token consumption in %")
         try:
             idx = json.loads(ip.read_text())
         except ValueError:
@@ -233,6 +233,11 @@ def _record_cost(r, since=None):
             fam = [e for e in rows if family(e.get("slug", "")) == family(slug) and (not since or ts(e) >= since - 60)]
             hit = max(fam, key=ts) if fam else None
         if hit is not None:
+            prev = hit.get("cost") or {}
+            if prev.get("finished") and prev.get("finished") != s.get("finished") and not s.get("runs"):
+                # a later run on the same post (a fix, a retry): the post's line shows the newest run and the total
+                s = {**s, "total_pct": round(float(prev.get("total_pct") or prev.get("session_pct") or 0) + float(s.get("session_pct") or 0), 1),
+                     "runs": int(prev.get("runs") or 1) + 1}
             hit["cost"] = s
             ip.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
 

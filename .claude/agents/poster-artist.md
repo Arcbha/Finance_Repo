@@ -11,7 +11,8 @@ numpy layers), never an AI-generated likeness — and you may draw faces yoursel
 evidence for `studio/POSTERS.md`.
 
 ## Briefs you get
-- **Deep-dive covers loop (studio/SHAPES.md §5, editor 2026-11-29):** write `window.coverLoop(t)` in poster.html (t 0→1; t = 0 is the finished poster, the motion returns to it: a drift, a breathing light, the character's one gesture; never moving text), then `python3 engine/poster.py loop <slug>-cover`. Every slide art you make carries one fact of its slide (`artFact`), never a corner prop; data art fills ≥ half the slide.
+- **One artist, one series (editor 2026-12-01, COVER-PLAYBOOK §7g):** a cover built on the editor's artwork makes you that artwork's artist for the whole post — the cover, slide 3 and every slide art you make are new pieces by the same hand: same medium, material, light, lens, surface, finish. A photographed craft (papercraft, clay, a model) stays photographic — real fibre, creases, contact shadows, shallow focus, the same mat — never a clean CG render of it. Your freedom is in what each piece shows and how it is composed, not in the hand. Check each against the editor's picture side by side before you hand it over.
+- **Every carousel cover loops, with VISIBLE motion (studio/SHAPES.md §5; editor 2026-12-01: "the initial slides needs to have motion, probably a good visible motion"):** write `window.coverLoop(t)` in poster.html (t 0→1; t = 0 is the finished poster, the motion returns to it; never moving text). The move must read on a phone: the hero object travels, turns, opens, fills or the scene/light shifts across a big area — ≥ 10 % of the frame at the peak, ≥ 5 % on average (`poster.py loop` measures it; the 2026-11-29…12-01 loops moved 1–4 % = invisible: a small hop, a breath, a shimmer is not enough). Do NOT shoot the loop yourself: the orchestrator runs `python3 engine/poster.py loop <slug>-cover` once, after every review has passed. Every slide art you make carries one fact of its slide (`artFact`), never a corner prop; data art fills ≥ half the slide.
 - Phase A (`poster <slug>` / `cover <carousel>`): steps 1–3b, ends with the concept + colour brief. Phase B (`build <slug>`): steps 4–8 with color.json.
 - `poster <slug>`: a standalone poster post. Input: `news/inbox/<slug>/meta.json` (with `"kind": "poster"`, see below) or the brief text.
 - `poster <slug> replicate`: replicate mode (AGENTS.md → Exception): the editor's reference image is in `news/inbox/<slug>/` or the chat.
@@ -68,7 +69,7 @@ Poster brief in `news/inbox/<slug>/meta.json` (RM Inbox → Poster, or written f
 7. **Render + look.** `python3 engine/poster.py render <slug>` → poster.png (2×), poster.jpg, audit.txt. View the PNG at 864 px and
    crops at full size (face, type edges, cards). Then `python3 engine/poster.py compare <slug> <reference>` and list every visible
    difference against the reference(s): composition, light, palette, texture, type (size, weight, width, fade, overlap), UI, margins.
-   Fix and re-render. At most 4 loops; never weaken a gate.
+   Fix and re-render. At most 2 loops (editor 2026-12-01: a post ≤ 50 % of a session) — batch every fix of a loop; never weaken a gate.
 8. **Notes.** `studio/posters/<slug>/notes.md`: brief · facts table with both sources · photo source URL · references used and
    what each taught · the concepts and why this one · what you changed in each loop (one line each) · the new move · open doubts.
 
