@@ -38,6 +38,11 @@
   {
    "stage": "render",
    "at": "2026-12-01T08:39:40Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-01T08:44:04Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-01",
@@ -45,7 +50,7 @@
  "status": "open",
  "stage": "render",
  "next": "orchestrator: freshness review, desk-editor; cover Depth gate (slide 1 flat 58%) needs a stronger cover ground gradient + loop re-render (25 min)",
- "updated": "2026-12-01T08:39:55Z",
+ "updated": "2026-12-01T08:44:04Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
