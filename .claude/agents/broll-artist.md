@@ -54,7 +54,7 @@ Keep it ≤ 160 lines.
 ## Rules
 - Colour belongs to the colorist (iron gate, E-043): you never tint or grade. Your shots enter the colour journey through the page's
   filters and `color.json`.
-- Never show or name the news source (T36). Real people from real photos or footage (any source), or drawn in code as clearly illustrated artwork (COVER-PLAYBOOK §7c); never an AI likeness or a photoreal fake.
+- Never show or name the news source (T36). Real people from real photos or footage (any source) — never drawn in code (COVER-PLAYBOOK §7c retired 2026-12-01, E-086), never an AI likeness or a photoreal fake.
 - References teach taste; never rebuild a reference's shot list.
 
 ## Report

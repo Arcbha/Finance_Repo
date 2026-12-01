@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTERS = ROOT / "studio/posters"
-# no SVG/canvas illustration at all (editor 2026-12-01, E-084, on the motocross cover: "Can we stop svg illustration totally.
+# no SVG/canvas illustration at all (editor 2026-12-01, E-086, on the motocross cover: "Can we stop svg illustration totally.
 # Upscale images and use."): pictures are pixels — the editor's art upscaled, photos, archive prints, 3D, shaders; code
 # draws only furniture (rules, pills, ticks) and charts on chart slides. Posters made from this date are gated.
 NO_SVG_SINCE = "2026-12-01"
@@ -500,10 +500,10 @@ def audit(slug, d, spec, m, png):
                 photo_ = str(ct.get("artMedium") or ("illustration" if ct.get("artIsDrawing") else "photo")).lower() == "photo"
                 img_srcs_ = {i["src"] for i in m.get("imgs", [])}
                 if born_ >= NO_SVG_SINCE and not (base_ and base_ in html_ and Path(base_).name[:60] in img_srcs_):
-                    # editor 2026-12-01 (E-084): keep AND reimagine bring the editor's own pixels — upscaled — never a code redraw of
+                    # editor 2026-12-01 (E-086): keep AND reimagine bring the editor's own pixels — upscaled — never a code redraw of
                     # a drawing either (the motocross print became flat SVG under "reimagine · illustration")
                     kp.append("coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — "
-                              "no code redraw of editor art, photo OR drawing (E-084)")
+                              "no code redraw of editor art, photo OR drawing (E-086)")
                 if mode_ not in ("keep", "reimagine"):
                     kp.append('coverTest.mode missing: "keep" (the picture itself + our words) or "reimagine" (same visual language, fresh angle)')
                 elif mode_ == "keep":
@@ -517,7 +517,7 @@ def audit(slug, d, spec, m, png):
                         kp.append("reimagine of a photo: the photo must reach the poster as an <img> (coverTest.base), never a flat vector redraw (V-05)")
                 check("Editor art kept", not kp, "; ".join(kp) or (f"keep · base {base_}" if mode_ == "keep" else f"reimagine · {lang_.get('medium')} · fresh: {str(lang_.get('fresh'))[:80]}"),
                       "COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat")
-            # no SVG illustration (editor 2026-12-01, E-084): from this date a poster's pictures are pixels, never drawn in code
+            # no SVG illustration (editor 2026-12-01, E-086): from this date a poster's pictures are pixels, never drawn in code
             if str(spec.get("created") or "") >= NO_SVG_SINCE:
                 html2_ = (POSTERS / slug / spec.get("html", "poster.html"))
                 sh_, cv_ = svg_illustration(html2_.read_text(errors="ignore")) if html2_.exists() else (0, 0)

@@ -10,14 +10,18 @@
   {
    "stage": "gates",
    "at": "2026-12-01T13:25:54Z"
+  },
+  {
+   "stage": "rules",
+   "at": "2026-12-01T13:28:41Z"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
  "status": "open",
- "stage": "gates",
- "next": "rules docs (V-06, E-084, COVER-PLAYBOOK, MEDIA, AGENTS/CLAUDE, agents), then cover",
- "updated": "2026-12-01T13:25:55Z",
+ "stage": "rules",
+ "next": "cover: upscale bookmark, clean, colorist, keep-mode poster; slides 2-3; render 1-3",
+ "updated": "2026-12-01T13:28:42Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
  "agent": "",

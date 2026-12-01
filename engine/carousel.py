@@ -198,7 +198,7 @@ MEDIA = {"code-illustration", "isometric", "photo", "archive", "editor-art", "ty
 SVG_MEDIA = {"code-illustration", "isometric"}                 # hand-written SVG drawing (editor 2026-11-30: "more ways than more SVG")
 RASTER_MEDIA = {"photo", "archive", "editor-art", "3d", "shader", "engraving", "riso", "collage", "texture", "video"}
 SVG_MAX, RASTER_MIN = 3, 2
-# editor 2026-12-01 (E-084): "Can we stop svg illustration totally. Upscale images and use." — posts made from this time
+# editor 2026-12-01 (E-086): "Can we stop svg illustration totally. Upscale images and use." — posts made from this time
 # have NO hand-drawn SVG/canvas slide (code-illustration, isometric); charts stay charts; pictures are pixels.
 NO_SVG_SINCE = "2026-12-01T00:00:00Z"
 SERIES_SINCE = "2026-12-01T00:00:00Z"   # "Same artist" for every post of the day (the 09:57Z post slipped under a 10:00Z cutoff)
@@ -207,7 +207,7 @@ SVG_FURNITURE = 24
 
 def svg_sections(slug, slides):
     """per slide, hand-drawn figure primitives in its source HTML: inline SVG shapes inside the slide's <section id="sN">
-    and 2D <canvas> elements (3D/shader canvases excepted) — the declared `medium` is not trusted alone (E-084)"""
+    and 2D <canvas> elements (3D/shader canvases excepted) — the declared `medium` is not trusted alone (E-086)"""
     out = {}
     d = ROOT / "studio/carousels" / slug / "build"
     pages = [f.read_text(errors="ignore") for f in sorted(d.glob("*.html"))] if d.exists() else []
@@ -2419,10 +2419,11 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Medium mix", not mp, ("; ".join(mp) or ("one artist's series in the cover art's medium — " if series_ else "") + " · ".join(f"{k} {v}" for k, v in mc.items())),
               f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
         if nosvg_:
-            # the code behind every slide, not only its label (E-084): figures drawn in SVG or 2D canvas fail; charts may draw
+            # the code behind every slide, not only its label (E-086): figures drawn in SVG or 2D canvas fail; charts may draw
             sv_ = svg_sections(slug, slides)
-            drawn2_ = [f"{i}: {a} SVG shapes, {c} 2D-canvas drawing calls" for i, (a, c) in sv_.items()
-                       if slides[i - 1].get("medium") != "chart" and (a > SVG_FURNITURE or c > CANVAS_DRAWN)]
+            drawn2_ = [f"{i}: medium {s_.get('medium')}" for i, s_ in enumerate(slides, 1) if s_.get("medium") in SVG_MEDIA]
+            drawn2_ += [f"{i}: {a} SVG shapes, {c} 2D-canvas drawing calls" for i, (a, c) in sv_.items()
+                        if slides[i - 1].get("medium") != "chart" and (a > SVG_FURNITURE or c > CANVAS_DRAWN)]
             check("No SVG illustration", not drawn2_, "; ".join(drawn2_) or f"{len(sv_)} slide source(s) scanned · no drawn figures",
                   f"pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only "
                   f"furniture (≤ {SVG_FURNITURE} shapes, ≤ {CANVAS_DRAWN} canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)")
