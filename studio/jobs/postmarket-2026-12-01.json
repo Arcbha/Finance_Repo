@@ -19,14 +19,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-01T10:28:32Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-01T10:28:38Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
  "stage": "picks",
- "next": "confirm closes on a 2nd source, then desk picks, colorist, carousel",
- "updated": "2026-12-01T10:28:32Z",
+ "next": "second-source closes, desk picks, colorist, carousel",
+ "updated": "2026-12-01T10:28:38Z",
  "branch": "main",
  "where": "github",
  "agent": "storyteller",
