@@ -1,58 +1,84 @@
 {
- "id": "india-us-tariff-25-or-17",
- "started": "2026-11-30T09:15:13Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-11-30T09:15:13Z",
-   "note": "/deepdive redo of midday-2026-11-30 as india-us-tariff-25-or-17 (editor: no date in slug, this post only)"
-  },
-  {
-   "stage": "colour",
-   "at": "2026-11-30T09:18:10Z"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-11-30T09:25:55Z"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-11-30T09:32:03Z"
-  },
-  {
-   "stage": "audit",
-   "at": "2026-11-30T09:40:30Z"
-  },
-  {
-   "stage": "audit",
-   "at": "2026-11-30T09:41:03Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-11-30T09:45:29Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-11-30T09:45:53Z"
-  },
-  {
-   "stage": "start",
-   "at": "2026-12-01T12:35:08Z",
-   "note": "/rate india-us-tariff-25-or-17 loved"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-01T12:35:20Z",
-   "note": "rate only; no build"
+  "id": "india-us-tariff-25-or-17",
+  "started": "2026-11-30T09:15:13Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-11-30T09:15:13Z",
+      "note": "/deepdive redo of midday-2026-11-30 as india-us-tariff-25-or-17 (editor: no date in slug, this post only)"
+    },
+    {
+      "stage": "colour",
+      "at": "2026-11-30T09:18:10Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-11-30T09:25:55Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-11-30T09:32:03Z"
+    },
+    {
+      "stage": "audit",
+      "at": "2026-11-30T09:40:30Z"
+    },
+    {
+      "stage": "audit",
+      "at": "2026-11-30T09:41:03Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-11-30T09:45:29Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-11-30T09:45:53Z"
+    },
+    {
+      "stage": "start",
+      "at": "2026-12-01T12:35:08Z",
+      "note": "/rate india-us-tariff-25-or-17 loved"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-01T12:35:20Z",
+      "note": "rate only; no build"
+    }
+  ],
+  "command": "/rate india-us-tariff-25-or-17 loved",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-01T12:35:20Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "desk-editor",
+  "progress": "final",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 18,
+      "output": 2467,
+      "cache_read": 343411,
+      "cache_write": 78726,
+      "total": 424622
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-01T12:35:25+00:00",
+    "kind": "rate"
   }
- ],
- "command": "/rate india-us-tariff-25-or-17 loved",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-01T12:35:20Z",
- "branch": "main",
- "where": "github",
- "agent": "desk-editor",
- "progress": "final"
 }

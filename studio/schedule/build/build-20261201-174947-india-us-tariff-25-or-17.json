@@ -3,8 +3,39 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-01T12:19:47.699Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T18:03:37+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "s no journal line, PLAYBOOK change or exemplar, since published status is unknown for a carousel rated this way. `rules_check.py` was already failing on post times in the docs at session start. I didn't touch that. india-us-tariff-25-or-17 · loved · LOVED ✓ (existing entry) · learner ✓ (colour only)",
+  "finished": "2026-12-01T18:05:30+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 18,
+      "output": 2467,
+      "cache_read": 343411,
+      "cache_write": 78726,
+      "total": 424622
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-01T12:35:25+00:00",
+    "kind": "rate"
+  }
 }
