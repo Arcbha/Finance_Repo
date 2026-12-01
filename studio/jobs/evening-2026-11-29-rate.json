@@ -1,0 +1,18 @@
+{
+ "id": "evening-2026-11-29-rate",
+ "started": "2026-12-01T12:38:39Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-01T12:38:39Z",
+   "note": "rate"
+  }
+ ],
+ "command": "rate",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-12-01T12:38:39Z",
+ "branch": "main",
+ "where": "github"
+}

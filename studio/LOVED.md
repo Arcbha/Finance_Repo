@@ -4,6 +4,10 @@ Read in full before concepting (poster-artist, director, every cover and slide a
 not rules. `/rate` with verdict **loved** appends one entry (newest first, keep the last 12): post · what it did · the editor's words.
 A pattern here is a direction to grow, never a template — make the next one better or different, never a copy.
 
+- **evening-2026-11-29 — Kalyan Jewellers, "A gold jeweller's shares beat gold itself."** Deep dive on one stock: the cover's
+  diamond-eyed peacock feather (turquoise on champagne) returns in slide 3 as a quill writing the gold-loan slip; slide 2 shows two
+  ₹1 lakh note bundles to scale (gold −20% vs shares +86%). The story is carried by one character and to-scale data, not text.
+  Editor: "loved" (no comment).
 - **evening-2026-11-28 — Dino TV, inflation 6.09%.** Took the editor's creature-suit cartoon and made a *better character than the
   artwork*: it acts the number (hands up, startled, as the thermometer breaks the RBI's 6% ceiling), arched type became the figure.
   Same visual language, a fresh angle. Editor: "keep the aesthetics but make it better or make it different … like you did with Dino TV".
