@@ -1,5 +1,5 @@
 {
- "about": "the editor's colour verdicts from /rate (engine/palette_seeds.py shelf add): loved = a direction to grow, wrong = never that accent+ground again, fine = neutral evidence",
+ "about": "the editor's colour verdicts from /rate (engine/palette_seeds.py shelf add): loved = a direction to grow, fine = neutral evidence, wrong = never that accent+ground again — on that artwork only (scope \"art\", the default, editor 2026-12-01) or everywhere (scope \"global\", when the editor faults the colour itself)",
  "palettes": [
   {
    "slug": "evening-2026-11-29-v3-cover",
@@ -17,7 +17,8 @@
    ],
    "type": "#F5EDE6",
    "idea": "Cover of the mor-pankh-dusk carousel: the feather eye holds the story, a matte copper-gold ring (gold fell) around a lit turquoise heart (Kalyan rose); type 16.6:1, turquoise 11.4:1 on the indigo, counter 6.8:1.",
-   "seeds_used": []
+   "seeds_used": [],
+   "scope": "global"
   },
   {
    "slug": "evening-2026-11-29-v4-cover",
@@ -87,7 +88,7 @@
    "kind": "carousel",
    "date": "2026-12-01",
    "verdict": "wrong",
-   "note": "wrong",
+   "note": "wrong (one-tap, no why) — editor 2026-12-01: \"the palette I had said no via app earlier was for that artwork and not in general — it can be used in certain other way\"",
    "chosen_by": "colorist",
    "accent": "#B1249F",
    "counter": "#1E8F86",
@@ -99,6 +100,10 @@
    "idea": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
    "seeds_used": [
     "p0461"
+   ],
+   "scope": "art",
+   "art": [
+    "20261130-173110-shots-23"
    ]
   }
  ]

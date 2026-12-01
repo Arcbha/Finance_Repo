@@ -25,7 +25,8 @@ Rated posts teach the colorist the editor's colour taste. Read the post's `color
   share, temperature split — not a hex list), tagged `[loved: <slug>]`; a second loved palette with the same relationship → a rule in
   "Mood → palette family" or the grammar, `[loved: <slug>, <slug>]`.
 - **wrong** → one line in "Editor verdicts" with the editor's words verbatim and what to avoid as a relationship (not just the hexes;
-  the shelf already blocks the accent+ground pair). Only an explicit "bad taste" verdict also goes to BAD-VISUAL-VOCABULARY — that is
+  the shelf blocks the accent+ground pair on that artwork only — `scope: "art"`, editor 2026-12-01 — or everywhere when the words
+  fault the colour itself, `scope: "global"`; write which). Only an explicit "bad taste" verdict also goes to BAD-VISUAL-VOCABULARY — that is
   the editor's call, never yours.
 - **fine** → no COLOR.md change unless the words teach something; the shelf keeps it as evidence.
 Keep COLOR.md ≤ 80 lines (merge, keep the editor's words). Add `"colour": "<v>"` to this post's studio/ratings.json entry.
