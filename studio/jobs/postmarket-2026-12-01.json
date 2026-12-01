@@ -32,17 +32,21 @@
   {
    "stage": "picks",
    "at": "2026-12-01T10:28:57Z"
+  },
+  {
+   "stage": "notes",
+   "at": "2026-12-01T10:30:05Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "desk picks, colorist, freshness brief, carousel",
- "updated": "2026-12-01T10:28:57Z",
+ "stage": "notes",
+ "next": "pop-wit, poster-artist cover, carousel.json",
+ "updated": "2026-12-01T10:30:05Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
+ "agent": "storyteller",
  "progress": "",
  "cost": {
   "session_pct": 6.0,

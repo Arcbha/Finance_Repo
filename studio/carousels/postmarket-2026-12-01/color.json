@@ -1,0 +1,46 @@
+{
+ "chosen_by": "colorist",
+ "theme": "lilac-fog-mulberry",
+ "signals": {
+  "move": "Nifty -1%, mild drawdown",
+  "news": "profit booking, RBI hike fear, Tata Sons listing pop",
+  "brand": "Tata blue kept to logo plate only",
+  "sector": "index/macro: paper, ink",
+  "moment": "month-end after best November since 2020",
+  "hook_word": "BOOKED"
+ },
+ "seeds": {
+  "used": [
+   "p0461"
+  ],
+  "how": "p0461 deep indigo + orchid magenta + pale blush: indigo darkened to hook ground, magenta pushed to mulberry accent, blush turned into cool lilac fog explainer ground; teal counter is my own."
+ },
+ "accent": "#B1249F",
+ "counter": "#1E8F86",
+ "ground": [
+  "#15123A",
+  "#1F1A52"
+ ],
+ "type": "#F4EEF8",
+ "explainer": {
+  "ground": [
+   "#EFE9F3",
+   "#F7F3FA"
+  ],
+  "type": "#1B1740",
+  "accent_role": "ink and line",
+  "counter_role": "gain marker (Tata listing)"
+ },
+ "grade_vf": "eq=contrast=1.05:saturation=1.05,colorbalance=bs=0.03:rh=0.02,vignette=PI/6,noise=alls=5:allf=t",
+ "why": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
+ "approved": [
+  "#B1249F",
+  "#1E8F86",
+  "#15123A",
+  "#1F1A52",
+  "#F4EEF8",
+  "#EFE9F3",
+  "#F7F3FA",
+  "#1B1740"
+ ]
+}
