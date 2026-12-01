@@ -1,5 +1,34 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/engine/runtime/fonts/library.css"><link rel="stylesheet" href="sketch.css"></head><body>
-<div class="d">1 December · Close</div>
-<div class="h" style="font-size:150px">Nifty brakes hard</div><div class="h" style="top:320px;font-size:58px;font-weight:500">after its best month since 2020</div>
-<div class="b" style="left:20px;width:110px;height:80px"></div><div class="b" style="left:148px;width:110px;height:430px"></div><div class="b" style="left:276px;width:110px;height:450px"></div><div class="b" style="left:404px;width:110px;height:567px"></div><div class="b" style="left:532px;width:110px;height:533px"></div><div class="b" style="left:660px;width:110px;height:630px"></div><div class="b" style="left:788px;width:110px;height:584px"></div><div class="g" style="left:916px;width:140px;height:520px"></div>
-<div class="s" style="left:430px;top:540px;font-size:44px">rider "50" skids at the lip, dust</div></body></html>
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* keep mode (COVER-PLAYBOOK §7g, E-086): the editor's printed illustration itself, upscaled and cleaned of its old labels;
+   our words set in its own label language (condensed bold print, its red and cobalt). Colours: color.json (colorist, editor-art). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E6F6F2}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#E6F6F2;font-family:'Antonio',Arial,sans-serif}
+.art{position:absolute;left:0;top:482px;width:1080px;height:874px;transform-origin:62% 46%;will-change:transform}
+.date{position:absolute;left:72px;top:110px;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:.02em;color:#C2410C;line-height:1;white-space:nowrap}
+.date b{display:inline-block;width:34px;height:4px;background:#0B6E7F;vertical-align:middle;margin-right:14px;position:relative;top:-3px}
+.claim{position:absolute;left:66px;top:156px;font-weight:700;font-size:172px;line-height:.9;text-transform:uppercase;color:#06384A;letter-spacing:-.004em;white-space:nowrap}
+.tail{position:absolute;left:410px;top:338px;font-weight:600;font-size:46px;line-height:1.06;color:#C2410C;white-space:nowrap}
+</style></head>
+<body><div class="stage">
+  <img class="art" id="art" src="../assets/art-x8-b.png" alt="">
+  <div class="date" data-t="copy"><b></b>1 December · Close</div>
+  <div class="claim" id="claim" data-t="headline" data-hero>Nifty brakes<br>hard</div>
+  <div class="tail" id="tail" data-t="headline" data-cite="Yahoo ^NSEI 1 Dec 2026 -0.98%; Mint + Yahoo: November +13.43%, best month since March 2020">−0.98% after its best<br>month since 2020</div>
+</div>
+<script>
+// the cover loop: the camera leans into the crash (the picture's own pixels, no drawing) and settles back on the still at t = 1
+const art = document.getElementById('art');
+const ease = x => x * x * (3 - 2 * x);
+window.coverLoop = async t => {
+  const k = Math.sin(Math.PI * t) ** 2;                    // 0 → 1 → 0, flat at both ends
+  const e = ease(k);
+  art.style.transform = `translate(${(-26 * e).toFixed(2)}px, ${(-14 * e).toFixed(2)}px) scale(${(1 + 0.085 * e).toFixed(4)})`;
+};
+window.posterReady = async () => { await new Promise(r => art.complete ? r() : art.addEventListener('load', r, { once: true })); window.coverLoop(0); };
+</script>
+</body></html>

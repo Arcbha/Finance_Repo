@@ -35,7 +35,7 @@ photos, logos, archive prints, frames and clips.
 
 ## Steps — video (B-roll, video slides, reel clips)
 - Default, any length: `python3 engine/upscale.py <clip> --min-short 1080` → ffmpeg Lanczos + light unsharp (fast).
-- Hero clips ≤ 6 s that carry a face, a product or type: add `--model` (Real-ESRGAN on every frame, same fps, audio kept). Longer
+- Hero clips ≤ 4 s that carry a face, a product or type: add `--model` (Real-ESRGAN on every frame, same fps, audio kept). Longer
   clips fall back to Lanczos by themselves.
 - Then crop to the frame (9:16 or 4:5) — crop after the upscale, so the crop keeps its detail.
 

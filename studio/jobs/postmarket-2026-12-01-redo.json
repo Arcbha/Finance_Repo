@@ -51,14 +51,18 @@
   {
    "stage": "cover-options-sop",
    "at": "2026-12-01T14:49:47Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-01T14:54:59Z"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
  "status": "open",
- "stage": "cover-options-sop",
- "next": "options a/b/c for this cover, concepts render, preview, block for editor pick",
- "updated": "2026-12-01T14:49:48Z",
+ "stage": "options-ab",
+ "next": "grade wheel for c, poster.py concepts, carousel preview, block for editor pick",
+ "updated": "2026-12-01T14:55:01Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
  "agent": "",

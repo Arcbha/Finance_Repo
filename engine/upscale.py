@@ -46,11 +46,17 @@ def setup(quiet=False):
         return False
 
 
+_SESS = None
+
+
 def esrgan_x4(rgb):
     """rgb: HxWx3 uint8 → (4H)x(4W)x3 uint8, tiled with overlap."""
     import numpy as np, onnxruntime as ort
-    so = ort.SessionOptions(); so.log_severity_level = 3
-    sess = ort.InferenceSession(str(ONNX), so, providers=["CPUExecutionProvider"])
+    global _SESS
+    if _SESS is None:                  # one session per process: video frames reuse it (creating it costs seconds)
+        so = ort.SessionOptions(); so.log_severity_level = 3
+        _SESS = ort.InferenceSession(str(ONNX), so, providers=["CPUExecutionProvider"])
+    sess = _SESS
     h, w = rgb.shape[:2]
     src = np.pad(rgb.astype(np.float32) / 255.0, ((PAD, PAD + TILE), (PAD, PAD + TILE), (0, 0)), mode="reflect")
     out = np.zeros((h * S, w * S, 3), np.float32)
@@ -105,8 +111,8 @@ def upscale_video(src, dst=None, scale=None, min_short=None, model=False):
     if f <= 1.0:
         print(f"✓ {src} {w}×{h} already big enough — unchanged"); return src
     enc = ["-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
-    if model and dur > 6.5:
-        print(f"· {src.name} is {dur:.1f} s: the frame model is for hero clips ≤ 6 s — using Lanczos", file=sys.stderr); model = False
+    if model and dur > 4.5:
+        print(f"· {src.name} is {dur:.1f} s: the frame model is for hero clips ≤ 4 s — using Lanczos", file=sys.stderr); model = False
     if not model or not setup(quiet=True):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", f"scale={tw}:{th}:flags=lanczos,unsharp=5:5:0.6:5:5:0.0",
                         *enc, "-c:a", "copy", str(dst)], check=True)
@@ -135,7 +141,7 @@ def main():
     a.add_argument("src"); a.add_argument("-o", "--out")
     g = a.add_mutually_exclusive_group(); g.add_argument("--scale", type=float); g.add_argument("--min-short", type=int)
     a.add_argument("--lanczos", action="store_true", help="skip the AI model")
-    a.add_argument("--model", action="store_true", help="video only: Real-ESRGAN on every frame (hero clips ≤ 6 s)")
+    a.add_argument("--model", action="store_true", help="video only: Real-ESRGAN on every frame (hero clips ≤ 4 s)")
     o = a.parse_args()
     if Path(o.src).suffix.lower() in VIDEO:
         upscale_video(o.src, o.out, o.scale, o.min_short, o.model)

@@ -121,6 +121,35 @@
   "#E8141F",
   "#084889",
   "#F7EBD3",
-  "#FFFFFF"
- ]
+  "#FFFFFF",
+  "#FF6A2B",
+  "#0B6E7F",
+  "#BFEFE6",
+  "#E6F6F2",
+  "#06384A",
+  "#C2410C"
+ ],
+ "options": {
+  "b": {
+   "name": "lagoon-tangerine",
+   "faceA": "#FF6A2B",
+   "faceB": "#0B6E7F",
+   "dust": "#BFEFE6",
+   "ground": "#E6F6F2",
+   "headline": "#06384A",
+   "kicker": "#C2410C",
+   "chromeColors": {
+    "wm": "#06384A",
+    "brand": "#0B6E7F",
+    "swipe": "#C2410C"
+   },
+   "seeds": {
+    "used": [
+     "p0008",
+     "p0470"
+    ],
+    "how": "p0008 gave the teal-vs-orange temperature split (orange FB8500 pushed hotter to #FF6A2B, teal 219EBC deepened to #0B6E7F for the slope faces); p0470 gave the mint (#5FF9DB drained to pale #BFEFE6 for the dust, the ground a seafoam tint of it). Navy 023047 darkened to #06384A for 4.5:1 headline ink. Option a's red/cobalt/white not echoed; no lilac/indigo."
+   }
+  }
+ }
 }
