@@ -1,31 +1,63 @@
 {
- "id": "postmarket-2026-12-01",
- "started": "2026-12-01T09:57:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-01T09:57:37Z",
-   "note": "/postmarket 2026-12-01"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-01T10:07:47Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-01T10:07:47Z",
-   "note": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published."
+  "id": "postmarket-2026-12-01",
+  "started": "2026-12-01T09:57:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-01T09:57:37Z",
+      "note": "/postmarket 2026-12-01"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-01T10:07:47Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-01T10:07:47Z",
+      "note": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published."
+    }
+  ],
+  "command": "/postmarket 2026-12-01",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "picks",
+  "next": "confirm closes on a 2nd source, then desk picks, colorist, carousel",
+  "updated": "2026-12-01T10:07:47Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "storyteller",
+  "progress": "",
+  "blocked": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published.",
+  "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "B",
+      "main"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 6.0,
+        "weekly_pct": 1.0,
+        "minutes": 10.4
+      },
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "tokens": {
+      "input": 15121,
+      "output": 9580,
+      "cache_read": 1421441,
+      "cache_write": 63692,
+      "total": 1509834
+    },
+    "minutes": 10.4,
+    "failovers": 1,
+    "finished": "2026-12-01T10:07:55+00:00",
+    "kind": "postmarket"
   }
- ],
- "command": "/postmarket 2026-12-01",
- "pipeline": "carousel",
- "status": "blocked",
- "stage": "picks",
- "next": "confirm closes on a 2nd source, then desk picks, colorist, carousel",
- "updated": "2026-12-01T10:07:47Z",
- "branch": "main",
- "where": "github",
- "agent": "storyteller",
- "progress": "",
- "blocked": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published."
 }

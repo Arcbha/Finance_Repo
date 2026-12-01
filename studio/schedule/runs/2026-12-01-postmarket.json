@@ -3,6 +3,8 @@
   "recurring": "postmarket",
   "date": "2026-12-01",
   "slug": "postmarket-2026-12-01",
-  "status": "started",
-  "started": "2026-12-01T15:27:37+05:30"
+  "status": "failed",
+  "started": "2026-12-01T15:27:37+05:30",
+  "finished": "2026-12-01T15:37:47+05:30",
+  "error": "closes lack a second source; picks drafted, carousel not built"
 }

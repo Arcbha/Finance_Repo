@@ -5,9 +5,45 @@
   "item": "2026-12-01-postmarket",
   "prefer": "main",
   "added": "2026-12-01T15:22:58+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "scheduler",
   "kicked_at": "2026-12-01T15:23:03+05:30",
   "started": "2026-12-01T15:26:02+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "retry_at": "2026-12-01T17:42:00+05:30",
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 17:42 IST.",
+  "finished": "2026-12-01T15:37:56+05:30",
+  "cost": {
+    "session_pct": 6.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "B",
+      "main"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 6.0,
+        "weekly_pct": 1.0,
+        "minutes": 10.4
+      },
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "tokens": {
+      "input": 15121,
+      "output": 9580,
+      "cache_read": 1421441,
+      "cache_write": 63692,
+      "total": 1509834
+    },
+    "minutes": 10.4,
+    "failovers": 1,
+    "finished": "2026-12-01T10:07:55+00:00",
+    "kind": "postmarket"
+  }
 }
