@@ -15,6 +15,8 @@ next one (the files on disk carry the progress). State: studio/schedule/accounts
                                                    account is still tried last rather than skipped)
                                                    Free accounts are ordered by WEEKLY usage left, most first (editor
                                                    2026-11-29); a spent 5-hour window (< 5 % left) goes after; PREFER is ignored
+    python3 engine/accounts.py explain A B main   → the same order with the reason for each (rank(): weekly deadline first, equal →
+                                                   balance, 5-hour windows staggered — editor 2026-11-30)
     python3 engine/accounts.py limited <label> <log file>   → record the limit (reset time read from the message, else
                                                    retry in 60 min) and print the retry time (ISO)
     python3 engine/accounts.py ok <label>         → the account worked: clear its limit
@@ -59,20 +61,81 @@ def until(a):
         return None
 
 
-def by_usage(labels, prefer=""):
-    """order free accounts: the most WEEKLY usage left first, always (editor 2026-11-29: "For auto runs, place the account
-    which has most weekly usage left use always that first"); ties → more 5-hour window left. An account whose 5-hour window
-    is spent (< 5 % left) can't start now, so it goes after the ones that can. Readings from studio/usage.json
-    (engine/claude_usage.py, read just before every run); an account without a reading counts as 50 % and keeps its place.
-    `prefer` (the old per-post account plan) no longer decides anything."""
+def _readings():
     try:
-        u = {a["label"]: a for a in json.loads((ROOT / "studio/usage.json").read_text()).get("accounts", []) if a.get("ok")}
+        return {a["label"]: a for a in json.loads((ROOT / "studio/usage.json").read_text()).get("accounts", []) if a.get("ok")}
     except (OSError, ValueError):
-        u = {}
-    pct = lambda l, k: ((u.get(l) or {}).get(k) or {}).get("left")
-    val = lambda l, k: pct(l, k) if pct(l, k) is not None else 50
-    spent = lambda l: pct(l, "session") is not None and pct(l, "session") < 5
-    return sorted(labels, key=lambda l: (spent(l), -val(l, "weekly"), -val(l, "session")))   # stable: ties keep the given order
+        return {}
+
+
+def _hours(iso, t):
+    try:
+        return max(0.0, (datetime.fromisoformat(iso) - t).total_seconds() / 3600)
+    except (TypeError, ValueError):
+        return None
+
+
+SPENT, LOW = 5, 25        # 5-hour window % left: below SPENT it can't start a run; below LOW it is about to run dry
+TIE = 0.8                 # weekly "burn pressure" within 20 % of the leader counts as equal → balance instead
+
+
+def rank(labels, u=None, t=None):
+    """Which free account to run on first (editor 2026-11-30, three rules — extends the 2026-11-29 "most weekly left first"):
+
+    1. **Weekly deadline first.** A weekly allowance that refills soon is use-it-or-lose-it, so the account whose weekly
+       usage left is largest *per hour until its weekly reset* goes first ("pressure" = weekly % left ÷ hours to reset).
+       Plenty left + refilling tomorrow beats plenty left + refilling in 6 days.
+    2. **Equal → balance.** Accounts whose pressure is within 20 % of the leader's are treated as equal: the one with more
+       weekly usage left goes first, so both run dry together instead of one being drained while the other idles.
+    3. **Stagger the 5-hour windows.** A window opens at an account's first use, so never open two together: an account
+       whose window is already open (and not low) is preferred over one whose window is untouched; at < 25 % left it hands
+       over to the other (if that one has ≥ 40 % in its window), and the second window then opens 4+ hours after the first.
+       One account is therefore always fresh when the other runs out. A spent window (< 5 %) goes last.
+
+    Returns (ordered labels, {label: why}). `u` = {label: reading} (default studio/usage.json); an account with no reading counts
+    as 50 % left in both windows and keeps its place; `t` = now (tests)."""
+    t = t or now()
+    u = _readings() if u is None else u
+    g = lambda l, k, f: ((u.get(l) or {}).get(k) or {}).get(f)
+    sess = lambda l: g(l, "session", "left")
+    week = lambda l: g(l, "weekly", "left") if g(l, "weekly", "left") is not None else 50
+    s_left = lambda l: sess(l) if sess(l) is not None else 50
+    wreset = lambda l: _hours(g(l, "weekly", "resets_at"), t)
+    wk_h = lambda l: max(6.0, wreset(l) if wreset(l) is not None else 84.0)    # unknown reset → mid-week; ≥ 6 h so a reset in minutes doesn't dominate
+    press = lambda l: week(l) / wk_h(l)
+    open_win = lambda l: sess(l) is not None and (sess(l) < 100 or (_hours(g(l, "session", "resets_at"), t) or 0) > 0)
+    why = {}
+    spent = [l for l in labels if s_left(l) < SPENT]
+    live = [l for l in labels if l not in spent]
+    low = [l for l in live if s_left(l) < LOW]
+    ok = [l for l in live if l not in low]
+    if low and ok and max(s_left(l) for l in ok) >= 40:      # hand over: the other account has room in its window
+        tier1, tier2 = ok, low
+    else:
+        tier1, tier2 = live, []                              # nobody else has room: keep going on the best
+    lead = sorted(tier1, key=lambda l: (-press(l), -week(l), -s_left(l)))
+    if lead:
+        top = press(lead[0])
+        band = [l for l in lead if press(l) >= TIE * top]
+        if len(band) > 1:      # equal pressure → keep the open window going, then the one with more weekly left
+            band.sort(key=lambda l: (not open_win(l), -week(l), -s_left(l)))
+            for l in band:
+                why[l] = "equal weekly pressure → " + ("window already open" if open_win(l) else "more weekly left")
+            lead = band + [l for l in lead if l not in band]
+        for l in lead:
+            why.setdefault(l, f"weekly {week(l)}% left, refills in {wk_h(l):.0f} h (pressure {press(l):.2f} %/h)")
+    out = lead + sorted(tier2, key=lambda l: (-week(l), -s_left(l))) + sorted(spent, key=lambda l: (-week(l), -s_left(l)))
+    for l in tier2:
+        why[l] = f"5-hour window low ({s_left(l)}% left) — the other account has room"
+    for l in spent:
+        why[l] = f"5-hour window spent ({s_left(l)}% left)"
+    return out, why
+
+
+def by_usage(labels, prefer=""):
+    """order free accounts with rank() above (studio/usage.json, read just before every run); `prefer` (the old per-post
+    account plan) decides nothing"""
+    return rank(list(labels))[0]
 
 
 def reset_from(text):
@@ -113,6 +176,9 @@ def main():
         if avoid in out and len(out) > 1:            # the account a failed request just used goes last
             out = [l for l in out if l != avoid] + [avoid]
         print(" ".join(out))
+    elif a[:1] == ["explain"]:
+        o, w = rank(a[1:])
+        print("; ".join(f"{i + 1}. {l}: {w.get(l, '')}" for i, l in enumerate(o)))
     elif a[:1] == ["limited"] and len(a) >= 2:
         text = Path(a[2]).read_text(errors="ignore")[-4000:] if len(a) > 2 and Path(a[2]).exists() else ""
         r = reset_from(text)

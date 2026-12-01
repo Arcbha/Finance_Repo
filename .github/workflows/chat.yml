@@ -1,0 +1,93 @@
+# RM Inbox → Chat (editor 2026-12-01): a message from the app is studio/chat/<thread>/m-….json (status pending). This Action answers
+# it with Claude Code headless (engine/chat.py: model routed by difficulty, account chosen by engine/accounts.py rank(), the other
+# account takes over at a limit or a failure) and writes the reply into the same file + thread.json, which the page polls.
+# What a message can do: answer · queue a Studio fix (build-now kind revise) · save a pop-culture cue · change the app.
+# App changes need the secret RM_INBOX_TOKEN (fine-grained PAT, Contents: read/write on Arcbha/rm-inbox); without it they are
+# queued in studio/chat/app-requests.json for a chat session. Spec: studio/chat/README.md.
+name: chat
+on:
+  push:
+    branches: [main]
+    paths: ['studio/chat/*/m-*.json']
+  workflow_dispatch:
+concurrency:
+  group: chat
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  chat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Kolkata
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Pick the message
+        id: msg
+        run: python3 engine/chat.py prepare
+      - name: Tools
+        if: steps.msg.outputs.id != ''
+        run: |
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+          pip install -q beautifulsoup4 >/dev/null 2>&1 || true
+          git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
+      - name: App repo (only when RM_INBOX_TOKEN is set)
+        if: steps.msg.outputs.id != ''
+        env:
+          APP_TOKEN: ${{ secrets.RM_INBOX_TOKEN }}
+        run: |
+          if [ -n "$APP_TOKEN" ]; then
+            git clone -q --depth 1 "https://x-access-token:${APP_TOKEN}@github.com/Arcbha/rm-inbox" rm-inbox && echo "rm-inbox checked out"
+            echo "rm-inbox/" >> .git/info/exclude
+          else echo "no RM_INBOX_TOKEN — app changes will be queued"; fi
+      - name: Claude answers
+        if: steps.msg.outputs.id != ''
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/chat.py run "${{ steps.msg.outputs.id }}"
+      - name: Ship app changes
+        if: steps.msg.outputs.id != ''
+        run: python3 engine/chat.py ship-app "${{ steps.msg.outputs.id }}"
+      - name: Save to main
+        if: always() && steps.msg.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          git diff --cached --quiet || git commit -q -m "chat: ${{ steps.msg.outputs.id }}"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4; do
+            git push -q "$url" HEAD:main && exit 0
+            git pull -q --rebase -X theirs "$url" main || { git rebase --abort 2>/dev/null; git pull -q --no-rebase -X ours "$url" main; }
+            sleep $((i*3))
+          done
+          exit 1
+      - name: Next message
+        if: always() && steps.msg.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
+          if [ "$(python3 engine/chat.py more)" = "yes" ]; then gh workflow run chat.yml --ref main -R "${{ github.repository }}"; fi
+      - name: Usage left (RM Inbox)
+        if: always() && steps.msg.outputs.id != ''
+        continue-on-error: true
+        env:
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine/claude_usage.py && bash engine/usage_push.sh

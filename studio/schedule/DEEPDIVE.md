@@ -82,10 +82,13 @@ Slugs `midday-<date>` and `evening-<date>`. Two sources per figure, ET/Mint + a 
 the outlet never named on screen. A post is ready only with the engine audit PASS and the desk-editor PASS.
 
 ## 6. Accounts (Claude plan usage)
-A carousel uses about half of one account's 5-hour window. **Every auto run starts on the account with the most WEEKLY usage
-left** (editor 2026-11-29: "For auto runs, place the account which has most weekly usage left use always that first"): before a
-run `engine/claude_usage.py` reads every account and `engine/accounts.py order` sorts them by weekly % left (ties → more 5-hour
-window left; an account whose 5-hour window is spent, < 5 % left, goes after the ones that can start now). The Account column
+A carousel uses about half of one account's 5-hour window. **Account choice is `engine/accounts.py rank()`** (editor 2026-12-01, replacing
+"most weekly usage left first" of 2026-11-29; before every run `engine/claude_usage.py` reads each account): (1) **weekly deadline first**: weekly % left ÷
+hours to its weekly reset, so what is about to refill is used first; (2) **equal → balance**: pressures within 20 % → keep the account whose 5-hour window is
+already open, then the one with more weekly left, so both run dry together; (3) **stagger the 5-hour windows**: never open two together; an account below 25 %
+in its window hands over to the other (if that has ≥ 40 %), a spent window (< 5 %) goes last, so one account is always fresh when the other runs out.
+`python3 engine/accounts.py explain main B` prints the reason for each; tests `python3 -m unittest engine.test_accounts`. The RM Inbox chat (studio/chat/README.md)
+uses the same order. The Account column
 above is history only; the per-post preference no longer decides. Every account at its limit → the run waits and continues by itself after the reset.
 **Weekly guard:** when every account has < 15 % of its weekly limit left, the evening deep dive is skipped that day (pre, post and
 midday still run). Watch the weekly bars in RM Inbox → Pre & Post → Claude usage left.
