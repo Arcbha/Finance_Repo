@@ -3,8 +3,41 @@
   "kind": "rate",
   "note": "wrong",
   "added": "2026-12-01T12:19:44.123Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T17:54:46+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": ", bad-vocabulary entries or gates, and recorded no colour verdict). The journal notes the post's audit had failed slide 1's depth gate (58% flat, limit 55%) and was missing the freshness review. `npm run save` couldn't push (no git credentials), so the workflow's save has to commit the journal file.",
+  "finished": "2026-12-01T18:01:52+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 22,
+      "output": 4081,
+      "cache_read": 428922,
+      "cache_write": 87553,
+      "total": 520578
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-01T12:31:48+00:00",
+    "kind": "rate",
+    "total_pct": 104.0,
+    "runs": 2
+  }
 }
