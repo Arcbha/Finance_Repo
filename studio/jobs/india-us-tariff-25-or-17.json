@@ -34,16 +34,20 @@
   {
    "stage": "done",
    "at": "2026-11-30T09:45:53Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-01T12:35:08Z",
+   "note": "/rate india-us-tariff-25-or-17 loved"
   }
  ],
- "command": "/deepdive redo of midday-2026-11-30 as india-us-tariff-25-or-17 (editor: no date in slug, this post only)",
+ "command": "/rate india-us-tariff-25-or-17 loved",
  "pipeline": "carousel",
- "status": "done",
+ "status": "open",
  "stage": "done",
- "updated": "2026-11-30T09:45:58Z",
- "branch": "claude/gracious-goodall-e7f020",
- "where": "chat",
+ "updated": "2026-12-01T12:35:08Z",
+ "branch": "main",
+ "where": "github",
  "agent": "desk-editor",
- "progress": "final",
- "session_url": "https://claude.ai/code/session_016sHFEGEtxmcExn8BZGPWjE"
+ "progress": "final"
 }
