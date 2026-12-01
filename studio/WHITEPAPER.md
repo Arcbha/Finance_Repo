@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-11-30 12:23 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-01 16:15 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -14,9 +14,9 @@ Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), b
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | opus | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
+| 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
 | 2 | **desk-editor** | sonnet | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
-| 3 | **colorist** | opus | `choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step. |
+| 3 | **colorist** | sonnet | `choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step. |
 | 4 | **poster-artist** | opus | Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer. |
 | 5 | **spacer** | sonnet | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
 | 6 | **desk-editor** | sonnet | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
@@ -83,7 +83,6 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Exception — replicate mode (editor, 2026-11-24).** When the editor hands over a reference and asks to *replicate* it ("replicate like", "strongly inspired, don't use own creativity", "picture perfect like this"), the learning-only rule above is suspended for that piece.
 
 #### Studio rules
-- **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
 - **Content quality = the desk-editor agent** (editor 2026-11-27): it judges the picks before a news carousel is built (useful today, fresh, balanced across the format, two sources, SEBI-safe) and the render after (accuracy, clarity, the story holds) — a news carousel is ready only with the engine audit PASS and the desk-editor PASS.
 - **Freshness = the freshness agent** (editor 2026-11-30: "How many detectors we will make … find the reason why it lands back to such designs repetitive", E-077): before concepts it shows the last 5 posts and what rests (`engine/sameness.py brief`); after the render it names every visual element in plain words into `studio/carousels/sameness.json` and fails anything seen in ≥ 2 of the last 5 posts — any shape, prop, l…
 - **Layout rotates, only the type is fixed** (editor 2026-11-30, E-078): every carousel slide declares `layout` (engine/carousel.py LAYOUTS), gate "Layout rotation"; spacing stays consistent within a layout.
@@ -93,10 +92,11 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow The Rupee Magazine" as a subtle footer in a contrasting accent (a nudge, never a bold CTA), **no arrow from 2026-11-28** (gate "No follow arrow"), and the **cover's character back in a new pose, in context** (editor 2026-11-28, COVER-PLAYBOOK §9…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
+- **Three cover options, the editor chooses** (editor 2026-12-01, FIRM: "one could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only cover and then I can choose"): every cover is made as **a · same art** (its style and palette), **b · new palette** (same style, the colorist's second palette in `color.json` "options", the same pixels recoloured) and *…
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (73)
+### Audit gates — carousel (76)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -127,10 +127,10 @@ Every carousel render runs these; one ✗ = not ready.
 | No sound | no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them |
 | End hold | Instagram loops: the full frame stays readable before the loop |
 | End card clean | no third-party marks |
-| Photo resolution | ≥ 1000 px |
+| Photo resolution | ≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy) |
 | Format slides |  |
 | Closes on the end card | end |
-| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last |
+| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last |
 | Cover plain words | the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b) |
 | Source never shown | never named or shown (T36) |
 | Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
@@ -138,6 +138,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Wild slide | ≥ 1 `wild: true` slide in a look no other post used |
 | Palette rotation | every slide declares its palette; none repeats a recent post or reel |
 | Font rotation | one headline face per post, not used by the last 6 posts or 5 reels |
+| Cover moves | slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01) |
 | Full company names | every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
 | Two real sources | every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066) |
 | Jargon explained | a trade word (studio/glossary.json) is explained in the sentence that first uses it, so a 12-year-old could repeat the point (editor 2026-11-29, SCRIPT-RULEBOOK §12) |
@@ -149,7 +150,7 @@ Every carousel render runs these; one ✗ = not ready.
 | Insight + money | the insight leads (slide ≤ 3), one dinner-table number, one rupee-maths line (SHAPES §2) |
 | Art carries facts | no decorative corner props: each slide's art carries one fact (artFact), charts/data art fill ≥ half the slide (chartArea), ≥ 1 real photo a post (SHAPES §4) |
 | Body ≤ 25 words | under the heading, ≤ 25 words a slide — read at arm's length on a phone (SHAPES §6) |
-| Headline + CTA rest | template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6) |
+| Headline + CTA rest | template headlines ('Three simple reasons.') rest 3 posts (SHAPES §6); no CTA line on the second-last slide since 2026-12-01 |
 | Artwork shelf | the cover considered the editor's artwork shelf (RM Inbox bookmarks): the one it took, or none and why (COVER-PLAYBOOK §7e) |
 | Screenshot + loop | one slide passes the screenshot test (stands alone when forwarded); the deep-dive cover is a loop that opens and ends on the finished poster (SHAPES §5–6) |
 | Practical | a macro/sector post names the companies it hits, the P&L effect beside the cause and their stock moves (studio/SCRIPT-RULEBOOK.md §11) |
@@ -166,20 +167,22 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-2… |
 | Follow slide | the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The… |
 | Theme tag retired | no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json |
-| No earth / noir | no earth or noir ground on any slide (editor 2026-12-01) |
+| No earth / noir | no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere' |
 | Colour plan followed | build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide |
 | Artwork 60/40 | ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e) |
 | Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
 | Medium mix |  |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
+| No SVG illustration |  |
 | Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
+| Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
 
-### Audit gates — poster and cover (23)
+### Audit gates — poster and cover (25)
 | gate | wants |
 |---|---|
 | Size |  |
 | Type style | ≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut) |
-| Picture resolution | a small picture is never shown soft: redraw it in code, find the high-res original, or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for… |
+| Picture resolution | a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/… |
 | Fonts | use a family from engine/runtime/fonts/library.css |
 | Text roles | mark every text element data-t="headline|copy|figure|object|credit|chrome" |
 | Text in frame | only display type marked data-bleed may run off the frame |
@@ -196,16 +199,18 @@ Every carousel render runs these; one ✗ = not ready.
 | Reference image | replicate mode: referenceImage (the editor's reference, saved in the poster folder) |
 | Side-by-side | python3 engine/poster.py compare <slug> |
 | Rotation | two posters in a row never share the lead recipe AND the ground colour |
+| Depth (not flat) | ≤ 55 % one flat colour and cinema ≥ 1.6 (the carousel gate on slide 1) — fix the still before `poster.py loop` |
 | Cover story | studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only |
 | Cover route | COVER-PLAYBOOK §8b: abstract (metaphor: a unique symbol, the bowing brass peacock) and direct (literal/mix: the story's own character or object, the jeweller holding both stacks) both belong — never three covers in a row… |
 | Editor art kept | COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat |
+| No SVG illustration | pictures are pixels: the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D (stage3d) or shaders — no figure, character, prop or scene drawn in SVG or 2D canvas (editor 2026-12-01, BAD-VISUAL-VOCABULAR… |
 | Data becomes a world | COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the othe… |
 
 ### Taste & quality (PLAYBOOK, 89)
 Learned from the editor's ratings; they apply to every post. Shortened here — the full text is in RM Inbox → More → Playbook.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
-- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / paper (ember and noir retired 2026-12-01) — never the previous reel's theme.
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.
 - P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic.
 - P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high").
 - P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off.
@@ -306,13 +311,13 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 ### Agents, in pipeline order
 | step | agent | model | does |
 |---|---|---|---|
-| 1 | **storyteller** | opus | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
-| 2 | **colorist** | opus | `choose`: palette + grade before anything is built; `check` judges the render. |
-| 3 | **hook-director** | opus | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
-| 4 | **explainer-director** | opus | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
-| 5 | **setpiece-director** | opus | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
-| 6 | **director** | opus | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
-| 7 | **broll-artist** | opus | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
+| 1 | **storyteller** | sonnet | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
+| 2 | **colorist** | sonnet | `choose`: palette + grade before anything is built; `check` judges the render. |
+| 3 | **hook-director** | sonnet | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
+| 4 | **explainer-director** | sonnet | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
+| 5 | **setpiece-director** | sonnet | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
+| 6 | **director** | sonnet | Assets, sections 4+, and the voice re-anchor (`/reel <slug> voice`). |
+| 7 | **broll-artist** | sonnet | Cinematic / trailer reels: a literal and a larger-than-life B-roll pick per sentence. |
 | 8 | **builder** | haiku | Fetch, compile, stills, the preview MP4, style audit; applies the critic's fixes. |
 | 9 | **critic** | sonnet | Judges the render against golden + one exemplar: at most 5 shot-list fixes, 2 loops. |
 | 10 | **pacer** | sonnet | Rhythm, beat lengths, hits on words — PASS required to publish. |
@@ -321,7 +326,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 
 Carousel-only agents (never on a reel): desk-editor, poster-artist, spacer.
 
-Memory agents (both formats): freshness (opus), pop-wit (sonnet), studier (sonnet).
+Memory agents (both formats): freshness (sonnet), pop-wit (sonnet), studier (sonnet).
 
 ### Rulebooks
 | file | rules |
@@ -403,16 +408,17 @@ Memory agents (both formats): freshness (opus), pop-wit (sonnet), studier (sonne
 - **Exception — replicate mode (editor, 2026-11-24).** When the editor hands over a reference and asks to *replicate* it ("replicate like", "strongly inspired, don't use own creativity", "picture perfect like this"), the learning-only rule above is suspended for that piece.
 
 #### Studio rules
-- **Faces drawn in code** (editor 2026-11-27): the house creatives may draw faces, heads and people entirely in code in the post's illustration style, like the hands and effects — no generic image needed; it reads as artwork, never a photoreal fake or AI image, never a real person shown doing what they didn't (COVER-PLAYBOOK §7c).
+- **No SVG illustration — pictures are pixels** (editor 2026-12-01, FIRM, E-086, V-06: "Can we stop svg illustration totally.
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
+- **Three cover options, the editor chooses** (editor 2026-12-01, FIRM: "one could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only cover and then I can choose"): every cover is made as **a · same art** (its style and palette), **b · new palette** (same style, the colorist's second palette in `color.json` "options", the same pixels recoloured) and *…
 
 ### Taste & quality (PLAYBOOK, 89)
 The same PLAYBOOK as carousels.
 - P1 Visuals first, no script approval: a script that passes `engine/script_check.py` (length, breaks, two-source data, every spoken number backed) is previewed on free estimated timings, stamped PREVIEW · ESTIMATED TIMING.
 - P2 The voice is a later, separate step (`/reel <slug> voice`): ask once for the paid take, re-anchor on the real words, cut weak lines with `voiceCut` (never pad).
-- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / paper (ember and noir retired 2026-12-01) — never the previous reel's theme.
+- P8 Look varies per reel (editor, 2026-10-19: "why is it all the same bluish tone"): `theme` launch / ember / noir / paper — never the previous reel's theme.
 - P9 Subtitle play is a house option (editor, 2026-10-19: "reels will have a strong subtitle play"): `captions.style: play` — words land on their spoken time, the emphasised word in Instrument Serif italic.
 - P3 Director may write shots for its reel (`studio/reels/<slug>/shots/<Type>.js`, contract in `engine/MOTION-KIT.md`) whenever the idea needs one — the library is a starting point, not a ceiling (editor, 2026-10-19: "let Opus fly high").
 - P10 Netflix, not Discovery: hook in the first second, a pattern break every 3–5 s (B-roll cutaway, camera move, colour field, a new device), an open loop the end pays off.
