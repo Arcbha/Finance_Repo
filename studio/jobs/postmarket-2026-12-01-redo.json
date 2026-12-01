@@ -6,15 +6,21 @@
    "stage": "start",
    "at": "2026-12-01T13:22:44Z",
    "note": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3"
+  },
+  {
+   "stage": "gates",
+   "at": "2026-12-01T13:25:54Z"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
  "status": "open",
- "stage": "start",
- "next": "gates in poster.py/carousel.py, rules docs, then cover",
- "updated": "2026-12-01T13:22:58Z",
+ "stage": "gates",
+ "next": "rules docs (V-06, E-084, COVER-PLAYBOOK, MEDIA, AGENTS/CLAUDE, agents), then cover",
+ "updated": "2026-12-01T13:25:55Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
+ "agent": "",
+ "progress": "",
  "session_url": "https://claude.ai/code/session_018j86vwSStX3iYAycXmmL1i"
 }

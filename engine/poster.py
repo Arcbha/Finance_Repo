@@ -21,6 +21,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTERS = ROOT / "studio/posters"
+# no SVG/canvas illustration at all (editor 2026-12-01, E-084, on the motocross cover: "Can we stop svg illustration totally.
+# Upscale images and use."): pictures are pixels — the editor's art upscaled, photos, archive prints, 3D, shaders; code
+# draws only furniture (rules, pills, ticks) and charts on chart slides. Posters made from this date are gated.
+NO_SVG_SINCE = "2026-12-01"
+SVG_FURNITURE = 24          # inline <path|circle|…> allowed for rules, pills, arrows, ticks — a figure needs far more
+
+
+def svg_illustration(html):
+    """count hand-drawn figure primitives in a page: inline SVG shapes and 2D-canvas path calls (3D/shader canvases excepted)"""
+    shapes = len(re.findall(r"<(path|circle|ellipse|polygon|polyline|line|rect)\b", html, re.I))
+    gl = bool(re.search(r"stage3d|shader\.js|three(\.module)?(\.min)?\.js|getContext\(\s*['\"]webgl", html))
+    canvas = 0 if gl else len(re.findall(r"\.(beginPath|arc|bezierCurveTo|quadraticCurveTo|lineTo|ellipse|moveTo)\(", html))
+    return shapes, canvas
 REGISTRY = POSTERS / "registry.json"
 RECIPES = ROOT / "engine/poster_recipes"
 INDEX = ROOT / "references/index.json"
@@ -371,7 +384,7 @@ def audit(slug, d, spec, m, png):
           "≤ 2 families (headline + Satoshi) plus Devanagari; no scaleX-squeezed type (use a true condensed cut)")
     soft = [f"{i['src']} {i['nat'][0]}×{i['nat'][1]} shown {i['shown'][0]}×{i['shown'][1]} (×{i['up']})" for i in m.get("imgs", []) if i["up"] > 1.25 and not i["ok"]]
     check("Picture resolution", not soft, "; ".join(soft[:3]) or f"{len(m.get('imgs', []))} picture(s), none blown up past ×1.25",
-          "a small picture is never shown soft: redraw it in code, find the high-res original, or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
+          "a small picture is never shown soft: find the high-res original or upscale (python3 engine/upscale.py <file> --min-short <px>) to ≥ its shown size × scale — COVER-PLAYBOOK §7f; data-lowres-ok only for a deliberate pixel/halftone look")
     check("Fonts", not m["failedFonts"], "all loaded" if not m["failedFonts"] else "failed: " + ", ".join(m["failedFonts"]),
           "use a family from engine/runtime/fonts/library.css")
     T = m["texts"]
@@ -485,6 +498,12 @@ def audit(slug, d, spec, m, png):
                 mode_ = ct.get("mode") or ("keep" if ct.get("route") == "as-is" else None)   # §7g: keep (the tote) | reimagine (Dino TV, F1 garage)
                 lang_ = ct.get("language") or {}
                 photo_ = str(ct.get("artMedium") or ("illustration" if ct.get("artIsDrawing") else "photo")).lower() == "photo"
+                img_srcs_ = {i["src"] for i in m.get("imgs", [])}
+                if born_ >= NO_SVG_SINCE and not (base_ and base_ in html_ and Path(base_).name[:60] in img_srcs_):
+                    # editor 2026-12-01 (E-084): keep AND reimagine bring the editor's own pixels — upscaled — never a code redraw of
+                    # a drawing either (the motocross print became flat SVG under "reimagine · illustration")
+                    kp.append("coverTest.base (the editor's picture, upscaled with engine/upscale.py) is not a visible <img> in the poster — "
+                              "no code redraw of editor art, photo OR drawing (E-084)")
                 if mode_ not in ("keep", "reimagine"):
                     kp.append('coverTest.mode missing: "keep" (the picture itself + our words) or "reimagine" (same visual language, fresh angle)')
                 elif mode_ == "keep":
@@ -498,6 +517,14 @@ def audit(slug, d, spec, m, png):
                         kp.append("reimagine of a photo: the photo must reach the poster as an <img> (coverTest.base), never a flat vector redraw (V-05)")
                 check("Editor art kept", not kp, "; ".join(kp) or (f"keep · base {base_}" if mode_ == "keep" else f"reimagine · {lang_.get('medium')} · fresh: {str(lang_.get('fresh'))[:80]}"),
                       "COVER-PLAYBOOK §7g: keep (the picture + our words) or reimagine (same medium and language, a fresh angle) — never a photo redrawn flat")
+            # no SVG illustration (editor 2026-12-01, E-084): from this date a poster's pictures are pixels, never drawn in code
+            if str(spec.get("created") or "") >= NO_SVG_SINCE:
+                html2_ = (POSTERS / slug / spec.get("html", "poster.html"))
+                sh_, cv_ = svg_illustration(html2_.read_text(errors="ignore")) if html2_.exists() else (0, 0)
+                check("No SVG illustration", sh_ <= SVG_FURNITURE and cv_ == 0,
+                      f"{sh_} SVG shapes (≤ {SVG_FURNITURE} furniture) · {cv_} 2D-canvas drawing calls",
+                      "pictures are pixels: the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D (stage3d) or shaders — "
+                      "no figure, character, prop or scene drawn in SVG or 2D canvas (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)")
             # the data becomes a world (editor 2026-11-29, on market-top5-nov26's glass ceiling: "empower our workflows that they can
             # independently create such visuals both in terms of thinking and visual independence … they were not prompted from my
             # side but it went to make it itself"): the artist writes the world it invented — COVER-PLAYBOOK §10. New covers only.
