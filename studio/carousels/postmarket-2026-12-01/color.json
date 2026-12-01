@@ -33,13 +33,58 @@
  },
  "grade_vf": "eq=contrast=1.05:saturation=1.05,colorbalance=bs=0.03:rh=0.02,vignette=PI/6,noise=alls=5:allf=t",
  "slides": {
-  "2": {"palette": {"ground": "#EFE9F3", "accent": "#B1249F"}, "ink": "#1B1740"},
-  "3": {"palette": {"ground": "#15123A", "accent": "#1E8F86"}, "ink": "#F4EEF8", "follow": {"accent": "#F4EEF8"}},
-  "4": {"palette": {"ground": "#1F1A52", "accent": "#1E8F86"}, "ink": "#F4EEF8"},
-  "5": {"palette": {"ground": "#F7F3FA", "accent": "#B1249F"}, "ink": "#1B1740"},
-  "6": {"palette": {"ground": "#15123A", "accent": "#1E8F86"}, "ink": "#F4EEF8"},
-  "7": {"palette": {"ground": "#EFE9F3", "accent": "#B1249F"}, "ink": "#1B1740"},
-  "8": {"palette": {"ground": "#1F1A52", "accent": "#1E8F86"}, "ink": "#F4EEF8"}
+  "2": {
+   "palette": {
+    "ground": "#EFE9F3",
+    "accent": "#B1249F"
+   },
+   "ink": "#1B1740"
+  },
+  "3": {
+   "palette": {
+    "ground": "#15123A",
+    "accent": "#1E8F86"
+   },
+   "ink": "#F4EEF8",
+   "follow": {
+    "accent": "#1E8F86"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#1F1A52",
+    "accent": "#1E8F86"
+   },
+   "ink": "#F4EEF8"
+  },
+  "5": {
+   "palette": {
+    "ground": "#F7F3FA",
+    "accent": "#B1249F"
+   },
+   "ink": "#1B1740"
+  },
+  "6": {
+   "palette": {
+    "ground": "#15123A",
+    "accent": "#1E8F86"
+   },
+   "ink": "#F4EEF8"
+  },
+  "7": {
+   "palette": {
+    "ground": "#EFE9F3",
+    "accent": "#B1249F"
+   },
+   "ink": "#1B1740"
+  },
+  "8": {
+   "palette": {
+    "ground": "#1F1A52",
+    "accent": "#1E8F86"
+   },
+   "ink": "#F4EEF8"
+  }
  },
  "why": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
  "approved": [

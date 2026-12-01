@@ -25,4 +25,22 @@ Stake: rate-sensitive stocks and your November gains. Last line: the RBI speaks 
 Closing slide: tomorrow = RBI Friday 4 Dec, Fed 9 Dec (no dates list graphic, per the fresh brief).
 
 ## Structure
-HOOK 1 · LOCK-IN 2 · BODY 1 3 · REHOOK 1 4 · BODY 2 5 · BODY 3 6 · CLOSING 7 · CTA (the solo follow slide) 8
+HOOK: Nifty brakes hard after its best month since 2020
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): Nifty trimmed November's gain
+BODY 1 — insight: holders cashed in before a rate-decision week.
+REHOOK 1: Tata Investment Corporation and Tata Chemicals jumped anyway
+BODY 2 — insight: a listing push lifted two stocks while every sector fell.
+REHOOK 2: About $834 million was added across the group's stocks
+BODY 3 — insight: the rupee held and foreign money kept coming.
+CLOSING: The RBI speaks on 4 December
+CTA: Follow The Rupee Magazine before the next rate decision
+
+## Taste calls
+- Depth (not flat) on slides 2, 4, 5, 7, 8: kept; the light data slides are deliberately calm (split screen, board, typeset note, two bars) and carry hatching and shadow; the post is better with room to read than with a texture wash.
+- Palette rotation on slide 1: the cover's colours live in its own poster color.json (colorist), so slide 1 declares none.
+- Whitespace on slide 2: the split screen and the three-figure strip are one idea; the labels are short.
+
+## Assets
+- Slide 6 photo: Reserve Bank of India, Mumbai (Wikimedia Commons, "Reserve Bank Of India - RBI Mumbai.jpg"), https://upload.wikimedia.org/wikipedia/commons/6/6c/Reserve_Bank_Of_India_-_RBI_Mumbai.jpg ; duotoned from approved colour tokens, no signature or watermark found in the crop.
+- Today's closes are Yahoo-only by editor override (kept off the slides).

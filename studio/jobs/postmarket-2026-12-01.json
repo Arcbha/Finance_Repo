@@ -40,14 +40,18 @@
   {
    "stage": "slides",
    "at": "2026-12-01T10:47:23Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T10:52:30Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "next": "carousel.py render + audit",
- "updated": "2026-12-01T10:47:23Z",
+ "stage": "render",
+ "next": "freshness + desk-editor review, fix slide 3 follow OCR, cover loop",
+ "updated": "2026-12-01T10:52:30Z",
  "branch": "main",
  "where": "github",
  "agent": "builder",
