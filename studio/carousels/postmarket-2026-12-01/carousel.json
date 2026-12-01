@@ -169,7 +169,7 @@
    "textOn": "scrim",
    "follow": "own",
    "chromeInk": "light",
-   "followCarrier": "a ticket stub with notched ends outlined in teal, holding the follow line",
+   "followCarrier": "a light ticket stub with notched ends, ink type, holding the follow line",
    "followStyle": "ticket-stub",
    "chromeColors": {
     "wm": "#F4EEF8",
@@ -184,11 +184,11 @@
    },
    "copy": [
     "Why it fell",
-    "Holders cashed in before rate week.",
-    "November lifted the Sensex 14.18% of its value and the Nifty 13.43%, so holders sold to lock in gains. The RBI decides on 4 December, the Fed on 9 December.",
+    "Analysts saw profit booking.",
+    "Analysts read it as profit booking, selling to bank gains, after November's rise: the Sensex gained 14.18% of its value, the Nifty 13.43%. The RBI decides on 4 December.",
     "Follow The Rupee Magazine for the moves behind the month."
    ],
-   "cite": "notes.md rows 5 (Sensex +14.18%, Nifty +13.43% in November), 8 (RBI 4 Dec), 9 (Fed 9 Dec)"
+   "cite": "notes.md rows 5 (Sensex +14.18%, Nifty +13.43% in November), 8 (RBI 4 Dec)"
   },
   {
    "type": "clip",
@@ -199,14 +199,14 @@
     "ground": "#1F1A52",
     "accent": "#1E8F86"
    },
-   "look": "split-flap-sector-board",
+   "look": "sector-heat-tiles",
    "slot": "data",
    "component": "REHOOK 1",
    "layout": "stack-top-left",
    "medium": "chart",
-   "motif": "board",
+   "motif": "grid",
    "source": "data:sector closes as a departure board",
-   "art": "a split-flap departure board of six sector rows, each with a mulberry bar sized to its fall",
+   "art": "a heat-grid of six hatched-edged sector tiles, each shaded mulberry by the size of its fall",
    "chromeInk": "light",
    "chromeColors": {
     "wm": "#F4EEF8",
@@ -251,11 +251,10 @@
     "Tata group",
     "Tata stocks pop on a listing push.",
     "+9.30%",
-    "Tata Investment Corporation closed 9.30% of its price higher, at ₹649.65.",
-    "Tata Chemicals rose 3.95% of its price, to ₹696.85.",
-    "About $834 million was added across the group's stocks."
+    "Tata Sons, the group's holding company, is moving towards listing.",
+    "That lifted Tata Investment Corporation, which holds group shares, and Tata Chemicals."
    ],
-   "cite": "notes.md row 11 (Tata Investment +9.30% ₹649.65, Tata Chemicals +3.95% ₹696.85; about $834 million added across Tata group stocks)"
+   "cite": "notes.md row 11 (Tata Investment +9.30% ₹649.65, Tata Chemicals +3.95% ₹696.85; Tata Sons listing push)"
   },
   {
    "type": "clip",
@@ -323,15 +322,15 @@
   },
   {
    "type": "end",
-   "look": "bar-staircase-follow",
+   "look": "empty-road-dashed-step",
    "slot": "follow",
    "component": "CTA",
    "layout": "statement",
    "medium": "type",
-   "motif": "type",
+   "motif": "route",
    "source": "follow:own",
    "follow": "own",
-   "art": "a staircase of lit mulberry bars climbing to a dashed last step on an indigo ground",
+   "art": "an empty hatched road with one skid mark running to a single dashed outline step, the RBI day, height unknown",
    "line": "Rates, rupee and the dates that move them.",
    "cta": "Follow The Rupee Magazine before the next rate decision.",
    "clip": {
@@ -355,5 +354,5 @@
    ]
   }
  ],
- "caption": "The Nifty braked after its best month since 2020.\n\nThe Nifty 50 fell 0.98% to 25,893.25. The Sensex closed at 84,483.08 (-0.63%) and Bank Nifty at 64,168.05 (-0.96%). India VIX, the fear gauge, read 15.77. None of the seven sectors we track closed green, with Auto the weakest at -1.96%. Holders cashed in after November added 14.18% to the Sensex and 13.43% to the Nifty.\n\nTwo Tata stocks rose on a listing push: Tata Investment Corporation +9.30% and Tata Chemicals +3.95%. The rupee closed at 92.51 per dollar, and FIIs bought over 1.44 lakh crore rupees of Indian shares in November, a record.\n\nNext: the RBI decides on 4 December (Nomura sees a 50 bp hike, 60% odds; 25 bp is the consensus), and the Fed meets on 9 December.\n\nPhoto: Reserve Bank of India, Mumbai, via Wikimedia Commons. Cover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
+ "caption": "The Nifty braked after its best month since 2020.\n\nThe Nifty 50 fell 0.98% to 25,893.25. The Sensex closed at 84,483.08 (-0.63%) and Bank Nifty at 64,168.05 (-0.96%). India VIX, the fear gauge, read 15.77. None of the seven sectors we track closed green, with Auto the weakest at -1.96%. Analysts read it as profit booking after November added 14.18% to the Sensex and 13.43% to the Nifty.\n\nTwo Tata stocks rose on a listing push: Tata Investment Corporation +9.30% and Tata Chemicals +3.95%. The rupee closed at 92.51 per dollar, and FIIs bought over 1.44 lakh crore rupees of Indian shares in November, a record.\n\nNext: the RBI decides on 4 December (Nomura sees a 50 bp hike, 60% odds; 25 bp is the consensus).\n\nPhoto: Reserve Bank of India, Mumbai, via Wikimedia Commons. Cover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
 }

@@ -28,10 +28,10 @@ Closing slide: tomorrow = RBI Friday 4 Dec, Fed 9 Dec (no dates list graphic, pe
 HOOK: Nifty brakes hard after its best month since 2020
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (contrast): Nifty trimmed November's gain
-BODY 1 — insight: holders cashed in before a rate-decision week.
+BODY 1 — insight: analysts read the fall as profit booking before a rate-decision week.
 REHOOK 1: Tata Investment Corporation and Tata Chemicals jumped anyway
 BODY 2 — insight: a listing push lifted two stocks while every sector fell.
-REHOOK 2: About $834 million was added across the group's stocks
+REHOOK 2: That lifted Tata Investment Corporation, which holds group shares, and Tata Chemicals
 BODY 3 — insight: the rupee held and foreign money kept coming.
 CLOSING: The RBI speaks on 4 December
 CTA: Follow The Rupee Magazine before the next rate decision

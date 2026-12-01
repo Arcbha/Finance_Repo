@@ -68,7 +68,9 @@
   },
   "E008": {
    "name": "skyline of bars along the foot",
-   "aliases": [],
+   "aliases": [
+    "skyline of rising bars along the foot"
+   ],
    "concepts": [
     "bars",
     "foot",
@@ -126,7 +128,8 @@
   "E015": {
    "name": "horizontal bar chart of peers",
    "aliases": [
-    "horizontal bar chart of peers, country tariff bars over a photo (slide 5)"
+    "horizontal bar chart of peers, country tariff bars over a photo (slide 5)",
+    "horizontal bar chart of sector falls"
    ],
    "concepts": [
     "bars",
@@ -651,6 +654,72 @@
     "staircase",
     "value"
    ]
+  },
+  "E063": {
+   "name": "motorbike rider character leaping a gap",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "gap",
+    "leap",
+    "motorbike",
+    "rider"
+   ]
+  },
+  "E064": {
+   "name": "line chart of two closes",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "clos",
+    "line"
+   ]
+  },
+  "E065": {
+   "name": "giant numeral over body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "giant",
+    "numeral"
+   ]
+  },
+  "E066": {
+   "name": "paper note card with stamp",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "document",
+    "note",
+    "stamp"
+   ]
+  },
+  "E067": {
+   "name": "grayscale building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "grayscale",
+    "photo"
+   ]
+  },
+  "E068": {
+   "name": "two side-by-side bars comparison",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "comparison",
+    "side-by-side"
+   ]
+  },
+  "E069": {
+   "name": "dashed question-mark box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "dashed",
+    "question-mark"
+   ]
   }
  },
  "posts": {
@@ -823,6 +892,30 @@
     "stock list rows with percent changes beside a vertical photo strip (slide 6)",
     "two-option comparison above the yes/no comment pill (slide 7)",
     "film grain over photographic grounds"
+   ]
+  },
+  "postmarket-2026-12-01": {
+   "elements": [
+    "E063",
+    "E008",
+    "E015",
+    "E064",
+    "E065",
+    "E066",
+    "E067",
+    "E068",
+    "E069"
+   ],
+   "phrases": [
+    "motorbike rider character leaping a gap",
+    "skyline of rising bars along the foot",
+    "horizontal bar chart of sector falls",
+    "line chart of two closes",
+    "giant numeral over body",
+    "paper note card with stamp",
+    "grayscale building photo",
+    "two side-by-side bars comparison",
+    "dashed question-mark box"
    ]
   }
  }
