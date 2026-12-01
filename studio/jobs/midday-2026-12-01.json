@@ -34,14 +34,18 @@
   {
    "stage": "render",
    "at": "2026-12-01T08:17:33Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T08:39:40Z"
   }
  ],
  "command": "/deepdive midday 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
  "stage": "render",
- "next": "wait cover loop, carousel.py render+audit, report",
- "updated": "2026-12-01T08:17:33Z",
+ "next": "orchestrator: freshness review, desk-editor; cover Depth gate (slide 1 flat 58%) needs a stronger cover ground gradient + loop re-render (25 min)",
+ "updated": "2026-12-01T08:39:40Z",
  "branch": "main",
  "where": "github",
  "agent": "director",

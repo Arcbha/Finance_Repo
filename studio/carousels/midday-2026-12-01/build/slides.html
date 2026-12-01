@@ -60,8 +60,8 @@
 
   /* 7: a photo in a frame */
   #s7{}
-  #s7 .frame{position:absolute;left:72px;top:452px;width:936px;height:200px;overflow:hidden;box-shadow:0 22px 44px var(--shadow);border:10px solid var(--hon);box-sizing:border-box;background:var(--deep)}
-  #s7 .frame img{position:absolute;left:-30px;top:-120px;width:1010px}
+  #s7 .frame{position:absolute;left:72px;top:452px;width:936px;height:260px;overflow:hidden;box-shadow:0 22px 44px var(--shadow);border:10px solid var(--hon);box-sizing:border-box;background:var(--deep)}
+  #s7 .frame img{position:absolute;left:-30px;top:-100px;width:1010px}
   #s7 .frame .pk{position:absolute;inset:0;background-image:radial-gradient(var(--acc) 2.4px,transparent 3px);background-size:12px 12px;mix-blend-mode:multiply;opacity:.4}
   #s7 .cta{position:absolute;left:72px;width:936px;box-sizing:border-box;padding:22px 32px;background:var(--gr);color:var(--hon);font:700 44px/1.15 'Satoshi',sans-serif;text-wrap:balance}
 
@@ -143,15 +143,15 @@
 
 <!-- ================= 7 · the factory gate ================= -->
 <section class="s" id="s7">
-  <div class="k" style="top:150px">Zoom in: one carmaker</div>
+  <div class="k" style="top:150px">GST passes to buyers and stays outside profit</div>
   <div class="h" style="top:214px">GST is paid at the<br>factory gate.</div>
   <div class="frame" data-t="object"><img src="showroom-duo.jpg" alt=""><div class="pk"></div></div>
-  <div class="t" style="left:72px;top:676px;width:440px">Maruti Suzuki India Limited: cars sent to dealers, Oct</div>
-  <div class="fig" style="left:72px;top:768px;color:var(--gr)">+25%</div>
-  <div class="t" style="left:578px;top:676px;width:420px">All vehicles sold to buyers in India, Oct</div>
-  <div class="fig" style="left:578px;top:768px;color:var(--accI)">−23.8%</div>
-  <div class="b" style="top:846px;width:936px">GST passes to buyers, not into profit. Shares of Maruti Suzuki India Limited rose 20.8%, Nifty Auto 10.9%, 30 Oct to 27 Nov.</div>
-  <div class="cta" style="top:1030px">Come back in early January: December’s number tests Diwali.</div>
+  <div class="t" style="left:72px;top:736px;white-space:nowrap">Maruti Suzuki India Limited dispatches</div>
+  <div class="fig" style="left:72px;top:796px;color:var(--gr)">+25%</div>
+  <div class="t" style="left:620px;top:736px;white-space:nowrap">All vehicles sold in India</div>
+  <div class="fig" style="left:620px;top:796px;color:var(--accI)">−23.8%</div>
+  <div class="b" style="top:874px;width:936px">Shares of Maruti Suzuki India Limited rose 20.8%, Nifty Auto 10.9%, 30 Oct–27 Nov.</div>
+  <div class="cta" style="top:1052px">Come back in early January: December’s number tests Diwali.</div>
 </section>
 
 <!-- ================= 8 · the press sheet (follow) ================= -->
@@ -180,7 +180,7 @@ for (let n = 2; n <= 8; n++) {
   sec.style.background = `linear-gradient(168deg, ${rp[0]} 0%, ${rp[1]} 38%, ${rp[2]} 78%, ${rp[3]} 100%)`;
   const v = document.createElement('div'); v.className = 'vig';
   const lit = [2, 4, 6].includes(n)
-    ? `radial-gradient(ellipse 70% 55% at 80% 30%, ${C.halftone_green}, rgba(0,0,0,0) 70%), radial-gradient(ellipse 60% 40% at 15% 95%, rgba(255,46,126,0.30), rgba(0,0,0,0) 70%)`
+    ? `radial-gradient(ellipse 70% 55% at 80% 30%, ${C.halftone_green}, rgba(0,0,0,0) 70%), radial-gradient(ellipse 50% 40% at 15% 55%, ${C.halftone_green}, rgba(0,0,0,0) 70%), radial-gradient(ellipse 60% 40% at 15% 95%, rgba(255,46,126,0.30), rgba(0,0,0,0) 70%)`
     : `radial-gradient(ellipse 70% 50% at 85% 12%, rgba(255,46,126,0.30), rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(13,42,34,0.35) 100%)`;
   v.style.background = `radial-gradient(ellipse 85% 70% at 38% 38%, rgba(0,0,0,0) 40%, ${pl.vignette} 130%), ${lit}`;
   sec.insertBefore(v, sec.querySelector('.k, .h, .crop'));
