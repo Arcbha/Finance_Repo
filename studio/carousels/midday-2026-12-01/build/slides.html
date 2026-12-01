@@ -1,0 +1,215 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Midday deep dive: GST November 2026, the 27% and the 8%</title>
+<script type="importmap">{"imports":{"three":"/engine/runtime/vendor/three/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/shader.js"></script>
+<!-- Every colour comes from color.json (window.C injected by the renderer, mapped to CSS variables below). No hex typed here. -->
+<style>
+  html,body{margin:0;padding:0;background:#000}
+  .s{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',system-ui,sans-serif;color:var(--ink)}
+  .s.on{display:block}
+  .abs{position:absolute}
+  canvas.bg{position:absolute;left:0;top:0;width:1080px;height:1350px}
+  .k{position:absolute;left:72px;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft);white-space:nowrap}
+  .h{position:absolute;left:72px;width:936px;font:800 96px/102px 'Bricolage Grotesque','Satoshi',sans-serif;font-stretch:88%;letter-spacing:0;color:var(--ink)}
+  .h em{font-style:normal;color:var(--accI)}
+  .b{position:absolute;left:72px;width:880px;font:600 44px/1.15 'Satoshi',sans-serif;color:var(--ink);text-wrap:balance}
+  .open{position:absolute;left:72px;width:936px;font:700 44px/1.15 'Satoshi',sans-serif;color:var(--accI);text-wrap:balance}
+  .t{position:absolute;font:600 28px/1.2 'Satoshi',sans-serif;color:var(--soft)}
+  .hero{position:absolute;font:800 250px/.84 'Bricolage Grotesque','Satoshi',sans-serif;font-stretch:84%;letter-spacing:0;white-space:nowrap}
+  .fig{position:absolute;font:800 44px/1.1 'Bricolage Grotesque','Satoshi',sans-serif;font-stretch:88%;white-space:nowrap}
+
+  /* 2: two printed numbers on a split page */
+  #s2{background:var(--base)}
+  #s2 .hero{left:72px;top:476px;color:var(--acc)}
+  #s2 .hero.ov{color:var(--gr);mix-blend-mode:multiply;transform:translate(10px,8px);opacity:.85}
+  #s2 .rule{position:absolute;left:540px;top:790px;width:2px;height:190px;background:var(--hair)}
+
+  /* 3: the art, text on open space */
+  #s3{background:var(--pink)}
+  #s3 img{position:absolute;left:0;top:0;width:1080px;height:1350px}
+  #s3 .foot{position:absolute;left:72px;top:1112px;border:3px dashed var(--gr);padding:12px 22px;background:var(--pink);font:700 28px/1.2 'Satoshi',sans-serif;color:var(--gr);white-space:nowrap}
+
+  /* 4: two tanks (3D) */
+  #s4{background:linear-gradient(180deg,var(--deep) 0%,var(--deep2) 100%);color:var(--hon)}
+  #s4 .k,#s4 .t{color:var(--sup)}
+  #s4 .h,#s4 .b{color:var(--hon)}
+  #s4 .open{color:var(--accG)}
+  #art4{position:absolute;left:0;top:566px;width:1080px;height:430px}
+  #s4 .hero{font-size:150px;color:var(--acc)}
+
+  /* 5: wild — two inks, one hard edge */
+  #s5{background:var(--field)}
+  #s5 .half{position:absolute;top:470px;height:420px;width:468px}
+  #s5 .l{left:72px;background:var(--hpink);}
+  #s5 .r{left:540px;background:var(--hgreen);}
+  #s5 .dots{position:absolute;inset:0;background-size:14px 14px;opacity:.55}
+  #s5 .l .dots{background-image:radial-gradient(var(--acc) 3.2px,transparent 3.8px)}
+  #s5 .r .dots{background-image:radial-gradient(var(--gr) 3.2px,transparent 3.8px);background-position:7px 7px}
+  #s5 .hero{font-size:168px;top:500px}
+  #s5 .fig{font-size:96px;line-height:.95}
+
+  /* 6: the green field and a hundred squares */
+  #s6{background:var(--gr);color:var(--hon)}
+  #s6 .k{color:var(--sup)} #s6 .h,#s6 .b{color:var(--hon)} #s6 .t{color:var(--sup)}
+  #s6 .hero{color:var(--accG);font-size:200px}
+  #s6 .open{color:var(--accG)}
+  .cell{position:absolute;width:26px;height:26px}
+
+  /* 7: a photo in a frame */
+  #s7{background:var(--base)}
+  #s7 .frame{position:absolute;left:72px;top:452px;width:936px;height:330px;overflow:hidden;box-shadow:0 22px 44px var(--shadow);border:10px solid var(--hon);box-sizing:border-box;background:var(--deep)}
+  #s7 .frame img{position:absolute;left:-30px;top:-58px;width:1010px}
+  #s7 .frame .pk{position:absolute;inset:0;background-image:radial-gradient(var(--acc) 2.4px,transparent 3px);background-size:12px 12px;mix-blend-mode:multiply;opacity:.4}
+  #s7 .cta{position:absolute;left:72px;width:936px;box-sizing:border-box;padding:22px 32px;background:var(--gr);color:var(--hon);font:700 44px/1.15 'Satoshi',sans-serif;text-wrap:balance}
+
+  /* 8: the press sheet */
+  #s8{background:var(--pink)}
+  #s8 .h{text-align:center;left:72px}
+  #s8 .b{text-align:center;left:140px;width:800px;color:var(--soft)}
+  .crop{position:absolute;background:var(--ink)}
+  .bar{position:absolute;height:36px}
+</style></head>
+<body>
+
+<!-- ================= 2 · lock-in ================= -->
+<section class="s" id="s2">
+  <canvas class="bg" id="bg2" width="1080" height="1350"></canvas>
+  <div class="k" style="top:150px">1 December · November’s collection</div>
+  <div class="h" style="top:214px">Tax collected hit<br><em>₹2.17 lakh crore.</em></div>
+  <div class="hero ov" data-t="object">₹46,000</div>
+  <div class="hero">₹46,000</div>
+  <div class="t" style="left:72px;top:690px">crore more than a year ago</div>
+  <div class="rule"></div>
+  <div class="t" style="left:72px;top:800px">November 2025</div>
+  <div class="fig" style="left:72px;top:838px;color:var(--soft)">₹1.70 lakh crore</div>
+  <div class="t" style="left:578px;top:800px">November 2026</div>
+  <div class="fig" style="left:578px;top:838px;color:var(--gr)">₹2.17 lakh crore</div>
+  <div class="open" style="top:1030px">So where did the extra ₹46,000 crore come from?</div>
+</section>
+
+<!-- ================= 3 · signature + follow ================= -->
+<section class="s" id="s3">
+  <img src="../../../posters/midday-2026-12-01-s3/poster.png" alt="">
+  <div class="k" style="top:150px">Where the extra went</div>
+  <div class="h" style="top:214px">The 27% counts money before refunds.</div>
+  <div class="b" style="top:442px;width:860px">Nearly half of the extra went back to businesses. Imports and a weak year-ago month did most of the rest.</div>
+  <div class="open" style="top:700px">Start with the money that went back.</div>
+  <div class="foot">Follow The Rupee Magazine to see where the money really went.</div>
+</section>
+
+<!-- ================= 4 · the refund drain (3D) ================= -->
+<section class="s" id="s4">
+  <div class="k" style="top:150px">Refunds</div>
+  <div class="h" style="top:214px">A refund is tax handed back.</div>
+  <div class="b" style="top:432px;width:900px">Mostly to exporters, and to firms whose inputs are taxed more than what they sell.</div>
+  <div id="art4"></div>
+  <div class="t" style="left:72px;top:1010px">Nov 2025, handed back per ₹100</div>
+  <div class="fig" style="left:72px;top:1046px;color:var(--hon)">₹7</div>
+  <div class="t" style="left:578px;top:1010px">Nov 2026, handed back per ₹100</div>
+  <div class="fig" style="left:578px;top:1046px;color:var(--acc)">₹18</div>
+  <div class="open" style="top:1124px">And last November was no normal month.</div>
+</section>
+
+<!-- ================= 5 · wild: two inks, one edge ================= -->
+<section class="s" id="s5">
+  <canvas class="bg" id="bg5" width="1080" height="1350"></canvas>
+  <div class="k" style="top:150px">The base year</div>
+  <div class="h" style="top:214px">Last November was a dented month.</div>
+  <div class="half l"><div class="dots"></div></div>
+  <div class="half r"><div class="dots"></div></div>
+  <div class="t" style="left:96px;top:500px;color:var(--ink)">Home collections, Nov 2025</div>
+  <div class="hero" style="left:96px;top:556px;color:var(--ink)">−2.3%</div>
+  <div class="t" style="left:564px;top:500px;color:var(--ink)">Import tax, Nov 2026</div>
+  <div class="fig" style="left:564px;top:556px;font-size:96px;color:var(--ink)">+40.7%</div>
+  <div class="b" style="top:930px;width:900px">GST was cut on 375 items in September 2025. Imports did the rest, with record oil and gold.</div>
+  <div class="open" style="top:1100px">So what did the government actually keep?</div>
+</section>
+
+<!-- ================= 6 · what stayed ================= -->
+<section class="s" id="s6">
+  <div class="k" style="top:150px">What stayed</div>
+  <div class="h" style="top:214px">Home sales left ₹1.25 lakh crore.</div>
+  <div class="hero" style="left:72px;top:446px">+8.2%</div>
+  <div class="t" style="left:72px;top:624px">after refunds, from sales inside India</div>
+  <div class="t" style="left:72px;top:676px;color:var(--hon)">Of every ₹100 the headline added:</div>
+  <div id="grid6"></div>
+  <div class="fig" style="left:450px;top:740px;color:var(--sup)">₹55 stayed</div>
+  <div class="fig" style="left:450px;top:940px;color:var(--accG)">₹45 went back as refunds</div>
+  <div class="open" style="top:1072px;width:936px">So why did one carmaker’s numbers look like a festival?</div>
+</section>
+
+<!-- ================= 7 · the factory gate ================= -->
+<section class="s" id="s7">
+  <div class="k" style="top:150px">Zoom in: one carmaker</div>
+  <div class="h" style="top:214px">GST is paid at the<br>factory gate.</div>
+  <div class="frame" data-t="object"><img src="showroom-duo.jpg" alt=""><div class="pk"></div></div>
+  <div class="t" style="left:72px;top:812px">Maruti Suzuki dispatches, Oct</div>
+  <div class="fig" style="left:72px;top:848px;color:var(--gr)">+25%</div>
+  <div class="t" style="left:540px;top:812px">All vehicles sold in India, Oct</div>
+  <div class="fig" style="left:540px;top:848px;color:var(--accI)">−23.8%</div>
+  <div class="b" style="top:928px;width:936px">Maruti Suzuki India Limited shares: +20.8%, 30 Oct to 27 Nov.</div>
+  <div class="cta" style="top:1060px">Come back in early January: December’s number tests Diwali.</div>
+</section>
+
+<!-- ================= 8 · the press sheet (follow) ================= -->
+<section class="s" id="s8">
+  <canvas class="bg" id="bg8" width="1080" height="1350"></canvas>
+  <div class="crop" style="left:72px;top:150px;width:60px;height:2px"></div><div class="crop" style="left:72px;top:150px;width:2px;height:60px"></div>
+  <div class="crop" style="left:948px;top:150px;width:60px;height:2px"></div><div class="crop" style="left:1006px;top:150px;width:2px;height:60px"></div>
+  <div class="crop" style="left:72px;top:1118px;width:60px;height:2px"></div><div class="crop" style="left:72px;top:1060px;width:2px;height:60px"></div>
+  <div class="crop" style="left:948px;top:1118px;width:60px;height:2px"></div><div class="crop" style="left:1006px;top:1060px;width:2px;height:60px"></div>
+  <div class="h" style="top:300px">The 27% was the headline. The 8% was the news.</div>
+  <div class="b" style="top:690px">Follow The Rupee Magazine for the number under the number.</div>
+  <div class="bar" style="left:140px;top:930px;width:370px;background:var(--acc)"></div>
+  <div class="bar" style="left:570px;top:930px;width:370px;background:var(--gr)"></div>
+</section>
+
+<script>
+const C = window.C;
+const R = document.documentElement.style;
+const V = {ink:C.type, soft:C.type_soft, acc:C.accent, accI:C.accent_ink, gr:C.counter, sup:C.support, base:C.base, pink:C.ground[1],
+  field:C.field, deep:C.deep, deep2:C.deep, hon:C.type_on_dark, accG:C.accent_on_green, hair:C.hairline, hpink:C.halftone_pink.replace('0.55','0.12'),
+  hgreen:C.halftone_green.replace('0.55','0.12'), shadow:'rgba(13,42,34,0.35)'};
+for (const k in V) R.setProperty('--' + k, V[k]);
+function show(n){ document.querySelectorAll('.s').forEach(e => e.classList.remove('on')); document.getElementById('s' + n).classList.add('on'); }
+window.show = show;
+// shader grounds
+try {
+  Shader.paint(document.getElementById('bg2'), 'paper', {colors:[C.base, C.ground[0], C.field, C.base], seed:4, scale:1.4});
+  Shader.paint(document.getElementById('bg5'), 'riso',  {colors:[C.field, C.support, C.base, C.counter], seed:9, scale:2.6});
+  Shader.paint(document.getElementById('bg8'), 'paper', {colors:[C.ground[1], C.ground[1], C.base, C.ground[1]], seed:12, scale:1.2});
+} catch (e) { console.error(e); }
+// the hundred squares: 55 stayed (mint), 45 handed back (pink)
+(() => {
+  const g = document.getElementById('grid6'); let h = '';
+  for (let i = 0; i < 100; i++) {
+    const col = i % 10, row = Math.floor(i / 10);
+    const stayed = (row * 10 + col) < 55;
+    h += `<div class="cell" style="left:${72 + col * 32}px;top:${724 + row * 32}px;background:${stayed ? C.support : C.accent_on_green}"></div>`;
+  }
+  g.outerHTML = '<div>' + h + '</div>';
+})();
+// 3D tanks (slide 4), created once the slide is shown
+window.init4 = async () => {
+  const { Stage3D } = await import('/engine/runtime/stage3d.js');
+  const s = await Stage3D.create({ el: document.getElementById('art4'), width: 1080, height: 430, palette: C, light: 'soft',
+    camera: { fov: 28, pos: [0, 2.3, 7.6], look: [0, 1.5, 0] }, ground: 'shadow' });
+  const H = 3.0, W = 1.9, D = 1.3;
+  for (const [x, share] of [[-2.2, 0.07], [1.9, 0.18]]) {
+    const pink = H * share, kept = H * (1 - share);
+    s.slab([W, pink, D], { material: 'paper', color: C.accent, pos: [x, pink / 2, 0] });
+    s.slab([W, kept, D], { material: 'paper', color: C.counter, pos: [x, pink + kept / 2, 0] });
+    s.slab([W + 0.22, 0.12, D + 0.22], { material: 'plastic', color: C.type_soft, pos: [x, -0.06, 0] });
+  }
+  // the valve: a pipe out of the right tank, and the pink pool it feeds
+  s.slab([1.3, 0.22, 0.3], { material: 'plastic', color: C.accent, pos: [3.2, 0.2, 0.2] });
+  s.slab([0.7, 0.05, 0.9], { material: 'paper', color: C.accent, pos: [3.25, 0.03, 0.9] });
+  window.posterReady = () => s.render();
+  await s.render();
+  window.ready4 = true;
+};
+window.posterReady = window.posterReady || (async () => {});
+</script>
+</body></html>
