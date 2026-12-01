@@ -5,7 +5,7 @@
   "item": "2026-12-01-midday",
   "prefer": "B",
   "added": "2026-12-01T12:33:13+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "kicked_at": "2026-12-01T12:33:19+05:30",
   "started": "2026-12-01T14:45:51+05:30",
@@ -14,7 +14,7 @@
   "retry_at": "2026-12-01T14:43:54+05:30",
   "fail_retries": 1,
   "avoid": "B",
-  "finished": "2026-12-01T14:43:54+05:30",
+  "finished": "2026-12-01T14:57:33+05:30",
   "cost": {
     "session_pct": 101.0,
     "weekly_pct": 9.0,
@@ -47,5 +47,6 @@
     "window_reset": true,
     "finished": "2026-12-01T09:13:49+00:00",
     "kind": "midday"
-  }
+  },
+  "error": "You've hit your 5-hour limit · resets 5:40pm (Asia/Kolkata)"
 }
