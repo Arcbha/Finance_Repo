@@ -307,14 +307,18 @@ def layout_problems(slug, slides):
     return probs, c
 
 
-def medium_problems(slides):
-    """ONE MEDIUM was a root cause of repetition (E-077): every slide hand-drawn SVG → circles, arcs, bars, glows"""
+def medium_problems(slides, series=False):
+    """ONE MEDIUM was a root cause of repetition (E-077): every slide hand-drawn SVG → circles, arcs, bars, glows.
+    series=True (the cover is built on the editor's artwork, editor 2026-12-01): the post is ONE artist's series in that art's
+    medium — the mix rules don't apply (they pushed the origami post off the paper); gate "Same artist" judges it instead."""
     from collections import Counter
     bad = [f"{i}:{s.get('medium') or '—'}" for i, s in enumerate(slides, 1) if s.get("medium") not in MEDIA]
     c = Counter(s.get("medium") for s in slides if s.get("medium") in MEDIA)
     probs = []
     if bad:
         probs.append("missing/unknown medium " + ", ".join(bad))
+    if series:
+        return probs, c
     if len(c) < 3:
         probs.append(f"{len(c)} media ({', '.join(c) or '—'}), want ≥ 3")
     over = [f"{k}×{v}" for k, v in c.items() if v > 4]
@@ -1010,6 +1014,21 @@ def ladder_problems(items):
     return bad
 
 
+COVER_MOTION_SINCE = "2026-12-01T10:00:00Z"
+
+
+def video_motion(path, seconds=4.0):
+    """(peak, mean) share of the frame that moves in the first seconds of a video slide — engine/poster.py loop_motion"""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-t", str(seconds), "-i", str(path), "-vf", "scale=216:270,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True).stdout
+    if not raw:
+        return None
+    F = np.frombuffer(raw, np.uint8).reshape(-1, 270, 216).astype(float)
+    a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
+    return float(a.max()), float(a.mean())
+
+
 def depth_of(path):
     """the reels' Netflix-vs-Discovery measure (style_audit.py, T17) on one slide: flat share + cinema score"""
     import numpy as np
@@ -1530,7 +1549,7 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
     else:                                            # editor 2026-11-27: follow on slide 3 AND the solo follow slide last
         check("Closes on the follow slide", slides[-1]["type"] == "end" and bool(slides[-1].get("follow")), slides[-1]["type"] + (" + follow" if slides[-1].get("follow") else ""),
-              "the last slide is the solo follow slide (`end` + `follow`); the closing + CTA slide is second-last")
+              "the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last")
     cw = words(slides[0].get("title", ""))
     check("Cover headline", cw <= LIMITS["cover_words"], f"{cw} words", f"≤ {LIMITS['cover_words']}")
     # no short forms on the cover (editor 2026-11-29: "Why build the market means what? What market, which market? Don't use short
@@ -1775,6 +1794,18 @@ def audit(slug, d, spec, slides, theme, meas):
         dp_seen.append(f"{i}: {m_['cinema']:.1f}/{m_['flat']:.0%}")
         if m_["flat"] > 0.55 or m_["cinema"] < 1.6:
             dp_bad.append(f"slide {i} flat {m_['flat']:.0%} · cinema {m_['cinema']:.2f}")
+    # cover motion (editor 2026-12-01: "the initial slides needs to have motion, probably a good visible motion"): slide 1 is a
+    # moving cover on every post made from now on, and the move is big enough to see on a phone (engine/poster.py loop_motion)
+    try:
+        _idx = json.loads((ROOT / "studio/previews/index.json").read_text())
+    except (OSError, ValueError):
+        _idx = {}
+    if created_of(slug, _idx, spec) >= COVER_MOTION_SINCE and not (spec.get("editorOverrides") or {}).get("stillCover"):
+        f1 = d / "out" / "01.mp4"
+        mv = video_motion(f1) if is_video(slides[0]) and f1.exists() else None
+        good = bool(mv) and mv[0] >= 0.10 and mv[1] >= 0.05
+        check("Cover moves", good, (f"peak {mv[0]:.0%} · mean {mv[1]:.0%} of the frame moves" if mv else "slide 1 is a still"),
+              "slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)")
     check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
           "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
     # plain English on explainer / proof / data / receipt slides
@@ -1970,19 +2001,19 @@ def audit(slug, d, spec, slides, theme, meas):
                 prev = [n for n, o in hist[:rule["rest"]] if any(r.search(heading_of(o, j).strip()) for j in range(1, len(o["slides"]) + 1))]
                 if prev:
                     hb.append(f"slide {mine[0]} '{heading_of(spec, mine[0])}' — '{rule['id']}' rests {rule['rest']} posts (used by {', '.join(prev)})")
-        ck = spec.get("ctaKind")
+        ck = spec.get("ctaKind")       # editor 2026-12-01: no CTA line on the second-last slide → no ctaKind; only an old post carries one
         def cta_kind(o):
             if o.get("ctaKind"):
                 return o["ctaKind"]
             c = " ".join(str(sl.get("cta", "")) for sl in o["slides"][:-1])
             return "save-question" if re.match(r"\s*save this", c, re.I) else ("send-to" if re.search(r"send this", c, re.I) else None)
         prev_ck = [cta_kind(o) for _, o in hist[:SH["ctaRest"]]]
-        if ck not in SH["ctaKinds"]:
+        if ck and ck not in SH["ctaKinds"]:
             hb.append(f"ctaKind '{ck}' — one of {', '.join(SH['ctaKinds'])}")
-        elif ck in prev_ck:
+        elif ck and ck in prev_ck:
             hb.append(f"ctaKind '{ck}' used by the last {SH['ctaRest']} posts")
-        check("Headline + CTA rest", not hb, "; ".join(hb) or f"no resting headline pattern · CTA {ck} (last: {', '.join(str(x) for x in prev_ck)})",
-              "template headlines ('Three simple reasons.') rest 3 posts; the CTA kind rotates, never the same as the last 2 posts (SHAPES §6)")
+        check("Headline + CTA rest", not hb, "; ".join(hb) or "no resting headline pattern" + (f" · CTA {ck}" if ck else " · no CTA line (editor 2026-12-01)"),
+              "template headlines ('Three simple reasons.') rest 3 posts (SHAPES §6); no CTA line on the second-last slide since 2026-12-01")
         # 8b · the editor's artwork shelf was looked at (editor 2026-11-29: "did it use any reference artwork from the app"): the cover
         # records the bookmark it took, or "none" + why (COVER-PLAYBOOK §7e: chosen by fit, never forced)
         sh_ = spec.get("artShelf") or {}
@@ -2122,8 +2153,11 @@ def audit(slug, d, spec, slides, theme, meas):
     if follow_rule and no_receipt and len(slides) >= 4:
         # editor 2026-11-27: no summary slide — closing + CTA second-last, the solo follow slide last
         rc = [i + 1 for i, s in enumerate(slides) if s.get("receipt") or s.get("slot") in ("receipt", "summary", "recap")]
-        if rc: fw.append(f"slide {', '.join(map(str, rc))} is a summary/receipt slide — not used any more (editor 2026-11-27): end on the closing + CTA slide")
-        if not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta` (closing + CTA, then the solo follow slide)")
+        if rc: fw.append(f"slide {', '.join(map(str, rc))} is a summary/receipt slide — not used any more (editor 2026-11-27): end on the closing slide")
+        # editor 2026-12-01: "remove the tag that we put in second last slide — Come back or see it in this month type… that's
+        # irrelevant": the second-last slide is the closing only; the solo follow slide is the post's one ask
+        if slides[-2].get("cta") and not ovr.get("ctaOnSecondLast"):
+            fw.append("the second-last slide carries a `cta` line (\"Come back in January…\") — removed since 2026-12-01: closing only, then the solo follow slide")
     elif follow_rule and len(slides) >= 4:
         # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
         if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
@@ -2223,7 +2257,7 @@ def audit(slug, d, spec, slides, theme, meas):
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
               "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)")
-    check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing + CTA second-last · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
+    check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing second-last (no CTA line) · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
           "studio/COVER-PLAYBOOK.md §3: one job per slide")
     # the visual matrix (studio/VISUAL-MATRIX.md §3)
     slots = [s.get("slot") for s in slides]
@@ -2273,8 +2307,18 @@ def audit(slug, d, spec, slides, theme, meas):
         lp_, lc_ = layout_problems(slug, slides)
         check("Layout rotation", not lp_, "; ".join(lp_) or " · ".join(f"{k} {v}" for k, v in lc_.items()),
               "every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30)")
-        mp, mc = medium_problems(slides)
-        check("Medium mix", not mp, "; ".join(mp) or " · ".join(f"{k} {v}" for k, v in mc.items()),
+        ct_ = dict(slides[0].get("coverTest") or {})
+        if slides[0].get("poster"):
+            pj_ = ROOT / "studio/posters" / slides[0]["poster"] / "poster.json"
+            if pj_.exists():
+                ct_ = {**(json.loads(pj_.read_text()).get("coverTest") or {}), **ct_}
+        try:
+            _idx2 = json.loads((ROOT / "studio/previews/index.json").read_text())
+        except (OSError, ValueError):
+            _idx2 = {}
+        series_ = ct_.get("mode") in ("keep", "reimagine") and created_of(slug, _idx2, spec) >= COVER_MOTION_SINCE
+        mp, mc = medium_problems(slides, series_)
+        check("Medium mix", not mp, ("; ".join(mp) or ("one artist's series in the cover art's medium — " if series_ else "") + " · ".join(f"{k} {v}" for k, v in mc.items())),
               f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
         # the whole post speaks the cover's language (editor 2026-11-30, E-080, on the tote cover: "Redo the full carousel" in the photo's
         # look): when the cover is built on an editor picture that is a photo (coverTest.mode keep|reimagine, artMedium photo), the
@@ -2290,6 +2334,19 @@ def audit(slug, d, spec, slides, theme, meas):
                   f"slide(s) {', '.join(drawn_)} are flat drawn illustration next to a photo cover",
                   "COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; "
                   "no flat code-drawn illustration beside it (editor 2026-11-30)")
+        if series_:
+            # editor 2026-12-01 (the origami post, again after the tote): "It should be like the original art guy created the 2
+            # pieces of artwork, one we used and one which is saved" — every picture slide is made by the same artist, in the
+            # art's own medium and material; the data is built from that material too (paper strips, folded numerals, cut-outs)
+            lang_ = ct_.get("language") or {}
+            off_ = [f"{i}:{s_.get('medium')}" for i, s_ in enumerate(slides[1:-1], 2) if s_.get("medium") not in ("editor-art", "type")
+                    and not (s_.get("medium") == "photo" and str(ct_.get("artMedium", "")).lower() == "photo")]
+            noart_ = [] if lang_.get("medium") and lang_.get("kept") else ["coverTest.language {medium, kept} missing"]
+            check("Same artist", not off_ and not noart_, "; ".join(noart_ + ([f"slide(s) {', '.join(off_)} leave the cover art's medium ({lang_.get('medium', '?')})"] if off_ else []))
+                  or f"slides 2–{len(slides) - 1} in the art's medium ({lang_.get('medium')}) · editor-art",
+                  "a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light "
+                  "and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art "
+                  "(COVER-PLAYBOOK §7g, editor 2026-12-01)")
         import sameness
         for name, ok, seen, want in sameness.problems(slug):
             check(name, ok, seen, want)
@@ -2367,6 +2424,9 @@ def preview(slug, d, spec, files, ok):
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
              "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
              **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
+    old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
+    if old and old.get("cost") and not entry.get("cost"):
+        entry["cost"] = old["cost"]                 # the Claude session % stays on the post when it is re-rendered (editor 2026-12-01)
     idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]
     idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
     idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")

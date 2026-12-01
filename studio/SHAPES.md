@@ -64,7 +64,7 @@ Gate "Art carries facts". The poster-artist and the desk-editor check by eye tha
 - **The editor's artwork shelf is always looked at** (editor 2026-11-29): `schedule.py art auto` → the poster-artist chooses a bookmark by fit or none; carousel.json `artShelf` {bookmark | "none", why}. Gate "Artwork shelf". Skipping the shelf and drawing our own is fine (editor 2026-11-29: "Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context") — the own art must be visually appealing AND carry the story's context.
 
 ## 5. The cover loop (motion)
-A deep dive's cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
+**Every carousel's cover moves from 2026-12-01** (editor: "the initial slides needs to have motion, probably a good visible motion"; gate "Cover moves": ≥ 10 % of the frame moves at the peak, ≥ 5 % on average). A cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
 motion returns to it at 1: a drift, a breathing light, the character's one gesture — never text moving), then
 **Shot once, last** (audit 2026-12-01): every cover fix and gate (Depth is measured on the still by `poster.py render`) happens on the still while slide 1 has no `clip`; only after the audit, freshness and desk-editor PASS run `python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4` (fails if frame 0 ≠ poster.png). Slide 1:
 `{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4", "from": 0, "to": 4}, "hold": 2.5, …}`.
@@ -75,8 +75,8 @@ The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundup
 - **Screenshot test:** one slide is built to be forwarded alone on WhatsApp (stands without the post: the claim, the number, our
   wordmark). `screenshot` {slide, why}; the desk-editor names it in its final.
 - **Headline rest list** (`studio/shapes.json` `headlineRest`): count-list headlines ("Three simple reasons.", "Watch three things.")
-  rest 3 posts. **CTA rotation:** `ctaKind` (save-question · send-to · prediction · quiz-answer · comment-pick · come-back) never the
-  same as the last 2 posts. Gate "Headline + CTA rest".
+  rest 3 posts. **No CTA line** (editor 2026-12-01: "remove the tag that we put in second last slide —
+  Come back or see it in this month type… that's irrelevant"): slide 7 has no `cta` and the post no `ctaKind`; the solo follow slide is the ask. Gate "Headline + CTA rest".
 
 ## 7. Pilots and tuning
 Pilot 1: `evening-2026-11-29-2` (case-file, SEBI's pre-IPO exchange). Then your-money and panorama. After each pilot the editor's

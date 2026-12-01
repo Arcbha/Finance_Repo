@@ -42,11 +42,11 @@ Rules for this unattended run:
 - Never spend ElevenLabs or other paid media credits; a reel is built in visual mode only (no voice).
 - Never name or show the news source on screen (T36). No buy/sell calls.
 - Use `python3 engine/jobs.py start|stage|done {{SLUG}} …` as the command says; a push from here will fail (no git credentials) — that is expected: the workflow saves everything when you finish.
-- Fix audit failures by the command's loop (at most 3), never by weakening a gate. If a gate still fails, finish anyway and say which.
+- Fix audit failures in carousel.md step 5's batched rounds (audit + freshness + desk-editor findings together, at most 2 rounds), never one finding at a time and never by weakening a gate. If a gate still fails, finish anyway and say which. Target: one carousel ≤ 50 % of a 5-hour session (editor 2026-12-01; the post's line in Studio shows it).
 - Do not post anywhere, do not open pull requests.
 - **Long renders in the foreground, never polled** (audit 2026-12-01: midday-2026-12-01 re-read 29.5M tokens of context while it waited on renders): run `engine/carousel.py`, `engine/poster.py render|loop` and `engine/render.py` as ONE foreground Bash call with `timeout: 600000`; never start them in the background and check on them repeatedly — every check re-sends the whole run.
 - **A deep dive's cover loop is shot ONCE, last** (SHAPES §5): until the audit, the freshness review and the desk-editor have all passed, slide 1 is the cover still (no `clip`); fix any cover gate (Depth included — `poster.py render` now measures it on the still) on the still. Then `poster.py loop <slug>-cover`, add the `clip` to slide 1, one last `engine/carousel.py`. Never re-shoot the loop to test a fix.
 
 When done, print exactly one final line: `<slug> · <kind> · audit PASS|FAIL (<failed gates>) · <the cover line>`.
 
-**Done = audit PASS + desk-editor PASS** (E-066): `jobs.py done` refuses a carousel otherwise. Run the desk-editor `final` in the foreground, apply its fixes, re-run `engine/carousel.py` until PASS, and record the desk verdict in desk.md before `done`. Only when the loop limits are spent: `jobs.py done <slug> --force --note "<what is left>"`.
+**Done = audit PASS + desk-editor PASS** (E-066): `jobs.py done` refuses a carousel otherwise. Run the desk-editor `final` in the foreground together with the freshness review (one turn), apply both sets of fixes in one round, re-run `engine/carousel.py` (max 2 rounds), and record the desk verdict in desk.md before `done`. Only when the loop limits are spent: `jobs.py done <slug> --force --note "<what is left>"`.

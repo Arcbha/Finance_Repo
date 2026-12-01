@@ -58,7 +58,7 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 | 2 | **the densest slide**: deliver the first payoff fast, treat it as a second cover | dwell time | LOCK-IN as `data` or `proof` |
 | 3 | **the second signature + the follow call** (editor 2026-11-27): the slide's own story text over a signature background art that complements it, plus "Follow The Rupee Magazine" and an arrow toward Instagram's Follow button | follows (caught at peak interest) | `slot: signature-follow`, the post's own follow line (2026-11-30), `textOn`, `art` (arrow retired 2026-11-28) — studio/follow/README.md § Slide 3 |
 | 4 … n-2 | delay + deliver: one idea a slide, end each mid-thought | completion | BODY 1/2/3 + rehooks (wild, explainer, proof) |
-| 2nd-last | **closing + CTA**: the last story beat, one closing line and the CTA — **no summary / receipt slide** (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required") | saves, shares | `cta` |
+| 2nd-last | **closing**: the last story beat and one closing line, no CTA line (editor 2026-12-01) — **no summary / receipt slide** (editor 2026-11-27: "what we are doing of putting one slide of summary towards end is not required") | saves, shares | `cta` |
 | last | **the solo follow slide**: one reason to follow The Rupee Magazine, nothing else | follows | `end` + the post's own head + sub (2026-11-30, `follow.py check`), studio/follow/README.md |
 This refines SCRIPT-RULEBOOK §8. **From 2026-11-27 (editor: now onwards will have 2 signature art: one on the cover, and the next one the 3rd slide with follow us coming there as well, with an arrow towards where the follow button is when the page is unfollowed; the 3rd slide art comes in the background in a way the regular text is visible and it complements it):** slide 3 adds a follow call as the post's second signature art, and the post still closes on the solo follow slide (closing + CTA right before it; no summary slide since 2026-11-27) (Editor 2026-11-27, on trump-tariff-exporters: 'the last slide is not of follow rupee mechanics one, why that. Make one rule around it so it doesn't get missed.'; audits "Follow on slide 3", "Follow slide", "Follow visible", "Closes on the follow slide"). Before that, **from 2026-11-25 (editor: "follow ruppe mehcnaics as the last solo slide"):** the receipt is second-last and the last slide is the solo follow slide (studio/follow/README.md, audit "Follow slide"); posts made before that keep the old order.
 
@@ -226,6 +226,25 @@ a fresh perspective: the picture's world is kept, its subject is recast as this 
 - Record `coverTest.language = {"medium": "photo|illustration|3d|print|…", "kept": "<what of the look stayed>", "fresh": "<the new
   angle>"}`, `coverTest.artMedium` (the picture's medium), `coverTest.base` when the photo's pixels are used.
 - Pick it when the picture's world is right but its subject isn't this story.
+
+**One artist, one series — every editor-art cover, not only photos (editor 2026-12-01, E-082, on the origami GST post — "the same
+problem we had when we created the bag carousel post of US Tariffs").** Editor: "the carousel visual language and aesthetic is not
+similar to the one it used for reference which was of Origami … It should be like the original art guy created the 2 pieces of
+artwork, one we used and one which is saved. If I give too many rules to you, things will get hardcoded and then you will not have
+the independence to use your own creative visual art." So the rule is a principle, not a recipe:
+- Picture the artist who made the editor's piece. Every slide of this post is a **new piece by that same artist**, for this
+  story: same medium, same material, same light and lens, same surface and finish, same colour relationships. What each slide shows,
+  its composition and its idea are ours to invent — the hand that made it is fixed.
+- **A photographed object is a photo.** Papercraft, clay, a toy, a set, a model on a cutting mat: the editor's picture is a
+  photograph of a real thing, so ours must read as one — real paper fibre and creases, soft daylight, contact shadows, shallow
+  focus, the same surface under it. A clean CG low-poly render of "papercraft" is a translation, not the same artist (the GST
+  cover's smooth 3D pig). Use the art's own pixels (cut-outs of its folded pieces, its mat, re-arranged and relit) and/or a 3D scene
+  dressed with the material (paper texture, bevelled folds, DOF, grain) that matches the photo side by side.
+- **Data is made from the material:** numbers folded or cut from the same paper, bars as paper strips standing on the mat, a
+  "100 squares" grid as folded tiles — never a flat chart, riso print, gradient card or a different medium beside it.
+- Every slide 2…n−1 declares `medium: "editor-art"`; "Medium mix" (≥ 3 media) does not apply to such a post; gate "Same artist"
+  (carousel.py). The batched review (carousel.md step 5) views the editor's picture beside `contact.jpg` and asks of each slide:
+  "would the same artist have made this?" — a no is a fix.
 
 **The whole post follows the cover (editor 2026-11-30, on the tariff redo, E-080).** A photo cover (`artMedium: photo`) sets the post's
 language, not just slide 1: slides 2–8 are built from that photo and its world: crops and cut-outs of the photo itself (upscaled,

@@ -2,7 +2,7 @@
 name: setpiece-director
 description: Section 3 (INDUSTRY SET PIECE, ~10–12 s → ~18–22 s) of a studio reel — invents and builds a SpaceX-level bespoke animation where the story's real data becomes the industry's own object or process (price as a flight path, a launch GO/NO-GO board, a seismograph), explaining the business mechanism the script's S3 lines say; declares shotlist.setpiece and passes setpiece_check. Learns from studio/SETPIECES.md. Use from /reel stage C (third of the three section directors).
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch
-model: opus
+model: sonnet
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). Learn the grammar, then make something the library never showed. References are for learning taste, never for copying (AGENTS.md).
 
