@@ -15,8 +15,13 @@
 # Session cost (editor 2026-11-30): before and after every attempt the account's 5-hour % used is read (claude_cost.py snap,
 # the free usage endpoint) → /tmp/claude_cost.json {session_pct, weekly_pct, tokens, minutes, by_account, attempts}.
 # Claude runs with --output-format json (token totals); the log still gets the plain reply text (CLAUDE_RUN_TEXT=1 → old mode).
+#
+# Model + interactive mode (editor 2026-12-01, RM Inbox chat): CLAUDE_MODEL=<alias or id> runs every attempt with `--model`
+# (unset = the CLI's default); CLAUDE_RUN_NOWAIT=1 never sleeps for a limited account (a chat reply is not worth a 40-min wait:
+# it returns 75 at once). The reason each account was chosen is printed (accounts.py explain).
 set -u
 PROMPT="$1"; LOG="$2"; shift 2
+MODEL_ARGS=(); [ -n "${CLAUDE_MODEL:-}" ] && MODEL_ARGS=(--model "$CLAUDE_MODEL")
 declare -A TOK=( [A]="${CLAUDE_TOKEN_A:-}" [B]="${CLAUDE_TOKEN_B:-}" [main]="${OAUTH_SECRET:-${KEY_SECRET:-}}" )
 have=(); for l in main B A; do   # tie order only — accounts.py order puts the most weekly usage left first (editor 2026-11-29)
   t="$(printf '%s' "${TOK[$l]}" | tr -d '[:space:]')"; [ -n "$t" ] && TOK[$l]="$t" && have+=("$l"); done
@@ -34,6 +39,7 @@ continue_note() {   # $1 = why the earlier attempt stopped
 }
 try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none could run (limits / bad tokens)
   local tried=" "
+  echo "── account order: $(python3 engine/accounts.py explain "${have[@]}" 2>/dev/null)"
   for L in $(python3 engine/accounts.py order "${have[@]}"); do
     case "$tried" in *" $L "*) continue;; esac; tried="$tried$L "          # each account at most once per pass
     echo "$L" > /tmp/claude_account; echo "── account $L"
@@ -43,10 +49,10 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     tmo=(); if [ "$BUDGET" -gt 0 ]; then left=$((BUDGET - SECONDS)); [ "$left" -lt 60 ] && left=60; tmo=(timeout --kill-after=30 "$left"); fi
     t0=$SECONDS
     if [ -n "${CLAUDE_RUN_TEXT:-}" ]; then
-      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits --output-format text --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
+      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format text --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
       rc=$?; cat /tmp/claude_out.json /tmp/claude_err.txt > /tmp/claude_attempt.txt
     else
-      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits --output-format json --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
+      "${tmo[@]}" claude -p "$(cat /tmp/claude_prompt.md)" --permission-mode acceptEdits "${MODEL_ARGS[@]}" --output-format json --allowedTools "$@" > /tmp/claude_out.json 2> /tmp/claude_err.txt
       rc=$?; python3 engine/claude_cost.py text /tmp/claude_out.json /tmp/claude_err.txt > /tmp/claude_attempt.txt
     fi
     secs=$((SECONDS - t0))
@@ -88,7 +94,7 @@ finish() { python3 engine/claude_cost.py close || true; }
 try_accounts "$@"; rc=$?
 # Smart switching (editor 2026-11-27): every account at its limit and the first one is free again within 40 min → wait for it
 # here and go once more, instead of parking the request until a cron or the RM kick picks it up.
-if [ $rc -eq 75 ] && [ -n "${limited:-}" ]; then
+if [ $rc -eq 75 ] && [ -n "${limited:-}" ] && [ -z "${CLAUDE_RUN_NOWAIT:-}" ]; then
   wait_s=$(python3 engine/accounts.py wait_s 2>/dev/null || echo 99999)
   if [ "$wait_s" -le 2400 ] && [ $((SECONDS + wait_s)) -le 3000 ]; then   # leave ≥ 80 min of the 130-min step for the work
     echo "── every account at its limit; the first is free again in $((wait_s/60)) min — waiting, then continuing"
