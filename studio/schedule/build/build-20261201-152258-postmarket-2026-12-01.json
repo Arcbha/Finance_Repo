@@ -5,44 +5,43 @@
   "item": "2026-12-01-postmarket",
   "prefer": "main",
   "added": "2026-12-01T15:22:58+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-01T15:23:03+05:30",
   "started": "2026-12-01T18:10:59+05:30",
   "attempts": 2,
   "account": "main",
   "retry_at": "2026-12-01T17:42:00+05:30",
-  "finished": "2026-12-01T15:37:56+05:30",
+  "finished": "2026-12-01T18:12:24+05:30",
   "cost": {
-    "session_pct": 6.0,
-    "weekly_pct": 1.0,
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
-      "B",
       "main"
     ],
     "by_account": {
-      "B": {
-        "session_pct": 6.0,
-        "weekly_pct": 1.0,
-        "minutes": 10.4
-      },
       "main": {
-        "session_pct": 0.0,
+        "session_pct": 2.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 0.2
       }
     },
     "tokens": {
-      "input": 15121,
-      "output": 9580,
-      "cache_read": 1421441,
-      "cache_write": 63692,
-      "total": 1509834
+      "input": 8,
+      "output": 1126,
+      "cache_read": 173076,
+      "cache_write": 41930,
+      "total": 216140
     },
-    "minutes": 10.4,
-    "failovers": 1,
-    "finished": "2026-12-01T10:07:55+00:00",
-    "kind": "postmarket"
-  }
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-01T12:42:19+00:00",
+    "kind": "postmarket",
+    "total_pct": 76.0,
+    "runs": 4
+  },
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-01/contact.jpg",
+  "summary": " editor override\", but I didn't find where that override is recorded. - The desk-editor flagged slides 2, 4 and 7 as flat chart cards, not the cover's hatched-and-outlined style. It called this a taste call for you, not a blocker. I didn't call `jobs.py done` again, since the job already shows done."
 }

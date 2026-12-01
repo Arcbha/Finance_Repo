@@ -455,22 +455,22 @@
      "main": {
       "session_pct": 2.0,
       "weekly_pct": 0.0,
-      "minutes": 0.3
+      "minutes": 0.2
      }
     },
     "tokens": {
-     "input": 16,
-     "output": 1535,
-     "cache_read": 277800,
-     "cache_write": 68635,
-     "total": 347986
+     "input": 8,
+     "output": 1126,
+     "cache_read": 173076,
+     "cache_write": 41930,
+     "total": 216140
     },
-    "minutes": 0.3,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-01T12:22:56+00:00",
-    "kind": "rate",
-    "total_pct": 74.0,
-    "runs": 3
+    "finished": "2026-12-01T12:42:19+00:00",
+    "kind": "postmarket",
+    "total_pct": 76.0,
+    "runs": 4
    }
   },
   {
