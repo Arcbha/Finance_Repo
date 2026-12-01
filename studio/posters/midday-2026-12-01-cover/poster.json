@@ -1,0 +1,118 @@
+{
+ "title": "India's sales tax jumped 27%. Only 8% was real.",
+ "story": "midday-2026-12-01",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-12-01",
+ "created": "2026-12-01",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/midday-2026-12-01/cover-bm-20261128-191440-shots-25-midday-2026-12-01.jpg",
+  "ig-DTuwsd6DuuV"
+ ],
+ "referenceNotes": [
+  {"ref": "bookmark 20261128-191440-shots-25 (pink papercraft on a cutting mat)", "took": "the medium and language: low-poly folded pink paper with visible fold creases, a gridded cutting mat seen from a high three-quarter angle under soft daylight with shallow focus, unfinished paper pieces cropped by the frame edges, the folded hex holes"},
+  {"ref": "ig-DTuwsd6DuuV (50 design styles)", "took": "Swiss grammar: a flush-left grotesk stack in the sky above the object, one line scaled up as the stake, nothing decorative beside it"}
+ ],
+ "concepts": [
+  {
+   "name": "The hollow paper pig",
+   "from": "bookmark 20261128-191440-shots-25 + story",
+   "recipe": "3D papercraft (stage3d: low-poly flat-shaded paper, crease lines, clipping-plane cut window, depth of field, grain) on a gridded cutting mat",
+   "ground": "pale mint paper and a mint cutting mat with a printed green grid; the fluoro pink only on the paper pig; the solid green on the small pig inside",
+   "display": "Bricolage Grotesque 800 at 88% width",
+   "focal": "a big pink paper piggy bank with its flank cut open: hollow, a small solid green pig standing inside",
+   "newMove": "hollow-paper-shell-with-solid-core-inside",
+   "why": "the tax haul looks fat (+27%) but is mostly paper: refunds and imports; what India really added at home is the small solid pig inside (+8%), drawn at 8/27 of the big one's height"
+  },
+  {
+   "name": "Riso numeral washed off",
+   "from": "story",
+   "recipe": "type as picture + riso overprint (recipe riso)",
+   "ground": "mint paper; a giant cropped 27 in fluoro pink halftone, misregistered over a solid green 8 that stays",
+   "display": "a heavy grotesk numeral bleeding off three edges",
+   "focal": "the giant 27 with the pink washing out of it, leaving the green 8",
+   "newMove": "pink-ink-washed-off-the-numeral",
+   "why": "the colorist's own image of the story (the pink is printed too loud, the green stays); but a numeral alone repeats the last weeks' giant-number covers"
+  },
+  {
+   "name": "The refund tap",
+   "from": "story",
+   "recipe": "3D clay tank (stage3d)",
+   "ground": "mint; a clay tank labelled with the month's ₹2.17 lakh crore, a tap at the foot pouring pink water away",
+   "display": "Bricolage Grotesque",
+   "focal": "the tank's tap opening from 7 to 18 per 100",
+   "newMove": "tap-opening-as-the-refund-share",
+   "why": "it shows the refund drain only, not the whole gap (imports and the weak base are missing), and the colorist reserved the tank for slide 4"
+  }
+ ],
+ "chosen": "The hollow paper pig",
+ "moves": [
+  "hollow-paper-shell-with-solid-core-inside",
+  "clipping-plane-cut-window",
+  "low-poly-papercraft-in-3d",
+  "cutting-mat-grid-as-ruler",
+  "cut-flank-lying-on-the-mat",
+  "labels-pinned-to-3d-points",
+  "core-hop-cover-loop"
+ ],
+ "newMove": "hollow-paper-shell-with-solid-core-inside",
+ "palette": "colour tokens come from color.json (the colorist): riso-overprint-pink-green",
+ "fonts": {"display": "Bricolage Grotesque 800, width 88% (claim, label figures)", "body": "Satoshi 700 (labels)"},
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {"text": "27%", "cite": "Gross GST Nov 2026 ₹2,16,548 cr, +27.2% YoY: Mint 1 Dec 2026 + Forbes India (forbesindia.com/article/3001178) + Indian Masterminds (254713)"},
+  {"text": "8%", "cite": "Net domestic GST Nov 2026 ₹1,25,038 cr, +8.2% YoY: Mint 1 Dec 2026 + Forbes India (₹1.25 lakh cr, +8.2%)"}
+ ],
+ "credits": [],
+ "creditIn": "caption",
+ "caption": "",
+ "coverTest": {
+  "claim": "India's sales tax jumped 27%. Only 8% was real.",
+  "tension": "only",
+  "focal": "a big pink paper piggy bank, cut open and hollow, with a small solid green pig inside",
+  "oneThing": "November's 27% jump in India's sales tax is mostly refunds, imports and a weak base; home sales added 8%.",
+  "gap": "If only 8% was real, where did the rest of the 27% come from?",
+  "typePx": 150,
+  "contrast": 14.6,
+  "score": 5,
+  "style": "3D papercraft still life on a cutting mat (stage3d), Swiss flush-left claim above",
+  "build": "code",
+  "face": "none",
+  "route": "mix",
+  "mode": "reimagine",
+  "artMedium": "papercraft",
+  "language": {
+   "medium": "papercraft",
+   "kept": "folded low-poly pink paper with crease lines, the gridded cutting mat from a high three-quarter view, soft daylight and shallow focus, unfinished paper pieces cropped at the frame edges, folded hex holes (now the snout's nostrils)",
+   "fresh": "the half-folded mask becomes India's tax piggy bank, built big but hollow: its flank is cut open to show a small solid green pig inside (8% vs 27%), the cut-out flank lies on the mat as the money handed back, and the mat turns from blue to the post's mint and green"
+  },
+  "story": {
+   "news": "India's GST collections for November rose 27.2% to ₹2.17 lakh crore gross, but refunds more than doubled and the tax kept from sales at home rose only 8.2%",
+   "shows": "a big pink paper piggy bank on a cutting mat, its flank cut open: inside it is hollow, with a small solid green pig standing in it; the cut-out flank and a craft knife lie on the mat",
+   "mode": "metaphor",
+   "why": "the piggy bank is the government's tax take: folded big from paper (+27%), mostly air (refunds, imports, a dented base); the real growth from home sales is the small solid core (+8%)"
+  },
+  "world": {
+   "place": "a paper-craft table: India's tax take folded as a pink paper piggy bank on a gridded cutting mat",
+   "number": "the big pig is the +27% headline, the solid green pig inside is the +8% kept from home sales, drawn at 8/27 of its height; the mat's grid is the ruler",
+   "props": "the cut-out flank lying on the mat = the money handed back as refunds (nearly half of the extra); the craft knife that opened it; unfinished pink scraps at the edges",
+   "headline": "a fat paper pig that turns out hollow, with a small real pig inside: the picture alone says 'it jumped 27%, only 8% was real'"
+  },
+  "inspiration": [
+   {"ref": "bookmark 20261128-191440-shots-25", "took": "papercraft medium: low-poly pink paper, creases, cutting mat, high three-quarter view, shallow focus, cropped scraps", "ours": "route mix: rebuilt in 3D code at full size (the bookmark is 508 px, never reaches the post); the subject recast as the hollow tax piggy bank with the 8% core, from the story"},
+   {"ref": "ig-DTuwsd6DuuV", "took": "Swiss flush-left stack", "ours": "the claim in three lines, the stake line 150 px"}
+  ],
+  "artwork": {
+   "offered": 89,
+   "looked": "20261128-191440-shots-25, 20261130-173110-shots-12, 20261130-173110-shots-23",
+   "chose": "bm-20261128-191440-shots-25-midday-2026-12-01",
+   "why": "share was 40% of the last 10 (under 60%), so this post takes a picture; the pink papercraft already speaks the colorist's riso pink, its folded snout reads as a paper piggy bank, and paper = a thing that looks solid but is hollow, which is the story. The halftone A (shots-12) would have repeated the giant-numeral covers; the falling-bars rider (shots-23) tells a fall, not a gap.",
+   "taste": {"from": ["20261130-173110-shots-03", "20261130-173110-shots-12"], "took": "the clay-cloud render's single soft object on a calm field with shallow focus; the halftone poster's flush type kept apart from the object"}
+  },
+  "lineage": "From the bookmark: the papercraft language itself (low-poly folded pink paper, creases, the cutting mat seen from above at three-quarter, daylight, shallow focus, cropped scraps, the hex holes as nostrils). Added: the subject (a tax piggy bank, cut open, hollow), the solid green 8% pig inside at 8/27 scale, the cut flank and craft knife as the refunds, the post's mint mat and type. No note on the bookmark; my own reading.",
+  "anchor": ""
+ }
+}

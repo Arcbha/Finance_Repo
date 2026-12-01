@@ -18,16 +18,20 @@
   {
    "stage": "colour",
    "at": "2026-12-01T07:16:48Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-12-01T07:51:09Z"
   }
  ],
  "command": "/deepdive midday 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "poster-artist cover (art choose), then slides",
- "updated": "2026-12-01T07:16:48Z",
+ "stage": "cover",
+ "next": "slot plan, carousel.json, slides, render, audit",
+ "updated": "2026-12-01T07:51:09Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
+ "agent": "poster-artist",
  "progress": ""
 }

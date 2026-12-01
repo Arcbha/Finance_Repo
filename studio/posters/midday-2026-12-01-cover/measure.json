@@ -1,0 +1,93 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "India’s sales tax",
+   "px": 104,
+   "l": 72,
+   "r": 1008,
+   "t": 128.5,
+   "b": 232.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "jumped 27%.",
+   "px": 150,
+   "l": 72,
+   "r": 1008,
+   "t": 221.5,
+   "b": 371.5,
+   "cite": "Gross GST Nov 2026 +27.2% YoY: Mint 1 Dec 2026; Forbes India; Indian Masterminds",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Only 8% was real.",
+   "px": 104,
+   "l": 72,
+   "r": 1008,
+   "t": 354.5,
+   "b": 458.5,
+   "cite": "Net domestic GST Nov 2026 +8.2%: Mint 1 Dec 2026; Forbes India",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "+27% collected",
+   "px": 64,
+   "l": 866,
+   "r": 1008,
+   "t": 590,
+   "b": 685.046875,
+   "cite": "Gross GST +27.2%: Mint; Forbes India",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi",
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "+8% kept from home sales",
+   "px": 64,
+   "l": 72,
+   "r": 345,
+   "t": 1112,
+   "b": 1207.046875,
+   "cite": "Net domestic GST +8.2%: Mint; Forbes India",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi",
+    "Bricolage Grotesque"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": []
+}

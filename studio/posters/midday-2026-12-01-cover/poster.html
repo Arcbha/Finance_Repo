@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/engine/runtime/vendor/three/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF4EF}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif;background:#EEF4EF}
+#art{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.claim{position:absolute;left:72px;width:936px;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:800;font-stretch:88%;
+  font-variation-settings:'opsz' 96;color:#0F241D;line-height:1;white-space:nowrap}
+#c1{font-size:104px}
+#c2{font-size:150px}
+#c3{font-size:104px}
+.g{color:#1F6E55}
+.lab{position:absolute;font-family:'Satoshi',Arial,sans-serif;font-weight:700;font-size:27px;line-height:1.15;color:#0F241D;white-space:nowrap}
+.lab b{display:block;font-family:'Bricolage Grotesque',Arial,sans-serif;font-weight:800;font-stretch:88%;font-size:64px;line-height:1}
+#l27 b{color:#C8104F}
+#l8 b{color:#1F6E55}
+.lead{position:absolute;height:2px;background:#0F241D;transform-origin:0 50%}
+</style></head>
+<body><div class="stage">
+  <div id="art"></div>
+  <div class="claim" id="c1" data-t="headline">India’s sales tax</div>
+  <div class="claim" id="c2" data-t="headline" data-hero data-cite="Gross GST Nov 2026 +27.2% YoY: Mint 1 Dec 2026; Forbes India; Indian Masterminds">jumped 27%.</div>
+  <div class="claim" id="c3" data-t="headline" data-cite="Net domestic GST Nov 2026 +8.2%: Mint 1 Dec 2026; Forbes India">Only <span class="g">8%</span> was real.</div>
+  <div class="lab" id="l27" data-t="object" data-cite="Gross GST +27.2%: Mint; Forbes India"><b>+27%</b>collected</div>
+  <div class="lab" id="l8" data-t="object" data-cite="Net domestic GST +8.2%: Mint; Forbes India"><b>+8%</b>kept from home sales</div>
+  <div class="lead" id="k8"></div>
+</div>
+<script type="module">
+import { Stage3D } from '/engine/runtime/stage3d.js';
+const C = { mint:'#EEF4EF', mat:'#E4EEE7', field:'#CDEBDA', pink:'#FF2E7E', pinkInk:'#C8104F', pale:'#FFC2DA', paleField:'#FFE3EE',
+            green:'#1F6E55', green2:'#1A5A46', deep:'#0D2A22', ink:'#0F241D', support:'#A8DDBF' };
+const s = await Stage3D.create({ el: document.getElementById('art'), width: 1080, height: 1350,
+  camera: { fov: 27, pos: [-2.4, 10.2, 14.2], look: [0.35, 2.35, 0.3] }, light: 'studio', key: [-3.5, 7.5, 5.5],
+  dof: { focus: 16.2, aperture: 0.00035, maxblur: 0.005 }, grain: 0.10, ground: 'shadow', shadow: 0.30, background: C.mint, exposure: 1.0 });
+const { THREE, scene, renderer, camera } = s;
+renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.NoToneMapping; scene.environmentIntensity = 0.55;
+
+// ---- the cutting mat: a mint mat with a printed green grid (the mat is the ruler) -------------------------------------
+const cv = document.createElement('canvas'); cv.width = cv.height = 2048; const g = cv.getContext('2d');
+g.fillStyle = C.mat; g.fillRect(0, 0, 2048, 2048);
+const N = 40, st = 2048 / N;
+for (let i = 0; i <= N; i++) {
+  g.strokeStyle = i % 5 ? 'rgba(31,110,85,0.55)' : C.green; g.lineWidth = i % 5 ? 1.6 : 3.4; g.globalAlpha = i % 5 ? 0.45 : 0.7;
+  g.beginPath(); g.moveTo(i * st, 0); g.lineTo(i * st, 2048); g.stroke(); g.beginPath(); g.moveTo(0, i * st); g.lineTo(2048, i * st); g.stroke();
+}
+g.globalAlpha = 1; g.strokeStyle = C.green; g.lineWidth = 2;
+for (let i = 0; i < 2048; i += st * 2.5) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 2048, 2048); g.globalAlpha = 0.18; g.stroke(); }
+g.globalAlpha = 1;
+const matTex = new THREE.CanvasTexture(cv); matTex.colorSpace = THREE.SRGBColorSpace; matTex.anisotropy = 8;
+const mat = new THREE.Mesh(new THREE.BoxGeometry(12, 0.04, 9),
+  new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.9, metalness: 0 }));
+mat.position.set(0.4, -0.02, 0.6); mat.rotation.y = -0.05; mat.receiveShadow = true; scene.add(mat);
+
+// ---- paper helpers -----------------------------------------------------------------------------------------------------
+const paper = (c, side = THREE.FrontSide, clip) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.92, metalness: 0, flatShading: true,
+  side, clippingPlanes: clip || null, clipShadows: true });
+const crease = (geo, clip) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 8),
+  new THREE.LineBasicMaterial({ color: C.pinkInk, transparent: true, opacity: 0.55, clippingPlanes: clip || null }));
+const shade = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+const low = (geo) => { const q = geo.toNonIndexed(); q.computeVertexNormals(); return q; };
+
+// a low-poly paper pig, built along +x (snout), standing on y = 0. opts: color, inner, clip window, edge colour
+function paperPig(o) {
+  const pig = new THREE.Group();
+  const body = low(new THREE.IcosahedronGeometry(1, 1)); body.scale(1.32, 0.98, 1.0);
+  const by = 1.2;
+  const outer = new THREE.Mesh(body, paper(o.color, THREE.FrontSide, o.clip)); outer.position.y = by; pig.add(outer);
+  if (o.clip) {
+    const inner = new THREE.Mesh(body, paper(o.inner, THREE.BackSide, o.clip)); inner.position.y = by; pig.add(inner);
+  }
+  const ce = crease(body, o.clip); ce.material.color.set(o.edge); ce.position.y = by; pig.add(ce);
+  // snout: a hexagonal paper drum with two hex nostrils (the editor's picture's folded hex holes)
+  const sn = low(new THREE.CylinderGeometry(0.36, 0.42, 0.42, 6)); sn.rotateZ(Math.PI / 2);
+  const snout = new THREE.Mesh(sn, paper(o.color)); snout.position.set(1.42, by - 0.06, 0); pig.add(snout);
+  const sce = crease(sn); sce.material.color.set(o.edge); sce.position.copy(snout.position); pig.add(sce);
+  for (const z of [-0.13, 0.13]) {
+    const n = low(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 6)); n.rotateZ(Math.PI / 2);
+    const m = new THREE.Mesh(n, paper(o.edge)); m.position.set(1.64, by - 0.05, z); pig.add(m);
+  }
+  // ears: four-sided paper cones, folded forward
+  for (const z of [-0.5, 0.5]) {
+    const e = low(new THREE.ConeGeometry(0.26, 0.46, 4)); const m = new THREE.Mesh(e, paper(o.color));
+    m.position.set(0.82, by + 0.82, z); m.rotation.set(z > 0 ? 0.35 : -0.35, 0.6, -0.55); pig.add(m);
+    const ec = crease(e); ec.material.color.set(o.edge); ec.position.copy(m.position); ec.rotation.copy(m.rotation); pig.add(ec);
+  }
+  // eyes: small folded hexes
+  for (const z of [-0.36, 0.36]) {
+    const e = low(new THREE.CylinderGeometry(0.06, 0.06, 0.04, 6)); e.rotateZ(Math.PI / 2);
+    const m = new THREE.Mesh(e, paper(o.edge)); m.position.set(1.12, by + 0.36, z); m.rotation.y = z > 0 ? -0.5 : 0.5; pig.add(m);
+  }
+  // legs: pentagonal paper tubes
+  for (const [x, z] of [[0.75, 0.48], [0.75, -0.48], [-0.75, 0.48], [-0.75, -0.48]]) {
+    const l = low(new THREE.CylinderGeometry(0.2, 0.24, 0.5, 5)); const m = new THREE.Mesh(l, paper(o.color));
+    m.position.set(x, 0.25, z); pig.add(m);
+    const lc = crease(l); lc.material.color.set(o.edge); lc.position.copy(m.position); pig.add(lc);
+  }
+  // tail: a folded paper twist
+  const t = low(new THREE.ConeGeometry(0.1, 0.34, 4)); t.rotateZ(Math.PI / 2 + 0.6);
+  const tm = new THREE.Mesh(t, paper(o.color)); tm.position.set(-1.27, by + 0.12, 0); pig.add(tm);
+  // the coin slot on the back
+  if (o.slot) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 0.09), paper(o.edge)); sl.position.set(0.05, by + 0.985, 0); pig.add(sl); }
+  return shade(pig);
+}
+
+// ---- the big pig: the 27% headline, folded big from pink paper — and hollow: one flank is cut open --------------------
+// window in pig-local space: z > 0.05 (the flank toward us), y between 0.55 and 1.9 (body centre 1.2), x between -0.95 and 0.75
+const BIG = new THREE.Group(); scene.add(BIG);
+const clipW = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.05),
+               new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.62), new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.92 + 0.0),
+               new THREE.Plane(new THREE.Vector3(-1, 0, 0), -0.95), new THREE.Plane(new THREE.Vector3(1, 0, 0), -0.78)];
+// clipIntersection: a point is cut only when n·p + c < 0 for ALL planes = inside the window box
+const bigPig = paperPig({ color: C.pink, inner: C.pinkInk, edge: C.pinkInk, clip: clipW, slot: true });
+bigPig.traverse(m => { if (m.material && m.material.clippingPlanes) m.material.clipIntersection = true; });
+BIG.add(bigPig);
+BIG.scale.setScalar(1.55); BIG.position.set(0.15, 0, 0.1); BIG.rotation.y = -0.38;
+BIG.updateMatrixWorld(true);
+// clipping planes live in world space: move them with the pig
+clipW.forEach(p => p.applyMatrix4(BIG.matrixWorld));
+
+// ---- the small solid pig inside: the 8% that India kept from sales at home (height 8/27 of the big one) ---------------
+const SM = new THREE.Group(); BIG.add(SM);
+const smallPig = paperPig({ color: C.green, edge: C.deep, slot: false });
+SM.add(smallPig);
+SM.scale.setScalar(8 / 27 * 1.18);     // body ≈ 8/27 of the big body's height (legs drawn a hair longer to stand on the hull)
+SM.position.set(-0.05, 0.42, 0.02); SM.rotation.y = 0.35;
+
+// ---- props: the cut-out flank lying on the mat (the refunds handed back), a craft knife, scraps at the edges ------------
+const flank = new THREE.Shape(); [[0, 0], [1.25, -0.12], [1.62, 0.5], [1.4, 1.05], [0.5, 1.22], [-0.1, 0.78]].forEach(([x, y], i) => i ? flank.lineTo(x, y) : flank.moveTo(x, y));
+const fg = new THREE.ExtrudeGeometry(flank, { depth: 0.012, bevelEnabled: false });
+const fl = new THREE.Mesh(fg, paper(C.pink)); fl.rotation.set(-Math.PI / 2 + 0.05, 0, 0.5); fl.position.set(2.15, 0.03, 2.05); shade(fl); scene.add(fl);
+// a fold line across the cut flank
+const fln = crease(fg); fln.rotation.copy(fl.rotation); fln.position.copy(fl.position); scene.add(fln);
+// craft knife: steel handle + blade
+const knife = new THREE.Group();
+const h = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.9, 12), new THREE.MeshPhysicalMaterial({ color: C.support, metalness: 1, roughness: 0.32 }));
+h.rotation.z = Math.PI / 2; knife.add(h);
+const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.7, 12), new THREE.MeshStandardMaterial({ color: C.green2, roughness: 0.6 }));
+grip.rotation.z = Math.PI / 2; grip.position.x = -0.45; knife.add(grip);
+const bs = new THREE.Shape(); bs.moveTo(0, 0); bs.lineTo(0.42, 0.0); bs.lineTo(0, 0.14); bs.lineTo(0, 0);
+const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(bs, { depth: 0.01, bevelEnabled: false }), new THREE.MeshPhysicalMaterial({ color: C.mint, metalness: 1, roughness: 0.15 }));
+blade.position.set(0.95, -0.06, 0); knife.add(blade);
+knife.position.set(-2.55, 0.08, 2.35); knife.rotation.y = 0.55; shade(knife); scene.add(knife);
+// pink scraps cropped by the frame (the editor's picture's edge pieces)
+const scrap = (pts, pos, r, c) => { const sh = new THREE.Shape(); pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false }), paper(c)); m.rotation.set(-Math.PI / 2, 0, r); m.position.set(...pos); shade(m); scene.add(m); return m; };
+scrap([[0, 0], [0.9, 0.1], [0.7, 0.6], [0.1, 0.5]], [-4.3, 0.02, 3.0], 0.3, C.pinkInk);
+scrap([[0, 0], [0.55, -0.05], [0.4, 0.42]], [3.9, 0.02, 0.2], -0.6, C.pink);
+// a folded paper tetra half off the right edge, like the editor's picture's unfinished pieces
+const tet = new THREE.Mesh(low(new THREE.TetrahedronGeometry(0.75)), paper(C.pink)); tet.position.set(4.25, 0.45, 2.6); tet.rotation.set(0.4, 0.8, 0.2); shade(tet); scene.add(tet);
+const tc = crease(tet.geometry); tc.position.copy(tet.position); tc.rotation.copy(tet.rotation); scene.add(tc);
+
+// ---- labels pinned to the 3D points ---------------------------------------------------------------------------------
+const proj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1350]; };
+function placeLabels() {
+  camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
+  const top = proj(new THREE.Vector3(1.0, 2.3, 0.0).applyMatrix4(BIG.matrixWorld));
+  const l27 = document.getElementById('l27'); l27.style.left = (1008 - l27.offsetWidth) + 'px'; l27.style.top = '590px'; l27.style.textAlign = 'right';
+  const sp = proj(new THREE.Vector3(0, 0.75, 0).applyMatrix4(SM.matrixWorld));
+  const l8 = document.getElementById('l8'); const lx = 72, ly = 1112; l8.style.left = lx + 'px'; l8.style.top = ly + 'px';
+  const k = document.getElementById('k8'); const ax = lx + 60, ay = ly - 14; const dx = sp[0] - ax, dy = sp[1] - ay;
+  k.style.left = ax + 'px'; k.style.top = ay + 'px'; k.style.width = Math.max(0, Math.hypot(dx, dy) - 40) + 'px'; k.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+}
+
+const base = { sy: SM.position.y, sr: SM.rotation.y };
+window.coverLoop = async (t) => {
+  // the small pig's one gesture: a hop inside the hollow pig and back (t = 0 and 1 = the finished poster)
+  const k = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.25) / 0.4)));
+  SM.position.y = base.sy + 0.16 * k * k; SM.rotation.y = base.sr + 0.25 * k;
+  await s.render();
+};
+
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#c1', 176); PK.capTop('#c2', 292); PK.capTop('#c3', 402);
+  placeLabels();
+  await window.coverLoop(0);
+};
+</script>
+</body></html>

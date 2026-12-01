@@ -1570,5 +1570,38 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-01-cover": {
+  "date": "2026-12-01",
+  "title": "India's sales tax jumped 27%. Only 8% was real.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-01",
+  "story": "midday-2026-12-01",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "hollow-paper-shell-with-solid-core-inside",
+   "clipping-plane-cut-window",
+   "low-poly-papercraft-in-3d",
+   "cutting-mat-grid-as-ruler",
+   "cut-flank-lying-on-the-mat",
+   "labels-pinned-to-3d-points",
+   "core-hop-cover-loop"
+  ],
+  "newMove": "hollow-paper-shell-with-solid-core-inside",
+  "palette": "colour tokens come from color.json (the colorist): riso-overprint-pink-green",
+  "fonts": {
+   "display": "Bricolage Grotesque 800, width 88% (claim, label figures)",
+   "body": "Satoshi 700 (labels)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-01/cover-bm-20261128-191440-shots-25-midday-2026-12-01.jpg",
+   "ig-DTuwsd6DuuV"
+  ],
+  "file": "studio/posters/midday-2026-12-01-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }
