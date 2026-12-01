@@ -1,0 +1,118 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "a split move: the headline +27% is loud, the real growth +8.2% is modest; no stock crash (Maruti +20.8%, Nifty Auto +10.9% only on slide 7). One hot spike for the inflated number, a calm, solid ink for the truth underneath",
+  "news": "macro / tax data, a correction of a headline: sober and clear-eyed, never alarm red, never celebration gold",
+  "brand": "no brand owns the post (government data); Maruti Suzuki's blue-red kept only in its small logo plate on slide 7, never echoed in the palette; the tricolour avoided on purpose",
+  "sector": "the public finances as print: tax notices, stamped forms, riso/screen-print posters with overprinted fluorescent ink; clay-3D tank and photo collage take the same two inks. Material = ink and halftone texture, never a brown/paper-earth ground",
+  "moment": "1 December, the month's GST day; Diwali fell in November so the 'festival' is still a promise; no seasonal decoration",
+  "hook_word": "JUMPED 27% / ONLY 8%: the jump is a fluorescent riso pink printed too loud; the 8% is the green ink that stays when the pink is washed off"
+ },
+ "seeds": {
+  "used": [
+   "p0019",
+   "p0469"
+  ],
+  "how": "p0019 (Coolors) gave one relationship: a bottle green against a soft mint, with a pale light; its 226F54 tuned to a print-ink green 1F6E55 (counter, and the slide-6 colour field), its 87C38F cooled and lifted to a mint halftone layer A8DDBF; its red, butter cream and brown dropped. p0469 (Color Hunt) gave the pink pairing: its FF85BB pushed to a fluorescent riso pink FF2E7E (the spike), its FFCEE3 lightened to a pale pink field FFE3EE; its navy ground dropped on purpose (V-04). Re-weighted 60 pale mint/pink paper / 30 green ink + mint layer / <=8 fluoro pink."
+ },
+ "theme": "riso-overprint-pink-green",
+ "accent": "#FF2E7E",
+ "accent_ink": "#C8104F",
+ "counter": "#1F6E55",
+ "support": "#A8DDBF",
+ "gain": "#1F6E55",
+ "loss": "#C8104F",
+ "gain_loss_note": "rises carry a + sign and up mark, falls a minus sign and down mark; colour never alone signals direction. Vehicle retail -23.8% in accent_ink, Maruti +25% / +20.8% in counter green",
+ "ground": [
+  "#EEF4EF",
+  "#FFE3EE"
+ ],
+ "base": "#EEF4EF",
+ "type": "#0F241D",
+ "type_soft": "#3E5A50",
+ "type_on_dark": "#F3F7F1",
+ "accent_on_green": "#FFC2DA",
+ "field": "#CDEBDA",
+ "deep": "#0D2A22",
+ "hairline": "rgba(15,36,29,0.18)",
+ "hairline_on_dark": "rgba(243,247,241,0.22)",
+ "halftone_pink": "rgba(255,46,126,0.55)",
+ "halftone_green": "rgba(31,110,85,0.55)",
+ "approved": [
+  "#FF2E7E", "#C8104F", "#1F6E55", "#A8DDBF", "#EEF4EF", "#FFE3EE", "#CDEBDA", "#0D2A22",
+  "#0F241D", "#3E5A50", "#F3F7F1", "#FFC2DA", "#1A5A46", "#E4EEE7",
+  "rgba(15,36,29,0.18)", "rgba(243,247,241,0.22)", "rgba(255,46,126,0.55)", "rgba(31,110,85,0.55)",
+  "rgba(13,42,34,0.35)", "rgba(255,46,126,0.30)"
+ ],
+ "grade_vf": "eq=contrast=1.06:saturation=1.10:gamma=0.99,colorbalance=rs=0.01:gs=0.01:bs=-0.01:rh=0.02:gh=0.00:bh=-0.01,vignette=PI/7,noise=alls=5:allf=t",
+ "grade_note": "riso paper character: slight warm-pink lift in shadows, highlights neutral-cool on the mint; soft vignette, fine print grain; no blur. Photo crops in the collage get the same two-ink duotone (deep 0D2A22 -> mint EEF4EF) with the pink overprinted, never their own colour",
+ "cover": {
+  "ground": [
+   "#EEF4EF",
+   "#E4EEE7"
+  ],
+  "ground_note": "light cover (last cover light/dark rule satisfied either way): pale mint riso paper, a hair darker at the foot",
+  "big_27": "#FF2E7E",
+  "real_8": "#1F6E55",
+  "overprint": "rgba(255,46,126,0.55) halftone layer slightly mis-registered over the green 8",
+  "title": "#0F241D",
+  "accent_share": "fluoro pink owns the 27 only (display >= 120 px, 3.2:1 on the mint, display-only); title ink 14.6:1; green 8 at 5.5:1"
+ },
+ "explainer": {
+  "ground": [
+   "#EEF4EF",
+   "#0D2A22"
+  ],
+  "type": "#0F241D",
+  "accent_role": "the pink thread changes job: the hook's loud printed 27 becomes, in the explainer, the refund drain and the headline's inflated part (lines, halftone fill, big numerals); small pink text always in accent_ink C8104F",
+  "counter_role": "green 1F6E55 = what India kept: the 8.2%, net domestic, Maruti's dispatch line; mint A8DDBF as the second print layer and on the deep slide"
+ },
+ "turn": "cover pale mint paper with fluoro pink 27 -> slide 4 deep green-black tank / slide 6 green colour field; thread = the pink",
+ "slides": {
+  "2": {
+   "palette": { "ground": "#EEF4EF", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "soft": "#3E5A50",
+   "counter": "#1F6E55",
+   "note": "lock-in number: 1.70 -> 2.17 lakh crore; the extra 46,000 crore printed in fluoro pink FF2E7E only as display numerals; small labels ink"
+  },
+  "3": {
+   "palette": { "ground": "#FFE3EE", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "counter": "#1F6E55",
+   "follow_footer": "#1F6E55",
+   "note": "signature art slide on pale pink paper; the follow footer in green (5.1:1), the contrasting accent, subtle"
+  },
+  "4": {
+   "palette": { "ground": "#0D2A22", "accent": "#FF2E7E" },
+   "ink": "#F3F7F1",
+   "support": "#A8DDBF",
+   "note": "refund drain (3D clay tank): the one dark slide; pink is the water leaving through the valve (4.3:1, display/marks); 7 -> 18 per 100 in mint and pink"
+  },
+  "5": {
+   "palette": { "ground": "#CDEBDA", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "counter": "#1F6E55",
+   "note": "WILD, riso type poster: mint colour field, the -2.3% pothole and +40.7% imports in overprinted pink and green halftone; form changes, the accent never floods the slide (V-02)"
+  },
+  "6": {
+   "palette": { "ground": "#1F6E55", "accent": "#FFC2DA" },
+   "ink": "#F3F7F1",
+   "support": "#A8DDBF",
+   "note": "what stayed: the green field IS the 8.2%; the headline's washed-off part in pale pink FFC2DA (4.1:1, large); rupee maths 45 back / 55 stays"
+  },
+  "7": {
+   "palette": { "ground": "#EEF4EF", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "counter": "#1F6E55",
+   "note": "Maruti factory gate vs showroom, photo collage in the two-ink duotone: dispatch +25% green, retail -23.8% accent_ink; Maruti's own colours only in its small logo plate; CTA come-back line ink"
+  },
+  "8": {
+   "palette": { "ground": "#FFE3EE", "accent": "#C8104F" },
+   "ink": "#0F241D",
+   "counter": "#1F6E55",
+   "note": "solo follow slide, pale pink paper, head ink, sub soft ink, one pink mark"
+  }
+ },
+ "why": "A tax headline printed too loud: the 27% is fluorescent riso pink overprinted on pale mint paper, and the 8% that India really kept is the solid green ink that stays when the pink washes out. Two inks, two papers, one deep slide and one green field: a print-shop palette, light-led, far from the recent espresso, navy, teal-field and citron-on-black posts."
+}

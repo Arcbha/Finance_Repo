@@ -391,7 +391,12 @@
     "Coolors: Trending"
    ],
    "likes": "4,197",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "midday-2026-12-01",
+     "date": "2026-12-01"
+    }
+   ],
    "last_trending": "2026-12-01",
    "source": {
     "name": "Coolors",
@@ -3377,7 +3382,12 @@
     "Color Hunt: Popular · this year"
    ],
    "likes": "3375",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "midday-2026-12-01",
+     "date": "2026-12-01"
+    }
+   ],
    "source": {
     "name": "Color Hunt",
     "page": "Popular · this year",
