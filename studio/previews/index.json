@@ -443,6 +443,34 @@
       "src": "studio/posters/postmarket-2026-12-01-cover/concepts/c.jpg"
      }
     ]
+   },
+   "cost": {
+    "session_pct": 66.0,
+    "weekly_pct": 6.0,
+    "account": "B",
+    "accounts": [
+     "B"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 66.0,
+      "weekly_pct": 6.0,
+      "minutes": 35.8
+     }
+    },
+    "tokens": {
+     "input": 15996,
+     "output": 179960,
+     "cache_read": 20036886,
+     "cache_write": 977783,
+     "total": 21210625
+    },
+    "minutes": 35.8,
+    "failovers": 0,
+    "finished": "2026-12-01T11:04:16+00:00",
+    "kind": "resume",
+    "total_pct": 72.0,
+    "runs": 2
    }
   },
   {

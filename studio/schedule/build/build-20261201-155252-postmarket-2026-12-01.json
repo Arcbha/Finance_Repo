@@ -3,8 +3,41 @@
   "kind": "resume",
   "note": "yes go ahead",
   "added": "2026-12-01T10:22:52.767Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T15:54:26+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "postmarket-2026-12-01 · postmarket · audit PASS (no failed gates) · \"Nifty brakes hard after its best month since 2020\" That was the second watcher expiring with no events. The post is finished, so I'm not re-arming anything.",
+  "finished": "2026-12-01T16:34:21+05:30",
+  "cost": {
+    "session_pct": 66.0,
+    "weekly_pct": 6.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 66.0,
+        "weekly_pct": 6.0,
+        "minutes": 35.8
+      }
+    },
+    "tokens": {
+      "input": 15996,
+      "output": 179960,
+      "cache_read": 20036886,
+      "cache_write": 977783,
+      "total": 21210625
+    },
+    "minutes": 35.8,
+    "failovers": 0,
+    "finished": "2026-12-01T11:04:16+00:00",
+    "kind": "resume",
+    "total_pct": 72.0,
+    "runs": 2
+  }
 }

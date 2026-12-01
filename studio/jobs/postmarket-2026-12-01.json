@@ -1,106 +1,102 @@
 {
- "id": "postmarket-2026-12-01",
- "started": "2026-12-01T09:57:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-01T09:57:37Z",
-   "note": "/postmarket 2026-12-01"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-01T10:07:47Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-01T10:07:47Z",
-   "note": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-01T10:28:32Z"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-01T10:28:38Z"
-  },
-  {
-   "stage": "start",
-   "at": "2026-12-01T10:28:57Z",
-   "note": "/postmarket 2026-12-01"
-  },
-  {
-   "stage": "picks",
-   "at": "2026-12-01T10:28:57Z"
-  },
-  {
-   "stage": "notes",
-   "at": "2026-12-01T10:30:05Z"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-12-01T10:47:23Z"
-  },
-  {
-   "stage": "render",
-   "at": "2026-12-01T10:52:30Z"
-  },
-  {
-   "stage": "render",
-   "at": "2026-12-01T10:52:38Z"
-  },
-  {
-   "stage": "render2",
-   "at": "2026-12-01T10:56:10Z"
-  },
-  {
-   "stage": "loop",
-   "at": "2026-12-01T10:56:34Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-01T11:01:30Z"
-  }
- ],
- "command": "/postmarket 2026-12-01",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-01T11:01:30Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "",
- "cost": {
-  "session_pct": 6.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "B",
-   "main"
+  "id": "postmarket-2026-12-01",
+  "started": "2026-12-01T09:57:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-01T09:57:37Z",
+      "note": "/postmarket 2026-12-01"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-01T10:07:47Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-01T10:07:47Z",
+      "note": "Picks drafted; carousel NOT built. Closes (Nifty 25,893.25, Sensex 84,556.36, Bank Nifty 64,168.05, VIX 15.76) are Yahoo-only: NSE refuses this machine and no ET/Mint close report was live at 15:40 IST. Retry once one is published."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-01T10:28:32Z"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-01T10:28:38Z"
+    },
+    {
+      "stage": "start",
+      "at": "2026-12-01T10:28:57Z",
+      "note": "/postmarket 2026-12-01"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-01T10:28:57Z"
+    },
+    {
+      "stage": "notes",
+      "at": "2026-12-01T10:30:05Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-12-01T10:47:23Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-01T10:52:30Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-01T10:52:38Z"
+    },
+    {
+      "stage": "render2",
+      "at": "2026-12-01T10:56:10Z"
+    },
+    {
+      "stage": "loop",
+      "at": "2026-12-01T10:56:34Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-01T11:01:30Z"
+    }
   ],
-  "by_account": {
-   "B": {
-    "session_pct": 6.0,
-    "weekly_pct": 1.0,
-    "minutes": 10.4
-   },
-   "main": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "minutes": 0.0
-   }
-  },
-  "tokens": {
-   "input": 15121,
-   "output": 9580,
-   "cache_read": 1421441,
-   "cache_write": 63692,
-   "total": 1509834
-  },
-  "minutes": 10.4,
-  "failovers": 1,
-  "finished": "2026-12-01T10:07:55+00:00",
-  "kind": "postmarket"
- }
+  "command": "/postmarket 2026-12-01",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-01T11:01:30Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "",
+  "cost": {
+    "session_pct": 66.0,
+    "weekly_pct": 6.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 66.0,
+        "weekly_pct": 6.0,
+        "minutes": 35.8
+      }
+    },
+    "tokens": {
+      "input": 15996,
+      "output": 179960,
+      "cache_read": 20036886,
+      "cache_write": 977783,
+      "total": 21210625
+    },
+    "minutes": 35.8,
+    "failovers": 0,
+    "finished": "2026-12-01T11:04:16+00:00",
+    "kind": "resume",
+    "total_pct": 72.0,
+    "runs": 2
+  }
 }
