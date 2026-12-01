@@ -1,101 +1,108 @@
 [
-  {
-    "slug": "vodafone-idea-q2",
-    "date": "2026-10-22",
-    "published": false,
-    "notes": "I liked the visual. TV tower graphics (AgrField) was a signature shot, similar to the Starlink one: show it ~twice and a bit longer. B-roll photos a bit too much and repeated: mix news, price graphs, competitor comparison, signature shots, B-roll in the right ratio. Zig-zag chip text looks cartoonish: inspiration, not a template. Make subtitle play a signature too: a signature subtitle concept per reel. Do not re-render the whole video.",
-    "audit_pass": false,
-    "critic_loops": 2,
-    "render_s": 221.0
-  },
-  {
-    "slug": "varmora-granito-q2",
-    "date": "2026-10-22",
-    "published": false,
-    "notes": "Visuals are Ok. Incorporate the learning newly introduced.",
-    "audit_pass": false,
-    "critic_loops": 2,
-    "render_s": 229.7
-  },
-  {
-    "slug": "fed-fomc-2027-schedule",
-    "date": "2026-10-29",
-    "published": false,
-    "notes": "What is Warsh's calendar? No context comes and the viewer is lost on what's useful about him; the hook concept wasn't followed, and the end should match/close the initial hook. What 9 Dec is (its context) is also ambiguous — both feel AI slop. Distracting to see 12% in two places: if you show the number bigger, place the text after it so it becomes the subtitle. Each frame should lead to the last frame and add some meaning to the previous one, and the hook loop should close at the final frame. These were not followed here. Don't re-render.",
-    "audit_pass": false,
-    "critic_loops": 2,
-    "render_s": 438.7
-  },
-  {
-    "slug": "alphabet-q3-cash-burn",
-    "date": "2026-10-30",
-    "published": false,
-    "notes": "The opening shot is not interesting. Don't have to explain scales. Too much text along with subtitles. Fix a rule how much word count can come on screen at once. Explanation has to be made from visuals and subtitles. Visual should have maybe only very few words as a heading or something. Put these as rules and enhance creativity for hook. Re-render.",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": 638.9
-  },
-  {
-    "slug": "us-stocks-3-risks",
-    "date": "2026-10-31",
-    "published": false,
-    "notes": "The director and agent are working like a noobie. Even the script English is written the AI way with a lot of slop. Meta/Nvidia slides do not follow any easy in-out patterns, very childish edit. The example is explained in a weird way to understand for the first view. It has to become explanatory and leave the B-roll — graphics should be more explanatory, and once explained then do B-roll. Subtitle appearing is so bad, sometimes 4 words come together, sometimes one. Make a rule around that. Re-render, write these rules; rather than using a portion kinetic we are still making videos the older way. Fix it.",
-    "audit_pass": false,
-    "critic_loops": 2,
-    "render_s": 419.4
-  },
-  {
-    "slug": "us-stocks-3-risks",
-    "date": "2026-11-01",
-    "published": false,
-    "notes": "Yes it's better, incorporate these rules so that mistake doesn't happen again.",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": 328.7
-  },
-  {
-    "slug": "nvidia-huang-nasdaq-rebound",
-    "date": "2026-11-10",
-    "published": false,
-    "notes": "Incorporate all these learnings so that next video it's better. Now we will work on the opening visual hook and the second frames... Don't render the whole videos. (earlier: 'This is again B-roll animations'; 'not good creative'; hook 'in this league')",
-    "audit_pass": false,
-    "critic_loops": 3,
-    "render_s": 104.0
-  },
-  {
-    "slug": "evening-2026-11-27",
-    "date": "2026-11-28",
-    "published": true,
-    "notes": "published (editor's rating; no further comment)",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": null
-  },
-  {
-    "slug": "evening-2026-11-29",
-    "date": "2026-11-29",
-    "published": true,
-    "notes": "published (editor's rating; no further comment)",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": null
-  },
-  {
-    "slug": "evening-2026-11-29-2",
-    "date": "2026-11-29",
-    "published": false,
-    "notes": "v1 not ready (shape pilot 1, case-file): \"Why build the market means what? What market which market? Don't use shortforms in cover. Make rule. … Second slide English is weird, it assumes people know about the story, like it should say when NSE was about to get listed. Slides should have shown one list of top IPOs and how their GMP was before listing and the listing price. 5th slide has what context — not able to get from English. Second last slide is also weird, graphics driving less context. The whole storyboard is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy.\" Also: \"Keep counting separate\"; \"Yes\" (regulation stories practical via the reader's rupee maths); \"Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context.\" v2 rebuilt: audit PASS, desk PASS, Cold read PASS, awaiting the editor.",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": null
-  },
-  {
-    "slug": "market-top5-nov26",
-    "date": "2026-11-29",
-    "published": true,
-    "notes": "empower our workflows that they can independently create such visuals both in terms of thinking and visual independence to pursue these. They were not prompted from my side but it went to make it itself. (Instagram: 343 views, 43 likes, 1 repost, 3 shares; cover = market-top5-nov26-cover v2 closing wrap)",
-    "audit_pass": true,
-    "critic_loops": 2,
-    "render_s": null
-  }
+ {
+  "slug": "vodafone-idea-q2",
+  "date": "2026-10-22",
+  "published": false,
+  "notes": "I liked the visual. TV tower graphics (AgrField) was a signature shot, similar to the Starlink one: show it ~twice and a bit longer. B-roll photos a bit too much and repeated: mix news, price graphs, competitor comparison, signature shots, B-roll in the right ratio. Zig-zag chip text looks cartoonish: inspiration, not a template. Make subtitle play a signature too: a signature subtitle concept per reel. Do not re-render the whole video.",
+  "audit_pass": false,
+  "critic_loops": 2,
+  "render_s": 221.0
+ },
+ {
+  "slug": "varmora-granito-q2",
+  "date": "2026-10-22",
+  "published": false,
+  "notes": "Visuals are Ok. Incorporate the learning newly introduced.",
+  "audit_pass": false,
+  "critic_loops": 2,
+  "render_s": 229.7
+ },
+ {
+  "slug": "fed-fomc-2027-schedule",
+  "date": "2026-10-29",
+  "published": false,
+  "notes": "What is Warsh's calendar? No context comes and the viewer is lost on what's useful about him; the hook concept wasn't followed, and the end should match/close the initial hook. What 9 Dec is (its context) is also ambiguous — both feel AI slop. Distracting to see 12% in two places: if you show the number bigger, place the text after it so it becomes the subtitle. Each frame should lead to the last frame and add some meaning to the previous one, and the hook loop should close at the final frame. These were not followed here. Don't re-render.",
+  "audit_pass": false,
+  "critic_loops": 2,
+  "render_s": 438.7
+ },
+ {
+  "slug": "alphabet-q3-cash-burn",
+  "date": "2026-10-30",
+  "published": false,
+  "notes": "The opening shot is not interesting. Don't have to explain scales. Too much text along with subtitles. Fix a rule how much word count can come on screen at once. Explanation has to be made from visuals and subtitles. Visual should have maybe only very few words as a heading or something. Put these as rules and enhance creativity for hook. Re-render.",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": 638.9
+ },
+ {
+  "slug": "us-stocks-3-risks",
+  "date": "2026-10-31",
+  "published": false,
+  "notes": "The director and agent are working like a noobie. Even the script English is written the AI way with a lot of slop. Meta/Nvidia slides do not follow any easy in-out patterns, very childish edit. The example is explained in a weird way to understand for the first view. It has to become explanatory and leave the B-roll — graphics should be more explanatory, and once explained then do B-roll. Subtitle appearing is so bad, sometimes 4 words come together, sometimes one. Make a rule around that. Re-render, write these rules; rather than using a portion kinetic we are still making videos the older way. Fix it.",
+  "audit_pass": false,
+  "critic_loops": 2,
+  "render_s": 419.4
+ },
+ {
+  "slug": "us-stocks-3-risks",
+  "date": "2026-11-01",
+  "published": false,
+  "notes": "Yes it's better, incorporate these rules so that mistake doesn't happen again.",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": 328.7
+ },
+ {
+  "slug": "nvidia-huang-nasdaq-rebound",
+  "date": "2026-11-10",
+  "published": false,
+  "notes": "Incorporate all these learnings so that next video it's better. Now we will work on the opening visual hook and the second frames... Don't render the whole videos. (earlier: 'This is again B-roll animations'; 'not good creative'; hook 'in this league')",
+  "audit_pass": false,
+  "critic_loops": 3,
+  "render_s": 104.0
+ },
+ {
+  "slug": "evening-2026-11-27",
+  "date": "2026-11-28",
+  "published": true,
+  "notes": "published (editor's rating; no further comment)",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": null
+ },
+ {
+  "slug": "evening-2026-11-29",
+  "date": "2026-11-29",
+  "published": true,
+  "notes": "published (editor's rating; no further comment)",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": null
+ },
+ {
+  "slug": "evening-2026-11-29-2",
+  "date": "2026-11-29",
+  "published": false,
+  "notes": "v1 not ready (shape pilot 1, case-file): \"Why build the market means what? What market which market? Don't use shortforms in cover. Make rule. … Second slide English is weird, it assumes people know about the story, like it should say when NSE was about to get listed. Slides should have shown one list of top IPOs and how their GMP was before listing and the listing price. 5th slide has what context — not able to get from English. Second last slide is also weird, graphics driving less context. The whole storyboard is written in manner viewer already knows the story whereas rulebook mentions explain this to child philosophy.\" Also: \"Keep counting separate\"; \"Yes\" (regulation stories practical via the reader's rupee maths); \"Skipping artwork and doing their own is fine. Till it draws something which is visually appealing and has context.\" v2 rebuilt: audit PASS, desk PASS, Cold read PASS, awaiting the editor.",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": null
+ },
+ {
+  "slug": "market-top5-nov26",
+  "date": "2026-11-29",
+  "published": true,
+  "notes": "empower our workflows that they can independently create such visuals both in terms of thinking and visual independence to pursue these. They were not prompted from my side but it went to make it itself. (Instagram: 343 views, 43 likes, 1 repost, 3 shares; cover = market-top5-nov26-cover v2 closing wrap)",
+  "audit_pass": true,
+  "critic_loops": 2,
+  "render_s": null
+ },
+ {
+  "slug": "postmarket-2026-12-01",
+  "date": "2026-12-01",
+  "published": null,
+  "notes": "fine",
+  "colour": "fine"
+ }
 ]
