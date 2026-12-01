@@ -3,8 +3,39 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-01T12:19:59.391Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T18:07:14+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "xemplar because published is unknown) The learner's local save committed but its push failed with a GitHub auth error. That's expected here, and the workflow does the final save. `studio/ratings.json` now has two rows for this slug: the older published rating and this new one with `published: null`.",
+  "finished": "2026-12-01T18:09:17+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.7
+      }
+    },
+    "tokens": {
+      "input": 28,
+      "output": 5463,
+      "cache_read": 484705,
+      "cache_write": 116175,
+      "total": 606371
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-01T12:39:12+00:00",
+    "kind": "rate"
+  }
 }
