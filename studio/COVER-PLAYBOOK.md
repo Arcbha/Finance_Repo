@@ -181,8 +181,8 @@ Bookmarks and editor art often arrive small (phone screenshots, saved thumbnails
 still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `supersample`). Whatever route §7d picks:
 - **Every picture is used, never redrawn** (editor 2026-11-30 for photos; 2026-12-01 for drawings too, E-086: "Upscale images and
   use."): a photo, mockup, poster, print or drawing — upscale it below and use its own pixels.
-- **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
-  link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
+- **Use the picture itself** (as-is, heavy copy, a crop of it): upscale it — the SOP is `studio/UPSCALE.md` (editor 2026-12-01:
+  "Don't spend tokens going online finding something": no web hunt for a high-res original). `python3 engine/upscale.py <file> --min-short <px>`
   (Real-ESRGAN x4plus on this machine; `--lanczos` for the plain enlarge). Make both, look at a 100 % crop of each and keep the
   cleaner one: the AI sharpens edges and texture but can smear fine repeating detail (chains, lettering), then clean the artefacts.
 - **Upscale not clean enough? Still no redraw** (E-086). Try in order: both upscalers and the cleaner one; a second pass on the cleaned

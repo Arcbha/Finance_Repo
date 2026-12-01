@@ -81,7 +81,7 @@ should go beyond that as well — like in this dino poster where it created a be
    art upscaled (`python3 engine/upscale.py <file> --scale 4`, cleaned of old text/marks) and used as the `<img>` base, a real photo,
    an archive print, an engrave/riso/collage/duotone pass over a photo, a 3D scene (stage3d) or a shader. Code composes, sets type,
    lights, grades, moves and adds furniture (≤ 24 SVG shapes); it never draws a character, face, hand, vehicle, prop or scene in SVG
-   or 2D canvas — not even "in the picture's own style" (the motocross cover, V-06). A small bookmark is upscaled and used, never redrawn.
+   or 2D canvas — not even "in the picture's own style" (the motocross cover, V-06). A small bookmark is upscaled and used, never redrawn and never searched for online (SOP `studio/UPSCALE.md`).
    That likeness photo (when used): a real photo of the subject from anywhere on the internet — the best one for the concept, licences are held (editor 2026-11-27, PLAYBOOK P12); `engine/assets.py` helpers / `commons_url()` are one source among many,
    chosen by gaze/pose for the concept (a straight-to-lens design needs a frontal photo). Save to `studio/posters/<slug>/assets/`,
    credit in `credits[]` and notes.md. Logos only as small marks, never on a carousel cover's chrome zones.

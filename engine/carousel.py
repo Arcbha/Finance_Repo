@@ -2480,7 +2480,15 @@ def audit(slug, d, spec, slides, theme, meas):
             with Image.open(ROOT / s["image"]) as im:
                 if min(im.size) < 1000:
                     small.append(f"{i}: {im.size[0]}×{im.size[1]}")
-    check("Photo resolution", not small, "; ".join(small) or "all ≥ 1000 px short side", "≥ 1000 px")
+    for i, s in enumerate(slides, 1):           # clip sources too (editor 2026-12-01, studio/UPSCALE.md)
+        src_ = s.get("src") or ((s.get("clip") or {}).get("src") if isinstance(s.get("clip"), dict) else None)
+        if src_ and str(src_).lower().endswith((".mp4", ".mov", ".webm", ".m4v")) and (ROOT / src_).exists():
+            o_ = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(ROOT / src_)],
+                                capture_output=True, text=True).stdout.strip().split(",")
+            if len(o_) == 2 and o_[0].isdigit() and min(int(o_[0]), int(o_[1])) < 1000:
+                small.append(f"{i}: clip {o_[0]}×{o_[1]}")
+    check("Photo resolution", not small, "; ".join(small) or "all photos and clips ≥ 1000 px short side",
+          "≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy)")
     verdict = "PASS" if not fails else f"FAIL — {fails} gate(s)"
     txt = f"{verdict}\ncarousel {slug} · {N} slides · {'colour ' + T['label'].split('· ', 1)[-1] if theme == 'post' else 'theme ' + theme} · {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n" + "\n".join(rows) + "\n"
     (d / "audit.txt").write_text(txt)
