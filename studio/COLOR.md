@@ -12,7 +12,7 @@ Learned from 9 references: v1 set (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-pe
 - Gradients: soft two-stop, one hue sliding light-to-deep, plus blurred streak/bloom as the "emissive" texture; never flat sticker fills. [ig-DfGEE7DIvjU, ig-DfQL7QTzb23]
 
 ## Ground (measured)
-- Dark grounds (when a reel's hook is dark on purpose): near-neutral blacks; black point L* p2 ≤ 4 (measured 0–2.7). The v1 set's hooks were ≥ 70 % dark — a measurement of three references, not a default; carousels follow § Carousels. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u, ig-DfEBI1SFOQS]
+- Dark grounds (when a reel's hook is dark on purpose): saturated deep colour (navy, bottle, deep violet), never near-neutral black, graphite or earth (editor 2026-12-01); black point L* p2 ≤ 4 (measured 0–2.7). The v1 set's hooks were ≥ 70 % dark — a measurement of three references, not a default; carousels follow § Carousels. [ig-DfTc6X5qyPJ, ig-De3FtvaIx4u, ig-DfEBI1SFOQS]
 - Light/colour-led reels measure only 12–24 % dark pixels, contrast 86–99, chroma 14–23, black point 0–2.7: bright reels still keep a true black somewhere (type, stripe, object). [ig-DdqPoiSxDj1, ig-DfTYeRAArfs, ig-DfZ4_dGIQ8a]
 - Mono-hue radial glow (core hotter than rim) offset to an edge; moves per phrase, hue fixed. [ig-De3FtvaIx4u]
 - Light ground flip: pastel/paper L ≈ 85–90, chroma ≤ 11 with the hero object at full chroma; once as a deliberate hand-off. [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1]
@@ -33,7 +33,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 
 ## Mood → palette family (directions, extend freely)
 - Gain / rally / launch: an emissive spike on a deep ground; pick the hue from the sector and brand, not "green". [ig-DfEBI1SFOQS, ig-DfZ4_dGIQ8a]
-- Loss / crash: ember rim glow on black, or a drained cold blue-grey with a single warm wound. [ig-De3FtvaIx4u, ig-DfGEE7DIvjU]
+- Loss / crash: a drained cold blue-grey with a single warm wound. [ig-De3FtvaIx4u, ig-DfGEE7DIvjU]
 - Scandal / tension: magenta-red on cold blue-black; counter only in the loss beat. [inference]
 - Chaptered facts: one hue per fact, hue-matched swatch chip. [ig-DfTc6X5qyPJ, ig-DdqPoiSxDj1]
 - Sober / paper: bone or sand ground, ink type, one spike ≤ 2 %. [ig-DfTc6X5qyPJ, ig-DfXTi-Yoveg]
@@ -55,9 +55,8 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
   that accent+ground again (gate fails ΔE < 10), fine = evidence.
 
 ## Palette library (seed set — grow it, never repeat inside 5 reels)
-- Phosphor Room: jade neon, warm-black, teal pool. · Furnace Floor: ember rim, amber core on black.
 - Sorbet Ledger: pastel run on light-top gradient. · Paper Ink: bone paper, ink-navy type, signal-orange rule.
-- Violet Pit: violet-black, magenta-red accent, navy pool. · Raven & Powder: raven black, powder-blue support, poppy spike. [ig-DfZ4_dGIQ8a]
+- Violet Pit: deep violet, magenta-red accent, navy pool. [ig-DfZ4_dGIQ8a]
 - Sand & Moss: soft sand, mocha-green type, watermelon spike. [ig-DfXTi-Yoveg]
 - Mor Pankh Morning [loved: evening-2026-11-29-v4-cover]: fresh morning window after the violet-blue V-04 — pale mint-white ground (#F4FAF7/#E8F1E4), one peacock-teal spike (#1FC7B0), warm-cool split. Editor: "This visual direction works".
 
@@ -68,7 +67,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - The glow accent is never a full-slide ground (BAD-VISUAL-VOCABULARY V-02: the magenta slide 5, "so bad at contrast … bad colour
   choice/shade").
 
-## Carousels — away from noir and earth (editor 2026-11-30, premarket-2026-11-30)
-- "we decided to get away with this noir earthy tags": no engine theme names (launch/ember/noir/paper) on a carousel, and the warm-black/espresso/umber/tan/stone family is no longer a default. Gate "Earth / noir budget": ≤ 2 earth grounds, ≤ 4 dark grounds (L* < 25), no dark cover after a dark cover.
+## No earth, no noir (editor 2026-12-01: "remove Earthy Noir bullshit from everywhere")
+- Never a warm-black / espresso / brown / umber / tan / stone ground and never a black / graphite / charcoal ground — carousels, covers, posters. No engine theme names (launch/ember/noir/paper). Gate "No earth / noir" (floor; it replaced the 2026-11-30 "budget" of 2 earth grounds).
 - Why it kept coming back: fresh trending seeds were reshaped toward "a true black point" and sector materials (boardroom wood, bullion, dawn) became brown grounds. A material is texture or an accent idea, never the ground. Reach first for clean lights, fresh mid-tones and saturated colour fields (Mor Pankh Morning is the loved direction).
 - The per-slide plan in color.json `slides` is what gets built (gate "Colour plan followed").
