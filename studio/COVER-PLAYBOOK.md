@@ -349,8 +349,12 @@ rules going onwards." Every cover (carousel, pre/post-market, deep dive, poster)
   artwork stays out (shelf scope "art").
 - **c · wild** — a wild creative idea of our own for this story, any pixel medium (photo, archive print, riso/engrave/collage,
   3D, shader, the editor's art used radically). Never SVG/canvas illustration (§7b).
-Only the cover gets options; the slides follow the chosen one (same art → as built; new palette → the post takes that palette;
-wild → slides re-made in the wild medium). Chat runs and redos stop after the options and wait for the editor's pick; scheduled
-runs build the studio's pick (a on editor art) so the post is on time, and the editor's "Use this cover" rebuilds it. Picks are
-logged in `studio/cover-picks.jsonl` so the studio learns which kind the editor prefers.
+**Each option is the first 3 slides, as stills** (editor 2026-12-01: "Should we do this for 1st 3 slides or only cover … at selection level of 3 slides the options are only images and then once I choose the cover gets into videos"): cover · slide 2 · slide 3 per option (9 stills,
+`concepts/<id>.html`, `<id>-2.html`, `<id>-3.html`, field `slides`). Keep it cheap: b reuses a's pages with its palette swapped and
+the art recoloured in pixels, so only a and c are built; no loop, no video, no slides 4…n until the pick. Then
+`python3 engine/carousel.py <slug> --options` (RM Inbox shows the 3×3 with "Use this option") and `jobs.py block <job> "COVER OPTIONS
+<slug>: …"` — the run stops. The pick (the editor's "Use this option", or on unattended runs the studio's pick after 60 min —
+`jobs.py autoqueue`) arrives as build-now revise "Cover option <id>": the chosen cover is finished and becomes its video loop, its
+slides 2–3 become the post's slides 2–3, and slides 4…n are built in that option's look (a as built; b in its palette; c in the
+wild medium). Picks are `studio/cover-picks.jsonl` so the studio learns which kind the editor prefers.
 

@@ -1,13 +1,56 @@
 {
  "about": "three cover options (COVER-PLAYBOOK §11, editor 2026-12-01): same art · new palette · wild — the editor chooses in RM Inbox → Studio → Cover options",
  "concepts": [
-  {"id": "a", "kind": "same-art", "html": "a.html", "title": "Same art — your print, kept",
-   "idea": "the editor's motocross bar-chart print itself, upscaled ×8 with its old labels removed; our headline in its own red and cobalt label type on the paper"},
-  {"id": "b", "kind": "new-palette", "html": "b.html", "palette": "b", "title": "Same art, new palette — lagoon & tangerine",
-   "idea": "the same print and composition recoloured from its own pixels (gradient map, stripe texture kept): tangerine and deep-teal faces, mint dust, seafoam paper; teal-navy headline, burnt-orange tail"},
-  {"id": "c", "kind": "wild", "html": "c.html", "title": "Wild — the red-hot brake",
-   "idea": "a real night photograph of a race wheel whose brake disc glows red-hot after the run, upscaled ×8, graded to ink with only the glow left red; the headline in white over the dark road",
-   "beats": "leaves the print entirely: the brake itself, glowing from a record run, is the day in one photographic close-up"}
+  {
+   "id": "a",
+   "kind": "same-art",
+   "html": "a.html",
+   "title": "Same art — your print, kept",
+   "idea": "the editor's motocross bar-chart print itself, upscaled ×8 with its old labels removed; our headline in its own red and cobalt label type on the paper",
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/a-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/a-3.jpg"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "new-palette",
+   "html": "b.html",
+   "palette": "b",
+   "title": "Same art, new palette — lagoon & tangerine",
+   "idea": "the same print and composition recoloured from its own pixels (gradient map, stripe texture kept): tangerine and deep-teal faces, mint dust, seafoam paper; teal-navy headline, burnt-orange tail",
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/b-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/b-3.jpg"
+   ]
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "html": "c.html",
+   "title": "Wild — the red-hot brake",
+   "idea": "a real night photograph of a race wheel whose brake disc glows red-hot after the run, upscaled ×8, graded to ink with only the glow left red; the headline in white over the dark road; slides 2–3 are more frames from the same night photograph (the glowing disc close up, the wheel biting the road)",
+   "beats": "leaves the print entirely: the brake itself, glowing from a record run, is the day in one photographic close-up",
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/c-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/c-3.jpg"
+   ]
+  }
  ],
  "chosen": "a",
  "why": "studio's pick on editor art (COVER-PLAYBOOK §11): the print the editor already liked; waiting for the editor's choice"

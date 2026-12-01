@@ -273,13 +273,19 @@ def cmd_concepts(slug):
             probs.append(f"concept {c.get('id')}: `beats` — say how it goes beyond the reference (character, acting, idea, composition)")
         if c.get("kind") == "new-palette" and c.get("palette") not in pal_ok:
             probs.append(f"concept {c.get('id')}: `palette` must name the colorist's second palette in color.json \"options\" (have: {sorted(pal_ok) or 'none'})")
-        h_ = cd / str(c.get("html", ""))
-        if not h_.exists():
-            probs.append(f"concept {c.get('id')}: no {c.get('html')}")
-        elif str(spec.get("created") or "") >= NO_SVG_SINCE:
-            sh_, cv_ = svg_illustration(h_.read_text(errors="ignore"))
-            if sh_ > SVG_FURNITURE or cv_:
-                probs.append(f"concept {c.get('id')}: drawn in SVG/canvas ({sh_} shapes, {cv_} canvas calls) — every option is pixels (E-086)")
+        # a carousel cover's option shows the first 3 slides as stills (editor 2026-12-01: "3 options with 3 slides … at selection
+        # level of 3 slides the options are only images and then once I choose the cover gets into videos"): `slides` = the
+        # option's slide 2 and slide 3 pages in concepts/ (option b may reuse a's pages with its palette swapped)
+        if not legacy and spec.get("for") == "carousel-cover" and len(c.get("slides") or []) != 2:
+            probs.append(f"concept {c.get('id')}: `slides` — its slide 2 and slide 3 pages (stills), e.g. [\"{c.get('id')}-2.html\", \"{c.get('id')}-3.html\"]")
+        for page in [c.get("html", "")] + list(c.get("slides") or []):
+            h_ = cd / str(page)
+            if not h_.exists():
+                probs.append(f"concept {c.get('id')}: no {page}")
+            elif str(spec.get("created") or "") >= NO_SVG_SINCE:
+                sh_, cv_ = svg_illustration(h_.read_text(errors="ignore"))
+                if sh_ > SVG_FURNITURE or cv_:
+                    probs.append(f"concept {c.get('id')} {page}: drawn in SVG/canvas ({sh_} shapes, {cv_} canvas calls) — every option is pixels (E-086)")
     if probs:
         raise SpecError("; ".join(probs))
     w, h = spec["size"]
@@ -290,12 +296,28 @@ def cmd_concepts(slug):
         Image.open(png).convert("RGB").save(cd / f"{c['id']}.jpg", quality=84)
         png.unlink()
         c["src"] = f"{(cd / (c['id'] + '.jpg')).relative_to(ROOT).as_posix()}"
+        c["slides_src"] = []
+        for k, page in enumerate(c.get("slides") or [], 2):          # stills only — no loop until the editor picks
+            png = cd / f"{c['id']}-{k}.png"
+            asyncio.run(shoot(d, {**spec, "html": f"concepts/{page}", "scale": 1}, png))
+            Image.open(png).convert("RGB").save(cd / f"{c['id']}-{k}.jpg", quality=84)
+            png.unlink()
+            c["slides_src"].append(f"{(cd / (c['id'] + f'-{k}.jpg')).relative_to(ROOT).as_posix()}")
     art = next(iter(sorted((ROOT / "studio/editor-assets").glob(f"{slug.removesuffix('-cover')}/cover-*.*"))), None) if (ROOT / "studio/editor-assets").exists() else None
-    tiles = ([Image.open(art).convert("RGB")] if art else []) + [Image.open(cd / f"{c['id']}.jpg") for c in items]
     tw, th = 432, 540
-    sheet = Image.new("RGB", (tw * len(tiles) + 16 * (len(tiles) - 1), th), "white")
-    for i, t in enumerate(tiles):
-        t = t.copy(); t.thumbnail((tw, th)); sheet.paste(t, (i * (tw + 16), 0))
+    if any(c.get("slides_src") for c in items):          # one row per option: cover · slide 2 · slide 3 (the editor's art first)
+        rows_ = [[cd / f"{c['id']}.jpg"] + [ROOT / s for s in c.get("slides_src") or []] for c in items]
+        ncol = max(len(r) for r in rows_) + (1 if art else 0)
+        sheet = Image.new("RGB", (tw * ncol + 16 * (ncol - 1), th * len(rows_) + 16 * (len(rows_) - 1)), "white")
+        for ri, r in enumerate(rows_):
+            cells = ([art] if art else []) + r
+            for ci, f in enumerate(cells):
+                t = Image.open(f).convert("RGB"); t.thumbnail((tw, th)); sheet.paste(t, (ci * (tw + 16), ri * (th + 16)))
+    else:
+        tiles = ([Image.open(art).convert("RGB")] if art else []) + [Image.open(cd / f"{c['id']}.jpg") for c in items]
+        sheet = Image.new("RGB", (tw * len(tiles) + 16 * (len(tiles) - 1), th), "white")
+        for i, t in enumerate(tiles):
+            t = t.copy(); t.thumbnail((tw, th)); sheet.paste(t, (i * (tw + 16), 0))
     sheet.save(cd / "sheet.jpg", quality=85)
     cj.write_text(json.dumps(cs, indent=1, ensure_ascii=False) + "\n")
     print(f"✓ {len(items)} concepts → {(cd / 'sheet.jpg').relative_to(ROOT)}" + (f" (editor art first: {art.name})" if art else "")

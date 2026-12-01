@@ -55,6 +55,8 @@ should go beyond that as well — like in this dino poster where it created a be
    cover and then I can choose." Make three cover pages in `studio/posters/<slug>/concepts/` (`a.html`, `b.html`, `c.html`; assets
    as `../assets/…`; each finished enough to judge as the real cover — the editor picks from these) and `concepts/concepts.json`
    `{"concepts": [{"id", "kind", "title", "idea", "beats", "html", "palette"?}], "chosen", "why"}`, one of each kind:
+   Each option is the **first 3 slides as stills** (editor 2026-12-01): its cover page plus `<id>-2.html` and `<id>-3.html`
+   (field `slides`); b reuses a's slide pages with the palette swapped and the crops recoloured; no loop until the pick.
    **a · same-art** — the art style and its own palette (editor art: keep or reimagine, its pixels upscaled; own cover: the taste
    sheet's style) · **b · new-palette** — option a's art style and composition in the colorist's SECOND palette (`color.json`
    `"options": {"b": {…tokens}}`, field `palette: "b"`): the picture's own pixels recoloured (gradient map / channel remap /
@@ -64,9 +66,9 @@ should go beyond that as well — like in this dino poster where it created a be
    colour gate holds for every option. `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg` (the editor's art first).
    **Studio's pick** (`chosen`): `a` when the cover is on the editor's art (the floor they already liked), otherwise the option
    that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first and lean the way the editor
-   picks. **Chat runs and redos stop here** (`jobs.py block`): the editor chooses in RM Inbox → Studio → Cover options, then the
-   chosen option is finished and the rest of the post follows it. **Scheduled runs** (unattended) build the studio's pick so the
-   post is ready on time; the editor's "Use this cover" rebuilds it (engine/prompts/build-now.md § Cover option).
+   picks. **Every run stops here** (carousel.md step 3a: `carousel.py <slug> --options`, `jobs.py block … "COVER OPTIONS <slug>: …"`): the
+   editor chooses in RM Inbox → Studio → Cover options; on unattended runs the studio's pick follows after 60 min. Then the chosen
+   option is finished (the cover becomes its loop) and slides 4…n follow it (engine/prompts/build-now.md § Cover option).
    build only the chosen one. The editor sees all three in RM Inbox → Studio → Cover options and may switch; build every concept
    to the same floor, so any of them can be finished. For the chosen one also record in poster.json `concepts[]`
    (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·

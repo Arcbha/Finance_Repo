@@ -2515,6 +2515,48 @@ def created_of(slug, idx, spec=None):
         pass
     return old.get("rendered") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+def cover_options(spec):
+    """slide 1's poster concepts → the RM Inbox "Cover options" block (3 options × cover + slides 2–3 as stills, COVER-PLAYBOOK §11)"""
+    s1 = spec["slides"][0] if spec.get("slides") else {}
+    if not s1.get("poster"):
+        return None
+    pslug = s1["poster"] if isinstance(s1["poster"], str) else s1["poster"].get("slug")
+    cj = ROOT / "studio/posters" / str(pslug) / "concepts" / "concepts.json"
+    try:
+        cs = json.loads(cj.read_text()) if cj.exists() else None
+    except ValueError:
+        cs = None
+    if not (cs and cs.get("concepts")):
+        return None
+    return {"poster": pslug, "chosen": cs.get("chosen"), "why": cs.get("why", ""), "editor_pick": cs.get("editor_pick"),
+            "options": [{**{k: c.get(k) for k in ("id", "kind", "title", "idea", "beats", "src")}, "slides": c.get("slides_src") or []}
+                        for c in cs["concepts"] if c.get("src")]}
+
+
+def options_preview(slug):
+    """--options (editor 2026-12-01: "at selection level of 3 slides the options are only images and then once I choose the cover gets
+    into videos"): put the 3 options × 3 stills in RM Inbox → Studio before anything else is built; the post's card shows option
+    `chosen`'s three stills and audit "CHOOSE" until the editor picks (or the studio's pick after 60 min on unattended runs)"""
+    spec = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text())
+    co = cover_options(spec)
+    if not co:
+        sys.exit(f"✗ no cover options for {slug}: run `python3 engine/poster.py concepts <cover>` first")
+    idx_p = ROOT / "studio/previews/index.json"
+    idx = json.loads(idx_p.read_text()) if idx_p.exists() else {}
+    cur = next((x for x in co["options"] if x["id"] == (co.get("editor_pick") or co.get("chosen"))), co["options"][0])
+    entry = {"slug": slug, "kind": "carousel", "title": spec.get("title", slug), "theme": "", "audit": "CHOOSE",
+             "slides": [{"type": "image", "src": s, "full": s} for s in [cur["src"], *cur.get("slides", [])]],
+             "caption": spec.get("caption", ""), "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "created": created_of(slug, idx, spec), "coverOptions": co}
+    old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
+    if old and old.get("cost"):
+        entry["cost"] = old["cost"]
+    idx["carousels"] = [e for e in idx.get("carousels", []) if e["slug"] != slug] + [entry]
+    idx["carousels"].sort(key=lambda e: e["rendered"], reverse=True)
+    idx_p.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    print(f"✓ cover options → RM Inbox ({len(co['options'])} options × {1 + len(cur.get('slides', []))} stills) · waiting for the editor's pick")
+
+
 def preview(slug, d, spec, files, ok):
     from PIL import Image
     out = ROOT / "studio/previews/carousels" / slug
@@ -2539,17 +2581,9 @@ def preview(slug, d, spec, files, ok):
              "audit": "PASS" if ok else "FAIL", "slides": slides, "caption": spec.get("caption", ""),
              "rendered": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "created": created_of(slug, idx, spec),
              **({"postDate": spec["postDate"]} if spec.get("postDate") else {})}
-    s1 = spec["slides"][0] if spec.get("slides") else {}
-    if s1.get("poster"):          # the cover's 3 concepts → RM Inbox "Cover options" (editor 2026-12-01: "easy ui for me to chose one of the options of cover art")
-        pslug = s1["poster"] if isinstance(s1["poster"], str) else s1["poster"].get("slug")
-        cj = ROOT / "studio/posters" / str(pslug) / "concepts" / "concepts.json"
-        try:
-            cs = json.loads(cj.read_text()) if cj.exists() else None
-        except ValueError:
-            cs = None
-        if cs and cs.get("concepts"):
-            entry["coverOptions"] = {"poster": pslug, "chosen": cs.get("chosen"), "why": cs.get("why", ""),
-                                     "options": [{k: c.get(k) for k in ("id", "kind", "title", "idea", "beats", "src")} for c in cs["concepts"] if c.get("src")]}
+    co_ = cover_options(spec)
+    if co_:                       # the cover's 3 options → RM Inbox "Cover options" (editor 2026-12-01: "easy ui for me to chose one of the options of cover art")
+        entry["coverOptions"] = co_
     old = next((e for e in idx.get("carousels", []) if e["slug"] == slug), None)
     if old and old.get("cost") and not entry.get("cost"):
         entry["cost"] = old["cost"]                 # the Claude session % stays on the post when it is re-rendered (editor 2026-12-01)
@@ -2579,9 +2613,13 @@ def main():
     ap.add_argument("slug")
     ap.add_argument("--audit", action="store_true", help="re-measure and audit without writing the slides again")
     ap.add_argument("--no-preview", action="store_true")
+    ap.add_argument("--options", action="store_true", help="put the cover's 3 options × 3 stills in RM Inbox and stop (COVER-PLAYBOOK §11)")
     ap.add_argument("--cover", action="store_true", help="rebuild only slide 1 (a still cover) into out/01.png, nothing else touched: fast cover iteration "
                     "after `python3 engine/render.py <reel> stills <frame>` (COVER-PLAYBOOK §6)")
     a = ap.parse_args()
+    if a.options:
+        options_preview(a.slug)
+        return
     try:
         d, spec, slides, theme = load(a.slug)
         sys.path.insert(0, str(ROOT / "engine")); import color_gate; color_gate.require(d)   # IRON GATE: colour is the colorist's (E-043)

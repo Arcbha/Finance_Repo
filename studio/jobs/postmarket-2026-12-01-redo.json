@@ -55,17 +55,23 @@
   {
    "stage": "options-ab",
    "at": "2026-12-01T14:54:59Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-01T15:03:24Z",
+   "note": "COVER OPTIONS postmarket-2026-12-01: three options × first 3 slides in RM Inbox → Studio; the editor picks (chat run: no auto-pick)"
   }
  ],
  "command": "no-SVG rules + cover redo (keep, upscaled bookmark) + render slides 1-3",
  "pipeline": "other",
- "status": "open",
+ "status": "blocked",
  "stage": "options-ab",
  "next": "grade wheel for c, poster.py concepts, carousel preview, block for editor pick",
- "updated": "2026-12-01T14:55:01Z",
+ "updated": "2026-12-01T15:03:25Z",
  "branch": "ccr-a43f6d7f-ok6nnu",
  "where": "chat",
  "agent": "",
  "progress": "",
+ "blocked": "COVER OPTIONS postmarket-2026-12-01: three options × first 3 slides in RM Inbox → Studio; the editor picks (chat run: no auto-pick)",
  "session_url": "https://claude.ai/code/session_018j86vwSStX3iYAycXmmL1i"
 }
