@@ -1,15 +1,154 @@
-{"date":"2026-12-01","edition":"midday","status":"menu","made":"2026-12-01T11:50:00+05:30","decide_by":"2026-12-01T12:30:00+05:30",
-"excluded":[
-{"subject":"RBI rate hike / bond market","why":"deep dive of 2026-11-30 (midday); today's rupee-and-bonds story is the same thread"},
-{"subject":"India-US trade deal, offshore drilling, ITC Hotels","why":"deep-dive subjects of the last 7 days"},
-{"subject":"Tata Sons listing (as a Tata Sons story)","why":"midday deep dive of 2026-11-29; only returns below with a new angle"},
-{"subject":"Kalyan Jewellers, Nifty Bank, CRR/liquidity, inflation, APL Apollo-Tata Steel, Kospi","why":"deep-dive subjects of 2026-11-27 to 11-29"},
-{"subject":"No pre-market post exists for today","why":"nothing to exclude from 2026-12-01 pre/post"}],
-"top":"c1",
-"candidates":[
-{"id":"c1","lens":"macro","subject":"GST collections, November 2026","title":"GST jumped 27%. Domestic cash grew only 8%","why_today":"November GST data came out this morning: gross Rs 2.16 lakh crore, the headline everyone will quote.","angle":"Gross up 27.2% but refunds more than doubled (+113.6%) and net domestic GST rose only 8.2%; imports (+40.7%) and a low base did the lifting. What the Centre actually kept is the story.","not_a_repeat":"No roundup carries it; a data release explained in full, not a market-move story.","figures":["Gross Rs 2.16 lakh cr, +27.2% (Nov 2025: Rs 1.70 lakh cr)","Refunds Rs 38,865 cr, +113.6%","Net domestic Rs 1,25,038 cr, +8.2%; Apr-Nov FY27 gross Rs 16.94 lakh cr, +14.8%"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/economy/indias-gross-gst-collections-rise-27-2-to-over-rs-2-lakh-crore-in-november-driven-by-festival-demand-11796102168988.html"},{"outlet":"PIB / Ministry of Finance GST release, 1 Dec 2026 (pull at build)","url":"https://www.pib.gov.in"}]},
-{"id":"c2","lens":"stock","subject":"MTAR Technologies","title":"MTAR jumped 20% on a deal it doesn't own","why_today":"Shares hit Rs 7,034.90 (+20%) after reports SpaceX plans Bloom Energy fuel cells for a $24 bn Texas AI data centre.","angle":"MTAR is a supplier to a supplier: Bloom is 55-65% of its revenue and it is sole maker of Bloom's electrolyser units. The post explains the hot-box chain and what concentration does to a Rs 5,000 cr order book.","not_a_repeat":"Not in any roundup; first time this company appears in the last 7 days.","figures":["+20% to Rs 7,034.90; 19% below the Rs 8,714.95 high","Bloom = 55-65% of revenue","Order book above Rs 5,000 cr"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/up-172-in-1-yr-mtar-technologies-shares-jump-20-today-spacex-bloom-energy-connection-is-driving-multibagger-stock-11796099766534.html"},{"outlet":"MTAR exchange filings / investor presentation on BSE-NSE (pull at build; Texas TCEQ permit for the SpaceX claim)","url":"https://www.bseindia.com"}]},
-{"id":"c3","lens":"sector","subject":"Indian aviation: IndiGo vs Air India overseas","title":"IndiGo now flies more Indians abroad than Air India","why_today":"Mint reports IndiGo carried more international passengers than the Air India Group in Jan-Oct as Pakistan airspace curbs lengthened westbound routes.","angle":"Airspace closure is a cost-structure story: longer routes hit a widebody network harder than a narrowbody-plus-partners one. Explains why, with DGCA numbers.","not_a_repeat":"No aviation story in the last 7 days of deep dives or in today's roundups.","figures":["Jan-Oct international passengers, IndiGo vs Air India Group (DGCA)","Westbound sector length added by the Pakistan airspace closure"],"sources":[{"outlet":"Mint (paywalled: needs screenshots at build)","url":"https://www.livemint.com/companies/news/indigo-air-india-air-india-express-international-passengers-pakistan-airspace-aviation-dgca-international-flights-11796055168710.html"},{"outlet":"DGCA monthly traffic data (pull at build)","url":"https://www.dgca.gov.in"}]},
-{"id":"c4","lens":"stock","subject":"Jio Platforms, one month after listing","title":"Jio is 27% above its IPO price. Why it held","why_today":"One month on, the stock touched Rs 1,429.70, 27% over the Rs 1,119 issue price.","angle":"Where the IPO money went: the Rs 8,800 cr debt to be cleared in Q3 and what a debt-light Jio means for the Reliance group's holding value.","not_a_repeat":"Not in the last 7 days; the listing itself was a month ago.","figures":["Issue price Rs 1,119; listing Rs 1,358 on 28 Oct","High Rs 1,429.70, +27% over issue","Debt Rs 8,800 cr, to be cleared from proceeds"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/jio-platforms-shares-jump-27-so-far-from-ipo-price-band-after-a-month-of-listing-buy-sell-or-hold-what-experts-say-11796100635556.html"},{"outlet":"NSE quote + Jio Platforms Q2 results filing (pull at build)","url":"https://www.nseindia.com"}]},
-{"id":"c5","lens":"stock","subject":"Tata Investment Corporation and the Tata Sons listing","title":"Tata Sons said yes to listing. One stock rose 13%","why_today":"The Tata Sons board backed listing and rejected Noel Tata's plan; Tata Investment gained 13% to Rs 671.50, Tata Chemicals 9.4%, while TCS and Titan fell.","angle":"Tata Sons covered on 29 Nov as a structure story; this explains why the market priced the listed Tata holding companies unevenly and what a listed Tata Sons would change for each. The day's big story, the one exception.","not_a_repeat":"Exception (DEEPDIVE 3): Tata Sons was the 29 Nov midday subject; the new angle is today's board decision and which group stocks it re-rated.","figures":["Tata Investment +13% to Rs 671.50","Tata Chemicals +9.4% to Rs 735","TCS and Elxsi -1.7%, Titan -1%"],"sources":[{"outlet":"Mint","url":"https://www.livemint.com/market/stock-market-news/tata-sons-ipo-plans-listing-approval-impact-big-jump-tata-investment-tata-chemicals-surge-up-to-13-gainers-list-11796098154410.html"},{"outlet":"RBI upper-layer NBFC directions / NSE quotes (pull at build)","url":"https://www.rbi.org.in"}]}
-]}
+{
+  "date": "2026-12-01",
+  "edition": "midday",
+  "status": "auto",
+  "made": "2026-12-01T11:50:00+05:30",
+  "decide_by": "2026-12-01T12:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "RBI rate hike / bond market",
+      "why": "deep dive of 2026-11-30 (midday); today's rupee-and-bonds story is the same thread"
+    },
+    {
+      "subject": "India-US trade deal, offshore drilling, ITC Hotels",
+      "why": "deep-dive subjects of the last 7 days"
+    },
+    {
+      "subject": "Tata Sons listing (as a Tata Sons story)",
+      "why": "midday deep dive of 2026-11-29; only returns below with a new angle"
+    },
+    {
+      "subject": "Kalyan Jewellers, Nifty Bank, CRR/liquidity, inflation, APL Apollo-Tata Steel, Kospi",
+      "why": "deep-dive subjects of 2026-11-27 to 11-29"
+    },
+    {
+      "subject": "No pre-market post exists for today",
+      "why": "nothing to exclude from 2026-12-01 pre/post"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "macro",
+      "subject": "GST collections, November 2026",
+      "title": "GST jumped 27%. Domestic cash grew only 8%",
+      "why_today": "November GST data came out this morning: gross Rs 2.16 lakh crore, the headline everyone will quote.",
+      "angle": "Gross up 27.2% but refunds more than doubled (+113.6%) and net domestic GST rose only 8.2%; imports (+40.7%) and a low base did the lifting. What the Centre actually kept is the story.",
+      "not_a_repeat": "No roundup carries it; a data release explained in full, not a market-move story.",
+      "figures": [
+        "Gross Rs 2.16 lakh cr, +27.2% (Nov 2025: Rs 1.70 lakh cr)",
+        "Refunds Rs 38,865 cr, +113.6%",
+        "Net domestic Rs 1,25,038 cr, +8.2%; Apr-Nov FY27 gross Rs 16.94 lakh cr, +14.8%"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/economy/indias-gross-gst-collections-rise-27-2-to-over-rs-2-lakh-crore-in-november-driven-by-festival-demand-11796102168988.html"
+        },
+        {
+          "outlet": "PIB / Ministry of Finance GST release, 1 Dec 2026 (pull at build)",
+          "url": "https://www.pib.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "MTAR Technologies",
+      "title": "MTAR jumped 20% on a deal it doesn't own",
+      "why_today": "Shares hit Rs 7,034.90 (+20%) after reports SpaceX plans Bloom Energy fuel cells for a $24 bn Texas AI data centre.",
+      "angle": "MTAR is a supplier to a supplier: Bloom is 55-65% of its revenue and it is sole maker of Bloom's electrolyser units. The post explains the hot-box chain and what concentration does to a Rs 5,000 cr order book.",
+      "not_a_repeat": "Not in any roundup; first time this company appears in the last 7 days.",
+      "figures": [
+        "+20% to Rs 7,034.90; 19% below the Rs 8,714.95 high",
+        "Bloom = 55-65% of revenue",
+        "Order book above Rs 5,000 cr"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/up-172-in-1-yr-mtar-technologies-shares-jump-20-today-spacex-bloom-energy-connection-is-driving-multibagger-stock-11796099766534.html"
+        },
+        {
+          "outlet": "MTAR exchange filings / investor presentation on BSE-NSE (pull at build; Texas TCEQ permit for the SpaceX claim)",
+          "url": "https://www.bseindia.com"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "sector",
+      "subject": "Indian aviation: IndiGo vs Air India overseas",
+      "title": "IndiGo now flies more Indians abroad than Air India",
+      "why_today": "Mint reports IndiGo carried more international passengers than the Air India Group in Jan-Oct as Pakistan airspace curbs lengthened westbound routes.",
+      "angle": "Airspace closure is a cost-structure story: longer routes hit a widebody network harder than a narrowbody-plus-partners one. Explains why, with DGCA numbers.",
+      "not_a_repeat": "No aviation story in the last 7 days of deep dives or in today's roundups.",
+      "figures": [
+        "Jan-Oct international passengers, IndiGo vs Air India Group (DGCA)",
+        "Westbound sector length added by the Pakistan airspace closure"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint (paywalled: needs screenshots at build)",
+          "url": "https://www.livemint.com/companies/news/indigo-air-india-air-india-express-international-passengers-pakistan-airspace-aviation-dgca-international-flights-11796055168710.html"
+        },
+        {
+          "outlet": "DGCA monthly traffic data (pull at build)",
+          "url": "https://www.dgca.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "Jio Platforms, one month after listing",
+      "title": "Jio is 27% above its IPO price. Why it held",
+      "why_today": "One month on, the stock touched Rs 1,429.70, 27% over the Rs 1,119 issue price.",
+      "angle": "Where the IPO money went: the Rs 8,800 cr debt to be cleared in Q3 and what a debt-light Jio means for the Reliance group's holding value.",
+      "not_a_repeat": "Not in the last 7 days; the listing itself was a month ago.",
+      "figures": [
+        "Issue price Rs 1,119; listing Rs 1,358 on 28 Oct",
+        "High Rs 1,429.70, +27% over issue",
+        "Debt Rs 8,800 cr, to be cleared from proceeds"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/jio-platforms-shares-jump-27-so-far-from-ipo-price-band-after-a-month-of-listing-buy-sell-or-hold-what-experts-say-11796100635556.html"
+        },
+        {
+          "outlet": "NSE quote + Jio Platforms Q2 results filing (pull at build)",
+          "url": "https://www.nseindia.com"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "lens": "stock",
+      "subject": "Tata Investment Corporation and the Tata Sons listing",
+      "title": "Tata Sons said yes to listing. One stock rose 13%",
+      "why_today": "The Tata Sons board backed listing and rejected Noel Tata's plan; Tata Investment gained 13% to Rs 671.50, Tata Chemicals 9.4%, while TCS and Titan fell.",
+      "angle": "Tata Sons covered on 29 Nov as a structure story; this explains why the market priced the listed Tata holding companies unevenly and what a listed Tata Sons would change for each. The day's big story, the one exception.",
+      "not_a_repeat": "Exception (DEEPDIVE 3): Tata Sons was the 29 Nov midday subject; the new angle is today's board decision and which group stocks it re-rated.",
+      "figures": [
+        "Tata Investment +13% to Rs 671.50",
+        "Tata Chemicals +9.4% to Rs 735",
+        "TCS and Elxsi -1.7%, Titan -1%"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/tata-sons-ipo-plans-listing-approval-impact-big-jump-tata-investment-tata-chemicals-surge-up-to-13-gainers-list-11796098154410.html"
+        },
+        {
+          "outlet": "RBI upper-layer NBFC directions / NSE quotes (pull at build)",
+          "url": "https://www.rbi.org.in"
+        }
+      ]
+    }
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-01T12:33:13+05:30",
+  "by": "scheduler"
+}
