@@ -53,8 +53,11 @@ text). The check fails a palette that IS a seed (≥ 3 of its core tokens within
 repeats one the editor rated "wrong" on the shelf (accent and ground both within ΔE 10). color.json records
 `"seeds": {"used": ["p0012", …], "how": "…"}` — a prose field: seed hexes approve nothing (engine/color_gate.py PROSE).
 
-The shelf (studio/palettes/shelf.json) holds every palette the editor rated in /rate: loved = a direction to grow, wrong = never
-again (its accent+ground pair), fine = neutral evidence. The learner adds to it; the colorist reads it before choosing.
+The shelf (studio/palettes/shelf.json) holds every palette the editor rated in /rate: loved = a direction to grow, fine = neutral
+evidence, wrong = scoped (editor 2026-12-01: "the palette I had said no via app earlier was for that artwork and not in general — it
+can be used in certain other way"): `scope: "art"` (the default) blocks the accent+ground pair only on that artwork / that post and its
+redos; `scope: "global"` (only when the editor's words fault the colour itself — "its violet blue was v bad") blocks it everywhere.
+The learner adds to it; the colorist reads it before choosing.
 """
 import argparse, json, math, re, shutil, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -777,14 +780,44 @@ def check_rows(d):
     if SHELF.exists():
         acc, gnd = norm(spec.get("accent") or ""), first_ground(spec)
         wrong = []
+        mine = post_arts(d)
         for p in json.loads(SHELF.read_text()).get("palettes", []):
             if p.get("verdict") != "wrong" or p.get("slug") == d.name or not acc or not p.get("accent"): continue
+            # scoped verdicts (editor 2026-12-01): an art-scoped "wrong" binds only that artwork and that post's redos
+            if p.get("scope", "global") != "global" and not (set(p.get("art") or []) & mine or p.get("slug", "").split("-cover")[0] in mine):
+                continue
             pg = norm((p.get("ground") or [None])[0] or "") if p.get("ground") else None
             if de(acc, p["accent"]) < 10 and (not gnd or not pg or de(gnd, pg) < 10):
                 wrong.append(f"{p['slug']} ({p.get('note') or 'no note'})")
         rows.append((not wrong, ("✗ Editor called this palette wrong · " + "; ".join(wrong) + " — accent and ground both within ΔE 10")
                      if wrong else "✓ Not a palette the editor called wrong"))
     return rows
+
+
+ART_ID = re.compile(r"\d{8}-\d{6}-shots(?:-\d+)?")
+
+
+def post_arts(d):
+    """the editor artworks (bookmark ids) and post slugs a post dir is built on: its own slug, `replaces`, and every bookmark id
+    named in its poster.json / carousel.json / the cover poster it uses — what an art-scoped "wrong" verdict binds to"""
+    out = {d.name, d.name.split("-cover")[0]}
+    texts = []
+    for f in ("poster.json", "carousel.json"):
+        q = d / f
+        if q.exists():
+            t = q.read_text(errors="ignore"); texts.append(t)
+            try:
+                j = json.loads(t)
+                if j.get("replaces"): out.add(str(j["replaces"]))
+                for s in (j.get("slides") or [])[:1]:
+                    if isinstance(s.get("poster"), str):
+                        pj = ROOT / "studio/posters" / s["poster"] / "poster.json"
+                        if pj.exists(): texts.append(pj.read_text(errors="ignore"))
+            except ValueError:
+                pass
+    for t in texts:
+        out |= set(ART_ID.findall(t))
+    return out
 
 
 def check(a):
@@ -805,6 +838,10 @@ def shelf_add(a):
              "note": a.note or "", "chosen_by": spec.get("chosen_by"), "accent": spec.get("accent"), "counter": spec.get("counter"),
              "ground": [g for g in gnd if g], "type": spec.get("type"), "idea": spec.get("idea") or spec.get("why", "")[:240],
              "seeds_used": (spec.get("seeds") or {}).get("used", []) if isinstance(spec.get("seeds"), dict) else []}
+    if a.verdict == "wrong":                # editor 2026-12-01: a "wrong" is for that artwork unless the words fault the colour itself
+        entry["scope"] = a.scope
+        if a.scope == "art":
+            entry["art"] = sorted(x for x in post_arts(d) if ART_ID.fullmatch(x)) or [d.name.split("-cover")[0]]
     SHELF.parent.mkdir(parents=True, exist_ok=True)
     shelf = json.loads(SHELF.read_text()) if SHELF.exists() else {"about": "the editor's colour verdicts from /rate (engine/palette_seeds.py)", "palettes": []}
     shelf["palettes"] = [p for p in shelf["palettes"] if p.get("slug") != d.name] + [entry]
@@ -827,6 +864,7 @@ def main():
     c = sp.add_parser("check"); c.add_argument("dir")
     s = sp.add_parser("shelf"); ss = s.add_subparsers(dest="sub", required=True)
     sa = ss.add_parser("add"); sa.add_argument("dir"); sa.add_argument("--verdict", required=True, choices=("loved", "fine", "wrong")); sa.add_argument("--note")
+    sa.add_argument("--scope", choices=("art", "global"), default="art", help="wrong only: art (default) = that artwork/post; global = the colour itself is bad")
     sl = ss.add_parser("list"); sl.add_argument("--verdict", choices=("loved", "fine", "wrong"))
     dl = sp.add_parser("daily"); dl.add_argument("--force", action="store_true")
     au = sp.add_parser("audit"); au.add_argument("--force", action="store_true")

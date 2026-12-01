@@ -181,8 +181,8 @@ Bookmarks and editor art often arrive small (phone screenshots, saved thumbnails
 still meets the house benchmark (1080×1350, drawn at 2× — CAROUSEL.md `supersample`). Whatever route §7d picks:
 - **Every picture is used, never redrawn** (editor 2026-11-30 for photos; 2026-12-01 for drawings too, E-086: "Upscale images and
   use."): a photo, mockup, poster, print or drawing — upscale it below and use its own pixels.
-- **Use the picture itself** (as-is, heavy copy, a crop of it): first look for the high-res original on the web (the bookmark's
-  link, the artist's page, a reverse image search) and use that. If none, upscale: `python3 engine/upscale.py <file> --min-short <px>`
+- **Use the picture itself** (as-is, heavy copy, a crop of it): upscale it — the SOP is `studio/UPSCALE.md` (editor 2026-12-01:
+  "Don't spend tokens going online finding something": no web hunt for a high-res original). `python3 engine/upscale.py <file> --min-short <px>`
   (Real-ESRGAN x4plus on this machine; `--lanczos` for the plain enlarge). Make both, look at a 100 % crop of each and keep the
   cleaner one: the AI sharpens edges and texture but can smear fine repeating detail (chains, lettering), then clean the artefacts.
 - **Upscale not clean enough? Still no redraw** (E-086). Try in order: both upscalers and the cleaner one; a second pass on the cleaned
@@ -336,4 +336,25 @@ the story's own numbers and structure and invents a world where they are physica
    first rendered from 2026-11-30).
 The same independence applies to every slide's art (studio/SHAPES.md §4: art carries a fact) and to unattended runs (pre-market,
 post-market, deep dives): no editor input is needed to make the post's best picture.
+
+## 11. Three cover options — the editor chooses (editor 2026-12-01, FIRM)
+Editor: "you should give me 3 options … one could be same artstyle, other could be same artstyle different palette and third could be
+Wild creative … we can do this only cover and then I can choose and tell you which we want to go. That would be our general SOP and
+rules going onwards." Every cover (carousel, pre/post-market, deep dive, poster) comes as three options in
+`studio/posters/<slug>/concepts/` (`poster.py concepts`, RM Inbox → Studio → Cover options):
+- **a · same art** — the art style and its own palette: the editor's picture kept or reimagined from its own upscaled pixels (§7g);
+  on an own cover, the style taken from the taste sheet (§7e).
+- **b · new palette** — the same art style and composition in a second palette chosen by the colorist (`color.json` "options".b):
+  the same pixels recoloured (gradient map, channel remap, duotone), never redrawn. A palette the editor rated wrong for this
+  artwork stays out (shelf scope "art").
+- **c · wild** — a wild creative idea of our own for this story, any pixel medium (photo, archive print, riso/engrave/collage,
+  3D, shader, the editor's art used radically). Never SVG/canvas illustration (§7b).
+**Each option is the first 3 slides, as stills** (editor 2026-12-01: "Should we do this for 1st 3 slides or only cover … at selection level of 3 slides the options are only images and then once I choose the cover gets into videos"): cover · slide 2 · slide 3 per option (9 stills,
+`concepts/<id>.html`, `<id>-2.html`, `<id>-3.html`, field `slides`). Keep it cheap: b reuses a's pages with its palette swapped and
+the art recoloured in pixels, so only a and c are built; no loop, no video, no slides 4…n until the pick. Then
+`python3 engine/carousel.py <slug> --options` (RM Inbox shows the 3×3 with "Use this option") and `jobs.py block <job> "COVER OPTIONS
+<slug>: …"` — the run stops. The pick (the editor's "Use this option", or on unattended runs the studio's pick after 60 min —
+`jobs.py autoqueue`) arrives as build-now revise "Cover option <id>": the chosen cover is finished and becomes its video loop, its
+slides 2–3 become the post's slides 2–3, and slides 4…n are built in that option's look (a as built; b in its palette; c in the
+wild medium). Picks are `studio/cover-picks.jsonl` so the studio learns which kind the editor prefers.
 

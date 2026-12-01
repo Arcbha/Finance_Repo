@@ -397,6 +397,31 @@ def audit(slug, video=None):
     igap = max([b - a for a, b in zip([0.0] + intro, intro + [end_a])] or [end_a])
     check("Asset count", n_assets >= need and igap <= T.get("new_asset_gap_max_s", 6.0),
           f"{n_assets} distinct · longest wait for a new one {igap:.1f}s", f"≥ {need} distinct assets (img or data-asset), a new one at least every {T.get('new_asset_gap_max_s', 6.0)}s (T27)")
+    # pictures and clips at full size (editor 2026-12-01, studio/UPSCALE.md: "Upscale images and use"): every photo/frame/clip the
+    # reel shows is ≥ 1080 px on its short side — a small one is upscaled with engine/upscale.py, never shown soft or swapped
+    # for another online search (logos, icons and textures exempt)
+    tl_txt, small_a = json.dumps(tl), []
+    for f_ in sorted((reel / "assets").glob("*")) if (reel / "assets").exists() else []:
+        if f_.name not in tl_txt or re.search(r"logo|icon|mark|texture|grain|mask", f_.name, re.I):
+            continue
+        try:
+            if f_.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+                from PIL import Image
+                with Image.open(f_) as im_:
+                    wh = im_.size
+            elif f_.suffix.lower() in (".mp4", ".mov", ".webm", ".m4v"):
+                import subprocess
+                o_ = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(f_)],
+                                    capture_output=True, text=True).stdout.strip().split(",")
+                wh = (int(o_[0]), int(o_[1]))
+            else:
+                continue
+        except Exception:  # noqa: BLE001
+            continue
+        if min(wh) < 1080:
+            small_a.append(f"{f_.name} {wh[0]}×{wh[1]}")
+    check("Picture resolution", not small_a, "; ".join(small_a[:3]) or "every photo and clip ≥ 1080 px short side",
+          "≥ 1080 px short side — upscale small ones: python3 engine/upscale.py <file> --min-short 1080 (images and clips, studio/UPSCALE.md)")
     rep_a = max(runs.items(), key=lambda kv: kv[1]) if runs else ("—", 0)
     swaps, kin_rate = 0, []
     for (a, b) in kin:

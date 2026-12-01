@@ -1,36 +1,57 @@
 {
+ "about": "three cover options (COVER-PLAYBOOK §11, editor 2026-12-01): same art · new palette · wild — the editor chooses in RM Inbox → Studio → Cover options",
  "concepts": [
   {
    "id": "a",
-   "kind": "faithful",
-   "title": "Riders down the steps",
+   "kind": "same-art",
    "html": "a.html",
-   "from": "bookmark 20261130-173110-shots-23",
-   "idea": "The bookmark's own composition: hatched bars stepping down left to right, two motocross riders flying off them; the bars are the Nifty's last sessions.",
-   "beats": "-",
-   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/a.jpg"
+   "title": "Same art — your print, kept",
+   "idea": "the editor's motocross bar-chart print itself, upscaled ×8 with its old labels removed; our headline in its own red and cobalt label type on the paper",
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/a-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/a-3.jpg"
+   ]
   },
   {
    "id": "b",
-   "kind": "push",
-   "title": "The rider brakes at the lip",
+   "kind": "new-palette",
    "html": "b.html",
-   "from": "story",
-   "idea": "November's weekly Nifty closes drawn to scale as the bookmark's hatched bar terrain climbing to 26,150 on 30 Nov; one rider, plate 50, skids at the lip of the top bar in a dust plume, front wheel over the 1 Dec step (25,893); a dashed RBI 4 Dec bar waits beyond.",
-   "beats": "Data to scale instead of decoration: the climb and the one-step drop are the real closes, and the two riders become one character who acts the claim (braking hard, not crashing): a sharper acting of the number than the reference.",
-   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/b.jpg"
+   "palette": "b",
+   "title": "Same art, new palette — lagoon & tangerine",
+   "idea": "the same print and composition recoloured from its own pixels (gradient map, stripe texture kept): tangerine and deep-teal faces, mint dust, seafoam paper; teal-navy headline, burnt-orange tail",
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/b-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/b-3.jpg"
+   ]
   },
   {
    "id": "c",
    "kind": "wild",
-   "title": "The booked ledger",
    "html": "c.html",
-   "from": "story",
-   "idea": "A cashier's ledger page: November totalled at +13.43%, today's line struck through in mulberry, profit booked as a stamp.",
-   "beats": "A document world of our own (the fresh brief's typeset-document direction) instead of the bookmark's terrain; braver in medium but drops the bookmark's thread.",
-   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/c.jpg"
+   "title": "Wild — the red-hot brake",
+   "idea": "a real night photograph of a race wheel whose brake disc glows red-hot after the run, upscaled ×8, graded to ink with only the glow left red; the headline in white over the dark road; slides 2–3 are more frames from the same night photograph (the glowing disc close up, the wheel biting the road)",
+   "beats": "leaves the print entirely: the brake itself, glowing from a record run, is the day in one photographic close-up",
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "src": "studio/posters/postmarket-2026-12-01-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/postmarket-2026-12-01-cover/concepts/c-2.jpg",
+    "studio/posters/postmarket-2026-12-01-cover/concepts/c-3.jpg"
+   ]
   }
  ],
- "chosen": "b",
- "why": "The push clears the floor (the bookmark's hatched editorial-infographic language, redrawn at full size) and beats it in one named way: the bars are the real closes and one rider acts the headline. Recent picks favour the bolder concept; b is bold and reads in a second. The ledger stays a document idea for a slide."
+ "chosen": "a",
+ "why": "studio's pick on editor art (COVER-PLAYBOOK §11): the print the editor already liked; waiting for the editor's choice"
 }

@@ -277,6 +277,49 @@ def autoqueue(jobs):
             "added": ist.isoformat(timespec="seconds"), "status": "pending", "by": "auto-resume"}, indent=2, ensure_ascii=False) + "\n")
         print(f"CONTINUE {j['id']} from {j['branch']} (stage {j.get('stage')}, last checkpoint {j.get('updated')}) → {stem}")
         n += 1
+    n += cover_pick_fallback(jobs, reqs)
+    return n
+
+
+PICK_WAIT_MIN = 60
+
+
+def cover_pick_fallback(jobs, reqs):
+    """three cover options waiting for the editor (COVER-PLAYBOOK §11, editor 2026-12-01): a job blocked with
+    "COVER OPTIONS <post slug>: …" and no pick after PICK_WAIT_MIN → a build-now revise "Cover option <studio's pick>" so the post
+    is still finished on time (the same fallback as the deep-dive menu's top pick). The editor's own pick in RM Inbox queues the
+    same request earlier, and then this does nothing."""
+    from zoneinfo import ZoneInfo
+    cut = datetime.now(timezone.utc) - timedelta(minutes=PICK_WAIT_MIN)
+    n = 0
+    for j in jobs.values():
+        m = re.match(r"COVER OPTIONS (\S+):", str(j.get("blocked", "")))
+        if j.get("status") != "blocked" or not m or ts(j.get("updated", "")) >= cut:
+            continue
+        if j.get("where") == "chat":          # a chat run / redo waits for the editor's own pick (COVER-PLAYBOOK §11)
+            continue
+        post = m.group(1)
+        if any(r.get("kind") == "revise" and r.get("slug") == post and str(r.get("note", "")).startswith("Cover option")
+               and str(r.get("added", "")) >= str(j.get("updated", ""))[:19] for r in reqs):
+            continue
+        chosen = "a"
+        try:
+            cj = json.loads((ROOT / "studio/carousels" / post / "carousel.json").read_text())
+            cov = (cj.get("slides") or [{}])[0].get("poster")
+            cs = json.loads((ROOT / "studio/posters" / str(cov) / "concepts" / "concepts.json").read_text())
+            chosen = cs.get("editor_pick") or cs.get("chosen") or "a"
+        except (OSError, ValueError, AttributeError):
+            pass
+        ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+        stem = f"build-{ist:%Y%m%d-%H%M%S}-{post}"[:90]
+        BUILD.mkdir(parents=True, exist_ok=True)
+        (BUILD / f"{stem}.json").write_text(json.dumps({
+            "slug": post, "kind": "revise", "note": f"Cover option {chosen}", "added": ist.isoformat(timespec="seconds"),
+            "status": "pending", "by": "auto-pick", "why": f"no editor pick within {PICK_WAIT_MIN} min — the studio's pick"}, indent=2) + "\n")
+        j["status"] = "open"; j.pop("blocked", None); j["updated"] = now()
+        (JOBS / f"{j['id']}.json").write_text(json.dumps(j, indent=1, ensure_ascii=False) + "\n")
+        print(f"COVER PICK {post}: no editor pick in {PICK_WAIT_MIN} min → Cover option {chosen} → {stem}")
+        n += 1
     return n
 
 

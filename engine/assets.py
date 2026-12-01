@@ -234,10 +234,12 @@ def fetch_logo(c, name):
             (c.dir / f"{base}.svg").write_bytes(data)
             return keep_svg(c, base, name, source_url=url, page_url=f"https://commons.wikimedia.org/wiki/File:{fn.replace(' ', '_')}", wikipedia=key, **commons_licence(fn))
         im = Image.open(io.BytesIO(data))
-        if max(im.size) < LOGO_MIN:
-            tried.append(f"{fn}: {im.size[0]}×{im.size[1]} < {LOGO_MIN}px"); continue
         ext = (im.format or "png").lower().replace("jpeg", "jpg")
         (c.dir / f"{base}.{ext}").write_bytes(data)
+        if max(im.size) < LOGO_MIN:          # small logo: upscaled and used (studio/UPSCALE.md, editor 2026-12-01)
+            sys.path.insert(0, str(Path(__file__).resolve().parent)); from upscale import upscale as _up
+            _up(c.dir / f"{base}.{ext}", c.dir / f"{base}.{ext}", scale=min(4.0, LOGO_MIN / max(im.size)))
+            im = Image.open(c.dir / f"{base}.{ext}"); im.load()
         c.add(file=f"{base}.{ext}", kind="logo", name=name, format=ext, tone=tone(im), width=im.size[0], height=im.size[1], source_url=url, page_url=f"https://commons.wikimedia.org/wiki/File:{fn.replace(' ', '_')}", wikipedia=key, **commons_licence(fn))
         return f"{base}.{ext}"
     # company website: an SVG logo in the header
@@ -281,8 +283,9 @@ def take_photo(c, pid, filename, origin, cut, direct_url=None):
         im = Image.open(io.BytesIO(data))
     except Exception:
         raise Fail(f"{url}: not an image") from None
-    if min(im.size) < PHOTO_MIN:
-        return f"{filename or url}: {im.size[0]}×{im.size[1]}, short side < {PHOTO_MIN}px"
+    # a small photo is upscaled and used, never rejected for another online search (editor 2026-12-01: "Don't spend tokens
+    # going online finding something", studio/UPSCALE.md) — the upscale runs after the file is saved, below
+    small = min(im.size) < PHOTO_MIN
     ph = dhash(im)
     used = c.used_elsewhere(ph)
     if used:
@@ -300,6 +303,12 @@ def take_photo(c, pid, filename, origin, cut, direct_url=None):
         (im.convert("RGB").save(c.dir / f, quality=92) if ext == "jpg" else im.save(c.dir / f))
     else:
         (c.dir / f).write_bytes(data)
+    if small:
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); from upscale import upscale as _up
+        w0, h0 = im.size
+        _up(c.dir / f, c.dir / f, min_short=PHOTO_MIN)
+        im = Image.open(c.dir / f); im.load()
+        print(f"  ↑ photo-{pid}: {w0}×{h0} upscaled to {im.size[0]}×{im.size[1]} (studio/UPSCALE.md)")
     extra = {}
     if cut:
         extra = cutout(c.dir / f, c.dir / f"photo-{pid}-cutout.png", c.dir / f"photo-{pid}-mask.png", c.dir / f"photo-{pid}-launch.png")

@@ -27,7 +27,7 @@ canvas; pictures are pixels (gate "No SVG illustration", floor). Charts stay cha
 Mixing is where it gets good: a `collage` of an archive print and a cut-out photo on a `shader` paper ground; a `3d` glass slab
 holding the hero number over an `engraving` of the company's plant; a `riso` portrait beside a typeset `document`.
 
-Every picture keeps the house rules: colours only from color.json (recipes take the tokens), the source URL logged
+Every small picture or clip is upscaled and used (SOP `studio/UPSCALE.md`, editor 2026-12-01). Every picture keeps the house rules: colours only from color.json (recipes take the tokens), the source URL logged
 (`assets/library.json` is written by library.py), no burnt-in signature or watermark (AGENTS.md), a real person never shown doing
 what they didn't. Rendering: slide pages that use `stage3d.js` or `shader.js` are served over http from the repo root (poster.py,
 spacing.py and motif.py already do); stage3d needs the importmap line in `<head>` (see its header).
