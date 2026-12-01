@@ -44,18 +44,22 @@
   {
    "stage": "render",
    "at": "2026-12-01T10:52:30Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T10:52:38Z"
   }
  ],
  "command": "/postmarket 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
  "stage": "render",
- "next": "freshness + desk-editor review, fix slide 3 follow OCR, cover loop",
- "updated": "2026-12-01T10:52:30Z",
+ "next": "freshness + desk final, fix, cover loop",
+ "updated": "2026-12-01T10:52:38Z",
  "branch": "main",
  "where": "github",
- "agent": "builder",
- "progress": "slide 8/8",
+ "agent": "engine",
+ "progress": "",
  "cost": {
   "session_pct": 6.0,
   "weekly_pct": 1.0,
