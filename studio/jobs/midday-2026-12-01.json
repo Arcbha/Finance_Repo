@@ -1,92 +1,97 @@
 {
-  "id": "midday-2026-12-01",
-  "started": "2026-12-01T07:08:58Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-01T07:08:58Z",
-      "note": "/deepdive midday 2026-12-01"
-    },
-    {
-      "stage": "story",
-      "at": "2026-12-01T07:09:04Z"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-01T07:14:20Z"
-    },
-    {
-      "stage": "colour",
-      "at": "2026-12-01T07:16:48Z"
-    },
-    {
-      "stage": "cover",
-      "at": "2026-12-01T07:51:09Z"
-    },
-    {
-      "stage": "slides",
-      "at": "2026-12-01T07:51:42Z"
-    },
-    {
-      "stage": "slides",
-      "at": "2026-12-01T07:57:37Z"
-    },
-    {
-      "stage": "render",
-      "at": "2026-12-01T08:17:33Z"
-    },
-    {
-      "stage": "render",
-      "at": "2026-12-01T08:39:40Z"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-01T08:44:04Z",
-      "note": "from main into main"
-    }
-  ],
-  "command": "/deepdive midday 2026-12-01",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "render",
-  "next": "orchestrator: freshness review, desk-editor; cover Depth gate (slide 1 flat 58%) needs a stronger cover ground gradient + loop re-render (25 min)",
-  "updated": "2026-12-01T08:44:04Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "cover depth fix",
-  "heartbeat": "2026-12-01T08:39:55Z",
-  "cost": {
-    "session_pct": 101.0,
-    "weekly_pct": 9.0,
-    "account": "B",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 95.0,
-        "weekly_pct": 9.0,
-        "minutes": 95.2
-      },
-      "B": {
-        "session_pct": 6.0,
-        "weekly_pct": 0.0,
-        "minutes": 29.8
-      }
-    },
-    "tokens": {
-      "input": 203503,
-      "output": 237187,
-      "cache_read": 29484021,
-      "cache_write": 1998645,
-      "total": 31923356
-    },
-    "minutes": 125.0,
-    "failovers": 1,
-    "window_reset": true,
-    "finished": "2026-12-01T09:13:49+00:00",
-    "kind": "midday"
+ "id": "midday-2026-12-01",
+ "started": "2026-12-01T07:08:58Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-01T07:08:58Z",
+   "note": "/deepdive midday 2026-12-01"
+  },
+  {
+   "stage": "story",
+   "at": "2026-12-01T07:09:04Z"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-01T07:14:20Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-12-01T07:16:48Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-12-01T07:51:09Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-01T07:51:42Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-01T07:57:37Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T08:17:33Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T08:39:40Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-01T08:44:04Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-01T09:17:22Z",
+   "note": "from main into main"
   }
+ ],
+ "command": "/deepdive midday 2026-12-01",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "render",
+ "next": "orchestrator: freshness review, desk-editor; cover Depth gate (slide 1 flat 58%) needs a stronger cover ground gradient + loop re-render (25 min)",
+ "updated": "2026-12-01T09:17:22Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "cover depth fix",
+ "heartbeat": "2026-12-01T08:39:55Z",
+ "cost": {
+  "session_pct": 101.0,
+  "weekly_pct": 9.0,
+  "account": "B",
+  "accounts": [
+   "main",
+   "B"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 95.0,
+    "weekly_pct": 9.0,
+    "minutes": 95.2
+   },
+   "B": {
+    "session_pct": 6.0,
+    "weekly_pct": 0.0,
+    "minutes": 29.8
+   }
+  },
+  "tokens": {
+   "input": 203503,
+   "output": 237187,
+   "cache_read": 29484021,
+   "cache_write": 1998645,
+   "total": 31923356
+  },
+  "minutes": 125.0,
+  "failovers": 1,
+  "window_reset": true,
+  "finished": "2026-12-01T09:13:49+00:00",
+  "kind": "midday"
+ }
 }
