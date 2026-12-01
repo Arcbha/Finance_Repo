@@ -41,25 +41,6 @@
    ]
   },
   {
-   "slug": "postmarket-2026-12-01",
-   "kind": "carousel",
-   "date": "2026-12-01",
-   "verdict": "fine",
-   "note": "fine",
-   "chosen_by": "colorist",
-   "accent": "#B1249F",
-   "counter": "#1E8F86",
-   "ground": [
-    "#15123A",
-    "#1F1A52"
-   ],
-   "type": "#F4EEF8",
-   "idea": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
-   "seeds_used": [
-    "p0461"
-   ]
-  },
-  {
    "slug": "india-us-tariff-25-or-17",
    "kind": "carousel",
    "date": "2026-12-01",
@@ -99,6 +80,25 @@
     "p0206",
     "p0205",
     "p0202"
+   ]
+  },
+  {
+   "slug": "postmarket-2026-12-01",
+   "kind": "carousel",
+   "date": "2026-12-01",
+   "verdict": "wrong",
+   "note": "wrong",
+   "chosen_by": "colorist",
+   "accent": "#B1249F",
+   "counter": "#1E8F86",
+   "ground": [
+    "#15123A",
+    "#1F1A52"
+   ],
+   "type": "#F4EEF8",
+   "idea": "Cool indigo-to-lilac fog, one mulberry accent: sober profit-booking mood, away from recent cyan, citron, saffron.",
+   "seeds_used": [
+    "p0461"
    ]
   }
  ]

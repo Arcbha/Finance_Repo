@@ -68,6 +68,8 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - The glow accent is never a full-slide ground (BAD-VISUAL-VOCABULARY V-02: the magenta slide 5, "so bad at contrast … bad colour
   choice/shade").
 
+- postmarket-2026-12-01 (2026-12-01): «wrong» (one-tap, no why; poster score 1). Lilac-fog-mulberry: deep indigo hooks + pale lilac explainer grounds, one mulberry/orchid-magenta accent (#B1249F) with a teal counter on the indigo slides. Avoid as a relationship: a violet-indigo / lilac family with a magenta-berry spike (the V-02 magenta lesson again), and alternating indigo-dark and lilac-pale slides in one hue family. No reason given, so not a bad-taste verdict; the shelf blocks the accent+ground pair.
+
 ## No earth, no noir (editor 2026-12-01: "remove Earthy Noir bullshit from everywhere")
 - Never a warm-black / espresso / brown / umber / tan / stone ground and never a black / graphite / charcoal ground — carousels, covers, posters. No engine theme names (launch/ember/noir/paper). Gate "No earth / noir" (floor; it replaced the 2026-11-30 "budget" of 2 earth grounds).
 - Why it kept coming back: fresh trending seeds were reshaped toward "a true black point" and sector materials (boardroom wood, bullion, dawn) became brown grounds. A material is texture or an accent idea, never the ground. Reach first for clean lights, fresh mid-tones and saturated colour fields (Mor Pankh Morning is the loved direction).
