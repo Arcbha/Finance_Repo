@@ -1,0 +1,18 @@
+{
+  "currency": "INR",
+  "series": {
+    "MARUTI": {"display": "Maruti Suzuki India", "points": [{"date": "2026-10-30", "close": 11397.00}, {"date": "2026-11-27", "close": 13765.00}]},
+    "NIFTYAUTO": {"display": "Nifty Auto", "points": [{"date": "2026-10-30", "close": 25422.70}, {"date": "2026-11-27", "close": 28199.90}]},
+    "NIFTY50": {"display": "Nifty 50", "points": [{"date": "2026-10-30", "close": 23053.10}, {"date": "2026-11-27", "close": 25607.20}]}
+  },
+  "checks": [
+    {"symbol": "MARUTI", "date": "2026-10-30", "nse": 11397.00, "yahoo": 11397.00},
+    {"symbol": "MARUTI", "date": "2026-11-27", "nse": 13765.00, "yahoo": 13765.00},
+    {"symbol": "NIFTYAUTO", "date": "2026-10-30", "nse": 25422.70, "yahoo": 25422.70},
+    {"symbol": "NIFTYAUTO", "date": "2026-11-27", "nse": 28199.90, "yahoo": 28199.90},
+    {"symbol": "NIFTY50", "date": "2026-10-30", "nse": 23053.10, "yahoo": 23053.10},
+    {"symbol": "NIFTY50", "date": "2026-11-27", "nse": 25607.20, "yahoo": 25607.20}
+  ],
+  "lastTrade": {"MARUTI": "2026-11-30 NSE close 13,880.00 (Yahoo daily bar for 30 Nov missing, so 27 Nov is the window end)"},
+  "figures": {}
+}
