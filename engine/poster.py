@@ -195,7 +195,9 @@ async def shoot_loop(d, spec, frames_dir, seconds, fps):
             if not exe:
                 raise
             b = await p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
-        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=int(spec["scale"]))
+        # 1× (1080×1350, the loop's output size): shooting at the still's 2× and scaling down cost 4× the pixels — ~25 min a
+        # loop on the runner, and every cover fix re-shot it (midday-2026-12-01 ran out of time doing that; audit 2026-12-01)
+        pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
         await pg.goto(f"http://127.0.0.1:{port}/{d.relative_to(ROOT).as_posix()}/{spec['html']}")
         await pg.wait_for_load_state("networkidle")
         await pg.evaluate("async () => { await document.fonts.ready; if (window.posterReady) await window.posterReady(); }")
@@ -257,6 +259,21 @@ def ref_ids():
         return set()
 
 
+def cover_depth(png):
+    """engine/carousel.py depth_of on the still: flat share + cinema score"""
+    try:
+        import numpy as np
+        from PIL import Image
+        f = np.asarray(Image.open(png).convert("RGB").resize((108, 135)), float)
+    except Exception:  # noqa: BLE001
+        return None
+    flat = float((np.abs(f - np.median(f.reshape(-1, 3), 0)).max(2) < 14).mean())
+    L = f @ [0.299, 0.587, 0.114]
+    depth = float(np.percentile(L, 90) - np.percentile(L, 10))
+    sat = float(np.mean((f.max(2) - f.min(2)) / (f.max(2) + 1e-3)))
+    return {"flat": flat, "cinema": depth / 90 + sat / 0.45 + (1 - float(flat > 0.55))}
+
+
 def audit(slug, d, spec, m, png):
     from PIL import Image
     w, h = spec["size"]
@@ -312,6 +329,12 @@ def audit(slug, d, spec, m, png):
     check("One focal point", len(heroes) <= 1, f"{len(heroes)} data-hero" + (f" · {heroes[0]['text'][:24]}" if heroes else ""), "one data-hero at most")
 
     if spec["for"] == "carousel-cover":
+        # the carousel's "Depth (not flat)" gate, measured here on the still — so a flat cover is fixed BEFORE the loop is shot,
+        # never after (one loop per post; audit 2026-12-01). Same measure and limits as engine/carousel.py depth_of.
+        dp = cover_depth(png)
+        if dp:
+            check("Depth (not flat)", dp["flat"] <= 0.55 and dp["cinema"] >= 1.6, f"flat {dp['flat']:.0%} · cinema {dp['cinema']:.2f}",
+                  "≤ 55 % one flat colour and cinema ≥ 1.6 (the carousel gate on slide 1) — fix the still before `poster.py loop`")
         body = [x for x in T if x["role"] not in ("chrome", "credit", "object")]
         edge = [f"'{x['text'][:18]}' {round(x['l'])}–{round(x['r'])}" for x in body if not x["bleed"] and (x["l"] < GRID_EDGE or x["r"] > w - GRID_EDGE)]
         check("Grid crop", not edge, "all text ≥ 54 px from the sides" if not edge else ", ".join(edge),

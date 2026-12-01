@@ -112,6 +112,11 @@ def prepare():
     print(json.dumps(vals))
 
 
+def first_slide(d):
+    """a carousel's rendered slide 1: out/01.png, or out/01.mp4 when the cover is a loop / video slide"""
+    return next((f for f in (d / "out/01.png", d / "out/01.mp4") if f.exists()), None)
+
+
 def output_of(kind, slug, since=None, ok=False):
     """(found, verdict line, preview path) for what the pipeline should have made"""
     if kind in ("rate", "resume", "study", "continue"):
@@ -124,15 +129,17 @@ def output_of(kind, slug, since=None, ok=False):
     if kind == "revise":
         for k in ("carousel", "poster"):
             f, v, pv = output_of(k, slug)
-            out = ROOT / ("studio/carousels" if k == "carousel" else "studio/posters") / slug / ("out/01.png" if k == "carousel" else "poster.jpg")
-            if f and (not since or out.stat().st_mtime >= since):
+            out = first_slide(ROOT / "studio/carousels" / slug) if k == "carousel" else ROOT / "studio/posters" / slug / "poster.jpg"
+            if f and out and (not since or out.stat().st_mtime >= since):
                 return True, v, pv
         return False, "", ""
     if kind in ("carousel", "premarket", "postmarket", "midday", "evening"):
         d = ROOT / "studio/carousels" / slug
         a = d / "audit.txt"
         verdict = a.read_text().splitlines()[0] if a.exists() else ""
-        return (d / "out/01.png").exists(), verdict, f"studio/carousels/{slug}/contact.jpg"
+        # slide 1 is out/01.mp4 when the cover loops (deep dives, SHAPES §5): reading only 01.png called every finished deep dive
+        # "no render", so claude_run.sh failed it over and finish() queued a retry — midday-2026-12-01 ran 3× (audit 2026-12-01)
+        return first_slide(d) is not None, verdict, f"studio/carousels/{slug}/contact.jpg"
     if kind == "poster":
         d = ROOT / "studio/posters" / slug
         a = d / "audit.txt"

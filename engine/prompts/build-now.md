@@ -44,6 +44,8 @@ Rules for this unattended run:
 - Use `python3 engine/jobs.py start|stage|done {{SLUG}} …` as the command says; a push from here will fail (no git credentials) — that is expected: the workflow saves everything when you finish.
 - Fix audit failures by the command's loop (at most 3), never by weakening a gate. If a gate still fails, finish anyway and say which.
 - Do not post anywhere, do not open pull requests.
+- **Long renders in the foreground, never polled** (audit 2026-12-01: midday-2026-12-01 re-read 29.5M tokens of context while it waited on renders): run `engine/carousel.py`, `engine/poster.py render|loop` and `engine/render.py` as ONE foreground Bash call with `timeout: 600000`; never start them in the background and check on them repeatedly — every check re-sends the whole run.
+- **A deep dive's cover loop is shot ONCE, last** (SHAPES §5): until the audit, the freshness review and the desk-editor have all passed, slide 1 is the cover still (no `clip`); fix any cover gate (Depth included — `poster.py render` now measures it on the still) on the still. Then `poster.py loop <slug>-cover`, add the `clip` to slide 1, one last `engine/carousel.py`. Never re-shoot the loop to test a fix.
 
 When done, print exactly one final line: `<slug> · <kind> · audit PASS|FAIL (<failed gates>) · <the cover line>`.
 

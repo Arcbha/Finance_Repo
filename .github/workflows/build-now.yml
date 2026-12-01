@@ -132,6 +132,10 @@ jobs:
           PREFER: ${{ steps.req.outputs.prefer }}
           AVOID: ${{ steps.req.outputs.avoid }}                 # the account a failed earlier try used → tried last (editor 2026-11-30)
           CLAUDE_RUN_CHECK: python3 engine/build_now.py check ${{ steps.req.outputs.id }}   # exit 0 without the post = failed → next account once
+          # the run's coordinator on Sonnet (audit 2026-12-01: an Opus coordinator spent 95 % of a 5-hour session on one deep dive);
+          # the creative agents keep their own model (poster-artist, colorist, freshness … = opus in .claude/agents). Back to Opus:
+          # Finance_Repo → Settings → Secrets and variables → Actions → Variables: BUILD_MODEL = opus
+          CLAUDE_MODEL: ${{ vars.BUILD_MODEL || 'sonnet' }}
           CLAUDE_RUN_BUDGET_S: '7500'                           # 125 of the step's 130 min: a hung attempt is stopped, not the step
           SLUG: ${{ steps.req.outputs.slug }}
           KIND: ${{ steps.req.outputs.kind }}
