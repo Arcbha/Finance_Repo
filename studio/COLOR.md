@@ -58,7 +58,7 @@ black point ≤ 5.5 · contrast ≥ 66.6 · accent families ≤ 2 · accent shar
 - Sorbet Ledger: pastel run on light-top gradient. · Paper Ink: bone paper, ink-navy type, signal-orange rule.
 - Violet Pit: deep violet, magenta-red accent, navy pool. [ig-DfZ4_dGIQ8a]
 - Sand & Moss: soft sand, mocha-green type, watermelon spike. [ig-DfXTi-Yoveg]
-- Mor Pankh Morning [loved: evening-2026-11-29-v4-cover]: fresh morning window after the violet-blue V-04 — pale mint-white ground (#F4FAF7/#E8F1E4), one peacock-teal spike (#1FC7B0), warm-cool split. Editor: "This visual direction works".
+- Mor Pankh Morning [loved: evening-2026-11-29-v4-cover, evening-2026-11-29]: fresh morning window after the violet-blue V-04 — pale mint-white ground (#F4FAF7/#E8F1E4), one peacock-teal spike (#1FC7B0), warm-cool split. Editor: "This visual direction works"; on the finished post: "loved".
 - Dip-Dye Lookbook [loved: india-us-tariff-25-or-17]: every colour lifted from the editor's approved photo, so slides read as more frames of one shoot. Cool powder-blue light ground + petrol blue-green deep ground (a dip-dye ladder as gradient), ONE warm coral spike (~10 %, wine ink on light grounds), pale sky counter. Cool/warm split, no earth, no noir. One-tap love, no words: evidence for "measure the palette off the cover art".
 
 ## Editor verdicts (2026-11-28, evening-2026-11-28)
