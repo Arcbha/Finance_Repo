@@ -5,9 +5,48 @@
   "item": "2026-12-01-midday",
   "prefer": "B",
   "added": "2026-12-01T12:33:13+05:30",
-  "status": "running",
+  "status": "retry",
   "by": "scheduler",
   "kicked_at": "2026-12-01T12:33:19+05:30",
   "started": "2026-12-01T12:36:59+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "error": "Failed on B — trying once more on another Claude account: You've hit your 5-hour limit · resets 5:40pm (Asia/Kolkata)",
+  "retry_at": "2026-12-01T14:43:54+05:30",
+  "fail_retries": 1,
+  "avoid": "B",
+  "finished": "2026-12-01T14:43:54+05:30",
+  "cost": {
+    "session_pct": 101.0,
+    "weekly_pct": 9.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 95.0,
+        "weekly_pct": 9.0,
+        "minutes": 95.2
+      },
+      "B": {
+        "session_pct": 6.0,
+        "weekly_pct": 0.0,
+        "minutes": 29.8
+      }
+    },
+    "tokens": {
+      "input": 203503,
+      "output": 237187,
+      "cache_read": 29484021,
+      "cache_write": 1998645,
+      "total": 31923356
+    },
+    "minutes": 125.0,
+    "failovers": 1,
+    "window_reset": true,
+    "finished": "2026-12-01T09:13:49+00:00",
+    "kind": "midday"
+  }
 }
