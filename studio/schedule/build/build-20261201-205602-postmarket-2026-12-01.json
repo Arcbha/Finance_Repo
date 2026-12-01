@@ -3,8 +3,41 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-01T15:26:02.389Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-01T20:57:46+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-01/contact.jpg",
+  "summary": "es a 0.98% dip (the sub carries the real figure). - **Ceiling check:** the cover is your print kept, not something beyond it. - **Cover budget:** the cover has 14 words against the 12-word taste guide. I left it as a taste signal. The Studio will show the post in RM Inbox once the workflow saves it.",
+  "finished": "2026-12-01T21:16:36+05:30",
+  "cost": {
+    "session_pct": 30.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 30.0,
+        "weekly_pct": 2.0,
+        "minutes": 17.4
+      }
+    },
+    "tokens": {
+      "input": 216,
+      "output": 54100,
+      "cache_read": 9603251,
+      "cache_write": 298495,
+      "total": 9956062
+    },
+    "minutes": 17.4,
+    "failovers": 0,
+    "finished": "2026-12-01T15:46:31+00:00",
+    "kind": "revise",
+    "total_pct": 110.0,
+    "runs": 6
+  }
 }
