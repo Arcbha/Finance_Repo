@@ -11,8 +11,8 @@ Idea: the GST headline printed too loud. Fluorescent riso pink = the 27% (and th
 
 ## Tokens
 accent #FF2E7E fluoro pink (display >= 48 px only, <= 8%) · accent_ink #C8104F (pink for small text, >= 4.5:1 on every light ground) · counter #1F6E55 green ink (the 8%, gains, follow footer) · support #A8DDBF mint print layer · grounds #EEF4EF mint paper, #FFE3EE pale pink paper, #CDEBDA mint field, #1F6E55 green field (slide 6), #0D2A22 deep (slide 4 only) · type #0F241D, on dark #F3F7F1 · accent_on_green #FFC2DA.
-Plan: cover mint · 2 mint · 3 pink · 4 deep · 5 mint field · 6 green field · 7 mint · 8 pink. Dark grounds 1, earth 0.
-Turn: mint paper cover → deep tank (4) / green field (6), thread pink (printed 27 → refund drain).
+Plan v2 (approve, 2026-12-01): cover mint EEF4EF · 2 deep green ink 0B3529 · 3 pink paper FFE3EE · 4 overprint plum 3E1034 (pink-on-green riso overprint) · 5 mint field CDEBDA · 6 green field 1F6E55 · 7 mint EEF4EF · 8 pastel pink FFC2DA. Neighbours ≥ ΔE 31; slide 4 off balrampur's pair; dark grounds 2, earth 0. Every slide: ground_ramp (4 stops) + vignette + shadow, never flat.
+Turn: mint paper cover → deep green ink (2) / plum tank (4) / green field (6), thread pink (printed 27 → refund drain).
 
 ## Grade
 contrast 1.06, saturation 1.10, warm-pink shadow lift, neutral-cool highlights, vignette PI/7, print grain 5. Photos take the two-ink duotone (0D2A22 → EEF4EF) with pink overprinted.

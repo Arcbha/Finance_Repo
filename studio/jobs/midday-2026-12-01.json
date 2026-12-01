@@ -30,16 +30,20 @@
   {
    "stage": "slides",
    "at": "2026-12-01T07:57:37Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-01T08:17:33Z"
   }
  ],
  "command": "/deepdive midday 2026-12-01",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
- "next": "render carousel.py, audit, spacing",
- "updated": "2026-12-01T07:57:37Z",
+ "stage": "render",
+ "next": "wait cover loop, carousel.py render+audit, report",
+ "updated": "2026-12-01T08:17:33Z",
  "branch": "main",
  "where": "github",
  "agent": "director",
- "progress": "7/8"
+ "progress": "8/8"
 }

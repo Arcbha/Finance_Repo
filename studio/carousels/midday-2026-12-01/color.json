@@ -42,7 +42,17 @@
   "#FF2E7E", "#C8104F", "#1F6E55", "#A8DDBF", "#EEF4EF", "#FFE3EE", "#CDEBDA", "#0D2A22",
   "#0F241D", "#3E5A50", "#F3F7F1", "#FFC2DA", "#1A5A46", "#E4EEE7",
   "rgba(15,36,29,0.18)", "rgba(243,247,241,0.22)", "rgba(255,46,126,0.55)", "rgba(31,110,85,0.55)",
-  "rgba(13,42,34,0.35)", "rgba(255,46,126,0.30)"
+  "rgba(13,42,34,0.35)", "rgba(255,46,126,0.30)",
+  "#0B3529", "#3E1034",
+  "#124234", "#072720", "#041A15",
+  "#FFF0F5", "#F9D3E2", "#F2C4D6",
+  "#521A46", "#2E0A26", "#1F061A",
+  "#DDF2E5", "#BCE3CC",
+  "#257760", "#185C47", "#124A39",
+  "#F7FAF7", "#D9E8DE",
+  "#FFD3E4", "#F7B0CB", "#EE9FBD",
+  "rgba(2,12,9,0.55)", "rgba(200,16,79,0.12)", "rgba(22,4,16,0.55)", "rgba(31,110,85,0.18)", "rgba(13,42,34,0.45)",
+  "rgba(15,36,29,0.14)", "rgba(200,16,79,0.18)", "rgba(0,0,0,0.45)", "rgba(15,36,29,0.22)"
  ],
  "grade_vf": "eq=contrast=1.06:saturation=1.10:gamma=0.99,colorbalance=rs=0.01:gs=0.01:bs=-0.01:rh=0.02:gh=0.00:bh=-0.01,vignette=PI/7,noise=alls=5:allf=t",
  "grade_note": "riso paper character: slight warm-pink lift in shadows, highlights neutral-cool on the mint; soft vignette, fine print grain; no blur. Photo crops in the collage get the same two-ink duotone (deep 0D2A22 -> mint EEF4EF) with the pink overprinted, never their own colour",
@@ -60,58 +70,83 @@
  },
  "explainer": {
   "ground": [
-   "#EEF4EF",
-   "#0D2A22"
+   "#0B3529",
+   "#3E1034",
+   "#1F6E55"
   ],
   "type": "#0F241D",
   "accent_role": "the pink thread changes job: the hook's loud printed 27 becomes, in the explainer, the refund drain and the headline's inflated part (lines, halftone fill, big numerals); small pink text always in accent_ink C8104F",
   "counter_role": "green 1F6E55 = what India kept: the 8.2%, net domestic, Maruti's dispatch line; mint A8DDBF as the second print layer and on the deep slide"
  },
- "turn": "cover pale mint paper with fluoro pink 27 -> slide 4 deep green-black tank / slide 6 green colour field; thread = the pink",
+ "turn": "cover pale mint paper with fluoro pink 27 -> slide 2 deep green ink at the first swipe, slide 4 overprint plum tank, slide 6 green colour field; thread = the pink",
+ "plan_v2_note": "2026-12-01 approve: neighbour grounds all >= dE 25 (1-2 78, 2-3 79, 3-4 81, 4-5 89, 5-6 52, 6-7 >60, 7-8 31); slide 4's 0D2A22+FF2E7E repeated balrampur-chini-pla-plant -> overprint plum 3E1034 (dE 27 from its ground); slide 2 flips to deep green ink; slide 8 a pastel 30% pink tint (not a hot field, V-02). Dark grounds 2 (slides 2, 4), earth 0. Depth: every slide has ground_ramp (top light -> base where text sits -> foot -> corner) + vignette + shadow; never one flat fill (<=55%), riso grain/halftone on top",
  "slides": {
   "2": {
-   "palette": { "ground": "#EEF4EF", "accent": "#C8104F" },
-   "ink": "#0F241D",
-   "soft": "#3E5A50",
-   "counter": "#1F6E55",
-   "note": "lock-in number: 1.70 -> 2.17 lakh crore; the extra 46,000 crore printed in fluoro pink FF2E7E only as display numerals; small labels ink"
+   "palette": { "ground": "#0B3529", "accent": "#FF2E7E" },
+   "ink": "#F3F7F1",
+   "soft": "#A8DDBF",
+   "small_pink": "#FFC2DA",
+   "ground_ramp": ["#124234", "#0B3529", "#072720", "#041A15"],
+   "vignette": "rgba(2,12,9,0.55)",
+   "shadow": "rgba(0,0,0,0.45)",
+   "note": "lock-in on deep green ink (light cover -> dark at the first swipe): 1.70 -> 2.17 lakh crore in F3F7F1 (12.5:1); the extra 46,000 crore in fluoro pink FF2E7E as display numerals only (3.8:1, >= 72 px); small pink text FFC2DA (9.0:1); labels mint A8DDBF"
   },
   "3": {
    "palette": { "ground": "#FFE3EE", "accent": "#C8104F" },
    "ink": "#0F241D",
    "counter": "#1F6E55",
    "follow_footer": "#1F6E55",
-   "note": "signature art slide on pale pink paper; the follow footer in green (5.1:1), the contrasting accent, subtle"
+   "ground_ramp": ["#FFF0F5", "#FFE3EE", "#F9D3E2", "#F2C4D6"],
+   "vignette": "rgba(200,16,79,0.12)",
+   "shadow": "rgba(15,36,29,0.22)",
+   "note": "signature art slide on pale pink paper; the follow footer in green (5.1:1), the contrasting accent, subtle; small pink text C8104F (4.8:1) on the base stop"
   },
   "4": {
-   "palette": { "ground": "#0D2A22", "accent": "#FF2E7E" },
+   "palette": { "ground": "#3E1034", "accent": "#FF2E7E" },
    "ink": "#F3F7F1",
    "support": "#A8DDBF",
-   "note": "refund drain (3D clay tank): the one dark slide; pink is the water leaving through the valve (4.3:1, display/marks); 7 -> 18 per 100 in mint and pink"
+   "small_pink": "#FFC2DA",
+   "ground_ramp": ["#521A46", "#3E1034", "#2E0A26", "#1F061A"],
+   "vignette": "rgba(22,4,16,0.55)",
+   "shadow": "rgba(0,0,0,0.45)",
+   "note": "refund drain (3D clay tank) on the OVERPRINT plum: where the pink ink lands on the green ink a deep plum prints, the money leaking out of the headline. Pink FF2E7E = water leaving through the valve (4.5:1, display/marks); 7 -> 18 per 100 in mint A8DDBF (10.4:1) and FFC2DA (10.5:1); body F3F7F1; tank clay in mint + the plum ramp, never brown"
   },
   "5": {
    "palette": { "ground": "#CDEBDA", "accent": "#C8104F" },
    "ink": "#0F241D",
    "counter": "#1F6E55",
-   "note": "WILD, riso type poster: mint colour field, the -2.3% pothole and +40.7% imports in overprinted pink and green halftone; form changes, the accent never floods the slide (V-02)"
+   "ground_ramp": ["#DDF2E5", "#CDEBDA", "#BCE3CC", "#A8DDBF"],
+   "vignette": "rgba(31,110,85,0.18)",
+   "shadow": "rgba(15,36,29,0.22)",
+   "note": "WILD, riso type poster: mint colour field, the -2.3% pothole and +40.7% imports in overprinted pink and green halftone; small C8104F text only on the base stop (4.5:1); form changes, the accent never floods the slide (V-02)"
   },
   "6": {
    "palette": { "ground": "#1F6E55", "accent": "#FFC2DA" },
    "ink": "#F3F7F1",
    "support": "#A8DDBF",
-   "note": "what stayed: the green field IS the 8.2%; the headline's washed-off part in pale pink FFC2DA (4.1:1, large); rupee maths 45 back / 55 stays"
+   "ground_ramp": ["#257760", "#1F6E55", "#185C47", "#124A39"],
+   "vignette": "rgba(13,42,34,0.45)",
+   "shadow": "rgba(13,42,34,0.45)",
+   "note": "what stayed: the green field IS the 8.2%; the headline's washed-off part in pale pink FFC2DA (4.1:1, large >= 32 px); body F3F7F1 (5.7:1) on the base stop or darker; rupee maths 45 back / 55 stays"
   },
   "7": {
    "palette": { "ground": "#EEF4EF", "accent": "#C8104F" },
    "ink": "#0F241D",
    "counter": "#1F6E55",
-   "note": "Maruti factory gate vs showroom, photo collage in the two-ink duotone: dispatch +25% green, retail -23.8% accent_ink; Maruti's own colours only in its small logo plate; CTA come-back line ink"
+   "ground_ramp": ["#F7FAF7", "#EEF4EF", "#E4EEE7", "#D9E8DE"],
+   "vignette": "rgba(15,36,29,0.14)",
+   "shadow": "rgba(15,36,29,0.22)",
+   "note": "Maruti factory gate vs showroom, photo collage in the two-ink duotone (0D2A22 -> EEF4EF): dispatch +25% green, retail -23.8% accent_ink (5.2:1); Maruti's own colours only in its small logo plate; CTA come-back line ink"
   },
   "8": {
-   "palette": { "ground": "#FFE3EE", "accent": "#C8104F" },
+   "palette": { "ground": "#FFC2DA", "accent": "#C8104F" },
    "ink": "#0F241D",
+   "soft": "#3E5A50",
    "counter": "#1F6E55",
-   "note": "solo follow slide, pale pink paper, head ink, sub soft ink, one pink mark"
+   "ground_ramp": ["#FFD3E4", "#FFC2DA", "#F7B0CB", "#EE9FBD"],
+   "vignette": "rgba(200,16,79,0.18)",
+   "shadow": "rgba(15,36,29,0.22)",
+   "note": "solo follow slide on a pastel riso pink (a 30% tint of the pink ink, not the hot accent, V-02 avoided): head ink 0F241D (10.8:1), sub 3E5A50 (5.0:1), one pink mark C8104F (3.8:1, mark/large only), green 1F6E55 second mark"
   }
  },
  "why": "A tax headline printed too loud: the 27% is fluorescent riso pink overprinted on pale mint paper, and the 8% that India really kept is the solid green ink that stays when the pink washes out. Two inks, two papers, one deep slide and one green field: a print-shop palette, light-led, far from the recent espresso, navy, teal-field and citron-on-black posts."

@@ -75,9 +75,9 @@ change its meaning. (versus, case-file and your-money rest: last 3 deep dives; p
 ## Structure (rulebook §8/§9, 8 slides)
 ```
 ## Structure
-HOOK: India's tax on what we buy jumped 27%. Only 8% of it was real growth at home.   (cover; no "GST" short form on the cover: COVER-PLAYBOOK §1b)
+HOOK: India's sales tax jumped 27%. Only 8% was real.   (cover; no "GST" short form on the cover: COVER-PLAYBOOK §1b)
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
-LOCK-IN (number): On 1 December, the government said it collected ₹2.17 lakh crore of goods and services tax (GST) in November. A year ago it was ₹1.70 lakh crore.   (slide 2, open line: "So where did the extra ₹46,000 crore come from?")
+LOCK-IN (contrast): On 1 December, the government said it collected ₹2.17 lakh crore of goods and services tax (GST) in November. A year ago it was ₹1.70 lakh crore.   (slide 2, open line: "So where did the extra ₹46,000 crore come from?")
 BODY 1 — insight (slide 3, follow slide): The 27% counts money before refunds. Nearly half of the extra went straight back to businesses; imports and a weak year-ago month did most of the rest.
 BODY 1 proof (slide 4, explainer): A refund is tax handed back, mostly to exporters and firms whose raw materials are taxed more than what they sell. Refunds more than doubled to ₹38,865 crore. Of every ₹100 collected inside India, ₹18 went back. A year ago, ₹7.
 REHOOK 1: "And last November was no normal month."

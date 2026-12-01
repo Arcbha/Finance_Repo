@@ -39,7 +39,7 @@
   "cite": "F3, F7, F4"
  },
  "rupeeMaths": {
-  "text": "For every ₹100 the headline added, ₹45 went back as refunds and ₹55 stayed.",
+  "text": "Of every ₹100 the headline added:",
   "slide": 6
  },
  "screenshot": {
@@ -59,6 +59,10 @@
    "Maruti Suzuki India Limited"
   ],
   "effectSlide": 7,
+  "fallback": {
+   "why": "only Maruti Suzuki India Limited is evidenced in the sources; the sector index shows the wider auto move",
+   "impact": "Nifty Auto"
+  },
   "moves": [
    "Maruti Suzuki India Limited +20.8% (30 Oct to 27 Nov 2026)",
    "Nifty Auto +10.9%",
@@ -223,15 +227,15 @@
    "src": "studio/carousels/midday-2026-12-01/build/slide-2.png",
    "frame": 0,
    "y": 0.5,
-   "chromeInk": "dark",
+   "chromeInk": "light",
    "chromeColors": {
-    "wm": "#0F241D",
-    "brand": "#0F241D",
-    "swipe": "#C8104F"
+    "wm": "#A8DDBF",
+    "brand": "#F3F7F1",
+    "swipe": "#FFC2DA"
    },
    "palette": {
-    "ground": "#EEF4EF",
-    "accent": "#C8104F"
+    "ground": "#0B3529",
+    "accent": "#FF2E7E"
    },
    "look": "riso-numeral-on-paper-fibre",
    "slot": "data",
@@ -290,7 +294,7 @@
    "motif": "object",
    "layout": "stack-top-left",
    "medium": "3d",
-   "heading": "The 27% counts money before refunds.",
+   "heading": "The 27% counts all of the tax, before refunds.",
    "openLine": "Start with the money that went back.",
    "pays": "slide 4: what a refund is, and how much of every ₹100 went back",
    "source": "claude:poster-artist, 3D papercraft (stage3d) on a pale pink field",
@@ -300,7 +304,9 @@
    "follow": "own",
    "followStyle": "cut-line",
    "followCarrier": "a dashed cut line, as on a paper-craft pattern sheet, with the follow words printed along it",
-   "labels": [],
+   "labels": [
+    "Where the extra went"
+   ],
    "coverEcho": {
     "element": "the small solid green paper pig and the hollow pink shell",
     "cover": "the green pig stands inside the cut-open pink pig on the mat",
@@ -311,10 +317,10 @@
    "cite": "notes.md F1, F2 (gross +₹46,272 cr), F6 (refunds +₹20,669 cr), F4 (weak year-ago base), F5 (imports)",
    "copy": [
     "Where the extra went",
-    "The 27% counts money before refunds.",
-    "Nearly half of the extra went back to businesses. Imports and a weak year-ago month did most of the rest.",
+    "The 27% counts all of the tax, before refunds.",
+    "Nearly half the extra went back as refunds. Imports and a weak year-ago month did the rest.",
     "Start with the money that went back.",
-    "Follow The Rupee Magazine to see where the money really went."
+    "Follow The Rupee Magazine for the real number."
    ]
   },
   {
@@ -329,7 +335,7 @@
     "swipe": "#FFC2DA"
    },
    "palette": {
-    "ground": "#0D2A22",
+    "ground": "#3E1034",
     "accent": "#FF2E7E"
    },
    "look": "two-clay-tanks-refund-drain",
@@ -357,7 +363,7 @@
    "copy": [
     "Refunds",
     "A refund is tax handed back.",
-    "Mostly to exporters, and to firms whose inputs are taxed more than what they sell.",
+    "₹18 of every ₹100 collected at home went back as refunds. A year ago, ₹7.",
     "Nov 2025, handed back per ₹100",
     "₹7",
     "Nov 2026, handed back per ₹100",
@@ -492,9 +498,9 @@
    "cta": "Come back in early January: December’s number tests Diwali.",
    "labels": [
     "Zoom in: one carmaker",
-    "Maruti Suzuki dispatches, Oct",
+    "Maruti Suzuki India Limited: cars sent to dealers, Oct",
     "+25%",
-    "All vehicles sold in India, Oct",
+    "All vehicles sold to buyers in India, Oct",
     "−23.8%"
    ],
    "source": "photo:assets/showroom.jpg (Wikimedia Commons, Maruti Suzuki showroom, CC BY-SA 4.0)",
@@ -502,11 +508,11 @@
    "copy": [
     "Zoom in: one carmaker",
     "GST is paid at the factory gate.",
-    "Maruti Suzuki dispatches, Oct",
+    "Maruti Suzuki India Limited: cars sent to dealers, Oct",
     "+25%",
-    "All vehicles sold in India, Oct",
+    "All vehicles sold to buyers in India, Oct",
     "−23.8%",
-    "Maruti Suzuki India Limited shares: +20.8%, 30 Oct to 27 Nov.",
+    "GST passes to buyers, not into profit. Shares of Maruti Suzuki India Limited rose 20.8%, Nifty Auto 10.9%, 30 Oct to 27 Nov.",
     "Come back in early January: December’s number tests Diwali."
    ]
   },
@@ -519,7 +525,7 @@
     "swipe": "#C8104F"
    },
    "palette": {
-    "ground": "#FFE3EE",
+    "ground": "#FFC2DA",
     "accent": "#C8104F"
    },
    "look": "press-sheet-crop-marks-and-ink-bars",
@@ -532,11 +538,11 @@
    "art": "a print press sheet: four crop marks and two ink bars (pink, green) on GPU paper, the post's two inks",
    "artFact": "",
    "follow": "own",
-   "line": "The 27% was the headline. The 8% was the news.",
+   "line": "The headline was loud. The number under it was the news.",
    "cta": "Follow The Rupee Magazine for the number under the number.",
    "source": "claude:press sheet on GPU paper",
    "copy": [
-    "The 27% was the headline. The 8% was the news.",
+    "The headline was loud. The number under it was the news.",
     "Follow The Rupee Magazine for the number under the number."
    ],
    "clip": {
@@ -546,5 +552,5 @@
    }
   }
  ],
- "caption": "India's goods and services tax (GST) collection jumped 27% in November. Only 8% of that was real growth at home.\n\nOn 1 December the government reported ₹2.17 lakh crore of GST for November, up from ₹1.70 lakh crore a year ago. But refunds more than doubled to ₹38,865 crore, import tax rose 40.7%, and last November was a weak month: GST was cut on 375 items in September 2025. What the government kept from sales inside India rose 8.2% to ₹1.25 lakh crore. Of every ₹100 the headline added, about ₹45 went back as refunds.\n\nGST is paid when a car leaves the factory. In October, Maruti Suzuki India Limited sent a record 2,76,120 vehicles to dealers (+25%) while vehicle retail across India fell 23.8%. Its shares rose 20.8% from 30 October to 27 November. Diwali fell on 8 November, so December's number, out in early January, is the real test.\n\nCome back in early January. Follow The Rupee Magazine for the number under the number. Not investment advice.\n\nPhoto: Maruti Suzuki showroom, Wikimedia Commons (CC BY-SA 4.0)."
+ "caption": "India's goods and services tax (GST) collection jumped 27% in November. Only 8% of that was real growth at home.\n\nOn 1 December the government reported ₹2.17 lakh crore of GST for November, up from ₹1.70 lakh crore a year ago. But refunds more than doubled to ₹38,865 crore, import tax rose 40.7%, and last November was a weak month: GST was cut on 375 items in September 2025. What the government kept from sales inside India rose 8.2% to ₹1.25 lakh crore. Of every ₹100 the headline added, about ₹45 went back as refunds.\n\nGST is paid when a car leaves the factory. In October, Maruti Suzuki India Limited sent a record 2,76,120 vehicles to dealers (+25%) while vehicle retail across India fell 23.8%. Its shares rose 20.8% from 30 October to 27 November. Diwali fell on 8 November, so December's number, out in early January, is the real test.\n\nCome back in early January. Follow The Rupee Magazine for the number under the number. Not investment advice.\n\nPhoto: Maruti Suzuki India Limited showroom, Wikimedia Commons (CC BY-SA 4.0)."
 }
