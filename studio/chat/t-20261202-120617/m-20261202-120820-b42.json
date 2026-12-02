@@ -5,6 +5,25 @@
   "images": [],
   "mode": "auto",
   "added": "2026-12-02T06:38:20.636Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "done",
+  "by": "rm-inbox",
+  "started": "2026-12-02T12:10:44+05:30",
+  "attempts": 1,
+  "finished": "2026-12-02T12:11:19+05:30",
+  "account": "main",
+  "why": "",
+  "tier": "fast",
+  "model": "claude-sonnet-5-5",
+  "model_word": "Sonnet",
+  "routed": "fast",
+  "route_why": "an everyday request",
+  "escalated": [],
+  "actions": [
+    {
+      "kind": "midday",
+      "slug": "midday-2026-12-02-2",
+      "file": "studio/schedule/build/build-20261202-121115-midday-2026-12-02-2.json"
+    }
+  ],
+  "reply": "The Buffett deep dive is queued as `midday-2026-12-02-2`, and it will show up in Studio. The live bar shows it building. The run will start once the build-now Action picks it up on GitHub. I haven't checked how that run behaves. The slug is the second midday post of the day, because today's menu post already holds `midday-2026-12-02`.\n\nThe brief I passed in:\n- **Cover:** around \"all the things you need to know about Warren Buffett\".\n- **Quotes:** his important quotes as still image slides.\n- **Infographics:** Berkshire Hathaway over the years (market cap and similar) as video slides, such as a graph climbing.\n- **Figures:** two sources for each one.\n\nI also changed the account order in `engine/accounts.py`. Google (\"main\") now goes first for every run while its 5-hour window has room. Once it is limited or spent, runs move to Outlook (B) as before. I only checked the order output, not a live run. This replaces the earlier rule that put the account with the most weekly usage left first. Tell me if you want that back."
 }

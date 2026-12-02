@@ -135,7 +135,12 @@ def rank(labels, u=None, t=None):
 def by_usage(labels, prefer=""):
     """order free accounts with rank() above (studio/usage.json, read just before every run); `prefer` (the old per-post
     account plan) decides nothing"""
-    return rank(list(labels))[0]
+    order, why = rank(list(labels))
+    # editor 2026-12-02: "use google account till it exhausts for all reels, then outlook" → Account Google ("main") first
+    # while its 5-hour window has room; the existing limit handling still moves on to Outlook (B) once it is limited/spent
+    if "main" in order and order[0] != "main" and (_readings().get("main", {}).get("session", {}).get("left") or 50) >= SPENT:
+        order.remove("main"); order.insert(0, "main")
+    return order
 
 
 def reset_from(text):
