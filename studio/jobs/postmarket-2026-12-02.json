@@ -37,18 +37,18 @@
   "progress": "",
   "blocked": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)",
   "cost": {
-    "session_pct": 32.0,
-    "weekly_pct": 3.0,
-    "account": "main",
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
     "accounts": [
       "main",
       "B"
     ],
     "by_account": {
       "main": {
-        "session_pct": 32.0,
-        "weekly_pct": 3.0,
-        "minutes": 25.6
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
       },
       "B": {
         "session_pct": 0.0,
@@ -56,16 +56,11 @@
         "minutes": 0.0
       }
     },
-    "tokens": {
-      "input": 65092,
-      "output": 89694,
-      "cache_read": 10939732,
-      "cache_write": 431580,
-      "total": 11526098
-    },
-    "minutes": 25.6,
-    "failovers": 2,
-    "finished": "2026-12-02T12:14:19+00:00",
-    "kind": "postmarket"
+    "minutes": 0.0,
+    "failovers": 1,
+    "finished": "2026-12-02T14:03:59+00:00",
+    "kind": "revise",
+    "total_pct": 32.0,
+    "runs": 2
   }
 }
