@@ -1,0 +1,101 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Friday's RBI call:",
+   "px": 34,
+   "l": 72,
+   "r": 331,
+   "t": 128,
+   "b": 168.796875,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "25 or 50,",
+   "px": 175.333,
+   "l": 66,
+   "r": 1003.453125,
+   "t": 178,
+   "b": 353.328125,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "who pays?",
+   "px": 140.159,
+   "l": 66,
+   "r": 1005.78125,
+   "t": 356,
+   "b": 496.15625,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "Your ₹50 lakh home",
+   "px": 28,
+   "l": 742,
+   "r": 893,
+   "t": 600,
+   "b": 705,
+   "cite": "illustrative loan: 50 lakh rupees, 20 years, 8 percent (own EMI maths, notes.md)",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Unbounded"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "room-cut.png",
+   "nat": [
+    1527,
+    1449
+   ],
+   "shown": [
+    792,
+    752
+   ],
+   "up": 1.04,
+   "ok": false
+  },
+  {
+   "src": "grain.png",
+   "nat": [
+    1080,
+    1350
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 2,
+   "ok": true
+  }
+ ]
+}

@@ -1692,5 +1692,33 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-02-cover": {
+  "date": "2026-12-02",
+  "title": "Friday's RBI call: 25 or 50, who pays?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-02",
+  "story": "midday-2026-12-02",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "keep-3d-room-on-a-deposit-slip",
+   "cut-from-studio-ground",
+   "headline-in-two-weights-of-ink"
+  ],
+  "newMove": "keep-3d-room-on-a-deposit-slip",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+   "display": "Unbounded 800 (claim)",
+   "body": "Satoshi 700 (kicker, tag)"
+  },
+  "references": [
+   "studio/editor-assets/midday-2026-12-02/cover-bm-20261130-173110-shots-36-midday-2026-12-02.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-02-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

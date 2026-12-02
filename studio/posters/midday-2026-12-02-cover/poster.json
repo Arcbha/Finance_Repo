@@ -1,44 +1,73 @@
 {
- "title": "",
+ "title": "Friday's RBI call: 25 or 50, who pays?",
  "story": "midday-2026-12-02",
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "midday-2026-12-02",
- "size": [
-  1080,
-  1350
- ],
+ "size": [1080, 1350],
  "scale": 2,
- "references": [],
- "concepts": [],
- "moves": [],
- "newMove": "",
+ "references": ["studio/editor-assets/midday-2026-12-02/cover-bm-20261130-173110-shots-36-midday-2026-12-02.jpg"],
+ "concepts": [
+  {"id": "a", "kind": "same-art", "from": "editor-art", "lead": "the editor's 3D isometric room, upscaled x8 and cut from its studio ground", "ground": "the colorist's deposit-slip butter", "display": "Unbounded 800 (claim), Satoshi 700 (kicker, tag)", "focal": "the room, the home inside the loan", "newMove": "keep-3d-room-on-a-deposit-slip", "why": "editor picked option a (same art, its own palette); the room is the household that pays the bill"}
+ ],
+ "moves": ["keep-3d-room-on-a-deposit-slip", "cut-from-studio-ground", "headline-in-two-weights-of-ink"],
+ "newMove": "keep-3d-room-on-a-deposit-slip",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {
-  "display": "",
-  "body": "Inter"
- },
+ "fonts": {"display": "Unbounded 800 (claim)", "body": "Satoshi 700 (kicker, tag)"},
  "layers": [],
  "html": "poster.html",
- "facts": [],
+ "facts": [
+  {"text": "25 or 50", "cite": "ET MPC article 2 Dec 2026 + ET FPI article: economists split between a 25 bps and a 50 bps hike; decision Fri 4 Dec"}
+ ],
  "credits": [],
  "caption": "",
  "coverTest": {
-  "claim": "",
-  "tension": "",
-  "focal": "",
-  "oneThing": "",
-  "gap": "",
-  "typePx": 0,
-  "contrast": 0,
-  "score": 0,
-  "style": "",
-  "story": {
-   "news": "",
-   "shows": "",
-   "mode": "",
-   "why": ""
+  "claim": "Friday's RBI call: 25 or 50, who pays?",
+  "tension": "pays",
+  "focal": "the isometric home room under the headline",
+  "oneThing": "the RBI's 25 or 50 bps call on Friday lands on the household's monthly EMI",
+  "gap": "How much more is your home loan going to cost, and who else pays?",
+  "typePx": 170,
+  "contrast": 13,
+  "score": 5,
+  "style": "the editor's 3D isometric room render, kept, on a printed deposit-slip ground with one berry stamp word",
+  "dateLabel": "",
+  "route": "as-is",
+  "routeWhy": "the room reads as 'the home inside the loan' with no redraw; kept as the editor's picture, upscaled, our headline set big above it",
+  "mode": "keep",
+  "artMedium": "3d",
+  "artIsDrawing": false,
+  "language": {
+   "medium": "3d render",
+   "kept": "the whole room: its soft studio light, orange and white panels, glow strips, the small cylinder machine",
+   "fresh": "cut off its red studio ground and set on a butter deposit-slip ground; our claim in heavy Unbounded"
   },
-  "inspiration": []
- }
+  "story": {
+   "news": "The RBI decides on Friday 4 December whether to raise the repo rate by 25 or 50 basis points; on a 50 lakh rupee home loan the two differ by 788 rupees a month",
+   "shows": "a home as a sealed room: the household inside the loan is the one whose bill moves",
+   "mode": "metaphor",
+   "why": "the cover says who pays; the room is the borrower's home, the numbers (781, 1569, 788) come on the slides"
+  },
+  "inspiration": [
+   {"ref": "bookmark 20261130-173110-shots-36", "took": "the picture itself (keep)", "ours": "cut from its ground, our headline and deposit-slip colours"}
+  ],
+  "lineage": "bookmark 20261130-173110-shots-36 kept as it is (keep mode): upscaled x8 (Real-ESRGAN x4 twice), cut from its studio ground; no signature or mark seen in the original",
+  "artwork": {
+   "offered": 88,
+   "looked": "20261130-173110-shots-36 (isometric room), the 3D clay objects, the origami",
+   "chose": "bm-20261130-173110-shots-36-midday-2026-12-02",
+   "why": "a sealed home room carries 'who pays' for a home-loan story; the editor picked this option",
+   "taste": {"from": ["20261130-173110-shots-36"], "took": "the whole 3D room: light, material, isometric framing"}
+  },
+  "world": {
+   "place": "inside one household's home loan: a sealed room on a deposit slip",
+   "number": "the 25 or 50 bps call, set as the headline above the room that carries the bill (788 rupees a month sits on slide 2)",
+   "props": "the room's cylinder machine as the meter that ticks the EMI",
+   "headline": "a home under 'who pays?' tells the claim before a word of the news is read"
+  },
+  "build": "reference",
+  "base": "assets/room-cut.png",
+  "upscale": "Real-ESRGAN x4plus x4, a second pass x2 (to x8), cut from its ground (recipes/cutout_room.py)"
+ },
+ "created": "2026-12-02"
 }

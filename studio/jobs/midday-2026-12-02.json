@@ -36,18 +36,22 @@
   {
    "stage": "cover-finish",
    "at": "2026-12-02T09:27:55Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-02T09:33:41Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-finish",
- "next": "finish cover a from concepts/a.html, slides 2-3, then slides 4-8",
- "updated": "2026-12-02T09:27:55Z",
+ "stage": "render",
+ "next": "carousel.py audit, freshness+desk review, loop",
+ "updated": "2026-12-02T09:33:41Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "",
+ "agent": "engine",
+ "progress": "slides 2-8 built",
  "cost": {
   "session_pct": 45.0,
   "weekly_pct": 3.0,
