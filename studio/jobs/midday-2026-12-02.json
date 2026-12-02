@@ -23,6 +23,11 @@
    "stage": "blocked",
    "at": "2026-12-02T08:06:07Z",
    "note": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-02T09:27:44Z",
+   "note": "from main into main"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
@@ -30,7 +35,7 @@
  "status": "open",
  "stage": "options-ab",
  "next": "poster.py concepts, carousel --options, block for editor pick",
- "updated": "2026-12-02T09:23:08Z",
+ "updated": "2026-12-02T09:27:44Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
@@ -66,6 +71,5 @@
   "failovers": 1,
   "finished": "2026-12-02T08:06:13+00:00",
   "kind": "midday"
- },
- "_ref": "local"
+ }
 }
