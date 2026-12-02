@@ -430,6 +430,38 @@
       ]
      }
     ]
+   },
+   "cost": {
+    "session_pct": 45.0,
+    "weekly_pct": 3.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 40.0,
+      "weekly_pct": 3.0,
+      "minutes": 27.0
+     },
+     "B": {
+      "session_pct": 5.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.1
+     }
+    },
+    "tokens": {
+     "input": 163671,
+     "output": 98077,
+     "cache_read": 8826755,
+     "cache_write": 579886,
+     "total": 9668389
+    },
+    "minutes": 29.1,
+    "failovers": 1,
+    "finished": "2026-12-02T08:06:13+00:00",
+    "kind": "midday"
    }
   },
   {

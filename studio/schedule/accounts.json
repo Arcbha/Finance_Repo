@@ -6,7 +6,9 @@
    "reset_read": true
   },
   "B": {
-   "last_ok": "2026-12-02T07:33:34+00:00"
+   "last_ok": "2026-12-02T07:33:34+00:00",
+   "last_fail_at": "2026-12-02T08:06:13+00:00",
+   "last_fail": "finished without the post: no output for midday midday-2026-12-02 "
   }
  }
 }
