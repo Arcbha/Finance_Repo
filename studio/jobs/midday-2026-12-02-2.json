@@ -1,62 +1,94 @@
 {
- "id": "midday-2026-12-02-2",
- "started": "2026-12-02T06:44:41Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-02T06:44:41Z",
-   "note": "/deepdive midday 2026-12-02"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-02T06:46:24Z"
-  },
-  {
-   "stage": "brief",
-   "at": "2026-12-02T06:47:21Z"
-  },
-  {
-   "stage": "cover-options-start",
-   "at": "2026-12-02T06:50:07Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-02T07:15:32Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-02T07:15:58Z",
-   "note": "COVER OPTIONS midday-2026-12-02-2: three options (a same art · b new palette · c wild) x first 3 slides as stills are in RM Inbox → Studio → Cover options; pick one. Note for the desk-editor: slide 3 states Buffett died 1 Dec 2026 aged 96 (F17, Mint+ET)."
-  },
-  {
-   "stage": "adopted",
-   "at": "2026-12-02T07:16:16Z",
-   "note": "from main into main"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-02T07:16:17Z"
-  },
-  {
-   "stage": "slides",
-   "at": "2026-12-02T07:19:25Z"
-  },
-  {
-   "stage": "render",
-   "at": "2026-12-02T07:26:34Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-02T07:33:27Z"
+  "id": "midday-2026-12-02-2",
+  "started": "2026-12-02T06:44:41Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-02T06:44:41Z",
+      "note": "/deepdive midday 2026-12-02"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-02T06:46:24Z"
+    },
+    {
+      "stage": "brief",
+      "at": "2026-12-02T06:47:21Z"
+    },
+    {
+      "stage": "cover-options-start",
+      "at": "2026-12-02T06:50:07Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-02T07:15:32Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-02T07:15:58Z",
+      "note": "COVER OPTIONS midday-2026-12-02-2: three options (a same art · b new palette · c wild) x first 3 slides as stills are in RM Inbox → Studio → Cover options; pick one. Note for the desk-editor: slide 3 states Buffett died 1 Dec 2026 aged 96 (F17, Mint+ET)."
+    },
+    {
+      "stage": "adopted",
+      "at": "2026-12-02T07:16:16Z",
+      "note": "from main into main"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-02T07:16:17Z"
+    },
+    {
+      "stage": "slides",
+      "at": "2026-12-02T07:19:25Z"
+    },
+    {
+      "stage": "render",
+      "at": "2026-12-02T07:26:34Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-02T07:33:27Z"
+    }
+  ],
+  "command": "/deepdive midday 2026-12-02",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-02T07:33:27Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "audit round 1",
+  "cost": {
+    "session_pct": 85.0,
+    "weekly_pct": 7.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 58.0,
+        "weekly_pct": 5.0,
+        "minutes": 31.8
+      },
+      "B": {
+        "session_pct": 27.0,
+        "weekly_pct": 2.0,
+        "minutes": 17.4
+      }
+    },
+    "tokens": {
+      "input": 153930,
+      "output": 200596,
+      "cache_read": 28000812,
+      "cache_write": 959523,
+      "total": 29314861
+    },
+    "minutes": 49.2,
+    "failovers": 1,
+    "finished": "2026-12-02T07:33:34+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/deepdive midday 2026-12-02",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-02T07:33:27Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "audit round 1"
 }
