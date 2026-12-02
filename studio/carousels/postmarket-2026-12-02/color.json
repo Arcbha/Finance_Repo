@@ -1,0 +1,62 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Sensex -1%, IT -2.2%: a firm, orderly slide, not a crash; amber warning rather than shouty red, drained but not grey",
+  "news": "post-market roundup under a hanging rate-hike: policy tension, risk-off, IT sold; sober and watchful",
+  "brand": "no single brand owns the palette; any company colours stay in logo plates",
+  "sector": "IT/export screens and central-bank signalling: petrol-blue terminal glass, hazard-lamp amber",
+  "moment": "2 Dec close, rate decision looming; no clock or dawn/dusk world",
+  "hook_word": "SLIPPED / HIKE: a hazard-lamp amber, warning not panic"
+ },
+ "seeds": {
+  "used": ["p0472", "p0013"],
+  "how": "p0472 gave the deep petrol-blue against hot orange pairing; reshaped to a tinted petrol ground 0E3B4C (lifted off black) and a hazard amber FF9A1F at ~5%, its red and yellow dropped; the light explainer ground is my own ice-blue mist. p0013 gave plum-into-crimson-into-orange only for option b: pale apricot ground, plum ink, crimson spike, its teal reshaped to a deeper lagoon."
+ },
+ "theme": "petrol-hazard-amber",
+ "accent": "#FF9A1F",
+ "counter": "#19B3A6",
+ "gain": "#19B3A6",
+ "loss": "#E5483A",
+ "ground": ["#0E3B4C", "#14495C"],
+ "base": "#0E3B4C",
+ "type": "#EEF5F8",
+ "type_soft": "#9FBCC8",
+ "tint": "#1C566B",
+ "plate": "#F4F9FB",
+ "hairline": "rgba(238,245,248,0.20)",
+ "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=1.0,colorbalance=rs=-0.01:bs=0.03:rh=0.03:bh=-0.01,vignette=PI/7,noise=alls=3:allf=t",
+ "explainer": {
+  "ground": ["#E3EEF5", "#D5E5EF"],
+  "type": "#0B2B38",
+  "accent_role": "amber deepens to burnt amber B85A00 as underline, risk marker and slope line on the mist slides",
+  "counter_role": "lagoon 0E7F78 for the gainers"
+ },
+ "slides": {
+  "2": {"palette": {"ground": "#E3EEF5", "accent": "#B85A00"}, "ink": "#0B2B38"},
+  "3": {"palette": {"ground": "#0E3B4C", "accent": "#FF9A1F"}, "ink": "#EEF5F8"},
+  "4": {"palette": {"ground": "#E3EEF5", "accent": "#B85A00"}, "ink": "#0B2B38"},
+  "5": {"palette": {"ground": "#0E3B4C", "accent": "#19B3A6"}, "ink": "#EEF5F8"},
+  "6": {"palette": {"ground": "#E3EEF5", "accent": "#0E7F78"}, "ink": "#0B2B38"},
+  "7": {"palette": {"ground": "#0E3B4C", "accent": "#FF9A1F"}, "ink": "#EEF5F8"},
+  "8": {"palette": {"ground": "#FF9A1F", "accent": "#0B2B38"}, "ink": "#0B2B38"}
+ },
+ "options": {
+  "b": {
+   "theme": "apricot-plum-crimson",
+   "accent": "#D6204A",
+   "counter": "#0E7F78",
+   "ground": ["#FFE3D3", "#FBD2BC"],
+   "type": "#3D0F2A",
+   "type_soft": "#7A4559",
+   "explainer": {"ground": ["#3D0F2A", "#4E1636"], "type": "#FFF0E8", "accent": "#FF6F8E"},
+   "why": "same style, new palette: pale apricot paper, plum ink, crimson spike, lagoon counter"
+  }
+ },
+ "why": "Petrol-blue terminal glass with one hazard-amber spike: tense and watchful, not gloomy grey. Turn: petrol dark to ice-mist light, thread amber. New hue family vs the last five (violet, coral/celadon, red/cobalt).",
+ "approved": ["#FF9A1F","#19B3A6","#E5483A","#0E3B4C","#14495C","#EEF5F8","#9FBCC8","#1C566B","#F4F9FB","rgba(238,245,248,0.20)","#E3EEF5","#D5E5EF","#0B2B38","#B85A00","#0E7F78","#D6204A","#FFE3D3","#FBD2BC","#3D0F2A","#7A4559","#4E1636","#FFF0E8","#FF6F8E"],
+ "chrome_colors": {
+  "dark_slides_1_3_5_7": {"wm": "#EEF5F8", "brand": "#FF9A1F", "swipe": "#FF9A1F"},
+  "mist_slides_2_4_6": {"wm": "#0B2B38", "brand": "#B85A00", "swipe": "#0B2B38"},
+  "amber_slide_8": {"wm": "#0B2B38", "brand": "#0B2B38", "swipe": "#0B2B38"}
+ }
+}

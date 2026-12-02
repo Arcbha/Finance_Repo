@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-02T11:50:32Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-12-02T11:51:50Z"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
- "next": "desk picks, colorist, cover",
- "updated": "2026-12-02T11:50:32Z",
+ "stage": "colour",
+ "next": "poster-artist: 3 cover options (a, c) x first 3 slides, then block",
+ "updated": "2026-12-02T11:51:50Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
+ "agent": "colorist",
  "progress": ""
 }
