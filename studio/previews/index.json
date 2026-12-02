@@ -369,9 +369,10 @@
    "audit": "FAIL",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/premarket-2026-12-02/01.jpg",
-     "full": "studio/carousels/premarket-2026-12-02/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/premarket-2026-12-02/01.mp4",
+     "poster": "studio/previews/carousels/premarket-2026-12-02/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-02/out/01.mp4"
     },
     {
      "type": "image",
@@ -410,7 +411,7 @@
     }
    ],
    "caption": "Pre-market news: all you need to know.\n\nThe Nifty 50 closed 0.98% lower at 25,893 on Tuesday. The rupee ended at 92.50 per dollar. Foreign funds put a record of over $16 billion into Indian shares in November, and India grew 7.9% in July–September.\n\nOn Wall Street the S&P 500 rose 0.8% to 7,404.20 and the Nasdaq 1.3%. Warren Buffett has died, aged 96; Berkshire Hathaway confirmed it.\n\nFriday brings the RBI's rate decision: most economists in a Reuters poll expect a 0.25-point rise, some 0.50. Photo: Warren Buffett, Wikimedia Commons. Follow The Rupee Magazine. Not investment advice.\nOption c: Warren Buffett, 2015 SelectUSA Investment Summit (cropped), Wikimedia Commons, public domain — https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg",
-   "rendered": "2026-12-02T05:05:14Z",
+   "rendered": "2026-12-02T05:11:51Z",
    "created": "2026-12-02T01:34:27Z",
    "coverOptions": {
     "poster": "premarket-2026-12-02-cover",

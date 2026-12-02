@@ -164,7 +164,9 @@
   },
   "E018": {
    "name": "framed duotone portrait beside a quote",
-   "aliases": [],
+   "aliases": [
+    "small portrait beside a news quote"
+   ],
    "concepts": [
     "frame",
     "photo",
@@ -284,7 +286,9 @@
    "name": "giant numeral in a side column beside the headline (slide 2)",
    "aliases": [
     "giant numeral in a side column beside the headline",
-    "giant numeral 1 beside headline (slide 2)"
+    "giant numeral 1 beside headline (slide 2)",
+    "headline over giant numeral over body",
+    "giant numeral beside headline"
    ],
    "concepts": [
     "bars",
@@ -391,7 +395,8 @@
     "vertical timeline with dots",
     "three-date timeline with dots on a line (slide 7)",
     "line chart with endpoint dot",
-    "line chart with end dot"
+    "line chart with end dot",
+    "key-dates timeline list with dots"
    ],
    "concepts": [
     "disc",
@@ -981,6 +986,152 @@
     "texture",
     "vertical"
    ]
+  },
+  "E094": {
+   "name": "led dot-matrix numerals",
+   "aliases": [],
+   "concepts": [
+    "dot-matrix",
+    "led",
+    "numeral"
+   ]
+  },
+  "E095": {
+   "name": "board of topics list with one portrait panel",
+   "aliases": [],
+   "concepts": [
+    "board",
+    "list",
+    "panel",
+    "portrait",
+    "topic"
+   ]
+  },
+  "E096": {
+   "name": "halftone dot portrait of a man",
+   "aliases": [
+    "halftone portrait of a man on the cover"
+   ],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
+  },
+  "E097": {
+   "name": "four-number stat grid",
+   "aliases": [],
+   "concepts": [
+    "four-number",
+    "grid",
+    "stat"
+   ]
+  },
+  "E098": {
+   "name": "giant dot-matrix word fri at the foot",
+   "aliases": [],
+   "concepts": [
+    "dot-matrix",
+    "foot",
+    "fri",
+    "giant",
+    "word"
+   ]
+  },
+  "E099": {
+   "name": "dot-matrix wordmark on follow slide",
+   "aliases": [
+    "giant dot-matrix wordmark on the follow slide",
+    "dot-matrix wordmark on the follow slide"
+   ],
+   "concepts": [
+    "dot-matrix",
+    "follow",
+    "wordmark"
+   ]
+  },
+  "E100": {
+   "name": "led dot-matrix display world",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "dot-matrix",
+    "led",
+    "world"
+   ]
+  },
+  "E101": {
+   "name": "dot-matrix giant numerals",
+   "aliases": [],
+   "concepts": [
+    "dot-matrix",
+    "giant",
+    "numeral"
+   ]
+  },
+  "E102": {
+   "name": "two-by-two grid of stat numbers",
+   "aliases": [
+    "two-by-two stat grid"
+   ],
+   "concepts": [
+    "grid",
+    "number",
+    "stat",
+    "two-by-two"
+   ]
+  },
+  "E103": {
+   "name": "full-width halftone eye strip",
+   "aliases": [],
+   "concepts": [
+    "eye",
+    "full-width",
+    "halftone",
+    "strip"
+   ]
+  },
+  "E104": {
+   "name": "two side-by-side date tiles",
+   "aliases": [],
+   "concepts": [
+    "date",
+    "grid",
+    "side-by-side"
+   ]
+  },
+  "E105": {
+   "name": "list of lines in a flip-board column",
+   "aliases": [
+    "flip-board list column"
+   ],
+   "concepts": [
+    "bars",
+    "flip-board",
+    "lin",
+    "list"
+   ]
+  },
+  "E106": {
+   "name": "halftone portrait of a man on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
+  },
+  "E107": {
+   "name": "halftone dot portrait of a man",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "portrait"
+   ]
   }
  },
  "posts": {
@@ -1175,6 +1326,30 @@
     "two-bar comparison chart",
     "dashed box with a question mark",
     "big red numeral beside body text"
+   ]
+  },
+  "premarket-2026-12-02": {
+   "elements": [
+    "E107",
+    "E100",
+    "E101",
+    "E030",
+    "E102",
+    "E103",
+    "E104",
+    "E099",
+    "E105"
+   ],
+   "phrases": [
+    "halftone dot portrait of a man",
+    "led dot-matrix display world",
+    "dot-matrix giant numerals",
+    "giant numeral beside headline",
+    "two-by-two stat grid",
+    "full-width halftone eye strip",
+    "two side-by-side date tiles",
+    "dot-matrix wordmark on the follow slide",
+    "flip-board list column"
    ]
   }
  }

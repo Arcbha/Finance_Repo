@@ -15,3 +15,18 @@
 3. RBI Friday: write "most economists in a Reuters poll expect a 25bp hike, some 50bp", never "RBI will hike". Put the 7.2884% yield and the 92.50 rupee beside a plain cause (oil PSUs buying half their dollars in the market means more demand for dollars). Confirm the yield and the FPI >$16bn on RBI/NSDL as a second source. Name 2-4 listed companies the macro hits (e.g. IOC/BPCL/HPCL for the oil-PSU order) with their moves (SCRIPT-RULEBOOK §11).
 
 Verdict: 3 changes.
+
+## Final (2026-12-02, editor brief: plain roundup)
+Tone/brief: PASS. Buffett is one plain line on slide 3 under "Also in the news", apart from the US figures; no market link, no tribute copy. Lenskart unconfirmed, no price; Nvidia dropped. Figures match notes.md. Follow rules met.
+Fixes (3):
+1. Slide 5: headline cut off ("...DOLLARS IN THE MA") by the LED numeral; also Spacing fail (30 px < 32). Shorten title to "Oil firms must buy dollars in the market." or move numeral; re-render.
+2. Slide 5: "Indian Oil, Bharat Petroleum and Hindustan Petroleum buy the most" is not in notes.md; source it twice or say "state oil firms" as in the RBI order.
+3. Cold read slide 6: Tata Steel line lacks when/what (add 1 December, APL Apollo Tubes full name); slide 7 "Gift City futures" needs a plain gloss.
+Notes: Nifty -0.98% rests on Mint + Yahoo per cite (notes says single). Engine gates failing: Artwork 60/40, Sameness review, Spacing. Ceiling: clear news board, does not beat the best recent cover for character or idea.
+Cold read: slides 5, 6, 7 lose it. Verdict: 3 fixes.
+
+## Final round 2 (2026-12-02)
+Slide 5 headline and numeral clear, Spacing passes. Oil line matches the RBI order wording. Slide 6 has the date and full name. Slide 7 glosses Gift City. Nifty row Mint + Yahoo. Follow rules met.
+Open engine gates (not copy): Sameness review (framed duotone portrait reused from evening-2026-11-29/-2; freshness agent) and Artwork 60/40.
+Ceiling: clear news board, no more.
+Cold read: PASS. Verdict: PASS (desk).

@@ -41,7 +41,13 @@
     "wm": "#F1EFFA",
     "brand": "#A99BFF",
     "swipe": "#A99BFF"
-   }
+   },
+   "clip": {
+    "src": "studio/posters/premarket-2026-12-02-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   },
+   "hold": 2.5
   },
   {
    "type": "clip",
@@ -90,14 +96,14 @@
     "ground": "#1B1840",
     "accent": "#A99BFF"
    },
-   "look": "wall-street-close-and-one-news-item-with-led-portrait",
+   "look": "wall-street-close-and-led-eye-strip",
    "slot": "signature-follow",
    "component": "BODY 1",
    "layout": "stack-top-left",
    "medium": "photo",
    "motif": "figure",
    "source": "photo: Warren Buffett (Commons, 2010) as an LED dot portrait, the cover board's panel again, in a new pose",
-   "art": "the cover's LED portrait returns, smiling and turned, beside a plain factual line",
+   "art": "the cover's LED portrait returns as a full-width LED strip: his eyes and brow in dots, a new crop, smiling photo",
    "artFact": "Buffett died 1 Dec aged 96; Berkshire confirmed; stepped down as CEO end-2025",
    "coverEcho": {
     "element": "the LED-dot portrait panel of Warren Buffett",
@@ -183,10 +189,10 @@
    "chromeInk": "light",
    "copy": [
     "Oil and the rupee",
-    "The RBI wants oil firms to buy dollars in the market.",
+    "Oil firms told to buy dollars in the market.",
     "₹ per US dollar, Tuesday's close.",
     "More buyers of dollars means more pressure on the rupee.",
-    "Indian Oil Corporation, Bharat Petroleum and Hindustan Petroleum buy the most."
+    "The RBI asked state oil firms to source half their dollars from the market or banks."
    ],
    "cite": "notes.md rows 8 (RBI oil-PSU dollar order: Mint + ET), 7 (rupee 92.50: Mint + ET)",
    "chromeColors": {
@@ -217,7 +223,7 @@
    "copy": [
     "Stocks in focus",
     "Two names for the open.",
-    "Tata Steel scrapped the sale of its tubes business to Apollo Tubes, whose shares have fallen 25% since 22 November.",
+    "On 1 December, Tata Steel scrapped the sale of its tubes business to Apollo Tubes. Apollo's shares have fallen 25% since 22 November.",
     "A SoftBank affiliate may sell 1.5% of Lenskart's shares in a block deal, a television channel reported. Not confirmed."
    ],
    "cite": "notes.md rows 14 (Tata Steel/APL Apollo: company announcement, Mint x2), 15 (Lenskart reported, no price shown: Yahoo close did not match the report)",
@@ -236,21 +242,21 @@
     "ground": "#1B1840",
     "accent": "#A99BFF"
    },
-   "look": "week-rail-with-led-fri",
+   "look": "two-dated-led-tiles",
    "slot": "explainer",
    "component": "CLOSING",
    "layout": "timeline-rail",
    "medium": "photo",
    "motif": "timeline",
    "source": "rail of two dates; LED dot 'FRI'",
-   "art": "a rail from Wednesday's open to Friday's RBI decision, FRI in dots",
+   "art": "two LED tiles, WED 9:15 and FRI 4 DEC, each with one plain line",
    "artFact": "Wednesday 9:15 open; Friday 4 Dec RBI decision",
    "chromeInk": "light",
    "copy": [
     "What to watch",
     "The week, step by step.",
     "Wednesday, 9:15",
-    "The market opens. Nifty futures in Gift City pointed lower at 06:32.",
+    "The market opens. An early signal, Nifty futures traded in Gift City, pointed lower at 06:32.",
     "Friday, 4 December",
     "The RBI's rate decision. The poll's call is a 0.25-point rise; some expect 0.50."
    ],

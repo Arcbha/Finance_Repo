@@ -69,9 +69,9 @@ d["caption"] = d["caption"].replace("Today's pre-market news: all you need to kn
 S[1]["copy"][2] = "$16bn+"
 S[2]["copy"] = ["Overnight", "US stocks closed higher.", "+0.8%", "S&P 500, to 7,404.20. A three-day winning run.", "+1.3%", "Nasdaq, to 24,800.05.", "Also in the news", "Warren Buffett has died, aged 96. Berkshire Hathaway confirmed it.", "Follow The Rupee Magazine for the news before the open."]
 S[3]["copy"] = ["India, Friday 4 December", "The RBI decides on Friday.", "Most economists polled expect the RBI to raise the repo rate (what it charges banks to borrow) by 0.25 points.", "SBI, Deutsche Bank, JPMorgan, State Street and Nomura see 0.50."]
-S[4]["copy"] = ["Oil and the rupee", "The RBI wants oil firms to buy dollars in the market.", "₹ per US dollar, Tuesday's close.", "More buyers of dollars means more pressure on the rupee.", "Indian Oil Corporation, Bharat Petroleum and Hindustan Petroleum buy the most."]
-S[5]["copy"] = ["Stocks in focus", "Two names for the open.", "Tata Steel scrapped the sale of its tubes business to Apollo Tubes, whose shares have fallen 25% since 22 November.", "A SoftBank affiliate may sell 1.5% of Lenskart's shares in a block deal, a television channel reported. Not confirmed."]
-S[6]["copy"] = ["What to watch", "The week, step by step.", "Wednesday, 9:15", "The market opens. Nifty futures in Gift City pointed lower at 06:32.", "Friday, 4 December", "The RBI's rate decision. The poll's call is a 0.25-point rise; some expect 0.50."]
+S[4]["copy"] = ["Oil and the rupee", "Oil firms told to buy dollars in the market.", "₹ per US dollar, Tuesday's close.", "More buyers of dollars means more pressure on the rupee.", "The RBI asked state oil firms to source half their dollars from the market or banks."]
+S[5]["copy"] = ["Stocks in focus", "Two names for the open.", "On 1 December, Tata Steel scrapped the sale of its tubes business to Apollo Tubes. Apollo's shares have fallen 25% since 22 November.", "A SoftBank affiliate may sell 1.5% of Lenskart's shares in a block deal, a television channel reported. Not confirmed."]
+S[6]["copy"] = ["What to watch", "The week, step by step.", "Wednesday, 9:15", "The market opens. An early signal, Nifty futures traded in Gift City, pointed lower at 06:32.", "Friday, 4 December", "The RBI's rate decision. The poll's call is a 0.25-point rise; some expect 0.50."]
 S[0]["palette"] = {"ground": "#1B1840", "accent": "#A99BFF"}
 S[5]["palette"] = {"ground": "#E7E5F1", "accent": "#0B6B4F"}
 IND = {"wm": "#F1EFFA", "brand": "#A99BFF", "swipe": "#A99BFF"}
@@ -79,5 +79,8 @@ FOG = {"wm": "#1A1638", "brand": "#5B3DF5", "swipe": "#1A1638"}
 VIO = {"wm": "#F1EFFA", "brand": "#F1EFFA", "swipe": "#F1EFFA"}
 for i, cc in enumerate([IND, IND, IND, FOG, IND, FOG, IND, VIO]):
     S[i]["chromeColors"] = cc
+S[2]["art"] = "the cover's LED portrait returns as a full-width LED strip: his eyes and brow in dots, a new crop, smiling photo"
+S[2]["look"] = "wall-street-close-and-led-eye-strip"
+S[6]["look"] = "two-dated-led-tiles"; S[6]["art"] = "two LED tiles, WED 9:15 and FRI 4 DEC, each with one plain line"
 json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
 print('ok')

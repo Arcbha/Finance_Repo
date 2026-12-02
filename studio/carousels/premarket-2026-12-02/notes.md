@@ -7,7 +7,7 @@ Desk-editor picks verdict: 3 changes (desk.md) — applied: Buffett framed as a 
 |---|---|---|---|---|
 | Buffett died Tuesday 1 Dec, aged 96; Berkshire confirmed; stepped down as CEO end-2025; plan to give remaining Berkshire stock to charity via 3 children; has given away >$60bn | as stated | Mint (pm-lead-0) | ET (pm-lead-1) | 2 |
 | Net worth ~$157.5bn (Forbes) | — | ET | — | single; not on screen |
-| Nifty close 25,893.25 (-257.30, -0.98%); Sensex 84,483.08 (-537.94, -0.63%) | Tue 1 Dec | Mint outlook | NSE/BSE close not fetchable (search index lacks Dec 2026) | **single source — show as "approx" or drop on screen if not confirmed** |
+| Nifty close 25,893.25 (-257.30, -0.98%); Sensex 84,483.08 (-537.94, -0.63%) | Tue 1 Dec | Mint outlook | Yahoo Finance ^NSEI (fetched 2 Dec) | 2 |
 | GIFT Nifty ~25,887.5 at 06:32, 203.4 pts discount to Nifty futures' previous close | Wed 2 Dec | Mint outlook | — | single, labelled "at 06:32 IST" |
 | Nifty support 25,800–25,600, resistance 26,000 | analyst (Angel One) | Mint | — | attributed, not advice |
 | US close: Dow 50,935.33 (+111.60), Nasdaq 24,800.05 (+1.3%), S&P 7,404.20 (+0.8%, first 3-day win streak since before Halloween) | Tue | Mint outlook | — | single |

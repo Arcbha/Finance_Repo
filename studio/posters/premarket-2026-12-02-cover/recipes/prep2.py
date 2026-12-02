@@ -147,3 +147,17 @@ def slide8():
 if __name__ == "__main__":
     cover(); slide2(); slide3(); slide4(); slide5(); slide6(); slide7(); slide8()
     print("✓ led assets")
+
+
+def extra():
+    # slide 3: the cover's portrait returns as a full-width LED strip (the eyes and brow), not a small portrait beside a quote
+    ph = photo_lum("buffett-2010.jpg", (80, 290, 780, 531), 90, 31, contrast=1.5)
+    dots(ph, "led-ku-strip.png", 1080, 372, 12)
+    # slide 7: two dated LED tiles
+    for name, lines in (("led-wed.png", ["WED", "9:15"]), ("led-fri2.png", ["FRI", "4 DEC"])):
+        lum = text_lum(lines, 76, 52, 21, align="left", wght=800, gap=0.8)
+        dots(lum, name, 456, 312, 6)
+
+
+if __name__ == "__main__":
+    extra()
