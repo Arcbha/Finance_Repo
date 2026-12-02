@@ -5,14 +5,14 @@
   "item": "2026-12-02-midday",
   "prefer": "B",
   "added": "2026-12-02T12:33:29+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "scheduler",
   "kicked_at": "2026-12-02T12:53:21+05:30",
   "started": "2026-12-03T04:54:30+05:30",
   "attempts": 4,
   "account": "B",
-  "retry_at": "2026-12-02T20:44:20+05:30",
-  "finished": "2026-12-02T19:44:29+05:30",
+  "retry_at": "2026-12-03T05:56:16+05:30",
+  "finished": "2026-12-03T04:56:24+05:30",
   "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
@@ -35,9 +35,10 @@
     },
     "minutes": 0.1,
     "failovers": 1,
-    "finished": "2026-12-02T14:14:24+00:00",
+    "finished": "2026-12-02T23:26:18+00:00",
     "kind": "midday",
     "total_pct": 87.0,
-    "runs": 9
-  }
+    "runs": 13
+  },
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 05:56 IST."
 }
