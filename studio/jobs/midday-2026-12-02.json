@@ -1,71 +1,71 @@
 {
-  "id": "midday-2026-12-02",
-  "started": "2026-12-02T07:37:25Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-02T07:37:25Z",
-      "note": "/deepdive midday 2026-12-02"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-02T07:37:39Z"
-    },
-    {
-      "stage": "colour",
-      "at": "2026-12-02T07:40:49Z"
-    },
-    {
-      "stage": "options-ab",
-      "at": "2026-12-02T08:04:22Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-02T08:06:07Z",
-      "note": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)"
-    }
-  ],
-  "command": "/deepdive midday 2026-12-02",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options-ab",
-  "next": "poster.py concepts, carousel --options, block for editor pick",
-  "updated": "2026-12-02T08:06:07Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "",
-  "blocked": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)",
-  "cost": {
-    "session_pct": 45.0,
-    "weekly_pct": 3.0,
-    "account": "B",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 40.0,
-        "weekly_pct": 3.0,
-        "minutes": 27.0
-      },
-      "B": {
-        "session_pct": 5.0,
-        "weekly_pct": 0.0,
-        "minutes": 2.1
-      }
-    },
-    "tokens": {
-      "input": 163671,
-      "output": 98077,
-      "cache_read": 8826755,
-      "cache_write": 579886,
-      "total": 9668389
-    },
-    "minutes": 29.1,
-    "failovers": 1,
-    "finished": "2026-12-02T08:06:13+00:00",
-    "kind": "midday"
+ "id": "midday-2026-12-02",
+ "started": "2026-12-02T07:37:25Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-02T07:37:25Z",
+   "note": "/deepdive midday 2026-12-02"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-02T07:37:39Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-12-02T07:40:49Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-02T08:04:22Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T08:06:07Z",
+   "note": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)"
   }
+ ],
+ "command": "/deepdive midday 2026-12-02",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "options-ab",
+ "next": "poster.py concepts, carousel --options, block for editor pick",
+ "updated": "2026-12-02T09:23:08Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "",
+ "cost": {
+  "session_pct": 45.0,
+  "weekly_pct": 3.0,
+  "account": "B",
+  "accounts": [
+   "main",
+   "B"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 40.0,
+    "weekly_pct": 3.0,
+    "minutes": 27.0
+   },
+   "B": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "minutes": 2.1
+   }
+  },
+  "tokens": {
+   "input": 163671,
+   "output": 98077,
+   "cache_read": 8826755,
+   "cache_write": 579886,
+   "total": 9668389
+  },
+  "minutes": 29.1,
+  "failovers": 1,
+  "finished": "2026-12-02T08:06:13+00:00",
+  "kind": "midday"
+ },
+ "_ref": "local"
 }
