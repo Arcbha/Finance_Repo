@@ -18,16 +18,22 @@
   {
    "stage": "options",
    "at": "2026-12-02T12:13:52Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T12:13:54Z",
+   "note": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "options",
  "next": "editor picks cover option; then slides 4-8, audit, desk",
- "updated": "2026-12-02T12:13:52Z",
+ "updated": "2026-12-02T12:13:54Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": ""
+ "progress": "",
+ "blocked": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)"
 }
