@@ -162,7 +162,13 @@
     "wm": "#2A1030",
     "brand": "#C8156A",
     "swipe": "#0B6B66"
-   }
+   },
+   "clip": {
+    "src": "studio/posters/midday-2026-12-02-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   },
+   "swipe": false
   },
   {
    "type": "clip",
@@ -339,7 +345,7 @@
    "motif": "bars",
    "layout": "cards-grid",
    "medium": "editor-art",
-   "heading": "Lenders moved before Friday's decision.",
+   "heading": "Lenders' shares going into Friday.",
    "openLine": "So what happens on Friday?",
    "pays": "slide 7: what to watch",
    "source": "data: NSE + Yahoo closes, bars cut from the room",
@@ -348,7 +354,7 @@
    "chartArea": 0.5,
    "cite": "notes.md row 15 (NSE + Yahoo agree to the paisa); row 11",
    "copy": [
-    "Lenders moved before Friday's decision.",
+    "Lenders' shares going into Friday.",
     "ICICI Bank Limited's share fell 2.32%.",
     "State Bank of India's share fell 2.47%.",
     "LIC Housing Finance Limited's share rose 2.99%."

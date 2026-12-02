@@ -290,7 +290,8 @@
     "giant numeral 1 beside headline (slide 2)",
     "headline over giant numeral over body",
     "giant numeral beside headline",
-    "giant numeral over body"
+    "giant numeral over body",
+    "giant numeral over small body on slide 2"
    ],
    "concepts": [
     "bars",
@@ -399,7 +400,8 @@
     "line chart with endpoint dot",
     "line chart with end dot",
     "key-dates timeline list with dots",
-    "timeline with dots on a vertical rule"
+    "timeline with dots on a vertical rule",
+    "vertical timeline with dots and dated rows"
    ],
    "concepts": [
     "disc",
@@ -448,7 +450,8 @@
     "top-left headline stack over body over one content block on a dark ground (slide 7)",
     "headline over body over small note on a dark ground",
     "centred headline over small body on dark slide",
-    "headline at the foot under a content block"
+    "headline at the foot under a content block",
+    "headline at the foot under a content block on a dark ground"
    ],
    "concepts": [
     "block",
@@ -615,7 +618,8 @@
    "aliases": [
     "framed photo card of the tote above a centred closing line (slide 8)",
     "photo crop window card at the top (slide 4)",
-    "framed tote photo card above the closing line (slide 8)"
+    "framed tote photo card above the closing line (slide 8)",
+    "crop of the diorama as rounded photo card"
    ],
    "concepts": [
     "card",
@@ -1267,7 +1271,11 @@
   },
   "E119": {
    "name": "isometric cutaway room 3d render",
-   "aliases": [],
+   "aliases": [
+    "isometric 3d cutaway room render on cover and several slides",
+    "isometric 3d room cutaway render on cream ground",
+    "isometric 3d room diorama"
+   ],
    "concepts": [
     "cutaway",
     "d",
@@ -1289,7 +1297,10 @@
   },
   "E121": {
    "name": "horizontal progress bars with a percent numeral",
-   "aliases": [],
+   "aliases": [
+    "two horizontal progress bars with big percent",
+    "paired labelled progress bars with giant percent numerals on a dark ground"
+   ],
    "concepts": [
     "bars",
     "horizontal",
@@ -1333,7 +1344,9 @@
   },
   "E125": {
    "name": "room crop in a side column beside a timeline",
-   "aliases": [],
+   "aliases": [
+    "headline top-left over vertical timeline of three dated rows beside a side crop on a dark ground"
+   ],
    "concepts": [
     "bars",
     "crop",
@@ -1350,6 +1363,133 @@
     "foot",
     "headline",
     "plum"
+   ]
+  },
+  "E127": {
+   "name": "orange 3d render crop used as bar fill",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "crop",
+    "d",
+    "fill",
+    "orange",
+    "render",
+    "used"
+   ]
+  },
+  "E128": {
+   "name": "vertical dotted timeline list",
+   "aliases": [],
+   "concepts": [
+    "dashed",
+    "list",
+    "timeline",
+    "vertical"
+   ]
+  },
+  "E129": {
+   "name": "warm yellow paper ground with big left-aligned headline",
+   "aliases": [],
+   "concepts": [
+    "document",
+    "ground",
+    "headline",
+    "left-align",
+    "warm",
+    "yellow"
+   ]
+  },
+  "E130": {
+   "name": "split two-number comparison 50 versus 25 around a render",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "comparison",
+    "render",
+    "split",
+    "two-number",
+    "versu"
+   ]
+  },
+  "E131": {
+   "name": "three grey bars with a big negative numeral at the foot on a light ground",
+   "aliases": [
+    "top-left headline over a block of three grey bars over a numeral on a light ground"
+   ],
+   "concepts": [
+    "bars",
+    "foot",
+    "grey",
+    "ground",
+    "light",
+    "negative",
+    "numeral"
+   ]
+  },
+  "E132": {
+   "name": "two big numerals flanking a small room at the foot",
+   "aliases": [],
+   "concepts": [
+    "flank",
+    "foot",
+    "numeral",
+    "room"
+   ]
+  },
+  "E133": {
+   "name": "huge rupee numeral over small body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "huge",
+    "numeral",
+    "rupee"
+   ]
+  },
+  "E134": {
+   "name": "horizontal bars filled with diorama texture",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "diorama",
+    "fill",
+    "horizontal",
+    "texture"
+   ]
+  },
+  "E135": {
+   "name": "headline over data rows",
+   "aliases": [],
+   "concepts": [
+    "data",
+    "headline",
+    "rows"
+   ]
+  },
+  "E136": {
+   "name": "light yellow ground with dark plum ground alternating",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "dark",
+    "ground",
+    "light",
+    "plum",
+    "yellow"
+   ]
+  },
+  "E137": {
+   "name": "stacked caption-then-bar rows under a headline on a warm light ground",
+   "aliases": [],
+   "concepts": [
+    "caption-then-bar",
+    "ground",
+    "headline",
+    "light",
+    "rows",
+    "stack",
+    "warm"
    ]
   }
  },
@@ -1596,25 +1736,21 @@
   "midday-2026-12-02": {
    "elements": [
     "E119",
-    "E120",
+    "E058",
+    "E134",
+    "E015",
     "E030",
-    "E121",
     "E037",
-    "E123",
-    "E124",
-    "E126",
-    "E125"
+    "E136"
    ],
    "phrases": [
-    "isometric cutaway room 3d render",
-    "room cropped into a slide corner",
+    "isometric 3d room diorama",
+    "crop of the diorama as rounded photo card",
+    "horizontal bars filled with diorama texture",
+    "horizontal bar chart of peers",
     "giant numeral over body",
-    "horizontal progress bars with a percent numeral",
-    "vertical timeline with dots",
-    "butter and plum two-ground alternation",
-    "two-figure comparison either side of the art",
-    "headline at the foot under the content on plum slides",
-    "room crop in a side column beside a timeline"
+    "vertical timeline with dots and dated rows",
+    "light yellow ground with dark plum ground alternating"
    ]
   }
  }

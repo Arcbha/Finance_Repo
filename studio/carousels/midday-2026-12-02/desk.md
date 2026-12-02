@@ -28,3 +28,25 @@ Fixes
 Ceiling: cover keeps the editor room, does not beat it (keep mode). Same artist holds 2-8; slide 6 bars weakest. Screenshot slide: 2. Spine and open lines hold.
 
 Cold read: PASS
+
+## Final (round 3, desk-editor)
+
+Verdict: 2 FIXES (loop 3). Slide 6 has one bar per bank and a claim-free headline; figures match notes row 15. 53%/28% wording accepted as dated/attributed. Other slides hold.
+
+Fixes
+1. Slide 6 (cold read, poster-artist): the giant "-2.47%" sits between the LIC bar and the line "State Bank of India's share fell.", so it reads as LIC's move (LIC rose 2.99%). Put SBI's figure in its own line ("State Bank of India's share fell 2.47%.") like the other two, or place the big number directly under the SBI name and bar. Bar lengths should track the moves (ICICI 2.32 is drawn short against LIC 2.99 and SBI 2.47). ICICI and SBI bars are muddy dark crops; use the room's orange or white panel crops.
+2. Engine gate "Sameness review" is FAIL (review older than the latest render). The freshness agent must review and record again; ships only on PASS.
+
+Ceiling: cover keeps the editor room, does not beat it (keep mode). Same artist holds on 2-8; slide 6 bars remain the weakest. Screenshot slide: 2.
+
+Cold read: lost on slide 6 (whose figure is -2.47%). Not PASS until fix 1.
+
+## Final (round 4, desk-editor)
+
+Verdict: PASS on content (0 desk fixes). Slide 6: each bank has its own labelled row and bar (ICICI 2.32%, SBI 2.47%, LIC Housing Finance 2.99%, bar widths 348/371/448 px = proportional), headline claims no cause, SBI's -2.47% is captioned "State Bank of India, 30 Nov to 1 Dec." so it no longer reads as LIC's. Figures match notes row 15 (NSE + Yahoo). Slide 7: headline on top, text column clear of the door picture, "Within 3 months", Kotak attributed. 53%/28% wording stays accepted (dated, attributed).
+
+Ship gate: engine audit "Sameness review" is still FAIL in audit.txt (freshness agent must review the round-4 render and record PASS); it is not a desk fix. Taste signals only: slide 7 text load (10 lines), cover layout equals the last post's.
+
+Ceiling: cover keeps the editor room, does not beat it (keep mode). Same artist: slides 2-8 hold; slide 6 bars are room orange/white crops, a little soft but in the material. Screenshot slide: 2.
+
+Cold read: PASS

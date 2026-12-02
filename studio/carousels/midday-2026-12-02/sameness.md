@@ -1,12 +1,11 @@
-# Sameness review: midday-2026-12-02 (blind, pictures only)
+# Sameness review (blind, final round)
 
-Elements: E119 isometric cutaway room 3D render; E120 room cropped into a slide corner; E030 giant numeral over body; E121 horizontal progress bars with a percent numeral; E037 vertical timeline with dots; E041 top-left headline stack over body over one content block on a dark ground; E123 butter and plum two-ground alternation; E124 two-figure comparison either side of the art.
+Elements: E119 isometric cutaway room 3D render; E058 rounded photo crop card; E134 bars filled with diorama texture; E030 giant numeral; E037 vertical timeline with dots; E137 stacked caption-then-bar rows under a headline on a warm light ground (named because slide 06 measured 0.734 close to evening-2026-11-29 slide 04); E136 light yellow / dark plum ground alternation.
 
-Re-review after fixes (slides 5, 6, 7 re-composed): slide 5 now opens on the label and bars with the headline at the foot; slide 6 runs rows, the -2.47% numeral, then the headline; slide 7 puts the rail beside a side crop of the room, headline under it. The top-left headline-first stack no longer opens the plum slides; E041 does not apply (re-recorded as its own element: headline at the foot under the content, plus E125 room crop in a side column beside a timeline).
+Resting hits: none. E040, E005 and E041 are absent. Slide 07 puts its headline at the foot under a timeline, so it is not the E041 top-left stack. Its dated rows sit mid-post, not above a comment pill on the closing slide.
 
-Resting hits: none.
-Composition echo 0.705 under the 0.75 bar. Fresh build passes (overlap 0.21).
+Whole post vs recent.jpg: a new world (isometric 3D room, warm yellow and plum). No Buffett collage, no blue block chart, no sunrise, no peacock.
 
-Fixes: none required. Note for the cover loop shot: keep it on the room, no new props.
+Note (quality, not sameness): the room crops on slides 06 and 07 look soft at full size. Upscale them before shipping.
 
 Verdict: PASS

@@ -5,17 +5,17 @@
   "item": "2026-12-02-midday",
   "prefer": "B",
   "added": "2026-12-02T12:33:29+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "scheduler",
   "kicked_at": "2026-12-02T12:53:21+05:30",
   "started": "2026-12-02T17:47:16+05:30",
   "attempts": 2,
   "account": "B",
-  "retry_at": "2026-12-02T17:12:00+05:30",
-  "finished": "2026-12-02T13:36:18+05:30",
+  "retry_at": "2026-12-02T18:57:37+05:30",
+  "finished": "2026-12-02T17:57:44+05:30",
   "cost": {
-    "session_pct": 45.0,
-    "weekly_pct": 3.0,
+    "session_pct": 11.0,
+    "weekly_pct": 1.0,
     "account": "B",
     "accounts": [
       "main",
@@ -23,26 +23,29 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 40.0,
-        "weekly_pct": 3.0,
-        "minutes": 27.0
+        "session_pct": 11.0,
+        "weekly_pct": 1.0,
+        "minutes": 8.9
       },
       "B": {
-        "session_pct": 5.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 2.1
+        "minutes": 0.0
       }
     },
     "tokens": {
-      "input": 163671,
-      "output": 98077,
-      "cache_read": 8826755,
-      "cache_write": 579886,
-      "total": 9668389
+      "input": 147,
+      "output": 26736,
+      "cache_read": 3523650,
+      "cache_write": 273381,
+      "total": 3823914
     },
-    "minutes": 29.1,
+    "minutes": 8.9,
     "failovers": 1,
-    "finished": "2026-12-02T08:06:13+00:00",
-    "kind": "midday"
-  }
+    "finished": "2026-12-02T12:27:40+00:00",
+    "kind": "midday",
+    "total_pct": 87.0,
+    "runs": 5
+  },
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 18:57 IST."
 }
