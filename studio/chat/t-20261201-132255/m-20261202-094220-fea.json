@@ -5,6 +5,25 @@
   "images": [],
   "mode": "auto",
   "added": "2026-12-02T04:12:20.681Z",
-  "status": "pending",
-  "by": "rm-inbox"
+  "status": "done",
+  "by": "rm-inbox",
+  "started": "2026-12-02T09:44:14+05:30",
+  "attempts": 1,
+  "finished": "2026-12-02T09:44:37+05:30",
+  "account": "main",
+  "why": "",
+  "tier": "fast",
+  "model": "claude-sonnet-5-5",
+  "model_word": "Sonnet",
+  "routed": "fast",
+  "route_why": "an everyday request",
+  "escalated": [],
+  "actions": [
+    {
+      "kind": "revise",
+      "slug": "premarket-2026-12-02",
+      "file": "studio/schedule/build/build-20261202-094433-premarket-2026-12-02.json"
+    }
+  ],
+  "reply": "I've queued a fix for the 2 December pre-market post (`premarket-2026-12-02`). The live bar will show it building, and the result will appear in Studio.\n\n- **Cover:** it uses the wild option (c).\n- **Framing:** the cover and inside slides will be reframed as \"Today's important pre-market news: all you need to know\". That removes any link between Buffett's death and market moves.\n- **Tone:** it will be respectful, with no celebratory tone.\n- **Buffett:** he appears as one factual item inside the roundup.\n\nThe wild-option cover will be built for the editor to confirm."
 }
