@@ -1,27 +1,19 @@
 {
- "title": "Buffett dies at 96. The Nifty loses its patience.",
+ "title": "Pre-market news: all you need to know.",
  "story": "premarket-2026-12-02",
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "premarket-2026-12-02",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "scale": 2,
  "created": "2026-12-02",
  "references": [
-  "studio/editor-assets/premarket-2026-12-02/cover-bm-20261128-191440-shots-30-premarket-2026-12-02.jpg"
+  "studio/carousels/premarket-2026-12-02/taste-sheet.jpg"
  ],
  "concepts": [
-  {
-   "id": "a",
-   "kind": "same-art",
-   "from": "editor-art",
-   "lead": "the editor's engraving of a tortoise holding a trophy, its own pixels upscaled x4, re-inked violet + indigo on fog paper",
-   "ground": "cool fog paper with fibre grain, a quiet violet tint (brief for the colorist: sober, newsy, not a tribute black)",
-   "display": "Instrument Serif (claim, banknote-engraving partner) · Satoshi 700 (date, trophy plates)",
-   "focal": "the tortoise looking up, its trophy engraved PATIENCE · W. BUFFETT 1930–2026",
-   "newMove": "engraved-trophy-plate-carries-the-name",
-   "why": "patience is the one word both halves of the morning share: the patient investor's prize stays, while the Nifty gaps down into Friday's RBI decision"
-  },
   {
    "id": "c",
    "kind": "wild",
@@ -35,74 +27,95 @@
   }
  ],
  "moves": [
-  "engraved-trophy-plate-carries-the-name",
-  "engraving-re-inked-in-palette-from-own-pixels",
-  "character-looks-up-at-the-claim",
-  "italic-accent-tension-line",
-  "camera-travels-headline-to-trophy"
+  "photo-as-one-panel-of-an-led-news-board",
+  "dot-matrix-topic-labels",
+  "wall-pushes-in-loop"
  ],
- "newMove": "engraved-trophy-plate-carries-the-name",
+ "newMove": "photo-as-one-panel-of-an-led-news-board",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {"display": "Instrument Serif 400 (claim)", "body": "Satoshi 700 (date label, trophy plates)"},
+ "fonts": {
+  "display": "Big Shoulders Display 800 caps",
+  "body": "Satoshi 700 (date label, caption)"
+ },
  "layers": [],
  "html": "poster.html",
  "facts": [
-  {"text": "96", "cite": "Warren Buffett died Tuesday 1 Dec 2026 aged 96, Berkshire Hathaway confirmed — Mint (pm-lead-0) + ET (pm-lead-1)"},
-  {"text": "1930–2026", "cite": "born 30 Aug 1930 (Berkshire Hathaway biography; Wikipedia), died 1 Dec 2026 — Mint + ET"},
-  {"text": "Nifty", "cite": "Nifty 50 -0.98% to 25,893.25 on 1 Dec 2026 and a GIFT Nifty discount on 2 Dec — Mint outlook; Yahoo ^NSEI (1 Dec)"}
+  {
+   "text": "Warren Buffett, 1930–2026",
+   "cite": "Warren Buffett died Tuesday 1 Dec 2026 aged 96, Berkshire Hathaway confirmed — Mint (pm-lead-0) + ET (pm-lead-1); born 1930 (Berkshire biography)"
+  }
  ],
  "credits": [
-  "Engraving: the editor's bookmark 20261128-191440-shots-30 (upscaled x4, Real-ESRGAN)",
-  "Option c: Warren Buffett, 2015 SelectUSA Investment Summit (cropped), Wikimedia Commons, public domain — https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg",
-  "Option c slide 3: Warren Buffett, Wall Street: Money Never Sleeps premiere, 2010, Wikimedia Commons, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Warren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere,_New_York_City,_2010_(55363166973)-corp.jpg"
+  "Option c: Warren Buffett, 2015 SelectUSA Investment Summit (cropped), Wikimedia Commons, public domain — https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg"
  ],
  "caption": "",
  "coverTest": {
-  "claim": "Buffett dies at 96. The Nifty loses its patience.",
-  "tension": "loses",
-  "focal": "an engraved tortoise looking up, holding a trophy engraved PATIENCE · W. BUFFETT",
-  "oneThing": "Buffett died the same morning the Nifty turns jumpy before Friday's RBI decision",
-  "gap": "Why is the Nifty jumpy, and what does Friday's RBI decision hold: a quarter-point hike or a half?",
-  "typePx": 150,
+  "claim": "Pre-market news: all you need to know.",
+  "tension": "need",
+  "focal": "an LED news board: Warren Buffett's portrait as one panel beside the day's topics (RBI Friday, the rupee, the Nifty open, foreign flows, stocks)",
+  "oneThing": "the morning's news before the 9:15 open, in one board; Buffett's death is one item among them, with no link to any market move",
+  "gap": "What are the five things on the board, and which one matters most for the open?",
+  "typePx": 140,
   "contrast": 14.2,
   "score": 5,
-  "style": "the editor's fine-line engraving (tortoise with trophy) re-inked in the post's violet and indigo on fog paper, banknote serif claim",
+  "style": "a stadium/exchange LED wall: one lit dot per cell, panels of news topics, a real photograph turned into dots",
   "dateLabel": "2 December · Open",
   "route": "mix",
-  "routeWhy": "the editor's engraving is the picture (its own pixels, upscaled); the story's literal name and dates go on the trophy's engraved plates, the metaphor is the tortoise's patience",
+  "routeWhy": "literal board of the day's topics (the news itself) with one real portrait as one item; the LED wall is the metaphor for a pre-market board",
   "mode": "reimagine",
-  "artMedium": "illustration",
-  "artIsDrawing": true,
-  "base": "assets/tort-a.png",
-  "upscale": "Real-ESRGAN x4plus ×4 (532×398 → 2128×1592), detailed figure cropped clear of its caption and the small second version; ink lifted to alpha and re-inked with color.json tokens (recipes/prep.py)",
+  "artMedium": "photo",
+  "artIsDrawing": false,
+  "base": "assets/led-board.png",
+  "upscale": "no upscale needed: the dot wall is generated at 1080x792 from a 640x860 crop of a public Commons photograph (recipes/prep2.py)",
   "language": {
-   "medium": "illustration",
-   "kept": "the engraving's own pixels: line hatching, the tortoise's pose and gaze, the trophy, the white-paper lightness",
-   "fresh": "re-inked in the post's violet and indigo on fog paper; the trophy gets engraved plates (PATIENCE · W. BUFFETT 1930–2026); the tortoise is set to look up at the claim; its caption and second small version removed"
+   "medium": "photo",
+   "kept": "a real photograph of Warren Buffett, tone-mapped to dots, unretouched",
+   "fresh": "turned into one panel of an LED news board with typeset topic panels; no drawing"
   },
   "story": {
-   "news": "Warren Buffett died at 96 on Tuesday; on Wednesday the Nifty is set to open lower into Friday's RBI rate decision, with a hike expected",
-   "shows": "the patient tortoise still holding its trophy, Buffett's name on it, looking up at a market that just lost its patience",
+   "news": "Pre-market 2 December: the RBI's rate decision on Friday, the rupee, the Nifty's open, foreign flows, stocks in focus, and the death of Warren Buffett aged 96 as one item",
+   "shows": "an LED news board of the day's topics with Buffett's portrait as one panel, captioned respectfully",
    "mode": "mix",
-   "why": "it pairs the day's global headline with the Indian hook in one word, patience, without turning the cover into a tribute"
+   "why": "the editor asked for a plain pre-market roundup with Buffett as one respectful item, not a link between his death and the market"
   },
   "world": {
-   "place": "an engraver's print room: the tortoise and its prize",
-   "number": "96 (his age) in the claim; 1930–2026 on the trophy's plate",
-   "props": "the trophy = his record of patience; the Nifty in the claim = the market that lost it",
-   "headline": "Buffett dies at 96. The Nifty loses its patience."
+   "place": "an exchange's LED news board before the open",
+   "number": "one board, five topics",
+   "props": "panels of dots: a portrait and five topic labels",
+   "headline": "Pre-market news: all you need to know."
   },
   "inspiration": [
-   {"ref": "bookmark 20261128-191440-shots-30", "took": "the engraving itself: its tortoise, its trophy, its line work (pixels upscaled)", "ours": "re-inked in our palette, trophy plates with Buffett's name, set looking up at the claim, the story's words"}
+   {
+    "ref": "bookmark 20261128-191440-shots-37 (taste sheet)",
+    "took": "dot/halftone portrait grammar",
+    "ours": "an LED news board of panels, one lit dot per cell, with typeset topic labels"
+   }
   ],
   "lineage": "bookmark 20261128-191440-shots-30 (the editor's engraved tortoise with a trophy) → the cover's picture, its pixels upscaled ×4 and re-inked; side by side in lineage.jpg",
   "artwork": {
    "offered": 88,
    "looked": "20261128-191440-shots-30 (engraved tortoise with trophy), 20261128-191440-shots-20 (silhouette spinning a ball on red), 20261128-191440-shots-37 (halftone profile)",
-   "chose": "bm-20261128-191440-shots-30-premarket-2026-12-02",
-   "why": "the tortoise is the fable of patience and the trophy its reward: Buffett's way in one picture, and the opposite of a market gapping down into Friday's RBI call; the share of posts on the editor's art was 40 % of the last 10, so this one takes a picture",
-   "taste": {"from": ["20261128-191440-shots-30", "20261128-191440-shots-37"], "took": "fine-line engraving as the post's one medium; halftone/dot portrait for the wild option"}
+   "chose": null,
+   "why": "the editor chose the wild option (c): our own LED-board cover; the engraving is released unused. Taste drawn on: fine-line halftone/dot portrait (bookmark 20261128-191440-shots-37), re-made as an LED dot wall",
+   "taste": {
+    "from": [
+     "20261128-191440-shots-37"
+    ],
+    "took": "the halftone/dot portrait: a photograph turned into dots, as an LED news board"
+   }
   },
   "build": "reference"
+ },
+ "artwork": {
+  "offered": 88,
+  "looked": "20261128-191440-shots-30 (engraved tortoise with trophy), 20261128-191440-shots-20 (silhouette spinning a ball on red), 20261128-191440-shots-37 (halftone profile)",
+  "chose": null,
+  "why": "the editor chose the wild option (c): our own LED-board cover; the engraving is released unused. Taste drawn on: fine-line halftone/dot portrait (bookmark 20261128-191440-shots-37), re-made as an LED dot wall",
+  "taste": {
+   "from": [
+    "20261128-191440-shots-37"
+   ],
+   "took": "the halftone/dot portrait: a photograph turned into dots, as an LED news board"
+  }
  }
 }

@@ -1635,7 +1635,7 @@
  },
  "premarket-2026-12-02-cover": {
   "date": "2026-12-02",
-  "title": "Buffett dies at 96. The Nifty loses its patience.",
+  "title": "Today's pre-market news: all you need to know.",
   "mode": "learn",
   "for": "carousel-cover",
   "carousel": "premarket-2026-12-02",
@@ -1643,20 +1643,18 @@
   "recipe": null,
   "recipes": [],
   "moves": [
-   "engraved-trophy-plate-carries-the-name",
-   "engraving-re-inked-in-palette-from-own-pixels",
-   "character-looks-up-at-the-claim",
-   "italic-accent-tension-line",
-   "camera-travels-headline-to-trophy"
+   "photo-as-one-panel-of-an-led-news-board",
+   "dot-matrix-topic-labels",
+   "wall-pushes-in-loop"
   ],
-  "newMove": "engraved-trophy-plate-carries-the-name",
+  "newMove": "photo-as-one-panel-of-an-led-news-board",
   "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
   "fonts": {
-   "display": "Instrument Serif 400 (claim)",
-   "body": "Satoshi 700 (date label, trophy plates)"
+   "display": "Big Shoulders Display 800 caps",
+   "body": "Satoshi 700 (date label, caption)"
   },
   "references": [
-   "studio/editor-assets/premarket-2026-12-02/cover-bm-20261128-191440-shots-30-premarket-2026-12-02.jpg"
+   "studio/carousels/premarket-2026-12-02/taste-sheet.jpg"
   ],
   "file": "studio/posters/premarket-2026-12-02-cover/poster.png",
   "rating": null,

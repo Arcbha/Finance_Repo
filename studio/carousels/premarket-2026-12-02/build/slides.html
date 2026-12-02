@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/engine/runtime/fonts/library.css"><style>
+html,body{width:1080px;height:1350px;overflow:hidden;margin:0}
+.s{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;display:none}
+.s.on{display:block}
+#s2{width:1080px;height:1350px;overflow:hidden}
+#s2 .s{position:absolute;inset:0;overflow:hidden}
+#s2 .t{position:absolute}
+#s2 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s2 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s2 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s2 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s2 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s2.dark{background:#1B1840}
+#s2.dark .k{color:#A99BFF}
+#s2.dark .h,#s2.dark .fig,#s2.dark .lab,#s2.dark .bd{color:#F1EFFA}
+#s2.light{background:#E7E5F1}
+#s2.light .h,#s2.light .lab,#s2.light .bd{color:#1A1638}
+#s2 .cell{position:absolute;width:440px}
+#s2 .lab{opacity:.9;margin-top:14px}
+#s3{width:1080px;height:1350px;overflow:hidden}
+#s3 .s{position:absolute;inset:0;overflow:hidden}
+#s3 .t{position:absolute}
+#s3 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s3 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s3 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s3 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s3 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s3.dark{background:#1B1840}
+#s3.dark .k{color:#A99BFF}
+#s3.dark .h,#s3.dark .fig,#s3.dark .lab,#s3.dark .bd{color:#F1EFFA}
+#s3.light{background:#E7E5F1}
+#s3.light .h,#s3.light .lab,#s3.light .bd{color:#1A1638}
+#s3 .fig{color:#3DDBAA;left:72px}
+#s3 .lab{left:74px;width:700px}
+#s3 .rule{left:72px;top:784px;width:936px;height:2px;background:#A99BFF;opacity:.5}
+#s3 .also{left:72px;top:806px;color:#A99BFF}
+#s3 .note{left:72px;top:874px;width:620px}
+#s3 .foot{left:72px;top:1182px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;color:#A99BFF;white-space:nowrap}
+#s4{width:1080px;height:1350px;overflow:hidden}
+#s4 .s{position:absolute;inset:0;overflow:hidden}
+#s4 .t{position:absolute}
+#s4 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s4 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s4 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s4 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s4 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s4.dark{background:#1B1840}
+#s4.dark .k{color:#A99BFF}
+#s4.dark .h,#s4.dark .fig,#s4.dark .lab,#s4.dark .bd{color:#F1EFFA}
+#s4.light{background:#E7E5F1}
+#s4.light .h,#s4.light .lab,#s4.light .bd{color:#1A1638}
+#s4.light .k{color:#5B3DF5}
+#s4 .lab{left:72px;width:900px}
+#s5{width:1080px;height:1350px;overflow:hidden}
+#s5 .s{position:absolute;inset:0;overflow:hidden}
+#s5 .t{position:absolute}
+#s5 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s5 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s5 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s5 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s5 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s5.dark{background:#1B1840}
+#s5.dark .k{color:#A99BFF}
+#s5.dark .h,#s5.dark .fig,#s5.dark .lab,#s5.dark .bd{color:#F1EFFA}
+#s5.light{background:#E7E5F1}
+#s5.light .h,#s5.light .lab,#s5.light .bd{color:#1A1638}
+#s5.dark .k{color:#3DDBAA}
+#s5 .lab{left:72px;width:936px}
+#s5 .bd{left:72px;width:936px}
+#s6{width:1080px;height:1350px;overflow:hidden}
+#s6 .s{position:absolute;inset:0;overflow:hidden}
+#s6 .t{position:absolute}
+#s6 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s6 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s6 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s6 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s6 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s6.dark{background:#1B1840}
+#s6.dark .k{color:#A99BFF}
+#s6.dark .h,#s6.dark .fig,#s6.dark .lab,#s6.dark .bd{color:#F1EFFA}
+#s6.light{background:#E7E5F1}
+#s6.light .h,#s6.light .lab,#s6.light .bd{color:#1A1638}
+#s6.light .k{color:#0B6B4F}
+#s6 .card{left:72px;width:936px;padding:28px 0 0;border-top:2px solid #1A1638}
+#s6 .card img{display:block;width:640px;height:128px}
+#s6 .card .lab{margin-top:24px}
+#s7{width:1080px;height:1350px;overflow:hidden}
+#s7 .s{position:absolute;inset:0;overflow:hidden}
+#s7 .t{position:absolute}
+#s7 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s7 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s7 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s7 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s7 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s7.dark{background:#1B1840}
+#s7.dark .k{color:#A99BFF}
+#s7.dark .h,#s7.dark .fig,#s7.dark .lab,#s7.dark .bd{color:#F1EFFA}
+#s7.light{background:#E7E5F1}
+#s7.light .h,#s7.light .lab,#s7.light .bd{color:#1A1638}
+#s7 .rail{left:110px;top:420px;width:4px;height:480px;background:#A99BFF;opacity:.6}
+#s7 .dot{width:28px;height:28px;border-radius:50%;background:#A99BFF;left:98px}
+#s7 .d{left:170px;width:830px}
+#s7 .d .bd{font-weight:700}
+#s8{width:1080px;height:1350px;overflow:hidden}
+#s8 .s{position:absolute;inset:0;overflow:hidden}
+#s8 .t{position:absolute}
+#s8 .k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+#s8 .h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+#s8 .fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+#s8 .lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+#s8 .bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+#s8.dark{background:#1B1840}
+#s8.dark .k{color:#A99BFF}
+#s8.dark .h,#s8.dark .fig,#s8.dark .lab,#s8.dark .bd{color:#F1EFFA}
+#s8.light{background:#E7E5F1}
+#s8.light .h,#s8.light .lab,#s8.light .bd{color:#1A1638}
+#s8.vio{background:#5B3DF5}
+#s8.vio .h,#s8.vio .bd{color:#F1EFFA}
+</style></head><body>
+<section class="s dark" id="s2">
+<div class="t k" data-t="copy">Today's pre-market news</div>
+<div class="t h" data-t="headline">Four numbers before the open.</div>
+<img class="t" style="left:0;top:452px;width:1080px;height:264px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-band.png" alt="">
+<div class="cell" style="left:72px;top:740px"><div class="fig" data-t="figure" style="color:#3DDBAA">$16bn+</div><div class="lab" data-t="copy">foreign money into Indian shares in November, a record.</div></div>
+<div class="cell" style="left:580px;top:740px"><div class="fig" data-t="figure">₹92.50</div><div class="lab" data-t="copy">for one US dollar at Tuesday's close.</div></div>
+<div class="cell" style="left:72px;top:1000px"><div class="fig" data-t="figure" style="color:#A99BFF">−0.98%</div><div class="lab" data-t="copy">Nifty 50 on Tuesday, to 25,893.</div></div>
+<div class="cell" style="left:580px;top:1000px"><div class="fig" data-t="figure">7.9%</div><div class="lab" data-t="copy">India's growth, July–September.</div></div>
+</section>
+<section class="s dark" id="s3">
+<div class="t k" data-t="copy">Overnight</div>
+<div class="t h" data-t="headline">US stocks closed higher.</div>
+<div class="t fig" style="top:358px" data-t="figure">+0.8%</div>
+<div class="t lab" style="top:496px" data-t="copy">S&amp;P 500, to 7,404.20. A three-day winning run.</div>
+<div class="t fig" style="top:566px" data-t="figure">+1.3%</div>
+<div class="t lab" style="top:704px" data-t="copy">Nasdaq, to 24,800.05.</div>
+<div class="t rule"></div>
+<div class="t lab also" data-t="copy" style="color:#A99BFF">Also in the news</div>
+<div class="t bd note" data-t="copy">Warren Buffett has died, aged 96. Berkshire Hathaway confirmed it.</div>
+<img class="t" style="left:730px;top:832px;width:278px;height:334px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-ku2.png" alt="">
+<div class="t foot" data-t="copy">Follow The Rupee Magazine for the news before the open.</div>
+</section>
+<section class="s light" id="s4">
+<div class="t k" data-t="copy">India, Friday 4 December</div>
+<div class="t h" data-t="headline">The RBI decides on Friday.</div>
+<img class="t" style="left:240px;top:350px;width:600px;height:266px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-025.png" alt="">
+<div class="t lab" style="top:606px" data-t="copy">Most economists polled expect the RBI to raise the repo rate (what it charges banks to borrow) by 0.25 points.</div>
+<img class="t" style="left:240px;top:760px;width:600px;height:266px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-050.png" alt="">
+<div class="t lab" style="top:1036px" data-t="copy">SBI, Deutsche Bank, JPMorgan, State Street and Nomura see 0.50.</div>
+</section>
+<section class="s dark" id="s5">
+<div class="t k" data-t="copy">Oil and the rupee</div>
+<div class="t h" data-t="headline">The RBI wants oil firms to buy dollars in the market.</div>
+<img class="t" style="left:180px;top:430px;width:720px;height:480px;margin-left:0" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-rupee.png" alt="">
+<div class="t lab" style="top:930px;color:#3DDBAA;font-weight:700" data-t="copy">₹ per US dollar, Tuesday's close.</div>
+<div class="t bd" style="top:994px" data-t="copy">More buyers of dollars means more pressure on the rupee.</div>
+<div class="t lab" style="top:1136px" data-t="copy">Indian Oil Corporation, Bharat Petroleum and Hindustan Petroleum buy the most.</div>
+</section>
+<section class="s light" id="s6">
+<div class="t k" data-t="copy">Stocks in focus</div>
+<div class="t h" data-t="headline">Two names for the open.</div>
+<div class="t card" style="top:440px"><img data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-tata.png" alt=""><div class="lab" data-t="copy">Tata Steel scrapped the sale of its tubes business to Apollo Tubes, whose shares have fallen 25% since 22 November.</div></div>
+<div class="t card" style="top:800px"><img data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-lens.png" alt=""><div class="lab" data-t="copy">A SoftBank affiliate may sell 1.5% of Lenskart's shares in a block deal, a television channel reported. Not confirmed.</div></div>
+</section>
+<section class="s dark" id="s7">
+<div class="t k" data-t="copy">What to watch</div>
+<div class="t h" data-t="headline">The week, step by step.</div>
+<div class="t rail"></div>
+<div class="t dot" style="top:420px"></div><div class="t d" style="top:406px"><div class="bd" data-t="copy">Wednesday, 9:15</div><div class="lab" data-t="copy" style="margin-top:34px">The market opens. Nifty futures in Gift City pointed lower at 06:32.</div></div>
+<div class="t dot" style="top:716px"></div><div class="t d" style="top:702px"><div class="bd" data-t="copy">Friday, 4 December</div><div class="lab" data-t="copy" style="margin-top:34px">The RBI's rate decision. The poll's call is a 0.25-point rise; some expect 0.50.</div></div>
+<img class="t" style="left:200px;top:940px;width:780px;height:347px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-fri.png" alt="">
+</section>
+<section class="s vio" id="s8">
+<img class="t" style="left:0;top:130px;width:1080px;height:480px" data-lowres-ok src="/studio/posters/premarket-2026-12-02-cover/assets/led-brand.png" alt="">
+<div class="t h" style="top:640px" data-t="headline">Everything that matters before the open.</div>
+<div class="t bd" style="left:72px;top:960px;width:880px;font-weight:700" data-t="copy">Follow The Rupee Magazine for tomorrow's pre-market news.</div>
+</section>
+<script>function show(n){document.querySelectorAll(".s").forEach(e=>e.classList.toggle("on",e.id==="s"+n))}
+window.posterReady=async()=>{show(parseInt(location.hash.slice(1))||2)};</script></body></html>

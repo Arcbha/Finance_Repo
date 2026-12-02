@@ -24,11 +24,26 @@ Desk-editor picks verdict: 3 changes (desk.md) — applied: Buffett framed as a 
 | Nvidia +4% Tue after report Jensen Huang to tell lawmakers he didn't share sensitive info; -22% in a month | — | Mint (pm-lead-7) | — | single; "stocks in focus" one line, US-listed |
 
 ## Lens
-Buffett's death lands the same morning the Nifty gaps down into a hike-risk Friday: two ways of "patience vs. noise". Not a tribute, not a call.
+A plain pre-market roundup (editor 2026-12-02): the five things to know before 9:15. Buffett's death is one respectful, factual item; no link to any market move, no tribute framing, no call.
 
 ## Stake / last line
-Stake: a record foreign inflow and a strong GDP print meet a possible rate hike on Friday.
-Last line: Friday's RBI decision, not the open, sets the week.
+Stake: a record foreign inflow and a strong GDP print meet the RBI's rate decision on Friday.
+Last line: Everything that matters before the open.
 
-## Structure (SCRIPT-RULEBOOK §8–9)
-1 hook cover · 2 lock-in data · 3 body1 global + follow nudge · 4 rehook India macro (RBI Friday) · 5 body2 geopolitics/oil/rupee · 6 stocks in focus · 7 closing watch-list · 8 solo follow.
+## Structure
+HOOK: Pre-market news: all you need to know.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): Four numbers before the open. $16bn+, ₹92.50, −0.98%, 7.9%.
+BODY 1 — insight: Wall Street closed higher, and the day's one sad item is Buffett's death, kept apart from the numbers.
+REHOOK 1: The RBI decides on Friday.
+BODY 2 — insight: The RBI wants oil firms to buy dollars in the market, which presses on the rupee.
+REHOOK 2: Two names for the open.
+BODY 3 — insight: Two stock stories for the open, one confirmed and one only reported.
+CLOSING: The week, step by step.
+CTA: Follow The Rupee Magazine for tomorrow's pre-market news.
+
+## Editor override (2026-12-02)
+Option c (wild) chosen. The post is a plain pre-market roundup: no link between Buffett's death and any market move, no celebratory tone. Buffett is one factual item (died Tuesday 1 Dec aged 96; Berkshire Hathaway confirmed: Mint + ET). Lenskart: the reported close/-5.65% did not match Yahoo (728.50 vs 734.15 the day before), so no price is shown; Nvidia dropped (Mint +4% vs Yahoo +2.7%, no second source). Oil-firm moves not shown (no NSE+Yahoo pair fetched).
+
+## Taste calls
+Cover budget (14 words, 4 groups) and Depth are taste signals: the cover is a board of labels plus a two-part claim; it reads in three seconds as a news board, so it stays.

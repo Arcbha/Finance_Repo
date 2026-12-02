@@ -9,7 +9,10 @@
   "hook_word": "GAP-DOWN / DIES: a deep ultramarine-violet, cold and serious, the colour of a front-page rule"
  },
  "seeds": {
-  "used": ["p0467", "p0003"],
+  "used": [
+   "p0467",
+   "p0003"
+  ],
   "how": "p0467 gave the deep-slate/pale-grey pairing, reshaped to a violet-tinted fog ground and an indigo ink, its dusty blue dropped; p0003 gave the lilac family, pushed to a saturated ultramarine-violet spike (5B3DF5) at ~5% of the frame, its pinks and blues dropped. Jade counter is my own, far on the wheel."
  },
  "theme": "fog-violet-ledger",
@@ -17,7 +20,10 @@
  "counter": "#0F9D78",
  "gain": "#0F9D78",
  "loss": "#5B3DF5",
- "ground": ["#E7E5F1", "#DAD7EA"],
+ "ground": [
+  "#E7E5F1",
+  "#DAD7EA"
+ ],
  "base": "#E7E5F1",
  "type": "#1A1638",
  "type_soft": "#55527A",
@@ -26,30 +32,120 @@
  "hairline": "rgba(26,22,56,0.18)",
  "grade_vf": "eq=contrast=1.05:saturation=1.04:gamma=1.0,colorbalance=rs=0.01:bs=0.03:rh=0.01:bh=-0.01,vignette=PI/7,noise=alls=3:allf=t",
  "explainer": {
-  "ground": ["#1B1840", "#262253"],
+  "ground": [
+   "#1B1840",
+   "#262253"
+  ],
   "type": "#F1EFFA",
   "accent_role": "violet lifts to lavender ink A99BFF on the indigo slides",
   "counter_role": "jade 3DDBAA for inflows on indigo"
  },
  "slides": {
-  "2": {"palette": {"ground": "#E7E5F1", "accent": "#5B3DF5"}, "ink": "#1A1638"},
-  "3": {"palette": {"ground": "#1B1840", "accent": "#A99BFF"}, "ink": "#F1EFFA"},
-  "4": {"palette": {"ground": "#DAD7EA", "accent": "#5B3DF5"}, "ink": "#1A1638"},
-  "5": {"palette": {"ground": "#262253", "accent": "#3DDBAA"}, "ink": "#F1EFFA"},
-  "6": {"palette": {"ground": "#E7E5F1", "accent": "#0F9D78"}, "ink": "#1A1638"},
-  "7": {"palette": {"ground": "#1B1840", "accent": "#A99BFF"}, "ink": "#F1EFFA"},
-  "8": {"palette": {"ground": "#5B3DF5", "accent": "#F1EFFA"}, "ink": "#F1EFFA"}
+  "1": {
+   "palette": {
+    "ground": "#1B1840",
+    "accent": "#A99BFF"
+   },
+   "ink": "#F1EFFA"
+  },
+  "2": {
+   "palette": {
+    "ground": "#1B1840",
+    "accent": "#A99BFF"
+   },
+   "ink": "#F1EFFA"
+  },
+  "3": {
+   "palette": {
+    "ground": "#1B1840",
+    "accent": "#A99BFF"
+   },
+   "ink": "#F1EFFA"
+  },
+  "4": {
+   "palette": {
+    "ground": "#E7E5F1",
+    "accent": "#5B3DF5"
+   },
+   "ink": "#1A1638"
+  },
+  "5": {
+   "palette": {
+    "ground": "#1B1840",
+    "accent": "#3DDBAA"
+   },
+   "ink": "#F1EFFA"
+  },
+  "6": {
+   "palette": {
+    "ground": "#E7E5F1",
+    "accent": "#0B6B4F"
+   },
+   "ink": "#1A1638"
+  },
+  "7": {
+   "palette": {
+    "ground": "#1B1840",
+    "accent": "#A99BFF"
+   },
+   "ink": "#F1EFFA"
+  },
+  "8": {
+   "palette": {
+    "ground": "#5B3DF5",
+    "accent": "#F1EFFA"
+   },
+   "ink": "#F1EFFA"
+  }
  },
  "options": {
   "b": {
    "theme": "citrine-on-indigo",
    "accent": "#E8C21A",
    "counter": "#0F9D78",
-   "ground": ["#1B1840", "#262253"],
+   "ground": [
+    "#1B1840",
+    "#262253"
+   ],
    "type": "#F1EFFA",
    "why": "same style, flipped: indigo-tinted dark ground with a citrine spike; violet becomes the ground"
   }
  },
  "why": "Sober fog-lilac paper with one ultramarine-violet accent and jade for inflows; indigo slides alternate. New hue family (violet), light ground, no earth/noir, clear of the last five (saffron/espresso, red, cyan/navy, citron, blue/paper).",
- "approved": ["#5B3DF5","#0F9D78","#E7E5F1","#DAD7EA","#1A1638","#55527A","#CFCAE6","#F4F3FA","rgba(26,22,56,0.18)","#1B1840","#262253","#F1EFFA","#A99BFF","#3DDBAA","#E8C21A"]
+ "approved": [
+  "#5B3DF5",
+  "#0F9D78",
+  "#E7E5F1",
+  "#DAD7EA",
+  "#1A1638",
+  "#55527A",
+  "#CFCAE6",
+  "#F4F3FA",
+  "rgba(26,22,56,0.18)",
+  "#1B1840",
+  "#262253",
+  "#F1EFFA",
+  "#A99BFF",
+  "#3DDBAA",
+  "#E8C21A",
+  "#0B6B4F"
+ ],
+ "chrome_colors": {
+  "note": "engine reads per-slide carousel.json slides[i].chromeColors {wm,brand,swipe}; unset, brand/swipe follow top-level color.json accent (#5B3DF5), which failed on indigo and violet.",
+  "dark_indigo_slides_1_2_3_5_7": {
+   "wm": "#F1EFFA",
+   "brand": "#A99BFF",
+   "swipe": "#A99BFF"
+  },
+  "fog_slides_4_6": {
+   "wm": "#1A1638",
+   "brand": "#5B3DF5",
+   "swipe": "#1A1638"
+  },
+  "violet_slide_8": {
+   "wm": "#F1EFFA",
+   "brand": "#F1EFFA",
+   "swipe": "#F1EFFA"
+  }
+ }
 }

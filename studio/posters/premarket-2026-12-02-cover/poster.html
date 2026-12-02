@@ -3,41 +3,36 @@
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
-/* option a · same art (reimagine, COVER-PLAYBOOK §7g, E-086): the editor's engraved tortoise with its trophy — its own pixels,
-   upscaled x4, inked in color.json violet + indigo on fog paper. Our words in a banknote serif; the trophy carries engraved labels.
-   Colours: color.json (colorist). */
+/* cover (option c, reframed 2026-12-02): the pre-market news board — an LED wall of panels, one lit dot per cell. Buffett's real
+   photograph is one panel among the day's topics (respectful, no link to any market move). Colours: color.json (colorist). */
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#E7E5F1}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
-.ground{position:absolute;inset:0;width:1080px;height:1350px}
-.rig{position:absolute;left:-24px;top:576px;width:960px;height:1000px;transform-origin:30% 60%;will-change:transform}
-.art{position:absolute;left:0;top:0;width:960px}
-.date{position:absolute;left:72px;top:126px;font:700 30px/1 'Satoshi',Arial,sans-serif;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
-.date b{display:inline-block;width:34px;height:4px;background:var(--accent);vertical-align:middle;margin-right:14px;position:relative;top:-3px}
-.k1{position:absolute;left:70px;top:178px;font:400 104px/1 'Instrument Serif',Georgia,serif;color:var(--ink);white-space:nowrap}
-.k2{position:absolute;left:68px;top:280px;font:400 150px/.9 'Instrument Serif',Georgia,serif;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
-.k2 i{font-style:italic;color:var(--accent)}
-.cup{position:absolute;font:700 34px/1 'Satoshi',Arial,sans-serif;letter-spacing:.22em;color:var(--ink);white-space:nowrap;text-align:center;background:var(--plate);border:2px solid var(--ink);border-radius:6px;padding:12px 0 10px;box-shadow:0 0 0 5px var(--plate)}
-:root{--ink:#1A1638;--accent:#5B3DF5;--plate:#F4F3FA}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#1B1840}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 45% 30%,#5B3DF5 0%,#262253 45%,#1B1840 100%)}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,24,64,0) 55%,#1B1840 100%)}
+.wall,.date,.cap,.k1,.k2{z-index:2}
+.wall{position:absolute;left:90px;top:176px;width:900px;height:660px;transform-origin:50% 30%;will-change:transform}
+.date{position:absolute;left:72px;top:126px;font:700 30px/1 'Satoshi',Arial,sans-serif;letter-spacing:.02em;color:#A99BFF;white-space:nowrap}
+.date b{display:inline-block;width:34px;height:4px;background:#A99BFF;vertical-align:middle;margin-right:14px;position:relative;top:-3px}
+.cap{position:absolute;left:90px;top:652px;font:600 26px/1.2 'Satoshi',Arial,sans-serif;color:#A99BFF;white-space:nowrap}
+.k1{position:absolute;left:72px;top:856px;font:700 96px/1'Big Shoulders Display',Arial,sans-serif;color:#F1EFFA;text-transform:uppercase;white-space:nowrap;letter-spacing:.01em}
+.k2{position:absolute;left:70px;top:1000px;font:800 140px/.86'Big Shoulders Display',Arial,sans-serif;color:#F1EFFA;text-transform:uppercase;white-space:nowrap}
+.k2 em{font-style:normal;color:#A99BFF}
 </style></head>
 <body><div class="stage">
-  <img class="ground" src="assets/ground-fog.png" alt="">
-  <div class="rig" id="rig"><img class="art" id="art" src="assets/tort-a.png" alt="">
-  <div class="cup" data-t="object" style="left:62px;top:238px;width:268px">PATIENCE</div>
-  <div class="cup" data-t="object" style="left:92px;top:318px;width:208px;font-size:21px;letter-spacing:.14em;line-height:1.25;padding:8px 0 6px">W. BUFFETT<br>1930–2026</div>
-  </div>
+  <img class="wall" id="wall" data-lowres-ok src="assets/led-board.png" alt="">
   <div class="date" data-t="copy"><b></b>2 December · Open</div>
-  <div class="k1" data-t="headline" data-cite="Buffett died 1 Dec 2026 aged 96: Mint + ET (Berkshire Hathaway confirmed)">Buffett dies at 96.</div>
-  <div class="k2" data-t="headline" data-hero>The Nifty loses<br><i>its patience.</i></div>
+  <div class="cap" data-t="copy">Warren Buffett, 1930–2026</div>
+  <div class="k1" data-t="headline">Pre-market news:</div>
+  <div class="k2" data-t="headline" data-hero>All you need<br><em>to know.</em></div>
 </div>
 <script>
-// the cover loop (shot only after the pick): the camera travels from the headline down the engraving to the trophy and back
-const art = document.getElementById('art'), rig = document.getElementById('rig');
+// loop (after the audit): the wall of panels pushes in and settles back
+const wall = document.getElementById('wall');
 const ease = x => x * x * (3 - 2 * x);
 window.coverLoop = async t => {
   const e = ease(Math.sin(Math.PI * t) ** 2);
-  rig.style.transform = `translate(${(150 * e).toFixed(1)}px, ${(-90 * e).toFixed(1)}px) scale(${(1 + 0.22 * e).toFixed(4)})`;
+  wall.style.transform = 'translate(' + (-40 * e).toFixed(1) + 'px,' + (30 * e).toFixed(1) + 'px) scale(' + (1 + 0.22 * e).toFixed(4) + ')';
 };
-window.posterReady = async () => { await new Promise(r => art.complete ? r() : art.addEventListener('load', r, { once: true })); window.coverLoop(0); };
+window.posterReady = async () => { await new Promise(r => wall.complete ? r() : wall.addEventListener('load', r, { once: true })); window.coverLoop(0); };
 </script>
 </body></html>

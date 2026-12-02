@@ -1,0 +1,11 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.s{position:absolute;inset:0;overflow:hidden}
+.t{position:absolute}
+.k{left:72px;top:150px;font:700 28px/1.2 "Satoshi",Arial,sans-serif;white-space:nowrap}
+.h{left:72px;top:222px;width:936px;font:800 96px/1 "Big Shoulders Display",Arial,sans-serif;text-transform:uppercase}
+.fig{font:800 124px/1 "Big Shoulders Display",Arial,sans-serif;white-space:nowrap}
+.lab{font:600 28px/1.3 "Satoshi",Arial,sans-serif}
+.bd{font:600 44px/1.2 "Satoshi",Arial,sans-serif}
+.dark{background:#1B1840}.dark .k{color:#A99BFF}.dark .h,.dark .fig,.dark .lab,.dark .bd{color:#F1EFFA}
+.light{background:#E7E5F1}.light .h,.light .lab,.light .bd{color:#1A1638}
