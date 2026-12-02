@@ -23,18 +23,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-02T04:51:54Z"
+  },
+  {
+   "stage": "cover-wild",
+   "at": "2026-12-02T04:52:38Z"
   }
  ],
  "command": "/premarket 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour-facts",
- "next": "cover options (poster-artist)",
- "updated": "2026-12-02T04:51:54Z",
+ "stage": "cover-wild",
+ "next": "LED-board cover + slides 2-8 in LED medium",
+ "updated": "2026-12-02T04:52:38Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
- "progress": "",
+ "agent": "poster-artist",
+ "progress": "reframing option c",
  "cost": {
   "session_pct": 45.0,
   "weekly_pct": 3.0,
