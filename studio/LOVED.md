@@ -4,6 +4,10 @@ Read in full before concepting (poster-artist, director, every cover and slide a
 not rules. `/rate` with verdict **loved** appends one entry (newest first, keep the last 12): post · what it did · the editor's words.
 A pattern here is a direction to grow, never a template — make the next one better or different, never a copy.
 
+- **premarket-2026-12-02 — "Pre-market news: all you need to know."** The wild option (c) won: an LED news board where one real
+  photograph (Buffett, 2015) is just one dotted panel beside the day's topics (RBI Friday, rupee, Nifty open, FPI flows, stocks).
+  A sober obituary item folded into a plain roundup, no link drawn between his death and the market, no celebratory tone; fog-violet
+  ground, ultramarine spike, jade counter for the inflow. Editor: "loved" (no comment).
 - **evening-2026-11-29 — Kalyan Jewellers, "A gold jeweller's shares beat gold itself."** Deep dive on one stock: the cover's
   diamond-eyed peacock feather (turquoise on champagne) returns in slide 3 as a quill writing the gold-loan slip; slide 2 shows two
   ₹1 lakh note bundles to scale (gold −20% vs shares +86%). The story is carried by one character and to-scale data, not text.

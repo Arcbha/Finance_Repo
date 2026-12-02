@@ -41,13 +41,18 @@
    "stage": "start",
    "at": "2026-12-02T05:36:50Z",
    "note": "/rate premarket-2026-12-02 loved"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-02T05:37:20Z",
+   "note": "rate only; no build"
   }
  ],
  "command": "/rate premarket-2026-12-02 loved",
  "pipeline": "carousel",
- "status": "open",
+ "status": "done",
  "stage": "done",
- "updated": "2026-12-02T05:36:50Z",
+ "updated": "2026-12-02T05:37:20Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",
