@@ -1,67 +1,67 @@
 {
-  "id": "premarket-2026-12-02",
-  "started": "2026-12-02T01:34:27Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-02T01:34:27Z",
-      "note": "/premarket 2026-12-02"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-02T01:35:18Z"
-    },
-    {
-      "stage": "colour-facts",
-      "at": "2026-12-02T01:37:33Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-02T02:03:22Z",
-      "note": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source."
-    }
-  ],
-  "command": "/premarket 2026-12-02",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "colour-facts",
-  "next": "cover options (poster-artist)",
-  "updated": "2026-12-02T02:03:22Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "colorist",
-  "progress": "",
-  "blocked": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source.",
-  "cost": {
-    "session_pct": 45.0,
-    "weekly_pct": 3.0,
-    "account": "B",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 43.0,
-        "weekly_pct": 3.0,
-        "minutes": 29.1
-      },
-      "B": {
-        "session_pct": 2.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.2
-      }
-    },
-    "tokens": {
-      "input": 29797,
-      "output": 104306,
-      "cache_read": 12435295,
-      "cache_write": 665743,
-      "total": 13235141
-    },
-    "minutes": 29.3,
-    "failovers": 1,
-    "finished": "2026-12-02T02:03:43+00:00",
-    "kind": "premarket"
+ "id": "premarket-2026-12-02",
+ "started": "2026-12-02T01:34:27Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-02T01:34:27Z",
+   "note": "/premarket 2026-12-02"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-02T01:35:18Z"
+  },
+  {
+   "stage": "colour-facts",
+   "at": "2026-12-02T01:37:33Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T02:03:22Z",
+   "note": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source."
   }
+ ],
+ "command": "/premarket 2026-12-02",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "colour-facts",
+ "next": "cover options (poster-artist)",
+ "updated": "2026-12-02T03:23:10Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "colorist",
+ "progress": "",
+ "cost": {
+  "session_pct": 45.0,
+  "weekly_pct": 3.0,
+  "account": "B",
+  "accounts": [
+   "main",
+   "B"
+  ],
+  "by_account": {
+   "main": {
+    "session_pct": 43.0,
+    "weekly_pct": 3.0,
+    "minutes": 29.1
+   },
+   "B": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "minutes": 0.2
+   }
+  },
+  "tokens": {
+   "input": 29797,
+   "output": 104306,
+   "cache_read": 12435295,
+   "cache_write": 665743,
+   "total": 13235141
+  },
+  "minutes": 29.3,
+  "failovers": 1,
+  "finished": "2026-12-02T02:03:43+00:00",
+  "kind": "premarket"
+ },
+ "_ref": "local"
 }
