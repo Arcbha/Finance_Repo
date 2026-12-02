@@ -5,8 +5,43 @@
   "item": "2026-12-02-premarket",
   "prefer": "main",
   "added": "2026-12-02T07:01:07+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "started": "2026-12-02T07:03:00+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "error": "r the editor's pick, and the job is blocked with that question. I didn't redo any finished stage or start any paid step. If nobody picks within 60 minutes, `jobs.py autoqueue` takes the studio's pick and queues the finish as a \"Cover option\" revise run. Open facts to settle in that run: - oil-firm moves - a second source for Nvidia +4% - the Lenskart NSE close - a second source for the Nifty close",
+  "finished": "2026-12-02T07:33:48+05:30",
+  "cost": {
+    "session_pct": 45.0,
+    "weekly_pct": 3.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 43.0,
+        "weekly_pct": 3.0,
+        "minutes": 29.1
+      },
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.2
+      }
+    },
+    "tokens": {
+      "input": 29797,
+      "output": 104306,
+      "cache_read": 12435295,
+      "cache_write": 665743,
+      "total": 13235141
+    },
+    "minutes": 29.3,
+    "failovers": 1,
+    "finished": "2026-12-02T02:03:43+00:00",
+    "kind": "premarket"
+  }
 }
