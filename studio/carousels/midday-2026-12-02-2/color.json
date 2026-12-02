@@ -1,0 +1,145 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "no price move: a 60-year compounding story and a 2026 handover; slow, steady, climbing rather than spiking",
+  "news": "profile / deep dive: a 96-year-old investor handing Berkshire to Greg Abel; reflective, not an obituary",
+  "brand": "Berkshire has no strong brand colour; a warm cherry-coral nods to Buffett's folksy Coke-and-See's side; no logo colours used",
+  "sector": "insurance float and annual-letter paper: cool celadon paper, deep ink-teal, a printed-stamp coral",
+  "moment": "midday Wednesday; annual-letter memory; no clock world",
+  "hook_word": "EVERYTHING / KNOW: a confident coral-red, warm like a human voice, an underline in a margin"
+ },
+ "seeds": {
+  "used": [
+   "p0016",
+   "p0460",
+   "p0043"
+  ],
+  "how": "p0016 gave the hot coral spike against deep teal, reshaped to a tangerine-leaning coral FF6B5C and a sea-blue counter; p0460 gave only the deep navy ink, pulled to teal-ink 0A2540/0B2A3A; p0043 gave the pale sage field, cooled to celadon paper E3EFE6, its salmon and brick dropped."
+ },
+ "theme": "celadon-ledger-coral",
+ "accent": "#FF6B5C",
+ "counter": "#1488B0",
+ "gain": "#1488B0",
+ "loss": "#C62F25",
+ "ground": [
+  "#E3EFE6",
+  "#D3E5D9"
+ ],
+ "base": "#E3EFE6",
+ "type": "#0A2540",
+ "type_soft": "#4A6577",
+ "tint": "#C4DACB",
+ "plate": "#F1F7F2",
+ "hairline": "rgba(10,37,64,0.18)",
+ "grade_vf": "eq=contrast=1.05:saturation=1.05:gamma=1.0,colorbalance=rs=-0.01:bs=0.02:rh=0.02:bh=-0.01,vignette=PI/7,noise=alls=3:allf=t",
+ "explainer": {
+  "ground": [
+   "#0B2A3A",
+   "#103A4E"
+  ],
+  "type": "#F2F8F3",
+  "accent_role": "coral stays coral as underline and climbing line on the ink-teal slides",
+  "counter_role": "sea-blue 4CC3E0 for the S&P comparison line"
+ },
+ "slides": {
+  "2": {
+   "palette": {
+    "ground": "#E3EFE6",
+    "accent": "#C62F25"
+   },
+   "ink": "#0A2540"
+  },
+  "3": {
+   "palette": {
+    "ground": "#0B2A3A",
+    "accent": "#FF6B5C"
+   },
+   "ink": "#F2F8F3"
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3EFE6",
+    "accent": "#0F6F8F"
+   },
+   "ink": "#0A2540"
+  },
+  "5": {
+   "palette": {
+    "ground": "#0B2A3A",
+    "accent": "#FF6B5C"
+   },
+   "ink": "#F2F8F3"
+  },
+  "6": {
+   "palette": {
+    "ground": "#E3EFE6",
+    "accent": "#C62F25"
+   },
+   "ink": "#0A2540"
+  },
+  "7": {
+   "palette": {
+    "ground": "#0B2A3A",
+    "accent": "#4CC3E0"
+   },
+   "ink": "#F2F8F3"
+  },
+  "8": {
+   "palette": {
+    "ground": "#0B2A3A",
+    "accent": "#FF6B5C"
+   },
+   "ink": "#F2F8F3"
+  }
+ },
+ "options": {
+  "b": {
+   "theme": "blush-cobalt-plum",
+   "accent": "#2F5BFF",
+   "counter": "#B6E04A",
+   "ground": [
+    "#F8DDE2",
+    "#F1CBD3"
+   ],
+   "type": "#3A0F2E",
+   "type_soft": "#7A4A62",
+   "explainer": {
+    "ground": [
+     "#2A0E2C",
+     "#3A1440"
+    ],
+    "type": "#FBEFF2",
+    "accent": "#7F9BFF"
+   },
+   "why": "same style, new palette: pale blush paper, plum ink, electric cobalt spike, lime counter"
+  }
+ },
+ "why": "Celadon paper and ink-teal with one coral spike: serious like an annual letter, human like a margin note. Turn: celadon paper to ink-teal, thread coral.",
+ "approved": [
+  "#FF6B5C",
+  "#1488B0",
+  "#C62F25",
+  "#E3EFE6",
+  "#D3E5D9",
+  "#0A2540",
+  "#4A6577",
+  "#C4DACB",
+  "#F1F7F2",
+  "rgba(10,37,64,0.18)",
+  "#0B2A3A",
+  "#103A4E",
+  "#F2F8F3",
+  "#4CC3E0",
+  "#0F6F8F",
+  "#2F5BFF",
+  "#B6E04A",
+  "#F8DDE2",
+  "#F1CBD3",
+  "#3A0F2E",
+  "#7A4A62",
+  "#2A0E2C",
+  "#3A1440",
+  "#FBEFF2",
+  "#7F9BFF"
+ ]
+}
