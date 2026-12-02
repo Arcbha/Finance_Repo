@@ -19,6 +19,10 @@
    "stage": "blocked",
    "at": "2026-12-02T02:03:22Z",
    "note": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-02T04:51:54Z"
   }
  ],
  "command": "/premarket 2026-12-02",
@@ -26,7 +30,7 @@
  "status": "open",
  "stage": "colour-facts",
  "next": "cover options (poster-artist)",
- "updated": "2026-12-02T03:23:10Z",
+ "updated": "2026-12-02T04:51:54Z",
  "branch": "main",
  "where": "github",
  "agent": "colorist",
