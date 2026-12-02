@@ -1,79 +1,84 @@
 {
-  "id": "premarket-2026-12-02",
-  "started": "2026-12-02T01:34:27Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-02T01:34:27Z",
-      "note": "/premarket 2026-12-02"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-02T01:35:18Z"
-    },
-    {
-      "stage": "colour-facts",
-      "at": "2026-12-02T01:37:33Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-02T02:03:22Z",
-      "note": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-02T04:51:54Z"
-    },
-    {
-      "stage": "cover-wild",
-      "at": "2026-12-02T04:52:38Z"
-    },
-    {
-      "stage": "review",
-      "at": "2026-12-02T05:05:18Z"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-02T05:11:51Z",
-      "note": "audit fails only Artwork 60/40: the editor chose the wild own cover (option c), no bookmark picture; desk PASS, freshness PASS"
-    }
+ "id": "premarket-2026-12-02",
+ "started": "2026-12-02T01:34:27Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-02T01:34:27Z",
+   "note": "/premarket 2026-12-02"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-02T01:35:18Z"
+  },
+  {
+   "stage": "colour-facts",
+   "at": "2026-12-02T01:37:33Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T02:03:22Z",
+   "note": "COVER OPTIONS premarket-2026-12-02: three options × first 3 slides in RM Inbox → Studio → Cover options; a = tortoise engraving (studio pick), b = citrine on indigo, c = Buffett photo on a trading-floor LED wall. Slides 4–8 wait for the pick; open gaps: oil-firm moves, 2nd source Nvidia +4%, Lenskart NSE close, Nifty close 2nd source."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-02T04:51:54Z"
+  },
+  {
+   "stage": "cover-wild",
+   "at": "2026-12-02T04:52:38Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-02T05:05:18Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-02T05:11:51Z",
+   "note": "audit fails only Artwork 60/40: the editor chose the wild own cover (option c), no bookmark picture; desk PASS, freshness PASS"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-02T05:36:50Z",
+   "note": "/rate premarket-2026-12-02 loved"
+  }
+ ],
+ "command": "/rate premarket-2026-12-02 loved",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "done",
+ "updated": "2026-12-02T05:36:50Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "desk-editor",
+ "progress": "freshness + desk-editor",
+ "cost": {
+  "session_pct": 34.0,
+  "weekly_pct": 3.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/premarket 2026-12-02",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-02T05:11:51Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "desk-editor",
-  "progress": "freshness + desk-editor",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 34.0,
     "weekly_pct": 3.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 34.0,
-        "weekly_pct": 3.0,
-        "minutes": 20.2
-      }
-    },
-    "tokens": {
-      "input": 260,
-      "output": 109833,
-      "cache_read": 16562406,
-      "cache_write": 447711,
-      "total": 17120210
-    },
-    "minutes": 20.2,
-    "failovers": 0,
-    "finished": "2026-12-02T05:11:58+00:00",
-    "kind": "revise",
-    "total_pct": 79.0,
-    "runs": 2
+    "minutes": 20.2
+   }
   },
-  "_ref": "local"
+  "tokens": {
+   "input": 260,
+   "output": 109833,
+   "cache_read": 16562406,
+   "cache_write": 447711,
+   "total": 17120210
+  },
+  "minutes": 20.2,
+  "failovers": 0,
+  "finished": "2026-12-02T05:11:58+00:00",
+  "kind": "revise",
+  "total_pct": 79.0,
+  "runs": 2
+ },
+ "_ref": "local"
 }
