@@ -1,0 +1,42 @@
+# midday-2026-12-02-2: story facts
+
+Midday deep dive, Wednesday 2 December 2026. Subject: **Warren Buffett and Berkshire Hathaway**, everything an Indian investor should know (editor's pick, chat 2026-12-02). Lens: **stock/company** (a person-and-company portrait). Outlets never named on screen (T36). No buy/sell call.
+Editor's brief: cover = "all the things you need to know about Warren Buffett"; important Buffett quotes as still slides; Berkshire over the years (growth, market value) as video-slide infographics, e.g. a climbing graph; two sources per figure.
+Not a repeat: editor's own pick (DEEPDIVE §3: a chosen pick is built as chosen). Closed-day framing not needed (Wednesday); figures are dated, never "today's move".
+
+## The stake (one line)
+One man compounded money at 19.9 % a year for 60 years by doing a few boring things, and in 2026 he has handed the company over: the lesson that travels to Dalal Street is the method, not the man.
+
+## Insight (non-obvious)
+The record is not smooth: Berkshire beat the S&P 500 in 40 of 60 years only; the 55-million-times gain comes from a few huge years compounding, and from never losing the money in the bad ones. Time, not genius, did most of the work.
+
+## Dinner-table number
+"$1,000 put in with Buffett in 1964 became about $55 million by 2024. The same $1,000 in the S&P 500 (dividends in): about $3.9 lakh dollars — $392,000."
+Maths: gain 5,502,284 % → ×55,023.84 incl. original; S&P 39,054 % → ×391.54 → $1,000 → $55.02 m vs $0.39 m (about 140× apart).
+
+## Facts table (two sources per figure)
+| # | Figure | Value | Source 1 | Source 2 |
+|---|---|---|---|---|
+| F1 | Compound annual gain in Berkshire per-share market value 1965–2024 vs S&P 500 with dividends | 19.9 % vs 10.4 % | Berkshire Hathaway 2024 annual letter (berkshirehathaway.com/letters/2024ltr.pdf, Feb 2025) | Yahoo Finance "Warren Buffett: Berkshire delivered…" (finance.yahoo.com/markets/stocks/articles/warren-buffett-berkshire-delivered-39-011245841.html); Statista "How Berkshire outperformed over 60 years" |
+| F2 | Overall gain 1964–2024 | 5,502,284 % vs 39,054 % (S&P 500 with dividends) | Berkshire 2024 letter | CNBC "Warren Buffett's return tally after 60 years" (nbcdfw.com money-report 5502284) |
+| F3 | Years Berkshire beat the S&P 500 | 40 of 60 | Yahoo Finance "One chart shows how Buffett trounced the S&P 500 over 60 years" | Fox Business / Motley Fool "An Interesting Chart About Berkshire" (annual table) |
+| F4 | Buffett took control | 1965 (CEO to end-2025: 61 years) | Entrepreneur, 18 Sep 2026 | Fortune, "read Buffett's final Thanksgiving letter", 27 Nov 2025 |
+| F5 | Berkshire hit US$1 trillion market value | 28 Aug 2024; first US non-tech company; Class A briefly above $699,000 | Fortune, 28 Aug 2024 | NBC News / CNBC, 28 Aug 2024 |
+| F6 | CEO handover | Buffett stepped down as CEO at end-2025; Greg Abel CEO from 1 Jan 2026; Buffett's "going quiet" letter dated 10 Nov 2025 | Fortune 27 Nov 2025 | OPB/NPR 2 Jan 2026; Fox Business |
+| F7 | Chairman handover | Sep 18, 2026: Buffett, 96, becomes chairman emeritus (remains a director); son Howard Buffett, 71, chairman | Entrepreneur 18 Sep 2026 | Kiplinger (headline: "Warren Buffett Steps Down as Chairman of Berkshire Hathaway") |
+| F8 | Buffett's gifting plan | remaining shares (≈ $140 bn then) to four foundations by 31 Dec 2034 | Entrepreneur 18 Sep 2026 | (second source pending — keep out of a headline) |
+| F9 | 2025 operating earnings | $44.5 bn vs $47.4 bn in 2024 (five-year average $37.5 bn) | Yahoo Finance / Barchart on Abel's Q4 report | Fortune 2 Mar 2026; Entrepreneur 18 Sep 2026 (same $44.5 bn) |
+| F10 | Cash and Treasury bills | about $369 bn at end-2025; record $397 bn after Q1 2026; about $360 bn at end of Q2 2026 | Fortune, 2 May 2026 (Q1) | Bloomberg Law (Q1 $397 bn); Motley Fool, 11 Aug 2026 (Q2 ≈ $360 bn, "$369 bn at end-2025") |
+| F11 | Abel's stance | "We will always aim for ownership of productive businesses over U.S. Treasuries"; buybacks resumed; no dividend | Yahoo Finance / Fortune coverage of Abel's first letter (28 Feb 2026) | AJ Bell "Can Greg Abel keep the Berkshire magic alive?" |
+| F12 | Buffett quote — 1989 letter | "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price." | berkshirehathaway.com/letters/1989.html (read, verbatim) | Fortune "The wit and wisdom of Warren Buffett" |
+| F13 | Quote — Oct 2008 New York Times op-ed | "Be fearful when others are greedy, and be greedy only when others are fearful." | Fortune "wit and wisdom" | Quote Investigator / Buffett op-ed "Buy American. I Am." |
+| F14 | Quote — 2008 letter | "Price is what you pay; value is what you get." (credited to Ben Graham in Buffett's 2008 letter) | Fortune "wit and wisdom" | Berkshire 2008 letter |
+| F15 | Quote — 2001 letter | "…you only find out who is swimming naked when the tide goes out." | Fortune "wit and wisdom" | Berkshire 2001 letter |
+| F16 | Buffett's index advice | "The best way to own common stocks is through an index fund that charges minimal fees" (1996 letter) | Yahoo Finance numbers-dive article | Berkshire 1996 letter |
+
+Verification notes (desk-editor to re-check): F14–F15 exact wording and letter year; F8 has one source, so it appears only as a soft line, never a number on a headline.
+Indian-investor bridge: index funds on Nifty 50 / Sensex are the Indian version of F16; Berkshire is not listed in India, so nothing here is a buy/sell call.
+
+## Slide plan seed (8 slides)
+1 cover · 2 lock-in: $1,000 → $55 m (video) · 3 who he is + follow (signature) · 4 quote still: wonderful company · 5 wild: 60 years, 40 wins (insight) · 6 infographic video: $1T climb, Berkshire vs S&P · 7 quote still: fearful/greedy + closing (what to take; cash pile $369 bn → what to watch) · 8 solo follow.
+Editor wants "important quotes as still slides" and "infographics as video": 4 and 7 stills of quotes, 2/6 data video; slide 5 may also carry a quote (swimming naked) as a still.
