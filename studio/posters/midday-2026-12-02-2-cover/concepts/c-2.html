@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option c · slide 2 (lock-in, type is the picture): the two sums set at their own weight. "$55 million" is a giant
+   photo-filled numeral — the cover's 2015 photograph, cut close on the glasses, shows only through it, coral riso plate off register; "$392,000", the
+   same $1,000 in the S&P 500, sits small in plain ink below. Colours: color.json slide 2. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ground:#E3EFE6;--ink:#0A2540;--soft:#4A6577;--accent:#C62F25;--hair:rgba(10,37,64,0.18)}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.s{position:absolute;inset:0;overflow:hidden;background:var(--ground)}
+.t{position:absolute}
+.k{left:72px;top:150px;font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:var(--accent);white-space:nowrap}
+.h{left:72px;top:194px;width:930px;font:600 80px/1.04 'Fraunces',Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+.num{position:absolute;left:62px;white-space:nowrap;font:900 400px/1 'Fraunces',Georgia,serif;letter-spacing:-.035em}
+.fill{color:transparent;background-image:url(../assets/c-2015.jpg);background-size:1500px auto;-webkit-background-clip:text;background-clip:text}
+.plate{color:var(--accent);opacity:.85}
+.mil{left:80px;top:792px;font:800 96px/1 'Fraunces',Georgia,serif;color:var(--accent);white-space:nowrap}
+.lab{left:76px;width:900px;font:600 34px/1.22 'Satoshi',Arial,sans-serif;color:var(--ink)}
+.rule{position:absolute;left:72px;top:900px;width:936px;height:2px;background:var(--hair)}
+.small{left:76px;top:940px;font:700 84px/1 'Fraunces',Georgia,serif;color:var(--ink);white-space:nowrap}
+.src{left:72px;top:1166px;font:600 22px/1.2 'Satoshi',Arial,sans-serif;color:var(--soft);white-space:nowrap}
+</style></head>
+<body><section class="s">
+  <div class="t k" data-t="copy">$1,000 put in at the end of 1964</div>
+  <div class="t h" data-t="headline">Sixty years later, with Buffett, it was</div>
+  <div class="num plate" id="p1" style="top:380px" aria-hidden="true" data-t="object">$55</div>
+  <div class="num fill" id="n1" style="top:372px" data-t="figure" data-cite="F2: x55,024 → about $55 million, 1964–2024: Berkshire 2024 letter + CNBC">$55</div>
+  <div class="t mil" data-t="figure">million.</div>
+  <div class="t lab" style="top:780px" data-t="copy" data-cite="F1: 19.9 % vs 10.4 % a year: Berkshire 2024 letter + Yahoo Finance">Berkshire Hathaway shares: 19.9% a year. About 140 times the market.</div>
+  <div class="rule"></div>
+  <div class="t small" data-t="figure" data-cite="F2: S&P 500 with dividends x391.5 → about $392,000: Berkshire 2024 letter + CNBC">$392,000</div>
+  <div class="t lab" style="top:1040px;font-size:30px" data-t="copy">The same $1,000 in the S&amp;P 500, dividends in: 10.4% a year.</div>
+  <div class="t src" data-t="credit">Per-share market value, 1964–2024 · Berkshire Hathaway 2024 letter</div>
+</section>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const s = PK.fitWidth('#n1', 580);
+  const p = document.getElementById('p1'); p.style.fontSize = s + 'px'; p.style.left = '71px';
+  const n = document.getElementById('n1');
+  const m = document.querySelector('.mil'); m.style.top = (n.offsetTop + s * 0.74 - 72) + 'px'; m.style.left = (n.offsetLeft + n.getBoundingClientRect().width + 18) + 'px';
+  n.style.backgroundPosition = `${-300 - n.offsetLeft}px ${200 - n.offsetTop}px`;
+};
+</script>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option a · same art (reimagine, COVER-PLAYBOOK §7g, E-086): the editor's photo-collage — a black-and-white photograph sitting
+   inside an exuberant hand-painted brush burst, paint behind AND in front of the sitter. Its own pixels upscaled x4; the sitter
+   recast as a real photograph of Warren Buffett (Commons, 2015), the burst = everything there is to know. The cream paper is
+   re-laid as the colorist's celadon; the paint keeps its own colours. Our words in Fraunces. Colours: color.json (colorist). */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ground:#E3EFE6;--ink:#0A2540;--soft:#4A6577;--accent:#FF6B5C;--loss:#C62F25}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.rig{position:absolute;left:0;top:0;width:1080px;height:1350px;will-change:transform}
+.burst,.front{position:absolute;left:-100px;top:506px;width:1280px;height:1021px}
+.burst{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 4%,#000 27%);mask-image:linear-gradient(180deg,transparent 0,transparent 4%,#000 27%)}
+.man{position:absolute;left:84px;top:668px;width:912px;will-change:transform}
+.h{position:absolute;left:72px;font:600 88px/1 'Fraunces',Georgia,serif;color:var(--ink);white-space:nowrap;letter-spacing:-.012em}
+.h1{top:132px}.h2{top:226px}
+.hero{position:absolute;left:68px;top:318px;font:800 170px/1 'Fraunces',Georgia,serif;color:var(--ink);white-space:nowrap;letter-spacing:-.025em}
+.tag{position:absolute;left:74px;top:512px;font:700 30px/1 'Satoshi',Arial,sans-serif;color:var(--loss);white-space:nowrap;letter-spacing:.01em}
+</style></head>
+<body><div class="stage">
+  <div class="rig" id="rig">
+    <img class="burst" id="burst" src="../assets/burst-a.png" alt="">
+    <img class="man" id="man" src="../assets/cut-2015.png" alt="">
+    <img class="front" id="front" src="../assets/front-a.png" alt="">
+  </div>
+  <div class="h h1" data-t="headline">Warren Buffett quietly</div>
+  <div class="h h2" data-t="headline">turned $1,000 into</div>
+  <div class="hero" id="hero" data-t="headline" data-hero data-cite="F2: Berkshire per-share market value +5,502,284 % 1964–2024 (x55,024): Berkshire 2024 letter + CNBC">$55 million.</div>
+  <div class="tag" data-t="copy" data-cite="F1/F2: Berkshire Hathaway 2024 letter + Yahoo Finance / CNBC">Berkshire Hathaway shares</div>
+</div>
+<script>
+window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#hero', 930); };
+</script>
+</body></html>

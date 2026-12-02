@@ -1,0 +1,114 @@
+{
+ "texts": [
+  {
+   "role": "headline",
+   "text": "Warren Buffett quietly",
+   "px": 88,
+   "l": 72,
+   "r": 844.78125,
+   "t": 132,
+   "b": 220,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "turned $1,000 into",
+   "px": 88,
+   "l": 72,
+   "r": 726,
+   "t": 226,
+   "b": 314,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "$55 million.",
+   "px": 195.185,
+   "l": 68,
+   "r": 1000.453125,
+   "t": 318,
+   "b": 513.1875,
+   "cite": "F2: Berkshire per-share market value +5,502,284 % 1964–2024 (x55,024): Berkshire 2024 letter + CNBC",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Fraunces"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Berkshire Hathaway shares",
+   "px": 30,
+   "l": 74,
+   "r": 460.5,
+   "t": 512,
+   "b": 542,
+   "cite": "F1/F2: Berkshire Hathaway 2024 letter + Yahoo Finance / CNBC",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "burst-a.png",
+   "nat": [
+    2056,
+    1640
+   ],
+   "shown": [
+    1280,
+    1021
+   ],
+   "up": 1.25,
+   "ok": false
+  },
+  {
+   "src": "cut-2015.png",
+   "nat": [
+    2560,
+    2178
+   ],
+   "shown": [
+    912,
+    776
+   ],
+   "up": 0.71,
+   "ok": false
+  },
+  {
+   "src": "front-a.png",
+   "nat": [
+    2056,
+    1640
+   ],
+   "shown": [
+    1280,
+    1021
+   ],
+   "up": 1.25,
+   "ok": false
+  }
+ ]
+}

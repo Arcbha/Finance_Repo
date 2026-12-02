@@ -1,0 +1,61 @@
+{
+ "about": "three cover options (COVER-PLAYBOOK §11, editor 2026-12-01): same art · new palette · wild — each the first 3 slides as stills; the editor chooses in RM Inbox → Studio → Cover options",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "editor-art",
+   "html": "a.html",
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "title": "Same art — Buffett inside the editor's paint burst",
+   "idea": "the editor's photo-collage (a black-and-white photograph sitting inside an exuberant hand-painted brush burst, paint behind and in front of the sitter), its own pixels upscaled x4; the sitter recast as a real 2015 photograph of Warren Buffett, the burst = everything there is to know about him. Claim: Warren Buffett quietly turned $1,000 into $55 million. Slide 2 cuts the same paint to scale ($55 million = a tall paint column, $392,000 = one sliver 140 times shorter); slide 3 brings Buffett back full figure, walking out with a baseball glove, the paint rising at his feet",
+   "beats": "the same artist's hand on every slide: B&W photograph + the burst's own paint; data made from the paint itself",
+   "src": "studio/posters/midday-2026-12-02-2-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-2-cover/concepts/a-2.jpg",
+    "studio/posters/midday-2026-12-02-2-cover/concepts/a-3.jpg"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "new-palette",
+   "palette": "b",
+   "html": "b.html",
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "title": "Same art, new palette — blush, plum and cobalt",
+   "idea": "option a's collage and composition re-inked from the same pixels in the colorist's second palette (color.json options.b): the paint burst gradient-mapped plum → cobalt → lime → blush, Buffett's photograph as a plum duotone on blush paper; slides 2–3 are a's pages in the same palette",
+   "beats": "same pixels, recoloured in numpy (gradient map + duotone), never redrawn",
+   "src": "studio/posters/midday-2026-12-02-2-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-2-cover/concepts/b-2.jpg",
+    "studio/posters/midday-2026-12-02-2-cover/concepts/b-3.jpg"
+   ]
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "html": "c.html",
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "title": "Wild — the number is the man",
+   "idea": "type is the picture: a real 2015 photograph of Buffett, duotoned ink → sea-blue, shows only through a giant '55,000 times.' and then comes out whole below the letters (his suit and tie rise out of the type), a coral plate printed off register like a two-ink riso run. Slide 2: '$55 million' as a giant photo-filled numeral cut close on his glasses over a small plain '$392,000'; slide 3: a giant '61' (the years he ran Berkshire Hathaway) with him smiling inside it, printed light on ink-teal",
+   "beats": "no illustration at all: the headline number is literally built from his photograph; the data becomes the portrait",
+   "src": "studio/posters/midday-2026-12-02-2-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-2-cover/concepts/c-2.jpg",
+    "studio/posters/midday-2026-12-02-2-cover/concepts/c-3.jpg"
+   ]
+  }
+ ],
+ "chosen": "a",
+ "why": "studio's pick on editor art (COVER-PLAYBOOK §11; the editor's last picks: a on postmarket-2026-12-01, c on premarket-2026-12-02): the B&W Buffett inside the paint burst reads as 'everything about Buffett' in one glance and keeps the editor's collage hand; waiting for the editor's choice"
+}

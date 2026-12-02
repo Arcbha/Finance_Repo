@@ -1660,5 +1660,37 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "midday-2026-12-02-2-cover": {
+  "date": "2026-12-02",
+  "title": "Warren Buffett quietly turned $1,000 into $55 million.",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-02-2",
+  "story": "midday-2026-12-02-2",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-reimagine",
+   "sitter-keyed-by-saturation",
+   "strokes-refilled-along-the-grain",
+   "photo-sandwiched-in-the-editors-paint",
+   "paper-relaid-as-celadon",
+   "headline-stack-top-left",
+   "data-made-from-the-paint"
+  ],
+  "newMove": "photo-sandwiched-in-the-editors-paint",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Fraunces",
+   "body": "Satoshi"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-35/01.jpg"
+  ],
+  "file": "studio/posters/midday-2026-12-02-2-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

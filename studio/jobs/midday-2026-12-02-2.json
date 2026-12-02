@@ -18,16 +18,20 @@
   {
    "stage": "cover-options-start",
    "at": "2026-12-02T06:50:07Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-02T07:15:32Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "cover-options-start",
- "next": "poster-artist: assets + options a/c",
- "updated": "2026-12-02T06:50:07Z",
+ "stage": "cover-options",
+ "next": "editor picks a cover option in RM Inbox (or studio pick a after 60 min); then finish the cover loop + slides 4-8",
+ "updated": "2026-12-02T07:15:32Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "0/6"
+ "progress": "3/3"
 }

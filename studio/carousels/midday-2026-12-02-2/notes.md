@@ -33,6 +33,7 @@ Maths: gain 5,502,284 % → ×55,023.84 incl. original; S&P 39,054 % → ×391.5
 | F14 | Quote — 2008 letter | "Price is what you pay; value is what you get." (credited to Ben Graham in Buffett's 2008 letter) | Fortune "wit and wisdom" | Berkshire 2008 letter |
 | F15 | Quote — 2001 letter | "…you only find out who is swimming naked when the tide goes out." | Fortune "wit and wisdom" | Berkshire 2001 letter |
 | F16 | Buffett's index advice | "The best way to own common stocks is through an index fund that charges minimal fees" (1996 letter) | Yahoo Finance numbers-dive article | Berkshire 1996 letter |
+| F17 | Buffett's death | died Tuesday 1 Dec 2026, aged 96; Berkshire Hathaway confirmed | Mint (premarket-2026-12-02 pm-lead-0) | ET (pm-lead-1) |
 
 Verification notes (desk-editor to re-check): F14–F15 exact wording and letter year; F8 has one source, so it appears only as a soft line, never a number on a headline.
 Indian-investor bridge: index funds on Nifty 50 / Sensex are the Indian version of F16; Berkshire is not listed in India, so nothing here is a buy/sell call.
@@ -40,3 +41,12 @@ Indian-investor bridge: index funds on Nifty 50 / Sensex are the Indian version 
 ## Slide plan seed (8 slides)
 1 cover · 2 lock-in: $1,000 → $55 m (video) · 3 who he is + follow (signature) · 4 quote still: wonderful company · 5 wild: 60 years, 40 wins (insight) · 6 infographic video: $1T climb, Berkshire vs S&P · 7 quote still: fearful/greedy + closing (what to take; cash pile $369 bn → what to watch) · 8 solo follow.
 Editor wants "important quotes as still slides" and "infographics as video": 4 and 7 stills of quotes, 2/6 data video; slide 5 may also carry a quote (swimming naked) as a still.
+
+## Cover options (poster-artist, 2026-12-02)
+- Bookmark taken: 20261128-191440-shots-35 (art share was 40 % of the last 10 → this post takes a picture). Reimagine: its own pixels x4, the B&W sitter keyed out by saturation and refilled from the burst's own strokes shifted along the grain; Buffett's real photo in the seat; the paint's front layer over his chest.
+- Photos (Wikimedia Commons): 2015 SelectUSA (upload.wikimedia.org/wikipedia/commons/a/af/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg, Real-ESRGAN x2 → 2560 px) · first pitch (commons …/a/a9/Warren_Buffett!_He_caught_a_ceremonial_first_pitch_tonight.jpg, 1280 px thumb) · KU visit 2007 (commons …/5/51/Warren_Buffett_KU_Visit.jpg, 1395 px) · 2010 and yearbook downloaded, unused. No watermarks in the used photos (the 2010 one carries a WH.GOV mark: not used).
+- Upscale chain: bookmark 514×410 → x4 2056×1640 (Real-ESRGAN), old sitter removed. 
+- Options: a same art (collage) · b same pixels gradient-mapped into options.b · c wild (photo inside the type, coral riso plate). Studio's pick: a.
+- Cover claim: "Warren Buffett quietly turned $1,000 into $55 million." (F2; 'quietly' = tension; tag "Berkshire Hathaway, by 2024").
+- F17 added from the pre-market post's two-source table so slide 3 can say he died; tone respectful, no market link.
+- Spacer: no spacer agent in this headless run; gaps follow the house scale (kicker 150 → heading 194/196, labels ≥ 24 px apart); `engine/spacing.py` runs on the built slides after the pick.

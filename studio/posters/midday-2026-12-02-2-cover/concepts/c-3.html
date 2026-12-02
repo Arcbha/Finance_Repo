@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option c · slide 3 (signature-follow, coverEcho): the cover's man-inside-the-number returns — now smiling, turned to the right
+   (Kansas University visit, 2007, Commons), printed light on ink-teal inside a giant "61", the years he ran Berkshire Hathaway. Coral plate
+   off register; text on the open left; subtle follow footer, no arrow. Colours: color.json slide 3. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ground:#0B2A3A;--ink:#F2F8F3;--accent:#FF6B5C}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+.s{position:absolute;inset:0;overflow:hidden;background:var(--ground)}
+.num{position:absolute;top:430px;white-space:nowrap;font:900 470px/1 'Fraunces',Georgia,serif;letter-spacing:-.05em}
+.fill{left:560px;color:transparent;background-image:url(../assets/c-ku-light.jpg);background-size:820px auto;-webkit-background-clip:text;background-clip:text}
+.plate{left:571px;top:439px;color:var(--accent);opacity:.8}
+.t{position:absolute}
+.k{left:72px;top:150px;font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:var(--accent);white-space:nowrap}
+.h{left:72px;top:196px;width:560px;font:600 78px/1.04 'Fraunces',Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+.b{left:72px;width:420px;font:600 34px/1.25 'Satoshi',Arial,sans-serif;color:var(--ink)}
+.foot{left:72px;top:1112px;width:420px;font:700 28px/1.25 'Satoshi',Arial,sans-serif;color:var(--accent)}
+.yr{left:580px;top:1010px;font:700 28px/1 'Satoshi',Arial,sans-serif;color:var(--ink);opacity:.8;white-space:nowrap}
+</style></head>
+<body><section class="s">
+  <div class="num plate" aria-hidden="true" data-t="object">61</div>
+  <div class="num fill" id="n1" data-t="figure" data-cite="F4: in control from 1965 to end-2025 = 61 years: Entrepreneur + Fortune">61</div>
+  <div class="t k" data-t="copy">Who he was</div>
+  <div class="t h" data-t="headline">He ran Berkshire Hathaway for 61 years.</div>
+  <div class="t b" style="top:640px" data-t="copy" data-cite="F4: took control 1965: Entrepreneur + Fortune · F6: Greg Abel CEO from 1 Jan 2026: Fortune + NPR">Took control in 1965. Handed the chief executive job to Greg Abel on 1 January 2026.</div>
+  <div class="t b" style="top:860px" data-t="copy" data-cite="F17: died 1 Dec 2026, aged 96: Mint + ET (Berkshire confirmed)">He died on 1 December, aged 96.</div>
+  <div class="t yr" data-t="object">years, 1965–2025</div>
+  <div class="t foot" data-t="copy">Follow The Rupee Magazine for the long game, in plain words.</div>
+</section>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  const n = document.getElementById('n1');
+  n.style.backgroundPosition = `${-n.offsetLeft + 520}px ${-n.offsetTop + 380}px`;
+};
+</script>
+</body></html>
