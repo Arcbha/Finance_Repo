@@ -3,10 +3,48 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-02T14:53:08+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-02T14:53:08+05:30",
   "started": "2026-12-02T14:56:13+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "retry_at": "2026-12-02T16:17:33+05:30",
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 16:17 IST.",
+  "finished": "2026-12-02T15:17:37+05:30",
+  "cost": {
+    "session_pct": 31.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "B",
+      "main"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 31.0,
+        "weekly_pct": 3.0,
+        "minutes": 19.9
+      },
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "tokens": {
+      "input": 220,
+      "output": 110730,
+      "cache_read": 15719125,
+      "cache_write": 414091,
+      "total": 16244166
+    },
+    "minutes": 19.9,
+    "failovers": 1,
+    "finished": "2026-12-02T09:47:36+00:00",
+    "kind": "revise",
+    "total_pct": 76.0,
+    "runs": 2
+  }
 }
