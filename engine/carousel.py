@@ -1103,6 +1103,7 @@ def ladder_problems(items):
 
 
 COVER_MOTION_SINCE = "2026-12-01T10:00:00Z"
+COVER_LANG_SINCE = "2026-12-02T08:00:00Z"     # the cover motion language (studio/COVER-MOTION.md, E-089); older posts keep their verdicts
 
 
 def video_motion(path, seconds=4.0):
@@ -1902,6 +1903,18 @@ def audit(slug, d, spec, slides, theme, meas):
         good = bool(mv) and mv[0] >= 0.10 and mv[1] >= 0.05
         check("Cover moves", good, (f"peak {mv[0]:.0%} · mean {mv[1]:.0%} of the frame moves" if mv else "slide 1 is a still"),
               "slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)")
+        # the loop's motion language (editor 2026-12-02, E-089, studio/COVER-MOTION.md): words untouched, something IN the
+        # picture moves (not only a camera push), moves named from the vocabulary — measured by `poster.py loop` into loop.json
+        if created_of(slug, _idx, spec) >= COVER_LANG_SINCE:
+            lj = ROOT / "studio/posters" / str(slides[0].get("poster") or f"{slug}-cover") / "loop.json"
+            try:
+                L = json.loads(lj.read_text()) if lj.exists() else {}
+            except ValueError:
+                L = {}
+            fails = [f"{c[0]}: {c[2]}" for c in (L.get("checks") or []) if not c[1]]
+            check("Cover motion language", bool(L.get("checks")) and not fails,
+                  " | ".join(fails) or (f"moves {', '.join(L.get('moves') or [])} · words clear · element moves {float(L.get('elementPeak') or 0):.0%}" if L.get("checks") else "no loop.json motion lines — re-run `poster.py loop`"),
+                  "words stay clear of every move, something in the picture moves (not a camera push alone), moves from studio/COVER-MOTION.md (E-089)")
     check("Depth (not flat)", not dp_bad, "; ".join(dp_bad) or "cinema/flat " + " · ".join(dp_seen),
           "every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)")
     # plain English on explainer / proof / data / receipt slides

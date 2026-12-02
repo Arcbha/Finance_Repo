@@ -1,0 +1,32 @@
+{
+ "posts": {
+  "postmarket-2026-12-01": {
+   "verdict": "wrong",
+   "note": "wrong",
+   "at": "2026-12-01",
+   "recorded": "2026-12-01",
+   "request": "backfill (studio/ratings.json)"
+  },
+  "india-us-tariff-25-or-17": {
+   "verdict": "loved",
+   "note": "loved",
+   "at": "2026-12-01",
+   "recorded": "2026-12-01",
+   "request": "backfill (studio/ratings.json)"
+  },
+  "evening-2026-11-29": {
+   "verdict": "loved",
+   "note": "loved",
+   "at": "2026-12-01",
+   "recorded": "2026-12-01",
+   "request": "backfill (studio/ratings.json)"
+  },
+  "premarket-2026-12-02": {
+   "verdict": "loved",
+   "note": "loved",
+   "at": "2026-12-02",
+   "recorded": "2026-12-02",
+   "request": "backfill (studio/ratings.json)"
+  }
+ }
+}

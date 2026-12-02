@@ -116,8 +116,10 @@ bookmarks that have pictures.
 | Pre & Post → Top 5 now → Make it a carousel | `carousel` (story `top5-<stamp>`, leads = the brief's sources) | `/carousel` |
 | Studio → Edit… (sheet: words in place, areas drawn on the slide + action, colour mood or exact colour, replace picture, notes) | `revise` + `"edits"` + `<stem>-slideN.png` (marked) / `-picture.*` | apply exactly those edits (colour: moods → colorist, exact colour → editor palette), re-render, audit |
 | Studio → Edit… → Save caption | — (writes `caption` in carousel.json + previews index) | nothing to rebuild |
+| Studio → Loved / Fine / Wrong (+ why) | `rate` (note `loved|fine|wrong — why`) | `/rate`; when the run lands, `build_now.py finish` writes `studio/rated.json` `posts.<slug>` = `{verdict, note, at, recorded, request}` — the page colours the verdict (loved rose · fine blue · wrong orange) and shows "Recorded for learning" only from that file or the request's `done` (editor 2026-12-02) |
 | Studio → Published / Not posted | `rate` | `/rate` |
 | Live bar → Needs you → Send | `resume` + the answer | `jobs.py unblock` + continue the job |
+| Live bar (editor 2026-12-02) | reads `live.json` on the `live` branch, `studio/schedule/build/*.json`, `studio/jobs/*.json` | **For you** = only what still waits on the editor (blocked jobs without a newer `resume`, failures no newer run of the post replaced, paused runs), newest first · **Live** = building (stage, progress n/m, ticking timer) → waiting → the latest ready post only · older runs under Earlier · the bar rotates through those lines |
 | Live bar → Needs you in the Claude app → Open the chat | — (job on a `claude/*` branch, `where: chat`, `session_url`) | you answer in that chat |
 | Live bar → Retry | same kind again | — |
 | (nothing — automatic) a chat job silent for 60 min | `continue` (`branch`, `from_updated`; by `jobs.py autoqueue` on every RM kick + hourly schedule.yml) | merge the chat's branch, `jobs.py adopt`, carry the job on (studio/jobs/README.md § 2) |
