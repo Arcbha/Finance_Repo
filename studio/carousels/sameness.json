@@ -289,7 +289,8 @@
     "giant numeral in a side column beside the headline",
     "giant numeral 1 beside headline (slide 2)",
     "headline over giant numeral over body",
-    "giant numeral beside headline"
+    "giant numeral beside headline",
+    "giant numeral over body"
    ],
    "concepts": [
     "bars",
@@ -397,7 +398,8 @@
     "three-date timeline with dots on a line (slide 7)",
     "line chart with endpoint dot",
     "line chart with end dot",
-    "key-dates timeline list with dots"
+    "key-dates timeline list with dots",
+    "timeline with dots on a vertical rule"
    ],
    "concepts": [
     "disc",
@@ -445,7 +447,8 @@
    "aliases": [
     "top-left headline stack over body over one content block on a dark ground (slide 7)",
     "headline over body over small note on a dark ground",
-    "centred headline over small body on dark slide"
+    "centred headline over small body on dark slide",
+    "headline at the foot under a content block"
    ],
    "concepts": [
     "block",
@@ -1261,6 +1264,93 @@
     "photo",
     "portrait"
    ]
+  },
+  "E119": {
+   "name": "isometric cutaway room 3d render",
+   "aliases": [],
+   "concepts": [
+    "cutaway",
+    "d",
+    "isometric",
+    "render",
+    "room"
+   ]
+  },
+  "E120": {
+   "name": "room cropped into the corner of a slide",
+   "aliases": [
+    "room cropped into a slide corner"
+   ],
+   "concepts": [
+    "corner",
+    "cropp",
+    "room"
+   ]
+  },
+  "E121": {
+   "name": "horizontal progress bars with a percent numeral",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "horizontal",
+    "numeral",
+    "percent",
+    "progres"
+   ]
+  },
+  "E122": {
+   "name": "headline top-left over art at the foot",
+   "aliases": [],
+   "concepts": [
+    "art",
+    "foot",
+    "headline",
+    "top-left"
+   ]
+  },
+  "E123": {
+   "name": "two-ground butter and plum alternation",
+   "aliases": [
+    "butter and plum two-ground alternation"
+   ],
+   "concepts": [
+    "alternation",
+    "butter",
+    "plum",
+    "two-ground"
+   ]
+  },
+  "E124": {
+   "name": "two-figure comparison left and right of the art",
+   "aliases": [
+    "two-figure comparison either side of the art"
+   ],
+   "concepts": [
+    "art",
+    "comparison",
+    "two-figure"
+   ]
+  },
+  "E125": {
+   "name": "room crop in a side column beside a timeline",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "crop",
+    "room",
+    "side",
+    "timeline"
+   ]
+  },
+  "E126": {
+   "name": "headline at the foot under the content on plum slides",
+   "aliases": [],
+   "concepts": [
+    "content",
+    "foot",
+    "headline",
+    "plum"
+   ]
   }
  },
  "posts": {
@@ -1501,6 +1591,30 @@
     "thin timeline slider with two values",
     "big serif dollar numeral beside a painted strip",
     "centred headline over small body on dark slide"
+   ]
+  },
+  "midday-2026-12-02": {
+   "elements": [
+    "E119",
+    "E120",
+    "E030",
+    "E121",
+    "E037",
+    "E123",
+    "E124",
+    "E126",
+    "E125"
+   ],
+   "phrases": [
+    "isometric cutaway room 3d render",
+    "room cropped into a slide corner",
+    "giant numeral over body",
+    "horizontal progress bars with a percent numeral",
+    "vertical timeline with dots",
+    "butter and plum two-ground alternation",
+    "two-figure comparison either side of the art",
+    "headline at the foot under the content on plum slides",
+    "room crop in a side column beside a timeline"
    ]
   }
  }
