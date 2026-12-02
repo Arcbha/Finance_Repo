@@ -42,8 +42,8 @@ jobs:
           pushed=""
           for i in 1 2 3 4; do git push -q origin HEAD:main && pushed=1 && break; git pull -q --no-rebase origin main; sleep $((i*3)); done
           [ -n "$pushed" ] || exit 1
-          # new build requests landed → start build-now (E-057: the RM kick clock's queue must not wait for a GitHub cron)
-          if git diff --name-only "$before" HEAD | grep -q '^studio/schedule/build/'; then
-            GH_TOKEN='${{ github.token }}' gh workflow run build-now.yml --ref main -R '${{ github.repository }}'
-            echo "### build-now started for the requests merged from $BRANCH" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          # watchdog (E-057, E-088): anything waiting in the build or chat queue → start it, with retries. Runs on every
+          # merge, so a request a failed dispatch or a dead cron left behind starts at the next RM kick at the latest.
+          export GH_TOKEN='${{ github.token }}'
+          [ "$(python3 engine/build_now.py more)" = "yes" ] && bash engine/dispatch.sh build-now.yml "requests waiting (merged $BRANCH)"
+          [ "$(python3 engine/chat.py more)" = "yes" ] && bash engine/dispatch.sh chat.yml "chat messages waiting"

@@ -50,12 +50,17 @@ jobs:
           git config user.name  "rm-scheduler[bot]"
           git config user.email "rm-scheduler-bot@users.noreply.github.com"
           git add -A studio/schedule studio/artwork studio/WHITEPAPER.md news/deepdive
-          if git diff --cached --quiet; then echo "nothing due"; exit 0; fi
-          git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"
-          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
-          for i in 1 2 3 4; do
-            git push -q "$url" HEAD:main && break
-            git pull -q --rebase "$url" main; sleep $((i*3))
-          done
+          if git diff --cached --quiet; then echo "nothing due"
+          else
+            git commit -q -m "schedule: ${{ steps.q.outputs.n }} run(s) queued for build-now"
+            url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+            for i in 1 2 3 4; do
+              git push -q "$url" HEAD:main && break
+              git pull -q --rebase "$url" main; sleep $((i*3))
+            done
+          fi
           # a push made with the workflow token starts no other workflow, so start build-now explicitly
-          if [ "${{ steps.q.outputs.n }}" != "0" ]; then gh workflow run build-now.yml --ref main -R "${{ github.repository }}"; fi
+          # watchdog (E-088): start build-now / chat whenever anything waits — also requests a failed dispatch left behind
+          [ "$(python3 engine/build_now.py more)" = "yes" ] && bash engine/dispatch.sh build-now.yml "requests waiting (schedule)"
+          [ "$(python3 engine/chat.py more)" = "yes" ] && bash engine/dispatch.sh chat.yml "chat messages waiting"
+          true
