@@ -458,36 +458,32 @@
     ]
    },
    "cost": {
-    "session_pct": 45.0,
+    "session_pct": 34.0,
     "weekly_pct": 3.0,
-    "account": "B",
+    "account": "main",
     "accounts": [
-     "main",
-     "B"
+     "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 43.0,
+      "session_pct": 34.0,
       "weekly_pct": 3.0,
-      "minutes": 29.1
-     },
-     "B": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.2
+      "minutes": 20.2
      }
     },
     "tokens": {
-     "input": 29797,
-     "output": 104306,
-     "cache_read": 12435295,
-     "cache_write": 665743,
-     "total": 13235141
+     "input": 260,
+     "output": 109833,
+     "cache_read": 16562406,
+     "cache_write": 447711,
+     "total": 17120210
     },
-    "minutes": 29.3,
-    "failovers": 1,
-    "finished": "2026-12-02T02:03:43+00:00",
-    "kind": "premarket"
+    "minutes": 20.2,
+    "failovers": 0,
+    "finished": "2026-12-02T05:11:58+00:00",
+    "kind": "revise",
+    "total_pct": 79.0,
+    "runs": 2
    }
   },
   {

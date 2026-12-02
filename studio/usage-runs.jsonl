@@ -10,3 +10,4 @@
 {"at": "2026-12-01T13:02:48+00:00", "kind": "rate", "slug": "postmarket-2026-12-01", "account": "main", "accounts": ["main"], "session_pct": 4.0, "weekly_pct": 0.0, "tokens": 395712, "minutes": 0.5, "status": "done"}
 {"at": "2026-12-01T15:46:31+00:00", "kind": "revise", "slug": "postmarket-2026-12-01", "account": "main", "accounts": ["main"], "session_pct": 30.0, "weekly_pct": 2.0, "tokens": 9956062, "minutes": 17.4, "status": "done"}
 {"at": "2026-12-02T02:03:43+00:00", "kind": "premarket", "slug": "premarket-2026-12-02", "account": "B", "accounts": ["main", "B"], "session_pct": 45.0, "weekly_pct": 3.0, "tokens": 13235141, "minutes": 29.3, "status": "failed"}
+{"at": "2026-12-02T05:11:58+00:00", "kind": "revise", "slug": "premarket-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 34.0, "weekly_pct": 3.0, "tokens": 17120210, "minutes": 20.2, "status": "done"}
