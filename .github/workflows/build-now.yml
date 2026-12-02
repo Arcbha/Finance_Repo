@@ -191,7 +191,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
-          if [ "$(python engine/build_now.py more)" = "yes" ]; then gh workflow run build-now.yml --ref main -R "${{ github.repository }}"; fi
+          if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
       - name: Usage left (RM Inbox)
         if: always()
         continue-on-error: true

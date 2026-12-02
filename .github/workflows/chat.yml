@@ -80,7 +80,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
-          if [ "$(python3 engine/chat.py more)" = "yes" ]; then gh workflow run chat.yml --ref main -R "${{ github.repository }}"; fi
+          if [ "$(python3 engine/chat.py more)" = "yes" ]; then bash engine/dispatch.sh chat.yml "next message"; fi
+          # a chat fix queues a build-now request, but this job's push (workflow token) starts no workflow (E-088, 2026-12-02)
+          if [ "$(python3 engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "fix queued from chat"; fi
       - name: Usage left (RM Inbox)
         if: always() && steps.msg.outputs.id != ''
         continue-on-error: true

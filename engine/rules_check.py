@@ -194,6 +194,10 @@ check("build-now retry minutes in the docs", not docs_retry, (", ".join(docs_ret
 
 # ---------------------------------------------------------------- 5b · chat runs restart by themselves (editor 2026-11-28)
 check("Chat auto-restart · kick.sh runs jobs.py autoqueue", "jobs.py autoqueue" in read("engine/kick.sh"))
+import glob as _g
+_bare = [f for f in _g.glob(".github/workflows/*.yml") if "gh workflow run" in read(f)]
+check("Dispatch · every workflow start retries via engine/dispatch.sh (E-088)", not _bare, ", ".join(_bare))
+check("Dispatch · chat.yml starts build-now for a fix it queued (E-088)", "dispatch.sh build-now.yml" in read(".github/workflows/chat.yml"))
 check("Chat auto-restart · schedule.yml runs jobs.py autoqueue", "jobs.py autoqueue" in read(".github/workflows/schedule.yml"))
 check("Chat auto-restart · build-now knows kind continue", "\"continue\"" in read("engine/build_now.py") and "kind == 'continue'" in read(".github/workflows/build-now.yml")
       and "kind `continue`" in read("engine/prompts/build-now.md"))
