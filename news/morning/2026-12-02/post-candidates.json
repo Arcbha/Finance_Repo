@@ -1,20 +1,90 @@
 {
   "date": "2026-12-02",
-  "gathered": "2026-12-02T11:38+05:30",
+  "gathered": "2026-12-02T17:18+05:30",
   "since": "2026-12-02T09:15:00+05:30",
   "items_read": 573,
-  "fresh": 27,
+  "fresh": 106,
   "feed_errors": [],
   "candidates": [
     {
-      "score": 18.1,
+      "score": 23.7,
+      "headline": "Rising inflation tests RBI MPC ahead of December policy",
+      "why": [
+        "2 outlet(s), 2 section(s)",
+        "policy",
+        "deals & corporate",
+        "calendar today",
+        "5h old"
+      ],
+      "newest": "2026-12-02T12:04:08+05:30",
+      "outlets": [
+        "ET",
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/economy/india-inflation-rbi-mpc-rate-hike-food-fuel-prices-11796187139360.html",
+        "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms"
+      ],
+      "titles": [
+        "Rising inflation tests RBI MPC ahead of December policy",
+        "RBI MPC begins repo rate review as growth, inflation test policy stance"
+      ],
+      "summary": "With food accounting for a rising share of inflation, household inflation expectations inching up and price pressures broadening across the CPI basket, the RBI MPC faces mounting challenges at its December policy meeting."
+    },
+    {
+      "score": 19.3,
+      "headline": "RBI's Jain calls for stronger repo, derivatives markets to improve bond liquidity",
+      "why": [
+        "2 outlet(s), 2 section(s)",
+        "policy",
+        "3h old"
+      ],
+      "newest": "2026-12-02T14:27:33+05:30",
+      "outlets": [
+        "ET",
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/india-government-bond-market-liquidity-rbi-rohit-jain-11796193169345.html",
+        "https://economictimes.indiatimes.com/markets/bonds/rbi-deputy-governor-calls-for-broader-bond-market-liquidity/articleshow/136366727.cms"
+      ],
+      "titles": [
+        "RBI's Jain calls for stronger repo, derivatives markets to improve bond liquidity",
+        "RBI Deputy Governor calls for broader bond market liquidity"
+      ],
+      "summary": "RBI deputy governor Rohit Jain said liquidity in India's government securities market remains concentrated in select maturities rather than extending across the yield curve."
+    },
+    {
+      "score": 17.3,
+      "headline": "MCX Gold rates crash from  ₹1.8 lakh in Jan to  ₹1.25 lakh/10 gms. Can it fall below  ₹1 lakh? What 50 yrs of history say?",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "policy",
+        "commodities & fx",
+        "big move",
+        "5h old"
+      ],
+      "newest": "2026-12-02T12:22:42+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/commodities/mcx-gold-rates-crash-from-1-8-lakh-in-jan-to-1-25-lakh-10-gms-can-it-fall-below-1-lakh-what-50-yrs-of-history-say-11796179908032.html"
+      ],
+      "titles": [
+        "MCX Gold rates crash from  ₹1.8 lakh in Jan to  ₹1.25 lakh/10 gms. Can it fall below  ₹1 lakh? What 50 yrs of history say?"
+      ],
+      "summary": "MCX gold has fallen nearly 31% from its January 2026 record, prompting concerns it could slip below ₹1 lakh per 10 grams. Analysts say that scenario is possible but not the immediate base case, citing global gold prices, the US dollar, Treasury yields, Fed policy and the rupee as key drivers."
+    },
+    {
+      "score": 16.7,
       "headline": "Why are Sensex, Nifty 50 falling today? 3 key triggers behind D-Street sell-off |Titan, TCS among top laggards",
       "why": [
         "1 outlet(s), 1 section(s)",
         "policy",
         "commodities & fx",
         "calendar today",
-        "2h old"
+        "7h old"
       ],
       "newest": "2026-12-02T09:57:52+05:30",
       "outlets": [
@@ -29,14 +99,78 @@
       "summary": "Indian benchmark indices opened lower on Wednesday as rising crude oil prices and US Treasury yields prompted profit-booking ahead of the RBI’s policy decision. The Nifty 50 fell 0.36% and the Sensex dropped 0.48% by 9:15 am, with losses spanning banking, IT, financial services and consumer stocks."
     },
     {
-      "score": 17.3,
+      "score": 16.3,
+      "headline": "Pernod Ricard sues India over Scotch shipments and bank guarantees despite India-UK trade deal: Here's why",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "policy",
+        "geopolitics",
+        "1h old"
+      ],
+      "newest": "2026-12-02T16:38:35+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/companies/news/pernod-ricard-sues-india-over-scotch-shipments-and-bank-guarantees-despite-india-uk-trade-deal-heres-why-11796206569320.html"
+      ],
+      "titles": [
+        "Pernod Ricard sues India over Scotch shipments and bank guarantees despite India-UK trade deal: Here's why"
+      ],
+      "summary": "Pernod Ricard has moved the Allahabad High Court against India's hefty bank guarantee demands for releasing bulk Scotch shipments, calling the conditions arbitrary and burdensome. The dispute centres on India's refusal to extend India-UK trade pact tariff cuts to bulk Scotch imports."
+    },
+    {
+      "score": 16.3,
+      "headline": "Rupee hits near two-week low on index rebalancing outflows, oil firms return",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "policy",
+        "commodities & fx",
+        "1h old"
+      ],
+      "newest": "2026-12-02T16:19:35+05:30",
+      "outlets": [
+        "ET"
+      ],
+      "links": [
+        "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-hits-near-two-week-low-on-index-rebalancing-outflows-oil-firms-return/articleshow/136370559.cms"
+      ],
+      "titles": [
+        "Rupee hits near two-week low on index rebalancing outflows, oil firms return"
+      ],
+      "summary": "The Indian rupee experienced a decline against the dollar due to heightened demand for foreign currency. Following a recent directive from the RBI, state-run oil refiners have returned to the FX market. Additionally, the strength of the dollar and increasing US Treasury yields placed further pressur"
+    },
+    {
+      "score": 15.9,
+      "headline": "Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food",
+      "why": [
+        "2 outlet(s), 2 section(s)",
+        "1h old"
+      ],
+      "newest": "2026-12-02T16:46:21+05:30",
+      "outlets": [
+        "ET",
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/companies/people/warren-buffett-dies-at-96-how-the-billionaire-became-oracle-of-omaha-he-shunned-luxuries-loved-fast-food-11796185068162.html",
+        "https://economictimes.indiatimes.com/markets/stocks/news/9-stocks-that-turned-legendary-investor-and-oracle-of-omaha-warren-buffett-into-a-billionaire/slideshow/136372209.cms"
+      ],
+      "titles": [
+        "Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food",
+        "9 stocks that turned legendary investor and ‘Oracle of Omaha’ Warren Buffett into a billionaire"
+      ],
+      "summary": "Over seven decades, Warren Buffett earned the nickname “Oracle of Omaha” for his ability to identify undervalued companies and generate extraordinary long-term returns."
+    },
+    {
+      "score": 15.9,
       "headline": "Nasdaq Listing: Can Zip unlock value through US business demerger?",
       "why": [
         "1 outlet(s), 1 section(s)",
         "global cues",
         "ipo",
         "calendar today",
-        "1h old"
+        "6h old"
       ],
       "newest": "2026-12-02T10:59:04+05:30",
       "outlets": [
@@ -51,34 +185,34 @@
       "summary": "Australian BNPL firm Zip plans to separate its US and Australian businesses, with the US unit pursuing a Nasdaq listing. The proposed demerger aims to unlock shareholder value, enable independent growth strategies and attract investors. Zip shares rallied following the announcement as the company re"
     },
     {
-      "score": 16.5,
-      "headline": "RBI MPC begins repo rate review as growth, inflation test policy stance",
+      "score": 14.3,
+      "headline": "Raymond vs PTC Industries: Both aerospace stocks show resilience against market crash; which defence stock to buy?",
       "why": [
         "1 outlet(s), 1 section(s)",
-        "policy",
-        "deals & corporate",
-        "0h old"
+        "results",
+        "big move",
+        "1h old"
       ],
-      "newest": "2026-12-02T11:31:46+05:30",
+      "newest": "2026-12-02T16:28:31+05:30",
       "outlets": [
-        "ET"
+        "Mint"
       ],
       "links": [
-        "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms"
+        "https://www.livemint.com/market/stock-market-news/raymond-vs-ptc-industries-both-aerospace-stocks-show-resilience-against-market-crash-which-defence-stock-to-buy-11796206354351.html"
       ],
       "titles": [
-        "RBI MPC begins repo rate review as growth, inflation test policy stance"
+        "Raymond vs PTC Industries: Both aerospace stocks show resilience against market crash; which defence stock to buy?"
       ],
-      "summary": "The Reserve Bank of India's (RBI) Monetary Policy Committee has begun its three day policy review this week, which has economists split over the anticipated repo rate increase, amid strong economic growth and rising inflation. Markets have shown tense anticipation over the committee's policy stateme"
+      "summary": "PTC Industries offers deeper upstream specialization in aerospace superalloys and titanium with higher trailing profitability, while Raymond offers higher top-line revenue, say experts"
     },
     {
-      "score": 15.2,
+      "score": 13.7,
       "headline": "Marvell stock falls after earnings: 6 key things investors need to know",
       "why": [
         "1 outlet(s), 1 section(s)",
         "results",
         "deals & corporate",
-        "1h old"
+        "7h old"
       ],
       "newest": "2026-12-02T10:15:01+05:30",
       "outlets": [
@@ -93,13 +227,54 @@
       "summary": "Marvell Technology shares fell nearly 4% in extended trading despite reporting record third-quarter fiscal 2027 revenue growth of 52%. Strong data centre demand, declining gross margins, the proposed $115-billion Lumentum acquisition and fourth-quarter guidance are among six key developments investo"
     },
     {
-      "score": 14.4,
+      "score": 13.6,
+      "headline": "Black Box shares: AI stock rallies 70% in 2026; what's driving the surge | Target, other key levels you may like to know",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "results",
+        "big move",
+        "4h old"
+      ],
+      "newest": "2026-12-02T13:44:07+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/market/stock-market-news/black-box-shares-ai-stock-rallies-70-in-2026-whats-driving-the-surge-target-other-key-levels-you-may-like-to-know-11796196968767.html"
+      ],
+      "titles": [
+        "Black Box shares: AI stock rallies 70% in 2026; what's driving the surge | Target, other key levels you may like to know"
+      ],
+      "summary": "Black Box shares rose nearly 5% in early trade on Wednesday before turning lower, with ₹950– ₹970 identified as a key resistance zone. The company reported strong Q2 FY27 growth, an 88% rise in its order backlog and a $131 million hyperscaler contract, while analysts await a decisive breakout."
+    },
+    {
+      "score": 13.1,
+      "headline": "Mint Explainer | RBI’s dilemma: 25-bps or 50-bps rate hike?",
+      "why": [
+        "1 outlet(s), 1 section(s)",
+        "policy",
+        "2h old"
+      ],
+      "newest": "2026-12-02T15:35:18+05:30",
+      "outlets": [
+        "Mint"
+      ],
+      "links": [
+        "https://www.livemint.com/economy/rbi-mpc-repo-rate-hike-interest-rate-hike-inflation-india-gdp-growth-11796196893134.html"
+      ],
+      "titles": [
+        "Mint Explainer | RBI’s dilemma: 25-bps or 50-bps rate hike?"
+      ],
+      "summary": "India’s economy has surprised on the upside, while inflation remains above the RBI’s comfort zone. That combination could prompt the Monetary Policy Committee to deliver a larger rate hike. The question is whether it would be 25 bps or 50 bps"
+    },
+    {
+      "score": 13.0,
       "headline": "This multibagger small-cap stock rallies 12% today on heavy volumes; soars over 300% in 5 years. Do you own?",
       "why": [
         "1 outlet(s), 1 section(s)",
         "results",
         "calendar today",
-        "0h old"
+        "6h old"
       ],
       "newest": "2026-12-02T11:20:42+05:30",
       "outlets": [
@@ -114,392 +289,48 @@
       "summary": "Techno Electric shares surged as much as 12.3% on heavy trading, with more than 62 lakh shares changing hands. Investor interest followed a 52% rise in quarterly net profit, a 31% increase in revenue and an order book of about ₹1.01 lakh crore."
     },
     {
-      "score": 13.1,
-      "headline": "India bonds fall as Treasury selloff adds to caution before RBI decision",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "policy",
-        "2h old"
-      ],
-      "newest": "2026-12-02T10:04:34+05:30",
-      "outlets": [
-        "ET"
-      ],
-      "links": [
-        "https://economictimes.indiatimes.com/markets/bonds/india-bonds-fall-as-treasury-selloff-adds-to-caution-before-rbi-decision/articleshow/136358616.cms"
-      ],
-      "titles": [
-        "India bonds fall as Treasury selloff adds to caution before RBI decision"
-      ],
-      "summary": "Indian government bonds experienced a decline in early trading, reflecting a similar selloff in US Treasuries. This selloff has raised investor caution ahead of the upcoming Reserve Bank of India's policy decision. Analysts are increasingly suggesting a larger-than-usual interest rate hike in respon"
-    },
-    {
-      "score": 13.0,
-      "headline": "APL Apollo share price jumps 5%, Tata Steel down 1% as deal revised: Should you buy the stocks to buy after the U-turn?",
+      "score": 12.6,
+      "headline": "Tata Steel shares: Jefferies, CLSA, Nuvama, Morgan Stanley see up to 50% rise; should you buy after new APL Apollo offer",
       "why": [
         "1 outlet(s), 1 section(s)",
         "stocks to watch",
         "deals & corporate",
         "-should you buy",
-        "2h old"
+        "4h old"
       ],
-      "newest": "2026-12-02T09:46:45+05:30",
+      "newest": "2026-12-02T13:43:18+05:30",
       "outlets": [
         "Mint"
       ],
       "links": [
+        "https://www.livemint.com/market/stock-market-news/tata-steel-shares-jefferies-clsa-nuvama-morgan-stanley-see-up-to-50-rise-should-you-buy-after-new-apl-apollo-offer-11796197110248.html",
         "https://www.livemint.com/market/stock-market-news/apl-apollo-share-price-jumps-5-tata-steel-down-1-as-deal-revised-should-you-buy-the-stocks-to-buy-after-the-uturn-11796184348367.html"
       ],
       "titles": [
+        "Tata Steel shares: Jefferies, CLSA, Nuvama, Morgan Stanley see up to 50% rise; should you buy after new APL Apollo offer",
         "APL Apollo share price jumps 5%, Tata Steel down 1% as deal revised: Should you buy the stocks to buy after the U-turn?"
       ],
-      "summary": "Tata Steel has scrapped its proposed ₹28,000-crore acquisition of APL Apollo’s downstream businesses and reduced its planned promoter stake purchase, easing concerns about debt, dilution and returns. It will continue its strategic investment and open offer.&nbsp;"
+      "summary": "Tata Steel-APL Apollo deal: Under the new terms, Tata Steel will first conduct the open offer at ₹2,301.40 a share, and only thereafter it may acquire a further 6.57% from the promoter at ₹2,100 a share"
     },
     {
-      "score": 12.2,
-      "headline": "Bloom Energy, Space X, Elon Musk link! Multibagger MTAR Technologies share price up 33% in 5 days - Why? | Buy or Avoid?",
+      "score": 12.5,
+      "headline": "Stocks to buy: Jio, Infosys, NTPC - 3 technical picks by Ventura for up to 21% gains | Check targets, stop loss",
       "why": [
         "1 outlet(s), 1 section(s)",
-        "results",
-        "1h old"
+        "stocks to watch",
+        "4h old"
       ],
-      "newest": "2026-12-02T10:29:35+05:30",
+      "newest": "2026-12-02T13:30:12+05:30",
       "outlets": [
         "Mint"
       ],
       "links": [
-        "https://www.livemint.com/market/stock-market-news/bloom-energy-space-x-elon-musk-link-multibagger-mtar-technologies-share-price-up-33-in-5-days-why-buy-or-avoid-11796185900322.html"
+        "https://www.livemint.com/market/stock-market-news/stocks-to-buy-jio-infosys-ntpc-3-technical-picks-by-ventura-for-up-to-21-gains-check-targets-stop-loss-11796197367233.html"
       ],
       "titles": [
-        "Bloom Energy, Space X, Elon Musk link! Multibagger MTAR Technologies share price up 33% in 5 days - Why? | Buy or Avoid?"
+        "Stocks to buy: Jio, Infosys, NTPC - 3 technical picks by Ventura for up to 21% gains | Check targets, stop loss"
       ],
-      "summary": "MTAR Technologies shares rose 33% in five sessions amid reports that SpaceX plans to use Bloom Energy fuel cells at a proposed Texas data centre. MTAR supplies components to Bloom, which accounts for 55–65% of its revenue.&nbsp;"
-    },
-    {
-      "score": 12.1,
-      "headline": "HAL, SAIL among 10 PSU stocks that saw biggest rise in govt holding in Q2. How many do you own?",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "results",
-        "2h old"
-      ],
-      "newest": "2026-12-02T09:54:28+05:30",
-      "outlets": [
-        "ET"
-      ],
-      "links": [
-        "https://economictimes.indiatimes.com/markets/stocks/news/hal-sail-among-10-psu-stocks-that-saw-biggest-rise-in-govt-holding-in-q2-how-many-do-you-own/slideshow/136358570.cms"
-      ],
-      "titles": [
-        "HAL, SAIL among 10 PSU stocks that saw biggest rise in govt holding in Q2. How many do you own?"
-      ],
-      "summary": "The Government of India's (GOI) share of the total value of companies listed on the NSE declined to 8.39% as of September 30, 2026, from 8.88% as of June 30, 2026."
-    },
-    {
-      "score": 11.3,
-      "headline": "Two top execs leave Vedanta’s US company CopperTech after IPO delay",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "ipo",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:59:51+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/news/vedanta-coppertech-leadership-exits-after-delayed-us-ipo-11796147373279.html"
-      ],
-      "titles": [
-        "Two top execs leave Vedanta’s US company CopperTech after IPO delay"
-      ],
-      "summary": "CopperTech Metals has lost its CEO and the head of its key Zambian asset in quick succession, months after postponing its $429 million US IPO. The company has yet to name their successors."
-    },
-    {
-      "score": 11.0,
-      "headline": "Monomark Engineering IPO opens for subscription. Should you apply or skip?",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "ipo",
-        "2h old"
-      ],
-      "newest": "2026-12-02T09:43:36+05:30",
-      "outlets": [
-        "ET"
-      ],
-      "links": [
-        "https://economictimes.indiatimes.com/markets/ipos/fpos/monomark-engineering-ipo-opens-today-check-the-price-band-and-other-key-details-should-you-subscribe/articleshow/136358004.cms"
-      ],
-      "titles": [
-        "Monomark Engineering IPO opens for subscription. Should you apply or skip?"
-      ],
-      "summary": "The much-anticipated IPO of Monomark Engineering is now open for public subscription until December 4. With a share price band set at Rs 60 to Rs 65, the company intends to utilize Rs 120 crore of the funds raised for working capital needs. The expected date for share allotment is December 7, leadin"
-    },
-    {
-      "score": 9.4,
-      "headline": "CVC, Temasek circle Cronus Pharma in $200-250 mn deal",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "0h old"
-      ],
-      "newest": "2026-12-02T11:25:23+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/news/cronus-pharma-stake-sale-temasek-cvc-capital-11796179827577.html"
-      ],
-      "titles": [
-        "CVC, Temasek circle Cronus Pharma in $200-250 mn deal"
-      ],
-      "summary": "A successful deal would allow the Cronus Pharma promoter to partially monetize their stake while raising capital to fund the company’s growth plans."
-    },
-    {
-      "score": 9.4,
-      "headline": "Canadian fried chicken chain Mary Brown’s plans fundraise to fuel India expansion",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "0h old"
-      ],
-      "newest": "2026-12-02T11:18:51+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/news/canadian-fried-chicken-chain-mary-browns-plans-fundraise-india-expansion-11796184275085.html"
-      ],
-      "titles": [
-        "Canadian fried chicken chain Mary Brown’s plans fundraise to fuel India expansion"
-      ],
-      "summary": "The Canadian fried-chicken chain’s India master franchise owner has invested ₹20 crore so far and is seeking debt and equity as it targets 30 outlets next year in a market where larger rivals are using value offers to drive traffic."
-    },
-    {
-      "score": 9.3,
-      "headline": "Warren Buffett's final letter to shareholders: 'Decide what you would like your obituary to say'",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:51:17+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/people/warren-buffetts-final-letter-to-shareholders-decide-what-you-would-like-your-obituary-to-say-11796187475643.html"
-      ],
-      "titles": [
-        "Warren Buffett's final letter to shareholders: 'Decide what you would like your obituary to say'"
-      ],
-      "summary": "Millions of investors around the world followed his annual letters and his advice on patient, long-term investing. For more than six decades, Buffett used his annual letters to Berkshire Hathaway shareholders to explain how he invested, evaluated businesses, and learnt from his mistakes."
-    },
-    {
-      "score": 9.3,
-      "headline": "CBDT mandates five-year residency disclosure for non-residents seeking tax exemption",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:44:15+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/economy/non-residents-india-income-tax-exemption-new-cbdt-rules-form-173b-11796177618885.html"
-      ],
-      "titles": [
-        "CBDT mandates five-year residency disclosure for non-residents seeking tax exemption"
-      ],
-      "summary": "The tax exemption is for income arising outside India and is available to individuals who have provided services in the country under schemes notified by the central government."
-    },
-    {
-      "score": 9.3,
-      "headline": "Mint Explainer | Can incentives reduce India's equipment import bill?",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:52:33+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/industry/can-incentives-reduce-india-equipment-import-bill-mint-explainer-11796178391202.html"
-      ],
-      "titles": [
-        "Mint Explainer | Can incentives reduce India's equipment import bill?"
-      ],
-      "summary": "The construction equipment sector is being driven by record government infrastructure spending, rising road construction activity and a growing export market. The ₹11,000-crore scheme aims to reduce dependence on imported machinery while boosting local manufacturing of critical equipment."
-    },
-    {
-      "score": 9.3,
-      "headline": "‘Get the right heroes and copy them’: Check Warren Buffett’s final Thanksgiving message as he decided to ‘go quiet’",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:58:09+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/news/us-news/get-the-right-heroes-and-copy-them-check-warren-buffett-s-final-thanksgiving-message-as-he-decided-to-go-quiet-11796188949133.html"
-      ],
-      "titles": [
-        "‘Get the right heroes and copy them’: Check Warren Buffett’s final Thanksgiving message as he decided to ‘go quiet’"
-      ],
-      "summary": "In his final Thanksgiving letter as Berkshire Hathaway CEO, Warren Buffett urged shareholders to stay calm through market declines.&nbsp;"
-    },
-    {
-      "score": 9.3,
-      "headline": "PM Modi hails passage of women's reservation bills in Lok Sabha, calls it victory for 'Matrishakti'",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:39:22+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/news/india/pm-modi-hails-passage-of-womens-reservation-bills-in-lok-sabha-calls-it-victory-for-matrishakti-11796187830205.html"
-      ],
-      "titles": [
-        "PM Modi hails passage of women's reservation bills in Lok Sabha, calls it victory for 'Matrishakti'"
-      ],
-      "summary": "Prime Minister Narendra Modi welcomed the passage of three women's reservation bills in the Lok Sabha, calling it a victory for women's dignity, rights and aspirations and a reflection of India's reverence for Matrishakti."
-    },
-    {
-      "score": 9.3,
-      "headline": "Even as trading and markets moved faster, Warren Buffett made patience profitable and cool",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:38:35+05:30",
-      "outlets": [
-        "ET"
-      ],
-      "links": [
-        "https://economictimes.indiatimes.com/markets/us-stocks/news/even-as-trading-and-markets-moved-faster-warren-buffett-made-patience-profitable-and-cool/articleshow/136359698.cms"
-      ],
-      "titles": [
-        "Even as trading and markets moved faster, Warren Buffett made patience profitable and cool"
-      ],
-      "summary": "Warren Buffett, the chairman and CEO of Berkshire Hathaway, died at the age of 96. His approach to investing emphasized buying good companies at low prices and holding them. Buffett’s annual shareholder meetings drew large crowds who learned from his experiences and insights. He built a reputation f"
-    },
-    {
-      "score": 9.2,
-      "headline": "Warren Buffett-Charlie Munger partnership: How a dinner brought two visionaries of Berkshire Hathaway close",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:33:27+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/news/warren-buffett-charlie-munger-partnership-how-a-dinner-brought-two-visionaries-of-berkshire-hathaway-close-11796186682149.html"
-      ],
-      "titles": [
-        "Warren Buffett-Charlie Munger partnership: How a dinner brought two visionaries of Berkshire Hathaway close"
-      ],
-      "summary": "Warren Buffett often credited longtime friend and business partner Charlie Munger for shaping Berkshire Hathaway's success and influencing his investment philosophy. Their six-decade-long partnership was built on trust, mutual respect and a shared approach to business."
-    },
-    {
-      "score": 9.2,
-      "headline": "Samara Capital and Norwest invest  ₹650 crore in DP Chocolates Group for majority stake",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:26:20+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/samara-capital-norwest-acquire-majority-stake-dp-chocolates-11796179579757.html"
-      ],
-      "titles": [
-        "Samara Capital and Norwest invest  ₹650 crore in DP Chocolates Group for majority stake"
-      ],
-      "summary": "The investors have acquired a majority stake in the chocolate maker, while founder Durga Prasad will retain a significant holding and remain involved in the business."
-    },
-    {
-      "score": 9.1,
-      "headline": "Warren Buffett dies: Top 5 rules that ace investor used to apply before adding a stock in his portfolio",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "2h old"
-      ],
-      "newest": "2026-12-02T10:07:04+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/market/stock-market-news/warren-buffett-dies-top-5-rules-that-ace-investor-used-to-check-before-adding-a-stock-in-his-portfolio-11796181605922.html"
-      ],
-      "titles": [
-        "Warren Buffett dies: Top 5 rules that ace investor used to apply before adding a stock in his portfolio"
-      ],
-      "summary": "Warren Buffett top 5 investing lessons: One of the most important investing lessons that Oracle of Omaha followed through his life while investing in stocks was not mixing price and value of a share"
-    },
-    {
-      "score": 9.1,
-      "headline": "Axis Bank needs to outshine rivals to meet its high goals",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "2h old"
-      ],
-      "newest": "2026-12-02T09:51:16+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/market/mark-to-market/axis-bank-medium-term-growth-targets-roe-nim-loan-growth-11796180504004.html"
-      ],
-      "titles": [
-        "Axis Bank needs to outshine rivals to meet its high goals"
-      ],
-      "summary": "Axis Bank is targeting a 16-18% return on equity, but higher margins, faster deposit growth and resilient asset quality will be key to move ahead of peers."
-    },
-    {
-      "score": 9.1,
-      "headline": "Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "1h old"
-      ],
-      "newest": "2026-12-02T10:08:19+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/companies/people/warren-buffett-dies-at-96-how-the-billionaire-became-oracle-of-omaha-he-shunned-luxuries-loved-fast-food-11796185068162.html"
-      ],
-      "titles": [
-        "Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food"
-      ],
-      "summary": "Over seven decades, Warren Buffett earned the nickname “Oracle of Omaha” for his ability to identify undervalued companies and generate extraordinary long-term returns."
-    },
-    {
-      "score": 9.0,
-      "headline": "Warren Buffett used to shoplift before amassing $144 billion: 5 things you didn’t know about the billionaire investor",
-      "why": [
-        "1 outlet(s), 1 section(s)",
-        "2h old"
-      ],
-      "newest": "2026-12-02T09:47:59+05:30",
-      "outlets": [
-        "Mint"
-      ],
-      "links": [
-        "https://www.livemint.com/news/us-news/warren-buffett-used-to-shoplift-before-amassing-144-billion-5-things-you-didn-t-know-about-the-billionaire-investor-11796184558933.html"
-      ],
-      "titles": [
-        "Warren Buffett used to shoplift before amassing $144 billion: 5 things you didn’t know about the billionaire investor"
-      ],
-      "summary": "Warren Buffett, who died at 96, built Berkshire Hathaway into a business empire and pledged to give away 99% of his wealth.&nbsp;"
+      "summary": "Despite a broad market sell-off, Ventura Securities recommends buying Jio Platforms, Infosys and NTPC on bullish technical signals. Its price targets are ₹1,500, ₹1,460 and ₹405, respectively, with stop losses set at ₹1,360, ₹1,044 and ₹300."
     }
   ]
 }

@@ -1,103 +1,67 @@
-# Post-market candidates · 2026-12-02 (gathered 11:38 IST, news since Wed 02 Dec 09:15)
-573 items read, 27 fresh, 27 stories. Feed errors: 0.
+# Post-market candidates · 2026-12-02 (gathered 17:18 IST, news since Wed 02 Dec 09:15)
+573 items read, 106 fresh, 101 stories. Feed errors: 0.
 
-1. **Why are Sensex, Nifty 50 falling today? 3 key triggers behind D-Street sell-off |Titan, TCS among top laggards** — score 18.1 (1 outlet(s), 1 section(s), policy, commodities & fx, calendar today, 2h old)
+1. **Rising inflation tests RBI MPC ahead of December policy** — score 23.7 (2 outlet(s), 2 section(s), policy, deals & corporate, calendar today, 5h old)
+   outlets: ET, Mint
+   - https://www.livemint.com/economy/india-inflation-rbi-mpc-rate-hike-food-fuel-prices-11796187139360.html
+   - https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms
+
+2. **RBI's Jain calls for stronger repo, derivatives markets to improve bond liquidity** — score 19.3 (2 outlet(s), 2 section(s), policy, 3h old)
+   outlets: ET, Mint
+   - https://www.livemint.com/market/india-government-bond-market-liquidity-rbi-rohit-jain-11796193169345.html
+   - https://economictimes.indiatimes.com/markets/bonds/rbi-deputy-governor-calls-for-broader-bond-market-liquidity/articleshow/136366727.cms
+
+3. **MCX Gold rates crash from  ₹1.8 lakh in Jan to  ₹1.25 lakh/10 gms. Can it fall below  ₹1 lakh? What 50 yrs of history say?** — score 17.3 (1 outlet(s), 1 section(s), policy, commodities & fx, big move, 5h old)
+   outlets: Mint
+   - https://www.livemint.com/market/commodities/mcx-gold-rates-crash-from-1-8-lakh-in-jan-to-1-25-lakh-10-gms-can-it-fall-below-1-lakh-what-50-yrs-of-history-say-11796179908032.html
+
+4. **Why are Sensex, Nifty 50 falling today? 3 key triggers behind D-Street sell-off |Titan, TCS among top laggards** — score 16.7 (1 outlet(s), 1 section(s), policy, commodities & fx, calendar today, 7h old)
    outlets: Mint
    - https://www.livemint.com/market/stock-market-news/why-are-sensex-nifty-50-falling-today-3-key-triggers-behind-d-street-sell-off-titan-tcs-among-top-laggards-11796184512740.html
 
-2. **Nasdaq Listing: Can Zip unlock value through US business demerger?** — score 17.3 (1 outlet(s), 1 section(s), global cues, ipo, calendar today, 1h old)
+5. **Pernod Ricard sues India over Scotch shipments and bank guarantees despite India-UK trade deal: Here's why** — score 16.3 (1 outlet(s), 1 section(s), policy, geopolitics, 1h old)
+   outlets: Mint
+   - https://www.livemint.com/companies/news/pernod-ricard-sues-india-over-scotch-shipments-and-bank-guarantees-despite-india-uk-trade-deal-heres-why-11796206569320.html
+
+6. **Rupee hits near two-week low on index rebalancing outflows, oil firms return** — score 16.3 (1 outlet(s), 1 section(s), policy, commodities & fx, 1h old)
+   outlets: ET
+   - https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-hits-near-two-week-low-on-index-rebalancing-outflows-oil-firms-return/articleshow/136370559.cms
+
+7. **Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food** — score 15.9 (2 outlet(s), 2 section(s), 1h old)
+   outlets: ET, Mint
+   - https://www.livemint.com/companies/people/warren-buffett-dies-at-96-how-the-billionaire-became-oracle-of-omaha-he-shunned-luxuries-loved-fast-food-11796185068162.html
+   - https://economictimes.indiatimes.com/markets/stocks/news/9-stocks-that-turned-legendary-investor-and-oracle-of-omaha-warren-buffett-into-a-billionaire/slideshow/136372209.cms
+
+8. **Nasdaq Listing: Can Zip unlock value through US business demerger?** — score 15.9 (1 outlet(s), 1 section(s), global cues, ipo, calendar today, 6h old)
    outlets: ET
    - https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-listing-can-zip-unlock-value-through-us-business-demerger/slideshow/136360550.cms
 
-3. **RBI MPC begins repo rate review as growth, inflation test policy stance** — score 16.5 (1 outlet(s), 1 section(s), policy, deals & corporate, 0h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms
+9. **Raymond vs PTC Industries: Both aerospace stocks show resilience against market crash; which defence stock to buy?** — score 14.3 (1 outlet(s), 1 section(s), results, big move, 1h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/raymond-vs-ptc-industries-both-aerospace-stocks-show-resilience-against-market-crash-which-defence-stock-to-buy-11796206354351.html
 
-4. **Marvell stock falls after earnings: 6 key things investors need to know** — score 15.2 (1 outlet(s), 1 section(s), results, deals & corporate, 1h old)
+10. **Marvell stock falls after earnings: 6 key things investors need to know** — score 13.7 (1 outlet(s), 1 section(s), results, deals & corporate, 7h old)
    outlets: ET
    - https://economictimes.indiatimes.com/markets/us-stocks/news/marvell-stock-falls-after-earnings-6-key-things-investors-need-to-know/slideshow/136359339.cms
 
-5. **This multibagger small-cap stock rallies 12% today on heavy volumes; soars over 300% in 5 years. Do you own?** — score 14.4 (1 outlet(s), 1 section(s), results, calendar today, 0h old)
+11. **Black Box shares: AI stock rallies 70% in 2026; what's driving the surge | Target, other key levels you may like to know** — score 13.6 (1 outlet(s), 1 section(s), results, big move, 4h old)
+   outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/black-box-shares-ai-stock-rallies-70-in-2026-whats-driving-the-surge-target-other-key-levels-you-may-like-to-know-11796196968767.html
+
+12. **Mint Explainer | RBI’s dilemma: 25-bps or 50-bps rate hike?** — score 13.1 (1 outlet(s), 1 section(s), policy, 2h old)
+   outlets: Mint
+   - https://www.livemint.com/economy/rbi-mpc-repo-rate-hike-interest-rate-hike-inflation-india-gdp-growth-11796196893134.html
+
+13. **This multibagger small-cap stock rallies 12% today on heavy volumes; soars over 300% in 5 years. Do you own?** — score 13.0 (1 outlet(s), 1 section(s), results, calendar today, 6h old)
    outlets: Mint
    - https://www.livemint.com/market/stock-market-news/this-multibagger-small-cap-stock-rallies-12-today-on-heavy-volumes-soars-over-300-in-5-years-do-you-own-11796189869688.html
 
-6. **India bonds fall as Treasury selloff adds to caution before RBI decision** — score 13.1 (1 outlet(s), 1 section(s), policy, 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/bonds/india-bonds-fall-as-treasury-selloff-adds-to-caution-before-rbi-decision/articleshow/136358616.cms
-
-7. **APL Apollo share price jumps 5%, Tata Steel down 1% as deal revised: Should you buy the stocks to buy after the U-turn?** — score 13.0 (1 outlet(s), 1 section(s), stocks to watch, deals & corporate, -should you buy, 2h old)
+14. **Tata Steel shares: Jefferies, CLSA, Nuvama, Morgan Stanley see up to 50% rise; should you buy after new APL Apollo offer** — score 12.6 (1 outlet(s), 1 section(s), stocks to watch, deals & corporate, -should you buy, 4h old)
    outlets: Mint
+   - https://www.livemint.com/market/stock-market-news/tata-steel-shares-jefferies-clsa-nuvama-morgan-stanley-see-up-to-50-rise-should-you-buy-after-new-apl-apollo-offer-11796197110248.html
    - https://www.livemint.com/market/stock-market-news/apl-apollo-share-price-jumps-5-tata-steel-down-1-as-deal-revised-should-you-buy-the-stocks-to-buy-after-the-uturn-11796184348367.html
 
-8. **Bloom Energy, Space X, Elon Musk link! Multibagger MTAR Technologies share price up 33% in 5 days - Why? | Buy or Avoid?** — score 12.2 (1 outlet(s), 1 section(s), results, 1h old)
+15. **Stocks to buy: Jio, Infosys, NTPC - 3 technical picks by Ventura for up to 21% gains | Check targets, stop loss** — score 12.5 (1 outlet(s), 1 section(s), stocks to watch, 4h old)
    outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/bloom-energy-space-x-elon-musk-link-multibagger-mtar-technologies-share-price-up-33-in-5-days-why-buy-or-avoid-11796185900322.html
-
-9. **HAL, SAIL among 10 PSU stocks that saw biggest rise in govt holding in Q2. How many do you own?** — score 12.1 (1 outlet(s), 1 section(s), results, 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/stocks/news/hal-sail-among-10-psu-stocks-that-saw-biggest-rise-in-govt-holding-in-q2-how-many-do-you-own/slideshow/136358570.cms
-
-10. **Two top execs leave Vedanta’s US company CopperTech after IPO delay** — score 11.3 (1 outlet(s), 1 section(s), ipo, 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/vedanta-coppertech-leadership-exits-after-delayed-us-ipo-11796147373279.html
-
-11. **Monomark Engineering IPO opens for subscription. Should you apply or skip?** — score 11.0 (1 outlet(s), 1 section(s), ipo, 2h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/ipos/fpos/monomark-engineering-ipo-opens-today-check-the-price-band-and-other-key-details-should-you-subscribe/articleshow/136358004.cms
-
-12. **CVC, Temasek circle Cronus Pharma in $200-250 mn deal** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/cronus-pharma-stake-sale-temasek-cvc-capital-11796179827577.html
-
-13. **Canadian fried chicken chain Mary Brown’s plans fundraise to fuel India expansion** — score 9.4 (1 outlet(s), 1 section(s), 0h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/canadian-fried-chicken-chain-mary-browns-plans-fundraise-india-expansion-11796184275085.html
-
-14. **Warren Buffett's final letter to shareholders: 'Decide what you would like your obituary to say'** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/people/warren-buffetts-final-letter-to-shareholders-decide-what-you-would-like-your-obituary-to-say-11796187475643.html
-
-15. **CBDT mandates five-year residency disclosure for non-residents seeking tax exemption** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/economy/non-residents-india-income-tax-exemption-new-cbdt-rules-form-173b-11796177618885.html
-
-16. **Mint Explainer | Can incentives reduce India's equipment import bill?** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/industry/can-incentives-reduce-india-equipment-import-bill-mint-explainer-11796178391202.html
-
-17. **‘Get the right heroes and copy them’: Check Warren Buffett’s final Thanksgiving message as he decided to ‘go quiet’** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/us-news/get-the-right-heroes-and-copy-them-check-warren-buffett-s-final-thanksgiving-message-as-he-decided-to-go-quiet-11796188949133.html
-
-18. **PM Modi hails passage of women's reservation bills in Lok Sabha, calls it victory for 'Matrishakti'** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/news/india/pm-modi-hails-passage-of-womens-reservation-bills-in-lok-sabha-calls-it-victory-for-matrishakti-11796187830205.html
-
-19. **Even as trading and markets moved faster, Warren Buffett made patience profitable and cool** — score 9.3 (1 outlet(s), 1 section(s), 1h old)
-   outlets: ET
-   - https://economictimes.indiatimes.com/markets/us-stocks/news/even-as-trading-and-markets-moved-faster-warren-buffett-made-patience-profitable-and-cool/articleshow/136359698.cms
-
-20. **Warren Buffett-Charlie Munger partnership: How a dinner brought two visionaries of Berkshire Hathaway close** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/news/warren-buffett-charlie-munger-partnership-how-a-dinner-brought-two-visionaries-of-berkshire-hathaway-close-11796186682149.html
-
-21. **Samara Capital and Norwest invest  ₹650 crore in DP Chocolates Group for majority stake** — score 9.2 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/samara-capital-norwest-acquire-majority-stake-dp-chocolates-11796179579757.html
-
-22. **Warren Buffett dies: Top 5 rules that ace investor used to apply before adding a stock in his portfolio** — score 9.1 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/stock-market-news/warren-buffett-dies-top-5-rules-that-ace-investor-used-to-check-before-adding-a-stock-in-his-portfolio-11796181605922.html
-
-23. **Axis Bank needs to outshine rivals to meet its high goals** — score 9.1 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/market/mark-to-market/axis-bank-medium-term-growth-targets-roe-nim-loan-growth-11796180504004.html
-
-24. **Warren Buffett dies at 96: How the billionaire became ‘Oracle of Omaha’ — He shunned  luxuries, loved fast food** — score 9.1 (1 outlet(s), 1 section(s), 1h old)
-   outlets: Mint
-   - https://www.livemint.com/companies/people/warren-buffett-dies-at-96-how-the-billionaire-became-oracle-of-omaha-he-shunned-luxuries-loved-fast-food-11796185068162.html
-
-25. **Warren Buffett used to shoplift before amassing $144 billion: 5 things you didn’t know about the billionaire investor** — score 9.0 (1 outlet(s), 1 section(s), 2h old)
-   outlets: Mint
-   - https://www.livemint.com/news/us-news/warren-buffett-used-to-shoplift-before-amassing-144-billion-5-things-you-didn-t-know-about-the-billionaire-investor-11796184558933.html
+   - https://www.livemint.com/market/stock-market-news/stocks-to-buy-jio-infosys-ntpc-3-technical-picks-by-ventura-for-up-to-21-gains-check-targets-stop-loss-11796197367233.html
 
