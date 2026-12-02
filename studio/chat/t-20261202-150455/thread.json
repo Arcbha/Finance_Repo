@@ -1,0 +1,35 @@
+{
+  "id": "t-20261202-150455",
+  "updated": "2026-12-02T15:15:25+05:30",
+  "messages": [
+    {
+      "id": "m-20261202-151306-2c8",
+      "thread": "t-20261202-150455",
+      "text": "On the latest post of RBI, Choose the studio pick its perfect. However wherever you are choosing house images, dont just put the same room photo with different angles, add some more to it maybe other room design maybe a house, in the same art/visual style. You can begin rendering.",
+      "images": [],
+      "mode": "auto",
+      "added": "2026-12-02T09:43:06.010Z",
+      "status": "done",
+      "by": "rm-inbox",
+      "started": "2026-12-02T15:14:55+05:30",
+      "attempts": 1,
+      "finished": "2026-12-02T15:15:25+05:30",
+      "account": "B",
+      "why": "",
+      "tier": "fast",
+      "model": "claude-sonnet-5-5",
+      "model_word": "Sonnet",
+      "routed": "fast",
+      "route_why": "an everyday request",
+      "escalated": [],
+      "actions": [
+        {
+          "kind": "revise",
+          "slug": "midday-2026-12-02",
+          "file": "studio/schedule/build/build-20261202-151521-midday-2026-12-02.json"
+        }
+      ],
+      "reply": "I've queued the studio's pick, option a, for the RBI post (\"Friday's RBI call: 25 or 50, who pays?\", midday-2026-12-02). Rendering starts on GitHub when the build-now request is pushed to main. It will then finish the cover as video and build the remaining slides in that look.\n\nI also passed on your house-image note. Wherever house images appear, the post should use other room designs and a whole house in the same 3D art style, not one room from different angles. It will show in Studio, and the live bar shows it building."
+    }
+  ]
+}
