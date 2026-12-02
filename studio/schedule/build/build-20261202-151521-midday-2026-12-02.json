@@ -3,13 +3,13 @@
   "kind": "revise",
   "note": "Cover option a (the studio's pick, the editor chose it: 'its perfect'). Begin rendering. Editor's extra direction: wherever house images are chosen (cover, slides 2-3, later slides), do NOT reuse the same room photo from different angles; add variety — other room designs, and a whole house/exterior — all in the same 3D art/visual style as the editor's room art (keep mode, one series).",
   "added": "2026-12-02T15:15:21+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "chat",
   "started": "2026-12-02T20:03:39+05:30",
   "attempts": 3,
   "account": "B",
-  "retry_at": "2026-12-02T19:09:19+05:30",
-  "finished": "2026-12-02T18:09:28+05:30",
+  "retry_at": "2026-12-02T21:15:18+05:30",
+  "finished": "2026-12-02T20:15:25+05:30",
   "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
@@ -22,7 +22,7 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 0.1
       },
       "B": {
         "session_pct": 0.0,
@@ -30,11 +30,12 @@
         "minutes": 0.0
       }
     },
-    "minutes": 0.0,
+    "minutes": 0.1,
     "failovers": 1,
-    "finished": "2026-12-02T12:39:23+00:00",
+    "finished": "2026-12-02T14:45:20+00:00",
     "kind": "revise",
     "total_pct": 87.0,
-    "runs": 8
-  }
+    "runs": 12
+  },
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 21:15 IST."
 }
