@@ -5,11 +5,11 @@
   "item": "2026-12-02-midday",
   "prefer": "B",
   "added": "2026-12-02T12:33:29+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "scheduler",
   "kicked_at": "2026-12-02T12:53:21+05:30",
-  "started": "2026-12-02T19:36:36+05:30",
-  "attempts": 3,
+  "started": "2026-12-03T04:54:30+05:30",
+  "attempts": 4,
   "account": "B",
   "retry_at": "2026-12-02T20:44:20+05:30",
   "finished": "2026-12-02T19:44:29+05:30",
@@ -39,6 +39,5 @@
     "kind": "midday",
     "total_pct": 87.0,
     "runs": 9
-  },
-  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 20:44 IST."
+  }
 }
