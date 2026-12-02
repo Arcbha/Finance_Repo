@@ -32,14 +32,18 @@
   {
    "stage": "unblocked",
    "at": "2026-12-02T09:27:45Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-02T09:27:55Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options-ab",
- "next": "poster.py concepts, carousel --options, block for editor pick",
- "updated": "2026-12-02T09:27:45Z",
+ "stage": "cover-finish",
+ "next": "finish cover a from concepts/a.html, slides 2-3, then slides 4-8",
+ "updated": "2026-12-02T09:27:55Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
