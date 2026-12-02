@@ -14,16 +14,20 @@
   {
    "stage": "colour",
    "at": "2026-12-02T07:40:49Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-02T08:04:22Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "colorist choose, pop-wit, poster-artist cover options",
- "updated": "2026-12-02T07:40:49Z",
+ "stage": "options-ab",
+ "next": "poster.py concepts, carousel --options, block for editor pick",
+ "updated": "2026-12-02T08:04:22Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
+ "agent": "poster-artist",
  "progress": ""
 }

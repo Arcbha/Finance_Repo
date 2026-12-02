@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* concept b slide 2 (lock-in): the same room, closer, bleeding off the corner; the one number. Colours: color.json (colorist, option b). Type: Unbounded (headline + every figure with the rupee sign) + Satoshi (body). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#DDF1FF}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(170deg,#DDF1FF 0%,#DDF1FF 45%,#C4E4F8 100%)}
+.grain{position:absolute;inset:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity:.55}
+.t{position:absolute}
+.u{font-family:'Unbounded',Arial,sans-serif}
+.k{font:700 34px/1.2 'Satoshi',Arial,sans-serif;color:#10263A;left:72px;white-space:nowrap}
+.h{font:700 74px/1.06 'Unbounded',Arial,sans-serif;color:#10263A;left:72px;letter-spacing:-.01em}
+.b{font:600 40px/1.22 'Satoshi',Arial,sans-serif;color:#10263A}
+.b .u{font-weight:600;font-size:.86em}
+.tag{font:700 28px/1.2 'Satoshi',Arial,sans-serif}
+img.room{position:absolute;display:block;filter:drop-shadow(0 34px 30px rgba(16,38,58,0.18))}
+</style></head>
+<body><div class="stage">
+  <img class="room" src="../assets/room-cut-b.png" style="left:470px;top:742px;width:900px" alt="">
+  <div class="t k" style="top:140px;color:#46647C">Say your home loan is <span class="u" style="font-size:30px">₹50 lakh</span>, 20 years, at 8%</div>
+  <div class="t h" style="top:206px;width:940px">The second 25 bps costs</div>
+  <div class="t u" id="hero" style="left:62px;top:372px;font-weight:800;font-size:250px;line-height:1;color:#B8470A;white-space:nowrap;letter-spacing:-.03em" data-t="figure" data-hero data-cite="own EMI maths: ₹50 lakh, 240 months; 8.25% ₹42,603 vs 8.50% ₹43,391 (notes.md); cross-check any bank EMI calculator">₹788</div>
+  <div class="t h" style="top:640px;font-size:60px">more a month.</div>
+  <div class="t b" style="left:72px;top:820px;width:430px" data-t="copy" data-cite="own EMI maths (notes.md)">Now: <span class="u">₹41,822</span> a month.<br><br>+25 bps: <span class="u">₹42,603</span>, up <span class="u">₹781</span>.<br><br>+50 bps: <span class="u" style="color:#B8470A">₹43,391</span>, up <span class="u" style="color:#B8470A">₹1,569</span>.</div>
+  <img class="grain" src="../assets/grain.png" alt="">
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.addEventListener('load', r, { once: true }))));
+  PK.fitWidth('#hero', 700);
+};
+</script>
+</body></html>

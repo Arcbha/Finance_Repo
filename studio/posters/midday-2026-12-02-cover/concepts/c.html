@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* concept c (wild): the RBI's own tower (real photo, Commons, upscaled x4) printed as a two-ink risograph on deposit-slip paper;
+   the berry ink has climbed its facade to the 50 bps floor — the building is the rate gauge. Pixels only (recipes/make_tower.py).
+   Colours: color.json (colorist). Type: Unbounded + Satoshi. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#FFF4BE}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FFF4BE}
+.t{position:absolute}
+.u{font-family:'Unbounded',Arial,sans-serif}
+.lab{font:700 30px/1 'Unbounded',Arial,sans-serif;white-space:nowrap;padding:10px 14px;background:#FFFBE6}
+</style></head>
+<body><div class="stage">
+  <img id="art" src="../assets/tower-riso.png" style="position:absolute;left:0;top:0;width:1080px;height:1350px" alt="" data-hero>
+  <div class="t" style="left:72px;top:128px;font:700 34px/1.2 'Satoshi',Arial,sans-serif;color:#2A1030;white-space:nowrap" data-t="headline">Friday's RBI call:</div>
+  <div class="t u" id="l1" style="left:66px;top:178px;font-weight:800;font-size:170px;line-height:1;color:#2A1030;white-space:nowrap;letter-spacing:-.02em" data-t="headline">25 or 50,</div>
+  <div class="t u" id="l2" style="left:66px;top:356px;font-weight:800;font-size:150px;line-height:1;color:#2A1030;white-space:nowrap;letter-spacing:-.02em" data-t="headline">who <span style="color:#C8156A">pays?</span></div>
+  <div class="t" style="left:286px;top:744px;width:420px;border-top:4px solid #C8156A"></div>
+  <div class="t lab" style="left:716px;top:722px;color:#C8156A" data-t="object">50 bps</div>
+  <div class="t" style="left:286px;top:957px;width:420px;border-top:4px dashed #2A1030"></div>
+  <div class="t lab" style="left:716px;top:935px;color:#2A1030" data-t="object">25 bps</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.addEventListener('load', r, { once: true }))));
+  PK.fitWidth('#l1', 940); PK.fitWidth('#l2', 940);
+};
+</script>
+</body></html>
