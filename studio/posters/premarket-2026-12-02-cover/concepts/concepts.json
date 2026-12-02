@@ -1,0 +1,57 @@
+{
+ "about": "three cover options (COVER-PLAYBOOK §11, editor 2026-12-01): same art · new palette · wild — the editor chooses in RM Inbox → Studio → Cover options",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "html": "a.html",
+   "title": "Same art — the engraved tortoise and its trophy",
+   "idea": "the editor's engraving of a tortoise holding a trophy, its own pixels upscaled x4 and inked violet + indigo on fog paper; the trophy is engraved PATIENCE · W. BUFFETT 1930–2026 and the tortoise looks up at the claim: the patient investor's prize stays, the Nifty loses its patience",
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "src": "studio/posters/premarket-2026-12-02-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/premarket-2026-12-02-cover/concepts/a-2.jpg",
+    "studio/posters/premarket-2026-12-02-cover/concepts/a-3.jpg"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "new-palette",
+   "palette": "b",
+   "html": "b.html",
+   "title": "Same art, new palette — citrine on indigo",
+   "idea": "option a's engraving and composition re-inked from the same pixels in the colorist's second palette: a citrine engraving on indigo, pale type, citrine tension line; slides 2–3 are a's pages in the same palette",
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "src": "studio/posters/premarket-2026-12-02-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/premarket-2026-12-02-cover/concepts/b-2.jpg",
+    "studio/posters/premarket-2026-12-02-cover/concepts/b-3.jpg"
+   ]
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "html": "c.html",
+   "title": "Wild — Buffett on the market's LED wall",
+   "idea": "a real 2015 photograph of Warren Buffett turned into a trading-floor LED wall (one lit dot per cell, numpy pass), violet to pale; the claim in stadium-board condensed caps; slide 2 is the wall close on his glasses over the figures, slide 3 brings him back smiling (a 2010 photograph) beside Wall Street's day",
+   "beats": "leaves the engraving entirely: the investor who never watched the screens appears on one, built from its own dots, on the morning the screens turn jumpy",
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "src": "studio/posters/premarket-2026-12-02-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/premarket-2026-12-02-cover/concepts/c-2.jpg",
+    "studio/posters/premarket-2026-12-02-cover/concepts/c-3.jpg"
+   ]
+  }
+ ],
+ "chosen": "a",
+ "why": "studio's pick on editor art (COVER-PLAYBOOK §11; the last pick was a): the tortoise and its trophy say 'patience' in one glance and carry Buffett's name; waiting for the editor's choice"
+}

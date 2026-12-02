@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<style>
+/* option a · slide 3 (signature-follow, coverEcho): the cover's engraved tortoise again, its own pixels printed in negative on
+   indigo, turned and cut close — looking up at Wall Street's numbers. Subtle follow footer in the slide's accent, no arrow.
+   Colours: color.json slide 3. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--ground)}
+:root{--ground:#1B1840;--ink:#F1EFFA;--accent:#A99BFF}
+.s{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;width:1080px;height:1350px}
+.cut{position:absolute;left:380px;top:600px;width:700px;height:750px;overflow:hidden;transform:scaleX(-1)}
+.cut img{position:absolute;left:-860px;top:-10px;width:1730px}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:400px;background:linear-gradient(180deg,rgba(27,24,64,0),rgba(27,24,64,.9) 45%,#1B1840)}
+.t{position:absolute}
+.k{left:72px;top:150px;font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:var(--accent);white-space:nowrap}
+.h{left:72px;top:198px;width:880px;font:400 86px/1 'Instrument Serif',Georgia,serif;color:var(--ink)}
+.fig{font:400 96px/1 'Instrument Serif',Georgia,serif;color:var(--ink);white-space:nowrap;left:72px}
+.lab{font:600 30px/1.22 'Satoshi',Arial,sans-serif;color:var(--ink);opacity:.86;left:74px;width:360px}
+.note{left:72px;top:1034px;width:600px;font:600 30px/1.25 'Satoshi',Arial,sans-serif;color:var(--ink)}
+.foot{left:72px;top:1182px;font:700 28px/1.2 'Satoshi',Arial,sans-serif;color:var(--accent);white-space:nowrap}
+</style></head>
+<body><section class="s">
+  <img class="bg" src="../assets/ground-indigo.png" alt="">
+  <div class="cut"><img src="../assets/tort-neg.png" alt=""></div>
+  <div class="scrim"></div>
+  <div class="t k" data-t="copy">Wall Street, Tuesday</div>
+  <div class="t h" data-t="headline">Wall Street rose on the day Buffett died.</div>
+  <div class="t fig" style="top:426px" data-t="figure" data-cite="S&P 500 +0.8% to 7,404.20 on 1 Dec 2026: Mint; Yahoo ^GSPC">+0.8%</div>
+  <div class="t lab" style="top:530px" data-t="copy">S&amp;P 500, to 7,404.20. Its first three-day winning run since late October.</div>
+  <div class="t fig" style="top:710px" data-t="figure" data-cite="Nasdaq +1.3% to 24,800.05 on 1 Dec 2026: Mint; Yahoo ^IXIC">+1.3%</div>
+  <div class="t lab" style="top:814px" data-t="copy">Nasdaq, to 24,800.05.</div>
+  <div class="t note" data-t="copy">His remaining Berkshire Hathaway shares go to charity, through his three children.</div>
+  <div class="t foot" data-t="copy">Follow The Rupee Magazine for the slow read on fast mornings.</div>
+</section></body></html>

@@ -1,0 +1,118 @@
+{
+ "texts": [
+  {
+   "role": "object",
+   "text": "PATIENCE",
+   "px": 34,
+   "l": 38,
+   "r": 306,
+   "t": 814,
+   "b": 874,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "object",
+   "text": "W. BUFFETT 1930–2026",
+   "px": 21,
+   "l": 68,
+   "r": 276,
+   "t": 894,
+   "b": 964.5,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "2 December · Open",
+   "px": 30,
+   "l": 72,
+   "r": 404.203125,
+   "t": 126,
+   "b": 156,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Satoshi"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Buffett dies at 96.",
+   "px": 104,
+   "l": 70,
+   "r": 702,
+   "t": 178,
+   "b": 282,
+   "cite": "Buffett died 1 Dec 2026 aged 96: Mint + ET (Berkshire Hathaway confirmed)",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Instrument Serif"
+   ],
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "The Nifty loses its patience.",
+   "px": 150,
+   "l": 68,
+   "r": 795.5,
+   "t": 280,
+   "b": 550,
+   "cite": "",
+   "bleed": false,
+   "hero": true,
+   "sub": false,
+   "fams": [
+    "Instrument Serif"
+   ],
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "ground-fog.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "tort-a.png",
+   "nat": [
+    2768,
+    2880
+   ],
+   "shown": [
+    960,
+    999
+   ],
+   "up": 0.69,
+   "ok": false
+  }
+ ]
+}

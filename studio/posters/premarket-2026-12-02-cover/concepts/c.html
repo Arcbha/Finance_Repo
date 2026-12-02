@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option c · wild: a real photograph of Warren Buffett (Commons, 2015) as the market's own LED wall — one lit dot per cell,
+   brightness = the photo (numpy pass, recipes/prep.py; no drawing). The investor who ignored the screens, shown on one.
+   Colours: color.json (colorist). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#1B1840}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.wall{position:absolute;left:0;top:170px;width:1080px;height:1350px;transform-origin:50% 40%;will-change:transform}
+.veil{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(180deg,rgba(27,24,64,0) 0%,rgba(27,24,64,.86) 44%,#1B1840 100%)}
+.veil2{position:absolute;left:0;top:0;width:620px;height:220px;background:linear-gradient(90deg,rgba(27,24,64,.8),rgba(27,24,64,0))}
+.date{position:absolute;left:72px;top:126px;font:700 30px/1 'Satoshi',Arial,sans-serif;letter-spacing:.02em;color:#A99BFF;white-space:nowrap}
+.date b{display:inline-block;width:34px;height:4px;background:#A99BFF;vertical-align:middle;margin-right:14px;position:relative;top:-3px}
+.k1{position:absolute;left:72px;top:872px;font:700 92px/1 'Big Shoulders Display',Arial,sans-serif;color:#F1EFFA;text-transform:uppercase;white-space:nowrap;letter-spacing:.01em}
+.k2{position:absolute;left:70px;top:970px;font:800 150px/.86 'Big Shoulders Display',Arial,sans-serif;color:#F1EFFA;text-transform:uppercase;white-space:nowrap}
+.k2 em{font-style:normal;color:#A99BFF}
+</style></head>
+<body><div class="stage">
+  <img class="wall" id="wall" data-lowres-ok src="../assets/led-cover.png" alt="">
+  <div class="veil"></div>
+  <div class="date" data-t="copy"><b></b>2 December · Open</div>
+  <div class="k1" data-t="headline" data-cite="Buffett died 1 Dec 2026 aged 96: Mint + ET (Berkshire Hathaway confirmed)">Buffett dies at 96.</div>
+  <div class="k2" data-t="headline" data-hero>The Nifty loses<br><em>its patience.</em></div>
+</div>
+<script>
+// loop (after the pick): the LED wall pans down the face and back
+const wall = document.getElementById('wall');
+const ease = x => x * x * (3 - 2 * x);
+window.coverLoop = async t => {
+  const e = ease(Math.sin(Math.PI * t) ** 2);
+  wall.style.transform = `translateY(${(60 * e).toFixed(1)}px) scale(${(1 + 0.18 * e).toFixed(4)})`;
+};
+window.posterReady = async () => { await new Promise(r => wall.complete ? r() : wall.addEventListener('load', r, { once: true })); window.coverLoop(0); };
+</script>
+</body></html>

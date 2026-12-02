@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+/* option a · same art (reimagine, COVER-PLAYBOOK §7g, E-086): the editor's engraved tortoise with its trophy — its own pixels,
+   upscaled x4, inked in color.json violet + indigo on fog paper. Our words in a banknote serif; the trophy carries engraved labels.
+   Colours: color.json (colorist). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E7E5F1}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden}
+.ground{position:absolute;inset:0;width:1080px;height:1350px}
+.rig{position:absolute;left:-24px;top:576px;width:960px;height:1000px;transform-origin:30% 60%;will-change:transform}
+.art{position:absolute;left:0;top:0;width:960px}
+.date{position:absolute;left:72px;top:126px;font:700 30px/1 'Satoshi',Arial,sans-serif;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
+.date b{display:inline-block;width:34px;height:4px;background:var(--accent);vertical-align:middle;margin-right:14px;position:relative;top:-3px}
+.k1{position:absolute;left:70px;top:178px;font:400 104px/1 'Instrument Serif',Georgia,serif;color:var(--ink);white-space:nowrap}
+.k2{position:absolute;left:68px;top:280px;font:400 150px/.9 'Instrument Serif',Georgia,serif;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.k2 i{font-style:italic;color:var(--accent)}
+.cup{position:absolute;font:700 34px/1 'Satoshi',Arial,sans-serif;letter-spacing:.22em;color:var(--ink);white-space:nowrap;text-align:center;background:var(--plate);border:2px solid var(--ink);border-radius:6px;padding:12px 0 10px;box-shadow:0 0 0 5px var(--plate)}
+:root{--ink:#1A1638;--accent:#5B3DF5;--plate:#F4F3FA}
+</style></head>
+<body><div class="stage">
+  <img class="ground" src="assets/ground-fog.png" alt="">
+  <div class="rig" id="rig"><img class="art" id="art" src="assets/tort-a.png" alt="">
+  <div class="cup" data-t="object" style="left:62px;top:238px;width:268px">PATIENCE</div>
+  <div class="cup" data-t="object" style="left:92px;top:318px;width:208px;font-size:21px;letter-spacing:.14em;line-height:1.25;padding:8px 0 6px">W. BUFFETT<br>1930–2026</div>
+  </div>
+  <div class="date" data-t="copy"><b></b>2 December · Open</div>
+  <div class="k1" data-t="headline" data-cite="Buffett died 1 Dec 2026 aged 96: Mint + ET (Berkshire Hathaway confirmed)">Buffett dies at 96.</div>
+  <div class="k2" data-t="headline" data-hero>The Nifty loses<br><i>its patience.</i></div>
+</div>
+<script>
+// the cover loop (shot only after the pick): the camera travels from the headline down the engraving to the trophy and back
+const art = document.getElementById('art'), rig = document.getElementById('rig');
+const ease = x => x * x * (3 - 2 * x);
+window.coverLoop = async t => {
+  const e = ease(Math.sin(Math.PI * t) ** 2);
+  rig.style.transform = `translate(${(150 * e).toFixed(1)}px, ${(-90 * e).toFixed(1)}px) scale(${(1 + 0.22 * e).toFixed(4)})`;
+};
+window.posterReady = async () => { await new Promise(r => art.complete ? r() : art.addEventListener('load', r, { once: true })); window.coverLoop(0); };
+</script>
+</body></html>

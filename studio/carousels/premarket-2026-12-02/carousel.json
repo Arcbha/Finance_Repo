@@ -1,0 +1,99 @@
+{
+ "story": "premarket-2026-12-02",
+ "title": "Buffett dies at 96. The Nifty loses its patience.",
+ "facts": "studio/carousels/premarket-2026-12-02/notes.md (every on-screen figure cites its row; US closes confirmed on Yahoo, 2 Dec)",
+ "structure": {"HOOK": 1, "LOCK-IN": 2, "BODY 1": 3, "REHOOK 1": 4, "BODY 2": 5, "BODY 3": 6, "CLOSING": 7, "CTA": 8},
+ "fonts": {"head": "Instrument Serif", "body": "Satoshi"},
+ "supersample": 2,
+ "status": "cover options — waiting for the pick (COVER-PLAYBOOK §11); slides 4–8 are planned in option a's look and are built after the pick",
+ "slides": [
+  {
+   "type": "cover", "poster": "premarket-2026-12-02-cover", "look": "engraved-tortoise-holds-patience-trophy",
+   "slot": "signature", "component": "HOOK", "layout": "corner-stack", "medium": "editor-art", "motif": "figure",
+   "source": "editor-art: bookmark 20261128-191440-shots-30 (engraved tortoise with a trophy), upscaled x4 and re-inked; trophy plates set in type",
+   "kicker": "2 December · Open", "title": "Buffett dies at 96. The Nifty loses its patience.", "sub": "",
+   "cite": "notes.md row 1 (Buffett died 1 Dec aged 96: Mint + ET); row 3 (Nifty -0.98%: Mint; Yahoo ^NSEI)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-2.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#E7E5F1", "accent": "#5B3DF5"}, "look": "engraved-trophy-carries-record-inflow",
+   "slot": "data", "component": "LOCK-IN", "layout": "split-vertical", "medium": "editor-art", "motif": "object",
+   "source": "editor-art: the cover engraving's trophy, cut close, with the record month on an engraved plate",
+   "art": "the cover's engraved trophy (the tortoise's hand on its handle) fills the right half; its plate reads $16bn+, foreign money into Indian shares in November, a record",
+   "artFact": "FPI equity inflow >$16bn in November, a monthly record",
+   "chromeInk": "dark",
+   "copy": ["The set-up, before the open", "Money poured in. Then Friday's rate call.", "25,893", "Nifty 50 at Tuesday's close, down 0.98%.", "₹92.50", "for one US dollar. November was the rupee's best month in 8 years.", "7.9%", "India's economy grew this fast, July–September.", "$16bn+", "Foreign money into Indian shares in November · a record"],
+   "cite": "notes.md rows 3 (Nifty 25,893.25, -0.98%: Mint; Yahoo ^NSEI), 7 (rupee 92.50: Mint + ET), 9 (best month in 8 years: Mint + ET), 12 (GDP 7.9%: ET + Mint), 13 (FPI >$16bn record: ET + ET/Reuters $16.5bn)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-3.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#1B1840", "accent": "#A99BFF"}, "look": "engraved-tortoise-turned-looks-up-at-wall-street",
+   "slot": "signature-follow", "component": "BODY 1", "layout": "stack-top-left", "medium": "editor-art", "motif": "figure",
+   "source": "editor-art: the cover engraving's tortoise, printed in negative on indigo, mirrored and cut close",
+   "art": "the cover's tortoise again in a new pose: head and shoulders, turned, looking up at Wall Street's numbers, lavender engraving on indigo",
+   "artFact": "Wall Street rose on the day Buffett died",
+   "coverEcho": "the cover's engraved tortoise, turned and cut close, looking up at the US figures",
+   "textOn": "scrim", "follow": "own", "chromeInk": "light",
+   "followCarrier": "a quiet lavender tag line at the foot, tag size", "followStyle": "lavender-tag-under-scrim",
+   "followLine": "Follow The Rupee Magazine for the slow read on fast mornings.",
+   "copy": ["Wall Street, Tuesday", "Wall Street rose on the day Buffett died.", "+0.8%", "S&P 500, to 7,404.20. Its first three-day winning run since late October.", "+1.3%", "Nasdaq, to 24,800.05.", "His remaining Berkshire Hathaway shares go to charity, through his three children.", "Follow The Rupee Magazine for the slow read on fast mornings."],
+   "cite": "notes.md rows 6 (US close: Mint outlook; Yahoo ^GSPC 7,404.20, ^IXIC 24,800.05 on 1 Dec, fetched 2 Dec), 1 (charity plan via 3 children: Mint + ET)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-4.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#DAD7EA", "accent": "#5B3DF5"}, "look": "quarter-or-half-numerals-filled-with-engraving",
+   "slot": "proof", "component": "REHOOK 1", "layout": "numeral-bleed", "medium": "engraving", "motif": "numeral",
+   "source": "data: the poll's two outcomes as giant numerals filled with the cover engraving's hatching",
+   "art": "two giant numerals, 0.25 and 0.50, bleeding off the frame, each filled with the engraving's line hatching (the trophy's own pixels), the 0.25 darker for 'most economists'",
+   "artFact": "most economists in a Reuters poll expect a 0.25-point hike on Friday; SBI, Deutsche Bank, JPMorgan, State Street and Nomura see 0.50",
+   "chromeInk": "dark",
+   "copy": ["India, Friday 4 December", "The RBI decides on Friday.", "0.25", "0.50", "Most economists in a Reuters poll expect a 0.25-point rise in the repo rate.", "SBI, Deutsche Bank, JPMorgan, State Street and Nomura see 0.50.", "Repo rate: what the RBI charges banks to borrow."],
+   "cite": "notes.md row 10 (RBI Friday 4 Dec; Reuters poll mostly 25bp; SBI, Deutsche, JPM, State Street, Nomura 50bp: ET bonds + Mint outlook)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-5.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#262253", "accent": "#3DDBAA"}, "look": "archive-tanker-engraving-under-dollar-order", "wild": true,
+   "slot": "wild", "component": "BODY 2", "layout": "full-bleed-caption", "medium": "archive", "motif": "vehicle",
+   "source": "archive: a 19th-century engraving of an oil tanker or barrels (Library of Congress / Art Institute of Chicago), re-inked jade on indigo to sit in the cover engraving's series",
+   "art": "a full-bleed archive engraving of an oil tanker, re-inked in jade line on indigo, with one caption plate: half the dollars bought in the market",
+   "artFact": "the RBI asked state oil firms to source half their dollars from the market or banks",
+   "chromeInk": "light",
+   "copy": ["Oil and the rupee", "The RBI told state oil firms to buy half their dollars in the market.", "₹92.50", "More buyers of dollars means more pressure on the rupee.", "Indian Oil Corporation, Bharat Petroleum and Hindustan Petroleum buy the most."],
+   "cite": "notes.md rows 8 (RBI oil-PSU dollar order: Mint + ET), 7 (rupee 92.50: Mint + ET); the three oil firms named per desk change 3 (moves to be added from NSE + Yahoo at build)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-6.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#E7E5F1", "accent": "#0F9D78"}, "look": "engraved-ledger-cards-stocks-in-focus",
+   "slot": "explainer", "component": "BODY 3", "layout": "cards-grid", "medium": "document", "motif": "table",
+   "source": "document: three typeset ledger cards with the engraving's hatching as their border texture",
+   "art": "three ledger cards, each a company and one plain sentence, their borders cut from the engraving's hatching",
+   "artFact": "Tata Steel scrapped its sale to APL Apollo; Lenskart's block deal is reported",
+   "chromeInk": "dark",
+   "copy": ["Stocks in focus", "Three names for the open.", "Tata Steel", "Scrapped its deal to sell its tubes and colour-coated business to APL Apollo Tubes. APL Apollo has fallen 25% since 22 November.", "Lenskart Solutions", "A SoftBank affiliate may sell about 1.5% in a block deal, a TV channel reported. The stock closed at ₹728.50, down 5.65%.", "Nvidia", "Rose 4% in New York after a report on its chief's testimony to lawmakers."],
+   "cite": "notes.md rows 14 (Tata Steel/APL Apollo: company announcement, Mint ×2), 15 (Lenskart reported, CNBC-TV18 via Mint; close ₹728.50 -5.65% to confirm on NSE), 16 (Nvidia +4%: Mint; second source at build or drop)"
+  },
+  {
+   "type": "clip", "src": "studio/carousels/premarket-2026-12-02/build/slide-7.png", "frame": 0, "y": 0.5,
+   "palette": {"ground": "#1B1840", "accent": "#A99BFF"}, "look": "small-engraved-tortoise-walks-the-week-rail",
+   "slot": "explainer", "component": "CLOSING", "layout": "timeline-rail", "medium": "engraving", "motif": "timeline",
+   "source": "editor-art: the engraving's small second tortoise, re-inked lavender, walking a rail from today's open to Friday",
+   "art": "the engraving's small tortoise (its second, simpler version) at the start of a long rail; Wednesday's open and Friday's RBI decision on the rail",
+   "artFact": "the week runs from a lower open to Friday's RBI decision",
+   "chromeInk": "light",
+   "copy": ["What to watch", "The week, slowly.", "Wednesday, 9:15", "The open. GIFT Nifty pointed lower at 06:32.", "Friday, 4 December", "The RBI's rate decision.", "Friday's RBI decision, not the open, sets the week."],
+   "cite": "notes.md rows 4 (GIFT Nifty discount at 06:32 IST: Mint, labelled), 10 (RBI Friday 4 Dec: ET + Mint); stake/last line"
+  },
+  {
+   "type": "end", "look": "engraved-plate-follow-on-violet",
+   "slot": "follow", "component": "CTA", "layout": "statement", "medium": "engraving", "motif": "type",
+   "source": "follow:own", "follow": "own",
+   "art": "a lone engraved trophy plate cut from the cover's engraving, pale on violet, carrying the follow line",
+   "line": "Patient money reads the week, not the open.",
+   "cta": "Follow The Rupee Magazine for Friday's rate call, read slowly.",
+   "clip": {"src": "studio/carousels/premarket-2026-12-02/build/slide-8.png", "frame": 0, "y": 0.5},
+   "palette": {"ground": "#5B3DF5", "accent": "#F1EFFA"}, "chromeInk": "light",
+   "copy": ["Patient money reads the week, not the open.", "Follow The Rupee Magazine for Friday's rate call, read slowly."]
+  }
+ ],
+ "caption": "Warren Buffett died at 96 on Tuesday. Berkshire Hathaway confirmed it; his remaining Berkshire shares go to charity through his three children.\n\nThe same morning the Nifty is set to open lower, after a 0.98% fall to 25,893 on Tuesday. The rupee closed at 92.50 per dollar. Foreign funds put a record of over $16 billion into Indian shares in November, and India grew 7.9% in July–September.\n\nOn Wall Street the S&P 500 rose 0.8% to 7,404.20 and the Nasdaq 1.3%. Friday brings the RBI's rate decision: most economists in a Reuters poll expect a 0.25-point hike, some 0.50.\n\nCover artwork inspired by the editor's bookmark. Follow The Rupee Magazine. Not investment advice."
+}
