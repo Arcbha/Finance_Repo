@@ -60,11 +60,18 @@
     "ground": "#E3EFE6",
     "accent": "#C62F25"
    },
-   "cite": "notes.md F1, F2"
+   "cite": "notes.md F1, F2",
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#0A2540",
+    "brand": "#0A2540",
+    "swipe": "#F2F8F3"
+   },
+   "swipe": false
   },
   {
    "type": "clip",
-   "src": "studio/carousels/midday-2026-12-02-2/build/slide-2.jpg",
+   "src": "studio/posters/midday-2026-12-02-2-s2/poster.jpg",
    "frame": 0,
    "y": 0.5,
    "slot": "data",
@@ -86,24 +93,22 @@
    "artFact": "$1,000 at end-1964 → about $55 million (Berkshire Hathaway, 19.9 % a year) vs about $392,000 (S&P 500 with dividends, 10.4 % a year) by 2024, about 140 times apart",
    "chartArea": 0.56,
    "labels": [
+    "$1,000 put in at the end of 1964",
     "$55 million",
     "$392,000",
     "Per-share market value, 1964–2024"
    ],
    "copy": [
-    "$1,000 put in at the end of 1964",
-    "Sixty years later, it was two very different sums.",
-    "$55 million",
-    "With Buffett, in Berkshire Hathaway shares: 19.9% a year.",
+    "Berkshire Hathaway's share price grew 19.9% per year.",
     "About 140 times more than the market gave.",
-    "$392,000",
-    "S&P 500, dividends in: 10.4% a year."
+    "The S&P 500 grew 10.4% per year, dividends in."
    ],
-   "cite": "notes.md F1 (Berkshire 2024 letter + Yahoo Finance/Statista), F2 (Berkshire 2024 letter + CNBC)"
+   "cite": "notes.md F1 (Berkshire 2024 letter + Yahoo Finance/Statista), F2 (Berkshire 2024 letter + CNBC)",
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
-   "src": "studio/carousels/midday-2026-12-02-2/build/slide-3.jpg",
+   "src": "studio/posters/midday-2026-12-02-2-s3/poster.jpg",
    "frame": 0,
    "y": 0.5,
    "slot": "signature-follow",
@@ -141,7 +146,10 @@
     "He died on 1 December, aged 96.",
     "Follow The Rupee Magazine for the long game, in plain words."
    ],
-   "cite": "notes.md F4 (Entrepreneur + Fortune), F6 (Fortune + NPR), F17 (Mint + ET)"
+   "cite": "notes.md F4 (Entrepreneur + Fortune), F6 (Fortune + NPR), F17 (Mint + ET)",
+   "labels": [
+    "Who he was"
+   ]
   },
   {
    "type": "clip",
@@ -151,7 +159,7 @@
    "kind": "quote",
    "look": "letter-line-in-the-paint",
    "layout": "statement",
-   "medium": "document",
+   "medium": "editor-art",
    "motif": "document",
    "palette": {
     "ground": "#E3EFE6",
@@ -170,9 +178,13 @@
    "y": 0.5,
    "copy": [
     "His rule for picking a business.",
-    "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+    "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price."
+   ],
+   "labels": [
+    "Quote 1 of 2 · 1989",
     "Warren Buffett, letter to Berkshire Hathaway shareholders, 1989"
-   ]
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -203,9 +215,11 @@
    "y": 0.5,
    "copy": [
     "He beat the market in only 40 of 60 years.",
-    "You only find out who is swimming naked when the tide goes out.",
-    "Warren Buffett, 2001 letter",
-    "The $55 million came from a few huge years, and from not losing money in the bad ones."
+    "…you only find out who is swimming naked when the tide goes out."
+   ],
+   "labels": [
+    "The record was not smooth",
+    "Years Berkshire Hathaway beat the S&P 500, 1965–2024: 40 lit, 20 bare"
    ]
   },
   {
@@ -216,7 +230,7 @@
    "kind": "chart",
    "look": "trillion-climb",
    "layout": "timeline-rail",
-   "medium": "chart",
+   "medium": "editor-art",
    "motif": "line-chart",
    "palette": {
     "ground": "#E3EFE6",
@@ -235,12 +249,18 @@
    "to": 6,
    "y": 0.5,
    "copy": [
-    "$1,000 put in at the end of 1964",
     "Same $1,000, two very different roads.",
+    "On 28 August 2024 the whole company passed $1 trillion in market value, the first US company outside tech to do it."
+   ],
+   "labels": [
+    "$1,000 put in at the end of 1964",
     "$55 million",
     "$392,000",
-    "On 28 August 2024 the whole company passed $1 trillion in market value, the first US company outside tech to do it."
-   ]
+    "Berkshire Hathaway",
+    "S&P 500, dividends in",
+    "Smooth path at each yearly rate, 1964–2024"
+   ],
+   "chromeInk": "dark"
   },
   {
    "type": "clip",
@@ -257,10 +277,10 @@
     "accent": "#4CC3E0"
    },
    "source": "quote: Buffett, New York Times op-ed, Oct 2008; Berkshire Hathaway filings",
-   "heading": "What to take from him.",
+   "heading": "Be fearful when others are greedy, and be greedy only when others are fearful.",
    "quote": "Be fearful when others are greedy, and be greedy only when others are fearful.",
    "quoteBy": "Warren Buffett, New York Times, October 2008",
-   "body": "His successor Greg Abel now sits on about $369 billion in cash and Treasury bills. Buffett's own advice to most savers: a low-cost index fund. In India, that means a Nifty 50 or Sensex index fund. Not a buy or sell call.",
+   "body": "Berkshire Hathaway held $369 billion in cash by end-2025. Buffett told most savers: buy a low-cost index fund; in India, a Nifty 50 one.",
    "art": "the quote set large over the cover's paint torn in two halves (fear | greed)",
    "artFact": "Berkshire Hathaway held about $369 bn in cash and Treasury bills at end-2025; Buffett's 1996 letter recommends low-fee index funds",
    "cite": "notes.md F13 (Fortune + Quote Investigator), F10 (Fortune + Motley Fool), F16 (Yahoo Finance + 1996 letter), F11",
@@ -268,10 +288,12 @@
    "frame": 0,
    "y": 0.5,
    "copy": [
-    "What to take from him.",
     "Be fearful when others are greedy, and be greedy only when others are fearful.",
-    "Warren Buffett, New York Times, October 2008",
-    "Greg Abel now runs about $369 billion in cash and Treasury bills. His own advice for most savers: a low-cost index fund."
+    "Berkshire Hathaway held $369 billion in cash by end-2025. Buffett told most savers: buy a low-cost index fund; in India, a Nifty 50 one."
+   ],
+   "labels": [
+    "What to take from him",
+    "Not a buy or sell call."
    ]
   },
   {
@@ -294,7 +316,14 @@
    "copy": [
     "Sixty years of Buffett, in eight slides.",
     "Follow The Rupee Magazine for more money lessons that took decades to earn."
-   ]
+   ],
+   "clip": {
+    "src": "studio/carousels/midday-2026-12-02-2/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   },
+   "art": "the cover's paint burst as a low mound at the foot of an ink-teal page",
+   "artFact": ""
   }
  ]
 }

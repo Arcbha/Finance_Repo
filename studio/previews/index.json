@@ -366,27 +366,54 @@
    "kind": "carousel",
    "title": "Warren Buffett quietly turned $1,000 into $55 million.",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-2-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-02-2-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02-2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/01.png"
     },
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-2-cover/concepts/a-2.jpg",
-     "full": "studio/posters/midday-2026-12-02-2-cover/concepts/a-2.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02-2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/02.png"
     },
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-2-cover/concepts/a-3.jpg",
-     "full": "studio/posters/midday-2026-12-02-2-cover/concepts/a-3.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02-2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/05.png"
+    },
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/06.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-02-2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/06.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/08.png"
     }
    ],
-   "caption": "Everything to know about Warren Buffett (1930–2026), in eight slides. $1,000 put in with him at the end of 1964 became about $55 million by 2024; the same $1,000 in the S&P 500 became about $392,000. He ran Berkshire Hathaway for 61 years, handed it to Greg Abel, and beat the market in only 40 of those 60 years. Not investment advice. Photos: Wikimedia Commons.",
-   "rendered": "2026-12-02T07:15:32Z",
+   "caption": "Everything to know about Warren Buffett (1930–2026), in eight slides. $1,000 put in with him at the end of 1964 became about $55 million by 2024; the same $1,000 in the S&P 500 became about $392,000. He ran Berkshire Hathaway for 61 years, handed it to Greg Abel, and beat the market in only 40 of those 60 years. Not investment advice. Photos: Wikimedia Commons.\nPhoto: Warren Buffett at the 2015 SelectUSA Investment Summit — Wikimedia Commons (upload.wikimedia.org/wikipedia/commons/a/af/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg)\nBackground art: the editor's bookmark 20261128-191440-shots-35, upscaled x4 and re-composed",
+   "rendered": "2026-12-02T07:26:34Z",
    "created": "2026-12-02T06:44:41Z",
+   "postDate": "2026-12-02",
    "coverOptions": {
     "poster": "midday-2026-12-02-2-cover",
     "chosen": "a",
@@ -431,23 +458,6 @@
      }
     ]
    }
-  },
-  {
-   "slug": "midday-2026-12-02-2-cover",
-   "kind": "poster",
-   "title": "Warren Buffett quietly turned $1,000 into $55 million.",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/midday-2026-12-02-2-cover.jpg",
-     "full": "studio/posters/midday-2026-12-02-2-cover/poster.jpg"
-    }
-   ],
-   "caption": "",
-   "rendered": "2026-12-02T07:15:02Z",
-   "created": "2026-12-02"
   },
   {
    "slug": "premarket-2026-12-02",

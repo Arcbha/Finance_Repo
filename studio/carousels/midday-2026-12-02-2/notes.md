@@ -50,3 +50,23 @@ Editor wants "important quotes as still slides" and "infographics as video": 4 a
 - Cover claim: "Warren Buffett quietly turned $1,000 into $55 million." (F2; 'quietly' = tension; tag "Berkshire Hathaway, by 2024").
 - F17 added from the pre-market post's two-source table so slide 3 can say he died; tone respectful, no market link.
 - Spacer: no spacer agent in this headless run; gaps follow the house scale (kicker 150 → heading 194/196, labels ≥ 24 px apart); `engine/spacing.py` runs on the built slides after the pick.
+
+## Structure
+HOOK: Warren Buffett quietly turned $1,000 into $55 million.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): $1,000 put in at the end of 1964 became about $55 million; the same $1,000 in the S&P 500 about $392,000. (slide 2)
+BODY 1 — insight: He ran Berkshire Hathaway for 61 years, handed it to Greg Abel on 1 January 2026, and died on 1 December 2026 aged 96. (slide 3, follow slide)
+REHOOK 1: So how did he choose what to buy?
+BODY 2 — insight: His rule for picking a business, from the 1989 letter: a wonderful company at a fair price beats a fair company at a wonderful price. (slide 4, quote still)
+REHOOK 2: But he did not win every year.
+BODY 3 — insight: He beat the market in only 40 of 60 years; the money came from a few huge years and not losing in the bad ones. The same $1,000 took two very different roads, and Berkshire Hathaway passed $1 trillion on 28 August 2024. (slides 5-6)
+CLOSING: Be fearful when others are greedy; Berkshire Hathaway held $369 billion in cash by end-2025; Buffett's advice to most savers is a low-cost index fund, in India a Nifty 50 one. (slide 7)
+CTA (come-back): Follow The Rupee Magazine for more money lessons that took decades to earn. (slide 8, solo follow slide)
+
+## Narration
+Warren Buffett quietly turned $1,000 into $55 million. Sixty years later, it was two very different sums. He ran Berkshire Hathaway for 61 years. So how did he choose what to buy? His rule for picking a business. But he did not win every year. He beat the market in only 40 of 60 years. Same $1,000, two very different roads. Be fearful when others are greedy, and be greedy only when others are fearful. Sixty years of Buffett, in eight slides.
+
+## Taste calls
+- Depth/flat: slides 4-7 are typeset pages on one celadon/ink ground with the cover's own paint as the only picture; kept flat on purpose so the quotes read as the picture.
+- Slide 5's 60 cells are a count (40 lit, 20 bare), not a year-by-year record: the notes hold no year table, so no cell is tied to a year.
+- Slide 6 draws smooth paths at 19.9 % and 10.4 % a year (labelled so); real years bounced. It ends at $55 million / $392,000 (F2).
