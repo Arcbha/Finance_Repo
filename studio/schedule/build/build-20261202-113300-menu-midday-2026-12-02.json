@@ -5,9 +5,40 @@
   "item": "2026-12-02-midday-menu",
   "prefer": "main",
   "added": "2026-12-02T11:33:00+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-02T11:33:06+05:30",
   "started": "2026-12-02T11:36:45+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "verdict": "4 candidates",
+  "preview": "",
+  "summary": "menu · midday · 2026-12-02 · 4 candidates · top: Friday's RBI call: who pays for 25 vs 50 bps",
+  "finished": "2026-12-02T11:40:02+05:30",
+  "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 5.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.1
+      }
+    },
+    "tokens": {
+      "input": 52,
+      "output": 14938,
+      "cache_read": 1337497,
+      "cache_write": 133360,
+      "total": 1485847
+    },
+    "minutes": 2.1,
+    "failovers": 0,
+    "finished": "2026-12-02T06:09:57+00:00",
+    "kind": "menu"
+  }
 }

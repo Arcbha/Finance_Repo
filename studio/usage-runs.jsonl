@@ -12,3 +12,4 @@
 {"at": "2026-12-02T02:03:43+00:00", "kind": "premarket", "slug": "premarket-2026-12-02", "account": "B", "accounts": ["main", "B"], "session_pct": 45.0, "weekly_pct": 3.0, "tokens": 13235141, "minutes": 29.3, "status": "failed"}
 {"at": "2026-12-02T05:11:58+00:00", "kind": "revise", "slug": "premarket-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 34.0, "weekly_pct": 3.0, "tokens": 17120210, "minutes": 20.2, "status": "done"}
 {"at": "2026-12-02T05:37:24+00:00", "kind": "rate", "slug": "premarket-2026-12-02", "account": "B", "accounts": ["B"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 556731, "minutes": 0.6, "status": "done"}
+{"at": "2026-12-02T06:09:57+00:00", "kind": "menu", "slug": "menu-midday-2026-12-02", "account": "B", "accounts": ["B"], "session_pct": 5.0, "weekly_pct": 1.0, "tokens": 1485847, "minutes": 2.1, "status": "done"}
