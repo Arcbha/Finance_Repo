@@ -44,14 +44,17 @@
   {
    "stage": "render",
    "at": "2026-12-02T07:26:34Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-02T07:33:27Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "freshness + desk-editor, then cover loop",
- "updated": "2026-12-02T07:26:34Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-02T07:33:27Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",

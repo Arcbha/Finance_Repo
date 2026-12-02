@@ -366,12 +366,13 @@
    "kind": "carousel",
    "title": "Warren Buffett quietly turned $1,000 into $55 million.",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02-2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-02-2/out/01.png"
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-02-2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-02-2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-02-2/out/01.mp4"
     },
     {
      "type": "image",
@@ -411,7 +412,7 @@
     }
    ],
    "caption": "Everything to know about Warren Buffett (1930–2026), in eight slides. $1,000 put in with him at the end of 1964 became about $55 million by 2024; the same $1,000 in the S&P 500 became about $392,000. He ran Berkshire Hathaway for 61 years, handed it to Greg Abel, and beat the market in only 40 of those 60 years. Not investment advice. Photos: Wikimedia Commons.\nPhoto: Warren Buffett at the 2015 SelectUSA Investment Summit — Wikimedia Commons (upload.wikimedia.org/wikipedia/commons/a/af/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg)\nBackground art: the editor's bookmark 20261128-191440-shots-35, upscaled x4 and re-composed",
-   "rendered": "2026-12-02T07:26:34Z",
+   "rendered": "2026-12-02T07:33:25Z",
    "created": "2026-12-02T06:44:41Z",
    "postDate": "2026-12-02",
    "coverOptions": {

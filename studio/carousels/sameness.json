@@ -41,7 +41,8 @@
     "striped band along the foot",
     "ribbon bands across the foot",
     "ribbed vertical stripe curtain texture in blue",
-    "vertical pinstripe curtain texture along the foot"
+    "vertical pinstripe curtain texture along the foot",
+    "painted paint-stroke collage band along the foot"
    ],
    "concepts": [
     "frame",
@@ -442,7 +443,9 @@
   "E041": {
    "name": "top-left headline stack over body over one content block on a dark ground",
    "aliases": [
-    "top-left headline stack over body over one content block on a dark ground (slide 7)"
+    "top-left headline stack over body over one content block on a dark ground (slide 7)",
+    "headline over body over small note on a dark ground",
+    "centred headline over small body on dark slide"
    ],
    "concepts": [
     "block",
@@ -1010,7 +1013,9 @@
   "E096": {
    "name": "halftone dot portrait of a man",
    "aliases": [
-    "halftone portrait of a man on the cover"
+    "halftone portrait of a man on the cover",
+    "black and white halftone portrait cut-out on the cover",
+    "cutout portrait photo of an elderly man over a painted brush-stroke collage"
    ],
    "concepts": [
     "disc",
@@ -1130,6 +1135,130 @@
     "disc",
     "figure",
     "halftone",
+    "portrait"
+   ]
+  },
+  "E108": {
+   "name": "painted gouache botanical collage along the foot",
+   "aliases": [],
+   "concepts": [
+    "botanical",
+    "collage",
+    "foot",
+    "gouache",
+    "paint"
+   ]
+  },
+  "E109": {
+   "name": "cut-out standing figure over painted foliage",
+   "aliases": [
+    "full-length cut-out figure standing on the paint"
+   ],
+   "concepts": [
+    "cut-out",
+    "figure",
+    "foliage",
+    "paint",
+    "stand"
+   ]
+  },
+  "E110": {
+   "name": "letter-excerpt quote card on paper",
+   "aliases": [
+    "shareholder letter quote card with underlined words"
+   ],
+   "concepts": [
+    "card",
+    "document",
+    "letter-excerpt",
+    "quote"
+   ]
+  },
+  "E111": {
+   "name": "waffle grid of squares filled and empty",
+   "aliases": [],
+   "concepts": [
+    "empty",
+    "fill",
+    "grid",
+    "squar",
+    "waffle"
+   ]
+  },
+  "E112": {
+   "name": "thin timeline with two end values",
+   "aliases": [],
+   "concepts": [
+    "end",
+    "timeline",
+    "valu"
+   ]
+  },
+  "E113": {
+   "name": "black and white halftone portrait cut-out on the cover",
+   "aliases": [],
+   "concepts": [
+    "black",
+    "cover",
+    "cut-out",
+    "halftone",
+    "portrait",
+    "white"
+   ]
+  },
+  "E114": {
+   "name": "grid of painted swatch tiles as a 60-year record",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "paint",
+    "record",
+    "swatch",
+    "year"
+   ]
+  },
+  "E115": {
+   "name": "thin timeline slider with two values",
+   "aliases": [],
+   "concepts": [
+    "slider",
+    "timeline",
+    "valu"
+   ]
+  },
+  "E116": {
+   "name": "big serif dollar numeral beside a painted strip",
+   "aliases": [],
+   "concepts": [
+    "dollar",
+    "numeral",
+    "paint",
+    "serif",
+    "strip"
+   ]
+  },
+  "E117": {
+   "name": "painted paint-stroke collage band along the foot",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "foot",
+    "paint",
+    "paint-stroke",
+    "streak"
+   ]
+  },
+  "E118": {
+   "name": "cutout colour portrait photo of an elderly man over a painted collage",
+   "aliases": [],
+   "concepts": [
+    "collage",
+    "colour",
+    "cutout",
+    "elderly",
+    "figure",
+    "paint",
+    "photo",
     "portrait"
    ]
   }
@@ -1350,6 +1479,28 @@
     "two side-by-side date tiles",
     "dot-matrix wordmark on the follow slide",
     "flip-board list column"
+   ]
+  },
+  "midday-2026-12-02-2": {
+   "elements": [
+    "E117",
+    "E118",
+    "E109",
+    "E110",
+    "E114",
+    "E115",
+    "E116",
+    "E041"
+   ],
+   "phrases": [
+    "painted paint-stroke collage band along the foot",
+    "cutout colour portrait photo of an elderly man over a painted collage",
+    "full-length cut-out figure standing on the paint",
+    "shareholder letter quote card with underlined words",
+    "grid of painted swatch tiles as a 60-year record",
+    "thin timeline slider with two values",
+    "big serif dollar numeral beside a painted strip",
+    "centred headline over small body on dark slide"
    ]
   }
  }

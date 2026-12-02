@@ -32,14 +32,16 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
   <div class="t hd" id="hd4">Berkshire Hathaway Inc. · Letter to shareholders · 1989</div><div class="rule" id="r4"></div>
   <div class="t q" data-t="copy" data-cite="F12: Berkshire 1989 letter (verbatim) + Fortune">It's far better to buy a <span class="mk" id="mk4">wonderful company at a fair price</span> than a fair company at a wonderful price.</div>
   <div class="t by" id="by4" data-t="credit">Warren Buffett, letter to Berkshire Hathaway shareholders, 1989</div>
+  <div class="t" id="o4" data-t="copy" style="left:72px;top:1112px;font:700 36px/1.2 'Satoshi',Arial,sans-serif">In 20 of those 60 years, he lagged the market.</div>
 </section>
 
 <section class="s" id="s5">
   <div class="t k" data-t="copy" id="k5">The record was not smooth</div>
   <div class="t h" data-t="headline" id="h5" style="font-size:72px">He beat the market in only 40 of 60 years.</div>
   <div id="grid5"></div>
-  <div class="t src" id="g5" style="top:1070px" data-t="credit" data-cite="F3: 40 of 60 years 1965-2024: Yahoo Finance + Fox Business/Motley Fool">Years Berkshire Hathaway beat the S&amp;P 500, 1965–2024: 40 lit, 20 bare</div>
-  <div class="t body" id="q5" style="top:1130px;font:italic 500 36px/1.22 'Fraunces',Georgia,serif" data-t="copy" data-cite="F15: Berkshire 2001 letter + Fortune">…you only find out who is swimming naked when the tide goes out. <span style="font:600 22px 'Satoshi',Arial,sans-serif;white-space:nowrap">· 2001 letter</span></div>
+  <div class="t src" id="g5" style="top:1038px" data-t="credit" data-cite="F3: 40 of 60 years 1965-2024: Yahoo Finance + Fox Business/Motley Fool">Years Berkshire Hathaway beat the main US stock index, 1965–2024: 40 painted, 20 bare</div>
+  <div class="t body" id="i5" style="top:1096px;font:700 34px/1.2 'Satoshi',Arial,sans-serif" data-t="copy" data-cite="F1/F3: a few huge years compounded: Berkshire 2024 letter + Yahoo Finance">A few huge years made the $55 million.</div>
+  <div class="t body" id="q5" style="top:1170px;font:italic 500 36px/1.22 'Fraunces',Georgia,serif" data-t="copy" data-cite="F15: Berkshire 2001 letter + Fortune">…you only find out who is swimming naked when the tide goes out. <span style="font:600 22px 'Satoshi',Arial,sans-serif;white-space:nowrap">· 2001 letter</span></div>
 </section>
 
 <section class="s" id="s6">
@@ -74,29 +76,30 @@ const L = n => (window.C.slides[n]);
 function paintIn(n){ const l = L(n), s = document.getElementById('s'+n); s.style.background = l.palette.ground; s.style.color = l.ink;
   s.querySelectorAll('.k').forEach(e => e.style.color = l.palette.accent); return l; }
 function show(n){ document.querySelectorAll('.s').forEach(e=>e.style.display='none'); const s=document.getElementById('s'+n); if(!s) return; s.style.display='block'; paintIn(n); window['init'+n]&&window['init'+n](); }
-function init4(){ const l=L(4); document.querySelector('#s4 .page').style.background=window.C.plate;
+function init4(){ const l=L(4); document.getElementById('o4').style.color='#F2F8F3'; document.getElementById('o4').style.background='#0A2540'; document.getElementById('o4').style.padding='10px 20px'; document.querySelector('#s4 .page').style.background=window.C.plate;
   document.getElementById('hd4').style.color=window.C.type_soft; document.getElementById('r4').style.background=l.palette.accent;
   document.querySelector('#s4 .q').style.color=l.ink; document.getElementById('by4').style.color=window.C.type_soft;
   document.getElementById('h4').style.color=l.ink;
   const m=document.getElementById('mk4'); m.style.backgroundImage='url('+P+'burst-a.png)'; m.style.backgroundSize='100% 16px'; }
 function init5(){ const l=L(5), g=document.getElementById('grid5'); g.innerHTML='';
   document.getElementById('h5').style.color=l.ink;
-  document.getElementById('g5').style.color=window.C.type_soft; document.getElementById('q5').style.color=l.ink;
-  const x0=72,y0=510,st=94;
+  document.getElementById('g5').style.color=window.C.type_soft; document.getElementById('q5').style.color=l.ink; document.getElementById('i5').style.color=l.ink;
+  const x0=72,y0=440,st=94;
   for(let i=0;i<60;i++){ const r=Math.floor(i/10), c=i%10, d=document.createElement('div'); d.className='cell';
     d.style.left=(x0+c*st)+'px'; d.style.top=(y0+r*st)+'px';
-    if(i<40){ d.style.background=l.palette.accent; } else { d.style.border='2px solid '+l.palette.accent; d.style.opacity='.55'; }
+    d.style.width='84px'; d.style.height='72px';
+    if(i<40){ d.style.backgroundColor=l.palette.accent; d.style.backgroundImage='url('+P+'burst-a.png)'; d.style.backgroundSize='1100px 878px'; d.style.backgroundPosition=(-(c*st)-60)+'px '+(-(r*st)-40)+'px'; } else { d.style.border='2px solid '+l.palette.accent; d.style.opacity='.55'; }
     g.appendChild(d);} }
 function init8(){ const l=L(8); document.getElementById('l8').style.color=l.ink; document.getElementById('m8').style.color=l.palette.accent; }
 function init7(){ const l=L(7); document.getElementById('fear').style.color=l.ink; document.getElementById('greed').style.color=l.palette.accent;
   document.getElementById('b7').style.color=l.ink; }
-function money(v){ if(v>=1e6) return '$'+(v/1e6).toFixed(1)+' million'; if(v>=1e4) return '$'+Math.round(v/1000)+',000'; return '$'+Math.round(v).toLocaleString('en-US'); }
+function money(v){ if(v>=5e7) return '$'+Math.round(v/1e6)+' million'; if(v>=1e6) return '$'+(v/1e6).toFixed(1)+' million'; if(v>=1e4) return '$'+Math.round(v/1000)+',000'; return '$'+Math.round(v).toLocaleString('en-US'); }
 function init6(){ const l=L(6); document.getElementById('h6').style.color=l.ink;
   document.getElementById('s6src').style.color=window.C.type_soft; document.getElementById('chip6').style.color=l.ink; setT(0); }
 const X0=110,X1=980,Y0=1040,Y1=470;
 function setT(p){
   const l=L(6), acc=l.palette.accent, cnt=window.C.counter, ink=l.ink, soft=window.C.type_soft;
-  const N=60, rb=1.1995, rs=1.1046, vmax=56e6;
+  const N=60, rb=1.19953, rs=1.10463, vmax=56e6;
   const yy=v=>Y0-(Y0-Y1)*v/vmax, xx=t=>X0+(X1-X0)*t/N;
   const t=Math.max(0.001,p*N);
   let a=[],b=[]; const steps=Math.max(2,Math.ceil(t*4));
@@ -119,7 +122,7 @@ function setT(p){
   const w1=v1.offsetWidth, top1=Math.max(ta[1]-84,330);
   v1.style.left=Math.max(72,Math.min(ta[0]-w1-24,1008-w1))+'px'; v1.style.top=top1+'px';
   l1.style.left=v1.style.left; l1.style.top=(top1+70)+'px';
-  v2.style.display=p>0.04?'block':'none'; const w2=v2.offsetWidth; v2.style.left=(1008-w2-6)+'px'; v2.style.top=(Y0-130)+'px';
-  l2.style.width='300px'; l2.style.textAlign='right'; l2.style.left=(1008-300-6)+'px'; l2.style.top=(Y0-72)+'px'; l2.style.display=p>0.5?'block':'none'; l1.style.display=p>0.12?'block':'none'; }
+  v2.style.display=p>0.04?'block':'none'; v2.style.left='110px'; v2.style.top=(Y0-170)+'px';
+  l2.style.width='500px'; l2.style.textAlign='left'; l2.style.left='110px'; l2.style.top=(Y0-112)+'px'; l2.style.display=p>0.5?'block':'none'; l1.style.display=p>0.12?'block':'none'; }
 function chipAlpha(a){ document.getElementById('chip6').style.opacity=a; }
 </script></body></html>

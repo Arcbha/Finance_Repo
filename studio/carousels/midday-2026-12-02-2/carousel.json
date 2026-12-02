@@ -2,7 +2,7 @@
  "story": "midday-2026-12-02-2",
  "title": "Warren Buffett quietly turned $1,000 into $55 million.",
  "postDate": "2026-12-02",
- "status": "building",
+ "status": "final",
  "fonts": {
   "head": "Fraunces",
   "body": "Satoshi"
@@ -67,7 +67,13 @@
     "brand": "#0A2540",
     "swipe": "#F2F8F3"
    },
-   "swipe": false
+   "swipe": false,
+   "clip": {
+    "src": "studio/posters/midday-2026-12-02-2-cover/loop.mp4",
+    "from": 0,
+    "to": 4,
+    "y": 0.5
+   }
   },
   {
    "type": "clip",
@@ -142,13 +148,15 @@
    "copy": [
     "Who he was",
     "He ran Berkshire Hathaway for 61 years.",
-    "Took control in 1965. Handed the chief executive job to Greg Abel on 1 January 2026.",
+    "Took control in 1965. Handed the chief executive job to his successor, Greg Abel, on 1 January 2026.",
     "He died on 1 December, aged 96.",
+    "So how did he choose what to buy?",
     "Follow The Rupee Magazine for the long game, in plain words."
    ],
    "cite": "notes.md F4 (Entrepreneur + Fortune), F6 (Fortune + NPR), F17 (Mint + ET)",
    "labels": [
-    "Who he was"
+    "Who he was",
+    "So how did he choose what to buy?"
    ]
   },
   {
@@ -169,7 +177,7 @@
    "heading": "His rule for picking a business.",
    "quote": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
    "quoteBy": "Warren Buffett, letter to Berkshire Hathaway shareholders, 1989",
-   "openLine": "But he did not win every year.",
+   "openLine": "In 20 of those 60 years, he lagged the market.",
    "art": "the 1989 letter's line typeset as a page, the one sentence underlined in the cover's paint",
    "artFact": "the quote is from Buffett's 1989 shareholder letter",
    "cite": "notes.md F12 (berkshirehathaway.com 1989 letter + Fortune)",
@@ -178,13 +186,16 @@
    "y": 0.5,
    "copy": [
     "His rule for picking a business.",
-    "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price."
+    "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+    "In 20 of those 60 years, he lagged the market."
    ],
    "labels": [
     "Quote 1 of 2 · 1989",
-    "Warren Buffett, letter to Berkshire Hathaway shareholders, 1989"
+    "Warren Buffett, letter to Berkshire Hathaway shareholders, 1989",
+    "In 20 of those 60 years, he lagged the market."
    ],
-   "chromeInk": "dark"
+   "chromeInk": "dark",
+   "pays": "slide 3's question: how he chose what to buy, in his own words"
   },
   {
    "type": "clip",
@@ -195,7 +206,7 @@
    "kind": "number",
    "look": "forty-of-sixty",
    "layout": "numeral-bleed",
-   "medium": "type",
+   "medium": "editor-art",
    "motif": "numeral",
    "palette": {
     "ground": "#0B2A3A",
@@ -215,12 +226,14 @@
    "y": 0.5,
    "copy": [
     "He beat the market in only 40 of 60 years.",
+    "A few huge years made the $55 million.",
     "…you only find out who is swimming naked when the tide goes out."
    ],
    "labels": [
     "The record was not smooth",
-    "Years Berkshire Hathaway beat the S&P 500, 1965–2024: 40 lit, 20 bare"
-   ]
+    "Years Berkshire Hathaway beat the main US stock index, 1965–2024: 40 painted, 20 bare"
+   ],
+   "pays": "slide 4's line: the 40 of 60 count"
   },
   {
    "type": "clip",
