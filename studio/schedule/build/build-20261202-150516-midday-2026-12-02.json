@@ -3,10 +3,10 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-02T09:35:16.244Z",
-  "status": "limited",
+  "status": "running",
   "by": "rm-inbox",
-  "started": "2026-12-02T19:56:50+05:30",
-  "attempts": 3,
+  "started": "2026-12-03T05:02:26+05:30",
+  "attempts": 4,
   "account": "B",
   "retry_at": "2026-12-02T21:00:58+05:30",
   "finished": "2026-12-02T20:01:06+05:30",
@@ -36,6 +36,5 @@
     "kind": "rate",
     "total_pct": 87.0,
     "runs": 11
-  },
-  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 21:00 IST."
+  }
 }
