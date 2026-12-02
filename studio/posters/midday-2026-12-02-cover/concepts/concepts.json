@@ -1,0 +1,56 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The home that pays",
+   "idea": "The editor's 3D isometric room kept (keep mode), upscaled x8, cut from its ground, under the headline '25 or 50, who pays?' on the deposit-slip ground: the household inside the loan is the one who pays.",
+   "html": "a.html",
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-02-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-cover/concepts/a-2.jpg",
+    "studio/posters/midday-2026-12-02-cover/concepts/a-3.jpg"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "new-palette",
+   "palette": "b",
+   "title": "The home that pays, rate-card ice",
+   "idea": "Same room and layout, recoloured with the colorist's second palette (ice ground, burnt-orange accent).",
+   "html": "b.html",
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-02-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-cover/concepts/b-2.jpg",
+    "studio/posters/midday-2026-12-02-cover/concepts/b-3.jpg"
+   ]
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The tower as the rate gauge",
+   "idea": "The RBI's own tower (real photo, upscaled) printed as a two-ink riso; berry ink climbs its facade to the 50 bps floor, so the building is the gauge.",
+   "beats": "Moves from the household object to the institution itself: the building becomes a physical rate gauge with the 25 and 50 floors inked, a fresh medium (riso print of a real photo) the room cover never showed.",
+   "html": "c.html",
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-02-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-02-cover/concepts/c-2.jpg",
+    "studio/posters/midday-2026-12-02-cover/concepts/c-3.jpg"
+   ]
+  }
+ ],
+ "chosen": "a",
+ "why": "The editor's 3D room kept (keep mode) carries the household inside the loan: the bill is the story. c is the bolder fresh medium, b the same art in a cooler palette."
+}
