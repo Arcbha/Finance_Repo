@@ -14,16 +14,20 @@
   {
    "stage": "brief",
    "at": "2026-12-02T06:47:21Z"
+  },
+  {
+   "stage": "cover-options-start",
+   "at": "2026-12-02T06:50:07Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "brief",
- "next": "pop-wit, slot plan, poster-artist cover options",
- "updated": "2026-12-02T06:47:21Z",
+ "stage": "cover-options-start",
+ "next": "poster-artist: assets + options a/c",
+ "updated": "2026-12-02T06:50:07Z",
  "branch": "main",
  "where": "github",
- "agent": "freshness",
- "progress": ""
+ "agent": "poster-artist",
+ "progress": "0/6"
 }
