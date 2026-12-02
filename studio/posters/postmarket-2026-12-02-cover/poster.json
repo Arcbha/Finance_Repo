@@ -1,0 +1,100 @@
+{
+ "title": "The Sensex fell 1%. Who pushed it?",
+ "story": "postmarket-2026-12-02",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "postmarket-2026-12-02",
+ "created": "2026-12-02",
+ "size": [1080, 1350],
+ "scale": 2,
+ "references": ["bookmarks/20261128-191440-shots-04/01.jpg"],
+ "concepts": [
+  {
+   "id": "a",
+   "from": "editor-art",
+   "lead": "editor-art keep: bookmark x4 (Real-ESRGAN), crown masked into black, claim above",
+   "ground": "night-dark set, the creature's own blue fur and warm torch carry all the colour; petrol and amber only in the type",
+   "face": "Cabinet Grotesk 800 + Satoshi",
+   "focal": "the creature's two huge frightened eyes over the torch",
+   "newMove": "numerals-cut-from-the-characters-fur",
+   "why": "'a bad day and looking for a reason' = a 1% fall whose reasons came from outside; the torch is the search slides 2–3 answer"
+  },
+  {
+   "id": "b",
+   "from": "editor-art",
+   "lead": "option a gradient-mapped into color.json options.b",
+   "ground": "plum shadows, crimson fur, apricot light",
+   "face": "Cabinet Grotesk + Satoshi",
+   "focal": "the crimson creature's eyes",
+   "newMove": "gradient-mapped-3d-character",
+   "why": "same picture, the colorist's second palette"
+  },
+  {
+   "id": "c",
+   "from": "story",
+   "lead": "photo collage: three real photos cut out, ink duotone + grain, stood on a height wall",
+   "ground": "mist height wall, ink mugshots",
+   "face": "Schibsted Grotesk 800 + Satoshi",
+   "focal": "the three suspects in a line-up",
+   "newMove": "causes-as-a-police-line-up",
+   "why": "three outside forces become three suspects; the fall is measured on the line-up wall"
+  }
+ ],
+ "moves": ["editor-art-keep", "crown-sinks-into-black", "numerals-cut-from-the-characters-fur", "character-rotated-to-peek-from-edge", "torch-beam-sweeps-the-reasons"],
+ "newMove": "numerals-cut-from-the-characters-fur",
+ "palette": "colour tokens come from color.json (the colorist)",
+ "fonts": {"display": "Cabinet Grotesk 800 (claim)", "body": "Satoshi 700 (date label)"},
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {"text": "Sensex −1.01% to 83,630.69 on 2 Dec 2026, a second day down", "cite": "Kotak Neo close report + Mint (fall past 1%, Tuesday −0.63%) — notes.md"},
+  {"text": "Nifty −0.86%, Midcap100 −1.04%, Smallcap100 −0.42%, Nifty IT −2.24%", "cite": "Kotak Neo close report + Mint (IT ~2%, Nifty direction); mid/small single source, shown rounded — notes.md"}
+ ],
+ "credits": [
+  "Cover art: the editor's bookmark 20261128-191440-shots-04, upscaled x4 (Real-ESRGAN) and kept",
+  "Option c: Oil drum 55 gallon.jpg — Wikimedia Commons (commons.wikimedia.org/wiki/File:Oil_drum_55_gallon.jpg), maker's lettering removed",
+  "Option c: Obverse of the series 2013 $100 Federal Reserve Note — Wikimedia Commons",
+  "Option c: Tower and building of Reserve Bank of India, Mumbai 01 — Wikimedia Commons"
+ ],
+ "caption": "",
+ "coverTest": {
+  "claim": "The Sensex fell 1%. Who pushed it?",
+  "tension": "pushed",
+  "focal": "a worried blue furry creature's two huge eyes, a torch in its paw searching the dark",
+  "oneThing": "the Sensex fell about 1% on 2 December, a second day down, and the reasons came from outside",
+  "gap": "Who pushed it? — slide 2 gives the close, slide 3 the three outside pushes",
+  "typePx": 128,
+  "contrast": 15.0,
+  "score": 5,
+  "style": "3D character still (the editor's art kept), crown sinking into black, heavy grotesque claim above",
+  "mode": "keep",
+  "artMedium": "3d-render",
+  "base": "assets/art-x4.png",
+  "route": "as-is",
+  "routeWhy": "the picture already says the story (a frightened face searching with a torch on a bad day); it only needed the words",
+  "build": "reference",
+  "lineage": "bookmark 20261128-191440-shots-04 (blue creature with a torch) → the same picture upscaled x4, crown sunk into black, our claim above; note 'Bad day and looking for a reason': taken — the torch is the search for why the Sensex fell, answered on slides 2–3; added fur-cut numerals (slide 2) and the creature turned sideways sweeping its beam over the three pushes (slide 3)",
+  "artwork": {
+   "offered": 86,
+   "looked": "20261128-191440-shots-04, 20261128-191440-shots-47, 20261128-191440-shots-50",
+   "chose": "bm-20261128-191440-shots-04-postmarket-2026-12-02",
+   "why": "-04's note and picture are this day exactly: a bad day and looking for a reason (a 1% fall with outside causes); -47 (a mummy scaring a man) and -50 (a fight) shout a crash or a knockout, too loud for an orderly 1% slide; the dark blue set also sits in the colorist's petrol palette",
+   "taste": {"from": ["20261128-191440-shots-04", "20261128-191440-shots-47"], "took": "the 3D character's own light and lens for a/b; the 'who scared them' whodunnit mood for option c's line-up"}
+  },
+  "world": {
+   "place": "a dark room where a frightened creature searches with a torch",
+   "number": "the 1% fall is the bad day it is looking into; on slide 2 each index's fall is a numeral cut from its fur, sized by the fall",
+   "props": "the torch beam = the search; on slide 3 it lands on the three outside pushes (US yield 5.06%, Brent $95, RBI on Friday)",
+   "headline": "The Sensex fell 1%. Who pushed it?"
+  },
+  "story": {
+   "news": "Sensex −1.0%, Nifty −0.9% on 2 Dec, a second day down after November's best month in six years; IT −2.2%; analysts point to US yields, oil and Friday's RBI decision",
+   "shows": "a worried creature with a torch looking for a reason in the dark",
+   "mode": "metaphor",
+   "why": "the fall is orderly but unsettling, and its causes are outside the room: the search is the story"
+  },
+  "inspiration": [
+   {"ref": "bookmark 20261128-191440-shots-04", "took": "the picture itself (keep), its light and mood", "ours": "the claim, the date, the fur-cut data and the sideways echo on slide 3"}
+  ]
+ }
+}

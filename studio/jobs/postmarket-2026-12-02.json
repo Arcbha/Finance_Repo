@@ -14,16 +14,20 @@
   {
    "stage": "colour",
    "at": "2026-12-02T11:51:50Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-02T12:13:52Z"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "colour",
- "next": "poster-artist: 3 cover options (a, c) x first 3 slides, then block",
- "updated": "2026-12-02T11:51:50Z",
+ "stage": "options",
+ "next": "editor picks cover option; then slides 4-8, audit, desk",
+ "updated": "2026-12-02T12:13:52Z",
  "branch": "main",
  "where": "github",
- "agent": "colorist",
+ "agent": "poster-artist",
  "progress": ""
 }

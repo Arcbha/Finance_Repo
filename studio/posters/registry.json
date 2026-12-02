@@ -1720,5 +1720,35 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-02-cover": {
+  "date": "2026-12-02",
+  "title": "The Sensex fell 1%. Who pushed it?",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-02",
+  "story": "postmarket-2026-12-02",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art-keep",
+   "crown-sinks-into-black",
+   "numerals-cut-from-the-characters-fur",
+   "character-rotated-to-peek-from-edge",
+   "torch-beam-sweeps-the-reasons"
+  ],
+  "newMove": "numerals-cut-from-the-characters-fur",
+  "palette": "colour tokens come from color.json (the colorist)",
+  "fonts": {
+   "display": "Cabinet Grotesk 800 (claim)",
+   "body": "Satoshi 700 (date label)"
+  },
+  "references": [
+   "bookmarks/20261128-191440-shots-04/01.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-02-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

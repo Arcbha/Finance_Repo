@@ -362,6 +362,94 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-02",
+   "kind": "carousel",
+   "title": "The Sensex fell 1%. Who pushed it?",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-02-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-02-cover/concepts/a.jpg"
+    },
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-02-cover/concepts/a-2.jpg",
+     "full": "studio/posters/postmarket-2026-12-02-cover/concepts/a-2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-02-cover/concepts/a-3.jpg",
+     "full": "studio/posters/postmarket-2026-12-02-cover/concepts/a-3.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-02T12:13:50Z",
+   "created": "2026-12-02T11:48:43Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-02-cover",
+    "chosen": "a",
+    "why": "studio's pick on editor art (COVER-PLAYBOOK §11; the editor's last pick was a on postmarket-2026-12-01): the editor's creature with the torch is 'a bad day and looking for a reason' — exactly a 1% fall whose causes came from outside; it keeps the editor's 3D character whole and the claim reads in a second",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Same art — the worried blue creature with a torch",
+      "idea": "the editor's 3D creature ('Bad day and looking for a reason'), its own pixels upscaled x4 and kept: big frightened eyes, a torch pointed down into the dark; its crown sinks into black so the claim sits above it: 'The Sensex fell 1%. Who pushed it?' Slide 2 cuts each closing figure out of the creature's own fur, sized by its fall (IT −2.2% biggest); slide 3 brings the creature back turned on its side, peeking in from the right edge, its beam swinging across the three outside pushes",
+      "beats": "the same artist on every slide: soft-lit fur, the torch's light, the dark set; data made from the fur itself",
+      "src": "studio/posters/postmarket-2026-12-02-cover/concepts/a.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-02-cover/concepts/a-2.jpg",
+       "studio/posters/postmarket-2026-12-02-cover/concepts/a-3.jpg"
+      ]
+     },
+     {
+      "id": "b",
+      "kind": "new-palette",
+      "title": "Same art, new palette — plum, crimson and apricot",
+      "idea": "option a's creature and composition from the same pixels, gradient-mapped into the colorist's second palette (color.json options.b): plum shadows, crimson fur, apricot highlights; slide 2 on apricot paper with plum-crimson fur numerals; slide 3 on plum",
+      "beats": "same pixels recoloured in numpy (luminance gradient map), never redrawn",
+      "src": "studio/posters/postmarket-2026-12-02-cover/concepts/b.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-02-cover/concepts/b-2.jpg",
+       "studio/posters/postmarket-2026-12-02-cover/concepts/b-3.jpg"
+      ]
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Wild — the line-up: three suspects behind a 1% fall",
+      "idea": "a police line-up against a height wall: three real photographs printed as ink mugshots — an oil drum (Brent), a US $100 note standing upright (US yields) and the RBI tower (Friday's decision) — each tagged with its charge. Claim: 'Three suspects pushed the Sensex down 1%.' Slide 2 hangs each index's booking card from the 0% line on a cord as long as its fall (IT lowest); slide 3 brings the three suspects back for side-on profile shots beside their charges",
+      "beats": "the day's three causes become characters in one witty scene; the fall is measured on the line-up's own height wall; real photos only, no drawn figure",
+      "src": "studio/posters/postmarket-2026-12-02-cover/concepts/c.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-02-cover/concepts/c-2.jpg",
+       "studio/posters/postmarket-2026-12-02-cover/concepts/c-3.jpg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "slug": "postmarket-2026-12-02-cover",
+   "kind": "poster",
+   "title": "The Sensex fell 1%. Who pushed it?",
+   "theme": "poster",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/posters/postmarket-2026-12-02-cover.jpg",
+     "full": "studio/posters/postmarket-2026-12-02-cover/poster.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-02T12:11:55Z",
+   "created": "2026-12-02"
+  },
+  {
    "slug": "midday-2026-12-02",
    "kind": "carousel",
    "title": "Friday's RBI call: 25 or 50, who pays?",
