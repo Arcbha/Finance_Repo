@@ -5,8 +5,43 @@
   "item": "2026-12-02-postmarket",
   "prefer": "main",
   "added": "2026-12-02T17:14:56+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "started": "2026-12-02T17:17:12+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "main",
+  "error": " pick is a, and it is used automatically after 60 minutes (`jobs.py autoqueue`). The editor can also pick in RM Inbox → Studio → Cover options. I did not unblock the job or pick an option myself, because the 60-minute window hasn't passed. Slides 4–8, the audit, the freshness review and the desk-editor pass still have to run. They will run as one revise run (`Cover option <id>`) once a pick lands.",
+  "finished": "2026-12-02T17:44:24+05:30",
+  "cost": {
+    "session_pct": 32.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 32.0,
+        "weekly_pct": 3.0,
+        "minutes": 25.6
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "tokens": {
+      "input": 65092,
+      "output": 89694,
+      "cache_read": 10939732,
+      "cache_write": 431580,
+      "total": 11526098
+    },
+    "minutes": 25.6,
+    "failovers": 2,
+    "finished": "2026-12-02T12:14:19+00:00",
+    "kind": "postmarket"
+  }
 }
