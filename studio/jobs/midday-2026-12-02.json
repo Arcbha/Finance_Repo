@@ -61,8 +61,8 @@
   "agent": "desk-editor",
   "progress": "final",
   "cost": {
-    "session_pct": 31.0,
-    "weekly_pct": 3.0,
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
       "B",
@@ -70,9 +70,9 @@
     ],
     "by_account": {
       "B": {
-        "session_pct": 31.0,
-        "weekly_pct": 3.0,
-        "minutes": 19.9
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
       },
       "main": {
         "session_pct": 0.0,
@@ -80,18 +80,11 @@
         "minutes": 0.0
       }
     },
-    "tokens": {
-      "input": 220,
-      "output": 110730,
-      "cache_read": 15719125,
-      "cache_write": 414091,
-      "total": 16244166
-    },
-    "minutes": 19.9,
+    "minutes": 0.1,
     "failovers": 1,
-    "finished": "2026-12-02T09:47:36+00:00",
-    "kind": "revise",
+    "finished": "2026-12-02T09:51:07+00:00",
+    "kind": "rate",
     "total_pct": 76.0,
-    "runs": 2
+    "runs": 3
   }
 }
