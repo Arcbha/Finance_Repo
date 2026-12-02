@@ -53,18 +53,22 @@
    "stage": "adopted",
    "at": "2026-12-02T12:18:50Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-02T12:18:59Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "next": "freshness + desk-editor, then cover loop",
- "updated": "2026-12-02T12:18:50Z",
+ "stage": "render",
+ "next": "audit, desk final, cover loop",
+ "updated": "2026-12-02T12:18:59Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": "final",
+ "agent": "engine",
+ "progress": "",
  "cost": {
   "session_pct": 0.0,
   "weekly_pct": 0.0,
