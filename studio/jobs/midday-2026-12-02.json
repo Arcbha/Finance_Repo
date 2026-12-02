@@ -40,18 +40,22 @@
   {
    "stage": "render",
    "at": "2026-12-02T09:33:41Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-02T09:42:07Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "carousel.py audit, freshness+desk review, loop",
- "updated": "2026-12-02T09:33:41Z",
+ "stage": "review",
+ "next": "freshness + desk-editor, then cover loop",
+ "updated": "2026-12-02T09:42:07Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "slides 2-8 built",
+ "progress": "",
  "cost": {
   "session_pct": 45.0,
   "weekly_pct": 3.0,

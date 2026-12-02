@@ -83,7 +83,7 @@ Priority 1: named companies = HDFC Bank, State Bank of India, ICICI Bank (NIM + 
 ## Structure (SCRIPT-RULEBOOK §8/§9 for 8 slides; DEEPDIVE §5; shape: versus)
 HOOK (slide 1, cover): "Friday's RBI call: 25 or 50, who pays?" (≤ 9 words; tension word: PAYS; focal numbers 25 | 50)
 4S: subject ✓ (RBI rate decision) · stakes ✓ (your EMI, bank profits) · simple ✓ · superclear ✓
-LOCK-IN (number): slide 2 — "On a ₹50 lakh loan: 25 bps costs ₹781 more a month. 50 bps costs ₹1,569." (the ₹788 gap).
+LOCK-IN (contrast): slide 2 — "On a ₹50 lakh loan: 25 bps costs ₹781 more a month. 50 bps costs ₹1,569." (the ₹788 gap).
 BODY 1 — insight: the split is real and sourced: ICRA and SBI Research say 50 (growth near 8%, so hit early), Deloitte and Kotak Mutual Fund say 25 (inflation is food-led, markets already price tightening).
  - slide 3 (signature-follow): what happened: the MPC met Wed 2 Dec, decides Fri 4 Dec; repo 5.50% since 7 Oct; CPI 6.09% vs the 6% ceiling. Follow line = own words from this story.
  - slide 4 (explainer): the mechanism: how a repo move reaches your EMI (repo-linked loans reset at least every 3 months; old MCLR loans later) and the bank's books (loans reprice before deposits).
@@ -105,3 +105,25 @@ CTA: none on 7 (editor 2026-12-01). Slide 8: solo follow slide, own head + sub f
 - 2 Dec closes: re-pull NSE after 18:00 IST if a "this week" window is wanted.
 - Images: none downloaded in this facts pass (people: Governor Sanjay Malhotra photo if the cover wants a face; fetch from RBI site / Wikipedia Commons at once, log URL here). Not named: any source outlet on screen.
 - SEBI: no buy/sell/hold or "if you hold" language; statements are about companies and borrowers.
+
+
+## Structure
+HOOK: Friday's RBI call: 25 or 50, who pays?
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast): The second 25 bps costs ₹788 more a month. (slide 2, ₹50 lakh, 20 years, 8%)
+BODY 1 — insight: the RBI decides on Friday and economists split 25 vs 50; the repo rate reaches your EMI within 3 months. (slides 3 and 4)
+REHOOK 1: Banks get the same hike at different speeds.
+BODY 2 — insight: the loan mix sets the speed: 53% of ICICI Bank Limited's loans follow the repo rate against 28% of State Bank of India's; the lenders already moved into the meeting. (slides 5 and 6)
+REHOOK 2: Lenders moved before the RBI did.
+CLOSING: Friday's number is one decimal. The EMI is yours, the margin is the bank's. (slide 7)
+CTA: none on slide 7 (editor 2026-12-01); slide 8 is the solo follow slide.
+
+## Taste calls (the ◦ lines, said once)
+- Shape versus rested (midday-2026-11-30): kept, the story is literally a 25-vs-50 split; spine and slides differ from that post.
+- Cover layout = the last post's (stack-top-left): headline-over-object is the cover's own shape; the 3D room, deposit-slip ground and Unbounded 800 are new.
+- Palette neighbours share a ground: the colorist's plan (butter run, plum flip); kept.
+- Depth flat %: butter grounds are the deposit-slip idea; each slide carries a lit 3D crop.
+- Data-becomes-a-world: the editor's picture is kept (keep mode), so no from-story concept.
+- No real photo: the series is one artist's 3D room (Same artist gate); a photo beside it would break it.
+- Open lines: slides 2, 3 and 5 end on a figure the next slide pays; the line sits in carousel.json.
+- Practical effect: the hike's effect on a bank's income is the speed on slides 4-5 (no P&L claim without a source).

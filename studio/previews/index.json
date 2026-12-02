@@ -366,27 +366,53 @@
    "kind": "carousel",
    "title": "Friday's RBI call: 25 or 50, who pays?",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-cover/concepts/a.jpg",
-     "full": "studio/posters/midday-2026-12-02-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02/01.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/01.png"
     },
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-cover/concepts/a-2.jpg",
-     "full": "studio/posters/midday-2026-12-02-cover/concepts/a-2.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02/02.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/02.png"
     },
     {
      "type": "image",
-     "src": "studio/posters/midday-2026-12-02-cover/concepts/a-3.jpg",
-     "full": "studio/posters/midday-2026-12-02-cover/concepts/a-3.jpg"
+     "src": "studio/previews/carousels/midday-2026-12-02/03.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/04.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/05.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/06.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/07.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/08.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/08.png"
     }
    ],
-   "caption": "Midday deep dive: the RBI decides on Friday 4 December. On a ₹50 lakh, 20-year loan at 8%, +25 bps adds ₹781 a month and +50 bps adds ₹1,569.",
-   "rendered": "2026-12-02T08:06:06Z",
+   "caption": "Friday's RBI call: 25 or 50, who pays?\n\nThe RBI's rate panel decides on Friday 4 December. The repo rate has been 5.50% since 7 October. ICRA and SBI Research expect a 50 bps hike; Deloitte and Kotak Mutual Fund expect 25 bps.\n\nOn a ₹50 lakh, 20-year loan at 8% (an example), the EMI is ₹41,822. A 25 bps hike adds ₹781 a month; 50 bps adds ₹1,569. The second 25 bps is worth ₹788 a month. Loans tied to the repo rate reset at least every 3 months.\n\nBanks differ: 53% of ICICI Bank's loans follow the repo or another external benchmark (March 2025) against 28% at State Bank of India (February 2025). From 30 November to 1 December, State Bank of India fell 2.47% and ICICI Bank Limited 2.32%, while LIC Housing Finance Limited rose 2.99%.\n\nCover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice.",
+   "rendered": "2026-12-02T09:41:37Z",
    "created": "2026-12-02T07:37:25Z",
+   "postDate": "2026-12-02",
    "coverOptions": {
     "poster": "midday-2026-12-02-cover",
     "chosen": "a",

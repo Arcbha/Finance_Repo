@@ -4,20 +4,45 @@
  "mode": "learn",
  "for": "carousel-cover",
  "carousel": "midday-2026-12-02",
- "size": [1080, 1350],
- "scale": 2,
- "references": ["studio/editor-assets/midday-2026-12-02/cover-bm-20261130-173110-shots-36-midday-2026-12-02.jpg"],
- "concepts": [
-  {"id": "a", "kind": "same-art", "from": "editor-art", "lead": "the editor's 3D isometric room, upscaled x8 and cut from its studio ground", "ground": "the colorist's deposit-slip butter", "display": "Unbounded 800 (claim), Satoshi 700 (kicker, tag)", "focal": "the room, the home inside the loan", "newMove": "keep-3d-room-on-a-deposit-slip", "why": "editor picked option a (same art, its own palette); the room is the household that pays the bill"}
+ "size": [
+  1080,
+  1350
  ],
- "moves": ["keep-3d-room-on-a-deposit-slip", "cut-from-studio-ground", "headline-in-two-weights-of-ink"],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/midday-2026-12-02/cover-bm-20261130-173110-shots-36-midday-2026-12-02.jpg"
+ ],
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "editor-art",
+   "lead": "the editor's 3D isometric room, upscaled x8 and cut from its studio ground",
+   "ground": "the colorist's deposit-slip butter",
+   "display": "Unbounded 800 (claim), Satoshi 700 (kicker, tag)",
+   "focal": "the room, the home inside the loan",
+   "newMove": "keep-3d-room-on-a-deposit-slip",
+   "why": "editor picked option a (same art, its own palette); the room is the household that pays the bill"
+  }
+ ],
+ "moves": [
+  "keep-3d-room-on-a-deposit-slip",
+  "cut-from-studio-ground",
+  "headline-in-two-weights-of-ink"
+ ],
  "newMove": "keep-3d-room-on-a-deposit-slip",
  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {"display": "Unbounded 800 (claim)", "body": "Satoshi 700 (kicker, tag)"},
+ "fonts": {
+  "display": "Unbounded 800 (claim)",
+  "body": "Satoshi 700 (kicker, tag)"
+ },
  "layers": [],
  "html": "poster.html",
  "facts": [
-  {"text": "25 or 50", "cite": "ET MPC article 2 Dec 2026 + ET FPI article: economists split between a 25 bps and a 50 bps hike; decision Fri 4 Dec"}
+  {
+   "text": "25 or 50",
+   "cite": "ET MPC article 2 Dec 2026 + ET FPI article: economists split between a 25 bps and a 50 bps hike; decision Fri 4 Dec"
+  }
  ],
  "credits": [],
  "caption": "",
@@ -27,7 +52,7 @@
   "focal": "the isometric home room under the headline",
   "oneThing": "the RBI's 25 or 50 bps call on Friday lands on the household's monthly EMI",
   "gap": "How much more is your home loan going to cost, and who else pays?",
-  "typePx": 170,
+  "typePx": 140,
   "contrast": 13,
   "score": 5,
   "style": "the editor's 3D isometric room render, kept, on a printed deposit-slip ground with one berry stamp word",
@@ -49,7 +74,11 @@
    "why": "the cover says who pays; the room is the borrower's home, the numbers (781, 1569, 788) come on the slides"
   },
   "inspiration": [
-   {"ref": "bookmark 20261130-173110-shots-36", "took": "the picture itself (keep)", "ours": "cut from its ground, our headline and deposit-slip colours"}
+   {
+    "ref": "bookmark 20261130-173110-shots-36",
+    "took": "the picture itself (keep)",
+    "ours": "cut from its ground, our headline and deposit-slip colours"
+   }
   ],
   "lineage": "bookmark 20261130-173110-shots-36 kept as it is (keep mode): upscaled x8 (Real-ESRGAN x4 twice), cut from its studio ground; no signature or mark seen in the original",
   "artwork": {
@@ -57,7 +86,12 @@
    "looked": "20261130-173110-shots-36 (isometric room), the 3D clay objects, the origami",
    "chose": "bm-20261130-173110-shots-36-midday-2026-12-02",
    "why": "a sealed home room carries 'who pays' for a home-loan story; the editor picked this option",
-   "taste": {"from": ["20261130-173110-shots-36"], "took": "the whole 3D room: light, material, isometric framing"}
+   "taste": {
+    "from": [
+     "20261130-173110-shots-36"
+    ],
+    "took": "the whole 3D room: light, material, isometric framing"
+   }
   },
   "world": {
    "place": "inside one household's home loan: a sealed room on a deposit slip",

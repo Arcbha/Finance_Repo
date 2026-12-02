@@ -54,20 +54,20 @@
   "why": "one giant ₹788 with the three EMIs: the whole stake on one slide, with our wordmark"
  },
  "ctaKind": "none",
+ "artShelf": {
+  "bookmark": "20261130-173110-shots-36",
+  "why": "the editor's 3D isometric room: a sealed home, the household inside the loan, fits a post on who pays for the rate decision; kept, upscaled and cut from its ground"
+ },
  "practical": {
   "companies": [
-   "HDFC Bank Limited",
    "State Bank of India",
    "ICICI Bank Limited",
-   "LIC Housing Finance Limited",
-   "Bajaj Housing Finance Limited"
+   "LIC Housing Finance Limited"
   ],
   "named": [
-   "HDFC Bank Limited",
    "State Bank of India",
    "ICICI Bank Limited",
-   "LIC Housing Finance Limited",
-   "Bajaj Housing Finance Limited"
+   "LIC Housing Finance Limited"
   ],
   "effectSlide": 6,
   "fallback": {
@@ -77,9 +77,7 @@
   "moves": [
    "State Bank of India -2.47% (30 Nov to 1 Dec 2026)",
    "ICICI Bank Limited -2.32%",
-   "HDFC Bank Limited -0.71%",
-   "LIC Housing Finance Limited +2.99%",
-   "Bajaj Housing Finance Limited +0.45%"
+   "LIC Housing Finance Limited +2.99%"
   ]
  },
  "coverTest": {
@@ -88,7 +86,7 @@
   "focal": "the isometric home room under the headline",
   "oneThing": "the RBI's 25 or 50 bps call on Friday lands on the household's monthly EMI",
   "gap": "How much more is your home loan going to cost, and who else pays?",
-  "typePx": 170,
+  "typePx": 140,
   "contrast": 13,
   "score": 5,
   "style": "the editor's 3D isometric room render, kept, on a printed deposit-slip ground with one berry stamp word",
@@ -191,13 +189,10 @@
    "source": "editor-art: room crop + type",
    "cite": "notes.md EMI rupee maths (own formula; second check: any bank EMI calculator at 8%/20y/₹50 lakh)",
    "copy": [
-    "Say your home loan is ₹50 lakh, 20 years, at 8%",
-    "The second 25 bps costs",
-    "₹788",
-    "more a month.",
-    "Now: ₹41,822 a month.",
-    "+25 bps: ₹42,603, up ₹781.",
-    "+50 bps: ₹43,391, up ₹1,569."
+    "The second 25 bps costs ₹788 more a month.",
+    "Now your EMI is ₹41,822.",
+    "A 25 bps hike takes it to ₹42,603.",
+    "A 50 bps hike takes it to ₹43,391."
    ],
    "chromeInk": "dark",
    "chromeColors": {
@@ -241,13 +236,10 @@
    "insight": true,
    "cite": "notes.md rows 1, 2, 7 (ET MPC article + ET FPI/poll; SCC Online + Moneylife)",
    "copy": [
-    "This week",
     "The RBI decides on Friday.",
-    "Its rate panel met on Wednesday, 2 December, and gives its call on Friday, 4 December. The repo rate has been 5.50% since 7 October. Economists are split:",
-    "50 bps",
-    "ICRA and SBI Research",
-    "25 bps",
-    "Deloitte and Kotak Mutual Fund",
+    "The repo rate is what the RBI charges banks: 5.50% per year.",
+    "50 bps: ICRA and SBI Research.",
+    "25 bps: Deloitte and Kotak Mutual Fund.",
     "Follow The Rupee Magazine: Friday's decimal, turned into your monthly bill."
    ],
    "chromeInk": "dark",
@@ -269,12 +261,12 @@
    "look": "room-conduit-zoomed-as-the-rate-pipe",
    "slot": "explainer",
    "component": "REHOOK 1",
-   "kind": "data-art",
+   "kind": "sentence",
    "motif": "machine",
    "layout": "inset-zoom",
    "medium": "editor-art",
    "heading": "Hike to EMI in 3 months.",
-   "openLine": "Same hike, but not every bank gets it at the same speed.",
+   "openLine": "Banks get the same hike at different speeds.",
    "pays": "slide 5: the loan mix, 53% at ICICI Bank vs 28% at SBI",
    "source": "editor-art: a zoom into the room's red conduit",
    "art": "a framed zoom into the room's red conduit and cylinder: the pipe from the rate to your EMI",
@@ -282,12 +274,9 @@
    "chartArea": 0.5,
    "cite": "notes.md row 10 (RBI external-benchmark lending circular 4 Sep 2019; bank reset pages)",
    "copy": [
-    "From Friday's call to your EMI",
     "Hike to EMI in 3 months.",
-    "Loans tied to the repo rate (what the RBI charges banks) reset at least every 3 months.",
-    "Friday: the repo rate",
-    "Your EMI, within 3 months",
-    "Same hike, but not every bank gets it at the same speed."
+    "Loans tied to the repo rate reset at least every 3 months.",
+    "Banks get the same hike at different speeds."
    ],
    "chromeInk": "dark",
    "chromeColors": {
@@ -313,7 +302,7 @@
    "motif": "bars",
    "layout": "split-vertical",
    "medium": "editor-art",
-   "heading": "The loan mix sets the margin.",
+   "heading": "The loan mix sets the speed.",
    "openLine": "What did the market do going into Friday?",
    "pays": "slide 6: the closes of 1 Dec",
    "source": "editor-art: two bars cut from the room's orange door frame and conduit",
@@ -322,13 +311,9 @@
    "chartArea": 0.5,
    "cite": "notes.md row 11 (ICICI Bank Q4 FY25 disclosure; SBI chairman Feb 2025; dated, definitions differ)",
    "copy": [
-    "Same hike, different bank",
-    "The loan mix sets the margin.",
-    "ICICI Bank, March 2025",
-    "53%",
-    "State Bank of India, February 2025",
-    "28%",
-    "of loans follow the repo rate. The more of them, the faster a hike reaches the bank's income."
+    "The loan mix sets the speed.",
+    "53% of ICICI Bank Limited's loans follow the repo rate (March 2025).",
+    "28% of State Bank of India's loans do (February 2025)."
    ],
    "chromeInk": "light",
    "chromeColors": {
@@ -349,29 +334,23 @@
    "look": "closes-as-bars-cut-from-the-room",
    "slot": "proof",
    "component": "BODY 3",
-   "kind": "data-art",
+   "kind": "chart",
    "motif": "bars",
    "layout": "cards-grid",
    "medium": "editor-art",
-   "heading": "Lenders moved into the meeting.",
+   "heading": "Lenders moved before the RBI did.",
    "openLine": "So what happens on Friday?",
    "pays": "slide 7: what to watch",
    "source": "data: NSE + Yahoo closes, bars cut from the room",
    "art": "five closes as bars off a centre line, loss bars from the room's conduit, gain bars from its white panel",
-   "artFact": "30 Nov to 1 Dec: SBI -2.47%, ICICI Bank -2.32%, HDFC Bank -0.71%, LIC Housing Finance +2.99%, Bajaj Housing Finance +0.45%",
+   "artFact": "30 Nov to 1 Dec: SBI -2.47%, ICICI Bank -2.32%, LIC Housing Finance +2.99%",
    "chartArea": 0.5,
-   "cite": "notes.md row 15 (NSE + Yahoo agree to the paisa); rows 12-13 (HDFC Bank NIM 3.16%, ICICI Bank 4.18%)",
+   "cite": "notes.md row 15 (NSE + Yahoo agree to the paisa); row 11",
    "copy": [
-    "30 November to 1 December closes",
-    "Lenders moved into the meeting.",
-    "−2.47%",
-    "State Bank of India",
-    "ICICI Bank −2.32%",
-    "HDFC Bank −0.71%",
-    "LIC Housing Finance +2.99%",
-    "Bajaj Housing Finance +0.45%",
-    "July to September margins fell at HDFC Bank (3.16%) and ICICI Bank (4.18%), before the hike.",
-    "Lenders moved before the RBI did."
+    "Lenders moved before the RBI did.",
+    "State Bank of India's share fell 2.47%.",
+    "ICICI Bank Limited's share fell 2.32%.",
+    "LIC Housing Finance Limited's share rose 2.99%."
    ],
    "chromeInk": "dark",
    "chromeColors": {
@@ -392,11 +371,11 @@
    "look": "dated-rail-beside-the-room-door",
    "slot": "explainer",
    "component": "CLOSING",
-   "kind": "steps",
+   "kind": "sentence",
    "motif": "door",
    "layout": "timeline-rail",
    "medium": "editor-art",
-   "heading": "Friday is not the end.",
+   "heading": "Friday sets the next three months.",
    "openLine": "",
    "pays": "slide 8: the follow slide",
    "source": "editor-art: the room's door cut from the render",
@@ -404,16 +383,10 @@
    "artFact": "Fri 4 Dec decision; repo-linked loans reset within 3 months; Oct-Dec bank results in January; Bisen (Kotak Mutual Fund) sees the repo near 6.25%",
    "cite": "notes.md rows 1, 7, 10",
    "copy": [
-    "What to watch next",
-    "Friday is not the end.",
-    "Fri 4 Dec",
-    "The number and the stance.",
-    "By March",
-    "Your loan's first reset.",
-    "January",
-    "First bank results since the hike.",
-    "Later",
-    "Kotak Mutual Fund's Abhishek Bisen sees the repo near 6.25%.",
+    "Friday sets the next three months.",
+    "The RBI gives the number and the stance on Friday 4 December.",
+    "Your loan gets its first reset by March.",
+    "Kotak Mutual Fund sees 6.25% per year.",
     "Friday's number is one decimal. The EMI is yours, the margin is the bank's."
    ],
    "chromeInk": "light",
@@ -457,5 +430,5 @@
    ]
   }
  ],
- "caption": "Friday's RBI call: 25 or 50, who pays?\n\nThe RBI's rate panel decides on Friday 4 December. The repo rate has been 5.50% since 7 October. ICRA and SBI Research expect a 50 bps hike; Deloitte and Kotak Mutual Fund expect 25 bps.\n\nOn a ₹50 lakh, 20-year loan at 8% (an example), the EMI is ₹41,822. A 25 bps hike adds ₹781 a month; 50 bps adds ₹1,569. The second 25 bps is worth ₹788 a month. Loans tied to the repo rate reset at least every 3 months.\n\nBanks differ: 53% of ICICI Bank's loans follow the repo or another external benchmark (March 2025) against 28% at State Bank of India (February 2025). From 30 November to 1 December, State Bank of India fell 2.47%, ICICI Bank 2.32% and HDFC Bank 0.71%, while LIC Housing Finance rose 2.99%.\n\nCover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
+ "caption": "Friday's RBI call: 25 or 50, who pays?\n\nThe RBI's rate panel decides on Friday 4 December. The repo rate has been 5.50% since 7 October. ICRA and SBI Research expect a 50 bps hike; Deloitte and Kotak Mutual Fund expect 25 bps.\n\nOn a ₹50 lakh, 20-year loan at 8% (an example), the EMI is ₹41,822. A 25 bps hike adds ₹781 a month; 50 bps adds ₹1,569. The second 25 bps is worth ₹788 a month. Loans tied to the repo rate reset at least every 3 months.\n\nBanks differ: 53% of ICICI Bank's loans follow the repo or another external benchmark (March 2025) against 28% at State Bank of India (February 2025). From 30 November to 1 December, State Bank of India fell 2.47% and ICICI Bank Limited 2.32%, while LIC Housing Finance Limited rose 2.99%.\n\nCover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice."
 }
