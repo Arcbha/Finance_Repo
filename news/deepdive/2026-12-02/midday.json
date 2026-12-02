@@ -1,144 +1,147 @@
 {
- "date": "2026-12-02",
- "edition": "midday",
- "status": "menu",
- "made": "2026-12-02T12:00:00+05:30",
- "decide_by": "2026-12-02T12:30:00+05:30",
- "excluded": [
-  {
-   "subject": "Warren Buffett's death",
-   "why": "pre-market lead; post-market candidate"
-  },
-  {
-   "subject": "Record $16bn FPI equity inflow",
-   "why": "pre-market data slide (only its bond side is used, c1)"
-  },
-  {
-   "subject": "Rupee and RBI's oil-PSU dollar order",
-   "why": "pre-market slide"
-  },
-  {
-   "subject": "Tata Steel / APL Apollo deal rework",
-   "why": "pre-market slide, post-market candidate"
-  },
-  {
-   "subject": "Lenskart block deal",
-   "why": "pre-market slide"
-  },
-  {
-   "subject": "Nvidia rebound",
-   "why": "pre-market slide"
-  },
-  {
-   "subject": "GST collections, November 2026",
-   "why": "midday deep dive of 2026-12-01"
-  },
-  {
-   "subject": "India-US trade deal",
-   "why": "midday deep dive of 2026-11-30"
-  },
-  {
-   "subject": "Tata Sons",
-   "why": "midday deep dive of 2026-11-29"
-  }
- ],
- "top": "c1",
- "candidates": [
-  {
-   "id": "c1",
-   "lens": "macro",
-   "subject": "RBI rate hike on Friday: 25 or 50 bps",
-   "title": "Friday's RBI call: who pays for 25 vs 50 bps",
-   "why_today": "The MPC began its three-day meeting today; Sensex and Nifty are falling into the verdict on Friday.",
-   "angle": "Not the inflation story again: the mechanics of the vote itself, 25 vs 50 bps on your EMI, the 10-year at 7.29%, bank margins and rate-sensitive stocks, and why foreign money took equities but skipped bonds.",
-   "not_a_repeat": "Exception candidate (DEEPDIVE 3). The 28 Nov evening deep dive explained the 6% breach; this one starts from the live MPC meeting and the decision's consequences (EMI, yields, banks, housing finance) and must not retell CPI. Named listed banks/HFCs and their moves required on build.",
-   "figures": [
-    "GDP 7.9% in Q2 FY27",
-    "10-year yield 7.29%, US 10-year about 4.98%",
-    "FPI bond buying Rs 4,785 cr vs about $16bn in equities"
-   ],
-   "sources": [
+  "date": "2026-12-02",
+  "edition": "midday",
+  "status": "auto",
+  "made": "2026-12-02T12:00:00+05:30",
+  "decide_by": "2026-12-02T12:30:00+05:30",
+  "excluded": [
     {
-     "outlet": "Economic Times",
-     "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms"
+      "subject": "Warren Buffett's death",
+      "why": "pre-market lead; post-market candidate"
     },
     {
-     "outlet": "Economic Times",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/fpi-inflows-surge-in-stocks-but-indian-bonds-miss-out/articleshow/136353032.cms"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "lens": "stock",
-   "subject": "MTAR Technologies",
-   "title": "One US customer is 60% of this stock",
-   "why_today": "Up 33% in five sessions, 20% upper circuit on Tuesday, on reports SpaceX will power its Starbase data centre with Bloom Energy fuel cells.",
-   "angle": "A small Hyderabad engineering firm as a hidden tier-2 play on the AI power crunch: what it makes for Bloom, why one client is 55-65% of revenue, and what a 235% climb off the low already prices in.",
-   "not_a_repeat": "Not in pre- or post-market picks; an unbuilt candidate on 1 Dec, now with fresh news.",
-   "figures": [
-    "+33% in 5 sessions, high ₹7,500",
-    "Bloom 55-65% of revenue",
-    "14% below 52-week high ₹8,714.95"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/bloom-energy-space-x-elon-musk-link-multibagger-mtar-technologies-share-price-up-33-in-5-days-why-buy-or-avoid-11796185900322.html"
+      "subject": "Record $16bn FPI equity inflow",
+      "why": "pre-market data slide (only its bond side is used, c1)"
     },
     {
-     "outlet": "MTAR Technologies / BSE filings (primary, confirm revenue share at build)",
-     "url": "https://www.bseindia.com"
-    }
-   ]
-  },
-  {
-   "id": "c3",
-   "lens": "sector",
-   "subject": "Gold-loan lenders",
-   "title": "Gold slumps, lenders post auction notices",
-   "why_today": "Bajaj Finance and Fedbank Financial Services ran multi-page auction notices on Tuesday as pledged gold lost value.",
-   "angle": "How a gold loan works, why a falling price thins the loan-to-value cushion, who is exposed (banks vs NBFCs) and what rating agencies say about downgrade risk.",
-   "not_a_repeat": "Gold price moves appear in roundups; the lender-stress mechanism is not covered.",
-   "figures": [
-    "Gold support level $3,500 watched",
-    "Lender names and exposure from auction notices and filings: confirm on build",
-    "RBI loan-to-value cap: confirm on build"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/industry/banking/banks-and-nbfcs-flood-newspapers-with-gold-auction-notices-as-prices-slip-and-stress-mounts-11796133081162.html"
+      "subject": "Rupee and RBI's oil-PSU dollar order",
+      "why": "pre-market slide"
     },
     {
-     "outlet": "RBI gold-loan rules / company filings (primary; confirm at build, add ET or rating-agency note)",
-     "url": "https://www.rbi.org.in"
-    }
-   ]
-  },
-  {
-   "id": "c4",
-   "lens": "sector",
-   "subject": "Indian IT services",
-   "title": "IT is sold as the AI trade moves abroad",
-   "why_today": "TCS fell 1.81% and Tech Mahindra 1.87% in today's sell-off; analysts cite money rotating to US and Korea AI plays and a stronger rupee.",
-   "angle": "Why a stronger rupee and a revived global AI trade hurt Indian IT at once: revenue in dollars, costs in rupees, and where the money went.",
-   "not_a_repeat": "Roundups mention Nvidia and the index fall only; no IT-sector read.",
-   "figures": [
-    "TCS -1.81%, Tech Mahindra -1.87% today",
-    "rupee up 4%+ from May record low",
-    "Nifty -0.98% on Tuesday"
-   ],
-   "sources": [
-    {
-     "outlet": "Mint",
-     "url": "https://www.livemint.com/market/stock-market-news/why-are-sensex-nifty-50-falling-today-3-key-triggers-behind-d-street-sell-off-titan-tcs-among-top-laggards-11796184512740.html"
+      "subject": "Tata Steel / APL Apollo deal rework",
+      "why": "pre-market slide, post-market candidate"
     },
     {
-     "outlet": "Economic Times",
-     "url": "https://economictimes.indiatimes.com/markets/bonds/fpi-inflows-surge-in-stocks-but-indian-bonds-miss-out/articleshow/136353032.cms"
+      "subject": "Lenskart block deal",
+      "why": "pre-market slide"
+    },
+    {
+      "subject": "Nvidia rebound",
+      "why": "pre-market slide"
+    },
+    {
+      "subject": "GST collections, November 2026",
+      "why": "midday deep dive of 2026-12-01"
+    },
+    {
+      "subject": "India-US trade deal",
+      "why": "midday deep dive of 2026-11-30"
+    },
+    {
+      "subject": "Tata Sons",
+      "why": "midday deep dive of 2026-11-29"
     }
-   ]
-  }
- ]
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "macro",
+      "subject": "RBI rate hike on Friday: 25 or 50 bps",
+      "title": "Friday's RBI call: who pays for 25 vs 50 bps",
+      "why_today": "The MPC began its three-day meeting today; Sensex and Nifty are falling into the verdict on Friday.",
+      "angle": "Not the inflation story again: the mechanics of the vote itself, 25 vs 50 bps on your EMI, the 10-year at 7.29%, bank margins and rate-sensitive stocks, and why foreign money took equities but skipped bonds.",
+      "not_a_repeat": "Exception candidate (DEEPDIVE 3). The 28 Nov evening deep dive explained the 6% breach; this one starts from the live MPC meeting and the decision's consequences (EMI, yields, banks, housing finance) and must not retell CPI. Named listed banks/HFCs and their moves required on build.",
+      "figures": [
+        "GDP 7.9% in Q2 FY27",
+        "10-year yield 7.29%, US 10-year about 4.98%",
+        "FPI bond buying Rs 4,785 cr vs about $16bn in equities"
+      ],
+      "sources": [
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/fpi-inflows-surge-in-stocks-but-indian-bonds-miss-out/articleshow/136353032.cms"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "stock",
+      "subject": "MTAR Technologies",
+      "title": "One US customer is 60% of this stock",
+      "why_today": "Up 33% in five sessions, 20% upper circuit on Tuesday, on reports SpaceX will power its Starbase data centre with Bloom Energy fuel cells.",
+      "angle": "A small Hyderabad engineering firm as a hidden tier-2 play on the AI power crunch: what it makes for Bloom, why one client is 55-65% of revenue, and what a 235% climb off the low already prices in.",
+      "not_a_repeat": "Not in pre- or post-market picks; an unbuilt candidate on 1 Dec, now with fresh news.",
+      "figures": [
+        "+33% in 5 sessions, high ₹7,500",
+        "Bloom 55-65% of revenue",
+        "14% below 52-week high ₹8,714.95"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/bloom-energy-space-x-elon-musk-link-multibagger-mtar-technologies-share-price-up-33-in-5-days-why-buy-or-avoid-11796185900322.html"
+        },
+        {
+          "outlet": "MTAR Technologies / BSE filings (primary, confirm revenue share at build)",
+          "url": "https://www.bseindia.com"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "sector",
+      "subject": "Gold-loan lenders",
+      "title": "Gold slumps, lenders post auction notices",
+      "why_today": "Bajaj Finance and Fedbank Financial Services ran multi-page auction notices on Tuesday as pledged gold lost value.",
+      "angle": "How a gold loan works, why a falling price thins the loan-to-value cushion, who is exposed (banks vs NBFCs) and what rating agencies say about downgrade risk.",
+      "not_a_repeat": "Gold price moves appear in roundups; the lender-stress mechanism is not covered.",
+      "figures": [
+        "Gold support level $3,500 watched",
+        "Lender names and exposure from auction notices and filings: confirm on build",
+        "RBI loan-to-value cap: confirm on build"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/industry/banking/banks-and-nbfcs-flood-newspapers-with-gold-auction-notices-as-prices-slip-and-stress-mounts-11796133081162.html"
+        },
+        {
+          "outlet": "RBI gold-loan rules / company filings (primary; confirm at build, add ET or rating-agency note)",
+          "url": "https://www.rbi.org.in"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "sector",
+      "subject": "Indian IT services",
+      "title": "IT is sold as the AI trade moves abroad",
+      "why_today": "TCS fell 1.81% and Tech Mahindra 1.87% in today's sell-off; analysts cite money rotating to US and Korea AI plays and a stronger rupee.",
+      "angle": "Why a stronger rupee and a revived global AI trade hurt Indian IT at once: revenue in dollars, costs in rupees, and where the money went.",
+      "not_a_repeat": "Roundups mention Nvidia and the index fall only; no IT-sector read.",
+      "figures": [
+        "TCS -1.81%, Tech Mahindra -1.87% today",
+        "rupee up 4%+ from May record low",
+        "Nifty -0.98% on Tuesday"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/why-are-sensex-nifty-50-falling-today-3-key-triggers-behind-d-street-sell-off-titan-tcs-among-top-laggards-11796184512740.html"
+        },
+        {
+          "outlet": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/markets/bonds/fpi-inflows-surge-in-stocks-but-indian-bonds-miss-out/articleshow/136353032.cms"
+        }
+      ]
+    }
+  ],
+  "chosen": "c1",
+  "chosen_at": "2026-12-02T12:33:29+05:30",
+  "by": "scheduler"
 }
