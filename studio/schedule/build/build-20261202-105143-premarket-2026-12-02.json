@@ -3,8 +3,41 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-02T05:21:43.007Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-02T10:53:48+05:30",
-  "attempts": 1
+  "attempts": 1,
+  "account": "B",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "urnal, PLAYBOOK evidence and exemplar promotion didn't change, because this was a colour-only rate and `published` is unknown. - **Job closing:** I closed the job with `--force`, because the carousel desk gate would otherwise refuse a rate-only run. I didn't run any build, audit or desk-editor pass.",
+  "finished": "2026-12-02T11:07:25+05:30",
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "B"
+    ],
+    "by_account": {
+      "B": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 24,
+      "output": 4791,
+      "cache_read": 467947,
+      "cache_write": 83969,
+      "total": 556731
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-02T05:37:24+00:00",
+    "kind": "rate",
+    "total_pct": 82.0,
+    "runs": 3
+  }
 }
