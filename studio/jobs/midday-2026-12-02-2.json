@@ -32,17 +32,20 @@
    "stage": "adopted",
    "at": "2026-12-02T07:16:16Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-02T07:16:17Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "cover-options",
  "next": "editor picks a cover option in RM Inbox (or studio pick a after 60 min); then finish the cover loop + slides 4-8",
- "updated": "2026-12-02T07:16:16Z",
+ "updated": "2026-12-02T07:16:17Z",
  "branch": "main",
  "where": "github",
  "agent": "poster-artist",
- "progress": "3/3",
- "blocked": "COVER OPTIONS midday-2026-12-02-2: three options (a same art · b new palette · c wild) x first 3 slides as stills are in RM Inbox → Studio → Cover options; pick one. Note for the desk-editor: slide 3 states Buffett died 1 Dec 2026 aged 96 (F17, Mint+ET)."
+ "progress": "3/3"
 }
