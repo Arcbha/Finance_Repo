@@ -1,0 +1,19 @@
+{
+ "id": "provider-trial-postmarket-2026-12-02",
+ "started": "2026-12-03T12:00:14Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-03T12:00:14Z",
+   "note": "/carousel provider-trial-postmarket-2026-12-02"
+  }
+ ],
+ "command": "/carousel provider-trial-postmarket-2026-12-02",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "next": "Import the existing Sol and DeepSeek draft",
+ "updated": "2026-12-03T12:00:14Z",
+ "branch": "codex/studio-postmarket-provider-trial",
+ "where": "computer"
+}
