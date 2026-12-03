@@ -20,6 +20,7 @@ if [ ! -f "$auth_home/config.toml" ]; then
 fi
 export CODEX_HOME="$auth_home"
 npm install --global @openai/codex >/dev/null
+python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
 python3 engine/studio_models.py "$CODEX_HOME" > "$RUNNER_TEMP/studio-agent-models.json"
 coordinator=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["groups"]["B"]["coordinator"])')
 
