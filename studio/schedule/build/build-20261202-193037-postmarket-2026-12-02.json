@@ -3,11 +3,11 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-02T19:30:37+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
-  "started": "2026-12-03T19:32:23+05:30",
-  "attempts": 5,
+  "started": "2026-12-03T21:55:50+05:30",
+  "attempts": 6,
   "account": "main",
   "retry_at": "2026-12-03T20:34:18+05:30",
   "finished": "2026-12-03T19:34:26+05:30",
@@ -38,5 +38,5 @@
     "total_pct": 32.0,
     "runs": 6
   },
-  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 20:34 IST."
+  "provider": "claude"
 }
