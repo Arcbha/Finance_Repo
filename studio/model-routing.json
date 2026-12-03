@@ -1,0 +1,17 @@
+{
+  "active_group": "B",
+  "groups": {
+    "A": {
+      "provider": "claude"
+    },
+    "B": {
+      "provider": "codex",
+      "coordinator": "gpt-6.2-sol",
+      "roles": {
+        "sonnet": {"model": "gpt-6.2-sol", "effort": "medium"},
+        "opus": {"model": "gpt-6.2-astra", "effort": "medium"},
+        "haiku": {"model": "gpt-6.2-sol", "effort": "low"}
+      }
+    }
+  }
+}

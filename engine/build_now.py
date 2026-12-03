@@ -29,7 +29,7 @@ Session cost (editor 2026-11-30): `finish` stores /tmp/claude_cost.json (engine/
 job (studio/jobs/<slug>.json) and the post's entry in studio/previews/index.json, and appends studio/usage-runs.jsonl.
 """
 import json, os, re, sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -85,22 +85,35 @@ def waiting():
 
 
 COMBINED_PROVIDER = "codex-deepseek"
+CODEX_PROVIDER = "codex"
+PROVIDERS = ("claude", CODEX_PROVIDER, COMBINED_PROVIDER)
 
 
 def request_provider(request):
-    kind = request.get("kind")
-    if kind == "postmarket" and request.get("provider") == COMBINED_PROVIDER:
-        return COMBINED_PROVIDER
-    if kind not in ("revise", "resume", "continue") or not re.fullmatch(r"postmarket-\d{4}-\d{2}-\d{2}", request["slug"]):
-        return "claude"
-    for path in reversed(sorted(Q.glob(f"build-*-{request['slug']}.json"))):
+    kind, slug = request.get("kind"), request["slug"]
+    provider = request.get("provider")
+    if provider in ("claude", CODEX_PROVIDER) or (kind in ("postmarket", "revise", "resume", "continue") and provider == COMBINED_PROVIDER):
+        return provider
+    if request.get("status") in ("limited", "running", "retry"):
+        return "claude"  # Previously started legacy jobs omitted their provider.
+    if re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        job_path = ROOT / "studio/jobs" / f"{slug}.json"
         try:
-            candidate = json.loads(path.read_text())
+            blocked = json.loads(job_path.read_text()).get("status") == "blocked"
         except (OSError, ValueError):
-            continue
-        if candidate.get("kind") == "postmarket":
-            return COMBINED_PROVIDER if candidate.get("provider") == COMBINED_PROVIDER else "claude"
-    return "claude"
+            blocked = False
+        if kind in ("resume", "continue") or (kind == "revise" and blocked):
+            for path in reversed(sorted(Q.glob(f"build-*-{slug}.json"))):
+                try:
+                    candidate = json.loads(path.read_text())
+                except (OSError, ValueError):
+                    continue
+                if candidate.get("started"):
+                    previous = candidate.get("provider", "claude")
+                    if previous in PROVIDERS:
+                        return previous
+    routing = json.loads((ROOT / "studio/model-routing.json").read_text())
+    return routing["groups"][routing["active_group"]]["provider"]
 
 
 def cover_checkpoint(slug):
@@ -132,14 +145,15 @@ def prepare():
     resumed = r.get("status") in ("limited", "running", "retry")
     provider = request_provider(r)
     r.update(status="running", started=now(), attempts=r.get("attempts", 0) + 1)
-    if provider == COMBINED_PROVIDER:
-        r["provider"] = provider
+    r["provider"] = provider
     r.pop("error", None)
     wj(p, r)
     note = (r.get("note") or "")
     if r.get("verdict_rate"):
         note = f"{r['verdict_rate']} — {note}"
-    if resumed:
+    if resumed and provider == CODEX_PROVIDER:
+        note += " (resume the last unfinished studio stage from the saved files; retain the assigned Codex agent models)"
+    elif resumed:
         note += (" (this request failed on another Claude account before: continue from studio/jobs and the files on disk, don't redo finished stages, never repeat a paid step)"
                  if r.get("fail_retries") else
                  " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)")
@@ -202,18 +216,27 @@ def finish(rid, outcome):
     if acct:
         r["account"] = acct
     since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
-    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok" or (r.get("provider") == COMBINED_PROVIDER and outcome == "success"))
+    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok" or (r.get("provider") in (CODEX_PROVIDER, COMBINED_PROVIDER) and outcome == "success"))
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
         said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
-    if r.get("provider") == COMBINED_PROVIDER:
-        if cover_checkpoint(r["slug"]):
+    if r.get("provider") in (CODEX_PROVIDER, COMBINED_PROVIDER):
+        reset = Path("/tmp/codex_studio_reset")
+        if r["provider"] == CODEX_PROVIDER and reset.is_file():
+            try:
+                retry_at = datetime.fromisoformat(reset.read_text().strip()).astimezone(IST)
+            except ValueError:
+                retry_at = datetime.now(IST) + timedelta(hours=1)
+            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
+                     error=f"Codex reached a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
+        elif cover_checkpoint(r["slug"]):
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
-            r.update(status="failed", error=said or f"Codex + DeepSeek ended ({outcome}) before completing the build stage.")
+            name = "Codex" if r["provider"] == CODEX_PROVIDER else "Codex + DeepSeek"
+            r.update(status="failed", error=said or f"{name} ended ({outcome}) before completing the build stage.")
     elif status == "limited":
         import subprocess
         retry = subprocess.run([sys.executable, str(ROOT / "engine/accounts.py"), "retry_at"], capture_output=True, text=True).stdout.strip()

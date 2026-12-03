@@ -118,7 +118,7 @@ jobs:
           pip install -q -r requirements.txt 2>/dev/null || true
       - name: Claude builds the post
         id: claude
-        if: steps.req.outputs.slug != '' && steps.req.outputs.provider != 'codex-deepseek'
+        if: steps.req.outputs.slug != '' && steps.req.outputs.provider == 'claude'
         continue-on-error: true
         timeout-minutes: 130
         env:
@@ -172,11 +172,25 @@ jobs:
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
         run: bash engine/combined_postmarket_run.sh
+      - name: Group B Codex studio
+        id: codex
+        if: steps.req.outputs.slug != '' && steps.req.outputs.provider == 'codex'
+        continue-on-error: true
+        timeout-minutes: 130
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          GH_TOKEN: ${{ github.token }}
+          REQ: ${{ steps.req.outputs.id }}
+          ITEM: ${{ steps.req.outputs.item }}
+          SLUG: ${{ steps.req.outputs.slug }}
+          KIND: ${{ steps.req.outputs.kind }}
+          NOTE: ${{ steps.req.outputs.note }}
+        run: bash engine/codex_studio_run.sh
       - name: Check and record
         if: always() && steps.req.outputs.slug != ''
         env:
           HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
-        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.req.outputs.provider == 'codex-deepseek' && steps.combined.outcome || steps.claude.outcome }}" || true
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.req.outputs.provider == 'codex' && steps.codex.outcome || steps.req.outputs.provider == 'codex-deepseek' && steps.combined.outcome || steps.claude.outcome }}" || true
       - name: Save to main
         if: always() && steps.req.outputs.slug != ''
         env:
