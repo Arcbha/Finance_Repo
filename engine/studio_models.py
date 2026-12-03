@@ -12,18 +12,34 @@ def routing():
     return json.loads((ROOT / "studio/model-routing.json").read_text())
 
 
-def build_agents(codex_home):
+def role_definitions():
     import yaml
 
-    config = routing()["groups"]["B"]
-    includes = {}
+    roles = {}
     for path in sorted((ROOT / ".claude/agents").glob("*.md")):
         header, body = path.read_text().removeprefix("---\n").split("\n---\n", 1)
         role = yaml.safe_load(header)
         name = role["name"]
-        if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or name in includes:
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", name) or name in roles:
             raise ValueError(f"Invalid or repeated studio agent name: {name}")
-        model = config["roles"][role["model"]]
+        roles[name] = {**role, "instructions": body.strip()}
+    return roles
+
+
+def role_matrix(group, roles):
+    config = routing()["groups"][group]
+    return {name: {"provider": "codex", **config["roles"][role["model"]]}
+            for name, role in roles.items()}
+
+
+def build_agents(codex_home, group="B"):
+    roles = role_definitions()
+    matrix = role_matrix(group, roles)
+    includes = {}
+    for name, role in roles.items():
+        model = matrix[name]
+        if model["provider"] != "codex":
+            continue
         includes[name] = {
             "name": name,
             "description": role["description"],
@@ -33,11 +49,14 @@ def build_agents(codex_home):
                 f"You are the {name} studio agent. Apply this role's playbook. "
                 "References to Claude tools describe the equivalent Codex capability. "
                 "Read referenced slash commands and skills from their repository files. "
-                "Stay on the requested stage and return evidence of your work.\n\n" + body.strip()
+                "Stay on the requested stage and return evidence of your work.\n\n" + role["instructions"]
             ),
         }
     output = codex_home / "agents"
     output.mkdir(parents=True, exist_ok=True)
+    for name in matrix.keys() - includes.keys():
+        # A persistent self-hosted Codex home may still have Group B's definitions.
+        (output / f"{name}.toml").unlink(missing_ok=True)
     for name, data in includes.items():
         (output / f"{name}.toml").write_text("".join(
             f"{key} = {json.dumps(value, ensure_ascii=False)}\n"
@@ -71,7 +90,7 @@ def report_agent_models(codex_home, since, expected):
     return seen
 
 
-def record_result(codex_home, directory, status):
+def record_result(codex_home, directory, status, group="B"):
     events = []
     for line in (directory / "codex-studio-events.jsonl").read_text(errors="replace").splitlines():
         try:
@@ -103,7 +122,7 @@ def record_result(codex_home, directory, status):
             print("Codex could not authenticate with the stored login.")
         else:
             print(f"Codex CLI exited with status {status}.")
-        Path("/tmp/claude.txt").write_text(f"Group B Codex CLI exited with status {status}.")
+        Path("/tmp/claude.txt").write_text(f"Group {group} Codex CLI exited with status {status}.")
     else:
         result = directory / "codex-studio-result.md"
         if result.is_file():
@@ -112,13 +131,35 @@ def record_result(codex_home, directory, status):
         (directory / name).unlink(missing_ok=True)
 
 
+def verify_group_c(directory, request_id, kind):
+    state_path = directory / "studio-group-c-result.json"
+    request = json.loads((ROOT / "studio/schedule/build" / f"{request_id}.json").read_text())
+    state = (json.loads(state_path.read_text()) if state_path.is_file()
+             else {"models": request.get("role_models_used", {})})
+    if state.get("error"):
+        raise SystemExit(state["error"])
+    required = {
+        "premarket": "poster-artist", "postmarket": "poster-artist", "midday": "poster-artist",
+        "evening": "poster-artist", "carousel": "poster-artist", "poster": "poster-artist", "reel": "builder",
+    }.get(kind)
+    if required and state["models"].get(required) != role_matrix("C", role_definitions())[required]["model"]:
+        error = f"Group C did not complete the assigned {required} stage."
+        state_path.write_text(json.dumps({**state, "error": error}))
+        raise SystemExit(error)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("codex_home", type=Path)
+    parser.add_argument("--group", choices=("B", "C"), default="B")
     parser.add_argument("--result", nargs=2, metavar=("DIRECTORY", "STATUS"))
+    parser.add_argument("--verify-group-c", nargs=3, metavar=("DIRECTORY", "REQUEST", "KIND"))
     args = parser.parse_args()
-    if args.result is None:
-        print(json.dumps(build_agents(args.codex_home), indent=2))
+    if args.verify_group_c is not None:
+        directory, request_id, kind = args.verify_group_c
+        verify_group_c(Path(directory), request_id, kind)
+    elif args.result is None:
+        print(json.dumps(build_agents(args.codex_home, args.group), indent=2))
     else:
         directory, status = args.result
-        record_result(args.codex_home, Path(directory), int(status))
+        record_result(args.codex_home, Path(directory), int(status), args.group)

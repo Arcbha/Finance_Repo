@@ -172,13 +172,19 @@ jobs:
           KIND: ${{ steps.req.outputs.kind }}
           NOTE: ${{ steps.req.outputs.note }}
         run: bash engine/combined_postmarket_run.sh
-      - name: Group B Codex studio
+      - name: Studio Groups B and C
         id: codex
-        if: steps.req.outputs.slug != '' && steps.req.outputs.provider == 'codex'
+        if: steps.req.outputs.slug != '' && (steps.req.outputs.provider == 'codex' || steps.req.outputs.provider == 'hybrid')
         continue-on-error: true
         timeout-minutes: 130
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          STUDIO_MODEL_GROUP: ${{ steps.req.outputs.provider == 'hybrid' && 'C' || 'B' }}
+          OAUTH_SECRET: ${{ steps.req.outputs.provider == 'hybrid' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          KEY_SECRET: ${{ steps.req.outputs.provider == 'hybrid' && secrets.ANTHROPIC_API_KEY || '' }}
+          CLAUDE_TOKEN_A: ${{ steps.req.outputs.provider == 'hybrid' && secrets.CLAUDE_TOKEN_A || '' }}
+          CLAUDE_TOKEN_B: ${{ steps.req.outputs.provider == 'hybrid' && (secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2) || '' }}
+          DEEPSEEK_API_KEY: ${{ steps.req.outputs.provider == 'hybrid' && secrets.DEEPSEEK_API_KEY || '' }}
           GH_TOKEN: ${{ github.token }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
@@ -190,7 +196,7 @@ jobs:
         if: always() && steps.req.outputs.slug != ''
         env:
           HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
-        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.req.outputs.provider == 'codex' && steps.codex.outcome || steps.req.outputs.provider == 'codex-deepseek' && steps.combined.outcome || steps.claude.outcome }}" || true
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ (steps.req.outputs.provider == 'codex' || steps.req.outputs.provider == 'hybrid') && steps.codex.outcome || steps.req.outputs.provider == 'codex-deepseek' && steps.combined.outcome || steps.claude.outcome }}" || true
       - name: Save to main
         if: always() && steps.req.outputs.slug != ''
         env:
@@ -221,8 +227,8 @@ jobs:
         run: |
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
           if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
-      - name: Refresh DeepSeek balance after the combined build
-        if: always() && steps.req.outputs.provider == 'codex-deepseek'
+      - name: Refresh DeepSeek balance
+        if: always() && (steps.req.outputs.provider == 'codex-deepseek' || steps.req.outputs.provider == 'hybrid')
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
