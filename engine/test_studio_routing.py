@@ -4,15 +4,18 @@ import json
 import os
 from pathlib import Path
 import shutil
-import socket
+import sys
 import tempfile
 import threading
 import tomllib
 import unittest
 from unittest.mock import patch
 
-from engine import build_now
-from engine import studio_builder, studio_models, studio_role
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_now
+import studio_builder
+import studio_models
+import studio_role
 
 
 class StudioRoutingTests(unittest.TestCase):
@@ -83,6 +86,20 @@ class StudioRoutingTests(unittest.TestCase):
         self.assertEqual(opus.call_args.args[3], "opus")
         self.assertEqual(builder.call_args.args[3], "deepseek-flash")
         self.assertNotIn("KEY_SECRET", builder.call_args.args[-1])
+
+    def test_opus_waits_for_the_later_window_on_each_account(self):
+        now = datetime.now(timezone.utc)
+        main_reset = now + timedelta(hours=3)
+        outlook_reset = now + timedelta(days=2)
+        readings = {
+            "main": {"session": {"left": 100}, "weekly": {"left": 0, "resets_at": main_reset.isoformat()}},
+            "B": {"session": {"left": 100}, "weekly": {"left": 0, "resets_at": outlook_reset.isoformat()}},
+        }
+        state = {"accounts": {"main": {"retry_at": main_reset.isoformat()},
+                              "B": {"retry_at": (now + timedelta(hours=1)).isoformat()}}}
+        with patch("accounts._readings", return_value=readings), patch("accounts.load", return_value=state):
+            self.assertEqual(studio_role.opus_retry_at({"KEY_SECRET": "test", "CLAUDE_TOKEN_B": "test"}),
+                             (main_reset + timedelta(minutes=2)).isoformat())
 
     def test_flash_reads_an_allowed_artifact_and_preserves_section_length(self):
         reel = self.root / "studio/reels/test"
