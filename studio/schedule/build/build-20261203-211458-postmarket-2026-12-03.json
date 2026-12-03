@@ -3,9 +3,11 @@
   "kind": "revise",
   "note": "Use Group B. Delegate the cover redesign to poster-artist (Astra), palette approval to colorist (Sol), and final reviews to their assigned Sol agents. Replace the basketball image with a visual that reads as banks selling ahead of the RBI decision on first glance. Preserve the verified figures and copy. Update slide 3 only where it needs to echo the new cover. Re-shoot the cover loop and run the normal audit, freshness and desk-editor review. Refresh Studio from the audited render.",
   "added": "2026-12-03T15:44:58.732Z",
-  "status": "running",
+  "status": "failed",
   "by": "rm-inbox",
   "started": "2026-12-03T21:17:08+05:30",
   "attempts": 1,
-  "provider": "codex"
+  "provider": "codex",
+  "error": "postmarket-2026-12-03 · revise · audit FAIL (render, freshness, desk-editor review and Studio refresh blocked by sandbox UID mapping error) · cover unchanged",
+  "finished": "2026-12-03T21:19:03+05:30"
 }
