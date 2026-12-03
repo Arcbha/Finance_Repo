@@ -9,6 +9,7 @@ else
   auth_home=$(mktemp -d "$RUNNER_TEMP/rm-codex.XXXXXX")
 fi
 umask 077
+rm -f /tmp/codex_studio_reset /tmp/claude.txt
 if [ ! -s "$auth_home/auth.json" ]; then
   : "${CODEX_AUTH_JSON:?Codex login secret is missing}"
   printf '%s' "$CODEX_AUTH_JSON" > "$auth_home/auth.json"

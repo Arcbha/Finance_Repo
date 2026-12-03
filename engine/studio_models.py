@@ -46,7 +46,32 @@ def build_agents(codex_home):
     return {name: agent["model"] for name, agent in includes.items()}
 
 
-def record_result(directory, status):
+def report_agent_models(codex_home, since, expected):
+    seen = set()
+    for rollout in (codex_home / "sessions").rglob("rollout-*.jsonl"):
+        if rollout.stat().st_mtime < since:
+            continue
+        role = None
+        for line in rollout.read_text(errors="replace").splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            payload = event.get("payload") or {}
+            if event.get("type") == "session_meta":
+                source = payload.get("source")
+                spawn = ((source.get("subagent") or {}).get("thread_spawn") or {}) if isinstance(source, dict) else {}
+                role = payload.get("agent_role") or spawn.get("agent_role")
+            if event.get("type") == "turn_context" and role in expected:
+                model = payload.get("model")
+                if isinstance(model, str) and re.fullmatch(r"[a-zA-Z0-9_.-]+", model):
+                    seen.add((role, model))
+    for role, model in sorted(seen):
+        print(f"Codex role: {role} used {model}")
+    return seen
+
+
+def record_result(codex_home, directory, status):
     events = []
     for line in (directory / "codex-studio-events.jsonl").read_text(errors="replace").splitlines():
         try:
@@ -57,6 +82,13 @@ def record_result(directory, status):
         item = event.get("item") or {}
         if item.get("type") in ("collab_tool_call", "multi_agent_tool_call"):
             print(f"Codex agent tool: {item.get('tool')} ({item.get('status')})")
+    expected = json.loads((directory / "studio-agent-models.json").read_text())
+    since = (directory / "codex-build-prompt.md").stat().st_mtime
+    mismatches = [(role, model) for role, model in report_agent_models(codex_home, since, expected)
+                  if model != expected[role]]
+    if mismatches and status == 0:
+        Path("/tmp/claude.txt").write_text("A named studio agent used the wrong Codex model.")
+        raise SystemExit("A named studio agent used the wrong Codex model.")
     if status:
         errors = " ".join(json.dumps(event) for event in events if event.get("type") in ("error", "turn.failed"))
         errors += (directory / "codex-studio.err").read_text(errors="replace")
@@ -89,4 +121,4 @@ if __name__ == "__main__":
         print(json.dumps(build_agents(args.codex_home), indent=2))
     else:
         directory, status = args.result
-        record_result(Path(directory), int(status))
+        record_result(args.codex_home, Path(directory), int(status))
