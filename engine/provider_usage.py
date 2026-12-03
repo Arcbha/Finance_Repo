@@ -99,7 +99,7 @@ def codex_usage():
             continue
         reset = item.get("resetsAt")
         windows.append({
-            "left": round(100 - used),
+            "left": round(100 - used, 2),
             "minutes": item.get("windowDurationMins"),
             "resets_at": datetime.fromtimestamp(reset, timezone.utc).isoformat()
             if isinstance(reset, (int, float)) and 0 < reset < 253402300799 else None,
@@ -109,20 +109,25 @@ def codex_usage():
     return {"windows": windows}
 
 
+def usage_snapshot(provider):
+    snapshot = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        snapshot.update(codex_usage() if provider == "codex" else deepseek_balance())
+    except urllib.error.HTTPError as exc:
+        print(f"{provider} usage unavailable (HTTP {exc.code})")
+        snapshot["unavailable"] = True
+    except (ValueError, OSError, queue.Empty):
+        print(f"{provider} usage unavailable")
+        snapshot["unavailable"] = True
+    return snapshot
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("provider", choices=("codex", "deepseek"))
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    snapshot = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    try:
-        snapshot.update(codex_usage() if args.provider == "codex" else deepseek_balance())
-    except urllib.error.HTTPError as exc:
-        print(f"{args.provider} usage unavailable (HTTP {exc.code})")
-        snapshot["unavailable"] = True
-    except (ValueError, OSError, queue.Empty):
-        print(f"{args.provider} usage unavailable")
-        snapshot["unavailable"] = True
+    snapshot = usage_snapshot(args.provider)
     args.output.write_text(json.dumps(snapshot, indent=2) + "\n")
 
 

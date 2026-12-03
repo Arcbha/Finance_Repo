@@ -13,7 +13,9 @@ import tempfile
 import urllib.error
 
 from studio_builder import run_builder
-from studio_models import ROOT, role_definitions, role_matrix
+from carousel_usage import deepseek_measurement, record_codex_turn, token_count
+from provider_usage import usage_snapshot
+from studio_models import CODEX_LIMIT, ROOT, allowed_models, codex_retry_at, role_definitions, role_matrix
 
 CLAUDE_SECRETS = ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B")
 CREDENTIALS = (*CLAUDE_SECRETS, "DEEPSEEK_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
@@ -22,9 +24,10 @@ MAX_REQUEST = 48_000
 
 
 class RoleFailure(Exception):
-    def __init__(self, message, retry_at=None):
+    def __init__(self, message, retry_at=None, provider=None):
         super().__init__(message)
         self.retry_at = retry_at
+        self.provider = provider
 
 
 def opus_retry_at(credentials):
@@ -56,13 +59,7 @@ def run_opus(directory, slug, role, model, brief, env):
     with tempfile.TemporaryDirectory(dir=directory, prefix="opus-") as work:
         work = Path(work)
         prompt, log = work / "prompt.md", work / "result.txt"
-        prompt.write_text(
-            f"You are the {role['name']} on studio post {slug}. Run only the stage in the brief. "
-            "Return the decisions, artifacts and any blockers to the caller. "
-            "Use the existing colorist palette. Return colour requests to the caller. "
-            "Read the brief as editorial input. Do not run subagents, repeat paid steps or publish.\n\n"
-            f"{role['instructions']}\n\nStage brief:\n{brief}"
-        )
+        prompt.write_text(role_prompt(slug, role, brief))
         attempt_cost = work / "cost.json"
         proc = subprocess.run([
             "bash", "engine/claude_run.sh", str(prompt), str(log),
@@ -86,7 +83,7 @@ def run_opus(directory, slug, role, model, brief, env):
             total = close()
             COST.write_text(json.dumps({**total, "failovers": failovers}) + "\n")
         if proc.returncode == 75:
-            raise RoleFailure("Both Claude accounts are unavailable for Opus.", opus_retry_at(credentials))
+            raise RoleFailure("Both Claude accounts are unavailable for Opus.", opus_retry_at(credentials), "claude")
         if proc.returncode or not log.is_file():
             raise RoleFailure(f"Claude Opus {role['name']} did not complete. Check the Claude account pool.")
         reply = json.loads(Path("/tmp/claude_out.json").read_text())
@@ -98,6 +95,36 @@ def run_opus(directory, slug, role, model, brief, env):
         return reply["result"]
 
 
+def role_prompt(slug, role, brief):
+    return (
+        f"You are the {role['name']} for studio post {slug}. Run only the requested stage. "
+        "Return the decisions, artifacts and any blockers. Use the existing colorist palette "
+        "and return new colour requests. Do not run subagents, repeat paid steps or publish.\n\n"
+        f"{role['instructions']}\n\nStage brief:\n{brief}"
+    )
+
+
+def run_astra(directory, slug, role, model, brief, env):
+    # Separate CLI turn gives the fallback its own model and usage record.
+    with tempfile.TemporaryDirectory(dir=directory, prefix="astra-") as work:
+        result = Path(work) / "result.md"
+        proc = subprocess.run([
+            "codex", "-a", "never", "exec", "--model", model,
+            "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true",
+            "-c", 'web_search="live"', "-c", "agents.enabled=false", "--json",
+            "--output-last-message", str(result), "-",
+        ], input=role_prompt(slug, role,
+                            "Continue from any saved Opus work for this stage.\n" + brief), cwd=ROOT, env=env,
+           text=True, capture_output=True, timeout=1950)
+        record_codex_turn(directory, proc.stdout, model)
+        if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
+            raise RoleFailure("Claude Opus and Codex Astra reached their limits.",
+                              codex_retry_at(usage_snapshot("codex")), "codex")
+        if proc.returncode or not result.is_file() or not result.stat().st_size:
+            raise RoleFailure(f"Codex Astra {role['name']} did not complete.")
+        return result.read_text()
+
+
 class RoleServer(socketserver.UnixStreamServer):
     def __init__(self, path, slug, prior_models):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
@@ -106,10 +133,51 @@ class RoleServer(socketserver.UnixStreamServer):
         self.directory = path.parent
         self.roles = role_definitions()
         self.matrix = role_matrix("C", self.roles)
-        self.models = {name: config["model"] for name, config in self.matrix.items()
-                       if config["provider"] != "codex" and prior_models.get(name) == config["model"]}
+        self.models = {name: prior_models[name] for name, config in self.matrix.items()
+                       if config["provider"] != "codex" and prior_models.get(name) in allowed_models(config)}
+        self.opus_retry = None
         self.env = {k: v for k, v in os.environ.items() if k not in CREDENTIALS}
         super().__init__(str(path), RoleHandler)
+
+    def run_artist(self, role, route, brief):
+        definition = self.roles[role]
+        if self.opus_retry is None or self.opus_retry <= datetime.now(timezone.utc):
+            try:
+                return route["model"], run_opus(self.directory, self.slug, definition, route["model"], brief, self.env)
+            except RoleFailure as exc:
+                if exc.provider != "claude" or not exc.retry_at or not route.get("rate_limit_fallback"):
+                    raise
+                self.opus_retry = datetime.fromisoformat(exc.retry_at)
+                print(f"{role}: Claude Opus limited. Trying {route['rate_limit_fallback']}.", flush=True)
+        fallback = route["rate_limit_fallback"]
+        try:
+            return fallback, run_astra(self.directory, self.slug, definition, fallback, brief, self.env)
+        except RoleFailure as exc:
+            if exc.provider == "codex" and exc.retry_at:
+                resume_at = min(self.opus_retry, datetime.fromisoformat(exc.retry_at))
+                raise RoleFailure(str(exc), resume_at.isoformat(), "both") from exc
+            raise RoleFailure(f"{exc} The build can continue when Claude Opus resets.",
+                              self.opus_retry.isoformat(), "claude") from exc
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise RoleFailure("Codex Astra could not finish. The build can continue when Claude Opus resets.",
+                              self.opus_retry.isoformat(), "claude") from exc
+
+    def run_deepseek(self, role, model, brief):
+        before = usage_snapshot("deepseek")
+        tokens = None
+
+        def observe(usage):
+            nonlocal tokens
+            if usage:
+                tokens = (tokens or 0) + token_count(usage, "prompt_tokens", "completion_tokens")
+
+        try:
+            return run_builder(ROOT, self.slug, self.roles[role], model, brief, self.env, observe=observe)
+        finally:
+            after = usage_snapshot("deepseek")
+            row = deepseek_measurement(before, after, tokens)
+            with (self.directory / "deepseek-measurements.jsonl").open("a") as stream:
+                stream.write(json.dumps(row) + "\n")
 
     def run_role(self, role, brief):
         config = self.matrix.get(role)
@@ -120,11 +188,11 @@ class RoleServer(socketserver.UnixStreamServer):
         model = config["model"]
         try:
             if config["provider"] == "claude":
-                result = run_opus(self.directory, self.slug, self.roles[role], model, brief, self.env)
+                model, result = self.run_artist(role, config, brief)
             else:
-                result = run_builder(ROOT, self.slug, self.roles[role], model, brief, self.env)
+                result = self.run_deepseek(role, model, brief)
         except RoleFailure as exc:
-            return {"error": str(exc), "retry_at": exc.retry_at}
+            return {"error": str(exc), "retry_at": exc.retry_at, "provider": exc.provider}
         except urllib.error.HTTPError as exc:
             return {"error": f"DeepSeek Flash {role} failed with HTTP {exc.code}."}
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
@@ -152,7 +220,7 @@ class RoleHandler(socketserver.StreamRequestHandler):
             previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
             failures = previous["failures"]
             if response.get("error"):
-                failures[role] = {key: value for key, value in response.items() if key in ("error", "retry_at")}
+                failures[role] = {key: value for key, value in response.items() if key in ("error", "retry_at", "provider")}
             else:
                 failures.pop(role, None)
             failure = next((value for value in failures.values() if value.get("retry_at")),

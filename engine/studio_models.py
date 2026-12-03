@@ -32,6 +32,10 @@ def role_matrix(group, roles):
             for name, role in roles.items()}
 
 
+def allowed_models(route):
+    return {route["model"], route.get("rate_limit_fallback")} - {None}
+
+
 def build_agents(codex_home, group="B"):
     roles = role_definitions()
     matrix = role_matrix(group, roles)
@@ -90,6 +94,16 @@ def report_agent_models(codex_home, since, expected):
     return seen
 
 
+CODEX_LIMIT = re.compile(r"usage.limit.reached|rate.limit.(?:exceeded|reached)|hit your usage limit|out of credits", re.I)
+
+
+def codex_retry_at(snapshot):
+    now = datetime.now(timezone.utc)
+    resets = [datetime.fromisoformat(window["resets_at"]) for window in snapshot.get("windows", [])
+              if window.get("left") == 0 and window.get("resets_at")]
+    return max((reset for reset in resets if reset > now), default=now + timedelta(hours=1)).isoformat()
+
+
 def record_result(codex_home, directory, status, group="B"):
     events = []
     for line in (directory / "codex-studio-events.jsonl").read_text(errors="replace").splitlines():
@@ -111,13 +125,9 @@ def record_result(codex_home, directory, status, group="B"):
     if status:
         errors = " ".join(json.dumps(event) for event in events if event.get("type") in ("error", "turn.failed"))
         errors += (directory / "codex-studio.err").read_text(errors="replace")
-        if re.search(r"usage.limit.reached|rate.limit.exceeded|hit your usage limit|out of credits", errors, re.I):
+        if CODEX_LIMIT.search(errors):
             snapshot = json.loads((directory / "codex-studio-usage.json").read_text())
-            now = datetime.now(timezone.utc)
-            resets = [datetime.fromisoformat(window["resets_at"]) for window in snapshot.get("windows", [])
-                      if window.get("left") == 0 and window.get("resets_at")]
-            retry = max((reset for reset in resets if reset > now), default=now + timedelta(hours=1))
-            Path("/tmp/codex_studio_reset").write_text(retry.isoformat())
+            Path("/tmp/codex_studio_reset").write_text(codex_retry_at(snapshot))
         elif re.search(r"401|invalid_grant|refresh_token|authentication", errors, re.I):
             print("Codex could not authenticate with the stored login.")
         else:
@@ -142,7 +152,7 @@ def verify_group_c(directory, request_id, kind):
         "premarket": "poster-artist", "postmarket": "poster-artist", "midday": "poster-artist",
         "evening": "poster-artist", "carousel": "poster-artist", "poster": "poster-artist", "reel": "builder",
     }.get(kind)
-    if required and state["models"].get(required) != role_matrix("C", role_definitions())[required]["model"]:
+    if required and state["models"].get(required) not in allowed_models(role_matrix("C", role_definitions())[required]):
         error = f"Group C did not complete the assigned {required} stage."
         state_path.write_text(json.dumps({**state, "error": error}))
         raise SystemExit(error)

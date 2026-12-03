@@ -228,8 +228,9 @@ def finish_codex(r, outcome, found, verdict, preview, said):
             r["role_models_used"] = state["models"]
             if state.get("retry_at"):
                 retry_at = datetime.fromisoformat(state["retry_at"]).astimezone(IST)
+                pause = state.get("error") or "Claude Opus is paused."
                 r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
-                         error=f"Claude Opus is paused on the account pool. Retry after {retry_at:%H:%M} IST.")
+                         error=f"{pause.rstrip('.')} · Retry after {retry_at:%H:%M} IST.")
             elif state.get("error"):
                 r.update(status="failed", error=state["error"])
     if r["status"] == "running":
@@ -295,6 +296,11 @@ def finish(rid, outcome):
         _record_cost(r, since)
     except Exception as e:      # noqa: BLE001 — the cost marker never fails a post
         print(f"· cost not recorded: {type(e).__name__}: {e}")
+    try:
+        from carousel_usage import record
+        record(rid, r, Path(os.environ.get("RUNNER_TEMP", "/tmp")), _cost_file())
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"· analytics not recorded: {type(exc).__name__}")
     wj(p, r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
 

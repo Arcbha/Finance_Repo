@@ -65,6 +65,7 @@ printf '\nProvider trial: read %s for Codex Sol editorial input when present. Us
 live=$!
 trap 'kill "$live" 2>/dev/null || true' EXIT
 
+python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/legacy-deepseek-before.json"
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
 export ANTHROPIC_AUTH_TOKEN="$DEEPSEEK_API_KEY"
 export ANTHROPIC_MODEL='deepseek-flash[1m]'
@@ -84,6 +85,7 @@ env -u GH_TOKEN claude -p "$(cat "$RUNNER_TEMP/build-prompt.md")" \
   "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(mv:*)" \
   "Bash(rm:*)" "Bash(find:*)" "Bash(grep:*)" "Bash(curl:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" \
   > "$RUNNER_TEMP/deepseek-build.json" 2> "$RUNNER_TEMP/deepseek-build.err" || rc=$?
+DEEPSEEK_API_KEY="$ANTHROPIC_AUTH_TOKEN" python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/legacy-deepseek-after.json"
 python3 engine/claude_cost.py text "$RUNNER_TEMP/deepseek-build.json" > /tmp/claude.txt
 if [ "${rc:-0}" -ne 0 ]; then
   tail -c 400 "$RUNNER_TEMP/deepseek-build.err" >> /tmp/claude.txt
