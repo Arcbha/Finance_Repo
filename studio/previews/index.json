@@ -559,29 +559,29 @@
    "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "B",
+    "account": "main",
     "accounts": [
-     "main",
-     "B"
+     "B",
+     "main"
     ],
     "by_account": {
-     "main": {
+     "B": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.1
+      "minutes": 0.0
      },
-     "B": {
+     "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
       "minutes": 0.0
      }
     },
-    "minutes": 0.1,
+    "minutes": 0.0,
     "failovers": 1,
-    "finished": "2026-12-02T23:41:49+00:00",
+    "finished": "2026-12-03T05:16:36+00:00",
     "kind": "revise",
     "total_pct": 32.0,
-    "runs": 3
+    "runs": 4
    }
   },
   {
