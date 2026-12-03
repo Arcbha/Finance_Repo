@@ -10,16 +10,20 @@
   {
    "stage": "picks",
    "at": "2026-12-03T12:21:41Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-03T12:23:27Z"
   }
  ],
  "command": "/postmarket 2026-12-03",
  "pipeline": "carousel",
  "status": "open",
- "stage": "picks",
+ "stage": "desk",
  "next": "artwork + carousel",
- "updated": "2026-12-03T12:21:41Z",
+ "updated": "2026-12-03T12:23:27Z",
  "branch": "main",
  "where": "github",
- "agent": "storyteller",
- "progress": "8/session"
+ "agent": "desk-editor",
+ "progress": "picks"
 }
