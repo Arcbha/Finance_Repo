@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-03T12:00:14Z",
    "note": "/carousel provider-trial-postmarket-2026-12-02"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-03T12:00:14Z"
   }
  ],
  "command": "/carousel provider-trial-postmarket-2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "Import the existing Sol and DeepSeek draft",
+ "stage": "render",
+ "next": "Run draft checks and generate Studio preview",
  "updated": "2026-12-03T12:00:14Z",
  "branch": "codex/studio-postmarket-provider-trial",
- "where": "computer"
+ "where": "computer",
+ "agent": "Codex Sol + DeepSeek Flash",
+ "progress": "8/8"
 }
