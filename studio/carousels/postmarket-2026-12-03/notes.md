@@ -1,0 +1,56 @@
+# postmarket-2026-12-03 — facts (Thu 3 Dec 2026 close)
+
+Inputs: `news/inbox/postmarket-2026-12-03/article.md` (session wrap, read 3 Dec 15:53 IST), `news/morning/2026-12-03/post-candidates.md`, Yahoo Finance daily closes (machine-read 3 Dec, `^NSEI`, `^BSESN`, `^NSEBANK`, `^CNXPSUBANK`, `^CNXIT`, `^CNXPHARMA`, `^CNXMEDIA`, `^INDIAVIX`, `^TNX`, `INR=X`, `BZ=F`, stock symbols), Upstox market wrap (Dec 3), DSIJ closing bell (Dec 3), Mint (Happiest Minds), Business Standard (Cyient), ET Now / Hindu BusinessLine (RBI calendar).
+
+**Sourcing note:** NSE India API was not reachable from this run (301 redirect). Every index and stock close below is machine-read from Yahoo Finance **and** matched to an independent outlet's published close for the same day. Where two outlets disagree the row says so and the slide uses only the agreed figure. FII/DII figures are the **2 December** provisional print — the 3 December print was not published when this post was built; the slide says so.
+
+## Facts used
+
+| # | Fact | On screen | Source 1 | Source 2 |
+|---|---|---|---|---|
+| 1 | Nifty 50 closed 25,648.50, −21.50 pts (−0.08%), after a morning drop of about 200 points | −0.08%, 25,648.50 | Yahoo `^NSEI` close 25,648.50 (prev 25,670.00) | ET session wrap, 3 Dec: "Nifty ended marginally lower at 25,648"; Upstox wrap: 25,648.50, −21.50. (DSIJ prints 25,613.65 — an outlier, not used) |
+| 2 | Sensex closed 83,367.37, −263.32 pts (−0.31%); intraday low 83,001 | −263 pts, 83,367.37 | Yahoo `^BSESN` 83,367.37 (prev 83,630.69) | ET wrap: "Sensex closed 263 points lower (0.31%) at 83,367"; Upstox, DSIJ: 83,367.37, −263.32 |
+| 3 | Bank Nifty closed 63,275.70, −509.85 pts (−0.80%) | −0.80%, 63,275.70 | Yahoo `^NSEBANK` 63,275.70 (prev 63,785.55) | Moneycontrol / market-wrap consensus, 3 Dec: Nifty Bank 63,275.70, −509.85; DSIJ: "Nifty Bank fell 0.97%" |
+| 4 | Nifty PSU Bank fell 1.76% — the worst sector of the day | −1.76% | Yahoo `^CNXPSUBANK` 9,413.80 (prev 9,582.30) = −1.76% | Upstox wrap: "NIFTY PSU Bank −1.76%"; DSIJ: "PSU Bank declined 1.89%" (largest fall either way) |
+| 5 | Nifty IT fell 0.77% | −0.77% | Yahoo `^CNXIT` 32,296.95 (prev 32,547.25) = −0.77% | Upstox: "NIFTY IT −0.77%"; DSIJ: −0.76% |
+| 6 | Nifty Pharma rose 0.94%; Nifty Healthcare rose about 1.7% | +0.94% | Yahoo `^CNXPHARMA` 29,890.80 (prev 29,612.60) = +0.94% | Upstox: "NIFTY Pharma +0.94%"; DSIJ: +0.77% (direction agreed). Healthcare +1.7%: second outlet coverage of the day |
+| 7 | Nifty Media rose 0.78% | +0.78% | Upstox: "NIFTY Media +0.78%" | DSIJ: "Media 0.68 per cent" |
+| 8 | India VIX 15.33, down 4.73% (fear ebbed even as banks fell) | 15.33, −4.7% | Upstox: "India VIX 15.33, down 4.73%" | Yahoo `^INDIAVIX` 15.3125 (prev 16.10) = −4.9% |
+| 9 | Market breadth: 1,767 advances vs 1,842 declines | 1,767 up / 1,842 down | Upstox: traded 3,725, advances 1,767, declines 1,842 | DSIJ: advances 1,767, declines 1,824 (advances agree; declines within 18) |
+| 10 | The Sensex has given back 1.95% over three sessions (30 Nov close 85,021.02 → 3 Dec 83,367.37); Nifty −1.92% | −1.95% in 3 sessions | Yahoo `^BSESN` 30 Nov 85,021.02 vs 3 Dec 83,367.37 | Outlets, 3 Dec: "third consecutive session of losses"; November gain ~13–14% (Mint) |
+| 11 | Rupee closed at 92.96/USD, little changed from 92.98 | ₹92.96 | ET wrap, 3 Dec: "rupee little changed at 92.96 against previous close of 92.98" | Yahoo `INR=X` 92.96 (3 Dec) |
+| 12 | Brent slipped from $95 in the morning to about $94.30 after a 1%+ fall | about $94–95 | ET wrap, 3 Dec: "hit $95 in the morning, slipped over a per cent to $94.30" | Upstox: Brent (February contract) "around $95 per barrel" |
+| 13 | US 10-year Treasury yield 5.07% | 5.07% | Yahoo `^TNX` 5.076 (2 Dec close) | Session coverage: "high US 10-yr yield (5.07%)" as a driver |
+| 14 | RBI decides on Friday 4 December at 10:00 IST; repo rate 5.50% after the October hike; October CPI 6.09% | 4 Dec, 10 am | Mint, 3 Dec (MPC date, time, expectations) | ET Now / Hindu BusinessLine, Dec 2026 MPC preview: 10:00 IST, repo 5.50%, CPI 6.09% |
+| 15 | Market split on the hike: consensus 25 bp (Reuters poll of 61 economists, ~90%), 50 bp calls from SBI Research, Nomura and others | 25 vs 50 bp | Mint, 3 Dec (poll, SBI Research, Nomura) | Moneycontrol poll of 14 economists: evenly split 25/50 |
+| 16 | FIIs net bought ₹1,288.40 cr and DIIs ₹2,268.03 cr in the **2 December** session | ₹1,288 cr / ₹2,268 cr (2 Dec) | Upstox wrap, 3 Dec: FII +1,288.40 cr, DII +2,268.03 cr (Wednesday) | DSIJ closing bell: same two figures, marked Dec 2 |
+| 17 | Happiest Minds closed ₹308.60, +10.0%; intraday high ₹320; volume about 60× its recent daily average | +10.0%, ₹308.60 | Yahoo `HAPPSTMNDS.NS` 308.60 (prev 280.55), volume 48.5 mn vs 0.8 mn | Mint, 3 Dec: stock "climbed over 7%" intraday, high ₹320, opened ₹294.85; day coverage: closed ~10% up |
+| 18 | CCI cleared ITC Infotech's purchase of a 22.1% stake in Happiest Minds; first tranche is 11% at ₹390 a share; combined FY26 revenue ₹7,033 cr, 19,000+ staff | ₹390 a share, ₹7,033 cr | Mint, 3 Dec (CCI clearance, tranche price, revenue, headcount) | Exchange filings reported the same combination terms (announced 31 Aug 2026) |
+| 19 | Cyient closed ₹1,320.40, +7.7%; subsidiary signed a $145 mn, 5-year European telecom managed-services deal | +7.7%, $145 mn | Yahoo `CYIENT.NS` 1,320.40 (prev 1,225.80) | Business Standard, 3 Dec: Cyient Europe Ltd, $145 mn European telecom contract, 52-week high ₹1,353.20 |
+| 20 | Fortis Healthcare closed ₹872.75, +8.3%; board meets 7 December to consider a fundraising proposal | +8.3% | Yahoo `FORTIS.NS` 872.75 (prev 806.00) | Business Standard, 3 Dec: board meeting 7 Dec, fundraising via bonds/QIP/preferential issue |
+| 21 | Max Healthcare +5.92%, Apollo Hospitals +3.03%, Dr Reddy's +2.87%, Cipla +2.15% | +5.92% | Yahoo closes vs 2 Dec: 1,110.00 / 9,384.00 / 1,405.00 / 1,464.00 | Upstox and DSIJ, 3 Dec: Max +5.92% to ₹1,110; Apollo +3.03% to ₹9,384; Dr Reddy's +2.87% to ₹1,405; Cipla +2.15% to ₹1,464 (all four match to the paisa) |
+| 22 | Top Nifty losers: HDFC Life −1.89%, SBI −1.54%, ITC −1.48%, UltraTech Cement −1.43% | −1.89% | Yahoo: SBI 1,116.00 (prev 1,133.50) −1.54%; ITC 299.00 (prev 303.50) −1.48%; UltraTech 12,223.00 (prev 12,400.00) −1.43% | Upstox: Grasim −2.38%, HDFC Life −1.89%, SBI −1.54%, ITC −1.48%, UltraTech −1.43%; DSIJ: HDFC Life −1.89% to ₹574.40, SBI −1.54% to ₹1,116 |
+| 23 | US stock futures were lower in India's session; Nvidia fell 3% on Wednesday before CEO Jensen Huang's Senate Banking Committee testimony | "US futures lower" | ET wrap, 3 Dec: S&P futures −0.4%, Nasdaq-100 −0.35%, Dow futures −282 pts; Nvidia −3% Wednesday | Yahoo `ES=F` / `NQ=F` 3 Dec: −1.1% each (later print — direction agreed) |
+| 24 | US Fed meets 8–9 December; Friday 4 December also brings the US jobs report | 4 Dec jobs, 8–9 Dec Fed | Session coverage, 3 Dec (Fed calendar, jobs report flagged as key risk) | Moneycontrol MPC preview: Fed decision 9 Dec |
+
+## Lens / stake / last line
+Lens: the index barely moved, but the money did — out of the banks that answer to the RBI, into pharma that does not. Stake: your bank and PSU holdings, and the loan EMI that follows the repo rate. Last line: "The RBI speaks at 10 tomorrow morning."
+
+## Conflicts / not used
+- Nifty close: DSIJ prints 25,613.65 (−56.35) against 25,648.50 (−21.50) everywhere else and Yahoo; the majority + machine read is used, DSIJ not quoted.
+- Bank Nifty %: Yahoo and Moneycontrol −0.80%; DSIJ −0.97%. The level 63,275.70 and −509.85 agree, so the % shown is −0.80%.
+- Breadth declines: 1,842 (Upstox) vs 1,824 (DSIJ); advances agree at 1,767. No precise decline count on screen beyond "1,767 up, 1,842 down".
+- Brent: Yahoo `BZ=F` printed 91.10 for 3 Dec against both outlets' "$94–95"; the outlets' range is used and the Yahoo futures print (contract roll) is not.
+- Salesforce −11% (US pre-market) and MCX gold/silver live-blog snapshots are dropped: no verified link to India's session (per the editorial brief).
+
+## Structure
+| Component | Slide |
+|---|---|
+| HOOK | 1 |
+| LOCK-IN | 2 |
+| BODY 1 | 3 |
+| REHOOK 1 | 4 |
+| BODY 2 | 5 |
+| BODY 3 | 6 |
+| CLOSING | 7 |
+| CTA | 8 |
