@@ -11,8 +11,13 @@ on:
         required: true
         default: false
         type: boolean
+      previous_brief_run:
+        description: Existing trial run ID whose DeepSeek draft should be reused
+        required: false
+        type: string
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: rm-codex-account
   cancel-in-progress: false
@@ -65,32 +70,60 @@ jobs:
           CODEX_HOME="$home" python engine/provider_usage.py codex "$RUNNER_TEMP/carousel/codex-before.json"
           python engine/provider_usage.py deepseek "$RUNNER_TEMP/carousel/deepseek-before.json"
       - name: Draft eight slides with DeepSeek Flash
+        if: inputs.previous_brief_run == ''
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           SESSION_FACTS: ${{ inputs.session_facts }}
         run: python engine/postmarket_provider_trial.py prepare "$RUNNER_TEMP/carousel"
+      - uses: actions/download-artifact@v4
+        if: inputs.previous_brief_run != ''
+        with:
+          name: postmarket-provider-trial
+          path: ${{ runner.temp }}/prior-carousel
+          run-id: ${{ inputs.previous_brief_run }}
+          github-token: ${{ github.token }}
+      - name: Reuse the previous DeepSeek draft
+        if: inputs.previous_brief_run != ''
+        env:
+          SESSION_FACTS: ${{ inputs.session_facts }}
+        run: |
+          python engine/postmarket_provider_trial.py reuse "$RUNNER_TEMP/carousel"
       - name: Build one carousel with GPT-6.2 Sol
         timeout-minutes: 12
         working-directory: ${{ runner.temp }}/carousel
         run: |
-          codex exec --skip-git-repo-check --ephemeral --sandbox workspace-write \
-            --model gpt-6.2-sol -c model_reasoning_effort=medium --json - > "$RUNNER_TEMP/codex-trial.jsonl" <<'PROMPT'
-          Build carousel.html in the current directory for one review-only post-market
-          carousel for The Rupee Magazine. Read facts.json (verified source of truth) and
-          brief.json (DeepSeek draft). Use the draft structure, checking every literal figure
-          and factual claim against facts.json. Omit unverified figures. Avoid buy/sell calls.
-          Keep source URLs out of the slides. Create eight vertically stacked HTML sections
-          with class "slide", each exactly 1080×1350 CSS px, with no overflow. The cover
-          must show the date from facts.json as "<day> <month> · Close". The sequence is cover, close, driver, sectors
-          or available market leadership, stock story, stocks in focus, what to watch, and a
-          standalone follow slide. Use distinct cover and driver artwork composed with CSS,
-          with a visual idea drawn from the lead story. Use typography that reads well on
-          mobile, warm paper and dark ink with muted crimson accents, and put "The Rupee
-          Magazine" on every slide. Add a subtle "Follow The Rupee Magazine" footer on slide
-          3 and a standalone follow request on slide 8. Make the HTML self-contained, offline
-          and static. Do not fetch assets, post, or touch other files. Work in one design pass.
+          cat > "$RUNNER_TEMP/carousel-schema.json" <<'JSON'
+          {"type":"object","properties":{"html":{"type":"string"}},"required":["html"],"additionalProperties":false}
+          JSON
+          {
+            cat <<'PROMPT'
+          Return one self-contained static HTML document in the html field. Use only
+          the session facts below, with the DeepSeek draft as the editorial starting
+          point. Check the draft against the facts and drop unsupported figures.
+          Build a review carousel for The Rupee Magazine. Eight vertically stacked
+          sections, each class="slide", exactly 1080px wide and 1350px tall, no
+          overflow. No external resources, scripts, links, tool calls or file edits.
+          The cover must show the date from the facts formatted "D Month · Close".
+          Sequence: cover, the close, the driver, sector or market leadership, one
+          company story, stocks in focus, what to watch, standalone follow slide.
+          Make the cover and driver slide visibly distinct using CSS-only artwork
+          derived from the lead story. Use a warm paper, ink and muted crimson palette,
+          mobile-readable type, wordmark on each slide, subtle follow line on slide 3,
+          and standalone follow line on slide 8. No source names or buy/sell calls.
+          Output compact but complete HTML using shared styling for all eight slides.
           PROMPT
-          test -s carousel.html
+            printf '\nSESSION FACTS\n'
+            cat facts.json
+            printf '\nDEEPSEEK DRAFT\n'
+            cat brief.json
+          } > "$RUNNER_TEMP/carousel-prompt.txt"
+          codex exec --skip-git-repo-check --ephemeral --sandbox read-only \
+            --model gpt-6.2-sol -c model_reasoning_effort=low --json \
+            --output-schema "$RUNNER_TEMP/carousel-schema.json" \
+            --output-last-message "$RUNNER_TEMP/codex-result.json" \
+            - < "$RUNNER_TEMP/carousel-prompt.txt" > "$RUNNER_TEMP/codex-trial.jsonl" || status=$?
+          python "$GITHUB_WORKSPACE/engine/postmarket_provider_trial.py" finalize "$RUNNER_TEMP/carousel"
+          test -z "$status" || echo "Codex exited $status after returning a carousel document."
       - name: Render eight slides
         run: python engine/postmarket_provider_trial.py render "$RUNNER_TEMP/carousel"
       - name: Read usage after trial

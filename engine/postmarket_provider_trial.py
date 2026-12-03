@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 
 from provider_usage import deepseek_request
@@ -43,6 +44,35 @@ def prepare(directory):
     }, indent=2))
 
 
+def reuse(directory):
+    prior = directory.with_name("prior-carousel")
+    if json.loads((prior / "facts.json").read_text()) != json.loads(os.environ["SESSION_FACTS"]):
+        raise SystemExit("The requested facts differ from the previous DeepSeek draft.")
+    for name in ("facts.json", "brief.json", "deepseek-run.json", "deepseek-before.json"):
+        shutil.copyfile(prior / name, directory / name)
+
+
+def finalize(directory):
+    run_dir = directory.parent
+    events_path = run_dir / "codex-trial.jsonl"
+    events = [json.loads(line) for line in events_path.read_text().splitlines() if line]
+    metrics = next((event.get("usage") for event in reversed(events)
+                    if event.get("type") == "turn.completed"), None)
+    (directory / "codex-run.json").write_text(json.dumps({
+        "model": "gpt-6.2-sol",
+        "usage": {key: value for key, value in (metrics or {}).items() if isinstance(value, int)},
+        "events": sorted({event["type"] for event in events if "type" in event}),
+    }, indent=2))
+    result = run_dir / "codex-result.json"
+    if not result.is_file():
+        kinds = sorted({event["type"] for event in events if "type" in event})
+        raise SystemExit(f"Codex returned no HTML. Event types: {', '.join(kinds)}")
+    html = json.loads(result.read_text()).get("html")
+    if not isinstance(html, str) or "<html" not in html.lower():
+        raise SystemExit("Codex did not return a complete HTML document.")
+    (directory / "carousel.html").write_text(html)
+
+
 def render(directory):
     from playwright.sync_api import sync_playwright
 
@@ -71,10 +101,11 @@ def render(directory):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("prepare", "render"))
+    stages = {"prepare": prepare, "reuse": reuse, "finalize": finalize, "render": render}
+    parser.add_argument("stage", choices=stages)
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
-    (prepare if args.stage == "prepare" else render)(args.directory)
+    stages[args.stage](args.directory)
 
 
 if __name__ == "__main__":
