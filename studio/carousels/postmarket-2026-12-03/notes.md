@@ -72,3 +72,11 @@ CTA — slide 8: "Follow The Rupee Magazine for the morning after the call."
 - **Slide 8:** the cover's disc returns, small, as the signpost's head (a circular printed stamp from the art).
 - **Copy:** slides 2, 3 and 7 rebuilt to the desk's final lines (VIX sentence, both camps named, Brent "despite" + Strait of Hormuz, "Tomorrow also brings US jobs"); word counts 2:48, 3:50, 7:48.
 - **Sameness review:** re-recorded (14 elements, none resting); sameness.md PASS. Remaining audit failure: **Cover moves** (slide 1 is a still until the loop is shot, per the brief).
+
+## Final state (after the loop and the last audit)
+- **Cover loop shot once, last:** `studio/posters/postmarket-2026-12-03-cover/loop.mp4` (4.0 s, 25 fps, 100 frames; peak 19 % / mean 7 % of the frame moves, frame 0 = the finished poster). Slide 1 `clip {from 0, to 4}`. Gate "Cover moves" passes.
+- **Slide 7 motif** changed from `globe` to `receipt` (the slide is a ruled ledger plate, not a drawn globe) — the "Round shapes" signal is now clean: one round slide, the cover's disc.
+- **Art lineage** recorded on the cover's `coverTest.lineage` (bookmark `bm-20261128-191440-shots-20`, reimagine) with `lineage.jpg`.
+- **Taste signals kept, with the reason (fix it or say it):** Font rotation — DM Serif Display is a serif like the last post's Fraunces; it is the print's own poster voice and the cover was built on an editor screenprint (COVER-PLAYBOOK §7g), so the family repeat is deliberate, not a default. Whitespace — slide 5 carries four short sentences as the most readable arrangement; cutting a line needs a copy edit to the wild slide.
+- **Reviews:** engine audit PASS. Desk editor: PASS (round 2, desk.md). Freshness: PASS, 0 resting (sameness.md). Colour gate: PASS (colorist, 23 tokens).
+- **Cover option:** a ("same-art") — recorded in `studio/cover-picks.jsonl` as `by: auto-pick` (unattended build-now run, no editor in the 60-minute window); options a/b/c are in RM Inbox → Studio → Cover options.

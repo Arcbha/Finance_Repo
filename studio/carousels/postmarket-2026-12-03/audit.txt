@@ -1,5 +1,5 @@
 PASS
-carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 2026-12-03 13:39 UTC
+carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 2026-12-03 13:41 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the postmarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -10,7 +10,7 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
 ✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
-◦ Art lineage · route mix · no coverTest.lineage yet · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
+◦ Art lineage · route mix · bookmark bm-20261128-191440-shots-20 (reimagine): the screenprint's two-ink grammar, halftone field, black figure and on · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
 ✓ Header contrast (pixels) · wordmark + footer readable on the real pixels · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
@@ -54,7 +54,7 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ Colour plan followed · every slide's ground + accent = the colorist's slide plan (ΔE ≤ 10) · want build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 ✓ Motif declared · all slides · want every slide's carousel.json "motif" from engine/motif.py MOTIFS (the picture's main shape)
 ✓ Motif repeat · no motif > 2 slides · cover disc vs last covers ['bars', 'collage'] · want no motif on > 2 slides; the cover's motif not one of the last 2 covers'
-◦ Round shapes · 2 round slide(s) — 1:declared disc; 7:declared globe · taste signal — fix it or say in notes.md why the post is better without it · ≤ 1 slide with a sun/coin/ring/dial/disc/arc (studio/VISUAL-MATRIX.md § Fresh angles)
+✓ Round shapes · 1 round slide(s) — 1:declared disc · want ≤ 1 slide with a sun/coin/ring/dial/disc/arc (studio/VISUAL-MATRIX.md § Fresh angles)
 ✓ Artwork 60/40 · uses a bookmark picture · share 60% · want ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)
 ✓ Layout rotation · centered-poster 1 · stack-top-left 1 · stack-bottom 1 · cards-grid 1 · diagonal 1 · magazine-columns 1 · annotated-object 1 · statement 1 · want every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30)
 ✓ Medium mix · one artist's series in the cover art's medium — editor-art 8 · want every slide's `medium` from ['3d', 'archive', 'chart', 'code-illustration', 'collage', 'document', 'editor-art', 'engraving', 'isometric', 'map', 'photo', 'riso', 'shader', 'texture', 'type', 'video']; ≥ 3 media, none on > 4 slides, ≤ 3 hand-drawn SVG, ≥ 2 picture media (studio/MEDIA.md, E-077)

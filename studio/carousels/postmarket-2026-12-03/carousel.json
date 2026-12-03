@@ -103,7 +103,8 @@
     ],
     "build": "reference",
     "base": "assets/art-up4.png",
-    "upscale": "524×406 Lanczos ×4 → 2096×1624, cleaned (no marks or signatures on the art); plate 2160×2700"
+    "upscale": "524×406 Lanczos ×4 → 2096×1624, cleaned (no marks or signatures on the art); plate 2160×2700",
+    "lineage": "bookmark bm-20261128-191440-shots-20 (reimagine): the screenprint's two-ink grammar, halftone field, black figure and one object held aloft are kept; the figure is printed into the plate (dots through the body, torn edge), the held disc becomes the RBI's pending call and the red field the day's bank selling; our words, our date. Side by side in lineage.jpg"
    },
    "chromeColors": {
     "wm": "#F6EFE4",
@@ -327,7 +328,7 @@
    "component": "CLOSING",
    "layout": "annotated-object",
    "medium": "editor-art",
-   "motif": "globe",
+   "motif": "receipt",
    "source": "editor-art: the cover print's halftone re-inked in the steel counter, the day's flows and the world mapped on it",
    "chromeInk": "light",
    "art": "a steel halftone field with the rupee, the Brent mark and the flow arrows printed as one diagram",
