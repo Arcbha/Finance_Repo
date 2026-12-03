@@ -1,0 +1,121 @@
+name: Post-market provider trial
+on:
+  workflow_dispatch:
+    inputs:
+      session_facts:
+        description: Verified market session facts (JSON)
+        required: true
+        type: string
+      persistent:
+        description: Use a configured private runner labelled rm-codex
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: rm-codex-account
+  cancel-in-progress: false
+jobs:
+  trial:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.persistent && fromJSON('["self-hosted","rm-codex"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            engine/provider_usage.py
+            engine/postmarket_provider_trial.py
+            engine/usage_push.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install trial tools
+        run: |
+          npm install -g @openai/codex
+          codex --version
+          python -m pip install playwright
+          python -m playwright install chromium
+      - name: Initialize trial and read balances
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          PERSISTENT: ${{ inputs.persistent }}
+        run: |
+          umask 077
+          home="$RUNNER_TEMP/rm-codex"
+          if [ "$PERSISTENT" = true ]; then home="$HOME/.rm-inbox-codex"; fi
+          mkdir -p "$home" "$RUNNER_TEMP/carousel"
+          if [ ! -s "$home/auth.json" ]; then
+            test -n "$CODEX_AUTH_JSON"
+            printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
+          fi
+          printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
+          printf 'CODEX_HOME=%s\n' "$home" >> "$GITHUB_ENV"
+          CODEX_HOME="$home" python engine/provider_usage.py codex "$RUNNER_TEMP/carousel/codex-before.json"
+          python engine/provider_usage.py deepseek "$RUNNER_TEMP/carousel/deepseek-before.json"
+      - name: Draft eight slides with DeepSeek Flash
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SESSION_FACTS: ${{ inputs.session_facts }}
+        run: python engine/postmarket_provider_trial.py prepare "$RUNNER_TEMP/carousel"
+      - name: Build one carousel with GPT-6.2 Sol
+        timeout-minutes: 12
+        working-directory: ${{ runner.temp }}/carousel
+        run: |
+          codex exec --skip-git-repo-check --ephemeral --sandbox workspace-write \
+            --model gpt-6.2-sol -c model_reasoning_effort=medium --json - > "$RUNNER_TEMP/codex-trial.jsonl" <<'PROMPT'
+          Build carousel.html in the current directory for one review-only post-market
+          carousel for The Rupee Magazine. Read facts.json (verified source of truth) and
+          brief.json (DeepSeek draft). Use the draft structure, checking every literal figure
+          and factual claim against facts.json. Omit unverified figures. Avoid buy/sell calls.
+          Keep source URLs out of the slides. Create eight vertically stacked HTML sections
+          with class "slide", each exactly 1080×1350 CSS px, with no overflow. The cover
+          must say "<day> December · Close". The sequence is cover, close, driver, sectors
+          or available market leadership, stock story, stocks in focus, what to watch, and a
+          standalone follow slide. Use distinct cover and driver artwork composed with CSS,
+          with a visual idea drawn from the lead story. Use typography that reads well on
+          mobile, warm paper and dark ink with muted crimson accents, and put "The Rupee
+          Magazine" on every slide. Add a subtle "Follow The Rupee Magazine" footer on slide
+          3 and a standalone follow request on slide 8. Make the HTML self-contained, offline
+          and static. Do not fetch assets, post, or touch other files. Work in one design pass.
+          PROMPT
+          test -s carousel.html
+      - name: Render eight slides
+        run: python engine/postmarket_provider_trial.py render "$RUNNER_TEMP/carousel"
+      - name: Read usage after trial
+        if: always()
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/carousel"
+          python engine/provider_usage.py deepseek "$RUNNER_TEMP/carousel/deepseek-after.json"
+          if [ -n "$CODEX_HOME" ]; then
+            python engine/provider_usage.py codex "$RUNNER_TEMP/carousel/codex-after.json"
+          fi
+      - name: Publish read-only usage snapshots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          directory = Path(os.environ["RUNNER_TEMP"]) / "carousel"
+          for provider in ("deepseek", "codex"):
+              snapshot = directory / f"{provider}-after.json"
+              if snapshot.exists() and not json.loads(snapshot.read_text()).get("unavailable"):
+                  subprocess.run(["bash", "engine/usage_push.sh", str(snapshot), f"usage-{provider}"], check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postmarket-provider-trial
+          path: ${{ runner.temp }}/carousel/

@@ -12,7 +12,7 @@ on:
     types: [usage-refresh]
   push:
     branches: [main]
-    paths: ['.github/workflows/usage.yml', 'engine/claude_usage.py']
+    paths: ['.github/workflows/usage.yml', 'engine/claude_usage.py', 'engine/provider_usage.py', 'engine/usage_push.sh']
   schedule:
     - cron: '23 */3 * * *'
 concurrency:
@@ -38,3 +38,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/usage_push.sh
+      - name: Read DeepSeek balance
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python3 engine/provider_usage.py deepseek "$RUNNER_TEMP/deepseek-usage.json"
+      - name: Publish DeepSeek balance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/deepseek-usage.json" usage-deepseek
