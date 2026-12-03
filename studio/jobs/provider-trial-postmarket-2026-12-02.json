@@ -14,16 +14,22 @@
   {
    "stage": "preview",
    "at": "2026-12-03T12:00:48Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-03T12:00:48Z",
+   "note": "Studio draft imported. Production approval needs palette, cover review and loop, figure confirmation, and final desk-editor sign-off."
   }
  ],
  "command": "/carousel provider-trial-postmarket-2026-12-02",
  "pipeline": "carousel",
- "status": "open",
+ "status": "blocked",
  "stage": "preview",
  "next": "Production audit and editor sign-off",
  "updated": "2026-12-03T12:00:48Z",
  "branch": "codex/studio-postmarket-provider-trial",
  "where": "computer",
  "agent": "Codex",
- "progress": "8/8"
+ "progress": "8/8",
+ "blocked": "Studio draft imported. Production approval needs palette, cover review and loop, figure confirmation, and final desk-editor sign-off."
 }
