@@ -1750,5 +1750,42 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "postmarket-2026-12-03-cover": {
+  "date": "2026-12-03",
+  "title": "Banks sold off before the RBI spoke",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "postmarket-2026-12-03",
+  "story": "postmarket-2026-12-03",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "silhouette-cut-back-into-ink-panel",
+   "deep-ink-claim-panel",
+   "halftone-dot-band-as-ground",
+   "spot-colour-highlighter-chip",
+   "blank-sky-unprinted-verdict"
+  ],
+  "newMove": "silhouette-cut-back-into-ink-panel",
+  "palette": {
+   "name": "vermilion-hatch-lime (color.json)",
+   "ground": [
+    "#8C1E11",
+    "#F1F0E9"
+   ],
+   "accent": "#CDE821"
+  },
+  "fonts": {
+   "display": "DM Serif Display",
+   "body": "Satoshi"
+  },
+  "references": [
+   "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg"
+  ],
+  "file": "studio/posters/postmarket-2026-12-03-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

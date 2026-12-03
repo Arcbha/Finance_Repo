@@ -362,6 +362,102 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-03",
+   "kind": "carousel",
+   "title": "Banks sold off before the RBI spoke",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-03/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-03/out/08.png"
+    }
+   ],
+   "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, fell 4.7% to 15.33.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists poll a 25 basis point rise; SBI Research and Nomura say 50.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice.\nArt: the editor's screenprint, studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg (upscaled with engine/upscale.py)\nOption c photo: National Stock Exchange of India, Wikimedia Commons, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:National_Stock_Exchange.jpg",
+   "rendered": "2026-12-03T13:09:22Z",
+   "created": "2026-12-03T12:19:21Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-03-cover",
+    "chosen": "a",
+    "why": "The editor's own screenprint is the floor this post is built on and the last cover-option pick was also the same-art option; a keeps the artist's hand exactly (same halftone, same black, same spot-ink logic) and re-imagines the story inside it: the figure holds the decision up, the deep panel underneath is the selling already done, and the claim is set in cream on the ink at 150 px (contrast 8.0). It clears the floor most strongly: one focal point (the figure + disc), one lime note, nothing else. b proves the print survives a second palette; c is the wild documentary alternative for the editor who wants a colder, photographic cover.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The decision held aloft",
+      "idea": "The editor's two-colour screenprint kept as its own medium: the figure holding the disc becomes the market holding tomorrow's RBI decision up in the air, printed over a flat deep-vermilion panel — the selling that already happened underneath the day. Our claim is set in the print's own poster voice (a high-contrast serif in cream, one lime full stop).",
+      "beats": "The picture is re-composed from the editor's own upscaled pixels: the art fills the 4:5 frame, a flat deep-ink panel is printed across the foot, and the black silhouette is cut back out of its own near-black pixels so it stands inside the ink. Nothing is redrawn in code.",
+      "src": "studio/posters/postmarket-2026-12-03-cover/concepts/a.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-03-cover/concepts/a-2.jpg",
+       "studio/posters/postmarket-2026-12-03-cover/concepts/a-3.jpg"
+      ]
+     },
+     {
+      "id": "b",
+      "kind": "new-palette",
+      "title": "The same print, viridian",
+      "idea": "Option a's layout and its own pixels, gradient-mapped into the colorist's second palette: viridian field and hatch, a deep green-black ink, a pale eucalyptus stock, one nectarine spot. Same artist, same drawing, a colder world for the hour before a rate call.",
+      "beats": "Every pixel is option a's, recoloured (a value gradient map: ink to hatch to field to a nectarine highlight) — no redraw, no relayout. The type, the cut-back figure and the claim stay where they are; only the inks change.",
+      "src": "studio/posters/postmarket-2026-12-03-cover/concepts/b.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-03-cover/concepts/b-2.jpg",
+       "studio/posters/postmarket-2026-12-03-cover/concepts/b-3.jpg"
+      ]
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The exchange, left blank",
+      "idea": "Wild in medium: a real photograph of the National Stock Exchange printed as a two-ink plate (vermilion building, paper sky), the sky left unprinted because the verdict hasn't been printed yet. The claim is set in the blank above the exchange; the day's close then lives as a printed card laid on the same photograph.",
+      "beats": "A documentary photograph instead of an illustration, monumentalised and reduced to two inks with press grain; the negative sky is the idea — the RBI speaks at 10 tomorrow, so the sky is still blank paper. Slide 2 becomes a paper data card laid on the print, slide 3 the entrance steps fading into the deep ink; the follow nudge is the same print's lime.",
+      "src": "studio/posters/postmarket-2026-12-03-cover/concepts/c.jpg",
+      "slides": [
+       "studio/posters/postmarket-2026-12-03-cover/concepts/c-2.jpg",
+       "studio/posters/postmarket-2026-12-03-cover/concepts/c-3.jpg"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "slug": "provider-trial-postmarket-2026-12-02",
    "kind": "carousel",
    "title": "Post-market · 2 December · Codex + DeepSeek draft",

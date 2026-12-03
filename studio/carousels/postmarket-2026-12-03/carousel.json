@@ -1,0 +1,365 @@
+{
+ "story": "postmarket-2026-12-03",
+ "title": "Banks sold off before the RBI spoke",
+ "facts": "studio/carousels/postmarket-2026-12-03/notes.md (24 rows, two named sources each; conflicts listed)",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 4,
+  "BODY 2": 5,
+  "BODY 3": 6,
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "fonts": {
+  "head": "DM Serif Display",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "RBI",
+  "PSU",
+  "IT",
+  "VIX",
+  "FII",
+  "FIIs",
+  "DII",
+  "DIIs",
+  "CCI",
+  "CPI",
+  "NSE",
+  "US",
+  "bp",
+  "ITC",
+  "EMI"
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "poster": "postmarket-2026-12-03-cover",
+   "look": "screenprint-held-call",
+   "slot": "signature",
+   "component": "HOOK",
+   "layout": "centered-poster",
+   "medium": "editor-art",
+   "motif": "disc",
+   "source": "editor-art: the editor's screenprint, reimagined (same halftone and spot ink, the held disc = tomorrow's call, the red field = the selling already done)",
+   "chromeInk": "light",
+   "kicker": "3 December · Close",
+   "title": "Banks sold off before the RBI spoke.",
+   "sub": "",
+   "hold": 2.5,
+   "palette": {
+    "ground": "#8C1E11",
+    "accent": "#CDE821"
+   },
+   "focal": "the black silhouette holding the disc aloft over the red halftone field",
+   "coverTest": {
+    "claim": "Banks sold off before the RBI spoke.",
+    "tension": "before",
+    "focal": "a black silhouette holding a disc aloft over a red halftone field: the decision still up in the air, the selling already printed behind it",
+    "oneThing": "The Nifty ended flat but the banks were sold before tomorrow's rate decision",
+    "gap": "What will the RBI say at 10 am, and what happens to the banks that were already sold?",
+    "typePx": 150,
+    "contrast": 8.0,
+    "score": 5,
+    "style": "flat two-colour screenprint poster: red halftone field, hatched brush strokes, one black silhouette, spot-ink full stop",
+    "dateLabel": "3 December · Close",
+    "route": "mix",
+    "routeWhy": "the editor's screenprint supplies the medium and the pose (a figure holding one object aloft, huge negative space); the subject is ours — the object is tomorrow's rate call, the red field is the bank selling already on the tape",
+    "mode": "reimagine",
+    "artMedium": "print",
+    "artIsDrawing": false,
+    "language": {
+     "medium": "screenprint",
+     "kept": "the halftone dot field, the hatched brush strokes, the black silhouette, the flat two-ink register, the poster crop",
+     "fresh": "the held ball becomes the RBI's pending call; the words and the day are ours"
+    },
+    "story": {
+     "news": "The Nifty closed 0.08% lower while Nifty PSU Bank fell 1.76% the day before the RBI's rate decision",
+     "shows": "a figure holding a disc aloft over a red halftone field",
+     "mode": "metaphor",
+     "why": "the disc is the decision not yet called; the red field is the selling that already happened in the banks"
+    },
+    "artwork": {
+     "offered": 85,
+     "looked": "20261128-191440-shots-20 (held disc screenprint), 20261128-191440-shots-24 (Capitol), 20261128-191440-shots-47 (mummy), 20261130-173110-shots-25 (submarine), 20261130-173110-shots-37 (ballplayer)",
+     "chose": "bm-20261128-191440-shots-20-postmarket-2026-12-03",
+     "why": "its held-serve pose is the market's own pose on the eve of a rate call: the delivery is up and not yet released; the red halftone field is the selling already on the tape",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-20"
+      ],
+      "took": "the screenprint grammar: two flat inks, halftone field, black silhouette, one object held high, big negative space"
+     }
+    },
+    "inspiration": [
+     {
+      "ref": "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg",
+      "took": "the medium and the pose: red halftone field with hatched strokes, black silhouette holding a disc aloft, one focal point, the claim in the negative space",
+      "ours": "the disc becomes the RBI's pending call, the field the day's bank selling; our words, our date; colours from color.json"
+     }
+    ],
+    "build": "reference",
+    "base": "assets/art-up4.png",
+    "upscale": "524×406 Lanczos ×4 → 2096×1624, cleaned (no marks or signatures on the art); plate 2160×2700"
+   },
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   },
+   "copy": []
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-2.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-paper-table",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "layout": "stack-top-left",
+   "medium": "editor-art",
+   "motif": "table",
+   "source": "editor-art: the cover print's red field as a band, our closes set as a printed table on the unprinted stock",
+   "chromeInk": "dark",
+   "art": "a red halftone band cut from the cover print along the top, the day's closes set as a printed table on the unprinted paper below",
+   "copy": [
+    "The close",
+    "The Nifty held flat while banks fell.",
+    "Nifty 50 fell 0.08% to 25,648.50.",
+    "Sensex fell 0.31% to 83,367.37.",
+    "Bank Nifty fell 0.80% to 63,275.70.",
+    "PSU Bank fell 1.76% of its value.",
+    "Pharma rose 0.94%.",
+    "VIX read 15.33.",
+    "1,767 stocks rose, 1,842 fell."
+   ],
+   "cite": "notes.md rows 1 (Nifty 25,648.50, -0.08%), 2 (Sensex 83,367.37, -0.31%), 3 (Bank Nifty 63,275.70, -0.80%), 4 (PSU Bank -1.76%), 6 (Pharma +0.94%), 8 (VIX 15.33), 9 (breadth 1,767/1,842)",
+   "palette": {
+    "ground": "#F1F0E9",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-3.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-deep-hatch-call",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "layout": "stack-bottom",
+   "medium": "editor-art",
+   "motif": "numeral",
+   "source": "editor-art: the cover print's hatched red as the whole ground, the RBI's three numbers set on it",
+   "chromeInk": "light",
+   "art": "the cover print's darker hatch red filling the slide under the halftone, the RBI's repo, inflation and decision hour set large on it",
+   "textOn": "plate",
+   "follow": "own",
+   "followCarrier": "a short lime rule above the follow line on the hatch ground",
+   "followStyle": "lime-ruled-footer-on-hatch",
+   "coverEcho": {
+    "element": "the silhouette's raised arm from the cover print",
+    "cover": "the whole figure, small, holding the disc aloft",
+    "s3": "only the raised forearm and the disc, cut close, the disc now carrying the 10 am decision",
+    "context": "the call the banks were sold against is still held up, not yet made"
+   },
+   "copy": [
+    "Why it moved",
+    "Banks fell before the call.",
+    "Repo rate: what the RBI charges banks. It is 5.50%.",
+    "Inflation was 6.09% in October.",
+    "The RBI decides at 10 am tomorrow.",
+    "Nomura and SBI Research expect a half-point rise.",
+    "Follow The Rupee Magazine for the call."
+   ],
+   "cite": "notes.md rows 14 (RBI 4 Dec 10 am, repo 5.50%, Oct CPI 6.09%), 15 (25 bp consensus, SBI Research and Nomura 50 bp), 4 (PSU banks -1.76%)",
+   "palette": {
+    "ground": "#8C1E11",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-4.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-sector-bars",
+   "slot": "data",
+   "component": "REHOOK 1",
+   "layout": "cards-grid",
+   "medium": "editor-art",
+   "motif": "bars",
+   "source": "data: four sector closes as two-ink bars over the cover print's halftone",
+   "chromeInk": "dark",
+   "art": "four bars drawn as blocks of the cover print's red and a lime block for the gainer, over a pale halftone wash",
+   "copy": [
+    "Sectors at the close",
+    "Banks fell hardest. Pharma rose farthest.",
+    "PSU Bank fell 1.76% of its value.",
+    "Nifty IT fell 0.77%.",
+    "Nifty Pharma rose 0.94%.",
+    "Nifty Media rose 0.78%.",
+    "PSU banks are state-run lenders. A rate call reaches them first."
+   ],
+   "cite": "notes.md rows 4 (PSU Bank -1.76%), 5 (IT -0.77%), 6 (Pharma +0.94%), 7 (Media +0.78%)",
+   "palette": {
+    "ground": "#F7DFE3",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-5.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-stamp-hot",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 2",
+   "layout": "diagonal",
+   "medium": "editor-art",
+   "motif": "stamp",
+   "source": "editor-art: a spot-ink stamp of the ₹390 tranche price slammed on the hotter red field",
+   "chromeInk": "light",
+   "art": "a lime spot-ink stamp carrying ₹390 tilted on the hotter red field, the day's +10% set beside it",
+   "copy": [
+    "The stock story",
+    "A ₹390 buyer lifted a ₹308 stock.",
+    "+10.0%",
+    "Happiest Minds closed 10% higher at ₹308.60.",
+    "India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company.",
+    "The first tranche is 11% at ₹390 a share.",
+    "Together they bill ₹7,033 crore a year."
+   ],
+   "cite": "notes.md rows 17 (+10.0%, ₹308.60), 18 (CCI clearance 22.1%, first tranche 11% at ₹390, ₹7,033 cr)",
+   "palette": {
+    "ground": "#A3180D",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-6.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-slips-on-stock",
+   "slot": "explainer",
+   "component": "BODY 3",
+   "layout": "magazine-columns",
+   "medium": "editor-art",
+   "motif": "document",
+   "source": "editor-art: four printed slips for four stocks on the unprinted stock",
+   "chromeInk": "dark",
+   "art": "four printed slips on the paper stock, each carrying one company's day, the two risers on lime strips and the two fallers on hatch red",
+   "copy": [
+    "Stocks in the news",
+    "One order, one boardroom, two falls.",
+    "Cyient gained 7.7% on a $145 million European telecom contract.",
+    "Fortis Healthcare gained 8.3% before its 7 December board meeting on fundraising.",
+    "State Bank of India fell 1.54% as PSU banks were sold.",
+    "UltraTech Cement fell 1.43% with rate-sensitive shares."
+   ],
+   "cite": "notes.md rows 19 (Cyient +7.7%, $145 mn), 20 (Fortis +8.3%, 7 Dec board), 22 (SBI -1.54%, UltraTech -1.43%)",
+   "palette": {
+    "ground": "#F1F0E9",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#17100D",
+    "brand": "#9E2214",
+    "swipe": "#6A6056"
+   }
+  },
+  {
+   "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-03/build/slide-7.png",
+   "frame": 0,
+   "y": 0.5,
+   "look": "screenprint-steel-world",
+   "slot": "proof",
+   "component": "CLOSING",
+   "layout": "annotated-object",
+   "medium": "editor-art",
+   "motif": "globe",
+   "source": "editor-art: the cover print's halftone re-inked in the steel counter, the day's flows and the world mapped on it",
+   "chromeInk": "light",
+   "art": "a steel halftone field with the rupee, the Brent mark and the flow arrows printed as one diagram",
+   "copy": [
+    "Flows and tomorrow",
+    "FIIs (foreign funds) bought ₹1,288 crore on 2 December; DIIs (domestic funds) bought ₹2,268 crore.",
+    "The rupee ended at ₹92.96 per dollar.",
+    "Brent slipped to about $94–95 on US–Iran tension.",
+    "Tomorrow: the RBI at 10 am, then US jobs.",
+    "The RBI speaks at 10 tomorrow morning."
+   ],
+   "cite": "notes.md rows 16 (FII +1,288.40, DII +2,268.03 on 2 Dec), 11 (rupee 92.96), 12 (Brent about $94–95, US–Iran), 14 (RBI 4 Dec 10 am), 24 (US jobs report)",
+   "palette": {
+    "ground": "#37505B",
+    "accent": "#CDE821"
+   },
+   "chromeColors": {
+    "wm": "#F1F0E9",
+    "brand": "#CDE821",
+    "swipe": "#F1F0E9"
+   }
+  },
+  {
+   "type": "end",
+   "look": "screenprint-hatch-follow",
+   "slot": "follow",
+   "component": "CTA",
+   "layout": "statement",
+   "medium": "editor-art",
+   "motif": "signpost",
+   "source": "follow:own",
+   "follow": "own",
+   "art": "the cover print's hatched red under a drawn signpost carrying the follow head, the disc small in the corner",
+   "line": "Every rate call lands on your loan EMI.",
+   "cta": "Follow The Rupee Magazine for the morning after the call.",
+   "palette": {
+    "ground": "#8C1E11",
+    "accent": "#CDE821"
+   },
+   "chromeInk": "light",
+   "chromeColors": {
+    "wm": "#F6EFE4",
+    "brand": "#CDE821",
+    "swipe": "#F6EFE4"
+   },
+   "copy": [
+    "Every rate call lands on your loan EMI.",
+    "Follow The Rupee Magazine for the morning after the call."
+   ],
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-03/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  }
+ ],
+ "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, fell 4.7% to 15.33.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists poll a 25 basis point rise; SBI Research and Nomura say 50.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice."
+}

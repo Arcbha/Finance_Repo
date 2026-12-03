@@ -44,13 +44,20 @@ Lens: the index barely moved, but the money did — out of the banks that answer
 - Salesforce −11% (US pre-market) and MCX gold/silver live-blog snapshots are dropped: no verified link to India's session (per the editorial brief).
 
 ## Structure
-| Component | Slide |
-|---|---|
-| HOOK | 1 |
-| LOCK-IN | 2 |
-| BODY 1 | 3 |
-| REHOOK 1 | 4 |
-| BODY 2 | 5 |
-| BODY 3 | 6 |
-| CLOSING | 7 |
-| CTA | 8 |
+HOOK — slide 1: "Banks sold off before the RBI spoke."
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast) — slide 2: a flat Nifty close against the banks that were sold under it.
+BODY 1 — insight: the money left the banks before the RBI's call; repo 5.50%, October CPI 6.09%, decision 4 December at 10 am.
+REHOOK 1 — slide 4: "Banks fell hardest. Pharma rose farthest."
+BODY 2 — insight: a ₹390 buyer lifted a ₹308 stock — Happiest Minds closed up 10% on ITC Infotech's cleared 22.1% purchase. Slide 6 carries the same frame across Cyient, Fortis Healthcare, State Bank of India and UltraTech Cement.
+CLOSING — slide 7: flows and tomorrow (FIIs and DIIs, the rupee, Brent, the RBI at 10).
+CTA — slide 8: "Follow The Rupee Magazine for the morning after the call."
+
+## Art build — slides 2–8 (one artist's series after the cover)
+
+- **The kit:** `build/slides.html` (sections #s2…#s8) + `build/tools/make_assets.py` (the material) + `build/tools/render_slides.py` (2× PNGs). Every ground is the cover's screenprint vocabulary re-inked from color.json tokens: a seamless halftone dot screen whose dot size follows a broad tone field, plus hatched strokes; the only literal picture is the raised forearm + disc on slide 3, cut from the editor's own near-black pixels (`build/assets/arm.png`) — no figure, prop or scene drawn in code.
+- **The material:** `dot_band` / `dot_ground` (bright dots on deep ink), `hatch` (deep), `hatch_hot` (hot), `stock` (unprinted paper), `wash_rose`, `steel`. Data is printed from the same inks: the closes table, the sector bars, the four slips, the flow diagram.
+- **One plumbing addition to carousel.json:** slide 8 (`end`) carries `clip {src: build/slide-8.png, frame: 0}` so its art renders — the standard wiring every art end-slide uses. No copy, colour or structure was changed.
+- **Acronyms:** `ITC` and `EMI` added to the acronyms list (real acronyms in the copy; the type-case gate flagged them).
+- Taste signals (◦): **Whitespace** slide 5 — the copy is 51 words in four sentences; two 44 px columns is the most readable arrangement and cutting lines needs a copy edit. **Round shapes** — the cover's disc is the story's object and slide 7's world is a graticule plate, not a drawn disc; slide 3's disc is the cover's signature returning (the brief's coverEcho), not a repeated prop. **Font rotation** — the cover's DM Serif Display is the print's own poster voice (§7g); a sans claim would break the art's language.
+- **Copy-level gates still failing (need a copy edit, not an art fix):** Words per slide (3/5/6/7 at 51>50), Say what happened ("The banks did not."), Plain English (table rows "% of what?", short data lines), Jargon explained ("repo rate" first use), Follow slide (slide 3's follow line echoes the library's foresight-editor). Sameness review is the freshness agent's blind pass after the render. Cover moves is off because slide 1 is a still until `poster.py loop`.
