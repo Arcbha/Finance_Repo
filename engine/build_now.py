@@ -84,6 +84,45 @@ def waiting():
     return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
 
 
+COMBINED_PROVIDER = "codex-deepseek"
+
+
+def request_provider(request):
+    kind = request.get("kind")
+    if kind == "postmarket" and request.get("provider") == COMBINED_PROVIDER:
+        return COMBINED_PROVIDER
+    if kind not in ("revise", "resume", "continue") or not re.fullmatch(r"postmarket-\d{4}-\d{2}-\d{2}", request["slug"]):
+        return "claude"
+    for path in reversed(sorted(Q.glob(f"build-*-{request['slug']}.json"))):
+        try:
+            candidate = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if candidate.get("kind") == "postmarket":
+            return COMBINED_PROVIDER if candidate.get("provider") == COMBINED_PROVIDER else "claude"
+    return "claude"
+
+
+def cover_checkpoint(slug):
+    job_path = ROOT / "studio/jobs" / f"{slug}.json"
+    index_path = ROOT / "studio/previews/index.json"
+    if not job_path.is_file() or not index_path.is_file():
+        return False
+    job = json.loads(job_path.read_text())
+    if job.get("status") != "blocked" or not job.get("blocked", "").startswith("COVER OPTIONS"):
+        return False
+    entry = next((item for item in json.loads(index_path.read_text()).get("carousels", [])
+                  if item.get("slug") == slug), {})
+    options = (entry.get("coverOptions") or {}).get("options", [])
+    if entry.get("audit") != "CHOOSE" or len(options) != 3:
+        return False
+    for option in options:
+        paths = [option.get("src"), *option.get("slides", [])]
+        if len(paths) != 3 or not all(path and (ROOT / path).is_file() for path in paths):
+            return False
+    return True
+
+
 def prepare():
     pend = waiting()
     if not pend:
@@ -91,7 +130,10 @@ def prepare():
     p = pend[0]
     r = json.loads(p.read_text())
     resumed = r.get("status") in ("limited", "running", "retry")
+    provider = request_provider(r)
     r.update(status="running", started=now(), attempts=r.get("attempts", 0) + 1)
+    if provider == COMBINED_PROVIDER:
+        r["provider"] = provider
     r.pop("error", None)
     wj(p, r)
     note = (r.get("note") or "")
@@ -103,7 +145,7 @@ def prepare():
                  " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)")
     vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
             "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), ""), "branch": r.get("branch", ""),
-            "avoid": r.get("avoid", "")}
+            "avoid": r.get("avoid", ""), "provider": provider}
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -160,12 +202,19 @@ def finish(rid, outcome):
     if acct:
         r["account"] = acct
     since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
-    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok")
+    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok" or (r.get("provider") == COMBINED_PROVIDER and outcome == "success"))
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
         said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
-    if status == "limited":
+    if r.get("provider") == COMBINED_PROVIDER:
+        if cover_checkpoint(r["slug"]):
+            r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
+        elif found and outcome == "success":
+            r.update(status="done", verdict=verdict or "rendered", preview=preview)
+        else:
+            r.update(status="failed", error=said or f"Codex + DeepSeek ended ({outcome}) before completing the build stage.")
+    elif status == "limited":
         import subprocess
         retry = subprocess.run([sys.executable, str(ROOT / "engine/accounts.py"), "retry_at"], capture_output=True, text=True).stdout.strip()
         at = datetime.fromisoformat(retry).astimezone(IST) if retry else datetime.now(IST)
