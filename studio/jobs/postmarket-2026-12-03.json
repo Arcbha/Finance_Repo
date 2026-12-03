@@ -38,6 +38,10 @@
   {
    "stage": "done",
    "at": "2026-12-03T13:41:23Z"
+  },
+  {
+   "stage": "merge requested",
+   "at": "2026-12-03T13:41:23Z"
   }
  ],
  "command": "/postmarket 2026-12-03",
@@ -49,5 +53,6 @@
  "where": "github",
  "agent": "engine",
  "progress": "8/8",
- "next": "saved to main by the workflow"
+ "next": "saved to main by the workflow",
+ "merge_requested": "2026-12-03T13:41:23Z"
 }
