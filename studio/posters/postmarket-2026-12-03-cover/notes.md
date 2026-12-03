@@ -80,3 +80,6 @@
 ## Loops in the final build
 1. Claim fitted to 132 px (not 150) so the kicker keeps its 32 px gap and the claim stays clear of the Swipe band.
 2. Kicker set in the serif at 44 px and the lime dash dropped: the date gate now reads the day.
+
+## Round 2 — the figure printed into the plate (freshness E147)
+The plate is rebuilt (`recipes/screenprint_float.py`, `assets/cover-plate.png`): the deep-ink panel now has a torn edge, and the figure is printed INTO the plate — the print's dot screen runs through the body (a rotated 15° lattice in the two reds), the silhouette edge is rough, and a misregistered red pass catches it just outside. No flat pasted cut-out. Claim, kicker, size, palette and type are unchanged; the poster audit still passes (depth 27 % flat / 3.41).

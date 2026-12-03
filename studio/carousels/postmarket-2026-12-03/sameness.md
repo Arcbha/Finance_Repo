@@ -1,26 +1,35 @@
-# Sameness review — postmarket-2026-12-03 (blind, pictures only)
+# Sameness review — postmarket-2026-12-03 (round 2, after the fixes; blind, pictures only)
 
-World: one-artist screenprint — red halftone dot field, lime pasted paper, black silhouette figure, white serif. That world is fresh: none of the last five posts (painted collage, flat vector + pinstripe, dawn light, gold enamel, flat boardroom) shares it.
+World: one-artist screenprint — halftone dot field, a printer's figure with the dots running through the body, hatched red,
+steel and hot red inks, lime spot, white serif. None of the last five posts (painted collage, flat vector + pinstripe, dawn
+light, gold enamel, flat boardroom) shares it.
+
+## What changed since round 1
+- **Slide 7** is no longer a content block with the headline at the foot: it is a steel print plate with the closing line set at
+  the TOP-LEFT, a ruled ledger of flows with lime arrows, a rupee stamp, and open steel at the foot. E041 is gone.
+- **The figure** on the cover and slide 3 is printed INTO the plate — a dot screen runs through the body, the panel edge is torn,
+  and a misregistered red pass catches the silhouette. The flat pasted cut-out (E147) is gone.
+- **Slide 5** drops the white card: the body is white ink in two columns on the hot halftone, the ₹390 sticker the only paper.
+- **Slide 6** is one split sheet — lime winners beside red fallers — not a second 2x2 grid (E035 now once, slide 4).
+- White paper panels remain on slide 3 (the copy-mandated `textOn: plate`) and slide 8 (the signpost's follow sign); every other
+  slide is ink on the screen.
 
 ## Elements named (ledger)
-Cover: black silhouette photo cutout of a man holding a round disc; halftone dot field; halftone mountain; headline stacked at the foot.
-2: red halftone band with headline over a giant index numeral; lime chip; ruled two-column list with small bars.
-3: same silhouette from behind with the disc; two stacked giant percentages; white panel card + lime follow line.
-4: 2x2 grid of four sector cards (dark red / lime, white bar inside).
-5: headline over a giant lime numeral; rotated lime ₹390 sticker; white card in the lower half.
-6: 2x2 grid of four company cards (lime / red, left rule bar).
-7: white table card with rupee glyph and two arrow bars; dark slate dot ground; headline at the foot.
-8: white follow sticker behind a black post prop.
+Cover: printed figure with the dot screen through the body, torn plate edge, red halftone field.
+2: red halftone band with the day's line over a giant index numeral; lime chip; ruled two-column table of closes with bars.
+3: printed forearm and disc (dots through the silhouette); two stacked giant percentages on hatch red; white text plate.
+4: two-by-two grid of four sector tiles in dark red and lime with bars.
+5: headline over a lime numeral; rotated lime sticker carrying the share price; body in white ink in two columns on the hot halftone.
+6: one split sheet, lime winners beside red fallers.
+7: steel print plate with a ruled ledger of flows and lime arrows; rupee stamp; closing line set at the top of the plate.
+8: follow card on a signpost with a small printed disc at its head.
 
 ## Resting / repeated
-- **E041 resting (evening-2026-11-29, midday-2026-12-02-2) — slide 7**: headline at the foot under a content block on a dark ground. FAIL.
-- **Cut-out figure pasted on a graphic field — cover + slide 3**: the same move as postmarket-2026-12-01 (rider collage) and midday-2026-12-02-2 (colour portrait cutout, standing cut-out). Two of the last five. The ledger split them into E091/E118/E109, so it did not rest; named here as E147 so it rests from now.
-- **Composition echo 0.767 (slide 05 ≈ postmarket-2026-12-01 05)**: white card in the lower half under the headline and the big percentage, on a full-bleed textured ground (E092). Under the 0.86 pair gate, but the floating white panel repeats on slides 3, 5, 7, 8 — the post's own rhythm.
-- Slides 4 and 6 are both a 2x2 grid of four cards inside one post (E035 twice).
+- **E041** (headline at the foot under a content block on a dark ground): not used — slide 7's closing line is at the top, over a
+  ledger, not one block.
+- **E147** (cut-out figure pasted on a graphic field): not used — the figure is printed through the plate.
+- **E092 / white panel in the lower half**: not used (slide 5 is ink; slide 7 has no card).
+- **E035** twice in one post: no — one card grid (slide 4), one split sheet (slide 6).
+- Composition echo: closest postmarket-2026-12-01 0.695 (top-3 mean), no pair ≥ 0.86 — under both limits.
 
-## Fixes (owner in brackets)
-1. [director/builder] **Slide 7** — rebuild as the post's second print plate: a bank passbook page in ink on the halftone/paper ground, FII and DII credits as ruled rows with inked arrows, rupee mark as a stamp, headline "The RBI speaks at 10 tomorrow morning." set at the top-left. No white table card mid-frame, no headline at the foot under content (kills E041). Any ground colour change goes to the colorist.
-2. [poster-artist for the cover, director/builder for slide 3] **Print the man into the halftone plate** instead of pasting a flat black cut-out: dots run through the body, the plate edge is torn/misregistered, no hard cut-out outline. Slide 3 keeps the same character in a new pose, made the same way (COVER-PLAYBOOK §9 echo). Keeps the screenprint world, drops the cut-out-figure repeat.
-3. [director/builder] **Slide 5 and slide 6** — slide 5: drop the two-column white card, print the body lines in white ink on the halftone with one white rule, ₹390 sticker stays the only pasted paper; slide 6: one split sheet, a single rule with the two winners on the lime half and the two fallers on the red half, not a second 2x2 grid. Leaves one card-grid in the post.
-
-Verdict: FAIL
+Verdict: PASS

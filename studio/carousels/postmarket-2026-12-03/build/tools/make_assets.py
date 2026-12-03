@@ -42,7 +42,7 @@ def tone_field(w, h, seed=1.0, grad=0.35, amp=0.5):
     return np.clip(t, 0.02, 0.98)
 
 
-def screen(w, h, base, dot, tone, pitch=26.0, angle=15.0, rmin=0.10, rmax=0.96, wash=0.0):
+def screen(w, h, base, dot, tone, pitch=26.0, angle=15.0, rmin=0.10, rmax=0.96, wash=0.0, dark=0.0, darkcol='#17100D'):
     """a seamless halftone dot screen: a rotated lattice, dot radius driven by the tone field, antialiased edges. `wash`
     blends the paper/ink ground itself toward the dot ink across the broad tone field, so the print carries big areas of light
     and shade (not only equal-sized dots) — the art's own light across a screen."""
@@ -58,6 +58,9 @@ def screen(w, h, base, dot, tone, pitch=26.0, angle=15.0, rmin=0.10, rmax=0.96, 
     aa = np.array(hex_rgb(base), np.float32)
     bb = np.array(hex_rgb(dot), np.float32)
     ground_ = aa * (1 - wash * tone[..., None]) + bb * (wash * tone[..., None])
+    if dark:
+        dd = np.array(hex_rgb(darkcol), np.float32)
+        ground_ = ground_ * (1 - dark * (1 - tone[..., None])) + dd * (dark * (1 - tone[..., None]))
     return ground_ * (1 - ink[..., None]) + bb * ink[..., None]
 
 
@@ -101,14 +104,39 @@ def main():
     base = screen(W, H, "#A3180D", "#D23023", t, pitch=27)
     save(base + grain(W, H, 5, 2.8), "hatch_hot.png")
 
-    # 4 · the raised forearm + disc, cut back out of its own near-black pixels (slide 3's echo) — no redraw
-    arm = np.asarray(Image.open(ART).convert("RGB").crop((520, 0, 930, 700))).astype(np.float32)
-    dark = (arm.max(2) < 96)
-    m = np.asarray(Image.fromarray((dark * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0))).astype(np.float32) / 255
-    rgba = np.zeros((arm.shape[0], arm.shape[1], 4), np.float32)
+    # 4 · the raised forearm + disc, PRINTED into the plate (same character, printed like the cover): the art's own
+    # near-black pixels, upscaled ×3, with the plate's dot screen running through the body (the hatch shows between the
+    # dots) and a misregistered red edge — no flat pasted silhouette. A second crop gives the disc for slide 8.
+    art_im = Image.open(ART).convert("RGB")
+    src = art_im.crop((520, 0, 930, 700)).resize((1230, 2100), Image.LANCZOS)
+    a = np.asarray(src).astype(np.float32)
+    dark = (a.max(2) < 96)
+    m = np.asarray(Image.fromarray((dark * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0))).astype(np.float32) / 255
+    yy, xx = np.mgrid[0:2100, 0:1230].astype(np.float32)
+    ca_, sa_ = np.cos(np.radians(15.0)), np.sin(np.radians(15.0))
+    uu, vv = xx * ca_ + yy * sa_, -xx * sa_ + yy * ca_
+    d = np.sqrt(((uu % 22.0) / 22.0 - 0.5) ** 2 + ((vv % 22.0) / 22.0 - 0.5) ** 2) * 22.0
+    dots = (d < 9.0).astype(np.float32)
+    alpha = m * (0.30 + 0.70 * dots)
+    rgba = np.zeros((2100, 1230, 4), np.float32)
     rgba[..., 0], rgba[..., 1], rgba[..., 2] = hex_rgb("#17100D")
-    rgba[..., 3] = 255 * m
-    Image.fromarray(rgba.astype(np.uint8), "RGBA").save(OUT / "arm.png")
+    rgba[..., 3] = 255 * alpha
+    # second ink pass: a misregistered red edge just outside the print
+    sh = np.roll(np.roll(m, -14, axis=0), 10, axis=1)
+    halo = np.clip(sh - m, 0, 1)
+    rgba[..., 0] = rgba[..., 0] * (1 - halo) + hex_rgb("#C0201B")[0] * halo
+    rgba[..., 1] = rgba[..., 1] * (1 - halo) + hex_rgb("#C0201B")[1] * halo
+    rgba[..., 2] = rgba[..., 2] * (1 - halo) + hex_rgb("#C0201B")[2] * halo
+    rgba[..., 3] = np.maximum(rgba[..., 3], 255 * halo * 0.55)
+    Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA").save(OUT / "arm.png")
+    # the cover's disc as a small printed plate (slide 8's signpost head)
+    disc = art_im.crop((544, 8, 924, 388)).resize((1260, 1260), Image.LANCZOS).convert("RGBA")
+    darr = np.asarray(disc).copy()
+    yy3, xx3 = np.mgrid[0:1260, 0:1260].astype(np.float32)
+    rr = np.sqrt((xx3 - 630) ** 2 + (yy3 - 630) ** 2)
+    a3 = np.clip((640 - rr) / 8.0, 0, 1)
+    darr[..., 3] = (a3 * 255).astype(np.uint8)
+    Image.fromarray(darr, "RGBA").save(OUT / "disc.png")
 
     # 5 · unprinted stock: warm paper + a whisper of the screen + press grain (slides 2 & 6)
     stock = screen(W, H, "#F1F0E9", "#DCD5C8", tone_field(W, H, 3.0, grad=0.15, amp=0.7), pitch=22, rmin=0.04, rmax=0.34)
@@ -117,7 +145,12 @@ def main():
     # 6 · pale rose and steel screens (slides 4, 7)
     save(screen(W, H, "#F7DFE3", "#C0201B", tone_field(W, H, 13.0, grad=0.2, amp=0.7), pitch=24, rmin=0.02, rmax=0.22, wash=0.32)
          + grain(W, H, 7, 1.8), "wash_rose.png")
-    save(screen(W, H, "#37505B", "#F1F0E9", tone_field(W, H, 17.0, grad=0.3, amp=0.7), pitch=30, rmin=0.02, rmax=0.14, wash=0.40)
+    yv, xv = np.mgrid[0:H, 0:W].astype(np.float32)
+    uv, vv_ = xv / W, yv / H
+    st = np.clip(0.5 + 0.38 * np.sin(2 * np.pi * (1.6 * uv + 1.2 * vv_) + 1.0)
+                 + 0.22 * np.sin(2 * np.pi * (3.1 * uv - 2.3 * vv_) + 2.0), 0.02, 0.98)
+    st = np.asarray(Image.fromarray((st * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10))).astype(np.float32) / 255.0
+    save(screen(W, H, "#37505B", "#F1F0E9", st, pitch=30, rmin=0.02, rmax=0.16, wash=0.0, dark=0.8)
          + grain(W, H, 8, 2.2), "steel.png")
 
     print("✓ assets →", OUT.relative_to(ROOT))

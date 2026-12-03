@@ -22,16 +22,20 @@
   {
    "stage": "desk",
    "at": "2026-12-03T13:22:49Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-03T13:32:26Z"
   }
  ],
  "command": "/postmarket 2026-12-03",
  "pipeline": "carousel",
  "status": "open",
- "stage": "desk",
- "next": "render + freshness + desk final",
- "updated": "2026-12-03T13:22:49Z",
+ "stage": "review",
+ "next": "cover loop + final render",
+ "updated": "2026-12-03T13:32:26Z",
  "branch": "main",
  "where": "github",
- "agent": "desk-editor",
- "progress": "final"
+ "agent": "engine",
+ "progress": "audit 1 gate"
 }

@@ -296,7 +296,8 @@
     "giant numeral over small body on slide 2",
     "red halftone band across the upper half with headline over a giant index numeral (slide 2)",
     "headline over a giant lime numeral plus a rotated lime sticker tag reading ₹390 (slide 5)",
-    "headline over a giant index numeral (slide 2)"
+    "headline over a giant index numeral (slide 2)",
+    "rotated lime ₹390 sticker"
    ],
    "concepts": [
     "bars",
@@ -374,7 +375,8 @@
     "2x2 grid of stock cards (slide 6)",
     "2x2 grid of company stat cards with up arrows (slide 6)",
     "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
-    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)"
+    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
+    "two-by-two grid of four sector tiles in dark red and lime"
    ],
    "concepts": [
     "arrow",
@@ -1507,7 +1509,9 @@
   "E138": {
    "name": "black silhouette photo cutout of a standing man holding a round disc aloft on the cover",
    "aliases": [
-    "the same silhouette figure from behind with the round disc at the right edge (slide 3)"
+    "the same silhouette figure from behind with the round disc at the right edge (slide 3)",
+    "screenprint halftone dot field with the figure printed through it, dots running through the body and a torn plate edge",
+    "printed forearm and disc with the screen running through the silhouette"
    ],
    "concepts": [
     "aloft",
@@ -1548,7 +1552,9 @@
   },
   "E141": {
    "name": "giant index numeral with a lime percentage chip under it (slide 2)",
-   "aliases": [],
+   "aliases": [
+    "lime chip on the index numeral"
+   ],
    "concepts": [
     "chip",
     "giant",
@@ -1561,7 +1567,9 @@
   },
   "E142": {
    "name": "two stacked giant percentage numerals over a red dot ground (slide 3)",
-   "aliases": [],
+   "aliases": [
+    "two stacked giant percentages on hatch red"
+   ],
    "concepts": [
     "disc",
     "giant",
@@ -1660,7 +1668,9 @@
   },
   "E149": {
    "name": "red halftone band across the upper half of the slide",
-   "aliases": [],
+   "aliases": [
+    "red halftone band carrying the day's line over a giant index numeral"
+   ],
    "concepts": [
     "halftone",
     "red",
@@ -1680,6 +1690,128 @@
     "headline",
     "set",
     "slate"
+   ]
+  },
+  "E151": {
+   "name": "ruled two-column table of closes with magnitude bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "clos",
+    "magnitude",
+    "rul",
+    "table",
+    "two-column"
+   ]
+  },
+  "E152": {
+   "name": "white text plate with the rbi sentences",
+   "aliases": [],
+   "concepts": [
+    "plate",
+    "rbi",
+    "sentenc",
+    "text",
+    "white"
+   ]
+  },
+  "E153": {
+   "name": "body set in white ink in two columns on the hot halftone",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "halftone",
+    "hot",
+    "ink",
+    "set",
+    "white"
+   ]
+  },
+  "E154": {
+   "name": "one split sheet, lime winners beside red fallers",
+   "aliases": [],
+   "concepts": [
+    "faller",
+    "lime",
+    "red",
+    "sheet",
+    "split",
+    "winner"
+   ]
+  },
+  "E155": {
+   "name": "steel print plate with a ruled ledger of flows and lime arrows",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "flow",
+    "ledger",
+    "lime",
+    "plate",
+    "print",
+    "rul",
+    "steel"
+   ]
+  },
+  "E156": {
+   "name": "rupee stamp in lime outline",
+   "aliases": [],
+   "concepts": [
+    "lime",
+    "outline",
+    "rupee",
+    "stamp"
+   ]
+  },
+  "E157": {
+   "name": "closing line set at the top of the plate",
+   "aliases": [],
+   "concepts": [
+    "clos",
+    "line",
+    "plate",
+    "set"
+   ]
+  },
+  "E158": {
+   "name": "follow card on a signpost with a small printed disc at its head",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "disc",
+    "follow",
+    "head",
+    "print",
+    "signpost"
+   ]
+  },
+  "E159": {
+   "name": "red halftone band carrying the day's line over a giant index numeral",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "day",
+    "giant",
+    "halftone",
+    "index",
+    "line",
+    "numeral",
+    "red",
+    "s",
+    "streak"
+   ]
+  },
+  "E160": {
+   "name": "rotated lime sticker carrying the share price",
+   "aliases": [],
+   "concepts": [
+    "carry",
+    "lime",
+    "price",
+    "rotat",
+    "share",
+    "sticker"
    ]
   }
  },
@@ -1946,44 +2078,36 @@
   "postmarket-2026-12-03": {
    "elements": [
     "E138",
-    "E147",
-    "E139",
-    "E148",
-    "E140",
-    "E149",
-    "E030",
+    "E159",
     "E141",
-    "E105",
+    "E151",
     "E142",
-    "E143",
+    "E152",
     "E035",
-    "E092",
-    "E144",
-    "E041",
-    "E150",
-    "E145"
+    "E160",
+    "E153",
+    "E154",
+    "E155",
+    "E156",
+    "E157",
+    "E158"
    ],
    "phrases": [
-    "black silhouette photo cutout of a standing man holding a round disc aloft on the cover",
-    "a person cut out of a photo and pasted over a graphic field (cover, slide 3)",
-    "halftone dot texture ground over the whole frame",
-    "halftone dot mountain shape rising behind the figure on the cover",
-    "serif headline stacked at the foot over the silhouette on the cover",
-    "red halftone band across the upper half of the slide",
-    "headline over a giant index numeral (slide 2)",
-    "giant index numeral with a lime percentage chip under it (slide 2)",
-    "two-column text list with thin rule lines and small bar segments at the foot (slide 2)",
-    "the same silhouette figure from behind with the round disc at the right edge (slide 3)",
-    "two stacked giant percentage numerals over a red dot ground (slide 3)",
-    "white text panel card floating over the red ground with a lime follow line under it (slide 3)",
-    "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
-    "headline over a giant lime numeral plus a rotated lime sticker tag reading ₹390 (slide 5)",
-    "white card in the lower half under the headline and the big percentage on a full-bleed textured ground (slide 5)",
-    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
-    "white table card with a rupee glyph and two horizontal arrow bars (slide 7)",
-    "headline set at the foot under a content block on a dark slate ground (slide 7)",
-    "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
-    "white follow sticker at the foot with a black vertical post prop behind it (slide 8)"
+    "screenprint halftone dot field with the figure printed through it, dots running through the body and a torn plate edge",
+    "red halftone band carrying the day's line over a giant index numeral",
+    "lime chip on the index numeral",
+    "ruled two-column table of closes with magnitude bars",
+    "printed forearm and disc with the screen running through the silhouette",
+    "two stacked giant percentages on hatch red",
+    "white text plate with the rbi sentences",
+    "two-by-two grid of four sector tiles in dark red and lime",
+    "rotated lime sticker carrying the share price",
+    "body set in white ink in two columns on the hot halftone",
+    "one split sheet, lime winners beside red fallers",
+    "steel print plate with a ruled ledger of flows and lime arrows",
+    "rupee stamp in lime outline",
+    "closing line set at the top of the plate",
+    "follow card on a signpost with a small printed disc at its head"
    ]
   }
  }

@@ -2,9 +2,10 @@
 <html><head><meta charset="utf-8">
 <title>Banks sold off before the RBI spoke — slides 2–8</title>
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
-<!-- One artist's series after the cover. Every ground is the cover's screenprint vocabulary re-inked from color.json tokens
-     (a seamless halftone screen + hatched strokes); the arm on slide 3 is cut from the art's own near-black pixels. No figure
-     is drawn in code. On-slide words are carousel.json's copy verbatim. Ladder: tag 28 · body 44 · heading 96 · one hero ≥118. -->
+<!-- One artist's series after the cover. Printmaking, not illustration: every ground is a halftone screen + hatched strokes in
+     the colorist's inks; the man (cover and slide 3) is printed into the plate — dots through the body, a misregistered second
+     ink pass, a torn plate edge — never a flat pasted cut-out. On-slide words are carousel.json's copy verbatim.
+     Ladder: tag 28 · body 44 · heading 96 · one hero ≥118. -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{background:#000}
@@ -26,12 +27,12 @@
   #s2 .hero{left:72px;top:430px;font-size:130px;color:#F6EFE4}
   #s2 .nl{position:absolute;left:74px;top:560px;font:600 28px/1 'Satoshi',Arial,sans-serif;color:rgba(246,239,228,0.92)}
   #s2 .chip{position:absolute;left:360px;top:550px;background:#CDE821;color:#17100D;padding:7px 14px;font:600 28px/1 'Satoshi',Arial,sans-serif}
-  #s2 .row{position:absolute;width:452px;height:140px}
+  #s2 .row{position:absolute;width:452px;height:150px}
   #s2 .nm{position:absolute;left:0;top:4px;font:600 44px/1.05 'Satoshi',Arial,sans-serif;color:#17100D;white-space:nowrap}
   #s2 .lvl{position:absolute;left:0;top:62px;font:400 28px/1 'Satoshi',Arial,sans-serif;color:#6A6056;white-space:nowrap}
   #s2 .pc{position:absolute;right:0;top:0;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
   #s2 .loss{color:#9E2214} #s2 .gain{color:#566B0A}
-  #s2 .sent{position:absolute;left:0;top:4px;width:452px;font:400 44px/1.14 'Satoshi',Arial,sans-serif;color:#17100D}
+  #s2 .sent{position:absolute;left:0;top:2px;width:452px;font:400 44px/1.1 'Satoshi',Arial,sans-serif;color:#17100D}
   #s2 .bar{position:absolute;left:0;bottom:14px;height:12px;background:#9E2214}
   #s2 .bar.g{background:#566B0A}
   #s2 .hair{position:absolute;left:0;bottom:0;width:452px;height:1px;background:rgba(23,16,13,0.16)}
@@ -40,12 +41,12 @@
   #s3{background-image:url(assets/hatch.png)}
   #s3 .k{color:#F6EFE4}
   #s3 .h{color:#F6EFE4}
-  #s3 .arm{position:absolute;right:-40px;top:96px;width:540px}
-  #s3 .hero{left:72px;top:410px;font-size:150px;color:#CDE821}
-  #s3 .num{position:absolute;left:72px;top:610px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#F6EFE4;white-space:nowrap}
+  #s3 .arm{position:absolute;right:-70px;top:70px;width:560px;transform:scaleX(-1) rotate(-12deg);transform-origin:50% 40%}
+  #s3 .hero{left:72px;top:400px;font-size:150px;color:#CDE821}
+  #s3 .num{position:absolute;left:72px;top:590px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#F6EFE4;white-space:nowrap}
   #s3 .cap{position:absolute;left:72px;width:900px;font:600 28px/1.2 'Satoshi',Arial,sans-serif;color:rgba(246,239,228,0.9)}
-  #s3 .plate{position:absolute;left:72px;top:780px;width:936px;padding:40px 44px 34px;background:#F1F0E9}
-  #s3 .plate .pb{font:400 44px/1.2 'Satoshi',Arial,sans-serif;color:#17100D}
+  #s3 .plate{position:absolute;left:72px;top:738px;width:936px;padding:30px 44px 26px;background:#F1F0E9}
+  #s3 .plate .pb{font:400 44px/1.18 'Satoshi',Arial,sans-serif;color:#17100D}
   #s3 .plate .pb + .pb{margin-top:16px}
   #s3 .follow{position:absolute;left:72px;font:600 44px/1 'Satoshi',Arial,sans-serif;color:#CDE821;white-space:nowrap}
   #s3 .frule{position:absolute;left:72px;top:1050px;width:86px;height:5px;background:#CDE821}
@@ -64,7 +65,7 @@
   #s4 .tile.up .tbar{background:#17100D}
   #s4 .note{position:absolute;left:72px;top:1144px;width:936px;font:400 28px/1.25 'Satoshi',Arial,sans-serif;color:#17100D}
 
-  /* 5 · the ₹390 stamp (hot red) */
+  /* 5 · the ₹390 sticker (hot red): body in white ink on the halftone, no panel */
   #s5{background-image:url(assets/hatch_hot.png)}
   #s5 .k{color:#F6EFE4}
   #s5 .h{color:#F6EFE4}
@@ -72,57 +73,59 @@
   #s5 .stamp{position:absolute;left:624px;top:392px;width:380px;height:250px;background:#CDE821;transform:rotate(-8deg)}
   #s5 .stamp .v{position:absolute;left:24px;top:20px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#17100D}
   #s5 .stamp .sl{position:absolute;left:26px;bottom:22px;font:600 28px/1 'Satoshi',Arial,sans-serif;color:#17100D}
-  #s5 .plate{position:absolute;left:72px;top:660px;width:936px;height:492px;background:#F1F0E9;padding:30px 30px 0}
-  #s5 .plate .col{position:absolute;top:30px;width:420px}
-  #s5 .plate .col.a{left:30px} #s5 .plate .col.b{left:498px}
-  #s5 .plate p{font:400 44px/1.16 'Satoshi',Arial,sans-serif;color:#17100D;margin-bottom:16px}
-  #s5 .plate .rule{position:absolute;left:468px;top:30px;width:1px;height:430px;background:rgba(23,16,13,0.16)}
-  #s5 .plate p:last-child{margin-bottom:0}
+  #s5 .body{position:absolute;left:72px;top:664px;width:936px;color:#F6EFE4}
+  #s5 .body .col{position:absolute;top:0;width:420px}
+  #s5 .body .col.a{left:0} #s5 .body .col.b{left:480px}
+  #s5 .body p{font:400 44px/1.16 'Satoshi',Arial,sans-serif;margin-bottom:16px}
+  #s5 .body .rule{position:absolute;left:448px;top:0;width:1px;height:420px;background:rgba(246,239,228,0.6)}
 
-  /* 6 · four printed slips on a printed inset (paper) */
+  /* 6 · one split sheet (lime winners | red fallers), a document not a card grid */
   #s6{background-image:url(assets/stock.png)}
-  #s6 .panel{position:absolute;left:48px;top:516px;width:984px;height:664px;background-image:url(assets/hatch.png);background-size:cover}
   #s6 .h{font-size:96px}
-  #s6 .slip{position:absolute;width:456px;height:300px;padding:0 24px}
-  #s6 .slip.up{background:#CDE821;color:#17100D}
-  #s6 .slip.dn{background:#C0201B;color:#F6EFE4}
-  #s6 .slip .co{position:absolute;left:24px;top:26px;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
-  #s6 .slip .mv{position:absolute;left:24px;top:84px;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
-  #s6 .slip .note{position:absolute;left:24px;top:150px;width:404px;font:400 28px/1.18 'Satoshi',Arial,sans-serif}
-  #s6 .slip.dn .note{color:rgba(246,239,228,0.94)}
-  #s6 .slip.up .note{color:#2C3606}
-  #s6 .slip .edge{position:absolute;left:0;top:0;width:9px;height:300px}
-  #s6 .slip.up .edge{background:#17100D}
-  #s6 .slip.dn .edge{background:#F6EFE4}
+  #s6 .sheet{position:absolute;left:72px;top:540px;width:936px;height:640px}
+  #s6 .half{position:absolute;top:0;height:640px}
+  #s6 .half.up{left:0;width:462px;background:#CDE821;color:#17100D}
+  #s6 .half.dn{left:474px;width:462px;background:#C0201B;color:#F6EFE4}
+  #s6 .half .rule{position:absolute;left:0;top:0;width:100%;height:1px;background:rgba(23,16,13,0.25)}
+  #s6 .half.dn .rule{background:rgba(246,239,228,0.45)}
+  #s6 .entry{position:absolute;left:28px;width:410px}
+  #s6 .entry .co{position:absolute;left:0;top:0;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
+  #s6 .entry .mv{position:absolute;left:0;top:56px;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;white-space:nowrap}
+  #s6 .entry .note{position:absolute;left:0;top:120px;width:410px;font:400 28px/1.18 'Satoshi',Arial,sans-serif}
+  #s6 .half.dn .note{color:rgba(246,239,228,0.94)}
+  #s6 .half.up .note{color:#2C3606}
 
-  /* 7 · flows and the world (steel + a printed map plate) */
+  /* 7 · flows and tomorrow: a print plate, headline TOP-LEFT, no card, nothing at the foot */
   #s7{background-image:url(assets/steel.png);color:#F1F0E9}
   #s7 .k{color:#CDE821}
-  #s7 .lead{position:absolute;left:72px;top:176px;width:936px;font:400 44px/1.22 'Satoshi',Arial,sans-serif;color:#F1F0E9}
+  #s7 .head{position:absolute;left:72px;top:208px;width:936px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:0.98;color:#F1F0E9}
+  #s7 .head div{white-space:nowrap}
+  #s7 .head i{font-style:normal;color:#CDE821}
+  #s7 .lead{position:absolute;left:72px;top:430px;width:936px;font:400 44px/1.22 'Satoshi',Arial,sans-serif;color:#F1F0E9}
   #s7 .lead b{color:#CDE821;font-weight:700}
-  #s7 .plate{position:absolute;left:72px;top:360px;width:936px;height:440px;background:#F1F0E9}
-  #s7 .rupee{position:absolute;left:34px;top:28px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#37505B}
-  #s7 .ruline{position:absolute;left:34px;top:150px;width:470px;font:400 28px/1.25 'Satoshi',Arial,sans-serif;color:#37505B}
-  #s7 .grat{position:absolute;background:rgba(55,80,91,0.28)}
-  #s7 .flow{position:absolute;height:10px;background:#CDE821}
-  #s7 .arrow{position:absolute;width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:22px solid #CDE821}
-  #s7 .fl{position:absolute;font:700 28px/1 'Satoshi',Arial,sans-serif;color:#37505B;white-space:nowrap}
-  #s7 .brent{position:absolute;left:72px;top:812px;font:600 28px/1.2 'Satoshi',Arial,sans-serif;color:rgba(241,240,233,0.9)}
-  #s7 .tom{position:absolute;left:72px;top:876px;width:936px;font:400 44px/1.2 'Satoshi',Arial,sans-serif;color:#F1F0E9}
-  #s7 .close{position:absolute;left:72px;top:972px;width:936px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#F1F0E9}
-  #s7 .close div{white-space:nowrap}
-  #s7 .close i{font-style:normal;color:#CDE821}
+  #s7 .ledger{position:absolute;left:72px;top:640px;width:936px;height:196px}
+  #s7 .row{position:absolute;left:0;width:936px;height:92px;border-top:1px solid rgba(241,240,233,0.45)}
+  #s7 .rl{position:absolute;left:0;top:26px;font:700 28px/1 'Satoshi',Arial,sans-serif;color:#F1F0E9}
+  #s7 .rv{position:absolute;left:150px;top:12px;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;color:#F1F0E9;white-space:nowrap}
+  #s7 .flow{position:absolute;top:44px;height:9px;background:#CDE821}
+  #s7 .arrow{position:absolute;top:35px;width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:22px solid #CDE821}
+  #s7 .rupee{position:absolute;left:72px;top:860px;width:936px;font:400 44px/1.2 'Satoshi',Arial,sans-serif;color:#F1F0E9}
+  #s7 .stamp{position:absolute;left:812px;top:812px;width:160px;height:104px;border:3px solid #CDE821;transform:rotate(-6deg)}
+  #s7 .stamp .g{position:absolute;left:16px;top:6px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:1;color:#CDE821}
+  #s7 .stamp .s{position:absolute;right:12px;bottom:10px;font:700 28px/1 'Satoshi',Arial,sans-serif;color:#CDE821}
+  #s7 .brent{position:absolute;left:72px;top:950px;width:936px;font:600 28px/1.25 'Satoshi',Arial,sans-serif;color:rgba(241,240,233,0.92)}
+  #s7 .tom{position:absolute;left:72px;top:1044px;width:936px;font:400 44px/1.2 'Satoshi',Arial,sans-serif;color:#F1F0E9}
 
-  /* 8 · the signpost (deep hatch) */
+  /* 8 · the signpost (deep hatch) — the cover's disc returns as its head */
   #s8{background-image:url(assets/hatch.png);color:#F6EFE4}
   #s8 .line{position:absolute;left:72px;top:200px;width:936px;font-family:'DM Serif Display',Georgia,serif;font-size:96px;line-height:0.98;color:#F6EFE4}
   #s8 .line div{white-space:nowrap}
-  #s8 .post{position:absolute;left:486px;top:560px;width:26px;height:610px;background:#17100D}
+  #s8 .post{position:absolute;left:492px;top:596px;width:24px;height:574px;background:#17100D}
   #s8 .sign{position:absolute;left:108px;top:730px;width:828px;height:238px;background:#F1F0E9}
   #s8 .sign .fr{position:absolute;left:0;top:0;width:100%;height:10px;background:#CDE821}
   #s8 .sign .fh{position:absolute;left:40px;top:40px;font-family:'DM Serif Display',Georgia,serif;font-size:44px;line-height:1;color:#17100D;white-space:nowrap}
   #s8 .sign .fs{position:absolute;left:40px;top:110px;font:400 28px/1.2 'Satoshi',Arial,sans-serif;color:#6A6056}
-  #s8 .fin{position:absolute;left:486px;top:548px;width:26px;height:26px;background:#CDE821}
+  #s8 .disc{position:absolute;left:459px;top:518px;width:90px;height:90px}
 </style></head>
 <body>
 
@@ -135,28 +138,28 @@
   <div class="hero">25,648.50</div>
   <div class="nl" data-t="object">Nifty 50</div><div class="chip" data-t="object">−0.08%</div>
 
-  <div class="row" style="left:72px;top:748px" data-t="object">
+  <div class="row" style="left:72px;top:720px" data-t="object">
     <div class="nm">Sensex</div><div class="lvl">83,367.37</div><div class="pc loss">−0.31%</div>
     <div class="bar" style="width:70px"></div><div class="hair"></div>
   </div>
-  <div class="row" style="left:72px;top:888px" data-t="object">
+  <div class="row" style="left:72px;top:870px" data-t="object">
     <div class="nm">Bank Nifty</div><div class="lvl">63,275.70</div><div class="pc loss">−0.80%</div>
     <div class="bar" style="width:182px"></div><div class="hair"></div>
   </div>
-  <div class="row" style="left:72px;top:1028px" data-t="object">
+  <div class="row" style="left:72px;top:1020px" data-t="object">
     <div class="sent">PSU Bank fell <span class="n">1.76%</span> of its value.</div>
     <div class="bar" style="width:400px"></div><div class="hair"></div>
   </div>
 
-  <div class="row" style="left:556px;top:748px" data-t="object">
+  <div class="row" style="left:556px;top:720px" data-t="object">
     <div class="sent">Pharma rose <span class="n">0.94%</span> of its value.</div>
     <div class="bar g" style="width:214px"></div><div class="hair"></div>
   </div>
-  <div class="row" style="left:556px;top:888px" data-t="object">
-    <div class="sent">VIX read <span class="n">15.33</span>.</div>
+  <div class="row" style="left:556px;top:870px" data-t="object">
+    <div class="sent">VIX, the fear gauge, eased to <span class="n">15.33</span> even as banks fell.</div>
     <div class="hair"></div>
   </div>
-  <div class="row" style="left:556px;top:1028px" data-t="object">
+  <div class="row" style="left:556px;top:1020px" data-t="object">
     <div class="sent"><span class="n">1,767</span> stocks rose; more fell.</div>
     <div class="hair"></div>
   </div>
@@ -169,12 +172,12 @@
   <div class="k">Why it moved</div>
   <div class="h"><div>Banks fell before</div><div>the call.</div></div>
   <div class="hero" data-t="object">5.50%</div>
-  <div class="cap" style="top:556px" data-t="object">Repo rate: 5.50 per cent, what the RBI charges banks.</div>
+  <div class="cap" style="top:544px" data-t="object">Repo rate: 5.50 per cent, what the RBI charges banks.</div>
   <div class="num" data-t="object">6.09%</div>
-  <div class="cap" style="top:716px" data-t="object">Inflation was 6.09 per cent in October.</div>
+  <div class="cap" style="top:696px" data-t="object">October inflation was 6.09 per cent.</div>
   <div class="plate">
     <div class="pb">The RBI decides at 10 am tomorrow.</div>
-    <div class="pb">Nomura and SBI Research expect a half-point rise.</div>
+    <div class="pb">Most economists expect a quarter-point; Nomura and SBI Research expect a half-point.</div>
   </div>
   <div class="footband"></div>
   <div class="frule"></div>
@@ -211,7 +214,7 @@
   <div class="h"><div>A ₹390 buyer lifted</div><div>a ₹308 stock.</div></div>
   <div class="hero" data-t="object">+10.0%</div>
   <div class="stamp" data-t="object"><div class="v">₹390</div><div class="sl">first tranche</div></div>
-  <div class="plate">
+  <div class="body">
     <div class="rule"></div>
     <div class="col a">
       <p>Happiest Minds closed 10 per cent higher at ₹308.60.</p>
@@ -224,67 +227,73 @@
   </div>
 </section>
 
-<!-- 6 · BODY 3 · document · magazine-columns -->
+<!-- 6 · BODY 3 · document · magazine-columns · one split sheet -->
 <section class="s" id="s6">
   <div class="bg"></div>
   <div class="k">In the news</div>
   <div class="h"><div>One order, one</div><div>boardroom, two</div><div>falls.</div></div>
 
-  <div class="panel" data-t="object"></div>
-  <div class="slip up" style="left:72px;top:560px" data-t="object">
-    <div class="edge"></div><div class="co">Cyient</div><div class="mv">+7.7%</div>
-    <div class="note">It won a $145 million European telecom contract.</div>
-  </div>
-  <div class="slip up" style="left:552px;top:560px" data-t="object">
-    <div class="edge"></div><div class="co">Fortis Healthcare</div><div class="mv">+8.3%</div>
-    <div class="note">Its board weighs fundraising on 7 December.</div>
-  </div>
-  <div class="slip dn" style="left:72px;top:872px" data-t="object">
-    <div class="edge"></div><div class="co">State Bank of India</div><div class="mv">−1.54%</div>
-    <div class="note">It led the PSU bank fall.</div>
-  </div>
-  <div class="slip dn" style="left:552px;top:872px" data-t="object">
-    <div class="edge"></div><div class="co">UltraTech Cement</div><div class="mv">−1.43%</div>
-    <div class="note">Rate-sensitive shares were sold.</div>
+  <div class="sheet" data-t="object">
+    <div class="half up">
+      <div class="entry" style="top:34px">
+        <div class="co">Cyient</div><div class="mv">+7.7%</div>
+        <div class="note">It won a $145 million European telecom contract.</div>
+      </div>
+      <div class="entry" style="top:330px">
+        <div class="rule"></div>
+        <div class="co" style="top:22px">Fortis Healthcare</div><div class="mv" style="top:78px">+8.3%</div>
+        <div class="note" style="top:142px">Its board weighs fundraising on 7 December.</div>
+      </div>
+    </div>
+    <div class="half dn">
+      <div class="entry" style="top:34px">
+        <div class="co">State Bank of India</div><div class="mv">−1.54%</div>
+        <div class="note">It led the PSU bank fall.</div>
+      </div>
+      <div class="entry" style="top:330px">
+        <div class="rule"></div>
+        <div class="co" style="top:22px">UltraTech Cement</div><div class="mv" style="top:78px">−1.43%</div>
+        <div class="note" style="top:142px">Rate-sensitive shares were sold.</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 7 · CLOSING · globe · annotated-object -->
+<!-- 7 · CLOSING · globe · annotated-object · a print plate, headline top-left -->
 <section class="s" id="s7">
   <div class="bg"></div>
   <div class="k">Flows and tomorrow</div>
+  <div class="head"><div>The RBI speaks at 10</div><div>tomorrow morning<i>.</i></div></div>
   <div class="lead">FIIs (foreign funds) bought <b>₹1,288 crore</b> on 2 December; DIIs (domestic funds) bought <b>₹2,268 crore</b>.</div>
 
-  <div class="plate" data-t="object">
-    <div class="grat" style="left:0;top:130px;width:100%;height:1px"></div>
-    <div class="grat" style="left:0;top:262px;width:100%;height:1px"></div>
-    <div class="grat" style="left:560px;top:0;width:1px;height:100%"></div>
-    <div class="rupee">₹</div>
-    <div class="ruline">The rupee ended at ₹92.96 per dollar.</div>
-    <div class="flow" style="left:596px;top:120px;width:210px"></div>
-    <div class="arrow" style="left:806px;top:108px"></div>
-    <div class="fl" style="left:596px;top:74px">FIIs +₹1,288 crore</div>
-    <div class="flow" style="left:596px;top:284px;width:250px"></div>
-    <div class="arrow" style="left:846px;top:272px"></div>
-    <div class="fl" style="left:596px;top:238px">DIIs +₹2,268 crore</div>
+  <div class="ledger" data-t="object">
+    <div class="row" style="top:0">
+      <div class="rl">FIIs</div><div class="rv">+₹1,288 crore</div>
+      <div class="flow" style="left:600px;width:250px"></div><div class="arrow" style="left:850px"></div>
+    </div>
+    <div class="row" style="top:98px">
+      <div class="rl">DIIs</div><div class="rv">+₹2,268 crore</div>
+      <div class="flow" style="left:600px;width:250px"></div><div class="arrow" style="left:850px"></div>
+    </div>
   </div>
 
-  <div class="brent">Brent slipped to about $94-95 on US-Iran tension.</div>
-  <div class="tom">Tomorrow: the RBI at 10 am, then US jobs.</div>
-  <div class="close"><div>The RBI speaks at 10</div><div>tomorrow morning<i>.</i></div></div>
+  <div class="rupee">The rupee ended at ₹92.96.</div>
+  <div class="stamp" data-t="object"><div class="g">₹</div></div>
+  <div class="brent">Brent slipped to about $94-95 despite US-Iran tension over the Strait of Hormuz.</div>
+  <div class="tom">Tomorrow also brings US jobs.</div>
 </section>
 
 <!-- 8 · CTA · signpost · statement · solo follow -->
 <section class="s" id="s8">
   <div class="bg"></div>
   <div class="line"><div>Every rate call</div><div>lands on your</div><div>loan EMI.</div></div>
+  <img class="disc" src="assets/disc.png" alt="">
   <div class="post"></div>
   <div class="sign" data-t="object">
     <div class="fr"></div>
     <div class="fh">Follow The Rupee Magazine</div>
     <div class="fs">for the morning after the call.</div>
   </div>
-  <div class="fin"></div>
 </section>
 
 <script>
