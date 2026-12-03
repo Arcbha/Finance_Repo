@@ -21,6 +21,22 @@ fi
 export CODEX_HOME="$auth_home"
 npm install --global @openai/codex >/dev/null
 python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet PyYAML
+# The hosted Ubuntu runner can block the user namespaces Codex's sandbox needs.
+# Match the official Codex Action setup on the disposable runner only.
+if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
+  userns=$(sysctl -n kernel.unprivileged_userns_clone 2>/dev/null || true)
+  if [ -n "$userns" ] && [ "$userns" != 1 ]; then
+    sudo sysctl -w kernel.unprivileged_userns_clone=1
+  fi
+  apparmor=$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null || true)
+  if [ -n "$apparmor" ] && [ "$apparmor" != 0 ]; then
+    sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+  fi
+fi
+if ! env -u GH_TOKEN codex sandbox -- /bin/true; then
+  echo 'Codex workspace sandbox could not start on this runner.' | tee /tmp/claude.txt
+  exit 1
+fi
 python3 engine/studio_models.py "$CODEX_HOME" > "$RUNNER_TEMP/studio-agent-models.json"
 coordinator=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["groups"]["B"]["coordinator"])')
 
