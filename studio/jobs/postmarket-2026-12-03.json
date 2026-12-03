@@ -30,14 +30,17 @@
   {
    "stage": "desk",
    "at": "2026-12-03T13:40:17Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-03T13:40:22Z"
   }
  ],
  "command": "/postmarket 2026-12-03",
  "pipeline": "carousel",
- "status": "open",
- "stage": "desk",
- "next": "cover loop + final render",
- "updated": "2026-12-03T13:40:17Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-03T13:40:22Z",
  "branch": "main",
  "where": "github",
  "agent": "desk-editor",
