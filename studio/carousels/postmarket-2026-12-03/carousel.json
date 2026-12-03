@@ -110,7 +110,12 @@
     "brand": "#CDE821",
     "swipe": "#F6EFE4"
    },
-   "copy": []
+   "copy": [],
+   "clip": {
+    "src": "studio/posters/postmarket-2026-12-03-cover/loop.mp4",
+    "from": 0,
+    "to": 4
+   }
   },
   {
    "type": "clip",

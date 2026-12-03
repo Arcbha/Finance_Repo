@@ -1,35 +1,38 @@
-# Sameness review — postmarket-2026-12-03 (round 2, after the fixes; blind, pictures only)
+# Sameness review — postmarket-2026-12-03 (round 3, current render; blind, pictures only)
 
-World: one-artist screenprint — halftone dot field, a printer's figure with the dots running through the body, hatched red,
-steel and hot red inks, lime spot, white serif. None of the last five posts (painted collage, flat vector + pinstripe, dawn
-light, gold enamel, flat boardroom) shares it.
-
-## What changed since round 1
-- **Slide 7** is no longer a content block with the headline at the foot: it is a steel print plate with the closing line set at
-  the TOP-LEFT, a ruled ledger of flows with lime arrows, a rupee stamp, and open steel at the foot. E041 is gone.
-- **The figure** on the cover and slide 3 is printed INTO the plate — a dot screen runs through the body, the panel edge is torn,
-  and a misregistered red pass catches the silhouette. The flat pasted cut-out (E147) is gone.
-- **Slide 5** drops the white card: the body is white ink in two columns on the hot halftone, the ₹390 sticker the only paper.
-- **Slide 6** is one split sheet — lime winners beside red fallers — not a second 2x2 grid (E035 now once, slide 4).
-- White paper panels remain on slide 3 (the copy-mandated `textOn: plate`) and slide 8 (the signpost's follow sign); every other
-  slide is ink on the screen.
+World: one-artist screenprint — halftone dot screen, a printed figure with the dots running through the body,
+hatched red, cream paper and one navy plate, lime spot. None of the last five posts (painted collage, flat vector +
+pinstripe, gold enamel, dark amber geopolitics, blue/red magazine) shares this world.
 
 ## Elements named (ledger)
-Cover: printed figure with the dot screen through the body, torn plate edge, red halftone field.
-2: red halftone band with the day's line over a giant index numeral; lime chip; ruled two-column table of closes with bars.
-3: printed forearm and disc (dots through the silhouette); two stacked giant percentages on hatch red; white text plate.
-4: two-by-two grid of four sector tiles in dark red and lime with bars.
-5: headline over a lime numeral; rotated lime sticker carrying the share price; body in white ink in two columns on the hot halftone.
-6: one split sheet, lime winners beside red fallers.
-7: steel print plate with a ruled ledger of flows and lime arrows; rupee stamp; closing line set at the top of the plate.
-8: follow card on a signpost with a small printed disc at its head.
+Cover: black halftone silhouette of a man from behind holding a round disc aloft; halftone dot texture ground over
+the whole frame; serif headline stacked at the foot over the silhouette.
+2: red halftone band across the upper half with the day's line over a giant index numeral; giant index numeral with
+a lime percentage chip; ruled two-column table of index rows with thin magnitude bars.
+3: the same silhouette figure from behind with the round disc at the right edge; two stacked giant percentage
+numerals over a red dot ground; white text panel with a lime follow line under it.
+4: 2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside; pale pink dot ground.
+5: giant lime percentage numeral over a two-column body; rotated lime sticker carrying the share price.
+6: one split sheet, lime winners beside red fallers, four company rows; bold serif headline over content cards on a light ground.
+7: steel print plate (night dot ground) with the closing line at the top, a ruled ledger of flows with lime arrows,
+a rupee stamp in lime outline.
+8: white follow card on a black post with a small printed disc at its head, over the red halftone.
 
 ## Resting / repeated
-- **E041** (headline at the foot under a content block on a dark ground): not used — slide 7's closing line is at the top, over a
-  ledger, not one block.
-- **E147** (cut-out figure pasted on a graphic field): not used — the figure is printed through the plate.
-- **E092 / white panel in the lower half**: not used (slide 5 is ink; slide 7 has no card).
-- **E035** twice in one post: no — one card grid (slide 4), one split sheet (slide 6).
-- Composition echo: closest postmarket-2026-12-01 0.695 (top-3 mean), no pair ≥ 0.86 — under both limits.
+- **E005 speed streaks**: not used — slide 2's band is a halftone ink band over the headline, not the streak/ribbon
+  bands along the foot of evening-11-29 and premarket-11-30; recorded apart so the ledger keeps the screen band distinct.
+- **E040 key-dates list above the comment pill**: no closing list on slide 8 — not used.
+- **E041 top-left headline over one dark content block**: not used — slide 7 is a steel plate with a two-row ruled
+  ledger and lime arrows, closing line at the top, not one block under the headline.
+- Within the post: the cover silhouette returns on slide 3 in a new pose (coverEcho, same character); slide 4 is one
+  2x2 card grid and slide 6 is a split sheet, never a second grid; no neighbour pair shares a look.
+
+## Engine measurements
+- Composition echo: closest postmarket-2026-12-01 0.695, no pair ≥ 0.86 — under both limits.
+- Fresh build: max page-structure overlap 0.19 — under 0.4.
+- Resting used: none.
+
+## Fixes
+None required.
 
 Verdict: PASS

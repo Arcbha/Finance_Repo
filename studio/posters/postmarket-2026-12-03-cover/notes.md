@@ -83,3 +83,6 @@
 
 ## Round 2 — the figure printed into the plate (freshness E147)
 The plate is rebuilt (`recipes/screenprint_float.py`, `assets/cover-plate.png`): the deep-ink panel now has a torn edge, and the figure is printed INTO the plate — the print's dot screen runs through the body (a rotated 15° lattice in the two reds), the silhouette edge is rough, and a misregistered red pass catches it just outside. No flat pasted cut-out. Claim, kicker, size, palette and type are unchanged; the poster audit still passes (depth 27 % flat / 3.41).
+
+## Cover loop (single shot)
+`loop.mp4` — 4.0 s, 25 fps, 100 frames. The print pushes in 6 % and lifts 20 px while a cream light pass crosses it, then returns; the text never moves. Frame 0 vs poster.png Δ 0.8; motion peak 19 % / mean 7 % of the frame (gate ≥ 10 / ≥ 5). Slide 1 clip window: `from: 0, to: 4` (the loop opens and ends on the finished poster).

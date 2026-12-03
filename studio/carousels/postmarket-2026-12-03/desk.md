@@ -80,3 +80,15 @@ furniture, not a new medium. No slide leaves the series.
 Noted, not blocking: "Pharma rose farthest." (slide 4) is true of the four sectors shown; notes row 6 has Nifty
 Healthcare +1.7%, so it should not be read as the day's farthest gainer, and is not reworded while the four-tile
 claim stands.
+
+
+## Final (round 2)
+
+**PASS.** All three round-1 fixes are on the render and in notes: slide 2 reads "VIX, the fear gauge, eased to
+15.33 even as banks fell."; slide 3 reads "Most economists expect a quarter-point; Nomura and SBI Research expect
+a half-point." with "October inflation was 6.09 per cent."; slide 7 reads "Brent slipped to about $94-95 despite
+US-Iran tension over the Strait of Hormuz." and gives the RBI time once ("Tomorrow also brings US jobs."). Notes
+row 12 carries the "despite" wording and the ET wrap source. The caption has no "poll 25 basis points" and no
+"fell 4.7%" (VIX is the 15.33 level only); carousel.json and caption.txt agree. No new figure, overclaim or advice
+line was introduced; slide 7 still closes with no CTA, slide 8 is the only ask, no summary slide. Cold read: PASS.
+Ceiling and same-artist judgements from round 1 stand unchanged.
