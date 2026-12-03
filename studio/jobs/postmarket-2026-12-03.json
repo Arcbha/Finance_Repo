@@ -42,17 +42,63 @@
   {
    "stage": "merge requested",
    "at": "2026-12-03T13:41:23Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-03T15:58:36Z",
+   "note": "/revise"
+  },
+  {
+   "stage": "palette",
+   "at": "2026-12-03T15:58:36Z"
+  },
+  {
+   "stage": "cover",
+   "at": "2026-12-03T15:59:01Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-03T16:04:28Z"
+  },
+  {
+   "stage": "still audit",
+   "at": "2026-12-03T16:04:56Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-03T16:05:38Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-03T16:07:07Z"
+  },
+  {
+   "stage": "cover loop",
+   "at": "2026-12-03T16:07:52Z"
+  },
+  {
+   "stage": "final review",
+   "at": "2026-12-03T16:09:45Z"
+  },
+  {
+   "stage": "studio",
+   "at": "2026-12-03T16:10:52Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-03T16:11:01Z",
+   "note": "Carousel audit, freshness, colour and desk-editor PASS. Studio refreshed. Followed the request Fix instructions and carousel review workflow because revise.md was absent. NSE and Yahoo verified the India VIX close correction to 15.31."
   }
  ],
- "command": "/postmarket 2026-12-03",
+ "command": "/revise",
  "pipeline": "carousel",
  "status": "done",
  "stage": "done",
- "updated": "2026-12-03T13:41:23Z",
+ "updated": "2026-12-03T16:11:01Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "8/8",
- "next": "saved to main by the workflow",
- "merge_requested": "2026-12-03T13:41:23Z"
+ "progress": "5/5",
+ "merge_requested": "2026-12-03T13:41:23Z",
+ "heartbeat": "2026-12-03T16:01:30Z"
 }

@@ -38,13 +38,13 @@
   {
    "type": "cover",
    "poster": "postmarket-2026-12-03-cover",
-   "look": "screenprint-held-call",
+   "look": "screenprint-bank-selloff",
    "slot": "signature",
    "component": "HOOK",
    "layout": "centered-poster",
    "medium": "editor-art",
-   "motif": "disc",
-   "source": "editor-art: the editor's screenprint, reimagined (same halftone and spot ink, the held disc = tomorrow's call, the red field = the selling already done)",
+   "motif": "arrow",
+   "source": "Screenprinted photograph of the Jhunir SBI branch with the original editor artwork visible through a descending knockout.",
    "chromeInk": "light",
    "kicker": "3 December · Close",
    "title": "Banks sold off before the RBI spoke.",
@@ -54,57 +54,63 @@
     "ground": "#8C1E11",
     "accent": "#CDE821"
    },
-   "focal": "the black silhouette holding the disc aloft over the red halftone field",
+   "focal": "A downward cut across the photographed State Bank of India branch fascia.",
    "coverTest": {
     "claim": "Banks sold off before the RBI spoke.",
     "tension": "before",
-    "focal": "a black silhouette holding a disc aloft over a red halftone field: the decision still up in the air, the selling already printed behind it",
-    "oneThing": "The Nifty ended flat but the banks were sold before tomorrow's rate decision",
+    "focal": "A downward cut across the photographed State Bank of India branch fascia.",
+    "oneThing": "Bank shares fell ahead of the RBI decision.",
     "gap": "What will the RBI say at 10 am, and what happens to the banks that were already sold?",
     "typePx": 150,
     "contrast": 8.0,
     "score": 5,
-    "style": "flat two-colour screenprint poster: red halftone field, hatched brush strokes, one black silhouette, spot-ink full stop",
+    "style": "Photographic screenprint with a vermilion knockout and cream type.",
     "dateLabel": "3 December · Close",
     "route": "mix",
-    "routeWhy": "the editor's screenprint supplies the medium and the pose (a figure holding one object aloft, huge negative space); the subject is ours — the object is tomorrow's rate call, the red field is the bank selling already on the tape",
+    "routeWhy": "SBI was among the banks sold on Thursday. The storefront identifies the sector, and the descending cut gives the move its direction ahead of Friday’s RBI decision.",
     "mode": "reimagine",
     "artMedium": "print",
     "artIsDrawing": false,
     "language": {
      "medium": "screenprint",
-     "kept": "the halftone dot field, the hatched brush strokes, the black silhouette, the flat two-ink register, the poster crop",
-     "fresh": "the held ball becomes the RBI's pending call; the words and the day are ours"
+     "kept": "The actual red printed field, offset dot screen, interrupted ink edges and cream display type.",
+     "fresh": "A cut through the photographed bank opens onto the original red screen. The direction of the cut gives the sell-off a visible path."
     },
     "story": {
      "news": "The Nifty closed 0.08% lower while Nifty PSU Bank fell 1.76% the day before the RBI's rate decision",
-     "shows": "a figure holding a disc aloft over a red halftone field",
-     "mode": "metaphor",
-     "why": "the disc is the decision not yet called; the red field is the selling that already happened in the banks"
+     "shows": "A real SBI storefront printed in vermilion. A broad falling arrow cuts through the facade and exposes the original halftone beneath.",
+     "mode": "mix",
+     "why": "SBI was among the banks sold on Thursday. The storefront identifies the sector, and the descending cut gives the move its direction ahead of Friday’s RBI decision."
     },
     "artwork": {
      "offered": 85,
      "looked": "20261128-191440-shots-20 (held disc screenprint), 20261128-191440-shots-24 (Capitol), 20261128-191440-shots-47 (mummy), 20261130-173110-shots-25 (submarine), 20261130-173110-shots-37 (ballplayer)",
      "chose": "bm-20261128-191440-shots-20-postmarket-2026-12-03",
-     "why": "its held-serve pose is the market's own pose on the eve of a rate call: the delivery is up and not yet released; the red halftone field is the selling already on the tape",
+     "why": "The editor’s vermilion ink field makes the bank sell-off readable as a falling cut in the print.",
      "taste": {
       "from": [
        "20261128-191440-shots-20"
       ],
-      "took": "the screenprint grammar: two flat inks, halftone field, black silhouette, one object held high, big negative space"
+      "took": "Red spot ink, the coarse halftone, and the cream text panel."
      }
     },
     "inspiration": [
      {
       "ref": "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg",
-      "took": "the medium and the pose: red halftone field with hatched strokes, black silhouette holding a disc aloft, one focal point, the claim in the negative space",
-      "ours": "the disc becomes the RBI's pending call, the field the day's bank selling; our words, our date; colours from color.json"
+      "took": "The original vermilion halftone field and rough printed edges.",
+      "ours": "The Jhunir storefront screenprint and the falling cut through its plate."
      }
     ],
     "build": "reference",
-    "base": "assets/art-up4.png",
-    "upscale": "524×406 Lanczos ×4 → 2096×1624, cleaned (no marks or signatures on the art); plate 2160×2700",
-    "lineage": "bookmark bm-20261128-191440-shots-20 (reimagine): the screenprint's two-ink grammar, halftone field, black figure and one object held aloft are kept; the figure is printed into the plate (dots through the body, torn edge), the held disc becomes the RBI's pending call and the red field the day's bank selling; our words, our date. Side by side in lineage.jpg"
+    "base": "assets/branch-print.jpg",
+    "upscale": "Editor artwork upscaled to 2096×1624. Jhunir branch photograph 3934×2531. Composited picture 2160×1560.",
+    "lineage": "A sampled area from the right side of the editor’s screenprint supplies the cover ground and the ink inside the descending cut. The bank frontage comes from a photograph of SBI’s Jhunir branch.",
+    "world": {
+     "place": "The street outside the State Bank of India branch in Jhunir.",
+     "number": "State Bank of India fell 1.54% in the session. A diagonal cut through its fascia marks the direction of that loss.",
+     "props": "The actual branch sign and shutter sit behind the descending opening in the print.",
+     "headline": "Banks sold off before the RBI spoke."
+    }
    },
    "chromeColors": {
     "wm": "#F6EFE4",
@@ -146,10 +152,10 @@
     "63,275.70",
     "PSU Bank fell 1.76% of its value.",
     "Pharma rose 0.94% of its value.",
-    "VIX, the fear gauge, eased to 15.33 even as banks fell.",
+    "VIX, the fear gauge, eased to 15.31 even as banks fell.",
     "1,767 stocks rose; more fell."
    ],
-   "cite": "notes.md rows 1 (Nifty 25,648.50, -0.08%), 2 (Sensex 83,367.37, -0.31%), 3 (Bank Nifty 63,275.70, -0.80%), 4 (PSU Bank -1.76%), 6 (Pharma +0.94%), 8 (VIX 15.33), 9 (breadth 1,767/1,842)",
+   "cite": "notes.md rows 1 (Nifty 25,648.50, -0.08%), 2 (Sensex 83,367.37, -0.31%), 3 (Bank Nifty 63,275.70, -0.80%), 4 (PSU Bank -1.76%), 6 (Pharma +0.94%), 8 (VIX 15.31), 9 (breadth 1,767/1,842)",
    "palette": {
     "ground": "#F1F0E9",
     "accent": "#CDE821"
@@ -171,18 +177,18 @@
    "layout": "stack-bottom",
    "medium": "editor-art",
    "motif": "numeral",
-   "source": "editor-art: the cover print's hatched red as the whole ground, the RBI's three numbers set on it",
+   "source": "Close proof of the same printed branch sign over the cover’s deep hatch.",
    "chromeInk": "light",
-   "art": "the cover print's darker hatch red filling the slide under the halftone, the RBI's repo, inflation and decision hour set large on it",
+   "art": "An angled piece of the SBI fascia sits beside the policy figures.",
    "textOn": "plate",
    "follow": "own",
    "followCarrier": "a short lime rule above the follow line on the hatch ground",
    "followStyle": "lime-ruled-footer-on-hatch",
    "coverEcho": {
-    "element": "the silhouette's raised arm from the cover print",
-    "cover": "the whole figure, small, holding the disc aloft",
-    "s3": "only the raised forearm and the disc, cut close, the disc now carrying the 10 am decision",
-    "context": "the call the banks were sold against is still held up, not yet made"
+    "element": "The printed SBI branch fascia.",
+    "cover": "A full bank front is cut by a falling arrow.",
+    "s3": "A close torn proof of the branch sign returns beside the repo rate.",
+    "context": "The bank selling on the cover leads into the pending RBI decision."
    },
    "copy": [
     "Why it moved",
@@ -385,5 +391,5 @@
    }
   }
  ],
- "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, eased to 15.33.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists expect a quarter-point rise; Nomura and SBI Research expect a half-point.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice."
+ "caption": "Banks sold off before the RBI spoke.\n\nThe Nifty 50 closed almost flat, down 0.08% at 25,648.50, while the Sensex lost 263 points to 83,367.37 and Bank Nifty fell 0.80% to 63,275.70. Under the flat index, Nifty PSU Bank fell 1.76% and IT 0.77%, while Pharma rose 0.94% and Media 0.78%. India VIX, the fear gauge, eased to 15.31.\n\nTomorrow at 10 am the RBI decides. The repo rate is 5.50% and October inflation was 6.09%. Most economists expect a quarter-point rise; Nomura and SBI Research expect a half-point.\n\nHappiest Minds rose 10% to ₹308.60 after India's competition regulator cleared ITC Infotech's purchase of 22.1% of the company; the first tranche is 11% at ₹390 a share. Cyient rose 7.7% on a $145 million European telecom contract, and Fortis Healthcare 8.3% before a 7 December board meeting on fundraising. State Bank of India fell 1.54% and UltraTech Cement 1.43%.\n\nFIIs bought ₹1,288 crore on 2 December and DIIs ₹2,268 crore. The rupee closed at ₹92.96; Brent slipped to about $94–95.\n\nFollow The Rupee Magazine for the morning after the call. Every figure checked on two sources. Not investment advice."
 }

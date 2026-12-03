@@ -6,7 +6,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#8C1E11}
 .stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#8C1E11;font-family:'Satoshi',Arial,sans-serif}
-.plate{position:absolute;left:0;top:0;width:1080px;height:1350px;display:block}
+.plate{position:absolute;left:0;top:0;width:1080px;height:780px;display:block}
 /* the cover loop's light pass: a soft cream sweep across the print, invisible at t = 0 and t = 1 */
 .sweep{position:absolute;left:-40%;top:-10%;width:55%;height:120%;pointer-events:none;opacity:0;
   background:linear-gradient(100deg,rgba(246,239,228,0) 0%,rgba(246,239,228,0.22) 50%,rgba(246,239,228,0) 100%);mix-blend-mode:screen}
@@ -17,7 +17,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#8C1E11}
 .claim .dot{color:#CDE821}
 </style></head>
 <body><div class="stage">
-  <img class="plate" src="assets/cover-plate.png" alt="">
+  <img class="plate" src="assets/branch-print.jpg" alt="">
   <div class="sweep"></div>
   <div class="kick" data-t="copy">3 December · Close</div>
   <div class="claim" data-t="headline" data-hero>
@@ -41,8 +41,8 @@ window.coverLoop = async (t) => {
   const e = m * m * (3 - 2 * m);                       // smoothstep, 0 → 1 → 0
   const plate = document.querySelector('.plate');
   const sweep = document.querySelector('.sweep');
-  plate.style.transformOrigin = '50% 42%';
-  plate.style.transform = 'scale(' + (1 + 0.06 * e).toFixed(5) + ') translateY(' + (-20 * e).toFixed(2) + 'px)';
+  plate.style.transformOrigin = '65% 48%';
+  plate.style.transform = 'scale(' + (1 + 0.15 * e).toFixed(5) + ') translateY(' + (26 * e).toFixed(2) + 'px)';
   sweep.style.opacity = (0.9 * e).toFixed(3);
   sweep.style.transform = 'translateX(' + ((t * 2 - 1) * 640).toFixed(1) + 'px)';
 };

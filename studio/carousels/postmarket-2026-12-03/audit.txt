@@ -1,5 +1,5 @@
 PASS
-carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 2026-12-03 13:41 UTC
+carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 2026-12-03 16:10 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the postmarket format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -10,7 +10,7 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
 ✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
-◦ Art lineage · route mix · bookmark bm-20261128-191440-shots-20 (reimagine): the screenprint's two-ink grammar, halftone field, black figure and on · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
+◦ Art lineage · route mix · A sampled area from the right side of the editor’s screenprint supplies the cover ground and the ink inside the descendi · lineage.jpg ✓ · guide COVER-PLAYBOOK §7e: one thread a viewer would recognise from the editor's picture, then go beyond it
 ✓ Header contrast (pixels) · wordmark + footer readable on the real pixels · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
@@ -18,13 +18,13 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ Script rulebook · hook · lock-in · bodies · rehook · CTA mapped · want studio/SCRIPT-RULEBOOK.md structure
 ✓ Type case · sentence case, letter-spacing 0 · want no ALL-CAPS words (acronyms/tickers ok), no letter-spacing, no uppercase (engine/CAROUSEL.md)
 ✓ Say what happened · headlines state what happened · want headlines, sub-headlines, rehooks and closers say what happened, never what didn't (editor 2026-11-25, E-048)
-✓ Look rotation · screenprint-held-call → screenprint-paper-table → screenprint-deep-hatch-call → screenprint-sector-bars → screenprint-stamp-hot → screenprint-slips-on-stock → screenprint-steel-world → screenprint-hatch-follow · want every slide declares `look`; neighbours never share one
+✓ Look rotation · screenprint-bank-selloff → screenprint-paper-table → screenprint-deep-hatch-call → screenprint-sector-bars → screenprint-stamp-hot → screenprint-slips-on-stock → screenprint-steel-world → screenprint-hatch-follow · want every slide declares `look`; neighbours never share one
 ✓ Wild slide · screenprint-stamp-hot (new to every post) · want ≥ 1 `wild: true` slide in a look no other post used
 ✓ Palette rotation · 8 palettes, new vs 44 recent post slides / reels · want no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ◦ Font rotation · DM Serif Display already used by the last post (Fraunces) — same family of face (serif): it reads as the same font · taste signal — fix it or say in notes.md why the post is better without it · the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-✓ Cover moves · peak 19% · mean 7% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)
-✓ Depth (not flat) · cinema/flat 1: 3.4/24% · 2: 3.7/51% · 3: 4.5/18% · 4: 3.5/22% · 5: 3.8/36% · 6: 3.6/53% · 7: 2.2/34% · 8: 4.6/26% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+✓ Cover moves · peak 35% · mean 24% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)
+✓ Depth (not flat) · cinema/flat 1: 4.3/4% · 2: 3.7/51% · 3: 4.5/17% · 4: 3.5/22% · 5: 3.8/36% · 6: 3.6/53% · 7: 2.2/34% · 8: 4.6/26% · want every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · no multi-word names in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Two real sources · 0 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
@@ -33,8 +33,8 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ Shareable · every video slide has audio · 13 MB in all · want every video slide carries an audio track (silent — no sound in carousels, editor 2026-11-29) and the post is ≤ 35 MB, so the phone share sheet → Instagram accepts it
 ✓ Grid thumbnail · slide 1 opens on its finished cover · want the profile grid shows slide 1's first frame: make the cover a still (cover.clip.frame) or a video that opens on the finished poster; keep cover text ≥ 54 px from the left/right edges (the 3:4 grid crop takes 34 px a side)
 ✓ Poster cover · postmarket-2026-12-03-cover · poster audit clean · credits in the caption · want python3 engine/poster.py render <poster> until it passes (for: carousel-cover); put its credits in the caption
-✓ Cover test · 5/5 · two-ink screenprint poster · focal: a black screenprinted figure holding a disc aloft, standing in a flat deep-vermilion panel · tension: before · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
-✓ Cover drives the story · metaphor · shows: a black screenprinted figure holding a disc aloft over a red halftone field, standing in a flat deep-vermilion panel of ink. · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
+✓ Cover test · 5/5 · Photographic screenprint with a vermilion knockout and cream type. · focal: A downward cut across the photographed State Bank of India branch fascia. · tension: before · want studio/COVER-PLAYBOOK.md: claim ≤ 10 words + tension word + one focal point + type ≥ 120 px + contrast ≥ 7, 3-second test 5/5
+✓ Cover drives the story · mix · shows: A real SBI storefront printed in vermilion. A broad falling arrow cuts through the facade and exposes the original halftone beneath. · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 10 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
 ◦ Whitespace · slide 5: 14 lines of body text, 46% of the height is text · taste signal — fix it or say in notes.md why the post is better without it · ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
@@ -53,16 +53,16 @@ carousel postmarket-2026-12-03 · 8 slides · colour vermilion-hatch-lime · 202
 ✓ No earth / noir · no earth or noir ground on any slide · want no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere'
 ✓ Colour plan followed · every slide's ground + accent = the colorist's slide plan (ΔE ≤ 10) · want build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide
 ✓ Motif declared · all slides · want every slide's carousel.json "motif" from engine/motif.py MOTIFS (the picture's main shape)
-✓ Motif repeat · no motif > 2 slides · cover disc vs last covers ['bars', 'collage'] · want no motif on > 2 slides; the cover's motif not one of the last 2 covers'
-✓ Round shapes · 1 round slide(s) — 1:declared disc · want ≤ 1 slide with a sun/coin/ring/dial/disc/arc (studio/VISUAL-MATRIX.md § Fresh angles)
+✓ Motif repeat · no motif > 2 slides · cover arrow vs last covers ['bars', 'collage'] · want no motif on > 2 slides; the cover's motif not one of the last 2 covers'
+✓ Round shapes · 0 round slide(s) · want ≤ 1 slide with a sun/coin/ring/dial/disc/arc (studio/VISUAL-MATRIX.md § Fresh angles)
 ✓ Artwork 60/40 · uses a bookmark picture · share 60% · want ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)
 ✓ Layout rotation · centered-poster 1 · stack-top-left 1 · stack-bottom 1 · cards-grid 1 · diagonal 1 · magazine-columns 1 · annotated-object 1 · statement 1 · want every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30)
 ✓ Medium mix · one artist's series in the cover art's medium — editor-art 8 · want every slide's `medium` from ['3d', 'archive', 'chart', 'code-illustration', 'collage', 'document', 'editor-art', 'engraving', 'isometric', 'map', 'photo', 'riso', 'shader', 'texture', 'type', 'video']; ≥ 3 media, none on > 4 slides, ≤ 3 hand-drawn SVG, ≥ 2 picture media (studio/MEDIA.md, E-077)
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Same artist · slides 2–7 in the art's medium (screenprint) · editor-art · want a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 ✓ Fresh build · max overlap 0.19 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest postmarket-2026-12-01 0.695 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✓ Sameness review · PASS · 20 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest postmarket-2026-12-01 0.679 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✓ Sameness review · PASS · 25 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

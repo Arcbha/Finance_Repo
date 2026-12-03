@@ -1,38 +1,22 @@
-# Sameness review — postmarket-2026-12-03 (round 3, current render; blind, pictures only)
+# Sameness review · 3 December postmarket revision
 
-World: one-artist screenprint — halftone dot screen, a printed figure with the dots running through the body,
-hatched red, cream paper and one navy plate, lime spot. None of the last five posts (painted collage, flat vector +
-pinstripe, gold enamel, dark amber geopolitics, blue/red magazine) shares this world.
+The revised cover reads as a printed bank sell-off. None of the five preceding posts uses a bank storefront with a falling arrow cut into the photo. Slide 3 crops the sign into a small print detail. The dot screen and paper textures carry across the series.
 
-## Elements named (ledger)
-Cover: black halftone silhouette of a man from behind holding a round disc aloft; halftone dot texture ground over
-the whole frame; serif headline stacked at the foot over the silhouette.
-2: red halftone band across the upper half with the day's line over a giant index numeral; giant index numeral with
-a lime percentage chip; ruled two-column table of index rows with thin magnitude bars.
-3: the same silhouette figure from behind with the round disc at the right edge; two stacked giant percentage
-numerals over a red dot ground; white text panel with a lime follow line under it.
-4: 2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside; pale pink dot ground.
-5: giant lime percentage numeral over a two-column body; rotated lime sticker carrying the share price.
-6: one split sheet, lime winners beside red fallers, four company rows; bold serif headline over content cards on a light ground.
-7: steel print plate (night dot ground) with the closing line at the top, a ruled ledger of flows with lime arrows,
-a rupee stamp in lime outline.
-8: white follow card on a black post with a small printed disc at its head, over the red halftone.
+Final video render checked against the preceding posts. The branch and falling arrow are the same elements throughout the loop. The revised slide 2 figure keeps the same composition.
 
-## Resting / repeated
-- **E005 speed streaks**: not used — slide 2's band is a halftone ink band over the headline, not the streak/ribbon
-  bands along the foot of evening-11-29 and premarket-11-30; recorded apart so the ledger keeps the screen band distinct.
-- **E040 key-dates list above the comment pill**: no closing list on slide 8 — not used.
-- **E041 top-left headline over one dark content block**: not used — slide 7 is a steel plate with a two-row ruled
-  ledger and lime arrows, closing line at the top, not one block under the headline.
-- Within the post: the cover silhouette returns on slide 3 in a new pose (coverEcho, same character); slide 4 is one
-  2x2 card grid and slide 6 is a split sheet, never a second grid; no neighbour pair shares a look.
+## Visual elements
 
-## Engine measurements
-- Composition echo: closest postmarket-2026-12-01 0.695, no pair ≥ 0.86 — under both limits.
-- Fresh build: max page-structure overlap 0.19 — under 0.4.
-- Resting used: none.
+- Cover. Cropped bank storefront and large branch sign, outlined falling zigzag arrow, rough edges on the full-width photo strip, stacked serif headline underneath.
+- Slide 2. Halftone band across the upper half, giant index level and small percentage chip, ruled two-column closes table with magnitude bars.
+- Slide 3. Angled branch sign cropped into the upper right, two stacked percentages, inset paper text plate with a short rule underneath, full-bleed dot screen.
+- Slide 4. Four sector tiles on a fine dotted ground, each with a short horizontal bar.
+- Slide 5. Giant gain beside an angled share-price sticker, two columns of body copy on a halftone ground.
+- Slide 6. Four company slips on a split sheet, arranged with the gainers on the left and fallers on the right.
+- Slide 7. Fine dotted print plate with the closing headline at the top, two ruled flow rows and arrows, outlined rupee stamp.
+- Slide 8. Paper card mounted on a narrow signpost with a round head over a halftone dot field.
 
-## Fixes
-None required.
+The sector tile grid echoes one recent layout, on the 1 December postmarket. No resting elements appear. The cover arrow is a single diagonal cutout, and the halftone band on slide 2 is a flat background panel. Neither uses the repeated speed streaks. The closing slide uses separate flow rows, an inset stamp and short text lines.
+
+Composition echo peaked at 0.679 against the 1 December postmarket, with a maximum pair score of 0.749. Fresh build overlap peaked at 0.19. No fixes required.
 
 Verdict: PASS

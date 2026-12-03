@@ -7,7 +7,7 @@ Compared with the last post: **midday-2026-12-02-2**. Written by engine/carousel
 |---|---|---|---|
 | Headline face | Fraunces | DM Serif Display | ✓ new |
 | Body face | Satoshi | Satoshi | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | `buffett-inside-the-paint-burst` #E3EFE6 / #C62F25 | `screenprint-held-call` #8C1E11 / #CDE821 | ✓ ground ΔE 87 · accent ΔE 106 |
+| Slide 1 | `buffett-inside-the-paint-burst` #E3EFE6 / #C62F25 | `screenprint-bank-selloff` #8C1E11 / #CDE821 | ✓ ground ΔE 87 · accent ΔE 106 |
 | Slide 2 | `paint-column-to-scale` #E3EFE6 / #C62F25 | `screenprint-paper-table` #F1F0E9 / #CDE821 | ✓ ground ΔE 5 · accent ΔE 106 |
 | Slide 3 | `buffett-walks-out-of-the-paint` #0B2A3A / #FF6B5C | `screenprint-deep-hatch-call` #8C1E11 / #CDE821 | ✓ ground ΔE 72 · accent ΔE 100 |
 | Slide 4 | `letter-line-in-the-paint` #E3EFE6 / #0F6F8F | `screenprint-sector-bars` #F7DFE3 / #CDE821 | ✓ ground ΔE 15 · accent ΔE 116 |
@@ -19,7 +19,7 @@ Compared with the last post: **midday-2026-12-02-2**. Written by engine/carousel
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |
 |---|---|---|---|---|
-| 1 → 2 | `screenprint-held-call` | `screenprint-paper-table` | 85 | 0 |
+| 1 → 2 | `screenprint-bank-selloff` | `screenprint-paper-table` | 85 | 0 |
 | 2 → 3 | `screenprint-paper-table` | `screenprint-deep-hatch-call` | 85 | 0 |
 | 3 → 4 | `screenprint-deep-hatch-call` | `screenprint-sector-bars` | 78 | 0 |
 | 4 → 5 | `screenprint-sector-bars` | `screenprint-stamp-hot` | 83 | 0 |

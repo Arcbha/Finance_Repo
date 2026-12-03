@@ -1907,6 +1907,102 @@
     "share",
     "sticker"
    ]
+  },
+  "E167": {
+   "name": "duotone building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "photo"
+   ]
+  },
+  "E168": {
+   "name": "large cropped bank-branch sign over a storefront",
+   "aliases": [],
+   "concepts": [
+    "bank-branch",
+    "cropp",
+    "sign",
+    "storefront"
+   ]
+  },
+  "E169": {
+   "name": "outlined diagonal zigzag arrow over a storefront",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "diagonal",
+    "outlin",
+    "storefront",
+    "zigzag"
+   ]
+  },
+  "E170": {
+   "name": "rough-cut full-width photographic strip",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "photographic",
+    "rough-cut",
+    "strip"
+   ]
+  },
+  "E171": {
+   "name": "serif headline stacked at the foot under the photo strip",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "headline",
+    "photo",
+    "serif",
+    "stack",
+    "strip"
+   ]
+  },
+  "E172": {
+   "name": "upper-half halftone dot band behind the index figure",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "figure",
+    "halftone",
+    "index",
+    "streak",
+    "upper-half"
+   ]
+  },
+  "E173": {
+   "name": "tilted crop of the bank sign in the upper right",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "crop",
+    "sign",
+    "tilt"
+   ]
+  },
+  "E174": {
+   "name": "four short horizontal bars within tiles",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "four",
+    "grid",
+    "horizontal",
+    "short",
+    "within"
+   ]
+  },
+  "E175": {
+   "name": "angled share-price sticker beside the return figure",
+   "aliases": [],
+   "concepts": [
+    "angl",
+    "figure",
+    "return",
+    "share-price",
+    "sticker"
+   ]
   }
  },
  "posts": {
@@ -2171,48 +2267,57 @@
   },
   "postmarket-2026-12-03": {
    "elements": [
-    "E138",
+    "E167",
+    "E168",
+    "E169",
+    "E170",
+    "E171",
     "E139",
-    "E140",
-    "E165",
+    "E172",
     "E141",
     "E151",
+    "E173",
     "E142",
     "E143",
-    "E035",
-    "E166",
-    "E030",
+    "E072",
+    "E174",
+    "E163",
+    "E175",
+    "E153",
     "E154",
+    "E164",
     "E155",
     "E156",
     "E162",
     "E002",
     "E157",
-    "E158",
-    "E163",
-    "E164"
+    "E158"
    ],
    "phrases": [
-    "black halftone silhouette of a man from behind holding a round disc aloft on the cover",
+    "duotone building photo",
+    "large cropped bank-branch sign over a storefront",
+    "outlined diagonal zigzag arrow over a storefront",
+    "rough-cut full-width photographic strip",
+    "serif headline stacked at the foot under the photo strip",
     "halftone dot texture ground over the whole frame",
-    "serif headline stacked at the foot over the silhouette on the cover",
-    "red halftone band across the upper half carrying the day's line over a giant index numeral",
+    "upper-half halftone dot band behind the index figure",
     "giant index numeral with a lime percentage chip under it",
     "ruled two-column table of index rows with thin magnitude bars at the foot",
+    "tilted crop of the bank sign in the upper right",
     "two stacked giant percentage numerals over a red dot ground",
-    "the same silhouette figure from behind with the round disc at the right edge",
     "white text panel floating over the red ground with a lime follow line under it",
-    "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside",
-    "rotated lime sticker carrying the share price",
-    "giant lime percentage numeral over a two-column body",
+    "tile heat-grid of sector cells",
+    "four short horizontal bars within tiles",
+    "pale pink dotted ground",
+    "angled share-price sticker beside the return figure",
+    "body set in white ink in two columns on the hot halftone",
     "one split sheet, lime winners beside red fallers, four company rows",
+    "bold serif headline across the top of a light ground above content cards",
     "steel print plate with a ruled ledger of flows and lime arrows",
     "rupee stamp in lime outline",
     "night starfield ground of white dots on navy",
     "closing line set at the top of the plate",
-    "white follow card on a black post with a small printed disc at its head",
-    "pale pink dotted ground",
-    "bold serif headline across the top of a light ground above content cards"
+    "follow card on a signpost with a small printed disc at its head"
    ]
   }
  }

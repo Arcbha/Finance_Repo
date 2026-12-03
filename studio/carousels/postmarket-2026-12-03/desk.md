@@ -92,3 +92,25 @@ row 12 carries the "despite" wording and the ET wrap source. The caption has no 
 "fell 4.7%" (VIX is the 15.33 level only); carousel.json and caption.txt agree. No new figure, overclaim or advice
 line was introduced; slide 7 still closes with no CTA, slide 8 is the only ask, no summary slide. Cold read: PASS.
 Ceiling and same-artist judgements from round 1 stand unchanged.
+
+## Final · 3 December cover revision
+
+Cold read: PASS. The SBI storefront and descending arrow make the bank selloff legible before the headline is read. “Before” gives the sequence of events without claiming that the forthcoming decision caused the fall. The close, policy decision, sector moves, stock news, and next-session setup remain in that order. Slide 3 brings back the fascia beside the policy figures, with the lime follow footer clear. Slide 7 closes on the RBI decision and slide 8 is a solo brand follow. No source outlet or trade advice appears.
+
+The revised cover beats the original on legibility of the subject. The actual bank signage and downward cut make the sector and direction immediate. The halftone, spot inks, and unprinted stock carry through the slides.
+
+**Editorial review requires 3 sourcing fixes.** The revision introduced no new figure and preserved the reader copy. The inherited fact table leaves these figures short of two matching sources. A matching 3 December closing record would clear each item without a copy change.
+
+1. **Slide 2 and caption.** Verify that India VIX closed at 15.33. Row 8 pairs Upstox’s 15.33 with Yahoo’s 15.3125, which rounds to 15.31. If no matching close is available, use the agreed direction with “VIX, the fear gauge, eased even as banks fell.”
+2. **Slide 4 and caption.** Verify Nifty Media’s +0.78%. Row 7 pairs Upstox’s +0.78% with DSIJ’s +0.68%. If no matching close is available, show the agreed rise without a percentage or a bar suggesting a precise move.
+3. **Slide 6 and caption.** Verify Cyient’s +7.7% and Fortis Healthcare’s +8.3% against independent closing prints. Rows 19–20 give Yahoo’s share closes and Business Standard’s event coverage. The second source for Cyient gives the intraday high, and the second source for Fortis gives the board meeting. If no matching closes are available, keep both stories and omit the stock-move percentages.
+
+The exchange archive timed out in this review. Live snapshots found in search did not establish the closing figures. The visual revision is approved from the desk and the sourcing fixes remain open.
+
+## Final · filmed revision and closing figures
+
+The three sourcing items are resolved. Slide 2 and the caption now show India VIX at 15.31, the NSE close and Yahoo's quote rounded to two decimals. The NSE index close confirms Nifty Media rose 0.78%. The 3 December equity bhavcopy confirms Cyient rose 7.7% from ₹1,225.80 to ₹1,320.40 and Fortis Healthcare rose 8.3% from ₹806.00 to ₹872.75. The 2 December bhavcopy confirms both prior closes. The notes now link the exchange records.
+
+The opening, middle and held cover frames keep the SBI storefront, downward arrow and headline legible. The bank sign on slide 3 connects the selloff to the policy figures. The 15.31 correction is visible on the rendered slide and in the caption. The other reviewed wording and figures match the prior copy.
+
+**Desk-editor verdict: PASS. Cold read: PASS.**

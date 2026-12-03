@@ -46,13 +46,11 @@
   }
  ],
  "moves": [
-  "silhouette-cut-back-into-ink-panel",
+  "selloff-cut-through-a-bank-fascia",
   "deep-ink-claim-panel",
-  "halftone-dot-band-as-ground",
-  "spot-colour-highlighter-chip",
-  "blank-sky-unprinted-verdict"
+  "halftone-dot-band-as-ground"
  ],
- "newMove": "silhouette-cut-back-into-ink-panel",
+ "newMove": "selloff-cut-through-a-bank-fascia",
  "palette": {
   "name": "vermilion-hatch-lime (color.json)",
   "ground": [
@@ -111,60 +109,68 @@
  ],
  "credits": [
   "Art: the editor's screenprint, studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg (upscaled with engine/upscale.py)",
-  "Option c photo: National Stock Exchange of India, Wikimedia Commons, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:National_Stock_Exchange.jpg"
+  "Option c photo: National Stock Exchange of India, Wikimedia Commons, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:National_Stock_Exchange.jpg",
+  "Jhunir branch photograph · https://commons.wikimedia.org/wiki/File:State_Bank_of_India,_Jhunir_branch.jpg"
  ],
  "caption": "",
  "coverTest": {
   "claim": "Banks sold off before the RBI spoke.",
   "tension": "before",
-  "focal": "a black screenprinted figure holding a disc aloft, standing in a flat deep-vermilion panel",
-  "oneThing": "The banks were already sold when the RBI spoke.",
+  "focal": "A downward cut across the photographed State Bank of India branch fascia.",
+  "oneThing": "Bank shares fell ahead of the RBI decision.",
   "gap": "What will the RBI say at 10 tomorrow — and what is already priced in?",
   "typePx": 132,
   "contrast": 8.0,
   "score": 5,
-  "style": "two-ink screenprint poster",
-  "route": "heavy-copy",
+  "style": "Photographic screenprint with a vermilion knockout and cream type.",
+  "route": "mix",
   "mode": "reimagine",
   "artMedium": "screenprint",
-  "base": "assets/cover-plate.png",
+  "base": "assets/branch-print.jpg",
   "language": {
    "medium": "screenprint",
-   "kept": "the halftone dot field, the hatched brush strokes, the black figure and the disc, the two spot inks",
-   "fresh": "the figure printed INTO the plate — the dot screen runs through the body, the ink panel's edge is torn, a misregistered red pass catches the silhouette; the claim set in the print's poster voice"
+   "kept": "The actual red printed field, offset dot screen, interrupted ink edges and cream display type.",
+   "fresh": "A cut through the photographed bank opens onto the original red screen. The direction of the cut gives the sell-off a visible path."
   },
   "artwork": {
    "offered": 1,
    "looked": "20261128-191440-shots-20 (the editor's screenprint)",
    "chose": "20261128-191440-shots-20",
-   "why": "the art's disc-aloft figure is exactly a decision held in the air and its halftone field is the day's red; nothing else in the 96-picture taste sheet carried this story",
+   "why": "The editor’s vermilion ink field makes the bank sell-off readable as a falling cut in the print.",
    "taste": {
     "from": [
      "20261128-191440-shots-20",
      "20261128-191440-shots-18"
     ],
-    "took": "the screenprint's own ink logic (flat field, halftone dots, one black silhouette); shots-18's note — set the headline in the picture's own type voice — so the claim is a huge cream serif in the print"
+    "took": "Red spot ink, the coarse halftone, and the cream text panel."
    }
   },
-  "lineage": "the editor's screenprint (figure + disc, halftone field, ink) is the whole base; this round prints the figure into the plate (dots through the body, torn panel edge, second ink pass) instead of a pasted cut-out, and sets the claim in the print's own voice with one lime full stop",
+  "lineage": "A sampled area from the right side of the editor’s screenprint supplies the cover ground and the ink inside the descending cut. The bank frontage comes from a photograph of SBI’s Jhunir branch.",
   "story": {
    "news": "Nifty closed almost flat (−0.08% at 25,648.50) while the banks were sold into tomorrow's RBI decision — PSU Bank −1.76%, Bank Nifty −0.80% — and pharma rose +0.94%.",
-   "shows": "a black screenprinted figure holding a disc aloft over a red halftone field, standing in a flat deep-vermilion panel of ink.",
-   "mode": "metaphor",
-   "why": "the disc is the decision still in the air, the deep panel under the figure is the selling already done, and the red field is the day's screen"
+   "shows": "A real SBI storefront printed in vermilion. A broad falling arrow cuts through the facade and exposes the original halftone beneath.",
+   "mode": "mix",
+   "why": "SBI was among the banks sold on Thursday. The storefront identifies the sector, and the descending cut gives the move its direction ahead of Friday’s RBI decision."
   },
   "inspiration": [
    {
     "ref": "studio/editor-assets/postmarket-2026-12-03/cover-bm-20261128-191440-shots-20-postmarket-2026-12-03.jpg",
-    "took": "the screenprint's own pixels, halftone screen, hatched strokes and black silhouette",
-    "ours": "the flat deep-ink panel, the figure standing in the ink, the claim set in the print's poster voice"
+    "took": "The original vermilion halftone field and rough printed edges.",
+    "ours": "The Jhunir storefront screenprint and the falling cut through its plate."
    }
   ],
   "world": {
-   "place": "the market as a two-ink screenprint",
-   "number": "tomorrow's RBI decision (25 or 50 bp) as the one disc held aloft",
-   "props": "PSU Bank −1.76% as the deep ink panel under the figure; pharma +0.94% as the single lime stop",
-   "headline": "the picture alone says: the market holds the decision up while the banks are already sold"
-  }
+   "place": "The street outside the State Bank of India branch in Jhunir.",
+   "number": "State Bank of India fell 1.54% in the session. A diagonal cut through its fascia marks the direction of that loss.",
+   "props": "The actual branch sign and shutter sit behind the descending opening in the print.",
+   "headline": "Banks sold off before the RBI spoke."
+  },
+  "routeWhy": "SBI was among the banks sold on Thursday. The storefront identifies the sector, and the descending cut gives the move its direction ahead of Friday’s RBI decision."
+ },
+ "revision": {
+  "concept": "Bank frontage with a falling knockout",
+  "photo": "assets/sbi-jhunir.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India,_Jhunir_branch.jpg",
+  "recipe": "recipes/bank_print.py"
  }
 }
