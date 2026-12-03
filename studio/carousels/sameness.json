@@ -218,7 +218,9 @@
   },
   "E024": {
    "name": "round blocks",
-   "aliases": [],
+   "aliases": [
+    "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)"
+   ],
    "concepts": [
     "block",
     "disc"
@@ -291,7 +293,10 @@
     "headline over giant numeral over body",
     "giant numeral beside headline",
     "giant numeral over body",
-    "giant numeral over small body on slide 2"
+    "giant numeral over small body on slide 2",
+    "red halftone band across the upper half with headline over a giant index numeral (slide 2)",
+    "headline over a giant lime numeral plus a rotated lime sticker tag reading ₹390 (slide 5)",
+    "headline over a giant index numeral (slide 2)"
    ],
    "concepts": [
     "bars",
@@ -367,7 +372,9 @@
    "aliases": [
     "2x2 grid of stock cards",
     "2x2 grid of stock cards (slide 6)",
-    "2x2 grid of company stat cards with up arrows (slide 6)"
+    "2x2 grid of company stat cards with up arrows (slide 6)",
+    "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
+    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)"
    ],
    "concepts": [
     "arrow",
@@ -451,7 +458,8 @@
     "headline over body over small note on a dark ground",
     "centred headline over small body on dark slide",
     "headline at the foot under a content block",
-    "headline at the foot under a content block on a dark ground"
+    "headline at the foot under a content block on a dark ground",
+    "headline set at the foot under a content block on a dark slate ground (slide 7)"
    ],
    "concepts": [
     "block",
@@ -979,7 +987,9 @@
   },
   "E092": {
    "name": "white card with big percentage",
-   "aliases": [],
+   "aliases": [
+    "white card in the lower half under the headline and the big percentage on a full-bleed textured ground (slide 5)"
+   ],
    "concepts": [
     "card",
     "percentage",
@@ -1022,7 +1032,8 @@
    "aliases": [
     "halftone portrait of a man on the cover",
     "black and white halftone portrait cut-out on the cover",
-    "cutout portrait photo of an elderly man over a painted brush-stroke collage"
+    "cutout portrait photo of an elderly man over a painted brush-stroke collage",
+    "halftone triangle shape behind the figure on the cover"
    ],
    "concepts": [
     "disc",
@@ -1116,7 +1127,8 @@
   "E105": {
    "name": "list of lines in a flip-board column",
    "aliases": [
-    "flip-board list column"
+    "flip-board list column",
+    "two-column text list with thin rule lines and small bar segments at the foot (slide 2)"
    ],
    "concepts": [
     "bars",
@@ -1491,6 +1503,184 @@
     "stack",
     "warm"
    ]
+  },
+  "E138": {
+   "name": "black silhouette photo cutout of a standing man holding a round disc aloft on the cover",
+   "aliases": [
+    "the same silhouette figure from behind with the round disc at the right edge (slide 3)"
+   ],
+   "concepts": [
+    "aloft",
+    "black",
+    "cover",
+    "cutout",
+    "disc",
+    "figure",
+    "hold",
+    "photo",
+    "silhouette",
+    "stand"
+   ]
+  },
+  "E139": {
+   "name": "halftone dot texture ground over the whole frame",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "frame",
+    "ground",
+    "halftone",
+    "texture",
+    "whole"
+   ]
+  },
+  "E140": {
+   "name": "serif headline stacked at the foot over the silhouette on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "foot",
+    "headline",
+    "serif",
+    "silhouette",
+    "stack"
+   ]
+  },
+  "E141": {
+   "name": "giant index numeral with a lime percentage chip under it (slide 2)",
+   "aliases": [],
+   "concepts": [
+    "chip",
+    "giant",
+    "index",
+    "it",
+    "lime",
+    "numeral",
+    "percentage"
+   ]
+  },
+  "E142": {
+   "name": "two stacked giant percentage numerals over a red dot ground (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "disc",
+    "giant",
+    "ground",
+    "numeral",
+    "percentage",
+    "red",
+    "stack"
+   ]
+  },
+  "E143": {
+   "name": "white text panel card floating over the red ground with a lime follow line under it (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "float",
+    "follow",
+    "ground",
+    "it",
+    "lime",
+    "line",
+    "panel",
+    "red",
+    "text",
+    "white"
+   ]
+  },
+  "E144": {
+   "name": "white table card with a rupee glyph and two horizontal arrow bars (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "arrow",
+    "bars",
+    "card",
+    "glyph",
+    "horizontal",
+    "rupee",
+    "table",
+    "white"
+   ]
+  },
+  "E145": {
+   "name": "white follow sticker at the foot with a black vertical post prop behind it (slide 8)",
+   "aliases": [],
+   "concepts": [
+    "black",
+    "follow",
+    "foot",
+    "it",
+    "prop",
+    "sticker",
+    "vertical",
+    "white"
+   ]
+  },
+  "E146": {
+   "name": "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "blue-grey",
+    "content",
+    "disc",
+    "foot",
+    "ground",
+    "headline",
+    "set",
+    "slate"
+   ]
+  },
+  "E147": {
+   "name": "a person cut out of a photo and pasted over a graphic field (cover, slide 3)",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "cut",
+    "field",
+    "figure",
+    "graphic",
+    "out",
+    "past",
+    "photo"
+   ]
+  },
+  "E148": {
+   "name": "halftone dot mountain shape rising behind the figure on the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "disc",
+    "figure",
+    "halftone",
+    "mountain",
+    "ris"
+   ]
+  },
+  "E149": {
+   "name": "red halftone band across the upper half of the slide",
+   "aliases": [],
+   "concepts": [
+    "halftone",
+    "red",
+    "streak"
+   ]
+  },
+  "E150": {
+   "name": "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "blue-grey",
+    "content",
+    "disc",
+    "foot",
+    "ground",
+    "headline",
+    "set",
+    "slate"
+   ]
   }
  },
  "posts": {
@@ -1751,6 +1941,49 @@
     "giant numeral over body",
     "vertical timeline with dots and dated rows",
     "light yellow ground with dark plum ground alternating"
+   ]
+  },
+  "postmarket-2026-12-03": {
+   "elements": [
+    "E138",
+    "E147",
+    "E139",
+    "E148",
+    "E140",
+    "E149",
+    "E030",
+    "E141",
+    "E105",
+    "E142",
+    "E143",
+    "E035",
+    "E092",
+    "E144",
+    "E041",
+    "E150",
+    "E145"
+   ],
+   "phrases": [
+    "black silhouette photo cutout of a standing man holding a round disc aloft on the cover",
+    "a person cut out of a photo and pasted over a graphic field (cover, slide 3)",
+    "halftone dot texture ground over the whole frame",
+    "halftone dot mountain shape rising behind the figure on the cover",
+    "serif headline stacked at the foot over the silhouette on the cover",
+    "red halftone band across the upper half of the slide",
+    "headline over a giant index numeral (slide 2)",
+    "giant index numeral with a lime percentage chip under it (slide 2)",
+    "two-column text list with thin rule lines and small bar segments at the foot (slide 2)",
+    "the same silhouette figure from behind with the round disc at the right edge (slide 3)",
+    "two stacked giant percentage numerals over a red dot ground (slide 3)",
+    "white text panel card floating over the red ground with a lime follow line under it (slide 3)",
+    "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
+    "headline over a giant lime numeral plus a rotated lime sticker tag reading ₹390 (slide 5)",
+    "white card in the lower half under the headline and the big percentage on a full-bleed textured ground (slide 5)",
+    "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
+    "white table card with a rupee glyph and two horizontal arrow bars (slide 7)",
+    "headline set at the foot under a content block on a dark slate ground (slide 7)",
+    "slate blue-grey dot ground with the headline set at the foot under the content block (slide 7)",
+    "white follow sticker at the foot with a black vertical post prop behind it (slide 8)"
    ]
   }
  }

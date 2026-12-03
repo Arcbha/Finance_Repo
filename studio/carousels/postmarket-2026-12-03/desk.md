@@ -40,3 +40,43 @@ Safe throughout: no buy/sell/target, no "if you hold", polls attributed as polls
    Strait of Hormuz ran at its highest since the summer; ANZ says it could top $100 even without more escalation,
    if supplies are actually restricted." Keep the FII/DII "2 December" label visible on the slide, and keep the
    closing line "The RBI speaks at 10 tomorrow morning." — no CTA.
+
+## Final
+
+**NOT PASS — 3 fixes.** Format holds (cover · close · why · sectors · wild · stocks · flows/world/tomorrow ·
+solo follow; slide 7 closes with no CTA, slide 8 is the only ask, no summary slide); `follow.py check` passes with
+the post's own lines; every on-screen figure matches its notes row and the agreed figure; no source named; no
+advice. Fixes (exact copy — each keeps the word gate at ≤ 50; re-run `carousel.py` + audit after):
+
+1. **Slide 7** — the Brent line makes the day's geopolitics the *cause of a fall*; the ET wrap says oil slipped
+   **despite** US–Iran escalation, so "on" is backwards, and notes row 12 carries no Iran line. Replace
+   "Brent slipped to about $94-95 on US-Iran tension." with **"Brent slipped to about $94-95 despite US-Iran
+   tension over the Strait of Hormuz."** Add to notes row 12: "US–Iran tension over the Strait of Hormuz at its
+   highest since the summer — ET wrap, 3 Dec." Also the RBI time is said twice on the slide: replace "Tomorrow: the
+   RBI at 10 am, then US jobs." with **"Tomorrow also brings US jobs."** Leave the closing "The RBI speaks at 10
+   tomorrow morning." unchanged. (Slide: 50/50 words.)
+2. **Slide 3** — names only the 50 bp camp, so a reader thinks tomorrow's call is expected at 50. Replace
+   "Nomura and SBI Research expect a half-point rise." with **"Most economists expect a quarter-point; Nomura and
+   SBI Research expect a half-point."** To stay at the 50-word cap, replace "Inflation was 6.09 per cent in
+   October." with **"October inflation was 6.09 per cent."** In the caption, "Most economists **poll** a 25 basis
+   point rise" → "Most economists **expect** a 25 basis point rise". (Slide: 50/50 words.)
+3. **Slide 2** — VIX is a short form with no one-line explanation, and its fall (the post's best tension) is
+   missing. Replace "VIX read 15.33." with **"VIX, the fear gauge, eased to 15.33 even as banks fell."** In the
+   caption, "India VIX, the fear gauge, fell 4.7% to 15.33." → **"India VIX, the fear gauge, fell to 15.33."**
+   (4.7% is one outlet's computation — Upstox 4.73, Yahoo 4.9; the 15.33 level is agreed, the % is not.)
+   (Slide: 48/50 words.)
+
+Cold read: slides **2** (an unexplained VIX) and **7** (the backwards Brent cause; the RBI time told twice) lost
+it — fixes 3 and 1; every other slide says who, what and when from any slide. The cover's short form "RBI" is the
+one exception, accepted as universal.
+
+Ceiling: the cover does not beat the editor's screenprint — the 4× upscale softens its halftone and the crop
+closes the original's negative space. What it adds is the idea: the held disc is tomorrow's call, the red field
+the selling already on the tape.
+
+Same artist: slides 2–7 stay in the print's two inks, halftone and unprinted stock; slide 8's plate is the follow
+furniture, not a new medium. No slide leaves the series.
+
+Noted, not blocking: "Pharma rose farthest." (slide 4) is true of the four sectors shown; notes row 6 has Nifty
+Healthcare +1.7%, so it should not be read as the day's farthest gainer, and is not reworded while the four-tile
+claim stands.

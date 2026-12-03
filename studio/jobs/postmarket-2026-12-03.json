@@ -18,16 +18,20 @@
   {
    "stage": "build",
    "at": "2026-12-03T13:10:59Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-03T13:22:49Z"
   }
  ],
  "command": "/postmarket 2026-12-03",
  "pipeline": "carousel",
  "status": "open",
- "stage": "build",
+ "stage": "desk",
  "next": "render + freshness + desk final",
- "updated": "2026-12-03T13:10:59Z",
+ "updated": "2026-12-03T13:22:49Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "slides 2-7"
+ "agent": "desk-editor",
+ "progress": "final"
 }
