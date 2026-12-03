@@ -5,10 +5,10 @@
   "item": "2026-12-03-midday-menu",
   "prefer": "main",
   "added": "2026-12-03T12:00:17+05:30",
-  "status": "limited",
+  "status": "running",
   "by": "scheduler",
-  "started": "2026-12-03T19:36:52+05:30",
-  "attempts": 2,
+  "started": "2026-12-03T22:01:19+05:30",
+  "attempts": 3,
   "account": "main",
   "retry_at": "2026-12-03T20:38:53+05:30",
   "finished": "2026-12-03T19:39:01+05:30",
@@ -39,5 +39,5 @@
     "total_pct": 0.0,
     "runs": 2
   },
-  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 20:38 IST."
+  "provider": "claude"
 }
