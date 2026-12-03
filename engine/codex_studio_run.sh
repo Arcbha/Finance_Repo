@@ -70,7 +70,7 @@ probe=(/bin/true)
 if [ "$group" = C ]; then
   probe=(python3 engine/studio_role.py ping)
 fi
-if ! env -u GH_TOKEN codex -c 'sandbox_workspace_write.network_access=true' sandbox -- "${probe[@]}"; then
+if ! env -u GH_TOKEN codex -c 'sandbox_mode="workspace-write"' -c 'sandbox_workspace_write.network_access=true' sandbox -- "${probe[@]}"; then
   echo 'Codex workspace sandbox could not start on this runner.' | tee /tmp/claude.txt
   exit 1
 fi
