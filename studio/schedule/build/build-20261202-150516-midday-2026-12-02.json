@@ -3,38 +3,39 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-02T09:35:16.244Z",
-  "status": "running",
+  "status": "limited",
   "by": "rm-inbox",
   "started": "2026-12-03T10:38:04+05:30",
   "attempts": 5,
-  "account": "B",
-  "retry_at": "2026-12-03T06:04:03+05:30",
-  "finished": "2026-12-03T05:04:11+05:30",
+  "account": "main",
+  "retry_at": "2026-12-03T11:39:42+05:30",
+  "finished": "2026-12-03T10:39:50+05:30",
   "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "B",
+    "account": "main",
     "accounts": [
-      "main",
-      "B"
+      "B",
+      "main"
     ],
     "by_account": {
-      "main": {
+      "B": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 0.1
       },
-      "B": {
+      "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
         "minutes": 0.0
       }
     },
-    "minutes": 0.0,
+    "minutes": 0.1,
     "failovers": 1,
-    "finished": "2026-12-02T23:34:06+00:00",
+    "finished": "2026-12-03T05:09:45+00:00",
     "kind": "rate",
     "total_pct": 87.0,
-    "runs": 15
-  }
+    "runs": 19
+  },
+  "error": "Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after 11:39 IST."
 }

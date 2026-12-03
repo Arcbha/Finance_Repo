@@ -81,7 +81,7 @@
       "B": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 0.1
       },
       "main": {
         "session_pct": 0.0,
@@ -89,11 +89,11 @@
         "minutes": 0.0
       }
     },
-    "minutes": 0.0,
+    "minutes": 0.1,
     "failovers": 1,
-    "finished": "2026-12-03T05:05:47+00:00",
-    "kind": "revise",
+    "finished": "2026-12-03T05:09:45+00:00",
+    "kind": "rate",
     "total_pct": 87.0,
-    "runs": 18
+    "runs": 19
   }
 }
