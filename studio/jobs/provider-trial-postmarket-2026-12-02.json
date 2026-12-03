@@ -10,16 +10,20 @@
   {
    "stage": "render",
    "at": "2026-12-03T12:00:14Z"
+  },
+  {
+   "stage": "preview",
+   "at": "2026-12-03T12:00:48Z"
   }
  ],
  "command": "/carousel provider-trial-postmarket-2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "render",
- "next": "Run draft checks and generate Studio preview",
- "updated": "2026-12-03T12:00:14Z",
+ "stage": "preview",
+ "next": "Production audit and editor sign-off",
+ "updated": "2026-12-03T12:00:48Z",
  "branch": "codex/studio-postmarket-provider-trial",
  "where": "computer",
- "agent": "Codex Sol + DeepSeek Flash",
+ "agent": "Codex",
  "progress": "8/8"
 }
