@@ -185,6 +185,27 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
 `python3 engine/schedule.py missed` lists today's runs whose window closed unqueued; kick.sh prints it every time.
 
+## Production model groups
+
+`studio/model-routing.json` selects the default for new Build now requests, including pre-market,
+midday, post-market, and evening. Scheduled builds and Studio buttons enter the same queue.
+From 4 December 2026 IST new requests use Group C. In-progress requests retain the provider they
+started with, including at a cover-choice checkpoint.
+
+| Original agent tier | Group A | Group B | Group C |
+| --- | --- | --- | --- |
+| Opus (poster artist) | Claude Opus | Codex Astra | Claude Opus |
+| Sonnet (colorist, desks, and other Sonnet roles) | Claude Sonnet | Codex Sol | Codex Sol |
+| Haiku (reel builder) | Claude Haiku | Codex Sol, low reasoning | DeepSeek Flash |
+
+Group C uses Codex Sol as coordinator. Opus uses the existing Claude account pool and account
+ordering. If both Claude accounts hit their limits, the build retains the Opus assignment and
+retries after the next available reset. The cover, its variants and slide 3's artwork continue
+through the poster artist, with the colorist's palette and the usual review and render gates.
+DeepSeek Flash is called when the playbook invokes the builder. Codex reviewers can inspect the
+builder's stills. Group C uses the existing Claude secrets, `CODEX_AUTH_JSON`, and `DEEPSEEK_API_KEY`.
+Group A and Group B remain available by changing `active_group`.
+
 ## Turning posts off · artwork from bookmarks · Claude accounts (editor 2026-11-27)
 
 - **No "skip a day"** (removed, editor 2026-11-27: "Remove skips a day thing. If something off had to be done we will do it

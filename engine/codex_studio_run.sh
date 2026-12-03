@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the normal studio queue prompt with the configured Group B agents.
+# Run the normal studio queue prompt with Group B or Group C.
 set -euo pipefail
 : "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
 if [ "${RUNNER_ENVIRONMENT:-}" = self-hosted ]; then
@@ -9,7 +9,21 @@ else
   auth_home=$(mktemp -d "$RUNNER_TEMP/rm-codex.XXXXXX")
 fi
 umask 077
-rm -f /tmp/codex_studio_reset /tmp/claude.txt
+group=${STUDIO_MODEL_GROUP:-B}
+rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-group-c-result.json"
+live=
+role_server=
+cleanup() {
+  [ -z "$live" ] || kill "$live" 2>/dev/null || true
+  [ -z "$role_server" ] || kill "$role_server" 2>/dev/null || true
+  if [ "${RUNNER_ENVIRONMENT:-}" != self-hosted ]; then
+    rm -rf -- "$auth_home"
+  fi
+  if [ -n "${RM_STUDIO_ROLE_SOCKET:-}" ]; then
+    rm -f -- "$RM_STUDIO_ROLE_SOCKET"
+  fi
+}
+trap cleanup EXIT
 if [ ! -s "$auth_home/auth.json" ]; then
   : "${CODEX_AUTH_JSON:?Codex login secret is missing}"
   printf '%s' "$CODEX_AUTH_JSON" > "$auth_home/auth.json"
@@ -33,14 +47,38 @@ if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
     sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
   fi
 fi
-if ! env -u GH_TOKEN codex sandbox -- /bin/true; then
+if [ "$group" = C ]; then
+  export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-group-c.sock"
+  rm -f -- "$RM_STUDIO_ROLE_SOCKET"
+  env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" \
+    "studio/schedule/build/$REQ.json" &
+  role_server=$!
+fi
+unset OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B DEEPSEEK_API_KEY
+if [ "$group" = C ]; then
+  for _ in $(seq 1 30); do
+    [ ! -S "$RM_STUDIO_ROLE_SOCKET" ] || break
+    if ! kill -0 "$role_server" 2>/dev/null; then break; fi
+    sleep 0.2
+  done
+  if [ ! -S "$RM_STUDIO_ROLE_SOCKET" ]; then
+    echo 'Group C role server could not start.' | tee /tmp/claude.txt
+    exit 1
+  fi
+fi
+probe=(/bin/true)
+if [ "$group" = C ]; then
+  probe=(python3 engine/studio_role.py ping)
+fi
+if ! env -u GH_TOKEN codex -c 'sandbox_mode="workspace-write"' -c 'sandbox_workspace_write.network_access=true' sandbox -- "${probe[@]}"; then
   echo 'Codex workspace sandbox could not start on this runner.' | tee /tmp/claude.txt
   exit 1
 fi
-python3 engine/studio_models.py "$CODEX_HOME" > "$RUNNER_TEMP/studio-agent-models.json"
-coordinator=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["groups"]["B"]["coordinator"])')
+python3 engine/studio_models.py "$CODEX_HOME" --group "$group" > "$RUNNER_TEMP/studio-agent-models.json"
+coordinator=$(python3 -c 'import json,sys;print(json.load(open("studio/model-routing.json"))["groups"][sys.argv[1]]["coordinator"])' "$group")
 
-python3 - "$RUNNER_TEMP/codex-build-prompt.md" "$RUNNER_TEMP/studio-agent-models.json" <<'PY'
+python3 - "$RUNNER_TEMP/codex-build-prompt.md" "$RUNNER_TEMP/studio-agent-models.json" "$group" <<'PY'
+import json
 import os
 from pathlib import Path
 import sys
@@ -49,10 +87,12 @@ prompt = Path("engine/prompts/build-now.md").read_text()
 for key in ("SLUG", "KIND", "NOTE", "ITEM", "REQ"):
     prompt = prompt.replace("{{" + key + "}}", os.environ.get(key, ""))
 matrix = Path(sys.argv[2]).read_text()
-prefix = """Run as the Group B Codex coordinator. The following studio instructions use
+group = sys.argv[3]
+prefix = f"""Run as the Group {group} Codex coordinator. The following studio instructions use
 Claude Code terminology for the existing playbooks. Execute the same studio
-workflow using Codex. For each named agent that a stage requires, spawn the
-matching registered custom agent type from the model map and wait for it.
+workflow using Codex. For each named agent that a stage requires, use the matching registered
+custom agent type from the model map, or the external runner specified below,
+and wait for it.
 Use that role's assigned model across retries. Do not use the coordinator or
 a generic agent in place of a mandatory named role. Read command and skill
 files from .claude when referenced. Use the usual studio render, audit, and
@@ -61,6 +101,26 @@ and the mandated reviews. When a cover selection is requested, end at the
 Studio cover-options checkpoint.
 
 """
+if group == "C":
+    sys.path.insert(0, "engine")
+    from studio_models import role_definitions, role_matrix
+    routes = role_matrix(group, role_definitions())
+    for name, route in routes.items():
+        if route["provider"] != "codex":
+            prefix += (
+                f"For the {name} role ({route['provider']} {route['model']}), use "
+                f"`python3 engine/studio_role.py run {name} --brief '<the exact stage brief>'` "
+                "as one shell command and wait on its session if it is still running. "
+                "Preserve the slug, relevant paths and earlier decisions in the brief. "
+                "Stop with the returned error if the assigned provider cannot run.\n"
+            )
+    prefix += (
+        "For cover work the Opus artist proposes the concept, then the Sol colorist picks the palette, "
+        "then the Opus artist builds the art. Pass Phase A's decisions into the Phase B brief, "
+        "along with the approved palette file. Use the Opus artist for slide 3 and artwork fixes too. "
+        "Have the appropriate reviewer inspect the builder's rendered stills before delivery.\n\n"
+    )
+    matrix = json.dumps(routes, indent=2)
 Path(sys.argv[1]).write_text(prefix + matrix + "\n\n" + prompt)
 PY
 
@@ -68,14 +128,6 @@ PY
   while sleep 40; do bash engine/live_push.sh "$REQ"; done
 ) &
 live=$!
-cleanup() {
-  kill "$live" 2>/dev/null || true
-  if [ "${RUNNER_ENVIRONMENT:-}" != self-hosted ]; then
-    rm -rf -- "$auth_home"
-  fi
-}
-trap cleanup EXIT
-
 rc=0
 env -u GH_TOKEN codex -a never exec --model "$coordinator" --sandbox workspace-write \
   -c 'agents.enabled=true' -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' \
@@ -86,5 +138,8 @@ if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("w
   bash engine/usage_push.sh "$RUNNER_TEMP/codex-studio-usage.json" usage-codex ||
     echo 'Could not publish the Codex quota snapshot.'
 fi
-python3 engine/studio_models.py "$CODEX_HOME" --result "$RUNNER_TEMP" "$rc"
+python3 engine/studio_models.py "$CODEX_HOME" --group "$group" --result "$RUNNER_TEMP" "$rc"
+if [ "$group" = C ] && [ "$rc" = 0 ]; then
+  python3 engine/studio_models.py "$CODEX_HOME" --verify-group-c "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1
+fi
 exit "$rc"

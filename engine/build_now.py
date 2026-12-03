@@ -29,7 +29,7 @@ Session cost (editor 2026-11-30): `finish` stores /tmp/claude_cost.json (engine/
 job (studio/jobs/<slug>.json) and the post's entry in studio/previews/index.json, and appends studio/usage-runs.jsonl.
 """
 import json, os, re, sys
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -86,13 +86,25 @@ def waiting():
 
 COMBINED_PROVIDER = "codex-deepseek"
 CODEX_PROVIDER = "codex"
-PROVIDERS = ("claude", CODEX_PROVIDER, COMBINED_PROVIDER)
+HYBRID_PROVIDER = "hybrid"
+CODEX_PROVIDERS = (CODEX_PROVIDER, HYBRID_PROVIDER)
+PROVIDERS = ("claude", *CODEX_PROVIDERS, COMBINED_PROVIDER)
+
+
+def default_provider(day=None):
+    routing = json.loads((ROOT / "studio/model-routing.json").read_text())
+    groups = routing["groups"]
+    selected = groups[routing["active_group"]]
+    start = selected.get("starts_on_ist")
+    if start and (day or datetime.now(IST).date()) < date.fromisoformat(start):
+        selected = groups[selected["before_start_group"]]
+    return selected["provider"]
 
 
 def request_provider(request):
     kind, slug = request.get("kind"), request["slug"]
     provider = request.get("provider")
-    if provider in ("claude", CODEX_PROVIDER) or (kind in ("postmarket", "revise", "resume", "continue") and provider == COMBINED_PROVIDER):
+    if provider in ("claude", *CODEX_PROVIDERS) or (kind in ("postmarket", "revise", "resume", "continue") and provider == COMBINED_PROVIDER):
         return provider
     if request.get("status") in ("limited", "running", "retry"):
         return "claude"  # Previously started legacy jobs omitted their provider.
@@ -112,8 +124,7 @@ def request_provider(request):
                     previous = candidate.get("provider", "claude")
                     if previous in PROVIDERS:
                         return previous
-    routing = json.loads((ROOT / "studio/model-routing.json").read_text())
-    return routing["groups"][routing["active_group"]]["provider"]
+    return default_provider()
 
 
 def cover_checkpoint(slug):
@@ -151,8 +162,8 @@ def prepare():
     note = (r.get("note") or "")
     if r.get("verdict_rate"):
         note = f"{r['verdict_rate']} — {note}"
-    if resumed and provider == CODEX_PROVIDER:
-        note += " (resume the last unfinished studio stage from the saved files; retain the assigned Codex agent models)"
+    if resumed and provider in CODEX_PROVIDERS:
+        note += " (resume the last unfinished studio stage from the saved files; retain the assigned studio agent models)"
     elif resumed:
         note += (" (this request failed on another Claude account before: continue from studio/jobs and the files on disk, don't redo finished stages, never repeat a paid step)"
                  if r.get("fail_retries") else
@@ -208,6 +219,37 @@ def output_of(kind, slug, since=None, ok=False):
     return bool(mp4), verdict, (str(mp4[0].relative_to(ROOT)) if mp4 else "")
 
 
+def finish_codex(r, outcome, found, verdict, preview, said):
+    provider = r["provider"]
+    if provider == HYBRID_PROVIDER:
+        state_path = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-group-c-result.json"
+        if state_path.is_file():
+            state = json.loads(state_path.read_text())
+            r["role_models_used"] = state["models"]
+            if state.get("retry_at"):
+                retry_at = datetime.fromisoformat(state["retry_at"]).astimezone(IST)
+                r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
+                         error=f"Claude Opus is paused on the account pool. Retry after {retry_at:%H:%M} IST.")
+            elif state.get("error"):
+                r.update(status="failed", error=state["error"])
+    if r["status"] == "running":
+        reset = Path("/tmp/codex_studio_reset")
+        if provider in CODEX_PROVIDERS and reset.is_file():
+            try:
+                retry_at = datetime.fromisoformat(reset.read_text().strip()).astimezone(IST)
+            except ValueError:
+                retry_at = datetime.now(IST) + timedelta(hours=1)
+            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
+                     error=f"Codex reached a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
+        elif cover_checkpoint(r["slug"]) and (provider != HYBRID_PROVIDER or outcome == "success"):
+            r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
+        elif found and outcome == "success":
+            r.update(status="done", verdict=verdict or "rendered", preview=preview)
+        else:
+            name = {CODEX_PROVIDER: "Codex", HYBRID_PROVIDER: "Group C", COMBINED_PROVIDER: "Codex + DeepSeek"}[provider]
+            r.update(status="failed", error=said or f"{name} ended ({outcome}) before completing the build stage.")
+
+
 def finish(rid, outcome):
     p = Q / f"{rid}.json"
     r = json.loads(p.read_text())
@@ -216,27 +258,18 @@ def finish(rid, outcome):
     if acct:
         r["account"] = acct
     since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
-    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, status == "ok" or (r.get("provider") in (CODEX_PROVIDER, COMBINED_PROVIDER) and outcome == "success"))
+    provider = r.get("provider")
+    codex_run = provider in (*CODEX_PROVIDERS, COMBINED_PROVIDER)
+    found, verdict, preview = output_of(
+        r.get("kind", "carousel"), r["slug"], since,
+        outcome == "success" if codex_run else status == "ok",
+    )
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
         said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
-    if r.get("provider") in (CODEX_PROVIDER, COMBINED_PROVIDER):
-        reset = Path("/tmp/codex_studio_reset")
-        if r["provider"] == CODEX_PROVIDER and reset.is_file():
-            try:
-                retry_at = datetime.fromisoformat(reset.read_text().strip()).astimezone(IST)
-            except ValueError:
-                retry_at = datetime.now(IST) + timedelta(hours=1)
-            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
-                     error=f"Codex reached a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
-        elif cover_checkpoint(r["slug"]):
-            r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
-        elif found and outcome == "success":
-            r.update(status="done", verdict=verdict or "rendered", preview=preview)
-        else:
-            name = "Codex" if r["provider"] == CODEX_PROVIDER else "Codex + DeepSeek"
-            r.update(status="failed", error=said or f"{name} ended ({outcome}) before completing the build stage.")
+    if codex_run:
+        finish_codex(r, outcome, found, verdict, preview, said)
     elif status == "limited":
         import subprocess
         retry = subprocess.run([sys.executable, str(ROOT / "engine/accounts.py"), "retry_at"], capture_output=True, text=True).stdout.strip()
