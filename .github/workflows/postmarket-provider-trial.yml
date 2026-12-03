@@ -57,7 +57,10 @@ jobs:
             test -n "$CODEX_AUTH_JSON"
             printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
           fi
-          printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
+          if [ ! -f "$home/config.toml" ]; then
+            printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
+          fi
+          unset CODEX_AUTH_JSON
           printf 'CODEX_HOME=%s\n' "$home" >> "$GITHUB_ENV"
           CODEX_HOME="$home" python engine/provider_usage.py codex "$RUNNER_TEMP/carousel/codex-before.json"
           python engine/provider_usage.py deepseek "$RUNNER_TEMP/carousel/deepseek-before.json"
@@ -78,7 +81,7 @@ jobs:
           and factual claim against facts.json. Omit unverified figures. Avoid buy/sell calls.
           Keep source URLs out of the slides. Create eight vertically stacked HTML sections
           with class "slide", each exactly 1080×1350 CSS px, with no overflow. The cover
-          must say "<day> December · Close". The sequence is cover, close, driver, sectors
+          must show the date from facts.json as "<day> <month> · Close". The sequence is cover, close, driver, sectors
           or available market leadership, stock story, stocks in focus, what to watch, and a
           standalone follow slide. Use distinct cover and driver artwork composed with CSS,
           with a visual idea drawn from the lead story. Use typography that reads well on

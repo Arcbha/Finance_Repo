@@ -46,3 +46,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/usage_push.sh "$RUNNER_TEMP/deepseek-usage.json" usage-deepseek
+  codex:
+    if: vars.RM_CODEX_PERSISTENT_RUNNER == 'true'
+    runs-on: [self-hosted, rm-codex]
+    timeout-minutes: 5
+    concurrency:
+      group: rm-codex-account
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - name: Read Codex plan usage
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: |
+          umask 077
+          export CODEX_HOME="$HOME/.rm-inbox-codex"
+          mkdir -p "$CODEX_HOME"
+          if [ ! -s "$CODEX_HOME/auth.json" ]; then
+            test -n "$CODEX_AUTH_JSON"
+            printf '%s' "$CODEX_AUTH_JSON" > "$CODEX_HOME/auth.json"
+          fi
+          if [ ! -f "$CODEX_HOME/config.toml" ]; then
+            printf '%s\n' 'cli_auth_credentials_store = "file"' > "$CODEX_HOME/config.toml"
+          fi
+          unset CODEX_AUTH_JSON
+          python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json"
+          python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$RUNNER_TEMP/codex-usage.json"
+      - name: Publish Codex plan usage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex
