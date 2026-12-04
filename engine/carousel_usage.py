@@ -183,6 +183,21 @@ def deepseek_measurement(before, after, tokens):
     return {"model": "deepseek", "tokens": tokens, "spend": spend, "currency": currency}
 
 
+def live_measurements(directory, cost, home=None, model="gpt-6.2-sol"):
+    """What this run has used so far, for the analytics tab while the build is still going (editor 2026-12-04)."""
+    rows = claude_measurements(cost or {})
+    if home is not None:
+        try:
+            capture_codex(directory, home, model)
+            rows += read_json(directory / "codex-measurements.json", [])
+        except (OSError, ValueError, KeyError):
+            pass
+    deepseek = directory / "deepseek-measurements.jsonl"
+    if deepseek.is_file():
+        rows += list(events(deepseek.read_text()))
+    return rows
+
+
 def record(request_id, request, directory, cost):
     slug = request["slug"]
     kind = request["kind"]
@@ -202,20 +217,6 @@ def record(request_id, request, directory, cost):
     deepseek = directory / "deepseek-measurements.jsonl"
     if deepseek.is_file():
         measurements += list(events(deepseek.read_text()))
-    if request.get("provider") == "codex-deepseek":
-        before = read_json(directory / "codex-before.json", {})
-        after = read_json(directory / "codex-after.json", {})
-        delta = window_delta(before, after)
-        if delta is not None:
-            measurements.append({"model": "sol", "session_pct": delta, "tokens": None})
-        if (directory / "legacy-deepseek-after.json").exists():
-            reply = read_json(directory / "deepseek-build.json", {})
-            from claude_cost import tokens_of
-            tokens = tokens_of(directory / "deepseek-build.json")[0].get("total") if reply else None
-            measurements.append(deepseek_measurement(
-                read_json(directory / "legacy-deepseek-before.json", {}),
-                read_json(directory / "legacy-deepseek-after.json", {}), tokens,
-            ))
 
     path = ROOT / "studio/carousel-usage.json"
     ledger = read_json(path, {"version": 1, "runs": {}})

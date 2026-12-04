@@ -26,19 +26,18 @@ def role_definitions():
     return roles
 
 
-def role_matrix(group, roles):
-    config = routing()["groups"][group]
-    return {name: {"provider": "codex", **config["roles"][role["model"]]}
-            for name, role in roles.items()}
+def role_matrix(roles):
+    config = routing()["roles"]
+    return {name: config[role["model"]] for name, role in roles.items()}
 
 
 def allowed_models(route):
     return {route["model"], route.get("rate_limit_fallback")} - {None}
 
 
-def build_agents(codex_home, group="B"):
+def build_agents(codex_home):
     roles = role_definitions()
-    matrix = role_matrix(group, roles)
+    matrix = role_matrix(roles)
     includes = {}
     for name, role in roles.items():
         model = matrix[name]
@@ -59,7 +58,7 @@ def build_agents(codex_home, group="B"):
     output = codex_home / "agents"
     output.mkdir(parents=True, exist_ok=True)
     for name in matrix.keys() - includes.keys():
-        # A persistent self-hosted Codex home may still have Group B's definitions.
+        # A persistent self-hosted Codex home may still hold definitions for roles that moved to Opus or DeepSeek.
         (output / f"{name}.toml").unlink(missing_ok=True)
     for name, data in includes.items():
         (output / f"{name}.toml").write_text("".join(
@@ -104,7 +103,7 @@ def codex_retry_at(snapshot):
     return max((reset for reset in resets if reset > now), default=now + timedelta(hours=1)).isoformat()
 
 
-def record_result(codex_home, directory, status, group="B"):
+def record_result(codex_home, directory, status):
     events = []
     for line in (directory / "codex-studio-events.jsonl").read_text(errors="replace").splitlines():
         try:
@@ -132,7 +131,7 @@ def record_result(codex_home, directory, status, group="B"):
             print("Codex could not authenticate with the stored login.")
         else:
             print(f"Codex CLI exited with status {status}.")
-        Path("/tmp/claude.txt").write_text(f"Group {group} Codex CLI exited with status {status}.")
+        Path("/tmp/claude.txt").write_text(f"Codex CLI exited with status {status}.")
     else:
         result = directory / "codex-studio-result.md"
         if result.is_file():
@@ -141,8 +140,8 @@ def record_result(codex_home, directory, status, group="B"):
         (directory / name).unlink(missing_ok=True)
 
 
-def verify_group_c(directory, request_id, kind):
-    state_path = directory / "studio-group-c-result.json"
+def verify_roles(directory, request_id, kind):
+    state_path = directory / "studio-roles-result.json"
     request = json.loads((ROOT / "studio/schedule/build" / f"{request_id}.json").read_text())
     state = (json.loads(state_path.read_text()) if state_path.is_file()
              else {"models": request.get("role_models_used", {})})
@@ -152,8 +151,8 @@ def verify_group_c(directory, request_id, kind):
         "premarket": "poster-artist", "postmarket": "poster-artist", "midday": "poster-artist",
         "evening": "poster-artist", "carousel": "poster-artist", "poster": "poster-artist", "reel": "builder",
     }.get(kind)
-    if required and state["models"].get(required) not in allowed_models(role_matrix("C", role_definitions())[required]):
-        error = f"Group C did not complete the assigned {required} stage."
+    if required and state["models"].get(required) not in allowed_models(role_matrix(role_definitions())[required]):
+        error = f"The assigned {required} stage did not complete."
         state_path.write_text(json.dumps({**state, "error": error}))
         raise SystemExit(error)
 
@@ -161,15 +160,14 @@ def verify_group_c(directory, request_id, kind):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("codex_home", type=Path)
-    parser.add_argument("--group", choices=("B", "C"), default="B")
     parser.add_argument("--result", nargs=2, metavar=("DIRECTORY", "STATUS"))
-    parser.add_argument("--verify-group-c", nargs=3, metavar=("DIRECTORY", "REQUEST", "KIND"))
+    parser.add_argument("--verify-roles", nargs=3, metavar=("DIRECTORY", "REQUEST", "KIND"))
     args = parser.parse_args()
-    if args.verify_group_c is not None:
-        directory, request_id, kind = args.verify_group_c
-        verify_group_c(Path(directory), request_id, kind)
+    if args.verify_roles is not None:
+        directory, request_id, kind = args.verify_roles
+        verify_roles(Path(directory), request_id, kind)
     elif args.result is None:
-        print(json.dumps(build_agents(args.codex_home, args.group), indent=2))
+        print(json.dumps(build_agents(args.codex_home), indent=2))
     else:
         directory, status = args.result
-        record_result(args.codex_home, Path(directory), int(status), args.group)
+        record_result(args.codex_home, Path(directory), int(status))

@@ -117,75 +117,18 @@ jobs:
           git lfs pull auth -I "references/inbox/*.mp4,references/inbox/*/*.mp4,references/cards/*/clip.mp4" || echo "::warning::lfs pull failed — the studier works from sheets"
           git remote remove auth
           pip install -q -r requirements.txt 2>/dev/null || true
-      - name: Claude builds the post
-        id: claude
-        if: steps.req.outputs.slug != '' && steps.req.outputs.provider == 'claude'
+      - name: Studio build (Sol coordinates · Opus creative · DeepSeek builder)
+        id: codex
+        if: steps.req.outputs.slug != ''
         continue-on-error: true
         timeout-minutes: 130
         env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
           CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
-          GH_TOKEN: ${{ github.token }}
-          REQ: ${{ steps.req.outputs.id }}
-          ITEM: ${{ steps.req.outputs.item }}
-          PREFER: ${{ steps.req.outputs.prefer }}
-          AVOID: ${{ steps.req.outputs.avoid }}                 # the account a failed earlier try used → tried last (editor 2026-11-30)
-          CLAUDE_RUN_CHECK: python3 engine/build_now.py check ${{ steps.req.outputs.id }}   # exit 0 without the post = failed → next account once
-          # the run's coordinator on Sonnet (audit 2026-12-01: an Opus coordinator spent 95 % of a 5-hour session on one deep dive);
-          # the creative agents keep their own model (poster-artist, colorist, freshness … = opus in .claude/agents). Back to Opus:
-          # Finance_Repo → Settings → Secrets and variables → Actions → Variables: BUILD_MODEL = opus
-          CLAUDE_MODEL: ${{ vars.BUILD_MODEL || 'sonnet' }}
-          CLAUDE_RUN_BUDGET_S: '7500'                           # 125 of the step's 130 min: a hung attempt is stopped, not the step
-          SLUG: ${{ steps.req.outputs.slug }}
-          KIND: ${{ steps.req.outputs.kind }}
-          NOTE: ${{ steps.req.outputs.note }}
-        run: |
-          python - > /tmp/prompt.md <<'PY'
-          import os
-          t = open("engine/prompts/build-now.md").read()
-          for k in ("SLUG", "KIND", "NOTE", "ITEM", "REQ"):
-              t = t.replace("{{" + k + "}}", os.environ.get(k, ""))
-          print(t)
-          PY
-          ( while sleep 40; do bash engine/live_push.sh "$REQ"; done ) & LIVE=$!
-          set +e
-          bash engine/claude_run.sh /tmp/prompt.md /tmp/claude.txt Read Write Edit Glob Grep WebFetch WebSearch Agent Skill TodoWrite \
-              "Bash(python3:*)" "Bash(python:*)" "Bash(node:*)" "Bash(npm run:*)" "Bash(ffmpeg:*)" "Bash(ffprobe:*)" \
-              "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(mkdir:*)" "Bash(cp:*)" "Bash(mv:*)" \
-              "Bash(rm:*)" "Bash(find:*)" "Bash(grep:*)" "Bash(curl:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)"
-          rc=$?
-          kill $LIVE 2>/dev/null
-          exit $rc
-      - name: Codex and DeepSeek build the post
-        id: combined
-        if: steps.req.outputs.slug != '' && steps.req.outputs.provider == 'codex-deepseek'
-        continue-on-error: true
-        timeout-minutes: 130
-        env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
-          REQ: ${{ steps.req.outputs.id }}
-          ITEM: ${{ steps.req.outputs.item }}
-          SLUG: ${{ steps.req.outputs.slug }}
-          KIND: ${{ steps.req.outputs.kind }}
-          NOTE: ${{ steps.req.outputs.note }}
-        run: bash engine/combined_postmarket_run.sh
-      - name: Studio Groups B and C
-        id: codex
-        if: steps.req.outputs.slug != '' && (steps.req.outputs.provider == 'codex' || steps.req.outputs.provider == 'hybrid')
-        continue-on-error: true
-        timeout-minutes: 130
-        env:
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-          STUDIO_MODEL_GROUP: ${{ steps.req.outputs.provider == 'hybrid' && 'C' || 'B' }}
-          OAUTH_SECRET: ${{ steps.req.outputs.provider == 'hybrid' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-          KEY_SECRET: ${{ steps.req.outputs.provider == 'hybrid' && secrets.ANTHROPIC_API_KEY || '' }}
-          CLAUDE_TOKEN_A: ${{ steps.req.outputs.provider == 'hybrid' && secrets.CLAUDE_TOKEN_A || '' }}
-          CLAUDE_TOKEN_B: ${{ steps.req.outputs.provider == 'hybrid' && (secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2) || '' }}
-          DEEPSEEK_API_KEY: ${{ steps.req.outputs.provider == 'hybrid' && secrets.DEEPSEEK_API_KEY || '' }}
           GH_TOKEN: ${{ github.token }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
@@ -197,7 +140,7 @@ jobs:
         if: always() && steps.req.outputs.slug != ''
         env:
           HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
-        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ (steps.req.outputs.provider == 'codex' || steps.req.outputs.provider == 'hybrid') && steps.codex.outcome || steps.req.outputs.provider == 'codex-deepseek' && steps.combined.outcome || steps.claude.outcome }}" || true
+        run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.codex.outcome }}" || true
       - name: Save to main
         if: always() && steps.req.outputs.slug != ''
         env:
@@ -229,7 +172,7 @@ jobs:
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
           if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
       - name: Refresh DeepSeek balance
-        if: always() && (steps.req.outputs.provider == 'codex-deepseek' || steps.req.outputs.provider == 'hybrid')
+        if: always() && steps.req.outputs.slug != ''
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

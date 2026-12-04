@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the normal studio queue prompt with Group B or Group C.
+# Run the studio queue prompt: Sol coordinates; Opus (poster-artist, colorist) and DeepSeek roles go through the role server.
 set -euo pipefail
 : "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
 if [ "${RUNNER_ENVIRONMENT:-}" = self-hosted ]; then
@@ -9,8 +9,7 @@ else
   auth_home=$(mktemp -d "$RUNNER_TEMP/rm-codex.XXXXXX")
 fi
 umask 077
-group=${STUDIO_MODEL_GROUP:-B}
-rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-group-c-result.json" \
+rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
   "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl"
 live=
 role_server=
@@ -48,37 +47,30 @@ if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then
     sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
   fi
 fi
-if [ "$group" = C ]; then
-  export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-group-c.sock"
-  rm -f -- "$RM_STUDIO_ROLE_SOCKET"
-  env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" \
-    "studio/schedule/build/$REQ.json" &
-  role_server=$!
-fi
+export RM_STUDIO_ROLE_SOCKET="$RUNNER_TEMP/studio-roles.sock"
+rm -f -- "$RM_STUDIO_ROLE_SOCKET"
+env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" \
+  "studio/schedule/build/$REQ.json" &
+role_server=$!
 unset OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B DEEPSEEK_API_KEY
-if [ "$group" = C ]; then
-  for _ in $(seq 1 30); do
-    [ ! -S "$RM_STUDIO_ROLE_SOCKET" ] || break
-    if ! kill -0 "$role_server" 2>/dev/null; then break; fi
-    sleep 0.2
-  done
-  if [ ! -S "$RM_STUDIO_ROLE_SOCKET" ]; then
-    echo 'Group C role server could not start.' | tee /tmp/claude.txt
-    exit 1
-  fi
+for _ in $(seq 1 30); do
+  [ ! -S "$RM_STUDIO_ROLE_SOCKET" ] || break
+  if ! kill -0 "$role_server" 2>/dev/null; then break; fi
+  sleep 0.2
+done
+if [ ! -S "$RM_STUDIO_ROLE_SOCKET" ]; then
+  echo 'Role server could not start.' | tee /tmp/claude.txt
+  exit 1
 fi
-probe=(/bin/true)
-if [ "$group" = C ]; then
-  probe=(python3 engine/studio_role.py ping)
-fi
+probe=(python3 engine/studio_role.py ping)
 if ! env -u GH_TOKEN codex -c 'sandbox_mode="workspace-write"' -c 'sandbox_workspace_write.network_access=true' sandbox -- "${probe[@]}"; then
   echo 'Codex workspace sandbox could not start on this runner.' | tee /tmp/claude.txt
   exit 1
 fi
-python3 engine/studio_models.py "$CODEX_HOME" --group "$group" > "$RUNNER_TEMP/studio-agent-models.json"
-coordinator=$(python3 -c 'import json,sys;print(json.load(open("studio/model-routing.json"))["groups"][sys.argv[1]]["coordinator"])' "$group")
+python3 engine/studio_models.py "$CODEX_HOME" > "$RUNNER_TEMP/studio-agent-models.json"
+coordinator=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["coordinator"])')
 
-python3 - "$RUNNER_TEMP/codex-build-prompt.md" "$RUNNER_TEMP/studio-agent-models.json" "$group" <<'PY'
+python3 - "$RUNNER_TEMP/codex-build-prompt.md" "$RUNNER_TEMP/studio-agent-models.json" <<'PY'
 import json
 import os
 from pathlib import Path
@@ -88,8 +80,7 @@ prompt = Path("engine/prompts/build-now.md").read_text()
 for key in ("SLUG", "KIND", "NOTE", "ITEM", "REQ"):
     prompt = prompt.replace("{{" + key + "}}", os.environ.get(key, ""))
 matrix = Path(sys.argv[2]).read_text()
-group = sys.argv[3]
-prefix = f"""Run as the Group {group} Codex coordinator. The following studio instructions use
+prefix = """Run as the Sol coordinator. The following studio instructions use
 Claude Code terminology for the existing playbooks. Execute the same studio
 workflow using Codex. For each named agent that a stage requires, use the matching registered
 custom agent type from the model map, or the external runner specified below,
@@ -102,10 +93,10 @@ and the mandated reviews. When a cover selection is requested, end at the
 Studio cover-options checkpoint.
 
 """
-if group == "C":
+if True:
     sys.path.insert(0, "engine")
     from studio_models import role_definitions, role_matrix
-    routes = role_matrix(group, role_definitions())
+    routes = role_matrix(role_definitions())
     for name, route in routes.items():
         if route["provider"] != "codex":
             prefix += (
@@ -118,8 +109,9 @@ if group == "C":
     prefix += (
         "The role server handles the artist's Astra fallback automatically if the Claude account pool is rate-limited. "
         "Use the same poster-artist command for every stage and never substitute an artist yourself. "
-        "For cover work the poster artist proposes the concept, then the Sol colorist picks the palette, "
-        "then the assigned artist builds the art. Pass Phase A's decisions into the Phase B brief, "
+        "Claude Opus is reserved for creative choices: the poster artist and the colorist. "
+        "For cover work the poster artist proposes the concept, then the colorist picks the palette, "
+        "then the poster artist builds the art. Pass Phase A's decisions into the Phase B brief, "
         "along with the approved palette file. Use the poster artist for slide 3 and artwork fixes too. "
         "Have the appropriate reviewer inspect the builder's rendered stills before delivery.\n\n"
     )
@@ -147,8 +139,8 @@ env -u GH_TOKEN python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-studi
 publish_quota "$RUNNER_TEMP/codex-studio-usage.json"
 python3 engine/carousel_usage.py "$RUNNER_TEMP" "$CODEX_HOME" "$coordinator" ||
   echo 'Could not collect Codex build analytics.'
-python3 engine/studio_models.py "$CODEX_HOME" --group "$group" --result "$RUNNER_TEMP" "$rc"
-if [ "$group" = C ] && [ "$rc" = 0 ]; then
-  python3 engine/studio_models.py "$CODEX_HOME" --verify-group-c "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1
+python3 engine/studio_models.py "$CODEX_HOME" --result "$RUNNER_TEMP" "$rc"
+if [ "$rc" = 0 ]; then
+  python3 engine/studio_models.py "$CODEX_HOME" --verify-roles "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1
 fi
 exit "$rc"

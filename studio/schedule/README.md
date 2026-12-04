@@ -185,27 +185,20 @@ claude/ branch; the automerge Action merges it into main and starts build-now. B
 (`studio/schedule/runs/<date>-<id>.json`), so whichever fires first wins and the other queues nothing.
 `python3 engine/schedule.py missed` lists today's runs whose window closed unqueued; kick.sh prints it every time.
 
-## Production model groups
+## Production models (editor 2026-12-04 — one routing, no groups)
 
-`studio/model-routing.json` selects the default for new Build now requests, including pre-market,
-midday, post-market, and evening. Scheduled builds and Studio buttons enter the same queue.
-From 4 December 2026 IST new requests use Group C. In-progress requests retain the provider they
-started with, including at a cover-choice checkpoint.
+`studio/model-routing.json` is the only routing. Every Build now request (pre-market, midday, post-market, evening, menus,
+revisions, resumes — scheduled or from Studio buttons) runs it:
 
-| Original agent tier | Group A | Group B | Group C |
-| --- | --- | --- | --- |
-| Opus (poster artist) | Claude Opus | Codex Astra | Claude Opus |
-| Sonnet (colorist, desks, and other Sonnet roles) | Claude Sonnet | Codex Sol | Codex Sol |
-| Haiku (reel builder) | Claude Haiku | Codex Sol, low reasoning | DeepSeek Flash |
+| Role | Model |
+| --- | --- |
+| **poster-artist** and **colorist** — the creative choices | Claude Opus (Claude account pool; Codex Astra only if the pool is rate-limited) |
+| every other agent (desks, directors, reviewers, storyteller…) and the coordinator | Codex Sol |
+| reel builder | DeepSeek Flash |
 
-Group C uses Codex Sol as coordinator. Opus uses the existing Claude account pool and account
-ordering. If the Claude pool is rate-limited, the affected artist stage uses Codex Astra.
-A fresh request tries Opus again. If neither model can finish, the queue saves the work and
-retries after a provider resets. The cover, its variants and slide 3's artwork continue
-through the poster artist, with the colorist's palette and the usual review and render gates.
-DeepSeek Flash is called when the playbook invokes the builder. Codex reviewers can inspect the
-builder's stills. Group C uses the existing Claude secrets, `CODEX_AUTH_JSON`, and `DEEPSEEK_API_KEY`.
-Group A and Group B remain available by changing `active_group`.
+Claude limit is spent only where Opus is needed. The roles come from each agent's `model:` line in `.claude/agents/`
+(`opus` → Opus route, `sonnet` → Sol, `haiku` → DeepSeek). A fresh request tries Opus again; if neither Opus nor Astra can
+finish, the queue saves the work and retries after a provider resets. Secrets: the Claude tokens, `CODEX_AUTH_JSON`, `DEEPSEEK_API_KEY`.
 
 ## Post usage analytics
 
@@ -218,6 +211,8 @@ version 1 `runs` object uses the request ID and attempt number as the key. Each 
 its completion time, post slug and title, format, build status and model measurements. Retries,
 cover continuations and revisions contribute to the same post. The ledger keeps 90 days of
 new measurements and groups by IST in the app. Earlier builds have no model breakdown.
+
+While a build runs, its measurements so far go into `live.json` on the `live` branch every 40 s and the Analytics tab shows them as a running build; the ledger entry is final when the run finishes.
 
 Claude and Codex session percentages come from the change in the shared 5-hour allowance.
 For a mixed-model run the app marks estimated splits based on provider-reported model cost
