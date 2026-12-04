@@ -209,6 +209,10 @@ Group A and Group B remain available by changing `active_group`.
 
 ## Post usage analytics
 
+At 02:00 IST the usage workflow refreshes the provider readings it can access, and Build now
+checks for queued work and retries whose reset has passed. Edition schedules still govern
+when new pre-market, midday, post-market, and evening requests are created.
+
 Studio → Analytics reads `studio/carousel-usage.json` from the private finance repository. Its
 version 1 `runs` object uses the request ID and attempt number as the key. Each entry contains
 its completion time, post slug and title, format, build status and model measurements. Retries,

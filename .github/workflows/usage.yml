@@ -2,7 +2,7 @@
 # engine/claude_usage.py asks Anthropic for each token secret's 5-hour and weekly usage (% left + reset time) and
 # engine/usage_push.sh puts studio/usage.json on the `usage` branch → RM Inbox → Pre & Post → "Claude usage left".
 # Account B = secret CLAUDE_TOKEN_B or ANTHROPIC_API_KEY_2 (editor 2026-11-27).
-# Runs every 3 hours, after every build-now / market-now run, when this check itself changes on main, and on RM Inbox's Refresh
+# Runs every 3 hours, at 02:00 IST, when this check itself changes on main, and on RM Inbox's Refresh
 # button: the page sends a repository_dispatch "usage-refresh" (needs only Contents write on the app's token — no Actions
 # permission, no commit).
 name: usage
@@ -15,6 +15,7 @@ on:
     paths: ['.github/workflows/usage.yml', 'engine/claude_usage.py', 'engine/provider_usage.py', 'engine/usage_push.sh']
   schedule:
     - cron: '23 */3 * * *'
+    - cron: '30 20 * * *'  # 02:00 IST the following day
 concurrency:
   group: usage
   cancel-in-progress: true

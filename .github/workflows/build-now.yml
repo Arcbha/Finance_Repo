@@ -18,6 +18,7 @@ on:
     paths: ['studio/schedule/build/**']
   workflow_dispatch:
   schedule:
+    - cron: '30 20 * * *'         # 02:00 IST: check the queue at the overnight reset
     - cron: '11,41 * * * *'         # picks up requests paused at a usage limit once their retry time has passed
 concurrency:
   group: build-now
