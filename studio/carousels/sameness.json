@@ -3,7 +3,10 @@
  "elements": {
   "E001": {
    "name": "radial glow blob in a corner",
-   "aliases": [],
+   "aliases": [
+    "concentric dotted rings centered at a glowing lamp",
+    "small glow around the raised lamp"
+   ],
    "concepts": [
     "corner",
     "glow"
@@ -2539,6 +2542,241 @@
     "off",
     "oversiz"
    ]
+  },
+  "E221": {
+   "name": "classical robed statue raising a lamp from a carved column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "carv",
+    "classical",
+    "lamp",
+    "rais",
+    "rob",
+    "statue"
+   ]
+  },
+  "E222": {
+   "name": "cropped crowd along the foot",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "crowd",
+    "foot"
+   ]
+  },
+  "E223": {
+   "name": "carved column capital entering from bottom right",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "capital",
+    "carv",
+    "enter"
+   ]
+  },
+  "E224": {
+   "name": "side-by-side rupee amounts above small labels",
+   "aliases": [],
+   "concepts": [
+    "above",
+    "amount",
+    "label",
+    "rupee",
+    "side-by-side"
+   ]
+  },
+  "E225": {
+   "name": "slim standing statue on right beside body copy",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "copy",
+    "slim",
+    "stand",
+    "statue"
+   ]
+  },
+  "E226": {
+   "name": "diagonal rectangular crop edge behind the standing statue",
+   "aliases": [],
+   "concepts": [
+    "crop",
+    "diagonal",
+    "edge",
+    "rectangular",
+    "stand",
+    "statue"
+   ]
+  },
+  "E227": {
+   "name": "soft mask fading sculpture into the ground",
+   "aliases": [],
+   "concepts": [
+    "fad",
+    "ground",
+    "mask",
+    "sculpture"
+   ]
+  },
+  "E228": {
+   "name": "small rectangular sash close-up at the right edge",
+   "aliases": [],
+   "concepts": [
+    "close-up",
+    "edge",
+    "rectangular",
+    "sash"
+   ]
+  },
+  "E229": {
+   "name": "waffle grid of picture squares with one fraction highlighted",
+   "aliases": [],
+   "concepts": [
+    "fraction",
+    "grid",
+    "highlight",
+    "photo",
+    "squar",
+    "waffle"
+   ]
+  },
+  "E230": {
+   "name": "grid of repeated lamp photographs used as a proportion",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "lamp",
+    "photo",
+    "proportion",
+    "repeat",
+    "used"
+   ]
+  },
+  "E231": {
+   "name": "electrical pylon and overhead cable photo running through the middle",
+   "aliases": [],
+   "concepts": [
+    "cable",
+    "electrical",
+    "middle",
+    "overhead",
+    "photo",
+    "pylon",
+    "runn",
+    "through"
+   ]
+  },
+  "E232": {
+   "name": "saturated light-leak behind electrical cables",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "electrical",
+    "light-leak",
+    "saturat"
+   ]
+  },
+  "E233": {
+   "name": "two text columns of financial comparison at the base of a photo",
+   "aliases": [
+    "two comparison columns on a solid inset across the base of a photo"
+   ],
+   "concepts": [
+    "bars",
+    "comparison",
+    "financial",
+    "foot",
+    "photo",
+    "text"
+   ]
+  },
+  "E234": {
+   "name": "outline box around two stacked use-of-proceeds clauses",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "box",
+    "claus",
+    "outline",
+    "stack",
+    "use-of-proceed"
+   ]
+  },
+  "E235": {
+   "name": "soft vignette around an isolated lamp",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "isolat",
+    "lamp",
+    "vignette"
+   ]
+  },
+  "E236": {
+   "name": "concentric dotted rings revolving around the lamp",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "concentric",
+    "dashed",
+    "disc",
+    "lamp",
+    "revolv"
+   ]
+  },
+  "E237": {
+   "name": "ruled follow panel with an edge highlight",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "follow",
+    "highlight",
+    "panel",
+    "rul"
+   ]
+  },
+  "E238": {
+   "name": "light rectangle with two cash-flow steps",
+   "aliases": [],
+   "concepts": [
+    "cash-flow",
+    "light",
+    "rectangle",
+    "step"
+   ]
+  },
+  "E239": {
+   "name": "broad sash and hand close-up fading into the lower half",
+   "aliases": [],
+   "concepts": [
+    "broad",
+    "close-up",
+    "fad",
+    "hand",
+    "sash"
+   ]
+  },
+  "E240": {
+   "name": "soft diagonal wash rising from a lower corner",
+   "aliases": [],
+   "concepts": [
+    "corner",
+    "diagonal",
+    "ris",
+    "wash"
+   ]
+  },
+  "E241": {
+   "name": "ruled document excerpt over a partial column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "document",
+    "excerpt",
+    "partial",
+    "rul"
+   ]
   }
  },
  "posts": {
@@ -2920,6 +3158,52 @@
     "two equal money columns with labels over numerals and thin rules on top",
     "closing line below two money columns",
     "dark and light alternating grounds before a solid follow card"
+   ]
+  },
+  "evening-2026-12-04": {
+   "elements": [
+    "E221",
+    "E001",
+    "E236",
+    "E222",
+    "E122",
+    "E223",
+    "E224",
+    "E225",
+    "E227",
+    "E237",
+    "E238",
+    "E239",
+    "E240",
+    "E229",
+    "E230",
+    "E231",
+    "E233",
+    "E241",
+    "E235",
+    "E041"
+   ],
+   "phrases": [
+    "classical robed statue raising a lamp from a carved column",
+    "small glow around the raised lamp",
+    "concentric dotted rings revolving around the lamp",
+    "cropped crowd along the foot",
+    "headline top-left over art at the foot",
+    "carved column capital entering from bottom right",
+    "side-by-side rupee amounts above small labels",
+    "slim standing statue on right beside body copy",
+    "soft mask fading sculpture into the ground",
+    "ruled follow panel with an edge highlight",
+    "light rectangle with two cash-flow steps",
+    "broad sash and hand close-up fading into the lower half",
+    "soft diagonal wash rising from a lower corner",
+    "waffle grid of picture squares with one fraction highlighted",
+    "grid of repeated lamp photographs used as a proportion",
+    "electrical pylon and overhead cable photo running through the middle",
+    "two comparison columns on a solid inset across the base of a photo",
+    "ruled document excerpt over a partial column",
+    "soft vignette around an isolated lamp",
+    "top-left headline stack over body over one content block on a dark ground"
    ]
   }
  }

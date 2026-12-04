@@ -1909,5 +1909,35 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2026-12-04-cover": {
+  "date": "2026-12-04",
+  "title": "Mahavitaran’s IPO Takes Aim at Debt",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2026-12-04",
+  "story": "evening-2026-12-04",
+  "recipe": null,
+  "recipes": [],
+  "moves": [
+   "editor-art keep",
+   "sky extended in the picture's own colour",
+   "lit-lamp-in-a-kept-archive-print",
+   "light serif claim block in the picture's own type mood",
+   "figure in the accent under the claim"
+  ],
+  "newMove": "lit-lamp-in-a-kept-archive-print",
+  "palette": "colour tokens come from color.json (colorist, cerulean-marble-lamp)",
+  "fonts": {
+   "display": "Sentient",
+   "body": "Sentient"
+  },
+  "references": [
+   "studio/editor-assets/evening-2026-12-04/cover-bm-20261130-173110-shots-41-evening-2026-12-04.jpg"
+  ],
+  "file": "studio/posters/evening-2026-12-04-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

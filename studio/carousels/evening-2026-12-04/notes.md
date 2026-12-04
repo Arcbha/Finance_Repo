@@ -31,3 +31,35 @@
 **Last line.** “The IPO could lighten the loan bill. The next test is how much cash Mahavitaran collects from the power it sells.”
 
 **Status and copy.** The company is unlisted at the story date. Use proposed or conditional language. The draft leaves the offer price and subscription dates open. Use Mahavitaran as the proper name on the cover and introduce the full legal name with the distributor’s role on the body slide.
+
+## Structure
+
+HOOK: Mahavitaran’s IPO Takes Aim at Debt
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (proof): Put both caps side by side.
+BODY 1 — insight: Subscribers pay the utility through new shares.
+REHOOK 1: Where does it go next?
+BODY 2 — insight: The proposed debt amount equals ₹95 per ₹100 of gross issue size at both caps.
+CLOSING: Read the final terms for the borrowings to be paid.
+CTA: Follow The Rupee Magazine for the business behind India’s electricity bills.
+
+## Editor override
+
+Cover option a. The auto-pick selected the saved archive-collage cover.
+
+## Picture sources
+
+- Slides 1–5 and 8 draw on the approved editor artwork in the cover artist’s handoff.
+- Slide 6 uses the [MSEB power line tower in Jalgaon](https://commons.wikimedia.org/wiki/File:MSEB_power_line_tower.jpg) photographed by AbhiRiksh. CC BY-SA 4.0.
+- Slide 7 sets the stated uses from the draft prospectus in F3.
+
+## Taste calls
+
+- The cover keeps its three-line headline and separate qualifying amount so the claim and the cap read independently.
+- The series preserves open cerulean sky and light cream paper where the copy needs clear reading space. The lamp and marble retain the contrast of the original archive print.
+- A steady cerulean ground carries the archive artwork across slides. Paper inserts and the graded photograph create the changes in material.
+- The slide with both offer amounts keeps the qualifiers and the company’s full name even though it reads one line longer than the house whitespace target.
+
+## Revision checkpoint
+
+The checkout has no standalone revise command file. This cover selection used the saved option A handoff and the repository’s carousel command for the still, review and loop checkpoints.

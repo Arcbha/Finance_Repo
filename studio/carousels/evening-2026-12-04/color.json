@@ -1,69 +1,167 @@
 {
- "chosen_by": "colorist",
- "signals": {
-  "move": "No price move: a proposed, unlisted offer. Calm and sober, one warm light and one warning colour",
-  "news": "Mahavitaran plans an IPO of up to ₹10,000 crore in fresh shares. Up to ₹9,500 crore would repay or prepay loans. The utility asks the public for cash and uses most of it to pay lenders",
-  "brand": "Mahavitaran's own corporate colours stay out. The editor's statue picture sets the language: cerulean sky, marble, rust sash, gilded pear",
-  "sector": "power distribution: a held-up lamp (warm gilt light) against a clear daytime sky; debt as rust-red, the colour of the statue's sash and of a red bill",
-  "moment": "evening deep dive on a draft filing; no clock, no dawn or dusk world",
-  "hook_word": "DEBT: the rust-red counter, used once per frame"
- },
- "seeds": {
-  "from": "editor-art + library",
-  "art": "studio/editor-assets/evening-2026-12-04/cover-bm-20261130-173110-shots-41-evening-2026-12-04.jpg",
-  "used": ["p0008", "p0002"],
-  "how": "Picture tokens measured from the statue bookmark (sky 065788 / 045F93, marble C7BDA9, sash 864E3A, pear 957545) stay the photo's own. p0008 lent the deep-blue-ground-plus-amber-spike relationship: its 023047 moved toward the picture's sky as a chromatic deep cerulean 033F66, its FFB703 warmed and lifted to a lamp gilt FFC94A (the pear made to glow). p0002 lent cream-plus-red: FDF0D5 warmed to marble cream FFF6E0, C1121F shifted toward the sash's rust as E2553A, with a lighter FF7B5C for use on dark ground. Blues 8ECAE6/219EBC/669BBC and maroon 780000 dropped. One or two colours per seed, all reshaped."
- },
- "theme": "cerulean-marble-lamp",
- "accent": "#FFC94A",
- "accent_hi": "#FFDD85",
- "counter": "#E2553A",
- "counter_hi": "#FF7B5C",
- "gain": "#FFC94A",
- "loss": "#FF7B5C",
- "ground": ["#033F66", "#065788"],
- "base": "#033F66",
- "type": "#FFF6E0",
- "type_soft": "#B8D2E6",
- "stock": "#F4EBD6",
- "ink": "#0B3F6E",
- "scrim": "rgba(3,63,102,0.80)",
- "hairline": "rgba(255,246,224,0.22)",
- "picture": {
-  "statue": ["#065788", "#045F93", "#086598", "#C7BDA9", "#864E3A", "#957545", "#AC9A7D", "#592B20"],
-  "treatment": "option a (keep): the cleaned, upscaled picture is untouched; the sky is extended upward with its own flat cerulean, deepened toward 033F66 at the top so the cream headline clears 10:1. The pear gets a soft gilt bloom in FFC94A (screen), nothing else is tinted.",
-  "riso_c": {"stock": "#F4EBD6", "ink1": "#0B3F6E", "ink2": "#E2553A", "how": "option c: the Hyderabad pole photo as a two-ink riso on marble-cream stock. Cobalt ink carries the wire tangle and the headline; rust-red ink carries the ₹9,500 crore figure, printed first so the wires overprint it (the debt caught in the grid)."}
- },
- "contrast": {
-  "type FFF6E0 on 033F66": 10.2,
-  "type FFF6E0 on 065788": 7.2,
-  "accent FFC94A on 033F66": 7.2,
-  "accent FFC94A on 065788": 5.0,
-  "type_soft B8D2E6 on 033F66": 7.0,
-  "counter_hi FF7B5C on 033F66": 4.3,
-  "ink 0B3F6E on stock F4EBD6": 9.1,
-  "counter E2553A on stock F4EBD6": 3.2
- },
- "roles": {
-  "ground": "033F66 deep cerulean (top, behind text) fading into 065788 picture sky",
-  "type": "FFF6E0 marble cream: headlines and body on the blue",
-  "type_soft": "B8D2E6: dates, captions, source lines on the blue",
-  "accent": "FFC94A lamp gilt: the light, the money coming in, one highlight per frame",
-  "counter": "E2553A rust: debt and lenders, on cream stock or as large ink; FF7B5C on dark ground",
-  "stock": "F4EBD6 cream paper for print or document slides; ink 0B3F6E on it"
- },
- "per_slide": {
-  "1": "cover: option a cerulean sky + cream type + gilt pear bloom; option c cream stock with cobalt and rust inks",
-  "2": "data: deep cerulean ground, cream figures, ₹9,500 crore in rust-red (FF7B5C on dark) beside ₹10,000 crore in cream",
-  "3": "signature-follow: the cover's world again (sky / marble or the riso wires), follow line in accent gilt",
-  "4": "money route: cream stock, cobalt ink, gilt for incoming money, rust for lenders",
-  "5": "wild ₹95 of ₹100: rust fills 95 parts, gilt or cream marks the rest; cerulean ground",
-  "6": "operating evidence photo: picture colours, cream type on a 033F66 scrim, loss figure FF7B5C",
-  "7": "filing excerpt: cream stock, cobalt ink, one rust highlight on the borrowing line",
-  "8": "follow: deep cerulean ground, cream type, one gilt mark"
- },
- "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,colorbalance=rs=0.02:gs=0.0:bs=-0.01:rh=0.03:gh=0.01:bh=-0.03,noise=alls=3:allf=t",
- "why": "The editor's picture already holds the story's colours: a clear cerulean day sky (a utility, daylight, public), marble (an institution), a gilt object held up (power, the offer) and a rust sash (the red of a bill). We keep the picture and make three roles from it: deep cerulean ground for type, lamp gilt for the light and the incoming money, rust for debt. It is a flat daylight sky, not navy-violet velvet (V-04).",
- "approved": ["#033F66", "#065788", "#045F93", "#086598", "#FFF6E0", "#B8D2E6", "#FFC94A", "#FFDD85", "#E2553A", "#FF7B5C", "#F4EBD6", "#0B3F6E", "rgba(3,63,102,0.80)", "rgba(255,246,224,0.22)", "#C7BDA9", "#864E3A", "#957545", "#AC9A7D", "#592B20"],
- "chrome_colors": {"cover": {"wm": "#FFF6E0", "brand": "#FFC94A", "date": "#FFC94A", "swipe": "#FFF6E0"}}
+  "chosen_by": "colorist",
+  "signals": {
+    "move": "No price move: a proposed, unlisted offer. Calm and sober, one warm light and one warning colour",
+    "news": "Mahavitaran plans an IPO of up to ₹10,000 crore in fresh shares. Up to ₹9,500 crore would repay or prepay loans. The utility asks the public for cash and uses most of it to pay lenders",
+    "brand": "Mahavitaran's own corporate colours stay out. The editor's statue picture sets the language: cerulean sky, marble, rust sash, gilded pear",
+    "sector": "power distribution: a held-up lamp (warm gilt light) against a clear daytime sky; debt as rust-red, the colour of the statue's sash and of a red bill",
+    "moment": "evening deep dive on a draft filing; no clock, no dawn or dusk world",
+    "hook_word": "DEBT: the rust-red counter, used once per frame"
+  },
+  "seeds": {
+    "from": "editor-art + library",
+    "art": "studio/editor-assets/evening-2026-12-04/cover-bm-20261130-173110-shots-41-evening-2026-12-04.jpg",
+    "used": [
+      "p0008",
+      "p0002"
+    ],
+    "how": "Picture tokens measured from the statue bookmark (sky 065788 / 045F93, marble C7BDA9, sash 864E3A, pear 957545) stay the photo's own. p0008 lent the deep-blue-ground-plus-amber-spike relationship: its 023047 moved toward the picture's sky as a chromatic deep cerulean 033F66, its FFB703 warmed and lifted to a lamp gilt FFC94A (the pear made to glow). p0002 lent cream-plus-red: FDF0D5 warmed to marble cream FFF6E0, C1121F shifted toward the sash's rust as E2553A, with a lighter FF7B5C for use on dark ground. Blues 8ECAE6/219EBC/669BBC and maroon 780000 dropped. One or two colours per seed, all reshaped."
+  },
+  "theme": "cerulean-marble-lamp",
+  "accent": "#FFC94A",
+  "accent_hi": "#FFDD85",
+  "counter": "#E2553A",
+  "counter_hi": "#FF7B5C",
+  "gain": "#FFC94A",
+  "loss": "#FF7B5C",
+  "ground": [
+    "#033F66",
+    "#065788"
+  ],
+  "base": "#033F66",
+  "type": "#FFF6E0",
+  "type_soft": "#B8D2E6",
+  "stock": "#F4EBD6",
+  "ink": "#0B3F6E",
+  "scrim": "rgba(3,63,102,0.80)",
+  "hairline": "rgba(255,246,224,0.22)",
+  "picture": {
+    "statue": [
+      "#065788",
+      "#045F93",
+      "#086598",
+      "#C7BDA9",
+      "#864E3A",
+      "#957545",
+      "#AC9A7D",
+      "#592B20"
+    ],
+    "treatment": "option a (keep): the cleaned, upscaled picture is untouched; the sky is extended upward with its own flat cerulean, deepened toward 033F66 at the top so the cream headline clears 10:1. The pear gets a soft gilt bloom in FFC94A (screen), nothing else is tinted.",
+    "riso_c": {
+      "stock": "#F4EBD6",
+      "ink1": "#0B3F6E",
+      "ink2": "#E2553A",
+      "how": "option c: the Hyderabad pole photo as a two-ink riso on marble-cream stock. Cobalt ink carries the wire tangle and the headline; rust-red ink carries the ₹9,500 crore figure, printed first so the wires overprint it (the debt caught in the grid)."
+    }
+  },
+  "contrast": {
+    "type FFF6E0 on 033F66": 10.2,
+    "type FFF6E0 on 065788": 7.2,
+    "accent FFC94A on 033F66": 7.2,
+    "accent FFC94A on 065788": 5.0,
+    "type_soft B8D2E6 on 033F66": 7.0,
+    "counter_hi FF7B5C on 033F66": 4.3,
+    "ink 0B3F6E on stock F4EBD6": 9.1,
+    "counter E2553A on stock F4EBD6": 3.2
+  },
+  "roles": {
+    "ground": "033F66 deep cerulean (top, behind text) fading into 065788 picture sky",
+    "type": "FFF6E0 marble cream: headlines and body on the blue",
+    "type_soft": "B8D2E6: dates, captions, source lines on the blue",
+    "accent": "FFC94A lamp gilt: the light, the money coming in, one highlight per frame",
+    "counter": "E2553A rust: debt and lenders, on cream stock or as large ink; FF7B5C on dark ground",
+    "stock": "F4EBD6 cream paper for print or document slides; ink 0B3F6E on it"
+  },
+  "per_slide": {
+    "1": "cover: option a cerulean sky + cream type + gilt pear bloom; option c cream stock with cobalt and rust inks",
+    "2": "data: deep cerulean ground, cream figures, ₹9,500 crore in rust-red (FF7B5C on dark) beside ₹10,000 crore in cream",
+    "3": "signature-follow: the cover's world again (sky / marble or the riso wires), follow line in accent gilt",
+    "4": "money route: cream stock, cobalt ink, gilt for incoming money, rust for lenders",
+    "5": "wild ₹95 of ₹100: rust fills 95 parts, gilt or cream marks the rest; cerulean ground",
+    "6": "operating evidence photo: picture colours, cream type on a 033F66 scrim, loss figure FF7B5C",
+    "7": "filing excerpt: cream stock, cobalt ink, one rust highlight on the borrowing line",
+    "8": "follow: deep cerulean ground, cream type, one gilt mark"
+  },
+  "grade_vf": "eq=contrast=1.04:saturation=1.03:gamma=1.0,colorbalance=rs=0.02:gs=0.0:bs=-0.01:rh=0.03:gh=0.01:bh=-0.03,noise=alls=3:allf=t",
+  "why": "The editor's picture already holds the story's colours: a clear cerulean day sky (a utility, daylight, public), marble (an institution), a gilt object held up (power, the offer) and a rust sash (the red of a bill). We keep the picture and make three roles from it: deep cerulean ground for type, lamp gilt for the light and the incoming money, rust for debt. It is a flat daylight sky, not navy-violet velvet (V-04).",
+  "approved": [
+    "#033F66",
+    "#065788",
+    "#045F93",
+    "#086598",
+    "#FFF6E0",
+    "#B8D2E6",
+    "#FFC94A",
+    "#FFDD85",
+    "#E2553A",
+    "#FF7B5C",
+    "#F4EBD6",
+    "#0B3F6E",
+    "rgba(3,63,102,0.80)",
+    "rgba(255,246,224,0.22)",
+    "#C7BDA9",
+    "#864E3A",
+    "#957545",
+    "#AC9A7D",
+    "#592B20"
+  ],
+  "chrome_colors": {
+    "cover": {
+      "wm": "#FFF6E0",
+      "brand": "#FFC94A",
+      "date": "#FFC94A",
+      "swipe": "#FFF6E0"
+    }
+  },
+  "slides": {
+    "1": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FFC94A"
+      }
+    },
+    "2": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FF7B5C"
+      }
+    },
+    "3": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FFC94A"
+      }
+    },
+    "4": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FF7B5C"
+      }
+    },
+    "5": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FFC94A"
+      }
+    },
+    "6": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FFC94A"
+      }
+    },
+    "7": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FF7B5C"
+      }
+    },
+    "8": {
+      "palette": {
+        "ground": "#033F66",
+        "accent": "#FFC94A"
+      }
+    }
+  },
+  "plan_basis": "Selected option a, the approved cerulean canvas and existing rust and gilt roles. Crown and ledger stock appear as inset treatments."
 }

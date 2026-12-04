@@ -3,10 +3,13 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-05T02:58:29+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "started": "2026-12-05T03:00:03+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "PASS",
+  "preview": "studio/carousels/evening-2026-12-04/contact.jpg",
+  "finished": "2026-12-05T03:11:33+05:30"
 }
