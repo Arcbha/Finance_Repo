@@ -1015,3 +1015,8 @@ Check: engine/carousel.py "Spacing" (engine/spacing.py); RM Inbox app.js `to45jp
 - Symptom: premarket-2026-12-02 — the 08:53 cover auto-pick and the editor's 09:44 RM Inbox chat fix ("use the wild cover, no link between Buffett's death and the market") both showed "waiting for GitHub to start it" until 10:20 IST. Editor: "Make sure it doesn't happen — if I do something within chatbox it works."
 - Cause: (1) automerge's `gh workflow run build-now.yml` got HTTP 500 from GitHub once, with no retry, and `set -e` aborted the rest of that step; (2) the chat Action queues a build request but pushes it with the workflow token, which starts no other workflow, and chat.yml never dispatched build-now itself; (3) build-now's `:11/:41` cron and the hourly schedule cron didn't fire that morning, and schedule.yml only dispatched when it queued something itself.
 - Rule: every workflow start goes through `engine/dispatch.sh` (6 tries over ~3 min, never fails the job); chat.yml starts build-now after every message that leaves a request waiting; automerge (every RM kick) and schedule.yml are watchdogs — they start build-now / chat whenever `build_now.py more` / `chat.py more` says something waits, not only when they queued it. rules_check "Dispatch" fails a bare `gh workflow run` in a workflow.
+
+## E-089 · 2026-12-04 · Structured poster credit stopped carousel rendering
+- Symptom: the selected cover passed its poster audit, but the carousel stopped before composing the slides.
+- Cause: the poster stored its credit as an object. The carousel copies caption-ready strings into the caption.
+- Rule: store poster credits as caption-ready strings and keep detailed provenance in the source notes.

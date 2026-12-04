@@ -1,20 +1,27 @@
 <!doctype html>
-<!-- SCAFFOLD (not finalised): copy of option a, the studio pick; replaced by the editor-picked option after the pick, with window.coverLoop added then.
-     option a · same-art · "The 6% key" — reimagine of the editor's iridescent keycap (bm-20261130-173110-shots-02),
+<!-- postmarket-2026-12-04-cover · FINAL (editor picked option a, 2026-12-04: "go with the studio's cover")
+     a · same-art · "The 6% key" — reimagine of the editor's iridescent keycap (bm-20261130-173110-shots-02),
      upscaled ×4 → cleaned (Esc legend + share icon removed) → ×2; void mapped into the colorist's spruce ground.
-     layout: diagonal-object-bleed · motif: object (keycap) · fonts: Geist 300 (headline, legend) + Satoshi (date) -->
+     layout: diagonal-object-bleed · motif: object (keycap) · fonts: Geist 300/600 (headline, legend) + Satoshi (date)
+     loop (window.coverLoop): the key itself acts, framing fixed — pressed down, its sheen slides across the cap, it springs back
+     past rest and settles; never a zoom, never moving text. -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="/engine/runtime/fonts/library.css">
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:#072E2A}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(180deg,#0A3530 0%,#072E2A 70%);font-family:'Satoshi',Arial,sans-serif}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(62% 46% at 68% 68%,rgba(255,255,255,0.075) 0%,rgba(255,255,255,0.03) 45%,rgba(255,255,255,0) 72%),radial-gradient(115% 85% at 74% 70%,rgba(0,0,0,0) 34%,rgba(0,0,0,0.58) 100%),linear-gradient(180deg,#0A3530 0%,#072E2A 70%);font-family:'Satoshi',Arial,sans-serif}
 /* the keycap: one wrapper in the ×4 file's pixel space (1480×1728) so the legend sits in the cap's own perspective */
-.key{position:absolute;left:186px;top:372px;width:1480px;height:1728px;transform:scale(0.66);transform-origin:0 0}
+.key{position:absolute;left:186px;top:372px;width:1480px;height:1728px;transform:translate(0px,0px) scale(0.66);transform-origin:0 0;will-change:transform}
 .key img{position:absolute;left:0;top:0;width:1480px;height:1728px;display:block;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%),linear-gradient(180deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 0%,#000 14%),linear-gradient(180deg,transparent 0%,#000 14%);mask-composite:intersect}
+/* the light that slides across the plastic while the key travels: masked to the key's own cut-out alpha (neutral white, screen) */
+.sheen{position:absolute;left:0;top:0;width:1480px;height:1728px;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0.55) 50%,rgba(255,255,255,0) 62%,rgba(255,255,255,0) 100%);
+  background-size:300% 100%;background-position:100% 0;
+  -webkit-mask-image:url(assets/key-cut.png);-webkit-mask-size:100% 100%;mask-image:url(assets/key-cut.png);mask-size:100% 100%}
 /* the cap face: P0 (295,634), u → top corner (504,−314), v → bottom corner (454,403) in ×4 px */
 .face{position:absolute;left:0;top:0;width:594px;height:607px;transform-origin:0 0;
   transform:matrix(0.8485,-0.5286,0.7477,0.6638,295,634)}
@@ -28,14 +35,36 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#072E2A}
 .head b{font-weight:600}
 </style></head>
 <body><div class="stage">
-  <div class="key">
-    <img src="assets/key-spruce.png" alt="" data-t="object" data-asset="editor-art bm-20261130-173110-shots-02 (upscaled, cleaned)">
-    <div class="face"><div class="legend" data-t="figure" data-hero data-cite="RBI resolution prid=64116; Mint 4 Dec 2026">6.00<span class="hi">%</span></div></div>
+  <div class="key" id="key">
+    <img src="assets/key-spruce.png" alt=""data-asset="editor-art bm-20261130-173110-shots-02 (upscaled, cleaned)">
+    <div class="sheen" id="sheen"></div>
+    <div class="face"><div class="legend" data-t="object" data-hero data-cite="RBI resolution prid=64116; Mint 4 Dec 2026">6.00<span class="hi">%</span></div></div>
   </div>
-  <div class="date" data-t="chrome">4 December · Close</div>
+  <div class="date" data-t="kicker">4 December · Close</div>
   <div class="head" id="h1" data-t="headline">Banks <b>rallied</b><br>after the RBI<br>raised rates</div>
 </div>
 <script>
 window.posterReady = async () => { await PK.fonts(); };
+// t 0→1, t = 0 is the finished poster. Rest → press down (0.12–0.36) → hold → release with a spring past rest (0.50–0.92) → rest.
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+window.coverLoop = (t) => {
+  const PRESS = 168;                                   // stage px the key travels down at the bottom of the stroke
+  let dy = 0;
+  if (t < 0.12) dy = 0;
+  else if (t < 0.36) dy = PRESS * ease((t - 0.12) / 0.24);
+  else if (t < 0.50) dy = PRESS;
+  else if (t < 0.92) {                                 // damped spring back up: overshoots above rest (the lift), settles to 0
+    const u = (t - 0.50) / 0.42;
+    dy = PRESS * Math.exp(-5.2 * u) * Math.cos(Math.PI * 2.1 * u) * (1 - u);
+  }
+  document.getElementById('key').style.transform = `translate(0px, ${dy.toFixed(2)}px) scale(0.66)`;
+  // the light slides across the plastic as the key moves (strongest mid-travel, gone at rest)
+  const sh = document.getElementById('sheen');
+  const move = Math.min(1, Math.abs(dy) / PRESS);
+  sh.style.opacity = (0.85 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.08) / 0.84)))).toFixed(3);
+  sh.style.backgroundPosition = `${(100 - 100 * Math.min(1, Math.max(0, (t - 0.08) / 0.84))).toFixed(2)}% 0`;
+  if (t === 0) { sh.style.opacity = 0; }
+  return move;
+};
 </script>
 </body></html>

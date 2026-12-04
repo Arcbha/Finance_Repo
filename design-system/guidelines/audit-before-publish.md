@@ -207,3 +207,6 @@ exactly how E-008 happened.
 
 ## Image marks (editor 2026-11-27, E-056)
 - [ ] No artist signature, watermark, stock/licence name, credit stamp or burnt-in logo on any image in any slide/frame (zoom into each photo and art layer at full size; corners, edges and dark areas). Found one → inpaint a `-clean` copy and re-render. A mark you can't rule out is a fail.
+
+## Poster credits in carousels
+- [ ] Every entry in the cover's `poster.json` credits list is a caption-ready string. Detailed asset provenance is recorded in the source notes.

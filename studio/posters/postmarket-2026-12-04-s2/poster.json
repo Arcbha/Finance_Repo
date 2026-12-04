@@ -1,0 +1,77 @@
+{
+ "created": "2026-12-04",
+ "story": "postmarket-2026-12-04",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "postmarket-2026-12-04",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg",
+  "studio/posters/postmarket-2026-12-04-cover/poster.jpg"
+ ],
+ "palette": "color.json (the colorist's carousel file, slides plan)",
+ "fonts": {
+  "display": "Geist",
+  "body": "Satoshi"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "creditIn": "caption",
+ "credits": [
+  {
+   "what": "Photo: keycap (editor artwork bm-20261130-173110-shots-02, upscaled, cleaned, cut out)",
+   "source": "bookmarks/20261130-173110-shots-02/01.jpg"
+  }
+ ],
+ "series": {
+  "artist": "the editor's keycap photographer",
+  "medium": "photo",
+  "kept": "the same photographed glossy iridescent keycap, its own pixels, oblique macro view, legend printed in the cap's perspective"
+ },
+ "title": "The index rose. Most stocks fell.",
+ "slide": 2,
+ "slot": "data",
+ "layout": "magazine-columns",
+ "motif": "object",
+ "concepts": [
+  {
+   "name": "the closing board as a key row",
+   "recipe": "editor keycap cut-out (real alpha) ×3 on a glacier-mint sweep + 50 mini keys",
+   "ground": "glacier mint sweep, studio light pool",
+   "display": "Geist 300/600",
+   "focal": "the Nifty Bank key standing highest, +1.33% on its cap",
+   "newMove": "index-moves-as-key-lift",
+   "why": "the closes become keys lifted to scale; breadth becomes 50 keys, 31 pressed"
+  }
+ ],
+ "moves": [
+  "index-moves-as-key-lift",
+  "breadth-as-50-keys",
+  "photo-cutout-on-light-sweep",
+  "contact-shadow-gap"
+ ],
+ "newMove": "index-moves-as-key-lift",
+ "artFact": "each index's close move = how high its key stands (95 px per 1 %); 19 lit vs 31 pressed keys = Nifty 50 advances/declines",
+ "facts": [
+  {
+   "text": "Nifty 50 25,698.90 (+0.20%)",
+   "cite": "NSE allIndices 4 Dec 15:30 · Yahoo ^NSEI chart API"
+  },
+  {
+   "text": "Sensex 83,796.94 (+0.52%)",
+   "cite": "Yahoo ^BSESN chart API · India Today closing bell · ET Closing Bell (BSE primary returned HTTP 403)"
+  },
+  {
+   "text": "Nifty Bank 64,118.75 (+1.33%)",
+   "cite": "NSE allIndices · Yahoo ^NSEBANK chart API"
+  },
+  {
+   "text": "19 advanced, 31 declined of 50",
+   "cite": "NSE allIndices · Upstox market wrap 4 Dec"
+  }
+ ]
+}

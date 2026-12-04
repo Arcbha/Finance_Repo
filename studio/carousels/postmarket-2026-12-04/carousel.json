@@ -4,7 +4,322 @@
   "created": "2026-12-04",
   "slides": [
     {
-      "poster": "postmarket-2026-12-04-cover"
+      "type": "cover",
+      "poster": "postmarket-2026-12-04-cover",
+      "title": "Banks rallied after the RBI raised rates",
+      "slot": "signature",
+      "component": "HOOK",
+      "look": "photographed-keycap-legend-swap",
+      "layout": "diagonal",
+      "motif": "object",
+      "medium": "photo",
+      "palette": {
+        "ground": "#072E2A",
+        "accent": "#FFD23F"
+      },
+      "chromeColors": {
+        "wm": "#F3F7EE",
+        "brand": "#FFD23F",
+        "swipe": "#F3F7EE"
+      },
+      "cite": "F01 F02",
+      "clip": {
+        "src": "studio/posters/postmarket-2026-12-04-cover/loop.mp4",
+        "from": 0,
+        "to": 4,
+        "y": 0.5
+      },
+      "hold": 2.5,
+      "source": "RBI and market close, F01 F02"
+    },
+    {
+      "type": "clip",
+      "src": "studio/posters/postmarket-2026-12-04-s2/poster.png",
+      "frame": 0,
+      "slot": "data",
+      "component": "LOCK-IN",
+      "look": "keycap-row-on-glacier-sweep",
+      "layout": "magazine-columns",
+      "motif": "grid",
+      "medium": "photo",
+      "chromeInk": "dark",
+      "palette": {
+        "ground": "#E9F3EC",
+        "accent": "#0E7A66"
+      },
+      "copy": [
+        "The closing board · 4 December",
+        "The index rose.",
+        "Most stocks fell.",
+        "Nifty 50",
+        "25,698.90",
+        "Sensex",
+        "83,796.94",
+        "Nifty Bank",
+        "64,118.75",
+        "+0.20%",
+        "+0.52%",
+        "+1.33%",
+        "19 of the 50 Nifty stocks rose. 31 fell."
+      ],
+      "art": "three photographed keycaps (the cover's key, cut out of its void) on a glacier-mint sweep, each lifted by its index's move; 50 small keys below, 19 lit and standing, 31 unlit and pressed",
+      "artFact": "index moves = key lift (95 px per 1 %); Nifty 50 advances 19 vs declines 31 = lit vs pressed keys",
+      "chartArea": 0.55,
+      "cite": "F02 F03",
+      "source": "Index closes and breadth, F02 F03"
+    },
+    {
+      "type": "clip",
+      "src": "studio/posters/postmarket-2026-12-04-s3/poster.png",
+      "frame": 0,
+      "slot": "signature-follow",
+      "component": "BODY 1",
+      "look": "keycap-strobe-exposure",
+      "layout": "annotated-object",
+      "motif": "object",
+      "medium": "photo",
+      "palette": {
+        "ground": "#072E2A",
+        "accent": "#FFD23F"
+      },
+      "chromeColors": {
+        "wm": "#F3F7EE",
+        "brand": "#FFD23F",
+        "swipe": "#F3F7EE"
+      },
+      "copy": [
+        "The RBI lifted the rate banks pay.",
+        "The repo rate is what the RBI charges banks for short loans.",
+        "Banks can earn more if loan rates rise before deposit rates.",
+        "Axis Bank rose.",
+        "City Union Bank fell.",
+        "+0.50",
+        "percentage points",
+        "5.50%",
+        "Follow The Rupee Magazine to track bank lending rates."
+      ],
+      "follow": "Follow The Rupee Magazine to track bank lending rates.",
+      "followStyle": "keycap-legend",
+      "followCarrier": "set like a keycap legend: the key's own thin sans in lamp ink, printed at the foot of the vault under the risen key",
+      "textOn": "open-space",
+      "art": "the cover's photographed keycap caught mid-rise as a multiple exposure on the spruce vault: a ghost printed 5.50% half a point below, two faint in-between exposures, the risen key printed +0.50; text over open spruce on the left",
+      "artFact": "the half-point hike: ghost key 5.50% → risen key +0.50, the step to scale",
+      "coverEcho": {
+        "element": "the photographed iridescent keycap",
+        "cover": "standing still at rest with 6.00% on its cap, bleeding off the lower right",
+        "s3": "caught mid-rise in a strobe multiple exposure, ghost printed 5.50% below the risen key printed +0.50",
+        "context": "acts out the RBI's half-point lift of the repo rate that the slide's text explains"
+      },
+      "cite": "F01 F16",
+      "source": "RBI decision and verified bank closes, F01 F16"
+    },
+    {
+      "type": "clip",
+      "slot": "data",
+      "component": "BODY 1",
+      "cite": "F04 F12",
+      "look": "sector-close-split-ledger",
+      "layout": "split-horizontal",
+      "medium": "editor-art",
+      "motif": "bars",
+      "art": "Cropped iridescent plastic from the cover keycap fills four proportional bars, with jade and coral distinguishing gains and losses.",
+      "palette": {
+        "ground": "#F1F5F6",
+        "accent": "#0E7A66"
+      },
+      "chromeColors": {
+        "wm": "#072E2A",
+        "brand": "#0E7A66",
+        "wmBg": "#F1F5F6"
+      },
+      "chromeInk": "dark",
+      "src": "studio/carousels/postmarket-2026-12-04/build/slide-4.png",
+      "frame": 0,
+      "copy": [
+        "Sector close",
+        "Banks and tech led the rally.",
+        "Each bar shows the move from Thursday’s close.",
+        "Nifty IT",
+        "+1.94%",
+        "Nifty PSU Bank",
+        "+1.94%",
+        "Nifty Consumer Durables",
+        "−1.20%",
+        "Nifty Cement",
+        "−1.79%"
+      ],
+      "chartArea": 0.51,
+      "artFact": "Bar length shows the size of each sector's move.",
+      "source": "NSE closing sector table, F04 F12"
+    },
+    {
+      "type": "clip",
+      "slot": "wild",
+      "component": "BODY 2",
+      "wild": true,
+      "cite": "F05 F10",
+      "look": "transformer-assembly-through-spruce",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "motif": "machine",
+      "art": "A Virginia Transformer assembly photograph shows what the wire goes into.",
+      "palette": {
+        "ground": "#0A3530",
+        "accent": "#FFD23F"
+      },
+      "chromeColors": {
+        "wm": "#F3F7EE",
+        "brand": "#FFD23F",
+        "wmBg": "#0A3530"
+      },
+      "src": "studio/carousels/postmarket-2026-12-04/build/slide-5.png",
+      "frame": 0,
+      "copy": [
+        "Company in focus",
+        "KSH International’s wire order",
+        "₹1,850 crore",
+        "Estimated value of Virginia Transformer’s three-year order. Copper prices and exchange rates can change it.",
+        "The stock gained 8.62% of its Thursday value."
+      ],
+      "image": "studio/carousels/postmarket-2026-12-04/assets/transformer-clean.png",
+      "artFact": "The Virginia Transformer plant shows the end product.",
+      "source": "Exchange filing and close, F05 F10"
+    },
+    {
+      "type": "clip",
+      "slot": "explainer",
+      "component": "BODY 2",
+      "cite": "F06 F07 F08 F13 F14 F15",
+      "look": "company-filing-rail",
+      "layout": "timeline-rail",
+      "medium": "editor-art",
+      "motif": "document",
+      "art": "A pale, narrow crop of the photographed keycap frames the three company filing rows.",
+      "palette": {
+        "ground": "#E9F3EC",
+        "accent": "#0E7A66"
+      },
+      "chromeColors": {
+        "wm": "#072E2A",
+        "brand": "#0E7A66",
+        "wmBg": "#E9F3EC"
+      },
+      "chromeInk": "dark",
+      "src": "studio/carousels/postmarket-2026-12-04/build/slide-6.png",
+      "frame": 0,
+      "copy": [
+        "Company filings",
+        "Shares rose after three filings.",
+        "Paras Defence & Space Technologies",
+        "Partners with Airbus on drones.",
+        "+7.10%",
+        "INOX India",
+        "Plans to expand space-equipment manufacturing.",
+        "+3.11%",
+        "Tata Steel",
+        "Its joint venture is developing a coal exchange.",
+        "+0.56%"
+      ],
+      "artFact": "Three filing rows distinguish the catalysts.",
+      "source": "Company filings and closing prices, F06–F08 F13–F15"
+    },
+    {
+      "type": "clip",
+      "slot": "proof",
+      "component": "CLOSING",
+      "cite": "F09 F11",
+      "look": "market-close-type-stack",
+      "layout": "corner-stack",
+      "medium": "type",
+      "motif": "board",
+      "art": "The Monday headline carries the timing in large type.",
+      "palette": {
+        "ground": "#072E2A",
+        "accent": "#FFD23F"
+      },
+      "chromeColors": {
+        "wm": "#F3F7EE",
+        "brand": "#FFD23F",
+        "wmBg": "#072E2A"
+      },
+      "src": "studio/carousels/postmarket-2026-12-04/build/slide-7.png",
+      "frame": 0,
+      "copy": [
+        "The Monday setup",
+        "Monday changes how stocks close.",
+        "Friday’s provisional cash trades",
+        "Foreign funds sold, net.",
+        "₹456 crore",
+        "Domestic funds bought, net.",
+        "₹743 crore",
+        "The revised auction sets the closing price for eligible shares."
+      ],
+      "artFact": "Two columns compare foreign selling and domestic buying.",
+      "source": "NSE market circular and cash activity, F09 F11"
+    },
+    {
+      "type": "end",
+      "slot": "end",
+      "component": "CTA",
+      "line": "See what moved beneath the index",
+      "cta": "Follow The Rupee Magazine for the stories inside each close.",
+      "follow": "own",
+      "look": "index-close-wordmark",
+      "layout": "statement",
+      "medium": "type",
+      "motif": "type",
+      "art": "The wordmark anchors a single follow invitation.",
+      "palette": {
+        "ground": "#FFD23F",
+        "accent": "#072E2A"
+      },
+      "chromeColors": {
+        "wm": "#072E2A",
+        "brand": "#072E2A",
+        "wmBg": "#FFD23F"
+      },
+      "chromeInk": "dark",
+      "clip": {
+        "src": "studio/carousels/postmarket-2026-12-04/build/slide-8.png",
+        "frame": 0
+      },
+      "source": "The Rupee Magazine"
     }
-  ]
+  ],
+  "postDate": "2026-12-04",
+  "edition": "postmarket",
+  "facts": "studio/carousels/postmarket-2026-12-04/notes.md",
+  "fonts": {
+    "head": "Geist",
+    "body": "Satoshi"
+  },
+  "supersample": 2,
+  "practical": {
+    "companies": [
+      "KSH International",
+      "Paras Defence & Space Technologies",
+      "INOX India",
+      "Tata Steel",
+      "Axis Bank",
+      "City Union Bank"
+    ]
+  },
+  "caption": "Banks led Friday’s recovery after the RBI raised its policy rate. The sector and company moves show how uneven the rebound was. On Monday, a revised auction changes how eligible shares close.",
+  "acronyms": [
+    "KSH",
+    "INOX"
+  ],
+  "structure": {
+    "hook": 1,
+    "lock-in": 2,
+    "body 1": 3,
+    "rehook 1": 4,
+    "body 2": [
+      5,
+      6
+    ],
+    "rehook 2": 7,
+    "closing": 7,
+    "cta": 8
+  }
 }

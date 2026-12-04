@@ -3,9 +3,49 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-04T19:26:45+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "started": "2026-12-04T19:28:16+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "gpt-6.2-astra"
+  },
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-04/contact.jpg",
+  "finished": "2026-12-04T19:55:33+05:30",
+  "cost": {
+    "session_pct": 51.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 51.0,
+        "weekly_pct": 3.0,
+        "minutes": 15.8
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 230,
+      "output": 78926,
+      "cache_read": 11845933,
+      "cache_write": 434918,
+      "total": 12360007
+    },
+    "minutes": 15.9,
+    "failovers": 2,
+    "finished": "2026-12-04T14:23:39+00:00",
+    "kind": "revise",
+    "total_pct": 83.0,
+    "runs": 2
+  }
 }

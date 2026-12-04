@@ -2398,6 +2398,147 @@
     "orange",
     "solid"
    ]
+  },
+  "E210": {
+   "name": "angled keyboard key cap cut off at the bottom right with the number painted on its top",
+   "aliases": [],
+   "concepts": [
+    "angl",
+    "cap",
+    "cut",
+    "key",
+    "keyboard",
+    "number",
+    "off",
+    "paint"
+   ]
+  },
+  "E211": {
+   "name": "three floating keyboard key caps staggered under index labels",
+   "aliases": [],
+   "concepts": [
+    "caps",
+    "float",
+    "index",
+    "key",
+    "keyboard",
+    "label",
+    "stagger"
+   ]
+  },
+  "E212": {
+   "name": "two rows of tiny rotated squares showing market breadth",
+   "aliases": [],
+   "concepts": [
+    "breadth",
+    "market",
+    "rotat",
+    "rows",
+    "show",
+    "squar",
+    "tiny"
+   ]
+  },
+  "E213": {
+   "name": "keyboard key cap with transparent duplicates descending to the right",
+   "aliases": [],
+   "concepts": [
+    "cap",
+    "descend",
+    "duplicat",
+    "key",
+    "keyboard",
+    "transparent"
+   ]
+  },
+  "E214": {
+   "name": "vertical rule with short square markers beside deal rows",
+   "aliases": [],
+   "concepts": [
+    "deal",
+    "marker",
+    "rows",
+    "rule",
+    "short",
+    "square",
+    "vertical"
+   ]
+  },
+  "E215": {
+   "name": "two equal money columns with labels over numerals and thin rules on top",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "equal",
+    "label",
+    "money",
+    "numeral",
+    "rul"
+   ]
+  },
+  "E216": {
+   "name": "closing line below two money columns",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "below",
+    "clos",
+    "line",
+    "money"
+   ]
+  },
+  "E217": {
+   "name": "transformer shop floor photo across the upper half fading into a caption at the foot",
+   "aliases": [],
+   "concepts": [
+    "caption",
+    "fad",
+    "foot",
+    "photo",
+    "shop",
+    "transformer"
+   ]
+  },
+  "E218": {
+   "name": "dark and light alternating grounds before a solid follow card",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "before",
+    "card",
+    "dark",
+    "follow",
+    "ground",
+    "light",
+    "solid"
+   ]
+  },
+  "E219": {
+   "name": "diagonal iridescent insets in the peer bars",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "diagonal",
+    "inset",
+    "iridescent",
+    "peer"
+   ]
+  },
+  "E220": {
+   "name": "oversized ghosted keyboard key cap cropped off the right edge of the deal list",
+   "aliases": [],
+   "concepts": [
+    "cap",
+    "cropp",
+    "deal",
+    "edge",
+    "ghost",
+    "key",
+    "keyboard",
+    "list",
+    "off",
+    "oversiz"
+   ]
   }
  },
  "posts": {
@@ -2743,6 +2884,42 @@
     "white deal card over a photo",
     "2x2 grid of stat cards",
     "solid orange closing slide with follow box"
+   ]
+  },
+  "postmarket-2026-12-04": {
+   "elements": [
+    "E122",
+    "E210",
+    "E211",
+    "E212",
+    "E213",
+    "E015",
+    "E219",
+    "E217",
+    "E133",
+    "E039",
+    "E214",
+    "E220",
+    "E215",
+    "E216",
+    "E218"
+   ],
+   "phrases": [
+    "headline top-left over art at the foot",
+    "angled keyboard key cap cut off at the bottom right with the number painted on its top",
+    "three floating keyboard key caps staggered under index labels",
+    "two rows of tiny rotated squares showing market breadth",
+    "keyboard key cap with transparent duplicates descending to the right",
+    "horizontal bar chart of peers",
+    "diagonal iridescent insets in the peer bars",
+    "transformer shop floor photo across the upper half fading into a caption at the foot",
+    "huge rupee numeral over small body",
+    "headline over a three-row list block on a light ground",
+    "vertical rule with short square markers beside deal rows",
+    "oversized ghosted keyboard key cap cropped off the right edge of the deal list",
+    "two equal money columns with labels over numerals and thin rules on top",
+    "closing line below two money columns",
+    "dark and light alternating grounds before a solid follow card"
    ]
   }
  }

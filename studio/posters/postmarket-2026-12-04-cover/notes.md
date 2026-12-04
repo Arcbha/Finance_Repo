@@ -43,3 +43,29 @@ Only color.json tokens are used. No new colour requests.
 ## Lessons (proposed for POSTERS.md)
 - Swapping a legend on a photographed object: measure the face's three corners on the ×4 and place real text with a CSS affine. The figure then stays measurable text but reads as print on the object.
 - A riso on dark stock needs opaque ink compositing (multiply vanishes on dark paper). Put the focal element in solid ink.
+
+
+## Phase B · after the pick (2026-12-04)
+- **Pick:** the editor tapped option **a** ("go with the studio's cover"). Recorded in concepts.json `picked`, poster.json `pick`, and studio/cover-picks.jsonl.
+- **Finished cover:** poster.html is now final (scaffold note removed). Fixes in loop 1:
+  - date label `data-t` changed chrome → kicker, so the poster no longer claims carousel chrome
+  - `data-t` removed from the bleeding key image, so "Text in frame" no longer counts the picture as text
+  - `coverTest.artMedium`/`language.medium` set to `photo` (gate "Editor art kept")
+  - concepts now carry `from`
+  - the taste reference is the editor-asset path
+  - a soft studio light pool (neutral white, 7.5 %) plus a neutral vignette on the spruce ground (Depth 67 % → pass)
+- Loop 2: sentence case and zero tracking on the date label, headline and legend (CAROUSEL.md type case). Audit: all ✓.
+- **Loop written, not shot:** `window.coverLoop(t)`. The key is pressed down 168 px (≈ 12 % of the frame height). A neutral light sweep, masked to the key's own cut-out alpha (`assets/key-cut.png`), slides across the plastic. The key springs back past rest (the lift) and settles by t = 0.92. coverLoop(0) = the finished poster. There is no zoom and the text never moves. The Sol coordinator shoots it: `python3 engine/poster.py loop postmarket-2026-12-04-cover`.
+- **Ceiling (named):** the editor's keycap now carries the story's figure, printed in the plastic's own perspective and light. The object is the news, not decoration.
+- **Slides 2–3 (same artist):** `tools/key_cut.py` cuts the editor's key out of its void with a real alpha: the convex hull of its lit parts, so the shaded sidewall stays dark plastic. Both slides use only that photo's pixels; nothing is drawn.
+  - s2 `postmarket-2026-12-04-s2`: three keys on the glacier-mint sweep, lifted to scale (95 px per 1 %), each move on its cap; 50 mini keys below for 19 rose and 31 fell
+  - s3 `postmarket-2026-12-04-s3`: a strobe multiple exposure; the ghost printed 5.50 % is screened over the risen key printed +0.50
+- Slide grounds and accents follow the colorist's `slides` plan. No new colour requests.
+
+## Lessons (Phase B)
+- A photographed object on a black void can go onto a light ground by cutting it out with the convex hull of its lit pixels. The shaded side then stays as dark plastic, which reads as studio light, not as a hole.
+- A strobe/multiple exposure of a photographed object should add light (screen), not occlude. Earlier positions show through the final one, the way real film does.
+
+## Revision round 1 (2026-12-04)
+- 6.00% legend: data-t figure -> object (data-hero + data-cite kept) so the carousel type ladder counts the 124 px headline. Re-rendered: poster.png pixel-identical to the loop-era still (max diff 0); loop not reshot.
+- Found poster.html edited after the loop (letter-spacing 0, kicker sentence case) without a render or reshoot; restored the values the loop was shot with so still, measure and loop agree. Blocker: carousel gate "Type case" (uppercase kicker, tracking -0.035em / 0.06em / -0.01em) needs a loop reshoot to clear.

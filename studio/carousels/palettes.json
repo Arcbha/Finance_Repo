@@ -994,5 +994,55 @@
    "ground": "#FF9A1F",
    "accent": "#0B2B38"
   }
+ ],
+ "postmarket-2026-12-04": [
+  {
+   "slide": 1,
+   "look": "photographed-keycap-legend-swap",
+   "ground": "#072E2A",
+   "accent": "#FFD23F"
+  },
+  {
+   "slide": 2,
+   "look": "keycap-row-on-glacier-sweep",
+   "ground": "#E9F3EC",
+   "accent": "#0E7A66"
+  },
+  {
+   "slide": 3,
+   "look": "keycap-strobe-exposure",
+   "ground": "#072E2A",
+   "accent": "#FFD23F"
+  },
+  {
+   "slide": 4,
+   "look": "sector-close-split-ledger",
+   "ground": "#F1F5F6",
+   "accent": "#0E7A66"
+  },
+  {
+   "slide": 5,
+   "look": "transformer-assembly-through-spruce",
+   "ground": "#0A3530",
+   "accent": "#FFD23F"
+  },
+  {
+   "slide": 6,
+   "look": "company-filing-rail",
+   "ground": "#E9F3EC",
+   "accent": "#0E7A66"
+  },
+  {
+   "slide": 7,
+   "look": "market-close-type-stack",
+   "ground": "#072E2A",
+   "accent": "#FFD23F"
+  },
+  {
+   "slide": 8,
+   "look": "index-close-wordmark",
+   "ground": "#FFD23F",
+   "accent": "#072E2A"
+  }
  ]
 }

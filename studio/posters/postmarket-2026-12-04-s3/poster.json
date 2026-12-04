@@ -1,0 +1,73 @@
+{
+ "created": "2026-12-04",
+ "story": "postmarket-2026-12-04",
+ "mode": "learn",
+ "for": "post",
+ "carousel": "postmarket-2026-12-04",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "references": [
+  "studio/editor-assets/postmarket-2026-12-04/cover-bm-20261130-173110-shots-02-postmarket-2026-12-04.jpg",
+  "studio/posters/postmarket-2026-12-04-cover/poster.jpg"
+ ],
+ "palette": "color.json (the colorist's carousel file, slides plan)",
+ "fonts": {
+  "display": "Geist",
+  "body": "Satoshi"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "creditIn": "caption",
+ "credits": [
+  {
+   "what": "Photo: keycap (editor artwork bm-20261130-173110-shots-02, upscaled, cleaned, cut out)",
+   "source": "bookmarks/20261130-173110-shots-02/01.jpg"
+  }
+ ],
+ "series": {
+  "artist": "the editor's keycap photographer",
+  "medium": "photo",
+  "kept": "the same photographed glossy iridescent keycap, its own pixels, oblique macro view, legend printed in the cap's perspective"
+ },
+ "title": "The RBI lifted the rate banks pay.",
+ "slide": 3,
+ "slot": "signature-follow",
+ "layout": "annotated-object",
+ "motif": "object",
+ "concepts": [
+  {
+   "name": "the key's half-point rise, as a multiple exposure",
+   "recipe": "editor keycap cut-out, mirrored (a new angle), strobed: ghost at 5.50 % rising to the full key",
+   "ground": "spruce vault, the cover's world",
+   "display": "Geist 300/600",
+   "focal": "the risen key, +0.50 on its cap",
+   "newMove": "strobe-exposure-of-a-photographed-object",
+   "why": "the cover showed the key at 6 %; here it is caught rising half a point from 5.50 %"
+  }
+ ],
+ "moves": [
+  "strobe-exposure-of-a-photographed-object",
+  "mirrored-object-new-angle",
+  "annotations-attached-to-ghosts",
+  "keyboard-legend-follow-line"
+ ],
+ "newMove": "strobe-exposure-of-a-photographed-object",
+ "artFact": "the half-point step: the ghost key printed 5.50% (October) sits half a point (to scale) below the risen key printed +0.50",
+ "facts": [
+  {
+   "text": "repo rate 5.50% → 6.00%, +0.50 percentage points",
+   "cite": "RBI resolution prid=64116 · Mint rate decision 4 Dec 2026"
+  },
+  {
+   "text": "Axis Bank rose 2.52% (1,407.50 → 1,443.00) on 4 Dec 2026",
+   "cite": "NSE CM bhavcopy 20261204 · Yahoo AXISBANK.NS"
+  },
+  {
+   "text": "City Union Bank fell 5.72% (225.40 → 212.50) on 4 Dec 2026",
+   "cite": "NSE CM bhavcopy 20261204 · Yahoo CUB.NS"
+  }
+ ]
+}

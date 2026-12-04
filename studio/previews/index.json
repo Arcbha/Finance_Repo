@@ -366,17 +366,54 @@
    "kind": "carousel",
    "title": "Banks rallied after the RBI raised rates",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "PASS",
    "slides": [
     {
+     "type": "video",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/01.mp4",
+     "poster": "studio/previews/carousels/postmarket-2026-12-04/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/01.mp4"
+    },
+    {
      "type": "image",
-     "src": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg",
-     "full": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/postmarket-2026-12-04/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-04/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-04/out/08.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-12-04T13:18:20Z",
+   "caption": "Banks led Friday’s recovery after the RBI raised its policy rate. The sector and company moves show how uneven the rebound was. On Monday, a revised auction changes how eligible shares close.\nPhoto: Editor-supplied keycap artwork.",
+   "rendered": "2026-12-04T14:25:06Z",
    "created": "2026-12-04",
+   "postDate": "2026-12-04",
    "coverOptions": {
     "poster": "postmarket-2026-12-04-cover",
     "chosen": "a",
@@ -402,6 +439,40 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 51.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 51.0,
+      "weekly_pct": 3.0,
+      "minutes": 15.8
+     },
+     "B": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 230,
+     "output": 78926,
+     "cache_read": 11845933,
+     "cache_write": 434918,
+     "total": 12360007
+    },
+    "minutes": 15.9,
+    "failovers": 2,
+    "finished": "2026-12-04T14:23:39+00:00",
+    "kind": "revise",
+    "total_pct": 83.0,
+    "runs": 2
    }
   },
   {

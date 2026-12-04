@@ -67,15 +67,47 @@ HOOK: Banks rallied after the RBI raised rates.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
 LOCK-IN (proof): The main indices rose. Most Nifty 50 stocks fell.
 BODY 1 — insight: The hike and the rally tell different stories. The RBI tightened policy against inflation, while bank and technology stocks led the recovery.
-REHOOK 1: Look past the index and the moves get bigger.
+REHOOK 1: Banks and tech led the rally.
 BODY 2 — insight: Company-specific news set the pace away from the index. KSH International rallied on a transformer-wire order, while City Union Bank fell as the bank index rose.
-REHOOK 2: Monday changes the way eligible stocks close.
+REHOOK 2: Monday changes how stocks close.
 BODY 3 — insight: Alongside the rate and dollar cues, a revised auction changes how closing prices are set.
 CLOSING: On Monday, the auction sets the close for eligible shares.
 CTA: Follow The Rupee Magazine.
 
 ## Open checks
 
-- Source all facts again when selecting final copy after the cover pick. In particular check Friday institutional flows and the BSE primary Sensex record. No Friday flow figure is cleared.
+- The NSE confirmed Friday’s provisional cash flows, and the dated archive independently agrees. The BSE archive request returned HTTP 403. Yahoo, Upstox and the closing reports agree on the Sensex value and move. See F03 and F11.
+- India VIX stays off slide 2. The NSE endpoints disagreed at 15:30 (15.02 and 15.06), and Yahoo matched 15.06.
 - Yahoo price history for Nifty Cement and Nifty Consumer Durables was not located. The percentages match the NSE table and Angel One closing wrap. Keep exact sector levels off screen until the price-source check is complete.
 - No supplied inbox screenshots, editor story link or cover inspiration file was present at intake.
+
+## On-slide source index
+
+| Fact | Figure or claim | Primary / first report | Cross-check |
+|---|---|---|---|
+| F01 | Repo rate 5.50% → 6.00%, a rise of 0.50 percentage points | [RBI decision](https://www.rbi.org.in/scriptS/BS_PressReleaseDisplay.aspx?prid=64116) | [Mint rate decision](https://www.livemint.com/market/stock-market-news/rbi-mpc-meeting-rbi-raises-repo-rate-by-50-bps-to-6-second-straight-hike-announced-by-governor-sanjay-malhotra-11796355957851.html) |
+| F02 | Nifty 50 25,698.90 (+0.20%), Nifty Bank 64,118.75 (+1.33%), Nifty 50 breadth 19 up / 31 down | [NSE closing index table](https://betanseapi.nseindia.com/api/allIndices) | [Yahoo Nifty 50](https://finance.yahoo.com/quote/%5ENSEI/history/), [Yahoo Nifty Bank](https://finance.yahoo.com/quote/%5ENSEBANK/history/), [Upstox closing wrap](https://upstox.com/news/market-news/stocks/market-wrap-dec-4-sensex-rises-430-pts-nifty-50-near-25-700-as-bank-stocks-rally-hcl-tech-axis-bank-lead-gains/article-204507/) |
+| F03 | Sensex 83,796.94, up 0.52% on the previous close | [Yahoo Sensex history](https://finance.yahoo.com/quote/%5EBSESN/history/) | [India Today closing wrap](https://www.indiatoday.in/amp/business/market/story/bse-sensex-ends-429-points-higher-nse-nifty-nears-25700-banking-stocks-lead-rally-closing-bell-3053834-2026-12-04) |
+| F04 | Nifty IT and Nifty PSU Bank +1.94% each, Nifty Cement −1.79% | [NSE closing index table](https://betanseapi.nseindia.com/api/allIndices) | [HDFC SKY close](https://hdfcsky.com/news/sensex-nifty-end-3-day-losing-run-as-rbi-hikes-repo-rate-by-50-bps-to-6percent-december-4-2026) |
+| F05 | Virginia Transformer’s roughly ₹1,850 crore, three-year KSH International order, subject to copper and currency moves | [KSH International exchange filing](https://nsearchives.nseindia.com/corporate/INTERNATIONAL_03122026161228_KSHIntimationofSuppyAgreementwithVTC_03122026signed.pdf) | [Mint order coverage](https://www.livemint.com/market/stock-market-news/mutibagger-stock-ksh-international-shares-zoom-15-near-record-high-after-rs-1-850-cr-order-win-up-256-from-yearlow-11796363918829.html) |
+| F06 | Paras Defence & Space Technologies' Airbus drone partnership | [Company filing](https://nsearchives.nseindia.com/corporate/PARAS_03122026173834_Press_Release_Airbus.pdf) | [Mint partnership coverage](https://www.livemint.com/market/stock-market-news/paras-defence-shares-multibagger-defence-stock-jumps-around-9-on-bagging-airbus-partnership-for-military-drones/amp-11796358132222.html) |
+| F07 | INOX India’s planned space-equipment capacity expansion | [Company filing](https://nsearchives.nseindia.com/corporate/KAMLESHS_03122026161934_SEPressReleaseIntimationIIL03122026.pdf) | [Mint coverage](https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-tata-steel-dr-reddys-tvs-motor-paras-defence-iex-and-10-others-in-focus-on-4-december-11796352735281.html) |
+| F08 | Tata Steel joint venture sets up a subsidiary to develop a coal exchange | [Company filing](https://nsearchives.nseindia.com/corporate/NIDHIFADNAVIS_03122026213658_Reg_30_-_WOS_of_mjunction.pdf) | [Mint coverage](https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-tata-steel-dr-reddys-tvs-motor-paras-defence-iex-and-10-others-in-focus-on-4-december-11796352735281.html) |
+| F09 | Updated closing auction rules start Monday, 7 December | [NSE circular](https://nsearchives.nseindia.com/content/circulars/CMTR77754.pdf) | [Economic Times closing auction coverage](https://economictimes.indiatimes.com/markets/stocks/news/nse-overhauls-closing-price-discovery-changes-fo-expiry-settlement-rules-from-december-7/articleshow/135631400.cms) |
+| F10 | KSH International ₹1,020 → ₹1,107.90, up 8.62% | [NSE final cash-market report](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261204_F_0000.csv.zip), [Yahoo price history](https://finance.yahoo.com/quote/KSHINTL.NS/history/) | [ET closing quote](https://economictimes.indiatimes.com/ksh-international-ltd/stocks/companyid-1965687.cms) |
+| F11 | Friday provisional cash flows: foreign institutions net sold ₹456 crore, domestic institutions net bought ₹743 crore (rounded) | [NSE cash market activity](https://www.nseindia.com/api/fiidiiTradeReact), [Terminal365 closing snapshot](https://www.terminal365.in/fii-dii-data) | [TBTflow close](https://tbtflow.com/daily/fii-dii/2026-12-04) |
+| F12 | Nifty Consumer Durables −1.20% | [NSE closing index table](https://betanseapi.nseindia.com/api/allIndices) | [HDFC SKY close](https://hdfcsky.com/news/sensex-nifty-end-3-day-losing-run-as-rbi-hikes-repo-rate-by-50-bps-to-6percent-december-4-2026) |
+| F13 | Paras Defence & Space Technologies close: ₹1,431.90 → ₹1,533.50 (+7.10%) | [NSE final cash-market report](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261204_F_0000.csv.zip) | [Yahoo PARAS](https://finance.yahoo.com/quote/PARAS.NS/history/) |
+| F14 | INOX India close: ₹2,240.60 → ₹2,310.20 (+3.11%) | [NSE final cash-market report](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261204_F_0000.csv.zip) | [Yahoo INOXINDIA](https://finance.yahoo.com/quote/INOXINDIA.NS/history/) |
+| F15 | Tata Steel close: ₹161.00 → ₹161.90 (+0.56%) | [NSE final cash-market report](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261204_F_0000.csv.zip) | [Yahoo TATASTEEL](https://finance.yahoo.com/quote/TATASTEEL.NS/history/) |
+| F16 | Axis Bank and City Union Bank close: Axis Bank ₹1,407.50 → ₹1,443.00 (+2.52%). City Union Bank ₹225.40 → ₹212.50 (−5.72%). | [NSE final cash-market report](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261204_F_0000.csv.zip) | [Yahoo AXISBANK](https://finance.yahoo.com/quote/AXISBANK.NS/history/), [Yahoo CUB](https://finance.yahoo.com/quote/CUB.NS/history/) |
+
+## Editor override
+
+“Cover option a” — the photographed 6.00% keycap carries the Reserve Bank’s new rate.
+
+Slide 5 uses a photograph of Virginia Transformer’s factory as industrial context. [Atlanta Business Chronicle](https://www.bizjournals.com/atlanta/news/2025/11/20/virginia-transformer-corporation-rincon-expansion.html).
+
+## Taste calls
+
+- The spruce, glacier and lamp palette and Geist headline stay with the selected cover. Slide 4 uses the keycap’s photographed surface in the data, and slide 6 keeps the same surface at the edge so the company filings remain readable.
