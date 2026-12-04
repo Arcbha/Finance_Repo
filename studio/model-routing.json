@@ -35,7 +35,8 @@
         },
         "opus": {
           "provider": "claude",
-          "model": "opus"
+          "model": "opus",
+          "rate_limit_fallback": "gpt-6.2-astra"
         },
         "haiku": {
           "provider": "deepseek",

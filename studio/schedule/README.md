@@ -199,12 +199,32 @@ started with, including at a cover-choice checkpoint.
 | Haiku (reel builder) | Claude Haiku | Codex Sol, low reasoning | DeepSeek Flash |
 
 Group C uses Codex Sol as coordinator. Opus uses the existing Claude account pool and account
-ordering. If both Claude accounts hit their limits, the build retains the Opus assignment and
-retries after the next available reset. The cover, its variants and slide 3's artwork continue
+ordering. If the Claude pool is rate-limited, the affected artist stage uses Codex Astra.
+A fresh request tries Opus again. If neither model can finish, the queue saves the work and
+retries after a provider resets. The cover, its variants and slide 3's artwork continue
 through the poster artist, with the colorist's palette and the usual review and render gates.
 DeepSeek Flash is called when the playbook invokes the builder. Codex reviewers can inspect the
 builder's stills. Group C uses the existing Claude secrets, `CODEX_AUTH_JSON`, and `DEEPSEEK_API_KEY`.
 Group A and Group B remain available by changing `active_group`.
+
+## Post usage analytics
+
+At 02:00 IST the usage workflow refreshes the provider readings it can access, and Build now
+checks for queued work and retries whose reset has passed. Edition schedules still govern
+when new pre-market, midday, post-market, and evening requests are created.
+
+Studio → Analytics reads `studio/carousel-usage.json` from the private finance repository. Its
+version 1 `runs` object uses the request ID and attempt number as the key. Each entry contains
+its completion time, post slug and title, format, build status and model measurements. Retries,
+cover continuations and revisions contribute to the same post. The ledger keeps 90 days of
+new measurements and groups by IST in the app. Earlier builds have no model breakdown.
+
+Claude and Codex session percentages come from the change in the shared 5-hour allowance.
+For a mixed-model run the app marks estimated splits based on provider-reported model cost
+weights (Claude) or observed model tokens (Codex). It shows unallocated account usage when
+the model split cannot be supported, and missing readings when a window resets during a build.
+DeepSeek records API tokens and the observed balance change in its original currency. Concurrent
+account activity can affect the sampled quota and balance changes.
 
 ## Turning posts off · artwork from bookmarks · Claude accounts (editor 2026-11-27)
 

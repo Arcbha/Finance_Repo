@@ -10,7 +10,8 @@ else
 fi
 umask 077
 group=${STUDIO_MODEL_GROUP:-B}
-rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-group-c-result.json"
+rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-group-c-result.json" \
+  "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl"
 live=
 role_server=
 cleanup() {
@@ -115,9 +116,11 @@ if group == "C":
                 "Stop with the returned error if the assigned provider cannot run.\n"
             )
     prefix += (
-        "For cover work the Opus artist proposes the concept, then the Sol colorist picks the palette, "
-        "then the Opus artist builds the art. Pass Phase A's decisions into the Phase B brief, "
-        "along with the approved palette file. Use the Opus artist for slide 3 and artwork fixes too. "
+        "The role server handles the artist's Astra fallback automatically if the Claude account pool is rate-limited. "
+        "Use the same poster-artist command for every stage and never substitute an artist yourself. "
+        "For cover work the poster artist proposes the concept, then the Sol colorist picks the palette, "
+        "then the assigned artist builds the art. Pass Phase A's decisions into the Phase B brief, "
+        "along with the approved palette file. Use the poster artist for slide 3 and artwork fixes too. "
         "Have the appropriate reviewer inspect the builder's rendered stills before delivery.\n\n"
     )
     matrix = json.dumps(routes, indent=2)
@@ -128,6 +131,7 @@ PY
   while sleep 40; do bash engine/live_push.sh "$REQ"; done
 ) &
 live=$!
+env -u GH_TOKEN python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-before.json"
 rc=0
 env -u GH_TOKEN codex -a never exec --model "$coordinator" --sandbox workspace-write \
   -c 'agents.enabled=true' -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' \
@@ -138,6 +142,8 @@ if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("w
   bash engine/usage_push.sh "$RUNNER_TEMP/codex-studio-usage.json" usage-codex ||
     echo 'Could not publish the Codex quota snapshot.'
 fi
+python3 engine/carousel_usage.py "$RUNNER_TEMP" "$CODEX_HOME" "$coordinator" ||
+  echo 'Could not collect Codex build analytics.'
 python3 engine/studio_models.py "$CODEX_HOME" --group "$group" --result "$RUNNER_TEMP" "$rc"
 if [ "$group" = C ] && [ "$rc" = 0 ]; then
   python3 engine/studio_models.py "$CODEX_HOME" --verify-group-c "$RUNNER_TEMP" "$REQ" "$KIND" || rc=1

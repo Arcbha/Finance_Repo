@@ -83,6 +83,20 @@ def delta(b, a, key):
     return round(max(0.0, d), 1), reset
 
 
+def model_usage_of(stdout_path):
+    from carousel_usage import token_count
+
+    reply = rj(stdout_path, {})
+    models = reply.get("modelUsage") if isinstance(reply, dict) else None
+    return {
+        name: {
+            "tokens": token_count(row, "inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens"),
+            "weight": row.get("costUSD") or 0,
+        }
+        for name, row in (models or {}).items()
+    }
+
+
 def tokens_of(stdout_path):
     """token totals from the JSON reply (modelUsage covers sub-agents; else usage) — {} when not available"""
     j = None
@@ -130,6 +144,9 @@ def attempt(label, before, after, rc, outcome, secs, out_p=None):
            "session_pct": sp, "weekly_pct": wp, **({"window_reset": True} if sr else {}),
            **({"tokens": tok} if tok else {}), **({"turns": turns} if turns else {}),
            "session_left_after": (a.get("session") or {}).get("left")}
+    models = model_usage_of(out_p) if out_p else {}
+    if models:
+        row["models"] = models
     d["attempts"].append(row)
     COST.write_text(json.dumps(d, indent=1) + "\n")
 

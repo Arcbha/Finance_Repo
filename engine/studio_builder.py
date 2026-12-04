@@ -72,7 +72,7 @@ def builder_tool(root, slug, env, operation, path="", contents="", times="", unt
     return f"Exit {proc.returncode}\n{proc.stdout[-8000:]}"
 
 
-def run_builder(root, slug, role, model, brief, env):
+def run_builder(root, slug, role, model, brief, env, observe=None):
     system = (
         role["instructions"] +
         "\n\nUse reel_builder for each engine step. Stop if assets fail. The calling colorist or "
@@ -88,6 +88,8 @@ def run_builder(root, slug, role, model, brief, env):
             "model": model, "thinking": {"type": "disabled"}, "max_tokens": 8192,
             "messages": messages, "tools": [TOOL],
         })
+        if observe:
+            observe(response.get("usage") or {})
         if response.get("model") != model:
             raise ValueError("DeepSeek returned a different model.")
         choice = response["choices"][0]
