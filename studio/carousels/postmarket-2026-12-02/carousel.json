@@ -20,7 +20,7 @@
    "sub": "",
    "hold": 2.5,
    "palette": {
-    "ground": "#000000",
+    "ground": "#0E3B4C",
     "accent": "#FF9A1F"
    },
    "focal": "The creature's two frightened eyes over the torch",
@@ -78,7 +78,12 @@
       "took": "the picture itself (keep), its light and mood",
       "ours": "the claim, the date, the fur-cut data and the sideways echo on slide 3"
      }
-    ]
+    ],
+    "language": {
+     "medium": "3D-rendered fur character, soft studio light, one warm torch",
+     "kept": "the creature's own upscaled pixels: soft-lit blue fur, big glossy eyes, the torch's warm cone, blue neon floor lines in a dark set",
+     "fresh": "the crown sinks into the petrol dark so our claim sits above it; the torch becomes the search for why the Sensex fell"
+    }
    }
   },
   {
@@ -95,7 +100,7 @@
     "The close, 2 December",
     "A second day down.",
     "After the Nifty's best month in six years, in November.",
-    "Nifty IT, the worst sector",
+    "Nifty IT fell the most.",
     "−2.2%",
     "Sensex",
     "−1.0%",
@@ -117,13 +122,9 @@
     "swipe": "#0B2B38"
    },
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-2.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-2.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "look": "creature-turned-beam",
@@ -135,7 +136,7 @@
    "source": "editor-art: the cover's creature rotated, peeking from the right edge, its beam sweeping the three pushes",
    "chromeInk": "light",
    "art": "the cover's creature turned on its side at the right edge, its torch lighting the three outside pushes",
-   "textOn": "gradient",
+   "textOn": "scrim",
    "follow": "own",
    "followCarrier": "amber footer line on the petrol ground",
    "followStyle": "amber-footer-no-arrow",
@@ -149,12 +150,12 @@
     "Why it fell",
     "Analysts point to three outside pushes.",
     "5.06%",
-    "The US 10-year bond yield. Money leans back to America.",
+    "US 10-year bond yield is the rate America pays to borrow.",
     "$95",
     "Brent crude, a barrel. Dearer oil for India.",
     "Friday",
-    "The RBI decides. Markets price a 0.50-point hike; most economists polled say 0.25.",
-    "Follow The Rupee Magazine. We find the reason behind every red day."
+    "The RBI decides. Markets price 0.50 points; economists say 0.25.",
+    "Follow The Rupee Magazine. We find the reason."
    ],
    "cite": "notes.md rows 5 (US 10-yr 5.06%), 6 (Brent about $95), 8 (RBI Friday, 50 bp priced vs 25 bp polled)",
    "palette": {
@@ -167,13 +168,9 @@
     "swipe": "#EEF5F8"
    },
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-3.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-3.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "look": "beam-diagonal-sectors",
@@ -195,7 +192,7 @@
     "Realty",
     "−0.2%",
     "Metal",
-    "Held, in the torch light",
+    "Only these two held.",
     "+0.1%",
     "Auto",
     "+0.03%",
@@ -212,13 +209,9 @@
     "swipe": "#0B2B38"
    },
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-4.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-4.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "look": "creature-eye-over-deal-paper",
@@ -233,12 +226,11 @@
    "art": "the creature's eyes and torch peeking over the top edge of a typeset deal paper on the dark set",
    "copy": [
     "The deal story",
-    "Tata Steel and APL Apollo, 1 December filing",
-    "₹28,000 cr deal scrapped",
-    "Stake buy cut from 26.38% to 16.47%.",
-    "The 26% open offer at ₹2,301.40 stays.",
-    "APL Apollo rose 5% at the high, then went flat.",
-    "It had fallen 22% on 23 November."
+    "Tata Steel and APL Apollo scrapped a deal.",
+    "₹28,000 cr",
+    "It will buy 16.47% of APL Apollo, down from 26.38%.",
+    "The open offer for 26% of APL Apollo stays, at ₹2,301.40 a share.",
+    "APL Apollo gained 5% of its value at the high, then went flat."
    ],
    "cite": "notes.md rows 10 (₹28,000 cr, 26.38% → 16.47%, open offer 26% at ₹2,301.40), 11 (APL Apollo +5% high, −22% on 23 Nov)",
    "palette": {
@@ -251,13 +243,9 @@
     "swipe": "#EEF5F8"
    },
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-5.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-5.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "look": "beam-spotlight-names",
@@ -292,13 +280,9 @@
     "swipe": "#0B2B38"
    },
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-6.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-6.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "look": "evidence-tiles-eyes",
@@ -311,20 +295,20 @@
    "chromeInk": "light",
    "art": "four evidence tiles on the dark set, the creature's eyes looking up at them from the foot",
    "copy": [
-    "What to carry into Friday",
-    "Four things stay on the board.",
+    "Carry these into Friday.",
+    "Four things to watch.",
     "Rupee",
     "₹92.98",
-    "Per US dollar, the weakest since 20 November.",
+    "Per dollar, weakest since 20 November.",
     "Inflation",
     "6.1%",
-    "October, above the RBI's 6% limit.",
+    "Prices outran the RBI's limit in October.",
     "Gold, per 10 g",
     "₹1.24 lakh",
-    "About 31% below the January peak.",
+    "Gold has lost 31% of its value since January.",
     "The RBI",
     "Friday",
-    "Rate decision, hike expected.",
+    "A hike looms.",
     "Friday, the RBI speaks."
    ],
    "cite": "notes.md rows 9 (rupee 92.98, weakest since 20 Nov), 8 (CPI 6.1% over 6% limit, RBI Friday), 12 (gold ~₹1.24 lakh, −31% from Jan peak)",
@@ -337,15 +321,10 @@
     "brand": "#FF9A1F",
     "swipe": "#EEF5F8"
    },
-   "cta": "Friday, the RBI speaks.",
    "type": "clip",
+   "src": "studio/carousels/postmarket-2026-12-02/build/slide-7.png",
    "frame": 0,
-   "y": 0.5,
-   "clip": {
-    "src": "studio/carousels/postmarket-2026-12-02/build/slide-7.png",
-    "frame": 0,
-    "y": 0.5
-   }
+   "y": 0.5
   },
   {
    "type": "end",
@@ -358,8 +337,8 @@
    "source": "follow:own",
    "follow": "own",
    "art": "amber ground, the creature's brow and eyes rising from the bottom edge",
-   "line": "Every red day has a reason.",
-   "cta": "Follow The Rupee Magazine. We find it the day it happens.",
+   "line": "The Sensex fell. Now you know why.",
+   "cta": "Follow The Rupee Magazine for the next Sensex move, explained.",
    "palette": {
     "ground": "#FF9A1F",
     "accent": "#0B2B38"
@@ -371,8 +350,8 @@
     "swipe": "#0B2B38"
    },
    "copy": [
-    "Every red day has a reason.",
-    "Follow The Rupee Magazine. We find it the day it happens."
+    "The Sensex fell. Now you know why.",
+    "Follow The Rupee Magazine for the next Sensex move, explained."
    ],
    "clip": {
     "src": "studio/carousels/postmarket-2026-12-02/build/slide-8.png",
@@ -381,7 +360,7 @@
    }
   }
  ],
- "caption": "The Sensex fell 1%. Who pushed it?\n\nThe Sensex lost 1.0% and the Nifty 50 0.9% on 2 December, a second day down after November's best month in six years. Nifty IT fell 2.2%, the Nifty Midcap 100 1.0% and the Smallcap 100 0.4%. Only Auto and Healthcare held.\n\nAnalysts point to three outside pushes: the US 10-year yield near 5.06%, Brent near $95 a barrel, and Friday's RBI decision, where markets price a 0.50-point hike and most economists polled say 0.25.\n\nTata Steel scrapped its ₹28,000 crore deal for APL Apollo: the stake buy shrinks from 26.38% to 16.47%, and the 26% open offer at ₹2,301.40 stays.\n\nThe rupee closed at 92.98 per dollar, gold is about ₹1.24 lakh per 10 g, and October inflation was 6.1%.\n\nEvery red day has a reason. Follow The Rupee Magazine. Not investment advice.",
+ "caption": "The Sensex fell 1%. Who pushed it?\n\nThe Sensex lost 1.0% and the Nifty 50 0.9% on 2 December, a second day down after November's best month in six years. Nifty IT fell 2.2%, the Nifty Midcap 100 1.0% and the Smallcap 100 0.4%. Only Auto and Healthcare held.\n\nAnalysts point to three outside pushes: the US 10-year yield near 5.06%, Brent near $95 a barrel, and Friday's RBI decision, where markets price a 0.50-point hike and most economists polled say 0.25.\n\nTata Steel scrapped its ₹28,000 crore deal for APL Apollo: the stake buy shrinks from 26.38% to 16.47%, and the 26% open offer at ₹2,301.40 stays.\n\nThe rupee closed at 92.98 per dollar, gold is about ₹1.24 lakh per 10 g, and October inflation was 6.1%.\n\nThe Sensex fell. Now you know why. Follow The Rupee Magazine. Not investment advice.",
  "structure": {
   "HOOK": 1,
   "LOCK-IN": 2,
@@ -398,6 +377,7 @@
  },
  "supersample": 2,
  "acronyms": [
+  "APL",
   "RBI",
   "IT",
   "US",

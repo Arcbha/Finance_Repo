@@ -21,3 +21,18 @@ Desk picks changes applied: Pernod dropped; no early-session % shown as the day'
 
 ## Lens / stake / last line
 Lens: a 1% drop that is really three outside forces (US yields, crude, an RBI hike) and one stock deal quietly redone. Stake: your IT and rate-sensitive holdings, your rupee. Last line: "Friday, the RBI speaks."
+
+## Structure
+HOOK — slide 1: "The Sensex fell 1%. Who pushed it?"
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+LOCK-IN (contrast) — slide 2: a second day down, each index's fall sized as a numeral cut from the creature's fur (IT the worst).
+BODY 1 — insight: three outside pushes: US 10-year yield 5.06%, Brent near $95, Friday's RBI decision (0.50 priced vs 0.25 polled).
+REHOOK 1 — slide 4: "Only two sectors held."
+BODY 2 — insight: Tata Steel scrapped the ₹28,000 cr APL Apollo deal; the stake buy shrinks, the open offer stays. Slide 6 carries the same frame across stocks in the news (names only).
+CLOSING — slide 7: rupee, inflation, gold and the RBI on Friday: "Friday, the RBI speaks."
+CTA — slide 8: solo follow slide.
+
+## Taste calls
+- Font rotation: Cabinet Grotesk follows Unbounded (both sans). Kept: the cover's face is part of the editor's-art cover and its heavy grotesque is what the claim needs on the dark set.
+- Depth and Whitespace: slide 2's light ground is flat by design (fur numerals carry the depth); slides 3 and 7 hold three to four facts each, within the word limit.
+- Palette rotation: the colorist's petrol/amber plan is followed exactly (gate "Colour plan followed").

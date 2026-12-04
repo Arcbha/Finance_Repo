@@ -36,18 +36,22 @@
   {
    "stage": "slides",
    "at": "2026-12-04T05:42:03Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-04T05:49:08Z"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "slides",
+ "stage": "desk",
  "next": "carousel.py, review, loop",
- "updated": "2026-12-04T05:42:03Z",
+ "updated": "2026-12-04T05:49:08Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "slides 2-8 built",
+ "agent": "desk-editor",
+ "progress": "final",
  "cost": {
   "session_pct": 0.0,
   "weekly_pct": 0.0,

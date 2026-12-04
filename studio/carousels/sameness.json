@@ -316,7 +316,8 @@
    "name": "split panel: light text panel beside a dark colour column (slide 2)",
    "aliases": [
     "split panel with a dark colour column",
-    "split panel with a dark colour column (slide 2)"
+    "split panel with a dark colour column (slide 2)",
+    "diagonal split of light and dark panels"
    ],
    "concepts": [
     "bars",
@@ -382,7 +383,8 @@
     "2x2 grid of four sector cards, dark red and lime, each with a white bar inside (slide 4)",
     "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
     "two-by-two grid of four sector tiles in dark red and lime",
-    "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside"
+    "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside",
+    "two by two grid of stat cards"
    ],
    "concepts": [
     "arrow",
@@ -2327,6 +2329,69 @@
     "render",
     "room"
    ]
+  },
+  "E204": {
+   "name": "furry blue creature character with a torch on the cover",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cover",
+    "creature",
+    "figure",
+    "furry",
+    "torch"
+   ]
+  },
+  "E205": {
+   "name": "creature peeking eyes cropped at the foot of slides",
+   "aliases": [],
+   "concepts": [
+    "creature",
+    "cropp",
+    "eyes",
+    "foot",
+    "peek"
+   ]
+  },
+  "E206": {
+   "name": "torch spotlight beam",
+   "aliases": [],
+   "concepts": [
+    "beam",
+    "spotlight",
+    "torch"
+   ]
+  },
+  "E207": {
+   "name": "ranked list of big negative numerals",
+   "aliases": [],
+   "concepts": [
+    "list",
+    "negative",
+    "numeral",
+    "rank"
+   ]
+  },
+  "E208": {
+   "name": "white deal card over a photo",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "deal",
+    "photo",
+    "white"
+   ]
+  },
+  "E209": {
+   "name": "solid orange closing slide with follow box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "clos",
+    "follow",
+    "orange",
+    "solid"
+   ]
   }
  },
  "posts": {
@@ -2650,6 +2715,28 @@
     "night starfield ground of white dots on navy",
     "closing line set at the top of the plate",
     "follow card on a signpost with a small printed disc at its head"
+   ]
+  },
+  "postmarket-2026-12-02": {
+   "elements": [
+    "E204",
+    "E205",
+    "E206",
+    "E207",
+    "E031",
+    "E208",
+    "E035",
+    "E209"
+   ],
+   "phrases": [
+    "furry blue creature character with a torch on the cover",
+    "creature peeking eyes cropped at the foot of slides",
+    "torch spotlight beam",
+    "ranked list of big negative numerals",
+    "diagonal split of light and dark panels",
+    "white deal card over a photo",
+    "two by two grid of stat cards",
+    "solid orange closing slide with follow box"
    ]
   }
  }

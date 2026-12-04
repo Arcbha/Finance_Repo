@@ -5,9 +5,14 @@
  "for": "carousel-cover",
  "carousel": "postmarket-2026-12-02",
  "created": "2026-12-02",
- "size": [1080, 1350],
+ "size": [
+  1080,
+  1350
+ ],
  "scale": 2,
- "references": ["bookmarks/20261128-191440-shots-04/01.jpg"],
+ "references": [
+  "bookmarks/20261128-191440-shots-04/01.jpg"
+ ],
  "concepts": [
   {
    "id": "a",
@@ -40,15 +45,30 @@
    "why": "three outside forces become three suspects; the fall is measured on the line-up wall"
   }
  ],
- "moves": ["editor-art-keep", "crown-sinks-into-black", "numerals-cut-from-the-characters-fur", "character-rotated-to-peek-from-edge", "torch-beam-sweeps-the-reasons"],
+ "moves": [
+  "editor-art-keep",
+  "crown-sinks-into-black",
+  "numerals-cut-from-the-characters-fur",
+  "character-rotated-to-peek-from-edge",
+  "torch-beam-sweeps-the-reasons"
+ ],
  "newMove": "numerals-cut-from-the-characters-fur",
  "palette": "colour tokens come from color.json (the colorist)",
- "fonts": {"display": "Cabinet Grotesk 800 (claim)", "body": "Satoshi 700 (date label)"},
+ "fonts": {
+  "display": "Cabinet Grotesk 800 (claim)",
+  "body": "Satoshi 700 (date label)"
+ },
  "layers": [],
  "html": "poster.html",
  "facts": [
-  {"text": "Sensex −1.01% to 83,630.69 on 2 Dec 2026, a second day down", "cite": "Kotak Neo close report + Mint (fall past 1%, Tuesday −0.63%) — notes.md"},
-  {"text": "Nifty −0.86%, Midcap100 −1.04%, Smallcap100 −0.42%, Nifty IT −2.24%", "cite": "Kotak Neo close report + Mint (IT ~2%, Nifty direction); mid/small single source, shown rounded — notes.md"}
+  {
+   "text": "Sensex −1.01% to 83,630.69 on 2 Dec 2026, a second day down",
+   "cite": "Kotak Neo close report + Mint (fall past 1%, Tuesday −0.63%) — notes.md"
+  },
+  {
+   "text": "Nifty −0.86%, Midcap100 −1.04%, Smallcap100 −0.42%, Nifty IT −2.24%",
+   "cite": "Kotak Neo close report + Mint (IT ~2%, Nifty direction); mid/small single source, shown rounded — notes.md"
+  }
  ],
  "credits": [
   "Cover art: the editor's bookmark 20261128-191440-shots-04, upscaled x4 (Real-ESRGAN) and kept",
@@ -79,7 +99,13 @@
    "looked": "20261128-191440-shots-04, 20261128-191440-shots-47, 20261128-191440-shots-50",
    "chose": "bm-20261128-191440-shots-04-postmarket-2026-12-02",
    "why": "-04's note and picture are this day exactly: a bad day and looking for a reason (a 1% fall with outside causes); -47 (a mummy scaring a man) and -50 (a fight) shout a crash or a knockout, too loud for an orderly 1% slide; the dark blue set also sits in the colorist's petrol palette",
-   "taste": {"from": ["20261128-191440-shots-04", "20261128-191440-shots-47"], "took": "the 3D character's own light and lens for a/b; the 'who scared them' whodunnit mood for option c's line-up"}
+   "taste": {
+    "from": [
+     "20261128-191440-shots-04",
+     "20261128-191440-shots-47"
+    ],
+    "took": "the 3D character's own light and lens for a/b; the 'who scared them' whodunnit mood for option c's line-up"
+   }
   },
   "world": {
    "place": "a dark room where a frightened creature searches with a torch",
@@ -94,7 +120,16 @@
    "why": "the fall is orderly but unsettling, and its causes are outside the room: the search is the story"
   },
   "inspiration": [
-   {"ref": "bookmark 20261128-191440-shots-04", "took": "the picture itself (keep), its light and mood", "ours": "the claim, the date, the fur-cut data and the sideways echo on slide 3"}
-  ]
+   {
+    "ref": "bookmark 20261128-191440-shots-04",
+    "took": "the picture itself (keep), its light and mood",
+    "ours": "the claim, the date, the fur-cut data and the sideways echo on slide 3"
+   }
+  ],
+  "language": {
+   "medium": "3D-rendered fur character, soft studio light, one warm torch",
+   "kept": "the creature's own upscaled pixels: soft-lit blue fur, big glossy eyes, the torch's warm cone, blue neon floor lines in a dark set",
+   "fresh": "the crown sinks into the petrol dark so our claim sits above it; the torch becomes the search for why the Sensex fell"
+  }
  }
 }
