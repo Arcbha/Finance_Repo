@@ -40,19 +40,21 @@ def deepseek_balance():
     return {"balance": balance}
 
 
-def external_codex_login():
+def stage_codex_access_credentials():
     auth = json.loads(os.environ.get("CODEX_AUTH_JSON", ""))
     tokens = auth.get("tokens") or {}
-    access = tokens.get("access_token")
-    account = tokens.get("account_id")
-    if not access or not account:
-        raise ValueError("Codex access credentials are missing")
-    return {"type": "chatgptAuthTokens", "accessToken": access, "chatgptAccountId": account}
+    if not tokens.get("access_token"):
+        raise ValueError("stored Codex login has no access token")
+    # Use the normal login file format and leave the reusable refresh token out.
+    tokens["refresh_token"] = ""
+    home = Path(os.environ["CODEX_HOME"])
+    (home / "auth.json").write_text(json.dumps(auth))
+    (home / "config.toml").write_text('cli_auth_credentials_store = "file"\n')
 
 
 def codex_rate_limits(access_only=False):
-    # External auth uses the existing access token without consuming the stored refresh token.
-    login = external_codex_login() if access_only else None
+    if access_only:
+        stage_codex_access_credentials()
     messages = queue.Queue()
     with subprocess.Popen(
         ["codex", "app-server"],
@@ -79,11 +81,12 @@ def codex_rate_limits(access_only=False):
                 if line is None:
                     raise ValueError("Codex app-server closed")
                 message = json.loads(line)
-                if login and message.get("method") == "account/chatgptAuthTokens/refresh":
-                    raise ValueError("Codex access token needs a fresh login")
                 if message.get("id") == request_id and "method" not in message:
                     if "error" in message:
-                        raise ValueError("Codex app-server rejected the request")
+                        error = str(message["error"]).lower()
+                        if any(term in error for term in ("401", "unauthorized", "expired", "not logged in", "authentication")):
+                            raise ValueError("stored Codex login needs renewal")
+                        raise ValueError("Codex app-server rejected the quota request")
                     return message.get("result", {})
 
         try:
@@ -92,11 +95,8 @@ def codex_rate_limits(access_only=False):
             }})
             response(1)
             send({"method": "initialized"})
-            if login:
-                send({"id": 2, "method": "account/login/start", "params": login})
-                response(2)
-            send({"id": 3, "method": "account/rateLimits/read"})
-            return response(3)
+            send({"id": 2, "method": "account/rateLimits/read"})
+            return response(2)
         finally:
             process.terminate()
             try:
@@ -134,8 +134,16 @@ def usage_snapshot(provider, access_only=False):
     except urllib.error.HTTPError as exc:
         print(f"{provider} usage unavailable (HTTP {exc.code})")
         snapshot["unavailable"] = True
-    except (ValueError, OSError, queue.Empty):
-        print(f"{provider} usage unavailable")
+    except (ValueError, OSError, queue.Empty) as exc:
+        reasons = {
+            "stored Codex login has no access token",
+            "stored Codex login needs renewal",
+            "Codex app-server rejected the quota request",
+            "Codex app-server closed",
+            "No Codex usage windows reported",
+        }
+        reason = str(exc) if str(exc) in reasons else type(exc).__name__
+        print(f"{provider} usage unavailable ({reason})")
         snapshot["unavailable"] = True
     return snapshot
 
@@ -144,7 +152,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("provider", choices=("codex", "deepseek"))
     parser.add_argument("output", type=Path)
-    parser.add_argument("--access-only", action="store_true", help="use external Codex access-token auth")
+    parser.add_argument("--access-only", action="store_true", help="read using a temporary Codex login without its refresh token")
     args = parser.parse_args()
     snapshot = usage_snapshot(args.provider, args.access_only)
     args.output.write_text(json.dumps(snapshot, indent=2) + "\n")
