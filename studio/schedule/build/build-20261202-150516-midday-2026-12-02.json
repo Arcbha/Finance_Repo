@@ -3,39 +3,43 @@
   "kind": "rate",
   "note": "loved",
   "added": "2026-12-02T09:35:16.244Z",
-  "status": "running",
+  "status": "done",
   "by": "rm-inbox",
   "started": "2026-12-04T10:40:38+05:30",
   "attempts": 9,
   "account": "main",
   "retry_at": "2026-12-03T22:49:55+05:30",
-  "finished": "2026-12-03T21:50:03+05:30",
+  "finished": "2026-12-04T10:43:12+05:30",
   "cost": {
-    "session_pct": 0.0,
+    "session_pct": 3.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
-      "B",
       "main"
     ],
     "by_account": {
-      "B": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.1
-      },
       "main": {
-        "session_pct": 0.0,
+        "session_pct": 3.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 0.7
       }
     },
-    "minutes": 0.1,
-    "failovers": 1,
-    "finished": "2026-12-03T16:19:58+00:00",
+    "tokens": {
+      "input": 22,
+      "output": 4173,
+      "cache_read": 440986,
+      "cache_write": 84115,
+      "total": 529296
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-04T05:13:06+00:00",
     "kind": "rate",
-    "total_pct": 87.0,
-    "runs": 33
+    "total_pct": 98.0,
+    "runs": 37
   },
-  "provider": "claude"
+  "provider": "claude",
+  "verdict": "rendered",
+  "preview": "",
+  "summary": "midday-2026-12-02 · rate · loved · LOVED ✓ · colour ✓ (loved, \"Deposit-Slip Berry\") · learner colour step only (journal, PLAYBOOK evidence and exemplar not done) · committed locally (push failed as expected; the workflow saves it)"
 }
