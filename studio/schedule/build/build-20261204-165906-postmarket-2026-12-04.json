@@ -3,6 +3,9 @@
   "kind": "postmarket",
   "note": "Editor asked for the post-market post at 17:00 IST (the 15:20 timer was off). Two-cover SOP from 2026-12-04 (COVER-PLAYBOOK §11): covers a + c only, then stop at the cover options.",
   "added": "2026-12-04T16:59:06+05:30",
-  "status": "pending",
-  "by": "chat"
+  "status": "running",
+  "by": "chat",
+  "started": "2026-12-04T17:00:36+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
