@@ -40,7 +40,19 @@ def deepseek_balance():
     return {"balance": balance}
 
 
-def codex_rate_limits():
+def external_codex_login():
+    auth = json.loads(os.environ.get("CODEX_AUTH_JSON", ""))
+    tokens = auth.get("tokens") or {}
+    access = tokens.get("access_token")
+    account = tokens.get("account_id")
+    if not access or not account:
+        raise ValueError("Codex access credentials are missing")
+    return {"type": "chatgptAuthTokens", "accessToken": access, "chatgptAccountId": account}
+
+
+def codex_rate_limits(access_only=False):
+    # External auth uses the existing access token without consuming the stored refresh token.
+    login = external_codex_login() if access_only else None
     messages = queue.Queue()
     with subprocess.Popen(
         ["codex", "app-server"],
@@ -48,6 +60,7 @@ def codex_rate_limits():
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         text=True,
+        env={key: value for key, value in os.environ.items() if key != "CODEX_AUTH_JSON"},
     ) as process:
         def read_stdout():
             for line in process.stdout:
@@ -66,7 +79,9 @@ def codex_rate_limits():
                 if line is None:
                     raise ValueError("Codex app-server closed")
                 message = json.loads(line)
-                if message.get("id") == request_id:
+                if login and message.get("method") == "account/chatgptAuthTokens/refresh":
+                    raise ValueError("Codex access token needs a fresh login")
+                if message.get("id") == request_id and "method" not in message:
                     if "error" in message:
                         raise ValueError("Codex app-server rejected the request")
                     return message.get("result", {})
@@ -77,8 +92,11 @@ def codex_rate_limits():
             }})
             response(1)
             send({"method": "initialized"})
-            send({"id": 2, "method": "account/rateLimits/read"})
-            return response(2)
+            if login:
+                send({"id": 2, "method": "account/login/start", "params": login})
+                response(2)
+            send({"id": 3, "method": "account/rateLimits/read"})
+            return response(3)
         finally:
             process.terminate()
             try:
@@ -87,8 +105,8 @@ def codex_rate_limits():
                 process.kill()
 
 
-def codex_usage():
-    result = codex_rate_limits()
+def codex_usage(access_only=False):
+    result = codex_rate_limits(access_only)
     groups = result.get("rateLimitsByLimitId") or {}
     selected = groups.get("codex") or result.get("rateLimits") or {}
     windows = []
@@ -109,10 +127,10 @@ def codex_usage():
     return {"windows": windows}
 
 
-def usage_snapshot(provider):
+def usage_snapshot(provider, access_only=False):
     snapshot = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     try:
-        snapshot.update(codex_usage() if provider == "codex" else deepseek_balance())
+        snapshot.update(codex_usage(access_only) if provider == "codex" else deepseek_balance())
     except urllib.error.HTTPError as exc:
         print(f"{provider} usage unavailable (HTTP {exc.code})")
         snapshot["unavailable"] = True
@@ -126,8 +144,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("provider", choices=("codex", "deepseek"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--access-only", action="store_true", help="use external Codex access-token auth")
     args = parser.parse_args()
-    snapshot = usage_snapshot(args.provider)
+    snapshot = usage_snapshot(args.provider, args.access_only)
     args.output.write_text(json.dumps(snapshot, indent=2) + "\n")
 
 

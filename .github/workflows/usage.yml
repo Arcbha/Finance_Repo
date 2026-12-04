@@ -78,3 +78,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex
+  codex-hosted:
+    if: vars.RM_CODEX_PERSISTENT_RUNNER != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Codex
+        run: npm install --global @openai/codex >/dev/null
+      - name: Read Codex plan usage
+        id: codex-snapshot
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+        run: |
+          umask 077
+          export CODEX_HOME
+          CODEX_HOME=$(mktemp -d "$RUNNER_TEMP/rm-codex-usage.XXXXXX")
+          trap 'rm -rf -- "$CODEX_HOME"' EXIT
+          python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json" --access-only
+          if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$RUNNER_TEMP/codex-usage.json"; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish Codex plan usage
+        if: steps.codex-snapshot.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex
