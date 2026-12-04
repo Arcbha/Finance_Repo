@@ -4,6 +4,10 @@ Read in full before concepting (poster-artist, director, every cover and slide a
 not rules. `/rate` with verdict **loved** appends one entry (newest first, keep the last 12): post · what it did · the editor's words.
 A pattern here is a direction to grow, never a template — make the next one better or different, never a copy.
 
+- **midday-2026-12-02 — RBI Friday, "25 or 50, who pays?"** Deep dive in keep mode: the editor's 3D isometric home room, upscaled
+  and cut from its studio ground, sits on a butter deposit-slip ground under a two-weight headline; the room is the household that
+  pays the EMI (₹788 a month for the second 25 bps), berry accent. The story is a split between two bills, told with the editor's own
+  art plus to-scale numbers. Editor: "loved" (no comment).
 - **premarket-2026-12-02 — "Pre-market news: all you need to know."** The wild option (c) won: an LED news board where one real
   photograph (Buffett, 2015) is just one dotted panel beside the day's topics (RBI Friday, rupee, Nifty open, FPI flows, stocks).
   A sober obituary item folded into a plain roundup, no link drawn between his death and the market, no celebratory tone; fog-violet
