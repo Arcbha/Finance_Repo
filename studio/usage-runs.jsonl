@@ -58,3 +58,4 @@
 {"at": "2026-12-03T16:23:27+00:00", "kind": "revise", "slug": "midday-2026-12-02", "account": "main", "accounts": ["B", "main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": null, "minutes": 0.0, "status": "limited"}
 {"at": "2026-12-03T16:28:12+00:00", "kind": "revise", "slug": "postmarket-2026-12-02", "account": "main", "accounts": ["B", "main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": null, "minutes": 0.0, "status": "limited"}
 {"at": "2026-12-03T16:33:12+00:00", "kind": "menu", "slug": "menu-midday-2026-12-03", "account": "main", "accounts": ["B", "main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": null, "minutes": 0.1, "status": "limited"}
+{"at": "2026-12-04T05:03:06+00:00", "kind": "midday", "slug": "midday-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 6.0, "weekly_pct": 1.0, "tokens": 1977853, "minutes": 7.8, "status": "done"}
