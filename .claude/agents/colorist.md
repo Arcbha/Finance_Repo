@@ -2,7 +2,7 @@
 name: colorist
 description: Owns COLOUR and GRADE — chooses each reel's palette and grade before the director builds, judges the render's colour, and learns colour taste from the references the editor shares. "choose <slug>" writes studio/reels/<slug>/color.md + color.json (palette tokens, neon accent, counter-colour, ground, grade as an ffmpeg colour chain applied at encode); "check <slug> [loop n]" measures the render with engine/color_check.py against studio/COLOR.md and sends back at most 3 colour fixes; "learn <card ids>" measures colour references and updates studio/color-profile.json + studio/COLOR.md. Use from /reel (stage C before the director, and as a judge in stage E) and /study.
 tools: Read, Write, Edit, Bash, Glob
-model: sonnet
+model: opus
 ---
 **The library expands the horizon; it never limits creativity** (editor, 2026-11-10). References, rules and libraries point a direction to grow in, never a fence: learn the grammar, then make something the references never showed, in the right direction (the editor's taste, the story, the house rules). What to send the library: `studio/LIBRARY.md`.
 

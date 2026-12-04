@@ -1,4 +1,4 @@
-"""Group C activation, model assignment, and external provider handoff checks."""
+"""Studio routing: Sol coordinates, Opus does poster-artist and colorist, DeepSeek builds."""
 from datetime import date, datetime, timedelta, timezone
 import json
 import os
@@ -28,36 +28,26 @@ class StudioRoutingTests(unittest.TestCase):
         self.queue.mkdir(parents=True)
         shutil.copyfile(studio_models.ROOT / "studio/model-routing.json", self.root / "studio/model-routing.json")
 
-    def test_default_switches_at_ist_date(self):
-        self.assertEqual(build_now.default_provider(date(2026, 12, 3)), "codex")
-        self.assertEqual(build_now.default_provider(date(2026, 12, 4)), "hybrid")
-        self.assertEqual(build_now.default_provider(date(2026, 12, 5)), "hybrid")
+    def test_every_request_uses_the_one_studio_route(self):
+        for kind in ("premarket", "postmarket", "menu", "midday", "evening", "carousel", "poster", "reel",
+                     "revise", "resume", "continue", "rate"):
+            for provider in (None, "claude", "codex", "hybrid", "codex-deepseek"):
+                self.assertEqual(build_now.request_provider(
+                    {"kind": kind, "slug": "test", "status": "limited", "provider": provider}), "studio")
 
-    def test_standard_editions_use_new_default_and_resumes_keep_provider(self):
-        with patch.object(build_now, "ROOT", self.root), patch.object(build_now, "Q", self.queue), \
-             patch.object(build_now, "default_provider", return_value="hybrid"):
-            for kind in ("premarket", "postmarket", "menu", "midday", "evening", "carousel", "poster", "reel"):
-                self.assertEqual(build_now.request_provider({"kind": kind, "slug": "test"}), "hybrid")
-            for provider in ("codex", "hybrid", "claude"):
-                self.assertEqual(build_now.request_provider({"kind": "premarket", "slug": "test",
-                                                             "status": "limited", "provider": provider}), provider)
-            (self.queue / "build-1-test.json").write_text('{"started":"yesterday","provider":"codex"}')
-            self.assertEqual(build_now.request_provider({"kind": "resume", "slug": "test"}), "codex")
-
-    def test_group_c_registers_only_sol_roles_and_keeps_group_b_reversible(self):
-        studio_models.build_agents(self.root, "B")
-        self.assertEqual(tomllib.loads((self.root / "agents/poster-artist.toml").read_text())["model"],
-                         "gpt-6.2-astra")
+    def test_only_poster_artist_and_colorist_use_opus(self):
         definitions = studio_models.role_definitions()
-        matrix = studio_models.role_matrix("C", definitions)
-        assignments = studio_models.build_agents(self.root, "C")
+        self.assertEqual({name for name, role in definitions.items() if role["model"] == "opus"},
+                         {"poster-artist", "colorist"})
+        matrix = studio_models.role_matrix(definitions)
+        assignments = studio_models.build_agents(self.root)
         self.assertEqual(set(assignments), {name for name, role in definitions.items() if role["model"] == "sonnet"})
         self.assertEqual(set(assignments.values()), {"gpt-6.2-sol"})
         self.assertEqual({path.stem for path in (self.root / "agents").glob("*.toml")}, set(assignments))
-        self.assertEqual(matrix["poster-artist"], {"provider": "claude", "model": "opus",
-                                                   "rate_limit_fallback": "gpt-6.2-astra"})
+        for name in ("poster-artist", "colorist"):
+            self.assertEqual(matrix[name], {"provider": "claude", "model": "opus",
+                                            "rate_limit_fallback": "gpt-6.2-astra"})
         self.assertEqual(matrix["builder"], {"provider": "deepseek", "model": "deepseek-flash"})
-        self.assertIn("builder", studio_models.build_agents(self.root, "B"))
 
     def test_broker_records_roles_and_parks_limited_opus(self):
         path = self.root / "roles.sock"
@@ -72,18 +62,23 @@ class StudioRoutingTests(unittest.TestCase):
             thread.start()
             try:
                 self.assertEqual(studio_role.call_role_server("ping", ""), {"ready": True})
-                self.assertIn("error", studio_role.call_role_server("colorist", "choose palette"))
+                self.assertIn("error", studio_role.call_role_server("director", "write the shot list"))
                 self.assertEqual(studio_role.call_role_server("poster-artist", "cover")["retry_at"], reset)
                 with patch.dict(os.environ, {"RUNNER_TEMP": str(self.root)}):
-                    request = {"slug": "test", "provider": "hybrid", "status": "running"}
-                    build_now.finish_codex(request, "success", True, "PASS", "", "")
+                    request = {"slug": "test", "provider": "studio", "status": "running"}
+                    (self.queue / "r.json").write_text(json.dumps(request))
+                    with patch.object(build_now, "Q", self.queue), patch.object(build_now, "output_of", return_value=(True, "PASS", "")), \
+                         patch.object(build_now, "_record_cost"), patch.object(carousel_usage, "record"), \
+                         patch.object(build_now, "wj", side_effect=lambda path, data: path.write_text(json.dumps(data))):
+                        build_now.finish("r", "success")
+                    request = json.loads((self.queue / "r.json").read_text())
                 self.assertEqual(request["status"], "limited")
                 self.assertEqual(studio_role.call_role_server("poster-artist", "cover")["model"], "opus")
                 self.assertEqual(studio_role.call_role_server("builder", "render")["model"], "deepseek-flash")
             finally:
                 server.shutdown()
                 thread.join()
-        marker = json.loads((self.root / "studio-group-c-result.json").read_text())
+        marker = json.loads((self.root / "studio-roles-result.json").read_text())
         self.assertEqual(marker["models"], {"poster-artist": "opus", "builder": "deepseek-flash"})
         self.assertEqual(marker["failures"], {})
         self.assertEqual(opus.call_args.args[3], "opus")

@@ -1,4 +1,4 @@
-"""Dispatch Group C's external roles without passing provider secrets to Codex."""
+"""Dispatch the Claude Opus and DeepSeek roles without passing provider secrets to Codex."""
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -132,7 +132,7 @@ class RoleServer(socketserver.UnixStreamServer):
         self.slug = slug
         self.directory = path.parent
         self.roles = role_definitions()
-        self.matrix = role_matrix("C", self.roles)
+        self.matrix = role_matrix(self.roles)
         self.models = {name: prior_models[name] for name, config in self.matrix.items()
                        if config["provider"] != "codex" and prior_models.get(name) in allowed_models(config)}
         self.opus_retry = None
@@ -216,7 +216,7 @@ class RoleHandler(socketserver.StreamRequestHandler):
             return
         response = self.server.run_role(role, brief)
         if role in self.server.matrix and self.server.matrix[role]["provider"] != "codex":
-            marker = self.server.directory / "studio-group-c-result.json"
+            marker = self.server.directory / "studio-roles-result.json"
             previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
             failures = previous["failures"]
             if response.get("error"):
@@ -234,7 +234,7 @@ class RoleHandler(socketserver.StreamRequestHandler):
 def call_role_server(role, brief):
     path = os.environ.get("RM_STUDIO_ROLE_SOCKET")
     if not path:
-        sys.exit("No Group C role server is configured for this run.")
+        sys.exit("No role server is configured for this run.")
     request = json.dumps({"role": role, "brief": brief}, ensure_ascii=False).encode()
     if len(request) + 1 > MAX_REQUEST:
         sys.exit("The stage brief is too large.")
@@ -267,7 +267,7 @@ def main():
         print(reply["result"])
     elif args.command == "ping":
         if not call_role_server("ping", "").get("ready"):
-            sys.exit("Group C role server did not respond.")
+            sys.exit("Role server did not respond.")
     else:
         request = json.loads(args.request.read_text())
         with RoleServer(args.path, args.slug, request.get("role_models_used", {})) as server:

@@ -5,7 +5,7 @@ cover-art reference from the phone, and the post builds itself on GitHub right a
 RM Inbox → Add → News → "Send & build now" commits news/inbox/<slug>/ (meta.json with "kind", "notes"), optionally
 studio/editor-assets/<slug>/cover-inspiration.<ext>, and studio/schedule/build/<stem>.json =
 {"slug", "kind": "carousel|poster|reel", "note", "added", "status": "pending"}.
-.github/workflows/build-now.yml runs Claude Code headless (the editor's Claude plan OAuth token) with engine/prompts/build-now.md (the full /carousel, /poster or
+.github/workflows/build-now.yml runs the studio headless (Sol coordinates, Opus for poster-artist and colorist, DeepSeek builder — studio/model-routing.json) with engine/prompts/build-now.md (the full /carousel, /poster or
 /reel visual pipeline, agents included) and pushes the result to main, where RM Inbox → Studio shows it.
 
     python3 engine/build_now.py request <slug> [--kind carousel] [--note "…"]
@@ -84,47 +84,11 @@ def waiting():
     return [p for _, p in sorted(out, key=lambda x: (x[0], x[1].name))]
 
 
-COMBINED_PROVIDER = "codex-deepseek"
-CODEX_PROVIDER = "codex"
-HYBRID_PROVIDER = "hybrid"
-CODEX_PROVIDERS = (CODEX_PROVIDER, HYBRID_PROVIDER)
-PROVIDERS = ("claude", *CODEX_PROVIDERS, COMBINED_PROVIDER)
-
-
-def default_provider(day=None):
-    routing = json.loads((ROOT / "studio/model-routing.json").read_text())
-    groups = routing["groups"]
-    selected = groups[routing["active_group"]]
-    start = selected.get("starts_on_ist")
-    if start and (day or datetime.now(IST).date()) < date.fromisoformat(start):
-        selected = groups[selected["before_start_group"]]
-    return selected["provider"]
+STUDIO_PROVIDER = "studio"   # the only provider (editor 2026-12-04): Sol coordinates, Opus does poster-artist + colorist, DeepSeek builds
 
 
 def request_provider(request):
-    kind, slug = request.get("kind"), request["slug"]
-    provider = request.get("provider")
-    if provider in ("claude", *CODEX_PROVIDERS) or (kind in ("postmarket", "revise", "resume", "continue") and provider == COMBINED_PROVIDER):
-        return provider
-    if request.get("status") in ("limited", "running", "retry"):
-        return "claude"  # Previously started legacy jobs omitted their provider.
-    if re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
-        job_path = ROOT / "studio/jobs" / f"{slug}.json"
-        try:
-            blocked = json.loads(job_path.read_text()).get("status") == "blocked"
-        except (OSError, ValueError):
-            blocked = False
-        if kind in ("resume", "continue") or (kind == "revise" and blocked):
-            for path in reversed(sorted(Q.glob(f"build-*-{slug}.json"))):
-                try:
-                    candidate = json.loads(path.read_text())
-                except (OSError, ValueError):
-                    continue
-                if candidate.get("started"):
-                    previous = candidate.get("provider", "claude")
-                    if previous in PROVIDERS:
-                        return previous
-    return default_provider()
+    return STUDIO_PROVIDER
 
 
 def cover_checkpoint(slug):
@@ -162,12 +126,8 @@ def prepare():
     note = (r.get("note") or "")
     if r.get("verdict_rate"):
         note = f"{r['verdict_rate']} — {note}"
-    if resumed and provider in CODEX_PROVIDERS:
+    if resumed:
         note += " (resume the last unfinished studio stage from the saved files; retain the assigned studio agent models)"
-    elif resumed:
-        note += (" (this request failed on another Claude account before: continue from studio/jobs and the files on disk, don't redo finished stages, never repeat a paid step)"
-                 if r.get("fail_retries") else
-                 " (this request stopped at a usage limit before: continue from studio/jobs and the files on disk, don't redo finished stages)")
     vals = {"id": p.stem, "slug": r["slug"], "kind": r.get("kind", "carousel"), "note": note.replace("\n", " ")[:600],
             "item": r.get("item", ""), "prefer": r.get("prefer") or PREFER.get(r.get("kind", ""), ""), "branch": r.get("branch", ""),
             "avoid": r.get("avoid", ""), "provider": provider}
@@ -219,78 +179,41 @@ def output_of(kind, slug, since=None, ok=False):
     return bool(mp4), verdict, (str(mp4[0].relative_to(ROOT)) if mp4 else "")
 
 
-def finish_codex(r, outcome, found, verdict, preview, said):
-    provider = r["provider"]
-    if provider == HYBRID_PROVIDER:
-        state_path = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-group-c-result.json"
-        if state_path.is_file():
-            state = json.loads(state_path.read_text())
-            r["role_models_used"] = state["models"]
-            if state.get("retry_at"):
-                retry_at = datetime.fromisoformat(state["retry_at"]).astimezone(IST)
-                pause = state.get("error") or "Claude Opus is paused."
-                r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
-                         error=f"{pause.rstrip('.')} · Retry after {retry_at:%H:%M} IST.")
-            elif state.get("error"):
-                r.update(status="failed", error=state["error"])
+def finish(rid, outcome):
+    p = Q / f"{rid}.json"
+    r = json.loads(p.read_text())
+    since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
+    found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, outcome == "success")
+    said = ""
+    log = os.environ.get("CLAUDE_LOG")
+    if log and Path(log).exists():
+        said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
+    state_path = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-roles-result.json"
+    if state_path.is_file():
+        state = json.loads(state_path.read_text())
+        r["role_models_used"] = state["models"]
+        if state.get("retry_at"):
+            retry_at = datetime.fromisoformat(state["retry_at"]).astimezone(IST)
+            pause = state.get("error") or "Claude Opus is paused."
+            r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
+                     error=f"{pause.rstrip('.')} · Retry after {retry_at:%H:%M} IST.")
+        elif state.get("error"):
+            r.update(status="failed", error=state["error"])
     if r["status"] == "running":
         reset = Path("/tmp/codex_studio_reset")
-        if provider in CODEX_PROVIDERS and reset.is_file():
+        if reset.is_file():
             try:
                 retry_at = datetime.fromisoformat(reset.read_text().strip()).astimezone(IST)
             except ValueError:
                 retry_at = datetime.now(IST) + timedelta(hours=1)
             r.update(status="limited", retry_at=retry_at.isoformat(timespec="seconds"),
                      error=f"Codex reached a usage limit. Work is saved. Retry after {retry_at:%H:%M} IST.")
-        elif cover_checkpoint(r["slug"]) and (provider != HYBRID_PROVIDER or outcome == "success"):
+        elif cover_checkpoint(r["slug"]) and outcome == "success":
             r.update(status="done", verdict="CHOOSE", summary="Choose a cover in Studio to continue.")
         elif found and outcome == "success":
             r.update(status="done", verdict=verdict or "rendered", preview=preview)
         else:
-            name = {CODEX_PROVIDER: "Codex", HYBRID_PROVIDER: "Group C", COMBINED_PROVIDER: "Codex + DeepSeek"}[provider]
-            r.update(status="failed", error=said or f"{name} ended ({outcome}) before completing the build stage.")
-
-
-def finish(rid, outcome):
-    p = Q / f"{rid}.json"
-    r = json.loads(p.read_text())
-    status = Path("/tmp/claude_status").read_text().strip() if Path("/tmp/claude_status").exists() else ""
-    acct = Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else ""
-    if acct:
-        r["account"] = acct
-    since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
-    provider = r.get("provider")
-    codex_run = provider in (*CODEX_PROVIDERS, COMBINED_PROVIDER)
-    found, verdict, preview = output_of(
-        r.get("kind", "carousel"), r["slug"], since,
-        outcome == "success" if codex_run else status == "ok",
-    )
-    said = ""
-    log = os.environ.get("CLAUDE_LOG")
-    if log and Path(log).exists():
-        said = " ".join(Path(log).read_text(errors="ignore").split())[-400:]
-    if codex_run:
-        finish_codex(r, outcome, found, verdict, preview, said)
-    elif status == "limited":
-        import subprocess
-        retry = subprocess.run([sys.executable, str(ROOT / "engine/accounts.py"), "retry_at"], capture_output=True, text=True).stdout.strip()
-        at = datetime.fromisoformat(retry).astimezone(IST) if retry else datetime.now(IST)
-        r.update(status="limited", retry_at=at.isoformat(timespec="seconds"),
-                 error=f"Paused: every Claude account is at its usage limit. The work so far is saved; it continues by itself after {at:%H:%M} IST.")
-    elif not status and os.environ.get("HAS_TOKEN") != "true":
-        r.update(status="failed", error="GitHub gave the run no Claude token (Finance_Repo → Settings → Secrets and variables → Actions: CLAUDE_TOKEN_A / CLAUDE_TOKEN_B or CLAUDE_CODE_OAUTH_TOKEN).")
-    elif found:
-        r.update(status="done", verdict=verdict or "rendered", preview=preview)
-        if said:
-            r["summary"] = said[-300:]
-    else:
-        why = said or f"the run ended ({outcome}) without a render"
-        r.update(status="failed", error=why[-400:])
-        cost = _cost_file()
-        retried = sum(1 for x in (cost or {}).get("attempts", []) if x.get("outcome") == "failed") >= 2   # claude_run.sh already used its retry
-        if status != "limited" and not retried and not r.get("fail_retries"):
-            r.update(status="retry", retry_at=now(), fail_retries=1, avoid=acct,
-                     error=f"Failed on {acct or 'one account'} — trying once more on another Claude account: {why[-300:]}")
+            r.update(status="failed", error=said or f"The studio run ended ({outcome}) before completing the build stage.")
     r["finished"] = now()
     try:
         _record_cost(r, since)
@@ -376,6 +299,16 @@ def live(rid):
                      "account": acct, "stage": j.get("stage", "starting"), "agent": j.get("agent", ""), "progress": j.get("progress", ""),
                      "next": j.get("next", ""), "heartbeat": j.get("heartbeat") or j.get("updated", ""),
                      "trail": [h["stage"] for h in j.get("history", [])][-8:], "error": r.get("error", "")})
+    if runs:
+        try:
+            from carousel_usage import live_measurements
+            temp = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
+            home = Path(os.environ["CODEX_HOME"]) if os.environ.get("CODEX_HOME") else None
+            coordinator = json.loads((ROOT / "studio/model-routing.json").read_text())["coordinator"]
+            runs[0]["measurements"] = live_measurements(temp, _cost_file(), home, coordinator)
+        except Exception as exc:      # noqa: BLE001 — the live bar never fails on analytics
+            runs[0]["measurements"] = []
+            print(f"· live analytics skipped: {type(exc).__name__}")
     out = {"updated": now(), "runs": runs, "queue": [p.stem for p in waiting()]}
     (ROOT / "studio/live.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(out)[:300])

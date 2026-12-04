@@ -1,48 +1,8 @@
 {
-  "active_group": "C",
-  "groups": {
-    "A": {
-      "provider": "claude"
-    },
-    "B": {
-      "provider": "codex",
-      "coordinator": "gpt-6.2-sol",
-      "roles": {
-        "sonnet": {
-          "model": "gpt-6.2-sol",
-          "effort": "medium"
-        },
-        "opus": {
-          "model": "gpt-6.2-astra",
-          "effort": "medium"
-        },
-        "haiku": {
-          "model": "gpt-6.2-sol",
-          "effort": "low"
-        }
-      }
-    },
-    "C": {
-      "provider": "hybrid",
-      "starts_on_ist": "2026-12-04",
-      "before_start_group": "B",
-      "coordinator": "gpt-6.2-sol",
-      "roles": {
-        "sonnet": {
-          "provider": "codex",
-          "model": "gpt-6.2-sol",
-          "effort": "medium"
-        },
-        "opus": {
-          "provider": "claude",
-          "model": "opus",
-          "rate_limit_fallback": "gpt-6.2-astra"
-        },
-        "haiku": {
-          "provider": "deepseek",
-          "model": "deepseek-flash"
-        }
-      }
-    }
+  "coordinator": "gpt-6.2-sol",
+  "roles": {
+    "sonnet": {"provider": "codex", "model": "gpt-6.2-sol", "effort": "medium"},
+    "opus": {"provider": "claude", "model": "opus", "rate_limit_fallback": "gpt-6.2-astra"},
+    "haiku": {"provider": "deepseek", "model": "deepseek-flash"}
   }
 }
