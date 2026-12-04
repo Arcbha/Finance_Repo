@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-04 02:21 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-04 06:47 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -16,7 +16,7 @@ Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), b
 |---|---|---|---|
 | 1 | **storyteller** | sonnet | Facts: two sources per figure, prices.json checks, the lens and the stake → notes.md (news posts: the picks). |
 | 2 | **desk-editor** | sonnet | News posts only — `picks`: judges the picks before anything is built (useful today, fresh, balanced, SEBI-safe). |
-| 3 | **colorist** | sonnet | `choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step. |
+| 3 | **colorist** | opus | `choose`: the carousel's palette (iron gate) before carousel.json; the cover gets its own, in step. |
 | 4 | **poster-artist** | opus | Slide 1 cover (drives the story, COVER-PLAYBOOK) and slide 3's second signature art with the follow footer. |
 | 5 | **spacer** | sonnet | `plan` after the storyboard; `fix` after the build until engine/spacing.py passes (gate "Spacing"). |
 | 6 | **desk-editor** | sonnet | `final`: reads the rendered carousel as a reader (accuracy, clarity, follow and CTA rules) → PASS or fixes. |
@@ -312,7 +312,7 @@ Two lines: the **studio** reel (HTML + Playwright engine, `/reel` → preview on
 | step | agent | model | does |
 |---|---|---|---|
 | 1 | **storyteller** | sonnet | Phase A: facts (two sources), the lens, the stakes and the script by the SCRIPT-RULEBOOK; automatic script check. |
-| 2 | **colorist** | sonnet | `choose`: palette + grade before anything is built; `check` judges the render. |
+| 2 | **colorist** | opus | `choose`: palette + grade before anything is built; `check` judges the render. |
 | 3 | **hook-director** | sonnet | S1 HOOK (0 → ~3 s): design language, 3 concepts, builds the strongest; hook_check + hook_novelty. |
 | 4 | **explainer-director** | sonnet | S2 EXPLAINER: THE TURN out of the hook, the facts, a related second design language; turn_check. |
 | 5 | **setpiece-director** | sonnet | S3 INDUSTRY SET PIECE: the data becomes the industry's own object or process; setpiece_check. |
