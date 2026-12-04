@@ -236,6 +236,23 @@ def loop_motion(frames):
     return float(a.max()), float(a.mean())
 
 
+def loop_is_push_in(frames):
+    """editor 2026-12-04: a cover that only pushes in / zooms on the finished picture is redundant. True when the frame at the
+    peak is explained by frame 0 scaled about its centre (best scale 1.02–1.40): the motion is the camera, not the subject.
+    A character gesture, parallax of cut-out layers or an animated part leaves a residual the scale cannot remove."""
+    import numpy as np
+    from PIL import Image
+    F = [np.asarray(f, float) for f in frames]
+    k = int(np.argmax([np.abs(f - F[0]).mean() for f in F]))
+    if np.abs(F[k] - F[0]).mean() < 1.0:
+        return False
+    h, w = F[0].shape
+    base = Image.fromarray(F[0].astype("uint8"))
+    best = min(np.abs(F[k] - np.asarray(base.crop((w * (1 - 1 / s) / 2, h * (1 - 1 / s) / 2, w * (1 + 1 / s) / 2, h * (1 + 1 / s) / 2))
+                                         .resize((w, h), Image.BILINEAR), float)).mean() for s in np.arange(1.02, 1.41, 0.02))
+    return best < 0.35 * np.abs(F[k] - F[0]).mean()
+
+
 # three cover options (editor 2026-12-01: "when you give me 3 options one could be same artstyle, other could be same artstyle
 # different palette and third could be Wild creative … we can do this only cover and then I can choose"): COVER-PLAYBOOK §11
 CONCEPT_KINDS = ("same-art", "new-palette", "wild")
@@ -339,7 +356,9 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         a = np.asarray(Image.open(td / "f0000.png").convert("RGB").resize((216, 270)), float)
         b = np.asarray(Image.open(d / "poster.png").convert("RGB").resize((216, 270)), float)
         diff = float(np.abs(a - b).mean())
-        peak, mean = loop_motion([np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))])
+        grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))]
+        peak, mean = loop_motion(grey)
+        push_in = loop_is_push_in(grey)
         out = d / "loop.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
                         f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
@@ -351,7 +370,9 @@ def cmd_loop(slug, seconds=4.0, fps=25):
           + ("" if ok0 else " — coverLoop(0) must draw the finished poster"))
     print(f"{'✓' if moves else '✗'} visible motion · peak {peak:.0%} of the frame moves · mean {mean:.0%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.0%} mean"
           + ("" if moves else " — a bigger move: the hero object travels, turns, opens or the scene shifts; a small hop or shimmer is invisible on a phone"))
-    return ok0 and moves
+    print(f"{'✗' if push_in else '✓'} subject moves, not just the camera"
+          + (" — the loop is a push-in/zoom on the finished picture (redundant, editor 2026-12-04): animate the character or the picture's own parts — a gesture, an eye or hand, layers drifting at different speeds, the object doing its thing — and keep the framing" if push_in else ""))
+    return ok0 and moves and not push_in
 
 
 # ---------------------------------------------------------------- audit

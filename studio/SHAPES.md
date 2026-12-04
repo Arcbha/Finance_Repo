@@ -65,7 +65,7 @@ Gate "Art carries facts". The poster-artist and the desk-editor check by eye tha
 
 ## 5. The cover loop (motion)
 **Every carousel's cover moves from 2026-12-01** (editor: "the initial slides needs to have motion, probably a good visible motion"; gate "Cover moves": ≥ 10 % of the frame moves at the peak, ≥ 5 % on average). A cover is a 3–5 s loop: the poster-artist writes `window.coverLoop(t)` (t 0 → 1; t = 0 draws the finished poster and the
-motion returns to it at 1: a drift, a breathing light, the character's one gesture — never text moving), then
+motion returns to it at 1: a drift, a breathing light, the character's one gesture — never text moving). **Not a close-up (editor 2026-12-04: a push-in/zoom on the finished picture became redundant):** the loop animates the subject — the character acting (a gesture, a look, a hand), the picture's own parts moving as cut-out layers at different speeds, the object doing its thing; the framing stays put. Pixels only (cut-outs, warps, shaders — never redrawn in SVG); `poster.py loop` fails a loop that a plain scale of frame 0 explains ("subject moves, not just the camera"), then
 **Shot once, last** (audit 2026-12-01): every cover fix and gate (Depth is measured on the still by `poster.py render`) happens on the still while slide 1 has no `clip`; only after the audit, freshness and desk-editor PASS run `python3 engine/poster.py loop <slug>-cover` → `studio/posters/<slug>-cover/loop.mp4` (fails if frame 0 ≠ poster.png). Slide 1:
 `{"type": "cover", "poster": "<slug>-cover", "clip": {"src": "studio/posters/<slug>-cover/loop.mp4", "from": 0, "to": 4}, "hold": 2.5, …}`.
 The grid thumbnail is still the finished poster (gate "Grid thumbnail"). Roundups keep still covers (07:00 runs are unattended).
