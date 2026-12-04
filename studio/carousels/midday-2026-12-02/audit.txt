@@ -1,5 +1,5 @@
 PASS
-carousel midday-2026-12-02 · 8 slides · colour deposit-slip-berry · 2026-12-04 05:02 UTC
+carousel midday-2026-12-02 · 8 slides · colour deposit-slip-berry · 2026-12-04 05:32 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -24,7 +24,7 @@ carousel midday-2026-12-02 · 8 slides · colour deposit-slip-berry · 2026-12-0
 ✓ Font rotation · Unbounded is new vs the last 6 posts and 5 reels · body Satoshi (fixed by the editor, roster.fixed.body = satoshi) · want the headline face rests 6 posts, is not in the last 5 reels and changes family (serif / sans / condensed) from the last post (studio/type/used.json)
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Cover moves · peak 35% · mean 26% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 10 % of the frame moves at the peak, ≥ 5 % on average (editor 2026-12-01)
-◦ Depth (not flat) · slide 2 flat 56% · cinema 2.15; slide 3 flat 64% · cinema 1.81; slide 5 flat 73% · cinema 2.37; slide 7 flat 69% · cinema 2.57; slide 8 flat 60% · cinema 1.62 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 5 flat 73% · cinema 2.37; slide 7 flat 70% · cinema 2.85; slide 8 flat 59% · cinema 1.37 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Plain English · full sentences · every % says of what · no vague shorthand · want explainer, proof, data and receipt slides speak in full, specific sentences (studio/SCRIPT-RULEBOOK.md §10)
 ✓ Full company names · State Bank of India, ICICI Bank Limited, LIC Housing Finance Limited in full everywhere · want every company by its full listed name on every slide, the cover and the caption — 'Kalyan Jewellers', never 'Kalyan' (editor 2026-11-29, SCRIPT-RULEBOOK §12)
 ✓ Two real sources · 0 cited facts, each with two named sources · want every notes.md fact a slide cites has two named sources (outlet/URL), never 'via search', 'consistent with', 'logic of'; a one-time item names WHAT it was in both (E-066)
@@ -48,7 +48,7 @@ carousel midday-2026-12-02 · 8 slides · colour deposit-slip-berry · 2026-12-0
 ✓ Cover drives the story · metaphor · shows: a home as a sealed room: the household inside the loan is the one whose bill moves · want studio/COVER-PLAYBOOK.md §8: the overall picture gives the news's context (literal | metaphor | mix); coverTest.story {news, shows, mode, why} + inspiration[] {ref, took, ours}
 ✓ Cover budget · 8 words · 2 groups · want studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once
 ✓ Spacing · every gap on the house scale, consistent across slides · want no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent)
-✓ Whitespace · lines/text-height per slide 1:1l/25% 2:7l/55% 3:7l/37% 4:4l/29% 5:6l/51% 6:9l/46% 7:10l/56% 8:2l/30% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Whitespace · lines/text-height per slide 1:1l/25% 2:7l/55% 3:8l/40% 4:4l/29% 5:6l/51% 6:9l/46% 7:10l/56% 8:2l/30% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
 ✓ Slide size · all 8 slides 1080×1350 (4:5) · want every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27)
@@ -71,8 +71,8 @@ carousel midday-2026-12-02 · 8 slides · colour deposit-slip-berry · 2026-12-0
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Same artist · slides 2–7 in the art's medium (3d render) · editor-art · want a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it); judged by eye in the review against the art (COVER-PLAYBOOK §7g, editor 2026-12-01)
 ✓ Fresh build · max overlap 0.21 · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest evening-2026-11-29 0.683 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✓ Sameness review · PASS · 8 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest evening-2026-11-29 0.711 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+✓ Sameness review · PASS · 11 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

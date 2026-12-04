@@ -56,3 +56,40 @@ Cold read: PASS
 Verdict: PASS. Slide 6 re-laid out for the freshness gate (numeral on top, three bars, headline at foot); copy and figures unchanged from the round-4 desk PASS (NSE + Yahoo, row 15). Freshness PASS, engine audit PASS.
 
 Cold read: PASS
+
+## Final (round 6, desk-editor, pictures-only change)
+
+Verdict: 2 FIXES. Copy and figures unchanged, still match notes. Variety does not hold: slides 2, 3 and 8 show the same isometric room cube (the cover room again), slide 7 is a soft pixelated crop of its door; no distinct bedroom, kitchen or house exterior reads anywhere. Slide 3: the cube base touches the follow rule. Engine "Sameness review" is FAIL (review older than the 10:51 render).
+
+Fixes
+1. Slides 2, 3, 8: a different new scene each (bedroom, kitchen, house exterior) instead of the repeated cube; slide 7: replace the soft door crop with a sharp upscaled picture (100% crop check).
+2. Slide 3: clear the cube from the follow rule; freshness agent re-reviews the new render.
+
+Ceiling: cover keeps the editor room, does not beat it. Same artist holds in material. Screenshot slide: 2.
+
+Cold read: PASS
+
+## Final (round 7, desk-editor, pictures-only change)
+
+Verdict: PASS on content, 0 desk fixes. Copy and figures unchanged. Variety holds: slide 2 bedroom, slide 3 kitchen, slide 7 house door and window, slide 8 house exterior, all distinct from the cover cube. Slide 3 kitchen sits clear of the follow rule (about 50 px). Slide 7 picture is sharp at 2x. Spacing gate PASS.
+
+Ship gate (not a desk fix): engine "Sameness review" is FAIL (review older than the latest render); the freshness agent must review this render and record PASS.
+
+Ceiling: cover keeps the editor room, does not beat it (keep mode). Same artist holds in material and light on 2-8. Screenshot slide: 2.
+
+Cold read: PASS
+
+## Final (round 8, desk-editor, slide 3 full-bleed kitchen)
+
+Verdict: 2 FIXES (slide 3 only). Copy and figures unchanged. Headline, body and the 50/25 numerals read clearly on the pale wall and floor (dark plum on near-white, audit contrast PASS); "on Friday." crosses the orange trim but stays readable. Variety holds: kitchen still distinct from the cover cube, bedroom (2), door (7), house (8).
+1. Follow line: its last words ("...monthly bill.") run over the salmon stool at the right and the rule crosses the table base; teal on salmon is the weakest pair on the slide. Shift the kitchen picture left or up about 80 px, or shorten the line, so the line sits on pale floor only.
+2. "25 bps: Deloitte and Kotak Mutual Fund" caption brushes the salmon stool corner (about x 505, y 960); move the picture or the pair so the caption keeps about 24 px clear.
+Ceiling: cover keeps the editor room, does not beat it. Same artist holds. Screenshot slide: 2.
+
+Cold read: PASS
+
+## Final (round 3, orchestrator, 2026-12-04 variety revise)
+
+Verdict: PASS. Copy and figures unchanged. Slides 2/3/7/8 now carry new 3D scenes (bedroom, kitchen, house exterior). Desk fixes on slide 3 applied (picture shifted so the follow line and the 25 bps caption are clear of the stool; checked by eye). Freshness PASS, engine audit PASS.
+
+Cold read: PASS

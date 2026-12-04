@@ -127,3 +127,6 @@ CTA: none on slide 7 (editor 2026-12-01); slide 8 is the solo follow slide.
 - No real photo: the series is one artist's 3D room (Same artist gate); a photo beside it would break it.
 - Open lines: slides 2, 3 and 5 end on a figure the next slide pays; the line sits in carousel.json.
 - Practical effect: the hike's effect on a bank's income is the speed on slides 4-5 (no P&L claim without a source).
+
+## Editor override (2026-12-04, Build now)
+Variety direction: house images must not reuse the cover's room at different angles. Cover keeps the editor's room (keep mode). Slide 2 = new 3D bedroom, slide 3 = new 3D kitchen, slides 7 and 8 = new 3D whole house (exterior). Slides 4-6 are material crops of the editor's art (conduit, orange, white), not the room read as a room. Made with engine/runtime/stage3d.js (assets/scene.html), material colours sampled from the editor's room art.

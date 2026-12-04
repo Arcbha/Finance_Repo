@@ -300,7 +300,9 @@
     "rotated lime ₹390 sticker",
     "rotated lime sticker carrying the share price",
     "giant lime percentage numeral over a two-column body",
-    "giant numeral over body text"
+    "giant numeral over body text",
+    "huge numeral over body text",
+    "giant numeral beside body"
    ],
    "concepts": [
     "bars",
@@ -415,7 +417,9 @@
     "key-dates timeline list with dots",
     "timeline with dots on a vertical rule",
     "vertical timeline with dots and dated rows",
-    "vertical timeline list with dots"
+    "vertical timeline list with dots",
+    "vertical dot timeline",
+    "vertical timeline list"
    ],
    "concepts": [
     "disc",
@@ -466,7 +470,8 @@
     "centred headline over small body on dark slide",
     "headline at the foot under a content block",
     "headline at the foot under a content block on a dark ground",
-    "headline set at the foot under a content block on a dark slate ground (slide 7)"
+    "headline set at the foot under a content block on a dark slate ground (slide 7)",
+    "full-bleed room render ground behind headline and body"
    ],
    "concepts": [
     "block",
@@ -1296,7 +1301,10 @@
     "isometric 3d room cutaway render on cream ground",
     "isometric 3d room diorama",
     "isometric 3d cutaway room object on the cover",
-    "isometric 3d room render on cover"
+    "isometric 3d room render on cover",
+    "isometric 3d room cutaway",
+    "isometric cutaway room render",
+    "isometric cutaway room 3d render on cover"
    ],
    "concepts": [
     "cutaway",
@@ -1310,7 +1318,10 @@
    "name": "room cropped into the corner of a slide",
    "aliases": [
     "room cropped into a slide corner",
-    "3d room object cropped in a corner of slide 2"
+    "3d room object cropped in a corner of slide 2",
+    "3d render object cropped at slide corner",
+    "room corner render cropped at the foot",
+    "room cropped into a corner"
    ],
    "concepts": [
     "corner",
@@ -1323,7 +1334,10 @@
    "aliases": [
     "two horizontal progress bars with big percent",
     "paired labelled progress bars with giant percent numerals on a dark ground",
-    "paired horizontal progress bars"
+    "paired horizontal progress bars",
+    "two horizontal progress bars",
+    "two horizontal progress bars with percentages",
+    "horizontal progress bars with percent numerals"
    ],
    "concepts": [
     "bars",
@@ -1335,7 +1349,9 @@
   },
   "E122": {
    "name": "headline top-left over art at the foot",
-   "aliases": [],
+   "aliases": [
+    "headline top-left over paragraph over art bleeding bottom-right"
+   ],
    "concepts": [
     "art",
     "foot",
@@ -2044,7 +2060,10 @@
   },
   "E178": {
    "name": "headline over body at top then 3d object at the foot of the closing slide",
-   "aliases": [],
+   "aliases": [
+    "headline over body over object in lower third",
+    "headline over body over small object in lower third with follow footer"
+   ],
    "concepts": [
     "body",
     "clos",
@@ -2107,6 +2126,206 @@
    "concepts": [
     "foot",
     "headline"
+   ]
+  },
+  "E184": {
+   "name": "row of three thumbnail cards",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "row",
+    "thumbnail"
+   ]
+  },
+  "E185": {
+   "name": "tall 3d render beside text column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "d",
+    "render",
+    "tall",
+    "text"
+   ]
+  },
+  "E186": {
+   "name": "claymation 3d render world",
+   "aliases": [],
+   "concepts": [
+    "claymation",
+    "d",
+    "render",
+    "world"
+   ]
+  },
+  "E187": {
+   "name": "3d house exterior crop",
+   "aliases": [],
+   "concepts": [
+    "crop",
+    "d",
+    "exterior",
+    "house"
+   ]
+  },
+  "E188": {
+   "name": "time-limited cover room box",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cover",
+    "room",
+    "time-limit"
+   ]
+  },
+  "E189": {
+   "name": "two big numerals flanking a centred object",
+   "aliases": [],
+   "concepts": [
+    "centr",
+    "flank",
+    "numeral",
+    "object"
+   ]
+  },
+  "E190": {
+   "name": "progress-bar pair comparison",
+   "aliases": [],
+   "concepts": [
+    "comparison",
+    "pair",
+    "progress-bar"
+   ]
+  },
+  "E191": {
+   "name": "three thumbnail row",
+   "aliases": [],
+   "concepts": [
+    "row",
+    "thumbnail"
+   ]
+  },
+  "E192": {
+   "name": "follow line as footer on slide 3",
+   "aliases": [],
+   "concepts": [
+    "follow",
+    "foot",
+    "line"
+   ]
+  },
+  "E193": {
+   "name": "three thumbnail row",
+   "aliases": [],
+   "concepts": [
+    "row",
+    "thumbnail"
+   ]
+  },
+  "E194": {
+   "name": "stacked big numbers down the left column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "down",
+    "number",
+    "stack"
+   ]
+  },
+  "E195": {
+   "name": "small isometric house on plain ground",
+   "aliases": [],
+   "concepts": [
+    "ground",
+    "house",
+    "isometric",
+    "plain"
+   ]
+  },
+  "E196": {
+   "name": "warm cream page with one pink accent word",
+   "aliases": [],
+   "concepts": [
+    "accent",
+    "cream",
+    "page",
+    "pink",
+    "warm",
+    "word"
+   ]
+  },
+  "E197": {
+   "name": "two numbers side by side over a render",
+   "aliases": [],
+   "concepts": [
+    "number",
+    "render",
+    "side"
+   ]
+  },
+  "E198": {
+   "name": "framed render card with caption",
+   "aliases": [],
+   "concepts": [
+    "caption",
+    "card",
+    "frame",
+    "render"
+   ]
+  },
+  "E199": {
+   "name": "big negative percent headline over three thumbnail tiles",
+   "aliases": [],
+   "concepts": [
+    "grid",
+    "headline",
+    "negative",
+    "percent",
+    "thumbnail"
+   ]
+  },
+  "E200": {
+   "name": "tall house render at the right edge",
+   "aliases": [],
+   "concepts": [
+    "edge",
+    "house",
+    "render",
+    "tall"
+   ]
+  },
+  "E201": {
+   "name": "small house render on the closing slide",
+   "aliases": [
+    "small house render on closing slide"
+   ],
+   "concepts": [
+    "clos",
+    "house",
+    "render"
+   ]
+  },
+  "E202": {
+   "name": "full-bleed room render ground behind headline and body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "full-ble",
+    "ground",
+    "headline",
+    "render",
+    "room"
+   ]
+  },
+  "E203": {
+   "name": "full-bleed room render behind headline and body",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "full-ble",
+    "headline",
+    "render",
+    "room"
    ]
   }
  },
@@ -2354,22 +2573,28 @@
    "elements": [
     "E119",
     "E030",
+    "E120",
+    "E203",
+    "E197",
+    "E198",
     "E121",
-    "E182",
+    "E199",
     "E037",
-    "E183",
-    "E127",
-    "E129"
+    "E200",
+    "E201"
    ],
    "phrases": [
-    "isometric 3d room render on cover",
-    "giant numeral over body text",
-    "paired horizontal progress bars",
-    "row of three photo crop tiles with captions",
-    "vertical timeline list with dots",
-    "headline at the foot",
-    "3d render crop strip",
-    "warm yellow gradient ground"
+    "isometric cutaway room 3d render",
+    "giant numeral beside body",
+    "room cropped into a corner",
+    "full-bleed room render behind headline and body",
+    "two numbers side by side over a render",
+    "framed render card with caption",
+    "horizontal progress bars with percent numerals",
+    "big negative percent headline over three thumbnail tiles",
+    "vertical timeline with dots",
+    "tall house render at the right edge",
+    "small house render on closing slide"
    ]
   },
   "postmarket-2026-12-03": {

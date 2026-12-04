@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/engine/runtime/vendor/three/three.module.min.js"}}</script>
+<style>html,body{margin:0;width:1600px;height:1600px;background:transparent}</style></head><body>
+<div id="art" style="position:absolute;inset:0"></div>
+<script type="module">
+import { Stage3D } from '/engine/runtime/stage3d.js';
+// Material colours sampled from the editor's room art (room-cut.png): white panel, steel grey, copper orange, rust, plum shadow, sand, glow.
+const P = { white:'#E0E0E1', steel:'#ADA7A9', blue:'#B8C1C4', copper:'#E5772F', rust:'#A24C3C', plum:'#63393B', sand:'#D9BEA4', glow:'#8FE3EE' };
+const kind = new URLSearchParams(location.search).get('k') || 'kitchen';
+const s = await Stage3D.create({ el: document.getElementById('art'), width: 1600, height: 1600, dpr: 2,
+  camera: { fov: 22, pos: [15, 14, 15], look: [0, 0.9, 0] }, light: 'soft', ground: 'none' });
+const T = s.THREE;
+const B = (size, pos, color, material = 'plastic', rot) => s.slab(size, { material, color, pos, rot, radius: 0.04 });
+const cyl = (r, h, pos, c, m) => { const g = new T.Mesh(new T.CylinderGeometry(r, r, h, 40), new T.MeshPhysicalMaterial({ color: c, roughness: .3, metalness: m })); g.position.set(...pos); g.castShadow = true; s.scene.add(g); return g; };
+if (kind !== 'house') {
+  B([5, 0.3, 5], [0, -0.15, 0], P.steel, 'ceramic');
+  B([5, 3, 0.25], [0, 1.5, -2.5], P.white);
+  B([0.25, 3, 5], [-2.5, 1.5, 0], P.white);
+  B([5, 0.12, 0.3], [0, 3.05, -2.5], P.copper); B([0.3, 0.12, 5], [-2.5, 3.05, 0], P.copper);
+}
+if (kind === 'kitchen') {
+  B([3.2, 0.9, 0.9], [-0.7, 0.45, -1.9], P.copper); B([3.2, 0.12, 1], [-0.7, 0.95, -1.9], P.white, 'ceramic');
+  B([0.9, 0.9, 2.4], [-2.0, 0.45, -0.2], P.copper); B([0.9, 0.12, 2.5], [-2.0, 0.95, -0.2], P.white, 'ceramic');
+  B([1.6, 0.9, 0.1], [-0.7, 2.0, -2.3], P.rust); B([1.3, 0.1, 0.1], [-0.7, 1.5, -2.3], P.glow, 'emissive');
+  cyl(0.38, 0.9, [1.2, 0.45, -1.9], P.steel, 0.9); cyl(0.3, 0.35, [1.2, 1.05, -1.9], P.copper, 0.2);
+  B([1.5, 0.75, 1.5], [0.7, 0.38, 0.9], P.sand, 'rubber'); B([1.7, 0.1, 1.7], [0.7, 0.8, 0.9], P.plum);
+  B([0.8, 0.12, 0.8], [2.0, 0.35, 0.9], P.rust); B([0.8, 0.12, 0.8], [0.0, 0.35, 1.7], P.rust);
+}
+if (kind === 'bedroom') {
+  B([2.6, 0.5, 3.4], [-0.9, 0.25, -0.4], P.sand, 'rubber'); B([2.6, 0.3, 2.2], [-0.9, 0.65, 0.2], P.copper);
+  B([2.6, 1.2, 0.2], [-0.9, 0.8, -2.2], P.rust); B([1, 0.18, 0.6], [-1.6, 0.82, -1.5], P.white, 'rubber'); B([1, 0.18, 0.6], [-0.2, 0.82, -1.5], P.white, 'rubber');
+  B([0.9, 0.9, 0.9], [1.5, 0.45, -2.0], P.plum); B([0.5, 0.1, 0.5], [1.5, 1.0, -2.0], P.glow, 'emissive');
+  B([0.1, 1.8, 2.0], [-2.35, 1.7, 0.2], P.glow, 'glass');
+  B([1.4, 2.2, 0.3], [1.6, 1.1, 0.6], P.copper); B([1.2, 0.04, 0.3], [1.6, 1.1, 0.76], P.white);
+  B([2.2, 0.06, 1.4], [1.0, 0.03, 1.4], P.rust, 'rubber');
+}
+if (kind === 'house') {
+  B([6.2, 0.3, 5], [0, -0.15, 0], P.sand, 'rubber');
+  B([4.4, 2.4, 3.4], [0, 1.2, -0.2], P.white);
+  B([4.6, 0.15, 3.6], [0, 2.45, -0.2], P.copper);
+  const roof = new T.Mesh(new T.ConeGeometry(3.4, 1.6, 4), new T.MeshPhysicalMaterial({ color: P.rust, roughness: .5 }));
+  roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, 0.8); roof.position.set(0, 3.35, -0.2); roof.castShadow = true; s.scene.add(roof);
+  B([0.9, 1.5, 0.12], [0.9, 0.75, 1.55], P.copper); B([0.12, 0.14, 0.14], [1.2, 0.8, 1.65], P.glow, 'emissive');
+  B([1.0, 0.9, 0.1], [-1.0, 1.4, 1.52], P.glow, 'glass'); B([1.2, 0.1, 0.2], [-1.0, 0.9, 1.6], P.steel);
+  B([0.1, 0.9, 1.0], [2.22, 1.4, 0.2], P.glow, 'glass');
+  B([1.4, 0.1, 0.8], [0.9, 0.05, 2.2], P.steel, 'ceramic');
+  const tree = (x, z) => { B([0.2, 0.8, 0.2], [x, 0.4, z], P.plum, 'rubber'); const c = new T.Mesh(new T.SphereGeometry(0.6, 32, 24), new T.MeshPhysicalMaterial({ color: P.copper, roughness: .6 })); c.position.set(x, 1.3, z); c.castShadow = true; s.scene.add(c); };
+  tree(-2.5, 1.8); tree(2.6, -1.5);
+}
+window.posterReady = () => s.render();
+</script></body></html>
