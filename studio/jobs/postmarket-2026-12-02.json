@@ -28,11 +28,15 @@
    "stage": "adopted",
    "at": "2026-12-04T05:38:47Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-04T05:38:47Z"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
- "status": "blocked",
+ "status": "open",
  "stage": "options",
  "next": "editor picks cover option; then slides 4-8, audit, desk",
  "updated": "2026-12-04T05:38:47Z",
@@ -40,7 +44,6 @@
  "where": "github",
  "agent": "poster-artist",
  "progress": "",
- "blocked": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)",
  "cost": {
   "session_pct": 0.0,
   "weekly_pct": 0.0,
