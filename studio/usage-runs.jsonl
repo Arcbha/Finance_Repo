@@ -61,3 +61,4 @@
 {"at": "2026-12-04T05:03:06+00:00", "kind": "midday", "slug": "midday-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 6.0, "weekly_pct": 1.0, "tokens": 1977853, "minutes": 7.8, "status": "done"}
 {"at": "2026-12-04T05:08:02+00:00", "kind": "revise", "slug": "midday-2026-12-02", "account": "B", "accounts": ["main", "B"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 282760, "minutes": 0.3, "status": "limited"}
 {"at": "2026-12-04T05:13:06+00:00", "kind": "rate", "slug": "midday-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 3.0, "weekly_pct": 0.0, "tokens": 529296, "minutes": 0.7, "status": "done"}
+{"at": "2026-12-04T05:32:52+00:00", "kind": "revise", "slug": "midday-2026-12-02", "account": "main", "accounts": ["main"], "session_pct": 17.0, "weekly_pct": 1.0, "tokens": 6764642, "minutes": 16.4, "status": "done"}
