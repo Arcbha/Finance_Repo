@@ -109,6 +109,9 @@ if True:
     prefix += (
         "The role server handles the artist's Astra fallback automatically if the Claude account pool is rate-limited. "
         "Use the same poster-artist command for every stage and never substitute an artist yourself. "
+        "The builder role (DeepSeek Flash) builds studio REELS only. Carousel and poster slides, slides 4…n, stills, spacing and "
+        "renders are built by you, the coordinator, with engine/carousel.py and engine/poster.py; never hand a carousel or poster "
+        "slide to the builder (2026-12-04: midday-2026-12-04 slides 4–8 failed on that). "
         "Claude Opus is reserved for creative choices: the poster artist and the colorist. "
         "For cover work the poster artist proposes the concept, then the colorist picks the palette, "
         "then the poster artist builds the art. Pass Phase A's decisions into the Phase B brief, "
