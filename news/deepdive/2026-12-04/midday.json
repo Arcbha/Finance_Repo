@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
   "edition": "midday",
-  "status": "menu",
+  "status": "chosen",
   "made": "2026-12-04T12:23:51+05:30",
   "decide_by": "2026-12-04T12:30:00+05:30",
   "excluded": [
@@ -169,5 +169,9 @@
         }
       ]
     }
-  ]
+  ],
+  "chosen": "c1",
+  "note": "",
+  "chosen_at": "2026-12-04T06:58:56.674Z",
+  "by": "rm-inbox"
 }
