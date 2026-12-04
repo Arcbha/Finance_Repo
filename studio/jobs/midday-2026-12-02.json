@@ -1,108 +1,112 @@
 {
-  "id": "midday-2026-12-02",
-  "started": "2026-12-02T07:37:25Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-02T07:37:25Z",
-      "note": "/deepdive midday 2026-12-02"
-    },
-    {
-      "stage": "facts",
-      "at": "2026-12-02T07:37:39Z"
-    },
-    {
-      "stage": "colour",
-      "at": "2026-12-02T07:40:49Z"
-    },
-    {
-      "stage": "options-ab",
-      "at": "2026-12-02T08:04:22Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-02T08:06:07Z",
-      "note": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-02T09:27:44Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-02T09:27:45Z"
-    },
-    {
-      "stage": "cover-finish",
-      "at": "2026-12-02T09:27:55Z"
-    },
-    {
-      "stage": "render",
-      "at": "2026-12-02T09:33:41Z"
-    },
-    {
-      "stage": "review",
-      "at": "2026-12-02T09:42:07Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-02T09:47:26Z"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-02T12:18:50Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "render",
-      "at": "2026-12-02T12:18:59Z"
-    },
-    {
-      "stage": "adopted",
-      "at": "2026-12-04T04:55:18Z",
-      "note": "from main into main"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-04T05:03:02Z"
-    }
+ "id": "midday-2026-12-02",
+ "started": "2026-12-02T07:37:25Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-02T07:37:25Z",
+   "note": "/deepdive midday 2026-12-02"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-02T07:37:39Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-12-02T07:40:49Z"
+  },
+  {
+   "stage": "options-ab",
+   "at": "2026-12-02T08:04:22Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T08:06:07Z",
+   "note": "COVER OPTIONS midday-2026-12-02: three options x first 3 slides in RM Inbox -> Studio; the editor picks (studio pick: a, after 60 min)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-02T09:27:44Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-02T09:27:45Z"
+  },
+  {
+   "stage": "cover-finish",
+   "at": "2026-12-02T09:27:55Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-02T09:33:41Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-02T09:42:07Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-02T09:47:26Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-02T12:18:50Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-02T12:18:59Z"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-04T04:55:18Z",
+   "note": "from main into main"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T05:03:02Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T05:07:55Z"
+  }
+ ],
+ "command": "/deepdive midday 2026-12-02",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-04T05:07:55Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "engine",
+ "progress": "",
+ "cost": {
+  "session_pct": 6.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/deepdive midday 2026-12-02",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-04T05:03:02Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "engine",
-  "progress": "",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 6.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 6.0,
-        "weekly_pct": 1.0,
-        "minutes": 7.8
-      }
-    },
-    "tokens": {
-      "input": 73,
-      "output": 12647,
-      "cache_read": 1823170,
-      "cache_write": 141963,
-      "total": 1977853
-    },
-    "minutes": 7.8,
-    "failovers": 0,
-    "finished": "2026-12-04T05:03:06+00:00",
-    "kind": "midday",
-    "total_pct": 93.0,
-    "runs": 35
-  }
+    "minutes": 7.8
+   }
+  },
+  "tokens": {
+   "input": 73,
+   "output": 12647,
+   "cache_read": 1823170,
+   "cache_write": 141963,
+   "total": 1977853
+  },
+  "minutes": 7.8,
+  "failovers": 0,
+  "finished": "2026-12-04T05:03:06+00:00",
+  "kind": "midday",
+  "total_pct": 93.0,
+  "runs": 35
+ }
 }
