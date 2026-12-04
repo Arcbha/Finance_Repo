@@ -217,11 +217,48 @@ async def shoot_loop(d, spec, frames_dir, seconds, fps):
         if not await pg.evaluate("typeof window.coverLoop === 'function'"):
             raise SpecError("poster.html has no window.coverLoop(t): a cover loop needs it (t 0→1, t = 0 is the finished poster)")
         n = int(round(seconds * fps))
+        await pg.evaluate(MOVES_JS)
+        texts = await pg.evaluate("() => window.__mvTexts()")
+        moved = []
         for k in range(n):
             await pg.evaluate(f"async () => {{ await window.coverLoop({k / n}); }}")
+            moved.append(await pg.evaluate("() => window.__mvNow()"))
             await pg.screenshot(path=str(frames_dir / f"f{k:04d}.png"), type="png")
         await b.close()
-    return n
+    return n, texts, moved
+
+
+# what moves in a cover loop (editor 2026-12-02, E-089): every element's animatable style at t = 0, compared on each frame.
+# A "camera" change = only the transform of a big layer (≥ 35 % of the frame: the picture pushed in, pulled out, panned); every
+# other change is an element move (a part of the picture, a light, particles, a figure, a flap). Canvas / video layers redraw
+# without a style change, so they are listed every frame with `cam` = whether a camera layer carries them.
+MOVES_JS = """() => {
+  const P = ['transform', 'translate', 'scale', 'rotate', 'opacity', 'filter', 'clipPath', 'backgroundPosition', 'left', 'top', 'right',
+             'bottom', 'width', 'height', 'maskPosition', 'strokeDashoffset', 'color', 'backgroundColor', 'visibility'];
+  const T = new Set(['transform', 'translate', 'scale', 'rotate']);
+  const els = [...document.querySelectorAll('body *')].filter(e => !['SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE'].includes(e.tagName));
+  const sig = e => { const c = getComputedStyle(e); return P.map(p => c[p]).concat([[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('')]) };
+  const s0 = els.map(sig), W = innerWidth, H = innerHeight;
+  const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom,
+    area: Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / (W * H) } };
+  window.__mvTexts = () => [...document.querySelectorAll('[data-t]')].filter(e => e.getBoundingClientRect().width)
+    .map(e => ({ text: (e.innerText || e.textContent).replace(/\\s+/g, ' ').trim().slice(0, 40), kinetic: !!e.closest('[data-kinetic]'), ...box(e) }));
+  window.__mvNow = () => {
+    const out = [], cams = [];
+    els.forEach((e, i) => {
+      const s = sig(e), d = P.concat(['text']).filter((p, k) => s[k] !== s0[i][k]);
+      if (!d.length) return;
+      const b = box(e), cam = d.every(p => T.has(p)) && b.area >= 0.35 && !e.closest('[data-t]');
+      if (cam) cams.push(e);
+      out.push({ tag: e.tagName, cam, text: !!e.closest('[data-t]'), kinetic: !!e.closest('[data-kinetic]'), props: d, ...b });
+    });
+    for (const e of document.querySelectorAll('canvas, video')) {
+      const b = box(e); if (b.area < 0.005) continue;
+      out.push({ tag: e.tagName, render: true, cam: cams.some(c => c.contains(e)), text: false, kinetic: false, props: ['pixels'], ...b });
+    }
+    return out;
+  };
+}"""
 
 
 LOOP_PEAK, LOOP_MEAN = 0.10, 0.05      # editor 2026-12-01: "the initial slides needs to have motion, probably a good visible motion"
@@ -234,6 +271,88 @@ def loop_motion(frames):
     F = np.asarray(frames, float)
     a = (np.abs(F - F[0]) > 24).mean(axis=(1, 2))
     return float(a.max()), float(a.mean())
+
+
+LOOP_LANG_SINCE = "2026-12-02T08:00:00Z"    # the motion-language gates apply to covers made from this day (old loops are never re-shot)
+LOOP_TEXT_MAX = 0.04                # ≤ 4 % of a text box may change on any frame (grain + anti-aliasing read ≤ 1 %)
+LOOP_ELEMENT_MIN = 0.03             # an element move covers ≥ 3 % of the frame at its peak (smaller is invisible on a phone)
+CAMERA_KINDS = {"push-in", "pull-out", "pan", "tilt", "dolly", "orbit", "rack-focus", "camera"}
+
+
+def motion_vocab():
+    """the cover motion vocabulary: studio/COVER-MOTION.md § Vocabulary — one `id` per line as `- **id** (family) …`"""
+    f = ROOT / "studio/COVER-MOTION.md"
+    out = {}
+    for m in re.finditer(r"^- \*\*([a-z0-9-]+)\*\* \(([a-z ]+)\)", f.read_text() if f.exists() else "", re.M):
+        out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def loop_language(grey, texts, moved, spec):
+    """the cover loop's motion language (editor 2026-12-02, E-089: "we are getting stuck at only close in close out … aim for more
+    motion/animation like the stock market board spinning numbers/alphabets … the bike moving slightly or smoke coming up" and
+    "the motion of close in close out of buffet post came over text which should never happen"). Returns the measures for
+    loop.json and the gate lines: words stay clear · not a camera move alone · moves declared from the vocabulary."""
+    import numpy as np
+    F = np.asarray(grey, float)
+    M = np.abs(F - F[0]) > 24
+    h, w = M.shape[1:]
+    sx, sy = w / spec["size"][0], h / spec["size"][1]
+    cut = lambda b, pad=0: (slice(max(int((b["t"] - pad) * sy), 0), max(int(np.ceil((b["b"] + pad) * sy)), 0)),
+                            slice(max(int((b["l"] - pad) * sx), 0), max(int(np.ceil((b["r"] + pad) * sx)), 0)))
+    # 1. words stay clear: nothing moves inside or behind a text box (8 px around it), except type marked data-kinetic
+    worst, wname, kin_bad = 0.0, "", []
+    for t in texts:
+        ys, xs = cut(t, 8)
+        a = M[:, ys, xs]
+        if not a.size:
+            continue
+        per = a.mean(axis=(1, 2))
+        if t["kinetic"]:          # kinetic type (a split-flap, a counter): it must sit still, readable, ≥ 40 % of the loop
+            if (per <= LOOP_TEXT_MAX).mean() < 0.4:
+                kin_bad.append(t["text"])
+        elif per.max() > worst:
+            worst, wname = float(per.max()), t["text"]
+    # 2. what moved: camera layers vs element moves, by pixels inside each changed element's box
+    cam_seen, el_peak, el_kinds = False, 0.0, set()
+    for k, items in enumerate(moved):
+        if not items:
+            continue
+        mask = np.zeros((h, w), bool)
+        for it in items:
+            if it.get("cam") and not it.get("render"):
+                cam_seen = True
+                continue
+            if it.get("render") and it.get("cam"):
+                continue
+            if it.get("text") and not it.get("kinetic"):
+                continue
+            ys, xs = cut(it)
+            mask[ys, xs] = True
+            el_kinds.add("render" if it.get("render") else "type" if it.get("kinetic") else "element")
+        if mask.any():
+            el_peak = max(el_peak, float((M[k] & mask).sum() / (h * w)))
+    loop = spec.get("loop") or {}
+    vocab = motion_vocab()
+    declared = [str(x) for x in (loop.get("moves") or [])]
+    unknown = [x for x in declared if x not in vocab]
+    fams = {vocab.get(x, "") for x in declared if x in vocab}
+    non_cam = [x for x in declared if x in vocab and x not in CAMERA_KINDS and vocab[x] != "camera"]
+    new = str(spec.get("created") or "") >= LOOP_LANG_SINCE
+    checks = [("Words stay clear", worst <= LOOP_TEXT_MAX and not kin_bad,
+               f"worst text box {worst:.0%} moving" + (f" ({wname})" if wname else "") + (f"; kinetic type never settles: {', '.join(kin_bad)}" if kin_bad else ""),
+               f"nothing moves into, over or behind the words (≤ {LOOP_TEXT_MAX:.0%} of any text box, 8 px around it): keep moving layers clear of "
+               "every text box at every frame, or mark type that animates on purpose data-kinetic and let it sit readable ≥ 40 % of the loop (E-089)")]
+    if new:
+        checks += [("Not a camera move alone", el_peak >= LOOP_ELEMENT_MIN,
+                    f"element moves cover {el_peak:.0%} of the frame at their peak" + (" · a camera push/pan also runs" if cam_seen else ""),
+                    f"something IN the picture moves (≥ {LOOP_ELEMENT_MIN:.0%} of the frame): a part, a light, particles, a figure, flaps — a push-in / pull-out / pan "
+                    "of the whole picture is at most a support (studio/COVER-MOTION.md)"),
+                   ("Moves from the vocabulary", bool(declared) and not unknown and bool(non_cam),
+                    f"poster.json loop.moves = {declared or 'none'}" + (f"; unknown: {unknown}" if unknown else ""),
+                    "declare 1–3 moves in poster.json \"loop\": {\"moves\": [ids from studio/COVER-MOTION.md § Vocabulary], \"idea\": \"…\"}, at least one not a camera move")]
+    return {"textWorst": round(worst, 3), "elementPeak": round(el_peak, 3), "camera": cam_seen, "elementKinds": sorted(el_kinds),
+            "moves": declared, "families": sorted(f for f in fams if f), "checks": checks}
 
 
 # three cover options (editor 2026-12-01: "when you give me 3 options one could be same artstyle, other could be same artstyle
@@ -335,23 +454,27 @@ def cmd_loop(slug, seconds=4.0, fps=25):
         raise SpecError(f"render the still first: python3 engine/poster.py render {slug}")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        n = asyncio.run(shoot_loop(d, spec, td, seconds, fps))
+        n, texts, moved = asyncio.run(shoot_loop(d, spec, td, seconds, fps))
         a = np.asarray(Image.open(td / "f0000.png").convert("RGB").resize((216, 270)), float)
         b = np.asarray(Image.open(d / "poster.png").convert("RGB").resize((216, 270)), float)
         diff = float(np.abs(a - b).mean())
-        peak, mean = loop_motion([np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))])
+        grey = [np.asarray(Image.open(f).convert("L").resize((216, 270))) for f in sorted(td.glob("f*.png"))]
+        peak, mean = loop_motion(grey)
+        lang = loop_language(grey, texts, moved, spec)
         out = d / "loop.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(td / "f%04d.png"), "-vf",
                         f"scale={spec['size'][0]}:{spec['size'][1]}:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "17",
                         "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
     ok0 = diff <= 8         # page grain + colour rounding read ≈ 5; a misdrawn t = 0 reads far higher
     moves = peak >= LOOP_PEAK and mean >= LOOP_MEAN
-    (d / "loop.json").write_text(json.dumps({"peak": round(peak, 3), "mean": round(mean, 3), "frames": n, "seconds": seconds}) + "\n")
+    (d / "loop.json").write_text(json.dumps({"peak": round(peak, 3), "mean": round(mean, 3), "frames": n, "seconds": seconds, **lang}, ensure_ascii=False) + "\n")
     print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — coverLoop(0) must draw the finished poster"))
     print(f"{'✓' if moves else '✗'} visible motion · peak {peak:.0%} of the frame moves · mean {mean:.0%} · want ≥ {LOOP_PEAK:.0%} peak and ≥ {LOOP_MEAN:.0%} mean"
           + ("" if moves else " — a bigger move: the hero object travels, turns, opens or the scene shifts; a small hop or shimmer is invisible on a phone"))
-    return ok0 and moves
+    for name, ok, seen, want in lang["checks"]:
+        print(f"{'✓' if ok else '✗'} {name} · {seen}" + ("" if ok else f" — {want}"))
+    return ok0 and moves and all(c[1] for c in lang["checks"])
 
 
 # ---------------------------------------------------------------- audit

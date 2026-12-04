@@ -292,6 +292,8 @@ def finish(rid, outcome):
             r.update(status="retry", retry_at=now(), fail_retries=1, avoid=acct,
                      error=f"Failed on {acct or 'one account'} — trying once more on another Claude account: {why[-300:]}")
     r["finished"] = now()
+    if r.get("kind") == "rate" and r.get("status") == "done":
+        _record_rating(r, rid)
     try:
         _record_cost(r, since)
     except Exception as e:      # noqa: BLE001 — the cost marker never fails a post
@@ -303,6 +305,25 @@ def finish(rid, outcome):
         print(f"· analytics not recorded: {type(exc).__name__}")
     wj(p, r)
     print(f"{r['status']}: {r.get('verdict') or r.get('error', '')}")
+
+
+def _record_rating(r, rid):
+    """studio/rated.json — the editor's one-tap verdicts the studio has recorded for learning (editor 2026-12-02: "so that I know
+    this has been pushed correctly and recorded for learning"). RM Inbox colours each post's Loved / Fine / Wrong from it.
+    {"posts": {"<slug>": {"verdict": "loved|fine|wrong", "note": "…", "at": <request added>, "recorded": <run finished>, "request": "<id>"}}}"""
+    note = str(r.get("note") or "").strip()
+    m = re.match(r"(loved|fine|wrong|not-published|published)\b", note.lower())
+    if not m:
+        return
+    verdict = m.group(1)
+    f = ROOT / "studio/rated.json"        # not studio/ratings.json: that list is the /rate learner log
+    try:
+        data = json.loads(f.read_text()) if f.exists() else {}
+    except ValueError:
+        data = {}
+    data.setdefault("posts", {})[r["slug"]] = {"verdict": verdict, "note": note[:400], "at": r.get("added", ""),
+                                               "recorded": r.get("finished") or now(), "request": rid}
+    wj(f, data)
 
 
 def _cost_file():
