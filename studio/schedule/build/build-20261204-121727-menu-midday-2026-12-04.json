@@ -5,9 +5,12 @@
   "item": "2026-12-04-midday-menu",
   "prefer": "main",
   "added": "2026-12-04T12:17:27+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-04T12:19:55+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "verdict": "5 candidates",
+  "preview": "",
+  "finished": "2026-12-04T12:26:00+05:30"
 }
