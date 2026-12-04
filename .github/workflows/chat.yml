@@ -1,6 +1,6 @@
 # RM Inbox → Chat (editor 2026-12-01): a message from the app is studio/chat/<thread>/m-….json (status pending). This Action answers
-# it with Claude Code headless (engine/chat.py: model routed by difficulty, account chosen by engine/accounts.py rank(), the other
-# account takes over at a limit or a failure) and writes the reply into the same file + thread.json, which the page polls.
+# it with Codex Sol headless (engine/chat.py → engine/codex_run.sh: effort routed by difficulty; editor 2026-12-04: Claude limit is
+# only for Opus creative choices) and writes the reply into the same file + thread.json, which the page polls.
 # What a message can do: answer · queue a Studio fix (build-now kind revise) · save a pop-culture cue · change the app.
 # App changes need the secret RM_INBOX_TOKEN (fine-grained PAT, Contents: read/write on Arcbha/rm-inbox); without it they are
 # queued in studio/chat/app-requests.json for a chat session. Spec: studio/chat/README.md.
@@ -36,7 +36,7 @@ jobs:
       - name: Tools
         if: steps.msg.outputs.id != ''
         run: |
-          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+          npm install -g @openai/codex >/dev/null 2>&1 && codex --version
           pip install -q beautifulsoup4 >/dev/null 2>&1 || true
           git config user.name  "rm-studio[bot]"; git config user.email "rm-studio-bot@users.noreply.github.com"
       - name: App repo (only when RM_INBOX_TOKEN is set)
@@ -48,13 +48,10 @@ jobs:
             git clone -q --depth 1 "https://x-access-token:${APP_TOKEN}@github.com/Arcbha/rm-inbox" rm-inbox && echo "rm-inbox checked out"
             echo "rm-inbox/" >> .git/info/exclude
           else echo "no RM_INBOX_TOKEN — app changes will be queued"; fi
-      - name: Claude answers
+      - name: Sol answers
         if: steps.msg.outputs.id != ''
         env:
-          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           GH_TOKEN: ${{ github.token }}
         run: python3 engine/chat.py run "${{ steps.msg.outputs.id }}"
       - name: Ship app changes
@@ -83,13 +80,3 @@ jobs:
           if [ "$(python3 engine/chat.py more)" = "yes" ]; then bash engine/dispatch.sh chat.yml "next message"; fi
           # a chat fix queues a build-now request, but this job's push (workflow token) starts no workflow (E-088, 2026-12-02)
           if [ "$(python3 engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "fix queued from chat"; fi
-      - name: Usage left (RM Inbox)
-        if: always() && steps.msg.outputs.id != ''
-        continue-on-error: true
-        env:
-          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
-          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
-          GH_TOKEN: ${{ github.token }}
-        run: python3 engine/claude_usage.py && bash engine/usage_push.sh
