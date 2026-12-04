@@ -14,20 +14,19 @@ status: pending → running → done | failed | limited (every account at its li
 The page only ever CREATES message files; this script is the only writer of everything else, so nothing races.
 
     python3 engine/chat.py prepare            CI: oldest pending message → GITHUB_OUTPUT (id, thread); marks it running
-    python3 engine/chat.py run <id>           CI: route → Claude (engine/claude_run.sh: smart account order, CLAUDE_MODEL) → reply
+    python3 engine/chat.py run <id>           CI: route → Codex Sol (engine/codex_run.sh) → reply
     python3 engine/chat.py route "<text>" [auto|fast|deep]    → tier + why (what `run` would start on)
     python3 engine/chat.py ship-app <id>      CI: the agent's edits to the rm-inbox checkout → syntax check → push (needs RM_INBOX_TOKEN)
     python3 engine/chat.py more               CI: "yes" if another message waits
     python3 engine/chat.py send <thread> "<text>" [--mode auto]   (a chat or test creates a pending message)
 
 Models (editor 2026-12-01: a better model for what is difficult). Tiers, cheapest first:
-    quick  claude-haiku-5-5   greetings, one-line questions
-    fast   claude-sonnet-5-5  ordinary asks: a short question, save a pop-culture cue, a one-slide text fix
-    deep   claude-opus-5-5    a code change to the app, a multi-slide / whole-post redo, analysis, several asks in one
-    max    claude-fable-5-2   the app change that is also long or multi-part, or anything the deep tier hands up
-`mode` from the page: auto (this router) · fast (never above sonnet) · deep (start at opus). Whatever the router picks, the
+    quick  Sol, low effort     greetings, one-line questions
+    fast   Sol, medium effort  ordinary asks: a short question, save a pop-culture cue, a one-slide text fix
+    deep   Sol, high effort    a code change to the app, a multi-slide / whole-post redo, analysis, several asks in one
+    max    Sol, high effort    the app change that is also long or multi-part, or anything the deep tier hands up
+`mode` from the page: auto (this router) · fast (medium effort at most) · deep (start at high effort). Whatever the router picks, the
 agent itself can hand the message up: its first line `ESCALATE: <why>` (before any edit) re-runs it on the next tier (≤ 2 steps).
-A model an account can't use steps one tier down, then to the CLI default.
 """
 import json, os, random, re, subprocess, sys
 from datetime import datetime, timezone
@@ -38,8 +37,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CHAT = ROOT / "studio/chat"
 IST = ZoneInfo("Asia/Kolkata")
 TIERS = ["quick", "fast", "deep", "max"]
-MODELS = {"quick": "claude-haiku-5-5", "fast": "claude-sonnet-5-5", "deep": "claude-opus-5-5", "max": "claude-fable-5-2"}
-TIER_WORD = {"quick": "Haiku", "fast": "Sonnet", "deep": "Opus", "max": "Fable"}
+SOL = "gpt-6.2-sol"      # editor 2026-12-04: the chat runs on Codex Sol; Claude limit is kept for Opus creative choices
+EFFORT = {"quick": "low", "fast": "medium", "deep": "high", "max": "high"}     # the tier now sets how hard Sol thinks
+MODELS = dict.fromkeys(EFFORT, SOL)
+TIER_WORD = {"quick": "Sol · low", "fast": "Sol · medium", "deep": "Sol · high", "max": "Sol · high"}
 RM_INBOX = ROOT / "rm-inbox"        # the app's repo, checked out by chat.yml when the RM_INBOX_TOKEN secret exists
 KEEP = 40                           # messages kept in thread.json
 HISTORY = 12                        # earlier messages the agent sees
@@ -243,75 +244,41 @@ def actions_from(files, thread, mid):
     return acts
 
 
-def read_run(stdout):
-    acct = (Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else "")
-    order = next((l for l in stdout.splitlines() if l.startswith("── account order:")), "")
-    why = ""
-    if acct and order:
-        m = re.search(rf"(?:^|; )\d+\. {re.escape(acct)}: ([^;]*)", order)
-        why = m.group(1).strip() if m else ""
-    reply = Path("/tmp/claude_attempt.txt").read_text(errors="ignore").strip() if Path("/tmp/claude_attempt.txt").exists() else ""
-    return acct, why, reply
-
-
-MODEL_ERR = re.compile(r"model|not[_ ]found|does not exist|not available|access", re.I)
-
-
 def run(mid):
     p = find(mid)
     m = rj(p)
     tier, why = route(m["text"], m.get("mode", "auto"), len(m.get("images", [])))
     start_tier = tier
     escalated = []
-    tried_default = False
-    reply, acct, a_why, rc = "", "", "", 1
-    model = MODELS[tier]
+    reply, rc = "", 1
     before = snapshot()
-    for _ in range(5):
-        prompt = Path("/tmp/chat_prompt.md")
-        prompt.write_text(prompt_for(m))
-        env = dict(os.environ, CLAUDE_RUN_NOWAIT="1", CLAUDE_RUN_BUDGET_S=os.environ.get("CLAUDE_RUN_BUDGET_S", "1200"))
-        env.pop("CLAUDE_MODEL", None)
-        if model:
-            env["CLAUDE_MODEL"] = model
-        env["CLAUDE_COST"] = "/tmp/claude_cost_chat.json"
-        tools = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "Skill", "TodoWrite",
-                 "Bash(python3:*)", "Bash(python:*)", "Bash(node:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)",
-                 "Bash(wc:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)", "Bash(find:*)", "Bash(grep:*)", "Bash(git status:*)", "Bash(git diff:*)"]
-        r = subprocess.run(["bash", "engine/claude_run.sh", "/tmp/chat_prompt.md", "/tmp/chat_log.txt", *tools], cwd=ROOT, env=env,
+    for _ in range(3):
+        Path("/tmp/chat_prompt.md").write_text(prompt_for(m))
+        Path("/tmp/chat_log.txt").unlink(missing_ok=True)
+        r = subprocess.run(["bash", "engine/codex_run.sh", "/tmp/chat_prompt.md", "/tmp/chat_log.txt", EFFORT[tier]], cwd=ROOT,
                            capture_output=True, text=True)
         sys.stdout.write(r.stdout)
         sys.stderr.write(r.stderr[-2000:])
         rc = r.returncode
-        acct, a_why, reply = read_run(r.stdout)
+        reply = Path("/tmp/chat_log.txt").read_text(errors="ignore").strip() if Path("/tmp/chat_log.txt").exists() else ""
         first = (reply.splitlines() or [""])[0]
         if rc == 0 and first.upper().startswith("ESCALATE") and tier != "max" and len(escalated) < 2:
             escalated.append({"from": tier, "why": first.split(":", 1)[-1].strip()[:200]})
             tier = TIERS[TIERS.index(tier) + 1]
-            model = MODELS[tier]
-            print(f"── escalating to {tier} ({model}): {escalated[-1]['why']}")
+            print(f"── thinking harder ({EFFORT[tier]}): {escalated[-1]['why']}")
             continue
-        if rc == 1 and MODEL_ERR.search(reply[-400:] + r.stdout[-400:]) and model:
-            if TIERS.index(tier) > 0 and not tried_default:
-                tier = TIERS[TIERS.index(tier) - 1]
-                model = MODELS[tier]
-                print(f"── model not usable on this account — trying {tier} ({model})")
-                continue
-            if not tried_default:
-                tried_default, model = True, ""
-                print("── trying the CLI's default model")
-                continue
         break
     files = changed_files(before)
     acts = actions_from(files, m["thread"], mid)
     m = rj(p)
-    m.update(finished=now(), account=acct, why=a_why, tier=tier, model=model or "default", model_word=TIER_WORD[tier] if model else "default",
+    m.update(finished=now(), account="Codex", why="", tier=tier, model=SOL, model_word=TIER_WORD[tier],
              routed=start_tier, route_why=why, escalated=escalated, actions=acts)
     if rc == 0:
         m.update(status="done", reply=reply.strip()[:8000])
     elif rc == 75:
-        retry = subprocess.run(["python3", "engine/accounts.py", "retry_at"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        m.update(status="limited", retry_at=retry, reply="Both Claude accounts are at their usage limit right now. Tap Retry after the time shown.")
+        reset = Path("/tmp/codex_studio_reset")
+        m.update(status="limited", retry_at=reset.read_text().strip() if reset.is_file() else "",
+                 reply="Codex is at its usage limit right now. Tap Retry after the time shown.")
     else:
         m.update(status="failed", error=reply[-300:] or "the run failed", reply="Something went wrong on my side — tap Retry.")
     save(p, m)

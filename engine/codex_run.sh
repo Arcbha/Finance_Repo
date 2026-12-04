@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# engine/codex_run.sh <prompt file> <log file> [effort] — run one headless Codex turn on Sol (editor 2026-12-04: Claude limit is
+# only for Opus creative choices, so the chat and the Top 5 brief run here). The final message goes to <log file>.
+# Exit 0 done · 75 usage limit reached (reset time in /tmp/codex_studio_reset) · 1 failed. Needs CODEX_AUTH_JSON, a Codex login.
+set -uo pipefail
+prompt=${1:?prompt file} log=${2:?log file} effort=${3:-medium}
+: "${CODEX_AUTH_JSON:?Codex login secret is missing}"
+model=$(python3 -c 'import json;print(json.load(open("studio/model-routing.json"))["coordinator"])')
+home=$(mktemp -d "${RUNNER_TEMP:-/tmp}/rm-codex.XXXXXX")
+trap 'rm -rf -- "$home"' EXIT
+umask 077
+printf '%s' "$CODEX_AUTH_JSON" > "$home/auth.json"
+printf '%s\n' 'cli_auth_credentials_store = "file"' > "$home/config.toml"
+export CODEX_HOME="$home"
+unset CODEX_AUTH_JSON OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B
+command -v codex >/dev/null || npm install --global @openai/codex >/dev/null
+if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then      # the hosted runner can block the user namespaces Codex's sandbox needs
+  [ "$(sysctl -n kernel.unprivileged_userns_clone 2>/dev/null || echo 1)" = 1 ] || sudo sysctl -w kernel.unprivileged_userns_clone=1
+  [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = 0 ] || sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+fi
+work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/codex-run.XXXXXX")
+rm -f /tmp/codex_studio_reset
+env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/before.json" >/dev/null 2>&1 || true
+rc=0
+env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox workspace-write \
+  -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'agents.enabled=false' \
+  --json --output-last-message "$log" - < "$prompt" > "$work/events.jsonl" 2> "$work/err.txt" || rc=$?
+env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/after.json" >/dev/null 2>&1 || true
+if [ -s "$work/after.json" ] && [ -n "${GH_TOKEN:-}" ]; then
+  python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$work/after.json" &&
+    bash engine/usage_push.sh "$work/after.json" usage-codex || true
+fi
+if [ "$rc" != 0 ]; then
+  if grep -qiE 'usage.limit.reached|rate.limit.(exceeded|reached)|hit your usage limit|out of credits' "$work/events.jsonl" "$work/err.txt"; then
+    python3 - "$work/after.json" > /tmp/codex_studio_reset <<'PY' || true
+import json, sys
+sys.path.insert(0, "engine")
+from studio_models import codex_retry_at
+try:
+    print(codex_retry_at(json.load(open(sys.argv[1]))))
+except (OSError, ValueError):
+    print(codex_retry_at({}))
+PY
+    echo "Codex usage limit reached." >> "$log"
+    exit 75
+  fi
+  tail -c 600 "$work/err.txt" >> "$log" 2>/dev/null || true
+  exit 1
+fi
+[ -s "$log" ] || { echo "Codex returned no message." > "$log"; exit 1; }
+exit 0
