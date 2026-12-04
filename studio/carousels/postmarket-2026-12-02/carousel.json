@@ -2,15 +2,409 @@
  "story": "postmarket-2026-12-02",
  "title": "The Sensex fell 1%. Who pushed it?",
  "facts": "studio/carousels/postmarket-2026-12-02/notes.md",
- "status": "cover options stage: slides 4-8 are built after the editor's pick",
+ "status": "built after the editor's cover pick (option a)",
  "slides": [
   {
    "type": "cover",
    "poster": "postmarket-2026-12-02-cover",
-   "title": "The Sensex fell 1%. Who pushed it?",
+   "look": "torch-creature-keep",
+   "slot": "signature",
+   "component": "HOOK",
+   "layout": "split-horizontal",
+   "medium": "editor-art",
+   "motif": "figure",
+   "source": "Editor art (bookmark 20261128-191440-shots-04, blue torch creature) upscaled x4, crown sunk into black, claim above",
+   "chromeInk": "light",
    "kicker": "2 December · Close",
-   "slot": "signature"
+   "title": "The Sensex fell 1%. Who pushed it?",
+   "sub": "",
+   "hold": 2.5,
+   "palette": {
+    "ground": "#000000",
+    "accent": "#FF9A1F"
+   },
+   "focal": "The creature's two frightened eyes over the torch",
+   "chromeColors": {
+    "wm": "#EEF5F8",
+    "brand": "#FF9A1F",
+    "swipe": "#EEF5F8"
+   },
+   "copy": [],
+   "coverTest": {
+    "claim": "The Sensex fell 1%. Who pushed it?",
+    "tension": "pushed",
+    "focal": "a worried blue furry creature's two huge eyes, a torch in its paw searching the dark",
+    "oneThing": "the Sensex fell about 1% on 2 December, a second day down, and the reasons came from outside",
+    "gap": "Who pushed it? — slide 2 gives the close, slide 3 the three outside pushes",
+    "typePx": 128,
+    "contrast": 15.0,
+    "score": 5,
+    "style": "3D character still (the editor's art kept), crown sinking into black, heavy grotesque claim above",
+    "mode": "keep",
+    "artMedium": "3d-render",
+    "base": "assets/art-x4.png",
+    "route": "as-is",
+    "routeWhy": "the picture already says the story (a frightened face searching with a torch on a bad day); it only needed the words",
+    "build": "reference",
+    "lineage": "bookmark 20261128-191440-shots-04 (blue creature with a torch) → the same picture upscaled x4, crown sunk into black, our claim above; note 'Bad day and looking for a reason': taken — the torch is the search for why the Sensex fell, answered on slides 2–3; added fur-cut numerals (slide 2) and the creature turned sideways sweeping its beam over the three pushes (slide 3)",
+    "artwork": {
+     "offered": 86,
+     "looked": "20261128-191440-shots-04, 20261128-191440-shots-47, 20261128-191440-shots-50",
+     "chose": "bm-20261128-191440-shots-04-postmarket-2026-12-02",
+     "why": "-04's note and picture are this day exactly: a bad day and looking for a reason (a 1% fall with outside causes); -47 (a mummy scaring a man) and -50 (a fight) shout a crash or a knockout, too loud for an orderly 1% slide; the dark blue set also sits in the colorist's petrol palette",
+     "taste": {
+      "from": [
+       "20261128-191440-shots-04",
+       "20261128-191440-shots-47"
+      ],
+      "took": "the 3D character's own light and lens for a/b; the 'who scared them' whodunnit mood for option c's line-up"
+     }
+    },
+    "world": {
+     "place": "a dark room where a frightened creature searches with a torch",
+     "number": "the 1% fall is the bad day it is looking into; on slide 2 each index's fall is a numeral cut from its fur, sized by the fall",
+     "props": "the torch beam = the search; on slide 3 it lands on the three outside pushes (US yield 5.06%, Brent $95, RBI on Friday)",
+     "headline": "The Sensex fell 1%. Who pushed it?"
+    },
+    "story": {
+     "news": "Sensex −1.0%, Nifty −0.9% on 2 Dec, a second day down after November's best month in six years; IT −2.2%; analysts point to US yields, oil and Friday's RBI decision",
+     "shows": "a worried creature with a torch looking for a reason in the dark",
+     "mode": "metaphor",
+     "why": "the fall is orderly but unsettling, and its causes are outside the room: the search is the story"
+    },
+    "inspiration": [
+     {
+      "ref": "bookmark 20261128-191440-shots-04",
+      "took": "the picture itself (keep), its light and mood",
+      "ours": "the claim, the date, the fur-cut data and the sideways echo on slide 3"
+     }
+    ]
+   }
+  },
+  {
+   "look": "creature-fur-numerals",
+   "slot": "data",
+   "component": "LOCK-IN",
+   "layout": "stack-top-left",
+   "medium": "editor-art",
+   "motif": "numeral",
+   "source": "editor-art: the creature's fur as the material of each closing figure, sized by its fall",
+   "chromeInk": "dark",
+   "art": "each index's fall set as a numeral cut from the creature's own fur, IT the biggest",
+   "copy": [
+    "The close, 2 December",
+    "A second day down.",
+    "After the Nifty's best month in six years, in November.",
+    "Nifty IT, the worst sector",
+    "−2.2%",
+    "Sensex",
+    "−1.0%",
+    "Nifty Midcap 100",
+    "−1.0%",
+    "Nifty 50",
+    "−0.9%",
+    "Nifty Smallcap 100",
+    "−0.4%"
+   ],
+   "cite": "notes.md rows 1 (Sensex −1.01%), 2 (Nifty −0.86%), 3 (IT −2.24%), 4 (Midcap −1.04%, Smallcap −0.42%), 7 (November rally)",
+   "palette": {
+    "ground": "#E3EEF5",
+    "accent": "#B85A00"
+   },
+   "chromeColors": {
+    "wm": "#0B2B38",
+    "brand": "#B85A00",
+    "swipe": "#0B2B38"
+   },
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-2.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "look": "creature-turned-beam",
+   "slot": "signature-follow",
+   "component": "BODY 1",
+   "layout": "split-vertical",
+   "medium": "editor-art",
+   "motif": "figure",
+   "source": "editor-art: the cover's creature rotated, peeking from the right edge, its beam sweeping the three pushes",
+   "chromeInk": "light",
+   "art": "the cover's creature turned on its side at the right edge, its torch lighting the three outside pushes",
+   "textOn": "gradient",
+   "follow": "own",
+   "followCarrier": "amber footer line on the petrol ground",
+   "followStyle": "amber-footer-no-arrow",
+   "coverEcho": {
+    "element": "the blue torch creature",
+    "cover": "frontal, torch pointed down into the dark",
+    "s3": "turned on its side, peeking in from the right edge, the beam swinging left",
+    "context": "its torch now lands on the three outside pushes the text names"
+   },
+   "copy": [
+    "Why it fell",
+    "Analysts point to three outside pushes.",
+    "5.06%",
+    "The US 10-year bond yield. Money leans back to America.",
+    "$95",
+    "Brent crude, a barrel. Dearer oil for India.",
+    "Friday",
+    "The RBI decides. Markets price a 0.50-point hike; most economists polled say 0.25.",
+    "Follow The Rupee Magazine. We find the reason behind every red day."
+   ],
+   "cite": "notes.md rows 5 (US 10-yr 5.06%), 6 (Brent about $95), 8 (RBI Friday, 50 bp priced vs 25 bp polled)",
+   "palette": {
+    "ground": "#0E3B4C",
+    "accent": "#FF9A1F"
+   },
+   "chromeColors": {
+    "wm": "#EEF5F8",
+    "brand": "#FF9A1F",
+    "swipe": "#EEF5F8"
+   },
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-3.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "look": "beam-diagonal-sectors",
+   "slot": "data",
+   "component": "REHOOK 1",
+   "layout": "diagonal",
+   "medium": "editor-art",
+   "motif": "split-screen",
+   "source": "editor-art: the creature's torch light as the divider between sold and held sectors",
+   "chromeInk": "dark",
+   "art": "a diagonal dark field with the creature's torch glow in it; sold sectors above, the two that held in the torch light below",
+   "copy": [
+    "Sectors at the close",
+    "Only two sectors held.",
+    "Sold",
+    "−2.2%",
+    "Nifty IT",
+    "−1.0%",
+    "Realty",
+    "−0.2%",
+    "Metal",
+    "Held, in the torch light",
+    "+0.1%",
+    "Auto",
+    "+0.03%",
+    "Healthcare"
+   ],
+   "cite": "Kotak Neo sector close (IT −2.24%, Realty −1.0%, Metal −0.2%, Auto +0.1%, Healthcare +0.03%) + Mint (IT about 2% down); notes.md row 3",
+   "palette": {
+    "ground": "#E3EEF5",
+    "accent": "#B85A00"
+   },
+   "chromeColors": {
+    "wm": "#0B2B38",
+    "brand": "#B85A00",
+    "swipe": "#0B2B38"
+   },
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-4.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "look": "creature-eye-over-deal-paper",
+   "wild": true,
+   "slot": "wild",
+   "component": "BODY 2",
+   "layout": "frame-in-frame",
+   "medium": "editor-art",
+   "motif": "document",
+   "source": "editor-art crop (the creature's eyes and torch) over a typeset deal paper",
+   "chromeInk": "light",
+   "art": "the creature's eyes and torch peeking over the top edge of a typeset deal paper on the dark set",
+   "copy": [
+    "The deal story",
+    "Tata Steel and APL Apollo, 1 December filing",
+    "₹28,000 cr deal scrapped",
+    "Stake buy cut from 26.38% to 16.47%.",
+    "The 26% open offer at ₹2,301.40 stays.",
+    "APL Apollo rose 5% at the high, then went flat.",
+    "It had fallen 22% on 23 November."
+   ],
+   "cite": "notes.md rows 10 (₹28,000 cr, 26.38% → 16.47%, open offer 26% at ₹2,301.40), 11 (APL Apollo +5% high, −22% on 23 Nov)",
+   "palette": {
+    "ground": "#0E3B4C",
+    "accent": "#19B3A6"
+   },
+   "chromeColors": {
+    "wm": "#EEF5F8",
+    "brand": "#FF9A1F",
+    "swipe": "#EEF5F8"
+   },
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-5.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "look": "beam-spotlight-names",
+   "slot": "explainer",
+   "component": "BODY 3",
+   "layout": "centered-poster",
+   "medium": "editor-art",
+   "motif": "lens",
+   "source": "editor-art: the creature's face lit by the beam at the foot; gainers in light, losers in shadow",
+   "chromeInk": "dark",
+   "art": "two panels, one pale and lit, one dark, the creature's face rising at the foot",
+   "copy": [
+    "Stocks in the news",
+    "Some stood in the light.",
+    "In the light",
+    "Trent",
+    "Adani Ports",
+    "Hindalco",
+    "In the dark",
+    "TCS",
+    "IndiGo",
+    "HCL Tech"
+   ],
+   "cite": "notes.md row 13 (Kotak Neo close: gainers Trent, Adani Ports, Hindalco; losers TCS, IndiGo, HCL Tech; Mint: TCS, HCL among laggards)",
+   "palette": {
+    "ground": "#E3EEF5",
+    "accent": "#0E7F78"
+   },
+   "chromeColors": {
+    "wm": "#0B2B38",
+    "brand": "#B85A00",
+    "swipe": "#0B2B38"
+   },
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-6.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "look": "evidence-tiles-eyes",
+   "slot": "proof",
+   "component": "CLOSING",
+   "layout": "cards-grid",
+   "medium": "editor-art",
+   "motif": "board",
+   "source": "editor-art crop (the creature's eyes) under four furniture tiles",
+   "chromeInk": "light",
+   "art": "four evidence tiles on the dark set, the creature's eyes looking up at them from the foot",
+   "copy": [
+    "What to carry into Friday",
+    "Four things stay on the board.",
+    "Rupee",
+    "₹92.98",
+    "Per US dollar, the weakest since 20 November.",
+    "Inflation",
+    "6.1%",
+    "October, above the RBI's 6% limit.",
+    "Gold, per 10 g",
+    "₹1.24 lakh",
+    "About 31% below the January peak.",
+    "The RBI",
+    "Friday",
+    "Rate decision, hike expected.",
+    "Friday, the RBI speaks."
+   ],
+   "cite": "notes.md rows 9 (rupee 92.98, weakest since 20 Nov), 8 (CPI 6.1% over 6% limit, RBI Friday), 12 (gold ~₹1.24 lakh, −31% from Jan peak)",
+   "palette": {
+    "ground": "#0E3B4C",
+    "accent": "#FF9A1F"
+   },
+   "chromeColors": {
+    "wm": "#EEF5F8",
+    "brand": "#FF9A1F",
+    "swipe": "#EEF5F8"
+   },
+   "cta": "Friday, the RBI speaks.",
+   "type": "clip",
+   "frame": 0,
+   "y": 0.5,
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-7.png",
+    "frame": 0,
+    "y": 0.5
+   }
+  },
+  {
+   "type": "end",
+   "look": "creature-rising-follow",
+   "slot": "follow",
+   "component": "CTA",
+   "layout": "statement",
+   "medium": "editor-art",
+   "motif": "type",
+   "source": "follow:own",
+   "follow": "own",
+   "art": "amber ground, the creature's brow and eyes rising from the bottom edge",
+   "line": "Every red day has a reason.",
+   "cta": "Follow The Rupee Magazine. We find it the day it happens.",
+   "palette": {
+    "ground": "#FF9A1F",
+    "accent": "#0B2B38"
+   },
+   "chromeInk": "dark",
+   "chromeColors": {
+    "wm": "#0B2B38",
+    "brand": "#0B2B38",
+    "swipe": "#0B2B38"
+   },
+   "copy": [
+    "Every red day has a reason.",
+    "Follow The Rupee Magazine. We find it the day it happens."
+   ],
+   "clip": {
+    "src": "studio/carousels/postmarket-2026-12-02/build/slide-8.png",
+    "frame": 0,
+    "y": 0.5
+   }
   }
  ],
- "caption": ""
+ "caption": "The Sensex fell 1%. Who pushed it?\n\nThe Sensex lost 1.0% and the Nifty 50 0.9% on 2 December, a second day down after November's best month in six years. Nifty IT fell 2.2%, the Nifty Midcap 100 1.0% and the Smallcap 100 0.4%. Only Auto and Healthcare held.\n\nAnalysts point to three outside pushes: the US 10-year yield near 5.06%, Brent near $95 a barrel, and Friday's RBI decision, where markets price a 0.50-point hike and most economists polled say 0.25.\n\nTata Steel scrapped its ₹28,000 crore deal for APL Apollo: the stake buy shrinks from 26.38% to 16.47%, and the 26% open offer at ₹2,301.40 stays.\n\nThe rupee closed at 92.98 per dollar, gold is about ₹1.24 lakh per 10 g, and October inflation was 6.1%.\n\nEvery red day has a reason. Follow The Rupee Magazine. Not investment advice.",
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": 3,
+  "REHOOK 1": 4,
+  "BODY 2": 5,
+  "BODY 3": 6,
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "fonts": {
+  "head": "Cabinet Grotesk",
+  "body": "Satoshi"
+ },
+ "supersample": 2,
+ "acronyms": [
+  "RBI",
+  "IT",
+  "US",
+  "bp",
+  "NSE",
+  "CPI",
+  "HCL",
+  "TCS"
+ ]
 }

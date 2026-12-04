@@ -32,18 +32,22 @@
   {
    "stage": "unblocked",
    "at": "2026-12-04T05:38:47Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-04T05:42:03Z"
   }
  ],
  "command": "/postmarket 2026-12-02",
  "pipeline": "carousel",
  "status": "open",
- "stage": "options",
- "next": "editor picks cover option; then slides 4-8, audit, desk",
- "updated": "2026-12-04T05:38:47Z",
+ "stage": "slides",
+ "next": "carousel.py, review, loop",
+ "updated": "2026-12-04T05:42:03Z",
  "branch": "main",
  "where": "github",
- "agent": "poster-artist",
- "progress": "",
+ "agent": "engine",
+ "progress": "slides 2-8 built",
  "cost": {
   "session_pct": 0.0,
   "weekly_pct": 0.0,

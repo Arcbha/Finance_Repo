@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>The Sensex fell 1%. Who pushed it? — slides 2–8 (option a, the creature's artist)</title>
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<!-- One artist's series after the cover: every slide is a new piece cut from the editor's blue torch creature (bookmark
+     20261128-191440-shots-04, x4 Real-ESRGAN pixels): its fur as the material of the numerals, its torch beam as the light,
+     its eyes and brow as crops. No drawn figure. Colours: color.json only. -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;display:none;font-family:'Satoshi',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.s.on{display:block}
+.k{position:absolute;left:72px;top:150px;font:700 28px/1 'Satoshi',Arial,sans-serif;white-space:nowrap}
+.h{position:absolute;left:72px;font-family:'Cabinet Grotesk',Arial,sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.02}
+.b{position:absolute;font:500 34px/1.22 'Satoshi',Arial,sans-serif}
+.fig{font-family:'Cabinet Grotesk',Arial,sans-serif;font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.fur{background:url(/studio/posters/postmarket-2026-12-02-cover/assets/fur-dark.png) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+.art{position:absolute;background-image:url(/studio/posters/postmarket-2026-12-02-cover/assets/art-x4.png);background-repeat:no-repeat;background-size:100% 100%}
+
+#s2{background:linear-gradient(180deg,#E3EEF5 0,#D5E5EF 100%);color:#0B2B38}
+#s2 .k{color:#B85A00}
+#s2 .h{top:196px;font-size:92px;white-space:nowrap}
+#s2 .sub{left:72px;top:306px;width:900px}
+#s2 .lab{position:absolute;left:72px;font:700 30px/1 'Satoshi',Arial,sans-serif;white-space:nowrap}
+#s2 .fig{position:absolute;right:66px}
+
+#s3{background:#0E3B4C;color:#EEF5F8}
+#s3 .art{left:330px;top:120px;width:982px;height:1275px;background-image:url(/studio/posters/postmarket-2026-12-02-cover/assets/art-rot.png);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 27%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 27%),linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-composite:intersect}
+#s3 .k{color:#FF9A1F}
+#s3 .h{top:194px;width:470px;font-size:66px;line-height:1.04}
+#s3 .f{position:absolute;left:72px;font:800 58px/1 'Cabinet Grotesk',Arial,sans-serif;color:#FF9A1F;white-space:nowrap}
+#s3 .c{position:absolute;left:72px;width:430px;font:500 30px/1.22 'Satoshi',Arial,sans-serif;color:#EEF5F8}
+#s3 .foot{position:absolute;left:72px;top:1150px;width:520px;font:700 28px/1.25 'Satoshi',Arial,sans-serif;color:#FF9A1F}
+
+#s4{background:#E3EEF5;color:#0B2B38}
+#s4 .k{color:#B85A00}
+#s4 .h{top:196px;font-size:88px;width:936px}
+#s4 .dark{position:absolute;inset:0;background:#0E3B4C;clip-path:polygon(0 930px,1080px 700px,1080px 1350px,0 1350px)}
+#s4 .art{left:-20px;top:900px;width:1100px;height:848px;
+  -webkit-mask-image:linear-gradient(90deg,#000 10%,transparent 70%),linear-gradient(180deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 10%,transparent 70%),linear-gradient(180deg,transparent 0,#000 30%);mask-composite:intersect;opacity:.55}
+#s4 .row{position:absolute;white-space:nowrap}
+#s4 .nm{font:700 34px/1 'Satoshi',Arial,sans-serif}
+#s4 .pc{font:900 74px/1 'Cabinet Grotesk',Arial,sans-serif;letter-spacing:-.03em}
+#s4 .tag{position:absolute;font:700 28px/1 'Satoshi',Arial,sans-serif;white-space:nowrap}
+
+#s5{background:#0E3B4C;color:#EEF5F8}
+#s5 .k{color:#EEF5F8;z-index:2;text-shadow:0 2px 12px #0E3B4C}
+#s5 .art{left:-330px;top:-560px;width:1700px;height:1310px;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+#s5 .paper{position:absolute;left:72px;top:520px;width:936px;height:610px;background:#F4F9FB;color:#0B2B38;transform:rotate(-1.4deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#s5 .paper .t{position:absolute;left:48px;white-space:nowrap}
+#s5 .ph{font:700 28px/1 'Satoshi',Arial,sans-serif;color:#0E7F78}
+#s5 .pr{font:700 34px/1.2 'Satoshi',Arial,sans-serif}
+#s5 .pv{font:900 70px/1 'Cabinet Grotesk',Arial,sans-serif;letter-spacing:-.03em}
+#s5 .rule{position:absolute;left:48px;width:840px;height:2px;background:#0B2B38;opacity:.2}
+
+#s6{background:#E3EEF5;color:#0B2B38}
+#s6 .k{color:#0E7F78}
+#s6 .h{top:196px;font-size:88px;width:936px}
+#s6 .lit{position:absolute;left:0;top:560px;width:540px;height:790px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8))}
+#s6 .shadow{position:absolute;left:540px;top:560px;width:540px;height:790px;background:#0E3B4C}
+#s6 .nm{position:absolute;white-space:nowrap;font:800 56px/1.1 'Cabinet Grotesk',Arial,sans-serif;letter-spacing:-.015em}
+#s6 .tag{position:absolute;font:700 28px/1 'Satoshi',Arial,sans-serif}
+#s6 .art{left:0;top:1000px;width:1080px;height:832px;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+
+#s7{background:#0E3B4C;color:#EEF5F8}
+#s7 .k{color:#FF9A1F}
+#s7 .h{top:196px;font-size:80px;width:936px}
+#s7 .art{left:-210px;top:900px;width:1500px;height:1156px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+#s7 .tile{position:absolute;background:#F4F9FB;color:#0B2B38;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+#s7 .tile .a{position:absolute;left:28px;top:24px;font:700 28px/1 'Satoshi',Arial,sans-serif;color:#B85A00;white-space:nowrap}
+#s7 .tile .v{position:absolute;left:28px;top:70px;font:900 72px/1 'Cabinet Grotesk',Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+#s7 .tile .d{position:absolute;left:28px;top:160px;width:400px;font:500 28px/1.2 'Satoshi',Arial,sans-serif}
+#s7 .close{position:absolute;left:72px;top:1130px;font:800 72px/1 'Cabinet Grotesk',Arial,sans-serif;color:#FF9A1F;white-space:nowrap;text-shadow:0 4px 24px rgba(14,59,76,.9)}
+
+#s8{background:#FF9A1F;color:#0B2B38}
+#s8 .line{position:absolute;left:72px;top:200px;width:936px;font:800 96px/1.02 'Cabinet Grotesk',Arial,sans-serif;letter-spacing:-.015em}
+#s8 .art{left:-260px;top:900px;width:1600px;height:1233px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}
+#s8 .plate{position:absolute;left:72px;top:620px;width:936px;padding:36px 40px;background:#0B2B38;color:#EEF5F8}
+#s8 .fh{font:800 52px/1.05 'Cabinet Grotesk',Arial,sans-serif;color:#FF9A1F}
+#s8 .fs{margin-top:14px;font:500 30px/1.25 'Satoshi',Arial,sans-serif;color:#EEF5F8}
+</style></head><body>
+
+<section class="s" id="s2">
+  <div class="k">The close, 2 December</div>
+  <div class="h">A second day down.</div>
+  <div class="b sub">After the Nifty's best month in six years, in November.</div>
+  <div class="lab" style="top:590px">Nifty IT, the worst sector</div>
+  <div class="fig fur" style="top:408px;font-size:228px">−2.2%</div>
+  <div class="lab" style="top:740px">Sensex</div>
+  <div class="fig fur" style="top:652px;font-size:134px">−1.0%</div>
+  <div class="lab" style="top:892px">Nifty Midcap 100</div>
+  <div class="fig fur" style="top:804px;font-size:134px">−1.0%</div>
+  <div class="lab" style="top:1034px">Nifty 50</div>
+  <div class="fig fur" style="top:956px;font-size:124px">−0.9%</div>
+  <div class="lab" style="top:1124px">Nifty Smallcap 100</div>
+  <div class="fig fur" style="top:1098px;font-size:72px">−0.4%</div>
+</section>
+
+<section class="s" id="s3">
+  <div class="art"></div>
+  <div class="k">Why it fell</div>
+  <div class="h">Analysts point to three outside pushes.</div>
+  <div class="f" style="top:452px">5.06%</div>
+  <div class="c" style="top:518px">The US 10-year bond yield. Money leans back to America.</div>
+  <div class="f" style="top:662px">$95</div>
+  <div class="c" style="top:728px">Brent crude, a barrel. Dearer oil for India.</div>
+  <div class="f" style="top:872px">Friday</div>
+  <div class="c" style="top:938px">The RBI decides. Markets price a 0.50-point hike; most economists polled say 0.25.</div>
+  <div class="foot">Follow The Rupee Magazine. We find the reason behind every red day.</div>
+</section>
+
+<section class="s" id="s4">
+  <div class="k">Sectors at the close</div>
+  <div class="h">Only two sectors held.</div>
+  <div class="dark"></div>
+  <div class="art"></div>
+  <div class="tag" style="left:72px;top:420px;color:#B85A00">Sold</div>
+  <div class="row" style="left:72px;top:474px"><span class="pc" style="color:#E5483A">−2.2%</span></div>
+  <div class="row" style="left:72px;top:556px"><span class="nm">Nifty IT</span></div>
+  <div class="row" style="left:420px;top:474px"><span class="pc" style="color:#E5483A">−1.0%</span></div>
+  <div class="row" style="left:420px;top:556px"><span class="nm">Realty</span></div>
+  <div class="row" style="left:740px;top:474px"><span class="pc" style="color:#E5483A">−0.2%</span></div>
+  <div class="row" style="left:740px;top:556px"><span class="nm">Metal</span></div>
+  <div class="tag" style="left:72px;top:1040px;color:#FF9A1F">Held, in the torch light</div>
+  <div class="row" style="left:72px;top:1094px"><span class="pc" style="color:#19B3A6">+0.1%</span></div>
+  <div class="row" style="left:72px;top:1176px"><span class="nm" style="color:#EEF5F8">Auto</span></div>
+  <div class="row" style="left:430px;top:1094px"><span class="pc" style="color:#19B3A6">+0.03%</span></div>
+  <div class="row" style="left:430px;top:1176px"><span class="nm" style="color:#EEF5F8">Healthcare</span></div>
+</section>
+
+<section class="s" id="s5">
+  <div class="art"></div>
+  <div class="k">The deal story</div>
+  <div class="paper">
+    <div class="t ph" style="top:40px">Tata Steel and APL Apollo, 1 December filing</div>
+    <div class="t pv" style="top:92px">₹28,000 cr deal scrapped</div>
+    <div class="rule" style="top:190px"></div>
+    <div class="t pr" style="top:222px">Stake buy cut from 26.38% to 16.47%.</div>
+    <div class="t pr" style="top:290px">The 26% open offer at ₹2,301.40 stays.</div>
+    <div class="rule" style="top:366px"></div>
+    <div class="t pr" style="top:398px">APL Apollo rose 5% at the high, then went flat.</div>
+    <div class="t pr" style="top:466px">It had fallen 22% on 23 November.</div>
+  </div>
+</section>
+
+<section class="s" id="s6">
+  <div class="k">Stocks in the news</div>
+  <div class="h">Some stood in the light.</div>
+  <div class="lit"></div><div class="shadow"></div>
+  <div class="art"></div>
+  <div class="tag" style="left:72px;top:608px;color:#0E7F78">In the light</div>
+  <div class="nm" style="left:72px;top:680px">Trent</div>
+  <div class="nm" style="left:72px;top:780px">Adani Ports</div>
+  <div class="nm" style="left:72px;top:880px">Hindalco</div>
+  <div class="tag" style="left:612px;top:608px;color:#FF9A1F">In the dark</div>
+  <div class="nm" style="left:612px;top:680px;color:#EEF5F8">TCS</div>
+  <div class="nm" style="left:612px;top:780px;color:#EEF5F8">IndiGo</div>
+  <div class="nm" style="left:612px;top:880px;color:#EEF5F8">HCL Tech</div>
+</section>
+
+<section class="s" id="s7">
+  <div class="art"></div>
+  <div class="k">What to carry into Friday</div>
+  <div class="h">Four things stay on the board.</div>
+  <div class="tile" style="left:72px;top:380px;width:456px;height:230px"><div class="a">Rupee</div><div class="v">₹92.98</div><div class="d">Per US dollar, the weakest since 20 November.</div></div>
+  <div class="tile" style="left:552px;top:380px;width:456px;height:230px"><div class="a">Inflation</div><div class="v">6.1%</div><div class="d">October, above the RBI's 6% limit.</div></div>
+  <div class="tile" style="left:72px;top:640px;width:456px;height:230px"><div class="a">Gold, per 10 g</div><div class="v">₹1.24 lakh</div><div class="d">About 31% below the January peak.</div></div>
+  <div class="tile" style="left:552px;top:640px;width:456px;height:230px"><div class="a">The RBI</div><div class="v">Friday</div><div class="d">Rate decision, hike expected.</div></div>
+  <div class="close">Friday, the RBI speaks.</div>
+</section>
+
+<section class="s" id="s8">
+  <div class="line">Every red day has a reason.</div>
+  <div class="art"></div>
+  <div class="plate"><div class="fh">Follow The Rupee Magazine</div><div class="fs">We find it the day it happens.</div></div>
+</section>
+
+<script>
+window.show = n => { document.querySelectorAll('.s').forEach(e=>e.classList.remove('on')); document.getElementById('s'+n).classList.add('on'); };
+show(2);
+</script></body></html>
