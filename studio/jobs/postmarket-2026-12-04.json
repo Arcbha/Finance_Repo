@@ -1,162 +1,171 @@
 {
-  "id": "postmarket-2026-12-04",
-  "started": "2026-12-04T11:32:19Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-04T11:32:19Z",
-      "note": "/postmarket 2026-12-04"
-    },
-    {
-      "stage": "gather",
-      "at": "2026-12-04T11:32:30Z"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-04T11:35:32Z"
-    },
-    {
-      "stage": "cover-concepts",
-      "at": "2026-12-04T11:36:14Z"
-    },
-    {
-      "stage": "desk",
-      "at": "2026-12-04T11:37:06Z"
-    },
-    {
-      "stage": "cover-concepts",
-      "at": "2026-12-04T11:37:28Z"
-    },
-    {
-      "stage": "palette",
-      "at": "2026-12-04T11:38:31Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-04T11:42:01Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-04T12:06:13Z",
-      "note": "Phase B provider error: Claude poster-artist reported a model other than Opus."
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-04T13:17:58Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-04T13:18:06Z"
-    },
-    {
-      "stage": "cover-options",
-      "at": "2026-12-04T13:18:19Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-04T13:18:26Z",
-      "note": "COVER OPTIONS postmarket-2026-12-04: two covers in RM Inbox"
-    },
-    {
-      "stage": "unblocked",
-      "at": "2026-12-04T14:00:11Z"
-    },
-    {
-      "stage": "cover-art",
-      "at": "2026-12-04T14:00:11Z"
-    },
-    {
-      "stage": "cover-loop",
-      "at": "2026-12-04T14:11:00Z"
-    },
-    {
-      "stage": "slides",
-      "at": "2026-12-04T14:13:54Z"
-    },
-    {
-      "stage": "spacing",
-      "at": "2026-12-04T14:14:58Z"
-    },
-    {
-      "stage": "render",
-      "at": "2026-12-04T14:15:02Z"
-    },
-    {
-      "stage": "review",
-      "at": "2026-12-04T14:15:47Z"
-    },
-    {
-      "stage": "fixes-1",
-      "at": "2026-12-04T14:16:53Z"
-    },
-    {
-      "stage": "render-fixes-1",
-      "at": "2026-12-04T14:21:43Z"
-    },
-    {
-      "stage": "fixes-2",
-      "at": "2026-12-04T14:22:39Z"
-    },
-    {
-      "stage": "spacing-final",
-      "at": "2026-12-04T14:24:07Z"
-    },
-    {
-      "stage": "render-final",
-      "at": "2026-12-04T14:24:14Z"
-    },
-    {
-      "stage": "review-final",
-      "at": "2026-12-04T14:24:54Z"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-04T14:25:18Z",
-      "note": "Editor selected cover a. Final eight-slide render, freshness, spacing and desk review passed after two batched audit rounds."
-    }
+ "id": "postmarket-2026-12-04",
+ "started": "2026-12-04T11:32:19Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-04T11:32:19Z",
+   "note": "/postmarket 2026-12-04"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-04T11:32:30Z"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-04T11:35:32Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-04T11:36:14Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-04T11:37:06Z"
+  },
+  {
+   "stage": "cover-concepts",
+   "at": "2026-12-04T11:37:28Z"
+  },
+  {
+   "stage": "palette",
+   "at": "2026-12-04T11:38:31Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-04T11:42:01Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-04T12:06:13Z",
+   "note": "Phase B provider error: Claude poster-artist reported a model other than Opus."
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-04T13:17:58Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-04T13:18:06Z"
+  },
+  {
+   "stage": "cover-options",
+   "at": "2026-12-04T13:18:19Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-04T13:18:26Z",
+   "note": "COVER OPTIONS postmarket-2026-12-04: two covers in RM Inbox"
+  },
+  {
+   "stage": "unblocked",
+   "at": "2026-12-04T14:00:11Z"
+  },
+  {
+   "stage": "cover-art",
+   "at": "2026-12-04T14:00:11Z"
+  },
+  {
+   "stage": "cover-loop",
+   "at": "2026-12-04T14:11:00Z"
+  },
+  {
+   "stage": "slides",
+   "at": "2026-12-04T14:13:54Z"
+  },
+  {
+   "stage": "spacing",
+   "at": "2026-12-04T14:14:58Z"
+  },
+  {
+   "stage": "render",
+   "at": "2026-12-04T14:15:02Z"
+  },
+  {
+   "stage": "review",
+   "at": "2026-12-04T14:15:47Z"
+  },
+  {
+   "stage": "fixes-1",
+   "at": "2026-12-04T14:16:53Z"
+  },
+  {
+   "stage": "render-fixes-1",
+   "at": "2026-12-04T14:21:43Z"
+  },
+  {
+   "stage": "fixes-2",
+   "at": "2026-12-04T14:22:39Z"
+  },
+  {
+   "stage": "spacing-final",
+   "at": "2026-12-04T14:24:07Z"
+  },
+  {
+   "stage": "render-final",
+   "at": "2026-12-04T14:24:14Z"
+  },
+  {
+   "stage": "review-final",
+   "at": "2026-12-04T14:24:54Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T14:25:18Z",
+   "note": "Editor selected cover a. Final eight-slide render, freshness, spacing and desk review passed after two batched audit rounds."
+  },
+  {
+   "stage": "rate",
+   "at": "2026-12-04T14:29:36Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T14:30:29Z",
+   "note": "Recorded loved rating, palette feedback and carousel exemplar. Publication unknown."
+  }
+ ],
+ "command": "/postmarket 2026-12-04",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-04T14:30:29Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "learner",
+ "progress": "1/1",
+ "heartbeat": "2026-12-04T12:05:32Z",
+ "cost": {
+  "session_pct": 51.0,
+  "weekly_pct": 3.0,
+  "account": "main",
+  "accounts": [
+   "main",
+   "B"
   ],
-  "command": "/postmarket 2026-12-04",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-04T14:25:18Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "desk-editor",
-  "progress": "8/8",
-  "heartbeat": "2026-12-04T12:05:32Z",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 51.0,
     "weekly_pct": 3.0,
-    "account": "main",
-    "accounts": [
-      "main",
-      "B"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 51.0,
-        "weekly_pct": 3.0,
-        "minutes": 15.8
-      },
-      "B": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.1
-      }
-    },
-    "tokens": {
-      "input": 230,
-      "output": 78926,
-      "cache_read": 11845933,
-      "cache_write": 434918,
-      "total": 12360007
-    },
-    "minutes": 15.9,
-    "failovers": 2,
-    "finished": "2026-12-04T14:23:39+00:00",
-    "kind": "revise",
-    "total_pct": 83.0,
-    "runs": 2
-  }
+    "minutes": 15.8
+   },
+   "B": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "minutes": 0.1
+   }
+  },
+  "tokens": {
+   "input": 230,
+   "output": 78926,
+   "cache_read": 11845933,
+   "cache_write": 434918,
+   "total": 12360007
+  },
+  "minutes": 15.9,
+  "failovers": 2,
+  "finished": "2026-12-04T14:23:39+00:00",
+  "kind": "revise",
+  "total_pct": 83.0,
+  "runs": 2
+ }
 }

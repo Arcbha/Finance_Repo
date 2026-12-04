@@ -4,6 +4,10 @@ Read in full before concepting (poster-artist, director, every cover and slide a
 not rules. `/rate` with verdict **loved** appends one entry (newest first, keep the last 12): post · what it did · the editor's words.
 A pattern here is a direction to grow, never a template — make the next one better or different, never a copy.
 
+- **postmarket-2026-12-04 — "Banks rallied after the RBI raised rates."** The editor's photographed iridescent Esc key became a
+  6.00% key, with the policy rate printed in the perspective of the cap. The key press carried the cover loop, three keys showed
+  the index gains, and overlapping exposures showed the half-point hike. The legend swap gave the reference photo a job in
+  the story while retaining its sheen and tight crop. Editor: "loved".
 - **midday-2026-12-02 — RBI Friday, "25 or 50, who pays?"** Deep dive in keep mode: the editor's 3D isometric home room, upscaled
   and cut from its studio ground, sits on a butter deposit-slip ground under a two-weight headline; the room is the household that
   pays the EMI (₹788 a month for the second 25 bps), berry accent. The story is a split between two bills, told with the editor's own
