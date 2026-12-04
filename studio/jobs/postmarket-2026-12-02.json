@@ -1,66 +1,71 @@
 {
-  "id": "postmarket-2026-12-02",
-  "started": "2026-12-02T11:48:43Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-02T11:48:43Z",
-      "note": "/postmarket 2026-12-02"
-    },
-    {
-      "stage": "picks",
-      "at": "2026-12-02T11:50:32Z"
-    },
-    {
-      "stage": "colour",
-      "at": "2026-12-02T11:51:50Z"
-    },
-    {
-      "stage": "options",
-      "at": "2026-12-02T12:13:52Z"
-    },
-    {
-      "stage": "blocked",
-      "at": "2026-12-02T12:13:54Z",
-      "note": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)"
-    }
+ "id": "postmarket-2026-12-02",
+ "started": "2026-12-02T11:48:43Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-02T11:48:43Z",
+   "note": "/postmarket 2026-12-02"
+  },
+  {
+   "stage": "picks",
+   "at": "2026-12-02T11:50:32Z"
+  },
+  {
+   "stage": "colour",
+   "at": "2026-12-02T11:51:50Z"
+  },
+  {
+   "stage": "options",
+   "at": "2026-12-02T12:13:52Z"
+  },
+  {
+   "stage": "blocked",
+   "at": "2026-12-02T12:13:54Z",
+   "note": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)"
+  },
+  {
+   "stage": "adopted",
+   "at": "2026-12-04T05:38:47Z",
+   "note": "from main into main"
+  }
+ ],
+ "command": "/postmarket 2026-12-02",
+ "pipeline": "carousel",
+ "status": "blocked",
+ "stage": "options",
+ "next": "editor picks cover option; then slides 4-8, audit, desk",
+ "updated": "2026-12-04T05:38:47Z",
+ "branch": "main",
+ "where": "github",
+ "agent": "poster-artist",
+ "progress": "",
+ "blocked": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)",
+ "cost": {
+  "session_pct": 0.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "B",
+   "main"
   ],
-  "command": "/postmarket 2026-12-02",
-  "pipeline": "carousel",
-  "status": "blocked",
-  "stage": "options",
-  "next": "editor picks cover option; then slides 4-8, audit, desk",
-  "updated": "2026-12-02T12:13:54Z",
-  "branch": "main",
-  "where": "github",
-  "agent": "poster-artist",
-  "progress": "",
-  "blocked": "COVER OPTIONS postmarket-2026-12-02: three options x first 3 slides are in RM Inbox -> Studio -> Cover options; pick one (the studio's pick, a, is used after 60 min)",
-  "cost": {
+  "by_account": {
+   "B": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "B",
-      "main"
-    ],
-    "by_account": {
-      "B": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.0
-      },
-      "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.0
-      }
-    },
-    "minutes": 0.0,
-    "failovers": 1,
-    "finished": "2026-12-03T16:28:12+00:00",
-    "kind": "revise",
-    "total_pct": 32.0,
-    "runs": 7
-  }
+    "minutes": 0.0
+   },
+   "main": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "minutes": 0.0
+   }
+  },
+  "minutes": 0.0,
+  "failovers": 1,
+  "finished": "2026-12-03T16:28:12+00:00",
+  "kind": "revise",
+  "total_pct": 32.0,
+  "runs": 7
+ }
 }
