@@ -1,0 +1,8 @@
+# Freshness brief · 4 December close
+
+- Five-post comparison: the 2 December mascot uses an oversize face and flashlight glow. The 2 December rates post uses isometric house cutaways and giant amounts. Buffett uses a cutout portrait over a busy collage. The 1 December close uses a rider on a stepped data wall. The 30 November open uses a horizon disc and a cliff crossing.
+- Across the five, prominent numerals stacked under top headlines, data bars, and repeated picture scraps at the foot do much of the visual work.
+- The ledger lists no formally resting elements. For these covers, set aside giant faces, figure-on-a-cliff compositions, stepped chart walls, the house cutaway, and horizon or dawn imagery. Reserve the clock for the date label.
+- **Packaging photograph.** `20261128-191440-shots-46` makes the folds and sidewall of one package the subject. Keep those pixels and work the RBI’s 6% into the printed face. Use the box’s structural tension to support the bank rally headline without drawing a chart.
+- **Single key under load.** `20261130-173110-shots-02` gives one oversized keycap an oblique, near-macro crop. Rework the key into a 6% policy control, with the upward lift of bank shares in the headline. Use a studio ground and avoid the prior miniature room or machine scenes.
+- **Letterpress at street level.** Start from the photographed oversized printed letter on the palms in the taste sheet. Treat 6% as real ink on a single policy broadside and shoot the folded edge obliquely against a cropped bank frontage. Use real photo/print pixels and no newspaper masthead, frame grid, or radial glow.

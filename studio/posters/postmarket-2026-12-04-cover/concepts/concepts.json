@@ -1,0 +1,49 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The 6% key",
+   "idea": "The editor's iridescent keycap, reimagined: its old Esc legend becomes 6.00% in the key's own thin sans, set into the cap's perspective in lamp yellow. A rate hike is one key the RBI pressed; the headline names the twist that followed.",
+   "beats": "Better than the reference in one named way: the printed face now carries the story's figure in the plastic's own perspective, and the black void becomes the spruce vault ground. The key bleeds off the lower right as one decisive object.",
+   "html": "a.html",
+   "mode": "reimagine",
+   "from": "editor-art",
+   "route": "mix",
+   "medium": "photographed iridescent keycap (editor art, upscaled ×4 → cleaned → ×2)",
+   "base": "assets/key-spruce.png",
+   "layout": "diagonal-object-bleed",
+   "motif": "object",
+   "focal": "the 6.00% legend on the key's face",
+   "fonts": {"display": "Geist 300/600", "body": "Satoshi 600"},
+   "typePx": 124,
+   "lineage": "bm-20261130-173110-shots-02 (editor keycap) → kept single key, oblique top-down crop, oil-slick sheen, falloff to void; fresh: legend Esc → 6.00%, void → spruce ground",
+   "assets": [{"file": "assets/key-original.jpg", "source": "bookmarks/20261130-173110-shots-02/01.jpg (editor bookmark, 370×432)", "marks": "share-icon UI circle (top right) and Esc legend removed on the ×4 (key-clean-x4.png); no signature/watermark found"}],
+   "newMove": "legend-swap-on-photographed-key",
+   "loop": "the key acts, framing fixed: press down mid-loop (sidewall shrinks, sheen slides), spring back past rest and settle; never a zoom"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Lift to floor 6",
+   "idea": "The rate becomes a floor number: a real photographed brass lift panel in an old building, cropped tight on its 7-6-5-4 column, printed as a two-ink riso on spruce stock. The 6 button is lit in lamp ink; an engraved plate beside it reads 5.50 → 6.00. The hike and the banks' ride up are one trip in one machine.",
+   "beats": "Wild because nothing in the editor's art or recent covers is a building's machinery: real patinated brass, not a chart, carries the number; the riso misregistration turns a phone photo into a print; the composition is a tall full-bleed column with the headline low, the opposite of a's floating object.",
+   "html": "c.html",
+   "from": "story",
+   "route": "mix",
+   "medium": "real photo (Wikimedia Commons) → ×4 upscale → two-ink riso (jade #0E5C50 + lamp #FFD23F) on spruce stock",
+   "base": "assets/panel-riso.png",
+   "layout": "full-bleed-low-band",
+   "motif": "lift-panel",
+   "focal": "the lit 6 button",
+   "fonts": {"display": "Big Shoulders Display 700/800", "body": "Satoshi 600"},
+   "typePx": 150,
+   "lineage": "own idea from the story (COVER-PLAYBOOK §10); taste from the sheet: single photographed object, macro crop, one printed face carrying the word",
+   "assets": [{"file": "assets/panel-original.jpg", "source": "https://commons.wikimedia.org/wiki/File:Al_Iskandar_Al_Akbar_Street_-_elevator_buttons_in_a_building.jpg", "licence": "CC BY 4.0", "marks": "crop excludes the OTIS maker plate and the handwritten graffiti; no watermark or signature in the frame"}],
+   "newMove": "riso-on-dark-stock with a solid-ink lit button",
+   "loop": "floor lamp travels 5 → 6 (lamp ink fills the 6 button from the 5), glow pulses, a reflection band slides down the brass; framing fixed"
+  }
+ ],
+ "chosen": "a",
+ "why": "The cover is on the editor's art (rule: a when the cover is editor art), and all 4 picks logged in cover-picks.jsonl went to a (the wild option did win premarket-2026-12-02, per LOVED.md, so c is built to the same floor). Both options are built to the same floor so either can be finished."
+}

@@ -102,11 +102,21 @@ def cover_checkpoint(slug):
     entry = next((item for item in json.loads(index_path.read_text()).get("carousels", [])
                   if item.get("slug") == slug), {})
     options = (entry.get("coverOptions") or {}).get("options", [])
-    if entry.get("audit") != "CHOOSE" or len(options) != 3:
+    if entry.get("audit") != "CHOOSE":
+        return False
+    if len(options) == 2:
+        if {(option.get("id"), option.get("kind")) for option in options} != {
+            ("a", "same-art"), ("c", "wild")
+        }:
+            return False
+        stills_per_option = 1
+    elif len(options) == 3:
+        stills_per_option = 3  # Previously rendered three-cover checkpoints.
+    else:
         return False
     for option in options:
         paths = [option.get("src"), *option.get("slides", [])]
-        if len(paths) != 3 or not all(path and (ROOT / path).is_file() for path in paths):
+        if len(paths) != stills_per_option or not all(path and (ROOT / path).is_file() for path in paths):
             return False
     return True
 

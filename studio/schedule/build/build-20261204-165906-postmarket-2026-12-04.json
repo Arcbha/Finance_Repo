@@ -3,9 +3,41 @@
   "kind": "postmarket",
   "note": "Editor asked for the post-market post at 17:00 IST (the 15:20 timer was off). Two-cover SOP from 2026-12-04 (COVER-PLAYBOOK §11): covers a + c only, then stop at the cover options.",
   "added": "2026-12-04T16:59:06+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "chat",
   "started": "2026-12-04T17:00:36+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus",
+    "colorist": "opus"
+  },
+  "error": "Claude poster-artist reported a model other than Opus.",
+  "finished": "2026-12-04T17:36:23+05:30",
+  "cost": {
+    "session_pct": 32.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 32.0,
+        "weekly_pct": 3.0,
+        "minutes": 30.0
+      }
+    },
+    "tokens": {
+      "input": 12529,
+      "output": 76015,
+      "cache_read": 10195650,
+      "cache_write": 340722,
+      "total": 10624916
+    },
+    "minutes": 30.0,
+    "failovers": 0,
+    "finished": "2026-12-04T12:06:10+00:00",
+    "kind": "postmarket"
+  }
 }

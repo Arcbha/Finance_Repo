@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- option c · wild · "Lift to floor 6" — a real photographed brass lift panel (Wikimedia Commons, Al Iskandar Al Akbar
+     Street) cropped tight on its 7-6-5-4 column, upscaled ×4, printed as a two-ink riso on spruce stock (jade + lamp yellow);
+     the 6 button lit in lamp ink. layout: full-bleed-low-band · motif: lift-panel · fonts: Big Shoulders Display + Satoshi -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#072E2A}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Satoshi',Arial,sans-serif}
+.panel{position:absolute;left:0;top:0;width:1080px;height:1350px;display:block}
+.band{position:absolute;left:0;right:0;top:720px;bottom:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(7,46,42,0.78) 26%,rgba(7,46,42,0.78) 100%)}
+.date{position:absolute;left:72px;top:136px;padding:12px 18px;background:rgba(7,46,42,0.78);border:1px solid rgba(243,247,238,0.18);
+  font-family:'Satoshi',Arial,sans-serif;font-weight:600;font-size:30px;line-height:1;letter-spacing:0.06em;text-transform:uppercase;color:#FFD23F}
+/* engraved step plate, set on the brass beside the lit button */
+.plate{position:absolute;left:72px;top:640px;padding:14px 22px 12px;background:rgba(7,46,42,0.78);border:1px solid rgba(243,247,238,0.18);
+  font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:700;font-size:58px;line-height:1;letter-spacing:0.04em;color:#9FC9BC;
+  text-shadow:0 1px 0 rgba(243,247,238,0.18),0 -1px 0 #072E2A}
+.plate em{font-style:normal;color:#FFD23F}
+.head{position:absolute;left:72px;top:836px;width:940px;font-family:'Big Shoulders Display',Arial,sans-serif;font-weight:800;
+  font-size:150px;line-height:0.9;letter-spacing:0.005em;text-transform:uppercase;color:#F3F7EE}
+.head b{font-weight:800;color:#FFD23F}
+</style></head>
+<body><div class="stage">
+  <img class="panel" src="../assets/panel-riso.png" alt="" data-t="object" data-asset="Wikimedia Commons: Al Iskandar Al Akbar Street - elevator buttons in a building.jpg (CC BY 4.0), upscaled, riso">
+  <div class="band"></div>
+  <div class="date" data-t="chrome">4 December · Close</div>
+  <div class="plate" data-t="figure" data-cite="RBI resolution prid=64116; Mint 4 Dec 2026">5.50 → <em>6.00</em></div>
+  <div class="head" id="h1" data-t="headline" data-hero>Banks <b>rallied</b><br>after the RBI<br>raised rates</div>
+</div>
+<script>
+window.posterReady = async () => { await PK.fonts(); };
+</script>
+</body></html>
