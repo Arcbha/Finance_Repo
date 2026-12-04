@@ -10,6 +10,8 @@ else
 fi
 umask 077
 rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
+  "$RUNNER_TEMP/codex-before.json" "$RUNNER_TEMP/codex-studio-usage.json" "$RUNNER_TEMP/codex-measurements.json" \
+  "$RUNNER_TEMP/codex-studio-events.jsonl" \
   "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl"
 live=
 role_server=

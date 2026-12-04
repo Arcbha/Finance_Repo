@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 5
     concurrency:
       group: rm-codex-account
-      cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 1, lfs: false, persist-credentials: false, sparse-checkout: "engine" }

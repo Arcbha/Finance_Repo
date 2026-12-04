@@ -207,19 +207,31 @@ checks for queued work and retries whose reset has passed. Edition schedules sti
 when new pre-market, midday, post-market, and evening requests are created.
 
 Studio → Analytics reads `studio/carousel-usage.json` from the private finance repository. Its
-version 1 `runs` object uses the request ID and attempt number as the key. Each entry contains
-its completion time, post slug and title, format, build status and model measurements. Retries,
-cover continuations and revisions contribute to the same post. The ledger keeps 90 days of
-new measurements and groups by IST in the app. Earlier builds have no model breakdown.
+version 1 `runs` object keys each entry by request ID and attempt number. Each entry includes its
+completion time, post, format, status, phase, and measurements. First builds, cover selection,
+revisions and continuations each get their own reading, including failed attempts. The app totals
+them per post, and counts a live attempt once when its final entry arrives. The ledger keeps 90 days.
 
-While a build runs, its measurements so far go into `live.json` on the `live` branch every 40 s and the Analytics tab shows them as a running build; the ledger entry is final when the run finishes.
+The dedicated Codex account is shared by Build Now, Studio Chat, Top 5 and provider trials. Their
+jobs use the same GitHub Actions concurrency queue. They run one at a time, and up to 100 jobs
+can wait. Keep other clients off that dedicated login while measurements are in use. GitHub
+cannot serialize activity outside this repository.
 
-Claude and Codex session percentages come from the change in the shared 5-hour allowance.
-For a mixed-model run the app marks estimated splits based on provider-reported model cost
-weights (Claude) or observed model tokens (Codex). It shows unallocated account usage when
-the model split cannot be supported, and missing readings when a window resets during a build.
-DeepSeek records API tokens and the observed balance change in its original currency. Concurrent
-account activity can affect the sampled quota and balance changes.
+The studio runner samples the account immediately before and after its Codex work. The
+`codex-account` row records a measured 5-hour quota percentage only when both samples have the
+same reset time and the remaining quota did not increase. If the window resets or a reading is
+missing, the attempt shows the reason and remains in the coverage count. Totals sum the measured
+attempts in percentage points. The dashboard average uses fully measured posts.
+
+Sol and Astra rows carry countable tokens from their turn and session logs. The collector takes
+one source for each thread, uses cumulative deltas for session logs and flags gaps it can detect.
+The measured account quota stays at the account level. Legacy model quota attributions and
+unallocated percentages remain visible as historical data and do not enter new account totals.
+Live builds show tokens collected so far and wait for the final quota reading.
+
+Claude keeps its separately measured 5-hour usage. The app labels mixed-model estimates when it
+splits a Claude reading using provider-reported model cost weights. DeepSeek records API tokens
+and the observed balance change in its original currency.
 
 ## Turning posts off · artwork from bookmarks · Claude accounts (editor 2026-11-27)
 

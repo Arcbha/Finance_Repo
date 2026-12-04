@@ -28,6 +28,9 @@ permissions:
   actions: write
 jobs:
   build:
+    concurrency:
+      group: rm-codex-account
+      queue: max
     runs-on: ubuntu-24.04          # pinned: ubuntu-latest moved to 26.04, where Playwright 1.56 cannot install chromium deps (E-049)
     timeout-minutes: 150
     env:
