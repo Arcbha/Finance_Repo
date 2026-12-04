@@ -6,14 +6,20 @@
    "stage": "start",
    "at": "2026-12-04T05:57:58Z",
    "note": "/deepdive-menu midday 2026-12-03"
+  },
+  {
+   "stage": "desk-picks",
+   "at": "2026-12-04T05:59:17Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-03",
  "pipeline": "carousel",
  "status": "open",
- "stage": "start",
- "next": "gather",
- "updated": "2026-12-04T05:57:58Z",
+ "stage": "desk-picks",
+ "next": "desk picks",
+ "updated": "2026-12-04T05:59:17Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "desk-editor",
+ "progress": ""
 }
