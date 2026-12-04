@@ -152,7 +152,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("provider", choices=("codex", "deepseek"))
     parser.add_argument("output", type=Path)
-    parser.add_argument("--access-only", action="store_true", help="use external Codex access-token auth")
+    parser.add_argument("--access-only", action="store_true", help="read using a temporary Codex login without its refresh token")
     args = parser.parse_args()
     snapshot = usage_snapshot(args.provider, args.access_only)
     args.output.write_text(json.dumps(snapshot, indent=2) + "\n")
