@@ -1,9 +1,9 @@
 {
   "date": "2026-12-04",
   "edition": "midday",
-  "status": "chosen",
-  "made": "2026-12-04T12:23:51+05:30",
-  "decide_by": "2026-12-04T12:30:00+05:30",
+  "status": "menu",
+  "made": "2026-12-04T12:34:08+05:30",
+  "decide_by": null,
   "excluded": [
     {
       "subject": "RBI's second straight hike: repo at 6%",
@@ -45,9 +45,9 @@
       "lens": "stock",
       "subject": "KSH International",
       "title": "Copper Can Reprice KSH International’s ₹1,850 Crore Deal",
-      "why_today": "KSH International moved higher in early Friday trading after disclosing a specialised wire supply deal with Virginia Transformer Corporation.",
-      "angle": "Show why copper and currency can move the contract’s rupee value, and how shipment timing governs when sales reach the accounts.",
-      "not_a_repeat": "This fresh North American transformer supply contract is distinct from the recent deep-dive selections.",
+      "why_today": "KSH International rose in Friday’s early trade after disclosing a supply contract for transformer wire with Virginia Transformer Corporation.",
+      "angle": "Explain how copper prices and exchange rates can change the rupee value of the wire contract, then show what shipments and margins would reveal about its contribution to earnings.",
+      "not_a_repeat": "The Virginia Transformer Corporation agreement disclosed Thursday is a fresh company story and distinct from the past week’s deep-dive subjects.",
       "figures": [
         "Approximately ₹1,850 crore in contract value, subject to copper prices and exchange rates",
         "Three-year supply contract"
@@ -67,10 +67,10 @@
       "id": "c2",
       "lens": "macro",
       "subject": "Reserve Bank of India’s December rate decision",
-      "title": "Reserve Bank Raises Rates as Growth Strengthens",
+      "title": "What October Reveals About December’s Rate Hike",
       "why_today": "The Reserve Bank of India raised its policy rate on Friday while lifting its forecast for real growth this fiscal year.",
-      "angle": "Use the gap between loan resets and deposit repricing to explain why the same policy hike can raise home-loan costs and affect bank margins at different speeds.",
-      "not_a_repeat": "The week’s rate-hike preview and yesterday’s menu make this the one repeat exception: the decision is now official and the focus is how it reaches borrowers and bank earnings.",
+      "angle": "Compare what happened to rates on new and existing loans and deposits after October’s hike, then show which bank numbers would test whether December’s bigger move is reaching customers faster.",
+      "not_a_repeat": "The December decision is the sole repeat exception. The earlier dive explained reset timing. This one tests actual repricing after October’s hike against what to watch after December’s decision.",
       "figures": [
         "50-basis-point December hike to a 6% policy repo rate",
         "7.5% revised FY27 real GDP growth forecast",
@@ -78,8 +78,8 @@
       ],
       "sources": [
         {
-          "outlet": "The Economic Times",
-          "url": "https://economictimes.indiatimes.com/news/economy/indicators/rbi-mpc-meeting-2026-malhotra-co-flag-an-el-nino-sized-cloud-over-indias-growth-and-inflation-outlook/articleshow/136439062.cms"
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/rbi-mpc-meeting-rbi-raises-repo-rate-by-50-bps-to-6-second-straight-hike-announced-by-governor-sanjay-malhotra-11796355957851.html"
         },
         {
           "outlet": "Reserve Bank of India",
@@ -91,10 +91,10 @@
       "id": "c3",
       "lens": "sector",
       "subject": "Indian electricity exchanges",
-      "title": "Electricity Exchanges Face a Split in Demand",
-      "why_today": "November’s electricity-market figures put exchange trading in focus on Friday as Indian Energy Exchange reported higher overall volume and dearer next-day power than a year earlier.",
-      "angle": "Explain why a distributor could trade closer to delivery when demand is uncertain, and why the amount of power traded and the price per unit tell investors different things about an exchange’s fee income.",
-      "not_a_repeat": "A recent menu floated broad electricity demand without selecting it, while this candidate focuses on how traders use exchange products and how exchanges get paid.",
+      "title": "Power Got Dearer on Both Exchange Markets",
+      "why_today": "Indian Energy Exchange’s November report showed trading volumes rose and power cost more than a year earlier in both its next-day and real-time markets.",
+      "angle": "Explain how distributors buy power in advance and top up closer to delivery, then show why the volumes going through each market and the prices traders pay have different implications for exchange fees.",
+      "not_a_repeat": "An earlier menu floated nationwide electricity demand; this follows the exchange’s trading mix and fee income using the newly released November volumes.",
       "figures": [
         "13,606 million electricity units traded at Indian Energy Exchange in November, up 19.3% year on year",
         "₹4.09 per unit in the day-ahead market versus ₹3.07 a year earlier",
@@ -115,9 +115,9 @@
       "id": "c4",
       "lens": "stock",
       "subject": "INOX India",
-      "title": "INOX India Bets on the Launchpad",
-      "why_today": "INOX India is in focus on Friday after signing an agreement with Gujarat for proposed investment in launch and testing equipment.",
-      "angle": "Follow the money from equipment that handles extremely cold liquids at launch sites to the orders and factory spending investors would need to see next.",
+      "title": "INOX India’s Launchpad Bet Starts With Factory Spending",
+      "why_today": "INOX India’s Thursday filing puts its proposed investment with Gujarat in focus during Friday’s session.",
+      "angle": "Show what ground equipment does at rocket launch and test sites, and which customer orders and spending milestones would turn the factory plan into a business.",
       "not_a_repeat": "This candidate follows INOX India’s proposed plant expansion and space-ground equipment, a different business from the recent defence and aerospace subjects.",
       "figures": [
         "₹500 crore proposed investment",
@@ -131,41 +131,6 @@
         {
           "outlet": "INOX India filing to NSE",
           "url": "https://nsearchives.nseindia.com/corporate/KAMLESHS_03122026161934_SEPressReleaseIntimationIIL03122026.pdf#page=2"
-        }
-      ]
-    },
-    {
-      "id": "c5",
-      "lens": "sector",
-      "subject": "Indian two-wheelers",
-      "title": "Two-Wheeler Shipments Split After the Festive Rush",
-      "why_today": "Friday’s industry read shows softer November shipments and puts the spotlight back on what happened at the showroom during the festive period.",
-      "angle": "Compare Hero MotoCorp and TVS Motor’s November shipments to show why the industry average can mask a difference in what dealers ordered from each manufacturer.",
-      "not_a_repeat": "This looks at dealer inventory and two-wheeler sales, away from the recent aviation and industrial themes.",
-      "figures": [
-        "529,066 Hero MotoCorp domestic two-wheeler dispatches in November",
-        "400,526 TVS Motor domestic two-wheeler sales in November"
-      ],
-      "sources": [
-        {
-          "outlet": "ETAuto",
-          "url": "https://auto.economictimes.indiatimes.com/news/industry/two-wheeler-sales-decline-1-2-in-november-to-1-74-million-units/136437951"
-        },
-        {
-          "outlet": "Hero MotoCorp filing to NSE",
-          "url": "https://nsearchives.nseindia.com/corporate/HEROMOTO_01122026161824_StxintimationPR01122026.pdf"
-        },
-        {
-          "outlet": "TVS Motor filing to NSE",
-          "url": "https://nsearchives.nseindia.com/corporate/TVSMOTOR_01122026125810_TVSMNOVPRESSRELEASESGD.pdf"
-        },
-        {
-          "outlet": "NDTV Profit",
-          "url": "https://www.ndtvprofit.com/business/tvs-motor-company-november-sales-total-dispatches-rise-12-yoy-to-5-81-lakh-units-ev-sales-jump-54-12400763/amp/1"
-        },
-        {
-          "outlet": "ETAuto",
-          "url": "https://auto.economictimes.indiatimes.com/amp/news/two-wheelers/hero-motocorps-domestic-dispatches-declines-7-3-to-5-29-lakh-units-in-november/136330007"
         }
       ]
     }

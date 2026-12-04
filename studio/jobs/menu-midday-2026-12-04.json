@@ -26,13 +26,38 @@
   {
    "stage": "done",
    "at": "2026-12-04T06:55:50Z"
+  },
+  {
+   "stage": "start",
+   "at": "2026-12-04T06:59:50Z",
+   "note": "/deepdive-menu midday 2026-12-04"
+  },
+  {
+   "stage": "gather",
+   "at": "2026-12-04T06:59:52Z"
+  },
+  {
+   "stage": "candidates",
+   "at": "2026-12-04T06:59:59Z"
+  },
+  {
+   "stage": "desk-picks",
+   "at": "2026-12-04T07:02:32Z"
+  },
+  {
+   "stage": "verify",
+   "at": "2026-12-04T07:04:19Z"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T07:04:19Z"
   }
  ],
  "command": "/deepdive-menu midday 2026-12-04",
  "pipeline": "carousel",
  "status": "done",
  "stage": "done",
- "updated": "2026-12-04T06:55:50Z",
+ "updated": "2026-12-04T07:04:19Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
