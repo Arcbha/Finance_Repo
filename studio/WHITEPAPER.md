@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-01 16:15 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-04 02:21 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -65,7 +65,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 #### Schedule · artwork shelf · pre-market post (editor, 2026-11-25)
 - Artwork saved for a later post (chat, or a bookmark picked in RM Inbox): `python3 engine/schedule.py art add <file> --use-on <date|next> --slot premarket|postmarket|any --for cover|wild|slide|any --note "…"`; a run takes it with `art pick` + `art use <id> <slug>` (→ `studio/editor-assets/<slug>/`).
 - A post planned for later (chat or RM Inbox → Schedule): `python3 engine/schedule.py add <kind> --at "YYYY-MM-DD HH:MM"` (IST) [--link] [--brief] [--art]; from the chat also a one-shot scheduled task at that minute running `/run-due`.
-- **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run with Claude account failover (`engine/claude_run.sh`, secrets `CLAUDE_TOKEN_A`/`_B`) and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
+- **Carousels from the app** (editor 2026-11-26): every carousel action is a build-now request (build, pre/post now, Top 5 → carousel, Fix, rate, answer, retry; hourly GitHub scheduler for scheduled carousel kinds), run through `studio/model-routing.json` and auto-retry after a limit; RM Inbox's live bar reads the `live` branch.
 - Post-market post (editor 2026-11-26, time 2026-11-27): `/postmarket` at 15:20 IST on market days (switch: RM Inbox → Pre & Post; closing figures confirmed after 15:30): news since the open → the session's 4–5 events + tomorrow's set-up → carousel; artwork slot `postmarket`.
 - **Four posts a day** (editor 2026-11-27): pre-market 07:00, **midday deep dive** (menu 11:30 → your pick or the top pick → build 12:30; runs every day, weekends and NSE holidays included — editor 2026-11-29), post-market 15:20, **evening deep dive** (menu 18:30 → build 19:30).
 - Pre-market post: `/premarket` runs by itself at 07:00 IST on market days (GitHub `schedule.yml` + the RM kick scheduled task → build-now; `/run-due` no longer runs it): ET + Mint section feeds since the last close (`engine/morning.py`, no general Google News since 2026-11-26) → 4–5 picks for traders/investors → carousel → RM Inbox.
