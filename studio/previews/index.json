@@ -362,6 +362,116 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-04",
+   "kind": "carousel",
+   "title": "Copper can reprice KSH International’s ₹1,850 crore deal",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-04-cover/concepts/a.jpg",
+     "full": "studio/posters/midday-2026-12-04-cover/concepts/a.jpg"
+    },
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-04-cover/concepts/a-2.jpg",
+     "full": "studio/posters/midday-2026-12-04-cover/concepts/a-2.jpg"
+    },
+    {
+     "type": "image",
+     "src": "studio/posters/midday-2026-12-04-cover/concepts/a-3.jpg",
+     "full": "studio/posters/midday-2026-12-04-cover/concepts/a-3.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-04T07:33:27Z",
+   "created": "2026-12-04T07:09:53Z",
+   "coverOptions": {
+    "poster": "midday-2026-12-04-cover",
+    "chosen": "a",
+    "why": "On the editor's art (keep mode) — the floor the editor already likes; cover-picks.jsonl shows the editor took option a on the last two cover-option runs. The copper-ribbon head and KSH's copper strips on a pale studio ground are one material and one light, so the whole post can stay with one artist. Artwork share stays above 60 % (7 of the last 10).",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Wrapped in copper",
+      "idea": "The editor's copper-wrapped head is the deal: you cannot read its face yet, because copper and the rupee are wrapped around it. The ribbon the head is bound in is the same copper the KSH strips are made of.",
+      "beats": [
+       "Head only, cut from the screenshot and upscaled ×4; screenshot chrome, the original poster's words, handle, page pill, asterisks and the scribbled white label tapes removed (inpainted -clean copy).",
+       "Head large, three-quarter, bleeding off the bottom right; its loose copper strips fan behind it as in the original.",
+       "Claim set in the picture's own type style (heavy geometric sans, tight tracking, two weights): 'Copper can reprice' heavy over 'KSH International’s ₹1,850 crore deal.' lighter, top-left, ≥120 px on the heavy line.",
+       "One focal point: the wrapped face. Gap to slide 2: whose deal, and what's under the wrap?"
+      ],
+      "src": "studio/posters/midday-2026-12-04-cover/concepts/a.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-04-cover/concepts/a-2.jpg",
+       "studio/posters/midday-2026-12-04-cover/concepts/a-3.jpg"
+      ]
+     },
+     {
+      "id": "b",
+      "kind": "new-palette",
+      "title": "Wrapped in copper · patina",
+      "idea": "Option a's art, composition and pages, the same pixels recoloured into the colorist's second palette (gradient map on the wrap's luminance, the strips and ground remapped). Brief: the same copper seen another way — e.g. aged over the contract's three years — so the metal still reads as metal.",
+      "beats": [
+       "a.html / a-2.html / a-3.html reused with palette b tokens; the head, ribbon and KSH conductor crops gradient-mapped in numpy, never redrawn.",
+       "Highlights on the ribbon kept (luminance preserved) so the gloss and the 3D form survive the remap."
+      ],
+      "src": "studio/posters/midday-2026-12-04-cover/concepts/b.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-04-cover/concepts/b-2.jpg",
+       "studio/posters/midday-2026-12-04-cover/concepts/b-3.jpg"
+      ]
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The invoice is printed on the insulation",
+      "idea": "KSH's own paper-insulated winding wire, photographed straight: one kraft insulation tape is peeled off the bundle and runs across the frame as the contract itself, printed on the paper — and where it's peeled, the bare copper underneath shows. The price of the deal literally sits on top of the copper.",
+      "beats": [
+       "Base: KSH's official paper-insulated wire photo, upscaled ×4, straight runs only (no coil silhouette); the copper conductor photo composited where the paper is peeled.",
+       "Riso pass (two-ink misregistration, kraft grain from library textures) over the whole frame so photo + print read as one printed object.",
+       "Claim printed along the peeled kraft strip in a condensed letterpress face, the strip crossing the frame on a diagonal; '₹1,850 crore' inside the claim, never an isolated giant numeral.",
+       "Wild because the product's own insulation becomes the contract document — the story's material is the poster's paper."
+      ],
+      "src": "studio/posters/midday-2026-12-04-cover/concepts/c.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-04-cover/concepts/c-2.jpg",
+       "studio/posters/midday-2026-12-04-cover/concepts/c-3.jpg"
+      ]
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 35.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 35.0,
+      "weekly_pct": 3.0,
+      "minutes": 18.2
+     }
+    },
+    "tokens": {
+     "input": 206,
+     "output": 97056,
+     "cache_read": 9866448,
+     "cache_write": 331788,
+     "total": 10295498
+    },
+    "minutes": 18.2,
+    "failovers": 0,
+    "finished": "2026-12-04T07:33:11+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "postmarket-2026-12-02",
    "kind": "carousel",
    "title": "The Sensex fell 1%. Who pushed it?",

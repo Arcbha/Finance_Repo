@@ -1,0 +1,90 @@
+{
+  "id": "midday-2026-12-04",
+  "started": "2026-12-04T07:09:53Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-04T07:09:53Z",
+      "note": "/deepdive midday 2026-12-04"
+    },
+    {
+      "stage": "story",
+      "at": "2026-12-04T07:09:58Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-04T07:10:11Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-04T07:12:30Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-04T07:12:44Z"
+    },
+    {
+      "stage": "cover-concepts",
+      "at": "2026-12-04T07:13:51Z"
+    },
+    {
+      "stage": "palette",
+      "at": "2026-12-04T07:16:49Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-04T07:21:54Z"
+    },
+    {
+      "stage": "cover-options-build",
+      "at": "2026-12-04T07:22:27Z"
+    },
+    {
+      "stage": "options-render",
+      "at": "2026-12-04T07:33:14Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-04T07:33:37Z",
+      "note": "COVER OPTIONS midday-2026-12-04: three options in RM Inbox"
+    }
+  ],
+  "command": "/deepdive midday 2026-12-04",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "options-render",
+  "next": "Verify nine stills and save the Studio checkpoint",
+  "updated": "2026-12-04T07:33:37Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "3/8",
+  "heartbeat": "2026-12-04T07:26:38Z",
+  "blocked": "COVER OPTIONS midday-2026-12-04: three options in RM Inbox",
+  "cost": {
+    "session_pct": 35.0,
+    "weekly_pct": 3.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 35.0,
+        "weekly_pct": 3.0,
+        "minutes": 18.2
+      }
+    },
+    "tokens": {
+      "input": 206,
+      "output": 97056,
+      "cache_read": 9866448,
+      "cache_write": 331788,
+      "total": 10295498
+    },
+    "minutes": 18.2,
+    "failovers": 0,
+    "finished": "2026-12-04T07:33:11+00:00",
+    "kind": "midday"
+  }
+}

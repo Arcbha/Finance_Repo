@@ -1,0 +1,115 @@
+{
+ "slug": "midday-2026-12-04-cover",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-12-04",
+ "stage": "phase-b · 9 stills built (cover + slides 2-3 per option); loop code in a.html/b.html/c.html, not shot",
+ "claim": "Copper can reprice KSH International’s ₹1,850 crore deal.",
+ "news": "KSH International signed a three-year supply of magnet winding wire to Virginia Transformer (US + Mexico), approx. ₹1,850 crore, a value the filing says moves with copper prices and exchange rates.",
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "editor-art",
+   "title": "Wrapped in copper",
+   "art": "bm-20261126-205945-shots-any-2026-12-04",
+   "mode": "keep",
+   "artMedium": "3D render — a head bound in glossy copper-peach ribbon, flat copper strips behind, white studio ground",
+   "idea": "The editor's copper-wrapped head is the deal: you cannot read its face yet, because copper and the rupee are wrapped around it. The ribbon the head is bound in is the same copper the KSH strips are made of.",
+   "beats": [
+    "Head only, cut from the screenshot and upscaled ×4; screenshot chrome, the original poster's words, handle, page pill, asterisks and the scribbled white label tapes removed (inpainted -clean copy).",
+    "Head large, three-quarter, bleeding off the bottom right; its loose copper strips fan behind it as in the original.",
+    "Claim set in the picture's own type style (heavy geometric sans, tight tracking, two weights): 'Copper can reprice' heavy over 'KSH International’s ₹1,850 crore deal.' lighter, top-left, ≥120 px on the heavy line.",
+    "One focal point: the wrapped face. Gap to slide 2: whose deal, and what's under the wrap?"
+   ],
+   "loop": "The head's own strips act: the loose strips at the neck swing out and one ribbon peels off the brow and sweeps across the upper third (≥10 % of frame at peak), then winds back; cut-out layers at different speeds, framing fixed, no zoom, type still.",
+   "arc": "wrapped face (can't read the deal) → the wrap laid flat as the contract's ribbon → the wrap pulled into real wire: longer bill, same margin per tonne",
+   "html": "a.html",
+   "slidesPlan": {
+    "1": "concepts/a.html — cover as above.",
+    "2": "concepts/a-2.html — split-horizontal. Top: the NSE filing screenshot (names KSH International + Virginia Transformer Corporation). Bottom band: a horizontal crop of the wrap's ribbon texture running edge to edge; the parties and scope on it — US + Mexico operations · three years · magnet winding wire · approx. ₹1,850 crore. Fact: order-scope, order-value.",
+    "3": "concepts/a-3.html — coverEcho: the same head, turned to profile (mirrored crop), one ribbon unwinding from the brow and pulled taut across the slide where it becomes KSH's real copper conductor (official photo, ×4, composited in the same light). The long strip = the bill rising with copper; a short marked length at its end stays the same = earnings per tonne can hold. artFact copper-works. Subtle footer: 'Follow The Rupee Magazine for what transformer-wire orders really earn.'"
+   },
+   "slides": [
+    "a-2.html",
+    "a-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-04-cover/concepts/a.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-04-cover/concepts/a-2.jpg",
+    "studio/posters/midday-2026-12-04-cover/concepts/a-3.jpg"
+   ]
+  },
+  {
+   "id": "b",
+   "kind": "new-palette",
+   "from": "editor-art",
+   "title": "Wrapped in copper · patina",
+   "palette": "b",
+   "idea": "Option a's art, composition and pages, the same pixels recoloured into the colorist's second palette (gradient map on the wrap's luminance, the strips and ground remapped). Brief: the same copper seen another way — e.g. aged over the contract's three years — so the metal still reads as metal.",
+   "beats": [
+    "a.html / a-2.html / a-3.html reused with palette b tokens; the head, ribbon and KSH conductor crops gradient-mapped in numpy, never redrawn.",
+    "Highlights on the ribbon kept (luminance preserved) so the gloss and the 3D form survive the remap."
+   ],
+   "loop": "same as a",
+   "arc": "as a",
+   "html": "b.html",
+   "slidesPlan": {
+    "1": "concepts/b.html — a's cover in palette b",
+    "2": "concepts/b-2.html — a-2 recoloured",
+    "3": "concepts/b-3.html — a-3 recoloured (the KSH conductor gets the same map so the strip and the wire stay one material)"
+   },
+   "slides": [
+    "b-2.html",
+    "b-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-04-cover/concepts/b.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-04-cover/concepts/b-2.jpg",
+    "studio/posters/midday-2026-12-04-cover/concepts/b-3.jpg"
+   ]
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The invoice is printed on the insulation",
+   "idea": "KSH's own paper-insulated winding wire, photographed straight: one kraft insulation tape is peeled off the bundle and runs across the frame as the contract itself, printed on the paper — and where it's peeled, the bare copper underneath shows. The price of the deal literally sits on top of the copper.",
+   "beats": [
+    "Base: KSH's official paper-insulated wire photo, upscaled ×4, straight runs only (no coil silhouette); the copper conductor photo composited where the paper is peeled.",
+    "Riso pass (two-ink misregistration, kraft grain from library textures) over the whole frame so photo + print read as one printed object.",
+    "Claim printed along the peeled kraft strip in a condensed letterpress face, the strip crossing the frame on a diagonal; '₹1,850 crore' inside the claim, never an isolated giant numeral.",
+    "Wild because the product's own insulation becomes the contract document — the story's material is the poster's paper."
+   ],
+   "world": {
+    "place": "the winding bench where conductor is wrapped in paper",
+    "number": "approx. ₹1,850 crore printed on the insulation tape",
+    "props": "bare copper showing where the paper is peeled; a second thin tape reading 'copper · exchange rate' at the strip's end",
+    "headline": "Copper can reprice KSH International’s ₹1,850 crore deal."
+   },
+   "loop": "The peeled strip unpeels further across the lower half (≥10 % of frame), exposing more copper, then lays back down; the strands of the fanned bundle shift at different speeds; framing fixed, no zoom.",
+   "arc": "price printed on the paper over copper → the contract pasted on the tape → peel more: more copper, longer bill, same margin per tonne",
+   "html": "c.html",
+   "slidesPlan": {
+    "1": "concepts/c.html — cover as above.",
+    "2": "concepts/c-2.html — the filing screenshot tipped onto the kraft strip like a printed proof pasted on the tape (not a white card: kraft mount, riso edge); parties + scope printed along the strip.",
+    "3": "concepts/c-3.html — coverEcho: the same bundle, paper peeled much further, more copper bared and the printed strip twice as long (the bill rises with copper); a short ruled section labelled 'per tonne' keeps its length. Subtle follow footer in the accent."
+   },
+   "slides": [
+    "c-2.html",
+    "c-3.html"
+   ],
+   "src": "studio/posters/midday-2026-12-04-cover/concepts/c.jpg",
+   "slides_src": [
+    "studio/posters/midday-2026-12-04-cover/concepts/c-2.jpg",
+    "studio/posters/midday-2026-12-04-cover/concepts/c-3.jpg"
+   ]
+  }
+ ],
+ "chosen": "a",
+ "why": "On the editor's art (keep mode) — the floor the editor already likes; cover-picks.jsonl shows the editor took option a on the last two cover-option runs. The copper-ribbon head and KSH's copper strips on a pale studio ground are one material and one light, so the whole post can stay with one artist. Artwork share stays above 60 % (7 of the last 10).",
+ "ceiling": "Better than the reference in one named way: the wrap now means something — it unwinds into real copper wire on slide 3 and carries the bill-vs-per-tonne point, where the original was a decorative head.",
+ "doubts": [
+  "a/b slide 3 'new pose' is a mirrored/profile crop + composite unwinding strip; a truly new pose would need a stage3d rebuild of the wrapped head — say if that is wanted.",
+  "Source is a screenshot: head ≈ 650 px wide → ×4 upscale; the white label tapes carry scribbled text and must be inpainted (E-056)."
+ ]
+}
