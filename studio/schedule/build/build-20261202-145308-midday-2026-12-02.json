@@ -3,7 +3,7 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-02T14:53:08+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "kicked_at": "2026-12-02T14:53:08+05:30",
@@ -11,40 +11,44 @@
   "attempts": 11,
   "account": "B",
   "retry_at": "2026-12-04T11:38:02+05:30",
-  "finished": "2026-12-04T10:38:08+05:30",
+  "finished": "2026-12-04T13:08:01+05:30",
   "cost": {
     "session_pct": 2.0,
     "weekly_pct": 0.0,
-    "account": "B",
+    "account": "main",
     "accounts": [
-      "main",
-      "B"
+      "B",
+      "main"
     ],
     "by_account": {
-      "main": {
-        "session_pct": 2.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.3
-      },
       "B": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
         "minutes": 0.0
+      },
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
       }
     },
     "tokens": {
-      "input": 10,
-      "output": 1302,
-      "cache_read": 237776,
-      "cache_write": 43672,
-      "total": 282760
+      "input": 18,
+      "output": 2893,
+      "cache_read": 445845,
+      "cache_write": 56036,
+      "total": 504792
     },
-    "minutes": 0.3,
+    "minutes": 0.6,
     "failovers": 1,
-    "finished": "2026-12-04T05:08:02+00:00",
+    "finished": "2026-12-04T07:37:45+00:00",
     "kind": "revise",
-    "total_pct": 95.0,
-    "runs": 36
+    "total_pct": 117.0,
+    "runs": 39
   },
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "error": "midday-2026-12-02 · revise · audit PASS (saved render, no failed gates) · Friday’s RBI call: 25 or 50, who pays? (option a recorded)"
 }

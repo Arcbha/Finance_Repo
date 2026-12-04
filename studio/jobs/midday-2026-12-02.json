@@ -97,31 +97,37 @@
   "agent": "engine",
   "progress": "",
   "cost": {
-    "session_pct": 17.0,
-    "weekly_pct": 1.0,
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
+      "B",
       "main"
     ],
     "by_account": {
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
       "main": {
-        "session_pct": 17.0,
-        "weekly_pct": 1.0,
-        "minutes": 16.4
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
       }
     },
     "tokens": {
-      "input": 216,
-      "output": 43833,
-      "cache_read": 6360559,
-      "cache_write": 360034,
-      "total": 6764642
+      "input": 18,
+      "output": 2893,
+      "cache_read": 445845,
+      "cache_write": 56036,
+      "total": 504792
     },
-    "minutes": 16.4,
-    "failovers": 0,
-    "finished": "2026-12-04T05:32:52+00:00",
+    "minutes": 0.6,
+    "failovers": 1,
+    "finished": "2026-12-04T07:37:45+00:00",
     "kind": "revise",
-    "total_pct": 115.0,
-    "runs": 38
+    "total_pct": 117.0,
+    "runs": 39
   }
 }
