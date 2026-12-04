@@ -50,3 +50,9 @@ Every multi-step run (`/reel`, `/carousel`, `/poster`, `/study`, long fixes) is 
 - **Never automatic:** paid credits (ElevenLabs, OpenRouter), the editor's sign-offs and colour without `color.json`.
   A resumed run that reaches one does `jobs.py block <id> "<question>"`, notifies, and stops; the editor answers,
   then `/resume`.
+
+### Daily News carousel
+
+The Add → News form can submit `kind: "carousel"` with `newsSlides` in `meta.json`. It is an ordered array of one to seven
+`{headline, content, visual}` items, where `visual` is `"infographic"` or `"background"`. The queue still uses the normal
+carousel request and the renderer reads the slide inputs from the inbox metadata. See `engine/CAROUSEL.md` for the build.
