@@ -350,9 +350,10 @@ No `new-palette` option and no slide 2/3 stills before the pick (`concepts.json`
 `poster.py concepts` fails otherwise). One palette from the colorist (a short brief: reshape 1–3 library palettes, no second palette).
 Then `python3 engine/carousel.py <slug> --options` and `jobs.py block <job> "COVER OPTIONS <slug>: …"` — the run stops. The pick (the
 editor's tap, or the studio's pick after 60 min — `jobs.py autoqueue`) arrives as build-now revise "Cover option <id>" and the run continues:
-1. **Opus (poster-artist):** finishes the chosen cover, then draws **slide 2 and slide 3** as signature pieces in the chosen option's look
-   (slide 3 keeps the follow footer and the cover's character back in a new pose, §9) — the only other Opus work after the pick.
-2. **Sol (coordinator):** shoots the cover loop (the subject animates, never a push-in, SHAPES §5), then builds slides 4…n in the same
-   palette and house type (text, infographics, explainers, news) with engine/carousel.py, spacing, audit and reviews.
-Picks are `studio/cover-picks.jsonl` so the studio learns which kind the editor prefers. Budget: ≈ 26 % of a Claude session for the whole
-post instead of ≈ 45 %.
+1. **Opus (cover and palette):** creates the two slide 1 options and chooses their shared palette in the same call. Saves
+   `cover-strategy.md` with the visual direction for fresh infographics and backgrounds tied to each option.
+2. **Sol:** finishes the chosen cover from the saved option, shoots its loop and makes every slide and visual after the cover
+   in that direction. Sol also handles slide revisions and reuses the saved palette.
+
+Picks are in `studio/cover-picks.jsonl`. The previous two-cover workflow was budgeted at ≈ 26% of a Claude session,
+after the older workflow used ≈ 45%. Measure the new one-call workflow against the same Claude session window.

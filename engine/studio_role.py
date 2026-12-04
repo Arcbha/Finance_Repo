@@ -21,6 +21,18 @@ CLAUDE_SECRETS = ("OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_
 CREDENTIALS = (*CLAUDE_SECRETS, "DEEPSEEK_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
                "ANTHROPIC_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "CODEX_AUTH_JSON", "OPENAI_API_KEY")
 MAX_REQUEST = 48_000
+CAROUSEL_KINDS = {"carousel", "premarket", "postmarket", "midday", "evening"}
+CAROUSEL_COVER = """
+Carousel cover and visual strategy is your entire assignment. This scope overrides earlier role steps.
+In this one stage, choose the shared palette yourself using the colorist's palette-selection rules,
+build the existing two cover options (slide 1 only), and write cover-strategy.md in the carousel
+directory as the final artifact, once the palette and cover options are complete. For each cover option give Sol a short direction for fresh downstream backgrounds and
+infographics: palette roles, medium/material, light, composition and motifs to carry forward.
+Write the palette as the colorist in both existing color.json files, with one common set of approved
+tokens and a per-slide plan. Save the playable cover options with enough metadata to let Sol finish
+the selected cover without another Opus call. Do not build, source or edit any art, copy, slide or
+render for slide 2 onward. Do not create the cover loop or review the finished carousel.
+"""
 
 
 class RoleFailure(Exception):
@@ -109,10 +121,10 @@ def run_opus(directory, slug, role, model, brief, env):
 
 
 def role_prompt(slug, role, brief):
+    palette = "" if brief.endswith(CAROUSEL_COVER) else "Use the existing colorist palette and return new colour requests. "
     return (
         f"You are the {role['name']} for studio post {slug}. Run only the requested stage. "
-        "Return the decisions, artifacts and any blockers. Use the existing colorist palette "
-        "and return new colour requests. Do not run subagents, repeat paid steps or publish.\n\n"
+        f"Return the decisions, artifacts and any blockers. {palette}Do not run subagents, repeat paid steps or publish.\n\n"
         f"{role['instructions']}\n\nStage brief:\n{brief}"
     )
 
@@ -139,10 +151,18 @@ def run_astra(directory, slug, role, model, brief, env):
 
 
 class RoleServer(socketserver.UnixStreamServer):
-    def __init__(self, path, slug, prior_models):
+    def __init__(self, path, slug, prior_models, request_kind=None):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
             raise ValueError("Invalid studio slug.")
         self.slug = slug
+        job = ROOT / "studio/jobs" / f"{slug}.json"
+        carousel_revision = request_kind in {"revise", "resume", "continue"} and (
+            (ROOT / "studio/carousels" / slug).is_dir()
+            or (job.is_file() and json.loads(job.read_text()).get("pipeline") == "carousel")
+        )
+        self.carousel_job = request_kind in CAROUSEL_KINDS or carousel_revision
+        self.carousel_edit = self.carousel_job and request_kind == "revise"
+        self.cover_result = None
         self.directory = path.parent
         self.roles = role_definitions()
         self.matrix = role_matrix(self.roles)
@@ -198,6 +218,18 @@ class RoleServer(socketserver.UnixStreamServer):
             return {"error": "Use the registered Codex agent for that role."}
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
+        if self.carousel_job and config["provider"] == "claude":
+            if self.carousel_edit:
+                return {"error": "Sol handles carousel revisions using the saved cover and palette."}
+            if role != "poster-artist":
+                return {"error": "Use the palette from the carousel cover handoff."}
+            handoff = ROOT / "studio/carousels" / self.slug / "cover-strategy.md"
+            if self.cover_result:
+                return self.cover_result
+            if handoff.is_file():
+                model = self.models.setdefault(role, config["model"])
+                return {"model": model, "result": f"Reuse {handoff.relative_to(ROOT)} and the saved cover."}
+            brief = f"{brief}\n\n{CAROUSEL_COVER}"
         model = config["model"]
         try:
             if config["provider"] == "claude":
@@ -211,7 +243,10 @@ class RoleServer(socketserver.UnixStreamServer):
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             return {"error": f"{model} {role} could not finish ({type(exc).__name__})."}
         self.models[role] = model
-        return {"model": model, "result": result[-20_000:]}
+        reply = {"model": model, "result": result[-20_000:]}
+        if self.carousel_job and role == "poster-artist":
+            self.cover_result = reply
+        return reply
 
 
 class RoleHandler(socketserver.StreamRequestHandler):
@@ -228,7 +263,8 @@ class RoleHandler(socketserver.StreamRequestHandler):
             self.wfile.write(b'{"ready": true}\n')
             return
         response = self.server.run_role(role, brief)
-        if role in self.server.matrix and self.server.matrix[role]["provider"] != "codex":
+        if (role in self.server.matrix and self.server.matrix[role]["provider"] != "codex"
+                and not (self.server.carousel_job and (self.server.carousel_edit or role == "colorist"))):
             marker = self.server.directory / "studio-roles-result.json"
             previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
             failures = previous["failures"]
@@ -283,7 +319,7 @@ def main():
             sys.exit("Role server did not respond.")
     else:
         request = json.loads(args.request.read_text())
-        with RoleServer(args.path, args.slug, request.get("role_models_used", {})) as server:
+        with RoleServer(args.path, args.slug, request.get("role_models_used", {}), request.get("kind")) as server:
             server.serve_forever()
 
 

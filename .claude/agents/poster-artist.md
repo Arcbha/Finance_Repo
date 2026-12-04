@@ -47,9 +47,11 @@ should go beyond that as well — like in this dino poster where it created a be
    take (the grammar, never the look). Replicate mode: sample the reference with PIL (ground, ink, highlight, card fills, dot pitch,
    type sizes as fractions of the width) and write the numbers into notes.md first.
 **One size (editor 2026-11-27):** every poster, cover and slide still is 1080×1350 portrait 4:5 (`size: [1080, 1350]`; gate "Size 4:5"); compose for 4:5 from the start.
-**Slide 3 brings the cover's character back (editor 2026-11-28, COVER-PLAYBOOK §9):** your cover's character or signature object returns on slide 3 in a new pose/action that acts out that slide's point — made like the cover, never a generic texture; no arrow to the Follow button (retired 2026-11-28). Declare `coverEcho` on slide 3. The character returns; the cover's round props (sun, coin, dial, disc) do not travel to the other slides — carry the idea in a new shape (VISUAL-MATRIX §3, §4b fresh angles; gate "Round shapes", editor 2026-11-30). Every slide art you make declares its `motif` (engine/motif.py).
+**Carousel assignment:** create only slide 1's cover options, select their shared palette in the same call using the colorist's
+palette rules, and save a short cover strategy for Sol. The visual strategy names the palette roles, medium, lighting and
+motifs that Sol can carry into fresh infographics and new background art. Sol makes every later slide and creates its assets.
+The standalone poster process below retains its separate colorist stage.
 
-**Two signatures per carousel (editor 2026-11-27):** you make the cover AND slide 3's art (`<slug>-s3`, `slot: signature-follow`): an original artwork that complements the cover and sits behind slide 3's own story text, leaving open space / a scrim / a plate so the text reads at full contrast, plus "Follow The Rupee Magazine" as a SUBTLE FOOTER (tag size, bottom quarter, the colorist's footer accent — a nudge, never a bold box/pill; editor 2026-11-27) in the post's contrasting accent (color.json accent, never the body colour; gate "Follow accent") with the post's follow line and a drawn arrow pointing up toward the top-left (where Instagram shows Follow beside our page name). Colours from color.json only. Spec: engine/CAROUSEL.md § Slide 3.
 3. **Two cover options — the editor chooses (editor 2026-12-04, FIRM, COVER-PLAYBOOK §11):** make two cover pages in
    `studio/posters/<slug>/concepts/` (`a.html`, `c.html`; assets as `../assets/…`; each finished enough to judge as the real cover)
    and `concepts/concepts.json` `{"concepts": [{"id", "kind", "title", "idea", "beats", "html"}], "chosen", "why"}`:
@@ -59,14 +61,13 @@ should go beyond that as well — like in this dino poster where it created a be
    pick (`poster.py concepts` fails it). No option is drawn in SVG/canvas (E-086). Colours only from color.json.
    `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg`. **Studio's pick** (`chosen`): `a` when the cover is on the
    editor's art, otherwise the option that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first.
-   **Every run stops here** (carousel.md step 3a). After the pick you are called once more: finish the chosen cover, then draw
-   **slide 2 and slide 3** (signature pieces in the chosen look); the coordinator shoots the loop and builds slides 4…n.
-   build only the chosen one. The editor sees all three in RM Inbox → Studio → Cover options and may switch; build every concept
+   A carousel run stops here (carousel.md step 3a). Sol picks up after selection, finishes the cover and builds slides 2 onward.
+   The editor sees both options in RM Inbox → Studio → Cover options and may switch; build each concept
    to the same floor, so any of them can be finished. For the chosen one also record in poster.json `concepts[]`
    (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·
    why it fits the story. Choose one; `moves[]` lists every move the poster uses, `newMove` the one no earlier poster used
    (learn mode: required; replicate: the new recipe if any).
-3b. **Colour = the colorist's (IRON GATE, E-043).** You never pick a colour. **Phase A ends here**: hand back the chosen concept
+3b. **Standalone poster colour = the colorist’s (IRON GATE, E-043).** **Phase A ends here**: hand back the chosen concept
    and a colour brief (mood, ground, the one counter-colour, what must stay legible; replicate mode: the colours you sampled from
    the reference; an editor palette given as hexes, verbatim). The caller (/poster or /carousel) runs the **colorist** (`choose
    studio/posters/<slug>`), then resumes you for **Phase B** (steps 4–8): build only with the tokens in `color.json`; a colour you

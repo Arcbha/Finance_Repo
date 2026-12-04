@@ -227,3 +227,22 @@ Every new carousel has **two signature artworks**: the cover (slide 1, `signatur
 ```
 **Dynamic follow lines (editor 2026-11-30: "Follow XX for such foresights in advance. This is being repeated, we need to change it to more dynamic"):** `python3 engine/follow.py suggest <slug>` (library as inspiration + the recent lines to avoid) → write slide 3's line and the last slide's head + sub from this story → `python3 engine/follow.py check <slug>` → after the post `follow.py record <slug>`. Brand from 2026-11-30: The Rupee Magazine (`engine/brand.json`; earlier posts keep Rupee Mechanics, never re-rendered).
 Gates: "Follow on slide 3" (engine/carousel.py `follow3_problems`: slot, the post's own follow line (no echo), "Follow The Rupee Magazine", no arrow from 2026-11-28, `textOn`, `art`, not the receipt/meme/wild, ≥ 5 slides) · "Follow slide" (the solo last slide, closing second-last (no CTA line, editor 2026-12-01)) · **"Follow accent"** — the follow words on slide 3, read off the render, must be clearly a different ink from the body text and ≥ 3:1 on their ground · **"Follow Visible"** — OCR (tesseract) reads "Follow The Rupee Magazine" off the rendered slide 3 and last slide; carousel.json saying so is not enough. No OCR installed → the gate fails (`apt-get install -y tesseract-ocr && pip install pytesseract`). Posts made before 2026-11-27 are exempt (`FOLLOW3_GRANDFATHERED`).
+
+## Daily News
+
+RM Inbox → Add → News → Make a → Daily News carousel writes an ordered `newsSlides` array to the story's
+`news/inbox/<slug>/meta.json`. Submit one to seven stories. Each story has `headline`, `content` and `visual`
+(`infographic` or `background`). The article URL and screenshots can provide source material. Keep headline and body
+short enough for the house word limits. Check sourced claims as usual.
+
+Slide 1 uses the cover options workflow. The Opus call produces slide 1, the shared palette and a reusable art direction
+(`studio/carousels/<slug>/cover-strategy.md`). Sol owns the selected cover finish and all slides after it, including artwork and
+revisions. After the pick use its medium, palette and visual treatment to create one new visual per story. For an infographic,
+render the information as artwork tied to the story's sourced facts. For a background, create a new subject or composition in
+the cover's visual language. Save each raster visual under `studio/carousels/<slug>/assets/`, at least 1,000 px on its short side.
+
+In `carousel.json`, follow slide 1 with exactly one `{"type":"news","image":"studio/carousels/<slug>/assets/02.png","visual":"background"}`
+per entry, in order. Include the usual slide metadata (`art`, `source`, `medium`, `layout`, `look`, `motif`, `palette`, and
+citations for claims). The engine takes headline and body from the submitted entries. Its review checks the post's palette,
+visual freshness, type, sourcing and readability. The Daily News story format replaces the standard slot mix, slide 3 footer,
+and final follow card. The last slide carries the last news story.

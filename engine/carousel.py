@@ -17,6 +17,7 @@ from the plotted points, never typed. The source the story came from never appea
 """
 import argparse, asyncio, glob, html, json, math, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ W, H = 1080, 1350
 SCALE = [1]                      # carousel.json "supersample": 2 → everything is drawn at 2× (overlays at device scale 2, a scale-2 companion
                                  # reel) and scaled down with Lanczos to 1080×1350: same Instagram size, ultra-detailed (editor 2026-11-18)
 MARGIN = 72                      # safe side margin (Instagram's 3:4 profile-grid crop takes 34 px a side)
-TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme"}
+TYPES = {"cover", "figure", "chart", "steps", "compare", "statement", "photo", "clip", "end", "meme", "news"}
 THEMES = json.loads((ROOT / "engine/themes.json").read_text())
 BRAND = json.loads((ROOT / "engine/brand.json").read_text())
 FONTS = ROOT / "engine/runtime/fonts"
@@ -91,11 +92,14 @@ GRANDFATHERED_1130 = {"apl-apollo-tata-steel", "balrampur-chini-pla-plant", "eve
                       "trump-tariff-exporters", "us-stocks-3-risks"}
 
 
-def post_theme(d):
+def post_theme(d, slide_number=None):
     """the engine-drawn parts of a post (chrome, engine slides, end card) take the colorist's own tokens from color.json — no theme
     name. A neutral structure fills only non-colour switches; every colour comes from color.json (iron gate)."""
     cj = d / "color.json"
     c = json.loads(cj.read_text()) if cj.exists() else {}
+    plan = (c.get("slides") or {}).get(str(slide_number), {})
+    if plan.get("palette"):
+        c = {**c, **plan["palette"], "type": plan.get("ink") or c.get("type")}
     g = c.get("ground") or c.get("base") or "#F4F4F2"
     g = [g] if isinstance(g, str) else list(g)
     ink = c.get("type") or ("#111111" if contrast(hex_rgb(g[0]), (255, 255, 255)) < 4.5 else "#FFFFFF")
@@ -427,6 +431,51 @@ def css_rgb(s):
 
 
 # ---------------------------------------------------------------- spec
+def news_items(slug):
+    meta = ROOT / "news/inbox" / slug / "meta.json"
+    items = json.loads(meta.read_text()).get("newsSlides") if meta.is_file() else None
+    if items is None:
+        return None
+    if not isinstance(items, list) or not 1 <= len(items) <= 7:
+        raise SpecError("Daily News requires 1–7 stories.")
+    for n, item in enumerate(items, 2):
+        if not isinstance(item, dict) or any(
+            not isinstance(item.get(field), str) or not item[field].strip()
+            for field in ("headline", "content")
+        ):
+            raise SpecError(f"slide {n}: enter a headline and content.")
+        if item.get("visual") not in ("infographic", "background"):
+            raise SpecError(f"slide {n}: choose infographic or background.")
+    return items
+
+
+def load_news_slides(d, slides, items):
+    from PIL import Image
+
+    if len(slides) != len(items) + 1 or slides[0].get("type") != "cover":
+        raise SpecError("Daily News requires a cover followed by one slide per submitted story.")
+    asset_dir = (d / "assets").resolve()
+    fingerprints = set()
+    for n, (slide, item) in enumerate(zip(slides[1:], items), 2):
+        if slide.get("type") != "news" or slide.get("visual") != item["visual"]:
+            raise SpecError(f"slide {n}: use type 'news' and the submitted visual type {item['visual']!r}.")
+        path = (ROOT / slide.get("image", "")).resolve()
+        if not path.is_relative_to(asset_dir) or not path.is_file():
+            raise SpecError(f"slide {n}: provide a fresh raster visual in this carousel's assets directory.")
+        try:
+            with Image.open(path) as image:
+                pixels = image.convert("RGBA")
+                fingerprint = (pixels.size, sha256(pixels.tobytes()).digest())
+        except OSError as exc:
+            raise SpecError(f"slide {n}: the visual is not a readable raster image.") from exc
+        if fingerprint in fingerprints:
+            raise SpecError(f"slide {n}: its visual repeats an earlier slide.")
+        fingerprints.add(fingerprint)
+        slide.update(title=item["headline"].strip(), note=item["content"].strip())
+        slide["copy"] = [slide["title"], slide["note"]]
+        slide["_news_theme"] = post_theme(d, n)
+
+
 def load(slug):
     d = ROOT / "studio/carousels" / slug
     p = d / "carousel.json"
@@ -434,6 +483,11 @@ def load(slug):
         raise SpecError(f"{p.relative_to(ROOT)} not found — write it first (engine/CAROUSEL.md)")
     spec = json.loads(p.read_text())
     slides = spec.get("slides") or []
+    items = news_items(slug)
+    if items is not None:
+        load_news_slides(d, slides, items)
+    elif any(s.get("type") == "news" for s in slides):
+        raise SpecError("News slides require newsSlides in the inbox story metadata.")
     if slug in GRANDFATHERED_1130 and spec.get("theme"):      # posts made with an engine theme tag render as they were
         theme = spec["theme"]
         if theme not in THEMES or theme.startswith("_"):
@@ -446,7 +500,7 @@ def load(slug):
         if t not in TYPES:
             raise SpecError(f"slide {i}: type '{t}' — use {', '.join(sorted(TYPES))}")
         need = {"cover": ["title"], "figure": ["value", "label"], "chart": ["series"], "steps": ["items"], "compare": ["left", "right"],
-                "statement": ["text"], "photo": ["image"], "clip": ["src"], "end": ["line"], "meme": ["format", "captions"]}[t]
+                "statement": ["text"], "photo": ["image"], "news": ["image"], "clip": ["src"], "end": ["line"], "meme": ["format", "captions"]}[t]
         for k in need:
             if k not in s:
                 raise SpecError(f"slide {i} {t}: '{k}' is required")
@@ -629,6 +683,7 @@ POST_APPROVED = set()   # every hex the colorist approved for this post (color.j
 
 
 def slide_html(s, n, N, T, transparent=False):
+    T = s.get("_news_theme", T)
     t, bg, surf = s["type"], T["canvas"][1], T["surf0"]
     tx = lambda cls, v, extra="", b=None, hero=False: f'<div class="{cls}" data-t data-bg="{b or bg}"{" data-hero" if hero else ""} {extra}>{emph(v)}</div>' if v else ""
     kick = tx("kick", s.get("kicker"))
@@ -665,6 +720,16 @@ def slide_html(s, n, N, T, transparent=False):
         body = f'{kick}{tx("h2", s.get("title"), st("margin-bottom:44px"))}<div class="cols">{col(s["left"])}<div class="vs" data-t data-bg="{bg}">{html.escape(s.get("vs", "vs"))}</div>{col(s["right"])}</div>'
     elif t == "statement":
         body = f'{kick}{tx("h1", s["text"], st("font-size:92px;line-height:1.04"))}{tx("body sub", s.get("note"), st("margin-top:40px"))}'
+    elif t == "news":
+        visual = (ROOT / s["image"]).resolve().as_uri()
+        headline = tx("h2", s["title"], st("font-size:64px"))
+        content = tx("body", s["note"], st("margin-top:28px;font-size:38px;white-space:pre-line"))
+        if s["visual"] == "infographic":
+            img = f'<img alt="" src="{visual}" style="display:block;width:100%;height:520px;object-fit:contain;margin:28px 0">'
+            body = f'{headline}{content}{img}' if s.get("layout") == "stack-top-left" else f'{img}{headline}{content}'
+        else:
+            # An opaque palette ground behind the copy keeps its contrast measurable over any artwork.
+            body = f'<div style="margin-top:auto;background:{bg};padding:34px">{headline}{content}</div>'
     elif t == "photo":
         on_photo = True
         ink = T["ink"]
@@ -687,6 +752,10 @@ def slide_html(s, n, N, T, transparent=False):
         on_photo = False
     box_style = ' style="justify-content:flex-end;padding-bottom:40px"' if t in ("photo", "clip") else ' style="justify-content:flex-start"' if t == "meme" else ""
     layers = ""
+    if t == "news" and s["visual"] == "background":
+        visual = (ROOT / s["image"]).resolve().as_uri()
+        layers = (f'<img alt="" class="abs" src="{visual}" style="top:120px;width:100%;height:1080px;object-fit:cover">'
+                  f'<div class="abs" style="top:120px;width:100%;height:180px;background:linear-gradient({bg},transparent)"></div>')
     if t == "photo":
         layers = f'<div class="abs photo" style="background-image:url({(ROOT / s["image"]).as_uri()})"></div><div class="abs duo"></div><div class="abs scrim"></div>'
     if t == "clip" and s.get("title"):
@@ -1634,14 +1703,17 @@ def audit(slug, d, spec, slides, theme, meas):
         rows.append(f"◦ {name} · {seen} · guide {want}")
 
     N = len(slides)
-    lo, hi = LIMITS["slides"]
+    daily_news = any(s["type"] == "news" for s in slides)
+    lo, hi = (2, 8) if daily_news else LIMITS["slides"]
     check("Slide count", lo <= N <= hi, N, f"{lo}–{hi}")
     fm = FORMAT_SLUG.match(slug)
-    if fm and slug not in FORMAT_GRANDFATHERED:   # the written formats were only prose (audit 2026-11-28): now a gate
+    if fm and not daily_news and slug not in FORMAT_GRANDFATHERED:   # the written formats were only prose (audit 2026-11-28): now a gate
         check("Format slides", N == FORMAT_SLIDES, N, f"{FORMAT_SLIDES} — the {fm.group(1)} format (.claude/commands/premarket.md · "
               "postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)")
     check("Opens on a cover", slides[0]["type"] == "cover", slides[0]["type"], "cover")
-    if slug in FOLLOW3_GRANDFATHERED:
+    if daily_news:
+        check("Daily News slides", all(s["type"] == "news" for s in slides[1:]), N - 1, "one story per slide after the cover")
+    elif slug in FOLLOW3_GRANDFATHERED:
         check("Closes on the end card", slides[-1]["type"] == "end", slides[-1]["type"], "end")
     else:                                            # editor 2026-11-27: follow on slide 3 AND the solo follow slide last
         check("Closes on the follow slide", slides[-1]["type"] == "end" and bool(slides[-1].get("follow")), slides[-1]["type"] + (" + follow" if slides[-1].get("follow") else ""),
@@ -1989,7 +2061,7 @@ def audit(slug, d, spec, slides, theme, meas):
     # `shape` or are dated from shapes.json "from"; roundups (pre/post-market) join later.
     SH = json.loads((ROOT / "studio/shapes.json").read_text())
     is_dd = bool(re.match(r"(midday|evening)-\d{4}-\d{2}-\d{2}", slug))
-    if spec.get("shape") or (is_dd and str(spec.get("postDate") or "0") >= SH["from"]):
+    if not daily_news and (spec.get("shape") or (is_dd and str(spec.get("postDate") or "0") >= SH["from"])):
         N_ = len(slides)
         body_ix = list(range(2, N_ - 1))          # slides 2 … the CTA slide (cover and solo follow aside)
         hist = []                                  # earlier posts, newest first: (slug, spec)
@@ -2241,29 +2313,30 @@ def audit(slug, d, spec, slides, theme, meas):
         check("Cover budget", not cb, "; ".join(cb) or f"{cw} words · {len(grp)} groups" + (f" · hero {ct['heroShare']} %" if ct.get("heroShare") is not None else ""),
               "studio/COVER-PLAYBOOK.md §6: hero ≥ 35 % of the frame, ≤ 3 text groups, ≤ 12 burnt-in words, one accent used once")
     fw = []
-    if len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
+    if not daily_news and len(slides) >= 2 and slides[1].get("slot") not in ("data", "proof"): fw.append("slide 2 is not the dense payoff (data/proof)")
     ovr = spec.get("editorOverrides") or {}          # a post-level editor decision, quoted verbatim, beats a house default for that post only
-    follow3 = slug not in FOLLOW3_GRANDFATHERED
-    follow_rule = slug not in FOLLOW_GRANDFATHERED              # the solo follow slide last: every post since 2026-11-25
+    follow3 = not daily_news and slug not in FOLLOW3_GRANDFATHERED
+    follow_rule = not daily_news and slug not in FOLLOW_GRANDFATHERED              # the solo follow slide last: every post since 2026-11-25
     no_receipt = slug not in RECEIPT_GRANDFATHERED
-    if follow_rule and no_receipt and len(slides) >= 4:
-        # editor 2026-11-27: no summary slide — closing + CTA second-last, the solo follow slide last
-        rc = [i + 1 for i, s in enumerate(slides) if s.get("receipt") or s.get("slot") in ("receipt", "summary", "recap")]
-        if rc: fw.append(f"slide {', '.join(map(str, rc))} is a summary/receipt slide — not used any more (editor 2026-11-27): end on the closing slide")
-        # editor 2026-12-01: "remove the tag that we put in second last slide — Come back or see it in this month type… that's
-        # irrelevant": the second-last slide is the closing only; the solo follow slide is the post's one ask
-        if slides[-2].get("cta") and not ovr.get("ctaOnSecondLast"):
-            fw.append("the second-last slide carries a `cta` line (\"Come back in January…\") — removed since 2026-12-01: closing only, then the solo follow slide")
-    elif follow_rule and len(slides) >= 4:
-        # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
-        if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
-    elif len(slides) >= 4 and slides[-1]["type"] == "end":
-        if ovr.get("ctaOnLast"):
-            if not slides[-1].get("cta"): fw.append("editorOverrides.ctaOnLast: the last slide carries no `cta`")
-        elif not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
-        if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
-    elif len(slides) >= 4:
-        fw.append("no end card yet (CTA + receipt unchecked)")
+    if not daily_news:
+        if follow_rule and no_receipt and len(slides) >= 4:
+            # editor 2026-11-27: no summary slide — closing + CTA second-last, the solo follow slide last
+            rc = [i + 1 for i, s in enumerate(slides) if s.get("receipt") or s.get("slot") in ("receipt", "summary", "recap")]
+            if rc: fw.append(f"slide {', '.join(map(str, rc))} is a summary/receipt slide — not used any more (editor 2026-11-27): end on the closing slide")
+            # editor 2026-12-01: "remove the tag that we put in second last slide — Come back or see it in this month type… that's
+            # irrelevant": the second-last slide is the closing only; the solo follow slide is the post's one ask
+            if slides[-2].get("cta") and not ovr.get("ctaOnSecondLast"):
+                fw.append("the second-last slide carries a `cta` line (\"Come back in January…\") — removed since 2026-12-01: closing only, then the solo follow slide")
+        elif follow_rule and len(slides) >= 4:
+            # editor 2026-11-25: the last slide is a solo "Follow Rupee Mechanics" slide; the receipt moves to second-last
+            if not slides[-2].get("receipt"): fw.append("the second-last slide is not the receipt (`receipt: true`): the last is the solo follow slide")
+        elif len(slides) >= 4 and slides[-1]["type"] == "end":
+            if ovr.get("ctaOnLast"):
+                if not slides[-1].get("cta"): fw.append("editorOverrides.ctaOnLast: the last slide carries no `cta`")
+            elif not slides[-2].get("cta"): fw.append("the second-last slide carries no `cta`")
+            if not slides[-1].get("receipt"): fw.append("the last slide is not the receipt (`receipt: true`)")
+        elif len(slides) >= 4:
+            fw.append("no end card yet (CTA + receipt unchecked)")
     try:                                             # editor 2026-11-27: line and block spacing, measured in each slide's page
         sys.path.insert(0, str(ROOT / "engine")); import spacing as SP
         sp_res = SP.measure(slug)
@@ -2353,31 +2426,32 @@ def audit(slug, d, spec, slides, theme, meas):
         fp = follow_problems(slug, slides)
         check("Follow slide", not fp, "; ".join(fp) or f"solo follow slide · line `{slides[-1].get('follow')}`",
               "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)")
-    check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing second-last (no CTA line) · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
-          "studio/COVER-PLAYBOOK.md §3: one job per slide")
-    # the visual matrix (studio/VISUAL-MATRIX.md §3)
-    slots = [s.get("slot") for s in slides]
-    probs = []
-    if not all(slots):
-        probs.append("no `slot` on slide " + ", ".join(str(i) for i, x in enumerate(slots, 1) if not x))
-    cnt = lambda k: slots.count(k)
-    if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
-    if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
-    if slug not in FOLLOW3_GRANDFATHERED and (len(slots) < 3 or slots[2] != "signature-follow" or cnt("signature-follow") != 1):
-        probs.append("slide 3 must be the one `signature-follow` (the second signature art, with the follow call)")
-    if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
-    if cnt("meme") > 1: probs.append(f"{cnt('meme')} memes (at most 1)")   # memes are optional: the editor adds them by hand (2026-11-26)
-    if cnt("data") < 1: probs.append("no data slide")
-    wild_teaches = any(x == "wild" and str(slides[i].get("component", "")).startswith("BODY") for i, x in enumerate(slots))
-    if not (0 if wild_teaches else 1) <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2, or a wild slide that carries a BODY)")
-    for i, x in enumerate(slots):
-        if x == "wild" and not slides[i].get("wild"): probs.append(f"slide {i + 1}: slot wild without `wild: true`")
-        if x == "meme" and i in (0, len(slots) - 1): probs.append("the meme sits on the first or last slide")
-        if x and not slides[i].get("source"): probs.append(f"slide {i + 1}: no `source`")
-    for s in slides:
-        if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
-            probs.append(f"meme '{s['format']}' has no template.* yet")
-    check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
+    if not daily_news:
+        check("Carousel framework", not fw, "; ".join(fw) or (("cover opens the loop · slide 2 densest · closing second-last (no CTA line) · solo follow last" if no_receipt else "cover opens the loop · slide 2 densest · receipt second-last · solo follow last") if follow_rule else "cover opens the loop · slide 2 densest · CTA second-last · receipt last"),
+              "studio/COVER-PLAYBOOK.md §3: one job per slide")
+        # the visual matrix (studio/VISUAL-MATRIX.md §3)
+        slots = [s.get("slot") for s in slides]
+        probs = []
+        if not all(slots):
+            probs.append("no `slot` on slide " + ", ".join(str(i) for i, x in enumerate(slots, 1) if not x))
+        cnt = lambda k: slots.count(k)
+        if slots and slots[0] != "signature": probs.append("slide 1 is not the signature")
+        if cnt("signature") != 1: probs.append(f"{cnt('signature')} signature (want 1)")
+        if slug not in FOLLOW3_GRANDFATHERED and (len(slots) < 3 or slots[2] != "signature-follow" or cnt("signature-follow") != 1):
+            probs.append("slide 3 must be the one `signature-follow` (the second signature art, with the follow call)")
+        if cnt("wild") != 1: probs.append(f"{cnt('wild')} wild (want 1)")
+        if cnt("meme") > 1: probs.append(f"{cnt('meme')} memes (at most 1)")   # memes are optional: the editor adds them by hand (2026-11-26)
+        if cnt("data") < 1: probs.append("no data slide")
+        wild_teaches = any(x == "wild" and str(slides[i].get("component", "")).startswith("BODY") for i, x in enumerate(slots))
+        if not (0 if wild_teaches else 1) <= cnt("explainer") <= 2: probs.append(f"{cnt('explainer')} explainer (want 1–2, or a wild slide that carries a BODY)")
+        for i, x in enumerate(slots):
+            if x == "wild" and not slides[i].get("wild"): probs.append(f"slide {i + 1}: slot wild without `wild: true`")
+            if x == "meme" and i in (0, len(slots) - 1): probs.append("the meme sits on the first or last slide")
+            if x and not slides[i].get("source"): probs.append(f"slide {i + 1}: no `source`")
+        for s in slides:
+            if s["type"] == "meme" and not meme_format(s["format"])["_template"]:
+                probs.append(f"meme '{s['format']}' has no template.* yet")
+        check("Slot mix", not probs, "; ".join(probs) or " · ".join(x or "?" for x in slots), "studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand")
     if slug not in GRANDFATHERED_1130:               # editor 2026-11-30: away from noir / earthy, no repeated round design (E-076)
         check("Theme tag retired", not spec.get("theme"), f"carousel.json theme '{spec['theme']}'" if spec.get("theme") else "none — the colorist's color.json tokens drive the post",
               "no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json")
@@ -2416,7 +2490,8 @@ def audit(slug, d, spec, slides, theme, meas):
         series_ = ct_.get("mode") in ("keep", "reimagine") and born2_ >= SERIES_SINCE
         nosvg_ = born2_ >= NO_SVG_SINCE
         mp, mc = medium_problems(slides, series_, nosvg_)
-        check("Medium mix", not mp, ("; ".join(mp) or ("one artist's series in the cover art's medium — " if series_ else "") + " · ".join(f"{k} {v}" for k, v in mc.items())),
+        if not daily_news:
+            check("Medium mix", not mp, ("; ".join(mp) or ("one artist's series in the cover art's medium — " if series_ else "") + " · ".join(f"{k} {v}" for k, v in mc.items())),
               f"every slide's `medium` from {sorted(MEDIA)}; ≥ 3 media, none on > 4 slides, ≤ {SVG_MAX} hand-drawn SVG, ≥ {RASTER_MIN} picture media (studio/MEDIA.md, E-077)")
         if nosvg_:
             # the code behind every slide, not only its label (E-086): figures drawn in SVG or 2D canvas fail; charts may draw
@@ -2441,7 +2516,7 @@ def audit(slug, d, spec, slides, theme, meas):
                   f"slide(s) {', '.join(drawn_)} are flat drawn illustration next to a photo cover",
                   "COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; "
                   "no flat code-drawn illustration beside it (editor 2026-11-30)")
-        if series_:
+        if series_ and not daily_news:
             # editor 2026-12-01 (the origami post, again after the tote): "It should be like the original art guy created the 2
             # pieces of artwork, one we used and one which is saved" — every picture slide is made by the same artist, in the
             # art's own medium and material; the data is built from that material too (paper strips, folded numerals, cut-outs)

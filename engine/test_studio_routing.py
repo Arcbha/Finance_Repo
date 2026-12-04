@@ -49,6 +49,25 @@ class StudioRoutingTests(unittest.TestCase):
                                             "rate_limit_fallback": "gpt-6.2-astra"})
         self.assertEqual(matrix["builder"], {"provider": "deepseek", "model": "deepseek-flash"})
 
+    def test_carousel_uses_one_cover_call_and_sol_owns_revisions(self):
+        with patch.object(studio_role, "ROOT", self.root), \
+             patch.object(studio_role, "run_opus", return_value="cover and palette") as opus:
+            with studio_role.RoleServer(self.root / "role.sock", "test", {}, "carousel") as server:
+                result = server.run_role("poster-artist", "Make the cover")
+                self.assertEqual(result["model"], "opus")
+                self.assertIn(studio_role.CAROUSEL_COVER, opus.call_args.args[4])
+                self.assertEqual(server.run_role("poster-artist", "Retry"), result)
+                self.assertIn("error", server.run_role("colorist", "Pick a palette"))
+            carousel = self.root / "studio/carousels/test"
+            carousel.mkdir(parents=True)
+            (carousel / "cover-strategy.md").write_text("Saved direction")
+            with studio_role.RoleServer(self.root / "resume.sock", "test", {"poster-artist": "opus"}, "resume") as server:
+                reply = server.run_role("poster-artist", "Resume build")
+                self.assertIn("Reuse", reply["result"])
+            with studio_role.RoleServer(self.root / "revise.sock", "test", {}, "revise") as server:
+                self.assertIn("error", server.run_role("poster-artist", "Revise the cover"))
+            opus.assert_called_once()
+
     def test_broker_records_roles_and_parks_limited_opus(self):
         path = self.root / "roles.sock"
         reset = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()

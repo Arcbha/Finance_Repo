@@ -192,8 +192,8 @@ revisions, resumes — scheduled or from Studio buttons) runs it:
 
 | Role | Model |
 | --- | --- |
-| **poster-artist** and **colorist** — the creative choices | Claude Opus (Claude account pool; Codex Astra only if the pool is rate-limited) |
-| every other agent (desks, directors, reviewers, storyteller…) and the coordinator | Codex Sol |
+| Carousel cover, palette and visual strategy in one call. Standalone poster artist and colorist retain their own stages. | Claude Opus (Claude account pool; Codex Astra only if the pool is rate-limited) |
+| Carousel slides 2 onward and their visual assets, revisions, desks, directors, reviewers, storyteller and coordinator | Codex Sol |
 | reel builder | DeepSeek Flash |
 
 Claude limit is spent only where Opus is needed. The roles come from each agent's `model:` line in `.claude/agents/`
