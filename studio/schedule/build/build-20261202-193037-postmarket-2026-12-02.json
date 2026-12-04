@@ -3,40 +3,44 @@
   "kind": "revise",
   "note": "Cover option a",
   "added": "2026-12-02T19:30:37+05:30",
-  "status": "running",
+  "status": "done",
   "by": "auto-pick",
   "why": "no editor pick within 60 min — the studio's pick",
   "started": "2026-12-04T11:06:30+05:30",
   "attempts": 7,
   "account": "main",
   "retry_at": "2026-12-03T22:58:08+05:30",
-  "finished": "2026-12-03T21:58:17+05:30",
+  "finished": "2026-12-04T11:24:31+05:30",
   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
+    "session_pct": 20.0,
+    "weekly_pct": 2.0,
     "account": "main",
     "accounts": [
-      "B",
       "main"
     ],
     "by_account": {
-      "B": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.0
-      },
       "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.0
+        "session_pct": 20.0,
+        "weekly_pct": 2.0,
+        "minutes": 15.8
       }
     },
-    "minutes": 0.0,
-    "failovers": 1,
-    "finished": "2026-12-03T16:28:12+00:00",
+    "tokens": {
+      "input": 172,
+      "output": 72893,
+      "cache_read": 8092248,
+      "cache_write": 327850,
+      "total": 8493163
+    },
+    "minutes": 15.8,
+    "failovers": 0,
+    "finished": "2026-12-04T05:54:26+00:00",
     "kind": "revise",
-    "total_pct": 32.0,
-    "runs": 7
+    "total_pct": 52.0,
+    "runs": 8
   },
-  "provider": "claude"
+  "provider": "claude",
+  "verdict": "PASS",
+  "preview": "studio/carousels/postmarket-2026-12-02/contact.jpg",
+  "summary": " pass for the \"Same artist\" judgment. I left them as they are. - **Stale line:** this build ran on 4 Dec for the 2 Dec close, so \"Friday, the RBI speaks.\" is stale if it goes out after Friday's decision. I applied the desk's plain-English fixes on slides 5, 6 and 7. The freshness review also passed."
 }
