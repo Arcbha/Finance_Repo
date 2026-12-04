@@ -944,5 +944,55 @@
    "ground": "#FFF4BE",
    "accent": "#C8156A"
   }
+ ],
+ "postmarket-2026-12-02": [
+  {
+   "slide": 1,
+   "look": "torch-creature-keep",
+   "ground": "#0E3B4C",
+   "accent": "#FF9A1F"
+  },
+  {
+   "slide": 2,
+   "look": "creature-fur-numerals",
+   "ground": "#E3EEF5",
+   "accent": "#B85A00"
+  },
+  {
+   "slide": 3,
+   "look": "creature-turned-beam",
+   "ground": "#0E3B4C",
+   "accent": "#FF9A1F"
+  },
+  {
+   "slide": 4,
+   "look": "beam-diagonal-sectors",
+   "ground": "#E3EEF5",
+   "accent": "#B85A00"
+  },
+  {
+   "slide": 5,
+   "look": "creature-eye-over-deal-paper",
+   "ground": "#0E3B4C",
+   "accent": "#19B3A6"
+  },
+  {
+   "slide": 6,
+   "look": "beam-spotlight-names",
+   "ground": "#E3EEF5",
+   "accent": "#0E7F78"
+  },
+  {
+   "slide": 7,
+   "look": "evidence-tiles-eyes",
+   "ground": "#0E3B4C",
+   "accent": "#FF9A1F"
+  },
+  {
+   "slide": 8,
+   "look": "creature-rising-follow",
+   "ground": "#FF9A1F",
+   "accent": "#0B2B38"
+  }
  ]
 }

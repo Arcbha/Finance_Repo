@@ -317,7 +317,8 @@
    "aliases": [
     "split panel with a dark colour column",
     "split panel with a dark colour column (slide 2)",
-    "diagonal split of light and dark panels"
+    "diagonal split of light and dark panels",
+    "split panel light and dark"
    ],
    "concepts": [
     "bars",
@@ -384,7 +385,8 @@
     "2x2 grid of four company cards, lime and red, each with a left rule bar (slide 6)",
     "two-by-two grid of four sector tiles in dark red and lime",
     "2x2 grid of solid sector tiles, red fallers and lime gainers, each with a horizontal bar inside",
-    "two by two grid of stat cards"
+    "two by two grid of stat cards",
+    "2x2 grid of stat cards"
    ],
    "concepts": [
     "arrow",
@@ -2332,7 +2334,9 @@
   },
   "E204": {
    "name": "furry blue creature character with a torch on the cover",
-   "aliases": [],
+   "aliases": [
+    "furry blue creature with a torch on the cover"
+   ],
    "concepts": [
     "blue",
     "cover",
@@ -2344,7 +2348,9 @@
   },
   "E205": {
    "name": "creature peeking eyes cropped at the foot of slides",
-   "aliases": [],
+   "aliases": [
+    "creature eyes peeking cropped at the foot"
+   ],
    "concepts": [
     "creature",
     "cropp",
@@ -2729,13 +2735,13 @@
     "E209"
    ],
    "phrases": [
-    "furry blue creature character with a torch on the cover",
-    "creature peeking eyes cropped at the foot of slides",
+    "furry blue creature with a torch on the cover",
+    "creature eyes peeking cropped at the foot",
     "torch spotlight beam",
     "ranked list of big negative numerals",
-    "diagonal split of light and dark panels",
+    "split panel light and dark",
     "white deal card over a photo",
-    "two by two grid of stat cards",
+    "2x2 grid of stat cards",
     "solid orange closing slide with follow box"
    ]
   }

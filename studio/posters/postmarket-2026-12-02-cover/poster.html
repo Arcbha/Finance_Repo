@@ -22,5 +22,14 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0E3B4C}
   <div class="t h1" id="hero" data-t="headline" data-hero data-cite="Sensex −1.01% at 83,630.69: Kotak Neo close report + Mint (fall past 1%, 2nd day)">The Sensex fell 1%.</div>
   <div class="t h2" data-t="headline">Who pushed it?</div>
 </section>
-<script>window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#hero', 936); };</script>
+<script>window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#hero', 936); };
+// The cover loop (studio/SHAPES.md §5): the creature leans in toward the torch and tips its head, then settles back.
+// t = 0 is the finished poster, t = 1 returns to it; the text never moves.
+window.coverLoop = async (t) => {
+  const m = Math.sin(Math.PI * Math.max(0, Math.min(1, t)));
+  const e = m * m * (3 - 2 * m);
+  const a = document.getElementById('art');
+  a.style.transformOrigin = '38% 70%';
+  a.style.transform = 'scale(' + (1 + 0.2 * e).toFixed(5) + ') rotate(' + (-3.5 * e).toFixed(3) + 'deg) translate(' + (-24 * e).toFixed(2) + 'px,' + (30 * e).toFixed(2) + 'px)';
+};</script>
 </body></html>
