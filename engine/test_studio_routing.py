@@ -193,7 +193,7 @@ class CarouselUsageTests(unittest.TestCase):
         self.assertEqual(rows[-1]["model"], "claude-other")
         self.assertEqual(rows[2]["tokens"], 300)
 
-    def test_codex_cli_and_rollout_allocate_once_and_detect_unknown_workers(self):
+    def test_codex_quota_stays_at_account_level_and_tokens_are_deduplicated(self):
         def event(kind, payload):
             return {"type": kind, "payload": payload}
 
@@ -201,8 +201,12 @@ class CarouselUsageTests(unittest.TestCase):
             rows = [{"type": "thread.started", "thread_id": thread},
                     {"type": "turn.completed", "usage": {"input_tokens": tokens}}]
             if spawned:
-                rows.append({"item": {"type": "collab_tool_call"}})
+                rows.append({"item": {"type": "collab_tool_call", "tool": "spawn_agent",
+                                      "receiver_thread_ids": ["worker"]}})
             return "\n".join(map(json.dumps, rows))
+
+        def sample(left):
+            return json.dumps({"windows": [{"minutes": 300, "left": left, "resets_at": "2026-12-04T13:00:00+00:00"}]})
 
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -211,20 +215,41 @@ class CarouselUsageTests(unittest.TestCase):
             (root / "codex-build-prompt.md").touch()
             (root / "codex-studio-events.jsonl").write_text(cli("coordinator", 100, True))
             carousel_usage.record_codex_turn(root, cli("fallback", 100), "gpt-6.2-astra")
-            (root / "codex-before.json").write_text('{"windows":[{"minutes":300,"left":80}]}')
-            (root / "codex-studio-usage.json").write_text('{"windows":[{"minutes":300,"left":60}]}')
-            carousel_usage.capture_codex(root, root, "gpt-6.2-sol")
-            first = json.loads((root / "codex-measurements.json").read_text())
-            self.assertEqual(first[-1]["model"], "codex-other")
+            carousel_usage.record_codex_turn(root, cli("fallback", 100), "gpt-6.2-astra")
+            (root / "codex-before.json").write_text(sample(80))
+            (root / "codex-studio-usage.json").write_text(sample(60))
+            first = carousel_usage.capture_codex(root, root, "gpt-6.2-sol")
+            self.assertEqual(first[-1]["session_pct"], 20)
+            self.assertNotIn("observed_models", first[-1])
+            self.assertTrue(first[0]["tokens_partial"])
             (logs / "rollout-worker.jsonl").write_text("\n".join(map(json.dumps, [
                 event("session_meta", {"id": "worker", "source": {"subagent": {"thread_spawn": {"parent_thread_id": "coordinator"}}}}),
                 event("turn_context", {"model": "gpt-6.2-astra"}),
                 event("event_msg", {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 200}}}),
                 event("event_msg", {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 200}}}),
             ])))
-            carousel_usage.capture_codex(root, root, "gpt-6.2-sol")
-            rows = json.loads((root / "codex-measurements.json").read_text())
-            self.assertEqual({row["model"]: row["session_pct"] for row in rows}, {"sol": 5, "astra": 15})
+            rows = carousel_usage.capture_codex(root, root, "gpt-6.2-sol")
+            self.assertEqual({row["model"]: row.get("tokens") for row in rows}, {"sol": 100, "astra": 300, "codex-account": None})
+            self.assertEqual({row["model"]: row["session_pct"] for row in rows}, {"sol": None, "astra": None, "codex-account": 20})
+            self.assertEqual(rows[-1]["observed_models"], ["astra", "sol"])
+            self.assertEqual(carousel_usage.capture_codex(root, root, "gpt-6.2-sol", pending=True)[-1]["reading"], "pending")
+
+    def test_codex_quota_requires_two_readings_in_the_same_window(self):
+        def snapshot(left, reset="2026-12-04T13:00:00+00:00"):
+            return {"windows": [{"minutes": 300, "left": left, "resets_at": reset}]}
+
+        for after, reason in [
+            ({}, "unavailable"),
+            (snapshot(60, None), "unavailable"),
+            (snapshot(60, "2026-12-04T18:00:00+00:00"), "window-reset"),
+            (snapshot(85), "quota-increased"),
+        ]:
+            with self.subTest(reason=reason):
+                row = carousel_usage.codex_quota(snapshot(80), after)
+                self.assertEqual(row["reading"], reason)
+                self.assertIsNone(row["session_pct"])
+        row = carousel_usage.codex_quota(snapshot(80), snapshot(80))
+        self.assertEqual((row["reading"], row["session_pct"]), ("measured", 0))
 
     def test_retry_attempts_have_distinct_keys_and_reprocessing_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(carousel_usage, "ROOT", Path(temp)):
@@ -237,6 +262,9 @@ class CarouselUsageTests(unittest.TestCase):
             carousel_usage.record("req", {**request, "attempts": 2, "status": "done"}, Path(temp), {})
             runs = json.loads((studio / "carousel-usage.json").read_text())["runs"]
             self.assertEqual(list(runs), ["req:1", "req:2"])
+            self.assertEqual([run["phase"] for run in runs.values()], ["first-build", "continuation"])
+            self.assertEqual(carousel_usage.build_phase({"kind": "revise", "note": "Cover option a"}), "cover-selection")
+            self.assertEqual(carousel_usage.build_phase({"kind": "revise", "note": "Update slide 3"}), "revision")
 
     def test_deepseek_keeps_currency_and_does_not_infer_spend_from_a_top_up(self):
         before = {"balance": {"currency": "USD", "total": "3.20"}}

@@ -305,7 +305,8 @@ def live(rid):
         if jp.exists():
             j = json.loads(jp.read_text())
         acct = Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else ""
-        runs.append({"id": rid, "slug": r["slug"], "kind": r.get("kind"), "status": r.get("status"), "started": r.get("started"),
+        from carousel_usage import build_phase
+        runs.append({"id": rid, "attempt": r.get("attempts", 1), "phase": build_phase(r), "slug": r["slug"], "kind": r.get("kind"), "status": r.get("status"), "started": r.get("started"),
                      "account": acct, "stage": j.get("stage", "starting"), "agent": j.get("agent", ""), "progress": j.get("progress", ""),
                      "next": j.get("next", ""), "heartbeat": j.get("heartbeat") or j.get("updated", ""),
                      "trail": [h["stage"] for h in j.get("history", [])][-8:], "error": r.get("error", "")})

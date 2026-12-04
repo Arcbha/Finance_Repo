@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import re
 
@@ -40,16 +41,23 @@ def token_count(usage, *keys):
     return sum(max(0, int(usage.get(key) or 0)) for key in keys)
 
 
-def window_delta(before, after):
+def codex_quota(before, after, *, pending=False):
+    """A measured account delta from one completed five-hour quota window."""
     def window(snapshot):
         return next((item for item in snapshot.get("windows", []) if item.get("minutes") == 300), {})
 
     start, end = window(before), window(after)
-    if start.get("left") is None or end.get("left") is None:
-        return None
-    if start.get("resets_at") and end.get("resets_at") and start["resets_at"] != end["resets_at"]:
-        return None
-    return max(0, round(start["left"] - end["left"], 2))
+    row = {"model": "codex-account", "session_pct": None, "reading": "pending" if pending else "unavailable"}
+    if pending or not all(sample.get("resets_at") for sample in (start, end)):
+        return row
+    if start["resets_at"] != end["resets_at"]:
+        return {**row, "reading": "window-reset"}
+    if not all(type(sample.get("left")) in (int, float) and 0 <= sample["left"] <= 100 for sample in (start, end)):
+        return row
+    if end["left"] > start["left"]:
+        return {**row, "reading": "quota-increased"}
+    return {**row, "session_pct": round(start["left"] - end["left"], 2),
+            "reading": "measured", "resets_at": end["resets_at"]}
 
 
 def split_window(total, models, unknown):
@@ -84,15 +92,24 @@ def claude_measurements(cost):
 def cli_codex_turn(log, model):
     root = None
     tokens = None
-    spawned = False
+    spawns = {}
     for event in events(log):
         if event.get("type") == "thread.started":
             root = event.get("thread_id")
         if event.get("type") == "turn.completed":
             tokens = (tokens or 0) + token_count(event.get("usage", {}), "input_tokens", "output_tokens")
-        if (event.get("item") or {}).get("type") in ("collab_tool_call", "multi_agent_tool_call"):
-            spawned = True
-    return {"thread": root, "model": model_name(model), "tokens": tokens, "spawned": spawned}
+        item = event.get("item") or {}
+        if (item.get("type") in ("collab_tool_call", "multi_agent_tool_call")
+                and item.get("tool") in (None, "spawn_agent")):
+            spawn = item.get("id") or f"unidentified-{len(spawns)}"
+            receivers = item.get("receiver_thread_ids") or []
+            if receivers:
+                spawns[spawn] = receivers
+            else:
+                spawns.setdefault(spawn, [])
+    return {"thread": root, "model": model_name(model), "tokens": tokens,
+            "workers": sorted({thread for group in spawns.values() for thread in group}),
+            "workers_unknown": any(not group for group in spawns.values())}
 
 
 def record_codex_turn(directory, log, model):
@@ -120,14 +137,15 @@ def rollout_tokens(home, roots, since):
                     if isinstance(subagent, dict):
                         parent = (subagent.get("thread_spawn") or {}).get("parent_thread_id")
             if kind == "turn_context":
-                model = model_name(payload.get("model") or "")
+                model = model_name(payload.get("model") or "") or "codex-model-unknown"
             if kind == "event_msg" and payload.get("type") == "token_count":
                 usage = (payload.get("info") or {}).get("total_token_usage") or {}
                 cumulative = token_count(usage, "input_tokens", "output_tokens")
-                if cumulative > total and model:
-                    weights[model] = weights.get(model, 0) + cumulative - total
+                if cumulative > total:
+                    name = model or "codex-model-unknown"
+                    weights[name] = weights.get(name, 0) + cumulative - total
                 total = max(total, cumulative)
-        if thread:
+        if thread and sum(weights.values()) >= sum(threads.get(thread, (None, {}))[1].values()):
             threads[thread] = (parent, weights)
 
     def owning_root(thread):
@@ -146,30 +164,55 @@ def rollout_tokens(home, roots, since):
     return found
 
 
-def capture_codex(directory, home, model):
-    turn = cli_codex_turn((directory / "codex-studio-events.jsonl").read_text(errors="replace"), model)
-    additional = directory / "codex-usage-turns.jsonl"
-    turns = [turn, *(events(additional.read_text()) if additional.exists() else [])]
-    since = (directory / "codex-build-prompt.md").stat().st_mtime
-    by_root = rollout_tokens(home, {row["thread"] for row in turns if row["thread"]}, since)
+def capture_codex(directory, home, model, *, pending=False):
+    events_path = directory / "codex-studio-events.jsonl"
+    run = cli_codex_turn(events_path.read_text(errors="replace"), model) if events_path.exists() else None
+    extra = directory / "codex-usage-turns.jsonl"
+    turns = ([run] if run else []) + list(events(extra.read_text()) if extra.exists() else ())
+    # A root can appear in both CLI logs and rollouts. Keep one CLI fallback per root.
+    roots = {}
+    unidentified = []
+    for turn in turns:
+        root = turn["thread"]
+        if root is None:
+            unidentified.append(turn)
+        elif root not in roots or (turn["tokens"] or 0) >= (roots[root]["tokens"] or 0):
+            roots[root] = turn
+    prompt = directory / "codex-build-prompt.md"
+    by_root = rollout_tokens(home, roots, prompt.stat().st_mtime) if home is not None and prompt.exists() else {}
     models = {}
-    unobserved_workers = False
-    for row in turns:
-        seen = by_root.get(row["thread"], {})
-        children = [weights for thread, weights in seen.items() if thread != row["thread"] and weights]
-        unobserved_workers |= row["spawned"] and not children
-        primary = seen.get(row["thread"]) or ({row["model"]: row["tokens"]} if row["model"] and row["tokens"] else {})
-        for weights in [primary, *children]:
+    incomplete = not turns
+    for turn in [*roots.values(), *unidentified]:
+        seen = by_root.get(turn["thread"], {})
+        children = [weights for thread, weights in seen.items() if thread != turn["thread"]]
+        root_weights = seen.get(turn["thread"])
+        if not root_weights and turn["tokens"] is not None:
+            root_weights = {turn["model"] or "codex-model-unknown": turn["tokens"]}
+        incomplete |= (not root_weights or bool(turn.get("workers_unknown", turn.get("spawned", False)))
+                       or any(not seen.get(worker) for worker in turn.get("workers", []))
+                       or not all(children))
+        for weights in [root_weights or {}, *children]:
             for name, tokens in weights.items():
-                models.setdefault(name, {"tokens": 0})["tokens"] += tokens
+                models[name] = models.get(name, 0) + tokens
+    rows = [{"model": name, "tokens": tokens, "session_pct": None, "tokens_partial": incomplete or pending}
+            for name, tokens in models.items()]
     before = read_json(directory / "codex-before.json", {})
     after = read_json(directory / "codex-studio-usage.json", {})
-    delta = window_delta(before, after)
-    if unobserved_workers and delta is not None:
-        rows = split_window(None, models, "codex-other") + [{"model": "codex-other", "session_pct": delta, "tokens": None}]
-    else:
-        rows = split_window(delta, models, "codex-other")
-    (directory / "codex-measurements.json").write_text(json.dumps(rows))
+    quota = codex_quota(before, after, pending=pending)
+    if quota["reading"] == "measured" and models and not incomplete:
+        quota["observed_models"] = sorted(models)
+    return rows + [quota]
+
+
+def build_phase(request):
+    kind = request["kind"]
+    if kind == "revise":
+        return "cover-selection" if request.get("note", "").startswith("Cover option ") else "revision"
+    if kind in ("resume", "continue") or request.get("attempts", 1) > 1:
+        return "continuation"
+    if kind == "rate":
+        return "rating"
+    return "first-build"
 
 
 def deepseek_measurement(before, after, tokens):
@@ -188,8 +231,8 @@ def live_measurements(directory, cost, home=None, model="gpt-6.2-sol"):
     rows = claude_measurements(cost or {})
     if home is not None:
         try:
-            capture_codex(directory, home, model)
-            rows += read_json(directory / "codex-measurements.json", [])
+            saved = read_json(directory / "codex-measurements.json")
+            rows += saved if saved is not None else capture_codex(directory, home, model, pending=True)
         except (OSError, ValueError, KeyError):
             pass
     deepseek = directory / "deepseek-measurements.jsonl"
@@ -213,7 +256,12 @@ def record(request_id, request, directory, cost):
     else:
         return
 
-    measurements = claude_measurements(cost or {}) + read_json(directory / "codex-measurements.json", [])
+    codex = read_json(directory / "codex-measurements.json")
+    if codex is None:
+        from studio_models import routing
+        home = os.environ.get("CODEX_HOME")
+        codex = capture_codex(directory, Path(home) if home else None, routing()["coordinator"])
+    measurements = claude_measurements(cost or {}) + codex
     deepseek = directory / "deepseek-measurements.jsonl"
     if deepseek.is_file():
         measurements += list(events(deepseek.read_text()))
@@ -225,7 +273,7 @@ def record(request_id, request, directory, cost):
                       if datetime.fromisoformat(row["at"]).timestamp() >= cutoff}
     ledger["runs"][f"{request_id}:{request.get('attempts', 1)}"] = {
         "at": request["finished"], "slug": family_slug, "title": entry.get("title") or family_slug,
-        "kind": format_name, "status": request["status"], "measurements": measurements,
+        "kind": format_name, "phase": build_phase(request), "status": request["status"], "measurements": measurements,
     }
     path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -236,4 +284,8 @@ if __name__ == "__main__":
     parser.add_argument("home", type=Path)
     parser.add_argument("model")
     args = parser.parse_args()
-    capture_codex(args.directory, args.home, args.model)
+    rows = capture_codex(args.directory, args.home, args.model)
+    output = args.directory / "codex-measurements.json"
+    pending = output.with_suffix(".tmp")
+    pending.write_text(json.dumps(rows))
+    pending.replace(output)

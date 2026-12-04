@@ -20,7 +20,7 @@ permissions:
   actions: read
 concurrency:
   group: rm-codex-account
-  cancel-in-progress: false
+  queue: max
 jobs:
   trial:
     if: github.ref == 'refs/heads/main'
