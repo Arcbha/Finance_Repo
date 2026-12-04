@@ -1,0 +1,78 @@
+{
+  "id": "evening-2026-12-04",
+  "started": "2026-12-04T18:34:00Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-04T18:34:00Z",
+      "note": "/deepdive evening 2026-12-04"
+    },
+    {
+      "stage": "picks",
+      "at": "2026-12-04T18:34:00Z"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-04T18:36:11Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-04T18:36:19Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-04T18:36:42Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-04T18:37:18Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-04T18:37:24Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-04T18:56:30Z",
+      "note": "COVER OPTIONS evening-2026-12-04: two covers in RM Inbox"
+    }
+  ],
+  "command": "/deepdive evening 2026-12-04",
+  "pipeline": "carousel",
+  "status": "blocked",
+  "stage": "cover-options",
+  "next": "render and checkpoint the two cover stills in Studio",
+  "updated": "2026-12-04T18:56:30Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "poster-artist",
+  "progress": "slide 1/8",
+  "heartbeat": "2026-12-04T18:54:00Z",
+  "blocked": "COVER OPTIONS evening-2026-12-04: two covers in RM Inbox",
+  "cost": {
+    "session_pct": 40.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 40.0,
+        "weekly_pct": 2.0,
+        "minutes": 18.7
+      }
+    },
+    "tokens": {
+      "input": 186,
+      "output": 75982,
+      "cache_read": 12850768,
+      "cache_write": 204624,
+      "total": 13131560
+    },
+    "minutes": 18.7,
+    "failovers": 0,
+    "finished": "2026-12-04T18:56:18+00:00",
+    "kind": "evening"
+  }
+}

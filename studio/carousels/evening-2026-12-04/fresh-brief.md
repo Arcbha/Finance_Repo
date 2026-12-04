@@ -1,0 +1,8 @@
+# Freshness brief · Mahavitaran’s proposed share issue
+
+The last five lean on top-left headlines over a low-set visual, big standalone figures, rectangular grids and rows of bars. Several body slides use a floating document or carry a crop of the cover’s prop or figure along the foot.
+The ledger returned no resting elements. Keep this cover away from glossy 3D blocks, transformer machinery (on today’s roundup), character faces, and stacked cards. The last two posts have no round motifs. There’s no need to introduce one here.
+
+1. **Macro photograph.** Photograph the sliced face of a flat braided electrical strap so the strands fill one side of the frame and run out past its edge. Borrow the tactile fibre and extreme crop of taste reference `20261130-173110-shots-33`. A short annotation can follow the braid to the planned loan repayment. Keep the photo illustrative and the proposed amounts in type.
+2. **Field photograph.** Shoot or source a view from beneath a Maharashtra street’s distribution lines, with cables crossing the frame high above the reader. Take the low camera angle and foreground framing from `20261128-191440-shots-24`. Put the claim in the open part of the sky. On slide 3 return to the lines at street level to show what the utility actually does.
+3. **Printed sleeve.** Use the hard-cut registration and blind-stamped labels in `20261130-173110-shots-14` as a treatment for an upscaled photograph of a power-cable sleeve with two distinct printed sections. A prominent repayment section and narrow unlabeled remainder carry scale without cards or a bar chart. Label the borrowing allocation as a cap and leave any leftover amount unspecified.

@@ -1,0 +1,74 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The lamp held up to the public",
+   "idea": "The editor's archive-print collage kept as it is: a marble statue on a column raises a gilt pear inside dotted rings while a crowd looks up. Upscaled ×4 and cleaned of its old site copy, the sky extended upward in its own cerulean for 4:5. Our claim sits in the sky in the picture's own light serif mood; the pear is lit in gilt so it reads as a lamp. A power utility holds its light up to the public and asks them for money; the claim says where most of it goes.",
+   "beats": "Better than the reference in one named way: the pear becomes a lit lamp, so the rings read as its glow and the whole picture becomes a power utility offering itself to the public. Nothing redrawn: every figure, ring and face is the picture's own upscaled pixels.",
+   "html": "a.html",
+   "mode": "keep",
+   "from": "editor-art",
+   "route": "metaphor",
+   "medium": "archive-print collage (editor art, upscaled ×4 → cleaned → sky extended)",
+   "base": "assets/statue-clean-x4.png",
+   "layout": "sky-headline-over-figure",
+   "motif": "lamp-statue",
+   "focal": "the statue holding the lit lamp up to the crowd",
+   "fonts": {
+    "display": "Sentient 300",
+    "body": "Sentient 400"
+   },
+   "typePx": 128,
+   "lineage": "bm-20261130-173110-shots-41 (editor statue) → kept: statue, column, dotted rings, crowd looking up, cerulean sky, the light serif headline block at left; removed: site headline/sub/button/paragraph, rainbow glitch, UI rules and crosshairs; fresh: our claim + figure, the pear lit as a lamp, sky extended for 4:5",
+   "assets": [
+    {
+     "file": "assets/statue-original.jpg",
+     "source": "bookmarks/20261130-173110-shots-41/01.jpg (editor bookmark, 837×536)",
+     "marks": "old site copy ('Pear makes you appear.', sub, button, body paragraph), a rainbow glitch streak, UI rules and crosshairs removed on the ×4 (tools/clean_statue.py → statue-clean-x4.png); no signature, watermark or logo found"
+    }
+   ],
+   "newMove": "lit-lamp-in-a-kept-archive-print",
+   "loop": "the picture's own parts act, framing fixed: the statue's raised arm lifts the lamp a little higher (arm + lamp cut-out rotates about the shoulder), the lamp brightens and the dotted rings ripple outward ring by ring, the crowd's heads tilt up a few degrees in turn; returns to t=0. Never a zoom.",
+   "solToFinish": "Finish from a.html: render at 2× from statue-clean-x4.png (no re-clean needed). For the loop, cut the raised arm + pear and each ring band as separate layers from statue-clean-x4.png; the faces at the bottom edge are soft from the text removal, keep them in the bottom chrome band or crop 10 px lower if they read soft at 2×.",
+   "src": "studio/posters/evening-2026-12-04-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The tangle",
+   "idea": "A real street pole in Hyderabad, its wires knotted overhead, printed as a two-drum risograph on marble-cream stock: cobalt for the tangle, a misregistered rust drum behind it. The figure ₹9,500 crore is printed first in rust, so the wires overprint it: the debt is caught in the grid. The claim stands on clean paper above the knot.",
+   "beats": "Wild because the number lives inside a real photograph's ink: the wires physically cross the debt figure, the grid and the loans are one knot. A street photo, not a symbol, and a print finish (screen, grain, misregistration) no recent cover used.",
+   "html": "c.html",
+   "from": "story",
+   "route": "mix",
+   "medium": "real photo (Openverse / Flickr) → ×4 upscale → two-drum riso (cobalt 0B3F6E + rust E2553A) on cream stock F4EBD6",
+   "base": "assets/wires-ink.png",
+   "layout": "stacked-claim-over-tangle",
+   "motif": "wire-tangle",
+   "focal": "₹9,500 crore caught in the wire tangle",
+   "fonts": {
+    "display": "Cabinet Grotesk 800",
+    "figure": "Tanker"
+   },
+   "typePx": 124,
+   "lineage": "own idea from the story (COVER-PLAYBOOK §10); taste from the sheet: shots-14's hard-cut two-ink print, shots-33's tactile extreme crop",
+   "assets": [
+    {
+     "file": "assets/wires-hyd.jpg",
+     "source": "https://www.flickr.com/photos/56796376@N00/3921003774",
+     "licence": "CC BY 2.0 (Openverse 17f0832b-fd98-4da2-8ea1-261131c72d17)",
+     "marks": "a street sign on the pole carries text, too small to read after the riso; no watermark or signature in the frame"
+    }
+   ],
+   "newMove": "figure-overprinted-by-photo-ink",
+   "loop": "the rust drum slides into register and out again (misregistration travels ~40 px across the whole tangle), the wires sway as one layer about the pole top, the figure's rust ink floods in behind the wires from left to right; framing fixed",
+   "solToFinish": "Finish from c.html: tools/wires_ink.py rebuilds both drums from wires-hyd-x4.png. Keep the claim on clean stock above y 500.",
+   "src": "studio/posters/evening-2026-12-04-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The cover is on the editor's art (rule: a when the cover is editor art), and the last 5 logged picks all went to a. a also tells the story at a glance: a lamp held up to a crowd = a power utility asking the public for money. c is built to the same floor so either can be finished."
+}

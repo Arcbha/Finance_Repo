@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-04",
+  "edition": "evening",
+  "status": "building",
+  "made": "2026-12-05T00:05:30+05:30",
+  "decide_by": "2026-12-04T19:30:00+05:30",
+  "excluded": [
+    {
+      "subject": "Reserve Bank of India and the market close",
+      "why": "Post-market: Banks rallied after the RBI raised rates"
+    },
+    {
+      "subject": "Sector leaders and laggards",
+      "why": "Post-market: Technology and state-owned banks led"
+    },
+    {
+      "subject": "KSH International",
+      "why": "Post-market: A transformer wire contract lifted KSH International"
+    },
+    {
+      "subject": "Company movers",
+      "why": "Post-market: Airbus drones, space equipment and a coal exchange"
+    },
+    {
+      "subject": "Monday closing auction",
+      "why": "Post-market: Monday changes how eligible stocks close"
+    },
+    {
+      "subject": "Banking-system liquidity and the RBI's CRR U-turn",
+      "why": "2026-11-27 evening menu selection"
+    },
+    {
+      "subject": "India's inflation breaking the RBI's 6% ceiling, and the week ahead",
+      "why": "2026-11-28 evening menu selection"
+    },
+    {
+      "subject": "Kalyan Jewellers",
+      "why": "2026-11-29 evening menu selection"
+    },
+    {
+      "subject": "Tata Sons",
+      "why": "2026-11-29 midday menu selection"
+    },
+    {
+      "subject": "India-US trade deal",
+      "why": "2026-11-30 midday menu selection"
+    },
+    {
+      "subject": "GST collections, November 2026",
+      "why": "2026-12-01 midday menu selection"
+    },
+    {
+      "subject": "RBI rate hike on Friday: 25 or 50 bps",
+      "why": "2026-12-02 midday menu selection"
+    },
+    {
+      "subject": "RBI's second straight hike: repo at 6%",
+      "why": "2026-12-03 midday menu selection"
+    },
+    {
+      "subject": "KSH International",
+      "why": "2026-12-04 midday menu selection"
+    }
+  ],
+  "top": "c1",
+  "candidates": [
+    {
+      "id": "c1",
+      "lens": "stock",
+      "subject": "Maharashtra State Electricity Distribution Company (Mahavitaran)",
+      "title": "Mahavitaran’s IPO Takes Aim at Debt",
+      "why_today": "Coverage on 4 December put the Maharashtra power distributor’s newly filed draft offer in focus.",
+      "angle": "Follow the fresh equity from the IPO into loan repayments, then examine why interest savings and the cash collected from power bills are two distinct tests of the distributor’s health.",
+      "not_a_repeat": "The post-market covered a transformer-wire supplier and the session’s market moves. This is the proposed financing of the state utility that sells power to end users.",
+      "figures": [
+        "₹10,000 crore proposed IPO, entirely fresh shares",
+        "Up to ₹9,500 crore earmarked for repaying or prepaying certain borrowings"
+      ],
+      "sources": [
+        {
+          "outlet": "ETEnergyworld (PTI)",
+          "url": "https://energy.economictimes.indiatimes.com/news/power/maharashtra-state-electricity-distribution-company-files-draft-papers-for-10000-cr-ipo/136399615?frmsrc=amp_news"
+        },
+        {
+          "outlet": "Mahavitaran draft abridged prospectus filed with SEBI",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/MSEDCL%20DAP_p.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "lens": "sector",
+      "subject": "Indian power exchanges",
+      "title": "India’s Power Trades Shift Closer to Delivery",
+      "why_today": "The November trading update showed that Indian Energy Exchange handled more power overall, with very different results across its markets.",
+      "angle": "Explain how utilities buy tomorrow’s power and top up closer to delivery. Use the shift to show why traded units and fees tell investors more about exchange revenue than the electricity price alone.",
+      "not_a_repeat": "The midday menu considered this subject but chose KSH International. The post-market did not cover power trading.",
+      "figures": [
+        "13,606 million units of electricity traded in November 2026, up 19.3% year on year",
+        "4,831 million units traded in the day-ahead market, down 14.8% year on year",
+        "5,896 million units traded in the real-time market, up 39.3% year on year"
+      ],
+      "sources": [
+        {
+          "outlet": "ETEnergyworld (PTI)",
+          "url": "https://energy.economictimes.indiatimes.com/amp/news/power/indian-energy-exchanges-electricity-trade-volume-jumps-19-3-to-13606-mn-units-in-nov/136448868"
+        },
+        {
+          "outlet": "Indian Energy Exchange November media release filed with NSE",
+          "url": "https://nsearchives.nseindia.in/corporate/IEX_03122026174626_IEX_Media_Release_Power_Market_Update_Nov26_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "lens": "macro",
+      "subject": "US hiring, interest-rate expectations and Indian gold",
+      "title": "A Softer US Jobs Report Reaches Indian Gold",
+      "why_today": "The 4 December release showed US payrolls essentially flat in November and arrived before the December Federal Reserve meeting.",
+      "angle": "Explain why payrolls and the jobless rate can send different signals, then trace how rate expectations, the dollar and the rupee can pull a domestic gold quote in different directions.",
+      "not_a_repeat": "The post-market and recent macro dives focused on India’s monetary policy. Friday’s US labour report arrived after the Indian stock market close.",
+      "figures": [
+        "US nonfarm payrolls fell by 6,000 in November 2026",
+        "The US unemployment rate was 4.0% in November",
+        "October payroll gains revised to 144,000 from 165,000"
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/world/us/us-jobs-report-economy-loses-6000-jobs-despite-shrinking-workforce-as-unemployment-falls-to-4-what-it-signals-about-the-us-economy/articleshow/136456427.cms"
+        },
+        {
+          "outlet": "US Bureau of Labor Statistics",
+          "url": "https://www.bls.gov/news.release/empsit.nr0.htm?zd_campaign=3828&zd_source=hrt&zd_term=hanigoldstein"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "lens": "stock",
+      "subject": "PC Jeweller",
+      "title": "PC Jeweller’s Expansion Comes With Dilution",
+      "why_today": "Friday’s coverage highlighted the jewellery retailer’s active institutional fundraising and its plans for fresh capital after bank repayments.",
+      "angle": "Show how selling new shares brings cash into PC Jeweller while reducing existing holders’ ownership percentages, and which store economics would show whether expansion earns enough on the new capital.",
+      "not_a_repeat": "The recent Kalyan Jewellers deep dive covered a different business. This follows PC Jeweller’s own fundraising structure and post-debt expansion.",
+      "figures": [
+        "Up to ₹1,000 crore of authorised institutional equity fundraising",
+        "₹14.33 per share floor price for the placement"
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/market/stock-market-news/why-is-pc-jeweller-share-price-rising-5-today-stock-up-55-in-2026-will-rally-sustain-key-levels-to-watch-11796365969449.html?openSearch=true"
+        },
+        {
+          "outlet": "PC Jeweller FY2026 annual report (authorised fundraising)",
+          "url": "https://assets.stockscans.in/docs/h7ooa4jo7uofe3ir88iantb5.pdf#page=7"
+        },
+        {
+          "outlet": "PC Jeweller placement committee outcome filed with NSE (floor price)",
+          "url": "https://nsearchives.nseindia.in/corporate/PCJEWELLER_30112026222353_QIPCommitteeOutcome.pdf"
+        }
+      ]
+    }
+  ],
+  "chosen": "c1"
+}

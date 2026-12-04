@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- option a · same-art · keep · "The lamp held up to the public" — the editor's statue bookmark (bm-20261130-173110-shots-41),
+     upscaled ×4 (Real-ESRGAN) → cleaned (old site copy, rainbow glitch, UI rules, crosshairs removed: tools/clean_statue.py).
+     Sky extended upward in the picture's own cerulean, deepened at the top for the headline. Our words in the picture's own
+     type mood (a light transitional serif, sentence block, left). The one addition: the gilt pear is lit, so it reads as a lamp.
+     layout: sky-headline-over-figure · motif: lamp-statue · fonts: Sentient 300/400 -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/runtime/fonts/library.css">
+<script src="/engine/runtime/poster-kit.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#033F66}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:linear-gradient(180deg,#033F66 0%,#033F66 18%,#065788 34%,#065788 100%);font-family:'Sentient',Georgia,serif}
+/* the picture: ×4 file 3348×2144 shown at 0.46 (= 1.84× the 837 px original), crop from original x 250 */
+.pic{position:absolute;left:-460px;top:400px;width:1540px;height:986px;display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0px,#000 150px);mask-image:linear-gradient(180deg,transparent 0px,#000 150px)}
+/* the lamp: the pear lit in gilt (light only, screen) */
+.glow{position:absolute;left:557px;top:330px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,221,133,0.85) 0%,rgba(255,201,74,0.42) 22%,rgba(255,201,74,0.12) 48%,rgba(255,201,74,0) 70%);
+  mix-blend-mode:screen;pointer-events:none}
+.head{position:absolute;left:70px;font-family:'Sentient',Georgia,serif;font-weight:300;font-size:128px;line-height:1;
+  letter-spacing:-0.025em;color:#FFF6E0;white-space:nowrap}
+.sub{position:absolute;left:74px;top:592px;font-family:'Sentient',Georgia,serif;font-weight:400;font-size:46px;line-height:1.12;
+  letter-spacing:-0.005em;color:#FFF6E0}
+.sub .fig{color:#FFC94A}
+</style></head>
+<body><div class="stage">
+  <img class="pic" src="../assets/statue-clean-x4.png" alt="" data-t="object" data-asset="editor-art bm-20261130-173110-shots-41 (upscaled ×4, cleaned)">
+  <div class="glow"></div>
+  <div class="head" id="h1" data-t="headline">Mahavitaran’s</div>
+  <div class="head" id="h2" data-t="headline">IPO Takes Aim</div>
+  <div class="head" id="h3" data-t="headline" data-hero>at Debt</div>
+  <div class="sub" data-t="copy"><span class="fig" data-t="figure" data-cite="Mahavitaran draft abridged prospectus (SEBI), Objects of the Issue; ETEnergyworld/PTI">Up to ₹9,500 crore,</span><br>for lenders</div>
+</div>
+<script>
+window.posterReady = async () => {
+  await PK.fonts();
+  PK.capTop('#h1', 150, 'M'); PK.capTop('#h2', 284, 'I'); PK.capTop('#h3', 418, 'D');
+};
+</script>
+</body></html>

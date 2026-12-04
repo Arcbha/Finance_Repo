@@ -362,6 +362,75 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-04",
+   "kind": "carousel",
+   "title": "Mahavitaran’s IPO Takes Aim at Debt",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/evening-2026-12-04-cover/concepts/a.jpg",
+     "full": "studio/posters/evening-2026-12-04-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-04T18:56:25Z",
+   "created": "2026-12-04T18:34:00Z",
+   "coverOptions": {
+    "poster": "evening-2026-12-04-cover",
+    "chosen": "a",
+    "why": "The cover is on the editor's art (rule: a when the cover is editor art), and the last 5 logged picks all went to a. a also tells the story at a glance: a lamp held up to a crowd = a power utility asking the public for money. c is built to the same floor so either can be finished.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The lamp held up to the public",
+      "idea": "The editor's archive-print collage kept as it is: a marble statue on a column raises a gilt pear inside dotted rings while a crowd looks up. Upscaled ×4 and cleaned of its old site copy, the sky extended upward in its own cerulean for 4:5. Our claim sits in the sky in the picture's own light serif mood; the pear is lit in gilt so it reads as a lamp. A power utility holds its light up to the public and asks them for money; the claim says where most of it goes.",
+      "beats": "Better than the reference in one named way: the pear becomes a lit lamp, so the rings read as its glow and the whole picture becomes a power utility offering itself to the public. Nothing redrawn: every figure, ring and face is the picture's own upscaled pixels.",
+      "src": "studio/posters/evening-2026-12-04-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The tangle",
+      "idea": "A real street pole in Hyderabad, its wires knotted overhead, printed as a two-drum risograph on marble-cream stock: cobalt for the tangle, a misregistered rust drum behind it. The figure ₹9,500 crore is printed first in rust, so the wires overprint it: the debt is caught in the grid. The claim stands on clean paper above the knot.",
+      "beats": "Wild because the number lives inside a real photograph's ink: the wires physically cross the debt figure, the grid and the loans are one knot. A street photo, not a symbol, and a print finish (screen, grain, misregistration) no recent cover used.",
+      "src": "studio/posters/evening-2026-12-04-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 40.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 40.0,
+      "weekly_pct": 2.0,
+      "minutes": 18.7
+     }
+    },
+    "tokens": {
+     "input": 186,
+     "output": 75982,
+     "cache_read": 12850768,
+     "cache_write": 204624,
+     "total": 13131560
+    },
+    "minutes": 18.7,
+    "failovers": 0,
+    "finished": "2026-12-04T18:56:18+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "postmarket-2026-12-04",
    "kind": "carousel",
    "title": "Banks rallied after the RBI raised rates",
