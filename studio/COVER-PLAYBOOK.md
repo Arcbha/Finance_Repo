@@ -39,6 +39,16 @@ every render (`engine/carousel.py` audit "Cover test" + "Carousel framework"). *
 - Test: read only the claim. Does a stranger know what happened and why it matters to them, without the picture? If not, rewrite.
 - Keep the cover ≤ 12 words (§6 budget, editor 2026-11-29: "Shorten the cover"): when the numbers would overflow, set them on the picture's own objects (labels on the feathers, the bars, the tag) and spell them out again on slide 2 — never a long sub-heading block.
 
+### 1d. Animated covers keep all text fixed
+
+On reel and carousel covers, animate only the character or visual assets. Put the headline, numbers,
+labels and wordmark on a fixed overlay outside the animated artwork. Their position, size, rotation,
+opacity and visibility stay constant from the first frame through the last. Recreate any lettering
+baked into a moving asset on the fixed overlay before animating the artwork.
+
+Before delivery, scrub the full rendered cover and compare the text against the first frame.
+Check that moving artwork leaves every line readable throughout.
+
 ## 2. Hook formulas (fill the blank with the story; keep the four S's of SCRIPT-RULEBOOK §3)
 - Curiosity: "Nobody talks about ___", "The ___ mistake you don't know you're making", "___ explained in one carousel".
 - Contrarian: "Stop doing ___. Do ___ instead.", "___ is overrated. Here's what works.", "Everything you learned about ___ is outdated."

@@ -17,6 +17,8 @@ Two modes. **Visual** (default) never spends credits. **Voice** (`$2` = `voice`)
 ## Section-first (editor, 2026-11-10: "Now we will work on the opening visual hook and the second frames that will come after it … Don't render the whole videos.")
 The visual mode builds and reviews the reel **section by section**. The first review covers SECTIONS 1–3 (editor 2026-11-11; studio/SECTIONS.md): S1 the HOOK (0–~3 s, its own design language), S2 the EXPLAINER from THE TURN (2.5–4.5 s) to ~10–12 s in a SECOND, different-but-related design language (T47, FIRM), S3 the INDUSTRY SET PIECE (~10–12 → ~18–22 s, a SpaceX-level bespoke animation where the data becomes the industry's own object). The storyteller marks the rows and estimated end times of all three in notes.md; render with `--until <S3 end>`. Only sections 1–3 are built to publish quality and rendered, with `render.py $1 final --allow-estimate --until <S3 end>`. Later sections follow only after the editor signs them off — `/reel $1 full` builds and renders the rest. The hook must reach the league of the hook references (PLAYBOOK hook rules, references/cards tagged `hook`), with a move set different from the previous reel's hook.
 
+**Animated reel cover.** Put all cover text on a fixed overlay and animate only the character or artwork. Scrub the exported cover before delivery to verify the text stays fixed and readable throughout (`studio/COVER-PLAYBOOK.md` §1d).
+
 ## Visual mode — work out the stage from the files, then continue
 
 | State on disk | Stage |
