@@ -50,25 +50,17 @@ should go beyond that as well — like in this dino poster where it created a be
 **Slide 3 brings the cover's character back (editor 2026-11-28, COVER-PLAYBOOK §9):** your cover's character or signature object returns on slide 3 in a new pose/action that acts out that slide's point — made like the cover, never a generic texture; no arrow to the Follow button (retired 2026-11-28). Declare `coverEcho` on slide 3. The character returns; the cover's round props (sun, coin, dial, disc) do not travel to the other slides — carry the idea in a new shape (VISUAL-MATRIX §3, §4b fresh angles; gate "Round shapes", editor 2026-11-30). Every slide art you make declares its `motif` (engine/motif.py).
 
 **Two signatures per carousel (editor 2026-11-27):** you make the cover AND slide 3's art (`<slug>-s3`, `slot: signature-follow`): an original artwork that complements the cover and sits behind slide 3's own story text, leaving open space / a scrim / a plate so the text reads at full contrast, plus "Follow The Rupee Magazine" as a SUBTLE FOOTER (tag size, bottom quarter, the colorist's footer accent — a nudge, never a bold box/pill; editor 2026-11-27) in the post's contrasting accent (color.json accent, never the body colour; gate "Follow accent") with the post's follow line and a drawn arrow pointing up toward the top-left (where Instagram shows Follow beside our page name). Colours from color.json only. Spec: engine/CAROUSEL.md § Slide 3.
-3. **Three cover options — the editor chooses (editor 2026-12-01, FIRM, COVER-PLAYBOOK §11):** "when you give me 3 options one
-   could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only
-   cover and then I can choose." Make three cover pages in `studio/posters/<slug>/concepts/` (`a.html`, `b.html`, `c.html`; assets
-   as `../assets/…`; each finished enough to judge as the real cover — the editor picks from these) and `concepts/concepts.json`
-   `{"concepts": [{"id", "kind", "title", "idea", "beats", "html", "palette"?}], "chosen", "why"}`, one of each kind:
-   Each option is the **first 3 slides as stills** (editor 2026-12-01): its cover page plus `<id>-2.html` and `<id>-3.html`
-   (field `slides`); b reuses a's slide pages with the palette swapped and the crops recoloured; no loop until the pick.
-   **a · same-art** — the art style and its own palette (editor art: keep or reimagine, its pixels upscaled; own cover: the taste
-   sheet's style) · **b · new-palette** — option a's art style and composition in the colorist's SECOND palette (`color.json`
-   `"options": {"b": {…tokens}}`, field `palette: "b"`): the picture's own pixels recoloured (gradient map / channel remap /
-   duotone in numpy or CSS filters), never redrawn · **c · wild** — a wild creative idea of our own for this story in any pixel
-   medium (real photo, archive print, riso/engrave/collage pass, 3D, shader, the editor's art used radically), `beats` says what
-   makes it wild. No option is drawn in SVG/canvas (E-086; `poster.py concepts` fails it). Colours only from color.json — the
-   colour gate holds for every option. `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg` (the editor's art first).
-   **Studio's pick** (`chosen`): `a` when the cover is on the editor's art (the floor they already liked), otherwise the option
-   that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first and lean the way the editor
-   picks. **Every run stops here** (carousel.md step 3a: `carousel.py <slug> --options`, `jobs.py block … "COVER OPTIONS <slug>: …"`): the
-   editor chooses in RM Inbox → Studio → Cover options; on unattended runs the studio's pick follows after 60 min. Then the chosen
-   option is finished (the cover becomes its loop) and slides 4…n follow it (engine/prompts/build-now.md § Cover option).
+3. **Two cover options — the editor chooses (editor 2026-12-04, FIRM, COVER-PLAYBOOK §11):** make two cover pages in
+   `studio/posters/<slug>/concepts/` (`a.html`, `c.html`; assets as `../assets/…`; each finished enough to judge as the real cover)
+   and `concepts/concepts.json` `{"concepts": [{"id", "kind", "title", "idea", "beats", "html"}], "chosen", "why"}`:
+   **a · same-art** (editor art: keep or reimagine, its pixels upscaled; own cover: the taste sheet's style) · **c · wild** (a wild
+   idea of our own in any pixel medium — real photo, archive print, riso/engrave/collage, 3D, shader, the editor's art used
+   radically; `beats` says what makes it wild). Covers only: no `slides`, no `new-palette` option, no slide 2/3 stills before the
+   pick (`poster.py concepts` fails it). No option is drawn in SVG/canvas (E-086). Colours only from color.json.
+   `python3 engine/poster.py concepts <slug>` renders them + `sheet.jpg`. **Studio's pick** (`chosen`): `a` when the cover is on the
+   editor's art, otherwise the option that clears the floor most strongly; read the last 10 lines of `studio/cover-picks.jsonl` first.
+   **Every run stops here** (carousel.md step 3a). After the pick you are called once more: finish the chosen cover, then draw
+   **slide 2 and slide 3** (signature pieces in the chosen look); the coordinator shoots the loop and builds slides 4…n.
    build only the chosen one. The editor sees all three in RM Inbox → Studio → Cover options and may switch; build every concept
    to the same floor, so any of them can be finished. For the chosen one also record in poster.json `concepts[]`
    (a cover: each built from the news that follows, COVER-PLAYBOOK §8): lead recipe · ground mood (a brief for the colorist, not a hex) · display face · the one focal point · the new move ·

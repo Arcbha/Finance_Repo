@@ -255,7 +255,9 @@ def loop_is_push_in(frames):
 
 # three cover options (editor 2026-12-01: "when you give me 3 options one could be same artstyle, other could be same artstyle
 # different palette and third could be Wild creative … we can do this only cover and then I can choose"): COVER-PLAYBOOK §11
-CONCEPT_KINDS = ("same-art", "new-palette", "wild")
+CONCEPT_KINDS = ("same-art", "new-palette", "wild")      # 2026-12-01 … 2026-12-03: three options × 3 slides
+TWO_COVER_KINDS = ("same-art", "wild")                     # from 2026-12-04 (editor: "Go with your two-cover plan"): two covers only
+TWO_COVER_SINCE = "2026-12-04"
 LEGACY_KINDS = ("faithful", "push", "wild")          # posts before the 2026-12-01 SOP
 
 
@@ -274,16 +276,18 @@ def cmd_concepts(slug):
     cd = d / "concepts"
     cj = cd / "concepts.json"
     if not cj.exists():
-        raise SpecError(f"no {cj.relative_to(ROOT)} — write 3 concepts first (faithful · push · wild)")
+        raise SpecError(f"no {cj.relative_to(ROOT)} — write the cover concepts first (same-art · wild; before 2026-12-04 also new-palette)")
     cs = json.loads(cj.read_text())
     items = cs.get("concepts") or []
     probs = []
-    if len(items) != 3:
-        probs.append(f"{len(items)} concepts, want 3")
+    two = str(spec.get("created") or "") >= TWO_COVER_SINCE
+    want = TWO_COVER_KINDS if two else CONCEPT_KINDS
     kinds = [c.get("kind") for c in items]
-    legacy = sorted(kinds) == sorted(LEGACY_KINDS)
-    if sorted(kinds) != sorted(CONCEPT_KINDS) and not legacy:
-        probs.append(f"kinds {kinds}, want one each of {', '.join(CONCEPT_KINDS)} (COVER-PLAYBOOK §11)")
+    legacy = not two and sorted(kinds) == sorted(LEGACY_KINDS)
+    if len(items) != (len(want) if not legacy else 3):
+        probs.append(f"{len(items)} concepts, want {len(want)}")
+    if sorted(kinds) != sorted(want) and not legacy:
+        probs.append(f"kinds {kinds}, want one each of {', '.join(want)} (COVER-PLAYBOOK §11)")
     pal_ok = set((json.loads((d / "color.json").read_text()).get("options") or {}).keys()) if (d / "color.json").exists() else set()
     for c in items:
         if c.get("kind") in ("push", "wild") and len(str(c.get("beats", "")).split()) < 4:
@@ -293,7 +297,9 @@ def cmd_concepts(slug):
         # a carousel cover's option shows the first 3 slides as stills (editor 2026-12-01: "3 options with 3 slides … at selection
         # level of 3 slides the options are only images and then once I choose the cover gets into videos"): `slides` = the
         # option's slide 2 and slide 3 pages in concepts/ (option b may reuse a's pages with its palette swapped)
-        if not legacy and spec.get("for") == "carousel-cover" and len(c.get("slides") or []) != 2:
+        if two and c.get("slides"):
+            probs.append(f"concept {c.get('id')}: covers only from {TWO_COVER_SINCE} — no `slides`; slides 2–3 are drawn after the pick (COVER-PLAYBOOK §11)")
+        if not two and not legacy and spec.get("for") == "carousel-cover" and len(c.get("slides") or []) != 2:
             probs.append(f"concept {c.get('id')}: `slides` — its slide 2 and slide 3 pages (stills), e.g. [\"{c.get('id')}-2.html\", \"{c.get('id')}-3.html\"]")
         for page in [c.get("html", "")] + list(c.get("slides") or []):
             h_ = cd / str(page)
