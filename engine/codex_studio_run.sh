@@ -131,17 +131,20 @@ PY
   while sleep 40; do bash engine/live_push.sh "$REQ"; done
 ) &
 live=$!
+publish_quota() {
+  if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$1"; then
+    bash engine/usage_push.sh "$1" usage-codex || echo 'Could not publish the Codex quota snapshot.'
+  fi
+}
 env -u GH_TOKEN python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-before.json"
+publish_quota "$RUNNER_TEMP/codex-before.json"
 rc=0
 env -u GH_TOKEN codex -a never exec --model "$coordinator" --sandbox workspace-write \
   -c 'agents.enabled=true' -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' \
   --json --output-last-message "$RUNNER_TEMP/codex-studio-result.md" \
   - < "$RUNNER_TEMP/codex-build-prompt.md" > "$RUNNER_TEMP/codex-studio-events.jsonl" 2> "$RUNNER_TEMP/codex-studio.err" || rc=$?
 env -u GH_TOKEN python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-studio-usage.json"
-if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("windows"))' "$RUNNER_TEMP/codex-studio-usage.json"; then
-  bash engine/usage_push.sh "$RUNNER_TEMP/codex-studio-usage.json" usage-codex ||
-    echo 'Could not publish the Codex quota snapshot.'
-fi
+publish_quota "$RUNNER_TEMP/codex-studio-usage.json"
 python3 engine/carousel_usage.py "$RUNNER_TEMP" "$CODEX_HOME" "$coordinator" ||
   echo 'Could not collect Codex build analytics.'
 python3 engine/studio_models.py "$CODEX_HOME" --group "$group" --result "$RUNNER_TEMP" "$rc"
