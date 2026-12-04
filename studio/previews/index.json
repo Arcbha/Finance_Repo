@@ -362,6 +362,49 @@
  ],
  "carousels": [
   {
+   "slug": "postmarket-2026-12-04",
+   "kind": "carousel",
+   "title": "Banks rallied after the RBI raised rates",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg",
+     "full": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg"
+    }
+   ],
+   "caption": "",
+   "rendered": "2026-12-04T13:18:20Z",
+   "created": "2026-12-04",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-04-cover",
+    "chosen": "a",
+    "why": "The cover is on the editor's art (rule: a when the cover is editor art), and all 4 picks logged in cover-picks.jsonl went to a (the wild option did win premarket-2026-12-02, per LOVED.md, so c is built to the same floor). Both options are built to the same floor so either can be finished.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The 6% key",
+      "idea": "The editor's iridescent keycap, reimagined: its old Esc legend becomes 6.00% in the key's own thin sans, set into the cap's perspective in lamp yellow. A rate hike is one key the RBI pressed; the headline names the twist that followed.",
+      "beats": "Better than the reference in one named way: the printed face now carries the story's figure in the plastic's own perspective, and the black void becomes the spruce vault ground. The key bleeds off the lower right as one decisive object.",
+      "src": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Lift to floor 6",
+      "idea": "The rate becomes a floor number: a real photographed brass lift panel in an old building, cropped tight on its 7-6-5-4 column, printed as a two-ink riso on spruce stock. The 6 button is lit in lamp ink; an engraved plate beside it reads 5.50 → 6.00. The hike and the banks' ride up are one trip in one machine.",
+      "beats": "Wild because nothing in the editor's art or recent covers is a building's machinery: real patinated brass, not a chart, carries the number; the riso misregistration turns a phone photo into a print; the composition is a tall full-bleed column with the headline low, the opposite of a's floating object.",
+      "src": "studio/posters/postmarket-2026-12-04-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "midday-2026-12-04",
    "kind": "carousel",
    "title": "Copper can reprice KSH International’s ₹1,850 crore deal",

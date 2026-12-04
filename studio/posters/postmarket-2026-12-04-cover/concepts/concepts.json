@@ -15,12 +15,23 @@
    "layout": "diagonal-object-bleed",
    "motif": "object",
    "focal": "the 6.00% legend on the key's face",
-   "fonts": {"display": "Geist 300/600", "body": "Satoshi 600"},
+   "fonts": {
+    "display": "Geist 300/600",
+    "body": "Satoshi 600"
+   },
    "typePx": 124,
    "lineage": "bm-20261130-173110-shots-02 (editor keycap) → kept single key, oblique top-down crop, oil-slick sheen, falloff to void; fresh: legend Esc → 6.00%, void → spruce ground",
-   "assets": [{"file": "assets/key-original.jpg", "source": "bookmarks/20261130-173110-shots-02/01.jpg (editor bookmark, 370×432)", "marks": "share-icon UI circle (top right) and Esc legend removed on the ×4 (key-clean-x4.png); no signature/watermark found"}],
+   "assets": [
+    {
+     "file": "assets/key-original.jpg",
+     "source": "bookmarks/20261130-173110-shots-02/01.jpg (editor bookmark, 370×432)",
+     "marks": "share-icon UI circle (top right) and Esc legend removed on the ×4 (key-clean-x4.png); no signature/watermark found"
+    }
+   ],
    "newMove": "legend-swap-on-photographed-key",
-   "loop": "the key acts, framing fixed: press down mid-loop (sidewall shrinks, sheen slides), spring back past rest and settle; never a zoom"
+   "loop": "the key acts, framing fixed: press down mid-loop (sidewall shrinks, sheen slides), spring back past rest and settle; never a zoom",
+   "src": "studio/posters/postmarket-2026-12-04-cover/concepts/a.jpg",
+   "slides_src": []
   },
   {
    "id": "c",
@@ -36,12 +47,24 @@
    "layout": "full-bleed-low-band",
    "motif": "lift-panel",
    "focal": "the lit 6 button",
-   "fonts": {"display": "Big Shoulders Display 700/800", "body": "Satoshi 600"},
+   "fonts": {
+    "display": "Big Shoulders Display 700/800",
+    "body": "Satoshi 600"
+   },
    "typePx": 150,
    "lineage": "own idea from the story (COVER-PLAYBOOK §10); taste from the sheet: single photographed object, macro crop, one printed face carrying the word",
-   "assets": [{"file": "assets/panel-original.jpg", "source": "https://commons.wikimedia.org/wiki/File:Al_Iskandar_Al_Akbar_Street_-_elevator_buttons_in_a_building.jpg", "licence": "CC BY 4.0", "marks": "crop excludes the OTIS maker plate and the handwritten graffiti; no watermark or signature in the frame"}],
+   "assets": [
+    {
+     "file": "assets/panel-original.jpg",
+     "source": "https://commons.wikimedia.org/wiki/File:Al_Iskandar_Al_Akbar_Street_-_elevator_buttons_in_a_building.jpg",
+     "licence": "CC BY 4.0",
+     "marks": "crop excludes the OTIS maker plate and the handwritten graffiti; no watermark or signature in the frame"
+    }
+   ],
    "newMove": "riso-on-dark-stock with a solid-ink lit button",
-   "loop": "floor lamp travels 5 → 6 (lamp ink fills the 6 button from the 5), glow pulses, a reflection band slides down the brass; framing fixed"
+   "loop": "floor lamp travels 5 → 6 (lamp ink fills the 6 button from the 5), glow pulses, a reflection band slides down the brass; framing fixed",
+   "src": "studio/posters/postmarket-2026-12-04-cover/concepts/c.jpg",
+   "slides_src": []
   }
  ],
  "chosen": "a",
