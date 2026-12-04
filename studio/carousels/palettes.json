@@ -894,5 +894,55 @@
    "ground": "#0B2A3A",
    "accent": "#FF6B5C"
   }
+ ],
+ "midday-2026-12-02": [
+  {
+   "slide": 1,
+   "look": "isometric-room-on-a-deposit-slip",
+   "ground": "#FFF4BE",
+   "accent": "#C8156A"
+  },
+  {
+   "slide": 2,
+   "look": "room-corner-bleeds-off-the-slip",
+   "ground": "#FFF4BE",
+   "accent": "#C8156A"
+  },
+  {
+   "slide": 3,
+   "look": "room-tipped-toward-the-50-side",
+   "ground": "#FBE592",
+   "accent": "#C8156A"
+  },
+  {
+   "slide": 4,
+   "look": "room-conduit-zoomed-as-the-rate-pipe",
+   "ground": "#FFF4BE",
+   "accent": "#0B6B66"
+  },
+  {
+   "slide": 5,
+   "look": "loan-mix-bars-cut-from-the-room",
+   "ground": "#2B0F2E",
+   "accent": "#FF6FAE"
+  },
+  {
+   "slide": 6,
+   "look": "closes-as-bars-cut-from-the-room",
+   "ground": "#FFF4BE",
+   "accent": "#C8156A"
+  },
+  {
+   "slide": 7,
+   "look": "dated-rail-beside-the-room-door",
+   "ground": "#2B0F2E",
+   "accent": "#4FD3C8"
+  },
+  {
+   "slide": 8,
+   "look": "room-alone-on-the-slip",
+   "ground": "#FFF4BE",
+   "accent": "#C8156A"
+  }
  ]
 }

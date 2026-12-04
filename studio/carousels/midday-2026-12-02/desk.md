@@ -50,3 +50,9 @@ Ship gate: engine audit "Sameness review" is still FAIL in audit.txt (freshness 
 Ceiling: cover keeps the editor room, does not beat it (keep mode). Same artist: slides 2-8 hold; slide 6 bars are room orange/white crops, a little soft but in the material. Screenshot slide: 2.
 
 Cold read: PASS
+
+## Final (round 5, orchestrator)
+
+Verdict: PASS. Slide 6 re-laid out for the freshness gate (numeral on top, three bars, headline at foot); copy and figures unchanged from the round-4 desk PASS (NSE + Yahoo, row 15). Freshness PASS, engine audit PASS.
+
+Cold read: PASS

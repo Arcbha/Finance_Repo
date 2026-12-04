@@ -362,6 +362,131 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-02",
+   "kind": "carousel",
+   "title": "Friday's RBI call: 25 or 50, who pays?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-02/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-02/01.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/02.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/03.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/04.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/05.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/06.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/07.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-02/08.jpg",
+     "full": "studio/carousels/midday-2026-12-02/out/08.png"
+    }
+   ],
+   "caption": "Friday's RBI call: 25 or 50, who pays?\n\nThe RBI's rate panel decides on Friday 4 December. The repo rate has been 5.50% since 7 October. ICRA and SBI Research expect a 50 bps hike; Deloitte and Kotak Mutual Fund expect 25 bps.\n\nOn a ₹50 lakh, 20-year loan at 8% (an example), the EMI is ₹41,822. A 25 bps hike adds ₹781 a month; 50 bps adds ₹1,569. The second 25 bps is worth ₹788 a month. Loans tied to the repo rate reset at least every 3 months.\n\nBanks differ: 53% of ICICI Bank's loans follow the repo or another external benchmark (March 2025) against 28% at State Bank of India (February 2025). From 30 November to 1 December, State Bank of India fell 2.47% and ICICI Bank Limited 2.32%, while LIC Housing Finance Limited rose 2.99%.\n\nCover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice.",
+   "rendered": "2026-12-04T05:03:02Z",
+   "created": "2026-12-02T07:37:25Z",
+   "postDate": "2026-12-02",
+   "coverOptions": {
+    "poster": "midday-2026-12-02-cover",
+    "chosen": "a",
+    "why": "The editor's 3D room kept (keep mode) carries the household inside the loan: the bill is the story. c is the bolder fresh medium, b the same art in a cooler palette.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The home that pays",
+      "idea": "The editor's 3D isometric room kept (keep mode), upscaled x8, cut from its ground, under the headline '25 or 50, who pays?' on the deposit-slip ground: the household inside the loan is the one who pays.",
+      "beats": null,
+      "src": "studio/posters/midday-2026-12-02-cover/concepts/a.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-02-cover/concepts/a-2.jpg",
+       "studio/posters/midday-2026-12-02-cover/concepts/a-3.jpg"
+      ]
+     },
+     {
+      "id": "b",
+      "kind": "new-palette",
+      "title": "The home that pays, rate-card ice",
+      "idea": "Same room and layout, recoloured with the colorist's second palette (ice ground, burnt-orange accent).",
+      "beats": null,
+      "src": "studio/posters/midday-2026-12-02-cover/concepts/b.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-02-cover/concepts/b-2.jpg",
+       "studio/posters/midday-2026-12-02-cover/concepts/b-3.jpg"
+      ]
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The tower as the rate gauge",
+      "idea": "The RBI's own tower (real photo, upscaled) printed as a two-ink riso; berry ink climbs its facade to the 50 bps floor, so the building is the gauge.",
+      "beats": "Moves from the household object to the institution itself: the building becomes a physical rate gauge with the 25 and 50 floors inked, a fresh medium (riso print of a real photo) the room cover never showed.",
+      "src": "studio/posters/midday-2026-12-02-cover/concepts/c.jpg",
+      "slides": [
+       "studio/posters/midday-2026-12-02-cover/concepts/c-2.jpg",
+       "studio/posters/midday-2026-12-02-cover/concepts/c-3.jpg"
+      ]
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "B",
+     "main"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.0
+     },
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.0
+     }
+    },
+    "minutes": 0.0,
+    "failovers": 1,
+    "finished": "2026-12-03T16:23:27+00:00",
+    "kind": "revise",
+    "total_pct": 87.0,
+    "runs": 34
+   }
+  },
+  {
    "slug": "postmarket-2026-12-03",
    "kind": "carousel",
    "title": "Banks sold off before the RBI spoke",
@@ -509,131 +634,6 @@
    "caption": "",
    "rendered": "2026-12-03T12:00:48Z",
    "created": "2026-12-03T12:00:14Z"
-  },
-  {
-   "slug": "midday-2026-12-02",
-   "kind": "carousel",
-   "title": "Friday's RBI call: 25 or 50, who pays?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-02/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-02/01.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/02.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/03.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/04.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/05.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/06.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/07.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-02/08.jpg",
-     "full": "studio/carousels/midday-2026-12-02/out/08.png"
-    }
-   ],
-   "caption": "Friday's RBI call: 25 or 50, who pays?\n\nThe RBI's rate panel decides on Friday 4 December. The repo rate has been 5.50% since 7 October. ICRA and SBI Research expect a 50 bps hike; Deloitte and Kotak Mutual Fund expect 25 bps.\n\nOn a ₹50 lakh, 20-year loan at 8% (an example), the EMI is ₹41,822. A 25 bps hike adds ₹781 a month; 50 bps adds ₹1,569. The second 25 bps is worth ₹788 a month. Loans tied to the repo rate reset at least every 3 months.\n\nBanks differ: 53% of ICICI Bank's loans follow the repo or another external benchmark (March 2025) against 28% at State Bank of India (February 2025). From 30 November to 1 December, State Bank of India fell 2.47% and ICICI Bank Limited 2.32%, while LIC Housing Finance Limited rose 2.99%.\n\nCover artwork inspired by the editor's bookmark.\n\nFollow The Rupee Magazine. Not investment advice.",
-   "rendered": "2026-12-02T12:27:31Z",
-   "created": "2026-12-02T07:37:25Z",
-   "postDate": "2026-12-02",
-   "coverOptions": {
-    "poster": "midday-2026-12-02-cover",
-    "chosen": "a",
-    "why": "The editor's 3D room kept (keep mode) carries the household inside the loan: the bill is the story. c is the bolder fresh medium, b the same art in a cooler palette.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The home that pays",
-      "idea": "The editor's 3D isometric room kept (keep mode), upscaled x8, cut from its ground, under the headline '25 or 50, who pays?' on the deposit-slip ground: the household inside the loan is the one who pays.",
-      "beats": null,
-      "src": "studio/posters/midday-2026-12-02-cover/concepts/a.jpg",
-      "slides": [
-       "studio/posters/midday-2026-12-02-cover/concepts/a-2.jpg",
-       "studio/posters/midday-2026-12-02-cover/concepts/a-3.jpg"
-      ]
-     },
-     {
-      "id": "b",
-      "kind": "new-palette",
-      "title": "The home that pays, rate-card ice",
-      "idea": "Same room and layout, recoloured with the colorist's second palette (ice ground, burnt-orange accent).",
-      "beats": null,
-      "src": "studio/posters/midday-2026-12-02-cover/concepts/b.jpg",
-      "slides": [
-       "studio/posters/midday-2026-12-02-cover/concepts/b-2.jpg",
-       "studio/posters/midday-2026-12-02-cover/concepts/b-3.jpg"
-      ]
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The tower as the rate gauge",
-      "idea": "The RBI's own tower (real photo, upscaled) printed as a two-ink riso; berry ink climbs its facade to the 50 bps floor, so the building is the gauge.",
-      "beats": "Moves from the household object to the institution itself: the building becomes a physical rate gauge with the 25 and 50 floors inked, a fresh medium (riso print of a real photo) the room cover never showed.",
-      "src": "studio/posters/midday-2026-12-02-cover/concepts/c.jpg",
-      "slides": [
-       "studio/posters/midday-2026-12-02-cover/concepts/c-2.jpg",
-       "studio/posters/midday-2026-12-02-cover/concepts/c-3.jpg"
-      ]
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "B",
-     "main"
-    ],
-    "by_account": {
-     "B": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.0
-     },
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.0
-     }
-    },
-    "minutes": 0.0,
-    "failovers": 1,
-    "finished": "2026-12-03T16:23:27+00:00",
-    "kind": "revise",
-    "total_pct": 87.0,
-    "runs": 34
-   }
   },
   {
    "slug": "postmarket-2026-12-02",

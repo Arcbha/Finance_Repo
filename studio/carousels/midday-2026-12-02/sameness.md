@@ -1,11 +1,11 @@
-# Sameness review (blind, final round)
+# Sameness review: midday-2026-12-02 (loop 2 of 2, blind)
 
-Elements: E119 isometric cutaway room 3D render; E058 rounded photo crop card; E134 bars filled with diorama texture; E030 giant numeral; E037 vertical timeline with dots; E137 stacked caption-then-bar rows under a headline on a warm light ground (named because slide 06 measured 0.734 close to evening-2026-11-29 slide 04); E136 light yellow / dark plum ground alternation.
+Elements (mapped by the engine): E119 isometric cutaway room 3D render (cover, slide 3, slide 8) · E030 giant numeral · E121 horizontal progress bars with percent numeral (slide 5) · E182 row of three photo crop tiles with captions (slide 6, new) · E037 vertical timeline with dots (slide 7) · E183 headline at the foot (new) · E127 orange 3D render crop · E129 warm yellow paper ground.
 
-Resting hits: none. E040, E005 and E041 are absent. Slide 07 puts its headline at the foot under a timeline, so it is not the E041 top-left stack. Its dated rows sit mid-post, not above a comment pill on the closing slide.
+Resting hits: none. Slide 6 is no longer the resting dark top-left stack (E041); it is numeral on top, three crop tiles, headline at the foot on cream. E040 and E005 do not appear. Fresh build 0.21, Composition echo 0.683 (closest evening-2026-11-29, under 0.75).
 
-Whole post vs recent.jpg: a new world (isometric 3D room, warm yellow and plum). No Buffett collage, no blue block chart, no sunrise, no peacock.
+Whole-post read beside recent.jpg: yellow and plum with one 3D room render. It does not read as any of the last 5 posts.
 
-Note (quality, not sameness): the room crops on slides 06 and 07 look soft at full size. Upscale them before shipping.
+Non-blocking craft notes for the builder (not a sameness issue): slide 6 tiles sit at three different heights and the crops are soft and abstract, so they read as filler rather than as the three banks. Align the tile tops and crop each tile to a sharper region of the render. Slide 5 and slide 6 both lean on the same render texture; keep that to the one family.
 
 Verdict: PASS

@@ -299,7 +299,8 @@
     "headline over a giant index numeral (slide 2)",
     "rotated lime ₹390 sticker",
     "rotated lime sticker carrying the share price",
-    "giant lime percentage numeral over a two-column body"
+    "giant lime percentage numeral over a two-column body",
+    "giant numeral over body text"
    ],
    "concepts": [
     "bars",
@@ -413,7 +414,8 @@
     "line chart with end dot",
     "key-dates timeline list with dots",
     "timeline with dots on a vertical rule",
-    "vertical timeline with dots and dated rows"
+    "vertical timeline with dots and dated rows",
+    "vertical timeline list with dots"
    ],
    "concepts": [
     "disc",
@@ -632,7 +634,8 @@
     "framed photo card of the tote above a centred closing line (slide 8)",
     "photo crop window card at the top (slide 4)",
     "framed tote photo card above the closing line (slide 8)",
-    "crop of the diorama as rounded photo card"
+    "crop of the diorama as rounded photo card",
+    "rounded photo card of 3d machinery"
    ],
    "concepts": [
     "card",
@@ -1291,7 +1294,9 @@
    "aliases": [
     "isometric 3d cutaway room render on cover and several slides",
     "isometric 3d room cutaway render on cream ground",
-    "isometric 3d room diorama"
+    "isometric 3d room diorama",
+    "isometric 3d cutaway room object on the cover",
+    "isometric 3d room render on cover"
    ],
    "concepts": [
     "cutaway",
@@ -1304,7 +1309,8 @@
   "E120": {
    "name": "room cropped into the corner of a slide",
    "aliases": [
-    "room cropped into a slide corner"
+    "room cropped into a slide corner",
+    "3d room object cropped in a corner of slide 2"
    ],
    "concepts": [
     "corner",
@@ -1316,7 +1322,8 @@
    "name": "horizontal progress bars with a percent numeral",
    "aliases": [
     "two horizontal progress bars with big percent",
-    "paired labelled progress bars with giant percent numerals on a dark ground"
+    "paired labelled progress bars with giant percent numerals on a dark ground",
+    "paired horizontal progress bars"
    ],
    "concepts": [
     "bars",
@@ -1384,7 +1391,9 @@
   },
   "E127": {
    "name": "orange 3d render crop used as bar fill",
-   "aliases": [],
+   "aliases": [
+    "3d render crop strip"
+   ],
    "concepts": [
     "bars",
     "crop",
@@ -1397,7 +1406,9 @@
   },
   "E128": {
    "name": "vertical dotted timeline list",
-   "aliases": [],
+   "aliases": [
+    "dotted vertical timeline list beside a 3d door"
+   ],
    "concepts": [
     "dashed",
     "list",
@@ -1407,7 +1418,9 @@
   },
   "E129": {
    "name": "warm yellow paper ground with big left-aligned headline",
-   "aliases": [],
+   "aliases": [
+    "warm yellow gradient ground"
+   ],
    "concepts": [
     "document",
     "ground",
@@ -1432,7 +1445,8 @@
   "E131": {
    "name": "three grey bars with a big negative numeral at the foot on a light ground",
    "aliases": [
-    "top-left headline over a block of three grey bars over a numeral on a light ground"
+    "top-left headline over a block of three grey bars over a numeral on a light ground",
+    "row of grey share-change bars with a big negative numeral"
    ],
    "concepts": [
     "bars",
@@ -1456,7 +1470,9 @@
   },
   "E133": {
    "name": "huge rupee numeral over small body",
-   "aliases": [],
+   "aliases": [
+    "huge numeral over small body lines"
+   ],
    "concepts": [
     "body",
     "huge",
@@ -2003,6 +2019,95 @@
     "share-price",
     "sticker"
    ]
+  },
+  "E176": {
+   "name": "two big numbers side by side flanking a 3d object",
+   "aliases": [],
+   "concepts": [
+    "d",
+    "flank",
+    "number",
+    "object",
+    "side"
+   ]
+  },
+  "E177": {
+   "name": "paired horizontal pill bars with big percentages",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "horizontal",
+    "pair",
+    "percentag",
+    "pill"
+   ]
+  },
+  "E178": {
+   "name": "headline over body at top then 3d object at the foot of the closing slide",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "clos",
+    "d",
+    "foot",
+    "headline",
+    "object",
+    "then"
+   ]
+  },
+  "E179": {
+   "name": "warm cream ground world",
+   "aliases": [],
+   "concepts": [
+    "cream",
+    "ground",
+    "warm",
+    "world"
+   ]
+  },
+  "E180": {
+   "name": "purple dark ground for the data slides",
+   "aliases": [],
+   "concepts": [
+    "dark",
+    "data",
+    "for",
+    "ground",
+    "purple"
+   ]
+  },
+  "E181": {
+   "name": "left-aligned headline over stacked rows of pale bars like a line-by-line ledger",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "headline",
+    "ledger",
+    "left-align",
+    "line-by-line",
+    "pale",
+    "rows",
+    "stack"
+   ]
+  },
+  "E182": {
+   "name": "row of three photo crop tiles with captions",
+   "aliases": [],
+   "concepts": [
+    "caption",
+    "crop",
+    "grid",
+    "photo",
+    "row"
+   ]
+  },
+  "E183": {
+   "name": "headline at the foot",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "headline"
+   ]
   }
  },
  "posts": {
@@ -2248,21 +2353,23 @@
   "midday-2026-12-02": {
    "elements": [
     "E119",
-    "E058",
-    "E134",
-    "E015",
     "E030",
+    "E121",
+    "E182",
     "E037",
-    "E136"
+    "E183",
+    "E127",
+    "E129"
    ],
    "phrases": [
-    "isometric 3d room diorama",
-    "crop of the diorama as rounded photo card",
-    "horizontal bars filled with diorama texture",
-    "horizontal bar chart of peers",
-    "giant numeral over body",
-    "vertical timeline with dots and dated rows",
-    "light yellow ground with dark plum ground alternating"
+    "isometric 3d room render on cover",
+    "giant numeral over body text",
+    "paired horizontal progress bars",
+    "row of three photo crop tiles with captions",
+    "vertical timeline list with dots",
+    "headline at the foot",
+    "3d render crop strip",
+    "warm yellow gradient ground"
    ]
   },
   "postmarket-2026-12-03": {

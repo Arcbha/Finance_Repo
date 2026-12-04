@@ -62,14 +62,17 @@
    "stage": "adopted",
    "at": "2026-12-04T04:55:18Z",
    "note": "from main into main"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-04T05:03:02Z"
   }
  ],
  "command": "/deepdive midday 2026-12-02",
  "pipeline": "carousel",
- "status": "open",
- "stage": "render",
- "next": "audit, desk final, cover loop",
- "updated": "2026-12-04T04:55:18Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-04T05:03:02Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
