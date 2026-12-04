@@ -5,39 +5,43 @@
   "item": "2026-12-03-midday-menu",
   "prefer": "main",
   "added": "2026-12-03T12:00:17+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "started": "2026-12-04T11:26:41+05:30",
   "attempts": 4,
   "account": "main",
   "retry_at": "2026-12-03T23:03:08+05:30",
-  "finished": "2026-12-03T22:03:17+05:30",
+  "finished": "2026-12-04T11:29:39+05:30",
   "cost": {
-    "session_pct": 0.0,
+    "session_pct": 4.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
-      "B",
       "main"
     ],
     "by_account": {
-      "B": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.1
-      },
       "main": {
-        "session_pct": 0.0,
+        "session_pct": 4.0,
         "weekly_pct": 0.0,
-        "minutes": 0.0
+        "minutes": 1.8
       }
     },
-    "minutes": 0.1,
-    "failovers": 1,
-    "finished": "2026-12-03T16:33:12+00:00",
+    "tokens": {
+      "input": 33,
+      "output": 14237,
+      "cache_read": 998393,
+      "cache_write": 105103,
+      "total": 1117766
+    },
+    "minutes": 1.8,
+    "failovers": 0,
+    "finished": "2026-12-04T05:59:34+00:00",
     "kind": "menu",
-    "total_pct": 0.0,
-    "runs": 3
+    "total_pct": 4.0,
+    "runs": 4
   },
-  "provider": "claude"
+  "provider": "claude",
+  "verdict": "5 candidates",
+  "preview": "",
+  "summary": "*Sourcing:** c3 and c5 each rest on a single Mint stocks-to-watch line. Their primary-source links are placeholders, so the build must confirm them on the IEX and Paras Defence filings. - **Dates:** The articles are dated 4 Dec 2026, but the request's date is 2026-12-03, so the file uses 2026-12-03."
 }
