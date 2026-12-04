@@ -1,0 +1,8 @@
+{
+  "slug": "postmarket-2026-12-04",
+  "kind": "resume",
+  "note": "Retry: the first run finished cover concepts a and c on Opus, then was rejected by a model check that a helper model tripped (fixed). Continue from the saved cover-art stage: verify a and c, run poster.py concepts and carousel.py --options, then stop for the editor's pick. Do not redo gather, picks, palette or concepts.",
+  "added": "2026-12-04T18:40:50+05:30",
+  "status": "pending",
+  "by": "chat"
+}
