@@ -1,5 +1,5 @@
 # The Rupee Magazine — the studio rulebook
-_Generated from the repo by engine/whitepaper.py · 2026-12-04 06:47 UTC · never edited by hand._
+_Generated from the repo by engine/whitepaper.py · 2026-12-04 15:44 UTC · never edited by hand._
 
 ## Carousels
 Every carousel (news, pre-market, post-market) and poster is 1080×1350 (4:5), built by `/carousel`, `/premarket`, `/postmarket` or `/poster` → `engine/carousel.py` / `engine/poster.py` (render + audit) → RM Inbox → Studio. Ready = engine audit PASS + spacer PASS + desk-editor PASS (news).
@@ -53,7 +53,7 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 ### House rules
 
 #### Colour — the colorist's, iron gate (editor, 2026-11-24)
-- Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
+- Order: for carousels the cover strategist chooses the shared palette as colorist during the cover call and Sol reuses its approved tokens after handoff.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
 - **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending** and **Color Hunt's popular + new** palettes into the palette library, self-balanced so no source holds more or less than its share (`palette_seeds.py audit` every 3 days checks sourcing, freshness and balance; editor 2026-11-29)…
@@ -92,11 +92,11 @@ Reel-only agents (never on a carousel): hook-director, explainer-director, setpi
 - **Two signature arts per carousel** (editor 2026-11-27): the cover, and **slide 3** = the slide's story text over an original background art that complements it, with "Follow The Rupee Magazine" as a subtle footer in a contrasting accent (a nudge, never a bold CTA), **no arrow from 2026-11-28** (gate "No follow arrow"), and the **cover's character back in a new pose, in context** (editor 2026-11-28, COVER-PLAYBOOK §9…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
-- **Three cover options, the editor chooses** (editor 2026-12-01, FIRM: "one could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only cover and then I can choose"): every cover is made as **a · same art** (its style and palette), **b · new palette** (same style, the colorist's second palette in `color.json` "options", the same pixels recoloured) and *…
+- **Two cover options, the editor chooses** (editor 2026-12-04, FIRM, supersedes the three options × 3 slides of 2026-12-01 after the 35 %-of-a-session measurement): every cover is made as **a · same art** (the editor's artwork or taste sheet's style) and **c · wild** (any pixel medium), covers only, one palette from the colorist — `poster.py concepts` → `carousel.py <slug> --options` → RM Inbox → Studio → Cover option…
 - **A redo under a new name** (editor 2026-11-30: "save it without the date, exception for this post only"): put `"replaces": "<old slug>"` in the new `carousel.json` and `poster.json`: the engine then treats the old post as a draft of the new one (rotation, sameness, palette and cover-route gates never compare a post with itself; same as `-vN`).
 - **Carousel cover drives the story** (editor 2026-11-26, default): the cover's overall picture gives the context and impact of the news the slides tell; literal (its product, deal prices, place), a metaphor charged with this story (the green bull flicking the AI chip) or a mix, varied post to post; the slides need not repeat it.
 
-### Audit gates — carousel (76)
+### Audit gates — carousel (77)
 Every carousel render runs these; one ✗ = not ready.
 | gate | wants |
 |---|---|
@@ -122,15 +122,12 @@ Every carousel render runs these; one ✗ = not ready.
 | Spacing | no text blocks overlap; each role pair keeps its minimum (kicker→heading 28, heading→figure 32, figure→caption 12, caption→body 24, list items 16 …) and the same gap on every slide (engine/spacing.py, the spacer agent) |
 | Audit read every slide | a gate that reads nothing fails instead of passing (E-060) |
 | Slide size | every slide the cover's size: 1080×1350 portrait 4:5 (editor 2026-11-27) |
-| Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
-| Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |
 | No sound | no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them |
 | End hold | Instagram loops: the full frame stays readable before the loop |
 | End card clean | no third-party marks |
 | Photo resolution | ≥ 1000 px — upscale and use: python3 engine/upscale.py <file> --min-short 1350 (images and clips; studio/UPSCALE.md — never search online for a bigger copy) |
 | Format slides |  |
-| Closes on the end card | end |
-| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last |
+| Daily News slides | one story per slide after the cover |
 | Cover plain words | the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b) |
 | Source never shown | never named or shown (T36) |
 | Script rulebook | studio/SCRIPT-RULEBOOK.md structure |
@@ -166,13 +163,17 @@ Every carousel render runs these; one ✗ = not ready.
 | Follow accent | "Follow The Rupee Magazine" on slide 3 is a subtle footer (tag size ≤ 48 px, bottom quarter) in the post's contrasting accent, ≥ 3:1 — a nudge, not a CTA (editor 2026-11-27) |
 | Follow on slide 3 | slide 3 = `signature-follow`: its story text over a second signature art, "Follow The Rupee Magazine" + the post's own follow line (from 2026-11-30, no echo of the last 15 posts), `textOn`, `art`; no arrow from 2026-11-2… |
 | Follow slide | the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), "Follow The… |
+| Carousel framework | studio/COVER-PLAYBOOK.md §3: one job per slide |
+| Slot mix | studio/VISUAL-MATRIX.md: 1 signature (slide 1) · 1 signature-follow (slide 3, posts from 2026-11-27) · 1 wild · ≥1 data · 1–2 explainer (or the wild carries a BODY) · memes are the editor's, added by hand |
 | Theme tag retired | no `theme` (launch/ember/noir/paper) in carousel.json: colour = color.json |
 | No earth / noir | no earth ground (warm black, espresso, brown, umber, tan, stone) and no noir ground (black, graphite, charcoal) on any slide — editor 2026-12-01: 'remove Earthy Noir bullshit from everywhere' |
 | Colour plan followed | build exactly the colorist's color.json slides plan; a change goes back to the colorist (approve), never straight into the slide |
 | Artwork 60/40 | ≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e) |
 | Layout rotation | every slide's `layout` from engine/carousel.py LAYOUTS; ≤ 2 slides each, neighbours differ, cover layout ≠ the last post's; only the type system is fixed (editor 2026-11-30) |
-| Medium mix |  |
+| Closes on the end card | end |
+| Closes on the follow slide | the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last |
 | Cover ticker | a stock post's cover shows its NSE ticker small and quiet (tag size ≤ 44 px, never the headline), e.g. |
+| Medium mix |  |
 | No SVG illustration |  |
 | Cover family | COVER-PLAYBOOK §7g: a photo cover (keep/reimagine) sets the whole post's language: crops, cut-outs, cloth/texture and type from that photo; no flat code-drawn illustration beside it (editor 2026-11-30) |
 | Same artist | a cover on the editor's artwork makes the post ONE artist's series: every slide 2…n−1 `medium: editor-art` in that art's material, light and finish (data made from the material, never a flat chart/riso/CG slide beside it… |
@@ -394,7 +395,7 @@ Memory agents (both formats): freshness (sonnet), pop-wit (sonnet), studier (son
 - Safe zone: content inside `<Safe>` (top 250 · bottom 420 · left 70 · right 193).
 
 #### Colour — the colorist's, iron gate (editor, 2026-11-24)
-- Order: colorist `choose` BEFORE anything is built → build only with `color.json` tokens → colorist `check` on the render.
+- Order: for carousels the cover strategist chooses the shared palette as colorist during the cover call and Sol reuses its approved tokens after handoff.
 - OpenCode agents can't call the colorist. If `reels/<slug>/color.json` is missing, stop and ask the user to run `/color <slug>` in Claude Code.
 - Neutrals (black, white, pure greys) are free; everything else must be in `color.json`.
 - **Palette seeds + colour shelf** (editor 2026-11-29: "improve the colorist choice … use coolors for now since its fresh and trendy"): every day the RM kick saves Coolors' **top 20 trending** and **Color Hunt's popular + new** palettes into the palette library, self-balanced so no source holds more or less than its share (`palette_seeds.py audit` every 3 days checks sourcing, freshness and balance; editor 2026-11-29)…
@@ -412,7 +413,6 @@ Memory agents (both formats): freshness (sonnet), pop-wit (sonnet), studier (son
 - **Media beyond SVG** (editor 2026-11-30: "Figure out more ways to do this than more SVG"): `studio/MEDIA.md` — real photos and archive prints (`engine/library.py`: Openverse, Commons, NASA, Library of Congress, Art Institute of Chicago; Poly Haven textures + 3D models), poster recipes `engrave` · `riso` · `collage` (+ duotone, cutout, halftone), 3D scenes (`engine/runtime/stage3d.js`), GPU shaders (`engine/runtime/sh…
 - **Inspiration = a creative choice** (editor 2026-11-27, FIRM, overrides "code-built only" / "own pose only"): for an editor-given visual pick what looks best for the post — our own pose/crop/composition, a heavy copy of the given picture improved and customised (the marble statue for the gold post), the given image or a real person's photo as the picture, or a mix; record `coverTest.route` + why.
 - **Editor art keeps its look: `keep` or `reimagine`** (editor 2026-11-30, FIRM, E-079/E-080, COVER-PLAYBOOK §7g): when an editor picture is the cover's base, never redraw it as flat 2D vector (bad vocabulary V-05: flat SVG people, block-shaped hands, props piled on a picture that already reads).
-- **Three cover options, the editor chooses** (editor 2026-12-01, FIRM: "one could be same artstyle, other could be same artstyle different palette and third could be Wild creative … we can do this only cover and then I can choose"): every cover is made as **a · same art** (its style and palette), **b · new palette** (same style, the colorist's second palette in `color.json` "options", the same pixels recoloured) and *…
 
 ### Taste & quality (PLAYBOOK, 89)
 The same PLAYBOOK as carousels.
