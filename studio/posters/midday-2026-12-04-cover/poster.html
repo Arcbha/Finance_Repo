@@ -4,16 +4,39 @@
 <script src="/engine/runtime/poster-kit.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#111}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter',Arial,sans-serif}
-.layer{position:absolute;left:0;top:0;width:100%;height:100%}
-.head{position:absolute;left:-200px;width:1480px;text-align:center;white-space:nowrap;line-height:1;font-family:'Archivo',Arial,sans-serif;font-weight:860;font-stretch:125%;color:#fff}
-</style></head>
-<body><div class="stage">
-  <!-- layers from poster.json (build/*.png), type in between, figure on top -->
-  <div class="head" id="h1" data-t="headline" data-bleed data-hero>HEADLINE</div>
+html,body{width:1080px;height:1350px;overflow:hidden;background:#E8EFF9}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:linear-gradient(180deg,#E8EFF9 0%,#E8EFF9 38%,#DCE6F4 100%);font-family:'Satoshi','Inter',Arial,sans-serif}
+.d{font-family:'Cabinet Grotesk','Inter',Arial,sans-serif}
+.r{font-family:'Inter',Arial,sans-serif}
+.lay{position:absolute;left:0;top:0;width:100%;height:100%}
+.tag{font-family:'Satoshi','Inter',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase}
+
+.art{position:absolute;left:-60px;top:560px;width:1240px;height:1108px}
+.art img{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 62%}
+.claim{position:absolute;left:72px;top:150px;width:936px}
+.h1{font-weight:900;font-size:136px;line-height:.92;letter-spacing:-.02em;color:#08283F}
+.h1 .m{display:inline-block;border-bottom:10px solid #005FC0;padding-bottom:4px;line-height:.86}
+.h2{margin-top:36px;font-weight:500;font-size:54px;line-height:1.08;letter-spacing:-.01em;color:#3F5670}
+.h2 b{font-weight:800;color:#08283F}
+</style></head><body><div class="stage">
+  <div class="art" id="art">
+    <img class="lay" id="base" src="assets/a-base.png">
+    <img class="lay" id="blades" src="assets/a-blades.png">
+    <img class="lay" id="head" src="assets/a-head.png">
+  </div>
+  <div class="claim">
+    <div class="h1 d" data-t="headline" data-hero>Copper can<br><span class="m">reprice</span></div>
+    <div class="h2 d" data-t="headline">KSH International’s<br><b data-cite="order-value">₹1,850 crore</b> deal.</div>
+  </div>
 </div>
 <script>
-window.posterReady = async () => { await PK.fonts(); PK.fitWidth('#h1', 1000); PK.capTop('#h1', 560); };
+window.posterReady = async () => { await PK.fonts(); };
+// loop (shot only after the pick, poster.py loop): the head's own blades fan out and swing round the neck while the head
+// turns a few degrees; framing fixed, type still, t = 0 and t = 1 are the finished poster.
+window.coverLoop = (t) => {
+  const e = Math.sin(Math.PI * t) ** 2, w = Math.sin(2 * Math.PI * t);
+  document.getElementById('blades').style.transform = `rotate(${-22 * e + 6 * w}deg) scale(${1 + 0.10 * e})`;
+  document.getElementById('head').style.transform = `rotate(${4 * w}deg) translateX(${-26 * e}px)`;
+};
 </script>
 </body></html>

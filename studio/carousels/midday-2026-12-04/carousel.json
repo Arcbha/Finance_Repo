@@ -11,7 +11,53 @@
       "type": "cover",
       "poster": "midday-2026-12-04-cover",
       "title": "Copper can reprice KSH International’s ₹1,850 crore deal",
-      "slot": "signature"
+      "slot": "signature",
+      "chromeInk": "dark",
+      "motif": "portrait"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/midday-2026-12-04/assets/slide-2.png",
+      "frame": 0,
+      "chromeInk": "dark",
+      "slot": "explainer",
+      "copy": [
+        "THE CONTRACT · SIGNED 3 DECEMBER 2026",
+        "About ₹1,850 crore over three years.",
+        "An estimate: the value can move with copper prices and exchange rates.",
+        "The Rupee Magazine",
+        "KSH International Limited · NSE: KSHINTL",
+        "Virginia Transformer Corporation",
+        "Specialised magnet winding wire",
+        "Its US and Mexico operations"
+      ],
+      "artFact": "order-scope",
+      "motif": "document"
+    },
+    {
+      "type": "clip",
+      "src": "studio/posters/midday-2026-12-04-s3/poster.png",
+      "frame": 0,
+      "chromeInk": "dark",
+      "slot": "signature-follow",
+      "copy": [
+        "Copper can lift the bill. Earnings per tonne can stay flat.",
+        "The bill before",
+        "The bill when copper costs more",
+        "Earnings per tonne: the same length",
+        "Follow The Rupee Magazine for the copper-versus-margin check on KSH International."
+      ],
+      "artFact": "copper-works",
+      "motif": "product",
+      "coverEcho": {
+        "element": "copper-wrapped portrait",
+        "cover": "bound head",
+        "s3": "turned head beside real conductor",
+        "context": "the bill lengthens while earnings per tonne can stay flat"
+      },
+      "art": "Real conductor lengths with equal earnings brackets",
+      "textOn": "open-space",
+      "follow": "Follow The Rupee Magazine for the copper-versus-margin check on KSH International."
     }
   ]
 }

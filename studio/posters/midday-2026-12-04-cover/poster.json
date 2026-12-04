@@ -1,122 +1,190 @@
 {
- "title": "Copper can reprice KSH International’s ₹1,850 crore deal.",
- "story": "midday-2026-12-04",
- "mode": "learn",
- "for": "carousel-cover",
- "carousel": "midday-2026-12-04",
- "size": [
-  1080,
-  1350
- ],
- "scale": 2,
- "references": [],
- "concepts": [
-  {
-   "id": "a",
-   "recipe": "keep — editor art ×4, layered (base · blades · head)",
-   "ground": "pale cool studio (colorist #E8EFF9)",
-   "face": "Cabinet Grotesk",
-   "focal": "the copper-wrapped head",
-   "newMove": "editor-art-split-into-blade-and-head-layers",
-   "why": "the head is bound in copper ribbon; the deal's face can't be read until copper and the rupee set it"
-  }
- ],
- "moves": [
-  "keep-mode-editor-art",
-  "claim-in-two-weights-art-type",
-  "arc-blue-underline-on-tension-word",
-  "ribbon-band-under-deep-plate",
-  "head-turned-echo-wire-tucks-behind",
-  "same-length-bracket",
-  "riso-two-ink-photo-pass",
-  "claim-printed-on-kraft-tape"
- ],
- "newMove": "editor-art-split-into-blade-and-head-layers",
- "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
- "fonts": {
-  "display": "Cabinet Grotesk 900/800/500 (a, b) · Antonio 700 (c)",
-  "body": "Satoshi 500–700 · Inter for ₹"
- },
- "layers": [],
- "html": "concepts/a.html",
- "facts": [
-  {
-   "text": "Approx. ₹1,850 crore over three years; can change with copper prices and exchange rates",
-   "cite": "order-value",
-   "sources": [
-    "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_03122026161228_KSHIntimationofSuppyAgreementwithVTC_03122026signed.pdf#page=2",
-    "https://www.livemint.com/market/stock-market-news/mutibagger-stock-ksh-international-shares-zoom-15-near-record-high-after-rs-1-850-cr-order-win-up-256-from-yearlow-11796363918829.html"
-   ]
-  },
-  {
-   "text": "Signed 3 December 2026; magnet winding wire to Virginia Transformer Corporation's US and Mexico operations; NSE KSHINTL",
-   "cite": "order-scope",
-   "sources": [
-    "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_03122026161228_KSHIntimationofSuppyAgreementwithVTC_03122026signed.pdf",
-    "https://economictimes.indiatimes.com/ksh-international-ltd/stocks/companyid-1965687.cms"
-   ]
-  },
-  {
-   "text": "Copper cost passed through lifts bill and cost together; earnings per tonne can stay flat",
-   "cite": "copper-works",
-   "sources": [
-    "https://kshinternational.com/investor-relations-documents/Financial-Results/KSHUpdatedInvestorPresentation04112026.pdf#page=11",
-    "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_20082026184200_KSHINTL_Intimation_of_AGM_Notice__AR_signed.pdf#page=106"
-   ]
-  }
- ],
- "credits": [
-  "Editor artwork: bookmark 20261126-205945-shots (cleaned of the source post's text, handle, asterisks and tape scribbles)",
-  "KSH International product photos: https://kshinternational.com/wp-content/uploads/2020/04/KI-Product-055.jpg, https://kshinternational.com/wp-content/uploads/2023/12/KI-Product-Paper-Coated.png"
- ],
- "caption": "",
- "coverTest": {
-  "claim": "Copper can reprice KSH International’s ₹1,850 crore deal.",
-  "tension": "reprice",
-  "focal": "the copper-wrapped head",
-  "oneThing": "copper is wrapped around the deal",
-  "gap": "whose deal, and what does copper change?",
-  "typePx": 136,
-  "contrast": 13.1,
-  "score": 5,
-  "style": "editor art, keep mode; claim in the art's heavy geometric sans, two weights",
-  "mode": "keep",
-  "artMedium": "3D render — head bound in glossy copper ribbon, flat copper blades, white studio",
-  "base": "assets/a-base.png + a-blades.png + a-head.png (the editor's picture, ×4, cleaned, layered for the loop)",
-  "route": "the given image as the picture (keep), because its copper wrap is the story's material",
-  "story": {
-   "news": "KSH International signed a three-year, approx. ₹1,850 crore magnet-wire supply deal with Virginia Transformer, a value that moves with copper and exchange rates",
-   "shows": "a head wrapped in copper: the deal's face is set by copper",
-   "mode": "metaphor",
-   "why": "the wire is copper; the deal's value is wrapped in it"
-  },
-  "world": {
-   "place": "product studio",
-   "number": "₹1,850 crore in the claim",
-   "props": "copper blades, ribbon",
-   "headline": "Copper can reprice KSH International’s ₹1,850 crore deal."
-  },
-  "inspiration": [
-   {
-    "ref": "bm-20261126-205945-shots",
-    "took": "the picture itself (keep)",
-    "ours": "words, type, layered motion, slide 3 echo into real KSH wire"
-   }
+  "title": "Copper can reprice KSH International’s ₹1,850 crore deal.",
+  "story": "midday-2026-12-04",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "midday-2026-12-04",
+  "size": [
+    1080,
+    1350
   ],
-  "lineage": "bookmark 20261126-205945-shots → keep (cleaned ×4) → cover a; b = the same pixels gradient-mapped; c = own wild from KSH photos",
-  "artwork": {
-   "offered": 85,
-   "looked": "20261126-205945-shots, 20261130-173110-shots-12, 20261130-173110-shots-02",
-   "chose": "bm-20261126-205945-shots-any-2026-12-04",
-   "why": "copper-wrapped head = the deal wrapped in copper",
-   "taste": {
-    "from": [
-     "20261126-205945-shots",
-     "20261130-173110-shots-12"
+  "scale": 2,
+  "references": [
+    "studio/editor-assets/midday-2026-12-04/cover-bm-20261126-205945-shots-any-2026-12-04.jpg"
+  ],
+  "concepts": [
+    {
+      "id": "a",
+      "recipe": "keep — editor art ×4, layered (base · blades · head)",
+      "ground": "pale cool studio (colorist #E8EFF9)",
+      "face": "Cabinet Grotesk",
+      "focal": "the copper-wrapped head",
+      "newMove": "editor-art-split-into-blade-and-head-layers",
+      "why": "the head is bound in copper ribbon; the deal's face can't be read until copper and the rupee set it"
+    },
+    {
+      "id": "b",
+      "kind": "new-palette",
+      "from": "editor-art",
+      "title": "Wrapped in copper · patina",
+      "palette": "b",
+      "idea": "Option a's art, composition and pages, the same pixels recoloured into the colorist's second palette (gradient map on the wrap's luminance, the strips and ground remapped). Brief: the same copper seen another way — e.g. aged over the contract's three years — so the metal still reads as metal.",
+      "beats": [
+        "a.html / a-2.html / a-3.html reused with palette b tokens; the head, ribbon and KSH conductor crops gradient-mapped in numpy, never redrawn.",
+        "Highlights on the ribbon kept (luminance preserved) so the gloss and the 3D form survive the remap."
+      ],
+      "loop": "same as a",
+      "arc": "as a",
+      "html": "b.html",
+      "slidesPlan": {
+        "1": "concepts/b.html — a's cover in palette b",
+        "2": "concepts/b-2.html — a-2 recoloured",
+        "3": "concepts/b-3.html — a-3 recoloured (the KSH conductor gets the same map so the strip and the wire stay one material)"
+      },
+      "slides": [
+        "b-2.html",
+        "b-3.html"
+      ],
+      "src": "studio/posters/midday-2026-12-04-cover/concepts/b.jpg",
+      "slides_src": [
+        "studio/posters/midday-2026-12-04-cover/concepts/b-2.jpg",
+        "studio/posters/midday-2026-12-04-cover/concepts/b-3.jpg"
+      ]
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "from": "story",
+      "title": "The invoice is printed on the insulation",
+      "idea": "KSH's own paper-insulated winding wire, photographed straight: one kraft insulation tape is peeled off the bundle and runs across the frame as the contract itself, printed on the paper — and where it's peeled, the bare copper underneath shows. The price of the deal literally sits on top of the copper.",
+      "beats": [
+        "Base: KSH's official paper-insulated wire photo, upscaled ×4, straight runs only (no coil silhouette); the copper conductor photo composited where the paper is peeled.",
+        "Riso pass (two-ink misregistration, kraft grain from library textures) over the whole frame so photo + print read as one printed object.",
+        "Claim printed along the peeled kraft strip in a condensed letterpress face, the strip crossing the frame on a diagonal; '₹1,850 crore' inside the claim, never an isolated giant numeral.",
+        "Wild because the product's own insulation becomes the contract document — the story's material is the poster's paper."
+      ],
+      "world": {
+        "place": "the winding bench where conductor is wrapped in paper",
+        "number": "approx. ₹1,850 crore printed on the insulation tape",
+        "props": "bare copper showing where the paper is peeled; a second thin tape reading 'copper · exchange rate' at the strip's end",
+        "headline": "Copper can reprice KSH International’s ₹1,850 crore deal."
+      },
+      "loop": "The peeled strip unpeels further across the lower half (≥10 % of frame), exposing more copper, then lays back down; the strands of the fanned bundle shift at different speeds; framing fixed, no zoom.",
+      "arc": "price printed on the paper over copper → the contract pasted on the tape → peel more: more copper, longer bill, same margin per tonne",
+      "html": "c.html",
+      "slidesPlan": {
+        "1": "concepts/c.html — cover as above.",
+        "2": "concepts/c-2.html — the filing screenshot tipped onto the kraft strip like a printed proof pasted on the tape (not a white card: kraft mount, riso edge); parties + scope printed along the strip.",
+        "3": "concepts/c-3.html — coverEcho: the same bundle, paper peeled much further, more copper bared and the printed strip twice as long (the bill rises with copper); a short ruled section labelled 'per tonne' keeps its length. Subtle follow footer in the accent."
+      },
+      "slides": [
+        "c-2.html",
+        "c-3.html"
+      ],
+      "src": "studio/posters/midday-2026-12-04-cover/concepts/c.jpg",
+      "slides_src": [
+        "studio/posters/midday-2026-12-04-cover/concepts/c-2.jpg",
+        "studio/posters/midday-2026-12-04-cover/concepts/c-3.jpg"
+      ]
+    }
+  ],
+  "moves": [
+    "keep-mode-editor-art",
+    "claim-in-two-weights-art-type",
+    "arc-blue-underline-on-tension-word",
+    "ribbon-band-under-deep-plate",
+    "head-turned-echo-wire-tucks-behind",
+    "same-length-bracket",
+    "riso-two-ink-photo-pass",
+    "claim-printed-on-kraft-tape",
+    "editor-art-split-into-blade-and-head-layers"
+  ],
+  "newMove": "editor-art-split-into-blade-and-head-layers",
+  "palette": "colour tokens come from color.json (the colorist): /color studio/posters/<slug>",
+  "fonts": {
+    "display": "Cabinet Grotesk 900/800/500 (a, b) · Antonio 700 (c)",
+    "body": "Satoshi 500–700 · Inter for ₹"
+  },
+  "layers": [],
+  "html": "concepts/a.html",
+  "facts": [
+    {
+      "text": "Approx. ₹1,850 crore over three years; can change with copper prices and exchange rates",
+      "cite": "order-value",
+      "sources": [
+        "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_03122026161228_KSHIntimationofSuppyAgreementwithVTC_03122026signed.pdf#page=2",
+        "https://www.livemint.com/market/stock-market-news/mutibagger-stock-ksh-international-shares-zoom-15-near-record-high-after-rs-1-850-cr-order-win-up-256-from-yearlow-11796363918829.html"
+      ]
+    },
+    {
+      "text": "Signed 3 December 2026; magnet winding wire to Virginia Transformer Corporation's US and Mexico operations; NSE KSHINTL",
+      "cite": "order-scope",
+      "sources": [
+        "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_03122026161228_KSHIntimationofSuppyAgreementwithVTC_03122026signed.pdf",
+        "https://economictimes.indiatimes.com/ksh-international-ltd/stocks/companyid-1965687.cms"
+      ]
+    },
+    {
+      "text": "Copper cost passed through lifts bill and cost together; earnings per tonne can stay flat",
+      "cite": "copper-works",
+      "sources": [
+        "https://kshinternational.com/investor-relations-documents/Financial-Results/KSHUpdatedInvestorPresentation04112026.pdf#page=11",
+        "https://nsearchives.nseindia.com/corporate/INTERNATIONAL_20082026184200_KSHINTL_Intimation_of_AGM_Notice__AR_signed.pdf#page=106"
+      ]
+    }
+  ],
+  "credits": [
+    "Editor artwork: bookmark 20261126-205945-shots (cleaned of the source post's text, handle, asterisks and tape scribbles)",
+    "KSH International product photos: https://kshinternational.com/wp-content/uploads/2020/04/KI-Product-055.jpg, https://kshinternational.com/wp-content/uploads/2023/12/KI-Product-Paper-Coated.png"
+  ],
+  "caption": "",
+  "coverTest": {
+    "claim": "Copper can reprice KSH International’s ₹1,850 crore deal.",
+    "tension": "reprice",
+    "focal": "the copper-wrapped head",
+    "oneThing": "copper is wrapped around the deal",
+    "gap": "whose deal, and what does copper change?",
+    "typePx": 136,
+    "contrast": 13.1,
+    "score": 5,
+    "style": "editor art, keep mode; claim in the art's heavy geometric sans, two weights",
+    "mode": "keep",
+    "artMedium": "3D render — head bound in glossy copper ribbon, flat copper blades, white studio",
+    "base": "assets/a-base.png",
+    "route": "the given image as the picture (keep), because its copper wrap is the story's material",
+    "story": {
+      "news": "KSH International signed a three-year, approx. ₹1,850 crore magnet-wire supply deal with Virginia Transformer, a value that moves with copper and exchange rates",
+      "shows": "a head wrapped in copper: the deal's face is set by copper",
+      "mode": "metaphor",
+      "why": "the wire is copper; the deal's value is wrapped in it"
+    },
+    "world": {
+      "place": "product studio",
+      "number": "₹1,850 crore in the claim",
+      "props": "copper blades, ribbon",
+      "headline": "Copper can reprice KSH International’s ₹1,850 crore deal."
+    },
+    "inspiration": [
+      {
+        "ref": "bm-20261126-205945-shots",
+        "took": "the picture itself (keep)",
+        "ours": "words, type, layered motion, slide 3 echo into real KSH wire"
+      }
     ],
-    "took": "skin-tight material wrap; printed page as an object (c)"
-   }
-  }
- },
- "created": "2026-12-04"
+    "lineage": "bookmark 20261126-205945-shots → keep (cleaned ×4) → cover a; b = the same pixels gradient-mapped; c = own wild from KSH photos",
+    "artwork": {
+      "offered": 85,
+      "looked": "20261126-205945-shots, 20261130-173110-shots-12, 20261130-173110-shots-02",
+      "chose": "bm-20261126-205945-shots-any-2026-12-04",
+      "why": "copper-wrapped head = the deal wrapped in copper",
+      "taste": {
+        "from": [
+          "20261126-205945-shots",
+          "20261130-173110-shots-12"
+        ],
+        "took": "skin-tight material wrap; printed page as an object (c)"
+      }
+    }
+  },
+  "created": "2026-12-04"
 }

@@ -45,3 +45,9 @@ No creature eyes/torch, isometric room, collage foot band, bar staircase or hori
 
 ## Lessons
 - A keep-mode editor picture can still move without a zoom: split it once into flat parts (texture variance + saturation) and inpaint the base.
+
+## Selected cover still
+Editor picked a. Started the approved ground gradient earlier to retain depth around the headline. Checked the portrait against the supplied art and the conductor against the two equal earnings brackets.
+
+## Lessons
+Separate the portrait from its neck blades to move the material while keeping the claim fixed.
