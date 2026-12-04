@@ -147,22 +147,18 @@ def finish(rid, code):
     r = json.loads(p.read_text())
     out = ROOT / r["result"]
     err = None
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("HAS_TOKEN") != "true":
-        err = ("GitHub gave the run no ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN). It must be in Finance_Repo → Settings → "
-               "Secrets and variables → Actions → Secrets tab → Repository secrets (not the Codespaces page, not the Variables tab, "
-               "not an Environment). Then tap Top 5 now again.")
-    elif not out.exists():
+    if not out.exists():
         said = ""
         log = os.environ.get("CLAUDE_LOG")
         if log and Path(log).exists():
             said = " ".join(Path(log).read_text(errors="ignore").split())[-300:]
-        if "invalid api key" in said.lower() or "authentication" in said.lower():
-            err = (f"Claude couldn't sign in: “{said}”. The OAuth token in the secret is wrong or expired — make a fresh one with `claude setup-token` and paste it (the whole sk-ant-oat… text, "
-                   "nothing else) in Finance_Repo → Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY → Update.")
+        if re.search(r"401|invalid_grant|refresh_token|authentication|login", said, re.I):
+            err = (f"Codex couldn't sign in: “{said}”. The CODEX_AUTH_JSON secret is wrong or expired — refresh it in "
+                   "Finance_Repo → Settings → Secrets and variables → Actions → CODEX_AUTH_JSON.")
         elif re.search(r"usage limit|limit reached|rate.?limit|resets?", said, re.I):
-            err = f"Your Claude plan's usage limit was reached (“{said[-120:]}”). Tap Top 5 now again after it resets."
+            err = f"Codex's usage limit was reached (“{said[-120:]}”). Tap Top 5 now again after it resets."
         else:
-            err = (f"Claude finished without writing the brief" + (f": “{said}”" if said else "") + ". Tap again; if it repeats, "
+            err = (f"Codex finished without writing the brief" + (f": “{said}”" if said else "") + ". Tap again; if it repeats, "
                    "open the market-now run in GitHub → Actions.")
     else:
         try:
