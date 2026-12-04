@@ -5,9 +5,12 @@
   "item": "2026-12-04-evening",
   "prefer": "B",
   "added": "2026-12-04T21:14:32+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "scheduler",
   "started": "2026-12-04T21:16:51+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "retry_at": "2026-12-04T23:47:54+05:30",
+  "error": "Codex reached a usage limit. Work is saved. Retry after 23:47 IST.",
+  "finished": "2026-12-04T21:18:16+05:30"
 }
