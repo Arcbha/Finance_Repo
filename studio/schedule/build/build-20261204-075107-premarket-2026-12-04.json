@@ -5,9 +5,11 @@
   "item": "2026-12-04-premarket",
   "prefer": "main",
   "added": "2026-12-04T07:51:07+05:30",
-  "status": "running",
+  "status": "failed",
   "by": "scheduler",
   "started": "2026-12-04T07:53:27+05:30",
   "attempts": 1,
-  "provider": "hybrid"
+  "provider": "hybrid",
+  "error": "Group C ended (skipped) before completing the build stage.",
+  "finished": "2026-12-04T10:21:39+05:30"
 }
