@@ -54,6 +54,19 @@ def opus_retry_at(credentials):
     return min(candidates, default=now + timedelta(hours=1)).isoformat()
 
 
+def opus_dominant(used):
+    """True when Opus did the work. Claude Code adds small helper models (page summaries, titles) to modelUsage; they are not a
+    substitution (2026-12-04: postmarket-2026-12-04 ran 30 min / 32 % of a session on Opus and was thrown away for one helper model).
+    Opus must carry at least 90 % of the spend (cost, else tokens)."""
+    if not used:
+        return True
+    keys = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
+    cost = all(isinstance(row.get("costUSD"), (int, float)) and row["costUSD"] > 0 for row in used.values())
+    weight = {name: row["costUSD"] if cost else sum(int(row.get(key) or 0) for key in keys) for name, row in used.items()}
+    total = sum(weight.values())
+    return total > 0 and sum(w for name, w in weight.items() if "opus" in name.lower()) >= 0.9 * total
+
+
 def run_opus(directory, slug, role, model, brief, env):
     credentials = {key: os.environ[key] for key in CLAUDE_SECRETS if key in os.environ}
     with tempfile.TemporaryDirectory(dir=directory, prefix="opus-") as work:
@@ -88,7 +101,7 @@ def run_opus(directory, slug, role, model, brief, env):
             raise RoleFailure(f"Claude Opus {role['name']} did not complete. Check the Claude account pool.")
         reply = json.loads(Path("/tmp/claude_out.json").read_text())
         used = reply.get("modelUsage") or {}
-        if used and not all("opus" in name.lower() for name in used):
+        if not opus_dominant(used):
             raise RoleFailure(f"Claude {role['name']} reported a model other than Opus.")
         if not reply.get("result"):
             raise RoleFailure(f"Claude Opus {role['name']} returned no stage result.")

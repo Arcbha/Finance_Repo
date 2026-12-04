@@ -105,6 +105,14 @@ class StudioRoutingTests(unittest.TestCase):
             self.assertEqual(server.run_role("poster-artist", "cover")["error"], "auth failed")
             astra.assert_not_called()
 
+    def test_opus_check_tolerates_small_helper_models_only(self):
+        opus = {"inputTokens": 100, "outputTokens": 900, "costUSD": 9.5}
+        self.assertTrue(studio_role.opus_dominant({"claude-opus-5-5": opus}))
+        self.assertTrue(studio_role.opus_dominant({"claude-opus-5-5": opus, "claude-haiku-5-5": {"costUSD": 0.2}}))
+        self.assertFalse(studio_role.opus_dominant({"claude-opus-5-5": {"costUSD": 1}, "claude-sonnet-5-5": {"costUSD": 9}}))
+        self.assertFalse(studio_role.opus_dominant({"claude-sonnet-5-5": {"costUSD": 1}}))
+        self.assertTrue(studio_role.opus_dominant({}))
+
     def test_both_limits_park_until_earliest_reset(self):
         now = datetime.now(timezone.utc)
         claude_reset = (now + timedelta(hours=1)).isoformat()
