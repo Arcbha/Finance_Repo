@@ -405,7 +405,7 @@
     }
    ],
    "caption": "Jio Platforms and Accenture plan to build software with Reliance Industries’ businesses, then sell it to companies abroad. Watch for the first paying customer outside the group.\npainted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg\nMukesh Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg\nAkash Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg\nIsha Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
-   "rendered": "2026-12-05T13:38:00Z",
+   "rendered": "2026-12-05T15:37:33Z",
    "created": "2026-12-05",
    "postDate": "2026-12-05",
    "coverOptions": {
@@ -435,32 +435,32 @@
     ]
    },
    "cost": {
-    "session_pct": 27.0,
-    "weekly_pct": 2.0,
+    "session_pct": 19.0,
+    "weekly_pct": 1.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 27.0,
-      "weekly_pct": 2.0,
-      "minutes": 13.4
+      "session_pct": 19.0,
+      "weekly_pct": 1.0,
+      "minutes": 11.1
      }
     },
     "tokens": {
-     "input": 98,
-     "output": 75152,
-     "cache_read": 5715174,
-     "cache_write": 167898,
-     "total": 5958322
+     "input": 108,
+     "output": 56446,
+     "cache_read": 6241283,
+     "cache_write": 149740,
+     "total": 6447577
     },
-    "minutes": 13.4,
+    "minutes": 11.1,
     "failovers": 0,
-    "finished": "2026-12-05T13:37:21+00:00",
+    "finished": "2026-12-05T15:36:41+00:00",
     "kind": "revise",
-    "total_pct": 66.0,
-    "runs": 3
+    "total_pct": 85.0,
+    "runs": 4
    }
   },
   {

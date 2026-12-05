@@ -68,7 +68,8 @@
     "painted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg",
     "Mukesh Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg",
     "Akash Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg",
-    "Isha Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg"
+    "Isha Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
+    "Mukesh Ambani frontal likeness reference (studied off canvas only; no pixels used): assets/ref/mukesh-b.jpg — https://commons.wikimedia.org/wiki/File:Mukesh_Ambani_was_Awarded_the_Asia_Society_Leadership_Award.jpg"
   ],
   "caption": "Jio Platforms and Accenture put $480 million into a company that builds software inside Reliance and sells it abroad.",
   "coverTest": {
@@ -87,11 +88,11 @@
     "artMedium": "painting",
     "artIsDrawing": true,
     "base": "assets/magician-ambani.png",
-    "upscale": "219×167 bookmark → Real-ESRGAN ×4 → ×2 (1752×1336) → faces painted in → ×1.5 (2628×2004)",
+    "upscale": "219×167 bookmark → Real-ESRGAN ×4 → ×2 (1752×1336) → jars relabelled → ×1.5 (2628×2004) → faces painted in (Mukesh v3, Akash/Isha v2)",
     "language": {
       "medium": "painting",
       "kept": "the pose, navy coat and top hat, the tightrope cast, the jar-and-label prop grammar, the sky and the carved proscenium",
-      "fresh": "the showman is a Mukesh Ambani caricature, the rope walkers are Akash and Isha Ambani, the jars read SOFTWARE · tested in RELIANCE / bound for US · EUROPE"
+      "fresh": "the showman is a Mukesh Ambani caricature (hat tipped back to show his swept hair), the rope walkers are Akash and Isha Ambani, the jars read SOFTWARE · tested in RELIANCE / bound for US · EUROPE"
     },
     "lineage": "bm-20261130-173110-shots-15 (painted ringmaster ad) → same medium and staging, faces and props recast for the venture; editor's request (magician face as a cohesive Mukesh Ambani caricature, no photographic replacement; rear faces as Akash and Isha): taken",
     "artwork": {
@@ -129,9 +130,10 @@
   "created": "2026-12-05",
   "editorFix": {
     "date": "2026-12-05",
-    "request": "build-20261205-184955-carousel-20261205",
+    "request": "build-20261205-205136-carousel-20261205 (second pass; first pass build-20261205-184955)",
     "editor": "Jio news piece cover is not good it doesn't look like Mukesh ambani face. Either make it better and cohesive to full art or do something new from saved artworks or make a fresh one",
     "override": "Slide 1 art only: redraw Mukesh (magician), Akash and Isha (background performers) recognisable and cohesive with the painted scene; reference photos for likeness only; new shapes, paint and contours, no photo crops/filters/embossing/warping/face-pixel compositing; headline and palette unchanged; slides 2+ and caption untouched.",
-    "method": "tools/paint_faces.py + tools/brush.py"
+    "method": "tools/paint_mukesh_v3.py (Mukesh, hat lifted) + tools/paint_faces.py akash/isha (v2) + tools/brush.py",
+    "v3": "Mukesh repainted: the painting's own top hat lifted 76 px (tipped back) so his strongest mark shows — thick black hair, side part on his right, forelock swept across, greying temples; face redrawn to frontal-photo proportions (as wide as long, widest at full jowls), low thick near-straight brows, smiling hooded eyes with bags, long broad nose, wide grin with the upper teeth, deep folds, chin over the collar. New marks only; photos off canvas."
   }
 }

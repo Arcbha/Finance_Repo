@@ -4,12 +4,46 @@
   "note": "Slide 1 cover only. The editor says the Jio news piece cover is not good because the face does not look like Mukesh Ambani. Either improve the likeness and make it cohesive with the full artwork, create a new cover using saved artwork, or make a fresh cover. If keeping the painted ringmaster, replace the magician’s face with a clearly recognizable painted caricature of Mukesh Ambani in the same visual vocabulary as the full painting. Use photo references for likeness without pasting a real photo over the face. If possible, keep Akash Ambani and Isha Ambani as the two background tightrope performers, painted in the same style. Preserve the existing copy and all other slides.",
   "cover_only": true,
   "added": "2026-12-05T20:51:36+05:30",
-  "status": "running",
+  "status": "done",
   "by": "chat",
   "action": "chat-queued-build",
   "origin_request": "m-20261205-151711-bcc",
   "origin_thread": "t-20261202-120617",
   "started": "2026-12-05T20:53:41+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "poster-artist": "opus"
+  },
+  "verdict": "PASS · cover still updated",
+  "preview": "studio/previews/carousels/carousel-20261205/01.jpg",
+  "finished": "2026-12-05T21:07:47+05:30",
+  "cost": {
+    "session_pct": 19.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 19.0,
+        "weekly_pct": 1.0,
+        "minutes": 11.1
+      }
+    },
+    "tokens": {
+      "input": 108,
+      "output": 56446,
+      "cache_read": 6241283,
+      "cache_write": 149740,
+      "total": 6447577
+    },
+    "minutes": 11.1,
+    "failovers": 0,
+    "finished": "2026-12-05T15:36:41+00:00",
+    "kind": "revise",
+    "total_pct": 85.0,
+    "runs": 4
+  }
 }

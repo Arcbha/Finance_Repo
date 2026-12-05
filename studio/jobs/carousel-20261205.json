@@ -114,44 +114,61 @@
       "stage": "done",
       "at": "2026-12-05T13:38:00Z",
       "note": "Slide 1 still rendered and reviewed at full size and thumbnail. Akash and Isha's distinguishing details are limited at thumbnail scale. Existing slides and caption retained."
+    },
+    {
+      "stage": "cover-revision",
+      "at": "2026-12-05T15:25:25Z"
+    },
+    {
+      "stage": "cover-render",
+      "at": "2026-12-05T15:36:44Z"
+    },
+    {
+      "stage": "cover-delivery",
+      "at": "2026-12-05T15:37:30Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-05T15:37:37Z",
+      "note": "Revised and reviewed slide 1 still. Poster audit and cover publish passed. Retained Akash and Isha as painted supporting figures."
     }
   ],
   "command": "/carousel carousel-20261205",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-05T13:38:00Z",
+  "updated": "2026-12-05T15:37:37Z",
   "branch": "main",
   "where": "github",
   "agent": "engine",
-  "progress": "slide 1/7",
-  "heartbeat": "2026-12-05T13:35:41Z",
+  "progress": "1/1",
+  "heartbeat": "2026-12-05T15:34:16Z",
   "cost": {
-    "session_pct": 27.0,
-    "weekly_pct": 2.0,
+    "session_pct": 19.0,
+    "weekly_pct": 1.0,
     "account": "main",
     "accounts": [
       "main"
     ],
     "by_account": {
       "main": {
-        "session_pct": 27.0,
-        "weekly_pct": 2.0,
-        "minutes": 13.4
+        "session_pct": 19.0,
+        "weekly_pct": 1.0,
+        "minutes": 11.1
       }
     },
     "tokens": {
-      "input": 98,
-      "output": 75152,
-      "cache_read": 5715174,
-      "cache_write": 167898,
-      "total": 5958322
+      "input": 108,
+      "output": 56446,
+      "cache_read": 6241283,
+      "cache_write": 149740,
+      "total": 6447577
     },
-    "minutes": 13.4,
+    "minutes": 11.1,
     "failovers": 0,
-    "finished": "2026-12-05T13:37:21+00:00",
+    "finished": "2026-12-05T15:36:41+00:00",
     "kind": "revise",
-    "total_pct": 66.0,
-    "runs": 3
+    "total_pct": 85.0,
+    "runs": 4
   }
 }

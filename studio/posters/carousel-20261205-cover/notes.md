@@ -28,14 +28,26 @@
    - Retired: `tools/caricature.py`, `tools/repaint_mukesh.py`, `assets/magician-ambani-v1.png` (photo-pixel methods; never use).
    - Review: each face checked at full size (crops `work/d-muk.jpg`, `work/d-ak.jpg`, `work/d-is.jpg`), at 864 px (`work/r864.jpg`) and at a 216 px thumbnail (`work/thumb.jpg`). Render audit PASS, 0 ✗.
 
+4. **Editor fix, second pass (2026-12-05, request build-20261205-205136-carousel-20261205; same editor message as loop 3, verbatim above).** Override as loop 3: slide 1 art only, copy and palette unchanged, slides 2+ untouched. Route: **make it better** (same painting). Diagnosis of v2: the top hat hid his strongest mark (thick, side-parted, swept-back black hair), and the face was a generic balloon (too even, flat-lit, eyes and brows too thin and generic).
+   - `tools/paint_mukesh_v3.py` rebuilds from the clean labelled base (`magician-x8` → `jar_labels.py` → ×1.5). It lifts the painting's own hat 76 px (the same hat pixels, tipped back; the brim tip that was tangled with the old wig is cut at the brim line), clears the old head to the painting's sky, then paints Mukesh from scratch with new marks (`brush.py`). The proportions were measured by eye from the frontal reference (`assets/ref/mukesh-b.jpg`, https://commons.wikimedia.org/wiki/File:Mukesh_Ambani_was_Awarded_the_Asia_Society_Leadership_Award.jpg) and checked against the 3/4 smile (`mukesh-a.jpg`): hairline→chin ≈ cheek width; eyes at 0.36 of that length, 0.44 of the width apart; brows low, thick, long and near-straight; smiling hooded eyes with puffy bags; a long broad nose with a round tip and wide wings; a wide grin with the full upper row of teeth; deep nasolabial folds; full jowls and a soft double chin over the collar; a cool beard shadow on the jaw. The caricature push: the forelock is swept from a part on his right, the jowls are fuller and the grin is wider. Lit from the painting's upper-left key on its own skin ramp, with the bow tie and collar kept exactly as painted. Akash and Isha are unchanged from v2 (`paint_faces.akash/isha`).
+   - Review: face at full size (`/tmp` crops, 600×750 px of the 2628 art), at 864 px and as a 270 px thumbnail of the simulated cover. At 864 px the hair silhouette and the grin carry the likeness. The v2 art is kept as `assets/magician-ambani-v2.png`.
+
 **New move:** caricature-painted-into-editor-art (option c: headline-as-export-crate-stencil).
 
 ## Open doubts
 - (2026-12-05) Akash and Isha are ≈ 28–32 px tall on the 1080 cover. The beard and the long waves carry them, but at thumbnail size they read as types more than portraits. Mukesh reads as a round-faced, broadly smiling showman. The hat hides his hair, his strongest mark, so recognition rests on face shape, brows and smile. The editor's eye is the real test.
 - The Mukesh face is a painted caricature from one 3/4 photo; a loop that turns the head would need a second reference.
 
+- (v3) A recognisable face is still procedural paint. If the editor wants a closer likeness, the next step is a larger head (a tighter crop of the painting in the panel) rather than more facial detail. The hat now sits higher, so the stage looks slightly emptier around the head than the original wig did.
+
 ## Lessons (proposed for POSTERS.md)
+- Don't cover the subject's signature feature with a prop from the reference: if the editor art's hat hides the hair that makes the likeness, tip the hat back.
+- Measure a caricature's proportions from a frontal photo, not a 3/4 view (eye line, eye spacing, mouth width, face width:length), then exaggerate one or two traits. An "average" face reads as nobody.
 - A caricature painted into editor art needs eyes and a defined jaw: align on the eyes, transfer skin from the art's own face, and keep the mask off the sky so the jaw edge comes from the painting.
 - A drawn likeness in a soft painting holds together when it is lit as a form (a height field of cheek, jowl, nose and chin bumps under the painting's key light, mapped onto its own skin ramp). Stacked flat shadow shapes read as a mask.
 - The expression decides the likeness: a smile needs the lower lids lifted, a U-shaped lower lip and folds round the mouth. With straight lids and a flat mouth it reads as a grimace.
 - Mark the picture with `data-asset` only, never `data-t`, or the chrome-zone gate reads the picture as text.
+
+## Cover-only render review
+
+Mukesh's swept hair, broad cheeks and smile carry the foreground likeness in the rendered poster. Akash and Isha retain their existing painted faces on the tightrope. Both are visible at full size and read as supporting figures at thumbnail size. Restored the original raised hand, shoe and rope pixels at the edges of the portrait edit. The revised poster passed the render audit.
