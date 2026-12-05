@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from datetime import date, datetime
 import json
+import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -27,6 +28,12 @@ def save_receipt(root, key, receipt):
     path.parent.mkdir(parents=True, exist_ok=True)
     ledger = read(path) or {"version": 1, "runs": {}}
     ledger["runs"][key] = receipt
+    if any(row.get("model") == "seedream" for row in receipt.get("measurements", [])):
+        from seedream import budget
+        ledger["seedream_budget"] = {
+            "usd": budget(os.environ.get("SEEDREAM_MONTHLY_BUDGET_USD")),
+            "tokens": budget(os.environ.get("SEEDREAM_MONTHLY_TOKEN_BUDGET")),
+        }
     pending = path.with_suffix(".tmp")
     pending.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")
     pending.replace(path)

@@ -132,6 +132,7 @@ jobs:
           CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
           CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
           GH_TOKEN: ${{ github.token }}
           REQ: ${{ steps.req.outputs.id }}
           ITEM: ${{ steps.req.outputs.item }}
@@ -142,6 +143,8 @@ jobs:
       - name: Check and record
         if: always() && steps.req.outputs.slug != ''
         env:
+          SEEDREAM_MONTHLY_BUDGET_USD: ${{ vars.SEEDREAM_MONTHLY_BUDGET_USD }}
+          SEEDREAM_MONTHLY_TOKEN_BUDGET: ${{ vars.SEEDREAM_MONTHLY_TOKEN_BUDGET }}
           HAS_TOKEN: ${{ secrets.CLAUDE_TOKEN_A != '' || secrets.CLAUDE_TOKEN_B != '' || secrets.ANTHROPIC_API_KEY_2 != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
         run: CLAUDE_LOG=/tmp/claude.txt python engine/build_now.py finish "${{ steps.req.outputs.id }}" "${{ steps.codex.outcome }}" || true
       - name: Save to main

@@ -249,7 +249,8 @@ def live_measurements(directory, cost, home=None, model="gpt-6.2-sol"):
     deepseek = directory / "deepseek-measurements.jsonl"
     if deepseek.is_file():
         rows += list(events(deepseek.read_text()))
-    return rows
+    from seedream import measurements
+    return rows + measurements(directory)
 
 
 def usage_action(request):
@@ -283,6 +284,9 @@ def record(request_id, request, directory, cost):
     if deepseek.is_file():
         measurements += list(events(deepseek.read_text()))
 
+    from seedream import measurements as image_measurements
+    measurements += image_measurements(directory)
+
     path = ROOT / "studio/carousel-usage.json"
     ledger = read_json(path, {"version": 1, "runs": {}})
     cutoff = (datetime.now(timezone.utc) - timedelta(days=90)).timestamp()
@@ -302,7 +306,7 @@ def record(request_id, request, directory, cost):
             receipt[field] = request[field]
     from usage_report import save_receipt
     save_receipt(ROOT, key, receipt)
-    if format_name not in {"carousel", "reel"}:
+    if format_name not in {"carousel", "reel"} and not any(row.get("model") == "seedream" for row in measurements):
         return
     ledger["runs"][key] = receipt
     path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n")

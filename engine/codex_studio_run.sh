@@ -12,7 +12,7 @@ umask 077
 rm -f /tmp/codex_studio_reset /tmp/claude.txt "$RUNNER_TEMP/studio-roles-result.json" \
   "$RUNNER_TEMP/codex-before.json" "$RUNNER_TEMP/codex-studio-usage.json" "$RUNNER_TEMP/codex-measurements.json" \
   "$RUNNER_TEMP/codex-studio-events.jsonl" \
-  "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl"
+  "$RUNNER_TEMP/codex-usage-turns.jsonl" "$RUNNER_TEMP/deepseek-measurements.jsonl" "$RUNNER_TEMP/seedream-measurements.jsonl"
 live=
 role_server=
 cleanup() {
@@ -54,7 +54,7 @@ rm -f -- "$RM_STUDIO_ROLE_SOCKET"
 env -u GH_TOKEN python3 engine/studio_role.py serve "$RM_STUDIO_ROLE_SOCKET" "$SLUG" \
   "studio/schedule/build/$REQ.json" &
 role_server=$!
-unset OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B DEEPSEEK_API_KEY
+unset OAUTH_SECRET KEY_SECRET CLAUDE_TOKEN_A CLAUDE_TOKEN_B DEEPSEEK_API_KEY SEEDANCE_API_KEYS
 for _ in $(seq 1 30); do
   [ ! -S "$RM_STUDIO_ROLE_SOCKET" ] || break
   if ! kill -0 "$role_server" 2>/dev/null; then break; fi
@@ -93,7 +93,7 @@ if request.get("origin_thread") and request.get("origin_request"):
 if request.get("cover_only"):
     prompt += """\n\nCOVER-ONLY REVISION. This scope overrides the full build and Fix instructions above.
 Call the routed poster-artist with the full saved request and editor message. Read the existing cover
-and its approved palette. Redraw the requested faces using COVER-PLAYBOOK §7c. Review each named
+and its approved palette. Generate the artwork with Seedream using the artist’s brief and COVER-PLAYBOOK §7c. Review each named
 face on the rendered poster. Run engine/poster.py render <cover-poster> --no-preview until it
 passes, then run engine/carousel.py <slug> --publish-cover to deliver the revised still as slide 1.
 Use only the cover-specific commands. Leave slides 2 onward, their assets and captions untouched.
@@ -129,16 +129,17 @@ if True:
             )
     prefix += (
         "The role server handles the artist's Astra fallback automatically if the Claude account pool is rate-limited. "
-        "For a carousel, use one poster-artist call for slide 1, the shared palette and cover-strategy.md. "
-        "Include any bookmark selection in that same cover call. Reuse that handoff on resume and revisions. The Sol coordinator finishes the selected cover, "
-        "shoots its loop and builds every slide and visual after the cover, including all fixes. "
+        "For a carousel, Opus directs both cover options, the shared palette and each downstream slide in cover-strategy.md. "
+        "Include bookmark selection in that call. Reuse the strategy and approved assets on resumes and cover selects. "
+        "Sol requests all new artwork from Seedream, finishes the cover and its loop, and lays out the slides. "
         "DeepSeek Flash's builder tools are reel-scoped, so Sol handles carousels. "
         "Use approved palette tokens for carousel fixes and apply literal editor-supplied colours verbatim. "
         "Standalone posters and reels use their existing role assignments. "
         "Have the appropriate reviewer inspect the builder's rendered stills before delivery.\n\n"
     )
     matrix = json.dumps(routes, indent=2)
-Path(sys.argv[1]).write_text(prefix + matrix + "\n\n" + prompt)
+image_rules = Path("engine/prompts/seedream-art.md").read_text()
+Path(sys.argv[1]).write_text(prefix + matrix + "\n\n" + prompt + "\n\n" + image_rules)
 PY
 
 (

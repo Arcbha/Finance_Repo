@@ -153,6 +153,13 @@ def verify_roles(directory, request_id, kind):
     }.get(kind)
     if request.get("cover_only"):
         required = "poster-artist"
+    from seedream import ImageError, verify_build
+    try:
+        verify_build(ROOT, request, directory)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        detail = str(exc) if isinstance(exc, ImageError) else "Seedream artwork or its provenance is missing."
+        state_path.write_text(json.dumps({**state, "error": detail}))
+        raise SystemExit(detail) from None
     if required and state["models"].get(required) not in allowed_models(role_matrix(role_definitions())[required]):
         error = f"The assigned {required} stage did not complete."
         state_path.write_text(json.dumps({**state, "error": error}))
