@@ -117,10 +117,15 @@ pills, ticks, a date dash — ≤ 24 SVG shapes). Code never draws the picture: 
 prop or scene in SVG paths or 2D canvas, in any style. Charts are data and live on `medium: chart` slides only. Gate "No SVG
 illustration" (floor). Record `coverTest.build` (`reference` | `photo` | `archive` | `3d` | `shader` | `mix`).
 
-## 7c. Faces drawn in code — RETIRED (2026-12-01, E-086)
-The 2026-11-27 permission to draw faces, hands and people in code is withdrawn. People come from real photos (cut-out, duotone,
-engrave, riso, collage — any source on the web, URL in notes), from the editor's art itself, or from 3D models; never an AI or
-photoreal fake of a real person, never a real person shown doing what they didn't.
+## 7c. Drawn likenesses in illustrated covers
+When the editor asks for a drawing or caricature, draw each requested face from scratch in the illustration's own style.
+Use photos as off-canvas likeness references for the person's distinctive features. Build new shapes, lines and paint.
+Keep the original artwork's light, perspective, edge quality, palette and texture consistent across foreground and background faces.
+Photo crops, warps, tracing photo edges, embossing, posterization and painterly filters on face pixels do not count as drawing.
+An original stylized face layer may be authored as vector or raster artwork and composited into the existing illustration.
+Inspect every requested face at full size and in the cover thumbnail for likeness and cohesion before rendering.
+This exception applies to drawn likenesses in illustrated art. Keep the existing rules for photographic covers and avoid photoreal
+fabrications of real people.
 
 ## 7d. Inspiration is a creative choice, not a fence (editor 2026-11-27, FIRM)
 Editor 2026-11-27: "when I give for inspiration, you can make your own pose crop and composition or you can heavily copy the one given or
@@ -136,8 +141,7 @@ for THIS post — no route is the default and none is forbidden:
 - **Mix** — any combination (a real photo cut into a 3D or shader scene, a copied figure in our own photographic scene).
 Choose by the story's context and the 3-second test, not by habit; vary it post to post. Record `coverTest.route`
 (`own` | `heavy-copy` | `as-is` | `real-photo` | `mix`) and one line of why in `inspiration[].ours`.
-What still holds: never the reference's brand name, logo or copy text; never an AI-generated likeness or photoreal fake of a real
-person, and never a real person shown doing what they didn't; colour still goes through the colorist; the cover still drives the story (§8).
+What still holds: never the reference's brand name, logo or copy text; never a photoreal fake of a real person (drawn caricatures follow §7c), and never a real person shown doing what they didn't; colour still goes through the colorist; the cover still drives the story (§8).
 
 ## 7e. Bookmarks — chosen by fit, a visible thread, full creative freedom (editor 2026-11-27: "guidelines are guidelines and not rules. It should expand the horizon and not limit")
 Context: the 27 Nov evening cover took the oldest bookmark (a taped sculptural head) for a bank-liquidity story, borrowed only its

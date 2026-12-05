@@ -153,7 +153,7 @@ def run_astra(directory, slug, role, model, brief, env):
 
 
 class RoleServer(socketserver.UnixStreamServer):
-    def __init__(self, path, slug, prior_models, request_kind=None):
+    def __init__(self, path, slug, prior_models, request_kind=None, cover_only=False):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
             raise ValueError("Invalid studio slug.")
         self.slug = slug
@@ -164,6 +164,7 @@ class RoleServer(socketserver.UnixStreamServer):
         )
         self.carousel_job = request_kind in CAROUSEL_KINDS or carousel_revision
         self.carousel_edit = self.carousel_job and request_kind == "revise"
+        self.cover_only = self.carousel_edit and cover_only
         self.cover_result = None
         self.directory = path.parent
         self.roles = role_definitions()
@@ -221,17 +222,21 @@ class RoleServer(socketserver.UnixStreamServer):
         if not isinstance(brief, str) or not brief.strip() or len(brief) > 15_000:
             return {"error": "Pass a stage brief of up to 15,000 characters."}
         if self.carousel_job and config["provider"] == "claude":
-            if self.carousel_edit:
+            if self.carousel_edit and not self.cover_only:
                 return {"error": "Sol handles carousel revisions using the saved cover and palette."}
             if role != "poster-artist":
                 return {"error": "Use the palette from the carousel cover handoff."}
             handoff = ROOT / "studio/carousels" / self.slug / "cover-strategy.md"
             if self.cover_result:
                 return self.cover_result
-            if handoff.is_file():
+            if handoff.is_file() and not self.cover_only:
                 model = self.models.setdefault(role, config["model"])
                 return {"model": model, "result": f"Reuse {handoff.relative_to(ROOT)} and the saved cover."}
-            brief = f"{brief}\n\n{CAROUSEL_COVER}"
+            if self.cover_only:
+                brief += ("\nRevise slide 1 artwork only. Use the approved palette and existing cover poster. "
+                          "Read COVER-PLAYBOOK §7c. Leave the carousel and its other slides to the coordinator.")
+            else:
+                brief = f"{brief}\n\n{CAROUSEL_COVER}"
         model = config["model"]
         try:
             if config["provider"] == "claude":
@@ -266,7 +271,7 @@ class RoleHandler(socketserver.StreamRequestHandler):
             return
         response = self.server.run_role(role, brief)
         if (role in self.server.matrix and self.server.matrix[role]["provider"] != "codex"
-                and not (self.server.carousel_job and (self.server.carousel_edit or role == "colorist"))):
+                and not (self.server.carousel_job and ((self.server.carousel_edit and not self.server.cover_only) or role == "colorist"))):
             marker = self.server.directory / "studio-roles-result.json"
             previous = json.loads(marker.read_text()) if marker.exists() else {"failures": {}}
             failures = previous["failures"]
@@ -321,7 +326,7 @@ def main():
             sys.exit("Role server did not respond.")
     else:
         request = json.loads(args.request.read_text())
-        with RoleServer(args.path, args.slug, request.get("role_models_used", {}), request.get("kind")) as server:
+        with RoleServer(args.path, args.slug, request.get("role_models_used", {}), request.get("kind"), request.get("cover_only", False)) as server:
             server.serve_forever()
 
 

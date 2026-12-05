@@ -53,13 +53,16 @@ def wj(p, d):
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 
-def request(slug, kind="carousel", note="", item="", by="chat", prefer="", reference_actions=()):
+def request(slug, kind="carousel", note="", item="", by="chat", prefer="", reference_actions=(), cover_only=False):
     if kind not in KINDS:
         sys.exit(f"kind must be one of {KINDS}")
     if kind in ("carousel", "poster", "reel") and not item and not (ROOT / "news/inbox" / slug).is_dir():
         sys.exit(f"no story at news/inbox/{slug}")
+    if cover_only and (kind != "revise" or not (ROOT / "studio/carousels" / slug / "carousel.json").is_file()):
+        sys.exit("--cover-only requires a revision of an existing carousel")
     stem = f"build-{datetime.now(IST):%Y%m%d-%H%M%S}-{slug}"[:90]
     wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), **({"prefer": prefer} if prefer else {}),
+                           **({"cover_only": True} if cover_only else {}),
                            **({"reference_actions": list(reference_actions)} if reference_actions else {}), "added": now(), "status": "pending", "by": by})
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
@@ -195,6 +198,11 @@ def finish(rid, outcome):
     r = json.loads(p.read_text())
     since = datetime.fromisoformat(r["started"]).timestamp() if r.get("started") else None
     found, verdict, preview = output_of(r.get("kind", "carousel"), r["slug"], since, outcome == "success")
+    if r.get("cover_only"):
+        out = ROOT / "studio/carousels" / r["slug"] / "out/01.png"
+        found = out.is_file() and since is not None and out.stat().st_mtime >= since
+        verdict = "PASS · cover still updated" if found else ""
+        preview = f"studio/previews/carousels/{r['slug']}/01.jpg" if found else ""
     said = ""
     log = os.environ.get("CLAUDE_LOG")
     if log and Path(log).exists():
@@ -340,7 +348,7 @@ if __name__ == "__main__":
     if a[0] == "request":
         kind = a[a.index("--kind") + 1] if "--kind" in a else "carousel"
         note = a[a.index("--note") + 1] if "--note" in a else ""
-        request(a[1], kind, note)
+        request(a[1], kind, note, cover_only="--cover-only" in a)
     elif a[0] == "prepare":
         prepare()
     else:

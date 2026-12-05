@@ -299,8 +299,8 @@ def cover_pick_fallback(jobs, reqs):
         if j.get("where") == "chat":          # a chat run / redo waits for the editor's own pick (COVER-PLAYBOOK §11)
             continue
         post = m.group(1)
-        if any(r.get("kind") == "revise" and r.get("slug") == post and str(r.get("note", "")).startswith("Cover option")
-               and str(r.get("added", "")) >= str(j.get("updated", ""))[:19] for r in reqs):
+        if any(r.get("kind") == "revise" and r.get("slug") == post and (r.get("cover_only") or (str(r.get("note", "")).startswith("Cover option")
+               and ts(r.get("added", "")) >= ts(j.get("updated", "")))) for r in reqs):
             continue
         chosen = "a"
         try:

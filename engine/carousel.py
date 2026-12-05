@@ -2682,6 +2682,47 @@ def preview(slug, d, spec, files, ok):
             print(f"  pop-culture settle skipped: {e}")
 
 
+def publish_cover(slug, d, slides, theme):
+    """Replace the published slide 1 still and thumbnail without rendering the other slides."""
+    from PIL import Image
+    cover = dict(slides[0])
+    poster = poster_dir(cover) if cover.get("poster") else None
+    if not poster:
+        raise SpecError("--publish-cover needs a poster on slide 1")
+    audit_path = poster / "audit.txt"
+    if not audit_path.is_file() or not audit_path.stat().st_size or any(
+        line.startswith("✗") for line in audit_path.read_text().splitlines()
+    ):
+        raise SpecError("--publish-cover needs a passing poster audit")
+    idx_path = ROOT / "studio/previews/index.json"
+    idx = json.loads(idx_path.read_text())
+    entry = next((row for row in idx.get("carousels", []) if row["slug"] == slug), None)
+    if not entry or len(entry["slides"]) != len(slides):
+        raise SpecError("--publish-cover needs an existing full carousel preview")
+    out = d / "out"
+    preview_dir = ROOT / "studio/previews/carousels" / slug
+    cover.pop("clip", None)
+    overlay = out / ".01-overlay.png"
+    still = out / "01.png"
+    asyncio.run(render_html([(slide_html(cover, 1, len(slides), theme, transparent=True), overlay, True)]))
+    make_frame(cover, overlay, still)
+    overlay.unlink()
+    Image.open(still).convert("RGB").resize((720, 900), Image.LANCZOS).save(preview_dir / "01.jpg", quality=82)
+    (out / "01.mp4").unlink(missing_ok=True)
+    (preview_dir / "01.mp4").unlink(missing_ok=True)
+    spec_path = d / "carousel.json"
+    saved_spec = json.loads(spec_path.read_text())
+    saved_spec["slides"][0].pop("clip", None)
+    spec_path.write_text(json.dumps(saved_spec, indent=2, ensure_ascii=False) + "\n")
+    entry["slides"][0] = {"type": "image", "src": str((preview_dir / "01.jpg").relative_to(ROOT)),
+                          "full": str(still.relative_to(ROOT))}
+    contact(out, [ROOT / slide["full"] for slide in entry["slides"]], d / "contact.jpg")
+    entry["rendered"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    idx["carousels"].sort(key=lambda row: row["rendered"], reverse=True)
+    idx_path.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    print(f"PASS · published cover still for {slug}")
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -2691,6 +2732,7 @@ def main():
     ap.add_argument("--options", action="store_true", help="put the cover's 3 options × 3 stills in RM Inbox and stop (COVER-PLAYBOOK §11)")
     ap.add_argument("--cover", action="store_true", help="rebuild only slide 1 (a still cover) into out/01.png, nothing else touched: fast cover iteration "
                     "after `python3 engine/render.py <reel> stills <frame>` (COVER-PLAYBOOK §6)")
+    ap.add_argument("--publish-cover", action="store_true", help="replace only the published slide 1 with its audited poster still")
     a = ap.parse_args()
     if a.options:
         options_preview(a.slug)
@@ -2708,6 +2750,9 @@ def main():
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"
+        if a.publish_cover:
+            publish_cover(a.slug, d, slides, T)
+            return
         if a.cover:                                  # cover iteration: slide 1 only, out/ kept (the video slides need the reel's MP4)
             s = slides[0]
             if not is_frame(s):

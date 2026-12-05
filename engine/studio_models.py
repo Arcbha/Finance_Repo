@@ -151,6 +151,8 @@ def verify_roles(directory, request_id, kind):
         "premarket": "poster-artist", "postmarket": "poster-artist", "midday": "poster-artist",
         "evening": "poster-artist", "carousel": "poster-artist", "poster": "poster-artist", "reel": "builder",
     }.get(kind)
+    if request.get("cover_only"):
+        required = "poster-artist"
     if required and state["models"].get(required) not in allowed_models(role_matrix(role_definitions())[required]):
         error = f"The assigned {required} stage did not complete."
         state_path.write_text(json.dumps({**state, "error": error}))
