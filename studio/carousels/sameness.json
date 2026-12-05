@@ -2504,7 +2504,9 @@
   },
   "E218": {
    "name": "dark and light alternating grounds before a solid follow card",
-   "aliases": [],
+   "aliases": [
+    "alternating light and dark slides before a solid follow card"
+   ],
    "concepts": [
     "alternat",
     "before",
@@ -2776,6 +2778,171 @@
     "excerpt",
     "partial",
     "rul"
+   ]
+  },
+  "E242": {
+   "name": "painted stage showman holding two software jars between tightrope performers",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "hold",
+    "jars",
+    "paint",
+    "performer",
+    "showman",
+    "software",
+    "stage",
+    "tightrope"
+   ]
+  },
+  "E243": {
+   "name": "double printed rule between a headline and the lower-stage painting",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "double",
+    "headline",
+    "lower-stage",
+    "paint",
+    "print",
+    "rule"
+   ]
+  },
+  "E244": {
+   "name": "giant single figure over a faded close crop of the showman’s jacket and above explanatory copy",
+   "aliases": [
+    "faded close crop of the showman’s jacket behind a giant numeral"
+   ],
+   "concepts": [
+    "above",
+    "close",
+    "copy",
+    "crop",
+    "explanatory",
+    "fad",
+    "figure",
+    "giant",
+    "jacket",
+    "s",
+    "showman",
+    "single"
+   ]
+  },
+  "E245": {
+   "name": "slanted crop window of a painted figure and jar beside a narrow body column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "body",
+    "crop",
+    "figure",
+    "frame",
+    "jar",
+    "narrow",
+    "paint",
+    "slant"
+   ]
+  },
+  "E246": {
+   "name": "network patch cables in dense parallel rows behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "cabl",
+    "dense",
+    "headline",
+    "network",
+    "parallel",
+    "patch",
+    "plate",
+    "rows"
+   ]
+  },
+  "E247": {
+   "name": "faded stage decoration printed underneath the lower body copy",
+   "aliases": [],
+   "concepts": [
+    "body",
+    "copy",
+    "decoration",
+    "fad",
+    "print",
+    "stage",
+    "underneath"
+   ]
+  },
+  "E248": {
+   "name": "thin horizontal date rail broken by a short highlighted section",
+   "aliases": [],
+   "concepts": [
+    "dashed",
+    "date",
+    "highlight",
+    "horizontal",
+    "rail",
+    "section",
+    "short"
+   ]
+  },
+  "E249": {
+   "name": "close-up painted face and brimmed hat behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "brimm",
+    "close-up",
+    "hat",
+    "headline",
+    "paint",
+    "plate",
+    "portrait"
+   ]
+  },
+  "E250": {
+   "name": "small follow line between two printed rules",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "follow",
+    "line",
+    "print",
+    "rul"
+   ]
+  },
+  "E251": {
+   "name": "close-up painted face and brimmed hat behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "brimm",
+    "close-up",
+    "hat",
+    "headline",
+    "paint",
+    "plate",
+    "portrait"
+   ]
+  },
+  "E252": {
+   "name": "painted tightrope juggler cropped behind a headline plate",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "headline",
+    "juggler",
+    "paint",
+    "plate",
+    "tightrope"
+   ]
+  },
+  "E253": {
+   "name": "horizontal date rail on a strip of carved proscenium ornament",
+   "aliases": [],
+   "concepts": [
+    "carv",
+    "date",
+    "horizontal",
+    "ornament",
+    "proscenium",
+    "rail",
+    "strip"
    ]
   }
  },
@@ -3204,6 +3371,32 @@
     "ruled document excerpt over a partial column",
     "soft vignette around an isolated lamp",
     "top-left headline stack over body over one content block on a dark ground"
+   ]
+  },
+  "carousel-20261205": {
+   "elements": [
+    "E242",
+    "E243",
+    "E030",
+    "E244",
+    "E245",
+    "E252",
+    "E250",
+    "E247",
+    "E253",
+    "E218"
+   ],
+   "phrases": [
+    "painted stage showman holding two software jars between tightrope performers",
+    "double printed rule between a headline and the lower-stage painting",
+    "giant numeral over body",
+    "faded close crop of the showman’s jacket behind a giant numeral",
+    "slanted crop window of a painted figure and jar beside a narrow body column",
+    "painted tightrope juggler cropped behind a headline plate",
+    "small follow line between two printed rules",
+    "faded stage decoration printed underneath the lower body copy",
+    "horizontal date rail on a strip of carved proscenium ornament",
+    "alternating light and dark slides before a solid follow card"
    ]
   }
  }

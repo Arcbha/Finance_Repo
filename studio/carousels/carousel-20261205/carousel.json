@@ -1,12 +1,251 @@
 {
   "story": "carousel-20261205",
-  "created": "2026-12-05",
   "title": "Jio Platforms’ $480 million software bet",
+  "created": "2026-12-05",
+  "postDate": "2026-12-05",
+  "facts": "studio/carousels/carousel-20261205/notes.md",
+  "fonts": {
+    "head": "Fraunces",
+    "body": "Satoshi"
+  },
+  "practical": {
+    "companies": [
+      "Jio Platforms",
+      "Accenture",
+      "Reliance Industries"
+    ]
+  },
   "slides": [
     {
       "type": "cover",
       "poster": "carousel-20261205-cover",
-      "title": "Jio Platforms’ $480 million software bet"
+      "title": "Jio Platforms’ $480 million software bet",
+      "slot": "signature",
+      "component": "hook",
+      "look": "painted-theatre-bill",
+      "motif": "figure",
+      "layout": "centered-poster",
+      "medium": "editor-art",
+      "source": "Editor artwork",
+      "cite": "F1",
+      "chromeColors": {
+        "wm": "#14224A",
+        "brand": "#14224A",
+        "swipe": "#14224A",
+        "wmBg": "#FFF8EA",
+        "swipeBg": "#FFF8EA"
+      },
+      "clip": {
+        "src": "studio/posters/carousel-20261205-cover/loop.mp4",
+        "from": 0,
+        "to": 4,
+        "y": 0
+      }
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/carousel-20261205/build/slide-2.png",
+      "frame": 0,
+      "y": 0,
+      "slot": "data",
+      "component": "lock-in",
+      "look": "gold-on-ink-playbill",
+      "motif": "numeral",
+      "layout": "numeral-bleed",
+      "medium": "type",
+      "source": "Facts used in notes.md",
+      "copy": [
+        "Each partner pledged US$240 million.",
+        "Jio Platforms and Accenture signed the deal on 2 December. Each would own half."
+      ],
+      "art": "Numerals printed over the shadow of the showman’s navy coat",
+      "artFact": "US$240 million each",
+      "palette": {
+        "ground": "#14224A",
+        "accent": "#F2B33D"
+      },
+      "chromeColors": {
+        "wm": "#FFF8EA",
+        "brand": "#FFF8EA",
+        "swipe": "#FFF8EA",
+        "wmBg": "#14224A",
+        "swipeBg": "#14224A"
+      },
+      "cite": "F1"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/carousel-20261205/build/slide-3.png",
+      "frame": 0,
+      "y": 0,
+      "slot": "signature-follow",
+      "component": "body",
+      "look": "painted-rehearsal-wing",
+      "motif": "collage",
+      "layout": "diagonal",
+      "medium": "editor-art",
+      "source": "Facts used in notes.md",
+      "copy": [
+        "The first test is in-house.",
+        "Reliance Industries’ businesses help build and test the software.",
+        "Follow The Rupee Magazine for the business behind the software."
+      ],
+      "art": "Side-stage cut of the domestic test jar and the showman",
+      "artFact": "The first test is in-house",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#C2321F"
+      },
+      "chromeColors": {
+        "wm": "#14224A",
+        "brand": "#14224A",
+        "swipe": "#14224A",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "cite": "F3",
+      "follow": "own",
+      "textOn": "open-space",
+      "coverEcho": {
+        "element": "Showman and jars",
+        "cover": "Front-facing showman presents both jars above the tightrope",
+        "s3": "Off-centre rehearsal crop isolates the act and the product",
+        "context": "Software is tried inside Reliance Industries first"
+      },
+      "followCarrier": "A double-rule playbill colophon"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/carousel-20261205/build/slide-4.png",
+      "frame": 0,
+      "y": 0,
+      "slot": "wild",
+      "component": "rehook",
+      "look": "painted-tightrope-contact-print",
+      "motif": "ribbons",
+      "layout": "annotated-object",
+      "medium": "editor-art",
+      "source": "Facts used in notes.md",
+      "copy": [
+        "What could the tools do?",
+        "They could help run telecom networks and manage retail supply chains.",
+        "Will the tools fit another company’s systems?"
+      ],
+      "art": "Tightrope and performer cut from the vintage painting, above examples of software that could keep complex operations running",
+      "artFact": "Which jobs go first?",
+      "palette": {
+        "ground": "#14224A",
+        "accent": "#F07A5E"
+      },
+      "chromeColors": {
+        "wm": "#FFF8EA",
+        "brand": "#FFF8EA",
+        "swipe": "#FFF8EA",
+        "wmBg": "#14224A",
+        "swipeBg": "#14224A"
+      },
+      "cite": "F3",
+      "wild": true
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/carousel-20261205/build/slide-5.png",
+      "frame": 0,
+      "y": 0,
+      "slot": "explainer",
+      "component": "body",
+      "look": "installation-foldout",
+      "motif": "document",
+      "layout": "split-horizontal",
+      "medium": "editor-art",
+      "source": "Facts used in notes.md",
+      "copy": [
+        "The tools must fit the buyer.",
+        "Engineers install and test the software in systems customers already use.",
+        "Accenture can introduce the venture to potential buyers. The first targets are the US and Europe."
+      ],
+      "art": "An installation playbill on a foldout made from the painted scenery",
+      "artFact": "Fit it to the buyer",
+      "palette": {
+        "ground": "#FFFFFF",
+        "accent": "#C2321F"
+      },
+      "chromeColors": {
+        "wm": "#14224A",
+        "brand": "#14224A",
+        "swipe": "#14224A",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "cite": "F4 F5 F2"
+    },
+    {
+      "type": "clip",
+      "src": "studio/carousels/carousel-20261205/build/slide-6.png",
+      "frame": 0,
+      "y": 0,
+      "slot": "proof",
+      "component": "closing",
+      "look": "opening-night-rail",
+      "motif": "board",
+      "layout": "timeline-rail",
+      "medium": "editor-art",
+      "source": "Facts used in notes.md",
+      "copy": [
+        "2027",
+        "The venture expects to start operations in mid-to-late 2027.",
+        "Watch for the first paying customer outside Reliance Industries."
+      ],
+      "art": "An opening date above a rail cut from the stage’s painted proscenium",
+      "artFact": "Mid-to-late 2027",
+      "palette": {
+        "ground": "#14224A",
+        "accent": "#F2B33D"
+      },
+      "chromeColors": {
+        "wm": "#FFF8EA",
+        "brand": "#FFF8EA",
+        "swipe": "#FFF8EA",
+        "wmBg": "#14224A",
+        "swipeBg": "#14224A"
+      },
+      "cite": "F2",
+      "closing": true
+    },
+    {
+      "type": "end",
+      "line": "When does an in-house tool become a product?",
+      "cta": "Follow The Rupee Magazine for the first customer beyond Reliance Industries.",
+      "follow": "own",
+      "slot": "signature-return",
+      "component": "cta",
+      "look": "marigold-type-imprint",
+      "motif": "type",
+      "layout": "statement",
+      "medium": "type",
+      "source": "Editorial follow line",
+      "art": "Large navy editorial type on the painted stage’s marigold",
+      "artFact": "Follow the first outside customer",
+      "palette": {
+        "ground": "#F2B33D",
+        "accent": "#14224A"
+      },
+      "chromeColors": {
+        "wm": "#14224A",
+        "brand": "#14224A",
+        "ground": "#F2B33D",
+        "ink": "#14224A"
+      }
     }
-  ]
+  ],
+  "caption": "Jio Platforms and Accenture plan to build software with Reliance Industries’ businesses, then sell it to companies abroad. Watch for the first paying customer outside the group.",
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": 3,
+    "REHOOK 1": 4,
+    "BODY 2": 5,
+    "CLOSING": 6,
+    "CTA": 7
+  }
 }

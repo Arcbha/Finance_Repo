@@ -366,17 +366,49 @@
    "kind": "carousel",
    "title": "Jio Platforms’ $480 million software bet",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "PASS",
    "slides": [
     {
+     "type": "video",
+     "src": "studio/previews/carousels/carousel-20261205/01.mp4",
+     "poster": "studio/previews/carousels/carousel-20261205/01.jpg",
+     "full": "studio/carousels/carousel-20261205/out/01.mp4"
+    },
+    {
      "type": "image",
-     "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
-     "full": "studio/posters/carousel-20261205-cover/concepts/a.jpg"
+     "src": "studio/previews/carousels/carousel-20261205/02.jpg",
+     "full": "studio/carousels/carousel-20261205/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/03.jpg",
+     "full": "studio/carousels/carousel-20261205/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/04.jpg",
+     "full": "studio/carousels/carousel-20261205/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/05.jpg",
+     "full": "studio/carousels/carousel-20261205/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/06.jpg",
+     "full": "studio/carousels/carousel-20261205/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/07.jpg",
+     "full": "studio/carousels/carousel-20261205/out/07.png"
     }
    ],
-   "caption": "",
-   "rendered": "2026-12-05T06:04:43Z",
+   "caption": "Jio Platforms and Accenture plan to build software with Reliance Industries’ businesses, then sell it to companies abroad. Watch for the first paying customer outside the group.\npainted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg\nMukesh Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg\nAkash Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg\nIsha Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
+   "rendered": "2026-12-05T09:22:22Z",
    "created": "2026-12-05",
+   "postDate": "2026-12-05",
    "coverOptions": {
     "poster": "carousel-20261205-cover",
     "chosen": "a",
@@ -431,23 +463,6 @@
     "total_pct": 39.0,
     "runs": 2
    }
-  },
-  {
-   "slug": "carousel-20261205-cover",
-   "kind": "poster",
-   "title": "Jio Platforms’ $480 million software bet",
-   "theme": "poster",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/posters/carousel-20261205-cover.jpg",
-     "full": "studio/posters/carousel-20261205-cover/poster.jpg"
-    }
-   ],
-   "caption": "Jio Platforms and Accenture put $480 million into a company that builds software inside Reliance and sells it abroad.",
-   "rendered": "2026-12-05T06:03:23Z",
-   "created": "2026-12-05"
   },
   {
    "slug": "evening-2026-12-04",
