@@ -97,17 +97,21 @@
   {
    "stage": "done",
    "at": "2026-12-05T09:22:27Z"
+  },
+  {
+   "stage": "cover-revision",
+   "at": "2026-12-05T09:53:32Z"
   }
  ],
  "command": "/carousel carousel-20261205",
  "pipeline": "carousel",
  "status": "done",
- "stage": "done",
- "updated": "2026-12-05T09:22:27Z",
+ "stage": "cover-revision",
+ "updated": "2026-12-05T09:53:32Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "7/7 · audit, desk and freshness PASS",
+ "agent": "poster-artist",
+ "progress": "slide 1/7",
  "heartbeat": "2026-12-05T06:01:25Z",
  "cost": {
   "session_pct": 13.0,
@@ -136,5 +140,6 @@
   "kind": "carousel",
   "total_pct": 39.0,
   "runs": 2
- }
+ },
+ "next": "Review the existing cover handoff and correct the Ambani likeness"
 }
