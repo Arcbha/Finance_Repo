@@ -29,9 +29,13 @@ class ChatOnSolTests(unittest.TestCase):
                 Path("/tmp/chat_log.txt").write_text(reply)
                 return subprocess.CompletedProcess(cmd, returncode, "", "")
 
-            with patch.object(chat, "CHAT", root), patch.object(chat.subprocess, "run", side_effect=fake), \
+            with patch.object(chat, "ROOT", root), patch.object(chat, "CHAT", root), \
+                 patch.object(chat, "prompt_for", return_value="Test prompt"), patch.object(chat.subprocess, "run", side_effect=fake), \
                  patch.object(chat, "snapshot", return_value={}), patch.object(chat, "changed_files", return_value=[]):
                 chat.run("m-1")
+            ledger = next((root / "studio/model-usage").glob("*.json"))
+            receipt, = json.loads(ledger.read_text())["runs"].values()
+            self.assertEqual(receipt["action"], "chat-send")
             return json.loads(message.read_text()), calls
 
     def test_reply_comes_from_sol_with_effort_by_difficulty(self):

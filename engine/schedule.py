@@ -506,7 +506,11 @@ def main():
         busy = any(s.get("kind") == "study" and (s.get("status") in ("pending", "running", "limited")
                    or datetime.fromisoformat(s.get("added") or "2000-01-01T00:00:00+05:30") > recent) for s in studies)
         if new and not busy:
-            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}", by="scheduler")
+            from carousel_usage import read_json
+            references = [read_json(ROOT / "references/inbox" / f"{card_id}.json", {}) for card_id in new]
+            actions = sorted({ref["action"] for ref in references if ref.get("action")})
+            build_now.request(f"study-{now:%Y%m%d-%H%M}", "study", f"{len(new)} reference(s) waiting: {', '.join(new[:8])}",
+                              by="scheduler", reference_actions=actions)
             d = d + [("study", "study", {})]
         print(f"QUEUED {len(d)}")
     elif a.cmd == "missed":            # E-057: a recurring run whose window closed with nothing queued = the clocks failed

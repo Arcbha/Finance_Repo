@@ -260,7 +260,7 @@ def process(stem: str, meta: dict, tmp: Path) -> str:
     learn_for = meta.get("learn_for") or "auto"        # RM Inbox "Who learns from this?" — /study routes on it
     rec = {"id": rid, "kind": kind, "learn_for": learn_for, "url": meta.get("url"), "file_name": originals[0] if originals else None,
            "file_names": originals if len(originals) > 1 else None, "note": meta.get("note", ""), "tags": meta.get("tags", []),
-           "added": meta.get("added"), "downloaded": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queue_item": stem, **info}
+           "added": meta.get("added"), "action": meta.get("action"), "downloaded": datetime.now(timezone.utc).isoformat(timespec="seconds"), "queue_item": stem, **info}
     rec = {k: v for k, v in rec.items() if v is not None}
     (INBOX / f"{rid}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
     for p in [QUEUE / f"{stem}.json", QUEUE / f"{stem}.error.txt", *queued, *QUEUE.glob(f"{stem}.*")]:
@@ -284,6 +284,7 @@ def reroute(stem: str, meta: dict) -> str:
     rec_p = INBOX / f"{rid}.json"
     if rec_p.exists():
         rec = json.loads(rec_p.read_text()); rec["learn_for"] = lf
+        rec["action"] = meta.get("action") or "reference-reroute"
         rec_p.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
     for q in [QUEUE / f"{stem}.json", QUEUE / f"{stem}.error.txt"]:
         q.unlink(missing_ok=True)

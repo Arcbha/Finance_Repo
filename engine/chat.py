@@ -228,7 +228,11 @@ def actions_from(files, thread, mid):
     acts = []
     for f in files:
         if f.startswith("studio/schedule/build/") and f.endswith(".json"):
-            j = rj(ROOT / f, {})
+            path = ROOT / f
+            j = rj(path, {})
+            if j.get("status") == "pending" and j.get("by") == "chat":
+                j.update(action="chat-queued-build", origin_request=mid)
+                save(path, j)
             acts.append({"kind": j.get("kind", "request"), "slug": j.get("slug", ""), "file": f})
         elif re.match(r"studio/popculture/[^/]+/cue\.json$", f):
             j = rj(ROOT / f, {})
@@ -282,6 +286,17 @@ def run(mid):
     else:
         m.update(status="failed", error=reply[-300:] or "the run failed", reply="Something went wrong on my side — tap Retry.")
     save(p, m)
+    try:
+        from usage_report import save_codex_calls
+        save_codex_calls(ROOT, os.environ.get("RM_CODEX_USAGE_LOG"), f"chat:{mid}:{m.get('attempts', 1)}", {
+            "at": m["finished"], "kind": "chat", "slug": f"chat:{mid}", "title": "Studio Chat",
+            "process": "chat", "source": m.get("by") or "studio",
+            "action": m.get("action") or ("retry-chat" if m.get("retry_of") else "chat-send"),
+            "phase": "reply", "status": m["status"],
+            **({"retry_of": m["retry_of"]} if m.get("retry_of") else {}),
+        })
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"· chat usage recording failed: {type(exc).__name__}")
     # a message from the editor never lets the run fail the workflow: the status is in the file
     return 0
 

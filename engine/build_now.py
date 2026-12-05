@@ -53,13 +53,14 @@ def wj(p, d):
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
 
 
-def request(slug, kind="carousel", note="", item="", by="chat", prefer=""):
+def request(slug, kind="carousel", note="", item="", by="chat", prefer="", reference_actions=()):
     if kind not in KINDS:
         sys.exit(f"kind must be one of {KINDS}")
     if kind in ("carousel", "poster", "reel") and not item and not (ROOT / "news/inbox" / slug).is_dir():
         sys.exit(f"no story at news/inbox/{slug}")
     stem = f"build-{datetime.now(IST):%Y%m%d-%H%M%S}-{slug}"[:90]
-    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), **({"prefer": prefer} if prefer else {}), "added": now(), "status": "pending", "by": by})
+    wj(Q / f"{stem}.json", {"slug": slug, "kind": kind, "note": note, **({"item": item} if item else {}), **({"prefer": prefer} if prefer else {}),
+                           **({"reference_actions": list(reference_actions)} if reference_actions else {}), "added": now(), "status": "pending", "by": by})
     print(f"✓ {stem} — push to main and the build-now Action runs it")
 
 
@@ -305,8 +306,9 @@ def live(rid):
         if jp.exists():
             j = json.loads(jp.read_text())
         acct = Path("/tmp/claude_account").read_text().strip() if Path("/tmp/claude_account").exists() else ""
-        from carousel_usage import build_phase
-        runs.append({"id": rid, "attempt": r.get("attempts", 1), "phase": build_phase(r), "slug": r["slug"], "kind": r.get("kind"), "status": r.get("status"), "started": r.get("started"),
+        from carousel_usage import build_phase, usage_action
+        runs.append({"id": rid, "attempt": r.get("attempts", 1), "phase": build_phase(r),
+                     "action": usage_action(r), "reference_actions": r.get("reference_actions", []), "slug": r["slug"], "kind": r.get("kind"), "status": r.get("status"), "started": r.get("started"),
                      "account": acct, "stage": j.get("stage", "starting"), "agent": j.get("agent", ""), "progress": j.get("progress", ""),
                      "next": j.get("next", ""), "heartbeat": j.get("heartbeat") or j.get("updated", ""),
                      "trail": [h["stage"] for h in j.get("history", [])][-8:], "error": r.get("error", "")})
