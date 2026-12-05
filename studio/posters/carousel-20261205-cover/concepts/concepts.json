@@ -11,7 +11,7 @@
       "from": "editor-art",
       "route": "mix",
       "build": "reference",
-      "medium": "painted illustration (editor art, Real-ESRGAN ×4 → ×2, caricature faces painted in from photo references, jars relabelled, final ×1.5 pass)",
+      "medium": "painted illustration (editor art, Real-ESRGAN ×4 → ×2, caricature faces drawn from scratch (tools/paint_faces.py), jars relabelled, final ×1.5 pass)",
       "base": "assets/magician-ambani.png",
       "layout": "poster-panel",
       "motif": "figure",
@@ -71,7 +71,7 @@
       "src": "studio/posters/carousel-20261205-cover/concepts/a.jpg",
       "slides_src": [],
       "palette": "color.json (colorist, seeds p0462 + p0007): ivory FFF8EA ground, navy 14224A headline + rules, vermilion C2321F tag",
-      "face": "Mukesh repainted 2026-12-05 (tools/repaint_mukesh.py, eye-aligned, caricature warp, painting-skin transfer, painted planes + ink contour); v1 kept as assets/magician-ambani-v1.png",
+      "face": "Faces redrawn 2026-12-05 (editor fix, §7c): Mukesh, Akash and Isha painted from scratch with tools/paint_faces.py (new shapes, strokes, height-field light on the painting's skin ramp); reference photos studied off canvas only, no photo pixels; the old photo-warp faces (tools/caricature.py, tools/repaint_mukesh.py, assets/magician-ambani-v1.png) are retired",
       "finish": "Sol: render with python3 engine/poster.py render carousel-20261205-cover after copying this page to poster.html (assets/ paths); a is already copied and passes the audit"
     },
     {
@@ -142,7 +142,7 @@
       "src": "studio/posters/carousel-20261205-cover/concepts/c.jpg",
       "slides_src": [],
       "palette": "color.json (colorist, seeds p0462 + p0007): navy 14224A crate, ivory FFF8EA stencil headline, marigold F2B33D tag, light vermilion F07A5E stamp",
-      "face": "Mukesh repainted 2026-12-05 (tools/repaint_mukesh.py, eye-aligned, caricature warp, painting-skin transfer, painted planes + ink contour); v1 kept as assets/magician-ambani-v1.png",
+      "face": "Faces redrawn 2026-12-05 (editor fix, §7c): Mukesh, Akash and Isha painted from scratch with tools/paint_faces.py (new shapes, strokes, height-field light on the painting's skin ramp); reference photos studied off canvas only, no photo pixels; the old photo-warp faces (tools/caricature.py, tools/repaint_mukesh.py, assets/magician-ambani-v1.png) are retired",
       "finish": "Sol: render with python3 engine/poster.py render carousel-20261205-cover after copying this page to poster.html (assets/ paths); a is already copied and passes the audit"
     }
   ],

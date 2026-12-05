@@ -15,7 +15,7 @@
   "concepts": [
     {
       "id": "a",
-      "recipe": "editor-art reimagine: Real-ESRGAN ×4 → ×2, caricature faces painted in from photo references (tools/caricature.py + tools/repaint_mukesh.py), jar labels relabelled in the art's own label grammar",
+      "recipe": "editor-art reimagine: Real-ESRGAN ×4 → ×2, caricature faces drawn from scratch in the painting's hand (tools/paint_faces.py; photos studied off canvas only), jar labels relabelled in the art's own label grammar",
       "ground": "ivory poster paper over the painted sky; sober, theatrical",
       "display": "Fraunces 800 (opsz 144, SOFT 60, WONK 1)",
       "focal": "the Mukesh Ambani showman holding up two jars of software",
@@ -66,9 +66,9 @@
   ],
   "credits": [
     "painted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg",
-    "Mukesh Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg",
-    "Akash Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg",
-    "Isha Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg"
+    "Mukesh Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg",
+    "Akash Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg",
+    "Isha Ambani likeness reference (studied off canvas only; no pixels used): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg"
   ],
   "caption": "Jio Platforms and Accenture put $480 million into a company that builds software inside Reliance and sells it abroad.",
   "coverTest": {
@@ -126,5 +126,12 @@
       }
     ]
   },
-  "created": "2026-12-05"
+  "created": "2026-12-05",
+  "editorFix": {
+    "date": "2026-12-05",
+    "request": "build-20261205-184955-carousel-20261205",
+    "editor": "Jio news piece cover is not good it doesn't look like Mukesh ambani face. Either make it better and cohesive to full art or do something new from saved artworks or make a fresh one",
+    "override": "Slide 1 art only: redraw Mukesh (magician), Akash and Isha (background performers) recognisable and cohesive with the painted scene; reference photos for likeness only; new shapes, paint and contours, no photo crops/filters/embossing/warping/face-pixel compositing; headline and palette unchanged; slides 2+ and caption untouched.",
+    "method": "tools/paint_faces.py + tools/brush.py"
+  }
 }

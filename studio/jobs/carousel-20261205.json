@@ -1,145 +1,157 @@
 {
- "id": "carousel-20261205",
- "started": "2026-12-05T05:00:57Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-05T05:00:57Z",
-   "note": "/carousel carousel-20261205"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-05T05:01:05Z"
-  },
-  {
-   "stage": "pop-culture",
-   "at": "2026-12-05T05:02:21Z"
-  },
-  {
-   "stage": "freshness-brief",
-   "at": "2026-12-05T05:02:35Z"
-  },
-  {
-   "stage": "spacing-plan",
-   "at": "2026-12-05T05:03:15Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-05T05:03:39Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-05T05:33:54Z",
-   "note": "Claude Opus poster-artist did not complete. Check the Claude account pool."
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-05T05:58:19Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-05T05:58:19Z"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-05T06:04:22Z",
-   "note": "cover options a+c rendered, poster.py render PASS, colour gate PASS both dirs"
-  },
-  {
-   "stage": "cover-options",
-   "at": "2026-12-05T06:04:46Z"
-  },
-  {
-   "stage": "blocked",
-   "at": "2026-12-05T06:04:46Z",
-   "note": "COVER OPTIONS carousel-20261205: two covers in RM Inbox"
-  },
-  {
-   "stage": "unblocked",
-   "at": "2026-12-05T09:16:27Z"
-  },
-  {
-   "stage": "cover-selection",
-   "at": "2026-12-05T09:16:27Z"
-  },
-  {
-   "stage": "spacing",
-   "at": "2026-12-05T09:17:55Z"
-  },
-  {
-   "stage": "render-review",
-   "at": "2026-12-05T09:18:14Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-05T09:19:18Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-05T09:20:22Z"
-  },
-  {
-   "stage": "still-check",
-   "at": "2026-12-05T09:20:44Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-05T09:21:16Z"
-  },
-  {
-   "stage": "cover-loop",
-   "at": "2026-12-05T09:21:26Z"
-  },
-  {
-   "stage": "final-audit",
-   "at": "2026-12-05T09:22:27Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-05T09:22:27Z"
-  },
-  {
-   "stage": "cover-revision",
-   "at": "2026-12-05T09:53:32Z"
-  }
- ],
- "command": "/carousel carousel-20261205",
- "pipeline": "carousel",
- "status": "done",
- "stage": "cover-revision",
- "updated": "2026-12-05T09:53:32Z",
- "branch": "main",
- "where": "github",
- "agent": "poster-artist",
- "progress": "slide 1/7",
- "heartbeat": "2026-12-05T06:01:25Z",
- "cost": {
-  "session_pct": 13.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "carousel-20261205",
+  "started": "2026-12-05T05:00:57Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-05T05:00:57Z",
+      "note": "/carousel carousel-20261205"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-05T05:01:05Z"
+    },
+    {
+      "stage": "pop-culture",
+      "at": "2026-12-05T05:02:21Z"
+    },
+    {
+      "stage": "freshness-brief",
+      "at": "2026-12-05T05:02:35Z"
+    },
+    {
+      "stage": "spacing-plan",
+      "at": "2026-12-05T05:03:15Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-05T05:03:39Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-05T05:33:54Z",
+      "note": "Claude Opus poster-artist did not complete. Check the Claude account pool."
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-05T05:58:19Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-05T05:58:19Z"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-05T06:04:22Z",
+      "note": "cover options a+c rendered, poster.py render PASS, colour gate PASS both dirs"
+    },
+    {
+      "stage": "cover-options",
+      "at": "2026-12-05T06:04:46Z"
+    },
+    {
+      "stage": "blocked",
+      "at": "2026-12-05T06:04:46Z",
+      "note": "COVER OPTIONS carousel-20261205: two covers in RM Inbox"
+    },
+    {
+      "stage": "unblocked",
+      "at": "2026-12-05T09:16:27Z"
+    },
+    {
+      "stage": "cover-selection",
+      "at": "2026-12-05T09:16:27Z"
+    },
+    {
+      "stage": "spacing",
+      "at": "2026-12-05T09:17:55Z"
+    },
+    {
+      "stage": "render-review",
+      "at": "2026-12-05T09:18:14Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-05T09:19:18Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-05T09:20:22Z"
+    },
+    {
+      "stage": "still-check",
+      "at": "2026-12-05T09:20:44Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-05T09:21:16Z"
+    },
+    {
+      "stage": "cover-loop",
+      "at": "2026-12-05T09:21:26Z"
+    },
+    {
+      "stage": "final-audit",
+      "at": "2026-12-05T09:22:27Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-05T09:22:27Z"
+    },
+    {
+      "stage": "cover-revision",
+      "at": "2026-12-05T09:53:32Z"
+    },
+    {
+      "stage": "cover-revision",
+      "at": "2026-12-05T13:23:44Z"
+    },
+    {
+      "stage": "cover-still-review",
+      "at": "2026-12-05T13:37:48Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-05T13:38:00Z",
+      "note": "Slide 1 still rendered and reviewed at full size and thumbnail. Akash and Isha's distinguishing details are limited at thumbnail scale. Existing slides and caption retained."
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 13.0,
-    "weekly_pct": 1.0,
-    "minutes": 6.2
-   }
-  },
-  "tokens": {
-   "input": 86,
-   "output": 33068,
-   "cache_read": 4242749,
-   "cache_write": 125296,
-   "total": 4401199
-  },
-  "minutes": 6.2,
-  "failovers": 0,
-  "finished": "2026-12-05T06:04:36+00:00",
-  "kind": "carousel",
-  "total_pct": 39.0,
-  "runs": 2
- },
- "next": "Review the existing cover handoff and correct the Ambani likeness"
+  "command": "/carousel carousel-20261205",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-05T13:38:00Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "slide 1/7",
+  "heartbeat": "2026-12-05T13:35:41Z",
+  "cost": {
+    "session_pct": 27.0,
+    "weekly_pct": 2.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 27.0,
+        "weekly_pct": 2.0,
+        "minutes": 13.4
+      }
+    },
+    "tokens": {
+      "input": 98,
+      "output": 75152,
+      "cache_read": 5715174,
+      "cache_write": 167898,
+      "total": 5958322
+    },
+    "minutes": 13.4,
+    "failovers": 0,
+    "finished": "2026-12-05T13:37:21+00:00",
+    "kind": "revise",
+    "total_pct": 66.0,
+    "runs": 3
+  }
 }

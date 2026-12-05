@@ -369,10 +369,9 @@
    "audit": "PASS",
    "slides": [
     {
-     "type": "video",
-     "src": "studio/previews/carousels/carousel-20261205/01.mp4",
-     "poster": "studio/previews/carousels/carousel-20261205/01.jpg",
-     "full": "studio/carousels/carousel-20261205/out/01.mp4"
+     "type": "image",
+     "src": "studio/previews/carousels/carousel-20261205/01.jpg",
+     "full": "studio/carousels/carousel-20261205/out/01.png"
     },
     {
      "type": "image",
@@ -406,7 +405,7 @@
     }
    ],
    "caption": "Jio Platforms and Accenture plan to build software with Reliance Industries’ businesses, then sell it to companies abroad. Watch for the first paying customer outside the group.\npainted ringmaster artwork (editor bookmark bm-20261130-173110-shots-15): studio/editor-assets/carousel-20261205/any-bm-20261130-173110-shots-15.jpg\nMukesh Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Shri_Mukesh_Ambani_on_25_October_2014.jpg\nAkash Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Akash_Ambani_at_the_7th_Edition_of_the_India_Mobile_Congress_(IMC)_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi.jpg\nIsha Ambani likeness reference (repainted): https://commons.wikimedia.org/wiki/File:Isha_Ambani_at_Hamleys_1.jpg",
-   "rendered": "2026-12-05T09:22:22Z",
+   "rendered": "2026-12-05T13:38:00Z",
    "created": "2026-12-05",
    "postDate": "2026-12-05",
    "coverOptions": {
@@ -436,32 +435,32 @@
     ]
    },
    "cost": {
-    "session_pct": 13.0,
-    "weekly_pct": 1.0,
+    "session_pct": 27.0,
+    "weekly_pct": 2.0,
     "account": "main",
     "accounts": [
      "main"
     ],
     "by_account": {
      "main": {
-      "session_pct": 13.0,
-      "weekly_pct": 1.0,
-      "minutes": 6.2
+      "session_pct": 27.0,
+      "weekly_pct": 2.0,
+      "minutes": 13.4
      }
     },
     "tokens": {
-     "input": 86,
-     "output": 33068,
-     "cache_read": 4242749,
-     "cache_write": 125296,
-     "total": 4401199
+     "input": 98,
+     "output": 75152,
+     "cache_read": 5715174,
+     "cache_write": 167898,
+     "total": 5958322
     },
-    "minutes": 6.2,
+    "minutes": 13.4,
     "failovers": 0,
-    "finished": "2026-12-05T06:04:36+00:00",
-    "kind": "carousel",
-    "total_pct": 39.0,
-    "runs": 2
+    "finished": "2026-12-05T13:37:21+00:00",
+    "kind": "revise",
+    "total_pct": 66.0,
+    "runs": 3
    }
   },
   {
